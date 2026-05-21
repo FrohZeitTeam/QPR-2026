@@ -9,7 +9,21 @@ from sqlalchemy.orm import Session
 
 from app.models.event import Event, EventAction
 from app.repositories import event_repository
+from app.repositories.user_repository import get_user_by_id
 from app.services import audit_service
+
+
+def _validate_responsible_user(db: Session, org_id: int, responsible_user_id: int | None) -> None:
+    """Stellt sicher, dass ein gesetzter Verantwortlicher zur selben Org gehört
+    (verhindert Referenzen auf fremde User-IDs)."""
+    if responsible_user_id is None:
+        return
+    user = get_user_by_id(db, responsible_user_id)
+    if user is None or user.org_id != org_id:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Verantwortliche Person nicht gefunden",
+        )
 
 
 # ─── Events ──────────────────────────────────────────────────────────────────
@@ -119,7 +133,9 @@ def update_event(
         entity_id=event_id,
         ip_address=ip_address,
         user_agent=user_agent,
-        payload={k: v for k, v in fields.items() if k not in ("closed_at",)},
+        # Nur Feldnamen + unkritische Statuswerte loggen — KEINE Freitext-/
+        # Pseudonym-Felder (description, title, sample_person_ref) ins Audit.
+        payload={"changed_fields": sorted(k for k in fields if k != "closed_at")},
     )
 
     # Zusätzliches Status-Änderungs-Audit
@@ -156,6 +172,7 @@ def create_action(
 ) -> EventAction:
     # Sicherstellen, dass das Ereignis zur Org gehört
     get_event_or_404(db, org_id, event_id)
+    _validate_responsible_user(db, org_id, responsible_user_id)
 
     action = event_repository.create_action(
         db,
@@ -194,6 +211,8 @@ def update_action(
 ) -> EventAction:
     # Sicherstellen, dass das Ereignis zur Org gehört
     get_event_or_404(db, org_id, event_id)
+    if "responsible_user_id" in fields:
+        _validate_responsible_user(db, org_id, fields["responsible_user_id"])
 
     action = event_repository.update_action(
         db, org_id, event_id, action_id, **fields
@@ -213,7 +232,8 @@ def update_action(
         entity_id=action_id,
         ip_address=ip_address,
         user_agent=user_agent,
-        payload={"event_id": event_id, **{k: str(v) for k, v in fields.items()}},
+        # Keine Freitext-Werte (action_text/result_text) ins Audit — nur Feldnamen.
+        payload={"event_id": event_id, "changed_fields": sorted(fields.keys())},
     )
 
     return action

@@ -52,6 +52,11 @@ export default function AssessmentDetailPage() {
   // Load catalog + assessment detail
   const load = useCallback(async () => {
     setError(null);
+    if (Number.isNaN(assessmentId)) {
+      setError("Ungültige Assessment-ID.");
+      setLoading(false);
+      return;
+    }
     try {
       const [cat, det] = await Promise.all([
         apiFetch<CatalogTree>("/api/catalog/active"),
@@ -126,20 +131,34 @@ export default function AssessmentDetailPage() {
   // Save answer
   const handleSave = useCallback(
     async (itemId: number, status: AnswerStatus, note: string) => {
-      // Optimistic update
+      // Optimistic update — merke den vorherigen Stand für Rollback bei Fehler.
+      let previous: { status: AnswerStatus; note: string } | undefined;
       setAnswers((prev) => {
+        previous = prev.get(itemId);
         const next = new Map(prev);
         next.set(itemId, { status, note });
         return next;
       });
 
-      await apiFetch(
-        `/api/readiness/assessments/${assessmentId}/answers/${itemId}`,
-        {
-          method: "PUT",
-          body: JSON.stringify({ status, note: note || null }),
-        }
-      );
+      try {
+        await apiFetch(
+          `/api/readiness/assessments/${assessmentId}/answers/${itemId}`,
+          {
+            method: "PUT",
+            body: JSON.stringify({ status, note: note || null }),
+          }
+        );
+      } catch (e) {
+        // Rollback auf den persistierten Stand, damit UI und Backend nicht
+        // auseinanderlaufen. Fehler weiterreichen, damit ItemRow ihn anzeigt.
+        setAnswers((prev) => {
+          const next = new Map(prev);
+          if (previous === undefined) next.delete(itemId);
+          else next.set(itemId, previous);
+          return next;
+        });
+        throw e;
+      }
 
       // Reload detail for updated scores (fire-and-forget, no spinner)
       apiFetch<AssessmentDetail>(

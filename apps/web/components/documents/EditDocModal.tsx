@@ -28,9 +28,11 @@ export function EditDocModal({ doc, onClose, onSaved }: EditDocModalProps) {
     const payload: DocumentUpdateRequest = {};
     if (title !== doc.title) payload.title = title;
     if (docType !== doc.doc_type) payload.doc_type = docType;
-    payload.qb_key = qbKey || null;
-    payload.valid_from = validFrom || null;
-    payload.valid_until = validUntil || null;
+    // Nur geänderte Felder senden — sonst würde z.B. ein unverändertes
+    // Speichern die Gültigkeitsdaten ungewollt leeren.
+    if ((qbKey || null) !== (doc.qb_key ?? null)) payload.qb_key = qbKey || null;
+    if ((validFrom || null) !== (doc.valid_from ?? null)) payload.valid_from = validFrom || null;
+    if ((validUntil || null) !== (doc.valid_until ?? null)) payload.valid_until = validUntil || null;
 
     try {
       const updated = await apiFetch<Document>(`/api/documents/${doc.id}`, {

@@ -8,14 +8,34 @@ from app.models.checklist import ChecklistAspect, ChecklistItem, ChecklistVersio
 
 
 def get_active_version(db: Session, pruefteil: str) -> ChecklistVersion | None:
-    """Gibt die aktive Katalogversion für den Prüfteil zurück."""
+    """Gibt die aktive Katalogversion für den Prüfteil zurück.
+
+    Robust gegen versehentlich mehrere aktive Versionen (z. B. paralleler Seed):
+    statt .one_or_none() (würde 500 werfen) deterministisch die neueste
+    (höchstes valid_from, dann höchste id) zurückgeben.
+    """
     return (
         db.query(ChecklistVersion)
         .filter(
             ChecklistVersion.pruefteil == pruefteil,
             ChecklistVersion.is_active.is_(True),
         )
-        .one_or_none()
+        .order_by(ChecklistVersion.valid_from.desc(), ChecklistVersion.id.desc())
+        .first()
+    )
+
+
+def item_belongs_to_version(db: Session, item_id: int, version_id: int) -> bool:
+    """Prüft, ob ein ChecklistItem zur angegebenen Katalogversion gehört."""
+    return (
+        db.query(ChecklistItem.id)
+        .join(ChecklistAspect, ChecklistItem.aspect_id == ChecklistAspect.id)
+        .filter(
+            ChecklistItem.id == item_id,
+            ChecklistAspect.version_id == version_id,
+        )
+        .first()
+        is not None
     )
 
 

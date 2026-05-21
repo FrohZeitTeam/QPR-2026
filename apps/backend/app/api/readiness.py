@@ -147,11 +147,21 @@ def upsert_answer(
     db: Session = Depends(get_db),
 ):
     # Assessment der Org prüfen
-    _assessment_or_404(db, ctx.org_id, assessment_id)
+    assessment = _assessment_or_404(db, ctx.org_id, assessment_id)
 
-    # Item im Katalog prüfen
+    # Abgeschlossene/archivierte Assessments sind revisionssicher — nicht mehr beantwortbar.
+    if assessment.status in ("completed", "archived"):
+        raise HTTPException(
+            status_code=422,
+            detail="Assessment ist abgeschlossen und kann nicht mehr bearbeitet werden",
+        )
+
+    # Item im Katalog prüfen UND dass es zur Katalogversion des Assessments gehört
+    # (verhindert Antworten auf Items eines anderen Prüfteils/einer anderen Version).
     item = checklist_repository.get_item(db, item_id)
-    if item is None:
+    if item is None or not checklist_repository.item_belongs_to_version(
+        db, item_id, assessment.version_id
+    ):
         raise HTTPException(status_code=404, detail="Prüfpunkt nicht gefunden")
 
     ip, ua = _req_meta(request)
@@ -187,9 +197,9 @@ def add_evidence(
     # Assessment der Org prüfen
     _assessment_or_404(db, ctx.org_id, assessment_id)
 
-    # Answer muss zu dieser Org gehören
+    # Answer muss zu dieser Org UND zu genau diesem Assessment gehören
     answer = readiness_repository.get_answer(db, ctx.org_id, answer_id)
-    if answer is None:
+    if answer is None or answer.assessment_id != assessment_id:
         raise HTTPException(status_code=404, detail="Antwort nicht gefunden")
 
     # Dokument muss derselben Org gehören (sonst 404)
@@ -215,7 +225,7 @@ def remove_evidence(
     _assessment_or_404(db, ctx.org_id, assessment_id)
 
     answer = readiness_repository.get_answer(db, ctx.org_id, answer_id)
-    if answer is None:
+    if answer is None or answer.assessment_id != assessment_id:
         raise HTTPException(status_code=404, detail="Antwort nicht gefunden")
 
     removed = readiness_repository.remove_evidence(db, answer_id, document_id)

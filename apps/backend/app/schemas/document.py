@@ -1,8 +1,37 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
+
+# Erlaubte Werte — müssen mit den DB-CheckConstraints in models/document.py
+# übereinstimmen. Als Tuple exportiert, damit auch der Upload-Endpoint sie nutzt.
+DOC_TYPES = (
+    "qm_handbuch",
+    "hygieneplan",
+    "dienstplan",
+    "fortbildungsnachweis",
+    "pflegevertrag",
+    "pflegekonzept",
+    "beschwerdemanagement",
+    "risikomanagement",
+    "sonstiges",
+)
+QB_KEYS = ("QB1", "QB2", "QB3", "QB4", "QB5")
+
+DocTypeLiteral = Literal[
+    "qm_handbuch",
+    "hygieneplan",
+    "dienstplan",
+    "fortbildungsnachweis",
+    "pflegevertrag",
+    "pflegekonzept",
+    "beschwerdemanagement",
+    "risikomanagement",
+    "sonstiges",
+]
+QbKeyLiteral = Literal["QB1", "QB2", "QB3", "QB4", "QB5"]
 
 
 class DocumentResponse(BaseModel):
@@ -25,8 +54,8 @@ class DocumentResponse(BaseModel):
 
 
 class DocumentUpdateRequest(BaseModel):
-    qb_key: str | None = None
-    doc_type: str | None = None
+    qb_key: QbKeyLiteral | None = None
+    doc_type: DocTypeLiteral | None = None
     title: str | None = None
     valid_from: date | None = None
     valid_until: date | None = None

@@ -56,20 +56,31 @@ def open_stream(storage_key: str) -> BinaryIO:
     Raises:
         FileNotFoundError: wenn storage_key nicht existiert.
     """
-    # Pfad-Traversal-Schutz: storage_key darf keine ".." enthalten
-    if ".." in storage_key:
+    target = _resolved_within_base(storage_key)
+    if target is None:
         raise FileNotFoundError(f"Ungültiger storage_key: {storage_key}")
-
-    target = _base_dir() / storage_key
     return open(target, "rb")
 
 
 def delete(storage_key: str) -> None:
     """Löscht eine Datei vom Storage (best-effort, kein Fehler wenn nicht vorhanden)."""
-    if ".." in storage_key:
+    target = _resolved_within_base(storage_key)
+    if target is None:
         return
-    target = _base_dir() / storage_key
     try:
         target.unlink()
     except FileNotFoundError:
         pass
+
+
+def _resolved_within_base(storage_key: str) -> Path | None:
+    """Löst storage_key gegen das Basisverzeichnis auf und stellt sicher, dass
+    der Zielpfad WIRKLICH innerhalb des Storage liegt (verhindert sowohl ".."
+    als auch absolute Pfade). Gibt None zurück, wenn außerhalb."""
+    base = _base_dir()
+    target = (base / storage_key).resolve()
+    try:
+        target.relative_to(base)
+    except ValueError:
+        return None
+    return target

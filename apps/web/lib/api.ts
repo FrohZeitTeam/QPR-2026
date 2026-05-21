@@ -75,9 +75,13 @@ export async function apiFetch<T = unknown>(
     !(body instanceof ReadableStream)
   ) {
     body = JSON.stringify(body);
-    if (!headers.has("Content-Type")) {
-      headers.set("Content-Type", "application/json");
-    }
+  }
+
+  // Ensure a JSON Content-Type for any string body (covers both auto-serialized
+  // objects and callers that pre-stringify with JSON.stringify). Without this,
+  // fetch defaults to text/plain and FastAPI rejects with 422 "valid dictionary".
+  if (typeof body === "string" && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
   }
 
   const res = await fetch(url, {

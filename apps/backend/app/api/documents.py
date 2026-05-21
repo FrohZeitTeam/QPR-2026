@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 from typing import Annotated
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request, UploadFile, status
 from fastapi.responses import StreamingResponse
@@ -13,10 +14,23 @@ from app.core.auth import CurrentContext, get_current_context
 from app.db.session import get_db
 from app.repositories import document_repository
 from app.repositories.organization_repository import get_organization_by_id
-from app.schemas.document import DocumentResponse, DocumentUpdateRequest, MappeRequest
+from app.schemas.document import (
+    DOC_TYPES,
+    QB_KEYS,
+    DocumentResponse,
+    DocumentUpdateRequest,
+    MappeRequest,
+)
 from app.services import document_service, pruefungsmappe_service
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
+
+
+def _content_disposition(filename: str) -> str:
+    """RFC-5987-konformer Content-Disposition-Header — robust gegen Umlaute/
+    Nicht-ASCII (sonst Header-Encoding-Fehler im ASGI-Server)."""
+    ascii_fallback = filename.encode("ascii", "ignore").decode("ascii") or "download"
+    return f"attachment; filename=\"{ascii_fallback}\"; filename*=UTF-8''{quote(filename)}"
 
 
 def _req_meta(request: Request) -> tuple[str | None, str | None]:
@@ -70,6 +84,13 @@ async def upload_document(
     db: Session = Depends(get_db),
 ):
     ip, ua = _req_meta(request)
+
+    # Enum-Werte validieren, bevor sie den DB-CheckConstraint treffen (sonst 500).
+    if doc_type not in DOC_TYPES:
+        raise HTTPException(status_code=422, detail=f"Ungültiger doc_type. Erlaubt: {', '.join(DOC_TYPES)}")
+    if qb_key and qb_key not in QB_KEYS:
+        raise HTTPException(status_code=422, detail=f"Ungültiger qb_key. Erlaubt: {', '.join(QB_KEYS)}")
+
     data = await file.read()
 
     vf: date | None = None
@@ -143,7 +164,7 @@ def download_document(
         )
 
     headers = {
-        "Content-Disposition": f'attachment; filename="{doc.original_filename}"',
+        "Content-Disposition": _content_disposition(doc.original_filename),
         "Content-Length": str(doc.size_bytes),
     }
     return StreamingResponse(stream, media_type=doc.content_type, headers=headers)

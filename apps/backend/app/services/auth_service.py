@@ -223,9 +223,12 @@ def refresh_login(
     # Reuse-Detection: ein BEREITS revokter Token wird wieder vorgelegt.
     if session.revoked_at is not None:
         revoked_count = revoke_family(db, session.family_id)
+        # Org-Kontext für die forensische Audit-Auswertung mitschreiben.
+        reuse_user = get_user_by_id(db, session.user_id)
         audit_repository.append(
             db,
             user_id=session.user_id,
+            org_id=reuse_user.org_id if reuse_user else None,
             action="user.refresh_reuse_detected",
             entity_type="user",
             entity_id=session.user_id,
