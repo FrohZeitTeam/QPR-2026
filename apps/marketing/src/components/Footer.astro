@@ -1,0 +1,62 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="bg-[color:var(--color-primary)] text-[color:var(--color-primary-on)] mt-24">
+  <div class="container-wide py-16">
+    <div class="grid md:grid-cols-4 gap-12 mb-12">
+      <div>
+        <div class="text-xl font-extrabold mb-3 tracking-tight">QPR·2026</div>
+        <p class="text-sm opacity-80 leading-relaxed">
+          Software für ambulante Pflege- und Betreuungsdienste. Bereit für die neue
+          MD-Qualitätsprüfung ab 1. Juli 2026.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold mb-3 uppercase tracking-wider opacity-90">Produkt</h3>
+        <ul class="space-y-2 text-sm list-none p-0 m-0">
+          <li><a href="/so-funktionierts" class="opacity-80 hover:opacity-100 no-underline">So funktioniert's</a></li>
+          <li><a href="/preise" class="opacity-80 hover:opacity-100 no-underline">Preise</a></li>
+          <li><a href="/faq" class="opacity-80 hover:opacity-100 no-underline">FAQ</a></li>
+          <li><a href="/warteliste" class="opacity-80 hover:opacity-100 no-underline">Warteliste</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold mb-3 uppercase tracking-wider opacity-90">Rechtliches</h3>
+        <ul class="space-y-2 text-sm list-none p-0 m-0">
+          <li><a href="/impressum" class="opacity-80 hover:opacity-100 no-underline">Impressum</a></li>
+          <li><a href="/datenschutz" class="opacity-80 hover:opacity-100 no-underline">Datenschutz</a></li>
+          <li><a href="/agb" class="opacity-80 hover:opacity-100 no-underline">AGB</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold mb-3 uppercase tracking-wider opacity-90">Kontakt</h3>
+        <ul class="space-y-2 text-sm list-none p-0 m-0">
+          <li>
+            <a href="mailto:info@qpr-2026.de" class="opacity-80 hover:opacity-100 no-underline">
+              info@qpr-2026.de
+            </a>
+          </li>
+          <li class="opacity-80">
+            Fröhlich Dienste<br />
+            Deutschland
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/15 pt-8">
+      <div class="flex flex-wrap items-center gap-4 text-xs opacity-70">
+        <span>© {year} Fröhlich Dienste</span>
+        <span>·</span>
+        <span>DSGVO-konform</span>
+        <span>·</span>
+        <span>Server in Deutschland</span>
+        <span>·</span>
+        <span>Diese Website nutzt nur technisch notwendige Cookies. Kein Tracking.</span>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+
+/* ─── QPR-2026 Brand-Tokens ─── */
+@theme {
+  /* Primär: Petrol */
+  --color-primary:           #1A5276;
+  --color-primary-dark:      #154360;
+  --color-primary-soft:      #D6EAF8;
+  --color-primary-on:        #FFFFFF;
+
+  /* Akzent: Kräftiges Blau (CTA) */
+  --color-accent:            #2E86C1;
+  --color-accent-on:         #FFFFFF;
+
+  /* Hintergrund */
+  --color-surface:           #FFFFFF;
+  --color-surface-alt:       #F4F6F9;
+  --color-surface-dark:      #EBF5FB;
+
+  /* Ink (Text) */
+  --color-ink-900:           #1C2833;
+  --color-ink-600:           #4D5D6C;
+  --color-ink-300:           #ADB8C1;
+
+  /* Ampelfarben: Readiness */
+  --color-green:             #1E8449;
+  --color-green-soft:        #D5F5E3;
+  --color-yellow:            #B7950B;
+  --color-yellow-soft:       #FEF9E7;
+  --color-red:               #B03A2E;
+  --color-red-soft:          #FADBD8;
+
+  /* Status/Neutral */
+  --color-outline:           #D5D8DC;
+
+  /* Typografie */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Breakpoints */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+/* ─── Base-Resets ─── */
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background: var(--color-surface);
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.015em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2; }
+  h3 { font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.3; }
+  a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  button, .btn { font-family: var(--font-sans); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .sr-only:focus {
+    position: static; width: auto; height: auto; padding: 0.5rem 1rem;
+    margin: 0; clip: auto; background: var(--color-primary);
+    color: var(--color-primary-on); border-radius: 0.5rem;
+  }
+
+  *:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ─── Component-Styles ─── */
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    background: var(--color-accent);
+    color: var(--color-accent-on);
+    border-radius: 0.625rem;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.15s;
+    min-height: 48px;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: #2471A3; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    background: transparent;
+    color: var(--color-primary);
+    border: 1.5px solid var(--color-primary);
+    border-radius: 0.625rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    min-height: 48px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-secondary:hover { background: var(--color-primary-soft); }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+  .card-soft {
+    background: var(--color-surface-alt);
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+
+  .container-narrow { max-width: 64rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .container-wide   { max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+  /* Ampel-Badges */
+  .badge-green {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--color-green-soft); color: var(--color-green);
+    font-weight: 600; font-size: 0.75rem; padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+  }
+  .badge-yellow {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--color-yellow-soft); color: var(--color-yellow);
+    font-weight: 600; font-size: 0.75rem; padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+  }
+  .badge-red {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--color-red-soft); color: var(--color-red);
+    font-weight: 600; font-size: 0.75rem; padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+  }
+
+  /* Urgency-Banner */
+  .urgency-banner {
+    background: var(--color-primary);
+    color: var(--color-primary-on);
+    text-align: center;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}

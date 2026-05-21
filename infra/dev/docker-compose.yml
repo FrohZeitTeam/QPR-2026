@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: qpr_postgres_dev
+    environment:
+      POSTGRES_DB: qpr
+      POSTGRES_USER: qpr
+      POSTGRES_PASSWORD: qpr
+    ports:
+      - "5432:5432"
+    volumes:
+      - qpr_postgres_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qpr -d qpr"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ../../apps/backend
+      dockerfile: Dockerfile
+    container_name: qpr_backend_dev
+    environment:
+      DATABASE_URL: postgresql+psycopg2://qpr:qpr@postgres:5432/qpr
+      SECRET_KEY: dev-secret-key-not-for-production-do-not-use
+      COOKIE_SECURE: "false"
+      CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+      LOG_FORMAT: console
+      LOG_LEVEL: DEBUG
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    # Migrationen + Katalog-Seed laufen beim Start; danach Live-Reload.
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m seed.seed_checklists &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - ../../apps/backend:/app
+
+volumes:
+  qpr_postgres_dev:

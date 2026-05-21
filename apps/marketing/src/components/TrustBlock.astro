@@ -1,0 +1,65 @@
+---
+const points = [
+  {
+    icon: "users",
+    title: "Für Teil 1a & Teil 1b",
+    desc: "QPR-2026 unterstützt ambulante Pflegedienste (QPR Teil 1a) und Betreuungsdienste (QPR Teil 1b) — rund 23.000 Dienste in Deutschland.",
+  },
+  {
+    icon: "star",
+    title: "Neues A/B/C/D-Schema",
+    desc: "Wir übersetzen die neue Bewertungssystematik des Medizinischen Dienstes direkt in Ihr Dashboard. Kein Interpretieren von Prüfhandbüchern.",
+  },
+  {
+    icon: "shield",
+    title: "DSGVO-konform",
+    desc: "Sensible Bewohnerdaten und Betriebsunterlagen auf deutschen Servern. Keine Weitergabe an Dritte. Klare Auftragsverarbeitungsverträge.",
+  },
+  {
+    icon: "target",
+    title: "Ergebnisqualität im Fokus",
+    desc: "Der Paradigmenwechsel ist real: Der MD prüft Outcomes, nicht Aktendicke. QPR-2026 richtet Ihren Blick auf das, was zählt.",
+  },
+];
+---
+<section class="py-16 md:py-20 bg-[color:var(--color-surface-alt)]" aria-labelledby="trust-headline">
+  <div class="container-wide">
+    <div class="text-center mb-12">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-[color:var(--color-accent)] mb-2">
+        Für wen &amp; warum
+      </span>
+      <h2 id="trust-headline">Gebaut für kleine und mittlere ambulante Dienste</h2>
+    </div>
+
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0 m-0">
+      {points.map((p) => (
+        <li class="card flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary)] flex items-center justify-center mb-3" aria-hidden="true">
+            {p.icon === "users" && (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            )}
+            {p.icon === "star" && (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            )}
+            {p.icon === "shield" && (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            )}
+            {p.icon === "target" && (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+              </svg>
+            )}
+          </div>
+          <h3 class="text-base font-semibold mb-1.5">{p.title}</h3>
+          <p class="text-sm text-[color:var(--color-ink-600)] m-0 leading-relaxed">{p.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

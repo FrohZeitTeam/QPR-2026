@@ -1,0 +1,150 @@
+import os
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from slowapi.errors import RateLimitExceeded
+
+from app.api.auth import router as auth_router
+from app.api.catalog import router as catalog_router
+from app.api.config import router as config_router
+from app.api.documents import router as documents_router
+from app.api.events import router as events_router
+from app.api.me import router as me_router
+from app.api.org import router as org_router
+from app.api.readiness import router as readiness_router
+from app.core.logging import configure_logging, get_logger
+from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
+from app.core.rate_limit import limiter
+from app.core.settings import settings
+
+configure_logging()
+logger = get_logger("app")
+
+if settings.sentry_dsn:
+    import re as _re
+
+    import sentry_sdk
+    from sentry_sdk.integrations.fastapi import FastApiIntegration
+    from sentry_sdk.integrations.sqlalchemy import SqlalchemyIntegration
+
+    # PII-Scrubbing: SqlalchemyIntegration kann SQL-Bindings ins Event packen.
+    # Wir filtern solche Keys vor dem Versand an Sentry.
+    _PII_KEYS = _re.compile(
+        r"(password|secret|token|cookie|authorization|"
+        r"app[-_ ]?password|api[-_ ]?key)",
+        _re.IGNORECASE,
+    )
+
+    def _scrub(value):
+        if isinstance(value, dict):
+            return {
+                k: ("[scrubbed]" if _PII_KEYS.search(k) else _scrub(v))
+                for k, v in value.items()
+            }
+        if isinstance(value, list):
+            return [_scrub(v) for v in value]
+        return value
+
+    def _before_send(event, hint):
+        return _scrub(event)
+
+    sentry_sdk.init(
+        dsn=settings.sentry_dsn,
+        environment=settings.sentry_environment,
+        release=settings.sentry_release or None,
+        traces_sample_rate=settings.sentry_traces_sample_rate,
+        send_default_pii=False,
+        before_send=_before_send,
+        integrations=[FastApiIntegration(), SqlalchemyIntegration()],
+    )
+
+app = FastAPI(
+    title="QPR-2026 API",
+    description="QPR-Instrument für Pflegedienste — Backend",
+    version="0.1.0",
+)
+app.state.limiter = limiter
+
+
+@app.exception_handler(RateLimitExceeded)
+async def _rate_limit_handler(request: Request, exc: RateLimitExceeded):
+    return JSONResponse(
+        status_code=429,
+        content={"detail": "Zu viele Anfragen — bitte gleich nochmal versuchen"},
+    )
+
+
+_cors_origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+
+app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(BodySizeLimitMiddleware, max_bytes=25 * 1024 * 1024)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_cors_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(auth_router)
+app.include_router(catalog_router)
+app.include_router(config_router)
+app.include_router(documents_router)
+app.include_router(events_router)
+app.include_router(me_router)
+app.include_router(org_router)
+app.include_router(readiness_router)
+
+
+@app.get("/", include_in_schema=False)
+def root() -> dict:
+    return {"service": "qpr-2026"}
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok", "version": "0.1.0"}
+
+
+_INSECURE_SECRETS = frozenset({"", "change-me", "changeme", "secret", "dev", "test"})
+
+
+def _require_production_hardening() -> None:
+    """Refuse to boot a production environment with insecure defaults."""
+    env = (settings.sentry_environment or "").lower()
+    is_prod = env in {"prod", "production", "live"}
+
+    if settings.secret_key in _INSECURE_SECRETS or len(settings.secret_key) < 32:
+        msg = (
+            "SECRET_KEY ist nicht (sicher) gesetzt. Mindestens 32 zufällige "
+            "Zeichen, niemals einen der Defaults verwenden."
+        )
+        if is_prod:
+            raise RuntimeError(msg)
+        logger.warning("insecure_secret_key", detail=msg)
+
+    if is_prod and not settings.cookie_secure:
+        raise RuntimeError(
+            "cookie_secure=False in production — Cookies würden über HTTP "
+            "fliegen. Bitte QPR_COOKIE_SECURE=true setzen."
+        )
+
+    if is_prod and settings.sql_echo:
+        raise RuntimeError(
+            "sql_echo=True in production — SQL-Werte landen im Log. Deaktivieren."
+        )
+
+    # CORS-Wildcard mit Credentials ist im Browser zwar bereits geblockt,
+    # aber wir wollen den Defekt nicht überhaupt schippen.
+    if "*" in _cors_origins:
+        raise RuntimeError(
+            "cors_origins enthält '*' — inkompatibel mit credentialed Cookies. "
+            "Explizite Origins angeben (CSV in QPR_CORS_ORIGINS)."
+        )
+
+
+@app.on_event("startup")
+def on_startup() -> None:
+    _require_production_hardening()
+    logger.info("qpr_backend_started", env=settings.sentry_environment)

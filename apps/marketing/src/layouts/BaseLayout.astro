@@ -1,0 +1,80 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = "/og/og-default.png",
+} = Astro.props;
+
+const siteUrl = Astro.site ?? "https://qpr-2026.de";
+const canonical = new URL(canonicalPath, siteUrl).toString();
+const ogImageURL = new URL(ogImage, siteUrl).toString();
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#1A5276" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="QPR·2026" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Structured Data: Organization -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "QPR·2026",
+      "legalName": "Fröhlich Dienste",
+      "url": "https://qpr-2026.de",
+      "description": "QPR-2026 macht ambulante Pflegedienste und Betreuungsdienste fit für die neue MD-Qualitätsprüfung ab 1. Juli 2026.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "DE"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "info@qpr-2026.de",
+        "contactType": "customer service",
+        "availableLanguage": ["German"]
+      }
+    })} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only">Zum Hauptinhalt springen</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

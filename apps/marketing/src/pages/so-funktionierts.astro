@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ThreeSteps from "../components/ThreeSteps.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import CTABlock from "../components/CTABlock.astro";
+
+const title = "So funktioniert QPR·2026 — Schritt für Schritt zur Prüfungssicherheit";
+const description =
+  "Wie QPR-2026 ambulante Pflege- und Betreuungsdienste auf die neue MD-Qualitätsprüfung vorbereitet: Readiness-Check, Prüfungsmappe, Ereignis-Log — in drei Schritten.";
+---
+<BaseLayout title={title} description={description} canonicalPath="/so-funktionierts">
+  <section class="bg-[color:var(--color-surface-dark)] py-14 md:py-20">
+    <div class="container-narrow">
+      <div class="inline-flex items-center gap-2 bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary)] text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full mb-6">
+        Wie es funktioniert
+      </div>
+      <h1 class="mb-4">In drei Schritten prüfungsbereit</h1>
+      <p class="text-lg text-[color:var(--color-ink-600)] max-w-2xl">
+        QPR-2026 ist kein Handbuch — es ist ein strukturiertes Werkzeug, das Ihren Dienst Schritt für Schritt auf den Medizinischen Dienst vorbereitet. Ab dem ersten Login bis zur fertigen Prüfungsmappe.
+      </p>
+    </div>
+  </section>
+
+  <ThreeSteps />
+  <FeatureGrid />
+
+  <!-- Paradigmenwechsel-Erklärblock -->
+  <section class="py-16 md:py-20" aria-labelledby="paradigma-headline">
+    <div class="container-narrow">
+      <div class="text-center mb-10">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-[color:var(--color-accent)] mb-2">
+          Hintergrund
+        </span>
+        <h2 id="paradigma-headline">Der Paradigmenwechsel: Was sich wirklich ändert</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="card border-l-4 border-[color:var(--color-red)]">
+          <h3 class="text-base font-bold mb-3 text-[color:var(--color-red)]">Bisher: Doku-Vollständigkeit</h3>
+          <ul class="space-y-2 text-sm text-[color:var(--color-ink-600)] list-none p-0 m-0">
+            <li class="flex items-start gap-2">
+              <span class="text-[color:var(--color-red)] font-bold mt-0.5">✗</span>
+              Schulnoten 1–5 als Gesamtbewertung
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[color:var(--color-red)] font-bold mt-0.5">✗</span>
+              Fokus auf vollständige Pflegedokumentation
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[color:var(--color-red)] font-bold mt-0.5">✗</span>
+              Dikke Akten = gute Bewertung
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[color:var(--color-red)] font-bold mt-0.5">✗</span>
+              Bewertung wenig transparent
+            </li>
+          </ul>
+        </div>
+
+        <div class="card border-l-4 border-[color:var(--color-green)]">
+          <h3 class="text-base font-bold mb-3 text-[color:var(--color-green)]">Ab 1.7.2026: Ergebnisqualität</h3>
+          <ul class="space-y-2 text-sm text-[color:var(--color-ink-600)] list-none p-0 m-0">
+            <li class="flex items-start gap-2">
+              <span class="text-[color:var(--color-green)] font-bold mt-0.5">✓</span>
+              A/B/C/D-Bewertung je Qualitätsbereich
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[color:var(--color-green)] font-bold mt-0.5">✓</span>
+              Fokus auf tatsächliche Outcomes bei Pflegebedürftigen
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[color:var(--color-green)] font-bold mt-0.5">✓</span>
+              Risikomanagement und Beschwerdebearbeitung zentral
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[color:var(--color-green)] font-bold mt-0.5">✓</span>
+              Klare Kriterien — nachvollziehbar für Dienste
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-soft mt-8 text-center">
+        <p class="text-sm text-[color:var(--color-ink-600)] m-0">
+          QPR-2026 übersetzt diese neuen Anforderungen direkt in Ihr Arbeitsalltag — damit Sie wissen, worauf es ankommt.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>

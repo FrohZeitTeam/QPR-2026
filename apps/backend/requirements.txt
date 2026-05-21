@@ -1,0 +1,38 @@
+# Core
+fastapi==0.135.1
+uvicorn==0.42.0
+pydantic==2.12.5
+pydantic-settings==2.13.1
+python-multipart==0.0.20
+
+# Database
+SQLAlchemy==2.0.48
+alembic==1.18.4
+psycopg2-binary==2.9.11
+
+# Auth / Security
+python-jose==3.5.0
+passlib==1.7.4
+bcrypt==4.0.1
+email-validator==2.3.0
+defusedxml==0.7.1
+
+# Resilience / Observability
+structlog==24.4.0
+sentry-sdk[fastapi]==2.18.0
+slowapi==0.1.9
+# Wird transitiv von sentry-sdk[fastapi] → starlette-templates erwartet,
+# auch wenn wir keine Templates rendern. Ohne crasht Sentry-Init.
+jinja2==3.1.4
+
+# PDF (für spätere Katalog-/Report-Generierung)
+reportlab==4.2.5
+pypdf==5.1.0
+
+# Katalog-Seed
+PyYAML==6.0.2
+
+# Testing
+pytest==8.3.3
+pytest-asyncio==0.24.0
+httpx==0.28.1

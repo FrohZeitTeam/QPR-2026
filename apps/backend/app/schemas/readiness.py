@@ -1,0 +1,120 @@
+"""Pydantic-Schemas für QPR-Readiness-Check (Modul 1)."""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict
+
+AnswerStatus = Literal["erfuellt", "teilweise", "offen", "nicht_zutreffend"]
+AssessmentStatus = Literal["in_progress", "completed", "archived"]
+
+
+# ─── Requests ────────────────────────────────────────────────────────────────
+
+
+class AssessmentCreateRequest(BaseModel):
+    title: str | None = None
+    # pruefteil: optional, falls explizit überschrieben werden soll.
+    # Normalerweise wird die aktive Version der Org-pruefteil gebunden.
+    pruefteil: str | None = None
+
+
+class AnswerUpsertRequest(BaseModel):
+    status: AnswerStatus
+    note: str | None = None
+
+
+class EvidenceLinkRequest(BaseModel):
+    document_id: int
+
+
+# ─── Responses ───────────────────────────────────────────────────────────────
+
+
+class AssessmentListItem(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    org_id: int
+    version_id: int
+    title: str | None
+    status: str
+    created_by_user_id: int | None
+    completed_at: datetime | None
+    created_at: datetime
+    updated_at: datetime
+
+
+class AnswerResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    org_id: int
+    assessment_id: int
+    item_id: int
+    status: str
+    note: str | None
+    answered_by_user_id: int | None
+    answered_at: datetime | None
+    created_at: datetime
+    updated_at: datetime
+
+
+class QbScoreDetail(BaseModel):
+    score: float | None
+    ampel: str
+    items_total: int
+    items_answered: int
+    items_excluded: int
+
+
+class AssessmentDetailResponse(BaseModel):
+    """Assessment + QB-Scores/Ampeln + Antworten."""
+
+    id: int
+    org_id: int
+    version_id: int
+    title: str | None
+    status: str
+    created_by_user_id: int | None
+    completed_at: datetime | None
+    created_at: datetime
+    updated_at: datetime
+
+    # Scores
+    overall_score: float | None
+    overall_ampel: str
+    total_items: int
+    total_answered: int
+    total_excluded: int
+    qb_scores: dict[str, QbScoreDetail]
+
+    # Antworten
+    answers: list[AnswerResponse]
+
+
+class GapItem(BaseModel):
+    item_id: int
+    item_code: str
+    text: str
+    evidence_hint: str | None
+    status: str
+    note: str | None
+    aspect_code: str
+    aspect_title: str
+
+
+class GapsResponse(BaseModel):
+    assessment_id: int
+    gaps_by_qb: dict[str, list[GapItem]]
+    total_gaps: int
+
+
+class EvidenceResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    answer_id: int
+    document_id: int | None

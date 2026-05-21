@@ -1,0 +1,135 @@
+"""Org-Onboarding, Member-Management, Role-Guards."""
+
+from __future__ import annotations
+
+
+def test_onboard_creates_inhaber(client):
+    r = client.post(
+        "/api/org/onboard",
+        json={
+            "org_name": "Pflegedienst A",
+            "pruefteil": "1a",
+            "email": "chef@dienst-a.de",
+            "password": "verysecret123",
+            "first_name": "Chef",
+            "last_name": "A",
+        },
+    )
+    assert r.status_code == 201
+    user = r.json()["user"]
+    assert user["role"] == "inhaber"
+    assert user["org_id"] is not None
+
+
+def test_inhaber_can_invite_member(client, onboarded_org):
+    r = client.post(
+        "/api/org/members/invite",
+        json={
+            "email": "qmb@muster.de",
+            "password": "verysecret123",
+            "first_name": "Qualität",
+            "last_name": "Beauftragter",
+            "role": "qmb",
+        },
+    )
+    assert r.status_code == 201
+    assert r.json()["role"] == "qmb"
+
+
+def test_pflegekraft_cannot_invite(client, onboarded_org):
+    # Als Inhaber erst Pflegekraft anlegen
+    client.post(
+        "/api/org/members/invite",
+        json={
+            "email": "pflege@muster.de",
+            "password": "verysecret123",
+            "first_name": "Pflegerin",
+            "last_name": "Test",
+            "role": "pflegekraft",
+        },
+    )
+
+    # Als Pflegekraft einloggen
+    client.post("/auth/logout")
+    login_r = client.post(
+        "/auth/login",
+        json={"email": "pflege@muster.de", "password": "verysecret123"},
+    )
+    assert login_r.status_code == 200
+
+    # Invite versuchen → 403
+    r = client.post(
+        "/api/org/members/invite",
+        json={
+            "email": "new@muster.de",
+            "password": "verysecret123",
+            "first_name": "Neu",
+            "last_name": "User",
+            "role": "pflegekraft",
+        },
+    )
+    assert r.status_code == 403
+
+
+def test_last_inhaber_cannot_be_deactivated(client, onboarded_org):
+    """Der letzte aktive Inhaber kann nicht deaktiviert werden."""
+    # User-ID des einzigen Inhabers
+    members = client.get("/api/org/members").json()
+    inhaber = next(m for m in members if m["role"] == "inhaber")
+
+    r = client.delete(f"/api/org/members/{inhaber['id']}")
+    assert r.status_code == 409
+
+
+def test_patch_org_as_pflegekraft_is_403(client, onboarded_org):
+    # Pflegekraft anlegen und einloggen
+    client.post(
+        "/api/org/members/invite",
+        json={
+            "email": "pflege2@muster.de",
+            "password": "verysecret123",
+            "first_name": "Pflege",
+            "last_name": "Zwei",
+            "role": "pflegekraft",
+        },
+    )
+    client.post("/auth/logout")
+    client.post(
+        "/auth/login",
+        json={"email": "pflege2@muster.de", "password": "verysecret123"},
+    )
+
+    r = client.patch("/api/org", json={"name": "Manipulierter Name"})
+    assert r.status_code == 403
+
+
+def test_members_list(client, onboarded_org):
+    r = client.get("/api/org/members")
+    assert r.status_code == 200
+    members = r.json()
+    assert len(members) >= 1
+    assert any(m["role"] == "inhaber" for m in members)
+
+
+def test_invite_duplicate_email_is_409(client, onboarded_org):
+    client.post(
+        "/api/org/members/invite",
+        json={
+            "email": "dup@muster.de",
+            "password": "verysecret123",
+            "first_name": "Dup",
+            "last_name": "User",
+            "role": "qmb",
+        },
+    )
+    r = client.post(
+        "/api/org/members/invite",
+        json={
+            "email": "dup@muster.de",
+            "password": "verysecret123",
+            "first_name": "Dup",
+            "last_name": "User2",
+            "role": "pflegekraft",
+        },
+    )
+    assert r.status_code == 409

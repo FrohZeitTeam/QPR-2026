@@ -1,0 +1,93 @@
+---
+interface Props {
+  limit?: number;
+}
+const { limit } = Astro.props;
+
+const allFaqs = [
+  {
+    q: "Was ist die neue MD-Qualitätsprüfung ab 1. Juli 2026?",
+    a: "Ab dem 1. Juli 2026 gilt das neue QPR (Qualitätsprüfungs-Richtlinien) für ambulante Pflege- und Betreuungsdienste. Der Medizinische Dienst bewertet nicht mehr die Dokumentationsvollständigkeit, sondern die tatsächliche Ergebnisqualität. Die neue Bewertungssystematik A/B/C/D ersetzt das bisherige Schulnotensystem.",
+  },
+  {
+    q: "Was bedeutet der Paradigmenwechsel für meinen Dienst?",
+    a: "Bisher stand die vollständige Akte im Mittelpunkt. Ab Juli 2026 fragt der MD: Was hat der Patient davon? Dienste müssen zeigen, dass Pflegemaßnahmen wirksam sind, Risiken erkannt und behoben werden und Beschwerden systematisch bearbeitet werden. QPR-2026 hilft Ihnen, genau diese Evidenz aufzubauen.",
+  },
+  {
+    q: "Was sind die 5 Qualitätsbereiche im neuen QPR?",
+    a: "Das neue QPR umfasst: (1) Unterstützung bei der Selbstversorgung, (2) Unterstützung bei der Bewältigung krankheits-/therapiebedingter Anforderungen, (3) Unterstützung bei der Gestaltung des Alltagslebens, (4) Organisation, Steuerung, Kommunikation und (5) Sicherheit und Schutz. QPR-2026 deckt alle 5 Bereiche ab.",
+  },
+  {
+    q: "Unterstützt QPR-2026 sowohl Teil 1a als auch Teil 1b?",
+    a: "Ja. QPR Teil 1a betrifft ambulante Pflegedienste, Teil 1b ambulante Betreuungsdienste. Beide Module sind in QPR-2026 enthalten. Sie wählen beim Einrichten Ihres Dienstes, welches QPR für Sie gilt — oder Sie aktivieren beide, falls Ihr Dienst beides anbietet.",
+  },
+  {
+    q: "Was ist die A/B/C/D-Bewertung?",
+    a: "A = Ziele vollständig erreicht, B = Ziele überwiegend erreicht, C = Ziele teilweise erreicht, D = Ziele nicht erreicht. Für die Veröffentlichung auf Pflege-Navigator und Co. ist A oder B entscheidend. QPR-2026 zeigt Ihnen für jeden Prüfpunkt, auf welchem Level Sie aktuell stehen.",
+  },
+  {
+    q: "Für wen ist QPR-2026 gedacht?",
+    a: "Für Inhaber und QM-Beauftragte kleiner bis mittlerer ambulanter Pflege- und Betreuungsdienste in Deutschland. Das Tool ist so konzipiert, dass keine IT-Kenntnisse notwendig sind — strukturiertes Arbeiten im Browser reicht.",
+  },
+  {
+    q: "Wann startet der Pilotbetrieb?",
+    a: "Der Pilotbetrieb ist für Anfang 2026 geplant. Dienste auf der Warteliste erhalten bevorzugten Zugang, Einfluss auf die Produktentwicklung und einen Pilot-Rabatt. Jetzt eintragen lohnt sich.",
+  },
+  {
+    q: "Wie sind die Preise?",
+    a: "QPR-2026 wird als Software-as-a-Service (SaaS) angeboten. Pilotpreise ab 49 € / Monat. Alle Tiers sind klar als Pilot-Preise gekennzeichnet — die endgültige Preisstruktur wird rechtzeitig vor dem Go-live kommuniziert.",
+  },
+  {
+    q: "Wie sicher sind unsere Daten?",
+    a: "Alle Daten werden ausschließlich auf deutschen Servern gespeichert. QPR-2026 ist DSGVO-konform, es gelten Auftragsverarbeitungsverträge nach Art. 28 DSGVO. Keine Weitergabe an Dritte.",
+  },
+  {
+    q: "Was ist, wenn sich die QPR-Richtlinien noch ändern?",
+    a: "Richtlinienänderungen bis zum 1. Juli 2026 werden kostenlos eingepflegt. QPR-2026 ist auf Anpassungsfähigkeit ausgelegt — Änderungen am Prüfkatalog schlagen sich automatisch im Dashboard nieder.",
+  },
+];
+
+const faqs = limit ? allFaqs.slice(0, limit) : allFaqs;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+---
+<section class="py-16 md:py-20" aria-labelledby="faq-headline">
+  <div class="container-narrow">
+    <div class="text-center mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-[color:var(--color-accent)] mb-2">
+        Häufige Fragen
+      </span>
+      <h2 id="faq-headline">Was Sie über QPR·2026 wissen sollten</h2>
+    </div>
+
+    <div class="space-y-3">
+      {faqs.map((f) => (
+        <details class="card cursor-pointer group" name="faq">
+          <summary class="font-semibold list-none flex items-start justify-between gap-4">
+            <span>{f.q}</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="text-[color:var(--color-ink-600)] shrink-0 transition-transform group-open:rotate-180" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z" clip-rule="evenodd"/>
+            </svg>
+          </summary>
+          <p class="text-[color:var(--color-ink-600)] mt-3 leading-relaxed m-0">{f.a}</p>
+        </details>
+      ))}
+    </div>
+
+    {limit && (
+      <div class="text-center mt-8">
+        <a href="/faq" class="btn-secondary">Alle Fragen ansehen →</a>
+      </div>
+    )}
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>

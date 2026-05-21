@@ -1,0 +1,65 @@
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    # Database
+    database_url: str = "sqlite:///./qpr_local.db"
+
+    # JWT
+    secret_key: str = "change-me"
+    access_token_expire_minutes: int = 15
+    refresh_token_expire_days: int = 30
+    jwt_algorithm: str = "HS256"
+
+    # Cookies
+    access_cookie_name: str = "qpr_access"
+    refresh_cookie_name: str = "qpr_refresh"
+    cookie_secure: bool = False
+    # "strict" blockt Cross-Site-Requests komplett (sicherer Default). Wenn
+    # die Web-App auf einem anderen eTLD+1 als die API läuft, per ENV auf
+    # "lax" stellen. "none" braucht zwingend cookie_secure=True.
+    cookie_samesite: str = "strict"
+    cookie_domain: str = ""
+
+    # CORS
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+
+    # Observability
+    log_level: str = "INFO"
+    log_format: str = "console"  # "json" oder "console"
+    sql_echo: bool = False
+    slow_query_threshold_ms: int = 1000
+    sentry_dsn: str = ""
+    sentry_environment: str = "dev"
+    sentry_traces_sample_rate: float = 0.0
+    sentry_release: str = ""
+
+    # Rate-Limiting
+    login_rate_limit: str = "5/minute"
+    global_rate_limit_per_minute: int = 240
+    global_rate_limit_enabled: bool = True
+
+    # Account-Lockout (zusätzlich zum IP-basierten Limiter).
+    # Greift pro Account, deshalb wirksam auch gegen Brute-Force über
+    # rotierende Proxies. Schwelle bewusst niedrig, damit normale Tipper
+    # noch unter den Radar bleiben (manuell sind 5 Fehlversuche viel).
+    login_max_failed_attempts: int = 5
+    login_lockout_minutes: int = 15
+
+    # Readiness-Ampel-Schwellwerte (QPR-Prüfbereitschaft)
+    # grün: >= readiness_green_threshold
+    # gelb: >= readiness_yellow_threshold
+    # rot: < readiness_yellow_threshold
+    readiness_green_threshold: float = 0.85
+    readiness_yellow_threshold: float = 0.6
+
+    # Dokument-Storage (lokales FS; S3-Key für spätere Migration)
+    storage_dir: str = "./storage"
+
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+        case_sensitive = False
+
+
+settings = Settings()

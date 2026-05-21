@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Local databases / storage
+*.db
+*.sqlite3
+apps/backend/storage/
+
+# Secrets
+.env
+.env.local
+*.env
+
+# Node / Next / Astro
+node_modules/
+.next/
+dist/
+.astro/
+.turbo/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Datenschutzerklärung — QPR·2026";
+const description = "Datenschutzerklärung für QPR-2026 gemäß DSGVO. Informationen zur Verarbeitung personenbezogener Daten durch Fröhlich Dienste.";
+---
+<BaseLayout title={title} description={description} canonicalPath="/datenschutz">
+  <section class="py-14 md:py-20">
+    <div class="container-narrow">
+      <div class="bg-[color:var(--color-yellow-soft)] border border-[color:var(--color-yellow)] rounded-lg p-4 text-sm text-[color:var(--color-yellow)] mb-10">
+        <strong>Entwurf — rechtlich zu prüfen:</strong> Diese Datenschutzerklärung ist ein Muster-Platzhalter und muss vor dem Go-live von einem Datenschutzbeauftragten oder einer Rechtsanwaltskanzlei geprüft und angepasst werden.
+      </div>
+
+      <h1 class="mb-8">Datenschutzerklärung</h1>
+
+      <div class="space-y-10 text-[color:var(--color-ink-600)]">
+        <div>
+          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">1. Verantwortlicher</h2>
+          <p>
+            Verantwortlicher im Sinne der DSGVO ist:<br />
+            <strong class="text-[color:var(--color-ink-900)]">Fröhlich Dienste</strong><br />
+            [Adresse]<br />
+            E-Mail: <a href="mailto:info@qpr-2026.de">info@qpr-2026.de</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">2. Erhobene Daten und Verarbeitungszwecke</h2>
+          <h3 class="text-base font-semibold text-[color:var(--color-ink-900)] mb-2">Serverlogs</h3>
+          <p>
+            Bei jedem Aufruf unserer Website werden automatisch Informationen in Serverlogs gespeichert (IP-Adresse, aufgerufene Seite, Datum/Uhrzeit, Browser). Diese Daten werden für maximal 7 Tage gespeichert und dienen ausschließlich der Sicherstellung des Betriebs (Art. 6 Abs. 1 lit. f DSGVO).
+          </p>
+          <h3 class="text-base font-semibold text-[color:var(--color-ink-900)] mb-2 mt-4">Kontaktanfragen / Warteliste</h3>
+          <p>
+            Wenn Sie über das Wartelisten-Formular Kontakt aufnehmen, werden die von Ihnen übermittelten Daten (Name, Dienstname, E-Mail, QPR-Typ) zur Bearbeitung Ihrer Anfrage gespeichert (Art. 6 Abs. 1 lit. b DSGVO). Eine Weitergabe an Dritte erfolgt nicht.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">3. Cookies und Tracking</h2>
+          <p>
+            Diese Website verwendet ausschließlich technisch notwendige Cookies. Es werden keine Analyse- oder Tracking-Tools eingesetzt. Es findet kein Einsatz von Google Analytics, Facebook Pixel oder ähnlichen Diensten statt.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">4. Hosting</h2>
+          <p>
+            Diese Website wird auf Servern in Deutschland gehostet. Der Auftragsverarbeitungsvertrag mit dem Hosting-Anbieter liegt vor.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">5. Ihre Rechte</h2>
+          <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) und Widerspruch (Art. 21 DSGVO).</p>
+          <p class="mt-2">Zur Ausübung Ihrer Rechte wenden Sie sich an: <a href="mailto:info@qpr-2026.de">info@qpr-2026.de</a></p>
+          <p class="mt-2">Sie haben außerdem das Recht, Beschwerde bei einer Datenschutzaufsichtsbehörde einzulegen.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">6. Aktualität dieser Erklärung</h2>
+          <p>Stand: [Datum einsetzen]. Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

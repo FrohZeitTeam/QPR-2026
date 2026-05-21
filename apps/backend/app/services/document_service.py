@@ -1,0 +1,159 @@
+"""Dokument-Upload-Handling und Metadaten-Verwaltung."""
+
+from __future__ import annotations
+
+from datetime import date
+
+from fastapi import HTTPException, status
+from sqlalchemy.orm import Session
+
+from app.models.document import Document
+from app.repositories import document_repository
+from app.services import audit_service
+from app.services import document_storage
+
+# Erlaubte MIME-Typen (Whitelist)
+ALLOWED_CONTENT_TYPES: frozenset[str] = frozenset(
+    {
+        "application/pdf",
+        "image/png",
+        "image/jpeg",
+        # Word
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/msword",
+        # Excel
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.ms-excel",
+        # Plaintext
+        "text/plain",
+    }
+)
+
+
+def upload_document(
+    db: Session,
+    *,
+    org_id: int,
+    uploaded_by_user_id: int,
+    filename: str,
+    content_type: str,
+    data: bytes,
+    title: str,
+    doc_type: str,
+    qb_key: str | None = None,
+    valid_from: date | None = None,
+    valid_until: date | None = None,
+    ip_address: str | None = None,
+    user_agent: str | None = None,
+) -> Document:
+    # Content-Type-Whitelist prüfen
+    if content_type not in ALLOWED_CONTENT_TYPES:
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail=(
+                f"Dateityp '{content_type}' nicht erlaubt. "
+                f"Erlaubt: {', '.join(sorted(ALLOWED_CONTENT_TYPES))}"
+            ),
+        )
+
+    # Datei speichern; sha256/size kommen aus storage
+    storage_key, sha256, size_bytes = document_storage.save(org_id, filename, data)
+
+    doc = document_repository.create(
+        db,
+        org_id=org_id,
+        qb_key=qb_key,
+        doc_type=doc_type,
+        title=title,
+        original_filename=filename,
+        storage_key=storage_key,
+        content_type=content_type,
+        size_bytes=size_bytes,
+        sha256=sha256,
+        valid_from=valid_from,
+        valid_until=valid_until,
+        uploaded_by_user_id=uploaded_by_user_id,
+    )
+
+    audit_service.log(
+        db,
+        user_id=uploaded_by_user_id,
+        org_id=org_id,
+        action="document.upload",
+        entity_type="document",
+        entity_id=doc.id,
+        ip_address=ip_address,
+        user_agent=user_agent,
+        payload={"filename": filename, "doc_type": doc_type, "qb_key": qb_key},
+    )
+
+    return doc
+
+
+def delete_document(
+    db: Session,
+    *,
+    org_id: int,
+    doc_id: int,
+    actor_user_id: int,
+    ip_address: str | None = None,
+    user_agent: str | None = None,
+) -> None:
+    """Soft-Delete eines Dokuments; 404 wenn nicht gefunden oder falscher Tenant."""
+    doc = document_repository.soft_delete(db, org_id, doc_id)
+    if doc is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Dokument nicht gefunden",
+        )
+
+    audit_service.log(
+        db,
+        user_id=actor_user_id,
+        org_id=org_id,
+        action="document.delete",
+        entity_type="document",
+        entity_id=doc_id,
+        ip_address=ip_address,
+        user_agent=user_agent,
+    )
+
+
+_UNSET = object()  # Sentinel für "Feld nicht übergeben"
+
+
+def update_document(
+    db: Session,
+    *,
+    org_id: int,
+    doc_id: int,
+    actor_user_id: int,
+    fields: dict,  # nur explizit gesetzte Felder aus der PATCH-Payload
+    ip_address: str | None = None,
+    user_agent: str | None = None,
+) -> Document:
+    doc = document_repository.update_metadata(
+        db,
+        org_id,
+        doc_id,
+        **fields,
+    )
+    if doc is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Dokument nicht gefunden",
+        )
+
+    audit_service.log(
+        db,
+        user_id=actor_user_id,
+        org_id=org_id,
+        action="document.update",
+        entity_type="document",
+        entity_id=doc_id,
+        ip_address=ip_address,
+        user_agent=user_agent,
+        payload=fields,
+    )
+
+    return doc

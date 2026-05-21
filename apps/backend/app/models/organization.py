@@ -1,0 +1,44 @@
+from datetime import datetime
+
+from sqlalchemy import Boolean, CheckConstraint, DateTime, String
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db.base import Base
+
+
+class Organization(Base):
+    __tablename__ = "organizations"
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+
+    # Prüfteil des QPR-Instruments: 1a (ambulant) oder 1b (stationär)
+    pruefteil: Mapped[str] = mapped_column(String(2), nullable=False)
+
+    ik_number: Mapped[str | None] = mapped_column(String(20), nullable=True)
+
+    street: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    postal_code: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    city: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    country: Mapped[str] = mapped_column(String(2), default="DE", nullable=False)
+
+    contact_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
+    subscription_tier: Mapped[str] = mapped_column(
+        String(20), default="pilot", nullable=False
+    )
+
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
+    )
+
+    __table_args__ = (
+        CheckConstraint("pruefteil IN ('1a','1b')", name="ck_org_pruefteil"),
+    )

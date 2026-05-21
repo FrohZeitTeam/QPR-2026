@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import ThreeSteps from "../components/ThreeSteps.astro";
+import TrustBlock from "../components/TrustBlock.astro";
+import FAQ from "../components/FAQ.astro";
+import CTABlock from "../components/CTABlock.astro";
+
+const title = "QPR·2026 — Bereit für die neue MD-Qualitätsprüfung ab 1. Juli 2026";
+const description =
+  "QPR-2026 macht ambulante Pflege- und Betreuungsdienste fit für die neue MD-Qualitätsprüfung. Readiness-Check, Ampel-Dashboard, digitale Prüfungsmappe. Jetzt auf die Warteliste.";
+---
+<BaseLayout title={title} description={description}>
+  <Hero />
+  <FeatureGrid />
+  <ThreeSteps />
+  <TrustBlock />
+  <FAQ limit={5} />
+  <CTABlock />
+</BaseLayout>

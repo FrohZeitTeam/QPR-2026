@@ -1,0 +1,331 @@
+/**
+ * TypeScript types derived from backend Pydantic schemas.
+ * Keep in sync with: apps/backend/app/schemas/*.py
+ */
+
+// ─── Auth / User ──────────────────────────────────────────────────────────────
+
+export type UserRole = "inhaber" | "qmb" | "pflegekraft";
+
+export interface User {
+  id: number;
+  email: string;
+  phone: string | null;
+  first_name: string;
+  last_name: string;
+  org_id: number;
+  role: UserRole;
+  is_active: boolean;
+  created_at: string; // ISO datetime
+}
+
+export interface UserUpdateMe {
+  phone?: string | null;
+  first_name?: string;
+  last_name?: string;
+}
+
+// ─── Organisation ─────────────────────────────────────────────────────────────
+
+export type Pruefteil = "1a" | "1b";
+
+export interface Org {
+  id: number;
+  name: string;
+  pruefteil: Pruefteil;
+  ik_number: string | null;
+  street: string | null;
+  postal_code: string | null;
+  city: string | null;
+  country: string;
+  contact_email: string | null;
+  subscription_tier: string;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface OrgUpdateRequest {
+  name?: string;
+  pruefteil?: Pruefteil;
+  ik_number?: string | null;
+  street?: string | null;
+  postal_code?: string | null;
+  city?: string | null;
+  country?: string;
+  contact_email?: string | null;
+}
+
+export interface MemberInviteRequest {
+  email: string;
+  password: string;
+  first_name: string;
+  last_name: string;
+  role: UserRole;
+  phone?: string | null;
+}
+
+export interface MemberRoleUpdateRequest {
+  role: UserRole;
+}
+
+// ─── Onboarding ───────────────────────────────────────────────────────────────
+
+export interface OrgOnboardRequest {
+  org_name: string;
+  pruefteil: Pruefteil;
+  email: string;
+  password: string;
+  first_name: string;
+  last_name: string;
+  phone?: string | null;
+}
+
+// ─── Catalog ──────────────────────────────────────────────────────────────────
+
+export interface CatalogItem {
+  id: number;
+  item_code: string;
+  text: string;
+  help_text: string | null;
+  evidence_hint: string | null;
+  sort_order: number;
+}
+
+export interface CatalogAspect {
+  id: number;
+  qb_key: string;
+  qb_title: string;
+  aspect_code: string;
+  aspect_title: string;
+  sort_order: number;
+  items: CatalogItem[];
+}
+
+export interface CatalogVersionMeta {
+  id: number;
+  pruefteil: string;
+  version: string;
+  valid_from: string; // ISO date
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface CatalogTree {
+  version: CatalogVersionMeta;
+  aspects: CatalogAspect[];
+  total_items: number;
+}
+
+// ─── Readiness ────────────────────────────────────────────────────────────────
+
+export type AnswerStatus = "erfuellt" | "teilweise" | "offen" | "nicht_zutreffend";
+export type AssessmentStatus = "in_progress" | "completed" | "archived";
+export type AmpelValue = "gruen" | "gelb" | "rot" | "n/a";
+
+export interface AssessmentListItem {
+  id: number;
+  org_id: number;
+  version_id: number;
+  title: string | null;
+  status: AssessmentStatus;
+  created_by_user_id: number | null;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AnswerResponse {
+  id: number;
+  org_id: number;
+  assessment_id: number;
+  item_id: number;
+  status: AnswerStatus;
+  note: string | null;
+  answered_by_user_id: number | null;
+  answered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface QbScoreDetail {
+  score: number | null;
+  ampel: AmpelValue;
+  items_total: number;
+  items_answered: number;
+  items_excluded: number;
+}
+
+export interface AssessmentDetail {
+  id: number;
+  org_id: number;
+  version_id: number;
+  title: string | null;
+  status: AssessmentStatus;
+  created_by_user_id: number | null;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  // scores
+  overall_score: number | null;
+  overall_ampel: AmpelValue;
+  total_items: number;
+  total_answered: number;
+  total_excluded: number;
+  qb_scores: Record<string, QbScoreDetail>;
+  // answers
+  answers: AnswerResponse[];
+}
+
+export interface GapItem {
+  item_id: number;
+  item_code: string;
+  text: string;
+  evidence_hint: string | null;
+  status: AnswerStatus;
+  note: string | null;
+  aspect_code: string;
+  aspect_title: string;
+}
+
+export interface GapsResponse {
+  assessment_id: number;
+  gaps_by_qb: Record<string, GapItem[]>;
+  total_gaps: number;
+}
+
+export interface AssessmentCreateRequest {
+  title?: string;
+  pruefteil?: string;
+}
+
+export interface AnswerUpsertRequest {
+  status: AnswerStatus;
+  note?: string | null;
+}
+
+// ─── Documents ───────────────────────────────────────────────────────────────
+
+export interface Document {
+  id: number;
+  org_id: number;
+  qb_key: string | null;
+  doc_type: string;
+  title: string;
+  original_filename: string;
+  content_type: string;
+  size_bytes: number;
+  sha256: string;
+  valid_from: string | null; // ISO date
+  valid_until: string | null;
+  uploaded_by_user_id: number | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DocumentUpdateRequest {
+  qb_key?: string | null;
+  doc_type?: string | null;
+  title?: string | null;
+  valid_from?: string | null;
+  valid_until?: string | null;
+}
+
+export interface MappeRequest {
+  qb_filter?: string[] | null;
+}
+
+// ─── Events ───────────────────────────────────────────────────────────────────
+
+export type EventType =
+  | "sturz"
+  | "beschwerde"
+  | "gewalt_vernachlaessigung"
+  | "medikationsfehler"
+  | "dekubitus"
+  | "infektion"
+  | "beinahe_ereignis"
+  | "sonstiges";
+
+export type SeverityType = "niedrig" | "mittel" | "hoch" | "kritisch";
+export type EventStatusType = "offen" | "in_bearbeitung" | "erledigt";
+export type QbKeyType = "QB1" | "QB2" | "QB3" | "QB4" | "QB5";
+
+export interface EventAction {
+  id: number;
+  org_id: number;
+  event_id: number;
+  action_text: string;
+  responsible_user_id: number | null;
+  due_date: string | null; // ISO date
+  done_at: string | null;
+  result_text: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Event {
+  id: number;
+  org_id: number;
+  event_type: EventType;
+  severity: SeverityType;
+  occurred_at: string; // ISO datetime
+  sample_person_ref: string | null;
+  qb_key: QbKeyType | null;
+  title: string;
+  description: string;
+  status: EventStatusType;
+  reported_by_user_id: number | null;
+  closed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  actions: EventAction[];
+}
+
+export interface EventCreateRequest {
+  event_type: EventType;
+  severity: SeverityType;
+  occurred_at: string;
+  title: string;
+  description: string;
+  sample_person_ref?: string | null;
+  qb_key?: QbKeyType | null;
+}
+
+export interface EventUpdateRequest {
+  event_type?: EventType;
+  severity?: SeverityType;
+  occurred_at?: string;
+  title?: string;
+  description?: string;
+  sample_person_ref?: string | null;
+  qb_key?: QbKeyType | null;
+  status?: EventStatusType;
+}
+
+export interface EventActionCreateRequest {
+  action_text: string;
+  responsible_user_id?: number | null;
+  due_date?: string | null;
+}
+
+export interface EventActionUpdateRequest {
+  action_text?: string;
+  responsible_user_id?: number | null;
+  due_date?: string | null;
+  done_at?: string | null;
+  result_text?: string | null;
+}
+
+// ─── Config ───────────────────────────────────────────────────────────────────
+
+export interface ConfigResponse {
+  pruefteil_options: string[];
+  roles: string[];
+}
+
+// ─── API Error ────────────────────────────────────────────────────────────────
+
+export interface ApiError {
+  status: number;
+  detail: string;
+}

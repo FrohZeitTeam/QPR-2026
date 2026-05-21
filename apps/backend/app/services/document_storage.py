@@ -1,0 +1,75 @@
+"""Dokument-Storage-Abstraktion.
+
+Aktuell: lokales Dateisystem.
+S3-ready: storage_key ist ein opaker String (z. B. "orgid/uuid_filename").
+Beim Wechsel auf S3 genügt es, save/open_stream/delete zu ersetzen.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import uuid
+from pathlib import Path
+from typing import BinaryIO
+
+from app.core.settings import settings
+
+
+def _base_dir() -> Path:
+    return Path(settings.storage_dir).resolve()
+
+
+def _safe_filename(filename: str) -> str:
+    """Bereinigt Dateinamen — verhindert Path-Traversal und Sonderzeichen."""
+    # Nur Basisname, kein Verzeichnisanteil
+    name = Path(filename).name
+    # Erlaube nur alphanumerisch, Punkt, Bindestrich, Unterstrich
+    name = re.sub(r"[^\w.\-]", "_", name, flags=re.UNICODE)
+    # Doppelpunkte und führende Punkte entfernen
+    name = name.lstrip(".")
+    return name or "datei"
+
+
+def save(org_id: int, filename: str, data: bytes) -> tuple[str, str, int]:
+    """Speichert Datei-Bytes im lokalen Verzeichnis.
+
+    Returns:
+        (storage_key, sha256_hex, size_bytes)
+    """
+    safe_name = _safe_filename(filename)
+    file_id = uuid.uuid4().hex
+    storage_key = f"{org_id}/{file_id}_{safe_name}"
+
+    target = _base_dir() / str(org_id) / f"{file_id}_{safe_name}"
+    target.parent.mkdir(parents=True, exist_ok=True)
+
+    target.write_bytes(data)
+
+    sha256 = hashlib.sha256(data).hexdigest()
+    return storage_key, sha256, len(data)
+
+
+def open_stream(storage_key: str) -> BinaryIO:
+    """Öffnet eine gespeicherte Datei als binären Stream.
+
+    Raises:
+        FileNotFoundError: wenn storage_key nicht existiert.
+    """
+    # Pfad-Traversal-Schutz: storage_key darf keine ".." enthalten
+    if ".." in storage_key:
+        raise FileNotFoundError(f"Ungültiger storage_key: {storage_key}")
+
+    target = _base_dir() / storage_key
+    return open(target, "rb")
+
+
+def delete(storage_key: str) -> None:
+    """Löscht eine Datei vom Storage (best-effort, kein Fehler wenn nicht vorhanden)."""
+    if ".." in storage_key:
+        return
+    target = _base_dir() / storage_key
+    try:
+        target.unlink()
+    except FileNotFoundError:
+        pass

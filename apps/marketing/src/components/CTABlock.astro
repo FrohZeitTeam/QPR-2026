@@ -1,0 +1,27 @@
+---
+interface Props {
+  headline?: string;
+  subline?: string;
+  ctaText?: string;
+  ctaHref?: string;
+}
+
+const {
+  headline = "Jetzt prüfen — bevor der 1. Juli 2026 kommt.",
+  subline = "Sichern Sie sich frühen Zugang, beeinflussen Sie die Produktentwicklung und erhalten Sie den Pilot-Tarif.",
+  ctaText = "Auf die Warteliste eintragen →",
+  ctaHref = "/warteliste",
+} = Astro.props;
+---
+<section class="bg-[color:var(--color-primary)] text-[color:var(--color-primary-on)] py-16 md:py-20">
+  <div class="container-narrow text-center">
+    <h2 class="text-[color:var(--color-primary-on)] mb-4">{headline}</h2>
+    <p class="opacity-85 mb-8 max-w-xl mx-auto leading-relaxed">
+      {subline}
+    </p>
+    <a href={ctaHref} class="inline-flex items-center justify-center gap-2 bg-[color:var(--color-accent)] text-[color:var(--color-accent-on)] px-8 py-4 rounded-xl font-bold no-underline hover:bg-[#2471A3] transition-colors text-lg">
+      {ctaText}
+    </a>
+    <p class="mt-4 text-sm opacity-70">Kostenlos, unverbindlich. Keine Kreditkarte erforderlich.</p>
+  </div>
+</section>

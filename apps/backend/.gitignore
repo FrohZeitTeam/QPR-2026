@@ -1,0 +1,26 @@
+# Storage-Verzeichnis (lokale Datei-Ablage — niemals committen)
+storage/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+dist/
+build/
+
+# SQLite Dev-DB
+*.db
+
+# Env
+.env
+.env.*
+!.env.example
+
+# pytest
+.pytest_cache/
+
+# mypy / ruff
+.mypy_cache/
+.ruff_cache/

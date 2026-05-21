@@ -1,0 +1,77 @@
+---
+const links = [
+  { href: "/so-funktionierts", label: "So funktioniert's" },
+  { href: "/preise", label: "Preise" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/warteliste", label: "Warteliste" },
+];
+---
+<div class="urgency-banner">
+  Stichtag: <strong>1. Juli 2026</strong> — Jetzt prüfen, ob Ihr Dienst bereit ist.
+</div>
+<header class="border-b border-[color:var(--color-outline)] bg-[color:var(--color-surface)] sticky top-0 z-50 backdrop-blur-sm bg-opacity-95">
+  <nav class="container-wide flex items-center justify-between py-4" aria-label="Hauptnavigation">
+    <a href="/" class="text-xl font-extrabold tracking-tight text-[color:var(--color-primary)] no-underline flex items-center gap-1">
+      <span>QPR</span><span class="text-[color:var(--color-accent)]">·</span><span>2026</span>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="text-[color:var(--color-ink-900)] font-medium no-underline hover:text-[color:var(--color-accent)]">
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <a href="/warteliste" class="hidden md:inline-flex btn-primary text-sm py-2.5 px-5">
+      Jetzt auf die Warteliste →
+    </a>
+
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-[color:var(--color-ink-900)] hover:bg-[color:var(--color-surface-alt)]"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Menü öffnen"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="md:hidden hidden border-t border-[color:var(--color-outline)] bg-[color:var(--color-surface)]">
+    <ul class="container-wide list-none p-0 m-0 py-3 space-y-1">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="block px-2 py-3 text-[color:var(--color-ink-900)] font-medium no-underline rounded-lg hover:bg-[color:var(--color-surface-alt)]">
+            {l.label}
+          </a>
+        </li>
+      ))}
+      <li class="pt-2">
+        <a href="/warteliste" class="btn-primary w-full text-center">
+          Jetzt auf die Warteliste →
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById("mobile-menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) return;
+    btn.addEventListener("click", function () {
+      const open = menu.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    });
+  })();
+</script>

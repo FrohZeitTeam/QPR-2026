@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Seite nicht gefunden — QPR·2026"
+  description="Die gesuchte Seite existiert nicht. Zurück zur Startseite von QPR-2026."
+>
+  <section class="py-24 md:py-40">
+    <div class="container-narrow text-center">
+      <div class="text-8xl font-extrabold text-[color:var(--color-primary-soft)] mb-6" aria-hidden="true">404</div>
+      <h1 class="mb-4">Seite nicht gefunden</h1>
+      <p class="text-lg text-[color:var(--color-ink-600)] mb-10 max-w-md mx-auto">
+        Die gesuchte Seite existiert leider nicht. Vielleicht wurde sie verschoben oder die URL ist fehlerhaft.
+      </p>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <a href="/" class="btn-primary">Zur Startseite →</a>
+        <a href="/warteliste" class="btn-secondary">Warteliste</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

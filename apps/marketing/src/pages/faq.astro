@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FAQ from "../components/FAQ.astro";
+import CTABlock from "../components/CTABlock.astro";
+
+const title = "FAQ — Häufige Fragen zu QPR·2026 und der neuen MD-Qualitätsprüfung";
+const description =
+  "Antworten auf häufige Fragen zur neuen MD-Qualitätsprüfung ab 1. Juli 2026, zur A/B/C/D-Bewertung, zu QPR Teil 1a/1b und zu QPR-2026 als Software.";
+---
+<BaseLayout title={title} description={description} canonicalPath="/faq">
+  <section class="bg-[color:var(--color-surface-dark)] py-14 md:py-20">
+    <div class="container-narrow">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-[color:var(--color-accent)] mb-4">
+        FAQ
+      </span>
+      <h1 class="mb-4">Häufige Fragen</h1>
+      <p class="text-lg text-[color:var(--color-ink-600)] max-w-2xl">
+        Alles, was Sie über die neue MD-Qualitätsprüfung ab 1. Juli 2026 und über QPR-2026 wissen müssen — kompakt und ohne Behörden-Sprech.
+      </p>
+    </div>
+  </section>
+
+  <FAQ />
+
+  <CTABlock
+    headline="Noch Fragen? Sprechen Sie uns an."
+    subline="Schreiben Sie uns an info@qpr-2026.de — wir antworten innerhalb eines Werktages."
+    ctaText="Auf die Warteliste →"
+    ctaHref="/warteliste"
+  />
+</BaseLayout>

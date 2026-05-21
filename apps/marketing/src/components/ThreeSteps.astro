@@ -1,0 +1,49 @@
+---
+const steps = [
+  {
+    num: "1",
+    title: "Dienst anlegen & Typ wählen",
+    duration: "5 Minuten",
+    desc: "Legen Sie Ihren Dienst an und wählen Sie, ob Sie nach QPR Teil 1a (Pflegedienst) oder Teil 1b (Betreuungsdienst) geprüft werden. Das System konfiguriert automatisch die passenden Prüfbereiche.",
+  },
+  {
+    num: "2",
+    title: "Readiness-Check durchführen",
+    duration: "1–2 Stunden",
+    desc: "Beantworten Sie die strukturierten Fragen zu den 5 Qualitätsbereichen. QPR-2026 erzeugt sofort Ihr Ampel-Dashboard, eine priorisierte Lückenliste und einen Readiness-Report als PDF.",
+  },
+  {
+    num: "3",
+    title: "Prüfungsmappe aufbauen",
+    duration: "laufend",
+    desc: "Laden Sie Dokumente hoch, pflegen Sie das Ereignis-Log und generieren Sie auf Knopfdruck die prüffertige ZIP für den Medizinischen Dienst. Alles zentral — kein Papierordner mehr.",
+  },
+];
+---
+<section class="py-16 md:py-20 bg-[color:var(--color-surface-alt)]" aria-labelledby="steps-headline">
+  <div class="container-wide">
+    <div class="text-center mb-12">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-[color:var(--color-accent)] mb-2">
+        In drei Schritten prüfungsbereit
+      </span>
+      <h2 id="steps-headline">So wird Ihr Dienst fit für den 1. Juli 2026</h2>
+    </div>
+
+    <ol class="grid md:grid-cols-3 gap-6 list-none p-0 m-0">
+      {steps.map((s) => (
+        <li class="card relative">
+          <div class="absolute -top-4 -left-4 w-12 h-12 rounded-2xl bg-[color:var(--color-primary)] text-[color:var(--color-primary-on)] flex items-center justify-center text-xl font-bold" aria-hidden="true">
+            {s.num}
+          </div>
+          <div class="pt-2">
+            <div class="flex items-baseline justify-between mb-2 gap-2">
+              <h3 class="m-0 text-lg">{s.title}</h3>
+              <span class="text-xs text-[color:var(--color-ink-600)] font-medium shrink-0">{s.duration}</span>
+            </div>
+            <p class="text-sm text-[color:var(--color-ink-600)] leading-relaxed m-0">{s.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

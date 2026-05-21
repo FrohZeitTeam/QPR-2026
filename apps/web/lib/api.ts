@@ -1,0 +1,177 @@
+/**
+ * Generic API fetch wrapper for QPR-2026 backend.
+ *
+ * All requests use credentials: "include" so the browser sends the HttpOnly
+ * cookies qpr_access / qpr_refresh automatically.
+ *
+ * Base URL is read from NEXT_PUBLIC_API_URL (default: http://localhost:8000).
+ */
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+// ─── Error class ─────────────────────────────────────────────────────────────
+
+export class ApiRequestError extends Error {
+  constructor(
+    public readonly status: number,
+    public readonly detail: string
+  ) {
+    super(`API ${status}: ${detail}`);
+    this.name = "ApiRequestError";
+  }
+}
+
+// ─── Internal helpers ─────────────────────────────────────────────────────────
+
+async function parseErrorDetail(res: Response): Promise<string> {
+  try {
+    const body = await res.json();
+    if (typeof body?.detail === "string") return body.detail;
+    if (Array.isArray(body?.detail)) {
+      // FastAPI validation errors
+      return body.detail
+        .map((e: { loc?: unknown[]; msg?: string }) =>
+          [e.loc?.slice(1).join("."), e.msg].filter(Boolean).join(": ")
+        )
+        .join("; ");
+    }
+    return JSON.stringify(body);
+  } catch {
+    return res.statusText || "Unbekannter Fehler";
+  }
+}
+
+// ─── apiFetch ─────────────────────────────────────────────────────────────────
+
+/**
+ * Generic JSON fetch wrapper.
+ *
+ * @param path   - API path starting with / (e.g. "/auth/me")
+ * @param options - Standard RequestInit, optionally with a typed body.
+ *                  If options.body is a plain object it is JSON-serialised
+ *                  and Content-Type: application/json is added automatically.
+ * @returns Parsed JSON response typed as T.
+ * @throws ApiRequestError on non-2xx responses.
+ */
+export async function apiFetch<T = unknown>(
+  path: string,
+  options: RequestInit = {}
+): Promise<T> {
+  const url = `${BASE_URL}${path}`;
+
+  const headers = new Headers(options.headers);
+
+  // Auto-serialize plain objects as JSON
+  let body = options.body;
+  if (
+    body !== undefined &&
+    body !== null &&
+    typeof body === "object" &&
+    !(body instanceof FormData) &&
+    !(body instanceof URLSearchParams) &&
+    !(body instanceof Blob) &&
+    !(body instanceof ArrayBuffer) &&
+    !(body instanceof ReadableStream)
+  ) {
+    body = JSON.stringify(body);
+    if (!headers.has("Content-Type")) {
+      headers.set("Content-Type", "application/json");
+    }
+  }
+
+  const res = await fetch(url, {
+    ...options,
+    body: body as BodyInit | null | undefined,
+    headers,
+    credentials: "include",
+  });
+
+  if (!res.ok) {
+    const detail = await parseErrorDetail(res);
+    throw new ApiRequestError(res.status, detail);
+  }
+
+  // 204 No Content
+  if (res.status === 204) {
+    return undefined as T;
+  }
+
+  return res.json() as Promise<T>;
+}
+
+// ─── apiUpload ────────────────────────────────────────────────────────────────
+
+/**
+ * Multipart/form-data upload.
+ *
+ * @param path    - API path starting with /
+ * @param form    - FormData to send (browser sets Content-Type + boundary)
+ * @param options - Additional RequestInit options (method defaults to "POST")
+ * @returns Parsed JSON response typed as T.
+ * @throws ApiRequestError on non-2xx responses.
+ */
+export async function apiUpload<T = unknown>(
+  path: string,
+  form: FormData,
+  options: Omit<RequestInit, "body"> = {}
+): Promise<T> {
+  const url = `${BASE_URL}${path}`;
+
+  const res = await fetch(url, {
+    method: "POST",
+    ...options,
+    body: form,
+    credentials: "include",
+    // Do NOT set Content-Type — browser sets it with the multipart boundary
+  });
+
+  if (!res.ok) {
+    const detail = await parseErrorDetail(res);
+    throw new ApiRequestError(res.status, detail);
+  }
+
+  if (res.status === 204) {
+    return undefined as T;
+  }
+
+  return res.json() as Promise<T>;
+}
+
+// ─── apiBlob ──────────────────────────────────────────────────────────────────
+
+/**
+ * Binary download (PDF, ZIP, …).
+ *
+ * @param path    - API path starting with /
+ * @param options - Standard RequestInit (method defaults to "GET")
+ * @returns { blob, filename } — filename is extracted from Content-Disposition
+ *          if available, otherwise falls back to the last path segment.
+ * @throws ApiRequestError on non-2xx responses.
+ */
+export async function apiBlob(
+  path: string,
+  options: RequestInit = {}
+): Promise<{ blob: Blob; filename: string }> {
+  const url = `${BASE_URL}${path}`;
+
+  const res = await fetch(url, {
+    method: "GET",
+    ...options,
+    credentials: "include",
+  });
+
+  if (!res.ok) {
+    const detail = await parseErrorDetail(res);
+    throw new ApiRequestError(res.status, detail);
+  }
+
+  const blob = await res.blob();
+
+  // Try to extract filename from Content-Disposition: attachment; filename="..."
+  const cd = res.headers.get("Content-Disposition") ?? "";
+  const match = cd.match(/filename[^;=\n]*=(['"]?)([^'"\n]+)\1/i);
+  const filename = match?.[2] ?? path.split("/").pop() ?? "download";
+
+  return { blob, filename };
+}

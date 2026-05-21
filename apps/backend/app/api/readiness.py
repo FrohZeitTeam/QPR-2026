@@ -1,0 +1,294 @@
+"""Readiness-Endpunkte — prefix /api/readiness.
+
+Alle Endpunkte sind org-scoped; fremde IDs → 404.
+"""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.responses import StreamingResponse
+from sqlalchemy.orm import Session
+
+from app.core.auth import CurrentContext, get_current_context
+from app.db.session import get_db
+from app.repositories import checklist_repository, readiness_repository
+from app.repositories.document_repository import get as get_document
+from app.repositories.organization_repository import get_organization_by_id
+from app.schemas.readiness import (
+    AnswerResponse,
+    AnswerUpsertRequest,
+    AssessmentCreateRequest,
+    AssessmentDetailResponse,
+    AssessmentListItem,
+    EvidenceLinkRequest,
+    EvidenceResponse,
+    GapsResponse,
+    QbScoreDetail,
+)
+from app.services import readiness_pdf, readiness_service
+
+router = APIRouter(prefix="/api/readiness", tags=["readiness"])
+
+
+def _req_meta(request: Request) -> tuple[str | None, str | None]:
+    ip = request.client.host if request.client else None
+    ua = request.headers.get("user-agent")
+    return ip, ua
+
+
+def _assessment_or_404(db: Session, org_id: int, assessment_id: int):
+    a = readiness_repository.get_assessment(db, org_id, assessment_id)
+    if a is None:
+        raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
+    return a
+
+
+# ─── Assessments ─────────────────────────────────────────────────────────────
+
+
+@router.get("/assessments", response_model=list[AssessmentListItem])
+def list_assessments(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    return readiness_repository.list_assessments(db, ctx.org_id)
+
+
+@router.post(
+    "/assessments", response_model=AssessmentListItem, status_code=status.HTTP_201_CREATED
+)
+def create_assessment(
+    payload: AssessmentCreateRequest,
+    request: Request,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    ip, ua = _req_meta(request)
+
+    # Prüfteil bestimmen: explizit im Request oder aus Org
+    if payload.pruefteil:
+        pruefteil = payload.pruefteil
+    else:
+        org = get_organization_by_id(db, ctx.org_id)
+        if org is None:
+            raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
+        pruefteil = org.pruefteil
+
+    cv = checklist_repository.get_active_version(db, pruefteil)
+    if cv is None:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Keine aktive Katalogversion für Prüfteil {pruefteil}",
+        )
+
+    assessment = readiness_service.create_assessment(
+        db,
+        org_id=ctx.org_id,
+        version_id=cv.id,
+        title=payload.title,
+        user_id=ctx.user.id,
+        ip_address=ip,
+        user_agent=ua,
+    )
+    return assessment
+
+
+@router.get("/assessments/{assessment_id}", response_model=AssessmentDetailResponse)
+def get_assessment_detail(
+    assessment_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    detail = readiness_service.build_assessment_detail(db, ctx.org_id, assessment_id)
+    if detail is None:
+        raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
+
+    assessment = detail["assessment"]
+    scores = detail["scores"]
+    answers = detail["answers"]
+
+    qb_scores_resp = {
+        k: QbScoreDetail(**v) for k, v in scores["qb_scores"].items()
+    }
+
+    return AssessmentDetailResponse(
+        id=assessment.id,
+        org_id=assessment.org_id,
+        version_id=assessment.version_id,
+        title=assessment.title,
+        status=assessment.status,
+        created_by_user_id=assessment.created_by_user_id,
+        completed_at=assessment.completed_at,
+        created_at=assessment.created_at,
+        updated_at=assessment.updated_at,
+        overall_score=scores["overall_score"],
+        overall_ampel=scores["overall_ampel"],
+        total_items=scores["total_items"],
+        total_answered=scores["total_answered"],
+        total_excluded=scores["total_excluded"],
+        qb_scores=qb_scores_resp,
+        answers=[AnswerResponse.model_validate(a) for a in answers],
+    )
+
+
+# ─── Answers ─────────────────────────────────────────────────────────────────
+
+
+@router.put(
+    "/assessments/{assessment_id}/answers/{item_id}",
+    response_model=AnswerResponse,
+)
+def upsert_answer(
+    assessment_id: int,
+    item_id: int,
+    payload: AnswerUpsertRequest,
+    request: Request,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    # Assessment der Org prüfen
+    _assessment_or_404(db, ctx.org_id, assessment_id)
+
+    # Item im Katalog prüfen
+    item = checklist_repository.get_item(db, item_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Prüfpunkt nicht gefunden")
+
+    ip, ua = _req_meta(request)
+    answer = readiness_service.upsert_answer(
+        db,
+        org_id=ctx.org_id,
+        assessment_id=assessment_id,
+        item_id=item_id,
+        status=payload.status,
+        note=payload.note,
+        user_id=ctx.user.id,
+        ip_address=ip,
+        user_agent=ua,
+    )
+    return AnswerResponse.model_validate(answer)
+
+
+# ─── Evidence ────────────────────────────────────────────────────────────────
+
+
+@router.post(
+    "/assessments/{assessment_id}/answers/{answer_id}/evidence",
+    response_model=EvidenceResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def add_evidence(
+    assessment_id: int,
+    answer_id: int,
+    payload: EvidenceLinkRequest,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    # Assessment der Org prüfen
+    _assessment_or_404(db, ctx.org_id, assessment_id)
+
+    # Answer muss zu dieser Org gehören
+    answer = readiness_repository.get_answer(db, ctx.org_id, answer_id)
+    if answer is None:
+        raise HTTPException(status_code=404, detail="Antwort nicht gefunden")
+
+    # Dokument muss derselben Org gehören (sonst 404)
+    doc = get_document(db, ctx.org_id, payload.document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Dokument nicht gefunden")
+
+    ev = readiness_repository.add_evidence(db, answer_id, payload.document_id)
+    return EvidenceResponse.model_validate(ev)
+
+
+@router.delete(
+    "/assessments/{assessment_id}/answers/{answer_id}/evidence/{document_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def remove_evidence(
+    assessment_id: int,
+    answer_id: int,
+    document_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    _assessment_or_404(db, ctx.org_id, assessment_id)
+
+    answer = readiness_repository.get_answer(db, ctx.org_id, answer_id)
+    if answer is None:
+        raise HTTPException(status_code=404, detail="Antwort nicht gefunden")
+
+    removed = readiness_repository.remove_evidence(db, answer_id, document_id)
+    if not removed:
+        raise HTTPException(status_code=404, detail="Evidence nicht gefunden")
+    return None
+
+
+# ─── Gaps ────────────────────────────────────────────────────────────────────
+
+
+@router.get("/assessments/{assessment_id}/gaps", response_model=GapsResponse)
+def get_gaps(
+    assessment_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    gaps = readiness_service.build_gaps(db, ctx.org_id, assessment_id)
+    if gaps is None:
+        raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
+    return GapsResponse(**gaps)
+
+
+# ─── Complete ────────────────────────────────────────────────────────────────
+
+
+@router.post(
+    "/assessments/{assessment_id}/complete",
+    response_model=AssessmentListItem,
+)
+def complete_assessment(
+    assessment_id: int,
+    request: Request,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    assessment = _assessment_or_404(db, ctx.org_id, assessment_id)
+    if assessment.status == "completed":
+        raise HTTPException(status_code=422, detail="Assessment ist bereits abgeschlossen")
+
+    ip, ua = _req_meta(request)
+    assessment = readiness_service.complete_assessment(
+        db,
+        assessment=assessment,
+        user_id=ctx.user.id,
+        ip_address=ip,
+        user_agent=ua,
+    )
+    return AssessmentListItem.model_validate(assessment)
+
+
+# ─── PDF-Report ──────────────────────────────────────────────────────────────
+
+
+@router.get("/assessments/{assessment_id}/report.pdf")
+def get_report_pdf(
+    assessment_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    _assessment_or_404(db, ctx.org_id, assessment_id)
+
+    try:
+        pdf_bytes = readiness_pdf.build_report_pdf(db, ctx.org_id, assessment_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+    headers = {
+        "Content-Disposition": f'attachment; filename="readiness_report_{assessment_id}.pdf"',
+        "Content-Length": str(len(pdf_bytes)),
+    }
+    return StreamingResponse(
+        iter([pdf_bytes]),
+        media_type="application/pdf",
+        headers=headers,
+    )

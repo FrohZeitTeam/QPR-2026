@@ -1,0 +1,104 @@
+---
+const tiers = [
+  {
+    name: "Starter",
+    price: "ab 49",
+    period: "/ Monat",
+    desc: "Für einen einzelnen Dienst. Readiness-Check, Ampel-Dashboard, Lückenliste.",
+    features: [
+      "1 Dienst (Teil 1a oder Teil 1b)",
+      "Readiness-Check über 5 Qualitätsbereiche",
+      "Ampel-Dashboard & Lückenliste",
+      "Readiness-Report als PDF",
+      "E-Mail-Support",
+    ],
+    cta: "Auf Warteliste",
+    highlight: false,
+  },
+  {
+    name: "Professional",
+    price: "ab 99",
+    period: "/ Monat",
+    desc: "Für Dienste mit aktiver Prüfungsvorbereitung. Inklusive digitaler Prüfungsmappe und Ereignis-Log.",
+    features: [
+      "Alles aus Starter",
+      "Digitale Prüfungsmappe",
+      "ZIP-Export auf Knopfdruck",
+      "Ereignis- & Risikolog",
+      "Priorisierter Support",
+    ],
+    cta: "Auf Warteliste",
+    highlight: true,
+  },
+  {
+    name: "Team",
+    price: "ab 179",
+    period: "/ Monat",
+    desc: "Für Träger mit mehreren Diensten oder Einrichtungen. Zentrale Übersicht über alle Standorte.",
+    features: [
+      "Alles aus Professional",
+      "Bis zu 5 Dienste",
+      "Zentrales Multi-Dienst-Dashboard",
+      "Teil 1a + Teil 1b kombinierbar",
+      "Onboarding-Call inklusive",
+    ],
+    cta: "Auf Warteliste",
+    highlight: false,
+  },
+];
+---
+<section class="py-16 md:py-24" aria-labelledby="preise-headline">
+  <div class="container-wide">
+    <div class="text-center mb-6">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-[color:var(--color-accent)] mb-2">
+        Preise
+      </span>
+      <h2 id="preise-headline">Transparente Pilot-Tarife</h2>
+      <p class="text-[color:var(--color-ink-600)] mt-3 max-w-xl mx-auto">
+        Die folgenden Preise sind Pilot-Preise und können sich bis zum offiziellen Launch noch ändern. Pilot-Kunden erhalten garantiert den günstigsten Einstiegspreis.
+      </p>
+    </div>
+
+    <div class="inline-flex items-center gap-2 bg-[color:var(--color-yellow-soft)] text-[color:var(--color-yellow)] text-xs font-semibold px-3 py-1.5 rounded-full mb-10 mx-auto flex justify-center">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+      Pilot-Phase — Preise inkl. MwSt., zzgl. Änderungsvorbehalt bis Go-live
+    </div>
+
+    <ul class="grid md:grid-cols-3 gap-6 list-none p-0 m-0">
+      {tiers.map((t) => (
+        <li class={`card flex flex-col gap-5 ${t.highlight ? 'border-2 border-[color:var(--color-accent)] relative' : ''}`}>
+          {t.highlight && (
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[color:var(--color-accent)] text-white text-xs font-bold px-3 py-1 rounded-full">
+              Empfohlen
+            </div>
+          )}
+          <div>
+            <h3 class="text-lg font-bold mb-1">{t.name}</h3>
+            <p class="text-sm text-[color:var(--color-ink-600)]">{t.desc}</p>
+          </div>
+          <div>
+            <span class="text-4xl font-extrabold text-[color:var(--color-primary)]">{t.price} €</span>
+            <span class="text-[color:var(--color-ink-600)] text-sm">{t.period}</span>
+          </div>
+          <ul class="space-y-2 list-none p-0 m-0 flex-1">
+            {t.features.map((f) => (
+              <li class="flex items-start gap-2 text-sm text-[color:var(--color-ink-900)]">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" class="text-[color:var(--color-green)] shrink-0 mt-0.5" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.58l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/>
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <a href="/warteliste" class={t.highlight ? 'btn-primary text-center' : 'btn-secondary text-center'}>
+            {t.cta} →
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="text-center text-xs text-[color:var(--color-ink-300)] mt-8">
+      Alle Preise sind Pilotpreise und als solche gekennzeichnet. Jahresabo mit Rabatt verfügbar. Auf Anfrage auch Angebote für Träger mit &gt; 5 Diensten.
+    </p>
+  </div>
+</section>
