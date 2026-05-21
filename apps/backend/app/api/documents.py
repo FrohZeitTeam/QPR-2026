@@ -106,6 +106,9 @@ async def upload_document(
         except ValueError:
             raise HTTPException(status_code=422, detail="valid_until: ungültiges Datum (ISO 8601 erwartet)")
 
+    if vf is not None and vu is not None and vu < vf:
+        raise HTTPException(status_code=422, detail="valid_until darf nicht vor valid_from liegen")
+
     content_type = file.content_type or "application/octet-stream"
 
     return document_service.upload_document(

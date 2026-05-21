@@ -29,6 +29,7 @@ from app.repositories.user_repository import (
     count_org_inhaber,
     create_user,
     get_user_by_email,
+    get_user_by_email_global,
     get_user_by_id,
     list_org_members,
 )
@@ -94,6 +95,16 @@ def onboard_organization(
     """
     password_policy.validate(password)
 
+    # Verhindert verwaiste „Ghost-Orgs"/Account-Squatting: eine global bereits
+    # vergebene E-Mail kann keine zweite Organisation anlegen (sonst wäre der
+    # neue Account per Login nie erreichbar).
+    if get_user_by_email_global(db, email) is not None:
+        hash_password(password)  # Timing-Equalization
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="E-Mail-Adresse ist bereits registriert",
+        )
+
     try:
         org = create_organization(db, name=org_name, pruefteil=pruefteil)
         user = create_user(
@@ -154,6 +165,16 @@ def invite_member(
     phone: str | None = None,
 ) -> User:
     """Legt einen weiteren User in derselben Org an."""
+    if role not in ("inhaber", "qmb", "pflegekraft"):
+        raise HTTPException(status_code=422, detail="Ungültige Rolle")
+
+    # Rollen-Eskalation verhindern: nur ein Inhaber darf weitere Inhaber anlegen.
+    if role == "inhaber" and actor.role != "inhaber":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Nur Inhaber dürfen weitere Inhaber anlegen",
+        )
+
     password_policy.validate(password)
 
     existing = get_user_by_email(db, org_id, email)

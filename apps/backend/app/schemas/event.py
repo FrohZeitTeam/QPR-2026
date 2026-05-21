@@ -2,10 +2,21 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+
+def _not_in_future(v: datetime | None) -> datetime | None:
+    """Ereigniszeitpunkt darf nicht in der Zukunft liegen."""
+    if v is None:
+        return v
+    now = datetime.now(timezone.utc)
+    compare = v if v.tzinfo is not None else v.replace(tzinfo=timezone.utc)
+    if compare > now:
+        raise ValueError("occurred_at darf nicht in der Zukunft liegen")
+    return v
 
 EventType = Literal[
     "sturz",
@@ -85,19 +96,23 @@ class EventCreateRequest(BaseModel):
     event_type: EventType
     severity: SeverityType
     occurred_at: datetime
-    title: str
-    description: str
+    title: str = Field(min_length=1, max_length=200)
+    description: str = Field(min_length=1, max_length=5000)
     # Pseudonym — z.B. "Person 3". Bitte KEINE Klardaten eintragen.
-    sample_person_ref: str | None = None
+    sample_person_ref: str | None = Field(default=None, max_length=40)
     qb_key: QbKeyType | None = None
+
+    _check_occurred = field_validator("occurred_at")(_not_in_future)
 
 
 class EventUpdateRequest(BaseModel):
     event_type: EventType | None = None
     severity: SeverityType | None = None
     occurred_at: datetime | None = None
-    title: str | None = None
-    description: str | None = None
-    sample_person_ref: str | None = None
+    title: str | None = Field(default=None, min_length=1, max_length=200)
+    description: str | None = Field(default=None, min_length=1, max_length=5000)
+    sample_person_ref: str | None = Field(default=None, max_length=40)
     qb_key: QbKeyType | None = None
     status: StatusType | None = None
+
+    _check_occurred = field_validator("occurred_at")(_not_in_future)

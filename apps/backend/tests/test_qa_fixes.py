@@ -152,3 +152,137 @@ def test_event_action_responsible_user_must_be_same_org(
         json={"action_text": "Maßnahme", "responsible_user_id": foreign_user.id},
     )
     assert resp.status_code == 404, resp.text
+
+
+# ─── K-1: QMB darf keinen Inhaber einladen (Rechte-Eskalation) ───────────────
+
+
+def test_qmb_cannot_invite_inhaber(client, onboarded_org):
+    # Als Inhaber einen QMB anlegen
+    r = client.post(
+        "/api/org/members/invite",
+        json={
+            "email": "qmb@demo.de",
+            "password": "verysecret123",
+            "first_name": "Q",
+            "last_name": "MB",
+            "role": "qmb",
+        },
+    )
+    assert r.status_code == 201, r.text
+
+    # Als QMB einloggen (eigener Client/Cookie-Jar, gleiche DB)
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    qmb = TestClient(app)
+    assert qmb.post("/auth/login", json={"email": "qmb@demo.de", "password": "verysecret123"}).status_code == 200
+
+    # QMB versucht, einen Inhaber einzuladen → 403
+    resp = qmb.post(
+        "/api/org/members/invite",
+        json={
+            "email": "boss@demo.de",
+            "password": "verysecret123",
+            "first_name": "B",
+            "last_name": "Oss",
+            "role": "inhaber",
+        },
+    )
+    assert resp.status_code == 403, resp.text
+    # QMB darf aber eine Pflegekraft einladen
+    ok = qmb.post(
+        "/api/org/members/invite",
+        json={
+            "email": "pk@demo.de",
+            "password": "verysecret123",
+            "first_name": "P",
+            "last_name": "K",
+            "role": "pflegekraft",
+        },
+    )
+    assert ok.status_code == 201, ok.text
+
+
+# ─── K-2: Onboarding mit global vergebener E-Mail → 409 (keine Ghost-Org) ────
+
+
+def test_onboard_duplicate_global_email_conflicts(client):
+    payload = {
+        "org_name": "Erste Org",
+        "pruefteil": "1a",
+        "email": "dup@test.de",
+        "password": "verysecret123",
+        "first_name": "A",
+        "last_name": "B",
+    }
+    assert client.post("/api/org/onboard", json=payload).status_code == 201
+    # zweite Org mit gleicher E-Mail → 409
+    payload2 = {**payload, "org_name": "Zweite Org", "pruefteil": "1b"}
+    resp = client.post("/api/org/onboard", json=payload2)
+    assert resp.status_code == 409, resp.text
+
+
+# ─── H-1: Evidence an abgeschlossenem Assessment nicht änderbar ──────────────
+
+
+def test_evidence_blocked_on_completed_assessment(seeded_client):
+    aid = _new_assessment(seeded_client)
+    item_id = _first_item_id(seeded_client)
+    seeded_client.put(
+        f"/api/readiness/assessments/{aid}/answers/{item_id}",
+        json={"status": "erfuellt"},
+    )
+    answer_id = seeded_client.get(f"/api/readiness/assessments/{aid}").json()["answers"][0]["id"]
+    assert seeded_client.post(f"/api/readiness/assessments/{aid}/complete").status_code == 200
+    resp = seeded_client.post(
+        f"/api/readiness/assessments/{aid}/answers/{answer_id}/evidence",
+        json={"document_id": 1},
+    )
+    assert resp.status_code == 422, resp.text
+
+
+# ─── M-1/M-2/M-3: Eingabevalidierung ─────────────────────────────────────────
+
+
+def test_event_future_date_rejected(seeded_client):
+    resp = seeded_client.post(
+        "/api/events",
+        json={
+            "event_type": "sturz",
+            "severity": "mittel",
+            "occurred_at": "2099-01-01T10:00:00",
+            "title": "T",
+            "description": "D",
+        },
+    )
+    assert resp.status_code == 422, resp.text
+
+
+def test_event_title_too_long_rejected(seeded_client):
+    resp = seeded_client.post(
+        "/api/events",
+        json={
+            "event_type": "sturz",
+            "severity": "mittel",
+            "occurred_at": "2026-05-20T10:00:00",
+            "title": "A" * 5000,
+            "description": "D",
+        },
+    )
+    assert resp.status_code == 422, resp.text
+
+
+def test_document_valid_until_before_valid_from_rejected(seeded_client):
+    files = {"file": ("x.txt", io.BytesIO(b"hi"), "text/plain")}
+    resp = seeded_client.post(
+        "/api/documents",
+        data={
+            "title": "X",
+            "doc_type": "qm_handbuch",
+            "valid_from": "2026-12-01",
+            "valid_until": "2026-01-01",
+        },
+        files=files,
+    )
+    assert resp.status_code == 422, resp.text

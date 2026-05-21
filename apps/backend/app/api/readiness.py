@@ -195,7 +195,12 @@ def add_evidence(
     db: Session = Depends(get_db),
 ):
     # Assessment der Org prüfen
-    _assessment_or_404(db, ctx.org_id, assessment_id)
+    assessment = _assessment_or_404(db, ctx.org_id, assessment_id)
+    if assessment.status in ("completed", "archived"):
+        raise HTTPException(
+            status_code=422,
+            detail="Assessment ist abgeschlossen und kann nicht mehr bearbeitet werden",
+        )
 
     # Answer muss zu dieser Org UND zu genau diesem Assessment gehören
     answer = readiness_repository.get_answer(db, ctx.org_id, answer_id)
@@ -222,7 +227,12 @@ def remove_evidence(
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
-    _assessment_or_404(db, ctx.org_id, assessment_id)
+    assessment = _assessment_or_404(db, ctx.org_id, assessment_id)
+    if assessment.status in ("completed", "archived"):
+        raise HTTPException(
+            status_code=422,
+            detail="Assessment ist abgeschlossen und kann nicht mehr bearbeitet werden",
+        )
 
     answer = readiness_repository.get_answer(db, ctx.org_id, answer_id)
     if answer is None or answer.assessment_id != assessment_id:
