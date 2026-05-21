@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--
+    QPR-2026 — Basis-Dokument-Vorlage
+    ====================================
+    Dieses HTML-Dokument ist die Masterlvorlage für alle QPR-generierten
+    Dokumente (QM-Handbuch, Hygieneplan, Konzepte, Formulare, Pläne).
+
+    VARIABLEN ({{...}}):
+    - Im Produktivbetrieb durch Jinja2 oder einfaches str.replace() ersetzt.
+    - BEISPIEL-ORG-DATEN sind bereits eingesetzt (zur Vorschau).
+    - Alle Variablen → docs/dokumente/04_design-template.md § 2.8
+
+    GENERIERUNG als PDF:
+    weasyprint basis-dokument.html basis-dokument.pdf
+
+    JINJA2-MODUS:
+    Datei umbenennen zu basis-dokument.html.j2, Variablen werden automatisch
+    durch Jinja2 Template Engine ersetzt.
+  -->
+
+  <title>{{dok_titel}} | {{dienst_name}}</title>
+  <link rel="stylesheet" href="basis-dokument.css">
+</head>
+<body>
+
+  <!-- Unsichtbarer Versions-String für @page CSS string() -->
+  <span class="version-string">v1.0</span>
+
+  <!-- ======================================================================
+       KOPFZEILE
+       ====================================================================== -->
+  <header class="doc-header">
+
+    <!-- Logo -->
+    <div class="doc-header__logo">
+      <!--
+        Im Produktivbetrieb:
+        <img src="{{logo_url}}" alt="Logo {{dienst_name}}">
+        Falls kein Logo vorhanden, wird der Platzhalter angezeigt.
+      -->
+      <div class="logo-placeholder">
+        [Logo]<br>
+        Pflegedienst Sonnenschein GmbH
+      </div>
+    </div>
+
+    <!-- Org-Daten -->
+    <div class="doc-header__org">
+      <div class="dienst-name">Pflegedienst Sonnenschein GmbH</div>
+      <div class="dienst-ik">IK: 123456789 | Musterstraße 42, 12345 Musterstadt</div>
+      <div class="dienst-ik">Tel.: +49 1234 567890 | info@pflegedienst-sonnenschein.de</div>
+    </div>
+
+    <!-- Dokumenttitel und ID -->
+    <div class="doc-header__doc">
+      <div class="dok-titel">Hygieneplan</div>
+      <div class="dok-id">ID: HYG-001</div>
+      <div class="dok-id" style="font-style: normal; font-family: inherit; font-size: 8pt; color: var(--qpr-neutral-600);">Version v1.0</div>
+    </div>
+
+  </header>
+
+  <!-- ======================================================================
+       ENTWURF-KENNZEICHNUNG
+       ====================================================================== -->
+  <div class="entwurf-badge">
+    <span class="entwurf-icon">⚠</span>
+    <p class="entwurf-text">
+      ENTWURF — Dieses Dokument wurde KI-gestützt erstellt (QPR-2026).
+      <span>
+        Es ist vor der Verwendung, Freigabe oder Vorlage bei Behörden (z.&nbsp;B. Medizinischer Dienst)
+        vollständig fachlich und rechtlich zu prüfen, zu ergänzen und durch die zuständige
+        Pflegedienstleitung freizugeben. QPR-2026 übernimmt keine Haftung für Inhalt und
+        Vollständigkeit. ¹
+      </span>
+    </p>
+  </div>
+
+  <!-- ======================================================================
+       DOKUMENTENLENKUNGSBLOCK (METADATEN)
+       ====================================================================== -->
+  <div class="doc-meta">
+    <p class="doc-meta__title">Dokumentenlenkung</p>
+    <div class="doc-meta__grid">
+
+      <!-- Linke Spalte: Dokument-Identifikation + Daten -->
+      <div class="doc-meta__section">
+        <table>
+          <tr>
+            <td>Dokument-Typ</td>
+            <td>Verfahrensanweisung / Hygieneplan</td>
+          </tr>
+          <tr>
+            <td>Dokument-ID</td>
+            <td><strong>HYG-001</strong></td>
+          </tr>
+          <tr>
+            <td>Version</td>
+            <td><strong>v1.0</strong></td>
+          </tr>
+          <tr>
+            <td>Erstellt am</td>
+            <td>22.05.2026</td>
+          </tr>
+          <tr>
+            <td>Erstellt von</td>
+            <td>QPR-2026 KI (Entwurf)</td>
+          </tr>
+          <tr>
+            <td>Gültig ab</td>
+            <td class="doc-meta__placeholder">— (nach Freigabe einzutragen)</td>
+          </tr>
+          <tr>
+            <td>Nächste Revision</td>
+            <td class="doc-meta__placeholder">— (spätestens 3 Jahre nach Gültig ab)</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Rechte Spalte: Prüfung / Freigabe / Geltungsbereich -->
+      <div class="doc-meta__section">
+        <table>
+          <tr>
+            <td>Geprüft am</td>
+            <td class="doc-meta__placeholder">— (manuell auszufüllen)</td>
+          </tr>
+          <tr>
+            <td>Geprüft von</td>
+            <td class="doc-meta__placeholder">— (manuell auszufüllen)</td>
+          </tr>
+          <tr>
+            <td>Freigegeben am</td>
+            <td class="doc-meta__placeholder">— (manuell auszufüllen)</td>
+          </tr>
+          <tr>
+            <td>Freigegeben von</td>
+            <td class="doc-meta__placeholder">— (manuell auszufüllen)</td>
+          </tr>
+          <tr>
+            <td>Geltungsbereich</td>
+            <td>Gesamter Pflegedienst Sonnenschein GmbH, alle Mitarbeitenden</td>
+          </tr>
+          <tr>
+            <td>Mitgeltende Unterlagen</td>
+            <td>QMH-001, VA-005 (Händedesinfektion), FORM-008</td>
+          </tr>
+          <tr>
+            <td>Pflegedienstleitung</td>
+            <td>Maria Mustermann, Gesundheits- und Pflegewirtin</td>
+          </tr>
+        </table>
+      </div>
+
+    </div><!-- /.doc-meta__grid -->
+  </div><!-- /.doc-meta -->
+
+  <!-- ======================================================================
+       HAUPTINHALT
+       ====================================================================== -->
+  <main class="doc-content">
+
+    <h1>Hygieneplan</h1>
+
+    <!-- ------------------------------------------------------------------
+         ABSCHNITT 1: Zweck und Ziel
+         ------------------------------------------------------------------ -->
+    <section id="s1">
+      <h2>1. Zweck und Ziel</h2>
+      <p>
+        Der vorliegende Hygieneplan regelt alle hygienisch relevanten Maßnahmen im
+        Pflegedienst Sonnenschein GmbH und schafft verbindliche Vorgaben für alle
+        Mitarbeitenden zur Verhütung und Bekämpfung von Infektionskrankheiten gemäß
+        § 36 Infektionsschutzgesetz (IfSG).
+      </p>
+      <p>
+        Ziel ist die Sicherstellung einer infektionspräventiven Versorgung aller betreuten
+        Personen sowie der Schutz der Mitarbeitenden vor berufsbedingten Infektionsrisiken.
+      </p>
+
+      <div class="hint-box hint-box--info">
+        <strong>Hinweis für die Freigabe:</strong> Dieser Abschnitt wurde KI-gestützt
+        erstellt. Bitte prüfen Sie, ob alle lokalen/regionalen Hygieneleitlinien Ihres
+        Gesundheitsamtes berücksichtigt sind.
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         ABSCHNITT 2: Geltungsbereich
+         ------------------------------------------------------------------ -->
+    <section id="s2">
+      <h2>2. Geltungsbereich</h2>
+      <p>
+        Dieser Hygieneplan gilt für alle Mitarbeitenden des Pflegedienst Sonnenschein GmbH,
+        einschließlich Aushilfen, Auszubildende und externe Dienstleister, die in
+        pflegenahen Tätigkeiten eingesetzt werden.
+      </p>
+      <p>
+        <strong>Ausnahmen:</strong> Rein administrative Tätigkeiten ohne Patientenkontakt
+        sind von den klinischen Hygienemaßnahmen (Abschnitte 5.2–5.4) ausgenommen.
+      </p>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         ABSCHNITT 3: Verantwortlichkeiten
+         ------------------------------------------------------------------ -->
+    <section id="s3">
+      <h2>3. Verantwortlichkeiten</h2>
+
+      <table class="qpr-table no-break">
+        <thead>
+          <tr>
+            <th>Funktion</th>
+            <th>Name / Stelle</th>
+            <th>Aufgabe im Rahmen dieses Plans</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pflegedienstleitung</td>
+            <td>Maria Mustermann</td>
+            <td>Freigabe, jährliche Überprüfung, Schulungsanordnung</td>
+          </tr>
+          <tr>
+            <td>Hygienebeauftragte/r</td>
+            <td class="doc-meta__placeholder">— (einzutragen)</td>
+            <td>Umsetzungskontrolle, Beratung der Mitarbeitenden</td>
+          </tr>
+          <tr>
+            <td>Alle Mitarbeitenden</td>
+            <td>—</td>
+            <td>Einhaltung der Maßnahmen, Meldung von Abweichungen</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         ABSCHNITT 4: Begriffsbestimmungen
+         ------------------------------------------------------------------ -->
+    <section id="s4">
+      <h2>4. Begriffsbestimmungen</h2>
+      <table class="qpr-table">
+        <thead>
+          <tr>
+            <th>Begriff</th>
+            <th>Definition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Desinfektion</td>
+            <td>Abtötung oder Inaktivierung von Krankheitserregern auf ein Maß, das eine Übertragung verhindert.</td>
+          </tr>
+          <tr>
+            <td>Händehygiene</td>
+            <td>Sammelbegriff für Händedesinfektion und Händewaschung nach definierten Indikationen.</td>
+          </tr>
+          <tr>
+            <td>PSA</td>
+            <td>Persönliche Schutzausrüstung: Handschuhe, Schutzkittel, Mund-Nasen-Schutz, ggf. Schutzbrille.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         ABSCHNITT 5: Vorgehen / Inhalt
+         ------------------------------------------------------------------ -->
+    <section id="s5">
+      <h2>5. Vorgehen und Maßnahmen</h2>
+
+      <h3>5.1 Händehygiene</h3>
+      <p>
+        Die Händedesinfektion ist durchzuführen nach dem WHO-5-Momente-Modell:
+      </p>
+      <ol>
+        <li>Vor dem Kontakt mit der betreuten Person</li>
+        <li>Vor einer aseptischen Tätigkeit</li>
+        <li>Nach Kontakt mit potenziell infektiösem Material</li>
+        <li>Nach dem Kontakt mit der betreuten Person</li>
+        <li>Nach dem Kontakt mit der unmittelbaren Patientenumgebung</li>
+      </ol>
+      <p>
+        Verwendetes Desinfektionsmittel: VAH-gelistetes Händedesinfektionsmittel
+        (gem. Desinfektionsmittelliste VA-005). Einwirkzeit gemäß Herstellerangabe.
+      </p>
+
+      <h3>5.2 Schutzausrüstung (PSA)</h3>
+      <p>
+        PSA ist situationsgerecht nach dem Risikoprinzip einzusetzen. Die Auswahl richtet
+        sich nach der zu versorgenden Tätigkeit und dem individuellen Infektionsrisiko.
+        Einmalhandschuhe sind nach jeder Tätigkeit zu wechseln.
+      </p>
+
+      <h3>5.3 Aufbereitung von Pflegehilfsmitteln</h3>
+      <p>
+        Mehrwegmaterialien (z.&nbsp;B. Blutdruckmanschetten, Pflegeboxen) werden nach
+        festgelegtem Aufbereitungsplan desinfiziert (FORM-008). Einmalmaterialien werden
+        nach Verwendung sofort entsorgt.
+      </p>
+
+      <div class="hint-box hint-box--warn">
+        <strong>Prüferfordernis:</strong> Die Abschnitte 5.4–5.9 (u.&nbsp;a. Wundversorgung,
+        Umgang mit MRSA, Abfallentsorgung) sind durch die Pflegedienstleitung zu ergänzen.
+        Diese Inhalte erfordern einrichtungsspezifische Anpassungen.
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         ABSCHNITT 6: Mitgeltende Dokumente
+         ------------------------------------------------------------------ -->
+    <section id="s6">
+      <h2>6. Mitgeltende Dokumente</h2>
+      <ul class="ref-list">
+        <li>
+          <span class="ref-id">QMH-001</span>
+          <span>QM-Handbuch Pflegedienst Sonnenschein GmbH, Version v1.0</span>
+        </li>
+        <li>
+          <span class="ref-id">VA-005</span>
+          <span>Verfahrensanweisung Händedesinfektion, inkl. Desinfektionsmittelliste</span>
+        </li>
+        <li>
+          <span class="ref-id">FORM-008</span>
+          <span>Formular Aufbereitungsprotokoll Pflegehilfsmittel</span>
+        </li>
+        <li>
+          <span class="ref-id">Gesetz</span>
+          <span>Infektionsschutzgesetz (IfSG) § 36, § 23</span>
+        </li>
+        <li>
+          <span class="ref-id">Leitlinie</span>
+          <span>KRINKO-Empfehlungen zur Händehygiene (RKI, aktuell gültige Fassung)</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         ABSCHNITT 7: Anlagen
+         ------------------------------------------------------------------ -->
+    <section id="s7">
+      <h2>7. Anlagen</h2>
+      <ul class="ref-list">
+        <li>
+          <span class="ref-id">Anlage 1</span>
+          <span>Raumhygieneplan (tabellarisch, je Raumkategorie) — <em>zu ergänzen</em></span>
+        </li>
+        <li>
+          <span class="ref-id">Anlage 2</span>
+          <span>Desinfektionsmittelliste (VAH-gelistet) — <em>aktuell zu halten</em></span>
+        </li>
+        <li>
+          <span class="ref-id">Anlage 3</span>
+          <span>Schulungsnachweis Hygiene (FORM-021)</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         ABSCHNITT 8: Änderungshistorie
+         ------------------------------------------------------------------ -->
+    <section id="s8" class="page-break-before">
+      <h2>8. Änderungshistorie</h2>
+
+      <table class="qpr-table history-table">
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Datum</th>
+            <th>Autor</th>
+            <th>Beschreibung der Änderung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>v1.0</td>
+            <td>22.05.2026</td>
+            <td>QPR-2026 KI</td>
+            <td>Erstversion (KI-generierter Entwurf) — vor Verwendung zu prüfen und freizugeben</td>
+          </tr>
+          <tr>
+            <td class="doc-meta__placeholder">v1.1</td>
+            <td class="doc-meta__placeholder">—</td>
+            <td class="doc-meta__placeholder">—</td>
+            <td class="doc-meta__placeholder">(Nächste Revision durch PDL einzutragen)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main><!-- /.doc-content -->
+
+  <!-- ======================================================================
+       FUSSZEILE (Screen-Ansicht — bei WeasyPrint via @page margin-box)
+       Wird nur im Browser-Preview angezeigt; WeasyPrint nutzt @page.
+       ====================================================================== -->
+  <footer style="
+    margin-top: 2em;
+    padding-top: 0.6em;
+    border-top: 1pt solid var(--qpr-primary);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    font-size: 8pt;
+    color: var(--qpr-neutral-600);
+  ">
+    <span>Pflegedienst Sonnenschein GmbH | HYG-001 | v1.0</span>
+    <span style="text-align:center;">Seite 1 von 1 (Vorschau)</span>
+    <span style="text-align:right; color: var(--qpr-entwurf);">
+      Vertraulich — intern | ¹ ENTWURF: fachlich/rechtl. prüfen
+    </span>
+  </footer>
+
+</body>
+</html>
