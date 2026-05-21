@@ -47,7 +47,7 @@ export function QbTabs({ tabs, activeQb, onSelect }: QbTabsProps) {
               <span className="text-xs font-bold uppercase tracking-wide">
                 {tab.qbKey}
               </span>
-              <AmpelBadge value={ampel} size="sm" showLabel={false} />
+              <AmpelBadge value={ampel} size="sm" showLabel={true} />
             </div>
             <p className="text-xs leading-snug line-clamp-2 mb-2 font-medium">
               {tab.qbTitle}

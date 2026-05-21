@@ -4,17 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { AmpelBadge, AmpelScore } from "@/components/ui/Ampel";
-import type { AssessmentDetail, AssessmentListItem, AmpelValue } from "@/lib/types";
-
-// ─── QB display names ─────────────────────────────────────────────────────────
-
-const QB_LABELS: Record<string, string> = {
-  QB1: "QB 1 – Unterstützung bei der Mobilität",
-  QB2: "QB 2 – Kognitiv / kommunikative Fähigkeiten",
-  QB3: "QB 3 – Verhaltensauffälligkeiten",
-  QB4: "QB 4 – Selbstversorgung",
-  QB5: "QB 5 – Behandlungspflege",
-};
+import type { AssessmentDetail, AssessmentListItem, AmpelValue, GapsResponse, GapItem } from "@/lib/types";
+import { qbLabel } from "@/lib/qb-labels";
 
 // ─── Quick-Link card ──────────────────────────────────────────────────────────
 
@@ -53,15 +44,20 @@ function QbCard({
   qbKey,
   score,
   ampel,
+  assessmentId,
 }: {
   qbKey: string;
   score: number | null;
   ampel: AmpelValue;
+  assessmentId: number;
 }) {
-  const label = QB_LABELS[qbKey] ?? qbKey;
+  const label = qbLabel(qbKey);
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-4 flex flex-col gap-3">
+    <Link
+      href={`/readiness/${assessmentId}?qb=${qbKey}`}
+      className="bg-white rounded-lg border border-gray-200 p-4 flex flex-col gap-3 hover:border-[#2E86C1] hover:shadow-sm transition-all"
+    >
       <p className="text-sm font-medium text-gray-700 leading-snug">{label}</p>
       <div className="flex items-center justify-between">
         <AmpelBadge value={ampel} size="sm" showLabel />
@@ -69,7 +65,42 @@ function QbCard({
           {score !== null && score !== undefined ? `${Math.round(score)} %` : "–"}
         </span>
       </div>
-    </div>
+    </Link>
+  );
+}
+
+// ─── Top-3-Lücken Mini-Liste ──────────────────────────────────────────────────
+
+function TopGapItem({ gap, assessmentId }: { gap: GapItem; assessmentId: number }) {
+  return (
+    <Link
+      href={`/readiness/${assessmentId}`}
+      className="flex items-start gap-3 p-3 bg-white border border-gray-200 rounded-lg hover:border-[#2E86C1] hover:shadow-sm transition-all"
+    >
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-0.5">
+          <span className="text-xs font-mono text-gray-400 shrink-0">{gap.item_code}</span>
+          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-[#eaf0f6] text-[#1A5276] shrink-0">
+            {gap.item_code.split(".")[0]}
+          </span>
+        </div>
+        <p className="text-sm text-gray-800 line-clamp-2 leading-snug">{gap.text}</p>
+        {gap.evidence_hint && (
+          <p className="text-xs text-amber-700 mt-1 line-clamp-1">
+            <span className="font-medium">Nachweis:</span> {gap.evidence_hint}
+          </p>
+        )}
+      </div>
+      <svg
+        className="w-4 h-4 text-gray-400 shrink-0 mt-0.5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </Link>
   );
 }
 
@@ -77,6 +108,7 @@ function QbCard({
 
 export default function DashboardPage() {
   const [assessment, setAssessment] = useState<AssessmentDetail | null>(null);
+  const [gaps, setGaps] = useState<GapsResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -107,11 +139,13 @@ export default function DashboardPage() {
           assessmentId = created.id;
         }
 
-        // 3. Load full detail
-        const detail = await apiFetch<AssessmentDetail>(
-          `/api/readiness/assessments/${assessmentId}`
-        );
+        // 3. Load full detail + gaps in parallel
+        const [detail, gapsData] = await Promise.all([
+          apiFetch<AssessmentDetail>(`/api/readiness/assessments/${assessmentId}`),
+          apiFetch<GapsResponse>(`/api/readiness/assessments/${assessmentId}/gaps`).catch(() => null),
+        ]);
         setAssessment(detail);
+        setGaps(gapsData);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Fehler beim Laden.");
       } finally {
@@ -141,6 +175,13 @@ export default function DashboardPage() {
   const qbEntries = assessment
     ? Object.entries(assessment.qb_scores).sort(([a], [b]) => a.localeCompare(b))
     : [];
+
+  // Collect top-3 gaps (flat list across all QBs)
+  const topGaps: GapItem[] = [];
+  if (gaps && gaps.total_gaps > 0) {
+    const allGaps = Object.values(gaps.gaps_by_qb).flat();
+    topGaps.push(...allGaps.slice(0, 3));
+  }
 
   return (
     <div className="max-w-5xl mx-auto space-y-8">
@@ -182,7 +223,7 @@ export default function DashboardPage() {
                 <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
                   Status
                 </p>
-                <p className="text-sm font-semibold text-gray-800 mt-1 capitalize">
+                <p className="text-sm font-semibold text-gray-800 mt-1">
                   {assessment.status === "in_progress"
                     ? "In Bearbeitung"
                     : assessment.status === "completed"
@@ -191,6 +232,67 @@ export default function DashboardPage() {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Nächste Aktion / CTA */}
+      {assessment && (
+        <div className="bg-[#eaf0f6] rounded-xl border border-[#a1c3df] p-5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="flex-1">
+              <p className="text-sm font-semibold text-[#1A5276]">
+                {assessment.total_answered} von {assessment.total_items} Prüfpunkten bearbeitet
+              </p>
+              {assessment.total_items > 0 && (
+                <div className="mt-2 h-2 bg-white rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[#2E86C1] rounded-full transition-all"
+                    style={{
+                      width: `${Math.round(
+                        (assessment.total_answered / assessment.total_items) * 100
+                      )}%`,
+                    }}
+                  />
+                </div>
+              )}
+              {gaps && gaps.total_gaps > 0 && (
+                <p className="text-xs text-[#1A5276] mt-1.5">
+                  {gaps.total_gaps} {gaps.total_gaps === 1 ? "offene Lücke" : "offene Lücken"} identifiziert
+                </p>
+              )}
+            </div>
+            <Link
+              href={`/readiness/${assessment.id}`}
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A5276] text-white text-sm font-semibold rounded-lg hover:bg-[#2E86C1] transition-colors"
+            >
+              Readiness-Check fortsetzen
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+      )}
+
+      {/* Top-3 offene Lücken */}
+      {assessment && topGaps.length > 0 && (
+        <div>
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-base font-semibold text-gray-700">
+              Dringendste Lücken
+            </h2>
+            <Link
+              href={`/readiness/${assessment.id}/luecken`}
+              className="text-xs text-[#2E86C1] hover:text-[#1A5276] underline underline-offset-2"
+            >
+              Alle Lücken anzeigen →
+            </Link>
+          </div>
+          <div className="space-y-2">
+            {topGaps.map((gap) => (
+              <TopGapItem key={gap.item_id} gap={gap} assessmentId={assessment.id} />
+            ))}
           </div>
         </div>
       )}
@@ -208,6 +310,7 @@ export default function DashboardPage() {
                 qbKey={qbKey}
                 score={detail.score}
                 ampel={detail.ampel as AmpelValue}
+                assessmentId={assessment!.id}
               />
             ))}
           </div>

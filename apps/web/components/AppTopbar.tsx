@@ -1,6 +1,7 @@
 "use client";
 
 import type { Org, User } from "@/lib/types";
+import { roleLabel } from "@/lib/qb-labels";
 
 interface AppTopbarProps {
   org: Org | null;
@@ -29,8 +30,8 @@ export function AppTopbar({ org, user }: AppTopbarProps) {
         <span className="text-sm text-gray-600">
           {user.first_name} {user.last_name}
         </span>
-        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600 capitalize">
-          {user.role}
+        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">
+          {roleLabel(user.role)}
         </span>
       </div>
     </header>

@@ -9,6 +9,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.core.rate_limit import limiter
+from app.core.settings import settings
 from app.db.base import Base
 from app.db.session import get_db
 
@@ -18,6 +19,10 @@ import app.models  # noqa: F401
 # slowapi-Rate-Limit in Tests komplett aus — sonst kollidieren parallele
 # Login-Aufrufe von verschiedenen Tests, weil alle dieselbe TestClient-IP teilen.
 limiter.enabled = False
+
+# TestClient spricht HTTP; mit Secure-Cookies (Prod-Default) würden die
+# Auth-Cookies nicht zurückgesendet. In Tests daher deaktivieren.
+settings.cookie_secure = False
 
 _ONBOARD_PAYLOAD = {
     "org_name": "Pflegedienst Muster GmbH",

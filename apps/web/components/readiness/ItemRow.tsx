@@ -99,6 +99,9 @@ export function ItemRow({
   }
 
   const hasAnswer = status !== null;
+  // evidence_hint soll automatisch sichtbar sein, wenn der Status noch nicht erfüllt ist
+  const showEvidenceInline =
+    item.evidence_hint && (status === "offen" || status === "teilweise" || status === null);
 
   return (
     <div
@@ -111,12 +114,12 @@ export function ItemRow({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-mono text-gray-400 shrink-0">{item.item_code}</span>
-            {(item.help_text || item.evidence_hint) && (
+            {item.help_text && (
               <button
                 type="button"
                 onClick={() => setHelpOpen((o) => !o)}
                 className="text-[#2E86C1] hover:text-[#1A5276] transition-colors"
-                title="Hinweise anzeigen"
+                title="Hinweis anzeigen"
                 aria-expanded={helpOpen}
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -132,21 +135,13 @@ export function ItemRow({
         </div>
       </div>
 
-      {/* Help/Evidence collapsible */}
-      {helpOpen && (item.help_text || item.evidence_hint) && (
-        <div className="mb-3 space-y-2">
-          {item.help_text && (
-            <div className="bg-blue-50 border border-blue-100 rounded p-2.5">
-              <p className="text-xs font-semibold text-blue-700 mb-1">Hinweis</p>
-              <p className="text-xs text-blue-800 leading-relaxed">{item.help_text}</p>
-            </div>
-          )}
-          {item.evidence_hint && (
-            <div className="bg-amber-50 border border-amber-100 rounded p-2.5">
-              <p className="text-xs font-semibold text-amber-700 mb-1">Nachweise / Belege</p>
-              <p className="text-xs text-amber-800 leading-relaxed">{item.evidence_hint}</p>
-            </div>
-          )}
+      {/* help_text collapsible (nur per Icon) */}
+      {helpOpen && item.help_text && (
+        <div className="mb-3">
+          <div className="bg-blue-50 border border-blue-100 rounded p-2.5">
+            <p className="text-xs font-semibold text-blue-700 mb-1">Hinweis</p>
+            <p className="text-xs text-blue-800 leading-relaxed">{item.help_text}</p>
+          </div>
         </div>
       )}
 
@@ -156,6 +151,14 @@ export function ItemRow({
         onChange={handleStatusChange}
         disabled={disabled}
       />
+
+      {/* evidence_hint — automatisch sichtbar bei offenem/teilweisem Status */}
+      {showEvidenceInline && (
+        <div className="mt-2 bg-amber-50 border border-amber-100 rounded p-2.5">
+          <p className="text-xs font-semibold text-amber-700 mb-0.5">Nachweis/Beleg</p>
+          <p className="text-xs text-amber-800 leading-relaxed">{item.evidence_hint}</p>
+        </div>
+      )}
 
       {/* Note field — only show when status is set */}
       {status && (

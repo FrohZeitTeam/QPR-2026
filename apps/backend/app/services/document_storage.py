@@ -37,11 +37,13 @@ def save(org_id: int, filename: str, data: bytes) -> tuple[str, str, int]:
     Returns:
         (storage_key, sha256_hex, size_bytes)
     """
-    safe_name = _safe_filename(filename)
+    # Storage-Key bewusst OHNE Originaldateinamen — der Dateiname kann
+    # Patientennamen enthalten und gehört nicht in Dateipfade/Logs. Der echte
+    # Anzeigename liegt separat in documents.original_filename.
     file_id = uuid.uuid4().hex
-    storage_key = f"{org_id}/{file_id}_{safe_name}"
+    storage_key = f"{org_id}/{file_id}"
 
-    target = _base_dir() / str(org_id) / f"{file_id}_{safe_name}"
+    target = _base_dir() / str(org_id) / file_id
     target.parent.mkdir(parents=True, exist_ok=True)
 
     target.write_bytes(data)

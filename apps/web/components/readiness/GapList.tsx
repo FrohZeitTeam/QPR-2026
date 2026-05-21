@@ -1,6 +1,7 @@
 "use client";
 
 import type { GapItem, AnswerStatus } from "@/lib/types";
+import { qbLabel } from "@/lib/qb-labels";
 
 // ─── Status label helper ──────────────────────────────────────────────────────
 
@@ -9,16 +10,6 @@ const STATUS_LABELS: Record<AnswerStatus, { label: string; cls: string }> = {
   teilweise: { label: "Teilweise", cls: "bg-yellow-100 text-yellow-800" },
   offen: { label: "Offen", cls: "bg-red-100 text-red-800" },
   nicht_zutreffend: { label: "N.z.", cls: "bg-gray-100 text-gray-600" },
-};
-
-// ─── QB label map ─────────────────────────────────────────────────────────────
-
-const QB_LABELS: Record<string, string> = {
-  QB1: "QB 1 – Unterstützung bei der Mobilität",
-  QB2: "QB 2 – Kognitiv / kommunikative Fähigkeiten",
-  QB3: "QB 3 – Verhaltensauffälligkeiten",
-  QB4: "QB 4 – Selbstversorgung",
-  QB5: "QB 5 – Behandlungspflege",
 };
 
 // ─── Props ────────────────────────────────────────────────────────────────────
@@ -55,12 +46,12 @@ export function GapList({ gapsByQb, totalGaps }: GapListProps) {
     <div className="space-y-6">
       {qbEntries.map(([qbKey, items]) => {
         if (items.length === 0) return null;
-        const qbLabel = QB_LABELS[qbKey] ?? qbKey;
+        const qbLabelText = qbLabel(qbKey);
 
         return (
           <section key={qbKey}>
             <div className="flex items-center gap-3 mb-3">
-              <h3 className="text-sm font-bold text-gray-800">{qbLabel}</h3>
+              <h3 className="text-sm font-bold text-gray-800">{qbLabelText}</h3>
               <span className="text-xs bg-red-100 text-red-700 font-medium px-2 py-0.5 rounded-full">
                 {items.length} {items.length === 1 ? "Lücke" : "Lücken"}
               </span>

@@ -286,3 +286,42 @@ def test_document_valid_until_before_valid_from_rejected(seeded_client):
         files=files,
     )
     assert resp.status_code == 422, resp.text
+
+
+# ─── DSGVO H-3: Klarnamen als sample_person_ref ablehnen ─────────────────────
+
+
+def test_event_sample_person_ref_rejects_clear_name(seeded_client):
+    base = {
+        "event_type": "sturz",
+        "severity": "mittel",
+        "occurred_at": "2026-05-20T10:00:00",
+        "title": "T",
+        "description": "D",
+    }
+    # Klarname → 422
+    bad = seeded_client.post("/api/events", json={**base, "sample_person_ref": "Maria Müller"})
+    assert bad.status_code == 422, bad.text
+    # Pseudonym → 201
+    ok = seeded_client.post("/api/events", json={**base, "sample_person_ref": "Person 3"})
+    assert ok.status_code == 201, ok.text
+
+
+# ─── DSGVO K-4: Soft-Delete entfernt physische Datei (Art. 17) ───────────────
+
+
+def test_delete_document_removes_physical_file(seeded_client, db_session):
+    from app.models.document import Document
+    from app.services import document_storage
+
+    files = {"file": ("x.txt", io.BytesIO(b"inhalt"), "text/plain")}
+    doc_id = seeded_client.post(
+        "/api/documents", data={"title": "X", "doc_type": "qm_handbuch"}, files=files
+    ).json()["id"]
+
+    storage_key = db_session.query(Document).get(doc_id).storage_key
+    path = document_storage._base_dir() / storage_key
+    assert path.exists(), "Datei sollte nach Upload existieren"
+
+    assert seeded_client.delete(f"/api/documents/{doc_id}").status_code == 204
+    assert not path.exists(), "Datei muss nach Löschung physisch entfernt sein"

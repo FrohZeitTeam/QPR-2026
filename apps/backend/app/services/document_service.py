@@ -84,7 +84,9 @@ def upload_document(
         entity_id=doc.id,
         ip_address=ip_address,
         user_agent=user_agent,
-        payload={"filename": filename, "doc_type": doc_type, "qb_key": qb_key},
+        # Kein Originaldateiname ins (append-only) Audit-Log — kann Patientennamen
+        # enthalten und wäre dann unlöschbar. Nur unkritische Metadaten.
+        payload={"doc_id": doc.id, "doc_type": doc_type, "qb_key": qb_key},
     )
 
     return doc
@@ -99,13 +101,20 @@ def delete_document(
     ip_address: str | None = None,
     user_agent: str | None = None,
 ) -> None:
-    """Soft-Delete eines Dokuments; 404 wenn nicht gefunden oder falscher Tenant."""
+    """Soft-Delete eines Dokuments; 404 wenn nicht gefunden oder falscher Tenant.
+
+    Entfernt die physische Datei aus dem Storage (Art. 17 DSGVO / §84 SGB X) —
+    die Metadaten-Zeile bleibt mit deleted_at als Nachweis erhalten.
+    """
     doc = document_repository.soft_delete(db, org_id, doc_id)
     if doc is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Dokument nicht gefunden",
         )
+
+    # Dateiinhalt physisch löschen (best-effort).
+    document_storage.delete(doc.storage_key)
 
     audit_service.log(
         db,
@@ -153,7 +162,8 @@ def update_document(
         entity_id=doc_id,
         ip_address=ip_address,
         user_agent=user_agent,
-        payload=fields,
+        # Nur Feldnamen, keine Werte (title kann Patientennamen enthalten).
+        payload={"changed_fields": sorted(fields.keys())},
     )
 
     return doc

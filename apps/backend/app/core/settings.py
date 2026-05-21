@@ -14,7 +14,9 @@ class Settings(BaseSettings):
     # Cookies
     access_cookie_name: str = "qpr_access"
     refresh_cookie_name: str = "qpr_refresh"
-    cookie_secure: bool = False
+    # Secure-by-default: Cookies nur über HTTPS. Lokale Dev-Umgebung (HTTP)
+    # setzt COOKIE_SECURE=false explizit (siehe infra/dev/docker-compose.yml).
+    cookie_secure: bool = True
     # "strict" blockt Cross-Site-Requests komplett (sicherer Default). Wenn
     # die Web-App auf einem anderen eTLD+1 als die API läuft, per ENV auf
     # "lax" stellen. "none" braucht zwingend cookie_secure=True.

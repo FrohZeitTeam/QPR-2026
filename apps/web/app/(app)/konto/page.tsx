@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { apiFetch } from "@/lib/api";
 import type { Org, User, OrgUpdateRequest, UserUpdateMe } from "@/lib/types";
+import { roleLabel } from "@/lib/qb-labels";
 
 // ─── Section wrapper ──────────────────────────────────────────────────────────
 
@@ -254,8 +255,8 @@ export default function KontoPage() {
                       </td>
                       <td className="py-2 pr-4 text-gray-600">{m.email}</td>
                       <td className="py-2">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600 capitalize">
-                          {m.role}
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">
+                          {roleLabel(m.role)}
                         </span>
                       </td>
                     </tr>

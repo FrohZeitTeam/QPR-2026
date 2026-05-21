@@ -73,6 +73,24 @@ export function UploadForm({ onUploaded }: UploadFormProps) {
     <div className="bg-white rounded-xl border border-gray-200 p-6">
       <h2 className="text-base font-semibold text-gray-800 mb-4">Dokument hochladen</h2>
 
+      {/* DSGVO-Hinweis */}
+      <div className="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 mb-5 flex items-start gap-3">
+        <svg
+          className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={1.5}
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p className="text-sm text-blue-800">
+          <strong>Hinweis:</strong> Bitte nur prüfungsrelevante Dokumente hochladen.
+          Vermeiden Sie Patientennamen im Dateinamen. Die Verarbeitung erfolgt im Rahmen
+          Ihrer Auftragsverarbeitungs-Vereinbarung.
+        </p>
+      </div>
+
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
           <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">

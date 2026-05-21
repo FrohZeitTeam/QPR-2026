@@ -2,6 +2,8 @@
  * Shared constants for the documents module.
  */
 
+import { QB_LABELS as QB_LABELS_CENTRAL } from "@/lib/qb-labels";
+
 export const DOC_TYPE_LABELS: Record<string, string> = {
   qm_handbuch: "QM-Handbuch",
   hygieneplan: "Hygieneplan",
@@ -18,13 +20,8 @@ export const DOC_TYPE_OPTIONS = Object.entries(DOC_TYPE_LABELS).map(
   ([value, label]) => ({ value, label })
 );
 
-export const QB_LABELS: Record<string, string> = {
-  QB1: "QB 1 – Mobilität",
-  QB2: "QB 2 – Kognition",
-  QB3: "QB 3 – Verhaltensauffälligkeiten",
-  QB4: "QB 4 – Selbstversorgung",
-  QB5: "QB 5 – Behandlungspflege",
-};
+/** Re-export der zentralen QB-Labels für Abwärtskompatibilität. */
+export const QB_LABELS: Record<string, string> = QB_LABELS_CENTRAL;
 
 export const QB_OPTIONS = [
   { value: "QB1", label: "QB 1" },
