@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import Boolean, CheckConstraint, DateTime, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
@@ -68,6 +68,11 @@ class Organization(Base):
 
     # Abmeldung von Lifecycle-/Funnel-Mails (transaktionale Mails sind unberührt).
     lifecycle_opt_out: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+
+    # Personalstamm (Mitarbeitende des Dienstes) — speist Dokumentengenerierung.
+    staff_members = relationship(
+        "StaffMember", cascade="all, delete-orphan", lazy="selectin"
+    )
 
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)

@@ -11,6 +11,7 @@ from app.models.readiness import ReadinessAssessment, ReadinessAnswer, Readiness
 from app.models.org_agreement import OrgAgreement
 from app.models.password_reset_token import PasswordResetToken
 from app.models.email_funnel import EmailFunnelSent
+from app.models.staff_member import StaffMember
 
 __all__ = [
     "Organization",
@@ -29,4 +30,5 @@ __all__ = [
     "OrgAgreement",
     "PasswordResetToken",
     "EmailFunnelSent",
+    "StaffMember",
 ]

@@ -710,6 +710,48 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant
         """Org-Attribut lesen; extra überschreibt DB (Abwärtskompatibilität)."""
         return extra.get(attr) or getattr(org, attr, None)
 
+    def _fmt(dt):
+        return dt.strftime("%d.%m.%Y") if dt else None
+
+    # ── Personalstamm → context['staff'] + Funktionsträger-Ableitung ──────────
+    _FN_LABELS = {
+        "leitung": "Leitung", "stellv_leitung": "Stellv. Leitung",
+        "verantwortliche_fachkraft": "Verantwortliche Fachkraft", "qmb": "QMB",
+        "hygiene_beauftragter": "Hygienebeauftragte:r", "ersthelfer": "Ersthelfer:in",
+        "datenschutzbeauftragter": "Datenschutzbeauftragte:r",
+        "pflegefachkraft": "Pflegefachkraft", "pflegehilfskraft": "Pflegehilfskraft",
+        "betreuungskraft": "Betreuungskraft (§ 53b)", "verwaltung": "Verwaltung",
+    }
+    try:
+        _members = [
+            m for m in (getattr(org, "staff_members", None) or [])
+            if getattr(m, "is_active", True) and getattr(m, "deleted_at", None) is None
+        ]
+    except Exception:
+        _members = []
+    _members = sorted(_members, key=lambda m: ((m.last_name or "").lower(), (m.first_name or "").lower()))
+    staff_rows = [
+        {
+            "name": m.full_name, "first_name": m.first_name, "last_name": m.last_name,
+            "functions": list(m.functions or []),
+            "function_labels": [_FN_LABELS.get(f, f) for f in (m.functions or [])],
+            "qualification": m.primary_qualification,
+            "qualification_date": _fmt(m.qualification_date),
+            "weiterbildung_ue": m.weiterbildung_ue,
+            "additional_qualifications": list(m.additional_qualifications or []),
+            "training_history": list(m.training_history or []),
+            "employment_date": _fmt(m.employment_date),
+            "email": m.email, "phone": m.phone,
+        }
+        for m in _members
+    ]
+
+    def _staff_name(fn: str) -> str | None:
+        return next((r["name"] for r in staff_rows if fn in r["functions"]), None)
+
+    def _staff_qual(fn: str) -> str | None:
+        return next((r["qualification"] for r in staff_rows if fn in r["functions"]), None)
+
     org_ctx = {
         "name": org.name,
         "legal_name": getattr(org, "legal_name", None),
@@ -723,16 +765,18 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant
         "phone": getattr(org, "phone", None),
         "website": getattr(org, "website", None),
         "leitung_label": leitung_label,
-        "leitung_name": leitung_name_resolved,
-        "leitung_qualifikation": leitung_qualifikation_resolved,
+        # Funktionsträger: zuerst Org-Stammdaten/extra, sonst aus Personalstamm.
+        "leitung_name": leitung_name_resolved or _staff_name("leitung"),
+        "leitung_qualifikation": leitung_qualifikation_resolved or _staff_qual("leitung"),
         "leitung_mobil": _g("leitung_mobil"),
-        # Funktionsträger
         "traeger_name": _g("traeger_name") or getattr(org, "manager_name", None),
         "manager_name": getattr(org, "manager_name", None),
-        "stellv_leitung_name": _g("stellv_leitung_name"),
-        "stellv_leitung_qualifikation": _g("stellv_leitung_qualifikation"),
-        "hygiene_beauftragter": _g("hygiene_beauftragter"),
-        "qmb_name": _g("qmb_name"),
+        "stellv_leitung_name": _g("stellv_leitung_name") or _staff_name("stellv_leitung"),
+        "stellv_leitung_qualifikation": _g("stellv_leitung_qualifikation") or _staff_qual("stellv_leitung"),
+        "hygiene_beauftragter": _g("hygiene_beauftragter") or _staff_name("hygiene_beauftragter"),
+        "qmb_name": _g("qmb_name") or _staff_name("qmb"),
+        "verantwortliche_fachkraft": _staff_name("verantwortliche_fachkraft"),
+        "staff": staff_rows,
         "dsb_name": getattr(org, "dsb_name", None),
         "dsb_contact": getattr(org, "dsb_contact", None),
         # Versorgungsprofil
@@ -741,8 +785,6 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant
         "pflegesoftware": _g("pflegesoftware"),
         "pruefteil": org.pruefteil,
     }
-    def _fmt(dt):
-        return dt.strftime("%d.%m.%Y") if dt else None
 
     doc_ctx = {
         "title": tdef.title,
