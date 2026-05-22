@@ -1,0 +1,926 @@
+
+===== 1a S.216 =====
+216
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+Abrechnungsprüfung
+Allgemeine Hinweise
+Die Kriterien jeder Frage sind jeweils mit „ja“ zu beantworten, wenn diese in allen Bereichen 
+vollständig erfüllt sind.
+Soweit sich Sachverhalte für den Prüfbericht nicht eindeutig aus den Ankreuzoptionen der 
+Kriterien ableiten lassen, sind diese im Freitext kurz zu beschreiben. Sind Kriterien durch 
+alternative fachlich gleichwertige Lösungen erfüllt, sind diese Kriterien ebenfalls als voll-
+ständig erfüllt zu bewerten, mit „ja“ zu beantworten und im Freitext zu erläutern. Offen-
+sichtliche Ausnahmefehler in der Planung oder Dokumentation (z. B. fehlendes Handzei-
+chen) führen nicht zu einer negativen Beurteilung des Kriteriums oder der 
+Gesamtbeurteilung des ambulanten Pflegedienstes, da sie bei der versorgten Person keine 
+Auswirkungen haben. 
+Festgestellte Qualitätsdefizite sind im Freitext zu konkretisieren.
+Legende/Antwortoptionen:
+t. n. z.	 = trifft nicht zu 
+
+===== 1a S.217 =====
+217
+A.1 	
+Abrechnungsprüfung von Leistungen nach dem 
+SGB XI
+ja
+nein
+A.1.1
+Liegt für den geprüften Abrechnungszeitraum ein gültiger 
+Pflegevertrag vor?
+Freitext:
+Erläuterung zur Prüffrage A.1.1:
+Das Kriterium ist mit „ja“ zu beantworten, wenn ein schriftlicher vom ambulanten Pflege-
+dienst und von der versorgten Person unterschriebener Vertrag vorliegt, dieser die tatsäch-
+lich zu erbringenden Leistungen enthält und die daraus resultierenden Kosten ausweist. 
+Die Frage ist u. a. mit „nein“ zu beantworten, wenn im Pflegevertrag die aktuell tatsächlich 
+erbrachten Leistungen nicht dargestellt sind oder wenn der Kostenvoranschlag nicht die 
+aktuell zu berechnenden Leistungen umfasst.
+t. n. z.
+A.1.2
+Die Prüfung der Abrechnungen für körperbezogene Pflegemaßnahmen 
+erstreckt sich auf folgenden Zeitraum 
+Geprüfter Abrechnungszeitraum: 
+Freitext:
+Erläuterung zur Prüffrage A.1.2:
+Die Abrechnungsprüfung erfolgt für mindestens sieben Tage, diese beinhalten nach Mög-
+lichkeit ein Wochenende oder zwei Feiertage.
+A.1.3
+Welche Leistungen der körperbezogenen Pflegemaßnahmen wurden für den 
+geprüften Abrechnungszeitraum in Rechnung gestellt?
+ keine
+Freitext:
+Erläuterung zur Prüffrage A.1.3:
+Die in Rechnung gestellten Leistungen sind im Freitext zu beschreiben.
+
+===== 1a S.218 =====
+218
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+A.1.4
+Welche Leistungen der körperbezogenen Pflegemaßnahmen sind für den 
+geprüften Abrechnungszeitraum vereinbart?
+ keine
+Freitext:
+Erläuterung zur Prüffrage A.1.4:
+Die vereinbarten Leistungen sind im Freitext zu beschreiben. Sollte kein gültiger schriftli-
+cher Pflegevertrag vorliegen, ist die Frage nach der Pflegedokumentation und den laut 
+Leistungsnachweisen erbrachten Leistungen für die ausgewählten Betrachtungstage zu 
+beantworten.
+ja
+nein
+t. n. z.
+A.1.5
+Kann nachvollzogen werden, dass die in Rechnung 
+gestellten körperbezogenen Pflegemaßnahmen im 
+geprüften Abrechnungszeitraum erbracht worden sind?
+Wenn nein (Mehrfachnennungen möglich):
+ Leistung gar nicht erbracht
+ Leistung häufiger in Rechnung gestellt als erbracht
+ Andere (ggf. teurere) Leistungen in Rechnung gestellt als erbracht
+ Handzeichenliste, Durchführungsnachweis, Leistungsnachweis, Einsatz-/
+Tourenplan, Dienstplan stimmen nicht überein
+ Pflegedokumentation, Auskunft der versorgten Person, der Pflegeperson bzw. 
+der An- und Zugehörigen stimmen nicht überein
+ Fehlende Handzeichen
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.1.5:
+Das Kriterium ist mit „ja“ zu beantworten, wenn auf der Grundlage der heranzuziehenden 
+abrechnungsprüfungsrelevanten Unterlagen bzw. Informationen die Durchführung der in 
+Rechnung gestellten Leistungen nachvollziehbar ist.
+
+===== 1a S.219 =====
+219
+ja
+nein
+t. n. z.
+A.1.6
+Kann nachvollzogen werden, dass die erbrachten 
+körperbezogenen Pflegemaßnahmen im geprüften 
+Abrechnungszeitraum vertragskonform in Rechnung 
+gestellt worden sind? 
+Wenn nein (Mehrfachnennungen möglich):
+ Abrechnungsausschlüsse missachtet
+ Leistung nicht vollständig erbracht
+ Regelungen zu Hausbesuchspauschalen / Fahrtkosten missachtet
+ Qualifikationsanforderungen unterlaufen
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.1.6:
+Die Frage bezieht sich auf die Regelungen der Rahmenverträge nach § 75 SGB XI einschließ-
+lich Anlagen und die Vergütungsvereinbarung nach § 89 SGB XI. Insbesondere Abrechnungs-
+ausschlüsse, Inhalte der Leistungen im geprüften Abrechnungszeitraum, Hausbesuchspau-
+schalen, Fahrtkostenregelungen, gegebenenfalls Zeitvereinbarungen und Qualifikations‑ 
+anforderungen sind zu beachten.
+t. n. z.
+A.1.7
+Die Prüfung der Abrechnungen für pflegerische Betreuungsmaßnahmen 
+erstreckt sich auf folgenden Zeitraum 
+Geprüfter Abrechnungszeitraum: 
+Freitext:
+Erläuterung zur Prüffrage A.1.7:
+Die Abrechnungsprüfung erfolgt für mindestens sieben Tage, diese beinhalten nach Mög-
+lichkeit ein Wochenende oder zwei Feiertage.
+
+===== 1a S.220 =====
+220
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+A.1.8
+Welche Leistungen der pflegerischen Betreuungsmaßnahmen wurden für den 
+geprüften Abrechnungszeitraum in Rechnung gestellt?
+ keine
+Freitext:
+Erläuterung zur Prüffrage A.1.8:
+Die in Rechnung gestellten Leistungen sind im Freitext zu beschreiben.
+A.1.9
+Welche Leistungen der pflegerischen Betreuungsmaßnahmen sind für den 
+geprüften Abrechnungszeitraum vereinbart?
+ keine
+Freitext:
+Erläuterung zur Prüffrage A.1.9:
+Die vereinbarten Leistungen sind im Freitext zu beschreiben. Sollte kein gültiger schriftli-
+cher Pflegevertrag vorliegen, ist die Frage nach der Pflegedokumentation und den laut 
+Leistungsnachweisen erbrachten Leistungen für den geprüften Abrechnungszeitraum zu 
+beantworten. Zu prüfen ist die Abrechnung von pflegerischen Betreuungsmaßnahmen, die 
+als Sachleistung nach § 36 SGB XI erbracht worden sind. 
+
+===== 1a S.221 =====
+221
+ja
+nein
+t. n. z.
+A.1.10 Kann nachvollzogen werden, dass alle in Rechnung 
+gestellten pflegerischen Betreuungsmaßnahmen im 
+geprüften Abrechnungszeitraum erbracht worden sind?
+Wenn nein (Mehrfachnennungen möglich):
+ Leistung gar nicht erbracht
+ Leistung häufiger in Rechnung gestellt, als erbracht
+ Andere (ggf. teurere) Leistungen in Rechnung gestellt, als erbracht
+ Handzeichenliste, Durchführungsnachweis, Leistungsnachweis, Einsatz-/
+Tourenplan, Dienstplan stimmen nicht überein
+ Pflegedokumentation, Auskunft der versorgten Person, der Pflegeperson bzw. 
+der An- und Zugehörigen stimmen nicht überein
+ Fehlende Handzeichen
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.1.10:
+Das Kriterium ist mit „ja“ zu beantworten, wenn auf der Grundlage der heranzuziehenden 
+abrechnungsprüfungsrelevanten Unterlagen bzw. Informationen die Durchführung der in 
+Rechnung gestellten Leistungen nachvollziehbar ist.
+
+===== 1a S.222 =====
+222
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+ja
+nein
+t. n. z.
+A.1.11 Kann nachvollzogen werden, dass die erbrachten 
+pflegerischen Betreuungsmaßnahmen vertragskonform 
+in Rechnung gestellt worden sind?
+Wenn nein (Mehrfachnennungen möglich):
+ Abrechnungsausschlüsse nicht eingehalten
+ Leistung nicht vollständig erbracht
+ Regelungen zu Hausbesuchspauschalen / Fahrtkosten nicht eingehalten
+ Qualifikationsanforderungen nicht eingehalten
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.1.11:
+Die Frage bezieht sich auf die Regelungen der Rahmenverträge nach § 75 SGB XI einschließ-
+lich Anlagen und die Vergütungsvereinbarung nach § 89 SGB XI. Insbesondere Abrech-
+nungsausschlüsse, Inhalte der Leistungen (Mindestanforderungen eines LK), Qualifikati-
+onsanforderungen (z. B.  Erstbesuch, landesspezifische Regelungen), Hausbesuchs‑ 
+pauschalen, Fahrtkostenregelungen, gegebenenfalls Zeitvereinbarungen und Qualifikati-
+onsvereinbarungen sind zu beachten.
+t. n. z.
+A.1.12 Die Prüfung der Abrechnungen für Hilfen bei der Haushaltsführung 
+erstreckt sich auf folgenden Zeitraum 
+Geprüfter Abrechnungszeitraum: 
+Freitext:
+Erläuterung zur Prüffrage A.1.12:
+Die Abrechnungsprüfung erfolgt für mindestens sieben Tage, diese beinhalten nach Mög-
+lichkeit ein Wochenende oder zwei Feiertage.
+
+===== 1a S.223 =====
+223
+A.1.13 Welche Leistungen der Hilfen bei der Haushaltsführung wurden für den geprüf­
+ten Abrechnungszeitraum in Rechnung gestellt?
+ keine
+Freitext:
+Erläuterung zur Prüffrage A.1.13:
+Die in Rechnung gestellten Leistungen sind im Freitext zu beschreiben.
+A.1.14 Welche Leistungen der Hilfen bei der Haushaltsführung sind für den geprüften 
+Abrechnungszeitraum vereinbart?
+ keine
+Freitext:
+Erläuterung zur Prüffrage A.1.14:
+Die vereinbarten Leistungen sind im Freitext zu beschreiben. Sollte kein gültiger schriftli-
+cher Pflegevertrag vorliegen, ist die Frage nach der Pflegedokumentation und den laut 
+Leistungsnachweisen erbrachten Leistungen für die ausgewählten Betrachtungstage zu 
+beantworten.
+
+===== 1a S.224 =====
+224
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+ja
+nein
+t. n. z.
+A.1.15 Kann nachvollzogen werden, dass die in Rechnung 
+gestellten Hilfen bei der Haushaltsführung im geprüften 
+Abrechnungszeitraum erbracht worden sind?
+Wenn nein (Mehrfachnennungen möglich):
+ Leistung gar nicht erbracht
+ Leistung häufiger in Rechnung gestellt, als erbracht
+ Andere (ggf. teurere) Leistungen in Rechnung gestellt, als erbracht
+ Handzeichenliste, Durchführungsnachweis, Leistungsnachweis, Einsatz-/
+Tourenplan, Dienstplan stimmen nicht überein
+ Pflegedokumentation, Auskunft der versorgten Person, der Pflegeperson bzw. 
+der An- und Zugehörigen stimmen nicht überein
+ Fehlende Handzeichen
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.1.15:
+Das Kriterium ist mit „ja“ zu beantworten, wenn auf der Grundlage der heranzuziehenden 
+abrechnungsprüfungsrelevanten Unterlagen bzw. Informationen die Durchführung der in 
+Rechnung gestellten Leistungen nachvollziehbar ist.
+
+===== 1a S.225 =====
+225
+ja
+nein
+t. n. z.
+A.1.16 Kann nachvollzogen werden, dass die erbrachten Hilfen 
+bei der Haushaltsführung vertragskonform in Rechnung 
+gestellt worden sind?
+Wenn nein (Mehrfachnennungen möglich):
+ Abrechnungsausschlüsse nicht eingehalten
+ Leistung nicht vollständig erbracht
+ Regelungen zu Hausbesuchspauschalen/Fahrtkosten nicht eingehalten
+ Qualifikationsanforderungen nicht eingehalten
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.1.16:
+Die Frage bezieht sich auf die Regelungen der Rahmenverträge nach § 75 SGB XI einschließ-
+lich Anlagen und die Vergütungsvereinbarung nach § 89 SGB XI. Insbesondere Abrech-
+nungsausschlüsse, Inhalte der Leistungen (Mindestanforderungen eines LK), Qualifikati-
+onsanforderungen (z. B.  Erstbesuch, landesspezifische Regelungen), Hausbesuchs‑ 
+pauschalen, Fahrtkostenregelungen, gegebenenfalls Zeitvereinbarungen und Qualifikati-
+onsanforderungen sind zu beachten.
+
+===== 1a S.226 =====
+226
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+A.2 	
+Abrechnungsprüfung von Leistungen der häuslichen 
+Krankenpflege nach § 37 SGB V
+A.2.1 Welche Leistungen nach § 37 SGB V sind für den geprüften Abrechnungszeitraum verordnet 
+und genehmigt worden?
+Pos 
+LV
+Maßnahme
+ggf. Spezifizierung laut 
+Richtlinie
+Häufigkeit
+Dauer
+TT.MM.JJJJ
+X  
+tgl.
+X 
+wtl.
+X 
+mtl. vom
+bis
+ 
+keine
+1
+Anleitung bei 
+der Grundpflege  
+in der Häuslichkeit
+verordnet
+genehmigt
+2
+Ausscheidungen
+verordnet
+ Hilfe beim ­Ausscheiden
+ Kontinenztraining, 
+Toilettentraining
+genehmigt
+ Hilfe beim ­Ausscheiden
+ Kontinenztraining, 
+Toilettentraining
+3
+Ernährung
+verordnet
+ Nahrungs- und 
+Flüssigkeitszufuhr
+ Sondennahrung, 
+Verabreichen von
+genehmigt
+ Nahrungs- und 
+Flüssigkeitszufuhr
+ Sondennahrung, 
+Verabreichen von
+4
+Körperpflege
+verordnet
+ Duschen, Baden, 
+Waschen
+ Pflege einer 
+­Augenprothese
+ Mundpflege als 
+Prophylaxe
+ An- und/oder Auskleiden
+genehmigt
+ Duschen, Baden, 
+Waschen
+ Pflege einer 
+­Augenprothese
+ Mundpflege als 
+Prophylaxe
+ An- und/oder Auskleiden
+
+===== 1a S.227 =====
+227
+A.2.1 Welche Leistungen nach § 37 SGB V sind für den geprüften Abrechnungszeitraum verordnet 
+und genehmigt worden?
+Pos 
+LV
+Maßnahme
+ggf. Spezifizierung laut 
+Richtlinie
+Häufigkeit
+Dauer
+TT.MM.JJJJ
+X  
+tgl.
+X 
+wtl.
+X 
+mtl. vom
+bis
+5
+Hauswirtschaft­
+liche Versorgung
+verordnet
+genehmigt
+6
+Absaugen
+verordnet
+ Obere Luftwege 
+Bronchialtoilette 
+(Bronichallavage)
+genehmigt
+ Obere Luftwege 
+Bronchialtoilette 
+(Bronichallavage)
+7
+Anleitung bei der 
+Behandlungs-
+pflege
+verordnet
+genehmigt
+8
+Beatmungsgerät, 
+Bedienung/
+Überwachung
+verordnet
+genehmigt
+9
+Blasenspülung
+verordnet
+genehmigt
+10
+Blutdruckmessung
+verordnet
+genehmigt
+11
+Blutzucker­
+messung
+verordnet
+genehmigt
+11a
+Interstitielle 
+Glukosemessung
+verordnet
+genehmigt
+12
+Positionswechsel 
+zur Dekubitus­
+behandlung
+verordnet
+genehmigt
+13
+Drainagen, 
+Überprüfen, 
+Versorgen
+verordnet
+genehmigt
+14
+Einlauf/Klistier/ 
+Klysma und 
+digitale End-
+darmausräumung
+verordnet
+genehmigt
+15
+Flüssigkeits­
+bilanzierung
+verordnet
+genehmigt
+
+===== 1a S.228 =====
+228
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+A.2.1 Welche Leistungen nach § 37 SGB V sind für den geprüften Abrechnungszeitraum verordnet 
+und genehmigt worden?
+Pos 
+LV
+Maßnahme
+ggf. Spezifizierung laut 
+Richtlinie
+Häufigkeit
+Dauer
+TT.MM.JJJJ
+X  
+tgl.
+X 
+wtl.
+X 
+mtl. vom
+bis
+16
+Infusionen, i.v.
+verordnet
+genehmigt
+16a
+Infusionen, s.c.
+verordnet
+genehmigt
+17
+Inhalation
+verordnet
+genehmigt
+18
+Injektionen
+verordnet
+ i.v.
+ i.m.
+ s.c.
+genehmigt
+ i.v.
+ i.m.
+ s.c.
+19
+Injektionen, 
+Richten von
+verordnet
+genehmigt
+20
+Instillation
+verordnet
+genehmigt
+21
+Kälteträger, 
+Auflegen von
+verordnet
+genehmigt
+22
+Katheter, 
+Versorgung eines 
+suprapubischen
+verordnet
+genehmigt
+23
+Katheterisierung 
+der Harnblase zur 
+Ableitung des 
+Urins
+verordnet
+genehmigt
+25
+Magensonde, 
+Legen und 
+Wechseln
+verordnet
+genehmigt
+
+===== 1a S.229 =====
+229
+A.2.1 Welche Leistungen nach § 37 SGB V sind für den geprüften Abrechnungszeitraum verordnet 
+und genehmigt worden?
+Pos 
+LV
+Maßnahme
+ggf. Spezifizierung laut 
+Richtlinie
+Häufigkeit
+Dauer
+TT.MM.JJJJ
+X  
+tgl.
+X 
+wtl.
+X 
+mtl. vom
+bis
+26
+Medikamenten-
+gabe (außer 
+Injektionen, 
+Infusionen, 
+Instillationen, 
+Inhalationen)
+verordnet
+ richten
+ verabreichen
+genehmigt
+ richten
+ verabreichen
+26a
+Durchführung der 
+Sanierung von 
+MRSA-Trägern mit 
+gesicherter 
+Diagnose 
+verordnet
+genehmigt
+27
+Perkutane 
+endoskopische 
+Gastrostomie 
+(PEG), Versorgung 
+bei
+verordnet
+genehmigt
+27a
+Psychiatrische 
+häusliche 
+Krankenpflege
+verordnet
+ erarbeiten
+ durchführen
+ entwickeln
+genehmigt
+ erarbeiten
+ durchführen
+ entwickeln
+28
+Stomabehandlung
+verordnet
+genehmigt
+29
+Trachealkanüle, 
+Wechsel und 
+Pflege der Kanüle 
+verordnet
+genehmigt
+30
+Venenkatheter, 
+Pflege des 
+zentralen
+verordnet
+genehmigt
+31
+Wundversorgung 
+einer akuten 
+Wunde
+verordnet
+genehmigt
+
+===== 1a S.230 =====
+230
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+A.2.1 Welche Leistungen nach § 37 SGB V sind für den geprüften Abrechnungszeitraum verordnet 
+und genehmigt worden?
+Pos 
+LV
+Maßnahme
+ggf. Spezifizierung laut 
+Richtlinie
+Häufigkeit
+Dauer
+TT.MM.JJJJ
+X  
+tgl.
+X 
+wtl.
+X 
+mtl. vom
+bis
+31a
+Wundversorgung 
+einer chronischen 
+und schwer 
+heilenden Wunde
+verordnet
+genehmigt
+31b
+An- und Ausziehen 
+von ärztlich 
+verordneten 
+Kompressions-
+strümpfen/ 
+-strumpfhosen der 
+Kompressionsklas-
+sen I bis IV
+Anlegen oder 
+Abnehmen eines 
+Kompressionsver-
+bandes
+verordnet
+genehmigt
+31c
+An- und Ablegen 
+von stützenden 
+und stabilisieren-
+den Verbänden zur 
+unterstützenden 
+Funktionssiche-
+rung der Gelenke 
+z. B. bei Distor-
+sion, Kontusion, 
+Erguss
+verordnet
+genehmigt
+31d
+An- oder Ablegen 
+von ärztlich 
+verordneten 
+Bandagen und 
+Orthesen im 
+Rahmen der 
+Krankenbehand-
+lung
+verordnet
+genehmigt
+Freitext:
+
+===== 1a S.231 =====
+231
+Erläuterung zur Prüffrage A.2.1:
+In der Tabelle sind die Leistungen anzugeben, die für den geprüften Abrechnungszeitraum 
+verordnet und genehmigt waren. 
+Die Spalte „genehmigt“ ist jeweils nur auszufüllen, wenn die genehmigte Leistung bezüglich 
+Inhalt, Häufigkeit oder Dauer von der „verordneten“ Leistung abweicht. Wenn die Geneh-
+migung der Krankenkasse nicht vorliegt, ist dies im Freitext zu vermerken.
+Bezüglich der Position 26 Medikamente (richten oder verabreichen) ist im Freitext anzuge-
+ben, wenn Medikamente über eine Magensonde, über die Atemwege, über die Haut oder 
+Schleimhaut (Einreibung, Bad), zur Behandlung des Mundes oder zur Behandlung der Augen 
+(Augentropfen) verabreicht werden.
+t. n. z.
+A.2.2
+Die Prüfung der Abrechnungen für behandlungspflegerische Maßnahmen 
+erstreckt sich auf folgenden Zeitraum
+Geprüfter Abrechnungszeitraum: 
+Freitext:
+Erläuterung zur Prüffrage A.2.2:
+Die Abrechnungsprüfung erfolgt für mindestens sieben Tage, diese beinhalten nach Mög-
+lichkeit ein Wochenende oder zwei Feiertage.
+t. n. z. ist anzukreuzen, wenn noch keine Leistungen abgerechnet worden sind.
+
+===== 1a S.232 =====
+232
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+ja
+nein
+t. n. z.
+A.2.3
+Kann nachvollzogen werden, dass die in Rechnung 
+gestellten behandlungspflegerischen Maßnahmen im 
+geprüften Abrechnungszeitraum erbracht worden sind? 
+Wenn nein (Mehrfachnennungen möglich):
+ Leistung gar nicht erbracht
+ Leistung häufiger in Rechnung gestellt, als erbracht
+ Andere (ggf. teurere) Leistungen in Rechnung gestellt, als erbracht
+ Handzeichenliste, Beschäftigtennummer, Durchführungsnachweis, Leistungs-
+nachweis, Einsatz-/Tourenplan, Dienstplan stimmen nicht überein
+ Pflegedokumentation, Auskunft der versorgten Person, der Pflegeperson bzw.  
+der An- und Zugehörigen stimmen nicht überein
+ fehlende Handzeichen, Beschäftigtennummer
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.2.3:
+Das Kriterium ist mit „ja“ zu beantworten, wenn auf der Grundlage der heranzuziehenden 
+abrechnungsprüfungsrelevanten Unterlagen bzw. Informationen die Durchführung der in 
+Rechnung gestellten Leistungen nachvollziehbar ist.
+Im Rahmen der Abrechnungsprüfung werden alle von der Kasse genehmigten ärztlich ver-
+ordneten Leistungen geprüft.
+Beispielsweise Medikamentengabe dreimal täglich in Rechnung gestellt, aber nur zweimal 
+täglich erbracht, abends übernehmen An- und Zugehörige oder die bzw. der Versicherte 
+nimmt die Medikamente selber.
+t. n. z. ist anzukreuzen, wenn noch keine Leistungen abgerechnet worden sind.
+
+===== 1a S.233 =====
+233
+ja
+nein
+t. n. z.
+A.2.4
+Kann nachvollzogen werden, dass die erbrachten 
+behandlungspflegerischen Maßnahmen vertragskonform 
+und gemäß der HKP-Richtlinie in Rechnung gestellt 
+worden sind und erforderlich waren?
+Wenn nein (Mehrfachnennungen möglich):
+ Abrechnungsausschlüsse nicht eingehalten
+ Leistung nicht vollständig erbracht
+ Regelungen zu Hausbesuchspauschalen/Fahrtkosten nicht eingehalten
+ Abschlagsregelungen bei zeitgleicher Erbringung von Leistungen nach dem 
+SGB V und dem SGB XI in einem Hausbesuch nicht eingehalten
+ Qualifikationsanforderungen nicht eingehalten
+ Leistung war nicht erforderlich
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.2.4:
+Die Frage bezieht sich auf die Regelungen der Verträge nach § 132a Absatz 4 SGB V ein-
+schließlich Anlagen und die Vergütungsvereinbarung sowie auf die Regelungen der Indivi-
+dualverträge und auf die HKP-Richtlinie (bei einer Dekubitusbehandlung ist laut HKP-Richt-
+linie ein gesonderter Verbandswechsel nicht verordnungsfähig).
+Insbesondere Abrechnungsausschlüsse, Inhalte der Leistungen (Mindestanforderungen), 
+Qualifikationsanforderungen (z. B. Erbringung bestimmter behandlungspflegerischer Maß-
+nahmen durch Pflegefachpersonen), Hausbesuchspauschalen (z. B. Abschläge für mehrere 
+Personen im Haushalt / in Wohngemeinschaften / im betreuten Wohnen), Abschlagsregelun-
+gen bei zeitgleicher Erbringung von Leistungen nach dem SGB V und dem SGB XI in einem 
+Hausbesuch, Fahrtkostenregelungen und gegebenenfalls Zeitvereinbarungen sind zu beach-
+ten. Weiterhin ist zu beachten, ob der die Verordnung auslösende Sachverhalt im geprüften 
+Abrechnungszeitraum vorlag (z. B. bei einer Wundversorgung der Wunde) und die die ärzt-
+liche Verordnung konkretisierenden ärztlichen Vorgaben (z. B. Medikamentenplan) mit den 
+abgerechneten Leistungen übereinstimmen (z. B. Häufigkeit der Medikamentengabe).
+Es ist nicht Aufgabe der Prüferin bzw. des Prüfers festzustellen, ob eine im Haushalt lebende 
+Person die Leistungen durchführen kann. Diese Feststellung obliegt der verordnenden Ver-
+tragsärztin bzw. dem verordnenden Vertragsarzt. Es geht ebenfalls nicht um die Frage der 
+ärztlichen Indikation.
+Die Frage bezieht sich nur auf tatsächlich erbrachte behandlungspflegerische Maßnahmen.
+t. n. z. ist anzukreuzen, 
+	
+→wenn noch keine Leistungen abgerechnet worden sind,
+	
+→bei Leistungen, die gar nicht erbracht worden sind.
+
+===== 1a S.234 =====
+234
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+t. n. z.
+A.2.5
+Die Prüfung der Abrechnungen für Maßnahmen der Grundpflege und 
+hauswirtschaftlichen Versorgung nach § 37 Absatz 1, Absatz 1a SGB V 
+erstreckt sich auf folgenden Zeitraum 
+Geprüfter Abrechnungszeitraum: 
+Freitext:
+Erläuterung zur Prüffrage A.2.5:
+Die Abrechnungsprüfung erfolgt für mindestens sieben Tage, diese beinhalten nach Mög-
+lichkeit ein Wochenende oder zwei Feiertage.
+t. n. z. ist anzukreuzen, wenn noch keine Leistungen abgerechnet worden sind
+ja
+nein
+t. n. z.
+A.2.6
+Kann nachvollzogen werden, dass alle Maßnahmen der 
+Grundpflege und hauswirtschaftlichen Versorgung nach 
+§ 37 Absatz 1, Absatz 1a SGB V erbracht, vertragskon­
+form, gemäß HKP-Richtlinie und nicht parallel zu 
+körperbezogenen Pflegemaßnahmen und Hilfen bei der 
+Haushaltsführung nach § 36 SGB XI in Rechnung 
+gestellt worden sind?
+Wenn nein (Mehrfachnennungen möglich):
+ Grundpflege nicht nachvollziehbar erbracht
+ Grundpflege nicht vertragskonform oder nicht gemäß HKP-Richtlinie erbracht
+ Grundpflege parallel zu Leistungen nach § 36 SGB XI erbracht
+ hauswirtschaftliche Versorgung nicht nachvollziehbar erbracht
+ hauswirtschaftliche Versorgung nicht vertragskonform oder nicht gemäß 
+HKP-Richtlinie erbracht
+ hauswirtschaftliche Versorgung parallel zu Leistungen nach § 36 SGB XI 
+erbracht
+ Sonstige Gründe. Welche?:
+Freitext:
+
+===== 1a S.235 =====
+235
+Erläuterung zur Prüffrage A.2.6:
+Wenn in die Qualitätsprüfung einbezogene Personen mindestens köperbezogene Pflege-
+maßnahmen nach § 36 SGB XI erhalten, können aufgrund des Vorrangs der Leistungen nach 
+§ 37 Absatz 1 SGB V vor den Sachleistungen nach § 36 SGB XI in der Regel Maßnahmen 
+nach § 37 Absatz 1, Absatz 1a SGB V nur retrospektiv in die Betrachtung einbezogen werden.
+Im Rahmen der Abrechnungsprüfung werden alle von der Kasse genehmigten ärztlich ver-
+ordneten Leistungen geprüft. Zu berücksichtigen sind bei der Frage Regelungen der Verträge 
+nach § 132a Absatz 4 SGB V einschließlich Anlagen, Vergütungsvereinbarungen, Individu-
+alverträge und die HKP-Richtlinie. Insbesondere Abrechnungsausschlüsse, Inhalte der Leis-
+tungen (Mindestanforderungen), Hausbesuchspauschalen, Fahrtkostenregelungen und 
+gegebenenfalls Zeitvereinbarungen sind zu beachten. Liegen bei der Prüfung einer privat 
+versicherten Person keine gleichartigen, für die Abrechnungsprüfung relevanten Vertrags-
+unterlagen zwischen dem Pflegedienst und der jeweiligen privaten Krankenversicherung 
+vor, kann die Frage nicht beantwortet werden.
+Nach § 34 Absatz 2 SGB XI ruht der Leistungsanspruch auf Leistungen bei häuslicher Pflege, 
+soweit im Rahmen des Anspruchs der häuslichen Krankenpflege nach § 37 SGB V auch 
+Anspruch auf Grundpflege oder hauswirtschaftliche Versorgung besteht. Die Leistungen 
+nach § 37 Absatz 1 SGB V gehen demnach den Leistungen nach § 36 SGB XI vor. Die paral-
+lele Abrechnung von Grundpflege und hauswirtschaftlicher Versorgung als Sachleistung 
+nach § 36 SGB XI und nach § 37 Absatz 1 SGB V (Krankenhausvermeidungspflege) für einen 
+gleichen Zeitraum ist nicht zulässig. Dies ist bei der Beantwortung der Frage zu beachten.
+Das Kriterium ist mit „ja“ zu beantworten, wenn auf der Grundlage der heranzuziehenden 
+abrechnungsprüfungsrelevanten Unterlagen bzw. Informationen die Durchführung der in 
+Rechnung gestellten Leistungen nachvollziehbar ist, die Leistungen vertragskonform und 
+gemäß HKP-Richtlinie und nicht parallel zu Leistungen nach § 36 SGB XI in Rechnung 
+gestellt worden sind.
+Das Kriterium ist mit „nein“ zu beantworten, wenn 
+	
+→Leistungen gar nicht erbracht worden sind,
+	
+→Leistungen häufiger in Rechnung gestellt worden sind, als erbracht,
+	
+→andere (ggf. teurere) Leistungen in Rechnung gestellt worden sind, als erbracht,
+	
+→Diskrepanzen zwischen Handzeichenliste, Durchführungsnachweis, Leistungsnach-
+weis, Einsatz-/Tourenplan, Dienstplan bestehen,
+	
+→Diskrepanzen zwischen Pflegedokumentation, Auskunft der versorgten Person, der 
+Pflegeperson bzw. der An- und Zugehörigen bestehen,
+	
+→Handzeichen fehlen,
+	
+→Leistungen unter Missachtung vertraglicher Grundlagen oder der HKP-Richtlinien in 
+Rechnung gestellt worden sind,
+	
+→Leistungen parallel zu Leistungen nach § 36 SGB XI in Rechnung gestellt worden sind.
+t. n. z. ist anzukreuzen, wenn noch keine Leistungen abgerechnet worden sind.
+
+===== 1a S.236 =====
+236
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+A.3 	
+Abrechnungsprüfung von Leistungen der 
+außerklinischen Intensivpflege nach § 37c SGB V
+A.3.1
+Verordnete und genehmigte Leistung der außerklinischen Intensivpflege nach 
+§ 37c SGB V
+verordnet
+genehmigt
+Zeitraum
+vom
+bis
+Stunden
+TT.MM.JJJJ
+TT.MM.JJJJ
+Tage pro Woche
+t. n. z.
+A.3.2
+Die Prüfung der Abrechnungen für außerklinische Intensivpflege 
+erstreckt sich auf folgenden Zeitraum
+Geprüfter Abrechnungszeitraum: 
+Freitext:
+
+===== 1a S.237 =====
+237
+ja
+nein
+t. n. z.
+A.3.3
+Kann nachvollzogen werden, dass die in Rechnung 
+gestellten Leistungen der außerklinischen Intensiv­
+pflege im geprüften Abrechnungszeitraum erbracht 
+worden sind?
+Wenn nein (Mehrfachnennungen möglich):
+ Leistung gar nicht erbracht
+ Leistung nicht für die verordnete und genehmigte Anzahl an Stunden pro 
+Tag erbracht
+ Leistung nicht für die verordnete und genehmigte Anzahl an Tagen pro 
+Woche erbracht
+ andere Leistungen als außerklinische Intensivpflege erbracht
+ Handzeichenliste, Beschäftigtennummer, Durchführungsnachweis, Leistungs-
+nachweis, Einsatz-/Tourenplan, Dienstplan stimmen nicht überein
+ Pflegedokumentation, Auskunft der versorgten Person, der Pflegeperson 
+bzw. der An- und Zugehörigen stimmen nicht überein
+ fehlende Handzeichen, Beschäftigtennummer
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.3.3:
+t. n. z. ist anzukreuzen, wenn die Leistung in der stationären Pflegeeinrichtung oder Ein-
+richtung der Eingliederungshilfe erbracht wird (§ 37c Absatz 2 Nummer 1 und 2 SGB V).
+
+===== 1a S.238 =====
+238
+QPR ambulante Pflege Teil 1a | Anlage 1: Prüfbogen A – Personenbezogene Versorgung
+ja
+nein
+t. n. z.
+A.3.4
+Kann nachvollzogen werden, dass die erbrachte 
+außerklinische Intensivpflege vertragskonform gemäß 
+§ 132l Absatz 5 SGB V und gemäß der AKI-Richtlinie 
+in Rechnung gestellt worden sind und erforderlich 
+waren? 
+Wenn nein (Mehrfachnennungen möglich):
+ Qualifikationsanforderungen nicht eingehalten
+ Leistung war nicht erforderlich
+ Sonstige Gründe. Welche?:
+Freitext:
+Erläuterung zur Prüffrage A.3.4:
+Bezüglich der Qualifikationsanforderungen ist bei der versorgten Person zu prüfen, ob diese 
+vertragskonform sind.
+A.4
+Sonstige Hinweise zur Abrechnungsprüfung
+Freitext:
+Erläuterung zur Prüffrage A.4:
+Bei dieser Prüffrage kann die Prüferin bzw. der Prüfer sonstige Hinweise zur Abrechnungs-
+prüfung im Freitext geben, die sich nicht durch die vorherigen Fragen zuordnen lassen.
+
+===== 1a S.239 =====
+239

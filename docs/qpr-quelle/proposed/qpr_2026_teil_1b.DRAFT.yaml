@@ -1,0 +1,195 @@
+# =============================================================================
+# QPR Teil 1b — Ambulante Betreuungsdienste — KATALOG-ENTWURF (DRAFT)
+# =============================================================================
+# Inhaltlich neu gefasst auf Basis von docs/qpr-quelle/QPR-1b-Wissensbasis.md.
+# Schema identisch zu apps/backend/seed/checklists/qpr_2026_teil_1b.yaml.
+#
+# WICHTIGSTER UNTERSCHIED zur bisherigen (falschen) 1b-Seed-Struktur:
+#   1b ist DEUTLICH SCHLANKER als 1a (KEIN Trigger-Mechanismus; alle Aspekte
+#   werden geprüft). Es gibt nur DREI Qualitätsbereiche:
+#     QB1  Unabhängig und abhängig von vereinbarten Leistungen (1.1-1.4) -> A-D
+#     QB2  Sonstige Qualitätsaspekte (2.1-2.2)                           -> KEIN Score (Freitext)
+#     QB3  Einrichtungsbezogene Qualitätsaspekte (3.1-3.3)               -> binär ja/nein
+#   Die alte 1b-Struktur (QB1/QB2/QB4/QB5 mit 1a-ähnlichen Aspekten) wird
+#   NICHT übernommen.
+#
+# Modell-Hinweis: qb_key ist auf ('QB1'..'QB5') beschränkt -> die echten
+#   1b-Bereiche QB1/QB2/QB3 passen direkt; QB4/QB5 entfallen in 1b.
+#
+# Codes:
+#   aspect_code = offizieller Aspekt-Code (z. B. "QB1.1")
+#   item_code   = Leitfrage-Nummer (z. B. "QB1.1.1")
+#   text        = Leitfrage (verbatim/nah)
+#   help_text   = bewertungsrelevante Kriterien (komprimiert)
+#   evidence_hint = Informationsgrundlage
+# Unsichere Stellen mit "# [?] ..." markiert.
+# =============================================================================
+
+pruefteil: "1b"
+version: "2026.2"            # [?] neue Version statt In-place-Edit der 2026.1
+valid_from: "2026-07-01"
+qbs:
+  # ===========================================================================
+  - qb_key: "QB1"
+    qb_title: "Unabhängig und abhängig von vereinbarten Leistungen zu prüfende Qualitätsaspekte"
+    # A-D-Bewertung je Aspekt; ALLE Aspekte werden geprüft (kein Trigger).
+    aspects:
+      - aspect_code: "QB1.1"
+        aspect_title: "Aufnahmemanagement"
+        items:
+          - item_code: "QB1.1.1"
+            text: "Ist ein strukturiertes Vorgehen bei der Informationssammlung mit anschließender Planung/Vereinbarung erkennbar? Wurden individuelle Einschränkungen, Ressourcen und Fähigkeiten erfasst?"
+            help_text: "Nur bearbeiten, wenn die Person in den letzten 6 Monaten neu aufgenommen oder stationär im Krankenhaus war (nicht bei geplantem KH-Aufenthalt <= 2 Tage ohne OP). C: wichtige Infos (KH-Aufenthalte, Beeinträchtigungen, Ressourcen) nicht erfasst und nicht in die Planung eingeflossen. D: dadurch Diskontinuität der Versorgung oder vereinbarte Maßnahmen nicht durchgeführt."
+            evidence_hint: "Befragung versorgte Person/An-/Zugehörige; Betreuungsdokumentation"
+          - item_code: "QB1.1.2"
+            text: "Wurden die versorgte Person bzw. An- und Zugehörige (inkl. Bevollmächtigte) zu ihrer Sichtweise bei Informationssammlung und Planung befragt?"
+            help_text: "Gelegenheit zur Äußerung von Wünschen/Bedürfnissen und Eingang der Perspektive in die Planung. B: einzelne Infos fehlen, aber nachvollziehbar angemessen reagiert."
+            evidence_hint: "Befragung versorgte Person/An-/Zugehörige; Betreuungsdokumentation"
+      - aspect_code: "QB1.2"
+        aspect_title: "Erfassung von und Reaktion auf Risiken und Gefahren"
+        items:
+          - item_code: "QB1.2.1"
+            text: "Wurden offenkundige Risiken und Gefahren in der Betreuungssituation erkannt?"
+            help_text: "'Offenkundig' = ohne gesonderte Assessmentschritte wahrnehmbar (gesundheits-, verhaltens-, umgebungsbedingt). C: offenkundige Risiken nicht erkannt und somit nicht berücksichtigt."
+            evidence_hint: "Beobachtung beim Hausbesuch; Kommunikation/Befragung; Betreuungsdokumentation"
+          - item_code: "QB1.2.2"
+            text: "Wurden vorliegende Risiken und Gefahren bei der Betreuungs- bzw. Maßnahmenplanung berücksichtigt?"
+            help_text: "Ggf. Anpassung der Planung an erkannte Risiken."
+            evidence_hint: "Betreuungsdokumentation; Maßnahmenplanung"
+          - item_code: "QB1.2.3"
+            text: "Wurden der Person bzw. An- und Zugehörigen Risiken/Gefahren und Vermeidungsmöglichkeiten aufgezeigt?"
+            help_text: "A: auch wenn Risiken erkannt + informiert wurden, die Person/An-/Zugehörige aber keine Konsequenzen zogen. D: nicht aufmerksam gemacht und keine Unterstützung aufgezeigt, z. B. dadurch vermeidbares Sturzereignis."
+            evidence_hint: "Kommunikation/Befragung; Betreuungsdokumentation"
+      - aspect_code: "QB1.3"
+        aspect_title: "Erfassung von und Reaktion auf Anzeichen einer Destabilisierung der Versorgungssituation"
+        items:
+          - item_code: "QB1.3.1"
+            text: "Wurden offenkundige Anzeichen einer Überforderung des Hilfenetzes, abnehmender Versorgungsbereitschaft oder abnehmender Selbstpflegefähigkeit erkannt?"
+            help_text: "'Offenkundig' = ohne gesonderte Assessmentschritte wahrnehmbar. C: offenkundige Anzeichen nicht erkannt, keine Aktivitäten zur Verhinderung erkennbar. D: Anzeichen nicht erkannt und keine ausreichende Versorgung mehr (z. B. keine ausreichenden Lebensmittel, keine bedarfsgerechte Körperpflege)."
+            evidence_hint: "Wahrnehmung im Auftrag; Gespräch/Befragung; Betreuungsdokumentation"
+          - item_code: "QB1.3.2"
+            text: "Wurde im Gespräch auf die Möglichkeit einer Destabilisierung hingewiesen und wurden Gegenmaßnahmen aufgezeigt?"
+            help_text: "A: auch bei erkannten Anzeichen samt Hinweis/Angebot ohne Konsequenz durch die Person. Z. B. Hinweis auf teilstationäre Angebote, Entlastung der An-/Zugehörigen."
+            evidence_hint: "Gespräch/Befragung; Betreuungsdokumentation"
+      - aspect_code: "QB1.4"
+        aspect_title: "Unterstützung bei der Gestaltung des Alltagslebens sowie bei der Aufrechterhaltung und Förderung sozialer Kontakte"
+        items:
+          - item_code: "QB1.4.1"
+            text: "Sind die Interessen an Aktivitäten und die Gewohnheiten der Person bekannt?"
+            help_text: "Einschätzung individueller Gewohnheiten + bekannte Fördermöglichkeiten sozialer Kontakte. B: keine/lückenhafte Doku-Hinweise, aber aus anderen Infos nachvollziehbar, dass Bedürfnisse bekannt sind."
+            evidence_hint: "Einschätzung/Befragung der Person bzw. An-/Zugehörigen; Betreuungsdokumentation"
+          - item_code: "QB1.4.2"
+            text: "Wurde bei Bedarf eine individuelle Tagesstrukturierung erarbeitet und bei der Umsetzung unterstützt?"
+            help_text: "Tagesstrukturierung nur erwartbar, wenn Bedürfnis formuliert und Bestandteil des Auftrags. C: Planung erarbeitet, aber nur mündlich (nicht schriftlich fixiert); oder keine Reflexion/Überprüfung; oder Bedürfnisse nicht bekannt. D: Planung ohne Bezug zu Bedürfnissen."
+            evidence_hint: "Betreuungsdokumentation; Befragung; Beobachtung"
+          - item_code: "QB1.4.3"
+            text: "Erfolgt eine Unterstützung bei bedürfnisgerechten Beschäftigungen und bei der Pflege sozialer Kontakte?"
+            help_text: "Betreuungsmaßnahmen dienen der Kommunikation/sozialen Kontakten/Alltagsgestaltung. D: gewünschte Aktivitäten werden mangels Unterstützung regelmäßig nicht durchgeführt."
+            evidence_hint: "Betreuungsdokumentation; Befragung; Beobachtung"
+
+  # ===========================================================================
+  - qb_key: "QB2"
+    qb_title: "Sonstige Qualitätsaspekte in der personenbezogenen Prüfung"
+    # [?] KEINE standardisierte Bewertung (kein A-D). Nur Auffälligkeiten als
+    #     Freitext (Gesprächs-/Beratungsanlass). Modell kennt diese
+    #     Unterscheidung bislang nicht (siehe Katalog-Mapping.md).
+    aspects:
+      - aspect_code: "QB2.1"
+        aspect_title: "Zusammenarbeit mit An- und Zugehörigen"
+        items:
+          - item_code: "QB2.1.1"
+            text: "Wurden Gespräche mit An- und Zugehörigen über die Versorgungssituation geführt?"
+            help_text: "Intention ausdrücklich KEINE Defizitsuche/kritische Bewertung, sondern fachlicher Austausch; Auffälligkeiten können Beratungsanlass im Abschlussgespräch sein. Freitext, kein Score."
+            evidence_hint: "Gespräch/Austausch zwischen Prüfdienst und Betreuungsdienst; Beobachtungen in den Haushalten"
+          - item_code: "QB2.1.2"
+            text: "Wurden feste Vereinbarungen zur gemeinsamen Gestaltung getroffen?"
+            help_text: "Z. B. Vereinbarungen über Zuständigkeit/Aufgabenverteilung/Maßnahmen während Abwesenheit. Erfassung als Auffälligkeit, ohne Bewertung."
+            evidence_hint: "Gespräch mit dem Betreuungsdienst; Beobachtungen"
+          - item_code: "QB2.1.3"
+            text: "Wurde auf die Wünsche der An- und Zugehörigen eingegangen?"
+            help_text: "Ob An-/Zugehörige ihre Vorstellungen darlegen konnten und ob/warum diesen entsprochen wurde. Freitext, kein Score."
+            evidence_hint: "Gespräch mit dem Betreuungsdienst; Beobachtungen"
+      - aspect_code: "QB2.2"
+        aspect_title: "Erfassung von und Reaktion auf Anzeichen von Gewalt, Vernachlässigung, Unterversorgung"
+        items:
+          - item_code: "QB2.2.1"
+            text: "Wurden mögliche Anzeichen von Gewalt, Vernachlässigung, Missbrauch oder Unterversorgung wahrgenommen?"
+            help_text: "Im Mittelpunkt steht NICHT die Qualitätsbewertung, sondern die gemeinsame Beratung möglicher Handlungsstrategien. Anzeichen körperlicher/psychischer Misshandlung, Vernachlässigung, vermeidbarer Einschränkungen der Freiheit/Autonomie. Freitext, kein Score."
+            evidence_hint: "Gespräch mit Mitarbeitenden des Dienstes"
+          - item_code: "QB2.2.2"
+            text: "Wie wurde reagiert bzw. welche Maßnahmen wurden ergriffen?"
+            help_text: "Ob/welche Reaktionen erfolgten. Erfassung als Beratungsanlass."
+            evidence_hint: "Gespräch mit Mitarbeitenden des Dienstes"
+          - item_code: "QB2.2.3"
+            text: "Welche Fragen oder Unsicherheiten im Umgang damit bestehen?"
+            help_text: "Ggf. Aufgreifen im Abschlussgespräch (keine umfangreiche Gewalt-Beratung vorgesehen; ggf. Verweis auf weitere Hilfs-/Beratungsstellen). Zusätzlich am Bogenende 'Allgemeine Anmerkungen zur Prüfung' (Freitext)."
+            evidence_hint: "Gespräch mit Mitarbeitenden des Dienstes"
+
+  # ===========================================================================
+  - qb_key: "QB3"
+    qb_title: "Einrichtungsbezogene Qualitätsaspekte: Qualitätsmanagement und Hygiene"
+    # [?] Prüfbogen B, einrichtungsbezogen. Binäre Bewertung (ja/nein; bei 3.1
+    #     ggf. 't. n. z.'). Zu jeder mit 'nein' beantworteten Frage Erläuterung
+    #     verpflichtend. Keine A/B/C/D-Skala (Modell-Lücke, s. Mapping).
+    aspects:
+      - aspect_code: "QB3.1"
+        aspect_title: "Internes Qualitätsmanagement und Behebung von Qualitätsdefiziten"
+        items:
+          - item_code: "QB3.1.1"
+            text: "Werden geeignete Maßnahmen im Rahmen des internen QM durchgeführt, um Qualitätsdefizite zu identifizieren?"
+            help_text: "Binär ja/nein/t.n.z. Regelhafte Verfahren (Fallbesprechungen, Visiten, interne Audits, Kennzahlen). Zu jedem 'nein' Erläuterung verpflichtend."
+            evidence_hint: "Prüfergebnisse vergangener externer Prüfungen; Ergebnisse des internen QM; Gespräch mit Mitarbeitenden"
+          - item_code: "QB3.1.2"
+            text: "Werden geeignete Maßnahmen eingeleitet, um identifizierte Qualitätsprobleme zu beheben?"
+            help_text: "Ob bei Problemen Behebungsmaßnahmen durchgeführt wurden."
+            evidence_hint: "QM-Dokumente; Gespräch mit Mitarbeitenden"
+          - item_code: "QB3.1.3"
+            text: "Sind die Mitarbeiterinnen und Mitarbeiter in Verfahren zur Identifizierung von Qualitätsproblemen einbezogen?"
+            help_text: "Im Gespräch mit Mitarbeitenden klären, ob/in welcher Form einbezogen und bekannt."
+            evidence_hint: "Gespräch mit Mitarbeitenden; QM-Dokumente"
+          - item_code: "QB3.1.4"
+            text: "Werden Maßnahmen zur Qualitätssicherung evaluiert?"
+            help_text: "[?] Tabellenfassung verkürzt, Erläuterung vollständig; Originalformulierung 'Maßnahmen von Qualitätsdefiziten' sprachlich unklar (mögliches OCR-Artefakt). Systematische Wirkungsprüfung."
+            evidence_hint: "QM-Dokumente; Gespräch mit Mitarbeitenden"
+      - aspect_code: "QB3.2"
+        aspect_title: "Hygiene"
+        items:
+          - item_code: "QB3.2.1"
+            text: "Liegt ein für einen ambulanten Betreuungsdienst spezifischer Hygieneplan vor (Basishygiene und risikobewertungsbasierte Maßnahmen)?"
+            help_text: "Binär ja/nein. [?] Kein 't. n. z.' im Originaltext. Plan vorhanden + bekannt + angewandt."
+            evidence_hint: "Hygienepläne/Verfahrensweisen; Befragung Mitarbeitende (Bekanntheit/Anwendung)"
+          - item_code: "QB3.2.2"
+            text: "Entsprechen die Inhalte den relevanten Aspekten der Basis- und Händehygiene gemäß KRINKO-Empfehlungen beim Robert Koch-Institut?"
+            help_text: "Einklang mit den aktuellen KRINKO-Empfehlungen (RKI)."
+            evidence_hint: "Hygienepläne; fachlicher Maßstab KRINKO (aktuelle Fassung)"
+          - item_code: "QB3.2.3"
+            text: "Stehen die notwendigen Hilfsmittel zur Verfügung (Desinfektionsmittel, Handschuhe, Schutzkleidung)?"
+            help_text: "[?] Im Original ohne eigenen Erläuterungstext. Verfügbarkeit per Begehung/Inaugenscheinnahme."
+            evidence_hint: "Begehung/Inaugenscheinnahme (Verfügbarkeit Hilfsmittel)"
+          - item_code: "QB3.2.4"
+            text: "Wird die Durchführung innerbetrieblicher Verfahrensweisen regelmäßig überprüft?"
+            help_text: "Regelmäßige Überprüfung im Rahmen des internen QM."
+            evidence_hint: "Hygienepläne; Befragung Mitarbeitende; QM-Dokumente"
+      - aspect_code: "QB3.3"
+        aspect_title: "Qualifikation der und Aufgabenwahrnehmung durch die verantwortliche Fachkraft"
+        items:
+          - item_code: "QB3.3.1"
+            text: "Verfügen die verantwortliche Fachkraft und die Stellvertretung über die notwendige Qualifikation und Erfahrung?"
+            help_text: "Binär ja/nein. [?] Kein 't. n. z.' im Originaltext; zu Fragen 1-3 nur gemeinsamer Hinweis auf Maßstäbe/Grundsätze nach § 113 SGB XI (aktuelle Fassung), keine Einzel-Erläuterungen. Informationserfassung: wöchentlicher Stundenumfang (gesamt und in der Betreuung)."
+            evidence_hint: "Qualifikationsnachweise; § 113 SGB XI"
+          - item_code: "QB3.3.2"
+            text: "Steht die verantwortliche Fachkraft in einem sozialversicherungspflichtigen Beschäftigungsverhältnis?"
+            help_text: "Nachweis sozialversicherungspflichtiges Beschäftigungsverhältnis."
+            evidence_hint: "Nachweis sozialversicherungspflichtiges Beschäftigungsverhältnis"
+          - item_code: "QB3.3.3"
+            text: "Steht die stellvertretende Fachkraft in einem sozialversicherungspflichtigen Beschäftigungsverhältnis?"
+            help_text: "Nachweis sozialversicherungspflichtiges Beschäftigungsverhältnis der Stellvertretung."
+            evidence_hint: "Nachweis sozialversicherungspflichtiges Beschäftigungsverhältnis"
+          - item_code: "QB3.3.4"
+            text: "Verfügt die verantwortliche Fachkraft über genügend Zeit für ihre Aufgaben?"
+            help_text: "Zeitliche Ressourcen vor dem Hintergrund der Dienstgröße (Anzahl Personen/Beschäftigte, Einzugsgebiet); keine festgeschriebenen Größenordnungen."
+            evidence_hint: "Organisationsunterlagen; Stundenangaben; Gespräch mit Mitarbeitenden"
+          - item_code: "QB3.3.5"
+            text: "Sorgt die verantwortliche Fachkraft im Rahmen ihrer Möglichkeiten für fachgerechte Planung, Durchführung und Evaluation der Betreuungsmaßnahmen?"
+            help_text: "[?] Tabellen- vs. Erläuterungsfassung weichen ab. Systematische Herangehensweise; Beobachtungen aus der personenbezogenen Prüfung heranziehbar (Querverbindung Einrichtungs-/Personenebene)."
+            evidence_hint: "Organisationsunterlagen; Beobachtungen aus der personenbezogenen Prüfung"
