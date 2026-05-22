@@ -131,7 +131,8 @@ class TestOrgExport:
         # sha256 ist OK (kein Inhalt, nur Hash)
         for doc in body["documents"]:
             assert "sha256" in doc
-            assert "storage_key" in doc
+            # storage_key wird NICHT exportiert (internes Implementierungsdetail)
+            assert "storage_key" not in doc
 
     def test_export_contains_event(self, client, onboarded_org):
         """Angelegtes Event erscheint im Export."""
@@ -293,7 +294,7 @@ class TestOrgDelete:
         # User ist deaktiviert → Login schlägt fehl
         assert login_resp.status_code in (401, 403), login_resp.text
 
-    def test_document_file_physically_deleted(self, client, onboarded_org, tmp_path, monkeypatch):
+    def test_document_file_physically_deleted(self, client, onboarded_org, db_session, tmp_path, monkeypatch):
         """Die Datei auf der Platte wird physisch entfernt."""
         import app.services.document_storage as storage_mod
         import app.core.settings as settings_mod
@@ -309,11 +310,11 @@ class TestOrgDelete:
         assert up.status_code == 201, up.text
         doc_id = up.json()["id"]
 
-        # storage_key über Export ermitteln (nicht im DocumentResponse-Schema)
-        export = client.get("/api/org/export").json()
-        docs = [d for d in export["documents"] if d["id"] == doc_id]
-        assert docs, "Dokument muss im Export erscheinen"
-        storage_key = docs[0]["storage_key"]
+        # storage_key direkt aus der DB holen (nicht mehr im Export enthalten)
+        from app.models.document import Document as DocModel
+        db_doc = db_session.get(DocModel, doc_id)
+        assert db_doc is not None, "Dokument muss in der DB sein"
+        storage_key = db_doc.storage_key
 
         # Pfad berechnen
         base = tmp_path
@@ -491,7 +492,7 @@ class TestStorageEncryption:
         assert result == content
 
     def test_upload_download_via_api_with_encryption(
-        self, client, onboarded_org, tmp_path, fernet_key, monkeypatch
+        self, client, onboarded_org, db_session, tmp_path, fernet_key, monkeypatch
     ):
         """Ende-zu-Ende: Upload + Download via API funktioniert mit Verschlüsselung."""
         import app.services.document_storage as storage_mod
@@ -508,11 +509,12 @@ class TestStorageEncryption:
         doc = up.json()
         doc_id = doc["id"]
 
-        # storage_key über Export ermitteln (nicht im DocumentResponse-Schema)
-        export = client.get("/api/org/export").json()
-        matching = [d for d in export["documents"] if d["id"] == doc_id]
-        assert matching, "Dokument muss im Export erscheinen"
-        storage_key = matching[0]["storage_key"]
+        # storage_key direkt aus der DB holen (nicht mehr im Export enthalten)
+        from app.models.document import Document as DocModel
+        db_session.expire_all()
+        db_doc = db_session.get(DocModel, doc_id)
+        assert db_doc is not None, "Dokument muss in der DB sein"
+        storage_key = db_doc.storage_key
 
         # Auf Platte ist es verschlüsselt
         file_path = tmp_path / storage_key

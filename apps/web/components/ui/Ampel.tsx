@@ -39,7 +39,7 @@ const AMPEL_CONFIG: Record<
 interface AmpelBadgeProps {
   /** Ampel status value from the API */
   value: AmpelValue;
-  /** Optional percentage score (0–100) */
+  /** Optional score as returned by the API (float 0–1). Displayed as percentage. */
   score?: number | null;
   /** Badge size variant */
   size?: "sm" | "md" | "lg";
@@ -73,7 +73,7 @@ export function AmpelBadge({
       <span className={`rounded-full flex-shrink-0 ${dotSize} ${cfg.dotClass}`} />
       {showLabel && <span>{cfg.label}</span>}
       {score !== null && score !== undefined && (
-        <span className="ml-0.5 tabular-nums">{Math.round(score)}&nbsp;%</span>
+        <span className="ml-0.5 tabular-nums">{Math.round(score * 100)}&nbsp;%</span>
       )}
     </span>
   );
@@ -83,6 +83,7 @@ export function AmpelBadge({
 
 interface AmpelScoreProps {
   value: AmpelValue;
+  /** Score as returned by the API (float 0–1). Displayed as percentage. */
   score: number | null;
   label?: string;
 }
@@ -114,7 +115,7 @@ export function AmpelScore({ value, score, label }: AmpelScoreProps) {
         className={`w-24 h-24 rounded-full border-4 ${borderColor} flex items-center justify-center ${cfg.bgClass}`}
       >
         <span className={`text-2xl font-bold tabular-nums ${scoreColor}`}>
-          {score !== null && score !== undefined ? `${Math.round(score)}%` : "–"}
+          {score !== null && score !== undefined ? `${Math.round(score * 100)}%` : "–"}
         </span>
       </div>
       {label && (

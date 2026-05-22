@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context
+from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.repositories import document_repository
 from app.repositories.organization_repository import get_organization_by_id
@@ -72,6 +73,7 @@ def list_documents(
 
 
 @router.post("", response_model=DocumentResponse, status_code=status.HTTP_201_CREATED)
+@limiter.limit("30/minute")
 async def upload_document(
     request: Request,
     file: UploadFile,
@@ -228,8 +230,10 @@ def delete_document(
 
 
 @router.post("/mappe.zip")
+@limiter.limit("5/minute")
 def generate_mappe(
     payload: MappeRequest,
+    request: Request,
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):

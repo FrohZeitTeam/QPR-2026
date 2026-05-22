@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { AmpelBadge, AmpelScore } from "@/components/ui/Ampel";
 import type { AssessmentDetail, AssessmentListItem, AmpelValue, GapsResponse, GapItem } from "@/lib/types";
 import { qbLabel } from "@/lib/qb-labels";
@@ -62,7 +62,7 @@ function QbCard({
       <div className="flex items-center justify-between">
         <AmpelBadge value={ampel} size="sm" showLabel />
         <span className="text-lg font-bold tabular-nums text-gray-700">
-          {score !== null && score !== undefined ? `${Math.round(score)} %` : "–"}
+          {score !== null && score !== undefined ? `${Math.round(score * 100)} %` : "–"}
         </span>
       </div>
     </Link>
@@ -111,6 +111,8 @@ export default function DashboardPage() {
   const [gaps, setGaps] = useState<GapsResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadOrCreateAssessment() {
@@ -156,6 +158,35 @@ export default function DashboardPage() {
     loadOrCreateAssessment();
   }, []);
 
+  async function handleDownloadPdf() {
+    if (!assessment) return;
+    setDownloadingPdf(true);
+    setPdfError(null);
+    try {
+      const { blob, filename } = await apiBlob(
+        `/api/readiness/assessments/${assessment.id}/report.pdf`
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setPdfError(
+        e instanceof ApiRequestError
+          ? e.detail
+          : e instanceof Error
+          ? e.message
+          : "Fehler beim Download."
+      );
+    } finally {
+      setDownloadingPdf(false);
+    }
+  }
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -171,6 +202,8 @@ export default function DashboardPage() {
       </div>
     );
   }
+
+  const isFresh = assessment !== null && assessment.total_answered === 0;
 
   const qbEntries = assessment
     ? Object.entries(assessment.qb_scores).sort(([a], [b]) => a.localeCompare(b))
@@ -193,131 +226,185 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      {/* Overall score */}
-      {assessment && (
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <AmpelScore
-              value={assessment.overall_ampel as AmpelValue}
-              score={assessment.overall_score}
-              label="Gesamt-Readiness"
-            />
-            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
-              <div className="bg-gray-50 rounded-lg p-3">
-                <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-                  Fragen gesamt
-                </p>
-                <p className="text-xl font-bold text-gray-800 mt-1">
-                  {assessment.total_items}
-                </p>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-3">
-                <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-                  Beantwortet
-                </p>
-                <p className="text-xl font-bold text-gray-800 mt-1">
-                  {assessment.total_answered}
-                </p>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-3">
-                <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-                  Status
-                </p>
-                <p className="text-sm font-semibold text-gray-800 mt-1">
-                  {assessment.status === "in_progress"
-                    ? "In Bearbeitung"
-                    : assessment.status === "completed"
-                    ? "Abgeschlossen"
-                    : "Archiviert"}
-                </p>
-              </div>
-            </div>
+      {/* ── Frisches Assessment: motivierende Leeransicht ── */}
+      {isFresh && (
+        <div className="bg-[#eaf0f6] rounded-xl border border-[#a1c3df] p-8 flex flex-col items-center text-center gap-4">
+          <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm">
+            <svg className="w-7 h-7 text-[#1A5276]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
           </div>
+          <div>
+            <p className="text-lg font-semibold text-[#1A5276]">
+              Willkommen bei Ihrem Readiness-Check
+            </p>
+            <p className="text-sm text-[#1A5276]/80 mt-1 max-w-md">
+              Starten Sie den Readiness-Check, um Ihren aktuellen Vorbereitungsstand für die
+              MD-Qualitätsprüfung zu ermitteln und gezielt Lücken zu schließen.
+            </p>
+          </div>
+          <Link
+            href={`/readiness/${assessment!.id}`}
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#1A5276] text-white text-sm font-semibold rounded-lg hover:bg-[#2E86C1] transition-colors"
+          >
+            Readiness-Check starten
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </Link>
         </div>
       )}
 
-      {/* Nächste Aktion / CTA */}
-      {assessment && (
-        <div className="bg-[#eaf0f6] rounded-xl border border-[#a1c3df] p-5">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="flex-1">
-              <p className="text-sm font-semibold text-[#1A5276]">
-                {assessment.total_answered} von {assessment.total_items} Prüfpunkten bearbeitet
-              </p>
-              {assessment.total_items > 0 && (
-                <div className="mt-2 h-2 bg-white rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#2E86C1] rounded-full transition-all"
-                    style={{
-                      width: `${Math.round(
-                        (assessment.total_answered / assessment.total_items) * 100
-                      )}%`,
-                    }}
-                  />
-                </div>
-              )}
-              {gaps && gaps.total_gaps > 0 && (
-                <p className="text-xs text-[#1A5276] mt-1.5">
-                  {gaps.total_gaps} {gaps.total_gaps === 1 ? "offene Lücke" : "offene Lücken"} identifiziert
-                </p>
-              )}
-            </div>
-            <Link
-              href={`/readiness/${assessment.id}`}
-              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A5276] text-white text-sm font-semibold rounded-lg hover:bg-[#2E86C1] transition-colors"
-            >
-              Readiness-Check fortsetzen
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
-        </div>
-      )}
-
-      {/* Top-3 offene Lücken */}
-      {assessment && topGaps.length > 0 && (
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-base font-semibold text-gray-700">
-              Dringendste Lücken
-            </h2>
-            <Link
-              href={`/readiness/${assessment.id}/luecken`}
-              className="text-xs text-[#2E86C1] hover:text-[#1A5276] underline underline-offset-2"
-            >
-              Alle Lücken anzeigen →
-            </Link>
-          </div>
-          <div className="space-y-2">
-            {topGaps.map((gap) => (
-              <TopGapItem key={gap.item_id} gap={gap} assessmentId={assessment.id} />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* QB cards */}
-      {qbEntries.length > 0 && (
-        <div>
-          <h2 className="text-base font-semibold text-gray-700 mb-3">
-            Qualitätsbereiche im Überblick
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {qbEntries.map(([qbKey, detail]) => (
-              <QbCard
-                key={qbKey}
-                qbKey={qbKey}
-                score={detail.score}
-                ampel={detail.ampel as AmpelValue}
-                assessmentId={assessment!.id}
+      {/* ── Assessments mit Daten: Score + Widgets ── */}
+      {!isFresh && assessment && (
+        <>
+          {/* Overall score */}
+          <div className="bg-white rounded-xl border border-gray-200 p-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+              <AmpelScore
+                value={assessment.overall_ampel as AmpelValue}
+                score={assessment.overall_score}
+                label="Gesamt-Readiness"
               />
-            ))}
+              <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+                <div className="bg-gray-50 rounded-lg p-3">
+                  <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
+                    Fragen gesamt
+                  </p>
+                  <p className="text-xl font-bold text-gray-800 mt-1">
+                    {assessment.total_items}
+                  </p>
+                </div>
+                <div className="bg-gray-50 rounded-lg p-3">
+                  <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
+                    Beantwortet
+                  </p>
+                  <p className="text-xl font-bold text-gray-800 mt-1">
+                    {assessment.total_answered}
+                  </p>
+                </div>
+                <div className="bg-gray-50 rounded-lg p-3">
+                  <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
+                    Status
+                  </p>
+                  <p className="text-sm font-semibold text-gray-800 mt-1">
+                    {assessment.status === "in_progress"
+                      ? "In Bearbeitung"
+                      : assessment.status === "completed"
+                      ? "Abgeschlossen"
+                      : "Archiviert"}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+
+          {/* PDF-Download + Nächste Aktion / CTA */}
+          <div className="bg-[#eaf0f6] rounded-xl border border-[#a1c3df] p-5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-[#1A5276]">
+                  {assessment.total_answered} von {assessment.total_items} Prüfpunkten bearbeitet
+                </p>
+                {assessment.total_items > 0 && (
+                  <div className="mt-2 h-2 bg-white rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#2E86C1] rounded-full transition-all"
+                      style={{
+                        width: `${Math.round(
+                          (assessment.total_answered / assessment.total_items) * 100
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                )}
+                {gaps && gaps.total_gaps > 0 && (
+                  <p className="text-xs text-[#1A5276] mt-1.5">
+                    {gaps.total_gaps} {gaps.total_gaps === 1 ? "offene Lücke" : "offene Lücken"} identifiziert
+                  </p>
+                )}
+              </div>
+              <div className="shrink-0 flex flex-wrap gap-2">
+                {/* PDF-Download */}
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={downloadingPdf}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white border border-[#a1c3df] text-[#1A5276] text-sm font-medium rounded-lg hover:border-[#2E86C1] hover:bg-[#f0f6fb] transition-colors disabled:opacity-60"
+                >
+                  {downloadingPdf ? (
+                    <span className="w-4 h-4 border-2 border-[#2E86C1] border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  )}
+                  Readiness-Report (PDF)
+                </button>
+                {/* CTA */}
+                <Link
+                  href={`/readiness/${assessment.id}`}
+                  className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A5276] text-white text-sm font-semibold rounded-lg hover:bg-[#2E86C1] transition-colors"
+                >
+                  Readiness-Check fortsetzen
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+            {pdfError && (
+              <p className="mt-3 text-xs text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2">
+                {pdfError}
+              </p>
+            )}
+          </div>
+
+          {/* Top-3 offene Lücken */}
+          {topGaps.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-base font-semibold text-gray-700">
+                  Dringendste Lücken
+                </h2>
+                <Link
+                  href={`/readiness/${assessment.id}/luecken`}
+                  className="text-xs text-[#2E86C1] hover:text-[#1A5276] underline underline-offset-2"
+                >
+                  Alle Lücken anzeigen →
+                </Link>
+              </div>
+              <div className="space-y-2">
+                {topGaps.map((gap) => (
+                  <TopGapItem key={gap.item_id} gap={gap} assessmentId={assessment.id} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* QB cards */}
+          {qbEntries.length > 0 && (
+            <div>
+              <h2 className="text-base font-semibold text-gray-700 mb-3">
+                Qualitätsbereiche im Überblick
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {qbEntries.map(([qbKey, detail]) => (
+                  <QbCard
+                    key={qbKey}
+                    qbKey={qbKey}
+                    score={detail.score}
+                    ampel={detail.ampel as AmpelValue}
+                    assessmentId={assessment.id}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </>
       )}
 
-      {/* Quick links */}
+      {/* Quick links — immer sichtbar */}
       <div>
         <h2 className="text-base font-semibold text-gray-700 mb-3">
           Schnellzugriff

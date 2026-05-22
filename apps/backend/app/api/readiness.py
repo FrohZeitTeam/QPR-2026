@@ -10,6 +10,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context
+from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.repositories import checklist_repository, readiness_repository
 from app.repositories.document_repository import get as get_document
@@ -57,6 +58,7 @@ def list_assessments(
 @router.post(
     "/assessments", response_model=AssessmentListItem, status_code=status.HTTP_201_CREATED
 )
+@limiter.limit("30/minute")
 def create_assessment(
     payload: AssessmentCreateRequest,
     request: Request,

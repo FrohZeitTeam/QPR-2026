@@ -147,7 +147,9 @@ def deactivate_member(
 
 
 @router.get("/export")
+@limiter.limit("5/minute")
 def export_org_data(
+    request: Request,
     ctx: CurrentContext = Depends(require_role("inhaber")),
     db: Session = Depends(get_db),
 ):

@@ -74,17 +74,17 @@ class EventActionResponse(BaseModel):
 
 
 class EventActionCreateRequest(BaseModel):
-    action_text: str
+    action_text: str = Field(max_length=2000)
     responsible_user_id: int | None = None
     due_date: date | None = None
 
 
 class EventActionUpdateRequest(BaseModel):
-    action_text: str | None = None
+    action_text: str | None = Field(default=None, max_length=2000)
     responsible_user_id: int | None = None
     due_date: date | None = None
     done_at: datetime | None = None
-    result_text: str | None = None
+    result_text: str | None = Field(default=None, max_length=2000)
 
 
 # ─── Event Schemas ────────────────────────────────────────────────────────────

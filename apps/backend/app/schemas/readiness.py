@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 AnswerStatus = Literal["erfuellt", "teilweise", "offen", "nicht_zutreffend"]
 AssessmentStatus = Literal["in_progress", "completed", "archived"]
@@ -15,7 +15,7 @@ AssessmentStatus = Literal["in_progress", "completed", "archived"]
 
 
 class AssessmentCreateRequest(BaseModel):
-    title: str | None = None
+    title: str | None = Field(default=None, max_length=200)
     # pruefteil: optional, falls explizit überschrieben werden soll.
     # Normalerweise wird die aktive Version der Org-pruefteil gebunden.
     pruefteil: str | None = None
@@ -23,7 +23,7 @@ class AssessmentCreateRequest(BaseModel):
 
 class AnswerUpsertRequest(BaseModel):
     status: AnswerStatus
-    note: str | None = None
+    note: str | None = Field(default=None, max_length=5000)
 
 
 class EvidenceLinkRequest(BaseModel):

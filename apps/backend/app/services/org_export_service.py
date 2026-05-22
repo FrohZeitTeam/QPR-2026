@@ -60,7 +60,7 @@ def _export_user(u: User) -> dict[str, Any]:
 
 
 def _export_document(d: Document) -> dict[str, Any]:
-    """Exportiert Dokument-Metadaten (KEIN Dateiinhalt)."""
+    """Exportiert Dokument-Metadaten (KEIN Dateiinhalt, KEIN storage_key)."""
     return {
         "id": d.id,
         "org_id": d.org_id,
@@ -68,7 +68,7 @@ def _export_document(d: Document) -> dict[str, Any]:
         "doc_type": d.doc_type,
         "title": d.title,
         "original_filename": d.original_filename,
-        "storage_key": d.storage_key,
+        # storage_key wird nicht exportiert (interne Implementierungsdetail)
         "content_type": d.content_type,
         "size_bytes": d.size_bytes,
         "sha256": d.sha256,

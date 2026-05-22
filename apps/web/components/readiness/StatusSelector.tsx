@@ -68,6 +68,11 @@ export function StatusSelector({ value, onChange, disabled }: StatusSelectorProp
             disabled={disabled}
             onClick={() => onChange(status)}
             aria-pressed={isSelected}
+            title={
+              status === "nicht_zutreffend"
+                ? "Wählen, wenn dieser Prüfpunkt für Ihren Dienst strukturell nicht relevant ist. (n.z. wird aus dem Score-Nenner ausgeschlossen.)"
+                : undefined
+            }
             className={`
               px-3 py-1 rounded border text-xs font-medium transition-all
               focus:outline-none focus:ring-2 focus:ring-offset-1 ${cfg.ringClass}

@@ -23,10 +23,6 @@ export const DOC_TYPE_OPTIONS = Object.entries(DOC_TYPE_LABELS).map(
 /** Re-export der zentralen QB-Labels für Abwärtskompatibilität. */
 export const QB_LABELS: Record<string, string> = QB_LABELS_CENTRAL;
 
-export const QB_OPTIONS = [
-  { value: "QB1", label: "QB 1" },
-  { value: "QB2", label: "QB 2" },
-  { value: "QB3", label: "QB 3" },
-  { value: "QB4", label: "QB 4" },
-  { value: "QB5", label: "QB 5" },
-];
+export const QB_OPTIONS = Object.entries(QB_LABELS_CENTRAL).map(
+  ([value, label]) => ({ value, label })
+);

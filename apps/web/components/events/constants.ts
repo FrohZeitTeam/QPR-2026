@@ -3,6 +3,7 @@
  */
 
 import type { EventType, SeverityType, EventStatusType } from "@/lib/types";
+import { QB_LABELS as QB_LABELS_CENTRAL } from "@/lib/qb-labels";
 
 export const EVENT_TYPE_LABELS: Record<EventType, string> = {
   sturz: "Sturz",
@@ -40,10 +41,6 @@ export const STATUS_OPTIONS = (
   Object.entries(STATUS_LABELS) as [EventStatusType, string][]
 ).map(([value, label]) => ({ value, label }));
 
-export const QB_OPTIONS = [
-  { value: "QB1", label: "QB 1" },
-  { value: "QB2", label: "QB 2" },
-  { value: "QB3", label: "QB 3" },
-  { value: "QB4", label: "QB 4" },
-  { value: "QB5", label: "QB 5" },
-];
+export const QB_OPTIONS = Object.entries(QB_LABELS_CENTRAL).map(
+  ([value, label]) => ({ value, label })
+);

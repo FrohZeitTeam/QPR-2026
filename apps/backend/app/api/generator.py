@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context
+from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.schemas.document import DocumentResponse
 from app.schemas.generator import GenerateRequest, GeneratorTemplateResponse
@@ -43,6 +44,7 @@ def list_generator_templates(
 
 
 @router.post("/generate", response_model=DocumentResponse, status_code=status.HTTP_201_CREATED)
+@limiter.limit("10/minute")
 def generate_document(
     payload: GenerateRequest,
     request: Request,
