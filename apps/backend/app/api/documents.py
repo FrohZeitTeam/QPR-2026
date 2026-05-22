@@ -236,10 +236,12 @@ def get_document_requirements(
     doc = document_repository.get(db, ctx.org_id, doc_id)
     if doc is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dokument nicht gefunden")
-    reqs = doc_requirements.requirements_for_slot(doc.slot_key)
+    org = get_organization_by_id(db, ctx.org_id)
+    pruefteil = org.pruefteil if org else None
+    reqs = doc_requirements.requirements_for_slot(doc.slot_key, pruefteil)
     if not reqs:
         reqs = doc_requirements.requirements_for_template(
-            doc.generator_template_id or doc.bound_template_id
+            doc.generator_template_id or doc.bound_template_id, pruefteil
         )
     return {"doc_id": doc.id, "slot_key": doc.slot_key, "requirements": reqs}
 

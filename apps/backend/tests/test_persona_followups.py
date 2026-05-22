@@ -4,7 +4,34 @@
 """
 
 from app.services import document_generator as dg
+from app.services import doc_requirements as dr
+from app.services import mappe_slots
 from seed.seed_checklists import seed_from_files
+
+
+def test_1b_slots_exclude_fem_and_clinical():
+    keys_1a = {s.slot_key for s in mappe_slots.slots_for_pruefteil("1a")}
+    keys_1b = {s.slot_key for s in mappe_slots.slots_for_pruefteil("1b")}
+    # FEM + ärztliche/klinische QB3-Slots nur 1a
+    assert "qb4.fem_dokumentation" in keys_1a
+    assert "qb4.fem_dokumentation" not in keys_1b
+    assert "qb3.medikamentenplan" not in keys_1b
+
+
+def test_requirements_pruefteil_aware():
+    # Risikoassessment: 1a klinisch (Braden/NRS), 1b ohne diese
+    r1a = " ".join(c["text"] for c in dr.requirements_for_slot("qb1.risikoassessment", "1a"))
+    r1b = " ".join(c["text"] for c in dr.requirements_for_slot("qb1.risikoassessment", "1b"))
+    assert "Braden" in r1a and "Braden" not in r1b
+    assert "Destabilisierung" in r1b
+    # Leistungsvertrag: HKP §37 nur 1a, §36 SGB XI nur 1b
+    v1a = " ".join(c["text"] for c in dr.requirements_for_slot("qb2.leistungsvertrag", "1a"))
+    v1b = " ".join(c["text"] for c in dr.requirements_for_slot("qb2.leistungsvertrag", "1b"))
+    assert "§ 37 SGB V" in v1a and "§ 37 SGB V" not in v1b
+    assert "§ 36 SGB XI" in v1b
+    # Ohne Prüfteil (Audit-Sicht) sind beide enthalten
+    vall = " ".join(c["text"] for c in dr.requirements_for_slot("qb2.leistungsvertrag"))
+    assert "§ 37 SGB V" in vall and "§ 36 SGB XI" in vall
 
 
 def test_list_templates_1b_excludes_qb3_aerztlich():

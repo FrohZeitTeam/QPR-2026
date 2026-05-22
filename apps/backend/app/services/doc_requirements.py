@@ -19,8 +19,12 @@ Katalog ist eine In-Code-Konstante (analog mappe_slots), keyed nach slot_key.
 from __future__ import annotations
 
 
-def _c(text: str, *, pn: bool = False, norm: str | None = None) -> dict:
-    return {"text": text, "pn": pn, "norm": norm}
+def _c(text: str, *, pn: bool = False, norm: str | None = None,
+       only: tuple[str, ...] | None = None) -> dict:
+    """only=("1a",)/("1b",) beschränkt das Kriterium auf einen Prüfteil
+    (None = beide). Betreuungsdienste (1b) erbringen keine ärztlich-pflegerischen
+    Leistungen → klinische/HKP-Kriterien sind 1a-spezifisch."""
+    return {"text": text, "pn": pn, "norm": norm, "only": only}
 
 
 # Allgemeine Lenkungs-Kriterien, die für (fast) jedes Dokument gelten.
@@ -57,11 +61,13 @@ REQUIREMENTS: dict[str, list[dict]] = {
     "qb1.anamnese": [
         _c("Pflege-/Betreuungsanamnese strukturiert (Bedarf, Ressourcen)"),
         _c("Biographie/Lebensgewohnheiten und Präferenzen erfasst", norm="QB1.1"),
-        _c("Bei 1a: Diagnosen/Medikation/Hilfsmittel berücksichtigt"),
+        _c("Diagnosen, Medikation und Hilfsmittel berücksichtigt", only=("1a",)),
+        _c("Tagesstruktur, soziale Kontakte und Alltagskompetenzen erfasst", norm="QB1.4", only=("1b",)),
         _c("Je versorgter Person ausgefüllt und datiert", pn=True),
     ],
     "qb1.risikoassessment": [
-        _c("Validierte Instrumente: Sturz (STRATIFY/Morse), Dekubitus (Braden/Norton), Ernährung (MNA/MUST), Schmerz (NRS/BESD)", norm="QB1.2"),
+        _c("Validierte Instrumente: Sturz (STRATIFY/Morse), Dekubitus (Braden/Norton), Ernährung (MNA/MUST), Schmerz (NRS/BESD)", norm="QB1.2", only=("1a",)),
+        _c("Risiken erkannt: Sturz, Selbst-/Fremdgefährdung, Destabilisierung der Selbstständigkeit, Ernährung/Flüssigkeit", norm="QB1.2", only=("1b",)),
         _c("Score/Ergebnis je Risiko dokumentierbar mit Datum"),
         _c("Abgeleitete Maßnahmen je Risiko vorgesehen", norm="QB1.2"),
         _c("Pro versorgter Person erhoben und bei Veränderung aktualisiert", pn=True),
@@ -76,7 +82,8 @@ REQUIREMENTS: dict[str, list[dict]] = {
     "qb2.leistungsvertrag": [
         _c("Vertragsparteien, Leistungsumfang und Vergütung geregelt", norm="§ 120/§ 72 SGB XI"),
         _c("Kündigung, Haftung/Datenschutz und Anlagen enthalten"),
-        _c("Bei 1b: Pflegesachleistungen § 36 SGB XI (kein § 45b — bei 1b ausgeschlossen); 1a: HKP § 37 SGB V", norm="§ 36 SGB XI"),
+        _c("Leistungsinhalte HKP § 37 SGB V berücksichtigt", norm="§ 37 SGB V", only=("1a",)),
+        _c("Betreuungs-/Pflegesachleistungen § 36 SGB XI (kein § 45b — bei 1b ausgeschlossen)", norm="§ 36 SGB XI", only=("1b",)),
         _c("Konkrete Vergütungssätze/Leistungsinhalte eingetragen", pn=True),
         _c("Von der versorgten Person unterzeichnet", pn=True),
     ],
@@ -179,7 +186,8 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("Abgeleitete Maßnahmen mit Follow-up", pn=True, norm="QB5.1"),
     ],
     "qb5.fortbildungsplan": [
-        _c("Pflicht-Fortbildungsthemen inkl. DNQP-Expertenstandards (alle 8)", norm="DNQP/§ 113 SGB XI"),
+        _c("Pflicht-Fortbildungsthemen inkl. DNQP-Expertenstandards (alle 8)", norm="DNQP/§ 113 SGB XI", only=("1a",)),
+        _c("Pflicht-Fortbildungsthemen (Erste Hilfe, Hygiene, Gewaltschutz/Deeskalation, Datenschutz, Umgang mit Demenz)", norm="§ 113 SGB XI", only=("1b",)),
         _c("Bezug § 71 Abs. 3 SGB XI; jährliche Fortbildung", norm="§ 71 Abs. 3 SGB XI"),
         _c("Planungsjahr + Termine eingetragen", pn=True),
     ],
@@ -274,23 +282,27 @@ REQUIREMENTS: dict[str, list[dict]] = {
 }
 
 
-def requirements_for_slot(slot_key: str | None) -> list[dict]:
-    """Anforderungs-Checkliste eines Slots (inkl. allgemeiner Lenkungskriterien
-    für Dokument-Slots). Leere Liste, wenn unbekannt."""
+def _filter_pruefteil(items: list[dict], pruefteil: str | None) -> list[dict]:
+    """Filtert Kriterien nach Prüfteil; ohne Angabe (Audit-Sicht) bleiben alle."""
+    if pruefteil is None:
+        return items
+    return [c for c in items if not c.get("only") or pruefteil in c["only"]]
+
+
+def requirements_for_slot(slot_key: str | None, pruefteil: str | None = None) -> list[dict]:
+    """Anforderungs-Checkliste eines Slots. Prüfteil-bewusst: 1a-spezifische
+    (klinische/HKP-)Kriterien werden 1b ausgeblendet und umgekehrt. Leere Liste,
+    wenn unbekannt."""
     if not slot_key:
         return []
     items = list(REQUIREMENTS.get(slot_key, []))
-    if not items:
-        return []
-    # Lenkungskriterien für „echte" Dokument-/Konzept-Slots ergänzen
-    # (nicht für reine Praxisnachweis-Sammlungen ohne Generator).
-    return items
+    return _filter_pruefteil(items, pruefteil)
 
 
-def requirements_for_template(template_id: str | None):
+def requirements_for_template(template_id: str | None, pruefteil: str | None = None):
     """Anforderungen über die Template→Slot-Zuordnung (für generierte Dokumente)."""
     if not template_id:
         return []
     from app.services import mappe_slots
     slot_key = mappe_slots.slot_key_for_template(template_id)
-    return requirements_for_slot(slot_key)
+    return requirements_for_slot(slot_key, pruefteil)

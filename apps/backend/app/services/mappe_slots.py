@@ -84,7 +84,10 @@ MAPPE_SLOTS: list[SlotDef] = [
     # ── QB4 — Weitere personenbezogene Aspekte (1a + 1b) ────────────────────
     SlotDef("qb4.gewaltschutzkonzept", "QB4", "Gewaltschutz-/Schutzkonzept", "dokument", _ALL,
             "gewaltschutzkonzept", ("sonstiges",), ("QB4.2.2", "QB4.4.2", "QB4.4.4"), expiry_relevant=True),
-    SlotDef("qb4.fem_dokumentation", "QB4", "FEM-Dokumentation inkl. Beschluss", "praxisnachweis", _ALL,
+    # FEM (freiheitsentziehende Maßnahmen, § 1831 BGB) sind pflegerisch-ärztlich →
+    # nur 1a. Betreuungsdienste (1b) decken Schutz vor Gewalt/Freiheitseinschränkung
+    # über Gewaltschutzkonzept + Meldeprotokoll ab.
+    SlotDef("qb4.fem_dokumentation", "QB4", "FEM-Dokumentation inkl. Beschluss", "praxisnachweis", _ONLY_1A,
             "fem_dokumentation", ("sonstiges",), ("QB4.3.1", "QB4.3.2", "QB4.3.3"), expiry_relevant=True),
     SlotDef("qb4.meldeprotokoll_gewalt", "QB4", "Meldeprotokoll Gewalt-/Vernachlässigung", "praxisnachweis", _ALL,
             "meldeprotokoll_gewalt", ("sonstiges",), ("QB4.2.3", "QB4.2.4")),
@@ -283,7 +286,7 @@ def compute_slots(pruefteil: str, docs, today: date) -> list[dict]:
             "can_generate": slot.generator_template_id is not None,
             "accepts_doc_types": list(slot.accepts_doc_types),
             "item_codes": list(slot.item_codes),
-            "requirements": doc_requirements.requirements_for_slot(slot.slot_key),
+            "requirements": doc_requirements.requirements_for_slot(slot.slot_key, pruefteil),
             "documents": [
                 {
                     "id": d.id,

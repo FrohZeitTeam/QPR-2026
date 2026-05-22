@@ -18,7 +18,7 @@ def test_requirement_structure():
     reqs = dr.requirements_for_slot("qb5.hygieneplan")
     assert len(reqs) >= 3
     for r in reqs:
-        assert set(r.keys()) == {"text", "pn", "norm"}
+        assert set(r.keys()) == {"text", "pn", "norm", "only"}
         assert isinstance(r["text"], str) and r["text"]
         assert isinstance(r["pn"], bool)
 
