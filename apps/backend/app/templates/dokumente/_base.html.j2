@@ -44,16 +44,17 @@
           <tr><td>Version</td><td><strong>{{ doc.version }}</strong></td></tr>
           <tr><td>Erstellt am</td><td>{{ doc.erstellt_am }}</td></tr>
           <tr><td>Erstellt von</td><td>QPR-2026 (Entwurf)</td></tr>
-          <tr><td>Gültig ab</td><td class="doc-meta__placeholder">— (nach Freigabe einzutragen)</td></tr>
-          <tr><td>Nächste Revision</td><td class="doc-meta__placeholder">— (spätestens 3 Jahre nach Gültig ab)</td></tr>
+          <tr><td>Status</td><td>{% if doc.status %}<strong>{{ doc.status|capitalize }}</strong>{% else %}<span class="doc-meta__placeholder">Entwurf</span>{% endif %}</td></tr>
+          <tr><td>Gültig ab</td><td>{% if doc.gueltig_ab %}{{ doc.gueltig_ab }}{% else %}<span class="doc-meta__placeholder">— (nach Freigabe einzutragen)</span>{% endif %}</td></tr>
+          <tr><td>Gültig bis</td><td>{% if doc.gueltig_bis %}{{ doc.gueltig_bis }}{% else %}<span class="doc-meta__placeholder">—</span>{% endif %}</td></tr>
+          <tr><td>Nächste Revision</td><td>{% if doc.naechste_revision %}{{ doc.naechste_revision }}{% else %}<span class="doc-meta__placeholder">— (spätestens 3 Jahre nach Gültig ab)</span>{% endif %}</td></tr>
         </table>
       </div>
       <div class="doc-meta__section">
         <table>
-          <tr><td>Geprüft am</td><td class="doc-meta__placeholder">— (auszufüllen)</td></tr>
-          <tr><td>Geprüft von</td><td class="doc-meta__placeholder">— (auszufüllen)</td></tr>
-          <tr><td>Freigegeben am</td><td class="doc-meta__placeholder">— (auszufüllen)</td></tr>
-          <tr><td>Freigegeben von</td><td class="doc-meta__placeholder">— (auszufüllen)</td></tr>
+          <tr><td>Geprüft am</td><td>{% if doc.geprueft_am %}{{ doc.geprueft_am }}{% else %}<span class="doc-meta__placeholder">— (auszufüllen)</span>{% endif %}</td></tr>
+          <tr><td>Freigegeben am</td><td>{% if doc.freigegeben_am %}{{ doc.freigegeben_am }}{% else %}<span class="doc-meta__placeholder">— (auszufüllen)</span>{% endif %}</td></tr>
+          <tr><td>Freigegeben durch</td><td class="doc-meta__placeholder">— (Leitung)</td></tr>
           <tr><td>Geltungsbereich</td><td>{{ doc.geltungsbereich }}</td></tr>
           <tr><td>{{ org.leitung_label }}</td><td>{{ org.leitung_name or "— (einzutragen)" }}</td></tr>
           <tr><td>Qualifikation Leitung</td><td>{{ org.leitung_qualifikation or "— (einzutragen)" }}</td></tr>

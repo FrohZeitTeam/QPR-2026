@@ -1,0 +1,212 @@
+"""Dokument-Lebenszyklus / Dokumentenlenkung (Phase 2).
+
+Status-Maschine: entwurf -> in_pruefung -> freigegeben -> abgelaufen | archiviert.
+Übergänge laufen über dedizierte Funktionen (NICHT über PATCH). Rollenprüfung,
+Audit und Versionsketten (supersede) sind hier gekapselt.
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime, timedelta
+
+from fastapi import HTTPException, status as http_status
+from sqlalchemy.orm import Session
+
+from app.models.document import Document
+from app.models.readiness import ReadinessAnswerEvidence
+from app.repositories import document_repository
+from app.services import audit_service, document_storage
+
+_REVIEW_ROLES = {"inhaber", "qmb"}
+_REVIEW_INTERVAL_DAYS = 3 * 365
+
+
+def _get_or_404(db: Session, org_id: int, doc_id: int) -> Document:
+    doc = document_repository.get(db, org_id, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Dokument nicht gefunden")
+    return doc
+
+
+def _require_role(actor, *roles: str) -> None:
+    if getattr(actor, "role", None) not in roles:
+        raise HTTPException(
+            status_code=http_status.HTTP_403_FORBIDDEN,
+            detail=f"Diese Aktion erfordert Rolle: {', '.join(roles)}",
+        )
+
+
+def _audit(db, actor, org_id, action, doc, extra=None):
+    payload = {"doc_id": doc.id, "version": doc.version, "status": doc.status,
+               "group_id": doc.document_group_id}
+    if extra:
+        payload.update(extra)
+    audit_service.log(
+        db, user_id=actor.id, org_id=org_id, action=action,
+        entity_type="document", entity_id=doc.id, payload=payload,
+    )
+
+
+# ── Übergänge ──────────────────────────────────────────────────────────────
+
+def submit(db: Session, *, org_id: int, doc_id: int, actor) -> Document:
+    doc = _get_or_404(db, org_id, doc_id)
+    if doc.status != "entwurf":
+        raise HTTPException(status_code=409, detail=f"Nur aus 'entwurf' möglich (aktuell: {doc.status})")
+    doc.status = "in_pruefung"
+    db.commit()
+    db.refresh(doc)
+    _audit(db, actor, org_id, "document.submit", doc, {"from": "entwurf", "to": "in_pruefung"})
+    db.commit()
+    return doc
+
+
+def release(db: Session, *, org_id: int, doc_id: int, actor,
+            valid_from: date | None = None, valid_until: date | None = None,
+            review_date: date | None = None, change_note: str | None = None) -> Document:
+    _require_role(actor, *_REVIEW_ROLES)
+    doc = _get_or_404(db, org_id, doc_id)
+    if doc.status != "in_pruefung":
+        raise HTTPException(status_code=409, detail=f"Nur aus 'in_pruefung' möglich (aktuell: {doc.status})")
+
+    vf = valid_from or date.today()
+    rd = review_date or (vf + timedelta(days=_REVIEW_INTERVAL_DAYS))
+    if valid_until is not None and valid_until < vf:
+        raise HTTPException(status_code=422, detail="valid_until darf nicht vor valid_from liegen")
+    if rd < vf:
+        raise HTTPException(status_code=422, detail="review_date darf nicht vor valid_from liegen")
+
+    now = datetime.utcnow()
+    doc.status = "freigegeben"
+    doc.released_by = actor.id
+    doc.released_at = now
+    if doc.reviewed_at is None:
+        doc.reviewed_by = actor.id
+        doc.reviewed_at = now
+    doc.valid_from = vf
+    if valid_until is not None:
+        doc.valid_until = valid_until
+    doc.review_date = rd
+    if change_note:
+        doc.change_note = change_note
+    # ENTWURF-Präfix aus dem Titel entfernen
+    if doc.title.startswith("[ENTWURF] "):
+        doc.title = doc.title[len("[ENTWURF] "):]
+
+    # Vorgängerversion archivieren (atomar in derselben Transaktion)
+    if doc.supersedes_id is not None:
+        parent = document_repository.get(db, org_id, doc.supersedes_id)
+        if parent is not None and parent.status in ("freigegeben", "abgelaufen"):
+            parent.status = "archiviert"
+
+    db.commit()
+    db.refresh(doc)
+    _audit(db, actor, org_id, "document.release", doc,
+           {"valid_from": vf.isoformat(), "review_date": rd.isoformat()})
+    db.commit()
+    return doc
+
+
+def reject(db: Session, *, org_id: int, doc_id: int, actor, reason: str) -> Document:
+    _require_role(actor, *_REVIEW_ROLES)
+    if not reason or not reason.strip():
+        raise HTTPException(status_code=422, detail="Begründung (reason) erforderlich")
+    doc = _get_or_404(db, org_id, doc_id)
+    if doc.status != "in_pruefung":
+        raise HTTPException(status_code=409, detail=f"Nur aus 'in_pruefung' möglich (aktuell: {doc.status})")
+    doc.status = "entwurf"
+    doc.reviewed_by = None
+    doc.reviewed_at = None
+    doc.change_note = reason.strip()[:500]
+    db.commit()
+    db.refresh(doc)
+    # reason kann PII enthalten → NICHT ins Audit-Payload
+    _audit(db, actor, org_id, "document.reject", doc, {"from": "in_pruefung", "to": "entwurf"})
+    db.commit()
+    return doc
+
+
+def archive(db: Session, *, org_id: int, doc_id: int, actor) -> Document:
+    _require_role(actor, *_REVIEW_ROLES)
+    doc = _get_or_404(db, org_id, doc_id)
+    if doc.status not in ("freigegeben", "abgelaufen"):
+        raise HTTPException(status_code=409, detail=f"Nur aus 'freigegeben'/'abgelaufen' möglich (aktuell: {doc.status})")
+    doc.status = "archiviert"
+    db.commit()
+    db.refresh(doc)
+    _audit(db, actor, org_id, "document.archive", doc)
+    db.commit()
+    return doc
+
+
+def new_version(db: Session, *, org_id: int, doc_id: int, actor, change_note: str | None = None) -> Document:
+    parent = _get_or_404(db, org_id, doc_id)
+    if parent.status not in ("freigegeben", "abgelaufen"):
+        raise HTTPException(status_code=409, detail="Neue Version nur aus 'freigegeben'/'abgelaufen' möglich")
+    # Nur eine offene Nachfolge-Version je Group
+    open_succ = (
+        db.query(Document)
+        .filter(
+            Document.org_id == org_id,
+            Document.document_group_id == parent.document_group_id,
+            Document.status.in_(("entwurf", "in_pruefung")),
+            Document.deleted_at.is_(None),
+        )
+        .first()
+    )
+    if open_succ is not None:
+        raise HTTPException(status_code=409, detail="Es existiert bereits eine offene Folgeversion")
+
+    # Datei kopieren (neuer Storage-Key), damit Altversion erhalten bleibt
+    with document_storage.open_stream(parent.storage_key) as f:
+        data = f.read()
+    storage_key, sha256, size = document_storage.save(org_id, parent.original_filename, data)
+
+    child = document_repository.create(
+        db,
+        org_id=org_id,
+        qb_key=parent.qb_key,
+        doc_type=parent.doc_type,
+        title=f"[ENTWURF] {parent.title}" if not parent.title.startswith("[ENTWURF] ") else parent.title,
+        original_filename=parent.original_filename,
+        storage_key=storage_key,
+        content_type=parent.content_type,
+        size_bytes=size,
+        sha256=sha256,
+        valid_from=None,
+        valid_until=None,
+        uploaded_by_user_id=actor.id,
+        generator_template_id=parent.generator_template_id,
+        generator_context=parent.generator_context,
+        slot_key=parent.slot_key,
+        bound_template_id=parent.bound_template_id,
+        status="entwurf",
+        version=parent.version + 1,
+        document_group_id=parent.document_group_id,
+        supersedes_id=parent.id,
+        change_note=change_note,
+        commit=False,
+    )
+    # Evidence der Altversion auf die neue Version umhängen (UNIQUE beachten)
+    evid = (
+        db.query(ReadinessAnswerEvidence)
+        .filter(ReadinessAnswerEvidence.document_id == parent.id)
+        .all()
+    )
+    for e in evid:
+        dup = (
+            db.query(ReadinessAnswerEvidence)
+            .filter(
+                ReadinessAnswerEvidence.answer_id == e.answer_id,
+                ReadinessAnswerEvidence.document_id == child.id,
+            )
+            .first()
+        )
+        if dup is None:
+            e.document_id = child.id
+    db.commit()
+    db.refresh(child)
+    _audit(db, actor, org_id, "document.new_version", child,
+           {"parent_id": parent.id, "new_version": child.version})
+    db.commit()
+    return child

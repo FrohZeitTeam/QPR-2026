@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { apiFetch } from "@/lib/api";
 import type { Document, MappeSlot } from "@/lib/types";
-import { slotStatusConfig, slotKindLabel, docStatusLabel } from "@/lib/slot-labels";
+import { slotStatusConfig, slotKindLabel } from "@/lib/slot-labels";
 import { friendlyGeneratorError } from "@/lib/generator-labels";
 import { UploadForm } from "./UploadForm";
+import { DocStatusBadge } from "./DocStatusBadge";
+import { WorkflowActions } from "./WorkflowActions";
 
 interface SlotCardProps {
   slot: MappeSlot;
@@ -83,25 +85,37 @@ export function SlotCard({ slot, onChanged }: SlotCardProps) {
 
           {/* Zugeordnete Dokumente */}
           {slot.documents.length > 0 && (
-            <ul className="mt-2 space-y-1">
+            <ul className="mt-2 space-y-2">
               {slot.documents.map((d) => (
                 <li
                   key={d.id}
-                  className="flex items-center gap-2 text-xs text-gray-600 bg-gray-50 rounded px-2 py-1"
+                  className="text-xs text-gray-600 bg-gray-50 rounded px-2 py-2"
                 >
-                  <svg className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  <span className="truncate flex-1">{d.title}</span>
-                  {d.is_generated && (
-                    <span className="text-[10px] text-gray-400 flex-shrink-0">Entwurf-Vorlage</span>
-                  )}
-                  <span className="text-[10px] text-gray-500 flex-shrink-0">{docStatusLabel(d.doc_status)}</span>
-                  {d.valid_until && (
-                    <span className="text-[10px] text-gray-400 flex-shrink-0 tabular-nums">
-                      bis {new Date(d.valid_until).toLocaleDateString("de-DE")}
-                    </span>
-                  )}
+                  <div className="flex items-center gap-2">
+                    <svg className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span className="truncate flex-1">{d.title}</span>
+                    {d.is_generated && (
+                      <span className="text-[10px] text-gray-400 flex-shrink-0">Entwurf-Vorlage</span>
+                    )}
+                    <DocStatusBadge status={d.doc_status} />
+                    {d.valid_until && (
+                      <span className="text-[10px] text-gray-400 flex-shrink-0 tabular-nums">
+                        bis {new Date(d.valid_until).toLocaleDateString("de-DE")}
+                      </span>
+                    )}
+                  </div>
+                  {/* Workflow-Aktionen je Slot-Dokument */}
+                  <div className="mt-1.5">
+                    <WorkflowActions
+                      docId={d.id}
+                      status={d.doc_status}
+                      title={d.title}
+                      onChanged={onChanged}
+                      compact
+                    />
+                  </div>
                 </li>
               ))}
             </ul>

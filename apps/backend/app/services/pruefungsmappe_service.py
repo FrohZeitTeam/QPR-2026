@@ -334,8 +334,10 @@ def _build_checklist_pdf(pruefteil: str, docs: list[Document]) -> bytes:
                 y -= 0.4 * cm
         y -= 0.3 * cm
 
-    # Freizugebende Entwürfe
-    drafts = [d for d in docs if d.generator_template_id is not None]
+    # Freizugebende Dokumente: Kriterium ist "nicht freigegeben" (Status),
+    # NICHT mehr "generiert" — sonst gelten hochgeladene, ungeprüfte Dokumente
+    # fälschlich als fertig (prüfungsrelevanter Bug, Phase 2).
+    drafts = [d for d in docs if getattr(d, "status", "freigegeben") != "freigegeben"]
     if drafts:
         if y < 4.0 * cm:
             _draw_footer(c)
@@ -405,7 +407,7 @@ def _get_doc_bytes_for_mappe(doc: Document, org) -> bytes:
         if tdef is not None:
             try:
                 extra = doc.generator_context or {}
-                context = _build_context(org, tdef, extra)
+                context = _build_context(org, tdef, extra, doc=doc)
                 return render_pdf(tdef, context, watermark=True)
             except Exception:
                 pass  # Fallback auf gespeicherte Bytes

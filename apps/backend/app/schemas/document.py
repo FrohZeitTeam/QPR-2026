@@ -56,10 +56,21 @@ class DocumentResponse(BaseModel):
     generator_template_id: str | None = None
     is_generated: bool = False
     slot_key: str | None = None
+    # Lebenszyklus / Dokumentenlenkung (Phase 2)
+    version: int = 1
+    status: str = "entwurf"
+    review_date: date | None = None
+    released_at: datetime | None = None
+    reviewed_at: datetime | None = None
+    document_group_id: int | None = None
+    bound_template_id: str | None = None
+    change_note: str | None = None
+    is_released: bool = False
 
     @model_validator(mode="after")
     def _compute_is_generated(self) -> "DocumentResponse":
         self.is_generated = self.generator_template_id is not None
+        self.is_released = self.status == "freigegeben"
         return self
 
     def model_post_init(self, __context) -> None:
@@ -72,6 +83,27 @@ class DocumentUpdateRequest(BaseModel):
     title: str | None = None
     valid_from: date | None = None
     valid_until: date | None = None
+    slot_key: str | None = None
+    bound_template_id: str | None = None
+    responsible_user_id: int | None = None
+    review_date: date | None = None
+
+
+# ── Lebenszyklus-Workflow (Phase 2) ──────────────────────────────────────────
+
+class DocumentReleaseRequest(BaseModel):
+    valid_from: date | None = None
+    valid_until: date | None = None
+    review_date: date | None = None
+    change_note: str | None = None
+
+
+class DocumentRejectRequest(BaseModel):
+    reason: str
+
+
+class DocumentNewVersionRequest(BaseModel):
+    change_note: str | None = None
 
 
 class MappeRequest(BaseModel):

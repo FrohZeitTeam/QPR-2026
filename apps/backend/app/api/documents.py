@@ -20,11 +20,14 @@ from app.repositories.organization_repository import get_organization_by_id
 from app.schemas.document import (
     DOC_TYPES,
     QB_KEYS,
+    DocumentNewVersionRequest,
+    DocumentRejectRequest,
+    DocumentReleaseRequest,
     DocumentResponse,
     DocumentUpdateRequest,
     MappeRequest,
 )
-from app.services import document_service, pruefungsmappe_service
+from app.services import document_lifecycle, document_service, pruefungsmappe_service
 from app.services.document_generator import (
     _build_context,
     get_template,
@@ -239,7 +242,7 @@ def _get_generated_tdef_and_context(doc, org):
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Vorlage nicht mehr verfügbar.",
         )
-    context = _rebuild_context_from_stored(org, tdef, doc.generator_context or {})
+    context = _rebuild_context_from_stored(org, tdef, doc.generator_context or {}, doc=doc)
     return tdef, context
 
 
@@ -317,7 +320,7 @@ def _get_pdf_bytes_for_doc(doc, org) -> tuple[bytes, bool]:
         if tdef is not None:
             ctx = doc.generator_context or {}
             try:
-                pdf_bytes = render_pdf(tdef, _rebuild_context_from_stored(org, tdef, ctx), watermark=True)
+                pdf_bytes = render_pdf(tdef, _rebuild_context_from_stored(org, tdef, ctx, doc=doc), watermark=True)
                 return pdf_bytes, True
             except Exception:
                 pass  # Fallback auf gespeicherte Datei
@@ -332,10 +335,10 @@ def _get_pdf_bytes_for_doc(doc, org) -> tuple[bytes, bool]:
         )
 
 
-def _rebuild_context_from_stored(org, tdef, extra: dict) -> dict:
+def _rebuild_context_from_stored(org, tdef, extra: dict, doc=None) -> dict:
     """Baut den Render-Kontext aus Org + gespeichertem extra-Dict neu auf."""
     try:
-        return _build_context(org, tdef, extra)
+        return _build_context(org, tdef, extra, doc=doc)
     except Exception:
         return extra
 
@@ -422,7 +425,7 @@ def download_docx(
 
     try:
         extra = doc.generator_context or {}
-        context = _build_context(org, tdef, extra)
+        context = _build_context(org, tdef, extra, doc=doc)
         docx_bytes = render_docx(tdef, context)
     except HTTPException:
         raise
@@ -462,6 +465,25 @@ def patch_document(
         k: v for k, v in payload.model_dump().items()
         if k in payload.model_fields_set
     }
+    # Inhalts-Freeze: title/doc_type/qb_key/valid_* nur im Status 'entwurf' änderbar.
+    doc = document_repository.get(db, ctx.org_id, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Dokument nicht gefunden")
+    _content_fields = {"title", "doc_type", "qb_key", "valid_from", "valid_until"}
+    if doc.status != "entwurf" and (_content_fields & set(fields.keys())):
+        raise HTTPException(
+            status_code=409,
+            detail="Inhalt ist nur im Status 'entwurf' änderbar. Für Änderungen neue Version anlegen.",
+        )
+    # slot_key / bound_template_id validieren
+    if fields.get("slot_key"):
+        from app.services import mappe_slots
+        if mappe_slots.get_slot(fields["slot_key"]) is None:
+            raise HTTPException(status_code=422, detail=f"Unbekannter slot_key: {fields['slot_key']}")
+    if fields.get("bound_template_id"):
+        from app.services.document_generator import get_template
+        if get_template(fields["bound_template_id"]) is None:
+            raise HTTPException(status_code=422, detail=f"Unbekannte bound_template_id: {fields['bound_template_id']}")
     return document_service.update_document(
         db,
         org_id=ctx.org_id,
@@ -471,6 +493,76 @@ def patch_document(
         ip_address=ip,
         user_agent=ua,
     )
+
+
+# ─── LEBENSZYKLUS-WORKFLOW (Phase 2) ────────────────────────────────────────
+
+
+@router.post("/{doc_id}/submit", response_model=DocumentResponse)
+def submit_document(
+    doc_id: int,
+    ctx: CurrentContext = Depends(require_usable_org),
+    db: Session = Depends(get_db),
+):
+    return document_lifecycle.submit(db, org_id=ctx.org_id, doc_id=doc_id, actor=ctx.user)
+
+
+@router.post("/{doc_id}/release", response_model=DocumentResponse)
+def release_document(
+    doc_id: int,
+    payload: DocumentReleaseRequest,
+    ctx: CurrentContext = Depends(require_usable_org),
+    db: Session = Depends(get_db),
+):
+    return document_lifecycle.release(
+        db, org_id=ctx.org_id, doc_id=doc_id, actor=ctx.user,
+        valid_from=payload.valid_from, valid_until=payload.valid_until,
+        review_date=payload.review_date, change_note=payload.change_note,
+    )
+
+
+@router.post("/{doc_id}/reject", response_model=DocumentResponse)
+def reject_document(
+    doc_id: int,
+    payload: DocumentRejectRequest,
+    ctx: CurrentContext = Depends(require_usable_org),
+    db: Session = Depends(get_db),
+):
+    return document_lifecycle.reject(db, org_id=ctx.org_id, doc_id=doc_id, actor=ctx.user, reason=payload.reason)
+
+
+@router.post("/{doc_id}/archive", response_model=DocumentResponse)
+def archive_document(
+    doc_id: int,
+    ctx: CurrentContext = Depends(require_usable_org),
+    db: Session = Depends(get_db),
+):
+    return document_lifecycle.archive(db, org_id=ctx.org_id, doc_id=doc_id, actor=ctx.user)
+
+
+@router.post("/{doc_id}/new-version", response_model=DocumentResponse, status_code=status.HTTP_201_CREATED)
+def new_version_document(
+    doc_id: int,
+    payload: DocumentNewVersionRequest,
+    ctx: CurrentContext = Depends(require_usable_org),
+    db: Session = Depends(get_db),
+):
+    return document_lifecycle.new_version(
+        db, org_id=ctx.org_id, doc_id=doc_id, actor=ctx.user, change_note=payload.change_note,
+    )
+
+
+@router.get("/{doc_id}/versions", response_model=list[DocumentResponse])
+def list_versions(
+    doc_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Vollständige Versionskette eines Dokuments (alle Versionen der Group)."""
+    doc = document_repository.get(db, ctx.org_id, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Dokument nicht gefunden")
+    return document_repository.list_group_versions(db, ctx.org_id, doc.document_group_id)
 
 
 # ─── DELETE ─────────────────────────────────────────────────────────────────

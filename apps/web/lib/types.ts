@@ -277,6 +277,14 @@ export interface AnswerUpsertRequest {
 
 // ─── Documents ───────────────────────────────────────────────────────────────
 
+/** Lebenszyklus-Status eines Dokuments (Phase 2). */
+export type DocStatus =
+  | "entwurf"
+  | "in_pruefung"
+  | "freigegeben"
+  | "abgelaufen"
+  | "archiviert";
+
 export interface Document {
   id: number;
   org_id: number;
@@ -296,6 +304,16 @@ export interface Document {
   is_generated?: boolean;
   // Mappen-Soll-Slot-Modell (Phase 1) — defensiv: kann fehlen
   slot_key?: string | null;
+  // Dokument-Lebenszyklus (Phase 2)
+  status: DocStatus;
+  version: number;
+  is_released: boolean;
+  review_date: string | null; // ISO date
+  released_at: string | null; // ISO datetime
+  reviewed_at: string | null; // ISO date
+  document_group_id: number | null;
+  bound_template_id: string | null;
+  change_note: string | null;
 }
 
 export interface DocumentUpdateRequest {
@@ -304,6 +322,28 @@ export interface DocumentUpdateRequest {
   title?: string | null;
   valid_from?: string | null;
   valid_until?: string | null;
+  // Metadaten (immer erlaubt)
+  slot_key?: string | null;
+  bound_template_id?: string | null;
+  responsible_user_id?: number | null;
+  review_date?: string | null;
+}
+
+// ─── Dokument-Workflow (Phase 2) ───────────────────────────────────────────────
+
+export interface DocumentReleaseRequest {
+  valid_from?: string | null;
+  valid_until?: string | null;
+  review_date?: string | null;
+  change_note?: string | null;
+}
+
+export interface DocumentRejectRequest {
+  reason: string;
+}
+
+export interface DocumentNewVersionRequest {
+  change_note?: string | null;
 }
 
 // ─── Generator ────────────────────────────────────────────────────────────────

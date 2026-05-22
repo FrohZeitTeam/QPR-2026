@@ -105,7 +105,7 @@ def test_generated_doc_gets_slot_key(client, onboarded_org):
     assert r.json()["slot_key"] == "qb5.hygieneplan"
 
 
-def test_upload_with_slot_key_binds_and_counts(client, onboarded_org):
+def test_upload_binds_then_release_counts(client, onboarded_org):
     pdf = b"%PDF-1.4\n%%EOF\n"
     r = client.post(
         "/api/documents",
@@ -113,8 +113,18 @@ def test_upload_with_slot_key_binds_and_counts(client, onboarded_org):
         data={"title": "Eigener Hygieneplan", "doc_type": "hygieneplan", "slot_key": "qb5.hygieneplan"},
     )
     assert r.status_code == 201, r.text
-    assert r.json()["slot_key"] == "qb5.hygieneplan"
-    # Coverage steigt (Upload gilt als freigegeben)
+    doc = r.json()
+    assert doc["slot_key"] == "qb5.hygieneplan"
+    assert doc["status"] == "entwurf"
+    # Vor Freigabe NICHT erfüllt (Phase 2: Uploads starten als Entwurf)
+    cov = client.get("/api/mappe/coverage").json()
+    assert cov["overall"]["slots_fulfilled"] == 0
+    # Freigabe-Workflow: submit -> release
+    assert client.post(f"/api/documents/{doc['id']}/submit").status_code == 200
+    rel = client.post(f"/api/documents/{doc['id']}/release", json={})
+    assert rel.status_code == 200, rel.text
+    assert rel.json()["status"] == "freigegeben"
+    # Jetzt erfüllt
     cov = client.get("/api/mappe/coverage").json()
     assert cov["overall"]["slots_fulfilled"] >= 1
 

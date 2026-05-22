@@ -67,6 +67,19 @@ class Document(Base):
     slot_key: Mapped[str | None] = mapped_column(String(64), nullable=True)
     released_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
+    # ── Lebenszyklus / Dokumentenlenkung (Phase 2) ──────────────────────────
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), default="entwurf", nullable=False)
+    reviewed_by: Mapped[int | None] = mapped_column(Integer, ForeignKey("users.id"), nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    released_by: Mapped[int | None] = mapped_column(Integer, ForeignKey("users.id"), nullable=True)
+    review_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    responsible_user_id: Mapped[int | None] = mapped_column(Integer, ForeignKey("users.id"), nullable=True)
+    document_group_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    supersedes_id: Mapped[int | None] = mapped_column(Integer, ForeignKey("documents.id"), nullable=True)
+    change_note: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    bound_template_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, nullable=False
     )
@@ -83,7 +96,14 @@ class Document(Base):
             f"doc_type IN {_DOC_TYPES}",
             name="ck_document_doc_type",
         ),
+        CheckConstraint(
+            "status IN ('entwurf','in_pruefung','freigegeben','abgelaufen','archiviert')",
+            name="ck_document_status",
+        ),
         Index("ix_documents_org_qb_key", "org_id", "qb_key"),
         Index("ix_documents_org_valid_until", "org_id", "valid_until"),
         Index("ix_documents_org_slot_key", "org_id", "slot_key"),
+        Index("ix_documents_group", "document_group_id"),
+        Index("ix_documents_org_status", "org_id", "status"),
+        Index("ix_documents_review_date", "review_date"),
     )

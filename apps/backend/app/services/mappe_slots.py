@@ -249,6 +249,9 @@ def compute_slots(pruefteil: str, docs, today: date) -> list[dict]:
                     "released_at": getattr(d, "released_at", None),
                     "valid_until": d.valid_until,
                     "doc_status": _doc_status(slot, d, today),
+                    # Lifecycle-Status + Version (für Workflow-Buttons in der Slot-Ansicht)
+                    "status": getattr(d, "status", "entwurf"),
+                    "version": getattr(d, "version", 1),
                 }
                 for d in relevant
             ],

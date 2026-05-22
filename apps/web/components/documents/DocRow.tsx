@@ -9,12 +9,20 @@ import { QbBadge } from "./QbBadge";
 import { ExpiryBadge } from "./ExpiryBadge";
 import { EditDocModal } from "./EditDocModal";
 import { DocPreviewModal } from "./DocPreviewModal";
+import { DocStatusBadge } from "./DocStatusBadge";
+import { WorkflowActions } from "./WorkflowActions";
 
 interface DocRowProps {
   doc: Document;
   org?: Org | null;
   onUpdated: (updated: Document) => void;
   onDeleted: (id: number) => void;
+  /**
+   * Nach einer Workflow-Mutation (submit/release/reject/archive/new-version):
+   * Coverage + Slots + Dokumentliste neu laden. Ein Vollständiges Refetch ist
+   * nötig, weil sich die sichtbare Versionsmenge ändern kann.
+   */
+  onWorkflowChanged: () => void;
 }
 
 function formatDateTime(iso: string): string {
@@ -44,7 +52,7 @@ function resolveIsDemo(org?: Org | null): boolean {
   return false;
 }
 
-export function DocRow({ doc, org, onUpdated, onDeleted }: DocRowProps) {
+export function DocRow({ doc, org, onUpdated, onDeleted, onWorkflowChanged }: DocRowProps) {
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [downloadingDocx, setDownloadingDocx] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -173,6 +181,9 @@ export function DocRow({ doc, org, onUpdated, onDeleted }: DocRowProps) {
           <QbBadge qbKey={doc.qb_key} />
         </td>
         <td className="px-4 py-3">
+          <DocStatusBadge status={doc.status} version={doc.version} />
+        </td>
+        <td className="px-4 py-3">
           <ExpiryBadge validUntil={doc.valid_until} />
         </td>
         <td className="px-4 py-3 text-sm text-gray-500">
@@ -294,6 +305,19 @@ export function DocRow({ doc, org, onUpdated, onDeleted }: DocRowProps) {
               </button>
             )}
           </div>
+
+          {/* Workflow-Aktionen (Lebenszyklus) */}
+          <div className="mt-2">
+            <WorkflowActions
+              docId={doc.id}
+              status={doc.status}
+              version={doc.version}
+              title={doc.title}
+              doc={doc}
+              onChanged={onWorkflowChanged}
+            />
+          </div>
+
           {actionError && (
             <p className="text-xs text-red-600 mt-1 max-w-xs">{actionError}</p>
           )}

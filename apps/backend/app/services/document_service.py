@@ -152,9 +152,9 @@ def upload_document(
         valid_until=valid_until,
         uploaded_by_user_id=uploaded_by_user_id,
         slot_key=slot_key,
-        # Hochgeladene Bestandsdokumente gelten in Phase 1 als freigegeben
-        # (zählen direkt in der Mappen-Coverage). Der Freigabe-Workflow folgt in Phase 2.
-        released_at=datetime.utcnow(),
+        # Phase 2: Uploads starten als Entwurf und müssen freigegeben werden
+        # (Status-Workflow). Sie zählen erst nach Freigabe in der Mappen-Coverage.
+        status="entwurf",
     )
 
     audit_service.log(

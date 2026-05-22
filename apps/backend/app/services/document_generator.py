@@ -584,7 +584,7 @@ def _render_user_prompt(prompt_template: str, org_context: dict) -> str:
         return prompt_template
 
 
-def _build_context(org, tdef: TemplateDef, extra: dict | None) -> dict:
+def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None) -> dict:
     from app.services import ki_service  # lazy import — kein API-Key nötig beim Import
 
     extra = extra or {}
@@ -633,6 +633,9 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None) -> dict:
         "pflegesoftware": _g("pflegesoftware"),
         "pruefteil": org.pruefteil,
     }
+    def _fmt(dt):
+        return dt.strftime("%d.%m.%Y") if dt else None
+
     doc_ctx = {
         "title": tdef.title,
         "id": tdef.id.upper().replace("_", "-"),
@@ -641,7 +644,23 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None) -> dict:
         "erstellt_am": date.today().strftime("%d.%m.%Y"),
         "geltungsbereich": f"Gesamter {org.name}, alle Mitarbeitenden",
         "jahr": extra.get("jahr"),
+        # Lenkungsfelder (Default = leer/Platzhalter; werden aus dem DB-Doc gespeist)
+        "status": None,
+        "gueltig_ab": None,
+        "gueltig_bis": None,
+        "naechste_revision": None,
+        "geprueft_am": None,
+        "freigegeben_am": None,
     }
+    # Lenkungsblock aus dem DB-Dokument speisen (Re-Render/Preview bestehender Docs)
+    if doc is not None:
+        doc_ctx["version"] = f"v{getattr(doc, 'version', 1)}.0"
+        doc_ctx["status"] = getattr(doc, "status", None)
+        doc_ctx["gueltig_ab"] = _fmt(getattr(doc, "valid_from", None))
+        doc_ctx["gueltig_bis"] = _fmt(getattr(doc, "valid_until", None))
+        doc_ctx["naechste_revision"] = _fmt(getattr(doc, "review_date", None))
+        doc_ctx["geprueft_am"] = _fmt(getattr(doc, "reviewed_at", None))
+        doc_ctx["freigegeben_am"] = _fmt(getattr(doc, "released_at", None))
 
     context = {"org": org_ctx, "doc": doc_ctx, "pruefteil": org.pruefteil, **extra}
 

@@ -3,7 +3,7 @@
  * Einzige Quelle der Wahrheit für die Darstellung von Slot-Status und -Art.
  */
 
-import type { SlotStatus, SlotKind } from "@/lib/types";
+import type { SlotStatus, SlotKind, DocStatus } from "@/lib/types";
 
 // ─── Slot-Status ───────────────────────────────────────────────────────────────
 
@@ -91,4 +91,58 @@ export const DOC_STATUS_LABELS: Record<string, string> = {
 
 export function docStatusLabel(status: string): string {
   return DOC_STATUS_LABELS[status] ?? status;
+}
+
+// ─── Dokument-Lebenszyklus-Status (Phase 2) ───────────────────────────────────
+
+interface DocLifecycleConfig {
+  label: string;
+  /** Hintergrund-/Textklassen für ein Status-Badge. */
+  badgeClass: string;
+}
+
+/**
+ * Farb-/Label-Mapping für den Lebenszyklus-Status eines Dokuments.
+ * entwurf=grau, in_pruefung=blau, freigegeben=grün, abgelaufen=rot, archiviert=neutral.
+ */
+export const DOC_LIFECYCLE_CONFIG: Record<DocStatus, DocLifecycleConfig> = {
+  entwurf: {
+    label: "Entwurf",
+    badgeClass: "bg-gray-100 text-gray-700 border border-gray-200",
+  },
+  in_pruefung: {
+    label: "In Prüfung",
+    badgeClass: "bg-blue-100 text-blue-800 border border-blue-200",
+  },
+  freigegeben: {
+    label: "Freigegeben",
+    badgeClass: "bg-green-100 text-green-800 border border-green-200",
+  },
+  abgelaufen: {
+    label: "Abgelaufen",
+    badgeClass: "bg-red-100 text-red-800 border border-red-200",
+  },
+  archiviert: {
+    label: "Archiviert",
+    badgeClass: "bg-gray-50 text-gray-400 border border-gray-200",
+  },
+};
+
+export function docLifecycleConfig(status: string): DocLifecycleConfig {
+  const direct = DOC_LIFECYCLE_CONFIG[status as DocStatus];
+  if (direct) return direct;
+  // Fallback: Slot-flavoured Status (z. B. "eigendokument", "laeuft_ab")
+  // sinnvoll abbilden statt „Unbekannt" anzuzeigen.
+  const slotCfg = SLOT_STATUS_CONFIG[status as SlotStatus];
+  if (slotCfg) {
+    return { label: slotCfg.label, badgeClass: slotCfg.badgeClass };
+  }
+  return {
+    label: DOC_STATUS_LABELS[status] ?? status,
+    badgeClass: "bg-gray-100 text-gray-500 border border-gray-200",
+  };
+}
+
+export function docLifecycleLabel(status: string): string {
+  return docLifecycleConfig(status).label;
 }
