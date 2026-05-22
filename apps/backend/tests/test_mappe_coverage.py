@@ -29,6 +29,29 @@ def test_catalog_consistency():
     assert len(mappe_slots._SLOT_BY_TEMPLATE) == len(slot_tpls)
 
 
+def test_qb_display_1b_mapping():
+    """1b-Anzeige: QB4→QB2, QB5→QB3, QB2→QB1; 1a identisch."""
+    assert mappe_slots.qb_display("QB4", "1b") == "QB2"
+    assert mappe_slots.qb_display("QB5", "1b") == "QB3"
+    assert mappe_slots.qb_display("QB2", "1b") == "QB1"
+    assert mappe_slots.qb_display("QB1", "1b") == "QB1"
+    assert mappe_slots.qb_display("QB5", "1a") == "QB5"
+
+
+def test_coverage_1b_displays_qb1_qb2_qb3():
+    cov = mappe_slots.compute_coverage("1b", [], date.today())
+    assert sorted(b["qb_key"] for b in cov["by_qb"]) == ["QB1", "QB2", "QB3"]
+
+
+def test_mappe_1b_folder_for_qm_doc():
+    """Ein QM/Hygiene-Dokument (1a-QB5) landet in 1b unter QB3."""
+    from app.services import pruefungsmappe_service as pm
+    assert pm._qb_folder_for("QB5", "1b").startswith("QB3_")
+    assert pm._qb_folder_for("QB4", "1b").startswith("QB2_")
+    # 1a unverändert
+    assert pm._qb_folder_for("QB5", "1a").startswith("QB5_")
+
+
 def test_1b_has_no_qb3_slots():
     s1b = mappe_slots.slots_for_pruefteil("1b")
     assert all(s.qb_key != "QB3" for s in s1b)

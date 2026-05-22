@@ -160,6 +160,46 @@ _FULFILLED = {"freigegeben", "laeuft_ab"}
 _EXPIRY_WARN_DAYS = 90
 
 
+# ── QPR-Feinschliff: prüfteilabhängige QB-Anzeige ───────────────────────────
+# 1b hat eine andere QB-Gliederung als 1a (Quelle: docs/qpr-quelle/):
+#   1a-QB1 → 1b-QB1 (unabhängig+abhängig zu prüfende Aspekte)
+#   1a-QB2 (vereinbarte Leistungen) → 1b-QB1 (Alltagsgestaltung 1.4)
+#   1a-QB4 (Angehörige/Gewalt)      → 1b-QB2 (sonstige personenbez. Aspekte)
+#   1a-QB5 (QM/Hygiene/Leitung)     → 1b-QB3 (einrichtungsbezogen)
+#   1a-QB3 (ärztl. Maßnahmen/HKP)   → entfällt in 1b
+_QB_DISPLAY_1B: dict[str, str] = {
+    "QB1": "QB1", "QB2": "QB1", "QB3": "QB3", "QB4": "QB2", "QB5": "QB3",
+}
+
+QB_TITLES: dict[str, dict[str, str]] = {
+    "1a": {
+        "QB1": "Unabhängig von vereinbarten Leistungen zu prüfende Aspekte",
+        "QB2": "Versorgung im Rahmen der individuell vereinbarten Leistungen",
+        "QB3": "Maßnahmen im Rahmen ärztlich verordneter Leistungen",
+        "QB4": "Sonstige Qualitätsaspekte in der personenbezogenen Prüfung",
+        "QB5": "Qualitätsmanagement und Hygiene (einrichtungsbezogen)",
+    },
+    "1b": {
+        "QB1": "Unabhängig und abhängig von vereinbarten Leistungen zu prüfende Aspekte",
+        "QB2": "Sonstige Qualitätsaspekte in der personenbezogenen Prüfung",
+        "QB3": "Qualitätsmanagement und Hygiene (einrichtungsbezogen)",
+    },
+}
+
+
+def qb_display(qb_key: str | None, pruefteil: str) -> str | None:
+    """Anzeige-QB je Prüfteil. 1a = identisch; 1b mappt QB2/QB4/QB5 → QB1/QB2/QB3."""
+    if qb_key is None:
+        return None
+    if pruefteil == "1b":
+        return _QB_DISPLAY_1B.get(qb_key, qb_key)
+    return qb_key
+
+
+def qb_title(qb_key: str, pruefteil: str) -> str:
+    return QB_TITLES.get(pruefteil, {}).get(qb_key, qb_key)
+
+
 def get_slot(slot_key: str) -> SlotDef | None:
     return _SLOT_BY_KEY.get(slot_key)
 
@@ -233,6 +273,7 @@ def compute_slots(pruefteil: str, docs, today: date) -> list[dict]:
         result.append({
             "slot_key": slot.slot_key,
             "qb_key": slot.qb_key,
+            "qb_display": qb_display(slot.qb_key, pruefteil),
             "title": slot.title,
             "kind": slot.kind,
             "status": slot_status(slot, pruefteil, docs, today),
@@ -292,8 +333,9 @@ def compute_coverage(pruefteil: str, docs, today: date) -> dict:
                 "title": slot.title, "valid_until": _best_valid_until(slot),
             })
 
-        b = qb_buckets.setdefault(slot.qb_key, {
-            "qb_key": slot.qb_key, "slots_required": 0, "slots_fulfilled": 0,
+        disp = qb_display(slot.qb_key, pruefteil)
+        b = qb_buckets.setdefault(disp, {
+            "qb_key": disp, "slots_required": 0, "slots_fulfilled": 0,
             "status_counts": {},
         })
         b["slots_required"] += 1

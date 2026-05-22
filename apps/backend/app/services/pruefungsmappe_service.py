@@ -35,7 +35,14 @@ _QB_FOLDER: dict[str, str] = {
 }
 _NO_QB_FOLDER = "00_Ohne_Zuordnung"
 
-# Lesbare QB-Titel (für Deckblatt / Checkliste)
+# 1b-Ordnernamen (eigene QB-Gliederung: QB1/QB2 personenbezogen + QB3 einrichtungsbez.)
+_QB_FOLDER_1B: dict[str, str] = {
+    "QB1": "QB1_Unabhaengig_und_abhaengig_zu_pruefende_Aspekte",
+    "QB2": "QB2_Sonstige_personenbezogene_Aspekte",
+    "QB3": "QB3_Qualitaetsmanagement_und_Hygiene",
+}
+
+# Lesbare QB-Titel (für Deckblatt / Checkliste) — Fallback 1a; 1b via mappe_slots.qb_title
 _QB_TITLE: dict[str, str] = {
     "QB1": "Allgemeine und risikobezogene Aspekte",
     "QB2": "Individuell vereinbarte Leistungen",
@@ -43,6 +50,24 @@ _QB_TITLE: dict[str, str] = {
     "QB4": "Weitere personenbezogene Aspekte",
     "QB5": "Organisatorische und einrichtungsbezogene Aspekte",
 }
+
+
+def _qb_folder_for(qb_key: str | None, pruefteil: str) -> str:
+    """Ordnername je Dokument-QB, prüfteilabhängig (1b mappt QB4→QB2, QB5→QB3)."""
+    from app.services import mappe_slots
+    if not qb_key:
+        return _NO_QB_FOLDER
+    disp = mappe_slots.qb_display(qb_key, pruefteil)
+    if pruefteil == "1b":
+        return _QB_FOLDER_1B.get(disp, _NO_QB_FOLDER)
+    return _QB_FOLDER.get(disp, _NO_QB_FOLDER)
+
+
+def _qb_title_for(qb_key: str, pruefteil: str) -> str:
+    from app.services import mappe_slots
+    if pruefteil == "1b":
+        return mappe_slots.qb_title(qb_key, "1b")
+    return _QB_TITLE.get(qb_key, "")
 
 # doc_type-Rohwert → Klartextbezeichnung (Inhaltsverzeichnis)
 _DOC_TYPE_LABELS: dict[str, str] = {
@@ -63,10 +88,11 @@ _PRUEFTEIL_LABEL: dict[str, str] = {
     "1b": "Teil 1b — Ambulanter Betreuungsdienst (§ 71 Abs. 1a SGB XI)",
 }
 
-# Erwartete Qualitätsbereiche je Prüfteil (1b kennt KEINEN QB3)
+# Erwartete (Anzeige-)Qualitätsbereiche je Prüfteil (Feinschliff):
+# 1a = QB1-5; 1b = QB1/QB2 personenbezogen + QB3 einrichtungsbezogen.
 _EXPECTED_QBS: dict[str, list[str]] = {
     "1a": ["QB1", "QB2", "QB3", "QB4", "QB5"],
-    "1b": ["QB1", "QB2", "QB4", "QB5"],
+    "1b": ["QB1", "QB2", "QB3"],
 }
 
 # Selbst zu führende Praxisnachweise je QB (vom Dienst aus dem Echtbetrieb
@@ -99,6 +125,20 @@ _PRAXISNACHWEISE: dict[str, list[str]] = {
         "Audit-/Qualitätszirkel-Protokolle",
     ],
 }
+
+def _praxisnachweise_for(disp_qb: str, pruefteil: str) -> list[str]:
+    """Praxisnachweise je Anzeige-QB (prüfteilabhängig). Für 1b werden die
+    1a-QB-Listen über qb_display zusammengeführt (QB2→QB1, QB4→QB2, QB5→QB3)."""
+    from app.services import mappe_slots
+    out: list[str] = []
+    for src_qb, items in _PRAXISNACHWEISE.items():
+        # 1a-QB3 (ärztl. Maßnahmen/HKP) existiert in 1b nicht.
+        if pruefteil == "1b" and src_qb == "QB3":
+            continue
+        if mappe_slots.qb_display(src_qb, pruefteil) == disp_qb:
+            out.extend(items)
+    return out
+
 
 PAGE_W, PAGE_H = A4
 MARGIN_LEFT = 2.5 * cm
@@ -219,7 +259,8 @@ def _build_cover_pdf(
     # Gruppiere nach QB (dann keine-QB)
     groups: dict[str | None, list[Document]] = {}
     for doc in docs:
-        groups.setdefault(doc.qb_key, []).append(doc)
+        from app.services import mappe_slots
+        groups.setdefault(mappe_slots.qb_display(doc.qb_key, pruefteil), []).append(doc)
 
     # Alle erwarteten QBs anzeigen (auch leere) → fehlende Bereiche sichtbar
     expected = _EXPECTED_QBS.get(pruefteil, ["QB1", "QB2", "QB3", "QB4", "QB5"])
@@ -239,7 +280,7 @@ def _build_cover_pdf(
         if qb is None:
             heading = "Ohne Zuordnung"
         else:
-            heading = f"{qb} — {_QB_TITLE.get(qb, '')}"
+            heading = f"{qb} — {_qb_title_for(qb, pruefteil)}"
         c.setFont("Helvetica-Bold", 11)
         c.setFillColor(colors.HexColor("#1A3A5C"))
         c.drawString(MARGIN_LEFT, y, heading)
@@ -319,11 +360,11 @@ def _build_checklist_pdf(pruefteil: str, docs: list[Document]) -> bytes:
             y = PAGE_H - 2.5 * cm
         c.setFont("Helvetica-Bold", 11)
         c.setFillColor(colors.HexColor("#1A3A5C"))
-        c.drawString(MARGIN_LEFT, y, f"{qb} — {_QB_TITLE.get(qb, '')}")
+        c.drawString(MARGIN_LEFT, y, f"{qb} — {_qb_title_for(qb, pruefteil)}")
         y -= 0.55 * cm
         c.setFont("Helvetica", 9)
         c.setFillColor(colors.black)
-        for item in _PRAXISNACHWEISE.get(qb, []):
+        for item in _praxisnachweise_for(qb, pruefteil):
             if y < 3.0 * cm:
                 _draw_footer(c)
                 c.showPage()
@@ -449,7 +490,7 @@ def build_mappe_zip_to_file(
             zf.writestr("00_Checkliste_Offene_Punkte.pdf", checklist_pdf)
 
             for doc in docs:
-                folder = _QB_FOLDER.get(doc.qb_key, _NO_QB_FOLDER) if doc.qb_key else _NO_QB_FOLDER
+                folder = _qb_folder_for(doc.qb_key, pruefteil)
                 # Slash/Backslash im Titel würden beim Entpacken einen
                 # Phantom-Unterordner erzeugen → defensiv ersetzen.
                 clean_fn = doc.original_filename.replace("/", "-").replace("\\", "-")
@@ -503,7 +544,7 @@ def build_mappe_zip(
         zf.writestr("00_Checkliste_Offene_Punkte.pdf", checklist_pdf)
 
         for doc in docs:
-            folder = _QB_FOLDER.get(doc.qb_key, _NO_QB_FOLDER) if doc.qb_key else _NO_QB_FOLDER
+            folder = _qb_folder_for(doc.qb_key, pruefteil)
             safe_name = f"{doc.id:06d}_{doc.original_filename}"
             zip_path = f"{folder}/{safe_name}"
 
