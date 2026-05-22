@@ -21,7 +21,10 @@ import { apiFetch, apiUrl, ApiRequestError } from "@/lib/api";
 import type { Document, GeneratorTemplate } from "@/lib/types";
 import { DOC_TYPE_LABELS } from "@/components/documents/constants";
 import { ClassificationBadge } from "@/components/documents/ClassificationBadge";
+import { DocStatusBadge } from "@/components/documents/DocStatusBadge";
 import { friendlyGeneratorError } from "@/lib/generator-labels";
+
+const _RELEASED = ["freigegeben", "laeuft_ab", "abgelaufen", "archiviert"];
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -149,24 +152,31 @@ interface TemplateItemProps {
   template: GeneratorTemplate;
   assessmentId: number;
   answerId: number | null;
+  /** Bereits vorhandenes Dokument zu dieser Vorlage (falls schon erzeugt). */
+  existingDoc?: Document | null;
+  /** Nach (Neu-)Erzeugen: übergeordnete Dokumentliste neu laden. */
+  onGenerated?: () => void;
 }
 
-function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
+function TemplateItem({ template, assessmentId, answerId, existingDoc, onGenerated }: TemplateItemProps) {
   const [expanded, setExpanded] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
   const [createdDoc, setCreatedDoc] = useState<Document | null>(null);
 
   const hasExtraFields = template.extra_fields.length > 0;
   const docTypeLabel = DOC_TYPE_LABELS[template.doc_type] ?? template.doc_type;
 
+  // Maßgebliches Dokument: gerade erzeugt ODER bereits vorhanden.
+  const doc = createdDoc ?? existingDoc ?? null;
+  const isReleased = doc != null && _RELEASED.includes(doc.status);
+  const justCreated = createdDoc != null;
+
   async function handleGenerateDirect() {
     setLoading(true);
     setError(null);
-    setSuccess(false);
     try {
-      const doc = await apiFetch<Document>("/api/generator/generate", {
+      const created = await apiFetch<Document>("/api/generator/generate", {
         method: "POST",
         body: JSON.stringify({
           template_id: template.id,
@@ -174,8 +184,8 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
           ...(answerId !== null ? { answer_id: answerId } : {}),
         }),
       });
-      setCreatedDoc(doc);
-      setSuccess(true);
+      setCreatedDoc(created);
+      onGenerated?.();
     } catch (err) {
       setError(friendlyGeneratorError(err));
     } finally {
@@ -183,10 +193,10 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
     }
   }
 
-  function handleSuccess(doc: Document) {
-    setCreatedDoc(doc);
-    setSuccess(true);
+  function handleSuccess(created: Document) {
+    setCreatedDoc(created);
     setExpanded(false);
+    onGenerated?.();
   }
 
   return (
@@ -211,8 +221,10 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
           )}
         </div>
 
-        {/* Aktion-Button */}
-        {!success && (
+        {/* Aktion-Button: nur wenn noch kein Dokument vorliegt → „Erstellen".
+            Liegt ein nicht freigegebener Entwurf vor → „Neu erzeugen" (ersetzt).
+            Freigegebenes Dokument → keine Aktion (fertig). */}
+        {!doc ? (
           hasExtraFields ? (
             <button
               type="button"
@@ -235,7 +247,20 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
               {loading ? "…" : "Erstellen"}
             </button>
           )
-        )}
+        ) : !isReleased ? (
+          <button
+            type="button"
+            onClick={hasExtraFields ? () => setExpanded((v) => !v) : handleGenerateDirect}
+            disabled={loading}
+            title="Erzeugt den Entwurf neu und ersetzt den vorhandenen."
+            className="flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-gray-600 border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-60 transition-colors"
+          >
+            {loading ? (
+              <span className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
+            ) : null}
+            {hasExtraFields && expanded ? "Schließen" : "Neu erzeugen"}
+          </button>
+        ) : null}
       </div>
 
       {/* Fehlermeldung */}
@@ -245,33 +270,45 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
         </p>
       )}
 
-      {/* Erfolgsmeldung */}
-      {success && (
+      {/* „Liegt bereits vor"-Panel: sobald ein Dokument existiert (neu erzeugt
+          oder bereits vorhanden). */}
+      {doc && (
         <div className="mt-1.5 rounded bg-green-50 border border-green-200 px-2.5 py-2 text-xs text-green-800 space-y-1">
-          <p className="font-semibold">Entwurf erstellt und als Nachweis verknüpft.</p>
-          <p className="text-green-700">
-            Bitte prüfen Sie den Entwurf fachlich vor der Verwendung (ENTWURF).
-          </p>
+          <div className="flex items-center gap-2 flex-wrap">
+            <svg className="w-3.5 h-3.5 text-green-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span className="font-semibold">
+              {justCreated
+                ? "Entwurf erstellt und als Nachweis verknüpft."
+                : "Dokument liegt bereits vor."}
+            </span>
+            <DocStatusBadge status={doc.status} />
+          </div>
+          {!isReleased && (
+            <p className="text-green-700">
+              Bitte fachlich prüfen und freigeben (ENTWURF). „Neu erzeugen"
+              ersetzt diesen Entwurf.
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-3 pt-0.5">
-            {createdDoc && (
-              <button
-                type="button"
-                onClick={() =>
-                  window.open(
-                    apiUrl(`/api/documents/${createdDoc.id}/render`),
-                    "_blank",
-                    "noopener,noreferrer"
-                  )
-                }
-                className="inline-flex items-center gap-1 text-petrol-700 font-medium hover:underline"
-              >
-                <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-                PDF ansehen
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() =>
+                window.open(
+                  apiUrl(`/api/documents/${doc.id}/render`),
+                  "_blank",
+                  "noopener,noreferrer"
+                )
+              }
+              className="inline-flex items-center gap-1 text-petrol-700 font-medium hover:underline"
+            >
+              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              PDF ansehen
+            </button>
             <Link
               href="/dokumente"
               className="inline-flex items-center gap-1 text-petrol-700 font-medium hover:underline"
@@ -286,7 +323,7 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
       )}
 
       {/* Inline-Formular für extra_fields */}
-      {hasExtraFields && expanded && !success && (
+      {hasExtraFields && expanded && (
         <ExtraFieldsForm
           template={template}
           assessmentId={assessmentId}
@@ -311,6 +348,26 @@ export function ItemTemplateActions({
   const [open, setOpen] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const checkedRef = useRef(false);
+
+  // Bereits vorhandene Dokumente je Vorlage (template_id → Dokument).
+  const [docByTemplate, setDocByTemplate] = useState<Record<string, Document>>({});
+  const loadDocs = useCallback(() => {
+    apiFetch<Document[]>("/api/documents")
+      .then((docs) => {
+        const map: Record<string, Document> = {};
+        for (const d of docs) {
+          if (d.generator_template_id && !map[d.generator_template_id]) {
+            map[d.generator_template_id] = d;
+          }
+        }
+        setDocByTemplate(map);
+      })
+      .catch(() => setDocByTemplate({}));
+  }, []);
+  // Beim Öffnen des Panels die vorhandenen Dokumente laden.
+  useEffect(() => {
+    if (open) loadDocs();
+  }, [open, loadDocs]);
 
   // Einmaliger Check: gibt es Vorlagen für diesen QB?
   useEffect(() => {
@@ -424,6 +481,8 @@ export function ItemTemplateActions({
                   template={tpl}
                   assessmentId={assessmentId}
                   answerId={answerId}
+                  existingDoc={docByTemplate[tpl.id] ?? null}
+                  onGenerated={loadDocs}
                 />
               ))}
             </div>
