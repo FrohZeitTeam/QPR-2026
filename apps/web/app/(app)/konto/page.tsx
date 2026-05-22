@@ -23,6 +23,7 @@ import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 import { TarifMatrix } from "@/components/ui/TarifMatrix";
 import { BillingSection } from "@/components/billing/BillingSection";
 import { EmailPrefsToggle } from "@/components/EmailPrefsToggle";
+import { StaffSection } from "@/components/StaffSection";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
 import { hasCapability } from "@/lib/capabilities";
 import {
@@ -1060,6 +1061,7 @@ export default function KontoPage() {
   const kontoTabs: { key: string; label: string }[] = [
     { key: "profil", label: "Profil & Sicherheit" },
     { key: "organisation", label: "Organisation" },
+    { key: "mitarbeiter", label: "Mitarbeiter" },
     { key: "abo", label: "Abo & Tarif" },
     ...(canManageMembers ? [{ key: "team", label: "Mitglieder" }] : []),
     { key: "recht", label: "Recht & Daten" },
@@ -1524,6 +1526,13 @@ export default function KontoPage() {
               </p>
             )}
           </form>
+        </Section>
+      )}
+
+      {/* ── Mitarbeiter & Qualifikationen ── */}
+      {tab === "mitarbeiter" && (
+        <Section title="Mitarbeiter & Qualifikationen">
+          <StaffSection canManage={canManageMembers} />
         </Section>
       )}
 

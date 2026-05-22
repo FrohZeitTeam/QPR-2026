@@ -58,10 +58,16 @@
       </tr>
     </thead>
     <tbody>
+      {% if org.staff %}
+      {% for s in org.staff %}
+      <tr><td>{{ s.name }}</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td class="doc-meta__placeholder">—</td></tr>
+      {% endfor %}
+      {% else %}
       <tr><td class="doc-meta__placeholder">—</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td class="doc-meta__placeholder">—</td></tr>
       <tr><td class="doc-meta__placeholder">—</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td class="doc-meta__placeholder">—</td></tr>
       <tr><td class="doc-meta__placeholder">—</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td class="doc-meta__placeholder">—</td></tr>
       <tr><td class="doc-meta__placeholder">(weitere einzutragen)</td><td>☐</td><td>☐</td><td>☐</td><td>☐</td><td class="doc-meta__placeholder">—</td></tr>
+      {% endif %}
     </tbody>
   </table>
   <div class="hint-box hint-box--warn"><strong>Prüferfordernis:</strong> Die Originalnachweise

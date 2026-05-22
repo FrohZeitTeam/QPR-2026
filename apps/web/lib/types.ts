@@ -632,3 +632,40 @@ export interface ApiError {
   status: number;
   detail: string;
 }
+
+// ─── Personalstamm (Mitarbeiter & Qualifikationen) ────────────────────────────
+
+export interface StaffMember {
+  id: number;
+  first_name: string;
+  last_name: string;
+  email: string | null;
+  phone: string | null;
+  functions: string[];
+  primary_qualification: string | null;
+  qualification_date: string | null;
+  weiterbildung_ue: number | null;
+  additional_qualifications: Record<string, unknown>[];
+  training_history: Record<string, unknown>[];
+  employment_date: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+
+export const STAFF_FUNCTIONS: { key: string; label: string }[] = [
+  { key: "leitung", label: "Leitung" },
+  { key: "stellv_leitung", label: "Stellv. Leitung" },
+  { key: "verantwortliche_fachkraft", label: "Verantwortl. Fachkraft" },
+  { key: "qmb", label: "QMB" },
+  { key: "hygiene_beauftragter", label: "Hygienebeauftragte:r" },
+  { key: "ersthelfer", label: "Ersthelfer:in" },
+  { key: "datenschutzbeauftragter", label: "Datenschutzbeauftragte:r" },
+  { key: "pflegefachkraft", label: "Pflegefachkraft" },
+  { key: "pflegehilfskraft", label: "Pflegehilfskraft" },
+  { key: "betreuungskraft", label: "Betreuungskraft (§ 53b)" },
+  { key: "verwaltung", label: "Verwaltung" },
+];
+
+export const STAFF_FUNCTION_LABELS: Record<string, string> = Object.fromEntries(
+  STAFF_FUNCTIONS.map((f) => [f.key, f.label])
+);

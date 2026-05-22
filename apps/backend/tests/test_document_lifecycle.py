@@ -129,16 +129,20 @@ def test_expiry_auto_sets_abgelaufen(db_session, onboarded_org):
     from app.repositories import document_repository
     from app.services import expiry_reminder_service
     org_id = onboarded_org["org_id"]
+    # Konsistente UTC-Basis (run_expiry vergleicht gegen utcnow().date(); ohne das
+    # könnte um die UTC-Mitternacht local-date vs. utc-date um 1 Tag abweichen).
+    now = datetime.utcnow()
+    today = now.date()
     doc = document_repository.create(
         db_session, org_id=org_id, qb_key="QB5", doc_type="hygieneplan",
         title="Alt", original_filename="alt.pdf", storage_key="x/y",
         content_type="application/pdf", size_bytes=1, sha256="0" * 64,
-        valid_from=date.today() - timedelta(days=400),
-        valid_until=date.today() - timedelta(days=1),
+        valid_from=today - timedelta(days=400),
+        valid_until=today - timedelta(days=2),
         uploaded_by_user_id=None, status="freigegeben",
-        released_at=datetime.utcnow(),
+        released_at=now,
     )
-    res = expiry_reminder_service.run_expiry(db_session, now=datetime.utcnow())
+    res = expiry_reminder_service.run_expiry(db_session, now=now)
     assert res["expired"] >= 1
     db_session.refresh(doc)
     assert doc.status == "abgelaufen"

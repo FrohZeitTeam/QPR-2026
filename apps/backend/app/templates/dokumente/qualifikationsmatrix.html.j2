@@ -36,6 +36,19 @@
       </tr>
     </thead>
     <tbody>
+      {% if org.staff %}
+      {% for s in org.staff %}
+      <tr>
+        <td>{% if s.function_labels %}{{ s.function_labels | join(", ") }}{% else %}Mitarbeiter:in{% endif %}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.qualification or '(einzutragen)' }}</td>
+        <td>{% if s.additional_qualifications %}{% for q in s.additional_qualifications %}{{ q.title }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}—{% endif %}</td>
+        <td>{{ s.qualification_date or "—" }}</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp; ☐ Nein</td>
+      </tr>
+      {% endfor %}
+      {% else %}
       <tr>
         <td>Pflegedienstleitung (PDL)</td>
         <td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td>
@@ -43,15 +56,6 @@
         <td class="doc-meta__placeholder">—</td>
         <td class="doc-meta__placeholder">—</td>
         <td>—</td>
-        <td>☐ Ja&nbsp; ☐ Nein</td>
-      </tr>
-      <tr>
-        <td>Pflegefachkraft</td>
-        <td class="doc-meta__placeholder">—</td>
-        <td class="doc-meta__placeholder">—</td>
-        <td class="doc-meta__placeholder">—</td>
-        <td class="doc-meta__placeholder">—</td>
-        <td class="doc-meta__placeholder">—</td>
         <td>☐ Ja&nbsp; ☐ Nein</td>
       </tr>
       <tr>
@@ -81,6 +85,7 @@
         <td class="doc-meta__placeholder">—</td>
         <td class="doc-meta__placeholder">—</td>
       </tr>
+      {% endif %}
     </tbody>
   </table>
   {% else %}
