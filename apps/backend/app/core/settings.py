@@ -45,6 +45,20 @@ class Settings(BaseSettings):
     def email_enabled(self) -> bool:
         return bool(self.smtp_host and self.smtp_user and self.smtp_password)
 
+    # Billing (Stripe). Ein Tarif: 80 €/Monat, 24 Monate Mindestlaufzeit.
+    # Leer = Billing deaktiviert (UI zeigt „Kontakt aufnehmen", keine Checkout-Calls).
+    stripe_secret_key: str = ""
+    stripe_webhook_secret: str = ""
+    stripe_price_id: str = ""  # Monats-Preis (von scripts.stripe_setup)
+    # subscription_tier, der bei aktivem Abo gesetzt wird (= voller Funktionsumfang).
+    stripe_plan_tier: str = "pro"
+    billing_commitment_months: int = 24
+    billing_price_eur: int = 80  # nur Anzeige
+
+    @property
+    def billing_enabled(self) -> bool:
+        return bool(self.stripe_secret_key and self.stripe_price_id)
+
     # Observability
     log_level: str = "INFO"
     log_format: str = "console"  # "json" oder "console"

@@ -1,0 +1,97 @@
+"""Billing-Endpunkte — prefix /api/billing.
+
+Ein Tarif (80 €/Monat, 24 Monate Mindestlaufzeit) via Stripe Checkout.
+Ohne Stripe-Konfiguration meldet /status billing_enabled=false; checkout/portal
+geben dann 503 (Frontend zeigt „Kontakt aufnehmen").
+"""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+
+from app.core.auth import CurrentContext, get_current_context, require_role
+from app.core.settings import settings
+from app.db.session import get_db
+from app.repositories.organization_repository import get_organization_by_id
+from app.services import billing_service
+
+router = APIRouter(prefix="/api/billing", tags=["billing"])
+
+
+class BillingStatus(BaseModel):
+    billing_enabled: bool
+    subscription_status: str | None
+    subscription_tier: str
+    current_period_end: str | None
+    commitment_until: str | None
+    has_subscription: bool
+    price_eur: int
+    commitment_months: int
+
+
+class CheckoutResponse(BaseModel):
+    url: str
+
+
+@router.get("/status", response_model=BillingStatus)
+def billing_status(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    org = get_organization_by_id(db, ctx.org_id)
+    if org is None:
+        raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
+    return BillingStatus(
+        billing_enabled=settings.billing_enabled,
+        subscription_status=org.subscription_status,
+        subscription_tier=org.subscription_tier,
+        current_period_end=org.current_period_end.isoformat() if org.current_period_end else None,
+        commitment_until=org.commitment_until.isoformat() if org.commitment_until else None,
+        has_subscription=bool(org.stripe_subscription_id),
+        price_eur=settings.billing_price_eur,
+        commitment_months=settings.billing_commitment_months,
+    )
+
+
+@router.post("/checkout", response_model=CheckoutResponse)
+def checkout(
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """Startet das Abo (nur Inhaber). Gibt die Stripe-Checkout-URL zurück."""
+    org = get_organization_by_id(db, ctx.org_id)
+    if org is None:
+        raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
+    base = settings.frontend_base_url.rstrip("/") or ""
+    url = billing_service.create_checkout_session(
+        db, org,
+        success_url=f"{base}/konto?billing=success",
+        cancel_url=f"{base}/konto?billing=cancel",
+    )
+    return CheckoutResponse(url=url)
+
+
+@router.post("/portal", response_model=CheckoutResponse)
+def portal(
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """Stripe-Billing-Portal (Zahlungsdaten/Rechnungen). Nur Inhaber."""
+    org = get_organization_by_id(db, ctx.org_id)
+    if org is None:
+        raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
+    base = settings.frontend_base_url.rstrip("/") or ""
+    url = billing_service.create_portal_session(db, org, return_url=f"{base}/konto")
+    return CheckoutResponse(url=url)
+
+
+@router.post("/webhook", include_in_schema=False)
+async def webhook(request: Request, db: Session = Depends(get_db)):
+    """Stripe-Webhook (keine Auth, Signatur-verifiziert)."""
+    payload = await request.body()
+    sig = request.headers.get("Stripe-Signature", "")
+    event = billing_service.verify_event(payload, sig)
+    billing_service.handle_event(db, event)
+    return {"received": True}

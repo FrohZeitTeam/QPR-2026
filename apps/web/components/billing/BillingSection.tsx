@@ -1,0 +1,153 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { apiFetch, ApiRequestError } from "@/lib/api";
+import { Button, Badge, Alert, Spinner } from "@/components/ui";
+
+interface BillingStatus {
+  billing_enabled: boolean;
+  subscription_status: string | null;
+  subscription_tier: string;
+  current_period_end: string | null;
+  commitment_until: string | null;
+  has_subscription: boolean;
+  price_eur: number;
+  commitment_months: number;
+}
+
+const CONTACT_EMAIL = "info@froehlichdienste.de";
+
+function fmtDate(iso: string | null): string {
+  if (!iso) return "–";
+  try {
+    return new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" });
+  } catch {
+    return iso;
+  }
+}
+
+export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
+  const [status, setStatus] = useState<BillingStatus | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [flash, setFlash] = useState<"success" | "cancel" | null>(null);
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get("billing");
+    if (p === "success" || p === "cancel") setFlash(p);
+    apiFetch<BillingStatus>("/api/billing/status")
+      .then(setStatus)
+      .catch(() => setError("Abo-Status konnte nicht geladen werden."))
+      .finally(() => setLoading(false));
+  }, []);
+
+  async function go(path: "/api/billing/checkout" | "/api/billing/portal") {
+    setBusy(true);
+    setError(null);
+    try {
+      const { url } = await apiFetch<{ url: string }>(path, { method: "POST" });
+      window.location.href = url;
+    } catch (e) {
+      const msg =
+        e instanceof ApiRequestError && e.status === 503
+          ? "Online-Abschluss ist noch nicht freigeschaltet — bitte kontaktieren Sie uns."
+          : e instanceof Error
+          ? e.message
+          : "Aktion fehlgeschlagen.";
+      setError(msg);
+      setBusy(false);
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="flex items-center gap-2 text-gray-500 text-sm">
+        <Spinner size={16} /> Abo-Status wird geladen …
+      </div>
+    );
+  }
+
+  const active = status?.subscription_status === "active" || status?.subscription_status === "trialing";
+
+  return (
+    <div className="space-y-4">
+      {flash === "success" && (
+        <Alert tone="success" title="Vielen Dank!">
+          Ihr Abo wurde aktiviert. Es kann einen Moment dauern, bis der Status hier erscheint.
+        </Alert>
+      )}
+      {flash === "cancel" && (
+        <Alert tone="info">Der Bezahlvorgang wurde abgebrochen — es wurde nichts berechnet.</Alert>
+      )}
+      {error && <Alert tone="error">{error}</Alert>}
+
+      {/* Tarif-Karte */}
+      <div className="rounded-xl border border-petrol-200 bg-petrol-50/50 p-5">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <h4 className="text-base font-semibold text-petrol-800">QPR-2026 — Komplett</h4>
+              {active ? (
+                <Badge tone="green" dot>Aktiv</Badge>
+              ) : status?.has_subscription ? (
+                <Badge tone="yellow" dot>{status.subscription_status}</Badge>
+              ) : (
+                <Badge tone="gray">Kein Abo</Badge>
+              )}
+            </div>
+            <p className="mt-1 text-sm text-gray-600">
+              Voller Funktionsumfang. <strong>{status?.price_eur ?? 80} € / Monat</strong> (netto),
+              Mindestlaufzeit {status?.commitment_months ?? 24} Monate.
+            </p>
+          </div>
+        </div>
+
+        {active && (
+          <dl className="mt-4 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-gray-500">Nächste Verlängerung</dt>
+              <dd className="font-medium text-gray-800">{fmtDate(status?.current_period_end ?? null)}</dd>
+            </div>
+            <div>
+              <dt className="text-gray-500">Mindestlaufzeit bis</dt>
+              <dd className="font-medium text-gray-800">{fmtDate(status?.commitment_until ?? null)}</dd>
+            </div>
+          </dl>
+        )}
+      </div>
+
+      {/* Aktionen */}
+      {active ? (
+        <div className="flex flex-wrap items-center gap-3">
+          {isInhaber && status?.billing_enabled && (
+            <Button variant="secondary" onClick={() => go("/api/billing/portal")} loading={busy}>
+              Zahlungsdaten & Rechnungen
+            </Button>
+          )}
+          <p className="text-xs text-gray-500">
+            Kündigung/Änderung der Laufzeit bitte über uns: {" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-petrol-700 hover:underline">{CONTACT_EMAIL}</a>
+          </p>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center gap-3">
+          {isInhaber && status?.billing_enabled && (
+            <Button onClick={() => go("/api/billing/checkout")} loading={busy}>
+              Jetzt abonnieren
+            </Button>
+          )}
+          <a
+            href={`mailto:${CONTACT_EMAIL}?subject=QPR-2026%20Onboarding`}
+            className="text-sm text-petrol-700 hover:underline font-medium"
+          >
+            Lieber persönlich? Onboarding per Telefon/E-Mail anfragen →
+          </a>
+          {!isInhaber && (
+            <p className="text-xs text-gray-500">Nur der Inhaber kann das Abo abschließen.</p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

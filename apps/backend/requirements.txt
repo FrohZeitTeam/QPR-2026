@@ -52,3 +52,6 @@ cryptography>=42.0.0
 
 # Vorschau: PDF → Seiten-Bilder (Demo Online-Ansicht)
 PyMuPDF>=1.24.0
+
+# Billing (Stripe Checkout/Webhooks)
+stripe>=9.0.0

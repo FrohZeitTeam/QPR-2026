@@ -57,6 +57,15 @@ class Organization(Base):
 
     trial_ends_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
+    # ── Billing (Stripe) ─────────────────────────────────────────────────────
+    stripe_customer_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    stripe_subscription_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # active | trialing | past_due | canceled | unpaid | incomplete | None
+    subscription_status: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    current_period_end: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # Vertragliche Mindestlaufzeit (Start + 24 Monate) — Kündigung läuft über uns.
+    commitment_until: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 

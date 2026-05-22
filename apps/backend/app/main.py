@@ -7,6 +7,7 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
 from app.api.auth import router as auth_router
+from app.api.billing import router as billing_router
 from app.api.catalog import router as catalog_router
 from app.api.config import router as config_router
 from app.api.documents import router as documents_router
@@ -100,6 +101,7 @@ app.add_middleware(
 app.add_middleware(SlowAPIMiddleware)
 
 app.include_router(auth_router)
+app.include_router(billing_router)
 app.include_router(catalog_router)
 app.include_router(config_router)
 app.include_router(documents_router)

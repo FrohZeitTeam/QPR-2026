@@ -21,6 +21,7 @@ import { friendlyError } from "@/lib/errors";
 import { roleLabel } from "@/lib/qb-labels";
 import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 import { TarifMatrix } from "@/components/ui/TarifMatrix";
+import { BillingSection } from "@/components/billing/BillingSection";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
 import { hasCapability } from "@/lib/capabilities";
 import {
@@ -1478,6 +1479,11 @@ export default function KontoPage() {
           </form>
         </Section>
       )}
+
+      {/* ── Abo & Abrechnung ── */}
+      <Section id="abo" title="Abo & Abrechnung">
+        <BillingSection isInhaber={isInhaber} />
+      </Section>
 
       {/* ── Tarif & Funktionen ── */}
       {!loadingOrg && org && (
