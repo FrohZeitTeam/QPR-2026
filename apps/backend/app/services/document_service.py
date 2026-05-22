@@ -27,6 +27,9 @@ ALLOWED_CONTENT_TYPES: frozenset[str] = frozenset(
         "application/vnd.ms-excel",
         # Plaintext
         "text/plain",
+        # CSV (Bestandssystem-Export / Import-Mapping, Phase 4)
+        "text/csv",
+        "application/csv",
     }
 )
 

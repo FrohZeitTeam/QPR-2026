@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
-from typing import Literal
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Request, Response, status
+from fastapi import APIRouter, Depends, Form, HTTPException, Request, Response, UploadFile, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -284,6 +284,55 @@ def get_org_usage(
         "max_documents": settings.max_documents_per_org,
         "max_storage_bytes": settings.max_storage_bytes_per_org,
     }
+
+
+# ─── Bestandssystem-Import: Org-Stammdaten aus CSV (Phase 4) ─────────────────
+
+
+@router.post("/import/stammdaten")
+@limiter.limit("10/minute")
+async def import_stammdaten_csv(
+    request: Request,
+    file: UploadFile,
+    vendor: Annotated[str | None, Form()] = None,
+    apply: Annotated[bool, Form()] = False,
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """Importiert Org-Stammdaten aus einem CSV-Export der Pflegesoftware.
+
+    Mappt Spalten heuristisch (Vendor-Profil) auf Org-Felder. Standardmäßig
+    nur Vorschau (mapped/unmapped). Mit apply=true werden die erkannten Felder
+    übernommen. Nur Inhaber. DSGVO: ausschließlich Betriebsstammdaten.
+    """
+    from app.services import vendor_import
+
+    data = await file.read()
+    if len(data) > 2 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="CSV zu groß (max. 2 MB).")
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        try:
+            text = data.decode("latin-1")
+        except Exception:
+            raise HTTPException(status_code=422, detail="CSV-Kodierung nicht lesbar (UTF-8/Latin-1 erwartet).")
+
+    result = vendor_import.parse_org_csv(text, vendor=vendor or getattr(
+        org_service.get_org(db, ctx.org_id), "pflegesoftware", None))
+
+    applied = False
+    if apply and result["mapped"]:
+        org_service.patch_org(db, org_id=ctx.org_id, actor=ctx.user, **result["mapped"])
+        audit_repository.append(
+            db, user_id=ctx.user.id, org_id=ctx.org_id,
+            action="org.import_stammdaten", entity_type="organization",
+            entity_id=ctx.org_id,
+            payload={"vendor": result["vendor"], "fields": sorted(result["mapped"].keys())},
+        )
+        applied = True
+
+    return {**result, "applied": applied}
 
 
 # ─── DSGVO: Datenexport (Art. 15/20) ─────────────────────────────────────────
