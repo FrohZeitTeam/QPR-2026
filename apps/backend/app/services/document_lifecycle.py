@@ -98,6 +98,31 @@ def release(db: Session, *, org_id: int, doc_id: int, actor,
     if doc.title.startswith("[ENTWURF] "):
         doc.title = doc.title[len("[ENTWURF] "):]
 
+    # Generierte Dokumente nach Freigabe NEU rendern, damit die Lenkungs-Daten
+    # (Gültig ab/bis, geprüft/freigegeben am, Status) in der gespeicherten Datei
+    # — und damit in der Prüfungsmappe — erscheinen (best effort).
+    if doc.generator_template_id:
+        try:
+            from app.repositories.organization_repository import get_organization_by_id
+            from app.services.document_generator import _build_context, get_template, render_pdf
+
+            tdef = get_template(doc.generator_template_id)
+            org = get_organization_by_id(db, org_id)
+            if tdef is not None and org is not None:
+                ctx = _build_context(org, tdef, doc.generator_context or {}, doc=doc)
+                pdf = render_pdf(tdef, ctx)
+                old_key = doc.storage_key
+                new_key, sha, size = document_storage.save(
+                    org_id, doc.original_filename or "dokument.pdf", pdf
+                )
+                doc.storage_key = new_key
+                doc.sha256 = sha
+                doc.size_bytes = size
+                if old_key and old_key != new_key:
+                    document_storage.delete(old_key)
+        except Exception:
+            pass  # gespeicherte Datei bleibt unverändert, Freigabe gilt trotzdem
+
     # Vorgängerversion archivieren (atomar in derselben Transaktion)
     if doc.supersedes_id is not None:
         parent = document_repository.get(db, org_id, doc.supersedes_id)
