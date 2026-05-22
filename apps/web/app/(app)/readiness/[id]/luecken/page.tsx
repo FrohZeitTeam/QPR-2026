@@ -11,7 +11,7 @@ import type { GapsResponse } from "@/lib/types";
 
 export default function LueckenPage() {
   const params = useParams();
-  const assessmentId = Number(params.id);
+  const assessmentRef = params.id ? String(params.id) : "";
 
   const [gaps, setGaps] = useState<GapsResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -21,7 +21,7 @@ export default function LueckenPage() {
     setError(null);
     try {
       const data = await apiFetch<GapsResponse>(
-        `/api/readiness/assessments/${assessmentId}/gaps`
+        `/api/readiness/assessments/${assessmentRef}/gaps`
       );
       setGaps(data);
     } catch (e) {
@@ -35,7 +35,7 @@ export default function LueckenPage() {
     } finally {
       setLoading(false);
     }
-  }, [assessmentId]);
+  }, [assessmentRef]);
 
   useEffect(() => {
     load();
@@ -43,7 +43,7 @@ export default function LueckenPage() {
 
   const backLink = (
     <ButtonLink
-      href={`/readiness/${assessmentId}`}
+      href={`/readiness/${assessmentRef}`}
       variant="ghost"
       size="sm"
       leftIcon={
@@ -90,7 +90,7 @@ export default function LueckenPage() {
               <GapList
                 gapsByQb={gaps.gaps_by_qb}
                 totalGaps={gaps.total_gaps}
-                assessmentId={assessmentId}
+                assessmentId={gaps.assessment_id}
               />
             </CardBody>
           </Card>
@@ -99,7 +99,7 @@ export default function LueckenPage() {
         {/* Footer back link */}
         {!loading && (
           <ButtonLink
-            href={`/readiness/${assessmentId}`}
+            href={`/readiness/${assessmentRef}`}
             variant="primary"
             leftIcon={
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

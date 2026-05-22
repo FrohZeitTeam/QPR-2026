@@ -246,6 +246,7 @@ export type AmpelValue = "gruen" | "gelb" | "rot" | "n/a";
 
 export interface AssessmentListItem {
   id: number;
+  public_token: string;
   org_id: number;
   version_id: number;
   title: string | null;
@@ -291,6 +292,7 @@ export interface QbScoreDetail {
 
 export interface AssessmentDetail {
   id: number;
+  public_token: string;
   org_id: number;
   version_id: number;
   title: string | null;

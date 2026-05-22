@@ -44,6 +44,7 @@ class AssessmentListItem(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    public_token: str
     org_id: int
     version_id: int
     title: str | None
@@ -88,6 +89,7 @@ class AssessmentDetailResponse(BaseModel):
     """Assessment + QB-Scores/Ampeln + Antworten."""
 
     id: int
+    public_token: str
     org_id: int
     version_id: int
     title: str | None

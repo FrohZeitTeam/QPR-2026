@@ -171,7 +171,7 @@ export default function ReadinessPage() {
         method: "POST",
         body: JSON.stringify({ title: `Readiness-Check ${now}` }),
       });
-      router.push(`/readiness/${created.id}`);
+      router.push(`/readiness/${created.public_token}`);
     } catch (e) {
       setError(friendlyError(e, "Fehler beim Erstellen."));
       setCreating(false);
@@ -259,10 +259,10 @@ export default function ReadinessPage() {
             </h2>
             <ActiveCheckCard
               assessment={inProgressAssessment}
-              onClick={() => router.push(`/readiness/${inProgressAssessment.id}`)}
+              onClick={() => router.push(`/readiness/${inProgressAssessment.public_token}`)}
             />
             <Button
-              onClick={() => router.push(`/readiness/${inProgressAssessment.id}`)}
+              onClick={() => router.push(`/readiness/${inProgressAssessment.public_token}`)}
               leftIcon={
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -285,7 +285,7 @@ export default function ReadinessPage() {
                 <HistoryCard
                   key={a.id}
                   assessment={a}
-                  onClick={() => router.push(`/readiness/${a.id}`)}
+                  onClick={() => router.push(`/readiness/${a.public_token}`)}
                 />
               ))}
             </div>

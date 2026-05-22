@@ -18,6 +18,26 @@ def test_1b_slots_exclude_fem_and_clinical():
     assert "qb3.medikamentenplan" not in keys_1b
 
 
+def test_assessment_public_token_routing(client, db_session, onboarded_org):
+    seed_from_files(db_session)
+    created = client.post("/api/readiness/assessments", json={}).json()
+    token = created["public_token"]
+    assert token and len(token) >= 16 and not token.isdigit()
+
+    # Zugriff per Token funktioniert und liefert dasselbe Assessment
+    by_token = client.get(f"/api/readiness/assessments/{token}")
+    assert by_token.status_code == 200, by_token.text
+    assert by_token.json()["id"] == created["id"]
+
+    # Rückwärtskompatibel: numerische id funktioniert weiterhin
+    assert client.get(f"/api/readiness/assessments/{created['id']}").status_code == 200
+
+    # Erfundenes Token → 404 (keine Existenz-/Datenpreisgabe)
+    assert client.get("/api/readiness/assessments/deadbeefdeadbeefdeadbeefdeadbeef").status_code == 404
+    # Fremde/nicht existierende numerische id → 404 (tenant-gebunden)
+    assert client.get("/api/readiness/assessments/999999").status_code == 404
+
+
 def test_requirements_pruefteil_aware():
     # Risikoassessment: 1a klinisch (Braden/NRS), 1b ohne diese
     r1a = " ".join(c["text"] for c in dr.requirements_for_slot("qb1.risikoassessment", "1a"))

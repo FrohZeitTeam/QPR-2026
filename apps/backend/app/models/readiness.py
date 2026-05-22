@@ -8,6 +8,7 @@ readiness_answer_evidence:  Verknüpfte Dokumente zu einer Antwort.
 from __future__ import annotations
 
 from datetime import datetime
+from uuid import uuid4
 
 from sqlalchemy import (
     Boolean,
@@ -40,6 +41,12 @@ class ReadinessAssessment(Base):
     __tablename__ = "readiness_assessments"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+
+    # Nicht erratbares, öffentliches Kennzeichen für URLs (statt der laufenden id,
+    # die global zählt und zu Manipulationsversuchen einlädt).
+    public_token: Mapped[str] = mapped_column(
+        String(32), unique=True, index=True, default=lambda: uuid4().hex, nullable=False
+    )
 
     org_id: Mapped[int] = mapped_column(
         Integer,

@@ -32,7 +32,7 @@ function statusLabel(status: string) {
 export default function AssessmentDetailPage() {
   const params = useParams();
   const router = useRouter();
-  const assessmentId = Number(params.id);
+  const assessmentRef = params.id ? String(params.id) : "";
 
   // Data
   const [catalog, setCatalog] = useState<CatalogTree | null>(null);
@@ -42,6 +42,16 @@ export default function AssessmentDetailPage() {
 
   // UI state
   const [activeQb, setActiveQb] = useState<string | null>(null);
+  // Eingeklappte Aspekte (Akkordeon): nur der gewählte Aspekt ist offen → kürzere Seite.
+  const [openAspects, setOpenAspects] = useState<Set<number>>(new Set());
+  function toggleAspect(id: number) {
+    setOpenAspects((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
   const [completing, setCompleting] = useState(false);
   const [completeConfirm, setCompleteConfirm] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
@@ -55,15 +65,15 @@ export default function AssessmentDetailPage() {
   // Load catalog + assessment detail
   const load = useCallback(async () => {
     setError(null);
-    if (Number.isNaN(assessmentId)) {
-      setError("Ungültige Assessment-ID.");
+    if (!assessmentRef) {
+      setError("Ungültiger Link.");
       setLoading(false);
       return;
     }
     try {
       const [cat, det] = await Promise.all([
         apiFetch<CatalogTree>("/api/catalog/active"),
-        apiFetch<AssessmentDetail>(`/api/readiness/assessments/${assessmentId}`),
+        apiFetch<AssessmentDetail>(`/api/readiness/assessments/${assessmentRef}`),
       ]);
       setCatalog(cat);
       setDetail(det);
@@ -98,11 +108,18 @@ export default function AssessmentDetailPage() {
     } finally {
       setLoading(false);
     }
-  }, [assessmentId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [assessmentRef]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     load();
   }, [load]);
+
+  // Beim QB-Wechsel den ersten Aspekt des Bereichs aufklappen, Rest einklappen.
+  useEffect(() => {
+    if (!activeQb || !catalog) return;
+    const first = catalog.aspects.find((a) => a.qb_key === activeQb);
+    setOpenAspects(first ? new Set([first.id]) : new Set());
+  }, [activeQb, catalog]);
 
   // Build QB tabs
   const qbTabs = useCallback(() => {
@@ -158,7 +175,7 @@ export default function AssessmentDetailPage() {
 
       try {
         const saved = await apiFetch<AnswerResponse>(
-          `/api/readiness/assessments/${assessmentId}/answers/${itemId}`,
+          `/api/readiness/assessments/${assessmentRef}/answers/${itemId}`,
           {
             method: "PUT",
             body: JSON.stringify({
@@ -195,14 +212,14 @@ export default function AssessmentDetailPage() {
 
       // Reload detail for updated scores (fire-and-forget, no spinner)
       apiFetch<AssessmentDetail>(
-        `/api/readiness/assessments/${assessmentId}`
+        `/api/readiness/assessments/${assessmentRef}`
       ).then((det) => {
         setDetail(det);
       }).catch(() => {
         // ignore score-refresh errors
       });
     },
-    [assessmentId]
+    [assessmentRef]
   );
 
   // Complete assessment
@@ -210,7 +227,7 @@ export default function AssessmentDetailPage() {
     setCompleting(true);
     setActionError(null);
     try {
-      await apiFetch(`/api/readiness/assessments/${assessmentId}/complete`, {
+      await apiFetch(`/api/readiness/assessments/${assessmentRef}/complete`, {
         method: "POST",
       });
       // Reload
@@ -229,7 +246,7 @@ export default function AssessmentDetailPage() {
     setActionError(null);
     try {
       const { blob, filename } = await apiBlob(
-        `/api/readiness/assessments/${assessmentId}/report.pdf`
+        `/api/readiness/assessments/${assessmentRef}/report.pdf`
       );
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -352,7 +369,7 @@ export default function AssessmentDetailPage() {
             {/* Action buttons */}
             <div className="shrink-0 flex flex-wrap gap-2 items-center">
               <ButtonLink
-                href={`/readiness/${assessmentId}/luecken`}
+                href={`/readiness/${assessmentRef}/luecken`}
                 variant="secondary"
                 size="sm"
                 leftIcon={
@@ -456,58 +473,82 @@ export default function AssessmentDetailPage() {
 
         {/* Items content */}
         <div className="flex-1 min-w-0 space-y-6">
-          {aspects.map((aspect) => (
-            <section key={aspect.id}>
-              {/* Aspect header */}
-              <div className="mb-3 pb-2 border-b border-gray-200">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">
+          {aspects.map((aspect) => {
+            const isOpen = openAspects.has(aspect.id);
+            const total = aspect.items.length;
+            const done = aspect.items.filter((it) => answers.has(it.id)).length;
+            const complete = total > 0 && done >= total;
+            return (
+              <section key={aspect.id} className="border border-gray-200 rounded-lg overflow-hidden">
+                {/* Aspect-Kopf = aufklappbarer Button */}
+                <button
+                  type="button"
+                  onClick={() => toggleAspect(aspect.id)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center gap-2 px-4 py-3 text-left hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+                >
+                  <span className="text-xs font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded shrink-0">
                     {aspect.aspect_code}
                   </span>
-                  <h2 className="text-sm font-semibold text-gray-700">
+                  <span className="text-sm font-semibold text-gray-700 flex-1 min-w-0">
                     {aspect.aspect_title}
-                  </h2>
+                  </span>
                   {aspect.auftragsabhaengig && (
-                    <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">
+                    <span className="hidden sm:inline text-[11px] font-medium px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 shrink-0">
                       nur bei Auftragsbestandteil
                     </span>
                   )}
-                </div>
-                {/* filter_hinweis des Aspekts */}
-                {aspect.filter_hinweis && (
-                  <div className="mt-2 flex items-start gap-1.5 text-xs text-petrol-700 bg-petrol-50 border border-petrol-200 rounded px-2.5 py-1.5">
-                    <svg className="w-3.5 h-3.5 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span>{aspect.filter_hinweis}</span>
+                  <span
+                    className={`text-xs tabular-nums px-1.5 py-0.5 rounded shrink-0 ${
+                      complete ? "text-green-700 bg-green-50" : "text-gray-500 bg-gray-100"
+                    }`}
+                  >
+                    {done}/{total}
+                  </span>
+                  <svg
+                    className={`w-4 h-4 text-gray-400 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                {isOpen && (
+                  <div className="px-4 pb-4 pt-1 border-t border-gray-100">
+                    {aspect.filter_hinweis && (
+                      <div className="mt-3 flex items-start gap-1.5 text-xs text-petrol-700 bg-petrol-50 border border-petrol-200 rounded px-2.5 py-1.5">
+                        <svg className="w-3.5 h-3.5 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>{aspect.filter_hinweis}</span>
+                      </div>
+                    )}
+                    <div className="space-y-3 mt-3">
+                      {aspect.items.map((item) => {
+                        const ans = answers.get(item.id);
+                        return (
+                          <ItemRow
+                            key={item.id}
+                            item={item}
+                            bewertungstyp={aspect.bewertungstyp}
+                            auftragsabhaengig={aspect.auftragsabhaengig}
+                            currentStatus={ans?.status ?? null}
+                            currentNote={ans?.note ?? null}
+                            currentNegativeFolgen={ans?.negativeFolgen ?? null}
+                            answerId={ans?.id && ans.id > 0 ? ans.id : null}
+                            assessmentId={detail.id}
+                            qbKey={aspect.qb_key}
+                            disabled={isCompleted}
+                            onSave={handleSave}
+                          />
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
-              </div>
-
-              {/* Items */}
-              <div className="space-y-3">
-                {aspect.items.map((item) => {
-                  const ans = answers.get(item.id);
-                  return (
-                    <ItemRow
-                      key={item.id}
-                      item={item}
-                      bewertungstyp={aspect.bewertungstyp}
-                      auftragsabhaengig={aspect.auftragsabhaengig}
-                      currentStatus={ans?.status ?? null}
-                      currentNote={ans?.note ?? null}
-                      currentNegativeFolgen={ans?.negativeFolgen ?? null}
-                      answerId={ans?.id && ans.id > 0 ? ans.id : null}
-                      assessmentId={assessmentId}
-                      qbKey={aspect.qb_key}
-                      disabled={isCompleted}
-                      onSave={handleSave}
-                    />
-                  );
-                })}
-              </div>
-            </section>
-          ))}
+              </section>
+            );
+          })}
 
           {aspects.length === 0 && (
             <div className="text-center py-12 text-gray-400 text-sm">

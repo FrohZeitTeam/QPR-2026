@@ -51,6 +51,20 @@ def get_assessment(
     )
 
 
+def get_assessment_by_token(
+    db: Session, org_id: int, token: str
+) -> ReadinessAssessment | None:
+    """Wie get_assessment, aber über das öffentliche public_token (URL-Kennung)."""
+    return (
+        db.query(ReadinessAssessment)
+        .filter(
+            ReadinessAssessment.public_token == token,
+            ReadinessAssessment.org_id == org_id,
+        )
+        .one_or_none()
+    )
+
+
 def get_active_assessment(
     db: Session, org_id: int
 ) -> ReadinessAssessment | None:

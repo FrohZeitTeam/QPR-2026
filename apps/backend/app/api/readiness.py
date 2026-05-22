@@ -66,6 +66,19 @@ def _assessment_or_404(db: Session, org_id: int, assessment_id: int):
     return a
 
 
+def _resolve_assessment(db: Session, org_id: int, ref: str):
+    """Auflösung über das öffentliche public_token ODER (rückwärtskompatibel) die
+    numerische id. In beiden Fällen tenant-gebunden → fremde Org ergibt 404."""
+    a = None
+    if ref.isdigit():
+        a = readiness_repository.get_assessment(db, org_id, int(ref))
+    if a is None:
+        a = readiness_repository.get_assessment_by_token(db, org_id, ref)
+    if a is None:
+        raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
+    return a
+
+
 # ─── Assessments ─────────────────────────────────────────────────────────────
 
 
@@ -132,13 +145,14 @@ def create_assessment(
     return assessment
 
 
-@router.get("/assessments/{assessment_id}", response_model=AssessmentDetailResponse)
+@router.get("/assessments/{assessment_ref}", response_model=AssessmentDetailResponse)
 def get_assessment_detail(
-    assessment_id: int,
+    assessment_ref: str,
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
-    detail = readiness_service.build_assessment_detail(db, ctx.org_id, assessment_id)
+    resolved = _resolve_assessment(db, ctx.org_id, assessment_ref)
+    detail = readiness_service.build_assessment_detail(db, ctx.org_id, resolved.id)
     if detail is None:
         raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
 
@@ -152,6 +166,7 @@ def get_assessment_detail(
 
     return AssessmentDetailResponse(
         id=assessment.id,
+        public_token=assessment.public_token,
         org_id=assessment.org_id,
         version_id=assessment.version_id,
         title=assessment.title,
@@ -174,19 +189,19 @@ def get_assessment_detail(
 
 
 @router.put(
-    "/assessments/{assessment_id}/answers/{item_id}",
+    "/assessments/{assessment_ref}/answers/{item_id}",
     response_model=AnswerResponse,
 )
 def upsert_answer(
-    assessment_id: int,
+    assessment_ref: str,
     item_id: int,
     payload: AnswerUpsertRequest,
     request: Request,
     ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
-    # Assessment der Org prüfen
-    assessment = _assessment_or_404(db, ctx.org_id, assessment_id)
+    # Assessment der Org prüfen (per Token oder id)
+    assessment = _resolve_assessment(db, ctx.org_id, assessment_ref)
 
     # Abgeschlossene/archivierte Assessments sind revisionssicher — nicht mehr beantwortbar.
     if assessment.status in ("completed", "archived"):
@@ -211,7 +226,7 @@ def upsert_answer(
     answer = readiness_service.upsert_answer(
         db,
         org_id=ctx.org_id,
-        assessment_id=assessment_id,
+        assessment_id=assessment.id,
         item_id=item_id,
         status=payload.status,
         note=payload.note,
@@ -227,19 +242,19 @@ def upsert_answer(
 
 
 @router.post(
-    "/assessments/{assessment_id}/answers/{answer_id}/evidence",
+    "/assessments/{assessment_ref}/answers/{answer_id}/evidence",
     response_model=EvidenceResponse,
     status_code=status.HTTP_201_CREATED,
 )
 def add_evidence(
-    assessment_id: int,
+    assessment_ref: str,
     answer_id: int,
     payload: EvidenceLinkRequest,
     ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     # Assessment der Org prüfen
-    assessment = _assessment_or_404(db, ctx.org_id, assessment_id)
+    assessment = _resolve_assessment(db, ctx.org_id, assessment_ref)
     if assessment.status in ("completed", "archived"):
         raise HTTPException(
             status_code=422,
@@ -248,7 +263,7 @@ def add_evidence(
 
     # Answer muss zu dieser Org UND zu genau diesem Assessment gehören
     answer = readiness_repository.get_answer(db, ctx.org_id, answer_id)
-    if answer is None or answer.assessment_id != assessment_id:
+    if answer is None or answer.assessment_id != assessment.id:
         raise HTTPException(status_code=404, detail="Antwort nicht gefunden")
 
     # Dokument muss derselben Org gehören (sonst 404)
@@ -261,17 +276,17 @@ def add_evidence(
 
 
 @router.delete(
-    "/assessments/{assessment_id}/answers/{answer_id}/evidence/{document_id}",
+    "/assessments/{assessment_ref}/answers/{answer_id}/evidence/{document_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
 def remove_evidence(
-    assessment_id: int,
+    assessment_ref: str,
     answer_id: int,
     document_id: int,
     ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
-    assessment = _assessment_or_404(db, ctx.org_id, assessment_id)
+    assessment = _resolve_assessment(db, ctx.org_id, assessment_ref)
     if assessment.status in ("completed", "archived"):
         raise HTTPException(
             status_code=422,
@@ -279,7 +294,7 @@ def remove_evidence(
         )
 
     answer = readiness_repository.get_answer(db, ctx.org_id, answer_id)
-    if answer is None or answer.assessment_id != assessment_id:
+    if answer is None or answer.assessment_id != assessment.id:
         raise HTTPException(status_code=404, detail="Antwort nicht gefunden")
 
     removed = readiness_repository.remove_evidence(db, answer_id, document_id)
@@ -291,13 +306,14 @@ def remove_evidence(
 # ─── Gaps ────────────────────────────────────────────────────────────────────
 
 
-@router.get("/assessments/{assessment_id}/gaps", response_model=GapsResponse)
+@router.get("/assessments/{assessment_ref}/gaps", response_model=GapsResponse)
 def get_gaps(
-    assessment_id: int,
+    assessment_ref: str,
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
-    gaps = readiness_service.build_gaps(db, ctx.org_id, assessment_id)
+    resolved = _resolve_assessment(db, ctx.org_id, assessment_ref)
+    gaps = readiness_service.build_gaps(db, ctx.org_id, resolved.id)
     if gaps is None:
         raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
     return GapsResponse(**gaps)
@@ -307,16 +323,16 @@ def get_gaps(
 
 
 @router.post(
-    "/assessments/{assessment_id}/complete",
+    "/assessments/{assessment_ref}/complete",
     response_model=AssessmentListItem,
 )
 def complete_assessment(
-    assessment_id: int,
+    assessment_ref: str,
     request: Request,
     ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
-    assessment = _assessment_or_404(db, ctx.org_id, assessment_id)
+    assessment = _resolve_assessment(db, ctx.org_id, assessment_ref)
     if assessment.status == "completed":
         raise HTTPException(status_code=422, detail="Assessment ist bereits abgeschlossen")
 
@@ -334,21 +350,21 @@ def complete_assessment(
 # ─── PDF-Report ──────────────────────────────────────────────────────────────
 
 
-@router.get("/assessments/{assessment_id}/report.pdf")
+@router.get("/assessments/{assessment_ref}/report.pdf")
 def get_report_pdf(
-    assessment_id: int,
+    assessment_ref: str,
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
-    _assessment_or_404(db, ctx.org_id, assessment_id)
+    resolved = _resolve_assessment(db, ctx.org_id, assessment_ref)
 
     try:
-        pdf_bytes = readiness_pdf.build_report_pdf(db, ctx.org_id, assessment_id)
+        pdf_bytes = readiness_pdf.build_report_pdf(db, ctx.org_id, resolved.id)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
 
     headers = {
-        "Content-Disposition": f'attachment; filename="readiness_report_{assessment_id}.pdf"',
+        "Content-Disposition": f'attachment; filename="readiness_report_{resolved.id}.pdf"',
         "Content-Length": str(len(pdf_bytes)),
     }
     return StreamingResponse(
