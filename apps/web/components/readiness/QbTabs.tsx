@@ -1,7 +1,80 @@
 "use client";
 
-import type { AmpelValue, QbScoreDetail } from "@/lib/types";
-import { AmpelBadge } from "@/components/ui/Ampel";
+import type { QbScoreDetail } from "@/lib/types";
+import { statusTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
+
+// ─── Verteilungs-Anzeige (typ-bewusst) ────────────────────────────────────────
+
+/** Reihenfolge, in der Status-Chips angezeigt werden. */
+const STATUS_DISPLAY_ORDER = [
+  "A", "B", "C", "D",
+  "ja", "nein", "tnz",
+  "erfuellt", "teilweise", "nicht_zutreffend",
+  "entfaellt", "offen",
+];
+
+function dotClass(tone: StatusTone): string {
+  return tone === "gruen"
+    ? "bg-[#2E8B57]"
+    : tone === "gelb"
+    ? "bg-[#C6892A]"
+    : tone === "rot"
+    ? "bg-[#B5341E]"
+    : "bg-gray-400";
+}
+
+/** Kurz-Verteilungstext für einen QB, abhängig vom Bewertungstyp. */
+function distributionLabel(score: QbScoreDetail | null, totalCount: number): string {
+  if (!score) return "Nicht bewertet";
+  const c = score.counts ?? {};
+  const sum = (...keys: string[]) => keys.reduce((acc, k) => acc + (c[k] ?? 0), 0);
+
+  if (score.bewertungstyp === "binaer") {
+    const ja = sum("ja", "erfuellt");
+    const relevant = totalCount - sum("tnz", "nicht_zutreffend", "entfaellt");
+    return relevant > 0 ? `${ja}/${relevant} ja` : "—";
+  }
+  if (score.bewertungstyp === "freitext") {
+    const offen = sum("offen") + (totalCount - Object.values(c).reduce((a, b) => a + b, 0));
+    const bearbeitet = totalCount - offen;
+    return offen > 0 ? `${bearbeitet} bearbeitet · ${offen} offen` : "bearbeitet";
+  }
+  // ABCD: kompakte Verteilung
+  const parts: string[] = [];
+  for (const key of STATUS_DISPLAY_ORDER) {
+    if (c[key]) parts.push(`${c[key]}× ${statusShortLabel(key)}`);
+  }
+  return parts.length > 0 ? parts.join(" · ") : "Nicht bewertet";
+}
+
+/** Verteilungs-Chips als kleine farbige Pillen. */
+function DistributionChips({ score }: { score: QbScoreDetail | null }) {
+  if (!score || !score.counts) return null;
+  const entries = STATUS_DISPLAY_ORDER.filter((k) => score.counts[k]).map((k) => ({
+    key: k,
+    count: score.counts[k],
+  }));
+  if (entries.length === 0) return null;
+  const worst = score.worst;
+  return (
+    <div className="flex flex-wrap gap-1">
+      {entries.map(({ key, count }) => {
+        const tone = statusTone(key);
+        const isWorst = key === worst;
+        return (
+          <span
+            key={key}
+            className={`inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded ${TONE_CHIP_CLASS[tone]} ${
+              isWorst ? "ring-1 ring-offset-0 ring-current" : ""
+            }`}
+          >
+            {count}× {statusShortLabel(key)}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -36,11 +109,7 @@ export function QbTabs({ tabs, activeQb, onSelect, variant = "sidebar" }: QbTabs
       >
         {tabs.map((tab) => {
           const isActive = tab.qbKey === activeQb;
-          const ampel: AmpelValue = (tab.score?.ampel as AmpelValue) ?? "n/a";
-          const pct =
-            tab.totalCount > 0
-              ? Math.round((tab.answeredCount / tab.totalCount) * 100)
-              : 0;
+          const tone = statusTone(tab.score?.worst);
 
           return (
             <button
@@ -53,9 +122,11 @@ export function QbTabs({ tabs, activeQb, onSelect, variant = "sidebar" }: QbTabs
                   : "bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300"
               }`}
             >
+              <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${dotClass(tone)}`} />
               <span className="font-bold">{tab.qbKey}</span>
-              <AmpelBadge value={ampel} size="sm" showLabel={false} />
-              <span className="tabular-nums text-gray-500">{pct}%</span>
+              <span className="text-gray-500 truncate max-w-[140px]">
+                {distributionLabel(tab.score, tab.totalCount)}
+              </span>
             </button>
           );
         })}
@@ -68,11 +139,7 @@ export function QbTabs({ tabs, activeQb, onSelect, variant = "sidebar" }: QbTabs
     <nav className="flex flex-col gap-1" aria-label="Qualitätsbereiche">
       {tabs.map((tab) => {
         const isActive = tab.qbKey === activeQb;
-        const ampel: AmpelValue = (tab.score?.ampel as AmpelValue) ?? "n/a";
-        const pct =
-          tab.totalCount > 0
-            ? Math.round((tab.answeredCount / tab.totalCount) * 100)
-            : 0;
+        const tone = statusTone(tab.score?.worst);
 
         return (
           <button
@@ -86,32 +153,19 @@ export function QbTabs({ tabs, activeQb, onSelect, variant = "sidebar" }: QbTabs
             }`}
           >
             <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="text-xs font-bold uppercase tracking-wide">
-                {tab.qbKey}
-              </span>
-              <AmpelBadge value={ampel} size="sm" showLabel={true} />
-            </div>
-            <p className="text-xs leading-snug line-clamp-2 mb-2 font-medium">
-              {tab.qbTitle}
-            </p>
-            {/* Progress bar */}
-            <div className="flex items-center gap-2">
-              <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all ${
-                    pct === 100
-                      ? "bg-[#2E8B57]"
-                      : pct > 50
-                      ? "bg-[#C6892A]"
-                      : "bg-[#2E86C1]"
-                  }`}
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-              <span className="text-xs text-gray-500 tabular-nums shrink-0">
+              <span className="text-xs font-bold uppercase tracking-wide">{tab.qbKey}</span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-gray-500">
+                <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${dotClass(tone)}`} />
                 {tab.answeredCount}/{tab.totalCount}
               </span>
             </div>
+            <p className="text-xs leading-snug line-clamp-2 mb-2 font-medium">{tab.qbTitle}</p>
+            {/* Verteilung statt Prozent-Balken */}
+            <DistributionChips score={tab.score} />
+            {!tab.score?.counts ||
+            Object.keys(tab.score.counts).length === 0 ? (
+              <span className="text-[11px] text-gray-400">Noch nicht bewertet</span>
+            ) : null}
           </button>
         );
       })}

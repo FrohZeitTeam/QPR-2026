@@ -1,17 +1,34 @@
 "use client";
 
-import type { GapItem, AnswerStatus } from "@/lib/types";
-import { qbLabel } from "@/lib/qb-labels";
+import type { GapItem } from "@/lib/types";
+import { qbLabel, statusTone, TONE_CHIP_CLASS } from "@/lib/qb-labels";
 import { GapTemplateActions } from "./GapTemplateActions";
 
 // ─── Status label helper ──────────────────────────────────────────────────────
 
-const STATUS_LABELS: Record<AnswerStatus, { label: string; cls: string }> = {
-  erfuellt: { label: "Erfüllt", cls: "bg-green-100 text-green-800" },
-  teilweise: { label: "Teilweise", cls: "bg-yellow-100 text-yellow-800" },
-  offen: { label: "Offen", cls: "bg-red-100 text-red-800" },
-  nicht_zutreffend: { label: "N.z.", cls: "bg-gray-100 text-gray-600" },
-};
+/** Lesbares Label je rohem Status (typ-bewusst). */
+function gapStatusLabel(status: string): string {
+  const map: Record<string, string> = {
+    A: "A – erfüllt",
+    B: "B – Hinweis",
+    C: "C – Handlungsbedarf",
+    D: "D – negative Folgen",
+    ja: "Ja",
+    nein: "Nein",
+    tnz: "trifft nicht zu",
+    entfaellt: "entfällt",
+    offen: "Offen",
+    erfuellt: "Erfüllt",
+    teilweise: "Teilweise",
+    nicht_zutreffend: "N.z.",
+  };
+  return map[status] ?? status;
+}
+
+/** B ist ein Hinweis, kein Blocker — wird visuell abgesetzt dargestellt. */
+function isHint(status: string): boolean {
+  return status === "B" || status === "teilweise";
+}
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -49,33 +66,49 @@ export function GapList({ gapsByQb, totalGaps, assessmentId }: GapListProps) {
       {qbEntries.map(([qbKey, items]) => {
         if (items.length === 0) return null;
         const qbLabelText = qbLabel(qbKey);
+        const blockerCount = items.filter((g) => !isHint(g.status)).length;
+        const hintCount = items.length - blockerCount;
 
         return (
           <section key={qbKey}>
-            <div className="flex items-center gap-3 mb-3">
+            <div className="flex items-center gap-2 mb-3 flex-wrap">
               <h3 className="text-sm font-bold text-gray-800">{qbLabelText}</h3>
-              <span className="text-xs bg-red-100 text-red-700 font-medium px-2 py-0.5 rounded-full">
-                {items.length} {items.length === 1 ? "Lücke" : "Lücken"}
-              </span>
+              {blockerCount > 0 && (
+                <span className="text-xs bg-red-100 text-red-700 font-medium px-2 py-0.5 rounded-full">
+                  {blockerCount} {blockerCount === 1 ? "Handlungsbedarf" : "Handlungsbedarfe"}
+                </span>
+              )}
+              {hintCount > 0 && (
+                <span className="text-xs bg-yellow-100 text-yellow-800 font-medium px-2 py-0.5 rounded-full">
+                  {hintCount} {hintCount === 1 ? "Hinweis" : "Hinweise"}
+                </span>
+              )}
             </div>
             <div className="space-y-2">
               {items.map((gap) => {
-                const statusCfg =
-                  STATUS_LABELS[gap.status as AnswerStatus] ?? STATUS_LABELS.offen;
+                const hint = isHint(gap.status);
+                const tone = statusTone(gap.status);
                 return (
                   <div
                     key={gap.item_id}
-                    className="bg-white border border-gray-200 rounded-lg p-3"
+                    className={`border rounded-lg p-3 ${
+                      hint ? "bg-yellow-50/50 border-yellow-200" : "bg-white border-gray-200"
+                    }`}
                   >
                     <div className="flex items-start gap-3">
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
+                        <div className="flex items-center gap-2 mb-1 flex-wrap">
                           <span className="text-xs font-mono text-gray-400">
                             {gap.item_code}
                           </span>
                           <span className="text-xs text-gray-500">
                             {gap.aspect_title}
                           </span>
+                          {gap.negative_folgen && (
+                            <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-red-100 text-red-800">
+                              negative Folgen
+                            </span>
+                          )}
                         </div>
                         <p className="text-sm text-gray-800 leading-snug">
                           {gap.text}
@@ -83,7 +116,7 @@ export function GapList({ gapsByQb, totalGaps, assessmentId }: GapListProps) {
                         {gap.evidence_hint && (
                           <div className="mt-2 bg-amber-50 border border-amber-100 rounded px-2.5 py-1.5">
                             <p className="text-xs font-semibold text-amber-700 mb-0.5">
-                              Fehlende Nachweise
+                              {hint ? "Hinweis/Beleg" : "Fehlende Nachweise"}
                             </p>
                             <p className="text-xs text-amber-800 leading-relaxed">
                               {gap.evidence_hint}
@@ -97,9 +130,9 @@ export function GapList({ gapsByQb, totalGaps, assessmentId }: GapListProps) {
                         )}
                       </div>
                       <span
-                        className={`shrink-0 text-xs font-medium px-2 py-0.5 rounded ${statusCfg.cls}`}
+                        className={`shrink-0 text-xs font-medium px-2 py-0.5 rounded ${TONE_CHIP_CLASS[tone]}`}
                       >
-                        {statusCfg.label}
+                        {gapStatusLabel(gap.status)}
                       </span>
                     </div>
                   </div>

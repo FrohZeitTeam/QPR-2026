@@ -3,10 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
-import { AmpelBadge, AmpelScore } from "@/components/ui/Ampel";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
-import type { AssessmentDetail, AssessmentListItem, AmpelValue, GapsResponse, GapItem } from "@/lib/types";
-import { qbLabel } from "@/lib/qb-labels";
+import type { AssessmentDetail, AssessmentListItem, GapsResponse, GapItem, QbScoreDetail } from "@/lib/types";
+import { qbLabel, statusTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
 import { GLOSSARY } from "@/lib/glossary";
 
 // ─── Quick-Link card ──────────────────────────────────────────────────────────
@@ -42,31 +41,86 @@ function QuickLink({
 
 // ─── QB Score card ────────────────────────────────────────────────────────────
 
+const STATUS_DISPLAY_ORDER = [
+  "A", "B", "C", "D",
+  "ja", "nein", "tnz",
+  "erfuellt", "teilweise", "nicht_zutreffend",
+  "entfaellt", "offen",
+];
+
+function cardBorder(tone: StatusTone): string {
+  return tone === "gruen"
+    ? "border-green-300"
+    : tone === "gelb"
+    ? "border-yellow-300"
+    : tone === "rot"
+    ? "border-red-300"
+    : "border-gray-200";
+}
+
+/** Kurz-Verteilungstext analog zu QbTabs. */
+function distributionSummary(score: QbScoreDetail): string {
+  const c = score.counts ?? {};
+  const sum = (...keys: string[]) => keys.reduce((acc, k) => acc + (c[k] ?? 0), 0);
+
+  if (score.bewertungstyp === "binaer") {
+    const ja = sum("ja", "erfuellt");
+    const relevant = score.items_total - sum("tnz", "nicht_zutreffend", "entfaellt");
+    return relevant > 0 ? `${ja}/${relevant} ja` : "—";
+  }
+  if (score.bewertungstyp === "freitext") {
+    return score.vollstaendig ? "bearbeitet" : "teils offen";
+  }
+  return "";
+}
+
 function QbCard({
   qbKey,
   score,
-  ampel,
   assessmentId,
 }: {
   qbKey: string;
-  score: number | null;
-  ampel: AmpelValue;
+  score: QbScoreDetail;
   assessmentId: number;
 }) {
   const label = qbLabel(qbKey);
+  const tone = statusTone(score.worst);
+  const counts = score.counts ?? {};
+  const chips = STATUS_DISPLAY_ORDER.filter((k) => counts[k]);
+  const isUnscored = chips.length === 0;
+  const summary = distributionSummary(score);
 
   return (
     <Link
       href={`/readiness/${assessmentId}?qb=${qbKey}`}
-      className="bg-white rounded-lg border border-gray-200 p-4 flex flex-col gap-3 hover:border-[#2E86C1] hover:shadow-sm transition-all"
+      className={`bg-white rounded-lg border p-4 flex flex-col gap-3 hover:border-[#2E86C1] hover:shadow-sm transition-all ${cardBorder(tone)}`}
     >
       <p className="text-sm font-medium text-gray-700 leading-snug">{label}</p>
-      <div className="flex items-center justify-between">
-        <AmpelBadge value={ampel} size="sm" showLabel />
-        <span className="text-lg font-bold tabular-nums text-gray-700">
-          {score !== null && score !== undefined ? `${Math.round(score * 100)} %` : "–"}
-        </span>
-      </div>
+      {isUnscored ? (
+        <span className="text-xs text-gray-400">Noch nicht bewertet</span>
+      ) : score.bewertungstyp === "ABCD" ? (
+        <div className="flex flex-wrap gap-1">
+          {chips.map((k) => (
+            <span
+              key={k}
+              className={`inline-flex items-center text-[11px] font-medium px-1.5 py-0.5 rounded ${TONE_CHIP_CLASS[statusTone(k)]} ${
+                k === score.worst ? "ring-1 ring-current" : ""
+              }`}
+            >
+              {counts[k]}× {statusShortLabel(k)}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <div className="flex items-center justify-between">
+          <span
+            className={`inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded ${TONE_CHIP_CLASS[tone]}`}
+          >
+            <span className={`w-2 h-2 rounded-full ${tone === "gruen" ? "bg-[#2E8B57]" : tone === "rot" ? "bg-[#B5341E]" : "bg-gray-400"}`} />
+            {summary}
+          </span>
+        </div>
+      )}
     </Link>
   );
 }
@@ -269,14 +323,23 @@ export default function DashboardPage() {
       {/* ── Assessments mit Daten: Score + Widgets ── */}
       {!isFresh && assessment && (
         <>
-          {/* Overall score */}
+          {/* Overall progress — Selbsteinschätzungs-Fortschritt (KEINE Qualitätsnote) */}
           <div className="bg-white rounded-xl border border-gray-200 p-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-              <AmpelScore
-                value={assessment.overall_ampel as AmpelValue}
-                score={assessment.overall_score}
-                label="Gesamt-Readiness"
-              />
+              <div className="shrink-0 flex flex-col items-center gap-2">
+                <div className="w-24 h-24 rounded-full border-4 border-[#2E86C1] flex items-center justify-center bg-[#eaf0f6]">
+                  <span className="text-2xl font-bold tabular-nums text-[#1A5276]">
+                    {assessment.overall_score !== null && assessment.overall_score !== undefined
+                      ? `${Math.round(assessment.overall_score * 100)}%`
+                      : assessment.total_items > 0
+                      ? `${Math.round((assessment.total_answered / assessment.total_items) * 100)}%`
+                      : "0%"}
+                  </span>
+                </div>
+                <span className="text-xs font-medium text-gray-600 text-center max-w-[7rem] leading-tight">
+                  Selbsteinschätzungs-Fortschritt
+                </span>
+              </div>
               <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
@@ -308,6 +371,12 @@ export default function DashboardPage() {
                 </div>
               </div>
             </div>
+            {/* Disclaimer — Selbsteinschätzung, keine verbindliche MD-Bewertung */}
+            <p className="mt-4 text-xs text-gray-500 leading-relaxed border-t border-gray-100 pt-3">
+              <span className="font-medium text-gray-600">Hinweis:</span> Dies ist eine
+              Selbsteinschätzung zur Vorbereitung. Die verbindliche A–D-Bewertung erfolgt durch
+              den Medizinischen Dienst über eine Personenstichprobe.
+            </p>
           </div>
 
           {/* PDF-Download + Nächste Aktion / CTA */}
@@ -407,8 +476,7 @@ export default function DashboardPage() {
                   <QbCard
                     key={qbKey}
                     qbKey={qbKey}
-                    score={detail.score}
-                    ampel={detail.ampel as AmpelValue}
+                    score={detail}
                     assessmentId={assessment.id}
                   />
                 ))}

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import type { CatalogItem, AnswerStatus } from "@/lib/types";
-import { StatusSelector } from "./StatusSelector";
+import type { CatalogItem, AnswerStatus, Bewertungstyp } from "@/lib/types";
+import { StatusSelector, type StatusChange } from "./StatusSelector";
 import { ItemTemplateActions } from "./ItemTemplateActions";
 
 // ─── Save indicator ───────────────────────────────────────────────────────────
@@ -36,8 +36,14 @@ function SaveIndicator({ state }: { state: SaveState }) {
 
 interface ItemRowProps {
   item: CatalogItem;
+  /** Eingabeart, vom Aspekt vererbt. */
+  bewertungstyp: Bewertungstyp;
+  /** Auftragsabhängig → „entfällt"/„trifft nicht zu" prominent. */
+  auftragsabhaengig?: boolean;
   currentStatus: AnswerStatus | null;
   currentNote: string | null;
+  /** Aktuelles negative_folgen-Flag (für ABCD-Rückmapping). */
+  currentNegativeFolgen?: boolean | null;
   /** ID der gespeicherten Antwort (aus AssessmentDetail oder PUT-Response). */
   answerId?: number | null;
   /** Assessment-ID — wird an ItemTemplateActions weitergegeben. */
@@ -45,15 +51,23 @@ interface ItemRowProps {
   /** QB-Schlüssel des Aspekts — dient als Template-Filter. */
   qbKey?: string;
   disabled?: boolean;
-  onSave: (itemId: number, status: AnswerStatus, note: string) => Promise<void>;
+  onSave: (
+    itemId: number,
+    status: AnswerStatus,
+    note: string,
+    negativeFolgen: boolean | null
+  ) => Promise<void>;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function ItemRow({
   item,
+  bewertungstyp,
+  auftragsabhaengig,
   currentStatus,
   currentNote,
+  currentNegativeFolgen = null,
   answerId = null,
   assessmentId,
   qbKey,
@@ -61,6 +75,7 @@ export function ItemRow({
   onSave,
 }: ItemRowProps) {
   const [status, setStatus] = useState<AnswerStatus | null>(currentStatus);
+  const [negativeFolgen, setNegativeFolgen] = useState<boolean | null>(currentNegativeFolgen);
   const [note, setNote] = useState<string>(currentNote ?? "");
   const [helpOpen, setHelpOpen] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>("idle");
@@ -70,15 +85,16 @@ export function ItemRow({
   // Sync when parent resets props (e.g. QB switch)
   useEffect(() => {
     setStatus(currentStatus);
+    setNegativeFolgen(currentNegativeFolgen);
     setNote(currentNote ?? "");
-  }, [currentStatus, currentNote]);
+  }, [currentStatus, currentNote, currentNegativeFolgen]);
 
   const save = useCallback(
-    async (newStatus: AnswerStatus, newNote: string) => {
+    async (newStatus: AnswerStatus, newNote: string, newFolgen: boolean | null) => {
       const seq = ++latestSaveRef.current;
       setSaveState("saving");
       try {
-        await onSave(item.id, newStatus, newNote);
+        await onSave(item.id, newStatus, newNote, newFolgen);
         if (seq === latestSaveRef.current) {
           setSaveState("saved");
           setTimeout(() => {
@@ -92,32 +108,45 @@ export function ItemRow({
     [item.id, onSave]
   );
 
-  function handleStatusChange(newStatus: AnswerStatus) {
-    setStatus(newStatus);
-    save(newStatus, note);
+  function handleStatusChange(change: StatusChange) {
+    setStatus(change.status);
+    setNegativeFolgen(change.negative_folgen);
+    save(change.status, note, change.negative_folgen);
   }
 
   function handleNoteChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
     const val = e.target.value;
     setNote(val);
     if (noteTimerRef.current) clearTimeout(noteTimerRef.current);
-    if (status) {
+    // Bei Freitext darf die Notiz auch ohne Status gespeichert werden.
+    if (status || bewertungstyp === "freitext") {
       noteTimerRef.current = setTimeout(() => {
-        save(status, val);
+        save(status ?? "offen", val, negativeFolgen);
       }, 800);
     }
   }
 
   const hasAnswer = status !== null;
-  // evidence_hint soll automatisch sichtbar sein, wenn der Status noch nicht erfüllt ist
-  const showEvidenceInline =
-    item.evidence_hint && (status === "offen" || status === "teilweise" || status === null);
-  // Template-Aktion: nur bei offenem/teilweisem Status und wenn QB + Assessment bekannt
+  // „handlungsbedürftige" Stati je Typ — steuern Evidence-Hint + Template-Aktionen.
+  const isOpenLike =
+    status === null ||
+    status === "offen" ||
+    status === "teilweise" ||
+    status === "B" ||
+    status === "C" ||
+    status === "D" ||
+    status === "nein";
+  // evidence_hint soll automatisch sichtbar sein, solange noch nicht „erfüllt"
+  const showEvidenceInline = item.evidence_hint && bewertungstyp !== "freitext" && isOpenLike;
+  // Template-Aktion: nur bei offenem Status und wenn QB + Assessment bekannt
   const showTemplateActions =
     !disabled &&
     assessmentId !== undefined &&
     qbKey !== undefined &&
-    (status === "offen" || status === "teilweise" || status === null);
+    bewertungstyp !== "freitext" &&
+    isOpenLike;
+  // Freitext: Notiz immer sichtbar; sonst erst nach gesetztem Status.
+  const showNote = bewertungstyp === "freitext" || status !== null;
 
   return (
     <div
@@ -161,9 +190,12 @@ export function ItemRow({
         </div>
       )}
 
-      {/* Status selector */}
+      {/* Status selector — typ-bewusst */}
       <StatusSelector
+        bewertungstyp={bewertungstyp}
+        auftragsabhaengig={auftragsabhaengig}
         value={status}
+        negativeFolgen={negativeFolgen}
         onChange={handleStatusChange}
         disabled={disabled}
       />
@@ -176,15 +208,19 @@ export function ItemRow({
         </div>
       )}
 
-      {/* Note field — only show when status is set */}
-      {status && (
+      {/* Note field — bei Freitext immer, sonst nach gesetztem Status */}
+      {showNote && (
         <div className="mt-3">
           <textarea
             value={note}
             onChange={handleNoteChange}
             disabled={disabled}
-            placeholder="Interne Notiz (optional) …"
-            rows={2}
+            placeholder={
+              bewertungstyp === "freitext"
+                ? "Ihre Angaben / Beschreibung …"
+                : "Interne Notiz (optional) …"
+            }
+            rows={bewertungstyp === "freitext" ? 3 : 2}
             className="w-full text-xs text-gray-700 border border-gray-200 rounded px-2.5 py-1.5 resize-none focus:outline-none focus:ring-1 focus:ring-[#2E86C1] placeholder:text-gray-400 disabled:opacity-50"
           />
         </div>

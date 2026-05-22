@@ -191,6 +191,9 @@ export interface CatalogItem {
   sort_order: number;
 }
 
+/** Eingabeart eines Aspekts (QPR-Feinschliff). */
+export type Bewertungstyp = "ABCD" | "binaer" | "freitext";
+
 export interface CatalogAspect {
   id: number;
   qb_key: string;
@@ -198,6 +201,10 @@ export interface CatalogAspect {
   aspect_code: string;
   aspect_title: string;
   sort_order: number;
+  // QPR-Feinschliff: steuert die Eingabeart im Wizard
+  bewertungstyp: Bewertungstyp;
+  auftragsabhaengig: boolean;
+  filter_hinweis: string | null;
   items: CatalogItem[];
 }
 
@@ -218,7 +225,21 @@ export interface CatalogTree {
 
 // ─── Readiness ────────────────────────────────────────────────────────────────
 
-export type AnswerStatus = "erfuellt" | "teilweise" | "offen" | "nicht_zutreffend";
+// QPR-Feinschliff: A/B/C/D (personenbezogen), ja/nein/tnz (binär), entfaellt/offen
+// + Altwerte (erfuellt/teilweise/nicht_zutreffend) für Alt-Assessments.
+export type AnswerStatus =
+  | "erfuellt"
+  | "teilweise"
+  | "offen"
+  | "nicht_zutreffend"
+  | "A"
+  | "B"
+  | "C"
+  | "D"
+  | "entfaellt"
+  | "ja"
+  | "nein"
+  | "tnz";
 export type AssessmentStatus = "in_progress" | "completed" | "archived";
 export type AmpelValue = "gruen" | "gelb" | "rot" | "n/a";
 
@@ -241,6 +262,8 @@ export interface AnswerResponse {
   item_id: number;
   status: AnswerStatus;
   note: string | null;
+  // QPR-Feinschliff: bei C/D-Einstufung — bereits negative Folgen eingetreten?
+  negative_folgen: boolean | null;
   answered_by_user_id: number | null;
   answered_at: string | null;
   created_at: string;
@@ -253,6 +276,16 @@ export interface QbScoreDetail {
   items_total: number;
   items_answered: number;
   items_excluded: number;
+  // QPR-Feinschliff (Welle 2): typ-bewusste Bewertung
+  bewertungstyp: Bewertungstyp;
+  /** Verteilung der Status, z. B. {"A":3,"C":1,"offen":2}. */
+  counts: Record<string, number>;
+  /** Schlechtester Status (handlungsleitend), z. B. "C"|"D"|"nein"|null. */
+  worst: string | null;
+  /** Keine offenen Aspekte. */
+  vollstaendig: boolean;
+  /** Nur binär: alle mit „ja" beantwortet. */
+  alle_ja: boolean | null;
 }
 
 export interface AssessmentDetail {
@@ -285,6 +318,9 @@ export interface GapItem {
   note: string | null;
   aspect_code: string;
   aspect_title: string;
+  // QPR-Feinschliff: typ-bewusste Lückenliste
+  bewertungstyp: Bewertungstyp;
+  negative_folgen: boolean | null;
 }
 
 export interface GapsResponse {
@@ -301,6 +337,8 @@ export interface AssessmentCreateRequest {
 export interface AnswerUpsertRequest {
   status: AnswerStatus;
   note?: string | null;
+  // Bei C/D-Einstufung: bereits negative Folgen eingetreten? (→ D statt C)
+  negative_folgen?: boolean | null;
 }
 
 // ─── Documents ───────────────────────────────────────────────────────────────

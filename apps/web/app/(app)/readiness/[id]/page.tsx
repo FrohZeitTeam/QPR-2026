@@ -5,7 +5,6 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { friendlyError } from "@/lib/errors";
-import { AmpelScore } from "@/components/ui/Ampel";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { QbTabs } from "@/components/readiness/QbTabs";
 import { ItemRow } from "@/components/readiness/ItemRow";
@@ -14,7 +13,6 @@ import type {
   AssessmentDetail,
   AnswerStatus,
   AnswerResponse,
-  AmpelValue,
   CatalogAspect,
 } from "@/lib/types";
 import { GLOSSARY } from "@/lib/glossary";
@@ -48,9 +46,9 @@ export default function AssessmentDetailPage() {
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
-  // Answer map: itemId → {id, status, note}
+  // Answer map: itemId → {id, status, note, negativeFolgen}
   const [answers, setAnswers] = useState<
-    Map<number, { id: number; status: AnswerStatus; note: string }>
+    Map<number, { id: number; status: AnswerStatus; note: string; negativeFolgen: boolean | null }>
   >(new Map());
 
   // Load catalog + assessment detail
@@ -70,12 +68,16 @@ export default function AssessmentDetailPage() {
       setDetail(det);
 
       // Build answer map
-      const map = new Map<number, { id: number; status: AnswerStatus; note: string }>();
+      const map = new Map<
+        number,
+        { id: number; status: AnswerStatus; note: string; negativeFolgen: boolean | null }
+      >();
       for (const ans of det.answers) {
         map.set(ans.item_id, {
           id: ans.id,
           status: ans.status as AnswerStatus,
           note: ans.note ?? "",
+          negativeFolgen: ans.negative_folgen ?? null,
         });
       }
       setAnswers(map);
@@ -135,14 +137,21 @@ export default function AssessmentDetailPage() {
 
   // Save answer
   const handleSave = useCallback(
-    async (itemId: number, status: AnswerStatus, note: string) => {
+    async (
+      itemId: number,
+      status: AnswerStatus,
+      note: string,
+      negativeFolgen: boolean | null
+    ) => {
       // Optimistic update — merke den vorherigen Stand für Rollback bei Fehler.
-      let previous: { id: number; status: AnswerStatus; note: string } | undefined;
+      let previous:
+        | { id: number; status: AnswerStatus; note: string; negativeFolgen: boolean | null }
+        | undefined;
       setAnswers((prev) => {
         previous = prev.get(itemId);
         const next = new Map(prev);
         // Preserve existing answer id if available; will be updated after response
-        next.set(itemId, { id: previous?.id ?? 0, status, note });
+        next.set(itemId, { id: previous?.id ?? 0, status, note, negativeFolgen });
         return next;
       });
 
@@ -151,7 +160,11 @@ export default function AssessmentDetailPage() {
           `/api/readiness/assessments/${assessmentId}/answers/${itemId}`,
           {
             method: "PUT",
-            body: JSON.stringify({ status, note: note || null }),
+            body: JSON.stringify({
+              status,
+              note: note || null,
+              negative_folgen: negativeFolgen,
+            }),
           }
         );
         // Store the real answer id returned by the backend
@@ -159,7 +172,12 @@ export default function AssessmentDetailPage() {
           const cur = prev.get(itemId);
           if (!cur) return prev;
           const next = new Map(prev);
-          next.set(itemId, { id: saved.id, status: cur.status, note: cur.note });
+          next.set(itemId, {
+            id: saved.id,
+            status: cur.status,
+            note: cur.note,
+            negativeFolgen: cur.negativeFolgen,
+          });
           return next;
         });
       } catch (e) {
@@ -261,6 +279,13 @@ export default function AssessmentDetailPage() {
   const isCompleted = detail.status === "completed";
   const completedCount = answers.size;
   const totalItems = catalog.aspects.flatMap((a) => a.items).length;
+  // Fortschritt der Selbsteinschätzung (KEINE Qualitäts-/Erfüllungsnote).
+  const progressPct =
+    detail.overall_score !== null && detail.overall_score !== undefined
+      ? Math.round(detail.overall_score * 100)
+      : totalItems > 0
+      ? Math.round((completedCount / totalItems) * 100)
+      : 0;
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
@@ -275,17 +300,32 @@ export default function AssessmentDetailPage() {
         Übersicht
       </Link>
 
+      {/* Disclaimer — Selbsteinschätzung, keine verbindliche MD-Bewertung */}
+      <div className="flex items-start gap-2.5 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
+        <svg className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p className="text-xs text-amber-800 leading-relaxed">
+          <span className="font-semibold">Selbsteinschätzung zur Vorbereitung.</span>{" "}
+          Die verbindliche A–D-Bewertung erfolgt durch den Medizinischen Dienst über eine
+          Personenstichprobe. Die hier gewählten Einstufungen dienen ausschließlich Ihrer
+          internen Vorbereitung.
+        </p>
+      </div>
+
       {/* Header card */}
       <div className="bg-white border border-gray-200 rounded-xl p-5">
         <div className="flex flex-col lg:flex-row lg:items-center gap-5">
-          {/* Score */}
+          {/* Selbsteinschätzungs-Fortschritt (KEINE Qualitätsnote) */}
           <div className="shrink-0 flex flex-col items-center gap-1">
-            <AmpelScore
-              value={detail.overall_ampel as AmpelValue}
-              score={detail.overall_score}
-              label="Gesamt-Readiness"
-            />
-            <InfoTooltip text={GLOSSARY.Ampelbewertung} className="text-gray-400 text-xs" />
+            <div className="w-24 h-24 rounded-full border-4 border-[#2E86C1] flex items-center justify-center bg-[#eaf0f6]">
+              <span className="text-2xl font-bold tabular-nums text-[#1A5276]">
+                {progressPct}%
+              </span>
+            </div>
+            <span className="text-xs font-medium text-gray-600 text-center max-w-[7rem] leading-tight">
+              Selbsteinschätzungs-Fortschritt
+            </span>
           </div>
 
           {/* Info */}
@@ -306,17 +346,13 @@ export default function AssessmentDetailPage() {
               <InfoTooltip text={GLOSSARY.Readiness} />
             </div>
             <p className="text-sm text-gray-500">
-              {completedCount} von {totalItems} Prüfpunkten beantwortet
+              {completedCount} von {totalItems} Prüfpunkten bearbeitet
             </p>
             {/* Overall progress bar */}
             <div className="mt-2 h-2 bg-gray-100 rounded-full overflow-hidden max-w-xs">
               <div
                 className="h-full bg-[#2E86C1] rounded-full transition-all"
-                style={{
-                  width: totalItems > 0
-                    ? `${Math.round((completedCount / totalItems) * 100)}%`
-                    : "0%",
-                }}
+                style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>
@@ -429,14 +465,28 @@ export default function AssessmentDetailPage() {
             <section key={aspect.id}>
               {/* Aspect header */}
               <div className="mb-3 pb-2 border-b border-gray-200">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">
                     {aspect.aspect_code}
                   </span>
                   <h2 className="text-sm font-semibold text-gray-700">
                     {aspect.aspect_title}
                   </h2>
+                  {aspect.auftragsabhaengig && (
+                    <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">
+                      nur bei Auftragsbestandteil
+                    </span>
+                  )}
                 </div>
+                {/* filter_hinweis des Aspekts */}
+                {aspect.filter_hinweis && (
+                  <div className="mt-2 flex items-start gap-1.5 text-xs text-[#1A5276] bg-[#eaf0f6] border border-[#a1c3df]/60 rounded px-2.5 py-1.5">
+                    <svg className="w-3.5 h-3.5 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>{aspect.filter_hinweis}</span>
+                  </div>
+                )}
               </div>
 
               {/* Items */}
@@ -447,8 +497,11 @@ export default function AssessmentDetailPage() {
                     <ItemRow
                       key={item.id}
                       item={item}
+                      bewertungstyp={aspect.bewertungstyp}
+                      auftragsabhaengig={aspect.auftragsabhaengig}
                       currentStatus={ans?.status ?? null}
                       currentNote={ans?.note ?? null}
+                      currentNegativeFolgen={ans?.negativeFolgen ?? null}
                       answerId={ans?.id && ans.id > 0 ? ans.id : null}
                       assessmentId={assessmentId}
                       qbKey={aspect.qb_key}
