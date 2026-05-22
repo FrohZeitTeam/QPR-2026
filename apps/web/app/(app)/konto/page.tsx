@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
-import { apiFetch, ApiRequestError } from "@/lib/api";
+import { apiFetch, apiUpload, ApiRequestError } from "@/lib/api";
 import type {
   Org,
   User,
@@ -14,7 +14,10 @@ import type {
   AgreementStatus,
   AgreementAcceptRequest,
   AgreementDocType,
+  ImportVendor,
+  StammdatenImportResult,
 } from "@/lib/types";
+import { friendlyError } from "@/lib/errors";
 import { roleLabel } from "@/lib/qb-labels";
 import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 
@@ -528,6 +531,279 @@ function PasswordChangeSection() {
         )}
       </div>
     </form>
+  );
+}
+
+// ─── Stammdaten-Import (Pflegesoftware) ───────────────────────────────────────
+
+// Menschenlesbare Labels für die Org-Felder, die der Import zuordnen kann.
+const IMPORT_FIELD_LABELS: Record<string, string> = {
+  name: "Name der Einrichtung",
+  legal_name: "Rechtlicher Name",
+  rechtsform: "Rechtsform",
+  ust_id: "USt-IdNr.",
+  register_no: "Handelsregisternummer",
+  ik_number: "IK-Nummer",
+  manager_name: "Geschäftsführung / Trägervertretung",
+  traeger_name: "Träger / Geschäftsführung",
+  leitung_name: "Pflegedienstleitung",
+  leitung_qualifikation: "Qualifikation Leitung",
+  leitung_mobil: "Leitung — Mobil/Notfall",
+  stellv_leitung_name: "Stellv. Leitung (Name)",
+  stellv_leitung_qualifikation: "Qualifikation Stellv.",
+  hygiene_beauftragter: "Hygienebeauftragte/r",
+  qmb_name: "Qualitätsbeauftragte/r (QMB)",
+  dsb_name: "Datenschutzbeauftragter (Name)",
+  dsb_contact: "DSB Kontakt",
+  versorgungsgebiet: "Versorgungsgebiet",
+  leistungsspektrum: "Leistungsspektrum",
+  pflegesoftware: "Pflegesoftware",
+  phone: "Telefon",
+  website: "Website",
+  contact_email: "Kontakt-E-Mail",
+  billing_email: "Rechnungs-E-Mail",
+  billing_address: "Rechnungsadresse",
+  street: "Straße und Hausnummer",
+  postal_code: "PLZ",
+  city: "Ort",
+  country: "Land",
+};
+
+function importFieldLabel(key: string): string {
+  return IMPORT_FIELD_LABELS[key] ?? key;
+}
+
+const VENDOR_OPTIONS: { value: ImportVendor | ""; label: string }[] = [
+  { value: "", label: "Automatisch erkennen" },
+  { value: "snap", label: "snap" },
+  { value: "medifox", label: "MEDIFOX DAN" },
+  { value: "vivendi", label: "Vivendi" },
+  { value: "myneva", label: "myneva" },
+  { value: "generic", label: "Generisch (CSV)" },
+];
+
+function StammdatenImportSection({
+  onApplied,
+}: {
+  onApplied: (org: Org) => void;
+}) {
+  const [file, setFile] = useState<File | null>(null);
+  const [vendor, setVendor] = useState<ImportVendor | "">("");
+  const [preview, setPreview] = useState<StammdatenImportResult | null>(null);
+  const [previewing, setPreviewing] = useState(false);
+  const [applying, setApplying] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  function buildForm(apply: boolean): FormData {
+    const form = new FormData();
+    if (file) form.append("file", file);
+    if (vendor) form.append("vendor", vendor);
+    form.append("apply", apply ? "true" : "false");
+    return form;
+  }
+
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setFile(e.target.files?.[0] ?? null);
+    setPreview(null);
+    setError(null);
+    setSuccessMsg(null);
+  }
+
+  async function handlePreview() {
+    if (!file) return;
+    setPreviewing(true);
+    setError(null);
+    setSuccessMsg(null);
+    setPreview(null);
+    try {
+      const result = await apiUpload<StammdatenImportResult>(
+        "/api/org/import/stammdaten",
+        buildForm(false)
+      );
+      setPreview(result);
+    } catch (e) {
+      setError(friendlyError(e, "Fehler bei der Vorschau."));
+    } finally {
+      setPreviewing(false);
+    }
+  }
+
+  async function handleApply() {
+    if (!file) return;
+    setApplying(true);
+    setError(null);
+    setSuccessMsg(null);
+    try {
+      await apiUpload<StammdatenImportResult>(
+        "/api/org/import/stammdaten",
+        buildForm(true)
+      );
+      // Aktualisierte Stammdaten neu laden und das Org-Formular füllen.
+      const updated = await apiFetch<Org>("/api/org");
+      onApplied(updated);
+      setSuccessMsg(
+        "Stammdaten wurden übernommen. Bitte prüfen Sie die Felder im Abschnitt „Organisation“."
+      );
+      setPreview(null);
+      setFile(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    } catch (e) {
+      setError(friendlyError(e, "Fehler bei der Übernahme."));
+    } finally {
+      setApplying(false);
+    }
+  }
+
+  const mappedEntries = preview ? Object.entries(preview.mapped) : [];
+
+  return (
+    <div className="space-y-5">
+      <p className="text-sm text-gray-500">
+        Importieren Sie Betriebsstammdaten aus einem CSV-Export Ihrer
+        Pflegesoftware. Wählen Sie eine Datei, sehen Sie sich die erkannten Felder
+        an und übernehmen Sie diese in die Organisationsdaten.
+      </p>
+
+      <div className="rounded-lg border border-[#2E86C1]/40 bg-[#EBF5FB] px-4 py-3">
+        <p className="text-xs text-gray-700">
+          <span className="font-semibold">Hinweis:</span> Es werden ausschließlich
+          Betriebsstammdaten importiert — keine Patientendaten.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Field label="CSV-Datei">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".csv,text/csv"
+            onChange={handleFileChange}
+            className="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-[#2E86C1] file:text-white hover:file:bg-[#236898] file:cursor-pointer"
+          />
+        </Field>
+        <Field label="Pflegesoftware" hint="optional">
+          <select
+            value={vendor}
+            onChange={(e) => setVendor(e.target.value as ImportVendor | "")}
+            className={`${inputCls} bg-white`}
+          >
+            {VENDOR_OPTIONS.map((o) => (
+              <option key={o.value || "auto"} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={handlePreview}
+          disabled={!file || previewing}
+          className="px-4 py-2 bg-white border border-[#2E86C1] text-[#2E86C1] text-sm font-medium rounded-md hover:bg-[#2E86C1] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        >
+          {previewing ? "Wird geprüft …" : "Vorschau"}
+        </button>
+        {successMsg && (
+          <span className="text-sm text-green-700" role="status" aria-live="polite">
+            {successMsg}
+          </span>
+        )}
+      </div>
+
+      {error && (
+        <p className="text-sm text-red-600" role="alert">
+          {error}
+        </p>
+      )}
+
+      {preview && (
+        <div className="space-y-4 border-t border-gray-100 pt-5">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-sm font-semibold text-gray-700">
+              Erkannte Felder
+            </h3>
+            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-gray-100 text-gray-600 uppercase tracking-wide">
+              Quelle: {preview.vendor}
+            </span>
+          </div>
+
+          {mappedEntries.length === 0 ? (
+            <p className="text-sm text-gray-500">
+              Es konnten keine Felder zugeordnet werden. Bitte prüfen Sie die
+              gewählte Pflegesoftware oder das Dateiformat.
+            </p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100">
+                    <th className="text-left py-2 pr-4 font-medium text-gray-600">
+                      Org-Feld
+                    </th>
+                    <th className="text-left py-2 font-medium text-gray-600">
+                      Erkannter Wert
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {mappedEntries.map(([key, value]) => (
+                    <tr
+                      key={key}
+                      className="border-b border-gray-50 last:border-0"
+                    >
+                      <td className="py-2 pr-4 text-gray-800 font-medium align-top">
+                        {importFieldLabel(key)}
+                      </td>
+                      <td className="py-2 text-gray-600 align-top">
+                        {value || <span className="text-gray-400">—</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {preview.unmapped.length > 0 && (
+            <div>
+              <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                Nicht zugeordnete Spalten ({preview.unmapped.length})
+              </h4>
+              <ul className="text-xs text-gray-500 space-y-1">
+                {preview.unmapped.map((u, i) => (
+                  <li key={`${u.column}-${i}`}>
+                    <span className="font-medium text-gray-700">{u.column}</span>
+                    {u.value && (
+                      <span className="text-gray-400"> — {u.value}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {mappedEntries.length > 0 && (
+            <div className="flex items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={handleApply}
+                disabled={applying}
+                className="px-4 py-2 bg-[#2E86C1] text-white text-sm font-medium rounded-md hover:bg-[#236898] disabled:opacity-50 transition-colors"
+              >
+                {applying ? "Wird übernommen …" : "Übernehmen"}
+              </button>
+              <span className="text-xs text-gray-400">
+                Übernimmt die erkannten Felder in die Organisationsdaten.
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -1292,6 +1568,18 @@ export default function KontoPage() {
               </p>
             )}
           </form>
+        </Section>
+      )}
+
+      {/* ── Stammdaten-Import (Pflegesoftware) ── */}
+      {isInhaber && (
+        <Section title="Stammdaten-Import (Pflegesoftware)">
+          <StammdatenImportSection
+            onApplied={(updated) => {
+              setOrg(updated);
+              populateOrgForm(updated);
+            }}
+          />
         </Section>
       )}
 

@@ -110,6 +110,27 @@ export interface OrgUpdateRequest {
   pflegesoftware?: string | null;
 }
 
+// ─── Stammdaten-Import (Pflegesoftware) ───────────────────────────────────────
+
+export type ImportVendor =
+  | "snap"
+  | "medifox"
+  | "vivendi"
+  | "myneva"
+  | "generic";
+
+export interface StammdatenImportUnmapped {
+  column: string;
+  value: string;
+}
+
+export interface StammdatenImportResult {
+  vendor: string;
+  mapped: Record<string, string>;
+  unmapped: StammdatenImportUnmapped[];
+  applied: boolean;
+}
+
 // ─── Rechtliche Vereinbarungen ────────────────────────────────────────────────
 
 export type AgreementDocType = "avv" | "agb" | "datenschutz";
