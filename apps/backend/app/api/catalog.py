@@ -52,6 +52,9 @@ def _build_tree_response(
                 aspect_code=aspect.aspect_code,
                 aspect_title=aspect.aspect_title,
                 sort_order=aspect.sort_order,
+                bewertungstyp=getattr(aspect, "bewertungstyp", "ABCD"),
+                auftragsabhaengig=getattr(aspect, "auftragsabhaengig", False),
+                filter_hinweis=getattr(aspect, "filter_hinweis", None),
                 items=items_resp,
             )
         )

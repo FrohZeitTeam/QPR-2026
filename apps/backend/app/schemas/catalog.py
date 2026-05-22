@@ -28,6 +28,10 @@ class CatalogAspectResponse(BaseModel):
     aspect_code: str
     aspect_title: str
     sort_order: int
+    # QPR-Feinschliff: steuert die Eingabeart im Wizard (ABCD/binaer/freitext)
+    bewertungstyp: str = "ABCD"
+    auftragsabhaengig: bool = False
+    filter_hinweis: str | None = None
     items: list[CatalogItemResponse] = []
 
 
