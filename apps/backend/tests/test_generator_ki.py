@@ -282,9 +282,13 @@ def test_api_generate_qm_handbuch_with_mocked_ki(client, onboarded_org, monkeypa
     doc = r.json()
     assert doc["content_type"] == "application/pdf"
 
+    # Im Demo-Tarif (pilot = Default) → Download gesperrt (403); Vorschau nutzbar
     dl = client.get(f"/api/documents/{doc['id']}/download")
-    assert dl.status_code == 200
-    assert dl.content[:5] == b"%PDF-"
+    assert dl.status_code == 403
+
+    preview = client.get(f"/api/documents/{doc['id']}/preview")
+    assert preview.status_code == 200
+    assert preview.json()["page_count"] >= 1
 
 
 @_weasy

@@ -597,6 +597,54 @@ def _apply_copy_protection(pdf_bytes: bytes) -> bytes:
     return out.getvalue()
 
 
+def render_preview_page_count(tdef: TemplateDef, context: dict) -> int:
+    """Gibt die Seitenanzahl des generierten PDFs zurück (ohne Wasserzeichen).
+
+    Wird für GET /{doc_id}/preview genutzt.
+    """
+    pdf_bytes = render_pdf(tdef, context, watermark=False)
+    try:
+        import pymupdf as fitz  # noqa: PLC0415
+    except ImportError:
+        import fitz  # type: ignore[no-redef]  # noqa: PLC0415
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    count = len(doc)
+    doc.close()
+    return count
+
+
+def render_preview_page_png(
+    tdef: TemplateDef, context: dict, page_index: int, *, dpi: int = 120
+) -> bytes:
+    """Rendert Seite ``page_index`` des generierten PDFs als PNG-Bytes.
+
+    Das PDF wird MIT Wasserzeichen gerendert — das Wasserzeichen ist somit
+    fest in das Bild eingebrannt (kein markierbarer Text, kein Download).
+
+    Raises:
+        HTTPException 404 — wenn ``page_index`` außerhalb des gültigen Bereichs.
+    """
+    pdf_bytes = render_pdf(tdef, context, watermark=True)
+    try:
+        import pymupdf as fitz  # noqa: PLC0415
+    except ImportError:
+        import fitz  # type: ignore[no-redef]  # noqa: PLC0415
+
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    try:
+        if page_index < 0 or page_index >= len(doc):
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Seite {page_index} nicht vorhanden (Dokument hat {len(doc)} Seite(n)).",
+            )
+        page = doc[page_index]
+        mat = fitz.Matrix(dpi / 72, dpi / 72)
+        pix = page.get_pixmap(matrix=mat)
+        return pix.tobytes("png")
+    finally:
+        doc.close()
+
+
 def render_docx(tdef: TemplateDef, context: dict) -> bytes:
     """Rendert die Vorlage zu DOCX-Bytes via python-docx + htmldocx.
 

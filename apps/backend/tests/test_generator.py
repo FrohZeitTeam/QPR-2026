@@ -51,10 +51,14 @@ def test_generate_hygieneplan_lands_in_mappe(client, onboarded_org):
     docs = client.get("/api/documents").json()
     assert any(d["id"] == doc["id"] for d in docs)
 
-    # Download liefert ein gültiges PDF
+    # Im Demo-Tarif (pilot = Default) → Download gesperrt (403); Vorschau nutzbar
     dl = client.get(f"/api/documents/{doc['id']}/download")
-    assert dl.status_code == 200
-    assert dl.content[:5] == b"%PDF-"
+    assert dl.status_code == 403
+
+    # Vorschau liefert Seitenzahl
+    preview = client.get(f"/api/documents/{doc['id']}/preview")
+    assert preview.status_code == 200
+    assert preview.json()["page_count"] >= 1
 
 
 @_weasy

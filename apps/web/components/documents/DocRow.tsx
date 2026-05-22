@@ -8,6 +8,7 @@ import { DocTypeBadge } from "./DocTypeBadge";
 import { QbBadge } from "./QbBadge";
 import { ExpiryBadge } from "./ExpiryBadge";
 import { EditDocModal } from "./EditDocModal";
+import { DocPreviewModal } from "./DocPreviewModal";
 
 interface DocRowProps {
   doc: Document;
@@ -49,6 +50,7 @@ export function DocRow({ doc, org, onUpdated, onDeleted }: DocRowProps) {
   const [deleting, setDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
   const isDemo = resolveIsDemo(org);
@@ -56,25 +58,28 @@ export function DocRow({ doc, org, onUpdated, onDeleted }: DocRowProps) {
 
   // ── PDF / Online-Ansicht ──────────────────────────────────────────────────
 
+  function handlePdfOrPreview() {
+    if (isDemo && isGenerated) {
+      // Im Demo: In-App-Bildviewer öffnen (kein Download, kein neuer Tab)
+      setActionError(null);
+      setShowPreview(true);
+      return;
+    }
+    // Außerhalb Demo: normaler PDF-Download
+    handlePdfDownload();
+  }
+
   async function handlePdfDownload() {
     setDownloadingPdf(true);
     setActionError(null);
     try {
       const { blob, filename } = await apiBlob(`/api/documents/${doc.id}/download`);
       const url = URL.createObjectURL(blob);
-      if (isDemo && isGenerated) {
-        // Im Demo: inline in neuem Tab öffnen
-        window.open(url, "_blank", "noopener,noreferrer");
-        // Object-URL nach kurzer Verzögerung freigeben (Tab braucht Zeit zum Laden)
-        setTimeout(() => URL.revokeObjectURL(url), 30_000);
-      } else {
-        // Normaler Download
-        const a = window.document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        a.click();
-        URL.revokeObjectURL(url);
-      }
+      const a = window.document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
     } catch (err) {
       setActionError(friendlyError(err, "Download fehlgeschlagen."));
     } finally {
@@ -133,7 +138,7 @@ export function DocRow({ doc, org, onUpdated, onDeleted }: DocRowProps) {
     isDemo && isGenerated ? "Online ansehen" : "PDF herunterladen";
   const pdfButtonTitle =
     isDemo && isGenerated
-      ? "Demo: mit Wasserzeichen, nicht kopierbar"
+      ? "Demo-Vorschau: wasserzeichengeschützt, kein Download"
       : "PDF herunterladen";
 
   return (
@@ -146,6 +151,12 @@ export function DocRow({ doc, org, onUpdated, onDeleted }: DocRowProps) {
             setShowEdit(false);
             onUpdated(updated);
           }}
+        />
+      )}
+      {showPreview && (
+        <DocPreviewModal
+          doc={doc}
+          onClose={() => setShowPreview(false)}
         />
       )}
       <tr className="hover:bg-gray-50 transition-colors">
@@ -171,7 +182,7 @@ export function DocRow({ doc, org, onUpdated, onDeleted }: DocRowProps) {
           <div className="flex flex-wrap items-center gap-1">
             {/* PDF / Online-Ansicht */}
             <button
-              onClick={handlePdfDownload}
+              onClick={handlePdfOrPreview}
               disabled={downloadingPdf}
               title={pdfButtonTitle}
               aria-label={pdfButtonLabel}

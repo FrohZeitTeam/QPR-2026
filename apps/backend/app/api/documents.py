@@ -25,7 +25,15 @@ from app.schemas.document import (
     MappeRequest,
 )
 from app.services import document_service, pruefungsmappe_service
-from app.services.document_generator import get_template, org_is_demo, render_docx, render_pdf
+from app.services.document_generator import (
+    _build_context,
+    get_template,
+    org_is_demo,
+    render_docx,
+    render_pdf,
+    render_preview_page_count,
+    render_preview_page_png,
+)
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
 
@@ -148,6 +156,83 @@ def get_document(
     return doc
 
 
+# ─── PREVIEW (Demo-Online-Ansicht) ──────────────────────────────────────────
+
+
+def _get_generated_tdef_and_context(doc, org):
+    """Gemeinsamer Helper für Preview-Endpunkte.
+
+    Gibt (tdef, context) zurück oder wirft 404 wenn nicht generiert / Vorlage fehlt.
+    """
+    if doc.generator_template_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vorschau ist nur für generierte Dokumente verfügbar.",
+        )
+    tdef = get_template(doc.generator_template_id)
+    if tdef is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vorlage nicht mehr verfügbar.",
+        )
+    context = _rebuild_context_from_stored(org, tdef, doc.generator_context or {})
+    return tdef, context
+
+
+@router.get("/{doc_id}/preview")
+def get_document_preview_info(
+    doc_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Liefert Metadaten zur Online-Vorschau eines generierten Dokuments.
+
+    Gibt ``{ "page_count": int }`` zurück.
+    Nur für generierte Dokumente verfügbar; für alle Tarife nutzbar.
+    """
+    doc = document_repository.get(db, ctx.org_id, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dokument nicht gefunden")
+
+    org = get_organization_by_id(db, ctx.org_id)
+    tdef, context = _get_generated_tdef_and_context(doc, org)
+
+    page_count = render_preview_page_count(tdef, context)
+    return {"page_count": page_count}
+
+
+@router.get("/{doc_id}/preview/{page}")
+def get_document_preview_page(
+    doc_id: int,
+    page: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Liefert eine Seite des generierten Dokuments als PNG-Bild.
+
+    Das Wasserzeichen ist in das Bild eingebrannt (kein markierbarer Text,
+    kein direkter PDF-Download möglich).
+
+    - ``page`` ist 0-basiert.
+    - Content-Type: image/png
+    - Cache-Control: no-store (verhindert Browser-/Proxy-Caching)
+    """
+    doc = document_repository.get(db, ctx.org_id, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dokument nicht gefunden")
+
+    org = get_organization_by_id(db, ctx.org_id)
+    tdef, context = _get_generated_tdef_and_context(doc, org)
+
+    png_bytes = render_preview_page_png(tdef, context, page)
+    headers = {
+        "Content-Disposition": "inline",
+        "Cache-Control": "no-store",
+        "Content-Length": str(len(png_bytes)),
+    }
+    return Response(content=png_bytes, media_type="image/png", headers=headers)
+
+
 # ─── DOWNLOAD ───────────────────────────────────────────────────────────────
 
 
@@ -185,7 +270,6 @@ def _get_pdf_bytes_for_doc(doc, org) -> tuple[bytes, bool]:
 
 def _rebuild_context_from_stored(org, tdef, extra: dict) -> dict:
     """Baut den Render-Kontext aus Org + gespeichertem extra-Dict neu auf."""
-    from app.services.document_generator import _build_context
     try:
         return _build_context(org, tdef, extra)
     except Exception:
@@ -208,24 +292,15 @@ def download_document(
     is_demo = org_is_demo(org) if org else False
 
     if is_generated and is_demo:
-        # On-the-fly watermarkiertes PDF — inline ausliefern
-        tdef = get_template(doc.generator_template_id)
-        if tdef is not None:
-            try:
-                from app.services.document_generator import _build_context
-                extra = doc.generator_context or {}
-                context = _build_context(org, tdef, extra)
-                pdf_bytes = render_pdf(tdef, context, watermark=True)
-                safe_name = doc.original_filename.encode("ascii", "ignore").decode("ascii") or "download.pdf"
-                headers = {
-                    "Content-Disposition": f'inline; filename="{safe_name}"; filename*=UTF-8\'\'{quote(doc.original_filename)}',
-                    "Content-Length": str(len(pdf_bytes)),
-                }
-                return Response(content=pdf_bytes, media_type="application/pdf", headers=headers)
-            except HTTPException:
-                raise
-            except Exception:
-                pass  # Fallback auf gespeicherte Datei
+        # Demo-Tarif: generierte Dokumente sind nur als Online-Vorschau (Seiten-Bilder)
+        # verfügbar — kein direkter PDF-Download (Browser könnte Text extrahieren/speichern).
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=(
+                "Im Demo nur als Online-Vorschau verfügbar — kein Download. "
+                "Nach Freischaltung steht der PDF-/Word-Download bereit."
+            ),
+        )
 
     from app.services import document_storage
 
@@ -282,7 +357,6 @@ def download_docx(
         )
 
     try:
-        from app.services.document_generator import _build_context
         extra = doc.generator_context or {}
         context = _build_context(org, tdef, extra)
         docx_bytes = render_docx(tdef, context)

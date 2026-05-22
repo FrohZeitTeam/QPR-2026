@@ -49,3 +49,6 @@ anthropic==0.104.0
 
 # DSGVO Verschlüsselung at-rest (Art. 32)
 cryptography>=42.0.0
+
+# Vorschau: PDF → Seiten-Bilder (Demo Online-Ansicht)
+PyMuPDF>=1.24.0

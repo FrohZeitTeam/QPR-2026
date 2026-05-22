@@ -132,8 +132,8 @@ def test_docx_on_uploaded_doc_returns_400(client, onboarded_org):
 
 
 @_weasy
-def test_pdf_download_demo_is_inline(client, onboarded_org, db_session):
-    """Demo-Tarif → PDF-Download liefert inline Content-Disposition."""
+def test_pdf_download_demo_generated_returns_403(client, onboarded_org, db_session):
+    """Demo-Tarif → PDF-Download für generiertes Dokument liefert 403 (nur Online-Vorschau)."""
     r = client.post(
         "/api/generator/generate",
         json={"template_id": "hygieneplan", "context": {"leitung_name": "Maria Klein"}},
@@ -146,15 +146,13 @@ def test_pdf_download_demo_is_inline(client, onboarded_org, db_session):
     _set_org_tier(db_session, org_id, "demo")
 
     dl = client.get(f"/api/documents/{doc_id}/download")
-    assert dl.status_code == 200, dl.text
-    assert dl.content[:5] == b"%PDF-", "Muss ein gültiges PDF sein"
-    cd = dl.headers.get("content-disposition", "")
-    assert "inline" in cd.lower(), f"Erwartet 'inline' in Content-Disposition, got: {cd}"
+    assert dl.status_code == 403, dl.text
+    assert "Vorschau" in dl.json().get("detail", ""), f"Erwartet Vorschau-Hinweis, got: {dl.text}"
 
 
 @_weasy
-def test_pdf_download_demo_is_encrypted(client, onboarded_org, db_session):
-    """Demo-Tarif → PDF ist verschlüsselt (Kopierschutz aktiv)."""
+def test_pdf_download_trial_generated_returns_403(client, onboarded_org, db_session):
+    """Trial-Tarif → PDF-Download für generiertes Dokument liefert 403 (nur Online-Vorschau)."""
     r = client.post(
         "/api/generator/generate",
         json={"template_id": "hygieneplan", "context": {"leitung_name": "Maria Klein"}},
@@ -166,14 +164,7 @@ def test_pdf_download_demo_is_encrypted(client, onboarded_org, db_session):
     _set_org_tier(db_session, org_id, "trial")
 
     dl = client.get(f"/api/documents/{doc_id}/download")
-    assert dl.status_code == 200, dl.text
-
-    # Prüfen ob PDF verschlüsselt ist
-    import io
-    from pypdf import PdfReader
-
-    reader = PdfReader(io.BytesIO(dl.content))
-    assert reader.is_encrypted, "Demo-PDF sollte verschlüsselt sein (Kopierschutz)"
+    assert dl.status_code == 403, dl.text
 
 
 @_weasy
