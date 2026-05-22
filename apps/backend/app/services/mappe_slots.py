@@ -226,6 +226,7 @@ def slot_status(slot: SlotDef, pruefteil: str, docs, today: date) -> str:
 
 def compute_slots(pruefteil: str, docs, today: date) -> list[dict]:
     """Status je Slot inkl. zugeordneter Dokumente (für GET /api/mappe/slots)."""
+    from app.services import doc_requirements  # lazy: vermeidet Import-Zyklus
     result = []
     for slot in slots_for_pruefteil(pruefteil):
         relevant = _docs_for_slot(slot, docs)
@@ -241,6 +242,7 @@ def compute_slots(pruefteil: str, docs, today: date) -> list[dict]:
             "can_generate": slot.generator_template_id is not None,
             "accepts_doc_types": list(slot.accepts_doc_types),
             "item_codes": list(slot.item_codes),
+            "requirements": doc_requirements.requirements_for_slot(slot.slot_key),
             "documents": [
                 {
                     "id": d.id,

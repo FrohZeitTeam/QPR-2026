@@ -69,6 +69,14 @@
     {% if not variant or variant.chrome %}<h1>{{ doc.title }}</h1>{% endif %}
     {% block content %}{% endblock %}
 
+    {% if (not variant or variant.chrome) and individuelle_prozesse %}
+    <section class="no-break">
+      <h2>Individuelle Festlegungen &amp; gelebte Prozessabläufe</h2>
+      <p style="font-size:8pt;color:#777;">Vom Dienst eingetragene, tatsächlich gelebte Abläufe und individuelle Entscheidungen.</p>
+      <div style="white-space:pre-wrap; border:0.5pt solid #d0d8e0; border-radius:3px; padding:8px;">{{ individuelle_prozesse }}</div>
+    </section>
+    {% endif %}
+
     {% if not variant or variant.chrome %}
     <section class="page-break-before">
       <h2>Änderungshistorie</h2>

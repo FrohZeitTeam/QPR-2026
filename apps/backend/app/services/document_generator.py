@@ -634,6 +634,28 @@ REGISTRY: list[TemplateDef] = [
 
 _REGISTRY_BY_ID = {t.id: t for t in REGISTRY}
 
+# ── Individualisierung: Freitext „gelebte Prozessabläufe" ───────────────────
+# Optionales Feld, mit dem der Dienst individuelle Festlegungen und tatsächlich
+# gelebte Abläufe einbringt. Erscheint VERBATIM als eigener Abschnitt im Dokument
+# (kein KI-Halluzinationsrisiko) und fließt zusätzlich in den KI-Kontext (org_flat).
+_INDIVIDUAL_FIELD = {
+    "key": "individuelle_prozesse",
+    "label": "Individuelle Festlegungen / gelebte Prozessabläufe (optional)",
+    "multiline": True,
+}
+# Konzept-/Plan-/SOP-Dokumente, bei denen Individualisierung sinnvoll ist
+# (reine Blanko-Formulare/Nachweise werden ohnehin per Hand befüllt).
+_INDIVIDUAL_TEMPLATES = {
+    "hygieneplan", "desinfektionsplan", "fortbildungsplan", "gewaltschutzkonzept",
+    "datenschutzkonzept", "qm_handbuch", "risikomanagement_konzept",
+    "verfahrensanweisung_sop", "notfallplan", "einarbeitungskonzept",
+    "organigramm", "stellenbeschreibung", "qualifikationsmatrix",
+    "beschwerdeformular", "leistungsvertrag", "dienst_tourenplan",
+}
+for _t in REGISTRY:
+    if _t.id in _INDIVIDUAL_TEMPLATES:
+        _t.extra_fields.append(dict(_INDIVIDUAL_FIELD))
+
 
 def get_template(template_id: str) -> TemplateDef | None:
     return _REGISTRY_BY_ID.get(template_id)
@@ -769,10 +791,20 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant
         # extra-Felder auch durchreichen
         org_flat.update({k: v for k, v in extra.items() if isinstance(v, str)})
 
+        # Vom Dienst eingetragene gelebte Prozesse als Anker für die KI
+        # (verhindert erfundene Abläufe; die KI soll diese Angaben einarbeiten).
+        _indiv = (extra.get("individuelle_prozesse") or "").strip()
+        _indiv_suffix = (
+            f"\n\nBerücksichtige die folgenden tatsächlich gelebten Abläufe/Festlegungen "
+            f"des Dienstes und arbeite sie ein, ohne ihnen zu widersprechen oder darüber "
+            f"hinausgehende Abläufe zu erfinden:\n„{_indiv}\""
+            if _indiv else ""
+        )
+
         if ki_service.is_enabled():
             for section in tdef.ki_sections:
                 key = section["key"]
-                user_prompt = _render_user_prompt(section["prompt"], org_flat)
+                user_prompt = _render_user_prompt(section["prompt"], org_flat) + _indiv_suffix
                 system_prompt = section.get("system")  # None → Default
                 text = ki_service.generate_section(
                     system_prompt=system_prompt,

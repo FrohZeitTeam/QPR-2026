@@ -223,6 +223,27 @@ def get_document(
     return doc
 
 
+@router.get("/{doc_id}/requirements")
+def get_document_requirements(
+    doc_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Anforderungs-Checkliste für dieses Dokument (Self-Check eigener Uploads /
+    Audit-Maßstab generierter Vorlagen). Auflösung über slot_key, sonst über
+    das (gebundene) Template."""
+    from app.services import doc_requirements
+    doc = document_repository.get(db, ctx.org_id, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dokument nicht gefunden")
+    reqs = doc_requirements.requirements_for_slot(doc.slot_key)
+    if not reqs:
+        reqs = doc_requirements.requirements_for_template(
+            doc.generator_template_id or doc.bound_template_id
+        )
+    return {"doc_id": doc.id, "slot_key": doc.slot_key, "requirements": reqs}
+
+
 # ─── PREVIEW (Demo-Online-Ansicht) ──────────────────────────────────────────
 
 
