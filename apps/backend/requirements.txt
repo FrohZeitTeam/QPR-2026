@@ -36,3 +36,6 @@ PyYAML==6.0.2
 pytest==8.3.3
 pytest-asyncio==0.24.0
 httpx==0.28.1
+
+# Dokument-Generierung (HTML/CSS -> PDF)
+weasyprint==68.1

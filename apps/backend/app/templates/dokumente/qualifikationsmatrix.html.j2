@@ -1,0 +1,170 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Die Qualifikationsmatrix des {{ org.name }} dokumentiert die Qualifikation aller
+     Mitarbeitenden und dient als Nachweis für eine qualifikationsgerechte Einsatzplanung
+     (QB5.2.1, QB5.3.1, QB5.5.1). Sie ist bei der MD-Prüfung vorzulegen.</p>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Die Matrix ist mit den
+     aktuellen Personaldaten zu befüllen und bei jeder Personalveränderung zu aktualisieren.
+     Nachweisdokumente (Abschlusszeugnisse, Zertifikate) sind in der Personalakte hinterlegt.</div>
+</section>
+
+<section>
+  <h2>2. Qualifikationsmatrix Mitarbeitende</h2>
+  {% if pruefteil == "1a" %}
+  <p>Prüfteil 1a (ambulanter Pflegedienst §71 Abs.1 SGB XI): Mindestens eine verantwortliche
+     Pflegefachperson (examinierte Pflegefachkraft gemäß § 71 SGB XI) muss benannt sein.</p>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th>Funktion / Planstelle</th>
+        <th>Name (oder ID)</th>
+        <th>Berufsabschluss</th>
+        <th>Zusatzqualifikation</th>
+        <th>Nachweis-Datum</th>
+        <th>Ablaufdatum (falls befristet)</th>
+        <th>§ 71 SGB XI erfüllt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pflegedienstleitung (PDL)</td>
+        <td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>—</td>
+        <td>☐ Ja&nbsp; ☐ Nein</td>
+      </tr>
+      <tr>
+        <td>Pflegefachkraft</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp; ☐ Nein</td>
+      </tr>
+      <tr>
+        <td>Pflegefachkraft</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp; ☐ Nein</td>
+      </tr>
+      <tr>
+        <td>Pflegehilfskraft</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">Pflegehelfer-Kurs / Schwesternhelferin (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>n.a.</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">(weitere Stellen einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+    </tbody>
+  </table>
+  {% else %}
+  <p>Prüfteil 1b (ambulanter Betreuungsdienst §71 Abs.1a SGB XI): Betreuungskräfte müssen
+     die Qualifikationsanforderungen gemäß § 53b SGB XI und den Richtlinien nach § 112a SGB XI
+     erfüllen.</p>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th>Funktion / Planstelle</th>
+        <th>Name (oder ID)</th>
+        <th>Berufsabschluss / Qualifikation</th>
+        <th>Zusatzqualifikation</th>
+        <th>Nachweis-Datum</th>
+        <th>Ablaufdatum (falls befristet)</th>
+        <th>§ 53b SGB XI erfüllt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Betreuungsleitung</td>
+        <td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>—</td>
+        <td>☐ Ja&nbsp; ☐ Nein</td>
+      </tr>
+      <tr>
+        <td>Betreuungskraft §53b SGB XI</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp; ☐ Nein</td>
+      </tr>
+      <tr>
+        <td>Betreuungskraft §53b SGB XI</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp; ☐ Nein</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">(weitere Stellen einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+
+<section>
+  <h2>3. Pflichtqualifikations-Nachweise</h2>
+  <p>Folgende Nachweise sind für alle Mitarbeitenden verpflichtend und müssen in der Personalakte vorliegen:</p>
+  <ul>
+    {% if pruefteil == "1a" %}
+    <li>Staatlich anerkannter Berufsabschluss (examiniert) oder Tätigkeitsnachweis für Hilfskräfte</li>
+    <li>Nachweis Hygieneunterweisung (jährlich)</li>
+    <li>Nachweis Fortbildung Erste Hilfe / Notfallmanagement</li>
+    <li>Datenschutzunterweisung (jährlich)</li>
+    <li>Nachweis Gewaltpräventionsschulung</li>
+    {% else %}
+    <li>Qualifikationsnachweis nach § 53b SGB XI (160h-Kurs oder gleichwertig)</li>
+    <li>Nachweis Hygieneunterweisung (jährlich)</li>
+    <li>Nachweis Fortbildung Erste Hilfe</li>
+    <li>Datenschutzunterweisung (jährlich)</li>
+    <li>Nachweis Gewaltpräventionsschulung</li>
+    <li>Nachweis tagesstrukturierende Maßnahmen (§ 53b SGB XI)</li>
+    {% endif %}
+  </ul>
+  <div class="hint-box hint-box--warn"><strong>Prüferfordernis:</strong> Alle Originalzeugnisse
+     und Zertifikate müssen in der Personalakte hinterliegt sein und bei der MD-Prüfung vorgelegt
+     werden können. Die Matrix ist mindestens jährlich zu aktualisieren.</div>
+</section>
+
+<section>
+  <h2>4. Vertretungsregelung Leitungsfunktion</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr><td style="width:40%">Vertretung der {{ org.leitung_label }}</td><td class="doc-meta__placeholder">Name der Vertretung (einzutragen)</td></tr>
+      <tr><td>Qualifikation Vertretung</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Gültig ab</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

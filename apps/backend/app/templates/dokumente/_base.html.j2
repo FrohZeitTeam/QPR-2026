@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ doc.title }} | {{ org.name }}</title>
+  <style>{% include "base.css" %}</style>
+</head>
+<body>
+  <span class="version-string">{{ doc.version }}</span>
+
+  <header class="doc-header">
+    <div class="doc-header__logo">
+      <div class="logo-placeholder">[Logo]<br>{{ org.name }}</div>
+    </div>
+    <div class="doc-header__org">
+      <div class="dienst-name">{{ org.name }}</div>
+      <div class="dienst-ik">IK: {{ org.ik or "—" }}{% if org.address_line %} | {{ org.address_line }}{% endif %}</div>
+      {% if org.contact_line %}<div class="dienst-ik">{{ org.contact_line }}</div>{% endif %}
+    </div>
+    <div class="doc-header__doc">
+      <div class="dok-titel">{{ doc.title }}</div>
+      <div class="dok-id">ID: {{ doc.id }}</div>
+      <div class="dok-id" style="font-style:normal;font-family:inherit;font-size:8pt;">Version {{ doc.version }}</div>
+    </div>
+  </header>
+
+  <div class="entwurf-badge">
+    <span class="entwurf-icon">⚠</span>
+    <p class="entwurf-text">
+      ENTWURF — automatisch erstellt mit QPR-2026.
+      <span>Vor Verwendung, Freigabe oder Vorlage beim Medizinischen Dienst vollständig
+      fachlich und rechtlich zu prüfen, zu ergänzen und durch die {{ org.leitung_label }}
+      freizugeben. QPR-2026 übernimmt keine Haftung für Inhalt und Vollständigkeit. ¹</span>
+    </p>
+  </div>
+
+  <div class="doc-meta">
+    <p class="doc-meta__title">Dokumentenlenkung</p>
+    <div class="doc-meta__grid">
+      <div class="doc-meta__section">
+        <table>
+          <tr><td>Dokument-Typ</td><td>{{ doc.type_label }}</td></tr>
+          <tr><td>Dokument-ID</td><td><strong>{{ doc.id }}</strong></td></tr>
+          <tr><td>Version</td><td><strong>{{ doc.version }}</strong></td></tr>
+          <tr><td>Erstellt am</td><td>{{ doc.erstellt_am }}</td></tr>
+          <tr><td>Erstellt von</td><td>QPR-2026 (Entwurf)</td></tr>
+          <tr><td>Gültig ab</td><td class="doc-meta__placeholder">— (nach Freigabe einzutragen)</td></tr>
+          <tr><td>Nächste Revision</td><td class="doc-meta__placeholder">— (spätestens 3 Jahre nach Gültig ab)</td></tr>
+        </table>
+      </div>
+      <div class="doc-meta__section">
+        <table>
+          <tr><td>Geprüft am</td><td class="doc-meta__placeholder">— (auszufüllen)</td></tr>
+          <tr><td>Geprüft von</td><td class="doc-meta__placeholder">— (auszufüllen)</td></tr>
+          <tr><td>Freigegeben am</td><td class="doc-meta__placeholder">— (auszufüllen)</td></tr>
+          <tr><td>Freigegeben von</td><td class="doc-meta__placeholder">— (auszufüllen)</td></tr>
+          <tr><td>Geltungsbereich</td><td>{{ doc.geltungsbereich }}</td></tr>
+          <tr><td>{{ org.leitung_label }}</td><td>{{ org.leitung_name or "— (einzutragen)" }}</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <main class="doc-content">
+    <h1>{{ doc.title }}</h1>
+    {% block content %}{% endblock %}
+
+    <section class="page-break-before">
+      <h2>Änderungshistorie</h2>
+      <table class="qpr-table history-table">
+        <thead><tr><th>Version</th><th>Datum</th><th>Autor</th><th>Änderung</th></tr></thead>
+        <tbody>
+          <tr><td>{{ doc.version }}</td><td>{{ doc.erstellt_am }}</td><td>QPR-2026</td><td>Erstversion (Entwurf) — vor Verwendung zu prüfen und freizugeben</td></tr>
+          <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">(Nächste Revision durch die Leitung einzutragen)</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

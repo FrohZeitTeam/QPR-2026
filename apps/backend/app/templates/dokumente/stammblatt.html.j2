@@ -1,0 +1,124 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Das Stammblatt / Notfalldatenblatt des {{ org.name }} ist ein komprimiertes Übersichtsblatt
+     mit allen für den Notfall relevanten Informationen der Klientin / des Klienten.
+     Es muss beim Klienten zugänglich und jederzeit verfügbar sein (QB1.1.1, QB1.1.2, QB1.3.3).</p>
+  <div class="hint-box hint-box--warn"><strong>Wichtig:</strong> Dieses Blatt ist bei jedem
+     Besuch auf Aktualität zu prüfen. Im Notfall dem Rettungsdienst aushändigen.
+     Personenbezogene Daten nur für Versorgungszwecke verwenden (DSGVO).</div>
+</section>
+
+<section>
+  <h2>2. Notfall-Kernblatt</h2>
+  <table class="qpr-table" style="font-size:10pt;">
+    <tbody>
+      <tr style="background:#f0f4fb;">
+        <td colspan="2"><strong>NOTFALLDATENBLATT</strong>&nbsp;&nbsp;|&nbsp;&nbsp;{{ org.name }}&nbsp;&nbsp;|&nbsp;&nbsp;Stand: {{ doc.erstellt_am }}</td>
+      </tr>
+      <tr><td style="width:35%"><strong>Name, Vorname</strong></td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td><strong>Geburtsdatum</strong></td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td><strong>Pflegegrad</strong></td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td><strong>Adresse</strong></td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Krankenkasse und Versicherung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Krankenkasse</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Versichertennummer</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Pflegekasse</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Medizinische Schnellinformation</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Hauptdiagnosen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Allergien / Unverträglichkeiten</td><td class="doc-meta__placeholder">______________________________&nbsp;&nbsp; ☐ keine bekannt</td></tr>
+      {% if pruefteil == "1a" %}
+      <tr><td>Dauermedikation (Kurzliste)</td><td class="doc-meta__placeholder">s. Medikamentenplan (Datum: _______________)</td></tr>
+      <tr><td>Implantate / Besonderheiten</td><td class="doc-meta__placeholder">______________________________&nbsp;&nbsp; ☐ keine</td></tr>
+      {% endif %}
+      <tr>
+        <td>Bekannte Risiken</td>
+        <td>☐ Sturzrisiko&nbsp;&nbsp; ☐ Schluckstörung&nbsp;&nbsp; ☐ Desorientierung&nbsp;&nbsp; ☐ Sonstiges: <span class="doc-meta__placeholder">___</span></td>
+      </tr>
+      <tr>
+        <td>Blutgruppe (falls bekannt)</td>
+        <td class="doc-meta__placeholder">______&nbsp;&nbsp; ☐ unbekannt</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Ärztliche Kontakte</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Hausarzt / Hausärztin</td><td class="doc-meta__placeholder">Name: ________________________ Tel: _______________</td></tr>
+      <tr><td>Facharzt / -ärztin</td><td class="doc-meta__placeholder">Name: ________________________ Tel: _______________</td></tr>
+      <tr><td>Bevorzugtes Krankenhaus</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. Notfallkontakte</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr>
+        <td style="width:35%"><strong>Angehörige/r (1. Kontakt)</strong></td>
+        <td class="doc-meta__placeholder">Name: ________________________ Tel: _______________<br>Verhältnis: _________________</td>
+      </tr>
+      <tr>
+        <td><strong>Angehörige/r (2. Kontakt)</strong></td>
+        <td class="doc-meta__placeholder">Name: ________________________ Tel: _______________<br>Verhältnis: _________________</td>
+      </tr>
+      <tr>
+        <td>Gesetzliche Betreuung / Bevollmächtigte/r</td>
+        <td class="doc-meta__placeholder">Name: ________________________ Tel: _______________<br>☐ Betreuungsbeschluss vorhanden&nbsp; ☐ Vollmacht vorhanden</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. Pflegedienst Kontakt</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Pflegedienst</td><td>{{ org.name }}</td></tr>
+      <tr><td>Telefon</td><td>{{ org.contact_line or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
+      <tr><td>{{ org.leitung_label }}</td><td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
+      <tr><td>Mobil Notfall</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>8. Patientenverfügung / Vorsorgevollmacht</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Patientenverfügung</td><td>☐ vorhanden (Ablageort: <span class="doc-meta__placeholder">_______________</span>)&nbsp;&nbsp; ☐ nicht vorhanden</td></tr>
+      <tr><td>Vorsorgevollmacht</td><td>☐ vorhanden&nbsp;&nbsp; ☐ Betreuung durch Amtsgericht bestellt&nbsp;&nbsp; ☐ nicht vorhanden</td></tr>
+      <tr><td>Reanimationswunsch</td><td>☐ Reanimation gewünscht&nbsp;&nbsp; ☐ keine Reanimation (Verfügung vorhanden)&nbsp;&nbsp; ☐ unbekannt</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>9. Letzte Aktualisierung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Zuletzt geprüft am</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geprüft von</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

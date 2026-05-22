@@ -1,0 +1,147 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<div class="hint-box hint-box--warn" style="border-color:#c00; background:#fff0f0;">
+  <strong>⚠ JURISTISCHER PRÜFHINWEIS (vor Verwendung zwingend zu beachten):</strong><br>
+  Dieser Leistungsvertrag ist ein strukturelles Gerüst nach § 120 SGB XI und
+  <strong>KEIN rechtsverbindlicher Vertragstext.</strong>
+  Vor jeder Verwendung muss der gesamte Vertragstext von einer rechtlich qualifizierten Person
+  (Rechtsanwalt / Verbandsberatung) geprüft werden. Vergütungssätze sind zwingend aus
+  der aktuellen Vergütungsvereinbarung mit den Pflegekassen zu entnehmen.
+  QPR-2026 übernimmt <strong>keine Haftung</strong> für die rechtliche Wirksamkeit.
+</div>
+
+<section>
+  <h2>§ 1 — Vertragsparteien</h2>
+  <p>Zwischen</p>
+  <p><strong>{{ org.name }}</strong><br>
+  {% if org.address_line %}{{ org.address_line }}<br>{% endif %}
+  {% if org.contact_line %}{{ org.contact_line }}<br>{% endif %}
+  IK-Nummer: {{ org.ik or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span><br>
+  — nachfolgend „Pflegedienst" / „Betreuungsdienst" genannt —</p>
+  <p>und</p>
+  <p>
+  Name, Vorname: <span class="doc-meta__placeholder">______________________________</span><br>
+  Geburtsdatum: <span class="doc-meta__placeholder">______________________________</span><br>
+  Anschrift: <span class="doc-meta__placeholder">______________________________</span><br>
+  — nachfolgend „Auftraggeber/in" genannt —
+  {% if pruefteil == "1a" %}
+  (ggf. vertreten durch gesetzliche Betreuung: <span class="doc-meta__placeholder">______________________________</span>)
+  {% endif %}
+  </p>
+  <p>wird folgender Vertrag geschlossen:</p>
+</section>
+
+<section>
+  <h2>§ 2 — Gegenstand des Vertrages</h2>
+  {% if pruefteil == "1a" %}
+  <p>Der Pflegedienst erbringt ambulante Pflegeleistungen gemäß § 120 SGB XI
+     und/oder häusliche Krankenpflege gemäß § 37 SGB V. Die zu erbringenden Leistungen
+     werden in Anlage 1 (Leistungsverzeichnis) konkret vereinbart.</p>
+  {% else %}
+  <p>Der Betreuungsdienst erbringt ambulante Betreuungsleistungen gemäß § 45b SGB XI
+     und/oder § 53b SGB XI. Die zu erbringenden Leistungen werden in Anlage 1
+     (Leistungsverzeichnis) konkret vereinbart.</p>
+  {% endif %}
+  <div class="hint-box hint-box--warn"><strong>Prüfpunkt §§ 120/112a SGB XI:</strong>
+     Der Vertrag muss die Pflichtinhalte gemäß § 120 SGB XI (1a) bzw. § 112a SGB XI (1b)
+     vollständig enthalten. Fachkundige Prüfung erforderlich.</div>
+</section>
+
+<section>
+  <h2>§ 3 — Leistungsinhalt und -umfang</h2>
+  <p>Die vereinbarten Leistungen, Leistungszeiten und zuständigen Mitarbeitenden werden im
+     Leistungsverzeichnis (Anlage 1) dokumentiert. Änderungen bedürfen der Schriftform.</p>
+  <table class="qpr-table">
+    <thead><tr><th>Leistungsbereich</th><th>Leistungsinhalt (Kurzbezeichnung)</th><th>Häufigkeit</th><th>Geplante Zeit (Min.)</th></tr></thead>
+    <tbody>
+      {% if pruefteil == "1a" %}
+      <tr><td>Körperpflege / Grundpflege</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Behandlungspflege (HKP)</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Hauswirtschaft</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      {% else %}
+      <tr><td>Betreuungsleistungen §45b SGB XI</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Alltagsbegleitung §53b SGB XI</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      {% endif %}
+      <tr><td class="doc-meta__placeholder">Weitere Leistungen (einzutragen)</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>§ 4 — Vergütung</h2>
+  <div class="hint-box hint-box--warn"><strong>Wichtiger Prüfpunkt:</strong>
+     Die Vergütungssätze müssen aus der aktuell gültigen Vergütungsvereinbarung
+     mit den Pflegekassen (§72 SGB XI) entnommen werden. Die hier eingetragenen Werte
+     sind Platzhalter und rechtlich nicht verbindlich.</div>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:40%">Vergütungssatz (gemäß Vergütungsvereinbarung)</td><td class="doc-meta__placeholder">Verweis auf aktuelle Vergütungsliste (einzutragen)</td></tr>
+      <tr><td>Eigenanteil Auftraggeber/in</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Kostenträgerin / Kostenträger</td><td class="doc-meta__placeholder">Pflegekasse / Krankenkasse (einzutragen)</td></tr>
+      <tr><td>Abrechnungsmodalitäten</td><td class="doc-meta__placeholder">Monatliche Abrechnung / Einzelabrechnung (einzutragen)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>§ 5 — Pflichten der Vertragsparteien</h2>
+  <h3>5.1 Pflichten des Pflegedienstes / Betreuungsdienstes</h3>
+  <ul>
+    <li>Erbringung der vereinbarten Leistungen durch qualifizierte Mitarbeitende</li>
+    <li>Einhaltung der geltenden Qualitätsstandards und Hygienevorschriften</li>
+    <li>Vollständige Dokumentation der erbrachten Leistungen</li>
+    <li>Information der Auftraggeber/in bei wesentlichen Änderungen im Versorgungsbedarf</li>
+  </ul>
+  <h3>5.2 Pflichten der Auftraggeberin / des Auftraggebers</h3>
+  <ul>
+    <li>Zugang zur Wohnung und Bereitstellung der notwendigen Arbeitsmittel</li>
+    <li>Rechtzeitige Information bei Krankenhausaufenthalten oder Abwesenheiten</li>
+    <li>Zahlung des vereinbarten Eigenanteils zum vereinbarten Termin</li>
+    <li class="doc-meta__placeholder">Weitere Pflichten (einzutragen)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>§ 6 — Vertragslaufzeit und Kündigung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:40%">Vertragsbeginn</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Vertragslaufzeit</td><td>☐ unbefristet&nbsp;&nbsp; ☐ befristet bis: <span class="doc-meta__placeholder">_______________</span></td></tr>
+      <tr>
+        <td>Kündigungsfrist</td>
+        <td class="doc-meta__placeholder">Gemäß § 120 Abs. 2 SGB XI (mind. 12 Wochen bei stationärer Aufnahme; sonst nach Vereinbarung — juristisch zu prüfen)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>§ 7 — Datenschutz</h2>
+  <p>Die Verarbeitung personenbezogener Daten erfolgt gemäß der beiliegenden
+     Datenschutzerklärung und den gesetzlichen Regelungen (DSGVO, BDSG, SGB X).
+     Eine gesonderte Einwilligungserklärung ist beigefügt.</p>
+</section>
+
+<section>
+  <h2>§ 8 — Unterschriften</h2>
+  <p>Mit den nachfolgenden Unterschriften erkennen beide Parteien den Vertragsinhalt an.</p>
+  <div class="hint-box hint-box--warn"><strong>Vor Unterzeichnung:</strong>
+     Den vollständigen Vertragstext durch eine rechtlich qualifizierte Person prüfen lassen.</div>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr>
+        <td style="width:50%"><strong>Auftraggeber/in (bzw. gesetzliche Vertretung):</strong></td>
+        <td><strong>{{ org.name }} — {{ org.leitung_label }}:</strong></td>
+      </tr>
+      <tr>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Ort, Datum, Unterschrift</td>
+        <td class="doc-meta__placeholder">Ort, Datum, Unterschrift {{ org.leitung_label }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

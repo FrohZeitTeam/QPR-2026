@@ -1,0 +1,192 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck und Geltungsbereich</h2>
+  <p>Dieser Desinfektions- und Reinigungsplan ist Bestandteil des Hygieneplans des {{ org.name }}
+     und regelt den operativen Einsatz zugelassener Reinigungs- und Desinfektionsmittel.
+     Er gilt für alle Mitarbeitenden mit pflegenahen Tätigkeiten sowie für Flächen, Instrumente
+     und Hände (§ 36 IfSG, RKI-Rahmenhygieneplan).</p>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Die verwendeten Mittel sind
+     der aktuellen VAH-Liste (Verbund für Angewandte Hygiene) zu entnehmen.
+     Herstellervorgaben zu Konzentration und Einwirkzeit sind verbindlich einzuhalten.</div>
+</section>
+
+<section>
+  <h2>2. Händedesinfektion</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr><th>Indikation</th><th>Mittel</th><th>Konzentration</th><th>Einwirkzeit</th><th>Häufigkeit</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hygienische Händedesinfektion (WHO-5-Momente)</td>
+        <td class="doc-meta__placeholder">VAH-gelistetes HD-Mittel (einzutragen)</td>
+        <td>unverdünnt</td>
+        <td>30 Sek. einreiben</td>
+        <td>nach Bedarf / vor/nach jedem Klientenkontakt</td>
+      </tr>
+      <tr>
+        <td>Chirurgische Händedesinfektion (bei invasiven Maßnahmen)</td>
+        <td class="doc-meta__placeholder">VAH-gelistetes HD-Mittel (einzutragen)</td>
+        <td>unverdünnt</td>
+        <td>1,5–3 Min. (gemäß Hersteller)</td>
+        <td>vor sterilen Eingriffen</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Flächendesinfektion</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr><th>Fläche / Objekt</th><th>Mittel</th><th>Konzentration</th><th>Einwirkzeit</th><th>Häufigkeit</th><th>Verantwortlich</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pflegewagen / Arbeitsflächen</td>
+        <td class="doc-meta__placeholder">VAH-Flächendesinf. (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>nach jedem Einsatz</td>
+        <td>Durchführende Pflegekraft</td>
+      </tr>
+      <tr>
+        <td>Blutdruckmanschette / Stethoskop</td>
+        <td class="doc-meta__placeholder">VAH-Flächendesinf. (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>nach jedem Klientenkontakt</td>
+        <td>Durchführende Pflegekraft</td>
+      </tr>
+      <tr>
+        <td>Pflegebett / Lagerungshilfen (Wechsel oder Kontamination)</td>
+        <td class="doc-meta__placeholder">VAH-Flächendesinf. (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>bei Bedarf / Klientenwechsel</td>
+        <td>Durchführende Pflegekraft</td>
+      </tr>
+      <tr>
+        <td>Toilettenstuhl / Toilette</td>
+        <td class="doc-meta__placeholder">VAH-Flächendesinf. (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>täglich oder nach Nutzung</td>
+        <td>Durchführende Pflegekraft</td>
+      </tr>
+      {% if pruefteil == "1a" %}
+      <tr>
+        <td>Wundversorgungsutensilien (Tablett, Ablageschale)</td>
+        <td class="doc-meta__placeholder">VAH-Flächendesinf. (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>nach jeder Wundversorgung</td>
+        <td>Durchführende Pflegefachkraft</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Instrumentendesinfektion / Aufbereitung</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr><th>Instrument</th><th>Aufbereitungsverfahren</th><th>Mittel / Methode</th><th>Einwirkzeit</th><th>Verantwortlich</th></tr>
+    </thead>
+    <tbody>
+      {% if pruefteil == "1a" %}
+      <tr>
+        <td>Scheren, Pinzetten (nicht-steril)</td>
+        <td>Desinfektion + Reinigung</td>
+        <td class="doc-meta__placeholder">VAH-Instrumentendesinf. (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>Durchführende Pflegefachkraft</td>
+      </tr>
+      <tr>
+        <td>Injektionsbesteck, Infusionsbesteck</td>
+        <td>Einmalverwendung</td>
+        <td>Entsorgung in Stichbehälter</td>
+        <td>—</td>
+        <td>Durchführende Pflegefachkraft</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td>Betreuungsutensilien (Bastelscheren, Spielzeug)</td>
+        <td>Reinigung + Desinfektion bei Bedarf</td>
+        <td class="doc-meta__placeholder">VAH-Flächendesinf. (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>Betreuungskraft</td>
+      </tr>
+      {% endif %}
+      <tr>
+        <td>Mehrwegbehälter / Pflegeboxen</td>
+        <td>Reinigung + Desinfektion</td>
+        <td class="doc-meta__placeholder">VAH-Flächendesinf. (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>Durchführende Pflegekraft</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Entsorgung</h2>
+  <ul>
+    <li><strong>Einmalhandschuhe, Schutzkittel:</strong> Sofortige Entsorgung in geeigneten Abfallbehältern, geschlossen transportieren.</li>
+    <li><strong>Spitzige/schneidende Gegenstände (Kanülen, Lanzetten):</strong> Stichschutz-Behälter (DIN EN ISO 23907); nie in Hausmüll.</li>
+    <li><strong>Infektionsabfälle (Gruppe B nach LAGA):</strong> Entsorgung gemäß kommunaler Satzung und Abfallentsorgungsvertrag.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Desinfektionsmittelregister (verwendete Präparate)</h2>
+  <p>Folgende Präparate sind im {{ org.name }} zugelassen und werden verwendet:</p>
+  <table class="qpr-table">
+    <thead>
+      <tr><th>Bezeichnung</th><th>Hersteller</th><th>Anwendungsbereich</th><th>VAH-listiert</th><th>Lagerort</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="doc-meta__placeholder">Produkt 1 (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp;&nbsp; ☐ Nein</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Produkt 2 (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp;&nbsp; ☐ Nein</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--warn"><strong>Prüferfordernis:</strong> Liste der verwendeten
+     Mittel ist vollständig auszufüllen und jährlich zu aktualisieren. Nur VAH- oder RKI-gelistete
+     Produkte verwenden.</div>
+</section>
+
+<section>
+  <h2>7. Verantwortlichkeit und Kontrolle</h2>
+  <table class="qpr-table no-break">
+    <thead><tr><th>Funktion</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td>{{ org.leitung_label }}</td><td>Freigabe des Plans, jährliche Revision, Schulungsanordnung</td></tr>
+      <tr><td>Hygienebeauftragte/r</td><td>Auswahl VAH-gelisteter Mittel, Kontrolle der Anwendung, Aktualisierung Desinfektionsmittelliste</td></tr>
+      <tr><td>Alle Mitarbeitenden</td><td>Einhaltung der Vorgaben, Meldung von Lagerungsproblemen oder Abweichungen</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>8. Mitgeltende Dokumente</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">Intern</span><span>Hygieneplan {{ org.name }}</span></li>
+    <li><span class="ref-id">Gesetz</span><span>IfSG § 36, LAGA M 18</span></li>
+    <li><span class="ref-id">Leitlinie</span><span>RKI-Rahmenhygieneplan ambulante Pflegedienste, VAH-Liste</span></li>
+  </ul>
+</section>
+{% endblock %}

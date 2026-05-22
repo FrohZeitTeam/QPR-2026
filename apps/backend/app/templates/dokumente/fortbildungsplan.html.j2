@@ -1,0 +1,35 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Dieser Fortbildungsplan stellt die systematische, prospektive Fort- und Weiterbildung aller
+     Mitarbeitenden des {{ org.name }} sicher und dokumentiert die jährlich verbindlichen
+     Pflichtthemen für das Jahr {{ doc.jahr or "____" }}.</p>
+</section>
+<section>
+  <h2>2. Pflicht-Fortbildungsthemen</h2>
+  <table class="qpr-table">
+    <thead><tr><th>Thema</th><th>Zielgruppe</th><th>Turnus</th><th>geplanter Termin</th><th>Nachweis</th></tr></thead>
+    <tbody>
+      <tr><td>Erste Hilfe / Notfallmanagement</td><td>alle</td><td>jährlich</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Hygiene &amp; Infektionsschutz</td><td>alle</td><td>jährlich</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Datenschutz / Schweigepflicht</td><td>alle</td><td>jährlich</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Gewaltprävention / Umgang mit Nähe-Distanz</td><td>alle</td><td>jährlich</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Brandschutz</td><td>alle</td><td>jährlich</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      {% if pruefteil == "1a" %}
+      <tr><td>Behandlungspflege / Expertenstandards (z. B. Dekubitus, Sturz, Schmerz)</td><td>Pflegefachkräfte</td><td>jährlich</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Medikamentenmanagement</td><td>Pflegefachkräfte</td><td>jährlich</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      {% else %}
+      <tr><td>Betreuung &amp; Tagesstrukturierung (§ 53b SGB XI)</td><td>Betreuungskräfte</td><td>jährlich</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Termine, Referent:innen und
+     Teilnahmenachweise sind durch die {{ org.leitung_label }} einzutragen und zu pflegen.</div>
+</section>
+<section>
+  <h2>3. Verantwortlichkeit &amp; Nachweisführung</h2>
+  <p>Die {{ org.leitung_label }} verantwortet Planung und Kontrolle. Teilnahmenachweise werden im
+     Fortbildungsnachweis-Register je Mitarbeitendem geführt und sind bei der MD-Prüfung vorzulegen.</p>
+</section>
+{% endblock %}

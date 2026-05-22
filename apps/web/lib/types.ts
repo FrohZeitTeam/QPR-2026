@@ -230,6 +230,23 @@ export interface DocumentUpdateRequest {
   valid_until?: string | null;
 }
 
+// ─── Generator ────────────────────────────────────────────────────────────────
+
+export interface GeneratorTemplateExtraField {
+  key: string;
+  label: string;
+}
+
+export interface GeneratorTemplate {
+  id: string;
+  title: string;
+  doc_type: string;
+  qb_key: string | null;
+  classification: string;
+  description: string;
+  extra_fields: GeneratorTemplateExtraField[];
+}
+
 export interface MappeRequest {
   qb_filter?: string[] | null;
 }

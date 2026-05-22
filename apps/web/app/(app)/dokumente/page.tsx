@@ -5,6 +5,7 @@ import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import type { Document } from "@/lib/types";
 import { DocRow } from "@/components/documents/DocRow";
 import { UploadForm } from "@/components/documents/UploadForm";
+import { GeneratorPanel } from "@/components/documents/GeneratorPanel";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "@/components/documents/constants";
 
 // ─── QB filter chips for the ZIP download ────────────────────────────────────
@@ -180,6 +181,9 @@ export default function DokumentePage() {
       {showUpload && (
         <UploadForm onUploaded={handleUploaded} />
       )}
+
+      {/* ── Generator panel ───────────────────────────────────────────────────── */}
+      <GeneratorPanel onGenerated={loadDocs} />
 
       {/* ── ZIP download card ─────────────────────────────────────────────────── */}
       <div className="bg-white rounded-xl border border-[#1A5276]/20 p-5">

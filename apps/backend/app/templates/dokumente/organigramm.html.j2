@@ -1,0 +1,139 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Das Organigramm des {{ org.name }} visualisiert die Aufbauorganisation, Leitungsstrukturen
+     und Vertretungsregelungen (QB5.3.1–QB5.3.3). Es ist Bestandteil des QM-Handbuchs
+     und bei der MD-Prüfung vorzulegen.</p>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Namen und Funktionsbezeichnungen
+     sind einzutragen und bei Personalveränderungen zeitnah zu aktualisieren. Dieses
+     Organigramm ist ein Gerüst — Stelleninhaber:innen und ggf. weitere Ebenen
+     sind einrichtungsspezifisch zu ergänzen.</div>
+</section>
+
+<section>
+  <h2>2. Hierarchie-Darstellung</h2>
+  <style>
+    .org-chart { width:100%; border-collapse:separate; border-spacing:0; font-size:9pt; }
+    .org-box { border:1.5pt solid #333; border-radius:3px; padding:6pt 8pt; text-align:center; background:#f9f9f9; }
+    .org-box--leitung { background:#2d4a8a; color:#fff; border-color:#2d4a8a; }
+    .org-box--fach { background:#e8f0fb; border-color:#2d4a8a; }
+    .org-box--hilfs { background:#f4f8ff; border-color:#7a9fd4; }
+    .org-line { text-align:center; font-size:14pt; color:#555; line-height:1; }
+    .org-row { display:flex; justify-content:center; gap:16pt; margin-bottom:4pt; }
+  </style>
+
+  <table style="width:100%; text-align:center; font-size:9pt; border-collapse:collapse;">
+    <tbody>
+      <!-- Träger / Geschäftsführung -->
+      <tr>
+        <td colspan="4">
+          <div class="org-box org-box--leitung">
+            <strong>Träger / Geschäftsführung</strong><br>
+            <span class="doc-meta__placeholder">Name Geschäftsführung (einzutragen)</span>
+          </div>
+        </td>
+      </tr>
+      <tr><td colspan="4" style="text-align:center; font-size:14pt; color:#555; padding:2pt;">▼</td></tr>
+
+      <!-- Leitungsebene -->
+      <tr>
+        <td colspan="4">
+          <div class="org-box org-box--leitung">
+            <strong>{{ org.leitung_label }}</strong><br>
+            {{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span>
+          </div>
+        </td>
+      </tr>
+      <tr><td colspan="4" style="text-align:center; font-size:14pt; color:#555; padding:2pt;">▼</td></tr>
+
+      {% if pruefteil == "1a" %}
+      <!-- Pflege: Fachkräfte und Hilfskräfte nebeneinander -->
+      <tr>
+        <td style="width:33%; padding:4pt; vertical-align:top;">
+          <div class="org-box org-box--fach">
+            <strong>Pflegefachkräfte</strong><br>
+            (examiniert, §71 SGB XI)<br>
+            <span class="doc-meta__placeholder">Anzahl: __ VZÄ (einzutragen)</span>
+          </div>
+        </td>
+        <td style="width:33%; padding:4pt; vertical-align:top;">
+          <div class="org-box org-box--hilfs">
+            <strong>Pflegehilfskräfte</strong><br>
+            <span class="doc-meta__placeholder">Anzahl: __ VZÄ (einzutragen)</span>
+          </div>
+        </td>
+        <td style="width:33%; padding:4pt; vertical-align:top;">
+          <div class="org-box" style="border-style:dashed; color:#666;">
+            <strong>Verwaltung / Büro</strong><br>
+            <span class="doc-meta__placeholder">Anzahl: __ (einzutragen)</span>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <!-- Betreuung: Betreuungskräfte -->
+      <tr>
+        <td style="width:50%; padding:4pt; vertical-align:top;">
+          <div class="org-box org-box--fach">
+            <strong>Betreuungskräfte §53b SGB XI</strong><br>
+            <span class="doc-meta__placeholder">Anzahl: __ VZÄ (einzutragen)</span>
+          </div>
+        </td>
+        <td style="width:50%; padding:4pt; vertical-align:top;">
+          <div class="org-box" style="border-style:dashed; color:#666;">
+            <strong>Verwaltung / Büro</strong><br>
+            <span class="doc-meta__placeholder">Anzahl: __ (einzutragen)</span>
+          </div>
+        </td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Vertretungsregelungen</h2>
+  <table class="qpr-table">
+    <thead><tr><th>Funktion</th><th>Vertretung durch</th><th>Regelung</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>{{ org.leitung_label }}</td>
+        <td class="doc-meta__placeholder">Stellvertretende Leitung / Erfahrenste Fachkraft (einzutragen)</td>
+        <td class="doc-meta__placeholder">Bei Abwesenheit ab dem 1. Tag (einzutragen)</td>
+      </tr>
+      <tr>
+        <td>Verwaltung</td>
+        <td class="doc-meta__placeholder">— (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--warn"><strong>Prüferfordernis (QB5.3.3):</strong>
+     Vertretungsregelung für die {{ org.leitung_label }} muss schriftlich dokumentiert,
+     allen Mitarbeitenden bekannt und bei Prüfungen nachweisbar sein.</div>
+</section>
+
+<section>
+  <h2>4. Kooperationspartner (Externe)</h2>
+  <table class="qpr-table">
+    <thead><tr><th>Partner</th><th>Art der Kooperation</th><th>Ansprechperson</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="doc-meta__placeholder">Hausärztliche Praxen (einzutragen)</td>
+        <td>Ärztliche Anordnung, Rückmeldung</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Pflegekassen / MDK (einzutragen)</td>
+        <td>Abrechnung, Qualitätsprüfung</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Krankenhäuser / Rehakliniken (einzutragen)</td>
+        <td>Überleitung, Entlassmanagement</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,128 @@
+"""Tests für die Dokument-Generierung (Phase 1, TEMPLATE-Vorlagen)."""
+
+from __future__ import annotations
+
+import pytest
+
+
+def _weasyprint_ok() -> bool:
+    try:
+        import weasyprint  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+_weasy = pytest.mark.skipif(
+    not _weasyprint_ok(),
+    reason="WeasyPrint-Systembibliotheken nicht verfügbar (lokal: DYLD_FALLBACK_LIBRARY_PATH setzen)",
+)
+
+
+def test_list_generator_templates(client, onboarded_org):
+    r = client.get("/api/generator/templates")
+    assert r.status_code == 200, r.text
+    templates = r.json()
+    ids = {t["id"] for t in templates}
+    assert {"hygieneplan", "fortbildungsplan", "beschwerdeformular"} <= ids
+    for t in templates:
+        assert t["classification"] in ("TEMPLATE", "HYBRID")
+
+
+def test_generate_unknown_template_404(client, onboarded_org):
+    r = client.post("/api/generator/generate", json={"template_id": "gibtsnicht"})
+    assert r.status_code == 404, r.text
+
+
+@_weasy
+def test_generate_hygieneplan_lands_in_mappe(client, onboarded_org):
+    r = client.post(
+        "/api/generator/generate",
+        json={"template_id": "hygieneplan", "context": {"leitung_name": "Maria Klein"}},
+    )
+    assert r.status_code == 201, r.text
+    doc = r.json()
+    assert doc["doc_type"] == "hygieneplan"
+    assert doc["qb_key"] == "QB5"
+    assert doc["title"].startswith("[ENTWURF]")
+    assert doc["content_type"] == "application/pdf"
+
+    # taucht in der Dokumentliste (Prüfungsmappe) auf
+    docs = client.get("/api/documents").json()
+    assert any(d["id"] == doc["id"] for d in docs)
+
+    # Download liefert ein gültiges PDF
+    dl = client.get(f"/api/documents/{doc['id']}/download")
+    assert dl.status_code == 200
+    assert dl.content[:5] == b"%PDF-"
+
+
+@_weasy
+def test_generated_doc_links_as_evidence(seeded_client_gen, db_session):
+    from app.models.readiness import ReadinessAnswerEvidence
+
+    client = seeded_client_gen
+    aid = client.post("/api/readiness/assessments", json={"title": "T"}).json()["id"]
+    item_id = client.get("/api/catalog/active").json()["aspects"][0]["items"][0]["id"]
+    answer_id = client.put(
+        f"/api/readiness/assessments/{aid}/answers/{item_id}",
+        json={"status": "offen"},
+    ).json()["id"]
+
+    r = client.post(
+        "/api/generator/generate",
+        json={"template_id": "fortbildungsplan", "assessment_id": aid, "answer_id": answer_id,
+              "context": {"jahr": "2026"}},
+    )
+    assert r.status_code == 201, r.text
+    doc_id = r.json()["id"]
+
+    # Evidence-Verknüpfung in der DB prüfen
+    link = (
+        db_session.query(ReadinessAnswerEvidence)
+        .filter(
+            ReadinessAnswerEvidence.answer_id == answer_id,
+            ReadinessAnswerEvidence.document_id == doc_id,
+        )
+        .first()
+    )
+    assert link is not None, "Generiertes Dokument sollte als Nachweis verknüpft sein"
+
+
+@pytest.fixture()
+def seeded_client_gen(client, db_session, onboarded_org):
+    from seed.seed_checklists import seed_from_files
+    seed_from_files(db_session)
+    return client
+
+
+# ─── Alle Vorlagen rendern (beide Prüfteile) ─────────────────────────────────
+
+
+class _FakeOrg:
+    def __init__(self, pruefteil: str):
+        self.name = "Test Pflegedienst GmbH"
+        self.ik_number = "123456789"
+        self.street = "Musterweg 1"
+        self.postal_code = "12345"
+        self.city = "Musterstadt"
+        self.contact_email = "info@test.de"
+        self.pruefteil = pruefteil
+
+
+@_weasy
+@pytest.mark.parametrize("pruefteil", ["1a", "1b"])
+@pytest.mark.parametrize(
+    "tdef",
+    __import__("app.services.document_generator", fromlist=["REGISTRY"]).REGISTRY,
+    ids=lambda t: t.id,
+)
+def test_all_registry_templates_render(tdef, pruefteil):
+    from app.services import document_generator as dg
+
+    org = _FakeOrg(pruefteil)
+    ctx = dg._build_context(
+        org, tdef, {"leitung_name": "L. Beispiel", "jahr": "2026", "rolle": "Pflegefachkraft"}
+    )
+    pdf = dg.render_pdf(tdef, ctx)
+    assert pdf[:5] == b"%PDF-", f"{tdef.id} ({pruefteil}) rendert kein gültiges PDF"

@@ -1,0 +1,147 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+{% if pruefteil == "1a" %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Dieses Arzt-Kommunikations- und Verordnungsblatt des {{ org.name }} dient der
+     systematischen Dokumentation von Rückmeldungen an behandelnde Ärztinnen und Ärzte
+     sowie dem Nachweis vorliegender Verordnungen (QB3.1.1, QB3.2.4, QB3.3.3, QB3.4.2,
+     QB3.7.2, QB3.7.3). Der MD prüft, ob die interprofessionelle Kommunikation
+     nachvollziehbar dokumentiert ist.</p>
+</section>
+
+<section>
+  <h2>2. Klientin / Klient und beteiligte Praxis</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname Klientin / Klient</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Hausarzt / Hausärztin</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Praxis / Adresse</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Telefon Arztpraxis</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Kommunikations-/Meldungsprotokoll</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th>Datum / Uhrzeit</th>
+        <th>Meldekanal</th>
+        <th>Meldegrund</th>
+        <th>Kurzbeschreibung (max. 3 Zeilen)</th>
+        <th>Reaktion Arzt / Ärztin</th>
+        <th>Neue/geänderte Verordnung</th>
+        <th>Handzeichen Pflegefachkraft</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Tel&nbsp;&nbsp; ☐ Fax<br>☐ Praxis&nbsp;&nbsp; ☐ Digital</td>
+        <td>
+          ☐ Wundveränderung<br>
+          ☐ UAW Medikament<br>
+          ☐ Schmerz<br>
+          ☐ Vitalwert-Abweichung<br>
+          ☐ Allg. Verschlechterung<br>
+          ☐ Sonstiges
+        </td>
+        <td class="doc-meta__placeholder">— (einzutragen)</td>
+        <td class="doc-meta__placeholder">— (einzutragen)</td>
+        <td>☐ Ja&nbsp;&nbsp; ☐ Nein<br><span class="doc-meta__placeholder">Verordnung vom: ___</span></td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Tel&nbsp;&nbsp; ☐ Fax<br>☐ Praxis&nbsp;&nbsp; ☐ Digital</td>
+        <td>
+          ☐ Wundveränderung<br>
+          ☐ UAW Medikament<br>
+          ☐ Schmerz<br>
+          ☐ Vitalwert-Abweichung<br>
+          ☐ Allg. Verschlechterung<br>
+          ☐ Sonstiges
+        </td>
+        <td class="doc-meta__placeholder">— (einzutragen)</td>
+        <td class="doc-meta__placeholder">— (einzutragen)</td>
+        <td>☐ Ja&nbsp;&nbsp; ☐ Nein<br><span class="doc-meta__placeholder">Verordnung vom: ___</span></td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Verordnungsübersicht</h2>
+  <p>Aktuelle Verordnungen für diese Klientin / diesen Klienten:</p>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th>Verordnung (Art)</th>
+        <th>Verordnungsdatum</th>
+        <th>Verordnender Arzt / Ärztin</th>
+        <th>Gültig bis</th>
+        <th>Original in Akte</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="doc-meta__placeholder">— (Medikament / Maßnahme einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp;&nbsp; ☐ Nein</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">— (Maßnahme einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp;&nbsp; ☐ Nein</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Alle Original-Verordnungen
+     müssen in der Klientenakte hinterlegt sein und bei der MD-Prüfung vorgelegt werden können.</div>
+</section>
+
+{% else %}
+<section>
+  <h2>1. Hinweis zur Anwendbarkeit</h2>
+  <div class="hint-box hint-box--info">
+    <strong>Prüfteil 1b (Betreuungsdienst):</strong><br>
+    Das Arzt-Kommunikations- und Verordnungsblatt nach QB3 ist primär für ambulante
+    Pflegedienste (Prüfteil 1a) relevant, da Betreuungsdienste keine ärztlich verordnete
+    Behandlungspflege erbringen.<br><br>
+    Bei Auffälligkeiten im Gesundheitszustand der betreuten Person ist die {{ org.leitung_label }}
+    zu informieren, die dann den Kontakt zu Hausarzt und Angehörigen koordiniert.
+    Verwenden Sie hierfür das Angehörigen-Kommunikationsprotokoll und den Notfall-/Eskalationsplan.
+  </div>
+</section>
+
+<section>
+  <h2>2. Schnell-Meldebogen (Gesundheitsauffälligkeiten in der Betreuung)</h2>
+  <p>Für Meldungen zu Gesundheitsauffälligkeiten im Betreuungskontext:</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Betreute Person</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Datum / Uhrzeit Auffälligkeit</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Beschreibung Auffälligkeit</td><td style="min-height:40px;" class="doc-meta__placeholder">______________________________ (kurze Beschreibung)</td></tr>
+      <tr>
+        <td>Maßnahme ergriffen</td>
+        <td>
+          ☐ Betreuungsleitung informiert (Datum: <span class="doc-meta__placeholder">___</span>)<br>
+          ☐ Angehörige informiert (Datum: <span class="doc-meta__placeholder">___</span>)<br>
+          ☐ Arzt informiert via: <span class="doc-meta__placeholder">___</span><br>
+          ☐ Notruf 112 alarmiert
+        </td>
+      </tr>
+      <tr><td>Betreuungskraft (Handzeichen)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Dieser Aufnahme- und Stammdatenbogen des {{ org.name }} dient der strukturierten
+     Erfassung aller versorgungsrelevanten Informationen bei Aufnahme einer neuen
+     Klientin / eines neuen Klienten (QB1.1.1, QB1.1.2, QB1.4.1).</p>
+  <div class="hint-box hint-box--info"><strong>Datenschutzhinweis:</strong>
+     Die erhobenen Daten werden ausschließlich zum Zweck der Versorgung und Abrechnung
+     verarbeitet (DSGVO Art. 9 Abs. 2h, § 75 SGB X). Eine gesonderte Einwilligungserklärung
+     zur Informationsweitergabe ist beizufügen.</div>
+</section>
+
+<section>
+  <h2>2. Stammdaten Klientin / Klient</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geschlecht</td><td>☐ weiblich&nbsp;&nbsp; ☐ männlich&nbsp;&nbsp; ☐ divers</td></tr>
+      <tr><td>Anschrift</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Telefon</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Pflegegrad</td><td>☐ PG 1&nbsp;&nbsp; ☐ PG 2&nbsp;&nbsp; ☐ PG 3&nbsp;&nbsp; ☐ PG 4&nbsp;&nbsp; ☐ PG 5&nbsp;&nbsp; ☐ noch nicht festgestellt</td></tr>
+      <tr><td>Aufnahmedatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Krankenversicherung und Zulassung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Krankenkasse</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Versichertennummer</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Pflegekasse (falls abweichend)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr>
+        <td>Leistungsanspruch</td>
+        <td>
+          {% if pruefteil == "1a" %}
+          ☐ SGB XI Pflegeleistungen&nbsp;&nbsp; ☐ SGB V häusl. Krankenpflege (HKP)&nbsp;&nbsp; ☐ Selbstzahler
+          {% else %}
+          ☐ §45b SGB XI (Entlastungsbetrag)&nbsp;&nbsp; ☐ §53b SGB XI (Betreuungsleistungen)&nbsp;&nbsp; ☐ Selbstzahler
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Medizinische Informationen</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Hauptdiagnosen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Relevante Nebendiagnosen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Allergien / Unverträglichkeiten</td><td class="doc-meta__placeholder">______________________________&nbsp;&nbsp; ☐ keine bekannt</td></tr>
+      {% if pruefteil == "1a" %}
+      <tr><td>Aktuelle Dauermedikation</td><td class="doc-meta__placeholder">Beilage: aktueller Medikamentenplan (einzufügen)</td></tr>
+      <tr><td>Hilfsmittelversorgung</td><td class="doc-meta__placeholder">______________________________&nbsp;&nbsp; ☐ keine</td></tr>
+      {% endif %}
+      <tr>
+        <td>Besondere Risiken / Einschränkungen</td>
+        <td>☐ Sturzrisiko&nbsp;&nbsp; ☐ Dekubitusrisiko&nbsp;&nbsp; ☐ Schluckstörung&nbsp;&nbsp; ☐ Desorientierung&nbsp;&nbsp; ☐ Sonstiges: <span class="doc-meta__placeholder">___________</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Hausarzt und medizinische Kontakte</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Hausarzt / Hausärztin</td><td class="doc-meta__placeholder">Name, Adresse, Telefon (einzutragen)</td></tr>
+      <tr><td>Facharzt / Fachärztin (falls relevant)</td><td class="doc-meta__placeholder">Name, Fachgebiet, Telefon (einzutragen)</td></tr>
+      <tr><td>Krankenhaus / bevorzugte Klinik</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. Angehörige und Kontaktpersonen</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Notfallkontakt Name</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verhältnis zur Klientin / zum Klienten</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Telefon (Notfall)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Gesetzliche Betreuung / Vorsorgevollmacht</td><td>☐ vorhanden (Kopie in Akte)&nbsp;&nbsp; ☐ nicht vorhanden&nbsp;&nbsp; ☐ beantragt</td></tr>
+      <tr><td>Patientenverfügung</td><td>☐ vorhanden (Kopie in Akte)&nbsp;&nbsp; ☐ nicht vorhanden&nbsp;&nbsp; ☐ unbekannt</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. Wohnsituation und Versorgungsumfeld</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Wohnsituation</td><td>☐ Eigenheim&nbsp;&nbsp; ☐ Mietwohnung&nbsp;&nbsp; ☐ betreutes Wohnen&nbsp;&nbsp; ☐ Sonstiges: <span class="doc-meta__placeholder">___</span></td></tr>
+      <tr><td>Haushalt</td><td>☐ alleinlebend&nbsp;&nbsp; ☐ mit Angehörigen&nbsp;&nbsp; ☐ Sonstiges: <span class="doc-meta__placeholder">___</span></td></tr>
+      <tr><td>Schlüssel / Zugangsmöglichkeit</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>8. Einverständniserklärung und Unterschriften</h2>
+  <div class="hint-box hint-box--info">Die Einwilligungserklärung zur Datenweitergabe und zum
+     Datenschutz ist als separates Formular beizufügen und durch die Klientin / den Klienten
+     oder die gesetzliche Vertretung zu unterschreiben.</div>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr>
+        <td style="width:50%"><strong>Klientin / Klient bzw. gesetzliche Vertretung:</strong></td>
+        <td><strong>{{ org.leitung_label }} / aufnehmende Pflegekraft:</strong></td>
+      </tr>
+      <tr>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Datum, Unterschrift</td>
+        <td class="doc-meta__placeholder">Datum, Unterschrift {{ org.leitung_label }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

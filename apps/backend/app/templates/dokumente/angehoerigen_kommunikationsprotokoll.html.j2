@@ -1,0 +1,148 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Das Angehörigen-Kommunikationsprotokoll des {{ org.name }} dokumentiert regelmäßige
+     und anlassbezogene Gespräche mit Angehörigen und Bezugspersonen der betreuten
+     Personen. Es dient dem Nachweis einer strukturierten Einbeziehung des sozialen
+     Umfelds in die Versorgungs- bzw. Betreuungsplanung (QB4.1.1, QB4.1.2, QB4.1.3).</p>
+</section>
+
+<section>
+  <h2>2. Klientin / Klient und Angehörige</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name Klientin / Klient (Pseudonym)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Angehörige/r / Bezugsperson</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verhältnis zur betreuten Person</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Telefon</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Gesprächsprotokoll</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th>Gesprächsart</th>
+        <th>Anlass</th>
+        <th>Anwesende</th>
+        <th>Wesentlicher Gesprächsinhalt / Ergebnis</th>
+        <th>Vereinbarte Maßnahmen</th>
+        <th>Handzeichen</th>
+        <th>Unterschrift Angehörige (bei Anleitung)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ persönlich<br>☐ telefonisch<br>☐ schriftlich</td>
+        <td>
+          ☐ Versorgungsplanung<br>
+          ☐ Anleitung<br>
+          ☐ Information<br>
+          ☐ Konflikt<br>
+          ☐ Notfall<br>
+          ☐ Sonstiges
+        </td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">— (2–3 Sätze einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td style="height:30px;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ persönlich<br>☐ telefonisch<br>☐ schriftlich</td>
+        <td>
+          ☐ Versorgungsplanung<br>
+          ☐ Anleitung<br>
+          ☐ Information<br>
+          ☐ Konflikt<br>
+          ☐ Notfall<br>
+          ☐ Sonstiges
+        </td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">— (2–3 Sätze einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td style="height:30px;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ persönlich<br>☐ telefonisch<br>☐ schriftlich</td>
+        <td>
+          ☐ Versorgungsplanung<br>
+          ☐ Anleitung<br>
+          ☐ Information<br>
+          ☐ Konflikt<br>
+          ☐ Notfall<br>
+          ☐ Sonstiges
+        </td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">— (2–3 Sätze einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td style="height:30px;">&nbsp;</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Anleitungsnachweis für Angehörige</h2>
+  <p>Gemäß QB4.1.2 ist die Anleitung von Angehörigen in Pflege-/Betreuungsmaßnahmen zu dokumentieren:</p>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th>Anleitungsthema</th>
+        <th>Durchgeführt von</th>
+        <th>Angehörige/r (Name)</th>
+        <th>Anleitungsergebnis</th>
+        <th>Unterschrift Angehörige/r</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">
+          {% if pruefteil == "1a" %}
+          z.B. Lagerung, Medikamentengabe, Wundversorgung
+          {% else %}
+          z.B. Beschäftigungsangebote, Tagesstruktur, Umgang mit Unruhezuständen
+          {% endif %}
+        </td>
+        <td class="doc-meta__placeholder">—</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ erfolgreich<br>☐ weiterer Termin nötig</td>
+        <td style="height:30px;">&nbsp;</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Kontakthäufigkeit und Gesprächsregelmäßigkeit</h2>
+  <div class="hint-box hint-box--info">
+    <strong>Empfehlung (QB4.1.1):</strong>
+    {% if pruefteil == "1a" %}
+    Mindestens ein dokumentiertes Gespräch über die Versorgungssituation pro Quartal wird empfohlen.
+    Bei wesentlichen Änderungen des Gesundheitszustands ist unverzüglich Kontakt aufzunehmen.
+    {% else %}
+    Mindestens monatlicher Kontakt zu Angehörigen/Bezugspersonen wird empfohlen.
+    Die Einbeziehung in die Betreuungsplanung ist beim Erstgespräch und bei der Evaluation zu dokumentieren.
+    {% endif %}
+  </div>
+</section>
+
+<section>
+  <h2>6. Datenschutzhinweis</h2>
+  <p>Angaben zu Angehörigen und Gesprächsinhalte werden vertraulich behandelt.
+     Sie werden ausschließlich zur Koordination der Versorgung / Betreuung verwendet
+     (§ 75 SGB X, DSGVO). Die betreute Person oder ihre gesetzliche Vertretung hat
+     die Weitergabe von Informationen an Angehörige eingewilligt (s. Einwilligungsdokument).</p>
+</section>
+{% endblock %}

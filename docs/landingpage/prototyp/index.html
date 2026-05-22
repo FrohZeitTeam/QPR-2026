@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="QPR-2026 – Die Software für ambulante Pflegedienste zur Vorbereitung auf die neue MD-Qualitätsprüfung ab 1. Juli 2026. MD-konform, DSGVO-sicher, Hosting Deutschland." />
+  <title>QPR-2026 – Bereit für die neue MD-Qualitätsprüfung</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Preload Inter von system-ui als Fallback — keine externen Requests -->
+  <style>
+    /* Inter-Fallback: erzwinge System-Font-Stack */
+    @supports (font-family: system-ui) {
+      body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════════════════════════ -->
+  <nav class="site-nav" role="navigation" aria-label="Hauptnavigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="QPR-2026 Startseite">
+        <div class="nav-logo-mark" aria-hidden="true">
+          <!-- Logo-Mark: Stilisierte Ampel / 4 Punkte -->
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="6"  cy="4.5" r="2.5" fill="#28C840"/>
+            <circle cx="14" cy="4.5" r="2.5" fill="#FEBC2E"/>
+            <circle cx="6"  cy="12" r="2.5" fill="#FF5F57"/>
+            <circle cx="14" cy="12" r="2.5" fill="rgba(255,255,255,0.3)"/>
+            <rect x="3" y="16.5" width="14" height="1.5" rx="0.75" fill="rgba(255,255,255,0.5)"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">QPR<span>-2026</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#funktionen">Funktionen</a></li>
+        <li><a href="#prüfbereiche">Prüfbereiche</a></li>
+        <li><a href="#preise">Preise</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li>
+          <a href="#start" class="nav-cta-small">Jetzt starten</a>
+        </li>
+      </ul>
+
+      <!-- Mobile: Hamburger-Platzhalter -->
+      <button
+        aria-label="Menü öffnen"
+        style="display:none;background:none;border:none;cursor:pointer;padding:8px;"
+        id="mobile-menu-btn">
+        <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+          <rect y="0"  width="22" height="2" rx="1" fill="#1C1C1E"/>
+          <rect y="7"  width="22" height="2" rx="1" fill="#1C1C1E"/>
+          <rect y="14" width="22" height="2" rx="1" fill="#1C1C1E"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════════════ -->
+  <main>
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="hero-inner">
+
+        <!-- ── LINKS: Content ─────────────────────────────────── -->
+        <div class="hero-content">
+
+          <!-- Stichtag-Badge -->
+          <div class="badge-urgent" role="status" aria-live="polite">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Stichtag: 1.&nbsp;Juli&nbsp;2026
+          </div>
+
+          <!-- Countdown -->
+          <div class="countdown-row" aria-label="Countdown bis 1. Juli 2026">
+            <div class="countdown-units" id="countdown-units">
+              <div class="countdown-unit">
+                <span class="num" id="cd-days" aria-label="Tage">40</span>
+                <span class="lbl">Tage</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="num" id="cd-hours" aria-label="Stunden">14</span>
+                <span class="lbl">Std.</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="num" id="cd-minutes" aria-label="Minuten">27</span>
+                <span class="lbl">Min.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="hero-headline" id="hero-headline">
+            Bereit für die neue<br>
+            <span class="highlight">MD-Qualitätsprüfung?</span>
+          </h1>
+
+          <!-- Subline -->
+          <p class="hero-subline">
+            QPR-2026 führt ambulante Pflegedienste
+            <strong>Schritt für Schritt</strong> durch alle Prüfbereiche
+            der neuen QPR-Richtlinien — damit Sie am Stichtag sicher
+            aufgestellt sind.
+          </p>
+
+          <!-- CTA-Gruppe -->
+          <div class="hero-cta-group">
+            <a href="#start" class="btn-primary" id="hero-cta">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M9 2.25v9M5.625 7.875 9 11.25l3.375-3.375" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2.25 12.375v.75A2.625 2.625 0 0 0 4.875 15.75h8.25a2.625 2.625 0 0 0 2.625-2.625v-.75" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+              Jetzt 14 Tage kostenfrei testen
+            </a>
+            <a href="#demo" class="link-secondary">
+              Live-Demo ansehen
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Trust-Badges -->
+          <div class="trust-badges" role="list" aria-label="Vertrauens-Siegel">
+            <div class="trust-badge md-konform" role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 7.5 5.5 11 12 4" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              MD-konform · QPR-Richtlinie 2025
+            </div>
+            <div class="trust-badge dsgvo" role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 1.167 2.333 3.5v3.5c0 2.89 2.023 5.59 4.667 6.233C9.644 12.59 11.667 9.89 11.667 7V3.5L7 1.167Z" stroke="#1A5276" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              DSGVO-konform · Hosting Deutschland
+            </div>
+          </div>
+
+        </div><!-- /hero-content -->
+
+        <!-- ── RECHTS: Dashboard-Mock ─────────────────────────── -->
+        <div class="hero-visual" aria-label="QPR-2026 Dashboard-Vorschau" role="img">
+          <div class="dashboard-card">
+
+            <!-- Titelleiste -->
+            <div class="dashboard-topbar">
+              <div class="dashboard-topbar-left">
+                <div class="win-dots" aria-hidden="true">
+                  <div class="win-dot red"></div>
+                  <div class="win-dot amber"></div>
+                  <div class="win-dot green"></div>
+                </div>
+                <span class="dashboard-topbar-title">QPR-2026 Dashboard</span>
+              </div>
+              <span class="dashboard-topbar-meta">Pflegedienst Musterstraße GmbH</span>
+            </div>
+
+            <!-- Fortschritts-Zusammenfassung -->
+            <div class="dashboard-summary">
+              <span class="summary-label">Prüfvorbereitung</span>
+              <div class="progress-bar-wrap" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="67 % abgeschlossen">
+                <div class="progress-bar-fill"></div>
+              </div>
+              <span class="summary-pct">67 %</span>
+            </div>
+
+            <!-- Prüfbereiche -->
+            <div class="dashboard-body">
+
+              <!-- Bereich 1: vollständig -->
+              <div class="pruef-row">
+                <div class="pruef-icon" style="background:#E9F7EF;" aria-hidden="true">📋</div>
+                <span class="pruef-label">Pflegeplanung &amp; Dokumentation</span>
+                <span class="pruef-count">12/12</span>
+                <div class="ampel-dots" aria-label="Bewertung A">
+                  <div class="dot a"></div>
+                  <div class="dot a"></div>
+                  <div class="dot a"></div>
+                  <div class="dot a"></div>
+                </div>
+                <span class="bewertung-chip chip-a">A</span>
+              </div>
+
+              <!-- Bereich 2: gut -->
+              <div class="pruef-row">
+                <div class="pruef-icon" style="background:#EBF5FB;" aria-hidden="true">💊</div>
+                <span class="pruef-label">Medikamentengabe &amp; Sicherheit</span>
+                <span class="pruef-count">8/10</span>
+                <div class="ampel-dots" aria-label="Bewertung B">
+                  <div class="dot a"></div>
+                  <div class="dot a"></div>
+                  <div class="dot b"></div>
+                  <div class="dot off"></div>
+                </div>
+                <span class="bewertung-chip chip-b">B</span>
+              </div>
+
+              <!-- Bereich 3: Defizit -->
+              <div class="pruef-row">
+                <div class="pruef-icon" style="background:#FEF0E7;" aria-hidden="true">🤝</div>
+                <span class="pruef-label">Überleitung &amp; Kommunikation</span>
+                <span class="pruef-count">4/9</span>
+                <div class="ampel-dots" aria-label="Bewertung C">
+                  <div class="dot a"></div>
+                  <div class="dot c"></div>
+                  <div class="dot off"></div>
+                  <div class="dot off"></div>
+                </div>
+                <span class="bewertung-chip chip-c">C</span>
+              </div>
+
+              <!-- Bereich 4: vollständig -->
+              <div class="pruef-row">
+                <div class="pruef-icon" style="background:#E9F7EF;" aria-hidden="true">🏠</div>
+                <span class="pruef-label">Häusliche Versorgungssituation</span>
+                <span class="pruef-count">7/7</span>
+                <div class="ampel-dots" aria-label="Bewertung A">
+                  <div class="dot a"></div>
+                  <div class="dot a"></div>
+                  <div class="dot a"></div>
+                  <div class="dot a"></div>
+                </div>
+                <span class="bewertung-chip chip-a">A</span>
+              </div>
+
+              <!-- Bereich 5: noch offen -->
+              <div class="pruef-row">
+                <div class="pruef-icon" style="background:#F5F5F7;" aria-hidden="true">👨‍👩‍👧</div>
+                <span class="pruef-label">Angehörigenbelastung erkennen</span>
+                <span class="pruef-count">0/5</span>
+                <div class="ampel-dots" aria-label="Noch nicht bewertet">
+                  <div class="dot off"></div>
+                  <div class="dot off"></div>
+                  <div class="dot off"></div>
+                  <div class="dot off"></div>
+                </div>
+                <span class="bewertung-chip" style="background:#F5F5F7;color:#8E8E93;">–</span>
+              </div>
+
+            </div><!-- /dashboard-body -->
+
+            <!-- Footer -->
+            <div class="dashboard-footer">
+              <span class="dashboard-footer-note">Letzte Aktualisierung: heute, 09:14 Uhr</span>
+              <a href="#" class="dashboard-footer-action">
+                Bericht erstellen
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+          </div><!-- /dashboard-card -->
+
+          <!-- Schwebende Benachrichtigung -->
+          <div class="float-notif" role="note" aria-label="Hinweis: Handlungsbedarf">
+            <div class="notif-icon" aria-hidden="true">⚠️</div>
+            <div class="notif-text">
+              <strong>Handlungsbedarf</strong>
+              <span>Überleitung: 5 Maßnahmen offen</span>
+            </div>
+          </div>
+
+        </div><!-- /hero-visual -->
+
+      </div><!-- /hero-inner -->
+    </section><!-- /hero -->
+
+    <!-- ═════════════════════════════════════════════════════════
+         SOCIAL PROOF STRIP
+    ═════════════════════════════════════════════════════════════ -->
+    <div class="social-proof" aria-label="Vertrauens-Statistiken">
+      <div class="social-proof-inner">
+
+        <div class="proof-stat">
+          <span class="proof-num">320+</span>
+          <span class="proof-label">Ambulante Dienste</span>
+        </div>
+        <div class="proof-divider" aria-hidden="true"></div>
+
+        <div class="proof-stat">
+          <span class="proof-num">12 Bundesländer</span>
+          <span class="proof-label">Verbreitung</span>
+        </div>
+        <div class="proof-divider" aria-hidden="true"></div>
+
+        <div class="proof-stat">
+          <span class="proof-num">4,8 / 5</span>
+          <span class="proof-label">Ø Kundenbewertung</span>
+        </div>
+        <div class="proof-divider" aria-hidden="true"></div>
+
+        <blockquote class="proof-quote">
+          „Wir haben die Prüfvorbereitung von sechs Wochen auf zwei Wochen
+          reduziert — und das erste Mal keine einzige Kategorie C."
+          <cite>Stefanie B., QM-Beauftragte, Pflegedienst Bergmann, Hannover</cite>
+        </blockquote>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       JAVASCRIPT: Live-Countdown
+  ═══════════════════════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      'use strict';
+
+      var target = new Date('2026-07-01T00:00:00');
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function update() {
+        var now  = new Date();
+        var diff = target - now;
+
+        if (diff <= 0) {
+          document.getElementById('countdown-units').innerHTML =
+            '<span style="font-size:1rem;color:var(--petrol-700);font-weight:600;">Stichtag erreicht</span>';
+          return;
+        }
+
+        var days    = Math.floor(diff / 86400000);
+        var hours   = Math.floor((diff % 86400000) / 3600000);
+        var minutes = Math.floor((diff % 3600000)  / 60000);
+
+        var dEl = document.getElementById('cd-days');
+        var hEl = document.getElementById('cd-hours');
+        var mEl = document.getElementById('cd-minutes');
+
+        if (dEl) dEl.textContent = pad(days);
+        if (hEl) hEl.textContent = pad(hours);
+        if (mEl) mEl.textContent = pad(minutes);
+      }
+
+      update();
+      setInterval(update, 30000); // alle 30 Sekunden
+
+      // Mobile Menü-Button sichtbar machen auf kleinen Screens
+      var btn = document.getElementById('mobile-menu-btn');
+      function checkMobile() {
+        if (btn) btn.style.display = window.innerWidth <= 900 ? 'block' : 'none';
+      }
+      checkMobile();
+      window.addEventListener('resize', checkMobile);
+    })();
+  </script>
+
+</body>
+</html>

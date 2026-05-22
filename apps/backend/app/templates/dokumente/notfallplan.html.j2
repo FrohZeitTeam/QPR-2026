@@ -1,0 +1,149 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck und Geltungsbereich</h2>
+  <p>Dieser Notfall- und Eskalationsplan des {{ org.name }} legt verbindliche Verfahren für
+     den Umgang mit akuten Gesundheitskrisen und kritischen Ereignissen bei betreuten Personen
+     fest (QB1.3.1, QB5.6.3). Alle Mitarbeitenden sind verpflichtet, diesen Plan zu kennen
+     und im Notfall anzuwenden.</p>
+  <div class="hint-box hint-box--warn"><strong>Prüferfordernis:</strong> Telefonnummern sind
+     vollständig einzutragen, der Plan ist allen Mitarbeitenden bekannt zu machen
+     (Schulungsnachweis) und jährlich zu aktualisieren.</div>
+</section>
+
+<section>
+  <h2>2. Sofortmaßnahmen bei akuter Verschlechterung</h2>
+  <table class="qpr-table">
+    <thead><tr><th>Schritt</th><th>Maßnahme</th><th>Verantwortlich</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>Situation einschätzen: Ist die Person ansprechbar? Atmet sie? Hat sie Puls?</td>
+        <td>Durchführende Pflegekraft / Betreuungskraft</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>Bei Bewusstlosigkeit / Atemstillstand: Sofort <strong>Notruf 112</strong> wählen,
+            stabile Seitenlage oder HLW beginnen (sofern ausgebildet)</td>
+        <td>Durchführende Pflegekraft</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>{{ org.leitung_label }} informieren (Mobilnummer, s.u.)</td>
+        <td>Durchführende Pflegekraft</td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>Hausarzt / ärztlichen Bereitschaftsdienst informieren</td>
+        <td>Durchführende Pflegekraft</td>
+      </tr>
+      <tr>
+        <td><strong>5</strong></td>
+        <td>Angehörige / gesetzliche Betreuung informieren</td>
+        <td>Durchführende Pflegekraft / Leitung</td>
+      </tr>
+      <tr>
+        <td><strong>6</strong></td>
+        <td>Ereignis in der Pflegedokumentation vollständig dokumentieren (Was, Wann, Wer, Maßnahmen)</td>
+        <td>Durchführende Pflegekraft</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Alarmierungsplan und Notfallnummern</h2>
+  <table class="qpr-table">
+    <thead><tr><th>Notfallkontakt</th><th>Telefonnummer</th><th>Erreichbarkeit</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Notruf Rettungsdienst</strong></td><td><strong>112</strong></td><td>24/7</td></tr>
+      <tr><td>Ärztlicher Bereitschaftsdienst</td><td><strong>116 117</strong></td><td>24/7</td></tr>
+      <tr><td>Giftnotrufzentrale</td><td><strong>030 19240</strong> (Berlin, bundesweit)</td><td>24/7</td></tr>
+      <tr>
+        <td>{{ org.leitung_label }} (mobil)</td>
+        <td class="doc-meta__placeholder">Mobilnummer (einzutragen)</td>
+        <td class="doc-meta__placeholder">Erreichbarkeitszeiten (einzutragen)</td>
+      </tr>
+      <tr>
+        <td>Stellvertretende Leitung (mobil)</td>
+        <td class="doc-meta__placeholder">Mobilnummer (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Kooperierender Hausarzt / Praxis (einzutragen)</td>
+        <td class="doc-meta__placeholder">Telefonnummer (einzutragen)</td>
+        <td class="doc-meta__placeholder">Sprechzeiten (einzutragen)</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Nächstgelegenes Krankenhaus (einzutragen)</td>
+        <td class="doc-meta__placeholder">Telefonnummer (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Eskalationsstufen</h2>
+  <table class="qpr-table">
+    <thead><tr><th>Stufe</th><th>Situation</th><th>Aktion</th><th>Eskalation an</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>1 — Beobachtung</strong></td>
+        <td>Auffälligkeit im Gesundheitszustand (z.B. Schwindel, Schwäche, Verweigerung)</td>
+        <td>Dokumentieren, Verlauf beobachten, nächste Pflegekraft informieren</td>
+        <td>Teamleitung</td>
+      </tr>
+      <tr>
+        <td><strong>2 — Dringlich</strong></td>
+        <td>Deutliche Verschlechterung (z.B. starke Schmerzen, Sturz ohne Verletzung, Fieber &gt;39°C)</td>
+        <td>Arzt benachrichtigen, Angehörige informieren, Leitung melden</td>
+        <td>{{ org.leitung_label }}, Hausarzt</td>
+      </tr>
+      <tr>
+        <td><strong>3 — Notfall</strong></td>
+        <td>Lebensbedrohliche Situation (Bewusstlosigkeit, Atemstillstand, Sturz mit V.a. Fraktur, Schlaganfall)</td>
+        <td><strong>Sofort 112 rufen</strong>, HLW falls indiziert, parallel Leitung informieren</td>
+        <td>Rettungsdienst (112), {{ org.leitung_label }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Situationsspezifische Hinweise</h2>
+  {% if pruefteil == "1a" %}
+  <h3>5.1 Besondere Notfallsituationen in der Pflege (1a)</h3>
+  <ul>
+    <li><strong>Hypoglykämie (Unterzuckerung):</strong> Bewusste Person → schnell resorbierbare Kohlenhydrate (Traubenzucker), Arzt informieren. Bewusstlose Person → 112, keine orale Gabe.</li>
+    <li><strong>Medikamentenfehler:</strong> Sofort Leitung und Arzt informieren, Giftnotruf bei Überdosierung (030 19240), Dokumentation, CIRS-Meldung.</li>
+    <li><strong>Wundversorgung akut:</strong> Blutung stillen (Kompression), bei starker Blutung oder Anzeichen Infektion Arzt/Rettungsdienst.</li>
+  </ul>
+  {% else %}
+  <h3>5.1 Besondere Situationen im Betreuungsdienst (1b)</h3>
+  <ul>
+    <li><strong>Weglauftendenz / Orientierungslosigkeit:</strong> Person ansprechen, begleiten, Leitung und Angehörige informieren. Bei Nicht-Auffinden: Polizei (110) und Angehörige sofort verständigen.</li>
+    <li><strong>Agitation / Erregungszustand:</strong> Deeskalation, keinen Körperkontakt gegen den Willen, ruhige Umgebung, Arzt einschalten wenn anhaltend.</li>
+  </ul>
+  {% endif %}
+  <h3>5.2 Dokumentationspflichten nach Notfall</h3>
+  <ul>
+    <li>Zeitnahes Ausfüllen des Ereignis-/Sturzprotokolls (innerhalb von 24 Stunden)</li>
+    <li>CIRS-Meldung bei Beinahe-Fehlern oder kritischen Ereignissen</li>
+    <li>Information der {{ org.leitung_label }} und ggf. Meldung an zuständige Behörde</li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Schulungsnachweis</h2>
+  <p>Alle Mitarbeitenden wurden über diesen Notfall- und Eskalationsplan unterwiesen:</p>
+  <table class="qpr-table">
+    <thead><tr><th>Name Mitarbeiter/in</th><th>Schulungsdatum</th><th>Unterschrift</th></tr></thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

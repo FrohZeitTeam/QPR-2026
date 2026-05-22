@@ -1,0 +1,115 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+{% if pruefteil == "1a" %}
+<section>
+  <h2>1. Zweck und Grundlage</h2>
+  <p>Dieser Behandlungspflege-Leistungsnachweis des {{ org.name }} dient der vollständigen,
+     zeitnahen Dokumentation aller behandlungspflegerischen Maßnahmen mit Verordnungsbezug
+     (QB3.7.1, QB3.7.3). Er ist Grundlage für die Abrechnung nach der
+     Häuslichen-Krankenpflege-Richtlinie (HKP-RL) und den Haftungsschutz.</p>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong>
+     Der Leistungsnachweis ist je Klientin / Klient zu führen. Eintragungen sind
+     zeitnah nach der Maßnahme vorzunehmen und durch Handzeichen zu bestätigen.
+     Bei der MD-Prüfung werden Leistungsnachweise stichprobenartig kontrolliert.</div>
+</section>
+
+<section>
+  <h2>2. Klientin / Klient und Verordnungsdaten</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Versichertennummer</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Krankenkasse</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verordnender Arzt / Ärztin</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verordnungsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Abrechnungsmonat/-zeitraum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Leistungsnachweis (tägliche Dokumentation)</h2>
+  <table class="qpr-table" style="font-size:8pt;">
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th>Leistungsposition (HKP-RL)</th>
+        <th>Leistung / Maßnahme</th>
+        <th>Uhrzeit</th>
+        <th>Durchführende Pflegefachkraft</th>
+        <th>Handzeichen</th>
+        <th>Besonderheiten / Abweichungen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8pt; color:#666; margin-top:4pt;">
+    Leistungspositionen gemäß HKP-RL des G-BA (z.B. 01–03 Injektionen, 04 Infusionen,
+    10 Wundversorgung, 11–16 sonstige Behandlungspflege). Aktuelle Positionsliste beachten.
+  </p>
+</section>
+
+<section>
+  <h2>4. Monatsabschluss</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr>
+        <td style="width:50%">Gesamtanzahl Einsätze im Monat:</td>
+        <td class="doc-meta__placeholder">______</td>
+      </tr>
+      <tr>
+        <td>Unterschrift Pflegefachperson (Monatsabschluss):</td>
+        <td style="height:35px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td>Datum Monatsabschluss:</td>
+        <td class="doc-meta__placeholder">______________________________</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+{% else %}
+<section>
+  <h2>1. Hinweis zur Anwendbarkeit</h2>
+  <div class="hint-box hint-box--info">
+    <strong>Prüfteil 1b (Betreuungsdienst):</strong><br>
+    Behandlungspflege nach QB3 / HKP-RL ist ausschließlich für ambulante Pflegedienste
+    gemäß § 71 Abs. 1 SGB XI (Prüfteil 1a) relevant. Betreuungsdienste nach § 71 Abs. 1a SGB XI
+    erbringen keine Behandlungspflege im Sinne des SGB V.<br><br>
+    Dieses Dokument ist für den Betreuungsdienst {{ org.name }} <strong>nicht zutreffend.</strong>
+    Verwenden Sie stattdessen den Betreuungsleistungsnachweis oder die Leistungsdokumentation
+    nach den einschlägigen Betreuungsstandards.
+  </div>
+</section>
+
+<section>
+  <h2>2. Allgemeiner Leistungsnachweis (Betreuungsleistungen)</h2>
+  <p>Für Betreuungsleistungen nach §45b SGB XI und §53b SGB XI ist ein gesonderter
+     Leistungsnachweis zu führen, der die erbrachten Betreuungseinheiten, Uhrzeiten und
+     die betreuende Person dokumentiert.</p>
+  <table class="qpr-table" style="font-size:8pt;">
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th>Leistungsart (z.B. Begleitung, Aktivierung)</th>
+        <th>Beginn-Ende</th>
+        <th>Betreuungskraft</th>
+        <th>Handzeichen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

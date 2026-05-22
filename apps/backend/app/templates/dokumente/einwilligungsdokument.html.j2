@@ -1,0 +1,121 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<div class="hint-box hint-box--warn" style="border-color:#c00; background:#fff0f0;">
+  <strong>⚠ JURISTISCHER PRÜFHINWEIS (vor Verwendung zwingend zu beachten):</strong><br>
+  Dieses Dokument ist ein strukturelles Gerüst und <strong>KEIN rechtsverbindliches Formular.</strong>
+  Der Text muss vor jeder Verwendung von einer rechtlich qualifizierten Person (Rechtsanwalt/Datenschutzbeauftragte/r)
+  auf Konformität mit aktuellem Datenschutzrecht (DSGVO, BDSG, SGB X) und Berufsrecht (§ 203 StGB)
+  geprüft und freigegeben werden. QPR-2026 übernimmt <strong>keine Haftung</strong> für die
+  rechtliche Wirksamkeit dieses Entwurfs.
+</div>
+
+<section>
+  <h2>1. Zweck</h2>
+  <p>Diese Einwilligungs- und Datenschutzerklärung regelt die Einwilligung der versorgten Person
+     (bzw. ihrer gesetzlichen Vertretung) zur Verarbeitung personenbezogener Daten und zur
+     Weitergabe von Informationen an Dritte durch den {{ org.name }} (QB1.1.4).</p>
+</section>
+
+<section>
+  <h2>2. Verantwortliche Stelle</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Verantwortliche Stelle (Art. 4 Nr. 7 DSGVO)</td><td>{{ org.name }}{% if org.address_line %}, {{ org.address_line }}{% endif %}</td></tr>
+      <tr><td>IK-Nummer</td><td>{{ org.ik or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
+      <tr><td>{{ org.leitung_label }}</td><td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
+      <tr><td>Kontakt</td><td>{{ org.contact_line or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
+      <tr>
+        <td>Datenschutzbeauftragte/r</td>
+        <td class="doc-meta__placeholder">Name, E-Mail, Telefon (einzutragen; nur wenn Benennung nach Art. 37 DSGVO erforderlich)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Klientin / Klient</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Anschrift</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Einwilligung zur Informationsweitergabe (§ 203 StGB / § 75 SGB X)</h2>
+  <div class="hint-box hint-box--warn">
+    <strong>Juristischer Prüfpunkt:</strong> Die konkrete Formulierung der Schweigepflichtentbindung
+    muss den Anforderungen des § 203 StGB genügen und auf die konkreten Empfänger und den Umfang
+    der Weitergabe beschränkt sein. Fachkundige Prüfung erforderlich.
+  </div>
+  <p>Ich erteile dem {{ org.name }} die Erlaubnis, Informationen zu meiner Gesundheit,
+     Versorgung und persönlichen Situation an folgende Personen und Stellen weiterzugeben,
+     soweit dies für meine Versorgung erforderlich ist:</p>
+  <table class="qpr-table">
+    <thead><tr><th>Empfänger (Person / Institution)</th><th>Zweck der Weitergabe</th><th>Einwilligung erteilt</th></tr></thead>
+    <tbody>
+      <tr><td>Hausarzt / Hausärztin</td><td>Koordination der medizinischen Versorgung</td><td>☐ Ja&nbsp;&nbsp; ☐ Nein</td></tr>
+      <tr><td>Facharzt / Fachärztin</td><td>Fachärztliche Behandlung</td><td>☐ Ja&nbsp;&nbsp; ☐ Nein</td></tr>
+      <tr><td>Krankenkasse / Pflegekasse</td><td>Abrechnung, Begutachtung</td><td>☐ Ja (gesetzlich begründet)&nbsp;&nbsp; ☐ Nein</td></tr>
+      <tr>
+        <td class="doc-meta__placeholder">Angehörige / Vertrauensperson (Name eintragen)</td>
+        <td class="doc-meta__placeholder">Koordination, Information (einzutragen)</td>
+        <td>☐ Ja&nbsp;&nbsp; ☐ Nein</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Weitere Stellen (einzutragen)</td>
+        <td class="doc-meta__placeholder">—</td>
+        <td>☐ Ja&nbsp;&nbsp; ☐ Nein</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Datenschutzrechtliche Einwilligung (DSGVO Art. 6 Abs. 1a, Art. 9 Abs. 2a)</h2>
+  <div class="hint-box hint-box--warn">
+    <strong>Juristischer Prüfpunkt:</strong> Bei der Verarbeitung von Gesundheitsdaten
+    nach Art. 9 DSGVO sind besondere Voraussetzungen zu beachten. Die Einwilligung nach
+    Art. 7 DSGVO muss freiwillig, spezifisch, informiert und unmissverständlich sein.
+    Die nachfolgende Formulierung ist als Muster zu verstehen und vor Verwendung fachkundig zu prüfen.
+  </div>
+  <p>Ich willige ein, dass der {{ org.name }} meine personenbezogenen Daten, einschließlich
+     Gesundheitsdaten (Art. 9 DSGVO), zur Durchführung des Pflegevertrages / Betreuungsvertrages,
+     zur Abrechnung mit den Kostenträgern und zur Qualitätssicherung verarbeitet.
+     Ich wurde über meine Betroffenenrechte (Auskunft, Berichtigung, Löschung,
+     Widerspruch) informiert.</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Datenschutzmerkblatt erhalten am</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Einwilligung erteilt</td><td>☐ Ja&nbsp;&nbsp; ☐ Nein&nbsp;&nbsp; (Hinweis: Ohne Einwilligung kann die Versorgung eingeschränkt sein)</td></tr>
+      <tr><td>Widerrufsrecht bekannt</td><td>☐ Ja — mir ist bekannt, dass ich die Einwilligung jederzeit widerrufen kann</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. Unterschriften</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr>
+        <td style="width:50%"><strong>Klientin / Klient bzw. gesetzliche Vertretung:</strong></td>
+        <td><strong>{{ org.leitung_label }} / aufnehmende Pflegekraft:</strong></td>
+      </tr>
+      <tr>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Datum, Unterschrift (Klientin/Klient oder gesetzl. Vertretung)</td>
+        <td class="doc-meta__placeholder">Datum, Unterschrift</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--info">
+    <strong>Aufbewahrung:</strong> Original in der Klientenakte; Kopie auf Wunsch an die Klientin / den Klienten.
+    Aufbewahrungsfrist: 10 Jahre nach Ende der Versorgung (§ 630f BGB analog, § 107 SGB X).
+  </div>
+</section>
+{% endblock %}
