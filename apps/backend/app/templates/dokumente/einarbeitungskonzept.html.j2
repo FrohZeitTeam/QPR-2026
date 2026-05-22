@@ -4,10 +4,15 @@
 <section>
   <h2>1. Zweck und Geltungsbereich</h2>
   <p>Dieses Einarbeitungskonzept des {{ org.name }} beschreibt das strukturierte Vorgehen bei der
-     Einarbeitung neuer Mitarbeitender (QB5.2.4). Eine systematische Einarbeitung sichert die
+     Einarbeitung neuer Mitarbeitender. Eine systematische Einarbeitung sichert die
      Versorgungsqualität, fördert die Handlungssicherheit und unterstützt die Integration ins
      Team. Es gilt für alle neu eintretenden Mitarbeitenden{% if rolle %} (insbesondere für die
      Rolle „{{ rolle }}"){% endif %} sowie sinngemäß bei einem internen Funktionswechsel.</p>
+  <div class="hint-box hint-box--info"><strong>Einordnung in die QPR-Prüfung:</strong> Eine
+     systematische Einarbeitung ist Beleg für die Aufgabenwahrnehmung der verantwortlichen
+     {% if pruefteil == "1a" %}Pflegefachperson (einrichtungsbezogen Aspekt 5.3 / QB5){% else %}Fachkraft (einrichtungsbezogen Aspekt 3.3 / QB3){% endif %},
+     die <strong>binär (ja/nein)</strong> geprüft wird (§§ 71, 113 SGB XI), sowie für das interne
+     Qualitätsmanagement.</div>
   <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Jede:r neue Mitarbeitende:r
      erhält eine:n persönliche:n Mentor:in (Pat:in). Die Einarbeitung verläuft in den unten
      beschriebenen Phasen und wird mit einem strukturierten Abschlussgespräch beendet. Der
@@ -105,7 +110,7 @@
 <section>
   <h2>6. Mitgeltende Unterlagen</h2>
   <ul class="ref-list">
-    <li><span class="ref-id">QPR</span><span>QB5.2.4 Strukturierte Einarbeitung neuer Mitarbeitender</span></li>
+    <li><span class="ref-id">QPR</span><span>{% if pruefteil == "1a" %}QB5, Aspekt 5.3{% else %}QB3, Aspekt 3.3{% endif %} — Aufgabenwahrnehmung der verantwortlichen {% if pruefteil == "1a" %}Pflegefachperson{% else %}Fachkraft{% endif %} (binär ja/nein)</span></li>
     <li><span class="ref-id">Norm</span><span>§ 71 Abs. 3 SGB XI; § 113 SGB XI</span></li>
     <li><span class="ref-id">Intern</span><span>Qualifikationsmatrix, Fortbildungsplan, Stellenbeschreibung, QM-Handbuch</span></li>
   </ul>

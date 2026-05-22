@@ -3,8 +3,10 @@
 <section>
   <h2>1. Zweck</h2>
   <p>Das Organigramm des {{ org.name }} visualisiert die Aufbauorganisation, Leitungsstrukturen
-     und Vertretungsregelungen (QB5.3.1–QB5.3.3). Es ist Bestandteil des QM-Handbuchs
-     und bei der MD-Prüfung vorzulegen.</p>
+     und Vertretungsregelungen. Es ist Bestandteil des QM-Handbuchs und bei der MD-Prüfung
+     vorzulegen und belegt die Aufgabenwahrnehmung und Vertretung der verantwortlichen
+     {% if pruefteil == "1a" %}Pflegefachperson (einrichtungsbezogen Aspekt 5.3 / QB5){% else %}Fachkraft (einrichtungsbezogen Aspekt 3.3 / QB3){% endif %},
+     die <strong>binär (ja/nein)</strong> geprüft wird (§§ 71, 113 SGB XI).</p>
   <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Namen und Funktionsbezeichnungen
      sind einzutragen und bei Personalveränderungen zeitnah zu aktualisieren. Dieses
      Organigramm ist ein Gerüst — Stelleninhaber:innen und ggf. weitere Ebenen
@@ -108,7 +110,7 @@
       </tr>
     </tbody>
   </table>
-  <div class="hint-box hint-box--warn"><strong>Prüferfordernis (QB5.3.3):</strong>
+  <div class="hint-box hint-box--warn"><strong>Prüferfordernis:</strong>
      Vertretungsregelung für die {{ org.leitung_label }} muss schriftlich dokumentiert,
      allen Mitarbeitenden bekannt und bei Prüfungen nachweisbar sein.</div>
 </section>

@@ -4,14 +4,15 @@
   <h2>1. Zweck</h2>
   <p>Der Leistungsnachweis des {{ org.name }} dient dem täglichen Abzeichnen der mit der versorgten
      Person vereinbarten Leistungen über einen Kalendermonat. Er ist Grundlage für Leistungs-
-     erbringung und Abrechnung (QB2).</p>
+     erbringung und Abrechnung
+     {% if pruefteil == "1b" %}(QB1 Aspekt 1.4 – Gestaltung des Alltagslebens){% else %}(QB2 – Versorgung im Rahmen der vereinbarten Leistungen){% endif %}.</p>
   {% if pruefteil == "1a" %}
   <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Die abgezeichneten Leistungen
      müssen mit dem vereinbarten Leistungsvertrag bzw. der ärztlichen Verordnung (HKP)
      übereinstimmen. Jede erbrachte Leistung ist am jeweiligen Tag mit Handzeichen zu bestätigen.</div>
   {% else %}
-  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Es werden Betreuungs- und
-     Entlastungsleistungen nach § 45b SGB XI (Entlastungsbetrag) bzw. § 53b SGB XI dokumentiert.
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Dokumentiert werden die als
+     Pflegesachleistung nach § 36 SGB XI vereinbarten pflegerischen Betreuungsmaßnahmen.
      Jede erbrachte Leistung ist am jeweiligen Tag mit Handzeichen zu bestätigen.</div>
   {% endif %}
 </section>

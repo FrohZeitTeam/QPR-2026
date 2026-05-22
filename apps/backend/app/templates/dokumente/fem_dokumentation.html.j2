@@ -3,9 +3,17 @@
 <section>
   <h2>1. Zweck</h2>
   <p>Mit diesem Bogen wird jede freiheitsentziehende Maßnahme (FEM) bei einer durch das
-     {{ org.name }} versorgten Person nachvollziehbar dokumentiert (QB4.3). Jede FEM bedarf
+     {{ org.name }} versorgten Person nachvollziehbar dokumentiert. Jede FEM bedarf
      einer eigenständigen Rechtsgrundlage; Art, Dauer, Anordnung, Alternativenprüfung und die
      regelmäßige Überprüfung sind lückenlos festzuhalten.</p>
+  <div class="hint-box hint-box--info"><strong>Einordnung in die QPR-Prüfung:</strong> FEM sind
+     ein Anlass für eine Anlassprüfung (§ 114 SGB XI). In der personenbezogenen Regelprüfung
+     werden Anzeichen von Gewalt/Unterversorgung — und damit auch FEM ohne wirksame
+     Rechtsgrundlage —
+     {% if pruefteil == "1a" %}unter Aspekt 4.2 (QB4){% else %}unter Aspekt 2.2 (QB2){% endif %}
+     <strong>beratungsorientiert ohne A/B/C/D-Bewertung</strong> aufgegriffen. Die rechtmäßige
+     Anwendung von FEM richtet sich nach § 1831 BGB; dieser Bogen ist das interne Nachweis-
+     und Arbeitsinstrument des Dienstes.</div>
   <div class="hint-box hint-box--warn"><strong>Grundsatz:</strong> Eine freiheitsentziehende
      Maßnahme ohne wirksame Rechtsgrundlage (richterliche Genehmigung nach § 1831 BGB bzw.
      wirksame Einwilligung) ist unzulässig und stellt eine Freiheitsberaubung (§ 239 StGB) dar.
@@ -113,7 +121,7 @@
 <section>
   <h2>8. Mitgeltende Unterlagen</h2>
   <ul class="ref-list">
-    <li><span class="ref-id">QPR</span><span>QB4.3 Umgang mit freiheitsentziehenden Maßnahmen</span></li>
+    <li><span class="ref-id">QPR</span><span>Anlassprüfungs-Thema (§ 114 SGB XI); beratungsorientiert aufgegriffen unter {% if pruefteil == "1a" %}QB4, Aspekt 4.2{% else %}QB2, Aspekt 2.2{% endif %} (ohne Bewertung)</span></li>
     <li><span class="ref-id">Norm</span><span>§ 1831 BGB (seit 01.01.2023; zuvor § 1906a BGB a.&nbsp;F.); §§ 239, 1814 ff. BGB</span></li>
     <li><span class="ref-id">Intern</span><span>Gewaltschutzkonzept, Verfahrensanweisung FEM, Pflege-/Betreuungsdokumentation</span></li>
   </ul>

@@ -3,8 +3,16 @@
 <section>
   <h2>1. Zweck</h2>
   <p>Die Qualifikationsmatrix des {{ org.name }} dokumentiert die Qualifikation aller
-     Mitarbeitenden und dient als Nachweis für eine qualifikationsgerechte Einsatzplanung
-     (QB5.2.1, QB5.3.1, QB5.5.1). Sie ist bei der MD-Prüfung vorzulegen.</p>
+     Mitarbeitenden und dient als Nachweis für eine qualifikationsgerechte Einsatzplanung.
+     Sie belegt die Qualifikation der verantwortlichen
+     {% if pruefteil == "1a" %}Pflegefachperson und der Mitarbeitenden (einrichtungsbezogen Aspekt 5.3 / QB5){% else %}Fachkraft und der Betreuungskräfte (einrichtungsbezogen Aspekt 3.3 / QB3){% endif %}
+     und ist bei der MD-Prüfung vorzulegen.</p>
+  <div class="hint-box hint-box--info"><strong>Einordnung in die QPR-Prüfung:</strong>
+     Qualifikation und Aufgabenwahrnehmung der verantwortlichen
+     {% if pruefteil == "1a" %}Pflegefachperson werden{% else %}Fachkraft werden{% endif %}
+     <strong>binär (ja/nein)</strong> geprüft (§§ 71, 113 SGB XI): notwendige Qualifikation und
+     Erfahrung (auch der Stellvertretung), sozialversicherungspflichtige Beschäftigung,
+     genügend Zeit für die Aufgaben sowie bedarfsgerechte Planung und Dienstgestaltung.</div>
   <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Die Matrix ist mit den
      aktuellen Personaldaten zu befüllen und bei jeder Personalveränderung zu aktualisieren.
      Nachweisdokumente (Abschlusszeugnisse, Zertifikate) sind in der Personalakte hinterlegt.</div>

@@ -4,12 +4,17 @@
 <section>
   <h2>1. Zweck</h2>
   <p>Der Dienst- und Tourenplan des {{ org.name }} regelt die Personaleinsatzplanung und die
-     Zuordnung der Touren bzw. Einsätze (QB5.5). Er stellt eine qualifikationsgerechte Besetzung
-     sicher und dokumentiert Arbeitszeiten sowie Vertretungen.</p>
+     Zuordnung der Touren bzw. Einsätze. Er stellt eine bedarfsgerechte, qualifikationsgerechte
+     Besetzung sicher und dokumentiert Arbeitszeiten sowie Vertretungen.</p>
   <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Die Einsatzplanung muss eine
-     qualifikationsgerechte Besetzung gewährleisten (QB5.5.1) — Behandlungspflege (SGB V) ist
-     ausschließlich durch entsprechend qualifizierte Pflegefachkräfte zu erbringen. Der Plan ist
+     qualifikationsgerechte Besetzung gewährleisten{% if pruefteil == "1a" %} — Behandlungspflege (SGB V) ist
+     ausschließlich durch entsprechend qualifizierte Pflegefachkräfte zu erbringen{% endif %}. Der Plan ist
      durch die {{ org.leitung_label }}{% if _leitung %} ({{ _leitung }}){% endif %} freizugeben.</div>
+  <div class="hint-box hint-box--info"><strong>Einordnung in die QPR-Prüfung:</strong> Die
+     bedarfsgerechte Dienstplanung und die Frage, ob die verantwortliche
+     {% if pruefteil == "1a" %}Pflegefachperson <strong>genügend Zeit</strong> für ihre Aufgaben hat, werden einrichtungsbezogen als Aspekt 5.3 (QB5){% else %}Fachkraft <strong>genügend Zeit</strong> für ihre Aufgaben hat, werden einrichtungsbezogen als Aspekt 3.3 (QB3){% endif %}
+     <strong>binär (ja/nein)</strong> geprüft (§§ 71, 113 SGB XI). Der Dienst- und Tourenplan ist
+     hierfür ein zentraler Nachweis.</div>
 </section>
 
 <section>
@@ -69,7 +74,7 @@
 </section>
 
 <section class="no-break">
-  <h2>5. Vertretungsregelung bei Ausfall (QB5.5.2)</h2>
+  <h2>5. Vertretungsregelung bei Ausfall</h2>
   <p>Bei kurzfristigem Ausfall (Krankheit, Notfall) ist die Versorgung sicherzustellen. Die
      Regelung beschreibt das Vorgehen und stellt die qualifikationsgerechte Nachbesetzung sicher.</p>
   <table class="qpr-table">
@@ -94,7 +99,8 @@
 <section>
   <h2>7. Mitgeltende Unterlagen</h2>
   <ul class="ref-list">
-    <li><span class="ref-id">QPR</span><span>QB5.5 Personaleinsatzplanung; QB5.5.1 qualifikationsgerechte Besetzung; QB5.5.2 Vertretung bei Ausfall</span></li>
+    <li><span class="ref-id">QPR</span><span>{% if pruefteil == "1a" %}QB5, Aspekt 5.3{% else %}QB3, Aspekt 3.3{% endif %} — verantwortliche {% if pruefteil == "1a" %}Pflegefachperson{% else %}Fachkraft{% endif %}: genügend Zeit, bedarfsgerechte Dienstplanung, Vertretung (binär ja/nein)</span></li>
+    <li><span class="ref-id">Norm</span><span>§§ 71, 113 SGB XI</span></li>
     <li><span class="ref-id">Intern</span><span>Qualifikationsmatrix, Stellenbeschreibungen, Notfallplan</span></li>
   </ul>
 </section>

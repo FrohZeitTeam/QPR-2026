@@ -8,6 +8,13 @@
      Infektionskrankheiten gemäß § 36 Infektionsschutzgesetz (IfSG).</p>
   <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Regionale Vorgaben des
      zuständigen Gesundheitsamtes sind vor Freigabe zu ergänzen.</div>
+  <div class="hint-box hint-box--info"><strong>Einordnung in die QPR-Prüfung:</strong> Hygiene
+     wird einrichtungsbezogen
+     {% if pruefteil == "1a" %}als Aspekt 5.2 (QB5){% else %}als Aspekt 3.2 (QB3){% endif %}
+     <strong>binär (ja/nein)</strong> geprüft: einrichtungsspezifischer Hygieneplan
+     (Basishygiene + risikobewertungsbasierte Maßnahmen) vorhanden, konform mit gesetzlichen
+     Anforderungen und KRINKO-Empfehlungen (RKI), notwendige Hilfsmittel verfügbar und
+     regelmäßige Überprüfung der Verfahrensweisen (§ 36 IfSG).</div>
 </section>
 {% endif %}
 {% if variant.shows("geltungsbereich") %}

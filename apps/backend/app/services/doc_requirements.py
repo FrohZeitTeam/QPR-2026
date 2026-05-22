@@ -36,7 +36,7 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("Vollständige Stammdaten der versorgten Person erfassbar"),
         _c("Diagnosen, Risiken, Hilfsmittel und Versorgungsbedarf abgefragt"),
         _c("Hausarzt-/Notfallkontakte und gesetzliche Vertretung erfasst"),
-        _c("Wünsche/Gewohnheiten/Präferenzen dokumentierbar", norm="QB1.1.3"),
+        _c("Wünsche/Gewohnheiten/Präferenzen dokumentierbar", norm="QB1.1"),
         _c("Einverständnis/Unterschrift der versorgten Person vorgesehen"),
         _c("Bei realer Aufnahme vollständig ausgefüllt", pn=True),
     ],
@@ -56,27 +56,27 @@ REQUIREMENTS: dict[str, list[dict]] = {
     ],
     "qb1.anamnese": [
         _c("Pflege-/Betreuungsanamnese strukturiert (Bedarf, Ressourcen)"),
-        _c("Biographie/Lebensgewohnheiten und Präferenzen erfasst", norm="QB1.1.2/1.4.1"),
+        _c("Biographie/Lebensgewohnheiten und Präferenzen erfasst", norm="QB1.1"),
         _c("Bei 1a: Diagnosen/Medikation/Hilfsmittel berücksichtigt"),
         _c("Je versorgter Person ausgefüllt und datiert", pn=True),
     ],
     "qb1.risikoassessment": [
         _c("Validierte Instrumente: Sturz (STRATIFY/Morse), Dekubitus (Braden/Norton), Ernährung (MNA/MUST), Schmerz (NRS/BESD)", norm="QB1.2"),
         _c("Score/Ergebnis je Risiko dokumentierbar mit Datum"),
-        _c("Abgeleitete Maßnahmen je Risiko vorgesehen", norm="QB1.2.5"),
+        _c("Abgeleitete Maßnahmen je Risiko vorgesehen", norm="QB1.2"),
         _c("Pro versorgter Person erhoben und bei Veränderung aktualisiert", pn=True),
     ],
     "qb1.sturzprotokoll": [
         _c("Ereignisdaten (Zeit/Ort/Hergang/Verletzung) erfassbar"),
         _c("Sofortmaßnahmen + Information an Arzt/Angehörige dokumentierbar"),
-        _c("Ursachenanalyse und abgeleitete Prävention", norm="QB1.3.4"),
+        _c("Ursachenanalyse und abgeleitete Prävention", norm="QB1.2"),
         _c("Tatsächliche Vorfälle dokumentiert und ausgewertet", pn=True),
     ],
     # ── QB2 ──────────────────────────────────────────────────────────────────
     "qb2.leistungsvertrag": [
         _c("Vertragsparteien, Leistungsumfang und Vergütung geregelt", norm="§ 120/§ 72 SGB XI"),
         _c("Kündigung, Haftung/Datenschutz und Anlagen enthalten"),
-        _c("Bei 1b: §-45b/§-53b-Leistungen statt HKP", norm="§ 45b/53b SGB XI"),
+        _c("Bei 1b: Pflegesachleistungen § 36 SGB XI (kein § 45b — bei 1b ausgeschlossen); 1a: HKP § 37 SGB V", norm="§ 36 SGB XI"),
         _c("Konkrete Vergütungssätze/Leistungsinhalte eingetragen", pn=True),
         _c("Von der versorgten Person unterzeichnet", pn=True),
     ],
@@ -88,73 +88,73 @@ REQUIREMENTS: dict[str, list[dict]] = {
     ],
     "qb2.pflegeplanung": [
         _c("Strukturierte Planung (PESR: Problem/Ressource–Ziel–Maßnahme–Evaluation)"),
-        _c("Risiken aus dem Assessment fließen in Maßnahmen ein", norm="QB1.2.5"),
-        _c("Beteiligung der versorgten Person/Bezugsperson dokumentierbar", norm="QB1.4.3"),
-        _c("Regelmäßige Aktualisierung/Evaluation mit Datum", norm="QB1.4.4"),
+        _c("Risiken aus dem Assessment fließen in Maßnahmen ein", norm="QB1.2"),
+        _c("Beteiligung der versorgten Person/Bezugsperson dokumentierbar", norm="QB1.4"),
+        _c("Regelmäßige Aktualisierung/Evaluation mit Datum", norm="QB1.4"),
         _c("Individuell je versorgter Person erstellt und gepflegt", pn=True),
     ],
     # ── QB3 (nur 1a) ─────────────────────────────────────────────────────────
     "qb3.medikamentenplan": [
         _c("Medikament/Wirkstoff, Dosierung, Einnahmezeiten, verordnender Arzt"),
-        _c("Gabe-Abzeichnung mit Handzeichen", norm="QB3.1.2"),
+        _c("Gabe-Abzeichnung mit Handzeichen", norm="QB3.1 (Maßnahmen-Schema)"),
         _c("Unverträglichkeiten/UAW mit Arztmeldung dokumentierbar"),
-        _c("Hinweis Vier-Augen-Prinzip + sichere Aufbewahrung", norm="QB3.1.5"),
+        _c("Hinweis Vier-Augen-Prinzip + sichere Aufbewahrung", norm="QB3.1 (4-Augen)"),
         _c("Aktuelle ärztliche Verordnung liegt jeder Gabe zugrunde", pn=True),
     ],
     "qb3.wunddokumentation": [
         _c("Wundlokalisation/-art, Größe (L×B×T), Wundgrund/-rand/Exsudat"),
-        _c("Verlaufstabelle mit Datum/Befund/Maßnahme/Handzeichen", norm="QB3.2.2"),
-        _c("Arztinformation bei Stagnation/Verschlechterung vorgesehen", norm="QB3.2.4"),
+        _c("Verlaufstabelle mit Datum/Befund/Maßnahme/Handzeichen", norm="QB3 / 3.1.28 chron. Wunde"),
+        _c("Arztinformation bei Stagnation/Verschlechterung vorgesehen", norm="QB3 (Arztkommunikation)"),
         _c("DNQP-Expertenstandard chronische Wunden berücksichtigt", norm="DNQP"),
         _c("Reale Wundverläufe lückenlos dokumentiert", pn=True),
     ],
     "qb3.schmerzprotokoll": [
-        _c("Assessment-Instrument (NRS/VRS/BESD) und Verlauf", norm="QB3.3.1"),
+        _c("Assessment-Instrument (NRS/VRS/BESD) und Verlauf", norm="QB3.1 (Schmerz)"),
         _c("Maßnahmen (medikamentös/nicht-med.) + Wirksamkeit dokumentierbar"),
-        _c("Arztinformation bei unzureichender Wirkung", norm="QB3.3.3"),
+        _c("Arztinformation bei unzureichender Wirkung", norm="QB3 (Arztkommunikation)"),
         _c("Real je Person geführt", pn=True),
     ],
     "qb3.vitalwertprotokoll": [
         _c("Messwerte (RR, Puls, Temp, BZ, Gewicht) mit Datum/Handzeichen"),
-        _c("Insulinschema/Zielbereiche + Abweichungs-/Arztmeldung", norm="QB3.6.2"),
-        _c("Hinweis Gerätekalibrierung", norm="QB3.6.3"),
+        _c("Insulinschema/Zielbereiche + Abweichungs-/Arztmeldung", norm="QB3 / 3.1.5 Blutzucker"),
+        _c("Hinweis Gerätekalibrierung", norm="QB3 (Geräte)"),
         _c("Verordnungskonform real geführt", pn=True),
     ],
     "qb3.behandlungspflege_nachweis": [
         _c("HKP-Leistungen mit Datum/Abzeichnung erfassbar", norm="§ 37 SGB V / HKP-RL"),
-        _c("Bezug auf ärztliche Verordnung", norm="QB3.7.3"),
+        _c("Bezug auf ärztliche Verordnung", norm="QB3 (Verordnungsbezug)"),
         _c("Monatsabschluss/Übersicht vorgesehen"),
         _c("Real abgezeichnet je Person/Monat", pn=True),
     ],
     "qb3.arztkommunikation": [
-        _c("Kommunikationsprotokoll Pflege↔Arzt mit Datum/Inhalt", norm="QB3.7.2"),
+        _c("Kommunikationsprotokoll Pflege↔Arzt mit Datum/Inhalt", norm="QB3 (Arztkommunikation)"),
         _c("Verordnungsbezug und Rückmeldung dokumentierbar"),
         _c("Real geführte Kommunikation belegt", pn=True),
     ],
     "qb3.aerztl_verordnungen": [
-        _c("Aktuelle ärztliche Verordnungen je Maßnahme vorhanden", pn=True, norm="QB3.7.3"),
+        _c("Aktuelle ärztliche Verordnungen je Maßnahme vorhanden", pn=True, norm="QB3 (Verordnungsbezug)"),
         _c("Vor Leistungserbringung gültig und archiviert", pn=True),
     ],
     # ── QB4 ──────────────────────────────────────────────────────────────────
     "qb4.gewaltschutzkonzept": [
         _c("Leitbild + Null-Toleranz, Bezug FEM/§ 1831 BGB", norm="§ 1831 BGB"),
         _c("Meldekette inkl. § 47 Abs. 3 SGB XI und externer Stellen", norm="§ 47 SGB XI / §§ 223 StGB"),
-        _c("Abschnitt sexuelle Übergriffe/Machtmissbrauch", norm="QB4.4"),
+        _c("Abschnitt sexuelle Übergriffe/Machtmissbrauch", norm="QB4.2"),
         _c("Aufarbeitung/Nachsorge nach Vorfällen"),
-        _c("Ansprechpartner-Verzeichnis (intern/extern)", norm="QB4.4.3"),
+        _c("Ansprechpartner-Verzeichnis (intern/extern)", norm="QB4.2"),
         _c("Schulung mit Frequenz + Nachweis", pn=True),
     ],
     "qb4.fem_dokumentation": [
         _c("Rechtsgrundlage je FEM (richterl. Beschluss/Einwilligung)", norm="§ 1831 BGB"),
         _c("Art/Beginn/Ende und anordnende Person erfasst"),
-        _c("Pflicht-Alternativenprüfung (geringstmögliche Einschränkung)", norm="QB4.3.3"),
-        _c("Regelmäßige Überprüfung dokumentiert", norm="QB4.3.2"),
+        _c("Pflicht-Alternativenprüfung (geringstmögliche Einschränkung)", norm="QB4.2"),
+        _c("Regelmäßige Überprüfung dokumentiert", norm="QB4.2"),
         _c("Reale FEM mit gültiger Rechtsgrundlage belegt", pn=True),
     ],
     "qb4.meldeprotokoll_gewalt": [
         _c("Verdacht/Sachverhalt, betroffene/meldende Person erfassbar"),
         _c("Interne + externe Meldung (Polizei/Betreuungsgericht/Aufsicht)", norm="§ 47 SGB XI"),
-        _c("Eingeleitete Maßnahmen dokumentierbar", norm="QB4.2.3"),
+        _c("Eingeleitete Maßnahmen dokumentierbar", norm="QB4.2"),
         _c("Reale Verdachtsfälle dokumentiert und gemeldet", pn=True),
     ],
     "qb4.angehoerigen_protokoll": [
@@ -163,7 +163,7 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("Real geführte Gespräche belegt", pn=True),
     ],
     "qb4.schulung_gewaltpraevention": [
-        _c("Teilnehmerlisten Gewaltprävention mit Datum/Unterschrift", pn=True, norm="QB4.2.1/4.4.3"),
+        _c("Teilnehmerlisten Gewaltprävention mit Datum/Unterschrift", pn=True, norm="QB4.2"),
         _c("Regelmäßige Wiederholung nachgewiesen", pn=True),
     ],
     # ── QB5 ──────────────────────────────────────────────────────────────────
@@ -175,8 +175,8 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("QMB benannt; aktuelles Revisionsdatum", pn=True),
     ],
     "qb5.audit_protokolle": [
-        _c("Interne Audits/Qualitätszirkel mit Datum/Teilnehmern", pn=True, norm="QB5.1.2"),
-        _c("Abgeleitete Maßnahmen mit Follow-up", pn=True, norm="QB5.1.3"),
+        _c("Interne Audits/Qualitätszirkel mit Datum/Teilnehmern", pn=True, norm="QB5.1"),
+        _c("Abgeleitete Maßnahmen mit Follow-up", pn=True, norm="QB5.1"),
     ],
     "qb5.fortbildungsplan": [
         _c("Pflicht-Fortbildungsthemen inkl. DNQP-Expertenstandards (alle 8)", norm="DNQP/§ 113 SGB XI"),
@@ -184,15 +184,15 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("Planungsjahr + Termine eingetragen", pn=True),
     ],
     "qb5.fortbildungsnachweise": [
-        _c("Teilnehmerregister (Datum/Thema/Referent/Dauer/Unterschrift)", norm="QB5.2.3"),
+        _c("Teilnehmerregister (Datum/Thema/Referent/Dauer/Unterschrift)", norm="QB5.3"),
         _c("Tatsächlich durchgeführte Fortbildungen belegt", pn=True),
     ],
     "qb5.personalakten_quali": [
-        _c("Qualifikationsnachweise/Zeugnisse je Mitarbeitende:r", pn=True, norm="QB5.2.1"),
+        _c("Qualifikationsnachweise/Zeugnisse je Mitarbeitende:r", pn=True, norm="QB5.3"),
         _c("Vollständig und aktuell in der Personalakte", pn=True),
     ],
     "qb5.einarbeitungskonzept": [
-        _c("Phasen (Tag 1/Woche 1/Monat 1–3) + Themen-Checkliste", norm="QB5.2.4"),
+        _c("Phasen (Tag 1/Woche 1/Monat 1–3) + Themen-Checkliste", norm="QB5.3"),
         _c("Mentor:in und Abschlussgespräch vorgesehen"),
         _c("Real durchlaufene Einarbeitungen belegt", pn=True),
     ],
@@ -208,7 +208,7 @@ REQUIREMENTS: dict[str, list[dict]] = {
     ],
     "qb5.organigramm": [
         _c("Aufbauorganisation (Träger/GF, Leitung, Fach-/Betreuungskräfte)"),
-        _c("Vertretungsregelung und Kooperationspartner", norm="QB5.3.3"),
+        _c("Vertretungsregelung und Kooperationspartner", norm="QB5.3"),
         _c("Echte Namen/Funktionen/Stellenzahlen eingetragen", pn=True),
     ],
     "qb5.bestellung_leitung": [
@@ -216,11 +216,11 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("Qualifikationsnachweis beigefügt", pn=True),
     ],
     "qb5.vertretungsregelung": [
-        _c("Geregelte Vertretung der Leitung bei Abwesenheit", pn=True, norm="QB5.3.3/5.5.2"),
+        _c("Geregelte Vertretung der Leitung bei Abwesenheit", pn=True, norm="QB5.3"),
     ],
     "qb5.hygieneplan": [
         _c("Händehygiene WHO-5-Momente; PSA; Aufbereitung", norm="§ 36 IfSG / KRINKO"),
-        _c("Hygienebeauftragte/r benannt", pn=True, norm="QB5.4.1"),
+        _c("Hygienebeauftragte/r benannt", pn=True, norm="QB5.2"),
         _c("Einrichtungsspezifische Mittel/Intervalle ergänzt", pn=True),
         _c("Aktuell + Revisionsdatum"),
     ],
@@ -230,16 +230,16 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("Bei 1b: chirurg. Händedesinfektion entfällt"),
     ],
     "qb5.hygiene_begehung": [
-        _c("Begehungs-/Kontrollprotokolle mit Datum/Befund", pn=True, norm="QB5.4.3"),
+        _c("Begehungs-/Kontrollprotokolle mit Datum/Befund", pn=True, norm="QB5.2"),
         _c("Abgeleitete Maßnahmen nachverfolgt", pn=True),
     ],
     "qb5.dienst_tourenplan": [
-        _c("Qualifikationsgerechte Besetzung erkennbar", norm="QB5.5.1"),
-        _c("Vertretung bei Ausfall geregelt", norm="QB5.5.2"),
+        _c("Qualifikationsgerechte Besetzung erkennbar", norm="QB5.3"),
+        _c("Vertretung bei Ausfall geregelt", norm="QB5.3"),
         _c("Reale Pläne mit Namen/Touren/Zeiten", pn=True),
     ],
     "qb5.beschwerdemanagement": [
-        _c("Erfassung, Bearbeitung, Rückmeldung geregelt", norm="QB5.6.1/6.2"),
+        _c("Erfassung, Bearbeitung, Rückmeldung geregelt", norm="QB5.1"),
         _c("Analyse/aggregierte Auswertung für QM"),
         _c("Bezug § 112 SGB XI", norm="§ 112 SGB XI"),
         _c("Reale Beschwerden erfasst und ausgewertet", pn=True),
@@ -251,7 +251,7 @@ REQUIREMENTS: dict[str, list[dict]] = {
     ],
     "qb5.cirs": [
         _c("Anonymer Meldebogen (Ereignis, Faktoren, Vorschlag), Sanktionsfreiheit"),
-        _c("QM-Auswertung vorgesehen", norm="QB5.6.3"),
+        _c("QM-Auswertung vorgesehen", norm="QB5.1"),
         _c("Reale Meldungen + Auswertung belegt", pn=True),
     ],
     "qb5.datenschutzkonzept": [
@@ -262,7 +262,7 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("DSB benannt", pn=True, norm="Art. 37 DSGVO"),
     ],
     "qb5.notfallplan": [
-        _c("Sofortmaßnahmen, Eskalationsstufen, Notfallnummern", norm="QB1.3.1"),
+        _c("Sofortmaßnahmen, Eskalationsstufen, Notfallnummern", norm="QB1.3"),
         _c("Mobilnummer Leitung/Stellvertretung + nächstes Krankenhaus", pn=True),
         _c("Aktuell + Revisionsdatum"),
     ],

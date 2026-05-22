@@ -3,9 +3,15 @@
 <section>
   <h2>1. Zweck</h2>
   <p>Dieses Protokoll dient der strukturierten und nachvollziehbaren Erfassung eines Verdachts
-     auf Gewalt, Misshandlung oder Vernachlässigung gegenüber einer durch das {{ org.name }}
-     versorgten Person (QB4.2.3). Es dokumentiert Sachverhalt, interne und externe Meldungen
+     auf Gewalt, Misshandlung, Vernachlässigung oder Unterversorgung gegenüber einer durch das
+     {{ org.name }} versorgten Person. Es dokumentiert Sachverhalt, interne und externe Meldungen
      sowie die eingeleiteten Schutzmaßnahmen.</p>
+  <div class="hint-box hint-box--info"><strong>Einordnung:</strong> Anzeichen von Gewalt,
+     Vernachlässigung, Missbrauch und Unterversorgung werden in der QPR
+     {% if pruefteil == "1a" %}unter Aspekt 4.2 (QB4){% else %}unter Aspekt 2.2 (QB2){% endif %}
+     <strong>beratungsorientiert ohne A/B/C/D-Bewertung</strong> als Auffälligkeit erfasst und
+     dienen als Beratungsanlass — nicht als Defizit-Score. Dieses Protokoll ist das interne
+     Arbeits- und Nachweisinstrument des Dienstes für den sensiblen Umgang mit solchen Anzeichen.</div>
   <div class="hint-box hint-box--warn"><strong>Sofortmaßnahme:</strong> Bei akuter Gefahr für
      Leib oder Leben ist unverzüglich die Sicherheit der betroffenen Person herzustellen und
      ggf. die Polizei (Notruf 110) zu verständigen. Das Protokoll ist vertraulich zu behandeln.</div>
@@ -93,7 +99,7 @@
 <section>
   <h2>8. Mitgeltende Unterlagen</h2>
   <ul class="ref-list">
-    <li><span class="ref-id">QPR</span><span>QB4.2.3 Schutz vor Gewalt / Umgang mit Gewaltverdacht</span></li>
+    <li><span class="ref-id">QPR</span><span>{% if pruefteil == "1a" %}QB4, Aspekt 4.2{% else %}QB2, Aspekt 2.2{% endif %} — Erfassung von und Reaktion auf Anzeichen von Gewalt, Vernachlässigung, Unterversorgung (beratungsorientiert, ohne Bewertung)</span></li>
     <li><span class="ref-id">Norm</span><span>§§ 223 ff. StGB; § 47 Abs. 3 SGB XI; §§ 1814 ff. BGB (Betreuung)</span></li>
     <li><span class="ref-id">Intern</span><span>Gewaltschutzkonzept, Notfallplan, Beschwerdeformular</span></li>
   </ul>

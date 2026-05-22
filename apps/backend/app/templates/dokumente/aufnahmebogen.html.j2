@@ -4,7 +4,14 @@
   <h2>1. Zweck</h2>
   <p>Dieser Aufnahme- und Stammdatenbogen des {{ org.name }} dient der strukturierten
      Erfassung aller versorgungsrelevanten Informationen bei Aufnahme einer neuen
-     Klientin / eines neuen Klienten (QB1.1.1, QB1.1.2, QB1.4.1).</p>
+     Klientin / eines neuen Klienten und unterstützt das Aufnahmemanagement
+     (QB1 Aspekt 1.1 – Aufnahmemanagement).</p>
+  <div class="hint-box hint-box--info"><strong>Prüfgegenstand Aufnahmemanagement (6-Monats-Filter):</strong>
+     Das Aufnahmemanagement (Aspekt 1.1) wird in der Qualitätsprüfung nur dann beurteilt, wenn die
+     versorgte Person <strong>innerhalb der letzten sechs Monate neu aufgenommen</strong> wurde
+     <strong>oder</strong> in diesem Zeitraum stationär im Krankenhaus / einer anderen Einrichtung
+     behandelt wurde. Bei einem <strong>geplanten Krankenhausaufenthalt von höchstens zwei Tagen
+     ohne chirurgischen Eingriff</strong> entfällt die Prüfung dieses Aspekts.</div>
   <div class="hint-box hint-box--info"><strong>Datenschutzhinweis:</strong>
      Die erhobenen Daten werden ausschließlich zum Zweck der Versorgung und Abrechnung
      verarbeitet (DSGVO Art. 9 Abs. 2h, § 75 SGB X). Eine gesonderte Einwilligungserklärung
@@ -22,6 +29,11 @@
       <tr><td>Telefon</td><td class="doc-meta__placeholder">______________________________</td></tr>
       <tr><td>Pflegegrad</td><td>☐ PG 1&nbsp;&nbsp; ☐ PG 2&nbsp;&nbsp; ☐ PG 3&nbsp;&nbsp; ☐ PG 4&nbsp;&nbsp; ☐ PG 5&nbsp;&nbsp; ☐ noch nicht festgestellt</td></tr>
       <tr><td>Aufnahmedatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr>
+        <td>Stationärer Aufenthalt in den letzten 6 Monaten</td>
+        <td>☐ nein&nbsp;&nbsp; ☐ ja — von <span class="doc-meta__placeholder">__________</span> bis <span class="doc-meta__placeholder">__________</span>, Grund: <span class="doc-meta__placeholder">__________</span><br>
+            <span style="font-size:8pt;color:#777;">(geplanter Aufenthalt ≤ 2 Tage ohne chirurgischen Eingriff bleibt für das Aufnahmemanagement außer Betracht)</span></td>
+      </tr>
     </tbody>
   </table>
 </section>
@@ -37,9 +49,10 @@
         <td>Leistungsanspruch</td>
         <td>
           {% if pruefteil == "1a" %}
-          ☐ SGB XI Pflegeleistungen&nbsp;&nbsp; ☐ SGB V häusl. Krankenpflege (HKP)&nbsp;&nbsp; ☐ Selbstzahler
+          ☐ SGB XI Pflegesachleistung (§ 36)&nbsp;&nbsp; ☐ SGB V häusl. Krankenpflege (HKP)&nbsp;&nbsp; ☐ Selbstzahler
           {% else %}
-          ☐ §45b SGB XI (Entlastungsbetrag)&nbsp;&nbsp; ☐ §53b SGB XI (Betreuungsleistungen)&nbsp;&nbsp; ☐ Selbstzahler
+          ☐ Pflegesachleistung – pflegerische Betreuungsmaßnahmen (§ 36 SGB XI)&nbsp;&nbsp; ☐ Selbstzahler<br>
+          <span style="font-size:8pt;color:#777;">(Hinweis: ausschließlich über § 45a/§ 45b SGB XI versorgte Personen sind nicht Prüfgegenstand der QPR 1b.)</span>
           {% endif %}
         </td>
       </tr>

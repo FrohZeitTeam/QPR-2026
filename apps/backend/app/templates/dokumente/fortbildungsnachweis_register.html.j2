@@ -4,8 +4,11 @@
 <section>
   <h2>1. Zweck</h2>
   <p>Das Fortbildungsnachweis-Register des {{ org.name }} dokumentiert die Teilnahme der
-     Mitarbeitenden an internen und externen Fortbildungen (QB5.2.3). Es dient als Nachweis der
-     kontinuierlichen Kompetenzentwicklung und ist bei der MD-Prüfung vorzulegen.</p>
+     Mitarbeitenden an internen und externen Fortbildungen. Es dient als Nachweis der
+     kontinuierlichen Kompetenzentwicklung und ist bei der MD-Prüfung vorzulegen. Es belegt die
+     Qualifikation und Aufgabenwahrnehmung der verantwortlichen
+     {% if pruefteil == "1a" %}Pflegefachperson (einrichtungsbezogen Aspekt 5.3 / QB5){% else %}Fachkraft (einrichtungsbezogen Aspekt 3.3 / QB3){% endif %},
+     die <strong>binär (ja/nein)</strong> geprüft wird (§§ 71, 113 SGB XI).</p>
   <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Mitarbeitende sind regelmäßig,
      mindestens jährlich, fortzubilden. Verpflichtende Pflichtthemen sind insbesondere
      <strong>Hygiene</strong>, <strong>Datenschutz</strong>, <strong>Gewaltprävention</strong>
@@ -70,7 +73,7 @@
 <section>
   <h2>4. Mitgeltende Unterlagen</h2>
   <ul class="ref-list">
-    <li><span class="ref-id">QPR</span><span>QB5.2.3 Fortbildung / Nachweis der Fortbildungsteilnahme</span></li>
+    <li><span class="ref-id">QPR</span><span>{% if pruefteil == "1a" %}QB5, Aspekt 5.3{% else %}QB3, Aspekt 3.3{% endif %} — Qualifikation und Aufgabenwahrnehmung der verantwortlichen {% if pruefteil == "1a" %}Pflegefachperson{% else %}Fachkraft{% endif %} (binär ja/nein)</span></li>
     <li><span class="ref-id">Norm</span><span>§ 71 Abs. 3 SGB XI; § 113 SGB XI (Maßstäbe und Grundsätze der Qualitätssicherung)</span></li>
     <li><span class="ref-id">Intern</span><span>Fortbildungsplan, Qualifikationsmatrix, Einarbeitungskonzept</span></li>
   </ul>

@@ -10,6 +10,16 @@
     <strong>Hinweis:</strong> Dieses Handbuch ist als Rahmenwerk zu verstehen und
     einrichtungsspezifisch zu ergänzen. Alle verlinkten Einzeldokumente müssen vorliegen.
   </div>
+  <div class="hint-box hint-box--info">
+    <strong>Einordnung in die QPR-Prüfung:</strong> Das interne Qualitätsmanagement wird
+    einrichtungsbezogen
+    {% if pruefteil == "1a" %}als Aspekt 5.1 (QB5){% else %}als Aspekt 3.1 (QB3){% endif %}
+    <strong>binär (ja/nein)</strong> geprüft: Es ist festzustellen, ob ein systematisches
+    QM-System vorhanden ist, geeignete Maßnahmen zur Identifizierung von Qualitätsdefiziten
+    durchgeführt werden, identifizierte Defizite eigenverantwortlich behoben und die Maßnahmen
+    evaluiert werden sowie die Mitarbeitenden einbezogen sind (§§ 112, 113 SGB XI).
+    Beschwerdemanagement, Risikomanagement und CIRS sind Bestandteile dieses QM-Systems.
+  </div>
 </section>
 
 <section>
@@ -55,16 +65,27 @@
 
 <section>
   <h2>5. Qualitätsbereiche (QPR 2026)</h2>
+  {% if pruefteil == "1a" %}
   <table class="qpr-table">
     <thead><tr><th>QB</th><th>Thema</th><th>Zuständige/r</th></tr></thead>
     <tbody>
-      <tr><td>QB1</td><td>Aufnahme, Information, Beratung</td><td class="doc-meta__placeholder">—</td></tr>
-      <tr><td>QB2</td><td>Pflegeprozess, Versorgungsverlauf</td><td class="doc-meta__placeholder">—</td></tr>
-      {% if pruefteil == "1a" %}<tr><td>QB3</td><td>Behandlungspflege</td><td class="doc-meta__placeholder">—</td></tr>{% endif %}
-      <tr><td>QB4</td><td>Kommunikation, Kooperation</td><td class="doc-meta__placeholder">—</td></tr>
-      <tr><td>QB5</td><td>Organisation, Führung, Personal</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB1</td><td>Unabhängig von vereinbarten Leistungen zu prüfende Aspekte</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB2</td><td>Versorgung im Rahmen der vereinbarten Leistungen</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB3</td><td>Maßnahmen im Rahmen ärztlich verordneter Leistungen (Behandlungspflege)</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB4</td><td>Sonstige Aspekte (Zusammenarbeit An-/Zugehörige, Gewalt/Vernachlässigung) — beratungsorientiert, ohne Bewertung</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB5</td><td>Einrichtungsbezogen: internes QM (5.1), Hygiene (5.2), verantwortliche Pflegefachkraft (5.3) — binär ja/nein</td><td class="doc-meta__placeholder">—</td></tr>
     </tbody>
   </table>
+  {% else %}
+  <table class="qpr-table">
+    <thead><tr><th>QB</th><th>Thema</th><th>Zuständige/r</th></tr></thead>
+    <tbody>
+      <tr><td>QB1</td><td>Unabhängig und abhängig von vereinbarten Leistungen zu prüfende Aspekte</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB2</td><td>Sonstige Aspekte (Zusammenarbeit An-/Zugehörige, Gewalt/Vernachlässigung) — beratungsorientiert, ohne Bewertung</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB3</td><td>Einrichtungsbezogen: internes QM (3.1), Hygiene (3.2), verantwortliche Fachkraft (3.3) — binär ja/nein</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+  {% endif %}
 </section>
 
 <section>

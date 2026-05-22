@@ -3,9 +3,12 @@
 <section>
   <h2>1. Zweck</h2>
   <p>Der CIRS-Meldebogen (Critical Incident Reporting System) des {{ org.name }} dient der
-     <strong>anonymen</strong> Meldung kritischer Ereignisse und Beinahe-Fehler (QB5.6.3). Ziel
+     <strong>anonymen</strong> Meldung kritischer Ereignisse und Beinahe-Fehler. Ziel
      ist das Lernen aus Fehlern und die kontinuierliche Verbesserung der Versorgungssicherheit —
-     nicht die Suche nach Schuldigen.</p>
+     nicht die Suche nach Schuldigen. CIRS ist Bestandteil des internen Qualitätsmanagements
+     und wird einrichtungsbezogen
+     {% if pruefteil == "1a" %}als Teil von Aspekt 5.1 (QB5){% else %}als Teil von Aspekt 3.1 (QB3){% endif %}
+     <strong>binär (ja/nein)</strong> geprüft (§§ 112, 113 SGB XI).</p>
   <div class="hint-box hint-box--info"><strong>Sanktionsfreiheit:</strong> Die Meldung erfolgt
      freiwillig und anonym. Aus einer CIRS-Meldung entstehen für die meldende Person keinerlei
      Nachteile oder Sanktionen. Bitte keine Namen von Personen (Mitarbeitende, Klient:innen)
@@ -72,7 +75,8 @@
 <section>
   <h2>8. Mitgeltende Unterlagen</h2>
   <ul class="ref-list">
-    <li><span class="ref-id">QPR</span><span>QB5.6.3 Fehlermanagement / CIRS — Meldung kritischer Ereignisse</span></li>
+    <li><span class="ref-id">QPR</span><span>{% if pruefteil == "1a" %}QB5, Aspekt 5.1{% else %}QB3, Aspekt 3.1{% endif %} — internes Qualitätsmanagement (CIRS als QM-Bestandteil; binär ja/nein)</span></li>
+    <li><span class="ref-id">Norm</span><span>§§ 112, 113 SGB XI</span></li>
     <li><span class="ref-id">Intern</span><span>Risikomanagement-Konzept, QM-Handbuch, Verfahrensanweisung Fehlermanagement</span></li>
   </ul>
 </section>

@@ -152,8 +152,11 @@
       <tr><td>Aufgabenumfang bei Vertretung</td><td class="doc-meta__placeholder">Vollständige Übernahme der Leitungsaufgaben / Beschränkt auf … (einzutragen)</td></tr>
     </tbody>
   </table>
-  <div class="hint-box hint-box--info"><strong>Hinweis (QB5.3.3):</strong> Die Vertretungsregelung
-     muss schriftlich fixiert, allen Mitarbeitenden bekannt und bei der MD-Prüfung nachweisbar sein.</div>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Die Vertretungsregelung
+     muss schriftlich fixiert, allen Mitarbeitenden bekannt und bei der MD-Prüfung nachweisbar
+     sein. Die Aufgabenwahrnehmung und Vertretung der verantwortlichen
+     {% if pruefteil == "1a" %}Pflegefachperson werden einrichtungsbezogen als Aspekt 5.3 (QB5){% else %}Fachkraft werden einrichtungsbezogen als Aspekt 3.3 (QB3){% endif %}
+     <strong>binär (ja/nein)</strong> geprüft (§§ 71, 113 SGB XI).</div>
 </section>
 {% endif %}
 
