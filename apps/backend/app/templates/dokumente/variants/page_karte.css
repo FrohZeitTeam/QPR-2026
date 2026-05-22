@@ -1,0 +1,90 @@
+/* ============================================================
+   page_karte.css — kompakte Notfallkarte (A6 landscape)
+   Wird NACH base.css eingebunden und ueberschreibt deren Werte.
+   Ziel: laminierbare Notfallkarte, moeglichst 1 Seite. Chrome
+   ist bereits per Guard entfernt -> hier nur dichte Typografie
+   fuer body.bare.
+   ============================================================ */
+
+@page {
+  size: A6 landscape;
+  margin: 6mm;
+}
+
+body.bare {
+  font-size: 8.5pt;
+  line-height: 1.2;
+}
+
+body.bare .doc-content {
+  padding: 0;
+  margin: 0;
+}
+
+body.bare h1 {
+  font-size: 12pt;
+  line-height: 1.15;
+  margin: 0 0 1.5mm 0;
+}
+
+body.bare h2 {
+  font-size: 9.5pt;
+  line-height: 1.15;
+  margin: 2mm 0 1mm 0;
+  padding-bottom: 0.5mm;
+  border-bottom: 0.5pt solid #1f3a5f;
+}
+
+body.bare h3 {
+  font-size: 8.5pt;
+  margin: 1.5mm 0 0.8mm 0;
+}
+
+body.bare p,
+body.bare li {
+  font-size: 8.5pt;
+  line-height: 1.25;
+  margin: 0.6mm 0;
+}
+
+body.bare ol,
+body.bare ul {
+  margin: 1mm 0;
+  padding-left: 4mm;
+}
+
+body.bare li {
+  margin-bottom: 0.6mm;
+}
+
+/* Enge, kompakte Tabellen */
+body.bare .qpr-table {
+  font-size: 7.5pt !important;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+body.bare .qpr-table th,
+body.bare .qpr-table td {
+  padding: 0.6mm 1mm;
+  line-height: 1.15;
+  border: 0.4pt solid #8a96a8;
+}
+
+body.bare .qpr-table thead th {
+  font-size: 7.5pt !important;
+  background: #1f3a5f;
+  color: #ffffff;
+}
+
+/* Hinweisboxen klein halten / unauffaellig */
+body.bare .hint-box {
+  font-size: 7.5pt;
+  padding: 1mm 1.5mm;
+  margin: 1.2mm 0;
+  line-height: 1.2;
+}
+
+body.bare section {
+  margin-bottom: 1.5mm;
+}

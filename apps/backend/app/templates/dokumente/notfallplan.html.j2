@@ -1,6 +1,7 @@
 {% extends "_base.html.j2" %}
 {% block content %}
-<section>
+{% if variant.shows("zweck") %}
+<section id="zweck">
   <h2>1. Zweck und Geltungsbereich</h2>
   <p>Dieser Notfall- und Eskalationsplan des {{ org.name }} legt verbindliche Verfahren für
      den Umgang mit akuten Gesundheitskrisen und kritischen Ereignissen bei betreuten Personen
@@ -10,8 +11,10 @@
      vollständig einzutragen, der Plan ist allen Mitarbeitenden bekannt zu machen
      (Schulungsnachweis) und jährlich zu aktualisieren.</div>
 </section>
+{% endif %}
 
-<section>
+{% if variant.shows("sofortmassnahmen") %}
+<section id="sofortmassnahmen">
   <h2>2. Sofortmaßnahmen bei akuter Verschlechterung</h2>
   <table class="qpr-table">
     <thead><tr><th>Schritt</th><th>Maßnahme</th><th>Verantwortlich</th></tr></thead>
@@ -50,8 +53,10 @@
     </tbody>
   </table>
 </section>
+{% endif %}
 
-<section>
+{% if variant.shows("notfallnummern") %}
+<section id="notfallnummern">
   <h2>3. Alarmierungsplan und Notfallnummern</h2>
   <table class="qpr-table">
     <thead><tr><th>Notfallkontakt</th><th>Telefonnummer</th><th>Erreichbarkeit</th></tr></thead>
@@ -82,8 +87,10 @@
     </tbody>
   </table>
 </section>
+{% endif %}
 
-<section>
+{% if variant.shows("eskalationsstufen") %}
+<section id="eskalationsstufen">
   <h2>4. Eskalationsstufen</h2>
   <table class="qpr-table">
     <thead><tr><th>Stufe</th><th>Situation</th><th>Aktion</th><th>Eskalation an</th></tr></thead>
@@ -109,8 +116,10 @@
     </tbody>
   </table>
 </section>
+{% endif %}
 
-<section>
+{% if variant.shows("situationsspezifisch") %}
+<section id="situationsspezifisch">
   <h2>5. Situationsspezifische Hinweise</h2>
   {% if pruefteil == "1a" %}
   <h3>5.1 Besondere Notfallsituationen in der Pflege (1a)</h3>
@@ -136,8 +145,10 @@
     <li>Information der {{ org.leitung_label }} und ggf. Meldung an zuständige Behörde</li>
   </ul>
 </section>
+{% endif %}
 
-<section>
+{% if variant.shows("schulungsnachweis") %}
+<section id="schulungsnachweis">
   <h2>6. Schulungsnachweis</h2>
   <p>Alle Mitarbeitenden wurden über diesen Notfall- und Eskalationsplan unterwiesen:</p>
   <table class="qpr-table">
@@ -149,4 +160,5 @@
     </tbody>
   </table>
 </section>
+{% endif %}
 {% endblock %}

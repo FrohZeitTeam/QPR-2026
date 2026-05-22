@@ -1,0 +1,58 @@
+/* ============================================================
+   page_formular.css — Klemmbrett-Formular (A4 portrait)
+   Wird NACH base.css eingebunden und ueberschreibt deren Werte.
+   Ziel: gut von Hand beschreibbare Schreibflaechen (reines CSS,
+   keine interaktiven AcroForms — WeasyPrint kann das nicht).
+   Greift ueber body.fillable.
+   ============================================================ */
+
+@page {
+  size: A4 portrait;
+  margin: 1.5cm;
+}
+
+/* Ausfuell-Linien und -Felder als beschreibbare Boxen.
+   In der Mappe-Variante sind .fill-line/.fill-box neutral, da
+   base.css sie nicht definiert. */
+body.fillable .fill-line,
+body.fillable .fill-box {
+  display: block;
+  min-height: 9mm;
+  border: 0.4pt solid #b0b0b0;
+  border-radius: 2px;
+  background: #fafafa;
+  padding: 1mm 2mm;
+  line-height: 9mm;
+  /* Unterstrich-Platzhalter ausblenden, Box ist die Schreibflaeche */
+  color: transparent;
+}
+
+/* In der Box stehende Hilfstexte (Checkboxen, Hinweise) sollen
+   sichtbar bleiben — Kindelemente erhalten wieder Textfarbe. */
+body.fillable .fill-line *,
+body.fillable .fill-box * {
+  color: #333333;
+}
+
+/* Tabellenzellen, die als Schreibflaeche dienen */
+body.fillable .qpr-table td.fill-box {
+  display: table-cell;
+  background: #fafafa;
+  border: 0.4pt solid #b0b0b0;
+  line-height: normal;
+  color: inherit;
+}
+
+/* Groessere Zeilenhoehe in Formular-Tabellen zum Eintragen */
+body.fillable .qpr-table td {
+  height: 1.1cm;
+  vertical-align: top;
+}
+
+/* Kopfdaten-Zellen bequem ausfuellbar */
+body.fillable .qpr-table td.fill-line {
+  display: table-cell;
+  min-height: 0;
+  height: 1.1cm;
+  line-height: normal;
+}

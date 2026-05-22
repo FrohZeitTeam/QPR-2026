@@ -40,6 +40,34 @@ _env = Environment(
 
 
 @dataclass(frozen=True)
+class VariantDef:
+    """Dual-Use-Ausgabevariante eines Dokuments (Phase 3).
+
+    Die A4-Mappe ist die implizite Default-Variante (_DEFAULT_VARIANT) und bleibt
+    unverändert. Aushänge/Karten/Formulare definieren ein eigenes Seitenformat
+    (page_css), eine Inhalts-Teilmenge (sections) und ob das "Chrome"
+    (Header/Lenkungsblock/Historie/Entwurf-Badge) gezeigt wird.
+    """
+    key: str                       # "mappe" | "aushang" | "karte" | "formular" | "tasche"
+    label: str
+    page_css: str | None = None    # Datei unter templates/dokumente/, z. B. "variants/page_aushang.css"
+    body_class: str = ""           # CSS-Klasse am <body> (z. B. "bare")
+    sections: tuple[str, ...] | None = None  # None = alle Sections rendern
+    chrome: bool = True            # False = ohne Header/Lenkung/Historie/Badge
+    fillable: bool = False         # CSS-Schreibflächen statt Linien (Stufe 1)
+    docx: bool = True              # DOCX-Export sinnvoll? (nur mappe/formular)
+    wm_scale: float = 1.0          # Skalierung des Demo-Wasserzeichens
+
+    def shows(self, key: str) -> bool:
+        """True, wenn die Section mit diesem Key in dieser Variante gerendert wird."""
+        return self.sections is None or key in self.sections
+
+
+# Default-Variante: vollständige A4-Mappe (= bisheriges Verhalten)
+_DEFAULT_VARIANT = VariantDef(key="mappe", label="Mappe (A4)")
+
+
+@dataclass(frozen=True)
 class TemplateDef:
     id: str
     title: str
@@ -55,6 +83,17 @@ class TemplateDef:
     # prompt → Jinja2-Template-String; erhält org_context als Kontext
     # system → optionaler abweichender System-Prompt
     ki_sections: list[dict] = field(default_factory=list)
+    # Dual-Use-Varianten (zusätzlich zur impliziten "mappe")
+    variants: tuple[VariantDef, ...] = ()
+
+    def variant(self, key: str | None) -> VariantDef | None:
+        """Variante per Key (mappe = Default). None wenn unbekannt."""
+        if key is None or key == "mappe":
+            return _DEFAULT_VARIANT
+        for v in self.variants:
+            if v.key == key:
+                return v
+        return None
 
 
 # Registry der generierbaren Vorlagen. Weitere TEMPLATE/HYBRID-Dokumente werden
@@ -70,6 +109,13 @@ REGISTRY: list[TemplateDef] = [
         description="Hygiene- und Infektionsschutzplan nach § 36 IfSG mit Händehygiene, PSA und Verantwortlichkeiten.",
         type_label="Verfahrensanweisung / Hygieneplan",
         extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+        variants=(
+            VariantDef(
+                key="aushang", label="Aushang 5-Momente (A3)", page_css="variants/page_aushang.css",
+                body_class="bare", chrome=False, docx=False, wm_scale=2.0,
+                sections=("haendehygiene", "psa"),
+            ),
+        ),
     ),
     TemplateDef(
         id="fortbildungsplan",
@@ -138,6 +184,18 @@ REGISTRY: list[TemplateDef] = [
         description="Handlungsanweisung und Erreichbarkeiten bei Notfällen und Krisensituationen.",
         type_label="Plan / Notfallmanagement",
         extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+        variants=(
+            VariantDef(
+                key="aushang", label="Aushang (A3)", page_css="variants/page_aushang.css",
+                body_class="bare", chrome=False, docx=False, wm_scale=2.0,
+                sections=("sofortmassnahmen", "notfallnummern", "eskalationsstufen"),
+            ),
+            VariantDef(
+                key="karte", label="Notfallkarte (A6)", page_css="variants/page_karte.css",
+                body_class="bare", chrome=False, docx=False, wm_scale=0.4,
+                sections=("notfallnummern",),
+            ),
+        ),
     ),
     TemplateDef(
         id="aufnahmebogen", title="Aufnahme- und Stammdatenbogen",
@@ -152,6 +210,13 @@ REGISTRY: list[TemplateDef] = [
         classification="TEMPLATE",
         description="Kompaktes Stamm-/Notfalldatenblatt mit den wichtigsten Versorgungsangaben.",
         type_label="Formular / Stammdaten",
+        variants=(
+            VariantDef(
+                key="karte", label="Notfallkarte (A6)", page_css="variants/page_karte.css",
+                body_class="bare", chrome=False, docx=False, wm_scale=0.4,
+                sections=("kernblatt", "medinfo", "notfallkontakte", "aerzte", "pflegedienst"),
+            ),
+        ),
     ),
     TemplateDef(
         id="einwilligungsdokument", title="Einwilligungs- und Datenschutzdokument",
@@ -447,6 +512,12 @@ REGISTRY: list[TemplateDef] = [
         description="Blanko-Sammelbogen für Sturz-, Dekubitus-, Ernährungs- und Schmerzrisiko (QB1.2).",
         type_label="Assessment / Risikoerfassung",
         extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+        variants=(
+            VariantDef(
+                key="formular", label="Klemmbrett-Formular (A4)", page_css="variants/page_formular.css",
+                body_class="fillable", chrome=True, fillable=True, docx=True,
+            ),
+        ),
     ),
     TemplateDef(
         id="pflegeanamnese", title="Pflege-/Betreuungsanamnese",
@@ -476,6 +547,12 @@ REGISTRY: list[TemplateDef] = [
         classification="TEMPLATE",
         description="Blanko-Raster zum täglichen Abzeichnen vereinbarter Leistungen (QB2).",
         type_label="Nachweis / Leistungen",
+        variants=(
+            VariantDef(
+                key="formular", label="Klemmbrett-Formular (A4)", page_css="variants/page_formular.css",
+                body_class="fillable", chrome=True, fillable=True, docx=True,
+            ),
+        ),
     ),
     # QB3 — Behandlungspflege-Nachweise
     TemplateDef(
@@ -584,7 +661,7 @@ def _render_user_prompt(prompt_template: str, org_context: dict) -> str:
         return prompt_template
 
 
-def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None) -> dict:
+def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant: "VariantDef | None" = None) -> dict:
     from app.services import ki_service  # lazy import — kein API-Key nötig beim Import
 
     extra = extra or {}
@@ -662,7 +739,11 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None) -> dict
         doc_ctx["geprueft_am"] = _fmt(getattr(doc, "reviewed_at", None))
         doc_ctx["freigegeben_am"] = _fmt(getattr(doc, "released_at", None))
 
-    context = {"org": org_ctx, "doc": doc_ctx, "pruefteil": org.pruefteil, **extra}
+    context = {
+        "org": org_ctx, "doc": doc_ctx, "pruefteil": org.pruefteil,
+        "variant": variant or _DEFAULT_VARIANT,
+        **extra,
+    }
 
     # ── Phase 2: KI-Abschnitte ──────────────────────────────────────────────
     if tdef.classification in ("HYBRID", "KI"):
@@ -718,15 +799,19 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None) -> dict
     return context
 
 
-_WATERMARK_CSS = """
+def _watermark_css(scale: float = 1.0) -> str:
+    """Demo-Wasserzeichen-CSS, format-abhängig skaliert (A6/A3 brauchen andere Größe)."""
+    size = max(12, round(48 * scale))
+    text = "DEMO – NICHT ZUR VERWENDUNG" if scale >= 0.6 else "DEMO"
+    return f"""
 <style>
-body::before {
-    content: "DEMO – NICHT ZUR VERWENDUNG";
+body::before {{
+    content: "{text}";
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(-30deg);
-    font-size: 48px;
+    font-size: {size}px;
     color: rgba(180, 180, 180, 0.35);
     white-space: nowrap;
     pointer-events: none;
@@ -734,10 +819,8 @@ body::before {
     font-family: Arial, sans-serif;
     font-weight: bold;
     letter-spacing: 4px;
-}
-@page {
-    background: white;
-}
+}}
+@page {{ background: white; }}
 </style>
 """
 
@@ -756,11 +839,13 @@ def render_pdf(tdef: TemplateDef, context: dict, *, watermark: bool = False) -> 
     html = build_html(tdef, context)
 
     if watermark:
+        variant = context.get("variant") or _DEFAULT_VARIANT
+        wm_css = _watermark_css(getattr(variant, "wm_scale", 1.0))
         # Wasserzeichen-CSS direkt vor </head> oder als Präfix einfügen
         if "</head>" in html:
-            html = html.replace("</head>", f"{_WATERMARK_CSS}</head>", 1)
+            html = html.replace("</head>", f"{wm_css}</head>", 1)
         else:
-            html = _WATERMARK_CSS + html
+            html = wm_css + html
 
     try:
         from weasyprint import HTML  # lazy

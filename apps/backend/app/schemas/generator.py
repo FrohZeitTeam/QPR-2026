@@ -3,6 +3,13 @@ from __future__ import annotations
 from pydantic import BaseModel
 
 
+class GeneratorVariantInfo(BaseModel):
+    key: str
+    label: str
+    fillable: bool = False
+    docx: bool = True
+
+
 class GeneratorTemplateResponse(BaseModel):
     id: str
     title: str
@@ -11,6 +18,7 @@ class GeneratorTemplateResponse(BaseModel):
     classification: str
     description: str
     extra_fields: list[dict]
+    variants: list[GeneratorVariantInfo] = []
 
 
 class GenerateRequest(BaseModel):

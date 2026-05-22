@@ -1,0 +1,91 @@
+/* ============================================================
+   page_aushang.css — Plakat-Variante "Aushang" (A3 portrait)
+   Wird NACH base.css eingebunden und ueberschreibt deren Werte.
+   Ziel: ein Blatt, gut lesbar aus 1-2 m Entfernung. Chrome ist
+   bereits per shows()/chrome-Guard entfernt -> hier nur Groesse
+   und Lesbarkeit fuer body.bare.
+   ============================================================ */
+
+@page {
+  size: A3 portrait;
+  margin: 1.2cm;
+}
+
+body.bare {
+  font-size: 15.5pt;
+  line-height: 1.5;
+}
+
+body.bare .doc-content {
+  padding: 0;
+  margin: 0;
+}
+
+/* Grosszuegige Plakat-Typografie */
+body.bare h1 {
+  font-size: 30pt;
+  line-height: 1.25;
+  margin: 0 0 0.6cm 0;
+}
+
+body.bare h2 {
+  font-size: 22pt;
+  line-height: 1.3;
+  margin: 0.6cm 0 0.35cm 0;
+  padding-bottom: 0.15cm;
+  border-bottom: 2pt solid #1f3a5f;
+}
+
+body.bare h3 {
+  font-size: 18pt;
+  margin: 0.45cm 0 0.25cm 0;
+}
+
+body.bare p,
+body.bare li {
+  font-size: 16pt;
+  line-height: 1.5;
+}
+
+body.bare ol,
+body.bare ul {
+  margin: 0.3cm 0 0.3cm 0;
+  padding-left: 1.1cm;
+}
+
+body.bare li {
+  margin-bottom: 0.28cm;
+}
+
+/* Grosse, gut lesbare Tabellen */
+body.bare .qpr-table {
+  font-size: 15.5pt !important;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+body.bare .qpr-table th,
+body.bare .qpr-table td {
+  padding: 0.28cm 0.35cm;
+  line-height: 1.4;
+  border: 1pt solid #5a6b80;
+}
+
+body.bare .qpr-table thead th {
+  font-size: 16pt !important;
+  background: #1f3a5f;
+  color: #ffffff;
+}
+
+/* Hinweisboxen ebenfalls plakativ */
+body.bare .hint-box {
+  font-size: 15pt;
+  padding: 0.4cm 0.5cm;
+  margin: 0.45cm 0;
+  line-height: 1.45;
+}
+
+/* Section-Abstand fuer Plakatwirkung */
+body.bare section {
+  margin-bottom: 0.7cm;
+}

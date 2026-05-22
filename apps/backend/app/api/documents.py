@@ -335,12 +335,55 @@ def _get_pdf_bytes_for_doc(doc, org) -> tuple[bytes, bool]:
         )
 
 
-def _rebuild_context_from_stored(org, tdef, extra: dict, doc=None) -> dict:
+def _rebuild_context_from_stored(org, tdef, extra: dict, doc=None, variant=None) -> dict:
     """Baut den Render-Kontext aus Org + gespeichertem extra-Dict neu auf."""
     try:
-        return _build_context(org, tdef, extra, doc=doc)
+        return _build_context(org, tdef, extra, doc=doc, variant=variant)
     except Exception:
         return extra
+
+
+@router.get("/{doc_id}/render")
+def render_variant(
+    doc_id: int,
+    variant: str = Query(default="mappe", description="Ausgabevariante: mappe|aushang|karte|formular"),
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Rendert ein generiertes Dokument in einer Dual-Use-Variante (Aushang/Karte/
+    Formular) als PDF. Demo-Tarif → watermarkiert + Kopierschutz (inline);
+    bezahlt → sauberes PDF (attachment)."""
+    doc = document_repository.get(db, ctx.org_id, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Dokument nicht gefunden")
+    if doc.generator_template_id is None:
+        raise HTTPException(status_code=422, detail="Varianten nur für generierte Dokumente verfügbar")
+    tdef = get_template(doc.generator_template_id)
+    if tdef is None:
+        raise HTTPException(status_code=404, detail="Vorlage nicht mehr verfügbar")
+    vdef = tdef.variant(variant)
+    if vdef is None:
+        allowed = ["mappe"] + [v.key for v in tdef.variants]
+        raise HTTPException(status_code=422, detail=f"Ungültige Variante. Erlaubt: {', '.join(allowed)}")
+
+    org = get_organization_by_id(db, ctx.org_id)
+    is_demo = org_is_demo(org)
+    ctx_render = _rebuild_context_from_stored(org, tdef, doc.generator_context or {}, doc=doc, variant=vdef)
+    try:
+        pdf_bytes = render_pdf(tdef, ctx_render, watermark=is_demo)
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500, detail="Rendering fehlgeschlagen")
+
+    suffix = "" if vdef.key == "mappe" else f"_{vdef.key}"
+    base = doc.original_filename.rsplit(".", 1)[0].replace("/", "-")
+    fname = f"{base}{suffix}.pdf"
+    if is_demo:
+        headers = {"Content-Disposition": "inline", "Cache-Control": "no-store"}
+    else:
+        headers = {"Content-Disposition": _content_disposition(fname)}
+    return Response(content=pdf_bytes, media_type="application/pdf", headers=headers)
 
 
 @router.get("/{doc_id}/download")

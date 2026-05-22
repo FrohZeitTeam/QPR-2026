@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <title>{{ doc.title }} | {{ org.name }}</title>
-  <style>{% include "base.css" %}</style>
+  <style>{% include "base.css" %}{% if variant and variant.page_css %}{% include variant.page_css %}{% endif %}</style>
 </head>
-<body>
+<body class="{{ variant.body_class if variant else '' }}">
   <span class="version-string">{{ doc.version }}</span>
 
+  {% if not variant or variant.chrome %}
   <header class="doc-header">
     <div class="doc-header__logo">
       <div class="logo-placeholder">[Logo]<br>{{ org.name }}</div>
@@ -62,11 +63,13 @@
       </div>
     </div>
   </div>
+  {% endif %}{# /chrome #}
 
   <main class="doc-content">
-    <h1>{{ doc.title }}</h1>
+    {% if not variant or variant.chrome %}<h1>{{ doc.title }}</h1>{% endif %}
     {% block content %}{% endblock %}
 
+    {% if not variant or variant.chrome %}
     <section class="page-break-before">
       <h2>Änderungshistorie</h2>
       <table class="qpr-table history-table">
@@ -77,6 +80,7 @@
         </tbody>
       </table>
     </section>
+    {% endif %}
   </main>
 </body>
 </html>

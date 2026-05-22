@@ -1,6 +1,7 @@
 {% extends "_base.html.j2" %}
 {% block content %}
-<section>
+{% if variant.shows("zweck") %}
+<section id="zweck">
   <h2>1. Zweck und Ziel</h2>
   <p>Dieser Hygieneplan regelt alle hygienisch relevanten Maßnahmen im {{ org.name }} und schafft
      verbindliche Vorgaben für alle Mitarbeitenden zur Verhütung und Bekämpfung von
@@ -8,12 +9,16 @@
   <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Regionale Vorgaben des
      zuständigen Gesundheitsamtes sind vor Freigabe zu ergänzen.</div>
 </section>
-<section>
+{% endif %}
+{% if variant.shows("geltungsbereich") %}
+<section id="geltungsbereich">
   <h2>2. Geltungsbereich</h2>
   <p>Gilt für alle Mitarbeitenden des {{ org.name }} einschließlich Aushilfen, Auszubildender und
      externer Dienstleister mit pflegenahen Tätigkeiten.</p>
 </section>
-<section>
+{% endif %}
+{% if variant.shows("verantwortlichkeiten") %}
+<section id="verantwortlichkeiten">
   <h2>3. Verantwortlichkeiten</h2>
   <table class="qpr-table no-break">
     <thead><tr><th>Funktion</th><th>Aufgabe</th></tr></thead>
@@ -24,7 +29,9 @@
     </tbody>
   </table>
 </section>
-<section>
+{% endif %}
+{% if variant.shows("haendehygiene") %}
+<section id="haendehygiene">
   <h2>4. Händehygiene (WHO-5-Momente)</h2>
   <ol>
     <li>Vor Kontakt mit der betreuten Person</li>
@@ -35,9 +42,15 @@
   </ol>
   <p>Verwendetes Mittel: VAH-gelistetes Händedesinfektionsmittel, Einwirkzeit gemäß Hersteller.</p>
 </section>
-<section>
+{% endif %}
+{% if variant.shows("psa") %}
+<section id="psa">
   <h2>5. Schutzausrüstung (PSA)</h2>
   <p>PSA situationsgerecht nach Risikoprinzip; Einmalhandschuhe nach jeder Tätigkeit wechseln.</p>
+</section>
+{% endif %}
+{% if variant.shows("aufbereitung") %}
+<section id="aufbereitung">
   {% if pruefteil == "1a" %}
   <h2>6. Aufbereitung &amp; Behandlungspflege</h2>
   <p>Mehrwegmaterialien (Blutdruckmanschetten, Pflegeboxen) nach Aufbereitungsplan desinfizieren;
@@ -46,11 +59,14 @@
   <div class="hint-box hint-box--warn"><strong>Prüferfordernis:</strong> Raumhygieneplan,
      Desinfektionsmittelliste und ggf. MRE-Maßnahmen sind einrichtungsspezifisch zu ergänzen.</div>
 </section>
-<section>
+{% endif %}
+{% if variant.shows("mitgeltend") %}
+<section id="mitgeltend">
   <h2>7. Mitgeltende Dokumente</h2>
   <ul class="ref-list">
     <li><span class="ref-id">Gesetz</span><span>IfSG § 23, § 36</span></li>
     <li><span class="ref-id">Leitlinie</span><span>KRINKO-Empfehlungen zur Händehygiene (RKI)</span></li>
   </ul>
 </section>
+{% endif %}
 {% endblock %}

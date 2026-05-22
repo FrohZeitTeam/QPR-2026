@@ -13,7 +13,7 @@ from app.core.auth import CurrentContext, get_current_context, require_usable_or
 from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.schemas.document import DocumentResponse
-from app.schemas.generator import GenerateRequest, GeneratorTemplateResponse
+from app.schemas.generator import GenerateRequest, GeneratorTemplateResponse, GeneratorVariantInfo
 from app.services import document_generator
 
 router = APIRouter(prefix="/api/generator", tags=["generator"])
@@ -38,6 +38,10 @@ def list_generator_templates(
             classification=t.classification,
             description=t.description,
             extra_fields=t.extra_fields,
+            variants=[
+                GeneratorVariantInfo(key=v.key, label=v.label, fillable=v.fillable, docx=v.docx)
+                for v in t.variants
+            ],
         )
         for t in document_generator.list_templates()
     ]
