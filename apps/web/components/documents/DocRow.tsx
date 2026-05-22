@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { apiBlob, apiFetch, ApiRequestError } from "@/lib/api";
+import { useEffect, useRef, useState } from "react";
+import { apiBlob, apiFetch, apiUrl, ApiRequestError } from "@/lib/api";
 import { friendlyError } from "@/lib/errors";
-import type { Document, Org } from "@/lib/types";
+import type { Document, Org, GeneratorTemplateVariant } from "@/lib/types";
 import { DocTypeBadge } from "./DocTypeBadge";
 import { QbBadge } from "./QbBadge";
 import { ExpiryBadge } from "./ExpiryBadge";
@@ -15,6 +15,11 @@ import { WorkflowActions } from "./WorkflowActions";
 interface DocRowProps {
   doc: Document;
   org?: Org | null;
+  /**
+   * Map template_id -> Dual-Use-Varianten. Wird in der dokumente-Page einmalig
+   * aus /api/generator/templates geladen und durchgereicht.
+   */
+  variantsByTemplate?: Record<string, GeneratorTemplateVariant[]>;
   onUpdated: (updated: Document) => void;
   onDeleted: (id: number) => void;
   /**
@@ -52,7 +57,19 @@ function resolveIsDemo(org?: Org | null): boolean {
   return false;
 }
 
-export function DocRow({ doc, org, onUpdated, onDeleted, onWorkflowChanged }: DocRowProps) {
+/** Macht aus einem Titel einen dateinamentauglichen Slug. */
+function slugify(value: string): string {
+  return (
+    value
+      .normalize("NFKD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-zA-Z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .toLowerCase() || "dokument"
+  );
+}
+
+export function DocRow({ doc, org, variantsByTemplate, onUpdated, onDeleted, onWorkflowChanged }: DocRowProps) {
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [downloadingDocx, setDownloadingDocx] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -61,8 +78,60 @@ export function DocRow({ doc, org, onUpdated, onDeleted, onWorkflowChanged }: Do
   const [showPreview, setShowPreview] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
+  // ── Dual-Use-Varianten („Weitere Formate") ──────────────────────────────────
+  const [variantsOpen, setVariantsOpen] = useState(false);
+  const [variantLoading, setVariantLoading] = useState<string | null>(null);
+  const variantsMenuRef = useRef<HTMLDivElement | null>(null);
+
   const isDemo = resolveIsDemo(org);
   const isGenerated = doc.is_generated === true;
+
+  // Template-ID des Dokuments: bevorzugt generator_template_id, sonst bound_template_id
+  const templateId = doc.generator_template_id ?? doc.bound_template_id ?? null;
+  const variants: GeneratorTemplateVariant[] =
+    isGenerated && templateId ? variantsByTemplate?.[templateId] ?? [] : [];
+  const hasVariants = variants.length > 0;
+
+  // Menü bei Klick außerhalb schließen
+  useEffect(() => {
+    if (!variantsOpen) return;
+    function onDocClick(e: MouseEvent) {
+      if (variantsMenuRef.current && !variantsMenuRef.current.contains(e.target as Node)) {
+        setVariantsOpen(false);
+      }
+    }
+    window.document.addEventListener("mousedown", onDocClick);
+    return () => window.document.removeEventListener("mousedown", onDocClick);
+  }, [variantsOpen]);
+
+  async function handleVariant(variant: GeneratorTemplateVariant) {
+    setActionError(null);
+    setVariantsOpen(false);
+    const path = `/api/documents/${doc.id}/render?variant=${encodeURIComponent(variant.key)}`;
+
+    // Demo-Tarif: Backend liefert inline-PDF → in neuem Tab öffnen (kein Download).
+    if (isDemo) {
+      window.open(apiUrl(path), "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    // Bezahlt: als Datei herunterladen.
+    setVariantLoading(variant.key);
+    try {
+      const { blob, filename } = await apiBlob(path);
+      const fallbackName = `${slugify(doc.title)}_${slugify(variant.key)}.pdf`;
+      const url = URL.createObjectURL(blob);
+      const a = window.document.createElement("a");
+      a.href = url;
+      a.download = filename || fallbackName;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setActionError(friendlyError(err, "Variante konnte nicht erzeugt werden."));
+    } finally {
+      setVariantLoading(null);
+    }
+  }
 
   // ── PDF / Online-Ansicht ──────────────────────────────────────────────────
 
@@ -261,6 +330,69 @@ export function DocRow({ doc, org, onUpdated, onDeleted, onWorkflowChanged }: Do
                 )}
                 <span className="hidden sm:inline">Word (.docx)</span>
               </button>
+            )}
+
+            {/* Weitere Formate (Dual-Use-Varianten) — nur wenn Varianten existieren */}
+            {hasVariants && (
+              <div className="relative" ref={variantsMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setVariantsOpen((v) => !v)}
+                  disabled={variantLoading !== null}
+                  title="Weitere Formate (z. B. Aushang, Notfallkarte, Formular)"
+                  aria-label="Weitere Formate"
+                  aria-haspopup="menu"
+                  aria-expanded={variantsOpen}
+                  className="flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition-colors disabled:opacity-50 bg-[#eaf0f6] text-[#1A5276] hover:bg-[#d0e4f0] hover:text-[#2E86C1]"
+                >
+                  {variantLoading !== null ? (
+                    <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                    </svg>
+                  )}
+                  <span className="hidden sm:inline">Weitere Formate</span>
+                  <svg className={`w-3 h-3 transition-transform ${variantsOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                {variantsOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 z-20 mt-1 w-56 rounded-lg border border-gray-200 bg-white shadow-lg py-1"
+                  >
+                    {variants.map((variant) => (
+                      <button
+                        key={variant.key}
+                        type="button"
+                        role="menuitem"
+                        onClick={() => handleVariant(variant)}
+                        disabled={variantLoading !== null}
+                        title={
+                          isDemo
+                            ? `${variant.label} im Browser öffnen (Demo-Vorschau)`
+                            : `${variant.label} als PDF herunterladen`
+                        }
+                        className="w-full flex items-center gap-2 px-3 py-2 text-left text-xs text-gray-700 hover:bg-[#eaf0f6] hover:text-[#1A5276] disabled:opacity-50 transition-colors"
+                      >
+                        {isDemo ? (
+                          <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                          </svg>
+                        ) : (
+                          <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                          </svg>
+                        )}
+                        <span className="flex-1 truncate">{variant.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             )}
 
             {/* Bearbeiten */}

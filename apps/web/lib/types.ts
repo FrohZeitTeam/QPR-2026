@@ -302,6 +302,8 @@ export interface Document {
   updated_at: string;
   // Backend v4 — defensiv: kann fehlen
   is_generated?: boolean;
+  // Verknüpfung zur Generator-Vorlage (für Dual-Use-Varianten) — defensiv: kann fehlen
+  generator_template_id?: string | null;
   // Mappen-Soll-Slot-Modell (Phase 1) — defensiv: kann fehlen
   slot_key?: string | null;
   // Dokument-Lebenszyklus (Phase 2)
@@ -353,6 +355,17 @@ export interface GeneratorTemplateExtraField {
   label: string;
 }
 
+/**
+ * Dual-Use-Variante einer generierten Vorlage (z. B. Aushang/Notfallkarte/Formular).
+ * Backend liefert pro Template `variants` (leer, wenn keine).
+ */
+export interface GeneratorTemplateVariant {
+  key: string;        // z. B. "aushang", "karte", "formular"
+  label: string;      // z. B. "Aushang (A3)"
+  fillable: boolean;
+  docx: boolean;
+}
+
 export interface GeneratorTemplate {
   id: string;
   title: string;
@@ -361,6 +374,8 @@ export interface GeneratorTemplate {
   classification: string;
   description: string;
   extra_fields: GeneratorTemplateExtraField[];
+  // Dual-Use-Varianten (Backend-Erweiterung) — defensiv: kann fehlen
+  variants?: GeneratorTemplateVariant[];
 }
 
 export interface MappeRequest {

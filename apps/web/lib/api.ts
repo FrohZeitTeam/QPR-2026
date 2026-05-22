@@ -10,6 +10,16 @@
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+/**
+ * Baut eine absolute API-URL für direkte Browser-Navigation
+ * (z. B. window.open für inline-PDFs im Demo-Tarif).
+ *
+ * @param path - API-Pfad beginnend mit / (z. B. "/api/documents/1/render")
+ */
+export function apiUrl(path: string): string {
+  return `${BASE_URL}${path}`;
+}
+
 // ─── Error class ─────────────────────────────────────────────────────────────
 
 export class ApiRequestError extends Error {

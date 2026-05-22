@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
-import type { Document, Org, MappeCoverage, MappeSlotsResponse, MappeSlot } from "@/lib/types";
+import type { Document, Org, MappeCoverage, MappeSlotsResponse, MappeSlot, GeneratorTemplate, GeneratorTemplateVariant } from "@/lib/types";
 import { DocRow } from "@/components/documents/DocRow";
 import { UploadForm } from "@/components/documents/UploadForm";
 import { GeneratorPanel } from "@/components/documents/GeneratorPanel";
@@ -66,6 +66,9 @@ export default function DokumentePage() {
   const [docs, setDocs] = useState<Document[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  // Dual-Use-Varianten je Generator-Vorlage (template_id -> variants[])
+  const [variantsByTemplate, setVariantsByTemplate] = useState<Record<string, GeneratorTemplateVariant[]>>({});
 
   // List filters
   const [filterQb, setFilterQb] = useState("");
@@ -133,6 +136,21 @@ export default function DokumentePage() {
   useEffect(() => {
     loadDocs();
   }, [loadDocs]);
+
+  // ── Load Generator-Vorlagen (einmalig) für die Varianten-Map ──────────────
+  useEffect(() => {
+    apiFetch<GeneratorTemplate[]>("/api/generator/templates")
+      .then((templates) => {
+        const map: Record<string, GeneratorTemplateVariant[]> = {};
+        for (const tpl of templates) {
+          if (tpl.variants && tpl.variants.length > 0) {
+            map[tpl.id] = tpl.variants;
+          }
+        }
+        setVariantsByTemplate(map);
+      })
+      .catch(() => setVariantsByTemplate({}));
+  }, []);
 
   /** Nach jeder Mutation: Mappe + Dokumentliste neu laden. */
   const refetchAll = useCallback(() => {
@@ -485,6 +503,7 @@ export default function DokumentePage() {
                         key={doc.id}
                         doc={doc}
                         org={org}
+                        variantsByTemplate={variantsByTemplate}
                         onUpdated={handleDocUpdated}
                         onDeleted={handleDocDeleted}
                         onWorkflowChanged={refetchAll}
