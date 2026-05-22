@@ -102,6 +102,43 @@ def send_password_reset(*, to: str, name: str, reset_url: str, expires_minutes: 
     )
 
 
+def send_expiry_digest(*, to: list[str], org_name: str, items: list[dict], docs_url: str) -> bool:
+    """Sammel-Reminder über bald fällige Dokumente (Wiedervorlage/Ablauf).
+
+    items: [{"title","doc_type","window","review_date"}]. Empfänger: Inhaber/QMB.
+    """
+    if not to:
+        return False
+    rows = "".join(
+        f"<tr>"
+        f"<td style='padding:6px 10px;border-bottom:1px solid #eee'>{i.get('title') or i.get('doc_type')}</td>"
+        f"<td style='padding:6px 10px;border-bottom:1px solid #eee;white-space:nowrap'>{i.get('review_date','')}</td>"
+        f"<td style='padding:6px 10px;border-bottom:1px solid #eee;white-space:nowrap'>in {i.get('window')} Tagen</td>"
+        f"</tr>"
+        for i in items
+    )
+    body = (
+        f"<p>Hallo,</p>"
+        f"<p>für <strong>{org_name}</strong> stehen Dokumente zur Wiedervorlage an "
+        f"(Prüf-/Ablaufdatum rückt näher):</p>"
+        f"<table style='border-collapse:collapse;width:100%;font-size:13px;margin:12px 0'>"
+        f"<tr style='text-align:left;color:#555'>"
+        f"<th style='padding:6px 10px;border-bottom:2px solid #ddd'>Dokument</th>"
+        f"<th style='padding:6px 10px;border-bottom:2px solid #ddd'>Fällig am</th>"
+        f"<th style='padding:6px 10px;border-bottom:2px solid #ddd'></th></tr>"
+        f"{rows}</table>"
+        f"<p style='margin:18px 0'>{_button(docs_url, 'Dokumente öffnen')}</p>"
+        f"<p style='font-size:12px;color:#666'>Bitte prüfen und ggf. eine neue Version freigeben, "
+        f"damit Ihre Prüfungsmappe aktuell bleibt.</p>"
+    )
+    n = len(items)
+    return send_email(
+        to=", ".join(to),
+        subject=f"QPR-2026 — {n} Dokument{'e' if n != 1 else ''} zur Wiedervorlage ({org_name})",
+        html=_WRAP.format(body=body),
+    )
+
+
 def send_member_invite(*, to: str, name: str, org_name: str, inviter_name: str,
                        login_url: str, reset_url: str) -> bool:
     body = (

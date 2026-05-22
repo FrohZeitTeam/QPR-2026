@@ -22,11 +22,29 @@ from typing import Any
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
+from app.core.settings import settings
 from app.models.audit_log import AuditLog
 from app.models.document import Document
-from app.services import audit_service
+from app.models.organization import Organization
+from app.models.user import User
+from app.services import audit_service, email_service
 
 _REMINDER_WINDOWS = (30, 14, 7)
+
+
+def _recipients(db: Session, org_id: int) -> list[str]:
+    """Empfänger der Reminder: aktive Inhaber + QMB der Org."""
+    users = (
+        db.query(User)
+        .filter(
+            User.org_id == org_id,
+            User.role.in_(("inhaber", "qmb")),
+            User.is_active.is_(True),
+            User.deleted_at.is_(None),
+        )
+        .all()
+    )
+    return [u.email for u in users if u.email]
 
 
 def _auto_expire(db: Session, today) -> int:
@@ -62,7 +80,8 @@ def _already_reminded(db: Session, doc_id: int, window: int) -> bool:
 
 
 def _collect_reminders(db: Session, today) -> int:
-    sent = 0
+    # 1) Fällige (doc, window) sammeln, gruppiert nach Org.
+    due_by_org: dict[int, list[tuple[Document, int]]] = {}
     for window in _REMINDER_WINDOWS:
         target = today + timedelta(days=window)
         docs = (
@@ -77,18 +96,46 @@ def _collect_reminders(db: Session, today) -> int:
         for d in docs:
             if _already_reminded(db, d.id, window):
                 continue
-            # Kein Klartext-Titel ins Audit (DSGVO) — nur unkritische Metadaten.
-            audit_service.log(
-                db,
-                user_id=d.responsible_user_id,
-                org_id=d.org_id,
-                action="document.reminder_sent",
-                entity_type="document",
-                entity_id=d.id,
-                payload={"doc_id": d.id, "doc_type": d.doc_type, "qb_key": d.qb_key, "window": window},
-            )
-            sent += 1
-        if docs:
+            due_by_org.setdefault(d.org_id, []).append((d, window))
+
+    # 2) Pro Org eine Sammel-Mail an Inhaber/QMB; bei Erfolg (oder ohne SMTP)
+    #    die Reminder im Audit vermerken (Idempotenz). Versand-Fehler → nicht
+    #    vermerken, damit der nächste Lauf erneut versucht.
+    base = settings.frontend_base_url.rstrip("/")
+    sent = 0
+    for org_id, items in due_by_org.items():
+        delivered = False
+        if settings.email_enabled:
+            org = db.get(Organization, org_id)
+            recipients = _recipients(db, org_id)
+            if recipients:
+                delivered = email_service.send_expiry_digest(
+                    to=recipients,
+                    org_name=(org.name if org else "Ihrer Organisation"),
+                    docs_url=f"{base}/dokumente" if base else "",
+                    items=[
+                        {
+                            "title": d.title,
+                            "doc_type": d.doc_type,
+                            "window": w,
+                            "review_date": d.review_date.isoformat() if d.review_date else "",
+                        }
+                        for d, w in items
+                    ],
+                )
+
+        if delivered or not settings.email_enabled:
+            for d, window in items:
+                audit_service.log(
+                    db,
+                    user_id=d.responsible_user_id,
+                    org_id=d.org_id,
+                    action="document.reminder_sent",
+                    entity_type="document",
+                    entity_id=d.id,
+                    payload={"doc_id": d.id, "doc_type": d.doc_type, "qb_key": d.qb_key, "window": window},
+                )
+                sent += 1
             db.commit()
     return sent
 
