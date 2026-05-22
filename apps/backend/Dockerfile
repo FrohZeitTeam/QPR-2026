@@ -16,13 +16,12 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
+RUN chmod +x /app/docker-entrypoint.sh
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", \
-     "--host", "0.0.0.0", \
-     "--port", "8000", \
-     "--workers", "4", \
-     "--proxy-headers", \
-     "--forwarded-allow-ips=*", \
-     "--timeout-graceful-shutdown", "30"]
+# Standard-CMD = Produktions-Entrypoint (Migrationen/Seed + uvicorn).
+# --forwarded-allow-ips kommt aus QPR_FORWARDED_ALLOW_IPS (Default 127.0.0.1),
+# NICHT mehr hartkodiert "*" (das erlaubte X-Forwarded-For-Spoofing im Audit-Log).
+# Das Dev-Compose überschreibt `command:` und nutzt diesen Entrypoint nicht.
+CMD ["sh", "/app/docker-entrypoint.sh"]

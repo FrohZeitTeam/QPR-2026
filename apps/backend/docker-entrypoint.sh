@@ -1,0 +1,33 @@
+#!/bin/sh
+# Produktions-Entrypoint für das QPR-Backend.
+# - Führt (idempotent) Migrationen + Katalog-Seed aus (per ENV abschaltbar).
+# - Startet uvicorn mit env-gesteuertem --forwarded-allow-ips (KEIN "*", sonst
+#   IP-Spoofing im Audit-Log hinter dem Reverse-Proxy).
+#
+# Im Dev-Compose wird dieser Entrypoint NICHT genutzt (dort überschreibt
+# `command:` das CMD).
+set -e
+
+: "${QPR_FORWARDED_ALLOW_IPS:=127.0.0.1}"
+: "${QPR_WORKERS:=4}"
+: "${RUN_MIGRATIONS:=true}"
+: "${RUN_SEED:=true}"
+
+if [ "$RUN_MIGRATIONS" = "true" ]; then
+  echo "[entrypoint] alembic upgrade head"
+  alembic upgrade head
+fi
+
+if [ "$RUN_SEED" = "true" ]; then
+  echo "[entrypoint] seed checklists (idempotent)"
+  python -m seed.seed_checklists
+fi
+
+echo "[entrypoint] starting uvicorn (workers=$QPR_WORKERS, forwarded-allow-ips=$QPR_FORWARDED_ALLOW_IPS)"
+exec uvicorn app.main:app \
+  --host 0.0.0.0 \
+  --port 8000 \
+  --workers "$QPR_WORKERS" \
+  --proxy-headers \
+  --forwarded-allow-ips="$QPR_FORWARDED_ALLOW_IPS" \
+  --timeout-graceful-shutdown 30
