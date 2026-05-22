@@ -31,6 +31,28 @@ from app.services import readiness_pdf, readiness_service
 router = APIRouter(prefix="/api/readiness", tags=["readiness"])
 
 
+# Erlaubte Status je Bewertungstyp (kanonisch + Legacy für Alt-Assessments).
+_STATUS_BY_TYP = {
+    "ABCD": {"A", "B", "C", "D", "entfaellt", "erfuellt", "teilweise", "offen", "nicht_zutreffend"},
+    "binaer": {"ja", "nein", "tnz", "offen", "nicht_zutreffend"},
+    "freitext": {"entfaellt", "offen", "nicht_zutreffend"},
+}
+
+
+def _validate_status_for_typ(db: Session, item, status_value: str) -> None:
+    from app.models.checklist import ChecklistAspect
+
+    aspect = db.get(ChecklistAspect, item.aspect_id)
+    typ = (getattr(aspect, "bewertungstyp", "ABCD") or "ABCD") if aspect else "ABCD"
+    allowed = _STATUS_BY_TYP.get(typ, _STATUS_BY_TYP["ABCD"])
+    if status_value not in allowed:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Status '{status_value}' ist für diesen Prüfpunkt (Bewertungstyp "
+            f"{typ}) nicht zulässig. Erlaubt: {', '.join(sorted(allowed))}.",
+        )
+
+
 def _req_meta(request: Request) -> tuple[str | None, str | None]:
     ip = request.client.host if request.client else None
     ua = request.headers.get("user-agent")
@@ -180,6 +202,10 @@ def upsert_answer(
         db, item_id, assessment.version_id
     ):
         raise HTTPException(status_code=404, detail="Prüfpunkt nicht gefunden")
+
+    # Status muss zum Bewertungstyp des Aspekts passen (verhindert z. B. "A" auf
+    # einem binären/Freitext-Prüfpunkt). Legacy-Status bleiben kompatibel.
+    _validate_status_for_typ(db, item, payload.status)
 
     ip, ua = _req_meta(request)
     answer = readiness_service.upsert_answer(

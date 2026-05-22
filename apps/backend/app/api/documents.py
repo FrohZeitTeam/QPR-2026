@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 from typing import Annotated
 from urllib.parse import quote
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Form, HTTPException, Query, Request, UploadFile, status
+from fastapi import APIRouter, BackgroundTasks, Body, Depends, Form, HTTPException, Query, Request, UploadFile, status
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from sqlalchemy.orm import Session
 
@@ -657,12 +657,14 @@ def delete_document(
 @router.post("/mappe.zip")
 @limiter.limit("5/minute")
 def generate_mappe(
-    payload: MappeRequest,
     request: Request,
     background_tasks: BackgroundTasks,
+    payload: MappeRequest | None = Body(default=None),
     ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
+    # Body ist optional: ohne/leerer Body → ganze Mappe (kein QB-Filter).
+    qb_filter = payload.qb_filter if payload else None
     # Org-Daten für Deckblatt laden
     org = get_organization_by_id(db, ctx.org_id)
     org_name = org.name if org else ""
@@ -672,7 +674,7 @@ def generate_mappe(
     tmp_path = pruefungsmappe_service.build_mappe_zip_to_file(
         db,
         ctx.org_id,
-        qb_filter=payload.qb_filter,
+        qb_filter=qb_filter,
         org_name=org_name,
         pruefteil=pruefteil,
         org=org,

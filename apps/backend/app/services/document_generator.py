@@ -661,8 +661,17 @@ def get_template(template_id: str) -> TemplateDef | None:
     return _REGISTRY_BY_ID.get(template_id)
 
 
-def list_templates() -> list[TemplateDef]:
-    return list(REGISTRY)
+# Vorlagen mit qb_key "QB3" sind die 1a-spezifischen ärztlichen Behandlungspflege-
+# Maßnahmen (HKP). Ambulante Betreuungsdienste (Teil 1b) haben keinen QB3-ärztlich
+# → diese Vorlagen werden 1b NICHT angeboten.
+def _template_for_pruefteil(t: TemplateDef, pruefteil: str | None) -> bool:
+    if pruefteil == "1b" and t.qb_key == "QB3":
+        return False
+    return True
+
+
+def list_templates(pruefteil: str | None = None) -> list[TemplateDef]:
+    return [t for t in REGISTRY if _template_for_pruefteil(t, pruefteil)]
 
 
 # ── Demo-Predikat ─────────────────────────────────────────────────────────────
@@ -1044,6 +1053,13 @@ def generate_and_store(
     org = get_organization_by_id(db, org_id)
     if org is None:
         raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
+
+    if not _template_for_pruefteil(tdef, org.pruefteil):
+        raise HTTPException(
+            status_code=422,
+            detail="Diese Vorlage (ärztliche Behandlungspflege, Teil 1a) ist für "
+            "ambulante Betreuungsdienste (Teil 1b) nicht vorgesehen.",
+        )
 
     context = _build_context(org, tdef, extra)
     pdf_bytes = render_pdf(tdef, context)

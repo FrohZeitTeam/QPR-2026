@@ -28,7 +28,11 @@ def _req_meta(request: Request) -> tuple[str | None, str | None]:
 @router.get("/templates", response_model=list[GeneratorTemplateResponse])
 def list_generator_templates(
     ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
 ):
+    from app.repositories.organization_repository import get_organization_by_id
+    org = get_organization_by_id(db, ctx.org_id)
+    pruefteil = org.pruefteil if org else None
     return [
         GeneratorTemplateResponse(
             id=t.id,
@@ -43,7 +47,7 @@ def list_generator_templates(
                 for v in t.variants
             ],
         )
-        for t in document_generator.list_templates()
+        for t in document_generator.list_templates(pruefteil)
     ]
 
 
