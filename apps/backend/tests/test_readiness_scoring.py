@@ -1,6 +1,7 @@
 """Reine Unit-Tests für compute_scores() — kein HTTP, kein DB.
 
-Baut synthetische catalog_tree-Objekte via SimpleNamespace.
+QPR-Feinschliff (Welle 2): typ-bewusste Bewertung (A/B/C/D, binär, Freitext)
+statt des alten gewichteten Ampel-Modells.
 """
 
 from __future__ import annotations
@@ -12,171 +13,135 @@ import pytest
 from app.services.readiness_service import compute_scores
 
 
-def _make_item(item_id: int, item_code: str = "X") -> SimpleNamespace:
-    return SimpleNamespace(id=item_id, item_code=item_code)
+def _item(item_id: int) -> SimpleNamespace:
+    return SimpleNamespace(id=item_id, item_code=f"I{item_id}")
 
 
-def _make_aspect(qb_key: str, items: list) -> SimpleNamespace:
-    aspect = SimpleNamespace(qb_key=qb_key)
-    aspect._items = items
-    return aspect
+def _aspect(qb_key: str, items: list, bewertungstyp: str = "ABCD") -> SimpleNamespace:
+    return SimpleNamespace(qb_key=qb_key, bewertungstyp=bewertungstyp, _items=items)
 
 
-def test_all_erfuellt_gives_1_0_gruen():
-    """Alle Items erfüllt → Score 1.0, Ampel gruen."""
-    items = [_make_item(1), _make_item(2), _make_item(3)]
-    tree = [_make_aspect("QB1", items)]
-    answers = {1: "erfuellt", 2: "erfuellt", 3: "erfuellt"}
+# ── A/B/C/D ──────────────────────────────────────────────────────────────────
 
-    result = compute_scores(tree, answers)
-
-    assert result["overall_score"] == 1.0
-    assert result["overall_ampel"] == "gruen"
-    assert result["qb_scores"]["QB1"]["score"] == 1.0
-    assert result["qb_scores"]["QB1"]["ampel"] == "gruen"
-
-
-def test_all_offen_gives_0_0_rot():
-    """Alle Items offen → Score 0.0, Ampel rot."""
-    items = [_make_item(1), _make_item(2)]
-    tree = [_make_aspect("QB1", items)]
-    answers = {1: "offen", 2: "offen"}
-
-    result = compute_scores(tree, answers)
-
-    assert result["overall_score"] == 0.0
-    assert result["overall_ampel"] == "rot"
+def test_all_A_gruen_vollstaendig():
+    tree = [_aspect("QB1", [_item(1), _item(2)])]
+    res = compute_scores(tree, {1: "A", 2: "A"})
+    qb = res["qb_scores"]["QB1"]
+    assert qb["bewertungstyp"] == "ABCD"
+    assert qb["worst"] == "A"
+    assert qb["vollstaendig"] is True
+    assert qb["ampel"] == "gruen"
+    assert qb["score"] == 1.0
+    assert qb["counts"]["A"] == 2
 
 
-def test_mixed_scores():
-    """Mix: erfuellt=1.0, teilweise=0.5, offen=0.0 → korrekte QB-Scores."""
-    items = [_make_item(1), _make_item(2), _make_item(3), _make_item(4)]
-    tree = [_make_aspect("QB1", items)]
-    # 2 erfuellt (2.0), 1 teilweise (0.5), 1 offen (0.0) → sum=2.5/4=0.625
-    answers = {1: "erfuellt", 2: "erfuellt", 3: "teilweise", 4: "offen"}
-
-    result = compute_scores(tree, answers)
-
-    assert result["qb_scores"]["QB1"]["score"] == pytest.approx(0.625, abs=0.001)
-    assert result["qb_scores"]["QB1"]["ampel"] == "gelb"
+def test_worst_case_C_is_rot_and_gap_relevant():
+    tree = [_aspect("QB1", [_item(1), _item(2), _item(3)])]
+    res = compute_scores(tree, {1: "A", 2: "C", 3: "A"})
+    qb = res["qb_scores"]["QB1"]
+    assert qb["worst"] == "C"
+    assert qb["ampel"] == "rot"
+    assert qb["counts"] == {"A": 2, "C": 1}
 
 
-def test_nicht_zutreffend_excluded_from_denominator():
-    """nicht_zutreffend-Items kommen NICHT in den Zähler/Nenner."""
-    # 2 erfuellt + 2 nicht_zutreffend → score = 2/2 = 1.0
-    items = [_make_item(1), _make_item(2), _make_item(3), _make_item(4)]
-    tree = [_make_aspect("QB1", items)]
-    answers = {
-        1: "erfuellt",
-        2: "erfuellt",
-        3: "nicht_zutreffend",
-        4: "nicht_zutreffend",
-    }
-
-    result = compute_scores(tree, answers)
-
-    assert result["qb_scores"]["QB1"]["score"] == 1.0
-    assert result["qb_scores"]["QB1"]["items_excluded"] == 2
-    assert result["total_excluded"] == 2
+def test_worst_case_D_dominates():
+    tree = [_aspect("QB1", [_item(1), _item(2)])]
+    res = compute_scores(tree, {1: "D", 2: "C"})
+    assert res["qb_scores"]["QB1"]["worst"] == "D"
+    assert res["qb_scores"]["QB1"]["ampel"] == "rot"
 
 
-def test_unanswered_counts_as_offen():
-    """Items ohne Antwort zählen als offen (0.0) und SIND im Nenner."""
-    items = [_make_item(1), _make_item(2)]
-    tree = [_make_aspect("QB1", items)]
-    # Nur Item 1 beantwortet (erfuellt), Item 2 nicht beantwortet → 1.0/2=0.5
-    answers = {1: "erfuellt"}
-
-    result = compute_scores(tree, answers)
-
-    assert result["qb_scores"]["QB1"]["score"] == pytest.approx(0.5, abs=0.001)
-    # Item 2 ist nicht in answers_map, also nicht "answered"
-    assert result["qb_scores"]["QB1"]["items_answered"] == 1
+def test_only_B_is_gelb():
+    tree = [_aspect("QB1", [_item(1), _item(2)])]
+    res = compute_scores(tree, {1: "A", 2: "B"})
+    assert res["qb_scores"]["QB1"]["worst"] == "B"
+    assert res["qb_scores"]["QB1"]["ampel"] == "gelb"
 
 
-def test_all_nicht_zutreffend_gives_na():
-    """Wenn alle Items eines QB nicht_zutreffend → Ampel n/a, Score None."""
-    items = [_make_item(1), _make_item(2)]
-    tree = [_make_aspect("QB2", items)]
-    answers = {1: "nicht_zutreffend", 2: "nicht_zutreffend"}
-
-    result = compute_scores(tree, answers)
-
-    assert result["qb_scores"]["QB2"]["score"] is None
-    assert result["qb_scores"]["QB2"]["ampel"] == "n/a"
+def test_offen_makes_incomplete_gelb():
+    tree = [_aspect("QB1", [_item(1), _item(2)])]
+    res = compute_scores(tree, {1: "A"})  # item 2 unbeantwortet → offen
+    qb = res["qb_scores"]["QB1"]
+    assert qb["vollstaendig"] is False
+    assert qb["ampel"] == "gelb"
+    assert qb["counts"]["offen"] == 1
 
 
-def test_multi_qb_overall_item_weighted():
-    """Gesamt-Score ist item-gewichtet über alle QBs."""
-    # QB1: 2 Items alle erfuellt → Beitrag 2.0 / 2
-    # QB2: 4 Items alle offen → Beitrag 0.0 / 4
-    # Gesamt: 2.0 / 6 ≈ 0.3333
-    items_qb1 = [_make_item(1), _make_item(2)]
-    items_qb2 = [_make_item(3), _make_item(4), _make_item(5), _make_item(6)]
+def test_entfaellt_excluded_from_assessable():
+    tree = [_aspect("QB1", [_item(1), _item(2), _item(3)])]
+    res = compute_scores(tree, {1: "A", 2: "entfaellt", 3: "entfaellt"})
+    qb = res["qb_scores"]["QB1"]
+    assert qb["items_excluded"] == 2
+    assert qb["score"] == 1.0  # 1 von 1 bewertbaren beantwortet
+    assert qb["worst"] == "A"
+
+
+def test_legacy_status_mapped_to_abcd():
+    """Alt-Assessments (erfuellt/teilweise/nicht_zutreffend) bleiben darstellbar."""
+    tree = [_aspect("QB1", [_item(1), _item(2), _item(3)])]
+    res = compute_scores(tree, {1: "erfuellt", 2: "teilweise", 3: "nicht_zutreffend"})
+    qb = res["qb_scores"]["QB1"]
+    assert qb["counts"].get("A") == 1
+    assert qb["counts"].get("B") == 1
+    assert qb["items_excluded"] == 1  # nicht_zutreffend → entfaellt
+    assert qb["worst"] == "B"
+
+
+# ── binär ────────────────────────────────────────────────────────────────────
+
+def test_binaer_all_ja_gruen():
+    tree = [_aspect("QB5", [_item(1), _item(2)], bewertungstyp="binaer")]
+    res = compute_scores(tree, {1: "ja", 2: "ja"})
+    qb = res["qb_scores"]["QB5"]
+    assert qb["bewertungstyp"] == "binaer"
+    assert qb["alle_ja"] is True
+    assert qb["ampel"] == "gruen"
+
+
+def test_binaer_one_nein_rot():
+    tree = [_aspect("QB5", [_item(1), _item(2)], bewertungstyp="binaer")]
+    res = compute_scores(tree, {1: "ja", 2: "nein"})
+    qb = res["qb_scores"]["QB5"]
+    assert qb["alle_ja"] is False
+    assert qb["worst"] == "nein"
+    assert qb["ampel"] == "rot"
+
+
+def test_binaer_tnz_excluded():
+    tree = [_aspect("QB5", [_item(1), _item(2)], bewertungstyp="binaer")]
+    res = compute_scores(tree, {1: "ja", 2: "tnz"})
+    assert res["qb_scores"]["QB5"]["items_excluded"] == 1
+    assert res["qb_scores"]["QB5"]["alle_ja"] is True
+
+
+# ── Freitext (QB4/1a, QB2/1b) ────────────────────────────────────────────────
+
+def test_freitext_no_score():
+    tree = [_aspect("QB4", [_item(1), _item(2)], bewertungstyp="freitext")]
+    res = compute_scores(tree, {1: "offen", 2: "offen"})
+    qb = res["qb_scores"]["QB4"]
+    assert qb["bewertungstyp"] == "freitext"
+    assert qb["score"] is None
+    assert qb["ampel"] == "n/a"
+
+
+# ── Gesamt ───────────────────────────────────────────────────────────────────
+
+def test_overall_progress_and_worst_ampel():
     tree = [
-        _make_aspect("QB1", items_qb1),
-        _make_aspect("QB2", items_qb2),
+        _aspect("QB1", [_item(1), _item(2)]),
+        _aspect("QB5", [_item(3), _item(4)], bewertungstyp="binaer"),
     ]
-    answers = {
-        1: "erfuellt",
-        2: "erfuellt",
-        3: "offen",
-        4: "offen",
-        5: "offen",
-        6: "offen",
-    }
-
-    result = compute_scores(tree, answers)
-
-    assert result["overall_score"] == pytest.approx(2.0 / 6, abs=0.001)
-    assert result["total_items"] == 6
-
-
-def test_all_items_na_gives_na_overall():
-    """Alle Items nicht_zutreffend → overall n/a."""
-    items = [_make_item(1)]
-    tree = [_make_aspect("QB1", items)]
-    answers = {1: "nicht_zutreffend"}
-
-    result = compute_scores(tree, answers)
-
-    assert result["overall_score"] is None
-    assert result["overall_ampel"] == "n/a"
-
-
-def test_green_threshold():
-    """Score >= 0.85 → gruen."""
-    items = [_make_item(i) for i in range(1, 21)]  # 20 Items
-    tree = [_make_aspect("QB1", items)]
-    # 17 erfuellt + 3 offen = 17/20 = 0.85
-    answers = {i: "erfuellt" for i in range(1, 18)}
-    for i in range(18, 21):
-        answers[i] = "offen"
-
-    result = compute_scores(tree, answers)
-
-    assert result["qb_scores"]["QB1"]["score"] == pytest.approx(0.85, abs=0.001)
-    assert result["qb_scores"]["QB1"]["ampel"] == "gruen"
-
-
-def test_yellow_threshold():
-    """Score >= 0.6 aber < 0.85 → gelb."""
-    items = [_make_item(i) for i in range(1, 11)]  # 10 Items
-    tree = [_make_aspect("QB1", items)]
-    # 6 erfuellt + 4 offen = 6/10 = 0.6 → gelb
-    answers = {i: "erfuellt" for i in range(1, 7)}
-    for i in range(7, 11):
-        answers[i] = "offen"
-
-    result = compute_scores(tree, answers)
-
-    assert result["qb_scores"]["QB1"]["score"] == pytest.approx(0.6, abs=0.001)
-    assert result["qb_scores"]["QB1"]["ampel"] == "gelb"
+    res = compute_scores(tree, {1: "A", 2: "A", 3: "ja", 4: "nein"})
+    # 4 bewertbar, 4 beantwortet → Fortschritt 1.0
+    assert res["overall_score"] == 1.0
+    # QB5 hat ein nein → overall rot
+    assert res["overall_ampel"] == "rot"
+    assert res["total_items"] == 4
 
 
 def test_empty_catalog():
-    """Leerer Katalog → overall None, n/a."""
-    result = compute_scores([], {})
-    assert result["overall_score"] is None
-    assert result["overall_ampel"] == "n/a"
-    assert result["total_items"] == 0
+    res = compute_scores([], {})
+    assert res["overall_score"] is None
+    assert res["overall_ampel"] == "n/a"
+    assert res["total_items"] == 0

@@ -18,21 +18,36 @@ from app.core.settings import settings
 from app.repositories import checklist_repository, readiness_repository
 from app.services import audit_service
 
-# Gewichte je Status
-_WEIGHTS: dict[str, float] = {
-    "erfuellt": 1.0,
-    "teilweise": 0.5,
-    "offen": 0.0,
-}
-_EXCLUDED_STATUS = "nicht_zutreffend"
+# QPR-Feinschliff: typ-bewusste Bewertung statt generischer Ampel.
+# A/B/C/D (personenbezogen), ja/nein/tnz (binär), Freitext (ohne Score).
+_ABCD_RANK = {"A": 0, "B": 1, "C": 2, "D": 3}
+_EXCLUDED = {"entfaellt", "nicht_zutreffend", "tnz"}
 
 
-def _ampel(score: float) -> str:
-    if score >= settings.readiness_green_threshold:
-        return "gruen"
-    if score >= settings.readiness_yellow_threshold:
+def _normalize_status(status: str | None, typ: str) -> str:
+    """Bildet (Alt-)Status auf die Buckets des jeweiligen Bewertungstyps ab.
+    Erlaubt, dass Alt-Assessments (erfuellt/teilweise/...) weiter dargestellt werden."""
+    if status is None:
+        return "offen"
+    if typ == "ABCD":
+        return {"erfuellt": "A", "teilweise": "B", "nicht_zutreffend": "entfaellt"}.get(status, status)
+    if typ == "binaer":
+        return {"erfuellt": "ja", "teilweise": "nein", "nicht_zutreffend": "tnz"}.get(status, status)
+    return status  # freitext
+
+
+def _ampel_from_abcd(worst: str | None, has_offen: bool) -> str:
+    """Übergangs-Ampel aus A/B/C/D (bis das Frontend in Welle 4 auf die
+    Verteilungs-Anzeige umgestellt ist). NICHT die amtliche Bewertung."""
+    if worst in ("C", "D"):
+        return "rot"
+    if worst == "B":
         return "gelb"
-    return "rot"
+    if has_offen:
+        return "gelb"
+    if worst == "A":
+        return "gruen"
+    return "n/a"
 
 
 def compute_scores(
@@ -55,76 +70,108 @@ def compute_scores(
           - total_answered: int
           - total_excluded: int
     """
-    # Sammle Items nach QB
+    # Items + Bewertungstyp je QB sammeln (Typ ist je QB einheitlich).
     qbs: dict[str, list] = {}
+    qb_typ: dict[str, str] = {}
     for aspect in catalog_tree:
         key = aspect.qb_key
-        if key not in qbs:
-            qbs[key] = []
+        qbs.setdefault(key, [])
+        qb_typ.setdefault(key, getattr(aspect, "bewertungstyp", "ABCD") or "ABCD")
         for item in aspect._items:
             qbs[key].append(item)
 
     qb_scores: dict[str, dict[str, Any]] = {}
-    overall_weight_sum = 0.0
-    overall_denom = 0
     total_items = 0
     total_answered = 0
     total_excluded = 0
+    # Übergangs-Gesamtfortschritt (NICHT als Qualitätsnote zu lesen).
+    overall_assessable = 0
+    overall_done = 0
 
     for qb_key, items in qbs.items():
-        weight_sum = 0.0
-        denom = 0
+        typ = qb_typ.get(qb_key, "ABCD")
+        counts: dict[str, int] = {}
         answered = 0
         excluded = 0
+        assessable = 0
 
         for item in items:
             total_items += 1
-            status = answers_by_item_id.get(item.id)
-
-            if status == _EXCLUDED_STATUS:
+            st = _normalize_status(answers_by_item_id.get(item.id), typ)
+            counts[st] = counts.get(st, 0) + 1
+            if st in _EXCLUDED:
                 excluded += 1
                 total_excluded += 1
-                continue  # nicht im Nenner
-
-            # offen (kein Status) oder bekannter Status
-            if status is not None:
+                continue
+            assessable += 1
+            if st != "offen":
                 answered += 1
                 total_answered += 1
-                weight = _WEIGHTS.get(status, 0.0)
-            else:
-                # Items ohne Antwort = offen (0.0), aber im Nenner
-                weight = 0.0
 
-            weight_sum += weight
-            denom += 1
+        has_offen = counts.get("offen", 0) > 0
+        overall_assessable += assessable
+        overall_done += answered
 
-        if denom == 0:
-            # Alle Items nicht zutreffend
+        if typ == "ABCD":
+            worst = None
+            for s in ("D", "C", "B", "A"):
+                if counts.get(s, 0) > 0:
+                    worst = s
+                    break
+            vollstaendig = assessable > 0 and not has_offen
             qb_scores[qb_key] = {
-                "score": None,
+                "bewertungstyp": "ABCD",
+                "counts": counts,
+                "worst": worst,
+                "vollstaendig": vollstaendig,
+                "ampel": _ampel_from_abcd(worst, has_offen),
+                "score": round(answered / assessable, 4) if assessable else None,
+                "items_total": len(items),
+                "items_answered": answered,
+                "items_excluded": excluded,
+            }
+        elif typ == "binaer":
+            nein = counts.get("nein", 0)
+            ja = counts.get("ja", 0)
+            alle_ja = ja > 0 and nein == 0 and not has_offen
+            ampel = "rot" if nein > 0 else ("gelb" if has_offen else ("gruen" if ja > 0 else "n/a"))
+            qb_scores[qb_key] = {
+                "bewertungstyp": "binaer",
+                "counts": counts,
+                "worst": "nein" if nein > 0 else None,
+                "vollstaendig": assessable > 0 and not has_offen,
+                "alle_ja": alle_ja,
+                "ampel": ampel,
+                "score": round(ja / assessable, 4) if assessable else None,
+                "items_total": len(items),
+                "items_answered": answered,
+                "items_excluded": excluded,
+            }
+        else:  # freitext (QB4/1a, QB2/1b) — kein Score
+            qb_scores[qb_key] = {
+                "bewertungstyp": "freitext",
+                "counts": counts,
+                "worst": None,
+                "vollstaendig": not has_offen,
                 "ampel": "n/a",
+                "score": None,
                 "items_total": len(items),
                 "items_answered": answered,
                 "items_excluded": excluded,
             }
-        else:
-            score = weight_sum / denom
-            qb_scores[qb_key] = {
-                "score": round(score, 4),
-                "ampel": _ampel(score),
-                "items_total": len(items),
-                "items_answered": answered,
-                "items_excluded": excluded,
-            }
-            overall_weight_sum += weight_sum
-            overall_denom += denom
 
-    if overall_denom == 0:
-        overall_score = None
-        overall_ampel = "n/a"
+    # Kein amtlicher Gesamtscore (Quelle belegt keine Aggregation). Übergangswert =
+    # reiner Selbsteinschätzungs-Fortschritt; overall_ampel transitional aus QB-Ampeln.
+    overall_score = round(overall_done / overall_assessable, 4) if overall_assessable else None
+    qb_ampeln = {v.get("ampel") for v in qb_scores.values()}
+    if "rot" in qb_ampeln:
+        overall_ampel = "rot"
+    elif "gelb" in qb_ampeln:
+        overall_ampel = "gelb"
+    elif "gruen" in qb_ampeln:
+        overall_ampel = "gruen"
     else:
-        overall_score = round(overall_weight_sum / overall_denom, 4)
-        overall_ampel = _ampel(overall_score)
+        overall_ampel = "n/a"
 
     return {
         "qb_scores": qb_scores,
@@ -183,24 +230,37 @@ def build_gaps(
 
     for aspect in catalog_tree:
         qb_key = aspect.qb_key
+        typ = getattr(aspect, "bewertungstyp", "ABCD") or "ABCD"
         for item in aspect._items:
-            status = answers_by_item_id.get(item.id)
-            # Lücke: offen, teilweise oder keine Antwort (nicht "erfuellt", nicht "nicht_zutreffend")
-            if status in ("offen", "teilweise") or status is None:
-                if qb_key not in gaps_by_qb:
-                    gaps_by_qb[qb_key] = []
-                answer = answers_map.get(item.id)
-                gaps_by_qb[qb_key].append({
-                    "item_id": item.id,
-                    "item_code": item.item_code,
-                    "text": item.text,
-                    "evidence_hint": item.evidence_hint,
-                    "status": status or "offen",
-                    "note": answer.note if answer else None,
-                    "aspect_code": aspect.aspect_code,
-                    "aspect_title": aspect.aspect_title,
-                    "answer_id": answer.id if answer else None,
-                })
+            raw = answers_by_item_id.get(item.id)
+            st = _normalize_status(raw, typ)
+            # Lücke je Bewertungstyp:
+            #   ABCD    → C/D/offen (B = Hinweis, kein Blocker; A/entfaellt nie)
+            #   binaer  → nein/offen (ja/tnz nie)
+            #   freitext→ offen (noch nicht bearbeitet)
+            if typ == "ABCD":
+                is_gap = st in ("C", "D", "offen")
+            elif typ == "binaer":
+                is_gap = st in ("nein", "offen")
+            else:
+                is_gap = st == "offen"
+            if not is_gap:
+                continue
+            gaps_by_qb.setdefault(qb_key, [])
+            answer = answers_map.get(item.id)
+            gaps_by_qb[qb_key].append({
+                "item_id": item.id,
+                "item_code": item.item_code,
+                "text": item.text,
+                "evidence_hint": item.evidence_hint,
+                "status": st,
+                "bewertungstyp": typ,
+                "negative_folgen": getattr(answer, "negative_folgen", None) if answer else None,
+                "note": answer.note if answer else None,
+                "aspect_code": aspect.aspect_code,
+                "aspect_title": aspect.aspect_title,
+                "answer_id": answer.id if answer else None,
+            })
 
     return {
         "assessment_id": assessment_id,
@@ -263,6 +323,7 @@ def upsert_answer(
     status: str,
     note: str | None,
     user_id: int,
+    negative_folgen: bool | None = None,
     ip_address: str | None = None,
     user_agent: str | None = None,
 ) -> "ReadinessAnswer":
@@ -276,6 +337,7 @@ def upsert_answer(
         status=status,
         note=note,
         user_id=user_id,
+        negative_folgen=negative_folgen,
     )
     audit_service.log(
         db,

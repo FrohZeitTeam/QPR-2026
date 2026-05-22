@@ -189,6 +189,7 @@ def upsert_answer(
         item_id=item_id,
         status=payload.status,
         note=payload.note,
+        negative_folgen=payload.negative_folgen,
         user_id=ctx.user.id,
         ip_address=ip,
         user_agent=ua,

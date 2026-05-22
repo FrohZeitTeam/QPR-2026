@@ -7,7 +7,12 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-AnswerStatus = Literal["erfuellt", "teilweise", "offen", "nicht_zutreffend"]
+# QPR-Feinschliff: A/B/C/D (personenbezogen), ja/nein/tnz (binär), entfaellt/offen
+# + Altwerte (für Alt-Assessments auf Version 2026.1).
+AnswerStatus = Literal[
+    "erfuellt", "teilweise", "offen", "nicht_zutreffend",
+    "A", "B", "C", "D", "entfaellt", "ja", "nein", "tnz",
+]
 AssessmentStatus = Literal["in_progress", "completed", "archived"]
 
 
@@ -24,6 +29,8 @@ class AssessmentCreateRequest(BaseModel):
 class AnswerUpsertRequest(BaseModel):
     status: AnswerStatus
     note: str | None = Field(default=None, max_length=5000)
+    # Bei C/D-Einstufung: bereits negative Folgen eingetreten? (→ D statt C)
+    negative_folgen: bool | None = None
 
 
 class EvidenceLinkRequest(BaseModel):
@@ -56,6 +63,7 @@ class AnswerResponse(BaseModel):
     item_id: int
     status: str
     note: str | None
+    negative_folgen: bool | None = None
     answered_by_user_id: int | None
     answered_at: datetime | None
     created_at: datetime
@@ -68,6 +76,12 @@ class QbScoreDetail(BaseModel):
     items_total: int
     items_answered: int
     items_excluded: int
+    # QPR-Feinschliff (Welle 2): typ-bewusste Bewertung
+    bewertungstyp: str = "ABCD"          # ABCD | binaer | freitext
+    counts: dict[str, int] = {}          # Verteilung der Status
+    worst: str | None = None             # schlechtester Status (handlungsleitend)
+    vollstaendig: bool = False           # keine offenen Aspekte
+    alle_ja: bool | None = None          # nur binär
 
 
 class AssessmentDetailResponse(BaseModel):
@@ -105,6 +119,8 @@ class GapItem(BaseModel):
     aspect_code: str
     aspect_title: str
     answer_id: int | None
+    bewertungstyp: str = "ABCD"
+    negative_folgen: bool | None = None
 
 
 class GapsResponse(BaseModel):

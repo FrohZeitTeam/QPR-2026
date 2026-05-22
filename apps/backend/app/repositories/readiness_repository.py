@@ -108,6 +108,7 @@ def upsert_answer(
     status: str,
     note: str | None,
     user_id: int | None,
+    negative_folgen: bool | None = None,
 ) -> ReadinessAnswer:
     """Erstellt oder aktualisiert eine Antwort (uq_answer_assessment_item)."""
     existing = (
@@ -122,6 +123,7 @@ def upsert_answer(
     if existing is not None:
         existing.status = status
         existing.note = note
+        existing.negative_folgen = negative_folgen
         existing.answered_by_user_id = user_id
         existing.answered_at = now
         existing.updated_at = now
@@ -135,6 +137,7 @@ def upsert_answer(
         item_id=item_id,
         status=status,
         note=note,
+        negative_folgen=negative_folgen,
         answered_by_user_id=user_id,
         answered_at=now,
     )
