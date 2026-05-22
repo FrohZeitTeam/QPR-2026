@@ -1056,6 +1056,26 @@ export default function KontoPage() {
     ? ["inhaber", "qmb", "pflegekraft"]
     : ["qmb", "pflegekraft"];
 
+  // ── Tab-Navigation (statt langer Scroll-Seite) ──────────────────────────────
+  const kontoTabs: { key: string; label: string }[] = [
+    { key: "profil", label: "Profil & Sicherheit" },
+    { key: "organisation", label: "Organisation" },
+    { key: "abo", label: "Abo & Tarif" },
+    ...(canManageMembers ? [{ key: "team", label: "Mitglieder" }] : []),
+    { key: "recht", label: "Recht & Daten" },
+  ];
+  const [tab, setTab] = useState<string>("profil");
+  useEffect(() => {
+    function applyHash() {
+      const h = window.location.hash.replace("#", "");
+      if (h === "vereinbarungen") setTab("recht");
+      else if (h === "abo") setTab("abo");
+    }
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
+
   // Leitung-Label abhängig von pruefteil
   const leitungLabel =
     org?.pruefteil === "1b"
@@ -1074,13 +1094,38 @@ export default function KontoPage() {
         }
       />
 
-      <div className="space-y-6">
-      {/* AVV-Gate-Banner */}
+      {/* AVV-Gate-Banner — bereichsübergreifend sichtbar */}
       {org && !org.avv_accepted && (
-        <AvvGateBanner avvAccepted={false} anchorHref="#vereinbarungen" />
+        <div className="mb-4">
+          <AvvGateBanner avvAccepted={false} anchorHref="#vereinbarungen" />
+        </div>
       )}
 
+      {/* Tab-Navigation statt langer Scroll-Seite */}
+      <nav
+        className="mb-6 flex flex-wrap gap-1 border-b border-gray-200"
+        aria-label="Konto-Bereiche"
+      >
+        {kontoTabs.map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            onClick={() => setTab(t.key)}
+            aria-current={tab === t.key ? "page" : undefined}
+            className={`-mb-px px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+              tab === t.key
+                ? "border-cta text-petrol-800"
+                : "border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="space-y-6">
       {/* ── Profil ── */}
+      {tab === "profil" && (
       <Section title="Mein Profil">
         <form onSubmit={handleProfileSave} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1114,9 +1159,10 @@ export default function KontoPage() {
           </div>
         </form>
       </Section>
+      )}
 
       {/* ── Organisation ── */}
-      {!loadingOrg && org && (
+      {tab === "organisation" && !loadingOrg && org && (
         <Section title="Organisation">
           <form onSubmit={handleOrgSave} className="space-y-6">
 
@@ -1482,26 +1528,28 @@ export default function KontoPage() {
       )}
 
       {/* ── Abo & Abrechnung ── */}
+      {tab === "abo" && (
       <Section id="abo" title="Abo & Abrechnung">
         <BillingSection isInhaber={isInhaber} />
       </Section>
+      )}
 
       {/* ── E-Mail-Benachrichtigungen ── */}
-      {!loadingOrg && org && (
+      {tab === "abo" && !loadingOrg && org && (
         <Section title="E-Mail-Benachrichtigungen">
           <EmailPrefsToggle initialOptOut={org.lifecycle_opt_out ?? false} />
         </Section>
       )}
 
       {/* ── Tarif & Funktionen ── */}
-      {!loadingOrg && org && (
+      {tab === "abo" && !loadingOrg && org && (
         <Section title="Tarif & Funktionen">
           <TarifMatrix org={org} />
         </Section>
       )}
 
       {/* ── Stammdaten-Import (Pflegesoftware) — Capability: integration ── */}
-      {isInhaber && (
+      {tab === "recht" && isInhaber && (
         <Section title="Stammdaten-Import (Pflegesoftware)">
           {hasCapability(org, "integration") ? (
             <StammdatenImportSection
@@ -1521,6 +1569,7 @@ export default function KontoPage() {
       )}
 
       {/* ── Rechtliche Vereinbarungen ── */}
+      {tab === "recht" && (
       <Section id="vereinbarungen" title="Rechtliche Vereinbarungen">
         <p className="text-sm text-gray-500 mb-4">
           Für den rechtskonformen Betrieb sind die folgenden Vereinbarungen erforderlich.
@@ -1532,9 +1581,10 @@ export default function KontoPage() {
         </p>
         <AgreementsSection isInhaber={isInhaber} />
       </Section>
+      )}
 
       {/* ── Mitglieder ── */}
-      {canManageMembers && (
+      {tab === "team" && canManageMembers && (
         <Section title="Mitglieder">
           {members.length === 0 ? (
             <p className="text-sm text-gray-500 mb-5">Keine weiteren Mitglieder.</p>
@@ -1632,11 +1682,14 @@ export default function KontoPage() {
       )}
 
       {/* ── Passwort ändern ── */}
+      {tab === "profil" && (
       <Section title="Passwort ändern">
         <PasswordChangeSection />
       </Section>
+      )}
 
       {/* ── Datenschutz ── */}
+      {tab === "recht" && (
       <Section title="Datenschutz">
         <div className="space-y-5">
           <div>
@@ -1726,6 +1779,7 @@ export default function KontoPage() {
           )}
         </div>
       </Section>
+      )}
       </div>
     </div>
   );
