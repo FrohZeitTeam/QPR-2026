@@ -104,6 +104,7 @@ class GapItem(BaseModel):
     note: str | None
     aspect_code: str
     aspect_title: str
+    answer_id: int | None
 
 
 class GapsResponse(BaseModel):

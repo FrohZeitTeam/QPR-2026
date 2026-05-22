@@ -26,6 +26,11 @@ interface GapTemplateActionsProps {
   qbKey: string;
   /** Assessment-ID aus der Route — wird beim Generieren mitgeschickt. */
   assessmentId: number;
+  /**
+   * Optional: answer_id, falls die Gaps-API diese künftig pro Lücke liefert.
+   * Wenn vorhanden, wird der Entwurf direkt als Nachweis an die Antwort verknüpft.
+   */
+  answerId?: number | null;
 }
 
 // ─── Fehlertext ───────────────────────────────────────────────────────────────
@@ -45,6 +50,7 @@ function friendlyError(err: unknown): string {
 interface ExtraFieldsFormProps {
   template: GeneratorTemplate;
   assessmentId: number;
+  answerId?: number | null;
   onSuccess: () => void;
   onCancel: () => void;
 }
@@ -52,6 +58,7 @@ interface ExtraFieldsFormProps {
 function ExtraFieldsForm({
   template,
   assessmentId,
+  answerId,
   onSuccess,
   onCancel,
 }: ExtraFieldsFormProps) {
@@ -79,6 +86,7 @@ function ExtraFieldsForm({
           template_id: template.id,
           context: Object.keys(context).length > 0 ? context : undefined,
           assessment_id: assessmentId,
+          ...(answerId != null ? { answer_id: answerId } : {}),
         }),
       });
       onSuccess();
@@ -146,9 +154,10 @@ function ExtraFieldsForm({
 interface TemplateActionItemProps {
   template: GeneratorTemplate;
   assessmentId: number;
+  answerId?: number | null;
 }
 
-function TemplateActionItem({ template, assessmentId }: TemplateActionItemProps) {
+function TemplateActionItem({ template, assessmentId, answerId }: TemplateActionItemProps) {
   const [expanded, setExpanded] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -168,6 +177,7 @@ function TemplateActionItem({ template, assessmentId }: TemplateActionItemProps)
         body: JSON.stringify({
           template_id: template.id,
           assessment_id: assessmentId,
+          ...(answerId != null ? { answer_id: answerId } : {}),
         }),
       });
       setSuccess(true);
@@ -275,6 +285,7 @@ function TemplateActionItem({ template, assessmentId }: TemplateActionItemProps)
         <ExtraFieldsForm
           template={template}
           assessmentId={assessmentId}
+          answerId={answerId}
           onSuccess={handleSuccess}
           onCancel={() => setExpanded(false)}
         />
@@ -285,7 +296,7 @@ function TemplateActionItem({ template, assessmentId }: TemplateActionItemProps)
 
 // ─── GapTemplateActions ───────────────────────────────────────────────────────
 
-export function GapTemplateActions({ qbKey, assessmentId }: GapTemplateActionsProps) {
+export function GapTemplateActions({ qbKey, assessmentId, answerId }: GapTemplateActionsProps) {
   const [templates, setTemplates] = useState<GeneratorTemplate[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -413,6 +424,7 @@ export function GapTemplateActions({ qbKey, assessmentId }: GapTemplateActionsPr
                   key={tpl.id}
                   template={tpl}
                   assessmentId={assessmentId}
+                  answerId={answerId}
                 />
               ))}
             </div>

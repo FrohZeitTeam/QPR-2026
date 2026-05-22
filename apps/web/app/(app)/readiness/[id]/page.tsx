@@ -11,6 +11,7 @@ import type {
   CatalogTree,
   AssessmentDetail,
   AnswerStatus,
+  AnswerResponse,
   AmpelValue,
   CatalogAspect,
 } from "@/lib/types";
@@ -44,9 +45,9 @@ export default function AssessmentDetailPage() {
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
-  // Answer map: itemId → {status, note}
+  // Answer map: itemId → {id, status, note}
   const [answers, setAnswers] = useState<
-    Map<number, { status: AnswerStatus; note: string }>
+    Map<number, { id: number; status: AnswerStatus; note: string }>
   >(new Map());
 
   // Load catalog + assessment detail
@@ -66,9 +67,10 @@ export default function AssessmentDetailPage() {
       setDetail(det);
 
       // Build answer map
-      const map = new Map<number, { status: AnswerStatus; note: string }>();
+      const map = new Map<number, { id: number; status: AnswerStatus; note: string }>();
       for (const ans of det.answers) {
         map.set(ans.item_id, {
+          id: ans.id,
           status: ans.status as AnswerStatus,
           note: ans.note ?? "",
         });
@@ -132,22 +134,31 @@ export default function AssessmentDetailPage() {
   const handleSave = useCallback(
     async (itemId: number, status: AnswerStatus, note: string) => {
       // Optimistic update — merke den vorherigen Stand für Rollback bei Fehler.
-      let previous: { status: AnswerStatus; note: string } | undefined;
+      let previous: { id: number; status: AnswerStatus; note: string } | undefined;
       setAnswers((prev) => {
         previous = prev.get(itemId);
         const next = new Map(prev);
-        next.set(itemId, { status, note });
+        // Preserve existing answer id if available; will be updated after response
+        next.set(itemId, { id: previous?.id ?? 0, status, note });
         return next;
       });
 
       try {
-        await apiFetch(
+        const saved = await apiFetch<AnswerResponse>(
           `/api/readiness/assessments/${assessmentId}/answers/${itemId}`,
           {
             method: "PUT",
             body: JSON.stringify({ status, note: note || null }),
           }
         );
+        // Store the real answer id returned by the backend
+        setAnswers((prev) => {
+          const cur = prev.get(itemId);
+          if (!cur) return prev;
+          const next = new Map(prev);
+          next.set(itemId, { id: saved.id, status: cur.status, note: cur.note });
+          return next;
+        });
       } catch (e) {
         // Rollback auf den persistierten Stand, damit UI und Backend nicht
         // auseinanderlaufen. Fehler weiterreichen, damit ItemRow ihn anzeigt.
@@ -428,6 +439,9 @@ export default function AssessmentDetailPage() {
                       item={item}
                       currentStatus={ans?.status ?? null}
                       currentNote={ans?.note ?? null}
+                      answerId={ans?.id && ans.id > 0 ? ans.id : null}
+                      assessmentId={assessmentId}
+                      qbKey={aspect.qb_key}
                       disabled={isCompleted}
                       onSave={handleSave}
                     />

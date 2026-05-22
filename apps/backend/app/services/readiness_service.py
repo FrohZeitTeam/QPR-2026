@@ -199,6 +199,7 @@ def build_gaps(
                     "note": answer.note if answer else None,
                     "aspect_code": aspect.aspect_code,
                     "aspect_title": aspect.aspect_title,
+                    "answer_id": answer.id if answer else None,
                 })
 
     return {

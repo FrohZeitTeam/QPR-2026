@@ -232,6 +232,57 @@ class TestGaps:
         ]
         assert item_id not in all_gap_ids
 
+    def test_gaps_answered_item_has_answer_id(self, seeded_client):
+        """Beantwortetes Lücken-Item (Status 'offen') enthält die korrekte answer_id."""
+        resp = seeded_client.post("/api/readiness/assessments", json={})
+        assessment_id = resp.json()["id"]
+
+        catalog_resp = seeded_client.get("/api/catalog/active")
+        item_id = catalog_resp.json()["aspects"][0]["items"][0]["id"]
+
+        # Item mit Status "offen" beantworten — bleibt eine Lücke, hat aber eine answer_id
+        answer_resp = seeded_client.put(
+            f"/api/readiness/assessments/{assessment_id}/answers/{item_id}",
+            json={"status": "offen"},
+        )
+        assert answer_resp.status_code == 200, answer_resp.text
+        expected_answer_id = answer_resp.json()["id"]
+
+        gaps_resp = seeded_client.get(f"/api/readiness/assessments/{assessment_id}/gaps")
+        assert gaps_resp.status_code == 200, gaps_resp.text
+        body = gaps_resp.json()
+
+        all_gaps = [
+            g
+            for gaps in body["gaps_by_qb"].values()
+            for g in gaps
+        ]
+        matching = [g for g in all_gaps if g["item_id"] == item_id]
+        assert len(matching) == 1, "Das beantwortete Item muss genau einmal in den Gaps erscheinen"
+        assert matching[0]["answer_id"] == expected_answer_id
+
+    def test_gaps_unanswered_item_has_null_answer_id(self, seeded_client):
+        """Unbeantwortetes Lücken-Item hat answer_id == null."""
+        resp = seeded_client.post("/api/readiness/assessments", json={})
+        assessment_id = resp.json()["id"]
+
+        gaps_resp = seeded_client.get(f"/api/readiness/assessments/{assessment_id}/gaps")
+        assert gaps_resp.status_code == 200, gaps_resp.text
+        body = gaps_resp.json()
+
+        all_gaps = [
+            g
+            for gaps in body["gaps_by_qb"].values()
+            for g in gaps
+        ]
+        assert len(all_gaps) > 0, "Leeres Assessment muss Lücken haben"
+        # Alle Items sind unbeantwortet → answer_id muss None sein
+        for gap in all_gaps:
+            assert gap["answer_id"] is None, (
+                f"Item {gap['item_id']} hat keine Antwort, answer_id muss None sein, "
+                f"ist aber {gap['answer_id']!r}"
+            )
+
 
 # ─── Complete ─────────────────────────────────────────────────────────────────
 

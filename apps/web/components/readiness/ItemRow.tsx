@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { CatalogItem, AnswerStatus } from "@/lib/types";
 import { StatusSelector } from "./StatusSelector";
+import { ItemTemplateActions } from "./ItemTemplateActions";
 
 // ─── Save indicator ───────────────────────────────────────────────────────────
 
@@ -37,6 +38,12 @@ interface ItemRowProps {
   item: CatalogItem;
   currentStatus: AnswerStatus | null;
   currentNote: string | null;
+  /** ID der gespeicherten Antwort (aus AssessmentDetail oder PUT-Response). */
+  answerId?: number | null;
+  /** Assessment-ID — wird an ItemTemplateActions weitergegeben. */
+  assessmentId?: number;
+  /** QB-Schlüssel des Aspekts — dient als Template-Filter. */
+  qbKey?: string;
   disabled?: boolean;
   onSave: (itemId: number, status: AnswerStatus, note: string) => Promise<void>;
 }
@@ -47,6 +54,9 @@ export function ItemRow({
   item,
   currentStatus,
   currentNote,
+  answerId = null,
+  assessmentId,
+  qbKey,
   disabled,
   onSave,
 }: ItemRowProps) {
@@ -102,6 +112,12 @@ export function ItemRow({
   // evidence_hint soll automatisch sichtbar sein, wenn der Status noch nicht erfüllt ist
   const showEvidenceInline =
     item.evidence_hint && (status === "offen" || status === "teilweise" || status === null);
+  // Template-Aktion: nur bei offenem/teilweisem Status und wenn QB + Assessment bekannt
+  const showTemplateActions =
+    !disabled &&
+    assessmentId !== undefined &&
+    qbKey !== undefined &&
+    (status === "offen" || status === "teilweise" || status === null);
 
   return (
     <div
@@ -172,6 +188,15 @@ export function ItemRow({
             className="w-full text-xs text-gray-700 border border-gray-200 rounded px-2.5 py-1.5 resize-none focus:outline-none focus:ring-1 focus:ring-[#2E86C1] placeholder:text-gray-400 disabled:opacity-50"
           />
         </div>
+      )}
+
+      {/* Template-Aktionen: Entwurf als Nachweis erzeugen */}
+      {showTemplateActions && (
+        <ItemTemplateActions
+          qbKey={qbKey!}
+          assessmentId={assessmentId!}
+          answerId={answerId}
+        />
       )}
     </div>
   );

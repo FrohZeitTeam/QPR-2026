@@ -55,6 +55,13 @@ class Settings(BaseSettings):
     readiness_green_threshold: float = 0.85
     readiness_yellow_threshold: float = 0.6
 
+    # Aufbewahrungsfristen (Art. 5 Abs. 1 lit. e DSGVO / Datensparsamkeit).
+    # Refresh-Tokens: Tokens, deren revoked_at älter als dieser Wert ist,
+    # werden hard-gelöscht (zusätzlich zu abgelaufenen Tokens).
+    refresh_token_retention_days: int = 90
+    # Soft-gelöschte Dokumente werden nach dieser Frist physisch entfernt.
+    soft_delete_retention_days: int = 365
+
     # Dokument-Storage (lokales FS; S3-Key für spätere Migration)
     storage_dir: str = "./storage"
 
