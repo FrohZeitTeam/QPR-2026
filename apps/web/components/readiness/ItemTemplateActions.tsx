@@ -17,7 +17,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { apiFetch, ApiRequestError } from "@/lib/api";
+import { apiFetch, apiUrl, ApiRequestError } from "@/lib/api";
 import type { Document, GeneratorTemplate } from "@/lib/types";
 import { DOC_TYPE_LABELS } from "@/components/documents/constants";
 import { ClassificationBadge } from "@/components/documents/ClassificationBadge";
@@ -45,7 +45,7 @@ interface ExtraFieldsFormProps {
   template: GeneratorTemplate;
   assessmentId: number;
   answerId: number | null;
-  onSuccess: () => void;
+  onSuccess: (doc: Document) => void;
   onCancel: () => void;
 }
 
@@ -74,7 +74,7 @@ function ExtraFieldsForm({
       const context: Record<string, string> = Object.fromEntries(
         Object.entries(values).filter(([, v]) => v.trim() !== "")
       );
-      await apiFetch<Document>("/api/generator/generate", {
+      const doc = await apiFetch<Document>("/api/generator/generate", {
         method: "POST",
         body: JSON.stringify({
           template_id: template.id,
@@ -83,7 +83,7 @@ function ExtraFieldsForm({
           ...(answerId !== null ? { answer_id: answerId } : {}),
         }),
       });
-      onSuccess();
+      onSuccess(doc);
     } catch (err) {
       setError(friendlyGeneratorError(err));
     } finally {
@@ -156,6 +156,7 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [createdDoc, setCreatedDoc] = useState<Document | null>(null);
 
   const hasExtraFields = template.extra_fields.length > 0;
   const docTypeLabel = DOC_TYPE_LABELS[template.doc_type] ?? template.doc_type;
@@ -165,7 +166,7 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
     setError(null);
     setSuccess(false);
     try {
-      await apiFetch<Document>("/api/generator/generate", {
+      const doc = await apiFetch<Document>("/api/generator/generate", {
         method: "POST",
         body: JSON.stringify({
           template_id: template.id,
@@ -173,6 +174,7 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
           ...(answerId !== null ? { answer_id: answerId } : {}),
         }),
       });
+      setCreatedDoc(doc);
       setSuccess(true);
     } catch (err) {
       setError(friendlyGeneratorError(err));
@@ -181,7 +183,8 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
     }
   }
 
-  function handleSuccess() {
+  function handleSuccess(doc: Document) {
+    setCreatedDoc(doc);
     setSuccess(true);
     setExpanded(false);
   }
@@ -249,15 +252,36 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
           <p className="text-green-700">
             Bitte prüfen Sie den Entwurf fachlich vor der Verwendung (ENTWURF).
           </p>
-          <Link
-            href="/dokumente"
-            className="inline-flex items-center gap-1 text-petrol-700 font-medium hover:underline"
-          >
-            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-            Zur Prüfungsmappe
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 pt-0.5">
+            {createdDoc && (
+              <button
+                type="button"
+                onClick={() =>
+                  window.open(
+                    apiUrl(`/api/documents/${createdDoc.id}/render`),
+                    "_blank",
+                    "noopener,noreferrer"
+                  )
+                }
+                className="inline-flex items-center gap-1 text-petrol-700 font-medium hover:underline"
+              >
+                <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                PDF ansehen
+              </button>
+            )}
+            <Link
+              href="/dokumente"
+              className="inline-flex items-center gap-1 text-petrol-700 font-medium hover:underline"
+            >
+              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+              Zur Prüfungsmappe
+            </Link>
+          </div>
         </div>
       )}
 
