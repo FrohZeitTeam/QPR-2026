@@ -11,6 +11,7 @@ Vorlage: pruefungsmappe_service.py
 from __future__ import annotations
 
 import io
+import textwrap
 from datetime import date, datetime
 
 from reportlab.lib import colors
@@ -28,19 +29,68 @@ MARGIN_LEFT = 2.5 * cm
 MARGIN_RIGHT = 2.5 * cm
 CONTENT_WIDTH = PAGE_W - MARGIN_LEFT - MARGIN_RIGHT
 
-_AMPEL_COLORS = {
-    "gruen": colors.HexColor("#2E7D32"),
-    "gelb": colors.HexColor("#F9A825"),
-    "rot": colors.HexColor("#C62828"),
-    "n/a": colors.grey,
+# Farb-/Label-Zuordnung je (typ-normalisiertem) Item-Status.
+_STATUS_COLORS = {
+    "A": colors.HexColor("#2E7D32"),
+    "B": colors.HexColor("#F9A825"),
+    "C": colors.HexColor("#EF6C00"),
+    "D": colors.HexColor("#C62828"),
+    "ja": colors.HexColor("#2E7D32"),
+    "nein": colors.HexColor("#C62828"),
+    "bearbeitet": colors.HexColor("#2E7D32"),
+    "offen": colors.HexColor("#9E9E9E"),
+    "entfaellt": colors.grey,
+    "tnz": colors.grey,
 }
 
 _STATUS_LABELS = {
-    "erfuellt": "erfüllt",
-    "teilweise": "teilweise",
-    "offen": "offen",
-    "nicht_zutreffend": "n. zutr.",
+    "A": "A", "B": "B", "C": "C", "D": "D",
+    "ja": "ja", "nein": "nein", "tnz": "trifft n. zu",
+    "bearbeitet": "bearbeitet", "offen": "offen", "entfaellt": "entfällt",
+    # Alt-Werte (2026.1-Assessments)
+    "erfuellt": "erfüllt", "teilweise": "teilweise", "nicht_zutreffend": "n. zutr.",
 }
+
+# Reihenfolge für die Verteilungs-Anzeige je Bewertungstyp.
+_DIST_ORDER = {
+    "ABCD": ["A", "B", "C", "D", "offen", "entfaellt"],
+    "binaer": ["ja", "nein", "offen", "tnz"],
+    "freitext": ["bearbeitet", "offen", "entfaellt"],
+}
+
+DISCLAIMER = (
+    "Selbsteinschätzung — keine MD-Bewertung. Dieser Report dokumentiert Ihren "
+    "Vorbereitungsstand. Die verbindliche A/B/C/D-Bewertung trifft der Medizinische "
+    "Dienst anhand einer Stichprobe versorgter Personen vor Ort."
+)
+
+
+def _normalize_for_display(status: str | None, typ: str) -> str:
+    """Spiegelt readiness_service._normalize_status für die Anzeige (ohne Import-Zyklus-Risiko)."""
+    if status is None:
+        return "offen"
+    if typ == "ABCD":
+        return {"erfuellt": "A", "teilweise": "B", "nicht_zutreffend": "entfaellt"}.get(status, status)
+    if typ == "binaer":
+        return {"erfuellt": "ja", "teilweise": "nein", "nicht_zutreffend": "tnz"}.get(status, status)
+    if status in ("erfuellt", "teilweise"):  # freitext: Alt-Status → bearbeitet
+        return "bearbeitet"
+    return status
+
+
+def _distribution_text(qb_data: dict) -> str:
+    """Baut z. B. „3× A · 1× C · 2× offen" aus qb_scores[*].counts."""
+    counts = qb_data.get("counts") or {}
+    typ = qb_data.get("bewertungstyp", "ABCD")
+    order = _DIST_ORDER.get(typ, [])
+    parts = [
+        f"{counts[k]}× {_STATUS_LABELS.get(k, k)}"
+        for k in order
+        if counts.get(k, 0) > 0
+    ]
+    # unbekannte Buckets (z. B. Alt-Status) anhängen
+    parts += [f"{n}× {_STATUS_LABELS.get(k, k)}" for k, n in counts.items() if k not in order and n > 0]
+    return " · ".join(parts) if parts else "noch nicht bearbeitet"
 
 
 def _draw_footer(c: canvas.Canvas, page_num: int) -> None:
@@ -58,14 +108,6 @@ def _truncate(text: str, max_len: int = 65) -> str:
     if len(text) <= max_len:
         return text
     return text[: max_len - 1] + "…"
-
-
-def _ampel_label(ampel: str, score: float | None) -> str:
-    if ampel == "n/a":
-        return "n/a (alle nicht zutreffend)"
-    pct = f"{score * 100:.1f}%" if score is not None else "–"
-    labels = {"gruen": "Grün", "gelb": "Gelb", "rot": "Rot"}
-    return f"{labels.get(ampel, ampel)} ({pct})"
 
 
 def build_report_pdf(
@@ -116,22 +158,33 @@ def build_report_pdf(
         f"Erstellt am: {datetime.utcnow().strftime('%d.%m.%Y %H:%M')} UTC",
     )
 
-    # Gesamt-Ampel auf Deckblatt
+    # Gesamt-Fortschritt auf Deckblatt (KEINE Bewertungsnote — reiner Bearbeitungsstand)
     overall_score = scores["overall_score"]
-    overall_ampel = scores["overall_ampel"]
-    ampel_col = _AMPEL_COLORS.get(overall_ampel, colors.grey)
+    pct = f"{overall_score * 100:.0f}%" if overall_score is not None else "–"
     c.setFont("Helvetica-Bold", 13)
     c.setFillColor(colors.black)
-    c.drawString(MARGIN_LEFT, PAGE_H - 7.0 * cm, "Gesamt-Readiness:")
-    c.setFillColor(ampel_col)
-    c.drawString(
-        MARGIN_LEFT + 5.5 * cm,
-        PAGE_H - 7.0 * cm,
-        _ampel_label(overall_ampel, overall_score),
-    )
+    c.drawString(MARGIN_LEFT, PAGE_H - 7.0 * cm, "Selbsteinschätzungs-Fortschritt:")
+    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.drawString(MARGIN_LEFT + 6.5 * cm, PAGE_H - 7.0 * cm, pct)
+
+    # Disclaimer-Box (prominent, da Self-Assessment ≠ amtliche Prüfung)
+    box_y = PAGE_H - 9.6 * cm
+    c.setFillColor(colors.HexColor("#FFF8E1"))
+    c.setStrokeColor(colors.HexColor("#F9A825"))
+    c.setLineWidth(0.8)
+    c.roundRect(MARGIN_LEFT, box_y, CONTENT_WIDTH, 1.9 * cm, 4, stroke=1, fill=1)
+    c.setFillColor(colors.HexColor("#8D6E00"))
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(MARGIN_LEFT + 0.4 * cm, box_y + 1.45 * cm, "Hinweis")
+    c.setFont("Helvetica", 8)
+    text_obj = c.beginText(MARGIN_LEFT + 0.4 * cm, box_y + 1.05 * cm)
+    text_obj.setLeading(11)
+    for line in textwrap.wrap(DISCLAIMER, width=105):
+        text_obj.textLine(line)
+    c.drawText(text_obj)
 
     # Trennlinie
-    y = PAGE_H - 7.8 * cm
+    y = PAGE_H - 10.4 * cm
     c.setStrokeColor(colors.HexColor("#1A3A5C"))
     c.setLineWidth(1.5)
     c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
@@ -160,8 +213,8 @@ def build_report_pdf(
     for qb_key in sorted(aspects_by_qb.keys()):
         aspects = aspects_by_qb[qb_key]
         qb_score_data = scores["qb_scores"].get(qb_key, {})
-        qb_score = qb_score_data.get("score")
-        qb_ampel = qb_score_data.get("ampel", "n/a")
+        qb_typ = qb_score_data.get("bewertungstyp", "ABCD")
+        qb_worst = qb_score_data.get("worst")
         qb_title = aspects[0].qb_title if aspects else qb_key
 
         y = PAGE_H - 2.5 * cm
@@ -169,16 +222,26 @@ def build_report_pdf(
         # QB-Header
         c.setFont("Helvetica-Bold", 13)
         c.setFillColor(colors.HexColor("#1A3A5C"))
-        c.drawString(MARGIN_LEFT, y, f"{qb_key}: {qb_title}")
+        c.drawString(MARGIN_LEFT, y, f"{qb_key}: {_truncate(qb_title, 70)}")
         y -= 0.6 * cm
 
-        # Ampel
-        ampel_col = _AMPEL_COLORS.get(qb_ampel, colors.grey)
-        c.setFont("Helvetica-Bold", 11)
+        # Verteilung statt Ampel-Prozent (typ-bewusst)
+        c.setFont("Helvetica-Bold", 10)
         c.setFillColor(colors.black)
-        c.drawString(MARGIN_LEFT, y, "Status:")
-        c.setFillColor(ampel_col)
-        c.drawString(MARGIN_LEFT + 2.0 * cm, y, _ampel_label(qb_ampel, qb_score))
+        if qb_typ == "freitext":
+            label = "Bearbeitung:"
+        elif qb_typ == "binaer":
+            label = "Erfüllung:"
+        else:
+            label = "Verteilung:"
+        c.drawString(MARGIN_LEFT, y, label)
+        c.setFont("Helvetica", 10)
+        worst_col = _STATUS_COLORS.get(qb_worst, colors.black) if qb_worst else colors.black
+        c.setFillColor(worst_col)
+        dist = _distribution_text(qb_score_data)
+        if qb_worst:
+            dist += f"   (kritischster Punkt: {_STATUS_LABELS.get(qb_worst, qb_worst)})"
+        c.drawString(MARGIN_LEFT + 2.3 * cm, y, _truncate(dist, 78))
         y -= 0.4 * cm
 
         # Trennlinie
@@ -200,6 +263,7 @@ def build_report_pdf(
 
         # Items
         for aspect in aspects:
+            aspect_typ = getattr(aspect, "bewertungstyp", "ABCD") or "ABCD"
             for item in aspect._items:
                 if y < 3.5 * cm:
                     _draw_footer(c, page_num)
@@ -207,18 +271,10 @@ def build_report_pdf(
                     page_num += 1
                     y = PAGE_H - 2.5 * cm
 
-                item_status = answers_by_item_id.get(item.id)
-                status_label = _STATUS_LABELS.get(item_status or "offen", item_status or "offen")
-
-                # Status-Farbe
-                if item_status == "erfuellt":
-                    st_color = _AMPEL_COLORS["gruen"]
-                elif item_status == "teilweise":
-                    st_color = _AMPEL_COLORS["gelb"]
-                elif item_status == "nicht_zutreffend":
-                    st_color = colors.grey
-                else:
-                    st_color = _AMPEL_COLORS["rot"]
+                raw_status = answers_by_item_id.get(item.id)
+                disp = _normalize_for_display(raw_status, aspect_typ)
+                status_label = _STATUS_LABELS.get(disp, disp)
+                st_color = _STATUS_COLORS.get(disp, colors.HexColor("#9E9E9E"))
 
                 c.setFont("Helvetica", 8)
                 c.setFillColor(colors.black)
@@ -273,7 +329,15 @@ def build_report_pdf(
                 c.setFillColor(colors.black)
                 c.drawString(MARGIN_LEFT, y, f"[{gap['item_code']}]")
                 c.setFont("Helvetica", 8)
-                c.drawString(MARGIN_LEFT + 2.2 * cm, y, _truncate(gap["text"], 62))
+                c.drawString(MARGIN_LEFT + 2.2 * cm, y, _truncate(gap["text"], 55))
+                # Status-Tag rechts (typ-bewusst gefärbt)
+                gst = gap.get("status", "offen")
+                tag = _STATUS_LABELS.get(gst, gst)
+                if gap.get("negative_folgen"):
+                    tag += " · neg. Folgen"
+                c.setFont("Helvetica-Bold", 7)
+                c.setFillColor(_STATUS_COLORS.get(gst, colors.HexColor("#9E9E9E")))
+                c.drawRightString(PAGE_W - MARGIN_RIGHT, y, tag)
                 y -= 0.35 * cm
 
                 if gap.get("evidence_hint"):
