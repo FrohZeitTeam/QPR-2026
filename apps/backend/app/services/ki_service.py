@@ -76,7 +76,7 @@ def generate_section(*, system_prompt: str | None = None, user_prompt: str) -> s
     if not is_enabled():
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="KI nicht konfiguriert (ANTHROPIC_API_KEY fehlt)",
+            detail="KI-gestützte Inhalte sind derzeit nicht verfügbar.",
         )
 
     # Lazy import: anthropic erst hier laden

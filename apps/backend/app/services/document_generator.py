@@ -826,8 +826,8 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant
                 raise HTTPException(
                     status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                     detail=(
-                        "Dieses Dokument benötigt die KI-Funktion. "
-                        "Bitte ANTHROPIC_API_KEY konfigurieren."
+                        "Diese Vorlage wird KI-gestützt erstellt und ist derzeit "
+                        "nicht verfügbar. Bitte wählen Sie eine andere Vorlage."
                     ),
                 )
             # HYBRID: Platzhalter einfügen — Dokument bleibt nutzbar

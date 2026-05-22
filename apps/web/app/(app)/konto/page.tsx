@@ -1147,8 +1147,8 @@ export default function KontoPage() {
                   disabled={!isInhaber}
                 />
                 <Field label="Tarif">
-                  <span className="inline-flex items-center px-3 py-2 bg-gray-100 rounded-md text-sm text-gray-700 font-medium capitalize">
-                    {org.subscription_tier}
+                  <span className="inline-flex items-center px-3 py-2 bg-gray-100 rounded-md text-sm text-gray-700 font-medium">
+                    {org.tier_label ?? org.subscription_tier}
                   </span>
                 </Field>
               </div>

@@ -182,9 +182,14 @@ export function CoverageHeader({ coverage, missing, inProgress, onJumpToSlot }: 
               <strong>{overall.slots_required}</strong> Pflicht-Slots freigegeben
             </p>
             {overall.slots_in_progress > 0 && (
-              <p className="tabular-nums text-gray-500">
-                {overall.slots_in_progress} in Arbeit (inkl. Entwurf {Math.round(overall.draft_coverage_percent)} %)
-              </p>
+              <>
+                <p className="tabular-nums text-gray-500">
+                  {overall.slots_in_progress} in Arbeit (inkl. Entwurf {Math.round(overall.draft_coverage_percent)} %)
+                </p>
+                <p className="text-xs text-gray-400">
+                  Entwürfe zählen erst nach Freigabe als erfüllt.
+                </p>
+              </>
             )}
           </div>
         </div>
