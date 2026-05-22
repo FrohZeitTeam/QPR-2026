@@ -47,6 +47,8 @@ def create(
     uploaded_by_user_id: int | None,
     generator_template_id: str | None = None,
     generator_context: dict | None = None,
+    slot_key: str | None = None,
+    released_at: datetime | None = None,
 ) -> Document:
     doc = Document(
         org_id=org_id,
@@ -63,6 +65,8 @@ def create(
         uploaded_by_user_id=uploaded_by_user_id,
         generator_template_id=generator_template_id,
         generator_context=generator_context,
+        slot_key=slot_key,
+        released_at=released_at,
     )
     db.add(doc)
     db.commit()

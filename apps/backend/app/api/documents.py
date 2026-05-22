@@ -93,6 +93,7 @@ async def upload_document(
     qb_key: Annotated[str | None, Form()] = None,
     valid_from: Annotated[str | None, Form()] = None,
     valid_until: Annotated[str | None, Form()] = None,
+    slot_key: Annotated[str | None, Form()] = None,
     ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
@@ -103,6 +104,15 @@ async def upload_document(
         raise HTTPException(status_code=422, detail=f"Ungültiger doc_type. Erlaubt: {', '.join(DOC_TYPES)}")
     if qb_key and qb_key not in QB_KEYS:
         raise HTTPException(status_code=422, detail=f"Ungültiger qb_key. Erlaubt: {', '.join(QB_KEYS)}")
+    # Slot-Bindung optional: gegen den Katalog validieren; qb_key/doc_type bei Bedarf
+    # aus dem Slot ableiten (Nutzer-Override bleibt erlaubt).
+    if slot_key:
+        from app.services import mappe_slots
+        slot = mappe_slots.get_slot(slot_key)
+        if slot is None:
+            raise HTTPException(status_code=422, detail=f"Unbekannter slot_key: {slot_key}")
+        if not qb_key:
+            qb_key = slot.qb_key
 
     data = await file.read()
 
@@ -136,9 +146,63 @@ async def upload_document(
         qb_key=qb_key or None,
         valid_from=vf,
         valid_until=vu,
+        slot_key=slot_key or None,
         ip_address=ip,
         user_agent=ua,
     )
+
+
+# ─── BATCH-UPLOAD (Bündel mehrerer eigener Dokumente) ───────────────────────
+
+
+@router.post("/batch", status_code=status.HTTP_201_CREATED)
+@limiter.limit("10/minute")
+async def upload_documents_batch(
+    request: Request,
+    files: list[UploadFile],
+    ctx: CurrentContext = Depends(require_usable_org),
+    db: Session = Depends(get_db),
+):
+    """Mehrere Dateien auf einmal hochladen (Onboarding von Bestandsdokumenten).
+
+    Pro Datei wird doc_type/qb_key/slot_key per Dateinamen-Heuristik vorgeschlagen.
+    Liefert je Datei das Ergebnis (erstelltes Dokument oder Fehler) zurück, ohne
+    den ganzen Batch bei einem Einzelfehler abzubrechen.
+    """
+    ip, ua = _req_meta(request)
+    results: list[dict] = []
+    for f in files:
+        try:
+            data = await f.read()
+            fn = f.filename or "upload"
+            slot = document_service.guess_slot_for_filename(fn)
+            doc = document_service.upload_document(
+                db,
+                org_id=ctx.org_id,
+                uploaded_by_user_id=ctx.user.id,
+                filename=fn,
+                content_type=f.content_type or "application/octet-stream",
+                data=data,
+                title=os.path.splitext(fn)[0][:255] or "Dokument",
+                doc_type=(slot.accepts_doc_types[0] if slot and slot.accepts_doc_types else "sonstiges"),
+                qb_key=slot.qb_key if slot else None,
+                slot_key=slot.slot_key if slot else None,
+                ip_address=ip,
+                user_agent=ua,
+            )
+            results.append({
+                "filename": fn,
+                "ok": True,
+                "doc_id": doc.id,
+                "slot_key": doc.slot_key,
+                "suggested": slot.slot_key if slot else None,
+            })
+        except HTTPException as e:
+            results.append({"filename": f.filename, "ok": False, "error": e.detail})
+        except Exception:
+            results.append({"filename": f.filename, "ok": False, "error": "Upload fehlgeschlagen"})
+    created = sum(1 for r in results if r["ok"])
+    return {"created": created, "total": len(files), "results": results}
 
 
 # ─── GET METADATA ───────────────────────────────────────────────────────────

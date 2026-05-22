@@ -28,7 +28,7 @@ from sqlalchemy.orm import Session
 from app.models.document import Document
 from app.repositories import document_repository, readiness_repository
 from app.repositories.organization_repository import get_organization_by_id
-from app.services import audit_service, document_storage
+from app.services import audit_service, document_storage, mappe_slots
 from app.services.document_service import _check_quota
 
 _TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates" / "dokumente"
@@ -937,6 +937,7 @@ def generate_and_store(
         uploaded_by_user_id=actor_user_id,
         generator_template_id=template_id,
         generator_context=extra or {},
+        slot_key=mappe_slots.slot_key_for_template(template_id),
     )
 
     # Optional als Nachweis an eine Readiness-Antwort hängen (gleiche Org, gleiches

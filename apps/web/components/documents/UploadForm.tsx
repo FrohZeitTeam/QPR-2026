@@ -6,16 +6,30 @@ import type { Document } from "@/lib/types";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "./constants";
 import { friendlyError } from "@/lib/errors";
 
-interface UploadFormProps {
-  onUploaded: (doc: Document) => void;
+interface UploadPrefill {
+  title?: string;
+  docType?: string;
+  qbKey?: string;
 }
 
-export function UploadForm({ onUploaded }: UploadFormProps) {
+interface UploadFormProps {
+  onUploaded: (doc: Document) => void;
+  /** Bindet den Upload an einen Slot (Mappen-Soll). qb_key/doc_type werden serverseitig abgeleitet. */
+  slotKey?: string;
+  /** Vorbelegung der Formularfelder (z. B. aus einem Slot). */
+  prefill?: UploadPrefill;
+  /** Optionaler Abbrechen-Handler (z. B. zum Schließen eines Inline-Panels). */
+  onCancel?: () => void;
+  /** Kompakte Darstellung ohne eigene Card/Überschrift (für Inline-Slot-Nutzung). */
+  compact?: boolean;
+}
+
+export function UploadForm({ onUploaded, slotKey, prefill, onCancel, compact = false }: UploadFormProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
-  const [title, setTitle] = useState("");
-  const [docType, setDocType] = useState("");
-  const [qbKey, setQbKey] = useState("");
+  const [title, setTitle] = useState(prefill?.title ?? "");
+  const [docType, setDocType] = useState(prefill?.docType ?? "");
+  const [qbKey, setQbKey] = useState(prefill?.qbKey ?? "");
   const [validFrom, setValidFrom] = useState("");
   const [validUntil, setValidUntil] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -32,9 +46,9 @@ export function UploadForm({ onUploaded }: UploadFormProps) {
 
   function reset() {
     setFile(null);
-    setTitle("");
-    setDocType("");
-    setQbKey("");
+    setTitle(prefill?.title ?? "");
+    setDocType(prefill?.docType ?? "");
+    setQbKey(prefill?.qbKey ?? "");
     setValidFrom("");
     setValidUntil("");
     setError(null);
@@ -43,7 +57,9 @@ export function UploadForm({ onUploaded }: UploadFormProps) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!file || !title.trim() || !docType) {
+    // Bei Slot-Bindung leitet das Backend doc_type/qb_key aus dem Slot ab,
+    // daher ist dann nur Datei + Titel zwingend erforderlich.
+    if (!file || !title.trim() || (!slotKey && !docType)) {
       setError("Bitte Datei, Titel und Dokumenttyp angeben.");
       return;
     }
@@ -54,7 +70,8 @@ export function UploadForm({ onUploaded }: UploadFormProps) {
     const form = new FormData();
     form.append("file", file);
     form.append("title", title.trim());
-    form.append("doc_type", docType);
+    if (slotKey) form.append("slot_key", slotKey);
+    if (docType) form.append("doc_type", docType);
     if (qbKey) form.append("qb_key", qbKey);
     if (validFrom) form.append("valid_from", validFrom);
     if (validUntil) form.append("valid_until", validUntil);
@@ -70,9 +87,15 @@ export function UploadForm({ onUploaded }: UploadFormProps) {
     }
   }
 
+  const wrapperClass = compact
+    ? "bg-gray-50 rounded-lg border border-gray-200 p-4"
+    : "bg-white rounded-xl border border-gray-200 p-6";
+
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6">
-      <h2 className="text-base font-semibold text-gray-800 mb-4">Dokument hochladen</h2>
+    <div className={wrapperClass}>
+      {!compact && (
+        <h2 className="text-base font-semibold text-gray-800 mb-4">Dokument hochladen</h2>
+      )}
 
       {/* DSGVO-Hinweis */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 mb-5 flex items-start gap-3">
@@ -149,12 +172,13 @@ export function UploadForm({ onUploaded }: UploadFormProps) {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Dokumenttyp <span className="text-red-500">*</span>
+              Dokumenttyp {!slotKey && <span className="text-red-500">*</span>}
+              {slotKey && <span className="text-xs font-normal text-gray-400"> (aus Slot abgeleitet)</span>}
             </label>
             <select
               value={docType}
               onChange={(e) => setDocType(e.target.value)}
-              required
+              required={!slotKey}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent bg-white"
             >
               <option value="">– bitte wählen –</option>
@@ -206,6 +230,15 @@ export function UploadForm({ onUploaded }: UploadFormProps) {
         </div>
 
         <div className="flex justify-end gap-3">
+          {onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+              Abbrechen
+            </button>
+          )}
           {file && (
             <button
               type="button"

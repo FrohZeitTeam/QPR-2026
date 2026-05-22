@@ -12,6 +12,7 @@ from app.api.config import router as config_router
 from app.api.documents import router as documents_router
 from app.api.events import router as events_router
 from app.api.generator import router as generator_router
+from app.api.mappe import router as mappe_router
 from app.api.me import router as me_router
 from app.api.org import router as org_router
 from app.api.readiness import router as readiness_router
@@ -104,6 +105,7 @@ app.include_router(config_router)
 app.include_router(documents_router)
 app.include_router(events_router)
 app.include_router(generator_router)
+app.include_router(mappe_router)
 app.include_router(me_router)
 app.include_router(org_router)
 app.include_router(readiness_router)

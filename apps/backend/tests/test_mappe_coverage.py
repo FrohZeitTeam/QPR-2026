@@ -1,0 +1,146 @@
+"""Tests Phase 1: Mappen-Soll-Slot-Modell, Coverage und Slot-Upload."""
+
+import io
+from datetime import date, datetime, timedelta
+from types import SimpleNamespace
+
+from app.services import mappe_slots
+
+
+def _doc(**kw):
+    base = dict(
+        id=1, qb_key=None, doc_type="sonstiges", title="X",
+        generator_template_id=None, slot_key=None,
+        released_at=None, valid_until=None,
+    )
+    base.update(kw)
+    return SimpleNamespace(**base)
+
+
+# ── Reine Logik ───────────────────────────────────────────────────────────────
+
+def test_catalog_consistency():
+    from app.services import document_generator as dg
+    reg = {t.id for t in dg.REGISTRY}
+    slot_tpls = {s.generator_template_id for s in mappe_slots.MAPPE_SLOTS if s.generator_template_id}
+    assert slot_tpls <= reg                      # keine Slot-Templates ohne REGISTRY-Eintrag
+    assert reg == slot_tpls                       # jedes Template hat genau einen Slot
+    # reverse map eindeutig
+    assert len(mappe_slots._SLOT_BY_TEMPLATE) == len(slot_tpls)
+
+
+def test_1b_has_no_qb3_slots():
+    s1b = mappe_slots.slots_for_pruefteil("1b")
+    assert all(s.qb_key != "QB3" for s in s1b)
+    s1a = mappe_slots.slots_for_pruefteil("1a")
+    assert any(s.qb_key == "QB3" for s in s1a)
+    assert len(s1a) > len(s1b)
+
+
+def test_empty_coverage_is_zero():
+    cov = mappe_slots.compute_coverage("1a", [], date.today())
+    assert cov["overall"]["coverage_percent"] == 0
+    assert cov["overall"]["slots_required"] == len(mappe_slots.slots_for_pruefteil("1a"))
+
+
+def test_released_doc_counts_as_fulfilled():
+    docs = [_doc(slot_key="qb5.hygieneplan", released_at=datetime.utcnow())]
+    cov = mappe_slots.compute_coverage("1a", docs, date.today())
+    assert cov["overall"]["slots_fulfilled"] == 1
+    # Slot-Status
+    slot = mappe_slots.get_slot("qb5.hygieneplan")
+    assert mappe_slots.slot_status(slot, "1a", docs, date.today()) == "freigegeben"
+
+
+def test_unreleased_generated_doc_is_entwurf_not_fulfilled():
+    docs = [_doc(slot_key="qb5.hygieneplan", generator_template_id="hygieneplan", released_at=None)]
+    cov = mappe_slots.compute_coverage("1a", docs, date.today())
+    assert cov["overall"]["slots_fulfilled"] == 0
+    assert cov["overall"]["slots_in_progress"] == 1
+
+
+def test_expired_doc_not_fulfilled():
+    yesterday = date.today() - timedelta(days=1)
+    docs = [_doc(slot_key="qb5.hygieneplan", released_at=datetime.utcnow(), valid_until=yesterday)]
+    slot = mappe_slots.get_slot("qb5.hygieneplan")
+    assert mappe_slots.slot_status(slot, "1a", docs, date.today()) == "abgelaufen"
+    cov = mappe_slots.compute_coverage("1a", docs, date.today())
+    assert len(cov["warnings"]["expired"]) == 1
+    assert cov["warnings"]["expired"][0]["slot_key"] == "qb5.hygieneplan"
+    assert cov["overall"]["slots_fulfilled"] == 0
+
+
+def test_laeuft_ab_counts_as_fulfilled():
+    soon = date.today() + timedelta(days=30)
+    docs = [_doc(slot_key="qb5.hygieneplan", released_at=datetime.utcnow(), valid_until=soon)]
+    slot = mappe_slots.get_slot("qb5.hygieneplan")
+    assert mappe_slots.slot_status(slot, "1a", docs, date.today()) == "laeuft_ab"
+    cov = mappe_slots.compute_coverage("1a", docs, date.today())
+    assert cov["overall"]["slots_fulfilled"] == 1  # läuft_ab zählt als erfüllt
+
+
+# ── API ───────────────────────────────────────────────────────────────────────
+
+def test_coverage_endpoint(client, onboarded_org):
+    r = client.get("/api/mappe/coverage")
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert "overall" in body and "by_qb" in body
+    assert body["overall"]["coverage_percent"] == 0  # frisch onboardet
+
+
+def test_slots_endpoint(client, onboarded_org):
+    r = client.get("/api/mappe/slots")
+    assert r.status_code == 200
+    slots = r.json()["slots"]
+    assert len(slots) >= 35
+    hy = next(s for s in slots if s["slot_key"] == "qb5.hygieneplan")
+    assert hy["status"] == "leer"
+    assert hy["can_generate"] is True
+
+
+def test_generated_doc_gets_slot_key(client, onboarded_org):
+    r = client.post("/api/generator/generate", json={"template_id": "hygieneplan"})
+    assert r.status_code == 201, r.text
+    assert r.json()["slot_key"] == "qb5.hygieneplan"
+
+
+def test_upload_with_slot_key_binds_and_counts(client, onboarded_org):
+    pdf = b"%PDF-1.4\n%%EOF\n"
+    r = client.post(
+        "/api/documents",
+        files={"file": ("eigener_hygieneplan.pdf", io.BytesIO(pdf), "application/pdf")},
+        data={"title": "Eigener Hygieneplan", "doc_type": "hygieneplan", "slot_key": "qb5.hygieneplan"},
+    )
+    assert r.status_code == 201, r.text
+    assert r.json()["slot_key"] == "qb5.hygieneplan"
+    # Coverage steigt (Upload gilt als freigegeben)
+    cov = client.get("/api/mappe/coverage").json()
+    assert cov["overall"]["slots_fulfilled"] >= 1
+
+
+def test_upload_invalid_slot_key_422(client, onboarded_org):
+    pdf = b"%PDF-1.4\n%%EOF\n"
+    r = client.post(
+        "/api/documents",
+        files={"file": ("x.pdf", io.BytesIO(pdf), "application/pdf")},
+        data={"title": "X", "doc_type": "sonstiges", "slot_key": "qb9.unsinn"},
+    )
+    assert r.status_code == 422
+
+
+def test_batch_upload_with_heuristic(client, onboarded_org):
+    pdf = b"%PDF-1.4\n%%EOF\n"
+    files = [
+        ("files", ("Hygieneplan_2026.pdf", io.BytesIO(pdf), "application/pdf")),
+        ("files", ("Notfallplan.pdf", io.BytesIO(pdf), "application/pdf")),
+        ("files", ("irgendwas.pdf", io.BytesIO(pdf), "application/pdf")),
+    ]
+    r = client.post("/api/documents/batch", files=files)
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["created"] == 3
+    by_name = {x["filename"]: x for x in body["results"]}
+    assert by_name["Hygieneplan_2026.pdf"]["slot_key"] == "qb5.hygieneplan"
+    assert by_name["Notfallplan.pdf"]["slot_key"] == "qb5.notfallplan"
+    assert by_name["irgendwas.pdf"]["slot_key"] is None  # keine Heuristik → unzugeordnet

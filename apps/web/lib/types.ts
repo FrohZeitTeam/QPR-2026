@@ -294,6 +294,8 @@ export interface Document {
   updated_at: string;
   // Backend v4 — defensiv: kann fehlen
   is_generated?: boolean;
+  // Mappen-Soll-Slot-Modell (Phase 1) — defensiv: kann fehlen
+  slot_key?: string | null;
 }
 
 export interface DocumentUpdateRequest {
@@ -323,6 +325,84 @@ export interface GeneratorTemplate {
 
 export interface MappeRequest {
   qb_filter?: string[] | null;
+}
+
+// ─── Mappen-Soll-Slot-Modell (Phase 1) ────────────────────────────────────────
+
+/** Status eines Slots in der Mappen-Soll-Ansicht. */
+export type SlotStatus =
+  | "leer"
+  | "entwurf"
+  | "eigendokument"
+  | "freigegeben"
+  | "laeuft_ab"
+  | "abgelaufen"
+  | "nicht_erforderlich";
+
+/** Art eines Slots. */
+export type SlotKind = "dokument" | "praxisnachweis";
+
+/** Knapp gehaltene Dokument-Referenz innerhalb eines Slots. */
+export interface SlotDocument {
+  id: number;
+  title: string;
+  is_generated: boolean;
+  released_at: string | null;
+  valid_until: string | null;
+  doc_status: string;
+}
+
+export interface MappeSlot {
+  slot_key: string;
+  qb_key: string;
+  title: string;
+  kind: SlotKind;
+  status: SlotStatus;
+  required: boolean;
+  expiry_relevant: boolean;
+  generator_template_id: string | null;
+  can_generate: boolean;
+  accepts_doc_types: string[];
+  item_codes: string[];
+  documents: SlotDocument[];
+}
+
+export interface MappeSlotsResponse {
+  pruefteil: string;
+  slots: MappeSlot[];
+}
+
+export interface CoverageOverall {
+  slots_required: number;
+  slots_fulfilled: number;
+  slots_in_progress: number;
+  coverage_percent: number;
+  draft_coverage_percent: number;
+}
+
+export interface CoverageByQb {
+  qb_key: string;
+  slots_required: number;
+  slots_fulfilled: number;
+  coverage_percent: number;
+  status_counts: Record<string, number>;
+}
+
+export interface CoverageWarningItem {
+  slot_key: string;
+  qb_key: string;
+  title: string;
+  valid_until?: string | null;
+}
+
+export interface MappeCoverage {
+  pruefteil: string;
+  overall: CoverageOverall;
+  by_qb: CoverageByQb[];
+  warnings: {
+    expiring_soon: CoverageWarningItem[];
+    expired: CoverageWarningItem[];
+  };
 }
 
 // ─── Events ───────────────────────────────────────────────────────────────────

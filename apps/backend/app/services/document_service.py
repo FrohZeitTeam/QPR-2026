@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
@@ -29,6 +29,54 @@ ALLOWED_CONTENT_TYPES: frozenset[str] = frozenset(
         "text/plain",
     }
 )
+
+
+# Dateinamen-Heuristik → Slot-Vorschlag (Reihenfolge = Priorität, erstes Match gewinnt)
+_FILENAME_SLOT_HINTS: list[tuple[tuple[str, ...], str]] = [
+    (("hygieneplan", "hygiene-plan", "hygiene"), "qb5.hygieneplan"),
+    (("desinfekt", "reinigungsplan"), "qb5.desinfektionsplan"),
+    (("qm-handbuch", "qm_handbuch", "qmhandbuch", "qualitaetsmanagement"), "qb5.qm_handbuch"),
+    (("datenschutzkonzept", "datenschutz"), "qb5.datenschutzkonzept"),
+    (("gewaltschutz", "gewalt"), "qb4.gewaltschutzkonzept"),
+    (("fortbildungsplan",), "qb5.fortbildungsplan"),
+    (("fortbildungsnachweis", "teilnehmerliste", "schulungsnachweis"), "qb5.fortbildungsnachweise"),
+    (("notfallplan", "notfall"), "qb5.notfallplan"),
+    (("organigramm",), "qb5.organigramm"),
+    (("stellenbeschreibung",), "qb5.stellenbeschreibung"),
+    (("qualifikationsmatrix", "qualifikation"), "qb5.qualifikationsmatrix"),
+    (("dienstplan", "tourenplan", "tour"), "qb5.dienst_tourenplan"),
+    (("beschwerde",), "qb5.beschwerdemanagement"),
+    (("risikomanagement",), "qb5.risikomanagement_konzept"),
+    (("cirs",), "qb5.cirs"),
+    (("einarbeitung",), "qb5.einarbeitungskonzept"),
+    (("aufnahmebogen", "aufnahme", "stammdaten"), "qb1.aufnahmebogen"),
+    (("stammblatt", "notfalldatenblatt"), "qb1.stammblatt"),
+    (("einwilligung", "schweigepflicht"), "qb1.einwilligung"),
+    (("anamnese", "biographie", "biografie"), "qb1.anamnese"),
+    (("risikoassessment", "sturzrisiko", "dekubitus", "braden"), "qb1.risikoassessment"),
+    (("sturzprotokoll", "sturz"), "qb1.sturzprotokoll"),
+    (("leistungsvertrag", "pflegevertrag", "vertrag"), "qb2.leistungsvertrag"),
+    (("leistungsnachweis",), "qb2.leistungsnachweis"),
+    (("pflegeplan", "betreuungsplan", "pflegeplanung"), "qb2.pflegeplanung"),
+    (("medikamentenplan", "medikation"), "qb3.medikamentenplan"),
+    (("wunddoku", "wunde"), "qb3.wunddokumentation"),
+    (("schmerzprotokoll", "schmerz"), "qb3.schmerzprotokoll"),
+    (("vitalwert", "blutzucker", "vitalzeichen"), "qb3.vitalwertprotokoll"),
+    (("fem", "fixierung", "freiheitsentzieh"), "qb4.fem_dokumentation"),
+    (("meldeprotokoll", "verdacht"), "qb4.meldeprotokoll_gewalt"),
+    (("angehoerigen", "angehörigen"), "qb4.angehoerigen_protokoll"),
+]
+
+
+def guess_slot_for_filename(filename: str):
+    """Schlägt anhand des Dateinamens einen Mappen-Slot vor (oder None)."""
+    from app.services import mappe_slots
+
+    name = (filename or "").lower()
+    for keywords, slot_key in _FILENAME_SLOT_HINTS:
+        if any(k in name for k in keywords):
+            return mappe_slots.get_slot(slot_key)
+    return None
 
 
 def _check_quota(db: Session, org_id: int, new_size: int) -> None:
@@ -60,6 +108,7 @@ def upload_document(
     qb_key: str | None = None,
     valid_from: date | None = None,
     valid_until: date | None = None,
+    slot_key: str | None = None,
     ip_address: str | None = None,
     user_agent: str | None = None,
 ) -> Document:
@@ -102,6 +151,10 @@ def upload_document(
         valid_from=valid_from,
         valid_until=valid_until,
         uploaded_by_user_id=uploaded_by_user_id,
+        slot_key=slot_key,
+        # Hochgeladene Bestandsdokumente gelten in Phase 1 als freigegeben
+        # (zählen direkt in der Mappen-Coverage). Der Freigabe-Workflow folgt in Phase 2.
+        released_at=datetime.utcnow(),
     )
 
     audit_service.log(

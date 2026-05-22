@@ -63,6 +63,10 @@ class Document(Base):
     generator_template_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
     generator_context: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
+    # Mappen-Soll-Slot-Bindung (Phase 1) + Freigabe-Zeitpunkt
+    slot_key: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    released_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, nullable=False
     )
@@ -81,4 +85,5 @@ class Document(Base):
         ),
         Index("ix_documents_org_qb_key", "org_id", "qb_key"),
         Index("ix_documents_org_valid_until", "org_id", "valid_until"),
+        Index("ix_documents_org_slot_key", "org_id", "slot_key"),
     )

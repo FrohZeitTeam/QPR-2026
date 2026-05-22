@@ -55,6 +55,7 @@ class DocumentResponse(BaseModel):
     # von is_generated. In der JSON-Ausgabe erscheint nur is_generated.
     generator_template_id: str | None = None
     is_generated: bool = False
+    slot_key: str | None = None
 
     @model_validator(mode="after")
     def _compute_is_generated(self) -> "DocumentResponse":
