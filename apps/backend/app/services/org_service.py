@@ -150,6 +150,11 @@ def onboard_organization(
         device_name=device_name,
     )
 
+    # Lifecycle-Funnel: Begrüßung sofort (best effort, bricht Onboarding nie ab).
+    if settings.email_enabled:
+        from app.services import funnel_service
+        funnel_service.send_welcome(db, org, user)
+
     return {
         "user": user,
         "org": org,

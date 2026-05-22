@@ -22,6 +22,7 @@ import { roleLabel } from "@/lib/qb-labels";
 import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 import { TarifMatrix } from "@/components/ui/TarifMatrix";
 import { BillingSection } from "@/components/billing/BillingSection";
+import { EmailPrefsToggle } from "@/components/EmailPrefsToggle";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
 import { hasCapability } from "@/lib/capabilities";
 import {
@@ -1484,6 +1485,13 @@ export default function KontoPage() {
       <Section id="abo" title="Abo & Abrechnung">
         <BillingSection isInhaber={isInhaber} />
       </Section>
+
+      {/* ── E-Mail-Benachrichtigungen ── */}
+      {!loadingOrg && org && (
+        <Section title="E-Mail-Benachrichtigungen">
+          <EmailPrefsToggle initialOptOut={org.lifecycle_opt_out ?? false} />
+        </Section>
+      )}
 
       {/* ── Tarif & Funktionen ── */}
       {!loadingOrg && org && (

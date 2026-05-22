@@ -67,6 +67,7 @@ export interface Org {
   leistungsspektrum: string | null;
   pflegesoftware: string | null;
   avv_accepted: boolean;
+  lifecycle_opt_out?: boolean;
   // Demo/Trial fields (Backend v3 — defensive: may be absent)
   trial_ends_at?: string | null;
   trial_active?: boolean;

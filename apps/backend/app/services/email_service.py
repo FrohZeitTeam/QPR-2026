@@ -19,7 +19,10 @@ from app.core.settings import settings
 logger = logging.getLogger("app.email")
 
 
-def send_email(*, to: str, subject: str, html: str, text: str | None = None) -> bool:
+def send_email(
+    *, to: str, subject: str, html: str, text: str | None = None,
+    extra_headers: dict[str, str] | None = None,
+) -> bool:
     """Sendet eine E-Mail. Returns True bei Erfolg, sonst False (kein Raise)."""
     if not settings.email_enabled:
         logger.warning("email_skipped_not_configured", extra={"to": to, "subject": subject})
@@ -30,6 +33,8 @@ def send_email(*, to: str, subject: str, html: str, text: str | None = None) -> 
     msg["Subject"] = subject
     msg["From"] = formataddr((settings.smtp_from_name, from_addr))
     msg["To"] = to
+    for k, v in (extra_headers or {}).items():
+        msg[k] = v
     msg.set_content(text or _strip_html(html))
     msg.add_alternative(html, subtype="html")
 
@@ -99,6 +104,22 @@ def send_password_reset(*, to: str, name: str, reset_url: str, expires_minutes: 
         to=to,
         subject="QPR-2026 — Passwort zurücksetzen",
         html=_WRAP.format(body=body),
+    )
+
+
+def send_lifecycle(*, to: str, subject: str, body_html: str, unsubscribe_url: str) -> bool:
+    """Lifecycle-/Funnel-Mail mit Abmelde-Fuß + List-Unsubscribe-Header (DSGVO)."""
+    footer = (
+        f"<p style='font-size:11px;color:#999;margin-top:14px'>"
+        f"Sie erhalten diese Hinweise zu Ihrem QPR-2026-Konto. "
+        f"<a href='{unsubscribe_url}' style='color:#999'>Keine solchen E-Mails mehr erhalten</a>."
+        f"</p>"
+    )
+    return send_email(
+        to=to,
+        subject=subject,
+        html=_WRAP.format(body=body_html + footer),
+        extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
     )
 
 

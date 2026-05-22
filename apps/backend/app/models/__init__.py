@@ -10,6 +10,7 @@ from app.models.checklist import ChecklistVersion, ChecklistAspect, ChecklistIte
 from app.models.readiness import ReadinessAssessment, ReadinessAnswer, ReadinessAnswerEvidence
 from app.models.org_agreement import OrgAgreement
 from app.models.password_reset_token import PasswordResetToken
+from app.models.email_funnel import EmailFunnelSent
 
 __all__ = [
     "Organization",
@@ -27,4 +28,5 @@ __all__ = [
     "ReadinessAnswerEvidence",
     "OrgAgreement",
     "PasswordResetToken",
+    "EmailFunnelSent",
 ]

@@ -66,6 +66,9 @@ class Organization(Base):
     # Vertragliche Mindestlaufzeit (Start + 24 Monate) — Kündigung läuft über uns.
     commitment_until: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
+    # Abmeldung von Lifecycle-/Funnel-Mails (transaktionale Mails sind unberührt).
+    lifecycle_opt_out: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 

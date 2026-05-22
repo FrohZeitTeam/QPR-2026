@@ -59,6 +59,9 @@ class OrgResponse(BaseModel):
     # Agreements-Status
     avv_accepted: bool = False
 
+    # E-Mail-Einstellungen
+    lifecycle_opt_out: bool = False
+
     # Trial / Demo
     trial_ends_at: datetime | None = None
     trial_active: bool = False
