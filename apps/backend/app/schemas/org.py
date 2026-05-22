@@ -52,6 +52,7 @@ class OrgResponse(BaseModel):
     trial_ends_at: datetime | None = None
     trial_active: bool = False
     trial_days_left: int = 0
+    is_demo: bool = False  # kostenloser/Demo-Tarif → Word gesperrt, PDF mit Wasserzeichen
 
 
 class OrgUpdateRequest(BaseModel):

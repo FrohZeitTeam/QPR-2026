@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import io
 import os
 from datetime import date, datetime, timedelta
 from typing import Annotated
 from urllib.parse import quote
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Form, HTTPException, Query, Request, UploadFile, status
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context, require_usable_org
@@ -24,6 +25,7 @@ from app.schemas.document import (
     MappeRequest,
 )
 from app.services import document_service, pruefungsmappe_service
+from app.services.document_generator import get_template, org_is_demo, render_docx, render_pdf
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
 
@@ -149,6 +151,47 @@ def get_document(
 # ─── DOWNLOAD ───────────────────────────────────────────────────────────────
 
 
+def _get_pdf_bytes_for_doc(doc, org) -> tuple[bytes, bool]:
+    """Liefert (pdf_bytes, is_watermarked) für ein Dokument.
+
+    Generierte Dokumente im Demo-Tarif → On-the-fly watermarkiertes PDF.
+    Alle anderen → gespeicherte Bytes.
+    Gibt (bytes, watermarked) zurück.
+    """
+    from app.services import document_storage
+
+    is_generated = doc.generator_template_id is not None
+    is_demo = org_is_demo(org)
+
+    if is_generated and is_demo:
+        tdef = get_template(doc.generator_template_id)
+        if tdef is not None:
+            ctx = doc.generator_context or {}
+            try:
+                pdf_bytes = render_pdf(tdef, _rebuild_context_from_stored(org, tdef, ctx), watermark=True)
+                return pdf_bytes, True
+            except Exception:
+                pass  # Fallback auf gespeicherte Datei
+
+    try:
+        with document_storage.open_stream(doc.storage_key) as f:
+            return f.read(), False
+    except FileNotFoundError:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Datei nicht mehr im Storage vorhanden",
+        )
+
+
+def _rebuild_context_from_stored(org, tdef, extra: dict) -> dict:
+    """Baut den Render-Kontext aus Org + gespeichertem extra-Dict neu auf."""
+    from app.services.document_generator import _build_context
+    try:
+        return _build_context(org, tdef, extra)
+    except Exception:
+        return extra
+
+
 @router.get("/{doc_id}/download")
 def download_document(
     doc_id: int,
@@ -158,6 +201,31 @@ def download_document(
     doc = document_repository.get(db, ctx.org_id, doc_id)
     if doc is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dokument nicht gefunden")
+
+    org = get_organization_by_id(db, ctx.org_id)
+
+    is_generated = doc.generator_template_id is not None
+    is_demo = org_is_demo(org) if org else False
+
+    if is_generated and is_demo:
+        # On-the-fly watermarkiertes PDF — inline ausliefern
+        tdef = get_template(doc.generator_template_id)
+        if tdef is not None:
+            try:
+                from app.services.document_generator import _build_context
+                extra = doc.generator_context or {}
+                context = _build_context(org, tdef, extra)
+                pdf_bytes = render_pdf(tdef, context, watermark=True)
+                safe_name = doc.original_filename.encode("ascii", "ignore").decode("ascii") or "download.pdf"
+                headers = {
+                    "Content-Disposition": f'inline; filename="{safe_name}"; filename*=UTF-8\'\'{quote(doc.original_filename)}',
+                    "Content-Length": str(len(pdf_bytes)),
+                }
+                return Response(content=pdf_bytes, media_type="application/pdf", headers=headers)
+            except HTTPException:
+                raise
+            except Exception:
+                pass  # Fallback auf gespeicherte Datei
 
     from app.services import document_storage
 
@@ -174,6 +242,68 @@ def download_document(
         "Content-Length": str(doc.size_bytes),
     }
     return StreamingResponse(stream, media_type=doc.content_type, headers=headers)
+
+
+# ─── DOCX EXPORT ────────────────────────────────────────────────────────────
+
+
+@router.get("/{doc_id}/docx")
+def download_docx(
+    doc_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """DOCX-Export für generierte Dokumente.
+
+    Demo-Tarif → 402. Nicht-generierte Dokumente → 400.
+    """
+    doc = document_repository.get(db, ctx.org_id, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dokument nicht gefunden")
+
+    if doc.generator_template_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="DOCX-Export ist nur für generierte Dokumente verfügbar.",
+        )
+
+    org = get_organization_by_id(db, ctx.org_id)
+    if org and org_is_demo(org):
+        raise HTTPException(
+            status_code=status.HTTP_402_PAYMENT_REQUIRED,
+            detail="Word-Export ist erst nach Freischaltung verfügbar (im Demo gesperrt).",
+        )
+
+    tdef = get_template(doc.generator_template_id)
+    if tdef is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vorlage nicht mehr verfügbar.",
+        )
+
+    try:
+        from app.services.document_generator import _build_context
+        extra = doc.generator_context or {}
+        context = _build_context(org, tdef, extra)
+        docx_bytes = render_docx(tdef, context)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"DOCX-Generierung fehlgeschlagen: {exc}",
+        ) from exc
+
+    docx_filename = doc.original_filename.replace(".pdf", ".docx")
+    headers = {
+        "Content-Disposition": _content_disposition(docx_filename),
+        "Content-Length": str(len(docx_bytes)),
+    }
+    return Response(
+        content=docx_bytes,
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        headers=headers,
+    )
 
 
 # ─── PATCH (Metadaten) ───────────────────────────────────────────────────────
@@ -251,6 +381,7 @@ def generate_mappe(
         qb_filter=payload.qb_filter,
         org_name=org_name,
         pruefteil=pruefteil,
+        org=org,
     )
 
     # Tempfile nach dem Senden löschen

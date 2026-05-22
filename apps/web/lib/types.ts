@@ -61,6 +61,8 @@ export interface Org {
   trial_ends_at?: string | null;
   trial_active?: boolean;
   trial_days_left?: number;
+  // Backend v4 — defensiv: kann fehlen
+  is_demo?: boolean;
 }
 
 export interface OrgUpdateRequest {
@@ -270,6 +272,8 @@ export interface Document {
   uploaded_by_user_id: number | null;
   created_at: string;
   updated_at: string;
+  // Backend v4 — defensiv: kann fehlen
+  is_generated?: boolean;
 }
 
 export interface DocumentUpdateRequest {

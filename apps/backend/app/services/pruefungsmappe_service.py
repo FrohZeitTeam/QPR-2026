@@ -23,6 +23,7 @@ from sqlalchemy.orm import Session
 from app.models.document import Document
 from app.repositories import document_repository
 from app.services import document_storage
+from app.services.document_generator import _build_context, get_template, org_is_demo, render_pdf
 
 # Mapping QB-Key → langer Ordnername (QPR-Konvention)
 _QB_FOLDER: dict[str, str] = {
@@ -206,6 +207,29 @@ def _collect_docs(
     return document_repository.list_docs(db, org_id)
 
 
+def _get_doc_bytes_for_mappe(doc: Document, org) -> bytes:
+    """Liefert die Bytes für ein Dokument in der Mappe.
+
+    Generierte Dokumente im Demo-Tarif → watermarkiertes PDF on-the-fly.
+    Bezahlte/nicht-generierte Dokumente → gespeicherte Bytes.
+    """
+    is_generated = doc.generator_template_id is not None
+    is_demo = org_is_demo(org) if org is not None else False
+
+    if is_generated and is_demo:
+        tdef = get_template(doc.generator_template_id)
+        if tdef is not None:
+            try:
+                extra = doc.generator_context or {}
+                context = _build_context(org, tdef, extra)
+                return render_pdf(tdef, context, watermark=True)
+            except Exception:
+                pass  # Fallback auf gespeicherte Bytes
+
+    with document_storage.open_stream(doc.storage_key) as f:
+        return f.read()
+
+
 def build_mappe_zip_to_file(
     db: Session,
     org_id: int,
@@ -213,11 +237,14 @@ def build_mappe_zip_to_file(
     qb_filter: list[str] | None = None,
     org_name: str = "",
     pruefteil: str = "",
+    org=None,
 ) -> str:
     """Erzeugt die vollständige Prüfungsmappe als temporäre ZIP-Datei.
 
     Schreibt das ZIP direkt auf Disk (nicht als bytes im RAM).
     Der Aufrufer ist für das Löschen der Datei verantwortlich.
+
+    org: Org-Objekt für Demo-Wasserzeichen-Logik (optional).
 
     Returns:
         Absoluter Pfad zur temporären ZIP-Datei.
@@ -239,9 +266,8 @@ def build_mappe_zip_to_file(
                 zip_path = f"{folder}/{safe_name}"
 
                 try:
-                    # Dokument-Bytes einzeln einlesen und direkt ins ZIP schreiben
-                    with document_storage.open_stream(doc.storage_key) as f:
-                        zf.writestr(zip_path, f.read())
+                    doc_bytes = _get_doc_bytes_for_mappe(doc, org)
+                    zf.writestr(zip_path, doc_bytes)
                 except FileNotFoundError:
                     zf.writestr(
                         zip_path + ".missing.txt",
@@ -267,11 +293,14 @@ def build_mappe_zip(
     qb_filter: list[str] | None = None,
     org_name: str = "",
     pruefteil: str = "",
+    org=None,
 ) -> bytes:
     """Erzeugt die vollständige Prüfungsmappe als ZIP-Bytes (Legacy-API).
 
     Wird intern von Tests genutzt. Für die API bitte build_mappe_zip_to_file
     verwenden.
+
+    org: Org-Objekt für Demo-Wasserzeichen-Logik (optional).
     """
     docs = _collect_docs(db, org_id, qb_filter)
     cover_pdf = _build_cover_pdf(org_name, pruefteil, docs, qb_filter)
@@ -286,8 +315,8 @@ def build_mappe_zip(
             zip_path = f"{folder}/{safe_name}"
 
             try:
-                with document_storage.open_stream(doc.storage_key) as f:
-                    zf.writestr(zip_path, f.read())
+                doc_bytes = _get_doc_bytes_for_mappe(doc, org)
+                zf.writestr(zip_path, doc_bytes)
             except FileNotFoundError:
                 zf.writestr(
                     zip_path + ".missing.txt",

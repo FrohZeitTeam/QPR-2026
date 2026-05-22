@@ -6,6 +6,13 @@ Phase 2: HYBRID- und KI-Vorlagen rufen zusätzlich Claude (ki_service) auf und
 
 WeasyPrint braucht System-Libs (pango/gobject). Der Import erfolgt LAZY in
 render_pdf() — lokal macOS: DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib.
+
+Neue Funktionen:
+- build_html(tdef, context): extrahiertes HTML-Rendering (genutzt von PDF + DOCX).
+- render_docx(tdef, context): DOCX-Bytes via python-docx + htmldocx.
+- render_pdf(tdef, context, *, watermark): PDF; watermark=True → Demo-Wasserzeichen
+  + pypdf-Kopierschutz (Extraktion gesperrt, Öffnen ohne Passwort möglich).
+- org_is_demo(org): Demo-Predikat (pilot/trial/demo-Tarif).
 """
 
 from __future__ import annotations
@@ -392,6 +399,16 @@ def list_templates() -> list[TemplateDef]:
     return list(REGISTRY)
 
 
+# ── Demo-Predikat ─────────────────────────────────────────────────────────────
+
+_DEMO_TIERS = {"pilot", "trial", "demo"}
+
+
+def org_is_demo(org) -> bool:
+    """True wenn org.subscription_tier ein kostenloser/Demo-Tarif ist."""
+    return getattr(org, "subscription_tier", "pilot") in _DEMO_TIERS
+
+
 def _render_user_prompt(prompt_template: str, org_context: dict) -> str:
     """Rendert den KI-User-Prompt mit dem Org-Kontext (simple str.format_map)."""
     try:
@@ -481,9 +498,50 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None) -> dict:
     return context
 
 
-def render_pdf(tdef: TemplateDef, context: dict) -> bytes:
-    """Rendert die Vorlage zu PDF-Bytes. WeasyPrint wird lazy importiert."""
-    html = _env.get_template(tdef.template).render(**context)
+_WATERMARK_CSS = """
+<style>
+body::before {
+    content: "DEMO – NICHT ZUR VERWENDUNG";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 48px;
+    color: rgba(180, 180, 180, 0.35);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+@page {
+    background: white;
+}
+</style>
+"""
+
+
+def build_html(tdef: TemplateDef, context: dict) -> str:
+    """Rendert die Jinja2-Vorlage zu einem HTML-String."""
+    return _env.get_template(tdef.template).render(**context)
+
+
+def render_pdf(tdef: TemplateDef, context: dict, *, watermark: bool = False) -> bytes:
+    """Rendert die Vorlage zu PDF-Bytes.
+
+    WeasyPrint wird lazy importiert.
+    watermark=True → Demo-Wasserzeichen im HTML + pypdf-Kopierschutz.
+    """
+    html = build_html(tdef, context)
+
+    if watermark:
+        # Wasserzeichen-CSS direkt vor </head> oder als Präfix einfügen
+        if "</head>" in html:
+            html = html.replace("</head>", f"{_WATERMARK_CSS}</head>", 1)
+        else:
+            html = _WATERMARK_CSS + html
+
     try:
         from weasyprint import HTML  # lazy
     except OSError as exc:  # fehlende System-Libs
@@ -491,7 +549,95 @@ def render_pdf(tdef: TemplateDef, context: dict) -> bytes:
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="PDF-Engine nicht verfügbar (WeasyPrint-Systembibliotheken fehlen).",
         ) from exc
-    return HTML(string=html, base_url=str(_TEMPLATES_DIR)).write_pdf()
+
+    pdf_bytes = HTML(string=html, base_url=str(_TEMPLATES_DIR)).write_pdf()
+
+    if watermark:
+        pdf_bytes = _apply_copy_protection(pdf_bytes)
+
+    return pdf_bytes
+
+
+def _apply_copy_protection(pdf_bytes: bytes) -> bytes:
+    """Sperrt Textextraktion/Kopieren via pypdf PdfWriter.encrypt.
+
+    Drucken/Anzeigen bleiben erlaubt. Kein Passwort zum Öffnen.
+    """
+    import io
+    import secrets
+
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.constants import UserAccessPermissions
+
+    reader = PdfReader(io.BytesIO(pdf_bytes))
+    writer = PdfWriter()
+    for page in reader.pages:
+        writer.add_page(page)
+
+    # Erlaubt: Drucken (PRINT, PRINT_TO_REPRESENTATION), Anzeigen (R1, R2, R7, R8).
+    # Gesperrt: EXTRACT, EXTRACT_TEXT_AND_GRAPHICS, MODIFY, ADD_OR_MODIFY, ASSEMBLE_DOC,
+    #           FILL_FORM_FIELDS.
+    allowed = (
+        UserAccessPermissions.PRINT
+        | UserAccessPermissions.PRINT_TO_REPRESENTATION
+        | UserAccessPermissions.R1
+        | UserAccessPermissions.R2
+        | UserAccessPermissions.R7
+        | UserAccessPermissions.R8
+    )
+    owner_pwd = secrets.token_urlsafe(32)
+    writer.encrypt(
+        user_password="",
+        owner_password=owner_pwd,
+        permissions_flag=allowed,
+    )
+
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
+def render_docx(tdef: TemplateDef, context: dict) -> bytes:
+    """Rendert die Vorlage zu DOCX-Bytes via python-docx + htmldocx.
+
+    Fügt oben einen Hinweis-Absatz ein. Robust gegen htmldocx-Fehler an
+    einzelnen Tags (try/except).
+    """
+    import io
+
+    from docx import Document as DocxDocument
+    from htmldocx import HtmlToDocx
+
+    html = build_html(tdef, context)
+
+    doc = DocxDocument()
+
+    # Hinweis-Absatz am Anfang
+    hint = doc.add_paragraph()
+    run = hint.add_run(
+        f"[ENTWURF] {tdef.title} — fachlich/rechtlich zu prüfen"
+    )
+    run.bold = True
+    # Trennlinie als Leerzeile
+    doc.add_paragraph()
+
+    # HTML → DOCX konvertieren (robust: bei Fehler Fallback auf Klartext)
+    try:
+        converter = HtmlToDocx()
+        converter.add_html_to_document(html, doc)
+    except Exception:
+        # Fallback: rohen Text ohne Formatierung einfügen
+        try:
+            from bs4 import BeautifulSoup
+            soup = BeautifulSoup(html, "html.parser")
+            text = soup.get_text(separator="\n")
+            doc.add_paragraph(text)
+        except Exception:
+            doc.add_paragraph("[Inhalt konnte nicht konvertiert werden]")
+
+    buf = io.BytesIO()
+    doc.save(buf)
+    return buf.getvalue()
 
 
 def generate_and_store(
@@ -537,6 +683,8 @@ def generate_and_store(
         valid_from=None,
         valid_until=None,
         uploaded_by_user_id=actor_user_id,
+        generator_template_id=template_id,
+        generator_context=extra or {},
     )
 
     # Optional als Nachweis an eine Readiness-Antwort hängen (gleiche Org, gleiches

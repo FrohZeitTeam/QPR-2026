@@ -40,6 +40,10 @@ httpx==0.28.1
 # Dokument-Generierung (HTML/CSS -> PDF)
 weasyprint==68.1
 
+# Dokument-Generierung (Word/DOCX)
+python-docx==1.2.0
+htmldocx==0.0.6
+
 # KI-gestützte Dokument-Generierung (Phase 2)
 anthropic==0.104.0
 

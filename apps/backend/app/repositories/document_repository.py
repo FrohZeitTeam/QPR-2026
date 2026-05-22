@@ -45,6 +45,8 @@ def create(
     valid_from: date | None,
     valid_until: date | None,
     uploaded_by_user_id: int | None,
+    generator_template_id: str | None = None,
+    generator_context: dict | None = None,
 ) -> Document:
     doc = Document(
         org_id=org_id,
@@ -59,6 +61,8 @@ def create(
         valid_from=valid_from,
         valid_until=valid_until,
         uploaded_by_user_id=uploaded_by_user_id,
+        generator_template_id=generator_template_id,
+        generator_context=generator_context,
     )
     db.add(doc)
     db.commit()

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
-import type { Document } from "@/lib/types";
+import type { Document, Org } from "@/lib/types";
 import { DocRow } from "@/components/documents/DocRow";
 import { UploadForm } from "@/components/documents/UploadForm";
 import { GeneratorPanel } from "@/components/documents/GeneratorPanel";
@@ -18,12 +18,27 @@ const QB_ALL_OPTIONS = [
   { value: "QB5", label: "QB 5" },
 ];
 
+/**
+ * Ableitung des Demo-Status: bevorzuge org.is_demo, fallback auf trial_active.
+ * Ist org nicht geladen, nehmen wir kein Demo an (defensiv).
+ */
+function resolveIsDemo(org: Org | null): boolean {
+  if (!org) return false;
+  if (typeof org.is_demo === "boolean") return org.is_demo;
+  if (typeof org.trial_active === "boolean") return org.trial_active;
+  return false;
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function DokumentePage() {
   const [docs, setDocs] = useState<Document[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  // Org (für Demo-Erkennung)
+  const [org, setOrg] = useState<Org | null>(null);
+  const [orgLoading, setOrgLoading] = useState(true);
 
   // List filters
   const [filterQb, setFilterQb] = useState("");
@@ -37,6 +52,19 @@ export default function DokumentePage() {
 
   // Upload panel toggle
   const [showUpload, setShowUpload] = useState(false);
+
+  // ── Load org (für Demo-Status) ──────────────────────────────────────────────
+
+  useEffect(() => {
+    setOrgLoading(true);
+    apiFetch<Org>("/api/org")
+      .then((data) => setOrg(data))
+      .catch(() => {
+        // Defensiv: falls /api/org fehlt oder Fehler → kein Demo
+        setOrg(null);
+      })
+      .finally(() => setOrgLoading(false));
+  }, []);
 
   // ── Load documents ──────────────────────────────────────────────────────────
 
@@ -122,6 +150,7 @@ export default function DokumentePage() {
   }
 
   const expiringSoonCount = docs.filter(isExpiringSoon).length;
+  const isDemo = resolveIsDemo(org);
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -159,6 +188,30 @@ export default function DokumentePage() {
         </div>
       </div>
 
+      {/* ── Demo-Hinweis-Banner ───────────────────────────────────────────────── */}
+      {!orgLoading && isDemo && (
+        <div
+          role="note"
+          aria-live="polite"
+          className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 text-sm text-amber-800"
+        >
+          <svg
+            className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span>
+            <strong>Demo-Modus:</strong> Generierte Vorlagen werden als wasserzeichengeschützte PDFs angezeigt und sind nicht kopierbar.{" "}
+            Word-Dateien und kopierbare PDFs stehen nach Freischaltung Ihres Zugangs zur Verfügung.
+          </span>
+        </div>
+      )}
+
       {/* ── Expiry warning banner ─────────────────────────────────────────────── */}
       {expiringSoonCount > 0 && (
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg px-4 py-3 flex items-center gap-3 text-sm text-yellow-800">
@@ -183,7 +236,7 @@ export default function DokumentePage() {
       )}
 
       {/* ── Generator panel ───────────────────────────────────────────────────── */}
-      <GeneratorPanel onGenerated={loadDocs} />
+      <GeneratorPanel onGenerated={loadDocs} isDemo={isDemo} />
 
       {/* ── ZIP download card ─────────────────────────────────────────────────── */}
       <div className="bg-white rounded-xl border border-[#1A5276]/20 p-5">
@@ -363,6 +416,7 @@ export default function DokumentePage() {
                   <DocRow
                     key={doc.id}
                     doc={doc}
+                    org={org}
                     onUpdated={handleDocUpdated}
                     onDeleted={handleDocDeleted}
                   />

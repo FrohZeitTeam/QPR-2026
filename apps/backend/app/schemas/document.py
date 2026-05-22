@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 # Erlaubte Werte — müssen mit den DB-CheckConstraints in models/document.py
 # übereinstimmen. Als Tuple exportiert, damit auch der Upload-Endpoint sie nutzt.
@@ -51,6 +51,18 @@ class DocumentResponse(BaseModel):
     uploaded_by_user_id: int | None
     created_at: datetime
     updated_at: datetime
+    # generator_template_id wird aus dem ORM-Objekt gelesen und dient zur Berechnung
+    # von is_generated. In der JSON-Ausgabe erscheint nur is_generated.
+    generator_template_id: str | None = None
+    is_generated: bool = False
+
+    @model_validator(mode="after")
+    def _compute_is_generated(self) -> "DocumentResponse":
+        self.is_generated = self.generator_template_id is not None
+        return self
+
+    def model_post_init(self, __context) -> None:
+        pass
 
 
 class DocumentUpdateRequest(BaseModel):

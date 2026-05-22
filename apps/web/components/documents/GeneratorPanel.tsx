@@ -12,6 +12,8 @@ import { friendlyGeneratorError } from "@/lib/generator-labels";
 
 interface GeneratorPanelProps {
   onGenerated: () => void;
+  /** true = Demo/kostenloser Tarif — zeigt einen Hinweis im Panel */
+  isDemo?: boolean;
 }
 
 // ─── Inline extra-fields form per template ───────────────────────────────────
@@ -209,7 +211,7 @@ function TemplateCard({ template, onGenerated }: TemplateCardProps) {
 
 // ─── GeneratorPanel ───────────────────────────────────────────────────────────
 
-export function GeneratorPanel({ onGenerated }: GeneratorPanelProps) {
+export function GeneratorPanel({ onGenerated, isDemo = false }: GeneratorPanelProps) {
   const [templates, setTemplates] = useState<GeneratorTemplate[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -268,7 +270,7 @@ export function GeneratorPanel({ onGenerated }: GeneratorPanelProps) {
       {/* ── Panel body ───────────────────────────────────────────────────────── */}
       {open && (
         <div className="px-5 pb-5 border-t border-gray-100">
-          {/* Hinweis-Banner */}
+          {/* Entwurf-Hinweis-Banner */}
           <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 mt-4 mb-4 text-sm text-amber-800">
             <svg className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -278,6 +280,22 @@ export function GeneratorPanel({ onGenerated }: GeneratorPanelProps) {
               Verwendung fachlich und rechtlich geprüft und freigegeben werden.
             </span>
           </div>
+
+          {/* Demo-Tarif-Hinweis */}
+          {isDemo && (
+            <div
+              role="note"
+              className="flex items-start gap-3 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 mb-4 text-sm text-blue-800"
+            >
+              <svg className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+              <span>
+                <strong>Demo-Modus:</strong> Im Demo werden Vorlagen als wasserzeichengeschützte PDFs angezeigt und sind nicht kopierbar.{" "}
+                Word-Dateien und kopierbare PDFs sind nach Freischaltung Ihres Zugangs verfügbar.
+              </span>
+            </div>
+          )}
 
           {/* Loading state */}
           {loading && (

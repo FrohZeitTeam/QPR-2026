@@ -10,6 +10,7 @@ from sqlalchemy import (
     Index,
     Integer,
     String,
+    JSON,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -57,6 +58,10 @@ class Document(Base):
     )
 
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    # Re-Render-Infos für generierte Dokumente
+    generator_template_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    generator_context: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, nullable=False

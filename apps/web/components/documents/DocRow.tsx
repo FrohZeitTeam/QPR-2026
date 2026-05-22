@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { apiBlob, apiFetch, ApiRequestError } from "@/lib/api";
-import type { Document } from "@/lib/types";
+import { friendlyError } from "@/lib/errors";
+import type { Document, Org } from "@/lib/types";
 import { DocTypeBadge } from "./DocTypeBadge";
 import { QbBadge } from "./QbBadge";
 import { ExpiryBadge } from "./ExpiryBadge";
@@ -10,6 +11,7 @@ import { EditDocModal } from "./EditDocModal";
 
 interface DocRowProps {
   doc: Document;
+  org?: Org | null;
   onUpdated: (updated: Document) => void;
   onDeleted: (id: number) => void;
 }
@@ -29,30 +31,84 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export function DocRow({ doc, onUpdated, onDeleted }: DocRowProps) {
-  const [downloading, setDownloading] = useState(false);
+/**
+ * Ableitung des Demo-Status: bevorzuge org.is_demo, fallback auf trial_active.
+ * Ist org nicht geladen, nehmen wir kein Demo an (defensiv).
+ */
+function resolveIsDemo(org?: Org | null): boolean {
+  if (!org) return false;
+  if (typeof org.is_demo === "boolean") return org.is_demo;
+  // Fallback: trial_active
+  if (typeof org.trial_active === "boolean") return org.trial_active;
+  return false;
+}
+
+export function DocRow({ doc, org, onUpdated, onDeleted }: DocRowProps) {
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [downloadingDocx, setDownloadingDocx] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
-  async function handleDownload() {
-    setDownloading(true);
+  const isDemo = resolveIsDemo(org);
+  const isGenerated = doc.is_generated === true;
+
+  // ── PDF / Online-Ansicht ──────────────────────────────────────────────────
+
+  async function handlePdfDownload() {
+    setDownloadingPdf(true);
     setActionError(null);
     try {
       const { blob, filename } = await apiBlob(`/api/documents/${doc.id}/download`);
       const url = URL.createObjectURL(blob);
+      if (isDemo && isGenerated) {
+        // Im Demo: inline in neuem Tab öffnen
+        window.open(url, "_blank", "noopener,noreferrer");
+        // Object-URL nach kurzer Verzögerung freigeben (Tab braucht Zeit zum Laden)
+        setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      } else {
+        // Normaler Download
+        const a = window.document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    } catch (err) {
+      setActionError(friendlyError(err, "Download fehlgeschlagen."));
+    } finally {
+      setDownloadingPdf(false);
+    }
+  }
+
+  // ── Word-Download ─────────────────────────────────────────────────────────
+
+  async function handleDocxDownload() {
+    if (isDemo) {
+      // Sollte nicht erreichbar sein (Button deaktiviert), aber defensiv abfangen
+      setActionError("Word-Download ist im Demo nicht verfügbar. Bitte schalten Sie Ihren Zugang frei.");
+      return;
+    }
+    setDownloadingDocx(true);
+    setActionError(null);
+    try {
+      const { blob, filename } = await apiBlob(`/api/documents/${doc.id}/docx`);
+      const url = URL.createObjectURL(blob);
       const a = window.document.createElement("a");
       a.href = url;
-      a.download = filename;
+      // Sicherstellen, dass die Datei mit .docx endet
+      a.download = filename.endsWith(".docx") ? filename : `${filename}.docx`;
       a.click();
       URL.revokeObjectURL(url);
     } catch (err) {
-      setActionError(err instanceof ApiRequestError ? err.detail : "Download fehlgeschlagen.");
+      setActionError(friendlyError(err, "Word-Download fehlgeschlagen."));
     } finally {
-      setDownloading(false);
+      setDownloadingDocx(false);
     }
   }
+
+  // ── Löschen ───────────────────────────────────────────────────────────────
 
   async function handleDelete() {
     if (!confirmDelete) {
@@ -71,6 +127,15 @@ export function DocRow({ doc, onUpdated, onDeleted }: DocRowProps) {
     }
   }
 
+  // ── Labels & Tooltips ─────────────────────────────────────────────────────
+
+  const pdfButtonLabel =
+    isDemo && isGenerated ? "Online ansehen" : "PDF herunterladen";
+  const pdfButtonTitle =
+    isDemo && isGenerated
+      ? "Demo: mit Wasserzeichen, nicht kopierbar"
+      : "PDF herunterladen";
+
   return (
     <>
       {showEdit && (
@@ -86,7 +151,9 @@ export function DocRow({ doc, onUpdated, onDeleted }: DocRowProps) {
       <tr className="hover:bg-gray-50 transition-colors">
         <td className="px-4 py-3">
           <div className="font-medium text-gray-800 text-sm">{doc.title}</div>
-          <div className="text-xs text-gray-400 mt-0.5">{doc.original_filename} · {formatBytes(doc.size_bytes)}</div>
+          <div className="text-xs text-gray-400 mt-0.5">
+            {doc.original_filename} · {formatBytes(doc.size_bytes)}
+          </div>
         </td>
         <td className="px-4 py-3">
           <DocTypeBadge docType={doc.doc_type} />
@@ -101,27 +168,84 @@ export function DocRow({ doc, onUpdated, onDeleted }: DocRowProps) {
           {formatDateTime(doc.created_at)}
         </td>
         <td className="px-4 py-3">
-          <div className="flex items-center gap-1">
-            {/* Download */}
+          <div className="flex flex-wrap items-center gap-1">
+            {/* PDF / Online-Ansicht */}
             <button
-              onClick={handleDownload}
-              disabled={downloading}
-              title="Herunterladen"
-              className="p-1.5 rounded hover:bg-[#eaf0f6] text-[#1A5276] hover:text-[#2E86C1] transition-colors disabled:opacity-50"
+              onClick={handlePdfDownload}
+              disabled={downloadingPdf}
+              title={pdfButtonTitle}
+              aria-label={pdfButtonLabel}
+              className={`flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition-colors disabled:opacity-50 ${
+                isDemo && isGenerated
+                  ? "bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
+                  : "bg-[#eaf0f6] text-[#1A5276] hover:bg-[#d0e4f0] hover:text-[#2E86C1]"
+              }`}
             >
-              {downloading ? (
-                <span className="w-4 h-4 border-2 border-[#1A5276] border-t-transparent rounded-full animate-spin block" />
+              {downloadingPdf ? (
+                <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+              ) : isDemo && isGenerated ? (
+                /* Auge-Icon für „Online ansehen" */
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
               ) : (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                /* Download-Icon */
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
               )}
+              <span className="hidden sm:inline">{pdfButtonLabel}</span>
             </button>
 
-            {/* Edit */}
+            {/* Demo-Wasserzeichen-Hinweis direkt unter dem Button — nur für generierte Docs im Demo */}
+            {isDemo && isGenerated && (
+              <span
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] text-amber-700 bg-amber-50 border border-amber-100"
+                title="Im Demo werden generierte Dokumente mit Wasserzeichen angezeigt und sind nicht kopierbar."
+              >
+                <svg className="w-3 h-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                Demo
+              </span>
+            )}
+
+            {/* Word-Button — nur für generierte Dokumente */}
+            {isGenerated && (
+              <button
+                onClick={isDemo ? undefined : handleDocxDownload}
+                disabled={isDemo || downloadingDocx}
+                title={
+                  isDemo
+                    ? "Im Demo nicht verfügbar — nach Freischaltung als Word herunterladen"
+                    : "Word-Dokument (.docx) herunterladen"
+                }
+                aria-label={isDemo ? "Word-Download im Demo nicht verfügbar" : "Word (.docx) herunterladen"}
+                aria-disabled={isDemo}
+                className={`flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition-colors ${
+                  isDemo
+                    ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
+                    : "bg-[#eaf0f6] text-[#1A5276] hover:bg-[#d0e4f0] hover:text-[#2E86C1] disabled:opacity-50"
+                }`}
+              >
+                {downloadingDocx ? (
+                  <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  /* Word-Icon (W) */
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                )}
+                <span className="hidden sm:inline">Word (.docx)</span>
+              </button>
+            )}
+
+            {/* Bearbeiten */}
             <button
               onClick={() => setShowEdit(true)}
               title="Bearbeiten"
+              aria-label="Dokument bearbeiten"
               className="p-1.5 rounded hover:bg-[#eaf0f6] text-gray-500 hover:text-[#1A5276] transition-colors"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -129,7 +253,7 @@ export function DocRow({ doc, onUpdated, onDeleted }: DocRowProps) {
               </svg>
             </button>
 
-            {/* Delete */}
+            {/* Löschen */}
             {confirmDelete ? (
               <div className="flex items-center gap-1">
                 <button
@@ -150,6 +274,7 @@ export function DocRow({ doc, onUpdated, onDeleted }: DocRowProps) {
               <button
                 onClick={() => setConfirmDelete(true)}
                 title="Löschen"
+                aria-label="Dokument löschen"
                 className="p-1.5 rounded hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -159,7 +284,7 @@ export function DocRow({ doc, onUpdated, onDeleted }: DocRowProps) {
             )}
           </div>
           {actionError && (
-            <p className="text-xs text-red-600 mt-1">{actionError}</p>
+            <p className="text-xs text-red-600 mt-1 max-w-xs">{actionError}</p>
           )}
         </td>
       </tr>

@@ -79,6 +79,7 @@ def _org_response(org, db: Session) -> OrgResponse:
     trial_active, trial_days_left = _trial_fields(org)
     data.trial_active = trial_active
     data.trial_days_left = trial_days_left
+    data.is_demo = org.subscription_tier in _FREE_TIERS
     return data
 
 
