@@ -9,7 +9,7 @@ interface DocTypeBadgeProps {
 export function DocTypeBadge({ docType }: DocTypeBadgeProps) {
   const label = DOC_TYPE_LABELS[docType] ?? docType;
   return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#eaf0f6] text-[#1A5276]">
+    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-petrol-50 text-petrol-700 border border-petrol-200">
       {label}
     </span>
   );

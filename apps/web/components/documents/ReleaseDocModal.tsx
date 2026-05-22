@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { friendlyError } from "@/lib/errors";
 import { releaseDocument } from "@/lib/doc-workflow";
 import type { Document, DocumentReleaseRequest } from "@/lib/types";
+import { Button, Field, Textarea, Alert, controlClass } from "@/components/ui";
 
 interface ReleaseDocModalProps {
   doc: Document;
@@ -26,6 +27,14 @@ export function ReleaseDocModal({ doc, onClose, onReleased }: ReleaseDocModalPro
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -50,13 +59,19 @@ export function ReleaseDocModal({ doc, onClose, onReleased }: ReleaseDocModalPro
   if (!mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="release-doc-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
       <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 className="text-base font-semibold text-gray-800">Dokument freigeben</h2>
+          <h2 id="release-doc-title" className="text-base font-semibold text-petrol-800">Dokument freigeben</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            className="text-gray-400 hover:text-gray-600 transition-colors rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
             aria-label="Schließen"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -71,69 +86,55 @@ export function ReleaseDocModal({ doc, onClose, onReleased }: ReleaseDocModalPro
             Ohne Angabe gilt heute als Gültigkeitsbeginn und in 3 Jahren als Wiedervorlage.
           </p>
 
-          {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
-              {error}
-            </div>
-          )}
+          {error && <Alert tone="error">{error}</Alert>}
 
           <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Gültig ab</label>
+            <Field label="Gültig ab">
               <input
                 type="date"
                 value={validFrom}
                 onChange={(e) => setValidFrom(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
+                className={controlClass}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Gültig bis</label>
+            </Field>
+            <Field label="Gültig bis">
               <input
                 type="date"
                 value={validUntil}
                 onChange={(e) => setValidUntil(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
+                className={controlClass}
               />
-            </div>
+            </Field>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Wiedervorlage (review_date)</label>
+          <Field label="Wiedervorlage" hint="Erinnerung zur Überprüfung des Dokuments.">
             <input
               type="date"
               value={reviewDate}
               onChange={(e) => setReviewDate(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
+              className={controlClass}
             />
-          </div>
+          </Field>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Änderungsnotiz (optional)</label>
-            <textarea
-              value={changeNote}
-              onChange={(e) => setChangeNote(e.target.value)}
-              rows={2}
-              placeholder="Was hat sich in dieser Version geändert?"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
-            />
-          </div>
+          <Textarea
+            label="Änderungsnotiz (optional)"
+            rows={2}
+            value={changeNote}
+            onChange={(e) => setChangeNote(e.target.value)}
+            placeholder="Was hat sich in dieser Version geändert?"
+          />
 
           <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-            >
+            <Button type="button" variant="secondary" onClick={onClose}>
               Abbrechen
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
-              disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#2E8B57] rounded-lg hover:bg-[#256f46] disabled:opacity-60 transition-colors"
+              loading={saving}
+              className="bg-ampel-gruen hover:brightness-110"
             >
               {saving ? "Wird freigegeben …" : "Freigeben"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

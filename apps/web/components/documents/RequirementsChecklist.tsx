@@ -55,7 +55,7 @@ export function RequirementsChecklist({ requirements, storageKey }: Props) {
               type="checkbox"
               checked={!!checked[i]}
               onChange={() => toggle(i)}
-              className="mt-0.5 h-3.5 w-3.5 rounded border-gray-300 text-[#2E86C1] focus:ring-[#2E86C1]"
+              className="mt-0.5 h-3.5 w-3.5 rounded border-gray-300 text-cta focus:ring-cta"
             />
             <span className={checked[i] ? "line-through text-gray-400" : ""}>
               {r.text}

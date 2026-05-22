@@ -23,6 +23,21 @@ import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 import { TarifMatrix } from "@/components/ui/TarifMatrix";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
 import { hasCapability } from "@/lib/capabilities";
+import {
+  PageHeader,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardBody,
+  Button,
+  Field,
+  Input,
+  Textarea,
+  Select,
+  Alert,
+  Badge,
+  Spinner,
+} from "@/components/ui";
 
 // ─── Hilfsfunktionen ──────────────────────────────────────────────────────────
 
@@ -37,56 +52,29 @@ function fmtDate(iso: string | null): string {
   }
 }
 
-// ─── Section wrapper ──────────────────────────────────────────────────────────
+// ─── Section wrapper (Card mit Titel) ─────────────────────────────────────────
 
 function Section({
   id,
   title,
+  description,
   children,
 }: {
   id?: string;
   title: string;
+  description?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <div
-      id={id}
-      className="bg-white rounded-xl border border-gray-200 overflow-hidden scroll-mt-6"
-    >
-      <div className="px-6 py-4 border-b border-gray-100">
-        <h2 className="font-semibold text-gray-800 text-base">{title}</h2>
-      </div>
-      <div className="px-6 py-5">{children}</div>
-    </div>
+    <Card id={id} className="scroll-mt-6">
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
+      </CardHeader>
+      <CardBody className="px-6 py-5">{children}</CardBody>
+    </Card>
   );
 }
-
-// ─── Formularfeld-Hilfskomponente ─────────────────────────────────────────────
-
-function Field({
-  label,
-  hint,
-  children,
-}: {
-  label: string;
-  hint?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">
-        {label}
-        {hint && (
-          <span className="ml-1 font-normal text-gray-400 text-xs">({hint})</span>
-        )}
-      </label>
-      {children}
-    </div>
-  );
-}
-
-const inputCls =
-  "w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent disabled:bg-gray-50 disabled:text-gray-500";
 
 // ─── Statusanzeige für gespeicherte Meldungen ─────────────────────────────────
 
@@ -96,7 +84,7 @@ function SaveMsg({ msg }: { msg: string | null }) {
     msg.toLowerCase().includes("fehler") || msg.toLowerCase().includes("error");
   return (
     <span
-      className={`text-sm ${isError ? "text-red-600" : "text-green-700"}`}
+      className={`text-sm ${isError ? "text-ampel-rot" : "text-green-700"}`}
       role="status"
       aria-live="polite"
     >
@@ -270,7 +258,7 @@ function AgreementModal({ agreement, onClose, onAccepted }: AgreementModalProps)
               type="checkbox"
               checked={checked}
               onChange={(e) => setChecked(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#2E86C1] focus:ring-[#2E86C1]"
+              className="mt-0.5 h-4 w-4 rounded border-gray-300 text-cta focus:ring-cta"
             />
             <span className="text-sm text-gray-700">
               Ich akzeptiere die vorstehende Vereinbarung im Namen der Organisation und bestätige,
@@ -279,27 +267,21 @@ function AgreementModal({ agreement, onClose, onAccepted }: AgreementModalProps)
           </label>
 
           {err && (
-            <p className="text-xs text-red-600" role="alert">
-              {err}
-            </p>
+            <Alert tone="error">{err}</Alert>
           )}
 
           <div className="flex justify-end gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-sm text-gray-600 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
-            >
+            <Button type="button" variant="secondary" onClick={onClose}>
               Abbrechen
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={handleAccept}
-              disabled={!checked || saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#2E86C1] rounded-md hover:bg-[#236898] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              disabled={!checked}
+              loading={saving}
             >
               {saving ? "Wird akzeptiert …" : "Verbindlich akzeptieren"}
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -339,18 +321,14 @@ function AgreementsSection({ isInhaber }: { isInhaber: boolean }) {
   if (loading) {
     return (
       <p className="text-sm text-gray-500 flex items-center gap-2">
-        <span className="w-4 h-4 border-2 border-gray-300 border-t-[#2E86C1] rounded-full animate-spin" />
+        <Spinner size={16} className="text-cta" />
         Vereinbarungen werden geladen …
       </p>
     );
   }
 
   if (error) {
-    return (
-      <p className="text-sm text-red-600" role="alert">
-        {error}
-      </p>
-    );
+    return <Alert tone="error">{error}</Alert>;
   }
 
   return (
@@ -373,7 +351,7 @@ function AgreementsSection({ isInhaber }: { isInhaber: boolean }) {
               key={agr.doc_type}
               className={`rounded-lg border px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                 isAvv
-                  ? "border-[#2E86C1]/40 bg-[#EBF5FB]"
+                  ? "border-petrol-200 bg-petrol-50"
                   : "border-gray-200 bg-white"
               }`}
             >
@@ -382,11 +360,7 @@ function AgreementsSection({ isInhaber }: { isInhaber: boolean }) {
                   <span className="text-sm font-medium text-gray-800">
                     {info.title}
                   </span>
-                  {isAvv && (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-[#2E86C1] text-white uppercase tracking-wide">
-                      Art. 28 DSGVO
-                    </span>
-                  )}
+                  {isAvv && <Badge tone="petrol">Art. 28 DSGVO</Badge>}
                 </div>
 
                 {isAvv && !agr.up_to_date && (
@@ -418,26 +392,20 @@ function AgreementsSection({ isInhaber }: { isInhaber: boolean }) {
 
               <div className="flex items-center gap-2 shrink-0">
                 {agr.up_to_date ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-green-700 bg-green-50 border border-green-200 px-2.5 py-1 rounded-full">
-                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                    Akzeptiert
-                  </span>
+                  <Badge tone="green" dot>Akzeptiert</Badge>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
-                    Ausstehend
-                  </span>
+                  <Badge tone="yellow" dot>Ausstehend</Badge>
                 )}
 
                 {isInhaber && (
-                  <button
+                  <Button
                     type="button"
+                    variant="secondary"
+                    size="sm"
                     onClick={() => setModalAgreement(agr)}
-                    className="px-3 py-1.5 text-xs font-medium text-[#2E86C1] border border-[#2E86C1] rounded-md hover:bg-[#2E86C1] hover:text-white transition-colors"
                   >
                     {agr.up_to_date ? "Ansehen" : "Ansehen & akzeptieren"}
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -494,38 +462,31 @@ function PasswordChangeSection() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-md">
-      <Field label="Aktuelles Passwort">
-        <input
-          type="password"
-          value={currentPw}
-          onChange={(e) => setCurrentPw(e.target.value)}
-          autoComplete="current-password"
-          required
-          className={inputCls}
-        />
-      </Field>
-      <Field label="Neues Passwort" hint="mind. 10 Zeichen">
-        <input
-          type="password"
-          value={newPw}
-          onChange={(e) => setNewPw(e.target.value)}
-          autoComplete="new-password"
-          required
-          minLength={10}
-          className={inputCls}
-        />
-      </Field>
-      <div className="flex items-center gap-3">
-        <button
-          type="submit"
-          disabled={saving}
-          className="px-4 py-2 bg-[#2E86C1] text-white text-sm font-medium rounded-md hover:bg-[#236898] disabled:opacity-50 transition-colors"
-        >
+      <Input
+        label="Aktuelles Passwort"
+        type="password"
+        value={currentPw}
+        onChange={(e) => setCurrentPw(e.target.value)}
+        autoComplete="current-password"
+        required
+      />
+      <Input
+        label="Neues Passwort"
+        hint="mind. 10 Zeichen"
+        type="password"
+        value={newPw}
+        onChange={(e) => setNewPw(e.target.value)}
+        autoComplete="new-password"
+        required
+        minLength={10}
+      />
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" loading={saving}>
           {saving ? "Wird geändert …" : "Passwort ändern"}
-        </button>
+        </Button>
         {msg && (
           <span
-            className={`text-sm ${msg.type === "success" ? "text-green-700" : "text-red-600"}`}
+            className={`text-sm ${msg.type === "success" ? "text-green-700" : "text-ampel-rot"}`}
             role="status"
             aria-live="polite"
           >
@@ -669,12 +630,10 @@ function StammdatenImportSection({
         an und übernehmen Sie diese in die Organisationsdaten.
       </p>
 
-      <div className="rounded-lg border border-[#2E86C1]/40 bg-[#EBF5FB] px-4 py-3">
-        <p className="text-xs text-gray-700">
-          <span className="font-semibold">Hinweis:</span> Es werden ausschließlich
-          Betriebsstammdaten importiert — keine Patientendaten.
-        </p>
-      </div>
+      <Alert tone="info">
+        <span className="font-semibold">Hinweis:</span> Es werden ausschließlich
+        Betriebsstammdaten importiert — keine Patientendaten.
+      </Alert>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="CSV-Datei">
@@ -683,33 +642,33 @@ function StammdatenImportSection({
             type="file"
             accept=".csv,text/csv"
             onChange={handleFileChange}
-            className="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-[#2E86C1] file:text-white hover:file:bg-[#236898] file:cursor-pointer"
+            className="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-cta file:text-white hover:file:bg-cta-hover file:cursor-pointer"
           />
         </Field>
-        <Field label="Pflegesoftware" hint="optional">
-          <select
-            value={vendor}
-            onChange={(e) => setVendor(e.target.value as ImportVendor | "")}
-            className={`${inputCls} bg-white`}
-          >
-            {VENDOR_OPTIONS.map((o) => (
-              <option key={o.value || "auto"} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </Field>
+        <Select
+          label="Pflegesoftware"
+          hint="optional"
+          value={vendor}
+          onChange={(e) => setVendor(e.target.value as ImportVendor | "")}
+        >
+          {VENDOR_OPTIONS.map((o) => (
+            <option key={o.value || "auto"} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </Select>
       </div>
 
-      <div className="flex items-center gap-3">
-        <button
+      <div className="flex flex-wrap items-center gap-3">
+        <Button
           type="button"
+          variant="secondary"
           onClick={handlePreview}
-          disabled={!file || previewing}
-          className="px-4 py-2 bg-white border border-[#2E86C1] text-[#2E86C1] text-sm font-medium rounded-md hover:bg-[#2E86C1] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          disabled={!file}
+          loading={previewing}
         >
           {previewing ? "Wird geprüft …" : "Vorschau"}
-        </button>
+        </Button>
         {successMsg && (
           <span className="text-sm text-green-700" role="status" aria-live="polite">
             {successMsg}
@@ -717,11 +676,7 @@ function StammdatenImportSection({
         )}
       </div>
 
-      {error && (
-        <p className="text-sm text-red-600" role="alert">
-          {error}
-        </p>
-      )}
+      {error && <Alert tone="error">{error}</Alert>}
 
       {preview && (
         <div className="space-y-4 border-t border-gray-100 pt-5">
@@ -729,9 +684,7 @@ function StammdatenImportSection({
             <h3 className="text-sm font-semibold text-gray-700">
               Erkannte Felder
             </h3>
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-gray-100 text-gray-600 uppercase tracking-wide">
-              Quelle: {preview.vendor}
-            </span>
+            <Badge tone="gray">Quelle: {preview.vendor}</Badge>
           </div>
 
           {mappedEntries.length === 0 ? (
@@ -790,15 +743,10 @@ function StammdatenImportSection({
           )}
 
           {mappedEntries.length > 0 && (
-            <div className="flex items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={handleApply}
-                disabled={applying}
-                className="px-4 py-2 bg-[#2E86C1] text-white text-sm font-medium rounded-md hover:bg-[#236898] disabled:opacity-50 transition-colors"
-              >
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Button type="button" onClick={handleApply} loading={applying}>
                 {applying ? "Wird übernommen …" : "Übernehmen"}
-              </button>
+              </Button>
               <span className="text-xs text-gray-400">
                 Übernimmt die erkannten Felder in die Organisationsdaten.
               </span>
@@ -1113,15 +1061,18 @@ export default function KontoPage() {
       : "Pflegedienstleitung (§ 71 SGB XI)";
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      {/* Seitenüberschrift */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Konto</h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Profil, Organisation, Vereinbarungen und Sicherheit verwalten
-        </p>
-      </div>
+    <div className="max-w-3xl mx-auto">
+      <PageHeader
+        title="Konto"
+        description="Profil, Organisation, Vereinbarungen und Sicherheit verwalten."
+        actions={
+          <Button variant="secondary" onClick={handleLogout}>
+            Abmelden
+          </Button>
+        }
+      />
 
+      <div className="space-y-6">
       {/* AVV-Gate-Banner */}
       {org && !org.avv_accepted && (
         <AvvGateBanner avvAccepted={false} anchorHref="#vereinbarungen" />
@@ -1130,42 +1081,33 @@ export default function KontoPage() {
       {/* ── Profil ── */}
       <Section title="Mein Profil">
         <form onSubmit={handleProfileSave} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <Field label="Vorname">
-              <input
-                type="text"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                className={inputCls}
-                required
-              />
-            </Field>
-            <Field label="Nachname">
-              <input
-                type="text"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                className={inputCls}
-                required
-              />
-            </Field>
-          </div>
-          <Field label="Telefon" hint="optional">
-            <input
-              type="tel"
-              value={profilePhone}
-              onChange={(e) => setProfilePhone(e.target.value)}
-              className={inputCls}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Input
+              label="Vorname"
+              type="text"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              required
             />
-          </Field>
-          <div className="flex items-center gap-3">
-            <button
-              type="submit"
-              disabled={profileSaving}
-              className="px-4 py-2 bg-[#2E86C1] text-white text-sm font-medium rounded-md hover:bg-[#236898] disabled:opacity-50 transition-colors"
-            >
+            <Input
+              label="Nachname"
+              type="text"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              required
+            />
+          </div>
+          <Input
+            label="Telefon"
+            hint="optional"
+            type="tel"
+            value={profilePhone}
+            onChange={(e) => setProfilePhone(e.target.value)}
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit" loading={profileSaving}>
               {profileSaving ? "Wird gespeichert …" : "Speichern"}
-            </button>
+            </Button>
             <SaveMsg msg={profileMsg} />
           </div>
         </form>
@@ -1178,42 +1120,35 @@ export default function KontoPage() {
 
             {/* Basisdaten */}
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <Field label="Name der Einrichtung">
-                  <input
-                    type="text"
-                    value={orgName}
-                    onChange={(e) => setOrgName(e.target.value)}
-                    disabled={!isInhaber}
-                    className={inputCls}
-                    required
-                  />
-                </Field>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Prüfteil</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
+                  label="Name der Einrichtung"
+                  type="text"
+                  value={orgName}
+                  onChange={(e) => setOrgName(e.target.value)}
+                  disabled={!isInhaber}
+                  required
+                />
+                <Field label="Prüfteil">
                   <span className="inline-flex items-center px-3 py-2 bg-gray-100 rounded-md text-sm text-gray-700 font-medium">
                     {org.pruefteil}
                   </span>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <Field label="IK-Nummer" hint="optional">
-                  <input
-                    type="text"
-                    value={orgIkNumber}
-                    onChange={(e) => setOrgIkNumber(e.target.value)}
-                    disabled={!isInhaber}
-                    className={inputCls}
-                  />
                 </Field>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Tarif
-                  </label>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
+                  label="IK-Nummer"
+                  hint="optional"
+                  type="text"
+                  value={orgIkNumber}
+                  onChange={(e) => setOrgIkNumber(e.target.value)}
+                  disabled={!isInhaber}
+                />
+                <Field label="Tarif">
                   <span className="inline-flex items-center px-3 py-2 bg-gray-100 rounded-md text-sm text-gray-700 font-medium capitalize">
                     {org.subscription_tier}
                   </span>
-                </div>
+                </Field>
               </div>
             </div>
 
@@ -1223,46 +1158,42 @@ export default function KontoPage() {
                 Adresse
               </h3>
               <div className="space-y-3">
-                <Field label="Straße und Hausnummer" hint="optional">
-                  <input
+                <Input
+                  label="Straße und Hausnummer"
+                  hint="optional"
+                  type="text"
+                  value={orgStreet}
+                  onChange={(e) => setOrgStreet(e.target.value)}
+                  disabled={!isInhaber}
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <Input
+                    label="PLZ"
+                    hint="optional"
                     type="text"
-                    value={orgStreet}
-                    onChange={(e) => setOrgStreet(e.target.value)}
+                    value={orgPostalCode}
+                    onChange={(e) => setOrgPostalCode(e.target.value)}
                     disabled={!isInhaber}
-                    className={inputCls}
                   />
-                </Field>
-                <div className="grid grid-cols-3 gap-4">
-                  <Field label="PLZ" hint="optional">
-                    <input
+                  <div className="sm:col-span-2">
+                    <Input
+                      label="Ort"
+                      hint="optional"
                       type="text"
-                      value={orgPostalCode}
-                      onChange={(e) => setOrgPostalCode(e.target.value)}
+                      value={orgCity}
+                      onChange={(e) => setOrgCity(e.target.value)}
                       disabled={!isInhaber}
-                      className={inputCls}
                     />
-                  </Field>
-                  <div className="col-span-2">
-                    <Field label="Ort" hint="optional">
-                      <input
-                        type="text"
-                        value={orgCity}
-                        onChange={(e) => setOrgCity(e.target.value)}
-                        disabled={!isInhaber}
-                        className={inputCls}
-                      />
-                    </Field>
                   </div>
                 </div>
-                <Field label="Land" hint="optional">
-                  <input
-                    type="text"
-                    value={orgCountry}
-                    onChange={(e) => setOrgCountry(e.target.value)}
-                    disabled={!isInhaber}
-                    className={inputCls}
-                  />
-                </Field>
+                <Input
+                  label="Land"
+                  hint="optional"
+                  type="text"
+                  value={orgCountry}
+                  onChange={(e) => setOrgCountry(e.target.value)}
+                  disabled={!isInhaber}
+                />
               </div>
             </div>
 
@@ -1272,49 +1203,45 @@ export default function KontoPage() {
                 Rechtliche Angaben
               </h3>
               <div className="space-y-3">
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="Rechtlicher Name" hint="optional">
-                    <input
-                      type="text"
-                      value={orgLegalName}
-                      onChange={(e) => setOrgLegalName(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="z. B. Pflege GmbH & Co. KG"
-                      className={inputCls}
-                    />
-                  </Field>
-                  <Field label="Rechtsform" hint="optional">
-                    <input
-                      type="text"
-                      value={orgRechtsform}
-                      onChange={(e) => setOrgRechtsform(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="z. B. GmbH, e.V., gGmbH"
-                      className={inputCls}
-                    />
-                  </Field>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Rechtlicher Name"
+                    hint="optional"
+                    type="text"
+                    value={orgLegalName}
+                    onChange={(e) => setOrgLegalName(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="z. B. Pflege GmbH & Co. KG"
+                  />
+                  <Input
+                    label="Rechtsform"
+                    hint="optional"
+                    type="text"
+                    value={orgRechtsform}
+                    onChange={(e) => setOrgRechtsform(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="z. B. GmbH, e.V., gGmbH"
+                  />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="USt-IdNr." hint="optional">
-                    <input
-                      type="text"
-                      value={orgUstId}
-                      onChange={(e) => setOrgUstId(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="DE123456789"
-                      className={inputCls}
-                    />
-                  </Field>
-                  <Field label="Handelsregisternummer" hint="optional">
-                    <input
-                      type="text"
-                      value={orgRegisterNo}
-                      onChange={(e) => setOrgRegisterNo(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="HRB 12345"
-                      className={inputCls}
-                    />
-                  </Field>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="USt-IdNr."
+                    hint="optional"
+                    type="text"
+                    value={orgUstId}
+                    onChange={(e) => setOrgUstId(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="DE123456789"
+                  />
+                  <Input
+                    label="Handelsregisternummer"
+                    hint="optional"
+                    type="text"
+                    value={orgRegisterNo}
+                    onChange={(e) => setOrgRegisterNo(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="HRB 12345"
+                  />
                 </div>
               </div>
             </div>
@@ -1325,59 +1252,54 @@ export default function KontoPage() {
                 Verantwortliche
               </h3>
               <div className="space-y-3">
-                <Field label="Geschäftsführung / Trägervertretung" hint="optional">
-                  <input
+                <Input
+                  label="Geschäftsführung / Trägervertretung"
+                  hint="optional"
+                  type="text"
+                  value={orgManagerName}
+                  onChange={(e) => setOrgManagerName(e.target.value)}
+                  disabled={!isInhaber}
+                  placeholder="Vor- und Nachname"
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label={leitungLabel}
+                    hint="optional"
                     type="text"
-                    value={orgManagerName}
-                    onChange={(e) => setOrgManagerName(e.target.value)}
+                    value={orgLeitungName}
+                    onChange={(e) => setOrgLeitungName(e.target.value)}
                     disabled={!isInhaber}
                     placeholder="Vor- und Nachname"
-                    className={inputCls}
                   />
-                </Field>
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label={leitungLabel} hint="optional">
-                    <input
-                      type="text"
-                      value={orgLeitungName}
-                      onChange={(e) => setOrgLeitungName(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="Vor- und Nachname"
-                      className={inputCls}
-                    />
-                  </Field>
-                  <Field label="Qualifikation Leitung" hint="optional">
-                    <input
-                      type="text"
-                      value={orgLeitungQual}
-                      onChange={(e) => setOrgLeitungQual(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="z. B. Examinierte Pflegefachkraft"
-                      className={inputCls}
-                    />
-                  </Field>
+                  <Input
+                    label="Qualifikation Leitung"
+                    hint="optional"
+                    type="text"
+                    value={orgLeitungQual}
+                    onChange={(e) => setOrgLeitungQual(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="z. B. Examinierte Pflegefachkraft"
+                  />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="Datenschutzbeauftragter (Name)" hint="optional">
-                    <input
-                      type="text"
-                      value={orgDsbName}
-                      onChange={(e) => setOrgDsbName(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="Vor- und Nachname oder Organisation"
-                      className={inputCls}
-                    />
-                  </Field>
-                  <Field label="DSB Kontakt" hint="optional">
-                    <input
-                      type="text"
-                      value={orgDsbContact}
-                      onChange={(e) => setOrgDsbContact(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="E-Mail oder Telefon"
-                      className={inputCls}
-                    />
-                  </Field>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Datenschutzbeauftragter (Name)"
+                    hint="optional"
+                    type="text"
+                    value={orgDsbName}
+                    onChange={(e) => setOrgDsbName(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="Vor- und Nachname oder Organisation"
+                  />
+                  <Input
+                    label="DSB Kontakt"
+                    hint="optional"
+                    type="text"
+                    value={orgDsbContact}
+                    onChange={(e) => setOrgDsbContact(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="E-Mail oder Telefon"
+                  />
                 </div>
               </div>
             </div>
@@ -1393,102 +1315,93 @@ export default function KontoPage() {
                 deren Prüfungstauglichkeit.
               </p>
               <div className="space-y-3">
-                <Field label="Träger / Geschäftsführung" hint="optional">
-                  <input
+                <Input
+                  label="Träger / Geschäftsführung"
+                  hint="optional"
+                  type="text"
+                  value={orgTraegerName}
+                  onChange={(e) => setOrgTraegerName(e.target.value)}
+                  disabled={!isInhaber}
+                  placeholder="Trägername oder Geschäftsführung"
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Stellv. Leitung (Name)"
+                    hint="optional"
                     type="text"
-                    value={orgTraegerName}
-                    onChange={(e) => setOrgTraegerName(e.target.value)}
+                    value={orgStellvName}
+                    onChange={(e) => setOrgStellvName(e.target.value)}
                     disabled={!isInhaber}
-                    placeholder="Trägername oder Geschäftsführung"
-                    className={inputCls}
+                    placeholder="Vor- und Nachname"
                   />
-                </Field>
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="Stellv. Leitung (Name)" hint="optional">
-                    <input
-                      type="text"
-                      value={orgStellvName}
-                      onChange={(e) => setOrgStellvName(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="Vor- und Nachname"
-                      className={inputCls}
-                    />
-                  </Field>
-                  <Field label="Qualifikation Stellv." hint="optional">
-                    <input
-                      type="text"
-                      value={orgStellvQual}
-                      onChange={(e) => setOrgStellvQual(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="z. B. Examinierte Pflegefachkraft"
-                      className={inputCls}
-                    />
-                  </Field>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="Leitung — Mobil/Notfall" hint="optional">
-                    <input
-                      type="tel"
-                      value={orgLeitungMobil}
-                      onChange={(e) => setOrgLeitungMobil(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="+49 …"
-                      className={inputCls}
-                    />
-                  </Field>
-                  <Field label="Hygienebeauftragte/r" hint="optional">
-                    <input
-                      type="text"
-                      value={orgHygieneBeauftragter}
-                      onChange={(e) => setOrgHygieneBeauftragter(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="Vor- und Nachname"
-                      className={inputCls}
-                    />
-                  </Field>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="Qualitätsbeauftragte/r (QMB)" hint="optional">
-                    <input
-                      type="text"
-                      value={orgQmbName}
-                      onChange={(e) => setOrgQmbName(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="Vor- und Nachname"
-                      className={inputCls}
-                    />
-                  </Field>
-                  <Field label="Pflegesoftware" hint="optional">
-                    <input
-                      type="text"
-                      value={orgPflegesoftware}
-                      onChange={(e) => setOrgPflegesoftware(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="z. B. MediFox, DAN, Vivendi"
-                      className={inputCls}
-                    />
-                  </Field>
-                </div>
-                <Field label="Versorgungsgebiet" hint="optional">
-                  <input
+                  <Input
+                    label="Qualifikation Stellv."
+                    hint="optional"
                     type="text"
-                    value={orgVersorgungsgebiet}
-                    onChange={(e) => setOrgVersorgungsgebiet(e.target.value)}
+                    value={orgStellvQual}
+                    onChange={(e) => setOrgStellvQual(e.target.value)}
                     disabled={!isInhaber}
-                    placeholder="z. B. Stadtteile / Landkreis"
-                    className={inputCls}
+                    placeholder="z. B. Examinierte Pflegefachkraft"
                   />
-                </Field>
-                <Field label="Leistungsspektrum" hint="optional">
-                  <textarea
-                    value={orgLeistungsspektrum}
-                    onChange={(e) => setOrgLeistungsspektrum(e.target.value)}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Leitung — Mobil/Notfall"
+                    hint="optional"
+                    type="tel"
+                    value={orgLeitungMobil}
+                    onChange={(e) => setOrgLeitungMobil(e.target.value)}
                     disabled={!isInhaber}
-                    rows={2}
-                    placeholder="z. B. Grundpflege, Behandlungspflege (HKP), Hauswirtschaft, §45b-Betreuung"
-                    className={inputCls}
+                    placeholder="+49 …"
                   />
-                </Field>
+                  <Input
+                    label="Hygienebeauftragte/r"
+                    hint="optional"
+                    type="text"
+                    value={orgHygieneBeauftragter}
+                    onChange={(e) => setOrgHygieneBeauftragter(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="Vor- und Nachname"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Qualitätsbeauftragte/r (QMB)"
+                    hint="optional"
+                    type="text"
+                    value={orgQmbName}
+                    onChange={(e) => setOrgQmbName(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="Vor- und Nachname"
+                  />
+                  <Input
+                    label="Pflegesoftware"
+                    hint="optional"
+                    type="text"
+                    value={orgPflegesoftware}
+                    onChange={(e) => setOrgPflegesoftware(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="z. B. MediFox, DAN, Vivendi"
+                  />
+                </div>
+                <Input
+                  label="Versorgungsgebiet"
+                  hint="optional"
+                  type="text"
+                  value={orgVersorgungsgebiet}
+                  onChange={(e) => setOrgVersorgungsgebiet(e.target.value)}
+                  disabled={!isInhaber}
+                  placeholder="z. B. Stadtteile / Landkreis"
+                />
+                <Textarea
+                  label="Leistungsspektrum"
+                  hint="optional"
+                  value={orgLeistungsspektrum}
+                  onChange={(e) => setOrgLeistungsspektrum(e.target.value)}
+                  disabled={!isInhaber}
+                  rows={2}
+                  placeholder="z. B. Grundpflege, Behandlungspflege (HKP), Hauswirtschaft, §45b-Betreuung"
+                />
               </div>
             </div>
 
@@ -1498,71 +1411,63 @@ export default function KontoPage() {
                 Kontakt &amp; Abrechnung
               </h3>
               <div className="space-y-3">
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="Telefon" hint="optional">
-                    <input
-                      type="tel"
-                      value={orgPhone}
-                      onChange={(e) => setOrgPhone(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="+49 30 …"
-                      className={inputCls}
-                    />
-                  </Field>
-                  <Field label="Website" hint="optional">
-                    <input
-                      type="url"
-                      value={orgWebsite}
-                      onChange={(e) => setOrgWebsite(e.target.value)}
-                      disabled={!isInhaber}
-                      placeholder="https://…"
-                      className={inputCls}
-                    />
-                  </Field>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="Kontakt-E-Mail" hint="optional">
-                    <input
-                      type="email"
-                      value={orgContactEmail}
-                      onChange={(e) => setOrgContactEmail(e.target.value)}
-                      disabled={!isInhaber}
-                      className={inputCls}
-                    />
-                  </Field>
-                  <Field label="Rechnungs-E-Mail" hint="optional">
-                    <input
-                      type="email"
-                      value={orgBillingEmail}
-                      onChange={(e) => setOrgBillingEmail(e.target.value)}
-                      disabled={!isInhaber}
-                      className={inputCls}
-                    />
-                  </Field>
-                </div>
-                <Field label="Rechnungsadresse" hint="optional">
-                  <textarea
-                    value={orgBillingAddress}
-                    onChange={(e) => setOrgBillingAddress(e.target.value)}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Telefon"
+                    hint="optional"
+                    type="tel"
+                    value={orgPhone}
+                    onChange={(e) => setOrgPhone(e.target.value)}
                     disabled={!isInhaber}
-                    rows={3}
-                    placeholder="Straße, PLZ Ort (falls abweichend)"
-                    className={`${inputCls} resize-none`}
+                    placeholder="+49 30 …"
                   />
-                </Field>
+                  <Input
+                    label="Website"
+                    hint="optional"
+                    type="url"
+                    value={orgWebsite}
+                    onChange={(e) => setOrgWebsite(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="https://…"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Kontakt-E-Mail"
+                    hint="optional"
+                    type="email"
+                    value={orgContactEmail}
+                    onChange={(e) => setOrgContactEmail(e.target.value)}
+                    disabled={!isInhaber}
+                  />
+                  <Input
+                    label="Rechnungs-E-Mail"
+                    hint="optional"
+                    type="email"
+                    value={orgBillingEmail}
+                    onChange={(e) => setOrgBillingEmail(e.target.value)}
+                    disabled={!isInhaber}
+                  />
+                </div>
+                <Textarea
+                  label="Rechnungsadresse"
+                  hint="optional"
+                  value={orgBillingAddress}
+                  onChange={(e) => setOrgBillingAddress(e.target.value)}
+                  disabled={!isInhaber}
+                  rows={3}
+                  className="resize-none"
+                  placeholder="Straße, PLZ Ort (falls abweichend)"
+                />
               </div>
             </div>
 
             {/* Nur Inhaber kann speichern */}
             {isInhaber ? (
-              <div className="flex items-center gap-3 pt-1">
-                <button
-                  type="submit"
-                  disabled={orgSaving}
-                  className="px-4 py-2 bg-[#2E86C1] text-white text-sm font-medium rounded-md hover:bg-[#236898] disabled:opacity-50 transition-colors"
-                >
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Button type="submit" loading={orgSaving}>
                   {orgSaving ? "Wird gespeichert …" : "Speichern"}
-                </button>
+                </Button>
                 <SaveMsg msg={orgMsg} />
               </div>
             ) : (
@@ -1637,9 +1542,7 @@ export default function KontoPage() {
                       </td>
                       <td className="py-2 pr-4 text-gray-600">{m.email}</td>
                       <td className="py-2">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">
-                          {roleLabel(m.role)}
-                        </span>
+                        <Badge tone="gray">{roleLabel(m.role)}</Badge>
                       </td>
                     </tr>
                   ))}
@@ -1651,71 +1554,57 @@ export default function KontoPage() {
           <div className="border-t border-gray-100 pt-5">
             <h3 className="text-sm font-semibold text-gray-700 mb-4">Mitglied einladen</h3>
             <form onSubmit={handleInvite} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <Field label="Vorname">
-                  <input
-                    type="text"
-                    value={inviteFirstName}
-                    onChange={(e) => setInviteFirstName(e.target.value)}
-                    className={inputCls}
-                    required
-                  />
-                </Field>
-                <Field label="Nachname">
-                  <input
-                    type="text"
-                    value={inviteLastName}
-                    onChange={(e) => setInviteLastName(e.target.value)}
-                    className={inputCls}
-                    required
-                  />
-                </Field>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
+                  label="Vorname"
+                  type="text"
+                  value={inviteFirstName}
+                  onChange={(e) => setInviteFirstName(e.target.value)}
+                  required
+                />
+                <Input
+                  label="Nachname"
+                  type="text"
+                  value={inviteLastName}
+                  onChange={(e) => setInviteLastName(e.target.value)}
+                  required
+                />
               </div>
-              <Field label="E-Mail-Adresse">
-                <input
-                  type="email"
-                  value={inviteEmail}
-                  onChange={(e) => setInviteEmail(e.target.value)}
-                  className={inputCls}
-                  required
-                />
-              </Field>
-              <Field label="Passwort">
-                <input
-                  type="password"
-                  value={invitePassword}
-                  onChange={(e) => setInvitePassword(e.target.value)}
-                  autoComplete="new-password"
-                  className={inputCls}
-                  required
-                  minLength={8}
-                />
-              </Field>
-              <Field label="Rolle">
-                <select
-                  value={inviteRole}
-                  onChange={(e) => setInviteRole(e.target.value as UserRole)}
-                  className={`${inputCls} bg-white`}
-                  required
-                >
-                  {invitableRoles.map((r) => (
-                    <option key={r} value={r}>
-                      {roleLabel(r)}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <div className="flex items-center gap-3">
-                <button
-                  type="submit"
-                  disabled={inviteSaving}
-                  className="px-4 py-2 bg-[#2E86C1] text-white text-sm font-medium rounded-md hover:bg-[#236898] disabled:opacity-50 transition-colors"
-                >
+              <Input
+                label="E-Mail-Adresse"
+                type="email"
+                value={inviteEmail}
+                onChange={(e) => setInviteEmail(e.target.value)}
+                required
+              />
+              <Input
+                label="Passwort"
+                type="password"
+                value={invitePassword}
+                onChange={(e) => setInvitePassword(e.target.value)}
+                autoComplete="new-password"
+                required
+                minLength={8}
+              />
+              <Select
+                label="Rolle"
+                value={inviteRole}
+                onChange={(e) => setInviteRole(e.target.value as UserRole)}
+                required
+              >
+                {invitableRoles.map((r) => (
+                  <option key={r} value={r}>
+                    {roleLabel(r)}
+                  </option>
+                ))}
+              </Select>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button type="submit" loading={inviteSaving}>
                   {inviteSaving ? "Wird eingeladen …" : "Mitglied einladen"}
-                </button>
+                </Button>
                 {inviteMsg && (
                   <span
-                    className={`text-sm ${inviteMsg.type === "success" ? "text-green-700" : "text-red-600"}`}
+                    className={`text-sm ${inviteMsg.type === "success" ? "text-green-700" : "text-ampel-rot"}`}
                     role="status"
                     aria-live="polite"
                   >
@@ -1741,23 +1630,21 @@ export default function KontoPage() {
             <p className="text-xs text-gray-500 mb-3">
               Laden Sie alle Daten Ihrer Organisation als JSON-Datei herunter (DSGVO Art. 20).
             </p>
-            <button
+            <Button
               type="button"
+              variant="secondary"
               onClick={handleExport}
-              disabled={exporting}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 hover:border-gray-400 transition-colors disabled:opacity-50"
-            >
-              {exporting ? (
-                <span className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
-              ) : (
+              loading={exporting}
+              leftIcon={
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
-              )}
+              }
+            >
               Daten herunterladen
-            </button>
+            </Button>
             {exportError && (
-              <p className="mt-2 text-xs text-red-600" role="alert">{exportError}</p>
+              <Alert tone="error" className="mt-2">{exportError}</Alert>
             )}
           </div>
 
@@ -1804,19 +1691,20 @@ export default function KontoPage() {
                         value={deleteConfirmInput}
                         onChange={(e) => setDeleteConfirmInput(e.target.value)}
                         placeholder="LÖSCHEN"
-                        className="w-full border border-red-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent bg-white"
+                        className="w-full border border-red-300 rounded-md px-3 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ampel-rot/40 focus:border-ampel-rot bg-white"
                       />
                     </div>
                     {deleteError && (
                       <p className="text-xs text-red-700" role="alert">{deleteError}</p>
                     )}
-                    <button
+                    <Button
                       type="submit"
-                      disabled={deleteConfirmInput !== "LÖSCHEN" || deleting}
-                      className="px-4 py-2 bg-red-700 text-white text-sm font-medium rounded-md hover:bg-red-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      variant="danger"
+                      disabled={deleteConfirmInput !== "LÖSCHEN"}
+                      loading={deleting}
                     >
                       {deleting ? "Wird gelöscht …" : "Organisation endgültig löschen"}
-                    </button>
+                    </Button>
                   </form>
                 </div>
               )}
@@ -1824,15 +1712,6 @@ export default function KontoPage() {
           )}
         </div>
       </Section>
-
-      {/* Abmelden */}
-      <div className="flex justify-end">
-        <button
-          onClick={handleLogout}
-          className="px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 hover:border-gray-400 transition-colors"
-        >
-          Abmelden
-        </button>
       </div>
     </div>
   );

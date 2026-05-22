@@ -21,7 +21,7 @@ export function SlotMatrix({ slots, onChanged }: SlotMatrixProps) {
 
   if (slots.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 p-10 text-center text-sm text-gray-500">
+      <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-10 text-center text-sm text-gray-500">
         Keine Slots definiert.
       </div>
     );
@@ -38,7 +38,7 @@ export function SlotMatrix({ slots, onChanged }: SlotMatrixProps) {
         return (
           <section key={qbKey}>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-[#1A5276]">{qbLabel(qbKey)}</h3>
+              <h3 className="text-sm font-semibold text-petrol-800">{qbLabel(qbKey)}</h3>
               <span className="text-xs tabular-nums text-gray-400">
                 {fulfilled}/{required} freigegeben
               </span>

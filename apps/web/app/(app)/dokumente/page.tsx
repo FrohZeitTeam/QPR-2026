@@ -10,6 +10,7 @@ import { CoverageHeader } from "@/components/documents/CoverageHeader";
 import { SlotMatrix } from "@/components/documents/SlotMatrix";
 import { BatchUpload } from "@/components/documents/BatchUpload";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "@/components/documents/constants";
+import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass } from "@/components/ui";
 
 // ─── QB filter chips for the ZIP download ────────────────────────────────────
 
@@ -224,67 +225,52 @@ export default function DokumentePage() {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* ── Page header ──────────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-        <div className="flex-1">
-          <h1 className="text-2xl font-bold text-gray-900">Prüfungsmappe</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Schließen Sie Lücken in Ihrer Mappen-Soll-Struktur: Laden Sie Nachweise je Slot hoch
-            oder erzeugen Sie Entwürfe. Den Fortschritt sehen Sie oben.
-          </p>
-        </div>
-        <div className="flex flex-shrink-0 gap-2">
-          <button
+      <PageHeader
+        title="Prüfungsmappe"
+        description="Schließen Sie Lücken in Ihrer Mappen-Soll-Struktur: Laden Sie Nachweise je Slot hoch oder erzeugen Sie Entwürfe. Den Fortschritt sehen Sie oben."
+        actions={
+          <Button
             onClick={() => setShowUpload((v) => !v)}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1A5276] rounded-lg hover:bg-[#2E86C1] transition-colors"
             aria-expanded={showUpload}
-          >
-            {showUpload ? (
-              <>
+            leftIcon={
+              showUpload ? (
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
-                Schließen
-              </>
-            ) : (
-              <>
+              ) : (
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
                 </svg>
-                Dokument hochladen
-              </>
-            )}
-          </button>
-        </div>
-      </div>
+              )
+            }
+          >
+            {showUpload ? "Schließen" : "Dokument hochladen"}
+          </Button>
+        }
+      />
 
       {/* ── Demo-Hinweis-Banner ───────────────────────────────────────────────── */}
       {!orgLoading && isDemo && (
-        <div
-          role="note"
-          aria-live="polite"
-          className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 text-sm text-amber-800"
-        >
-          <svg className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-          <span>
-            <strong>Demo-Modus:</strong> Generierte Vorlagen werden als wasserzeichengeschützte PDFs angezeigt und sind nicht kopierbar.{" "}
-            Word-Dateien und kopierbare PDFs stehen nach Freischaltung Ihres Zugangs zur Verfügung.
-          </span>
-        </div>
+        <Alert tone="warning" title="Demo-Modus">
+          Generierte Vorlagen werden als wasserzeichengeschützte PDFs angezeigt und sind nicht
+          kopierbar. Word-Dateien und kopierbare PDFs stehen nach Freischaltung Ihres Zugangs zur
+          Verfügung.
+        </Alert>
       )}
 
       {/* ── Coverage-Header ───────────────────────────────────────────────────── */}
       {mappeError ? (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm flex items-center gap-3">
-          {mappeError}
-          <button onClick={loadMappe} className="ml-auto text-xs underline hover:no-underline">
-            Erneut versuchen
-          </button>
-        </div>
+        <Alert tone="error">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="flex-1">{mappeError}</span>
+            <Button variant="secondary" size="sm" onClick={loadMappe}>
+              Erneut versuchen
+            </Button>
+          </div>
+        </Alert>
       ) : mappeLoading && !coverage ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 flex items-center justify-center">
-          <div className="w-8 h-8 border-4 border-[#2E86C1] border-t-transparent rounded-full animate-spin" />
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-8 flex items-center justify-center text-cta">
+          <Spinner size={32} />
         </div>
       ) : coverage ? (
         <CoverageHeader
@@ -307,7 +293,7 @@ export default function DokumentePage() {
           onClick={() => setTab("mappe")}
           className={`pb-2 text-sm font-medium border-b-2 transition-colors ${
             tab === "mappe"
-              ? "border-[#1A5276] text-[#1A5276]"
+              ? "border-petrol-700 text-petrol-700"
               : "border-transparent text-gray-500 hover:text-gray-700"
           }`}
         >
@@ -317,7 +303,7 @@ export default function DokumentePage() {
           onClick={() => setTab("alle")}
           className={`pb-2 text-sm font-medium border-b-2 transition-colors ${
             tab === "alle"
-              ? "border-[#1A5276] text-[#1A5276]"
+              ? "border-petrol-700 text-petrol-700"
               : "border-transparent text-gray-500 hover:text-gray-700"
           }`}
         >
@@ -331,8 +317,8 @@ export default function DokumentePage() {
           <BatchUpload onUploaded={refetchAll} />
 
           {mappeLoading && slots.length === 0 ? (
-            <div className="flex items-center justify-center h-40">
-              <div className="w-8 h-8 border-4 border-[#2E86C1] border-t-transparent rounded-full animate-spin" />
+            <div className="flex items-center justify-center h-40 text-cta">
+              <Spinner size={32} />
             </div>
           ) : (
             <SlotMatrix slots={slots} onChanged={refetchAll} />
@@ -344,14 +330,14 @@ export default function DokumentePage() {
       {tab === "alle" && (
         <div className="space-y-6">
           {/* ZIP download card */}
-          <div className="bg-white rounded-xl border border-[#1A5276]/20 p-5">
+          <div className="bg-white rounded-xl border border-petrol-700/20 shadow-sm p-5">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <svg className="w-5 h-5 text-[#1A5276]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <svg className="w-5 h-5 text-petrol-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
-                  <h2 className="text-base font-semibold text-[#1A5276]">Prüfungsmappe herunterladen</h2>
+                  <h2 className="text-base font-semibold text-petrol-800">Prüfungsmappe herunterladen</h2>
                 </div>
                 <p className="text-sm text-gray-500">
                   Alle Dokumente als strukturiertes ZIP-Archiv für den MD-Prüfer exportieren.
@@ -365,8 +351,8 @@ export default function DokumentePage() {
                       onClick={() => toggleZipQb(qb.value)}
                       className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
                         zipQbFilter.has(qb.value)
-                          ? "bg-[#1A5276] text-white border-[#1A5276]"
-                          : "bg-white text-gray-600 border-gray-300 hover:border-[#2E86C1]"
+                          ? "bg-petrol-700 text-white border-petrol-700"
+                          : "bg-white text-gray-600 border-gray-300 hover:border-cta"
                       }`}
                     >
                       {qb.label}
@@ -387,38 +373,36 @@ export default function DokumentePage() {
                 )}
               </div>
               <div className="flex-shrink-0">
-                <button
+                <Button
+                  size="lg"
                   onClick={handleZipDownload}
-                  disabled={zipping}
-                  className="flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#1A5276] rounded-lg hover:bg-[#2E86C1] disabled:opacity-60 transition-colors"
+                  loading={zipping}
+                  leftIcon={
+                    !zipping ? (
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                      </svg>
+                    ) : undefined
+                  }
                 >
-                  {zipping ? (
-                    <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
-                  )}
                   {zipping ? "Erstelle ZIP …" : "ZIP herunterladen"}
-                </button>
+                </Button>
               </div>
             </div>
             {zipError && (
-              <div className="mt-3 bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
-                {zipError}
-              </div>
+              <div className="mt-3"><Alert tone="error">{zipError}</Alert></div>
             )}
           </div>
 
           {/* Filters */}
-          <div className="bg-white rounded-xl border border-gray-200 p-4">
+          <Card className="p-4">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-medium text-gray-600">Filter:</span>
 
               <select
                 value={filterQb}
                 onChange={(e) => setFilterQb(e.target.value)}
-                className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] bg-white min-w-[120px]"
+                className={`${controlClass} w-auto min-w-[120px] py-1.5`}
               >
                 <option value="">Alle QB</option>
                 {QB_OPTIONS.map((o) => (
@@ -429,7 +413,7 @@ export default function DokumentePage() {
               <select
                 value={filterDocType}
                 onChange={(e) => setFilterDocType(e.target.value)}
-                className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] bg-white min-w-[160px]"
+                className={`${controlClass} w-auto min-w-[160px] py-1.5`}
               >
                 <option value="">Alle Typen</option>
                 {DOC_TYPE_OPTIONS.map((o) => (
@@ -442,7 +426,7 @@ export default function DokumentePage() {
                   type="checkbox"
                   checked={filterExpiring}
                   onChange={(e) => setFilterExpiring(e.target.checked)}
-                  className="rounded border-gray-300 text-[#1A5276] focus:ring-[#2E86C1]"
+                  className="rounded border-gray-300 text-petrol-700 focus:ring-cta"
                 />
                 Nur bald ablaufende
               </label>
@@ -460,30 +444,35 @@ export default function DokumentePage() {
                 {loading ? "Lädt …" : `${docs.length} Dokument${docs.length !== 1 ? "e" : ""}`}
               </span>
             </div>
-          </div>
+          </Card>
 
           {/* Document table */}
           {loadError ? (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm">
-              {loadError}
-            </div>
+            <Alert tone="error">{loadError}</Alert>
           ) : loading ? (
-            <div className="flex items-center justify-center h-40">
-              <div className="w-8 h-8 border-4 border-[#2E86C1] border-t-transparent rounded-full animate-spin" />
+            <div className="flex items-center justify-center h-40 text-cta">
+              <Spinner size={32} />
             </div>
           ) : docs.length === 0 ? (
-            <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
-              <svg className="w-12 h-12 text-gray-200 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-              </svg>
-              <p className="text-gray-500 text-sm">
-                {filterQb || filterDocType || filterExpiring
-                  ? "Keine Dokumente für diesen Filter gefunden."
-                  : "Noch keine Dokumente vorhanden. Laden Sie jetzt das erste Dokument hoch."}
-              </p>
-            </div>
+            <EmptyState
+              icon={
+                <svg className="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              }
+              title={
+                filterQb || filterDocType || filterExpiring
+                  ? "Keine Dokumente für diesen Filter gefunden"
+                  : "Noch keine Dokumente vorhanden"
+              }
+              description={
+                filterQb || filterDocType || filterExpiring
+                  ? "Passen Sie die Filter an oder setzen Sie sie zurück."
+                  : "Laden Sie jetzt das erste Dokument hoch oder erzeugen Sie einen Entwurf."
+              }
+            />
           ) : (
-            <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>

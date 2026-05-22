@@ -5,6 +5,7 @@ import { apiUpload } from "@/lib/api";
 import type { Document } from "@/lib/types";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "./constants";
 import { friendlyError } from "@/lib/errors";
+import { Button, Input, Select, Field, Alert, controlClass } from "@/components/ui";
 
 interface UploadPrefill {
   title?: string;
@@ -89,42 +90,26 @@ export function UploadForm({ onUploaded, slotKey, prefill, onCancel, compact = f
 
   const wrapperClass = compact
     ? "bg-gray-50 rounded-lg border border-gray-200 p-4"
-    : "bg-white rounded-xl border border-gray-200 p-6";
+    : "bg-white rounded-xl border border-gray-200 shadow-sm p-6";
 
   return (
     <div className={wrapperClass}>
       {!compact && (
-        <h2 className="text-base font-semibold text-gray-800 mb-4">Dokument hochladen</h2>
+        <h2 className="text-base font-semibold text-petrol-800 mb-4">Dokument hochladen</h2>
       )}
 
       {/* DSGVO-Hinweis */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 mb-5 flex items-start gap-3">
-        <svg
-          className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={1.5}
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <p className="text-sm text-blue-800">
-          <strong>Hinweis:</strong> Bitte nur prüfungsrelevante Dokumente hochladen.
-          Vermeiden Sie Patientennamen im Dateinamen. Die Verarbeitung erfolgt im Rahmen
-          Ihrer Auftragsverarbeitungs-Vereinbarung.
-        </p>
-      </div>
+      <Alert tone="info" className="mb-5" title="Hinweis zum Datenschutz">
+        Bitte nur prüfungsrelevante Dokumente hochladen. Vermeiden Sie Patientennamen im
+        Dateinamen. Die Verarbeitung erfolgt im Rahmen Ihrer Auftragsverarbeitungs-Vereinbarung.
+      </Alert>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        {error && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
-            {error}
-          </div>
-        )}
+        {error && <Alert tone="error">{error}</Alert>}
 
         {/* File drop zone */}
         <div
-          className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#2E86C1] transition-colors cursor-pointer"
+          className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-cta transition-colors cursor-pointer"
           onClick={() => fileInputRef.current?.click()}
         >
           <input
@@ -136,7 +121,7 @@ export function UploadForm({ onUploaded, slotKey, prefill, onCancel, compact = f
           />
           {file ? (
             <div className="flex items-center justify-center gap-2 text-sm text-gray-700">
-              <svg className="w-5 h-5 text-[#1A5276]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <svg className="w-5 h-5 text-petrol-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
               <span className="font-medium">{file.name}</span>
@@ -156,108 +141,76 @@ export function UploadForm({ onUploaded, slotKey, prefill, onCancel, compact = f
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Titel <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="z. B. QM-Handbuch 2025"
-              required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
-            />
-          </div>
+          <Input
+            className="sm:col-span-2"
+            label="Titel"
+            required
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="z. B. QM-Handbuch 2025"
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Dokumenttyp {!slotKey && <span className="text-red-500">*</span>}
-              {slotKey && <span className="text-xs font-normal text-gray-400"> (aus Slot abgeleitet)</span>}
-            </label>
-            <select
-              value={docType}
-              onChange={(e) => setDocType(e.target.value)}
-              required={!slotKey}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent bg-white"
-            >
-              <option value="">– bitte wählen –</option>
-              {DOC_TYPE_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </div>
+          <Select
+            label={
+              <>
+                Dokumenttyp{" "}
+                {slotKey && <span className="text-xs font-normal text-gray-400">(aus Slot abgeleitet)</span>}
+              </>
+            }
+            required={!slotKey}
+            value={docType}
+            onChange={(e) => setDocType(e.target.value)}
+          >
+            <option value="">– bitte wählen –</option>
+            {DOC_TYPE_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </Select>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Qualitätsbereich (optional)
-            </label>
-            <select
-              value={qbKey}
-              onChange={(e) => setQbKey(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent bg-white"
-            >
-              <option value="">– kein QB –</option>
-              {QB_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </div>
+          <Select
+            label="Qualitätsbereich (optional)"
+            value={qbKey}
+            onChange={(e) => setQbKey(e.target.value)}
+          >
+            <option value="">– kein QB –</option>
+            {QB_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </Select>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Gültig ab
-            </label>
+          <Field label="Gültig ab">
             <input
               type="date"
               value={validFrom}
               onChange={(e) => setValidFrom(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
+              className={controlClass}
             />
-          </div>
+          </Field>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Gültig bis
-            </label>
+          <Field label="Gültig bis">
             <input
               type="date"
               value={validUntil}
               onChange={(e) => setValidUntil(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
+              className={controlClass}
             />
-          </div>
+          </Field>
         </div>
 
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-wrap justify-end gap-3">
           {onCancel && (
-            <button
-              type="button"
-              onClick={onCancel}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-            >
+            <Button type="button" variant="secondary" onClick={onCancel}>
               Abbrechen
-            </button>
+            </Button>
           )}
           {file && (
-            <button
-              type="button"
-              onClick={reset}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-            >
+            <Button type="button" variant="secondary" onClick={reset}>
               Zurücksetzen
-            </button>
+            </Button>
           )}
-          <button
-            type="submit"
-            disabled={uploading || !file}
-            className="px-5 py-2 text-sm font-medium text-white bg-[#1A5276] rounded-lg hover:bg-[#2E86C1] disabled:opacity-60 transition-colors flex items-center gap-2"
-          >
-            {uploading && (
-              <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            )}
+          <Button type="submit" disabled={!file} loading={uploading}>
             {uploading ? "Hochladen …" : "Hochladen"}
-          </button>
+          </Button>
         </div>
       </form>
     </div>

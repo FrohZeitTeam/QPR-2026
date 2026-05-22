@@ -15,11 +15,11 @@ const STATUS_DISPLAY_ORDER = [
 
 function dotClass(tone: StatusTone): string {
   return tone === "gruen"
-    ? "bg-[#2E8B57]"
+    ? "bg-ampel-gruen"
     : tone === "gelb"
-    ? "bg-[#C6892A]"
+    ? "bg-ampel-gelb"
     : tone === "rot"
-    ? "bg-[#B5341E]"
+    ? "bg-ampel-rot"
     : "bg-gray-400";
 }
 
@@ -116,9 +116,9 @@ export function QbTabs({ tabs, activeQb, onSelect, variant = "sidebar" }: QbTabs
               key={tab.qbKey}
               type="button"
               onClick={() => onSelect(tab.qbKey)}
-              className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1] ${
+              className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cta ${
                 isActive
-                  ? "bg-[#eaf0f6] border-[#2E86C1] text-[#1A5276]"
+                  ? "bg-petrol-50 border-petrol-500 text-petrol-800"
                   : "bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300"
               }`}
             >
@@ -146,9 +146,9 @@ export function QbTabs({ tabs, activeQb, onSelect, variant = "sidebar" }: QbTabs
             key={tab.qbKey}
             type="button"
             onClick={() => onSelect(tab.qbKey)}
-            className={`w-full text-left px-3 py-3 rounded-md transition-colors border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1] ${
+            className={`w-full text-left px-3 py-3 rounded-md transition-colors border focus:outline-none focus-visible:ring-2 focus-visible:ring-cta ${
               isActive
-                ? "bg-[#eaf0f6] border-[#2E86C1] text-[#1A5276]"
+                ? "bg-petrol-50 border-petrol-500 text-petrol-800"
                 : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300"
             }`}
           >

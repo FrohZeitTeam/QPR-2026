@@ -30,7 +30,7 @@ function CoverageRing({ percent, draftPercent }: RingProps) {
   const pct = clamp(percent);
   const draftPct = clamp(Math.max(draftPercent, percent)); // Entwurf-Ring umfasst freigegeben
 
-  const color = pct >= 100 ? "#2E8B57" : pct > 0 ? "#2E86C1" : "#d1d5db";
+  const color = pct >= 100 ? "#2e8b57" : pct > 0 ? "#2e86c1" : "#d1d5db";
 
   return (
     <div className="relative flex-shrink-0" style={{ width: size, height: size }}>
@@ -64,7 +64,7 @@ function CoverageRing({ percent, draftPercent }: RingProps) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-2xl font-bold tabular-nums text-[#1A5276]">{Math.round(pct)}%</span>
+        <span className="text-2xl font-bold tabular-nums text-petrol-800">{Math.round(pct)}%</span>
         <span className="text-[11px] text-gray-400">vollständig</span>
       </div>
     </div>
@@ -167,7 +167,7 @@ export function CoverageHeader({ coverage, missing, inProgress, onJumpToSlot }: 
   const expiringCount = warnings.expired.length + warnings.expiring_soon.length;
 
   return (
-    <div className="bg-white rounded-xl border border-[#1A5276]/20 p-5 space-y-5">
+    <div className="bg-white rounded-xl border border-petrol-700/20 shadow-sm p-5 space-y-5">
       {/* ── Top: Ring + per-QB ampels ──────────────────────────────────────── */}
       <div className="flex flex-col lg:flex-row gap-6 items-center lg:items-start">
         <div className="flex items-center gap-4">
@@ -177,7 +177,7 @@ export function CoverageHeader({ coverage, missing, inProgress, onJumpToSlot }: 
               Mappe zu {Math.round(overall.coverage_percent)} % vollständig
             </p>
             <p className="tabular-nums">
-              <strong className="text-[#2E8B57]">{overall.slots_fulfilled}</strong>
+              <strong className="text-ampel-gruen">{overall.slots_fulfilled}</strong>
               {" von "}
               <strong>{overall.slots_required}</strong> Pflicht-Slots freigegeben
             </p>

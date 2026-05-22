@@ -181,7 +181,7 @@ export function WorkflowActions({
               type="button"
               onClick={() => run("new-version", () => newDocumentVersion(docId))}
               disabled={busy !== null}
-              className={`${baseBtn} ${pad} bg-[#eaf0f6] text-[#1A5276] hover:bg-[#d0e4f0]`}
+              className={`${baseBtn} ${pad} bg-petrol-50 text-petrol-700 hover:bg-petrol-100`}
               title="Neue Version als Entwurf anlegen"
             >
               {busy === "new-version" ? (

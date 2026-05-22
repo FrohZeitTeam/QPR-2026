@@ -243,7 +243,7 @@ export function DocPreviewModal({ doc, onClose }: DocPreviewModalProps) {
               {pageUrl === null ? (
                 /* Loading skeleton */
                 <div className="flex items-center justify-center bg-gray-100 aspect-[1/1.414]">
-                  <span className="w-8 h-8 border-3 border-[#1A5276] border-t-transparent rounded-full animate-spin" />
+                  <span className="w-8 h-8 border-3 border-petrol-700 border-t-transparent rounded-full animate-spin" />
                 </div>
               ) : pageUrl === false ? (
                 /* Page load error */

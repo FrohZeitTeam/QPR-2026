@@ -20,8 +20,8 @@ export function ClassificationBadge({ classification }: ClassificationBadgeProps
       <span
         className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${
           isKI
-            ? "bg-amber-50 text-amber-700 border-amber-200"
-            : "bg-[#eaf0f6] text-[#1A5276] border-[#a1c3df]"
+            ? "bg-orange-50 text-orange-700 border-orange-200"
+            : "bg-petrol-50 text-petrol-700 border-petrol-200"
         }`}
       >
         {label}
@@ -31,7 +31,7 @@ export function ClassificationBadge({ classification }: ClassificationBadgeProps
           <button
             type="button"
             aria-label={`Information zu: ${label}`}
-            className="flex items-center justify-center w-4 h-4 rounded-full bg-gray-200 text-gray-500 hover:bg-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1] transition-colors text-xs font-bold leading-none"
+            className="flex items-center justify-center w-4 h-4 rounded-full bg-gray-200 text-gray-500 hover:bg-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cta transition-colors text-xs font-bold leading-none"
           >
             ?
           </button>

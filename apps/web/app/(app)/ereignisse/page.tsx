@@ -6,6 +6,7 @@ import type { Event } from "@/lib/types";
 import { EventRow } from "@/components/events/EventRow";
 import { EventForm } from "@/components/events/EventForm";
 import { EVENT_TYPE_OPTIONS, SEVERITY_OPTIONS, STATUS_OPTIONS } from "@/components/events/constants";
+import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass } from "@/components/ui";
 
 export default function EreignissePage() {
   const [events, setEvents] = useState<Event[]>([]);
@@ -51,37 +52,28 @@ export default function EreignissePage() {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* ── Page header ──────────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-        <div className="flex-1">
-          <h1 className="text-2xl font-bold text-gray-900">Ereignis- und Risikolog</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Dokumentieren Sie meldepflichtige Ereignisse, Beinahe-Fehler und Risiken.
-            Alle Einträge werden nach Schweregrad, Status und Maßnahmenstand geführt.
-          </p>
-        </div>
-        <div className="flex-shrink-0">
-          <button
+      <PageHeader
+        title="Ereignis- und Risikolog"
+        description="Dokumentieren Sie meldepflichtige Ereignisse, Beinahe-Fehler und Risiken. Alle Einträge werden nach Schweregrad, Status und Maßnahmenstand geführt."
+        actions={
+          <Button
             onClick={() => setShowForm((v) => !v)}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1A5276] rounded-lg hover:bg-[#2E86C1] transition-colors"
+            leftIcon={
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            }
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
             Neues Ereignis
-          </button>
-        </div>
-      </div>
+          </Button>
+        }
+      />
 
       {/* ── Datenschutz-Hinweis (permanent visible) ──────────────────────────── */}
-      <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 flex items-start gap-3">
-        <svg className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-        </svg>
-        <p className="text-sm text-amber-800">
-          <strong>Datenschutz:</strong> Bitte in keinem Freitextfeld Klarnamen, Geburtsdaten oder andere
-          personenbezogene Daten eintragen. Verwenden Sie ausschließlich Pseudonyme oder interne Kürzel.
-        </p>
-      </div>
+      <Alert tone="warning" title="Datenschutz">
+        Bitte in keinem Freitextfeld Klarnamen, Geburtsdaten oder andere personenbezogene Daten
+        eintragen. Verwenden Sie ausschließlich Pseudonyme oder interne Kürzel.
+      </Alert>
 
       {/* ── Stats bar ─────────────────────────────────────────────────────────── */}
       {!loading && events.length > 0 && (
@@ -96,7 +88,7 @@ export default function EreignissePage() {
               color: "text-green-700",
             },
           ].map((stat) => (
-            <div key={stat.label} className="bg-white rounded-lg border border-gray-200 p-3 text-center">
+            <div key={stat.label} className="bg-white rounded-lg border border-gray-200 shadow-sm p-3 text-center">
               <p className={`text-xl font-bold ${stat.color}`}>{stat.value}</p>
               <p className="text-xs text-gray-500 mt-0.5">{stat.label}</p>
             </div>
@@ -113,14 +105,14 @@ export default function EreignissePage() {
       )}
 
       {/* ── Filters ───────────────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4">
+      <Card className="p-4">
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-sm font-medium text-gray-600">Filter:</span>
 
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] bg-white min-w-[140px]"
+            className={`${controlClass} w-auto min-w-[140px] py-1.5`}
           >
             <option value="">Alle Status</option>
             {STATUS_OPTIONS.map((o) => (
@@ -131,7 +123,7 @@ export default function EreignissePage() {
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] bg-white min-w-[160px]"
+            className={`${controlClass} w-auto min-w-[160px] py-1.5`}
           >
             <option value="">Alle Typen</option>
             {EVENT_TYPE_OPTIONS.map((o) => (
@@ -142,7 +134,7 @@ export default function EreignissePage() {
           <select
             value={filterSeverity}
             onChange={(e) => setFilterSeverity(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] bg-white min-w-[130px]"
+            className={`${controlClass} w-auto min-w-[130px] py-1.5`}
           >
             <option value="">Alle Schweregrade</option>
             {SEVERITY_OPTIONS.map((o) => (
@@ -163,38 +155,42 @@ export default function EreignissePage() {
             {loading ? "Lädt …" : `${events.length} Ereignis${events.length !== 1 ? "se" : ""}`}
           </span>
         </div>
-      </div>
+      </Card>
 
       {/* ── Events table ─────────────────────────────────────────────────────── */}
       {loadError ? (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm">
-          {loadError}
-        </div>
+        <Alert tone="error">{loadError}</Alert>
       ) : loading ? (
-        <div className="flex items-center justify-center h-40">
-          <div className="w-8 h-8 border-4 border-[#2E86C1] border-t-transparent rounded-full animate-spin" />
+        <div className="flex items-center justify-center h-40 text-cta">
+          <Spinner size={32} />
         </div>
       ) : events.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
-          <svg className="w-12 h-12 text-gray-200 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-          </svg>
-          <p className="text-gray-500 text-sm">
-            {filterStatus || filterType || filterSeverity
-              ? "Keine Ereignisse für diesen Filter gefunden."
-              : "Noch keine Ereignisse erfasst."}
-          </p>
-          {!showForm && (
-            <button
-              onClick={() => setShowForm(true)}
-              className="mt-4 px-4 py-2 text-sm font-medium text-[#1A5276] border border-[#1A5276] rounded-lg hover:bg-[#eaf0f6] transition-colors"
-            >
-              Erstes Ereignis erfassen
-            </button>
-          )}
-        </div>
+        <EmptyState
+          icon={
+            <svg className="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          }
+          title={
+            filterStatus || filterType || filterSeverity
+              ? "Keine Ereignisse für diesen Filter gefunden"
+              : "Noch keine Ereignisse erfasst"
+          }
+          description={
+            filterStatus || filterType || filterSeverity
+              ? "Passen Sie die Filter an oder setzen Sie sie zurück."
+              : "Legen Sie das erste Ereignis an, um Ihr Risikolog zu starten."
+          }
+          action={
+            !showForm && !(filterStatus || filterType || filterSeverity) ? (
+              <Button variant="secondary" onClick={() => setShowForm(true)}>
+                Erstes Ereignis erfassen
+              </Button>
+            ) : undefined
+          }
+        />
       ) : (
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>

@@ -14,6 +14,7 @@ import {
   EVENT_TYPE_LABELS,
   QB_OPTIONS,
 } from "@/components/events/constants";
+import { Button, Alert, Spinner, Card, CardBody } from "@/components/ui";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -118,8 +119,8 @@ export default function EreignisDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-[#2E86C1] border-t-transparent rounded-full animate-spin" />
+      <div className="flex items-center justify-center h-64 text-cta">
+        <Spinner size={32} />
       </div>
     );
   }
@@ -129,16 +130,14 @@ export default function EreignisDetailPage() {
       <div className="max-w-3xl mx-auto space-y-4">
         <Link
           href="/ereignisse"
-          className="inline-flex items-center gap-1 text-sm text-[#1A5276] hover:underline"
+          className="inline-flex items-center gap-1 text-sm text-petrol-700 hover:underline"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
           Zurück zur Übersicht
         </Link>
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm">
-          {loadError ?? "Ereignis konnte nicht geladen werden."}
-        </div>
+        <Alert tone="error">{loadError ?? "Ereignis konnte nicht geladen werden."}</Alert>
       </div>
     );
   }
@@ -173,31 +172,28 @@ export default function EreignisDetailPage() {
           onClick={(e) => { if (e.target === e.currentTarget) setConfirmErledigt(false); }}
         >
           <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-4">
-            <h3 id="confirm-erledigt-title" className="text-base font-semibold text-gray-800">
+            <h3 id="confirm-erledigt-title" className="text-base font-semibold text-petrol-800">
               Ereignis als erledigt markieren?
             </h3>
             <p className="text-sm text-gray-600">
               Das Ereignis wird als <strong>Erledigt</strong> gekennzeichnet. Dieser Status kann jederzeit geändert werden.
             </p>
             <div className="flex justify-end gap-3">
-              <button
+              <Button
                 type="button"
+                variant="secondary"
                 onClick={() => { setConfirmErledigt(false); setPendingStatus(null); }}
-                className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors min-h-[44px]"
               >
                 Abbrechen
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => applyStatusChange(pendingStatus)}
-                disabled={changingStatus}
-                className="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 disabled:opacity-60 transition-colors flex items-center gap-2 min-h-[44px]"
+                loading={changingStatus}
+                className="bg-ampel-gruen hover:brightness-110"
               >
-                {changingStatus && (
-                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                )}
                 Ja, als erledigt markieren
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -205,7 +201,7 @@ export default function EreignisDetailPage() {
 
       {/* ── Breadcrumb ───────────────────────────────────────────────────────── */}
       <div className="flex items-center gap-2 text-sm text-gray-500">
-        <Link href="/ereignisse" className="hover:text-[#1A5276] transition-colors">
+        <Link href="/ereignisse" className="hover:text-petrol-700 transition-colors">
           Ereignislog
         </Link>
         <svg className="w-4 h-4 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -215,40 +211,39 @@ export default function EreignisDetailPage() {
       </div>
 
       {/* ── Datenschutz-Hinweis ───────────────────────────────────────────────── */}
-      <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5 flex items-center gap-2">
-        <svg className="w-4 h-4 text-amber-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-        </svg>
-        <p className="text-xs text-amber-800">
-          <strong>Datenschutz:</strong> Keine Klarnamen oder personenbezogenen Daten in Freitextfeldern.
-        </p>
-      </div>
+      <Alert tone="warning">
+        <strong>Datenschutz:</strong> Keine Klarnamen oder personenbezogenen Daten in Freitextfeldern.
+      </Alert>
 
       {/* ── Header card ───────────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <Card>
+        <CardBody className="p-6">
         <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-          <div className="w-10 h-10 rounded-lg bg-[#eaf0f6] flex items-center justify-center text-[#1A5276] flex-shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-petrol-50 flex items-center justify-center text-petrol-700 flex-shrink-0">
             <EventTypeIcon eventType={event.event_type} className="w-5 h-5" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <h1 className="text-xl font-bold text-gray-900 leading-tight">{event.title}</h1>
+              <h1 className="text-xl font-bold text-petrol-800 leading-tight">{event.title}</h1>
               <SeverityBadge severity={event.severity} />
               <StatusBadge status={event.status} />
             </div>
             <p className="text-sm text-gray-500">{typeLabel}</p>
           </div>
           {/* Edit button */}
-          <button
+          <Button
             type="button"
+            variant="secondary"
             onClick={() => setShowEdit(true)}
-            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:border-gray-400 transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1]"
+            className="shrink-0"
+            leftIcon={
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            }
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-            </svg>
             Bearbeiten
-          </button>
+          </Button>
         </div>
 
         {/* Metadata grid */}
@@ -312,7 +307,7 @@ export default function EreignisDetailPage() {
                   type="button"
                   disabled={isCurrentStatus || changingStatus}
                   onClick={() => requestStatusChange(s)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg border transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1] disabled:cursor-default ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg border transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cta disabled:cursor-default ${
                     isCurrentStatus
                       ? `${colorCurrent} ring-2 ring-offset-1 ring-current`
                       : `bg-white ${colorHover} disabled:opacity-60`
@@ -333,29 +328,30 @@ export default function EreignisDetailPage() {
           </div>
 
           {statusError && (
-            <p className="mt-2 text-xs text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2">
-              {statusError}
-            </p>
+            <div className="mt-2"><Alert tone="error">{statusError}</Alert></div>
           )}
         </div>
-      </div>
+        </CardBody>
+      </Card>
 
       {/* ── Actions / Maßnahmen ───────────────────────────────────────────────── */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <ActionList
-          eventId={event.id}
-          actions={event.actions}
-          onActionsChanged={(updatedActions) =>
-            setEvent((prev) => prev ? { ...prev, actions: updatedActions } : prev)
-          }
-        />
-      </div>
+      <Card>
+        <CardBody className="p-6">
+          <ActionList
+            eventId={event.id}
+            actions={event.actions}
+            onActionsChanged={(updatedActions) =>
+              setEvent((prev) => prev ? { ...prev, actions: updatedActions } : prev)
+            }
+          />
+        </CardBody>
+      </Card>
 
       {/* ── Back link ─────────────────────────────────────────────────────────── */}
       <div className="pb-4">
         <button
           onClick={() => router.back()}
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-[#1A5276] transition-colors"
+          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-petrol-700 transition-colors"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />

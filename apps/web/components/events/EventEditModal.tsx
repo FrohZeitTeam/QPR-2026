@@ -14,6 +14,7 @@ import {
   QB_OPTIONS,
   SEVERITY_OPTIONS,
 } from "./constants";
+import { Button, Input, Select, Textarea, Field, Alert, controlClass } from "@/components/ui";
 
 // ─── Props ─────────────────────────────────────────────────────────────────────
 
@@ -132,14 +133,14 @@ export function EventEditModal({ event, onClose, onSaved }: EventEditModalProps)
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <h2 id="event-edit-title" className="text-base font-semibold text-gray-800">
+          <h2 id="event-edit-title" className="text-base font-semibold text-petrol-800">
             Ereignis bearbeiten
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Schließen"
-            className="p-1.5 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1] min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="p-1.5 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta flex items-center justify-center"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -148,149 +149,94 @@ export function EventEditModal({ event, onClose, onSaved }: EventEditModalProps)
         </div>
 
         {/* Datenschutz-Hinweis */}
-        <div className="mx-6 mt-4 bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5 flex items-center gap-2">
-          <svg className="w-4 h-4 text-amber-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <p className="text-xs text-amber-800">
+        <div className="px-6 pt-4">
+          <Alert tone="warning">
             <strong>Datenschutz:</strong> Keine Klarnamen oder personenbezogenen Daten in Freitextfeldern.
-          </p>
+          </Alert>
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="px-6 py-4 space-y-4">
-          {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
-              {error}
-            </div>
-          )}
+          {error && <Alert tone="error">{error}</Alert>}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Ereignistyp <span className="text-red-500">*</span>
-              </label>
-              <select
-                value={eventType}
-                onChange={(e) => setEventType(e.target.value as EventType)}
-                required
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] bg-white"
-              >
-                {EVENT_TYPE_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-            </div>
+            <Select
+              label="Ereignistyp"
+              required
+              value={eventType}
+              onChange={(e) => setEventType(e.target.value as EventType)}
+            >
+              {EVENT_TYPE_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </Select>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Schweregrad <span className="text-red-500">*</span>
-              </label>
-              <select
-                value={severity}
-                onChange={(e) => setSeverity(e.target.value as SeverityType)}
-                required
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] bg-white"
-              >
-                {SEVERITY_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-            </div>
+            <Select
+              label="Schweregrad"
+              required
+              value={severity}
+              onChange={(e) => setSeverity(e.target.value as SeverityType)}
+            >
+              {SEVERITY_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </Select>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Datum / Uhrzeit <span className="text-red-500">*</span>
-              </label>
+            <Field label="Datum / Uhrzeit" required>
               <input
                 ref={firstFocusRef}
                 type="datetime-local"
                 value={occurredAt}
                 onChange={(e) => setOccurredAt(e.target.value)}
                 required
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1]"
+                className={controlClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Qualitätsbereich (optional)
-              </label>
-              <select
-                value={qbKey}
-                onChange={(e) => setQbKey(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] bg-white"
-              >
-                <option value="">– kein QB –</option>
-                {QB_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-            </div>
+            <Select
+              label="Qualitätsbereich (optional)"
+              value={qbKey}
+              onChange={(e) => setQbKey(e.target.value)}
+            >
+              <option value="">– kein QB –</option>
+              {QB_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </Select>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Titel <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1]"
-            />
-          </div>
+          <Input
+            label="Titel"
+            required
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Beschreibung <span className="text-red-500">*</span>
-            </label>
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              rows={4}
-              required
-              placeholder="Sachliche Schilderung. Keine Klarnamen verwenden."
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] resize-y"
-            />
-          </div>
+          <Textarea
+            label="Beschreibung"
+            required
+            rows={4}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Sachliche Schilderung. Keine Klarnamen verwenden."
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Betroffene Person (Pseudonym)
-            </label>
-            <input
-              type="text"
-              value={samplePersonRef}
-              onChange={(e) => setSamplePersonRef(e.target.value)}
-              placeholder="z. B. Bewohner A, Bew. 12 — KEIN Klarname"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1]"
-            />
-            <p className="text-xs text-gray-400 mt-1">
-              Nur Pseudonyme erlaubt. Keine Namen, keine Geburtsdaten.
-            </p>
-          </div>
+          <Input
+            label="Betroffene Person (Pseudonym)"
+            hint="Nur Pseudonyme erlaubt. Keine Namen, keine Geburtsdaten."
+            value={samplePersonRef}
+            onChange={(e) => setSamplePersonRef(e.target.value)}
+            placeholder="z. B. Bewohner A, Bew. 12 — KEIN Klarname"
+          />
 
           {/* Footer buttons */}
-          <div className="flex justify-end gap-3 pt-2 border-t border-gray-100">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors min-h-[44px]"
-            >
+          <div className="flex justify-end gap-3 pt-3 border-t border-gray-100">
+            <Button type="button" variant="secondary" onClick={onClose}>
               Abbrechen
-            </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="px-5 py-2 text-sm font-medium text-white bg-[#1A5276] rounded-lg hover:bg-[#2E86C1] disabled:opacity-60 transition-colors flex items-center gap-2 min-h-[44px]"
-            >
-              {saving && (
-                <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              )}
+            </Button>
+            <Button type="submit" loading={saving}>
               {saving ? "Speichern …" : "Änderungen speichern"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

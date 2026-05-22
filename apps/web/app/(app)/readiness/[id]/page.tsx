@@ -6,6 +6,7 @@ import Link from "next/link";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { friendlyError } from "@/lib/errors";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
+import { Card, CardBody, Button, ButtonLink, Badge, Alert, Spinner } from "@/components/ui";
 import { QbTabs } from "@/components/readiness/QbTabs";
 import { ItemRow } from "@/components/readiness/ItemRow";
 import type {
@@ -249,8 +250,8 @@ export default function AssessmentDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-[#2E86C1] border-t-transparent rounded-full animate-spin" />
+      <div className="flex items-center justify-center h-64 text-petrol-600">
+        <Spinner size={32} />
       </div>
     );
   }
@@ -258,16 +259,10 @@ export default function AssessmentDetailPage() {
   if (error) {
     return (
       <div className="max-w-2xl mx-auto pt-8 space-y-4">
-        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-sm text-red-700">
-          {error}
-        </div>
-        <button
-          type="button"
-          onClick={() => router.push("/readiness")}
-          className="text-sm text-[#2E86C1] hover:underline"
-        >
+        <Alert tone="error">{error}</Alert>
+        <Button variant="ghost" size="sm" onClick={() => router.push("/readiness")}>
           ← Zurück zur Übersicht
-        </button>
+        </Button>
       </div>
     );
   }
@@ -292,7 +287,7 @@ export default function AssessmentDetailPage() {
       {/* Back link */}
       <Link
         href="/readiness"
-        className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-[#1A5276] transition-colors"
+        className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-petrol-700 transition-colors"
       >
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -301,135 +296,135 @@ export default function AssessmentDetailPage() {
       </Link>
 
       {/* Disclaimer — Selbsteinschätzung, keine verbindliche MD-Bewertung */}
-      <div className="flex items-start gap-2.5 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
-        <svg className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <p className="text-xs text-amber-800 leading-relaxed">
-          <span className="font-semibold">Selbsteinschätzung zur Vorbereitung.</span>{" "}
-          Die verbindliche A–D-Bewertung erfolgt durch den Medizinischen Dienst über eine
-          Personenstichprobe. Die hier gewählten Einstufungen dienen ausschließlich Ihrer
-          internen Vorbereitung.
-        </p>
-      </div>
+      <Alert
+        tone="warning"
+        title="Selbsteinschätzung zur Vorbereitung"
+        icon={
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        }
+      >
+        Die verbindliche A–D-Bewertung erfolgt durch den Medizinischen Dienst über eine
+        Personenstichprobe. Die hier gewählten Einstufungen dienen ausschließlich Ihrer
+        internen Vorbereitung.
+      </Alert>
 
       {/* Header card */}
-      <div className="bg-white border border-gray-200 rounded-xl p-5">
-        <div className="flex flex-col lg:flex-row lg:items-center gap-5">
-          {/* Selbsteinschätzungs-Fortschritt (KEINE Qualitätsnote) */}
-          <div className="shrink-0 flex flex-col items-center gap-1">
-            <div className="w-24 h-24 rounded-full border-4 border-[#2E86C1] flex items-center justify-center bg-[#eaf0f6]">
-              <span className="text-2xl font-bold tabular-nums text-[#1A5276]">
-                {progressPct}%
+      <Card>
+        <CardBody className="p-5">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-5">
+            {/* Selbsteinschätzungs-Fortschritt (KEINE Qualitätsnote) */}
+            <div className="shrink-0 flex flex-col items-center gap-1">
+              <div className="w-24 h-24 rounded-full border-4 border-petrol-500 flex items-center justify-center bg-petrol-50">
+                <span className="text-2xl font-bold tabular-nums text-petrol-800">
+                  {progressPct}%
+                </span>
+              </div>
+              <span className="text-xs font-medium text-gray-600 text-center max-w-[7rem] leading-tight">
+                Selbsteinschätzungs-Fortschritt
               </span>
             </div>
-            <span className="text-xs font-medium text-gray-600 text-center max-w-[7rem] leading-tight">
-              Selbsteinschätzungs-Fortschritt
-            </span>
-          </div>
 
-          {/* Info */}
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <h1 className="text-lg font-bold text-gray-900 truncate">
-                {detail.title ?? `Readiness-Check #${detail.id}`}
-              </h1>
-              <span
-                className={`text-xs font-medium px-2 py-0.5 rounded-full ${
-                  isCompleted
-                    ? "bg-green-100 text-green-700"
-                    : "bg-blue-100 text-[#1A5276]"
-                }`}
+            {/* Info */}
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1 flex-wrap">
+                <h1 className="text-lg font-bold text-gray-900 truncate">
+                  {detail.title ?? `Readiness-Check #${detail.id}`}
+                </h1>
+                <Badge tone={isCompleted ? "green" : "petrol"} dot>
+                  {statusLabel(detail.status)}
+                </Badge>
+                <InfoTooltip text={GLOSSARY.Readiness} />
+              </div>
+              <p className="text-sm text-gray-500">
+                {completedCount} von {totalItems} Prüfpunkten bearbeitet
+              </p>
+              {/* Overall progress bar */}
+              <div className="mt-2 h-2 bg-gray-100 rounded-full overflow-hidden max-w-xs">
+                <div
+                  className="h-full bg-petrol-500 rounded-full transition-all"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Action buttons */}
+            <div className="shrink-0 flex flex-wrap gap-2 items-center">
+              <ButtonLink
+                href={`/readiness/${assessmentId}/luecken`}
+                variant="secondary"
+                size="sm"
+                leftIcon={
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                }
               >
-                {statusLabel(detail.status)}
-              </span>
-              <InfoTooltip text={GLOSSARY.Readiness} />
-            </div>
-            <p className="text-sm text-gray-500">
-              {completedCount} von {totalItems} Prüfpunkten bearbeitet
-            </p>
-            {/* Overall progress bar */}
-            <div className="mt-2 h-2 bg-gray-100 rounded-full overflow-hidden max-w-xs">
-              <div
-                className="h-full bg-[#2E86C1] rounded-full transition-all"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-          </div>
+                Lückenliste
+              </ButtonLink>
 
-          {/* Action buttons */}
-          <div className="shrink-0 flex flex-wrap gap-2 items-center">
-            <Link
-              href={`/readiness/${assessmentId}/luecken`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:border-gray-400 hover:bg-gray-50 transition-colors"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-              </svg>
-              Lückenliste
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleDownloadPdf}
-              disabled={downloadingPdf}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:border-gray-400 hover:bg-gray-50 transition-colors disabled:opacity-60"
-            >
-              {downloadingPdf ? (
-                <span className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
-              ) : (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              )}
-              Report (PDF)
-            </button>
-
-            {!isCompleted && (
-              <>
-                {completeConfirm ? (
-                  <div className="flex gap-2 items-center">
-                    <span className="text-xs text-gray-600">Wirklich abschließen?</span>
-                    <button
-                      type="button"
-                      onClick={handleComplete}
-                      disabled={completing}
-                      className="px-3 py-1.5 bg-green-600 text-white text-xs font-medium rounded-lg hover:bg-green-700 transition-colors disabled:opacity-60"
-                    >
-                      {completing ? "…" : "Ja, abschließen"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCompleteConfirm(false)}
-                      className="px-3 py-1.5 bg-white border border-gray-200 text-gray-600 text-xs font-medium rounded-lg hover:bg-gray-50"
-                    >
-                      Abbrechen
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setCompleteConfirm(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#1A5276] text-white text-sm font-medium rounded-lg hover:bg-[#144060] transition-colors"
-                  >
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleDownloadPdf}
+                disabled={downloadingPdf}
+                loading={downloadingPdf}
+                leftIcon={
+                  downloadingPdf ? undefined : (
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    Abschließen
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-        </div>
+                  )
+                }
+              >
+                Report (PDF)
+              </Button>
 
-        {/* Action error */}
-        {actionError && (
-          <div className="mt-3 bg-red-50 border border-red-200 rounded px-3 py-2 text-xs text-red-700">
-            {actionError}
+              {!isCompleted && (
+                <>
+                  {completeConfirm ? (
+                    <div className="flex gap-2 items-center">
+                      <span className="text-xs text-gray-600">Wirklich abschließen?</span>
+                      <Button
+                        size="sm"
+                        onClick={handleComplete}
+                        disabled={completing}
+                        loading={completing}
+                        className="bg-ampel-gruen hover:brightness-110"
+                      >
+                        Ja, abschließen
+                      </Button>
+                      <Button variant="secondary" size="sm" onClick={() => setCompleteConfirm(false)}>
+                        Abbrechen
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button
+                      size="sm"
+                      onClick={() => setCompleteConfirm(true)}
+                      leftIcon={
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                      }
+                    >
+                      Abschließen
+                    </Button>
+                  )}
+                </>
+              )}
+            </div>
           </div>
-        )}
-      </div>
+
+          {/* Action error */}
+          {actionError && (
+            <div className="mt-3">
+              <Alert tone="error">{actionError}</Alert>
+            </div>
+          )}
+        </CardBody>
+      </Card>
 
       {/* Main layout: sidebar + content */}
       {/* On mobile/tablet: horizontal tab strip on top, content below */}
@@ -480,7 +475,7 @@ export default function AssessmentDetailPage() {
                 </div>
                 {/* filter_hinweis des Aspekts */}
                 {aspect.filter_hinweis && (
-                  <div className="mt-2 flex items-start gap-1.5 text-xs text-[#1A5276] bg-[#eaf0f6] border border-[#a1c3df]/60 rounded px-2.5 py-1.5">
+                  <div className="mt-2 flex items-start gap-1.5 text-xs text-petrol-700 bg-petrol-50 border border-petrol-200 rounded px-2.5 py-1.5">
                     <svg className="w-3.5 h-3.5 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>

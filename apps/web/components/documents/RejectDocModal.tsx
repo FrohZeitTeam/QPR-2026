@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { friendlyError } from "@/lib/errors";
 import { rejectDocument } from "@/lib/doc-workflow";
 import type { Document } from "@/lib/types";
+import { Button, Textarea, Alert } from "@/components/ui";
 
 interface RejectDocModalProps {
   docId: number;
@@ -23,6 +24,14 @@ export function RejectDocModal({ docId, docTitle, onClose, onRejected }: RejectD
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -44,13 +53,19 @@ export function RejectDocModal({ docId, docTitle, onClose, onRejected }: RejectD
   if (!mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reject-doc-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
       <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 className="text-base font-semibold text-gray-800">Zurückweisen</h2>
+          <h2 id="reject-doc-title" className="text-base font-semibold text-petrol-800">Zurückweisen</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            className="text-gray-400 hover:text-gray-600 transition-colors rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
             aria-label="Schließen"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -65,42 +80,25 @@ export function RejectDocModal({ docId, docTitle, onClose, onRejected }: RejectD
             Bearbeitung sichtbar.
           </p>
 
-          {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
-              {error}
-            </div>
-          )}
+          {error && <Alert tone="error">{error}</Alert>}
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Begründung <span className="text-red-500">*</span>
-            </label>
-            <textarea
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              required
-              rows={4}
-              autoFocus
-              placeholder="Was muss überarbeitet werden?"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
-            />
-          </div>
+          <Textarea
+            label="Begründung"
+            required
+            rows={4}
+            autoFocus
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            placeholder="Was muss überarbeitet werden?"
+          />
 
           <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-            >
+            <Button type="button" variant="secondary" onClick={onClose}>
               Abbrechen
-            </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 disabled:opacity-60 transition-colors"
-            >
+            </Button>
+            <Button type="submit" variant="danger" loading={saving}>
               {saving ? "Wird zurückgewiesen …" : "Zurückweisen"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

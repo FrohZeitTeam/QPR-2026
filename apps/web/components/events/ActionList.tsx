@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import type { EventAction, EventActionCreateRequest, EventActionUpdateRequest } from "@/lib/types";
+import { Button, Textarea, Field, Alert, EmptyState, controlClass } from "@/components/ui";
 
 interface ActionListProps {
   eventId: number;
@@ -57,48 +58,30 @@ function AddActionForm({ eventId, onAdded, onCancel }: AddActionFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="border border-dashed border-gray-300 rounded-lg p-4 mt-2 bg-gray-50 space-y-3">
-      {error && (
-        <div className="bg-red-50 border border-red-200 rounded p-2 text-red-700 text-xs">
-          {error}
-        </div>
-      )}
-      <div>
-        <label className="block text-xs font-medium text-gray-700 mb-1">
-          Maßnahme <span className="text-red-500">*</span>
-        </label>
-        <textarea
-          value={actionText}
-          onChange={(e) => setActionText(e.target.value)}
-          rows={2}
-          placeholder="Beschreiben Sie die Maßnahme …"
-          required
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] resize-none"
-        />
-      </div>
-      <div>
-        <label className="block text-xs font-medium text-gray-700 mb-1">Fälligkeitsdatum</label>
+      {error && <Alert tone="error">{error}</Alert>}
+      <Textarea
+        label="Maßnahme"
+        required
+        rows={2}
+        value={actionText}
+        onChange={(e) => setActionText(e.target.value)}
+        placeholder="Beschreiben Sie die Maßnahme …"
+      />
+      <Field label="Fälligkeitsdatum">
         <input
           type="date"
           value={dueDate}
           onChange={(e) => setDueDate(e.target.value)}
-          className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1]"
+          className={controlClass}
         />
-      </div>
+      </Field>
       <div className="flex justify-end gap-2">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-        >
+        <Button type="button" variant="secondary" size="sm" onClick={onCancel}>
           Abbrechen
-        </button>
-        <button
-          type="submit"
-          disabled={saving}
-          className="px-3 py-1.5 text-xs font-medium text-white bg-[#1A5276] rounded-lg hover:bg-[#2E86C1] disabled:opacity-60 transition-colors"
-        >
+        </Button>
+        <Button type="submit" size="sm" loading={saving}>
           {saving ? "Speichern …" : "Maßnahme hinzufügen"}
-        </button>
+        </Button>
       </div>
     </form>
   );
@@ -195,35 +178,35 @@ function ActionItem({ action, eventId, onUpdated }: ActionItemProps) {
                 onChange={(e) => setResultText(e.target.value)}
                 rows={2}
                 placeholder="Ergebnis / Abschlussnotiz (optional)"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#2E86C1] resize-none"
+                className={`${controlClass} resize-y`}
               />
               <div className="flex gap-2">
-                <button
+                <Button
                   type="submit"
-                  disabled={savingResult}
-                  className="px-3 py-1 text-xs font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 disabled:opacity-60 transition-colors"
+                  size="sm"
+                  loading={savingResult}
+                  className="bg-ampel-gruen hover:brightness-110"
                 >
-                  {savingResult ? "…" : "Als erledigt markieren"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowResultForm(false)}
-                  className="px-3 py-1 text-xs font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
-                >
+                  Als erledigt markieren
+                </Button>
+                <Button type="button" variant="secondary" size="sm" onClick={() => setShowResultForm(false)}>
                   Abbrechen
-                </button>
+                </Button>
               </div>
             </form>
           )}
         </div>
         {!isDone && !showResultForm && (
           <div className="flex gap-1 flex-shrink-0">
-            <button
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
               onClick={() => setShowResultForm(true)}
-              className="px-2 py-1 text-xs font-medium text-green-700 border border-green-300 rounded-lg hover:bg-green-50 transition-colors"
+              className="text-green-700 border-green-300 hover:bg-green-50"
             >
               Erledigen
-            </button>
+            </Button>
             <button
               onClick={handleMarkDone}
               disabled={markingDone}
@@ -269,7 +252,7 @@ export function ActionList({ eventId, actions, onActionsChanged }: ActionListPro
         {!showAddForm && (
           <button
             onClick={() => setShowAddForm(true)}
-            className="flex items-center gap-1 text-xs font-medium text-[#1A5276] hover:text-[#2E86C1] transition-colors"
+            className="flex items-center gap-1 text-xs font-medium text-petrol-700 hover:text-cta transition-colors"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -280,9 +263,10 @@ export function ActionList({ eventId, actions, onActionsChanged }: ActionListPro
       </div>
 
       {actions.length === 0 && !showAddForm ? (
-        <div className="text-center py-6 text-sm text-gray-400 border border-dashed border-gray-200 rounded-lg">
-          Noch keine Maßnahmen erfasst.
-        </div>
+        <EmptyState
+          title="Noch keine Maßnahmen erfasst"
+          description="Halten Sie hier Korrektur- und Vorsorgemaßnahmen zum Ereignis fest."
+        />
       ) : (
         <div className="space-y-2">
           {actions.map((action) => (

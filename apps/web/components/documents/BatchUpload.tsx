@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { apiUpload } from "@/lib/api";
 import { friendlyError } from "@/lib/errors";
+import { Button, Alert } from "@/components/ui";
 
 interface BatchResultItem {
   filename: string;
@@ -76,25 +77,21 @@ export function BatchUpload({ onUploaded }: BatchUploadProps) {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
+    <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 space-y-4">
       <div>
-        <h2 className="text-base font-semibold text-gray-800">Mehrere Dokumente auf einmal hochladen</h2>
+        <h2 className="text-base font-semibold text-petrol-800">Mehrere Dokumente auf einmal hochladen</h2>
         <p className="text-sm text-gray-500 mt-0.5">
           Wählen Sie mehrere Dateien aus oder ziehen Sie sie hierhin. Wir versuchen anhand des
           Dateinamens automatisch den passenden Slot vorzuschlagen.
         </p>
       </div>
 
-      {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
-          {error}
-        </div>
-      )}
+      {error && <Alert tone="error">{error}</Alert>}
 
       {/* Drop zone */}
       <div
         className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors cursor-pointer ${
-          dragOver ? "border-[#2E86C1] bg-[#eaf0f6]" : "border-gray-300 hover:border-[#2E86C1]"
+          dragOver ? "border-cta bg-petrol-50" : "border-gray-300 hover:border-cta"
         }`}
         onClick={() => fileInputRef.current?.click()}
         onDragOver={(e) => {
@@ -146,23 +143,18 @@ export function BatchUpload({ onUploaded }: BatchUploadProps) {
       )}
 
       {(files.length > 0 || result) && (
-        <div className="flex justify-end gap-3">
-          <button
-            type="button"
-            onClick={reset}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-          >
+        <div className="flex flex-wrap justify-end gap-3">
+          <Button type="button" variant="secondary" onClick={reset}>
             Zurücksetzen
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={handleSubmit}
-            disabled={uploading || files.length === 0}
-            className="px-5 py-2 text-sm font-medium text-white bg-[#1A5276] rounded-lg hover:bg-[#2E86C1] disabled:opacity-60 transition-colors flex items-center gap-2"
+            disabled={files.length === 0}
+            loading={uploading}
           >
-            {uploading && <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
             {uploading ? "Wird hochgeladen …" : `${files.length} Datei${files.length !== 1 ? "en" : ""} hochladen`}
-          </button>
+          </Button>
         </div>
       )}
 

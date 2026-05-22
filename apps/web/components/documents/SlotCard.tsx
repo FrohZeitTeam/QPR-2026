@@ -9,6 +9,7 @@ import { UploadForm } from "./UploadForm";
 import { DocStatusBadge } from "./DocStatusBadge";
 import { WorkflowActions } from "./WorkflowActions";
 import { RequirementsChecklist } from "./RequirementsChecklist";
+import { Button, Alert } from "@/components/ui";
 
 interface SlotCardProps {
   slot: MappeSlot;
@@ -92,7 +93,7 @@ export function SlotCard({ slot, onChanged }: SlotCardProps) {
               <button
                 type="button"
                 onClick={() => setShowReqs((v) => !v)}
-                className="text-[11px] font-medium text-[#2E86C1] hover:underline"
+                className="text-[11px] font-medium text-cta hover:underline"
                 aria-expanded={showReqs}
               >
                 {showReqs ? "Anforderungen ausblenden" : `Anforderungen prüfen (${reqs.length})`}
@@ -143,46 +144,46 @@ export function SlotCard({ slot, onChanged }: SlotCardProps) {
 
           {/* Aktionen: Lücke schließen */}
           <div className="flex flex-wrap items-center gap-2 mt-3">
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="sm"
               onClick={() => setShowUpload((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1A5276] border border-[#1A5276] rounded-lg hover:bg-[#eaf0f6] transition-colors"
               aria-expanded={showUpload}
+              leftIcon={
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              }
             >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-              </svg>
               {showUpload ? "Schließen" : "Hochladen"}
-            </button>
+            </Button>
 
             {slot.can_generate && slot.generator_template_id && (
-              <button
+              <Button
                 type="button"
+                size="sm"
+                className="bg-cta hover:bg-cta-hover"
                 onClick={handleGenerate}
-                disabled={generating}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#2E86C1] rounded-lg hover:bg-[#1A5276] disabled:opacity-60 transition-colors"
+                loading={generating}
+                leftIcon={
+                  !generating ? (
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  ) : undefined
+                }
               >
-                {generating ? (
-                  <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                )}
                 {generating ? "Wird erzeugt …" : "Entwurf erzeugen"}
-              </button>
+              </Button>
             )}
           </div>
 
           {genError && (
-            <p className="mt-2 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-              {genError}
-            </p>
+            <div className="mt-2"><Alert tone="error">{genError}</Alert></div>
           )}
           {genSuccess && (
-            <p className="mt-2 text-xs text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
-              Entwurf erzeugt und dem Slot zugeordnet.
-            </p>
+            <div className="mt-2"><Alert tone="success">Entwurf erzeugt und dem Slot zugeordnet.</Alert></div>
           )}
 
           {/* Inline-Upload an diesen Slot gebunden */}

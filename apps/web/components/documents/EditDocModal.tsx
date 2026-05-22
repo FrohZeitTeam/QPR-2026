@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import type { Document, DocumentUpdateRequest } from "@/lib/types";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "./constants";
+import { Button, Input, Select, Field, Alert, controlClass } from "@/components/ui";
 
 interface EditDocModalProps {
   doc: Document;
@@ -24,6 +25,15 @@ export function EditDocModal({ doc, onClose, onSaved }: EditDocModalProps) {
   // innerhalb der Tabellenzeile (ungültiges HTML / Hydration-Fehler).
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  // Schließen mit Escape
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -55,13 +65,19 @@ export function EditDocModal({ doc, onClose, onSaved }: EditDocModalProps) {
   if (!mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="edit-doc-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
       <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 className="text-base font-semibold text-gray-800">Dokument bearbeiten</h2>
+          <h2 id="edit-doc-title" className="text-base font-semibold text-petrol-800">Dokument bearbeiten</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            className="text-gray-400 hover:text-gray-600 transition-colors rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
             aria-label="Schließen"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -71,97 +87,63 @@ export function EditDocModal({ doc, onClose, onSaved }: EditDocModalProps) {
         </div>
 
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
-          {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
-              {error}
-            </div>
-          )}
+          {error && <Alert tone="error">{error}</Alert>}
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Titel <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
-            />
-          </div>
+          <Input
+            label="Titel"
+            required
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Dokumenttyp <span className="text-red-500">*</span>
-            </label>
-            <select
-              value={docType}
-              onChange={(e) => setDocType(e.target.value)}
-              required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent bg-white"
-            >
-              {DOC_TYPE_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </div>
+          <Select
+            label="Dokumenttyp"
+            required
+            value={docType}
+            onChange={(e) => setDocType(e.target.value)}
+          >
+            {DOC_TYPE_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </Select>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Qualitätsbereich (optional)
-            </label>
-            <select
-              value={qbKey}
-              onChange={(e) => setQbKey(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent bg-white"
-            >
-              <option value="">– kein QB –</option>
-              {QB_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </div>
+          <Select
+            label="Qualitätsbereich (optional)"
+            value={qbKey}
+            onChange={(e) => setQbKey(e.target.value)}
+          >
+            <option value="">– kein QB –</option>
+            {QB_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </Select>
 
           <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Gültig ab
-              </label>
+            <Field label="Gültig ab">
               <input
                 type="date"
                 value={validFrom}
                 onChange={(e) => setValidFrom(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
+                className={controlClass}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Gültig bis
-              </label>
+            </Field>
+            <Field label="Gültig bis">
               <input
                 type="date"
                 value={validUntil}
                 onChange={(e) => setValidUntil(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1] focus:border-transparent"
+                className={controlClass}
               />
-            </div>
+            </Field>
           </div>
 
           <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-            >
+            <Button type="button" variant="secondary" onClick={onClose}>
               Abbrechen
-            </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#1A5276] rounded-lg hover:bg-[#2E86C1] disabled:opacity-60 transition-colors"
-            >
+            </Button>
+            <Button type="submit" loading={saving}>
               {saving ? "Speichern …" : "Speichern"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

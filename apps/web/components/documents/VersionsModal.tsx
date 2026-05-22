@@ -6,6 +6,7 @@ import { friendlyError } from "@/lib/errors";
 import { getDocumentVersions } from "@/lib/doc-workflow";
 import { DocStatusBadge } from "./DocStatusBadge";
 import type { Document } from "@/lib/types";
+import { Spinner, Alert } from "@/components/ui";
 
 interface VersionsModalProps {
   docId: number;
@@ -56,13 +57,19 @@ export function VersionsModal({ docId, docTitle, onClose }: VersionsModalProps) 
   if (!mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="versions-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
       <div className="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[80vh] flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 flex-shrink-0">
-          <h2 className="text-base font-semibold text-gray-800">Versionen — {docTitle}</h2>
+          <h2 id="versions-title" className="text-base font-semibold text-petrol-800 truncate pr-3">Versionen — {docTitle}</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            className="text-gray-400 hover:text-gray-600 transition-colors rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-cta shrink-0"
             aria-label="Schließen"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -73,11 +80,11 @@ export function VersionsModal({ docId, docTitle, onClose }: VersionsModalProps) 
 
         <div className="px-6 py-5 overflow-y-auto">
           {loading ? (
-            <div className="flex items-center justify-center h-24">
-              <div className="w-6 h-6 border-4 border-[#2E86C1] border-t-transparent rounded-full animate-spin" />
+            <div className="flex items-center justify-center h-24 text-cta">
+              <Spinner size={24} />
             </div>
           ) : error ? (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">{error}</div>
+            <Alert tone="error">{error}</Alert>
           ) : !versions || versions.length === 0 ? (
             <p className="text-sm text-gray-500 text-center py-6">Keine Versionen vorhanden.</p>
           ) : (

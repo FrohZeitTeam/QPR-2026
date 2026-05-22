@@ -163,7 +163,7 @@ export function ItemRow({
               <button
                 type="button"
                 onClick={() => setHelpOpen((o) => !o)}
-                className="text-[#2E86C1] hover:text-[#1A5276] transition-colors"
+                className="text-petrol-600 hover:text-petrol-800 transition-colors"
                 title="Hinweis anzeigen"
                 aria-expanded={helpOpen}
               >
@@ -183,9 +183,9 @@ export function ItemRow({
       {/* help_text collapsible (nur per Icon) */}
       {helpOpen && item.help_text && (
         <div className="mb-3">
-          <div className="bg-blue-50 border border-blue-100 rounded p-2.5">
-            <p className="text-xs font-semibold text-blue-700 mb-1">Hinweis</p>
-            <p className="text-xs text-blue-800 leading-relaxed">{item.help_text}</p>
+          <div className="bg-petrol-50 border border-petrol-200 rounded p-2.5">
+            <p className="text-xs font-semibold text-petrol-700 mb-1">Hinweis</p>
+            <p className="text-xs text-petrol-800 leading-relaxed">{item.help_text}</p>
           </div>
         </div>
       )}
@@ -221,7 +221,7 @@ export function ItemRow({
                 : "Interne Notiz (optional) …"
             }
             rows={bewertungstyp === "freitext" ? 3 : 2}
-            className="w-full text-xs text-gray-700 border border-gray-200 rounded px-2.5 py-1.5 resize-none focus:outline-none focus:ring-1 focus:ring-[#2E86C1] placeholder:text-gray-400 disabled:opacity-50"
+            className="w-full text-xs text-gray-700 border border-gray-200 rounded px-2.5 py-1.5 resize-none focus:outline-none focus:ring-2 focus:ring-cta placeholder:text-gray-400 disabled:opacity-50"
           />
         </div>
       )}

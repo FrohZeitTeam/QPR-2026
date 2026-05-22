@@ -35,7 +35,7 @@ export function EventRow({ event }: EventRowProps) {
           <div>
             <Link
               href={`/ereignisse/${event.id}`}
-              className="font-medium text-gray-800 text-sm hover:text-[#1A5276] hover:underline"
+              className="font-medium text-gray-800 text-sm hover:text-petrol-700 hover:underline"
             >
               {event.title}
             </Link>
@@ -65,7 +65,7 @@ export function EventRow({ event }: EventRowProps) {
           className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold ${
             event.actions.length === 0
               ? "bg-gray-100 text-gray-400"
-              : "bg-[#eaf0f6] text-[#1A5276]"
+              : "bg-petrol-50 text-petrol-700"
           }`}
           title={`${event.actions.length} Maßnahme${event.actions.length !== 1 ? "n" : ""}`}
         >
@@ -75,7 +75,7 @@ export function EventRow({ event }: EventRowProps) {
       <td className="px-4 py-3">
         <Link
           href={`/ereignisse/${event.id}`}
-          className="flex items-center gap-1 text-xs text-[#1A5276] hover:text-[#2E86C1] transition-colors"
+          className="flex items-center gap-1 text-xs text-petrol-700 hover:text-cta transition-colors"
         >
           Details
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

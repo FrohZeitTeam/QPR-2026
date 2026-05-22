@@ -103,7 +103,7 @@ function ExtraFieldsForm({
               type="text"
               value={values[field.key] ?? ""}
               onChange={(e) => handleChange(field.key, e.target.value)}
-              className="w-full border border-gray-200 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#2E86C1]"
+              className="w-full border border-gray-200 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-cta"
               placeholder={field.label}
             />
           </div>
@@ -120,7 +120,7 @@ function ExtraFieldsForm({
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-white bg-[#2E86C1] rounded hover:bg-[#1A5276] disabled:opacity-60 transition-colors"
+          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-white bg-petrol-500 rounded hover:bg-petrol-700 disabled:opacity-60 transition-colors"
         >
           {loading ? (
             <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -214,7 +214,7 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-[#1A5276] border border-[#1A5276]/60 rounded hover:bg-[#eaf0f6] transition-colors"
+              className="flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-petrol-700 border border-petrol-700/60 rounded hover:bg-petrol-50 transition-colors"
               aria-expanded={expanded}
             >
               {expanded ? "Schließen" : "Erstellen"}
@@ -224,7 +224,7 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
               type="button"
               onClick={handleGenerateDirect}
               disabled={loading}
-              className="flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-white bg-[#2E86C1] rounded hover:bg-[#1A5276] disabled:opacity-60 transition-colors"
+              className="flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-white bg-petrol-500 rounded hover:bg-petrol-700 disabled:opacity-60 transition-colors"
             >
               {loading ? (
                 <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -251,7 +251,7 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
           </p>
           <Link
             href="/dokumente"
-            className="inline-flex items-center gap-1 text-[#1A5276] font-medium hover:underline"
+            className="inline-flex items-center gap-1 text-petrol-700 font-medium hover:underline"
           >
             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -342,11 +342,11 @@ export function ItemTemplateActions({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-1 text-xs text-[#1A5276] hover:text-[#144060] transition-colors"
+        className="inline-flex items-center gap-1 text-xs text-petrol-700 hover:text-petrol-800 transition-colors"
         aria-expanded={open}
       >
-        <div className="w-4 h-4 rounded bg-[#2E86C1]/10 flex items-center justify-center flex-shrink-0">
-          <svg className="w-2.5 h-2.5 text-[#2E86C1]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <div className="w-4 h-4 rounded bg-petrol-100 flex items-center justify-center flex-shrink-0">
+          <svg className="w-2.5 h-2.5 text-petrol-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
           </svg>
         </div>
