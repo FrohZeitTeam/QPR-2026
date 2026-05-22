@@ -98,14 +98,25 @@ const links = [
       ))}
     </ul>
 
-    <!-- Desktop CTA -->
-    <a
-      href="/warteliste"
-      class="btn-primary desktop-nav"
-      style="font-size: 0.9375rem; padding: 10px 20px; min-height: auto;"
-    >
-      Jetzt starten
-    </a>
+    <!-- Desktop: Login + CTA -->
+    <div class="desktop-nav" style="display: flex; align-items: center; gap: 1rem;">
+      <a
+        href="/login"
+        style="
+          text-decoration: none; color: var(--color-petrol-700);
+          font-size: 0.9375rem; font-weight: 600;
+        "
+      >
+        Login
+      </a>
+      <a
+        href="/onboarding"
+        class="btn-primary"
+        style="font-size: 0.9375rem; padding: 10px 20px; min-height: auto;"
+      >
+        Jetzt starten
+      </a>
+    </div>
 
     <!-- Mobile Toggle -->
     <button
@@ -156,9 +167,14 @@ const links = [
           </a>
         </li>
       ))}
+      <li>
+        <a href="/login" style="display: block; padding: 0.75rem 0.5rem; text-decoration: none; color: var(--color-petrol-700); font-weight: 600; border-radius: var(--radius-sm);">
+          Login
+        </a>
+      </li>
       <li style="padding-top: 0.5rem;">
-        <a href="/warteliste" class="btn-primary" style="width: 100%; justify-content: center;">
-          Jetzt kostenlos starten →
+        <a href="/onboarding" class="btn-primary" style="width: 100%; justify-content: center;">
+          Jetzt starten →
         </a>
       </li>
     </ul>

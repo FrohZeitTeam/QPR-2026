@@ -7,8 +7,10 @@
 #
 # Domain: qpr.froehlichdienste.de  (für reinen IP-Test: server_name 188.245.172.75;)
 
-upstream qpr_backend { server 127.0.0.1:8090; }
-upstream qpr_web     { server 127.0.0.1:3010; }
+# Ports gemäß infra/prod/.env (Default 8095/3010/4322; auf dem Server 8095/3015/4322).
+upstream qpr_backend   { server 127.0.0.1:8095; }
+upstream qpr_web       { server 127.0.0.1:3015; }
+upstream qpr_marketing { server 127.0.0.1:4322; }
 
 server {
     listen 80;
@@ -18,8 +20,6 @@ server {
     # Uploads: Backend-Limit ist 25 MB → etwas Luft lassen.
     client_max_body_size 30m;
 
-    # Reale Client-IP an das Backend (uvicorn vertraut nur dem Proxy-Gateway,
-    # liest daraus X-Forwarded-For → korrekte IP im Audit-Log).
     proxy_set_header Host              $host;
     proxy_set_header X-Real-IP         $remote_addr;
     proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
@@ -27,15 +27,26 @@ server {
     proxy_http_version 1.1;
 
     # API + Auth + Health → Backend
-    location /api/  { proxy_pass http://qpr_backend; }
-    location /auth/ { proxy_pass http://qpr_backend; }
+    location /api/   { proxy_pass http://qpr_backend; }
+    location /auth/  { proxy_pass http://qpr_backend; }
     location /health { proxy_pass http://qpr_backend; }
 
-    # Alles übrige → Next.js-Web-App
+    # Web-App (Next) — App-Pfade + Next-Assets
+    location /_next/          { proxy_pass http://qpr_web; }
+    location /login           { proxy_pass http://qpr_web; }
+    location /onboarding      { proxy_pass http://qpr_web; }
+    location /forgot-password { proxy_pass http://qpr_web; }
+    location /reset-password  { proxy_pass http://qpr_web; }
+    location /dashboard       { proxy_pass http://qpr_web; }
+    location /readiness       { proxy_pass http://qpr_web; }
+    location /dokumente       { proxy_pass http://qpr_web; }
+    location /ereignisse      { proxy_pass http://qpr_web; }
+    location /konto           { proxy_pass http://qpr_web; }
+
+    # Landingpage (Astro Marketing) — Wurzel + alle übrigen Seiten
+    # (/preise, /faq, /so-funktionierts, /warteliste, /impressum, /datenschutz, /agb)
     location / {
-        proxy_pass http://qpr_web;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
+        proxy_pass http://qpr_marketing;
     }
 }
 
