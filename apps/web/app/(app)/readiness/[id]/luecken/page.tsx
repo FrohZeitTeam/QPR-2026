@@ -86,7 +86,11 @@ export default function LueckenPage() {
       {/* Content */}
       {!loading && gaps && (
         <div className="bg-white border border-gray-200 rounded-xl p-6">
-          <GapList gapsByQb={gaps.gaps_by_qb} totalGaps={gaps.total_gaps} />
+          <GapList
+            gapsByQb={gaps.gaps_by_qb}
+            totalGaps={gaps.total_gaps}
+            assessmentId={assessmentId}
+          />
         </div>
       )}
 

@@ -42,3 +42,6 @@ weasyprint==68.1
 
 # KI-gestützte Dokument-Generierung (Phase 2)
 anthropic==0.104.0
+
+# DSGVO Verschlüsselung at-rest (Art. 32)
+cryptography>=42.0.0

@@ -58,6 +58,11 @@ class Settings(BaseSettings):
     # Dokument-Storage (lokales FS; S3-Key für spätere Migration)
     storage_dir: str = "./storage"
 
+    # Verschlüsselung at-rest (Art. 32 DSGVO / §75e SGB X).
+    # Fernet-Key (base64-urlsafe, 32 Bytes nach decode).
+    # Leer = Klartext (abwärtskompatibel). Setzen via ENV: STORAGE_ENCRYPTION_KEY.
+    storage_encryption_key: str = ""
+
     # KI-gestützte Dokument-Generierung (Phase 2)
     # Key kommt aus ENV ANTHROPIC_API_KEY; leer = KI deaktiviert (HYBRID-Dokumente
     # erhalten Platzhalter, KI-Dokumente liefern 503).

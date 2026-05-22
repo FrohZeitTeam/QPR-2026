@@ -33,7 +33,12 @@ from app.repositories.user_repository import (
     get_user_by_id,
     list_org_members,
 )
+from app.repositories.refresh_token_repository import revoke_all_refresh_sessions_for_user
+from app.models.event import Event, EventAction
+from app.models.readiness import ReadinessAnswer, ReadinessAnswerEvidence, ReadinessAssessment
+from app.models.document import Document
 from app.services import password_policy
+from app.services import document_storage
 
 import secrets
 from datetime import datetime, timedelta
@@ -294,6 +299,118 @@ def deactivate_member(
         entity_id=target.id,
     )
     return target
+
+
+_PURGE_CONFIRMATION = "LÖSCHEN"
+
+
+def purge_organization(
+    db: Session,
+    *,
+    org_id: int,
+    actor: User,
+    confirmation: str,
+) -> None:
+    """Löscht/anonymisiert alle Daten der Organisation (Art. 17 DSGVO / §84 SGB X).
+
+    Sicherheitsmechanismen:
+    - Nur ein aktiver Inhaber kann diese Aktion auslösen.
+    - Exakte Confirmation-Phrase "LÖSCHEN" erforderlich.
+    - Alle Aktionen in einer Transaktion (atomar).
+
+    Wirkung:
+    - Alle Dokument-Dateien werden physisch gelöscht.
+    - Document-Zeilen: soft-deleted (deleted_at gesetzt), storage_key bleibt für Audit.
+    - Events, EventActions, ReadinessAssessments/Answers/Evidence: gelöscht.
+    - Users: deaktiviert und anonymisiert (email, Namen, password_hash unbrauchbar).
+    - RefreshTokens aller User: revoked.
+    - Organization: is_active=False, deleted_at gesetzt.
+    """
+    if confirmation != _PURGE_CONFIRMATION:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f'Bestätigung ungültig — gib exakt "{_PURGE_CONFIRMATION}" ein',
+        )
+
+    org = get_organization_by_id(db, org_id)
+    if org is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Organisation nicht gefunden")
+
+    # ── 1) Dokumente physisch löschen ─────────────────────────────────────────
+    documents = (
+        db.query(Document)
+        .filter(Document.org_id == org_id, Document.deleted_at.is_(None))
+        .all()
+    )
+    for doc in documents:
+        # Physisch löschen (best-effort)
+        document_storage.delete(doc.storage_key)
+        doc.deleted_at = datetime.utcnow()
+
+    # ── 2) Events + EventActions löschen ─────────────────────────────────────
+    event_ids = [
+        row[0] for row in
+        db.query(Event.id).filter(Event.org_id == org_id).all()
+    ]
+    if event_ids:
+        db.query(EventAction).filter(EventAction.event_id.in_(event_ids)).delete(
+            synchronize_session=False
+        )
+    db.query(Event).filter(Event.org_id == org_id).delete(synchronize_session=False)
+
+    # ── 3) Readiness: Evidence → Answers → Assessments ───────────────────────
+    assessment_ids = [
+        row[0] for row in
+        db.query(ReadinessAssessment.id).filter(ReadinessAssessment.org_id == org_id).all()
+    ]
+    if assessment_ids:
+        answer_ids = [
+            row[0] for row in
+            db.query(ReadinessAnswer.id).filter(
+                ReadinessAnswer.assessment_id.in_(assessment_ids)
+            ).all()
+        ]
+        if answer_ids:
+            db.query(ReadinessAnswerEvidence).filter(
+                ReadinessAnswerEvidence.answer_id.in_(answer_ids)
+            ).delete(synchronize_session=False)
+        db.query(ReadinessAnswer).filter(
+            ReadinessAnswer.assessment_id.in_(assessment_ids)
+        ).delete(synchronize_session=False)
+    db.query(ReadinessAssessment).filter(
+        ReadinessAssessment.org_id == org_id
+    ).delete(synchronize_session=False)
+
+    # ── 4) Users anonymisieren + Refresh-Tokens revoken ──────────────────────
+    members = db.query(User).filter(User.org_id == org_id).all()
+    for u in members:
+        # Refresh-Tokens revoken
+        revoke_all_refresh_sessions_for_user(db, u.id)
+        # Personendaten anonymisieren
+        u.email = f"geloescht+{u.id}@invalid"
+        u.first_name = "Gelöscht"
+        u.last_name = "Gelöscht"
+        u.phone = None
+        u.password_hash = "PURGED"
+        u.is_active = False
+        u.deleted_at = datetime.utcnow()
+
+    # ── 5) Organisation deaktivieren ─────────────────────────────────────────
+    org.is_active = False
+    org.deleted_at = datetime.utcnow()
+
+    # ── 6) Audit-Eintrag (org_id bleibt referenzierbar, keine Klardaten) ─────
+    audit_repository.append(
+        db,
+        user_id=actor.id,
+        org_id=org_id,
+        action="org.delete",
+        entity_type="organization",
+        entity_id=org_id,
+        payload={"org_id": org_id},
+    )
+
+    db.commit()
 
 
 def get_org(db: Session, org_id: int):

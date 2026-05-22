@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, Request, Response, status
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.api.auth import _set_cookies
@@ -16,6 +17,8 @@ from app.schemas.org import (
 )
 from app.schemas.user import UserResponse
 from app.services import org_service
+from app.services import org_export_service
+from app.repositories import audit_repository
 
 router = APIRouter(prefix="/api/org", tags=["org"])
 
@@ -136,5 +139,60 @@ def deactivate_member(
         org_id=ctx.org_id,
         actor=ctx.user,
         target_user_id=user_id,
+    )
+    return None
+
+
+# ─── DSGVO: Datenexport (Art. 15/20) ─────────────────────────────────────────
+
+
+@router.get("/export")
+def export_org_data(
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """DSGVO-Datenexport Art. 15/20 — liefert alle org-bezogenen Daten als JSON.
+
+    Keine sensiblen Secrets (password_hash, token_hash) im Export.
+    Nur Inhaber darf exportieren.
+    """
+    export = org_export_service.build_export(db, ctx.org_id)
+
+    # Audit-Eintrag
+    audit_repository.append(
+        db,
+        user_id=ctx.user.id,
+        org_id=ctx.org_id,
+        action="org.data_export",
+        entity_type="organization",
+        entity_id=ctx.org_id,
+    )
+
+    return export
+
+
+# ─── DSGVO: Org-Löschung/Purge (Art. 17 / §84 SGB X) ────────────────────────
+
+
+class OrgDeleteRequest(BaseModel):
+    confirmation: str
+
+
+@router.post("/delete", status_code=status.HTTP_204_NO_CONTENT)
+def delete_org(
+    payload: OrgDeleteRequest,
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """Org-Löschung/Purge gemäß Art. 17 DSGVO / §84 SGB X.
+
+    Body: {"confirmation": "LÖSCHEN"}
+    Nur Inhaber darf ausführen. Nach Löschung ist kein Login mehr möglich.
+    """
+    org_service.purge_organization(
+        db,
+        org_id=ctx.org_id,
+        actor=ctx.user,
+        confirmation=payload.confirmation,
     )
     return None

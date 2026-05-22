@@ -2,6 +2,7 @@
 
 import type { GapItem, AnswerStatus } from "@/lib/types";
 import { qbLabel } from "@/lib/qb-labels";
+import { GapTemplateActions } from "./GapTemplateActions";
 
 // ─── Status label helper ──────────────────────────────────────────────────────
 
@@ -17,11 +18,12 @@ const STATUS_LABELS: Record<AnswerStatus, { label: string; cls: string }> = {
 interface GapListProps {
   gapsByQb: Record<string, GapItem[]>;
   totalGaps: number;
+  assessmentId: number;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function GapList({ gapsByQb, totalGaps }: GapListProps) {
+export function GapList({ gapsByQb, totalGaps, assessmentId }: GapListProps) {
   const qbEntries = Object.entries(gapsByQb).sort(([a], [b]) =>
     a.localeCompare(b)
   );
@@ -104,6 +106,9 @@ export function GapList({ gapsByQb, totalGaps }: GapListProps) {
                 );
               })}
             </div>
+
+            {/* Passenden Entwurf erstellen – pro QB-Gruppe */}
+            <GapTemplateActions qbKey={qbKey} assessmentId={assessmentId} />
           </section>
         );
       })}
