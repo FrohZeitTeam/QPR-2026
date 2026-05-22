@@ -66,8 +66,13 @@ def release(db: Session, *, org_id: int, doc_id: int, actor,
             review_date: date | None = None, change_note: str | None = None) -> Document:
     _require_role(actor, *_REVIEW_ROLES)
     doc = _get_or_404(db, org_id, doc_id)
-    if doc.status != "in_pruefung":
-        raise HTTPException(status_code=409, detail=f"Nur aus 'in_pruefung' möglich (aktuell: {doc.status})")
+    # Inhaber/QMB dürfen direkt aus 'entwurf' freigeben (Vier-Augen-Schritt
+    # 'zur Prüfung einreichen' ist optional, v. a. für kleine Dienste).
+    if doc.status not in ("entwurf", "in_pruefung"):
+        raise HTTPException(
+            status_code=409,
+            detail=f"Freigabe nur aus 'entwurf' oder 'in_pruefung' möglich (aktuell: {doc.status})",
+        )
 
     vf = valid_from or date.today()
     rd = review_date or (vf + timedelta(days=_REVIEW_INTERVAL_DAYS))

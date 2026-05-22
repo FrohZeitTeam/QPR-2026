@@ -18,6 +18,19 @@ def test_1b_slots_exclude_fem_and_clinical():
     assert "qb3.medikamentenplan" not in keys_1b
 
 
+def test_generator_replaces_unreleased_draft(client, onboarded_org):
+    # Zweimal dieselbe Vorlage generieren → nur EIN aktiver Entwurf (ersetzt,
+    # statt beliebig viele zu stapeln).
+    r1 = client.post("/api/generator/generate", json={"template_id": "hygieneplan"})
+    assert r1.status_code == 201, r1.text
+    r2 = client.post("/api/generator/generate", json={"template_id": "hygieneplan"})
+    assert r2.status_code == 201, r2.text
+    docs = client.get("/api/documents").json()
+    hyg = [d for d in docs if d.get("generator_template_id") == "hygieneplan"]
+    assert len(hyg) == 1
+    assert hyg[0]["id"] == r2.json()["id"]
+
+
 def test_assessment_public_token_routing(client, db_session, onboarded_org):
     seed_from_files(db_session)
     created = client.post("/api/readiness/assessments", json={}).json()

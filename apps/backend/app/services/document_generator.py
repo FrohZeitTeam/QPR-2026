@@ -18,7 +18,7 @@ Neue Funktionen:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from fastapi import HTTPException, status
@@ -1063,6 +1063,25 @@ def generate_and_store(
 
     context = _build_context(org, tdef, extra)
     pdf_bytes = render_pdf(tdef, context)
+
+    # Vorherige, noch NICHT freigegebene Entwürfe derselben Vorlage ersetzen,
+    # statt beliebig viele zu stapeln. Freigegebene/eingereichte Dokumente bleiben
+    # unangetastet (für die nutzt man den Versions-Workflow).
+    old_drafts = (
+        db.query(Document)
+        .filter(
+            Document.org_id == org_id,
+            Document.generator_template_id == template_id,
+            Document.status == "entwurf",
+            Document.deleted_at.is_(None),
+        )
+        .all()
+    )
+    for old in old_drafts:
+        document_storage.delete(old.storage_key)
+        old.deleted_at = datetime.utcnow()
+    if old_drafts:
+        db.flush()
 
     # Quota prüfen (generierte PDFs zählen mit)
     _check_quota(db, org_id, new_size=len(pdf_bytes))

@@ -32,9 +32,15 @@ def test_submit_release_flow(client, onboarded_org):
     assert rel["review_date"] is not None  # default = valid_from + 3 Jahre
 
 
-def test_release_requires_in_pruefung(client, onboarded_org):
+def test_release_direct_from_entwurf_for_approver(client, onboarded_org):
+    # Inhaber/QMB dürfen direkt aus 'entwurf' freigeben (optionaler Vier-Augen-
+    # Schritt 'einreichen' entfällt für kleine Dienste). onboarded_org = Inhaber.
     d = _upload(client).json()
-    # direkt release ohne submit → 409
+    r = client.post(f"/api/documents/{d['id']}/release", json={})
+    assert r.status_code == 200, r.text
+    assert r.json()["status"] == "freigegeben"
+
+    # Aus einem ungültigen Status (z. B. bereits freigegeben) bleibt es 409.
     assert client.post(f"/api/documents/{d['id']}/release", json={}).status_code == 409
 
 

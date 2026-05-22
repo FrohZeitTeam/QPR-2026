@@ -125,20 +125,38 @@ export function WorkflowActions({
       )}
 
       <div className="flex flex-wrap items-center gap-1.5">
-        {/* entwurf → submit (alle Rollen) */}
+        {/* entwurf → Inhaber/QMB können direkt freigeben; Einreichen ist der
+            optionale Vier-Augen-Schritt (v. a. für Pflegekräfte). */}
         {status === "entwurf" && (
-          <button
-            type="button"
-            onClick={() => run("submit", () => submitDocument(docId))}
-            disabled={busy !== null}
-            className={`${baseBtn} ${pad} bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100`}
-            title="Zur Prüfung einreichen"
-          >
-            {busy === "submit" ? (
-              <span className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
-            ) : null}
-            Zur Prüfung einreichen
-          </button>
+          <>
+            {approver && (
+              <button
+                type="button"
+                onClick={() => setShowRelease(true)}
+                disabled={busy !== null}
+                className={`${baseBtn} ${pad} bg-green-50 text-green-700 border border-green-200 hover:bg-green-100`}
+                title="Dokument freigeben — erst dann zählt es in der Prüfungsmappe."
+              >
+                Freigeben
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => run("submit", () => submitDocument(docId))}
+              disabled={busy !== null}
+              className={`${baseBtn} ${pad} bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100`}
+              title={
+                approver
+                  ? "Optionaler Vier-Augen-Schritt: erst zur Prüfung einreichen, dann freigeben."
+                  : "Zur Prüfung einreichen — Inhaber/QMB gibt anschließend frei."
+              }
+            >
+              {busy === "submit" ? (
+                <span className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
+              ) : null}
+              Zur Prüfung einreichen
+            </button>
+          </>
         )}
 
         {/* in_pruefung → release + reject (nur inhaber/qmb) */}
