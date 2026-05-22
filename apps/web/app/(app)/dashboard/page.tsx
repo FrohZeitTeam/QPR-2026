@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { AmpelBadge, AmpelScore } from "@/components/ui/Ampel";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import type { AssessmentDetail, AssessmentListItem, AmpelValue, GapsResponse, GapItem } from "@/lib/types";
 import { qbLabel } from "@/lib/qb-labels";
+import { GLOSSARY } from "@/lib/glossary";
 
 // ─── Quick-Link card ──────────────────────────────────────────────────────────
 
@@ -220,10 +222,19 @@ export default function DashboardPage() {
     <div className="max-w-5xl mx-auto space-y-8">
       {/* Page header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Übersicht Ihrer Readiness für die MD-Qualitätsprüfung
-        </p>
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+          <InfoTooltip text={GLOSSARY.QPR} className="text-gray-400" />
+        </div>
+        <div className="flex items-center gap-2 mt-1">
+          <p className="text-sm text-gray-500">
+            Übersicht Ihrer Readiness für die{" "}
+            <span className="inline-flex items-center gap-1">
+              MD-Qualitätsprüfung
+              <InfoTooltip text={GLOSSARY.MDPruefung} />
+            </span>
+          </p>
+        </div>
       </div>
 
       {/* ── Frisches Assessment: motivierende Leeransicht ── */}
@@ -385,9 +396,12 @@ export default function DashboardPage() {
           {/* QB cards */}
           {qbEntries.length > 0 && (
             <div>
-              <h2 className="text-base font-semibold text-gray-700 mb-3">
-                Qualitätsbereiche im Überblick
-              </h2>
+              <div className="flex items-center gap-2 mb-3">
+                <h2 className="text-base font-semibold text-gray-700">
+                  Qualitätsbereiche im Überblick
+                </h2>
+                <InfoTooltip text={GLOSSARY.QB} />
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {qbEntries.map(([qbKey, detail]) => (
                   <QbCard

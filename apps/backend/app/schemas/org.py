@@ -30,6 +30,24 @@ class OrgResponse(BaseModel):
     is_active: bool
     created_at: datetime
 
+    # Erweiterte Stammdaten
+    legal_name: str | None = None
+    rechtsform: str | None = None
+    ust_id: str | None = None
+    register_no: str | None = None
+    manager_name: str | None = None
+    dsb_name: str | None = None
+    dsb_contact: str | None = None
+    leitung_name: str | None = None
+    leitung_qualifikation: str | None = None
+    phone: str | None = None
+    website: str | None = None
+    billing_email: str | None = None
+    billing_address: str | None = None
+
+    # Agreements-Status
+    avv_accepted: bool = False
+
 
 class OrgUpdateRequest(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=200)
@@ -40,6 +58,21 @@ class OrgUpdateRequest(BaseModel):
     city: str | None = Field(default=None, max_length=120)
     country: str | None = Field(default=None, min_length=2, max_length=2)
     contact_email: EmailStr | None = None
+
+    # Erweiterte Stammdaten
+    legal_name: str | None = Field(default=None, max_length=255)
+    rechtsform: str | None = Field(default=None, max_length=100)
+    ust_id: str | None = Field(default=None, max_length=30)
+    register_no: str | None = Field(default=None, max_length=100)
+    manager_name: str | None = Field(default=None, max_length=255)
+    dsb_name: str | None = Field(default=None, max_length=255)
+    dsb_contact: str | None = Field(default=None, max_length=255)
+    leitung_name: str | None = Field(default=None, max_length=255)
+    leitung_qualifikation: str | None = Field(default=None, max_length=255)
+    phone: str | None = Field(default=None, max_length=50)
+    website: str | None = Field(default=None, max_length=255)
+    billing_email: str | None = Field(default=None, max_length=255)
+    billing_address: str | None = Field(default=None, max_length=500)
 
 
 class MemberInviteRequest(BaseModel):
@@ -53,3 +86,18 @@ class MemberInviteRequest(BaseModel):
 
 class MemberRoleUpdateRequest(BaseModel):
     role: Literal["inhaber", "qmb", "pflegekraft"]
+
+
+# ── Rechtliche Vereinbarungen ─────────────────────────────────────────────────
+
+class AgreementStatusItem(BaseModel):
+    doc_type: str
+    current_version: str
+    accepted_version: str | None
+    accepted_at: datetime | None
+    up_to_date: bool
+
+
+class AgreementAcceptRequest(BaseModel):
+    doc_type: Literal["avv", "agb", "datenschutz"]
+    version: str

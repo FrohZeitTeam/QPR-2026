@@ -9,25 +9,11 @@ import { SeverityBadge } from "@/components/events/SeverityBadge";
 import { StatusBadge } from "@/components/events/StatusBadge";
 import { EventTypeIcon } from "@/components/events/EventTypeIcon";
 import { ActionList } from "@/components/events/ActionList";
+import { EventEditModal } from "@/components/events/EventEditModal";
 import {
   EVENT_TYPE_LABELS,
-  STATUS_OPTIONS,
   QB_OPTIONS,
 } from "@/components/events/constants";
-
-// ─── Status transition helper ─────────────────────────────────────────────────
-
-const STATUS_FLOW: Record<EventStatusType, EventStatusType | null> = {
-  offen: "in_bearbeitung",
-  in_bearbeitung: "erledigt",
-  erledigt: null,
-};
-
-const STATUS_BUTTON_LABEL: Record<EventStatusType, string> = {
-  offen: "In Bearbeitung setzen",
-  in_bearbeitung: "Als erledigt markieren",
-  erledigt: "Bereits erledigt",
-};
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -62,9 +48,15 @@ export default function EreignisDetailPage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
+  // Edit modal
+  const [showEdit, setShowEdit] = useState(false);
+
   // Status change
   const [changingStatus, setChangingStatus] = useState(false);
   const [statusError, setStatusError] = useState<string | null>(null);
+  // Confirm dialog for "erledigt"
+  const [confirmErledigt, setConfirmErledigt] = useState(false);
+  const [pendingStatus, setPendingStatus] = useState<EventStatusType | null>(null);
 
   const loadEvent = useCallback(async () => {
     if (!id || isNaN(id)) {
@@ -92,15 +84,24 @@ export default function EreignisDetailPage() {
     loadEvent();
   }, [loadEvent]);
 
-  async function handleStatusAdvance() {
-    if (!event) return;
-    const nextStatus = STATUS_FLOW[event.status];
-    if (!nextStatus) return;
+  // Trigger a status change — shows confirmation if target is "erledigt"
+  function requestStatusChange(newStatus: EventStatusType) {
+    if (newStatus === "erledigt") {
+      setPendingStatus(newStatus);
+      setConfirmErledigt(true);
+    } else {
+      applyStatusChange(newStatus);
+    }
+  }
 
+  async function applyStatusChange(newStatus: EventStatusType) {
+    if (!event) return;
     setChangingStatus(true);
     setStatusError(null);
+    setConfirmErledigt(false);
+    setPendingStatus(null);
     try {
-      const payload: EventUpdateRequest = { status: nextStatus };
+      const payload: EventUpdateRequest = { status: newStatus };
       const updated = await apiFetch<Event>(`/api/events/${event.id}`, {
         method: "PATCH",
         body: JSON.stringify(payload),
@@ -143,11 +144,65 @@ export default function EreignisDetailPage() {
   }
 
   const typeLabel = EVENT_TYPE_LABELS[event.event_type] ?? event.event_type;
-  const nextStatus = STATUS_FLOW[event.status];
   const qbLabel = QB_OPTIONS.find((o) => o.value === event.qb_key)?.label ?? event.qb_key;
+
+  // All statuses for the free selector
+  const allStatuses: EventStatusType[] = ["offen", "in_bearbeitung", "erledigt"];
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
+      {/* Edit modal */}
+      {showEdit && (
+        <EventEditModal
+          event={event}
+          onClose={() => setShowEdit(false)}
+          onSaved={(updated) => {
+            setEvent(updated);
+            setShowEdit(false);
+          }}
+        />
+      )}
+
+      {/* Confirmation dialog for "erledigt" */}
+      {confirmErledigt && pendingStatus && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-erledigt-title"
+          className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/50"
+          onClick={(e) => { if (e.target === e.currentTarget) setConfirmErledigt(false); }}
+        >
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-4">
+            <h3 id="confirm-erledigt-title" className="text-base font-semibold text-gray-800">
+              Ereignis als erledigt markieren?
+            </h3>
+            <p className="text-sm text-gray-600">
+              Das Ereignis wird als <strong>Erledigt</strong> gekennzeichnet. Dieser Status kann jederzeit geändert werden.
+            </p>
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => { setConfirmErledigt(false); setPendingStatus(null); }}
+                className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors min-h-[44px]"
+              >
+                Abbrechen
+              </button>
+              <button
+                type="button"
+                onClick={() => applyStatusChange(pendingStatus)}
+                disabled={changingStatus}
+                className="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 disabled:opacity-60 transition-colors flex items-center gap-2 min-h-[44px]"
+              >
+                {changingStatus && (
+                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                )}
+                Ja, als erledigt markieren
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ── Breadcrumb ───────────────────────────────────────────────────────── */}
       <div className="flex items-center gap-2 text-sm text-gray-500">
         <Link href="/ereignisse" className="hover:text-[#1A5276] transition-colors">
@@ -183,6 +238,17 @@ export default function EreignisDetailPage() {
             </div>
             <p className="text-sm text-gray-500">{typeLabel}</p>
           </div>
+          {/* Edit button */}
+          <button
+            type="button"
+            onClick={() => setShowEdit(true)}
+            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:border-gray-400 transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1]"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            Bearbeiten
+          </button>
         </div>
 
         {/* Metadata grid */}
@@ -221,38 +287,55 @@ export default function EreignisDetailPage() {
           <p className="text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">{event.description}</p>
         </div>
 
-        {/* Status actions */}
-        <div className="mt-5 pt-5 border-t border-gray-100 flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-500">Status:</span>
-            <StatusBadge status={event.status} size="sm" />
+        {/* ── Status selector (bidirectional) ────────────────────────────────── */}
+        <div className="mt-5 pt-5 border-t border-gray-100">
+          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide mb-3">Status ändern</p>
+          <div className="flex flex-wrap items-center gap-2">
+            {allStatuses.map((s) => {
+              const isCurrentStatus = event.status === s;
+              const label =
+                s === "offen" ? "Offen" :
+                s === "in_bearbeitung" ? "In Bearbeitung" :
+                "Erledigt";
+              const colorCurrent =
+                s === "offen" ? "bg-gray-100 text-gray-700 border-gray-300" :
+                s === "in_bearbeitung" ? "bg-blue-100 text-blue-700 border-blue-400" :
+                "bg-green-100 text-green-700 border-green-400";
+              const colorHover =
+                s === "offen" ? "hover:bg-gray-100 hover:border-gray-400 text-gray-600 border-gray-200" :
+                s === "in_bearbeitung" ? "hover:bg-blue-50 hover:border-blue-300 text-blue-600 border-gray-200" :
+                "hover:bg-green-50 hover:border-green-300 text-green-600 border-gray-200";
+
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  disabled={isCurrentStatus || changingStatus}
+                  onClick={() => requestStatusChange(s)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg border transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1] disabled:cursor-default ${
+                    isCurrentStatus
+                      ? `${colorCurrent} ring-2 ring-offset-1 ring-current`
+                      : `bg-white ${colorHover} disabled:opacity-60`
+                  }`}
+                >
+                  {isCurrentStatus && (
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  )}
+                  {changingStatus && pendingStatus === s && (
+                    <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  )}
+                  {label}
+                </button>
+              );
+            })}
           </div>
 
-          {nextStatus && (
-            <div className="flex items-center gap-2 ml-auto">
-              {statusError && (
-                <span className="text-xs text-red-600">{statusError}</span>
-              )}
-              <button
-                onClick={handleStatusAdvance}
-                disabled={changingStatus}
-                className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#1A5276] rounded-lg hover:bg-[#2E86C1] disabled:opacity-60 transition-colors"
-              >
-                {changingStatus && (
-                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                )}
-                {STATUS_BUTTON_LABEL[event.status]}
-              </button>
-            </div>
-          )}
-
-          {event.status === "erledigt" && (
-            <span className="ml-auto flex items-center gap-1 text-sm text-green-700">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Ereignis abgeschlossen
-            </span>
+          {statusError && (
+            <p className="mt-2 text-xs text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2">
+              {statusError}
+            </p>
           )}
         </div>
       </div>

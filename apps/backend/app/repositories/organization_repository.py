@@ -37,35 +37,24 @@ def create_organization(
     return org
 
 
+_ORG_SIMPLE_FIELDS = (
+    "name", "pruefteil", "ik_number", "street", "postal_code", "city",
+    "country", "contact_email",
+    # Erweiterte Stammdaten
+    "legal_name", "rechtsform", "ust_id", "register_no", "manager_name",
+    "dsb_name", "dsb_contact", "leitung_name", "leitung_qualifikation",
+    "phone", "website", "billing_email", "billing_address",
+)
+
+
 def update_organization(
     db: Session,
     org: Organization,
-    *,
-    name: str | None = None,
-    pruefteil: str | None = None,
-    ik_number: str | None = None,
-    street: str | None = None,
-    postal_code: str | None = None,
-    city: str | None = None,
-    country: str | None = None,
-    contact_email: str | None = None,
+    **kwargs,
 ) -> Organization:
-    if name is not None:
-        org.name = name
-    if pruefteil is not None:
-        org.pruefteil = pruefteil
-    if ik_number is not None:
-        org.ik_number = ik_number
-    if street is not None:
-        org.street = street
-    if postal_code is not None:
-        org.postal_code = postal_code
-    if city is not None:
-        org.city = city
-    if country is not None:
-        org.country = country
-    if contact_email is not None:
-        org.contact_email = contact_email
+    for field in _ORG_SIMPLE_FIELDS:
+        if field in kwargs and kwargs[field] is not None:
+            setattr(org, field, kwargs[field])
     db.add(org)
     db.commit()
     db.refresh(org)

@@ -20,6 +20,8 @@ import Link from "next/link";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import type { Document, GeneratorTemplate } from "@/lib/types";
 import { DOC_TYPE_LABELS } from "@/components/documents/constants";
+import { ClassificationBadge } from "@/components/documents/ClassificationBadge";
+import { friendlyGeneratorError } from "@/lib/generator-labels";
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -35,17 +37,7 @@ interface ItemTemplateActionsProps {
   answerId: number | null;
 }
 
-// ─── Hilfs-Funktionen ─────────────────────────────────────────────────────────
-
-function friendlyError(err: unknown): string {
-  if (err instanceof ApiRequestError) {
-    if (err.status === 503) {
-      return "KI-Funktion nicht aktiviert. Bitte prüfen Sie Ihre Konfiguration oder wählen Sie eine Vorlage ohne KI-Klassifizierung.";
-    }
-    return err.detail;
-  }
-  return "Generierung fehlgeschlagen. Bitte versuchen Sie es erneut.";
-}
+// friendlyError → aus lib/generator-labels zentralisiert (friendlyGeneratorError)
 
 // ─── Inline-Formular für Vorlagen mit extra_fields ────────────────────────────
 
@@ -93,7 +85,7 @@ function ExtraFieldsForm({
       });
       onSuccess();
     } catch (err) {
-      setError(friendlyError(err));
+      setError(friendlyGeneratorError(err));
     } finally {
       setLoading(false);
     }
@@ -167,7 +159,6 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
 
   const hasExtraFields = template.extra_fields.length > 0;
   const docTypeLabel = DOC_TYPE_LABELS[template.doc_type] ?? template.doc_type;
-  const isKI = template.classification === "KI";
 
   async function handleGenerateDirect() {
     setLoading(true);
@@ -184,7 +175,7 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
       });
       setSuccess(true);
     } catch (err) {
-      setError(friendlyError(err));
+      setError(friendlyGeneratorError(err));
     } finally {
       setLoading(false);
     }
@@ -203,10 +194,8 @@ function TemplateItem({ template, assessmentId, answerId }: TemplateItemProps) {
             <span className="text-xs font-medium text-gray-800 truncate">
               {template.title}
             </span>
-            {isKI && (
-              <span className="inline-flex items-center px-1 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                KI
-              </span>
+            {template.classification && (
+              <ClassificationBadge classification={template.classification} />
             )}
             <span className="inline-flex items-center px-1 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-500">
               {docTypeLabel}

@@ -409,13 +409,18 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None) -> dict:
     address_line = ", ".join(addr_parts)
     contact_line = org.contact_email or ""
 
+    # extra['leitung_name'] überschreibt den DB-Wert (Abwärtskompatibilität)
+    leitung_name_resolved = extra.get("leitung_name") or getattr(org, "leitung_name", None)
+    leitung_qualifikation_resolved = getattr(org, "leitung_qualifikation", None)
+
     org_ctx = {
         "name": org.name,
         "ik": org.ik_number,
         "address_line": address_line,
         "contact_line": contact_line,
         "leitung_label": leitung_label,
-        "leitung_name": extra.get("leitung_name"),
+        "leitung_name": leitung_name_resolved,
+        "leitung_qualifikation": leitung_qualifikation_resolved,
         "pruefteil": org.pruefteil,
     }
     doc_ctx = {

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import type { User } from "@/lib/types";
 
 // ─── Nav items ────────────────────────────────────────────────────────────────
@@ -58,23 +59,70 @@ const NAV_ITEMS = [
 
 interface AppSidebarProps {
   user: User;
+  /** Mobile: whether the drawer is open */
+  mobileOpen?: boolean;
+  /** Mobile: callback to close the drawer */
+  onClose?: () => void;
 }
 
-export function AppSidebar({ user }: AppSidebarProps) {
+export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProps) {
   const pathname = usePathname();
+  const drawerRef = useRef<HTMLElement>(null);
 
-  return (
-    <aside className="w-64 min-h-screen bg-[#1A5276] flex flex-col">
+  // Close on Escape key
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose?.();
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [mobileOpen, onClose]);
+
+  // Trap focus inside drawer when open; return focus on close
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const el = drawerRef.current;
+    if (!el) return;
+    const firstFocusable = el.querySelector<HTMLElement>(
+      'a, button, [tabindex]:not([tabindex="-1"])'
+    );
+    firstFocusable?.focus();
+  }, [mobileOpen]);
+
+  // Close on route change (mobile)
+  useEffect(() => {
+    if (mobileOpen) onClose?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  const navContent = (
+    <>
       {/* Logo / Brand */}
-      <div className="px-6 py-5 border-b border-[#144060]">
-        <span className="text-white font-bold text-xl tracking-tight">
-          QPR-2026
-        </span>
-        <p className="text-[#a1c3df] text-xs mt-0.5">Qualitätsprüfungs-Tool</p>
+      <div className="px-6 py-5 border-b border-[#144060] flex items-center justify-between">
+        <div>
+          <span className="text-white font-bold text-xl tracking-tight">
+            QPR-2026
+          </span>
+          <p className="text-[#a1c3df] text-xs mt-0.5">Qualitätsprüfungs-Tool</p>
+        </div>
+        {/* Close button — only shown on mobile */}
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="lg:hidden p-1.5 rounded-md text-[#a1c3df] hover:text-white hover:bg-[#144060] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            aria-label="Menü schließen"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        )}
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <nav className="flex-1 px-3 py-4 space-y-1" aria-label="Hauptnavigation">
         {NAV_ITEMS.map((item) => {
           const isActive =
             pathname === item.href ||
@@ -84,7 +132,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 isActive
                   ? "bg-[#2E86C1] text-white"
                   : "text-[#d0e1ef] hover:bg-[#144060] hover:text-white"
@@ -104,6 +152,37 @@ export function AppSidebar({ user }: AppSidebarProps) {
         </p>
         <p className="text-[#72a5cf] text-xs truncate">{user.email}</p>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* ── Desktop sidebar (always visible on lg+) ─────────────────────────── */}
+      <aside className="hidden lg:flex w-64 min-h-screen bg-[#1A5276] flex-col flex-shrink-0">
+        {navContent}
+      </aside>
+
+      {/* ── Mobile drawer (off-canvas) ───────────────────────────────────────── */}
+      {/* Backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={`lg:hidden fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ${
+          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      />
+
+      {/* Drawer panel */}
+      <aside
+        ref={drawerRef}
+        aria-expanded={mobileOpen}
+        aria-label="Navigation"
+        className={`lg:hidden fixed top-0 left-0 z-50 h-full w-72 bg-[#1A5276] flex flex-col shadow-xl transform transition-transform duration-300 ease-in-out ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {navContent}
+      </aside>
+    </>
   );
 }

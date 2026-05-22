@@ -8,6 +8,8 @@ from app.models.document import Document
 from app.models.event import Event, EventAction
 from app.models.checklist import ChecklistVersion, ChecklistAspect, ChecklistItem
 from app.models.readiness import ReadinessAssessment, ReadinessAnswer, ReadinessAnswerEvidence
+from app.models.org_agreement import OrgAgreement
+from app.models.password_reset_token import PasswordResetToken
 
 __all__ = [
     "Organization",
@@ -23,4 +25,6 @@ __all__ = [
     "ReadinessAssessment",
     "ReadinessAnswer",
     "ReadinessAnswerEvidence",
+    "OrgAgreement",
+    "PasswordResetToken",
 ]

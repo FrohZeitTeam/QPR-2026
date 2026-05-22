@@ -1,3 +1,6 @@
+from datetime import datetime
+from typing import Literal
+
 from fastapi import APIRouter, Depends, Request, Response, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -7,8 +10,15 @@ from app.core.auth import CurrentContext, get_current_context, require_role
 from app.core.rate_limit import limiter
 from app.core.settings import settings
 from app.db.session import get_db
+from app.repositories import audit_repository
+from app.repositories.agreement_repository import (
+    get_latest_for,
+    record as record_agreement,
+)
 from app.repositories.user_repository import get_user_by_id, list_org_members
 from app.schemas.org import (
+    AgreementAcceptRequest,
+    AgreementStatusItem,
     MemberInviteRequest,
     MemberRoleUpdateRequest,
     OrgOnboardRequest,
@@ -16,11 +26,30 @@ from app.schemas.org import (
     OrgUpdateRequest,
 )
 from app.schemas.user import UserResponse
-from app.services import org_service
-from app.services import org_export_service
-from app.repositories import audit_repository
+from app.services import org_export_service, org_service
 
 router = APIRouter(prefix="/api/org", tags=["org"])
+
+
+# ── Helpers ───────────────────────────────────────────────────────────────────
+
+_DOC_TYPE_TO_CURRENT_VERSION = {
+    "avv": lambda: settings.current_avv_version,
+    "agb": lambda: settings.current_agb_version,
+    "datenschutz": lambda: settings.current_privacy_version,
+}
+
+
+def _org_response(org, db: Session) -> OrgResponse:
+    """Baut OrgResponse inkl. avv_accepted-Flag."""
+    latest_avv = get_latest_for(db, org.id, "avv")
+    avv_accepted = (
+        latest_avv is not None
+        and latest_avv.version == settings.current_avv_version
+    )
+    data = OrgResponse.model_validate(org)
+    data.avv_accepted = avv_accepted
+    return data
 
 
 def _req_meta(request: Request) -> tuple[str | None, str | None, str | None]:
@@ -61,7 +90,8 @@ def get_org(
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
-    return org_service.get_org(db, ctx.org_id)
+    org = org_service.get_org(db, ctx.org_id)
+    return _org_response(org, db)
 
 
 @router.patch("", response_model=OrgResponse)
@@ -70,19 +100,13 @@ def patch_org(
     ctx: CurrentContext = Depends(require_role("inhaber")),
     db: Session = Depends(get_db),
 ):
-    return org_service.patch_org(
+    org = org_service.patch_org(
         db,
         org_id=ctx.org_id,
         actor=ctx.user,
-        name=payload.name,
-        pruefteil=payload.pruefteil,
-        ik_number=payload.ik_number,
-        street=payload.street,
-        postal_code=payload.postal_code,
-        city=payload.city,
-        country=payload.country,
-        contact_email=payload.contact_email,
+        **payload.model_dump(exclude_none=True),
     )
+    return _org_response(org, db)
 
 
 @router.get("/members", response_model=list[UserResponse])
@@ -141,6 +165,76 @@ def deactivate_member(
         target_user_id=user_id,
     )
     return None
+
+
+# ─── Rechtliche Vereinbarungen (AVV / AGB / Datenschutz) ─────────────────────
+
+
+@router.get("/agreements", response_model=list[AgreementStatusItem])
+def get_agreements_status(
+    request: Request,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Status aller drei Dokument-Typen: akzeptierte vs. aktuelle Version."""
+    result = []
+    for doc_type, version_fn in _DOC_TYPE_TO_CURRENT_VERSION.items():
+        current_ver = version_fn()
+        latest = get_latest_for(db, ctx.org_id, doc_type)
+        accepted_ver = latest.version if latest else None
+        accepted_at = latest.accepted_at if latest else None
+        result.append(
+            AgreementStatusItem(
+                doc_type=doc_type,
+                current_version=current_ver,
+                accepted_version=accepted_ver,
+                accepted_at=accepted_at,
+                up_to_date=(accepted_ver == current_ver),
+            )
+        )
+    return result
+
+
+@router.post("/agreements/accept", status_code=status.HTTP_201_CREATED)
+def accept_agreement(
+    request: Request,
+    payload: AgreementAcceptRequest,
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """Nimmt eine Vereinbarung an. Version muss der aktuellen entsprechen."""
+    ua, ip, _ = _req_meta(request)
+    current_ver = _DOC_TYPE_TO_CURRENT_VERSION[payload.doc_type]()
+    if payload.version != current_ver:
+        from fastapi import HTTPException
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=(
+                f"Version {payload.version!r} stimmt nicht mit der aktuellen "
+                f"Version {current_ver!r} überein"
+            ),
+        )
+    entry = record_agreement(
+        db,
+        org_id=ctx.org_id,
+        doc_type=payload.doc_type,
+        version=payload.version,
+        accepted_by_user_id=ctx.user.id,
+        ip_address=ip,
+        user_agent=ua,
+    )
+    audit_repository.append(
+        db,
+        user_id=ctx.user.id,
+        org_id=ctx.org_id,
+        action="org.agreement_accept",
+        entity_type="org_agreement",
+        entity_id=entry.id,
+        ip_address=ip,
+        user_agent=ua,
+        payload={"doc_type": payload.doc_type, "version": payload.version},
+    )
+    return {"doc_type": entry.doc_type, "version": entry.version, "accepted_at": entry.accepted_at}
 
 
 # ─── DSGVO: Datenexport (Art. 15/20) ─────────────────────────────────────────

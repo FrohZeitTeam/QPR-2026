@@ -25,6 +25,21 @@ class Organization(Base):
 
     contact_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
+    # ── Erweiterte Stammdaten ────────────────────────────────────────────────
+    legal_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    rechtsform: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    ust_id: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    register_no: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    manager_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    dsb_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    dsb_contact: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    leitung_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    leitung_qualifikation: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    phone: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    website: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    billing_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    billing_address: Mapped[str | None] = mapped_column(String(500), nullable=True)
+
     subscription_tier: Mapped[str] = mapped_column(
         String(20), default="pilot", nullable=False
     )

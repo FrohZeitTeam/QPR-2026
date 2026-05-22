@@ -428,28 +428,13 @@ def patch_org(
     *,
     org_id: int,
     actor: User,
-    name: str | None = None,
-    pruefteil: str | None = None,
-    ik_number: str | None = None,
-    street: str | None = None,
-    postal_code: str | None = None,
-    city: str | None = None,
-    country: str | None = None,
-    contact_email: str | None = None,
+    **fields,
 ):
     org = get_org(db, org_id)
-    org = update_organization(
-        db,
-        org,
-        name=name,
-        pruefteil=pruefteil,
-        ik_number=ik_number,
-        street=street,
-        postal_code=postal_code,
-        city=city,
-        country=country,
-        contact_email=contact_email,
-    )
+    # Collect only the fields that were explicitly provided (non-None)
+    update_fields = {k: v for k, v in fields.items() if v is not None}
+    changed_field_names = list(update_fields.keys())
+    org = update_organization(db, org, **update_fields)
     audit_repository.append(
         db,
         user_id=actor.id,
@@ -457,5 +442,6 @@ def patch_org(
         action="org.update",
         entity_type="organization",
         entity_id=org.id,
+        payload={"fields": changed_field_names},
     )
     return org

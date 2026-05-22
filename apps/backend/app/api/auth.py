@@ -1,17 +1,31 @@
-from fastapi import APIRouter, Depends, Request, Response, status
+import logging
+import secrets
+from datetime import datetime, timedelta
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
 from app.core.auth import get_current_user
 from app.core.rate_limit import limiter
+from app.core.security import hash_password
 from app.core.settings import settings
 from app.db.session import get_db
 from app.models.user import User
+from app.repositories.password_reset_repository import (
+    create_reset_token,
+    get_reset_token_by_value,
+    mark_used,
+)
+from app.repositories.refresh_token_repository import revoke_all_refresh_sessions_for_user
+from app.repositories.user_repository import get_user_by_email_global
 from app.schemas.auth import (
     AuthResponse,
     LoginRequest,
     SessionResponse,
 )
 from app.schemas.user import UserResponse
+from app.services import password_policy
 from app.services.auth_service import (
     list_sessions_for_user,
     login_user,
@@ -19,6 +33,8 @@ from app.services.auth_service import (
     refresh_login,
     revoke_session,
 )
+
+_logger = logging.getLogger("app.auth")
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -144,3 +160,91 @@ def revoke_my_session(
 ):
     revoke_session(db, user_id=current_user.id, session_id=session_id)
     return None
+
+
+# ── Passwort-Reset (Forgot / Reset) ──────────────────────────────────────────
+
+_RESET_TOKEN_EXPIRE_MINUTES = 30
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str = Field(min_length=1)
+    new_password: str = Field(min_length=10, max_length=128)
+
+
+@router.post("/forgot-password")
+@limiter.limit("5/minute")
+def forgot_password(
+    request: Request,
+    payload: ForgotPasswordRequest,
+    db: Session = Depends(get_db),
+):
+    """Erzeugt einen Passwort-Reset-Token.
+
+    Immer 200 (keine E-Mail-Enumeration). Token wird im Log ausgegeben
+    (Dev-Modus — kein SMTP). Rate-Limit: 5/Minute.
+    """
+    user = get_user_by_email_global(db, str(payload.email))
+    if user is not None and user.is_active and user.deleted_at is None:
+        token = secrets.token_urlsafe(32)
+        expires_at = datetime.utcnow() + timedelta(minutes=_RESET_TOKEN_EXPIRE_MINUTES)
+        create_reset_token(db, user_id=user.id, token=token, expires_at=expires_at)
+        # Dev: Token per Logger ausgeben (kein SMTP)
+        _logger.warning(
+            "password_reset_token_generated",
+            extra={
+                "user_id": user.id,
+                "token": token,
+                "expires_at": expires_at.isoformat(),
+            },
+        )
+    # Immer 200 — verhindert E-Mail-Enumeration
+    return {"ok": True}
+
+
+@router.post("/reset-password")
+@limiter.limit("5/minute")
+def reset_password(
+    request: Request,
+    payload: ResetPasswordRequest,
+    db: Session = Depends(get_db),
+):
+    """Setzt das Passwort mit einem gültigen Reset-Token zurück.
+
+    Validiert Token (nicht abgelaufen/genutzt), setzt neues Passwort,
+    markiert Token als genutzt, revokiert alle Refresh-Sessions.
+    Rate-Limit: 5/Minute.
+    """
+    entry = get_reset_token_by_value(db, payload.token)
+
+    _invalid_exc = HTTPException(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        detail="Token ungültig, abgelaufen oder bereits verwendet",
+    )
+
+    if entry is None:
+        raise _invalid_exc
+    if entry.used_at is not None:
+        raise _invalid_exc
+    if entry.expires_at < datetime.utcnow():
+        raise _invalid_exc
+
+    password_policy.validate(payload.new_password)
+
+    from app.repositories.user_repository import get_user_by_id
+    user = get_user_by_id(db, entry.user_id)
+    if user is None or not user.is_active or user.deleted_at is not None:
+        raise _invalid_exc
+
+    user.password_hash = hash_password(payload.new_password)
+    db.add(user)
+    db.commit()
+
+    mark_used(db, entry)
+    revoke_all_refresh_sessions_for_user(db, user.id)
+
+    return {"ok": True}

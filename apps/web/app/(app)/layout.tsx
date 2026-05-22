@@ -12,6 +12,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();
   const [org, setOrg] = useState<Org | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Redirect unauthenticated users to /login
   useEffect(() => {
@@ -47,10 +48,19 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-gray-50">
-      <AppSidebar user={user} />
+      <AppSidebar
+        user={user}
+        mobileOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
       <div className="flex-1 flex flex-col min-w-0">
-        <AppTopbar org={org} user={user} />
-        <main className="flex-1 p-6 overflow-auto">{children}</main>
+        <AppTopbar
+          org={org}
+          user={user}
+          onMenuOpen={() => setSidebarOpen(true)}
+          menuOpen={sidebarOpen}
+        />
+        <main className="flex-1 p-4 sm:p-6 overflow-auto">{children}</main>
       </div>
     </div>
   );

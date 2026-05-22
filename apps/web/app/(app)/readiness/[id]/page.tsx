@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { AmpelScore } from "@/components/ui/Ampel";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { QbTabs } from "@/components/readiness/QbTabs";
 import { ItemRow } from "@/components/readiness/ItemRow";
 import type {
@@ -15,6 +16,7 @@ import type {
   AmpelValue,
   CatalogAspect,
 } from "@/lib/types";
+import { GLOSSARY } from "@/lib/glossary";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -288,12 +290,13 @@ export default function AssessmentDetailPage() {
       <div className="bg-white border border-gray-200 rounded-xl p-5">
         <div className="flex flex-col lg:flex-row lg:items-center gap-5">
           {/* Score */}
-          <div className="shrink-0">
+          <div className="shrink-0 flex flex-col items-center gap-1">
             <AmpelScore
               value={detail.overall_ampel as AmpelValue}
               score={detail.overall_score}
               label="Gesamt-Readiness"
             />
+            <InfoTooltip text={GLOSSARY.Ampelbewertung} className="text-gray-400 text-xs" />
           </div>
 
           {/* Info */}
@@ -311,6 +314,7 @@ export default function AssessmentDetailPage() {
               >
                 {statusLabel(detail.status)}
               </span>
+              <InfoTooltip text={GLOSSARY.Readiness} />
             </div>
             <p className="text-sm text-gray-500">
               {completedCount} von {totalItems} Prüfpunkten beantwortet
@@ -403,9 +407,26 @@ export default function AssessmentDetailPage() {
       </div>
 
       {/* Main layout: sidebar + content */}
+      {/* On mobile/tablet: horizontal tab strip on top, content below */}
+      {/* On desktop (lg+): sidebar left, content right */}
+
+      {/* Horizontal QB tabs — visible below lg */}
+      <div className="lg:hidden bg-white border border-gray-200 rounded-xl px-4 py-3">
+        <div className="flex items-center gap-2 mb-2">
+          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">Qualitätsbereich auswählen</p>
+          <InfoTooltip text={GLOSSARY.QB} />
+        </div>
+        <QbTabs
+          tabs={tabs}
+          activeQb={activeQb ?? ""}
+          onSelect={setActiveQb}
+          variant="horizontal"
+        />
+      </div>
+
       <div className="flex gap-5 items-start">
-        {/* QB Tabs sidebar */}
-        <aside className="w-64 shrink-0 sticky top-4">
+        {/* QB Tabs sidebar — visible on lg+ only */}
+        <aside className="hidden lg:block w-64 shrink-0 sticky top-4">
           <QbTabs
             tabs={tabs}
             activeQb={activeQb ?? ""}

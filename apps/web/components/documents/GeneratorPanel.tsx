@@ -4,7 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import type { Document, GeneratorTemplate } from "@/lib/types";
 import { QbBadge } from "./QbBadge";
+import { ClassificationBadge } from "./ClassificationBadge";
 import { DOC_TYPE_LABELS } from "./constants";
+import { friendlyGeneratorError } from "@/lib/generator-labels";
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -48,7 +50,7 @@ function ExtraFieldsForm({ template, onGenerated }: ExtraFieldsFormProps) {
       setSuccess(true);
       onGenerated();
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.detail : "Generierung fehlgeschlagen.");
+      setError(friendlyGeneratorError(err));
     } finally {
       setLoading(false);
     }
@@ -128,7 +130,7 @@ function TemplateCard({ template, onGenerated }: TemplateCardProps) {
       setSuccess(true);
       onGenerated();
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.detail : "Generierung fehlgeschlagen.");
+      setError(friendlyGeneratorError(err));
     } finally {
       setLoading(false);
     }
@@ -142,9 +144,7 @@ function TemplateCard({ template, onGenerated }: TemplateCardProps) {
             <h3 className="text-sm font-semibold text-gray-900 truncate">{template.title}</h3>
             <QbBadge qbKey={template.qb_key} />
             {template.classification && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                {template.classification}
-              </span>
+              <ClassificationBadge classification={template.classification} />
             )}
             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-500">
               {docTypeLabel}

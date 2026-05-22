@@ -70,6 +70,11 @@ class Settings(BaseSettings):
     # Leer = Klartext (abwärtskompatibel). Setzen via ENV: STORAGE_ENCRYPTION_KEY.
     storage_encryption_key: str = ""
 
+    # Rechtliche Vereinbarungen — aktuelle Versionen
+    current_avv_version: str = "2026.1"
+    current_agb_version: str = "2026.1"
+    current_privacy_version: str = "2026.1"
+
     # KI-gestützte Dokument-Generierung (Phase 2)
     # Key kommt aus ENV ANTHROPIC_API_KEY; leer = KI deaktiviert (HYBRID-Dokumente
     # erhalten Platzhalter, KI-Dokumente liefern 503).
