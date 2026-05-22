@@ -26,6 +26,25 @@ class Settings(BaseSettings):
     # CORS
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
+    # Frontend-Basis-URL (für Links in E-Mails, z. B. Passwort-Reset).
+    # Prod: https://qpr.froehlichdienste.de
+    frontend_base_url: str = ""
+
+    # E-Mail-Versand (SMTP). Leer = deaktiviert → Tokens/Reminder werden nur
+    # geloggt (Dev-Verhalten). Prod (Google Workspace): smtp.gmail.com:587 +
+    # App-Passwort. send_email() schluckt Fehler (kein Request-Abbruch).
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = ""  # leer → smtp_user
+    smtp_from_name: str = "QPR-2026"
+    smtp_starttls: bool = True
+
+    @property
+    def email_enabled(self) -> bool:
+        return bool(self.smtp_host and self.smtp_user and self.smtp_password)
+
     # Observability
     log_level: str = "INFO"
     log_format: str = "console"  # "json" oder "console"

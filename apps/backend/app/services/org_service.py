@@ -218,6 +218,32 @@ def invite_member(
         entity_id=user.id,
         payload={"email": email, "role": role},
     )
+
+    # Einladungs-Mail mit Set-Passwort-Link (best effort; bricht die Einladung
+    # nie ab). Nur wenn SMTP + Frontend-URL konfiguriert sind.
+    base = settings.frontend_base_url.rstrip("/")
+    if settings.email_enabled and base:
+        import secrets
+        from datetime import datetime, timedelta
+
+        from app.repositories.organization_repository import get_organization_by_id
+        from app.repositories.password_reset_repository import create_reset_token
+        from app.services.email_service import send_member_invite
+
+        org = get_organization_by_id(db, org_id)
+        token = secrets.token_urlsafe(32)
+        create_reset_token(
+            db, user_id=user.id, token=token,
+            expires_at=datetime.utcnow() + timedelta(days=7),
+        )
+        send_member_invite(
+            to=user.email,
+            name=user.first_name or user.email,
+            org_name=(org.name if org else "Ihrer Organisation"),
+            inviter_name=f"{actor.first_name} {actor.last_name}".strip() or "Ein Administrator",
+            login_url=f"{base}/login",
+            reset_url=f"{base}/reset-password?token={token}",
+        )
     return user
 
 

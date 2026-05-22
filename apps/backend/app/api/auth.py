@@ -183,25 +183,34 @@ def forgot_password(
     payload: ForgotPasswordRequest,
     db: Session = Depends(get_db),
 ):
-    """Erzeugt einen Passwort-Reset-Token.
+    """Erzeugt einen Passwort-Reset-Token und versendet den Reset-Link per Mail.
 
-    Immer 200 (keine E-Mail-Enumeration). Token wird im Log ausgegeben
-    (Dev-Modus — kein SMTP). Rate-Limit: 5/Minute.
+    Immer 200 (keine E-Mail-Enumeration). Ist SMTP nicht konfiguriert, wird der
+    Token nur geloggt (Dev-Fallback). Rate-Limit: 5/Minute.
     """
     user = get_user_by_email_global(db, str(payload.email))
     if user is not None and user.is_active and user.deleted_at is None:
         token = secrets.token_urlsafe(32)
         expires_at = datetime.utcnow() + timedelta(minutes=_RESET_TOKEN_EXPIRE_MINUTES)
         create_reset_token(db, user_id=user.id, token=token, expires_at=expires_at)
-        # Dev: Token per Logger ausgeben (kein SMTP)
-        _logger.warning(
-            "password_reset_token_generated",
-            extra={
-                "user_id": user.id,
-                "token": token,
-                "expires_at": expires_at.isoformat(),
-            },
-        )
+
+        base = settings.frontend_base_url.rstrip("/")
+        reset_url = f"{base}/reset-password?token={token}"
+        sent = False
+        if settings.email_enabled and base:
+            from app.services.email_service import send_password_reset
+            sent = send_password_reset(
+                to=user.email,
+                name=user.first_name or user.email,
+                reset_url=reset_url,
+                expires_minutes=_RESET_TOKEN_EXPIRE_MINUTES,
+            )
+        if not sent:
+            # Fallback (kein SMTP / Versand fehlgeschlagen): Token loggen.
+            _logger.warning(
+                "password_reset_token_generated",
+                extra={"user_id": user.id, "token": token, "expires_at": expires_at.isoformat()},
+            )
     # Immer 200 — verhindert E-Mail-Enumeration
     return {"ok": True}
 

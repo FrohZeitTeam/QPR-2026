@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { apiFetch, ApiRequestError } from "@/lib/api";
@@ -10,10 +10,20 @@ export default function ResetPasswordPage() {
   const router = useRouter();
 
   const [token, setToken] = useState("");
+  const [tokenFromUrl, setTokenFromUrl] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+
+  // Token aus dem E-Mail-Link (?token=…) übernehmen und Feld ausblenden.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("token");
+    if (t) {
+      setToken(t.trim());
+      setTokenFromUrl(true);
+    }
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -65,8 +75,9 @@ export default function ResetPasswordPage() {
           {!success ? (
             <>
               <p className="text-sm text-gray-500 mb-6">
-                Geben Sie den von Ihrem Administrator oder Support bereitgestellten Token sowie
-                Ihr neues Passwort ein.
+                {tokenFromUrl
+                  ? "Vergeben Sie jetzt Ihr neues Passwort."
+                  : "Geben Sie den Token aus Ihrer E-Mail sowie Ihr neues Passwort ein."}
               </p>
 
               {error && (
@@ -76,18 +87,20 @@ export default function ResetPasswordPage() {
               )}
 
               <form onSubmit={handleSubmit} className="space-y-5">
-                <Input
-                  id="token"
-                  label="Reset-Token"
-                  type="text"
-                  autoComplete="off"
-                  value={token}
-                  onChange={(e) => setToken(e.target.value.trim())}
-                  required
-                  className="font-mono"
-                  placeholder="Von Administrator/Support bereitgestellt"
-                  hint="Den Token erhalten Sie von Ihrem Administrator oder dem QPR-2026-Support — kein automatischer Mailversand."
-                />
+                {!tokenFromUrl && (
+                  <Input
+                    id="token"
+                    label="Reset-Token"
+                    type="text"
+                    autoComplete="off"
+                    value={token}
+                    onChange={(e) => setToken(e.target.value.trim())}
+                    required
+                    className="font-mono"
+                    placeholder="Aus der Reset-E-Mail"
+                    hint="Öffnen Sie den Link aus der E-Mail, dann wird der Token automatisch eingetragen."
+                  />
+                )}
 
                 <Input
                   id="new-password"
