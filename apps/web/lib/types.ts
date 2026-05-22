@@ -42,6 +42,21 @@ export interface Org {
   subscription_tier: string;
   is_active: boolean;
   created_at: string;
+  // Neue Stammdaten-Felder (Backend v2)
+  legal_name: string | null;
+  rechtsform: string | null;
+  ust_id: string | null;
+  register_no: string | null;
+  manager_name: string | null;
+  dsb_name: string | null;
+  dsb_contact: string | null;
+  leitung_name: string | null;
+  leitung_qualifikation: string | null;
+  phone: string | null;
+  website: string | null;
+  billing_email: string | null;
+  billing_address: string | null;
+  avv_accepted: boolean;
 }
 
 export interface OrgUpdateRequest {
@@ -53,6 +68,37 @@ export interface OrgUpdateRequest {
   city?: string | null;
   country?: string;
   contact_email?: string | null;
+  // Neue Felder
+  legal_name?: string | null;
+  rechtsform?: string | null;
+  ust_id?: string | null;
+  register_no?: string | null;
+  manager_name?: string | null;
+  dsb_name?: string | null;
+  dsb_contact?: string | null;
+  leitung_name?: string | null;
+  leitung_qualifikation?: string | null;
+  phone?: string | null;
+  website?: string | null;
+  billing_email?: string | null;
+  billing_address?: string | null;
+}
+
+// ─── Rechtliche Vereinbarungen ────────────────────────────────────────────────
+
+export type AgreementDocType = "avv" | "agb" | "datenschutz";
+
+export interface AgreementStatus {
+  doc_type: AgreementDocType;
+  current_version: string;
+  accepted_version: string | null;
+  accepted_at: string | null;
+  up_to_date: boolean;
+}
+
+export interface AgreementAcceptRequest {
+  doc_type: AgreementDocType;
+  version: string;
 }
 
 export interface MemberInviteRequest {

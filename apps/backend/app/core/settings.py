@@ -75,6 +75,13 @@ class Settings(BaseSettings):
     current_agb_version: str = "2026.1"
     current_privacy_version: str = "2026.1"
 
+    # Per-Org-Speicherquota
+    max_documents_per_org: int = 500
+    max_storage_bytes_per_org: int = 524288000  # 500 MB
+
+    # Upload-Größenlimit (greift auch bei Transfer-Encoding: chunked)
+    max_upload_bytes: int = 25 * 1024 * 1024  # 25 MB
+
     # KI-gestützte Dokument-Generierung (Phase 2)
     # Key kommt aus ENV ANTHROPIC_API_KEY; leer = KI deaktiviert (HYBRID-Dokumente
     # erhalten Platzhalter, KI-Dokumente liefern 503).

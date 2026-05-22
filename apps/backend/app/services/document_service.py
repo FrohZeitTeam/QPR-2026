@@ -7,6 +7,7 @@ from datetime import date
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.settings import settings
 from app.models.document import Document
 from app.repositories import document_repository
 from app.services import audit_service
@@ -28,6 +29,22 @@ ALLOWED_CONTENT_TYPES: frozenset[str] = frozenset(
         "text/plain",
     }
 )
+
+
+def _check_quota(db: Session, org_id: int, new_size: int) -> None:
+    """Prüft Per-Org-Quota. Wirft 413 bei Überschreitung."""
+    count = document_repository.count_active(db, org_id)
+    if count >= settings.max_documents_per_org:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail="Speicher-/Dokumentlimit der Organisation erreicht",
+        )
+    current_bytes = document_repository.sum_size_bytes(db, org_id)
+    if current_bytes + new_size > settings.max_storage_bytes_per_org:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail="Speicher-/Dokumentlimit der Organisation erreicht",
+        )
 
 
 def upload_document(
@@ -55,6 +72,18 @@ def upload_document(
                 f"Erlaubt: {', '.join(sorted(ALLOWED_CONTENT_TYPES))}"
             ),
         )
+
+    # Chunked-Upload-Schutz: nach dem Einlesen tatsächliche Größe prüfen
+    # (Content-Length fehlt bei Transfer-Encoding: chunked).
+    max_upload = settings.max_upload_bytes
+    if len(data) > max_upload:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail=f"Datei zu groß — maximal {max_upload // (1024 * 1024)} MB erlaubt.",
+        )
+
+    # Per-Org-Quota prüfen (vor dem Speichern)
+    _check_quota(db, org_id, new_size=len(data))
 
     # Datei speichern; sha256/size kommen aus storage
     storage_key, sha256, size_bytes = document_storage.save(org_id, filename, data)

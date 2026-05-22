@@ -9,6 +9,8 @@ Erzeugt ein ZIP-Archiv mit:
 from __future__ import annotations
 
 import io
+import os
+import tempfile
 import zipfile
 from datetime import date, datetime
 
@@ -187,6 +189,77 @@ def _draw_footer(c: canvas.Canvas) -> None:
     )
 
 
+def _collect_docs(
+    db: Session,
+    org_id: int,
+    qb_filter: list[str] | None,
+) -> list[Document]:
+    """Lädt die relevanten Dokumente für die Mappe."""
+    if qb_filter:
+        docs: list[Document] = []
+        for qb in qb_filter:
+            docs.extend(document_repository.list_docs(db, org_id, qb_key=qb))
+        # Dokumente ohne QB-Key immer einbeziehen (00_Ohne_Zuordnung)
+        docs.extend(document_repository.list_docs(db, org_id, qb_key=None))
+        return docs
+    # Kein Filter → alle Dokumente (Sentinel = nicht übergeben)
+    return document_repository.list_docs(db, org_id)
+
+
+def build_mappe_zip_to_file(
+    db: Session,
+    org_id: int,
+    *,
+    qb_filter: list[str] | None = None,
+    org_name: str = "",
+    pruefteil: str = "",
+) -> str:
+    """Erzeugt die vollständige Prüfungsmappe als temporäre ZIP-Datei.
+
+    Schreibt das ZIP direkt auf Disk (nicht als bytes im RAM).
+    Der Aufrufer ist für das Löschen der Datei verantwortlich.
+
+    Returns:
+        Absoluter Pfad zur temporären ZIP-Datei.
+    """
+    docs = _collect_docs(db, org_id, qb_filter)
+    cover_pdf = _build_cover_pdf(org_name, pruefteil, docs, qb_filter)
+
+    # Temporäre Datei anlegen (delete=False — Aufrufer löscht nach dem Senden)
+    tmp = tempfile.NamedTemporaryFile(
+        suffix=".zip", prefix="pruefungsmappe_", delete=False
+    )
+    try:
+        with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("00_Deckblatt_Inhaltsverzeichnis.pdf", cover_pdf)
+
+            for doc in docs:
+                folder = _QB_FOLDER.get(doc.qb_key, _NO_QB_FOLDER) if doc.qb_key else _NO_QB_FOLDER
+                safe_name = f"{doc.id:06d}_{doc.original_filename}"
+                zip_path = f"{folder}/{safe_name}"
+
+                try:
+                    # Dokument-Bytes einzeln einlesen und direkt ins ZIP schreiben
+                    with document_storage.open_stream(doc.storage_key) as f:
+                        zf.writestr(zip_path, f.read())
+                except FileNotFoundError:
+                    zf.writestr(
+                        zip_path + ".missing.txt",
+                        f"Datei nicht gefunden: {doc.storage_key}\n",
+                    )
+    except Exception:
+        # Bei Fehler: tempfile aufräumen
+        tmp.close()
+        try:
+            os.unlink(tmp.name)
+        except OSError:
+            pass
+        raise
+
+    tmp.close()
+    return tmp.name
+
+
 def build_mappe_zip(
     db: Session,
     org_id: int,
@@ -195,40 +268,20 @@ def build_mappe_zip(
     org_name: str = "",
     pruefteil: str = "",
 ) -> bytes:
-    """Erzeugt die vollständige Prüfungsmappe als ZIP-Bytes.
+    """Erzeugt die vollständige Prüfungsmappe als ZIP-Bytes (Legacy-API).
 
-    Args:
-        db: Datenbank-Session.
-        org_id: Tenant-ID.
-        qb_filter: Optional Liste von QB-Keys; None = alle QBs einbeziehen.
-        org_name: Anzeigename der Org für das Deckblatt.
-        pruefteil: Prüfteil der Org (1a/1b) für das Deckblatt.
-
-    Returns:
-        ZIP-Bytes.
+    Wird intern von Tests genutzt. Für die API bitte build_mappe_zip_to_file
+    verwenden.
     """
-    # Dokumente laden
-    if qb_filter:
-        docs: list[Document] = []
-        for qb in qb_filter:
-            docs.extend(document_repository.list_docs(db, org_id, qb_key=qb))
-        # Dokumente ohne QB-Key immer einbeziehen (00_Ohne_Zuordnung)
-        docs.extend(document_repository.list_docs(db, org_id, qb_key=None))
-    else:
-        # Kein Filter → alle Dokumente (Sentinel = nicht übergeben)
-        docs = document_repository.list_docs(db, org_id)
-
-    # Deckblatt-PDF erzeugen
+    docs = _collect_docs(db, org_id, qb_filter)
     cover_pdf = _build_cover_pdf(org_name, pruefteil, docs, qb_filter)
 
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        # Deckblatt als erstes
         zf.writestr("00_Deckblatt_Inhaltsverzeichnis.pdf", cover_pdf)
 
         for doc in docs:
             folder = _QB_FOLDER.get(doc.qb_key, _NO_QB_FOLDER) if doc.qb_key else _NO_QB_FOLDER
-            # Kollisionssicherer Dateiname: id-Präfix
             safe_name = f"{doc.id:06d}_{doc.original_filename}"
             zip_path = f"{folder}/{safe_name}"
 
@@ -236,7 +289,6 @@ def build_mappe_zip(
                 with document_storage.open_stream(doc.storage_key) as f:
                     zf.writestr(zip_path, f.read())
             except FileNotFoundError:
-                # Datei fehlt auf Disk (Storage-Inkonsistenz) → Platzhalter
                 zf.writestr(
                     zip_path + ".missing.txt",
                     f"Datei nicht gefunden: {doc.storage_key}\n",

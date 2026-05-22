@@ -4,9 +4,30 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.models.document import Document
+
+
+def count_active(db: Session, org_id: int) -> int:
+    """Zählt nicht-soft-deletete Dokumente der Org."""
+    return (
+        db.query(func.count(Document.id))
+        .filter(Document.org_id == org_id, Document.deleted_at.is_(None))
+        .scalar()
+        or 0
+    )
+
+
+def sum_size_bytes(db: Session, org_id: int) -> int:
+    """Summiert size_bytes aller nicht-soft-deleteten Dokumente der Org."""
+    return (
+        db.query(func.sum(Document.size_bytes))
+        .filter(Document.org_id == org_id, Document.deleted_at.is_(None))
+        .scalar()
+        or 0
+    )
 
 
 def create(

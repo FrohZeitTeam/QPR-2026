@@ -10,7 +10,7 @@ from app.core.auth import CurrentContext, get_current_context, require_role
 from app.core.rate_limit import limiter
 from app.core.settings import settings
 from app.db.session import get_db
-from app.repositories import audit_repository
+from app.repositories import audit_repository, document_repository
 from app.repositories.agreement_repository import (
     get_latest_for,
     record as record_agreement,
@@ -235,6 +235,23 @@ def accept_agreement(
         payload={"doc_type": payload.doc_type, "version": payload.version},
     )
     return {"doc_type": entry.doc_type, "version": entry.version, "accepted_at": entry.accepted_at}
+
+
+# ─── Speicher-Quota-Status ───────────────────────────────────────────────────
+
+
+@router.get("/usage")
+def get_org_usage(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Gibt aktuellen Speicher- und Dokumentenverbrauch der Org zurück."""
+    return {
+        "document_count": document_repository.count_active(db, ctx.org_id),
+        "storage_bytes": document_repository.sum_size_bytes(db, ctx.org_id),
+        "max_documents": settings.max_documents_per_org,
+        "max_storage_bytes": settings.max_storage_bytes_per_org,
+    }
 
 
 # ─── DSGVO: Datenexport (Art. 15/20) ─────────────────────────────────────────

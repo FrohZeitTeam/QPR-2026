@@ -96,15 +96,23 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-500">
-          Noch kein Konto?{" "}
+        <div className="mt-5 flex flex-col items-center gap-2 text-sm text-gray-500">
           <Link
-            href="/onboarding"
-            className="text-[#2E86C1] hover:underline font-medium"
+            href="/forgot-password"
+            className="text-[#2E86C1] hover:underline"
           >
-            Jetzt registrieren
+            Passwort vergessen?
           </Link>
-        </p>
+          <span>
+            Noch kein Konto?{" "}
+            <Link
+              href="/onboarding"
+              className="text-[#2E86C1] hover:underline font-medium"
+            >
+              Jetzt registrieren
+            </Link>
+          </span>
+        </div>
       </div>
     </div>
   );

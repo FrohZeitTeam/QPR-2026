@@ -22,6 +22,7 @@ from app.models.document import Document
 from app.repositories import document_repository, readiness_repository
 from app.repositories.organization_repository import get_organization_by_id
 from app.services import audit_service, document_storage
+from app.services.document_service import _check_quota
 
 _TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates" / "dokumente"
 
@@ -515,6 +516,9 @@ def generate_and_store(
 
     context = _build_context(org, tdef, extra)
     pdf_bytes = render_pdf(tdef, context)
+
+    # Quota prüfen (generierte PDFs zählen mit)
+    _check_quota(db, org_id, new_size=len(pdf_bytes))
 
     filename = f"{tdef.title.replace(' ', '_')}_Entwurf.pdf"
     storage_key, sha256, size = document_storage.save(org_id, filename, pdf_bytes)

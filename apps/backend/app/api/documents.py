@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import os
 from datetime import date, datetime, timedelta
 from typing import Annotated
 from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request, UploadFile, status
-from fastapi.responses import StreamingResponse
+from fastapi import APIRouter, BackgroundTasks, Depends, Form, HTTPException, Query, Request, UploadFile, status
+from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context
@@ -234,6 +235,7 @@ def delete_document(
 def generate_mappe(
     payload: MappeRequest,
     request: Request,
+    background_tasks: BackgroundTasks,
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
@@ -242,7 +244,8 @@ def generate_mappe(
     org_name = org.name if org else ""
     pruefteil = org.pruefteil if org else ""
 
-    zip_bytes = pruefungsmappe_service.build_mappe_zip(
+    # ZIP in tempfile schreiben (nicht als bytes im RAM halten)
+    tmp_path = pruefungsmappe_service.build_mappe_zip_to_file(
         db,
         ctx.org_id,
         qb_filter=payload.qb_filter,
@@ -250,12 +253,11 @@ def generate_mappe(
         pruefteil=pruefteil,
     )
 
-    headers = {
-        "Content-Disposition": 'attachment; filename="pruefungsmappe.zip"',
-        "Content-Length": str(len(zip_bytes)),
-    }
-    return StreamingResponse(
-        iter([zip_bytes]),
+    # Tempfile nach dem Senden löschen
+    background_tasks.add_task(os.unlink, tmp_path)
+
+    return FileResponse(
+        tmp_path,
         media_type="application/zip",
-        headers=headers,
+        filename="pruefungsmappe.zip",
     )
