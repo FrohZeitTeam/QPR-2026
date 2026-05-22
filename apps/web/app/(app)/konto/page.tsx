@@ -20,6 +20,9 @@ import type {
 import { friendlyError } from "@/lib/errors";
 import { roleLabel } from "@/lib/qb-labels";
 import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
+import { TarifMatrix } from "@/components/ui/TarifMatrix";
+import { UpgradeHint } from "@/components/ui/UpgradeHint";
+import { hasCapability } from "@/lib/capabilities";
 
 // ─── Hilfsfunktionen ──────────────────────────────────────────────────────────
 
@@ -1571,15 +1574,30 @@ export default function KontoPage() {
         </Section>
       )}
 
-      {/* ── Stammdaten-Import (Pflegesoftware) ── */}
+      {/* ── Tarif & Funktionen ── */}
+      {!loadingOrg && org && (
+        <Section title="Tarif & Funktionen">
+          <TarifMatrix org={org} />
+        </Section>
+      )}
+
+      {/* ── Stammdaten-Import (Pflegesoftware) — Capability: integration ── */}
       {isInhaber && (
         <Section title="Stammdaten-Import (Pflegesoftware)">
-          <StammdatenImportSection
-            onApplied={(updated) => {
-              setOrg(updated);
-              populateOrgForm(updated);
-            }}
-          />
+          {hasCapability(org, "integration") ? (
+            <StammdatenImportSection
+              onApplied={(updated) => {
+                setOrg(updated);
+                populateOrgForm(updated);
+              }}
+            />
+          ) : (
+            <UpgradeHint
+              cap="integration"
+              title="Stammdaten-Import aus Ihrer Pflegesoftware"
+              description="Importieren Sie Betriebsstammdaten per CSV-Export direkt aus Ihrer Pflegesoftware. Diese Funktion ist im Integration-Tarif verfügbar."
+            />
+          )}
         </Section>
       )}
 

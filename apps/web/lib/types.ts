@@ -73,7 +73,14 @@ export interface Org {
   trial_days_left?: number;
   // Backend v4 — defensiv: kann fehlen
   is_demo?: boolean;
+  // Tarif/Pricing (Backend v5 / Phase 5) — defensiv: kann fehlen
+  tier?: TierKey;
+  tier_label?: string;
+  capabilities?: string[];
 }
+
+/** Tarif-Schlüssel (Phase 5). Trial zeigt die Pro-Vorschau. */
+export type TierKey = "free" | "basis" | "pro" | "integration" | "trial";
 
 export interface OrgUpdateRequest {
   name?: string;

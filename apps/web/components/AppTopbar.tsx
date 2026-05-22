@@ -4,6 +4,7 @@ import type { Org, User } from "@/lib/types";
 import { roleLabel } from "@/lib/qb-labels";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { GLOSSARY } from "@/lib/glossary";
+import { TierBadge } from "@/components/ui/TierBadge";
 
 interface AppTopbarProps {
   org: Org | null;
@@ -42,6 +43,7 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
                 text={org.pruefteil === "1a" ? GLOSSARY.Pruefteil1a : GLOSSARY.Pruefteil1b}
               />
             </span>
+            <TierBadge org={org} />
           </>
         ) : (
           <span className="text-gray-400 text-sm">Wird geladen …</span>

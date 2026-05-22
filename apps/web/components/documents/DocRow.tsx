@@ -11,6 +11,8 @@ import { EditDocModal } from "./EditDocModal";
 import { DocPreviewModal } from "./DocPreviewModal";
 import { DocStatusBadge } from "./DocStatusBadge";
 import { WorkflowActions } from "./WorkflowActions";
+import { hasCapability } from "@/lib/capabilities";
+import { UpgradeHint } from "@/components/ui/UpgradeHint";
 
 interface DocRowProps {
   doc: Document;
@@ -85,6 +87,10 @@ export function DocRow({ doc, org, variantsByTemplate, onUpdated, onDeleted, onW
 
   const isDemo = resolveIsDemo(org);
   const isGenerated = doc.is_generated === true;
+
+  // Capability-Gating (soft, additiv zur is_demo-Logik). Trial hat Pro-Caps.
+  const canWordExport = hasCapability(org, "word_export");
+  const canDualUse = hasCapability(org, "dual_use");
 
   // Template-ID des Dokuments: bevorzugt generator_template_id, sonst bound_template_id
   const templateId = doc.generator_template_id ?? doc.bound_template_id ?? null;
@@ -302,8 +308,19 @@ export function DocRow({ doc, org, variantsByTemplate, onUpdated, onDeleted, onW
               </span>
             )}
 
-            {/* Word-Button — nur für generierte Dokumente */}
-            {isGenerated && (
+            {/* Word-Button — nur für generierte Dokumente; Capability: word_export */}
+            {isGenerated && !canWordExport && (
+              <span className="inline-flex items-center gap-1">
+                <span className="flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed">
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                  <span className="hidden sm:inline">Word (.docx)</span>
+                </span>
+                <UpgradeHint cap="word_export" variant="badge" />
+              </span>
+            )}
+            {isGenerated && canWordExport && (
               <button
                 onClick={isDemo ? undefined : handleDocxDownload}
                 disabled={isDemo || downloadingDocx}
@@ -332,8 +349,21 @@ export function DocRow({ doc, org, variantsByTemplate, onUpdated, onDeleted, onW
               </button>
             )}
 
+            {/* Weitere Formate (Dual-Use) — Capability fehlt: Schloss-Badge */}
+            {hasVariants && !canDualUse && (
+              <span className="inline-flex items-center gap-1">
+                <span className="flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed">
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                  </svg>
+                  <span className="hidden sm:inline">Weitere Formate</span>
+                </span>
+                <UpgradeHint cap="dual_use" variant="badge" />
+              </span>
+            )}
+
             {/* Weitere Formate (Dual-Use-Varianten) — nur wenn Varianten existieren */}
-            {hasVariants && (
+            {hasVariants && canDualUse && (
               <div className="relative" ref={variantsMenuRef}>
                 <button
                   type="button"

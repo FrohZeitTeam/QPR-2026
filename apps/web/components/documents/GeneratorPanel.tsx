@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch, ApiRequestError } from "@/lib/api";
-import type { Document, GeneratorTemplate } from "@/lib/types";
+import type { Document, GeneratorTemplate, Org } from "@/lib/types";
 import { QbBadge } from "./QbBadge";
 import { ClassificationBadge } from "./ClassificationBadge";
 import { DOC_TYPE_LABELS } from "./constants";
 import { friendlyGeneratorError } from "@/lib/generator-labels";
+import { hasCapability } from "@/lib/capabilities";
+import { UpgradeHint } from "@/components/ui/UpgradeHint";
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -14,6 +16,8 @@ interface GeneratorPanelProps {
   onGenerated: () => void;
   /** true = Demo/kostenloser Tarif — zeigt einen Hinweis im Panel */
   isDemo?: boolean;
+  /** Org für Capability-Gating (generator). Während Trial sind Pro-Caps aktiv. */
+  org?: Org | null;
 }
 
 // ─── Inline extra-fields form per template ───────────────────────────────────
@@ -211,11 +215,14 @@ function TemplateCard({ template, onGenerated }: TemplateCardProps) {
 
 // ─── GeneratorPanel ───────────────────────────────────────────────────────────
 
-export function GeneratorPanel({ onGenerated, isDemo = false }: GeneratorPanelProps) {
+export function GeneratorPanel({ onGenerated, isDemo = false, org }: GeneratorPanelProps) {
   const [templates, setTemplates] = useState<GeneratorTemplate[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+
+  // Capability-Gating (soft): Generator nur ab Pro (im Trial freigeschaltet).
+  const canGenerate = hasCapability(org, "generator");
 
   const loadTemplates = useCallback(async () => {
     setLoading(true);
@@ -231,10 +238,10 @@ export function GeneratorPanel({ onGenerated, isDemo = false }: GeneratorPanelPr
   }, []);
 
   useEffect(() => {
-    if (open) {
+    if (open && canGenerate) {
       loadTemplates();
     }
-  }, [open, loadTemplates]);
+  }, [open, canGenerate, loadTemplates]);
 
   return (
     <div className="bg-white rounded-xl border border-[#2E86C1]/30 overflow-hidden">
@@ -268,7 +275,17 @@ export function GeneratorPanel({ onGenerated, isDemo = false }: GeneratorPanelPr
       </button>
 
       {/* ── Panel body ───────────────────────────────────────────────────────── */}
-      {open && (
+      {open && !canGenerate && (
+        <div className="px-5 pb-5 pt-4 border-t border-gray-100">
+          <UpgradeHint
+            cap="generator"
+            title="Dokumente automatisch generieren"
+            description="Erzeugen Sie fehlende Dokumente als prüfungstaugliche Entwürfe und legen Sie sie direkt in die Prüfungsmappe. Diese Funktion ist ab dem Pro-Tarif verfügbar."
+          />
+        </div>
+      )}
+
+      {open && canGenerate && (
         <div className="px-5 pb-5 border-t border-gray-100">
           {/* Entwurf-Hinweis-Banner */}
           <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 mt-4 mb-4 text-sm text-amber-800">

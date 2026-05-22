@@ -299,7 +299,7 @@ export default function DokumentePage() {
       {showUpload && <UploadForm onUploaded={handleUploaded} onCancel={() => setShowUpload(false)} />}
 
       {/* ── Generator panel ───────────────────────────────────────────────────── */}
-      <GeneratorPanel onGenerated={refetchAll} isDemo={isDemo} />
+      <GeneratorPanel onGenerated={refetchAll} isDemo={isDemo} org={org} />
 
       {/* ── Tabs ──────────────────────────────────────────────────────────────── */}
       <div className="border-b border-gray-200 flex gap-6">

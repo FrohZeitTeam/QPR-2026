@@ -1,0 +1,207 @@
+/**
+ * Tarif-Capabilities für QPR-2026 (Phase 5 Pricing/Tarif-UI).
+ *
+ * Backend liefert in GET /api/org:
+ *   - tier: "free" | "basis" | "pro" | "integration" | "trial"
+ *   - tier_label: menschenlesbares Label
+ *   - capabilities: string[] (effektive Freischaltungen für die Org)
+ *
+ * Diese Datei kapselt die Frontend-Logik:
+ *   - hasCapability(org, cap): prüft die effektiven Capabilities der Org
+ *   - CAPABILITY_TIER: ab welchem Tarif eine Capability erstmals freigeschaltet ist
+ *     (für „ab Pro"/„ab Integration"-Hinweise)
+ *   - tierBadgeStyle(tier): Tailwind-Klassen für das Tarif-Badge
+ *
+ * WICHTIG: Quelle der Wahrheit sind die vom Backend gelieferten `capabilities`.
+ * Während eines aktiven Trials enthält dieses Array die Pro-Caps, sodass
+ * hasCapability() im Trial automatisch true für Pro-Features liefert — ohne
+ * Sonderfall. Die Tier→Capability-Tabelle hier ist nur Fallback/Referenz.
+ */
+
+import type { Org } from "./types";
+
+// ─── Capability-Konstanten ─────────────────────────────────────────────────────
+
+export type Capability =
+  | "diagnose"
+  | "mappe"
+  | "events"
+  | "generator"
+  | "word_export"
+  | "dual_use"
+  | "versioning"
+  | "integration"
+  | "multi_site";
+
+export const CAPABILITY = {
+  DIAGNOSE: "diagnose",
+  MAPPE: "mappe",
+  EVENTS: "events",
+  GENERATOR: "generator",
+  WORD_EXPORT: "word_export",
+  DUAL_USE: "dual_use",
+  VERSIONING: "versioning",
+  INTEGRATION: "integration",
+  MULTI_SITE: "multi_site",
+} as const satisfies Record<string, Capability>;
+
+// ─── Tarife ────────────────────────────────────────────────────────────────────
+
+export type Tier = "free" | "basis" | "pro" | "integration" | "trial";
+
+/** Die vier kaufbaren Tarife (Trial ist kein eigener Kauf-Tarif). */
+export const PURCHASABLE_TIERS: Exclude<Tier, "trial">[] = [
+  "free",
+  "basis",
+  "pro",
+  "integration",
+];
+
+/**
+ * Tarif → erstmals freigeschaltete Capabilities (monoton, additiv).
+ * Referenz / Fallback, falls `org.capabilities` fehlt.
+ */
+export const TIER_CAPABILITIES: Record<Exclude<Tier, "trial">, Capability[]> = {
+  free: ["diagnose"],
+  basis: ["diagnose", "mappe", "events"],
+  pro: [
+    "diagnose",
+    "mappe",
+    "events",
+    "generator",
+    "word_export",
+    "dual_use",
+    "versioning",
+  ],
+  integration: [
+    "diagnose",
+    "mappe",
+    "events",
+    "generator",
+    "word_export",
+    "dual_use",
+    "versioning",
+    "integration",
+    "multi_site",
+  ],
+};
+
+/**
+ * Welcher (kaufbare) Tarif schaltet eine Capability ERSTMALS frei?
+ * Genutzt für „ab Basis/Pro/Integration"-Hinweise.
+ */
+export const CAPABILITY_TIER: Record<Capability, Exclude<Tier, "trial">> = {
+  diagnose: "free",
+  mappe: "basis",
+  events: "basis",
+  generator: "pro",
+  word_export: "pro",
+  dual_use: "pro",
+  versioning: "pro",
+  integration: "integration",
+  multi_site: "integration",
+};
+
+// ─── Tarif-Labels & Reihenfolge ────────────────────────────────────────────────
+
+/** Anzeige-Reihenfolge / Rang eines Tarifs (Trial ~ Pro-Vorschau). */
+export const TIER_RANK: Record<Tier, number> = {
+  free: 0,
+  basis: 1,
+  pro: 2,
+  trial: 2,
+  integration: 3,
+};
+
+export const TIER_LABEL: Record<Exclude<Tier, "trial">, string> = {
+  free: "Free / Diagnose",
+  basis: "Basis",
+  pro: "Pro",
+  integration: "Integration",
+};
+
+// ─── hasCapability ─────────────────────────────────────────────────────────────
+
+/**
+ * Prüft, ob die Organisation eine bestimmte Capability nutzen darf.
+ *
+ * Bevorzugt das vom Backend gelieferte `org.capabilities`-Array (Quelle der
+ * Wahrheit, deckt auch Trial = Pro-Vorschau korrekt ab). Fehlt das Array,
+ * wird defensiv aus `tier` bzw. `subscription_tier` abgeleitet.
+ */
+export function hasCapability(
+  org: Org | null | undefined,
+  cap: Capability
+): boolean {
+  if (!org) return false;
+
+  // Bevorzugt: explizite Capabilities vom Backend (inkl. Trial-Vorschau).
+  if (Array.isArray(org.capabilities)) {
+    return org.capabilities.includes(cap);
+  }
+
+  // Fallback: aus tier ableiten.
+  const tier = resolveTier(org);
+  if (tier === "trial") {
+    // Trial = Pro-Vorschau (alle Pro-Caps, aber kein integration/multi_site).
+    return TIER_CAPABILITIES.pro.includes(cap);
+  }
+  return TIER_CAPABILITIES[tier].includes(cap);
+}
+
+/** Liefert den effektiven Tarif einer Org (defensiv normalisiert). */
+export function resolveTier(org: Org | null | undefined): Tier {
+  if (!org) return "free";
+  const raw = (org.tier ?? org.subscription_tier ?? "free").toLowerCase();
+  if (
+    raw === "free" ||
+    raw === "basis" ||
+    raw === "pro" ||
+    raw === "integration" ||
+    raw === "trial"
+  ) {
+    return raw;
+  }
+  // Unbekannter Wert (z. B. „demo") → defensiv free.
+  return "free";
+}
+
+/** Menschenlesbares Tarif-Label (bevorzugt Backend-`tier_label`). */
+export function tierLabel(org: Org | null | undefined): string {
+  if (org?.tier_label) return org.tier_label;
+  const tier = resolveTier(org);
+  if (tier === "trial") return "Trial";
+  return TIER_LABEL[tier];
+}
+
+/**
+ * Hinweis-Text „ab <Tarif>" für eine fehlende Capability.
+ * Beispiel: lockHint("generator") → "ab Pro".
+ */
+export function lockHint(cap: Capability): string {
+  const tier = CAPABILITY_TIER[cap];
+  return `ab ${TIER_LABEL[tier]}`;
+}
+
+// ─── tierBadgeStyle ────────────────────────────────────────────────────────────
+
+/**
+ * Tailwind-Klassen (bg/text/border) für ein Tarif-Badge je Tarif.
+ * Trial nutzt die Petrol-Akzentfarbe wie der TrialBanner.
+ */
+export function tierBadgeStyle(tier: Tier): string {
+  switch (tier) {
+    case "free":
+      return "bg-gray-100 text-gray-600 border-gray-300";
+    case "basis":
+      return "bg-emerald-50 text-emerald-700 border-emerald-300";
+    case "pro":
+      return "bg-[#eaf4fb] text-[#1A5276] border-[#2E86C1]/40";
+    case "integration":
+      return "bg-violet-50 text-violet-700 border-violet-300";
+    case "trial":
+      return "bg-[#eaf4fb] text-[#1A5276] border-[#2E86C1]/40";
+    default:
+      return "bg-gray-100 text-gray-600 border-gray-300";
+  }
+}
