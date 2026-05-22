@@ -212,15 +212,19 @@ a {
 }
 
 .doc-header__doc {
-  flex: 0 0 auto;
+  /* Feste, begrenzte Breite, damit lange Titel UMBRECHEN statt über den
+     Seitenrand hinauszuwachsen (vorher flex:0 0 auto ohne max-width). */
+  flex: 0 1 58mm;
+  min-width: 42mm;
+  max-width: 58mm;
   text-align: right;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-width: 55mm;
   border-left: 1pt solid var(--qpr-neutral-200);
   padding-left: 1em;
   margin-left: 1em;
+  overflow: hidden;
 }
 
 .doc-header__doc .dok-titel {
