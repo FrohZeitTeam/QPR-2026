@@ -27,7 +27,7 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
           aria-label="Menü öffnen"
           aria-expanded={menuOpen}
           aria-controls="app-sidebar-drawer"
-          className="lg:hidden p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1] min-h-[44px] min-w-[44px] flex items-center justify-center"
+          className="lg:hidden p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta min-h-[44px] min-w-[44px] flex items-center justify-center"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -37,7 +37,7 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
         {org ? (
           <>
             <span className="font-semibold text-gray-800 text-sm">{org.name}</span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-[#eaf0f6] text-[#1A5276] border border-[#a1c3df]">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-petrol-50 text-petrol-700 border border-petrol-200">
               Prüfteil {org.pruefteil}
               <InfoTooltip
                 text={org.pruefteil === "1a" ? GLOSSARY.Pruefteil1a : GLOSSARY.Pruefteil1b}

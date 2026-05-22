@@ -7,6 +7,7 @@ import { apiFetch } from "@/lib/api";
 import { AppSidebar } from "@/components/AppSidebar";
 import { AppTopbar } from "@/components/AppTopbar";
 import { TrialBanner } from "@/components/ui/TrialBanner";
+import { Spinner } from "@/components/ui";
 import type { Org } from "@/lib/types";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -34,9 +35,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="w-8 h-8 border-4 border-[#2E86C1] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-gray-500 text-sm">Wird geladen …</p>
+        <div className="flex flex-col items-center gap-3 text-gray-500">
+          <Spinner size={32} className="text-cta" />
+          <p className="text-sm">Wird geladen …</p>
         </div>
       </div>
     );
@@ -62,7 +63,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           menuOpen={sidebarOpen}
         />
         <TrialBanner org={org} />
-        <main className="flex-1 p-4 sm:p-6 overflow-auto">{children}</main>
+        <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
+          <div className="page-container">{children}</div>
+        </main>
       </div>
     </div>
   );

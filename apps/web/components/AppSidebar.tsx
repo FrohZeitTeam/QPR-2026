@@ -99,19 +99,19 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
   const navContent = (
     <>
       {/* Logo / Brand */}
-      <div className="px-6 py-5 border-b border-[#144060] flex items-center justify-between">
+      <div className="px-6 py-5 border-b border-petrol-700 flex items-center justify-between">
         <div>
           <span className="text-white font-bold text-xl tracking-tight">
             QPR-2026
           </span>
-          <p className="text-[#a1c3df] text-xs mt-0.5">Qualitätsprüfungs-Tool</p>
+          <p className="text-petrol-200 text-xs mt-0.5">Qualitätsprüfungs-Tool</p>
         </div>
         {/* Close button — only shown on mobile */}
         {onClose && (
           <button
             type="button"
             onClick={onClose}
-            className="lg:hidden p-1.5 rounded-md text-[#a1c3df] hover:text-white hover:bg-[#144060] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="lg:hidden p-1.5 rounded-md text-petrol-200 hover:text-white hover:bg-petrol-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             aria-label="Menü schließen"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -134,8 +134,8 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
               aria-current={isActive ? "page" : undefined}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 isActive
-                  ? "bg-[#2E86C1] text-white"
-                  : "text-[#d0e1ef] hover:bg-[#144060] hover:text-white"
+                  ? "bg-cta text-white"
+                  : "text-petrol-100 hover:bg-petrol-700 hover:text-white"
               }`}
             >
               {item.icon}
@@ -146,11 +146,11 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
       </nav>
 
       {/* User info */}
-      <div className="px-4 py-4 border-t border-[#144060]">
-        <p className="text-[#a1c3df] text-xs truncate">
+      <div className="px-4 py-4 border-t border-petrol-700">
+        <p className="text-petrol-200 text-xs truncate">
           {user.first_name} {user.last_name}
         </p>
-        <p className="text-[#72a5cf] text-xs truncate">{user.email}</p>
+        <p className="text-petrol-300 text-xs truncate">{user.email}</p>
       </div>
     </>
   );
@@ -158,7 +158,7 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
   return (
     <>
       {/* ── Desktop sidebar (always visible on lg+) ─────────────────────────── */}
-      <aside className="hidden lg:flex w-64 min-h-screen bg-[#1A5276] flex-col flex-shrink-0">
+      <aside className="hidden lg:flex w-64 min-h-screen bg-petrol-600 flex-col flex-shrink-0">
         {navContent}
       </aside>
 
@@ -177,7 +177,7 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
         ref={drawerRef}
         aria-expanded={mobileOpen}
         aria-label="Navigation"
-        className={`lg:hidden fixed top-0 left-0 z-50 h-full w-72 bg-[#1A5276] flex flex-col shadow-xl transform transition-transform duration-300 ease-in-out ${
+        className={`lg:hidden fixed top-0 left-0 z-50 h-full w-72 bg-petrol-600 flex flex-col shadow-xl transform transition-transform duration-300 ease-in-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

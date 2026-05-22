@@ -37,4 +37,22 @@
   *::after {
     box-sizing: border-box;
   }
+
+  /* Einheitlicher Fokus-Ring für Elemente ohne eigenen focus-visible-Stil */
+  :focus-visible {
+    outline: 2px solid var(--color-cta);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-petrol-100);
+    color: var(--color-petrol-900);
+  }
+}
+
+@layer components {
+  /* Konsistenter Seiten-Wrapper: zentriert + max-Breite (Padding kommt vom <main>) */
+  .page-container {
+    @apply mx-auto w-full max-w-6xl;
+  }
 }
