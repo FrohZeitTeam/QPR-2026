@@ -1,49 +1,36 @@
 ---
-// Sektion 6 — Preise-Teaser
+// Sektion 6 — Preise: ein einfacher Tarif (flat pro Dienst) + kostenloser Einstieg
 const tiers = [
   {
-    name: "Free / Starter",
-    price: "Kostenlos",
-    period: "",
-    desc: "Kostenloser Readiness-Schnellcheck — kein Konto erforderlich.",
+    name: "Kostenloser Readiness-Check",
+    price: "0 €",
+    period: "dauerhaft",
+    desc: "Verschaffen Sie sich Klarheit — die Diagnose bleibt kostenlos.",
     features: [
-      "5 Qualitätsbereiche, Ampel-Ergebnis",
-      "Priorisierte Top-5-Lückenliste",
-      "Kein Konto erforderlich",
-      "Sofort loslegen",
+      "Readiness-Check über alle Qualitätsbereiche",
+      "A/B/C/D-Selbsteinschätzung mit Ampel",
+      "Priorisierte Lückenliste",
+      "Teil 1a &amp; 1b",
     ],
-    cta: "Jetzt kostenlos starten",
-    ctaHref: "/warteliste",
+    cta: "Kostenlos starten",
+    ctaHref: "/onboarding",
     highlight: false,
   },
   {
-    name: "Basic",
-    price: "ab 49",
-    period: "€ / Monat",
-    desc: "Readiness-Check + Prüfungsmappe-Export für einen Dienst.",
+    name: "QPR-2026 Vollzugang",
+    price: "80 €",
+    period: "/ Monat · pro Dienst",
+    desc: "Ein Preis, voller Funktionsumfang — keine Staffelung, keine Pro-Kopf-Abrechnung.",
     features: [
-      "Alle Module, unbegrenzte Dokument-Uploads",
-      "ZIP-Export auf Knopfdruck",
-      "Vollständige Lückenliste",
-      "1 Nutzer · E-Mail-Support",
-    ],
-    cta: "14 Tage kostenlos testen",
-    ctaHref: "/warteliste",
-    highlight: false,
-  },
-  {
-    name: "Pro",
-    price: "ab 99",
-    period: "€ / Monat",
-    desc: "Vollzugang inkl. Dokumentengenerierung — ideal für Dienste mit QMB.",
-    features: [
-      "Alles aus Basic",
-      "Dokumentengenerierung auf Knopfdruck",
+      "Eigene Dokumente einbinden + Prüfungsmappe (ZIP)",
+      "Dokumenten-Generator (35+ Vorlagen) + Word-Export",
+      "Versionierung &amp; Dokumentenlenkung",
       "Ereignis- &amp; Risikoprotokoll",
-      "Bis zu 5 Nutzer · Priority-Support",
+      "Mitarbeiter- &amp; Qualifikationsverwaltung",
+      "Mehrere Nutzer · Support inklusive",
     ],
     cta: "14 Tage kostenlos testen",
-    ctaHref: "/warteliste",
+    ctaHref: "/onboarding",
     highlight: true,
   },
 ];
@@ -83,9 +70,9 @@ const tiers = [
       "
     >
       <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.58l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/>
       </svg>
-      Pilot-Phase — Preise inkl. MwSt., monatlich kündbar, kein Risiko
+      Ein Tarif, alles drin · monatlich kündbar · 14 Tage kostenlos testen
     </div>
 
     <ul

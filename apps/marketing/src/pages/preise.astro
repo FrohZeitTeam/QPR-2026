@@ -3,9 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PriceTable from "../components/PriceTable.astro";
 import CTABlock from "../components/CTABlock.astro";
 
-const title = "Preise — QPR-2026 Tarife für ambulante Pflegedienste | QPR-2026";
+const title = "Preise — QPR-2026 für ambulante Pflege- & Betreuungsdienste | QPR-2026";
 const description =
-  "Transparente Preise für QPR-2026: kostenloser Readiness-Check ohne Registrierung, Basic ab 49 €/Monat, Pro inkl. Dokumentengenerierung. Monatlich kündbar. Keine Kreditkarte beim Start.";
+  "Einfacher Preis für QPR-2026: kostenloser Readiness-Check + ein Vollzugang für 80 €/Monat pro Dienst, voller Funktionsumfang. Monatlich kündbar, 14 Tage kostenlos testen.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/preise">
 
@@ -13,10 +13,9 @@ const description =
     <div class="container-narrow" style="text-align: center;">
       <span class="section-label">Preise</span>
       <h1 style="margin-bottom: 1rem;">Investition, die sich vor dem 1. Juli rechnet</h1>
-      <p style="font-size: 1.125rem; color: var(--color-neutral-600); max-width: 50ch; margin-inline: auto; line-height: 1.7;">
-        QPR-2026 ist für kleine und mittlere ambulante Pflegedienste konzipiert —
-        mit einer Preisstruktur, die das widerspiegelt.
-        Der kostenlose Einstieg erfordert keine Kreditkarte.
+      <p style="font-size: 1.125rem; color: var(--color-neutral-600); max-width: 52ch; margin-inline: auto; line-height: 1.7;">
+        Ein Preis, voller Funktionsumfang — keine Tarif-Staffelung, keine Pro-Kopf-Abrechnung.
+        Starten Sie mit dem kostenlosen Readiness-Check, testen Sie den Vollzugang 14 Tage gratis.
       </p>
     </div>
   </section>
@@ -30,20 +29,20 @@ const description =
       <div style="display: flex; flex-direction: column; gap: 0.75rem;">
         {[
           {
-            q: "Sind die Preise final?",
-            a: "Es handelt sich um Pilot-Preise. Bis zum offiziellen Go-live können sich die Tarife noch ändern. Pilot-Kunden werden rechtzeitig informiert und erhalten einen Bestpreisschutz.",
+            q: "Was kostet QPR-2026?",
+            a: "Der Readiness-Check ist dauerhaft kostenlos. Der Vollzugang kostet 80 € pro Monat und Dienst — ein einziger Preis mit vollem Funktionsumfang, ohne Tarif-Staffelung und ohne Pro-Kopf-Abrechnung. Sie testen ihn 14 Tage kostenlos.",
           },
           {
-            q: "Gibt es einen Jahresrabatt?",
-            a: "Ja. Bei Buchung eines Jahresabos erhalten Sie zwei Monate kostenlos — effektiv 16 % Ersparnis. Details werden im Onboarding kommuniziert.",
+            q: "Gibt es versteckte Kosten oder Zusatzmodule?",
+            a: "Nein. Alle Funktionen — Prüfungsmappe, Dokumenten-Generator, Word-Export, Versionierung, Ereignisprotokoll, Mitarbeiterverwaltung — sind im Preis enthalten. Keine Zusatzpakete, keine Gebühr pro Nutzer.",
           },
           {
             q: "Kann ich monatlich kündigen?",
-            a: "Ja. Alle Tarife sind monatlich kündbar. Keine Mindestlaufzeit, keine versteckten Kosten.",
+            a: "Ja. Der Vollzugang ist monatlich kündbar. Keine Mindestlaufzeit, keine versteckten Kosten.",
           },
           {
             q: "Was ist beim Preis inklusive?",
-            a: "Alle Updates bis zum offiziellen Go-live sind kostenlos. Richtlinienänderungen des QPR werden automatisch eingepflegt.",
+            a: "Updates sind inklusive. Änderungen an den QPR-Richtlinien werden eingepflegt, ohne dass für Sie zusätzliche Kosten entstehen.",
           },
           {
             q: "Was passiert mit meinen Daten nach dem Test?",
@@ -72,8 +71,8 @@ const description =
   </section>
 
   <CTABlock
-    headline="Pilot-Preis sichern — solange er gilt."
-    subline="Einfach auf die Warteliste eintragen. Wir informieren Sie, sobald der Zugang startet — rechtzeitig vor dem 1. Juli 2026."
+    headline="Klarheit in 15 Minuten — kostenlos."
+    subline="Starten Sie mit dem kostenlosen Readiness-Check und sehen Sie sofort, wo Ihr Dienst steht. Den Vollzugang testen Sie 14 Tage gratis — ohne Kreditkarte, monatlich kündbar."
   />
 
 </BaseLayout>

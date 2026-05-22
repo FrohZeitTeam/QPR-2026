@@ -17,7 +17,7 @@ const {
   ogImage = "/og/og-default.png",
 } = Astro.props;
 
-const siteUrl = Astro.site ?? "https://qpr-2026.de";
+const siteUrl = Astro.site ?? "https://qpr.froehlichdienste.de";
 const canonical = new URL(canonicalPath, siteUrl).toString();
 const ogImageURL = new URL(ogImage, siteUrl).toString();
 ---
@@ -55,7 +55,7 @@ const ogImageURL = new URL(ogImage, siteUrl).toString();
       "@type": "Organization",
       "name": "QPR·2026",
       "legalName": "Fröhlich Dienste",
-      "url": "https://qpr-2026.de",
+      "url": "https://qpr.froehlichdienste.de",
       "description": "QPR-2026 macht ambulante Pflegedienste und Betreuungsdienste fit für die neue MD-Qualitätsprüfung ab 1. Juli 2026.",
       "address": {
         "@type": "PostalAddress",
@@ -63,7 +63,7 @@ const ogImageURL = new URL(ogImage, siteUrl).toString();
       },
       "contactPoint": {
         "@type": "ContactPoint",
-        "email": "info@qpr-2026.de",
+        "email": "info@froehlichdienste.de",
         "contactType": "customer service",
         "availableLanguage": ["German"]
       }
