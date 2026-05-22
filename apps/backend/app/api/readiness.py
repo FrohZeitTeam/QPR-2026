@@ -5,11 +5,11 @@ Alle Endpunkte sind org-scoped; fremde IDs → 404.
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
-from app.core.auth import CurrentContext, get_current_context
+from app.core.auth import CurrentContext, get_current_context, require_usable_org
 from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.repositories import checklist_repository, readiness_repository
@@ -55,6 +55,18 @@ def list_assessments(
     return readiness_repository.list_assessments(db, ctx.org_id)
 
 
+@router.get("/active", response_model=AssessmentListItem)
+def get_active_assessment(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Gibt das aktive (in_progress) Assessment zurück oder 404."""
+    active = readiness_repository.get_active_assessment(db, ctx.org_id)
+    if active is None:
+        raise HTTPException(status_code=404, detail="Kein aktives Assessment gefunden")
+    return active
+
+
 @router.post(
     "/assessments", response_model=AssessmentListItem, status_code=status.HTTP_201_CREATED
 )
@@ -62,7 +74,8 @@ def list_assessments(
 def create_assessment(
     payload: AssessmentCreateRequest,
     request: Request,
-    ctx: CurrentContext = Depends(get_current_context),
+    response: Response,
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     ip, ua = _req_meta(request)
@@ -83,7 +96,7 @@ def create_assessment(
             detail=f"Keine aktive Katalogversion für Prüfteil {pruefteil}",
         )
 
-    assessment = readiness_service.create_assessment(
+    assessment, created = readiness_service.create_assessment(
         db,
         org_id=ctx.org_id,
         version_id=cv.id,
@@ -92,6 +105,8 @@ def create_assessment(
         ip_address=ip,
         user_agent=ua,
     )
+    if not created:
+        response.status_code = status.HTTP_200_OK
     return assessment
 
 
@@ -145,7 +160,7 @@ def upsert_answer(
     item_id: int,
     payload: AnswerUpsertRequest,
     request: Request,
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     # Assessment der Org prüfen
@@ -193,7 +208,7 @@ def add_evidence(
     assessment_id: int,
     answer_id: int,
     payload: EvidenceLinkRequest,
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     # Assessment der Org prüfen
@@ -226,7 +241,7 @@ def remove_evidence(
     assessment_id: int,
     answer_id: int,
     document_id: int,
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     assessment = _assessment_or_404(db, ctx.org_id, assessment_id)
@@ -271,7 +286,7 @@ def get_gaps(
 def complete_assessment(
     assessment_id: int,
     request: Request,
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     assessment = _assessment_or_404(db, ctx.org_id, assessment_id)

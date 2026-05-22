@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { apiUpload, ApiRequestError } from "@/lib/api";
+import { apiUpload } from "@/lib/api";
 import type { Document } from "@/lib/types";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "./constants";
+import { friendlyError } from "@/lib/errors";
 
 interface UploadFormProps {
   onUploaded: (doc: Document) => void;
@@ -63,7 +64,7 @@ export function UploadForm({ onUploaded }: UploadFormProps) {
       onUploaded(doc);
       reset();
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.detail : "Upload fehlgeschlagen.");
+      setError(friendlyError(err, "Upload fehlgeschlagen."));
     } finally {
       setUploading(false);
     }

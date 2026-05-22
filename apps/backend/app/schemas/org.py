@@ -48,6 +48,11 @@ class OrgResponse(BaseModel):
     # Agreements-Status
     avv_accepted: bool = False
 
+    # Trial / Demo
+    trial_ends_at: datetime | None = None
+    trial_active: bool = False
+    trial_days_left: int = 0
+
 
 class OrgUpdateRequest(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=200)

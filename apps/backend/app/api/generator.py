@@ -9,7 +9,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy.orm import Session
 
-from app.core.auth import CurrentContext, get_current_context
+from app.core.auth import CurrentContext, get_current_context, require_usable_org
 from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.schemas.document import DocumentResponse
@@ -48,7 +48,7 @@ def list_generator_templates(
 def generate_document(
     payload: GenerateRequest,
     request: Request,
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     ip, ua = _req_meta(request)

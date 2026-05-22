@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Request, Response, status
@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.api.auth import _set_cookies
-from app.core.auth import CurrentContext, get_current_context, require_role
+from app.core.auth import CurrentContext, get_current_context, require_role, require_usable_org
 from app.core.rate_limit import limiter
 from app.core.settings import settings
 from app.db.session import get_db
@@ -40,8 +40,35 @@ _DOC_TYPE_TO_CURRENT_VERSION = {
 }
 
 
+# Tiers die KEIN aktives Abo darstellen (→ Trial-Enforcement greift)
+_FREE_TIERS = {"pilot", "trial", "demo"}
+
+
+def _is_paid(subscription_tier: str) -> bool:
+    return subscription_tier not in _FREE_TIERS
+
+
+def _trial_fields(org) -> tuple[bool, int]:
+    """Berechnet (trial_active, trial_days_left) für eine Org."""
+    now = datetime.utcnow()
+    if _is_paid(org.subscription_tier):
+        # Aktives Abo → immer nutzbar, kein Trial-Countdown relevant
+        days_left = 0
+        if org.trial_ends_at is not None:
+            delta = (org.trial_ends_at - now).total_seconds()
+            days_left = max(0, int(delta // 86400))
+        return True, days_left
+    # Kostenloser Tarif: Trial aktiv solange trial_ends_at in der Zukunft liegt
+    if org.trial_ends_at is not None:
+        delta = (org.trial_ends_at - now).total_seconds()
+        days_left = max(0, int(delta // 86400))
+        active = delta > 0
+        return active, days_left
+    return False, 0
+
+
 def _org_response(org, db: Session) -> OrgResponse:
-    """Baut OrgResponse inkl. avv_accepted-Flag."""
+    """Baut OrgResponse inkl. avv_accepted-Flag und Trial-Felder."""
     latest_avv = get_latest_for(db, org.id, "avv")
     avv_accepted = (
         latest_avv is not None
@@ -49,6 +76,9 @@ def _org_response(org, db: Session) -> OrgResponse:
     )
     data = OrgResponse.model_validate(org)
     data.avv_accepted = avv_accepted
+    trial_active, trial_days_left = _trial_fields(org)
+    data.trial_active = trial_active
+    data.trial_days_left = trial_days_left
     return data
 
 
@@ -121,6 +151,7 @@ def get_members(
 def invite_member(
     payload: MemberInviteRequest,
     ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
+    _usable: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     return org_service.invite_member(

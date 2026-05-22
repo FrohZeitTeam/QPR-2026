@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
+import { friendlyError } from "@/lib/errors";
 import { AmpelScore } from "@/components/ui/Ampel";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { QbTabs } from "@/components/readiness/QbTabs";
@@ -197,13 +198,7 @@ export default function AssessmentDetailPage() {
       await load();
       setCompleteConfirm(false);
     } catch (e) {
-      setActionError(
-        e instanceof ApiRequestError
-          ? e.detail
-          : e instanceof Error
-          ? e.message
-          : "Fehler beim Abschließen."
-      );
+      setActionError(friendlyError(e, "Fehler beim Abschließen."));
     } finally {
       setCompleting(false);
     }
@@ -226,13 +221,7 @@ export default function AssessmentDetailPage() {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     } catch (e) {
-      setActionError(
-        e instanceof ApiRequestError
-          ? e.detail
-          : e instanceof Error
-          ? e.message
-          : "Fehler beim Download."
-      );
+      setActionError(friendlyError(e, "Fehler beim Download."));
     } finally {
       setDownloadingPdf(false);
     }

@@ -44,6 +44,8 @@ class Organization(Base):
         String(20), default="pilot", nullable=False
     )
 
+    trial_ends_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 

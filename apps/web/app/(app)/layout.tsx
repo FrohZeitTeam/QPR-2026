@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth-context";
 import { apiFetch } from "@/lib/api";
 import { AppSidebar } from "@/components/AppSidebar";
 import { AppTopbar } from "@/components/AppTopbar";
+import { TrialBanner } from "@/components/ui/TrialBanner";
 import type { Org } from "@/lib/types";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -60,6 +61,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           onMenuOpen={() => setSidebarOpen(true)}
           menuOpen={sidebarOpen}
         />
+        <TrialBanner org={org} />
         <main className="flex-1 p-4 sm:p-6 overflow-auto">{children}</main>
       </div>
     </div>

@@ -57,6 +57,10 @@ export interface Org {
   billing_email: string | null;
   billing_address: string | null;
   avv_accepted: boolean;
+  // Demo/Trial fields (Backend v3 — defensive: may be absent)
+  trial_ends_at?: string | null;
+  trial_active?: boolean;
+  trial_days_left?: number;
 }
 
 export interface OrgUpdateRequest {

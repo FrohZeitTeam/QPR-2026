@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from sqlalchemy.orm import Session
 
 from app.models.organization import Organization
@@ -19,6 +21,7 @@ def create_organization(
     country: str = "DE",
     contact_email: str | None = None,
     subscription_tier: str = "pilot",
+    trial_ends_at: datetime | None = None,
 ) -> Organization:
     org = Organization(
         name=name,
@@ -30,6 +33,7 @@ def create_organization(
         country=country,
         contact_email=contact_email,
         subscription_tier=subscription_tier,
+        trial_ends_at=trial_ends_at,
     )
     db.add(org)
     db.commit()

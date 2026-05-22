@@ -221,8 +221,17 @@ def create_assessment(
     user_id: int,
     ip_address: str | None = None,
     user_agent: str | None = None,
-) -> "ReadinessAssessment":
+) -> tuple["ReadinessAssessment", bool]:
+    """Erstellt ein neues Assessment oder gibt das aktive zurück (idempotent).
+
+    Returns:
+        (assessment, created) — created=True wenn neu angelegt, False wenn bereits vorhanden.
+    """
     from app.models.readiness import ReadinessAssessment  # local import to avoid circular
+
+    existing = readiness_repository.get_active_assessment(db, org_id)
+    if existing is not None:
+        return existing, False
 
     assessment = readiness_repository.create_assessment(
         db,
@@ -242,7 +251,7 @@ def create_assessment(
         user_agent=user_agent,
         payload={"title": title, "version_id": version_id},
     )
-    return assessment
+    return assessment, True
 
 
 def upsert_answer(

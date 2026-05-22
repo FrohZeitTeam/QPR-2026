@@ -75,6 +75,9 @@ class Settings(BaseSettings):
     current_agb_version: str = "2026.1"
     current_privacy_version: str = "2026.1"
 
+    # Trial / Demo
+    trial_days: int = 7
+
     # Per-Org-Speicherquota
     max_documents_per_org: int = 500
     max_storage_bytes_per_org: int = 524288000  # 500 MB

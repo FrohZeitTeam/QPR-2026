@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import type { Document, DocumentUpdateRequest } from "@/lib/types";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "./constants";
@@ -19,6 +20,10 @@ export function EditDocModal({ doc, onClose, onSaved }: EditDocModalProps) {
   const [validUntil, setValidUntil] = useState(doc.valid_until ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Modal per Portal an document.body rendern — sonst landet das Overlay-<div>
+  // innerhalb der Tabellenzeile (ungültiges HTML / Hydration-Fehler).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -47,7 +52,9 @@ export function EditDocModal({ doc, onClose, onSaved }: EditDocModalProps) {
     }
   }
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
       <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
@@ -158,6 +165,7 @@ export function EditDocModal({ doc, onClose, onSaved }: EditDocModalProps) {
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

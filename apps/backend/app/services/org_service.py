@@ -111,7 +111,8 @@ def onboard_organization(
         )
 
     try:
-        org = create_organization(db, name=org_name, pruefteil=pruefteil)
+        trial_ends_at = datetime.utcnow() + timedelta(days=settings.trial_days)
+        org = create_organization(db, name=org_name, pruefteil=pruefteil, trial_ends_at=trial_ends_at)
         user = create_user(
             db,
             org_id=org.id,

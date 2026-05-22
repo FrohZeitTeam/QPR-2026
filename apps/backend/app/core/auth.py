@@ -7,6 +7,7 @@ aktuellen User bzw. CurrentContext (User + org_id + role).
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Callable
 
 from fastapi import Depends, HTTPException, Request, status
@@ -19,6 +20,9 @@ from app.core.settings import settings
 from app.db.session import get_db
 from app.models.user import User
 from app.repositories.user_repository import get_user_by_id
+
+# Tiers ohne aktives Abo (Trial-Enforcement greift bei Ablauf)
+_FREE_TIERS = {"pilot", "trial", "demo"}
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login", auto_error=False)
 
@@ -116,6 +120,35 @@ def get_current_context(
         )
 
     return CurrentContext(user=user, org_id=user.org_id, role=user.role)
+
+
+def require_usable_org(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+) -> CurrentContext:
+    """Dependency: prüft ob die Org noch nutzbar ist (Trial aktiv ODER bezahltes Abo).
+
+    Wirft 402 wenn der Demo-Zeitraum abgelaufen ist und kein bezahltes Abo vorliegt.
+    Gibt bei Erfolg denselben CurrentContext zurück wie get_current_context.
+    """
+    from app.repositories.organization_repository import get_organization_by_id
+
+    org = get_organization_by_id(db, ctx.org_id)
+    if org is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Organisation nicht gefunden")
+
+    # Bezahltes Abo → immer nutzbar
+    if org.subscription_tier not in _FREE_TIERS:
+        return ctx
+
+    # Kostenloser Tarif: Trial abgelaufen → 402
+    if org.trial_ends_at is None or org.trial_ends_at < datetime.utcnow():
+        raise HTTPException(
+            status_code=status.HTTP_402_PAYMENT_REQUIRED,
+            detail="Demo-Zeitraum abgelaufen — bitte schalten Sie Ihren Zugang frei.",
+        )
+
+    return ctx
 
 
 def require_role(*roles: str) -> Callable:

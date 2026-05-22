@@ -43,11 +43,16 @@ export const KI_UNAVAILABLE_MESSAGE =
 
 /**
  * Gibt eine nutzerfreundliche Fehlermeldung für API-Fehler zurück.
+ * 402 → Demo-Zeitraum abgelaufen.
  * 503 → einheitliche KI-nicht-aktiviert-Meldung.
  */
 export function friendlyGeneratorError(err: unknown): string {
-  // Dynamic import to avoid circular deps — check by duck-typing
+  // Duck-typing to avoid circular deps
   const e = err as { status?: number; detail?: string; message?: string };
+  if (e?.status === 402) {
+    // Reuse central 402 message from lib/errors
+    return "Ihr 7-Tage-Demo-Zeitraum ist abgelaufen. Bitte schalten Sie Ihren Zugang frei (Support).";
+  }
   if (e?.status === 503) {
     return KI_UNAVAILABLE_MESSAGE;
   }

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { apiFetch, ApiRequestError } from "@/lib/api";
+import { apiFetch } from "@/lib/api";
 import type { Event, EventCreateRequest, EventType, SeverityType, QbKeyType } from "@/lib/types";
 import { EVENT_TYPE_OPTIONS, SEVERITY_OPTIONS, QB_OPTIONS } from "./constants";
+import { friendlyError } from "@/lib/errors";
 
 interface EventFormProps {
   onCreated: (event: Event) => void;
@@ -48,7 +49,7 @@ export function EventForm({ onCreated, onCancel }: EventFormProps) {
       });
       onCreated(created);
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.detail : "Fehler beim Speichern.");
+      setError(friendlyError(err, "Fehler beim Speichern."));
     } finally {
       setSaving(false);
     }

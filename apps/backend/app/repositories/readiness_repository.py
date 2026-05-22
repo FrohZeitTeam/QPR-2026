@@ -51,6 +51,20 @@ def get_assessment(
     )
 
 
+def get_active_assessment(
+    db: Session, org_id: int
+) -> ReadinessAssessment | None:
+    """Gibt das erste Assessment mit status='in_progress' zurück (oder None)."""
+    return (
+        db.query(ReadinessAssessment)
+        .filter(
+            ReadinessAssessment.org_id == org_id,
+            ReadinessAssessment.status == "in_progress",
+        )
+        .first()
+    )
+
+
 def list_assessments(
     db: Session, org_id: int
 ) -> list[ReadinessAssessment]:

@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy.orm import Session
 
-from app.core.auth import CurrentContext, get_current_context
+from app.core.auth import CurrentContext, get_current_context, require_usable_org
 from app.db.session import get_db
 from app.repositories import event_repository
 from app.schemas.event import (
@@ -75,7 +75,7 @@ def list_events(
 def create_event(
     payload: EventCreateRequest,
     request: Request,
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     ip, ua = _req_meta(request)
@@ -116,7 +116,7 @@ def patch_event(
     event_id: int,
     payload: EventUpdateRequest,
     request: Request,
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     ip, ua = _req_meta(request)
@@ -149,7 +149,7 @@ def create_action(
     event_id: int,
     payload: EventActionCreateRequest,
     request: Request,
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     ip, ua = _req_meta(request)
@@ -176,7 +176,7 @@ def patch_action(
     action_id: int,
     payload: EventActionUpdateRequest,
     request: Request,
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
 ):
     ip, ua = _req_meta(request)
