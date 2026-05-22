@@ -381,6 +381,7 @@ export interface DocumentNewVersionRequest {
 export interface GeneratorTemplateExtraField {
   key: string;
   label: string;
+  multiline?: boolean;
 }
 
 /**
@@ -447,7 +448,14 @@ export interface MappeSlot {
   can_generate: boolean;
   accepts_doc_types: string[];
   item_codes: string[];
+  requirements?: DocRequirement[];
   documents: SlotDocument[];
+}
+
+export interface DocRequirement {
+  text: string;
+  pn: boolean;          // nur per Praxisnachweis (echte Daten) erfüllbar
+  norm?: string | null;
 }
 
 export interface MappeSlotsResponse {

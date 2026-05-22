@@ -8,6 +8,7 @@ import { friendlyGeneratorError } from "@/lib/generator-labels";
 import { UploadForm } from "./UploadForm";
 import { DocStatusBadge } from "./DocStatusBadge";
 import { WorkflowActions } from "./WorkflowActions";
+import { RequirementsChecklist } from "./RequirementsChecklist";
 
 interface SlotCardProps {
   slot: MappeSlot;
@@ -20,6 +21,8 @@ export function SlotCard({ slot, onChanged }: SlotCardProps) {
   const [generating, setGenerating] = useState(false);
   const [genError, setGenError] = useState<string | null>(null);
   const [genSuccess, setGenSuccess] = useState(false);
+  const [showReqs, setShowReqs] = useState(false);
+  const reqs = slot.requirements ?? [];
 
   const cfg = slotStatusConfig(slot.status);
   const isRequired = slot.required;
@@ -81,6 +84,23 @@ export function SlotCard({ slot, onChanged }: SlotCardProps) {
             <p className="text-[11px] text-gray-400 mt-1">
               Bezug: {slot.item_codes.join(", ")}
             </p>
+          )}
+
+          {/* Anforderungs-Checkliste (Self-Check) */}
+          {reqs.length > 0 && (
+            <div className="mt-1">
+              <button
+                type="button"
+                onClick={() => setShowReqs((v) => !v)}
+                className="text-[11px] font-medium text-[#2E86C1] hover:underline"
+                aria-expanded={showReqs}
+              >
+                {showReqs ? "Anforderungen ausblenden" : `Anforderungen prüfen (${reqs.length})`}
+              </button>
+              {showReqs && (
+                <RequirementsChecklist requirements={reqs} storageKey={slot.slot_key} />
+              )}
+            </div>
           )}
 
           {/* Zugeordnete Dokumente */}

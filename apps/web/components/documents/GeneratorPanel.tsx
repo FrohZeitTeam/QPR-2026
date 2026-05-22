@@ -66,17 +66,27 @@ function ExtraFieldsForm({ template, onGenerated }: ExtraFieldsFormProps) {
     <form onSubmit={handleSubmit} className="mt-3 space-y-3">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {template.extra_fields.map((field) => (
-          <div key={field.key}>
+          <div key={field.key} className={field.multiline ? "sm:col-span-2" : undefined}>
             <label className="block text-xs font-medium text-gray-600 mb-1">
               {field.label}
             </label>
-            <input
-              type="text"
-              value={values[field.key] ?? ""}
-              onChange={(e) => handleChange(field.key, e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1]"
-              placeholder={field.label}
-            />
+            {field.multiline ? (
+              <textarea
+                rows={4}
+                value={values[field.key] ?? ""}
+                onChange={(e) => handleChange(field.key, e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1]"
+                placeholder="Tatsächlich gelebte Abläufe, Zuständigkeiten, Intervalle, eingesetzte Mittel … – fließen wörtlich ins Dokument ein."
+              />
+            ) : (
+              <input
+                type="text"
+                value={values[field.key] ?? ""}
+                onChange={(e) => handleChange(field.key, e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2E86C1]"
+                placeholder={field.label}
+              />
+            )}
           </div>
         ))}
       </div>
