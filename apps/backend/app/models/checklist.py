@@ -70,6 +70,14 @@ class ChecklistAspect(Base):
     aspect_title: Mapped[str] = mapped_column(String(300), nullable=False)
     sort_order: Mapped[int] = mapped_column(Integer, nullable=False)
 
+    # QPR-Bewertungstyp je Aspekt (Feinschliff): "ABCD" (personenbezogen QB1-3/1a,
+    # QB1/1b), "binaer" (QB5/1a, QB3/1b: ja/nein), "freitext" (QB4/1a, QB2/1b: ohne Score).
+    bewertungstyp: Mapped[str] = mapped_column(String(10), nullable=False, default="ABCD")
+    # Aspekt nur bei Auftragsbestandteil zu bewerten (gesamtes QB2/1a) → sonst "entfällt".
+    auftragsabhaengig: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    # Reiner UI-Hinweis zur Anwendbarkeit (z. B. "nur bei Aufnahme/KH <= 6 Monate").
+    filter_hinweis: Mapped[str | None] = mapped_column(String(300), nullable=True)
+
     __table_args__ = (
         CheckConstraint(
             f"qb_key IN {_QB_KEYS}",

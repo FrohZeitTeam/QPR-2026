@@ -22,9 +22,37 @@ from app.models.checklist import ChecklistAspect, ChecklistItem, ChecklistVersio
 
 _DEFAULT_YAML_DIR = os.path.join(os.path.dirname(__file__), "checklists")
 _DEFAULT_FILES = [
+    # Reihenfolge = Seeding-Reihenfolge → höhere id = neuere Version = aktiv.
     os.path.join(_DEFAULT_YAML_DIR, "qpr_2026_teil_1a.yaml"),
     os.path.join(_DEFAULT_YAML_DIR, "qpr_2026_teil_1b.yaml"),
+    # QPR-Feinschliff: amtlich gefasste Kataloge (Version 2026.2) — werden aktiv.
+    os.path.join(_DEFAULT_YAML_DIR, "qpr_2026_teil_1a_2026_2.yaml"),
+    os.path.join(_DEFAULT_YAML_DIR, "qpr_2026_teil_1b_2026_2.yaml"),
 ]
+
+
+def _derive_bewertungstyp(pruefteil: str, qb_key: str) -> str:
+    """QPR-Bewertungstyp je QB/Prüfteil (Feinschliff). Quelle: Integrations-Spec §1.1."""
+    if pruefteil == "1a":
+        if qb_key in ("QB1", "QB2", "QB3"):
+            return "ABCD"
+        if qb_key == "QB4":
+            return "freitext"
+        if qb_key == "QB5":
+            return "binaer"
+    elif pruefteil == "1b":
+        if qb_key == "QB1":
+            return "ABCD"
+        if qb_key == "QB2":
+            return "freitext"
+        if qb_key == "QB3":
+            return "binaer"
+    return "ABCD"
+
+
+def _derive_auftragsabhaengig(pruefteil: str, qb_key: str) -> bool:
+    """QB2/1a (individuell vereinbarte Leistungen) ist auftragsabhängig."""
+    return pruefteil == "1a" and qb_key == "QB2"
 
 
 def seed_from_files(
@@ -92,6 +120,12 @@ def _seed_file(db: Session, path: str) -> None:
                 aspect_code=aspect_data["aspect_code"],
                 aspect_title=aspect_data["aspect_title"],
                 sort_order=aspect_sort,
+                # YAML-Override möglich; sonst aus (pruefteil, qb_key) ableiten.
+                bewertungstyp=aspect_data.get("bewertungstyp") or _derive_bewertungstyp(pruefteil, qb_key),
+                auftragsabhaengig=bool(
+                    aspect_data.get("auftragsabhaengig", _derive_auftragsabhaengig(pruefteil, qb_key))
+                ),
+                filter_hinweis=aspect_data.get("filter_hinweis"),
             )
             db.add(aspect)
             db.flush()

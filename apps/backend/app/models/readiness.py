@@ -10,6 +10,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -24,7 +25,15 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.db.base import Base
 
 _ASSESSMENT_STATUS = "('in_progress','completed','archived')"
-_ANSWER_STATUS = "('erfuellt','teilweise','offen','nicht_zutreffend')"
+# Feinschliff: additive Erweiterung um QPR-Bewertungswerte. Altwerte
+# (erfuellt/teilweise/nicht_zutreffend) bleiben für Alt-Assessments gültig.
+#   A/B/C/D + entfaellt → personenbezogene Aspekte (QB1-3/1a, QB1/1b)
+#   ja/nein/tnz         → binäre Aspekte (QB5/1a, QB3/1b, Abrechnung)
+#   offen               → noch nicht eingeschätzt / nur MD final bewertbar
+_ANSWER_STATUS = (
+    "('erfuellt','teilweise','offen','nicht_zutreffend',"
+    "'A','B','C','D','entfaellt','ja','nein','tnz')"
+)
 
 
 class ReadinessAssessment(Base):
@@ -106,6 +115,10 @@ class ReadinessAnswer(Base):
     status: Mapped[str] = mapped_column(String(20), nullable=False)
 
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    # "D nie nur wegen fehlender Doku": bei C/D-Einstufung markiert, ob bereits
+    # negative Folgen für die versorgte Person eingetreten sind (→ D) oder nur Risiko (→ C).
+    negative_folgen: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
 
     answered_by_user_id: Mapped[int | None] = mapped_column(
         Integer,
