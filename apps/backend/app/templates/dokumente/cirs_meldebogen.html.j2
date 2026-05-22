@@ -1,0 +1,79 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Der CIRS-Meldebogen (Critical Incident Reporting System) des {{ org.name }} dient der
+     <strong>anonymen</strong> Meldung kritischer Ereignisse und Beinahe-Fehler (QB5.6.3). Ziel
+     ist das Lernen aus Fehlern und die kontinuierliche Verbesserung der Versorgungssicherheit —
+     nicht die Suche nach Schuldigen.</p>
+  <div class="hint-box hint-box--info"><strong>Sanktionsfreiheit:</strong> Die Meldung erfolgt
+     freiwillig und anonym. Aus einer CIRS-Meldung entstehen für die meldende Person keinerlei
+     Nachteile oder Sanktionen. Bitte keine Namen von Personen (Mitarbeitende, Klient:innen)
+     eintragen, damit die Anonymität gewahrt bleibt.</div>
+</section>
+
+<section>
+  <h2>2. Rahmendaten des Ereignisses</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Datum / Zeitraum des Ereignisses</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Wo ist es passiert (Bereich / Situation)</td><td>☐ bei Klient:in zu Hause&nbsp; ☐ auf Tour&nbsp; ☐ Medikamentenstellung&nbsp; ☐ Dokumentation&nbsp; ☐ Übergabe / Kommunikation&nbsp; ☐ Sonstiges</td></tr>
+      <tr><td>Art des Ereignisses</td><td>☐ Beinahe-Fehler (kein Schaden eingetreten)&nbsp; ☐ kritisches Ereignis&nbsp; ☐ unerwünschtes Ereignis</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Was ist passiert?</h2>
+  <p>Bitte den Ablauf des Ereignisses sachlich und anonym beschreiben:</p>
+  <div style="border:0.5pt solid #999; min-height:90px;">&nbsp;</div>
+</section>
+
+<section>
+  <h2>4. Mögliche Beitragsfaktoren</h2>
+  <p>Was hat aus Ihrer Sicht zu dem Ereignis beigetragen?</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td>☐ Zeitdruck / Arbeitsbelastung&nbsp;&nbsp; ☐ Kommunikation / Übergabe&nbsp;&nbsp; ☐ unklare Zuständigkeit&nbsp;&nbsp; ☐ fehlende Information / Dokumentation</td></tr>
+      <tr><td>☐ Materialien / Hilfsmittel&nbsp;&nbsp; ☐ Qualifikation / Einarbeitung&nbsp;&nbsp; ☐ Ablauforganisation&nbsp;&nbsp; ☐ Sonstiges</td></tr>
+    </tbody>
+  </table>
+  <div style="border:0.5pt solid #999; min-height:50px;">&nbsp;</div>
+</section>
+
+<section>
+  <h2>5. Mögliche Folgen</h2>
+  <p>Welche Folgen sind eingetreten oder hätten eintreten können?</p>
+  <div style="border:0.5pt solid #999; min-height:50px;">&nbsp;</div>
+</section>
+
+<section>
+  <h2>6. Verbesserungsvorschlag</h2>
+  <p>Was könnte ein erneutes Auftreten verhindern?</p>
+  <div style="border:0.5pt solid #999; min-height:60px;">&nbsp;</div>
+</section>
+
+<section class="page-break-before no-break">
+  <h2>7. Auswertung durch das Qualitätsmanagement</h2>
+  <p>(Nur durch QM / {{ org.leitung_label }} auszufüllen)</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Eingang am</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Risikoeinschätzung</td><td>☐ gering&nbsp; ☐ mittel&nbsp; ☐ hoch</td></tr>
+      <tr><td>Analyse / Ursachen</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Abgeleitete Maßnahmen</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Verantwortlich / umzusetzen bis</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Rückmeldung an Team (Lernerfahrung kommuniziert)</td><td>☐ ja, am: <span class="doc-meta__placeholder">__________</span>&nbsp; ☐ offen</td></tr>
+      <tr><td>Ausgewertet von</td><td>{{ org.qmb_name or "" }}<span class="doc-meta__placeholder"> (Handzeichen)</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>8. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB5.6.3 Fehlermanagement / CIRS — Meldung kritischer Ereignisse</span></li>
+    <li><span class="ref-id">Intern</span><span>Risikomanagement-Konzept, QM-Handbuch, Verfahrensanweisung Fehlermanagement</span></li>
+  </ul>
+</section>
+{% endblock %}

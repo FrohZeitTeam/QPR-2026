@@ -1,0 +1,95 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  {% if pruefteil == "1b" %}
+  <p>Die Betreuungsplanung des {{ org.name }} dient der strukturierten, an Tagesstruktur und
+     Teilhabe orientierten Planung der Betreuungs- und Entlastungsleistungen für die versorgte
+     Person. Sie wird gemeinsam mit der versorgten Person und ihren Bezugspersonen erstellt und
+     fortlaufend evaluiert (QB1.4.2, QB2).</p>
+  {% else %}
+  <p>Die Pflege-/Betreuungsplanung des {{ org.name }} beschreibt nach dem PESR-Schema die
+     individuellen Pflegeprobleme und Ressourcen, die vereinbarten Ziele, die geplanten Maßnahmen
+     sowie deren Evaluation. Sie wird gemeinsam mit der versorgten Person erstellt und fortlaufend
+     evaluiert (QB1.4.2, QB2).</p>
+  {% endif %}
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Die Planung baut auf Anamnese und
+     Risikoassessment auf. Jede Maßnahme ist auf Wirksamkeit zu evaluieren und bei Bedarf
+     anzupassen. Spalte „Evaluation/Datum" bei jeder Überprüfung mit Datum und Handzeichen ergänzen.</div>
+</section>
+
+<section>
+  <h2>2. Versorgte Person</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Planung erstellt am</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Erstellt von</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  {% if pruefteil == "1b" %}
+  <h2>3. Betreuungsplanung (Tagesstruktur / Teilhabe)</h2>
+  {% else %}
+  <h2>3. Pflege-/Betreuungsplanung nach PESR-Schema</h2>
+  {% endif %}
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        {% if pruefteil == "1b" %}
+        <th style="width:25%">Bedarf / Wunsch (Ressource)</th>
+        <th style="width:22%">Ziel (Teilhabe)</th>
+        <th style="width:31%">Maßnahme / Tagesstruktur</th>
+        <th style="width:22%">Evaluation / Datum</th>
+        {% else %}
+        <th style="width:25%">Pflegeproblem / Ressource (P/R)</th>
+        <th style="width:22%">Ziel (E)</th>
+        <th style="width:31%">Maßnahme (M)</th>
+        <th style="width:22%">Evaluation / Datum</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="height:46px">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td style="height:46px">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td style="height:46px">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td style="height:46px">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td style="height:46px">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td style="height:46px">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+  {% if pruefteil == "1b" %}
+  <p style="font-size:9pt;">Hinweis: Formulierungen an Tagesstruktur, Aktivierung, sozialer Teilhabe
+     und Erhalt von Selbstständigkeit ausrichten.</p>
+  {% endif %}
+</section>
+
+<section class="no-break">
+  <h2>4. Beteiligung und Revision</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Versorgte Person / Bezugsperson beteiligt</td><td>☐ ja&nbsp;&nbsp; ☐ nein&nbsp;&nbsp; ☐ nicht möglich (Begründung): <span class="doc-meta__placeholder">__________</span></td></tr>
+      <tr><td>Nächstes Revisionsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr>
+        <td style="width:50%"><strong>Versorgte Person / Bezugsperson:</strong></td>
+        <td><strong>Verantwortliche Pflege-/Betreuungskraft:</strong></td>
+      </tr>
+      <tr>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Datum, Unterschrift</td>
+        <td class="doc-meta__placeholder">Datum, Handzeichen</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -25,6 +25,7 @@
         <td>30 Sek. einreiben</td>
         <td>nach Bedarf / vor/nach jedem Klientenkontakt</td>
       </tr>
+      {% if pruefteil == "1a" %}
       <tr>
         <td>Chirurgische Händedesinfektion (bei invasiven Maßnahmen)</td>
         <td class="doc-meta__placeholder">VAH-gelistetes HD-Mittel (einzutragen)</td>
@@ -32,8 +33,14 @@
         <td>1,5–3 Min. (gemäß Hersteller)</td>
         <td>vor sterilen Eingriffen</td>
       </tr>
+      {% endif %}
     </tbody>
   </table>
+  {% if pruefteil == "1a" %}
+  <div class="hint-box hint-box--info"><strong>Hinweis (1a):</strong> Für die Behandlungspflege /
+     häusliche Krankenpflege gelten die Hygieneanforderungen der Versorgungsverträge nach
+     § 132a SGB V; die einschlägigen Vorgaben sind einzuhalten und nachzuweisen.</div>
+  {% endif %}
 </section>
 
 <section>

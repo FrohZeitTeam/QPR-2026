@@ -61,11 +61,11 @@
       <tr><td>Giftnotrufzentrale</td><td><strong>030 19240</strong> (Berlin, bundesweit)</td><td>24/7</td></tr>
       <tr>
         <td>{{ org.leitung_label }} (mobil)</td>
-        <td class="doc-meta__placeholder">Mobilnummer (einzutragen)</td>
+        <td>{{ org.leitung_mobil or "— (einzutragen)" }}</td>
         <td class="doc-meta__placeholder">Erreichbarkeitszeiten (einzutragen)</td>
       </tr>
       <tr>
-        <td>Stellvertretende Leitung (mobil)</td>
+        <td>Stellvertretende Leitung ({{ org.stellv_leitung_name or "— (einzutragen)" }})</td>
         <td class="doc-meta__placeholder">Mobilnummer (einzutragen)</td>
         <td class="doc-meta__placeholder">—</td>
       </tr>
@@ -127,6 +127,9 @@
   </ul>
   {% endif %}
   <h3>5.2 Dokumentationspflichten nach Notfall</h3>
+  <div class="hint-box hint-box--warn"><strong>Dokumentationspflicht:</strong> Jeder Notfall ist
+     unverzüglich und vollständig in der Pflege-/Betreuungsdokumentation festzuhalten (Was, Wann,
+     Wer, ergriffene Maßnahmen, Beteiligte). Die Dokumentation ist Nachweis- und Haftungsgrundlage.</div>
   <ul>
     <li>Zeitnahes Ausfüllen des Ereignis-/Sturzprotokolls (innerhalb von 24 Stunden)</li>
     <li>CIRS-Meldung bei Beinahe-Fehlern oder kritischen Ereignissen</li>

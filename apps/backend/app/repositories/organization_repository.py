@@ -48,6 +48,10 @@ _ORG_SIMPLE_FIELDS = (
     "legal_name", "rechtsform", "ust_id", "register_no", "manager_name",
     "dsb_name", "dsb_contact", "leitung_name", "leitung_qualifikation",
     "phone", "website", "billing_email", "billing_address",
+    # Funktionsträger & Versorgungsprofil
+    "traeger_name", "leitung_mobil", "stellv_leitung_name",
+    "stellv_leitung_qualifikation", "hygiene_beauftragter", "qmb_name",
+    "versorgungsgebiet", "leistungsspektrum", "pflegesoftware",
 )
 
 

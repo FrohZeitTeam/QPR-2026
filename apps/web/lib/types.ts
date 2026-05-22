@@ -56,6 +56,16 @@ export interface Org {
   website: string | null;
   billing_email: string | null;
   billing_address: string | null;
+  // Funktionsträger & Versorgungsprofil (Backend v5)
+  traeger_name: string | null;
+  leitung_mobil: string | null;
+  stellv_leitung_name: string | null;
+  stellv_leitung_qualifikation: string | null;
+  hygiene_beauftragter: string | null;
+  qmb_name: string | null;
+  versorgungsgebiet: string | null;
+  leistungsspektrum: string | null;
+  pflegesoftware: string | null;
   avv_accepted: boolean;
   // Demo/Trial fields (Backend v3 — defensive: may be absent)
   trial_ends_at?: string | null;
@@ -88,6 +98,16 @@ export interface OrgUpdateRequest {
   website?: string | null;
   billing_email?: string | null;
   billing_address?: string | null;
+  // Funktionsträger & Versorgungsprofil
+  traeger_name?: string | null;
+  leitung_mobil?: string | null;
+  stellv_leitung_name?: string | null;
+  stellv_leitung_qualifikation?: string | null;
+  hygiene_beauftragter?: string | null;
+  qmb_name?: string | null;
+  versorgungsgebiet?: string | null;
+  leistungsspektrum?: string | null;
+  pflegesoftware?: string | null;
 }
 
 // ─── Rechtliche Vereinbarungen ────────────────────────────────────────────────

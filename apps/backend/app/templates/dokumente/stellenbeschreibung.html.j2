@@ -1,5 +1,11 @@
 {% extends "_base.html.j2" %}
 {% block content %}
+{% if rolle and 'leit' not in rolle|lower %}
+<div class="hint-box hint-box--info"><strong>Hinweis:</strong> Diese Stellenbeschreibung
+   bezieht sich auf die Stelle „{{ rolle }}". Die nachfolgend aufgeführten Aufgaben und
+   Qualifikationsanforderungen orientieren sich am Leitungsprofil und sind an die konkrete
+   Stelle anzupassen.</div>
+{% endif %}
 <section>
   <h2>1. Stellenidentifikation</h2>
   <table class="qpr-table">
@@ -10,11 +16,7 @@
       </tr>
       <tr>
         <td>Stellenbezeichnung</td>
-        {% if pruefteil == "1a" %}
-        <td>Pflegedienstleitung (PDL)</td>
-        {% else %}
-        <td>Betreuungsleitung</td>
-        {% endif %}
+        <td>{{ rolle or org.leitung_label }}</td>
       </tr>
       <tr>
         <td>Stelleninhaberin / Stelleninhaber</td>
@@ -22,15 +24,15 @@
       </tr>
       <tr>
         <td>Direkte/r Vorgesetzte/r</td>
-        <td class="doc-meta__placeholder">Geschäftsführung / Trägerleitung (einzutragen)</td>
+        <td>{{ org.traeger_name or org.manager_name or "" }}<span class="doc-meta__placeholder">Geschäftsführung / Trägerleitung (einzutragen)</span></td>
       </tr>
       <tr>
         <td>Direkt unterstellte Stellen</td>
-        <td class="doc-meta__placeholder">Alle Pflegefachkräfte / Betreuungskräfte des Dienstes (einzutragen)</td>
+        <td class="doc-meta__placeholder">{% if pruefteil == "1a" %}Alle Pflegefachkräfte / Pflegehilfskräfte des Dienstes (einzutragen){% else %}Alle Betreuungskräfte des Dienstes (einzutragen){% endif %}</td>
       </tr>
       <tr>
         <td>Vertretung durch</td>
-        <td class="doc-meta__placeholder">Stellvertretende PDL / Erfahrenste Fachkraft (einzutragen)</td>
+        <td>{{ org.stellv_leitung_name or '— (einzutragen)' }}{% if pruefteil == "1a" %} (Stellvertretende PDL){% else %} (Stellvertretende Betreuungsleitung){% endif %}</td>
       </tr>
       <tr>
         <td>Gültig ab</td>
@@ -49,11 +51,11 @@
         <td style="width:40%">Pflichtqualifikation</td>
         <td>Staatlich anerkannte Ausbildung in der Krankenpflege oder Altenpflege oder
             Kinderkrankenpflege (examiniert) gemäß § 71 Abs. 3 SGB XI;
-            mindestens 2 Jahre Berufsausübung in den letzten 5 Jahren</td>
+            mindestens 2 Jahre Berufsausübung in den letzten 8 Jahren</td>
       </tr>
       <tr>
         <td>Leitungsqualifikation</td>
-        <td>Weiterbildung zur Pflegedienstleitung (mind. 460 UE gemäß §72 Abs.3 SGB XI)
+        <td>Weiterbildung zur Pflegedienstleitung (mind. 460 UE gemäß § 71 Abs. 3 SGB XI)
             oder entsprechender Studienabschluss (Bachelor Pflegemanagement o.ä.)</td>
       </tr>
       <tr>
@@ -68,8 +70,9 @@
     <tbody>
       <tr>
         <td style="width:40%">Pflichtqualifikation</td>
-        <td>Qualifikation nach § 53b SGB XI (mind. 160h-Kurs als Betreuungskraft) und
-            Leitungsqualifikation gemäß Richtlinien nach § 112a SGB XI</td>
+        <td>Qualifikation nach § 53b SGB XI (mind. 173 UE gemäß Richtlinien nach § 53b SGB XI,
+            GKV-Spitzenverband, 2022, als Betreuungskraft) und Leitungsqualifikation gemäß
+            Richtlinien nach § 112a SGB XI</td>
       </tr>
       <tr>
         <td>Leitungsqualifikation</td>
@@ -86,6 +89,7 @@
   {% endif %}
 </section>
 
+{% if not rolle or 'leit' in rolle|lower %}
 <section>
   <h2>3. Hauptaufgaben und Verantwortlichkeiten</h2>
   <h3>3.1 Fachliche Leitung und Qualitätssicherung</h3>
@@ -109,7 +113,7 @@
   <ul>
     <li>Dienstplanung und Tourenplanung in Zusammenarbeit mit der Verwaltung</li>
     <li>Mitarbeiterführung und -gespräche (Jahresgespräche, Zielvereinbarungen)</li>
-    <li>Planung, Organisation und Kontrolle von Fortbildungsmaßnahmen (§11 SGB XI)</li>
+    <li>Planung, Organisation und Kontrolle von Fortbildungsmaßnahmen (§ 71 Abs. 3 SGB XI i. V. m. § 113 SGB XI)</li>
     <li>Einarbeitung neuer Mitarbeitender und Auszubildender</li>
     <li>Mitwirkung bei Personalplanung und -auswahl</li>
   </ul>
@@ -117,7 +121,11 @@
   <h3>3.3 Organisation und Verwaltung</h3>
   <ul>
     <li>Aufnahme neuer Klientinnen und Klienten; Bedarfsermittlung und Hilfeplanung</li>
+    {% if pruefteil == "1a" %}
     <li>Zusammenarbeit mit Ärztinnen/Ärzten, Krankenkassen, Angehörigen und externen Diensten</li>
+    {% else %}
+    <li>Zusammenarbeit mit Angehörigen, Pflegekassen und externen Diensten</li>
+    {% endif %}
     <li>Bearbeitung von Beschwerden und Anregungen im Rahmen des Beschwerdemanagements</li>
     <li>Verantwortung für das Qualitätsmanagementsystem (QM-Handbuch, interne Audits)</li>
     <li>Vorbereitung und Begleitung von MD-Prüfungen</li>
@@ -139,14 +147,15 @@
   <p>Im Verhinderungsfall (Krankheit, Urlaub) wird die {{ org.leitung_label }} vertreten durch:</p>
   <table class="qpr-table no-break">
     <tbody>
-      <tr><td style="width:40%">Stellvertretung</td><td class="doc-meta__placeholder">Name / Funktion (einzutragen)</td></tr>
-      <tr><td>Qualifikation Stellvertretung</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td style="width:40%">Stellvertretung</td><td>{{ org.stellv_leitung_name or '— (einzutragen)' }}</td></tr>
+      <tr><td>Qualifikation Stellvertretung</td><td>{{ org.stellv_leitung_qualifikation or '—' }}</td></tr>
       <tr><td>Aufgabenumfang bei Vertretung</td><td class="doc-meta__placeholder">Vollständige Übernahme der Leitungsaufgaben / Beschränkt auf … (einzutragen)</td></tr>
     </tbody>
   </table>
   <div class="hint-box hint-box--info"><strong>Hinweis (QB5.3.3):</strong> Die Vertretungsregelung
      muss schriftlich fixiert, allen Mitarbeitenden bekannt und bei der MD-Prüfung nachweisbar sein.</div>
 </section>
+{% endif %}
 
 <section>
   <h2>6. Unterschriften</h2>

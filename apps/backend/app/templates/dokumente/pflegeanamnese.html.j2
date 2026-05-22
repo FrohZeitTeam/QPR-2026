@@ -1,0 +1,113 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Die Pflege-/Betreuungsanamnese des {{ org.name }} dient der systematischen Erhebung des
+     individuellen Versorgungsbedarfs, der Lebensgewohnheiten, Ressourcen und Wünsche der
+     versorgten Person als Grundlage einer personenzentrierten Versorgung
+     (QB1.1.1–QB1.1.3, QB1.4.1).</p>
+  <div class="hint-box hint-box--info"><strong>Datenschutzhinweis:</strong> Die erhobenen Daten
+     werden ausschließlich zum Zweck der Versorgung verarbeitet (DSGVO Art. 9 Abs. 2h, § 75 SGB X).
+     Die Anamnese ist anlassbezogen zu aktualisieren.</div>
+</section>
+
+<section>
+  <h2>2. Stammdaten</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Datum der Anamnese</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Erhoben von</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Auskunft erteilt durch</td><td>☐ versorgte Person&nbsp;&nbsp; ☐ Angehörige/Bezugsperson&nbsp;&nbsp; ☐ gesetzl. Vertretung</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Pflege-/Betreuungsanamnese (QB1.1.1)</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Aktueller Versorgungsbedarf / Anlass</td><td class="doc-meta__placeholder">______________________________<br>______________________________</td></tr>
+      <tr><td>Mobilität / Bewegung</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Körperpflege / Kleiden</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Ernährung / Flüssigkeit</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Ausscheidung / Kontinenz</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Kognition / Kommunikation</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Schlaf / Tag-Nacht-Rhythmus</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Biographie und Lebensgewohnheiten (QB1.1.2)</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Lebenslauf / prägende Ereignisse</td><td class="doc-meta__placeholder">______________________________<br>______________________________</td></tr>
+      <tr><td>Frühere Berufstätigkeit / Rollen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Gewohnheiten / Tagesablauf</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Religion / Spiritualität</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Soziale Kontakte / Bezugspersonen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Wünsche und Präferenzen (QB1.4.1)</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Wünsche an die Versorgung</td><td class="doc-meta__placeholder">______________________________<br>______________________________</td></tr>
+      <tr><td>Vorlieben / Abneigungen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Bevorzugte Ansprache / Geschlecht der Pflegekraft</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Hobbys / Interessen / Beschäftigung</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. Ressourcen (QB1.1.3)</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Eigene Fähigkeiten / Selbstständigkeit</td><td class="doc-meta__placeholder">______________________________<br>______________________________</td></tr>
+      <tr><td>Unterstützung durch Umfeld</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Motivation / Mitwirkung</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Vorhandene Hilfsmittel / Wohnumfeld</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+{% if pruefteil == "1a" %}
+<section>
+  <h2>7. Medizinische Angaben (Pflegerelevant)</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Pflegerelevante Diagnosen</td><td class="doc-meta__placeholder">______________________________<br>______________________________</td></tr>
+      <tr><td>Aktuelle Medikation</td><td class="doc-meta__placeholder">s. aktueller Medikamentenplan (Datum: _______________)</td></tr>
+      <tr><td>Allergien / Unverträglichkeiten</td><td class="doc-meta__placeholder">______________________________&nbsp;&nbsp; ☐ keine bekannt</td></tr>
+      <tr><td>Hilfsmittelversorgung</td><td class="doc-meta__placeholder">______________________________&nbsp;&nbsp; ☐ keine</td></tr>
+      <tr><td>Behandlungspflege (HKP) erforderlich</td><td>☐ ja (Verordnung in Akte)&nbsp;&nbsp; ☐ nein</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<section class="no-break">
+  <h2>{% if pruefteil == "1a" %}8{% else %}7{% endif %}. Abschluss und Unterschriften</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr>
+        <td style="width:50%"><strong>Versorgte Person / Bezugsperson:</strong></td>
+        <td><strong>Erhebende Pflege-/Betreuungskraft:</strong></td>
+      </tr>
+      <tr>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Datum, Unterschrift</td>
+        <td class="doc-meta__placeholder">Datum, Handzeichen</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

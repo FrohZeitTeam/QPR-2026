@@ -1,0 +1,101 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Dieses Protokoll dient der strukturierten und nachvollziehbaren Erfassung eines Verdachts
+     auf Gewalt, Misshandlung oder Vernachlässigung gegenüber einer durch das {{ org.name }}
+     versorgten Person (QB4.2.3). Es dokumentiert Sachverhalt, interne und externe Meldungen
+     sowie die eingeleiteten Schutzmaßnahmen.</p>
+  <div class="hint-box hint-box--warn"><strong>Sofortmaßnahme:</strong> Bei akuter Gefahr für
+     Leib oder Leben ist unverzüglich die Sicherheit der betroffenen Person herzustellen und
+     ggf. die Polizei (Notruf 110) zu verständigen. Das Protokoll ist vertraulich zu behandeln.</div>
+</section>
+
+<section>
+  <h2>2. Verdachtsfall</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Datum / Uhrzeit der Beobachtung</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Ort / Einsatzkontext</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Art des Verdachts</td><td>☐ körperliche Gewalt&nbsp; ☐ psychische Gewalt&nbsp; ☐ Vernachlässigung&nbsp; ☐ finanzielle Ausnutzung&nbsp; ☐ sexualisierte Gewalt&nbsp; ☐ freiheitsentziehende Maßnahme ohne Rechtsgrundlage</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Beobachtung / Sachverhalt (objektiv, wertfrei, ohne Interpretation):</strong></p>
+  <div style="border:0.5pt solid #999; min-height:90px;">&nbsp;</div>
+</section>
+
+<section>
+  <h2>3. Beteiligte Personen</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Betroffene Person (Name / ID)</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Mutmaßlich verursachende Person (sofern bekannt)</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Meldende Person (Name / Funktion)</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Zeug:innen</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Interne Meldung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Gemeldet an {{ org.leitung_label }}</td><td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> — am / um: ______________</span></td></tr>
+      <tr><td>Gemeldet an Qualitätsmanagement</td><td>{{ org.qmb_name or "" }}<span class="doc-meta__placeholder"> — am / um: ______________</span></td></tr>
+      <tr><td>Weitere intern informierte Stellen</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Externe Meldung</h2>
+  <p>Bitte angeben, welche externen Stellen einbezogen wurden bzw. werden:</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:55%">☐ <strong>Polizei / Staatsanwaltschaft</strong> (Straftaten gegen die körperliche Unversehrtheit, §§ 223 ff. StGB)</td><td>am / um: <span class="doc-meta__placeholder">______________</span></td></tr>
+      <tr><td>☐ <strong>Betreuungsgericht</strong> (Information der gesetzlichen Betreuung / des Gerichts)</td><td>am / um: <span class="doc-meta__placeholder">______________</span></td></tr>
+      <tr><td>☐ <strong>Aufsichtsbehörde / Pflegekasse</strong> (Meldepflicht bei besonderen Vorkommnissen, § 47 Abs. 3 SGB XI)</td><td>am / um: <span class="doc-meta__placeholder">______________</span></td></tr>
+      <tr><td>☐ Ärztin / Arzt</td><td>am / um: <span class="doc-meta__placeholder">______________</span></td></tr>
+      <tr><td>☐ Angehörige / gesetzliche Vertretung</td><td>am / um: <span class="doc-meta__placeholder">______________</span></td></tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--info"><strong>Hinweis zur Meldepflicht:</strong> Nach
+     § 47 Abs. 3 SGB XI sind besondere Vorkommnisse den Landesverbänden der Pflegekassen und dem
+     zuständigen Träger der Sozialhilfe zu melden. Die Entscheidung über eine Strafanzeige
+     erfolgt durch die {{ org.leitung_label }} unter Abwägung des Schutzinteresses der
+     betroffenen Person.</div>
+</section>
+
+<section>
+  <h2>6. Eingeleitete Maßnahmen</h2>
+  <p><strong>Sofort- und Folgemaßnahmen zum Schutz der betroffenen Person:</strong></p>
+  <div style="border:0.5pt solid #999; min-height:70px;">&nbsp;</div>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Verantwortlich für Bearbeitung</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Nachbesprechung / Fallreflexion geplant am</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Status</td><td>☐ offen&nbsp;&nbsp; ☐ in Bearbeitung&nbsp;&nbsp; ☐ abgeschlossen</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>7. Bestätigung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Protokoll erstellt von (Handzeichen)</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Datum</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Zur Kenntnis genommen ({{ org.leitung_label }}, Handzeichen)</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>8. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB4.2.3 Schutz vor Gewalt / Umgang mit Gewaltverdacht</span></li>
+    <li><span class="ref-id">Norm</span><span>§§ 223 ff. StGB; § 47 Abs. 3 SGB XI; §§ 1814 ff. BGB (Betreuung)</span></li>
+    <li><span class="ref-id">Intern</span><span>Gewaltschutzkonzept, Notfallplan, Beschwerdeformular</span></li>
+  </ul>
+</section>
+{% endblock %}

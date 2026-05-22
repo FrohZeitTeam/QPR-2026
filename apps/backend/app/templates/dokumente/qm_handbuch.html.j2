@@ -5,7 +5,7 @@
   <p>Dieses Qualitätsmanagement-Handbuch (QM-Handbuch) des {{ org.name }} beschreibt die
      Grundsätze, Strukturen und Prozesse des einrichtungsinternen Qualitätsmanagementsystems
      gemäß den Anforderungen der Qualitätsprüfungs-Richtlinien (QPR 2019/2026) und
-     § 112 SGB XI.</p>
+     §§ 112, 113 und 114 SGB XI.</p>
   <div class="hint-box hint-box--info">
     <strong>Hinweis:</strong> Dieses Handbuch ist als Rahmenwerk zu verstehen und
     einrichtungsspezifisch zu ergänzen. Alle verlinkten Einzeldokumente müssen vorliegen.
@@ -35,6 +35,7 @@
       <tr><td>IK-Nummer</td><td>{{ org.ik or "—" }}</td></tr>
       <tr><td>Anschrift</td><td>{{ org.address_line or "—" }}</td></tr>
       <tr><td>{{ org.leitung_label }}</td><td>{{ org.leitung_name or "— (einzutragen)" }}</td></tr>
+      <tr><td>Träger / Geschäftsführung</td><td>{{ org.traeger_name or "— (einzutragen)" }}</td></tr>
       <tr><td>Prüfteil</td><td>QPR Teil {{ pruefteil }}</td></tr>
     </tbody>
   </table>
@@ -46,7 +47,7 @@
     <thead><tr><th>Funktion</th><th>QM-Aufgabe</th></tr></thead>
     <tbody>
       <tr><td>{{ org.leitung_label }}</td><td>Gesamtverantwortung QM, Freigabe QM-Handbuch, jährliche Managementbewertung</td></tr>
-      <tr><td>Qualitätsbeauftragte/r (QMB)</td><td class="doc-meta__placeholder">— (Name/Funktion einzutragen)</td></tr>
+      <tr><td>Qualitätsbeauftragte/r (QMB)</td><td>{{ org.qmb_name or '— (einzutragen)' }}</td></tr>
       <tr><td>Alle Mitarbeitenden</td><td>Umsetzung QM-Anforderungen, Mitwirkung Verbesserungsprozess</td></tr>
     </tbody>
   </table>
@@ -59,7 +60,7 @@
     <tbody>
       <tr><td>QB1</td><td>Aufnahme, Information, Beratung</td><td class="doc-meta__placeholder">—</td></tr>
       <tr><td>QB2</td><td>Pflegeprozess, Versorgungsverlauf</td><td class="doc-meta__placeholder">—</td></tr>
-      <tr><td>QB3</td><td>Behandlungspflege</td><td class="doc-meta__placeholder">—</td></tr>
+      {% if pruefteil == "1a" %}<tr><td>QB3</td><td>Behandlungspflege</td><td class="doc-meta__placeholder">—</td></tr>{% endif %}
       <tr><td>QB4</td><td>Kommunikation, Kooperation</td><td class="doc-meta__placeholder">—</td></tr>
       <tr><td>QB5</td><td>Organisation, Führung, Personal</td><td class="doc-meta__placeholder">—</td></tr>
     </tbody>
@@ -86,7 +87,16 @@
 </section>
 
 <section>
-  <h2>8. Mitgeltende Dokumente</h2>
+  <h2>8. Managementbewertung und kontinuierliche Verbesserung</h2>
+  {% if ki is defined and ki.managementbewertung is defined %}
+    {{ ki.managementbewertung | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>9. Mitgeltende Dokumente</h2>
   <ul>
     <li>Alle Verfahrensanweisungen (VAs) und Formulare der Einrichtung</li>
     <li>Fortbildungsplan / Qualifikationsmatrix</li>

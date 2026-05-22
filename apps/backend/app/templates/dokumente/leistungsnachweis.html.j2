@@ -1,0 +1,90 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Der Leistungsnachweis des {{ org.name }} dient dem täglichen Abzeichnen der mit der versorgten
+     Person vereinbarten Leistungen über einen Kalendermonat. Er ist Grundlage für Leistungs-
+     erbringung und Abrechnung (QB2).</p>
+  {% if pruefteil == "1a" %}
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Die abgezeichneten Leistungen
+     müssen mit dem vereinbarten Leistungsvertrag bzw. der ärztlichen Verordnung (HKP)
+     übereinstimmen. Jede erbrachte Leistung ist am jeweiligen Tag mit Handzeichen zu bestätigen.</div>
+  {% else %}
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Es werden Betreuungs- und
+     Entlastungsleistungen nach § 45b SGB XI (Entlastungsbetrag) bzw. § 53b SGB XI dokumentiert.
+     Jede erbrachte Leistung ist am jeweiligen Tag mit Handzeichen zu bestätigen.</div>
+  {% endif %}
+</section>
+
+<section>
+  <h2>2. Kopfdaten</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Versorgte Person (Name, Vorname)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Monat / Jahr</td><td class="doc-meta__placeholder">__________ / __________</td></tr>
+      {% if pruefteil == "1a" %}
+      <tr><td>Leistungsvertrag / Verordnung Nr.</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Leistungsraster</h2>
+  <p style="font-size:9pt;">In der Zeile der jeweiligen Leistung am erbrachten Tag mit Handzeichen
+     abzeichnen. Letzte Spalte zur Summe / Bestätigung.</p>
+  <table class="qpr-table" style="font-size:6.5pt; table-layout:fixed;">
+    <thead>
+      <tr>
+        <th style="width:16%; text-align:left;">Leistung</th>
+        {% for tag in range(1, 32) %}<th>{{ tag }}</th>{% endfor %}
+        <th style="width:7%;">Σ / HZ</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for zeile in range(12) %}
+      <tr>
+        <td style="text-align:left; height:18px;">&nbsp;</td>
+        {% for tag in range(1, 32) %}<td>&nbsp;</td>{% endfor %}
+        <td>&nbsp;</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>4. Legende der Handzeichen</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr><th style="width:20%">Handzeichen</th><th style="width:40%">Name in Druckbuchstaben</th><th>Qualifikation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td style="height:24px">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td style="height:24px">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td style="height:24px">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>5. Bestätigung</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr>
+        <td style="width:50%"><strong>Versorgte Person / Bezugsperson:</strong></td>
+        <td><strong>{{ org.leitung_label }} / verantwortliche Pflegekraft:</strong></td>
+      </tr>
+      <tr>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Datum, Unterschrift</td>
+        <td class="doc-meta__placeholder">Datum, Unterschrift</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

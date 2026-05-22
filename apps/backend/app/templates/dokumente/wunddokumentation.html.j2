@@ -1,0 +1,109 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+{% if pruefteil == "1b" %}
+<section>
+  <h2>1. Hinweis zur Anwendbarkeit</h2>
+  <div class="hint-box hint-box--info">
+    <strong>Prüfteil 1b (Betreuungsdienst):</strong><br>
+    Die professionelle Wundversorgung ist eine ärztlich verordnete behandlungspflegerische
+    Leistung (QB3.2, § 37 SGB V, HKP-Richtlinie des G-BA) und ausschließlich für ambulante
+    Pflegedienste gemäß § 71 Abs. 1 SGB XI (Prüfteil 1a) einschlägig.
+    Betreuungsdienste nach § 71 Abs. 1a SGB XI erbringen keine Behandlungspflege und keine
+    Wundversorgung im Sinne des SGB V.<br><br>
+    Dieses Dokument ist für den Betreuungsdienst {{ org.name }} <strong>in der Regel nicht zutreffend.</strong>
+  </div>
+</section>
+{% else %}
+<section>
+  <h2>1. Zweck und Grundlage</h2>
+  <p>Diese Wunddokumentation des {{ org.name }} dient der lückenlosen Erfassung und
+     Verlaufsbeobachtung chronischer und akuter Wunden im Rahmen der ärztlich verordneten
+     Wundversorgung (QB3.2). Grundlage ist die ärztliche Verordnung nach § 37 SGB V /
+     HKP-Richtlinie des G-BA. Die fachliche Ausrichtung folgt dem
+     DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden“.</p>
+  <div class="hint-box hint-box--info">
+    <strong>Hinweis:</strong> Die Wunddokumentation ist je versorgter Person und je Wunde
+    zu führen und bei jedem Verbandwechsel zeitnah fortzuschreiben.
+  </div>
+</section>
+
+<section>
+  <h2>2. Versorgte Person und Verordnung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verordnender Arzt / Ärztin</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verordnungsdatum / Diagnose</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Wunde besteht seit</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Wundbeschreibung (Erstbefund)</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr><td style="width:35%">Wundlokalisation</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Wundart (z. B. Dekubitus Grad, Ulcus cruris, Diabet. Fuß)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Wundgröße — Länge × Breite × Tiefe (cm)</td><td class="doc-meta__placeholder">______ × ______ × ______</td></tr>
+      <tr><td>Wundgrund (z. B. Granulation, Fibrin, Nekrose)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Wundrand / Wundumgebung</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Exsudat (Menge / Beschaffenheit / Geruch)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Infektionszeichen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Schmerz / sonstige Auffälligkeiten</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Verlaufsdokumentation</h2>
+  <table class="qpr-table" style="font-size:8pt;">
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th>Wundbefund / Größe (L×B×T)</th>
+        <th>Maßnahme / Verbandstoff</th>
+        <th>Foto-Ref.</th>
+        <th>Handzeichen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Arztinformation bei Stagnation / Verschlechterung</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr><td style="width:30%">Beobachtung (Stagnation / Verschlechterung)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Arzt informiert am / durch</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Ärztliche Anordnung / neue Verordnung</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Handzeichen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--warn">
+    <strong>Wichtig:</strong> Bei ausbleibender Heilungstendenz, Infektionszeichen oder
+    Verschlechterung ist der verordnende Arzt unverzüglich zu informieren. Die Wundtherapie
+    erfolgt ausschließlich auf Grundlage der ärztlichen Verordnung.
+  </div>
+</section>
+
+<section class="no-break">
+  <h2>6. Mitgeltende Grundlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">§ 37 SGB V</span><span>Häusliche Krankenpflege als Grundlage der Verordnung</span></li>
+    <li><span class="ref-id">HKP-RL</span><span>Häusliche-Krankenpflege-Richtlinie des G-BA</span></li>
+    <li><span class="ref-id">QB3.2</span><span>Wundversorgung / Wundmanagement</span></li>
+    <li><span class="ref-id">DNQP</span><span>Expertenstandard „Pflege von Menschen mit chronischen Wunden“</span></li>
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+{% set _leitung = leitung_name or org.leitung_name %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Der Dienst- und Tourenplan des {{ org.name }} regelt die Personaleinsatzplanung und die
+     Zuordnung der Touren bzw. Einsätze (QB5.5). Er stellt eine qualifikationsgerechte Besetzung
+     sicher und dokumentiert Arbeitszeiten sowie Vertretungen.</p>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Die Einsatzplanung muss eine
+     qualifikationsgerechte Besetzung gewährleisten (QB5.5.1) — Behandlungspflege (SGB V) ist
+     ausschließlich durch entsprechend qualifizierte Pflegefachkräfte zu erbringen. Der Plan ist
+     durch die {{ org.leitung_label }}{% if _leitung %} ({{ _leitung }}){% endif %} freizugeben.</div>
+</section>
+
+<section>
+  <h2>2. Planungszeitraum</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Kalenderwoche / Zeitraum</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Erstellt von{% if rolle %} ({{ rolle }}){% endif %}</td><td>{{ _leitung or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
+      <tr><td>Erstellt am</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Wochenraster Diensteinteilung</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th>Mitarbeiter:in</th>
+        <th>Qualifikation</th>
+        <th>Mo</th><th>Di</th><th>Mi</th><th>Do</th><th>Fr</th><th>Sa</th><th>So</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td class="doc-meta__placeholder">(weitere einzutragen)</td><td class="doc-meta__placeholder">—</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8pt;">Legende Schichten: F = Früh, S = Spät, N = Nacht, FR = frei, U = Urlaub, K = krank</p>
+</section>
+
+<section class="page-break-before">
+  <h2>4. Tagesraster Tourenplanung</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th>Tour / Bezirk</th>
+        <th>Mitarbeiter:in</th>
+        <th>Qualifikation</th>
+        <th>Einsätze (Anzahl / Klient:innen-ID)</th>
+        <th>Beginn</th>
+        <th>Ende</th>
+        <th>Besonderheiten</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">Tour 1</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">Tour 2</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">Tour 3</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">(weitere Touren einzutragen)</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>5. Vertretungsregelung bei Ausfall (QB5.5.2)</h2>
+  <p>Bei kurzfristigem Ausfall (Krankheit, Notfall) ist die Versorgung sicherzustellen. Die
+     Regelung beschreibt das Vorgehen und stellt die qualifikationsgerechte Nachbesetzung sicher.</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:40%">Erste Ansprechperson bei Ausfall</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Rufbereitschaft / Erreichbarkeit</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Vorgehen bei kurzfristigem Ausfall</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Priorisierung der Einsätze (kritisch / verschiebbar)</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>6. Freigabe</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:40%">Geprüft / freigegeben durch {{ org.leitung_label }}</td><td>{{ _leitung or "" }}<span class="doc-meta__placeholder"> (Handzeichen / Datum)</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB5.5 Personaleinsatzplanung; QB5.5.1 qualifikationsgerechte Besetzung; QB5.5.2 Vertretung bei Ausfall</span></li>
+    <li><span class="ref-id">Intern</span><span>Qualifikationsmatrix, Stellenbeschreibungen, Notfallplan</span></li>
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+{% set _leitung = leitung_name or org.leitung_name %}
+<section>
+  <h2>1. Zweck und Geltungsbereich</h2>
+  <p>Dieses Einarbeitungskonzept des {{ org.name }} beschreibt das strukturierte Vorgehen bei der
+     Einarbeitung neuer Mitarbeitender (QB5.2.4). Eine systematische Einarbeitung sichert die
+     Versorgungsqualität, fördert die Handlungssicherheit und unterstützt die Integration ins
+     Team. Es gilt für alle neu eintretenden Mitarbeitenden{% if rolle %} (insbesondere für die
+     Rolle „{{ rolle }}"){% endif %} sowie sinngemäß bei einem internen Funktionswechsel.</p>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Jede:r neue Mitarbeitende:r
+     erhält eine:n persönliche:n Mentor:in (Pat:in). Die Einarbeitung verläuft in den unten
+     beschriebenen Phasen und wird mit einem strukturierten Abschlussgespräch beendet. Der
+     Verlauf ist nachweisbar zu dokumentieren.</div>
+</section>
+
+<section>
+  <h2>2. Beteiligte Personen</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Neue:r Mitarbeiter:in (Name / Funktion)</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Eintrittsdatum</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Mentor:in / Pat:in</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Verantwortlich für Einarbeitung</td><td>{{ _leitung or org.leitung_label }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Phasen der Einarbeitung</h2>
+  <p>Die Einarbeitung erfolgt in drei aufeinander aufbauenden Phasen. Die genannten Inhalte sind
+     Mindestbestandteile und durch die {{ org.leitung_label }} an die jeweilige Funktion
+     anzupassen.</p>
+
+  <h3>Phase 1 — Erster Tag</h3>
+  <p>Ankommen, Orientierung und organisatorische Grundlagen. Ziel ist ein sicherer Start und das
+     Kennenlernen der wichtigsten Ansprechpersonen und Abläufe.</p>
+  <ul>
+    <li>Begrüßung, Vorstellung im Team, Vorstellung Mentor:in</li>
+    <li>Rundgang, Arbeitsplatz, Schlüssel / Zugänge, Dienstkleidung</li>
+    <li>Organisatorisches: Dienstplan, Arbeitszeiterfassung, Erreichbarkeiten</li>
+    <li>Erstunterweisung Arbeitsschutz, Datenschutz und Schweigepflicht</li>
+    <li>Aushändigung relevanter Dokumente (QM-Handbuch, Notfallplan, Hygieneplan)</li>
+  </ul>
+
+  <h3>Phase 2 — Erste Woche</h3>
+  <p>Begleitete Einarbeitung in die zentralen Tätigkeiten unter Anleitung der/des Mentor:in.</p>
+  <ul>
+    <li>Begleitung auf Tour / bei Einsätzen (Hospitation)</li>
+    <li>Einführung in die Pflege-/Betreuungsdokumentation</li>
+    <li>Unterweisung Hygiene (Händehygiene, Desinfektionsplan) und Umgang mit Hilfsmitteln</li>
+    <li>Verhalten in Notfällen (Notfallplan, Erste Hilfe, Erreichbarkeit Rufbereitschaft)</li>
+    <li>Kennenlernen der versorgten Personen im eigenen Einsatzgebiet</li>
+  </ul>
+
+  <h3>Phase 3 — Erster bis dritter Monat</h3>
+  <p>Schrittweise Übernahme eigenverantwortlicher Tätigkeiten mit abnehmender Begleitung sowie
+     Zwischenreflexion.</p>
+  <ul>
+    <li>Selbstständige Durchführung der Einsätze mit Rücksprachemöglichkeit</li>
+    <li>Vertiefung Dokumentation, Pflege-/Betreuungsplanung und Kommunikation</li>
+    <li>Teilnahme an Übergaben, Fallbesprechungen und Teamsitzungen</li>
+    <li>Zwischengespräch (z. B. nach 4 Wochen) zur Standortbestimmung</li>
+    <li>Abschlussgespräch zum Ende der Probezeit / Einarbeitung</li>
+  </ul>
+</section>
+
+<section class="page-break-before">
+  <h2>4. Checkliste einzuarbeitender Themen</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr><th>Themenbereich</th><th>vermittelt am</th><th>verstanden (Handzeichen MA)</th><th>Anleitung durch</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Dokumentation (Pflege-/Betreuungsdoku, Leistungsnachweise)</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Hygiene (Händehygiene, Hygieneplan, Desinfektion)</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Notfallmanagement (Notfallplan, Erste Hilfe, Meldewege)</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Datenschutz und Schweigepflicht</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Touren / Einsatzplanung und Erreichbarkeit</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>Gewaltprävention / Umgang mit FEM</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QM-System, Beschwerde- und Fehlermanagement (CIRS)</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">(weitere Themen einzutragen)</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>5. Abschlussgespräch und Bestätigung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Abschlussgespräch am</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Einarbeitung erfolgreich abgeschlossen</td><td>☐ ja&nbsp;&nbsp; ☐ Verlängerung erforderlich bis: <span class="doc-meta__placeholder">__________</span></td></tr>
+      <tr><td>Bemerkungen / Vereinbarungen</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Unterschrift Mitarbeiter:in</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Unterschrift Mentor:in</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Unterschrift {{ org.leitung_label }}</td><td>{{ _leitung or "" }}<span class="doc-meta__placeholder"> ______________________</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB5.2.4 Strukturierte Einarbeitung neuer Mitarbeitender</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 71 Abs. 3 SGB XI; § 113 SGB XI</span></li>
+    <li><span class="ref-id">Intern</span><span>Qualifikationsmatrix, Fortbildungsplan, Stellenbeschreibung, QM-Handbuch</span></li>
+  </ul>
+</section>
+{% endblock %}

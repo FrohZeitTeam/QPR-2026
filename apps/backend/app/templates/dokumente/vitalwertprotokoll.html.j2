@@ -1,0 +1,127 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+{% if pruefteil == "1b" %}
+<section>
+  <h2>1. Hinweis zur Anwendbarkeit</h2>
+  <div class="hint-box hint-box--info">
+    <strong>Prüfteil 1b (Betreuungsdienst):</strong><br>
+    Die Kontrolle von Vitalwerten und Blutzucker sowie die Insulingabe im Rahmen der
+    ärztlich verordneten Behandlungspflege (QB3.6, § 37 SGB V, HKP-Richtlinie des G-BA)
+    ist ausschließlich für ambulante Pflegedienste gemäß § 71 Abs. 1 SGB XI (Prüfteil 1a)
+    einschlägig. Betreuungsdienste nach § 71 Abs. 1a SGB XI erbringen keine Behandlungspflege
+    im Sinne des SGB V.<br><br>
+    Dieses Dokument ist für den Betreuungsdienst {{ org.name }} <strong>in der Regel nicht zutreffend.</strong>
+  </div>
+</section>
+{% else %}
+<section>
+  <h2>1. Zweck und Grundlage</h2>
+  <p>Dieses Vitalwert- und Blutzuckerprotokoll des {{ org.name }} dient der Dokumentation
+     ärztlich verordneter Kontroll- und Messleistungen (QB3.6), insbesondere von Blutdruck,
+     Puls, Temperatur, Gewicht und Blutzucker einschließlich der verordneten Insulingabe.
+     Grundlage ist die ärztliche Verordnung nach § 37 SGB V / HKP-Richtlinie des G-BA.</p>
+  <div class="hint-box hint-box--info">
+    <strong>Hinweis:</strong> Das Protokoll ist je versorgter Person zu führen. Mess- und
+    Zielwerte sowie das Insulinschema ergeben sich aus der ärztlichen Verordnung.
+  </div>
+</section>
+
+<section>
+  <h2>2. Versorgte Person und Verordnung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verordnender Arzt / Ärztin</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verordnete Messungen / Frequenz</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Insulinschema / Zielbereiche</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr><td style="width:35%">Insulinart / Präparat</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Insulinschema (fest / nach BZ-Korrektur)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>BZ-Zielbereich (mg/dl bzw. mmol/l)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>RR-Zielbereich</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Meldegrenzen (oberer / unterer Grenzwert)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Messwertprotokoll</h2>
+  <table class="qpr-table" style="font-size:8pt;">
+    <thead>
+      <tr>
+        <th>Datum / Zeit</th>
+        <th>RR (mmHg)</th>
+        <th>Puls</th>
+        <th>Temp (°C)</th>
+        <th>Gewicht (kg)</th>
+        <th>BZ</th>
+        <th>Bemerkung / Abweichung</th>
+        <th>Handzeichen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Abweichungen / Arztinformation</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr><td style="width:30%">Festgestellte Abweichung (Wert / Datum)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Arzt informiert am / durch</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Ärztliche Anordnung</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Handzeichen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--warn">
+    <strong>Wichtig:</strong> Werte außerhalb des verordneten Zielbereichs bzw. der
+    Meldegrenzen sind dem verordnenden Arzt unverzüglich zu melden und das weitere Vorgehen
+    abzustimmen.
+  </div>
+</section>
+
+<section class="no-break">
+  <h2>6. Gerätekalibrierung (QB3.6.3)</h2>
+  <div class="hint-box hint-box--info">
+    <strong>Hinweis:</strong> Eingesetzte Mess- und Medizingeräte (Blutdruckmessgerät,
+    Blutzuckermessgerät, Thermometer, Waage) sind regelmäßig auf Funktion und Genauigkeit
+    zu prüfen, zu kalibrieren bzw. einer messtechnischen Kontrolle nach MPBetreibV zu
+    unterziehen und die Nachweise vorzuhalten.
+  </div>
+  <table class="qpr-table">
+    <thead>
+      <tr><th>Gerät</th><th>Letzte Kontrolle / Kalibrierung</th><th>Nächster Termin</th><th>Handzeichen</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>7. Mitgeltende Grundlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">§ 37 SGB V</span><span>Häusliche Krankenpflege als Grundlage der Verordnung</span></li>
+    <li><span class="ref-id">HKP-RL</span><span>Häusliche-Krankenpflege-Richtlinie des G-BA</span></li>
+    <li><span class="ref-id">QB3.6</span><span>Vitalwert- und Blutzuckerkontrolle, Insulingabe</span></li>
+    <li><span class="ref-id">QB3.6.3</span><span>Gerätekalibrierung / messtechnische Kontrolle</span></li>
+    <li><span class="ref-id">MPBetreibV</span><span>Medizinprodukte-Betreiberverordnung</span></li>
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

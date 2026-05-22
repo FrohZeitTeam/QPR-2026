@@ -16,7 +16,7 @@
   <p><strong>{{ org.name }}</strong><br>
   {% if org.address_line %}{{ org.address_line }}<br>{% endif %}
   {% if org.contact_line %}{{ org.contact_line }}<br>{% endif %}
-  IK-Nummer: {{ org.ik or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span><br>
+  IK-Nummer: {{ org.ik or "—" }}<br>
   — nachfolgend „Pflegedienst" / „Betreuungsdienst" genannt —</p>
   <p>und</p>
   <p>
@@ -108,22 +108,44 @@
       <tr><td style="width:40%">Vertragsbeginn</td><td class="doc-meta__placeholder">______________________________</td></tr>
       <tr><td>Vertragslaufzeit</td><td>☐ unbefristet&nbsp;&nbsp; ☐ befristet bis: <span class="doc-meta__placeholder">_______________</span></td></tr>
       <tr>
-        <td>Kündigungsfrist</td>
-        <td class="doc-meta__placeholder">Gemäß § 120 Abs. 2 SGB XI (mind. 12 Wochen bei stationärer Aufnahme; sonst nach Vereinbarung — juristisch zu prüfen)</td>
+        <td>Kündigung durch Pflegebedürftige/n</td>
+        <td>Die/der Pflegebedürftige kann den Vertrag gemäß § 120 Abs. 1 S. 3 SGB XI jederzeit
+            ohne Einhaltung einer Frist kündigen.</td>
+      </tr>
+      <tr>
+        <td>Kündigung durch den Dienst</td>
+        <td class="doc-meta__placeholder">Nach vertraglicher Vereinbarung (Frist / Form einzutragen — juristisch zu prüfen)</td>
       </tr>
     </tbody>
   </table>
+  <div class="hint-box hint-box--warn"><strong>Prüfpunkt § 120 Abs. 1 S. 3 SGB XI:</strong>
+     Das jederzeitige fristlose Kündigungsrecht der/des Pflegebedürftigen darf vertraglich nicht
+     eingeschränkt werden. Kündigungsregelungen zugunsten des Dienstes sind rechtlich zu prüfen.</div>
 </section>
 
 <section>
-  <h2>§ 7 — Datenschutz</h2>
-  <p>Die Verarbeitung personenbezogener Daten erfolgt gemäß der beiliegenden
-     Datenschutzerklärung und den gesetzlichen Regelungen (DSGVO, BDSG, SGB X).
-     Eine gesonderte Einwilligungserklärung ist beigefügt.</p>
+  <h2>§ 7 — Haftung und Datenschutz</h2>
+  <p><strong>Haftung:</strong> Der Dienst haftet für Schäden nach den gesetzlichen Bestimmungen.
+     Eine Haftpflichtversicherung besteht. Konkrete Haftungsregelungen sind einrichtungsspezifisch
+     zu ergänzen und juristisch zu prüfen.</p>
+  <p><strong>Datenschutz:</strong> Die Verarbeitung personenbezogener Daten erfolgt gemäß der
+     beiliegenden Datenschutzerklärung und den gesetzlichen Regelungen (DSGVO, BDSG sowie
+     vorrangig §§ 67 ff. SGB X). Eine gesonderte Einwilligungserklärung für die freiwillige
+     Informationsweitergabe ist beigefügt.</p>
 </section>
 
 <section>
-  <h2>§ 8 — Unterschriften</h2>
+  <h2>§ 8 — Anlagen</h2>
+  <ul>
+    <li>Anlage 1: Leistungsverzeichnis</li>
+    <li>Anlage 2: Aktuelle Vergütungsvereinbarung / Preisliste</li>
+    <li>Anlage 3: Datenschutzerklärung und Einwilligungsdokument</li>
+    <li class="doc-meta__placeholder">Weitere Anlagen (einzutragen)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>§ 9 — Unterschriften</h2>
   <p>Mit den nachfolgenden Unterschriften erkennen beide Parteien den Vertragsinhalt an.</p>
   <div class="hint-box hint-box--warn"><strong>Vor Unterzeichnung:</strong>
      Den vollständigen Vertragstext durch eine rechtlich qualifizierte Person prüfen lassen.</div>

@@ -224,10 +224,16 @@ a {
 }
 
 .doc-header__doc .dok-titel {
-  font-size: 11pt;
+  font-size: 10.5pt;
   font-weight: 700;
   color: var(--qpr-neutral-900);
   margin-bottom: 0.2em;
+  /* Langer Titel soll umbrechen statt abgeschnitten zu werden */
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  overflow: visible;
+  line-height: var(--line-height-tight);
   /* String für @page-Fußzeile */
   string-set: dok-id content();
 }

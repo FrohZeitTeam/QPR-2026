@@ -30,7 +30,7 @@
         <td colspan="4">
           <div class="org-box org-box--leitung">
             <strong>Träger / Geschäftsführung</strong><br>
-            <span class="doc-meta__placeholder">Name Geschäftsführung (einzutragen)</span>
+            {{ org.traeger_name or "Name Geschäftsführung (einzutragen)" }}
           </div>
         </td>
       </tr>
@@ -40,7 +40,7 @@
       <tr>
         <td colspan="4">
           <div class="org-box org-box--leitung">
-            <strong>{{ org.leitung_label }}</strong><br>
+            <strong>{{ org.leitung_label }}</strong> <span style="font-weight:400; font-size:8pt;">(§ 71 Abs. 3 SGB XI)</span><br>
             {{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span>
           </div>
         </td>
@@ -98,7 +98,7 @@
     <tbody>
       <tr>
         <td>{{ org.leitung_label }}</td>
-        <td class="doc-meta__placeholder">Stellvertretende Leitung / Erfahrenste Fachkraft (einzutragen)</td>
+        <td>{{ org.stellv_leitung_name or "(einzutragen)" }}</td>
         <td class="doc-meta__placeholder">Bei Abwesenheit ab dem 1. Tag (einzutragen)</td>
       </tr>
       <tr>

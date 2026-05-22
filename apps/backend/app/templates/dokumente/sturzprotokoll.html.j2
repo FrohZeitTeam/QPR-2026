@@ -1,0 +1,110 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Das Sturz- und Ereignisprotokoll des {{ org.name }} dient der lückenlosen Dokumentation eines
+     Sturzes oder eines vergleichbaren kritischen Ereignisses, der Ursachenanalyse sowie der
+     Ableitung von Präventionsmaßnahmen (QB1.3.4).</p>
+  <div class="hint-box hint-box--warn"><strong>Wichtig:</strong> Dieses Protokoll ist unmittelbar
+     nach dem Ereignis vollständig auszufüllen. Alle dokumentierten Stürze sind systematisch
+     auszuwerten, um wiederkehrende Ursachen zu erkennen und das Risikomanagement anzupassen.</div>
+</section>
+
+<section>
+  <h2>2. Versorgte Person</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Ereignisdaten</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Datum des Ereignisses</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Uhrzeit</td><td class="doc-meta__placeholder">__________ Uhr</td></tr>
+      <tr><td>Ort</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Beobachtet / gemeldet von</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Hergang und Befund</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Hergang des Sturzes / Ereignisses</td><td class="doc-meta__placeholder">______________________________<br>______________________________<br>______________________________</td></tr>
+      <tr><td>Festgestellte Verletzungen</td><td>☐ keine sichtbaren&nbsp;&nbsp; ☐ vorhanden: <span class="doc-meta__placeholder">______________________________</span></td></tr>
+      <tr><td>Zustand / Vitalzeichen der Person</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Sofortmaßnahmen</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Eingeleitete Sofortmaßnahmen</td><td class="doc-meta__placeholder">______________________________<br>______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. Information / Benachrichtigung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Arzt / Notarzt informiert</td><td>☐ ja&nbsp;&nbsp; ☐ nein&nbsp;&nbsp; Uhrzeit: <span class="doc-meta__placeholder">__________</span></td></tr>
+      <tr><td>Angehörige / Bezugsperson informiert</td><td>☐ ja&nbsp;&nbsp; ☐ nein&nbsp;&nbsp; Uhrzeit: <span class="doc-meta__placeholder">__________</span></td></tr>
+      <tr><td>{{ org.leitung_label }} informiert</td><td>☐ ja&nbsp;&nbsp; ☐ nein&nbsp;&nbsp; Uhrzeit: <span class="doc-meta__placeholder">__________</span></td></tr>
+      <tr><td>Einweisung Krankenhaus erforderlich</td><td>☐ ja&nbsp;&nbsp; ☐ nein</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. Ursachenanalyse</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Vermutete / festgestellte Ursachen</td><td class="doc-meta__placeholder">______________________________<br>______________________________</td></tr>
+      <tr><td>Begünstigende Faktoren</td><td>☐ Mobilitätseinschränkung&nbsp;&nbsp; ☐ Medikation&nbsp;&nbsp; ☐ Umgebung/Stolperfalle&nbsp;&nbsp; ☐ Schuhwerk&nbsp;&nbsp; ☐ Kreislauf&nbsp;&nbsp; ☐ Sonstiges: <span class="doc-meta__placeholder">__________</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>8. Abgeleitete Präventionsmaßnahmen</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Maßnahmen zur künftigen Vermeidung</td><td class="doc-meta__placeholder">______________________________<br>______________________________</td></tr>
+      <tr><td>In Pflege-/Betreuungsplanung übernommen</td><td>☐ ja (Datum: <span class="doc-meta__placeholder">__________</span>)&nbsp;&nbsp; ☐ nein</td></tr>
+      <tr><td>Erneute Risikoeinschätzung veranlasst</td><td>☐ ja&nbsp;&nbsp; ☐ nein</td></tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Sämtliche Sturzereignisse werden
+     in festgelegten Intervallen zusammengeführt und systematisch ausgewertet; Erkenntnisse fließen
+     in das einrichtungsweite Risiko- und Qualitätsmanagement ein.</div>
+</section>
+
+<section class="no-break">
+  <h2>9. Unterschrift / Handzeichen</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr>
+        <td style="width:50%"><strong>Protokollierende Pflege-/Betreuungskraft:</strong></td>
+        <td><strong>Kenntnisnahme {{ org.leitung_label }}:</strong></td>
+      </tr>
+      <tr>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+        <td style="height:40px; border-bottom:0.5pt solid #999;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="doc-meta__placeholder">Datum, Handzeichen</td>
+        <td class="doc-meta__placeholder">Datum, Handzeichen</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

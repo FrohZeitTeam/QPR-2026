@@ -1,0 +1,121 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Mit diesem Bogen wird jede freiheitsentziehende Maßnahme (FEM) bei einer durch das
+     {{ org.name }} versorgten Person nachvollziehbar dokumentiert (QB4.3). Jede FEM bedarf
+     einer eigenständigen Rechtsgrundlage; Art, Dauer, Anordnung, Alternativenprüfung und die
+     regelmäßige Überprüfung sind lückenlos festzuhalten.</p>
+  <div class="hint-box hint-box--warn"><strong>Grundsatz:</strong> Eine freiheitsentziehende
+     Maßnahme ohne wirksame Rechtsgrundlage (richterliche Genehmigung nach § 1831 BGB bzw.
+     wirksame Einwilligung) ist unzulässig und stellt eine Freiheitsberaubung (§ 239 StGB) dar.
+     Es gilt der Grundsatz der geringstmöglichen Einschränkung; FEM sind stets letztes Mittel.</div>
+</section>
+
+<section>
+  <h2>2. Betroffene Person</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name / ID der versorgten Person</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Gesetzliche Betreuung vorhanden</td><td>☐ Ja&nbsp;&nbsp; ☐ Nein&nbsp;&nbsp; Betreuer:in / Bevollmächtigte:r: <span class="doc-meta__placeholder">______________________</span></td></tr>
+      <tr><td>Aufgabenkreis umfasst Aufenthaltsbestimmung / FEM</td><td>☐ Ja&nbsp;&nbsp; ☐ Nein&nbsp;&nbsp; ☐ unklar (zu prüfen)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Rechtsgrundlage (§ 1831 BGB)</h2>
+  <p>Maßgebliche Rechtsgrundlage ist <strong>§ 1831 BGB</strong> (in Kraft seit 01.01.2023;
+     ersetzt den bisherigen § 1906a BGB a.&nbsp;F.). Bitte zutreffende Grundlage auswählen und
+     belegen:</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr>
+        <td style="width:55%">☐ <strong>Richterlicher Beschluss</strong> (Genehmigung des Betreuungsgerichts nach § 1831 Abs. 1 i. V. m. § 1831 Abs. 4 BGB)</td>
+        <td>Aktenzeichen / Gericht: <span class="doc-meta__placeholder">__________________</span><br>Befristet bis: <span class="doc-meta__placeholder">__________</span></td>
+      </tr>
+      <tr>
+        <td>☐ <strong>Einwilligung der versorgten Person</strong> (freie, einwilligungsfähige und jederzeit widerrufliche Zustimmung)</td>
+        <td>Einwilligung dokumentiert am: <span class="doc-meta__placeholder">__________</span></td>
+      </tr>
+      <tr>
+        <td>☐ <strong>Einwilligung des Betreuers / Bevollmächtigten</strong> bei fehlender Einwilligungsfähigkeit (genehmigungspflichtig nach § 1831 BGB, sofern regelmäßig oder über längeren Zeitraum)</td>
+        <td>Genehmigung Betreuungsgericht: ☐ liegt vor ☐ beantragt am <span class="doc-meta__placeholder">_______</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--info"><strong>Hinweis:</strong> Eine ärztliche Anordnung ersetzt
+     nicht die erforderliche richterliche Genehmigung bzw. wirksame Einwilligung. Bei Gefahr im
+     Verzug ist die Maßnahme unverzüglich nachträglich zu legitimieren und zu dokumentieren.</div>
+</section>
+
+<section>
+  <h2>4. Art und Umfang der Maßnahme</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Art der FEM</td><td>☐ Bettgitter&nbsp;&nbsp; ☐ Bauchgurt / Fixierung&nbsp;&nbsp; ☐ Sitzhose / Therapietisch&nbsp;&nbsp; ☐ abgeschlossene Tür&nbsp;&nbsp; ☐ sedierende Medikation&nbsp;&nbsp; ☐ Sonstige: <span class="doc-meta__placeholder">__________</span></td></tr>
+      <tr><td>Beginn (Datum / Uhrzeit)</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Voraussichtliches / tatsächliches Ende</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Anordnende Person</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Begründung / akute Gefährdungslage</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Alternativenprüfung (Pflichtfeld)</h2>
+  <p>Vor jeder FEM ist verpflichtend zu prüfen, ob mildere, weniger eingreifende Mittel das Ziel
+     erreichen (Grundsatz der geringstmöglichen Einschränkung). Geprüfte Alternativen:</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:55%">Niedrigflurbett / Bodenmatratze geprüft</td><td>☐ ja, eingesetzt&nbsp; ☐ ja, ungeeignet&nbsp; ☐ nein</td></tr>
+      <tr><td>Sturzprophylaxe / Hüftprotektoren geprüft</td><td>☐ ja, eingesetzt&nbsp; ☐ ja, ungeeignet&nbsp; ☐ nein</td></tr>
+      <tr><td>Sensormatte / Bewegungsmelder geprüft</td><td>☐ ja, eingesetzt&nbsp; ☐ ja, ungeeignet&nbsp; ☐ nein</td></tr>
+      <tr><td>Tagesstrukturierung / Beschäftigung / Begleitung geprüft</td><td>☐ ja, eingesetzt&nbsp; ☐ ja, ungeeignet&nbsp; ☐ nein</td></tr>
+      <tr><td>Medikamentenüberprüfung veranlasst</td><td>☐ ja&nbsp; ☐ nein</td></tr>
+      <tr><td>Weitere geprüfte Alternativen</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Ergebnis der Alternativenprüfung (Begründung, warum FEM erforderlich):</strong></p>
+  <div style="border:0.5pt solid #999; min-height:60px;">&nbsp;</div>
+</section>
+
+<section class="no-break">
+  <h2>6. Regelmäßige Überprüfung der Erforderlichkeit</h2>
+  <p>Die Fortdauer jeder FEM ist regelmäßig auf Notwendigkeit zu überprüfen; das Ergebnis ist
+     mit Handzeichen zu dokumentieren.</p>
+  <table class="qpr-table">
+    <thead>
+      <tr><th>Datum / Uhrzeit</th><th>Ergebnis (FEM weiter erforderlich?)</th><th>Bemerkung / Anpassung</th><th>Handzeichen</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td>☐ ja ☐ nein</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td>☐ ja ☐ nein</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td>☐ ja ☐ nein</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td>☐ ja ☐ nein</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td>☐ ja ☐ nein</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. Beendigung der Maßnahme</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Beendet am (Datum / Uhrzeit)</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Grund der Beendigung</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Beendet durch</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>8. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB4.3 Umgang mit freiheitsentziehenden Maßnahmen</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 1831 BGB (seit 01.01.2023; zuvor § 1906a BGB a.&nbsp;F.); §§ 239, 1814 ff. BGB</span></li>
+    <li><span class="ref-id">Intern</span><span>Gewaltschutzkonzept, Verfahrensanweisung FEM, Pflege-/Betreuungsdokumentation</span></li>
+  </ul>
+</section>
+{% endblock %}

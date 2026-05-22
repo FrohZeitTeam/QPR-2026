@@ -208,8 +208,10 @@ REGISTRY: list[TemplateDef] = [
                     "Schreibe einen Leitbild-Absatz für das Gewaltschutzkonzept des ambulanten "
                     "Pflege-/Betreuungsdienstes '{org_name}'. "
                     "Betone die Würde und Selbstbestimmung betreuter Personen, Null-Toleranz gegenüber "
-                    "Gewalt und die Verantwortung der {leitung_label}. "
-                    "Etwa 3–4 Sätze."
+                    "Gewalt sowie das Recht auf Freiheit und körperliche Unversehrtheit. "
+                    "Beziehe freiheitsentziehende Maßnahmen (FEM) als nur unter strenger rechtlicher "
+                    "Prüfung (§ 1831 BGB) zulässige Ausnahme ein und nenne die Verantwortung der "
+                    "{leitung_label}. Etwa 4–5 Sätze."
                 ),
             },
             {
@@ -218,15 +220,20 @@ REGISTRY: list[TemplateDef] = [
                     "Beschreibe Präventionsmaßnahmen gegen Gewalt im ambulanten Pflegedienst '{org_name}' "
                     "(Prüfteil {pruefteil}). "
                     "Themen: Personalauswahl, Einarbeitung, Supervision, Fallbesprechungen, "
-                    "Deeskalationsschulung. Etwa 4–5 Sätze."
+                    "Deeskalationsschulung. Berücksichtige ambulanzspezifische Gefährdungen: Übergriffe "
+                    "betreuter Personen auf Mitarbeitende (z. B. bei Demenz), Gewalt durch Angehörige "
+                    "sowie die Isolation der Mitarbeitenden im Einzeleinsatz. Etwa 5–6 Sätze."
                 ),
             },
             {
                 "key": "meldekette",
                 "prompt": (
                     "Beschreibe das Meldeverfahren bei Verdacht auf Gewalt im ambulanten Dienst '{org_name}'. "
-                    "Nenne die Schritte: Wahrnehmen, Dokumentieren, Melden an {leitung_label}, "
-                    "externe Beratung, ggf. Behörden. Etwa 3–4 Sätze."
+                    "Nenne die Schritte: Wahrnehmen, Dokumentieren, Melden an {leitung_label}, externe "
+                    "Beratung sowie die konkreten externen Stellen (Polizei bei strafrechtlich relevantem "
+                    "Sachverhalt nach §§ 223 ff. StGB, Betreuungsgericht, zuständige Aufsichtsbehörde). "
+                    "Nenne ausdrücklich die Meldepflicht gegenüber Kostenträger/Aufsicht nach § 47 SGB XI "
+                    "Abs. 3. Etwa 4–5 Sätze."
                 ),
             },
             {
@@ -234,8 +241,19 @@ REGISTRY: list[TemplateDef] = [
                 "prompt": (
                     "Beschreibe das Schulungskonzept zum Gewaltschutz für Mitarbeitende des "
                     "ambulanten Dienstes '{org_name}'. "
-                    "Inhalte: Pflichtschulungen, Deeskalation, Erkennen von Warnsignalen, "
+                    "Inhalte: Pflichtschulungen mit Frequenz (mind. jährlich) und Nachweisführung "
+                    "(Teilnehmer-/Unterschriftenliste), Deeskalation, Erkennen von Warnsignalen, "
                     "Dokumentationspflichten. Etwa 3–4 Sätze."
+                ),
+            },
+            {
+                "key": "aufarbeitung",
+                "prompt": (
+                    "Beschreibe das Nachsorge- und Aufarbeitungsverfahren nach einem Gewaltvorfall im "
+                    "ambulanten Dienst '{org_name}'. Themen: Unterstützungsangebote für betroffene "
+                    "betreute Personen, psychosoziale Nachsorge/Supervision für betroffene Mitarbeitende, "
+                    "strukturierte Fallauswertung im Team, Ableitung von Verbesserungsmaßnahmen sowie "
+                    "Dokumentations- und ggf. Meldepflichten. Etwa 4–5 Sätze."
                 ),
             },
         ],
@@ -259,17 +277,20 @@ REGISTRY: list[TemplateDef] = [
                 "prompt": (
                     "Beschreibe Zweck und Ziel der Verfahrensanweisung zum Thema '{thema}' "
                     "für den ambulanten Pflege-/Betreuungsdienst '{org_name}' (Prüfteil {pruefteil}). "
-                    "Warum ist das Verfahren wichtig? Welche gesetzlichen/normativen Anforderungen "
-                    "werden erfüllt? Etwa 3–4 Sätze."
+                    "Nenne konkrete, für genau dieses Thema einschlägige Rechtsgrundlagen oder anerkannte "
+                    "Leitlinien/Expertenstandards (z. B. DNQP-Expertenstandards bei Pflegethemen). "
+                    "Weise darauf hin, dass die rechtliche Aktualität einrichtungsspezifisch zu prüfen ist. "
+                    "Etwa 3–4 Sätze."
                 ),
             },
             {
                 "key": "vorgehen",
                 "prompt": (
-                    "Beschreibe das allgemeine Vorgehen der Verfahrensanweisung '{thema}' "
-                    "im ambulanten Dienst '{org_name}'. "
-                    "Nenne die wichtigsten Prozessschritte in sachlicher, handlungsorientierter Sprache. "
-                    "Etwa 5–7 Sätze."
+                    "Beschreibe das konkrete Vorgehen der Verfahrensanweisung '{thema}' im ambulanten "
+                    "Dienst '{org_name}' in handlungsorientierten Einzelschritten, die für genau dieses "
+                    "Thema fachlich korrekt sind (z. B. bei Medikamentenvergabe die 5-R-Regel, bei "
+                    "Wundversorgung das Asepsis-Prinzip). Nenne typische Risiken und Sicherheitshinweise "
+                    "sowie die jeweils erforderliche Dokumentation. Etwa 6–8 Sätze."
                 ),
             },
             {
@@ -301,7 +322,10 @@ REGISTRY: list[TemplateDef] = [
                     "Pflege-/Betreuungsdienst '{org_name}'. "
                     "Erläutere: Zweckbindung, Datensparsamkeit, Speicherbegrenzung, Integrität, "
                     "Vertraulichkeit und Rechenschaftspflicht in der Praxis des Dienstes. "
-                    "Etwa 4–5 Sätze."
+                    "Beachte, dass für Sozialdaten das SGB X (§§ 67 ff.) als spezielleres Recht vorrangig "
+                    "gilt. Formuliere ohne konkrete Jahresangaben zur Speicherdauer — diese sind "
+                    "einrichtungsspezifisch und juristisch zu prüfen; weise auf gesetzliche "
+                    "Aufbewahrungsfristen (z. B. § 147 AO) hin. Etwa 4–5 Sätze."
                 ),
             },
             {
@@ -309,8 +333,20 @@ REGISTRY: list[TemplateDef] = [
                 "prompt": (
                     "Erkläre die Rechte betroffener Personen (Betreute, Mitarbeitende) nach DSGVO "
                     "für den ambulanten Dienst '{org_name}'. "
-                    "Nenne: Auskunftsrecht, Berichtigungsrecht, Recht auf Löschung, "
-                    "Widerspruchsrecht und das Verfahren zur Geltendmachung. Etwa 4–5 Sätze."
+                    "Nenne: Auskunftsrecht, Berichtigungsrecht, Recht auf Löschung, Widerspruchsrecht "
+                    "und das konkrete Verfahren zur Geltendmachung. Nenne als Ansprechpartner die "
+                    "{leitung_label} sowie die Kontaktmöglichkeit über den/die Datenschutzbeauftragte/n. "
+                    "Etwa 4–5 Sätze."
+                ),
+            },
+            {
+                "key": "datenpannen",
+                "prompt": (
+                    "Beschreibe das Vorgehen bei Datenschutzverletzungen (Art. 33/34 DSGVO) im ambulanten "
+                    "Dienst '{org_name}'. Nenne: Erkennen und internes Melden, die 72-Stunden-Frist zur "
+                    "Meldung an die Aufsichtsbehörde, die Kriterien für eine Benachrichtigung der "
+                    "Betroffenen (Art. 34 DSGVO) sowie die interne Dokumentationspflicht (Art. 33 Abs. 5 "
+                    "DSGVO). Etwa 4–5 Sätze."
                 ),
             },
         ],
@@ -340,8 +376,20 @@ REGISTRY: list[TemplateDef] = [
                 "prompt": (
                     "Schreibe eine sachliche Organisationsbeschreibung für das QM-Handbuch des "
                     "ambulanten Dienstes '{org_name}' (Prüfteil {pruefteil}). "
-                    "Inhalt: Art des Dienstes, Versorgungsgebiet (Platzhalter), Leistungsspektrum, "
-                    "Zielgruppe. Etwa 3–5 Sätze."
+                    "Inhalt: Art des Dienstes, Versorgungsgebiet ('{versorgungsgebiet}'), "
+                    "Leistungsspektrum ('{leistungsspektrum}'), Zielgruppe. Falls Versorgungsgebiet oder "
+                    "Leistungsspektrum leer sind, verwende den deutlich markierten Platzhalter "
+                    "[bitte ergänzen] statt zu erfinden. Etwa 3–5 Sätze."
+                ),
+            },
+            {
+                "key": "managementbewertung",
+                "prompt": (
+                    "Beschreibe das Element der Managementbewertung und kontinuierlichen Verbesserung "
+                    "(PDCA-Zyklus) im QM-System des ambulanten Dienstes '{org_name}'. "
+                    "Themen: jährliche Analyse der Qualitätsdaten durch die {leitung_label}, Auswertung "
+                    "von Beschwerden, Fehlern und Audits, Ableitung und Nachverfolgung von "
+                    "Verbesserungsmaßnahmen. Etwa 4–5 Sätze."
                 ),
             },
         ],
@@ -362,8 +410,10 @@ REGISTRY: list[TemplateDef] = [
                 "prompt": (
                     "Beschreibe die Ziele des Risikomanagements für den ambulanten "
                     "Pflege-/Betreuungsdienst '{org_name}' (Prüfteil {pruefteil}). "
-                    "Schwerpunkte: Patientensicherheit, Haftungsminimierung, lernende Organisation, "
-                    "kontinuierliche Verbesserung. Etwa 4–5 Sätze."
+                    "Stelle die Patientensicherheit als primäres Ziel heraus; rechtliche Absicherung "
+                    "ergibt sich als Folge konsequenter Patientensicherheit. Weitere Schwerpunkte: "
+                    "lernende Organisation und kontinuierliche Verbesserung. Nenne als normative Basis "
+                    "§§ 112/113 SGB XI und die DNQP-Expertenstandards. Etwa 4–5 Sätze."
                 ),
             },
             {
@@ -371,8 +421,9 @@ REGISTRY: list[TemplateDef] = [
                 "prompt": (
                     "Erkläre das Konzept des Kritischen Incident Reporting System (CIRS) für den "
                     "ambulanten Dienst '{org_name}'. "
-                    "Nenne: Zweck, Prinzip der Sanktionsfreiheit, anonyme Meldung, Lerneffekte. "
-                    "Etwa 3–4 Sätze."
+                    "Nenne: Zweck, Prinzip der Sanktionsfreiheit, anonyme Meldung, Lerneffekte sowie "
+                    "die Möglichkeit überregionaler anonymer CIRS-Meldeplattformen für die ambulante "
+                    "Pflege. Etwa 3–4 Sätze."
                 ),
             },
             {
@@ -385,6 +436,122 @@ REGISTRY: list[TemplateDef] = [
                 ),
             },
         ],
+    ),
+
+    # ── Phase 3: Praxisnachweis-Blankoformulare (TEMPLATE, kein KI) ─────────
+    # QB1 — Risiko/Anamnese/Ereignis
+    TemplateDef(
+        id="risikoassessment_bogen", title="Risikoassessment-Bogen",
+        doc_type="sonstiges", qb_key="QB1", template="risikoassessment_bogen.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Sammelbogen für Sturz-, Dekubitus-, Ernährungs- und Schmerzrisiko (QB1.2).",
+        type_label="Assessment / Risikoerfassung",
+        extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+    ),
+    TemplateDef(
+        id="pflegeanamnese", title="Pflege-/Betreuungsanamnese",
+        doc_type="sonstiges", qb_key="QB1", template="pflegeanamnese.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Anamnese inkl. Biographie und Präferenzen der versorgten Person (QB1.1/1.4).",
+        type_label="Formular / Anamnese",
+    ),
+    TemplateDef(
+        id="sturzprotokoll", title="Sturz- und Ereignisprotokoll",
+        doc_type="sonstiges", qb_key="QB1", template="sturzprotokoll.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Protokoll zur Dokumentation und Analyse von Stürzen/Zwischenfällen (QB1.3.4).",
+        type_label="Protokoll / Ereignis",
+    ),
+    # QB2 — Planung & Leistungsnachweis
+    TemplateDef(
+        id="pflegeplanung", title="Pflege-/Betreuungsplanung",
+        doc_type="pflegekonzept", qb_key="QB2", template="pflegeplanung.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Pflege-/Betreuungsplan im PESR-Schema mit Zielen und Maßnahmen (QB1.4/QB2).",
+        type_label="Plan / Pflegeplanung",
+    ),
+    TemplateDef(
+        id="leistungsnachweis", title="Leistungsnachweis",
+        doc_type="sonstiges", qb_key="QB2", template="leistungsnachweis.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Raster zum täglichen Abzeichnen vereinbarter Leistungen (QB2).",
+        type_label="Nachweis / Leistungen",
+    ),
+    # QB3 — Behandlungspflege-Nachweise
+    TemplateDef(
+        id="medikamentenplan", title="Medikamentenplan",
+        doc_type="sonstiges", qb_key="QB3", template="medikamentenplan.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Medikationsdokumentation inkl. Gabe-Abzeichnung (QB3.1).",
+        type_label="Nachweis / Medikation",
+    ),
+    TemplateDef(
+        id="wunddokumentation", title="Wunddokumentation",
+        doc_type="sonstiges", qb_key="QB3", template="wunddokumentation.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Wunddokumentationsblatt mit Wundstatus und Verlauf (QB3.2).",
+        type_label="Nachweis / Wundversorgung",
+    ),
+    TemplateDef(
+        id="schmerzprotokoll", title="Schmerzprotokoll",
+        doc_type="sonstiges", qb_key="QB3", template="schmerzprotokoll.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Schmerzassessment und -verlauf (NRS/BESD) mit Maßnahmen (QB3.3).",
+        type_label="Protokoll / Schmerz",
+    ),
+    TemplateDef(
+        id="vitalwertprotokoll", title="Vitalwert- und Blutzuckerprotokoll",
+        doc_type="sonstiges", qb_key="QB3", template="vitalwertprotokoll.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Protokoll für Vitalzeichen und Blutzuckermessungen (QB3.6).",
+        type_label="Protokoll / Vitalwerte",
+    ),
+    # QB4 — FEM & Meldewesen
+    TemplateDef(
+        id="fem_dokumentation", title="Dokumentation freiheitsentziehender Maßnahmen",
+        doc_type="sonstiges", qb_key="QB4", template="fem_dokumentation.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-FEM-Doku: Rechtsgrundlage (§ 1831 BGB), Alternativprüfung, Überprüfung (QB4.3).",
+        type_label="Nachweis / FEM",
+    ),
+    TemplateDef(
+        id="meldeprotokoll_gewalt", title="Meldeprotokoll Gewalt-/Vernachlässigungsverdacht",
+        doc_type="sonstiges", qb_key="QB4", template="meldeprotokoll_gewalt.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Meldeprotokoll für Verdachtsfälle inkl. Meldekette (QB4.2.3).",
+        type_label="Protokoll / Meldung",
+    ),
+    # QB5 — Organisation
+    TemplateDef(
+        id="dienst_tourenplan", title="Dienst- und Tourenplan",
+        doc_type="dienstplan", qb_key="QB5", template="dienst_tourenplan.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Dienst-/Tourenplan inkl. Qualifikations- und Vertretungshinweis (QB5.5).",
+        type_label="Plan / Dienst- und Tourenplanung",
+        extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+    ),
+    TemplateDef(
+        id="fortbildungsnachweis_register", title="Fortbildungsnachweis-Register",
+        doc_type="fortbildungsnachweis", qb_key="QB5", template="fortbildungsnachweis_register.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Teilnehmer-/Nachweisregister für durchgeführte Fortbildungen (QB5.2.3).",
+        type_label="Nachweis / Fortbildung",
+        extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+    ),
+    TemplateDef(
+        id="cirs_meldebogen", title="CIRS-Meldebogen",
+        doc_type="risikomanagement", qb_key="QB5", template="cirs_meldebogen.html.j2",
+        classification="TEMPLATE",
+        description="Blanko-Meldebogen für kritische Ereignisse/Beinahe-Fehler (CIRS, QB5.6.3).",
+        type_label="Formular / CIRS",
+    ),
+    TemplateDef(
+        id="einarbeitungskonzept", title="Einarbeitungskonzept",
+        doc_type="sonstiges", qb_key="QB5", template="einarbeitungskonzept.html.j2",
+        classification="TEMPLATE",
+        description="Strukturiertes Einarbeitungskonzept mit Checkliste und Zeitplan (QB5.2.4).",
+        type_label="Konzept / Einarbeitung",
+        extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
     ),
 ]
 
@@ -431,14 +598,39 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None) -> dict:
     leitung_name_resolved = extra.get("leitung_name") or getattr(org, "leitung_name", None)
     leitung_qualifikation_resolved = getattr(org, "leitung_qualifikation", None)
 
+    def _g(attr: str) -> str | None:
+        """Org-Attribut lesen; extra überschreibt DB (Abwärtskompatibilität)."""
+        return extra.get(attr) or getattr(org, attr, None)
+
     org_ctx = {
         "name": org.name,
+        "legal_name": getattr(org, "legal_name", None),
+        "rechtsform": getattr(org, "rechtsform", None),
         "ik": org.ik_number,
         "address_line": address_line,
+        "street": org.street,
+        "postal_code": org.postal_code,
+        "city": org.city,
         "contact_line": contact_line,
+        "phone": getattr(org, "phone", None),
+        "website": getattr(org, "website", None),
         "leitung_label": leitung_label,
         "leitung_name": leitung_name_resolved,
         "leitung_qualifikation": leitung_qualifikation_resolved,
+        "leitung_mobil": _g("leitung_mobil"),
+        # Funktionsträger
+        "traeger_name": _g("traeger_name") or getattr(org, "manager_name", None),
+        "manager_name": getattr(org, "manager_name", None),
+        "stellv_leitung_name": _g("stellv_leitung_name"),
+        "stellv_leitung_qualifikation": _g("stellv_leitung_qualifikation"),
+        "hygiene_beauftragter": _g("hygiene_beauftragter"),
+        "qmb_name": _g("qmb_name"),
+        "dsb_name": getattr(org, "dsb_name", None),
+        "dsb_contact": getattr(org, "dsb_contact", None),
+        # Versorgungsprofil
+        "versorgungsgebiet": _g("versorgungsgebiet"),
+        "leistungsspektrum": _g("leistungsspektrum"),
+        "pflegesoftware": _g("pflegesoftware"),
         "pruefteil": org.pruefteil,
     }
     doc_ctx = {
@@ -457,13 +649,22 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None) -> dict:
     if tdef.classification in ("HYBRID", "KI"):
         ki_ctx: dict[str, str] = {}
 
-        # Org-Kontext für Prompt-Interpolation (flat dict)
+        # Org-Kontext für Prompt-Interpolation (flat dict). Leere Werte als ""
+        # damit str.format_map keinen KeyError wirft und Prompts sauber bleiben.
         org_flat = {
             "org_name": org.name,
             "leitung_label": leitung_label,
             "pruefteil": org.pruefteil,
             "doc_title": tdef.title,
             "thema": extra.get("thema", ""),
+            "rechtsform": getattr(org, "rechtsform", "") or "",
+            "city": org.city or "",
+            "dsb_name": getattr(org, "dsb_name", "") or "",
+            "dsb_contact": getattr(org, "dsb_contact", "") or "",
+            "qmb_name": (org_ctx.get("qmb_name") or "") if org_ctx.get("qmb_name") else "",
+            "versorgungsgebiet": org_ctx.get("versorgungsgebiet") or "",
+            "leistungsspektrum": org_ctx.get("leistungsspektrum") or "",
+            "pflegesoftware": org_ctx.get("pflegesoftware") or "",
         }
         # extra-Felder auch durchreichen
         org_flat.update({k: v for k, v in extra.items() if isinstance(v, str)})
@@ -714,7 +915,10 @@ def generate_and_store(
     # Quota prüfen (generierte PDFs zählen mit)
     _check_quota(db, org_id, new_size=len(pdf_bytes))
 
-    filename = f"{tdef.title.replace(' ', '_')}_Entwurf.pdf"
+    # Dateinamen-Sanitizing: Slash/Backslash würden im ZIP einen Phantom-
+    # Unterordner erzeugen (z. B. "Stammblatt / Notfalldatenblatt").
+    _safe_title = tdef.title.replace(" ", "_").replace("/", "-").replace("\\", "-")
+    filename = f"{_safe_title}_Entwurf.pdf"
     storage_key, sha256, size = document_storage.save(org_id, filename, pdf_bytes)
 
     doc = document_repository.create(

@@ -1,0 +1,113 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+{% if pruefteil == "1b" %}
+<section>
+  <h2>1. Hinweis zur Anwendbarkeit</h2>
+  <div class="hint-box hint-box--info">
+    <strong>Prüfteil 1b (Betreuungsdienst):</strong><br>
+    Das pflegerische Schmerzmanagement im Rahmen der ärztlich verordneten Behandlungspflege
+    (QB3.3, § 37 SGB V, HKP-Richtlinie des G-BA) ist ausschließlich für ambulante
+    Pflegedienste gemäß § 71 Abs. 1 SGB XI (Prüfteil 1a) einschlägig.
+    Betreuungsdienste nach § 71 Abs. 1a SGB XI erbringen keine Behandlungspflege im Sinne des SGB V.<br><br>
+    Dieses Dokument ist für den Betreuungsdienst {{ org.name }} <strong>in der Regel nicht zutreffend.</strong>
+  </div>
+</section>
+{% else %}
+<section>
+  <h2>1. Zweck und Grundlage</h2>
+  <p>Dieses Schmerzprotokoll des {{ org.name }} dient der systematischen Erfassung,
+     Verlaufsbeobachtung und Bewertung von Schmerzen im Rahmen der ärztlich verordneten
+     Versorgung (QB3.3). Grundlage ist die ärztliche Verordnung nach § 37 SGB V /
+     HKP-Richtlinie des G-BA. Die fachliche Ausrichtung folgt dem
+     DNQP-Expertenstandard „Schmerzmanagement in der Pflege“.</p>
+  <div class="hint-box hint-box--info">
+    <strong>Hinweis:</strong> Das Protokoll ist je versorgter Person zu führen. Die
+    Schmerzeinschätzung erfolgt mit einem geeigneten, einheitlich verwendeten
+    Assessment-Instrument.
+  </div>
+</section>
+
+<section>
+  <h2>2. Versorgte Person und Verordnung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verordnender Arzt / Ärztin</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Schmerzrelevante Diagnose</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Verwendetes Assessment-Instrument</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr>
+        <td style="width:30%">Eingesetztes Instrument</td>
+        <td>
+          <span class="doc-meta__placeholder">[ ]</span> NRS (Numerische Rating-Skala 0–10)&nbsp;&nbsp;
+          <span class="doc-meta__placeholder">[ ]</span> VRS (Verbale Rating-Skala)&nbsp;&nbsp;
+          <span class="doc-meta__placeholder">[ ]</span> BESD (Beurteilung von Schmerzen bei Demenz)
+        </td>
+      </tr>
+      <tr><td>Begründung der Auswahl</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8pt; color:#666;">Bei Menschen mit kognitiven Einschränkungen /
+     fehlender verbaler Auskunftsfähigkeit ist ein Fremdeinschätzungsinstrument (z. B. BESD) zu wählen.</p>
+</section>
+
+<section>
+  <h2>4. Verlaufsprotokoll</h2>
+  <table class="qpr-table" style="font-size:8pt;">
+    <thead>
+      <tr>
+        <th>Datum / Zeit</th>
+        <th>Schmerzscore</th>
+        <th>Lokalisation</th>
+        <th>Maßnahme medikamentös</th>
+        <th>Maßnahme nicht-medikamentös</th>
+        <th>Wirksamkeit</th>
+        <th>Handzeichen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Arztinformation bei unzureichender Wirkung</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr><td style="width:30%">Beobachtung (unzureichende Schmerzlinderung)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Arzt informiert am / durch</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Ärztliche Anordnung / Anpassung</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Handzeichen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--warn">
+    <strong>Wichtig:</strong> Bei unzureichender Wirkung der angeordneten Schmerztherapie,
+    neu auftretenden oder sich verstärkenden Schmerzen ist der verordnende Arzt unverzüglich
+    zu informieren. Eine eigenmächtige Anpassung der Schmerzmedikation ist unzulässig.
+  </div>
+</section>
+
+<section class="no-break">
+  <h2>6. Mitgeltende Grundlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">§ 37 SGB V</span><span>Häusliche Krankenpflege als Grundlage der Verordnung</span></li>
+    <li><span class="ref-id">HKP-RL</span><span>Häusliche-Krankenpflege-Richtlinie des G-BA</span></li>
+    <li><span class="ref-id">QB3.3</span><span>Schmerzmanagement</span></li>
+    <li><span class="ref-id">DNQP</span><span>Expertenstandard „Schmerzmanagement in der Pflege“</span></li>
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

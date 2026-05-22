@@ -279,6 +279,31 @@ class TestMappe:
         # QB1-Ordner muss existieren
         assert any("QB1_Allgemeine_und_risikobezogene_Aspekte/" in n for n in names), names
 
+    def test_mappe_zip_contains_checklist(self, client, onboarded_org):
+        """Mappe enthält die Checkliste der offenen Punkte."""
+        resp = client.post("/api/documents/mappe.zip", json={})
+        assert resp.status_code == 200
+        with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
+            names = zf.namelist()
+        assert "00_Checkliste_Offene_Punkte.pdf" in names
+
+    def test_mappe_zip_slash_in_filename_no_phantom_folder(self, client, onboarded_org):
+        """Regression: Slash im Dateinamen darf KEINEN Phantom-Unterordner erzeugen."""
+        _upload(client, data=b"slash test", qb_key="QB1", doc_type="sonstiges",
+                title="Stammblatt / Notfalldatenblatt",
+                filename="Stammblatt / Notfalldatenblatt.pdf")
+
+        resp = client.post("/api/documents/mappe.zip", json={})
+        assert resp.status_code == 200
+        with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
+            names = zf.namelist()
+
+        # Genau eine Pfadebene unter dem QB-Ordner (Ordner/Datei) — kein "/" mehr im Dateinamen
+        qb_entries = [n for n in names if n.startswith("QB1_")]
+        assert qb_entries, names
+        for n in qb_entries:
+            assert n.count("/") == 1, f"Phantom-Unterordner: {n}"
+
     def test_mappe_zip_no_qb_folder(self, client, onboarded_org):
         """Dokument ohne QB-Key landet in 00_Ohne_Zuordnung/."""
         _upload(client, data=b"keine qb", doc_type="sonstiges",

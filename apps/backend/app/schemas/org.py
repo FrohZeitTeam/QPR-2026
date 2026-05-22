@@ -45,6 +45,17 @@ class OrgResponse(BaseModel):
     billing_email: str | None = None
     billing_address: str | None = None
 
+    # Funktionsträger & Versorgungsprofil
+    traeger_name: str | None = None
+    leitung_mobil: str | None = None
+    stellv_leitung_name: str | None = None
+    stellv_leitung_qualifikation: str | None = None
+    hygiene_beauftragter: str | None = None
+    qmb_name: str | None = None
+    versorgungsgebiet: str | None = None
+    leistungsspektrum: str | None = None
+    pflegesoftware: str | None = None
+
     # Agreements-Status
     avv_accepted: bool = False
 
@@ -79,6 +90,17 @@ class OrgUpdateRequest(BaseModel):
     website: str | None = Field(default=None, max_length=255)
     billing_email: str | None = Field(default=None, max_length=255)
     billing_address: str | None = Field(default=None, max_length=500)
+
+    # Funktionsträger & Versorgungsprofil
+    traeger_name: str | None = Field(default=None, max_length=255)
+    leitung_mobil: str | None = Field(default=None, max_length=50)
+    stellv_leitung_name: str | None = Field(default=None, max_length=255)
+    stellv_leitung_qualifikation: str | None = Field(default=None, max_length=255)
+    hygiene_beauftragter: str | None = Field(default=None, max_length=255)
+    qmb_name: str | None = Field(default=None, max_length=255)
+    versorgungsgebiet: str | None = Field(default=None, max_length=500)
+    leistungsspektrum: str | None = Field(default=None, max_length=1000)
+    pflegesoftware: str | None = Field(default=None, max_length=255)
 
 
 class MemberInviteRequest(BaseModel):

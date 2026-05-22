@@ -40,6 +40,17 @@ class Organization(Base):
     billing_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
     billing_address: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
+    # ── Funktionsträger & Versorgungsprofil (für Dokumentengenerierung) ──────
+    traeger_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    leitung_mobil: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    stellv_leitung_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    stellv_leitung_qualifikation: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    hygiene_beauftragter: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    qmb_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    versorgungsgebiet: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    leistungsspektrum: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    pflegesoftware: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
     subscription_tier: Mapped[str] = mapped_column(
         String(20), default="pilot", nullable=False
     )

@@ -35,6 +35,71 @@ _QB_FOLDER: dict[str, str] = {
 }
 _NO_QB_FOLDER = "00_Ohne_Zuordnung"
 
+# Lesbare QB-Titel (für Deckblatt / Checkliste)
+_QB_TITLE: dict[str, str] = {
+    "QB1": "Allgemeine und risikobezogene Aspekte",
+    "QB2": "Individuell vereinbarte Leistungen",
+    "QB3": "Ärztlich verordnete Maßnahmen",
+    "QB4": "Weitere personenbezogene Aspekte",
+    "QB5": "Organisatorische und einrichtungsbezogene Aspekte",
+}
+
+# doc_type-Rohwert → Klartextbezeichnung (Inhaltsverzeichnis)
+_DOC_TYPE_LABELS: dict[str, str] = {
+    "qm_handbuch": "QM-Handbuch",
+    "hygieneplan": "Hygiene / Plan",
+    "dienstplan": "Dienst-/Tourenplan",
+    "fortbildungsnachweis": "Fortbildung / Nachweis",
+    "pflegevertrag": "Vertrag",
+    "pflegekonzept": "Konzept",
+    "beschwerdemanagement": "Beschwerdemanagement",
+    "risikomanagement": "Risikomanagement",
+    "sonstiges": "Formular / Nachweis",
+}
+
+# Prüfteil-Vollbezeichnung
+_PRUEFTEIL_LABEL: dict[str, str] = {
+    "1a": "Teil 1a — Ambulanter Pflegedienst (§ 71 Abs. 1 SGB XI)",
+    "1b": "Teil 1b — Ambulanter Betreuungsdienst (§ 71 Abs. 1a SGB XI)",
+}
+
+# Erwartete Qualitätsbereiche je Prüfteil (1b kennt KEINEN QB3)
+_EXPECTED_QBS: dict[str, list[str]] = {
+    "1a": ["QB1", "QB2", "QB3", "QB4", "QB5"],
+    "1b": ["QB1", "QB2", "QB4", "QB5"],
+}
+
+# Selbst zu führende Praxisnachweise je QB (vom Dienst aus dem Echtbetrieb
+# beizubringen — werden NICHT generiert). Grundlage für die Lücken-Checkliste.
+_PRAXISNACHWEISE: dict[str, list[str]] = {
+    "QB1": [
+        "Pflege-/Betreuungsanamnese inkl. Biographiebogen (ausgefüllt)",
+        "Risikoassessments (Sturz, Dekubitus, Ernährung, Schmerz)",
+        "Sturz-/Ereignisprotokolle aus dem laufenden Betrieb",
+    ],
+    "QB2": [
+        "Individuelle Pflege-/Betreuungsplanung je versorgter Person",
+        "Tägliche Leistungsnachweise (abgezeichnet)",
+    ],
+    "QB3": [
+        "Medikamentenplan / Medikationsdokumentation",
+        "Wunddokumentation inkl. Verlauf",
+        "Schmerz-, Vitalwert- und Behandlungspflegeprotokolle",
+        "Aktuelle ärztliche Verordnungen",
+    ],
+    "QB4": [
+        "FEM-Dokumentation inkl. richterlichem Beschluss / Einwilligung",
+        "Meldeprotokolle bei Gewalt-/Vernachlässigungsverdacht",
+        "Schulungsnachweise Gewaltprävention (Teilnehmerlisten)",
+    ],
+    "QB5": [
+        "Dienst- und Tourenpläne",
+        "Personalakten mit Qualifikationsnachweisen",
+        "Fortbildungsnachweise / Teilnehmerlisten",
+        "Audit-/Qualitätszirkel-Protokolle",
+    ],
+}
+
 PAGE_W, PAGE_H = A4
 MARGIN_LEFT = 2.5 * cm
 MARGIN_RIGHT = 2.5 * cm
@@ -80,6 +145,7 @@ def _build_cover_pdf(
     pruefteil: str,
     docs: list[Document],
     qb_filter: list[str] | None,
+    org=None,
 ) -> bytes:
     """Erzeugt Deckblatt + Inhaltsverzeichnis als PDF-Bytes."""
     buf = io.BytesIO()
@@ -94,23 +160,51 @@ def _build_cover_pdf(
     c.setFillColor(colors.black)
     c.drawString(MARGIN_LEFT, PAGE_H - 3.5 * cm, "Prüfungsmappe")
 
+    # Einrichtungs-Stammdaten (IK + Anschrift sind MD-Identifikationsmerkmale)
+    ik = (getattr(org, "ik_number", None) or "").strip() if org is not None else ""
+    addr_parts = []
+    if org is not None:
+        if org.street:
+            addr_parts.append(org.street)
+        plz_ort = f"{(org.postal_code or '').strip()} {(org.city or '').strip()}".strip()
+        if plz_ort:
+            addr_parts.append(plz_ort)
+    address_line = ", ".join(addr_parts)
+
     c.setFont("Helvetica", 11)
-    c.drawString(MARGIN_LEFT, PAGE_H - 4.2 * cm, f"Einrichtung: {org_name}")
-    c.drawString(MARGIN_LEFT, PAGE_H - 4.8 * cm, f"Prüfteil: {pruefteil}")
+    yy = PAGE_H - 4.2 * cm
+    c.drawString(MARGIN_LEFT, yy, f"Einrichtung: {org_name}")
+    yy -= 0.6 * cm
+    c.drawString(MARGIN_LEFT, yy, f"IK-Nummer: {ik or '[bitte im Org-Profil eintragen]'}")
+    yy -= 0.6 * cm
+    c.drawString(MARGIN_LEFT, yy, f"Anschrift: {address_line or '[bitte im Org-Profil eintragen]'}")
+    yy -= 0.6 * cm
+    c.drawString(MARGIN_LEFT, yy, f"Prüfteil: {_PRUEFTEIL_LABEL.get(pruefteil, pruefteil)}")
+    yy -= 0.6 * cm
     c.drawString(
-        MARGIN_LEFT,
-        PAGE_H - 5.4 * cm,
-        f"Erstellt am: {datetime.utcnow().strftime('%d.%m.%Y %H:%M')} UTC",
+        MARGIN_LEFT, yy,
+        f"Erstellt am: {datetime.now().strftime('%d.%m.%Y %H:%M')} Uhr",
     )
     if qb_filter:
-        c.drawString(
-            MARGIN_LEFT,
-            PAGE_H - 6.0 * cm,
-            f"Filter QB: {', '.join(sorted(qb_filter))}",
-        )
+        yy -= 0.6 * cm
+        c.drawString(MARGIN_LEFT, yy, f"Filter QB: {', '.join(sorted(qb_filter))}")
+
+    # ── Globaler ENTWURF-Hinweis ─────────────────────────────────────────
+    yy -= 0.9 * cm
+    c.setFillColor(colors.HexColor("#FBEEE6"))
+    c.rect(MARGIN_LEFT, yy - 1.0 * cm, CONTENT_WIDTH, 1.5 * cm, fill=1, stroke=0)
+    c.setFillColor(colors.HexColor("#A04000"))
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(MARGIN_LEFT + 0.3 * cm, yy + 0.1 * cm, "⚠  Hinweis zu generierten Dokumenten")
+    c.setFont("Helvetica", 8)
+    for i, line in enumerate(_word_wrap(
+        "Mit QPR-2026 erzeugte Dokumente sind ENTWÜRFE. Vor Einreichung beim "
+        "Medizinischen Dienst sind sie fachlich und rechtlich zu prüfen, zu "
+        "ergänzen und durch die Leitung freizugeben.", max_chars=95)):
+        c.drawString(MARGIN_LEFT + 0.3 * cm, yy - 0.35 * cm - i * 0.32 * cm, line)
 
     # Trennlinie
-    y = PAGE_H - 6.8 * cm
+    y = yy - 1.4 * cm
     c.setStrokeColor(colors.HexColor("#1A3A5C"))
     c.setLineWidth(1.5)
     c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
@@ -127,37 +221,53 @@ def _build_cover_pdf(
     for doc in docs:
         groups.setdefault(doc.qb_key, []).append(doc)
 
-    # Reihenfolge: QB1..QB5, dann None
-    ordered_keys: list[str | None] = [k for k in ["QB1", "QB2", "QB3", "QB4", "QB5"] if k in groups]
+    # Alle erwarteten QBs anzeigen (auch leere) → fehlende Bereiche sichtbar
+    expected = _EXPECTED_QBS.get(pruefteil, ["QB1", "QB2", "QB3", "QB4", "QB5"])
+    ordered_keys: list[str | None] = list(expected)
+    for k in ["QB1", "QB2", "QB3", "QB4", "QB5"]:
+        if k in groups and k not in ordered_keys:
+            ordered_keys.append(k)
     if None in groups:
         ordered_keys.append(None)
 
     for qb in ordered_keys:
         if y < 3.0 * cm:
-            # Neue Seite falls nötig
             _draw_footer(c)
             c.showPage()
             y = PAGE_H - 2.5 * cm
 
-        folder = _QB_FOLDER.get(qb, _NO_QB_FOLDER) if qb else _NO_QB_FOLDER
+        if qb is None:
+            heading = "Ohne Zuordnung"
+        else:
+            heading = f"{qb} — {_QB_TITLE.get(qb, '')}"
         c.setFont("Helvetica-Bold", 11)
         c.setFillColor(colors.HexColor("#1A3A5C"))
-        c.drawString(MARGIN_LEFT, y, folder.replace("_", " "))
+        c.drawString(MARGIN_LEFT, y, heading)
         y -= 0.5 * cm
 
-        for doc in groups[qb]:
+        qb_docs = sorted(groups.get(qb, []), key=lambda d: d.created_at or datetime.min)
+        if not qb_docs:
+            c.setFont("Helvetica-Oblique", 9)
+            c.setFillColor(colors.HexColor("#CC3300"))
+            c.drawString(MARGIN_LEFT, y, "  • Noch keine Dokumente vorhanden — bitte ergänzen")
+            c.setFillColor(colors.black)
+            y -= 0.4 * cm
+            y -= 0.3 * cm
+            continue
+
+        for doc in qb_docs:
             if y < 3.0 * cm:
                 _draw_footer(c)
                 c.showPage()
                 y = PAGE_H - 2.5 * cm
 
             warning = _expiry_warning(doc.valid_until)
+            type_label = _DOC_TYPE_LABELS.get(doc.doc_type, doc.doc_type)
             line_text = (
-                f"  • [{doc.doc_type}] {doc.title} "
+                f"  • [{type_label}] {doc.title} "
                 f"(gültig: {_fmt_date(doc.valid_from)} – {_fmt_date(doc.valid_until)})"
                 f"{warning}"
             )
-            # Word-Wrap
             wrapped = _word_wrap(line_text, max_chars=85)
             c.setFont("Helvetica", 9)
             c.setFillColor(colors.black)
@@ -173,6 +283,80 @@ def _build_cover_pdf(
     if y < 4.0 * cm:
         _draw_footer(c)
         c.showPage()
+
+    _draw_footer(c)
+    c.save()
+    return buf.getvalue()
+
+
+def _build_checklist_pdf(pruefteil: str, docs: list[Document]) -> bytes:
+    """Checkliste „Was fehlt noch?" — listet je QB die selbst beizubringenden
+    Praxisnachweise sowie alle noch nicht freigegebenen Entwürfe.
+    """
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=A4)
+
+    c.setFont("Helvetica-Bold", 16)
+    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "Checkliste — Offene Punkte")
+    c.setFont("Helvetica", 10)
+    c.setFillColor(colors.black)
+    y = PAGE_H - 3.4 * cm
+    for line in _word_wrap(
+        "Diese Mappe enthält generierte Dokument-Entwürfe. Für eine vollständige "
+        "MD-Prüfung müssen zusätzlich die folgenden Nachweise aus dem laufenden "
+        "Betrieb beigebracht und alle Entwürfe geprüft/freigegeben werden.",
+        max_chars=95):
+        c.drawString(MARGIN_LEFT, y, line)
+        y -= 0.42 * cm
+    y -= 0.3 * cm
+
+    expected = _EXPECTED_QBS.get(pruefteil, ["QB1", "QB2", "QB3", "QB4", "QB5"])
+    for qb in expected:
+        if y < 3.5 * cm:
+            _draw_footer(c)
+            c.showPage()
+            y = PAGE_H - 2.5 * cm
+        c.setFont("Helvetica-Bold", 11)
+        c.setFillColor(colors.HexColor("#1A3A5C"))
+        c.drawString(MARGIN_LEFT, y, f"{qb} — {_QB_TITLE.get(qb, '')}")
+        y -= 0.55 * cm
+        c.setFont("Helvetica", 9)
+        c.setFillColor(colors.black)
+        for item in _PRAXISNACHWEISE.get(qb, []):
+            if y < 3.0 * cm:
+                _draw_footer(c)
+                c.showPage()
+                y = PAGE_H - 2.5 * cm
+            for j, line in enumerate(_word_wrap(item, max_chars=88)):
+                prefix = "  ☐ " if j == 0 else "      "
+                c.drawString(MARGIN_LEFT, y, prefix + line)
+                y -= 0.4 * cm
+        y -= 0.3 * cm
+
+    # Freizugebende Entwürfe
+    drafts = [d for d in docs if d.generator_template_id is not None]
+    if drafts:
+        if y < 4.0 * cm:
+            _draw_footer(c)
+            c.showPage()
+            y = PAGE_H - 2.5 * cm
+        c.setFont("Helvetica-Bold", 11)
+        c.setFillColor(colors.HexColor("#A04000"))
+        c.drawString(MARGIN_LEFT, y, "Entwürfe — vor Einreichung zu prüfen & freizugeben")
+        y -= 0.55 * cm
+        c.setFont("Helvetica", 9)
+        c.setFillColor(colors.black)
+        for d in drafts:
+            if y < 3.0 * cm:
+                _draw_footer(c)
+                c.showPage()
+                y = PAGE_H - 2.5 * cm
+            title = d.title.replace("[ENTWURF] ", "")
+            for j, line in enumerate(_word_wrap(title, max_chars=88)):
+                prefix = "  ☐ " if j == 0 else "      "
+                c.drawString(MARGIN_LEFT, y, prefix + line)
+                y -= 0.4 * cm
 
     _draw_footer(c)
     c.save()
@@ -250,7 +434,8 @@ def build_mappe_zip_to_file(
         Absoluter Pfad zur temporären ZIP-Datei.
     """
     docs = _collect_docs(db, org_id, qb_filter)
-    cover_pdf = _build_cover_pdf(org_name, pruefteil, docs, qb_filter)
+    cover_pdf = _build_cover_pdf(org_name, pruefteil, docs, qb_filter, org=org)
+    checklist_pdf = _build_checklist_pdf(pruefteil, docs)
 
     # Temporäre Datei anlegen (delete=False — Aufrufer löscht nach dem Senden)
     tmp = tempfile.NamedTemporaryFile(
@@ -259,10 +444,14 @@ def build_mappe_zip_to_file(
     try:
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zf:
             zf.writestr("00_Deckblatt_Inhaltsverzeichnis.pdf", cover_pdf)
+            zf.writestr("00_Checkliste_Offene_Punkte.pdf", checklist_pdf)
 
             for doc in docs:
                 folder = _QB_FOLDER.get(doc.qb_key, _NO_QB_FOLDER) if doc.qb_key else _NO_QB_FOLDER
-                safe_name = f"{doc.id:06d}_{doc.original_filename}"
+                # Slash/Backslash im Titel würden beim Entpacken einen
+                # Phantom-Unterordner erzeugen → defensiv ersetzen.
+                clean_fn = doc.original_filename.replace("/", "-").replace("\\", "-")
+                safe_name = f"{doc.id:06d}_{clean_fn}"
                 zip_path = f"{folder}/{safe_name}"
 
                 try:
@@ -303,11 +492,13 @@ def build_mappe_zip(
     org: Org-Objekt für Demo-Wasserzeichen-Logik (optional).
     """
     docs = _collect_docs(db, org_id, qb_filter)
-    cover_pdf = _build_cover_pdf(org_name, pruefteil, docs, qb_filter)
+    cover_pdf = _build_cover_pdf(org_name, pruefteil, docs, qb_filter, org=org)
+    checklist_pdf = _build_checklist_pdf(pruefteil, docs)
 
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("00_Deckblatt_Inhaltsverzeichnis.pdf", cover_pdf)
+        zf.writestr("00_Checkliste_Offene_Punkte.pdf", checklist_pdf)
 
         for doc in docs:
             folder = _QB_FOLDER.get(doc.qb_key, _NO_QB_FOLDER) if doc.qb_key else _NO_QB_FOLDER

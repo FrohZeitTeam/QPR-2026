@@ -94,7 +94,7 @@
   <table class="qpr-table">
     <tbody>
       <tr><td style="width:35%">Pflegedienst</td><td>{{ org.name }}</td></tr>
-      <tr><td>Telefon</td><td>{{ org.contact_line or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
+      <tr><td>Telefon</td><td>{{ org.phone or "— (einzutragen)" }}</td></tr>
       <tr><td>{{ org.leitung_label }}</td><td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
       <tr><td>Mobil Notfall</td><td class="doc-meta__placeholder">______________________________</td></tr>
     </tbody>
@@ -105,8 +105,8 @@
   <h2>8. Patientenverfügung / Vorsorgevollmacht</h2>
   <table class="qpr-table">
     <tbody>
-      <tr><td style="width:35%">Patientenverfügung</td><td>☐ vorhanden (Ablageort: <span class="doc-meta__placeholder">_______________</span>)&nbsp;&nbsp; ☐ nicht vorhanden</td></tr>
-      <tr><td>Vorsorgevollmacht</td><td>☐ vorhanden&nbsp;&nbsp; ☐ Betreuung durch Amtsgericht bestellt&nbsp;&nbsp; ☐ nicht vorhanden</td></tr>
+      <tr><td style="width:35%">Patientenverfügung (§ 1827 BGB)</td><td>☐ vorhanden (Ablageort: <span class="doc-meta__placeholder">_______________</span>)&nbsp;&nbsp; ☐ nicht vorhanden</td></tr>
+      <tr><td>Vorsorgevollmacht (§ 1820 BGB)</td><td>☐ vorhanden&nbsp;&nbsp; ☐ Betreuung durch Amtsgericht bestellt&nbsp;&nbsp; ☐ nicht vorhanden</td></tr>
       <tr><td>Reanimationswunsch</td><td>☐ Reanimation gewünscht&nbsp;&nbsp; ☐ keine Reanimation (Verfügung vorhanden)&nbsp;&nbsp; ☐ unbekannt</td></tr>
     </tbody>
   </table>

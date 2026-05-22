@@ -11,9 +11,18 @@
 
 <section>
   <h2>1. Zweck</h2>
-  <p>Diese Einwilligungs- und Datenschutzerklärung regelt die Einwilligung der versorgten Person
-     (bzw. ihrer gesetzlichen Vertretung) zur Verarbeitung personenbezogener Daten und zur
-     Weitergabe von Informationen an Dritte durch den {{ org.name }} (QB1.1.4).</p>
+  <p>Diese Einwilligungs- und Datenschutzerklärung regelt die freiwillige Einwilligung der
+     versorgten Person (bzw. ihrer gesetzlichen Vertretung) zur Weitergabe von Informationen
+     an Dritte durch den {{ org.name }} (QB1.1.4).</p>
+  <div class="hint-box hint-box--info">
+    <strong>Wichtige rechtliche Klarstellung:</strong> Die zur Durchführung des Pflege-/
+    Betreuungsvertrages erforderliche Verarbeitung von Gesundheitsdaten (Pflegedokumentation,
+    Versorgung, Abrechnung) stützt sich auf <strong>Art. 9 Abs. 2 lit. h DSGVO i. V. m.
+    §§ 67 ff. SGB X</strong> und erfordert <strong>keine gesonderte Einwilligung</strong>.
+    Eine Einwilligung nach <strong>Art. 9 Abs. 2 lit. a DSGVO</strong> ist nur für die
+    <strong>freiwillige Informationsweitergabe darüber hinaus</strong> (z. B. an Angehörige)
+    erforderlich.
+  </div>
 </section>
 
 <section>
@@ -21,7 +30,7 @@
   <table class="qpr-table">
     <tbody>
       <tr><td style="width:35%">Verantwortliche Stelle (Art. 4 Nr. 7 DSGVO)</td><td>{{ org.name }}{% if org.address_line %}, {{ org.address_line }}{% endif %}</td></tr>
-      <tr><td>IK-Nummer</td><td>{{ org.ik or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
+      <tr><td>IK-Nummer</td><td>{{ org.ik or "—" }}</td></tr>
       <tr><td>{{ org.leitung_label }}</td><td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
       <tr><td>Kontakt</td><td>{{ org.contact_line or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td></tr>
       <tr>
@@ -44,11 +53,17 @@
 </section>
 
 <section>
-  <h2>4. Einwilligung zur Informationsweitergabe (§ 203 StGB / § 75 SGB X)</h2>
+  <h2>4. Einwilligung zur Informationsweitergabe (Art. 9 Abs. 2 lit. a DSGVO / § 67b SGB X)</h2>
   <div class="hint-box hint-box--warn">
-    <strong>Juristischer Prüfpunkt:</strong> Die konkrete Formulierung der Schweigepflichtentbindung
-    muss den Anforderungen des § 203 StGB genügen und auf die konkreten Empfänger und den Umfang
-    der Weitergabe beschränkt sein. Fachkundige Prüfung erforderlich.
+    <strong>Juristischer Prüfpunkt:</strong> Diese Einwilligung betrifft die freiwillige Weitergabe
+    über die zur Versorgung erforderliche Datenverarbeitung hinaus und ist auf die konkreten
+    Empfänger und den Umfang der Weitergabe zu beschränken. <strong>Hinweis zu § 203 StGB:</strong>
+    Eine strafbewehrte berufliche Schweigepflicht nach § 203 StGB trifft nur bestimmte
+    Berufsgeheimnisträger (z. B. Ärztinnen/Ärzte, Angehörige eines Heilberufs mit staatlich
+    geregelter Ausbildung). Nicht jede Pflege- oder Pflegehilfskraft ist Berufsgeheimnisträger
+    im Sinne des § 203 StGB; für alle Mitarbeitenden gilt jedoch die vertragliche und
+    sozialdatenschutzrechtliche Verschwiegenheitspflicht (§§ 67 ff. SGB X). Fachkundige
+    Prüfung erforderlich.
   </div>
   <p>Ich erteile dem {{ org.name }} die Erlaubnis, Informationen zu meiner Gesundheit,
      Versorgung und persönlichen Situation an folgende Personen und Stellen weiterzugeben,
@@ -74,29 +89,46 @@
 </section>
 
 <section>
-  <h2>5. Datenschutzrechtliche Einwilligung (DSGVO Art. 6 Abs. 1a, Art. 9 Abs. 2a)</h2>
+  <h2>5. Datenschutzrechtliche Einwilligung in die freiwillige Informationsweitergabe (Art. 9 Abs. 2 lit. a DSGVO)</h2>
   <div class="hint-box hint-box--warn">
-    <strong>Juristischer Prüfpunkt:</strong> Bei der Verarbeitung von Gesundheitsdaten
-    nach Art. 9 DSGVO sind besondere Voraussetzungen zu beachten. Die Einwilligung nach
-    Art. 7 DSGVO muss freiwillig, spezifisch, informiert und unmissverständlich sein.
-    Die nachfolgende Formulierung ist als Muster zu verstehen und vor Verwendung fachkundig zu prüfen.
+    <strong>Juristischer Prüfpunkt:</strong> Diese Einwilligung bezieht sich ausschließlich auf die
+    <strong>freiwillige</strong> Verarbeitung bzw. Weitergabe, die <strong>über die zur Durchführung
+    des Pflege-/Betreuungsvertrages und zur Abrechnung erforderliche Verarbeitung hinausgeht</strong>.
+    Die für die Versorgung erforderliche Verarbeitung von Gesundheitsdaten beruht auf
+    Art. 9 Abs. 2 lit. h DSGVO i. V. m. §§ 67 ff. SGB X und ist nicht von dieser Einwilligung
+    abhängig. Die Einwilligung muss nach Art. 7 DSGVO freiwillig, spezifisch, informiert und
+    unmissverständlich sein. Die nachfolgende Formulierung ist als Muster zu verstehen und vor
+    Verwendung fachkundig zu prüfen.
   </div>
   <p>Ich willige ein, dass der {{ org.name }} meine personenbezogenen Daten, einschließlich
-     Gesundheitsdaten (Art. 9 DSGVO), zur Durchführung des Pflegevertrages / Betreuungsvertrages,
-     zur Abrechnung mit den Kostenträgern und zur Qualitätssicherung verarbeitet.
+     Gesundheitsdaten (Art. 9 DSGVO), über die zur Vertragsdurchführung erforderliche Verarbeitung
+     hinaus für die oben unter Ziffer 4 bezeichnete freiwillige Informationsweitergabe verarbeitet.
      Ich wurde über meine Betroffenenrechte (Auskunft, Berichtigung, Löschung,
      Widerspruch) informiert.</p>
   <table class="qpr-table">
     <tbody>
       <tr><td style="width:35%">Datenschutzmerkblatt erhalten am</td><td class="doc-meta__placeholder">______________________________</td></tr>
-      <tr><td>Einwilligung erteilt</td><td>☐ Ja&nbsp;&nbsp; ☐ Nein&nbsp;&nbsp; (Hinweis: Ohne Einwilligung kann die Versorgung eingeschränkt sein)</td></tr>
-      <tr><td>Widerrufsrecht bekannt</td><td>☐ Ja — mir ist bekannt, dass ich die Einwilligung jederzeit widerrufen kann</td></tr>
+      <tr><td>Einwilligung in freiwillige Weitergabe erteilt</td><td>☐ Ja&nbsp;&nbsp; ☐ Nein&nbsp;&nbsp; (Hinweis: Die für die Versorgung erforderliche Datenverarbeitung ist hiervon unabhängig)</td></tr>
     </tbody>
   </table>
 </section>
 
 <section>
-  <h2>6. Unterschriften</h2>
+  <h2>6. Widerrufsrecht (Art. 7 Abs. 3 DSGVO)</h2>
+  <p>Ich habe das Recht, die unter Ziffer 4 und 5 erteilte Einwilligung jederzeit mit Wirkung für
+     die Zukunft zu widerrufen, ohne dass die Rechtmäßigkeit der bis zum Widerruf erfolgten
+     Verarbeitung berührt wird. Der Widerruf der freiwilligen Einwilligung lässt die zur
+     Durchführung der Versorgung gesetzlich zulässige Datenverarbeitung (Art. 9 Abs. 2 lit. h
+     DSGVO i. V. m. §§ 67 ff. SGB X) unberührt.</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Über das Widerrufsrecht aufgeklärt</td><td>☐ Ja — mir ist bekannt, dass ich die Einwilligung jederzeit widerrufen kann (Art. 7 Abs. 3 DSGVO)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. Unterschriften</h2>
   <table class="qpr-table no-break">
     <tbody>
       <tr>
@@ -115,7 +147,8 @@
   </table>
   <div class="hint-box hint-box--info">
     <strong>Aufbewahrung:</strong> Original in der Klientenakte; Kopie auf Wunsch an die Klientin / den Klienten.
-    Aufbewahrungsfrist: 10 Jahre nach Ende der Versorgung (§ 630f BGB analog, § 107 SGB X).
+    Aufbewahrungsfrist: branchenüblich mind. 10 Jahre nach Ende der Versorgung, ggf. länger nach
+    sozialrechtlichen Vorgaben — rechtliche Prüfung empfohlen.
   </div>
 </section>
 {% endblock %}

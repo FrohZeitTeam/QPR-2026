@@ -1,0 +1,135 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+{% if pruefteil == "1b" %}
+<section>
+  <h2>1. Hinweis zur Anwendbarkeit</h2>
+  <div class="hint-box hint-box--info">
+    <strong>Prüfteil 1b (Betreuungsdienst):</strong><br>
+    Das Medikamentenmanagement im Sinne der ärztlich verordneten Behandlungspflege
+    (QB3.1, § 37 SGB V, HKP-Richtlinie des G-BA) ist ausschließlich für ambulante
+    Pflegedienste gemäß § 71 Abs. 1 SGB XI (Prüfteil 1a) einschlägig.
+    Betreuungsdienste nach § 71 Abs. 1a SGB XI erbringen keine Behandlungspflege
+    und übernehmen keine Verabreichung verordnungspflichtiger Arzneimittel im Sinne des SGB V.<br><br>
+    Dieses Dokument ist für den Betreuungsdienst {{ org.name }} <strong>in der Regel nicht zutreffend.</strong>
+    Sofern im Einzelfall eine Erinnerungs-/Bereitstellungsleistung vereinbart ist, ist diese
+    gesondert und ohne pflegerische Verantwortung für die Medikamentenwirkung zu dokumentieren.
+  </div>
+</section>
+{% else %}
+<section>
+  <h2>1. Zweck und Grundlage</h2>
+  <p>Dieser Medikamentenplan des {{ org.name }} dokumentiert die ärztlich verordnete
+     Arzneimittelgabe im Rahmen der häuslichen Krankenpflege (QB3.1). Grundlage ist die
+     jeweilige ärztliche Verordnung nach § 37 SGB V in Verbindung mit der
+     Häuslichen-Krankenpflege-Richtlinie (HKP-RL) des G-BA. Der Plan ist je versorgter
+     Person zu führen und bei jeder Verordnungsänderung unverzüglich zu aktualisieren.</p>
+  <div class="hint-box hint-box--warn">
+    <strong>Wichtig:</strong> Jede Arzneimittelgabe erfolgt ausschließlich auf der Grundlage
+    einer aktuellen ärztlichen Verordnung und ist mit Handzeichen abzuzeichnen.
+    Eigenmächtige Änderungen von Wirkstoff, Dosierung oder Einnahmezeit sind unzulässig.
+  </div>
+</section>
+
+<section>
+  <h2>2. Versorgte Person</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Versichertennummer</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Krankenkasse</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Hausarzt / Hausärztin</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Plan gültig ab</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Verordnete Medikation</h2>
+  <table class="qpr-table" style="font-size:8pt;">
+    <thead>
+      <tr>
+        <th>Medikament / Wirkstoff</th>
+        <th>Darreichungsform</th>
+        <th>Dosierung</th>
+        <th>morgens</th>
+        <th>mittags</th>
+        <th>abends</th>
+        <th>nachts</th>
+        <th>ärztl. Verordnung am</th>
+        <th>Verordnender Arzt / Ärztin</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--warn">
+    <strong>Vier-Augen-Prinzip (QB3.1.5):</strong> Beim Stellen / Vorbereiten der Medikation
+    (z. B. Verblistern, Richten der Wochenbox) ist nach Möglichkeit das Vier-Augen-Prinzip
+    anzuwenden und die Kontrolle abzuzeichnen. Arzneimittel sind sicher, kühl und für die
+    versorgte Person sowie Dritte unzugänglich aufzubewahren; Betäubungsmittel gesondert nach BtMVV.
+  </div>
+</section>
+
+<section>
+  <h2>4. Gabe-Nachweis (Abzeichnung)</h2>
+  <p style="font-size:8pt; color:#666;">Jede tatsächlich durchgeführte Gabe ist mit Datum,
+     Zeitpunkt und Handzeichen zu bestätigen. Eine nicht erfolgte Gabe (z. B. verweigert,
+     ausgesetzt) ist mit Begründung zu vermerken.</p>
+  <table class="qpr-table" style="font-size:8pt;">
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th>Medikament</th>
+        <th>Zeitpunkt (mo/mi/ab/na)</th>
+        <th>gegeben (ja/nein)</th>
+        <th>Bemerkung</th>
+        <th>Handzeichen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Unverträglichkeiten / unerwünschte Arzneimittelwirkungen (UAW)</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr><td style="width:30%">Bekannte Allergien / Unverträglichkeiten</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Beobachtete UAW / Nebenwirkungen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Arzt informiert am / durch</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Veranlasste Maßnahme</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Handzeichen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--info">
+    <strong>Meldepflicht:</strong> Bei vermuteten Unverträglichkeiten oder unerwünschten
+    Arzneimittelwirkungen ist unverzüglich der verordnende Arzt zu informieren und das
+    weitere Vorgehen abzustimmen.
+  </div>
+</section>
+
+<section class="no-break">
+  <h2>6. Mitgeltende Grundlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">§ 37 SGB V</span><span>Häusliche Krankenpflege als Grundlage der Verordnung</span></li>
+    <li><span class="ref-id">HKP-RL</span><span>Häusliche-Krankenpflege-Richtlinie des G-BA</span></li>
+    <li><span class="ref-id">QB3.1</span><span>Medikamentengabe / Medikamentenmanagement</span></li>
+    <li><span class="ref-id">QB3.1.5</span><span>Vier-Augen-Prinzip bei Vorbereitung</span></li>
+    <li><span class="ref-id">BtMVV</span><span>Betäubungsmittel-Verschreibungsverordnung (bei BtM)</span></li>
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

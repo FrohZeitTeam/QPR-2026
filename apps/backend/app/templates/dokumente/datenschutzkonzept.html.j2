@@ -10,6 +10,12 @@
     <strong>Hinweis:</strong> Dieses Konzept ist kein Ersatz für eine rechtliche Prüfung.
     Vor Verwendung ist ein Datenschutzbeauftragter (intern/extern) hinzuzuziehen.
   </div>
+  <div class="hint-box hint-box--info">
+    <strong>Vorrangiges Spezialrecht:</strong> Bei der Verarbeitung von Sozialdaten gelten die
+    §§ 67 ff. SGB X (Sozialdatenschutz) als bereichsspezifisches Spezialrecht vorrangig vor den
+    allgemeinen Regelungen der DSGVO/des BDSG. Die Pflicht zur Benennung eines/einer
+    Datenschutzbeauftragten richtet sich nach Art. 37 DSGVO.
+  </div>
 </section>
 
 <section>
@@ -37,7 +43,7 @@
       <tr>
         <td>Pflegedokumentation</td>
         <td>Pflegeplanung und -nachweis</td>
-        <td>Art. 9 Abs. 2 lit. h DSGVO, § 120 SGB XI</td>
+        <td>Art. 9 Abs. 2 lit. h DSGVO i. V. m. §§ 67 ff. SGB X, § 120 SGB XI</td>
         <td>Betreute Personen</td>
         <td class="doc-meta__placeholder">— (gesetzl. Aufbewahrungspflicht prüfen)</td>
       </tr>
@@ -79,6 +85,7 @@
       <tr><td>Zugangskontrolle</td><td class="doc-meta__placeholder">— (einrichtungsspezifisch eintragen)</td></tr>
       <tr><td>Datenverschlüsselung</td><td class="doc-meta__placeholder">— (einrichtungsspezifisch eintragen)</td></tr>
       <tr><td>Datensicherung (Backup)</td><td class="doc-meta__placeholder">— (einrichtungsspezifisch eintragen)</td></tr>
+      <tr><td>Eingesetzte Pflege-/Dokumentationssoftware</td><td>{{ org.pflegesoftware or '— (einzutragen)' }}</td></tr>
       <tr><td>Mitarbeiterschulung</td><td>Jährliche Datenschutzschulung (Nachweise in Fortbildungsplan)</td></tr>
     </tbody>
   </table>
@@ -90,14 +97,23 @@
     <thead><tr><th>Funktion</th><th>Aufgabe</th></tr></thead>
     <tbody>
       <tr><td>{{ org.leitung_label }}</td><td>Verantwortliche Stelle (Art. 4 Nr. 7 DSGVO), Meldepflicht bei Datenpannen</td></tr>
-      <tr><td>Datenschutzbeauftragte/r</td><td class="doc-meta__placeholder">— (Name/Kontakt einzutragen)</td></tr>
+      <tr><td>Datenschutzbeauftragte/r (Art. 37 DSGVO)</td><td>{{ org.dsb_name or '— (einzutragen)' }} &middot; {{ org.dsb_contact or '— (einzutragen)' }}</td></tr>
       <tr><td>Alle Mitarbeitenden</td><td>Vertraulichkeit, sofortige Meldung bei Datenpannen</td></tr>
     </tbody>
   </table>
 </section>
 
 <section>
-  <h2>7. Mitgeltende Dokumente</h2>
+  <h2>7. Meldung von Datenschutzverletzungen (Art. 33/34 DSGVO)</h2>
+  {% if ki is defined and ki.datenpannen is defined %}
+    {{ ki.datenpannen | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>8. Mitgeltende Dokumente</h2>
   <ul>
     <li>Einwilligungsdokument / Datenschutzerklärung für Betreute</li>
     <li>Auftragsverarbeitungsverträge (AVV) mit Dienstleistern</li>

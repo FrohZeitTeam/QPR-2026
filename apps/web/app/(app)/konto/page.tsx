@@ -564,6 +564,16 @@ export default function KontoPage() {
   const [orgContactEmail, setOrgContactEmail] = useState("");
   const [orgBillingEmail, setOrgBillingEmail] = useState("");
   const [orgBillingAddress, setOrgBillingAddress] = useState("");
+  // Funktionsträger & Versorgungsprofil
+  const [orgTraegerName, setOrgTraegerName] = useState("");
+  const [orgLeitungMobil, setOrgLeitungMobil] = useState("");
+  const [orgStellvName, setOrgStellvName] = useState("");
+  const [orgStellvQual, setOrgStellvQual] = useState("");
+  const [orgHygieneBeauftragter, setOrgHygieneBeauftragter] = useState("");
+  const [orgQmbName, setOrgQmbName] = useState("");
+  const [orgVersorgungsgebiet, setOrgVersorgungsgebiet] = useState("");
+  const [orgLeistungsspektrum, setOrgLeistungsspektrum] = useState("");
+  const [orgPflegesoftware, setOrgPflegesoftware] = useState("");
   const [orgIkNumber, setOrgIkNumber] = useState("");
   const [orgStreet, setOrgStreet] = useState("");
   const [orgPostalCode, setOrgPostalCode] = useState("");
@@ -613,6 +623,15 @@ export default function KontoPage() {
     setOrgContactEmail(o.contact_email ?? "");
     setOrgBillingEmail(o.billing_email ?? "");
     setOrgBillingAddress(o.billing_address ?? "");
+    setOrgTraegerName(o.traeger_name ?? "");
+    setOrgLeitungMobil(o.leitung_mobil ?? "");
+    setOrgStellvName(o.stellv_leitung_name ?? "");
+    setOrgStellvQual(o.stellv_leitung_qualifikation ?? "");
+    setOrgHygieneBeauftragter(o.hygiene_beauftragter ?? "");
+    setOrgQmbName(o.qmb_name ?? "");
+    setOrgVersorgungsgebiet(o.versorgungsgebiet ?? "");
+    setOrgLeistungsspektrum(o.leistungsspektrum ?? "");
+    setOrgPflegesoftware(o.pflegesoftware ?? "");
     setOrgIkNumber(o.ik_number ?? "");
     setOrgStreet(o.street ?? "");
     setOrgPostalCode(o.postal_code ?? "");
@@ -679,6 +698,15 @@ export default function KontoPage() {
         contact_email: orgContactEmail || null,
         billing_email: orgBillingEmail || null,
         billing_address: orgBillingAddress || null,
+        traeger_name: orgTraegerName || null,
+        leitung_mobil: orgLeitungMobil || null,
+        stellv_leitung_name: orgStellvName || null,
+        stellv_leitung_qualifikation: orgStellvQual || null,
+        hygiene_beauftragter: orgHygieneBeauftragter || null,
+        qmb_name: orgQmbName || null,
+        versorgungsgebiet: orgVersorgungsgebiet || null,
+        leistungsspektrum: orgLeistungsspektrum || null,
+        pflegesoftware: orgPflegesoftware || null,
         ik_number: orgIkNumber || null,
         street: orgStreet || null,
         postal_code: orgPostalCode || null,
@@ -1072,6 +1100,116 @@ export default function KontoPage() {
                     />
                   </Field>
                 </div>
+              </div>
+            </div>
+
+            {/* Block: Funktionsträger & Versorgungsprofil */}
+            <div>
+              <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
+                Funktionsträger &amp; Versorgungsprofil
+              </h3>
+              <p className="text-xs text-gray-500 mb-3">
+                Diese Angaben fließen direkt in generierte Dokumente (Organigramm,
+                Notfallplan, Hygiene-, QM- und Datenschutzunterlagen) ein und erhöhen
+                deren Prüfungstauglichkeit.
+              </p>
+              <div className="space-y-3">
+                <Field label="Träger / Geschäftsführung" hint="optional">
+                  <input
+                    type="text"
+                    value={orgTraegerName}
+                    onChange={(e) => setOrgTraegerName(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="Trägername oder Geschäftsführung"
+                    className={inputCls}
+                  />
+                </Field>
+                <div className="grid grid-cols-2 gap-4">
+                  <Field label="Stellv. Leitung (Name)" hint="optional">
+                    <input
+                      type="text"
+                      value={orgStellvName}
+                      onChange={(e) => setOrgStellvName(e.target.value)}
+                      disabled={!isInhaber}
+                      placeholder="Vor- und Nachname"
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Qualifikation Stellv." hint="optional">
+                    <input
+                      type="text"
+                      value={orgStellvQual}
+                      onChange={(e) => setOrgStellvQual(e.target.value)}
+                      disabled={!isInhaber}
+                      placeholder="z. B. Examinierte Pflegefachkraft"
+                      className={inputCls}
+                    />
+                  </Field>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <Field label="Leitung — Mobil/Notfall" hint="optional">
+                    <input
+                      type="tel"
+                      value={orgLeitungMobil}
+                      onChange={(e) => setOrgLeitungMobil(e.target.value)}
+                      disabled={!isInhaber}
+                      placeholder="+49 …"
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Hygienebeauftragte/r" hint="optional">
+                    <input
+                      type="text"
+                      value={orgHygieneBeauftragter}
+                      onChange={(e) => setOrgHygieneBeauftragter(e.target.value)}
+                      disabled={!isInhaber}
+                      placeholder="Vor- und Nachname"
+                      className={inputCls}
+                    />
+                  </Field>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <Field label="Qualitätsbeauftragte/r (QMB)" hint="optional">
+                    <input
+                      type="text"
+                      value={orgQmbName}
+                      onChange={(e) => setOrgQmbName(e.target.value)}
+                      disabled={!isInhaber}
+                      placeholder="Vor- und Nachname"
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Pflegesoftware" hint="optional">
+                    <input
+                      type="text"
+                      value={orgPflegesoftware}
+                      onChange={(e) => setOrgPflegesoftware(e.target.value)}
+                      disabled={!isInhaber}
+                      placeholder="z. B. MediFox, DAN, Vivendi"
+                      className={inputCls}
+                    />
+                  </Field>
+                </div>
+                <Field label="Versorgungsgebiet" hint="optional">
+                  <input
+                    type="text"
+                    value={orgVersorgungsgebiet}
+                    onChange={(e) => setOrgVersorgungsgebiet(e.target.value)}
+                    disabled={!isInhaber}
+                    placeholder="z. B. Stadtteile / Landkreis"
+                    className={inputCls}
+                  />
+                </Field>
+                <Field label="Leistungsspektrum" hint="optional">
+                  <textarea
+                    value={orgLeistungsspektrum}
+                    onChange={(e) => setOrgLeistungsspektrum(e.target.value)}
+                    disabled={!isInhaber}
+                    rows={2}
+                    placeholder="z. B. Grundpflege, Behandlungspflege (HKP), Hauswirtschaft, §45b-Betreuung"
+                    className={inputCls}
+                  />
+                </Field>
               </div>
             </div>
 

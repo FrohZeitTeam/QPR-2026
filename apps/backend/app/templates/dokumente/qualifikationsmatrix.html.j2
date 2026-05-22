@@ -31,7 +31,7 @@
       <tr>
         <td>Pflegedienstleitung (PDL)</td>
         <td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td>
-        <td class="doc-meta__placeholder">—</td>
+        <td>{{ org.leitung_qualifikation or '(einzutragen)' }}</td>
         <td class="doc-meta__placeholder">—</td>
         <td class="doc-meta__placeholder">—</td>
         <td>—</td>
@@ -77,7 +77,8 @@
   </table>
   {% else %}
   <p>Prüfteil 1b (ambulanter Betreuungsdienst §71 Abs.1a SGB XI): Betreuungskräfte müssen
-     die Qualifikationsanforderungen gemäß § 53b SGB XI und den Richtlinien nach § 112a SGB XI
+     die Qualifikationsanforderungen gemäß § 53b SGB XI (mind. 173 UE gemäß Richtlinien
+     nach § 53b SGB XI, GKV-Spitzenverband, 2022) und den Richtlinien nach § 112a SGB XI
      erfüllen.</p>
   <table class="qpr-table">
     <thead>
@@ -95,7 +96,7 @@
       <tr>
         <td>Betreuungsleitung</td>
         <td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (einzutragen)</span></td>
-        <td class="doc-meta__placeholder">—</td>
+        <td>{{ org.leitung_qualifikation or '(einzutragen)' }}</td>
         <td class="doc-meta__placeholder">—</td>
         <td class="doc-meta__placeholder">—</td>
         <td>—</td>
@@ -144,7 +145,7 @@
     <li>Datenschutzunterweisung (jährlich)</li>
     <li>Nachweis Gewaltpräventionsschulung</li>
     {% else %}
-    <li>Qualifikationsnachweis nach § 53b SGB XI (160h-Kurs oder gleichwertig)</li>
+    <li>Qualifikationsnachweis nach § 53b SGB XI (mind. 173 UE gemäß Richtlinien nach § 53b SGB XI, GKV-Spitzenverband, 2022, oder gleichwertig)</li>
     <li>Nachweis Hygieneunterweisung (jährlich)</li>
     <li>Nachweis Fortbildung Erste Hilfe</li>
     <li>Datenschutzunterweisung (jährlich)</li>
