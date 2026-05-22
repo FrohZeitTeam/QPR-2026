@@ -1,0 +1,107 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck und Geltungsbereich</h2>
+  <p>Dieses Datenschutzkonzept regelt den datenschutzkonformen Umgang mit personenbezogenen
+     Daten im {{ org.name }} entsprechend der Datenschutz-Grundverordnung (DSGVO) und dem
+     Bundesdatenschutzgesetz (BDSG). Es gilt für alle Mitarbeitenden, Honorarkräfte und
+     Dienstleister, die Zugang zu personenbezogenen Daten haben.</p>
+  <div class="hint-box hint-box--info">
+    <strong>Hinweis:</strong> Dieses Konzept ist kein Ersatz für eine rechtliche Prüfung.
+    Vor Verwendung ist ein Datenschutzbeauftragter (intern/extern) hinzuzuziehen.
+  </div>
+</section>
+
+<section>
+  <h2>2. Datenschutzgrundsätze</h2>
+  {% if ki is defined and ki.grundsaetze is defined %}
+    {{ ki.grundsaetze | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>3. Verzeichnis der Verarbeitungstätigkeiten (VVT) — Auszug</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th>Verarbeitungstätigkeit</th>
+        <th>Zweck</th>
+        <th>Rechtsgrundlage</th>
+        <th>Betroffene Personen</th>
+        <th>Speicherdauer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pflegedokumentation</td>
+        <td>Pflegeplanung und -nachweis</td>
+        <td>Art. 9 Abs. 2 lit. h DSGVO, § 120 SGB XI</td>
+        <td>Betreute Personen</td>
+        <td class="doc-meta__placeholder">— (gesetzl. Aufbewahrungspflicht prüfen)</td>
+      </tr>
+      <tr>
+        <td>Personalverwaltung</td>
+        <td>Beschäftigungsverhältnis</td>
+        <td>Art. 6 Abs. 1 lit. b DSGVO, § 26 BDSG</td>
+        <td>Mitarbeitende</td>
+        <td class="doc-meta__placeholder">— (gesetzl. Aufbewahrungspflicht prüfen)</td>
+      </tr>
+      <tr>
+        <td>Rechnungsstellung</td>
+        <td>Abrechnung Pflegeleistungen</td>
+        <td>Art. 6 Abs. 1 lit. b DSGVO</td>
+        <td>Betreute Personen, Kassen</td>
+        <td>10 Jahre (§ 147 AO)</td>
+      </tr>
+      <tr class="doc-meta__placeholder">
+        <td colspan="5">[Weitere Verarbeitungstätigkeiten einrichtungsspezifisch ergänzen]</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Betroffenenrechte</h2>
+  {% if ki is defined and ki.betroffenenrechte is defined %}
+    {{ ki.betroffenenrechte | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>5. Technische und organisatorische Maßnahmen (TOM)</h2>
+  <table class="qpr-table">
+    <thead><tr><th>Maßnahme</th><th>Umsetzung</th></tr></thead>
+    <tbody>
+      <tr><td>Zugangskontrolle</td><td class="doc-meta__placeholder">— (einrichtungsspezifisch eintragen)</td></tr>
+      <tr><td>Datenverschlüsselung</td><td class="doc-meta__placeholder">— (einrichtungsspezifisch eintragen)</td></tr>
+      <tr><td>Datensicherung (Backup)</td><td class="doc-meta__placeholder">— (einrichtungsspezifisch eintragen)</td></tr>
+      <tr><td>Mitarbeiterschulung</td><td>Jährliche Datenschutzschulung (Nachweise in Fortbildungsplan)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. Verantwortlichkeiten</h2>
+  <table class="qpr-table no-break">
+    <thead><tr><th>Funktion</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td>{{ org.leitung_label }}</td><td>Verantwortliche Stelle (Art. 4 Nr. 7 DSGVO), Meldepflicht bei Datenpannen</td></tr>
+      <tr><td>Datenschutzbeauftragte/r</td><td class="doc-meta__placeholder">— (Name/Kontakt einzutragen)</td></tr>
+      <tr><td>Alle Mitarbeitenden</td><td>Vertraulichkeit, sofortige Meldung bei Datenpannen</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. Mitgeltende Dokumente</h2>
+  <ul>
+    <li>Einwilligungsdokument / Datenschutzerklärung für Betreute</li>
+    <li>Auftragsverarbeitungsverträge (AVV) mit Dienstleistern</li>
+    <li>Fortbildungsplan (Datenschutzschulung)</li>
+  </ul>
+</section>
+{% endblock %}

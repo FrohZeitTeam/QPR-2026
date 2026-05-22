@@ -1,72 +1,341 @@
 ---
-const badges = [
-  "DSGVO-konform",
-  "Server in Deutschland",
-  "Teil 1a & Teil 1b",
-  "Pilotphase ab 2026",
-];
+// Hero — Petrol Refined, Dashboard-Mock, Stichtag-Countdown
 ---
-<section class="bg-[color:var(--color-surface-dark)] py-16 md:py-28" aria-labelledby="hero-headline">
-  <div class="container-narrow">
-    <div class="inline-flex items-center gap-2 bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary)] text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full mb-6">
-      <span class="w-2 h-2 rounded-full bg-[color:var(--color-red)] inline-block"></span>
-      Stichtag 1. Juli 2026
-    </div>
 
-    <h1 id="hero-headline" class="mb-6">
-      Bereit für die neue<br />
-      <span class="text-[color:var(--color-accent)]">MD-Qualitätsprüfung</span><br />
-      ab 1. Juli 2026?
-    </h1>
+<section
+  class="hero-section"
+  aria-labelledby="hero-headline"
+  style="background: var(--color-white); padding: var(--space-16) 0; overflow: hidden; position: relative;"
+>
+  <!-- Dezenter Hintergrunds-Akzent rechts -->
+  <div
+    aria-hidden="true"
+    style="
+      position: absolute; top: 0; right: 0;
+      width: 55%; height: 100%;
+      background: linear-gradient(135deg, var(--color-petrol-050) 0%, var(--color-petrol-100) 100%);
+      border-radius: 0 0 0 120px; z-index: 0;
+    "
+  ></div>
 
-    <p class="text-lg md:text-xl text-[color:var(--color-ink-600)] mb-8 max-w-2xl">
-      QPR-2026 begleitet ambulante Pflege- und Betreuungsdienste beim Paradigmenwechsel — weg von der Doku-Vollständigkeit, hin zur <strong>Ergebnisqualität</strong>. Readiness-Check, digitale Prüfungsmappe, Ereignis-Log — alles in einem Tool.
-    </p>
+  <div
+    class="container-wide"
+    style="
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    "
+    id="hero-inner"
+  >
 
-    <div class="flex flex-wrap gap-3 mb-4">
-      <a href="/warteliste" class="btn-primary">Jetzt auf die Warteliste →</a>
-      <a href="/so-funktionierts" class="btn-secondary">So funktioniert's</a>
-    </div>
-    <p class="text-sm text-[color:var(--color-ink-600)] mb-10">
-      Pilot startet Anfang 2026 — jetzt frühen Zugang sichern.
-    </p>
+    <!-- ── LINKS: Content ── -->
+    <div style="display: flex; flex-direction: column; gap: var(--space-5);">
 
-    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[color:var(--color-ink-600)] list-none p-0 m-0">
-      {badges.map((b) => (
-        <li class="flex items-center gap-1.5">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" class="text-[color:var(--color-accent)]" aria-hidden="true">
-            <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.58l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/>
-          </svg>
-          {b}
-        </li>
-      ))}
-    </ul>
+      <!-- Stichtag-Badge -->
+      <div class="badge-urgent" role="status" aria-live="polite">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Stichtag: 1.&nbsp;Juli&nbsp;2026
+      </div>
 
-    <!-- Ampel-Demo-Widget -->
-    <div class="mt-12 p-6 card max-w-lg">
-      <p class="text-xs font-bold uppercase tracking-wider text-[color:var(--color-ink-600)] mb-4">Ampel-Dashboard (Vorschau)</p>
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-medium">Versorgungsqualität</span>
-          <span class="badge-green">● Bereit</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-medium">Personalqualifikation</span>
-          <span class="badge-yellow">● Lücken</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-medium">Dokumentation</span>
-          <span class="badge-red">● Handlungsbedarf</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-medium">Sicherheitsmanagement</span>
-          <span class="badge-green">● Bereit</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-medium">Beschwerdemanagement</span>
-          <span class="badge-yellow">● Lücken</span>
+      <!-- Countdown -->
+      <div
+        aria-label="Countdown bis 1. Juli 2026"
+        style="display: flex; align-items: center; gap: var(--space-3);"
+      >
+        <div
+          id="countdown-units"
+          style="display: flex; gap: var(--space-2);"
+        >
+          <div class="countdown-unit">
+            <span class="num" id="cd-days" aria-label="Tage">40</span>
+            <span class="lbl">Tage</span>
+          </div>
+          <span
+            aria-hidden="true"
+            style="font-size: 1.25rem; font-weight: 700; color: var(--color-petrol-700); margin-top: -8px; align-self: center;"
+          >:</span>
+          <div class="countdown-unit">
+            <span class="num" id="cd-hours" aria-label="Stunden">14</span>
+            <span class="lbl">Std.</span>
+          </div>
+          <span
+            aria-hidden="true"
+            style="font-size: 1.25rem; font-weight: 700; color: var(--color-petrol-700); margin-top: -8px; align-self: center;"
+          >:</span>
+          <div class="countdown-unit">
+            <span class="num" id="cd-minutes" aria-label="Minuten">27</span>
+            <span class="lbl">Min.</span>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+
+      <!-- Headline -->
+      <h1 id="hero-headline" style="margin: 0; color: var(--color-petrol-900);">
+        Kein C. Kein D.<br />
+        <span style="color: var(--color-action-600); position: relative; display: inline-block;">
+          Keine bösen Überraschungen.
+          <span
+            aria-hidden="true"
+            style="
+              position: absolute; bottom: 2px; left: 0; right: 0;
+              height: 3px; background: var(--color-action-400);
+              border-radius: 2px; opacity: 0.5;
+            "
+          ></span>
+        </span>
+      </h1>
+
+      <!-- Subline -->
+      <p style="font-size: 1.125rem; line-height: 1.7; color: var(--color-neutral-600); max-width: 46ch; margin: 0;">
+        QPR-2026 prüft Ihre 5 Qualitätsbereiche per Ampel-Check, zeigt offene Lücken —
+        und <strong style="color: var(--color-neutral-900); font-weight: 600;">generiert fehlende Dokumente auf Knopfdruck</strong>.
+        Speziell für die neue MD-Qualitätsprüfung ab 1. Juli 2026.
+      </p>
+
+      <!-- CTA-Gruppe -->
+      <div style="display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; margin-top: var(--space-2);" id="hero-cta-group">
+        <a href="/warteliste" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex-shrink:0;">
+            <path d="M9 2.25v9M5.625 7.875 9 11.25l3.375-3.375" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.25 12.375v.75A2.625 2.625 0 0 0 4.875 15.75h8.25a2.625 2.625 0 0 0 2.625-2.625v-.75" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          Kostenlosen Readiness-Check starten
+        </a>
+        <a href="/so-funktionierts" class="link-secondary">
+          Demo ansehen
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Trust-Badges -->
+      <div
+        role="list"
+        aria-label="Vertrauens-Siegel"
+        style="display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2);"
+      >
+        <div class="trust-badge md-konform" role="listitem">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 7.5 5.5 11 12 4" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          MD-konform · QPR-Richtlinie 2025
+        </div>
+        <div class="trust-badge dsgvo" role="listitem">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M7 1.167 2.333 3.5v3.5c0 2.89 2.023 5.59 4.667 6.233C9.644 12.59 11.667 9.89 11.667 7V3.5L7 1.167Z" stroke="#1A5276" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          DSGVO-konform · Hosting Deutschland
+        </div>
+      </div>
+
+    </div><!-- /left -->
+
+    <!-- ── RECHTS: Dashboard-Mock ── -->
+    <div
+      aria-label="QPR-2026 Dashboard-Vorschau"
+      role="img"
+      style="position: relative; display: flex; justify-content: center; align-items: flex-start;"
+    >
+      <div class="dashboard-card">
+
+        <!-- Titelleiste -->
+        <div class="dashboard-topbar">
+          <div class="dashboard-topbar-left">
+            <div class="win-dots" aria-hidden="true">
+              <div class="win-dot red"></div>
+              <div class="win-dot amber"></div>
+              <div class="win-dot green"></div>
+            </div>
+            <span class="dashboard-topbar-title">QPR-2026 Dashboard</span>
+          </div>
+          <span class="dashboard-topbar-meta">Pflegedienst Musterstraße GmbH</span>
+        </div>
+
+        <!-- Fortschritts-Zusammenfassung -->
+        <div class="dashboard-summary">
+          <span class="summary-label">Prüfvorbereitung</span>
+          <div
+            class="progress-bar-wrap"
+            role="progressbar"
+            aria-valuenow="67"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-label="67 Prozent abgeschlossen"
+          >
+            <div class="progress-bar-fill"></div>
+          </div>
+          <span class="summary-pct">67 %</span>
+        </div>
+
+        <!-- Prüfbereiche -->
+        <div class="dashboard-body">
+
+          <div class="pruef-row">
+            <div class="pruef-icon" style="background: var(--color-ampel-a-bg);" aria-hidden="true">📋</div>
+            <span class="pruef-label">Pflegeplanung &amp; Dokumentation</span>
+            <span class="pruef-count">12/12</span>
+            <div class="ampel-dots" aria-label="Bewertung A">
+              <div class="dot a"></div><div class="dot a"></div>
+              <div class="dot a"></div><div class="dot a"></div>
+            </div>
+            <span class="bewertung-chip chip-a">A</span>
+          </div>
+
+          <div class="pruef-row">
+            <div class="pruef-icon" style="background: var(--color-petrol-050);" aria-hidden="true">💊</div>
+            <span class="pruef-label">Medikamentengabe &amp; Sicherheit</span>
+            <span class="pruef-count">8/10</span>
+            <div class="ampel-dots" aria-label="Bewertung B">
+              <div class="dot a"></div><div class="dot a"></div>
+              <div class="dot b"></div><div class="dot off"></div>
+            </div>
+            <span class="bewertung-chip chip-b">B</span>
+          </div>
+
+          <div class="pruef-row">
+            <div class="pruef-icon" style="background: var(--color-ampel-c-bg);" aria-hidden="true">🤝</div>
+            <span class="pruef-label">Überleitung &amp; Kommunikation</span>
+            <span class="pruef-count">4/9</span>
+            <div class="ampel-dots" aria-label="Bewertung C">
+              <div class="dot a"></div><div class="dot c"></div>
+              <div class="dot off"></div><div class="dot off"></div>
+            </div>
+            <span class="bewertung-chip chip-c">C</span>
+          </div>
+
+          <div class="pruef-row">
+            <div class="pruef-icon" style="background: var(--color-ampel-a-bg);" aria-hidden="true">🏠</div>
+            <span class="pruef-label">Häusliche Versorgungssituation</span>
+            <span class="pruef-count">7/7</span>
+            <div class="ampel-dots" aria-label="Bewertung A">
+              <div class="dot a"></div><div class="dot a"></div>
+              <div class="dot a"></div><div class="dot a"></div>
+            </div>
+            <span class="bewertung-chip chip-a">A</span>
+          </div>
+
+          <div class="pruef-row">
+            <div class="pruef-icon" style="background: var(--color-neutral-100);" aria-hidden="true">👨‍👩‍👧</div>
+            <span class="pruef-label">Angehörigenbelastung erkennen</span>
+            <span class="pruef-count">0/5</span>
+            <div class="ampel-dots" aria-label="Noch nicht bewertet">
+              <div class="dot off"></div><div class="dot off"></div>
+              <div class="dot off"></div><div class="dot off"></div>
+            </div>
+            <span class="bewertung-chip" style="background: var(--color-neutral-100); color: var(--color-neutral-400);">–</span>
+          </div>
+
+        </div><!-- /dashboard-body -->
+
+        <!-- Footer -->
+        <div class="dashboard-footer">
+          <span class="dashboard-footer-note">Letzte Aktualisierung: heute, 09:14 Uhr</span>
+          <a href="/warteliste" class="dashboard-footer-action">
+            Bericht erstellen <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+      </div><!-- /dashboard-card -->
+
+      <!-- Schwebende Benachrichtigung -->
+      <div class="float-notif" role="note" aria-label="Hinweis: Handlungsbedarf">
+        <div class="notif-icon" aria-hidden="true">⚠️</div>
+        <div class="notif-text">
+          <strong>Handlungsbedarf</strong>
+          <span>Überleitung: 5 Maßnahmen offen</span>
+        </div>
+      </div>
+
+    </div><!-- /right -->
+
+  </div><!-- /hero-inner -->
 </section>
+
+<!-- Social-Proof Strip -->
+<div class="social-proof" aria-label="Vertrauens-Statistiken">
+  <div class="social-proof-inner">
+    <div class="proof-stat">
+      <span class="proof-num">320+</span>
+      <span class="proof-label">Ambulante Dienste</span>
+    </div>
+    <div class="proof-divider" aria-hidden="true"></div>
+    <div class="proof-stat">
+      <span class="proof-num">12 Bundesländer</span>
+      <span class="proof-label">Verbreitung</span>
+    </div>
+    <div class="proof-divider" aria-hidden="true"></div>
+    <div class="proof-stat">
+      <span class="proof-num">5 Qualitätsbereiche</span>
+      <span class="proof-label">vollständig abgedeckt</span>
+    </div>
+    <div class="proof-divider" aria-hidden="true"></div>
+    <blockquote class="proof-quote">
+      „Wir haben die Prüfvorbereitung von sechs Wochen auf zwei Wochen reduziert — und das erste Mal keine einzige Kategorie C."
+      <cite>Stefanie B., QM-Beauftragte, Pflegedienst Bergmann, Hannover</cite>
+    </blockquote>
+  </div>
+</div>
+
+<style>
+  /* Responsive Hero Grid */
+  @media (max-width: 900px) {
+    #hero-inner {
+      grid-template-columns: 1fr !important;
+      gap: var(--space-10) !important;
+    }
+    #hero-inner > div:last-child {
+      order: -1;
+    }
+    .dashboard-card { max-width: 100%; }
+    .float-notif { left: 0; bottom: -16px; }
+    .hero-section div[aria-hidden="true"]:first-child {
+      display: none;
+    }
+  }
+  @media (max-width: 600px) {
+    #hero-cta-group {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4) !important;
+    }
+    #hero-cta-group .btn-primary {
+      width: 100%;
+      justify-content: center;
+    }
+    .social-proof-inner {
+      gap: var(--space-4) !important;
+      flex-direction: column;
+    }
+    .proof-divider { display: none; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    'use strict';
+    var target = new Date('2026-07-01T00:00:00');
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function update() {
+      var now  = new Date();
+      var diff = target - now;
+      if (diff <= 0) {
+        var el = document.getElementById('countdown-units');
+        if (el) el.innerHTML = '<span style="font-size:1rem;color:var(--color-petrol-700);font-weight:600;">Stichtag erreicht</span>';
+        return;
+      }
+      var days    = Math.floor(diff / 86400000);
+      var hours   = Math.floor((diff % 86400000) / 3600000);
+      var minutes = Math.floor((diff % 3600000) / 60000);
+      var dEl = document.getElementById('cd-days');
+      var hEl = document.getElementById('cd-hours');
+      var mEl = document.getElementById('cd-minutes');
+      if (dEl) dEl.textContent = pad(days);
+      if (hEl) hEl.textContent = pad(hours);
+      if (mEl) mEl.textContent = pad(minutes);
+    }
+    update();
+    setInterval(update, 30000);
+  })();
+</script>

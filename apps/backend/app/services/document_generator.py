@@ -1,12 +1,11 @@
-"""Dokument-Generierung (Phase 1: TEMPLATE-Klasse).
+"""Dokument-Generierung (Phase 1+2: TEMPLATE / HYBRID / KI).
 
-Rendert Jinja2-HTML-Vorlagen (einheitliches Design, siehe app/templates/dokumente/)
-mit Org-Stammdaten zu PDF (WeasyPrint) und legt das Ergebnis als ENTWURF in der
-Prüfungsmappe (documents) ab — optional als Nachweis an einer Readiness-Antwort.
+Phase 1: Rendert Jinja2-HTML-Vorlagen mit Org-Stammdaten zu PDF (WeasyPrint).
+Phase 2: HYBRID- und KI-Vorlagen rufen zusätzlich Claude (ki_service) auf und
+         befüllen Abschnitte mit KI-generiertem, HTML-escaped Fließtext.
 
-WeasyPrint braucht System-Libs (pango/gob-ject). Der Import erfolgt daher LAZY
-in render_pdf(), damit Import-Fehler nur beim tatsächlichen Generieren auftreten
-(lokal macOS: DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib; Linux/Docker: libpango via apt).
+WeasyPrint braucht System-Libs (pango/gobject). Der Import erfolgt LAZY in
+render_pdf() — lokal macOS: DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib.
 """
 
 from __future__ import annotations
@@ -39,10 +38,15 @@ class TemplateDef:
     doc_type: str          # mappt auf Document.doc_type
     qb_key: str | None     # Standard-Qualitätsbereich
     template: str          # Dateiname unter templates/dokumente/
-    classification: str    # "TEMPLATE" | "HYBRID"
+    classification: str    # "TEMPLATE" | "HYBRID" | "KI"
     description: str
     type_label: str = ""   # Dokumentenlenkung "Dokument-Typ"
     extra_fields: list[dict] = field(default_factory=list)  # optionale Eingaben (key,label)
+    # KI-Abschnitte: Liste von {"key": str, "prompt": str, "system"?: str}
+    # key  → context["ki"][key]  (wird in der Vorlage via {{ ki.<key> | safe }} genutzt)
+    # prompt → Jinja2-Template-String; erhält org_context als Kontext
+    # system → optionaler abweichender System-Prompt
+    ki_sections: list[dict] = field(default_factory=list)
 
 
 # Registry der generierbaren Vorlagen. Weitere TEMPLATE/HYBRID-Dokumente werden
@@ -177,6 +181,203 @@ REGISTRY: list[TemplateDef] = [
         description="Protokoll für Gespräche, Beratung und Absprachen mit Angehörigen/Bezugspersonen.",
         type_label="Protokoll / Angehörige",
     ),
+
+    # ── Phase 2: KI-Dokumente ─────────────────────────────────────────────
+    TemplateDef(
+        id="gewaltschutzkonzept",
+        title="Gewaltschutzkonzept",
+        doc_type="sonstiges",
+        qb_key="QB4",
+        template="gewaltschutzkonzept.html.j2",
+        classification="KI",
+        description="KI-gestütztes Gewaltschutzkonzept: Leitbild, Prävention, Meldekette und Schulungskonzept.",
+        type_label="Konzept / Gewaltschutz",
+        extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+        ki_sections=[
+            {
+                "key": "leitbild",
+                "prompt": (
+                    "Schreibe einen Leitbild-Absatz für das Gewaltschutzkonzept des ambulanten "
+                    "Pflege-/Betreuungsdienstes '{org_name}'. "
+                    "Betone die Würde und Selbstbestimmung betreuter Personen, Null-Toleranz gegenüber "
+                    "Gewalt und die Verantwortung der {leitung_label}. "
+                    "Etwa 3–4 Sätze."
+                ),
+            },
+            {
+                "key": "praevention",
+                "prompt": (
+                    "Beschreibe Präventionsmaßnahmen gegen Gewalt im ambulanten Pflegedienst '{org_name}' "
+                    "(Prüfteil {pruefteil}). "
+                    "Themen: Personalauswahl, Einarbeitung, Supervision, Fallbesprechungen, "
+                    "Deeskalationsschulung. Etwa 4–5 Sätze."
+                ),
+            },
+            {
+                "key": "meldekette",
+                "prompt": (
+                    "Beschreibe das Meldeverfahren bei Verdacht auf Gewalt im ambulanten Dienst '{org_name}'. "
+                    "Nenne die Schritte: Wahrnehmen, Dokumentieren, Melden an {leitung_label}, "
+                    "externe Beratung, ggf. Behörden. Etwa 3–4 Sätze."
+                ),
+            },
+            {
+                "key": "schulung",
+                "prompt": (
+                    "Beschreibe das Schulungskonzept zum Gewaltschutz für Mitarbeitende des "
+                    "ambulanten Dienstes '{org_name}'. "
+                    "Inhalte: Pflichtschulungen, Deeskalation, Erkennen von Warnsignalen, "
+                    "Dokumentationspflichten. Etwa 3–4 Sätze."
+                ),
+            },
+        ],
+    ),
+    TemplateDef(
+        id="verfahrensanweisung_sop",
+        title="Verfahrensanweisung (SOP)",
+        doc_type="sonstiges",
+        qb_key="QB5",
+        template="verfahrensanweisung_sop.html.j2",
+        classification="KI",
+        description="KI-gestützte generische Verfahrensanweisung (SOP): Zweck, Vorgehen und Verantwortlichkeiten.",
+        type_label="Verfahrensanweisung / SOP",
+        extra_fields=[
+            {"key": "thema", "label": "Thema der Verfahrensanweisung (z. B. Medikamentenvergabe)"},
+            {"key": "leitung_name", "label": "Name der Leitung"},
+        ],
+        ki_sections=[
+            {
+                "key": "zweck",
+                "prompt": (
+                    "Beschreibe Zweck und Ziel der Verfahrensanweisung zum Thema '{thema}' "
+                    "für den ambulanten Pflege-/Betreuungsdienst '{org_name}' (Prüfteil {pruefteil}). "
+                    "Warum ist das Verfahren wichtig? Welche gesetzlichen/normativen Anforderungen "
+                    "werden erfüllt? Etwa 3–4 Sätze."
+                ),
+            },
+            {
+                "key": "vorgehen",
+                "prompt": (
+                    "Beschreibe das allgemeine Vorgehen der Verfahrensanweisung '{thema}' "
+                    "im ambulanten Dienst '{org_name}'. "
+                    "Nenne die wichtigsten Prozessschritte in sachlicher, handlungsorientierter Sprache. "
+                    "Etwa 5–7 Sätze."
+                ),
+            },
+            {
+                "key": "verantwortlichkeiten",
+                "prompt": (
+                    "Beschreibe die Verantwortlichkeiten für die Verfahrensanweisung '{thema}' "
+                    "im ambulanten Dienst '{org_name}'. "
+                    "Nenne Rollen: {leitung_label}, ausführende Pflegekräfte, ggf. Qualitätsbeauftragte/r. "
+                    "Etwa 3–4 Sätze."
+                ),
+            },
+        ],
+    ),
+    TemplateDef(
+        id="datenschutzkonzept",
+        title="Datenschutzkonzept",
+        doc_type="sonstiges",
+        qb_key="QB5",
+        template="datenschutzkonzept.html.j2",
+        classification="HYBRID",
+        description="HYBRID: Template-Gerüst (VVT-Tabelle, TOM) + KI-generierte Grundsätze und Betroffenenrechte.",
+        type_label="Konzept / Datenschutz",
+        extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+        ki_sections=[
+            {
+                "key": "grundsaetze",
+                "prompt": (
+                    "Formuliere die Datenschutzgrundsätze (Art. 5 DSGVO) für den ambulanten "
+                    "Pflege-/Betreuungsdienst '{org_name}'. "
+                    "Erläutere: Zweckbindung, Datensparsamkeit, Speicherbegrenzung, Integrität, "
+                    "Vertraulichkeit und Rechenschaftspflicht in der Praxis des Dienstes. "
+                    "Etwa 4–5 Sätze."
+                ),
+            },
+            {
+                "key": "betroffenenrechte",
+                "prompt": (
+                    "Erkläre die Rechte betroffener Personen (Betreute, Mitarbeitende) nach DSGVO "
+                    "für den ambulanten Dienst '{org_name}'. "
+                    "Nenne: Auskunftsrecht, Berichtigungsrecht, Recht auf Löschung, "
+                    "Widerspruchsrecht und das Verfahren zur Geltendmachung. Etwa 4–5 Sätze."
+                ),
+            },
+        ],
+    ),
+    TemplateDef(
+        id="qm_handbuch",
+        title="QM-Handbuch",
+        doc_type="qm_handbuch",
+        qb_key="QB5",
+        template="qm_handbuch.html.j2",
+        classification="HYBRID",
+        description="HYBRID: Standardkapitel als Template + KI-generiertes Leitbild und Organisationsbeschreibung.",
+        type_label="Handbuch / Qualitätsmanagement",
+        extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+        ki_sections=[
+            {
+                "key": "leitbild",
+                "prompt": (
+                    "Schreibe ein Leitbild für das QM-Handbuch des ambulanten "
+                    "Pflege-/Betreuungsdienstes '{org_name}' (Prüfteil {pruefteil}). "
+                    "Kernthemen: Qualitätsverständnis, Menschenbild, Mitarbeiterorientierung, "
+                    "kontinuierliche Verbesserung. Etwa 4–6 Sätze."
+                ),
+            },
+            {
+                "key": "organisationsbeschreibung",
+                "prompt": (
+                    "Schreibe eine sachliche Organisationsbeschreibung für das QM-Handbuch des "
+                    "ambulanten Dienstes '{org_name}' (Prüfteil {pruefteil}). "
+                    "Inhalt: Art des Dienstes, Versorgungsgebiet (Platzhalter), Leistungsspektrum, "
+                    "Zielgruppe. Etwa 3–5 Sätze."
+                ),
+            },
+        ],
+    ),
+    TemplateDef(
+        id="risikomanagement_konzept",
+        title="Risikomanagement-Konzept",
+        doc_type="risikomanagement",
+        qb_key="QB5",
+        template="risikomanagement_konzept.html.j2",
+        classification="KI",
+        description="KI-gestütztes Risikomanagement-Konzept: Ziele, CIRS-Beschreibung und Risikoprozess.",
+        type_label="Konzept / Risikomanagement",
+        extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
+        ki_sections=[
+            {
+                "key": "ziele",
+                "prompt": (
+                    "Beschreibe die Ziele des Risikomanagements für den ambulanten "
+                    "Pflege-/Betreuungsdienst '{org_name}' (Prüfteil {pruefteil}). "
+                    "Schwerpunkte: Patientensicherheit, Haftungsminimierung, lernende Organisation, "
+                    "kontinuierliche Verbesserung. Etwa 4–5 Sätze."
+                ),
+            },
+            {
+                "key": "cirs_beschreibung",
+                "prompt": (
+                    "Erkläre das Konzept des Kritischen Incident Reporting System (CIRS) für den "
+                    "ambulanten Dienst '{org_name}'. "
+                    "Nenne: Zweck, Prinzip der Sanktionsfreiheit, anonyme Meldung, Lerneffekte. "
+                    "Etwa 3–4 Sätze."
+                ),
+            },
+            {
+                "key": "prozess",
+                "prompt": (
+                    "Beschreibe den Risikomanagement-Prozess (Identifikation, Bewertung, Maßnahmen, "
+                    "Wirksamkeitsprüfung) für den ambulanten Dienst '{org_name}'. "
+                    "Erläutere, wie Risiken priorisiert und Maßnahmen verfolgt werden. "
+                    "Etwa 4–5 Sätze."
+                ),
+            },
+        ],
+    ),
 ]
 
 _REGISTRY_BY_ID = {t.id: t for t in REGISTRY}
@@ -190,7 +391,17 @@ def list_templates() -> list[TemplateDef]:
     return list(REGISTRY)
 
 
+def _render_user_prompt(prompt_template: str, org_context: dict) -> str:
+    """Rendert den KI-User-Prompt mit dem Org-Kontext (simple str.format_map)."""
+    try:
+        return prompt_template.format_map(org_context)
+    except KeyError:
+        return prompt_template
+
+
 def _build_context(org, tdef: TemplateDef, extra: dict | None) -> dict:
+    from app.services import ki_service  # lazy import — kein API-Key nötig beim Import
+
     extra = extra or {}
     leitung_label = "Pflegedienstleitung" if org.pruefteil == "1a" else "Betreuungsleitung"
 
@@ -216,7 +427,52 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None) -> dict:
         "geltungsbereich": f"Gesamter {org.name}, alle Mitarbeitenden",
         "jahr": extra.get("jahr"),
     }
-    return {"org": org_ctx, "doc": doc_ctx, "pruefteil": org.pruefteil, **extra}
+
+    context = {"org": org_ctx, "doc": doc_ctx, "pruefteil": org.pruefteil, **extra}
+
+    # ── Phase 2: KI-Abschnitte ──────────────────────────────────────────────
+    if tdef.classification in ("HYBRID", "KI"):
+        ki_ctx: dict[str, str] = {}
+
+        # Org-Kontext für Prompt-Interpolation (flat dict)
+        org_flat = {
+            "org_name": org.name,
+            "leitung_label": leitung_label,
+            "pruefteil": org.pruefteil,
+            "doc_title": tdef.title,
+            "thema": extra.get("thema", ""),
+        }
+        # extra-Felder auch durchreichen
+        org_flat.update({k: v for k, v in extra.items() if isinstance(v, str)})
+
+        if ki_service.is_enabled():
+            for section in tdef.ki_sections:
+                key = section["key"]
+                user_prompt = _render_user_prompt(section["prompt"], org_flat)
+                system_prompt = section.get("system")  # None → Default
+                text = ki_service.generate_section(
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                )
+                ki_ctx[key] = ki_service.to_paragraphs_html(text)
+        else:
+            # KI deaktiviert
+            if tdef.classification == "KI":
+                raise HTTPException(
+                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail=(
+                        "Dieses Dokument benötigt die KI-Funktion. "
+                        "Bitte ANTHROPIC_API_KEY konfigurieren."
+                    ),
+                )
+            # HYBRID: Platzhalter einfügen — Dokument bleibt nutzbar
+            placeholder = "<p class='doc-meta__placeholder'>[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>"
+            for section in tdef.ki_sections:
+                ki_ctx[section["key"]] = placeholder
+
+        context["ki"] = ki_ctx
+
+    return context
 
 
 def render_pdf(tdef: TemplateDef, context: dict) -> bytes:

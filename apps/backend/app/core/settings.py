@@ -58,6 +58,13 @@ class Settings(BaseSettings):
     # Dokument-Storage (lokales FS; S3-Key für spätere Migration)
     storage_dir: str = "./storage"
 
+    # KI-gestützte Dokument-Generierung (Phase 2)
+    # Key kommt aus ENV ANTHROPIC_API_KEY; leer = KI deaktiviert (HYBRID-Dokumente
+    # erhalten Platzhalter, KI-Dokumente liefern 503).
+    anthropic_api_key: str = ""
+    ki_model: str = "claude-opus-4-7"
+    ki_max_tokens: int = 4000
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

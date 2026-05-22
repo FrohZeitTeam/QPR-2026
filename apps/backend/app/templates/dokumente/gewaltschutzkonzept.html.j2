@@ -1,0 +1,84 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck und Geltungsbereich</h2>
+  <p>Dieses Gewaltschutzkonzept legt verbindliche Grundsätze und Maßnahmen zum Schutz aller
+     betreuten Personen sowie Mitarbeitenden des {{ org.name }} vor jeder Form von Gewalt,
+     Vernachlässigung oder freiheitsentziehenden Maßnahmen fest. Es gilt für alle
+     Mitarbeitenden, Honorarkräfte und externe Dienstleister.</p>
+  <div class="hint-box hint-box--info">
+    <strong>Hinweis:</strong> Dieses Konzept ist einrichtungsspezifisch zu ergänzen und
+    mit der {{ org.leitung_label }} sowie ggf. einer Fachberatungsstelle abzustimmen.
+  </div>
+</section>
+
+<section>
+  <h2>2. Leitbild und Grundhaltung</h2>
+  {% if ki is defined and ki.leitbild is defined %}
+    {{ ki.leitbild | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>3. Prävention und Schutzmaßnahmen</h2>
+  {% if ki is defined and ki.praevention is defined %}
+    {{ ki.praevention | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+  <div class="hint-box hint-box--warn">
+    <strong>Prüferfordernis:</strong> Konkrete einrichtungsspezifische Schutzmaßnahmen
+    (z. B. Sturzprävention, Maßnahmen bei Agitation) sind zu ergänzen.
+  </div>
+</section>
+
+<section>
+  <h2>4. Meldekette und Interventionsverfahren</h2>
+  {% if ki is defined and ki.meldekette is defined %}
+    {{ ki.meldekette | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+  <table class="qpr-table no-break">
+    <thead><tr><th>Stufe</th><th>Verantwortlich</th><th>Maßnahme</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Mitarbeitende/r</td><td>Situation dokumentieren, direkte Leitung informieren</td></tr>
+      <tr><td>2</td><td>{{ org.leitung_label }}</td><td>Einschätzung, ggf. externe Fachberatung einschalten</td></tr>
+      <tr><td>3</td><td>{{ org.leitung_label }}</td><td>Behörden/Strafverfolgung bei strafrechtlich relevantem Sachverhalt</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Schulung und Sensibilisierung</h2>
+  {% if ki is defined and ki.schulung is defined %}
+    {{ ki.schulung | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>6. Verantwortlichkeiten</h2>
+  <table class="qpr-table no-break">
+    <thead><tr><th>Funktion</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td>{{ org.leitung_label }}</td><td>Verantwortung für Konzeptumsetzung, Schulungsanordnung, Meldewesen</td></tr>
+      <tr><td>Alle Mitarbeitenden</td><td>Einhaltung, Meldepflicht bei Verdacht, Mitwirkung Schulungen</td></tr>
+      <tr><td>Qualitätsbeauftragte/r</td><td>Jährliche Überprüfung und Aktualisierung des Konzepts</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. Mitgeltende Dokumente</h2>
+  <ul>
+    <li>Beschwerdemanagement (Beschwerdeformular)</li>
+    <li>Mitarbeiterhandbuch / Verhaltenskodex</li>
+    <li>Notfall- und Eskalationsplan</li>
+    <li>Einwilligungsdokument / Datenschutzkonzept</li>
+  </ul>
+</section>
+{% endblock %}

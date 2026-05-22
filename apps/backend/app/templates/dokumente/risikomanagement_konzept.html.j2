@@ -1,0 +1,99 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck und Geltungsbereich</h2>
+  <p>Dieses Risikomanagement-Konzept des {{ org.name }} beschreibt systematische Maßnahmen
+     zur Identifikation, Bewertung, Steuerung und Überwachung von Risiken in der ambulanten
+     Pflege und Betreuung. Es gilt für alle pflegerischen und organisatorischen Bereiche der
+     Einrichtung und richtet sich an alle Mitarbeitenden.</p>
+  <div class="hint-box hint-box--info">
+    <strong>Hinweis:</strong> Einrichtungsspezifische Risiken (z. B. Medikamentenfehler,
+    Sturzereignisse) sind mit konkreten Kennzahlen und Schwellenwerten zu ergänzen.
+  </div>
+</section>
+
+<section>
+  <h2>2. Ziele des Risikomanagements</h2>
+  {% if ki is defined and ki.ziele is defined %}
+    {{ ki.ziele | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>3. CIRS — Kritisches Incident Reporting System</h2>
+  {% if ki is defined and ki.cirs_beschreibung is defined %}
+    {{ ki.cirs_beschreibung | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+  <table class="qpr-table no-break">
+    <thead><tr><th>Element</th><th>Ausgestaltung</th></tr></thead>
+    <tbody>
+      <tr><td>Meldeweg</td><td class="doc-meta__placeholder">— (einrichtungsspezifisch eintragen)</td></tr>
+      <tr><td>Auswertungszyklus</td><td>Monatlich durch {{ org.leitung_label }}</td></tr>
+      <tr><td>Anonymität</td><td>Meldungen erfolgen anonym; keine Sanktionen für Melder</td></tr>
+      <tr><td>Maßnahmen-Tracking</td><td class="doc-meta__placeholder">— (einrichtungsspezifisch eintragen)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Risikomanagement-Prozess</h2>
+  {% if ki is defined and ki.prozess is defined %}
+    {{ ki.prozess | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+  <table class="qpr-table">
+    <thead>
+      <tr><th>Schritt</th><th>Aktivität</th><th>Verantwortlich</th><th>Turnus</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Risikoidentifikation</td><td>Alle Mitarbeitenden, QMB</td><td>Laufend / bei Ereignis</td></tr>
+      <tr><td>2</td><td>Risikobewertung (Wahrscheinlichkeit × Schwere)</td><td>{{ org.leitung_label }}, QMB</td><td>Quartalsweise</td></tr>
+      <tr><td>3</td><td>Maßnahmenableitung</td><td>{{ org.leitung_label }}</td><td>Nach Bewertung</td></tr>
+      <tr><td>4</td><td>Umsetzung und Kommunikation</td><td>Betroffene Mitarbeitende</td><td>Zeitnah</td></tr>
+      <tr><td>5</td><td>Wirksamkeitsprüfung</td><td>{{ org.leitung_label }}, QMB</td><td>Jährlich / nach Ereignis</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Pflegespezifische Risikobereiche</h2>
+  <ul>
+    <li>Sturzrisiko (Sturzprophylaxe, Risikoerfassung nach STRATIFY o. Ä.)</li>
+    <li>Dekubitusrisiko (Braden-Skala, Lagerungsintervalle)</li>
+    {% if pruefteil == "1a" %}
+    <li>Medikationsfehler (Medikamentenmanagement, 5-R-Regel)</li>
+    <li>Infektionsrisiken (Hygiene- und Desinfektionsplan)</li>
+    {% endif %}
+    <li>Gewalt und freiheitsentziehende Maßnahmen (Gewaltschutzkonzept)</li>
+    <li>Datenverlust und Datenschutzvorfälle (Datenschutzkonzept)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Verantwortlichkeiten</h2>
+  <table class="qpr-table no-break">
+    <thead><tr><th>Funktion</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td>{{ org.leitung_label }}</td><td>Gesamtverantwortung Risikomanagement, Freigabe Konzept</td></tr>
+      <tr><td>QMB / Risikobeauftragte/r</td><td>Koordination CIRS, Auswertung, Maßnahmenverfolgung</td></tr>
+      <tr><td>Alle Mitarbeitenden</td><td>CIRS-Meldungen, Umsetzung Maßnahmen, Schulungsteilnahme</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. Mitgeltende Dokumente</h2>
+  <ul>
+    <li>Hygieneplan / Desinfektionsplan</li>
+    <li>Gewaltschutzkonzept</li>
+    <li>Notfall- und Eskalationsplan</li>
+    <li>QM-Handbuch</li>
+    <li>Pflegeprozessdokumentation</li>
+  </ul>
+</section>
+{% endblock %}

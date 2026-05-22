@@ -1,104 +1,157 @@
 ---
+// Sektion 6 — Preise-Teaser
 const tiers = [
   {
-    name: "Starter",
+    name: "Free / Starter",
+    price: "Kostenlos",
+    period: "",
+    desc: "Kostenloser Readiness-Schnellcheck — kein Konto erforderlich.",
+    features: [
+      "5 Qualitätsbereiche, Ampel-Ergebnis",
+      "Priorisierte Top-5-Lückenliste",
+      "Kein Konto erforderlich",
+      "Sofort loslegen",
+    ],
+    cta: "Jetzt kostenlos starten",
+    ctaHref: "/warteliste",
+    highlight: false,
+  },
+  {
+    name: "Basic",
     price: "ab 49",
-    period: "/ Monat",
-    desc: "Für einen einzelnen Dienst. Readiness-Check, Ampel-Dashboard, Lückenliste.",
+    period: "€ / Monat",
+    desc: "Readiness-Check + Prüfungsmappe-Export für einen Dienst.",
     features: [
-      "1 Dienst (Teil 1a oder Teil 1b)",
-      "Readiness-Check über 5 Qualitätsbereiche",
-      "Ampel-Dashboard & Lückenliste",
-      "Readiness-Report als PDF",
-      "E-Mail-Support",
-    ],
-    cta: "Auf Warteliste",
-    highlight: false,
-  },
-  {
-    name: "Professional",
-    price: "ab 99",
-    period: "/ Monat",
-    desc: "Für Dienste mit aktiver Prüfungsvorbereitung. Inklusive digitaler Prüfungsmappe und Ereignis-Log.",
-    features: [
-      "Alles aus Starter",
-      "Digitale Prüfungsmappe",
+      "Alle Module, unbegrenzte Dokument-Uploads",
       "ZIP-Export auf Knopfdruck",
-      "Ereignis- & Risikolog",
-      "Priorisierter Support",
+      "Vollständige Lückenliste",
+      "1 Nutzer · E-Mail-Support",
     ],
-    cta: "Auf Warteliste",
-    highlight: true,
+    cta: "14 Tage kostenlos testen",
+    ctaHref: "/warteliste",
+    highlight: false,
   },
   {
-    name: "Team",
-    price: "ab 179",
-    period: "/ Monat",
-    desc: "Für Träger mit mehreren Diensten oder Einrichtungen. Zentrale Übersicht über alle Standorte.",
+    name: "Pro",
+    price: "ab 99",
+    period: "€ / Monat",
+    desc: "Vollzugang inkl. Dokumentengenerierung — ideal für Dienste mit QMB.",
     features: [
-      "Alles aus Professional",
-      "Bis zu 5 Dienste",
-      "Zentrales Multi-Dienst-Dashboard",
-      "Teil 1a + Teil 1b kombinierbar",
-      "Onboarding-Call inklusive",
+      "Alles aus Basic",
+      "Dokumentengenerierung auf Knopfdruck",
+      "Ereignis- &amp; Risikoprotokoll",
+      "Bis zu 5 Nutzer · Priority-Support",
     ],
-    cta: "Auf Warteliste",
-    highlight: false,
+    cta: "14 Tage kostenlos testen",
+    ctaHref: "/warteliste",
+    highlight: true,
   },
 ];
 ---
-<section class="py-16 md:py-24" aria-labelledby="preise-headline">
+
+<section
+  style="padding: var(--space-16) 0 var(--space-20);"
+  aria-labelledby="preise-headline"
+>
   <div class="container-wide">
-    <div class="text-center mb-6">
-      <span class="inline-block text-xs font-bold uppercase tracking-wider text-[color:var(--color-accent)] mb-2">
-        Preise
-      </span>
-      <h2 id="preise-headline">Transparente Pilot-Tarife</h2>
-      <p class="text-[color:var(--color-ink-600)] mt-3 max-w-xl mx-auto">
-        Die folgenden Preise sind Pilot-Preise und können sich bis zum offiziellen Launch noch ändern. Pilot-Kunden erhalten garantiert den günstigsten Einstiegspreis.
+
+    <div style="text-align: center; margin-bottom: var(--space-6);">
+      <span class="section-label">Preise</span>
+      <h2 id="preise-headline">Investition, die sich vor dem 1. Juli rechnet</h2>
+      <p style="color: var(--color-neutral-600); margin-top: 0.75rem; max-width: 52ch; margin-inline: auto; font-size: 1.0625rem;">
+        QPR-2026 ist für kleine und mittlere ambulante Pflegedienste konzipiert —
+        mit einer Preisstruktur, die das widerspiegelt.
       </p>
     </div>
 
-    <div class="inline-flex items-center gap-2 bg-[color:var(--color-yellow-soft)] text-[color:var(--color-yellow)] text-xs font-semibold px-3 py-1.5 rounded-full mb-10 mx-auto flex justify-center">
-      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
-      Pilot-Phase — Preise inkl. MwSt., zzgl. Änderungsvorbehalt bis Go-live
+    <div
+      style="
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--color-ampel-b-bg);
+        color: var(--color-ampel-b);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: var(--radius-pill);
+        margin-bottom: var(--space-10);
+        display: flex;
+        justify-content: center;
+        width: fit-content;
+        margin-inline: auto;
+      "
+    >
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+      </svg>
+      Pilot-Phase — Preise inkl. MwSt., monatlich kündbar, kein Risiko
     </div>
 
-    <ul class="grid md:grid-cols-3 gap-6 list-none p-0 m-0">
+    <ul
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      "
+    >
       {tiers.map((t) => (
-        <li class={`card flex flex-col gap-5 ${t.highlight ? 'border-2 border-[color:var(--color-accent)] relative' : ''}`}>
+        <li
+          class="card"
+          style={`display: flex; flex-direction: column; gap: 1.25rem; position: relative; ${t.highlight ? 'border: 2px solid var(--color-action-600);' : ''}`}
+        >
           {t.highlight && (
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[color:var(--color-accent)] text-white text-xs font-bold px-3 py-1 rounded-full">
+            <div
+              style="
+                position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+                background: var(--color-action-600); color: #fff;
+                font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+                padding: 4px 14px; border-radius: var(--radius-pill);
+                white-space: nowrap;
+              "
+            >
               Empfohlen
             </div>
           )}
           <div>
-            <h3 class="text-lg font-bold mb-1">{t.name}</h3>
-            <p class="text-sm text-[color:var(--color-ink-600)]">{t.desc}</p>
+            <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0 0 0.375rem 0;">{t.name}</h3>
+            <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin: 0;">{t.desc}</p>
           </div>
           <div>
-            <span class="text-4xl font-extrabold text-[color:var(--color-primary)]">{t.price} €</span>
-            <span class="text-[color:var(--color-ink-600)] text-sm">{t.period}</span>
+            <span style="font-size: 2.5rem; font-weight: 800; color: var(--color-petrol-700); line-height: 1;">
+              {t.price}
+            </span>
+            {t.period && (
+              <span style="font-size: 0.9375rem; color: var(--color-neutral-600); margin-left: 4px;">{t.period}</span>
+            )}
           </div>
-          <ul class="space-y-2 list-none p-0 m-0 flex-1">
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
             {t.features.map((f) => (
-              <li class="flex items-start gap-2 text-sm text-[color:var(--color-ink-900)]">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" class="text-[color:var(--color-green)] shrink-0 mt-0.5" aria-hidden="true">
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; color: var(--color-neutral-900);">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" style="color: var(--color-ampel-a); flex-shrink:0; margin-top: 2px;" aria-hidden="true">
                   <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.58l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/>
                 </svg>
-                {f}
+                <span set:html={f} />
               </li>
             ))}
           </ul>
-          <a href="/warteliste" class={t.highlight ? 'btn-primary text-center' : 'btn-secondary text-center'}>
+          <a
+            href={t.ctaHref}
+            class={t.highlight ? 'btn-primary' : 'btn-secondary'}
+            style="text-align: center; justify-content: center;"
+          >
             {t.cta} →
           </a>
         </li>
       ))}
     </ul>
 
-    <p class="text-center text-xs text-[color:var(--color-ink-300)] mt-8">
-      Alle Preise sind Pilotpreise und als solche gekennzeichnet. Jahresabo mit Rabatt verfügbar. Auf Anfrage auch Angebote für Träger mit &gt; 5 Diensten.
+    <p style="text-align: center; font-size: 0.875rem; color: var(--color-neutral-400); margin-top: var(--space-8);">
+      Keine Kreditkarte beim Start · Monatlich kündbar · Daten jederzeit exportierbar
     </p>
+
   </div>
 </section>

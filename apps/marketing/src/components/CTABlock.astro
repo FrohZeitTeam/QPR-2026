@@ -1,27 +1,119 @@
 ---
+// Sektion 8 — Finaler CTA
 interface Props {
   headline?: string;
   subline?: string;
   ctaText?: string;
   ctaHref?: string;
+  showCountdown?: boolean;
 }
 
 const {
-  headline = "Jetzt prüfen — bevor der 1. Juli 2026 kommt.",
-  subline = "Sichern Sie sich frühen Zugang, beeinflussen Sie die Produktentwicklung und erhalten Sie den Pilot-Tarif.",
-  ctaText = "Auf die Warteliste eintragen →",
+  headline = "Wissen Sie heute, wo Ihr Dienst steht?",
+  subline = "Die neue MD-Qualitätsprüfung nach QPR-Richtlinien beginnt am 1. Juli 2026 — mit einem neuen Bewertungssystem, neuen Anforderungen und öffentlich sichtbaren Ergebnissen. QPR-2026 gibt Ihnen die Klarheit, die Sie brauchen: in 15 Minuten wissen Sie, welche Lücken zu schließen sind — und können sofort handeln.",
+  ctaText = "Jetzt kostenlos starten — Readiness-Check in 15 Minuten",
   ctaHref = "/warteliste",
+  showCountdown = true,
 } = Astro.props;
 ---
-<section class="bg-[color:var(--color-primary)] text-[color:var(--color-primary-on)] py-16 md:py-20">
-  <div class="container-narrow text-center">
-    <h2 class="text-[color:var(--color-primary-on)] mb-4">{headline}</h2>
-    <p class="opacity-85 mb-8 max-w-xl mx-auto leading-relaxed">
+
+<section
+  style="background: var(--color-petrol-700); color: #FFFFFF; padding: var(--space-16) 0 var(--space-20);"
+  aria-labelledby="cta-headline"
+>
+  <div class="container-narrow" style="text-align: center;">
+
+    {showCountdown && (
+      <div
+        id="cta-countdown"
+        aria-label="Countdown bis 1. Juli 2026"
+        style="
+          display: inline-flex;
+          align-items: center;
+          gap: var(--space-2);
+          background: rgba(255,255,255,0.12);
+          border: 1px solid rgba(255,255,255,0.25);
+          border-radius: var(--radius-pill);
+          padding: 8px 20px;
+          margin-bottom: var(--space-8);
+          font-size: 0.9375rem;
+          font-weight: 600;
+          color: rgba(255,255,255,0.95);
+        "
+      >
+        <span class="pulse-dot" style="background: #FCD34D;" aria-hidden="true"></span>
+        <span id="cta-cd-text">Noch … Tage bis zum 1. Juli 2026</span>
+      </div>
+    )}
+
+    <h2
+      id="cta-headline"
+      style="color: #FFFFFF; margin: 0 0 var(--space-6) 0; max-width: 24ch; margin-inline: auto; margin-bottom: var(--space-6);"
+    >
+      {headline}
+    </h2>
+
+    <p
+      style="
+        color: rgba(255,255,255,0.85);
+        max-width: 52ch;
+        margin-inline: auto;
+        margin-bottom: var(--space-8);
+        font-size: 1.0625rem;
+        line-height: 1.7;
+      "
+    >
       {subline}
     </p>
-    <a href={ctaHref} class="inline-flex items-center justify-center gap-2 bg-[color:var(--color-accent)] text-[color:var(--color-accent-on)] px-8 py-4 rounded-xl font-bold no-underline hover:bg-[#2471A3] transition-colors text-lg">
+
+    <a
+      href={ctaHref}
+      style="
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: var(--color-action-600);
+        color: #FFFFFF;
+        padding: 16px 32px;
+        border-radius: var(--radius-md);
+        font-size: 1.125rem;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        transition: background 150ms ease, transform 150ms ease;
+      "
+      onmouseover="this.style.background='#154360'; this.style.transform='translateY(-2px)'"
+      onmouseout="this.style.background='#2471A3'; this.style.transform='translateY(0)'"
+    >
       {ctaText}
     </a>
-    <p class="mt-4 text-sm opacity-70">Kostenlos, unverbindlich. Keine Kreditkarte erforderlich.</p>
+
+    <p style="margin: var(--space-4) 0 0 0; font-size: 0.875rem; color: rgba(255,255,255,0.65);">
+      Kein Konto erforderlich. Keine Kreditkarte. Sofort loslegen.
+    </p>
+
+    <p style="margin: var(--space-5) 0 0 0; font-size: 0.9375rem; color: rgba(255,255,255,0.75);">
+      Lieber erst eine Demo sehen?
+      <a
+        href="mailto:info@qpr-2026.de?subject=Demo-Anfrage QPR-2026"
+        style="color: rgba(255,255,255,0.9); font-weight: 600;"
+      >→ Demo buchen (15 Min. mit einem QPR-Experten)</a>
+    </p>
+
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    var el = document.getElementById('cta-cd-text');
+    if (!el) return;
+    var target = new Date('2026-07-01T00:00:00');
+    var days = Math.ceil((target - new Date()) / 86400000);
+    if (days > 0) {
+      el.textContent = 'Noch ' + days + ' Tage bis zum 1. Juli 2026';
+    } else {
+      el.textContent = 'Stichtag 1. Juli 2026 ist erreicht';
+    }
+  })();
+</script>

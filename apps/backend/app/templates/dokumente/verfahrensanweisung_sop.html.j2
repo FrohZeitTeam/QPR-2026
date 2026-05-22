@@ -1,0 +1,57 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck und Geltungsbereich</h2>
+  {% if ki is defined and ki.zweck is defined %}
+    {{ ki.zweck | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+  <p><strong>Thema:</strong> {{ thema if thema else doc.title }}</p>
+  <p>Diese Verfahrensanweisung gilt für alle Mitarbeitenden des {{ org.name }},
+     die mit dem beschriebenen Verfahren betraut sind.</p>
+  <div class="hint-box hint-box--info">
+    <strong>Hinweis:</strong> Vor Freigabe durch die {{ org.leitung_label }} einrichtungsspezifisch
+    zu prüfen und ggf. anzupassen.
+  </div>
+</section>
+
+<section>
+  <h2>2. Vorgehen / Prozessbeschreibung</h2>
+  {% if ki is defined and ki.vorgehen is defined %}
+    {{ ki.vorgehen | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+  <div class="hint-box hint-box--warn">
+    <strong>Prüferfordernis:</strong> Schrittabfolge (ggf. als Flussdiagramm) ist
+    einrichtungsspezifisch zu detaillieren und mit Verantwortlichen abzustimmen.
+  </div>
+</section>
+
+<section>
+  <h2>3. Verantwortlichkeiten</h2>
+  {% if ki is defined and ki.verantwortlichkeiten is defined %}
+    {{ ki.verantwortlichkeiten | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+  <table class="qpr-table no-break">
+    <thead><tr><th>Funktion</th><th>Verantwortlichkeit</th></tr></thead>
+    <tbody>
+      <tr><td>{{ org.leitung_label }}</td><td>Freigabe, Schulungsanordnung, Wirksamkeitsprüfung</td></tr>
+      <tr><td>Ausführende Mitarbeitende</td><td>Umsetzung gemäß Verfahren, Rückmeldung bei Problemen</td></tr>
+      <tr><td>Qualitätsbeauftragte/r</td><td>Jährliche Überprüfung und Aktualisierung</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Mitgeltende Dokumente</h2>
+  <ul>
+    <li>Relevante Gesetze und Richtlinien (einrichtungsspezifisch zu ergänzen)</li>
+    <li>Organigramm / Stellenbeschreibungen</li>
+    <li>Qualifikationsmatrix</li>
+  </ul>
+</section>
+{% endblock %}

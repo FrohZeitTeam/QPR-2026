@@ -1,67 +1,115 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "Datenschutzerklärung — QPR·2026";
-const description = "Datenschutzerklärung für QPR-2026 gemäß DSGVO. Informationen zur Verarbeitung personenbezogener Daten durch Fröhlich Dienste.";
+const title = "Datenschutzerklärung — QPR-2026";
+const description = "Datenschutzerklärung für QPR-2026 gemäß DSGVO. Informationen zur Verarbeitung personenbezogener Daten durch Fröhlich Dienste. Server in Deutschland.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/datenschutz">
-  <section class="py-14 md:py-20">
+
+  <section style="background: var(--color-petrol-050); padding: 2.5rem 0 3rem;">
     <div class="container-narrow">
-      <div class="bg-[color:var(--color-yellow-soft)] border border-[color:var(--color-yellow)] rounded-lg p-4 text-sm text-[color:var(--color-yellow)] mb-10">
-        <strong>Entwurf — rechtlich zu prüfen:</strong> Diese Datenschutzerklärung ist ein Muster-Platzhalter und muss vor dem Go-live von einem Datenschutzbeauftragten oder einer Rechtsanwaltskanzlei geprüft und angepasst werden.
+      <span class="section-label">Rechtliches</span>
+      <h1 style="margin: 0;">Datenschutzerklärung</h1>
+    </div>
+  </section>
+
+  <section style="padding: 3rem 0 5rem;">
+    <div class="container-narrow">
+
+      <div
+        style="
+          background: var(--color-ampel-b-bg);
+          border: 1px solid var(--color-ampel-b);
+          border-radius: var(--radius-md);
+          padding: 1rem 1.25rem;
+          font-size: 0.875rem;
+          color: var(--color-ampel-b);
+          margin-bottom: 2.5rem;
+        "
+      >
+        <strong>Entwurf — rechtlich zu prüfen:</strong> Diese Datenschutzerklärung ist ein
+        Muster-Platzhalter und muss vor dem Go-live von einem Datenschutzbeauftragten oder einer
+        Rechtsanwaltskanzlei geprüft und angepasst werden.
       </div>
 
-      <h1 class="mb-8">Datenschutzerklärung</h1>
+      <div style="display: flex; flex-direction: column; gap: 2.5rem; color: var(--color-neutral-600);">
 
-      <div class="space-y-10 text-[color:var(--color-ink-600)]">
         <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">1. Verantwortlicher</h2>
-          <p>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">
+            1. Verantwortlicher
+          </h2>
+          <p style="line-height: 1.7; margin: 0;">
             Verantwortlicher im Sinne der DSGVO ist:<br />
-            <strong class="text-[color:var(--color-ink-900)]">Fröhlich Dienste</strong><br />
+            <strong style="color: var(--color-neutral-900);">Fröhlich Dienste</strong><br />
             [Adresse]<br />
             E-Mail: <a href="mailto:info@qpr-2026.de">info@qpr-2026.de</a>
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">2. Erhobene Daten und Verarbeitungszwecke</h2>
-          <h3 class="text-base font-semibold text-[color:var(--color-ink-900)] mb-2">Serverlogs</h3>
-          <p>
-            Bei jedem Aufruf unserer Website werden automatisch Informationen in Serverlogs gespeichert (IP-Adresse, aufgerufene Seite, Datum/Uhrzeit, Browser). Diese Daten werden für maximal 7 Tage gespeichert und dienen ausschließlich der Sicherstellung des Betriebs (Art. 6 Abs. 1 lit. f DSGVO).
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">
+            2. Erhobene Daten und Verarbeitungszwecke
+          </h2>
+          <h3 style="font-size: 1rem; font-weight: 600; color: var(--color-neutral-900); margin: 0 0 0.5rem 0;">Serverlogs</h3>
+          <p style="line-height: 1.7; margin: 0 0 1rem 0;">
+            Bei jedem Aufruf werden automatisch Informationen in Serverlogs gespeichert
+            (IP-Adresse, aufgerufene Seite, Datum/Uhrzeit, Browser). Diese Daten werden für
+            maximal 7 Tage gespeichert und dienen ausschließlich der Betriebssicherung
+            (Art. 6 Abs. 1 lit. f DSGVO).
           </p>
-          <h3 class="text-base font-semibold text-[color:var(--color-ink-900)] mb-2 mt-4">Kontaktanfragen / Warteliste</h3>
-          <p>
-            Wenn Sie über das Wartelisten-Formular Kontakt aufnehmen, werden die von Ihnen übermittelten Daten (Name, Dienstname, E-Mail, QPR-Typ) zur Bearbeitung Ihrer Anfrage gespeichert (Art. 6 Abs. 1 lit. b DSGVO). Eine Weitergabe an Dritte erfolgt nicht.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">3. Cookies und Tracking</h2>
-          <p>
-            Diese Website verwendet ausschließlich technisch notwendige Cookies. Es werden keine Analyse- oder Tracking-Tools eingesetzt. Es findet kein Einsatz von Google Analytics, Facebook Pixel oder ähnlichen Diensten statt.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">4. Hosting</h2>
-          <p>
-            Diese Website wird auf Servern in Deutschland gehostet. Der Auftragsverarbeitungsvertrag mit dem Hosting-Anbieter liegt vor.
+          <h3 style="font-size: 1rem; font-weight: 600; color: var(--color-neutral-900); margin: 0 0 0.5rem 0;">Kontaktanfragen / Warteliste</h3>
+          <p style="line-height: 1.7; margin: 0;">
+            Wenn Sie über das Wartelisten-Formular Kontakt aufnehmen, werden die von Ihnen
+            übermittelten Daten zur Bearbeitung Ihrer Anfrage gespeichert (Art. 6 Abs. 1 lit. b DSGVO).
+            Eine Weitergabe an Dritte erfolgt nicht.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">5. Ihre Rechte</h2>
-          <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) und Widerspruch (Art. 21 DSGVO).</p>
-          <p class="mt-2">Zur Ausübung Ihrer Rechte wenden Sie sich an: <a href="mailto:info@qpr-2026.de">info@qpr-2026.de</a></p>
-          <p class="mt-2">Sie haben außerdem das Recht, Beschwerde bei einer Datenschutzaufsichtsbehörde einzulegen.</p>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">
+            3. Cookies und Tracking
+          </h2>
+          <p style="line-height: 1.7; margin: 0;">
+            Diese Website verwendet ausschließlich technisch notwendige Cookies.
+            Es werden keine Analyse- oder Tracking-Tools eingesetzt.
+            Kein Google Analytics, kein Facebook Pixel, kein externes Tracking.
+          </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">6. Aktualität dieser Erklärung</h2>
-          <p>Stand: [Datum einsetzen]. Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen.</p>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">4. Hosting</h2>
+          <p style="line-height: 1.7; margin: 0;">
+            Diese Website wird auf Servern in Deutschland gehostet.
+            Der Auftragsverarbeitungsvertrag mit dem Hosting-Anbieter liegt vor.
+          </p>
         </div>
+
+        <div>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">5. Ihre Rechte</h2>
+          <p style="line-height: 1.7; margin: 0 0 0.75rem 0;">
+            Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16),
+            Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18),
+            Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO).
+          </p>
+          <p style="line-height: 1.7; margin: 0 0 0.75rem 0;">
+            Zur Ausübung Ihrer Rechte: <a href="mailto:info@qpr-2026.de">info@qpr-2026.de</a>
+          </p>
+          <p style="line-height: 1.7; margin: 0;">
+            Sie haben außerdem das Recht, Beschwerde bei einer Datenschutzaufsichtsbehörde einzulegen.
+          </p>
+        </div>
+
+        <div>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">
+            6. Aktualität dieser Erklärung
+          </h2>
+          <p style="line-height: 1.7; margin: 0;">
+            Stand: [Datum einsetzen]. Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen.
+          </p>
+        </div>
+
       </div>
     </div>
   </section>
+
 </BaseLayout>

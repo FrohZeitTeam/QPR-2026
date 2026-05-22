@@ -4,19 +4,24 @@ import ThreeSteps from "../components/ThreeSteps.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
 import CTABlock from "../components/CTABlock.astro";
 
-const title = "So funktioniert QPR·2026 — Schritt für Schritt zur Prüfungssicherheit";
+const title = "So funktioniert QPR-2026 — In 3 Schritten zur Prüfungsreife | QPR-2026";
 const description =
-  "Wie QPR-2026 ambulante Pflege- und Betreuungsdienste auf die neue MD-Qualitätsprüfung vorbereitet: Readiness-Check, Prüfungsmappe, Ereignis-Log — in drei Schritten.";
+  "QPR-2026 führt ambulante Pflegedienste in 3 Schritten durch die Vorbereitung auf die neue MD-Qualitätsprüfung: Readiness-Check, Dokumente generieren, prüffertige ZIP-Mappe exportieren.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/so-funktionierts">
-  <section class="bg-[color:var(--color-surface-dark)] py-14 md:py-20">
+
+  <!-- Seiten-Hero -->
+  <section
+    style="background: var(--color-petrol-050); padding: 3.5rem 0 4rem;"
+    aria-labelledby="sofunkts-headline"
+  >
     <div class="container-narrow">
-      <div class="inline-flex items-center gap-2 bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary)] text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full mb-6">
-        Wie es funktioniert
-      </div>
-      <h1 class="mb-4">In drei Schritten prüfungsbereit</h1>
-      <p class="text-lg text-[color:var(--color-ink-600)] max-w-2xl">
-        QPR-2026 ist kein Handbuch — es ist ein strukturiertes Werkzeug, das Ihren Dienst Schritt für Schritt auf den Medizinischen Dienst vorbereitet. Ab dem ersten Login bis zur fertigen Prüfungsmappe.
+      <span class="section-label">Wie es funktioniert</span>
+      <h1 id="sofunkts-headline" style="margin-bottom: 1rem;">In 3 Schritten zur prüffertigen Mappe</h1>
+      <p style="font-size: 1.125rem; color: var(--color-neutral-600); max-width: 52ch; line-height: 1.7; margin: 0;">
+        QPR-2026 ist kein Handbuch — es ist ein strukturiertes Werkzeug, das Ihren ambulanten Pflegedienst
+        Schritt für Schritt auf den Medizinischen Dienst vorbereitet.
+        Ab dem ersten Login bis zur fertigen Prüfungsmappe.
       </p>
     </div>
   </section>
@@ -25,68 +30,80 @@ const description =
   <FeatureGrid />
 
   <!-- Paradigmenwechsel-Erklärblock -->
-  <section class="py-16 md:py-20" aria-labelledby="paradigma-headline">
+  <section style="padding: 4rem 0 5rem;" aria-labelledby="paradigma-headline">
     <div class="container-narrow">
-      <div class="text-center mb-10">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider text-[color:var(--color-accent)] mb-2">
-          Hintergrund
-        </span>
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <span class="section-label">Hintergrund</span>
         <h2 id="paradigma-headline">Der Paradigmenwechsel: Was sich wirklich ändert</h2>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="card border-l-4 border-[color:var(--color-red)]">
-          <h3 class="text-base font-bold mb-3 text-[color:var(--color-red)]">Bisher: Doku-Vollständigkeit</h3>
-          <ul class="space-y-2 text-sm text-[color:var(--color-ink-600)] list-none p-0 m-0">
-            <li class="flex items-start gap-2">
-              <span class="text-[color:var(--color-red)] font-bold mt-0.5">✗</span>
-              Schulnoten 1–5 als Gesamtbewertung
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-[color:var(--color-red)] font-bold mt-0.5">✗</span>
-              Fokus auf vollständige Pflegedokumentation
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-[color:var(--color-red)] font-bold mt-0.5">✗</span>
-              Dikke Akten = gute Bewertung
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-[color:var(--color-red)] font-bold mt-0.5">✗</span>
-              Bewertung wenig transparent
-            </li>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 1.5rem;
+        "
+      >
+        <div
+          class="card"
+          style="border-left: 4px solid var(--color-ampel-d);"
+        >
+          <h3 style="font-size: 1rem; font-weight: 700; margin: 0 0 0.75rem 0; color: var(--color-ampel-d);">
+            Bisher: Doku-Vollständigkeit
+          </h3>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            {[
+              "Schulnoten 1–5 als Gesamtbewertung",
+              "Fokus auf vollständige Pflegedokumentation",
+              "Dicke Akten = gute Bewertung",
+              "Bewertung wenig transparent",
+            ].map(item => (
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; color: var(--color-neutral-600);">
+                <span style="color: var(--color-ampel-d); font-weight: 700; flex-shrink: 0;">✗</span>
+                {item}
+              </li>
+            ))}
           </ul>
         </div>
 
-        <div class="card border-l-4 border-[color:var(--color-green)]">
-          <h3 class="text-base font-bold mb-3 text-[color:var(--color-green)]">Ab 1.7.2026: Ergebnisqualität</h3>
-          <ul class="space-y-2 text-sm text-[color:var(--color-ink-600)] list-none p-0 m-0">
-            <li class="flex items-start gap-2">
-              <span class="text-[color:var(--color-green)] font-bold mt-0.5">✓</span>
-              A/B/C/D-Bewertung je Qualitätsbereich
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-[color:var(--color-green)] font-bold mt-0.5">✓</span>
-              Fokus auf tatsächliche Outcomes bei Pflegebedürftigen
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-[color:var(--color-green)] font-bold mt-0.5">✓</span>
-              Risikomanagement und Beschwerdebearbeitung zentral
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-[color:var(--color-green)] font-bold mt-0.5">✓</span>
-              Klare Kriterien — nachvollziehbar für Dienste
-            </li>
+        <div
+          class="card"
+          style="border-left: 4px solid var(--color-ampel-a);"
+        >
+          <h3 style="font-size: 1rem; font-weight: 700; margin: 0 0 0.75rem 0; color: var(--color-ampel-a);">
+            Ab 1.7.2026: Ergebnisqualität
+          </h3>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            {[
+              "A/B/C/D-Bewertung je Qualitätsbereich",
+              "Fokus auf tatsächliche Outcomes bei Pflegebedürftigen",
+              "Risikomanagement und Beschwerdebearbeitung zentral",
+              "Klare Kriterien — nachvollziehbar für Dienste",
+            ].map(item => (
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; color: var(--color-neutral-600);">
+                <span style="color: var(--color-ampel-a); font-weight: 700; flex-shrink: 0;">✓</span>
+                {item}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
 
-      <div class="card-soft mt-8 text-center">
-        <p class="text-sm text-[color:var(--color-ink-600)] m-0">
-          QPR-2026 übersetzt diese neuen Anforderungen direkt in Ihr Arbeitsalltag — damit Sie wissen, worauf es ankommt.
+      <div
+        class="card-soft"
+        style="margin-top: 2rem; text-align: center;"
+      >
+        <p style="font-size: 0.9375rem; color: var(--color-neutral-600); margin: 0;">
+          QPR-2026 übersetzt diese neuen Anforderungen direkt in Ihren Arbeitsalltag —
+          damit Sie wissen, worauf es wirklich ankommt.
         </p>
       </div>
     </div>
   </section>
 
-  <CTABlock />
+  <CTABlock
+    headline="Bereit? In 15 Minuten wissen Sie, wo Sie stehen."
+    subline="Der Readiness-Check ist kostenlos und erfordert keine Registrierung. Starten Sie jetzt — vor dem 1. Juli 2026."
+  />
+
 </BaseLayout>

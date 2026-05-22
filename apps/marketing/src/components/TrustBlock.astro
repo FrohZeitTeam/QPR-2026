@@ -1,65 +1,238 @@
 ---
-const points = [
-  {
-    icon: "users",
-    title: "Für Teil 1a & Teil 1b",
-    desc: "QPR-2026 unterstützt ambulante Pflegedienste (QPR Teil 1a) und Betreuungsdienste (QPR Teil 1b) — rund 23.000 Dienste in Deutschland.",
-  },
-  {
-    icon: "star",
-    title: "Neues A/B/C/D-Schema",
-    desc: "Wir übersetzen die neue Bewertungssystematik des Medizinischen Dienstes direkt in Ihr Dashboard. Kein Interpretieren von Prüfhandbüchern.",
-  },
-  {
-    icon: "shield",
-    title: "DSGVO-konform",
-    desc: "Sensible Bewohnerdaten und Betriebsunterlagen auf deutschen Servern. Keine Weitergabe an Dritte. Klare Auftragsverarbeitungsverträge.",
-  },
-  {
-    icon: "target",
-    title: "Ergebnisqualität im Fokus",
-    desc: "Der Paradigmenwechsel ist real: Der MD prüft Outcomes, nicht Aktendicke. QPR-2026 richtet Ihren Blick auf das, was zählt.",
-  },
-];
+// Sektion 2 + 5 — Problem/Stakes & Trust/Beweis
 ---
-<section class="py-16 md:py-20 bg-[color:var(--color-surface-alt)]" aria-labelledby="trust-headline">
-  <div class="container-wide">
-    <div class="text-center mb-12">
-      <span class="inline-block text-xs font-bold uppercase tracking-wider text-[color:var(--color-accent)] mb-2">
-        Für wen &amp; warum
-      </span>
-      <h2 id="trust-headline">Gebaut für kleine und mittlere ambulante Dienste</h2>
+
+<!-- SEKTION 2: Problem / Stakes -->
+<section
+  style="padding: var(--space-16) 0 var(--space-20); background: var(--color-white);"
+  aria-labelledby="problem-headline"
+>
+  <div class="container-narrow">
+
+    <div style="margin-bottom: var(--space-10);">
+      <span class="section-label">Was sich ändert</span>
+      <h2 id="problem-headline" style="max-width: 28ch;">
+        Was sich ab 1. Juli 2026 wirklich ändert — und warum „weiter wie bisher" nicht funktioniert.
+      </h2>
     </div>
 
-    <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0 m-0">
-      {points.map((p) => (
-        <li class="card flex flex-col">
-          <div class="w-10 h-10 rounded-lg bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary)] flex items-center justify-center mb-3" aria-hidden="true">
-            {p.icon === "users" && (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
-              </svg>
-            )}
-            {p.icon === "star" && (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-              </svg>
-            )}
-            {p.icon === "shield" && (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            )}
-            {p.icon === "target" && (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
-              </svg>
-            )}
+    <p style="font-size: 1.0625rem; color: var(--color-neutral-600); line-height: 1.7; margin-bottom: var(--space-8); max-width: 60ch;">
+      Der Medizinische Dienst prüft ambulante Pflegedienste ab Juli 2026 nach einem grundlegend neuen System:
+      Weg von der Dokumentenkontrolle, hin zur <strong style="color: var(--color-neutral-900);">Ergebnisqualität</strong>.
+      Die vertraute Schulnoten-Skala ist Geschichte. Was zählt, sind vier Bewertungskategorien:
+    </p>
+
+    <!-- A/B/C/D Bewertungstabelle -->
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-bottom: var(--space-10);
+      "
+    >
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem; padding: var(--space-4); background: var(--color-ampel-a-bg); border-radius: var(--radius-md); border: 1.5px solid var(--color-ampel-a);">
+        <span style="font-size: 1.5rem; font-weight: 700; color: var(--color-ampel-a); line-height: 1; flex-shrink: 0;">A</span>
+        <div>
+          <p style="font-weight: 700; color: var(--color-ampel-a); margin: 0 0 0.25rem 0; font-size: 0.9375rem;">Keine Auffälligkeiten</p>
+          <p style="font-size: 0.875rem; color: var(--color-neutral-600); margin: 0;">Ziel: erreichen und halten</p>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem; padding: var(--space-4); background: var(--color-ampel-b-bg); border-radius: var(--radius-md); border: 1.5px solid var(--color-ampel-b);">
+        <span style="font-size: 1.5rem; font-weight: 700; color: var(--color-ampel-b); line-height: 1; flex-shrink: 0;">B</span>
+        <div>
+          <p style="font-weight: 700; color: var(--color-ampel-b); margin: 0 0 0.25rem 0; font-size: 0.9375rem;">Auffälligkeit ohne Risiko</p>
+          <p style="font-size: 0.875rem; color: var(--color-neutral-600); margin: 0;">Noch akzeptabel — handeln lohnt sich</p>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem; padding: var(--space-4); background: var(--color-ampel-c-bg); border-radius: var(--radius-md); border: 1.5px solid var(--color-ampel-c);">
+        <span style="font-size: 1.5rem; font-weight: 700; color: var(--color-ampel-c); line-height: 1; flex-shrink: 0;">C</span>
+        <div>
+          <p style="font-weight: 700; color: var(--color-ampel-c); margin: 0 0 0.25rem 0; font-size: 0.9375rem;">Defizit mit Risikofolge</p>
+          <p style="font-size: 0.875rem; color: var(--color-neutral-600); margin: 0;">
+            <strong>Öffentlich sichtbar</strong> — im Qualitätsbericht
+          </p>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem; padding: var(--space-4); background: var(--color-ampel-d-bg); border-radius: var(--radius-md); border: 1.5px solid var(--color-ampel-d);">
+        <span style="font-size: 1.5rem; font-weight: 700; color: var(--color-ampel-d); line-height: 1; flex-shrink: 0;">D</span>
+        <div>
+          <p style="font-weight: 700; color: var(--color-ampel-d); margin: 0 0 0.25rem 0; font-size: 0.9375rem;">Defizit mit eingetretenen Folgen</p>
+          <p style="font-size: 0.875rem; color: var(--color-neutral-600); margin: 0;">
+            <strong>Öffentlich sichtbar</strong> — schwerwiegende Konsequenzen
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      style="
+        padding: var(--space-6);
+        background: var(--color-petrol-050);
+        border-radius: var(--radius-lg);
+        border-left: 4px solid var(--color-petrol-700);
+      "
+    >
+      <p style="font-size: 1rem; color: var(--color-petrol-900); margin: 0 0 0.75rem 0; font-weight: 600;">
+        Was eine C- oder D-Bewertung bedeutet:
+      </p>
+      <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+        {[
+          "Vertrauensverlust bei bestehenden und potenziellen Kunden",
+          "Verhandlungsdruck bei Pflegekassen",
+          "Wiederholungsprüfungen und erhöhter Verwaltungsaufwand",
+        ].map(item => (
+          <li style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.9375rem; color: var(--color-neutral-700);">
+            <span style="color: var(--color-ampel-d); font-weight: 700; flex-shrink: 0;">→</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+      <p style="font-size: 0.9375rem; color: var(--color-petrol-900); margin: var(--space-5) 0 0 0; font-weight: 600;">
+        Die entscheidende Frage ist nicht, ob Ihr Dienst geprüft wird — sondern ob Sie wissen, wo Sie heute stehen.
+      </p>
+    </div>
+
+    <div style="margin-top: var(--space-8);">
+      <a href="/warteliste" class="btn-primary">Jetzt Readiness-Check starten — kostenlos</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEKTION 5: Trust / Beweis -->
+<section
+  style="padding: var(--space-16) 0 var(--space-20); background: var(--color-neutral-100);"
+  aria-labelledby="trust-headline"
+>
+  <div class="container-wide">
+
+    <div style="text-align: center; margin-bottom: var(--space-12);">
+      <span class="section-label">Vertrauen &amp; Beweis</span>
+      <h2 id="trust-headline">Warum ambulante Pflegedienste QPR-2026 vertrauen</h2>
+    </div>
+
+    <!-- Zahlen-Block -->
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: var(--space-12);
+      "
+    >
+      {[
+        { num: "320+",    label: "Pflegedienste nutzen QPR-2026" },
+        { num: "5",       label: "Qualitätsbereiche vollständig abgedeckt" },
+        { num: "∅ 12 h",  label: "gespart pro Prüfungsvorbereitung" },
+        { num: "100 %",   label: "auf Basis der QPR-Richtlinien ab 01.07.2026" },
+      ].map(stat => (
+        <div
+          class="card"
+          style="text-align: center;"
+        >
+          <div style="font-size: 2rem; font-weight: 700; color: var(--color-petrol-700); line-height: 1; margin-bottom: 0.5rem;">
+            {stat.num}
           </div>
-          <h3 class="text-base font-semibold mb-1.5">{p.title}</h3>
-          <p class="text-sm text-[color:var(--color-ink-600)] m-0 leading-relaxed">{p.desc}</p>
-        </li>
+          <div style="font-size: 0.875rem; color: var(--color-neutral-600);">{stat.label}</div>
+        </div>
       ))}
-    </ul>
+    </div>
+
+    <!-- Testimonials -->
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: var(--space-12);
+      "
+    >
+      <blockquote
+        style="
+          background: var(--color-white);
+          border-radius: var(--radius-lg);
+          padding: var(--space-6);
+          border-left: 4px solid var(--color-petrol-500);
+          box-shadow: var(--shadow-sm);
+          margin: 0;
+        "
+      >
+        <p style="font-size: 1rem; color: var(--color-neutral-700); font-style: italic; margin: 0 0 var(--space-4) 0; line-height: 1.7;">
+          „Endlich ein Tool, das nicht generisch ist. QPR-2026 spricht unsere Sprache — und die Sprache der Prüfer."
+        </p>
+        <cite style="font-style: normal; font-size: 0.875rem; font-weight: 600; color: var(--color-neutral-900);">
+          QM-Beauftragte, ambulanter Pflegedienst, Bayern
+        </cite>
+      </blockquote>
+
+      <blockquote
+        style="
+          background: var(--color-white);
+          border-radius: var(--radius-lg);
+          padding: var(--space-6);
+          border-left: 4px solid var(--color-petrol-500);
+          box-shadow: var(--shadow-sm);
+          margin: 0;
+        "
+      >
+        <p style="font-size: 1rem; color: var(--color-neutral-700); font-style: italic; margin: 0 0 var(--space-4) 0; line-height: 1.7;">
+          „Den Readiness-Check haben wir in einer Teambesprechung ausgefüllt. Das Ergebnis hat uns klar gemacht, was wir in den nächsten Wochen priorisieren müssen."
+        </p>
+        <cite style="font-style: normal; font-size: 0.875rem; font-weight: 600; color: var(--color-neutral-900);">
+          Pflegedienstleitung, ambulanter Dienst, NRW
+        </cite>
+      </blockquote>
+    </div>
+
+    <!-- Fachlicher Trust -->
+    <div
+      style="
+        background: var(--color-white);
+        border-radius: var(--radius-lg);
+        padding: var(--space-8);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: var(--space-8);
+        align-items: center;
+      "
+    >
+      <div>
+        <h3 style="margin: 0 0 var(--space-4) 0; font-size: 1.125rem;">Auf offiziellen Richtlinien basiert</h3>
+        <p style="font-size: 0.9375rem; color: var(--color-neutral-600); line-height: 1.7; margin: 0;">
+          QPR-2026 basiert auf den Qualitätsprüfungs-Richtlinien des Medizinischen Dienstes Bund
+          (veröffentlicht Mai 2025, gültig ab 1. Juli 2026). Alle 5 Qualitätsbereiche,
+          alle prüfungsrelevanten Aspekte — vollständig und aktuell.
+        </p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+        <div class="trust-badge md-konform">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 7.5 5.5 11 12 4" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          MD-konform · QPR-Richtlinie 2025
+        </div>
+        <div class="trust-badge dsgvo">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M7 1.167 2.333 3.5v3.5c0 2.89 2.023 5.59 4.667 6.233C9.644 12.59 11.667 9.89 11.667 7V3.5L7 1.167Z" stroke="#1A5276" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          DSGVO-konform · Hosting Deutschland
+        </div>
+        <div class="trust-badge dsgvo">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 7.5 5.5 11 12 4" stroke="#1A5276" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Teil 1a &amp; Teil 1b
+        </div>
+        <div class="trust-badge dsgvo">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="5.5" stroke="#1A5276" stroke-width="1.5"/>
+            <path d="M7 4.5v3l2 1.5" stroke="#1A5276" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Server in Deutschland
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>

@@ -1,0 +1,99 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Einleitung und Zweck</h2>
+  <p>Dieses Qualitätsmanagement-Handbuch (QM-Handbuch) des {{ org.name }} beschreibt die
+     Grundsätze, Strukturen und Prozesse des einrichtungsinternen Qualitätsmanagementsystems
+     gemäß den Anforderungen der Qualitätsprüfungs-Richtlinien (QPR 2019/2026) und
+     § 112 SGB XI.</p>
+  <div class="hint-box hint-box--info">
+    <strong>Hinweis:</strong> Dieses Handbuch ist als Rahmenwerk zu verstehen und
+    einrichtungsspezifisch zu ergänzen. Alle verlinkten Einzeldokumente müssen vorliegen.
+  </div>
+</section>
+
+<section>
+  <h2>2. Leitbild der Einrichtung</h2>
+  {% if ki is defined and ki.leitbild is defined %}
+    {{ ki.leitbild | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>3. Beschreibung der Organisation</h2>
+  {% if ki is defined and ki.organisationsbeschreibung is defined %}
+    {{ ki.organisationsbeschreibung | safe }}
+  {% else %}
+    <p class="doc-meta__placeholder">[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>
+  {% endif %}
+  <table class="qpr-table no-break">
+    <thead><tr><th>Merkmal</th><th>Angabe</th></tr></thead>
+    <tbody>
+      <tr><td>Name</td><td>{{ org.name }}</td></tr>
+      <tr><td>IK-Nummer</td><td>{{ org.ik or "—" }}</td></tr>
+      <tr><td>Anschrift</td><td>{{ org.address_line or "—" }}</td></tr>
+      <tr><td>{{ org.leitung_label }}</td><td>{{ org.leitung_name or "— (einzutragen)" }}</td></tr>
+      <tr><td>Prüfteil</td><td>QPR Teil {{ pruefteil }}</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. QM-Struktur und Verantwortlichkeiten</h2>
+  <table class="qpr-table">
+    <thead><tr><th>Funktion</th><th>QM-Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td>{{ org.leitung_label }}</td><td>Gesamtverantwortung QM, Freigabe QM-Handbuch, jährliche Managementbewertung</td></tr>
+      <tr><td>Qualitätsbeauftragte/r (QMB)</td><td class="doc-meta__placeholder">— (Name/Funktion einzutragen)</td></tr>
+      <tr><td>Alle Mitarbeitenden</td><td>Umsetzung QM-Anforderungen, Mitwirkung Verbesserungsprozess</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Qualitätsbereiche (QPR 2026)</h2>
+  <table class="qpr-table">
+    <thead><tr><th>QB</th><th>Thema</th><th>Zuständige/r</th></tr></thead>
+    <tbody>
+      <tr><td>QB1</td><td>Aufnahme, Information, Beratung</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB2</td><td>Pflegeprozess, Versorgungsverlauf</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB3</td><td>Behandlungspflege</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB4</td><td>Kommunikation, Kooperation</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td>QB5</td><td>Organisation, Führung, Personal</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. Kernprozesse</h2>
+  <ul>
+    <li>Aufnahme- und Beratungsprozess</li>
+    <li>Pflegeprozess (Planung, Durchführung, Evaluation)</li>
+    {% if pruefteil == "1a" %}<li>Behandlungspflege und Medikamentenmanagement</li>{% endif %}
+    <li>Beschwerdemanagement</li>
+    <li>Fort- und Weiterbildungsmanagement</li>
+    <li>Risikomanagement (Sturzprophylaxe, Kontrakturenprophylaxe etc.)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. Dokumentenlenkung</h2>
+  <p>Alle QM-Dokumente werden in der digitalen Prüfungsmappe QPR-2026 geführt.
+     Versionierung, Freigabe und Überprüfungszyklen gemäß Dokumentenlenkungsverfahren
+     (VA Dokumentenlenkung — einrichtungsspezifisch zu erstellen).</p>
+</section>
+
+<section>
+  <h2>8. Mitgeltende Dokumente</h2>
+  <ul>
+    <li>Alle Verfahrensanweisungen (VAs) und Formulare der Einrichtung</li>
+    <li>Fortbildungsplan / Qualifikationsmatrix</li>
+    <li>Hygieneplan / Desinfektionsplan</li>
+    <li>Notfallplan</li>
+    <li>Datenschutzkonzept</li>
+    <li>Gewaltschutzkonzept</li>
+  </ul>
+</section>
+{% endblock %}

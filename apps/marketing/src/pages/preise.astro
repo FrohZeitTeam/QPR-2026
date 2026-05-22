@@ -2,22 +2,21 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PriceTable from "../components/PriceTable.astro";
 import CTABlock from "../components/CTABlock.astro";
-import FAQ from "../components/FAQ.astro";
 
-const title = "Preise — QPR·2026 Pilot-Tarife für ambulante Dienste";
+const title = "Preise — QPR-2026 Tarife für ambulante Pflegedienste | QPR-2026";
 const description =
-  "QPR-2026 Pilot-Preise ab 49 € / Monat. Transparente Tarife für ambulante Pflegedienste und Betreuungsdienste. Jetzt auf die Warteliste für frühen Zugang.";
+  "Transparente Preise für QPR-2026: kostenloser Readiness-Check ohne Registrierung, Basic ab 49 €/Monat, Pro inkl. Dokumentengenerierung. Monatlich kündbar. Keine Kreditkarte beim Start.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/preise">
-  <section class="bg-[color:var(--color-surface-dark)] py-14 md:py-20">
-    <div class="container-narrow text-center">
-      <div class="inline-flex items-center gap-2 bg-[color:var(--color-yellow-soft)] text-[color:var(--color-yellow)] text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full mb-6">
-        <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
-        Pilot-Preise — noch nicht final
-      </div>
-      <h1 class="mb-4">Klar kalkulierbar von Anfang an</h1>
-      <p class="text-lg text-[color:var(--color-ink-600)] max-w-2xl mx-auto">
-        QPR-2026 wird als monatlich kündbares SaaS angeboten. Wer sich jetzt auf die Warteliste einträgt, sichert sich den günstigsten Pilot-Preis — ohne Kreditkarte, ohne Verpflichtung.
+
+  <section style="background: var(--color-petrol-050); padding: 3.5rem 0 4rem;">
+    <div class="container-narrow" style="text-align: center;">
+      <span class="section-label">Preise</span>
+      <h1 style="margin-bottom: 1rem;">Investition, die sich vor dem 1. Juli rechnet</h1>
+      <p style="font-size: 1.125rem; color: var(--color-neutral-600); max-width: 50ch; margin-inline: auto; line-height: 1.7;">
+        QPR-2026 ist für kleine und mittlere ambulante Pflegedienste konzipiert —
+        mit einer Preisstruktur, die das widerspiegelt.
+        Der kostenlose Einstieg erfordert keine Kreditkarte.
       </p>
     </div>
   </section>
@@ -25,14 +24,14 @@ const description =
   <PriceTable />
 
   <!-- FAQ Preise -->
-  <section class="py-12 bg-[color:var(--color-surface-alt)]">
+  <section style="padding: 3rem 0 5rem; background: var(--color-neutral-100);">
     <div class="container-narrow">
-      <h2 class="text-center mb-8">Häufige Fragen zu den Preisen</h2>
-      <div class="space-y-3">
+      <h2 style="text-align: center; margin-bottom: 2rem;">Häufige Fragen zu den Preisen</h2>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
         {[
           {
             q: "Sind die Preise final?",
-            a: "Nein. Es handelt sich um Pilot-Preise. Bis zum offiziellen Go-live (geplant Anfang 2026) können sich die Tarife noch ändern. Pilot-Kunden werden rechtzeitig informiert und erhalten einen Bestpreisschutz.",
+            a: "Es handelt sich um Pilot-Preise. Bis zum offiziellen Go-live können sich die Tarife noch ändern. Pilot-Kunden werden rechtzeitig informiert und erhalten einen Bestpreisschutz.",
           },
           {
             q: "Gibt es einen Jahresrabatt?",
@@ -40,21 +39,32 @@ const description =
           },
           {
             q: "Kann ich monatlich kündigen?",
-            a: "Ja. Alle Pilot-Tarife sind monatlich kündbar. Keine Mindestlaufzeit, keine versteckten Kosten.",
+            a: "Ja. Alle Tarife sind monatlich kündbar. Keine Mindestlaufzeit, keine versteckten Kosten.",
           },
           {
-            q: "Was ist inklusive?",
+            q: "Was ist beim Preis inklusive?",
             a: "Alle Updates bis zum offiziellen Go-live sind kostenlos. Richtlinienänderungen des QPR werden automatisch eingepflegt.",
           },
+          {
+            q: "Was passiert mit meinen Daten nach dem Test?",
+            a: "Sie können alle Daten jederzeit exportieren und Ihr Konto löschen. Keine Abhängigkeit, keine versteckten Verträge. Daten werden nach Kontolöschung innerhalb von 30 Tagen gelöscht.",
+          },
         ].map((f) => (
-          <details class="card cursor-pointer group" name="preise-faq">
-            <summary class="font-semibold list-none flex items-start justify-between gap-4">
+          <details class="card" style="cursor: pointer;" name="preise-faq">
+            <summary
+              style="
+                font-weight: 600; list-style: none;
+                display: flex; align-items: flex-start;
+                justify-content: space-between; gap: 1rem;
+                font-size: 1rem; color: var(--color-neutral-900);
+              "
+            >
               <span>{f.q}</span>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="text-[color:var(--color-ink-600)] shrink-0 transition-transform group-open:rotate-180" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" style="color: var(--color-neutral-600); flex-shrink:0;" aria-hidden="true" class="faq-chevron">
                 <path fill-rule="evenodd" d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z" clip-rule="evenodd"/>
               </svg>
             </summary>
-            <p class="text-[color:var(--color-ink-600)] mt-3 leading-relaxed m-0">{f.a}</p>
+            <p style="color: var(--color-neutral-600); margin-top: 0.75rem; line-height: 1.7; margin-bottom: 0; font-size: 0.9375rem;">{f.a}</p>
           </details>
         ))}
       </div>
@@ -63,6 +73,11 @@ const description =
 
   <CTABlock
     headline="Pilot-Preis sichern — solange er gilt."
-    subline="Einfach auf die Warteliste eintragen. Wir informieren Sie, sobald der Zugang startet."
+    subline="Einfach auf die Warteliste eintragen. Wir informieren Sie, sobald der Zugang startet — rechtzeitig vor dem 1. Juli 2026."
   />
+
 </BaseLayout>
+
+<style>
+  details[open] .faq-chevron { transform: rotate(180deg); }
+</style>

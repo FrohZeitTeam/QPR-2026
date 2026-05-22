@@ -26,7 +26,7 @@ def test_list_generator_templates(client, onboarded_org):
     ids = {t["id"] for t in templates}
     assert {"hygieneplan", "fortbildungsplan", "beschwerdeformular"} <= ids
     for t in templates:
-        assert t["classification"] in ("TEMPLATE", "HYBRID")
+        assert t["classification"] in ("TEMPLATE", "HYBRID", "KI")
 
 
 def test_generate_unknown_template_404(client, onboarded_org):
@@ -114,10 +114,20 @@ class _FakeOrg:
 @pytest.mark.parametrize("pruefteil", ["1a", "1b"])
 @pytest.mark.parametrize(
     "tdef",
-    __import__("app.services.document_generator", fromlist=["REGISTRY"]).REGISTRY,
+    [
+        t for t in
+        __import__("app.services.document_generator", fromlist=["REGISTRY"]).REGISTRY
+        if t.classification == "TEMPLATE"
+    ],
     ids=lambda t: t.id,
 )
 def test_all_registry_templates_render(tdef, pruefteil):
+    """Rendert alle TEMPLATE-Vorlagen (ohne KI-Dependency).
+
+    HYBRID- und KI-Vorlagen werden in test_generator_ki.py mit gemocktem
+    ki_service getestet — hier ausgeschlossen, da sie ki_service.is_enabled()
+    / generate_section() benötigen würden.
+    """
     from app.services import document_generator as dg
 
     org = _FakeOrg(pruefteil)

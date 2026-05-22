@@ -1,19 +1,44 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "Impressum — QPR·2026 von Fröhlich Dienste";
+const title = "Impressum — QPR-2026 von Fröhlich Dienste";
 const description = "Impressum und Anbieterkennzeichnung gemäß § 5 TMG für QPR-2026, betrieben von Fröhlich Dienste.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/impressum">
-  <section class="py-14 md:py-20">
-    <div class="container-narrow">
-      <h1 class="mb-8">Impressum</h1>
 
-      <div class="prose max-w-none space-y-8 text-[color:var(--color-ink-600)]">
+  <section style="background: var(--color-petrol-050); padding: 2.5rem 0 3rem;">
+    <div class="container-narrow">
+      <span class="section-label">Rechtliches</span>
+      <h1 style="margin: 0;">Impressum</h1>
+    </div>
+  </section>
+
+  <section style="padding: 3rem 0 5rem;">
+    <div class="container-narrow">
+
+      <div
+        style="
+          background: var(--color-ampel-b-bg);
+          border: 1px solid var(--color-ampel-b);
+          border-radius: var(--radius-md);
+          padding: 1rem 1.25rem;
+          font-size: 0.875rem;
+          color: var(--color-ampel-b);
+          margin-bottom: 2.5rem;
+        "
+      >
+        <strong>Hinweis:</strong> Dieses Impressum ist ein Platzhalter und muss vor dem Go-live
+        rechtlich geprüft und mit vollständigen Angaben vervollständigt werden.
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 2.5rem; color: var(--color-neutral-600);">
+
         <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">Angaben gemäß § 5 TMG</h2>
-          <p>
-            <strong class="text-[color:var(--color-ink-900)]">Fröhlich Dienste</strong><br />
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">
+            Angaben gemäß § 5 TMG
+          </h2>
+          <p style="line-height: 1.7; margin: 0;">
+            <strong style="color: var(--color-neutral-900);">Fröhlich Dienste</strong><br />
             [Straße und Hausnummer]<br />
             [PLZ] [Ort]<br />
             Deutschland
@@ -21,44 +46,50 @@ const description = "Impressum und Anbieterkennzeichnung gemäß § 5 TMG für Q
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">Kontakt</h2>
-          <p>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">Kontakt</h2>
+          <p style="line-height: 1.7; margin: 0;">
             E-Mail: <a href="mailto:info@qpr-2026.de">info@qpr-2026.de</a><br />
             Telefon: [Telefonnummer]
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-          <p>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">
+            Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+          </h2>
+          <p style="line-height: 1.7; margin: 0;">
             [Name des Verantwortlichen]<br />
             [Adresse wie oben]
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">Streitschlichtung</h2>
-          <p>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">Streitschlichtung</h2>
+          <p style="line-height: 1.7; margin: 0 0 0.75rem 0;">
             Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
-            <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr/</a>.
+            <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">
+              https://ec.europa.eu/consumers/odr/
+            </a>.
             Unsere E-Mail-Adresse finden Sie oben im Impressum.
           </p>
-          <p class="mt-2">
-            Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+          <p style="line-height: 1.7; margin: 0;">
+            Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+            Verbraucherschlichtungsstelle teilzunehmen.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-[color:var(--color-ink-900)] mb-3">Haftung für Inhalte</h2>
-          <p>
-            Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht unter der Verpflichtung, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-900); margin: 0 0 0.75rem 0;">Haftung für Inhalte</h2>
+          <p style="line-height: 1.7; margin: 0;">
+            Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten
+            nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
+            Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
+            Informationen zu überwachen.
           </p>
         </div>
 
-        <div class="bg-[color:var(--color-yellow-soft)] border border-[color:var(--color-yellow)] rounded-lg p-4 text-sm text-[color:var(--color-yellow)]">
-          <strong>Hinweis:</strong> Dieses Impressum ist ein Platzhalter und muss vor dem Go-live rechtlich geprüft und mit vollständigen Angaben vervollständigt werden.
-        </div>
       </div>
     </div>
   </section>
+
 </BaseLayout>

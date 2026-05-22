@@ -1,62 +1,134 @@
 ---
 const year = new Date().getFullYear();
 ---
-<footer class="bg-[color:var(--color-primary)] text-[color:var(--color-primary-on)] mt-24">
-  <div class="container-wide py-16">
-    <div class="grid md:grid-cols-4 gap-12 mb-12">
+
+<footer
+  style="
+    background: var(--color-petrol-900);
+    color: rgba(255,255,255,0.9);
+    margin-top: 0;
+  "
+>
+  <div class="container-wide" style="padding-top: 4rem; padding-bottom: 3rem;">
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 3rem;
+      "
+      class="footer-grid"
+    >
+
+      <!-- Brand -->
       <div>
-        <div class="text-xl font-extrabold mb-3 tracking-tight">QPR·2026</div>
-        <p class="text-sm opacity-80 leading-relaxed">
-          Software für ambulante Pflege- und Betreuungsdienste. Bereit für die neue
-          MD-Qualitätsprüfung ab 1. Juli 2026.
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+          <div
+            style="
+              width: 36px; height: 36px;
+              background: var(--color-petrol-700);
+              border-radius: var(--radius-md);
+              display: flex; align-items: center; justify-content: center;
+            "
+            aria-hidden="true"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="6"  cy="4.5" r="2.5" fill="#28C840"/>
+              <circle cx="14" cy="4.5" r="2.5" fill="#FEBC2E"/>
+              <circle cx="6"  cy="12"  r="2.5" fill="#FF5F57"/>
+              <circle cx="14" cy="12"  r="2.5" fill="rgba(255,255,255,0.3)"/>
+              <rect x="3" y="16.5" width="14" height="1.5" rx="0.75" fill="rgba(255,255,255,0.5)"/>
+            </svg>
+          </div>
+          <span style="font-size: 1.125rem; font-weight: 700; color: #fff; letter-spacing: -0.01em;">
+            QPR<span style="color: var(--color-action-400);">-2026</span>
+          </span>
+        </div>
+        <p style="font-size: 0.875rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin: 0 0 1.25rem 0; max-width: 28ch;">
+          Ihr Vorbereitungspartner für die neue MD-Qualitätsprüfung ambulanter Pflegedienste ab 1. Juli 2026.
         </p>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: rgba(255,255,255,0.6);">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 1.167 2.333 3.5v3.5c0 2.89 2.023 5.59 4.667 6.233C9.644 12.59 11.667 9.89 11.667 7V3.5L7 1.167Z" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            DSGVO-konform · Server Deutschland
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: rgba(255,255,255,0.6);">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7.5 5.5 11 12 4" stroke="rgba(255,255,255,0.6)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            MD-konform nach QPR-Richtlinie 2025
+          </div>
+        </div>
       </div>
 
+      <!-- Produkt -->
       <div>
-        <h3 class="text-sm font-bold mb-3 uppercase tracking-wider opacity-90">Produkt</h3>
-        <ul class="space-y-2 text-sm list-none p-0 m-0">
-          <li><a href="/so-funktionierts" class="opacity-80 hover:opacity-100 no-underline">So funktioniert's</a></li>
-          <li><a href="/preise" class="opacity-80 hover:opacity-100 no-underline">Preise</a></li>
-          <li><a href="/faq" class="opacity-80 hover:opacity-100 no-underline">FAQ</a></li>
-          <li><a href="/warteliste" class="opacity-80 hover:opacity-100 no-underline">Warteliste</a></li>
+        <h3 style="font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin: 0 0 1rem 0;">Produkt</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem;">
+          <li><a href="/so-funktionierts" style="font-size: 0.9rem; color: rgba(255,255,255,0.75); text-decoration: none;">So funktioniert's</a></li>
+          <li><a href="/preise" style="font-size: 0.9rem; color: rgba(255,255,255,0.75); text-decoration: none;">Preise</a></li>
+          <li><a href="/faq" style="font-size: 0.9rem; color: rgba(255,255,255,0.75); text-decoration: none;">FAQ</a></li>
+          <li><a href="/warteliste" style="font-size: 0.9rem; color: rgba(255,255,255,0.75); text-decoration: none;">Warteliste</a></li>
         </ul>
       </div>
 
+      <!-- Rechtliches -->
       <div>
-        <h3 class="text-sm font-bold mb-3 uppercase tracking-wider opacity-90">Rechtliches</h3>
-        <ul class="space-y-2 text-sm list-none p-0 m-0">
-          <li><a href="/impressum" class="opacity-80 hover:opacity-100 no-underline">Impressum</a></li>
-          <li><a href="/datenschutz" class="opacity-80 hover:opacity-100 no-underline">Datenschutz</a></li>
-          <li><a href="/agb" class="opacity-80 hover:opacity-100 no-underline">AGB</a></li>
+        <h3 style="font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin: 0 0 1rem 0;">Rechtliches</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem;">
+          <li><a href="/impressum" style="font-size: 0.9rem; color: rgba(255,255,255,0.75); text-decoration: none;">Impressum</a></li>
+          <li><a href="/datenschutz" style="font-size: 0.9rem; color: rgba(255,255,255,0.75); text-decoration: none;">Datenschutz</a></li>
+          <li><a href="/agb" style="font-size: 0.9rem; color: rgba(255,255,255,0.75); text-decoration: none;">AGB</a></li>
         </ul>
       </div>
 
+      <!-- Kontakt -->
       <div>
-        <h3 class="text-sm font-bold mb-3 uppercase tracking-wider opacity-90">Kontakt</h3>
-        <ul class="space-y-2 text-sm list-none p-0 m-0">
+        <h3 style="font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin: 0 0 1rem 0;">Kontakt</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem;">
           <li>
-            <a href="mailto:info@qpr-2026.de" class="opacity-80 hover:opacity-100 no-underline">
+            <a href="mailto:info@qpr-2026.de" style="font-size: 0.9rem; color: rgba(255,255,255,0.75); text-decoration: none;">
               info@qpr-2026.de
             </a>
           </li>
-          <li class="opacity-80">
+          <li style="font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.5;">
             Fröhlich Dienste<br />
             Deutschland
           </li>
         </ul>
       </div>
-    </div>
 
-    <div class="border-t border-white/15 pt-8">
-      <div class="flex flex-wrap items-center gap-4 text-xs opacity-70">
+    </div><!-- /footer-grid -->
+
+    <!-- Bottom Bar -->
+    <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 2rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font-size: 0.8125rem; color: rgba(255,255,255,0.5);">
         <span>© {year} Fröhlich Dienste</span>
-        <span>·</span>
+        <span aria-hidden="true">·</span>
         <span>DSGVO-konform</span>
-        <span>·</span>
+        <span aria-hidden="true">·</span>
         <span>Server in Deutschland</span>
-        <span>·</span>
-        <span>Diese Website nutzt nur technisch notwendige Cookies. Kein Tracking.</span>
+        <span aria-hidden="true">·</span>
+        <span>Kein Tracking · Nur technisch notwendige Cookies</span>
       </div>
     </div>
+
   </div>
 </footer>
+
+<style>
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 2rem !important;
+    }
+  }
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
