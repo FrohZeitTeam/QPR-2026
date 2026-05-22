@@ -65,6 +65,11 @@ class OrgResponse(BaseModel):
     trial_days_left: int = 0
     is_demo: bool = False  # kostenloser/Demo-Tarif → Word gesperrt, PDF mit Wasserzeichen
 
+    # Pricing / Tier (Phase 5)
+    tier: str = "free"               # normalisierter Pricing-Tier
+    tier_label: str = "Free / Diagnose"
+    capabilities: list[str] = []     # freigeschaltete Feature-Capabilities
+
 
 class OrgUpdateRequest(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=200)

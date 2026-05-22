@@ -75,8 +75,8 @@ class Settings(BaseSettings):
     current_agb_version: str = "2026.1"
     current_privacy_version: str = "2026.1"
 
-    # Trial / Demo
-    trial_days: int = 7
+    # Trial / Demo (Pricing Phase 5: 14-Tage-Trial statt 7)
+    trial_days: int = 14
 
     # Per-Org-Speicherquota
     max_documents_per_org: int = 500

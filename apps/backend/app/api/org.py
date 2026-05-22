@@ -80,6 +80,13 @@ def _org_response(org, db: Session) -> OrgResponse:
     data.trial_active = trial_active
     data.trial_days_left = trial_days_left
     data.is_demo = org.subscription_tier in _FREE_TIERS
+    # Pricing-Tier + Capabilities (Phase 5)
+    from app.core import tiers
+    data.tier = tiers.normalize_tier(org.subscription_tier)
+    data.tier_label = tiers.TIER_LABELS.get(
+        data.tier, "Trial" if data.tier == "trial" else data.tier
+    )
+    data.capabilities = tiers.capabilities_for(org.subscription_tier)
     return data
 
 

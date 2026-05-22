@@ -1,0 +1,78 @@
+"""Tarif-/Tier-Modell und Feature-Capabilities (Phase 5 — Pricing/Packaging).
+
+Vier Tarife (flat pro Dienst):
+  - free       Diagnose: Readiness-Check, Ampel, Lückenliste (dauerhaft kostenlos)
+  - basis      + eigene Dokumente einbinden, Slot-Coverage, Prüfungsmappe, Ereignislog
+  - pro        + Dokumenten-Generator (sauber, Word), Versionierung/Lenkung, Dual-Use
+  - integration + Pflegesoftware-Import, Multi-Standort, AVV-Premium
+
+Die historischen Tarifwerte 'demo'/'trial'/'pilot' bilden den Trial-/Demo-Zustand
+ab: voller Funktionsumfang zum Testen, aber generierte Dokumente nur mit
+Wasserzeichen (org_is_demo). Sie zählen NICHT als bezahltes Abo
+(require_usable_org-Sperre nach Trial-Ablauf bleibt).
+
+Hinweis: Server-seitiges Hard-Gating folgt heute weiterhin der bewährten
+demo/paid-Logik (org_is_demo + require_usable_org). Die Capabilities hier dienen
+(a) der Anzeige/UI-Steuerung im Frontend und (b) als zentrale, erweiterbare
+Quelle für künftiges, feingranulares Gating.
+"""
+
+from __future__ import annotations
+
+# Capability-Konstanten
+CAP_DIAGNOSE = "diagnose"          # Readiness-Check/Ampel/Lückenliste
+CAP_MAPPE = "mappe"               # Upload, Slot-Coverage, Prüfungsmappe-ZIP
+CAP_EVENTS = "events"             # Ereignis-/Risikolog
+CAP_GENERATOR = "generator"       # Dokumenten-Generator (saubere Ausgabe)
+CAP_WORD_EXPORT = "word_export"   # DOCX-Export
+CAP_DUAL_USE = "dual_use"         # Aushang/Karte/Formular-Varianten
+CAP_VERSIONING = "versioning"     # Versionierung/Dokumentenlenkung
+CAP_INTEGRATION = "integration"   # Bestandssystem-Import
+CAP_MULTI_SITE = "multi_site"     # Mehr-Standort/Mandanten
+
+_DIAGNOSE = {CAP_DIAGNOSE}
+_BASIS = _DIAGNOSE | {CAP_MAPPE, CAP_EVENTS}
+_PRO = _BASIS | {CAP_GENERATOR, CAP_WORD_EXPORT, CAP_DUAL_USE, CAP_VERSIONING}
+_INTEGRATION = _PRO | {CAP_INTEGRATION, CAP_MULTI_SITE}
+
+TIER_CAPABILITIES: dict[str, set[str]] = {
+    "free": _DIAGNOSE,
+    "basis": _BASIS,
+    "pro": _PRO,
+    "integration": _INTEGRATION,
+}
+
+TIER_LABELS: dict[str, str] = {
+    "free": "Free / Diagnose",
+    "basis": "Basis",
+    "pro": "Pro",
+    "integration": "Integration",
+}
+
+# Trial/Demo-Tarife: zum Testen voller Funktionsumfang (UI), aber kein bezahltes Abo.
+_TRIAL_TIERS = {"demo", "trial", "pilot"}
+
+
+def normalize_tier(subscription_tier: str | None) -> str:
+    """Bildet den DB-subscription_tier auf einen Pricing-Tier ab."""
+    t = (subscription_tier or "").lower()
+    if t in TIER_CAPABILITIES:
+        return t
+    if t in _TRIAL_TIERS:
+        # Trial: zeigt im UI den vollen (Pro-)Umfang als Vorschau
+        return "trial"
+    return "free"
+
+
+def capabilities_for(subscription_tier: str | None) -> list[str]:
+    """Capabilities eines Tarifs. Trial-Tarife sehen den Pro-Umfang (Vorschau)."""
+    t = normalize_tier(subscription_tier)
+    if t == "trial":
+        caps = _PRO
+    else:
+        caps = TIER_CAPABILITIES.get(t, _DIAGNOSE)
+    return sorted(caps)
+
+
+def has_capability(subscription_tier: str | None, capability: str) -> bool:
+    return capability in capabilities_for(subscription_tier)

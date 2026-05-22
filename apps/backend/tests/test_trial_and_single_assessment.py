@@ -82,7 +82,7 @@ class TestTrialOrgResponse:
         assert body["trial_days_left"] >= 6  # 7 Tage minus Epsilon für Testlaufzeit
 
     def test_trial_ends_at_set(self, client, onboarded_org):
-        """trial_ends_at ist gesetzt und ca. 7 Tage in der Zukunft."""
+        """trial_ends_at ist gesetzt und ca. 14 Tage in der Zukunft (Pricing Phase 5)."""
         resp = client.get("/api/org")
         body = resp.json()
         assert body["trial_ends_at"] is not None
@@ -91,7 +91,7 @@ class TestTrialOrgResponse:
         now = datetime.utcnow()
         diff = (ends - now).total_seconds()
         assert diff > 0, "trial_ends_at muss in der Zukunft liegen"
-        assert diff < 8 * 86400, "trial_ends_at sollte maximal ~8 Tage entfernt sein"
+        assert diff < 15 * 86400, "trial_ends_at sollte maximal ~15 Tage entfernt sein"
 
     def test_trial_inactive_after_expiry(self, client, db_session, onboarded_org):
         """Nach Ablauf des Trials: trial_active=False, trial_days_left=0."""
