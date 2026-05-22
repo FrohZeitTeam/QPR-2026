@@ -4,11 +4,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import type { Document, Org, MappeCoverage, MappeSlotsResponse, MappeSlot, GeneratorTemplate, GeneratorTemplateVariant } from "@/lib/types";
 import { DocRow } from "@/components/documents/DocRow";
-import { UploadForm } from "@/components/documents/UploadForm";
 import { GeneratorPanel } from "@/components/documents/GeneratorPanel";
 import { CoverageHeader } from "@/components/documents/CoverageHeader";
 import { SlotMatrix } from "@/components/documents/SlotMatrix";
-import { BatchUpload } from "@/components/documents/BatchUpload";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "@/components/documents/constants";
 import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass } from "@/components/ui";
 
@@ -81,8 +79,8 @@ export default function DokumentePage() {
   const [zipError, setZipError] = useState<string | null>(null);
   const [zipQbFilter, setZipQbFilter] = useState<Set<string>>(new Set());
 
-  // Upload panel toggle (freier Upload ohne Slot)
-  const [showUpload, setShowUpload] = useState(false);
+  // Ziel-Slot für „Lücke anspringen" (öffnet den Akkordeon-Bereich + scrollt)
+  const [focusSlot, setFocusSlot] = useState<string | null>(null);
 
   // ── Load org ─────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -203,19 +201,11 @@ export default function DokumentePage() {
     loadMappe();
   }
 
-  function handleUploaded(doc: Document) {
-    setDocs((prev) => [doc, ...prev]);
-    setShowUpload(false);
-    loadMappe();
-  }
-
   function jumpToSlot(slotKey: string) {
     setTab("mappe");
-    // Nach einem Tick scrollen (falls Tab gewechselt wird)
-    requestAnimationFrame(() => {
-      const el = document.getElementById(`slot-${slotKey}`);
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
+    // SlotMatrix öffnet den passenden Bereich und scrollt hin (Akkordeon).
+    setFocusSlot(null);
+    requestAnimationFrame(() => setFocusSlot(slotKey));
   }
 
   const missing = useMemo(() => deriveMissing(slots), [slots]);
@@ -227,26 +217,7 @@ export default function DokumentePage() {
       {/* ── Page header ──────────────────────────────────────────────────────── */}
       <PageHeader
         title="Prüfungsmappe"
-        description="Schließen Sie Lücken in Ihrer Mappen-Soll-Struktur: Laden Sie Nachweise je Slot hoch oder erzeugen Sie Entwürfe. Den Fortschritt sehen Sie oben."
-        actions={
-          <Button
-            onClick={() => setShowUpload((v) => !v)}
-            aria-expanded={showUpload}
-            leftIcon={
-              showUpload ? (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-              )
-            }
-          >
-            {showUpload ? "Schließen" : "Dokument hochladen"}
-          </Button>
-        }
+        description="Schließen Sie Lücken in Ihrer Mappen-Soll-Struktur: Laden Sie Nachweise direkt beim passenden Eintrag hoch oder erzeugen Sie Entwürfe. So ist die Zuordnung automatisch korrekt."
       />
 
       {/* ── Demo-Hinweis-Banner ───────────────────────────────────────────────── */}
@@ -281,9 +252,6 @@ export default function DokumentePage() {
         />
       ) : null}
 
-      {/* ── Freier Upload (ohne Slot) ─────────────────────────────────────────── */}
-      {showUpload && <UploadForm onUploaded={handleUploaded} onCancel={() => setShowUpload(false)} />}
-
       {/* ── Generator panel ───────────────────────────────────────────────────── */}
       <GeneratorPanel onGenerated={refetchAll} isDemo={isDemo} org={org} />
 
@@ -314,14 +282,18 @@ export default function DokumentePage() {
       {/* ── Tab: Mappen-Soll (Primäransicht) ──────────────────────────────────── */}
       {tab === "mappe" && (
         <div className="space-y-6">
-          <BatchUpload onUploaded={refetchAll} />
+          <Alert tone="info">
+            Eigene Dokumente laden Sie direkt beim passenden Eintrag hoch
+            (Button „Hochladen" je Eintrag) — dadurch wird die Zuordnung zur
+            Prüfungsmappe automatisch korrekt.
+          </Alert>
 
           {mappeLoading && slots.length === 0 ? (
             <div className="flex items-center justify-center h-40 text-cta">
               <Spinner size={32} />
             </div>
           ) : (
-            <SlotMatrix slots={slots} onChanged={refetchAll} />
+            <SlotMatrix slots={slots} onChanged={refetchAll} focusSlot={focusSlot} />
           )}
         </div>
       )}
