@@ -177,17 +177,30 @@ a {
   object-fit: contain;
 }
 
-.doc-header__logo .logo-placeholder {
-  width: 55mm;
-  height: 25mm;
-  border: 1.5pt dashed var(--qpr-neutral-200);
+/* Wortmarke-Fallback, wenn kein eigenes Logo hinterlegt ist (statt leerer Box) */
+.doc-header__logo .brand-fallback {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  color: var(--qpr-neutral-600);
+  gap: 0.15em;
+}
+
+.doc-header__logo .brand-mark {
+  font-size: 15pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--qpr-primary);
+  line-height: 1;
+}
+
+.doc-header__logo .brand-mark__accent {
+  color: var(--qpr-accent, #2471A3);
+}
+
+.doc-header__logo .brand-org {
   font-size: 8pt;
-  text-align: center;
-  background: var(--qpr-neutral-100);
+  color: var(--qpr-neutral-600);
+  line-height: 1.2;
 }
 
 .doc-header__org {

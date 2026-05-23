@@ -11,7 +11,14 @@
   {% if not variant or variant.chrome %}
   <header class="doc-header">
     <div class="doc-header__logo">
-      <div class="logo-placeholder">[Logo]<br>{{ org.name }}</div>
+      {% if org.logo_data_url %}
+      <img src="{{ org.logo_data_url }}" alt="{{ org.name }}">
+      {% else %}
+      <div class="brand-fallback">
+        <span class="brand-mark">QPR<span class="brand-mark__accent">-2026</span></span>
+        <span class="brand-org">{{ org.name }}</span>
+      </div>
+      {% endif %}
     </div>
     <div class="doc-header__org">
       <div class="dienst-name">{{ org.name }}</div>
