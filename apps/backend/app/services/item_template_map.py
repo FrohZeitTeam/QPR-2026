@@ -1,20 +1,89 @@
 """Mapping: Readiness-Frage (item_code) → passende Generator-Vorlagen.
 
 Kern des QM-Konzepts „Jede Frage ist durch uns lösbar"
-(docs/konzept/qm-frage-entwurf-mapping.md, Prinzip 1): An einer Frage sollen NUR
-die Vorlagen erscheinen, die genau diese Frage lösen — nicht der gesamte
-QB-Vorrat. Ist ein item_code hier nicht hinterlegt, fällt das Frontend auf den
-bisherigen QB-Filter (qb_key) zurück.
+(docs/konzept/qm-frage-entwurf-mapping.md, Prinzip 1): An einer Frage erscheinen
+NUR die Vorlagen, die genau diese Frage lösen — nicht der gesamte QB-Vorrat.
 
-Pflege: nur EXISTIERENDE Template-IDs (aus document_generator.REGISTRY) eintragen.
-Quelle der Zuordnung: docs/konzept/qm-audit/. Wird schrittweise je QB ergänzt.
+WICHTIG: item_codes sind NICHT prüfteil-übergreifend eindeutig (z. B. „QB3.1.1"
+ist in 1a eine ärztliche HKP-Frage, in 1b eine QM-Frage; QB1/QB2 existieren in
+beiden Prüfteilen mit unterschiedlicher Bedeutung). Deshalb getrennte Maps je
+Prüfteil. Ist ein item_code nicht hinterlegt, fällt das Backend/Frontend auf den
+QB-Filter (qb_key) zurück.
+
+Nur EXISTIERENDE Template-IDs eintragen. Quelle: docs/konzept/qm-audit/mapping-*.md.
+Items mit „LÜCKE" (kein passendes Template) bekommen die nächstbeste Näherung,
+bis die neue Vorlage gebaut ist.
 """
 
 from __future__ import annotations
 
-# item_code → Liste von Template-IDs (Reihenfolge = Anzeige-Priorität).
-ITEM_TEMPLATE_MAP: dict[str, list[str]] = {
-    # ── Teil 1a · QB5 (einrichtungsbezogen: QM, Hygiene, Personal/Leitung) ──
+# ── Teil 1a ──────────────────────────────────────────────────────────────────
+_MAP_1A: dict[str, list[str]] = {
+    # QB1 — unabhängig von vereinbarten Leistungen
+    "QB1.1.1": ["pflegeanamnese", "aufnahmebogen", "pflegeplanung"],
+    "QB1.1.2": ["pflegeanamnese", "pflegeplanung"],
+    "QB1.1.3": ["aufnahmebogen", "stammblatt"],
+    "QB1.2.1": ["risikoassessment_bogen"],
+    "QB1.2.2": ["pflegeplanung"],
+    "QB1.3.1": ["sturzprotokoll"],
+    # QB2 — Versorgung im Rahmen vereinbarter Leistungen
+    "QB2.1.1": ["risikoassessment_bogen", "pflegeanamnese"],
+    "QB2.1.2": ["pflegeplanung", "leistungsnachweis"],
+    "QB2.1.3": ["risikoassessment_bogen"],
+    "QB2.2.1": ["pflegeanamnese", "pflegeplanung"],
+    "QB2.2.2": ["pflegeplanung"],
+    "QB2.2.3": ["angehoerigen_kommunikationsprotokoll"],
+    "QB2.3.1": ["pflegeanamnese", "pflegeplanung"],
+    "QB2.3.2": ["pflegeplanung"],
+    "QB2.3.3": ["angehoerigen_kommunikationsprotokoll"],
+    "QB2.4.1": ["pflegeanamnese", "pflegeplanung"],
+    "QB2.4.2": ["pflegeplanung"],
+    "QB2.4.3": ["angehoerigen_kommunikationsprotokoll"],
+    "QB2.4.4": ["pflegeplanung"],
+    "QB2.5.1": ["leistungsnachweis"],
+    "QB2.5.2": ["pflegeanamnese", "leistungsnachweis"],
+    "QB2.5.3": ["leistungsnachweis", "wunddokumentation"],
+    "QB2.6.1": ["pflegeanamnese", "risikoassessment_bogen"],
+    "QB2.6.2": ["pflegeplanung", "leistungsnachweis"],
+    "QB2.6.3": ["leistungsnachweis"],
+    "QB2.7.1": ["pflegeanamnese", "risikoassessment_bogen"],
+    "QB2.7.2": ["pflegeplanung", "leistungsnachweis"],
+    "QB2.7.3": ["leistungsnachweis"],
+    "QB2.8.1": ["pflegeanamnese"],
+    "QB2.8.2": ["pflegeplanung"],
+    "QB2.8.3": ["pflegeplanung", "leistungsnachweis"],
+    "QB2.9.1": ["pflegeanamnese", "angehoerigen_kommunikationsprotokoll"],
+    "QB2.9.3": ["angehoerigen_kommunikationsprotokoll"],
+    "QB2.10.1": ["pflegeanamnese"],
+    "QB2.10.3": ["leistungsnachweis"],
+    # QB3 — Maßnahmen ärztlich verordneter Leistungen (HKP/AKI/pHKP)
+    "QB3.1.1": ["behandlungspflege_leistungsnachweis", "arzt_kommunikationsblatt"],
+    "QB3.1.2": ["arzt_kommunikationsblatt"],
+    "QB3.1.3": ["dienst_tourenplan", "qualifikationsmatrix"],
+    "QB3.1.4": ["verfahrensanweisung_sop", "fortbildungsnachweis_register"],
+    "QB3.2.1": ["arzt_kommunikationsblatt"],
+    "QB3.2.2": ["notfallplan"],
+    "QB3.2.3": ["vitalwertprotokoll", "behandlungspflege_leistungsnachweis", "arzt_kommunikationsblatt"],
+    "QB3.2.4": ["arzt_kommunikationsblatt"],
+    "QB3.2.5": ["verfahrensanweisung_sop"],
+    "QB3.2.6": ["verfahrensanweisung_sop", "fortbildungsnachweis_register", "qualifikationsmatrix"],
+    "QB3.2.7": ["angehoerigen_kommunikationsprotokoll"],
+    "QB3.2.8": ["pflegeplanung", "arzt_kommunikationsblatt"],
+    "QB3.3.1": ["arzt_kommunikationsblatt"],
+    "QB3.3.2": ["risikoassessment_bogen", "arzt_kommunikationsblatt"],
+    "QB3.3.3": ["behandlungspflege_leistungsnachweis", "arzt_kommunikationsblatt"],
+    "QB3.3.4": ["pflegeplanung", "arzt_kommunikationsblatt"],
+    "QB3.3.5": ["angehoerigen_kommunikationsprotokoll"],
+    "QB3.3.6": ["arzt_kommunikationsblatt"],
+    "QB3.3.7": ["qualifikationsmatrix", "fortbildungsnachweis_register"],
+    # QB4 — Sonstige Qualitätsaspekte (Freitext/Beratung, kein Score)
+    "QB4.1.1": ["angehoerigen_kommunikationsprotokoll"],
+    "QB4.1.2": ["angehoerigen_kommunikationsprotokoll"],
+    "QB4.1.3": ["angehoerigen_kommunikationsprotokoll", "beschwerdeformular"],
+    "QB4.2.1": ["gewaltschutzkonzept", "meldeprotokoll_gewalt", "fortbildungsnachweis_register"],
+    "QB4.2.2": ["meldeprotokoll_gewalt", "gewaltschutzkonzept"],
+    "QB4.2.3": ["gewaltschutzkonzept", "fortbildungsnachweis_register"],
+    # QB5 — einrichtungsbezogen (QM, Hygiene, Personal/Leitung)
     "QB5.1.1": ["qm_handbuch", "verfahrensanweisung_sop"],
     "QB5.1.2": ["leitlinien_nutzungsnachweis", "qm_handbuch"],
     "QB5.1.3": ["massnahmen_evaluierungsbogen", "qm_handbuch"],
@@ -32,10 +101,51 @@ ITEM_TEMPLATE_MAP: dict[str, list[str]] = {
     "QB5.3.6": ["dienst_tourenplan", "qualifikationsmatrix"],
 }
 
+# ── Teil 1b (Betreuungsdienste) ───────────────────────────────────────────────
+_MAP_1B: dict[str, list[str]] = {
+    # QB1 — personenbezogen (A-D)
+    "QB1.1.1": ["aufnahmebogen", "pflegeanamnese"],
+    "QB1.1.2": ["pflegeanamnese", "aufnahmebogen"],
+    "QB1.2.1": ["risikoassessment_bogen"],
+    "QB1.2.2": ["pflegeplanung", "risikoassessment_bogen"],
+    "QB1.2.3": ["notfallplan"],
+    "QB1.3.1": ["notfallplan"],
+    "QB1.3.2": ["angehoerigen_kommunikationsprotokoll"],
+    "QB1.4.1": ["pflegeanamnese"],
+    "QB1.4.2": ["pflegeplanung"],
+    "QB1.4.3": ["leistungsnachweis"],
+    # QB2 — personenbezogen (Freitext, kein Score)
+    "QB2.1.1": ["angehoerigen_kommunikationsprotokoll"],
+    "QB2.1.2": ["angehoerigen_kommunikationsprotokoll", "leistungsvertrag"],
+    "QB2.1.3": ["angehoerigen_kommunikationsprotokoll"],
+    "QB2.2.1": ["gewaltschutzkonzept"],
+    "QB2.2.2": ["meldeprotokoll_gewalt", "gewaltschutzkonzept"],
+    "QB2.2.3": ["gewaltschutzkonzept"],
+    # QB3 — einrichtungsbezogen (binär)
+    "QB3.1.1": ["qm_handbuch", "verfahrensanweisung_sop"],
+    "QB3.1.2": ["qm_handbuch", "massnahmen_evaluierungsbogen"],
+    "QB3.1.3": ["qm_handbuch", "einarbeitungskonzept", "verfahrensanweisung_sop"],
+    "QB3.1.4": ["qm_handbuch", "massnahmen_evaluierungsbogen"],
+    "QB3.2.1": ["hygieneplan", "desinfektionsplan"],
+    "QB3.2.2": ["hygieneplan"],
+    "QB3.2.3": ["desinfektionsplan"],
+    "QB3.2.4": ["hygieneplan"],
+    "QB3.3.1": ["qualifikationsmatrix"],
+    "QB3.3.2": ["stellenbeschreibung"],
+    "QB3.3.3": ["stellenbeschreibung"],
+    "QB3.3.4": ["stellenbeschreibung", "organigramm"],
+    "QB3.3.5": ["qm_handbuch", "pflegeplanung"],
+}
 
-def template_ids_for_item(item_code: str | None) -> list[str] | None:
+
+def template_ids_for_item(item_code: str | None, pruefteil: str | None = None) -> list[str] | None:
     """Vorlagen-IDs für eine Frage, oder None wenn kein explizites Mapping
-    existiert (Aufrufer fällt dann auf den QB-Filter zurück)."""
+    existiert (Aufrufer fällt dann auf den QB-Filter zurück).
+
+    pruefteil ("1a"/"1b") ist nötig, weil item_codes nicht prüfteil-übergreifend
+    eindeutig sind. Ohne pruefteil wird 1a angenommen (Default-Markt).
+    """
     if not item_code:
         return None
-    return ITEM_TEMPLATE_MAP.get(item_code)
+    table = _MAP_1B if pruefteil == "1b" else _MAP_1A
+    return table.get(item_code)

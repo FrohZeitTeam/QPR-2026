@@ -61,7 +61,7 @@ def list_generator_templates(
 
     templates = document_generator.list_templates(pruefteil)
 
-    mapped_ids = template_ids_for_item(item_code)
+    mapped_ids = template_ids_for_item(item_code, pruefteil)
     if mapped_ids is not None:
         by_id = {t.id: t for t in templates}
         templates = [by_id[tid] for tid in mapped_ids if tid in by_id]
