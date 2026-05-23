@@ -1,0 +1,33 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Die pHKP-Aufnahmedokumentation des {{ org.name }} erfasst bei psychiatrischer häuslicher
+     Krankenpflege (HKP-Richtlinie Nr. 27a) die Ausgangslage, den ärztlichen Behandlungsplan und
+     Krisenfrühwarnzeichen. Sie belegt in QB3 die fachgerechte Aufnahme.</p>
+  <div class="hint-box hint-box--info">pHKP erfordert besondere Qualifikation und enge Anbindung an
+     den behandelnden (Fach-)Arzt / sozialpsychiatrischen Dienst.</div>
+</section>
+<section>
+  <h2>2. Ausgangslage &amp; Behandlungsplan</h2>
+  <table class="qpr-table"><tbody>
+    <tr><td style="width:38%">Versorgte Person (Kürzel)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Verordnete Maßnahmen / Ziele (Arzt)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Behandelnde:r (Fach-)Ärzt:in / SpDi</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Ressourcen / Tagesstruktur</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Krisenfrühwarnzeichen</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Vereinbarungen zur Mitwirkung</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+  </tbody></table>
+</section>
+{% if individuelle_prozesse %}
+<section><h2>3. Individuelle Festlegungen</h2><p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p></section>
+{% endif %}
+<section>
+  <h2>{% if individuelle_prozesse %}4{% else %}3{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB3 — psychiatrische häusliche Krankenpflege (pHKP), Aufnahme</span></li>
+    <li><span class="ref-id">Norm</span><span>HKP-Richtlinie Nr. 27a; § 37 SGB V</span></li>
+    <li><span class="ref-id">Intern</span><span>pHKP-Krisenplan, Arzt-Kommunikationslog, Fallbesprechungsprotokoll</span></li>
+  </ul>
+</section>
+{% endblock %}

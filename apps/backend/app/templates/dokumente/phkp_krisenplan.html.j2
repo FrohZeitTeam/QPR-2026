@@ -1,0 +1,30 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Der pHKP-Krisenplan des {{ org.name }} legt personenspezifisch fest, wie bei einer
+     psychischen Krise reagiert wird — Frühwarnzeichen, Deeskalation und Notfallkontakte. Er
+     belegt in QB3 die Reaktion auf Gefährdungs-/Krisensituationen (pHKP).</p>
+</section>
+<section>
+  <h2>2. Krisenplan</h2>
+  <table class="qpr-table"><tbody>
+    <tr><td style="width:34%">Individuelle Frühwarnzeichen</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Hilfreiche Strategien / Deeskalation</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Was vermieden werden sollte</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Vereinbarte Schritte bei Eskalation</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Notfallkontakte (Arzt, Krisendienst, Klinik, Bezugsperson)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Vorgehen bei Selbst-/Fremdgefährdung</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+  </tbody></table>
+  <div class="hint-box hint-box--warn">Bei akuter Selbst-/Fremdgefährdung: Notruf 112 / ärztlicher
+     Bereitschaftsdienst 116117 / zuständiger Krisendienst. Plan mit der versorgten Person abstimmen.</div>
+</section>
+<section>
+  <h2>3. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB3 — Reaktion auf Krisensituationen (pHKP)</span></li>
+    <li><span class="ref-id">Norm</span><span>HKP-Richtlinie Nr. 27a; § 37 SGB V</span></li>
+    <li><span class="ref-id">Intern</span><span>pHKP-Aufnahmedokumentation, Ereignis-/Risikolog</span></li>
+  </ul>
+</section>
+{% endblock %}

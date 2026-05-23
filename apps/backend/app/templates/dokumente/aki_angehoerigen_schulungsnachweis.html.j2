@@ -1,0 +1,32 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Dieser Nachweis des {{ org.name }} dokumentiert die Schulung von An- und Zugehörigen im Umgang
+     mit Geräten und Notfallsituationen der außerklinischen Intensivpflege. Er belegt in QB3 die
+     Information/Anleitung der Angehörigen (§ 37c SGB V).</p>
+</section>
+<section>
+  <h2>2. Durchgeführte Schulungen</h2>
+  <table class="qpr-table">
+    <thead><tr>
+      <th style="width:12%">Datum</th><th style="width:30%">Schulungsthema (Gerät/Notfall)</th>
+      <th style="width:22%">Geschulte Person</th><th style="width:18%">durch (MA)</th><th style="width:18%">verstanden / Hdz.</th>
+    </tr></thead>
+    <tbody>
+      {% for n in range(1, 8) %}
+      <tr><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&#9633; ja</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--info">Typische Themen: Absauggerät, Beatmungsgerät, Notfallhandgriffe, Alarmreaktion, Kontaktwege.</div>
+</section>
+<section>
+  <h2>3. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB3 — Information/Anleitung Angehöriger (AKI)</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 37c SGB V; AKI-Richtlinie (G-BA)</span></li>
+    <li><span class="ref-id">Intern</span><span>AKI-Aufnahmedokumentation, AKI-Risikoplan</span></li>
+  </ul>
+</section>
+{% endblock %}

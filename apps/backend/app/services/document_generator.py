@@ -672,6 +672,63 @@ REGISTRY: list[TemplateDef] = [
         description="Methodische Anleitung der versorgten Person zur Förderung der Selbstpflegekompetenz (QB2.10).",
         type_label="Plan / Selbstpflegeförderung",
     ),
+    # ── QB3-Spezialvorlagen: HKP / außerklinische Intensiv- (AKI) / psychiatr. HKP (pHKP) ──
+    TemplateDef(
+        id="hkp_kommunikationslog", title="Arzt-Kommunikationslog (HKP)",
+        doc_type="sonstiges", qb_key="QB3", template="hkp_kommunikationslog.html.j2",
+        classification="TEMPLATE",
+        description="Laufendes Protokoll der Arzt-Kommunikation je Person (QB3.1.2/3.2.4, § 132a SGB V).",
+        type_label="Protokoll / Arzt-Kommunikation",
+    ),
+    TemplateDef(
+        id="leitlinien_checkliste_hkp", title="Leitlinien-Checkliste je HKP-Maßnahme",
+        doc_type="sonstiges", qb_key="QB3", template="leitlinien_checkliste_hkp.html.j2",
+        classification="TEMPLATE",
+        description="Nachweis leitlinienkonformer Durchführung je HKP-Maßnahme (QB3.1.4).",
+        type_label="Checkliste / Leitlinien HKP",
+    ),
+    TemplateDef(
+        id="aki_aufnahmedokumentation", title="AKI-Aufnahmedokumentation",
+        doc_type="sonstiges", qb_key="QB3", template="aki_aufnahmedokumentation.html.j2",
+        classification="TEMPLATE",
+        description="Aufnahme außerklinische Intensivpflege inkl. Beatmungsparameter/Weaningpotenzial (QB3.2.1, § 37c SGB V).",
+        type_label="Aufnahme / AKI",
+    ),
+    TemplateDef(
+        id="aki_risikoplan", title="AKI-Risiko- und Notfallplan",
+        doc_type="sonstiges", qb_key="QB3", template="aki_risikoplan.html.j2",
+        classification="TEMPLATE",
+        description="AKI-spezifische Notfallszenarien und Sofortmaßnahmen (QB3.2.2).",
+        type_label="Plan / AKI-Notfall",
+    ),
+    TemplateDef(
+        id="aki_angehoerigen_schulungsnachweis", title="AKI-Angehörigen-Schulungsnachweis",
+        doc_type="fortbildungsnachweis", qb_key="QB3", template="aki_angehoerigen_schulungsnachweis.html.j2",
+        classification="TEMPLATE",
+        description="Schulungsnachweis für Angehörige zu Geräten/Notfall in der AKI (QB3.2.7).",
+        type_label="Nachweis / AKI-Schulung",
+    ),
+    TemplateDef(
+        id="phkp_aufnahmedokumentation", title="pHKP-Aufnahmedokumentation",
+        doc_type="sonstiges", qb_key="QB3", template="phkp_aufnahmedokumentation.html.j2",
+        classification="TEMPLATE",
+        description="Aufnahme psychiatrische häusliche Krankenpflege inkl. Behandlungsplan/Frühwarnzeichen (QB3.3.1).",
+        type_label="Aufnahme / pHKP",
+    ),
+    TemplateDef(
+        id="phkp_krisenplan", title="pHKP-Krisenplan",
+        doc_type="sonstiges", qb_key="QB3", template="phkp_krisenplan.html.j2",
+        classification="TEMPLATE",
+        description="Personenspezifischer psychiatrischer Krisenplan (Frühwarnzeichen/Deeskalation/Notfallkontakte) (QB3.3.2).",
+        type_label="Plan / pHKP-Krise",
+    ),
+    TemplateDef(
+        id="fallbesprechungsprotokoll_phkp", title="Fallbesprechungsprotokoll (pHKP)",
+        doc_type="sonstiges", qb_key="QB3", template="fallbesprechungsprotokoll_phkp.html.j2",
+        classification="TEMPLATE",
+        description="Interprofessionelle Fallbesprechung (Arzt/SpDi/weitere Beteiligte) (QB3.3.6).",
+        type_label="Protokoll / Fallbesprechung",
+    ),
     # ── 1b-spezifische Vorlagen (Betreuungsdienste) ──
     TemplateDef(
         id="betreuungsverlaufsdokumentation", title="Betreuungsverlaufsdokumentation",

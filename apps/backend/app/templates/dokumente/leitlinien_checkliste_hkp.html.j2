@@ -1,0 +1,31 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Diese Checkliste des {{ org.name }} weist je ärztlich verordneter HKP-Maßnahme nach, dass die
+     Durchführung dem aktuellen Stand des Wissens (Leitlinien/Expertenstandards) entspricht (QB3, § 132a SGB V).</p>
+</section>
+<section>
+  <h2>2. Leitlinien-Nutzung je Maßnahme</h2>
+  <table class="qpr-table">
+    <thead><tr>
+      <th style="width:28%">HKP-Maßnahme</th><th style="width:30%">Genutzte Leitlinie / Standard</th>
+      <th style="width:24%">Interne SOP</th><th style="width:18%">Letzte Schulung</th>
+    </tr></thead>
+    <tbody>
+      {% for n in range(1, 9) %}
+      <tr><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--info">Beispiele: Wundversorgung &rarr; DNQP chronische Wunden; Kompression; Medikamentengabe; Injektionen.</div>
+</section>
+<section>
+  <h2>3. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB3 — Stand des Wissens je Maßnahme</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 132a SGB V; § 113a SGB XI (Expertenstandards)</span></li>
+    <li><span class="ref-id">Intern</span><span>Verfahrensanweisungen, Fortbildungsnachweis-Register</span></li>
+  </ul>
+</section>
+{% endblock %}

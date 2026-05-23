@@ -1,0 +1,32 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Der AKI-Risikoplan des {{ org.name }} legt für die außerklinische Intensivpflege die Reaktion
+     auf die typischen Gefährdungssituationen fest. Er belegt in QB3 die fachgerechte
+     Notfallvorbereitung (§ 37c SGB V).</p>
+</section>
+<section>
+  <h2>2. Notfallszenarien &amp; Maßnahmen</h2>
+  <table class="qpr-table">
+    <thead><tr><th style="width:34%">Szenario</th><th style="width:46%">Sofortmaßnahme</th><th style="width:20%">Verantwortlich / Notruf</th></tr></thead>
+    <tbody>
+      <tr><td>Ausfall des Beatmungsgeräts</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Stromausfall (Akkulaufzeit, Notstrom)</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Verlegung / Notfall Trachealkanüle</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Sekretverhalt / Absaugnotfall</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Weaning-/Entwöhnungskrise</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td class="doc-meta__placeholder">(weiteres Szenario)</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--warn">Notrufnummern, Klinik und Gerätedienst gut sichtbar bei der versorgten Person hinterlegen.</div>
+</section>
+<section>
+  <h2>3. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB3 — Reaktion auf Gefährdungen (AKI)</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 37c SGB V; AKI-Richtlinie (G-BA)</span></li>
+    <li><span class="ref-id">Intern</span><span>AKI-Aufnahmedokumentation, Notfall- und Eskalationsplan</span></li>
+  </ul>
+</section>
+{% endblock %}

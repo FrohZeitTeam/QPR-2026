@@ -1,0 +1,34 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Die AKI-Aufnahmedokumentation des {{ org.name }} erfasst bei Übernahme einer außerklinischen
+     Intensivpflege (AKI, § 37c SGB V) alle versorgungsrelevanten Parameter, das Weaningpotenzial
+     und die Notfallvorsorge. Sie belegt in QB3 die fachgerechte Aufnahme/Übernahme.</p>
+  <div class="hint-box hint-box--warn">AKI erfordert besondere Qualifikation der eingesetzten Kräfte
+     und eine engmaschige ärztliche Anbindung. Potenzialerhebung zur Beatmungsentwöhnung ist Pflicht.</div>
+</section>
+<section>
+  <h2>2. Versorgungssituation</h2>
+  <table class="qpr-table"><tbody>
+    <tr><td style="width:38%">Versorgte Person (Kürzel)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Beatmungsform / Tracheostoma</td><td class="doc-meta__placeholder">&#9633; invasiv &#9633; nicht-invasiv &#9633; Tracheostoma</td></tr>
+    <tr><td>Beatmungsparameter (Modus, Werte)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Weaningpotenzial erhoben am / Ergebnis</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Behandelnde:r Ärzt:in / Klinik</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Hilfsmittel / Medizingeräte (inkl. Notfallgerät)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Notfallkontakte (Arzt, Klinik, Gerätedienst)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+  </tbody></table>
+</section>
+{% if individuelle_prozesse %}
+<section><h2>3. Individuelle Festlegungen</h2><p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p></section>
+{% endif %}
+<section>
+  <h2>{% if individuelle_prozesse %}4{% else %}3{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB3 — außerklinische Intensivpflege (AKI), Aufnahme/Übernahme</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 37c SGB V; AKI-Richtlinie (G-BA); § 132l SGB V</span></li>
+    <li><span class="ref-id">Intern</span><span>AKI-Risikoplan, Arzt-Kommunikationslog, Beatmungsprotokolle</span></li>
+  </ul>
+</section>
+{% endblock %}

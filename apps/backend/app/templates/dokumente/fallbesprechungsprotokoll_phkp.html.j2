@@ -1,0 +1,30 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Das interprofessionelle Fallbesprechungsprotokoll des {{ org.name }} dokumentiert die
+     Abstimmung mit weiteren Beteiligten der psychiatrischen Versorgung (behandelnde:r Ärzt:in,
+     sozialpsychiatrischer Dienst, Tagesstätte, gesetzliche Betreuung). Es belegt in QB3 die
+     Arzt-Kommunikation und Einbindung weiterer Beteiligter (pHKP).</p>
+</section>
+<section>
+  <h2>2. Fallbesprechung</h2>
+  <table class="qpr-table"><tbody>
+    <tr><td style="width:30%">Datum</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Versorgte Person (Kürzel)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Teilnehmende (Funktion)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Besprochene Themen / Befunde</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Vereinbarungen / Maßnahmen</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Verantwortlich / Frist</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    <tr><td>Nächste Besprechung</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+  </tbody></table>
+</section>
+<section>
+  <h2>3. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB3 — Arzt-Kommunikation + weitere Beteiligte (pHKP)</span></li>
+    <li><span class="ref-id">Norm</span><span>HKP-Richtlinie Nr. 27a; § 37 SGB V</span></li>
+    <li><span class="ref-id">Intern</span><span>pHKP-Aufnahmedokumentation, Arzt-Kommunikationslog</span></li>
+  </ul>
+</section>
+{% endblock %}
