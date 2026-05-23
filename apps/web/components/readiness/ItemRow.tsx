@@ -140,13 +140,14 @@ export function ItemRow({
     status === "nein";
   // evidence_hint soll automatisch sichtbar sein, solange noch nicht „erfüllt"
   const showEvidenceInline = item.evidence_hint && bewertungstyp !== "freitext" && isOpenLike;
-  // Template-Aktion: nur bei offenem Status und wenn QB + Assessment bekannt
+  // Template-Aktion: bei offenem Status (ABCD/binär) bzw. immer bei Freitext
+  // (beratungsorientierte QB4/QB2-Aspekte profitieren von einem passenden Entwurf,
+  // z. B. Gewaltschutzkonzept / Meldeprotokoll).
   const showTemplateActions =
     !disabled &&
     assessmentId !== undefined &&
     qbKey !== undefined &&
-    bewertungstyp !== "freitext" &&
-    isOpenLike;
+    (bewertungstyp === "freitext" ? true : isOpenLike);
   // Freitext: Notiz immer sichtbar; sonst erst nach gesetztem Status.
   const showNote = bewertungstyp === "freitext" || status !== null;
 

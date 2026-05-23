@@ -156,6 +156,14 @@ export function StatusSelector({
     return (
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Status auswählen">
         <ChoiceButton
+          label="Bearbeitet / dokumentiert"
+          tone="green"
+          selected={value === "erfuellt" || value === "ja"}
+          disabled={disabled}
+          onClick={() => onChange({ status: "erfuellt", negative_folgen: null })}
+          title="Dieser beratungsorientierte Aspekt wird im Dienst behandelt und ist (z. B. per Notiz/Nachweis) dokumentiert."
+        />
+        <ChoiceButton
           label="entfällt"
           tone="gray"
           prominent={auftragsabhaengig}

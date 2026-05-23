@@ -35,7 +35,7 @@ router = APIRouter(prefix="/api/readiness", tags=["readiness"])
 _STATUS_BY_TYP = {
     "ABCD": {"A", "B", "C", "D", "entfaellt", "erfuellt", "teilweise", "offen", "nicht_zutreffend"},
     "binaer": {"ja", "nein", "tnz", "offen", "nicht_zutreffend"},
-    "freitext": {"entfaellt", "offen", "nicht_zutreffend"},
+    "freitext": {"erfuellt", "entfaellt", "offen", "nicht_zutreffend"},
 }
 
 
