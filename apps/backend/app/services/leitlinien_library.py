@@ -38,17 +38,27 @@ _BY_ID = {r["id"]: r for r in LIBRARY_RESOURCES}
 _ALL_DNQP = [r["id"] for r in LIBRARY_RESOURCES if r["category"] == "expertenstandard"]
 _KRINKO = [r["id"] for r in LIBRARY_RESOURCES if r["category"] == "hygiene"]
 
-# Welche Ressourcen sind an welcher Frage relevant?
-LIBRARY_ITEM_MAP: dict[str, list[str]] = {
+# Welche Ressourcen sind an welcher Frage relevant? — prüfteil-getrennt
+# (item_codes kollidieren über Prüfteile).
+_LIBRARY_ITEM_MAP_1A: dict[str, list[str]] = {
     "QB5.1.2": _ALL_DNQP,                 # Expertenstandards/Leitlinien genutzt?
     "QB5.2.2": _KRINKO,                   # KRINKO-Konformität Hygiene
     "QB5.3.5": _ALL_DNQP,                 # Pflegeprozesse fachgerecht
 }
+_LIBRARY_ITEM_MAP_1B: dict[str, list[str]] = {
+    "QB1.2.1": ["dnqp_sturz", "dnqp_demenz"],   # Risiken/Gefahren (Betreuung)
+    "QB1.3.1": ["dnqp_demenz"],                  # Destabilisierung (oft Demenz)
+    "QB3.2.2": _KRINKO,                          # Hygiene-Konformität
+}
+
+# Frontend-Referenz (Union); das Backend entscheidet prüfteil-genau.
+LIBRARY_ITEMS_ALL = set(_LIBRARY_ITEM_MAP_1A) | set(_LIBRARY_ITEM_MAP_1B)
 
 
-def resources_for_item(item_code: str | None) -> list[dict[str, Any]]:
+def resources_for_item(item_code: str | None, pruefteil: str | None = None) -> list[dict[str, Any]]:
     """Relevante Bibliotheks-Ressourcen für eine Frage (leer, wenn keine)."""
     if not item_code:
         return []
-    ids = LIBRARY_ITEM_MAP.get(item_code, [])
+    table = _LIBRARY_ITEM_MAP_1B if pruefteil == "1b" else _LIBRARY_ITEM_MAP_1A
+    ids = table.get(item_code, [])
     return [_BY_ID[i] for i in ids if i in _BY_ID]

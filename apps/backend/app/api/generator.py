@@ -29,13 +29,17 @@ def _req_meta(request: Request) -> tuple[str | None, str | None]:
 def list_library_resources(
     item_code: str | None = None,
     ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
 ):
     """Leitlinien-/Expertenstandard-Bibliothek (QM-Konzept Prinzip 4).
     Mit `item_code` werden die für die Frage relevanten Ressourcen geliefert."""
+    from app.repositories.organization_repository import get_organization_by_id
     from app.services.leitlinien_library import LIBRARY_RESOURCES, resources_for_item
 
     if item_code:
-        return resources_for_item(item_code)
+        org = get_organization_by_id(db, ctx.org_id)
+        pruefteil = org.pruefteil if org else None
+        return resources_for_item(item_code, pruefteil)
     return LIBRARY_RESOURCES
 
 

@@ -10,12 +10,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 
-// item_codes mit serverseitigem Check (muss zu CHECKABLE_ITEM_CODES im Backend passen).
+// item_codes mit serverseitigem Check — Union über beide Prüfteile (1a QB5.3.x,
+// 1b QB3.3.x). Das Backend entscheidet prüfteil-genau; die Komponente versteckt
+// sich, wenn der Check für die aktuelle Org null liefert.
 export const QUALIFICATION_CHECK_ITEMS = new Set([
-  "QB5.3.1",
-  "QB5.3.2",
-  "QB5.3.3",
-  "QB5.3.6",
+  "QB5.3.1", "QB5.3.2", "QB5.3.3", "QB5.3.6",
+  "QB3.3.1", "QB3.3.2", "QB3.3.3", "QB3.3.4",
 ]);
 
 export function hasQualificationCheck(itemCode: string | null | undefined): boolean {
