@@ -27,8 +27,10 @@ const _RELEASED = ["freigegeben", "laeuft_ab", "abgelaufen", "archiviert"];
 // ─── Props ────────────────────────────────────────────────────────────────────
 
 interface GapTemplateActionsProps {
-  /** QB-Schlüssel dieser Gruppe, z. B. "QB1". */
+  /** QB-Schlüssel — Fallback-Filter, wenn kein item_code-Mapping greift. */
   qbKey: string;
+  /** item_code der Lücke — präzises Frage→Vorlage-Mapping. */
+  itemCode?: string | null;
   /** Assessment-ID aus der Route — wird beim Generieren mitgeschickt. */
   assessmentId: number;
   /**
@@ -327,20 +329,27 @@ function TemplateActionItem({ template, assessmentId, answerId, existingDoc, onG
 
 // ─── GapTemplateActions ───────────────────────────────────────────────────────
 
-export function GapTemplateActions({ qbKey, assessmentId, answerId }: GapTemplateActionsProps) {
+export function GapTemplateActions({ qbKey, itemCode, assessmentId, answerId }: GapTemplateActionsProps) {
   const [templates, setTemplates] = useState<GeneratorTemplate[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
+  // Server-seitiger Filter: präzises Frage-Mapping (item_code) > QB-Fallback.
+  const templatesPath = (() => {
+    const p = new URLSearchParams();
+    if (itemCode) p.set("item_code", itemCode);
+    if (qbKey) p.set("qb_key", qbKey);
+    const qs = p.toString();
+    return `/api/generator/templates${qs ? `?${qs}` : ""}`;
+  })();
+
   const loadTemplates = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const all = await apiFetch<GeneratorTemplate[]>("/api/generator/templates");
-      // Nur Vorlagen für diesen QB anzeigen
-      const filtered = all.filter((t) => t.qb_key === qbKey);
-      setTemplates(filtered);
+      const list = await apiFetch<GeneratorTemplate[]>(templatesPath);
+      setTemplates(list);
     } catch (err) {
       setError(
         err instanceof ApiRequestError
@@ -350,7 +359,7 @@ export function GapTemplateActions({ qbKey, assessmentId, answerId }: GapTemplat
     } finally {
       setLoading(false);
     }
-  }, [qbKey]);
+  }, [templatesPath]);
 
   useEffect(() => {
     if (open && templates.length === 0 && !error) {
@@ -386,17 +395,16 @@ export function GapTemplateActions({ qbKey, assessmentId, answerId }: GapTemplat
     if (initialChecked) return;
     setInitialChecked(true);
 
-    apiFetch<GeneratorTemplate[]>("/api/generator/templates")
-      .then((all) => {
-        const filtered = all.filter((t) => t.qb_key === qbKey);
-        setHasTemplates(filtered.length > 0);
-        setTemplates(filtered);
+    apiFetch<GeneratorTemplate[]>(templatesPath)
+      .then((list) => {
+        setHasTemplates(list.length > 0);
+        setTemplates(list);
       })
       .catch(() => {
         // Bei Fehler: Button trotzdem zeigen, Fehler wird beim Öffnen angezeigt
         setHasTemplates(true);
       });
-  }, [initialChecked, qbKey]);
+  }, [initialChecked, templatesPath]);
 
   // Keine Vorlagen für diesen QB → nichts rendern
   if (hasTemplates === false) return null;

@@ -135,13 +135,18 @@ export function GapList({ gapsByQb, totalGaps, assessmentId }: GapListProps) {
                         {gapStatusLabel(gap.status)}
                       </span>
                     </div>
+
+                    {/* Passenden Entwurf für genau diese Frage erzeugen */}
+                    <GapTemplateActions
+                      qbKey={qbKey}
+                      itemCode={gap.item_code}
+                      assessmentId={assessmentId}
+                      answerId={gap.answer_id}
+                    />
                   </div>
                 );
               })}
             </div>
-
-            {/* Passenden Entwurf erstellen – pro QB-Gruppe */}
-            <GapTemplateActions qbKey={qbKey} assessmentId={assessmentId} />
           </section>
         );
       })}

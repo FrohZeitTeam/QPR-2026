@@ -325,6 +325,7 @@ export interface GapItem {
   // QPR-Feinschliff: typ-bewusste Lückenliste
   bewertungstyp: Bewertungstyp;
   negative_folgen: boolean | null;
+  answer_id: number | null;
 }
 
 export interface GapsResponse {
