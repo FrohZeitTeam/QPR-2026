@@ -5,6 +5,7 @@ import type { CatalogItem, AnswerStatus, Bewertungstyp } from "@/lib/types";
 import { StatusSelector, type StatusChange } from "./StatusSelector";
 import { ItemTemplateActions } from "./ItemTemplateActions";
 import { QualificationCheck, hasQualificationCheck } from "./QualificationCheck";
+import { LibraryPanel, hasLibrary } from "./LibraryPanel";
 
 // ─── Save indicator ───────────────────────────────────────────────────────────
 
@@ -231,6 +232,9 @@ export function ItemRow({
       {hasQualificationCheck(item.item_code) && (
         <QualificationCheck itemCode={item.item_code} />
       )}
+
+      {/* Passende Fachgrundlagen / Leitlinien-Bibliothek (QM-Prinzip 4) */}
+      {hasLibrary(item.item_code) && <LibraryPanel itemCode={item.item_code} />}
 
       {/* Template-Aktionen: Entwurf als Nachweis erzeugen */}
       {showTemplateActions && (

@@ -25,6 +25,20 @@ def _req_meta(request: Request) -> tuple[str | None, str | None]:
     return ip, ua
 
 
+@router.get("/library")
+def list_library_resources(
+    item_code: str | None = None,
+    ctx: CurrentContext = Depends(get_current_context),
+):
+    """Leitlinien-/Expertenstandard-Bibliothek (QM-Konzept Prinzip 4).
+    Mit `item_code` werden die für die Frage relevanten Ressourcen geliefert."""
+    from app.services.leitlinien_library import LIBRARY_RESOURCES, resources_for_item
+
+    if item_code:
+        return resources_for_item(item_code)
+    return LIBRARY_RESOURCES
+
+
 @router.get("/templates", response_model=list[GeneratorTemplateResponse])
 def list_generator_templates(
     item_code: str | None = None,

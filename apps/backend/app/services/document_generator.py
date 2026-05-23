@@ -637,6 +637,13 @@ REGISTRY: list[TemplateDef] = [
         description="Operativer PDCA-Nachweis: erkannte Qualitätsprobleme von der Maßnahme bis zur Wirksamkeitsprüfung (QB5.1.3/5.1.4).",
         type_label="Nachweis / Maßnahmenevaluation",
     ),
+    TemplateDef(
+        id="leitlinien_nutzungsnachweis", title="Nachweis Nutzung von Expertenstandards & Leitlinien",
+        doc_type="sonstiges", qb_key="QB5", template="leitlinien_nutzungsnachweis.html.j2",
+        classification="TEMPLATE",
+        description="Belegt, welche Expertenstandards/Leitlinien (DNQP, KRINKO) der Dienst eingeführt hat und anwendet (QB5.1.2).",
+        type_label="Nachweis / Expertenstandards",
+    ),
 ]
 
 _REGISTRY_BY_ID = {t.id: t for t in REGISTRY}

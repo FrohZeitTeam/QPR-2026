@@ -16,7 +16,7 @@ from __future__ import annotations
 ITEM_TEMPLATE_MAP: dict[str, list[str]] = {
     # ── Teil 1a · QB5 (einrichtungsbezogen: QM, Hygiene, Personal/Leitung) ──
     "QB5.1.1": ["qm_handbuch", "verfahrensanweisung_sop"],
-    # QB5.1.2 (Expertenstandards/Leitlinien) folgt mit leitlinien_nutzungsnachweis
+    "QB5.1.2": ["leitlinien_nutzungsnachweis", "qm_handbuch"],
     "QB5.1.3": ["massnahmen_evaluierungsbogen", "qm_handbuch"],
     "QB5.1.4": ["massnahmen_evaluierungsbogen", "verfahrensanweisung_sop"],
     "QB5.1.5": ["einarbeitungskonzept", "fortbildungsplan"],

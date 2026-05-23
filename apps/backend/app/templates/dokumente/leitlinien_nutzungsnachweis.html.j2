@@ -1,0 +1,92 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Dieser Nachweis dokumentiert, welche Expertenstandards und fachlichen Leitlinien der
+     {{ org.name }} kennt, eingeführt hat und in der täglichen Arbeit anwendet. Er belegt
+     einrichtungsbezogen
+     {% if pruefteil == "1a" %}für Aspekt 5.1 (QB5){% else %}für Aspekt 3.1 (QB3){% endif %},
+     dass die Versorgung auf anerkannten fachlichen Grundlagen beruht — <strong>binär
+     (ja/nein)</strong> geprüft (§ 113a SGB XI: Expertenstandards als verbindliche Grundlage).</p>
+  <div class="hint-box hint-box--info"><strong>So füllen Sie aus:</strong> Tragen Sie je Standard
+     das Einführungsdatum, die letzte Schulung und das interne Nachweisdokument (z. B. Verfahrensanweisung,
+     Pflegeplanung) ein. Nicht zutreffende Standards mit „n. z." kennzeichnen und kurz begründen
+     (z. B. „kein Wundmanagement im Leistungsspektrum").</div>
+</section>
+
+<section>
+  <h2>2. Genutzte Expertenstandards (DNQP)</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th style="width:34%">Expertenstandard</th>
+        <th style="width:14%">Eingeführt am</th>
+        <th style="width:16%">Letzte Schulung</th>
+        <th style="width:36%">Interner Nachweis (Dokument/SOP)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% set standards = [
+        "Dekubitusprophylaxe",
+        "Sturzprophylaxe",
+        "Schmerzmanagement (akute Schmerzen)",
+        "Schmerzmanagement (chronische Schmerzen)",
+        "Ernährungsmanagement",
+        "Kontinenzförderung",
+        "Pflege von Menschen mit chronischen Wunden",
+        "Entlassungs-/Überleitungsmanagement",
+        "Beziehungsgestaltung bei Menschen mit Demenz"
+      ] %}
+      {% for s in standards %}
+      <tr>
+        <td>{{ s }}</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Weitere fachliche Grundlagen</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr><th style="width:50%">Grundlage</th><th style="width:14%">Stand</th><th style="width:36%">Interne Umsetzung</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>KRINKO-/RKI-Empfehlungen (Hygiene)</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">Hygiene-/Desinfektionsplan</td></tr>
+      <tr><td>{% if pruefteil == "1a" %}Rahmenempfehlungen § 132a SGB V (HKP){% else %}Betreuungsleistungen § 36 SGB XI{% endif %}</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td class="doc-meta__placeholder">(weitere einzutragen)</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    </tbody>
+  </table>
+</section>
+
+{% if individuelle_prozesse %}
+<section>
+  <h2>4. Individuelle Festlegungen / gelebte Umsetzung</h2>
+  <p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p>
+</section>
+{% endif %}
+
+<section class="no-break">
+  <h2>{% if individuelle_prozesse %}5{% else %}4{% endif %}. Bestätigung &amp; Revision</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Erstellt / gepflegt von</td><td>{{ org.qmb_name or org.leitung_name or "" }}<span class="doc-meta__placeholder"> (Handzeichen)</span></td></tr>
+      <tr><td>Freigegeben durch {{ org.leitung_label }}</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Nächste Überprüfung (mind. jährlich)</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>{% if individuelle_prozesse %}6{% else %}5{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>{% if pruefteil == "1a" %}QB5, Aspekt 5.1.2 — Nutzung von Expertenstandards/Leitlinien{% else %}QB3, Aspekt 3.1 — internes Qualitätsmanagement{% endif %} — binär ja/nein</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 113a SGB XI (Expertenstandards); § 113 SGB XI</span></li>
+    <li><span class="ref-id">Intern</span><span>QM-Handbuch, Verfahrensanweisungen, Fortbildungsnachweis-Register, Pflegeplanung</span></li>
+  </ul>
+</section>
+{% endblock %}
