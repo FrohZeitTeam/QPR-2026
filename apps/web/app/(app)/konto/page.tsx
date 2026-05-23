@@ -23,7 +23,6 @@ import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 import { TarifMatrix } from "@/components/ui/TarifMatrix";
 import { BillingSection } from "@/components/billing/BillingSection";
 import { EmailPrefsToggle } from "@/components/EmailPrefsToggle";
-import { StaffSection } from "@/components/StaffSection";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
 import { hasCapability } from "@/lib/capabilities";
 import {
@@ -1061,7 +1060,6 @@ export default function KontoPage() {
   const kontoTabs: { key: string; label: string }[] = [
     { key: "profil", label: "Profil & Sicherheit" },
     { key: "organisation", label: "Organisation" },
-    { key: "mitarbeiter", label: "Mitarbeiter" },
     { key: "abo", label: "Abo & Tarif" },
     ...(canManageMembers ? [{ key: "team", label: "Mitglieder" }] : []),
     { key: "recht", label: "Recht & Daten" },
@@ -1194,9 +1192,15 @@ export default function KontoPage() {
                   onChange={(e) => setOrgIkNumber(e.target.value)}
                   disabled={!isInhaber}
                 />
-                <Field label="Tarif">
+                <Field label="Status">
                   <span className="inline-flex items-center px-3 py-2 bg-gray-100 rounded-md text-sm text-gray-700 font-medium">
-                    {org.tier_label ?? org.subscription_tier}
+                    {org.trial_active
+                      ? "Testphase (Vollzugang)"
+                      : ["basis", "pro", "integration"].includes(
+                          (org.tier ?? org.subscription_tier ?? "").toLowerCase()
+                        )
+                      ? "Vollzugang aktiv"
+                      : "Kostenlose Diagnose"}
                   </span>
                 </Field>
               </div>
@@ -1529,13 +1533,6 @@ export default function KontoPage() {
         </Section>
       )}
 
-      {/* ── Mitarbeiter & Qualifikationen ── */}
-      {tab === "mitarbeiter" && (
-        <Section title="Mitarbeiter & Qualifikationen">
-          <StaffSection canManage={canManageMembers} />
-        </Section>
-      )}
-
       {/* ── Abo & Abrechnung ── */}
       {tab === "abo" && (
       <Section id="abo" title="Abo & Abrechnung">
@@ -1571,7 +1568,7 @@ export default function KontoPage() {
             <UpgradeHint
               cap="integration"
               title="Stammdaten-Import aus Ihrer Pflegesoftware"
-              description="Importieren Sie Betriebsstammdaten per CSV-Export direkt aus Ihrer Pflegesoftware. Diese Funktion ist im Integration-Tarif verfügbar."
+              description="Importieren Sie Betriebsstammdaten per CSV-Export direkt aus Ihrer Pflegesoftware. Diese Zusatzfunktion ist nicht im Standard-Vollzugang enthalten — sprechen Sie uns an."
             />
           )}
         </Section>

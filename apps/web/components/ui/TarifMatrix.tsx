@@ -1,69 +1,50 @@
 "use client";
 
 /**
- * TarifMatrix — Tarif- & Funktionsübersicht für die Konto-Seite (Phase 5).
+ * TarifÜbersicht — Konto „Tarif & Funktionen".
  *
- * Zeigt eine Tabelle der vier kaufbaren Tarife (Free/Basis/Pro/Integration)
- * × Kernfunktionen mit Häkchen. Der aktuelle Tarif wird hervorgehoben.
- * Ein „Upgrade"-CTA verlinkt per mailto an den Support (keine Zahlungsintegration).
+ * QPR-2026 hat EIN Geschäftsmodell: kostenlose Diagnose + ein bezahlter
+ * Vollzugang (80 € netto/Monat pro Dienst, 24 Monate Laufzeit). Es gibt KEINE
+ * Tarif-Staffelung. Diese Komponente zeigt daher den tatsächlichen Status
+ * (Free / Trial / Vollzugang) und den einen Vollzugang-Tarif mit Leistungsumfang.
+ * Buchung/Upgrade läuft persönlich (kein Self-Service-Checkout).
  */
 
 import type { Org } from "@/lib/types";
-import {
-  PURCHASABLE_TIERS,
-  TIER_CAPABILITIES,
-  TIER_LABEL,
-  resolveTier,
-  tierLabel,
-  type Capability,
-  type Tier,
-} from "@/lib/capabilities";
+import { resolveTier } from "@/lib/capabilities";
 
-// Support-Adresse für den Upgrade-CTA (Platzhalter — keine Zahlungsintegration).
-const SUPPORT_EMAIL = "support@froehlichdienste.de";
+const SUPPORT_EMAIL = "info@froehlichdienste.de";
 
-// Preispunkte je Tarif (Anzeige).
-const TIER_PRICE: Record<Exclude<Tier, "trial">, string> = {
-  free: "0 €",
-  basis: "39 €/Mon",
-  pro: "89 €/Mon",
-  integration: "ab 149 €/Mon",
-};
-
-// Kernfunktionen für die Vergleichszeilen.
-const FEATURE_ROWS: { cap: Capability; label: string }[] = [
-  { cap: "diagnose", label: "Readiness-Check / Diagnose" },
-  { cap: "mappe", label: "Dokumente & Prüfungsmappe" },
-  { cap: "events", label: "Ereignislog" },
-  { cap: "generator", label: "Dokumente generieren (Entwürfe)" },
-  { cap: "word_export", label: "Word-Export (.docx)" },
-  { cap: "dual_use", label: "Weitere Formate (Aushang, Karte, Formular)" },
-  { cap: "versioning", label: "Versionierung & Lebenszyklus" },
-  { cap: "integration", label: "Stammdaten-Import (Pflegesoftware)" },
-  { cap: "multi_site", label: "Mehrere Standorte" },
+// Leistungsumfang des Vollzugangs (entspricht dem, was die Landingpage zusagt).
+const VOLLZUGANG_FEATURES: string[] = [
+  "Readiness-Check / Diagnose über alle Qualitätsbereiche",
+  "Eigene Dokumente einbinden + Prüfungsmappe (ZIP & Gesamt-PDF)",
+  "Ereignis- & Risikolog",
+  "Dokumente generieren (35+ geprüfte Vorlagen)",
+  "Word-Export (.docx)",
+  "Weitere Formate (Aushang, Karte, ausfüllbares Formular)",
+  "Versionierung & Dokumentenlenkung",
+  "Mitarbeiter- & Qualifikationsverwaltung",
+  "Mehrere Nutzer · Support inklusive",
 ];
 
-function Check() {
-  return (
-    <svg
-      className="w-4 h-4 text-green-600 mx-auto"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2.5}
-      aria-label="enthalten"
-      role="img"
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-  );
-}
+const FREE_FEATURES: string[] = [
+  "Readiness-Check / Diagnose",
+  "Ampel-Auswertung & priorisierte Lückenliste",
+];
 
-function Dash() {
+function CheckRow({ text, on = true }: { text: string; on?: boolean }) {
   return (
-    <span className="text-gray-300 mx-auto block text-center" aria-label="nicht enthalten">
-      —
-    </span>
+    <li className="flex items-start gap-2 text-sm">
+      {on ? (
+        <svg className="w-4 h-4 mt-0.5 shrink-0 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      ) : (
+        <span className="text-gray-300 shrink-0">—</span>
+      )}
+      <span className="text-gray-700">{text}</span>
+    </li>
   );
 }
 
@@ -72,109 +53,108 @@ interface TarifMatrixProps {
 }
 
 export function TarifMatrix({ org }: TarifMatrixProps) {
-  const currentTier = resolveTier(org);
-  const isTrial = currentTier === "trial" || org?.trial_active === true;
+  const tier = resolveTier(org);
+  const isTrial = tier === "trial" || org?.trial_active === true;
+  const isPaid = tier === "basis" || tier === "pro" || tier === "integration";
+  const trialDays = org?.trial_days_left ?? null;
 
-  // Im Trial gilt für die Hervorhebung „Pro" als Vorschau-Tarif.
-  const highlightTier: Exclude<Tier, "trial"> =
-    currentTier === "trial" ? "pro" : currentTier;
+  // Status-Zeile
+  let statusLabel = "Kostenlose Diagnose (Free)";
+  let statusTone = "bg-gray-100 text-gray-700 border-gray-300";
+  if (isPaid) {
+    statusLabel = "Vollzugang aktiv";
+    statusTone = "bg-green-50 text-green-700 border-green-300";
+  } else if (isTrial) {
+    statusLabel =
+      trialDays != null
+        ? `Testphase aktiv — noch ${trialDays} Tag${trialDays === 1 ? "" : "e"}`
+        : "Testphase aktiv";
+    statusTone = "bg-[#eaf4fb] text-[#1A5276] border-[#2E86C1]/40";
+  }
 
-  const upgradeSubject = encodeURIComponent(
-    `Upgrade-Anfrage QPR-2026 (${org?.name ?? "Organisation"})`
+  const subject = encodeURIComponent(
+    `Vollzugang QPR-2026 (${org?.name ?? "Organisation"})`
   );
-  const upgradeBody = encodeURIComponent(
-    `Hallo,\n\nwir möchten unseren QPR-2026-Tarif upgraden.\n\nAktueller Tarif: ${tierLabel(
-      org
-    )}\nOrganisation: ${org?.name ?? ""}\n\nViele Grüße`
+  const body = encodeURIComponent(
+    `Hallo,\n\nwir möchten den QPR-2026-Vollzugang buchen.\n\nOrganisation: ${
+      org?.name ?? ""
+    }\n\nViele Grüße`
   );
-  const mailtoHref = `mailto:${SUPPORT_EMAIL}?subject=${upgradeSubject}&body=${upgradeBody}`;
+  const mailtoHref = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
 
   return (
     <div className="space-y-5">
-      <p className="text-sm text-gray-500">
-        Ihr aktueller Tarif ist{" "}
-        <span className="font-semibold text-gray-800">{tierLabel(org)}</span>.
-        {isTrial && (
-          <span className="ml-1">
-            Im Trial stehen Ihnen die Pro-Funktionen zum Testen zur Verfügung.
-          </span>
-        )}{" "}
-        Preise verstehen sich flat pro Dienst; ein Jahresabo ist günstiger.
-      </p>
-
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm border-separate border-spacing-0">
-          <thead>
-            <tr>
-              <th className="text-left py-2 pr-4 font-medium text-gray-600 align-bottom">
-                Funktion
-              </th>
-              {PURCHASABLE_TIERS.map((t) => {
-                const active = t === highlightTier;
-                return (
-                  <th
-                    key={t}
-                    className={`py-2 px-3 text-center align-bottom ${
-                      active ? "bg-[#eaf4fb] rounded-t-lg" : ""
-                    }`}
-                  >
-                    <div
-                      className={`font-semibold ${
-                        active ? "text-[#1A5276]" : "text-gray-700"
-                      }`}
-                    >
-                      {TIER_LABEL[t]}
-                    </div>
-                    <div className="text-xs font-normal text-gray-500 mt-0.5">
-                      {TIER_PRICE[t]}
-                    </div>
-                    {active && (
-                      <div className="mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#2E86C1] text-white uppercase tracking-wide">
-                        {isTrial ? "Trial" : "Aktuell"}
-                      </div>
-                    )}
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-          <tbody>
-            {FEATURE_ROWS.map((row) => (
-              <tr key={row.cap} className="border-t border-gray-100">
-                <td className="py-2 pr-4 text-gray-700">{row.label}</td>
-                {PURCHASABLE_TIERS.map((t) => {
-                  const active = t === highlightTier;
-                  const included = TIER_CAPABILITIES[t].includes(row.cap);
-                  return (
-                    <td
-                      key={t}
-                      className={`py-2 px-3 ${active ? "bg-[#eaf4fb]/60" : ""}`}
-                    >
-                      {included ? <Check /> : <Dash />}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
-        <a
-          href={mailtoHref}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#2E86C1] text-white text-sm font-medium rounded-md hover:bg-[#236898] transition-colors"
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-          </svg>
-          Tarif upgraden
-        </a>
-        <span className="text-xs text-gray-400">
-          Der Upgrade-Wunsch wird per E-Mail an den Support gesendet. Keine
-          Zahlung im Tool.
+      {/* Status */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm text-gray-500">Aktueller Status:</span>
+        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${statusTone}`}>
+          {statusLabel}
         </span>
       </div>
+
+      {isTrial && (
+        <p className="text-sm text-gray-600">
+          In der Testphase stehen Ihnen alle Funktionen des Vollzugangs zur
+          Verfügung. Danach bleibt die Diagnose dauerhaft kostenlos nutzbar.
+        </p>
+      )}
+
+      {/* Zwei Karten: Free vs. Vollzugang */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Free */}
+        <div className="rounded-xl border border-gray-200 p-5">
+          <h3 className="font-semibold text-gray-800">Kostenlose Diagnose</h3>
+          <p className="mt-1 text-2xl font-bold text-petrol-800">
+            0 € <span className="text-sm font-normal text-gray-500">dauerhaft</span>
+          </p>
+          <ul className="mt-4 space-y-2">
+            {FREE_FEATURES.map((f) => (
+              <CheckRow key={f} text={f} />
+            ))}
+          </ul>
+        </div>
+
+        {/* Vollzugang */}
+        <div className="rounded-xl border-2 border-cta p-5 relative">
+          <span className="absolute -top-3 left-5 bg-cta text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-full">
+            Voller Funktionsumfang
+          </span>
+          <h3 className="font-semibold text-gray-800">QPR-2026 Vollzugang</h3>
+          <p className="mt-1 text-2xl font-bold text-petrol-800">
+            80 €{" "}
+            <span className="text-sm font-normal text-gray-500">
+              netto / Monat · pro Dienst
+            </span>
+          </p>
+          <p className="text-xs text-gray-500 mt-0.5">
+            24 Monate Laufzeit · 14 Tage kostenlos testen
+          </p>
+          <ul className="mt-4 space-y-2">
+            {VOLLZUGANG_FEATURES.map((f) => (
+              <CheckRow key={f} text={f} />
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Buchung / Kontakt */}
+      {!isPaid && (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+          <a
+            href={mailtoHref}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-cta text-white text-sm font-medium rounded-md hover:bg-cta-hover transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Vollzugang buchen
+          </a>
+          <span className="text-xs text-gray-400">
+            Einrichtung & Buchung begleiten wir persönlich — Sie schreiben uns,
+            wir melden uns. Keine Zahlung im Tool.
+          </span>
+        </div>
+      )}
     </div>
   );
 }

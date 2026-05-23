@@ -32,6 +32,67 @@ export class ApiRequestError extends Error {
   }
 }
 
+// ─── Silent token refresh ──────────────────────────────────────────────────────
+//
+// Der Access-Token-Cookie (qpr_access) lebt nur 15 Min. Läuft er bei aktiver
+// Nutzung ab, antwortet das Backend mit 401. Statt den Nutzer auszuloggen, holen
+// wir per Refresh-Cookie (qpr_refresh, 30 Tage) lautlos einen neuen Access-Token
+// (POST /auth/refresh) und wiederholen den ursprünglichen Request EINMAL.
+//
+// Single-Flight: parallele 401er teilen sich denselben Refresh-Aufruf.
+
+let refreshInFlight: Promise<boolean> | null = null;
+
+function isAuthPath(path: string): boolean {
+  // Diese Pfade dürfen NICHT refreshen (sonst Endlosschleife).
+  return (
+    path.startsWith("/auth/refresh") ||
+    path.startsWith("/auth/login") ||
+    path.startsWith("/auth/logout")
+  );
+}
+
+async function tryRefresh(): Promise<boolean> {
+  if (!refreshInFlight) {
+    refreshInFlight = (async () => {
+      try {
+        const res = await fetch(`${BASE_URL}/auth/refresh`, {
+          method: "POST",
+          credentials: "include",
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    })();
+    // Promise nach Abschluss zurücksetzen, damit ein späterer Ablauf erneut refreshen kann.
+    refreshInFlight.finally(() => {
+      refreshInFlight = null;
+    });
+  }
+  return refreshInFlight;
+}
+
+/**
+ * Führt einen fetch aus und behandelt einen 401 mit genau einem Silent-Refresh +
+ * Retry. `makeRequest` muss bei jedem Aufruf einen frischen Request absenden
+ * (z. B. FormData/Blob-Bodies sind nach dem ersten Senden u. U. verbraucht — für
+ * unsere Wrapper unkritisch, da Bodies pro Aufruf neu übergeben werden).
+ */
+async function fetchWithRefresh(
+  path: string,
+  makeRequest: () => Promise<Response>
+): Promise<Response> {
+  let res = await makeRequest();
+  if (res.status === 401 && !isAuthPath(path)) {
+    const refreshed = await tryRefresh();
+    if (refreshed) {
+      res = await makeRequest();
+    }
+  }
+  return res;
+}
+
 // ─── Internal helpers ─────────────────────────────────────────────────────────
 
 async function parseErrorDetail(res: Response): Promise<string> {
@@ -94,12 +155,14 @@ export async function apiFetch<T = unknown>(
     headers.set("Content-Type", "application/json");
   }
 
-  const res = await fetch(url, {
-    ...options,
-    body: body as BodyInit | null | undefined,
-    headers,
-    credentials: "include",
-  });
+  const res = await fetchWithRefresh(path, () =>
+    fetch(url, {
+      ...options,
+      body: body as BodyInit | null | undefined,
+      headers,
+      credentials: "include",
+    })
+  );
 
   if (!res.ok) {
     const detail = await parseErrorDetail(res);
@@ -132,13 +195,15 @@ export async function apiUpload<T = unknown>(
 ): Promise<T> {
   const url = `${BASE_URL}${path}`;
 
-  const res = await fetch(url, {
-    method: "POST",
-    ...options,
-    body: form,
-    credentials: "include",
-    // Do NOT set Content-Type — browser sets it with the multipart boundary
-  });
+  const res = await fetchWithRefresh(path, () =>
+    fetch(url, {
+      method: "POST",
+      ...options,
+      body: form,
+      credentials: "include",
+      // Do NOT set Content-Type — browser sets it with the multipart boundary
+    })
+  );
 
   if (!res.ok) {
     const detail = await parseErrorDetail(res);
@@ -169,11 +234,13 @@ export async function apiBlob(
 ): Promise<{ blob: Blob; filename: string }> {
   const url = `${BASE_URL}${path}`;
 
-  const res = await fetch(url, {
-    method: "GET",
-    ...options,
-    credentials: "include",
-  });
+  const res = await fetchWithRefresh(path, () =>
+    fetch(url, {
+      method: "GET",
+      ...options,
+      credentials: "include",
+    })
+  );
 
   if (!res.ok) {
     const detail = await parseErrorDetail(res);

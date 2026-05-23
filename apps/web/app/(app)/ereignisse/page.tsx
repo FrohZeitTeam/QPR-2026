@@ -69,6 +69,19 @@ export default function EreignissePage() {
         }
       />
 
+      {/* ── Rechtspflicht-Begründung ─────────────────────────────────────────── */}
+      <Alert tone="info" title="Warum dieser Log Pflicht ist">
+        Das Erfassen und Nachverfolgen kritischer Ereignisse ist keine Kür, sondern{" "}
+        <span className="font-semibold">gesetzliche Pflicht</span>: Pflege- und
+        Betreuungsdienste müssen ein internes Qualitätsmanagement mit
+        Fehler-, Beschwerde- und Risikomanagement führen (§§ 112–113 SGB XI).
+        Hinzu kommen Melde- und Schutzpflichten bei Gewalt, Vernachlässigung und
+        besonderen Vorkommnissen sowie die Sturz- und Dekubitusprophylaxe nach den
+        Expertenstandards (§ 113a SGB XI). Ein lückenlos geführter Ereignislog ist in
+        der MD-Prüfung ein zentraler Nachweis dafür, dass Ihr Dienst Risiken
+        proaktiv steuert — fehlende Einträge wirken wie fehlende Prozesse.
+      </Alert>
+
       {/* ── Datenschutz-Hinweis (permanent visible) ──────────────────────────── */}
       <Alert tone="warning" title="Datenschutz">
         Bitte in keinem Freitextfeld Klarnamen, Geburtsdaten oder andere personenbezogene Daten
