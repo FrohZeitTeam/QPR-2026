@@ -644,6 +644,34 @@ REGISTRY: list[TemplateDef] = [
         description="Belegt, welche Expertenstandards/Leitlinien (DNQP, KRINKO) der Dienst eingeführt hat und anwendet (QB5.1.2).",
         type_label="Nachweis / Expertenstandards",
     ),
+    TemplateDef(
+        id="beratungsprotokoll_risiken", title="Beratungs- und Hinweisprotokoll (Risiken)",
+        doc_type="sonstiges", qb_key="QB1", template="beratungsprotokoll_risiken.html.j2",
+        classification="TEMPLATE",
+        description="Dokumentiert Beratung/Hinweise zu Risiken, Destabilisierung und Hilfsmitteln — sichert die Bewertung auch bei abgelehnter Empfehlung (QB1.2/1.3, QB2).",
+        type_label="Protokoll / Risikoberatung",
+    ),
+    TemplateDef(
+        id="hautbefund_verlaufsbogen", title="Hautbefund- und Verlaufsbogen",
+        doc_type="sonstiges", qb_key="QB2", template="hautbefund_verlaufsbogen.html.j2",
+        classification="TEMPLATE",
+        description="Verlaufsdokumentation von Hautauffälligkeiten unterhalb der Wundschwelle (QB2.5.3).",
+        type_label="Nachweis / Hautbefund",
+    ),
+    TemplateDef(
+        id="anleitungsplan_angehoerige", title="Anleitungsplan für pflegende Angehörige",
+        doc_type="sonstiges", qb_key="QB2", template="anleitungsplan_angehoerige.html.j2",
+        classification="TEMPLATE",
+        description="Methodische Anleitung/Beratung Angehöriger mit Kompetenzentwicklung (QB2.9).",
+        type_label="Plan / Anleitung Angehörige",
+    ),
+    TemplateDef(
+        id="anleitungsplan_patient", title="Anleitungsplan zur Selbstpflegeförderung",
+        doc_type="sonstiges", qb_key="QB2", template="anleitungsplan_patient.html.j2",
+        classification="TEMPLATE",
+        description="Methodische Anleitung der versorgten Person zur Förderung der Selbstpflegekompetenz (QB2.10).",
+        type_label="Plan / Selbstpflegeförderung",
+    ),
 ]
 
 _REGISTRY_BY_ID = {t.id: t for t in REGISTRY}

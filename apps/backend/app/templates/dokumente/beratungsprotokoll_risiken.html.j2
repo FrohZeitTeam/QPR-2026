@@ -1,0 +1,63 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Dieses Protokoll des {{ org.name }} dokumentiert Beratungen und Hinweise zu erkannten
+     Risiken, Gefahren, Destabilisierungsanzeichen und zur Nutzung von Hilfsmitteln gegenüber
+     der versorgten Person und ihren Bezugspersonen. Es belegt
+     {% if pruefteil == "1a" %}in QB1/QB2{% else %}in QB1{% endif %}, dass der Dienst auf
+     Risiken fachgerecht reagiert hat — <strong>auch dann, wenn eine empfohlene Maßnahme
+     abgelehnt wurde.</strong></p>
+  <div class="hint-box hint-box--info"><strong>Wichtig für die Bewertung:</strong> Eine sachgerechte
+     Beratung wird auch dann positiv gewertet, wenn die versorgte Person eine Empfehlung nicht
+     annimmt — entscheidend ist, dass Sie beraten, auf Risiken hingewiesen und dies dokumentiert
+     haben. Tragen Sie die Reaktion (angenommen/abgelehnt) sachlich ein.</div>
+</section>
+
+<section>
+  <h2>2. Beratungs- und Hinweisprotokoll</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th style="width:10%">Datum</th>
+        <th style="width:22%">Anlass / erkanntes Risiko</th>
+        <th style="width:28%">Beratungs-/Hinweisinhalt</th>
+        <th style="width:14%">Beraten durch</th>
+        <th style="width:16%">Reaktion (angenommen/abgelehnt)</th>
+        <th style="width:10%">Handzeichen</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for n in range(1, 9) %}
+      <tr>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder" style="font-size:7.5pt;">☐ angenommen ☐ abgelehnt</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="font-size:8pt;color:var(--qpr-neutral-600);margin-top:0.4em;">
+    Beispiele für Anlässe: Sturzrisiko, Dekubitusgefahr, Mangelernährung, Hilfsmittelbedarf
+    (Mobilität, Ausscheidung), Anzeichen einer Verschlechterung des Zustands.</p>
+</section>
+
+{% if individuelle_prozesse %}
+<section>
+  <h2>3. Individuelle Festlegungen</h2>
+  <p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p>
+</section>
+{% endif %}
+
+<section>
+  <h2>{% if individuelle_prozesse %}4{% else %}3{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>{% if pruefteil == "1a" %}QB1 (Risiken/Destabilisierung), QB2 (Hilfsmittelberatung){% else %}QB1 (Risiken/Destabilisierung){% endif %}</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 11 SGB XI (Eigenverantwortung/Selbstbestimmung); Beratungspflicht</span></li>
+    <li><span class="ref-id">Intern</span><span>Risikoassessment-Bogen, Pflege-/Betreuungsplanung, Pflegebericht</span></li>
+  </ul>
+</section>
+{% endblock %}

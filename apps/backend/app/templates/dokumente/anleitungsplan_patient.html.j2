@@ -1,0 +1,68 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Der Anleitungsplan zur Selbstpflegeförderung des {{ org.name }} dokumentiert die methodische
+     Anleitung und Beratung der <strong>versorgten Person selbst</strong> mit dem Ziel, vorhandene
+     Fähigkeiten zu erhalten und auszubauen (aktivierende Pflege). Er belegt in QB2, dass die
+     Förderung der Selbstpflegekompetenz geplant, durchgeführt und im Verlauf bewertet wird.</p>
+  <div class="hint-box hint-box--info"><strong>Aktivierende Pflege:</strong> Ziel ist nicht die
+     Übernahme, sondern die Befähigung. Dokumentieren Sie Fortschritte ebenso wie Grenzen
+     (z. B. bei fortschreitender Erkrankung).</div>
+</section>
+
+<section>
+  <h2>2. Förderziel</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Versorgte Person (Kürzel)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Vorhandene Ressourcen / Fähigkeiten</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Förderziel (was soll die Person (wieder) selbst können?)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Anleitungsschritte &amp; Fortschritt</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th style="width:10%">Datum</th>
+        <th style="width:28%">Tätigkeit / Selbstpflegeschritt</th>
+        <th style="width:18%">Methode</th>
+        <th style="width:14%">durch (MA)</th>
+        <th style="width:20%">Fortschritt</th>
+        <th style="width:10%">Hdz.</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for n in range(1, 8) %}
+      <tr>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder" style="font-size:7.5pt;">☐ erklärt ☐ gezeigt ☐ geübt</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder" style="font-size:7.5pt;">☐ mit Hilfe ☐ teilweise selbst ☐ selbstständig</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% if individuelle_prozesse %}
+<section>
+  <h2>4. Individuelle Festlegungen</h2>
+  <p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p>
+</section>
+{% endif %}
+
+<section>
+  <h2>{% if individuelle_prozesse %}5{% else %}4{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB2 — Anleitung und Beratung der versorgten Person (Selbstpflegekompetenz)</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 37 Abs. 3 SGB V (Anleitung); aktivierende Pflege § 2 SGB XI</span></li>
+    <li><span class="ref-id">Intern</span><span>Pflege-/Betreuungsplanung, Pflegeanamnese, Pflegebericht</span></li>
+  </ul>
+</section>
+{% endblock %}

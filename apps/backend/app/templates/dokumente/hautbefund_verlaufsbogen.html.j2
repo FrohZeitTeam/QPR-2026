@@ -1,0 +1,61 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Der Hautbefund- und Verlaufsbogen des {{ org.name }} dient der strukturierten Beobachtung
+     und Verlaufsdokumentation von Hautauffälligkeiten <strong>unterhalb der Schwelle einer
+     manifesten Wunde</strong> (z. B. Rötungen, Trockenheit, Mazeration, beginnender Dekubitus
+     Kategorie I). Er belegt in QB2 (Körperpflege/Hautintegrität), dass Auffälligkeiten früh
+     erkannt und Maßnahmen eingeleitet werden.</p>
+  <div class="hint-box hint-box--info"><strong>Abgrenzung:</strong> Bei manifesten Wunden ist
+     zusätzlich die Wunddokumentation zu führen. Dieser Bogen sichert den lückenlosen Nachweis
+     der Hautbeobachtung im Rahmen der Grundpflege.</div>
+</section>
+
+<section>
+  <h2>2. Hautbefund-Verlauf</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th style="width:10%">Datum</th>
+        <th style="width:18%">Lokalisation</th>
+        <th style="width:26%">Befund (Beschreibung)</th>
+        <th style="width:24%">Eingeleitete Maßnahme</th>
+        <th style="width:12%">Kontrolle am</th>
+        <th style="width:10%">Handzeichen</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for n in range(1, 10) %}
+      <tr>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="font-size:8pt;color:var(--qpr-neutral-600);margin-top:0.4em;">
+    Befund-Merkmale z. B.: Rötung (wegdrückbar/nicht wegdrückbar), Trockenheit/Schuppung,
+    Mazeration, Hämatom, Hautriss. Bei nicht-wegdrückbarer Rötung Dekubitusprophylaxe einleiten.</p>
+</section>
+
+{% if individuelle_prozesse %}
+<section>
+  <h2>3. Individuelle Festlegungen</h2>
+  <p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p>
+</section>
+{% endif %}
+
+<section>
+  <h2>{% if individuelle_prozesse %}4{% else %}3{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB2 — Körperpflege / Erhaltung und Förderung der Hautintegrität</span></li>
+    <li><span class="ref-id">Standard</span><span>DNQP-Expertenstandard Dekubitusprophylaxe; Förderung der Hautintegrität</span></li>
+    <li><span class="ref-id">Intern</span><span>Wunddokumentation (bei manifester Wunde), Risikoassessment, Pflegeplanung</span></li>
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Der Anleitungsplan des {{ org.name }} dokumentiert die methodische Anleitung und Beratung
+     pflegender An- und Zugehöriger — von der Zielvereinbarung über die einzelnen Anleitungsschritte
+     bis zur Entwicklung der Pflegekompetenz. Er belegt in QB2 (Anleitung/Beratung Angehöriger),
+     dass edukative Maßnahmen <strong>geplant, durchgeführt und im Verlauf bewertet</strong> werden.</p>
+</section>
+
+<section>
+  <h2>2. Angeleitete Person &amp; Ziel</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Angeleitete:r Angehörige:r (Kürzel)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Bezug zur versorgten Person</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Anleitungsziel (was soll erreicht werden?)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Anleitungsschritte &amp; Kompetenzentwicklung</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th style="width:10%">Datum</th>
+        <th style="width:26%">Thema / Handgriff</th>
+        <th style="width:18%">Methode</th>
+        <th style="width:16%">durch (MA)</th>
+        <th style="width:20%">Kompetenzstand</th>
+        <th style="width:10%">Hdz.</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for n in range(1, 8) %}
+      <tr>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder" style="font-size:7.5pt;">☐ erklärt ☐ gezeigt ☐ angeleitet</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder" style="font-size:7.5pt;">☐ beobachtet ☐ unter Anleitung ☐ selbstständig</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% if individuelle_prozesse %}
+<section>
+  <h2>4. Individuelle Festlegungen</h2>
+  <p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p>
+</section>
+{% endif %}
+
+<section>
+  <h2>{% if individuelle_prozesse %}5{% else %}4{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB2 — Anleitung und Beratung pflegender An- und Zugehöriger</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 45 SGB XI (Pflegekurse/Schulungen für Angehörige)</span></li>
+    <li><span class="ref-id">Intern</span><span>Pflege-/Betreuungsplanung, Pflegebericht, Angehörigen-Kommunikationsprotokoll</span></li>
+  </ul>
+</section>
+{% endblock %}
