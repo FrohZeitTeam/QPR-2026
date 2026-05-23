@@ -42,6 +42,32 @@ class SlotDef:
 _ALL = ("1a", "1b")
 _ONLY_1A = ("1a",)
 
+# Upload-Hinweise für Slots OHNE Generator-Vorlage (sonst nur „Hochladen" ohne
+# Orientierung). Spezifische Hinweise je Slot, generischer Fallback nach kind.
+_SLOT_UPLOAD_HINTS: dict[str, str] = {
+    "qb5.hygiene_begehung": "Ausgefüllte Begehungs-/Kontrollprotokolle der Hygiene hochladen (mind. jährlich).",
+    "qb4.schulung_gewaltpraevention": "Teilnahmenachweise/Schulungsbelege zur Gewaltprävention hochladen.",
+    "qb5.audit_protokolle": "Protokolle interner Audits oder Qualitätszirkel hochladen.",
+    "qb5.personalakten_quali": "Qualifikationsnachweise (Zeugnisse/Urkunden) aus den Personalakten hochladen.",
+    "qb5.bestellung_leitung": "Bestellungsurkunde bzw. Arbeitsvertrag der verantwortlichen Leitung hochladen.",
+    "qb5.vertretungsregelung": "Schriftliche Vertretungsregelung für Abwesenheiten der Leitung hochladen.",
+    "qb3.aerztl_verordnungen": "Aktuelle ärztliche Verordnungen (extern, vom verordnenden Arzt) hochladen.",
+    "qb5.fortbildungsnachweise": "Teilnehmerlisten/Zertifikate durchgeführter Fortbildungen hochladen.",
+}
+
+
+def _upload_hint(slot: "SlotDef") -> str:
+    """Hinweis, WAS hochzuladen ist — nur für Slots ohne Generator-Vorlage."""
+    if slot.generator_template_id:
+        return ""
+    specific = _SLOT_UPLOAD_HINTS.get(slot.slot_key)
+    if specific:
+        return specific
+    if slot.kind == "praxisnachweis":
+        return "Laufenden Nachweis aus dem Echtbetrieb hochladen (z. B. ausgefüllte Protokolle/Listen)."
+    return "Eigenes Dokument hochladen."
+
+
 MAPPE_SLOTS: list[SlotDef] = [
     # ── QB1 — Allgemeine/risikobezogene Aspekte (1a + 1b) ───────────────────
     SlotDef("qb1.aufnahmebogen", "QB1", "Aufnahme-/Stammdatenbogen", "dokument", _ALL,
@@ -284,6 +310,7 @@ def compute_slots(pruefteil: str, docs, today: date) -> list[dict]:
             "expiry_relevant": slot.expiry_relevant,
             "generator_template_id": slot.generator_template_id,
             "can_generate": slot.generator_template_id is not None,
+            "upload_hint": _upload_hint(slot),
             "accepts_doc_types": list(slot.accepts_doc_types),
             "item_codes": list(slot.item_codes),
             "requirements": doc_requirements.requirements_for_slot(slot.slot_key, pruefteil),

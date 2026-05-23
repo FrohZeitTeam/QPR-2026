@@ -179,6 +179,12 @@ export function SlotCard({ slot, onChanged }: SlotCardProps) {
             )}
           </div>
 
+          {!slot.can_generate && slot.upload_hint && (
+            <p className="mt-2 text-xs text-gray-500">
+              <span className="font-medium text-gray-600">Hinweis:</span> {slot.upload_hint}
+            </p>
+          )}
+
           {genError && (
             <div className="mt-2"><Alert tone="error">{genError}</Alert></div>
           )}

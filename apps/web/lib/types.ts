@@ -487,6 +487,7 @@ export interface MappeSlot {
   expiry_relevant: boolean;
   generator_template_id: string | null;
   can_generate: boolean;
+  upload_hint?: string;
   accepts_doc_types: string[];
   item_codes: string[];
   requirements?: DocRequirement[];
