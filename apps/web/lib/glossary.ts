@@ -14,7 +14,7 @@ export const GLOSSARY: Record<string, string> = {
     "Prüfteil 1a umfasst die personenbezogenen Qualitätsaspekte für ambulante Pflegedienste (individuelle Pflege- und Betreuungsleistungen bei Pflegebedürftigen in der eigenen Häuslichkeit).",
 
   Pruefteil1b:
-    "Prüfteil 1b umfasst die personenbezogenen Qualitätsaspekte für vollstationäre Pflegeeinrichtungen (individuelle Pflege- und Betreuungsleistungen im Pflegeheim).",
+    "Prüfteil 1b umfasst die personenbezogenen Qualitätsaspekte für ambulante Betreuungsdienste (Alltagsbegleitung und Betreuungsleistungen nach § 36 SGB XI bei Menschen in der eigenen Häuslichkeit).",
 
   Ampelbewertung:
     "A/B/C/D-Bewertung: Die vier Bewertungsstufen der MD-Qualitätsprüfung. A = sehr gut, B = gut, C = auffällig, D = mangelhaft. Die Gesamtnote ergibt sich aus den Ergebnissen der einzelnen Qualitätsbereiche.",

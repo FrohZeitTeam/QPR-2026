@@ -33,8 +33,8 @@ export function TierBadge({ org }: TierBadgeProps) {
       )}`}
       title={
         isTrial
-          ? "Trial: Pro-Funktionen zum Testen freigeschaltet"
-          : `Aktueller Tarif: ${label}`
+          ? "Testphase: voller Funktionsumfang zum Testen freigeschaltet"
+          : `Aktueller Status: ${label}`
       }
     >
       {/* Tarif-Icon */}
@@ -55,7 +55,7 @@ export function TierBadge({ org }: TierBadgeProps) {
       <span>{label}</span>
       {isTrial && (
         <span className="hidden sm:inline font-normal opacity-90">
-          · Pro-Vorschau{daysText ? ` · ${daysText}` : ""}
+          · Vollzugang testen{daysText ? ` · ${daysText}` : ""}
         </span>
       )}
     </span>

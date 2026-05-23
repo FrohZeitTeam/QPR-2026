@@ -222,9 +222,9 @@ export default function DokumentePage() {
 
       {/* ── Demo-Hinweis-Banner ───────────────────────────────────────────────── */}
       {!orgLoading && isDemo && (
-        <Alert tone="warning" title="Demo-Modus">
+        <Alert tone="warning" title="Testphase">
           Generierte Vorlagen werden als wasserzeichengeschützte PDFs angezeigt und sind nicht
-          kopierbar. Word-Dateien und kopierbare PDFs stehen nach Freischaltung Ihres Zugangs zur
+          kopierbar. Word-Dateien und kopierbare PDFs stehen nach Freischaltung Ihres Vollzugangs zur
           Verfügung.
         </Alert>
       )}

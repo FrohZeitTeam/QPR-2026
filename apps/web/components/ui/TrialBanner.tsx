@@ -50,7 +50,7 @@ export function TrialBanner({ org }: TrialBannerProps) {
           />
         </svg>
         <span>
-          <span className="font-semibold">Demo-Zugang aktiv</span>
+          <span className="font-semibold">Testphase aktiv</span>
           {daysText ? (
             <>
               {" – "}
@@ -86,8 +86,8 @@ export function TrialBanner({ org }: TrialBannerProps) {
         />
       </svg>
       <span>
-        <span className="font-semibold">Demo abgelaufen — Schreibzugriff gesperrt.</span>{" "}
-        Bitte schalten Sie Ihren Zugang frei. Wenden Sie sich dazu an den Support.
+        <span className="font-semibold">Testphase abgelaufen — Schreibzugriff gesperrt.</span>{" "}
+        Bitte schalten Sie Ihren Vollzugang frei (info@froehlichdienste.de).
       </span>
     </div>
   );

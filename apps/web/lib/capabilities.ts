@@ -168,10 +168,22 @@ export function resolveTier(org: Org | null | undefined): Tier {
 
 /** Menschenlesbares Tarif-Label (bevorzugt Backend-`tier_label`). */
 export function tierLabel(org: Org | null | undefined): string {
-  if (org?.tier_label) return org.tier_label;
+  // Kundenfreundliche Labels — interne Tier-Namen (Basis/Pro/Integration) werden
+  // NICHT nach außen kommuniziert, da es kundenseitig nur einen Tarif gibt.
   const tier = resolveTier(org);
-  if (tier === "trial") return "Trial";
-  return TIER_LABEL[tier];
+  if (tier === "trial") return "Testphase";
+  if (tier === "free") return "Kostenlose Diagnose";
+  return "Vollzugang"; // basis/pro/integration → Vollzugang
+}
+
+/**
+ * Hat die Org einen aktiven bezahlten Vollzugang? Defensiv: alles außer
+ * free/trial gilt als bezahlt (zukunftssicher, falls Backend einen neuen
+ * Tier-Wert wie "vollzugang" sendet).
+ */
+export function isPaidTier(org: Org | null | undefined): boolean {
+  const tier = resolveTier(org);
+  return tier !== "free" && tier !== "trial";
 }
 
 /**
@@ -179,8 +191,12 @@ export function tierLabel(org: Org | null | undefined): string {
  * Beispiel: lockHint("generator") → "ab Pro".
  */
 export function lockHint(cap: Capability): string {
-  const tier = CAPABILITY_TIER[cap];
-  return `ab ${TIER_LABEL[tier]}`;
+  // Es gibt kundenseitig nur EINEN bezahlten Tarif (Vollzugang). Zusatzmodule
+  // (integration/multi_site) werden separat angefragt, kein Tarif-Upgrade.
+  if (cap === "integration" || cap === "multi_site") {
+    return "Zusatzmodul";
+  }
+  return "im Vollzugang";
 }
 
 // ─── tierBadgeStyle ────────────────────────────────────────────────────────────

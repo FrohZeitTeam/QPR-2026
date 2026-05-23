@@ -87,7 +87,7 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <h4 className="text-base font-semibold text-petrol-800">QPR-2026 — Komplett</h4>
+              <h4 className="text-base font-semibold text-petrol-800">QPR-2026 Vollzugang</h4>
               {active ? (
                 <Badge tone="green" dot>Aktiv</Badge>
               ) : status?.has_subscription ? (

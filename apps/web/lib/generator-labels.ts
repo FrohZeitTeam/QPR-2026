@@ -51,7 +51,7 @@ export function friendlyGeneratorError(err: unknown): string {
   const e = err as { status?: number; detail?: string; message?: string };
   if (e?.status === 402) {
     // Reuse central 402 message from lib/errors
-    return "Ihr 7-Tage-Demo-Zeitraum ist abgelaufen. Bitte schalten Sie Ihren Zugang frei (Support).";
+    return "Ihre Testphase ist abgelaufen. Bitte schalten Sie Ihren Vollzugang frei (info@froehlichdienste.de).";
   }
   if (e?.status === 503) {
     return KI_UNAVAILABLE_MESSAGE;

@@ -11,7 +11,7 @@
  */
 
 import type { Org } from "@/lib/types";
-import { resolveTier } from "@/lib/capabilities";
+import { resolveTier, isPaidTier } from "@/lib/capabilities";
 
 const SUPPORT_EMAIL = "info@froehlichdienste.de";
 
@@ -55,7 +55,7 @@ interface TarifMatrixProps {
 export function TarifMatrix({ org }: TarifMatrixProps) {
   const tier = resolveTier(org);
   const isTrial = tier === "trial" || org?.trial_active === true;
-  const isPaid = tier === "basis" || tier === "pro" || tier === "integration";
+  const isPaid = isPaidTier(org) && !isTrial;
   const trialDays = org?.trial_days_left ?? null;
 
   // Status-Zeile

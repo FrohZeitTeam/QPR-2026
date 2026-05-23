@@ -24,7 +24,7 @@ import { TarifMatrix } from "@/components/ui/TarifMatrix";
 import { BillingSection } from "@/components/billing/BillingSection";
 import { EmailPrefsToggle } from "@/components/EmailPrefsToggle";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
-import { hasCapability } from "@/lib/capabilities";
+import { hasCapability, isPaidTier } from "@/lib/capabilities";
 import {
   PageHeader,
   Card,
@@ -117,7 +117,7 @@ const PLACEHOLDER_TEXTS: Record<AgreementDocType, string> = {
   avv: `AUFTRAGSVERARBEITUNGS-VEREINBARUNG gemäß Art. 28 DSGVO
 
 1. Gegenstand und Dauer der Verarbeitung
-Der Auftraggeber (die Organisation) beauftragt den Auftragnehmer (QPR-2026 / Famora GmbH) mit der Verarbeitung personenbezogener Daten im Rahmen der Qualitätsprüfungs-Vorbereitung für vollstationäre Pflegeeinrichtungen.
+Der Auftraggeber (die Organisation) beauftragt den Auftragnehmer (QPR-2026 / Fröhlich Dienste) mit der Verarbeitung personenbezogener Daten im Rahmen der Qualitätsprüfungs-Vorbereitung für ambulante Pflege- und Betreuungsdienste (Pflegebedürftige in der eigenen Häuslichkeit).
 
 2. Art und Zweck der Verarbeitung
 Verarbeitet werden Daten von Bewohnerinnen und Bewohnern sowie Mitarbeitenden der Einrichtung, soweit diese für die Vorbereitung auf Qualitätsprüfungen nach §§ 114 ff. SGB XI erforderlich sind.
@@ -138,7 +138,7 @@ Nach Abschluss der Auftragsverarbeitung löscht oder gibt der Auftragnehmer alle
   agb: `ALLGEMEINE GESCHÄFTSBEDINGUNGEN – QPR-2026
 
 1. Geltungsbereich
-Diese AGB gelten für alle Leistungen der QPR-2026-Plattform (Famora GmbH) gegenüber Organisationen im Pflegebereich.
+Diese AGB gelten für alle Leistungen der QPR-2026-Plattform (Fröhlich Dienste) gegenüber Organisationen im Pflegebereich.
 
 2. Leistungsumfang
 Die Plattform stellt digitale Werkzeuge zur Vorbereitung auf Qualitätsprüfungen nach SGB XI bereit.
@@ -156,7 +156,7 @@ Die Haftung ist auf Vorsatz und grobe Fahrlässigkeit beschränkt, soweit gesetz
   datenschutz: `DATENSCHUTZERKLÄRUNG – QPR-2026
 
 1. Verantwortlicher
-Verantwortlicher im Sinne der DSGVO ist die Famora GmbH.
+Verantwortlicher im Sinne der DSGVO ist die Fröhlich Dienste.
 
 2. Verarbeitete Daten
 Wir verarbeiten Stammdaten der Organisation (Name, Adresse, Kontaktdaten), Nutzerdaten (E-Mail, Name) sowie im Rahmen der Auftragsverarbeitung Daten von Pflegebedürftigen.
@@ -1196,9 +1196,7 @@ export default function KontoPage() {
                   <span className="inline-flex items-center px-3 py-2 bg-gray-100 rounded-md text-sm text-gray-700 font-medium">
                     {org.trial_active
                       ? "Testphase (Vollzugang)"
-                      : ["basis", "pro", "integration"].includes(
-                          (org.tier ?? org.subscription_tier ?? "").toLowerCase()
-                        )
+                      : isPaidTier(org)
                       ? "Vollzugang aktiv"
                       : "Kostenlose Diagnose"}
                   </span>

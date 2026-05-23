@@ -7,7 +7,7 @@
  */
 
 export const TRIAL_EXPIRED_MESSAGE =
-  "Ihr 7-Tage-Demo-Zeitraum ist abgelaufen. Bitte schalten Sie Ihren Zugang frei (Support).";
+  "Ihre Testphase ist abgelaufen. Bitte schalten Sie Ihren Vollzugang frei (info@froehlichdienste.de).";
 
 /**
  * Gibt eine nutzerfreundliche Fehlermeldung zurück.
