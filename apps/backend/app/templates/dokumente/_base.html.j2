@@ -5,7 +5,8 @@
   <title>{{ doc.title }} | {{ org.name }}</title>
   <style>{% include "base.css" %}{% if variant and variant.page_css %}{% include variant.page_css %}{% endif %}</style>
 </head>
-<body class="{{ variant.body_class if variant else '' }}">
+{% set _is_entwurf = doc.status in (none, 'entwurf', 'in_pruefung') %}
+<body class="{{ variant.body_class if variant else '' }}{% if _is_entwurf %} is-entwurf{% endif %}">
   <span class="version-string">{{ doc.version }}</span>
 
   {% if not variant or variant.chrome %}
@@ -32,6 +33,7 @@
     </div>
   </header>
 
+  {% if _is_entwurf %}
   <div class="entwurf-badge">
     <span class="entwurf-icon">⚠</span>
     <p class="entwurf-text">
@@ -41,6 +43,7 @@
       freizugeben. QPR-2026 übernimmt keine Haftung für Inhalt und Vollständigkeit.</span>
     </p>
   </div>
+  {% endif %}
 
   <div class="doc-meta">
     <p class="doc-meta__title">Dokumentenlenkung</p>

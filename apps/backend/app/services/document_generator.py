@@ -672,6 +672,35 @@ REGISTRY: list[TemplateDef] = [
         description="Methodische Anleitung der versorgten Person zur Förderung der Selbstpflegekompetenz (QB2.10).",
         type_label="Plan / Selbstpflegeförderung",
     ),
+    # ── 1b-spezifische Vorlagen (Betreuungsdienste) ──
+    TemplateDef(
+        id="betreuungsverlaufsdokumentation", title="Betreuungsverlaufsdokumentation",
+        doc_type="sonstiges", qb_key="QB1", template="betreuungsverlaufsdokumentation.html.j2",
+        classification="TEMPLATE",
+        description="Laufender Nachweis erbrachter Betreuungs-/Alltagsbegleitungsleistungen je Einsatz, § 36 SGB XI (1b QB1).",
+        type_label="Nachweis / Betreuungsverlauf",
+    ),
+    TemplateDef(
+        id="betreuungsplanung_1b", title="Betreuungsplanung (§ 36 SGB XI)",
+        doc_type="pflegekonzept", qb_key="QB1", template="betreuungsplanung_1b.html.j2",
+        classification="TEMPLATE",
+        description="Individuelle Betreuungsziele, Maßnahmen und Tagesstruktur für Betreuungsdienste (1b QB1).",
+        type_label="Plan / Betreuung",
+    ),
+    TemplateDef(
+        id="qualifizierungsnachweis_betreuungskraft", title="Qualifizierungsnachweis Betreuungskräfte",
+        doc_type="fortbildungsnachweis", qb_key="QB5", template="qualifizierungsnachweis_betreuungskraft.html.j2",
+        classification="TEMPLATE",
+        description="Belegt die Qualifizierung der Betreuungskräfte nach § 53b SGB XI (1b QB3).",
+        type_label="Nachweis / Qualifizierung",
+    ),
+    TemplateDef(
+        id="hygiene_begehungsprotokoll_1b", title="Hygiene-Begehungsprotokoll (ambulant)",
+        doc_type="hygieneplan", qb_key="QB5", template="hygiene_begehungsprotokoll_1b.html.j2",
+        classification="TEMPLATE",
+        description="Checkliste zur regelmäßigen Hygiene-Begehung im Betreuungsdienst (1b QB3).",
+        type_label="Protokoll / Hygiene-Begehung",
+    ),
 ]
 
 _REGISTRY_BY_ID = {t.id: t for t in REGISTRY}
@@ -706,8 +735,19 @@ def get_template(template_id: str) -> TemplateDef | None:
 # Vorlagen mit qb_key "QB3" sind die 1a-spezifischen ärztlichen Behandlungspflege-
 # Maßnahmen (HKP). Ambulante Betreuungsdienste (Teil 1b) haben keinen QB3-ärztlich
 # → diese Vorlagen werden 1b NICHT angeboten.
+# Betreuungsspezifische Vorlagen — nur für 1b anzeigen (nicht in 1a).
+_ONLY_1B = {
+    "betreuungsverlaufsdokumentation",
+    "betreuungsplanung_1b",
+    "qualifizierungsnachweis_betreuungskraft",
+    "hygiene_begehungsprotokoll_1b",
+}
+
+
 def _template_for_pruefteil(t: TemplateDef, pruefteil: str | None) -> bool:
     if pruefteil == "1b" and t.qb_key == "QB3":
+        return False
+    if pruefteil != "1b" and t.id in _ONLY_1B:
         return False
     return True
 

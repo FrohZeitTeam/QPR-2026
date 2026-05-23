@@ -1,0 +1,48 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Dieser Nachweis des {{ org.name }} belegt die Qualifizierung der eingesetzten
+     Betreuungskräfte nach <strong>§ 53b SGB XI</strong> (Betreuungskräfte-Richtlinie). Er ist
+     einrichtungsbezogen Teil von QB3 (1b) — Qualifikation der eingesetzten Kräfte — und gehört
+     in die Personalakte.</p>
+  <div class="hint-box hint-box--info"><strong>Anforderung:</strong> Qualifizierungsmaßnahme von
+     mindestens <strong>160 Unterrichtseinheiten</strong> (zzgl. Orientierungs- und Betreuungspraktikum)
+     sowie jährliche Pflichtfortbildung (mind. 16 Stunden). Originalzeugnisse in der Personalakte.</p>
+</section>
+
+<section>
+  <h2>2. Qualifizierte Betreuungskräfte</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th style="width:26%">Name (Kürzel)</th>
+        <th style="width:22%">Qualifizierung abgeschlossen am</th>
+        <th style="width:16%">UE</th>
+        <th style="width:18%">Praktikum</th>
+        <th style="width:18%">Letzte Pflichtfortbildung</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if org.staff %}
+      {% for s in org.staff %}
+      <tr><td>{{ s.name }}</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td>☐ ja</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      {% endfor %}
+      {% else %}
+      {% for n in range(1, 5) %}
+      <tr><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td>☐ ja</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      {% endfor %}
+      {% endif %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB3 (1b) — Qualifikation der verantwortlichen Fachkraft / eingesetzten Kräfte (binär)</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 53b SGB XI; Betreuungskräfte-Richtlinie nach § 53c SGB XI</span></li>
+    <li><span class="ref-id">Intern</span><span>Qualifikationsmatrix, Fortbildungsnachweis-Register, Personalakte</span></li>
+  </ul>
+</section>
+{% endblock %}

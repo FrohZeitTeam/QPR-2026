@@ -1,0 +1,50 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Das Hygiene-Begehungsprotokoll des {{ org.name }} dokumentiert die regelmäßige Überprüfung
+     der Hygiene im ambulanten Betreuungsdienst (Material, Abläufe, Schutzausrüstung). Es belegt
+     einrichtungsbezogen in QB3 (1b), dass Hygienevorgaben nicht nur schriftlich vorliegen,
+     sondern auch <strong>überprüft und eingehalten</strong> werden.</p>
+</section>
+
+<section>
+  <h2>2. Begehungs-Checkliste</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr><th style="width:58%">Prüfpunkt</th><th style="width:14%">i.O.</th><th style="width:28%">Bemerkung / Maßnahme</th></tr>
+    </thead>
+    <tbody>
+      {% set punkte = [
+        "Händedesinfektionsmittel ausreichend vorhanden (Touren-Sets)",
+        "Persönliche Schutzausrüstung (Handschuhe, Schürzen, Masken) verfügbar",
+        "Hygieneplan aktuell und Mitarbeitenden bekannt",
+        "Aufbereitung/Entsorgung von Materialien geregelt",
+        "Mitarbeitende in Basishygiene geschult (Nachweis)",
+        "Vorgehen bei meldepflichtigen Infektionen bekannt"
+      ] %}
+      {% for p in punkte %}
+      <tr><td>{{ p }}</td><td>☐ ja&nbsp; ☐ nein</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>3. Durchführung</h2>
+  <table class="qpr-table"><tbody>
+    <tr><td style="width:35%">Begehung durchgeführt am</td><td class="doc-meta__placeholder">______________________</td></tr>
+    <tr><td>Durchgeführt von</td><td>{{ org.hygiene_beauftragter or org.leitung_name or "" }}<span class="doc-meta__placeholder"> (Handzeichen)</span></td></tr>
+    <tr><td>Nächste Begehung (mind. jährlich)</td><td class="doc-meta__placeholder">______________________</td></tr>
+  </tbody></table>
+</section>
+
+<section>
+  <h2>4. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB3 (1b) — Hygiene (einrichtungsbezogen, binär)</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 36 IfSG; KRINKO/RKI-Empfehlungen</span></li>
+    <li><span class="ref-id">Intern</span><span>Hygieneplan, Desinfektions- und Reinigungsplan</span></li>
+  </ul>
+</section>
+{% endblock %}

@@ -41,7 +41,7 @@
 
   /* Fußzeile via @page margin-box */
   @bottom-left {
-    content: string(dienst-name) " | " string(dok-id) " | " string(version);
+    content: string(dienst-name) " | " string(dok-titel) " | " string(version);
     font-family: var(--font-stack);
     font-size: var(--font-size-small);
     color: var(--qpr-neutral-600);
@@ -251,8 +251,8 @@ a {
   word-wrap: break-word;
   overflow: visible;
   line-height: var(--line-height-tight);
-  /* String für @page-Fußzeile */
-  string-set: dok-id content();
+  /* Titel für @page-Fußzeile */
+  string-set: dok-titel content();
 }
 
 .doc-header__doc .dok-id {
@@ -300,8 +300,8 @@ a {
   font-size: 8.5pt;
 }
 
-/* Diagonales Wasserzeichen — sichtbar bei Screen und Druck */
-body::before {
+/* Diagonales Wasserzeichen — NUR für Entwürfe (body.is-entwurf) */
+body.is-entwurf::before {
   content: "ENTWURF";
   position: fixed;
   top: 50%;

@@ -1,0 +1,56 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Die Betreuungsverlaufsdokumentation des {{ org.name }} hält fest, welche
+     Betreuungs- und Alltagsbegleitungsleistungen je Einsatz erbracht wurden, wie es der
+     betreuten Person dabei ging und welche Beobachtungen relevant sind. Sie ist der laufende
+     Nachweis der personenbezogenen Betreuungsqualität (QB1) nach <strong>§ 36 SGB XI</strong>.</p>
+  <div class="hint-box hint-box--info"><strong>Datenschutz:</strong> Pseudonyme/Kürzel verwenden,
+     keine vollständigen Klarnamen Dritter in Freitextfeldern.</div>
+</section>
+
+<section>
+  <h2>2. Betreuungsverlauf</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th style="width:11%">Datum</th>
+        <th style="width:30%">Durchgeführte Betreuung / Aktivität</th>
+        <th style="width:27%">Stimmung / Beobachtung</th>
+        <th style="width:10%">Dauer</th>
+        <th style="width:12%">Mitarbeiter:in</th>
+        <th style="width:10%">Hdz.</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for n in range(1, 11) %}
+      <tr>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="font-size:8pt;color:var(--qpr-neutral-600);margin-top:0.4em;">
+    Aktivitäten z. B.: Spaziergang, Gespräch, Gedächtnistraining, Begleitung zu Terminen,
+    hauswirtschaftliche Unterstützung, soziale Teilhabe.</p>
+</section>
+
+{% if individuelle_prozesse %}
+<section><h2>3. Individuelle Festlegungen</h2><p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p></section>
+{% endif %}
+
+<section>
+  <h2>{% if individuelle_prozesse %}4{% else %}3{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB1 (1b) — personenbezogene Betreuungsqualität, Alltagsgestaltung</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 36 SGB XI (Betreuungsleistungen ambulanter Betreuungsdienste)</span></li>
+    <li><span class="ref-id">Intern</span><span>Betreuungsplanung, Leistungsnachweis, Betreuungsvertrag</span></li>
+  </ul>
+</section>
+{% endblock %}

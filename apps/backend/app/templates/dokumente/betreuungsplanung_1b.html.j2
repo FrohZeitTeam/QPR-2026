@@ -1,0 +1,64 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Die Betreuungsplanung des {{ org.name }} legt für die betreute Person individuelle
+     Betreuungsziele, Maßnahmen und die Tagesstruktur fest und evaluiert deren Erreichung.
+     Sie ist Grundlage der personenbezogenen Betreuungsqualität (QB1) nach <strong>§ 36 SGB
+     XI</strong> — kein medizinisch-pflegerischer Maßnahmenplan, sondern auf
+     Alltagskompetenz, soziale Teilhabe und Wohlbefinden ausgerichtet.</p>
+</section>
+
+<section>
+  <h2>2. Ausgangslage &amp; Ziele</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Betreute Person (Kürzel)</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Ressourcen / Vorlieben / Biografie-Bezug</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      <tr><td>Wünsche der Person / Angehörigen</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Betreuungsziele &amp; Maßnahmen</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th style="width:26%">Ziel (Alltag / Teilhabe / Wohlbefinden)</th>
+        <th style="width:30%">Maßnahme(n)</th>
+        <th style="width:16%">Häufigkeit</th>
+        <th style="width:14%">Evaluation am</th>
+        <th style="width:14%">Ergebnis</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for n in range(1, 7) %}
+      <tr><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td><td class="doc-meta__placeholder">&nbsp;</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% if individuelle_prozesse %}
+<section><h2>4. Individuelle Festlegungen</h2><p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p></section>
+{% endif %}
+
+<section class="no-break">
+  <h2>{% if individuelle_prozesse %}5{% else %}4{% endif %}. Bestätigung</h2>
+  <table class="qpr-table"><tbody>
+    <tr><td style="width:35%">Erstellt von</td><td>{{ org.leitung_name or "" }}<span class="doc-meta__placeholder"> (Handzeichen)</span></td></tr>
+    <tr><td>Mit der Person/Angehörigen besprochen am</td><td class="doc-meta__placeholder">______________________</td></tr>
+    <tr><td>Nächste Überprüfung</td><td class="doc-meta__placeholder">______________________</td></tr>
+  </tbody></table>
+</section>
+
+<section>
+  <h2>{% if individuelle_prozesse %}6{% else %}5{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>QB1 (1b) — Alltagsgestaltung, soziale Kontakte, Betreuungsqualität</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 36 SGB XI</span></li>
+    <li><span class="ref-id">Intern</span><span>Betreuungsverlaufsdokumentation, Leistungsnachweis</span></li>
+  </ul>
+</section>
+{% endblock %}
