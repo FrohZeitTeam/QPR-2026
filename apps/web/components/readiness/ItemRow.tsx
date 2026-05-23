@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import type { CatalogItem, AnswerStatus, Bewertungstyp } from "@/lib/types";
 import { StatusSelector, type StatusChange } from "./StatusSelector";
 import { ItemTemplateActions } from "./ItemTemplateActions";
+import { QualificationCheck, hasQualificationCheck } from "./QualificationCheck";
 
 // ─── Save indicator ───────────────────────────────────────────────────────────
 
@@ -224,6 +225,11 @@ export function ItemRow({
             className="w-full text-xs text-gray-700 border border-gray-200 rounded px-2.5 py-1.5 resize-none focus:outline-none focus:ring-2 focus:ring-cta placeholder:text-gray-400 disabled:opacity-50"
           />
         </div>
+      )}
+
+      {/* Automatischer Mitarbeiter-Qualifikations-Check (QM-Prinzip 5) */}
+      {hasQualificationCheck(item.item_code) && (
+        <QualificationCheck itemCode={item.item_code} />
       )}
 
       {/* Template-Aktionen: Entwurf als Nachweis erzeugen */}

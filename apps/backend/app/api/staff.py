@@ -48,6 +48,20 @@ def _get_or_404(db: Session, org_id: int, staff_id: int) -> StaffMember:
     return sm
 
 
+@router.get("/qualification-check")
+def qualification_check(
+    item_code: str = Query(...),
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Automatischer Qualifikations-Check einer Readiness-Frage gegen den
+    Mitarbeiterstamm. Liefert {status, message, members} oder null, wenn für die
+    Frage kein Check existiert."""
+    from app.services.staff_qualification_check import check_for_item
+
+    return check_for_item(item_code, ctx.org_id, db)
+
+
 @router.get("", response_model=list[StaffMemberResponse])
 def list_staff(
     active_only: bool = Query(default=False),
