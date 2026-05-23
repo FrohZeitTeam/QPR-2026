@@ -518,6 +518,64 @@ def build_mappe_zip_to_file(
     return tmp.name
 
 
+def build_mappe_pdf_to_file(
+    db: Session,
+    org_id: int,
+    *,
+    qb_filter: list[str] | None = None,
+    org_name: str = "",
+    pruefteil: str = "",
+    org=None,
+) -> str:
+    """Erzeugt die Gesamtmappe als EIN zusammengefügtes, druckbares PDF.
+
+    Reihenfolge: Deckblatt → Checkliste → alle Dokumente (nach QB sortiert).
+    Es werden nur PDF-Dokumente zusammengeführt; Nicht-PDF-Uploads (Bilder/Word)
+    sind in der Checkliste gelistet und liegen nur im ZIP-Export vor.
+    Der Aufrufer löscht die temporäre Datei.
+    """
+    import io
+    from pypdf import PdfReader, PdfWriter
+
+    docs = _collect_docs(db, org_id, qb_filter)
+    docs_sorted = sorted(docs, key=lambda d: _qb_folder_for(d.qb_key, pruefteil))
+
+    writer = PdfWriter()
+
+    def _append(pdf_bytes: bytes) -> None:
+        writer.append(PdfReader(io.BytesIO(pdf_bytes)))
+
+    _append(_build_cover_pdf(org_name, pruefteil, docs, qb_filter, org=org))
+    _append(_build_checklist_pdf(pruefteil, docs))
+
+    for doc in docs_sorted:
+        try:
+            doc_bytes = _get_doc_bytes_for_mappe(doc, org)
+        except FileNotFoundError:
+            continue
+        if not doc_bytes or doc_bytes[:5] != b"%PDF-":
+            continue  # Nicht-PDF (Bild/Word) → nur im ZIP, hier überspringen
+        try:
+            _append(doc_bytes)
+        except Exception:
+            continue  # z. B. verschlüsseltes/defektes PDF → überspringen
+
+    tmp = tempfile.NamedTemporaryFile(
+        suffix=".pdf", prefix="gesamtmappe_", delete=False
+    )
+    try:
+        writer.write(tmp)
+    except Exception:
+        tmp.close()
+        try:
+            os.unlink(tmp.name)
+        except OSError:
+            pass
+        raise
+    tmp.close()
+    return tmp.name
+
+
 def build_mappe_zip(
     db: Session,
     org_id: int,

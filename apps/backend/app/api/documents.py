@@ -690,3 +690,37 @@ def generate_mappe(
         media_type="application/zip",
         filename="pruefungsmappe.zip",
     )
+
+
+@router.post("/mappe.pdf")
+@limiter.limit("5/minute")
+def generate_mappe_pdf(
+    request: Request,
+    background_tasks: BackgroundTasks,
+    payload: MappeRequest | None = Body(default=None),
+    ctx: CurrentContext = Depends(require_usable_org),
+    db: Session = Depends(get_db),
+):
+    """Gesamtmappe als ein zusammengefügtes, druckbares PDF (Deckblatt +
+    Checkliste + alle PDF-Dokumente)."""
+    qb_filter = payload.qb_filter if payload else None
+    org = get_organization_by_id(db, ctx.org_id)
+    org_name = org.name if org else ""
+    pruefteil = org.pruefteil if org else ""
+
+    tmp_path = pruefungsmappe_service.build_mappe_pdf_to_file(
+        db,
+        ctx.org_id,
+        qb_filter=qb_filter,
+        org_name=org_name,
+        pruefteil=pruefteil,
+        org=org,
+    )
+
+    background_tasks.add_task(os.unlink, tmp_path)
+
+    return FileResponse(
+        tmp_path,
+        media_type="application/pdf",
+        filename="pruefungsmappe.pdf",
+    )

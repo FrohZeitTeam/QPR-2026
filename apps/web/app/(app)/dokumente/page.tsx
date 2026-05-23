@@ -77,6 +77,7 @@ export default function DokumentePage() {
   // ZIP download
   const [zipping, setZipping] = useState(false);
   const [zipError, setZipError] = useState<string | null>(null);
+  const [pdfing, setPdfing] = useState(false);
   const [zipQbFilter, setZipQbFilter] = useState<Set<string>>(new Set());
 
   // Ziel-Slot für „Lücke anspringen" (öffnet den Akkordeon-Bereich + scrollt)
@@ -178,6 +179,30 @@ export default function DokumentePage() {
       setZipError(err instanceof ApiRequestError ? err.detail : "ZIP-Download fehlgeschlagen.");
     } finally {
       setZipping(false);
+    }
+  }
+
+  // ── Gesamtmappe als ein PDF ────────────────────────────────────────────────
+  async function handlePdfDownload() {
+    setPdfing(true);
+    setZipError(null);
+    try {
+      const qb_filter = zipQbFilter.size > 0 ? Array.from(zipQbFilter) : null;
+      const { blob, filename } = await apiBlob("/api/documents/mappe.pdf", {
+        method: "POST",
+        body: JSON.stringify({ qb_filter }),
+        headers: { "Content-Type": "application/json" },
+      });
+      const url = URL.createObjectURL(blob);
+      const a = window.document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setZipError(err instanceof ApiRequestError ? err.detail : "PDF-Download fehlgeschlagen.");
+    } finally {
+      setPdfing(false);
     }
   }
 
@@ -344,7 +369,7 @@ export default function DokumentePage() {
                   <p className="text-xs text-gray-400 mt-2">Kein QB-Filter aktiv — alle Dokumente werden einbezogen.</p>
                 )}
               </div>
-              <div className="flex-shrink-0">
+              <div className="flex-shrink-0 flex flex-col gap-2">
                 <Button
                   size="lg"
                   onClick={handleZipDownload}
@@ -358,6 +383,21 @@ export default function DokumentePage() {
                   }
                 >
                   {zipping ? "Erstelle ZIP …" : "ZIP herunterladen"}
+                </Button>
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  onClick={handlePdfDownload}
+                  loading={pdfing}
+                  leftIcon={
+                    !pdfing ? (
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                    ) : undefined
+                  }
+                >
+                  {pdfing ? "Erstelle PDF …" : "Gesamtmappe als PDF (druckbar)"}
                 </Button>
               </div>
             </div>
