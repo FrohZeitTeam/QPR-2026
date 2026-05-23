@@ -42,6 +42,8 @@ server {
     location /dokumente       { proxy_pass http://qpr_web; }
     location /ereignisse      { proxy_pass http://qpr_web; }
     location /konto           { proxy_pass http://qpr_web; }
+    location /mitarbeiter     { proxy_pass http://qpr_web; }
+    location /laufend         { proxy_pass http://qpr_web; }
 
     # Landingpage (Astro Marketing) — Wurzel + alle übrigen Seiten
     # (/preise, /faq, /so-funktionierts, /warteliste, /impressum, /datenschutz, /agb)
