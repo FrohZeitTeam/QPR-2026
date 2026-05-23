@@ -62,6 +62,9 @@ class OrgResponse(BaseModel):
     # E-Mail-Einstellungen
     lifecycle_opt_out: bool = False
 
+    # Eigenes Logo hinterlegt? (Logo selbst über GET /api/org/logo, nicht hier — zu groß)
+    has_logo: bool = False
+
     # Trial / Demo
     trial_ends_at: datetime | None = None
     trial_active: bool = False

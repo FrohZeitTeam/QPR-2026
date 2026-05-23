@@ -836,6 +836,7 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant
 
     org_ctx = {
         "name": org.name,
+        "logo_data_url": getattr(org, "logo_data_url", None),
         "legal_name": getattr(org, "legal_name", None),
         "rechtsform": getattr(org, "rechtsform", None),
         "ik": org.ik_number,

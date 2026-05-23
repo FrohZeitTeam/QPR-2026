@@ -23,6 +23,7 @@ import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 import { TarifMatrix } from "@/components/ui/TarifMatrix";
 import { BillingSection } from "@/components/billing/BillingSection";
 import { EmailPrefsToggle } from "@/components/EmailPrefsToggle";
+import { LogoUpload } from "@/components/LogoUpload";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
 import { hasCapability, isPaidTier } from "@/lib/capabilities";
 import {
@@ -1202,6 +1203,14 @@ export default function KontoPage() {
                   </span>
                 </Field>
               </div>
+            </div>
+
+            {/* Block: Logo */}
+            <div>
+              <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
+                Logo
+              </h3>
+              <LogoUpload hasLogo={org.has_logo ?? false} disabled={!isInhaber} />
             </div>
 
             {/* Block: Adresse */}

@@ -26,7 +26,7 @@ from app.schemas.org import (
     OrgUpdateRequest,
 )
 from app.schemas.user import UserResponse
-from app.services import org_export_service, org_service
+from app.services import audit_service, org_export_service, org_service
 
 router = APIRouter(prefix="/api/org", tags=["org"])
 
@@ -76,6 +76,7 @@ def _org_response(org, db: Session) -> OrgResponse:
     )
     data = OrgResponse.model_validate(org)
     data.avv_accepted = avv_accepted
+    data.has_logo = bool(getattr(org, "logo_data_url", None))
     trial_active, trial_days_left = _trial_fields(org)
     data.trial_active = trial_active
     data.trial_days_left = trial_days_left
@@ -143,6 +144,71 @@ def patch_org(
         org_id=ctx.org_id,
         actor=ctx.user,
         **payload.model_dump(exclude_none=True),
+    )
+    return _org_response(org, db)
+
+
+# ── Logo (für generierte PDFs) ─────────────────────────────────────────────────
+
+_LOGO_TYPES = {"image/png", "image/jpeg", "image/svg+xml"}
+_LOGO_MAX_BYTES = 1_500_000  # 1,5 MB
+
+
+@router.get("/logo")
+def get_org_logo(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Liefert die Logo-Data-URL der Org (oder null) — getrennt vom Org-Objekt,
+    da potenziell groß."""
+    org = org_service.get_org(db, ctx.org_id)
+    return {"logo_data_url": getattr(org, "logo_data_url", None)}
+
+
+@router.post("/logo", response_model=OrgResponse)
+async def upload_org_logo(
+    file: UploadFile,
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    import base64
+
+    content_type = (file.content_type or "").lower()
+    if content_type not in _LOGO_TYPES:
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail="Nur PNG, JPEG oder SVG erlaubt.",
+        )
+    raw = await file.read()
+    if len(raw) > _LOGO_MAX_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail="Logo zu groß (max. 1,5 MB).",
+        )
+    b64 = base64.b64encode(raw).decode("ascii")
+    org = org_service.get_org(db, ctx.org_id)
+    org.logo_data_url = f"data:{content_type};base64,{b64}"
+    db.commit()
+    db.refresh(org)
+    audit_service.log(
+        db, user_id=ctx.user.id, org_id=ctx.org_id, action="org.logo.upload",
+        entity_type="organization", entity_id=org.id,
+    )
+    return _org_response(org, db)
+
+
+@router.delete("/logo", response_model=OrgResponse)
+def delete_org_logo(
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    org = org_service.get_org(db, ctx.org_id)
+    org.logo_data_url = None
+    db.commit()
+    db.refresh(org)
+    audit_service.log(
+        db, user_id=ctx.user.id, org_id=ctx.org_id, action="org.logo.delete",
+        entity_type="organization", entity_id=org.id,
     )
     return _org_response(org, db)
 

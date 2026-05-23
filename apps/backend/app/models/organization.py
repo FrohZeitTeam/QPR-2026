@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, String
+from sqlalchemy import Boolean, CheckConstraint, DateTime, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -24,6 +24,9 @@ class Organization(Base):
     country: Mapped[str] = mapped_column(String(2), default="DE", nullable=False)
 
     contact_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
+    # Eigenes Logo als Data-URL (data:image/...;base64,…) für generierte PDFs.
+    logo_data_url: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     # ── Erweiterte Stammdaten ────────────────────────────────────────────────
     legal_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
