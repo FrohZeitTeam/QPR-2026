@@ -230,6 +230,7 @@ export function ItemRow({
       {showTemplateActions && (
         <ItemTemplateActions
           qbKey={qbKey!}
+          itemCode={item.item_code}
           assessmentId={assessmentId!}
           answerId={answerId}
         />

@@ -29,8 +29,10 @@ const _RELEASED = ["freigegeben", "laeuft_ab", "abgelaufen", "archiviert"];
 // ─── Props ────────────────────────────────────────────────────────────────────
 
 interface ItemTemplateActionsProps {
-  /** QB-Schlüssel des Aspekts, z. B. "QB1" – dient als Template-Filter. */
+  /** QB-Schlüssel des Aspekts, z. B. "QB1" – Fallback-Filter, wenn kein item_code-Mapping. */
   qbKey: string;
+  /** item_code der Frage, z. B. "QB5.1.4" – liefert das präzise Frage→Vorlage-Mapping. */
+  itemCode?: string | null;
   /** Assessment-ID aus der Route. */
   assessmentId: number;
   /**
@@ -340,6 +342,7 @@ function TemplateItem({ template, assessmentId, answerId, existingDoc, onGenerat
 
 export function ItemTemplateActions({
   qbKey,
+  itemCode,
   assessmentId,
   answerId,
 }: ItemTemplateActionsProps) {
@@ -348,6 +351,15 @@ export function ItemTemplateActions({
   const [open, setOpen] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const checkedRef = useRef(false);
+
+  // Vorlagen serverseitig nach Frage (item_code) bzw. QB (Fallback) filtern.
+  const templatesPath = (() => {
+    const p = new URLSearchParams();
+    if (itemCode) p.set("item_code", itemCode);
+    if (qbKey) p.set("qb_key", qbKey);
+    const qs = p.toString();
+    return `/api/generator/templates${qs ? `?${qs}` : ""}`;
+  })();
 
   // Bereits vorhandene Dokumente je Vorlage (template_id → Dokument).
   const [docByTemplate, setDocByTemplate] = useState<Record<string, Document>>({});
@@ -374,25 +386,23 @@ export function ItemTemplateActions({
     if (checkedRef.current) return;
     checkedRef.current = true;
 
-    apiFetch<GeneratorTemplate[]>("/api/generator/templates")
-      .then((all) => {
-        const filtered = all.filter((t) => t.qb_key === qbKey);
-        setHasTemplates(filtered.length > 0);
-        setTemplates(filtered);
+    apiFetch<GeneratorTemplate[]>(templatesPath)
+      .then((list) => {
+        setHasTemplates(list.length > 0);
+        setTemplates(list);
       })
       .catch(() => {
         // Bei Fehler: Button trotzdem zeigen, Fehler erscheint beim Öffnen
         setHasTemplates(true);
       });
-  }, [qbKey]);
+  }, [templatesPath]);
 
   const handleRetry = useCallback(() => {
     setLoadError(null);
-    apiFetch<GeneratorTemplate[]>("/api/generator/templates")
-      .then((all) => {
-        const filtered = all.filter((t) => t.qb_key === qbKey);
-        setTemplates(filtered);
-        setHasTemplates(filtered.length > 0);
+    apiFetch<GeneratorTemplate[]>(templatesPath)
+      .then((list) => {
+        setTemplates(list);
+        setHasTemplates(list.length > 0);
       })
       .catch((err) => {
         setLoadError(
@@ -401,7 +411,7 @@ export function ItemTemplateActions({
             : "Vorlagen konnten nicht geladen werden."
         );
       });
-  }, [qbKey]);
+  }, [templatesPath]);
 
   // Keine Vorlagen → nichts rendern
   if (hasTemplates === false) return null;

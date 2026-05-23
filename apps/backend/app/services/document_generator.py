@@ -630,6 +630,13 @@ REGISTRY: list[TemplateDef] = [
         type_label="Konzept / Einarbeitung",
         extra_fields=[{"key": "leitung_name", "label": "Name der Leitung"}],
     ),
+    TemplateDef(
+        id="massnahmen_evaluierungsbogen", title="Maßnahmenevaluierungsbogen",
+        doc_type="sonstiges", qb_key="QB5", template="massnahmen_evaluierungsbogen.html.j2",
+        classification="TEMPLATE",
+        description="Operativer PDCA-Nachweis: erkannte Qualitätsprobleme von der Maßnahme bis zur Wirksamkeitsprüfung (QB5.1.3/5.1.4).",
+        type_label="Nachweis / Maßnahmenevaluation",
+    ),
 ]
 
 _REGISTRY_BY_ID = {t.id: t for t in REGISTRY}

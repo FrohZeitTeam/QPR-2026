@@ -27,12 +27,33 @@ def _req_meta(request: Request) -> tuple[str | None, str | None]:
 
 @router.get("/templates", response_model=list[GeneratorTemplateResponse])
 def list_generator_templates(
+    item_code: str | None = None,
+    qb_key: str | None = None,
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
+    """Generator-Vorlagen für die Org — vollständig serverseitig gefiltert.
+
+    Priorität: (1) `item_code` mit explizitem Mapping → NUR passende Vorlagen
+    (QM-Konzept: Mapping pro Frage). (2) sonst `qb_key` → Vorlagen des
+    Qualitätsbereichs. (3) sonst volle Liste. Das Frontend übernimmt das
+    Ergebnis direkt (keine Client-Filterung mehr nötig).
+    """
     from app.repositories.organization_repository import get_organization_by_id
+    from app.services.item_template_map import template_ids_for_item
+
     org = get_organization_by_id(db, ctx.org_id)
     pruefteil = org.pruefteil if org else None
+
+    templates = document_generator.list_templates(pruefteil)
+
+    mapped_ids = template_ids_for_item(item_code)
+    if mapped_ids is not None:
+        by_id = {t.id: t for t in templates}
+        templates = [by_id[tid] for tid in mapped_ids if tid in by_id]
+    elif qb_key:
+        templates = [t for t in templates if t.qb_key == qb_key]
+
     return [
         GeneratorTemplateResponse(
             id=t.id,
@@ -47,7 +68,7 @@ def list_generator_templates(
                 for v in t.variants
             ],
         )
-        for t in document_generator.list_templates(pruefteil)
+        for t in templates
     ]
 
 

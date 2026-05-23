@@ -1,0 +1,78 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck</h2>
+  <p>Der Maßnahmenevaluierungsbogen des {{ org.name }} macht den Verbesserungskreislauf
+     (<strong>Plan – Do – Check – Act</strong>) nachvollziehbar: Jedes erkannte Qualitätsproblem
+     wird von der Maßnahme bis zur Wirksamkeitsprüfung in einer Zeile geführt. Er belegt
+     einrichtungsbezogen
+     {% if pruefteil == "1a" %}für Aspekt 5.1 (QB5){% else %}für Aspekt 3.1 (QB3){% endif %},
+     dass Qualitätsdefizite nicht nur erkannt, sondern auch behoben <strong>und</strong> auf
+     ihre Wirkung überprüft werden — <strong>binär (ja/nein)</strong> geprüft (§ 113 SGB XI).</p>
+  <div class="hint-box hint-box--info"><strong>So funktioniert die Evaluation:</strong> Tragen Sie
+     je Problem die Maßnahme, die verantwortliche Person und ein Evaluationsdatum ein. Am
+     Evaluationsdatum prüfen Sie, ob die Maßnahme gewirkt hat. Bleibt die Wirkung aus, eröffnen
+     Sie eine neue Maßnahme (Verweis auf die laufende Nummer) — so wird der Kreislauf geschlossen.</div>
+</section>
+
+<section>
+  <h2>2. Maßnahmen- und Wirksamkeitsnachweis</h2>
+  <table class="qpr-table">
+    <thead>
+      <tr>
+        <th style="width:4%">Nr.</th>
+        <th style="width:20%">Erkanntes Qualitätsproblem / Auslöser</th>
+        <th style="width:12%">Quelle</th>
+        <th style="width:22%">Festgelegte Maßnahme</th>
+        <th style="width:12%">Verantwortlich</th>
+        <th style="width:9%">Umsetzung bis</th>
+        <th style="width:9%">Evaluation am</th>
+        <th style="width:12%">Ergebnis der Wirksamkeitsprüfung</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for n in range(1, 9) %}
+      <tr>
+        <td>{{ n }}</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder" style="font-size:7.5pt;">☐ Audit ☐ Beschwerde ☐ CIRS ☐ Fallbespr. ☐ MD-Prüfung</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder">&nbsp;</td>
+        <td class="doc-meta__placeholder" style="font-size:7.5pt;">☐ gewirkt ☐ neue Maßnahme Nr. ___</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="font-size:8pt;color:var(--qpr-neutral-600);margin-top:0.4em;">
+    Status je Zeile: offen / in Bearbeitung / abgeschlossen / Wiedervorlage. Weitere Zeilen bei Bedarf anhängen.</p>
+</section>
+
+{% if individuelle_prozesse %}
+<section>
+  <h2>3. Individuelle Festlegungen / gelebte Prozessabläufe</h2>
+  <p style="white-space:pre-wrap;">{{ individuelle_prozesse }}</p>
+</section>
+{% endif %}
+
+<section class="no-break">
+  <h2>{% if individuelle_prozesse %}4{% else %}3{% endif %}. Bestätigung &amp; Revision</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Erstellt / geführt von</td><td>{{ org.qmb_name or org.leitung_name or "" }}<span class="doc-meta__placeholder"> (Handzeichen)</span></td></tr>
+      <tr><td>Geprüft / freigegeben durch {{ org.leitung_label }}</td><td class="doc-meta__placeholder">______________________</td></tr>
+      <tr><td>Nächste Revision (mind. jährlich)</td><td class="doc-meta__placeholder">______________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>{% if individuelle_prozesse %}5{% else %}4{% endif %}. Mitgeltende Unterlagen</h2>
+  <ul class="ref-list">
+    <li><span class="ref-id">QPR</span><span>{% if pruefteil == "1a" %}QB5, Aspekt 5.1 (5.1.3 Maßnahmen einleiten, 5.1.4 Maßnahmen evaluieren){% else %}QB3, Aspekt 3.1 — internes Qualitätsmanagement{% endif %} — binär ja/nein</span></li>
+    <li><span class="ref-id">Norm</span><span>§ 113 SGB XI (Maßstäbe und Grundsätze der Qualitätssicherung); PDCA-Zyklus</span></li>
+    <li><span class="ref-id">Intern</span><span>QM-Handbuch, CIRS-Meldebogen, Audit-Protokolle, Beschwerdemanagement</span></li>
+  </ul>
+</section>
+{% endblock %}
