@@ -32,6 +32,8 @@ PDFs/
 
 # QM/UX-Tooling — generierte PDFs + PNG-Renders + QA-Reports (Artefakte)
 qm/pdf_qa/out/
+# aus PDFs extrahierte Dokumenttexte (für Audits, regenerierbar)
+qm/audits/_doctext/
 # claude-flow/ruflo Laufzeit (Sessions/Logs/Metrics)
 .claude-flow/
 .swarm/
