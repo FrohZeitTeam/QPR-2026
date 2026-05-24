@@ -47,6 +47,10 @@ jobs:
             apps/backend/       "$DEST/apps/backend/"
           rsync -az --exclude 'node_modules' --exclude '.next' --exclude '.turbo' \
             apps/web/           "$DEST/apps/web/"
+          # marketing (Astro) — wurde bisher NIE gesynct → Impressum/Datenschutz/AGB
+          # blieben auf dem Erst-Stand (Platzhalter). Jetzt mitsyncen + bauen.
+          rsync -az --exclude 'node_modules' --exclude '.next' --exclude '.astro' --exclude 'dist' \
+            apps/marketing/     "$DEST/apps/marketing/"
           # infra/prod ohne --delete: die nur auf dem Server liegende .env bleibt erhalten.
           rsync -az --exclude '.env' \
             infra/prod/         "$DEST/infra/prod/"
@@ -56,8 +60,8 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" '
             set -e
             cd /root/qpr/infra/prod
-            docker compose -f docker-compose.prod.yml up -d --build backend web
-            echo "✓ Container neu gebaut & gestartet"
+            docker compose -f docker-compose.prod.yml up -d --build backend web marketing
+            echo "✓ Container neu gebaut & gestartet (backend, web, marketing)"
           '
 
       - name: Health-Check (öffentliche URL, port-agnostisch)
