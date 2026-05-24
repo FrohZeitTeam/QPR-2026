@@ -6,3 +6,4 @@
 | 2026-05-24 | 2 | 1 | Onboarding & First-Run (5 Personas, 1a+1b) | 8 P1 + ~9 P2/P3 | Report-PDF-Heading „…Fortschritt%" ohne Zahl [×5, alle Tester] |
 | 2026-05-24 | 3 | 2 | Readiness-Flow (QMB/Berater/Auditor, 1a+1b) | ~5 P1 + ~6 P2/P3 | Gesamtampel rot trotz QB1–3 grün + Score mischt ABCD/binär (Osei) |
 | 2026-05-24 | 4 | 2 | Dokumente/Mappe-Qualität (QMB/Design/Power/1b/AKI) | 6 P1 + ~6 P2/P3 | Mappe nicht navigierbar (kein TOC-Seitenzahl/Bookmarks) + stiller Overwrite=Datenverlust |
+| 2026-05-24 | 5 | 2 | Mobile/Barrierefreiheit/WCAG (+ Fragen-Design-Querschnitt) | ~7 P1 + viele P2/P3 | Readiness-Wizard mobil: QB3–5 hinter Viewport; WCAG-Ampelkontrast <4.5:1; alle 5 bestätigen Redesign-These |

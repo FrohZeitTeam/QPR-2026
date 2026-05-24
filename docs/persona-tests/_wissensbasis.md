@@ -6,11 +6,11 @@
 > Dubletten). Ziel: QPR-2026 bis zum Produktions-Launch kontinuierlich verbessern.
 
 ## Steuerung
-- **Runde:** 4 abgeschlossen (Squad Dokumente/Mappe-Qualität, 5 Tester: Bergmann, Vogt, Krüger, Fischer, Brandt) → nächste Runde 5
+- **Runde:** 5 abgeschlossen (Squad Mobile/Barrierefreiheit — alle 5 Tester: Nowak, Brandt, Vogt, Aydin, Pohl) → nächste Runde 6
 - **Sophistication-Level:** 2  (steigt alle 3 Runden um 1 → Runde 6 = Level 3)
 - **Kohortengröße:** 5 Tester/Runde · **Kadenz:** stündlich (selbst-erneuernder Cron)
-- **Squad-Rotation (nächste Runde = Index 4 Mobile/Barrierefreiheit):** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · **4 Mobile/Responsive&Barrierefreiheit(WCAG)** · 5 Wettbewerbs-Benchmark · 6 Neue Use-Cases/Marktsegmente · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
-- **Nächster Squad-Index:** 4
+- **Squad-Rotation:** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · **5 Wettbewerbs-Benchmark** · 6 Neue Use-Cases/Marktsegmente · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
+- **Nächster Squad-Index:** 5 (Runde 6)
 
 ## HEART-Bewertungsrubrik (jeder Tester vergibt 1–5)
 `happiness` · `usability` (Nielsen) · `simplicity` · `aesthetics` (Vertrauen) · `task_success`. Plus `would_recommend` (0–10), `worth_80eur` (ja/nein). → docs/persona-tests/_metrics.md (Trend je Runde).
@@ -84,6 +84,48 @@ neue Use-Cases.
 - ⬜ Readiness-Check als „#21"/DB-ID im UI+PDF [×1]; §-Referenz-Inkonsistenz §36 vs. §71 Abs. 1a SGB XI [×1].
 - ⬜ Trial-Banner „an den Support wenden" ohne Kontakt-Link [×2]; `POST /assessments` idempotent ohne Feedback (200 statt 409) [×1].
 
+## Runde 5 — neue Befunde (Mobile/Barrierefreiheit, Nowak R5-1, 2026-05-24)
+
+**P1 — neu**
+- ⬜ **QB-Selektor Wizard: QB3–QB5 mobile nicht sichtbar / kein Scroll-Indikator** [Nowak, visuell] — Bei 390px CSS-Breite zeigt die QB-Auswahlleiste exakt 1,5 Karten (QB1 voll, QB2 angeschnitten). QB3 (HKP), QB4, QB5 (QM/Hygiene) sind vollständig verdeckt, kein Fade/Pfeil/Chip als Scroll-Hinweis. WCAG 1.3.1/2.4.3-kritisch. Beleg: `qb_selector_full.png`. → `overflow-x:auto` + rechts Fade-Gradient ODER Accordion-Umbau (mobile-first).
+
+**P1 — Schärfung**
+- ⬜ **QB-Deep-Link `/readiness/{token}/qb/{QB_KEY}` = 404** [Nowak, visuell, ×4 kumuliert] — Bestätigt via Screenshot: Next.js-404. Bereits R3 (P2), R4, jetzt R5 → Hochstufung auf P1. Browser-Back wirft User aus dem Wizard. Beleg: `_readiness_…_qb_QB1_m.png`.
+
+**P2 — Schärfungen**
+- ⬜ **Report-PDF bei 39 % Bearbeitungsstand: ~70 % Weißraum** [Nowak, visuell, ×3 kumuliert] — Seite 1: nur Stats-Zeile + Hinweis-Box, dann Leerraum. Keine QB-Ampeltabelle, keine Top-Lücken. Beleg: `report_preview.png`. Schärft R2/R3-Befund.
+- ⬜ **QB4-Freitext erscheint weiterhin als Lücke** [Nowak, API, ×2] — `GET /gaps` → `QB QB4: 6 gaps` (alle `offen`). QB4 ist kein Bewertungsbereich. Schärft R3-Befund mit neuem API-Beleg.
+
+**P2 — neu**
+- ⬜ **Nav-Header 5 Elemente auf 390px — Org-Name 2-zeilig, Viewport-Verlust** [Nowak, visuell] — Hamburger + „Pflege Nowak" (2 Zeilen) + Prüfteil-Badge + Testphase-Badge + „Inhaber/in" + Logout. WCAG 1.4.10 (Reflow). Beleg: `dash_header.png`. → Testphase-Badge + Rolle ins Hamburger-Menü.
+
+**P3 — Schärfungen**
+- ⬜ **Assessment-Titel `null` → „#42"** [Nowak, ×5 kumuliert] — seit R2, kein Benennungsfeld im UI.
+- ⬜ **Konto `?tab=organisation` Deep-Link** [Nowak, ×4 kumuliert] — weiterhin ignoriert.
+- ⬜ **AVV-Banner auf /konto: 5-Zeilen-Fließtext, CTA als Inline-Link** [Nowak, visuell] — Button-CTA wäre deutlicher. Beleg: `_konto_m.png`.
+
+**Fragen-/Antwort-Design (Querschnitt)**
+- ⬜ **ABCD-Selbsteinschätzung D/C-feindlich — systematische Verzerrung** [Nowak] — D-Antworten sind selbstbelastend, werden vermieden. Ja/Teilweise/Nein-Übersetzung von ABCD ist sinnvoll, aber Fragen müssen dokumentenbasiert/objektiv umformuliert werden. Konkrete Reformulierungen: QB2.5.1 (Körperpflege-Nachweisbarkeit statt Ja/Nein-Durchführung) und QB5.3.4 (Stellenbeschreibung vorhanden statt subjektive Zeitfrage). Fehlender Pfad C/D → konkreter Maßnahmen-Vorschlag + Dokument-Generator.
+
+---
+
+## Runde 5 — neue Befunde (Mobile/Barrierefreiheit, Aydin R5-4, 2026-05-24)
+
+**P1 — neu**
+- ⬜ **Skip-Link fehlt — gesamte Sidebar/Topbar bei jedem Seitenaufruf durchtabben** [Aydin] — `layout.tsx` hat kein `<a href="#main-content">` und `<main>` hat keine `id`. Für motorisch eingeschränkte Tastatur-Nutzer bei jedem Seitenaufruf 9+ Tab-Stops zu überwinden (7 Nav + Topbar). WCAG 2.4.1 Bypass Blocks (A). Fix: 1-Zeilen-Change in `layout.tsx`.
+- ⬜ **Mobiles Sidebar-Drawer: Tab-Trap unvollständig** [Aydin] — `AppSidebar.tsx` fokussiert erstes Element beim Öffnen (gut), fängt aber `Tab`-Key nicht ab — Fokus entweicht in verdeckten Seiteninhalt (kein `inert`). Gleiches Problem: `ReleaseDocModal`, `VersionsModal`, `RejectDocModal`, `EditDocModal` — alle haben nur Escape-Handler, kein Tab-Wrapping. `DocPreviewModal` ist Positivbeispiel. WCAG 2.1.2 No Keyboard Trap (inverted).
+
+**P2 — neu**
+- ⬜ **StatusSelector `role="group"` anonym — Screenreader ohne Fragetext-Kontext** [Aydin] — `aria-label="Status auswählen"` ist generisch; kein `aria-labelledby` auf den Fragetext in `ItemRow`. Bei 10 QB1-Items hintereinander hört SR-User stets „Gruppe: Status auswählen – Ja, Teilweise, Nein" ohne zu wissen, auf welche Frage sich das bezieht. Fix: `id` auf `<p>`-Fragetext + `aria-labelledby` auf Gruppe.
+- ⬜ **Help-Icon-Button in `ItemRow` ohne `aria-label`** [Aydin] — Icon-only-`<button>` hat nur `title="Hinweis anzeigen"` (von TalkBack/VoiceOver Touch nicht vorgelesen). `grep aria-label ItemRow.tsx → 0`. Fix: `aria-label={`Hinweis zu ${item.item_code} anzeigen`}` + `aria-controls={`help-${item.item_code}`}`.
+- ⬜ **QB-Tabs ohne `aria-current` — aktiver QB für Screenreader unsichtbar** [Aydin] — `QbTabs.tsx` implementiert kein `role="tablist"` (pragmatisch OK) aber auch kein `aria-current="true"` auf dem aktiven Button. Aktiver Zustand nur visuell (Farbe/Rahmen). Fix: `aria-current={isActive ? "true" : undefined}` (1 Zeile).
+
+**Fragen-/Antwort-Design (Querschnitt, 1b)**
+- ⬜ **QB3.3.4 `binaer`: „genügend Zeit" — subjektiv und selbstbelastend** [Aydin] — „genügend" normativ undefiniert; ehrliches „Nein" dokumentiert eigene Unterversorgung → systematische Verzerrung Richtung „Ja". Vorschlag: auf nachweisbare Stundenregelung / Stellenbeschreibung umformulieren.
+- ⬜ **QB3.1.1 `binaer`: „geeignete QM-Maßnahmen" — zu unspezifisch** [Aydin] — Ohne Mindeststandard-Definition entscheidet jeder selbst. Vorschlag: Checkliste konkreter Instrumente (Fallbesprechungsprotokoll, internes Audit-Dokument).
+
+---
+
 ## Runde 4 — neue Befunde (Dokumente/Mappe-Qualität, Krüger R4-3, 2026-05-24)
 
 **P1 — neu**
@@ -145,6 +187,82 @@ neue Use-Cases.
 - ⬜ Deep-Link `/readiness/{token}` 404 (nur `{db_id}` routbar) [Wolf]; `negative_folgen` ohne C/D-Erklärung (Tooltip „C=Lücke o. Gefährdung | D=eingetretene Gefährdung") [Wolf].
 - ⬜ Konto-Tab `#organisation`/`?tab=` Deep-Link kaputt (Handler kennt nur `#vereinbarungen`/`#abo`) [Renner]; Trial-Banner kein `mailto:` (SUPPORT_EMAIL in `UpgradeHint.tsx` vorhanden) [Renner].
 - ⬜ Assessment-Titel `null` → „Assessment: –" im PDF [×4 kumuliert].
+
+## Runde 5 — neue Befunde (Mobile/Barrierefreiheit, Brandt R5-2, 2026-05-24)
+
+**P1 — vorrangig beheben**
+- ⬜ **QB-Sub-Route `/readiness/{token}/qb/{qb_key}` → 404** [Brandt, visuell, ×1] — Next.js liefert „404 This page could not be found" für alle QB-spezifischen Deep-Links im Wizard. Browser-Back auf Mobile bricht Readiness-Workflow komplett. Schärft R3-Befund „QB-Navigation ohne URL-Sync": Route selbst fehlt, nicht nur der Sync. → Route `app/(app)/readiness/[id]/qb/[qb_key]/page.tsx` erstellen ODER QB-Wechsel ausschließlich clientseitig ohne separate Route.
+
+**P2 — neu (mobil)**
+- ⬜ **Status-Buttons zu klein für Fingerbedienung** [Brandt, visuell, ×1] — `px-3 py-1 text-xs` in `StatusSelector.tsx` ergibt ca. 28–32 px Touch-Target (WCAG 2.5.5: min. 44 px). Vier Buttons „Ja/Teilweise/Nein/entfällt" in einer Zeile auf 390 px; Vertipper zwischen benachbarten Buttons wahrscheinlich. Folgeabfrage-Buttons ebenfalls untermaßig. → `min-h-[44px] py-2 px-4` für Mobilbreiten; ggf. Buttons untereinander stapeln.
+- ⬜ **Navbar auf Mobile zu gedrängt** [Brandt, visuell, ×1] — Auf 390 px: Hamburger + Org-Name (zweizeilig) + Prüfteil-Badge + Testphase-Badge + Rollen-Label + Logout = 6 Elemente; Navbar ~56 px hoch. → Org-Name kürzen (max 15 Zeichen + Ellipse); Prüfteil/Rollen-Info in Hamburger-Menü.
+- ⬜ **Lückenliste /dashboard ohne QB-Badge** [Brandt, visuell, ×1] — Lücken-Karten zeigen keine QB-Zugehörigkeit; CTA „Alle Lücken anzeigen" kaum sichtbar (grauer Klein-Link). → QB-Badge farbig je Karte; CTA als vollbreiter Sekundär-Button.
+
+**Fragen-/Antwort-Design (neu)**
+- ⬜ **Generische ABCD-Buttons für alle 63 ABCD-Fragen** [Brandt, ×1] — „Ja/Teilweise/Nein/entfällt" ist zu undifferenziert; fragenspezifische Antwortstufen würden Bias reduzieren und Informationsgewinn erhöhen. Priorität: QB1.2.1 (Risiken) und QB5.1.2 (Expertenstandards) als Piloten. Kein Bug, aber methodische Qualitätsschwäche.
+- ⬜ **Helptext-Tooltips auf Mobile nicht erreichbar** [Brandt, ×1] — Glossar-Tooltips (hover-basiert) funktionieren auf Touch-Geräten nicht zuverlässig (tap öffnet/schließt sofort). → Tap → Modal oder persistentes Inline-Panel.
+
+---
+
+## Runde 5 — neue Befunde (Mobile/Barrierefreiheit, Pohl R5-5, 2026-05-24)
+
+**P1 — neu**
+- ⬜ **StatusSelector-Buttons ~28 px — WCAG 2.5.5 Touch-Target-Verletzung** [Pohl, ×2 kumuliert mit Brandt] — `StatusSelector.tsx` `px-3 py-1` = ca. 28–32 px Höhe. Alle Antwort-Buttons (A/B/C/D, Ja/Nein, Teilweise, entfällt) betroffen. Direkte Fehleingaben auf iPad. → `min-h-[44px] py-2 px-4`; bei ABCD ggf. `flex-col sm:flex-row`.
+- ⬜ **InfoTooltip hover-only + 18 px Button — Touch stumm + WCAG 2.5.5** [Pohl, ×1] — `InfoTooltip.tsx`: 18×18 px Trigger-Button (unter 44 px), Tooltip nur `group-hover:opacity-100`. Auf iPad: Tooltip nicht erreichbar. Im Topbar-Header kollidiiert `bottom-full`-Bubble mit Browser-Chrome. 7+ Stellen im App betroffen (QB-Labels, Katalogfragen, Bearbeitungsstand). → Trigger auf 44 px; Bubble-Flip-Logic; Mobile-Fallback als `<dialog>`-Overlay.
+
+**P2 — neu**
+- ⬜ **Topbar Org-Name ohne Overflow-Schutz** [Pohl, visuell, ×2 kumuliert mit Brandt] — `AppTopbar.tsx`: `<span>{org.name}</span>` ohne `truncate`/`max-w`. Bei langen Org-Namen (>~20 Zeichen) springt der Header. Bestätigt: Mobile-Screenshot zeigt knappen Sitz ohne Reserve. → `truncate max-w-[120px] sm:max-w-[200px]`; Prüfteil-Badge auf <640px ohne `?`-Icon.
+- ⬜ **Konto-Tabs wrappen auf 2 Zeilen — Border-b fehlt unter Zeile 2** [Pohl, visuell, ×1] — `konto/page.tsx` `flex flex-wrap gap-1 border-b` → auf ~390–600 px werden 5 Tabs zweizeilig. Border-b-Linie nur unter erster Reihe → wirkt kaputt. → `overflow-x-auto whitespace-nowrap` oder Grid mit Kurz-Labels.
+
+**P3 — neu**
+- ⬜ **Breakpoint-Lücke 640–1023 px: kein md: (768 px iPad-Portrait)** [Pohl, ×1] — Keine `md:`-Klassen in `dashboard/page.tsx`, `readiness/[id]/page.tsx` oder `layout.tsx`. Readiness-Header `flex-col lg:flex-row` bleibt bis 1023 px gestapelt; Schnellzugriff `sm:grid-cols-3` springt bei 640 px direkt auf 3 Spalten. iPad-Portrait-Viewport hat kein spezifisches Optimum. → `md:flex-row` für Readiness-Header; `md:grid-cols-2 lg:grid-cols-3` für QB-Karten.
+
+**Fragen-/Antwort-Design (Querschnitt)**
+- ⬜ **QB5.1.1 `binaer`: „geeignet" normativ undefiniert → Sozialerwünschtheitsverzerrung** [Pohl] — „Werden geeignete Maßnahmen zur Identifizierung von Qualitätsdefiziten durchgeführt?" — „geeignet" nicht messbar. Vorschlag: „Führen Sie mindestens eine regelmäßige QM-Maßnahme durch — z. B. Fallbesprechung, interne Begehung oder Audit — und ist das dokumentiert?"
+- ⬜ **QB5.2.2 `binaer`: Konformitätsfrage ohne Nachweisoperationalisierung** [Pohl] — „Sind die Inhalte konform mit den KRINKO-Empfehlungen (RKI)?" — kein Datum/Prüfnachweis-Anker. Vorschlag: „Wurde Ihr Hygieneplan in den letzten 2 Jahren anhand aktueller KRINKO-/RKI-Empfehlungen überprüft und aktualisiert (Datum dokumentierbar)?"
+
+---
+
+## Runde 5 — neue Befunde (Mobile/Barrierefreiheit WCAG, Vogt R5-3, 2026-05-24)
+
+**P1 — WCAG-Blocker (neu)**
+- ⬜ **CTA-Farbe #2e86c1 auf Weiß: Kontrast 3.97 : 1 — WCAG AA FAIL** [Vogt, visuell, WCAG 1.4.3, ×1] — Alle primären Buttons mit `bg-cta` + weißem Text. Kleines Button-Label = Normalschrift → benötigt 4.5 : 1. → CTA auf #1a5276 (petrol-600, ~6 : 1) anheben.
+- ⬜ **Ampel-Gelb (#c6892a, 2.99 : 1) und Ampel-Grün (#2e8b57, 4.25 : 1) auf Weiß WCAG AA FAIL** [Vogt, visuell, WCAG 1.4.1+1.4.3, ×1] — Ampelfarben = zentrales Bedeutungssystem, 2 von 3 bestehen AA nicht. Farbe allein als Bedeutungsträger (WCAG 1.4.1). → Gelb → #a86b1a (4.6:1), Grün → #1e7040 (4.7:1) + Textzusatz.
+- ⬜ **Item-Code-Labels (font-mono text-gray-400) auf Weiß: 2.54 : 1 — WCAG AA FAIL** [Vogt, visuell, WCAG 1.4.3, ×1] — `ItemRow.tsx` Z.166, gray-400 = #9ca3af. → `text-gray-500` (#6b7280, 4.83:1).
+- ⬜ **Mobile-Navigation fehlt komplett** [Vogt, visuell, WCAG 2.1.1, ×1] — Sidebar auf 390px ohne Hamburger → App vollständig unnavigierbar (schärft Nowak + Brandt R5). Beleg: `_dashboard_m.png`.
+
+**P2 — neu**
+- ⬜ **gray-400 (#9ca3af) als informativer Text (Labels, Zeitstempel)** [Vogt, ×1] — 2.54:1 auf Weiß. → alle informativen Labels auf `text-gray-500` (4.83:1).
+- ⬜ **Fokus-Ring = CTA-blau #2e86c1 (3.97:1 auf Weiß) — WCAG 2.4.7** [Vogt, ×1] — `globals.css` Z.43. → Ring auf petrol-700 #144060 + `ring-offset-2`.
+- ⬜ **Konto `?tab=organisation` Deep-Link kaputt** [Vogt, ×4 kumuliert → P2 hochgestuft] — Bestätigt R2+R3+R4+R5. Bookmark-Navigation bricht (Barrierefreiheitsimpact).
+
+**P2 — Fragen-/Antwort-Design (neu)**
+- ⬜ **QB1.1 (Item 161): Doppelfrage + subjektive Formulierung** [Vogt] — Zwei Teilfragen, kein Beleghinweis, soziale Erwünschtheitsverzerrung. → QB1.1a „Nutzen Sie Standardformular?" + QB1.1b „Werden Ressourcen (nicht nur Defizite) erfasst?"
+- ⬜ **QB4.2 (Item 228): Suggestivfrage „Wie wurde reagiert?" ohne „keine Anzeichen"-Option** [Vogt] — Setzt Reaktion voraus. → QB4.2a Ja/Nein/Unklar ob Anzeichen + QB4.2b Freitext nur bei Ja/Unklar.
+
+---
+
+## Redesign-Input: Fragen-/Antwort-Design (Material für die große Umgestaltung)
+
+> Sammelstelle für das Inhaber-Kern-Anliegen (Konzept: `docs/qpr-readiness-redesign-konzept.md`).
+> ALLE Tester ab R5 bestätigen die These: generische ABCD-/ja-nein-Selbsteinschätzung ist
+> selbst-belastend & subjektiv → systematische „Ja"-Verzerrung. Unten konkrete Item-Beispiele
+> mit objektiver, dokumentenbasierter, fragenspezifischer Neuformulierung → direkt für Phase 2
+> (QB-Inhalts-Rewrite) verwendbar.
+
+| Item | Heute (problematisch) | Objektiv & fragenspezifisch (Vorschlag) |
+|---|---|---|
+| QB1.1 (161) | Doppelfrage, subjektiv [Vogt] | splitten: „Nutzen Sie ein Standardformular?" + „Werden auch Ressourcen (nicht nur Defizite) erfasst?" |
+| QB1.2.1 | „Risiken erfasst & bedient? A/B/C/D" [Brandt-Pilot] | „Wie halten Sie Risiken fest?" → Formular / formlos / mündlich / kein Vorgehen (→ Vorlage) |
+| QB2.5.1 | „Körperpflege durchgeführt? ja/nein" [Nowak] | „Wie vollständig sind die Einsätze dokumentiert?" (Nachweis-Anker statt Selbstvorwurf) |
+| QB4.2 (228) | Suggestiv „Wie wurde reagiert?" ohne „keine Anzeichen" [Vogt] | „Gab es Anzeichen?" Ja/Nein/Unklar → Freitext nur bei Ja/Unklar |
+| QB5.1.1 | „geeignete Maßnahmen? (geeignet undefiniert)" [Pohl] | „Welche dokumentierte QM-Maßnahme nutzen Sie?" Fallbespr./Begehung/Audit/keine |
+| QB5.2.2 | „konform mit KRINKO? ja/nein" [Pohl] | „Hygieneplan in letzten 2 J. an KRINKO/RKI geprüft/aktualisiert? (Datum)" |
+| QB5.3.4 / QB3.3.4 | „PDL/MA genügend Zeit?" subjektiv [Nowak, Aydin] | „Liegt eine Stellenbeschreibung/Stundenregelung für die Leitung vor?" |
+| QB3.1.1 | „geeignete QM-Maßnahmen?" unspezifisch [Aydin] | Checkliste konkreter Instrumente (Fallbesprechungsprotokoll, internes Audit) |
+| alle 63 ABCD | generische Stufen [Brandt] | je Frage eigene faktische Optionen; Signal vom System abgeleitet, nicht selbst benotet |
+
+**Muster:** jede „Lücke"-Option ist neutral formuliert und triggert eine Vorlage/Prozess-Hilfe statt eines Schuldeingeständnisses.
 
 ## Offene Hypothesen / zu vertiefen
 - First-Run ohne Guided Onboarding → Abbruchrate? A/B-Test Welcome-Modal vs. kein Modal.
