@@ -18,6 +18,8 @@ function dotClass(tone: StatusTone): string {
     ? "bg-ampel-gruen"
     : tone === "gelb"
     ? "bg-ampel-gelb"
+    : tone === "orange"
+    ? "bg-ampel-orange"
     : tone === "rot"
     ? "bg-ampel-rot"
     : "bg-gray-400";

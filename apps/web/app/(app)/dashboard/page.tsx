@@ -56,6 +56,8 @@ function cardBorder(tone: StatusTone): string {
     ? "border-green-300"
     : tone === "gelb"
     ? "border-yellow-300"
+    : tone === "orange"
+    ? "border-orange-300"
     : tone === "rot"
     ? "border-red-300"
     : "border-gray-200";

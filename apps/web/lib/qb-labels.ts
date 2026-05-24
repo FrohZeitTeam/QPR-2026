@@ -83,11 +83,13 @@ export function roleLabel(role: string): string {
 // ─── Status-Tönung (QPR-Feinschliff) ──────────────────────────────────────────
 
 /** Farbklasse für einen rohen Bewertungsstatus (A–D, ja/nein/tnz, offen …). */
-export type StatusTone = "gruen" | "gelb" | "rot" | "grau";
+export type StatusTone = "gruen" | "gelb" | "orange" | "rot" | "grau";
 
 /**
  * Ordnet einen rohen Status-Code (inkl. Altwerte) einer Ampel-Tönung zu.
- * A/ja/erfuellt → grün, B/teilweise → gelb, C/D/nein/offen → rot bzw. grau.
+ * A/ja/erfuellt → grün, B/teilweise → gelb, C → orange (Defizit mit Risiko),
+ * D/nein/offen → rot. Die 4-stufige A/B/C/D-Treue (C ≠ D) deckt sich mit dem
+ * Readiness-Report-PDF; die aggregierte QB-Ampel (ampelTone) bleibt 3-stufig.
  */
 export function statusTone(status: string | null | undefined): StatusTone {
   switch (status) {
@@ -99,6 +101,7 @@ export function statusTone(status: string | null | undefined): StatusTone {
     case "teilweise":
       return "gelb";
     case "C":
+      return "orange";
     case "D":
     case "nein":
     case "offen":
@@ -150,6 +153,7 @@ export function statusShortLabel(status: string): string {
 export const TONE_CHIP_CLASS: Record<StatusTone, string> = {
   gruen: "bg-green-100 text-green-800",
   gelb: "bg-yellow-100 text-yellow-800",
+  orange: "bg-orange-100 text-orange-800",
   rot: "bg-red-100 text-red-800",
   grau: "bg-gray-100 text-gray-600",
 };
@@ -158,6 +162,7 @@ export const TONE_CHIP_CLASS: Record<StatusTone, string> = {
 export const TONE_CARD_CLASS: Record<StatusTone, string> = {
   gruen: "border-green-300 bg-green-50/60",
   gelb: "border-yellow-300 bg-yellow-50/60",
+  orange: "border-orange-300 bg-orange-50/60",
   rot: "border-red-300 bg-red-50/60",
   grau: "border-gray-200 bg-white",
 };
