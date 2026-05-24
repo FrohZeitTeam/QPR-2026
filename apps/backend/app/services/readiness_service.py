@@ -37,17 +37,18 @@ def _normalize_status(status: str | None, typ: str) -> str:
 
 
 def _ampel_from_abcd(worst: str | None, has_offen: bool) -> str:
-    """Übergangs-Ampel aus A/B/C/D (bis das Frontend in Welle 4 auf die
-    Verteilungs-Anzeige umgestellt ist). NICHT die amtliche Bewertung."""
+    """Übergangs-Ampel aus A/B/C/D — kanonisch zu readiness_engine.qb_ampel.
+    NICHT die amtliche Bewertung. Spiegelt NUR beantwortete Items: unbeantwortet
+    ist KEINE Lücke (→ Vollständigkeit zeigt der Bearbeitungsstand-Prozentwert,
+    nicht die Ampel). has_offen erzwingt daher KEIN Gelb mehr (behebt
+    „unberührter QB = gelb"-Divergenz Plan↔Dashboard↔Report)."""
     if worst in ("C", "D"):
         return "rot"
     if worst == "B":
         return "gelb"
-    if has_offen:
-        return "gelb"
     if worst == "A":
         return "gruen"
-    return "n/a"
+    return "n/a"  # nichts Bewertbares beantwortet → neutral (grau)
 
 
 def compute_scores(
@@ -134,7 +135,8 @@ def compute_scores(
             nein = counts.get("nein", 0)
             ja = counts.get("ja", 0)
             alle_ja = ja > 0 and nein == 0 and not has_offen
-            ampel = "rot" if nein > 0 else ("gelb" if has_offen else ("gruen" if ja > 0 else "n/a"))
+            # kanonisch: unbeantwortet erzwingt kein Gelb (binär kennt kein „teilweise").
+            ampel = "rot" if nein > 0 else ("gruen" if ja > 0 else "n/a")
             qb_scores[qb_key] = {
                 "bewertungstyp": "binaer",
                 "counts": counts,

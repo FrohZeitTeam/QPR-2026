@@ -58,13 +58,23 @@ def test_only_B_is_gelb():
     assert res["qb_scores"]["QB1"]["ampel"] == "gelb"
 
 
-def test_offen_makes_incomplete_gelb():
+def test_incomplete_does_not_force_gelb():
+    """Unbeantwortet ist KEINE Lücke für die Ampel (kanonisch zu readiness_engine):
+    die Ampel spiegelt beantwortete Items, Vollständigkeit zeigt der Bearbeitungsstand."""
     tree = [_aspect("QB1", [_item(1), _item(2)])]
-    res = compute_scores(tree, {1: "A"})  # item 2 unbeantwortet → offen
+    res = compute_scores(tree, {1: "A"})  # item 2 unbeantwortet
     qb = res["qb_scores"]["QB1"]
-    assert qb["vollstaendig"] is False
-    assert qb["ampel"] == "gelb"
-    assert qb["counts"]["offen"] == 1
+    assert qb["vollstaendig"] is False     # unvollständig …
+    assert qb["counts"]["offen"] == 1      # … 1 offen gezählt …
+    assert qb["ampel"] == "gruen"          # … aber Ampel = beantwortetes A → grün (nicht gelb)
+
+
+def test_nothing_answered_is_neutral_not_gelb():
+    """Ein unberührter QB ist neutral (n/a/grau), NICHT gelb — behebt die
+    Plan↔Dashboard↔Report-Divergenz (Audit/R9-4)."""
+    tree = [_aspect("QB1", [_item(1), _item(2)])]
+    res = compute_scores(tree, {})  # nichts beantwortet
+    assert res["qb_scores"]["QB1"]["ampel"] == "n/a"
 
 
 def test_entfaellt_excluded_from_assessable():

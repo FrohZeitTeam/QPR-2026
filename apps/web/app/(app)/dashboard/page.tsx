@@ -8,7 +8,7 @@ import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { PageHeader, Card, CardBody, Button, ButtonLink, Badge, Alert, Spinner } from "@/components/ui";
 import { WelcomeCard } from "@/components/onboarding/WelcomeCard";
 import type { AssessmentDetail, AssessmentListItem, GapsResponse, GapItem, QbScoreDetail, Pruefteil } from "@/lib/types";
-import { qbInfo, statusTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
+import { qbInfo, statusTone, ampelTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
 import { GLOSSARY } from "@/lib/glossary";
 
 // ─── Quick-Link card ──────────────────────────────────────────────────────────
@@ -116,7 +116,9 @@ function QbCard({
   pruefteil: Pruefteil;
 }) {
   const info = qbInfo(qbKey, pruefteil);
-  const tone = statusTone(score.worst);
+  // Kanonische Ampel aus dem Backend (gleiche Quelle wie Report + Plan), nicht aus
+  // worst neu ableiten (behob binär-„grau" trotz Ja + Plan↔Dashboard-Divergenz).
+  const tone = ampelTone(score.ampel);
   const counts = score.counts ?? {};
   const chips = STATUS_DISPLAY_ORDER.filter((k) => counts[k]);
   const isUnscored = chips.length === 0;
