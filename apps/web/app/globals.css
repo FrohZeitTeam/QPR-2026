@@ -12,10 +12,12 @@
   --color-petrol-800: #0e2e48;
   --color-petrol-900: #081c2c;
 
-  /* CTA auf petrol-600 angehoben: #2e86c1 (3.97:1) verfehlte WCAG AA;
-     #1a5276 erreicht ~6:1 auf Weiß (R5/Vogt). */
-  --color-cta: #1a5276;
-  --color-cta-hover: #144060;
+  /* Eine Marken-Quelle (= Marketing global.css / Visual-Konzept): action-600 ist die
+     CTA-BASIS, action-700 der Hover. Früher nutzte die App versehentlich den Hover-Ton
+     #1a5276 als Basis → sichtbarer CI-Drift Marketing↔App (#22). #2471A3 = 5,3:1 auf
+     Weiß (WCAG AA ✓), #1a5276 ~6:1. (#2e86c1 mit 3,97:1 wäre AA-Fail — daher NICHT.) */
+  --color-cta: #2471A3;
+  --color-cta-hover: #1a5276;
 
   /* Ampelfarben WCAG-AA-konform (≥4.5:1 auf Weiß) — vorher gruen 4.25:1, gelb 2.99:1. */
   --color-ampel-gruen: #1e7040;
