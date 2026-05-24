@@ -15,15 +15,15 @@ const PRUEFTEIL_OPTIONS: {
 }[] = [
   {
     value: "1a",
-    title: "Prüfteil 1a",
+    title: "Teil 1a — Ambulanter Pflegedienst",
     description:
-      "Einbeziehung von Bewohnern/Pflegebedürftigen: Befragung und Beobachtung bei der Pflege (Standard, für die meisten ambulanten Dienste).",
+      "Ambulante Pflege nach SGB V/XI (Grund- und Behandlungspflege). Für die meisten ambulanten Pflegedienste.",
   },
   {
     value: "1b",
-    title: "Prüfteil 1b",
+    title: "Teil 1b — Ambulanter Betreuungsdienst",
     description:
-      "Nur Aktenbegutachtung ohne direkte Befragung (z. B. bei ausschließlich nachtbetreuenden Diensten oder auf Antrag).",
+      "Ambulanter Betreuungsdienst nach § 36 SGB XI (Alltagsbegleitung/Betreuung ohne körperbezogene Pflegemaßnahmen).",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function OnboardingPage() {
           {/* Marke */}
           <div className="mb-6 text-center">
             <h1 className="text-2xl font-bold text-petrol-700">QPR-2026</h1>
-            <p className="text-gray-500 text-sm mt-1">Neuen Pflegedienst registrieren</p>
+            <p className="text-gray-500 text-sm mt-1">Pflege- oder Betreuungsdienst registrieren</p>
           </div>
 
           {/* Schritt-Anzeige */}
@@ -119,13 +119,13 @@ export default function OnboardingPage() {
           {step === 1 && (
             <form onSubmit={handleNextStep} className="space-y-5">
               <Input
-                label="Name des Pflegedienstes"
+                label="Name des Dienstes"
                 type="text"
                 value={orgName}
                 onChange={(e) => setOrgName(e.target.value)}
                 required
                 maxLength={200}
-                placeholder="z. B. Pflegedienst Müller GmbH"
+                placeholder="z. B. Pflegedienst Müller GmbH / Betreuungsdienst Sonnenschein"
               />
 
               <div>
