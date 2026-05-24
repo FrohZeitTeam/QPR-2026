@@ -392,6 +392,70 @@ neue Use-Cases.
 - ⬜ **QB1.2.1: „Wurden offenkundige Risiken erkannt?" → dokumentenbasiert** [Osei] — Vorschlag: „Liegt für jeden Klienten ein ausgefülltes Risikoassessment in der Akte vor?" + Optionen: Ja, alle / Ja, die meisten / Lückenhaft / Nicht systematisch → Nachweis-Anker statt Selbstbenotung.
 - ⬜ **QB5.1.1: „geeignete Maßnahmen" undefiniert** [Osei] — Vorschlag: Checkbox-Auswahl konkreter QM-Instrumente (Fallbesprechung-Protokoll / Pflegevisite / CIRS / externe Audits) + QPR-2026 leitet ABCD aus Auswahl ab statt Selbstbenotung. Schärft Pohl/Aydin-Befunde.
 
+---
+
+## Runde 7 — neue Befunde (Neue Use-Cases, Kessler R7-2 AKI-WG, 2026-05-24)
+
+**Kontext:** Jan Kessler, Leitung IntensivCare WG (AKI-Spezial), `offers_aki=true`, `offers_phkp=true`. HEART 4/3/3/3/3. would_recommend=7/10, worth_80eur=bedingt ja.
+
+**Positiv (Markt-Signale — kein Bug):**
+- AKI-Aufnahmedokumentation (5 Seiten): Beatmungsparameter vollständig (AF, Vt, PEEP, FiO2, I:E, SpO2-Ziel, Alarmgrenzen), Weaning/SBT als Pflichtfeld, Trachealkanülen-/Sekretmgmt, Notfallausstattung, Schweigepflichtentbindung für Gerätedienst — klinisch valide, am SaaS-Markt einzigartig.
+- pHKP-Krisenplan: 3-stufig korrekt (Frühwarnzeichen → Deeskalation → akute Gefährdung), HKP-RL 27a korrekt.
+- QB3.2 (8 AKI-Items): MD-kalibrierte Helptexte, §37c + §132l + AKI-RL korrekt referenziert.
+- Report S.1 zeigt QB-Überblick-Tabelle — Verbesserung vs. R6 bestätigt [positiv].
+
+**P1 — NEU**
+- ⬜ **AKI/pHKP-Dokumente ohne dedizierte Mappe-Slots [Kessler R7-2, schärft Brandt R4, ×2 kumuliert]** — `slot_key=null` für alle 6 Templates → Catch-All `qb3.aerztl_verordnungen` (Slot-Titel semantisch falsch für Notfall-/Krisenplan). Mappe-Checkliste zeigt keine AKI-Pflichtbelege (§132l-Vertrag, Beatmungsprotokoll, Gerätewartung/MPBetreibV, Weaningpotenzial-Dok). Vollständigkeitsprüfung für AKI-Dienst faktisch unmöglich. → Dedizierte Slots: `qb3.aki_aufnahme`, `qb3.aki_risikoplan`, `qb3.aki_beatmungsprotokoll` (Upload), `qb3.phkp_aufnahme`, `qb3.phkp_krisenplan`.
+
+**P2 — NEU**
+- ⬜ **Keine MPBetreibV-/Gerätewartungs-Frage im AKI-Readiness-Check [Kessler R7-2]** — QB3.2.6 nennt Geräte im Helptext, aber kein dediziertes Item für §6 MPBetreibV-Wartungsnachweis. Primärer MD-Prüfpunkt bei AKI. → Item: „Liegt aktueller Wartungsnachweis des Beatmungsgeräts vor? (Datum dokumentierbar)"
+- ⬜ **Kein Beatmungsprotokoll-Template im Generator [Kessler R7-2]** — Täglich-Verlaufsprotokolle (AF, SpO2, Vt, PEEP, Beatmungsstunden) fehlen. Wichtigstes AKI-Arbeitsdokument. → Template `aki_beatmungsprotokoll`.
+- ⬜ **Kein §132l-Vertragsnachweis-Slot [Kessler R7-2]** — Versorgungsvertrag-Pflichtnachweis fehlt als Slot und Checklisten-Punkt. → `qb3.aki_versorgungsvertrag`.
+- ⬜ **Mappe-Checkliste nicht AKI-gefiltert [Kessler R7-2, schärft R4-Brandt]** — bei `offers_aki=true` generische QB3-Checkliste statt AKI-spezifischer. → org-spezifisches Rendering.
+- ⬜ **QB3.2/QB3.3 Sub-Sektionen nicht navigierbar [Kessler R7-2]** — HKP/AKI/pHKP-Trennung nur im Score sichtbar, kein Direkt-Einstieg. → QB3-Unterchips oder Sub-Navigationsebene.
+
+**P2 — Fragen-/Antwort-Design (AKI-spezifisch)**
+- ⬜ **QB3.2.3 ABCD ohne Beatmungsnachweis-Anker [Kessler R7-2]** — „AKI verordnungsgemäß?" ohne Doku-Referenz → starke A-Verzerrung. Vorschlag: „Beatmungsparameter täglich mit Verordnung abgeglichen? (Nachweis vorhanden/lückenhaft/nein)" + CTA Beatmungsprotokoll-Template bei lückenhaft/nein.
+- ⬜ **QB3.2.1 Weaning-Item ohne Template-CTA [Kessler R7-2]** — Weaningpotenzial im Helptext, kein inline-Verweis auf AKI-Aufnahmedoku-Template bei B/C-Antwort.
+- ⬜ **Keine AKI-Qualifikationsfrage [Kessler R7-2]** — Kein Item „Haben alle beatmenden PK die AKI-Fachweiterbildung?" — K.O.-Kriterium bei AKI-MD-Prüfung.
+
+**P3**
+- ⬜ **Mappe-TOC-Label AKI-Dokumente als „Formular / Nachweis" falsch [Kessler R7-2, schärft R4]** — `type_label` aus Template-Definition wird ignoriert; AKI-Risiko- und Notfallplan ≠ Formular.
+
+---
+
+## Runde 7 — neue Befunde (Neue Use-Cases/Marktsegmente, Reimann R7-5 Verband/Genossenschaft, 2026-05-24)
+
+**Kontext:** Olaf Reimann, Referent Pflegeverband Mitte e.V. (~200 Mitgliedsdienste 1b). HEART: 3/3/4/3/4, would_recommend=5/10, worth_80eur=nein (Mengenlizenz fehlt).
+
+**Positiv-Befunde (Bugs behoben — NICHT mehr melden)**
+- ✅ **Template-Pruefteil-Filter:** `fem_dokumentation`/`pflegeanamnese`/`sturzprotokoll` für 1b-Org → HTTP 403 mit klarer Meldung. R2/R3/R6-Befund behoben.
+- ✅ **CSV-Gap-Export:** `GET /api/readiness/assessments/{id}/gaps.csv` → 200, sauber formatiertes CSV. R3/R6-P2-Befund behoben.
+- ✅ **Report Seite 1 vollständig:** QB-Überblick + Top-Lücken auf Seite 1, kein Weißraum. R2–R6 P1-Befund behoben.
+- ✅ **Assessment-Titel greift:** `title` in Report + Dashboard korrekt.
+
+**P1 — weiterhin offen / Schärfungen**
+- ⬜ **Mappe-Deckblatt § 71 statt § 36 für 1b [×4 kumuliert R4+R6+R7, Textextraktion bestätigt]** [Reimann] — Mappe-Text: „§ 71 Abs. 1a SGB XI" statt § 36. Blockiert Verbandsempfehlung.
+- ⬜ **Mappe-Checkliste QB2: „FEM-Dokumentation" für 1b [neu, visuell]** [Reimann] — Seite 2 listet FEM-Dokumentation (1a-Pflichtdokument) unter QB2 für 1b-Dienste. Statische Checkliste ohne pruefteil-Filter. → 1b-spezifische Checkliste (QB2 = Angehörigen-Doku, Gewaltschutz).
+- ⬜ **Mappe-Slots: QB3=0, QB4/QB5 für 1b [×4 kumuliert]** [Reimann, API] — QB1=6, QB2=3, QB4=4, QB5=21 — QB3=0.
+- ⬜ **PATCH /assessments → 405 [×4 kumuliert R3-R7]** — Rename nicht möglich.
+- ⬜ **QB-Deep-Link → 404 [×6 kumuliert, P1]** — weiterhin nicht behoben.
+
+**P1 — neu: Kein Verbands/Reseller-Modell**
+- ⬜ **Kein Reseller-/Mengenlizenz-Tier [neu, strukturell]** [Reimann] — `/api/reseller`, `/api/org/sub-orgs` → 404. Kein Gruppenpreis, kein Admin-Login für Verbandsverwaltung. Blockiert B2B2B-Segment. → Roadmap: Reseller-MVP + Mengenlizenz-Staffel.
+- ⬜ **Kein White-Label [neu]** [Reimann] — Kein Verbands-/Trägerlogo auf Mappe/Report. K.O.-Kriterium für Genossenschaftsvertrieb.
+- ⬜ **Kein Cross-Org-Reporting [neu]** [Reimann] — Verband kann Vorbereitungsstand seiner Mitgliedsdienste nicht aggregiert sehen.
+
+**P2 — Schärfungen**
+- ⬜ **IK/Adresse Placeholder [×5 kumuliert]** — 200 leere Deckblätter beim Verbands-Onboarding.
+- ⬜ **Score 1.0 + Ampel rot ohne Tooltip-Erklärung [×3 kumuliert]** — Für Verbandspräsentation nicht kommunizierbar.
+
+**Fragen-/Antwort-Design (1b, Verbands-Perspektive)**
+- ⬜ **QB1.4.3 (ID 254): tätigkeitsbezogen, nicht nachweisbasiert [Schärfung Fischer, ×2]** [Reimann] — Vorschlag: „Sind individuelle Betreuungsangebote in der Betreuungsverlaufsdokumentation festgehalten und quartalsweise evaluiert?" + nein → CTA „Betreuungsplanung erzeugen".
+- ⬜ **QB3.3.4 (ID 272): „genügend Zeit" normativ undefiniert [×4 Tester, R5+R6+R7]** [Reimann] — Vorschlag: „Ist der zeitliche Umfang der Leitungsaufgaben in einer Stellenbeschreibung oder im Dienstplan geregelt?" + nein → CTA „Stellenbeschreibung erzeugen".
+
+---
+
 ## Neue Use-Case-Ideen
 - Mischbetrieb 1a + 1b in einer Einrichtung — getrennte Mappe-Struktur je Prüfteil nötig.
 - Wettbewerbs-Positioning: QPR-2026 als „QPR-spezifisches Ergänzungs-Tool" (nicht als MediFox-Ersatz) kommunizieren — Deckblatt + Marketing-Copy anpassen.
@@ -401,6 +465,7 @@ neue Use-Cases.
 - **SAPV/Palliativpflege — ca. 300 Dienste DE [R7-3 Engel]:** Erschließbar ohne eigenen pruefteil. Benötigt: 3 neue Katalog-Aspekte (Symptomkontrolle, Advance Care Planning, Trauerbegleitung) + 4 Templates (Symptomkontrollbogen, Finalphase-Protokoll, Mundpflege, Trauerprotokoll) + QB2.10-Filter für Palliativsituation. Aufwand: 2–3 Wochen.
 - **Tagespflege (teilstationär) — ca. 3.200 Einrichtungen DE [R7-1 Sommer]:** Eigener QPR teilstationär (§41 SGB XI), separates MD-Prüfinstrument. Kein Überlapp mit QB3 (HKP). QB5+QB4 zu ~70 % übertragbar. Aufwand für pruefteil=„tp": 6–10 Wochen. Kurzfristig: Warnhinweis im Onboarding dass QPR-2026 nicht für Tagespflege ausgelegt ist.
 - **Verbände/Genossenschaften (B2B2B) [R7-5 Reimann]:** Marktpotenzial erheblich (Bundesverbände, Caritas-/AWO-/DRK-Kreisverbände, Landesverbände mit je 50–500 Mitgliedsdiensten). Kritischer Pfad: Reseller-Tier (1 Admin, N Sub-Orgs), Mengenlizenz-Staffel, White-Label-Logo auf Mappe/Report. Cross-Org-Reporting (QB-Verteilung je Verband) als Peergroup-Feature. Aufwand Reseller-MVP: 4–6 Wochen.
+- **AKI-Spezialtier/-Modul [R7-2 Kessler]:** AKI-WGs (hochpreisiges Segment, Tagessatz 400–600 €) als Marktsegment erschließbar. Basis-Fachtiefe vorhanden (QB3.2 korrekt, AKI-Aufnahmedoku klinisch valide). Blocker: fehlende dedizierte Mappe-Slots, Beatmungsprotokoll-Template, §132l-Slot, MPBetreibV-Item, AKI-Qualifikationsfrage. Bereitschaft to pay 80 €/Mt bestätigt.
 
 ## Runde 7 — neue Befunde (Neue Use-Cases/Marktsegmente, Sommer R7-1, 2026-05-24)
 
