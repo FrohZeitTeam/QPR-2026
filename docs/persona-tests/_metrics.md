@@ -1,0 +1,8 @@
+# Testbetrieb — Metrik-Dashboard (HEART, Trend je Runde)
+
+> Aggregierte Mittelwerte je Runde (1–5, außer would_recommend 0–10). Steigender
+> Trend = Produkt wird besser. Quelle: die Tester-Reports je Runde.
+
+| Runde | Datum | Squad | n | happiness | usability | simplicity | aesthetics | task_success | recommend | %worth_80€ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2026-05-23 | Design/Visuell | 2 | 3.5 | 4.0 | 3.5 | 3.0 | 4.0 | 7 | 100% |
