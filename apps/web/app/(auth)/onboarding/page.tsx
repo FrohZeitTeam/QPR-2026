@@ -35,6 +35,7 @@ export default function OnboardingPage() {
 
   // Step 1: Org
   const [orgName, setOrgName] = useState("");
+  const [ikNumber, setIkNumber] = useState("");
   const [pruefteil, setPruefteil] = useState<Pruefteil>("1a");
 
   // Step 2: User
@@ -65,6 +66,7 @@ export default function OnboardingPage() {
         first_name: firstName,
         last_name: lastName,
         phone: phone || null,
+        ik_number: ikNumber.trim() || null,
       });
       router.replace("/dashboard");
     } catch (e) {
@@ -126,6 +128,17 @@ export default function OnboardingPage() {
                 required
                 maxLength={200}
                 placeholder="z. B. Pflegedienst Müller GmbH / Betreuungsdienst Sonnenschein"
+              />
+
+              <Input
+                label="IK-Nummer"
+                hint="optional – erscheint auf Ihren Dokumenten und der Prüfungsmappe"
+                type="text"
+                value={ikNumber}
+                onChange={(e) => setIkNumber(e.target.value)}
+                maxLength={20}
+                inputMode="numeric"
+                placeholder="z. B. 461234567"
               />
 
               <div>

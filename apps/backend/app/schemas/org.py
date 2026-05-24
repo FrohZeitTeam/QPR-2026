@@ -12,6 +12,7 @@ class OrgOnboardRequest(BaseModel):
     first_name: str = Field(min_length=1, max_length=120)
     last_name: str = Field(min_length=1, max_length=120)
     phone: str | None = Field(default=None, max_length=32)
+    ik_number: str | None = Field(default=None, max_length=20)
 
 
 class OrgResponse(BaseModel):

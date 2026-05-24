@@ -90,6 +90,7 @@ def onboard_organization(
     first_name: str,
     last_name: str,
     phone: str | None = None,
+    ik_number: str | None = None,
     user_agent: str | None = None,
     ip_address: str | None = None,
     device_name: str | None = None,
@@ -112,7 +113,13 @@ def onboard_organization(
 
     try:
         trial_ends_at = datetime.utcnow() + timedelta(days=settings.trial_days)
-        org = create_organization(db, name=org_name, pruefteil=pruefteil, trial_ends_at=trial_ends_at)
+        org = create_organization(
+            db,
+            name=org_name,
+            pruefteil=pruefteil,
+            ik_number=(ik_number.strip() or None) if ik_number else None,
+            trial_ends_at=trial_ends_at,
+        )
         user = create_user(
             db,
             org_id=org.id,

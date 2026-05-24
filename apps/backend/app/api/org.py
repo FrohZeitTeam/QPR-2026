@@ -116,6 +116,7 @@ def onboard(
         first_name=payload.first_name,
         last_name=payload.last_name,
         phone=payload.phone,
+        ik_number=payload.ik_number,
         user_agent=ua,
         ip_address=ip,
         device_name=device,

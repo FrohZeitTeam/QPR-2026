@@ -333,13 +333,16 @@ export default function AssessmentDetailPage() {
           <div className="flex flex-col lg:flex-row lg:items-center gap-5">
             {/* Selbsteinschätzungs-Fortschritt (KEINE Qualitätsnote) */}
             <div className="shrink-0 flex flex-col items-center gap-1">
-              <div className="w-24 h-24 rounded-full border-4 border-petrol-500 flex items-center justify-center bg-petrol-50">
-                <span className="text-2xl font-bold tabular-nums text-petrol-800">
+              <div className="w-24 h-24 rounded-full border-4 border-gray-300 flex items-center justify-center bg-gray-50">
+                <span className="text-2xl font-bold tabular-nums text-gray-700">
                   {progressPct}%
                 </span>
               </div>
-              <span className="text-xs font-medium text-gray-600 text-center max-w-[7rem] leading-tight">
-                Selbsteinschätzungs-Fortschritt
+              <span className="text-xs font-semibold text-gray-700 text-center max-w-[7rem] leading-tight">
+                Bearbeitungsstand
+              </span>
+              <span className="text-[11px] text-gray-400 text-center max-w-[8rem] leading-tight">
+                Anteil beantworteter Fragen – keine Qualitätsnote
               </span>
             </div>
 

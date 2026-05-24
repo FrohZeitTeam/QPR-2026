@@ -21,6 +21,24 @@ def test_onboard_creates_inhaber(client):
     assert user["org_id"] is not None
 
 
+def test_onboard_persists_ik_number(client):
+    r = client.post(
+        "/api/org/onboard",
+        json={
+            "org_name": "Pflegedienst IK",
+            "pruefteil": "1a",
+            "email": "chef@ik-dienst.de",
+            "password": "verysecret123",
+            "first_name": "Chef",
+            "last_name": "IK",
+            "ik_number": "461234567",
+        },
+    )
+    assert r.status_code == 201
+    org = client.get("/api/org").json()
+    assert org["ik_number"] == "461234567"
+
+
 def test_inhaber_can_invite_member(client, onboarded_org):
     r = client.post(
         "/api/org/members/invite",

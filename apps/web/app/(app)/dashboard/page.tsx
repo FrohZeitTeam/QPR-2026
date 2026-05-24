@@ -334,8 +334,8 @@ export default function DashboardPage() {
             <CardBody className="p-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
                 <div className="shrink-0 flex flex-col items-center gap-2">
-                  <div className="w-24 h-24 rounded-full border-4 border-petrol-500 flex items-center justify-center bg-petrol-50">
-                    <span className="text-2xl font-bold tabular-nums text-petrol-800">
+                  <div className="w-24 h-24 rounded-full border-4 border-gray-300 flex items-center justify-center bg-gray-50">
+                    <span className="text-2xl font-bold tabular-nums text-gray-700">
                       {assessment.overall_score !== null && assessment.overall_score !== undefined
                         ? `${Math.round(assessment.overall_score * 100)}%`
                         : assessment.total_items > 0
@@ -343,8 +343,11 @@ export default function DashboardPage() {
                         : "0%"}
                     </span>
                   </div>
-                  <span className="text-xs font-medium text-gray-600 text-center max-w-[7rem] leading-tight">
-                    Selbsteinschätzungs-Fortschritt
+                  <span className="text-xs font-semibold text-gray-700 text-center max-w-[7rem] leading-tight">
+                    Bearbeitungsstand
+                  </span>
+                  <span className="text-[11px] text-gray-400 text-center max-w-[8rem] leading-tight">
+                    Anteil beantworteter Fragen – keine Qualitätsnote
                   </span>
                 </div>
                 <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm w-full">

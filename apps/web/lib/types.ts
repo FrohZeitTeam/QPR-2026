@@ -184,6 +184,7 @@ export interface OrgOnboardRequest {
   first_name: string;
   last_name: string;
   phone?: string | null;
+  ik_number?: string | null;
 }
 
 // ─── Catalog ──────────────────────────────────────────────────────────────────
