@@ -50,6 +50,7 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
             <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-petrol-50 text-petrol-700 border border-petrol-200 shrink-0">
               Prüfteil {org.pruefteil}
               <InfoTooltip
+                placement="bottom"
                 text={org.pruefteil === "1a" ? GLOSSARY.Pruefteil1a : GLOSSARY.Pruefteil1b}
               />
             </span>

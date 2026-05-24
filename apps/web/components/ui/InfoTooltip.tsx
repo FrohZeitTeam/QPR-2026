@@ -25,10 +25,30 @@ interface InfoTooltipProps {
   label?: string;
   /** Zusätzliche CSS-Klassen für den Wrapper. */
   className?: string;
+  /**
+   * Position der Sprechblase relativ zum Icon. Default „top".
+   * In der Topbar (ganz oben am Viewport) „bottom" wählen, sonst wird die
+   * Blase über den oberen Bildschirmrand hinaus abgeschnitten.
+   */
+  placement?: "top" | "bottom";
 }
 
-export function InfoTooltip({ text, label, className = "" }: InfoTooltipProps) {
+export function InfoTooltip({
+  text,
+  label,
+  className = "",
+  placement = "top",
+}: InfoTooltipProps) {
   const tooltipId = useId();
+
+  const bubblePos =
+    placement === "bottom"
+      ? "top-full mt-2"
+      : "bottom-full mb-2";
+  const arrowPos =
+    placement === "bottom"
+      ? "bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-gray-900"
+      : "top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900";
 
   return (
     <span className={`relative inline-flex items-center gap-1 ${className}`}>
@@ -49,13 +69,13 @@ export function InfoTooltip({ text, label, className = "" }: InfoTooltipProps) {
         <span
           id={tooltipId}
           role="tooltip"
-          className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-72 rounded-lg bg-gray-900 text-white text-xs px-3 py-2.5 leading-relaxed shadow-xl opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+          className={`pointer-events-none absolute ${bubblePos} left-1/2 -translate-x-1/2 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-lg bg-gray-900 text-white text-xs px-3 py-2.5 leading-relaxed shadow-xl opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity`}
         >
           {text}
           {/* Arrow */}
           <span
             aria-hidden="true"
-            className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900"
+            className={`absolute ${arrowPos}`}
           />
         </span>
       </span>
