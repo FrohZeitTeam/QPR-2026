@@ -147,7 +147,8 @@ export default function BestandsaufnahmePage() {
         <p className="text-sm text-gray-600 max-w-2xl">
           Beantworten Sie sachliche Fragen zu Ihrem Ist-Stand – kein Selbst-Benoten. Aus Ihren
           Angaben leiten wir ab, was schon gut läuft und wo eine passende Vorlage oder ein
-          Prozess-Hinweis konkret weiterhilft.
+          Prozess-Hinweis konkret weiterhilft. Ihre Antworten fließen direkt in Ihren
+          Readiness-Score, das Dashboard und den Report ein.
         </p>
       </div>
 

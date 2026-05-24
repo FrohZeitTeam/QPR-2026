@@ -1,9 +1,11 @@
 """Intake-Service — assembliert den Bestandsaufnahme-Katalog, speichert Antworten
 (mit abgeleitetem Signal) und leitet daraus den Plan ab (derive()).
 
-Additiv: nutzt readiness_engine für die Signal-Logik, berührt aber NICHT den
-bestehenden A/B/C/D-Score (readiness_service). Ein checklist_item ohne
-intake_questions bleibt „Legacy" und erscheint hier nicht.
+Score-Cutover (nach Fachabnahme, 2026-05-24): eine Intake-Antwort schreibt jetzt
+zusätzlich den abgeleiteten A/B/C/D-Status in readiness_answer durch
+(„write-through"), damit Dashboard/Report/Gaps die Bestandsaufnahme als
+maßgebliche Quelle widerspiegeln. Ein checklist_item ohne intake_questions bleibt
+„Legacy" (klassische Checkliste).
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+from app.models.checklist import ChecklistAspect
 from app.repositories import (
     checklist_repository,
     intake_repository,
@@ -172,10 +175,11 @@ def save_response(
     ip_address: str | None = None,
     user_agent: str | None = None,
 ):
-    """Speichert/aktualisiert eine Intake-Antwort und cached das Aggregat-Signal.
+    """Speichert/aktualisiert eine Intake-Antwort, cached das Aggregat-Signal und
+    schreibt den abgeleiteten Status in readiness_answer durch (Score-Cutover).
 
     Das Signal wird vom SYSTEM aus den gewählten Optionen abgeleitet (nicht vom
-    Nutzer benotet). Schreibt KEINEN readiness_answer (kein Score-Eingriff).
+    Nutzer benotet); der write-through hält Dashboard/Report/Gaps konsistent.
     """
     signals = _signals_for_options(db, question.id, selected_option_ids)
     derived_signal = eng.aggregate_signals(signals) if signals else None
@@ -202,7 +206,70 @@ def save_response(
         user_agent=user_agent,
         payload={"question_id": question.id, "signal": derived_signal},
     )
+
+    # Score-Cutover: den abgeleiteten Item-Status in readiness_answer durchschreiben,
+    # damit der bestehende Score/Report/Gaps die Bestandsaufnahme widerspiegelt.
+    writethrough_item_score(db, org_id=org_id, assessment=assessment, item_id=question.item_id, user_id=user_id)
     return response
+
+
+def _item_typ_scorable(db: Session, item_id: int) -> tuple[str, bool]:
+    """Bewertungstyp + Scorability eines Items (über seinen Aspekt)."""
+    item = checklist_repository.get_item(db, item_id)
+    if item is None:
+        return "ABCD", True
+    aspect = db.get(ChecklistAspect, item.aspect_id)
+    typ = (getattr(aspect, "bewertungstyp", "ABCD") or "ABCD") if aspect else "ABCD"
+    return typ, _scorable_for_typ(typ)
+
+
+def writethrough_item_score(db: Session, *, org_id: int, assessment, item_id: int, user_id: int) -> None:
+    """Schreibt den aus dem Intake abgeleiteten Item-Status nach readiness_answer.
+
+    Aggregiert die Signale ALLER gewählten Optionen über alle Fragen des Items,
+    bildet sie typ-bewusst auf einen Legacy-Status ab und upsertet die Antwort
+    (note/negative_folgen einer evtl. vorhandenen Antwort bleiben erhalten).
+    Ohne jede Auswahl (Item geleert) wird nichts geschrieben — der bestehende
+    Stand bleibt unangetastet.
+    """
+    questions = intake_repository.list_questions_for_items(db, [item_id])
+    q_ids = {q.id for q in questions}
+    if not q_ids:
+        return
+
+    opts = intake_repository.list_options_for_questions(db, list(q_ids))
+    signal_by_opt = {o.id: o.signal for o in opts}
+
+    signals: list[str] = []
+    for r in intake_repository.list_responses(db, org_id, assessment.id):
+        if r.question_id not in q_ids:
+            continue
+        for oid in (r.selected_option_ids or []):
+            if oid in signal_by_opt:
+                signals.append(signal_by_opt[oid])
+
+    if not signals:
+        return  # nichts gewählt → bestehende readiness_answer nicht anfassen
+
+    typ, scorable = _item_typ_scorable(db, item_id)
+    readiness = eng.item_from_options(signals, scorable=scorable)
+    status = eng.signal_to_legacy_status(readiness.signal, typ)
+
+    # vorhandene Notiz/negative_folgen bewahren (write-through ändert nur den Status)
+    existing = next(
+        (a for a in readiness_repository.list_answers(db, org_id, assessment.id) if a.item_id == item_id),
+        None,
+    )
+    readiness_repository.upsert_answer(
+        db,
+        org_id=org_id,
+        assessment_id=assessment.id,
+        item_id=item_id,
+        status=status,
+        note=existing.note if existing else None,
+        user_id=user_id,
+        negative_folgen=existing.negative_folgen if existing else None,
+    )
 
 
 def build_plan(db: Session, org_id: int, assessment) -> dict[str, Any]:

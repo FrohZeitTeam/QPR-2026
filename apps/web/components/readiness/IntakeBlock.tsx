@@ -76,11 +76,22 @@ export function IntakeBlock({
     return out;
   }, [item, answers]);
 
+  // Progressive Disclosure: Ist die erste (Tor-)Frage mit „nicht angeboten"
+  // (is_default_nz) beantwortet, entfallen die Folgefragen des Items.
+  const firstQ = item.questions[0];
+  const gatedOff = useMemo(() => {
+    if (!firstQ) return false;
+    const sel = answers.get(firstQ.id)?.selected_option_ids ?? [];
+    return sel.some((oid) => firstQ.options.find((o) => o.id === oid)?.is_default_nz);
+  }, [firstQ, answers]);
+  const visibleQuestions = gatedOff ? item.questions.slice(0, 1) : item.questions;
+  const hiddenCount = item.questions.length - visibleQuestions.length;
+
   const isGap = itemSignal === "offen" || itemSignal === "teil";
   const ui = itemSignal ? SIGNAL_UI[itemSignal] : null;
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white">
+    <div id={`intake-item-${item.item_code}`} className="scroll-mt-4 rounded-lg border border-gray-200 bg-white">
       {/* Item-Kopf */}
       <div className="flex items-start gap-2 px-4 pt-3.5 pb-2">
         <span className="text-[11px] font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded shrink-0 mt-0.5">
@@ -105,7 +116,7 @@ export function IntakeBlock({
 
       {/* Fragen */}
       <div className="px-4 pb-3 space-y-4">
-        {item.questions.map((q) => (
+        {visibleQuestions.map((q) => (
           <IntakeQuestionRow
             key={q.id}
             question={q}
@@ -114,6 +125,11 @@ export function IntakeBlock({
             onAnswer={onAnswer}
           />
         ))}
+        {hiddenCount > 0 && (
+          <p className="text-xs text-gray-400 italic">
+            {hiddenCount} weitere {hiddenCount === 1 ? "Frage entfällt" : "Fragen entfallen"}, da nicht angeboten.
+          </p>
+        )}
       </div>
 
       {/* Konkrete nächste Schritte bei Handlungsbedarf */}

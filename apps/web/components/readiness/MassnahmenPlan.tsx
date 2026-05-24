@@ -102,8 +102,11 @@ export function MassnahmenPlan({ plan, pruefteil }: MassnahmenPlanProps) {
             {plan.massnahmen.map((m, i) => {
               const prio = PRIO_UI[m.prioritaet] ?? PRIO_UI[1];
               return (
-                <li key={`${m.item_code}-${i}`} className="rounded-lg border border-gray-200 px-3 py-2.5">
-                  <div className="flex items-start gap-2">
+                <li key={`${m.item_code}-${i}`}>
+                  <a
+                    href={`#intake-item-${m.item_code}`}
+                    className="flex items-start gap-2 rounded-lg border border-gray-200 px-3 py-2.5 hover:border-petrol-300 hover:bg-petrol-50/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+                  >
                     <span className={`shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded ${prio.cls}`}>
                       {prio.label}
                     </span>
@@ -122,7 +125,7 @@ export function MassnahmenPlan({ plan, pruefteil }: MassnahmenPlanProps) {
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                               </svg>
                               {a.action_kind === "dokument"
-                                ? "Vorlage verfügbar"
+                                ? "Vorlage erstellen →"
                                 : a.action_kind === "nachweis"
                                 ? `Nachweis: ${a.target}`
                                 : a.target}
@@ -131,7 +134,12 @@ export function MassnahmenPlan({ plan, pruefteil }: MassnahmenPlanProps) {
                         </ul>
                       )}
                     </div>
-                  </div>
+                    <span className="shrink-0 self-center text-petrol-400" aria-hidden>
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </a>
                 </li>
               );
             })}

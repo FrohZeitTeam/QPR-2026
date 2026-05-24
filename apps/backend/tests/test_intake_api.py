@@ -22,15 +22,32 @@ def intake_token(client, onboarded_org, db_session):
     return r.json()["public_token"]
 
 
-def _find_option_with_signal(catalog: dict, signal: str):
-    """Erste (Frage, Option) mit dem gesuchten Signal im Katalog."""
+def _find_option_with_signal(catalog: dict, signal: str, scorable_only: bool = False):
+    """Erste (Frage, Option) mit dem gesuchten Signal im Katalog.
+
+    scorable_only=True überspringt nicht-bewertbare QBs (z. B. QB4/freitext), damit
+    Cutover-Tests einen bewertbaren A/B/C-Status erwarten können.
+    """
     for qb in catalog["qbs"]:
+        if scorable_only and not qb.get("scorable", True):
+            continue
         for item in qb["items"]:
             for q in item["questions"]:
                 for o in q["options"]:
                     if o["signal"] == signal:
                         return q, o
     return None, None
+
+
+def _gap_item_ids(client, ref) -> set[int]:
+    gaps = client.get(f"/api/intake/assessments/{ref}/catalog")  # noqa: F841 (warm)
+    g = client.get(f"/api/readiness/assessments/{ref}/gaps").json()
+    return {it["item_id"] for items in g.get("gaps_by_qb", {}).values() for it in items}
+
+
+def _answer_status_by_item(client, ref) -> dict[int, str]:
+    detail = client.get(f"/api/readiness/assessments/{ref}").json()
+    return {a["item_id"]: a["status"] for a in detail.get("answers", [])}
 
 
 def test_catalog_returns_grouped_questions(client, intake_token):
@@ -112,3 +129,58 @@ def test_tenant_isolation_catalog_and_plan(client, intake_token, second_org_clie
     assert second_org_client.get(
         f"/api/intake/assessments/{intake_token}/plan"
     ).status_code == 404
+
+
+# ── Score-Cutover: Intake-Antwort schreibt in readiness_answer durch ──────────
+
+def test_cutover_offen_answer_becomes_gap_in_readiness(client, intake_token):
+    """Eine offen-Antwort im Intake erscheint als Lücke im Legacy-Score/Gaps."""
+    catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
+    q, opt = _find_option_with_signal(catalog, "offen", scorable_only=True)
+    assert q is not None, "kein offen-Option in einem bewertbaren QB"
+    item_id = q["item_id"]
+
+    r = client.put(
+        f"/api/intake/assessments/{intake_token}/responses/{q['id']}",
+        json={"selected_option_ids": [opt["id"]]},
+    )
+    assert r.status_code == 200, r.text
+
+    status = _answer_status_by_item(client, intake_token).get(item_id)
+    assert status in ("C", "nein"), f"offen→Legacy-Status unerwartet: {status}"
+    assert item_id in _gap_item_ids(client, intake_token), "offen-Item fehlt in Gaps"
+
+
+def test_cutover_stark_answer_is_not_a_gap(client, intake_token):
+    """Eine stark-Antwort schreibt einen positiven Status und ist KEINE Lücke."""
+    catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
+    q, opt = _find_option_with_signal(catalog, "stark", scorable_only=True)
+    assert q is not None
+    item_id = q["item_id"]
+
+    client.put(
+        f"/api/intake/assessments/{intake_token}/responses/{q['id']}",
+        json={"selected_option_ids": [opt["id"]]},
+    )
+    status = _answer_status_by_item(client, intake_token).get(item_id)
+    assert status in ("A", "ja"), f"stark→Legacy-Status unerwartet: {status}"
+    assert item_id not in _gap_item_ids(client, intake_token)
+
+
+def test_cutover_qb4_freitext_never_becomes_gap(client, intake_token):
+    """QB4 (freitext, nicht bewertbar): Intake-Antwort → entfaellt, nie eine Lücke."""
+    catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
+    qb4 = next((qb for qb in catalog["qbs"] if qb["qb_key"] == "QB4"), None)
+    if qb4 is None or not qb4["items"]:
+        return  # QB4 nicht migriert in diesem Katalog → nichts zu prüfen
+    q = qb4["items"][0]["questions"][0]
+    opt = q["options"][0]
+    item_id = q["item_id"]
+
+    client.put(
+        f"/api/intake/assessments/{intake_token}/responses/{q['id']}",
+        json={"selected_option_ids": [opt["id"]]},
+    )
+    status = _answer_status_by_item(client, intake_token).get(item_id)
+    assert status == "entfaellt", f"QB4→Status unerwartet: {status}"
+    assert item_id not in _gap_item_ids(client, intake_token)
