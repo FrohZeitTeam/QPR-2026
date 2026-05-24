@@ -137,7 +137,16 @@ Die folgenden Quellen wurden bei der Erstellung der Fachgrundlagen und der YAML-
 
 Die YAML-Kataloge in `apps/backend/seed/checklists/` sind die direkte operative Umsetzung dieser Fachgrundlagen:
 
-- `qpr_2026_teil_1a.yaml` — Prüfkatalog für ambulante Pflegedienste (QB1–QB5, ca. 70 Items)
-- `qpr_2026_teil_1b.yaml` — Prüfkatalog für ambulante Betreuungsdienste (QB1, QB2, QB4, QB5, kein QB3, ca. 48 Items)
+**Aktiv (Version 2026.2) — vom System verwendet:**
+- `qpr_2026_teil_1a_2026_2.yaml` — ambulante Pflegedienste, **QB1–QB5** (~69 Items)
+- `qpr_2026_teil_1b_2026_2.yaml` — ambulante Betreuungsdienste, **QB1, QB2, QB3** (QB3 = QM & Hygiene; 29 Items)
+
+> ⚠️ Maßgeblich ist die **aktive** Version (`is_active`, höchste je Prüfteil = 2026.2). Die 1b-Struktur
+> ist **QB1/QB2/QB3** — NICHT QB1/2/4/5. Letzteres beschreibt nur die **inaktive** Altversion 2026.1
+> (`qpr_2026_teil_1b.yaml`, dormant geseedet, nie genutzt). Immer gegen `*_2026_2.yaml` / `get_active_version` prüfen.
+
+**Inaktiv (Altversion 2026.1, dormant — nicht verwenden):**
+- `qpr_2026_teil_1a.yaml` (QB1–QB5, ~70 Items)
+- `qpr_2026_teil_1b.yaml` (QB1, QB2, QB4, QB5 — veraltete 1b-Struktur)
 
 Beide Kataloge folgen dem einheitlichen Schema `pruefteil / version / valid_from / qbs[].aspects[].items[]` und werden durch den Seed-Loader in die QPR-2026-Datenbank importiert.
