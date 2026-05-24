@@ -12,6 +12,13 @@ from app.models.org_agreement import OrgAgreement
 from app.models.password_reset_token import PasswordResetToken
 from app.models.email_funnel import EmailFunnelSent
 from app.models.staff_member import StaffMember
+from app.models.intake import (
+    IntakeQuestion,
+    IntakeOption,
+    IntakeOptionAction,
+    IntakeResponse,
+    OrgFact,
+)
 
 __all__ = [
     "Organization",
@@ -31,4 +38,9 @@ __all__ = [
     "PasswordResetToken",
     "EmailFunnelSent",
     "StaffMember",
+    "IntakeQuestion",
+    "IntakeOption",
+    "IntakeOptionAction",
+    "IntakeResponse",
+    "OrgFact",
 ]
