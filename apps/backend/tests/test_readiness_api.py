@@ -326,6 +326,28 @@ class TestPdfReport:
         assert resp.content[:4] == b"%PDF"
 
 
+class TestGapsCsv:
+    def test_gaps_csv_export(self, seeded_client):
+        a = seeded_client.post("/api/readiness/assessments", json={}).json()["id"]
+        # ein paar ABCD-Items mit C beantworten → echte Lücke
+        cat = seeded_client.get("/api/catalog/active").json()
+        for asp in cat["aspects"]:
+            if asp.get("bewertungstyp") == "ABCD":
+                for it in asp["items"][:2]:
+                    seeded_client.put(
+                        f"/api/readiness/assessments/{a}/answers/{it['id']}",
+                        json={"status": "C"},
+                    )
+                break
+        resp = seeded_client.get(f"/api/readiness/assessments/{a}/gaps.csv")
+        assert resp.status_code == 200, resp.text
+        assert "text/csv" in resp.headers["content-type"]
+        assert "attachment" in resp.headers.get("content-disposition", "")
+        body = resp.content.decode("utf-8-sig")  # BOM tolerieren
+        assert "Prüfpunkt" in body and "Frage" in body  # Header
+        assert "QB1" in body
+
+
 # ─── Evidence ────────────────────────────────────────────────────────────────
 
 

@@ -5,6 +5,9 @@ Alle Endpunkte sind org-scoped; fremde IDs → 404.
 
 from __future__ import annotations
 
+import csv
+import io
+
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
@@ -317,6 +320,47 @@ def get_gaps(
     if gaps is None:
         raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
     return GapsResponse(**gaps)
+
+
+@router.get("/assessments/{assessment_ref}/gaps.csv")
+def get_gaps_csv(
+    assessment_ref: str,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Lückenliste als CSV (Excel-tauglich) — Berater-/Arbeitsgrundlage (R6)."""
+    resolved = _resolve_assessment(db, ctx.org_id, assessment_ref)
+    gaps = readiness_service.build_gaps(db, ctx.org_id, resolved.id)
+    if gaps is None:
+        raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
+
+    buf = io.StringIO()
+    buf.write("﻿")  # UTF-8-BOM → Excel zeigt Umlaute korrekt
+    writer = csv.writer(buf, delimiter=";")
+    writer.writerow(
+        ["QB", "Aspekt-Code", "Aspekt", "Prüfpunkt", "Frage", "Status",
+         "Negative Folgen", "Nachweis/Beleg", "Notiz"]
+    )
+    for qb_key in sorted(gaps.get("gaps_by_qb", {}).keys()):
+        for g in gaps["gaps_by_qb"][qb_key]:
+            nf = g.get("negative_folgen")
+            writer.writerow([
+                qb_key,
+                g.get("aspect_code", ""),
+                g.get("aspect_title", ""),
+                g.get("item_code", ""),
+                g.get("text", ""),
+                g.get("status", ""),
+                "ja" if nf is True else ("nein" if nf is False else ""),
+                g.get("evidence_hint") or "",
+                g.get("note") or "",
+            ])
+    filename = f"qpr-luecken-{resolved.id}.csv"
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 # ─── Complete ────────────────────────────────────────────────────────────────

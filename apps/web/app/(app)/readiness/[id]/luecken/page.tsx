@@ -2,9 +2,9 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useParams } from "next/navigation";
-import { apiFetch, ApiRequestError } from "@/lib/api";
+import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { GapList } from "@/components/readiness/GapList";
-import { PageHeader, Card, CardBody, Badge, Alert, Spinner, ButtonLink } from "@/components/ui";
+import { PageHeader, Card, CardBody, Badge, Alert, Spinner, ButtonLink, Button } from "@/components/ui";
 import type { GapsResponse } from "@/lib/types";
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -41,6 +41,28 @@ export default function LueckenPage() {
     load();
   }, [load]);
 
+  const [csvBusy, setCsvBusy] = useState(false);
+  async function downloadCsv() {
+    setCsvBusy(true);
+    try {
+      const { blob, filename } = await apiBlob(
+        `/api/readiness/assessments/${assessmentRef}/gaps.csv`
+      );
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename || "qpr-luecken.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch {
+      setError("CSV-Export fehlgeschlagen.");
+    } finally {
+      setCsvBusy(false);
+    }
+  }
+
   const backLink = (
     <ButtonLink
       href={`/readiness/${assessmentRef}`}
@@ -65,9 +87,26 @@ export default function LueckenPage() {
         description="Prüfpunkte mit Handlungsbedarf, gruppiert nach Qualitätsbereich."
         actions={
           gaps ? (
-            <Badge tone={gaps.total_gaps > 0 ? "red" : "green"}>
-              {gaps.total_gaps} {gaps.total_gaps === 1 ? "Lücke" : "Lücken"}
-            </Badge>
+            <div className="flex items-center gap-3">
+              <Badge tone={gaps.total_gaps > 0 ? "red" : "green"}>
+                {gaps.total_gaps} {gaps.total_gaps === 1 ? "Lücke" : "Lücken"}
+              </Badge>
+              {gaps.total_gaps > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={downloadCsv}
+                  disabled={csvBusy}
+                  leftIcon={
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                    </svg>
+                  }
+                >
+                  {csvBusy ? "Export …" : "Als CSV (Excel)"}
+                </Button>
+              )}
+            </div>
           ) : undefined
         }
       />
