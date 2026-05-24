@@ -37,6 +37,7 @@ services:
     command: >
       sh -c "alembic upgrade head &&
              python -m seed.seed_checklists &&
+             python -m seed.seed_intake &&
              uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     volumes:
       - ../../apps/backend:/app

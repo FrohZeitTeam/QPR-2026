@@ -79,6 +79,30 @@ def legacy_to_signal(status: str | None, *, scorable: bool = True) -> str:
     return OFFEN
 
 
+# Signal → Legacy-Status je Bewertungstyp. Brücke für den künftigen „Cutover",
+# bei dem die Intake-Antwort den bestehenden A/B/C/D-Score speist (write-through).
+# NOCH NICHT im Live-Pfad verdrahtet — erst nach fachlicher Abnahme der Inhalte
+# UND dieser Abbildung. Bewusst konservativ: teilweise/offen werten nie als
+# „voll erfüllt" hoch.
+_SIGNAL_TO_LEGACY: dict[str, dict[str, str]] = {
+    "ABCD": {STARK: "A", TEIL: "B", OFFEN: "C", NZ: "entfaellt"},
+    # binär kennt kein „teilweise": teil & offen → nein (nicht zu „ja" hochwerten).
+    "binaer": {STARK: "ja", TEIL: "nein", OFFEN: "nein", NZ: "tnz"},
+    # freitext ist beschreibend (nicht bewertbar) — Abbildung nur der Vollständigkeit halber.
+    "freitext": {STARK: "erfuellt", TEIL: "erfuellt", OFFEN: "offen", NZ: "entfaellt"},
+}
+
+
+def signal_to_legacy_status(signal: str, bewertungstyp: str = "ABCD") -> str:
+    """Bildet ein Signal auf einen Legacy-Status des jeweiligen Bewertungstyps ab.
+
+    Für den späteren write-through (Intake-Antwort → readiness_answer-Status), damit
+    der bestehende Score kohärent bleibt. Unbekannter Typ → ABCD. Reine Funktion.
+    """
+    table = _SIGNAL_TO_LEGACY.get(bewertungstyp, _SIGNAL_TO_LEGACY["ABCD"])
+    return table.get(signal, "offen")
+
+
 def aggregate_signals(signals: list[str]) -> str:
     """Aggregiert mehrere Options-/Fragen-Signale zu EINEM (strengstes gewinnt).
 

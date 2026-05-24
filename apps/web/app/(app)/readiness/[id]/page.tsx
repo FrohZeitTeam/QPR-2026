@@ -456,6 +456,33 @@ export default function AssessmentDetailPage() {
         </CardBody>
       </Card>
 
+      {/* Neu: Geführte Bestandsaufnahme (objektive Fragen → Maßnahmenplan + Vorlagen) */}
+      <Link
+        href={`/readiness/${assessmentRef}/bestandsaufnahme`}
+        className="group block rounded-xl border border-petrol-200 bg-gradient-to-r from-petrol-50 to-white p-4 hover:border-petrol-300 hover:shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+      >
+        <div className="flex items-center gap-3">
+          <div className="shrink-0 w-10 h-10 rounded-lg bg-petrol-100 flex items-center justify-center">
+            <svg className="w-5 h-5 text-petrol-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="font-semibold text-gray-900">Geführte Bestandsaufnahme</span>
+              <Badge tone="petrol" dot>Neu</Badge>
+            </div>
+            <p className="text-sm text-gray-600 mt-0.5">
+              Sachliche Fragen statt Selbst-Benotung – das System leitet Stärken, Lücken und
+              passende Vorlagen für Sie ab.
+            </p>
+          </div>
+          <svg className="w-5 h-5 text-petrol-400 group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </Link>
+
       {/* Main layout: sidebar + content */}
       {/* On mobile/tablet: horizontal tab strip on top, content below */}
       {/* On desktop (lg+): sidebar left, content right */}

@@ -1,0 +1,535 @@
+# =============================================================================
+# QB1-Intake — Teil 1a (Ambulante Pflegedienste): objektive Bestandsaufnahme
+# =============================================================================
+# Inhaltsquelle: docs/redesign-plan/qb1.md (fachlicher Plan, TEIL 1a — QB1).
+# Experten-Review: docs/redesign-plan/20-experten-review.md, Punkt 1 = GO:
+#   QB1 prüft offenkundige Risiken OHNE gesonderte Assessmentschritte —
+#   KEINE klinischen Skalen (STRATIFY/Morse, Braden/Norton, MNA/MUST, NRS/BESD)
+#   als Pflicht. "Fachhandeln >= Doku-Vollständigkeit": mündlich reagiert, aber
+#   nicht dokumentiert -> signal "teil", NICHT "offen".
+#
+# Bindung: Die intake-Fragen hängen an checklist_items.item_code der AKTIVEN
+# 1a-Katalogversion (qpr_2026_teil_1a_2026_2.yaml). Diese amtlich gefasste
+# Struktur hat in QB1 genau 9 Items (3 QA-Aspekte):
+#   QB1.1  Aufnahmemanagement            -> QB1.1.1 / QB1.1.2 / QB1.1.3
+#   QB1.2  Risiken und Gefahren          -> QB1.2.1 / QB1.2.2 / QB1.2.3 / QB1.2.4
+#   QB1.3  Destabilisierung              -> QB1.3.1 / QB1.3.2
+# Der qb1.md-Plan ist auf die ältere 17-Item-Seed-Gliederung geschrieben
+# (QB1.1.x / QB1.2.x / QB1.3.x / QB1.4.x). Sein Inhalt (objektive Frage +
+# fragenspezifische Optionen + Aktionen) ist hier TREU auf die aktiven 9
+# Item-Codes der amtlichen 3-QA-Struktur abgebildet.
+#
+# signal-Werte: stark | teil | offen | nz   (= A/B/C/D-Mapping aus qb1.md §0)
+# action.kind:  dokument:<template_id> | prozess:<Hinweis> | nachweis:<was>
+#   dokument-targets sind gegen document_generator.REGISTRY geprüft.
+# =============================================================================
+
+pruefteil: "1a"
+
+items:
+  # ===========================================================================
+  # QA 1.1 — Aufnahmemanagement
+  # ===========================================================================
+
+  - item_code: "QB1.1.1"
+    # qb1.md QB1.1.1 (Strukturierte Aufnahme) — strukturierte Informations-
+    # sammlung inkl. Ressourcen/Fähigkeiten. Relevanz nur scharf bei
+    # Aufnahme/KH-Aufenthalt < 6 Monate (amtl. Filter QA 1.1).
+    questions:
+      - question_key: "sammlung"
+        prompt: "Wie sammeln Sie bei einer neuen versorgten Person die pflegerelevanten Informationen?"
+        help_text: "Amtlich geprüft wird ein strukturiertes Vorgehen — kein bestimmtes Formular vorgeschrieben (Strukturmodell „kann“, nicht „muss“). Nur relevant bei Aufnahme oder Krankenhausaufenthalt in den letzten 6 Monaten."
+        input_kind: "single"
+        fact_key: "qb1_aufnahme_systematik"
+        options:
+          - option_key: "fester_bogen"
+            label: "Mit einem festen Aufnahme-/Anamnesebogen (z. B. Strukturmodell SIS)"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Aufnahme-/Anamnesebogen (ausgefülltes Muster)"
+          - option_key: "eigenes_formular"
+            label: "Mit eigenem Formular, aber ohne festen Aufbau"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "aufnahmebogen"
+              - kind: "dokument"
+                target: "pflegeanamnese"
+          - option_key: "frei_notiert"
+            label: "Informationen werden frei im Verlauf notiert"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "aufnahmebogen"
+              - kind: "prozess"
+                target: "Aufnahme-Routine als Standard festlegen"
+          - option_key: "kein_vorgehen"
+            label: "Noch kein festes Vorgehen"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "aufnahmebogen"
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Kurzanleitung Erstaufnahme"
+      - question_key: "ressourcen"
+        prompt: "Erfassen Sie dabei auch Ressourcen und Fähigkeiten — nicht nur Defizite?"
+        help_text: "Amtl. Leitfrage 1.1.1: individuelle pflegerelevante Einschränkungen, Ressourcen UND Fähigkeiten."
+        input_kind: "single"
+        fact_key: "qb1_ressourcen_erfasst"
+        options:
+          - option_key: "ja_vorgesehen"
+            label: "Ja, im Formular/Bogen ausdrücklich vorgesehen"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Ressourcen-/Fähigkeitenteil im Aufnahmebogen"
+          - option_key: "teils"
+            label: "Teils — eher unsystematisch festgehalten"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+          - option_key: "nein"
+            label: "Nein, wir erfassen vor allem Defizite/Bedarfe"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Ressourcen/Fähigkeiten fest in die Aufnahme aufnehmen"
+
+  - item_code: "QB1.1.2"
+    # Aktives Item QB1.1.2 = amtl. Leitfrage 1.1.2 (Person/An- und Zugehörige zu
+    # ihrer Sichtweise befragt + Perspektive in die Planung). Bündelt qb1.md
+    # QB1.1.3 (Wünsche/Gewohnheiten/Präferenzen) + QB1.4.3 (Partizipation).
+    questions:
+      - question_key: "praeferenzen"
+        prompt: "Wie halten Sie die persönlichen Wünsche, Gewohnheiten und Vorlieben der versorgten Person fest?"
+        help_text: "Kern ist Partizipation: Person konnte ihre Wünsche äußern und die Perspektive floss in die Planung ein — nicht bloße Formularvollständigkeit (QPR 1a, Personenzentrierung 2026)."
+        input_kind: "single"
+        fact_key: "qb1_praeferenzen_dok"
+        options:
+          - option_key: "biographieteil"
+            label: "Eigener Biographie-/Präferenzteil im Anamnesebogen, regelmäßig ergänzt"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Biographie-/Präferenzbogen"
+          - option_key: "bei_aufnahme"
+            label: "Erfasst bei Aufnahme, danach selten aktualisiert"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Präferenzen bei Planungs-Updates mitführen"
+          - option_key: "einzelne_notizen"
+            label: "Nur einzelne Notizen im Verlauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+          - option_key: "nicht_systematisch"
+            label: "Noch nicht systematisch"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "dokument"
+                target: "stammblatt"
+      - question_key: "partizipation"
+        prompt: "Wie stellen Sie sicher, dass die versorgte Person bei ihrer Planung mitredet?"
+        help_text: "Amtl. Leitfrage 1.1.2 — aktive Beteiligung der Person/Bezugsperson an der Versorgungsplanung."
+        input_kind: "single"
+        fact_key: "qb1_partizipation"
+        options:
+          - option_key: "besprochen_unterschrieben"
+            label: "Planung wird mit der Person besprochen und unterschrieben"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Unterschrift/Gesprächsvermerk in der Pflegeplanung"
+          - option_key: "erfragt_nicht_dok"
+            label: "Wünsche werden erfragt, die Beteiligung aber nicht dokumentiert"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "pflegeplanung"
+              - kind: "prozess"
+                target: "Beteiligung der Person dokumentieren"
+          - option_key: "intern"
+            label: "Planung erfolgt überwiegend intern"
+            signal: "offen"
+            actions:
+              - kind: "prozess"
+                target: "Person/Bezugsperson aktiv in die Planung einbinden"
+          - option_key: "kein_ablauf"
+            label: "Noch kein fester Ablauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Partizipations-Routine etablieren"
+
+  - item_code: "QB1.1.3"
+    # Aktives Item QB1.1.3 = amtl. Leitfrage 1.1.3 (1a-Spezifikum): weitergehende
+    # pflegerelevante Infos (Medikation, Behandlungsverläufe, andere Beteiligte).
+    # = qb1.md QB1.1.2 (Vorbefunde/Arztberichte/Entlassdokumente).
+    questions:
+      - question_key: "vorinfos"
+        prompt: "Woher beziehen Sie bei Aufnahme/Übernahme die medizinischen Vorinformationen (Diagnosen, Medikation, KH-Entlassbrief)?"
+        help_text: "Amtl. zählt, ob der Dienst die Infos erhoben hat — kein „Bringschuld der Person“-Framing. Relevanz an das 6-Monats-Fenster gekoppelt."
+        input_kind: "single"
+        fact_key: "qb1_vorinfos_quelle"
+        options:
+          - option_key: "aktiv_eingeholt"
+            label: "Wir holen aktiv Arztbrief/Medikationsplan/Überleitbogen ein und legen ihn ab"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Überleitbogen/Entlassbrief in der Akte"
+          - option_key: "mitgebracht"
+            label: "Wir übernehmen, was Angehörige/Person mitbringen"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "arzt_kommunikationsblatt"
+              - kind: "prozess"
+                target: "Checkliste „benötigte Vorbefunde“"
+          - option_key: "muendlich"
+            label: "Wir erfragen mündlich, dokumentieren aber selten"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "arzt_kommunikationsblatt"
+              - kind: "prozess"
+                target: "Routine zur Vorbefund-Anforderung"
+          - option_key: "selten"
+            label: "Trifft selten zu (kaum Übernahmen/KH-Fälle)"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+
+  # ===========================================================================
+  # QA 1.2 — Erfassung von und Reaktion auf Risiken und Gefahren
+  # (offenkundig, OHNE gesonderte Assessmentschritte; keine klinischen Skalen)
+  # ===========================================================================
+
+  - item_code: "QB1.2.1"
+    # Aktives Item QB1.2.1 = amtl. Leitfrage 1.2.1 "offenkundige Risiken erkannt?".
+    # Bündelt das ERKENNEN aus qb1.md QB1.2.1 (Sturz), QB1.2.2 (Dekubitus/Haut)
+    # und QB1.2.3 (Mangelernährung/Dehydration). Skalen NICHT verlangt.
+    questions:
+      - question_key: "sturz"
+        prompt: "Wie gehen Sie mit einem erkennbaren Sturzrisiko um (z. B. unsicherer Gang, Stolperfallen in der Wohnung)?"
+        help_text: "Geprüft wird offenkundig — ohne gesonderte Assessmentschritte. Ein Risiko-Sammelbogen ist optionaler Stärke-Beleg, nie Pflicht."
+        input_kind: "single"
+        fact_key: "qb1_sturzrisiko_umgang"
+        options:
+          - option_key: "erkennen_anpassen"
+            label: "Wir erkennen es, halten es fest und passen Maßnahmen/Beratung an"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Eintrag in der Planung + Beratungsvermerk"
+          - option_key: "muendlich_knapp"
+            label: "Wir erkennen und besprechen es mündlich, dokumentieren aber knapp"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+          - option_key: "sammelbogen"
+            label: "Wir nutzen einen Risiko-Sammelbogen"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "risikoassessment_bogen (ausgefüllt)"
+          - option_key: "kein_vorgehen"
+            label: "Wir haben dafür noch kein festes Vorgehen"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "risikoassessment_bogen"
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+              - kind: "prozess"
+                target: "Verfahrensregel „offenkundige Risiken“"
+      - question_key: "haut"
+        prompt: "Wie reagieren Sie, wenn Ihnen ein erhöhtes Dekubitusrisiko auffällt (z. B. Hautrötung, Immobilität, Bettlägerigkeit)?"
+        help_text: "Auffälliger Hautzustand / Dekubitusgefahr ist amtlich ein offenkundiges gesundheitsbedingtes Risiko (QPR 1a). Die Prophylaxe-Durchführung selbst ist QB3.2."
+        input_kind: "single"
+        fact_key: "qb1_hautrisiko_umgang"
+        options:
+          - option_key: "erkennen_arzt"
+            label: "Erkennen, dokumentieren, Maßnahmen/Beratung anpassen, ggf. Arzt einbeziehen"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Hautbefund-/Verlaufseintrag + Arztinfo"
+          - option_key: "muendlich_weiter"
+            label: "Erkennen und mündlich an Pflegefachkraft/Arzt weitergeben"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "hautbefund_verlaufsbogen"
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+          - option_key: "beobachtungsbogen"
+            label: "Wir nutzen einen Hautbeobachtungs-/Risikobogen"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "hautbefund_verlaufsbogen"
+          - option_key: "kein_vorgehen"
+            label: "Noch kein festes Vorgehen"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "risikoassessment_bogen"
+              - kind: "prozess"
+                target: "Verfahrensregel Hautbeobachtung"
+      - question_key: "ernaehrung"
+        prompt: "Wie gehen Sie mit Anzeichen für Mangelernährung oder zu wenig Trinken um (z. B. Gewichtsverlust, kaum Essen/Trinken im Haushalt)?"
+        help_text: "Ernährungsprobleme sind amtlich ein offenkundiges Beispiel. A-Fall auch dann, wenn der Dienst beraten hat, die Person aber keine Konsequenz zieht."
+        input_kind: "single"
+        fact_key: "qb1_ernaehrungsrisiko_umgang"
+        options:
+          - option_key: "erkennen_beraten"
+            label: "Erkennen, festhalten, Person/Angehörige beraten, ggf. Arzt/Pflegedienst informieren"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Beratungs-/Kommunikationsvermerk"
+          - option_key: "muendlich_knapp"
+            label: "Erkennen und mündlich weitergeben, knappe Doku"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+          - option_key: "strukturiert"
+            label: "Wir erfassen Gewicht/Trinkmenge strukturiert"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Gewichts-/Trinkverlauf"
+          - option_key: "kein_vorgehen"
+            label: "Noch kein festes Vorgehen"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+              - kind: "prozess"
+                target: "Routine „Ernährung/Flüssigkeit beobachten“"
+
+  - item_code: "QB1.2.2"
+    # Aktives Item QB1.2.2 = amtl. Leitfrage 1.2.2 "Risiken in der Maßnahmenplanung
+    # berücksichtigt?". Das ist qb1.md QB1.2.5 — die ZENTRALE Routine-Frage
+    # (Score-Träger), die das REAGIEREN auf erkannte Risiken abbildet.
+    questions:
+      - question_key: "reaktion"
+        prompt: "Wenn Sie ein Risiko bemerken — was passiert dann konkret?"
+        help_text: "Mehrfachauswahl. Score-Träger von QA 1.2 (Berücksichtigung in der Planung). Mündliche Reaktion ohne Verankerung = „teil“, nicht „offen“ (Fachhandeln >= Doku)."
+        input_kind: "multi"
+        fact_key: "qb1_risiko_routine"
+        options:
+          - option_key: "in_planung"
+            label: "Es fließt als Maßnahme in die Pflegeplanung ein"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Maßnahmeneintrag in der pflegeplanung"
+          - option_key: "beraten"
+            label: "Person/Angehörige werden aufgeklärt und beraten"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "beratungsprotokoll_risiken"
+          - option_key: "team_muendlich"
+            label: "Es wird im Team mündlich besprochen, aber nicht in der Planung verankert"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "pflegeplanung"
+              - kind: "prozess"
+                target: "Risiken→Maßnahme-Verknüpfung als Standard"
+          - option_key: "unverbunden"
+            label: "Es bleibt meist unverbunden / kein fester Ablauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeplanung"
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+              - kind: "prozess"
+                target: "Verfahrensregel „Risiko→Maßnahme→Beratung“"
+
+  - item_code: "QB1.2.3"
+    # Aktives Item QB1.2.3 = amtl. Leitfrage 1.2.3 "auf Risiken hingewiesen?".
+    # = das AUFZEIGEN aus qb1.md QB1.3.3 (Angehörige/Hausärzte informieren),
+    # hier auf das Hinweisen ggü. Person/An- und Zugehörigen fokussiert.
+    questions:
+      - question_key: "hinweis"
+        prompt: "Wie weisen Sie die versorgte Person bzw. Angehörige auf erkannte Risiken und Gefahren hin?"
+        help_text: "Amtl. „Aufzeigen“. A gilt auch, wenn informiert wurde, die Person aber keine Konsequenz zog. Doku-Lücke bei nachweislichem Hinweis = „teil“."
+        input_kind: "single"
+        fact_key: "qb1_risiko_hinweis"
+        options:
+          - option_key: "fester_weg"
+            label: "Fester Weg, dokumentiert (wer/wann/was wurde aufgezeigt)"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "angehoerigen_kommunikationsprotokoll"
+          - option_key: "zuverlaessig_selten_dok"
+            label: "Wir weisen zuverlässig hin, dokumentieren aber selten"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+          - option_key: "ausnahmefall"
+            label: "Nur in Ausnahmefällen"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+              - kind: "prozess"
+                target: "Hinweispflichten festlegen"
+          - option_key: "kein_ablauf"
+            label: "Kein fester Ablauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "angehoerigen_kommunikationsprotokoll"
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+
+  - item_code: "QB1.2.4"
+    # Aktives Item QB1.2.4 = amtl. Leitfrage 1.2.4 (1a-Spezifikum) "zu
+    # Vermeidungsmöglichkeiten beraten?". = der BERATEN-Anteil aus qb1.md
+    # QB1.2.5/QB1.3.3. (Hinweis qb1.md: Schmerz ist KEIN eigenständiges QB1-
+    # Risiko -> bewusst NICHT als eigenes Item modelliert; Score QB3.3.)
+    questions:
+      - question_key: "beratung"
+        prompt: "Wie beraten Sie die versorgte Person bzw. Angehörige zu konkreten Vermeidungs- und Schutzmaßnahmen?"
+        help_text: "Amtl. Leitfrage 1.2.4: Beratung zu Vermeidungsmöglichkeiten im Rahmen der eigenen Möglichkeiten. Mündliche Beratung ohne Doku = „teil“."
+        input_kind: "single"
+        fact_key: "qb1_vermeidung_beratung"
+        options:
+          - option_key: "dokumentiert"
+            label: "Wir beraten konkret zu Schutzmaßnahmen und dokumentieren das"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "beratungsprotokoll_risiken"
+          - option_key: "muendlich"
+            label: "Wir beraten mündlich, dokumentieren aber knapp"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+          - option_key: "anlassbezogen"
+            label: "Nur anlassbezogen, ohne festen Ablauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+              - kind: "prozess"
+                target: "Beratung zu Vermeidungsmöglichkeiten als Standard"
+          - option_key: "kein_vorgehen"
+            label: "Noch kein festes Vorgehen zur Beratung"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+              - kind: "prozess"
+                target: "Verfahrensregel „Aufzeigen → Beraten“"
+
+  # ===========================================================================
+  # QA 1.3 — Erfassung von und Reaktion auf Anzeichen einer Destabilisierung
+  # (schleichende Destabilisierung der Versorgungssituation)
+  # ===========================================================================
+
+  - item_code: "QB1.3.1"
+    # Aktives Item QB1.3.1 = amtl. Leitfrage 1.3.1 "Anzeichen einer
+    # Destabilisierung erkannt?". = qb1.md QB1.3.2 (zeitnah reagieren) +
+    # Erkennen-Anteil. qb1.md QB1.3.1 (akuter med. Notfall) ist fachlich QB5 —
+    # hier auf die amtl. schleichende Destabilisierung fokussiert.
+    questions:
+      - question_key: "erkennen_reagieren"
+        prompt: "Wie nehmen Sie wahr und wie halten Sie fest, wenn sich bei einer versorgten Person die Situation verändert oder destabilisiert (z. B. Überforderung des Hilfenetzes, nachlassende Selbstpflege)?"
+        help_text: "Amtl. zielt QA 1.3 auf die schleichende Destabilisierung der Versorgungssituation. Relevant ist, DASS reagiert wurde — eine Doku-Lücke allein ist „teil“, nicht „offen“."
+        input_kind: "single"
+        fact_key: "qb1_destabilisierung_erkennen"
+        options:
+          - option_key: "strukturiert"
+            label: "Strukturierte Verlaufs-/Berichtsdoku mit Datum und Maßnahme"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Verlaufseintrag mit Datum und Maßnahme"
+          - option_key: "zuverlaessig_knapp"
+            label: "Wir reagieren zuverlässig, dokumentieren aber knapp"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+              - kind: "prozess"
+                target: "Verlaufseintrag bei jeder Reaktion"
+          - option_key: "muendlich"
+            label: "Reaktion vor allem mündlich/telefonisch"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "arzt_kommunikationsblatt"
+          - option_key: "kein_ablauf"
+            label: "Kein fester Ablauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "beratungsprotokoll_risiken"
+              - kind: "prozess"
+                target: "Verlaufsdoku-Standard festlegen"
+
+  - item_code: "QB1.3.2"
+    # Aktives Item QB1.3.2 = amtl. Leitfrage 1.3.2 "im Gespräch auf Anzeichen
+    # hingewiesen + Möglichkeiten des Gegensteuerns aufgezeigt?".
+    # = qb1.md QB1.3.3 (Angehörige/Hausärzte informieren).
+    questions:
+      - question_key: "information"
+        prompt: "Wie informieren Sie Angehörige bzw. Hausarzt und zeigen Möglichkeiten des Gegensteuerns auf, wenn sich die Versorgungssituation zu verschlechtern droht?"
+        help_text: "Amtl. „Aufzeigen von Möglichkeiten des Gegensteuerns“. A gilt auch bei erkannten Anzeichen samt Hinweis/Angebot ohne Konsequenz durch die Person."
+        input_kind: "single"
+        fact_key: "qb1_destabilisierung_aufzeigen"
+        options:
+          - option_key: "fester_weg"
+            label: "Fester Kommunikationsweg, dokumentiert (wer/wann/was)"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "angehoerigen_kommunikationsprotokoll"
+          - option_key: "zuverlaessig_selten_dok"
+            label: "Wir informieren zuverlässig, dokumentieren aber selten"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "angehoerigen_kommunikationsprotokoll"
+          - option_key: "ausnahmefall"
+            label: "Nur in Ausnahmefällen"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "arzt_kommunikationsblatt"
+              - kind: "prozess"
+                target: "Informationspflichten festlegen"
+          - option_key: "kein_ablauf"
+            label: "Kein fester Ablauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "angehoerigen_kommunikationsprotokoll"
+              - kind: "dokument"
+                target: "arzt_kommunikationsblatt"

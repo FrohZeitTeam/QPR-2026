@@ -139,3 +139,24 @@ def test_derive_alles_stark_gruen_keine_massnahmen():
     assert res.overall_ampel == "gruen"
     assert res.massnahmen == []
     assert len(res.staerken) == 2
+
+
+# ── signal_to_legacy_status (write-through-Brücke, für künftigen Cutover) ──────
+
+def test_signal_to_legacy_abcd():
+    assert eng.signal_to_legacy_status(eng.STARK, "ABCD") == "A"
+    assert eng.signal_to_legacy_status(eng.TEIL, "ABCD") == "B"
+    assert eng.signal_to_legacy_status(eng.OFFEN, "ABCD") == "C"
+    assert eng.signal_to_legacy_status(eng.NZ, "ABCD") == "entfaellt"
+
+
+def test_signal_to_legacy_binaer_konservativ():
+    # binär kennt kein teilweise → teil & offen werten beide als nein (nicht „ja").
+    assert eng.signal_to_legacy_status(eng.STARK, "binaer") == "ja"
+    assert eng.signal_to_legacy_status(eng.TEIL, "binaer") == "nein"
+    assert eng.signal_to_legacy_status(eng.OFFEN, "binaer") == "nein"
+    assert eng.signal_to_legacy_status(eng.NZ, "binaer") == "tnz"
+
+
+def test_signal_to_legacy_unknown_typ_falls_back_to_abcd():
+    assert eng.signal_to_legacy_status(eng.STARK, "irgendwas") == "A"

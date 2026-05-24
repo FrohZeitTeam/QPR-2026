@@ -1,0 +1,587 @@
+# =============================================================================
+# QB3 Intake-Inhalt (Teil 1a) — Teil 1a: ärztlich verordnete Maßnahmen + AKI/pHKP
+# =============================================================================
+# Objektive Bestandsaufnahme (Redesign) je aktivem 1a-checklist_item. Schema
+# identisch zu allen QB-Intake-Agenten (pruefteil/qb/items[...].questions[...]).
+#
+# item_codes folgen dem AKTIVEN Katalog qpr_2026_teil_1a_2026_2.yaml:
+#   QB3.1.x = Häusliche Krankenpflege (HKP) je verordneter Maßnahme
+#   QB3.2.x = Außerklinische Intensivpflege (AKI, § 37c SGB V)
+#   QB3.3.x = Psychiatrische häusliche Krankenpflege (pHKP, HKP-RL Nr. 27a)
+#
+# LEISTUNGS-GATING (das Besondere von QB3 — die Frage erscheint nur, wenn der
+# Dienst die Leistung erbringt):
+#   - QB3.1.* gegatet über fact_key `leistung.hkp`   → Grundpflege-Dienste ohne
+#             Behandlungspflege wählen "erbringen wir nicht" (Signal nz) und
+#             sehen keine HKP-Lücken.
+#   - QB3.2.* gegatet über fact_key `leistung.aki`   → nur AKI-Anbieter.
+#   - QB3.3.* gegatet über fact_key `leistung.phkp`  → nur pHKP-Anbieter.
+# Jede Lücke-Option ist neutral formuliert und trägt eine Folge-Aktion
+# (dokument/prozess/nachweis). dokument-targets sind IDs aus
+# app/services/document_generator.py REGISTRY.
+#
+# WICHTIGE FACHLICHE KORREKTUR (docs/redesign-plan/20-experten-review.md, Punkt 3c):
+#   AKI-Potenzialerhebung (Beatmungsentwöhnungs-/Dekanülierungspotenzial,
+#   Muster 62A) = REGELINTERVALL ALLE 6 MONATE; jährlich NUR bei dokumentiertem
+#   Negativbefund; vollständiger Verzicht erst nach 2x negativer Erhebung in Folge
+#   über >= 2 Jahre. KEINE pauschale "2-Jahres-Ausnahme" (so im qb3.md-Plan noch
+#   falsch verkürzt) — hier in der korrigierten Fassung umgesetzt.
+# =============================================================================
+
+pruefteil: "1a"
+qb: "QB3"
+items:
+
+  # ===========================================================================
+  # QB3.1 — Häusliche Krankenpflege (HKP) je verordneter Maßnahme
+  # Gating: leistung.hkp (Behandlungspflege ja/nein)
+  # ===========================================================================
+  - item_code: "QB3.1.1"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass jede von Ihnen erbrachte Behandlungspflege-Maßnahme durch eine aktuelle ärztliche An-/Verordnung gedeckt ist?"
+        input_kind: "single"
+        fact_key: "leistung.hkp"
+        required: true
+        options:
+          - option_key: "verordnungsabgleich"
+            label: "Jede Maßnahme wird vor Durchführung gegen die aktuelle ärztliche Verordnung abgeglichen; Verordnungen sind je Person abgelegt."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Verordnungsablage je Person mit Abgleichvermerk"}
+          - option_key: "abgelegt_kein_abgleich"
+            label: "Verordnungen liegen vor, der Abgleich Maßnahme<->Verordnung ist aber nicht durchgängig dokumentiert."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "behandlungspflege_leistungsnachweis"}
+              - {kind: prozess, target: "Abgleich Maßnahme<->Verordnung bei jeder Änderung dokumentieren"}
+          - option_key: "muendlich_folgt"
+            label: "Durchführung teils nach mündlicher/telefonischer Anordnung, schriftliche Verordnung wird nachgefordert."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "arzt_kommunikationsblatt"}
+              - {kind: prozess, target: "Telefon-/Mündlich-Anordnung schriftlich binnen Frist nachfordern"}
+          - option_key: "nz_keine_hkp"
+            label: "Wir erbringen keine ärztlich verordnete Behandlungspflege (nur Grundpflege/Betreuung)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.1.2"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie ist die bedarfsorientierte Kommunikation mit dem verordnenden Arzt geregelt (z. B. bei gesundheitlichen Veränderungen, vor Ablauf der Verordnung, bei unklarer Verordnung)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "log_je_person"
+            label: "Laufendes Arzt-Kommunikationslog je Person mit festen Anlässen (Veränderung, Folgeverordnung, Rückfrage)."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "hkp_kommunikationslog mit Eintrag"}
+          - option_key: "anlassbezogen"
+            label: "Rückmeldung erfolgt anlassbezogen, aber ohne strukturierten Nachweis."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "hkp_kommunikationslog"}
+          - option_key: "kein_weg"
+            label: "Es gibt keinen festgelegten Kommunikationsweg zum Arzt."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "arzt_kommunikationsblatt"}
+              - {kind: prozess, target: "Arzt-Rückmeldeweg und Anlässe festlegen"}
+          - option_key: "nz_keine_hkp"
+            label: "Wir erbringen keine ärztlich verordnete Behandlungspflege."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.1.3"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass die vertraglich definierten Qualifikationsanforderungen (§ 132a Abs. 4 SGB V) bei der Maßnahmendurchführung eingehalten werden?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "matrix_tourenbindung"
+            label: "Qualifikationen sind in einer Matrix geführt; Maßnahmen werden über den Tourenplan an qualifizierte Kräfte gebunden."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "qualifikationsmatrix"}
+          - option_key: "pfk_unsystematisch"
+            label: "Nur examinierte Fachkräfte führen die Maßnahmen durch, die Qualifikation ist aber nicht systematisch hinterlegt."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+          - option_key: "nicht_geregelt"
+            label: "Die Zuordnung Maßnahme<->Qualifikation ist nicht klar geregelt."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+              - {kind: prozess, target: "Tätigkeit im Tourenplan an Qualifikation binden"}
+          - option_key: "nz_keine_hkp"
+            label: "Wir erbringen keine ärztlich verordnete Behandlungspflege."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.1.4"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass die einzelne Maßnahme dem aktuellen Stand des Wissens entspricht und ihre Durchführung belegt wird (erweiterte Versorgungsverantwortung § 37 Abs. 8 SGB V)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "leitlinie_nachweis"
+            label: "Durchführung erfolgt nach hinterlegten Leitlinien/Standards je Maßnahme und wird je Einsatz abgezeichnet."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "leitlinien_checkliste_hkp"}
+          - option_key: "doku_unsystematisch"
+            label: "Maßnahmen werden durchgeführt und dokumentiert, eine leitlinienbezogene Grundlage ist aber nicht hinterlegt."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "leitlinien_checkliste_hkp"}
+              - {kind: dokument, target: "behandlungspflege_leistungsnachweis"}
+          - option_key: "nur_erledigt"
+            label: "Es wird nur 'erledigt' vermerkt, ohne fachliche Grundlage/Standard."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "leitlinien_checkliste_hkp"}
+              - {kind: prozess, target: "Maßnahmenspezifische Standards/Leitlinien einführen"}
+          - option_key: "nz_keine_hkp"
+            label: "Wir erbringen keine ärztlich verordnete Behandlungspflege."
+            signal: "nz"
+            is_default_nz: true
+
+  # ===========================================================================
+  # QB3.2 — Außerklinische Intensivpflege (AKI, § 37c SGB V)
+  # Gating: leistung.aki
+  # ===========================================================================
+  - item_code: "QB3.2.1"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie dokumentieren Sie bei AKI-Versorgten die sachgerechte Aufnahme/Übernahme inkl. Beatmungs-/Trachealkanülen-Status und Aufnahme-/Übernahmeinformationen?"
+        input_kind: "single"
+        fact_key: "leistung.aki"
+        required: false
+        options:
+          - option_key: "strukturierte_aufnahme"
+            label: "Strukturierte AKI-Aufnahme je Person mit Beatmungsparametern und übernommenen Informationen."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "aki_aufnahmedokumentation"}
+          - option_key: "aufnahme_lueckig"
+            label: "Aufnahme wird dokumentiert, aber nicht in einer eigenen AKI-Struktur (Parameter teils im Pflegebericht)."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "aki_aufnahmedokumentation"}
+          - option_key: "keine_struktur"
+            label: "Es gibt keine eigene AKI-Aufnahmestruktur."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "aki_aufnahmedokumentation"}
+              - {kind: prozess, target: "AKI-Aufnahmestandard einführen"}
+          - option_key: "nz_keine_aki"
+            label: "Wir erbringen keine außerklinische Intensivpflege (AKI)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.2.2"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie reagieren Sie bei AKI-Versorgten auf Gefährdungen und wie ist die Notfallvorbereitung geregelt (z. B. Kanülen-/Beatmungszwischenfall, Stromausfall, Erschöpfung beim Weaning)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "aki_notfallplan"
+            label: "Personenspezifischer AKI-Risiko-/Notfallplan inkl. Geräte-Backup und Sofortmaßnahmen."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "aki_risikoplan"}
+          - option_key: "allgemein"
+            label: "Es gibt einen allgemeinen Notfallplan, aber ohne AKI-Spezifika."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "aki_risikoplan"}
+          - option_key: "kein_konzept"
+            label: "Es gibt kein AKI-Notfallkonzept."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "aki_risikoplan"}
+              - {kind: dokument, target: "notfallplan"}
+          - option_key: "nz_keine_aki"
+            label: "Wir erbringen keine außerklinische Intensivpflege (AKI)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.2.3"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass die AKI verordnungsgemäß erbracht wird (Therapieziele, Vitalparameter) und das Beatmungsentwöhnungs-/Dekanülierungspotenzial regelhaft erhoben wird?"
+        help_text: "Die Potenzialerhebung (Muster 62A) ist grundsätzlich alle 6 Monate durchzuführen; jährlich nur bei dokumentiertem Negativbefund; ein vollständiger Verzicht ist erst nach 2x negativer Erhebung in Folge über mindestens 2 Jahre zulässig."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "verordnungstreu_62a_6monate"
+            label: "Erbringung gemäß Verordnung; Potenzialerhebung (Muster 62A) erfolgt im 6-Monats-Regelintervall, jährlich nur bei dokumentiertem Negativbefund."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "aki_aufnahmedokumentation"}
+          - option_key: "potenzial_unsystematisch"
+            label: "Erbringung erfolgt verordnungsgemäß, die Potenzialerhebung wird aber nicht systematisch im 6-Monats-Intervall festgehalten."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "aki_aufnahmedokumentation"}
+              - {kind: prozess, target: "Potenzialerhebung (Muster 62A) alle 6 Monate; jährlich nur bei dokumentiertem Negativbefund"}
+          - option_key: "keine_potenzialerhebung"
+            label: "Eine regelmäßige Potenzialerhebung findet nicht statt."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "aki_aufnahmedokumentation"}
+              - {kind: prozess, target: "6-Monats-Potenzialerhebung (Muster 62A) etablieren"}
+          - option_key: "nz_keine_aki"
+            label: "Wir erbringen keine außerklinische Intensivpflege (AKI)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.2.4"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie ist die regelmäßige Kommunikation mit dem Arzt in der AKI organisiert?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "log_regelmaessig"
+            label: "Regelmäßige, dokumentierte Arzt-Kommunikation über ein laufendes Log je Person."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "hkp_kommunikationslog"}
+          - option_key: "anlassbezogen"
+            label: "Kommunikation erfolgt anlassbezogen, ohne strukturierten Nachweis."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "hkp_kommunikationslog"}
+          - option_key: "kein_weg"
+            label: "Es gibt keinen festgelegten Kommunikationsweg zum Arzt."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "arzt_kommunikationsblatt"}
+              - {kind: prozess, target: "Regelmäßigen Arzt-Rückmeldeweg festlegen"}
+          - option_key: "nz_keine_aki"
+            label: "Wir erbringen keine außerklinische Intensivpflege (AKI)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.2.5"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass die AKI-Leistungserbringung mit den vertraglichen Vereinbarungen (§ 132l Abs. 5 SGB V) übereinstimmt?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "vertrag_abgeglichen"
+            label: "Leistungserbringung wird gegen den Versorgungsvertrag und dessen Voraussetzungen abgeglichen und belegt."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Vertrag § 132l Abs. 5 SGB V mit Abgleich"}
+          - option_key: "vertrag_unsystematisch"
+            label: "Vertrag liegt vor, ein systematischer Abgleich der Erbringung erfolgt aber nicht."
+            signal: "teil"
+            actions:
+              - {kind: prozess, target: "Leistungserbringung gegen § 132l-Vertragsvoraussetzungen abgleichen"}
+          - option_key: "kein_abgleich"
+            label: "Ein Abgleich mit den Vertragsvoraussetzungen findet nicht statt."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+              - {kind: prozess, target: "Vertragskonformität § 132l regelmäßig prüfen"}
+          - option_key: "nz_keine_aki"
+            label: "Wir erbringen keine außerklinische Intensivpflege (AKI)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.2.6"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass die AKI-Durchführung dem aktuellen Stand des Wissens entspricht (z. B. Tracheostoma-/Kanülenmanagement, Beatmungsgeräte, Notfallmanagement, MPBetreibV)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "qualifiziert_belegt"
+            label: "Eingesetzte Kräfte sind entsprechend qualifiziert (in Matrix belegt); Geräteeinweisung/MPBetreibV beachtet."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "qualifikationsmatrix"}
+          - option_key: "qualifikation_unsystematisch"
+            label: "Qualifikation ist vorhanden, aber nicht systematisch hinterlegt."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+          - option_key: "nicht_geregelt"
+            label: "Qualifikations-/Geräteanforderungen sind nicht klar geregelt."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+          - option_key: "nz_keine_aki"
+            label: "Wir erbringen keine außerklinische Intensivpflege (AKI)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.2.7"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie informieren und schulen Sie bei AKI-Versorgten die An- und Zugehörigen (Geräte-/Notfallhandling) und wie belegen Sie das?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "einweisung_unterschrift"
+            label: "Dokumentierte Geräte-/Notfalleinweisung der Angehörigen mit Unterschrift."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "aki_angehoerigen_schulungsnachweis"}
+          - option_key: "muendlich"
+            label: "Einweisung erfolgt mündlich, aber ohne Nachweis."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "aki_angehoerigen_schulungsnachweis"}
+          - option_key: "keine_einweisung"
+            label: "Es gibt keine strukturierte Angehörigeneinweisung."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "aki_angehoerigen_schulungsnachweis"}
+              - {kind: prozess, target: "Einweisungsstandard für Angehörige/Assistenz festlegen"}
+          - option_key: "nz_keine_aki"
+            label: "Wir erbringen keine außerklinische Intensivpflege (AKI)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.2.8"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass die AKI-Maßnahmen bedarfsgerecht (an den tatsächlichen intensivpflegerischen Bedarf angepasst) sind?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "planung_aktuell"
+            label: "Maßnahmen-/Pflegeplanung wird laufend am aktuellen Bedarf ausgerichtet und überprüft."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "aki_aufnahmedokumentation"}
+          - option_key: "planung_statisch"
+            label: "Eine Planung besteht, wird aber nicht regelmäßig an Bedarfsänderungen angepasst."
+            signal: "teil"
+            actions:
+              - {kind: prozess, target: "Maßnahmenplanung bei Bedarfsänderung aktualisieren"}
+          - option_key: "keine_bedarfsanpassung"
+            label: "Eine bedarfsbezogene Anpassung der Maßnahmen erfolgt nicht systematisch."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "aki_risikoplan"}
+              - {kind: prozess, target: "Regelmäßige Bedarfsüberprüfung etablieren"}
+          - option_key: "nz_keine_aki"
+            label: "Wir erbringen keine außerklinische Intensivpflege (AKI)."
+            signal: "nz"
+            is_default_nz: true
+
+  # ===========================================================================
+  # QB3.3 — Psychiatrische häusliche Krankenpflege (pHKP, HKP-RL Nr. 27a)
+  # Gating: leistung.phkp
+  # ===========================================================================
+  - item_code: "QB3.3.1"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie dokumentieren Sie bei pHKP-Versorgten die sachgerechte Aufnahme/Übernahme inkl. ärztlichem Behandlungsplan, Therapiezielen und Frühwarnzeichen?"
+        input_kind: "single"
+        fact_key: "leistung.phkp"
+        required: false
+        options:
+          - option_key: "strukturierte_aufnahme"
+            label: "Strukturierte pHKP-Aufnahme mit Behandlungsplan und Frühwarnzeichen je Person."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "phkp_aufnahmedokumentation"}
+          - option_key: "aufnahme_ohne_plan"
+            label: "Aufnahme wird dokumentiert, aber ohne Behandlungsplan/Frühwarnzeichen."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "phkp_aufnahmedokumentation"}
+          - option_key: "keine_struktur"
+            label: "Es gibt keine pHKP-spezifische Aufnahmestruktur."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "phkp_aufnahmedokumentation"}
+              - {kind: prozess, target: "pHKP-Aufnahmestandard inkl. Behandlungsplan einführen"}
+          - option_key: "nz_keine_phkp"
+            label: "Wir erbringen keine psychiatrische häusliche Krankenpflege (pHKP)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.3.2"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie ist bei pHKP-Versorgten das Vorgehen in Gefährdungs- und Krisensituationen geregelt (Frühwarnzeichen, Deeskalation, Notfallkontakte)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "krisenplan"
+            label: "Personenspezifischer Krisenplan (Frühwarnzeichen/Deeskalation/Kontakte) liegt vor."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "phkp_krisenplan"}
+          - option_key: "allgemein"
+            label: "Es gibt ein allgemeines Vorgehen, aber keinen personenspezifischen Krisenplan."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "phkp_krisenplan"}
+          - option_key: "kein_plan"
+            label: "Es gibt keinen Krisenplan."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "phkp_krisenplan"}
+              - {kind: dokument, target: "notfallplan"}
+          - option_key: "nz_keine_phkp"
+            label: "Wir erbringen keine psychiatrische häusliche Krankenpflege (pHKP)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.3.3"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass die pHKP entsprechend der ärztlichen An-/Verordnung (inkl. Behandlungsplan) erbracht wird?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "plan_abgeglichen"
+            label: "Erbringung wird gegen Verordnung und Behandlungsplan abgeglichen und je Einsatz belegt."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "behandlungspflege_leistungsnachweis"}
+          - option_key: "doku_unsystematisch"
+            label: "Maßnahmen erfolgen, der Bezug zum Behandlungsplan ist aber nicht durchgängig dokumentiert."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "phkp_aufnahmedokumentation"}
+              - {kind: prozess, target: "Bezug Maßnahme<->Behandlungsplan dokumentieren"}
+          - option_key: "kein_abgleich"
+            label: "Ein Abgleich mit Verordnung/Behandlungsplan findet nicht statt."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "arzt_kommunikationsblatt"}
+              - {kind: prozess, target: "Verordnungs-/Behandlungsplanabgleich etablieren"}
+          - option_key: "nz_keine_phkp"
+            label: "Wir erbringen keine psychiatrische häusliche Krankenpflege (pHKP)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.3.4"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass die pHKP-Maßnahmen bedarfsgerecht sind und Alltagsbewältigung sowie Pflegeakzeptanz stärken (z. B. Pflegebeziehung, Tagesstruktur, psychoedukative Maßnahmen)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "bedarfsgerecht_belegt"
+            label: "Maßnahmen sind am Bedarf ausgerichtet und im Verlauf belegt (Alltags-/Kommunikationskompetenz, Tagesstruktur)."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "behandlungspflege_leistungsnachweis"}
+          - option_key: "verlauf_lueckig"
+            label: "Maßnahmen erfolgen, der Verlauf/die Wirkung wird aber nicht systematisch festgehalten."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "behandlungspflege_leistungsnachweis"}
+              - {kind: prozess, target: "Verlaufs-/Wirkungseintrag je Einsatz"}
+          - option_key: "kein_bezug"
+            label: "Ein Bezug der Maßnahmen zu Bedarf und Therapiezielen ist nicht erkennbar."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "phkp_aufnahmedokumentation"}
+              - {kind: prozess, target: "Maßnahmen an Therapiezielen ausrichten"}
+          - option_key: "nz_keine_phkp"
+            label: "Wir erbringen keine psychiatrische häusliche Krankenpflege (pHKP)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.3.5"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie ist bei pHKP-Versorgten die Anleitung und Beratung der An- und Zugehörigen (systematischer Einbezug des sozialen Umfelds) geregelt?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "anleitungsplan"
+            label: "Strukturierte Anleitung/Beratung des Umfelds mit dokumentierter Kompetenzentwicklung."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "anleitungsplan_angehoerige"}
+          - option_key: "anlassbezogen"
+            label: "Beratung erfolgt anlassbezogen, ohne systematische Dokumentation."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "anleitungsplan_angehoerige"}
+          - option_key: "kein_einbezug"
+            label: "Ein systematischer Einbezug der Angehörigen findet nicht statt."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "anleitungsplan_angehoerige"}
+              - {kind: prozess, target: "Angehörige systematisch in die pHKP einbeziehen"}
+          - option_key: "nz_keine_phkp"
+            label: "Wir erbringen keine psychiatrische häusliche Krankenpflege (pHKP)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.3.6"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie ist die Kommunikation mit dem Arzt und ggf. weiteren Beteiligten (z. B. sozialpsychiatrischer Dienst) organisiert und dokumentiert (inkl. Fallbesprechungen)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "fallbesprechung_protokoll"
+            label: "Regelhafte interprofessionelle Fallbesprechungen mit Protokoll und laufendem Arzt-Log."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "fallbesprechungsprotokoll_phkp"}
+          - option_key: "anlassbezogen"
+            label: "Abstimmung erfolgt anlassbezogen, ohne strukturiertes Protokoll."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "fallbesprechungsprotokoll_phkp"}
+              - {kind: dokument, target: "hkp_kommunikationslog"}
+          - option_key: "keine_abstimmung"
+            label: "Es gibt keine strukturierte interprofessionelle Abstimmung."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "fallbesprechungsprotokoll_phkp"}
+              - {kind: prozess, target: "Fallbesprechungsrhythmus und Arzt-Kommunikation festlegen"}
+          - option_key: "nz_keine_phkp"
+            label: "Wir erbringen keine psychiatrische häusliche Krankenpflege (pHKP)."
+            signal: "nz"
+            is_default_nz: true
+
+  - item_code: "QB3.3.7"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie stellen Sie sicher, dass die pHKP-Leistungserbringung mit dem Versorgungsvertrag und den Qualifikationsanforderungen (§ 132a Abs. 4 SGB V) übereinstimmt?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "qualifikation_belegt"
+            label: "Eingesetzte Kräfte erfüllen die vertraglichen Qualifikationsanforderungen (psychiatrische Fachpflege), in Matrix belegt."
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "qualifikationsmatrix"}
+          - option_key: "qualifikation_unsystematisch"
+            label: "Qualifikation ist vorhanden, aber nicht systematisch hinterlegt."
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+          - option_key: "nicht_geregelt"
+            label: "Die Qualifikationsanforderung für pHKP ist nicht klar geregelt."
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+              - {kind: dokument, target: "fortbildungsnachweis_register"}
+          - option_key: "nz_keine_phkp"
+            label: "Wir erbringen keine psychiatrische häusliche Krankenpflege (pHKP)."
+            signal: "nz"
+            is_default_nz: true

@@ -1,0 +1,325 @@
+# =============================================================================
+# QPR Teil 1a — QB4-Intake-Inhalt (Teil 1a: weitere personenbezogene Aspekte)
+# =============================================================================
+# Objektives Bestandsaufnahme-Frage-Modell (intake_questions/-options/-actions)
+# für QB4 des AKTIVEN 1a-Katalogs (qpr_2026_teil_1a_2026_2.yaml):
+#   QB4.1.1–QB4.1.3 (Zusammenarbeit mit An-/Zugehörigen)
+#   QB4.2.1–QB4.2.3 (Anzeichen von Gewalt/Vernachlässigung/Unterversorgung)
+#
+# FACHLICHE SONDERSTELLUNG (docs/redesign-plan/qb4.md §0; 20-experten-review.md
+# Punkt 2 = GO): QB4 wird NICHT mit A/B/C/D bewertet, sondern BESCHREIBEND /
+# beratend dargestellt. Konsequenzen für dieses Intake:
+#   - KEINE Option trägt signal "offen" → QB4 darf NIE als Lücke/rot zählen.
+#   - Beobachtungs-Items sind reine Informationserfassung: Inhalt IST die
+#     Information (Praxis/Beobachtung, nicht Güte). Signal: "nz" (n.z. / neutral,
+#     z. B. keine Vorfälle, keine erreichbaren Angehörigen) oder "stark/teil"
+#     (eine Praxis/ein Nachweis ist beschrieben). "stark" wird im Architektur-
+#     Strang als Schutz-/Info-Signal geführt, nicht in die QB1–QB3-Note.
+#   - Beobachtungsfragen zu Gewalt/Anzeichen NICHT suggestiv: zuerst
+#     "Gab es Anzeichen? Ja/Nein/Unklar" (behebt Item-228-Suggestivfrage), die
+#     Reaktions-/Maßnahmen-Frage setzt KEINE Reaktion voraus.
+#   - Struktur-/Schutz-Häkchen dürfen Vorlagen auslösen (gewaltschutzkonzept,
+#     meldeprotokoll_gewalt, fem_dokumentation, fortbildungsnachweis_register …).
+#
+# Rechtsanker FEM: § 1831 BGB (Betreuungsrechtsreform 01.01.2023). FEM ist im
+# aktiven 1a-Katalog KEIN eigenes Item (4.3/4.4 nur im Plan, nicht im aktiven
+# Katalog) — der FEM-/Schutzbezug fließt hier über die Beratungs-/Sensibilisie-
+# rungs-Optionen und Vorlagen-Trigger ein, ohne ein katalogfremdes Item zu
+# erfinden.
+#
+# Schema identisch zu allen QB-Intake-Agenten:
+#   pruefteil / qb / items[] mit item_code + questions[]; jede Frage hat
+#   question_key, prompt, input_kind, optional fact_key/required, options[].
+#   Option: option_key, label, signal (stark|teil|offen|nz), optional
+#   is_default_nz, actions[] (action_kind: dokument|prozess|nachweis, target).
+#   dokument-target ∈ document_generator.REGISTRY.
+# =============================================================================
+
+pruefteil: "1a"
+qb: "QB4"
+items:
+  # ===========================================================================
+  # QB4.1 — Zusammenarbeit mit An- und Zugehörigen / Bezugspersonen
+  # (beschreibend; keine Defizitsuche — fachlicher Austausch/Anregungen)
+  # ===========================================================================
+  - item_code: "QB4.1.1"
+    # Aktiv: "Wurden Gespräche über die Pflegesituation geführt?"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie halten Sie den Austausch mit Angehörigen/Bezugspersonen über die Pflegesituation fest? (Beobachtung Ihrer Praxis — keine Bewertung)"
+        input_kind: "single"
+        fact_key: "qb4_angehoerigen_austausch_form"
+        required: false
+        options:
+          - option_key: "protokoll"
+            label: "Mit dokumentiertem Gesprächs-/Kommunikationsprotokoll je versorgter Person"
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {action_kind: "nachweis", target: "Angehörigen-Kommunikationsprotokoll in der Mappe"}
+          - option_key: "im_bericht"
+            label: "Vermerke im Pflegebericht, ohne eigenes Protokoll"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "angehoerigen_kommunikationsprotokoll"}
+          - option_key: "anlassbezogen"
+            label: "Anlassbezogen telefonisch/mündlich, nicht durchgängig dokumentiert"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "angehoerigen_kommunikationsprotokoll"}
+              - {action_kind: "prozess", target: "Kurz-Standard festhalten: wann/wie Angehörige eingebunden werden"}
+          - option_key: "keine_angehoerigen"
+            label: "Es gibt bei dieser versorgten Person keine erreichbaren Angehörigen/Bezugspersonen"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "q_notiz"
+        prompt: "Besonderheiten der Angehörigenarbeit (optional)"
+        input_kind: "freetext_struct"
+        required: false
+        options:
+          - option_key: "notiz"
+            label: "Freitext-Notiz"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+
+  - item_code: "QB4.1.2"
+    # Aktiv: "Wurden feste Vereinbarungen zur gemeinsamen Gestaltung getroffen?"
+    questions:
+      - question_key: "q1"
+        prompt: "In welcher Form halten Sie Vereinbarungen mit Angehörigen/Bezugspersonen zur gemeinsamen Gestaltung der Versorgung fest?"
+        input_kind: "single"
+        fact_key: "qb4_angehoerigen_vereinbarungen_form"
+        required: false
+        options:
+          - option_key: "schriftlich"
+            label: "Schriftliche Absprachen/Vereinbarungen, für das Team nachvollziehbar"
+            signal: "stark"
+            actions:
+              - {action_kind: "nachweis", target: "Dokumentierte Absprachen in der Mappe"}
+          - option_key: "im_bericht"
+            label: "Absprachen werden im Pflegebericht vermerkt, ohne eigenes Dokument"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "angehoerigen_kommunikationsprotokoll"}
+          - option_key: "muendlich"
+            label: "Absprachen erfolgen situativ/mündlich, nicht durchgängig festgehalten"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "angehoerigen_kommunikationsprotokoll"}
+              - {action_kind: "prozess", target: "Absprachen mit Angehörigen kurz dokumentieren"}
+          - option_key: "keine_angehoerigen"
+            label: "Keine erreichbaren Angehörigen/Bezugspersonen für Vereinbarungen vorhanden"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+
+  - item_code: "QB4.1.3"
+    # Aktiv: "Wurde auf die Wünsche der An- und Zugehörigen eingegangen?"
+    questions:
+      - question_key: "q1"
+        prompt: "Wie gehen Sie auf Wünsche und Anregungen von Angehörigen/Bezugspersonen ein?"
+        input_kind: "single"
+        fact_key: "qb4_angehoerigen_wuensche_form"
+        required: false
+        options:
+          - option_key: "dokumentiert_umgesetzt"
+            label: "Wünsche werden erfasst und erkennbar in der Planung berücksichtigt"
+            signal: "stark"
+            actions:
+              - {action_kind: "nachweis", target: "Berücksichtigung in Pflegeplanung/Protokoll in der Mappe"}
+          - option_key: "beruecksichtigt"
+            label: "Wünsche werden berücksichtigt, aber nicht systematisch dokumentiert"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "angehoerigen_kommunikationsprotokoll"}
+          - option_key: "konflikt_leitfaden"
+            label: "Bei Konflikten/Belastung gibt es einen festen Ablauf (dokumentieren, an Leitung eskalieren)"
+            signal: "stark"
+            actions:
+              - {action_kind: "nachweis", target: "Verfahrensanweisung/Eskalationsweg in der Mappe"}
+              - {action_kind: "dokument", target: "verfahrensanweisung_sop"}
+          - option_key: "keine_angehoerigen"
+            label: "Keine erreichbaren Angehörigen/Bezugspersonen vorhanden"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "q_notiz"
+        prompt: "Typische Wünsche/Konfliktlagen oder ein Beispielfall (optional)"
+        input_kind: "freetext_struct"
+        required: false
+        options:
+          - option_key: "notiz"
+            label: "Freitext-Notiz"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+
+  # ===========================================================================
+  # QB4.2 — Anzeichen von Gewalt, Vernachlässigung, Unterversorgung
+  # (Mittelpunkt: gemeinsame Beratung von Handlungsstrategien — NICHT
+  #  Qualitätsbewertung. Beobachtungsfragen nicht suggestiv.)
+  # ===========================================================================
+  - item_code: "QB4.2.1"
+    # Aktiv: "Wurden mögliche Anzeichen wahrgenommen?"
+    questions:
+      - question_key: "q_anzeichen"
+        prompt: "Gab es im laufenden Zeitraum Anzeichen von Gewalt, Vernachlässigung oder Unterversorgung? (Eine Verneinung ist ein guter, neutraler Befund.)"
+        input_kind: "single"
+        fact_key: "qb4_anzeichen_wahrgenommen"
+        required: false
+        options:
+          - option_key: "nein"
+            label: "Nein, keine Anzeichen im Zeitraum"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+          - option_key: "ja"
+            label: "Ja, es gab Anzeichen"
+            signal: "stark"
+            actions:
+              - {action_kind: "nachweis", target: "Beobachtung/Meldeprotokoll in der Mappe"}
+              - {action_kind: "dokument", target: "meldeprotokoll_gewalt"}
+          - option_key: "unklar"
+            label: "Unklar / nicht eindeutig einzuordnen"
+            signal: "nz"
+            actions:
+              - {action_kind: "prozess", target: "Mitarbeitende zur Wahrnehmung von Anzeichen sensibilisieren"}
+      - question_key: "q_schulung"
+        prompt: "Wie ist die Erkennung von Gewalt/Vernachlässigung bei Ihren Mitarbeitenden verankert?"
+        input_kind: "single"
+        fact_key: "qb4_gewalterkennung_schulung"
+        required: false
+        options:
+          - option_key: "pflichtschulung"
+            label: "Pflichtschulung (mind. jährlich) mit Teilnahme-/Unterschriftenliste"
+            signal: "stark"
+            actions:
+              - {action_kind: "nachweis", target: "Fortbildungsnachweis in der Mappe"}
+          - option_key: "unregelmaessig"
+            label: "Schulung erfolgt, aber unregelmäßig / ohne lückenlosen Nachweis"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "fortbildungsnachweis_register"}
+              - {action_kind: "prozess", target: "Jährlichen Schulungsturnus festlegen"}
+          - option_key: "noch_nicht"
+            label: "Thema bislang nicht formal geschult — wir möchten es aufsetzen"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "gewaltschutzkonzept"}
+              - {action_kind: "dokument", target: "fortbildungsnachweis_register"}
+
+  - item_code: "QB4.2.2"
+    # Aktiv: "Wie wurde reagiert bzw. welche Maßnahmen wurden ergriffen?"
+    # (KEINE vorausgesetzte Reaktion — beschreibt Meldeweg/Eskalation als Praxis)
+    questions:
+      - question_key: "q_meldekette"
+        prompt: "In welcher Form ist Ihr Meldeweg/Ihre Reaktion bei Verdacht auf Gewalt/Vernachlässigung/Unterversorgung festgehalten?"
+        input_kind: "single"
+        fact_key: "qb4_meldekette_form"
+        required: false
+        options:
+          - option_key: "schriftlich_bekannt"
+            label: "Schriftliche Meldekette (QM-Handbuch/Aushang), allen bekannt, mit internen + externen Stellen"
+            signal: "stark"
+            actions:
+              - {action_kind: "nachweis", target: "Gewaltschutzkonzept/Meldekette in der Mappe"}
+          - option_key: "vorhanden_nicht_schriftlich"
+            label: "Meldeweg existiert, aber nicht schriftlich / nicht allen zugänglich"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "gewaltschutzkonzept"}
+              - {action_kind: "prozess", target: "Meldekette aushängen und im Team kommunizieren"}
+          - option_key: "aufbauen"
+            label: "Noch keine festgelegte Meldekette — wir möchten sie aufsetzen"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "gewaltschutzkonzept"}
+              - {action_kind: "dokument", target: "meldeprotokoll_gewalt"}
+      - question_key: "q_eskalation_unterversorgung"
+        prompt: "Wie reagieren Sie, wenn Sie Anzeichen von Unterversorgung bemerken (z. B. mangelnde Ernährung, unbehandelte Beschwerden)?"
+        input_kind: "single"
+        fact_key: "qb4_unterversorgung_reaktion"
+        required: false
+        options:
+          - option_key: "fester_eskalationsweg"
+            label: "Fester Eskalationsweg: dokumentieren → Leitung → Arzt/Angehörige/Behörde informieren"
+            signal: "stark"
+            actions:
+              - {action_kind: "nachweis", target: "Verlaufs-/Kommunikationsnachweis in der Mappe"}
+          - option_key: "situativ"
+            label: "Wir informieren situativ Arzt/Angehörige, ohne festen Ablauf"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "arzt_kommunikationsblatt"}
+              - {action_kind: "prozess", target: "Eskalationsschema bei akuter Gefahr Sofort-Eskalation festlegen"}
+          - option_key: "noch_kein_ablauf"
+            label: "Noch kein festgelegtes Vorgehen — wir möchten es definieren"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "notfallplan"}
+              - {action_kind: "prozess", target: "Zuständigkeiten/Meldeweg für Unterversorgung festlegen"}
+          - option_key: "kein_anlass"
+            label: "Bislang kein Anlass für eine Reaktion aufgetreten"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "q_notiz"
+        prompt: "Beispiel einer eingeleiteten Maßnahme (optional, anonymisiert)"
+        input_kind: "freetext_struct"
+        required: false
+        options:
+          - option_key: "notiz"
+            label: "Freitext-Notiz"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+
+  - item_code: "QB4.2.3"
+    # Aktiv: "Welche Fragen oder Unsicherheiten im Umgang bestehen?"
+    # (Beratungsanlass — reine Informationserfassung, nie Lücke)
+    questions:
+      - question_key: "q_dokumentation"
+        prompt: "Werden wahrgenommene Verdachtsfälle dokumentiert und an zuständige Stellen gemeldet?"
+        input_kind: "single"
+        fact_key: "qb4_verdachtsfall_dokumentation"
+        required: false
+        options:
+          - option_key: "dokumentiert_gemeldet"
+            label: "Ja — dokumentiert mit Meldeprotokoll und an die zuständige Stelle gemeldet"
+            signal: "stark"
+            actions:
+              - {action_kind: "nachweis", target: "Meldeprotokoll in der Mappe"}
+          - option_key: "keine_faelle"
+            label: "Keine Verdachtsfälle im Zeitraum (Meldekette ist dennoch vorgehalten)"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+          - option_key: "aufbauen"
+            label: "Wahrgenommen, aber noch kein strukturiertes Melde-/Dokumentationsformular im Einsatz"
+            signal: "teil"
+            actions:
+              - {action_kind: "dokument", target: "meldeprotokoll_gewalt"}
+              - {action_kind: "prozess", target: "Meldekette anwenden (siehe QB4.2.2)"}
+      - question_key: "q_unsicherheiten"
+        prompt: "Welche Fragen oder Unsicherheiten im Umgang mit dem Thema bestehen bei Ihnen/im Team?"
+        input_kind: "freetext_struct"
+        required: false
+        options:
+          - option_key: "notiz"
+            label: "Freitext-Notiz (Beratungsanlass)"
+            signal: "nz"
+            is_default_nz: true
+            actions:
+              - {action_kind: "prozess", target: "Offene Fragen im Fachgespräch/in Schulung aufgreifen"}
+      - question_key: "q_anmerkungen"
+        prompt: "Allgemeine Anmerkungen zur Prüfung (optional)"
+        input_kind: "freetext_struct"
+        required: false
+        options:
+          - option_key: "notiz"
+            label: "Freitext-Notiz"
+            signal: "nz"
+            is_default_nz: true
+            actions: []

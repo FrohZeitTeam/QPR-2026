@@ -1,0 +1,143 @@
+"use client";
+
+/**
+ * MassnahmenPlan — die abgeleitete Auswertung der Bestandsaufnahme: Gesamt-Ampel,
+ * Stärken (was schon gut läuft) und priorisierte Maßnahmen (was als Nächstes hilft).
+ *
+ * Das System leitet das aus den Antworten ab (kein Selbst-Benoten). Die konkreten
+ * Ein-Klick-Aktionen (Vorlage erstellen) liegen direkt an den Items im IntakeBlock;
+ * hier ist die Übersicht + Priorisierung.
+ */
+
+import { AMPEL_UI, type IntakePlan } from "@/lib/intake";
+import { qbFriendly } from "@/lib/qb-labels";
+
+const PRIO_UI: Record<number, { label: string; cls: string }> = {
+  0: { label: "Dringend", cls: "bg-rose-100 text-rose-800" },
+  1: { label: "Offen", cls: "bg-rose-50 text-rose-700" },
+  2: { label: "Im Aufbau", cls: "bg-amber-50 text-amber-800" },
+};
+
+interface MassnahmenPlanProps {
+  plan: IntakePlan;
+  pruefteil: "1a" | "1b";
+}
+
+export function MassnahmenPlan({ plan, pruefteil }: MassnahmenPlanProps) {
+  const overall = AMPEL_UI[plan.overall_ampel] ?? AMPEL_UI.grau;
+  const answeredPct =
+    plan.total_questions > 0
+      ? Math.round((plan.answered_questions / plan.total_questions) * 100)
+      : 0;
+
+  return (
+    <div className="rounded-xl border border-gray-200 bg-white p-5 space-y-4">
+      {/* Kopf: Gesamt-Stand */}
+      <div className="flex items-center gap-3">
+        <span className={`w-3 h-3 rounded-full ${overall.dot}`} aria-hidden />
+        <div className="flex-1 min-w-0">
+          <h2 className="text-base font-bold text-gray-900">Ihre Auswertung</h2>
+          <p className="text-xs text-gray-500">
+            {plan.answered_questions} von {plan.total_questions} Fragen beantwortet ({answeredPct}%)
+            {" · "}aus Ihren Angaben abgeleitet, keine Note
+          </p>
+        </div>
+      </div>
+
+      {/* QB-Ampeln */}
+      {Object.keys(plan.qb_ampeln).length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {Object.entries(plan.qb_ampeln)
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([qb, ampel]) => {
+              const ui = AMPEL_UI[ampel] ?? AMPEL_UI.grau;
+              return (
+                <span
+                  key={qb}
+                  className={`inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-lg border bg-white ${ui.ring}`}
+                  title={ui.label}
+                >
+                  <span className={`w-2 h-2 rounded-full ${ui.dot}`} aria-hidden />
+                  <span className="font-medium text-gray-700">{qb}</span>
+                  <span className="text-gray-400 hidden sm:inline truncate max-w-[10rem]">
+                    {qbFriendly(qb, pruefteil)}
+                  </span>
+                </span>
+              );
+            })}
+        </div>
+      )}
+
+      {/* Stärken */}
+      {plan.staerken.length > 0 && (
+        <div>
+          <h3 className="text-xs font-semibold text-green-800 uppercase tracking-wide mb-1.5 flex items-center gap-1.5">
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            Das läuft schon gut ({plan.staerken.length})
+          </h3>
+          <div className="flex flex-wrap gap-1">
+            {plan.staerken.map((code) => (
+              <span key={code} className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-green-50 text-green-700 border border-green-200">
+                {code}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Maßnahmen */}
+      <div>
+        <h3 className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">
+          Nächste Schritte ({plan.massnahmen.length})
+        </h3>
+        {plan.massnahmen.length === 0 ? (
+          <p className="text-sm text-gray-500">
+            Aktuell kein Handlungsbedarf abgeleitet. Beantworten Sie weitere Fragen, um
+            Ihre Auswertung zu vervollständigen.
+          </p>
+        ) : (
+          <ol className="space-y-2">
+            {plan.massnahmen.map((m, i) => {
+              const prio = PRIO_UI[m.prioritaet] ?? PRIO_UI[1];
+              return (
+                <li key={`${m.item_code}-${i}`} className="rounded-lg border border-gray-200 px-3 py-2.5">
+                  <div className="flex items-start gap-2">
+                    <span className={`shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded ${prio.cls}`}>
+                      {prio.label}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm text-gray-800 leading-snug">{m.text}</p>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-[11px] text-gray-400">
+                        <span className="font-mono">{m.item_code}</span>
+                        <span>·</span>
+                        <span>{qbFriendly(m.qb_key, pruefteil)}</span>
+                      </div>
+                      {m.actions.length > 0 && (
+                        <ul className="mt-1.5 space-y-0.5">
+                          {m.actions.map((a, j) => (
+                            <li key={j} className="text-xs text-petrol-700 flex items-center gap-1">
+                              <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                              </svg>
+                              {a.action_kind === "dokument"
+                                ? "Vorlage verfügbar"
+                                : a.action_kind === "nachweis"
+                                ? `Nachweis: ${a.target}`
+                                : a.target}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </div>
+    </div>
+  );
+}

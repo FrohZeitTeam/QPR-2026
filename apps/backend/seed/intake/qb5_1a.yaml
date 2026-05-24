@@ -1,0 +1,401 @@
+# =============================================================================
+# QB5-Intake-Inhalt — Teil 1a, Teil 1a: organisatorische/einrichtungsbezogene
+# Aspekte — QM & Hygiene (Aspekte QB5.1 + QB5.2 des AKTIVEN Katalogs 2026.2)
+# =============================================================================
+# Quelle: docs/redesign-plan/qb5.md (objektive, nachweis-/datum-verankerte
+# Fragen statt binärem ja/nein) + docs/redesign-plan/20-experten-review.md
+# (Punkt 4: QB5 ist binär „erfüllt/nicht erfüllt"; Fristen-Korrekturen —
+#  Hygieneplan + Hygienebelehrung JÄHRLICH/12 Monate, NICHT 24).
+#
+# WICHTIG — Taxonomie:
+#   Dieses Intake folgt der item_code-Taxonomie des AKTIVEN 1a-Katalogs
+#   seed/checklists/qpr_2026_teil_1a_2026_2.yaml:
+#     QB5.1 = Internes Qualitätsmanagement (QB5.1.1 .. QB5.1.5)
+#     QB5.2 = Hygiene                       (QB5.2.1 .. QB5.2.4)
+#   (Die qb5.md-Plan-Codes QB5.4/QB5.6 gehören zur NEUEN YAML-Taxonomie und sind
+#    hier auf die aktiven QB5.1/QB5.2-Codes re-gemappt — vgl. qb5.md §0
+#    Reconciliation-Befund. QB5.3 = Leitung ist NICHT Teil dieses 1a-QM/Hygiene-
+#    Pakets.)
+#
+# QB5-Besonderheit (qb5.md §0 + Review Punkt 4.c): Jede normativ-undefinierte
+# ja/nein-Frage („geeignet?"/„konform?") ist durch eine OBJEKTIVE Nachweis-/
+# Datums-Frage mit fragenspezifischen Optionen ersetzt. signal {stark, teil,
+# offen, nz} ist eine Readiness-Heuristik, KEINE amtliche QB5-Note.
+#
+# Vernetzung (qb5.md): QM-Maßnahmen (Fallbespr./Begehung/Audit), Leitlinien-
+# Bibliothek (leitlinien_library.py: _ALL_DNQP an QM, _KRINKO an Hygiene) via
+# fact_key `leitlinie.*`, Mitarbeiterstamm via fact_key `staff.*`. Aktionen →
+# Vorlagen in document_generator.REGISTRY (qm_handbuch, verfahrensanweisung_sop,
+# massnahmen_evaluierungsbogen, leitlinien_nutzungsnachweis, hygieneplan,
+# desinfektionsplan, fortbildungsplan, fortbildungsnachweis_register,
+# hygiene_begehungsprotokoll_1b).
+# =============================================================================
+
+pruefteil: "1a"
+qb: "QB5"
+items:
+  # ===========================================================================
+  # Aspekt QB5.1 — Internes Qualitätsmanagement und Behebung von Qualitätsdefiziten
+  # ===========================================================================
+
+  # QB5.1.1 — amtlich: „Werden geeignete Maßnahmen zur Identifizierung von
+  #   Qualitätsdefiziten durchgeführt?" (binaer)  → objektiviert über
+  #   Maßnahmen-ART + Dokumentation + Rhythmus (qb5.md QB5.1.2).
+  - item_code: "QB5.1.1"
+    questions:
+      - question_key: "massnahme_art"
+        prompt: "Welche regelmäßige QM-Maßnahme zur Erkennung von Qualitätsdefiziten führen Sie durch — und ist sie dokumentiert?"
+        help_text: "Statt „geeignet ja/nein“: gefragt ist die konkrete, dokumentierte Maßnahme (interne Begehung/Audit, Fallbesprechung/Qualitätszirkel, Pflegevisite, Kennzahlen). Mehrfachauswahl möglich. Auto-Beleg aus dem Ereignislog (durchgeführte Begehungen/Fallbesprechungen)."
+        input_kind: "multi"
+        required: true
+        options:
+          - option_key: "audit_protokoll"
+            label: "Interne Begehung/Audit mit Protokoll"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Auditprotokoll in Mappe ablegen"}
+          - option_key: "fallbesprechung_protokoll"
+            label: "Regelmäßige Fallbesprechung/Qualitätszirkel mit Protokoll"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Qualitätszirkel-/Fallbesprechungsprotokoll in Mappe"}
+          - option_key: "kennzahlen"
+            label: "Auswertung von Kennzahlen/Pflegevisiten, dokumentiert"
+            signal: "teil"
+            actions:
+              - {kind: nachweis, target: "Kennzahlen-/Visitenauswertung in Mappe"}
+          - option_key: "ohne_protokoll"
+            label: "QM-Maßnahme findet statt, aber ohne festes Protokoll"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+              - {kind: prozess, target: "Protokollvorlage für Begehung/Qualitätszirkel nutzen"}
+          - option_key: "keine"
+            label: "Noch keine regelmäßige QM-Maßnahme etabliert"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+              - {kind: prozess, target: "Erste interne Begehung terminieren"}
+      - question_key: "rhythmus"
+        prompt: "In welchem Abstand führen Sie diese QM-Maßnahme durch?"
+        help_text: "Kein gesetzlich fixiertes Mindestintervall — der Abstand wird erfasst (nicht erzwungen). „Regelmäßig + dokumentiert“ sind die objektiven Anker."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "monatlich"
+            label: "Monatlich"
+            signal: "stark"
+            actions: []
+          - option_key: "quartalsweise"
+            label: "Quartalsweise"
+            signal: "stark"
+            actions: []
+          - option_key: "jaehrlich"
+            label: "Jährlich"
+            signal: "teil"
+            actions: []
+          - option_key: "anlassbezogen"
+            label: "Nur anlassbezogen"
+            signal: "offen"
+            actions:
+              - {kind: prozess, target: "Festen Begehungs-/Besprechungsturnus festlegen"}
+          - option_key: "nicht_festgelegt"
+            label: "Nicht festgelegt"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: prozess, target: "Turnus im QM-Verfahren festlegen"}
+
+  # QB5.1.2 — amtlich: „Werden Expertenstandards, Leitlinien und vergleichbare
+  #   Grundlagen genutzt?" (binaer) → Leitlinien-Bibliothek (_ALL_DNQP),
+  #   fact_key leitlinie.* (qb5.md QB5.1.2-Vernetzung).
+  - item_code: "QB5.1.2"
+    questions:
+      - question_key: "standards_genutzt"
+        prompt: "Welche Expertenstandards/Leitlinien haben Sie eingeführt — und sind sie hinterlegt bzw. benannt?"
+        help_text: "Statt „genutzt ja/nein“: gefragt ist der konkrete, benannte Standard. Direkt aus der Leitlinien-Bibliothek auswählbar (DNQP-Expertenstandards nach § 113a SGB XI). Eine ausgewählte Leitlinie landet als Beleg in der Mappe."
+        input_kind: "single"
+        fact_key: "leitlinie.dnqp_genutzt"
+        required: true
+        options:
+          - option_key: "eingefuehrt_belegt"
+            label: "Einschlägige Expertenstandards eingeführt und im QM hinterlegt/benannt"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "leitlinien_nutzungsnachweis"}
+          - option_key: "teilweise"
+            label: "Einzelne Standards eingeführt, aber nicht vollständig hinterlegt"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "leitlinien_nutzungsnachweis"}
+              - {kind: prozess, target: "Fehlende Standards aus der Leitlinien-Bibliothek übernehmen"}
+          - option_key: "bekannt_nicht_dokumentiert"
+            label: "Standards sind bekannt, aber nicht dokumentiert eingeführt"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "leitlinien_nutzungsnachweis"}
+          - option_key: "keine"
+            label: "Noch keine Expertenstandards/Leitlinien eingeführt"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "leitlinien_nutzungsnachweis"}
+              - {kind: prozess, target: "Einschlägige DNQP-Standards aus der Bibliothek auswählen"}
+
+  # QB5.1.3 — amtlich: „Werden geeignete Maßnahmen zur Behebung identifizierter
+  #   Qualitätsprobleme eingeleitet?" (binaer) → schriftliche Nachverfolgbarkeit
+  #   (Verantwortlich/Frist/Status) (qb5.md QB5.1.3).
+  - item_code: "QB5.1.3"
+    questions:
+      - question_key: "behebung_nachverfolgung"
+        prompt: "Wie halten Sie fest, dass aus erkannten Mängeln Maßnahmen entstehen und nachverfolgt werden?"
+        help_text: "Objektiver Anker: schriftliche Nachverfolgbarkeit (Verantwortliche:r, Frist, Status). Gekoppelt an QB5.1.1 (Audit liefert die Mängel)."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "massnahmenplan_kontrolle"
+            label: "Maßnahmenplan mit Verantwortlichem, Frist und Erledigungskontrolle"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Maßnahmenplan in Mappe ablegen"}
+          - option_key: "notiert_ohne_kontrolle"
+            label: "Maßnahmen werden notiert, Umsetzung aber nicht systematisch kontrolliert"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+              - {kind: prozess, target: "Follow-up-Termin zur Erledigungskontrolle setzen"}
+          - option_key: "muendlich"
+            label: "Mängel werden besprochen, aber nicht schriftlich nachverfolgt"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+          - option_key: "kein_vorgehen"
+            label: "Noch kein festes Vorgehen"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+
+  # QB5.1.4 — amtlich: „Werden die Maßnahmen evaluiert?" (binaer) → PDCA-
+  #   Wirksamkeitsprüfung mit Beleg (qb5.md QB5.1.3, Evaluations-Teil).
+  - item_code: "QB5.1.4"
+    questions:
+      - question_key: "wirksamkeit_geprueft"
+        prompt: "Wie prüfen Sie, ob eine eingeleitete Maßnahme tatsächlich gewirkt hat?"
+        help_text: "Objektiver Anker: dokumentierte Wirksamkeitsprüfung (Soll/Ist-Vergleich, Re-Audit, Datum). Schließt den PDCA-Kreis aus QB5.1.3."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "dokumentierte_pruefung"
+            label: "Wirksamkeit wird je Maßnahme mit Datum/Ergebnis dokumentiert geprüft"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Wirksamkeitsprüfung/Re-Audit in Mappe"}
+          - option_key: "informell"
+            label: "Wirkung wird besprochen, aber nicht dokumentiert"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+              - {kind: prozess, target: "Evaluations-Spalte (Soll/Ist, Datum) ergänzen"}
+          - option_key: "keine_evaluation"
+            label: "Maßnahmen werden umgesetzt, eine Evaluation findet noch nicht statt"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+
+  # QB5.1.5 — amtlich: „Sind die Mitarbeiter in die Verfahren einbezogen?"
+  #   (binaer) → objektiviert über Einbeziehungs-FORMAT; staff.* als Soll-Bezug.
+  - item_code: "QB5.1.5"
+    questions:
+      - question_key: "ma_einbezug"
+        prompt: "Woran lässt sich erkennen, dass die Mitarbeitenden in die QM-Verfahren eingebunden sind?"
+        help_text: "Objektiver Anker: belegbare Beteiligung (Teamsitzungen/Fallbesprechungen mit Protokoll, QM-Verantwortliche:r, Schulung zum QM). Soll-Bezug = aktive Mitarbeitende aus dem Personalstamm (fact_key staff.*)."
+        input_kind: "single"
+        fact_key: "staff.qm_einbezug"
+        required: false
+        options:
+          - option_key: "protokollierte_beteiligung"
+            label: "Regelmäßige Teamsitzungen/Fallbesprechungen mit dokumentierter Beteiligung"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Sitzungs-/Besprechungsprotokoll in Mappe"}
+          - option_key: "punktuell"
+            label: "Mitarbeitende werden punktuell informiert, aber nicht systematisch beteiligt"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+              - {kind: prozess, target: "QM-Thema als festen Punkt in Teamsitzungen verankern"}
+          - option_key: "nicht_eingebunden"
+            label: "Mitarbeitende sind bislang nicht in die QM-Verfahren eingebunden"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "qm_handbuch"}
+              - {kind: prozess, target: "Beteiligungsformat (Teamsitzung/Qualitätszirkel) einführen"}
+
+  # ===========================================================================
+  # Aspekt QB5.2 — Hygiene
+  # ===========================================================================
+
+  # QB5.2.1 — amtlich: „Liegen Verfahrensanweisungen für die Basishygiene und
+  #   für risikobasierte Maßnahmen vor?" (binaer) → Stand + Revisionsdatum
+  #   (qb5.md QB5.4.1). Review Punkt 4: Aktualisierung JÄHRLICH (12 Monate).
+  - item_code: "QB5.2.1"
+    questions:
+      - question_key: "hygieneplan_stand"
+        prompt: "Welchen Stand hat Ihr einrichtungsspezifischer Hygieneplan (Basis- und risikobasierte Maßnahmen)?"
+        help_text: "Statt „liegt vor ja/nein“: gefragt ist der Bearbeitungsstand. Auto-Beleg aus erzeugtem Hygieneplan; Revisionsdatum = Erzeugungs-/Überarbeitungsdatum."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "spezifisch_unterschrieben"
+            label: "Einrichtungsspezifischer Hygieneplan, unterschrieben, mit Verfahrensanweisungen"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Hygieneplan + Revisionsdatum in Mappe"}
+          - option_key: "muster"
+            label: "Nur Muster-/Rahmenplan, nicht auf den Dienst zugeschnitten"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Einrichtungsbezug (Touren, Hilfsmittel, Risiken) ergänzen"}
+          - option_key: "keiner"
+            label: "Noch kein Hygieneplan vorhanden"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: dokument, target: "desinfektionsplan"}
+      - question_key: "krinko_pruefung_datum"
+        prompt: "Wann wurde der Hygieneplan zuletzt anhand aktueller KRINKO-/RKI-Empfehlungen geprüft/aktualisiert?"
+        help_text: "Review Punkt 4 (GO): Der RKI-Rahmen-Hygieneplan fordert eine MINDESTENS JÄHRLICHE, dokumentierte Aktualitätsprüfung (12 Monate, NICHT 24). Datum-Anker statt „KRINKO-konform ja/nein“. KRINKO-Empfehlungen sind aus der Leitlinien-Bibliothek übernehmbar (fact_key leitlinie.*)."
+        input_kind: "single"
+        fact_key: "leitlinie.krinko_hygieneplan"
+        required: false
+        options:
+          - option_key: "ja_unter_12m"
+            label: "Ja, dokumentierte KRINKO-/RKI-Prüfung innerhalb der letzten 12 Monate"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "KRINKO-/RKI-Abgleich mit Datum in Mappe"}
+          - option_key: "aelter_12m"
+            label: "Prüfung liegt länger als 12 Monate zurück"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: nachweis, target: "Aktuelle KRINKO-/RKI-Empfehlung aus der Bibliothek übernehmen"}
+          - option_key: "keine_pruefung"
+            label: "Keine dokumentierte KRINKO-/RKI-Prüfung"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Jährliche KRINKO-/RKI-Aktualitätsprüfung terminieren"}
+
+  # QB5.2.2 — amtlich: „Sind die Inhalte konform mit den gesetzlichen
+  #   Anforderungen und den KRINKO-Empfehlungen (RKI)?" (binaer) →
+  #   objektiviert über dokumentierte, MIND. JÄHRLICHE Hygienebelehrung +
+  #   Teilnehmer (qb5.md QB5.4.2; Review Punkt 4: jährlich). Leitlinien-Map
+  #   _LIBRARY_ITEM_MAP_1A["QB5.2.2"] = _KRINKO.
+  - item_code: "QB5.2.2"
+    questions:
+      - question_key: "hygieneschulung_datum"
+        prompt: "Wann fand die letzte Hygiene-/Infektionsschutzbelehrung statt und wer hat teilgenommen?"
+        help_text: "Statt „konform ja/nein“: Datum + Teilnehmerkreis. Review Punkt 4 (GO): MINDESTENS JÄHRLICHE, schriftlich dokumentierte Belehrung ist Pflicht (RKI-Rahmen-Hygieneplan). Soll = aktive Mitarbeitende aus dem Personalstamm (fact_key staff.*); Ist = Hygiene-Teilnahmen im Fortbildungsregister."
+        input_kind: "single"
+        fact_key: "staff.hygieneschulung"
+        required: true
+        options:
+          - option_key: "jaehrlich_alle"
+            label: "Jährliche Belehrung, alle aktiven Mitarbeitenden, dokumentiert"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Hygiene-Schulungsnachweis in Mappe"}
+          - option_key: "aelter_oder_teilweise"
+            label: "Belehrung erfolgt, aber länger als 12 Monate her oder nicht alle Mitarbeitenden"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "fortbildungsplan"}
+              - {kind: dokument, target: "fortbildungsnachweis_register"}
+          - option_key: "nur_einarbeitung"
+            label: "Hygiene nur bei Einarbeitung, keine jährliche Wiederholung"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "fortbildungsplan"}
+              - {kind: prozess, target: "Jährliche Hygienebelehrung im Fortbildungsplan terminieren"}
+          - option_key: "keine"
+            label: "Noch keine dokumentierte Hygieneschulung"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "fortbildungsplan"}
+              - {kind: dokument, target: "fortbildungsnachweis_register"}
+
+  # QB5.2.3 — amtlich: „Stehen die notwendigen Hilfsmittel zur Verfügung
+  #   (Desinfektionsmittel, PSA usw.)?" (binaer) → objektiviert über
+  #   Bereitstellung/Bestandskontrolle (amtl. Beleg = Begehung/Inaugenscheinnahme).
+  - item_code: "QB5.2.3"
+    questions:
+      - question_key: "hygienemittel_bereitstellung"
+        prompt: "Wie stellen Sie sicher, dass Desinfektionsmittel und PSA jederzeit verfügbar sind?"
+        help_text: "Statt „stehen zur Verfügung ja/nein“: gefragt ist die nachvollziehbare Bereitstellung (Ausstattungsstandard je Tour/Einsatztasche, Bestandskontrolle). Der amtliche Beleg ist die Begehung/Inaugenscheinnahme."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "standard_mit_kontrolle"
+            label: "Definierter Ausstattungsstandard (Tour/Tasche) mit regelmäßiger Bestandskontrolle"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Ausstattungs-/Bestandsliste in Mappe"}
+          - option_key: "vorhanden_ohne_standard"
+            label: "Mittel sind vorhanden, aber ohne festen Standard/Kontrolle"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Ausstattungsstandard je Einsatz festlegen"}
+          - option_key: "unklar"
+            label: "Bereitstellung erfolgt unsystematisch / nicht nachvollziehbar"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Bestandskontrolle der Hygienemittel einführen"}
+
+  # QB5.2.4 — amtlich: „Werden die Verfahrensweisen regelmäßig überprüft?"
+  #   (binaer) → objektiviert über Hygienebegehung mit Protokoll/Turnus
+  #   (qb5.md QB5.4.3). 1a-Template-Lücke: hygiene_begehungsprotokoll_1b ist
+  #   1b-spezifisch → 1a-Aktion über Prozess + massnahmen_evaluierungsbogen.
+  - item_code: "QB5.2.4"
+    questions:
+      - question_key: "hygiene_kontrolle"
+        prompt: "Wie kontrollieren Sie, dass die Hygienestandards im Alltag eingehalten werden?"
+        help_text: "Statt „regelmäßig überprüft ja/nein“: gefragt sind Kontrollform, Turnus und Maßnahmenableitung (Hygienebegehung mit Protokoll). Gekoppelt an QB5.2.1 (Standard) und QB5.1.3 (Mängel → Maßnahme)."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "begehung_protokoll"
+            label: "Regelmäßige Hygienebegehung mit Protokoll und abgeleiteten Maßnahmen"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Begehungsprotokoll in Mappe"}
+          - option_key: "unregelmaessig"
+            label: "Kontrollen erfolgen, aber unregelmäßig oder ohne Protokoll"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+              - {kind: prozess, target: "Begehungsprotokoll einführen (1a) bzw. Vorlage hygiene_begehungsprotokoll_1b nutzen"}
+          - option_key: "nur_anlassbezogen"
+            label: "Nur anlassbezogen bei Auffälligkeiten"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Festen Begehungsturnus festlegen"}
+          - option_key: "keine"
+            label: "Keine systematische Kontrolle"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Hygienebegehung einführen"}

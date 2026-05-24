@@ -21,6 +21,8 @@ fi
 if [ "$RUN_SEED" = "true" ]; then
   echo "[entrypoint] seed checklists (idempotent)"
   python -m seed.seed_checklists
+  echo "[entrypoint] seed intake / Bestandsaufnahme (idempotent)"
+  python -m seed.seed_intake
 fi
 
 echo "[entrypoint] starting uvicorn (workers=$QPR_WORKERS, forwarded-allow-ips=$QPR_FORWARDED_ALLOW_IPS)"

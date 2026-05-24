@@ -1,0 +1,1310 @@
+# =============================================================================
+# QB2 — Intake-Inhalt (Teil 1a, ambulante Pflegedienste)
+# =============================================================================
+# Objektives Bestandsaufnahme-Frage-Modell (Redesign) je checklist_item.
+# Inhaltsquelle (fachlich): docs/redesign-plan/qb2.md (Leistungskette
+#   Bedarf -> Planung -> Durchfuehrung -> Wirksamkeit -> Nachsteuerung) und
+#   docs/redesign-plan/20-experten-review.md (Punkt 5: Grundpflege <-> Behandlungs-
+#   pflege-Abgrenzung 1a, Leistungs-Relevanz "nur vereinbarte Leistungen").
+# item_codes: aktiver 1a-Katalog seed/checklists/qpr_2026_teil_1a_2026_2.yaml
+#   (QB2.1-QB2.10). Die fachliche QB2.x-Struktur des Plans (Mobilitaet/Koerper-
+#   pflege/Ernaehrung/Kontinenz/Psychosozial/Wohnumfeld) wird methodisch auf die
+#   amtliche 2026.2-Aspektgliederung uebernommen.
+#
+# Schema (identisch fuer alle QB-Agenten): pruefteil / qb / items[] mit
+#   questions[] (question_key, prompt, input_kind, fact_key?, required, options[])
+#   und options[] (option_key, label, signal, is_default_nz, actions[]).
+#
+# REGELN (eingehalten, vgl. tests/test_intake_content_qb2.py):
+#   - signal in {stark, teil, offen, nz}; jede Frage >= 1 Option.
+#   - Jede "Luecke"-Option ist neutral (keine Versager-Sprache) + traegt eine
+#     Aktion (kind: dokument | prozess | nachweis).
+#   - Alle dokument:-targets existieren in document_generator.REGISTRY.
+#   - LEISTUNGS-RELEVANZ (QB2-Kernpunkt): pro auftragsabhaengigem Aspekt eine
+#     "wird nicht angeboten / nicht vereinbart" -> signal: nz, is_default_nz Frage
+#     mit fact_key "leistung.<feld>". So wird eine nicht erbrachte Leistung als
+#     n.z. (nicht pruefgegenstaendlich), nicht als Luecke, gewertet.
+# =============================================================================
+
+pruefteil: "1a"
+qb: "QB2"
+items:
+
+  # ===========================================================================
+  # QB2.1 — Unterstuetzung im Bereich der Mobilitaet
+  # Leistungsfeld svc_mobilitaet (Plan QB2.1). Kernleistung -> Default an.
+  # ===========================================================================
+  - item_code: "QB2.1.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Gehoert die Unterstuetzung bei Mobilitaet/Transfer zu den mit Ihren Klient:innen vereinbarten Leistungen?"
+        input_kind: "single"
+        fact_key: "leistung.mobilitaet"
+        required: false
+        options:
+          - option_key: "vereinbart"
+            label: "Ja, Mobilitaetsunterstuetzung ist Teil der vereinbarten Leistungen."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "fallweise"
+            label: "Bei einem Teil der Klient:innen, je nach Bedarf."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "nicht_angeboten"
+            label: "Nein, Mobilitaetsunterstuetzung ist nicht Teil unseres Leistungsangebots."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "erfassung"
+        prompt: "Wie halten Sie Beeintraechtigungen und Ressourcen der Mobilitaet (inkl. frueherem Status) fest?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "assessment"
+            label: "Mit einem strukturierten Mobilitaets-Assessment (z. B. Mobilitaetsskala, Timed-up-and-go), datiert dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Mobilitaets-/Assessmentbogen in der Pflegemappe"}
+          - option_key: "strukturiert"
+            label: "Strukturiert im Anamnese-/Stammbogen, ohne eigenes Skaleninstrument."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "risikoassessment_bogen"}
+              - {kind: "dokument", target: "pflegeanamnese"}
+          - option_key: "formlos"
+            label: "Formlos im Pflegebericht notiert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "risikoassessment_bogen"}
+              - {kind: "prozess", target: "Mobilitaet bei Aufnahme und bei Veraenderung strukturiert einschaetzen"}
+          - option_key: "kein_vorgehen"
+            label: "Ein festes Vorgehen ist noch nicht etabliert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "risikoassessment_bogen"}
+      - question_key: "intervall"
+        prompt: "In welchen Abstaenden wiederholen Sie die Einschaetzung der Mobilitaet?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "ereignis_und_intervall"
+            label: "Bei Veraenderung und zusaetzlich in festen Intervallen."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "ereignisbezogen"
+            label: "Anlassbezogen bei erkennbarer Veraenderung."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "prozess", target: "Anlassbezogene Einschaetzung um ein festes Wiederholungsintervall ergaenzen"}
+          - option_key: "nicht_festgelegt"
+            label: "Ein fester Wiederholungs-Rhythmus ist noch nicht festgelegt."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "prozess", target: "Wiederholungsintervall der Mobilitaetseinschaetzung festlegen"}
+
+  - item_code: "QB2.1.2"
+    questions:
+      - question_key: "planung_durchfuehrung"
+        prompt: "Wie sind bewegungsfoerdernde/mobilisierende Massnahmen geplant und nachgewiesen?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "plan_und_nachweis"
+            label: "Im Pflegeplan festgelegt und je Einsatz im Leistungsnachweis abgezeichnet."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Leistungsnachweis und Pflegeplan in der Mappe"}
+          - option_key: "plan_ohne_nachweis"
+            label: "Im Pflegeplan festgelegt, Durchfuehrung aber nicht regelmaessig abgezeichnet."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "leistungsnachweis"}
+              - {kind: "prozess", target: "Mobilisation pro Einsatz abzeichnen"}
+          - option_key: "ohne_plan"
+            label: "Wird durchgefuehrt, aber nicht im Plan festgehalten."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "nicht_systematisch"
+            label: "Noch nicht systematisch geplant und nachgewiesen."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "dokument", target: "leistungsnachweis"}
+      - question_key: "wirksamkeit"
+        prompt: "Wird der Effekt der Mobilisation ueberprueft (z. B. Gehstrecke, Transferfaehigkeit)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "dokumentiert"
+            label: "Ja, die Wirkung wird regelmaessig ueberprueft und dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "gelegentlich"
+            label: "Gelegentlich, ohne festen Rhythmus."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "prozess", target: "Wirksamkeit der Mobilisation regelmaessig im Verlauf dokumentieren"}
+          - option_key: "nicht"
+            label: "Die Wirkung wird derzeit nicht eigens ueberprueft."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Evaluationsschritt (Wirksamkeit) in den Pflegeprozess aufnehmen"}
+
+  - item_code: "QB2.1.3"
+    questions:
+      - question_key: "hilfsmittel_sicherheit"
+        prompt: "Wie stellen Sie den korrekten und sicheren Zustand von Mobilitaetshilfsmitteln (Rollator, Lifter, Pflegebett) sicher?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "erfasst_geprueft"
+            label: "Hilfsmittel sind erfasst, die Funktion wird bei Einsaetzen sichtgeprueft, Maengel werden gemeldet und dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Hilfsmittelverzeichnis mit Sichtpruefungs-/Maengelvermerk"}
+          - option_key: "genutzt_ohne_doku"
+            label: "Hilfsmittel werden genutzt, die Zustandspruefung aber nicht dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "beratungsprotokoll_risiken"}
+              - {kind: "prozess", target: "Sichtpruefung der Hilfsmittel in die Tourenroutine aufnehmen"}
+          - option_key: "keine_erfassung"
+            label: "Eine systematische Erfassung der Hilfsmittel besteht noch nicht."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "risikoassessment_bogen"}
+              - {kind: "prozess", target: "Hilfsmittelverzeichnis je Person anlegen"}
+          - option_key: "keine_hilfsmittel"
+            label: "Bei unseren Klient:innen sind keine Mobilitaetshilfsmittel im Einsatz."
+            signal: "nz"
+            is_default_nz: false
+            actions: []
+
+  # ===========================================================================
+  # QB2.2 — Unterstuetzung bei beeintraechtigter Kognition
+  # Auftragsabhaengig (kognitive Unterstuetzung). Leistungs-Relevanz-Frage.
+  # ===========================================================================
+  - item_code: "QB2.2.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Ist die Unterstuetzung bei kognitiven Beeintraechtigungen Teil Ihres Versorgungsauftrags?"
+        input_kind: "single"
+        fact_key: "leistung.kognition"
+        required: false
+        options:
+          - option_key: "vereinbart"
+            label: "Ja, bei Klient:innen mit kognitiven Beeintraechtigungen."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "nicht_betroffen"
+            label: "Derzeit keine Klient:innen mit kognitiven Beeintraechtigungen in Versorgung."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "einschaetzung"
+        prompt: "Wie erfassen Sie kognitive Beeintraechtigungen (alltagsnah, ohne medizinische Diagnostik)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "strukturiert"
+            label: "Strukturiert in Anamnese/Pflegeplan beschrieben, Veraenderungen werden im Verlauf festgehalten."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Anamnese/Verlaufsdoku in der Mappe"}
+          - option_key: "anamnese_ohne_verlauf"
+            label: "In der Anamnese vermerkt, ohne fortlaufenden Verlauf."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "beobachtet"
+            label: "Wird beobachtet, aber nicht dokumentiert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeanamnese"}
+              - {kind: "prozess", target: "Kognitive Ressourcen bei Aufnahme und bei Veraenderung dokumentieren"}
+          - option_key: "kein_vorgehen"
+            label: "Ein festes Vorgehen ist noch nicht etabliert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeanamnese"}
+
+  - item_code: "QB2.2.2"
+    questions:
+      - question_key: "orientierungshilfen"
+        prompt: "Wie sind Orientierungs-, Deutungs- und Erinnerungshilfen festgelegt und am Bedarf ausgerichtet?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "im_plan"
+            label: "Im Pflegeplan bedarfsgerecht beschrieben und umgesetzt."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Pflegeplan in der Mappe"}
+          - option_key: "umgesetzt_ohne_doku"
+            label: "Werden eingesetzt, aber nicht dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "unsystematisch"
+            label: "Nur unsystematisch, ohne Abstimmung auf den Bedarf."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Orientierungshilfen je Person aus dem kognitiven Bedarf ableiten"}
+
+  - item_code: "QB2.2.3"
+    questions:
+      - question_key: "angehoerige_tagesstruktur"
+        prompt: "Wie unterstuetzen und beraten Sie An- und Zugehoerige zu wirksamer Hilfe und bedaerfnisgerechter Tagesstruktur?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "protokolliert"
+            label: "Beratung/Abstimmung wird protokolliert (Anlass, Inhalt, Ergebnis)."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Beratungsprotokoll in der Mappe"}
+          - option_key: "regelmaessig_ohne_doku"
+            label: "Kontakt erfolgt regelmaessig, wird aber nicht strukturiert dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "angehoerigen_kommunikationsprotokoll"}
+          - option_key: "keine_angehoerigen"
+            label: "Es gibt keine einbezogenen An-/Zugehoerigen oder keinen Beratungsbedarf."
+            signal: "nz"
+            is_default_nz: false
+            actions: []
+
+  # ===========================================================================
+  # QB2.3 — Unterstuetzung im Bereich der Kommunikation
+  # Plan QB2.5.1. Auftragsabhaengig -> Leistungs-Relevanz-Frage.
+  # ===========================================================================
+  - item_code: "QB2.3.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Ist die Unterstuetzung bei kommunikativen Einschraenkungen Teil Ihres Versorgungsauftrags?"
+        input_kind: "single"
+        fact_key: "leistung.kommunikation"
+        required: false
+        options:
+          - option_key: "vereinbart"
+            label: "Ja, bei Klient:innen mit kommunikativen Einschraenkungen."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "nicht_betroffen"
+            label: "Derzeit keine Klient:innen mit relevanten kommunikativen Einschraenkungen."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "erfassung"
+        prompt: "Wo sind kommunikative Faehigkeiten, Hilfen und Einschraenkungen (Hoeren, Sehen, Sprache) festgehalten?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "anamnese_mit_hilfsmittel"
+            label: "In Anamnese/Pflegeplan dokumentiert, inkl. genutzter Hilfen (Hoergeraet, Bildkarten)."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Anamnese in der Mappe"}
+          - option_key: "anamnese_ohne_massnahme"
+            label: "In der Anamnese vermerkt, ohne Bezug zu Massnahmen."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "muendlich"
+            label: "Wird muendlich beachtet, aber nicht dokumentiert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeanamnese"}
+          - option_key: "kein_vorgehen"
+            label: "Noch nicht systematisch erhoben."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeanamnese"}
+
+  - item_code: "QB2.3.2"
+    questions:
+      - question_key: "unterstuetzung"
+        prompt: "Wie ist die kommunikationsfoerdernde Unterstuetzung (einschliesslich sozialer Kontakte) geplant und nachgewiesen?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "plan_und_nachweis"
+            label: "Im Pflegeplan festgelegt und in der Durchfuehrung dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Pflegeplan und Leistungsnachweis in der Mappe"}
+          - option_key: "ohne_doku"
+            label: "Erfolgt, ist aber nur im Fliesstext-Bericht erkennbar."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "nicht_systematisch"
+            label: "Noch nicht systematisch geplant."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "dokument", target: "leistungsnachweis"}
+
+  - item_code: "QB2.3.3"
+    questions:
+      - question_key: "angehoerige"
+        prompt: "Wie werden An- und Zugehoerige bei Bedarf zur Kommunikation unterstuetzt und beraten?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "protokolliert"
+            label: "Beratung wird protokolliert (Anlass, Inhalt, Ergebnis)."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Beratungsprotokoll in der Mappe"}
+          - option_key: "ohne_doku"
+            label: "Erfolgt, wird aber nicht strukturiert dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "angehoerigen_kommunikationsprotokoll"}
+          - option_key: "kein_bedarf"
+            label: "Kein Beratungsbedarf bzw. keine einbezogenen An-/Zugehoerigen."
+            signal: "nz"
+            is_default_nz: false
+            actions: []
+
+  # ===========================================================================
+  # QB2.4 — Unterstuetzung bei Verhaltensauffaelligkeiten / psychischen Problemlagen
+  # Auftragsabhaengig -> Leistungs-Relevanz-Frage.
+  # ===========================================================================
+  - item_code: "QB2.4.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Versorgen Sie Klient:innen mit Verhaltensauffaelligkeiten oder psychischen Problemlagen?"
+        input_kind: "single"
+        fact_key: "leistung.verhalten_psyche"
+        required: false
+        options:
+          - option_key: "vereinbart"
+            label: "Ja, das ist Teil unseres Versorgungsspektrums."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "nicht_betroffen"
+            label: "Derzeit keine Klient:innen mit relevanten Verhaltensauffaelligkeiten/psychischen Problemlagen."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "erfassung_beurteilung"
+        prompt: "Wie erfassen Sie Verhaltensweisen systematisch und beurteilen das Gefaehrdungs-/Bedarfspotenzial?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "strukturiert_bewertet"
+            label: "Strukturiert erfasst und mit Blick auf die verbundene Problematik bewertet."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Verhaltens-/Verlaufsdoku in der Mappe"}
+          - option_key: "erfasst_ohne_bewertung"
+            label: "Verhaltensweisen werden notiert, aber nicht systematisch bewertet."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Verhaltensbeobachtungen regelmaessig auswerten und Bedarf ableiten"}
+          - option_key: "kein_vorgehen"
+            label: "Eine zutreffende Erfassung ist noch nicht etabliert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeanamnese"}
+
+  - item_code: "QB2.4.2"
+    questions:
+      - question_key: "faktoren_massnahmen"
+        prompt: "Wie identifizieren Sie verhaltenswirksame Faktoren und leiten Massnahmen ein?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "geplant_dokumentiert"
+            label: "Ausloesende Faktoren sind benannt, Massnahmen geplant und in der Wirkung dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Pflegeplan mit Verlaufsdoku in der Mappe"}
+          - option_key: "reaktion_ohne_plan"
+            label: "Es wird reagiert, ohne strukturierte Massnahmenplanung."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "keine_reaktion_doku"
+            label: "Eine nachvollziehbare Reaktion ist noch nicht dokumentiert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Reaktion auf psychische Belastung/Verhaltensweisen festlegen und dokumentieren"}
+
+  - item_code: "QB2.4.3"
+    questions:
+      - question_key: "beratung_angehoerige"
+        prompt: "Wie beraten und leiten Sie An- und Zugehoerige zum Umgang mit den Verhaltensweisen an?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "anleitungsplan"
+            label: "Anleitung/Beratung erfolgt methodisch und wird im Anleitungsplan dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+          - option_key: "ohne_doku"
+            label: "Beratung erfolgt, wird aber nicht strukturiert dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "angehoerigen_kommunikationsprotokoll"}
+          - option_key: "kein_bedarf"
+            label: "Keine einbezogenen An-/Zugehoerigen oder kein Beratungsbedarf."
+            signal: "nz"
+            is_default_nz: false
+            actions: []
+
+  - item_code: "QB2.4.4"
+    questions:
+      - question_key: "integration"
+        prompt: "Wie werden die Verhaltensweisen bei der Durchfuehrung der uebrigen Pflegemassnahmen beruecksichtigt?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "im_plan"
+            label: "Im Pflegeplan integriert (z. B. Vorgehen bei Abwehr), fuer alle Beteiligten erkennbar."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Pflegeplan in der Mappe"}
+          - option_key: "informell"
+            label: "Wird informell beachtet, aber nicht im Plan festgehalten."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "nicht_beruecksichtigt"
+            label: "Eine systematische Beruecksichtigung ist noch nicht festgelegt."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Umgang mit Verhaltensweisen in die Massnahmenbeschreibungen aufnehmen"}
+
+  # ===========================================================================
+  # QB2.5 — Unterstuetzung bei der Koerperpflege
+  # Plan QB2.2. Kernleistung -> Default an. Schnittstelle QB3: aerztlich
+  # verordnete Salbe/Wundversorgung -> Behandlungspflege (QB3), nicht QB2.
+  # ===========================================================================
+  - item_code: "QB2.5.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Gehoert die Koerperpflege zu den mit Ihren Klient:innen vereinbarten Leistungen?"
+        input_kind: "single"
+        fact_key: "leistung.koerperpflege"
+        required: false
+        options:
+          - option_key: "vereinbart"
+            label: "Ja, Koerperpflege ist Teil der vereinbarten Leistungen."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "nicht_angeboten"
+            label: "Nein, koerperbezogene Pflege ist nicht Teil unseres Leistungsangebots."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "nachweis"
+        prompt: "Wie weisen Sie nach, dass die vereinbarte Koerperpflege tatsaechlich erbracht wurde?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "taegliche_abzeichnung"
+            label: "Taegliche Abzeichnung im Leistungsnachweis, abgestimmt mit Pflegeplan/Vertrag."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Leistungsnachweis in der Mappe"}
+          - option_key: "lueckenhaft"
+            label: "Leistungsnachweis vorhanden, aber lueckenhaft oder nicht deckungsgleich mit dem Plan."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "leistungsnachweis"}
+              - {kind: "prozess", target: "Leistungen taeglich abzeichnen und mit dem Plan abgleichen"}
+          - option_key: "nur_fliesstext"
+            label: "Durchfuehrung erfolgt, ist aber nur im Fliesstext-Bericht erkennbar."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "kein_nachweis"
+            label: "Ein strukturierter Nachweis ist noch nicht etabliert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "leistungsnachweis"}
+              - {kind: "dokument", target: "pflegeanamnese"}
+
+  - item_code: "QB2.5.2"
+    questions:
+      - question_key: "wuensche"
+        prompt: "Wo sind die persoenlichen Wuensche zu Koerperpflege/Intimsphaere festgehalten (z. B. Geschlecht der Pflegekraft, Tageszeit, Rituale, religioese Wuensche)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "anamnese_und_plan"
+            label: "In Anamnese/Biographiebogen dokumentiert und im Pflegeplan beruecksichtigt."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Anamnese/Biographie in der Mappe"}
+          - option_key: "anamnese_ohne_massnahme"
+            label: "In der Anamnese erfasst, aber nicht in konkrete Massnahmen uebersetzt."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "muendlich"
+            label: "Wird muendlich beachtet, aber nicht dokumentiert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeanamnese"}
+              - {kind: "prozess", target: "Praeferenzen bei Aufnahme erheben und dokumentieren"}
+          - option_key: "kein_vorgehen"
+            label: "Noch nicht systematisch erhoben."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeanamnese"}
+
+  - item_code: "QB2.5.3"
+    questions:
+      - question_key: "hautbeobachtung"
+        prompt: "Wie dokumentieren Sie Hautbeobachtungen, besonders an druckgefaehrdeten Stellen (unterhalb der Wundschwelle)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "verlaufsbogen"
+            label: "Mit Hautbeobachtungs-/Verlaufsbogen, Auffaelligkeiten werden datiert dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Hautbefund-Verlaufsbogen in der Mappe"}
+          - option_key: "bericht"
+            label: "Auffaelligkeiten werden im Bericht notiert, ohne strukturierten Verlauf."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "hautbefund_verlaufsbogen"}
+          - option_key: "nur_bei_wunden"
+            label: "Inspektion erfolgt, wird aber nur bei Wunden dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "hautbefund_verlaufsbogen"}
+              - {kind: "prozess", target: "Hautinspektion bei jedem Pflegeeinsatz dokumentieren; bei aerztlich verordneter Wundversorgung in QB3 (Wunddokumentation) wechseln"}
+          - option_key: "kein_vorgehen"
+            label: "Ein festes Vorgehen ist noch nicht etabliert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "hautbefund_verlaufsbogen"}
+
+  # ===========================================================================
+  # QB2.6 — Unterstuetzung bei der Nahrungs- und Fluessigkeitsaufnahme
+  # Plan QB2.3. Auftragsabhaengig -> Leistungs-Relevanz-Frage.
+  # ===========================================================================
+  - item_code: "QB2.6.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Gehoert die Unterstuetzung bei Nahrungs-/Fluessigkeitsaufnahme zu den vereinbarten Leistungen?"
+        input_kind: "single"
+        fact_key: "leistung.ernaehrung"
+        required: false
+        options:
+          - option_key: "vereinbart"
+            label: "Ja, Ernaehrungs-/Fluessigkeitsunterstuetzung ist Teil der vereinbarten Leistungen."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "fallweise"
+            label: "Bei einem Teil der Klient:innen, je nach Bedarf."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "nicht_angeboten"
+            label: "Nein, Ernaehrungsunterstuetzung ist nicht Teil unseres Leistungsangebots."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "erfassung"
+        prompt: "Wie erfassen Sie die Ernaehrungs-/Fluessigkeitssituation und das Risiko einer Mangelernaehrung?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "strukturiert"
+            label: "Strukturiert erfasst (z. B. Gewicht/Verlauf, kuenstliche Ernaehrung), datiert dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Ernaehrungs-/Verlaufsdoku in der Mappe"}
+          - option_key: "teilweise"
+            label: "Teilweise erfasst, ohne durchgaengigen Verlauf."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "risikoassessment_bogen"}
+              - {kind: "prozess", target: "Trink-/Essmenge und Gewichtsverlauf bei Bedarf erfassen"}
+          - option_key: "kein_vorgehen"
+            label: "Ein festes Vorgehen ist noch nicht etabliert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "risikoassessment_bogen"}
+
+  - item_code: "QB2.6.2"
+    questions:
+      - question_key: "unterstuetzung_nachsteuerung"
+        prompt: "Wie ist die Unterstuetzung bei Essen/Trinken geplant und was passiert bei Auffaelligkeiten (z. B. Gewichtsverlust, Trinkverweigerung)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "verlauf_und_meldung"
+            label: "Verlauf wird gefuehrt; bei Abweichung werden Arzt/Angehoerige informiert und dies dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Verlaufsdoku und Kommunikationsnachweis in der Mappe"}
+          - option_key: "gemeldet_ohne_doku"
+            label: "Veraenderungen werden bemerkt und gemeldet, aber unstrukturiert dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "beratungsprotokoll_risiken"}
+              - {kind: "dokument", target: "angehoerigen_kommunikationsprotokoll"}
+          - option_key: "ohne_eskalation"
+            label: "Wird beobachtet, eine Reaktion ist aber nicht nachvollziehbar geregelt."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Eskalationsweg bei Gewichtsverlust/Dehydration festlegen"}
+          - option_key: "kein_vorgehen"
+            label: "Ein festes Vorgehen ist noch nicht etabliert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "beratungsprotokoll_risiken"}
+
+  - item_code: "QB2.6.3"
+    questions:
+      - question_key: "hilfsmittel"
+        prompt: "Wie ist der fachgerechte Einsatz von Hilfsmitteln/kuenstlicher Ernaehrung (z. B. PEG, Trinkhilfen) sichergestellt und dokumentiert?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "dokumentiert"
+            label: "Einsatz und Handhabung sind im Plan beschrieben und je Einsatz dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Pflegeplan und Leistungsnachweis in der Mappe"}
+          - option_key: "ohne_doku"
+            label: "Hilfsmittel werden eingesetzt, die Handhabung aber nicht dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Handhabung der Ernaehrungs-Hilfsmittel je Einsatz abzeichnen"}
+          - option_key: "keine_hilfsmittel"
+            label: "Bei unseren Klient:innen sind keine Ernaehrungs-Hilfsmittel/kuenstliche Ernaehrung im Einsatz."
+            signal: "nz"
+            is_default_nz: false
+            actions: []
+
+  # ===========================================================================
+  # QB2.7 — Unterstuetzung bei der Ausscheidung
+  # Plan QB2.4 (Kontinenz). Auftrags-/fallabhaengig -> Leistungs-Relevanz-Frage.
+  # ===========================================================================
+  - item_code: "QB2.7.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Ist die Kontinenz-/Ausscheidungsunterstuetzung ein Versorgungsthema bei Ihren Klient:innen?"
+        input_kind: "single"
+        fact_key: "leistung.kontinenz"
+        required: false
+        options:
+          - option_key: "vereinbart"
+            label: "Ja, bei betroffenen Klient:innen Teil der vereinbarten Leistungen."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "fallweise"
+            label: "Bei einem Teil der Klient:innen, je nach Bedarf."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "nicht_betroffen"
+            label: "Kontinenz ist bei unseren Klient:innen derzeit kein Versorgungsthema."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "erfassung"
+        prompt: "Wie erfassen Sie die Kontinenzsituation (Kontinenzprofil)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "assessment"
+            label: "Mit strukturiertem Kontinenz-Assessment, Art/Ausmass dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Kontinenzprofil/-assessment in der Mappe"}
+          - option_key: "anamnese"
+            label: "Im Anamnese-/Pflegeplan beschrieben, ohne eigenes Instrument."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeanamnese"}
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "nur_hilfsmittel"
+            label: "Nur als Hilfsmittelbedarf vermerkt, ohne Einschaetzung."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Kontinenzprofil bei Aufnahme erheben"}
+
+  - item_code: "QB2.7.2"
+    questions:
+      - question_key: "massnahmen"
+        prompt: "Wie ist die Auswahl/Anpassung geeigneter Massnahmen und Kontinenzhilfsmittel an den Bedarf dokumentiert?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "bedarfsgerecht"
+            label: "Hilfsmittel/Massnahmen nach dokumentiertem Bedarf gewaehlt, Anpassung bei Veraenderung vermerkt."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Pflegeplan mit Hilfsmitteldoku in der Mappe"}
+          - option_key: "ohne_begruendung"
+            label: "Hilfsmittel im Einsatz, Bedarfsbegruendung aber nicht dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "standard"
+            label: "Standardversorgung ohne individuelle Anpassung."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Hilfsmittel/Hygieneintervalle an den individuellen Bedarf anpassen"}
+          - option_key: "keine_hilfsmittel"
+            label: "Keine Kontinenzhilfsmittel im Einsatz."
+            signal: "nz"
+            is_default_nz: false
+            actions: []
+
+  - item_code: "QB2.7.3"
+    questions:
+      - question_key: "beratung_einsatz"
+        prompt: "Wie erfolgt die Hilfsmittelberatung und der fachgerechte Einsatz der Ausscheidungs-Hilfsmittel (inkl. Foerderpotenzial wie Toilettentraining)?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "plan_und_doku"
+            label: "Beratung und ggf. Foerderplan (Toiletten-/Trainingsplan) vorhanden und im Verlauf dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Foerder-/Trainingsplan in der Mappe"}
+          - option_key: "ohne_plan"
+            label: "Foerderung/Beratung erfolgt, ohne strukturierten Plan."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Toiletten-/Trainingsplan einfuehren, wo Kontinenzerhalt moeglich ist"}
+          - option_key: "nur_kompensierend"
+            label: "Nur kompensierende Versorgung, Foerderpotenzial nicht geprueft."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "beratungsprotokoll_risiken"}
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "nicht_indiziert"
+            label: "Kontinenzfoerderung ist bei unseren Klient:innen nicht indiziert (z. B. dauerhaft inkontinent/palliativ)."
+            signal: "nz"
+            is_default_nz: false
+            actions: []
+
+  # ===========================================================================
+  # QB2.8 — Gestaltung des Alltagslebens / soziale Kontakte
+  # Plan QB2.5.2 (Aktivierung/Teilhabe). In 1a oft NICHT beauftragt
+  # -> klassischer Leistungs-Relevanz-Fall (n.z. bei reinem Grundpflege-Auftrag).
+  # ===========================================================================
+  - item_code: "QB2.8.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Gehoeren Alltagsgestaltung/Aktivierung/soziale Kontakte zu den mit Ihren Klient:innen vereinbarten Leistungen?"
+        input_kind: "single"
+        fact_key: "leistung.psychosozial"
+        required: false
+        options:
+          - option_key: "vereinbart"
+            label: "Ja, Aktivierung/Alltagsgestaltung ist Teil der vereinbarten Leistungen."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "nicht_angeboten"
+            label: "Nein, wir erbringen ausschliesslich koerperbezogene Pflege ohne Aktivierungsauftrag."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "interessen"
+        prompt: "Wo sind Interessen und Gewohnheiten der versorgten Person festgehalten?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "anamnese"
+            label: "In Anamnese/Biographiebogen dokumentiert und im Plan beruecksichtigt."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Anamnese/Biographie in der Mappe"}
+          - option_key: "teilweise"
+            label: "Teilweise erfasst, ohne Bezug zu Massnahmen."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "kein_vorgehen"
+            label: "Noch nicht systematisch erhoben."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeanamnese"}
+
+  - item_code: "QB2.8.2"
+    questions:
+      - question_key: "tagesstruktur"
+        prompt: "Wie ist bei Bedarf eine individuelle Tagesstruktur erarbeitet und ihre Umsetzung nachgewiesen?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "schriftlich_und_nachweis"
+            label: "Schriftlich fixiert und die Umsetzung im Leistungsnachweis/Verlauf dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Tagesstruktur-Plan und Leistungsnachweis in der Mappe"}
+          - option_key: "muendlich"
+            label: "Wird gelebt, aber nicht schriftlich fixiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "prozess", target: "Individuelle Tagesstruktur schriftlich festhalten"}
+          - option_key: "keine_struktur"
+            label: "Trotz Bedarf besteht noch keine Tagesstruktur."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "kein_bedarf"
+            label: "Bei unseren Klient:innen besteht kein Bedarf an einer eigenen Tagesstruktur."
+            signal: "nz"
+            is_default_nz: false
+            actions: []
+
+  - item_code: "QB2.8.3"
+    questions:
+      - question_key: "beschaeftigung_kontakte"
+        prompt: "Welche Unterstuetzung bei Beschaeftigung und sozialen Kontakten ist vereinbart und nachgewiesen?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "plan_und_nachweis"
+            label: "Individuell abgestimmte Angebote im Plan, Durchfuehrung im Leistungsnachweis dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Plan und Leistungsnachweis in der Mappe"}
+          - option_key: "ohne_abstimmung"
+            label: "Angebote erfolgen, ohne individuelle Abstimmung/Doku."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+              - {kind: "dokument", target: "leistungsnachweis"}
+          - option_key: "sporadisch"
+            label: "Nur sporadisch, nicht geplant."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "pflegeplanung"}
+          - option_key: "nicht_vereinbart"
+            label: "Beschaeftigung/soziale Kontakte sind nicht Teil der vereinbarten Leistungen."
+            signal: "nz"
+            is_default_nz: false
+            actions: []
+
+  # ===========================================================================
+  # QB2.9 — Anleitung und Beratung pflegender An- und Zugehoeriger
+  # Plan QB2.5.3 (Angehoerige). Nur gesondert, wenn Verbesserung der
+  # Pflegekompetenz expliziter Auftrag ist -> Leistungs-Relevanz-Frage.
+  # Experten-Review R2: korrekt Angehoerigen-Vorlagen (NICHT hautbefund).
+  # ===========================================================================
+  - item_code: "QB2.9.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Ist die Anleitung/Beratung pflegender An- und Zugehoeriger ein eigenstaendiger Auftrag mit eigenem Ziel?"
+        input_kind: "single"
+        fact_key: "leistung.anleitung_angehoerige"
+        required: false
+        options:
+          - option_key: "auftrag"
+            label: "Ja, als eigenstaendiger Auftrag mit definiertem Ziel."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "kein_auftrag"
+            label: "Nein, eine gesonderte Pflegekompetenz-Schulung Angehoeriger ist nicht beauftragt."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "lernvoraussetzungen"
+        prompt: "Wie erfassen Sie Lernvoraussetzungen und Fertigkeiten der An- und Zugehoerigen?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "im_anleitungsplan"
+            label: "Im Anleitungsplan erfasst und dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+          - option_key: "informell"
+            label: "Informell beachtet, aber nicht dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+              - {kind: "prozess", target: "Lernvoraussetzungen vor Anleitungsbeginn erfassen"}
+          - option_key: "nicht_erfasst"
+            label: "Lernvoraussetzungen werden noch nicht erfasst."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+
+  - item_code: "QB2.9.2"
+    questions:
+      - question_key: "planung"
+        prompt: "Liegt eine abgestimmte Planung edukativer Massnahmen fuer An- und Zugehoerige vor?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "vollstaendig"
+            label: "Ja, vollstaendig dokumentiert (Ziele, Inhalte, Schritte)."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+          - option_key: "teilweise"
+            label: "Planung vorhanden, aber nicht vollstaendig dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+          - option_key: "keine"
+            label: "Eine abgestimmte Planung ist noch nicht dokumentiert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+
+  - item_code: "QB2.9.3"
+    questions:
+      - question_key: "methodik"
+        prompt: "Wie erfolgt die Anleitung methodisch und mit Wissensvermittlung?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "methodisch"
+            label: "Auf Basis definierter Methoden, mit dokumentierter Wissensvermittlung."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+          - option_key: "unsystematisch"
+            label: "Beratung erfolgt, aber unsystematisch."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+              - {kind: "prozess", target: "Anleitungsmethode und -schritte festlegen"}
+          - option_key: "kein_vorgehen"
+            label: "Eine methodische Vorgehensweise ist noch nicht festgelegt."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+
+  - item_code: "QB2.9.4"
+    questions:
+      - question_key: "kompetenzentwicklung"
+        prompt: "Wie wird die Entwicklung der Pflegekompetenz erfasst und in die Planung einbezogen?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "verlauf"
+            label: "Die Kompetenzentwicklung wird im Verlauf erfasst und fliesst in die Planung zurueck."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+          - option_key: "punktuell"
+            label: "Wird punktuell festgehalten, ohne Rueckfluss in die Planung."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+              - {kind: "prozess", target: "Lernfortschritt regelmaessig auswerten und Planung anpassen"}
+          - option_key: "nicht_erfasst"
+            label: "Eine Verlaufserfassung ist noch nicht etabliert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_angehoerige"}
+
+  - item_code: "QB2.9.5"
+    questions:
+      - question_key: "qualifikation"
+        prompt: "Wie ist sichergestellt, dass die Beratung durch eine Pflegefachperson (mind. dreijaehrige Ausbildung) erfolgt?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "nachgewiesen"
+            label: "Eine Pflegefachperson fuehrt die Beratung durch; die Qualifikation ist nachgewiesen."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Qualifikationsnachweis der beratenden Pflegefachperson"}
+          - option_key: "ohne_nachweis"
+            label: "Eine Fachperson berät, der Qualifikationsnachweis ist aber nicht hinterlegt."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "qualifikationsmatrix"}
+          - option_key: "unklar"
+            label: "Die fachliche Zuordnung der Beratung ist noch nicht geregelt."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "qualifikationsmatrix"}
+              - {kind: "prozess", target: "Beratung verbindlich einer Pflegefachperson zuordnen"}
+
+  # ===========================================================================
+  # QB2.10 — Anleitung/Beratung der versorgten Person (Selbstpflegekompetenz)
+  # Analog QB2.9: nur gesondert bei explizitem Auftrag mit abgrenzbaren
+  # Lerneinheiten -> Leistungs-Relevanz-Frage. Vorlage: anleitungsplan_patient.
+  # ===========================================================================
+  - item_code: "QB2.10.1"
+    questions:
+      - question_key: "leistung_relevanz"
+        prompt: "Ist die Foerderung der Selbstpflegekompetenz der versorgten Person ein eigenstaendiger Auftrag mit abgrenzbaren Lerneinheiten?"
+        input_kind: "single"
+        fact_key: "leistung.anleitung_patient"
+        required: false
+        options:
+          - option_key: "auftrag"
+            label: "Ja, als eigenstaendiger Auftrag mit definierten Lerneinheiten."
+            signal: "stark"
+            is_default_nz: false
+            actions: []
+          - option_key: "kein_auftrag"
+            label: "Nein; Beratung erfolgt nur regelhaft waehrend der Pflege (nicht gesondert beauftragt)."
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+      - question_key: "lernvoraussetzungen"
+        prompt: "Wie erfassen Sie Lernvoraussetzungen und Fertigkeiten der versorgten Person?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "im_anleitungsplan"
+            label: "Im Anleitungsplan erfasst und dokumentiert."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+          - option_key: "informell"
+            label: "Informell beachtet, aber nicht dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+              - {kind: "prozess", target: "Lernvoraussetzungen der versorgten Person vor Anleitungsbeginn erfassen"}
+          - option_key: "nicht_erfasst"
+            label: "Lernvoraussetzungen werden noch nicht erfasst."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+
+  - item_code: "QB2.10.2"
+    questions:
+      - question_key: "planung"
+        prompt: "Liegt eine abgestimmte Planung edukativer Massnahmen fuer die versorgte Person vor?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "vollstaendig"
+            label: "Ja, vollstaendig dokumentiert (Ziele, Inhalte, Schritte)."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+          - option_key: "teilweise"
+            label: "Planung vorhanden, aber nicht vollstaendig dokumentiert."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+          - option_key: "keine"
+            label: "Eine abgestimmte Planung ist noch nicht dokumentiert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+
+  - item_code: "QB2.10.3"
+    questions:
+      - question_key: "methodik"
+        prompt: "Wie erfolgt die Anleitung der versorgten Person methodisch und mit Wissensvermittlung?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "methodisch"
+            label: "Auf Basis definierter Methoden, mit dokumentierter Wissensvermittlung."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+          - option_key: "unsystematisch"
+            label: "Beratung erfolgt, aber unsystematisch."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+              - {kind: "prozess", target: "Anleitungsmethode und -schritte festlegen"}
+          - option_key: "kein_vorgehen"
+            label: "Eine methodische Vorgehensweise ist noch nicht festgelegt."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+
+  - item_code: "QB2.10.4"
+    questions:
+      - question_key: "kompetenzentwicklung"
+        prompt: "Wie wird die Entwicklung der Selbstpflegekompetenz erfasst und in die Planung einbezogen?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "verlauf"
+            label: "Der Fortschritt wird im Verlauf erfasst und fliesst in die Planung zurueck."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+          - option_key: "punktuell"
+            label: "Wird punktuell festgehalten, ohne Rueckfluss in die Planung."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+              - {kind: "prozess", target: "Lernfortschritt regelmaessig auswerten und Planung anpassen"}
+          - option_key: "nicht_erfasst"
+            label: "Eine Verlaufserfassung ist noch nicht etabliert."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "anleitungsplan_patient"}
+
+  - item_code: "QB2.10.5"
+    questions:
+      - question_key: "qualifikation"
+        prompt: "Wie ist sichergestellt, dass die Beratung durch eine Fachkraft (mind. dreijaehrige Ausbildung) erfolgt?"
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "nachgewiesen"
+            label: "Eine Fachkraft fuehrt die Beratung durch; die Qualifikation ist nachgewiesen."
+            signal: "stark"
+            is_default_nz: false
+            actions:
+              - {kind: "nachweis", target: "Qualifikationsnachweis der beratenden Fachkraft"}
+          - option_key: "ohne_nachweis"
+            label: "Eine Fachkraft beraet, der Qualifikationsnachweis ist aber nicht hinterlegt."
+            signal: "teil"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "qualifikationsmatrix"}
+          - option_key: "unklar"
+            label: "Die fachliche Zuordnung der Beratung ist noch nicht geregelt."
+            signal: "offen"
+            is_default_nz: false
+            actions:
+              - {kind: "dokument", target: "qualifikationsmatrix"}
+              - {kind: "prozess", target: "Beratung verbindlich einer Fachkraft zuordnen"}
