@@ -235,6 +235,17 @@ export default function OnboardingPage() {
                 placeholder="+49 …"
               />
 
+              {/* Transparenz: Preis/Laufzeit + Einwilligung (DSGVO Art. 13, R2-5) */}
+              <div className="rounded-lg bg-petrol-50 border border-petrol-100 px-3 py-2.5 text-xs text-petrol-800 leading-relaxed">
+                <span className="font-semibold">14 Tage kostenlos testen.</span> Danach 80 € / Monat
+                (netto), Mindestlaufzeit 24 Monate. Die Diagnose bleibt dauerhaft kostenlos.
+                Mit „Konto erstellen" stimmen Sie unseren{" "}
+                <a href="/agb" target="_blank" rel="noopener" className="underline hover:text-petrol-900">AGB</a>{" "}
+                und der{" "}
+                <a href="/datenschutz" target="_blank" rel="noopener" className="underline hover:text-petrol-900">Datenschutzerklärung</a>{" "}
+                zu.
+              </div>
+
               <div className="flex gap-3 pt-2">
                 <Button
                   type="button"
@@ -257,6 +268,14 @@ export default function OnboardingPage() {
               Anmelden
             </Link>
           </p>
+
+          {/* Rechtliche Transparenz (Anbieterkennzeichnung, DSGVO Art. 13) */}
+          <div className="mt-4 pt-4 border-t border-gray-100 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-gray-500">
+            <a href="/impressum" target="_blank" rel="noopener" className="hover:text-petrol-700 hover:underline">Impressum</a>
+            <a href="/datenschutz" target="_blank" rel="noopener" className="hover:text-petrol-700 hover:underline">Datenschutz</a>
+            <a href="/agb" target="_blank" rel="noopener" className="hover:text-petrol-700 hover:underline">AGB</a>
+            <span className="text-gray-400">Anbieter: Fröhlich Dienste</span>
+          </div>
         </CardBody>
       </Card>
     </div>

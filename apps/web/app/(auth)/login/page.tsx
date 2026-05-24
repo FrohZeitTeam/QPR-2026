@@ -88,6 +88,14 @@ export default function LoginPage() {
               </Link>
             </span>
           </div>
+
+          {/* Rechtliche Transparenz (Anbieterkennzeichnung, DSGVO Art. 13) */}
+          <div className="mt-4 pt-4 border-t border-gray-100 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-gray-500">
+            <a href="/impressum" target="_blank" rel="noopener" className="hover:text-petrol-700 hover:underline">Impressum</a>
+            <a href="/datenschutz" target="_blank" rel="noopener" className="hover:text-petrol-700 hover:underline">Datenschutz</a>
+            <a href="/agb" target="_blank" rel="noopener" className="hover:text-petrol-700 hover:underline">AGB</a>
+            <span className="text-gray-400">Anbieter: Fröhlich Dienste</span>
+          </div>
         </CardBody>
       </Card>
     </div>
