@@ -39,6 +39,30 @@ def test_onboard_persists_ik_number(client):
     assert org["ik_number"] == "461234567"
 
 
+def test_onboard_persists_address(client):
+    """Anschrift aus dem Onboarding landet in den Org-Stammdaten (Issue #7:
+    sonst Platzhalter auf dem Mappen-Deckblatt)."""
+    r = client.post(
+        "/api/org/onboard",
+        json={
+            "org_name": "Pflegedienst Adresse",
+            "pruefteil": "1a",
+            "email": "chef@adr-dienst.de",
+            "password": "verysecret123",
+            "first_name": "Chef",
+            "last_name": "Adr",
+            "street": "Hauptstraße 12",
+            "postal_code": "12345",
+            "city": "Musterstadt",
+        },
+    )
+    assert r.status_code == 201
+    org = client.get("/api/org").json()
+    assert org["street"] == "Hauptstraße 12"
+    assert org["postal_code"] == "12345"
+    assert org["city"] == "Musterstadt"
+
+
 def test_inhaber_can_invite_member(client, onboarded_org):
     r = client.post(
         "/api/org/members/invite",

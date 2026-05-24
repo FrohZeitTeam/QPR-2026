@@ -91,6 +91,9 @@ def onboard_organization(
     last_name: str,
     phone: str | None = None,
     ik_number: str | None = None,
+    street: str | None = None,
+    postal_code: str | None = None,
+    city: str | None = None,
     user_agent: str | None = None,
     ip_address: str | None = None,
     device_name: str | None = None,
@@ -118,6 +121,9 @@ def onboard_organization(
             name=org_name,
             pruefteil=pruefteil,
             ik_number=(ik_number.strip() or None) if ik_number else None,
+            street=(street.strip() or None) if street else None,
+            postal_code=(postal_code.strip() or None) if postal_code else None,
+            city=(city.strip() or None) if city else None,
             trial_ends_at=trial_ends_at,
         )
         user = create_user(

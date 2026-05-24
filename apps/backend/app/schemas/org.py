@@ -13,6 +13,10 @@ class OrgOnboardRequest(BaseModel):
     last_name: str = Field(min_length=1, max_length=120)
     phone: str | None = Field(default=None, max_length=32)
     ik_number: str | None = Field(default=None, max_length=20)
+    # Anschrift (optional, aber fürs Mappen-Deckblatt empfohlen — sonst Platzhalter)
+    street: str | None = Field(default=None, max_length=255)
+    postal_code: str | None = Field(default=None, max_length=10)
+    city: str | None = Field(default=None, max_length=120)
 
 
 class OrgResponse(BaseModel):

@@ -36,6 +36,9 @@ export default function OnboardingPage() {
   // Step 1: Org
   const [orgName, setOrgName] = useState("");
   const [ikNumber, setIkNumber] = useState("");
+  const [street, setStreet] = useState("");
+  const [postalCode, setPostalCode] = useState("");
+  const [city, setCity] = useState("");
   const [pruefteil, setPruefteil] = useState<Pruefteil>("1a");
 
   // Step 2: User
@@ -67,6 +70,9 @@ export default function OnboardingPage() {
         last_name: lastName,
         phone: phone || null,
         ik_number: ikNumber.trim() || null,
+        street: street.trim() || null,
+        postal_code: postalCode.trim() || null,
+        city: city.trim() || null,
       });
       router.replace("/dashboard");
     } catch (e) {
@@ -140,6 +146,41 @@ export default function OnboardingPage() {
                 inputMode="numeric"
                 placeholder="z. B. 461234567"
               />
+
+              <Input
+                label="Straße & Hausnummer"
+                hint="optional – erscheint auf dem Deckblatt der Prüfungsmappe"
+                type="text"
+                value={street}
+                onChange={(e) => setStreet(e.target.value)}
+                maxLength={255}
+                autoComplete="street-address"
+                placeholder="z. B. Hauptstraße 12"
+              />
+
+              <div className="grid grid-cols-3 gap-4">
+                <Input
+                  label="PLZ"
+                  type="text"
+                  value={postalCode}
+                  onChange={(e) => setPostalCode(e.target.value)}
+                  maxLength={10}
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  placeholder="12345"
+                />
+                <div className="col-span-2">
+                  <Input
+                    label="Ort"
+                    type="text"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    maxLength={120}
+                    autoComplete="address-level2"
+                    placeholder="z. B. Musterstadt"
+                  />
+                </div>
+              </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
