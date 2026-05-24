@@ -29,3 +29,10 @@ dist/
 *.log
 PDFs/
 .claude/
+
+# QM/UX-Tooling — generierte PDFs + PNG-Renders + QA-Reports (Artefakte)
+qm/pdf_qa/out/
+# claude-flow/ruflo Laufzeit (Sessions/Logs/Metrics)
+.claude-flow/
+.swarm/
+.hive-mind/
