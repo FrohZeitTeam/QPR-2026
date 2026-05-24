@@ -45,14 +45,14 @@ neue Use-Cases.
 - ✅ (R1, visuell) PDF-Fußzeile: „Seite X von Y" brach senkrecht um (`width:100%` links quetschte Margin-Boxen) → ausgewogene Drittel + `nowrap`.
 
 ### Offen (P2-Backlog — Tester dürfen Belege/Details/Priorität schärfen, nicht nur wiederholen)
-- ⬜ Kein Multi-Standort/Gruppen-Tier (Trägerebene, Cross-Org-Reporting, Konzept-Sharing).
-- ⬜ IK-Nummer nicht im Onboarding → PDFs/Mappe „IK: —".
-- ⬜ Demo-/Trial-PDFs RC4-verschlüsselt → eigene Entwürfe nicht prüf-/kopierbar.
-- ⬜ AKI/pHKP-Vorlagen fachlich noch dünn (Beatmungsparameter strukturieren, Weaning/SBT, 3-stufiger Krisenplan, Schweigepflichtentbindung).
-- ⬜ 1b-`risikoassessment_bogen` enthält klinische Skalen (Braden/MNA) → 1b-Variante ohne Pflegeskalen.
-- ⬜ Kein „Early-Win" nach QB1 (Zwischenerfolg) → Abbruchrisiko bei langem QB2.
-- ⬜ „score 1.0 + Ampel rot" gleichzeitig → Label „Beantwortungsfortschritt" missverständlich.
-- ⬜ DOCX-Export im Trial gesperrt → Ausfüllen erschwert.
+- ⬜ Kein Multi-Standort/Gruppen-Tier (Trägerebene, Cross-Org-Reporting, Konzept-Sharing). *(größeres Feature — vor Umsetzung mit Inhaber abstimmen)*
+- ✅ IK-Nummer jetzt im Onboarding (Schritt 1, optional) → fließt in PDFs/Mappe.
+- ⬜ Demo-/Trial-PDFs RC4-verschlüsselt → bewusste Conversion-Schranke im kostenlosen Tier (kein Bug); im Trial besteht Vollzugang.
+- ✅ AKI-Aufnahmedoku (Beatmungsparameter/Weaning-SBT/Sekretmgmt/Schweigepflicht) + pHKP 3-stufiger Krisenplan vertieft. *(weitere AKI/pHKP-Vorlagen ggf. später)*
+- ✅ 1b-`risikoassessment_bogen` rendert ohne klinische Skalen (beobachtungsbasierte Alltagsrisiken).
+- ✅ „Early-Win" nach vollständig bearbeitetem QB (Erfolgsmeldung + Sprung zum nächsten QB).
+- ✅ „score 1.0 + Ampel rot": Label → „Bearbeitungsstand" + „Anteil beantworteter Fragen – keine Qualitätsnote", neutrale graue Optik.
+- ⬜ DOCX-Export im Trial gesperrt → bewusste Conversion-Schranke (kein Bug).
 - ⬜ PDF: ENTWURF-Wasserzeichen kann in Tabellen Buchstaben streuen (Render-Artefakt prüfen).
 - ⬜ (R1, visuell) PDF-Font-Mix [×2]: Fließtext DejaVu/Helvetica vs. Web-UI Inter → uneinheitlicher Marken-Eindruck; eingebettete Schrift (Source Sans/Noto) wäre hübscher + ReportLab-Mappe-Font angleichen.
 - ⬜ (R1, visuell) Mappe-Deckblatt wirkt leer / „Word-97-Optik" → Deckblatt-Redesign (Logo/Wortmarke, klare Typo-Hierarchie).
