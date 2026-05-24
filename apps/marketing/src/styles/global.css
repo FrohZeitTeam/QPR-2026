@@ -485,7 +485,7 @@
   }
   .progress-bar-fill {
     height: 100%;
-    width: 67%;
+    width: 92%;
     background: linear-gradient(90deg, var(--color-action-600), var(--color-ampel-a));
     border-radius: 4px;
   }

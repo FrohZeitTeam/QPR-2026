@@ -72,17 +72,17 @@
         </div>
       </div>
 
-      <!-- Headline -->
+      <!-- Headline — Angst (Countdown) löst über der Falte in Ruhe/Entlastung auf -->
       <h1 id="hero-headline" style="margin: 0; color: var(--color-petrol-900);">
-        Kein C. Kein D.<br />
-        <span style="color: var(--color-action-600); position: relative; display: inline-block;">
-          Keine bösen Überraschungen.
+        Am Prüftag wissen, dass<br />
+        <span style="color: var(--color-ampel-a); position: relative; display: inline-block;">
+          alles grün ist.
           <span
             aria-hidden="true"
             style="
               position: absolute; bottom: 2px; left: 0; right: 0;
-              height: 3px; background: var(--color-action-400);
-              border-radius: 2px; opacity: 0.5;
+              height: 3px; background: var(--color-ampel-a);
+              border-radius: 2px; opacity: 0.45;
             "
           ></span>
         </span>
@@ -160,14 +160,14 @@
           <div
             class="progress-bar-wrap"
             role="progressbar"
-            aria-valuenow="67"
+            aria-valuenow="92"
             aria-valuemin="0"
             aria-valuemax="100"
-            aria-label="67 Prozent abgeschlossen"
+            aria-label="92 Prozent abgeschlossen"
           >
             <div class="progress-bar-fill"></div>
           </div>
-          <span class="summary-pct">67 %</span>
+          <span class="summary-pct">92 %</span>
         </div>
 
         <!-- Prüfbereiche -->
@@ -196,14 +196,14 @@
           </div>
 
           <div class="pruef-row">
-            <div class="pruef-icon" style="background: var(--color-ampel-c-bg);" aria-hidden="true">🤝</div>
+            <div class="pruef-icon" style="background: var(--color-ampel-a-bg);" aria-hidden="true">🤝</div>
             <span class="pruef-label">Überleitung &amp; Kommunikation</span>
-            <span class="pruef-count">4/9</span>
-            <div class="ampel-dots" aria-label="Bewertung C">
-              <div class="dot a"></div><div class="dot c"></div>
-              <div class="dot off"></div><div class="dot off"></div>
+            <span class="pruef-count">9/9</span>
+            <div class="ampel-dots" aria-label="Bewertung A">
+              <div class="dot a"></div><div class="dot a"></div>
+              <div class="dot a"></div><div class="dot a"></div>
             </div>
-            <span class="bewertung-chip chip-c">C</span>
+            <span class="bewertung-chip chip-a">A</span>
           </div>
 
           <div class="pruef-row">
@@ -218,14 +218,14 @@
           </div>
 
           <div class="pruef-row">
-            <div class="pruef-icon" style="background: var(--color-neutral-100);" aria-hidden="true">👨‍👩‍👧</div>
+            <div class="pruef-icon" style="background: var(--color-ampel-a-bg);" aria-hidden="true">👨‍👩‍👧</div>
             <span class="pruef-label">Angehörigenbelastung erkennen</span>
-            <span class="pruef-count">0/5</span>
-            <div class="ampel-dots" aria-label="Noch nicht bewertet">
-              <div class="dot off"></div><div class="dot off"></div>
-              <div class="dot off"></div><div class="dot off"></div>
+            <span class="pruef-count">5/5</span>
+            <div class="ampel-dots" aria-label="Bewertung A">
+              <div class="dot a"></div><div class="dot a"></div>
+              <div class="dot a"></div><div class="dot a"></div>
             </div>
-            <span class="bewertung-chip" style="background: var(--color-neutral-100); color: var(--color-neutral-400);">–</span>
+            <span class="bewertung-chip chip-a">A</span>
           </div>
 
         </div><!-- /dashboard-body -->
@@ -240,12 +240,12 @@
 
       </div><!-- /dashboard-card -->
 
-      <!-- Schwebende Benachrichtigung -->
-      <div class="float-notif" role="note" aria-label="Hinweis: Handlungsbedarf">
-        <div class="notif-icon" aria-hidden="true">⚠️</div>
+      <!-- Schwebende Benachrichtigung — grüner Zielzustand (Entlastung) -->
+      <div class="float-notif" role="note" aria-label="Hinweis: prüfungsbereit">
+        <div class="notif-icon" style="background: var(--color-ampel-a-bg);" aria-hidden="true">✅</div>
         <div class="notif-text">
-          <strong>Handlungsbedarf</strong>
-          <span>Überleitung: 5 Maßnahmen offen</span>
+          <strong style="color: var(--color-ampel-a);">Prüfungsbereit</strong>
+          <span>Heute ist alles grün</span>
         </div>
       </div>
 
