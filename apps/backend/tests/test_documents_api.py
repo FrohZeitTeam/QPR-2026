@@ -18,6 +18,21 @@ def _make_pdf_bytes() -> bytes:
     return b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF"
 
 
+def _make_multipage_pdf(npages: int, title: str = "Doc") -> bytes:
+    """Echtes, mehrseitiges PDF (ReportLab) — für die Gesamtmappe-Merge-Tests."""
+    from reportlab.lib.pagesizes import A4
+    from reportlab.pdfgen import canvas
+
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=A4)
+    for p in range(npages):
+        c.setFont("Helvetica", 14)
+        c.drawString(72, 720, f"{title} — Seite {p + 1}")
+        c.showPage()
+    c.save()
+    return buf.getvalue()
+
+
 def _upload(client, *, filename="test.pdf", content_type="application/pdf",
             title="Test-Dokument", doc_type="sonstiges", qb_key=None,
             valid_from=None, valid_until=None, data=None):
@@ -351,6 +366,65 @@ class TestMappe:
             cover = zf.read("00_Deckblatt_Inhaltsverzeichnis.pdf")
 
         assert cover[:4] == b"%PDF", "Deckblatt ist kein gültiges PDF"
+
+    def test_mappe_pdf_navigable_outline_and_page_numbers(self, client, onboarded_org):
+        """P1-Regression: Die Gesamtmappe-PDF muss navigierbar sein —
+        PDF-Lesezeichen (Outline) je Dokument + durchlaufende Seitenzahlen
+        („Seite X von N") als Overlay auf jeder Seite.
+        """
+        from pypdf import PdfReader
+
+        _upload(client, data=_make_multipage_pdf(3, "Risiko"), qb_key="QB1",
+                doc_type="hygieneplan", title="Risikoanalyse", filename="risiko.pdf")
+        _upload(client, data=_make_multipage_pdf(4, "Hygiene"), qb_key="QB5",
+                doc_type="hygieneplan", title="Hygieneplan 2026", filename="hygiene.pdf")
+
+        resp = client.post("/api/documents/mappe.pdf", json={})
+        assert resp.status_code == 200, resp.text
+        assert resp.headers.get("content-type", "").startswith("application/pdf")
+
+        reader = PdfReader(io.BytesIO(resp.content))
+        total = len(reader.pages)
+        # Deckblatt(1) + Checkliste(1) + 3 + 4 = 9 Seiten
+        assert total == 9, total
+
+        # Outline vorhanden und enthält die Dokumenttitel.
+        assert len(reader.outline) > 0, "kein PDF-Lesezeichen erzeugt"
+
+        def _flatten(items, out):
+            for it in items:
+                if isinstance(it, list):
+                    _flatten(it, out)
+                else:
+                    out.append(it.title)
+            return out
+
+        titles = _flatten(reader.outline, [])
+        assert "Risikoanalyse" in titles
+        assert "Hygieneplan 2026" in titles
+
+        # Durchlaufende Seitenzahlen auf jeder Seite (Stichprobe Anfang/Mitte/Ende).
+        for i in (0, total // 2, total - 1):
+            text = reader.pages[i].extract_text() or ""
+            assert f"Seite {i + 1} von {total}" in text, f"Seitenzahl fehlt auf Seite {i + 1}"
+
+        # TOC-Startseite je Eingebettetem: Outline-Ziel von „Risikoanalyse" muss
+        # mit der im Deckblatt genannten Startseite übereinstimmen (Konsistenz).
+        risiko = next(
+            it for it in _outline_leaves(reader.outline) if it.title == "Risikoanalyse"
+        )
+        risiko_page = reader.get_destination_page_number(risiko) + 1
+        assert f"S. {risiko_page}" in (reader.pages[0].extract_text() or "")
+
+
+def _outline_leaves(items):
+    out = []
+    for it in items:
+        if isinstance(it, list):
+            out.extend(_outline_leaves(it))
+        else:
+            out.append(it)
+    return out
 
 
 # ─── Tenant-Isolation ────────────────────────────────────────────────────────

@@ -186,8 +186,15 @@ def _build_cover_pdf(
     docs: list[Document],
     qb_filter: list[str] | None,
     org=None,
+    doc_start_pages: dict[int, int] | None = None,
 ) -> bytes:
-    """Erzeugt Deckblatt + Inhaltsverzeichnis als PDF-Bytes."""
+    """Erzeugt Deckblatt + Inhaltsverzeichnis als PDF-Bytes.
+
+    doc_start_pages: optionales Mapping ``doc.id → 1-basierte Startseite`` im
+        zusammengeführten Gesamt-PDF. Wenn gesetzt, wird je Inhaltsverzeichnis-
+        Eintrag rechtsbündig die Startseite (".... S. N") ergänzt. Nur für den
+        PDF-Gesamtmappen-Export relevant (ZIP/Legacy übergeben None).
+    """
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)
 
@@ -312,12 +319,21 @@ def _build_cover_pdf(
             wrapped = _word_wrap(line_text, max_chars=85)
             c.setFont("Helvetica", 9)
             c.setFillColor(colors.black)
+            # Startseite im Gesamt-PDF (nur PDF-Export). Wird rechtsbündig auf der
+            # ERSTEN Zeile des Eintrags ausgegeben.
+            start_page = (doc_start_pages or {}).get(doc.id)
+            first_line_y = y
             for line in wrapped:
                 if warning and line == wrapped[-1]:
                     c.setFillColor(colors.HexColor("#CC3300"))
                 c.drawString(MARGIN_LEFT, y, line)
                 c.setFillColor(colors.black)
                 y -= 0.4 * cm
+            if start_page is not None:
+                c.setFont("Helvetica", 9)
+                c.setFillColor(colors.HexColor("#1A3A5C"))
+                c.drawRightString(PAGE_W - MARGIN_RIGHT, first_line_y, f"S. {start_page}")
+                c.setFillColor(colors.black)
 
         y -= 0.3 * cm
 
@@ -415,6 +431,36 @@ def _draw_footer(c: canvas.Canvas) -> None:
         1.5 * cm,
         f"Datum: {date.today().strftime('%d.%m.%Y')}",
     )
+
+
+def _page_number_overlay(page_no: int, total: int, width: float, height: float) -> "object":
+    """Erzeugt eine transparente ReportLab-Seite mit „Seite X von N" zentriert
+    am unteren Rand und gibt das pypdf-PageObject zurück (zum Überlagern via
+    merge_page). Die Größe wird je Seite übergeben, damit das Overlay auch bei
+    abweichenden Formaten (z. B. Querformat-Uploads) korrekt unten sitzt.
+
+    Bewusst dezent (8 pt, grau, sehr tief am Rand) — zerstört bestehende
+    Dokument-Footer nicht und kollidiert nicht mit dem Deckblatt-Footer
+    (dieser steht links/rechts, das Overlay mittig).
+    """
+    from pypdf import PdfReader
+
+    buf = io.BytesIO()
+    oc = canvas.Canvas(buf, pagesize=(width, height))
+    oc.setFont("Helvetica", 8)
+    oc.setFillColor(colors.grey)
+    oc.drawCentredString(width / 2.0, 0.85 * cm, f"Seite {page_no} von {total}")
+    oc.save()
+    buf.seek(0)
+    return PdfReader(buf).pages[0]
+
+
+def _outline_qb_label(qb: str | None, pruefteil: str) -> str:
+    """Lesbarer QB-Gruppentitel für das PDF-Lesezeichen (Outline)."""
+    if qb is None:
+        return "Ohne Zuordnung"
+    title = _qb_title_for(qb, pruefteil)
+    return f"{qb} — {title}" if title else qb
 
 
 def _collect_docs(
@@ -533,21 +579,24 @@ def build_mappe_pdf_to_file(
     Es werden nur PDF-Dokumente zusammengeführt; Nicht-PDF-Uploads (Bilder/Word)
     sind in der Checkliste gelistet und liegen nur im ZIP-Export vor.
     Der Aufrufer löscht die temporäre Datei.
+
+    Navigierbarkeit (P1-Fix): Die Mappe erhält PDF-Lesezeichen (Outline) je
+    eingebettetem Dokument — gruppiert nach Qualitätsbereich —, eine durchlaufende
+    Seitennummerierung („Seite X von N") als Overlay auf jeder Seite sowie
+    Startseiten-Angaben je Inhaltsverzeichnis-Eintrag (zwei-Pass: erst Dokumente
+    sammeln + Seitenoffsets berechnen, dann Deckblatt mit Seitenzahlen rendern).
     """
     import io
     from pypdf import PdfReader, PdfWriter
 
+    from app.services import mappe_slots
+
     docs = _collect_docs(db, org_id, qb_filter)
     docs_sorted = sorted(docs, key=lambda d: _qb_folder_for(d.qb_key, pruefteil))
 
-    writer = PdfWriter()
-
-    def _append(pdf_bytes: bytes) -> None:
-        writer.append(PdfReader(io.BytesIO(pdf_bytes)))
-
-    _append(_build_cover_pdf(org_name, pruefteil, docs, qb_filter, org=org))
-    _append(_build_checklist_pdf(pruefteil, docs))
-
+    # ── Pass 1: einbettbare PDF-Dokumente sammeln + Seitenanzahl ermitteln ──────
+    # (doc, reader, page_count); nur gültige, lesbare PDFs landen hier.
+    embedded: list[tuple[Document, PdfReader, int]] = []
     for doc in docs_sorted:
         try:
             doc_bytes = _get_doc_bytes_for_mappe(doc, org)
@@ -556,9 +605,75 @@ def build_mappe_pdf_to_file(
         if not doc_bytes or doc_bytes[:5] != b"%PDF-":
             continue  # Nicht-PDF (Bild/Word) → nur im ZIP, hier überspringen
         try:
-            _append(doc_bytes)
+            reader = PdfReader(io.BytesIO(doc_bytes))
+            n = len(reader.pages)
         except Exception:
             continue  # z. B. verschlüsseltes/defektes PDF → überspringen
+        if n <= 0:
+            continue
+        embedded.append((doc, reader, n))
+
+    # Checkliste hängt nicht von Seitenoffsets ab → einmal bauen, Seiten zählen.
+    checklist_bytes = _build_checklist_pdf(pruefteil, docs)
+    checklist_pages = len(PdfReader(io.BytesIO(checklist_bytes)).pages)
+
+    # Deckblatt-Seitenzahl ist stabil ggü. den Startseiten-Angaben (diese werden
+    # rechtsbündig auf eine bereits existierende Zeile gezeichnet → kein Umbruch).
+    # Daher: einmal ohne Offsets bauen, Seiten zählen → Offsets sind bekannt.
+    cover_probe = _build_cover_pdf(org_name, pruefteil, docs, qb_filter, org=org)
+    cover_pages = len(PdfReader(io.BytesIO(cover_probe)).pages)
+
+    # Startseite (1-basiert) je Dokument im Gesamt-PDF.
+    base = cover_pages + checklist_pages
+    doc_start_pages: dict[int, int] = {}
+    running = base
+    for doc, _reader, n in embedded:
+        doc_start_pages[doc.id] = running + 1
+        running += n
+
+    # ── Pass 2: zusammenführen (Deckblatt mit Seitenzahlen + Outline) ───────────
+    writer = PdfWriter()
+    cover_bytes = _build_cover_pdf(
+        org_name, pruefteil, docs, qb_filter, org=org, doc_start_pages=doc_start_pages
+    )
+    writer.append(PdfReader(io.BytesIO(cover_bytes)))
+    writer.append(PdfReader(io.BytesIO(checklist_bytes)))
+
+    # Dokumente anhängen und je QB-Gruppe einen Outline-Parent + je Dokument einen
+    # Outline-Kind-Eintrag auf dessen erste Seite (0-basierter Writer-Index) setzen.
+    qb_parents: dict[str | None, object] = {}
+    for doc, reader, n in embedded:
+        first_index = len(writer.pages)  # 0-basiert: erste Seite dieses Dokuments
+        writer.append(reader)
+
+        disp_qb = mappe_slots.qb_display(doc.qb_key, pruefteil) if doc.qb_key else None
+        if disp_qb not in qb_parents:
+            qb_parents[disp_qb] = writer.add_outline_item(
+                _outline_qb_label(disp_qb, pruefteil), first_index
+            )
+        title = (doc.title or doc.original_filename or "Dokument").replace("[ENTWURF] ", "")
+        writer.add_outline_item(title, first_index, parent=qb_parents[disp_qb])
+
+    # ── Durchlaufende Seitenzahlen als dezentes Overlay über jede Seite ─────────
+    total = len(writer.pages)
+    for i, page in enumerate(writer.pages):
+        try:
+            w = float(page.mediabox.width)
+            h = float(page.mediabox.height)
+        except Exception:
+            w, h = float(PAGE_W), float(PAGE_H)
+        overlay = _page_number_overlay(i + 1, total, w, h)
+        try:
+            page.merge_page(overlay, over=True)
+        except Exception:
+            continue  # defensiv: einzelne Seite ohne Overlay ist akzeptabel
+
+    # Lesezeichen-Leiste in PDF-Viewern standardmäßig aufklappen.
+    if total and qb_parents:
+        try:
+            writer.page_mode = "/UseOutlines"
+        except Exception:
+            pass
 
     tmp = tempfile.NamedTemporaryFile(
         suffix=".pdf", prefix="gesamtmappe_", delete=False
