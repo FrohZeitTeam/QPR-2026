@@ -112,6 +112,21 @@ export function statusTone(status: string | null | undefined): StatusTone {
   }
 }
 
+/** Backend-Ampel ("rot"/"gelb"/"gruen"/"n/a") → Tonalität. Single Source of Truth:
+ * Karten/Bericht/Plan nutzen dieselbe (kanonische) Ampel statt eigener Ableitung. */
+export function ampelTone(ampel: string | null | undefined): StatusTone {
+  switch (ampel) {
+    case "rot":
+      return "rot";
+    case "gelb":
+      return "gelb";
+    case "gruen":
+      return "gruen";
+    default:
+      return "grau"; // "n/a"/"grau"/leer → neutral
+  }
+}
+
 /** Kurzes Label für einen rohen Status-Code (für Verteilungs-Chips). */
 export function statusShortLabel(status: string): string {
   const map: Record<string, string> = {
