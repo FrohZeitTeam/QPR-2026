@@ -11,12 +11,36 @@ import { useMemo, useState } from "react";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { GapTemplateActions } from "@/components/readiness/GapTemplateActions";
 
-/** Kurzer, lesbarer Titel aus dem (langen, amtlichen) Item-Text: erster Satz/Frage. */
+// Deutsche Abkürzungen, deren Punkt KEIN Satzende ist (sonst Titel wie „… bzw.").
+const _ABBR = new Set([
+  "bzw", "ggf", "ggfs", "inkl", "etc", "ca", "evtl", "vgl", "sog", "insb",
+  "max", "min", "Nr", "Abs", "Art", "Bsp", "z", "B", "d", "h", "u", "a", "o",
+  "Ä", "i", "S", "Tel", "Dr", "ff", "bspw", "ggü", "u.U", "z.T",
+]);
+
+/** Kurzer, lesbarer Titel aus dem (langen, amtlichen) Item-Text.
+ * Bevorzugt die erste echte Frage (?); Satzpunkt nur als Ende werten, wenn das
+ * Wort davor KEINE Abkürzung ist und danach Großschreibung/Ende folgt. */
 function shortTitle(text: string): string {
   const t = (text || "").trim();
-  const m = t.match(/^(.*?[?.])(\s|$)/);
-  let s = m ? m[1] : t;
-  if (s.length > 100) s = s.slice(0, 97).trimEnd() + "…";
+  if (!t) return t;
+  const qm = t.indexOf("?");
+  let dotEnd = -1;
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] !== ".") continue;
+    const w = t.slice(0, i).match(/([A-Za-zÄÖÜäöüß]+)$/);
+    if (w && _ABBR.has(w[1])) continue; // Abkürzung → kein Satzende
+    const after = t.slice(i + 1);
+    if (after === "" || /^\s+[A-ZÄÖÜ0-9]/.test(after)) {
+      dotEnd = i;
+      break;
+    }
+  }
+  let end = -1;
+  if (qm !== -1 && (dotEnd === -1 || qm < dotEnd)) end = qm;
+  else if (dotEnd !== -1) end = dotEnd;
+  let s = end !== -1 ? t.slice(0, end + 1) : t;
+  if (s.length > 130) s = s.slice(0, 127).trimEnd() + "…";
   return s;
 }
 import {
