@@ -6,11 +6,11 @@
 > Dubletten). Ziel: QPR-2026 bis zum Produktions-Launch kontinuierlich verbessern.
 
 ## Steuerung
-- **Runde:** 2 abgeschlossen (Squad Onboarding&First-Run, 5 Tester) → nächste Runde 3 (Level steigt auf 2)
-- **Sophistication-Level:** 1  (steigt alle 3 Runden um 1)
+- **Runde:** 3 abgeschlossen (Squad Readiness-Flow, 5 Tester: Wolf, Lang, Renner, Heil, Osei) → nächste Runde 4
+- **Sophistication-Level:** 2  (steigt alle 3 Runden um 1)
 - **Kohortengröße:** 5 Tester/Runde · **Kadenz:** stündlich (selbst-erneuernder Cron)
-- **Squad-Rotation (nächste Runde = Index 2):** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · 5 Wettbewerbs-Benchmark · 6 Neue Use-Cases/Marktsegmente · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
-- **Nächster Squad-Index:** 2
+- **Squad-Rotation (nächste Runde = Index 3):** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · 5 Wettbewerbs-Benchmark · 6 Neue Use-Cases/Marktsegmente · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
+- **Nächster Squad-Index:** 3
 
 ## HEART-Bewertungsrubrik (jeder Tester vergibt 1–5)
 `happiness` · `usability` (Nielsen) · `simplicity` · `aesthetics` (Vertrauen) · `task_success`. Plus `would_recommend` (0–10), `worth_80eur` (ja/nein). → docs/persona-tests/_metrics.md (Trend je Runde).
@@ -61,19 +61,19 @@ neue Use-Cases.
 ## Runde 2 — neue Befunde (Onboarding & First-Run, konsolidiert, 2026-05-24)
 
 **P1 — vorrangig beheben**
-- ⬜ **Report-PDF Heading-Artefakt** [×5, alle Tester] — Überschrift rendert als „Selbsteinschätzungs-Fortschritt%" / „…tü" / „…f00%": Prozentwert fehlt bzw. klebt ohne Leerzeichen an, Encoding-Artefakt variiert je Score. Score-unabhängig reproduzierbar (qlmanage @2000px). → `readiness_pdf.py`-Formatstring (`string-set`/Header). DRINGEND, da Kerndokument für MD.
+- ⬜ **Report-PDF Heading-Artefakt** [×8, alle Tester] — Überschrift rendert als „Selbsteinschätzungs-Fortschr**54t**%" o.ä.: Prozentwert klebt ohne Trennzeichen an, ersetzt letzte Label-Zeichen. Score-abhängige Variation, aber strukturell reproduzierbar (qlmanage @2000px). **Fix-Commit `0ae1539` (feat/qpr-mvp) vorhanden aber noch nicht deployed.** → Deploy triggern. DRINGEND, 3 Runden unbehoben.
 - ⬜ **Kein geführter First-Run nach Registrierung** [×2] — Kalt-Landing auf Dashboard (Lücken-Flut, rote Ampel), kein Welcome-Modal/Wizard/Erstkontakt-CTA. Hohes Absprung-Risiko, v.a. Level-1.
 - ⬜ **Report-PDF bei Sparse-Daten (<20 % beantwortet) nahezu blank** [×1] — Stats-Zeile + 80 % Weißraum, kein Gap-Überblick/Empfehlung; wirkt wie Bug. → Mindest-Content oder Report erst ab Schwelle.
 - ⬜ **/onboarding-Route Timeout bei authentifiziertem User** [×1] — Client-Guard wartet auf hängenden State-Fetch statt Redirect /dashboard.
 - ⬜ **Kein Datenschutz-/Impressum-Link + keine AGB-Checkbox auf Login/Onboarding** [×1] — DSGVO Art. 13; Anbieter (Fröhlich Dienste) beim Erstkontakt unsichtbar.
 - ⬜ **Preis (80 €/Mt) + 24-Monate-Mindestlaufzeit nicht im Onboarding** [×1] — erst tief im Konto; Abo-Fallen-Angst bei Skeptiker:innen.
-- ⬜ **1b: QB-Labels hartkodiert 1a** [×1] — `lib/qb-labels.ts` zeigt QB2 „Individuell vereinbarte Leistungen"/QB3 „Ärztlich verordnete Maßnahmen" auf 1b-Dashboard. → pruefteil-abhängige Label-Map/Catalog-Fetch.
-- ⬜ **1b: Mappe-Slots inhaltlich falsch** [×1] — `/api/mappe/slots` liefert für 1b QB4+QB5 (existieren im 1b-Katalog nicht), QB3 (QM/Hygiene) fehlt. → pruefteil-Filter in Slot-API.
+- ⬜ **1b: QB-Labels hartkodiert 1a** [×2] — `lib/qb-labels.ts` QB_LABELS-Map enthält alle 5 1a-Labels; Catalog-API liefert korrekte 1b-Titel, Frontend ignoriert sie. Dashboard zeigt QB2 „Individuell vereinbarte Leistungen"/QB3 „Ärztlich verordnete Maßnahmen"/QB4–QB5 (1b: inexistent). Root cause: `qbLabel()`-Funktion kennt kein pruefteil-Switching. → pruefteil-abhängige Label-Map oder dynamischer Catalog-Fetch.
+- ⬜ **1b: Mappe-Slots inhaltlich falsch** [×2] — `/api/mappe/slots` liefert 34 Slots: QB1=6, QB2=3, QB4=4, QB5=21, QB3=**0**. QB3 (QM+Hygiene = 1b-Kernbereich) fehlt komplett; QB4/QB5 existieren in 1b nicht. Slot-Inhaltsfehler: `qb1.risikoassessment` nennt „Sturz/Dekubitus/Ernährung/Schmerz" (1a-klinisch), `qb2.pflegeplanung` nennt „PESR"-Methodik (1a). → pruefteil-Filter in Slot-API + QB3-Slots ergänzen.
 
 **P2**
 - ⬜ Mappe/Dokumente: leere Pflichtfelder (Adresse/Telefon als `[bitte im Org-Profil eintragen]`) [×3] — Onboarding Schritt 1 fragt Adresse/Tel nicht ab (IK inzwischen lokal ergänzt, noch nicht live); leer besser ausblenden.
 - ⬜ AVV-Banner: kein „Jetzt unterzeichnen"-CTA + keine Laiensprache („Art. 28 DSGVO" ohne Kontext) [×3] — Vertrauens-Killer beim Erstkontakt.
-- ⬜ 1b: Vorlagen-Bibliothek nicht pruefteil-gefiltert [×1] — klinische Templates (`hautbefund_verlaufsbogen`, `anleitungsplan_patient`) erscheinen 1b ungekennzeichnet.
+- ⬜ **1b: Template-Bibliothek/Generator nicht pruefteil-gefiltert** [×2] — alle 39 Templates `pruefteil=ALL`; 1b-User kann `fem_dokumentation` (QB4), `pflegeanamnese`, `sturzprotokoll`, `hautbefund_verlaufsbogen` generieren (HTTP 200). → `pruefteil`-Feld befüllen + Generator-Endpoint Org-pruefteil-Check.
 - ⬜ Risikoassessment-Bogen: Template-**Beschreibung** nennt noch „Dekubitus/Schmerz" [×1] — PDF-Inhalt ist gefixt, Katalog-Beschreibung nicht.
 - ⬜ Assessment-Titel immer `null` → „Assessment: –" im PDF [×2] — kein Benennungsfeld für parallele Checks.
 - ⬜ Gap-Liste ohne Erstnutzer-Priorisierung/Nudge [×1] (+ Readiness-CTA ohne Zeit-/Umfangsangabe) — Entscheidungslähmung.
@@ -84,9 +84,36 @@ neue Use-Cases.
 - ⬜ Readiness-Check als „#21"/DB-ID im UI+PDF [×1]; §-Referenz-Inkonsistenz §36 vs. §71 Abs. 1a SGB XI [×1].
 - ⬜ Trial-Banner „an den Support wenden" ohne Kontakt-Link [×2]; `POST /assessments` idempotent ohne Feedback (200 statt 409) [×1].
 
+## Runde 3 — neue Befunde (Readiness-Flow, konsolidiert, 5 Tester, 2026-05-24)
+
+**P1 — vorrangig beheben (fachlich/methodisch)**
+- ⬜ **QB4-Freitextitems fälschlich als „Lücken"** [Wolf] — `GET …/gaps` listet QB4-freitext (QB4.1.1/1.2/2.3) mit `status=offen` als Defizit; QB4 ist kein Bewertungsbereich. → freitext-Items aus Gaps ausschließen.
+- ⬜ **freitext-Status-Schema fehlerhaft/undokumentiert** [Wolf+Heil] — `PUT …/answers` mit freitext-Status → 422; es gibt keinen semantischen Wert für reine Beobachtung (QB2 Gewalt/Vernachlässigung). Workaround `erfuellt` → Report zeigt „5× erfüllt" statt Notizen — fachlich absurd. → freitext nur `note` ohne Pflicht-status ODER Enum `beobachtet/erfasst`; erlaubte Werte je Typ dokumentieren.
+- ⬜ **Gesamtampel „rot" trotz QB1–QB3 grün + Score mischt Skalen** [Osei] — QB5-Rot dominiert; `overall_score` mischt ABCD+binär+freitext; D-Befunde (echtes MD-K.O.) ohne Extragewicht → verfälschtes Risikobild. → getrennte Ampeln Ergebnisqualität (QB1–3) vs. QM/Hygiene (QB5) + D-Sofortalarm.
+- ⬜ **Kein Stichproben-/Ergebnisqualität-Kontext im Frontend** [Osei] — Tool misst Dokumenten-Readiness; Hinweis „MD prüft Personen-Stichprobe vor Ort" nur im PDF-Disclaimer, nicht im Dashboard/Wizard → Gefahr falscher Sicherheit (gute Doku, schwache Praxis → 91 %/grün).
+- ⬜ **Deploy-Stau:** Report-Heading-Fix `0ae1539` + IK-Onboarding + „Bearbeitungsstand"-Labels + 1b-Risiko + Early-Win + AKI/pHKP liegen committet auf `feat/qpr-mvp`, **Server läuft noch altem Code** → mehrere ⬜/✅-Befunde sind reine Deploy-Issues. **Deploy auslösen.**
+
+**P2**
+- ⬜ **QB-Navigation ohne URL-Sync** [Renner+Osei, visuell] — `/readiness/[id]/qb/[key]` → 404, `?qb=QB5` ignoriert (kein `useSearchParams`), Browser-Back bricht Wizard-Kontext. → `useSearchParams` + `router.replace` beim QB-Wechsel.
+- ⬜ **`POST /assessments` still idempotent + kein Rename** [Lang+Renner] — bestehendes aktives Assessment → 200 mit altem (null-)Titel, neuer Titel ignoriert, kein PATCH-Rename (405). Berater-Workflow „Check benennen" bricht lautlos.
+- ⬜ **Kein CSV/XLSX-Gap-Export** [Lang] — `/gaps.csv` → 404; Gap-Liste unpriorisiert (kein D>C>B-Sort). Beraterinnen brauchen Excel-Arbeitsgrundlage.
+- ⬜ **QB2 auftragsabhängige ~25 Items als Schein-Lücken** [Wolf] — kein Filter-UI/Batch-`entfaellt`, `filter_hinweis=None`. → Leistungsbereich-Auswahl beim QB2-Einstieg.
+- ⬜ **Report-PDF Seite 1 weitgehend leer (56–91 % Abdeckung)** [Wolf+Osei] — nach Stats-Zeile 70–80 % Weißraum; QB-Ampeltabelle/Top-Lücken erst S.2. → QB-Ampeltabelle + Top-5 (D zuerst) auf S.1.
+- ⬜ **QB3.1.1 Helptext irreführend** [Wolf] — nennt „31 HKP-Maßnahmen (3.1.1–3.1.31)", Katalog hat 4 Items. → „gemeinsamer Prüfkern für alle 31 HKP-RL-Maßnahmen".
+
+**P3**
+- ⬜ ENTWURF-Wasserzeichen fragmentiert in 1b-Tabellen (`betreuungsplanung_1b`, „EN|TW|URF") [Heil] — schärft bekannten ⬜.
+- ⬜ Deep-Link `/readiness/{token}` 404 (nur `{db_id}` routbar) [Wolf]; `negative_folgen` ohne C/D-Erklärung (Tooltip „C=Lücke o. Gefährdung | D=eingetretene Gefährdung") [Wolf].
+- ⬜ Konto-Tab `#organisation`/`?tab=` Deep-Link kaputt (Handler kennt nur `#vereinbarungen`/`#abo`) [Renner]; Trial-Banner kein `mailto:` (SUPPORT_EMAIL in `UpgradeHint.tsx` vorhanden) [Renner].
+- ⬜ Assessment-Titel `null` → „Assessment: –" im PDF [×4 kumuliert].
+
 ## Offene Hypothesen / zu vertiefen
 - First-Run ohne Guided Onboarding → Abbruchrate? A/B-Test Welcome-Modal vs. kein Modal.
 - Sparse-Report (<20 %): Mindest-Content (Gap-Top-10) ODER Report-Lock bis Schwelle — welches besser?
+- QB2-Leistungsbereich-Filter: Wizard-Selektion vs. automatische Konto-Toggle-Übernahme — was ist skalierbarer?
+- D-Befund als K.O.-Kriterium: Sofort-Alarm bei D-Antwort (Dashboard-Banner, Hervorhebung Gap-Liste)?
+- QB-Trennung Ergebnisqualität (QB1–QB3) vs. QM/Hygiene (QB5) — separate Ampeln sinnvoll?
+- QB-URL-Sync: `?qb=QB3` im Browser → direkter Einstieg in QB — nötig für Power-User/Bookmarks/Shared-Links.
 
 ## Neue Use-Case-Ideen
 - Mischbetrieb 1a + 1b in einer Einrichtung — getrennte Mappe-Struktur je Prüfteil nötig.
