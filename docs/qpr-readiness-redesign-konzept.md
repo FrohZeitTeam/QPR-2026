@@ -71,18 +71,70 @@ Jeder Prüfpunkt wird zu einer kleinen **strukturierten Bestandsaufnahme**: 1–
 
 Rückwärtskompatibel machbar: Items ohne `intake`-Schema rendern weiter im heutigen Modus; Migration QB für QB.
 
-## 5. Phasenplan
+## 5. Phasenplan (Großer Wurf — voller Umfang, intern gestaffelt nach Bau-Reihenfolge)
 
-- **Phase 0 — Konzept & Alignment** *(jetzt)*: Modell + Framing + Umbau-Tiefe entscheiden.
-- **Phase 1 — Engine/Schema**: Item-Modell um `intake`-Fragen/Optionen/Signale/Aktionen erweitern (Backend + Migration); Scoring aus Signalen; Frontend rendert fragenspezifische Optionen; Fallback für nicht-migrierte Items.
-- **Phase 2 — Inhalts-Pilot**: QB1 (1a) vollständig in objektive Bestandsaufnahme-Fragen + Optionen + Aktionen überführen; mit Test-Personas validieren (neues Querschnitt-Kriterium läuft bereits).
-- **Phase 3 — Rollout**: restliche QB (1a + 1b) migrieren; jede Option an Vorlagen/Prozess-Hinweise koppeln.
-- **Phase 4 — Output-Redesign**: Report + Dashboard von „Note" auf „Stärken + To-dos mit Vorlagen" umstellen.
+- **Phase 0 — Konzept & Alignment** *(erledigt)*: Modell, Framing, Umbau-Tiefe → „Großer Wurf, intelligentes vernetztes System".
+- **Phase 1 — Engine/Schema**: Item-Modell um `intake`-Fragen/Optionen/Signale/Aktionen erweitern; Profil-Speicher („facts") + Verknüpfungs-/Regelschicht + Ableitungs-Engine (Scoring/Relevanz/„belegt"/To-dos aus Fakten); Frontend rendert fragenspezifische Optionen; Fallback für nicht-migrierte Items (rückwärtskompatibel).
+- **Phase 2 — Inhalt QB1 (Referenz)**: QB1 (1a) vollständig als objektive Bestandsaufnahme + Optionen + Aktionen + Verknüpfungen — als Referenz-Implementierung; mit Test-Personas validieren (Querschnitt-Kriterium läuft bereits).
+- **Phase 3 — Vollständiger Rollout**: alle QB (1a QB1–5, 1b QB1/2/4/5) migrieren; jede Option an Vorlagen/Prozess-Hinweise koppeln; Frage↔Frage-Inferenz + Leistungs-Relevanz scharf schalten.
+- **Phase 4 — Vernetzung scharf**: Mitarbeiter→Qualifikation, Ereignislog→Items, Dokument→„belegt"-Rückkopplung, Stammdaten→Relevanz/Doku-Köpfe durchgängig verdrahten.
+- **Phase 5 — Output-Redesign**: Report + Dashboard von „Note" auf „Stärken + Maßnahmenplan mit Ein-Klick-Vorlagen" umstellen.
 
 ## 6. Offene Entscheidungen (für den Inhaber)
 1. **Umbau-Tiefe/Tempo** — Großer Wurf (alles) · Pilot zuerst (Engine + QB1) · Sanft (nur Antwortoptionen + Aktionen, kein Schema-Umbau).
 2. **Framing-Begriff** — „Bestandsaufnahme" · „Praxis-Check" · „Einrichtungs-Profil".
 3. **Ampel behalten?** — intern fürs MD-Prep ja, aber nach außen als „Bereitschaft", nicht als „Note".
+
+## 6a. Ausbaustufe (gewählt): das intelligente, vernetzte System
+
+Inhaber-Entscheidung (2026-05-24): **Großer Wurf** — „von einem Fragenkatalog zu einem
+intelligenten System mit Verknüpfungen untereinander, um am Ende extremen Mehrwert zu
+generieren." Das hebt das Ziel über „bessere Fragen" hinaus: ein **QM-Wissensgraph mit
+einer einzigen Datenwahrheit (Single Source of Truth) + Schlussfolgerung + Generierung.**
+
+### Kernidee
+**Geben Sie Ihre Realität EINMAL ein → das System baut Ihre prüfungsfertige QM-Welt und
+hält sie konsistent.** Jede Information ist genau einmal erfasst und fließt überall hin;
+das System schließt von Fakten auf Bereitschaft, erzeugt Dokumente und Prozesse, und
+verbindet alles miteinander.
+
+### Die Verknüpfungen (der Graph)
+- **Org-Stammdaten** (Name, IK, Leitung, Software, angebotene Leistungen) → speisen ALLE
+  Dokument-Köpfe **und** steuern, welche Fragen/QB überhaupt relevant sind (AKI/pHKP-Filter
+  existiert bereits als Keimzelle).
+- **Mitarbeiter/Personalstamm** → beantworten Qualifikations-Fragen (QB5.3) automatisch;
+  Fortbildungs-Intervalle erzeugen „laufend zu erledigen"-Aufgaben; Personalprofil bestimmt
+  mögliche Leistungen.
+- **Bestandsaufnahme-Antworten** → (a) Bereitschaftssignal (Ampel), (b) lösen passende
+  **Dokumente** aus, (c) schlagen **Prozess-Standards** vor, (d) **füllen verwandte Fragen
+  vor** (z. B. „wir nutzen Software X" → Doku-Köpfe + Digitalisierungs-Fragen).
+- **Generierte Dokumente** → werden Nachweise in der **Mappe** UND markieren die zugehörige
+  Frage als „belegt" (Kreis schließt sich: Vorlage erzeugt → Item wird grün/belegt).
+- **Ereignislog** (Stürze, Beschwerden, Gewaltschutz) → verknüpft mit den passenden QB-Items
+  als *lebender* Nachweis („Sie beherrschen Risiken — hier 3 dokumentierte Ereignisse als
+  Beleg") und speist QB1/QB5-Bereitschaft.
+- **Leitlinien-Bibliothek** (existiert) → an Items gekoppelt; eine ausgewählte Leitlinie
+  beantwortet die „aktuelle Leitlinien?"-Frage.
+- **Frage↔Frage-Inferenz:** eine Antwort beantwortet/sperrt andere (z. B. „keine
+  Medikamentengabe angeboten" → alle Medikamenten-Items automatisch n.z.).
+
+### Das Intelligente daran
+1. **Einmal erfassen, überall nutzen** — keine Doppeleingaben.
+2. **Konsistenz halten** — ändert sich ein Fakt, aktualisieren/markieren sich abhängige
+   Dokumente & Antworten.
+3. **Aus Fakten ableiten** — Bereitschaft wird berechnet, nicht selbst benotet.
+4. **Aktiver Maßnahmenplan** — geordnete To-dos, jede mit Ein-Klick-Dokument/Prozess.
+5. **Wachsender Wert** — je mehr erfasst, desto vollständiger Mappe, Nachweise & Prozesse,
+   ohne Mehraufwand.
+
+### Architektur-Bausteine (zusätzlich zu §4)
+- **Profil-Speicher („facts"):** normalisierte Org-Wahrheit (Stammdaten, Leistungen,
+  Mitarbeiter, Software, Antworten) als Quelle für alles.
+- **Verknüpfungs-/Regelschicht:** deklarative Kanten `fakt → (frage | dokument | prozess |
+  item-status)` + Inferenzregeln (Frage↔Frage, Leistung→Relevanz).
+- **Ableitungs-Engine:** berechnet Item-Signale, Relevanz, „belegt"-Status, To-do-Liste.
+- **Aktions-/Generierungsschicht:** nutzt bestehendes `item_template_map` + Generator;
+  Antwort/Lücke → Vorlage erzeugen → als Nachweis zurückkoppeln.
 
 ## 7. Bezug zu bestehender Arbeit
 Baut auf dem „Jede Frage lösbar"-Konzept (per-Item-Template-Mapping, nicht-selbst-belastende Optionen) auf und führt es konsequent zu Ende: **die Frage selbst sammelt die Information, die nötig ist, um sie zu lösen.** Das kontinuierliche Persona-Testkonzept bewertet ab sofort in jeder Runde genau dieses Fragen-/Antwort-Design (Querschnitt-Kriterium).
