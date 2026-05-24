@@ -21,9 +21,11 @@ const PRIO_UI: Record<number, { label: string; cls: string }> = {
 interface MassnahmenPlanProps {
   plan: IntakePlan;
   pruefteil: "1a" | "1b";
+  /** Optional: zum Item springen (wechselt erst den QB, dann scrollt). */
+  onJump?: (qbKey: string, itemCode: string) => void;
 }
 
-export function MassnahmenPlan({ plan, pruefteil }: MassnahmenPlanProps) {
+export function MassnahmenPlan({ plan, pruefteil, onJump }: MassnahmenPlanProps) {
   const overall = AMPEL_UI[plan.overall_ampel] ?? AMPEL_UI.grau;
   const answeredPct =
     plan.total_questions > 0
@@ -105,6 +107,14 @@ export function MassnahmenPlan({ plan, pruefteil }: MassnahmenPlanProps) {
                 <li key={`${m.item_code}-${i}`}>
                   <a
                     href={`#intake-item-${m.item_code}`}
+                    onClick={
+                      onJump
+                        ? (e) => {
+                            e.preventDefault();
+                            onJump(m.qb_key, m.item_code);
+                          }
+                        : undefined
+                    }
                     className="flex items-start gap-2 rounded-lg border border-gray-200 px-3 py-2.5 hover:border-petrol-300 hover:bg-petrol-50/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
                   >
                     <span className={`shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded ${prio.cls}`}>

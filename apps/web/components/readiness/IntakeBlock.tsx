@@ -7,9 +7,18 @@
  * schlägt bei Bedarf konkrete nächste Schritte (Vorlage/Prozess/Nachweis) vor.
  */
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { GapTemplateActions } from "@/components/readiness/GapTemplateActions";
+
+/** Kurzer, lesbarer Titel aus dem (langen, amtlichen) Item-Text: erster Satz/Frage. */
+function shortTitle(text: string): string {
+  const t = (text || "").trim();
+  const m = t.match(/^(.*?[?.])(\s|$)/);
+  let s = m ? m[1] : t;
+  if (s.length > 100) s = s.slice(0, 97).trimEnd() + "…";
+  return s;
+}
 import {
   aggregateSignals,
   SIGNAL_UI,
@@ -90,70 +99,119 @@ export function IntakeBlock({
   const isGap = itemSignal === "offen" || itemSignal === "teil";
   const ui = itemSignal ? SIGNAL_UI[itemSignal] : null;
 
+  const answeredCount = useMemo(
+    () =>
+      visibleQuestions.filter((q) => {
+        const st = answers.get(q.id);
+        return (st?.selected_option_ids?.length ?? 0) > 0 || !!st?.freetext;
+      }).length,
+    [visibleQuestions, answers]
+  );
+  const fullyAnswered = visibleQuestions.length > 0 && answeredCount >= visibleQuestions.length;
+
+  // „Fertig & gut" startet eingeklappt (weniger Scrollen); Lücken/Offenes bleiben offen.
+  const [open, setOpen] = useState<boolean>(() => !fullyAnswered || isGap);
+  const [showOfficial, setShowOfficial] = useState(false);
+
+  const title = shortTitle(item.text);
+  const officialText = [
+    item.text,
+    item.help_text,
+    item.evidence_hint ? `Nachweis: ${item.evidence_hint}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
   return (
-    <div id={`intake-item-${item.item_code}`} className="scroll-mt-4 rounded-lg border border-gray-200 bg-white">
-      {/* Item-Kopf */}
-      <div className="flex items-start gap-2 px-4 pt-3.5 pb-2">
-        <span className="text-[11px] font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded shrink-0 mt-0.5">
+    <div id={`intake-item-${item.item_code}`} className="scroll-mt-24 rounded-lg border border-gray-200 bg-white">
+      {/* Item-Kopf — klappbar (kurzer Titel statt amtlichem Textblock) */}
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="w-full flex items-center gap-2 px-4 py-3 text-left hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta rounded-lg"
+      >
+        <span className="text-[11px] font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded shrink-0">
           {item.item_code}
         </span>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-gray-800 leading-snug">{item.text}</p>
-          {item.help_text && (
-            <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">{item.help_text}</p>
-          )}
-        </div>
+        <span className="flex-1 min-w-0 text-sm font-semibold text-gray-800 leading-snug">{title}</span>
         {ui && (
           <span
             className={`shrink-0 inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full border ${ui.chip}`}
             title="Vom System aus Ihren Angaben abgeleitet – keine Note."
           >
             <span className={`w-1.5 h-1.5 rounded-full ${ui.dot}`} aria-hidden />
-            {ui.label}
+            <span className="hidden sm:inline">{ui.label}</span>
           </span>
         )}
-      </div>
+        <svg
+          className={`w-4 h-4 text-gray-400 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+          fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
 
-      {/* Fragen */}
-      <div className="px-4 pb-3 space-y-4">
-        {visibleQuestions.map((q) => (
-          <IntakeQuestionRow
-            key={q.id}
-            question={q}
-            state={answers.get(q.id)}
-            disabled={disabled}
-            onAnswer={onAnswer}
-          />
-        ))}
-        {hiddenCount > 0 && (
-          <p className="text-xs text-gray-400 italic">
-            {hiddenCount} weitere {hiddenCount === 1 ? "Frage entfällt" : "Fragen entfallen"}, da nicht angeboten.
-          </p>
-        )}
-      </div>
-
-      {/* Konkrete nächste Schritte bei Handlungsbedarf */}
-      {isGap && (
-        <div className="border-t border-gray-100 bg-gray-50/60 px-4 py-3 rounded-b-lg">
-          {hints.length > 0 && (
-            <ul className="mb-2 space-y-1">
-              {hints.map((h, i) => (
-                <li key={i} className="flex items-start gap-1.5 text-xs text-gray-600">
-                  <svg className="w-3.5 h-3.5 mt-0.5 shrink-0 text-petrol-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                  <span>
-                    <span className="font-medium text-gray-700">
-                      {h.kind === "nachweis" ? "Nachweis: " : "Empfehlung: "}
-                    </span>
-                    {h.target}
-                  </span>
-                </li>
-              ))}
-            </ul>
+      {open && (
+        <div className="px-4 pb-3 pt-1 space-y-4 border-t border-gray-100">
+          {/* Fragen (in einfacher Sprache) */}
+          {visibleQuestions.map((q) => (
+            <IntakeQuestionRow
+              key={q.id}
+              question={q}
+              state={answers.get(q.id)}
+              disabled={disabled}
+              onAnswer={onAnswer}
+            />
+          ))}
+          {hiddenCount > 0 && (
+            <p className="text-xs text-gray-400 italic">
+              {hiddenCount} weitere {hiddenCount === 1 ? "Frage entfällt" : "Fragen entfallen"}, da nicht angeboten.
+            </p>
           )}
-          {/* Passende Vorlagen (wiederverwendet aus der Lückenliste) */}
-          <GapTemplateActions qbKey={qbKey} itemCode={item.item_code} assessmentId={assessmentId} />
+
+          {/* Amtlicher Prüftext nur auf Wunsch — entlastet die Ansicht */}
+          <div>
+            <button
+              type="button"
+              onClick={() => setShowOfficial((s) => !s)}
+              className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Amtlicher Prüftext {showOfficial ? "ausblenden" : "anzeigen"}
+            </button>
+            {showOfficial && (
+              <p className="mt-1.5 text-xs text-gray-500 leading-relaxed whitespace-pre-line bg-gray-50 border border-gray-100 rounded-lg px-3 py-2">
+                {officialText}
+              </p>
+            )}
+          </div>
+
+          {/* Konkrete nächste Schritte bei Handlungsbedarf */}
+          {isGap && (
+            <div className="border-t border-gray-100 bg-gray-50/60 -mx-4 px-4 py-3 -mb-3 rounded-b-lg">
+              {hints.length > 0 && (
+                <ul className="mb-2 space-y-1">
+                  {hints.map((h, i) => (
+                    <li key={i} className="flex items-start gap-1.5 text-xs text-gray-600">
+                      <svg className="w-3.5 h-3.5 mt-0.5 shrink-0 text-petrol-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                      <span>
+                        <span className="font-medium text-gray-700">
+                          {h.kind === "nachweis" ? "Nachweis: " : "Empfehlung: "}
+                        </span>
+                        {h.target}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <GapTemplateActions qbKey={qbKey} itemCode={item.item_code} assessmentId={assessmentId} />
+            </div>
+          )}
         </div>
       )}
     </div>

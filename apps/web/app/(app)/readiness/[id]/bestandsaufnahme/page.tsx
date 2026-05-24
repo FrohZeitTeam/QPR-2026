@@ -15,7 +15,11 @@ import {
   type IntakeCatalog,
   type IntakePlan,
 } from "@/lib/intake";
-import { qbFriendly } from "@/lib/qb-labels";
+import { qbFriendly, qbInfo } from "@/lib/qb-labels";
+
+function isAnswered(st?: IntakeAnswerState): boolean {
+  return (st?.selected_option_ids?.length ?? 0) > 0 || !!st?.freetext;
+}
 
 export default function BestandsaufnahmePage() {
   const params = useParams();
@@ -34,6 +38,7 @@ export default function BestandsaufnahmePage() {
   const [completing, setCompleting] = useState(false);
   const [completeConfirm, setCompleteConfirm] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [activeQb, setActiveQb] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -64,6 +69,14 @@ export default function BestandsaufnahmePage() {
         });
       }
       setAnswers(map);
+      setActiveQb((prev) => {
+        if (prev) return prev;
+        const firstIncomplete = cat.qbs.find((qb) => {
+          const qs = qb.items.flatMap((i) => i.questions);
+          return qs.length > 0 && qs.some((q) => !isAnswered(map.get(q.id)));
+        });
+        return firstIncomplete?.qb_key ?? cat.qbs[0]?.qb_key ?? null;
+      });
     } catch (e) {
       setError(
         e instanceof ApiRequestError ? e.detail : e instanceof Error ? e.message : "Fehler beim Laden."
@@ -176,6 +189,40 @@ export default function BestandsaufnahmePage() {
   const hasContent = catalog.qbs.length > 0;
   const isCompleted = status === "completed";
 
+  // Fortschritt je QB + gesamt (für Navigation, Ring und dezente Gamification).
+  const qbStats = catalog.qbs.map((qb) => {
+    const qs = qb.items.flatMap((i) => i.questions);
+    const answered = qs.filter((q) => isAnswered(answers.get(q.id))).length;
+    return { qb, total: qs.length, answered, complete: qs.length > 0 && answered >= qs.length };
+  });
+  const totalQ = qbStats.reduce((s, x) => s + x.total, 0);
+  const answeredQ = qbStats.reduce((s, x) => s + x.answered, 0);
+  const pct = totalQ > 0 ? Math.round((answeredQ / totalQ) * 100) : 0;
+  const activeIdx = Math.max(0, qbStats.findIndex((x) => x.qb.qb_key === activeQb));
+  const active = qbStats[activeIdx];
+  const encouragement =
+    pct >= 100 ? "Komplett – alle Fragen beantwortet. Stark!"
+    : pct === 0 ? "Los geht's – Schritt für Schritt, alles wird gespeichert."
+    : pct >= 50 ? `Stark – schon ${pct}% geschafft.`
+    : `Schon ${pct}% – dranbleiben lohnt sich.`;
+
+  function goToQb(key: string) {
+    setActiveQb(key);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Aus dem Maßnahmenplan zum Item springen: erst den QB aktivieren, dann scrollen.
+  function jumpToItem(qbKey: string, itemCode: string) {
+    setActiveQb(qbKey);
+    if (typeof window !== "undefined") {
+      setTimeout(() => {
+        document
+          .getElementById(`intake-item-${itemCode}`)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+  }
+
   return (
     <div className="max-w-7xl mx-auto space-y-4">
       <Link
@@ -261,38 +308,127 @@ export default function BestandsaufnahmePage() {
           . Die geführte Bestandsaufnahme wird hier sukzessive je Qualitätsbereich freigeschaltet.
         </Alert>
       ) : (
-        <div className="flex flex-col lg:flex-row gap-5 items-start">
-          {/* Fragen */}
-          <div className="flex-1 min-w-0 space-y-6 w-full">
-            {catalog.qbs.map((qb) => (
-              <section key={qb.qb_key} id={`qb-${qb.qb_key}`} className="space-y-2 scroll-mt-4">
-                <div className="flex items-baseline gap-2">
-                  <h2 className="text-sm font-bold text-gray-800">{qb.qb_key}</h2>
-                  <span className="text-sm text-gray-500">{qbFriendly(qb.qb_key, pruefteil)}</span>
-                </div>
-                <div className="space-y-3">
-                  {qb.items.map((item) => (
-                    <IntakeBlock
-                      key={item.item_id}
-                      item={item}
-                      qbKey={qb.qb_key}
-                      assessmentId={catalog.assessment_id}
-                      answers={answers}
-                      disabled={isCompleted}
-                      onAnswer={handleAnswer}
-                    />
-                  ))}
-                </div>
-              </section>
-            ))}
+        <>
+          {/* Fortschritt + QB-Navigation (sticky) — Springen + dezente Gamification */}
+          <div className="sticky top-0 z-20 bg-gray-50/95 backdrop-blur supports-[backdrop-filter]:bg-gray-50/80 rounded-xl border border-gray-200 p-3 space-y-2.5">
+            <div className="flex items-center gap-3">
+              <ProgressRing pct={pct} />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-gray-800">
+                  {answeredQ} von {totalQ} Fragen beantwortet
+                </p>
+                <p className="text-xs text-gray-500">{encouragement}</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {qbStats.map((x) => {
+                const info = qbInfo(x.qb.qb_key, pruefteil);
+                const isActive = x.qb.qb_key === activeQb;
+                return (
+                  <button
+                    key={x.qb.qb_key}
+                    type="button"
+                    onClick={() => goToQb(x.qb.qb_key)}
+                    aria-current={isActive ? "true" : undefined}
+                    title={qbFriendly(x.qb.qb_key, pruefteil)}
+                    className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta ${
+                      isActive
+                        ? "border-cta bg-petrol-50 text-petrol-900 font-medium ring-1 ring-cta"
+                        : "border-gray-200 bg-white text-gray-600 hover:border-petrol-300 hover:bg-white"
+                    }`}
+                  >
+                    <span aria-hidden>{info.icon}</span>
+                    <span>{x.qb.qb_key}</span>
+                    {x.complete ? (
+                      <svg className="w-3.5 h-3.5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-label="vollständig">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    ) : (
+                      <span className="text-gray-400 tabular-nums">{x.answered}/{x.total}</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Auswertung (sticky auf Desktop) */}
-          <aside className="w-full lg:w-96 shrink-0 lg:sticky lg:top-4">
-            <MassnahmenPlan plan={plan} pruefteil={pruefteil} />
-          </aside>
-        </div>
+          <div className="flex flex-col lg:flex-row gap-5 items-start">
+            {/* Aktiver Qualitätsbereich (einer nach dem anderen → weniger Scrollen) */}
+            <div className="flex-1 min-w-0 space-y-3 w-full">
+              {active && (
+                <>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-lg leading-none" aria-hidden>
+                      {qbInfo(active.qb.qb_key, pruefteil).icon}
+                    </span>
+                    <h2 className="text-sm font-bold text-gray-800">{active.qb.qb_key}</h2>
+                    <span className="text-sm text-gray-500 truncate">
+                      {qbFriendly(active.qb.qb_key, pruefteil)}
+                    </span>
+                  </div>
+                  <section id={`qb-${active.qb.qb_key}`} className="space-y-3 scroll-mt-24">
+                    {active.qb.items.map((item) => (
+                      <IntakeBlock
+                        key={item.item_id}
+                        item={item}
+                        qbKey={active.qb.qb_key}
+                        assessmentId={catalog.assessment_id}
+                        answers={answers}
+                        disabled={isCompleted}
+                        onAnswer={handleAnswer}
+                      />
+                    ))}
+                  </section>
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      disabled={activeIdx <= 0}
+                      onClick={() => goToQb(qbStats[activeIdx - 1].qb.qb_key)}
+                    >
+                      ← Zurück
+                    </Button>
+                    {activeIdx < qbStats.length - 1 ? (
+                      <Button size="sm" onClick={() => goToQb(qbStats[activeIdx + 1].qb.qb_key)}>
+                        Weiter zu {qbStats[activeIdx + 1].qb.qb_key} →
+                      </Button>
+                    ) : (
+                      <Button variant="secondary" size="sm" onClick={() => router.push(`/readiness/${ref}/luecken`)}>
+                        Zur Lückenliste →
+                      </Button>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* Auswertung (sticky auf Desktop) */}
+            <aside className="w-full lg:w-96 shrink-0 lg:sticky lg:top-4">
+              <MassnahmenPlan plan={plan} pruefteil={pruefteil} onJump={jumpToItem} />
+            </aside>
+          </div>
+        </>
       )}
+    </div>
+  );
+}
+
+function ProgressRing({ pct }: { pct: number }) {
+  const r = 18;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - Math.min(100, Math.max(0, pct)) / 100);
+  return (
+    <div className="relative w-12 h-12 shrink-0" aria-label={`${pct}% beantwortet`}>
+      <svg className="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r={r} fill="none" stroke="#e5e7eb" strokeWidth="4" />
+        <circle
+          cx="22" cy="22" r={r} fill="none" stroke="#1a5276" strokeWidth="4" strokeLinecap="round"
+          strokeDasharray={circ} strokeDashoffset={offset} className="transition-all duration-500"
+        />
+      </svg>
+      <span className="absolute inset-0 flex items-center justify-center text-[11px] font-bold tabular-nums text-gray-700">
+        {pct}%
+      </span>
     </div>
   );
 }
