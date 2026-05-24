@@ -97,3 +97,45 @@ def test_qb_ampel_qb4_all_nonscorable_is_grau():
     # QB4: alle Items nicht-bewertbar → grau (keine Note, keine Lücke)
     items = [eng.ItemReadiness(signal=eng.NZ, scorable=False) for _ in range(3)]
     assert eng.qb_ampel(items) == "grau"
+
+
+# ── derive: Stärken + Maßnahmenplan ──────────────────────────────────────────
+
+def _di(code, qb, signal, *, severe=False, scorable=True, actions=()):
+    return eng.DerivedItem(
+        item_code=code, qb_key=qb,
+        readiness=eng.ItemReadiness(signal=signal, severe=severe, scorable=scorable),
+        actions=actions,
+    )
+
+
+def test_derive_staerken_und_massnahmen():
+    vorlage = (eng.ItemAction("dokument", "risikoassessment_bogen"),)
+    items = [
+        _di("QB1.1.1", "QB1", eng.STARK),
+        _di("QB1.2.1", "QB1", eng.OFFEN, actions=vorlage),
+        _di("QB1.2.2", "QB1", eng.OFFEN, severe=True),   # D → Priorität 0
+        _di("QB5.1.1", "QB5", eng.TEIL),
+        _di("QB4.1.1", "QB4", eng.NZ, scorable=False),    # QB4 zählt nicht
+    ]
+    res = eng.derive(items)
+    # Stärke ausgewiesen
+    assert res.staerken == ["QB1.1.1"]
+    # QB-Ampeln
+    assert res.qb_ampeln["QB1"] == "rot"
+    assert res.qb_ampeln["QB5"] == "gelb"
+    assert res.qb_ampeln["QB4"] == "grau"
+    assert res.overall_ampel == "rot"
+    # Maßnahmen: severe (D) zuerst, dann offen, dann teil; QB4 nicht enthalten
+    codes = [m.item_code for m in res.massnahmen]
+    assert codes == ["QB1.2.2", "QB1.2.1", "QB5.1.1"]
+    assert res.massnahmen[0].prioritaet == 0
+    # Aktion durchgereicht
+    assert res.massnahmen[1].actions == vorlage
+
+
+def test_derive_alles_stark_gruen_keine_massnahmen():
+    res = eng.derive([_di("QB1.1.1", "QB1", eng.STARK), _di("QB1.1.2", "QB1", eng.STARK)])
+    assert res.overall_ampel == "gruen"
+    assert res.massnahmen == []
+    assert len(res.staerken) == 2

@@ -139,3 +139,87 @@ def qb_ampel(items: list[ItemReadiness]) -> str:
     if TEIL in scored:
         return "gelb"
     return "gruen"
+
+
+# ── Ableitung: Stärken + Maßnahmenplan (AP7-Ausgabe, „Note → To-dos") ─────────
+
+@dataclass(frozen=True)
+class ItemAction:
+    """Folge-Aktion einer gewählten Option (dokument/prozess/nachweis)."""
+
+    kind: str
+    target: str
+
+
+@dataclass(frozen=True)
+class DerivedItem:
+    """Ein Item mit abgeleitetem Signal + (bei Lücken) den auslösbaren Aktionen."""
+
+    item_code: str
+    qb_key: str
+    readiness: ItemReadiness
+    text: str = ""
+    actions: tuple[ItemAction, ...] = ()
+
+
+@dataclass(frozen=True)
+class Massnahme:
+    item_code: str
+    qb_key: str
+    text: str
+    prioritaet: int  # 0 = D/severe, 1 = offen, 2 = teil (B)
+    actions: tuple[ItemAction, ...]
+
+
+@dataclass(frozen=True)
+class ReadinessResult:
+    qb_ampeln: dict[str, str]
+    overall_ampel: str
+    massnahmen: list[Massnahme]   # geordnet: severe → offen → teil
+    staerken: list[str]           # item_codes mit Signal „stark"
+
+
+def _overall_ampel(qb_ampeln: dict[str, str]) -> str:
+    vals = set(qb_ampeln.values())
+    if "rot" in vals:
+        return "rot"
+    if "gelb" in vals:
+        return "gelb"
+    if "gruen" in vals:
+        return "gruen"
+    return "grau"
+
+
+def derive(items: list[DerivedItem]) -> ReadinessResult:
+    """Leitet aus den Items die QB-Bereitschaft + einen Maßnahmenplan ab.
+
+    Kein „Note"-Denken: Stärken (signal=stark) werden ausgewiesen, Lücken
+    (offen/teil) werden zu priorisierten Maßnahmen mit Ein-Klick-Aktionen
+    (Dokument/Prozess/Nachweis). severe (D) zuerst.
+    """
+    by_qb: dict[str, list[ItemReadiness]] = {}
+    for it in items:
+        by_qb.setdefault(it.qb_key, []).append(it.readiness)
+    qb_ampeln = {qb: qb_ampel(rs) for qb, rs in by_qb.items()}
+
+    massnahmen: list[Massnahme] = []
+    staerken: list[str] = []
+    for it in items:
+        r = it.readiness
+        if not r.scorable:
+            continue
+        if r.signal == STARK:
+            staerken.append(it.item_code)
+        elif r.signal == OFFEN:
+            massnahmen.append(Massnahme(it.item_code, it.qb_key, it.text,
+                                        0 if r.severe else 1, it.actions))
+        elif r.signal == TEIL:
+            massnahmen.append(Massnahme(it.item_code, it.qb_key, it.text, 2, it.actions))
+
+    massnahmen.sort(key=lambda m: (m.prioritaet, m.qb_key, m.item_code))
+    return ReadinessResult(
+        qb_ampeln=qb_ampeln,
+        overall_ampel=_overall_ampel(qb_ampeln),
+        massnahmen=massnahmen,
+        staerken=staerken,
+    )
