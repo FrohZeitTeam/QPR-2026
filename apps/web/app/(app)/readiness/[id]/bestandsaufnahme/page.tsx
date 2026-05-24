@@ -35,6 +35,7 @@ export default function BestandsaufnahmePage() {
   const [status, setStatus] = useState<string>("in_progress");
   const [title, setTitle] = useState<string | null>(null);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [downloadingPlan, setDownloadingPlan] = useState(false);
   const [completing, setCompleting] = useState(false);
   const [completeConfirm, setCompleteConfirm] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -136,11 +137,11 @@ export default function BestandsaufnahmePage() {
     [ref, refreshPlan]
   );
 
-  async function handleDownloadPdf() {
-    setDownloadingPdf(true);
+  async function downloadPdf(path: string, setBusy: (v: boolean) => void) {
+    setBusy(true);
     setActionError(null);
     try {
-      const { blob, filename } = await apiBlob(`/api/readiness/assessments/${ref}/report.pdf`);
+      const { blob, filename } = await apiBlob(path);
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -152,9 +153,14 @@ export default function BestandsaufnahmePage() {
     } catch (e) {
       setActionError(friendlyError(e, "Fehler beim Download."));
     } finally {
-      setDownloadingPdf(false);
+      setBusy(false);
     }
   }
+
+  const handleDownloadPdf = () =>
+    downloadPdf(`/api/readiness/assessments/${ref}/report.pdf`, setDownloadingPdf);
+  const handleDownloadPlan = () =>
+    downloadPdf(`/api/intake/assessments/${ref}/plan.pdf`, setDownloadingPlan);
 
   async function handleComplete() {
     setCompleting(true);
@@ -263,6 +269,15 @@ export default function BestandsaufnahmePage() {
             <ButtonLink href={`/readiness/${ref}/luecken`} variant="secondary" size="sm">
               Lückenliste
             </ButtonLink>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleDownloadPlan}
+              disabled={downloadingPlan}
+              loading={downloadingPlan}
+            >
+              Maßnahmenplan (PDF)
+            </Button>
             <Button
               variant="secondary"
               size="sm"

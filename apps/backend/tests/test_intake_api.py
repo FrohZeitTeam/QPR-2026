@@ -119,6 +119,21 @@ def test_freetext_only_answer_counts_in_progress(client, intake_token):
     assert after == before + 1
 
 
+def test_plan_pdf_renders(client, intake_token):
+    """Der Maßnahmenplan ist als PDF abrufbar (Issue #6: /plan.pdf war 404)."""
+    catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
+    q, opt = _find_option_with_signal(catalog, "offen")
+    if q is not None:
+        client.put(
+            f"/api/intake/assessments/{intake_token}/responses/{q['id']}",
+            json={"selected_option_ids": [opt["id"]]},
+        )
+    r = client.get(f"/api/intake/assessments/{intake_token}/plan.pdf")
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"].startswith("application/pdf")
+    assert r.content[:5] == b"%PDF-"
+
+
 def test_unknown_option_rejected(client, intake_token):
     catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
     q = catalog["qbs"][0]["items"][0]["questions"][0]

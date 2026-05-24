@@ -10,6 +10,7 @@ Alle Endpunkte sind org-scoped; fremde IDs → 404.
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context, require_usable_org
@@ -21,7 +22,7 @@ from app.schemas.intake import (
     IntakeResponseOut,
     IntakeResponseUpsertRequest,
 )
-from app.services import intake_service
+from app.services import intake_pdf, intake_service
 
 router = APIRouter(prefix="/api/intake", tags=["intake"])
 
@@ -121,3 +122,20 @@ def get_intake_plan(
     assessment = _resolve_assessment(db, ctx.org_id, assessment_ref)
     data = intake_service.build_plan(db, ctx.org_id, assessment)
     return IntakePlanResponse(**data)
+
+
+@router.get("/assessments/{assessment_ref}/plan.pdf")
+def get_intake_plan_pdf(
+    assessment_ref: str,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Maßnahmenplan als PDF (priorisierte nächste Schritte + Stärken)."""
+    assessment = _resolve_assessment(db, ctx.org_id, assessment_ref)
+    pdf_bytes = intake_pdf.build_plan_pdf(db, ctx.org_id, assessment.id)
+    filename = f"massnahmenplan-{assessment.public_token or assessment.id}.pdf"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="{filename}"'},
+    )
