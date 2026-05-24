@@ -365,15 +365,13 @@ export default function DashboardPage() {
               Willkommen bei Ihrem Readiness-Check
             </p>
             <p className="text-sm text-petrol-700/80 mt-1 max-w-md">
-              {pruefteil === "1b"
-                ? "Starten Sie den Readiness-Check, um Ihren Vorbereitungsstand für die MD-Qualitätsprüfung zu ermitteln und gezielt Lücken zu schließen."
-                : "Beantworten Sie in der geführten Bestandsaufnahme sachliche Fragen zu Ihrem Ist-Stand – kein Selbst-Benoten. Daraus ermitteln wir Ihren Vorbereitungsstand und passende nächste Schritte."}
+              Beantworten Sie in der geführten Bestandsaufnahme sachliche Fragen zu Ihrem
+              Ist-Stand – kein Selbst-Benoten. Daraus ermitteln wir Ihren Vorbereitungsstand
+              und passende nächste Schritte.
             </p>
           </div>
           <ButtonLink
-            href={pruefteil === "1b"
-              ? `/readiness/${assessment!.id}`
-              : `/readiness/${assessment!.id}/bestandsaufnahme`}
+            href={`/readiness/${assessment!.id}/bestandsaufnahme`}
             size="lg"
             rightIcon={
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -381,7 +379,7 @@ export default function DashboardPage() {
               </svg>
             }
           >
-            {pruefteil === "1b" ? "Readiness-Check starten" : "Bestandsaufnahme starten"}
+            Bestandsaufnahme starten
           </ButtonLink>
         </div>
       )}

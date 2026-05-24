@@ -1,0 +1,529 @@
+# =============================================================================
+# QB3-Intake-Inhalt — Teil 1b, QB3 (QM & Hygiene) — Betreuungsdienst § 36 SGB XI
+# =============================================================================
+# Quelle: seed/checklists/qpr_2026_teil_1b_2026_2.yaml (aktiver 1b-Katalog),
+#   Vorbild: seed/intake/qb5_1a.yaml (Format/Methoden-Referenz),
+#   Persona-Befunde: docs/persona-tests/_wissensbasis.md
+#     (Aydin: QB3.3.4 "genoegend Zeit" subjektiv; QB3.1.1 "geeignet" unspezifisch;
+#      Pohl: QB5.2.2 ohne Nachweis-Anker — uebertragen auf 1b-QB3.2.2).
+#
+# METHODE: Normativ-undefinierte ja/nein-Fragen werden durch OBJEKTIVE
+#   Nachweis-/Datums-Fragen ersetzt (QB5-Prinzip, auf 1b uebertragen):
+#   - QB3.1.1: statt "geeignete QM-Massnahmen?" → Mehrfachauswahl konkreter
+#     Instrumente (Fallbesprechung / interne Begehung / Audit / Kennzahlen).
+#   - QB3.2.2: statt "konform mit KRINKO?" → Datum-Anker (jaerl. Pruefung ≤12M).
+#   - QB3.3.4: statt "genuegend Zeit?" → Stellenbeschreibungs-/Dienstplan-Nachweis.
+#
+# Bewertungstyp: binaer (bewertbar) — volle Signal-Range {stark,teil,offen,nz}.
+# Pruefobjekt:   Einrichtungsbezogene Aspekte (Proefer Bogen B).
+# Leitung:       Verantwortliche Fachkraft § 71 SGB XI / Landesrecht.
+# KEINE klinischen Begriffe (kein Dekubitus, kein HKP, kein DNQP-Pflegestandard).
+#
+# Aktions-Targets je item_code (autoritativer MAP_1B):
+#   QB3.1.1: qm_handbuch, verfahrensanweisung_sop
+#   QB3.1.2: qm_handbuch, massnahmen_evaluierungsbogen
+#   QB3.1.3: qm_handbuch, einarbeitungskonzept, verfahrensanweisung_sop
+#   QB3.1.4: qm_handbuch, massnahmen_evaluierungsbogen
+#   QB3.2.1: hygieneplan, desinfektionsplan
+#   QB3.2.2: hygieneplan
+#   QB3.2.3: desinfektionsplan, hygiene_begehungsprotokoll_1b
+#   QB3.2.4: hygiene_begehungsprotokoll_1b, hygieneplan
+#   QB3.3.1: qualifizierungsnachweis_betreuungskraft, qualifikationsmatrix
+#   QB3.3.2: stellenbeschreibung
+#   QB3.3.3: stellenbeschreibung
+#   QB3.3.4: stellenbeschreibung, organigramm
+#   QB3.3.5: betreuungsplanung_1b, qm_handbuch
+# =============================================================================
+
+pruefteil: "1b"
+qb: "QB3"
+items:
+
+  # ===========================================================================
+  # Aspekt QB3.1 — Internes Qualitaetsmanagement und Behebung von Qualitaetsdefiziten
+  # ===========================================================================
+
+  # QB3.1.1 — amtlich: "Werden geeignete Massnahmen im Rahmen des internen QM
+  #   durchgefuehrt, um Qualitaetsdefizite zu identifizieren?" (binaer)
+  #   → Persona-Befund Aydin: "geeignet" normativ undefiniert; Mehrfachauswahl
+  #     konkreter Instrumente statt ja/nein.
+  - item_code: "QB3.1.1"
+    questions:
+      - question_key: "qm_massnahme_art"
+        prompt: "Welche regelmaeßige QM-Massnahme zur Erkennung von Qualitaetsdefiziten fuehren Sie durch — und ist sie dokumentiert?"
+        help_text: 'Statt "geeignet ja/nein": gefragt ist die konkrete, dokumentierte Massnahme. Mehrfachauswahl moeglich. Regelhafte Verfahren gemaess QPR 1b: Fallbesprechungen, Visiten, interne Audits, Kennzahlen-/Beschwerdeauswertung.'
+        input_kind: "multi"
+        required: true
+        options:
+          - option_key: "fallbesprechung_protokoll"
+            label: "Regelmaessige Fallbesprechung/Qualitaetszirkel mit Protokoll"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Fallbesprechungsprotokoll in Mappe ablegen"}
+          - option_key: "interne_begehung_audit"
+            label: "Interne Begehung oder Audit mit Protokoll"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Audit-/Begehungsprotokoll in Mappe ablegen"}
+          - option_key: "kennzahlen_beschwerden"
+            label: "Auswertung von Kennzahlen oder Beschwerden, dokumentiert"
+            signal: "teil"
+            actions:
+              - {kind: nachweis, target: "Kennzahlen-/Beschwerdeauswertung in Mappe"}
+          - option_key: "ohne_protokoll"
+            label: "QM-Massnahme findet statt, aber ohne festes Protokoll"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+              - {kind: prozess, target: "Protokollvorlage fuer Begehung/Fallbesprechung einsetzen"}
+          - option_key: "keine"
+            label: "Noch keine regelmaessige QM-Massnahme etabliert"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "qm_handbuch"}
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+      - question_key: "qm_rhythmus"
+        prompt: "In welchem Abstand fuehren Sie diese QM-Massnahme durch?"
+        help_text: "Regelmaessiger Turnus ist das objektive Kriterium — kein gesetzlich fixiertes Mindestintervall, aber Beleg muss den Rhythmus erkennbar machen."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "monatlich_quartalsweise"
+            label: "Monatlich oder quartalsweise"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Besprechungsturnus in Mappe belegen"}
+          - option_key: "jaehrlich"
+            label: "Jaehrlich"
+            signal: "teil"
+            actions:
+              - {kind: prozess, target: "Haeufigkeit der QM-Massnahme pruefen und ggf. erhoehen"}
+          - option_key: "anlassbezogen"
+            label: "Nur anlassbezogen oder nicht festgelegt"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "qm_handbuch"}
+              - {kind: prozess, target: "Festen Besprechungsturnus im QM verankern"}
+
+  # QB3.1.2 — amtlich: "Werden geeignete Massnahmen eingeleitet, um identifizierte
+  #   Qualitaetsprobleme zu beheben?" (binaer) → schriftliche Nachverfolgbarkeit
+  #   (Verantwortlich/Frist/Status).
+  - item_code: "QB3.1.2"
+    questions:
+      - question_key: "behebung_nachverfolgung"
+        prompt: "Wie halten Sie fest, dass aus erkannten Qualitaetsproblemen Massnahmen entstehen und nachverfolgt werden?"
+        help_text: "Objektiver Anker: schriftliche Nachverfolgbarkeit mit benannter Verantwortlichkeit, Frist und Erledigungsstatus. Beleg: Massnahmenplan oder Protokoll-Spalte."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "massnahmenplan_kontrolle"
+            label: "Massnahmenplan mit Verantwortlichem, Frist und Erledigungskontrolle"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Massnahmenplan in Mappe ablegen"}
+          - option_key: "notiert_ohne_kontrolle"
+            label: "Massnahmen werden notiert, Umsetzung aber nicht systematisch kontrolliert"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+              - {kind: prozess, target: "Follow-up-Termin zur Erledigungskontrolle setzen"}
+          - option_key: "muendlich"
+            label: "Maengel werden besprochen, aber nicht schriftlich nachverfolgt"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+              - {kind: dokument, target: "qm_handbuch"}
+          - option_key: "kein_vorgehen"
+            label: "Noch kein festes Vorgehen bei Qualitaetsproblemen"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+              - {kind: dokument, target: "qm_handbuch"}
+
+  # QB3.1.3 — amtlich: "Sind die Mitarbeiterinnen und Mitarbeiter in Verfahren zur
+  #   Identifizierung von Qualitaetsproblemen einbezogen?" (binaer)
+  #   → belegbare Beteiligung (Teamsitzungen/Protokoll, QM-Verantwortliche:r).
+  - item_code: "QB3.1.3"
+    questions:
+      - question_key: "ma_einbezug"
+        prompt: "Woran laesst sich erkennen, dass die Mitarbeitenden in die QM-Verfahren eingebunden sind?"
+        help_text: "Objektiver Anker: belegbare Beteiligung (Teamsitzungen/Fallbesprechungen mit Protokoll, benannte QM-Ansprechperson, Einarbeitungskonzept mit QM-Anteil). Gesprachsinhalt mit Mitarbeitenden wird bei Pruefung beruecksichtigt."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "protokollierte_beteiligung"
+            label: "Regelmaessige Teamsitzungen/Fallbesprechungen mit dokumentierter Beteiligung"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Sitzungs-/Besprechungsprotokoll in Mappe"}
+          - option_key: "benannte_qm_person"
+            label: "QM-Ansprechperson benannt, Mitarbeitende informiert"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+              - {kind: prozess, target: "QM-Thema als festen Punkt in Teamsitzungen verankern"}
+          - option_key: "nur_einarbeitung"
+            label: "Mitarbeitende nur bei Einarbeitung informiert, keine laufende Einbindung"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "einarbeitungskonzept"}
+              - {kind: prozess, target: "Regelmaessiges Beteiligungsformat (Teamsitzung) einfuehren"}
+          - option_key: "nicht_eingebunden"
+            label: "Mitarbeitende sind bislang nicht in QM-Verfahren eingebunden"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "qm_handbuch"}
+              - {kind: dokument, target: "einarbeitungskonzept"}
+
+  # QB3.1.4 — amtlich: "Werden Massnahmen zur Qualitaetssicherung evaluiert?" (binaer)
+  #   → PDCA-Wirksamkeitspruefung mit Beleg (Soll/Ist-Vergleich, Re-Audit, Datum).
+  - item_code: "QB3.1.4"
+    questions:
+      - question_key: "wirksamkeit_geprueft"
+        prompt: "Wie pruefen Sie, ob eine eingeleitete Massnahme zur Qualitaetssicherung tatsaechlich gewirkt hat?"
+        help_text: "Objektiver Anker: dokumentierte Wirksamkeitspruefung (Soll/Ist-Vergleich, Re-Audit, Datum). Schliesst den PDCA-Kreis aus QB3.1.2."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "dokumentierte_pruefung"
+            label: "Wirksamkeit wird je Massnahme mit Datum und Ergebnis dokumentiert geprueft"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Wirksamkeitspruefung/Re-Audit in Mappe ablegen"}
+          - option_key: "informell"
+            label: "Wirkung wird besprochen, aber nicht dokumentiert"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+              - {kind: prozess, target: "Evaluations-Spalte (Soll/Ist, Datum) im Massnahmenplan ergaenzen"}
+          - option_key: "keine_evaluation"
+            label: "Massnahmen werden umgesetzt, eine Evaluation findet noch nicht statt"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+              - {kind: dokument, target: "qm_handbuch"}
+
+  # ===========================================================================
+  # Aspekt QB3.2 — Hygiene
+  # ===========================================================================
+
+  # QB3.2.1 — amtlich: "Liegt ein fuer einen ambulanten Betreuungsdienst
+  #   spezifischer Hygieneplan vor (Basishygiene und risikobewertungsbasierte
+  #   Massnahmen)?" (binaer) → Stand + Revisionsdatum.
+  - item_code: "QB3.2.1"
+    questions:
+      - question_key: "hygieneplan_stand"
+        prompt: "Welchen Stand hat Ihr einrichtungsspezifischer Hygieneplan (Basishygiene und risikobewertungsbasierte Massnahmen)?"
+        help_text: 'Statt "liegt vor ja/nein": gefragt ist der Bearbeitungsstand. Fuer den Betreuungsdienst § 36 SGB XI: einrichtungsbezogener Plan (keine Vorlage unveraendert). Bekanntheit und Anwendung bei Mitarbeitenden werden bei Pruefung beruecksichtigt.'
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "spezifisch_unterschrieben"
+            label: "Einrichtungsspezifischer Hygieneplan, unterschrieben, mit Verfahrensanweisungen"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Hygieneplan mit Unterschrift und Revisionsdatum in Mappe"}
+          - option_key: "vorhanden_nicht_aktuell"
+            label: "Hygieneplan vorhanden, aber nicht aktualisiert oder nicht dienstspezifisch"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Einrichtungsbezug (Touren, Hilfsmittel, Risiken) ergaenzen"}
+          - option_key: "nur_muster"
+            label: "Nur Muster-/Rahmenplan, nicht auf den Dienst zugeschnitten"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: dokument, target: "desinfektionsplan"}
+          - option_key: "keiner"
+            label: "Noch kein Hygieneplan vorhanden"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: dokument, target: "desinfektionsplan"}
+
+  # QB3.2.2 — amtlich: "Entsprechen die Inhalte den relevanten Aspekten der
+  #   Basis- und Haendehygiene gemaess KRINKO-Empfehlungen beim Robert Koch-
+  #   Institut?" (binaer) → Persona-Befunde Pohl/QB5.2.2-Analogie:
+  #   statt "konform ja/nein" → Datum-Anker (jaehrliche Pruefung ≤ 12 Monate).
+  - item_code: "QB3.2.2"
+    questions:
+      - question_key: "krinko_pruefung_datum"
+        prompt: "Wann wurde Ihr Hygieneplan zuletzt anhand aktueller KRINKO-/RKI-Empfehlungen geprueft oder aktualisiert?"
+        help_text: 'Statt "KRINKO-konform ja/nein": Datum-Anker. Jaehrliche, dokumentierte Aktualitaetspruefung ist der Massstab (12 Monate, nicht 24). KRINKO-Empfehlungen beziehen sich auf Basis- und Haendehygiene. Nachweis: Datums-Vermerk im Hygieneplan oder separates Pruefprotokoll.'
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "ja_unter_12m"
+            label: "Ja, dokumentierte KRINKO-/RKI-Pruefung innerhalb der letzten 12 Monate"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "KRINKO-/RKI-Pruefvermerk mit Datum in Mappe ablegen"}
+          - option_key: "aelter_12m"
+            label: "Pruefung liegt laenger als 12 Monate zurueck"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Aktuelle KRINKO-/RKI-Empfehlung pruefen und Datum notieren"}
+          - option_key: "keine_pruefung"
+            label: "Keine dokumentierte KRINKO-/RKI-Pruefung vorhanden"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Jaehrliche KRINKO-/RKI-Aktualitaetspruefung terminieren"}
+
+  # QB3.2.3 — amtlich: "Stehen die notwendigen Hilfsmittel zur Verfuegung
+  #   (Desinfektionsmittel, Handschuhe, Schutzkleidung)?" (binaer)
+  #   → nachvollziehbare Bereitstellung (Ausstattungsstandard, Bestandskontrolle).
+  - item_code: "QB3.2.3"
+    questions:
+      - question_key: "hygienemittel_bereitstellung"
+        prompt: "Wie stellen Sie sicher, dass Desinfektionsmittel, Handschuhe und Schutzkleidung jederzeit verfuegbar sind?"
+        help_text: 'Statt "stehen zur Verfuegung ja/nein": gefragt ist die nachvollziehbare Bereitstellung (Ausstattungsstandard je Tour/Einsatztasche, Bestandskontrolle). Der amtliche Beleg ist die Begehung/Inaugenscheinnahme.'
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "standard_mit_kontrolle"
+            label: "Definierter Ausstattungsstandard je Tour/Tasche mit regelmaessiger Bestandskontrolle"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Ausstattungs-/Bestandsliste in Mappe ablegen"}
+          - option_key: "vorhanden_ohne_standard"
+            label: "Hygienemittel vorhanden, aber ohne festen Standard oder Bestandskontrolle"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "desinfektionsplan"}
+              - {kind: prozess, target: "Ausstattungsstandard je Einsatztasche festlegen"}
+          - option_key: "unklar"
+            label: "Bereitstellung erfolgt unsystematisch oder nicht nachvollziehbar"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "desinfektionsplan"}
+              - {kind: dokument, target: "hygiene_begehungsprotokoll_1b"}
+
+  # QB3.2.4 — amtlich: "Wird die Durchfuehrung innerbetrielicher Verfahrensweisen
+  #   regelmaessig ueberprueft?" (binaer) → Hygienebegehung mit Protokoll/Turnus.
+  - item_code: "QB3.2.4"
+    questions:
+      - question_key: "hygiene_kontrolle"
+        prompt: "Wie kontrollieren Sie, dass die Hygienestandards im Alltag eingehalten werden?"
+        help_text: 'Statt "regelmaessig ueberprueft ja/nein": gefragt sind Kontrollform, Turnus und Massnahmenableitung. Typischer Beleg: Begehungsprotokoll mit Datum und abgeleiteten Massnahmen. Gekoppelt an QB3.2.1 (Standard) und QB3.1.2 (Maengel → Massnahme).'
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "begehung_protokoll"
+            label: "Regelmaessige Hygienebegehung mit Protokoll und abgeleiteten Massnahmen"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Begehungsprotokoll mit Datum in Mappe ablegen"}
+          - option_key: "unregelmaessig"
+            label: "Kontrollen erfolgen, aber unregelmaessig oder ohne Protokoll"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "hygiene_begehungsprotokoll_1b"}
+              - {kind: prozess, target: "Festen Begehungsturnus und Protokoll einfuehren"}
+          - option_key: "nur_anlassbezogen"
+            label: "Nur anlassbezogen bei Auffaelligkeiten"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "hygieneplan"}
+              - {kind: prozess, target: "Festen Begehungsturnus festlegen"}
+          - option_key: "keine"
+            label: "Keine systematische Kontrolle der Hygienestandards"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "hygiene_begehungsprotokoll_1b"}
+              - {kind: dokument, target: "hygieneplan"}
+
+  # ===========================================================================
+  # Aspekt QB3.3 — Qualifikation der und Aufgabenwahrnehmung durch die
+  #   verantwortliche Fachkraft (§ 71 SGB XI / Landesrecht)
+  # ===========================================================================
+
+  # QB3.3.1 — amtlich: "Verfuegen die verantwortliche Fachkraft und die
+  #   Stellvertretung ueber die notwendige Qualifikation und Erfahrung?" (binaer)
+  #   → Nachweis-Dokument + woechtlicher Stundenumfang.
+  - item_code: "QB3.3.1"
+    questions:
+      - question_key: "qualifikation_nachweis"
+        prompt: "Liegt fuer die verantwortliche Fachkraft (und Stellvertretung) ein dokumentierter Qualifikationsnachweis vor?"
+        help_text: "Massstaebe: §§ 71, 113 SGB XI und Landesrecht. Gefragt ist der vorhandene Nachweis (Zertifikat, Abschlusszeugnis, Weiterbildungsnachweis). Der woechtliche Stundenumfang wird ebenfalls erfasst."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "nachweis_beide"
+            label: "Qualifikationsnachweis fuer Fachkraft und Stellvertretung vorhanden und abgelegt"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Qualifikationsnachweise beider Personen in Mappe ablegen"}
+          - option_key: "nachweis_nur_fachkraft"
+            label: "Nachweis fuer Fachkraft vorhanden, fuer Stellvertretung fehlt oder unvollstaendig"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "qualifizierungsnachweis_betreuungskraft"}
+              - {kind: dokument, target: "qualifikationsmatrix"}
+          - option_key: "nachweis_fehlt"
+            label: "Qualifikationsnachweis nicht abgelegt oder nicht auffindbar"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "qualifizierungsnachweis_betreuungskraft"}
+              - {kind: dokument, target: "qualifikationsmatrix"}
+      - question_key: "stundenumfang"
+        prompt: "In welchem woechentlichen Stundenumfang ist die verantwortliche Fachkraft taetig?"
+        help_text: "Erfassung des Stundenumfangs als objektiver Beleg fuer die zeitliche Ressource; keine festgeschriebene Mindestgrenze, aber Relation zur Dienstgroesse wird bei Pruefung bewertet."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "vollzeit"
+            label: "Vollzeit (>=30 Std./Woche)"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Stundenumfang in Stellenbeschreibung/Dienstplan belegen"}
+          - option_key: "teilzeit_signifikant"
+            label: "Teilzeit (15–29 Std./Woche)"
+            signal: "teil"
+            actions:
+              - {kind: nachweis, target: "Stundenumfang in Stellenbeschreibung/Dienstplan belegen"}
+          - option_key: "teilzeit_gering"
+            label: "Weniger als 15 Std./Woche oder nicht bekannt"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+              - {kind: prozess, target: "Stundenumfang in Stellenbeschreibung dokumentieren"}
+
+  # QB3.3.2 — amtlich: "Steht die verantwortliche Fachkraft in einem
+  #   sozialversicherungspflichtigen Beschaeftigungsverhaeltnis?" (binaer)
+  #   → Nachweis sozialversicherungspflichtiges Beschaeftigungsverhaeltnis.
+  - item_code: "QB3.3.2"
+    questions:
+      - question_key: "sv_beschaeftigung_fachkraft"
+        prompt: "Liegt ein Nachweis vor, dass die verantwortliche Fachkraft in einem sozialversicherungspflichtigen Beschaeftigungsverhaeltnis taetig ist?"
+        help_text: "Objektiver Anker: Arbeitsvertrag, Gehaltsabrechnung oder Bescheinigung des Arbeitgebers. Freie Mitarbeit / Honorarbasis ist nicht ausreichend."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "nachweis_vorhanden"
+            label: "Nachweis (Arbeitsvertrag/Abrechnung) vorhanden und abgelegt"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Nachweis sv-Beschaeftigung Fachkraft in Mappe ablegen"}
+          - option_key: "vorhanden_nicht_abgelegt"
+            label: "Nachweis vorhanden, aber nicht in der Pruefungsmappe hinterlegt"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: prozess, target: "Nachweis in Pruefungsmappe ablegen"}
+          - option_key: "fehlt"
+            label: "Kein Nachweis vorhanden oder Beschaeftigung nicht sv-pflichtig"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "stellenbeschreibung"}
+
+  # QB3.3.3 — amtlich: "Steht die stellvertretende Fachkraft in einem
+  #   sozialversicherungspflichtigen Beschaeftigungsverhaeltnis?" (binaer)
+  #   → Nachweis sv-pflichtiges Beschaeftigungsverhaeltnis Stellvertretung.
+  - item_code: "QB3.3.3"
+    questions:
+      - question_key: "stellvertr_sv_beschaeftigung"
+        prompt: "Liegt ein Nachweis vor, dass die stellvertretende Fachkraft in einem sozialversicherungspflichtigen Beschaeftigungsverhaeltnis taetig ist?"
+        help_text: "Objektiver Anker: Arbeitsvertrag, Gehaltsabrechnung oder Bescheinigung des Arbeitgebers der Stellvertretung. Erforderlich gemaess QPR 1b Pruefbogen B."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "nachweis_vorhanden"
+            label: "Nachweis (Arbeitsvertrag/Abrechnung) fuer Stellvertretung vorhanden und abgelegt"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Nachweis sv-Beschaeftigung Stellvertretung in Mappe ablegen"}
+          - option_key: "vorhanden_nicht_abgelegt"
+            label: "Nachweis vorhanden, aber nicht in der Pruefungsmappe hinterlegt"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: prozess, target: "Nachweis Stellvertretung in Pruefungsmappe ablegen"}
+          - option_key: "fehlt"
+            label: "Kein Nachweis vorhanden oder Stellvertretung nicht sv-pflichtig beschaeftigt"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "stellenbeschreibung"}
+
+  # QB3.3.4 — amtlich: "Verfuegt die verantwortliche Fachkraft ueber genuegend
+  #   Zeit fuer ihre Aufgaben?" (binaer) — Persona-Befund Aydin: "genuegend"
+  #   normativ undefiniert und selbstbelastend → auf nachweisbare Stundenregelung
+  #   und Stellenbeschreibung umformuliert.
+  - item_code: "QB3.3.4"
+    questions:
+      - question_key: "leitungsaufgaben_geregelt"
+        prompt: "Sind die Leitungsaufgaben der verantwortlichen Fachkraft in einer Stellenbeschreibung oder im Dienstplan dokumentiert?"
+        help_text: 'Statt "genuegend Zeit ja/nein": objektiver Anker ist die dokumentierte Aufgabenzuweisung (Stellenbeschreibung mit Stunden-/Aufgabenumfang). Keine festgeschriebene Mindestgroesse, aber Relation zur Dienstgroesse (Beschaeftigte, Personen im Einzugsgebiet) wird bewertet. Organigramm als Ergnzungsbeleg.'
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "stellenbeschreibung_mit_umfang"
+            label: "Stellenbeschreibung mit Leitungsaufgaben und Stundenumfang dokumentiert"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Stellenbeschreibung mit Aufgabenumfang in Mappe ablegen"}
+          - option_key: "grob_beschrieben"
+            label: "Leitungsaufgaben grob beschrieben, Stundenumfang nicht spezifiziert"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: prozess, target: "Stundenumfang und Aufgabenverteilung in Stellenbeschreibung erganzen"}
+          - option_key: "nicht_dokumentiert"
+            label: "Leitungsaufgaben nicht schriftlich geregelt oder Stellenbeschreibung fehlt"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: dokument, target: "organigramm"}
+
+  # QB3.3.5 — amtlich: "Sorgt die verantwortliche Fachkraft im Rahmen ihrer
+  #   Moeglichkeiten fuer fachgerechte Planung, Durchfuehrung und Evaluation der
+  #   Betreuungsmassnahmen?" (binaer) → Systematik: Betreuungsplanung + QM-Verfahren
+  #   als belegbare Grundlage.
+  - item_code: "QB3.3.5"
+    questions:
+      - question_key: "planung_evaluation_systematik"
+        prompt: "Wie ist sichergestellt, dass Betreuungsmassnahmen systematisch geplant, durchgefuehrt und evaluiert werden?"
+        help_text: "Objektiver Anker: schriftliche Betreuungsplanung (§ 36 SGB XI) und QM-Verfahren, aus denen Planung/Evaluation nachvollziehbar werden. Beobachtungen aus der personenbezogenen Pruefung (QB1) werden herangezogen."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "schriftlich_evaluiert"
+            label: "Schriftliche Betreuungsplanung vorhanden, regelmaessig evaluiert und dokumentiert"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Betreuungsplanung mit Evaluationsdatum in Mappe"}
+          - option_key: "planung_ohne_evaluation"
+            label: "Betreuungsplanung vorhanden, aber Evaluation nicht systematisch dokumentiert"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "betreuungsplanung_1b"}
+              - {kind: prozess, target: "Evaluationsturnus in Betreuungsplanung verankern"}
+          - option_key: "nur_muendlich"
+            label: "Planung und Evaluation erfolgen muendlich/informell ohne schriftlichen Nachweis"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "betreuungsplanung_1b"}
+              - {kind: dokument, target: "qm_handbuch"}
+          - option_key: "nicht_vorhanden"
+            label: "Keine systematische Planung oder Evaluation erkennbar"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "betreuungsplanung_1b"}
+              - {kind: dokument, target: "qm_handbuch"}

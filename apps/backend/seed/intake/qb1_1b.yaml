@@ -1,0 +1,517 @@
+# =============================================================================
+# QB1-Intake — Teil 1b (Ambulante Betreuungsdienste §36 SGB XI):
+#   objektive Bestandsaufnahme
+# =============================================================================
+# Inhaltsquelle: seed/checklists/qpr_2026_teil_1b_2026_2.yaml (aktiver Katalog)
+# Fachliche Leitplanken:
+#   - Betreuungsdienst §36 SGB XI: KEINE Behandlungspflege, keine klinischen
+#     Skalen (kein Braden/Dekubitus/Wunde). Risiken alltags- und
+#     beobachtungsbasiert.
+#   - "Pflege" = Betreuung/Alltagsunterstützung.
+#   - Fragen objektiv + nachweis-verankert (Betreuungsverlaufsdokumentation,
+#     Betreuungsplanung 1b).
+#   - QB1.4.3 dokumentenbasiert, nicht tätigkeitsbezogen (Redesign-Input
+#     Fischer/Reimann: "Sind Betreuungsangebote in der Betreuungsverlaufs-
+#     dokumentation nachvollziehbar?").
+#
+# signal-Werte: stark | teil | offen | nz
+# action.kind:  dokument:<template_id> | prozess:<Hinweis> | nachweis:<was>
+#   dokument-targets sind gegen document_generator.REGISTRY geprüft.
+# =============================================================================
+
+pruefteil: "1b"
+qb: "QB1"
+
+items:
+  # ===========================================================================
+  # QB1.1 — Aufnahmemanagement
+  # ===========================================================================
+
+  - item_code: "QB1.1.1"
+    # amtl. Leitfrage 1.1.1: strukturiertes Vorgehen bei der Informationssammlung
+    # mit anschließender Planung/Vereinbarung; individuelle Einschränkungen,
+    # Ressourcen und Fähigkeiten erfasst?
+    # (nur relevant bei Aufnahme oder KH-Aufenthalt in den letzten 6 Monaten)
+    questions:
+      - question_key: "sammlung"
+        prompt: "Wie erfassen Sie bei einer neu betreuten Person die betreuungsrelevanten Informationen (Gewohnheiten, Einschränkungen, Ressourcen)?"
+        help_text: "Geprüft wird ein strukturiertes Vorgehen - kein bestimmtes Formular vorgeschrieben. Nur relevant bei Aufnahme oder Krankenhausaufenthalt in den letzten 6 Monaten."
+        input_kind: "single"
+        fact_key: "qb1_aufnahme_systematik"
+        options:
+          - option_key: "fester_bogen"
+            label: "Mit einem festen Aufnahme- oder Anamnesebogen (vollstaendig ausgefuellt)"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Ausgefuellter Aufnahme-/Anamnesebogen in der Betreuungsakte"
+          - option_key: "eigenes_formular"
+            label: "Mit eigenem Formular, aber ohne festen Aufbau"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "aufnahmebogen"
+              - kind: "dokument"
+                target: "pflegeanamnese"
+          - option_key: "frei_notiert"
+            label: "Informationen werden frei im Verlauf notiert, kein strukturiertes Vorgehen"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "aufnahmebogen"
+              - kind: "prozess"
+                target: "Aufnahme-Routine als schriftlichen Standard festlegen"
+          - option_key: "kein_vorgehen"
+            label: "Noch kein festes Vorgehen bei der Erstaufnahme"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "aufnahmebogen"
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Kurzanleitung Erstaufnahme Betreuungsdienst erstellen"
+      - question_key: "ressourcen"
+        prompt: "Werden bei der Aufnahme auch Ressourcen und Faehigkeiten der Person erfasst - nicht nur Einschraenkungen?"
+        help_text: "Amtl. Leitfrage QB1.1.1: individuelle Einschraenkungen, Ressourcen UND Faehigkeiten sollen erfasst sein."
+        input_kind: "single"
+        fact_key: "qb1_ressourcen_erfasst"
+        options:
+          - option_key: "ja_vorgesehen"
+            label: "Ja, im Formular ausdrücklich vorgesehen und ausgefuellt"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Ressourcen-/Faehigkeitenteil im Aufnahmebogen"
+          - option_key: "teils"
+            label: "Teils - eher unsystematisch festgehalten"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+          - option_key: "nein"
+            label: "Nein, es werden vor allem Einschraenkungen und Bedarfe erfasst"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Ressourcen und Faehigkeiten fest in die Aufnahme aufnehmen"
+
+  - item_code: "QB1.1.2"
+    # amtl. Leitfrage 1.1.2: versorgte Person bzw. An- und Zugehoerige zu ihrer
+    # Sichtweise bei Informationssammlung und Planung befragt?
+    questions:
+      - question_key: "praeferenzen"
+        prompt: "Wie halten Sie die persoenlichen Wuensche, Gewohnheiten und Vorlieben der betreuten Person fest?"
+        help_text: "Kern ist Partizipation: Person konnte ihre Wuensche aeussern und die Perspektive floss in die Betreuungsplanung ein (QPR 1b, Personenzentrierung 2026)."
+        input_kind: "single"
+        fact_key: "qb1_praeferenzen_dok"
+        options:
+          - option_key: "biographieteil"
+            label: "Eigener Biographie-/Praeferenzteil im Aufnahmebogen, regelmaessig ergaenzt"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Biographie-/Praeferenzbogen in der Betreuungsakte"
+          - option_key: "bei_aufnahme"
+            label: "Erfasst bei Aufnahme, danach selten aktualisiert"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Praeferenzen bei Planungs-Updates mitfuehren"
+          - option_key: "einzelne_notizen"
+            label: "Nur einzelne Notizen im Betreuungsverlauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+          - option_key: "nicht_systematisch"
+            label: "Noch nicht systematisch erfasst"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "aufnahmebogen"
+              - kind: "dokument"
+                target: "pflegeanamnese"
+      - question_key: "partizipation"
+        prompt: "Wie stellen Sie sicher, dass die betreute Person bei der Planung ihrer Betreuung mitredet?"
+        help_text: "Amtl. Leitfrage QB1.1.2: aktive Beteiligung der Person bzw. An-/Zugehoerigen an der Betreuungsplanung."
+        input_kind: "single"
+        fact_key: "qb1_partizipation"
+        options:
+          - option_key: "besprochen_dokumentiert"
+            label: "Planung wird mit der Person besprochen und schriftlich bestaetigt"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Unterschrift oder Gesprächsvermerk in der Betreuungsakte"
+          - option_key: "erfragt_nicht_dok"
+            label: "Wuensche werden erfragt, die Beteiligung aber nicht dokumentiert"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "aufnahmebogen"
+              - kind: "prozess"
+                target: "Beteiligung der betreuten Person dokumentieren"
+          - option_key: "intern"
+            label: "Planung erfolgt ueberwiegend intern ohne Einbezug der Person"
+            signal: "offen"
+            actions:
+              - kind: "prozess"
+                target: "Person und An-/Zugehoerige aktiv in die Betreuungsplanung einbinden"
+          - option_key: "kein_ablauf"
+            label: "Noch kein fester Ablauf fuer die Beteiligung"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Partizipations-Routine im Betreuungsdienst etablieren"
+
+  # ===========================================================================
+  # QB1.2 — Erfassung von und Reaktion auf Risiken und Gefahren
+  # ===========================================================================
+
+  - item_code: "QB1.2.1"
+    # amtl. Leitfrage 1.2.1: offenkundige Risiken und Gefahren in der
+    # Betreuungssituation erkannt?
+    # "offenkundig" = ohne gesonderte Assessmentschritte wahrnehmbar
+    # (gesundheits-, verhaltens-, umgebungsbedingt). KEINE klinischen Skalen.
+    questions:
+      - question_key: "risiken_erkennen"
+        prompt: "Wie gehen Sie vor, wenn Sie beim Einsatz ein offenkundiges Risiko bemerken (z. B. Stolperfallen in der Wohnung, deutliche Veraenderung des Allgemeinzustands, fehlende Lebensmittel)?"
+        help_text: "Geprueft wird 'offenkundig' - ohne gesonderte Assessmentschritte wahrnehmbar. Ein Risiko-Sammelbogen (alltagsbasiert) ist optionaler Staerke-Beleg, nie Pflicht."
+        input_kind: "single"
+        fact_key: "qb1_risiko_erkennen"
+        options:
+          - option_key: "erkennen_dokumentieren"
+            label: "Wir erkennen es, halten es im Betreuungsverlauf fest und passen die Massnahmen an"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Eintrag im Betreuungsverlauf mit Datum und Massnahme"
+          - option_key: "muendlich_knapp"
+            label: "Wir erkennen es und besprechen es muendlich, dokumentieren aber knapp"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "risikoassessment_bogen"
+          - option_key: "sammelbogen"
+            label: "Wir nutzen einen strukturierten Risiko-Sammelbogen (alltagsbasiert)"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Ausgefuellter risikoassessment_bogen in der Betreuungsakte"
+          - option_key: "kein_vorgehen"
+            label: "Noch kein festes Vorgehen bei erkannten Risiken"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "risikoassessment_bogen"
+              - kind: "prozess"
+                target: "Verfahrensregel fuer offenkundige Risiken im Betreuungsdienst festlegen"
+
+  - item_code: "QB1.2.2"
+    # amtl. Leitfrage 1.2.2: vorliegende Risiken und Gefahren bei der
+    # Betreuungs- bzw. Massnahmenplanung beruecksichtigt?
+    questions:
+      - question_key: "reaktion"
+        prompt: "Wenn Sie ein Risiko bemerken - was passiert dann konkret in der Betreuungsplanung?"
+        help_text: "Mehrfachauswahl. Geprueft wird, ob erkannte Risiken in die Massnahmenplanung eingehen. Muendliche Reaktion ohne Verankerung = 'teil', nicht 'offen' (Fachhandeln >= Doku)."
+        input_kind: "multi"
+        fact_key: "qb1_risiko_reaktion"
+        options:
+          - option_key: "in_betreuungsplanung"
+            label: "Es fliesst als Massnahme in die Betreuungsplanung ein"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Massnahmeneintrag in der Betreuungsplanung"
+          - option_key: "beraten"
+            label: "Person und An-/Zugehoerige werden aufgeklaert und beraten"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Beratungsvermerk oder Kommunikationsprotokoll"
+          - option_key: "team_muendlich"
+            label: "Es wird im Team muendlich besprochen, aber nicht in der Planung verankert"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "pflegeplanung"
+              - kind: "prozess"
+                target: "Risiken als Massnahme in der Betreuungsplanung verankern"
+          - option_key: "unverbunden"
+            label: "Es bleibt meist unverbunden - kein fester Ablauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeplanung"
+              - kind: "dokument"
+                target: "risikoassessment_bogen"
+              - kind: "prozess"
+                target: "Verfahrensregel Risiko -> Massnahme -> Beratung einfuehren"
+
+  - item_code: "QB1.2.3"
+    # amtl. Leitfrage 1.2.3: Person bzw. An- und Zugehoerigen Risiken/Gefahren
+    # und Vermeidungsmoeglichkeiten aufgezeigt?
+    questions:
+      - question_key: "hinweis"
+        prompt: "Wie weisen Sie die betreute Person bzw. Angehoerige auf erkannte Risiken und Vermeidungsmoeglichkeiten hin?"
+        help_text: "Amtl. 'Aufzeigen'. A gilt auch, wenn informiert wurde, die Person aber keine Konsequenz zog. Doku-Luecke bei nachweislichem Hinweis = 'teil'."
+        input_kind: "single"
+        fact_key: "qb1_risiko_hinweis"
+        options:
+          - option_key: "fester_weg"
+            label: "Fester Weg, dokumentiert (wer/wann/was wurde aufgezeigt)"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Eintrag in Betreuungsverlaufsdokumentation oder Kommunikationsprotokoll"
+          - option_key: "zuverlaessig_selten_dok"
+            label: "Wir weisen zuverlaessig hin, dokumentieren aber selten"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsverlaufsdokumentation"
+              - kind: "dokument"
+                target: "notfallplan"
+          - option_key: "ausnahmefall"
+            label: "Nur in Ausnahmefaellen, ohne festen Ablauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsverlaufsdokumentation"
+              - kind: "prozess"
+                target: "Hinweispflichten und Dokumentation als Standard festlegen"
+          - option_key: "kein_ablauf"
+            label: "Kein fester Ablauf fuer Risikohinweise"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsverlaufsdokumentation"
+              - kind: "dokument"
+                target: "notfallplan"
+              - kind: "prozess"
+                target: "Verfahrensregel Aufzeigen von Risiken und Vermeidung einfuehren"
+
+  # ===========================================================================
+  # QB1.3 — Erfassung von und Reaktion auf Anzeichen einer Destabilisierung
+  # ===========================================================================
+
+  - item_code: "QB1.3.1"
+    # amtl. Leitfrage 1.3.1: offenkundige Anzeichen einer Ueberforderung des
+    # Hilfenetzes, abnehmender Versorgungsbereitschaft oder abnehmender
+    # Selbstpflegefaehigkeit erkannt?
+    questions:
+      - question_key: "erkennen"
+        prompt: "Wie nehmen Sie wahr und wie halten Sie fest, wenn sich bei einer betreuten Person Anzeichen einer Destabilisierung zeigen (z. B. Ueberforderung der Angehoerigen, abnehmende Eigenstaendigkeit, Rueckzug)?"
+        help_text: "Amtl. zielt QB1.3 auf offenkundig wahrnehmbare Anzeichen der Destabilisierung - ohne gesonderte Assessmentschritte. Relevant ist, DASS reagiert wurde. Doku-Luecke allein = 'teil', nicht 'offen'."
+        input_kind: "single"
+        fact_key: "qb1_destabilisierung_erkennen"
+        options:
+          - option_key: "strukturiert_verlauf"
+            label: "Strukturierte Eintragung im Betreuungsverlauf mit Datum und Massnahme"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Verlaufseintrag mit Datum, Beobachtung und eingeleiteter Massnahme"
+          - option_key: "zuverlaessig_knapp"
+            label: "Wir reagieren zuverlaessig, dokumentieren aber knapp"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsverlaufsdokumentation"
+              - kind: "prozess"
+                target: "Verlaufseintrag bei jeder beobachteten Veraenderung anlegen"
+          - option_key: "muendlich"
+            label: "Reaktion vor allem muendlich bzw. telefonisch"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsverlaufsdokumentation"
+              - kind: "dokument"
+                target: "notfallplan"
+          - option_key: "kein_ablauf"
+            label: "Kein fester Ablauf fuer Veraenderungsbeobachtungen"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsverlaufsdokumentation"
+              - kind: "prozess"
+                target: "Verlaufsdokumentation-Standard fuer Veraenderungen festlegen"
+
+  - item_code: "QB1.3.2"
+    # amtl. Leitfrage 1.3.2: im Gespräch auf die Moeglichkeit einer
+    # Destabilisierung hingewiesen und Gegenmaßnahmen aufgezeigt?
+    questions:
+      - question_key: "aufzeigen"
+        prompt: "Wie informieren Sie Angehoerige oder Hausarzt und zeigen Moeglichkeiten des Gegensteuerns auf, wenn sich die Betreuungssituation zu verschlechtern droht?"
+        help_text: "Amtl. 'Aufzeigen von Gegensteuerungsmoeglichkeiten'. A gilt auch, wenn Anzeichen erkannt wurden und Hinweis/Angebot gemacht wurde, die Person aber keine Konsequenz zog."
+        input_kind: "single"
+        fact_key: "qb1_destabilisierung_aufzeigen"
+        options:
+          - option_key: "fester_weg"
+            label: "Fester Kommunikationsweg, dokumentiert (wer/wann/was mitgeteilt)"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Eintrag in Angehoerigen-Kommunikationsprotokoll oder Verlaufsdoku"
+          - option_key: "zuverlaessig_selten_dok"
+            label: "Wir informieren zuverlaessig, dokumentieren aber selten"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "angehoerigen_kommunikationsprotokoll"
+          - option_key: "ausnahmefall"
+            label: "Nur in Ausnahmefaellen, kein fester Ablauf"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "angehoerigen_kommunikationsprotokoll"
+              - kind: "prozess"
+                target: "Informationspflichten und Gegensteuerungsangebote als Standard festlegen"
+          - option_key: "kein_ablauf"
+            label: "Kein fester Ablauf fuer Krisenkommunikation"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "angehoerigen_kommunikationsprotokoll"
+              - kind: "prozess"
+                target: "Verfahrensregel Destabilisierung aufzeigen und dokumentieren"
+
+  # ===========================================================================
+  # QB1.4 — Unterstuetzung bei der Gestaltung des Alltagslebens sowie bei der
+  #          Aufrechterhaltung und Foerderung sozialer Kontakte
+  # ===========================================================================
+
+  - item_code: "QB1.4.1"
+    # amtl. Leitfrage 1.4.1: Interessen an Aktivitaeten und Gewohnheiten der
+    # Person bekannt?
+    questions:
+      - question_key: "interessen_bekannt"
+        prompt: "Wie stellen Sie fest und wie dokumentieren Sie, welche Aktivitaeten, Gewohnheiten und sozialen Kontakte der betreuten Person wichtig sind?"
+        help_text: "Geprueft wird, ob individuelle Gewohnheiten und Foerdermoeglichkeiten sozialer Kontakte bekannt sind. B: keine/lueckenhafte Doku-Hinweise, aber aus anderen Infos nachvollziehbar, dass Beduerfnisse bekannt sind."
+        input_kind: "single"
+        fact_key: "qb1_interessen_bekannt"
+        options:
+          - option_key: "systematisch_dokumentiert"
+            label: "Systematisch in der Betreuungsanamnese erfasst und zugaenglich"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Ausgefuellter Interessen-/Aktivitaetenabschnitt in der Betreuungsanamnese"
+          - option_key: "informal_bekannt"
+            label: "Im Team bekannt, aber nicht schriftlich festgehalten"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Interessen und Aktivitaeten schriftlich in der Betreuungsakte festhalten"
+          - option_key: "lueckenhaft"
+            label: "Lueckenhaft - nur einzelne Angaben bekannt"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Aktivitaeten- und Interessenerfassung als Aufnahmeroutine einfuehren"
+          - option_key: "nicht_systematisch"
+            label: "Nicht systematisch erfasst"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "pflegeanamnese"
+              - kind: "prozess"
+                target: "Biographie-/Interessenbogen in die Aufnahme integrieren"
+
+  - item_code: "QB1.4.2"
+    # amtl. Leitfrage 1.4.2: bei Bedarf individuelle Tagesstrukturierung
+    # erarbeitet und bei der Umsetzung unterstuetzt?
+    # (nur erwartbar, wenn Beduerfnis formuliert und Bestandteil des Auftrags)
+    questions:
+      - question_key: "tagesstruktur"
+        prompt: "Wenn eine betreute Person eine Tagesstrukturierung benoetigt - wie gehen Sie dabei vor?"
+        help_text: "Tagesstrukturierung nur erwartbar, wenn Beduerfnis formuliert und Bestandteil des Auftrags. C: Planung erarbeitet, aber nur muendlich (nicht schriftlich); oder keine Reflexion; oder Beduerfnisse nicht bekannt."
+        input_kind: "single"
+        fact_key: "qb1_tagesstruktur"
+        options:
+          - option_key: "individuell_schriftlich"
+            label: "Individuelle Tagesstrukturierung schriftlich erarbeitet, regelmaessig ueberprueft"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Schriftliche Tagesstrukturierung in der Betreuungsakte"
+          - option_key: "muendlich_umgesetzt"
+            label: "Muendlich besprochen und umgesetzt, aber nicht schriftlich fixiert"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsplanung_1b"
+              - kind: "prozess"
+                target: "Individuelle Tagesstrukturierung schriftlich in der Betreuungsplanung festhalten"
+          - option_key: "kein_bedarf"
+            label: "Trifft nicht zu - kein Beduerfnis nach Tagesstrukturierung vorhanden"
+            signal: "nz"
+            is_default_nz: true
+            actions: []
+          - option_key: "kein_ablauf"
+            label: "Kein fester Ablauf fuer die Erarbeitung einer Tagesstruktur"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsplanung_1b"
+              - kind: "prozess"
+                target: "Leitfaden zur individuellen Tagesstrukturierung erstellen"
+
+  - item_code: "QB1.4.3"
+    # amtl. Leitfrage 1.4.3: Unterstuetzung bei beduerfnisgerechten
+    # Beschaeftigungen und bei der Pflege sozialer Kontakte?
+    # Redesign-Input Fischer/Reimann: dokumentenbasiert statt taetigkeitsbezogen
+    # -> "Sind Betreuungsangebote in der Betreuungsverlaufsdokumentation
+    #    nachvollziehbar?"
+    questions:
+      - question_key: "betreuungsangebote_doku"
+        prompt: "Sind die durchgefuehrten Betreuungsangebote (Beschaeftigungen, Aktivierungen, Foerderung sozialer Kontakte) in der Betreuungsverlaufsdokumentation nachvollziehbar festgehalten?"
+        help_text: "Geprueft wird die dokumentarische Nachvollziehbarkeit der Betreuungsmassnahmen. D: gewuenschte Aktivitaeten werden mangels Unterstuetzung regelmaessig nicht durchgefuehrt."
+        input_kind: "single"
+        fact_key: "qb1_betreuungsangebote_doku"
+        options:
+          - option_key: "vollstaendig_nachvollziehbar"
+            label: "Ja, vollstaendig - jede Einsatz-Aktivitaet mit Datum und Inhalt eingetragen"
+            signal: "stark"
+            actions:
+              - kind: "nachweis"
+                target: "Ausgefuellte Betreuungsverlaufsdokumentation mit Aktivitaetseintraegen"
+          - option_key: "ueberwiegend_erfasst"
+            label: "Ueberwiegend erfasst, einzelne Luecken"
+            signal: "teil"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsverlaufsdokumentation"
+              - kind: "prozess"
+                target: "Vollstaendige Eintragung aller Betreuungsangebote als Standard sicherstellen"
+          - option_key: "lueckenhaft"
+            label: "Lueckenhaft - Eintragungen unregelmassig oder sehr knapp"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsverlaufsdokumentation"
+              - kind: "dokument"
+                target: "leistungsnachweis"
+              - kind: "prozess"
+                target: "Verlaufsdokumentation-Routine fuer Betreuungsangebote einfuehren"
+          - option_key: "nicht_dokumentiert"
+            label: "Betreuungsangebote werden nicht oder kaum dokumentiert"
+            signal: "offen"
+            actions:
+              - kind: "dokument"
+                target: "betreuungsverlaufsdokumentation"
+              - kind: "dokument"
+                target: "leistungsnachweis"
+              - kind: "prozess"
+                target: "Verlaufsdokumentation als verbindliches Qualitaetsinstrument einfuehren"

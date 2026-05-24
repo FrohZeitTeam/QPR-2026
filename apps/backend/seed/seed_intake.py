@@ -158,6 +158,9 @@ def _seed_question(
 ) -> None:
     """Legt eine Frage (idempotent über item_id+question_key) inkl. Optionen an."""
     question_key: str = q_data["question_key"]
+    if len(question_key) > 32:  # VARCHAR(32) — Postgres lehnt sonst ab
+        warnings.warn(f"intake-Seed: question_key >32 gekürzt: {question_key!r}", stacklevel=2)
+        question_key = question_key[:32]
     input_kind: str = q_data.get("input_kind", "single")
     if input_kind not in _VALID_INPUT_KINDS:
         raise ValueError(f"Ungültiger input_kind {input_kind!r} bei {question_key!r}")
@@ -200,6 +203,9 @@ def _seed_option(
 ) -> None:
     """Legt eine Option (idempotent über question_id+option_key) inkl. Aktionen an."""
     option_key: str = o_data["option_key"]
+    if len(option_key) > 40:  # VARCHAR(40) — Postgres lehnt sonst ab
+        warnings.warn(f"intake-Seed: option_key >40 gekürzt: {option_key!r}", stacklevel=2)
+        option_key = option_key[:40]
     signal: str = o_data["signal"]
     if signal not in _VALID_SIGNALS:
         raise ValueError(
