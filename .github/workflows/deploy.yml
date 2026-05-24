@@ -1,10 +1,14 @@
 name: Deploy zu Produktion (Hetzner)
 
-# Manuell per "Run workflow" (beliebiger Branch wählbar) oder automatisch bei Push auf main.
+# Auto-Deploy bei Push von Code/Infra auf main oder feat/qpr-mvp; reine docs-Commits
+# (z. B. stündliche Test-Runden) lösen dank Pfad-Filter KEINEN Deploy aus.
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feat/qpr-mvp]
+    paths:
+      - 'apps/**'
+      - 'infra/**'
 
 # Nie zwei Deploys gleichzeitig auf denselben Server.
 concurrency:
