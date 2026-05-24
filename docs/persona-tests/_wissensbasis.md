@@ -6,11 +6,11 @@
 > Dubletten). Ziel: QPR-2026 bis zum Produktions-Launch kontinuierlich verbessern.
 
 ## Steuerung
-- **Runde:** 5 abgeschlossen (Squad Mobile/Barrierefreiheit — alle 5 Tester: Nowak, Brandt, Vogt, Aydin, Pohl) → nächste Runde 6
-- **Sophistication-Level:** 2  (steigt alle 3 Runden um 1 → Runde 6 = Level 3)
+- **Runde:** 6 abgeschlossen (Squad Wettbewerbs-Benchmark — 5 Tester: Weber R6-2, Reuter R6-3, Fischer R6-4, Osei R6-5, Lang R6-1) → nächste Runde 7
+- **Sophistication-Level:** 3  (steigt alle 3 Runden um 1 → Runde 7 = Level 3)
 - **Kohortengröße:** 5 Tester/Runde · **Kadenz:** stündlich (selbst-erneuernder Cron)
-- **Squad-Rotation:** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · **5 Wettbewerbs-Benchmark** · 6 Neue Use-Cases/Marktsegmente · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
-- **Nächster Squad-Index:** 5 (Runde 6)
+- **Squad-Rotation:** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · 5 Wettbewerbs-Benchmark · **6 Neue Use-Cases/Marktsegmente** · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
+- **Nächster Squad-Index:** 6 (Runde 7)
 
 ## HEART-Bewertungsrubrik (jeder Tester vergibt 1–5)
 `happiness` · `usability` (Nielsen) · `simplicity` · `aesthetics` (Vertrauen) · `task_success`. Plus `would_recommend` (0–10), `worth_80eur` (ja/nein). → docs/persona-tests/_metrics.md (Trend je Runde).
@@ -61,13 +61,13 @@ neue Use-Cases.
 ## Runde 2 — neue Befunde (Onboarding & First-Run, konsolidiert, 2026-05-24)
 
 **P1 — vorrangig beheben**
-- ⬜ **Report-PDF Heading-Artefakt** [×8, alle Tester] — Überschrift rendert als „Selbsteinschätzungs-Fortschr**54t**%" o.ä.: Prozentwert klebt ohne Trennzeichen an, ersetzt letzte Label-Zeichen. Score-abhängige Variation, aber strukturell reproduzierbar (qlmanage @2000px). **Fix-Commit `0ae1539` (feat/qpr-mvp) vorhanden aber noch nicht deployed.** → Deploy triggern. DRINGEND, 3 Runden unbehoben.
+- ⬜ **Report-PDF Heading-Artefakt** [×8, alle Tester] — Überschrift rendert als „Selbsteinschätzungs-Fortschr**54t**%" o.ä.: Prozentwert klebt ohne Trennzeichen an. **R6-4 (Fischer): bei 100%-Bearbeitungsstand nicht reproduzierbar** — unklar ob deployed oder nur bei <100% triggerbar. Bei nächstem Sparse-Assessment erneut prüfen.
 - ⬜ **Kein geführter First-Run nach Registrierung** [×2] — Kalt-Landing auf Dashboard (Lücken-Flut, rote Ampel), kein Welcome-Modal/Wizard/Erstkontakt-CTA. Hohes Absprung-Risiko, v.a. Level-1.
 - ⬜ **Report-PDF bei Sparse-Daten (<20 % beantwortet) nahezu blank** [×1] — Stats-Zeile + 80 % Weißraum, kein Gap-Überblick/Empfehlung; wirkt wie Bug. → Mindest-Content oder Report erst ab Schwelle.
 - ⬜ **/onboarding-Route Timeout bei authentifiziertem User** [×1] — Client-Guard wartet auf hängenden State-Fetch statt Redirect /dashboard.
 - ⬜ **Kein Datenschutz-/Impressum-Link + keine AGB-Checkbox auf Login/Onboarding** [×1] — DSGVO Art. 13; Anbieter (Fröhlich Dienste) beim Erstkontakt unsichtbar.
 - ⬜ **Preis (80 €/Mt) + 24-Monate-Mindestlaufzeit nicht im Onboarding** [×1] — erst tief im Konto; Abo-Fallen-Angst bei Skeptiker:innen.
-- ⬜ **1b: QB-Labels hartkodiert 1a** [×2] — `lib/qb-labels.ts` QB_LABELS-Map enthält alle 5 1a-Labels; Catalog-API liefert korrekte 1b-Titel, Frontend ignoriert sie. Dashboard zeigt QB2 „Individuell vereinbarte Leistungen"/QB3 „Ärztlich verordnete Maßnahmen"/QB4–QB5 (1b: inexistent). Root cause: `qbLabel()`-Funktion kennt kein pruefteil-Switching. → pruefteil-abhängige Label-Map oder dynamischer Catalog-Fetch.
+- ✅ **1b: QB-Labels hartkodiert 1a** [×2] — behoben. R6-4 (Fischer) bestätigt: Dashboard + Wizard zeigen QB1 „Sichere & vereinbarte Betreuung", QB2 „Weitere Qualitätsaspekte", QB3 „Gut organisiert (QM & Hygiene)" — kein QB4/QB5. `qb-labels.ts` enthält pruefteil-bewusstes `QB_INFO`-Objekt + `qbInfo(key, pruefteil)`-Funktion.
 - ⬜ **1b: Mappe-Slots inhaltlich falsch** [×2] — `/api/mappe/slots` liefert 34 Slots: QB1=6, QB2=3, QB4=4, QB5=21, QB3=**0**. QB3 (QM+Hygiene = 1b-Kernbereich) fehlt komplett; QB4/QB5 existieren in 1b nicht. Slot-Inhaltsfehler: `qb1.risikoassessment` nennt „Sturz/Dekubitus/Ernährung/Schmerz" (1a-klinisch), `qb2.pflegeplanung` nennt „PESR"-Methodik (1a). → pruefteil-Filter in Slot-API + QB3-Slots ergänzen.
 
 **P2**
@@ -242,6 +242,54 @@ neue Use-Cases.
 
 ---
 
+## Runde 6 — neue Befunde (Wettbewerbs-Benchmark, Fischer R6-4, 2026-05-24)
+
+**Vorbemerkung:** QB-Labels 1b im Frontend korrekt (QB1/QB2/QB3) — R2-P1-Bug **bestätigt behoben**. Heading-Artefakt nicht reproduzierbar bei 100%-Bearbeitungsstand.
+
+**P1 — vorrangig beheben (1b-Kernfehler)**
+- ⬜ **Mappe-Deckblatt §71 statt §36 für 1b [visuell bestätigt, ×3 kumuliert R4+R6]** [Fischer, visuell] — Deckblatt trägt „§ 71 Abs. 1a SGB XI" statt „§ 36 SGB XI". Für jeden MD-Gutachter und QMB sofort auffällig; untergräbt den gesamten 1b-USP. Bekannter R4-Befund — erste Screenshot-Bestätigung. → `pruefungsmappe_service.py` Deckblatt pruefteil-abhängig rendern.
+- ⬜ **Template-Pruefteil-Filter fehlt: 1a-Templates für 1b-Org erzeugbar [API-Beleg, ×2 Schärfung R2+R6]** [Fischer, API] — `POST /api/generator/generate` mit `fem_dokumentation`, `pflegeanamnese`, `sturzprotokoll` für pruefteil=1b-Org → HTTP 200. Alle 39 Templates `pruefteil=ALL`. 1a-klinische Dokumente landen in 1b-Mappe → MD-Kontamination. → `pruefteil`-Feld befüllen + Org-pruefteil-Check im Generator-Endpoint.
+- ⬜ **Mappe-Slots 1b: QB3=0, QB4/QB5 statt QB3 [API-Beleg bestätigt, ×3 kumuliert R2+R6]** [Fischer, API] — `/api/mappe/slots` für 1b-Org: QB1=6, QB2=3, QB4=4, QB5=21 Slots — QB3=0. QB3 = QM+Hygiene (13 Catalog-Items, Kern-Prüfbereich 1b). QB4/QB5 existieren in 1b nicht.
+
+**P2 — neu**
+- ⬜ **Mappe-Checkliste „Offene Punkte" 1a-kontaminiert [neu, visuell]** [Fischer, visuell] — Seite 2 der Mappe listet QB1: „Risikoassessments (Sturz, Dekubitus, Ernährung, Schmerz)" (klinisch/1a) und QB2: „FEM-Dokumentation inkl. richterlichem Beschluss" (in 1b kein eigenständiges Pflichtdokument). Statische Checkliste ohne pruefteil-Filter. → 1b-spezifische Checkliste: QB1 = Betreuungsanamnese/Risiken in Alltagssituation, QB2 = Angehörigen-Dokumentation/Gewaltschutz, QB3 = QM-Nachweise/Hygieneplan.
+- ⬜ **Report-Seite 1 ohne QB-Überblick [×3 kumuliert R3+R5+R6]** [Fischer, visuell] — Bei 100 % Bearbeitungsstand: Seite 1 = Stats-Zeile + Hinweis-Box + ~75 % Weißraum. QB-Ampeltabelle und Top-Lücken erst ab Seite 2. Nutzloser Einstieg für MD-Vorbereitung. → QB-Ampeltabelle (QB1/QB2/QB3 mit Farbe) + Top-3 Lücken auf Seite 1.
+- ⬜ **Kein Dokument-Generator-CTA bei C/nein-Lücke [neu]** [Fischer] — Dashboard-Lückenliste und Report nennen Nachweise (gut), aber kein direkter „Dokument erzeugen"-Link bei Gap. Konversionslücke zwischen Lücken-Erkennung und Lösung. → Gap-Item-Karte: Button „[Vorlage erzeugen →]" wenn passendes Template existiert.
+
+**P3 — Schärfungen**
+- ⬜ **Dashboard-Lückenliste ohne QB-Farbbadge [×2 kumuliert R5+R6]** [Fischer, visuell] — Lücken-Karten zeigen Präfix „QB1/QB3" aber ohne Farbe/Badge. Schwer unterscheidbar bei schnellem Scan.
+- ⬜ **IK/Adresse Placeholder in Mappe [×3 kumuliert R2+R4+R6]** [Fischer, visuell] — Deckblatt: „[bitte im Org-Profil eintragen]". Onboarding fragt Adresse/Tel nicht ab.
+
+**Fragen-/Antwort-Design (1b-Querschnitt, neu)**
+- ⬜ **QB1.4.3 1b: tätigkeitsbezogen statt dokumentenbasiert** [Fischer] — „Erfolgt eine Unterstützung …" → selbstbelastend. Vorschlag: „Sind Betreuungsangebote individuell geplant und in der Betreuungsverlaufsdokumentation nachvollziehbar?" (Nachweis-Anker).
+- ⬜ **QB3.3.4 1b: kein Dokument-CTA bei nein [Fischer, Schärfung Aydin+Nowak]** — „genügend Zeit" = normativ undefiniert, ehrliches Nein dokumentiert Unterversorgung [×3 Tester bestätigen]. Vorschlag: „Ist zeitlicher Umfang der Leitungsaufgaben in Stellenbeschreibung/Dienstplan geregelt (dokumentierbar)?" + nein → CTA „Stellenbeschreibung erzeugen".
+
+---
+
+## Runde 6 — neue Befunde (Wettbewerbs-Benchmark, Lang R6-1, 2026-05-24)
+
+**P1 — Schärfungen (neue Belege)**
+- ⬜ **Report-PDF Seite 1 ~75% Weißraum** [Lang, visuell, ×9 kumuliert] — Auch bei 100% Bearbeitungsstand + 14 Gaps (QB1: 2×C, QB2: 7×C, QB5: 5×nein) zeigt Seite 1 nur Header + Hinweis-Box + Stats-Zeile, dann Leerraum. Gaps sind auf Seiten 2–7 verteilt, aber Seite 1 hat keine QB-Ampeltabelle / Top-Lücken-Übersicht. Für MD-Vorbereitung und Berater-Use-Case inakzeptabel. Schärft R2/R3/R5. **Dringend.**
+- ⬜ **Stiller Overwrite = Datenverlust** [Lang, API, ×4 kumuliert] — Bestätigt: `POST /generator/generate` mit `template_id=qm_handbuch` → neue Doc-ID 137, alte ID 124 = 404. Kein Confirm, kein Versioning. Schärft R4-Befund mit neuem Beleg.
+- ⬜ **QB-Deep-Link `/readiness/{token}/qb/{QB_KEY}` = 404** [×5 kumuliert, R3→P1] — weiterhin nicht behoben, Browser-Back bricht Wizard.
+
+**P2 — neu**
+- ⬜ **Kein CSV/Excel-Gap-Export** [Lang, API] — `GET /api/readiness/assessments/{id}/gaps.csv` → 404. Berater-Workflow (Excel-Arbeitsgrundlage für Kunden) bricht. Assessment hat 14 Gaps, alle sauber via `/gaps` abrufbar, aber kein Export. → CSV mit qb_key, item_code, text, status, note, evidence_hint.
+- ⬜ **Kein Dokument-Detail/Vorschau-Route** [Lang, URL, ×2 kumuliert] — `/dokumente/{id}` → 404; bestätigt R4-Befund.
+
+**P3 — Schärfungen**
+- ⬜ **IK/Adresse Placeholder** [Lang, ×4 kumuliert] — IK-Nummer optional im Onboarding, aber nicht abgefragt → `null` → `[bitte im Org-Profil eintragen]` im Mappe-Deckblatt. Onboarding fragt keine Adresse/Telefon ab.
+- ⬜ **`?tab=organisation` Deep-Link kaputt** [×5 kumuliert → Priorität anheben auf P2].
+
+**Wettbewerbs-Benchmark (neu)**
+- ⬜ **Fehlende Dokumentenlenkung vs. orgavision** [Lang] — Kein Freigabe-Workflow (Autor→Prüfer→Freigeber), kein Mitarbeiter-Kenntnisnahme-Tracking, kein Revisions-Fälligkeits-Reminder, kein visueller Versions-Diff. QPR ist kein orgavision-Ersatz. USP: strukturierter MD-Gap-Check + Dokumentgenerierung in einem Tool — einzigartig am Markt. Positionierung: Ergänzungs-Tool 3–6 Monate vor MD, nicht laufendes QM-System. → CSV-Export + Maßnahmen-Verfolgung wären nächste Schritte für Berater-Tauglichkeit.
+
+**Fragen-/Antwort-Design (Querschnitt, 1a)**
+- ⬜ **QB5.1.1 `binaer`: „geeignete Maßnahmen" undefiniert** [Lang, schärft Pohl R5] — Vorschlag: Mehrfachauswahl konkreter Instrumente (Fallbesprechung/Begehung/Audit/CIRS/keine) statt subjektiver ja/nein-Selbstbewertung.
+- ⬜ **QB5.2.2 `binaer`: Konformität ohne Datum-/Prüfnachweis** [Lang, schärft Pohl R5] — Vorschlag: „Wurde Hygieneplan in letzten 2 Jahren an KRINKO/RKI geprüft?" + Datumsfeld (Pflicht bei ja).
+
+---
+
 ## Redesign-Input: Fragen-/Antwort-Design (Material für die große Umgestaltung)
 
 > Sammelstelle für das Inhaber-Kern-Anliegen (Konzept: `docs/qpr-readiness-redesign-konzept.md`).
@@ -260,9 +308,15 @@ neue Use-Cases.
 | QB5.2.2 | „konform mit KRINKO? ja/nein" [Pohl] | „Hygieneplan in letzten 2 J. an KRINKO/RKI geprüft/aktualisiert? (Datum)" |
 | QB5.3.4 / QB3.3.4 | „PDL/MA genügend Zeit?" subjektiv [Nowak, Aydin] | „Liegt eine Stellenbeschreibung/Stundenregelung für die Leitung vor?" |
 | QB3.1.1 | „geeignete QM-Maßnahmen?" unspezifisch [Aydin] | Checkliste konkreter Instrumente (Fallbesprechungsprotokoll, internes Audit) |
+| QB1.4.3 (1b) | „Erfolgt eine Unterstützung …?" tätigkeitsbezogen [Fischer] | „Sind Betreuungsangebote individuell geplant und in der Betreuungsverlaufsdokumentation nachvollziehbar?" (Nachweis-Anker) |
+| QB3.3.4 (1b) | „genügend Zeit?" normativ undefiniert [Fischer, ×3 Tester] | „Ist zeitlicher Umfang der Leitungsaufgaben in Stellenbeschreibung/Dienstplan geregelt?" + nein → CTA „Stellenbeschreibung erzeugen" |
 | alle 63 ABCD | generische Stufen [Brandt] | je Frage eigene faktische Optionen; Signal vom System abgeleitet, nicht selbst benotet |
+| QB5.1.1 (230) | „geeignete Maßnahmen?" undefiniert [Lang, Pohl ×2] | Mehrfachauswahl: Fallbesprechung (Protokoll?) / Begehung / Audit / CIRS / keine → nachweis-basiert |
+| QB5.2.2 (236) | „konform mit KRINKO?" ja/nein ohne Datum [Lang, Pohl ×2] | „In letzten 2 J. an KRINKO/RKI geprüft?" + Pflicht-Datumsfeld bei ja |
 
 **Muster:** jede „Lücke"-Option ist neutral formuliert und triggert eine Vorlage/Prozess-Hilfe statt eines Schuldeingeständnisses.
+
+**Wichtigste Konversionslücke (R6, mehrfach belegt — Lang/Fischer/Osei):** Wenn eine Antwort eine Lücke offenbart (heute C/D/nein), fehlt der **inline-CTA „passende Vorlage jetzt erzeugen"** direkt im Wizard. Genau diese „Antwort offenbart Bedarf → Ein-Klick-Vorlage → Item wird belegt"-Schleife ist im Redesign der zentrale Mehrwert ggü. statischen Vorlagenpaketen/ERP-QM — und der stärkste „80 € wert"-Hebel.
 
 ## Offene Hypothesen / zu vertiefen
 - First-Run ohne Guided Onboarding → Abbruchrate? A/B-Test Welcome-Modal vs. kein Modal.
@@ -271,6 +325,76 @@ neue Use-Cases.
 - D-Befund als K.O.-Kriterium: Sofort-Alarm bei D-Antwort (Dashboard-Banner, Hervorhebung Gap-Liste)?
 - QB-Trennung Ergebnisqualität (QB1–QB3) vs. QM/Hygiene (QB5) — separate Ampeln sinnvoll?
 - QB-URL-Sync: `?qb=QB3` im Browser → direkter Einstieg in QB — nötig für Power-User/Bookmarks/Shared-Links.
+- **Berater-Use-Case (R6-Lang):** QPR als „MD-Sprint-Tool" für QM-Berater positionieren? Berater setzt orgavision für laufendes QM + QPR 3–6 Monate vor Prüfung → Doppel-Kundenbeziehung. CSV-Export + Maßnahmen-Tracking wäre Schlüssel-Feature dafür.
+- **Freigabe-Workflow:** Reicht ein einfacher 2-Klick-Prozess (Ersteller → Freigeber) um Berater-Anforderung zu erfüllen, oder braucht es volles orgavision-ähnliches 4-stufiges Workflow?
+
+---
+
+## Runde 6 — neue Befunde (Wettbewerbs-Benchmark, Reuter R6-3, 2026-05-24)
+
+**Kontext:** Persona Sabine Reuter, Inhaberin, hat Word-QM-Vorlagenpaket Pflege-Verlag (~200–400 €, einmalig). Bewertet QPR-2026 (80 €/Mt × 24 Mt = 1.920 €) auf Mehrwert. would_recommend=6/10, worth_80eur=bedingt ja (HEART: 3/3/3/3/4).
+
+**P2 — neu**
+- ⬜ **1a-Deckblatt „§ 71 Abs. 1 SGB XI" fachlich ungenau** [Reuter, visuell] — Prüfungsmappe 1a trägt `Teil 1a — Ambulanter Pflegedienst (§ 71 Abs. 1 SGB XI)`. § 71 Abs. 1 definiert Pflegeeinrichtungen allgemein, kein Prüfteilbezug. MD-relevante Norm: § 114 SGB XI. *(R4 meldete § 36 für 1b-Deckblatt — beides separate Fehler.)* → Deckblatt pruefteil-abhängig + korrekte §-Referenz.
+- ⬜ **Score=1.0 + Ampel=rot bei 0 Gaps — nicht erklärt** [Reuter, API+Frontend] — 100 % beantwortet, 0 Gaps, QB5 grün, QB1/QB3 gelb, QB2 rot → overall_ampel=rot. Kein Erklärtext im Dashboard/Report warum QB2-ABCD die Gesamtampel treibt. → Tooltip/Erklärbox „Ampel-Logik: ABCD-Qualitätsampel basiert auf Antwortverteilung, nicht auf Vollständigkeit".
+
+**P1 — Schärfung (neue Evidenz)**
+- ⬜ **Report-PDF auch bei 100 % Bearbeitungsstand: nur Stats-Zeile + Weißraum** [Reuter, visuell, ×5 kumuliert R2/R3/R4/R5/R6] — Jetzt auch bei 69/69 beantwortet bestätigt: kein QB-Überblick, keine Stärken, kein Handlungsplan. Das wäre der stärkste Differenzierungsvorteil gegenüber Word-Paket — bleibt ungenutzt. Fix: QB-Ampeltabelle + Top-5-Stärken + 3 Handlungsempfehlungen auf Seite 1 ab erstem beantworteten QB.
+
+**Fragen-/Antwort-Design (Wettbewerbs-Benchmark-Perspektive)**
+- ⬜ **ABCD-Skala systematisch selbstbelastend: untergräbt Ehrlichkeit der 63 Items** [Reuter] — C/D-Wahl = dokumentiertes Einrichtungsversagen → Bias zu A/B. Schärft R5-Befunde. Pilot-Items für objektiv-dokumentenbasierte Neuformulierung: QB1.1.1 „Verwenden Sie ein einheitliches Aufnahme-Formular?" (Ja/Vorhanden nicht einheitlich/Kein Formular) statt „Wird strukturiert vorgegangen?"
+- ⬜ **Fehlender Pfad C/D → Template-Link im Readiness-Wizard** [Reuter] — Gap-Liste zeigt Nachweis-Vorschläge, aber aus dem Wizard heraus kein Direkt-Link zum Dokument-Generator. Wäre entscheidender Vorteil vs. Word-Paket.
+
+**Wettbewerbs-Benchmark — Erkenntnisse (nicht als Bugs, für Produkt-Positionierung)**
+- Echter Mehrwert vs. Word-Paket: Readiness-Logik (QB-Ampeln, Gap→Mappe-Slot), Versions-Tracking, Mappe-Bündelung für MD
+- Kommunizierter Mehrwert mangelhaft: IK/Adresse-Platzhalter auf Deckblatt, leerer Report, rote Ampel ohne Erklärung — alles kommuniziert **weniger** Professionalität als ein selbst befülltes Word-Dokument
+- Preis-Rechtfertigung (1.920 € vs. 400 €): braucht aktive Update-Benachrichtigungen bei Standardänderungen + befüllte (nicht leere) Vorlagen + Nachweis-Verlinkung Frage → Dokument → MD-Prüfpunkt
+
+---
+
+## Runde 6 — neue Befunde (Wettbewerbs-Benchmark, Weber R6-2 MediFox/Vivendi, 2026-05-24)
+
+**Kontext:** Thomas Weber, PDL, täglich MediFox ambulant + Connext Vivendi. Bewertet ob QPR-2026 Doppelarbeit schafft oder echten QPR-spezifischen Mehrwert liefert. would_recommend=6/10, worth_80eur=nein (aktuell) → ja bei funktionierendem Import. HEART: 3/3/4/3/4.
+
+**P1 — neu**
+- ⬜ **Kein funktionierender MediFox/Vivendi-Spaltenprofil-Import** [Weber] — `vendor_import.py` listet `medifox`/`vivendi` als Vendoren, aber alle auf gleichem `_GENERIC_RULES`. Echter MediFox-Export hat Spalten „Einrichtungsbezeichnung", „IK-Nr.", „PDL-Name" → nicht erkannt. `street`/`zip`/`city` aus Org-Schema fehlen komplett. Folge: Mappe-Deckblatt leer. **Kernproblem für Integration.** Fix: echte MediFox/Vivendi-Spalten-Profile + Adressfelder ins Org-Schema.
+
+**P2 — neu**
+- ⬜ **Kein Gap-CSV-Export** [Weber] — `/api/readiness/assessments/{token}/gaps.csv` → 404. MediFox-PDLs wollen Gap-Liste als Excel-Arbeitsliste (Maßnahmen, Fälligkeit, Verantwortung). Standard bei Pflegesoftware-Berichten, fehlt bei QPR-2026 komplett.
+- ⬜ **PATCH /assessments fehlt** [Weber, ×4 kumuliert mit R3] — `PATCH .../assessments/{token}` → 405. PDLs benennen parallele Checks (Probelauf / Echtecheck). Assessment bleibt anonym.
+- ⬜ **Mappe-Deckblatt IK/Adresse leer** [Weber, visuell, ×5 kumuliert R2/R4/R6] — `[bitte im Org-Profil eintragen]` für IK + Anschrift sichtbar. Folge fehlender Adressfelder im Org-Schema + nicht-funktionierender Import. Schärft R2/R4-Befund.
+
+**Fragen-/Antwort-Design (MediFox-Kontrast)**
+- ⬜ **ABCD ohne Nachweis-Anker — kein Beleg für MD** [Weber] — MediFox leitet Qualitätssignale aus Handlungsdaten ab; QPR-2026 fragt Selbsteinschätzung ohne Dokumenten-Referenz. Vorschlag QB1.2.2: „Liegt für jeden Risikoklienten ein datiertes Risikoassessment vor?" + Dropdown wo dokumentiert (Software/Papier/fehlt). Schärft R5-Befunde.
+
+## Runde 6 — neue Befunde (Wettbewerbs-Benchmark, Osei R6-5, 2026-05-24)
+
+**Kontext:** Frank Osei, Pflege-Berater/Auditor, kennt orgavision/MediFox/Vivendi/Vorlagenpakete. Bewertet strategische Marktposition. would_recommend=6/10, worth_80eur=nein (aktuell, ja nach Bugfixes). HEART: 3/3/4/3/3.
+
+**P1 — Schärfung (neue Evidenz)**
+- ⬜ **Report-PDF blank bei 100 % Bearbeitungsstand (69/69)** [Osei, visuell, ×9 kumuliert] — Jetzt auch bei vollem Assessment bestätigt: nur Header + Stats-Zeile + Disclaimer-Box + 70 % Weißraum. Kein QB-Ampel-Überblick, keine Top-Stärken, kein Handlungsplan. Report ist nicht brauchbar für Berater-Präsentation bei Trägern. DRINGEND.
+- ⬜ **Score 1.0 + Ampel rot — inkonsistente Kommunikation für externe Berater/Träger** [Osei, visuell] — „1.0" = 100 % signalisiert Perfektion, „rot" = Gefahr; Kombination zerstört Vertrauen bei Träger-Präsentation. Score misst Bearbeitungsstand, Ampel misst schlechtesten Befund — kein Tooltip trennt beides. → Klare Trennung: Fortschrittsanzeige PLUS Qualitäts-Ampel; Tooltip-Erklärung in Dashboard-Kachel.
+
+**P2 — neu**
+- ⬜ **Kein Berater-/Multi-Org-Modus** [Osei] — Berater mit N Kunden-Orgs müssen separate Accounts anlegen; kein Übersichts-Dashboard, kein White-Label/Berater-Lizenz-Tier erkennbar. Strategische Lücke gegenüber orgavision (Multi-Standort).
+- ⬜ **Preis/Laufzeit nicht in App sichtbar** [Osei] — 80 €/Mt + 24 Mt nirgends im Tool (kein Screenshot-Beleg für Träger-Gespräch möglich). → Abo-Tab: aktiver Plan + Laufzeit + Gesamtkosten prominent.
+
+**P3 — neu**
+- ⬜ **Kein Benchmark-Vergleichswert** [Osei] — Dashboard zeigt eigene Scores, keine anonymisierte Peergroup. Wäre starkes Differenzierungsmerkmal vs. Vorlagenpakete.
+
+**Wettbewerbs-Benchmark — konsolidierte Erkenntnisse (R6, alle Tester)**
+- **USP real + verteidigbar:** Kein Wettbewerber bietet QPR-2026-spezifischen Self-Check + KI-Generator als Standalone-SaaS. MediFox/Vivendi = ERP-gebunden; orgavision = Generalist; Vorlagenpakete = statisch.
+- **Größte strategische Lücke:** Kein Integrations-Anker in Pflegedokumentationssysteme → Doppelarbeit; CSV-Import/API-Schnittstelle (MediFox, Vivendi) mittelfristig kritisch.
+- **Preis-Einwand „BAD-Handbuch 149 € vs. 1.920 € Gesamtabo":** Gegenargument Generator-Wert (8–12h Doku-Erstellung @ 30 €/h = 240–360 € Wert Stunde 1) muss im Onboarding kommuniziert werden.
+- **Fragen-Design:** Struktur QPR-korrekt, aber Selbsteinschätzungs-Bias systematisch; Reformulierung auf Beleg-Check-Logik würde Glaubwürdigkeit vs. MediFox/Vivendi stärken.
+
+**Fragen-/Antwort-Design**
+- ⬜ **QB1.2.1: „Wurden offenkundige Risiken erkannt?" → dokumentenbasiert** [Osei] — Vorschlag: „Liegt für jeden Klienten ein ausgefülltes Risikoassessment in der Akte vor?" + Optionen: Ja, alle / Ja, die meisten / Lückenhaft / Nicht systematisch → Nachweis-Anker statt Selbstbenotung.
+- ⬜ **QB5.1.1: „geeignete Maßnahmen" undefiniert** [Osei] — Vorschlag: Checkbox-Auswahl konkreter QM-Instrumente (Fallbesprechung-Protokoll / Pflegevisite / CIRS / externe Audits) + QPR-2026 leitet ABCD aus Auswahl ab statt Selbstbenotung. Schärft Pohl/Aydin-Befunde.
 
 ## Neue Use-Case-Ideen
 - Mischbetrieb 1a + 1b in einer Einrichtung — getrennte Mappe-Struktur je Prüfteil nötig.
+- Wettbewerbs-Positioning: QPR-2026 als „QPR-spezifisches Ergänzungs-Tool" (nicht als MediFox-Ersatz) kommunizieren — Deckblatt + Marketing-Copy anpassen.
+- MediFox/Vivendi-Stammdaten-Import (echter Spalten-Profil) als schnelles Conversion-Feature: beseitigt Doppeleingabe, entfernt leere Deckblatt-Platzhalter.
+- Berater-Lizenz-Tier: 1 Account, N Kunden-Orgs, Übersichts-Dashboard → neues Marktsegment (Pflegeberatung, QMB-Dienstleister).
+- Anonymisiertes Benchmarking (Peergroup-Vergleich) → Differenzierungsmerkmal vs. Vorlagenpakete.
