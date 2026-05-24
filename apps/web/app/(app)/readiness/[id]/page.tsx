@@ -291,6 +291,15 @@ export default function AssessmentDetailPage() {
   const isCompleted = detail.status === "completed";
   const completedCount = answers.size;
   const totalItems = catalog.aspects.flatMap((a) => a.items).length;
+
+  // Zwischenerfolg („Early-Win"): aktueller QB vollständig beantwortet → motivieren
+  // und zum nächsten Bereich führen, statt den langen Flow ohne Erfolgserlebnis zu lassen.
+  const currentTabIdx = tabs.findIndex((t) => t.qbKey === activeQb);
+  const currentTab = currentTabIdx >= 0 ? tabs[currentTabIdx] : null;
+  const nextTab = currentTabIdx >= 0 ? tabs[currentTabIdx + 1] ?? null : null;
+  const currentQbComplete =
+    !!currentTab && currentTab.totalCount > 0 && currentTab.answeredCount >= currentTab.totalCount;
+  const completedQbCount = tabs.filter((t) => t.totalCount > 0 && t.answeredCount >= t.totalCount).length;
   // Fortschritt der Selbsteinschätzung (KEINE Qualitäts-/Erfüllungsnote).
   const progressPct =
     detail.overall_score !== null && detail.overall_score !== undefined
@@ -556,6 +565,43 @@ export default function AssessmentDetailPage() {
           {aspects.length === 0 && (
             <div className="text-center py-12 text-gray-400 text-sm">
               Keine Items für diesen Bereich.
+            </div>
+          )}
+
+          {/* Zwischenerfolg nach vollständig bearbeitetem QB */}
+          {!isCompleted && currentQbComplete && currentTab && (
+            <div className="rounded-xl border border-green-200 bg-green-50 p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="shrink-0 w-11 h-11 rounded-full bg-green-100 flex items-center justify-center">
+                <svg className="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-green-900">
+                  {currentTab.qbKey} vollständig bearbeitet – stark!
+                </p>
+                <p className="text-sm text-green-800 mt-0.5">
+                  {completedQbCount} von {tabs.length} Qualitätsbereichen abgeschlossen.
+                  {nextTab
+                    ? " Machen Sie direkt mit dem nächsten weiter."
+                    : " Sie haben alle Bereiche bearbeitet – prüfen Sie die Lückenliste und schließen Sie den Check ab."}
+                </p>
+              </div>
+              {nextTab ? (
+                <Button
+                  className="shrink-0"
+                  onClick={() => {
+                    setActiveQb(nextTab.qbKey);
+                    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                >
+                  Weiter zu {nextTab.qbKey} →
+                </Button>
+              ) : (
+                <Button className="shrink-0" variant="ghost" onClick={() => router.push(`/readiness/${detail.id}/luecken`)}>
+                  Zur Lückenliste →
+                </Button>
+              )}
             </div>
           )}
         </div>
