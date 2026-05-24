@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { User } from "@/lib/types";
+import { BrandMark } from "@/components/ui";
 
 // ─── Nav items ────────────────────────────────────────────────────────────────
 
@@ -118,11 +119,14 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
     <>
       {/* Logo / Brand */}
       <div className="px-6 py-5 border-b border-petrol-700 flex items-center justify-between">
-        <div>
-          <span className="text-white font-bold text-xl tracking-tight">
-            QPR-2026
-          </span>
-          <p className="text-petrol-200 text-xs mt-0.5">Qualitätsprüfungs-Tool</p>
+        <div className="flex items-center gap-3">
+          <BrandMark size={34} className="shrink-0" />
+          <div>
+            <span className="text-white font-bold text-xl tracking-tight">
+              QPR-2026
+            </span>
+            <p className="text-petrol-200 text-xs mt-0.5">von Fröhlich Dienste</p>
+          </div>
         </div>
         {/* Close button — only shown on mobile */}
         {onClose && (

@@ -9,3 +9,4 @@ export { Alert, EmptyState, Skeleton } from "./Feedback";
 export type { AlertTone } from "./Feedback";
 export { PageHeader } from "./PageHeader";
 export { Spinner } from "./Spinner";
+export { BrandMark } from "./BrandMark";
