@@ -40,7 +40,7 @@ export function InfoTooltip({ text, label, className = "" }: InfoTooltipProps) {
           type="button"
           aria-describedby={tooltipId}
           aria-label={label ? `Erklärung zu ${label}` : "Mehr Informationen"}
-          className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-gray-200 text-gray-500 hover:bg-[#2E86C1] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1] transition-colors text-[10px] font-bold leading-none cursor-help"
+          className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gray-300 text-gray-700 hover:bg-cta hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-1 transition-colors text-[11px] font-bold leading-none cursor-help"
         >
           ?
         </button>

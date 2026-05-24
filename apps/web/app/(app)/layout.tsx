@@ -50,6 +50,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-gray-50">
+      {/* Skip-Link (WCAG 2.4.1 Bypass Blocks) — sichtbar bei Tastatur-Fokus */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:rounded-md focus:bg-cta focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+      >
+        Zum Hauptinhalt springen
+      </a>
       <AppSidebar
         user={user}
         mobileOpen={sidebarOpen}
@@ -63,7 +70,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           menuOpen={sidebarOpen}
         />
         <TrialBanner org={org} />
-        <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
+        <main id="main-content" tabIndex={-1} className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8 focus:outline-none">
           <div className="page-container">{children}</div>
         </main>
       </div>

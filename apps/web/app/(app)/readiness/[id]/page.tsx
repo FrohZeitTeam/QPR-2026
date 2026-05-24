@@ -463,16 +463,21 @@ export default function AssessmentDetailPage() {
       {/* Horizontal QB tabs — visible below lg */}
       <div className="lg:hidden bg-white border border-gray-200 rounded-xl px-4 py-3">
         <div className="flex items-center gap-2 mb-2">
-          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">Qualitätsbereich auswählen</p>
+          <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Qualitätsbereich auswählen</p>
           <InfoTooltip text={GLOSSARY.QB} />
+          <span className="ml-auto text-[11px] text-gray-400">← wischen →</span>
         </div>
-        <QbTabs
-          tabs={tabs}
-          activeQb={activeQb ?? ""}
-          onSelect={setActiveQb}
-          pruefteil={catalog.version?.pruefteil === "1b" ? "1b" : "1a"}
-          variant="horizontal"
-        />
+        {/* relative + rechter Fade = sichtbarer Scroll-Hinweis (mobil waren QB3–5 unsichtbar) */}
+        <div className="relative">
+          <QbTabs
+            tabs={tabs}
+            activeQb={activeQb ?? ""}
+            onSelect={setActiveQb}
+            pruefteil={catalog.version?.pruefteil === "1b" ? "1b" : "1a"}
+            variant="horizontal"
+          />
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent rounded-r-xl" />
+        </div>
       </div>
 
       <div className="flex gap-5 items-start">

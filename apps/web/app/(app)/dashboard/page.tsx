@@ -131,7 +131,7 @@ function QbCard({
         <span className="text-2xl leading-none shrink-0" aria-hidden>{info.icon}</span>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-gray-800 leading-snug">{info.friendly}</p>
-          <p className="text-[11px] text-gray-400 leading-snug mt-0.5">{info.official}</p>
+          <p className="text-[11px] text-gray-500 leading-snug mt-0.5">{info.official}</p>
         </div>
         {grade && (
           <span className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold ${gradeBadgeClass(grade)}`}>
@@ -393,7 +393,7 @@ export default function DashboardPage() {
                   <span className="text-xs font-semibold text-gray-700 text-center max-w-[7rem] leading-tight">
                     Bearbeitungsstand
                   </span>
-                  <span className="text-[11px] text-gray-400 text-center max-w-[8rem] leading-tight">
+                  <span className="text-[11px] text-gray-500 text-center max-w-[8rem] leading-tight">
                     Anteil beantworteter Fragen – keine Qualitätsnote
                   </span>
                 </div>

@@ -46,8 +46,8 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
 
         {org ? (
           <>
-            <span className="font-semibold text-gray-800 text-sm">{org.name}</span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-petrol-50 text-petrol-700 border border-petrol-200">
+            <span className="font-semibold text-gray-800 text-sm truncate max-w-[40vw] sm:max-w-[260px]" title={org.name}>{org.name}</span>
+            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-petrol-50 text-petrol-700 border border-petrol-200 shrink-0">
               Prüfteil {org.pruefteil}
               <InfoTooltip
                 text={org.pruefteil === "1a" ? GLOSSARY.Pruefteil1a : GLOSSARY.Pruefteil1b}

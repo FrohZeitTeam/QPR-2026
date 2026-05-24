@@ -117,6 +117,7 @@ export function QbTabs({ tabs, activeQb, onSelect, pruefteil = "1a", variant = "
             <button
               key={tab.qbKey}
               type="button"
+              aria-current={isActive || undefined}
               onClick={() => onSelect(tab.qbKey)}
               className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cta ${
                 isActive
@@ -166,7 +167,7 @@ export function QbTabs({ tabs, activeQb, onSelect, pruefteil = "1a", variant = "
               </span>
             </div>
             <p className="text-sm leading-snug mb-0.5 font-semibold text-gray-800">{qbInfo(tab.qbKey, pruefteil).friendly}</p>
-            <p className="text-[11px] leading-snug line-clamp-1 mb-2 text-gray-400">{tab.qbTitle}</p>
+            <p className="text-[11px] leading-snug line-clamp-1 mb-2 text-gray-500">{tab.qbTitle}</p>
             {/* Verteilung statt Prozent-Balken */}
             <DistributionChips score={tab.score} />
             {!tab.score?.counts ||

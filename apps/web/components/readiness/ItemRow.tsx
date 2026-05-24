@@ -163,13 +163,14 @@ export function ItemRow({
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-mono text-gray-400 shrink-0">{item.item_code}</span>
+            <span className="text-xs font-mono text-gray-500 shrink-0">{item.item_code}</span>
             {item.help_text && (
               <button
                 type="button"
                 onClick={() => setHelpOpen((o) => !o)}
                 className="text-petrol-600 hover:text-petrol-800 transition-colors"
                 title="Hinweis anzeigen"
+                aria-label={`Hinweis zu ${item.item_code} anzeigen`}
                 aria-expanded={helpOpen}
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

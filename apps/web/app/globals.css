@@ -12,11 +12,14 @@
   --color-petrol-800: #0e2e48;
   --color-petrol-900: #081c2c;
 
-  --color-cta: #2e86c1;
-  --color-cta-hover: #236898;
+  /* CTA auf petrol-600 angehoben: #2e86c1 (3.97:1) verfehlte WCAG AA;
+     #1a5276 erreicht ~6:1 auf Weiß (R5/Vogt). */
+  --color-cta: #1a5276;
+  --color-cta-hover: #144060;
 
-  --color-ampel-gruen: #2e8b57;
-  --color-ampel-gelb: #c6892a;
+  /* Ampelfarben WCAG-AA-konform (≥4.5:1 auf Weiß) — vorher gruen 4.25:1, gelb 2.99:1. */
+  --color-ampel-gruen: #1e7040;
+  --color-ampel-gelb: #8a5a12;
   --color-ampel-rot: #b5341e;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
