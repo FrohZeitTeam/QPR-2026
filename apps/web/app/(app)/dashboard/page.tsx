@@ -125,7 +125,7 @@ function QbCard({
 
   return (
     <Link
-      href={`/readiness/${assessmentId}?qb=${qbKey}`}
+      href={`/readiness/${assessmentId}/bestandsaufnahme#qb-${qbKey}`}
       className={`bg-white rounded-xl border p-4 flex flex-col gap-3 hover:border-petrol-500 hover:shadow-md transition-all ${cardBorder(tone)}`}
     >
       <div className="flex items-start gap-3">
@@ -174,7 +174,7 @@ function QbCard({
 function TopGapItem({ gap, assessmentId }: { gap: GapItem; assessmentId: number }) {
   return (
     <Link
-      href={`/readiness/${assessmentId}`}
+      href={`/readiness/${assessmentId}/bestandsaufnahme`}
       className="flex items-start gap-3 p-3 bg-white border border-gray-200 rounded-lg hover:border-petrol-500 hover:shadow-sm transition-all"
     >
       <div className="flex-1 min-w-0">
@@ -515,7 +515,7 @@ export default function DashboardPage() {
                 </Button>
                 {/* CTA */}
                 <ButtonLink
-                  href={`/readiness/${assessment.id}`}
+                  href={`/readiness/${assessment.id}/bestandsaufnahme`}
                   rightIcon={
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />

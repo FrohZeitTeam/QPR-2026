@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { friendlyError } from "@/lib/errors";
@@ -32,7 +32,18 @@ function statusLabel(status: string) {
 export default function AssessmentDetailPage() {
   const params = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const assessmentRef = params.id ? String(params.id) : "";
+
+  // Konsolidierung (Inhaber-Entscheidung): die geführte Bestandsaufnahme ist DER
+  // Readiness-Check. Diese klassische ABCD-Ansicht wird nicht mehr angesteuert —
+  // jeder Aufruf von /readiness/[id] leitet dorthin um (außer explizit ?klassisch=1).
+  const klassisch = searchParams.get("klassisch") === "1";
+  useEffect(() => {
+    if (klassisch || !assessmentRef) return;
+    const qb = searchParams.get("qb");
+    router.replace(`/readiness/${assessmentRef}/bestandsaufnahme${qb ? `#qb-${qb}` : ""}`);
+  }, [klassisch, assessmentRef, searchParams, router]);
 
   // Data
   const [catalog, setCatalog] = useState<CatalogTree | null>(null);
@@ -264,6 +275,15 @@ export default function AssessmentDetailPage() {
   }
 
   // ─── Render ───────────────────────────────────────────────────────────────
+
+  // Standard: zur geführten Bestandsaufnahme umleiten (Spinner, kein ABCD-Aufblitzen).
+  if (!klassisch) {
+    return (
+      <div className="flex items-center justify-center h-64 text-petrol-600">
+        <Spinner size={32} />
+      </div>
+    );
+  }
 
   if (loading) {
     return (

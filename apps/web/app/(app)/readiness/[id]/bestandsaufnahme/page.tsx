@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ApiRequestError } from "@/lib/api";
+import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { friendlyError } from "@/lib/errors";
-import { Alert, Spinner, Badge } from "@/components/ui";
+import { Alert, Spinner, Badge, Button, ButtonLink } from "@/components/ui";
 import { IntakeBlock, type IntakeAnswerState } from "@/components/readiness/IntakeBlock";
 import { MassnahmenPlan } from "@/components/readiness/MassnahmenPlan";
 import {
@@ -28,6 +28,12 @@ export default function BestandsaufnahmePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [status, setStatus] = useState<string>("in_progress");
+  const [title, setTitle] = useState<string | null>(null);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [completing, setCompleting] = useState(false);
+  const [completeConfirm, setCompleteConfirm] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -37,9 +43,19 @@ export default function BestandsaufnahmePage() {
       return;
     }
     try {
-      const [cat, pl] = await Promise.all([getIntakeCatalog(ref), getIntakePlan(ref)]);
+      const [cat, pl, det] = await Promise.all([
+        getIntakeCatalog(ref),
+        getIntakePlan(ref),
+        apiFetch<{ status: string; title: string | null }>(
+          `/api/readiness/assessments/${ref}`
+        ).catch(() => null),
+      ]);
       setCatalog(cat);
       setPlan(pl);
+      if (det) {
+        setStatus(det.status);
+        setTitle(det.title);
+      }
       const map = new Map<number, IntakeAnswerState>();
       for (const r of cat.responses) {
         map.set(r.question_id, {
@@ -101,6 +117,40 @@ export default function BestandsaufnahmePage() {
     [ref, refreshPlan]
   );
 
+  async function handleDownloadPdf() {
+    setDownloadingPdf(true);
+    setActionError(null);
+    try {
+      const { blob, filename } = await apiBlob(`/api/readiness/assessments/${ref}/report.pdf`);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setActionError(friendlyError(e, "Fehler beim Download."));
+    } finally {
+      setDownloadingPdf(false);
+    }
+  }
+
+  async function handleComplete() {
+    setCompleting(true);
+    setActionError(null);
+    try {
+      await apiFetch(`/api/readiness/assessments/${ref}/complete`, { method: "POST" });
+      await load();
+      setCompleteConfirm(false);
+    } catch (e) {
+      setActionError(friendlyError(e, "Fehler beim Abschließen."));
+    } finally {
+      setCompleting(false);
+    }
+  }
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64 text-petrol-600">
@@ -113,8 +163,8 @@ export default function BestandsaufnahmePage() {
     return (
       <div className="max-w-2xl mx-auto pt-8 space-y-4">
         <Alert tone="error">{error}</Alert>
-        <button className="text-sm text-petrol-700 hover:underline" onClick={() => router.push(`/readiness/${ref}`)}>
-          ← Zurück zum Check
+        <button className="text-sm text-petrol-700 hover:underline" onClick={() => router.push("/readiness")}>
+          ← Zur Übersicht
         </button>
       </div>
     );
@@ -124,32 +174,80 @@ export default function BestandsaufnahmePage() {
 
   const pruefteil = catalog.pruefteil === "1b" ? "1b" : "1a";
   const hasContent = catalog.qbs.length > 0;
+  const isCompleted = status === "completed";
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
       <Link
-        href={`/readiness/${ref}`}
+        href="/readiness"
         className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-petrol-700 transition-colors"
       >
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
-        Zurück zum Check
+        Übersicht
       </Link>
 
       <div className="rounded-xl border border-gray-200 bg-white p-5">
-        <div className="flex items-center gap-2 flex-wrap mb-1">
-          <h1 className="text-lg font-bold text-gray-900">Geführte Bestandsaufnahme</h1>
-          <Badge tone="petrol" dot>
-            Neu
-          </Badge>
+        <div className="flex flex-col lg:flex-row lg:items-start gap-4">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap mb-1">
+              <h1 className="text-lg font-bold text-gray-900 truncate">
+                {title ?? "Readiness-Check (Bestandsaufnahme)"}
+              </h1>
+              <Badge tone={isCompleted ? "green" : "petrol"} dot>
+                {isCompleted ? "Abgeschlossen" : "In Bearbeitung"}
+              </Badge>
+            </div>
+            <p className="text-sm text-gray-600 max-w-2xl">
+              Beantworten Sie sachliche Fragen zu Ihrem Ist-Stand – kein Selbst-Benoten. Aus Ihren
+              Angaben leiten wir ab, was schon gut läuft und wo eine passende Vorlage oder ein
+              Prozess-Hinweis konkret weiterhilft. Ihre Antworten fließen direkt in Ihren
+              Readiness-Score, das Dashboard und den Report ein.
+            </p>
+          </div>
+          <div className="shrink-0 flex flex-wrap gap-2 items-center">
+            <ButtonLink href={`/readiness/${ref}/luecken`} variant="secondary" size="sm">
+              Lückenliste
+            </ButtonLink>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleDownloadPdf}
+              disabled={downloadingPdf}
+              loading={downloadingPdf}
+            >
+              Report (PDF)
+            </Button>
+            {!isCompleted &&
+              (completeConfirm ? (
+                <span className="flex gap-2 items-center">
+                  <span className="text-xs text-gray-600">Wirklich abschließen?</span>
+                  <Button
+                    size="sm"
+                    onClick={handleComplete}
+                    disabled={completing}
+                    loading={completing}
+                    className="bg-ampel-gruen hover:brightness-110"
+                  >
+                    Ja
+                  </Button>
+                  <Button variant="secondary" size="sm" onClick={() => setCompleteConfirm(false)}>
+                    Abbrechen
+                  </Button>
+                </span>
+              ) : (
+                <Button size="sm" onClick={() => setCompleteConfirm(true)}>
+                  Abschließen
+                </Button>
+              ))}
+          </div>
         </div>
-        <p className="text-sm text-gray-600 max-w-2xl">
-          Beantworten Sie sachliche Fragen zu Ihrem Ist-Stand – kein Selbst-Benoten. Aus Ihren
-          Angaben leiten wir ab, was schon gut läuft und wo eine passende Vorlage oder ein
-          Prozess-Hinweis konkret weiterhilft. Ihre Antworten fließen direkt in Ihren
-          Readiness-Score, das Dashboard und den Report ein.
-        </p>
+        {actionError && (
+          <div className="mt-3">
+            <Alert tone="error">{actionError}</Alert>
+          </div>
+        )}
       </div>
 
       {saveError && <Alert tone="error">{saveError}</Alert>}
@@ -157,7 +255,7 @@ export default function BestandsaufnahmePage() {
       {!hasContent ? (
         <Alert tone="info" title="Für diesen Prüfteil noch keine geführte Bestandsaufnahme">
           Nutzen Sie solange die{" "}
-          <Link href={`/readiness/${ref}`} className="underline font-medium">
+          <Link href={`/readiness/${ref}?klassisch=1`} className="underline font-medium">
             klassische Checkliste
           </Link>
           . Die geführte Bestandsaufnahme wird hier sukzessive je Qualitätsbereich freigeschaltet.
@@ -167,7 +265,7 @@ export default function BestandsaufnahmePage() {
           {/* Fragen */}
           <div className="flex-1 min-w-0 space-y-6 w-full">
             {catalog.qbs.map((qb) => (
-              <section key={qb.qb_key} className="space-y-2">
+              <section key={qb.qb_key} id={`qb-${qb.qb_key}`} className="space-y-2 scroll-mt-4">
                 <div className="flex items-baseline gap-2">
                   <h2 className="text-sm font-bold text-gray-800">{qb.qb_key}</h2>
                   <span className="text-sm text-gray-500">{qbFriendly(qb.qb_key, pruefteil)}</span>
@@ -180,6 +278,7 @@ export default function BestandsaufnahmePage() {
                       qbKey={qb.qb_key}
                       assessmentId={catalog.assessment_id}
                       answers={answers}
+                      disabled={isCompleted}
                       onAnswer={handleAnswer}
                     />
                   ))}

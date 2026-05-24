@@ -145,7 +145,7 @@ export function WelcomeCard({ assessmentId, orgId, userId }: WelcomeCardProps) {
       {/* CTA */}
       <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
         <ButtonLink
-          href={`/readiness/${assessmentId}`}
+          href={`/readiness/${assessmentId}/bestandsaufnahme`}
           size="lg"
           rightIcon={
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
