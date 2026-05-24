@@ -29,11 +29,11 @@ export const QB_INFO: Record<Pruefteil, Record<string, QbInfo>> = {
     QB4: { icon: "🏠", friendly: "Rund um die Versorgung",                official: "QB 4 – Weitere personenbezogene Aspekte" },
     QB5: { icon: "🗂️", friendly: "Gut organisiert (QM & Hygiene)",        official: "QB 5 – Organisatorische Aspekte" },
   },
+  // Aktive 1b-Struktur (2026.2): QB1, QB2, QB3 (QB3 = QM & Hygiene). Kein QB4/QB5.
   "1b": {
-    QB1: { icon: "🛡️", friendly: "Sichere Betreuung & Risiken im Blick",  official: "QB 1 – Allgemeine und risikobezogene Aspekte" },
-    QB2: { icon: "🤝", friendly: "Was wir vereinbart haben",              official: "QB 2 – Individuell vereinbarte Betreuungsleistungen" },
-    QB4: { icon: "🏠", friendly: "Rund um die Betreuung",                 official: "QB 4 – Weitere personenbezogene Aspekte" },
-    QB5: { icon: "🗂️", friendly: "Gut organisiert (QM & Hygiene)",        official: "QB 5 – Organisatorische und einrichtungsbezogene Aspekte" },
+    QB1: { icon: "🛡️", friendly: "Sichere & vereinbarte Betreuung", official: "QB 1 – Unabhängig und abhängig von vereinbarten Leistungen zu prüfende Qualitätsaspekte" },
+    QB2: { icon: "🧩", friendly: "Weitere Qualitätsaspekte",        official: "QB 2 – Sonstige Qualitätsaspekte in der personenbezogenen Prüfung" },
+    QB3: { icon: "🗂️", friendly: "Gut organisiert (QM & Hygiene)",  official: "QB 3 – Einrichtungsbezogene Qualitätsaspekte: QM und Hygiene" },
   },
 };
 

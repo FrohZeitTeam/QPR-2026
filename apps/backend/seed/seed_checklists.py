@@ -41,6 +41,8 @@ def _derive_bewertungstyp(pruefteil: str, qb_key: str) -> str:
         if qb_key == "QB5":
             return "binaer"
     elif pruefteil == "1b":
+        # Aktive 1b-Struktur (2026.2): QB1 (ABCD), QB2 (freitext), QB3 (binaer = QM/Hygiene).
+        # 1b hat KEIN QB4/QB5 (das war die inaktive 2026.1-Struktur).
         if qb_key == "QB1":
             return "ABCD"
         if qb_key == "QB2":
