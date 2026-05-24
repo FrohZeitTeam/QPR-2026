@@ -47,14 +47,15 @@ export function AvvGateBanner({
       </svg>
 
       <p className="leading-relaxed">
-        <span className="font-semibold">Auftragsverarbeitungs-Vereinbarung (AVV) ausstehend:&nbsp;</span>
-        Bevor Sie echte Patientendaten hochladen, akzeptieren Sie bitte die
-        Auftragsverarbeitungs-Vereinbarung (AVV).{" "}
+        <span className="font-semibold">Noch ein kurzer Schritt zum Datenschutz:&nbsp;</span>
+        Bevor Sie echte Daten von Pflegebedürftigen hochladen, bestätigen Sie bitte einmalig
+        die Auftragsverarbeitungs-Vereinbarung (AVV) – die rechtliche Grundlage, damit wir diese
+        Daten in Ihrem Auftrag sicher verarbeiten dürfen. Das dauert nur einen Moment.{" "}
         <Link
           href={anchorHref}
           className="font-medium underline underline-offset-2 hover:text-amber-700 transition-colors"
         >
-          Jetzt zur Konto-Seite →
+          Jetzt ansehen &amp; bestätigen →
         </Link>
       </p>
     </div>

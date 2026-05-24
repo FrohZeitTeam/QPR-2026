@@ -57,7 +57,14 @@ export function TrialBanner({ org }: TrialBannerProps) {
               <span>{daysText}</span>
             </>
           ) : null}
-          . Für dauerhaften Zugriff wenden Sie sich bitte an den Support.
+          . Für dauerhaften Zugriff schreiben Sie uns einfach an{" "}
+          <a
+            href="mailto:info@froehlichdienste.de?subject=QPR-2026%20Vollzugang%20freischalten"
+            className="font-medium underline underline-offset-2 hover:opacity-80"
+          >
+            info@froehlichdienste.de
+          </a>
+          {" "}– wir helfen gern.
         </span>
       </div>
     );
