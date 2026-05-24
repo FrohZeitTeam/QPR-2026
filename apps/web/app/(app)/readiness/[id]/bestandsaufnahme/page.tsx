@@ -71,6 +71,12 @@ export default function BestandsaufnahmePage() {
       setAnswers(map);
       setActiveQb((prev) => {
         if (prev) return prev;
+        // Deep-Link aus dem Dashboard (#qb-QB3) hat Vorrang.
+        if (typeof window !== "undefined") {
+          const m = window.location.hash.match(/^#qb-(.+)$/);
+          const key = m ? decodeURIComponent(m[1]) : null;
+          if (key && cat.qbs.some((q) => q.qb_key === key)) return key;
+        }
         const firstIncomplete = cat.qbs.find((qb) => {
           const qs = qb.items.flatMap((i) => i.questions);
           return qs.length > 0 && qs.some((q) => !isAnswered(map.get(q.id)));

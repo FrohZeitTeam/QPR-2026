@@ -231,6 +231,12 @@ function IntakeQuestionRow({ question, state, disabled, onAnswer }: IntakeQuesti
   const selected = state?.selected_option_ids ?? [];
   const isMulti = question.input_kind === "multi";
   const hasFreetext = question.input_kind === "freetext_struct";
+  const [showSpecify, setShowSpecify] = useState<boolean>(!!state?.freetext);
+
+  function saveFreetext(val: string) {
+    const v = val.trim();
+    if ((state?.freetext ?? "") !== v) onAnswer(question.id, selected, v || null);
+  }
 
   function toggle(opt: IntakeOption) {
     if (disabled) return;
@@ -253,7 +259,7 @@ function IntakeQuestionRow({ question, state, disabled, onAnswer }: IntakeQuesti
       </legend>
 
       {question.options.length > 0 && (
-        <div className="flex flex-wrap gap-1.5" role={isMulti ? "group" : "radiogroup"}>
+        <div className="space-y-1.5" role={isMulti ? "group" : "radiogroup"}>
           {question.options.map((opt) => {
             const active = selected.includes(opt.id);
             return (
@@ -264,28 +270,26 @@ function IntakeQuestionRow({ question, state, disabled, onAnswer }: IntakeQuesti
                 aria-checked={active}
                 disabled={disabled}
                 onClick={() => toggle(opt)}
-                title={opt.helptext ?? undefined}
-                className={`min-h-[40px] text-left text-sm px-3 py-1.5 rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta disabled:opacity-60 disabled:cursor-not-allowed ${
+                className={`w-full flex items-start gap-2 text-left text-sm px-3 py-2 rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta disabled:opacity-60 disabled:cursor-not-allowed ${
                   active
                     ? "border-cta bg-petrol-50 text-petrol-900 font-medium ring-1 ring-cta"
                     : "border-gray-300 bg-white text-gray-700 hover:border-petrol-300 hover:bg-gray-50"
                 }`}
               >
-                <span className="inline-flex items-center gap-1.5">
-                  <span
-                    className={`w-3.5 h-3.5 border flex items-center justify-center shrink-0 ${
-                      isMulti ? "rounded-[4px]" : "rounded-full"
-                    } ${active ? "border-cta bg-cta" : "border-gray-400 bg-white"}`}
-                    aria-hidden
-                  >
-                    {active && (
-                      <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    )}
-                  </span>
-                  {opt.label}
+                <span
+                  className={`mt-0.5 w-3.5 h-3.5 border flex items-center justify-center shrink-0 ${
+                    isMulti ? "rounded-[4px]" : "rounded-full"
+                  } ${active ? "border-cta bg-cta" : "border-gray-400 bg-white"}`}
+                  aria-hidden
+                >
+                  {active && (
+                    <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  )}
                 </span>
+                {/* Label umbricht vollständig — keine Abschneidung mehr bei langen Optionen */}
+                <span className="flex-1 min-w-0 leading-snug">{opt.label}</span>
               </button>
             );
           })}
@@ -301,20 +305,49 @@ function IntakeQuestionRow({ question, state, disabled, onAnswer }: IntakeQuesti
         );
       })()}
 
-      {hasFreetext && (
+      {hasFreetext ? (
         <textarea
           defaultValue={state?.freetext ?? ""}
           disabled={disabled}
-          onBlur={(e) => {
-            const val = e.target.value.trim();
-            if ((state?.freetext ?? "") !== val) {
-              onAnswer(question.id, selected, val || null);
-            }
-          }}
+          onBlur={(e) => saveFreetext(e.target.value)}
           rows={2}
           placeholder="Optional: kurze Beschreibung / Notiz …"
           className="mt-2 w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-cta disabled:opacity-60"
         />
+      ) : (
+        // Optional: konkreten Weg / Beleg angeben → individualisiert die Prüfungsmappe.
+        <div className="mt-2">
+          {showSpecify ? (
+            <div>
+              <label className="block text-[11px] text-gray-500 mb-1 leading-relaxed">
+                Eigener Weg / Beleg (optional): z. B. eigenes Dokument, Ihre Pflegesoftware, eine
+                QPR-Vorlage – oder warum es bei Ihnen anders gelöst ist. Fließt in Ihre individuelle Mappe ein.
+              </label>
+              <textarea
+                defaultValue={state?.freetext ?? ""}
+                disabled={disabled}
+                autoFocus={!state?.freetext}
+                onBlur={(e) => saveFreetext(e.target.value)}
+                rows={2}
+                placeholder="z. B. läuft über unsere Pflegesoftware … / eigenes Formular … / QPR-Vorlage genutzt"
+                className="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-cta disabled:opacity-60"
+              />
+            </div>
+          ) : (
+            !disabled && (
+              <button
+                type="button"
+                onClick={() => setShowSpecify(true)}
+                className="inline-flex items-center gap-1 text-xs text-petrol-700 hover:underline"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                Eigener Weg / Beleg angeben
+              </button>
+            )
+          )}
+        </div>
       )}
     </fieldset>
   );
