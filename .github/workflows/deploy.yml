@@ -44,16 +44,22 @@ jobs:
           rsync -az --exclude '.env' \
             infra/prod/         "$DEST/infra/prod/"
 
-      - name: Container bauen, neu starten, Health-Check
+      - name: Container bauen & neu starten
         run: |
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" '
             set -e
             cd /root/qpr/infra/prod
             docker compose -f docker-compose.prod.yml up -d --build backend web
-            echo "Warte auf Backend-Health …"
-            for i in $(seq 1 20); do
-              if curl -fsS http://127.0.0.1:8090/health >/dev/null; then echo "✓ Backend gesund"; break; fi
-              sleep 3
-            done
-            curl -fsS http://127.0.0.1:8090/health && echo "" && echo "✓ Deploy abgeschlossen"
+            echo "✓ Container neu gebaut & gestartet"
           '
+
+      - name: Health-Check (öffentliche URL, port-agnostisch)
+        run: |
+          echo "Warte auf Backend-Health über https://qpr.froehlichdienste.de/health …"
+          for i in $(seq 1 20); do
+            if curl -fsS https://qpr.froehlichdienste.de/health >/dev/null; then
+              echo "✓ Backend gesund"; curl -fsS https://qpr.froehlichdienste.de/health; echo ""; exit 0
+            fi
+            sleep 3
+          done
+          echo "✗ Health-Check fehlgeschlagen"; exit 1
