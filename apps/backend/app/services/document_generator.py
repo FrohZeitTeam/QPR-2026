@@ -1352,6 +1352,40 @@ def render_docx(tdef: TemplateDef, context: dict) -> bytes:
     return buf.getvalue()
 
 
+def _intake_notes_for_template(
+    db: Session, org_id: int, assessment_id: int, template_id: str, pruefteil: str
+) -> list[tuple[str, str]]:
+    """„Eigener Weg/Beleg"-Freitexte der Bestandsaufnahme, die zu dieser Vorlage gehören
+    (über das item_template_map). Liste von (item_code, freetext), dedupliziert."""
+    from app.models.checklist import ChecklistItem
+    from app.models.intake import IntakeQuestion, IntakeResponse
+    from app.services.item_template_map import items_for_template
+
+    codes = items_for_template(template_id, pruefteil)
+    if not codes:
+        return []
+    rows = (
+        db.query(ChecklistItem.item_code, IntakeResponse.freetext)
+        .join(IntakeQuestion, IntakeQuestion.item_id == ChecklistItem.id)
+        .join(IntakeResponse, IntakeResponse.question_id == IntakeQuestion.id)
+        .filter(
+            IntakeResponse.org_id == org_id,
+            IntakeResponse.assessment_id == assessment_id,
+            IntakeResponse.freetext.isnot(None),
+            ChecklistItem.item_code.in_(codes),
+        )
+        .all()
+    )
+    out: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for code, ft in rows:
+        ft = (ft or "").strip()
+        if ft and (code, ft) not in seen:
+            seen.add((code, ft))
+            out.append((code, ft))
+    return out
+
+
 def generate_and_store(
     db: Session,
     *,
@@ -1378,6 +1412,19 @@ def generate_and_store(
             detail="Diese Vorlage (ärztliche Behandlungspflege, Teil 1a) ist für "
             "ambulante Betreuungsdienste (Teil 1b) nicht vorgesehen.",
         )
+
+    # Stufe 2: erfasste „Eigener Weg/Beleg"-Angaben aus der Bestandsaufnahme automatisch
+    # in den individuelle_prozesse-Block einspeisen → individualisiert den Dokumentinhalt
+    # (erscheint verbatim im Dokument UND verankert die KI-Generierung).
+    if assessment_id is not None:
+        notes = _intake_notes_for_template(db, org_id, assessment_id, template_id, org.pruefteil)
+        if notes:
+            block = "Aus der Bestandsaufnahme (tatsächlich gelebte Abläufe / Belege):\n" + "\n".join(
+                f"- {code}: {ft}" for code, ft in notes
+            )
+            extra = dict(extra or {})
+            existing = (extra.get("individuelle_prozesse") or "").strip()
+            extra["individuelle_prozesse"] = f"{existing}\n\n{block}".strip() if existing else block
 
     context = _build_context(org, tdef, extra)
     pdf_bytes = render_pdf(tdef, context)

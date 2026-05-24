@@ -156,3 +156,12 @@ def template_ids_for_item(item_code: str | None, pruefteil: str | None = None) -
         return None
     table = _MAP_1B if pruefteil == "1b" else _MAP_1A
     return table.get(item_code)
+
+
+def items_for_template(template_id: str, pruefteil: str | None = None) -> list[str]:
+    """Umkehrung: alle item_codes, die auf diese Vorlage zeigen (für die Individualisierung:
+    welche Bestandsaufnahme-Antworten gehören inhaltlich zu diesem Dokument)."""
+    if not template_id:
+        return []
+    table = _MAP_1B if pruefteil == "1b" else _MAP_1A
+    return [code for code, tpls in table.items() if template_id in (tpls or [])]
