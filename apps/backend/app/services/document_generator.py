@@ -762,6 +762,116 @@ REGISTRY: list[TemplateDef] = [
 
 _REGISTRY_BY_ID = {t.id: t for t in REGISTRY}
 
+# ── Statische Fallback-Inhalte für KI/HYBRID-Abschnitte ─────────────────────────
+# Ohne aktiven KI-Dienst (ANTHROPIC_API_KEY) wird statt eines leeren Platzhalters
+# ein vollwertiger, fachlich fundierter Standardtext eingesetzt — das Dokument ist
+# immer sofort nutzbar und nur noch einrichtungsindividuell anzupassen.
+_KI_FALLBACKS: dict[tuple[str, str], str] = {
+    ("gewaltschutzkonzept", "leitbild"):
+        "<p>Unser Dienst bekennt sich uneingeschränkt zur Würde, Selbstbestimmung und körperlichen "
+        "Unversehrtheit der betreuten Menschen. Gewalt in jeder Form — körperlich, psychisch, sexuell, "
+        "durch Vernachlässigung oder durch Einschränkung der Freiheit — wird nicht geduldet. "
+        "Freiheitsentziehende Maßnahmen sind nur als letztes Mittel und ausschließlich auf richterlicher "
+        "Grundlage (§ 1831 BGB) zulässig. Die Leitung trägt die Verantwortung für die Umsetzung dieses "
+        "Schutzauftrags und fördert eine Kultur, in der kritische Situationen offen angesprochen werden.</p>",
+    ("gewaltschutzkonzept", "praevention"):
+        "<ul>"
+        "<li>Sorgfältige Personalauswahl (Führungszeugnis) und strukturierte Einarbeitung.</li>"
+        "<li>Regelmäßige Fallbesprechungen, kollegiale Beratung und bei Bedarf Supervision.</li>"
+        "<li>Schulung in Deeskalation und im Erkennen von Warnsignalen.</li>"
+        "<li>Beachtung ambulanzspezifischer Gefährdungen: Übergriffe betreuter Personen (z. B. bei Demenz), "
+        "Gewalt durch Angehörige sowie die Isolation im Einzeleinsatz.</li>"
+        "<li>Klare Regeln zum Vorgehen in Belastungs- und Konfliktsituationen.</li>"
+        "</ul>",
+    ("gewaltschutzkonzept", "meldekette"):
+        "<p>Bei Verdacht auf Gewalt gilt: <strong>Wahrnehmen → Dokumentieren → unverzüglich an die "
+        "Leitung melden → bewerten → handeln.</strong> Je nach Sachverhalt werden externe Stellen "
+        "eingebunden: Polizei bei strafrechtlich relevanten Vorfällen (§§ 223 ff. StGB), das "
+        "Betreuungsgericht sowie die zuständige Aufsichtsbehörde. Schwerwiegende Vorkommnisse werden "
+        "gegenüber Kostenträger/Aufsicht gemeldet (§ 47 Abs. 3 SGB XI). Jede Meldung und die ergriffenen "
+        "Maßnahmen werden nachvollziehbar dokumentiert.</p>",
+    ("gewaltschutzkonzept", "schulung"):
+        "<p>Alle Mitarbeitenden werden mindestens jährlich zum Gewaltschutz geschult (Deeskalation, "
+        "Erkennen von Warnsignalen, Melde- und Dokumentationspflichten). Die Teilnahme wird über "
+        "Teilnehmer-/Unterschriftenlisten nachgewiesen und in der Personalakte hinterlegt.</p>",
+    ("gewaltschutzkonzept", "aufarbeitung"):
+        "<p>Nach einem Vorfall werden betroffene betreute Personen unterstützt und betroffene "
+        "Mitarbeitende psychosozial begleitet (Nachsorge/Supervision). Der Vorfall wird strukturiert im "
+        "Team ausgewertet, Verbesserungsmaßnahmen werden abgeleitet und nachverfolgt; Dokumentations- und "
+        "ggf. Meldepflichten werden eingehalten.</p>",
+    ("verfahrensanweisung_sop", "zweck"):
+        "<p>Diese Verfahrensanweisung regelt das in der Kopfzeile genannte Thema verbindlich für alle "
+        "Mitarbeitenden und sichert eine einheitliche, fachgerechte und sichere Durchführung. Sie stützt "
+        "sich auf die einschlägigen rechtlichen Grundlagen sowie anerkannte Leitlinien/Expertenstandards "
+        "(z. B. DNQP-Expertenstandards bei pflegerischen Themen). <span class='doc-meta__placeholder'>"
+        "[Einschlägige Norm/Leitlinie für dieses Thema hier konkretisieren — Aktualität einrichtungs"
+        "spezifisch prüfen.]</span></p>",
+    ("verfahrensanweisung_sop", "vorgehen"):
+        "<p>Das Vorgehen ist in nachvollziehbaren Einzelschritten festzulegen:</p>"
+        "<ul>"
+        "<li>Vorbereitung (Material, Hygiene, Information der betreuten Person).</li>"
+        "<li>Durchführung gemäß fachlichem Standard (z. B. 5-R-Regel bei Medikamentengabe, "
+        "Asepsis bei Wundversorgung).</li>"
+        "<li>Beachtung der typischen Risiken und Sicherheitshinweise.</li>"
+        "<li>Nachbereitung und vollständige Dokumentation des Vorgangs.</li>"
+        "</ul>"
+        "<p class='doc-meta__placeholder'>[Themenspezifische Schritte hier konkretisieren.]</p>",
+    ("verfahrensanweisung_sop", "verantwortlichkeiten"):
+        "<p>Die Leitung verantwortet Erstellung, Freigabe und Aktualität dieser Verfahrensanweisung. "
+        "Die ausführenden Pflege-/Betreuungskräfte setzen sie verbindlich um. Die/der "
+        "Qualitätsbeauftragte überwacht die Einhaltung und veranlasst Aktualisierungen.</p>",
+    ("datenschutzkonzept", "grundsaetze"):
+        "<p>Die Verarbeitung personenbezogener Daten folgt den Grundsätzen des Art. 5 DSGVO: "
+        "Zweckbindung, Datenminimierung, Speicherbegrenzung sowie Integrität und Vertraulichkeit; die "
+        "Einhaltung wird durch die Leitung verantwortet (Rechenschaftspflicht). Für Sozialdaten gilt "
+        "vorrangig das SGB X (§§ 67 ff.). Daten werden nur so lange aufbewahrt, wie es erforderlich ist "
+        "bzw. gesetzliche Aufbewahrungsfristen es verlangen. <span class='doc-meta__placeholder'>"
+        "[Konkrete Aufbewahrungsfristen einrichtungsspezifisch und juristisch prüfen.]</span></p>",
+    ("datenschutzkonzept", "betroffenenrechte"):
+        "<p>Betroffene Personen (Betreute, Mitarbeitende) haben das Recht auf Auskunft, Berichtigung, "
+        "Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 "
+        "DSGVO). Anträge sind an die Leitung zu richten; die Bearbeitung erfolgt unverzüglich, spätestens "
+        "innerhalb eines Monats. Ansprechpartner ist zudem der/die Datenschutzbeauftragte.</p>",
+    ("datenschutzkonzept", "datenpannen"):
+        "<p>Datenschutzverletzungen sind unverzüglich intern an die Leitung zu melden. Meldepflichtige "
+        "Verletzungen werden binnen <strong>72 Stunden</strong> der Aufsichtsbehörde gemeldet (Art. 33 "
+        "DSGVO); bei hohem Risiko werden die Betroffenen benachrichtigt (Art. 34 DSGVO). Alle Vorfälle "
+        "werden intern dokumentiert (Art. 33 Abs. 5 DSGVO).</p>",
+    ("qm_handbuch", "leitbild"):
+        "<p>Qualität bedeutet für unseren Dienst eine an den Bedürfnissen und der Selbstbestimmung der "
+        "betreuten Menschen ausgerichtete, fachlich fundierte Versorgung. Wir handeln wertschätzend, "
+        "verlässlich und transparent. Unsere Mitarbeitenden sind die Grundlage unserer Qualität; wir "
+        "fördern ihre Kompetenz und Zufriedenheit. Wir verstehen Qualität als kontinuierlichen "
+        "Verbesserungsprozess.</p>",
+    ("qm_handbuch", "organisationsbeschreibung"):
+        "<p>Unser Dienst erbringt ambulante Leistungen für Menschen in der eigenen Häuslichkeit. "
+        "<span class='doc-meta__placeholder'>[Versorgungsgebiet, Leistungsspektrum und Zielgruppe hier "
+        "ergänzen — diese Angaben können auch im Konto unter „Organisation“ hinterlegt und automatisch "
+        "übernommen werden.]</span></p>",
+    ("qm_handbuch", "managementbewertung"):
+        "<p>Die Leitung wertet mindestens jährlich die Qualitätsdaten aus (Beschwerden, Fehler-/CIRS-"
+        "Meldungen, interne Audits, Prüfergebnisse). Auf dieser Basis werden Verbesserungsmaßnahmen "
+        "abgeleitet, mit Verantwortlichen und Fristen versehen und auf ihre Wirksamkeit überprüft "
+        "(PDCA-Zyklus). Die Ergebnisse werden dokumentiert und ins Team kommuniziert.</p>",
+    ("risikomanagement_konzept", "ziele"):
+        "<p>Vorrangiges Ziel des Risikomanagements ist die Sicherheit der betreuten Menschen; die "
+        "rechtliche Absicherung des Dienstes ergibt sich als Folge konsequenter Sicherheitsarbeit. "
+        "Weitere Ziele sind eine lernende Organisation und kontinuierliche Verbesserung. Normative Basis "
+        "sind §§ 112/113 SGB XI sowie die einschlägigen DNQP-Expertenstandards.</p>",
+    ("risikomanagement_konzept", "cirs_beschreibung"):
+        "<p>Das Critical Incident Reporting System (CIRS) dient dem sanktionsfreien, anonymen Melden "
+        "kritischer Ereignisse und Beinahe-Fehler mit dem Ziel, daraus zu lernen und Wiederholungen zu "
+        "vermeiden. Meldungen werden ausgewertet, Maßnahmen abgeleitet und die Erkenntnisse ins Team "
+        "zurückgespiegelt. Ergänzend können überregionale anonyme CIRS-Plattformen für die ambulante "
+        "Pflege genutzt werden.</p>",
+    ("risikomanagement_konzept", "prozess"):
+        "<p>Der Risikomanagement-Prozess umfasst vier Schritte: <strong>Identifikation</strong> "
+        "(Erkennen von Risiken aus Assessments, Meldungen, Beschwerden), <strong>Bewertung</strong> "
+        "(Eintrittswahrscheinlichkeit × Schadensausmaß, Priorisierung), <strong>Maßnahmen</strong> "
+        "(Festlegung mit Verantwortlichen und Fristen) und <strong>Wirksamkeitsprüfung</strong> "
+        "(Evaluation, ggf. Anpassung). Der Prozess wird fortlaufend geführt und dokumentiert.</p>",
+}
+
 # ── Individualisierung: Freitext „gelebte Prozessabläufe" ───────────────────
 # Optionales Feld, mit dem der Dienst individuelle Festlegungen und tatsächlich
 # gelebte Abläufe einbringt. Erscheint VERBATIM als eigener Abschnitt im Dokument
@@ -1003,19 +1113,14 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant
                 )
                 ki_ctx[key] = ki_service.to_paragraphs_html(text)
         else:
-            # KI deaktiviert
-            if tdef.classification == "KI":
-                raise HTTPException(
-                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                    detail=(
-                        "Diese Vorlage wird KI-gestützt erstellt und ist derzeit "
-                        "nicht verfügbar. Bitte wählen Sie eine andere Vorlage."
-                    ),
-                )
-            # HYBRID: Platzhalter einfügen — Dokument bleibt nutzbar
-            placeholder = "<p class='doc-meta__placeholder'>[KI-Abschnitt nicht verfügbar — bitte ergänzen]</p>"
+            # KI deaktiviert → vollwertige statische Fallback-Inhalte einsetzen.
+            # Das Dokument bleibt IMMER nutzbar (kein 503, kein leerer Platzhalter);
+            # die Inhalte sind fachlich fundiert und nur noch anzupassen.
             for section in tdef.ki_sections:
-                ki_ctx[section["key"]] = placeholder
+                key = section["key"]
+                ki_ctx[key] = _KI_FALLBACKS.get((tdef.id, key)) or (
+                    "<p class='doc-meta__placeholder'>[Bitte hier ergänzen]</p>"
+                )
 
         context["ki"] = ki_ctx
 

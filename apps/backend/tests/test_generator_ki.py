@@ -205,11 +205,10 @@ def test_ki_verfahrensanweisung_sop_with_mocked_ki(monkeypatch):
     assert pdf[:5] == b"%PDF-"
 
 
-# ── Test: KI-Dokument ohne Key → 503 ─────────────────────────────────────────
+# ── Test: KI-Dokument ohne Key → statischer Fallback (kein 503) ──────────────
 
-def test_ki_doc_without_key_raises_503(monkeypatch):
-    """KI-Dokument mit is_enabled()=False → HTTPException 503."""
-    from fastapi import HTTPException
+def test_ki_doc_without_key_uses_fallback(monkeypatch):
+    """KI-Dokument mit is_enabled()=False → vollwertiger statischer Fallback, KEIN 503."""
     from app.services import ki_service
     monkeypatch.setattr(ki_service, "is_enabled", lambda: False)
 
@@ -219,15 +218,19 @@ def test_ki_doc_without_key_raises_503(monkeypatch):
     assert tdef.classification == "KI"
 
     org = _FakeOrg()
-    with pytest.raises(HTTPException) as exc_info:
-        dg._build_context(org, tdef, {})
-    assert exc_info.value.status_code == 503
+    ctx = dg._build_context(org, tdef, {})  # darf NICHT mehr raisen
+    assert "ki" in ctx
+    for section in tdef.ki_sections:
+        val = ctx["ki"][section["key"]]
+        # Echter Fallback-Inhalt, nicht der alte leere Platzhalter
+        assert "[KI-Abschnitt nicht verfügbar" not in val
+        assert len(val) > 40
 
 
-# ── Test: HYBRID-Dokument ohne Key → Platzhalter ─────────────────────────────
+# ── Test: HYBRID-Dokument ohne Key → statischer Fallback ─────────────────────
 
-def test_hybrid_doc_without_key_uses_placeholder(monkeypatch):
-    """HYBRID-Dokument mit is_enabled()=False → Platzhalter statt 503."""
+def test_hybrid_doc_without_key_uses_fallback(monkeypatch):
+    """HYBRID-Dokument mit is_enabled()=False → statischer Fallback-Inhalt."""
     from app.services import ki_service
     monkeypatch.setattr(ki_service, "is_enabled", lambda: False)
 
@@ -240,8 +243,10 @@ def test_hybrid_doc_without_key_uses_placeholder(monkeypatch):
     ctx = dg._build_context(org, tdef, {})
     assert "ki" in ctx
     for section in tdef.ki_sections:
+        val = ctx["ki"][section["key"]]
         assert section["key"] in ctx["ki"]
-        assert "doc-meta__placeholder" in ctx["ki"][section["key"]]
+        assert "[KI-Abschnitt nicht verfügbar" not in val
+        assert len(val) > 40
 
 
 # ── Test: Canned-Text landet im Kontext ──────────────────────────────────────
@@ -292,8 +297,8 @@ def test_api_generate_qm_handbuch_with_mocked_ki(client, onboarded_org, monkeypa
 
 
 @_weasy
-def test_api_generate_gewaltschutz_ki_disabled_returns_503(client, onboarded_org, monkeypatch):
-    """POST generate für KI-Dokument ohne API-Key → 503."""
+def test_api_generate_gewaltschutz_ki_disabled_uses_fallback(client, onboarded_org, monkeypatch):
+    """POST generate für KI-Dokument ohne API-Key → 201 mit statischem Fallback (kein 503)."""
     from app.services import ki_service
     monkeypatch.setattr(ki_service, "is_enabled", lambda: False)
 
@@ -301,7 +306,7 @@ def test_api_generate_gewaltschutz_ki_disabled_returns_503(client, onboarded_org
         "/api/generator/generate",
         json={"template_id": "gewaltschutzkonzept"},
     )
-    assert r.status_code == 503, r.text
+    assert r.status_code == 201, r.text
 
 
 # ── Test: REGISTRY enthält alle neuen Dokumente ──────────────────────────────
