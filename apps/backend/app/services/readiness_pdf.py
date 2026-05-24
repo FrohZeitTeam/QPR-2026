@@ -134,6 +134,24 @@ def build_report_pdf(
     answers_by_item_id = {a.item_id: a.status for a in answers}
     answers_map = {a.item_id: a for a in answers}
 
+    # Individuelle Angaben aus der Bestandsaufnahme (intake-Freitext „Eigener Weg/Beleg")
+    # je Item — individualisieren den Report mit dem konkreten Vorgehen der Org.
+    from app.models.intake import IntakeQuestion, IntakeResponse
+
+    intake_notes: dict[int, list[str]] = {}
+    for ft, item_id in (
+        db.query(IntakeResponse.freetext, IntakeQuestion.item_id)
+        .join(IntakeQuestion, IntakeQuestion.id == IntakeResponse.question_id)
+        .filter(
+            IntakeResponse.org_id == org_id,
+            IntakeResponse.assessment_id == assessment_id,
+            IntakeResponse.freetext.isnot(None),
+        )
+        .all()
+    ):
+        if ft and ft.strip():
+            intake_notes.setdefault(item_id, []).append(ft.strip())
+
     scores = readiness_service.compute_scores(catalog_tree, answers_by_item_id)
 
     buf = io.BytesIO()
@@ -366,6 +384,18 @@ def build_report_pdf(
                 c.setFillColor(st_color)
                 c.drawRightString(PAGE_W - MARGIN_RIGHT, y, status_label)
                 y -= 0.38 * cm
+
+                # Individuelle Angabe(n) der Org zu diesem Punkt („Ihr Vorgehen / Beleg").
+                for note in intake_notes.get(item.id, []):
+                    if y < 3.5 * cm:
+                        _draw_footer(c, page_num)
+                        c.showPage()
+                        page_num += 1
+                        y = PAGE_H - 2.5 * cm
+                    c.setFont("Helvetica-Oblique", 7.5)
+                    c.setFillColor(colors.HexColor("#1A6B7A"))
+                    c.drawString(MARGIN_LEFT + 2.2 * cm, y, _truncate(f"Ihr Vorgehen: {note}", 90))
+                    y -= 0.34 * cm
 
         _draw_footer(c, page_num)
         c.showPage()
