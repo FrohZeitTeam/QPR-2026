@@ -160,14 +160,23 @@ def build_report_pdf(
         f"Erstellt am: {datetime.utcnow().strftime('%d.%m.%Y %H:%M')} UTC",
     )
 
-    # Gesamt-Fortschritt auf Deckblatt (KEINE Bewertungsnote — reiner Bearbeitungsstand)
+    # Gesamt-Fortschritt auf Deckblatt (KEINE Bewertungsnote — reiner Bearbeitungsstand).
+    # Prozentwert wird dynamisch hinter das Label gesetzt (stringWidth), damit er das
+    # Label nie überlagert — der frühere feste 6.5cm-Offset war kürzer als das Label.
     overall_score = scores["overall_score"]
     pct = f"{overall_score * 100:.0f}%" if overall_score is not None else "–"
+    label = "Bearbeitungsstand:"
+    label_y = PAGE_H - 7.0 * cm
     c.setFont("Helvetica-Bold", 13)
     c.setFillColor(colors.black)
-    c.drawString(MARGIN_LEFT, PAGE_H - 7.0 * cm, "Selbsteinschätzungs-Fortschritt:")
+    c.drawString(MARGIN_LEFT, label_y, label)
+    label_w = c.stringWidth(label, "Helvetica-Bold", 13)
     c.setFillColor(colors.HexColor("#1A3A5C"))
-    c.drawString(MARGIN_LEFT + 6.5 * cm, PAGE_H - 7.0 * cm, pct)
+    c.drawString(MARGIN_LEFT + label_w + 0.4 * cm, label_y, pct)
+    # Klarstellung: Bearbeitungsstand ist keine Qualitätsnote
+    c.setFont("Helvetica", 8.5)
+    c.setFillColor(colors.HexColor("#6B7280"))
+    c.drawString(MARGIN_LEFT, label_y - 0.55 * cm, "Anteil beantworteter Fragen – keine Qualitätsnote.")
 
     # Disclaimer-Box (prominent, da Self-Assessment ≠ amtliche Prüfung)
     box_y = PAGE_H - 9.6 * cm
