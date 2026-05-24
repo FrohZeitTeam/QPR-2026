@@ -142,6 +142,20 @@ def test_all_registry_templates_render(tdef, pruefteil):
     assert pdf[:5] == b"%PDF-", f"{tdef.id} ({pruefteil}) rendert kein gültiges PDF"
 
 
+def test_1b_blockt_klinische_1a_vorlagen():
+    """Reine Betreuungsdienste (1b) dürfen 1a-klinische Vorlagen weder sehen noch erzeugen."""
+    from app.services import document_generator as dg
+
+    klinisch = ["fem_dokumentation", "pflegeanamnese", "sturzprotokoll", "hautbefund_verlaufsbogen"]
+    ids_1b = {t.id for t in dg.list_templates("1b")}
+    ids_1a = {t.id for t in dg.list_templates("1a")}
+    for tid in klinisch:
+        assert tid not in ids_1b, f"{tid} darf 1b nicht angeboten werden"
+        assert tid in ids_1a, f"{tid} muss 1a angeboten werden"
+    # QB5/QM-Hygiene-Vorlagen bleiben für 1b sichtbar (1b-QB3 = QM & Hygiene)
+    assert "hygieneplan" in ids_1b
+
+
 def test_risikoassessment_1b_ohne_klinische_skalen():
     """1b (Betreuungsdienst) darf keine klinischen Pflege-Skalen enthalten; 1a schon."""
     from app.services import document_generator as dg

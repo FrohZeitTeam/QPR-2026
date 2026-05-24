@@ -911,10 +911,41 @@ _ONLY_1B = {
 }
 
 
+# 1a-klinische Vorlagen (körperbezogene Pflege/Behandlung) — für reine
+# Betreuungsdienste (1b, § 36 SGB XI) fachlich NICHT vorgesehen. Eindeutige Fälle,
+# von Persona-Tests belegt (R4/R6): ohne diesen Filter konnte 1b sie generieren.
+_ONLY_1A_EXPLICIT = {
+    "fem_dokumentation",            # FEM inkl. richterl. Beschluss (§ 1831 BGB)
+    "pflegeanamnese",               # körperbezogene Pflegeanamnese (1b: Betreuungsanamnese)
+    "sturzprotokoll",               # klinisches Sturzprotokoll
+    "hautbefund_verlaufsbogen",     # Dekubitus-/Hautbefund (klinisch)
+    "behandlungspflege_leistungsnachweis",
+}
+
+_ONLY_1A_SLOT_DERIVED: set[str] | None = None
+
+
+def _only_1a_template_ids() -> set[str]:
+    """1a-only-Vorlagen = explizit klinische + alle, deren Mappe-Slots AUSSCHLIESSLICH
+    1a sind. Fachliche Quelle = mappe_slots.required_for (lazy import → kein Zyklus)."""
+    global _ONLY_1A_SLOT_DERIVED
+    if _ONLY_1A_SLOT_DERIVED is None:
+        from app.services import mappe_slots  # noqa: PLC0415
+        by_tpl: dict[str, set[str]] = {}
+        for s in mappe_slots.MAPPE_SLOTS:
+            if s.generator_template_id:
+                by_tpl.setdefault(s.generator_template_id, set()).update(s.required_for)
+        _ONLY_1A_SLOT_DERIVED = {t for t, p in by_tpl.items() if p == {"1a"}}
+    return _ONLY_1A_EXPLICIT | _ONLY_1A_SLOT_DERIVED
+
+
 def _template_for_pruefteil(t: TemplateDef, pruefteil: str | None) -> bool:
     if pruefteil == "1b" and t.qb_key == "QB3":
         return False
     if pruefteil != "1b" and t.id in _ONLY_1B:
+        return False
+    # 1a-klinische Vorlagen für reine Betreuungsdienste (1b) ausblenden/sperren.
+    if pruefteil == "1b" and t.id in _only_1a_template_ids():
         return False
     return True
 
