@@ -316,7 +316,9 @@ def build_plan(db: Session, org_id: int, assessment) -> dict[str, Any]:
         item_id = question_to_item.get(r.question_id)
         if item_id is None:
             continue  # Antwort auf gefilterte/fremde Frage
-        if r.selected_option_ids:
+        # Beantwortet = Optionen ODER Freitext ODER Skalenwert (sonst zählten
+        # reine Freitext-/Skalen-Antworten nicht mit → Fortschritt blieb < 100 %).
+        if r.selected_option_ids or (r.freetext and r.freetext.strip()) or r.scale_value is not None:
             answered_questions += 1
         for oid in (r.selected_option_ids or []):
             meta = option_meta.get(oid)

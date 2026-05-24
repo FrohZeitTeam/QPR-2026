@@ -103,6 +103,22 @@ def test_stark_answer_is_strength_not_gap(client, intake_token):
     assert plan["answered_questions"] >= 1
 
 
+def test_freetext_only_answer_counts_in_progress(client, intake_token):
+    """Eine reine Freitext-Antwort (ohne Option) muss den Fortschritt erhöhen
+    (Issue #5: Freitext zählte serverseitig nicht mit)."""
+    catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
+    # Irgendeine Frage nehmen; nur Freitext senden, keine Option.
+    q = catalog["qbs"][0]["items"][0]["questions"][0]
+    before = client.get(f"/api/intake/assessments/{intake_token}/plan").json()["answered_questions"]
+    r = client.put(
+        f"/api/intake/assessments/{intake_token}/responses/{q['id']}",
+        json={"selected_option_ids": [], "freetext": "Wir dokumentieren das so und so."},
+    )
+    assert r.status_code == 200, r.text
+    after = client.get(f"/api/intake/assessments/{intake_token}/plan").json()["answered_questions"]
+    assert after == before + 1
+
+
 def test_unknown_option_rejected(client, intake_token):
     catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
     q = catalog["qbs"][0]["items"][0]["questions"][0]

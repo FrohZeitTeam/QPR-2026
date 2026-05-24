@@ -17,7 +17,7 @@ function SaveIndicator({ state }: { state: SaveState }) {
   if (state === "idle") return null;
   if (state === "saving")
     return (
-      <span className="inline-flex items-center gap-1 text-xs text-gray-400">
+      <span className="inline-flex items-center gap-1 text-xs text-gray-500">
         <span className="w-3 h-3 border-2 border-gray-300 border-t-transparent rounded-full animate-spin" />
         Speichern…
       </span>
