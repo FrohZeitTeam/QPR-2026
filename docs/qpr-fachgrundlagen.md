@@ -20,11 +20,21 @@ Teil 1a deckt alle fünf Qualitätsbereiche ab, einschließlich QB3 (ärztlich v
 
 Teil 1b gilt für ambulante Betreuungsdienste, die ausschließlich allgemeine Betreuungs- und Entlastungsleistungen nach §45a SGB XI erbringen. Das Personal richtet sich nach §53b SGB XI (Betreuungskräfte mit entsprechender Qualifikation, keine examinierten Pflegefachpersonen erforderlich). Fachliche Leitung obliegt einer **verantwortlichen Betreuungsleitung** (nicht Pflegefachperson).
 
-**QB3 entfällt vollständig** in Teil 1b, da keine ärztlich verordneten Pflegemaßnahmen erbracht werden. QB2 ist betreuungsorientiert ausgestaltet (Tagesstrukturierung, soziale Teilhabe, kognitive Förderung, Haushaltsführung).
+**Teil 1b hat eine eigene, deutlich schlankere Struktur mit nur DREI Qualitätsbereichen** (kein Trigger-Mechanismus, alle Aspekte werden geprüft) — er übernimmt NICHT die 1a-Nummerierung:
+
+| 1b-QB | Titel | Bewertung |
+|---|---|---|
+| **QB1** | Unabhängig und abhängig von vereinbarten Leistungen zu prüfende Qualitätsaspekte | A/B/C/D |
+| **QB2** | Sonstige Qualitätsaspekte in der personenbezogenen Prüfung | Freitext (kein Score) |
+| **QB3** | Einrichtungsbezogene Qualitätsaspekte: Qualitätsmanagement und Hygiene | binär (ja/nein) |
+
+> **Wichtig:** Die früher angenommene 1b-Struktur „QB1/QB2/QB4/QB5 (QB3 entfällt)" ist **falsch**. Die personenbezogenen Aspekte (Risiken, vereinbarte Leistungen, weitere Aspekte) sind in 1b-QB1/QB2 zusammengefasst; die organisatorisch-einrichtungsbezogenen Aspekte (entspr. 1a-QB5) bilden 1b-QB3. Quelle: `docs/qpr-quelle/QPR-1b-Wissensbasis.md`; operative Umsetzung: `seed/checklists/qpr_2026_teil_1b_2026_2.yaml` (aktive Version 2026.2). Verbindlich bleibt die amtliche QPR-1b-Richtlinie.
 
 ---
 
 ## 2. Die fünf Qualitätsbereiche (QB)
+
+> **Die folgende QB1–QB5-Gliederung beschreibt Teil 1a.** Teil 1b hat eine eigene 3-QB-Struktur (siehe Abschnitt 1 und die Tabelle dort) — die inhaltlichen Themen unten finden sich in 1b unter dessen eigenen QB1–QB3 wieder, nicht unter denselben QB-Nummern. Wo unten „gilt für beide Prüfteile" steht, ist das Thema gemeint, nicht die QB-Nummer.
 
 ### QB1 — Allgemeine und risikobezogene Aspekte
 
