@@ -125,38 +125,48 @@ export function WorkflowActions({
       )}
 
       <div className="flex flex-wrap items-center gap-1.5">
-        {/* entwurf → Inhaber/QMB können direkt freigeben; Einreichen ist der
-            optionale Vier-Augen-Schritt (v. a. für Pflegekräfte). */}
+        {/* entwurf: Inhaber/QMB geben direkt frei (klare Hauptaktion); „zur Prüfung
+            einreichen" ist nur der optionale Vier-Augen-Schritt (de-emphasized).
+            Pflegekräfte (kein Freigaberecht) reichen ein. */}
         {status === "entwurf" && (
-          <>
-            {approver && (
+          approver ? (
+            <>
               <button
                 type="button"
                 onClick={() => setShowRelease(true)}
                 disabled={busy !== null}
-                className={`${baseBtn} ${pad} bg-green-50 text-green-700 border border-green-200 hover:bg-green-100`}
-                title="Dokument freigeben — erst dann zählt es in der Prüfungsmappe."
+                className={`${baseBtn} ${pad} bg-green-600 text-white border border-green-600 hover:bg-green-700`}
+                title="Dokument als fertig freigeben — danach zählt es in der Prüfungsmappe."
               >
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
                 Freigeben
               </button>
-            )}
+              <button
+                type="button"
+                onClick={() => run("submit", () => submitDocument(docId))}
+                disabled={busy !== null}
+                className="text-[11px] text-gray-400 underline hover:text-gray-600 disabled:opacity-50"
+                title="Optional (Vier-Augen-Prinzip): erst von einer zweiten Person prüfen lassen, dann freigeben. Für Einzeldienste nicht nötig."
+              >
+                {busy === "submit" ? "…" : "oder: zur Prüfung einreichen"}
+              </button>
+            </>
+          ) : (
             <button
               type="button"
               onClick={() => run("submit", () => submitDocument(docId))}
               disabled={busy !== null}
               className={`${baseBtn} ${pad} bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100`}
-              title={
-                approver
-                  ? "Optionaler Vier-Augen-Schritt: erst zur Prüfung einreichen, dann freigeben."
-                  : "Zur Prüfung einreichen — Inhaber/QMB gibt anschließend frei."
-              }
+              title="Zur Prüfung einreichen — Inhaber/QMB gibt anschließend frei."
             >
               {busy === "submit" ? (
                 <span className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
               ) : null}
               Zur Prüfung einreichen
             </button>
-          </>
+          )
         )}
 
         {/* in_pruefung → release + reject (nur inhaber/qmb) */}
@@ -255,10 +265,12 @@ export function WorkflowActions({
         </button>
       </div>
 
-      {/* Hinweis für Entwürfe: Freigabe vervollständigt die Mappe */}
+      {/* Hinweis für Entwürfe: erklärt „Freigeben" in einfacher Sprache */}
       {status === "entwurf" && (
-        <p className={`text-[11px] text-gray-400 ${compact ? "mt-1" : "mt-1.5"}`}>
-          Erst nach Freigabe zählt dieses Dokument zur Mappen-Abdeckung.
+        <p className={`text-[11px] text-gray-500 ${compact ? "mt-1" : "mt-1.5"} max-w-md leading-relaxed`}>
+          {approver
+            ? "Freigeben bedeutet: Das Dokument ist fertig und zählt ab dann in der Prüfungsmappe. Tipp: vorher mit der Ansehen-Schaltfläche anschauen und mit Ihren Angaben befüllen."
+            : "Mit Zur-Prüfung-einreichen geht der Entwurf an Inhaber:in/QMB. Erst nach deren Freigabe zählt er in der Prüfungsmappe."}
         </p>
       )}
 

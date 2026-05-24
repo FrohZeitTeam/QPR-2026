@@ -81,9 +81,12 @@ export function ReleaseDocModal({ doc, onClose, onReleased }: ReleaseDocModalPro
         </div>
 
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
-          <p className="text-sm text-gray-500">
-            „{doc.title}" wird freigegeben und zählt anschließend zur Mappen-Abdeckung. Felder sind optional:
-            Ohne Angabe gilt heute als Gültigkeitsbeginn und in 3 Jahren als Wiedervorlage.
+          <div className="rounded-lg bg-petrol-50 border border-petrol-200 px-3 py-2.5 text-sm text-petrol-900">
+            <span className="font-semibold">„Freigeben" heißt: Dieses Dokument ist fertig und geprüft.</span>{" "}
+            Danach zählt „{doc.title}" in Ihrer Prüfungsmappe. Eine neue Version können Sie jederzeit anlegen.
+          </div>
+          <p className="text-xs text-gray-500">
+            Die Datumsfelder sind optional: ohne Angabe gilt heute als Gültigkeitsbeginn und in 3 Jahren als Wiedervorlage.
           </p>
 
           {error && <Alert tone="error">{error}</Alert>}
