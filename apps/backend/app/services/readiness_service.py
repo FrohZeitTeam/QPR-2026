@@ -249,13 +249,15 @@ def build_gaps(
             # Lücke je Bewertungstyp:
             #   ABCD    → C/D/offen (B = Hinweis, kein Blocker; A/entfaellt nie)
             #   binaer  → nein/offen (ja/tnz nie)
-            #   freitext→ offen (noch nicht bearbeitet)
+            #   freitext→ NIE eine Lücke (kein Bewertungsbereich, z. B. QB4/1a,
+            #             QB2/1b) — konsistent zu readiness_engine.ItemReadiness.is_gap
+            #             (verlangt scorable). Unbeantwortet ist hier kein Defizit.
             if typ == "ABCD":
                 is_gap = st in ("C", "D", "offen")
             elif typ == "binaer":
                 is_gap = st in ("nein", "offen")
             else:
-                is_gap = st == "offen"
+                is_gap = False
             if not is_gap:
                 continue
             gaps_by_qb.setdefault(qb_key, [])

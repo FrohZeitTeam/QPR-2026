@@ -1,0 +1,322 @@
+# =============================================================================
+# QB5.3-Intake-Inhalt — Teil 1a: Qualifikation und Aufgabenwahrnehmung der
+# verantwortlichen Pflegefachperson (Leitung) — Aspekt QB5.3 des aktiven
+# Katalogs qpr_2026_teil_1a_2026_2.yaml (6 Items QB5.3.1 .. QB5.3.6).
+# =============================================================================
+# Quelle: seed/checklists/qpr_2026_teil_1a_2026_2.yaml — QB5.3-Items (S. 437-463)
+# + document_generator.REGISTRY: stellenbeschreibung, qualifikationsmatrix,
+#   organigramm, dienst_tourenplan, massnahmen_evaluierungsbogen,
+#   verfahrensanweisung_sop.
+#
+# QB5.3-Besonderheit:
+#   Binärer Bewertungstyp (erfüllt/nicht erfüllt). Jede normativ-undefinierte
+#   "genügend"/"geeignet"-Formulierung ist durch einen OBJEKTIVEN NACHWEIS-/
+#   DATUMS-ANKER ersetzt (QB5-Prinzip, analog QB5.1/QB5.2 in qb5_1a.yaml).
+#   QB5.3.4 ("genügend Zeit") wird daher als Dokumentationsfrage zur
+#   schriftlichen Regelung des Leitungsumfangs umformuliert.
+#
+# Taxonomie: item_code folgt dem aktiven 1a-Katalog (QB5.3.1 .. QB5.3.6).
+# Signale {stark, teil, offen, nz} sind Readiness-Heuristiken, keine amtl. Note.
+# Aktionen -> document_generator.REGISTRY (dokument:) oder Freitext <=120 Z.
+# =============================================================================
+
+pruefteil: "1a"
+qb: "QB5"
+items:
+  # ===========================================================================
+  # Aspekt QB5.3 — Qualifikation und Aufgabenwahrnehmung der verantwortlichen
+  # Pflegefachperson (Leitung) — QB5.3.1 bis QB5.3.6
+  # ===========================================================================
+
+  # QB5.3.1 — amtlich: "Verfügen die Leitungskräfte über die notwendige
+  #   Qualifikation und Erfahrung?" (binaer) — § 71 SGB XI: PDL-Fachweiterbildung
+  #   >= 460 Stunden + >= 2 Jahre Berufserfahrung. Objektiviert: Nachweis liegt vor.
+  - item_code: "QB5.3.1"
+    questions:
+      - question_key: "pdl_qualifikation_nachweis"
+        prompt: "Liegt ein schriftlicher Qualifikationsnachweis der verantwortlichen Pflegefachperson vor (PDL-Weiterbildung >= 460 Std. + >= 2 Jahre Berufserfahrung, § 71 SGB XI)?"
+        help_text: "Objektiver Anker: Zeugnis/Zertifikat der Leistungs-Weiterbildung und Arbeitsvertrag/Zeugnis als Berufserfahrungs-Nachweis. Beides zusammen = stark. Nur Weiterbildung ohne Nachweis der Berufserfahrung = teil."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "wb_und_erfahrung_belegt"
+            label: "Weiterbildung >= 460 Std. und >= 2 Jahre Erfahrung, beide dokumentiert"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Weiterbildungs-Zertifikat + Erfahrungs-Nachweis in Mappe"}
+          - option_key: "wb_belegt_erfahrung_fehlt"
+            label: "Weiterbildung belegt, Berufserfahrungs-Nachweis noch nicht hinterlegt"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+              - {kind: nachweis, target: "Arbeitszeugnis/Vertrag als Erfahrungs-Beleg ablegen"}
+          - option_key: "nachweis_unvollstaendig"
+            label: "Qualifikation vorhanden, Nachweis aber unvollstaendig oder nicht hinterlegt"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: nachweis, target: "Vollstaendigen Qualifikationsnachweis anfordern und ablegen"}
+          - option_key: "kein_nachweis"
+            label: "Kein schriftlicher Qualifikationsnachweis vorhanden"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+              - {kind: dokument, target: "organigramm"}
+              - {kind: nachweis, target: "Weiterbildungs-Zertifikat und Erfahrungs-Nachweis einholen"}
+      - question_key: "pdl_qualifikation_art"
+        prompt: "Welche Nachweise liegen konkret vor?"
+        help_text: "Mehrfachauswahl moeglich. Wird nur ausgewertet, wenn pdl_qualifikation_nachweis nicht 'kein_nachweis'."
+        input_kind: "multi"
+        required: false
+        options:
+          - option_key: "pdl_zertifikat"
+            label: "PDL-Fachweiterbildungs-Zertifikat (>= 460 Std.) hinterlegt"
+            signal: "stark"
+            actions: []
+          - option_key: "berufserfahrung_nachweis"
+            label: "Arbeitszeugnis / Arbeitsvertrag als Berufserfahrungs-Nachweis (>= 2 Jahre)"
+            signal: "stark"
+            actions: []
+          - option_key: "eingetragen_qualifikationsmatrix"
+            label: "In Qualifikationsmatrix eingetragen"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+          - option_key: "keiner_dieser"
+            label: "Keiner dieser Nachweise hinterlegt"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+              - {kind: dokument, target: "stellenbeschreibung"}
+
+  # QB5.3.2 — amtlich: "Ist die verantwortliche Pflegefachperson sozialversicherungspflichtig
+  #   beschaeftigt?" (binaer) — Nachweis: Arbeitsvertrag liegt vor.
+  - item_code: "QB5.3.2"
+    questions:
+      - question_key: "pdl_sv_beschaeftigung"
+        prompt: "Ist die verantwortliche Pflegefachperson sozialversicherungspflichtig beschaeftigt — und liegt der Arbeitsvertrag vor?"
+        help_text: "Objektiver Anker: schriftlicher Arbeitsvertrag mit sv-pflichtiger Beschaeftigung. Nicht: muendliche Auskunft oder Organigramm-Eintrag allein."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "sv_vertrag_vorhanden"
+            label: "Ja, sozialversicherungspflichtig; Arbeitsvertrag hinterlegt"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Arbeitsvertrag PDL in Personalakte/Mappe"}
+          - option_key: "sv_vertrag_fehlt"
+            label: "Sozialversicherungspflicht besteht, Vertragsnachweis aber nicht hinterlegt"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: nachweis, target: "Arbeitsvertrag in Personalakte ablegen"}
+          - option_key: "nicht_sv_pflichtig"
+            label: "Beschaeftigung ist nicht sozialversicherungspflichtig (z. B. Honorar/Werkvertrag)"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: prozess, target: "Beschaeftigungsform rechtlich pruefen; SV-pflichtigen Vertrag herstellen"}
+          - option_key: "unklar"
+            label: "Beschaeftigungsform unklar / Nachweis fehlt vollstaendig"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: nachweis, target: "Arbeitsvertrag anfordern und Beschaeftigungsform klaeren"}
+
+  # QB5.3.3 — amtlich: "Ist die Stellvertretung sozialversicherungspflichtig
+  #   beschaeftigt?" (binaer) — analog QB5.3.2, aber fuer die Stellvertretung.
+  - item_code: "QB5.3.3"
+    questions:
+      - question_key: "stv_sv_beschaeftigung"
+        prompt: "Ist die Stellvertretung der verantwortlichen Pflegefachperson sozialversicherungspflichtig beschaeftigt — und liegt der Nachweis vor?"
+        help_text: "Objektiver Anker: Organigramm + Arbeitsvertrag Stellvertretung. Falls keine Stellvertretung benoetigt wird (z. B. Einzelperson), ist 'nicht zutreffend' zu waehlen."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "sv_stv_belegt"
+            label: "Ja, sozialversicherungspflichtig; Vertrag und Organigramm-Eintrag vorhanden"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Arbeitsvertrag + Organigramm Stellvertretung in Mappe"}
+          - option_key: "sv_stv_vertrag_fehlt"
+            label: "Stellvertretung sv-pflichtig beschaeftigt, Nachweis aber nicht hinterlegt"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "organigramm"}
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: nachweis, target: "Arbeitsvertrag Stellvertretung ablegen"}
+          - option_key: "stv_nicht_sv"
+            label: "Stellvertretung nicht sozialversicherungspflichtig (Honorar/Werkvertrag)"
+            signal: "offen"
+            actions:
+              - {kind: dokument, target: "organigramm"}
+              - {kind: prozess, target: "Beschaeftigungsform Stellvertretung rechtlich pruefen"}
+          - option_key: "keine_stv_benannt"
+            label: "Keine Stellvertretung benannt oder Nachweis vollstaendig fehlend"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "organigramm"}
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: nachweis, target: "Stellvertretung benennen und Arbeitsvertrag ablegen"}
+          - option_key: "nz_keine_stv_benoetigt"
+            label: "Nicht zutreffend: Stellvertretung ist nach Betriebsgroesse nicht erforderlich"
+            signal: "nz"
+            actions: []
+
+  # QB5.3.4 — amtlich: "Steht der verantwortlichen Pflegefachperson genuegend Zeit
+  #   fuer ihre Aufgaben zur Verfuegung?" (binaer) — NICHT subjektiv gefasst!
+  #   Umformuliert auf NACHWEIS: Ist der zeitliche Umfang der Leitungsaufgaben
+  #   in Stellenbeschreibung/Dienstplan schriftlich geregelt (dokumentierbar)?
+  - item_code: "QB5.3.4"
+    questions:
+      - question_key: "leitungszeit_dokumentiert"
+        prompt: "Ist der zeitliche Umfang der Leitungsaufgaben schriftlich geregelt (Stellenbeschreibung, Dienstplan oder Freistellungs-Regelung)?"
+        help_text: "Objektiver Anker statt 'genuegend ja/nein': Gibt es eine dokumentierbare Regelung (Stunden, Freistellungsanteil, dedizierte Leitungszeit)? Nur das ist beim Pruefer nachweisbar. Die Beourteilung 'genuegend' obliegt dem Pruefer; diese Frage erfasst den Nachweis-Status."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "regelung_schriftlich_belegt"
+            label: "Ja, Leitungszeit schriftlich geregelt und in Stellenbeschreibung/Dienstplan belegt"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Stellenbeschreibung mit Zeitregelung + Dienstplan in Mappe"}
+          - option_key: "regelung_vorhanden_nicht_belegt"
+            label: "Regelung besteht muendlich/informell, aber kein schriftlicher Beleg vorhanden"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "dienst_tourenplan"}
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: nachweis, target: "Leitungszeit-Anteil in Stellenbeschreibung schriftlich aufnehmen"}
+          - option_key: "keine_regelung"
+            label: "Kein schriftlicher Nachweis ueber Umfang/Freistellung der Leitungsaufgaben"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "dienst_tourenplan"}
+              - {kind: dokument, target: "organigramm"}
+              - {kind: dokument, target: "stellenbeschreibung"}
+              - {kind: nachweis, target: "Leitungsumfang dokumentieren und Freistellung regeln"}
+
+  # QB5.3.5 — amtlich: "Erfolgen Planung, Durchfuehrung und Evaluation der
+  #   Pflegeprozesse fachgerecht?" (binaer) — objektiviert ueber das Vorhandensein
+  #   einer Verfahrensanweisung (Prozess) + Evaluationsbogen (Nachweis).
+  - item_code: "QB5.3.5"
+    questions:
+      - question_key: "pflegeprozess_vorgaben"
+        prompt: "Gibt es eine schriftliche Verfahrensanweisung zur Pflegeprozesssteuerung (Planung, Durchfuehrung, Evaluation) und wird ein Evaluations-/Verlaufsbogen genutzt?"
+        help_text: "Objektiver Anker: schriftliche SOP/Verfahrensanweisung fuer den Pflegeprozess und ein ausgefuellter Evaluationsbogen als Beleg. Beides zusammen = stark. Nur eins vorhanden = teil."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "vorgabe_und_beleg"
+            label: "SOP/Verfahrensanweisung und genutzter Evaluationsbogen vorhanden und belegt"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "SOP Pflegeprozess + Evaluationsbogen Beispiel in Mappe"}
+          - option_key: "vorgabe_ohne_beleg"
+            label: "Verfahrensanweisung vorhanden, aber kein ausgefuellter Evaluationsbogen als Beleg"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+              - {kind: nachweis, target: "Ausgefuellten Evaluationsbogen als Beleg ablegen"}
+          - option_key: "beleg_ohne_vorgabe"
+            label: "Evaluationen finden statt, aber keine schriftliche SOP/Verfahrensanweisung"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+              - {kind: nachweis, target: "SOP Pflegeprozess erstellen und hinterlegen"}
+          - option_key: "kein_nachweis_prozess"
+            label: "Weder Verfahrensanweisung noch Evaluationsbogen vorhanden"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "verfahrensanweisung_sop"}
+              - {kind: dokument, target: "massnahmen_evaluierungsbogen"}
+      - question_key: "pflegeprozess_rhythmus"
+        prompt: "In welchem Abstand werden Pflegeplanungen und -evaluationen systematisch ueberprueft?"
+        help_text: "Zeitanker fuer die Evaluation: kein gesetzlich fixes Intervall, aber ein dokumentierter Turnus (monatlich/quartalsweise) staerkt den Nachweis erheblich."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "monatlich"
+            label: "Monatliche Ueberpruefung, dokumentiert"
+            signal: "stark"
+            actions: []
+          - option_key: "quartalsweise"
+            label: "Quartalsweise Ueberpruefung, dokumentiert"
+            signal: "stark"
+            actions: []
+          - option_key: "anlassbezogen"
+            label: "Nur anlassbezogen (z. B. bei Zustandsveraenderung)"
+            signal: "teil"
+            actions:
+              - {kind: prozess, target: "Regelmaessigen Evaluations-Rhythmus im QM festlegen"}
+          - option_key: "nicht_festgelegt"
+            label: "Kein festgelegter Rhythmus"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: prozess, target: "Evaluationsturnus in Verfahrensanweisung Pflegeprozess aufnehmen"}
+
+  # QB5.3.6 — amtlich: "Ist die Dienstplanung am Pflegebedarf und an den
+  #   Qualifikationsanforderungen ausgerichtet?" (binaer) — objektiviert ueber
+  #   Dienst-/Tourenplan + Qualifikationsmatrix als nachweisbare Dokumente.
+  - item_code: "QB5.3.6"
+    questions:
+      - question_key: "dienstplan_qualifikation"
+        prompt: "Liegen Dienst-/Tourenplan und Qualifikationsmatrix vor, aus denen die bedarfs- und qualifikationsgerechte Einsatzplanung ablesbar ist?"
+        help_text: "Objektiver Anker: aktueller Dienstplan mit Qualifikations-Kennzeichnung (Fachkraft/Hilfskraft je Einsatz/Tour) und Qualifikationsmatrix. Beides zusammen = stark."
+        input_kind: "single"
+        required: true
+        options:
+          - option_key: "plan_und_matrix_vorhanden"
+            label: "Aktueller Dienstplan mit Qualifikations-Kennzeichnung und Qualifikationsmatrix vorhanden"
+            signal: "stark"
+            actions:
+              - {kind: nachweis, target: "Aktuellen Dienst-/Tourenplan + Qualifikationsmatrix in Mappe"}
+          - option_key: "plan_ohne_qualifikation"
+            label: "Dienstplan vorhanden, aber ohne Qualifikations-Kennzeichnung je Einsatz"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "qualifikationsmatrix"}
+              - {kind: nachweis, target: "Qualifikations-Zuordnung in Dienstplan erganzen"}
+          - option_key: "matrix_ohne_aktuellen_plan"
+            label: "Qualifikationsmatrix vorhanden, aber kein aktueller Dienstplan hinterlegt"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "dienst_tourenplan"}
+              - {kind: nachweis, target: "Aktuellen Dienstplan mit Qualifikationszuordnung ablegen"}
+          - option_key: "kein_nachweis_dienst"
+            label: "Weder Qualifikationsmatrix noch Dienstplan-Nachweis vorhanden"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "dienst_tourenplan"}
+              - {kind: dokument, target: "qualifikationsmatrix"}
+      - question_key: "dienstplan_aktualitaet"
+        prompt: "Wie aktuell ist der vorliegende Dienst-/Tourenplan?"
+        help_text: "Datums-Anker: Ein veralteter Plan schwaeacht den Nachweis erheblich."
+        input_kind: "single"
+        required: false
+        options:
+          - option_key: "aktuell_dieser_monat"
+            label: "Plan ist vom laufenden oder vorangehenden Monat (aktuell)"
+            signal: "stark"
+            actions: []
+          - option_key: "aelter_als_1_monat"
+            label: "Plan ist aelter als 1 Monat"
+            signal: "teil"
+            actions:
+              - {kind: dokument, target: "dienst_tourenplan"}
+              - {kind: nachweis, target: "Aktuellen Dienstplan erstellen und ablegen"}
+          - option_key: "kein_plan_vorhanden"
+            label: "Noch kein Dienst-/Tourenplan vorhanden"
+            signal: "offen"
+            is_default_nz: true
+            actions:
+              - {kind: dokument, target: "dienst_tourenplan"}

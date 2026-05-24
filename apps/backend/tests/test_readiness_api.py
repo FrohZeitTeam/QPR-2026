@@ -209,6 +209,17 @@ class TestGaps:
         assert body["total_gaps"] > 0
         assert "gaps_by_qb" in body
 
+    def test_gaps_excludes_freitext_qb4(self, seeded_client):
+        """Freitext-Items (QB4/1a) sind kein Bewertungsbereich → nie eine Lücke,
+        auch wenn unbeantwortet (behebt R3/R5/R9-Befund build_gaps freitext)."""
+        resp = seeded_client.post("/api/readiness/assessments", json={})
+        assessment_id = resp.json()["id"]
+        # Ohne jede Antwort dürfen freitext-Bereiche NICHT als Lücke erscheinen.
+        gaps = seeded_client.get(
+            f"/api/readiness/assessments/{assessment_id}/gaps"
+        ).json()
+        assert "QB4" not in gaps["gaps_by_qb"], "QB4 (freitext) fälschlich als Lücke gelistet"
+
     def test_gaps_no_erfuellt_in_gaps(self, seeded_client):
         """Erfüllte Items tauchen NICHT in der Lückenliste auf."""
         resp = seeded_client.post("/api/readiness/assessments", json={})
