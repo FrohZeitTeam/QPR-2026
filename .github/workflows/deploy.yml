@@ -38,10 +38,13 @@ jobs:
           RSYNC_RSH: "ssh -i /home/runner/.ssh/deploy_key -o IdentitiesOnly=yes"
         run: |
           DEST="$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_DIR"
-          rsync -az --exclude '__pycache__' --exclude '*.pyc' --exclude '.venv' --exclude '.pytest_cache' \
-            apps/backend/app/   "$DEST/apps/backend/app/"
-          rsync -az --exclude '__pycache__' --exclude '*.pyc' --exclude '.venv' --exclude '.pytest_cache' \
-            apps/backend/tests/ "$DEST/apps/backend/tests/"
+          # GESAMTES Backend syncen (app, migrations, seed, Dockerfile, entrypoint,
+          # requirements, alembic.ini). Vorher nur app/+tests/ → neue Migrationen
+          # (z. B. 0017_intake) und seed/ erreichten den Build-Context NIE → Intake-API 500.
+          # storage/ + .env + lokale DB ausgeschlossen (Server-Laufzeitdaten/Secrets).
+          rsync -az --exclude '__pycache__' --exclude '*.pyc' --exclude '.venv' \
+            --exclude '.pytest_cache' --exclude 'storage' --exclude '*.db' --exclude '.env' \
+            apps/backend/       "$DEST/apps/backend/"
           rsync -az --exclude 'node_modules' --exclude '.next' --exclude '.turbo' \
             apps/web/           "$DEST/apps/web/"
           # infra/prod ohne --delete: die nur auf dem Server liegende .env bleibt erhalten.
