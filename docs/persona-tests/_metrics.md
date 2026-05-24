@@ -6,3 +6,4 @@
 | Runde | Datum | Squad | n | happiness | usability | simplicity | aesthetics | task_success | recommend | %worth_80€ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 2026-05-23 | Design/Visuell | 2 | 3.5 | 4.0 | 3.5 | 3.0 | 4.0 | 7 | 100% |
+| 2 | 2026-05-24 | Onboarding&First-Run | 5 | 2.6 | 2.8 | 2.6 | 3.2 | 3.6 | 4.8 | 0% |

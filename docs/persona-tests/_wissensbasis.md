@@ -6,11 +6,11 @@
 > Dubletten). Ziel: QPR-2026 bis zum Produktions-Launch kontinuierlich verbessern.
 
 ## Steuerung
-- **Runde:** 1 abgeschlossen (2 Design-Tester, visuelle Prüfung) → nächste Runde: 2 (Squads à 5 Tester, stündlich)
+- **Runde:** 2 abgeschlossen (Squad Onboarding&First-Run, 5 Tester) → nächste Runde 3 (Level steigt auf 2)
 - **Sophistication-Level:** 1  (steigt alle 3 Runden um 1)
 - **Kohortengröße:** 5 Tester/Runde · **Kadenz:** stündlich (selbst-erneuernder Cron)
-- **Squad-Rotation (nächste Runde = Index 1):** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · 5 Wettbewerbs-Benchmark · 6 Neue Use-Cases/Marktsegmente · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
-- **Nächster Squad-Index:** 1
+- **Squad-Rotation (nächste Runde = Index 2):** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · 5 Wettbewerbs-Benchmark · 6 Neue Use-Cases/Marktsegmente · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
+- **Nächster Squad-Index:** 2
 
 ## HEART-Bewertungsrubrik (jeder Tester vergibt 1–5)
 `happiness` · `usability` (Nielsen) · `simplicity` · `aesthetics` (Vertrauen) · `task_success`. Plus `would_recommend` (0–10), `worth_80eur` (ja/nein). → docs/persona-tests/_metrics.md (Trend je Runde).
@@ -58,8 +58,35 @@ neue Use-Cases.
 - ⬜ (R1, visuell) Mappe-Deckblatt wirkt leer / „Word-97-Optik" → Deckblatt-Redesign (Logo/Wortmarke, klare Typo-Hierarchie).
 - ⬜ (R1) Dev-Sprache in Labels [P2]: „Selbsteinschätzungs-Fortschritt", „[ENTWURF]"-Titelpräfix, TrialBanner-„Support"-Wording → laienverständlicher formulieren.
 
+## Runde 2 — neue Befunde (Onboarding & First-Run, konsolidiert, 2026-05-24)
+
+**P1 — vorrangig beheben**
+- ⬜ **Report-PDF Heading-Artefakt** [×5, alle Tester] — Überschrift rendert als „Selbsteinschätzungs-Fortschritt%" / „…tü" / „…f00%": Prozentwert fehlt bzw. klebt ohne Leerzeichen an, Encoding-Artefakt variiert je Score. Score-unabhängig reproduzierbar (qlmanage @2000px). → `readiness_pdf.py`-Formatstring (`string-set`/Header). DRINGEND, da Kerndokument für MD.
+- ⬜ **Kein geführter First-Run nach Registrierung** [×2] — Kalt-Landing auf Dashboard (Lücken-Flut, rote Ampel), kein Welcome-Modal/Wizard/Erstkontakt-CTA. Hohes Absprung-Risiko, v.a. Level-1.
+- ⬜ **Report-PDF bei Sparse-Daten (<20 % beantwortet) nahezu blank** [×1] — Stats-Zeile + 80 % Weißraum, kein Gap-Überblick/Empfehlung; wirkt wie Bug. → Mindest-Content oder Report erst ab Schwelle.
+- ⬜ **/onboarding-Route Timeout bei authentifiziertem User** [×1] — Client-Guard wartet auf hängenden State-Fetch statt Redirect /dashboard.
+- ⬜ **Kein Datenschutz-/Impressum-Link + keine AGB-Checkbox auf Login/Onboarding** [×1] — DSGVO Art. 13; Anbieter (Fröhlich Dienste) beim Erstkontakt unsichtbar.
+- ⬜ **Preis (80 €/Mt) + 24-Monate-Mindestlaufzeit nicht im Onboarding** [×1] — erst tief im Konto; Abo-Fallen-Angst bei Skeptiker:innen.
+- ⬜ **1b: QB-Labels hartkodiert 1a** [×1] — `lib/qb-labels.ts` zeigt QB2 „Individuell vereinbarte Leistungen"/QB3 „Ärztlich verordnete Maßnahmen" auf 1b-Dashboard. → pruefteil-abhängige Label-Map/Catalog-Fetch.
+- ⬜ **1b: Mappe-Slots inhaltlich falsch** [×1] — `/api/mappe/slots` liefert für 1b QB4+QB5 (existieren im 1b-Katalog nicht), QB3 (QM/Hygiene) fehlt. → pruefteil-Filter in Slot-API.
+
+**P2**
+- ⬜ Mappe/Dokumente: leere Pflichtfelder (Adresse/Telefon als `[bitte im Org-Profil eintragen]`) [×3] — Onboarding Schritt 1 fragt Adresse/Tel nicht ab (IK inzwischen lokal ergänzt, noch nicht live); leer besser ausblenden.
+- ⬜ AVV-Banner: kein „Jetzt unterzeichnen"-CTA + keine Laiensprache („Art. 28 DSGVO" ohne Kontext) [×3] — Vertrauens-Killer beim Erstkontakt.
+- ⬜ 1b: Vorlagen-Bibliothek nicht pruefteil-gefiltert [×1] — klinische Templates (`hautbefund_verlaufsbogen`, `anleitungsplan_patient`) erscheinen 1b ungekennzeichnet.
+- ⬜ Risikoassessment-Bogen: Template-**Beschreibung** nennt noch „Dekubitus/Schmerz" [×1] — PDF-Inhalt ist gefixt, Katalog-Beschreibung nicht.
+- ⬜ Assessment-Titel immer `null` → „Assessment: –" im PDF [×2] — kein Benennungsfeld für parallele Checks.
+- ⬜ Gap-Liste ohne Erstnutzer-Priorisierung/Nudge [×1] (+ Readiness-CTA ohne Zeit-/Umfangsangabe) — Entscheidungslähmung.
+- ⬜ Konto-Tab „Organisation" nicht per Deep-Link (`?tab=organisation`) anspringbar [×1]; Stammdaten-Import unter falschem Tab „Recht & Daten" [×1].
+
+**P3**
+- ⬜ QB5 Ampel gelb + Score 0.0 bei 0 % (binär) — erwartet grau/n.a. [×1]; Dashboard-Kachel „0/15 ja" laienunverständlich [×1].
+- ⬜ Readiness-Check als „#21"/DB-ID im UI+PDF [×1]; §-Referenz-Inkonsistenz §36 vs. §71 Abs. 1a SGB XI [×1].
+- ⬜ Trial-Banner „an den Support wenden" ohne Kontakt-Link [×2]; `POST /assessments` idempotent ohne Feedback (200 statt 409) [×1].
+
 ## Offene Hypothesen / zu vertiefen
-- (wird von den Runden gefüllt)
+- First-Run ohne Guided Onboarding → Abbruchrate? A/B-Test Welcome-Modal vs. kein Modal.
+- Sparse-Report (<20 %): Mindest-Content (Gap-Top-10) ODER Report-Lock bis Schwelle — welches besser?
 
 ## Neue Use-Case-Ideen
-- (wird von den Runden gefüllt)
+- Mischbetrieb 1a + 1b in einer Einrichtung — getrennte Mappe-Struktur je Prüfteil nötig.
