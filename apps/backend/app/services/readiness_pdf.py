@@ -128,6 +128,8 @@ def build_report_pdf(
     pruefteil = org.pruefteil if org else "?"
 
     catalog_tree = checklist_repository.get_tree(db, assessment.version_id)
+    if org is not None:
+        catalog_tree = checklist_repository.filter_tree_for_org(catalog_tree, org)
     answers = readiness_repository.list_answers(db, org_id, assessment_id)
     answers_by_item_id = {a.item_id: a.status for a in answers}
     answers_map = {a.item_id: a for a in answers}

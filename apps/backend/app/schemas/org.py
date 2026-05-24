@@ -65,6 +65,10 @@ class OrgResponse(BaseModel):
     # Eigenes Logo hinterlegt? (Logo selbst über GET /api/org/logo, nicht hier — zu groß)
     has_logo: bool = False
 
+    # Leistungsspektrum-Flags (1a): Spezial-Prüfaspekte AKI/pHKP
+    offers_aki: bool = False
+    offers_phkp: bool = False
+
     # Trial / Demo
     trial_ends_at: datetime | None = None
     trial_active: bool = False
@@ -112,6 +116,8 @@ class OrgUpdateRequest(BaseModel):
     versorgungsgebiet: str | None = Field(default=None, max_length=500)
     leistungsspektrum: str | None = Field(default=None, max_length=1000)
     pflegesoftware: str | None = Field(default=None, max_length=255)
+    offers_aki: bool | None = None
+    offers_phkp: bool | None = None
 
 
 class MemberInviteRequest(BaseModel):

@@ -49,6 +49,30 @@ def list_versions(
     return q.order_by(ChecklistVersion.pruefteil, ChecklistVersion.id.desc()).all()
 
 
+# Spezial-Aspekte, die je nach Org-Leistungsspektrum ausgeblendet werden (nur 1a).
+_AKI_ASPECT = "QB3.2"     # außerklinische Intensivpflege
+_PHKP_ASPECT = "QB3.3"    # psychiatrische häusliche Krankenpflege
+
+
+def filter_tree_for_org(aspects: list[ChecklistAspect], org) -> list[ChecklistAspect]:
+    """Blendet Spezial-Aspekte (AKI/pHKP) aus, wenn der Dienst sie nicht anbietet.
+
+    Greift nur für Prüfteil 1a. Wird in Katalog-Anzeige UND Gaps/Scores genutzt,
+    damit nicht angebotene Spezialfragen nicht fälschlich als Lücke erscheinen.
+    """
+    if getattr(org, "pruefteil", "1a") != "1a":
+        return aspects
+    out = []
+    for a in aspects:
+        code = getattr(a, "aspect_code", "")
+        if code == _AKI_ASPECT and not getattr(org, "offers_aki", False):
+            continue
+        if code == _PHKP_ASPECT and not getattr(org, "offers_phkp", False):
+            continue
+        out.append(a)
+    return out
+
+
 def get_tree(db: Session, version_id: int) -> list[ChecklistAspect]:
     """Gibt alle Aspekte (sortiert) mit ihren Items für eine Version zurück.
 

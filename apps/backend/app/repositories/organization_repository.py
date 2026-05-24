@@ -52,6 +52,8 @@ _ORG_SIMPLE_FIELDS = (
     "traeger_name", "leitung_mobil", "stellv_leitung_name",
     "stellv_leitung_qualifikation", "hygiene_beauftragter", "qmb_name",
     "versorgungsgebiet", "leistungsspektrum", "pflegesoftware",
+    # Leistungsspektrum-Flags (Spezialaspekte)
+    "offers_aki", "offers_phkp",
 )
 
 

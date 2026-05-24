@@ -804,6 +804,8 @@ export default function KontoPage() {
   const [orgVersorgungsgebiet, setOrgVersorgungsgebiet] = useState("");
   const [orgLeistungsspektrum, setOrgLeistungsspektrum] = useState("");
   const [orgPflegesoftware, setOrgPflegesoftware] = useState("");
+  const [orgOffersAki, setOrgOffersAki] = useState(false);
+  const [orgOffersPhkp, setOrgOffersPhkp] = useState(false);
   const [orgIkNumber, setOrgIkNumber] = useState("");
   const [orgStreet, setOrgStreet] = useState("");
   const [orgPostalCode, setOrgPostalCode] = useState("");
@@ -862,6 +864,8 @@ export default function KontoPage() {
     setOrgVersorgungsgebiet(o.versorgungsgebiet ?? "");
     setOrgLeistungsspektrum(o.leistungsspektrum ?? "");
     setOrgPflegesoftware(o.pflegesoftware ?? "");
+    setOrgOffersAki(o.offers_aki ?? false);
+    setOrgOffersPhkp(o.offers_phkp ?? false);
     setOrgIkNumber(o.ik_number ?? "");
     setOrgStreet(o.street ?? "");
     setOrgPostalCode(o.postal_code ?? "");
@@ -937,6 +941,8 @@ export default function KontoPage() {
         versorgungsgebiet: orgVersorgungsgebiet || null,
         leistungsspektrum: orgLeistungsspektrum || null,
         pflegesoftware: orgPflegesoftware || null,
+        offers_aki: orgOffersAki,
+        offers_phkp: orgOffersPhkp,
         ik_number: orgIkNumber || null,
         street: orgStreet || null,
         postal_code: orgPostalCode || null,
@@ -1463,6 +1469,36 @@ export default function KontoPage() {
                   rows={2}
                   placeholder="z. B. Grundpflege, Behandlungspflege (HKP), Hauswirtschaft, §45b-Betreuung"
                 />
+
+                {org.pruefteil === "1a" && (
+                  <div className="rounded-lg border border-gray-200 p-3 space-y-2">
+                    <p className="text-sm font-medium text-gray-700">Spezialleistungen</p>
+                    <p className="text-xs text-gray-500">
+                      Steuert, ob die zugehörigen Spezial-Prüffragen (QB3) im Readiness-Check
+                      erscheinen. Die meisten Dienste lassen beides aus.
+                    </p>
+                    <label className="flex items-start gap-2 text-sm text-gray-800">
+                      <input
+                        type="checkbox"
+                        checked={orgOffersAki}
+                        onChange={(e) => setOrgOffersAki(e.target.checked)}
+                        disabled={!isInhaber}
+                        className="mt-0.5 h-4 w-4 rounded border-gray-300 text-cta focus:ring-cta"
+                      />
+                      <span>Wir bieten <strong>außerklinische Intensivpflege (AKI)</strong> an (§ 37c SGB V)</span>
+                    </label>
+                    <label className="flex items-start gap-2 text-sm text-gray-800">
+                      <input
+                        type="checkbox"
+                        checked={orgOffersPhkp}
+                        onChange={(e) => setOrgOffersPhkp(e.target.checked)}
+                        disabled={!isInhaber}
+                        className="mt-0.5 h-4 w-4 rounded border-gray-300 text-cta focus:ring-cta"
+                      />
+                      <span>Wir bieten <strong>psychiatrische häusliche Krankenpflege (pHKP)</strong> an</span>
+                    </label>
+                  </div>
+                )}
               </div>
             </div>
 

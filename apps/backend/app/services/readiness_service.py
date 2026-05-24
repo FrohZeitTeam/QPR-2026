@@ -183,6 +183,16 @@ def compute_scores(
     }
 
 
+def _filter_tree(db: Session, org_id: int, catalog_tree: list) -> list:
+    """Blendet nicht angebotene Spezial-Aspekte (AKI/pHKP) aus, damit sie nicht
+    als Lücke / im Score erscheinen (konsistent zur Katalog-Anzeige)."""
+    from app.repositories.organization_repository import get_organization_by_id
+    org = get_organization_by_id(db, org_id)
+    if org is None:
+        return catalog_tree
+    return checklist_repository.filter_tree_for_org(catalog_tree, org)
+
+
 def build_assessment_detail(
     db: Session,
     org_id: int,
@@ -197,6 +207,7 @@ def build_assessment_detail(
         return None
 
     catalog_tree = checklist_repository.get_tree(db, assessment.version_id)
+    catalog_tree = _filter_tree(db, org_id, catalog_tree)
     answers = readiness_repository.list_answers(db, org_id, assessment_id)
     answers_by_item_id = {a.item_id: a.status for a in answers}
 
@@ -222,6 +233,7 @@ def build_gaps(
         return None
 
     catalog_tree = checklist_repository.get_tree(db, assessment.version_id)
+    catalog_tree = _filter_tree(db, org_id, catalog_tree)
     answers = readiness_repository.list_answers(db, org_id, assessment_id)
     answers_by_item_id = {a.item_id: a.status for a in answers}
     answers_map = {a.item_id: a for a in answers}

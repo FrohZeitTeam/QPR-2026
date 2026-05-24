@@ -28,6 +28,11 @@ class Organization(Base):
     # Eigenes Logo als Data-URL (data:image/...;base64,…) für generierte PDFs.
     logo_data_url: Mapped[str | None] = mapped_column(Text, nullable=True)
 
+    # Leistungsspektrum-Flags (1a): blenden Spezial-Prüfaspekte ein/aus.
+    # Default False → die meisten Dienste sehen QB3.2 (AKI)/QB3.3 (pHKP) NICHT.
+    offers_aki: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    offers_phkp: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+
     # ── Erweiterte Stammdaten ────────────────────────────────────────────────
     legal_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
     rechtsform: Mapped[str | None] = mapped_column(String(100), nullable=True)

@@ -68,6 +68,8 @@ export interface Org {
   pflegesoftware: string | null;
   avv_accepted: boolean;
   has_logo?: boolean;
+  offers_aki?: boolean;
+  offers_phkp?: boolean;
   lifecycle_opt_out?: boolean;
   // Demo/Trial fields (Backend v3 — defensive: may be absent)
   trial_ends_at?: string | null;
@@ -117,6 +119,8 @@ export interface OrgUpdateRequest {
   versorgungsgebiet?: string | null;
   leistungsspektrum?: string | null;
   pflegesoftware?: string | null;
+  offers_aki?: boolean;
+  offers_phkp?: boolean;
 }
 
 // ─── Stammdaten-Import (Pflegesoftware) ───────────────────────────────────────

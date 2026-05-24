@@ -18,10 +18,13 @@ router = APIRouter(prefix="/api/catalog", tags=["catalog"])
 
 
 def _build_tree_response(
-    db: Session, version_id: int
+    db: Session, version_id: int, org=None
 ) -> tuple[CatalogTreeResponse, object]:
-    """Hilfsfunktion: Baut CatalogTreeResponse aus version_id."""
-    from app.repositories.checklist_repository import get_tree, count_items
+    """Hilfsfunktion: Baut CatalogTreeResponse aus version_id.
+
+    Mit `org` werden nicht angebotene Spezial-Aspekte (AKI/pHKP) ausgeblendet.
+    """
+    from app.repositories.checklist_repository import get_tree, filter_tree_for_org
     from app.models.checklist import ChecklistVersion
 
     cv = db.get(ChecklistVersion, version_id)
@@ -29,7 +32,9 @@ def _build_tree_response(
         raise HTTPException(status_code=404, detail="Katalogversion nicht gefunden")
 
     aspects_raw = get_tree(db, version_id)
-    total = count_items(db, version_id)
+    if org is not None:
+        aspects_raw = filter_tree_for_org(aspects_raw, org)
+    total = sum(len(a._items) for a in aspects_raw)
 
     aspects_resp = []
     for aspect in aspects_raw:
@@ -90,7 +95,7 @@ def get_active_catalog(
             detail=f"Keine aktive Katalogversion für Prüfteil {org.pruefteil}",
         )
 
-    return _build_tree_response(db, cv.id)
+    return _build_tree_response(db, cv.id, org=org)
 
 
 @router.get("/versions", response_model=list[CatalogVersionMeta])
