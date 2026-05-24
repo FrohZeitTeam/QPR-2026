@@ -280,7 +280,7 @@ function TemplateActionItem({ template, assessmentId, answerId, existingDoc, onG
             <DocStatusBadge status={doc.status} />
           </div>
           {!isReleased && (
-            <p>Bitte fachlich prüfen und freigeben. „Neu erzeugen" ersetzt diesen Entwurf.</p>
+            <p>Vorstrukturiertes Gerüst — bitte mit Ihren konkreten Angaben befüllen, fachlich prüfen und freigeben. „Neu erzeugen" ersetzt diesen Entwurf.</p>
           )}
           <div className="flex flex-wrap items-center gap-3 mt-0.5">
             <button

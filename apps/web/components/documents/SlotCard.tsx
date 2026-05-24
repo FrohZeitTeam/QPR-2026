@@ -189,7 +189,7 @@ export function SlotCard({ slot, onChanged }: SlotCardProps) {
             <div className="mt-2"><Alert tone="error">{genError}</Alert></div>
           )}
           {genSuccess && (
-            <div className="mt-2"><Alert tone="success">Entwurf erzeugt und dem Slot zugeordnet.</Alert></div>
+            <div className="mt-2"><Alert tone="success">Entwurf erzeugt und dem Slot zugeordnet. Vorstrukturiertes Gerüst — bitte mit Ihren konkreten Angaben befüllen, fachlich prüfen und freigeben.</Alert></div>
           )}
 
           {/* Inline-Upload an diesen Slot gebunden */}

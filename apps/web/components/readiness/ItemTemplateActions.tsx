@@ -289,8 +289,9 @@ function TemplateItem({ template, assessmentId, answerId, existingDoc, onGenerat
           </div>
           {!isReleased && (
             <p className="text-green-700">
-              Bitte fachlich prüfen und freigeben (ENTWURF). „Neu erzeugen"
-              ersetzt diesen Entwurf.
+              Das ist ein vorstrukturiertes Gerüst mit Ihren Einrichtungsdaten — bitte mit
+              Ihren konkreten Angaben befüllen, fachlich prüfen und freigeben (ENTWURF).
+              „Neu erzeugen" ersetzt diesen Entwurf.
             </p>
           )}
           <div className="flex flex-wrap items-center gap-3 pt-0.5">
