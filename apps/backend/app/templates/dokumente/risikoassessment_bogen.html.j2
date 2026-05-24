@@ -13,11 +13,20 @@
      validierte Skalen sind <strong>hilfreich, aber nicht zwingend Prüfgegenstand</strong>; ein
      fehlendes formales Assessment ist für sich genommen kein Defizit, solange ein offenkundiges
      Risiko erfasst und bedient wird.</div>
+  {% if pruefteil == "1b" %}
+  <div class="hint-box hint-box--info"><strong>Hinweis zur Anwendung (Betreuungsdienst):</strong>
+     Erfasst werden die im Betreuungsalltag <strong>beobachtbaren</strong> Risiken. Klinische
+     Pflege-Skalen (z. B. Braden, Norton, MNA) sind für ambulante Betreuungsdienste nach § 36
+     SGB XI <strong>nicht erforderlich</strong> – maßgeblich ist die alltagsnahe Beobachtung und
+     die Weitergabe von Auffälligkeiten an Angehörige bzw. den zuständigen Pflegedienst/Arzt.
+     Eine erneute Einschätzung erfolgt anlassbezogen sowie in festgelegten Intervallen.</div>
+  {% else %}
   <div class="hint-box hint-box--info"><strong>Hinweis zur Anwendung:</strong> Pro Risikobereich
      kann ein einrichtungsspezifisch festgelegtes, validiertes Einschätzungsinstrument zur
      Strukturierung eingesetzt werden. Die unten genannten Skalen sind Beispiele zur Auswahl
      — das tatsächlich eingesetzte Instrument ist anzukreuzen bzw. einzutragen. Eine erneute
      Einschätzung erfolgt anlassbezogen sowie in festgelegten Intervallen.</div>
+  {% endif %}
 </section>
 
 <section>
@@ -31,6 +40,62 @@
   </table>
 </section>
 
+{% if pruefteil == "1b" %}
+<section class="no-break">
+  <h2>3. Sturz-/Mobilitätsrisiko (Beobachtung im Alltag)</h2>
+  <p>Beobachtungsbasiert – ohne klinische Skala. Zutreffendes ankreuzen:</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Datum der Beobachtung</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+      <tr><td>Beobachtete Anzeichen</td><td>☐ unsicheres Gangbild&nbsp; ☐ Stolperfallen in der Wohnung&nbsp; ☐ Hilfsmittel nicht/falsch genutzt&nbsp; ☐ frühere Stürze bekannt</td></tr>
+      <tr><td>Einschätzung</td><td>Risiko: ☐ kein&nbsp; ☐ niedrig&nbsp; ☐ mittel&nbsp; ☐ hoch</td></tr>
+      <tr><td>Maßnahmen / Weitergabe</td><td class="doc-meta__placeholder fill-line">______________________________<br>(z. B. Hinweis an Angehörige / Pflegedienst / Arzt)</td></tr>
+      <tr><td>Handzeichen</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>4. Orientierung / Hinlauf- („Weglauf-")tendenz</h2>
+  <p>Bei kognitiven Einschränkungen – beobachtungsbasiert:</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Datum der Beobachtung</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+      <tr><td>Beobachtete Anzeichen</td><td>☐ zeitliche/örtliche Desorientierung&nbsp; ☐ Verlassen der Wohnung ohne Ziel&nbsp; ☐ Verkennen von Personen/Situationen</td></tr>
+      <tr><td>Einschätzung</td><td>Risiko: ☐ kein&nbsp; ☐ niedrig&nbsp; ☐ mittel&nbsp; ☐ hoch</td></tr>
+      <tr><td>Maßnahmen / Weitergabe</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+      <tr><td>Handzeichen</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>5. Ernährungs-/Flüssigkeitssituation im Alltag</h2>
+  <p>Alltagsnahe Beobachtung – <strong>ohne</strong> BMI-/MNA-Erhebung:</p>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Datum der Beobachtung</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+      <tr><td>Beobachtete Anzeichen</td><td>☐ wenig/kein Appetit&nbsp; ☐ trinkt sichtbar zu wenig&nbsp; ☐ verdorbene Lebensmittel im Haushalt&nbsp; ☐ Einkauf/Zubereitung nicht möglich</td></tr>
+      <tr><td>Einschätzung</td><td>Auffälligkeit: ☐ keine&nbsp; ☐ leicht&nbsp; ☐ deutlich</td></tr>
+      <tr><td>Maßnahmen / Weitergabe</td><td class="doc-meta__placeholder fill-line">______________________________<br>(z. B. Essen auf Rädern, Hinweis an Angehörige/Pflegedienst)</td></tr>
+      <tr><td>Handzeichen</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>6. Wohnumfeld / Selbstversorgung / Verwahrlosung</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Datum der Beobachtung</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+      <tr><td>Beobachtete Anzeichen</td><td>☐ stark vernachlässigte Wohnung/Hygiene&nbsp; ☐ Heizung/Strom/Wasser-Probleme&nbsp; ☐ Brandgefahr (Herd, Rauchen)&nbsp; ☐ Selbst-/Fremdgefährdung</td></tr>
+      <tr><td>Einschätzung</td><td>Risiko: ☐ kein&nbsp; ☐ niedrig&nbsp; ☐ mittel&nbsp; ☐ hoch</td></tr>
+      <tr><td>Maßnahmen / Weitergabe</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+      <tr><td>Handzeichen</td><td class="doc-meta__placeholder fill-line">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+{% else %}
 <section class="no-break">
   <h2>3. Sturzrisiko</h2>
   <p>Eingesetztes Instrument: ☐ STRATIFY&nbsp;&nbsp; ☐ Morse Fall Scale&nbsp;&nbsp;
@@ -89,6 +154,7 @@
     </tbody>
   </table>
 </section>
+{% endif %}
 
 <section class="no-break">
   <h2>7. Weitere / offenkundige Risiken</h2>
@@ -111,7 +177,11 @@
   <ul class="ref-list">
     <li><span class="ref-id">QPR</span><span>QB1 Aspekt 1.2 – Erfassung von und Reaktion auf Risiken und Gefahren</span></li>
     <li><span class="ref-id">Intern</span><span>Pflege-/Betreuungsplanung, Verfahrensregelung Risikoassessment</span></li>
+    {% if pruefteil == "1b" %}
+    <li><span class="ref-id">Intern</span><span>Verfahren zur Weitergabe von Auffälligkeiten an Angehörige / Pflegedienst / Arzt</span></li>
+    {% else %}
     <li><span class="ref-id">Leitlinie</span><span>Expertenstandards des DNQP (Sturz, Dekubitus, Ernährung, Schmerz)</span></li>
+    {% endif %}
   </ul>
 </section>
 {% endblock %}

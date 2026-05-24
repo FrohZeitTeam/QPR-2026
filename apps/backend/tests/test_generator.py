@@ -140,3 +140,27 @@ def test_all_registry_templates_render(tdef, pruefteil):
     )
     pdf = dg.render_pdf(tdef, ctx)
     assert pdf[:5] == b"%PDF-", f"{tdef.id} ({pruefteil}) rendert kein gültiges PDF"
+
+
+def test_risikoassessment_1b_ohne_klinische_skalen():
+    """1b (Betreuungsdienst) darf keine klinischen Pflege-Skalen enthalten; 1a schon."""
+    from app.services import document_generator as dg
+
+    tdef = dg.get_template("risikoassessment_bogen")
+    # Tatsächliche Skalen-NUTZUNG (nicht die erklärende Negativ-Erwähnung im Hinweis).
+    klinische_nutzung = (
+        "Dekubitusrisiko", "Eingesetztes Instrument", "Gewicht / BMI",
+        "Mangelernährung", "Schmerzintensität",
+    )
+
+    html_1a = dg._env.get_template(tdef.template).render(
+        **dg._build_context(_FakeOrg("1a"), tdef, {"jahr": "2026"})
+    )
+    html_1b = dg._env.get_template(tdef.template).render(
+        **dg._build_context(_FakeOrg("1b"), tdef, {"jahr": "2026"})
+    )
+    assert any(k in html_1a for k in klinische_nutzung), "1a sollte klinische Skalen nutzen"
+    for k in klinische_nutzung:
+        assert k not in html_1b, f"1b nutzt klinisches Instrument '{k}'"
+    assert "Betreuungsdienst" in html_1b
+    assert "Beobachtung im Alltag" in html_1b
