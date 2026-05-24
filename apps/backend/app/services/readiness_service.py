@@ -57,6 +57,15 @@ def compute_scores(
 ) -> dict[str, Any]:
     """Berechnet QB-Scores und Gesamt-Score.
 
+    WICHTIG — Vertrag „score" (#2/K2): ``score`` (je QB wie gesamt) ist der
+    **Bearbeitungsstand** = Anteil beantworteter bewertbarer Items, KEINE
+    Qualitätsnote. Er ist bewusst UNABHÄNGIG von der ``ampel``: ein vollständig
+    beantworteter Bereich kann ``score == 1.0`` UND ``ampel == "rot"`` haben
+    (alle Fragen beantwortet, inhaltlich aber C/D). Das ist gewollt — NICHT zu
+    einer gewichteten „Note" umbauen (die amtliche QPR kennt keine Aggregation;
+    eine erfundene Gewichtung wäre irreführend und nicht abnahmefähig). Die UI
+    labelt ``score`` daher überall als „Bearbeitungsstand – keine Qualitätsnote".
+
     Args:
         catalog_tree:       Liste von Aspekt-Objekten (mit ._items Attribut).
         answers_by_item_id: Mapping item_id → status-String.

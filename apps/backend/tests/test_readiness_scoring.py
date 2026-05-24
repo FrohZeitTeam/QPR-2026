@@ -77,6 +77,21 @@ def test_nothing_answered_is_neutral_not_gelb():
     assert res["qb_scores"]["QB1"]["ampel"] == "n/a"
 
 
+def test_score_is_processing_progress_not_quality():
+    """Vertrag (#2/K2): score = Bearbeitungsstand, NICHT Qualität — und unabhängig
+    von der Ampel. Ein vollständig beantworteter QB mit lauter C ist score==1.0
+    UND ampel=='rot'. Dieser Test hält die Entscheidung fest: NICHT zu einer
+    gewichteten Note umbauen (sonst würde 1.0 fälschlich „gut" suggerieren)."""
+    tree = [_aspect("QB1", [_item(1), _item(2)])]
+    res = compute_scores(tree, {1: "C", 2: "C"})  # alles beantwortet, alles C
+    qb = res["qb_scores"]["QB1"]
+    assert qb["score"] == 1.0          # Bearbeitungsstand = 100 % …
+    assert qb["worst"] == "C"
+    assert qb["ampel"] == "rot"        # … aber qualitativ Handlungsbedarf
+    assert res["overall_score"] == 1.0
+    assert res["overall_ampel"] == "rot"
+
+
 def test_entfaellt_excluded_from_assessable():
     tree = [_aspect("QB1", [_item(1), _item(2), _item(3)])]
     res = compute_scores(tree, {1: "A", 2: "entfaellt", 3: "entfaellt"})
