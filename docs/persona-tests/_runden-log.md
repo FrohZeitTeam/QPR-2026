@@ -8,3 +8,4 @@
 | 2026-05-24 | 4 | 2 | Dokumente/Mappe-Qualität (QMB/Design/Power/1b/AKI) | 6 P1 + ~6 P2/P3 | Mappe nicht navigierbar (kein TOC-Seitenzahl/Bookmarks) + stiller Overwrite=Datenverlust |
 | 2026-05-24 | 5 | 2 | Mobile/Barrierefreiheit/WCAG (+ Fragen-Design-Querschnitt) | ~7 P1 + viele P2/P3 | Readiness-Wizard mobil: QB3–5 hinter Viewport; WCAG-Ampelkontrast <4.5:1; alle 5 bestätigen Redesign-These |
 | 2026-05-24 | 6 | 2 | Wettbewerbs-Benchmark (orgavision/MediFox/Vivendi/Vorlagenpaket/Markt) | ~5 P1 + ~6 P2/P3 | USP bestätigt (einziger MD-QPR-Standalone); Report-PDF leer ×9 = Top-Defekt; NPS 6.0 (Höchstwert) |
+| 2026-05-24 | 7 | 3 | Neue Use-Cases (Tagespflege/Intensiv-WG/Hospiz/Träger/Verband) | strategisch | Report-PDF-Fix bestätigt; neue Segmente: Tagespflege(~3200)/Palliativ(~300)/AKI-Spezial/Träger-Tier/Verband-Mengenlizenz |

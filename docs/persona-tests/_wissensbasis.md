@@ -6,11 +6,11 @@
 > Dubletten). Ziel: QPR-2026 bis zum Produktions-Launch kontinuierlich verbessern.
 
 ## Steuerung
-- **Runde:** 6 abgeschlossen (Squad Wettbewerbs-Benchmark — 5 Tester: Weber R6-2, Reuter R6-3, Fischer R6-4, Osei R6-5, Lang R6-1) → nächste Runde 7
-- **Sophistication-Level:** 3  (steigt alle 3 Runden um 1 → Runde 7 = Level 3)
+- **Runde:** 7 abgeschlossen (Squad Neue Use-Cases/Marktsegmente — R7-5 Reimann/Verband) → nächste Runde 8
+- **Sophistication-Level:** 4  (Level 4 ab Runde 7)
 - **Kohortengröße:** 5 Tester/Runde · **Kadenz:** stündlich (selbst-erneuernder Cron)
-- **Squad-Rotation:** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · 5 Wettbewerbs-Benchmark · **6 Neue Use-Cases/Marktsegmente** · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
-- **Nächster Squad-Index:** 6 (Runde 7)
+- **Squad-Rotation:** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · 5 Wettbewerbs-Benchmark · 6 Neue Use-Cases/Marktsegmente · **7 Emotion/Trust/Conversion** · 8 Performance/Robustheit
+- **Nächster Squad-Index:** 7 (Runde 8)
 
 ## HEART-Bewertungsrubrik (jeder Tester vergibt 1–5)
 `happiness` · `usability` (Nielsen) · `simplicity` · `aesthetics` (Vertrauen) · `task_success`. Plus `would_recommend` (0–10), `worth_80eur` (ja/nein). → docs/persona-tests/_metrics.md (Trend je Runde).
@@ -45,7 +45,7 @@ neue Use-Cases.
 - ✅ (R1, visuell) PDF-Fußzeile: „Seite X von Y" brach senkrecht um (`width:100%` links quetschte Margin-Boxen) → ausgewogene Drittel + `nowrap`.
 
 ### Offen (P2-Backlog — Tester dürfen Belege/Details/Priorität schärfen, nicht nur wiederholen)
-- ⬜ Kein Multi-Standort/Gruppen-Tier (Trägerebene, Cross-Org-Reporting, Konzept-Sharing). *(größeres Feature — vor Umsetzung mit Inhaber abstimmen)*
+- ⬜ **Kein Multi-Standort/Gruppen-Tier** [strukturell, R7-4 Hansen visuell+API bestätigt] — kein `parent_org_id` im DB-Schema, kein Org-Switch-Endpoint, kein Cross-Org-Assessment-Zugriff (`?all=true` und `?org_id=N` liefern nur eigene Org), kein Verbund-Dashboard. `traeger_name` ist nur Textfeld ohne DB-Relation. Träger-Use-Case = 0 % abgedeckt. Anforderungs-Konzept in R7-4-Bericht. *(DB-Migration + neues Tier nötig, vor Träger-Akquise abstimmen)*
 - ✅ IK-Nummer jetzt im Onboarding (Schritt 1, optional) → fließt in PDFs/Mappe.
 - ⬜ Demo-/Trial-PDFs RC4-verschlüsselt → bewusste Conversion-Schranke im kostenlosen Tier (kein Bug); im Trial besteht Vollzugang.
 - ✅ AKI-Aufnahmedoku (Beatmungsparameter/Weaning-SBT/Sekretmgmt/Schweigepflicht) + pHKP 3-stufiger Krisenplan vertieft. *(weitere AKI/pHKP-Vorlagen ggf. später)*
@@ -148,7 +148,7 @@ neue Use-Cases.
 - ⬜ **Stiller Overwrite = Datenverlust** [Krüger] — erneutes `POST /generator/generate` auf dasselbe Template löscht das Vorgänger-Dokument ohne Warnung/Versionierung (alte ID → 404); `versioning`-Capability im Trial aktiv aber ungenutzt. Reproduzierbar über alle Templates.
 - ⬜ **1b Mappe-Deckblatt falsche Rechtsgrundlage** [Fischer, visuell] — Deckblatt trägt „§ 71 Abs. 1a SGB XI" statt „§ 36 SGB XI"; jede 1b-Mappe falsch beschriftet, beim MD sofort auffällig. → Deckblatt pruefteil-abhängig.
 - ⬜ **1b: 1a-Klinik-Dokumente nicht blockiert** [Fischer, visuell] — `fem_dokumentation` (QB4, in 1b inexistent) erzeugbar, landet in Mappe unter QB2; Hautbefund mit DNQP-Dekubitusprophylaxe verstärkt 1a-Kontamination. → Generator-pruefteil-Filter (vgl. R2/R3-Befund, jetzt mit Mappe-Beleg).
-- ⬜ **AKI/pHKP-Dokumente ohne dedizierten Mappe-Slot** [Brandt, visuell] — alle 5 Spezial-Dokumente fallen in Catch-All `qb3.aerztl_verordnungen`; Mappe-Checkliste listet keine AKI/pHKP-Pflichtbelege (Beatmungsprotokolle, HKP-RL 27a, Gerätewartung) → falsche Vollständigkeits-Sicherheit.
+- ⬜ **AKI/pHKP-Dokumente ohne dedizierten Mappe-Slot** [Brandt R4, Kessler R7-2, ×2] — alle 6 AKI/pHKP-Templates (`slot_key=null`) fallen in Catch-All `qb3.aerztl_verordnungen`; Mappe-Checkliste listet keine AKI-Pflichtbelege (§132l-Vertrag, Beatmungsprotokoll, Gerätewartung/MPBetreibV, Weaningpotenzial-Nachweis) → Vollständigkeitsprüfung für AKI-Dienst faktisch unmöglich. → Dedizierte Slots: `qb3.aki_aufnahme`, `qb3.aki_risikoplan`, `qb3.aki_beatmungsprotokoll` (Upload), `qb3.phkp_aufnahme`, `qb3.phkp_krisenplan`.
 - ⬜ **Deploy-Stau (bestätigt durch 2 Tester)** [Bergmann+Brandt] — Live: IK/Adresse leer (`[bitte im Org-Profil eintragen]`) auf Deckblatt/Headern; AKI-Aufnahmedoku live noch dünn (kein SBT/Sekretmgmt/Schweigepflicht). Fixes liegen committet auf `feat/qpr-mvp`. → **Deploy.**
 
 **P2**
@@ -177,7 +177,7 @@ neue Use-Cases.
 **P2**
 - ⬜ **QB-Navigation ohne URL-Sync** [Renner+Osei, visuell] — `/readiness/[id]/qb/[key]` → 404, `?qb=QB5` ignoriert (kein `useSearchParams`), Browser-Back bricht Wizard-Kontext. → `useSearchParams` + `router.replace` beim QB-Wechsel.
 - ⬜ **`POST /assessments` still idempotent + kein Rename** [Lang+Renner] — bestehendes aktives Assessment → 200 mit altem (null-)Titel, neuer Titel ignoriert, kein PATCH-Rename (405). Berater-Workflow „Check benennen" bricht lautlos.
-- ⬜ **Kein CSV/XLSX-Gap-Export** [Lang] — `/gaps.csv` → 404; Gap-Liste unpriorisiert (kein D>C>B-Sort). Beraterinnen brauchen Excel-Arbeitsgrundlage.
+- ✅ **Gap-CSV-Export** [R7-4 Hansen] — `GET /api/readiness/assessments/{token}/gaps.csv` → HTTP 200, korrektes CSV (QB; Aspekt-Code; Aspekt; Prüfpunkt; Frage; Status; Negative Folgen; Nachweis/Beleg; Notiz). War in R3/R5/R6 als 404 gemeldet, jetzt deployed. Schärfung: für Träger-Workflow fehlt Standort-Spalte (für Multi-Org-Phase).
 - ⬜ **QB2 auftragsabhängige ~25 Items als Schein-Lücken** [Wolf] — kein Filter-UI/Batch-`entfaellt`, `filter_hinweis=None`. → Leistungsbereich-Auswahl beim QB2-Einstieg.
 - ⬜ **Report-PDF Seite 1 weitgehend leer (56–91 % Abdeckung)** [Wolf+Osei] — nach Stats-Zeile 70–80 % Weißraum; QB-Ampeltabelle/Top-Lücken erst S.2. → QB-Ampeltabelle + Top-5 (D zuerst) auf S.1.
 - ⬜ **QB3.1.1 Helptext irreführend** [Wolf] — nennt „31 HKP-Maßnahmen (3.1.1–3.1.31)", Katalog hat 4 Items. → „gemeinsamer Prüfkern für alle 31 HKP-RL-Maßnahmen".
@@ -398,3 +398,72 @@ neue Use-Cases.
 - MediFox/Vivendi-Stammdaten-Import (echter Spalten-Profil) als schnelles Conversion-Feature: beseitigt Doppeleingabe, entfernt leere Deckblatt-Platzhalter.
 - Berater-Lizenz-Tier: 1 Account, N Kunden-Orgs, Übersichts-Dashboard → neues Marktsegment (Pflegeberatung, QMB-Dienstleister).
 - Anonymisiertes Benchmarking (Peergroup-Vergleich) → Differenzierungsmerkmal vs. Vorlagenpakete.
+- **SAPV/Palliativpflege — ca. 300 Dienste DE [R7-3 Engel]:** Erschließbar ohne eigenen pruefteil. Benötigt: 3 neue Katalog-Aspekte (Symptomkontrolle, Advance Care Planning, Trauerbegleitung) + 4 Templates (Symptomkontrollbogen, Finalphase-Protokoll, Mundpflege, Trauerprotokoll) + QB2.10-Filter für Palliativsituation. Aufwand: 2–3 Wochen.
+- **Tagespflege (teilstationär) — ca. 3.200 Einrichtungen DE [R7-1 Sommer]:** Eigener QPR teilstationär (§41 SGB XI), separates MD-Prüfinstrument. Kein Überlapp mit QB3 (HKP). QB5+QB4 zu ~70 % übertragbar. Aufwand für pruefteil=„tp": 6–10 Wochen. Kurzfristig: Warnhinweis im Onboarding dass QPR-2026 nicht für Tagespflege ausgelegt ist.
+- **Verbände/Genossenschaften (B2B2B) [R7-5 Reimann]:** Marktpotenzial erheblich (Bundesverbände, Caritas-/AWO-/DRK-Kreisverbände, Landesverbände mit je 50–500 Mitgliedsdiensten). Kritischer Pfad: Reseller-Tier (1 Admin, N Sub-Orgs), Mengenlizenz-Staffel, White-Label-Logo auf Mappe/Report. Cross-Org-Reporting (QB-Verteilung je Verband) als Peergroup-Feature. Aufwand Reseller-MVP: 4–6 Wochen.
+
+## Runde 7 — neue Befunde (Neue Use-Cases/Marktsegmente, Sommer R7-1, 2026-05-24)
+
+**Kontext:** Greta Sommer, Inhaberin Tagespflege Sonnenhof (18 Plätze, Demenz-Schwerpunkt). Testet ob QPR-2026 für teilstationäre Einrichtungen nutzbar ist. HEART: 3/3/4/3/2. would_recommend=4/10, worth_80eur=nein (für Tagespflege), ja (für ambulant wenn Bugs behoben).
+
+**P0-konzeptuell — Tagespflege nicht kompatibel (neu)**
+- ⬜ **Kein pruefteil „Tagespflege" — falscher Rechtsrahmen ab Onboarding** [Sommer, NEU] — Tagespflege-Inhaberin wählt zwangsweise pruefteil=1a. Deckblatt: „§ 71 Abs. 1 SGB XI" (ambulant). QPR teilstationär (§ 41 SGB XI) ist ein eigenes MDS-Instrument mit anderem Prüfkatalog, anderer Stichprobe, anderen Dokumentenerwartungen. Kein Mapping möglich. → Kurzfristig: Onboarding-Warnhinweis. Mittelfristig: pruefteil=„tp" mit QPR-teilstationär-Katalog (~50–60 Items, ~25 Mappe-Slots, ~15–20 Vorlagen).
+- ⬜ **QB3 (HKP §132a SGB V) strukturell nicht auf Tagespflege anwendbar** [Sommer, NEU] — 4 QB3-Items (HKP-Verordnungserfüllung, §132a SGB V, 31 Maßnahmen) + 6 ambulant-klinische Mappe-Slots (Sturzprotokoll, Wunddoku, Behandlungspflege-LN, Arzt-Verordnungsblatt, Blutzuckerprotokoll, Medikamentenplan). Tagespflege erbringt keine HKP. Struktur macht Items für Tagespflege schlicht unsinnig.
+- ⬜ **QM-Handbuch-Vorlage referenziert §§112-114 statt §41 SGB XI für Tagespflege** [Sommer, visuell, NEU] — Generierter Text nennt ambulante Rechtsgrundlagen. Templates kennen kein pruefteil. Beleg: doc138.png.
+
+**Schärfungen**
+- ⬜ **IK/Adresse Placeholder** [Sommer, ×6 kumuliert R2/R4/R5/R6/R7] — weiterhin leer. Prio: P1.
+- ⬜ **Report-PDF Seite 1: QB-Überblick** [Sommer, ×1 positiv] — Bei diesem Testlauf mit 56/69 beantworteten Items erstmals QB-Ampeltabelle + Top-Lücken auf Seite 1 sichtbar. Möglicherweise behoben — bei sparse Data (<50%) weiter zu prüfen.
+- ⬜ **QB5.3.4 „genügend Zeit" normativ undefiniert** [Sommer/Nowak/Aydin/Fischer, ×4 Tester] — Reformulierung dringend: „Ist zeitlicher Umfang der Leitungsaufgaben in Stellenbeschreibung geregelt?" + nein → CTA „Stellenbeschreibung erzeugen".
+
+**Positiv (erstmalig bestätigt)**
+- ✅ **(möglicherweise) Report-PDF Seite 1 verbessert** — QB-Ampeltabelle auf Seite 1 sichtbar [Sommer, prüfen ob bei <50% auch so]. Bitte bei nächstem sparse-Assessment verifizieren.
+- CSV-Gap-Export `/gaps.csv` → funktioniert sauber (QB, Aspekt, Item, Status, Nachweis-Hinweis, Notiz).
+
+---
+
+## Runde 7 — neue Befunde (Neue Use-Cases/Marktsegmente, Engel R7-3 Palliativ/Hospiz, 2026-05-24)
+
+**Kontext:** Ruth Engel, Koordinatorin Palliativpflege Lichtblick (SAPV-nah). Prüft Palliativ-/Hospiz-Eignung. HEART: 3/4/3/4/3. would_recommend=5/10, worth_80eur=nein (fehlende Palliativ-Spezifika).
+
+**P2 — neu (Use-Case/Marktsegment)**
+- ⬜ **QB2.10 (Selbstpflegekompetenz) strukturell nicht anwendbar in Palliativsituationen — erzeugt Schein-Lücken** [Engel, R7-3] — Alle 5 QB2.10-Items (Anleitungsplan, Methoden, Kompetenzentwicklung) sind im terminalen Stadium nicht indiziert. Korrekte C/entfällt-Antworten erscheinen im Dashboard als „Dringendste Lücken" — MD-Gutachter würde Sonderfall kennen, QPR-Nutzer nicht. → Filter-Option „Palliativsituation: QB2.10 entfällt" ODER erklärender Hinweistext in Ampel/Report. [neu]
+- ⬜ **Kein Symptomkontroll-Assessment-Aspekt im Katalog** [Engel, R7-3] — Schmerz, Dyspnoe, Übelkeit, Angst sind die vier Hauptsymptome der Palliativpflege (S3-Leitlinie). QB1.2 „Risiken" und QB3.1 „HKP" decken das nur indirekt ab. Kein Item fragt explizit nach NRS/BESD/ESAS-Assessment, Symptomkontrollplan oder Eskalationsprotokoll. → Neuer Aspekt QB1.4 oder QB3.2 „Symptomkontrolle und Schmerzmanagement" (3–4 Items). [neu — größter Palliativ-Blinder Fleck]
+- ⬜ **Advance Care Planning / Patientenverfügung — kein Katalogaspekt** [Engel, R7-3] — Sterbeort-Wunsch, Patientenverfügung (§ 1901a BGB), Vorsorgevollmacht sind MD-prüfungsrelevant und Kern jeder SAPV-Versorgung. QB4.1.2 „Feste Vereinbarungen" streift das peripher (freitext). → Freitext-Aspekt QB4.3 „Vorsorge und Letzte Wünsche" (2–3 Items). [neu]
+- ⬜ **Angehörigenbegleitung ohne Trauer- und Hospizdienst-Nachweis** [Engel, R7-3] — QB4 erfasst Zusammenarbeit gut, aber aktive Trauerbegleitung, Seelsorge und Hospizdienst-Einbindung ist kein Prüfpunkt. → QB4.1.4 „Werden Entlastungs-/Trauerbegleitangebote aktiv vermittelt?" (freitext). [neu]
+- ⬜ **4 Template-Gaps: Symptomkontrollbogen, Finalphase-Protokoll, Mundpflege-Protokoll, Trauerprotokoll** [Engel, R7-3] — Für vollständige Palliativ-Prüfungsmappe fehlen diese 4 Vorlagen komplett. Schmerzprotokoll und Anleitungsplan Angehörige vorhanden und inhaltlich gut (KI erkennt Palliativkontext). [neu]
+
+**Fragen-/Antwort-Design (Palliativkontext)**
+- ⬜ **QB2.6.2 ABCD „B = geringe Einschränkungen" bei palliativem Patientenwunsch (kein PEG)** [Engel] — Ethisch korrekter klinischer Entscheid wird als Defizit abgebildet. → Formulierung „dem Patientenwunsch entsprechend unterstützt, inkl. Ablehnungsrecht" + Helptext Palliativkontext. [neu, schärft ABCD-Bias-Befunde R5/R6]
+- ⬜ **QB2.10.2–4 erzwingen C bei terminalen Patienten — Schein-Defizit** [Engel] — Exakte Ausprägung des allgemeinen ABCD-Selbstbelastungs-Befunds: In Palliativsituationen gibt es keine fachliche Grundlage für Selbstpflege-Förderungsplan. → Filter oder Ausnahme-Option. [schärft R5/R6-Befunde Pohl/Brandt/Nowak]
+
+**Marktsegment-Einschätzung (neu)**
+- SAPV/Palliativpflege in DE: ca. 300 ambulante Palliativdienste + SAPV-Netzwerkpartner. QPR-2026 mit 3 neuen Katalog-Aspekten + 4 Templates erschließbar — ohne eigenen pruefteil (anders als Tagespflege). Umsetzungsaufwand geschätzt 2–3 Wochen.
+
+**Positiv (bestätigt)**
+- ✅ **Report-PDF Seite 1 mit QB-Überblick auch bei 100% Bearbeitungsstand** [Engel, visuell] — Erstmals vollständige Verifikation: QB-Ampeltabelle (QB1 gelb, QB2 rot, QB3 grün, QB5 rot) + Top-Lücken auf Seite 1 vollständig sichtbar. R2–R6-Befund „Weißraum" scheint behoben. [P1-Bug als behoben markieren sobald 2× bestätigt]
+
+---
+
+## Runde 7 — neue Befunde (Neue Use-Cases/Marktsegmente, Hansen R7-4 Träger/Power, 2026-05-24)
+
+**Kontext:** Birgit Hansen, QM-Leitung Pflegeverbund Nord gGmbH (5 ambulante Pflegedienste). Prüft Träger-/Multi-Standort-Use-Case. HEART: 2/3/3/3/1. would_recommend=3/10, worth_80eur=nein (für Träger).
+
+**P1 — Träger-Blocker (neu, strukturell)**
+- ⬜ **Multi-Standort-Tier vollständig fehlend — DB-fundamental** [Hansen, R7-4, API+visuell] — API-Beweis: kein `parent_org_id`/`group_id` im DB-Schema; `POST /api/org/switch` → 404; `GET /api/readiness/assessments?all=true` und `?org_id=N` liefern nur eigene Org; kein `/api/org/group`-Endpunkt. `traeger_name`-Feld ist reines Textfeld ohne DB-Relation. Visuell: kein Standorte-Tab, kein Verbund-Label, kein Org-Wechsel. Träger mit 5 Diensten: 5 separate Accounts, 5×80€/Mt, keine Gesamtsicht. → Erfordert DB-Migration (`parent_org_id`, `org_group`-Tabelle) + Org-Switch-Endpoint + Cross-Org-Assessments-View + Verbund-Dashboard. MVP-Konzept im R7-4-Bericht.
+- ⬜ **`/konto/mitglieder` → 404** [Hansen, R7-4, visuell] — Konto-Seite zeigt Tab „Mitglieder" in Navigation, aber Next.js-Route `/konto/mitglieder` fehlt (404). `POST /api/org/members/invite` API funktioniert. 1-Zeilen-Route-Fix. [neu]
+
+**P2 — Schärfungen**
+- ⬜ **Member-Invite erfordert Passwort im Request-Body** [Hansen, R7-4, API] — `POST /api/org/members/invite` verlangt `password`-Feld (kein Invite-Token, keine E-Mail). Träger-Admin muss Passwörter für Mitarbeiter im Klartext übermitteln. → Echten Invite-Flow (Token + E-Mail) implementieren. [neu]
+- ⬜ **Assessment-PATCH (Rename) 405** [Hansen, R7-4, ×5 kumuliert R3–R7] — `PATCH /api/readiness/assessments/{token}` → 405. Für Träger: parallele Checks pro Standort nicht benennbar.
+- ⬜ **Report-Seite 1 bei 28% Bearbeitungsstand: QB-Tabelle leer** [Hansen, R7-4, visuell] — Bei 19/69 (28%) zeigt Seite 1 QB-Tabelle mit leerem „Handlungsbedarf?"-Label. Sommer R7-1 sah bei 56/69 korrekte Werte — Schwellenwert-Logik vermutet. → Schwelle dokumentieren oder Mindest-Content ab 1 Antwort.
+
+**Positiv (neu bestätigt)**
+- ✅ **gaps.csv HTTP 200** [Hansen, R7-4] — War R3/R5/R6 als 404 bekannt. Jetzt: korrektes CSV (QB; Aspekt-Code; Aspekt; Prüfpunkt; Frage; Status; Negative Folgen; Nachweis/Beleg; Notiz). Deployed. ⬜-Befund schließen. (Schärfung für Multi-Org: Standort-Spalte fehlt.)
+
+**Fragen-/Antwort-Design (Träger-Kontext, neu)**
+- ⬜ **Fragen ohne Standort-Kontext — für Träger-QMB nicht beantwortbar** [Hansen, R7-4] — QM-Leitung für 5 Dienste kann standortübergreifende Antworten nicht korrekt abbilden. → Optional-Feld „Gilt für welche Standorte?" bei Antwort; mit Multi-Org-Tier: per-Standort-Antworten. [neu]
+
+**Neue Use-Case-Ideen (R7-4)**
+- **Träger-/Verbund-Tier:** MVP-Anforderungen im R7-4-Bericht. Marktpotenzial: ~2.200–3.000 Verbundträger DE, ARPU 3–5× Einzeldienst (350–400€/Mt bei 5 Standorten). First-Mover gegenüber orgavision im MD-Readiness-Segment.
+- **QMB-Dienstleister-Tier:** Gleiche Infrastruktur wie Träger-Tier (1 Account, N Kunden-Orgs). `traeger_name`-Feld ist Stub — echter Cross-Org-Zugriff fehlt auf DB-Ebene.
