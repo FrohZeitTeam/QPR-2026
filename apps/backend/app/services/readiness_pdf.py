@@ -211,6 +211,78 @@ def build_report_pdf(
     )
     c.drawString(MARGIN_LEFT, y, stats)
 
+    # ── Management-Überblick auf Seite 1 (behebt „Seite 1 leer", Tester ×9) ──
+    _qb_titles: dict[str, str] = {}
+    for _asp in catalog_tree:
+        _qb_titles.setdefault(_asp.qb_key, _asp.qb_title)
+    _ampel_colors = {
+        "gruen": colors.HexColor("#2E7D32"),
+        "gelb": colors.HexColor("#F9A825"),
+        "rot": colors.HexColor("#C62828"),
+    }
+    _ampel_labels = {"gruen": "bereit", "gelb": "in Arbeit", "rot": "Handlungsbedarf"}
+
+    y -= 1.0 * cm
+    c.setFont("Helvetica-Bold", 12)
+    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.drawString(MARGIN_LEFT, y, "Überblick je Qualitätsbereich")
+    y -= 0.65 * cm
+    for qb_key in sorted(scores["qb_scores"].keys()):
+        qd = scores["qb_scores"][qb_key]
+        ampel = qd.get("ampel")
+        col = _ampel_colors.get(ampel, colors.grey)
+        c.setFillColor(col)
+        c.circle(MARGIN_LEFT + 0.12 * cm, y + 0.12 * cm, 0.12 * cm, stroke=0, fill=1)
+        c.setFillColor(colors.black)
+        c.setFont("Helvetica-Bold", 9)
+        c.drawString(MARGIN_LEFT + 0.5 * cm, y, _truncate(f"{qb_key}: {_qb_titles.get(qb_key, qb_key)}", 58))
+        c.setFont("Helvetica-Bold", 8)
+        c.setFillColor(col)
+        c.drawRightString(PAGE_W - MARGIN_RIGHT, y, _ampel_labels.get(ampel, "—"))
+        y -= 0.38 * cm
+        c.setFont("Helvetica", 7.5)
+        c.setFillColor(colors.grey)
+        c.drawString(MARGIN_LEFT + 0.5 * cm, y, _truncate(_distribution_text(qd), 95))
+        y -= 0.5 * cm
+
+    # Wichtigste offene Punkte: nur echte Befunde (C/D bzw. nein). freitext (QB4,
+    # beschreibend) ist KEINE Lücke → ausgeschlossen.
+    _crit_rank = {"D": 0, "C": 1, "nein": 2}
+    crit: list[tuple[int, str, str, str]] = []
+    for asp in catalog_tree:
+        typ = getattr(asp, "bewertungstyp", "ABCD") or "ABCD"
+        if typ == "freitext":
+            continue
+        for item in asp._items:
+            st = _normalize_for_display(answers_by_item_id.get(item.id), typ)
+            if st in _crit_rank:
+                crit.append((_crit_rank[st], item.item_code, item.text, st))
+    crit.sort(key=lambda t: (t[0], t[1]))
+
+    y -= 0.45 * cm
+    c.setFont("Helvetica-Bold", 12)
+    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.drawString(MARGIN_LEFT, y, "Wichtigste offene Punkte")
+    y -= 0.6 * cm
+    if not crit:
+        c.setFont("Helvetica", 9)
+        c.setFillColor(colors.grey)
+        c.drawString(MARGIN_LEFT, y, "Aktuell sind keine kritischen Punkte erfasst.")
+    else:
+        for _rank, code, text, st in crit[:7]:
+            col = _STATUS_COLORS.get(st, colors.black)
+            c.setFillColor(col)
+            c.setFont("Helvetica-Bold", 8)
+            c.drawString(MARGIN_LEFT, y, _STATUS_LABELS.get(st, st))
+            c.setFillColor(colors.black)
+            c.setFont("Helvetica", 8)
+            c.drawString(MARGIN_LEFT + 1.0 * cm, y, _truncate(f"{code}  {text}", 90))
+            y -= 0.48 * cm
+        if len(crit) > 7:
+            c.setFont("Helvetica-Oblique", 8)
+            c.setFillColor(colors.grey)
+            c.drawString(MARGIN_LEFT, y, f"… und {len(crit) - 7} weitere (Details auf den Folgeseiten).")
+
     _draw_footer(c, page_num)
     c.showPage()
     page_num += 1
