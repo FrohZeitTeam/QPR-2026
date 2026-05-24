@@ -6,6 +6,8 @@ import { StatusSelector, type StatusChange } from "./StatusSelector";
 import { ItemTemplateActions } from "./ItemTemplateActions";
 import { QualificationCheck, hasQualificationCheck } from "./QualificationCheck";
 import { LibraryPanel, hasLibrary } from "./LibraryPanel";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
+import { detectFachbegriffe } from "@/lib/glossary";
 
 // ─── Save indicator ───────────────────────────────────────────────────────────
 
@@ -177,6 +179,23 @@ export function ItemRow({
             )}
           </div>
           <p className="text-sm text-gray-800 leading-snug">{item.text}</p>
+          {(() => {
+            const terms = detectFachbegriffe(item.text, item.help_text);
+            if (terms.length === 0) return null;
+            return (
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                {terms.map((t) => (
+                  <span
+                    key={t.label}
+                    className="inline-flex items-center gap-0.5 rounded bg-gray-100 px-1.5 py-0.5 text-[11px] text-gray-600"
+                  >
+                    {t.label}
+                    <InfoTooltip text={t.text} />
+                  </span>
+                ))}
+              </div>
+            );
+          })()}
         </div>
         <div className="shrink-0 flex items-center gap-2">
           <SaveIndicator state={saveState} />
