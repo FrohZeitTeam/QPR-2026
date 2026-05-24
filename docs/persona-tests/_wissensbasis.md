@@ -6,11 +6,11 @@
 > Dubletten). Ziel: QPR-2026 bis zum Produktions-Launch kontinuierlich verbessern.
 
 ## Steuerung
-- **Runde:** 3 abgeschlossen (Squad Readiness-Flow, 5 Tester: Wolf, Lang, Renner, Heil, Osei) → nächste Runde 4
-- **Sophistication-Level:** 2  (steigt alle 3 Runden um 1)
+- **Runde:** 4 abgeschlossen (Squad Dokumente/Mappe-Qualität, 5 Tester: Bergmann, Vogt, Krüger, Fischer, Brandt) → nächste Runde 5
+- **Sophistication-Level:** 2  (steigt alle 3 Runden um 1 → Runde 6 = Level 3)
 - **Kohortengröße:** 5 Tester/Runde · **Kadenz:** stündlich (selbst-erneuernder Cron)
-- **Squad-Rotation (nächste Runde = Index 3):** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · 5 Wettbewerbs-Benchmark · 6 Neue Use-Cases/Marktsegmente · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
-- **Nächster Squad-Index:** 3
+- **Squad-Rotation (nächste Runde = Index 4 Mobile/Barrierefreiheit):** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · **4 Mobile/Responsive&Barrierefreiheit(WCAG)** · 5 Wettbewerbs-Benchmark · 6 Neue Use-Cases/Marktsegmente · 7 Emotion/Trust/Conversion · 8 Performance/Robustheit
+- **Nächster Squad-Index:** 4
 
 ## HEART-Bewertungsrubrik (jeder Tester vergibt 1–5)
 `happiness` · `usability` (Nielsen) · `simplicity` · `aesthetics` (Vertrauen) · `task_success`. Plus `would_recommend` (0–10), `worth_80eur` (ja/nein). → docs/persona-tests/_metrics.md (Trend je Runde).
@@ -83,6 +83,45 @@ neue Use-Cases.
 - ⬜ QB5 Ampel gelb + Score 0.0 bei 0 % (binär) — erwartet grau/n.a. [×1]; Dashboard-Kachel „0/15 ja" laienunverständlich [×1].
 - ⬜ Readiness-Check als „#21"/DB-ID im UI+PDF [×1]; §-Referenz-Inkonsistenz §36 vs. §71 Abs. 1a SGB XI [×1].
 - ⬜ Trial-Banner „an den Support wenden" ohne Kontakt-Link [×2]; `POST /assessments` idempotent ohne Feedback (200 statt 409) [×1].
+
+## Runde 4 — neue Befunde (Dokumente/Mappe-Qualität, Krüger R4-3, 2026-05-24)
+
+**P1 — neu**
+- ⬜ **Stiller Overwrite beim Wiederholen der Generierung** [Krüger, ×3] — `POST /api/generator/generate` mit demselben `template_id` ersetzt das Vorgänger-Dokument ohne Warnung, Confirm-Dialog oder Versioning-Increment. Alte ID→404, Version bleibt `v=1`. Die `versioning`-Capability ist im Trial aktiviert, aber `document_group_id` wird pro Generation neu vergeben statt inkrementell. Betrifft alle Templates. → Confirm-Dialog „Entwurf ersetzen?" + alte Version als v2 in derselben Gruppe aufbewahren. **Datenverlust-Risiko.**
+
+**P2 — neu**
+- ⬜ **PDF-Header-Titel bricht bei langen Dokumentnamen um** [Krüger, visuell, ×2] — Rechte Kopfzeilen-Spalte: „Pflege-/ Betreuungsanamnese" (3 Zeilen) und „Risikoassessment-" / „Bogen" (2 Zeilen) + ID-Wiederholung umbricht ebenfalls. Kurze Titel (Hygieneplan, QM-Handbuch) OK. Fix: `font-size` reduzieren bei Titeln >20 Zeichen oder `white-space: nowrap` + ellipsis in Kopfbox. Belege: `doc102_header_zoom.png`, `doc105_header_zoom.png`.
+- ⬜ **Mappe-TOC `(gültig: – – –)` für alle Entwürfe** [Krüger, visuell] — Drei separate Null-Felder (valid_from / valid_until / review_date) erzeugen kryptisches Dash-Tripel. Vogt (R4-2) meldete ähnlich als Dev-Sprache im ToC. Schärfung: Bei status=entwurf entweder `(Entwurf — noch nicht freigegeben)` oder Datum-Block ganz ausblenden. Beleg: `mappe_toc_zoom.png`.
+
+**P3 — Schärfungen**
+- ⬜ **Konto `?tab=organisation` Deep-Link weiterhin kaputt** [Krüger, visuell, ×3 kumuliert] — Screenshot bestätigt: Query-Param wird ignoriert, landet immer auf Tab „Profil & Sicherheit". Bereits R2+R3 gemeldet. Beleg: `_konto_tab_organisation.png`.
+- ⬜ **API-Runbook-Key-Mismatch: `extra_fields` vs. `context`** [Krüger] — `GenerateRequest`-Schema erwartet `context: dict`, externe Doku/Runbook nennt `extra_fields`. Frontend ist korrekt. Kein End-User-Bug, aber Integratoren-Falle + Tech-Support-Risiko.
+
+---
+
+## Runde 4 — neue Befunde (Dokumente/Mappe-Qualität, konsolidiert, 5 Tester, 2026-05-24)
+
+**P1 — vorrangig beheben**
+- ⬜ **Mappe nicht navigierbar** [Bergmann, visuell] — 35-seitige Gesamtmappe: TOC ohne Seitenzahlen, keine PDF-Bookmarks (`get_toc()=[]`), jedes Dok zählt „Seite 1 von N" neu statt global. MD-Gutachter kann nicht navigieren. → ReportLab-Bookmarks + globale Seitenzahl + TOC-Seitenzahl beim Merge.
+- ⬜ **Stiller Overwrite = Datenverlust** [Krüger] — erneutes `POST /generator/generate` auf dasselbe Template löscht das Vorgänger-Dokument ohne Warnung/Versionierung (alte ID → 404); `versioning`-Capability im Trial aktiv aber ungenutzt. Reproduzierbar über alle Templates.
+- ⬜ **1b Mappe-Deckblatt falsche Rechtsgrundlage** [Fischer, visuell] — Deckblatt trägt „§ 71 Abs. 1a SGB XI" statt „§ 36 SGB XI"; jede 1b-Mappe falsch beschriftet, beim MD sofort auffällig. → Deckblatt pruefteil-abhängig.
+- ⬜ **1b: 1a-Klinik-Dokumente nicht blockiert** [Fischer, visuell] — `fem_dokumentation` (QB4, in 1b inexistent) erzeugbar, landet in Mappe unter QB2; Hautbefund mit DNQP-Dekubitusprophylaxe verstärkt 1a-Kontamination. → Generator-pruefteil-Filter (vgl. R2/R3-Befund, jetzt mit Mappe-Beleg).
+- ⬜ **AKI/pHKP-Dokumente ohne dedizierten Mappe-Slot** [Brandt, visuell] — alle 5 Spezial-Dokumente fallen in Catch-All `qb3.aerztl_verordnungen`; Mappe-Checkliste listet keine AKI/pHKP-Pflichtbelege (Beatmungsprotokolle, HKP-RL 27a, Gerätewartung) → falsche Vollständigkeits-Sicherheit.
+- ⬜ **Deploy-Stau (bestätigt durch 2 Tester)** [Bergmann+Brandt] — Live: IK/Adresse leer (`[bitte im Org-Profil eintragen]`) auf Deckblatt/Headern; AKI-Aufnahmedoku live noch dünn (kein SBT/Sekretmgmt/Schweigepflicht). Fixes liegen committet auf `feat/qpr-mvp`. → **Deploy.**
+
+**P2**
+- ⬜ **Brand-Farb-Split** [Vogt, visuell] — Deckblatt (ReportLab) Navy #1a3a5c vs. Dokumente (WeasyPrint) Teal #1a6b7a/#2e8b9a → zwei Primärfarben in einem Bundle. + **Font-Bruch** Helvetica (Deckblatt) vs. DejaVu (Inhalt). → gemeinsames Design-Token + Font-Set (schärft R1-Font-Mix-Befund mit Beleg).
+- ⬜ **PDF-Header-Titel bricht bei langen Namen mehrzeilig** [Krüger, visuell] — Titel >~20 Zeichen (Pflegeanamnese, Risikoassessment-Bogen) erzeugen fragmentierte 2–3-Zeilen-Kopfzeile im rechten Header-Kasten; sieht wie Layout-Bug aus.
+- ⬜ **Kein Dokument-Detail/Vorschau-Route** [Vogt] — `/dokumente/{id}` → 404; kein Inline-PDF-Preview, nur Direkt-Download (für Laien unzugänglich).
+- ⬜ **34/42 Mappe-Slots leer ohne Erzeugen-Pfad + Rate-Limit 429 bei Burst** [Bergmann] — leere Slots ohne Template-Link; 429 nach 2–3 schnellen Generate-Calls bremst QMB-Workflow (8–15 Docs). → „Entwurf erzeugen"-Button je Slot + Rate-Limit für auth. User anheben.
+- ⬜ **Wasserzeichen überlagert Formular-/Tabellenfelder** [Vogt, visuell] — BBox y=244–617 mittig auf jeder Seite (PESR-Tabelle, CIRS-Felder). → diagonaler Rand + opacity 15 % (schärft bekannten ⬜).
+- ⬜ **TOC-Typ-Label ignoriert `type_label`** [Bergmann, Code] — `pruefungsmappe_service.py` labelt Gewaltschutzkonzept als „Formular/Nachweis".
+
+**P3**
+- ⬜ Dev-Sprache im Mappe-TOC (`[Konzept] [ENTWURF] … (gültig: – – –)`) [Vogt]; Monospace-Optik für Doku-ID/Labels [Vogt].
+- ⬜ Mappe/Dokumente-Tab ohne URL-Sync (`/dokumente/mappe` → 404, nicht bookmarkbar) [Bergmann]; Änderungshistorie-Seite ~75 % Leerraum + Wasserzeichen [Bergmann].
+
+---
 
 ## Runde 3 — neue Befunde (Readiness-Flow, konsolidiert, 5 Tester, 2026-05-24)
 
