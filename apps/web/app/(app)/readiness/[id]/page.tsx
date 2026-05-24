@@ -469,6 +469,7 @@ export default function AssessmentDetailPage() {
           tabs={tabs}
           activeQb={activeQb ?? ""}
           onSelect={setActiveQb}
+          pruefteil={catalog.version?.pruefteil === "1b" ? "1b" : "1a"}
           variant="horizontal"
         />
       </div>
@@ -480,6 +481,7 @@ export default function AssessmentDetailPage() {
             tabs={tabs}
             activeQb={activeQb ?? ""}
             onSelect={setActiveQb}
+            pruefteil={catalog.version?.pruefteil === "1b" ? "1b" : "1a"}
           />
         </aside>
 

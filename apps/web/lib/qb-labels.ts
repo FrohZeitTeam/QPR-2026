@@ -5,21 +5,62 @@
 
 // ─── QB-Labels ────────────────────────────────────────────────────────────────
 
-/** Korrekte QPR-Titel der fünf Qualitätsbereiche. */
-export const QB_LABELS: Record<string, string> = {
-  QB1: "QB 1 – Allgemeine und risikobezogene Aspekte",
-  QB2: "QB 2 – Individuell vereinbarte Leistungen",
-  QB3: "QB 3 – Ärztlich verordnete Maßnahmen",
-  QB4: "QB 4 – Weitere personenbezogene Aspekte",
-  QB5: "QB 5 – Organisatorische Aspekte",
-};
+export type Pruefteil = "1a" | "1b";
+
+export interface QbInfo {
+  /** Warmer Klartext-Name (prominent in der UI). */
+  friendly: string;
+  /** Amtlicher QPR-Titel (kleine Unterzeile, für Nachvollziehbarkeit). */
+  official: string;
+  /** Emoji-Icon für die visuelle Wiedererkennung (Dashboard/Wizard). */
+  icon: string;
+}
 
 /**
- * Gibt den vollständigen QB-Titel zurück.
- * Fällt auf den übergebenen Schlüssel zurück, wenn kein Eintrag gefunden wird.
+ * QB-Infos je Prüfteil: warmer Name + amtlicher Titel.
+ * 1a hat QB1–QB5; 1b hat QB1, QB2, QB4, QB5 (kein QB3 – das sind die
+ * ärztlich verordneten Maßnahmen, die es im Betreuungsdienst nicht gibt).
  */
-export function qbLabel(key: string): string {
-  return QB_LABELS[key] ?? key;
+export const QB_INFO: Record<Pruefteil, Record<string, QbInfo>> = {
+  "1a": {
+    QB1: { icon: "🛡️", friendly: "Sichere Versorgung & Risiken im Blick", official: "QB 1 – Allgemeine und risikobezogene Aspekte" },
+    QB2: { icon: "🤝", friendly: "Was wir vereinbart haben",              official: "QB 2 – Individuell vereinbarte Leistungen" },
+    QB3: { icon: "💊", friendly: "Ärztlich verordnete Behandlung",        official: "QB 3 – Ärztlich verordnete Maßnahmen" },
+    QB4: { icon: "🏠", friendly: "Rund um die Versorgung",                official: "QB 4 – Weitere personenbezogene Aspekte" },
+    QB5: { icon: "🗂️", friendly: "Gut organisiert (QM & Hygiene)",        official: "QB 5 – Organisatorische Aspekte" },
+  },
+  "1b": {
+    QB1: { icon: "🛡️", friendly: "Sichere Betreuung & Risiken im Blick",  official: "QB 1 – Allgemeine und risikobezogene Aspekte" },
+    QB2: { icon: "🤝", friendly: "Was wir vereinbart haben",              official: "QB 2 – Individuell vereinbarte Betreuungsleistungen" },
+    QB4: { icon: "🏠", friendly: "Rund um die Betreuung",                 official: "QB 4 – Weitere personenbezogene Aspekte" },
+    QB5: { icon: "🗂️", friendly: "Gut organisiert (QM & Hygiene)",        official: "QB 5 – Organisatorische und einrichtungsbezogene Aspekte" },
+  },
+};
+
+/** Amtliche QPR-Titel (1a) — Rückwärtskompatibilität für Dropdowns/Badges. */
+export const QB_LABELS: Record<string, string> = Object.fromEntries(
+  Object.entries(QB_INFO["1a"]).map(([k, v]) => [k, v.official])
+);
+
+/** Liefert {friendly, official} für einen QB; fällt sicher auf den Schlüssel zurück. */
+export function qbInfo(key: string, pruefteil: Pruefteil = "1a"): QbInfo {
+  return (
+    QB_INFO[pruefteil]?.[key] ??
+    QB_INFO["1a"][key] ?? { friendly: key, official: key, icon: "📋" }
+  );
+}
+
+/** Warmer Klartext-Name eines QB (für prominente Anzeige). */
+export function qbFriendly(key: string, pruefteil: Pruefteil = "1a"): string {
+  return qbInfo(key, pruefteil).friendly;
+}
+
+/**
+ * Amtlicher QB-Titel. Prüfteil-bewusst (behebt 1b-Label-Fehler); Default 1a
+ * für bestehende Aufrufer ohne Prüfteil-Kontext.
+ */
+export function qbLabel(key: string, pruefteil: Pruefteil = "1a"): string {
+  return qbInfo(key, pruefteil).official;
 }
 
 // ─── Rollen-Labels ────────────────────────────────────────────────────────────

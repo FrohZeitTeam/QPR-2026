@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { PageHeader, Card, CardBody, Button, ButtonLink, Badge, Alert, Spinner } from "@/components/ui";
-import type { AssessmentDetail, AssessmentListItem, GapsResponse, GapItem, QbScoreDetail } from "@/lib/types";
-import { qbLabel, statusTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
+import type { AssessmentDetail, AssessmentListItem, GapsResponse, GapItem, QbScoreDetail, Pruefteil } from "@/lib/types";
+import { qbInfo, statusTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
 import { GLOSSARY } from "@/lib/glossary";
 
 // ─── Quick-Link card ──────────────────────────────────────────────────────────
@@ -75,28 +76,69 @@ function distributionSummary(score: QbScoreDetail): string {
   return "";
 }
 
+/** Farbiges A/B/C/D-Notenabzeichen (A grün, B gelb, C orange, D rot). */
+function gradeBadgeClass(grade: string): string {
+  switch (grade) {
+    case "A": return "bg-green-100 text-green-700";
+    case "B": return "bg-yellow-100 text-yellow-700";
+    case "C": return "bg-orange-100 text-orange-700";
+    case "D": return "bg-red-100 text-red-700";
+    default:  return "bg-gray-100 text-gray-500";
+  }
+}
+
+/** Bearbeitungsstand in Prozent (Anteil beantworteter Fragen). */
+function pctOf(a: AssessmentDetail): number {
+  if (a.overall_score !== null && a.overall_score !== undefined) return Math.round(a.overall_score * 100);
+  if (a.total_items > 0) return Math.round((a.total_answered / a.total_items) * 100);
+  return 0;
+}
+
+/** Ermutigende, von der Quote abhängige Zeile – damit das Ausfüllen Freude macht. */
+function encouragement(pct: number): string {
+  if (pct >= 100) return "Großartig – Sie haben alle Fragen bearbeitet! 🎉";
+  if (pct >= 67) return "Fast geschafft – nur noch ein kleiner Rest!";
+  if (pct >= 34) return "Sie sind auf einem guten Weg – weiter so!";
+  if (pct >= 1) return "Ein guter Anfang ist gemacht – dranbleiben lohnt sich!";
+  return "Lassen Sie uns starten – die erste Frage ist die wichtigste.";
+}
+
 function QbCard({
   qbKey,
   score,
   assessmentId,
+  pruefteil,
 }: {
   qbKey: string;
   score: QbScoreDetail;
   assessmentId: number;
+  pruefteil: Pruefteil;
 }) {
-  const label = qbLabel(qbKey);
+  const info = qbInfo(qbKey, pruefteil);
   const tone = statusTone(score.worst);
   const counts = score.counts ?? {};
   const chips = STATUS_DISPLAY_ORDER.filter((k) => counts[k]);
   const isUnscored = chips.length === 0;
   const summary = distributionSummary(score);
+  const grade = score.bewertungstyp === "ABCD" ? score.worst ?? null : null;
 
   return (
     <Link
       href={`/readiness/${assessmentId}?qb=${qbKey}`}
-      className={`bg-white rounded-lg border p-4 flex flex-col gap-3 hover:border-petrol-500 hover:shadow-sm transition-all ${cardBorder(tone)}`}
+      className={`bg-white rounded-xl border p-4 flex flex-col gap-3 hover:border-petrol-500 hover:shadow-md transition-all ${cardBorder(tone)}`}
     >
-      <p className="text-sm font-medium text-gray-700 leading-snug">{label}</p>
+      <div className="flex items-start gap-3">
+        <span className="text-2xl leading-none shrink-0" aria-hidden>{info.icon}</span>
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-semibold text-gray-800 leading-snug">{info.friendly}</p>
+          <p className="text-[11px] text-gray-400 leading-snug mt-0.5">{info.official}</p>
+        </div>
+        {grade && (
+          <span className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold ${gradeBadgeClass(grade)}`}>
+            {grade}
+          </span>
+        )}
+      </div>
       {isUnscored ? (
         <span className="text-xs text-gray-400">Noch nicht bewertet</span>
       ) : score.bewertungstyp === "ABCD" ? (
@@ -164,8 +206,10 @@ function TopGapItem({ gap, assessmentId }: { gap: GapItem; assessmentId: number 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function DashboardPage() {
+  const { user } = useAuth();
   const [assessment, setAssessment] = useState<AssessmentDetail | null>(null);
   const [gaps, setGaps] = useState<GapsResponse | null>(null);
+  const [pruefteil, setPruefteil] = useState<Pruefteil>("1a");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
@@ -198,13 +242,15 @@ export default function DashboardPage() {
           assessmentId = created.id;
         }
 
-        // 3. Load full detail + gaps in parallel
-        const [detail, gapsData] = await Promise.all([
+        // 3. Load full detail + gaps + Prüfteil (für warme QB-Namen) in parallel
+        const [detail, gapsData, org] = await Promise.all([
           apiFetch<AssessmentDetail>(`/api/readiness/assessments/${assessmentId}`),
           apiFetch<GapsResponse>(`/api/readiness/assessments/${assessmentId}/gaps`).catch(() => null),
+          apiFetch<{ pruefteil: Pruefteil }>(`/api/org`).catch(() => null),
         ]);
         setAssessment(detail);
         setGaps(gapsData);
+        if (org?.pruefteil) setPruefteil(org.pruefteil);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Fehler beim Laden.");
       } finally {
@@ -279,17 +325,18 @@ export default function DashboardPage() {
       <PageHeader
         title={
           <span className="inline-flex items-center gap-2">
-            Dashboard
+            {user?.first_name ? `Schön, dass Sie da sind, ${user.first_name}!` : "Willkommen zurück!"}
             <InfoTooltip text={GLOSSARY.QPR} className="text-gray-400" />
           </span>
         }
         description={
           <span className="inline-flex items-center gap-1">
-            Übersicht Ihrer Readiness für die
+            Hier behalten Sie Ihre Vorbereitung auf die
             <span className="inline-flex items-center gap-1">
               MD-Qualitätsprüfung
               <InfoTooltip text={GLOSSARY.MDPruefung} />
             </span>
+            im Blick – Schritt für Schritt.
           </span>
         }
         className="mb-0"
@@ -350,34 +397,48 @@ export default function DashboardPage() {
                     Anteil beantworteter Fragen – keine Qualitätsnote
                   </span>
                 </div>
-                <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm w-full">
-                  <div className="bg-gray-50 rounded-lg p-3">
-                    <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-                      Fragen gesamt
+                <div className="flex-1 w-full space-y-4">
+                  {/* Ermutigung + Fortschrittsbalken (Blau→Grün) */}
+                  <div>
+                    <p className="text-sm font-semibold text-gray-800">
+                      {encouragement(pctOf(assessment))}
                     </p>
-                    <p className="text-xl font-bold text-gray-800 mt-1">
-                      {assessment.total_items}
-                    </p>
+                    <div className="mt-2 h-2.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-petrol-500 to-green-500 transition-all duration-500"
+                        style={{ width: `${Math.max(pctOf(assessment), 2)}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-3">
-                    <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-                      Beantwortet
-                    </p>
-                    <p className="text-xl font-bold text-gray-800 mt-1">
-                      {assessment.total_answered}
-                    </p>
-                  </div>
-                  <div className="bg-gray-50 rounded-lg p-3">
-                    <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-                      Status
-                    </p>
-                    <p className="text-sm font-semibold text-gray-800 mt-1">
-                      {assessment.status === "in_progress"
-                        ? "In Bearbeitung"
-                        : assessment.status === "completed"
-                        ? "Abgeschlossen"
-                        : "Archiviert"}
-                    </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                    <div className="bg-gray-50 rounded-lg p-3">
+                      <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
+                        Fragen gesamt
+                      </p>
+                      <p className="text-xl font-bold text-gray-800 mt-1">
+                        {assessment.total_items}
+                      </p>
+                    </div>
+                    <div className="bg-gray-50 rounded-lg p-3">
+                      <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
+                        Beantwortet
+                      </p>
+                      <p className="text-xl font-bold text-gray-800 mt-1">
+                        {assessment.total_answered}
+                      </p>
+                    </div>
+                    <div className="bg-gray-50 rounded-lg p-3">
+                      <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
+                        Status
+                      </p>
+                      <p className="text-sm font-semibold text-gray-800 mt-1">
+                        {assessment.status === "in_progress"
+                          ? "In Bearbeitung"
+                          : assessment.status === "completed"
+                          ? "Abgeschlossen"
+                          : "Archiviert"}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -498,6 +559,7 @@ export default function DashboardPage() {
                     qbKey={qbKey}
                     score={detail}
                     assessmentId={assessment.id}
+                    pruefteil={pruefteil}
                   />
                 ))}
               </div>

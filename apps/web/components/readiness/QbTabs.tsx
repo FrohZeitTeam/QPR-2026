@@ -1,7 +1,7 @@
 "use client";
 
-import type { QbScoreDetail } from "@/lib/types";
-import { statusTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
+import type { QbScoreDetail, Pruefteil } from "@/lib/types";
+import { statusTone, statusShortLabel, TONE_CHIP_CLASS, qbInfo, type StatusTone } from "@/lib/qb-labels";
 
 // ─── Verteilungs-Anzeige (typ-bewusst) ────────────────────────────────────────
 
@@ -90,6 +90,8 @@ interface QbTabsProps {
   tabs: QbTabItem[];
   activeQb: string;
   onSelect: (qbKey: string) => void;
+  /** Prüfteil für warme Klartext-Namen + Icons. */
+  pruefteil?: Pruefteil;
   /**
    * "sidebar" (default): vertical list, shown on the left on desktop.
    * "horizontal": compact horizontal scrollable strip for narrow viewports.
@@ -99,7 +101,7 @@ interface QbTabsProps {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function QbTabs({ tabs, activeQb, onSelect, variant = "sidebar" }: QbTabsProps) {
+export function QbTabs({ tabs, activeQb, onSelect, pruefteil = "1a", variant = "sidebar" }: QbTabsProps) {
   if (variant === "horizontal") {
     return (
       <nav
@@ -123,6 +125,7 @@ export function QbTabs({ tabs, activeQb, onSelect, variant = "sidebar" }: QbTabs
               }`}
             >
               <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${dotClass(tone)}`} />
+              <span aria-hidden>{qbInfo(tab.qbKey, pruefteil).icon}</span>
               <span className="font-bold">{tab.qbKey}</span>
               <span className="text-gray-500 truncate max-w-[140px]">
                 {distributionLabel(tab.score, tab.totalCount)}
@@ -153,13 +156,17 @@ export function QbTabs({ tabs, activeQb, onSelect, variant = "sidebar" }: QbTabs
             }`}
           >
             <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="text-xs font-bold uppercase tracking-wide">{tab.qbKey}</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide">
+                <span aria-hidden>{qbInfo(tab.qbKey, pruefteil).icon}</span>
+                {tab.qbKey}
+              </span>
               <span className="inline-flex items-center gap-1.5 text-xs text-gray-500">
                 <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${dotClass(tone)}`} />
                 {tab.answeredCount}/{tab.totalCount}
               </span>
             </div>
-            <p className="text-xs leading-snug line-clamp-2 mb-2 font-medium">{tab.qbTitle}</p>
+            <p className="text-sm leading-snug mb-0.5 font-semibold text-gray-800">{qbInfo(tab.qbKey, pruefteil).friendly}</p>
+            <p className="text-[11px] leading-snug line-clamp-1 mb-2 text-gray-400">{tab.qbTitle}</p>
             {/* Verteilung statt Prozent-Balken */}
             <DistributionChips score={tab.score} />
             {!tab.score?.counts ||
