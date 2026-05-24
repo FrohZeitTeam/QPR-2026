@@ -23,9 +23,13 @@ def test_catalog_consistency():
     from app.services import document_generator as dg
     reg = {t.id for t in dg.REGISTRY}
     slot_tpls = {s.generator_template_id for s in mappe_slots.MAPPE_SLOTS if s.generator_template_id}
-    assert slot_tpls <= reg                      # keine Slot-Templates ohne REGISTRY-Eintrag
-    assert reg == slot_tpls                       # jedes Template hat genau einen Slot
-    # reverse map eindeutig
+    # Sicherheits-Invariante: kein Mappe-Slot verweist auf ein nicht-existentes Template.
+    assert slot_tpls <= reg
+    # KEINE Bijektion gefordert: nicht jedes Template hat einen festen Mappe-Slot.
+    # Lücken-/Spezial-/Beratungs-Vorlagen (AKI/pHKP, 1a/1b-Gap-Templates,
+    # leitlinien_nutzungsnachweis, betreuungs-Dokumente …) werden über das
+    # Item→Template-Mapping angeboten, nicht über einen Slot.
+    # reverse map eindeutig (jedes Slot-Template genau einmal):
     assert len(mappe_slots._SLOT_BY_TEMPLATE) == len(slot_tpls)
 
 
