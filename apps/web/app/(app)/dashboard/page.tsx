@@ -6,6 +6,7 @@ import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { PageHeader, Card, CardBody, Button, ButtonLink, Badge, Alert, Spinner } from "@/components/ui";
+import { WelcomeCard } from "@/components/onboarding/WelcomeCard";
 import type { AssessmentDetail, AssessmentListItem, GapsResponse, GapItem, QbScoreDetail, Pruefteil } from "@/lib/types";
 import { qbInfo, statusTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
 import { GLOSSARY } from "@/lib/glossary";
@@ -341,6 +342,15 @@ export default function DashboardPage() {
         }
         className="mb-0"
       />
+
+      {/* ── First-Run-Willkommen (einmalig, dismissible) ── */}
+      {isFresh && user && assessment && (
+        <WelcomeCard
+          assessmentId={assessment.id}
+          orgId={user.org_id}
+          userId={user.id}
+        />
+      )}
 
       {/* ── Frisches Assessment: motivierende Leeransicht ── */}
       {isFresh && (
