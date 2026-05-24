@@ -39,15 +39,16 @@
   size: A4 portrait;
   margin: 3.0cm 2.0cm 2.5cm 2.5cm; /* oben rechts unten links */
 
-  /* Fußzeile via @page margin-box */
+  /* Fußzeile via @page margin-box — drei ausgewogene Drittel (kein width:100%,
+     sonst werden Mitte/Rechts auf 0 gequetscht und „Seite X von Y" bricht um). */
   @bottom-left {
-    content: string(dienst-name) " | " string(dok-titel) " | " string(version);
+    content: "QPR-2026";
     font-family: var(--font-stack);
     font-size: var(--font-size-small);
     color: var(--qpr-neutral-600);
     border-top: 1pt solid var(--qpr-primary);
     padding-top: 4pt;
-    width: 100%;
+    white-space: nowrap;
   }
 
   @bottom-center {
@@ -57,16 +58,18 @@
     color: var(--qpr-neutral-600);
     border-top: 1pt solid var(--qpr-primary);
     padding-top: 4pt;
+    white-space: nowrap;
   }
 
   @bottom-right {
-    content: "Vertraulich — intern | ¹ ENTWURF: fachlich/rechtl. prüfen";
+    content: "Vertraulich – intern";
     font-family: var(--font-stack);
-    font-size: 7.5pt;
-    color: var(--qpr-entwurf);
+    font-size: var(--font-size-small);
+    color: var(--qpr-neutral-600);
     border-top: 1pt solid var(--qpr-primary);
     padding-top: 4pt;
     text-align: right;
+    white-space: nowrap;
   }
 }
 
@@ -203,18 +206,21 @@ a {
   line-height: 1.2;
 }
 
+/* Block-Layout statt Flexbox-Column: WeasyPrint rendert flex-direction:column
+   in der Kopf-Spalte fehlerhaft (Zeilen überlagern sich). Block-Divs stapeln sauber. */
 .doc-header__org {
   flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  min-width: 0;
+  padding-right: 0.6em;
 }
 
 .doc-header__org .dienst-name {
   font-size: 12pt;
   font-weight: 700;
   color: var(--qpr-primary);
-  margin-bottom: 0.1em;
+  line-height: 1.2;
+  margin-bottom: 0.25em;
+  overflow-wrap: break-word;
   /* String für @page-Fußzeile */
   string-set: dienst-name content();
 }
@@ -222,18 +228,16 @@ a {
 .doc-header__org .dienst-ik {
   font-size: 8.5pt;
   color: var(--qpr-neutral-600);
+  line-height: 1.3;
 }
 
 .doc-header__doc {
   /* Feste, begrenzte Breite, damit lange Titel UMBRECHEN statt über den
-     Seitenrand hinauszuwachsen (vorher flex:0 0 auto ohne max-width). */
+     Seitenrand hinauszuwachsen. Block-Layout (kein flex-column) — WeasyPrint-sicher. */
   flex: 0 1 58mm;
   min-width: 42mm;
   max-width: 58mm;
   text-align: right;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   border-left: 1pt solid var(--qpr-neutral-200);
   padding-left: 1em;
   margin-left: 1em;
