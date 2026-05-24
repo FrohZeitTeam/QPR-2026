@@ -6,11 +6,11 @@
 > Dubletten). Ziel: QPR-2026 bis zum Produktions-Launch kontinuierlich verbessern.
 
 ## Steuerung
-- **Runde:** 7 abgeschlossen (Squad Neue Use-Cases/Marktsegmente — R7-5 Reimann/Verband) → nächste Runde 8
+- **Runde:** 8 abgeschlossen (Squad Emotion/Trust/Conversion, 5 Tester) → nächste Runde 9
 - **Sophistication-Level:** 4  (Level 4 ab Runde 7)
 - **Kohortengröße:** 5 Tester/Runde · **Kadenz:** stündlich (selbst-erneuernder Cron)
 - **Squad-Rotation:** 1 Onboarding&First-Run · 2 Readiness-Flow · 3 Dokumente/Mappe-Qualität · 4 Mobile/Responsive&Barrierefreiheit(WCAG) · 5 Wettbewerbs-Benchmark · 6 Neue Use-Cases/Marktsegmente · **7 Emotion/Trust/Conversion** · 8 Performance/Robustheit
-- **Nächster Squad-Index:** 7 (Runde 8)
+- **Nächster Squad-Index:** 8 (Runde 9)
 
 ## HEART-Bewertungsrubrik (jeder Tester vergibt 1–5)
 `happiness` · `usability` (Nielsen) · `simplicity` · `aesthetics` (Vertrauen) · `task_success`. Plus `would_recommend` (0–10), `worth_80eur` (ja/nein). → docs/persona-tests/_metrics.md (Trend je Runde).
@@ -453,6 +453,47 @@ neue Use-Cases.
 **Fragen-/Antwort-Design (1b, Verbands-Perspektive)**
 - ⬜ **QB1.4.3 (ID 254): tätigkeitsbezogen, nicht nachweisbasiert [Schärfung Fischer, ×2]** [Reimann] — Vorschlag: „Sind individuelle Betreuungsangebote in der Betreuungsverlaufsdokumentation festgehalten und quartalsweise evaluiert?" + nein → CTA „Betreuungsplanung erzeugen".
 - ⬜ **QB3.3.4 (ID 272): „genügend Zeit" normativ undefiniert [×4 Tester, R5+R6+R7]** [Reimann] — Vorschlag: „Ist der zeitliche Umfang der Leitungsaufgaben in einer Stellenbeschreibung oder im Dienstplan geregelt?" + nein → CTA „Stellenbeschreibung erzeugen".
+
+---
+
+## Runde 8 — neue Befunde (Emotion/Trust/Conversion, 5 Tester konsolidiert, 2026-05-24)
+
+**Kontext:** QMB/Berater/skeptische Inhaberin/Power-User/Conversion-Tester (Level 4). HEART-Schnitt 2.6/3.0/3.4/3.6/1.8, would_recommend 4.2/10, worth_80eur 0% — stark gedrückt durch den P0 (Bestandsaufnahme down). Erste Runde, in der das Redesign live getestet werden konnte → **Konzept einhellig gelobt**, aber auf Prod nicht erreichbar.
+
+**Positiv bestätigt (nicht erneut melden)**
+- ✅ **Onboarding Preis/Laufzeit sichtbar** — Schritt 2 zeigt „14 Tage kostenlos, danach 80 €/Mt (netto), 24 Monate Mindestlaufzeit" + AGB-Link. R2-Befund behoben.
+- ✅ **Impressum/Datenschutz/AGB + Anbieter im Onboarding** — Footer des Onboarding-Formulars korrekt. R2-Befund behoben.
+- ✅ **First-Run-Welcome** — Dashboard zeigt 3-Schritte-Karte. R2-Befund behoben.
+- ✅ **Report-PDF Seite 1 vollständig** — QB-Übersicht + offene Punkte auf Seite 1 (auch bei 0%-Bearbeitungsstand). R2–R6-P1 behoben.
+- ✅ **Konto-Tab `?tab=recht` Deep-Link** — Screenshot bestätigt: Tab korrekt angesprungen. R2/R3/R4/R5/R7-Befund behoben.
+- ✅ **Daten-Export (Art. 20 DSGVO)** — `GET /api/org/export` → 200, vollständiger JSON-Export.
+- ✅ **Org-Löschung** — Sektion vorhanden auf Recht-&-Daten-Tab.
+- ✅ **AVV-Banner auf Konto** — `AvvGateBanner` sichtbar mit CTA-Link.
+
+**P0 — NEU**
+- 🔧 **Geführte Bestandsaufnahme HTTP 500 [×5, ALLE Tester, visuell+API]** — `GET /api/intake/assessments/{ref}/catalog` + `/plan` → HTTP 500, Frontend „Unbekannter Fehler". **ROOT CAUSE gefunden:** `.github/workflows/deploy.yml` rsyncte nur `apps/backend/app/`+`tests/`, NIE `migrations/` + `seed/` → Migration 0017 erreichte den Server-Build-Context nie → Intake-Tabellen fehlten → 500. (Mein früherer „verifiziert"-Check sah nur 401, weil die Auth-Dependency VOR dem Handler greift — der DB-Fehler kommt erst mit gültiger Session.) **FIX deployt in dieser Runde** (Commit `a9ceeeb`: ganzes `apps/backend/` syncen). Nach Deploy mit Auth re-verifizieren (Katalog → 200 + `migrated_item_count>0`).
+- ⬜ **Impressum mit Platzhalter `[Straße] [PLZ] [Ort]` + „muss vor Go-live ergänzt werden" [R8-2/R8-3, visuell] — §5 TMG-Verstoß im Live-Betrieb.** Echte Anbieter-Anschrift (Fröhlich Dienste) nötig → nur durch Betreiber befüllbar. **Flag an Daniel.**
+
+**P1 — NEU**
+- ⬜ **AGB-Zustimmung per Click-to-Agree ohne Checkbox — Trust-Vorbehalt bei 24-Monate-Abo [R8-3]** — Onboarding Schritt 2: „Mit ‚Konto erstellen' stimmen Sie …" (text-xs, kaum sichtbar). Kein Ankreuz-Feld. Für abo-skeptische Inhaberinnen mit 24-Monats-Commitment suboptimal. → Checkbox oder Hinweis-Block auf text-sm aufwerten.
+- ⬜ **AVV-Banner fehlt auf /dokumente [R8-3]** — `AvvGateBanner` nur in `konto/page.tsx` eingebunden (1 Stelle). Wer Dokumente generiert ohne Konto-Seite je zu besuchen, sieht keinen AVV-Hinweis. → `AvvGateBanner` in `dokumente/page.tsx` einbauen (3 Zeilen).
+
+**P2 — NEU**
+- ⬜ **Stammdaten-Import auf Tab „Recht & Daten" statt „Organisation" [R8-3, Schärfung R2, ×2]** — Konzeptionell falscher Tab; Import von Betriebsstammdaten ≠ Rechtliches. Suchkosten für Inhaberinnen.
+- ⬜ **Datenlösch-Frist nach Kündigung nicht sichtbar [R8-3]** — AVV §6 enthält die Klausel, aber nur im Modal-Volltext. Sichtbarer Satz auf Recht-&-Daten-Seite fehlt. Wichtig für datenschutz-sensible Nutzerinnen.
+- ⬜ **Kein „nach Testphase"-Hinweis im Onboarding [R8-3]** — „Die Diagnose bleibt dauerhaft kostenlos" unklar (gilt das auch nach Kündigung?). Satz „vor Ende der 14 Tage jederzeit kündbar" fehlt.
+
+**Fragen-/Antwort-Design (Bestandsaufnahme — Konzeptbefund, API nicht erreichbar)**
+- ⬜ **Neue Intake-Fragen in `/readiness/{ref}`-Ansicht noch ohne Nachweis-Anker [R8-3]** — QB1.1.1 „Wird der Informationssammlung strukturiert vorgegangen?", QB1.1.2 „Werden An-/Zugehörige befragt?" → Ja/Teilweise/Nein/entfällt (besser als ABCD), aber kein Satz „Ist das in der Pflegedokumentation nachvollziehbar?" Schärft R5–R7-Befunde zur nachweis-basierten Reformulierung. Konzeptuell: Signal-Labels „Gut aufgestellt / Im Aufbau / Wir unterstützen Sie" sind erheblicher Tone-Verbesserung gegenüber ABCD.
+- ✅/Konzept bestätigt [R8-1/R8-4, aus YAML gelesen, da API down]: Intake-Inhalt QB1–5 ist „konsequent objektiv-deskriptiv, fragenspezifisch, Signal+Vorlage je Option". Positivbeispiele **QB5.1.1** (QM-Maßnahmen-Mehrfachauswahl statt „geeignet ja/nein") und **QB1.1.2** (Partizipation mit Doku-Stufen). Inhaber-Vision im Code erfüllt. Nachschärfung: QB2 **Progressive Disclosure** — bei `nz`/„nicht angeboten" Folgefragen ausblenden.
+
+**Weitere Befunde R8-1/2/4/5 (konsolidiert)**
+- ⬜ **Stiller Overwrite = Datenverlust [R8-4, ×6 kumuliert]** — Re-`POST /generator/generate` ersetzt Vorgänger lautlos (alte Doc-ID→404), kein Confirm/Versioning. Schärft R4 weiter.
+- ⬜ **MassnahmenPlan-Sidebar: dokument-Aktion nur Text „Vorlage verfügbar", kein klickbarer Button [R8-4, P2]** — Conversion-Trigger fehlt in der Plan-Übersicht (Ein-Klick-CTA existiert nur im IntakeBlock). → Plan-Maßnahme mit „Vorlage erstellen →" verlinken.
+- ⬜ **„Vollzugang buchen" nur E-Mail-Anfrage, kein Self-Service-Checkout [R8-5, P2]** — Conversion-Reibung am Trial-Ende.
+- ⬜ **Mappe-Deckblatt 1a §-Angabe fachlich prüfen [R8-5, P2]** — Tester meldet „§ 71" statt vermuteter Prüfgrundlage „§ 114 SGB XI" (1a). Verifikation nötig (1b-§71-Abs.1a war korrekt).
+- ⬜ **Dashboard zeigt „Dringendste Lücken" (rote Badges) zuerst → Überforderung [R8-1, P2, emotion]** — trotz entspanntem Begleittext erste Reaktion negativ. → Stärken/positiven Stand zuerst, Lücken danach.
+- ⬜ **Assessment-Titel `null` → „Assessment: –", kein Rename (PATCH 405) [R8-1, ×7 kumuliert, P3]** — Dauerbefund.
 
 ---
 
