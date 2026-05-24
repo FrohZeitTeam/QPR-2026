@@ -1,0 +1,141 @@
+"""readiness_engine — reine Bereitschafts-Ableitung (Redesign AP1, Engine-Kern).
+
+Vereinheitlicht die alte A/B/C/D-/ja-nein-/freitext-Welt und die neue
+intake-Options-Welt auf EINE Signal-Skala und leitet daraus die QB-Bereitschaft
+(Ampel) ab — OBJEKTIV (das System wertet, nicht der Nutzer).
+
+Signal-Skala (löst intern A/B/C/D als Wertung ab):
+    stark  → erfüllt/Stärke            → Ampel grün
+    teil   → teilweise/im Aufbau       → Ampel gelb
+    offen  → Lücke/Handlungsbedarf     → Ampel rot
+    nz     → nicht zutreffend/neutral  → Ampel grau (NIE Lücke)
+
+Kernprinzipien (Experten-Review bestätigt):
+- **Nicht-bewertbare Bereiche** (QB4 „beschreibend/beratend") liefern IMMER `nz`
+  — nie eine Note, nie eine Lücke. (`scorable=False`)
+- **Unbeantwortet** bei bewertbaren Items → `offen` (echte Lücke);
+  bei nicht-bewertbaren → `nz` (kein Selbstvorwurf, keine Schein-Lücke).
+- **D** (eingetretene Gefährdung) ist `offen` + `severe` (MD-K.O.-Kriterium).
+
+Diese Funktionen sind PUR und unit-testbar. Die Verdrahtung in den Live-Pfad
+(Ablösung von readiness_service.compute_scores) erfolgt in einem späteren AP.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+# ── Signal-Skala ────────────────────────────────────────────────────────────
+STARK = "stark"
+TEIL = "teil"
+OFFEN = "offen"
+NZ = "nz"
+
+_VALID_SIGNALS = (STARK, TEIL, OFFEN, NZ)
+
+# „Strenge"-Rang für Aggregation (höher = handlungsbedürftiger). nz liegt außerhalb
+# der Wertung (neutral) und wird bei der Aggregation übersprungen, solange es eine
+# gewertete Option gibt.
+_RANK = {STARK: 1, TEIL: 2, OFFEN: 3}
+
+_SIGNAL_TO_AMPEL = {STARK: "gruen", TEIL: "gelb", OFFEN: "rot", NZ: "grau"}
+
+# Legacy-Status → Signal (vereinheitlicht alte Antworten mit der neuen Skala).
+_LEGACY_STARK = {"A", "ja", "erfuellt"}
+_LEGACY_TEIL = {"B", "teilweise"}
+_LEGACY_OFFEN = {"C", "D", "nein", "offen"}
+_LEGACY_NZ = {"entfaellt", "tnz", "nicht_zutreffend"}
+
+
+def signal_to_ampel(signal: str) -> str:
+    """Signal → Ampelfarbe (gruen/gelb/rot/grau)."""
+    return _SIGNAL_TO_AMPEL.get(signal, "grau")
+
+
+def is_severe_legacy(status: str | None) -> bool:
+    """D = eingetretene Gefährdung → in der echten MD-Prüfung K.O.-Kriterium."""
+    return status == "D"
+
+
+def legacy_to_signal(status: str | None, *, scorable: bool = True) -> str:
+    """Bildet einen Alt-Status auf die Signal-Skala ab.
+
+    scorable=False (z. B. QB4 beschreibend) → IMMER ``nz`` (nie Note/Lücke).
+    Unbeantwortet (status=None) → ``offen`` wenn bewertbar, sonst ``nz``.
+    """
+    if not scorable:
+        return NZ
+    if status is None:
+        return OFFEN
+    if status in _LEGACY_STARK:
+        return STARK
+    if status in _LEGACY_TEIL:
+        return TEIL
+    if status in _LEGACY_OFFEN:
+        return OFFEN
+    if status in _LEGACY_NZ:
+        return NZ
+    # Unbekannter/Alt-Wert → konservativ als Lücke behandeln.
+    return OFFEN
+
+
+def aggregate_signals(signals: list[str]) -> str:
+    """Aggregiert mehrere Options-/Fragen-Signale zu EINEM (strengstes gewinnt).
+
+    nz wird übersprungen, solange es ≥1 gewertetes Signal gibt; sind ALLE nz
+    (oder leer) → nz.
+    """
+    scored = [s for s in signals if s in _RANK]
+    if not scored:
+        return NZ
+    return max(scored, key=lambda s: _RANK[s])
+
+
+@dataclass(frozen=True)
+class ItemReadiness:
+    """Normalisiertes Bereitschafts-Zwischenformat je Item (Quelle egal)."""
+
+    signal: str
+    severe: bool = False
+    scorable: bool = True
+
+    @property
+    def is_gap(self) -> bool:
+        # Lücke = offen UND bewertbar. nz/teil/stark sind nie Lücke;
+        # nicht-bewertbare Items (QB4) sind NIE eine Lücke.
+        return self.scorable and self.signal == OFFEN
+
+
+def item_from_legacy(status: str | None, *, scorable: bool = True) -> ItemReadiness:
+    """ItemReadiness aus einem Legacy-Status (Brücke für nicht-migrierte Items)."""
+    return ItemReadiness(
+        signal=legacy_to_signal(status, scorable=scorable),
+        severe=scorable and is_severe_legacy(status),
+        scorable=scorable,
+    )
+
+
+def item_from_options(option_signals: list[str], *, scorable: bool = True) -> ItemReadiness:
+    """ItemReadiness aus den Signalen der gewählten intake-Optionen.
+
+    scorable=False → neutral (nz). Sonst Aggregat (strengstes Signal).
+    """
+    if not scorable:
+        return ItemReadiness(signal=NZ, scorable=False)
+    return ItemReadiness(signal=aggregate_signals(option_signals), scorable=True)
+
+
+def qb_ampel(items: list[ItemReadiness]) -> str:
+    """Bereitschafts-Ampel eines QB aus seinen Item-Signalen.
+
+    Nur bewertbare Items zählen. rot, falls ≥1 offen; sonst gelb falls ≥1 teil;
+    sonst gruen falls ≥1 stark; sonst grau (alles nz / nichts bewertbar).
+    """
+    scored = [it.signal for it in items if it.scorable and it.signal in _RANK]
+    if not scored:
+        return "grau"
+    if OFFEN in scored:
+        return "rot"
+    if TEIL in scored:
+        return "gelb"
+    return "gruen"
