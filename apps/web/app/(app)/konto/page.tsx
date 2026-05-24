@@ -1073,15 +1073,33 @@ export default function KontoPage() {
   ];
   const [tab, setTab] = useState<string>("profil");
   useEffect(() => {
-    function applyHash() {
+    const valid = new Set(["profil", "organisation", "abo", "team", "recht"]);
+    // Aliase für bookmarkbare/verlinkte Deep-Links (mehrfach von Testern gemeldet)
+    const alias: Record<string, string> = { vereinbarungen: "recht", mitglieder: "team" };
+    function applyDeepLink() {
+      const q = new URLSearchParams(window.location.search).get("tab") || "";
       const h = window.location.hash.replace("#", "");
-      if (h === "vereinbarungen") setTab("recht");
-      else if (h === "abo") setTab("abo");
+      const want =
+        (valid.has(q) && q) || alias[q] || (valid.has(h) && h) || alias[h] || "";
+      if (want) setTab(want);
     }
-    applyHash();
-    window.addEventListener("hashchange", applyHash);
-    return () => window.removeEventListener("hashchange", applyHash);
+    applyDeepLink();
+    window.addEventListener("hashchange", applyDeepLink);
+    return () => window.removeEventListener("hashchange", applyDeepLink);
   }, []);
+
+  // Tab-Wechsel auch in der URL (?tab=) spiegeln → bookmarkbar/teilbar
+  function selectTab(key: string) {
+    setTab(key);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", key);
+      url.hash = "";
+      window.history.replaceState(null, "", url.toString());
+    } catch {
+      /* no-op */
+    }
+  }
 
   // Leitung-Label abhängig von pruefteil
   const leitungLabel =
@@ -1117,7 +1135,7 @@ export default function KontoPage() {
           <button
             key={t.key}
             type="button"
-            onClick={() => setTab(t.key)}
+            onClick={() => selectTab(t.key)}
             aria-current={tab === t.key ? "page" : undefined}
             className={`-mb-px px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
               tab === t.key
