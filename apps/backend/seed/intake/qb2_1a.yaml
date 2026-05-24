@@ -649,7 +649,7 @@ items:
             is_default_nz: false
             actions:
               - {kind: "dokument", target: "hautbefund_verlaufsbogen"}
-              - {kind: "prozess", target: "Hautinspektion bei jedem Pflegeeinsatz dokumentieren; bei aerztlich verordneter Wundversorgung in QB3 (Wunddokumentation) wechseln"}
+              - {kind: "prozess", target: "Hautinspektion je Einsatz dokumentieren; bei verordneter Wundversorgung zu QB3 (Wunddoku) wechseln"}
           - option_key: "kein_vorgehen"
             label: "Ein festes Vorgehen ist noch nicht etabliert."
             signal: "offen"

@@ -21,8 +21,11 @@ fi
 if [ "$RUN_SEED" = "true" ]; then
   echo "[entrypoint] seed checklists (idempotent)"
   python -m seed.seed_checklists
-  echo "[entrypoint] seed intake / Bestandsaufnahme (idempotent)"
-  python -m seed.seed_intake
+  echo "[entrypoint] seed intake / Bestandsaufnahme (idempotent, nicht-fatal)"
+  # Nicht-fatal: ein Fehler im additiven Intake-Seed darf den Backend-Start NIE
+  # verhindern (sonst Crash-Loop → 502). Schlägt er fehl, bleibt der Intake-Inhalt
+  # ggf. unvollständig, aber API + Legacy-Pfad laufen weiter.
+  python -m seed.seed_intake || echo "[entrypoint] WARN: seed_intake fehlgeschlagen — Start wird fortgesetzt"
 fi
 
 echo "[entrypoint] starting uvicorn (workers=$QPR_WORKERS, forwarded-allow-ips=$QPR_FORWARDED_ALLOW_IPS)"

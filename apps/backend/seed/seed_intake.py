@@ -252,6 +252,13 @@ def _seed_action(
     # ausfällt.
     action_kind: str = a_data.get("kind") or a_data.get("action_kind")
     target: str = a_data["target"]
+    # Defensiv: target ist VARCHAR(120). sqlite ignoriert die Länge, Postgres lehnt
+    # sie ab → würde den Seed (und damit den Container-Start) sprengen. Lieber kürzen.
+    if target and len(target) > 120:
+        warnings.warn(
+            f"intake-Seed: target >120 Zeichen, gekürzt: {target[:60]!r}…", stacklevel=2
+        )
+        target = target[:120]
     if not action_kind or action_kind not in _VALID_ACTION_KINDS:
         raise ValueError(
             f"Ungültiger action_kind {action_kind!r} (erlaubt: {sorted(_VALID_ACTION_KINDS)})"
