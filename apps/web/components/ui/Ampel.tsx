@@ -8,23 +8,25 @@ const AMPEL_CONFIG: Record<
   AmpelValue,
   { label: string; bgClass: string; textClass: string; dotClass: string }
 > = {
+  // dotClass nutzt die WCAG-AA-konformen Ampel-Token (globals.css), nicht mehr
+  // die alten, zu hellen Hex-Werte (#C6892A 2.99:1 / #2E8B57 4.25:1 → R5-3-B).
   gruen: {
     label: "Gut",
     bgClass: "bg-green-100",
     textClass: "text-green-800",
-    dotClass: "bg-[#2E8B57]",
+    dotClass: "bg-ampel-gruen",
   },
   gelb: {
     label: "Verbesserungsbedarf",
     bgClass: "bg-yellow-100",
     textClass: "text-yellow-800",
-    dotClass: "bg-[#C6892A]",
+    dotClass: "bg-ampel-gelb",
   },
   rot: {
     label: "Handlungsbedarf",
     bgClass: "bg-red-100",
     textClass: "text-red-800",
-    dotClass: "bg-[#B5341E]",
+    dotClass: "bg-ampel-rot",
   },
   "n/a": {
     label: "Nicht bewertet",
@@ -93,21 +95,22 @@ export function AmpelScore({ value, score, label }: AmpelScoreProps) {
 
   const borderColor =
     value === "gruen"
-      ? "border-[#2E8B57]"
+      ? "border-ampel-gruen"
       : value === "gelb"
-      ? "border-[#C6892A]"
+      ? "border-ampel-gelb"
       : value === "rot"
-      ? "border-[#B5341E]"
+      ? "border-ampel-rot"
       : "border-gray-300";
 
+  // Score-Zahl ist Text auf Weiß → WCAG-AA-Token statt der alten Hex-Werte.
   const scoreColor =
     value === "gruen"
-      ? "text-[#2E8B57]"
+      ? "text-ampel-gruen"
       : value === "gelb"
-      ? "text-[#C6892A]"
+      ? "text-ampel-gelb"
       : value === "rot"
-      ? "text-[#B5341E]"
-      : "text-gray-400";
+      ? "text-ampel-rot"
+      : "text-gray-500";
 
   return (
     <div className="flex flex-col items-center gap-2">
