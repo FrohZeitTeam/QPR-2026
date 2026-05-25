@@ -15,18 +15,31 @@ const links = [
 >
   <section style="padding: 5rem 0 6rem;">
     <div class="container-narrow" style="text-align: center;">
-      <!-- A/B/C/D-Kachelmarke -->
-      <span style="display: inline-grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 72px; height: 72px; margin: 0 auto 1.75rem;" aria-hidden="true">
-        <span style="background: #2ECC71; border-radius: 11px;"></span>
-        <span style="background: #F4C20D; border-radius: 11px;"></span>
-        <span style="background: #E67E22; border-radius: 11px;"></span>
-        <span style="background: #E74C3C; border-radius: 11px;"></span>
+      <!-- A/B/C/D-Kachelmarke mit Lupe + Pflänzchen (Konsistenz-Motiv) -->
+      <span style="display: inline-flex; align-items: flex-end; gap: 10px; margin: 0 auto 1.75rem;" aria-hidden="true">
+        <span style="position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 72px; height: 72px;">
+          <span style="background: #2ECC71; border-radius: 11px;"></span>
+          <span style="background: #F4C20D; border-radius: 11px;"></span>
+          <span style="background: #E67E22; border-radius: 11px;"></span>
+          <span style="background: #E74C3C; border-radius: 11px;"></span>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" style="position:absolute; right:-16px; top:-14px;">
+            <circle cx="10" cy="10" r="7" stroke="var(--color-petrol-700)" stroke-width="2" fill="#fff"/>
+            <path d="M15 15l5 5" stroke="var(--color-petrol-700)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <svg width="26" height="40" viewBox="0 0 70 96" fill="none">
+          <rect x="20" y="74" width="30" height="20" rx="4" fill="#C97B3C"/>
+          <rect x="18" y="70" width="34" height="8" rx="3" fill="#E08A47"/>
+          <path d="M35 72 C35 50 35 40 35 30" stroke="#1E8449" stroke-width="4" stroke-linecap="round"/>
+          <path d="M35 50 C20 46 14 34 16 24 C30 26 37 38 35 50Z" fill="#27AE60"/>
+          <path d="M35 44 C50 40 56 28 54 18 C40 20 33 32 35 44Z" fill="#2ECC71"/>
+        </svg>
       </span>
 
       <div style="font-size: 4.5rem; font-weight: 800; color: var(--color-petrol-700); line-height: 1; margin-bottom: 1rem;">404</div>
-      <h1 style="margin-bottom: 0.75rem;">Diese Seite gibt es nicht</h1>
+      <h1 style="margin-bottom: 0.75rem;">Diese Seite haben wir verlegt</h1>
       <p style="font-size: 1.0625rem; color: var(--color-neutral-600); max-width: 46ch; margin: 0 auto 2rem; line-height: 1.7;">
-        Die Adresse ist vielleicht veraltet oder enthält einen Tippfehler. Hier geht es weiter:
+        Die Adresse ist vielleicht veraltet oder enthält einen Tippfehler. Kein Problem — hier finden Sie schnell zurück.
       </p>
 
       <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2rem;">
@@ -34,6 +47,7 @@ const links = [
         <a href="/onboarding" class="btn-secondary">Kostenlos starten</a>
       </div>
 
+      <p style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-neutral-400); margin: 0 0 0.9rem;">Beliebte Seiten</p>
       <div style="display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; font-size: 0.9375rem;">
         {links.map((l) => (
           <a href={l.href} style="color: var(--color-petrol-700); text-decoration: none; font-weight: 600;">{l.label}</a>
