@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
+import ProblemBlock from "../components/ProblemBlock.astro";
 import TrustBlock from "../components/TrustBlock.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
 import ThreeSteps from "../components/ThreeSteps.astro";
@@ -11,30 +12,39 @@ import Segmente from "../components/Segmente.astro";
 
 const title = "QPR-2026: Readiness-Check für ambulante Pflege- & Betreuungsdienste";
 const description =
-  "Ab 1. Juli 2026 gelten neue MD-Qualitätsprüfungs-Richtlinien für ambulante Pflege- UND Betreuungsdienste (Teil 1a & 1b). QPR-2026 zeigt per Ampel-Check, wo Lücken bestehen — und schließt sie automatisch. Jetzt kostenlos starten.";
+  "Ab 1. Juli 2026 gelten neue MD-Qualitätsprüfungs-Richtlinien für ambulante Pflege- UND Betreuungsdienste (Teil 1a & 1b). QPR-2026 zeigt per Ampel-Check, wo Lücken bestehen — und liefert die passende Vorlage. Jetzt kostenlos prüfen.";
 ---
 <BaseLayout title={title} description={description}>
   <!-- Sektion 1: Hero + Social Proof Strip -->
+  <!-- Emotion: Angst → Ruhe (grüner Payoff im selben Blickfeld) -->
   <Hero />
 
-  <!-- Sektion 2: Problem/Stakes + Sektion 5: Trust/Beweis -->
-  <TrustBlock />
-
-  <!-- Für wen: Einzeldienst → Träger/Verbünde → Berater & Agenturen -->
+  <!-- Sektion 2: Für wen — Identifikation + Praxis-Proof (vor dem Problem, nie zwei Angst-Sektionen hintereinander) -->
   <Segmente />
 
-  <!-- Sektion 3: Lösung (4 Module inkl. Dokumentengenerierung) -->
+  <!-- Sektion 3: Problem / Stakes — A/B/C/D, Was sich ändert -->
+  <!-- Emotion: kontrollierte Dringlichkeit (folgt auf Identifikation, nicht auf Hero) -->
+  <ProblemBlock />
+
+  <!-- Sektion 4: Lösung — 4 Module inkl. Vorlagen-Generator -->
+  <!-- Emotion: Kompetenz (grüne Auflösung nach dem Problem-Block) -->
   <FeatureGrid />
 
-  <!-- Sektion 4: So funktioniert's -->
+  <!-- Sektion 5: So funktioniert's — 3 Schritte -->
+  <!-- Emotion: Entlastung / Machbarkeit -->
   <ThreeSteps />
 
-  <!-- Sektion 6: Preise-Teaser -->
+  <!-- Sektion 6: Beweis / Trust — Fachlich fundiert, DSGVO -->
+  <!-- Emotion: Sicherheit (nach Lösung + Schritte, bewiesener Wert zuerst) -->
+  <TrustBlock />
+
+  <!-- Sektion 7: Preise -->
   <PriceTable />
 
-  <!-- Sektion 7: FAQ/Einwände (Top 6) -->
+  <!-- Sektion 8: FAQ / Einwände -->
   <FAQ limit={6} />
 
-  <!-- Sektion 8: Finaler CTA -->
+  <!-- Sektion 9: Finaler CTA -->
+  <!-- Emotion: Entlastung (kein Angst-Abschluss) -->
   <CTABlock />
 </BaseLayout>
