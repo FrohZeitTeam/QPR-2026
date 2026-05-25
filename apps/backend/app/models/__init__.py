@@ -26,6 +26,7 @@ from app.models.case_plausibility import (
     CaseChainLink,
     CasePlausibilityFinding,
 )
+from app.models.fachgespraech import FachgespraechSession, FachgespraechTurn
 
 __all__ = [
     "Organization",
@@ -56,4 +57,6 @@ __all__ = [
     "CareCase",
     "CaseChainLink",
     "CasePlausibilityFinding",
+    "FachgespraechSession",
+    "FachgespraechTurn",
 ]
