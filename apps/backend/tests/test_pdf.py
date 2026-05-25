@@ -418,3 +418,332 @@ class TestCoverPdfSmoke:
         assert "[sonstiges]" not in text, (
             f"Rohwert '[sonstiges]' im TOC-Eintrag — Label-Mapping fehlt:\n{text[:400]}"
         )
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# P6a — Vollständigkeits-Deckblatt
+# ─────────────────────────────────────────────────────────────────────────────
+
+class TestCoverageDeckelblatt:
+    """P6a: Deckblatt zeigt Coverage-Zahlen aus compute_coverage (kein Falsch-grün)."""
+
+    def _extract_pdf_text(self, pdf_bytes: bytes) -> str:
+        import io
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
+
+    def test_cover_shows_coverage_numbers_consistent_with_api(self):
+        """P6a-Kern: Coverage-% im PDF == compute_coverage-Output (API-Konsistenz).
+
+        Eine Org mit 0 Dokumenten → Coverage = 0 %. Das PDF muss '0 %' enthalten
+        und darf nicht '100 %' (Falsch-grün) zeigen.
+        """
+        from datetime import date
+        from app.services.pruefungsmappe_service import _build_cover_pdf
+        from app.services.mappe_slots import compute_coverage
+
+        cov = compute_coverage("1a", [], date.today())
+        pdf = _build_cover_pdf("Testdienst", "1a", [], None, coverage=cov, slots=[])
+        text = self._extract_pdf_text(pdf)
+
+        pct = cov["overall"]["coverage_percent"]
+        req = cov["overall"]["slots_required"]
+        ful = cov["overall"]["slots_fulfilled"]
+        assert str(pct) in text, (
+            f"Coverage-% ({pct}) nicht im Deckblatt-Text.\nExtrahiert:\n{text[:600]}"
+        )
+        assert "0" in text  # frisch = 0 %
+        # Falsch-grün: bei 0 Docs darf kein '100 %' stehen
+        assert "100 %" not in text, (
+            "Falsch-grün: Deckblatt zeigt '100 %' ohne Dokumente!"
+        )
+
+    def test_cover_shows_per_qb_coverage_1a(self):
+        """P6a: QB-Tabelle enthält alle QB1–QB5 für Prüfteil 1a."""
+        from datetime import date
+        from app.services.pruefungsmappe_service import _build_cover_pdf
+        from app.services.mappe_slots import compute_coverage, compute_slots
+
+        cov = compute_coverage("1a", [], date.today())
+        slots = compute_slots("1a", [], date.today())
+        pdf = _build_cover_pdf("Testdienst", "1a", [], None, coverage=cov, slots=slots)
+        text = self._extract_pdf_text(pdf)
+
+        for qb in ["QB1", "QB2", "QB3", "QB4", "QB5"]:
+            assert qb in text, (
+                f"QB {qb} fehlt im Deckblatt-Text:\n{text[:600]}"
+            )
+
+    def test_cover_shows_per_qb_coverage_1b(self):
+        """P6a: 1b-Deckblatt zeigt QB1/QB2/QB3 (nicht QB4/QB5)."""
+        from datetime import date
+        from app.services.pruefungsmappe_service import _build_cover_pdf
+        from app.services.mappe_slots import compute_coverage, compute_slots
+
+        cov = compute_coverage("1b", [], date.today())
+        slots = compute_slots("1b", [], date.today())
+        pdf = _build_cover_pdf("Testdienst 1b", "1b", [], None, coverage=cov, slots=slots)
+        text = self._extract_pdf_text(pdf)
+
+        for qb in ["QB1", "QB2", "QB3"]:
+            assert qb in text, f"QB {qb} fehlt im 1b-Deckblatt:\n{text[:600]}"
+
+    def test_cover_falschgruen_only_drafts_zero_green(self):
+        """P6a Falsch-grün-Gate: Org mit nur Entwürfen → grüne Garantie-Zahl bleibt 0.
+
+        Szenario: ein Hygieneplan-Entwurf (released_at=None) →
+        slots_fulfilled == 0, draft_coverage > 0.
+        Das Deckblatt muss 'Freigegeben: 0' zeigen, nicht '1'.
+        """
+        from datetime import date
+        from app.services.pruefungsmappe_service import _build_cover_pdf
+        from app.services.mappe_slots import compute_coverage, compute_slots
+
+        docs = [_doc(
+            id=10, slot_key="qb5.hygieneplan",
+            generator_template_id="hygieneplan",
+            released_at=None,  # Entwurf — nicht freigegeben
+        )]
+        cov = compute_coverage("1a", docs, date.today())
+        slots = compute_slots("1a", docs, date.today())
+
+        assert cov["overall"]["slots_fulfilled"] == 0, "Test-Vorbedingung: Entwurf zählt nicht als erfüllt"
+        assert cov["overall"]["slots_in_progress"] >= 1
+
+        pdf = _build_cover_pdf("Testdienst", "1a", docs, None, coverage=cov, slots=slots)
+        text = self._extract_pdf_text(pdf)
+
+        # "Freigegeben: 0 / N" muss im Text stehen
+        assert "Freigegeben: 0" in text, (
+            f"Falsch-grün: Entwurf wurde als freigegeben gezählt!\n{text[:800]}"
+        )
+
+    def test_cover_disclaimer_selbstvorbereitung(self):
+        """P6a Gate: Deckblatt enthält 'Selbstvorbereitung' (kein 'amtlich vollständig')."""
+        from datetime import date
+        from app.services.pruefungsmappe_service import _build_cover_pdf
+        from app.services.mappe_slots import compute_coverage, compute_slots
+
+        cov = compute_coverage("1a", [], date.today())
+        slots = compute_slots("1a", [], date.today())
+        pdf = _build_cover_pdf("Testdienst", "1a", [], None, coverage=cov, slots=slots)
+        text = self._extract_pdf_text(pdf)
+
+        assert "Selbstvorbereitung" in text, (
+            f"Disclaimer 'Selbstvorbereitung' fehlt im Deckblatt:\n{text[:600]}"
+        )
+        # Strikter Check: keine positive Vollständigkeitsaussage ohne Verneinung.
+        # Erlaubt: "KEINE amtliche Vollständigkeitserklärung" (Disclaimer).
+        # Verboten: "ist amtlich vollständig" o. ä. positive Behauptung.
+        low = text.lower()
+        # "keine amtliche vollständigkeit..." ist der gewollte Disclaimer — OK.
+        # Wir prüfen, dass kein positiver Satz wie "ist amtlich vollständig" vorkommt.
+        assert "ist amtlich vollständig" not in low and "gilt als amtlich" not in low, (
+            f"Deckblatt enthält positive amtliche Vollständigkeitsbehauptung!\n{text[:600]}"
+        )
+
+    def test_cover_lueckenliste_shows_empty_slots(self):
+        """P6a: Lückenliste zeigt leere Pflicht-Slots als 'FEHLT'."""
+        from datetime import date
+        from app.services.pruefungsmappe_service import _build_cover_pdf
+        from app.services.mappe_slots import compute_coverage, compute_slots
+
+        cov = compute_coverage("1a", [], date.today())
+        slots = compute_slots("1a", [], date.today())
+        pdf = _build_cover_pdf("Testdienst", "1a", [], None, coverage=cov, slots=slots)
+        text = self._extract_pdf_text(pdf)
+
+        # Bei leerer Org: mind. ein FEHLT in der Lückenliste
+        assert "FEHLT" in text, (
+            f"Lückenliste zeigt keine 'FEHLT'-Einträge für leere Slots:\n{text[:800]}"
+        )
+
+    def test_cover_no_ik_platzhalter_d8_when_ik_present(self):
+        """D8: kein IK-Platzhalter sichtbar, wenn IK-Daten vorhanden."""
+        from datetime import date
+        from types import SimpleNamespace
+        from app.services.pruefungsmappe_service import _build_cover_pdf
+        from app.services.mappe_slots import compute_coverage, compute_slots
+
+        org = SimpleNamespace(
+            ik_number="123456789",
+            street="Musterstraße 1",
+            postal_code="12345",
+            city="Musterstadt",
+        )
+        cov = compute_coverage("1a", [], date.today())
+        slots = compute_slots("1a", [], date.today())
+        pdf = _build_cover_pdf("Testdienst", "1a", [], None, org=org, coverage=cov, slots=slots)
+        text = self._extract_pdf_text(pdf)
+
+        assert "bitte im Org-Profil eintragen" not in text, (
+            f"D8: IK-Platzhalter sichtbar obwohl IK-Daten gesetzt:\n{text[:600]}"
+        )
+        assert "123456789" in text
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# P6b — Item→Beleg-Index
+# ─────────────────────────────────────────────────────────────────────────────
+
+class TestItemIndex:
+    """P6b: build_item_index Invertierung, QPR-Sortierung, CSV, PDF."""
+
+    def test_item_index_all_items_in_qpr_sort_order(self):
+        """P6b: build_item_index liefert alle item_codes des Prüfteils in QPR-Sortierung.
+
+        QPR-Sortierung: QB1.1.1 < QB1.2.1 < QB1.10.1 (numerisch, nicht lexikografisch).
+        """
+        from datetime import date
+        from app.services.pruefungsmappe_service import build_item_index
+
+        index = build_item_index("1a", [], date.today())
+        codes = [e["item_code"] for e in index]
+
+        # Alle Codes vorhanden (mind. die Kern-Items aus mappe_slots)
+        assert len(codes) > 0, "Index ist leer"
+
+        # Prüfe QPR-Sortierung: QB1.2.x muss vor QB1.10.x kommen (num, nicht lex)
+        # Finde die ersten QB1.2.x und QB1.10.x falls vorhanden
+        qb1_2 = next((i for i, c in enumerate(codes) if c.startswith("QB1.2.")), None)
+        qb1_10 = next((i for i, c in enumerate(codes) if c.startswith("QB1.10.")), None)
+        if qb1_2 is not None and qb1_10 is not None:
+            assert qb1_2 < qb1_10, (
+                f"Lexikografische statt numerischer Sort: QB1.10.x (idx {qb1_10}) vor QB1.2.x (idx {qb1_2})"
+            )
+
+        # Keine Duplikate
+        assert len(codes) == len(set(codes)), f"Doppelte item_codes im Index: {[c for c in codes if codes.count(c) > 1]}"
+
+    def test_item_index_no_beleg_explicit(self):
+        """P6b: Items ohne Beleg erscheinen explizit mit leerer documents-Liste."""
+        from datetime import date
+        from app.services.pruefungsmappe_service import build_item_index
+
+        index = build_item_index("1a", [], date.today())
+        no_beleg = [e for e in index if not e["documents"]]
+        assert len(no_beleg) > 0, (
+            "Keine Items ohne Beleg — leere Org sollte alle Items ohne Beleg liefern"
+        )
+
+    def test_item_index_with_doc_links_to_correct_start_page(self):
+        """P6b: Beleg mit doc_start_pages zeigt korrekte Startseite."""
+        from datetime import date
+        from app.services.pruefungsmappe_service import build_item_index
+
+        doc = _doc(
+            id=42,
+            slot_key="qb5.hygieneplan",
+            released_at=datetime(2026, 1, 1),
+            valid_until=None,
+        )
+        doc_start_pages = {42: 7}
+        index = build_item_index("1a", [doc], date.today(), doc_start_pages=doc_start_pages)
+
+        # Suche nach QB5.4.1 (item_code des Hygieneplan-Slots)
+        hy_entries = [e for e in index if "qb5.hygieneplan" in e.get("slot_key", "")]
+        assert hy_entries, "Kein Eintrag für hygieneplan-Slot im Index"
+
+        for entry in hy_entries:
+            if entry["documents"]:
+                for d in entry["documents"]:
+                    if d["id"] == 42:
+                        assert d["start_page"] == 7, (
+                            f"Startseite falsch: erwartet 7, erhalten {d['start_page']}"
+                        )
+
+    def test_item_index_csv_matches_pdf_index(self):
+        """P6b: item_index.csv ist deckungsgleich mit dem Index-Inhalt (gleiche item_codes)."""
+        from datetime import date
+        from app.services.pruefungsmappe_service import build_item_index, build_item_index_csv
+
+        index = build_item_index("1a", [], date.today())
+        csv_bytes = build_item_index_csv("1a", [], date.today())
+
+        # CSV-Codes extrahieren (Spalte 0, ohne Header-Zeile)
+        csv_text = csv_bytes.decode("utf-8-sig")  # BOM entfernen
+        lines = csv_text.strip().split("\n")
+        header = lines[0]
+        assert "Item-Code" in header, f"CSV-Header fehlt: {header}"
+
+        csv_codes = {line.split(";")[0] for line in lines[1:] if line.strip()}
+        index_codes = {e["item_code"] for e in index}
+
+        assert csv_codes == index_codes, (
+            f"CSV-Codes != Index-Codes.\n"
+            f"Nur in CSV: {csv_codes - index_codes}\n"
+            f"Nur im Index: {index_codes - csv_codes}"
+        )
+
+    def test_item_index_csv_no_beleg_row(self):
+        """P6b: CSV zeigt '— kein Beleg hinterlegt' für Items ohne Beleg."""
+        from datetime import date
+        from app.services.pruefungsmappe_service import build_item_index_csv
+
+        csv_bytes = build_item_index_csv("1a", [], date.today())
+        csv_text = csv_bytes.decode("utf-8-sig")
+        assert "kein Beleg hinterlegt" in csv_text, (
+            "CSV zeigt keine 'kein Beleg hinterlegt'-Einträge für leere Org"
+        )
+
+    def test_item_index_pdf_builds_without_error(self):
+        """P6b: _build_item_index_pdf läuft für 1a und 1b ohne Exception durch."""
+        from datetime import date
+        from app.services.pruefungsmappe_service import _build_item_index_pdf
+
+        pdf_1a = _build_item_index_pdf("1a", [], date.today())
+        assert pdf_1a[:5] == b"%PDF-", "1a Item-Index-PDF hat keinen gültigen PDF-Header"
+
+        pdf_1b = _build_item_index_pdf("1b", [], date.today())
+        assert pdf_1b[:5] == b"%PDF-", "1b Item-Index-PDF hat keinen gültigen PDF-Header"
+
+    def test_item_index_pdf_contains_no_beleg_text(self):
+        """P6b: Item-Index-PDF enthält 'kein Beleg hinterlegt' für leere Org."""
+        import io
+        from datetime import date
+        from pypdf import PdfReader
+        from app.services.pruefungsmappe_service import _build_item_index_pdf
+
+        pdf = _build_item_index_pdf("1a", [], date.today())
+        reader = PdfReader(io.BytesIO(pdf))
+        text = "\n".join(page.extract_text() or "" for page in reader.pages)
+        assert "kein Beleg hinterlegt" in text, (
+            f"Item-Index-PDF zeigt 'kein Beleg hinterlegt' nicht:\n{text[:600]}"
+        )
+
+    def test_qpr_sort_key_numeric_not_lexicographic(self):
+        """P6b: _qpr_sort_key sortiert numerisch (QB1.10.1 > QB1.2.1)."""
+        from app.services.pruefungsmappe_service import _qpr_sort_key
+
+        assert _qpr_sort_key("QB1.2.1") < _qpr_sort_key("QB1.10.1"), (
+            "Lexikografisch statt numerisch: QB1.10.1 sollte > QB1.2.1 sein"
+        )
+        assert _qpr_sort_key("QB1.1.1") < _qpr_sort_key("QB1.1.2"), (
+            "QB1.1.1 sollte < QB1.1.2 sein"
+        )
+        assert _qpr_sort_key("QB1.1.1") < _qpr_sort_key("QB2.1.1"), (
+            "QB1 sollte < QB2 sein"
+        )
+
+    def test_zip_contains_item_index_csv(self):
+        """P6b: build_mappe_zip enthält '00_item_index.csv'."""
+        import io
+        import zipfile
+        from datetime import date
+        from unittest.mock import MagicMock, patch
+        from app.services.pruefungsmappe_service import build_mappe_zip
+
+        mock_db = MagicMock()
+        # Kein DB-Dokument → leere Liste
+        with patch("app.services.pruefungsmappe_service._collect_docs", return_value=[]):
+            zip_bytes = build_mappe_zip(mock_db, 1, pruefteil="1a", org_name="Test")
+
+        zf = zipfile.ZipFile(io.BytesIO(zip_bytes))
+        names = zf.namelist()
+        assert "00_item_index.csv" in names, (
+            f"item_index.csv fehlt im ZIP. Enthaltene Dateien: {names}"
+        )
+        assert "00_Pruefer_Item_Index.pdf" in names, (
+            f"Pruefer_Item_Index.pdf fehlt im ZIP. Enthaltene Dateien: {names}"
+        )
