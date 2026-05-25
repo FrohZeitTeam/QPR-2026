@@ -1123,7 +1123,7 @@ export default function KontoPage() {
       {/* AVV-Gate-Banner — bereichsübergreifend sichtbar */}
       {org && !org.avv_accepted && (
         <div className="mb-4">
-          <AvvGateBanner avvAccepted={false} anchorHref="#vereinbarungen" />
+          <AvvGateBanner avvAccepted={false} onSelect={() => selectTab("recht")} />
         </div>
       )}
 

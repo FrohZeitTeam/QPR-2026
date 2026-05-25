@@ -12,17 +12,36 @@ import Link from "next/link";
 interface AvvGateBannerProps {
   avvAccepted: boolean;
   /**
-   * Ziel-ID des Vereinbarungen-Abschnitts auf der Konto-Seite.
-   * Standard: /konto#vereinbarungen
+   * Ziel der Verlinkung, wenn der Banner auf einer ANDEREN Seite steht.
+   * Standard: /konto?tab=recht (öffnet direkt den Tab „Recht & Daten").
    */
   anchorHref?: string;
+  /**
+   * Wird der Banner auf der Konto-Seite selbst gezeigt, schaltet onSelect den
+   * Tab direkt um (zuverlässig, ohne auf hashchange angewiesen zu sein).
+   * Hat Vorrang vor anchorHref.
+   */
+  onSelect?: () => void;
 }
 
 export function AvvGateBanner({
   avvAccepted,
-  anchorHref = "/konto#vereinbarungen",
+  anchorHref = "/konto?tab=recht",
+  onSelect,
 }: AvvGateBannerProps) {
   if (avvAccepted) return null;
+
+  const ctaClass =
+    "font-medium underline underline-offset-2 hover:text-amber-700 transition-colors";
+  const cta = onSelect ? (
+    <button type="button" onClick={onSelect} className={ctaClass}>
+      Jetzt ansehen &amp; bestätigen →
+    </button>
+  ) : (
+    <Link href={anchorHref} className={ctaClass}>
+      Jetzt ansehen &amp; bestätigen →
+    </Link>
+  );
 
   return (
     <div
@@ -51,12 +70,7 @@ export function AvvGateBanner({
         Bevor Sie echte Daten von Pflegebedürftigen hochladen, bestätigen Sie bitte einmalig
         die Auftragsverarbeitungs-Vereinbarung (AVV) – die rechtliche Grundlage, damit wir diese
         Daten in Ihrem Auftrag sicher verarbeiten dürfen. Das dauert nur einen Moment.{" "}
-        <Link
-          href={anchorHref}
-          className="font-medium underline underline-offset-2 hover:text-amber-700 transition-colors"
-        >
-          Jetzt ansehen &amp; bestätigen →
-        </Link>
+        {cta}
       </p>
     </div>
   );

@@ -75,11 +75,10 @@ def create_checkout_session(db: Session, org: Organization, *, success_url: str,
                 )
             },
         },
-        subscription_data={
-            "metadata": {"org_id": str(org.id)},
-            # 14 Tage kostenlos testen (wie im Marketing zugesagt).
-            "trial_period_days": settings.trial_days,
-        },
+        # Kein Stripe-Trial: Die 14 Tage „kostenlos testen, ohne Kreditkarte" laufen
+        # bereits auf App-Ebene (org.trial_ends_at bei Registrierung). Der Checkout ist
+        # der Abo-Abschluss NACH der Testphase und wird daher sofort berechnet.
+        subscription_data={"metadata": {"org_id": str(org.id)}},
         metadata={"org_id": str(org.id)},
     )
     logger.info("billing_checkout_created", extra={"org_id": org.id, "session": session["id"]})
