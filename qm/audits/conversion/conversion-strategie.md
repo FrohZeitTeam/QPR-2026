@@ -70,11 +70,15 @@ Das Segment mit der höchsten und preisunelastischsten Zahlungsbereitschaft
 Referenzgröße ist **nicht 80 €/Mt**, sondern der drohende Vergütungsverlust / der Berater-Tagessatz
 (750–1.250 €). Hier zieht der „bei 50 € sofort"-Effekt **nicht** — Preis ist zweitrangig.
 
+- **USP (usp):** „Sie haben einen Maßnahmenbescheid und eine Frist — QPR-2026 übersetzt den Bescheid in
+  konkrete Schritte und zeigt schwarz auf weiß, dass die Lücken vor der Nachprüfung geschlossen sind."
+  *(Differenzierung: einziger Anbieter mit akutem Vorher/Nachher-Beleg; höchste WTP laut Untapped #1.)*
 - **Hero:** „**Maßnahmenbescheid bekommen? Schließen Sie genau die beanstandeten Punkte — fristgerecht
   und belegbar.**"
-- **Sub:** „Sie haben C/D kassiert und eine Frist auf dem Tisch. QPR-2026 mappt Ihren Bescheid auf die
-  Prüf-Items, zeigt nur die Punkte, die Sie schließen müssen, generiert die Nachweise und bündelt eine
-  Vorher/Nachher-Mappe für den Wiederholungsbesuch."
+- **Sub:** „Sie haben C/D kassiert und eine Frist auf dem Tisch. QPR-2026 übersetzt Ihren Bescheid in
+  konkrete Schritte, zeigt nur die Punkte, die Sie schließen müssen, liefert je Punkt die passende
+  Vorlage und bündelt eine Vorher/Nachher-Mappe für den Wiederholungsbesuch."
+  *(Wording „liefert Vorlage", nicht „generiert fertige Nachweise" — Guardrail.)*
 - **Urgency-Hebel:** Frist-Countdown statt Stichtag-Countdown (das Datum kommt aus dem Bescheid des Nutzers).
 - **CTA:** „Bescheid hochladen → Schließ-Liste in 15 Min" (zugleich der stärkste Lead-Magnet, s. §3.1).
 - **Pricing-Hinweis (statt 80 €/Mt-Frame):** „Bruchteil einer externen Beraterstunde — und sofort verfügbar."
@@ -83,23 +87,35 @@ Referenzgröße ist **nicht 80 €/Mt**, sondern der drohende Vergütungsverlust
 
 - **Schmerz:** Mehrere Standorte, heute kein Sammel-Dashboard, kein Org-Switch (Single-Org-Limit,
   `untapped/qm-berater-reseller.md`). Insellösungen, uneinheitlicher Stand.
-- **Hero:** „**Alle Standorte auf einem Stand — ein Login, ein Blick, keine Insellösungen.**"
-- **Sub:** „Zentral vorbereiten, je Standort die Ampel sehen, einheitliche Mappen ausliefern."
-- **CTA + Risiko-Umkehr:** „Verbund-Demo anfordern" + Mengenkondition statt 24-Mt-Einzelbindung.
-- **Realismus-Flag:** Sammel-Dashboard/Multi-Org ist **noch nicht gebaut** (Aufwand L). Landing nur mit
-  **Pilot-/LOI-CTA** live nehmen, nicht als fertiges Feature versprechen → sonst Vertrauensschaden bei Demo.
+- **USP (usp):** „Sehen Sie für alle Standorte auf einen Blick, welcher Dienst prüfungsbereit ist und
+  welcher nicht — bevor der MD bei einem davon klingelt." *(Differenzierung: Sammel-/Portfolio-Sicht
+  über Plausibilität, nicht pro Einzeldienst.)*
+- **Hero:** „**Alle Standorte auf einem Stand — bevor der MD bei einem davon klingelt.**"
+  *(Vision-Frame; „ein Login, ein Blick" bewusst NICHT als Live-Behauptung, s. Realismus-Flag.)*
+- **Sub:** „Wir bauen die Portfolio-Sicht: je Standort die Ampel, einheitliche Mappen. Als Pilotpartner
+  gestalten Sie mit." *(„kommt"-Framing, kein Live-Versprechen.)*
+- **CTA + Risiko-Umkehr:** „Verbund-Pilot anfragen" + Mengenkondition statt 24-Mt-Einzelbindung.
+- **Realismus-Flag (von usp bestätigt):** Sammel-Dashboard/Multi-Org ist **noch nicht gebaut** (Aufwand
+  L, LOI-gated). Landing nur mit **Pilot-/LOI-CTA** live nehmen, als Vision/„kommt" framen — **nicht** als
+  fertiges Feature behaupten → sonst Vertrauensschaden bei Demo.
 
 ### 1.4 Berater & Agenturen (Kanal-Hebel) — NEU geframt
 
 - **Schmerz:** Will viele Mandanten gleichzeitig prüfungsfit machen; Tagessatz ist die Kapazitätsgrenze;
   heute 10 Logins, kein Überblick (`untapped/qm-berater-reseller.md`).
-- **Hero:** „**Mehr Mandanten in gleicher Zeit prüfungssicher — Ihr Lieferwerkzeug für QPR-2026.**"
-- **Sub:** „Standardisierter Prüf-Workflow über Ihr ganzes Portfolio, abgabefertige Artefakte mit Ihrem
-  Briefkopf, ein Sammel-Dashboard über alle Mandanten."
+- **USP (usp):** „Betreuen Sie mehr Mandanten in gleicher Zeit — QPR-2026 macht die Lückenanalyse, die
+  Sie sonst pro Dienst von Hand machen, und Sie bringen die Beratungstiefe." *(Differenzierung: Werkzeug,
+  das den Berater skaliert, nicht ersetzt — wir sind Kanalpartner, nicht Konkurrenz.)*
+- **Hero:** „**Mehr Mandanten in gleicher Zeit prüfungssicher — QPR-2026 macht die Lückenanalyse, Sie
+  bringen die Beratungstiefe.**"
+- **Sub:** „Standardisierter Prüf-Workflow über Ihr Portfolio, abgabefertige Artefakte mit Ihrem
+  Briefkopf. Das mandantenübergreifende Sammel-Dashboard kommt — als Partner gestalten Sie es mit."
+  *(Sammel-Dashboard als „kommt", nicht live.)*
 - **Risiko-Umkehr:** Partner-Tier mit **flexibler Laufzeit** (projektbezogene Beratung ≠ 24-Mt-Bindung)
   + Mengen-/Affiliate-Modell.
-- **Realismus-Flag:** Multi-Mandanten-Kern ebenfalls L / noch nicht gebaut → **Affiliate/Workaround**
-  (separate E-Mail je Mandant, dokumentiert) als Brücke vor 1.7.2026; Partner-Tier als „kommt".
+- **Realismus-Flag (von usp bestätigt):** Multi-Mandanten-Kern ebenfalls L / noch nicht gebaut →
+  **Affiliate/Workaround** (separate E-Mail je Mandant, dokumentiert) als Brücke vor 1.7.2026; Partner-Tier
+  als „kommt" framen, nicht behaupten.
 
 **Priorisierung der Segment-Landings (Wirkung × Aufwand):**
 
@@ -145,7 +161,8 @@ Zwei Lead-Magneten, die den **Wert-Beweis vor das Commitment** ziehen:
 eine **Schließ-Liste**: welche QB-Items betroffen sind, welche Nachweise fehlen, was als Erstes zu tun ist."
 
 - **Mechanik:** Upload (oder geführte Eingabe der Beanstandungspunkte) → Mapping auf Katalog-Items →
-  To-do-Liste + „diese Dokumente erzeugt QPR-2026 für Sie". E-Mail für Vollergebnis (= Lead-Capture).
+  To-do-Liste + „für jeden Punkt liefert QPR-2026 die passende Vorlage". E-Mail für Vollergebnis
+  (= Lead-Capture). *(Wording-Guardrail von usp: „liefert Vorlage", nicht „erzeugt fertige Dokumente".)*
 - **Warum stark:** Liefert den „Wir lösen genau dein akutes Problem"-Beweis, bevor 1 € fließt. Nutzt
   vorhandenes `item_code`-Schema (`untapped/wiederholungspruefung.md`, Feature 2).
 - **Datenschutz-Flag:** Bescheide sind hochsensibel (Personenbezug möglich). No-Login-Variante **nur**
@@ -265,18 +282,22 @@ T1–T3 + T8 zuerst — sie schlagen direkt auf die drei Wurzelursachen aus §0 
 
 **Jetzt (S/M-Aufwand, schlägt direkt auf die Wurzelursachen):**
 1. R8-P0-1-Blocker fixen (Voraussetzung für alles).
-2. R-A Self-Service-Checkout + R-D Post-Trial-Klarheit + R-B Geld-zurück (Risiko-Umkehr).
-3. Lead-Magnet 3.1 (Bescheid-Schnellcheck) + 3.2 (No-Login-Schnellcheck).
-4. Nachprüf-Landing (1.2) + Einzeldienst-Reframe (1.1).
-5. Funnel-Instrumentierung (mit ux) → T1/T2/T3 starten.
+2. **Messaging-Guardrail live ziehen (S, sofort):** Solange die KI-Konzept-Vorlagen P0-blockiert sind,
+   alle „erzeugt/generiert fertige Dokumente"-Claims auf „findet Lücken + liefert Vorlage" umstellen.
+   Betrifft u.a. den **Live-Hero** (`Hero.astro`: „generiert fehlende Dokumente auf Knopfdruck") und den
+   Mappe-„Entwurf erzeugen"-Wortlaut. (Owner: marketing/usp — hier nur als bindender Texthinweis vermerkt.)
+3. R-A Self-Service-Checkout + R-D Post-Trial-Klarheit + R-B Geld-zurück (Risiko-Umkehr).
+4. Lead-Magnet 3.1 (Bescheid-Schnellcheck) + 3.2 (No-Login-Schnellcheck).
+5. Nachprüf-Landing (1.2) + Einzeldienst-Reframe (1.1).
+6. Funnel-Instrumentierung (mit ux) → T1/T2/T3 + T8 starten.
 
 **Als Nächstes (mittlerer Aufwand):**
-6. Berater- + Träger-Landing als Lead/LOI-Capture (Feature folgt), Objection-Lücken #9–#11 als Copy.
-7. R-C echte 12-Mt-Laufzeit-Option (T5).
+7. Berater- + Träger-Landing als Lead/LOI-Capture (Feature folgt), Objection-Lücken #9–#11 als Copy.
+8. R-C echte 12-Mt-Laufzeit-Option (T5).
 
 **Größere Investition (L, mit Pilot/LOI absichern):**
-8. Multi-Org/Mandanten-Fundament (Berater + Träger gemeinsam) — erst nach Pilot-LOI bauen.
-9. Nachprüf-Modus als vollwertiges Feature (Bescheid-Mapping, Frist-Tracking, Vorher/Nachher-Mappe).
+9. Multi-Org/Mandanten-Fundament (Berater + Träger gemeinsam) — erst nach Pilot-LOI bauen.
+10. Nachprüf-Modus als vollwertiges Feature (Bescheid-Mapping, Frist-Tracking, Vorher/Nachher-Mappe).
 
 **Roter Faden:** Preis halten, **Risiko senken + Wert früher beweisen + nach Schmerz differenzieren.**
 Das akute Nachprüfungs-Segment ist der schnellste Hebel zu zahlungsbereiten Kunden; der No-Login-Wert-Beweis

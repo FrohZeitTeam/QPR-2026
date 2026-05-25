@@ -121,6 +121,24 @@ Readiness-Check in 15 Minuten" / „Jetzt kostenlos starten — Readiness-Check 
 | **A (Empfehlung Hero)** | **Erst ansehen, wie es funktioniert →** | Niedrigschwellig, kein Commitment; für Unsichere |
 | B (CTABlock) | **Lieber kurz zeigen lassen? → Persönliche Vorführung (15 Min.)** | „zeigen lassen" statt „Demo"; persönlich = Vertrauen im Beziehungsmarkt |
 
+### Hero-Testimonial-Slot (mit ux abgestimmt)
+
+ux baut in die Hero-Karte **einen Slot für genau EIN named Pilot-Zitat** (PDL/Inhaber:in, mit
+Einwilligung). Schema: „Vorname N., Rolle — ‚Zitat'". **Bis ein echtes Zitat mit Einwilligung
+vorliegt: Slot leer lassen — keinen Platzhalter live schalten** (Fake-Testimonials zerstören im
+Vertrauensmarkt Pflege genau das, was sie aufbauen sollen).
+
+**Platzhalter-Texte (nur intern/für Layout, nicht live):**
+
+| # | Text | zahlt ein auf |
+|---|---|---|
+| **A (Default)** | Sabine K., PDL — „Zum ersten Mal bin ich ohne Bauchschmerzen in die Prüfung gegangen. Ich wusste vorher genau, wo wir stehen." | Angst→Ruhe-Bogen (stärkste Identifikation) |
+| B | Bernd H., Inhaber — „In einer Viertelstunde wusste ich, was wirklich fehlt — statt wochenlang zu raten." | Zeitersparnis + Fokus |
+| C | Aylin Y., PDL — „Endlich in einer Sprache, die ich verstehe. Ich bin keine QM-Fachkraft." | Quereinsteiger / migrantisch geführt |
+
+*Prinzip:* Soziale Identifikation an der wirksamsten Stelle; O-Ton statt Marketing-Sprech
+(„Bauchschmerzen" ist echtes Persona-Vokabular). Ehrlichkeit-Gebot: lieber leerer Slot als erfundenes Zitat.
+
 ---
 
 ## 3. Section-Headlines & Teaser

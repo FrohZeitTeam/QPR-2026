@@ -63,12 +63,20 @@ Beweis** (Segmente „aus der Praxis, 860 Menschen") erst auf Position 3 und ist
 | 1 | Hero + Social-Proof-Strip | Versprechen + Zielzustand zeigen | Angst→**Ruhe** | `Hero.astro` |
 | 2 | **Segmente** (vorziehen) | „für mich gemacht" + Praxis-Proof | Identifikation | `Segmente.astro` |
 | 3 | **Problem/Stakes** (aus TrustBlock lösen) | Warum jetzt, A/B/C/D erklären | kontrollierte Dringlichkeit | `TrustBlock.astro` Z1–101 |
-| 4 | FeatureGrid | Lösung, USP Doku-Generator | Kompetenz | `FeatureGrid.astro` |
-| 5 | ThreeSteps | Machbarkeit „in 1 Arbeitstag" | Entlastung | `ThreeSteps.astro` |
-| 6 | **Beweis/Trust** (aus TrustBlock lösen) | Fachlich fundiert, DSGVO | Sicherheit | `TrustBlock.astro` Z103–192 |
-| 7 | PriceTable | Preis nach bewiesenem Wert | Fairness | `PriceTable.astro` |
-| 8 | FAQ (6) | Einwände räumen | Resterleichterung | `FAQ.astro` |
-| 9 | CTABlock | letzter Absprung-Fang | Entschluss | `CTABlock.astro` |
+| 4 | FeatureGrid | Lösung, USP Doku-Generator; Lücken-6/6- + Einzigartigkeits-Proof (usp) | Kompetenz | `FeatureGrid.astro` |
+| 5 | **Differenzierung** (neue Komponente, usp §3) | „warum wir, nicht orgavision/MediFox/…" | Überlegenheit | neue `Differenzierung.astro` |
+| 6 | ThreeSteps | Machbarkeit „in 1 Arbeitstag" | Entlastung | `ThreeSteps.astro` |
+| 7 | **Beweis/Trust** (aus TrustBlock lösen) | Fachlich fundiert, DSGVO | Sicherheit | `TrustBlock.astro` Z103–192 |
+| 8 | PriceTable | Preis nach bewiesenem Wert | Fairness | `PriceTable.astro` |
+| 9 | FAQ (6) | Einwände räumen | Resterleichterung | `FAQ.astro` |
+| 10 | CTABlock | letzter Absprung-Fang | Entschluss | `CTABlock.astro` |
+
+**Proof-Point-Platzierung (Quelle: usp `qm/audits/conversion/usp-wettbewerb.md`):**
+- Paradigmenwechsel-Beleg (9er-Stichprobe + Plausibilitätskontrolle) → Hero knapp (1 Satz) + Problem/Stakes (Detail).
+- Lücken-6/6 + 1a/1b-/AKI/pHKP-Einzigartigkeit → FeatureGrid (Pos. 4).
+- **Differenzierungstabelle als eigene Komponente, Pos. 5** (zwischen FeatureGrid und ThreeSteps).
+  **Anforderung an die Komponente:** mobil als gestapelte Karten statt breiter Tabelle (40+, schmale Screens),
+  max. 4–5 Spalten, kein horizontaler Scroll. → usp baut die Komponente.
 
 **Zwei konkrete Eingriffe:**
 - **`TrustBlock.astro` in zwei Komponenten splitten** (`ProblemBlock` + `TrustBlock`), damit der Beweis
