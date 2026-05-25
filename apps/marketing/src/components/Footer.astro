@@ -7,9 +7,18 @@ const year = new Date().getFullYear();
     background: var(--color-petrol-900);
     color: rgba(255,255,255,0.9);
     margin-top: 0;
+    position: relative;
+    overflow: hidden;
   "
 >
-  <div class="container-wide" style="padding-top: 4rem; padding-bottom: 3rem;">
+  {/* Dezentes Marken-Motiv: A/B/C/D-Ampel-Kacheln, unten rechts im Footer */}
+  <div aria-hidden="true" style="position: absolute; right: -40px; bottom: -40px; width: 280px; height: 280px; opacity: 0.05; pointer-events: none; z-index: 0;">
+    <span style="position:absolute; left:0; top:0; width:120px; height:120px; border-radius:26px; background:#2ECC71;"></span>
+    <span style="position:absolute; right:0; top:0; width:120px; height:120px; border-radius:26px; background:#F4C20D;"></span>
+    <span style="position:absolute; left:0; bottom:0; width:120px; height:120px; border-radius:26px; background:#E67E22;"></span>
+    <span style="position:absolute; right:0; bottom:0; width:120px; height:120px; border-radius:26px; background:#E74C3C;"></span>
+  </div>
+  <div class="container-wide" style="padding-top: 4rem; padding-bottom: 3rem; position: relative; z-index: 1;">
 
     <div
       style="
