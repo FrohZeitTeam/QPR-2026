@@ -86,12 +86,20 @@ export interface IntakeMassnahme {
   actions: IntakeAction[];
 }
 
+/** Stärke mit lesbarem Item-Text (#37). */
+export interface IntakeStaerke {
+  item_code: string;
+  qb_key: string;
+  text: string;
+}
+
 export interface IntakePlan {
   assessment_id: number;
   qb_ampeln: Record<string, string>;
   overall_ampel: string;
+  overall_ampel_reason?: string | null;
   massnahmen: IntakeMassnahme[];
-  staerken: string[];
+  staerken: IntakeStaerke[];
   answered_questions: number;
   total_questions: number;
 }

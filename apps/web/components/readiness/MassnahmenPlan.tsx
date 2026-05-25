@@ -79,13 +79,14 @@ export function MassnahmenPlan({ plan, pruefteil, onJump }: MassnahmenPlanProps)
             </svg>
             Das läuft schon gut ({plan.staerken.length})
           </h3>
-          <div className="flex flex-wrap gap-1">
-            {plan.staerken.map((code) => (
-              <span key={code} className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-green-50 text-green-700 border border-green-200">
-                {code}
-              </span>
+          <ul className="space-y-1">
+            {plan.staerken.map((s) => (
+              <li key={s.item_code} className="text-xs text-green-800 bg-green-50 border border-green-200 rounded px-2 py-1">
+                <span className="font-mono text-[10px] text-green-600 mr-1.5">{s.item_code}</span>
+                {s.text}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
