@@ -680,3 +680,31 @@ export const STAFF_FUNCTIONS: { key: string; label: string }[] = [
 export const STAFF_FUNCTION_LABELS: Record<string, string> = Object.fromEntries(
   STAFF_FUNCTIONS.map((f) => [f.key, f.label])
 );
+
+// ─── Fristen-Wächter / „Heute"-Überblick (#14) ──────────────────────────────────
+export interface CockpitDocItem {
+  id: number;
+  title: string;
+  qb_key: string | null;
+  doc_type: string;
+  frist: string; // ISO date
+  tage_bis: number; // negativ = überfällig
+  kind: "abgelaufen" | "faellig";
+}
+
+export interface CockpitActionItem {
+  id: number;
+  event_id: number;
+  event_title: string;
+  action_text: string;
+  due_date: string; // ISO date
+  tage_bis: number;
+  kind: "ueberfaellig" | "faellig";
+}
+
+export interface CockpitToday {
+  alles_gruen: boolean;
+  total: number;
+  dokumente: CockpitDocItem[];
+  massnahmen: CockpitActionItem[];
+}

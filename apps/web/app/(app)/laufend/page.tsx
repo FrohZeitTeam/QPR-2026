@@ -11,6 +11,7 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import type { Org } from "@/lib/types";
 import { PageHeader, Card, CardHeader, CardTitle, CardBody, Badge, Alert } from "@/components/ui";
+import { HeuteWaechter } from "@/components/cockpit/HeuteWaechter";
 
 interface Item {
   name: string;
@@ -68,6 +69,9 @@ export default function LaufendPage() {
       />
 
       <div className="space-y-6">
+        {/* Live-Fristen-Wächter: was heute konkret ansteht (#14) */}
+        <HeuteWaechter />
+
         <Alert tone="warning">
           Die MD-Prüfung bewertet <span className="font-semibold">Ergebnisqualität</span> anhand
           der realen Versorgung. Aktuelle, lückenlose laufende Nachweise sind dabei
