@@ -44,6 +44,12 @@ server {
     location /konto           { proxy_pass http://qpr_web; }
     location /mitarbeiter     { proxy_pass http://qpr_web; }
     location /laufend         { proxy_pass http://qpr_web; }
+    location /verify-email    { proxy_pass http://qpr_web; }
+    location /faelle          { proxy_pass http://qpr_web; }
+    location /fachgespraech   { proxy_pass http://qpr_web; }
+    location /icon.svg        { proxy_pass http://qpr_web; }
+    # Öffentliche Siegel-Verifikation (ohne Login) — /siegel/{code}
+    location /siegel          { proxy_pass http://qpr_web; }
 
     # Landingpage (Astro Marketing) — Wurzel + alle übrigen Seiten
     # (/preise, /faq, /so-funktionierts, /warteliste, /impressum, /datenschutz, /agb)
