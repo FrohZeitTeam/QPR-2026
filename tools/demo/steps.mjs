@@ -1,63 +1,55 @@
 // Gemeinsame Schritt-/Narrations-Definition für Aufnahme (record.mjs),
-// Vertonung (tts.mjs) und Mux (mux.mjs).
+// Vertonung (tts*.mjs) und Mux (mux.mjs).
 //
-// Jeder Schritt: id, caption (kurze Einblendung), narration (Voiceover-Text).
-// Die eigentliche Navigation/Aktion steht in record.mjs (per id).
+// Überarbeitet nach Testnutzer-Feedback: kürzer, Need/Problem zuerst (öffentliche
+// MD-Bewertung), neue Bestandsaufnahme (nicht die klassische), mit Auto-Scrollen.
 
 export const BASE = process.env.DEMO_BASE || "https://qpr.froehlichdienste.de";
 
 export const STEPS = [
   {
     id: "intro",
-    caption: "QPR-2026 — bereit für die MD-Qualitätsprüfung",
+    caption: "Ab 1. Juli 2026: Die MD-Prüfung wird strenger — und öffentlich",
     narration:
-      "QPR 2026 macht ambulante Pflege- und Betreuungsdienste fit für die neue Qualitätsprüfung des Medizinischen Dienstes ab Juli 2026.",
-  },
-  {
-    id: "login",
-    caption: "Anmelden",
-    narration:
-      "Nach der kostenlosen Registrierung melden Sie sich an — vierzehn Tage voller Zugang, ohne Kreditkarte.",
+      "Ab Juli 2026 prüft der Medizinische Dienst strenger — mit A bis D. Und die Ergebnisse werden veröffentlicht: schlechte Bewertungen sehen Angehörige sofort online.",
+    scroll: false,
   },
   {
     id: "dashboard",
-    caption: "Ihr Überblick — alle Qualitätsbereiche auf einen Blick",
+    caption: "QPR-2026 zeigt vorher, wo Sie stehen — eine Ampel je Qualitätsbereich",
     narration:
-      "Das Dashboard zeigt Ihren Bearbeitungsstand und für jeden der fünf Qualitätsbereiche eine klare Ampel.",
+      "QPR 2026 zeigt Ihnen vorher, wo Sie stehen — für jeden der fünf Qualitätsbereiche eine ehrliche Ampel auf einen Blick.",
+    scroll: true,
   },
   {
-    id: "readiness",
-    caption: "Bestandsaufnahme statt Selbst-Audit",
+    id: "bestandsaufnahme",
+    caption: "Geführte Bestandsaufnahme → sofort ein konkreter Maßnahmenplan",
     narration:
-      "In der geführten Bestandsaufnahme beantworten Sie einfache Fragen. QPR 2026 erkennt daraus, wo Sie stehen — fachlich fundiert und ehrlich.",
-  },
-  {
-    id: "massnahmen",
-    caption: "Konkreter Maßnahmenplan",
-    narration:
-      "Zu jeder Lücke erhalten Sie einen priorisierten Maßnahmenplan mit passenden Vorlagen — Sie wissen genau, was zu tun ist.",
+      "In der geführten Bestandsaufnahme beantworten Sie einfache Fragen, ganz ohne QM-Vorwissen. Zu jeder Lücke erhalten Sie sofort einen konkreten Maßnahmenplan mit passenden Vorlagen.",
+    scroll: true,
   },
   {
     id: "mappe",
-    caption: "Prüfungsmappe — prüffertig strukturiert",
+    caption: "Prüfungsmappe — prüffertig nach Qualitätsbereich sortiert",
     narration:
-      "Ihre Nachweise sammeln Sie in der Prüfungsmappe, sortiert nach Qualitätsbereich — am Ende exportieren Sie alles prüffertig als Mappe.",
+      "Alle Nachweise sammeln Sie prüffertig in der Prüfungsmappe, sortiert nach Qualitätsbereich und fertig zum Export.",
+    scroll: true,
   },
   {
     id: "siegel",
-    caption: "Ihr sichtbarer Nachweis: das QM-Prüfsiegel",
+    caption: "QM-Prüfsiegel — Ihr sichtbarer Nachweis nach außen",
     narration:
-      "Sind Sie vorbereitet, schalten wir Ihr Prüfsiegel frei — verifizierbar per Link, für Website und Angehörigengespräch.",
+      "Sind Sie vorbereitet, zeigt Ihr QM-Prüfsiegel das nach außen — verifizierbar per Link, auch für Angehörige.",
+    scroll: false,
   },
   {
     id: "outro",
     caption: "Jetzt kostenlos prüfen — qpr.froehlichdienste.de",
     narration:
-      "Starten Sie jetzt kostenlos auf qpr punkt froehlichdienste punkt de und gehen Sie sicher in die Prüfung.",
+      "Gehen Sie sicher in die Prüfung. Starten Sie jetzt kostenlos auf qpr.froehlichdienste.de.",
+    scroll: false,
   },
 ];
 
-// Mindest-Anzeigedauer je Schritt (ms), falls die Vertonung kürzer ist.
-export const MIN_STEP_MS = 3500;
-// Pause nach jedem Voiceover-Clip (ms).
+export const MIN_STEP_MS = 5000;
 export const GAP_MS = 700;

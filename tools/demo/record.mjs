@@ -11,7 +11,7 @@
 
 import { chromium, request as pwRequest } from "playwright";
 import { execSync } from "node:child_process";
-import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { BASE, STEPS, MIN_STEP_MS } from "./steps.mjs";
 
 const OUT = new URL("./output/", import.meta.url).pathname;
@@ -28,19 +28,32 @@ const PASSWORD = "demoqpr12345";
 const ORG = "Sonnenschein Pflege (Demo)";
 const log = (...a) => console.log("[demo]", ...a);
 
-// ── Audio-getaktetes Schritt-Timing (proportional zur Satzlänge) ────────────────
+// ── Audio-getaktetes Schritt-Timing ─────────────────────────────────────────────
+// SINGLE_AUDIO=<datei>: Schritt-Starts proportional zur Satzlänge (für eine fremde
+//   Gesamt-Tonspur, deren Segmentgrenzen unbekannt sind).
+// USE_DURATIONS=1 + audio/durations.json: exakte Starts aus den realen Clip-Dauern
+//   (perfekt synchron — für die zusammengesetzte Eigen-Preview-Spur).
 const SINGLE_AUDIO = process.env.SINGLE_AUDIO || "";
+const AUDIO = new URL("./audio/", import.meta.url).pathname;
 let startsMs = null, totalMs = null;
 if (SINGLE_AUDIO) {
-  const dur = parseFloat(
-    execSync(`ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "${SINGLE_AUDIO}"`, { encoding: "utf8" }).trim()
-  );
-  totalMs = Math.round(dur * 1000);
-  const w = STEPS.map((s) => s.narration.length);
-  const sum = w.reduce((a, b) => a + b, 0);
-  let acc = 0;
-  startsMs = STEPS.map((s, i) => { const st = Math.round((acc / sum) * totalMs); acc += w[i]; return st; });
-  log(`single-audio ${dur.toFixed(1)}s → starts(s):`, startsMs.map((m) => (m / 1000).toFixed(1)).join(" "));
+  const durPath = AUDIO + "durations.json";
+  if (process.env.USE_DURATIONS === "1" && existsSync(durPath)) {
+    const d = JSON.parse(readFileSync(durPath, "utf8"));
+    let acc = 0;
+    startsMs = STEPS.map((s) => { const st = Math.round(acc * 1000); acc += d[s.id] || 0; return st; });
+    totalMs = Math.round(acc * 1000);
+    log("starts aus durations.json (exakt):", startsMs.map((m) => (m / 1000).toFixed(1)).join(" "));
+  } else {
+    totalMs = Math.round(parseFloat(
+      execSync(`ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "${SINGLE_AUDIO}"`, { encoding: "utf8" }).trim()
+    ) * 1000);
+    const w = STEPS.map((s) => s.narration.length);
+    const sum = w.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    startsMs = STEPS.map((s, i) => { const st = Math.round((acc / sum) * totalMs); acc += w[i]; return st; });
+    log(`single-audio ${(totalMs / 1000).toFixed(1)}s → starts(s):`, startsMs.map((m) => (m / 1000).toFixed(1)).join(" "));
+  }
 }
 
 // ── Markup: Fortschrittsbalken (oben) + Untertitel-Band + Wasserzeichen (unten) ──
@@ -69,7 +82,7 @@ function cardHtml(kind) {
   const tile = `<span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:${px(6)}px;width:${px(104)}px;height:${px(104)}px;margin:0 auto"><span style="background:#2ECC71;border-radius:${px(14)}px"></span><span style="background:#F4C20D;border-radius:${px(14)}px"></span><span style="background:#E67E22;border-radius:${px(14)}px"></span><span style="background:#E74C3C;border-radius:${px(14)}px"></span></span>`;
   const wrap = (inner) => `<!doctype html><html><head><meta charset=utf-8></head><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 0%,#1f628f 0%,#1A5276 55%,#12405e 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff"><div style="text-align:center;max-width:${px(760)}px;padding:0 ${px(32)}px">${inner}</div></body></html>`;
   if (kind === "intro")
-    return wrap(`${tile}<div style="font-size:${px(52)}px;font-weight:800;letter-spacing:.5px;margin-top:${px(28)}px">QPR-2026</div><div style="font-size:${px(24)}px;font-weight:500;color:rgba(255,255,255,.9);margin-top:${px(12)}px;line-height:1.4">Sicher in die MD-Qualitätsprüfung —<br>für ambulante Pflege- & Betreuungsdienste</div>`);
+    return wrap(`${tile}<div style="font-size:${px(46)}px;font-weight:800;letter-spacing:.3px;margin-top:${px(26)}px">Ab 1. Juli 2026: A, B, C oder D</div><div style="font-size:${px(23)}px;font-weight:500;color:rgba(255,255,255,.92);margin-top:${px(14)}px;line-height:1.45">Die MD-Qualitätsprüfung wird strenger —<br>und ihre Ergebnisse werden <b style="color:#FCD34D">öffentlich</b> sichtbar.</div>`);
   return wrap(`${tile}<div style="font-size:${px(40)}px;font-weight:800;margin-top:${px(26)}px">Jetzt kostenlos prüfen</div><div style="font-size:${px(26)}px;font-weight:600;color:#9bd4ff;margin-top:${px(14)}px">qpr.froehlichdienste.de</div><div style="font-size:${px(17)}px;color:rgba(255,255,255,.75);margin-top:${px(18)}px">14 Tage voller Zugang · ohne Kreditkarte</div>`);
 }
 
@@ -122,24 +135,39 @@ async function record(ctx) {
   const t0 = Date.now();
   const timeline = [];
 
-  // Aktionen je Schritt (Navigation/Interaktion); Intro/Outro = Karten.
+  // Einmaliger Login (kein eigener Erzähl-Beat mehr).
+  async function ensureLoggedIn() {
+    await page.goto(BASE + "/login", { waitUntil: "domcontentloaded" }).catch(() => {});
+    try {
+      await page.locator('input[type="email"]').first().fill(EMAIL);
+      await page.locator('input[type="password"]').first().fill(PASSWORD);
+      await page.getByRole("button", { name: /anmelden|login|einloggen/i }).first().click({ timeout: 6000 });
+      await page.waitForURL(/\/dashboard/, { timeout: 15000 });
+    } catch {}
+  }
+
+  // Sanftes Auto-Scrollen über das Schritt-Zeitfenster, damit Inhalt sichtbar wird.
+  async function autoScroll(windowMs) {
+    const t = Math.max(1200, windowMs - 500);
+    await page.evaluate((dur) => new Promise((res) => {
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (max < 40) return res();
+      const start = performance.now();
+      // Hin (0→~85%) über 70% der Zeit, kurz halten, etwas zurück.
+      function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+      (function tick(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const target = p < 0.8 ? ease(p / 0.8) * max * 0.85 : max * 0.85 * (1 - (p - 0.8) / 0.2 * 0.18);
+        window.scrollTo(0, target);
+        if (p < 1) requestAnimationFrame(tick); else res();
+      })(start);
+    }), t);
+  }
+
   const actions = {
     intro: async () => { await page.setContent(cardHtml("intro")); },
-    login: async () => {
-      await page.goto(BASE + "/login", { waitUntil: "domcontentloaded" }).catch(() => {});
-      try {
-        await page.locator('input[type="email"]').first().fill(EMAIL);
-        await page.locator('input[type="password"]').first().fill(PASSWORD);
-      } catch {}
-    },
-    dashboard: async () => {
-      try {
-        await page.getByRole("button", { name: /anmelden|login|einloggen/i }).first().click({ timeout: 5000 });
-        await page.waitForURL(/\/dashboard/, { timeout: 15000 });
-      } catch { await page.goto(BASE + "/dashboard", { waitUntil: "networkidle" }).catch(() => {}); }
-    },
-    readiness: async () => { await page.goto(BASE + `/readiness/${ctx.ref}?klassisch=1`, { waitUntil: "networkidle" }).catch(() => {}); },
-    massnahmen: async () => { await page.goto(BASE + `/readiness/${ctx.ref}/bestandsaufnahme`, { waitUntil: "networkidle" }).catch(() => {}); },
+    dashboard: async () => { await ensureLoggedIn(); await page.goto(BASE + "/dashboard", { waitUntil: "networkidle" }).catch(() => {}); },
+    bestandsaufnahme: async () => { await page.goto(BASE + `/readiness/${ctx.ref}/bestandsaufnahme`, { waitUntil: "networkidle" }).catch(() => {}); },
     mappe: async () => { await page.goto(BASE + "/dokumente", { waitUntil: "networkidle" }).catch(() => {}); },
     siegel: async () => { await page.goto(BASE + (ctx.code ? `/siegel/${ctx.code}` : "/"), { waitUntil: "networkidle" }).catch(() => {}); },
     outro: async () => { await page.setContent(cardHtml("outro")); },
@@ -147,14 +175,18 @@ async function record(ctx) {
 
   for (let i = 0; i < STEPS.length; i++) {
     const step = STEPS[i];
-    if (startsMs) { // auf Audio-Fahrplan warten (absolute Startzeit, kein Drift-Aufbau)
+    if (startsMs) {
       const wait = startsMs[i] - (Date.now() - t0);
       if (wait > 0) await page.waitForTimeout(wait);
     }
     await actions[step.id]();
     await page.evaluate(decorateJs(step.caption, i, STEPS.length)).catch(() => {});
     timeline.push({ id: step.id, atMs: Date.now() - t0 });
-    if (!startsMs) await page.waitForTimeout(MIN_STEP_MS);
+    // Restfenster bis zum nächsten Schritt mit Scrollen (Content-Szenen) füllen.
+    const nextStart = startsMs ? (startsMs[i + 1] ?? totalMs) : null;
+    const windowMs = nextStart != null ? nextStart - (Date.now() - t0) : MIN_STEP_MS;
+    if (step.scroll && windowMs > 1500) await autoScroll(windowMs);
+    else if (windowMs > 0) await page.waitForTimeout(windowMs);
   }
   // bis Audioende auslaufen lassen
   if (totalMs) { const rest = totalMs - (Date.now() - t0); if (rest > 0) await page.waitForTimeout(rest + 400); }
