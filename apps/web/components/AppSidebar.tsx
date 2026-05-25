@@ -98,15 +98,42 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
     return () => document.removeEventListener("keydown", handleKey);
   }, [mobileOpen, onClose]);
 
-  // Trap focus inside drawer when open; return focus on close
+  // Trap focus inside drawer when open; return focus on close (WCAG 2.1.2)
   useEffect(() => {
     if (!mobileOpen) return;
     const el = drawerRef.current;
     if (!el) return;
-    const firstFocusable = el.querySelector<HTMLElement>(
-      'a, button, [tabindex]:not([tabindex="-1"])'
-    );
+
+    const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    // Focus first element when drawer opens
+    const firstFocusable = el.querySelector<HTMLElement>(FOCUSABLE);
     firstFocusable?.focus();
+
+    // Keep focus inside the drawer while it is open
+    function trapFocus(e: KeyboardEvent) {
+      if (e.key !== "Tab") return;
+      const focusable = Array.from(el!.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (n) => !n.closest("[hidden]") && !n.hasAttribute("disabled")
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    document.addEventListener("keydown", trapFocus);
+    return () => document.removeEventListener("keydown", trapFocus);
   }, [mobileOpen]);
 
   // Close on route change (mobile)

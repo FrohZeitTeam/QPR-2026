@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import type { Document, DocumentUpdateRequest } from "@/lib/types";
@@ -24,12 +24,27 @@ export function EditDocModal({ doc, onClose, onSaved }: EditDocModalProps) {
   // Modal per Portal an document.body rendern — sonst landet das Overlay-<div>
   // innerhalb der Tabellenzeile (ungültiges HTML / Hydration-Fehler).
   const [mounted, setMounted] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => setMounted(true), []);
 
-  // Schließen mit Escape
+  // Escape schließt + Tab bleibt im Dialog (WCAG 2.1.2)
   useEffect(() => {
+    const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") { onClose(); return; }
+      if (e.key === "Tab") {
+        const el = dialogRef.current;
+        if (!el) return;
+        const nodes = Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE));
+        if (nodes.length === 0) return;
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -66,6 +81,7 @@ export function EditDocModal({ doc, onClose, onSaved }: EditDocModalProps) {
 
   return createPortal(
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="edit-doc-title"
