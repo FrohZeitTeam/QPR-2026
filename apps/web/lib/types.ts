@@ -727,3 +727,49 @@ export interface SealVerify {
   pruefteil: Pruefteil | null;
   stand: string | null;
 }
+
+// ─── Digest / Routine (P5) ────────────────────────────────────────────────────
+
+export type DigestKind =
+  | "weekly_overview"
+  | "training_guard"
+  | "event_routine_weekly"
+  | "event_routine_monthly";
+
+export interface DigestSubscription {
+  digest_kind: DigestKind;
+  enabled: boolean;
+  /** 0=Mo..6=So; null = Default (Montag) */
+  weekday: number | null;
+  /** CSV der Rollen, z.B. 'inhaber,qmb' */
+  recipients_role: string;
+  updated_at: string;
+}
+
+export interface DigestSettingsResponse {
+  subscriptions: DigestSubscription[];
+}
+
+export interface DigestSubscriptionIn {
+  digest_kind: DigestKind;
+  enabled: boolean;
+  weekday: number | null;
+  recipients_role: string;
+}
+
+export interface DigestSettingsUpdate {
+  subscriptions: DigestSubscriptionIn[];
+}
+
+export interface DigestRow {
+  category: string;
+  text: string;
+  extra: Record<string, unknown>;
+}
+
+export interface DigestPreviewResponse {
+  kind: DigestKind;
+  period_key: string;
+  item_count: number;
+  rows: DigestRow[];
+}

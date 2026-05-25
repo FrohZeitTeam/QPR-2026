@@ -17,6 +17,7 @@ import type {
   ImportVendor,
   StammdatenImportResult,
 } from "@/lib/types";
+import { DigestSettings } from "@/components/DigestSettings";
 import { friendlyError } from "@/lib/errors";
 import { roleLabel } from "@/lib/qb-labels";
 import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
@@ -1068,11 +1069,12 @@ export default function KontoPage() {
     { key: "organisation", label: "Organisation" },
     { key: "abo", label: "Abo & Tarif" },
     ...(canManageMembers ? [{ key: "team", label: "Mitglieder" }] : []),
+    ...(canManageMembers ? [{ key: "benachrichtigungen", label: "Benachrichtigungen" }] : []),
     { key: "recht", label: "Recht & Daten" },
   ];
   const [tab, setTab] = useState<string>("profil");
   useEffect(() => {
-    const valid = new Set(["profil", "organisation", "abo", "team", "recht"]);
+    const valid = new Set(["profil", "organisation", "abo", "team", "benachrichtigungen", "recht"]);
     // Aliase für bookmarkbare/verlinkte Deep-Links (mehrfach von Testern gemeldet)
     const alias: Record<string, string> = { vereinbarungen: "recht", mitglieder: "team" };
     function applyDeepLink() {
@@ -1620,10 +1622,20 @@ export default function KontoPage() {
       </Section>
       )}
 
-      {/* ── E-Mail-Benachrichtigungen ── */}
+      {/* ── E-Mail-Benachrichtigungen (Lifecycle-Funnel) ── */}
       {tab === "abo" && !loadingOrg && org && (
-        <Section title="E-Mail-Benachrichtigungen">
+        <Section title="Lifecycle-E-Mails">
           <EmailPrefsToggle initialOptOut={org.lifecycle_opt_out ?? false} />
+        </Section>
+      )}
+
+      {/* ── Benachrichtigungen / QM-Routine (P5) ── */}
+      {tab === "benachrichtigungen" && (
+        <Section
+          title="QM-Routine & Benachrichtigungen"
+          description="Automatische E-Mail-Digests halten Sie wöchentlich und monatlich über Fristen, Fortbildungen und Ereignisse auf dem Laufenden — ohne dass Sie aktiv ins Tool schauen müssen."
+        >
+          <DigestSettings isInhaberOrQmb={canManageMembers} />
         </Section>
       )}
 
