@@ -92,8 +92,10 @@ _DOC_TYPE_LABELS: dict[str, str] = {
 
 # Prüfteil-Vollbezeichnung
 _PRUEFTEIL_LABEL: dict[str, str] = {
-    "1a": "Teil 1a — Ambulanter Pflegedienst (§ 71 Abs. 1 SGB XI)",
-    "1b": "Teil 1b — Ambulanter Betreuungsdienst (§ 71 Abs. 1a SGB XI)",
+    # §71 = Zulassung/Legaldefinition des Dienstes (nicht die Prüfgrundlage); die
+    # Prüf-Verfahrensgrundlage (§§ 114 ff. SGB XI) steht separat auf dem Deckblatt (#42).
+    "1a": "Teil 1a — Ambulanter Pflegedienst (Zulassung § 71 Abs. 1 SGB XI)",
+    "1b": "Teil 1b — Ambulanter Betreuungsdienst (Zulassung § 71 Abs. 1a SGB XI)",
 }
 
 # Erwartete (Anzeige-)Qualitätsbereiche je Prüfteil (Feinschliff):
@@ -289,6 +291,10 @@ def _build_cover_pdf(
     c.drawString(MARGIN_LEFT, yy, f"Anschrift: {address_line or '[bitte im Org-Profil eintragen]'}")
     yy -= 0.6 * cm
     c.drawString(MARGIN_LEFT, yy, f"Prüfteil: {_PRUEFTEIL_LABEL.get(pruefteil, pruefteil)}")
+    yy -= 0.6 * cm
+    # Prüf-Verfahrensgrundlage (#42): die Qualitätsprüfung selbst beruht auf §§ 114 ff.
+    # SGB XI (QPR-Richtlinien) — nicht auf der Dienst-Zulassung § 71.
+    c.drawString(MARGIN_LEFT, yy, "Prüfgrundlage: Qualitätsprüfungs-Richtlinien (QPR) gem. §§ 114 ff. SGB XI")
     yy -= 0.6 * cm
     c.drawString(
         MARGIN_LEFT, yy,
