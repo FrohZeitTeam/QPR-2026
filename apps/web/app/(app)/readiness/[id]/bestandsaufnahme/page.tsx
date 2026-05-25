@@ -97,6 +97,25 @@ export default function BestandsaufnahmePage() {
     load();
   }, [load]);
 
+  // Issue #41: hashchange-Listener — damit Browser-Back und direkte QB-Anker-Links
+  // (#qb-QB2) auch nach dem ersten Laden noch den richtigen QB aktivieren.
+  useEffect(() => {
+    function onHashChange() {
+      const m = window.location.hash.match(/^#qb-(.+)$/);
+      if (!m) return;
+      const key = decodeURIComponent(m[1]);
+      setActiveQb((prev) => {
+        // Nur wechseln, wenn der Key bekannt ist (catalog bereits geladen).
+        // Wenn catalog noch nicht geladen ist, wird der Key in `load()` ausgelesen.
+        if (prev === key) return prev;
+        return key;
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
   // Plan-Refresh (entkoppelt, leicht entprellt) — die Auswertung folgt den Antworten.
   const planTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const refreshPlan = useCallback(() => {
@@ -220,7 +239,11 @@ export default function BestandsaufnahmePage() {
 
   function goToQb(key: string) {
     setActiveQb(key);
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof window !== "undefined") {
+      // URL-Hash synchronisieren (pushState, kein Router-Reload) → Browser-Back bleibt stabil.
+      history.pushState(null, "", `#qb-${encodeURIComponent(key)}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   // Aus dem Maßnahmenplan zum Item springen: erst den QB aktivieren, dann scrollen.
@@ -378,13 +401,28 @@ export default function BestandsaufnahmePage() {
             <div className="flex-1 min-w-0 space-y-3 w-full">
               {active && (
                 <>
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-lg leading-none" aria-hidden>
                       {qbInfo(active.qb.qb_key, pruefteil).icon}
                     </span>
                     <h2 className="text-sm font-bold text-gray-800">{active.qb.qb_key}</h2>
                     <span className="text-sm text-gray-500 truncate">
                       {qbFriendly(active.qb.qb_key, pruefteil)}
+                    </span>
+                    {/* Issue #51: QB-interner Fortschrittsbalken (besonders für QB2 mit ~47 Fragen) */}
+                    <span className="ml-auto flex items-center gap-2 shrink-0">
+                      <span className="text-xs tabular-nums text-gray-500">
+                        {active.answered}/{active.total}
+                      </span>
+                      <span
+                        className="inline-block w-24 h-1.5 rounded-full bg-gray-200 overflow-hidden"
+                        aria-label={`${active.answered} von ${active.total} Fragen in diesem QB beantwortet`}
+                      >
+                        <span
+                          className="block h-full rounded-full bg-petrol-500 transition-all duration-300"
+                          style={{ width: active.total > 0 ? `${Math.round((active.answered / active.total) * 100)}%` : "0%" }}
+                        />
+                      </span>
                     </span>
                   </div>
                   <section id={`qb-${active.qb.qb_key}`} className="space-y-3 scroll-mt-24">

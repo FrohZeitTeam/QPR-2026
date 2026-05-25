@@ -123,6 +123,12 @@ export function IntakeBlock({
   const isGap = itemSignal === "offen" || itemSignal === "teil";
   const ui = itemSignal ? SIGNAL_UI[itemSignal] : null;
 
+  // Issue #59: Badge in eingeklappter Kopfzeile, wenn Freetext ("Eigener Weg / Beleg") gesetzt.
+  const hasAnyFreetext = useMemo(
+    () => item.questions.some((q) => !!answers.get(q.id)?.freetext),
+    [item.questions, answers]
+  );
+
   const answeredCount = useMemo(
     () =>
       visibleQuestions.filter((q) => {
@@ -159,6 +165,19 @@ export function IntakeBlock({
           {item.item_code}
         </span>
         <span className="flex-1 min-w-0 text-sm font-semibold text-gray-800 leading-snug">{title}</span>
+        {/* Issue #59: Freetext-Badge ("Eigener Weg / Beleg" gesetzt) */}
+        {hasAnyFreetext && (
+          <span
+            title="Eigener Weg / Beleg hinterlegt"
+            aria-label="Eigener Weg / Beleg hinterlegt"
+            className="shrink-0 inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-petrol-50 text-petrol-700 border border-petrol-200"
+          >
+            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828A2 2 0 0111 16.414V19h2.586a2 2 0 001.414-.586l.828-.828" />
+            </svg>
+            <span className="hidden sm:inline">Beleg</span>
+          </span>
+        )}
         {ui && (
           <span
             className={`shrink-0 inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full border ${ui.chip}`}
