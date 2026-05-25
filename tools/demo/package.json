@@ -1,0 +1,15 @@
+{
+  "name": "qpr-demo-video",
+  "private": true,
+  "type": "module",
+  "description": "Playwright-gesteuerte Demovideo-Aufnahme der QPR-2026-App (gegen Prod, Wegwerf-Org) + ElevenLabs-Voiceover, Mux via ffmpeg.",
+  "scripts": {
+    "tts": "node tts.mjs",
+    "record": "node record.mjs",
+    "mux": "node mux.mjs",
+    "all": "node tts.mjs && node record.mjs && node mux.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+output/
+audio/
+*.webm
+*.mp4
+*.mp3
+.env
