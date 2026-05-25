@@ -21,6 +21,25 @@ def test_onboard_creates_inhaber(client):
     assert user["org_id"] is not None
 
 
+def test_onboard_records_avv_acceptance(client):
+    """AVV/Datenschutz werden bei der Registrierung protokolliert (Checkbox-Flow) →
+    avv_accepted=true ab Start, kein Nag-Banner mehr nötig."""
+    r = client.post(
+        "/api/org/onboard",
+        json={
+            "org_name": "Pflegedienst AVV",
+            "pruefteil": "1a",
+            "email": "chef@avv-dienst.de",
+            "password": "verysecret123",
+            "first_name": "Chef",
+            "last_name": "AVV",
+        },
+    )
+    assert r.status_code == 201
+    org = client.get("/api/org").json()
+    assert org["avv_accepted"] is True
+
+
 def test_onboard_persists_ik_number(client):
     r = client.post(
         "/api/org/onboard",

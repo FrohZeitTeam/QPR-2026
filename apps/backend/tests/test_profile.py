@@ -123,15 +123,16 @@ class TestOrgStammdaten:
 # ═════════════════════════════════════════════════════════════════════════════
 
 class TestAgreements:
-    def test_initial_status_not_up_to_date(self, inhaber_client):
-        """Vor jeglicher Annahme ist up_to_date=false für alle Typen."""
+    def test_agreements_accepted_after_onboarding(self, inhaber_client):
+        """Nach dem Onboarding sind AVV/Datenschutz/AGB protokolliert (Checkbox-Flow
+        bei der Registrierung): up_to_date=true, accepted_version gesetzt."""
         r = inhaber_client.get("/api/org/agreements")
         assert r.status_code == 200, r.text
         items = r.json()
         assert len(items) == 3
         for item in items:
-            assert item["up_to_date"] is False
-            assert item["accepted_version"] is None
+            assert item["up_to_date"] is True
+            assert item["accepted_version"] is not None
 
     def test_accept_wrong_version_returns_400(self, inhaber_client):
         """Falsche Version → 400."""

@@ -126,15 +126,33 @@ def onboard(
     )
     _set_cookies(response, result["access_token"], result["refresh_token"])
 
+    # Rechtliche Zustimmung bei Registrierung protokollieren (AVV + Datenschutz + AGB
+    # zur jeweils aktuellen Version) → avv_accepted=true ab Start, kein Nag-Banner mehr.
+    org = result["org"]
+    new_user = result["user"]
+    for doc_type, get_ver in _DOC_TYPE_TO_CURRENT_VERSION.items():
+        try:
+            record_agreement(
+                db,
+                org_id=org.id,
+                doc_type=doc_type,
+                version=get_ver(),
+                accepted_by_user_id=new_user.id,
+                ip_address=ip,
+                user_agent=ua,
+            )
+        except Exception:  # pragma: no cover — Protokollierung darf Onboarding nicht brechen
+            pass
+
     # Bestätigungsmail an den neuen Inhaber (sanftes Gate — blockiert das Onboarding
     # nicht, falls SMTP fehlt/fehlschlägt).
     try:
         from app.services import email_verification_service
-        email_verification_service.send_verification_email(db, result["user"])
+        email_verification_service.send_verification_email(db, new_user)
     except Exception:  # pragma: no cover — Mailversand darf Onboarding nie brechen
         pass
 
-    return {"user": UserResponse.model_validate(result["user"])}
+    return {"user": UserResponse.model_validate(new_user)}
 
 
 @router.get("", response_model=OrgResponse)

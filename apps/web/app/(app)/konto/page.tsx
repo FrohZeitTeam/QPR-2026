@@ -20,7 +20,6 @@ import type {
 import { DigestSettings } from "@/components/DigestSettings";
 import { friendlyError } from "@/lib/errors";
 import { roleLabel } from "@/lib/qb-labels";
-import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 import { TarifMatrix } from "@/components/ui/TarifMatrix";
 import { BillingSection } from "@/components/billing/BillingSection";
 import { EmailPrefsToggle } from "@/components/EmailPrefsToggle";
@@ -192,6 +191,19 @@ function AgreementModal({ agreement, onClose, onAccepted }: AgreementModalProps)
 
   const info = AGR_LABELS[agreement.doc_type];
 
+  function handleDownload() {
+    const text = `${info.title}\nVersion: ${agreement.current_version}\nStand: ${new Date().toLocaleDateString("de-DE")}\n\n${PLACEHOLDER_TEXTS[agreement.doc_type]}\n`;
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `QPR-2026_${info.short}_v${agreement.current_version}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
   async function handleAccept() {
     if (!checked) return;
     setSaving(true);
@@ -274,18 +286,23 @@ function AgreementModal({ agreement, onClose, onAccepted }: AgreementModalProps)
             <Alert tone="error">{err}</Alert>
           )}
 
-          <div className="flex justify-end gap-3">
-            <Button type="button" variant="secondary" onClick={onClose}>
-              Abbrechen
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Button type="button" variant="secondary" onClick={handleDownload}>
+              ↓ Herunterladen
             </Button>
-            <Button
-              type="button"
-              onClick={handleAccept}
-              disabled={!checked}
-              loading={saving}
-            >
-              {saving ? "Wird akzeptiert …" : "Verbindlich akzeptieren"}
-            </Button>
+            <div className="flex gap-3">
+              <Button type="button" variant="secondary" onClick={onClose}>
+                Schließen
+              </Button>
+              <Button
+                type="button"
+                onClick={handleAccept}
+                disabled={!checked}
+                loading={saving}
+              >
+                {saving ? "Wird akzeptiert …" : "Verbindlich akzeptieren"}
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -1120,12 +1137,6 @@ export default function KontoPage() {
         }
       />
 
-      {/* AVV-Gate-Banner — bereichsübergreifend sichtbar */}
-      {org && !org.avv_accepted && (
-        <div className="mb-4">
-          <AvvGateBanner avvAccepted={false} onSelect={() => selectTab("recht")} />
-        </div>
-      )}
 
       {/* Tab-Navigation statt langer Scroll-Seite */}
       <nav

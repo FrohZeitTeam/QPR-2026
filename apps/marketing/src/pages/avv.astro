@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "AVV — Auftragsverarbeitungs-Vereinbarung QPR-2026";
+const description =
+  "Auftragsverarbeitungs-Vereinbarung gemäß Art. 28 DSGVO zwischen dem ambulanten Dienst (Auftraggeber) und Fröhlich Dienste / QPR-2026 (Auftragnehmer).";
+
+const paragraphs = [
+  {
+    par: "§ 1",
+    heading: "Gegenstand und Dauer der Verarbeitung",
+    text: "Der Auftraggeber (die Organisation) beauftragt den Auftragnehmer (QPR-2026 / Fröhlich Dienste) mit der Verarbeitung personenbezogener Daten im Rahmen der Qualitätsprüfungs-Vorbereitung für ambulante Pflege- und Betreuungsdienste. Die Vereinbarung gilt für die Dauer des Hauptvertrags.",
+  },
+  {
+    par: "§ 2",
+    heading: "Art und Zweck der Verarbeitung",
+    text: "Verarbeitet werden Daten von Pflegebedürftigen sowie Mitarbeitenden der Einrichtung, soweit diese für die Vorbereitung auf Qualitätsprüfungen nach §§ 114 ff. SGB XI erforderlich sind. Der Zweck ist auf diese Vorbereitung beschränkt.",
+  },
+  {
+    par: "§ 3",
+    heading: "Weisungsgebundenheit",
+    text: "Der Auftragnehmer verarbeitet personenbezogene Daten ausschließlich auf dokumentierte Weisung des Auftraggebers und nicht für eigene Zwecke.",
+  },
+  {
+    par: "§ 4",
+    heading: "Technische und organisatorische Maßnahmen (TOM)",
+    text: "Der Auftragnehmer trifft geeignete technische und organisatorische Maßnahmen gemäß Art. 32 DSGVO (u. a. Verschlüsselung gespeicherter Dokumente, Zugriffskontrolle, Hosting in Deutschland, Protokollierung) zum Schutz der verarbeiteten Daten.",
+  },
+  {
+    par: "§ 5",
+    heading: "Unterauftragnehmer",
+    text: "Der Auftragnehmer darf Unterauftragnehmer nur nach vorheriger Genehmigung des Auftraggebers einsetzen und verpflichtet diese auf ein gleichwertiges Datenschutzniveau.",
+  },
+  {
+    par: "§ 6",
+    heading: "Unterstützungspflichten",
+    text: "Der Auftragnehmer unterstützt den Auftraggeber bei der Wahrung der Betroffenenrechte (Auskunft, Berichtigung, Löschung) sowie bei Meldepflichten nach Art. 33/34 DSGVO.",
+  },
+  {
+    par: "§ 7",
+    heading: "Löschung und Rückgabe",
+    text: "Nach Abschluss der Auftragsverarbeitung löscht oder gibt der Auftragnehmer alle personenbezogenen Daten zurück, sofern keine gesetzliche Aufbewahrungspflicht entgegensteht.",
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/avv">
+  <section style="background: var(--color-petrol-050); padding: 3rem 0;">
+    <div class="container-narrow">
+      <span class="section-label">Art. 28 DSGVO</span>
+      <h1 style="margin-bottom: 0.5rem;">Auftragsverarbeitungs-Vereinbarung (AVV)</h1>
+      <p style="font-size: 1.0625rem; color: var(--color-neutral-600); line-height: 1.7; margin: 0;">
+        Zwischen dem ambulanten Pflege- oder Betreuungsdienst (Auftraggeber) und
+        Fröhlich Dienste, Betreiber von QPR-2026 (Auftragnehmer).
+      </p>
+    </div>
+  </section>
+
+  <section style="padding: 3rem 0 4rem;">
+    <div class="container-narrow" style="display: flex; flex-direction: column; gap: 1.75rem;">
+      {paragraphs.map((p) => (
+        <div>
+          <h2 style="font-size: 1.0625rem; font-weight: 700; color: var(--color-petrol-800); margin: 0 0 0.4rem;">
+            <span style="color: var(--color-action-600);">{p.par}</span> {p.heading}
+          </h2>
+          <p style="font-size: 0.9375rem; color: var(--color-neutral-700); line-height: 1.7; margin: 0;">
+            {p.text}
+          </p>
+        </div>
+      ))}
+
+      <div class="card-soft" style="font-size: 0.875rem; color: var(--color-neutral-600);">
+        Diese Fassung dient der Information bei der Registrierung. Die verbindliche,
+        unterzeichnete Vereinbarung wird Ihnen vom Anbieter bereitgestellt und ist
+        jederzeit unter <strong>Konto → Recht &amp; Daten</strong> einsehbar und
+        herunterladbar. Fragen? <a href="mailto:info@froehlichdienste.de" style="color: var(--color-petrol-700);">info@froehlichdienste.de</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

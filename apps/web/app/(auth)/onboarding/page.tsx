@@ -48,8 +48,9 @@ export default function OnboardingPage() {
   const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("");
 
-  // AGB/AVV-Zustimmung (#54)
+  // Rechtliche Zustimmung (#54): AGB/Datenschutz + AVV als Checkbox beim Registrieren
   const [agbAccepted, setAgbAccepted] = useState(false);
+  const [avvAccepted, setAvvAccepted] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -312,12 +313,28 @@ export default function OnboardingPage() {
                 </span>
               </label>
 
-              {/* AVV-Hinweis: wird nach Registrierung unter Konto → Recht & Daten sichtbar */}
-              <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 leading-relaxed">
-                <span className="font-semibold">DSGVO-Hinweis:</span> Sobald Sie echte
-                Pflegebedürftigendaten verarbeiten, ist die Auftragsverarbeitungs-Vereinbarung
-                (AVV) gesondert zu unterzeichnen — das dauert nur einen Moment und erledigen
-                Sie unter <span className="font-medium">Konto → Recht &amp; Daten</span>.
+              {/* AVV-Zustimmung per Checkbox (Art. 28 DSGVO) — ersetzt das frühere Banner/Gate */}
+              <label className="flex items-start gap-3 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  required
+                  checked={avvAccepted}
+                  onChange={(e) => setAvvAccepted(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-cta focus:ring-cta shrink-0"
+                  aria-required="true"
+                />
+                <span className="text-sm text-gray-700 leading-snug">
+                  Ich schließe die{" "}
+                  <a href="/avv" target="_blank" rel="noopener" className="text-petrol-700 underline hover:text-petrol-900">
+                    Auftragsverarbeitungs-Vereinbarung (AVV)
+                  </a>{" "}
+                  nach Art. 28 DSGVO ab — Voraussetzung für die Verarbeitung echter
+                  Pflegebedürftigendaten. <span className="text-red-500">*</span>
+                </span>
+              </label>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Alle Vereinbarungen können Sie später jederzeit unter{" "}
+                <span className="font-medium">Konto → Recht &amp; Daten</span> einsehen und herunterladen.
               </p>
 
               <div className="flex gap-3 pt-2">
@@ -329,7 +346,7 @@ export default function OnboardingPage() {
                 >
                   Zurück
                 </Button>
-                <Button type="submit" fullWidth loading={loading} disabled={!agbAccepted}>
+                <Button type="submit" fullWidth loading={loading} disabled={!agbAccepted || !avvAccepted}>
                   {loading ? "Wird registriert …" : "Konto erstellen"}
                 </Button>
               </div>

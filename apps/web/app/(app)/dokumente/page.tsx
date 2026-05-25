@@ -9,7 +9,6 @@ import { CoverageHeader } from "@/components/documents/CoverageHeader";
 import { SlotMatrix } from "@/components/documents/SlotMatrix";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "@/components/documents/constants";
 import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass } from "@/components/ui";
-import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 import { EmailVerifyBanner } from "@/components/ui/EmailVerifyBanner";
 import { useAuth } from "@/lib/auth-context";
 
@@ -252,11 +251,6 @@ export default function DokumentePage() {
       {/* ── E-Mail-Verifikation (sanftes Gate fürs Hochladen echter Daten) ───── */}
       {user && user.verified_email === false && (
         <EmailVerifyBanner verified={false} email={user.email} />
-      )}
-
-      {/* ── AVV-Gate-Banner (#55) — DSGVO Art. 28 ────────────────────────────── */}
-      {!orgLoading && org && !org.avv_accepted && (
-        <AvvGateBanner avvAccepted={false} anchorHref="/konto?tab=recht#vereinbarungen" />
       )}
 
       {/* ── Demo-Hinweis-Banner ───────────────────────────────────────────────── */}
