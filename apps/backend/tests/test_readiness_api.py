@@ -111,6 +111,44 @@ class TestAnswers:
         aspects = resp.json()["aspects"]
         return aspects[0]["items"][0]["id"]
 
+    def _find_item_by_auftragsabhaengig(self, client, want: bool):
+        """(item_id, bewertungstyp) eines Items unter einem Aspekt mit
+        auftragsabhaengig==want; None falls keiner existiert."""
+        aspects = client.get("/api/catalog/active").json()["aspects"]
+        for a in aspects:
+            if bool(a.get("auftragsabhaengig")) == want and a["items"]:
+                return a["items"][0]["id"], a.get("bewertungstyp", "ABCD")
+        return None
+
+    def test_nz_rejected_for_non_auftragsabhaengig(self, seeded_client):
+        """nz-Gate (#3): „entfällt" auf einem pflichtigen (nicht auftragsabh.)
+        Prüfpunkt wird serverseitig mit 422 abgelehnt."""
+        assessment = self._create_assessment(seeded_client)
+        found = self._find_item_by_auftragsabhaengig(seeded_client, want=False)
+        assert found is not None, "kein nicht-auftragsabhängiger Aspekt im Seed"
+        item_id, _ = found
+        resp = seeded_client.put(
+            f"/api/readiness/assessments/{assessment['id']}/answers/{item_id}",
+            json={"status": "entfaellt"},
+        )
+        assert resp.status_code == 422, resp.text
+        assert "auftragsabhäng" in resp.json()["detail"].lower()
+
+    def test_nz_allowed_for_auftragsabhaengig(self, seeded_client):
+        """Bei auftragsabhängigen Prüfpunkten bleibt „entfällt/tnz" zulässig."""
+        assessment = self._create_assessment(seeded_client)
+        found = self._find_item_by_auftragsabhaengig(seeded_client, want=True)
+        if found is None:
+            import pytest
+            pytest.skip("kein auftragsabhängiger Aspekt im aktiven Seed")
+        item_id, typ = found
+        status = "tnz" if typ == "binaer" else "entfaellt"
+        resp = seeded_client.put(
+            f"/api/readiness/assessments/{assessment['id']}/answers/{item_id}",
+            json={"status": status},
+        )
+        assert resp.status_code == 200, resp.text
+
     def test_upsert_answer_creates(self, seeded_client):
         assessment = self._create_assessment(seeded_client)
         item_id = self._get_first_item_id(seeded_client)

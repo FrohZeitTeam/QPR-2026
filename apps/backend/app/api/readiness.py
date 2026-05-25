@@ -54,6 +54,18 @@ def _validate_status_for_typ(db: Session, item, status_value: str) -> None:
             detail=f"Status '{status_value}' ist für diesen Prüfpunkt (Bewertungstyp "
             f"{typ}) nicht zulässig. Erlaubt: {', '.join(sorted(allowed))}.",
         )
+    # nz-Gate serverseitig (#3): „entfällt/trifft nicht zu/n.z." nimmt einen Punkt aus
+    # dem Score-Nenner — das darf nur bei auftragsabhängigen Prüfpunkten (z. B. nicht
+    # beauftragte Wundversorgung), sonst ließe sich der Score durch Wegklicken
+    # pflichtiger Punkte schönen. Frontend bietet die Option dort gar nicht erst an.
+    if status_value in {"entfaellt", "nicht_zutreffend", "tnz"} and not (
+        aspect and getattr(aspect, "auftragsabhaengig", False)
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail="„Entfällt/trifft nicht zu“ ist nur bei auftragsabhängigen "
+            "Prüfpunkten zulässig — dieser Punkt ist verpflichtend zu bewerten.",
+        )
 
 
 def _req_meta(request: Request) -> tuple[str | None, str | None]:

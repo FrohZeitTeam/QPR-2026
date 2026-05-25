@@ -151,6 +151,15 @@ export function StatusSelector({
     ? "Nur bei Auftragsbestandteil relevant — sonst „entfällt“ wählen."
     : "Wählen, wenn dieser Prüfpunkt für Ihren Dienst nicht relevant ist.";
 
+  // nz-Gate (#3): „entfällt/trifft nicht zu" nur bei auftragsabhängigen Punkten anbieten
+  // (sonst ließe sich der Score durch Wegklicken pflichtiger Punkte schönen). Bereits
+  // gesetzte Altwerte bleiben sichtbar/änderbar.
+  const showEntfaellt =
+    auftragsabhaengig ||
+    value === "entfaellt" ||
+    value === "nicht_zutreffend" ||
+    value === "tnz";
+
   // ── freitext ────────────────────────────────────────────────────────────────
   if (bewertungstyp === "freitext") {
     return (
@@ -163,15 +172,17 @@ export function StatusSelector({
           onClick={() => onChange({ status: "erfuellt", negative_folgen: null })}
           title="Dieser beratungsorientierte Aspekt wird im Dienst behandelt und ist (z. B. per Notiz/Nachweis) dokumentiert."
         />
-        <ChoiceButton
-          label="entfällt"
-          tone="gray"
-          prominent={auftragsabhaengig}
-          selected={value === "entfaellt" || value === "nicht_zutreffend"}
-          disabled={disabled}
-          onClick={() => onChange({ status: "entfaellt", negative_folgen: null })}
-          title={entfaelltTitle}
-        />
+        {showEntfaellt && (
+          <ChoiceButton
+            label="entfällt"
+            tone="gray"
+            prominent={auftragsabhaengig}
+            selected={value === "entfaellt" || value === "nicht_zutreffend"}
+            disabled={disabled}
+            onClick={() => onChange({ status: "entfaellt", negative_folgen: null })}
+            title={entfaelltTitle}
+          />
+        )}
       </div>
     );
   }
@@ -194,15 +205,17 @@ export function StatusSelector({
           disabled={disabled}
           onClick={() => onChange({ status: "nein", negative_folgen: null })}
         />
-        <ChoiceButton
-          label="trifft nicht zu"
-          tone="gray"
-          prominent={auftragsabhaengig}
-          selected={value === "tnz" || value === "nicht_zutreffend" || value === "entfaellt"}
-          disabled={disabled}
-          onClick={() => onChange({ status: "tnz", negative_folgen: null })}
-          title={entfaelltTitle}
-        />
+        {showEntfaellt && (
+          <ChoiceButton
+            label="trifft nicht zu"
+            tone="gray"
+            prominent={auftragsabhaengig}
+            selected={value === "tnz" || value === "nicht_zutreffend" || value === "entfaellt"}
+            disabled={disabled}
+            onClick={() => onChange({ status: "tnz", negative_folgen: null })}
+            title={entfaelltTitle}
+          />
+        )}
       </div>
     );
   }
@@ -249,15 +262,17 @@ export function StatusSelector({
           disabled={disabled}
           onClick={() => selectChoice("nein")}
         />
-        <ChoiceButton
-          label="entfällt"
-          tone="gray"
-          prominent={auftragsabhaengig}
-          selected={choice === "entfaellt"}
-          disabled={disabled}
-          onClick={() => selectChoice("entfaellt")}
-          title={entfaelltTitle}
-        />
+        {showEntfaellt && (
+          <ChoiceButton
+            label="entfällt"
+            tone="gray"
+            prominent={auftragsabhaengig}
+            selected={choice === "entfaellt"}
+            disabled={disabled}
+            onClick={() => selectChoice("entfaellt")}
+            title={entfaelltTitle}
+          />
+        )}
         {value && <ResultBadge status={value} />}
       </div>
 
