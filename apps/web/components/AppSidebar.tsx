@@ -2,9 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { User } from "@/lib/types";
+import { apiFetch } from "@/lib/api";
 import { BrandMark } from "@/components/ui";
+
+// Portfolio-Eintrag (#100) — nur sichtbar, wenn der Nutzer ≥2 Orgs verwaltet.
+const PORTFOLIO_ITEM = {
+  label: "Portfolio",
+  href: "/portfolio",
+  icon: (
+    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 5h6v6H4V5zm10 0h6v6h-6V5zM4 15h6v4H4v-4zm10 0h6v4h-6v-4z" />
+    </svg>
+  ),
+};
 
 // ─── Nav items ────────────────────────────────────────────────────────────────
 
@@ -106,6 +118,17 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
   const pathname = usePathname();
   const drawerRef = useRef<HTMLElement>(null);
 
+  // Portfolio nur zeigen, wenn der Nutzer mehrere Orgs verwaltet (#100).
+  const [showPortfolio, setShowPortfolio] = useState(false);
+  useEffect(() => {
+    apiFetch<{ org_id: number }[]>("/api/me/orgs")
+      .then((orgs) => setShowPortfolio(Array.isArray(orgs) && orgs.length >= 2))
+      .catch(() => setShowPortfolio(false));
+  }, []);
+  const navItems = showPortfolio
+    ? [NAV_ITEMS[0], PORTFOLIO_ITEM, ...NAV_ITEMS.slice(1)]
+    : NAV_ITEMS;
+
   // Close on Escape key
   useEffect(() => {
     if (!mobileOpen) return;
@@ -190,7 +213,7 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1" aria-label="Hauptnavigation">
-        {NAV_ITEMS.map((item) => {
+        {navItems.map((item) => {
           const isActive =
             pathname === item.href ||
             (item.href !== "/dashboard" && pathname.startsWith(item.href));

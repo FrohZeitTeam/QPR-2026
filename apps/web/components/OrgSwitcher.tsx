@@ -38,7 +38,12 @@ export function OrgSwitcher() {
   if (orgs.length < 2) return null;
 
   function onChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    const id = Number(e.target.value);
+    const val = e.target.value;
+    if (val === "__portfolio__") {
+      window.location.href = "/portfolio";
+      return;
+    }
+    const id = Number(val);
     const primary = orgs.find((o) => o.is_primary);
     // Heim-Org → kein Header nötig (null), sonst die gewählte Org setzen.
     setActiveOrgId(primary && id === primary.org_id ? null : id);
@@ -47,13 +52,14 @@ export function OrgSwitcher() {
 
   return (
     <label className="hidden md:inline-flex items-center gap-1.5 text-xs">
-      <span className="text-gray-400">Mandant:</span>
+      <span className="text-gray-400">Ansicht:</span>
       <select
         value={active ?? ""}
         onChange={onChange}
-        className="max-w-[180px] truncate rounded border border-gray-200 bg-white px-2 py-1 text-xs font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-cta"
-        aria-label="Mandant wechseln"
+        className="max-w-[200px] truncate rounded border border-gray-200 bg-white px-2 py-1 text-xs font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-cta"
+        aria-label="Mandant wechseln oder Portfolio öffnen"
       >
+        <option value="__portfolio__">📊 Portfolio (alle)</option>
         {orgs.map((o) => (
           <option key={o.org_id} value={o.org_id}>
             {o.name}

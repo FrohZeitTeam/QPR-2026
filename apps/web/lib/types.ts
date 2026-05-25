@@ -31,6 +31,36 @@ export interface UserUpdateMe {
 
 export type Pruefteil = "1a" | "1b";
 
+// ── Multi-Zugang / Portfolio (#100) ──────────────────────────────────────────
+
+export interface PortfolioItem {
+  org_id: number;
+  name: string;
+  pruefteil: Pruefteil | null;
+  role: string;
+  is_primary: boolean;
+  is_standort: boolean;
+  has_check: boolean;
+  overall_ampel: string;        // gruen | gelb | rot | grau | n/a
+  overall_score: number | null;
+  bereiche_rot: number;
+  last_updated: string | null;
+}
+
+export interface PortfolioResponse {
+  orgs: PortfolioItem[];
+  anzahl: number;
+}
+
+export interface StandortCreateRequest {
+  name: string;
+  pruefteil: Pruefteil;
+  ik_number?: string | null;
+  street?: string | null;
+  postal_code?: string | null;
+  city?: string | null;
+}
+
 export interface Org {
   id: number;
   name: string;
