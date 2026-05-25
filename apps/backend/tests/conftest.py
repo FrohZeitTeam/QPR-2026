@@ -68,15 +68,29 @@ def client(db_session):
     app.dependency_overrides.clear()
 
 
+def _mark_email_verified(db, email: str) -> None:
+    """E-Mail-Verifikation in Tests direkt setzen (kein SMTP). Sonst greift das
+    Upload-Gate (require_verified_email) und Bestandstests sähen 403."""
+    from datetime import datetime
+    from app.models.user import User
+
+    u = db.query(User).filter(User.email == email).first()
+    if u is not None and u.verified_email_at is None:
+        u.verified_email_at = datetime.utcnow()
+        db.commit()
+
+
 @pytest.fixture()
-def onboarded_org(client):
+def onboarded_org(client, db_session):
     """Onboardet eine Org und gibt das User-JSON zurück.
 
     TestClient hält die Cookies in seiner Session — Folge-Requests sind
-    damit ohne weiteres authentifiziert.
+    damit ohne weiteres authentifiziert. Der Inhaber wird als E-Mail-verifiziert
+    markiert (Tests haben kein SMTP), damit das Upload-Gate nicht greift.
     """
     response = client.post("/api/org/onboard", json=_ONBOARD_PAYLOAD)
     assert response.status_code == 201, response.text
+    _mark_email_verified(db_session, _ONBOARD_PAYLOAD["email"])
     return response.json()["user"]
 
 
@@ -105,5 +119,6 @@ def second_org_client(db_session):
             },
         )
         assert response.status_code == 201, response.text
+        _mark_email_verified(db_session, "inhaber@zweiter.de")
         yield c
     app.dependency_overrides.clear()

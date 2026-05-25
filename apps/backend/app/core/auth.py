@@ -174,6 +174,23 @@ def require_usable_org(
     return ctx
 
 
+def require_verified_email(
+    ctx: CurrentContext = Depends(require_usable_org),
+) -> CurrentContext:
+    """Wie require_usable_org, zusätzlich: bestätigte E-Mail nötig (sanftes Gate).
+
+    Schützt das Hochladen echter Daten von Pflegebedürftigen: ohne bestätigte
+    E-Mail-Adresse → 403. Registrierung, Login und die Testphase bleiben offen.
+    """
+    if ctx.user.verified_email_at is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse, bevor Sie "
+            "echte Daten von Pflegebedürftigen hochladen.",
+        )
+    return ctx
+
+
 def require_role(*roles: str) -> Callable:
     """Dependency-Factory: gibt eine Dependency zurück, die 403 wirft wenn
     ctx.role nicht in roles.

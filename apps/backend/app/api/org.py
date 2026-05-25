@@ -125,6 +125,15 @@ def onboard(
         device_name=device,
     )
     _set_cookies(response, result["access_token"], result["refresh_token"])
+
+    # Bestätigungsmail an den neuen Inhaber (sanftes Gate — blockiert das Onboarding
+    # nicht, falls SMTP fehlt/fehlschlägt).
+    try:
+        from app.services import email_verification_service
+        email_verification_service.send_verification_email(db, result["user"])
+    except Exception:  # pragma: no cover — Mailversand darf Onboarding nie brechen
+        pass
+
     return {"user": UserResponse.model_validate(result["user"])}
 
 

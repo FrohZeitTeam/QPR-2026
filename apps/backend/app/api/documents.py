@@ -12,7 +12,12 @@ from fastapi import APIRouter, BackgroundTasks, Body, Depends, Form, HTTPExcepti
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from sqlalchemy.orm import Session
 
-from app.core.auth import CurrentContext, get_current_context, require_usable_org
+from app.core.auth import (
+    CurrentContext,
+    get_current_context,
+    require_usable_org,
+    require_verified_email,
+)
 from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.repositories import document_repository
@@ -97,7 +102,7 @@ async def upload_document(
     valid_from: Annotated[str | None, Form()] = None,
     valid_until: Annotated[str | None, Form()] = None,
     slot_key: Annotated[str | None, Form()] = None,
-    ctx: CurrentContext = Depends(require_usable_org),
+    ctx: CurrentContext = Depends(require_verified_email),
     db: Session = Depends(get_db),
 ):
     ip, ua = _req_meta(request)

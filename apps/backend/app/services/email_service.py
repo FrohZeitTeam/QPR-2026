@@ -107,6 +107,25 @@ def send_password_reset(*, to: str, name: str, reset_url: str, expires_minutes: 
     )
 
 
+def send_email_verification(*, to: str, name: str, verify_url: str, expires_hours: int) -> bool:
+    body = (
+        f"<p>Hallo {name},</p>"
+        f"<p>willkommen bei QPR-2026. Bitte bestätigen Sie Ihre E-Mail-Adresse, "
+        f"damit Sie echte Daten von Pflegebedürftigen hochladen können:</p>"
+        f"<p style='margin:18px 0'>{_button(verify_url, 'E-Mail-Adresse bestätigen')}</p>"
+        f"<p style='font-size:12px;color:#666'>Der Link ist {expires_hours} Stunden gültig. "
+        f"Falls der Button nicht funktioniert, kopieren Sie diese Adresse:<br>"
+        f"<span style='word-break:break-all'>{verify_url}</span></p>"
+        f"<p style='font-size:12px;color:#666'>Ihr Zugang inkl. Testphase funktioniert auch "
+        f"vorher — die Bestätigung schaltet nur den Upload echter Patientendaten frei.</p>"
+    )
+    return send_email(
+        to=to,
+        subject="QPR-2026 — E-Mail-Adresse bestätigen",
+        html=_WRAP.format(body=body),
+    )
+
+
 def send_lifecycle(*, to: str, subject: str, body_html: str, unsubscribe_url: str) -> bool:
     """Lifecycle-/Funnel-Mail mit Abmelde-Fuß + List-Unsubscribe-Header (DSGVO)."""
     footer = (

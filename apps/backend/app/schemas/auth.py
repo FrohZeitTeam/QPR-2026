@@ -28,3 +28,7 @@ class SessionResponse(BaseModel):
 
 class AccountDeleteRequest(BaseModel):
     confirmation: str  # Must equal "DELETE"
+
+
+class VerifyEmailRequest(BaseModel):
+    token: str = Field(min_length=8, max_length=512)

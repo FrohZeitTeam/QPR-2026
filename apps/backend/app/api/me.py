@@ -1,14 +1,15 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context
+from app.core.rate_limit import limiter
 from app.core.security import hash_password, verify_password
 from app.db.session import get_db
 from app.repositories import audit_repository
 from app.repositories.refresh_token_repository import revoke_all_refresh_sessions_for_user
 from app.schemas.user import UserResponse, UserUpdateMe
-from app.services import password_policy
+from app.services import email_verification_service, password_policy
 
 router = APIRouter(prefix="/api/me", tags=["me"])
 
@@ -16,6 +17,21 @@ router = APIRouter(prefix="/api/me", tags=["me"])
 @router.get("", response_model=UserResponse)
 def get_me(ctx: CurrentContext = Depends(get_current_context)):
     return ctx.user
+
+
+@router.post("/resend-verification")
+@limiter.limit("3/minute")
+def resend_verification(
+    request: Request,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Schickt dem eingeloggten Nutzer erneut die Bestätigungsmail (sofern noch
+    nicht bestätigt). Rate-Limit: 3/Minute."""
+    if ctx.user.verified_email_at is not None:
+        return {"ok": True, "already_verified": True}
+    sent = email_verification_service.send_verification_email(db, ctx.user)
+    return {"ok": True, "sent": sent}
 
 
 class MyOrg(BaseModel):

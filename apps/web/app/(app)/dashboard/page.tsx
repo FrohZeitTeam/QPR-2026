@@ -6,6 +6,7 @@ import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { PageHeader, Card, CardBody, Button, ButtonLink, Badge, Alert, Spinner } from "@/components/ui";
+import { EmailVerifyBanner } from "@/components/ui/EmailVerifyBanner";
 import { WelcomeCard } from "@/components/onboarding/WelcomeCard";
 import { HeuteWaechter } from "@/components/cockpit/HeuteWaechter";
 import { SiegelCard } from "@/components/seal/SiegelCard";
@@ -387,6 +388,11 @@ export default function DashboardPage() {
         }
         className="mb-0"
       />
+
+      {/* ── E-Mail-Verifikation (sanftes Gate fürs Hochladen echter Daten) ── */}
+      {user && user.verified_email === false && (
+        <EmailVerifyBanner verified={false} email={user.email} />
+      )}
 
       {/* ── Stammdaten-Nudge (#57): dezenter Hinweis wenn Anschrift fehlt ── */}
       {org !== null && !org.street && (

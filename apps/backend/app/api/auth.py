@@ -23,6 +23,7 @@ from app.schemas.auth import (
     AuthResponse,
     LoginRequest,
     SessionResponse,
+    VerifyEmailRequest,
 )
 from app.schemas.user import UserResponse
 from app.services import password_policy
@@ -256,4 +257,25 @@ def reset_password(
     mark_used(db, entry)
     revoke_all_refresh_sessions_for_user(db, user.id)
 
+    return {"ok": True}
+
+
+@router.post("/verify-email")
+@limiter.limit("10/minute")
+def verify_email(
+    request: Request,
+    payload: VerifyEmailRequest,
+    db: Session = Depends(get_db),
+):
+    """Bestätigt die E-Mail-Adresse anhand eines gültigen Einmal-Tokens.
+
+    Öffentlich (das Token ist der Nachweis). Ungültig/abgelaufen/genutzt → 400.
+    """
+    from app.services import email_verification_service
+
+    if not email_verification_service.confirm_token(db, payload.token):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Bestätigungslink ungültig, abgelaufen oder bereits verwendet.",
+        )
     return {"ok": True}

@@ -17,6 +17,8 @@ export interface User {
   role: UserRole;
   is_active: boolean;
   created_at: string; // ISO datetime
+  /** E-Mail-Eigentum bestätigt? Gate fürs Hochladen echter Patientendaten. */
+  verified_email?: boolean;
 }
 
 export interface UserUpdateMe {

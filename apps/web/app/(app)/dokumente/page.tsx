@@ -10,6 +10,8 @@ import { SlotMatrix } from "@/components/documents/SlotMatrix";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "@/components/documents/constants";
 import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass } from "@/components/ui";
 import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
+import { EmailVerifyBanner } from "@/components/ui/EmailVerifyBanner";
+import { useAuth } from "@/lib/auth-context";
 
 // ─── QB filter chips for the ZIP download ────────────────────────────────────
 
@@ -50,6 +52,7 @@ type TabKey = "mappe" | "alle";
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function DokumentePage() {
+  const { user } = useAuth();
   const [tab, setTab] = useState<TabKey>("mappe");
 
   // Org (für Demo-Erkennung)
@@ -245,6 +248,11 @@ export default function DokumentePage() {
         title="Prüfungsmappe"
         description="Schließen Sie Lücken in Ihrer Mappen-Soll-Struktur: Laden Sie Nachweise direkt beim passenden Eintrag hoch oder erzeugen Sie Entwürfe. So ist die Zuordnung automatisch korrekt."
       />
+
+      {/* ── E-Mail-Verifikation (sanftes Gate fürs Hochladen echter Daten) ───── */}
+      {user && user.verified_email === false && (
+        <EmailVerifyBanner verified={false} email={user.email} />
+      )}
 
       {/* ── AVV-Gate-Banner (#55) — DSGVO Art. 28 ────────────────────────────── */}
       {!orgLoading && org && !org.avv_accepted && (

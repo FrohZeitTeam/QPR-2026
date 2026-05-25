@@ -10,6 +10,7 @@ from app.models.checklist import ChecklistVersion, ChecklistAspect, ChecklistIte
 from app.models.readiness import ReadinessAssessment, ReadinessAnswer, ReadinessAnswerEvidence
 from app.models.org_agreement import OrgAgreement
 from app.models.password_reset_token import PasswordResetToken
+from app.models.email_verification_token import EmailVerificationToken
 from app.models.email_funnel import EmailFunnelSent
 from app.models.staff_member import StaffMember
 from app.models.user_org_membership import UserOrgMembership
@@ -59,4 +60,5 @@ __all__ = [
     "CasePlausibilityFinding",
     "FachgespraechSession",
     "FachgespraechTurn",
+    "EmailVerificationToken",
 ]

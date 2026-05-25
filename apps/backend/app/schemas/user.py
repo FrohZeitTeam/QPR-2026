@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, computed_field
 
 
 class UserResponse(BaseModel):
@@ -15,6 +15,13 @@ class UserResponse(BaseModel):
     role: str
     is_active: bool
     created_at: datetime
+    # Intern das Datum (aus dem ORM), nach außen nur das Flag (#E-Mail-Verifikation).
+    verified_email_at: datetime | None = Field(default=None, exclude=True)
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def verified_email(self) -> bool:
+        return self.verified_email_at is not None
 
 
 class UserUpdateMe(BaseModel):
