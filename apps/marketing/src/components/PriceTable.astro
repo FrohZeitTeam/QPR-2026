@@ -1,27 +1,14 @@
 ---
-// Sektion 6 — Preise: ein einfacher Tarif (flat pro Dienst) + kostenloser Einstieg
+// Sektion 6 — Preise: EIN Tarif (flat pro Dienst), 14 Tage kostenlos testen.
 const tiers = [
-  {
-    name: "Kostenloser Readiness-Check",
-    price: "0 €",
-    period: "dauerhaft",
-    desc: "Verschaffen Sie sich Klarheit — die Diagnose bleibt kostenlos.",
-    features: [
-      "Readiness-Check über alle Qualitätsbereiche",
-      "A/B/C/D-Selbsteinschätzung mit Ampel",
-      "Priorisierte Lückenliste",
-      "Teil 1a &amp; 1b",
-    ],
-    cta: "Kostenlos starten",
-    ctaHref: "/onboarding",
-    highlight: false,
-  },
   {
     name: "QPR-2026 Vollzugang",
     price: "80 €",
     period: "netto / Monat · pro Dienst",
-    desc: "Ein Preis, voller Funktionsumfang — keine Staffelung, keine Pro-Kopf-Abrechnung. 24 Monate Laufzeit.",
+    desc: "Ein Preis, voller Funktionsumfang — keine Staffelung, keine Pro-Kopf-Abrechnung. 24 Monate Laufzeit. 14 Tage kostenlos testen, ohne Kreditkarte.",
     features: [
+      "Readiness-Check über alle Qualitätsbereiche (Teil 1a &amp; 1b)",
+      "A/B/C/D-Bewertung mit Ampel + priorisierte Lückenliste",
       "Eigene Dokumente einbinden + Prüfungsmappe (ZIP)",
       "Dokumenten-Generator (35+ Vorlagen) + Word-Export",
       "Versionierung &amp; Dokumentenlenkung",
@@ -83,6 +70,8 @@ const tiers = [
         list-style: none;
         padding: 0;
         margin: 0;
+        max-width: 480px;
+        margin-inline: auto;
       "
     >
       {tiers.map((t) => (

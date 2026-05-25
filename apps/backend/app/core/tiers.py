@@ -1,7 +1,12 @@
 """Tarif-/Tier-Modell und Feature-Capabilities (Phase 5 — Pricing/Packaging).
 
-Vier Tarife (flat pro Dienst):
-  - free       Diagnose: Readiness-Check, Ampel, Lückenliste (dauerhaft kostenlos)
+Geschäftsmodell: EIN Tarif (80 €/Monat, flat pro Dienst), 14 Tage kostenlos testen.
+KEIN dauerhaft kostenloser Tarif (Entscheidung 25.5.2026). Nach Trial-Ablauf greift
+die require_usable_org-Sperre (402); der frühere „free/Diagnose"-Capability-Satz bleibt
+nur als interne Anzeige-/Fallback-Stufe, wird aber NICHT als kostenloses Angebot beworben.
+
+Capability-Stufen (intern, fürs UI-Gating — kein Verkaufstarif mehr):
+  - free       Diagnose: Readiness-Check, Ampel, Lückenliste (interne Basisstufe)
   - basis      + eigene Dokumente einbinden, Slot-Coverage, Prüfungsmappe, Ereignislog
   - pro        + Dokumenten-Generator (sauber, Word), Versionierung/Lenkung, Dual-Use
   - integration + Pflegesoftware-Import, Multi-Standort, AVV-Premium
@@ -43,7 +48,7 @@ TIER_CAPABILITIES: dict[str, set[str]] = {
 }
 
 TIER_LABELS: dict[str, str] = {
-    "free": "Free / Diagnose",
+    "free": "Diagnose",
     "basis": "Basis",
     "pro": "Pro",
     "integration": "Integration",
