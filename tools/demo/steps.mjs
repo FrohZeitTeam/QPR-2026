@@ -29,6 +29,13 @@ export const STEPS = [
     scroll: true,
   },
   {
+    id: "ereignislog",
+    caption: "Vorfälle festhalten — pseudonym, ohne Namen",
+    narration:
+      "Stürze, Beschwerden oder besondere Vorfälle halten Sie hier mit wenigen Klicks fest — pseudonym, also ohne Namen. Nach der neuen QPR sollte das ab sofort so laufen: lückenlos und nachvollziehbar.",
+    scroll: true,
+  },
+  {
     id: "mappe",
     caption: "Prüfungsmappe — prüffertig nach Qualitätsbereich sortiert",
     narration:

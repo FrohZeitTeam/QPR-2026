@@ -117,6 +117,16 @@ u.verified_email_at=datetime.utcnow(); db.add(u); db.commit()"'`, { stdio: "pipe
     }
   }
   await api.post(`/api/readiness/assessments/${ref}/complete`);
+
+  // Beispiel-Ereignisse (pseudonym) fürs Ereignislog
+  const iso = (daysAgo) => new Date(Date.now() - daysAgo * 864e5).toISOString();
+  const events = [
+    { event_type: "sturz", severity: "mittel", occurred_at: iso(3), title: "Sturz im Badezimmer", description: "Sturz beim Transfer, keine Verletzung. Maßnahme: Rutschmatte ergänzt.", sample_person_ref: "Bw-014", qb_key: "QB1", status: "in_bearbeitung" },
+    { event_type: "beschwerde", severity: "niedrig", occurred_at: iso(6), title: "Beschwerde zu Essenszeiten", description: "Angehörige bemängeln späte Abendkost. Maßnahme: Tourenplan angepasst.", sample_person_ref: "Bw-007", qb_key: "QB4", status: "erledigt" },
+    { event_type: "beinahe_ereignis", severity: "niedrig", occurred_at: iso(9), title: "Beinahe-Sturz im Flur", description: "Stolperkante erkannt, Sturz verhindert. Maßnahme: Markierung angebracht.", sample_person_ref: "Bw-022", qb_key: "QB1", status: "offen" },
+  ];
+  for (const e of events) { try { await api.post("/api/events", { data: e }); } catch {} }
+
   let code = null;
   try { code = (await (await api.get("/api/seal")).json()).code || null; } catch {}
   log(`assessment ${ref} · ${n} antworten · seal ${code || "—"}`);
@@ -168,6 +178,7 @@ async function record(ctx) {
     intro: async () => { await page.setContent(cardHtml("intro")); },
     dashboard: async () => { await ensureLoggedIn(); await page.goto(BASE + "/dashboard", { waitUntil: "networkidle" }).catch(() => {}); },
     bestandsaufnahme: async () => { await page.goto(BASE + `/readiness/${ctx.ref}/bestandsaufnahme`, { waitUntil: "networkidle" }).catch(() => {}); },
+    ereignislog: async () => { await page.goto(BASE + "/ereignisse", { waitUntil: "networkidle" }).catch(() => {}); },
     mappe: async () => { await page.goto(BASE + "/dokumente", { waitUntil: "networkidle" }).catch(() => {}); },
     siegel: async () => { await page.goto(BASE + (ctx.code ? `/siegel/${ctx.code}` : "/"), { waitUntil: "networkidle" }).catch(() => {}); },
     outro: async () => { await page.setContent(cardHtml("outro")); },
