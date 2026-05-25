@@ -17,11 +17,28 @@ const {
 } = Astro.props;
 ---
 
+{/* Kreativer Wellen-Übergang weiß → Petrol (zweilagig für Tiefe) statt gerader Kante */}
+<div style="background: #FFFFFF; line-height: 0;" aria-hidden="true">
+  <svg viewBox="0 0 1440 130" preserveAspectRatio="none" style="display: block; width: 100%; height: clamp(70px, 9vw, 130px); margin-bottom: -1px;">
+    <path d="M0,40 C320,120 560,0 760,40 C1000,88 1200,120 1440,56 L1440,130 L0,130 Z" fill="#0E3A4F" opacity="0.35"></path>
+    <path d="M0,70 C300,20 520,110 760,80 C1010,48 1230,10 1440,80 L1440,130 L0,130 Z" fill="#1A5276"></path>
+  </svg>
+</div>
+
 <section
-  style="background: var(--color-petrol-700); color: #FFFFFF; padding: var(--space-16) 0 var(--space-20);"
+  style="position: relative; overflow: hidden; background: linear-gradient(180deg, var(--color-petrol-700) 0%, var(--color-petrol-700) 35%, var(--color-petrol-900) 100%); color: #FFFFFF; padding: var(--space-16) 0 var(--space-20);"
   aria-labelledby="cta-headline"
 >
-  <div class="container-narrow" style="text-align: center;">
+  {/* Dezentes Marken-Motiv: weicher Licht-Glow + sehr leise A/B/C/D-Ampel-Kacheln */}
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: -40px; transform: translateX(-50%); width: 680px; height: 300px; background: radial-gradient(ellipse at center, rgba(93,173,226,0.22), transparent 70%); pointer-events: none; z-index: 1;"></div>
+  <div aria-hidden="true" style="position: absolute; right: -48px; top: 56px; width: 300px; height: 300px; opacity: 0.06; pointer-events: none; z-index: 1;">
+    <span style="position:absolute; left:0; top:0; width:128px; height:128px; border-radius:28px; background:#2ECC71;"></span>
+    <span style="position:absolute; right:0; top:0; width:128px; height:128px; border-radius:28px; background:#F4C20D;"></span>
+    <span style="position:absolute; left:0; bottom:0; width:128px; height:128px; border-radius:28px; background:#E67E22;"></span>
+    <span style="position:absolute; right:0; bottom:0; width:128px; height:128px; border-radius:28px; background:#E74C3C;"></span>
+  </div>
+
+  <div class="container-narrow" style="text-align: center; position: relative; z-index: 2;">
 
     {showCountdown && (
       <div
