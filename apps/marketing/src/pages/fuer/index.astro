@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Für wen ist QPR-2026? — Einzeldienste, Träger & Verbünde, Berater";
+const description =
+  "QPR-2026 für ambulante Pflege- & Betreuungsdienste: einzelne Dienste, Träger & Verbünde mit mehreren Standorten sowie Berater & Agenturen. Finden Sie Ihr Segment.";
+
+const segmente = [
+  {
+    href: "/fuer/einzeldienst",
+    icon: "🏠",
+    title: "Einzelne Dienste",
+    text: "Vom kleinen ambulanten Pflege- oder Betreuungsdienst bis zur Sozialstation — in wenigen Stunden prüfungsfähig, ohne QM-Vorwissen.",
+  },
+  {
+    href: "/fuer/traeger",
+    icon: "🏢",
+    title: "Träger & Verbünde",
+    text: "Mehrere Standorte zentral vorbereiten — ein Login, alle Mandanten im Blick, einheitlicher Stand statt Insellösungen.",
+  },
+  {
+    href: "/fuer/berater",
+    icon: "🤝",
+    title: "Berater & Agenturen",
+    text: "Betreuen Sie Mandanten unter einem Zugang — QPR-2026 als Ihr Lieferwerkzeug, mit dem Sie mehr Häuser in gleicher Zeit prüfungssicher machen.",
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/fuer">
+  <section style="background: var(--color-petrol-050); padding: 3.5rem 0 2.5rem;">
+    <div class="container-narrow">
+      <span class="section-label">Für wen</span>
+      <h1 style="margin-bottom: 1rem;">QPR-2026 passt zu Ihrem Dienst</h1>
+      <p style="font-size: 1.125rem; color: var(--color-neutral-600); max-width: 56ch; line-height: 1.7; margin: 0;">
+        Ob einzelner Dienst, Träger mit vielen Standorten oder QM-Beratung — wählen Sie Ihr Segment
+        und sehen Sie, wie QPR-2026 Sie konkret auf die MD-Qualitätsprüfung vorbereitet.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding: 3rem 0 4rem;">
+    <div class="container-wide">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-5);">
+        {segmente.map((s) => (
+          <a
+            href={s.href}
+            class="segment-card"
+            style="display: block; background: var(--color-white); border: 1.5px solid var(--color-outline); border-radius: var(--radius-lg); padding: var(--space-6); text-decoration: none; color: inherit;"
+          >
+            <div style="font-size: 1.5rem;" aria-hidden="true">{s.icon}</div>
+            <h3 style="margin: var(--space-3) 0 var(--space-2);">{s.title}</h3>
+            <p style="font-size: 0.9375rem; color: var(--color-neutral-600); line-height: 1.65; margin: 0;">{s.text}</p>
+            <span style="display: inline-block; margin-top: var(--space-4); font-size: 0.9375rem; font-weight: 600; color: var(--color-petrol-700);">Mehr erfahren →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .segment-card { transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+    .segment-card:hover { border-color: var(--color-action-600); box-shadow: 0 6px 24px rgba(26, 82, 118, 0.12); transform: translateY(-2px); }
+    .segment-card:focus-visible { outline: 2px solid var(--color-action-600); outline-offset: 2px; }
+  </style>
+</BaseLayout>
