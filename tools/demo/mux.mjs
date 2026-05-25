@@ -12,6 +12,20 @@ const tl = JSON.parse(readFileSync(OUT + "timeline.json", "utf8"));
 const video = tl.video;
 if (!existsSync(video)) throw new Error("Video nicht gefunden: " + video);
 
+const finalMp4Top = OUT + "qpr-demo.mp4";
+
+// ── Single-Audio-Modus: eine durchgehende Voiceover-Spur bei t=0 überlagern ──
+if (tl.singleAudio && existsSync(tl.singleAudio)) {
+  const cmd =
+    `ffmpeg -y -i "${video}" -i "${tl.singleAudio}" ` +
+    `-map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k ` +
+    `-movflags +faststart "${finalMp4Top}"`;
+  console.log("[mux] single-audio →", tl.singleAudio);
+  execSync(cmd, { stdio: "inherit" });
+  console.log("[mux] fertig →", finalMp4Top);
+  process.exit(0);
+}
+
 // Schritte mit vorhandenem Audio-Clip einsammeln
 const clips = tl.steps
   .map((s) => ({ ...s, file: AUDIO + s.id + ".mp3" }))
