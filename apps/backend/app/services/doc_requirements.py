@@ -100,6 +100,14 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("Regelmäßige Aktualisierung/Evaluation mit Datum", norm="QB1.4"),
         _c("Individuell je versorgter Person erstellt und gepflegt", pn=True),
     ],
+    # 1b-Planung: Betreuungsplanung statt klinischer Pflegeplanung (§ 36 SGB XI).
+    "qb1.betreuungsplanung": [
+        _c("Individuelle Betreuungsziele und Maßnahmen festgelegt", norm="QB1.4"),
+        _c("Tagesstruktur/Alltagsgestaltung und soziale Teilhabe abgebildet", norm="QB1.4"),
+        _c("Beteiligung der versorgten Person/Bezugsperson dokumentierbar", norm="QB1.4"),
+        _c("Regelmäßige Aktualisierung/Evaluation mit Datum", norm="QB1.4"),
+        _c("Individuell je versorgter Person erstellt und gepflegt", pn=True),
+    ],
     # ── QB3 (nur 1a) ─────────────────────────────────────────────────────────
     "qb3.medikamentenplan": [
         _c("Medikament/Wirkstoff, Dosierung, Einnahmezeiten, verordnender Arzt"),

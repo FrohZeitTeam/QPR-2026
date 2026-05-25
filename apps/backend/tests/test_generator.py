@@ -34,6 +34,77 @@ def test_generate_unknown_template_404(client, onboarded_org):
     assert r.status_code == 404, r.text
 
 
+# ── #28: 1a-only-Vorlagen für 1b sperren ────────────────────────────────────
+
+def test_1a_only_templates_blocked_for_1b(second_org_client):
+    """1b-Org darf 1a-spezifische Vorlagen weder gelistet bekommen noch erzeugen."""
+    listed = {t["id"] for t in second_org_client.get("/api/generator/templates").json()}
+    for tid in ("pflegeplanung", "anleitungsplan_patient", "leitlinien_nutzungsnachweis"):
+        assert tid not in listed, f"{tid} darf 1b NICHT angeboten werden"
+        r = second_org_client.post("/api/generator/generate", json={"template_id": tid})
+        assert r.status_code == 422, f"{tid}: erwartet 422, bekam {r.status_code} ({r.text})"
+    # betreuungsplanung_1b ist das 1b-Pendant und MUSS verfügbar sein
+    assert "betreuungsplanung_1b" in listed
+
+
+# ── #39: kein stiller Overwrite einer freigegebenen Version ──────────────────
+
+def _patch_render(monkeypatch):
+    """render_pdf umgehen (WeasyPrint-Systemlibs lokal nicht verfügbar)."""
+    monkeypatch.setattr(
+        "app.services.document_generator.render_pdf",
+        lambda *a, **k: b"%PDF-1.4\n%%EOF\n",
+    )
+
+
+def test_regenerate_over_released_blocked_without_overwrite(client, onboarded_org, monkeypatch):
+    _patch_render(monkeypatch)
+    # 1) generieren → Entwurf
+    d1 = client.post("/api/generator/generate", json={"template_id": "hygieneplan"}).json()
+    assert d1["status"] == "entwurf"
+    # 2) freigeben
+    rel = client.post(f"/api/documents/{d1['id']}/release", json={})
+    assert rel.status_code == 200, rel.text
+
+    # 3) erneut generieren OHNE overwrite → 409, freigegebenes Dokument bleibt
+    r = client.post("/api/generator/generate", json={"template_id": "hygieneplan"})
+    assert r.status_code == 409, r.text
+    assert client.get(f"/api/documents/{d1['id']}").status_code == 200
+
+
+def test_regenerate_with_overwrite_creates_new_version(client, onboarded_org, monkeypatch):
+    _patch_render(monkeypatch)
+    d1 = client.post("/api/generator/generate", json={"template_id": "hygieneplan"}).json()
+    client.post(f"/api/documents/{d1['id']}/release", json={})
+
+    # mit overwrite=true → neue Version (v2) in derselben Gruppe, v1 bleibt erhalten
+    r = client.post(
+        "/api/generator/generate",
+        json={"template_id": "hygieneplan", "overwrite": True},
+    )
+    assert r.status_code == 201, r.text
+    d2 = r.json()
+    assert d2["id"] != d1["id"]
+    assert d2["version"] == 2
+    assert d2["status"] == "entwurf"
+    # Alte freigegebene Version unverändert abrufbar (kein Datenverlust)
+    old = client.get(f"/api/documents/{d1['id']}").json()
+    assert old["status"] == "freigegeben"
+    assert old["version"] == 1
+
+
+def test_regenerate_replaces_plain_draft(client, onboarded_org, monkeypatch):
+    """Reine Entwürfe (nicht freigegeben) werden weiterhin ersetzt — erwartetes
+    Iterationsverhalten, kein 409."""
+    _patch_render(monkeypatch)
+    d1 = client.post("/api/generator/generate", json={"template_id": "hygieneplan"}).json()
+    r = client.post("/api/generator/generate", json={"template_id": "hygieneplan"})
+    assert r.status_code == 201, r.text
+    assert r.json()["id"] != d1["id"]
+    # alter Entwurf ist ersetzt (soft-deleted) → 404
+    assert client.get(f"/api/documents/{d1['id']}").status_code == 404
+
+
 @_weasy
 def test_generate_hygieneplan_lands_in_mappe(client, onboarded_org):
     r = client.post(
