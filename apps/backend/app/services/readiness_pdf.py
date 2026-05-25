@@ -58,10 +58,12 @@ _DIST_ORDER = {
     "freitext": ["bearbeitet", "offen", "entfaellt"],
 }
 
+# #30: „Selbsteinschätzung" ersetzt durch „Bestandsaufnahme" (objektive Erfassung
+# seit Intake-Redesign 24.5.2026 — kein Selbst-Benoten mehr).
 DISCLAIMER = (
-    "Selbsteinschätzung — keine MD-Bewertung. Dieser Report dokumentiert Ihren "
-    "Vorbereitungsstand. Die verbindliche A/B/C/D-Bewertung trifft der Medizinische "
-    "Dienst anhand einer Stichprobe versorgter Personen vor Ort."
+    "Bestandsaufnahme — keine MD-Bewertung. Dieser Report dokumentiert sachlich "
+    "Ihren Vorbereitungsstand. Die verbindliche A/B/C/D-Bewertung trifft der "
+    "Medizinische Dienst anhand einer Stichprobe versorgter Personen vor Ort."
 )
 
 
@@ -386,16 +388,21 @@ def build_report_pdf(
                 y -= 0.38 * cm
 
                 # Individuelle Angabe(n) der Org zu diesem Punkt („Ihr Vorgehen / Beleg").
-                for note in intake_notes.get(item.id, []):
-                    if y < 3.5 * cm:
-                        _draw_footer(c, page_num)
-                        c.showPage()
-                        page_num += 1
-                        y = PAGE_H - 2.5 * cm
-                    c.setFont("Helvetica-Oblique", 7.5)
-                    c.setFillColor(colors.HexColor("#1A6B7A"))
-                    c.drawString(MARGIN_LEFT + 2.2 * cm, y, _truncate(f"Ihr Vorgehen: {note}", 90))
-                    y -= 0.34 * cm
+                # #36: bei entfällt/tnz keinen „Ihr Vorgehen"-Block rendern — der
+                # Freetext widerspricht dem Status und verwirrt den MD-Prüfer.
+                _SKIP_NOTE_STATUSES = {"entfaellt", "tnz", "nicht_zutreffend"}
+                if disp not in _SKIP_NOTE_STATUSES:
+                    for note in intake_notes.get(item.id, []):
+                        if y < 3.5 * cm:
+                            _draw_footer(c, page_num)
+                            c.showPage()
+                            page_num += 1
+                            y = PAGE_H - 2.5 * cm
+                        c.setFont("Helvetica-Oblique", 7.5)
+                        # #44: einheitliche Navy-Akzentfarbe (kein Teal-Split)
+                        c.setFillColor(colors.HexColor("#1A3A5C"))
+                        c.drawString(MARGIN_LEFT + 2.2 * cm, y, _truncate(f"Ihr Vorgehen: {note}", 90))
+                        y -= 0.34 * cm
 
         _draw_footer(c, page_num)
         c.showPage()
