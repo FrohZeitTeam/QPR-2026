@@ -107,6 +107,7 @@ def generate_document(
         extra=payload.context,
         assessment_id=payload.assessment_id,
         answer_id=payload.answer_id,
+        overwrite=payload.overwrite,
         ip_address=ip,
         user_agent=ua,
     )

@@ -47,6 +47,30 @@ def test_coverage_1b_displays_qb1_qb2_qb3():
     assert sorted(b["qb_key"] for b in cov["by_qb"]) == ["QB1", "QB2", "QB3"]
 
 
+def test_slots_1b_use_qb1_qb2_qb3_not_qb4_qb5():
+    """#29: compute_slots liefert für 1b die echte 1b-Gliederung QB1/QB2/QB3 als
+    qb_key (nicht die interne 1a-Gliederung QB4/QB5). QB3 (QM&Hygiene) ist befüllt."""
+    slots = mappe_slots.compute_slots("1b", [], date.today())
+    qbs = {s["qb_key"] for s in slots}
+    assert qbs == {"QB1", "QB2", "QB3"}, qbs
+    assert "QB4" not in qbs and "QB5" not in qbs
+    qb3 = [s for s in slots if s["qb_key"] == "QB3"]
+    assert qb3, "QB3 (QM&Hygiene) darf für 1b nicht leer sein"
+    # qb_internal bleibt für die fachliche Rückverfolgung erhalten
+    assert all("qb_internal" in s for s in slots)
+    assert any(s["qb_internal"] == "QB5" for s in qb3)
+
+
+def test_betreuungsplanung_1b_has_slot_pflegeplanung_only_1a():
+    """#28: betreuungsplanung_1b füllt den 1b-Planungs-Slot; pflegeplanung ist 1a-only."""
+    assert mappe_slots.slot_key_for_template("betreuungsplanung_1b") == "qb1.betreuungsplanung"
+    s1b = {s.slot_key for s in mappe_slots.slots_for_pruefteil("1b")}
+    assert "qb1.betreuungsplanung" in s1b
+    assert "qb2.pflegeplanung" not in s1b  # PESR-Pflegeplanung nur 1a
+    s1a = {s.slot_key for s in mappe_slots.slots_for_pruefteil("1a")}
+    assert "qb2.pflegeplanung" in s1a
+
+
 def test_mappe_1b_folder_for_qm_doc():
     """Ein QM/Hygiene-Dokument (1a-QB5) landet in 1b unter QB3."""
     from app.services import pruefungsmappe_service as pm

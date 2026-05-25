@@ -41,6 +41,7 @@ class SlotDef:
 # kind=praxisnachweis → laufende, fallbezogene Nachweise aus dem Echtbetrieb
 _ALL = ("1a", "1b")
 _ONLY_1A = ("1a",)
+_ONLY_1B = ("1b",)
 
 # Upload-Hinweise für Slots OHNE Generator-Vorlage (sonst nur „Hochladen" ohne
 # Orientierung). Spezifische Hinweise je Slot, generischer Fallback nach kind.
@@ -88,8 +89,13 @@ MAPPE_SLOTS: list[SlotDef] = [
             "leistungsvertrag", ("pflegevertrag",), ("QB2.2.1",), expiry_relevant=True),
     SlotDef("qb2.leistungsnachweis", "QB2", "Tägliche Leistungsnachweise", "praxisnachweis", _ALL,
             "leistungsnachweis", ("sonstiges",), ("QB2.1.2", "QB2.2.1", "QB2.3.1")),
-    SlotDef("qb2.pflegeplanung", "QB2", "Pflege-/Betreuungsplanung (PESR)", "praxisnachweis", _ALL,
+    # 1a: klinische Pflegeplanung im PESR-Schema. 1b nutzt stattdessen die
+    # Betreuungsplanung (§ 36 SGB XI) — eigener Slot, damit betreuungsplanung_1b
+    # nicht slotlos bleibt und pflegeplanung 1b nicht fälschlich angeboten wird (#28).
+    SlotDef("qb2.pflegeplanung", "QB2", "Pflegeplanung (PESR)", "praxisnachweis", _ONLY_1A,
             "pflegeplanung", ("pflegekonzept",), ("QB1.4.2", "QB1.2.5"), expiry_relevant=True),
+    SlotDef("qb1.betreuungsplanung", "QB1", "Betreuungsplanung (§ 36 SGB XI)", "praxisnachweis", _ONLY_1B,
+            "betreuungsplanung_1b", ("pflegekonzept",), ("QB1.4.2", "QB1.4.1"), expiry_relevant=True),
 
     # ── QB3 — Ärztlich verordnete Maßnahmen (NUR 1a) ────────────────────────
     SlotDef("qb3.medikamentenplan", "QB3", "Medikamentenplan / -dokumentation", "praxisnachweis", _ONLY_1A,
@@ -299,10 +305,16 @@ def compute_slots(pruefteil: str, docs, today: date) -> list[dict]:
     result = []
     for slot in slots_for_pruefteil(pruefteil):
         relevant = _docs_for_slot(slot, docs)
+        # `qb_key` ist die prüfteilabhängige Anzeige-QB (1b: QB4→QB2, QB5→QB3),
+        # damit Konsumenten (Slot-Matrix-Gruppierung, Coverage-Listen) die echte
+        # 1b-Gliederung QB1/QB2/QB3 sehen — nicht die interne 1a-Gliederung
+        # QB4/QB5 (#29). Die interne 1a-QB bleibt als `qb_internal` erhalten.
+        disp = qb_display(slot.qb_key, pruefteil)
         result.append({
             "slot_key": slot.slot_key,
-            "qb_key": slot.qb_key,
-            "qb_display": qb_display(slot.qb_key, pruefteil),
+            "qb_key": disp,
+            "qb_internal": slot.qb_key,
+            "qb_display": disp,
             "title": slot.title,
             "kind": slot.kind,
             "status": slot_status(slot, pruefteil, docs, today),

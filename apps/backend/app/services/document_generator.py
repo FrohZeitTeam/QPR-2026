@@ -920,6 +920,10 @@ _ONLY_1A_EXPLICIT = {
     "sturzprotokoll",               # klinisches Sturzprotokoll
     "hautbefund_verlaufsbogen",     # Dekubitus-/Hautbefund (klinisch)
     "behandlungspflege_leistungsnachweis",
+    # #28 — weitere 1a-only-Vorlagen, die für 1b fälschlich erzeugbar waren:
+    "pflegeplanung",                # PESR-Pflegeplanung (klinisch); 1b nutzt betreuungsplanung_1b
+    "anleitungsplan_patient",       # Selbstpflegeförderung (HKP-Anleitung) — kein 1b-Pendant
+    "leitlinien_nutzungsnachweis",  # Expertenstandards/Leitlinien §113a SGB XI (Pflegeeinrichtung)
 }
 
 _ONLY_1A_SLOT_DERIVED: set[str] | None = None
@@ -1395,6 +1399,7 @@ def generate_and_store(
     extra: dict | None = None,
     assessment_id: int | None = None,
     answer_id: int | None = None,
+    overwrite: bool = False,
     ip_address: str | None = None,
     user_agent: str | None = None,
 ) -> Document:
@@ -1412,6 +1417,41 @@ def generate_and_store(
             detail="Diese Vorlage (ärztliche Behandlungspflege, Teil 1a) ist für "
             "ambulante Betreuungsdienste (Teil 1b) nicht vorgesehen.",
         )
+
+    # ── #39: Schutz vor stillem Datenverlust beim Re-Generieren ───────────────
+    # Bestehende Dokumente derselben Vorlage erfassen (nicht gelöscht/archiviert).
+    # Ein bereits FREIGEGEBENES (oder in Prüfung / abgelaufenes) Dokument darf NICHT
+    # still überschrieben werden. Default (overwrite=False) → 409 mit Hinweis auf den
+    # Versions-Workflow. Mit overwrite=True wird stattdessen eine neue Version in der
+    # bestehenden Dokumentgruppe erzeugt (Versionskette + Altversion bleiben erhalten).
+    existing = (
+        db.query(Document)
+        .filter(
+            Document.org_id == org_id,
+            Document.generator_template_id == template_id,
+            Document.deleted_at.is_(None),
+            Document.status != "archiviert",
+        )
+        .order_by(Document.version.desc(), Document.id.desc())
+        .all()
+    )
+    protected = next(
+        (d for d in existing if d.status in ("freigegeben", "in_pruefung", "abgelaufen")),
+        None,
+    )
+    version_parent: Document | None = None
+    if protected is not None:
+        if not overwrite:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    f"Es existiert bereits ein {protected.status}es Dokument dieser "
+                    f"Vorlage (v{protected.version}). Es wird nicht still überschrieben. "
+                    "Erneut generieren mit overwrite=true legt eine neue Version an "
+                    "(die bisherige bleibt erhalten)."
+                ),
+            )
+        version_parent = protected
 
     # Stufe 2: erfasste „Eigener Weg/Beleg"-Angaben aus der Bestandsaufnahme automatisch
     # in den individuelle_prozesse-Block einspeisen → individualisiert den Dokumentinhalt
@@ -1431,7 +1471,8 @@ def generate_and_store(
 
     # Vorherige, noch NICHT freigegebene Entwürfe derselben Vorlage ersetzen,
     # statt beliebig viele zu stapeln. Freigegebene/eingereichte Dokumente bleiben
-    # unangetastet (für die nutzt man den Versions-Workflow).
+    # unangetastet (#39: vor diesen schützt der overwrite-Check oben; sie werden
+    # höchstens als Eltern einer neuen Version verwendet, nie gelöscht).
     old_drafts = (
         db.query(Document)
         .filter(
@@ -1447,6 +1488,12 @@ def generate_and_store(
         old.deleted_at = datetime.utcnow()
     if old_drafts:
         db.flush()
+
+    # Bei Versionierung (overwrite über eine freigegebene Vorgängerversion) die neue
+    # Generierung als Folgeversion in derselben Gruppe anlegen.
+    new_version = (version_parent.version + 1) if version_parent is not None else 1
+    new_group_id = version_parent.document_group_id if version_parent is not None else None
+    supersedes_id = version_parent.id if version_parent is not None else None
 
     # Quota prüfen (generierte PDFs zählen mit)
     _check_quota(db, org_id, new_size=len(pdf_bytes))
@@ -1474,6 +1521,9 @@ def generate_and_store(
         generator_template_id=template_id,
         generator_context=extra or {},
         slot_key=mappe_slots.slot_key_for_template(template_id),
+        version=new_version,
+        document_group_id=new_group_id,
+        supersedes_id=supersedes_id,
     )
 
     # Optional als Nachweis an eine Readiness-Antwort hängen (gleiche Org, gleiches

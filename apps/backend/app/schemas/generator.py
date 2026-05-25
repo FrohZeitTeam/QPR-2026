@@ -26,3 +26,8 @@ class GenerateRequest(BaseModel):
     context: dict | None = None
     assessment_id: int | None = None
     answer_id: int | None = None
+    # Schutz vor stillem Datenverlust (#39): existiert bereits ein FREIGEGEBENES
+    # (oder in Prüfung/abgelaufenes) Dokument derselben Vorlage, wird es NICHT
+    # still ersetzt. Mit overwrite=True wird stattdessen eine neue Version in
+    # derselben Dokumentgruppe erzeugt (Versionskette bleibt erhalten).
+    overwrite: bool = False
