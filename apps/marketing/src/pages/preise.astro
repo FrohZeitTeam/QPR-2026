@@ -5,7 +5,7 @@ import CTABlock from "../components/CTABlock.astro";
 
 const title = "Preise — QPR-2026 für ambulante Pflege- & Betreuungsdienste | QPR-2026";
 const description =
-  "Einfacher Preis für QPR-2026: kostenloser Readiness-Check + ein Vollzugang für 80 € netto/Monat pro Dienst, voller Funktionsumfang. 24 Monate Laufzeit, 14 Tage kostenlos testen.";
+  "Preise für QPR-2026: kostenloser Readiness-Check + Vollzugang für 80 € netto/Monat pro Dienst. Für Träger der Multi-Zugang ab 199 € netto/Monat, unbegrenzt Standorte. 24 Monate Laufzeit, 14 Tage kostenlos testen.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/preise">
 
@@ -13,9 +13,10 @@ const description =
     <div class="container-narrow" style="text-align: center;">
       <span class="section-label">Preise</span>
       <h1 style="margin-bottom: 1rem;">Investition, die sich vor dem 1. Juli rechnet</h1>
-      <p style="font-size: 1.125rem; color: var(--color-neutral-600); max-width: 52ch; margin-inline: auto; line-height: 1.7;">
-        Ein Preis, voller Funktionsumfang — keine Tarif-Staffelung, keine Pro-Kopf-Abrechnung.
-        14 Tage kostenlos testen (ohne Kreditkarte), danach 80 € netto/Monat.
+      <p style="font-size: 1.125rem; color: var(--color-neutral-600); max-width: 54ch; margin-inline: auto; line-height: 1.7;">
+        Voller Funktionsumfang ohne Tarif-Staffelung: 80 € netto/Monat je Dienst —
+        oder als Träger der Multi-Zugang für 199 € netto/Monat mit unbegrenzt Standorten.
+        14 Tage kostenlos testen, ohne Kreditkarte.
       </p>
     </div>
   </section>
@@ -30,7 +31,7 @@ const description =
         {[
           {
             q: "Was kostet QPR-2026?",
-            a: "QPR-2026 kostet 80 € netto pro Monat und Dienst — ein einziger Preis mit vollem Funktionsumfang inklusive Readiness-Check, ohne Tarif-Staffelung und ohne Pro-Kopf-Abrechnung. Sie testen alles 14 Tage kostenlos (ohne Kreditkarte), bevor Sie sich entscheiden.",
+            a: "Ein einzelner Dienst zahlt 80 € netto pro Monat — voller Funktionsumfang inklusive Readiness-Check, ohne Tarif-Staffelung und ohne Pro-Kopf-Abrechnung. Träger und Verbünde mit mehreren Standorten nutzen den Multi-Zugang für 199 € netto/Monat: ein Konto, unbegrenzt Standorte, eine Rechnung. Sie testen alles 14 Tage kostenlos (ohne Kreditkarte), bevor Sie sich entscheiden.",
           },
           {
             q: "Gibt es versteckte Kosten oder Zusatzmodule?",
@@ -72,7 +73,8 @@ const description =
 
   <CTABlock
     headline="Klarheit in 15 Minuten."
-    subline="Testen Sie QPR-2026 14 Tage kostenlos — voller Funktionsumfang inklusive Readiness-Check, ohne Kreditkarte. Danach 80 € netto/Monat."
+    subline="Testen Sie QPR-2026 14 Tage kostenlos — voller Funktionsumfang inklusive Readiness-Check, ohne Kreditkarte."
+    priceNote="14 Tage kostenlos testen, keine Kreditkarte. Danach 80 € netto/Monat je Dienst — oder 199 € für den Träger-Multi-Zugang (unbegrenzt Standorte)."
   />
 
 </BaseLayout>

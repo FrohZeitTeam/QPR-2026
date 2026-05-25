@@ -26,6 +26,11 @@ export function TrialBanner({ org }: TrialBannerProps) {
   // Defensiv: keine Felder → kein Banner
   if (!org || org.trial_active === undefined) return null;
 
+  // Bezahlter Vollzugang / Multi / Träger-Standort → kein Testphasen-Banner.
+  // (is_demo===false markiert jede Org mit aktivem Abo bzw. Standort-Freischaltung;
+  //  ohne diese Prüfung zeigte ein bezahltes Abo dauerhaft „Testphase aktiv – 0 Tage".)
+  if (org.is_demo === false) return null;
+
   if (org.trial_active) {
     // Laufender Demo-Zeitraum
     const days = org.trial_days_left;

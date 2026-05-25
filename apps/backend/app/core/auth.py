@@ -23,7 +23,9 @@ from app.repositories.user_repository import get_user_by_id
 
 # Tiers ohne EIGENES aktives Abo. Bei Ablauf/ohne Träger greift die 402-Sperre.
 # 'standort' = Träger-Standort ohne Eigen-Abo (Freischaltung über parent, #100).
-_FREE_TIERS = {"pilot", "trial", "demo", "standort"}
+# 'free'     = nach Kündigung/Deaktivierung (billing_service._deactivate). MUSS hier
+#              stehen, sonst gilt eine gekündigte Org fälschlich dauerhaft als bezahlt.
+_FREE_TIERS = {"free", "pilot", "trial", "demo", "standort"}
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login", auto_error=False)
 

@@ -19,6 +19,12 @@ interface Props {
   benefits: Benefit[];
   ctaHeadline: string;
   ctaSubline: string;
+  // Optionale Segment-spezifische CTA-Steuerung (z. B. Träger → Multi-Zugang).
+  heroCtaText?: string;
+  heroCtaHref?: string;
+  ctaText?: string;
+  ctaHref?: string;
+  priceNote?: string;
 }
 
 const {
@@ -31,6 +37,11 @@ const {
   benefits,
   ctaHeadline,
   ctaSubline,
+  heroCtaText = "Kostenlos prüfen — in 15 Minuten",
+  heroCtaHref = "/onboarding",
+  ctaText,
+  ctaHref,
+  priceNote,
 } = Astro.props;
 ---
 
@@ -48,12 +59,12 @@ const {
     </p>
     <div style="margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3);">
       <a
-        href="/onboarding"
+        href={heroCtaHref}
         style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--color-action-600); color: #fff; padding: 14px 28px; border-radius: var(--radius-md); font-weight: 700; text-decoration: none;"
         onmouseover="this.style.background='#154360'"
         onmouseout="this.style.background='#2471A3'"
       >
-        Kostenlos prüfen — in 15 Minuten
+        {heroCtaText}
       </a>
       <a
         href="/preise"
@@ -109,4 +120,4 @@ const {
 <!-- Trust/Payoff: das QM-Prüfsiegel (#98 / grünes Ende vor dem CTA) -->
 <SiegelBlock />
 
-<CTABlock headline={ctaHeadline} subline={ctaSubline} />
+<CTABlock headline={ctaHeadline} subline={ctaSubline} ctaText={ctaText} ctaHref={ctaHref} priceNote={priceNote} />

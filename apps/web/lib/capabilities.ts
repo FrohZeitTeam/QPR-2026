@@ -47,13 +47,14 @@ export const CAPABILITY = {
 
 // ─── Tarife ────────────────────────────────────────────────────────────────────
 
-export type Tier = "free" | "basis" | "pro" | "integration" | "trial";
+export type Tier = "free" | "basis" | "pro" | "multi" | "integration" | "trial";
 
-/** Die vier kaufbaren Tarife (Trial ist kein eigener Kauf-Tarif). */
+/** Die kaufbaren Tarife (Trial ist kein eigener Kauf-Tarif). */
 export const PURCHASABLE_TIERS: Exclude<Tier, "trial">[] = [
   "free",
   "basis",
   "pro",
+  "multi",
   "integration",
 ];
 
@@ -72,6 +73,17 @@ export const TIER_CAPABILITIES: Record<Exclude<Tier, "trial">, Capability[]> = {
     "word_export",
     "dual_use",
     "versioning",
+  ],
+  // Multi-Zugang (199 €, Träger-Bündel #100): voller Pro-Umfang + Mehr-Standort.
+  multi: [
+    "diagnose",
+    "mappe",
+    "events",
+    "generator",
+    "word_export",
+    "dual_use",
+    "versioning",
+    "multi_site",
   ],
   integration: [
     "diagnose",
@@ -99,7 +111,7 @@ export const CAPABILITY_TIER: Record<Capability, Exclude<Tier, "trial">> = {
   dual_use: "pro",
   versioning: "pro",
   integration: "integration",
-  multi_site: "integration",
+  multi_site: "multi",
 };
 
 // ─── Tarif-Labels & Reihenfolge ────────────────────────────────────────────────
@@ -110,13 +122,15 @@ export const TIER_RANK: Record<Tier, number> = {
   basis: 1,
   pro: 2,
   trial: 2,
-  integration: 3,
+  multi: 3,
+  integration: 4,
 };
 
 export const TIER_LABEL: Record<Exclude<Tier, "trial">, string> = {
   free: "Free / Diagnose",
   basis: "Basis",
   pro: "Pro",
+  multi: "Multi-Zugang",
   integration: "Integration",
 };
 
@@ -157,11 +171,15 @@ export function resolveTier(org: Org | null | undefined): Tier {
     raw === "free" ||
     raw === "basis" ||
     raw === "pro" ||
+    raw === "multi" ||
     raw === "integration" ||
     raw === "trial"
   ) {
     return raw;
   }
+  // Träger-Standort: subscription_tier="standort", Backend liefert tier="multi"
+  // (normalize_tier). Falls nur der Rohwert ankommt, defensiv als multi behandeln.
+  if (raw === "standort") return "multi";
   // Unbekannter Wert (z. B. „demo") → defensiv free.
   return "free";
 }
@@ -173,6 +191,7 @@ export function tierLabel(org: Org | null | undefined): string {
   const tier = resolveTier(org);
   if (tier === "trial") return "Testphase";
   if (tier === "free") return "Kostenlose Diagnose";
+  if (tier === "multi") return "Multi-Zugang"; // Träger-Bündel (kundenseitig kommuniziert)
   return "Vollzugang"; // basis/pro/integration → Vollzugang
 }
 
@@ -213,6 +232,8 @@ export function tierBadgeStyle(tier: Tier): string {
       return "bg-emerald-50 text-emerald-700 border-emerald-300";
     case "pro":
       return "bg-[#eaf4fb] text-[#1A5276] border-[#2E86C1]/40";
+    case "multi":
+      return "bg-indigo-50 text-indigo-700 border-indigo-300";
     case "integration":
       return "bg-violet-50 text-violet-700 border-violet-300";
     case "trial":

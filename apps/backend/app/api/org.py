@@ -40,8 +40,11 @@ _DOC_TYPE_TO_CURRENT_VERSION = {
 }
 
 
-# Tiers die KEIN aktives Abo darstellen (→ Trial-Enforcement greift)
-_FREE_TIERS = {"pilot", "trial", "demo"}
+# Tiers die KEIN aktives Abo darstellen (→ Trial-Enforcement greift).
+# 'free' = nach Kündigung (billing_service._deactivate) → wieder als Demo behandeln.
+# 'standort' bleibt bewusst DRAUSSEN: ein Träger-Standort ist über das Träger-Abo
+# freigeschaltet (kein eigener Trial-Countdown, kein Freischalt-Banner).
+_FREE_TIERS = {"pilot", "trial", "demo", "free"}
 
 
 def _is_paid(subscription_tier: str) -> bool:

@@ -74,6 +74,23 @@ def checkout(
     org = get_organization_by_id(db, ctx.org_id)
     if org is None:
         raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
+
+    # Träger-Standort (#100): über das Multi-Abo des Trägers freigeschaltet — darf
+    # KEIN eigenes Abo abschließen (sonst Doppelberechnung). Freischaltung läuft beim Träger.
+    if org.parent_org_id is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Dieser Standort ist über das Träger-Abo freigeschaltet. "
+            "Ein eigenes Abo ist nicht nötig.",
+        )
+
+    # Schutz vor Doppel-Abschluss: bereits aktives/laufendes Abo → kein zweiter Checkout.
+    if org.stripe_subscription_id and org.subscription_status in ("active", "trialing"):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Es besteht bereits ein aktives Abo. Verwalten Sie es über das Kundenportal.",
+        )
+
     base = settings.frontend_base_url.rstrip("/") or ""
     url = billing_service.create_checkout_session(
         db, org,

@@ -58,6 +58,18 @@ class TestEntitlementInheritance:
             require_usable_org(_ctx_for(standort.id), db_session)
         assert exc.value.status_code == 402
 
+    def test_canceled_org_not_usable(self, db_session):
+        # Regression (#100 Bug-Hunt K1): nach Kündigung setzt _deactivate tier="free".
+        # 'free' MUSS als Nicht-Abo gelten → nach Trial-Ablauf 402, nicht dauerhaft frei.
+        from datetime import datetime, timedelta
+        org = create_organization(
+            db_session, name="Gekündigt", pruefteil="1a",
+            subscription_tier="free", trial_ends_at=datetime.utcnow() - timedelta(days=1),
+        )
+        with pytest.raises(HTTPException) as exc:
+            require_usable_org(_ctx_for(org.id), db_session)
+        assert exc.value.status_code == 402
+
 
 # ─── Standort-Self-Service (API) ─────────────────────────────────────────────
 
@@ -108,6 +120,28 @@ class TestBillingTierMapping:
         with pytest.raises(HTTPException) as exc:
             bs._price_for_plan("multi")
         assert exc.value.status_code == 503
+
+
+class TestCheckoutGuards:
+    """Bug-Hunt #100 H1: Doppel-Abo verhindern + Standort darf kein Eigen-Abo."""
+
+    def test_standort_cannot_self_checkout(self, client, onboarded_org, db_session):
+        _set_tier(db_session, onboarded_org["org_id"], "multi")
+        st_id = client.post(
+            "/api/org/standorte", json={"name": "S1", "pruefteil": "1a"}
+        ).json()["id"]
+        # Standort versucht eigenes Abo → 409 (über Träger-Abo freigeschaltet)
+        r = client.post("/api/billing/checkout", headers={"X-Org-Id": str(st_id)})
+        assert r.status_code == 409, r.text
+
+    def test_no_double_subscription(self, client, onboarded_org, db_session):
+        org = db_session.get(Organization, onboarded_org["org_id"])
+        org.stripe_subscription_id = "sub_existing"
+        org.subscription_status = "active"
+        org.subscription_tier = "pro"
+        db_session.commit()
+        r = client.post("/api/billing/checkout")
+        assert r.status_code == 409, r.text
 
 
 class TestPortfolio:

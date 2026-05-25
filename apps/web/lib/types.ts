@@ -116,7 +116,7 @@ export interface Org {
 }
 
 /** Tarif-Schlüssel (Phase 5). Trial zeigt die Pro-Vorschau. */
-export type TierKey = "free" | "basis" | "pro" | "integration" | "trial";
+export type TierKey = "free" | "basis" | "pro" | "multi" | "integration" | "trial";
 
 export interface OrgUpdateRequest {
   name?: string;
