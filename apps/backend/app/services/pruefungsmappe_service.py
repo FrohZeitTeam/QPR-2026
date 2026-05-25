@@ -250,14 +250,28 @@ def _build_cover_pdf(
     qb_filter: list[str] | None,
     org=None,
     doc_start_pages: dict[int, int] | None = None,
+    coverage: dict | None = None,
+    slots: list[dict] | None = None,
 ) -> bytes:
-    """Erzeugt Deckblatt + Inhaltsverzeichnis als PDF-Bytes.
+    """Erzeugt Deckblatt + Vollständigkeits-Dashboard + Inhaltsverzeichnis als PDF-Bytes.
 
     doc_start_pages: optionales Mapping ``doc.id → 1-basierte Startseite`` im
         zusammengeführten Gesamt-PDF. Wenn gesetzt, wird je Inhaltsverzeichnis-
         Eintrag rechtsbündig die Startseite (".... S. N") ergänzt. Nur für den
         PDF-Gesamtmappen-Export relevant (ZIP/Legacy übergeben None).
+
+    coverage: Ergebnis von compute_coverage(...) — wenn nicht übergeben, wird es
+        zur Render-Zeit berechnet (Legacy-Pfad: ZIP-Export ohne DB-Aufruf).
+    slots: Ergebnis von compute_slots(...) — für Lückenliste (Slot-Status je Slot).
+        Wird aus coverage abgeleitet wenn None.
     """
+    # ── P6a: Coverage + Slots berechnen (falls nicht übergeben) ─────────────
+    from app.services import mappe_slots as _ms
+    if coverage is None:
+        coverage = _ms.compute_coverage(pruefteil, docs, date.today())
+    if slots is None:
+        slots = _ms.compute_slots(pruefteil, docs, date.today())
+
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)
 
@@ -324,11 +338,157 @@ def _build_cover_pdf(
     c.setLineWidth(1.5)
     c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
 
-    # ── Inhaltsverzeichnis ───────────────────────────────────────────────
-    y -= 0.6 * cm
+    # ── P6a: Vollständigkeits-Dashboard ──────────────────────────────────
+    # Gate: Selbstvorbereitung — NICHT amtliche Vollständigkeit (Falsch-grün-Schutz)
+    y -= 0.5 * cm
+    c.setFont("Helvetica-Bold", 12)
+    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.drawString(MARGIN_LEFT, y, "Vollständigkeit — Stand der Selbstvorbereitung")
+    y -= 0.35 * cm
+    c.setFont("Helvetica-Oblique", 7.5)
+    c.setFillColor(colors.HexColor("#555555"))
+    c.drawString(
+        MARGIN_LEFT, y,
+        "Selbstvorbereitung gegen Katalog QPR 2026 — KEINE amtliche Vollständigkeitserklärung des MD.",
+    )
+    y -= 0.45 * cm
+
+    # Gesamt-Coverage (Zeile 1: freigegeben; Zeile 2: inkl. Entwürfe)
+    ov = coverage["overall"]
+    req = ov["slots_required"]
+    ful = ov["slots_fulfilled"]
+    pct = ov["coverage_percent"]
+    draft_pct = ov["draft_coverage_percent"]
+    in_prog = ov["slots_in_progress"]
+
+    # Ampelfarbe für Gesamt-% (nur für freigegebene Slots)
+    if pct >= 80:
+        _cov_color = colors.HexColor("#1A7A1A")   # grün (Kontrast D9 ≥4.5:1 auf weiß)
+    elif pct >= 50:
+        _cov_color = colors.HexColor("#996600")   # gelb/amber (D9-konform auf weiß)
+    else:
+        _cov_color = colors.HexColor("#CC2200")   # rot (D9-konform auf weiß)
+
+    c.setFont("Helvetica-Bold", 11)
+    c.setFillColor(_cov_color)
+    c.drawString(MARGIN_LEFT, y, f"Freigegeben: {ful} / {req} Pflicht-Slots ({pct} %)")
+    c.setFillColor(colors.black)
+    c.setFont("Helvetica", 9)
+    y -= 0.42 * cm
+    c.drawString(
+        MARGIN_LEFT + 0.5 * cm, y,
+        f"Inkl. Entwürfe (noch nicht freigegeben): {ful + in_prog} / {req} ({draft_pct} %)"
+        " — Entwürfe zählen NICHT zur grünen Garantie-Zahl.",
+    )
+    y -= 0.5 * cm
+
+    # QB-Tabelle: Spalten QB | Coverage-% | Erfüllt/Erford.
+    c.setFont("Helvetica-Bold", 9)
+    c.setFillColor(colors.HexColor("#1A3A5C"))
+    col_qb = MARGIN_LEFT
+    col_pct = MARGIN_LEFT + 5.8 * cm
+    col_ist = MARGIN_LEFT + 9.0 * cm
+    c.drawString(col_qb, y, "Qualitätsbereich")
+    c.drawString(col_pct, y, "Freig. %")
+    c.drawString(col_ist, y, "Erfüllt / Erforderlich")
+    y -= 0.05 * cm
+    c.setStrokeColor(colors.HexColor("#AAAAAA"))
+    c.setLineWidth(0.5)
+    c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
+    y -= 0.32 * cm
+
+    for b in coverage["by_qb"]:
+        if y < 3.5 * cm:
+            _draw_footer(c)
+            c.showPage()
+            y = PAGE_H - 2.5 * cm
+        qb_k = b["qb_key"]
+        qb_t = _qb_title_for(qb_k, pruefteil)
+        b_pct = b["coverage_percent"]
+        b_ful = b["slots_fulfilled"]
+        b_req = b["slots_required"]
+        # Ampel je QB
+        if b_pct >= 80:
+            _b_col = colors.HexColor("#1A7A1A")
+        elif b_pct >= 50:
+            _b_col = colors.HexColor("#996600")
+        else:
+            _b_col = colors.HexColor("#CC2200")
+
+        c.setFont("Helvetica", 9)
+        c.setFillColor(colors.black)
+        c.drawString(col_qb, y, f"{qb_k} — {qb_t}"[:52])
+        c.setFillColor(_b_col)
+        c.setFont("Helvetica-Bold", 9)
+        c.drawString(col_pct, y, f"{b_pct} %")
+        c.setFillColor(colors.black)
+        c.setFont("Helvetica", 9)
+        c.drawString(col_ist, y, f"{b_ful} / {b_req}")
+        y -= 0.38 * cm
+
+    y -= 0.25 * cm
+
+    # ── Lückenliste (prüfungskritisch) ────────────────────────────────────
+    # Rot = leer/abgelaufen, Gelb = läuft ab, Orange = Entwurf/eigendokument
+    _gap_slots = [s for s in slots if s["status"] in ("leer", "abgelaufen", "laeuft_ab", "entwurf", "eigendokument")]
+    if _gap_slots:
+        if y < 3.5 * cm:
+            _draw_footer(c)
+            c.showPage()
+            y = PAGE_H - 2.5 * cm
+        c.setFont("Helvetica-Bold", 10)
+        c.setFillColor(colors.HexColor("#1A3A5C"))
+        c.drawString(MARGIN_LEFT, y, "Prüfungskritische Lücken / Offene Punkte")
+        y -= 0.1 * cm
+        c.setFont("Helvetica-Oblique", 7.5)
+        c.setFillColor(colors.HexColor("#555555"))
+        c.drawString(MARGIN_LEFT, y,
+                     "Rot = fehlt/abgelaufen  |  Orange = Entwurf/nicht freigegeben  |  Gelb = läuft demnächst ab")
+        y -= 0.42 * cm
+        c.setFont("Helvetica", 9)
+
+        _STATUS_LABELS = {
+            "leer":          ("FEHLT",         "#CC2200"),  # rot
+            "abgelaufen":    ("ABGELAUFEN",     "#CC2200"),  # rot
+            "laeuft_ab":     ("LÄUFT AB",       "#996600"),  # gelb/amber
+            "entwurf":       ("ENTWURF",        "#A04000"),  # orange
+            "eigendokument": ("NICHT FREIGEG.", "#A04000"),  # orange
+        }
+        for sg in _gap_slots:
+            if y < 3.0 * cm:
+                _draw_footer(c)
+                c.showPage()
+                y = PAGE_H - 2.5 * cm
+            st = sg["status"]
+            lbl, hex_col = _STATUS_LABELS.get(st, ("?", "#555555"))
+            qb_d = sg.get("qb_key", "?")
+            title = sg.get("title", "?")
+            kind_suffix = " [Praxisnachweis]" if sg.get("kind") == "praxisnachweis" else ""
+            # Gültigkeitsinfo wenn vorhanden
+            vu_info = ""
+            if sg.get("documents"):
+                vus = [d.get("valid_until") for d in sg["documents"] if d.get("valid_until")]
+                if vus:
+                    vu_info = f" (bis {vus[0]})"
+            c.setFillColor(colors.HexColor(hex_col))
+            c.drawString(MARGIN_LEFT, y, f"  [{lbl}]")
+            c.setFillColor(colors.black)
+            line_text = f"            {qb_d} · {title}{kind_suffix}{vu_info}"
+            c.drawString(MARGIN_LEFT, y, line_text[:95])
+            y -= 0.38 * cm
+        y -= 0.2 * cm
+
+    # Trennlinie vor TOC
+    c.setStrokeColor(colors.HexColor("#1A3A5C"))
+    c.setLineWidth(1.0)
+    c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
+    y -= 0.4 * cm
+
+    # ── Inhaltsverzeichnis (Soll-Ist) ────────────────────────────────────
+    y -= 0.2 * cm
     c.setFont("Helvetica-Bold", 12)
     c.setFillColor(colors.black)
-    c.drawString(MARGIN_LEFT, y, "Inhaltsverzeichnis")
+    c.drawString(MARGIN_LEFT, y, "Inhaltsverzeichnis — Soll/Ist")
     y -= 0.8 * cm
 
     # Gruppiere nach QB (dann keine-QB)
@@ -414,6 +574,212 @@ def _build_cover_pdf(
     if y < 4.0 * cm:
         _draw_footer(c)
         c.showPage()
+
+    _draw_footer(c)
+    c.save()
+    return buf.getvalue()
+
+
+def _qpr_sort_key(item_code: str) -> tuple:
+    """Natürlicher QPR-Sort-Key: QB1.1.1 < QB1.2.1 < QB1.10.1 (numerisch je Segment).
+
+    Aufbau: "QB<n>.<m>.<k>" — segmentiert und in int-Tupel gewandelt.
+    Unbekannte/fehlerhafte Codes werden ans Ende sortiert.
+    """
+    import re
+    parts = re.split(r"[.\-]", item_code.upper().replace("QB", ""))
+    try:
+        return tuple(int(p) for p in parts if p)
+    except ValueError:
+        return (9999,)
+
+
+def build_item_index(
+    pruefteil: str,
+    docs,
+    today: date,
+    doc_start_pages: dict[int, int] | None = None,
+) -> list[dict]:
+    """P6b: Invertiertes Mapping item_code → Belege (natural-sortiert).
+
+    Liefert eine Liste von Dicts:
+      item_code, slot_key, slot_title, documents: [{id, title, start_page, doc_status}]
+
+    Items OHNE Beleg sind explizit als solche enthalten (documents=[]).
+    Sortierung: QPR-numerisch (QB1.1.1 < QB1.2.1 < QB1.10.1).
+    """
+    from app.services import mappe_slots as _ms
+
+    slots = _ms.compute_slots(pruefteil, docs, today)
+
+    # Invertierung: item_code → {slot_key, slot_title, documents}
+    index: dict[str, dict] = {}
+    for slot in slots:
+        for ic in slot.get("item_codes", []):
+            if ic not in index:
+                index[ic] = {
+                    "item_code": ic,
+                    "slot_key": slot["slot_key"],
+                    "slot_title": slot["title"],
+                    "documents": [],
+                }
+            # Belege aus diesem Slot
+            for doc_entry in slot.get("documents", []):
+                doc_id = doc_entry["id"]
+                sp = (doc_start_pages or {}).get(doc_id)
+                index[ic]["documents"].append({
+                    "id": doc_id,
+                    "title": doc_entry.get("title", ""),
+                    "start_page": sp,
+                    "doc_status": doc_entry.get("doc_status", ""),
+                })
+
+    # Sortieren nach QPR-numerischem Key
+    sorted_entries = sorted(index.values(), key=lambda e: _qpr_sort_key(e["item_code"]))
+    return sorted_entries
+
+
+def build_item_index_csv(
+    pruefteil: str,
+    docs,
+    today: date,
+    doc_start_pages: dict[int, int] | None = None,
+) -> bytes:
+    """P6b: item_index.csv als Bytes (UTF-8 mit BOM für Excel-Kompatibilität)."""
+    import csv
+
+    index = build_item_index(pruefteil, docs, today, doc_start_pages)
+    buf = io.StringIO()
+    writer = csv.writer(buf, delimiter=";")
+    writer.writerow(["Item-Code", "Slot", "Dokumenttitel", "Startseite", "Status"])
+    for entry in index:
+        if entry["documents"]:
+            for d in entry["documents"]:
+                sp = f"S. {d['start_page']}" if d.get("start_page") else "—"
+                writer.writerow([
+                    entry["item_code"],
+                    entry["slot_title"],
+                    d.get("title", ""),
+                    sp,
+                    d.get("doc_status", ""),
+                ])
+        else:
+            writer.writerow([entry["item_code"], entry["slot_title"], "— kein Beleg hinterlegt", "—", "leer"])
+    csv_text = buf.getvalue()
+    return ("﻿" + csv_text).encode("utf-8")  # BOM für Excel
+
+
+def _build_item_index_pdf(
+    pruefteil: str,
+    docs,
+    today: date,
+    doc_start_pages: dict[int, int] | None = None,
+) -> bytes:
+    """P6b: Item-Index-PDF (zweite Soll-Ist-Sektion im Deckblatt-PDF).
+
+    Zweite TOC-Sektion „Nach Prüf-Item":
+      - Alle item_codes des Prüfteils in QPR-Sortierung
+      - je item_code: Belege mit Startseite (wenn doc_start_pages übergeben)
+      - Items ohne Beleg explizit als „— kein Beleg hinterlegt"
+    """
+    index = build_item_index(pruefteil, docs, today, doc_start_pages)
+
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=A4)
+
+    # ── Titel ───────────────────────────────────────────────────────────
+    c.setFont("Helvetica-Bold", 14)
+    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "Prüfer-Index — Nach Prüf-Item")
+    c.setFont("Helvetica", 9)
+    c.setFillColor(colors.HexColor("#555555"))
+    c.drawString(
+        MARGIN_LEFT, PAGE_H - 3.1 * cm,
+        "Alle QPR-Prüfpunkte des Prüfteils mit zugeordnetem Beleg (Startseite im Gesamt-PDF). "
+        "Prüfteil: " + _PRUEFTEIL_LABEL.get(pruefteil, pruefteil),
+    )
+    y = PAGE_H - 3.8 * cm
+
+    # Trennlinie
+    c.setStrokeColor(colors.HexColor("#1A3A5C"))
+    c.setLineWidth(1.0)
+    c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
+    y -= 0.45 * cm
+
+    # ── Spalten-Header ───────────────────────────────────────────────────
+    col_code = MARGIN_LEFT
+    col_slot = MARGIN_LEFT + 2.8 * cm
+    col_doc = MARGIN_LEFT + 8.5 * cm
+    col_page = PAGE_W - MARGIN_RIGHT - 1.5 * cm
+
+    c.setFont("Helvetica-Bold", 8.5)
+    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.drawString(col_code, y, "Item-Code")
+    c.drawString(col_slot, y, "Slot / Prüfbereich")
+    c.drawString(col_doc, y, "Beleg (Dokument)")
+    c.drawString(col_page, y, "Seite")
+    y -= 0.08 * cm
+    c.setStrokeColor(colors.HexColor("#AAAAAA"))
+    c.setLineWidth(0.5)
+    c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
+    y -= 0.35 * cm
+
+    # Gruppenheader: wir zeigen je QB-Gruppe einen Header
+    _last_qb = None
+    for entry in index:
+        # QB-Gruppe aus item_code (QB1.x.y → "QB1")
+        ic = entry["item_code"]
+        parts = ic.split(".")
+        this_qb = parts[0] if parts else ""
+
+        if this_qb != _last_qb:
+            if y < 3.5 * cm:
+                _draw_footer(c)
+                c.showPage()
+                y = PAGE_H - 2.5 * cm
+            c.setFont("Helvetica-Bold", 9)
+            c.setFillColor(colors.HexColor("#1A3A5C"))
+            c.drawString(MARGIN_LEFT, y, f"{this_qb} — {_qb_title_for(this_qb, pruefteil)}")
+            y -= 0.38 * cm
+            _last_qb = this_qb
+
+        if y < 3.0 * cm:
+            _draw_footer(c)
+            c.showPage()
+            y = PAGE_H - 2.5 * cm
+
+        slot_title_short = _truncate_label(entry["slot_title"], 28)
+
+        if not entry["documents"]:
+            # Kein Beleg — prüfungsrelevante Information
+            c.setFont("Helvetica", 8.5)
+            c.setFillColor(colors.HexColor("#CC2200"))
+            c.drawString(col_code, y, ic)
+            c.setFillColor(colors.HexColor("#555555"))
+            c.drawString(col_slot, y, slot_title_short)
+            c.drawString(col_doc, y, "— kein Beleg hinterlegt")
+            c.drawString(col_page, y, "—")
+            c.setFillColor(colors.black)
+            y -= 0.36 * cm
+        else:
+            for i, d in enumerate(entry["documents"]):
+                if y < 3.0 * cm:
+                    _draw_footer(c)
+                    c.showPage()
+                    y = PAGE_H - 2.5 * cm
+                doc_title_short = _truncate_label(d.get("title", ""), 22)
+                sp_str = f"S. {d['start_page']}" if d.get("start_page") else "—"
+                c.setFont("Helvetica", 8.5)
+                c.setFillColor(colors.black)
+                # Item-Code und Slot nur bei erster Zeile
+                if i == 0:
+                    c.drawString(col_code, y, ic)
+                    c.drawString(col_slot, y, slot_title_short)
+                c.drawString(col_doc, y, doc_title_short)
+                c.setFillColor(colors.HexColor("#1A3A5C"))
+                c.drawString(col_page, y, sp_str)
+                c.setFillColor(colors.black)
+                y -= 0.36 * cm
 
     _draw_footer(c)
     c.save()
@@ -596,9 +962,19 @@ def build_mappe_zip_to_file(
     Returns:
         Absoluter Pfad zur temporären ZIP-Datei.
     """
+    from app.services import mappe_slots as _ms_zip
     docs = _collect_docs(db, org_id, qb_filter)
-    cover_pdf = _build_cover_pdf(org_name, pruefteil, docs, qb_filter, org=org)
+    today = date.today()
+    cov = _ms_zip.compute_coverage(pruefteil, docs, today)
+    slots_data = _ms_zip.compute_slots(pruefteil, docs, today)
+    cover_pdf = _build_cover_pdf(
+        org_name, pruefteil, docs, qb_filter, org=org,
+        coverage=cov, slots=slots_data,
+    )
     checklist_pdf = _build_checklist_pdf(pruefteil, docs)
+    # P6b: Item-Index (keine Startseiten im ZIP — doc_start_pages=None)
+    item_index_pdf = _build_item_index_pdf(pruefteil, docs, today, doc_start_pages=None)
+    item_index_csv = build_item_index_csv(pruefteil, docs, today, doc_start_pages=None)
 
     # Temporäre Datei anlegen (delete=False — Aufrufer löscht nach dem Senden)
     tmp = tempfile.NamedTemporaryFile(
@@ -608,6 +984,8 @@ def build_mappe_zip_to_file(
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zf:
             zf.writestr("00_Deckblatt_Inhaltsverzeichnis.pdf", cover_pdf)
             zf.writestr("00_Checkliste_Offene_Punkte.pdf", checklist_pdf)
+            zf.writestr("00_Pruefer_Item_Index.pdf", item_index_pdf)
+            zf.writestr("00_item_index.csv", item_index_csv)
 
             for doc in docs:
                 folder = _qb_folder_for(doc.qb_key, pruefteil)
@@ -667,6 +1045,7 @@ def build_mappe_pdf_to_file(
 
     docs = _collect_docs(db, org_id, qb_filter)
     docs_sorted = sorted(docs, key=lambda d: _qb_folder_for(d.qb_key, pruefteil))
+    today = date.today()
 
     # ── Pass 1: einbettbare PDF-Dokumente sammeln + Seitenanzahl ermitteln ──────
     # (doc, reader, page_count); nur gültige, lesbare PDFs landen hier.
@@ -694,24 +1073,42 @@ def build_mappe_pdf_to_file(
     # Deckblatt-Seitenzahl ist stabil ggü. den Startseiten-Angaben (diese werden
     # rechtsbündig auf eine bereits existierende Zeile gezeichnet → kein Umbruch).
     # Daher: einmal ohne Offsets bauen, Seiten zählen → Offsets sind bekannt.
-    cover_probe = _build_cover_pdf(org_name, pruefteil, docs, qb_filter, org=org)
+    # P6a: Coverage/Slots einmal berechnen und wiederverwenden (keine doppelte DB-Query).
+    cov_pdf = mappe_slots.compute_coverage(pruefteil, docs, today)
+    slots_pdf = mappe_slots.compute_slots(pruefteil, docs, today)
+
+    cover_probe = _build_cover_pdf(
+        org_name, pruefteil, docs, qb_filter, org=org,
+        coverage=cov_pdf, slots=slots_pdf,
+    )
     cover_pages = len(PdfReader(io.BytesIO(cover_probe)).pages)
 
+    # P6b: Item-Index-PDF (ohne Seitenzahlen im ersten Pass)
+    item_index_probe = _build_item_index_pdf(pruefteil, docs, today, doc_start_pages=None)
+    item_index_pages = len(PdfReader(io.BytesIO(item_index_probe)).pages)
+
     # Startseite (1-basiert) je Dokument im Gesamt-PDF.
-    base = cover_pages + checklist_pages
+    # Reihenfolge: Deckblatt + Checkliste + Item-Index → dann Belege
+    base = cover_pages + checklist_pages + item_index_pages
     doc_start_pages: dict[int, int] = {}
     running = base
     for doc, _reader, n in embedded:
         doc_start_pages[doc.id] = running + 1
         running += n
 
-    # ── Pass 2: zusammenführen (Deckblatt mit Seitenzahlen + Outline) ───────────
+    # ── Pass 2: zusammenführen (Deckblatt mit Seitenzahlen + Item-Index + Outline) ─
     writer = PdfWriter()
     cover_bytes = _build_cover_pdf(
-        org_name, pruefteil, docs, qb_filter, org=org, doc_start_pages=doc_start_pages
+        org_name, pruefteil, docs, qb_filter, org=org,
+        doc_start_pages=doc_start_pages,
+        coverage=cov_pdf, slots=slots_pdf,
     )
+    # P6b: Item-Index mit finalen Startseiten
+    item_index_bytes = _build_item_index_pdf(pruefteil, docs, today, doc_start_pages=doc_start_pages)
+
     writer.append(PdfReader(io.BytesIO(cover_bytes)))
     writer.append(PdfReader(io.BytesIO(checklist_bytes)))
+    writer.append(PdfReader(io.BytesIO(item_index_bytes)))
 
     # Dokumente anhängen und je QB-Gruppe einen Outline-Parent + je Dokument einen
     # Outline-Kind-Eintrag auf dessen erste Seite (0-basierter Writer-Index) setzen.
@@ -781,14 +1178,25 @@ def build_mappe_zip(
 
     org: Org-Objekt für Demo-Wasserzeichen-Logik (optional).
     """
+    from app.services import mappe_slots as _ms_legacy
     docs = _collect_docs(db, org_id, qb_filter)
-    cover_pdf = _build_cover_pdf(org_name, pruefteil, docs, qb_filter, org=org)
+    today = date.today()
+    cov = _ms_legacy.compute_coverage(pruefteil, docs, today)
+    slots_data = _ms_legacy.compute_slots(pruefteil, docs, today)
+    cover_pdf = _build_cover_pdf(
+        org_name, pruefteil, docs, qb_filter, org=org,
+        coverage=cov, slots=slots_data,
+    )
     checklist_pdf = _build_checklist_pdf(pruefteil, docs)
+    item_index_pdf = _build_item_index_pdf(pruefteil, docs, today, doc_start_pages=None)
+    item_index_csv = build_item_index_csv(pruefteil, docs, today, doc_start_pages=None)
 
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("00_Deckblatt_Inhaltsverzeichnis.pdf", cover_pdf)
         zf.writestr("00_Checkliste_Offene_Punkte.pdf", checklist_pdf)
+        zf.writestr("00_Pruefer_Item_Index.pdf", item_index_pdf)
+        zf.writestr("00_item_index.csv", item_index_csv)
 
         for doc in docs:
             folder = _qb_folder_for(doc.qb_key, pruefteil)
