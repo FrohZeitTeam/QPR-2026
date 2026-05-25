@@ -10,9 +10,16 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context
 from app.db.session import get_db
-from app.repositories import checklist_repository
+from app.repositories import checklist_repository, intake_repository
 from app.repositories.organization_repository import get_organization_by_id
-from app.schemas.catalog import CatalogAspectResponse, CatalogItemResponse, CatalogTreeResponse, CatalogVersionMeta
+from app.schemas.catalog import (
+    CatalogAspectResponse,
+    CatalogIntakeQuestion,
+    CatalogItemResponse,
+    CatalogTreeResponse,
+    CatalogVersionMeta,
+)
+from app.services import facts_service
 
 router = APIRouter(prefix="/api/catalog", tags=["catalog"])
 
@@ -22,7 +29,8 @@ def _build_tree_response(
 ) -> tuple[CatalogTreeResponse, object]:
     """Hilfsfunktion: Baut CatalogTreeResponse aus version_id.
 
-    Mit `org` werden nicht angebotene Spezial-Aspekte (AKI/pHKP) ausgeblendet.
+    Mit `org` werden nicht angebotene Spezial-Aspekte (AKI/pHKP) ausgeblendet
+    und je intake-Frage eine Vorbefüllung (prefill, §5.3) aus den Facts berechnet.
     """
     from app.repositories.checklist_repository import get_tree, filter_tree_for_org
     from app.models.checklist import ChecklistVersion
@@ -36,6 +44,34 @@ def _build_tree_response(
         aspects_raw = filter_tree_for_org(aspects_raw, org)
     total = sum(len(a._items) for a in aspects_raw)
 
+    # Intake-Fragen je Item + Facts-basierte Vorbefüllung (additiv, §5.3).
+    all_item_ids = [item.id for aspect in aspects_raw for item in aspect._items]
+    questions = intake_repository.list_questions_for_items(db, all_item_ids)
+    questions_by_item: dict[int, list] = {}
+    for q in questions:
+        questions_by_item.setdefault(q.item_id, []).append(q)
+    facts = facts_service.build_facts(db, org.id) if org is not None else None
+
+    def _intake_questions_for(item_id: int) -> list[CatalogIntakeQuestion]:
+        out: list[CatalogIntakeQuestion] = []
+        for q in questions_by_item.get(item_id, []):
+            prefill = (
+                facts_service.prefill_for_question(facts, q)
+                if facts is not None
+                else None
+            )
+            out.append(
+                CatalogIntakeQuestion(
+                    id=q.id,
+                    question_key=q.question_key,
+                    prompt=q.prompt,
+                    input_kind=q.input_kind,
+                    fact_key=q.fact_key,
+                    prefill=prefill,
+                )
+            )
+        return out
+
     aspects_resp = []
     for aspect in aspects_raw:
         items_resp = [
@@ -46,6 +82,7 @@ def _build_tree_response(
                 help_text=item.help_text,
                 evidence_hint=item.evidence_hint,
                 sort_order=item.sort_order,
+                intake_questions=_intake_questions_for(item.id),
             )
             for item in aspect._items
         ]

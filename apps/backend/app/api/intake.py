@@ -22,7 +22,7 @@ from app.schemas.intake import (
     IntakeResponseOut,
     IntakeResponseUpsertRequest,
 )
-from app.services import intake_pdf, intake_service
+from app.services import facts_service, intake_pdf, intake_service
 
 router = APIRouter(prefix="/api/intake", tags=["intake"])
 
@@ -106,6 +106,8 @@ def upsert_intake_response(
         ip_address=ip,
         user_agent=ua,
     )
+    # P1: intake-Antwort → Profil-Fakt propagieren (Architektur §3.4, idempotent).
+    facts_service.facts_from_intake(db, ctx.org_id, assessment.id)
     return IntakeResponseOut.model_validate(response)
 
 
