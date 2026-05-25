@@ -110,11 +110,20 @@ class IntakePlanMassnahme(BaseModel):
     actions: list[IntakeActionOut] = []
 
 
+class IntakePlanStaerke(BaseModel):
+    """Stärke mit lesbarem Item-Text (#37)."""
+    item_code: str
+    qb_key: str
+    text: str
+
+
 class IntakePlanResponse(BaseModel):
     assessment_id: int
     qb_ampeln: dict[str, str] = {}
     overall_ampel: str
+    # Erklärung warum overall_ampel diesen Wert hat (#71)
+    overall_ampel_reason: str = ""
     massnahmen: list[IntakePlanMassnahme] = []
-    staerken: list[str] = []
+    staerken: list[IntakePlanStaerke] = []
     answered_questions: int = 0
     total_questions: int = 0

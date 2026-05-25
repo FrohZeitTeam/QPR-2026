@@ -215,3 +215,78 @@ def test_cutover_qb4_freitext_never_becomes_gap(client, intake_token):
     status = _answer_status_by_item(client, intake_token).get(item_id)
     assert status == "entfaellt", f"QB4→Status unerwartet: {status}"
     assert item_id not in _gap_item_ids(client, intake_token)
+
+
+# ── #37 Stärken mit lesbarem Text ────────────────────────────────────────────
+
+def test_staerken_have_text_and_qb_key(client, intake_token):
+    """Plan-Stärken liefern item_code + qb_key + text (nicht nur item_code) (#37)."""
+    catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
+    q, opt = _find_option_with_signal(catalog, "stark", scorable_only=True)
+    if q is None:
+        import pytest
+        pytest.skip("keine stark-Option im Katalog")
+
+    client.put(
+        f"/api/intake/assessments/{intake_token}/responses/{q['id']}",
+        json={"selected_option_ids": [opt["id"]]},
+    )
+    plan = client.get(f"/api/intake/assessments/{intake_token}/plan").json()
+    assert plan["staerken"], "stark-Antwort muss mind. eine Stärke erzeugen"
+    s = plan["staerken"][0]
+    assert "item_code" in s, "Stärke braucht item_code"
+    assert "qb_key" in s, "Stärke braucht qb_key"
+    assert "text" in s, "Stärke braucht text"
+    assert s["item_code"]  # nicht leer
+
+
+# ── #71 overall_ampel_reason im Plan ─────────────────────────────────────────
+
+def test_plan_overall_ampel_reason_present(client, intake_token):
+    """Plan liefert overall_ampel_reason (Erklärfeld für Ampelwert) (#71)."""
+    catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
+    q, opt = _find_option_with_signal(catalog, "offen")
+    if q is not None:
+        client.put(
+            f"/api/intake/assessments/{intake_token}/responses/{q['id']}",
+            json={"selected_option_ids": [opt["id"]]},
+        )
+    plan = client.get(f"/api/intake/assessments/{intake_token}/plan").json()
+    assert "overall_ampel_reason" in plan
+    assert isinstance(plan["overall_ampel_reason"], str)
+
+
+# ── #53 Ghost-Response-Filter im Katalog ─────────────────────────────────────
+
+def test_ghost_response_not_in_catalog(client, intake_token):
+    """Leere Antwort (options=[]) erscheint nicht in catalog.responses (#53)."""
+    catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
+    q = catalog["qbs"][0]["items"][0]["questions"][0]
+    before_count = len(catalog["responses"])
+
+    # Leere Antwort senden (Ghost)
+    client.put(
+        f"/api/intake/assessments/{intake_token}/responses/{q['id']}",
+        json={"selected_option_ids": []},
+    )
+    after_catalog = client.get(f"/api/intake/assessments/{intake_token}/catalog").json()
+    # Ghost-Response darf nicht im Katalog erscheinen
+    ghost = [r for r in after_catalog["responses"] if r["question_id"] == q["id"] and not r["selected_option_ids"]]
+    # Wenn selected_option_ids leer und kein freetext/scale → kein Eintrag
+    assert not ghost, "Leere Antwort darf nicht als Katalog-Response erscheinen"
+
+
+# ── #40 PATCH /assessments – Umbenennung ─────────────────────────────────────
+
+def test_patch_assessment_renames_title(client, intake_token):
+    """PATCH /api/readiness/assessments/{token} benennt das Assessment um (#40)."""
+    r = client.patch(
+        f"/api/readiness/assessments/{intake_token}",
+        json={"title": "QPR-Check Standort B"},
+    )
+    assert r.status_code == 200, r.text
+    assert r.json()["title"] == "QPR-Check Standort B"
+
+    # Detail spiegelt neuen Titel
+    detail = client.get(f"/api/readiness/assessments/{intake_token}").json()
+    assert detail["title"] == "QPR-Check Standort B"

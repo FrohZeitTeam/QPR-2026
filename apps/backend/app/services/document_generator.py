@@ -895,8 +895,16 @@ for _t in REGISTRY:
         _t.extra_fields.append(dict(_INDIVIDUAL_FIELD))
 
 
+# Template-ID-Aliasse für Rückwärtskompatibilität/DX (#74).
+# Kurzaliasse (z. B. behandlungspflege_ln) werden auf den kanonischen ID aufgelöst.
+_TEMPLATE_ALIASES: dict[str, str] = {
+    "behandlungspflege_ln": "behandlungspflege_leistungsnachweis",
+}
+
+
 def get_template(template_id: str) -> TemplateDef | None:
-    return _REGISTRY_BY_ID.get(template_id)
+    canonical = _TEMPLATE_ALIASES.get(template_id, template_id)
+    return _REGISTRY_BY_ID.get(canonical)
 
 
 # Vorlagen mit qb_key "QB3" sind die 1a-spezifischen ärztlichen Behandlungspflege-

@@ -26,6 +26,11 @@ class AssessmentCreateRequest(BaseModel):
     pruefteil: str | None = None
 
 
+class AssessmentPatchRequest(BaseModel):
+    """Teilweise Aktualisierung eines Assessments (z. B. Umbenennung) (#40)."""
+    title: str | None = Field(default=None, max_length=200)
+
+
 class AnswerUpsertRequest(BaseModel):
     status: AnswerStatus
     note: str | None = Field(default=None, max_length=5000)
@@ -102,6 +107,8 @@ class AssessmentDetailResponse(BaseModel):
     # Scores
     overall_score: float | None
     overall_ampel: str
+    # Erklärung warum overall_ampel diesen Wert hat (#71)
+    overall_ampel_reason: str = ""
     total_items: int
     total_answered: int
     total_excluded: int

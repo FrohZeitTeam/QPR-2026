@@ -119,13 +119,18 @@ def test_derive_staerken_und_massnahmen():
         _di("QB4.1.1", "QB4", eng.NZ, scorable=False),    # QB4 zählt nicht
     ]
     res = eng.derive(items)
-    # Stärke ausgewiesen
-    assert res.staerken == ["QB1.1.1"]
+    # Stärke ausgewiesen — als StaerkeItem mit item_code, qb_key, text (#37)
+    assert len(res.staerken) == 1
+    assert res.staerken[0].item_code == "QB1.1.1"
+    assert res.staerken[0].qb_key == "QB1"
     # QB-Ampeln
     assert res.qb_ampeln["QB1"] == "rot"
     assert res.qb_ampeln["QB5"] == "gelb"
     assert res.qb_ampeln["QB4"] == "grau"
     assert res.overall_ampel == "rot"
+    # overall_ampel_reason: Erklärung vorhanden (#71)
+    assert "QB1" in res.overall_ampel_reason
+    assert res.overall_ampel_reason  # nicht leer
     # Maßnahmen: severe (D) zuerst, dann offen, dann teil; QB4 nicht enthalten
     codes = [m.item_code for m in res.massnahmen]
     assert codes == ["QB1.2.2", "QB1.2.1", "QB5.1.1"]
@@ -139,6 +144,53 @@ def test_derive_alles_stark_gruen_keine_massnahmen():
     assert res.overall_ampel == "gruen"
     assert res.massnahmen == []
     assert len(res.staerken) == 2
+    # Stärken sind jetzt StaerkeItem-Objekte (#37)
+    assert res.staerken[0].item_code == "QB1.1.1"
+    assert res.staerken[1].item_code == "QB1.1.2"
+
+
+# ── #37 StaerkeItem + #71 overall_ampel_reason ───────────────────────────────
+
+def test_staerke_item_hat_text_und_qb():
+    """StaerkeItem liefert item_code, qb_key UND text (#37)."""
+    items = [_di("QB1.1.1", "QB1", eng.STARK)]
+    # DerivedItem mit Text-Feldsatz
+    di = eng.DerivedItem(
+        item_code="QB1.1.1", qb_key="QB1",
+        readiness=eng.ItemReadiness(signal=eng.STARK),
+        text="Individuelle Maßnahmenplanung vorhanden",
+    )
+    res = eng.derive([di])
+    assert len(res.staerken) == 1
+    s = res.staerken[0]
+    assert s.item_code == "QB1.1.1"
+    assert s.qb_key == "QB1"
+    assert s.text == "Individuelle Maßnahmenplanung vorhanden"
+
+
+def test_overall_ampel_reason_rot_nennt_qb():
+    """overall_ampel_reason nennt den treibenden QB (reason für Ampel) (#71)."""
+    items = [
+        _di("QB1.1.1", "QB1", eng.OFFEN),
+        _di("QB5.1.1", "QB5", eng.STARK),
+    ]
+    res = eng.derive(items)
+    assert res.overall_ampel == "rot"
+    assert "QB1" in res.overall_ampel_reason
+
+
+def test_overall_ampel_reason_gruen():
+    """Grüne Ampel → passendes Reason-Feld (#71)."""
+    res = eng.derive([_di("QB1.1.1", "QB1", eng.STARK)])
+    assert res.overall_ampel == "gruen"
+    assert res.overall_ampel_reason  # nicht leer
+
+
+def test_overall_ampel_reason_grau_leer():
+    """Kein Item bewertbar → grau + Reason-Text (#71)."""
+    res = eng.derive([_di("QB4.1.1", "QB4", eng.NZ, scorable=False)])
+    assert res.overall_ampel == "grau"
+    assert res.overall_ampel_reason  # nicht leer
 
 
 # ── signal_to_legacy_status (write-through-Brücke, für künftigen Cutover) ──────

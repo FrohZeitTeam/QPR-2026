@@ -145,7 +145,7 @@ def build_plan_pdf(db: Session, org_id: int, assessment_id: int) -> bytes:
 
     y = box_y - 1.0 * cm
 
-    # ── Stärken ──────────────────────────────────────────────────────────────────
+    # ── Stärken (#37: mit lesbarem Item-Text) ────────────────────────────────────
     staerken = plan.get("staerken") or []
     if staerken:
         y = ensure(y, 1.2 * cm)
@@ -153,12 +153,30 @@ def build_plan_pdf(db: Session, org_id: int, assessment_id: int) -> bytes:
         c.setFillColor(colors.HexColor("#2E7D32"))
         c.drawString(MARGIN_LEFT, y, "Ihre Stärken")
         y -= 0.6 * cm
-        c.setFont("Helvetica", 9.5)
-        c.setFillColor(colors.black)
-        for line in textwrap.wrap("Bereits gut aufgestellt: " + ", ".join(staerken), width=95):
-            y = ensure(y, 0.5 * cm)
-            c.drawString(MARGIN_LEFT, y, line)
-            y -= 0.5 * cm
+        for s in staerken:
+            # staerken-Einträge sind dicts mit item_code, qb_key, text
+            if isinstance(s, dict):
+                item_code = s.get("item_code", "")
+                qb_key = s.get("qb_key", "")
+                text = s.get("text", "") or item_code
+            else:
+                # Rückwärtskompatibilität: altes Format war ein reiner String (item_code)
+                item_code = str(s)
+                qb_key = ""
+                text = item_code
+            head = f"{qb_key} · {item_code}" if qb_key else item_code
+            y = ensure(y, 0.9 * cm)
+            c.setFont("Helvetica-Bold", 9.5)
+            c.setFillColor(colors.HexColor("#2E7D32"))
+            c.drawString(MARGIN_LEFT + 0.2 * cm, y, head)
+            y -= 0.42 * cm
+            c.setFont("Helvetica", 9)
+            c.setFillColor(colors.HexColor("#1B5E20"))
+            for line in textwrap.wrap(text, width=98):
+                y = ensure(y, 0.42 * cm)
+                c.drawString(MARGIN_LEFT + 0.4 * cm, y, line)
+                y -= 0.42 * cm
+            y -= 0.15 * cm
         y -= 0.3 * cm
 
     # ── Maßnahmen ──────────────────────────────────────────────────────────────

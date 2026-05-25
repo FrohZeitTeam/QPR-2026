@@ -37,18 +37,21 @@ def _normalize_status(status: str | None, typ: str) -> str:
 
 
 def _ampel_from_abcd(worst: str | None, has_offen: bool) -> str:
-    """Übergangs-Ampel aus A/B/C/D — kanonisch zu readiness_engine.qb_ampel.
+    """Übergangs-Ampel aus A/B/C/D — kanonisch zu readiness_engine.qb_ampel (#32).
     NICHT die amtliche Bewertung. Spiegelt NUR beantwortete Items: unbeantwortet
     ist KEINE Lücke (→ Vollständigkeit zeigt der Bearbeitungsstand-Prozentwert,
     nicht die Ampel). has_offen erzwingt daher KEIN Gelb mehr (behebt
-    „unberührter QB = gelb"-Divergenz Plan↔Dashboard↔Report)."""
+    „unberührter QB = gelb"-Divergenz Plan↔Dashboard↔Report).
+
+    Rückgabewert "grau" (statt "n/a") harmoniert mit readiness_engine.qb_ampel()
+    (gleiche Ampelskala: gruen/gelb/rot/grau — #32 QB-Divergenz-Fix)."""
     if worst in ("C", "D"):
         return "rot"
     if worst == "B":
         return "gelb"
     if worst == "A":
         return "gruen"
-    return "n/a"  # nichts Bewertbares beantwortet → neutral (grau)
+    return "grau"  # nichts Bewertbares beantwortet → neutral; kanonisch zu engine (#32)
 
 
 def compute_scores(
@@ -145,7 +148,8 @@ def compute_scores(
             ja = counts.get("ja", 0)
             alle_ja = ja > 0 and nein == 0 and not has_offen
             # kanonisch: unbeantwortet erzwingt kein Gelb (binär kennt kein „teilweise").
-            ampel = "rot" if nein > 0 else ("gruen" if ja > 0 else "n/a")
+            # "grau" statt "n/a" — harmonisiert mit readiness_engine.qb_ampel() (#32)
+            ampel = "rot" if nein > 0 else ("gruen" if ja > 0 else "grau")
             qb_scores[qb_key] = {
                 "bewertungstyp": "binaer",
                 "counts": counts,
@@ -159,12 +163,13 @@ def compute_scores(
                 "items_excluded": excluded,
             }
         else:  # freitext (QB4/1a, QB2/1b) — kein Score
+            # "grau" statt "n/a" — harmonisiert mit readiness_engine.qb_ampel() (#32)
             qb_scores[qb_key] = {
                 "bewertungstyp": "freitext",
                 "counts": counts,
                 "worst": None,
                 "vollstaendig": not has_offen,
-                "ampel": "n/a",
+                "ampel": "grau",
                 "score": None,
                 "items_total": len(items),
                 "items_answered": answered,
@@ -174,20 +179,34 @@ def compute_scores(
     # Kein amtlicher Gesamtscore (Quelle belegt keine Aggregation). Übergangswert =
     # reiner Selbsteinschätzungs-Fortschritt; overall_ampel transitional aus QB-Ampeln.
     overall_score = round(overall_done / overall_assessable, 4) if overall_assessable else None
-    qb_ampeln = {v.get("ampel") for v in qb_scores.values()}
-    if "rot" in qb_ampeln:
+    qb_ampel_vals = {v.get("ampel") for v in qb_scores.values()}
+    if "rot" in qb_ampel_vals:
         overall_ampel = "rot"
-    elif "gelb" in qb_ampeln:
+    elif "gelb" in qb_ampel_vals:
         overall_ampel = "gelb"
-    elif "gruen" in qb_ampeln:
+    elif "gruen" in qb_ampel_vals:
         overall_ampel = "gruen"
     else:
-        overall_ampel = "n/a"
+        overall_ampel = "grau"  # kanonisch zu readiness_engine (#32); war "n/a"
+
+    # Erklärtext: welcher QB treibt die Gesamtampel (#71)
+    if overall_ampel in ("rot", "gelb"):
+        worst_qbs = sorted(k for k, v in qb_scores.items() if v.get("ampel") == overall_ampel)
+        label = "Handlungsbedarf" if overall_ampel == "rot" else "in Arbeit"
+        overall_ampel_reason = (
+            f"Gesamtampel {overall_ampel} wegen {label} in: {', '.join(worst_qbs)}. "
+            "Der Bearbeitungsstand misst Vollständigkeit, die Ampel den schwersten Befund."
+        )
+    elif overall_ampel == "gruen":
+        overall_ampel_reason = "Alle Prüfbereiche sind bereit."
+    else:
+        overall_ampel_reason = "Noch keine Prüfbereiche bewertet."
 
     return {
         "qb_scores": qb_scores,
         "overall_score": overall_score,
         "overall_ampel": overall_ampel,
+        "overall_ampel_reason": overall_ampel_reason,
         "total_items": total_items,
         "total_answered": total_answered,
         "total_excluded": total_excluded,
