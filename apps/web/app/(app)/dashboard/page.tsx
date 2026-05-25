@@ -120,17 +120,22 @@ function QbCard({
   pruefteil: Pruefteil;
 }) {
   const info = qbInfo(qbKey, pruefteil);
+  const counts = score.counts ?? {};
+  const chips = STATUS_DISPLAY_ORDER.filter((k) => counts[k]);
+  // #73: Ein QB ohne jede beantwortete Frage ist „unberührt" → grau/„noch nicht
+  // bewertet", nie gelb/„In Arbeit". items_answered ist das maßgebliche Signal
+  // (statt nur leerer counts), damit auch ein binär-QB mit 0 Antworten nicht über
+  // eine lokale Ableitung gelb wird.
+  const isUnscored = score.items_answered === 0 || chips.length === 0;
   // 4-stufige A/B/C/D-Treue (#23): ABCD-Kacheln nach worst färben, damit C (orange,
   // Defizit mit Risiko) ≠ D (rot, eingetretener Schaden) — deckungsgleich mit
   // QbTabs, Item-Chips und Report-PDF. binär/freitext nutzen weiter die kanonische
-  // Ampel (behält den K3-Fix „binär-grau trotz Ja").
-  const tone =
-    score.bewertungstyp === "ABCD" && score.worst
-      ? statusTone(score.worst)
-      : ampelTone(score.ampel);
-  const counts = score.counts ?? {};
-  const chips = STATUS_DISPLAY_ORDER.filter((k) => counts[k]);
-  const isUnscored = chips.length === 0;
+  // Ampel (behält den K3-Fix „binär-grau trotz Ja"). Unberührt → immer grau.
+  const tone = isUnscored
+    ? "grau"
+    : score.bewertungstyp === "ABCD" && score.worst
+    ? statusTone(score.worst)
+    : ampelTone(score.ampel);
   const summary = distributionSummary(score);
   const grade = score.bewertungstyp === "ABCD" ? score.worst ?? null : null;
 
@@ -182,18 +187,42 @@ function QbCard({
 
 // ─── Top-3-Lücken Mini-Liste ──────────────────────────────────────────────────
 
-function TopGapItem({ gap, assessmentId }: { gap: GapItem; assessmentId: number }) {
+/**
+ * Dringlichkeits-Rang einer Lücke (#75): D/nein zuerst (eingetretener Schaden),
+ * dann C (Defizit mit Risiko), dann offen, zuletzt B/teilweise (Hinweis).
+ * Kleinere Zahl = dringender.
+ */
+function gapSeverityRank(status: string): number {
+  switch (status) {
+    case "D":
+    case "nein":
+      return 0;
+    case "C":
+      return 1;
+    case "offen":
+      return 2;
+    case "B":
+    case "teilweise":
+      return 3;
+    default:
+      return 4;
+  }
+}
+
+function TopGapItem({ gap, qbKey, assessmentId }: { gap: GapItem; qbKey: string; assessmentId: number }) {
+  const tone = statusTone(gap.status);
   return (
     <Link
       href={`/readiness/${assessmentId}/bestandsaufnahme`}
       className="flex items-start gap-3 p-3 bg-white border border-gray-200 rounded-lg hover:border-petrol-500 hover:shadow-sm transition-all"
     >
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-0.5">
-          <span className="text-xs font-mono text-gray-400 shrink-0">{gap.item_code}</span>
-          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-petrol-50 text-petrol-700 shrink-0">
-            {gap.item_code.split(".")[0]}
+        <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+          {/* Farbiges QB-Badge zur schnellen Zuordnung (#75) */}
+          <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold shrink-0 ${TONE_CHIP_CLASS[tone]}`}>
+            {qbKey}
           </span>
+          <span className="text-xs font-mono text-gray-400 shrink-0">{gap.item_code}</span>
         </div>
         <p className="text-sm text-gray-800 line-clamp-2 leading-snug">{gap.text}</p>
         {gap.evidence_hint && (
@@ -324,10 +353,13 @@ export default function DashboardPage() {
     ? Object.entries(assessment.qb_scores).sort(([a], [b]) => a.localeCompare(b))
     : [];
 
-  // Collect top-3 gaps (flat list across all QBs)
-  const topGaps: GapItem[] = [];
+  // Top-3 Lücken nach Dringlichkeit (#75): D vor C vor offen, jede mit QB-Zuordnung.
+  const topGaps: { gap: GapItem; qbKey: string }[] = [];
   if (gaps && gaps.total_gaps > 0) {
-    const allGaps = Object.values(gaps.gaps_by_qb).flat();
+    const allGaps = Object.entries(gaps.gaps_by_qb).flatMap(([qbKey, items]) =>
+      items.map((gap) => ({ gap, qbKey }))
+    );
+    allGaps.sort((a, b) => gapSeverityRank(a.gap.status) - gapSeverityRank(b.gap.status));
     topGaps.push(...allGaps.slice(0, 3));
   }
 
@@ -547,25 +579,30 @@ export default function DashboardPage() {
             )}
           </div>
 
-          {/* Top-3 offene Lücken */}
+          {/* Top-3 offene Lücken — nach Dringlichkeit sortiert (#75) */}
           {topGaps.length > 0 && (
             <div>
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-base font-semibold text-gray-700">
-                  Dringendste Lücken
-                </h2>
-                <Link
-                  href={`/readiness/${assessment.id}/luecken`}
-                  className="text-xs text-petrol-600 hover:text-petrol-800 underline underline-offset-2"
-                >
-                  Alle Lücken anzeigen →
-                </Link>
-              </div>
+              <h2 className="text-base font-semibold text-gray-700 mb-3">
+                Dringendste Lücken
+              </h2>
               <div className="space-y-2">
-                {topGaps.map((gap) => (
-                  <TopGapItem key={gap.item_id} gap={gap} assessmentId={assessment.id} />
+                {topGaps.map(({ gap, qbKey }) => (
+                  <TopGapItem key={gap.item_id} gap={gap} qbKey={qbKey} assessmentId={assessment.id} />
                 ))}
               </div>
+              {/* CTA als gut sichtbarer, vollbreiter Sekundär-Button (#75) */}
+              <ButtonLink
+                href={`/readiness/${assessment.id}/luecken`}
+                variant="secondary"
+                className="w-full mt-3 justify-center"
+                rightIcon={
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                }
+              >
+                Alle Lücken anzeigen
+              </ButtonLink>
             </div>
           )}
 
