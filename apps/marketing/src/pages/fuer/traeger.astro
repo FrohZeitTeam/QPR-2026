@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SegmentLanding from "../../components/SegmentLanding.astro";
+
+const title = "QPR-2026 für Träger & Verbünde | Mehrere Standorte zentral prüfungssicher";
+const description =
+  "Mehrere Standorte und Einrichtungen auf die MD-Qualitätsprüfung 2026 vorbereiten — zentral, mit einheitlichem Stand statt Insellösungen. QPR-2026 für Träger und Verbünde der ambulanten Pflege.";
+---
+<BaseLayout title={title} description={description} canonicalPath="/fuer/traeger">
+  <SegmentLanding
+    icon="🏢"
+    eyebrow="Für Träger & Verbünde"
+    headline="Alle Standorte auf einem Stand — statt Insellösungen."
+    intro="Träger und Verbünde mit mehreren Diensten und Einrichtungen bereiten ihre Standorte mit QPR-2026 zentral auf die MD-Qualitätsprüfung vor: ein Login, jeder Standort im Blick, einheitliche Vorlagen und ein vergleichbarer Readiness-Stand über alle Häuser."
+    painHeadline="Viele Standorte, viele Stände — und kein gemeinsamer Überblick."
+    painPoints={[
+      "Jeder Standort bereitet sich anders vor: unterschiedliche Vorlagen, unterschiedlicher Reifegrad, kein Vergleich.",
+      "Die Zentrale sieht erst bei der Prüfung, wo ein Haus wirklich steht — zu spät zum Gegensteuern.",
+      "Wissen und Vorlagen liegen verstreut, statt einmal zentral gepflegt und ausgerollt zu werden.",
+    ]}
+    benefits={[
+      { title: "Alle Standorte unter einem Zugang", text: "Verwalten Sie jeden Dienst als eigenen Mandanten — mit klarer Trennung der Daten, aber einem zentralen Überblick über den Readiness-Stand." },
+      { title: "Einheitlicher Standard", text: "Gleiche Checklisten, gleiche Vorlagen, gleiche Bewertungslogik für alle Häuser — Qualität wird vergleichbar statt zufällig." },
+      { title: "Früh gegensteuern statt nachträglich erklären", text: "Sehen Sie per Ampel-Übersicht, welcher Standort Handlungsbedarf hat — lange bevor der Medizinische Dienst anklopft." },
+      { title: "Skaliert mit Ihnen", text: "Vom Verbund mit drei Diensten bis zum Träger mit vielen Einrichtungen — sprechen Sie uns für ein passendes Mehrstandort-Modell an." },
+    ]}
+    ctaHeadline="Verschaffen Sie sich den Überblick über alle Standorte."
+    ctaSubline="Starten Sie kostenlos mit dem Readiness-Check — oder fragen Sie eine Demo für Ihren Verbund an. Beides in unter 15 Minuten."
+  />
+</BaseLayout>

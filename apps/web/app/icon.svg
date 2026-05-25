@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#1A5276"/>
-  <!-- A/B/C/D-Ampel — das Bewertungssystem als Marke -->
-  <circle cx="11.5" cy="11.5" r="4" fill="#2ECC71"/>
-  <circle cx="20.5" cy="11.5" r="4" fill="#F4C20D"/>
-  <circle cx="11.5" cy="20.5" r="4" fill="#E67E22"/>
-  <circle cx="20.5" cy="20.5" r="4" fill="#E74C3C"/>
+  <rect width="32" height="32" rx="7" fill="#1A5276"/>
+  <!-- A/B/C/D-Bewertungsraster als Marke (2×2-Kacheln, crisp ab 16px) -->
+  <rect x="5.5" y="5.5" width="9" height="9" rx="2.5" fill="#2ECC71"/>
+  <rect x="17.5" y="5.5" width="9" height="9" rx="2.5" fill="#F4C20D"/>
+  <rect x="5.5" y="17.5" width="9" height="9" rx="2.5" fill="#E67E22"/>
+  <rect x="17.5" y="17.5" width="9" height="9" rx="2.5" fill="#E74C3C"/>
 </svg>

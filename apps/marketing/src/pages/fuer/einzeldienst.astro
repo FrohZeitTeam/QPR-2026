@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SegmentLanding from "../../components/SegmentLanding.astro";
+
+const title = "QPR-2026 für einzelne Pflege- & Betreuungsdienste | Prüfungsfähig ohne QM-Vorwissen";
+const description =
+  "Kleiner ambulanter Pflege- oder Betreuungsdienst? QPR-2026 macht Sie in wenigen Stunden fit für die MD-Qualitätsprüfung ab 1. Juli 2026 — Ampel-Check, fertige Vorlagen, prüffertige Mappe. Ohne QM-Abteilung.";
+---
+<BaseLayout title={title} description={description} canonicalPath="/fuer/einzeldienst">
+  <SegmentLanding
+    icon="🏠"
+    eyebrow="Für einzelne Dienste"
+    headline="Prüfungsfähig — auch ohne eigene QM-Abteilung."
+    intro="Vom kleinen ambulanten Pflege- oder Betreuungsdienst bis zur etablierten Sozialstation: QPR-2026 führt Sie in wenigen Stunden durch die Vorbereitung auf die neue MD-Qualitätsprüfung — ohne QM-Vorwissen, ohne externe Berater."
+    painHeadline="Sie kennen Ihre Arbeit. Die neue Prüfung ist trotzdem ein Fragezeichen."
+    painPoints={[
+      "Die QPR ab 1. Juli 2026 stellt von Doku-Vollständigkeit auf Ergebnisqualität um — die alten Routinen reichen nicht mehr.",
+      "Keine eigene QM-Stelle: Die Vorbereitung bleibt an der Leitung hängen, neben dem Tagesgeschäft.",
+      "Unklar, welche Nachweise der Medizinische Dienst wirklich sehen will — und in welcher Form.",
+    ]}
+    benefits={[
+      { title: "Ampel-Check in 15 Minuten", text: "Beantworten Sie geführte Fragen je Qualitätsbereich — QPR-2026 zeigt sofort per A/B/C/D-Ampel, wo Sie stehen und was fehlt." },
+      { title: "Fertige Vorlagen statt leeres Blatt", text: "Zu jeder Lücke gibt es eine passende, fachlich geprüfte Vorlage — Sie füllen aus statt von Null zu formulieren." },
+      { title: "Prüffertige Mappe per Klick", text: "Am Ende exportieren Sie eine sortierte ZIP-Mappe mit Deckblatt und Inhaltsverzeichnis — genau so, wie der MD sie erwartet." },
+      { title: "Bezahlbar für einen Standort", text: "Voller Funktionsumfang ab 80 € netto/Monat. 14 Tage kostenlos testen, keine Kreditkarte, monatlich kündbar." },
+    ]}
+    ctaHeadline="In 15 Minuten wissen Sie, wo Ihr Dienst steht."
+    ctaSubline="Der Readiness-Check ist kostenlos und erfordert keine Registrierung. Starten Sie jetzt — vor dem 1. Juli 2026."
+  />
+</BaseLayout>

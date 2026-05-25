@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SegmentLanding from "../../components/SegmentLanding.astro";
+
+const title = "QPR-2026 für Berater & Agenturen | Ihr Lieferwerkzeug für Mandanten";
+const description =
+  "QM-Berater und Agenturen betreuen ihre Mandanten mit QPR-2026 unter einem Zugang — mehr ambulante Dienste in gleicher Zeit prüfungssicher machen, mit fertigen Vorlagen und vergleichbarem Readiness-Stand.";
+---
+<BaseLayout title={title} description={description} canonicalPath="/fuer/berater">
+  <SegmentLanding
+    icon="🤝"
+    eyebrow="Für Berater & Agenturen"
+    headline="Ihr Lieferwerkzeug — mehr Mandanten in gleicher Zeit."
+    intro="QM-Berater und Agenturen betreuen ihre Mandanten mit QPR-2026 unter einem Zugang. Statt jede Vorbereitung von Hand aufzusetzen, liefern Sie einen strukturierten, wiederholbaren Prozess — und machen mehr ambulante Dienste in der gleichen Zeit prüfungssicher."
+    painHeadline="Ihr Know-how ist gefragt — Ihre Zeit ist der Engpass."
+    painPoints={[
+      "Jeder Mandant wird einzeln aufgesetzt: gleiche Arbeit immer wieder, statt einen erprobten Prozess zu skalieren.",
+      "Vorlagen und Checklisten pflegen Sie selbst — und müssen sie bei jeder Richtlinien-Änderung nachziehen.",
+      "Den Fortschritt mehrerer Mandanten im Blick zu behalten, kostet Sie Tabellen, Mails und Nachfragen.",
+    ]}
+    benefits={[
+      { title: "Mehrere Mandanten, ein Zugang", text: "Betreuen Sie jeden Dienst als eigenen Mandanten mit getrennten Daten — und behalten Sie alle Readiness-Stände an einer Stelle im Blick." },
+      { title: "Wiederholbarer Prozess statt Einzelfall", text: "Die geführten Checklisten und Vorlagen sind Ihr standardisiertes Vorgehen — neue Mandanten sind in Minuten startklar." },
+      { title: "Fachlich aktuell gehalten", text: "Checklisten und Vorlagen folgen der QPR 2026 — Sie liefern immer den aktuellen Stand, ohne ihn selbst zu pflegen." },
+      { title: "Ihr sichtbarer Mehrwert", text: "Liefern Sie Ihren Mandanten eine prüffertige Mappe und einen klaren Ampel-Stand — ein greifbares Ergebnis Ihrer Beratung." },
+    ]}
+    ctaHeadline="Skalieren Sie Ihre QM-Beratung mit QPR-2026."
+    ctaSubline="Testen Sie das Werkzeug kostenlos an einem Mandanten — oder sprechen Sie uns für ein Partner-/Agenturmodell an."
+  />
+</BaseLayout>

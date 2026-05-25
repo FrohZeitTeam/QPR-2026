@@ -70,6 +70,13 @@ export default function SiegelVerifyPage() {
           angegebenen Stand. Es ist <strong>keine amtliche Bewertung</strong> des Medizinischen
           Dienstes und trifft keine Aussage über das Ergebnis einer tatsächlichen Prüfung.
         </p>
+
+        <a
+          href="https://qpr.froehlichdienste.de/?ref=siegel-verify"
+          className="mt-4 inline-block text-xs font-medium text-petrol-700 hover:text-petrol-800 underline underline-offset-2"
+        >
+          Auch Ihren Dienst auf die MD-Prüfung 2026 vorbereiten →
+        </a>
         <p className="text-[11px] text-gray-400 mt-3">QPR-2026 · von Fröhlich Dienste</p>
       </div>
     </div>

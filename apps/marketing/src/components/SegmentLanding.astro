@@ -1,0 +1,108 @@
+---
+// Wiederverwendbares Layout für die drei Segment-Landingpages
+// (Einzeldienste · Träger & Verbünde · Berater & Agenturen).
+import CTABlock from "./CTABlock.astro";
+
+interface Benefit {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  icon: string;
+  eyebrow: string;
+  headline: string;
+  intro: string;
+  painHeadline: string;
+  painPoints: string[];
+  benefits: Benefit[];
+  ctaHeadline: string;
+  ctaSubline: string;
+}
+
+const {
+  icon,
+  eyebrow,
+  headline,
+  intro,
+  painHeadline,
+  painPoints,
+  benefits,
+  ctaHeadline,
+  ctaSubline,
+} = Astro.props;
+---
+
+<!-- Seiten-Hero -->
+<section
+  style="background: var(--color-petrol-050); padding: 3.5rem 0 4rem;"
+  aria-labelledby="seg-headline"
+>
+  <div class="container-narrow">
+    <div style="font-size: 2rem;" aria-hidden="true">{icon}</div>
+    <span class="section-label" style="margin-top: var(--space-3);">{eyebrow}</span>
+    <h1 id="seg-headline" style="margin-bottom: 1rem;">{headline}</h1>
+    <p style="font-size: 1.125rem; color: var(--color-neutral-600); max-width: 56ch; line-height: 1.7; margin: 0;">
+      {intro}
+    </p>
+    <div style="margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3);">
+      <a
+        href="/onboarding"
+        style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--color-action-600); color: #fff; padding: 14px 28px; border-radius: var(--radius-md); font-weight: 700; text-decoration: none;"
+        onmouseover="this.style.background='#154360'"
+        onmouseout="this.style.background='#2471A3'"
+      >
+        Kostenlos prüfen — in 15 Minuten
+      </a>
+      <a
+        href="/preise"
+        style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-petrol-700); padding: 14px 20px; font-weight: 600; text-decoration: none;"
+      >
+        Preise ansehen →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Pain / Ausgangslage -->
+<section style="padding: 4rem 0;" aria-labelledby="seg-pain-headline">
+  <div class="container-narrow">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <span class="section-label">Die Ausgangslage</span>
+      <h2 id="seg-pain-headline">{painHeadline}</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+      {painPoints.map((point) => (
+        <div class="card" style="border-left: 4px solid var(--color-ampel-c);">
+          <p style="font-size: 0.9375rem; color: var(--color-neutral-700); line-height: 1.65; margin: 0;">
+            {point}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Nutzen / Wie QPR-2026 hilft -->
+<section style="padding: 4rem 0 5rem; background: var(--color-surface-dark);" aria-labelledby="seg-benefit-headline">
+  <div class="container-wide">
+    <div style="text-align: center; margin-bottom: 2.5rem; max-width: 56ch; margin-inline: auto;">
+      <span class="section-label">So hilft QPR-2026</span>
+      <h2 id="seg-benefit-headline">Konkret für Sie gemacht</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+      {benefits.map((b) => (
+        <div class="card" style="background: var(--color-white);">
+          <h3 style="font-size: 1.0625rem; font-weight: 700; margin: 0 0 0.5rem 0; color: var(--color-petrol-800);">
+            {b.title}
+          </h3>
+          <p style="font-size: 0.9375rem; color: var(--color-neutral-600); line-height: 1.65; margin: 0;">
+            {b.text}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CTABlock headline={ctaHeadline} subline={ctaSubline} />
