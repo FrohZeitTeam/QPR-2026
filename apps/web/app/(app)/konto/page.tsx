@@ -1201,6 +1201,46 @@ export default function KontoPage() {
       {/* ── Organisation ── */}
       {tab === "organisation" && !loadingOrg && org && (
         <Section title="Organisation">
+          {/* Vollständigkeits-Überblick (Design-Refresh #135) — zeigt je Bereich,
+              welche Stammdaten noch fehlen (additiv, ohne das Formular zu ändern). */}
+          {(() => {
+            const groups = [
+              { label: "Adresse", fields: [org.street, org.postal_code, org.city] },
+              { label: "Rechtliche Angaben", fields: [org.legal_name, org.rechtsform, org.ik_number] },
+              { label: "Funktionsträger", fields: [org.leitung_name, org.leitung_qualifikation, org.qmb_name] },
+              { label: "Kontakt", fields: [org.contact_email, org.phone, org.website] },
+              { label: "Logo", fields: [org.has_logo ? "x" : null] },
+            ];
+            return (
+              <div className="mb-6 flex flex-wrap gap-2">
+                {groups.map((g) => {
+                  const filled = g.fields.filter((f) => f != null && String(f).trim() !== "").length;
+                  const total = g.fields.length;
+                  const complete = filled === total;
+                  const none = filled === 0;
+                  const cls = complete
+                    ? "border-green-200 bg-green-50 text-green-700"
+                    : none
+                    ? "border-gray-200 bg-gray-50 text-gray-500"
+                    : "border-amber-200 bg-amber-50 text-amber-800";
+                  const status = complete
+                    ? "vollständig"
+                    : none
+                    ? "offen"
+                    : `${total - filled} Feld${total - filled === 1 ? "" : "er"} offen`;
+                  return (
+                    <span
+                      key={g.label}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${cls}`}
+                    >
+                      <span aria-hidden="true">{complete ? "✓" : "•"}</span>
+                      {g.label}: {status}
+                    </span>
+                  );
+                })}
+              </div>
+            );
+          })()}
           <form onSubmit={handleOrgSave} className="space-y-6">
 
             {/* Basisdaten */}
