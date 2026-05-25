@@ -47,6 +47,38 @@ class StaffMemberCreateRequest(BaseModel):
     is_active: bool = True
 
 
+class CertificateCreateRequest(BaseModel):
+    """Zertifikat aus einer Fortbildung erzeugen.
+
+    Entweder ``training_index`` (Verweis auf einen Eintrag in
+    ``training_history``) ODER ``theme``/``date``/``hours`` direkt übergeben.
+    """
+
+    training_index: int | None = Field(default=None, ge=0)
+    theme: str | None = Field(default=None, max_length=300)
+    training_date: date | None = Field(default=None, alias="date")
+    hours: float | None = Field(default=None, ge=0, le=10000)
+
+    model_config = ConfigDict(populate_by_name=True)
+
+
+class CertificateResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    org_id: int
+    qb_key: str | None
+    doc_type: str
+    title: str
+    slot_key: str | None
+    status: str
+    valid_from: date | None
+    size_bytes: int
+    sha256: str
+    content_type: str
+    created_at: datetime
+
+
 class StaffMemberUpdateRequest(BaseModel):
     first_name: str | None = Field(default=None, min_length=1, max_length=120)
     last_name: str | None = Field(default=None, min_length=1, max_length=120)

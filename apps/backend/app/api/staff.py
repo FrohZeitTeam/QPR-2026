@@ -13,6 +13,8 @@ from app.core.auth import CurrentContext, get_current_context, require_role
 from app.db.session import get_db
 from app.models.staff_member import STAFF_FUNCTIONS, StaffMember
 from app.schemas.staff import (
+    CertificateCreateRequest,
+    CertificateResponse,
     StaffMemberCreateRequest,
     StaffMemberResponse,
     StaffMemberUpdateRequest,
@@ -128,6 +130,69 @@ def update_staff(
         entity_type="staff_member", entity_id=sm.id,
     )
     return sm
+
+
+@router.post(
+    "/{staff_id}/certificate",
+    response_model=CertificateResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_certificate(
+    staff_id: int,
+    payload: CertificateCreateRequest,
+    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
+    db: Session = Depends(get_db),
+):
+    """Erzeugt aus einer Fortbildung ein Teilnahmebescheinigungs-PDF und legt es
+    als Dokument im Fortbildungsnachweis-Slot der Prüfungsmappe ab.
+
+    Body: entweder {training_index} (Verweis auf training_history-Eintrag) ODER
+    {theme, date?, hours?}. Fremde Org → 404 (Tenant-Isolation via _get_or_404).
+    """
+    from app.repositories.organization_repository import get_organization_by_id
+    from app.services import fortbildung_cert_service
+
+    sm = _get_or_404(db, ctx.org_id, staff_id)
+
+    theme = payload.theme
+    training_date = payload.training_date
+    hours = payload.hours
+
+    if payload.training_index is not None:
+        history = sm.training_history or []
+        if payload.training_index >= len(history):
+            raise HTTPException(
+                status_code=404, detail="Fortbildungseintrag nicht gefunden"
+            )
+        entry = history[payload.training_index] or {}
+        theme = theme or entry.get("theme")
+        if training_date is None:
+            training_date = fortbildung_cert_service._parse_date(entry.get("date"))
+        if hours is None and entry.get("hours") is not None:
+            try:
+                hours = float(entry.get("hours"))
+            except (TypeError, ValueError):
+                hours = None
+
+    if not (theme and theme.strip()):
+        raise HTTPException(
+            status_code=422, detail="Thema der Fortbildung ist erforderlich"
+        )
+
+    org = get_organization_by_id(db, ctx.org_id)
+    if org is None:
+        raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
+
+    doc = fortbildung_cert_service.create_and_store_certificate(
+        db,
+        org=org,
+        staff=sm,
+        theme=theme,
+        training_date=training_date,
+        hours=hours,
+        user_id=ctx.user.id,
+    )
+    return doc
 
 
 @router.delete("/{staff_id}", status_code=status.HTTP_204_NO_CONTENT)
