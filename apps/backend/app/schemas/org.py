@@ -127,7 +127,9 @@ class OrgUpdateRequest(BaseModel):
 
 class MemberInviteRequest(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=10, max_length=128)
+    # password ist optional: fehlt es, wird serverseitig ein sicheres Zufallspasswort
+    # erzeugt. Die eingeladene Person kann es danach per "Passwort vergessen" setzen.
+    password: str | None = Field(default=None, min_length=10, max_length=128)
     first_name: str = Field(min_length=1, max_length=120)
     last_name: str = Field(min_length=1, max_length=120)
     role: Literal["inhaber", "qmb", "pflegekraft"]

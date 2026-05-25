@@ -182,13 +182,23 @@ def invite_member(
     org_id: int,
     actor: User,
     email: str,
-    password: str,
+    password: str | None,
     first_name: str,
     last_name: str,
     role: str,
     phone: str | None = None,
 ) -> User:
-    """Legt einen weiteren User in derselben Org an."""
+    """Legt einen weiteren User in derselben Org an.
+
+    Wird kein Passwort übermittelt, generiert der Server ein kryptografisch
+    sicheres Zufallspasswort (24 Zeichen, URL-safe). Die eingeladene Person
+    kann es über den „Passwort vergessen"-Flow zurücksetzen.
+    """
+    import secrets as _secrets
+    if not password:
+        # 24-Zeichen-Token erfüllt die Mindestlänge (≥10) sicher.
+        password = _secrets.token_urlsafe(18)  # ~24 Zeichen nach Base64
+
     if role not in ("inhaber", "qmb", "pflegekraft"):
         raise HTTPException(status_code=422, detail="Ungültige Rolle")
 

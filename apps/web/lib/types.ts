@@ -163,7 +163,8 @@ export interface AgreementAcceptRequest {
 
 export interface MemberInviteRequest {
   email: string;
-  password: string;
+  /** Optional: fehlt es, generiert der Server ein sicheres Zufallspasswort. */
+  password?: string | null;
   first_name: string;
   last_name: string;
   role: UserRole;

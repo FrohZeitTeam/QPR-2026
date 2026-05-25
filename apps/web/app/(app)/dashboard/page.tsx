@@ -9,7 +9,7 @@ import { PageHeader, Card, CardBody, Button, ButtonLink, Badge, Alert, Spinner }
 import { WelcomeCard } from "@/components/onboarding/WelcomeCard";
 import { HeuteWaechter } from "@/components/cockpit/HeuteWaechter";
 import { SiegelCard } from "@/components/seal/SiegelCard";
-import type { AssessmentDetail, AssessmentListItem, GapsResponse, GapItem, QbScoreDetail, Pruefteil } from "@/lib/types";
+import type { AssessmentDetail, AssessmentListItem, GapsResponse, GapItem, QbScoreDetail, Pruefteil, Org } from "@/lib/types";
 import { qbInfo, statusTone, ampelTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
 import { GLOSSARY } from "@/lib/glossary";
 
@@ -251,6 +251,7 @@ export default function DashboardPage() {
   const [assessment, setAssessment] = useState<AssessmentDetail | null>(null);
   const [gaps, setGaps] = useState<GapsResponse | null>(null);
   const [pruefteil, setPruefteil] = useState<Pruefteil>("1a");
+  const [org, setOrg] = useState<Org | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
@@ -283,15 +284,16 @@ export default function DashboardPage() {
           assessmentId = created.id;
         }
 
-        // 3. Load full detail + gaps + Prüfteil (für warme QB-Namen) in parallel
-        const [detail, gapsData, org] = await Promise.all([
+        // 3. Load full detail + gaps + Org (Prüfteil, Stammdaten) in parallel
+        const [detail, gapsData, orgData] = await Promise.all([
           apiFetch<AssessmentDetail>(`/api/readiness/assessments/${assessmentId}`),
           apiFetch<GapsResponse>(`/api/readiness/assessments/${assessmentId}/gaps`).catch(() => null),
-          apiFetch<{ pruefteil: Pruefteil }>(`/api/org`).catch(() => null),
+          apiFetch<Org>(`/api/org`).catch(() => null),
         ]);
         setAssessment(detail);
         setGaps(gapsData);
-        if (org?.pruefteil) setPruefteil(org.pruefteil);
+        setOrg(orgData);
+        if (orgData?.pruefteil) setPruefteil(orgData.pruefteil);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Fehler beim Laden.");
       } finally {
@@ -385,6 +387,32 @@ export default function DashboardPage() {
         }
         className="mb-0"
       />
+
+      {/* ── Stammdaten-Nudge (#57): dezenter Hinweis wenn Anschrift fehlt ── */}
+      {org !== null && !org.street && (
+        <div className="flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+          <svg
+            aria-hidden="true"
+            className="mt-0.5 h-5 w-5 shrink-0 text-blue-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p className="leading-relaxed">
+            <span className="font-semibold">Tipp: Adresse &amp; IK-Nummer fehlen noch.&nbsp;</span>
+            Ohne sie erscheinen auf dem Deckblatt Ihrer Prüfungsmappe Platzhalter.{" "}
+            <Link
+              href="/konto?tab=organisation"
+              className="font-medium underline underline-offset-2 hover:text-blue-700 transition-colors"
+            >
+              Jetzt im Organisationsprofil eintragen →
+            </Link>
+          </p>
+        </div>
+      )}
 
       {/* ── First-Run-Willkommen (einmalig, dismissible) ── */}
       {isFresh && user && assessment && (

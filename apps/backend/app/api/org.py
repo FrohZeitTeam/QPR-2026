@@ -272,7 +272,7 @@ def invite_member(
         org_id=ctx.org_id,
         actor=ctx.user,
         email=payload.email,
-        password=payload.password,
+        password=payload.password,  # None → serverseitig generiert
         first_name=payload.first_name,
         last_name=payload.last_name,
         role=payload.role,
