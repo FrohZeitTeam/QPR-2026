@@ -21,6 +21,7 @@ from app.api.mappe import router as mappe_router
 from app.api.me import router as me_router
 from app.api.org import router as org_router
 from app.api.readiness import router as readiness_router
+from app.api.seal import router as seal_router
 from app.core.logging import configure_logging, get_logger
 from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 from app.core.rate_limit import limiter
@@ -119,6 +120,7 @@ app.include_router(mappe_router)
 app.include_router(me_router)
 app.include_router(org_router)
 app.include_router(readiness_router)
+app.include_router(seal_router)
 
 
 @app.get("/", include_in_schema=False)

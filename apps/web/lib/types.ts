@@ -708,3 +708,21 @@ export interface CockpitToday {
   dokumente: CockpitDocItem[];
   massnahmen: CockpitActionItem[];
 }
+
+// ─── QM-Prüfsiegel (#18) ────────────────────────────────────────────────────────
+export interface SealStatus {
+  eligible: boolean;
+  org_name: string;
+  pruefteil: Pruefteil | null;
+  ampel: string;
+  completed_at: string | null;
+  stand: string | null;
+  code: string;
+}
+
+export interface SealVerify {
+  valid: boolean;
+  org_name: string;
+  pruefteil: Pruefteil | null;
+  stand: string | null;
+}

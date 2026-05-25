@@ -8,6 +8,7 @@ import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { PageHeader, Card, CardBody, Button, ButtonLink, Badge, Alert, Spinner } from "@/components/ui";
 import { WelcomeCard } from "@/components/onboarding/WelcomeCard";
 import { HeuteWaechter } from "@/components/cockpit/HeuteWaechter";
+import { SiegelCard } from "@/components/seal/SiegelCard";
 import type { AssessmentDetail, AssessmentListItem, GapsResponse, GapItem, QbScoreDetail, Pruefteil } from "@/lib/types";
 import { qbInfo, statusTone, ampelTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
 import { GLOSSARY } from "@/lib/glossary";
@@ -590,6 +591,9 @@ export default function DashboardPage() {
               </div>
             </div>
           )}
+
+          {/* QM-Prüfsiegel (#18) */}
+          <SiegelCard />
         </>
       )}
 
