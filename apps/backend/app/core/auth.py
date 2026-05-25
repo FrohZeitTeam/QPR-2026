@@ -21,8 +21,9 @@ from app.db.session import get_db
 from app.models.user import User
 from app.repositories.user_repository import get_user_by_id
 
-# Tiers ohne aktives Abo (Trial-Enforcement greift bei Ablauf)
-_FREE_TIERS = {"pilot", "trial", "demo"}
+# Tiers ohne EIGENES aktives Abo. Bei Ablauf/ohne Träger greift die 402-Sperre.
+# 'standort' = Träger-Standort ohne Eigen-Abo (Freischaltung über parent, #100).
+_FREE_TIERS = {"pilot", "trial", "demo", "standort"}
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login", auto_error=False)
 
@@ -154,6 +155,7 @@ def require_usable_org(
     Wirft 402 wenn der Demo-Zeitraum abgelaufen ist und kein bezahltes Abo vorliegt.
     Gibt bei Erfolg denselben CurrentContext zurück wie get_current_context.
     """
+    from app.core import tiers
     from app.repositories.organization_repository import get_organization_by_id
 
     org = get_organization_by_id(db, ctx.org_id)
@@ -163,6 +165,13 @@ def require_usable_org(
     # Bezahltes Abo → immer nutzbar
     if org.subscription_tier not in _FREE_TIERS:
         return ctx
+
+    # Standort eines Trägers (#100): freigeschaltet über das aktive Multi-Abo des
+    # Trägers — auch ohne eigenes Abo/Trial.
+    if org.parent_org_id is not None:
+        parent = get_organization_by_id(db, org.parent_org_id)
+        if parent is not None and tiers.is_paid_multi(parent.subscription_tier):
+            return ctx
 
     # Kostenloser Tarif: Trial abgelaufen → 402
     if org.trial_ends_at is None or org.trial_ends_at < datetime.utcnow():

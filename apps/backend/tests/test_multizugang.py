@@ -1,0 +1,108 @@
+"""Tests für Multi-Zugang / Träger-Bündel (#100):
+Entitlement-Vererbung, Standort-Self-Service-Gating, Portfolio-Isolation.
+"""
+
+from __future__ import annotations
+
+import pytest
+from fastapi import HTTPException
+
+from app.core.auth import CurrentContext, require_usable_org
+from app.models.organization import Organization
+from app.models.user import User
+from app.repositories.organization_repository import create_organization
+
+
+def _set_tier(db, org_id: int, tier: str) -> None:
+    o = db.get(Organization, org_id)
+    o.subscription_tier = tier
+    db.commit()
+
+
+def _ctx_for(org_id: int) -> CurrentContext:
+    # require_usable_org nutzt nur ctx.org_id; User darf minimal/transient sein.
+    u = User(org_id=org_id, email="t@t.de", password_hash="x", first_name="A", last_name="B", role="inhaber")
+    return CurrentContext(user=u, org_id=org_id, role="inhaber")
+
+
+# ─── Entitlement-Vererbung (Unit) ────────────────────────────────────────────
+
+class TestEntitlementInheritance:
+    def test_standort_usable_when_parent_has_multi(self, db_session):
+        traeger = create_organization(db_session, name="Träger", pruefteil="1a", subscription_tier="multi")
+        standort = create_organization(
+            db_session, name="Standort", pruefteil="1a",
+            subscription_tier="standort", trial_ends_at=None, parent_org_id=traeger.id,
+        )
+        ctx = _ctx_for(standort.id)
+        assert require_usable_org(ctx, db_session) is ctx  # kein 402
+
+    def test_standort_blocked_when_parent_not_multi(self, db_session):
+        traeger = create_organization(db_session, name="Träger", pruefteil="1a", subscription_tier="free")
+        standort = create_organization(
+            db_session, name="Standort", pruefteil="1a",
+            subscription_tier="standort", trial_ends_at=None, parent_org_id=traeger.id,
+        )
+        with pytest.raises(HTTPException) as exc:
+            require_usable_org(_ctx_for(standort.id), db_session)
+        assert exc.value.status_code == 402
+
+    def test_standort_blocked_when_parent_only_trial(self, db_session):
+        # Träger nur Trial-Vorschau (pilot) → trägt KEINE Standorte
+        traeger = create_organization(db_session, name="Träger", pruefteil="1a", subscription_tier="pilot")
+        standort = create_organization(
+            db_session, name="Standort", pruefteil="1a",
+            subscription_tier="standort", trial_ends_at=None, parent_org_id=traeger.id,
+        )
+        with pytest.raises(HTTPException) as exc:
+            require_usable_org(_ctx_for(standort.id), db_session)
+        assert exc.value.status_code == 402
+
+
+# ─── Standort-Self-Service (API) ─────────────────────────────────────────────
+
+class TestStandortEndpoint:
+    def test_requires_multi(self, client, onboarded_org):
+        # Frisch onboarded = pilot/Trial → kein Multi → 403
+        r = client.post("/api/org/standorte", json={"name": "Standort Süd", "pruefteil": "1a"})
+        assert r.status_code == 403, r.text
+
+    def test_create_standort_with_multi(self, client, onboarded_org, db_session):
+        _set_tier(db_session, onboarded_org["org_id"], "multi")
+        r = client.post("/api/org/standorte", json={"name": "Standort Süd", "pruefteil": "1b"})
+        assert r.status_code == 201, r.text
+        body = r.json()
+        assert body["parent_org_id"] == onboarded_org["org_id"]
+        st = db_session.get(Organization, body["id"])
+        assert st.parent_org_id == onboarded_org["org_id"]
+        assert st.subscription_tier == "standort"     # über Träger-Abo freigeschaltet
+        assert st.trial_ends_at is None
+
+    def test_standort_cannot_create_substandort(self, client, onboarded_org, db_session):
+        _set_tier(db_session, onboarded_org["org_id"], "multi")
+        st_id = client.post("/api/org/standorte", json={"name": "S1", "pruefteil": "1a"}).json()["id"]
+        # Als Standort agieren (X-Org-Id): Standort hat kein Multi-Abo → 403 (keine Sub-Standorte)
+        r = client.post("/api/org/standorte", json={"name": "S2", "pruefteil": "1a"}, headers={"X-Org-Id": str(st_id)})
+        assert r.status_code == 403, r.text
+
+
+# ─── Portfolio (API) ──────────────────────────────────────────────────────────
+
+class TestPortfolio:
+    def test_includes_home_and_standort(self, client, onboarded_org, db_session):
+        _set_tier(db_session, onboarded_org["org_id"], "multi")
+        client.post("/api/org/standorte", json={"name": "Standort Nord", "pruefteil": "1a"})
+        r = client.get("/api/portfolio")
+        assert r.status_code == 200, r.text
+        body = r.json()
+        names = [o["name"] for o in body["orgs"]]
+        assert "Standort Nord" in names
+        assert body["anzahl"] >= 2
+        # Standort ist als solcher markiert
+        st = next(o for o in body["orgs"] if o["name"] == "Standort Nord")
+        assert st["is_standort"] is True
+
+    def test_tenant_isolated(self, client, onboarded_org, second_org_client):
+        body_b = second_org_client.get("/api/portfolio").json()
+        names_b = [o["name"] for o in body_b["orgs"]]
+        assert "Pflegedienst Muster GmbH" not in names_b  # Org A nicht sichtbar für Org B

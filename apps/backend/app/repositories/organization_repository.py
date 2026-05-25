@@ -22,6 +22,7 @@ def create_organization(
     contact_email: str | None = None,
     subscription_tier: str = "pilot",
     trial_ends_at: datetime | None = None,
+    parent_org_id: int | None = None,
 ) -> Organization:
     org = Organization(
         name=name,
@@ -34,6 +35,7 @@ def create_organization(
         contact_email=contact_email,
         subscription_tier=subscription_tier,
         trial_ends_at=trial_ends_at,
+        parent_org_id=parent_org_id,
     )
     db.add(org)
     db.commit()

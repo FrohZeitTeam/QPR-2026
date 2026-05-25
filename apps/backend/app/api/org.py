@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request, Response, UploadFile, status
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
 from app.api.auth import _set_cookies
@@ -285,6 +285,69 @@ def grant_berater_access(
         payload={"berater_email": payload.email},
     )
     return {"granted": True, "berater_email": payload.email, "org_id": ctx.org_id}
+
+
+class StandortCreateRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+    pruefteil: Literal["1a", "1b"]
+    ik_number: str | None = Field(default=None, max_length=20)
+    street: str | None = Field(default=None, max_length=255)
+    postal_code: str | None = Field(default=None, max_length=10)
+    city: str | None = Field(default=None, max_length=120)
+
+
+@router.post("/standorte", status_code=status.HTTP_201_CREATED)
+def create_standort(
+    payload: StandortCreateRequest,
+    request: Request,
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """Legt einen Standort unter der aktiven Träger-Org an (#100, Multi-Zugang).
+
+    Voraussetzung: aktive Org hat ein bezahltes Multi-Abo und ist selbst ein
+    Träger (kein Standort). Der neue Standort wird über das Träger-Abo
+    freigeschaltet (kein Eigen-Trial/-Abo) und der anlegende Inhaber wird Mitglied.
+    """
+    from app.core import tiers
+    from app.repositories.membership_repository import create as create_membership
+    from app.repositories.organization_repository import create_organization, get_organization_by_id
+
+    ua, ip, _ = _req_meta(request)
+    traeger = get_organization_by_id(db, ctx.org_id)
+    if traeger is None:
+        raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
+    if not tiers.is_paid_multi(traeger.subscription_tier):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Standorte anlegen erfordert den Multi-Zugang. Bitte schalten Sie ihn frei.",
+        )
+    if traeger.parent_org_id is not None:
+        raise HTTPException(
+            status_code=422,
+            detail="Ein Standort kann selbst keine weiteren Standorte anlegen.",
+        )
+
+    standort = create_organization(
+        db,
+        name=payload.name,
+        pruefteil=payload.pruefteil,
+        ik_number=payload.ik_number,
+        street=payload.street,
+        postal_code=payload.postal_code,
+        city=payload.city,
+        subscription_tier="standort",  # kein Eigen-Abo: Hard-Gate läuft über den Träger
+        trial_ends_at=None,
+        parent_org_id=traeger.id,
+    )
+    create_membership(db, user_id=ctx.user.id, org_id=standort.id, role="inhaber", is_primary=False)
+    db.commit()
+    audit_service.log(
+        db, user_id=ctx.user.id, org_id=ctx.org_id,
+        action="org.standort_created", entity_type="organization", entity_id=standort.id,
+        ip_address=ip, user_agent=ua, payload={"name": payload.name, "pruefteil": payload.pruefteil},
+    )
+    return {"id": standort.id, "name": standort.name, "pruefteil": standort.pruefteil, "parent_org_id": traeger.id}
 
 
 @router.post("/members/invite", response_model=UserResponse, status_code=status.HTTP_201_CREATED)

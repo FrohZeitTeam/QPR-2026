@@ -38,12 +38,15 @@ CAP_MULTI_SITE = "multi_site"     # Mehr-Standort/Mandanten
 _DIAGNOSE = {CAP_DIAGNOSE}
 _BASIS = _DIAGNOSE | {CAP_MAPPE, CAP_EVENTS}
 _PRO = _BASIS | {CAP_GENERATOR, CAP_WORD_EXPORT, CAP_DUAL_USE, CAP_VERSIONING}
-_INTEGRATION = _PRO | {CAP_INTEGRATION, CAP_MULTI_SITE}
+# Multi-Zugang (199 €, Träger-Bündel #100): voller Pro-Umfang + Mehr-Standort.
+_MULTI = _PRO | {CAP_MULTI_SITE}
+_INTEGRATION = _MULTI | {CAP_INTEGRATION}
 
 TIER_CAPABILITIES: dict[str, set[str]] = {
     "free": _DIAGNOSE,
     "basis": _BASIS,
     "pro": _PRO,
+    "multi": _MULTI,
     "integration": _INTEGRATION,
 }
 
@@ -51,6 +54,7 @@ TIER_LABELS: dict[str, str] = {
     "free": "Diagnose",
     "basis": "Basis",
     "pro": "Pro",
+    "multi": "Multi-Zugang",
     "integration": "Integration",
 }
 
@@ -61,6 +65,10 @@ _TRIAL_TIERS = {"demo", "trial", "pilot"}
 def normalize_tier(subscription_tier: str | None) -> str:
     """Bildet den DB-subscription_tier auf einen Pricing-Tier ab."""
     t = (subscription_tier or "").lower()
+    # Träger-Standort (#100): Feature-Umfang = Multi (das Hard-Gate läuft separat
+    # über das Träger-Abo in require_usable_org).
+    if t == "standort":
+        return "multi"
     if t in TIER_CAPABILITIES:
         return t
     if t in _TRIAL_TIERS:
@@ -81,3 +89,13 @@ def capabilities_for(subscription_tier: str | None) -> list[str]:
 
 def has_capability(subscription_tier: str | None, capability: str) -> bool:
     return capability in capabilities_for(subscription_tier)
+
+
+# Bezahlte Tarife, die Mehr-Standort/Träger-Bündel erlauben (Multi-Abo).
+_PAID_MULTI_TIERS = {"multi", "integration"}
+
+
+def is_paid_multi(subscription_tier: str | None) -> bool:
+    """True, wenn der Tarif ein BEZAHLTES Multi-Standort-Abo ist (Träger-Bündel).
+    Trial-Vorschau zählt NICHT (kein echtes Abo, das Standorte trägt)."""
+    return (subscription_tier or "").lower() in _PAID_MULTI_TIERS

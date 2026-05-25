@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, String, Text
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -73,6 +73,14 @@ class Organization(Base):
     current_period_end: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     # Vertragliche Mindestlaufzeit (Start + 24 Monate) — Kündigung läuft über uns.
     commitment_until: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    # ── Mehr-Standort / Träger-Bündel (#100) ─────────────────────────────────
+    # Standort eines Trägers: zeigt auf die Träger-Org, die das Multi-Abo (199 €)
+    # hält. Standorte sind über das aktive Multi-Abo des Trägers freigeschaltet
+    # (kein Eigen-Abo). Träger selbst: parent_org_id = NULL.
+    parent_org_id: Mapped[int | None] = mapped_column(
+        Integer, ForeignKey("organizations.id", ondelete="RESTRICT"), nullable=True, index=True
+    )
 
     # Abmeldung von Lifecycle-/Funnel-Mails (transaktionale Mails sind unberührt).
     lifecycle_opt_out: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
