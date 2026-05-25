@@ -70,6 +70,7 @@ def _qb_title_for(qb_key: str, pruefteil: str) -> str:
     return _QB_TITLE.get(qb_key, "")
 
 # doc_type-Rohwert → Klartextbezeichnung (Inhaltsverzeichnis)
+# #46: vollständige Mapping-Tabelle; kein Rohwert mehr im TOC sichtbar.
 _DOC_TYPE_LABELS: dict[str, str] = {
     "qm_handbuch": "QM-Handbuch",
     "hygieneplan": "Hygiene / Plan",
@@ -79,7 +80,14 @@ _DOC_TYPE_LABELS: dict[str, str] = {
     "pflegekonzept": "Konzept",
     "beschwerdemanagement": "Beschwerdemanagement",
     "risikomanagement": "Risikomanagement",
-    "sonstiges": "Formular / Nachweis",
+    "sonstiges": "Dokument",
+    # Weitere Typen, die als Rohwert auftauchen können:
+    "konzept": "Konzept",
+    "nachweis": "Nachweis",
+    "formular": "Formular",
+    "protokoll": "Protokoll",
+    "vertrag": "Vertrag",
+    "plan": "Plan",
 }
 
 # Prüfteil-Vollbezeichnung
@@ -97,14 +105,16 @@ _EXPECTED_QBS: dict[str, list[str]] = {
 
 # Selbst zu führende Praxisnachweise je QB (vom Dienst aus dem Echtbetrieb
 # beizubringen — werden NICHT generiert). Grundlage für die Lücken-Checkliste.
-_PRAXISNACHWEISE: dict[str, list[str]] = {
+# #43: getrennte Listen je Prüfteil — 1b zeigt ausschließlich betreuungsrelevante
+# Nachweise (kein 1a-Klinisches wie Risikoassessments Dekubitus/Wunde, FEM).
+_PRAXISNACHWEISE_1A: dict[str, list[str]] = {
     "QB1": [
         "Pflege-/Betreuungsanamnese inkl. Biographiebogen (ausgefüllt)",
         "Risikoassessments (Sturz, Dekubitus, Ernährung, Schmerz)",
         "Sturz-/Ereignisprotokolle aus dem laufenden Betrieb",
     ],
     "QB2": [
-        "Individuelle Pflege-/Betreuungsplanung je versorgter Person",
+        "Individuelle Pflegeplanung (PESR-Schema) je versorgter Person",
         "Tägliche Leistungsnachweise (abgezeichnet)",
     ],
     "QB3": [
@@ -126,18 +136,44 @@ _PRAXISNACHWEISE: dict[str, list[str]] = {
     ],
 }
 
+# #43: 1b-spezifische Praxisnachweise — keine klinisch-pflegerischen Inhalte
+# (kein QB3 ärztl. Maßnahmen, kein FEM, keine Dekubitus-/Wunddoku).
+_PRAXISNACHWEISE_1B: dict[str, list[str]] = {
+    "QB1": [
+        "Betreuungsanamnese inkl. Biographiebogen (ausgefüllt)",
+        "Individuelle Betreuungsplanung (§ 36 SGB XI) je betreutem Menschen",
+        "Tägliche Leistungsnachweise (abgezeichnet)",
+        "Ereignis-/Vorkommnisberichte aus dem laufenden Betrieb",
+    ],
+    "QB2": [
+        "Angehörigen-Kommunikations- und Beratungsnachweise",
+        "Meldeprotokolle bei Gewalt-/Vernachlässigungsverdacht",
+        "Schulungsnachweise Gewaltprävention / Schutzkonzept (Teilnehmerlisten)",
+    ],
+    "QB3": [
+        "Dienst- und Tourenpläne",
+        "Personalakten mit Qualifikationsnachweisen",
+        "Fortbildungsnachweise / Teilnehmerlisten",
+        "Audit-/Qualitätszirkel-Protokolle",
+        "Hygienebegehungs- und Kontrollprotokolle",
+    ],
+}
+
+# Legacy-Alias — bleibt intern für Altcode, der direkt auf _PRAXISNACHWEISE zugreift.
+_PRAXISNACHWEISE = _PRAXISNACHWEISE_1A
+
+
 def _praxisnachweise_for(disp_qb: str, pruefteil: str) -> list[str]:
-    """Praxisnachweise je Anzeige-QB (prüfteilabhängig). Für 1b werden die
-    1a-QB-Listen über qb_display zusammengeführt (QB2→QB1, QB4→QB2, QB5→QB3)."""
-    from app.services import mappe_slots
-    out: list[str] = []
-    for src_qb, items in _PRAXISNACHWEISE.items():
-        # 1a-QB3 (ärztl. Maßnahmen/HKP) existiert in 1b nicht.
-        if pruefteil == "1b" and src_qb == "QB3":
-            continue
-        if mappe_slots.qb_display(src_qb, pruefteil) == disp_qb:
-            out.extend(items)
-    return out
+    """Praxisnachweise je Anzeige-QB, prüfteilgefiltert.
+
+    #43: 1b erhält ausschließlich betreuungsrelevante Inhalte aus
+    _PRAXISNACHWEISE_1B (keine 1a-klinischen Inhalte wie Risikoassessments
+    Dekubitus/Wunde, FEM-Dokumentation).  1a nutzt _PRAXISNACHWEISE_1A.
+    """
+    if pruefteil == "1b":
+        return list(_PRAXISNACHWEISE_1B.get(disp_qb, []))
+    # 1a: Quell-QB direkt verwenden (1a-Display-QB = interne QB)
+    return list(_PRAXISNACHWEISE_1A.get(disp_qb, []))
 
 
 PAGE_W, PAGE_H = A4
@@ -164,8 +200,33 @@ def _word_wrap(text: str, max_chars: int = 90) -> list[str]:
 
 def _fmt_date(d: date | None) -> str:
     if d is None:
-        return "–"
+        return ""
     return d.strftime("%d.%m.%Y")
+
+
+def _fmt_validity(valid_from: date | None, valid_until: date | None) -> str:
+    """#46: Gültigkeitsangabe — nur anzeigen wenn mind. ein Datum vorhanden ist.
+
+    Beispiele:
+      - beide None       → "" (kein Block)
+      - nur valid_from   → "gültig ab: 01.01.2026"
+      - nur valid_until  → "gültig bis: 31.12.2026"
+      - beide gesetzt    → "gültig: 01.01.2026 – 31.12.2026"
+    """
+    if valid_from is None and valid_until is None:
+        return ""
+    if valid_from and valid_until:
+        return f"gültig: {_fmt_date(valid_from)} – {_fmt_date(valid_until)}"
+    if valid_from:
+        return f"gültig ab: {_fmt_date(valid_from)}"
+    return f"gültig bis: {_fmt_date(valid_until)}"
+
+
+def _truncate_label(text: str, max_chars: int = 45) -> str:
+    """#45: Kürzt Dokumenttitel/Org-Namen für einzeilige TOC-Darstellung."""
+    if len(text) <= max_chars:
+        return text
+    return text[: max_chars - 1] + "…"
 
 
 def _expiry_warning(valid_until: date | None) -> str:
@@ -220,7 +281,8 @@ def _build_cover_pdf(
 
     c.setFont("Helvetica", 11)
     yy = PAGE_H - 4.2 * cm
-    c.drawString(MARGIN_LEFT, yy, f"Einrichtung: {org_name}")
+    # #45: langen Einrichtungsnamen ggf. kürzen, damit er einzeilig bleibt
+    c.drawString(MARGIN_LEFT, yy, f"Einrichtung: {_truncate_label(org_name, 55)}")
     yy -= 0.6 * cm
     c.drawString(MARGIN_LEFT, yy, f"IK-Nummer: {ik or '[bitte im Org-Profil eintragen]'}")
     yy -= 0.6 * cm
@@ -310,13 +372,19 @@ def _build_cover_pdf(
                 y = PAGE_H - 2.5 * cm
 
             warning = _expiry_warning(doc.valid_until)
-            type_label = _DOC_TYPE_LABELS.get(doc.doc_type, doc.doc_type)
-            line_text = (
-                f"  • [{type_label}] {doc.title} "
-                f"(gültig: {_fmt_date(doc.valid_from)} – {_fmt_date(doc.valid_until)})"
-                f"{warning}"
-            )
-            wrapped = _word_wrap(line_text, max_chars=85)
+            # #46: type_label aus vollständiger Mapping-Tabelle (kein Rohwert),
+            #      Gültigkeitsblock nur wenn mind. ein Datum vorhanden.
+            # Bevorzuge doc.type_label (KI-generiert), dann _DOC_TYPE_LABELS, dann Fallback.
+            raw_type = getattr(doc, "type_label", None) or doc.doc_type
+            type_label = _DOC_TYPE_LABELS.get(raw_type) or _DOC_TYPE_LABELS.get(doc.doc_type, "Dokument")
+            # #45: Dokumenttitel kürzen damit TOC-Zeile einzeilig bleibt
+            short_title = _truncate_label(doc.title, 48)
+            validity = _fmt_validity(doc.valid_from, doc.valid_until)
+            if validity:
+                line_text = f"  • [{type_label}] {short_title} ({validity}){warning}"
+            else:
+                line_text = f"  • [{type_label}] {short_title}{warning}"
+            wrapped = _word_wrap(line_text, max_chars=88)
             c.setFont("Helvetica", 9)
             c.setFillColor(colors.black)
             # Startseite im Gesamt-PDF (nur PDF-Export). Wird rechtsbündig auf der
