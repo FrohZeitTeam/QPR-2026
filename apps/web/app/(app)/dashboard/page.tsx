@@ -119,9 +119,14 @@ function QbCard({
   pruefteil: Pruefteil;
 }) {
   const info = qbInfo(qbKey, pruefteil);
-  // Kanonische Ampel aus dem Backend (gleiche Quelle wie Report + Plan), nicht aus
-  // worst neu ableiten (behob binär-„grau" trotz Ja + Plan↔Dashboard-Divergenz).
-  const tone = ampelTone(score.ampel);
+  // 4-stufige A/B/C/D-Treue (#23): ABCD-Kacheln nach worst färben, damit C (orange,
+  // Defizit mit Risiko) ≠ D (rot, eingetretener Schaden) — deckungsgleich mit
+  // QbTabs, Item-Chips und Report-PDF. binär/freitext nutzen weiter die kanonische
+  // Ampel (behält den K3-Fix „binär-grau trotz Ja").
+  const tone =
+    score.bewertungstyp === "ABCD" && score.worst
+      ? statusTone(score.worst)
+      : ampelTone(score.ampel);
   const counts = score.counts ?? {};
   const chips = STATUS_DISPLAY_ORDER.filter((k) => counts[k]);
   const isUnscored = chips.length === 0;
