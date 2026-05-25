@@ -7,6 +7,22 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
+from app.schemas.facts import Prefill
+
+
+class CatalogIntakeQuestion(BaseModel):
+    """Intake-Frage je Item im aktiven Katalog — additiv, inkl. Vorbefüllung (§5.3)."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    question_key: str
+    prompt: str
+    input_kind: str
+    fact_key: str | None = None
+    # Vorbefüllungs-Vorschlag aus Facts (§5.3); null, wenn nichts ableitbar.
+    prefill: Prefill | None = None
+
 
 class CatalogItemResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -17,6 +33,8 @@ class CatalogItemResponse(BaseModel):
     help_text: str | None
     evidence_hint: str | None
     sort_order: int
+    # Additiv: intake-Fragen des Items mit Vorbefüllung (leer für Legacy-Items).
+    intake_questions: list[CatalogIntakeQuestion] = []
 
 
 class CatalogAspectResponse(BaseModel):

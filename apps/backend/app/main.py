@@ -15,6 +15,7 @@ from app.api.documents import router as documents_router
 from app.api.email_prefs import router as email_prefs_router
 from app.api.staff import router as staff_router
 from app.api.events import router as events_router
+from app.api.facts import router as facts_router
 from app.api.generator import router as generator_router
 from app.api.intake import router as intake_router
 from app.api.mappe import router as mappe_router
@@ -114,6 +115,7 @@ app.include_router(documents_router)
 app.include_router(email_prefs_router)
 app.include_router(staff_router)
 app.include_router(events_router)
+app.include_router(facts_router)
 app.include_router(generator_router)
 app.include_router(intake_router)
 app.include_router(mappe_router)

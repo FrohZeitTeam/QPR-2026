@@ -156,6 +156,12 @@ class OrgFact(Base):
     source_ref_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     # explizit | abgeleitet  (expliziter Nutzer-Override gewinnt gegen inferiert)
     confidence: Mapped[str] = mapped_column(String(8), nullable=False, default="explizit")
+    # Menschenlesbare Begründung der Fakt-Herkunft (Transparenz §3.3); bei intake
+    # z. B. „aus Frage QB5.3.1/qmb", bei abgeleiteten Fakten die Regel-reason.
+    reason: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    # Optionaler Selbst-Verweis auf den Nachfolge-Fakt-Stand (Vorbereitung einer
+    # späteren History-Tabelle); bleibt in P1 stets NULL.
+    superseded_by_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     valid_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(
