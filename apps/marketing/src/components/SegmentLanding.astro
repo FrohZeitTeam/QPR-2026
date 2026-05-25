@@ -45,22 +45,22 @@ const {
 } = Astro.props;
 ---
 
-<!-- Seiten-Hero -->
+<!-- Seiten-Hero (Design-Refresh: Petrol-Verlauf, heller Text) -->
 <section
-  style="background: var(--color-petrol-050); padding: 3.5rem 0 4rem;"
+  style="position: relative; overflow: hidden; background: linear-gradient(135deg, var(--color-petrol-700) 0%, var(--color-petrol-900) 100%); color: #fff; padding: 4rem 0 4.5rem;"
   aria-labelledby="seg-headline"
 >
-  <div class="container-narrow">
+  <div class="container-narrow" style="position: relative; z-index: 2;">
     <div style="font-size: 2rem;" aria-hidden="true">{icon}</div>
-    <span class="section-label" style="margin-top: var(--space-3);">{eyebrow}</span>
-    <h1 id="seg-headline" style="margin-bottom: 1rem;">{headline}</h1>
-    <p style="font-size: 1.125rem; color: var(--color-neutral-600); max-width: 56ch; line-height: 1.7; margin: 0;">
+    <span class="section-label" style="margin-top: var(--space-3); color: #FCD34D;">{eyebrow}</span>
+    <h1 id="seg-headline" style="margin-bottom: 1rem; color: #fff;">{headline}</h1>
+    <p style="font-size: 1.125rem; color: rgba(255,255,255,0.9); max-width: 56ch; line-height: 1.7; margin: 0;">
       {intro}
     </p>
     <div style="margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3);">
       <a
         href={heroCtaHref}
-        style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--color-action-600); color: #fff; padding: 14px 28px; border-radius: var(--radius-md); font-weight: 700; text-decoration: none;"
+        style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--color-action-600); color: #fff; padding: 14px 28px; border-radius: var(--radius-md); font-weight: 700; text-decoration: none; box-shadow: 0 4px 18px rgba(0,0,0,0.22);"
         onmouseover="this.style.background='#154360'"
         onmouseout="this.style.background='#2471A3'"
       >
@@ -68,7 +68,7 @@ const {
       </a>
       <a
         href="/preise"
-        style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-petrol-700); padding: 14px 20px; font-weight: 600; text-decoration: none;"
+        style="display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; padding: 14px 20px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,0.35); border-radius: var(--radius-md);"
       >
         Preise ansehen →
       </a>
@@ -76,21 +76,44 @@ const {
   </div>
 </section>
 
-<!-- Pain / Ausgangslage -->
+<!-- Ausgangslage: Ohne ↔ Mit QPR-2026 (Design-Refresh: Gegenüberstellung) -->
 <section style="padding: 4rem 0;" aria-labelledby="seg-pain-headline">
   <div class="container-narrow">
     <div style="text-align: center; margin-bottom: 2.5rem;">
       <span class="section-label">Die Ausgangslage</span>
       <h2 id="seg-pain-headline">{painHeadline}</h2>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
-      {painPoints.map((point) => (
-        <div class="card" style="border-left: 4px solid var(--color-ampel-c);">
-          <p style="font-size: 0.9375rem; color: var(--color-neutral-700); line-height: 1.65; margin: 0;">
-            {point}
-          </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start;">
+      <!-- Ohne QPR-2026 -->
+      <div class="card" style="border: 1px solid #f3c9c2; background: #fdf4f3;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+          <span style="display:inline-flex; width:24px; height:24px; border-radius:50%; background: var(--color-ampel-d); color:#fff; align-items:center; justify-content:center; font-weight:700;">✗</span>
+          <strong style="font-size: 1rem; color: var(--color-petrol-900);">Ohne QPR-2026</strong>
         </div>
-      ))}
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+          {painPoints.map((point) => (
+            <li style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; color: var(--color-neutral-700); line-height: 1.55;">
+              <span style="color: var(--color-ampel-d); flex-shrink: 0; font-weight: 700;">✗</span>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <!-- Mit QPR-2026 -->
+      <div class="card" style="border: 1px solid #bfe3cd; background: #f1faf4;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+          <span style="display:inline-flex; width:24px; height:24px; border-radius:50%; background: var(--color-ampel-a); color:#fff; align-items:center; justify-content:center; font-weight:700;">✓</span>
+          <strong style="font-size: 1rem; color: var(--color-petrol-900);">Mit QPR-2026</strong>
+        </div>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+          {benefits.map((b) => (
+            <li style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; color: var(--color-neutral-700); line-height: 1.55;">
+              <span style="color: var(--color-ampel-a); flex-shrink: 0; font-weight: 700;">✓</span>
+              <span>{b.title}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
