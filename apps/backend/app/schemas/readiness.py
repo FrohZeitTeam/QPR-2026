@@ -114,8 +114,39 @@ class AssessmentDetailResponse(BaseModel):
     total_excluded: int
     qb_scores: dict[str, QbScoreDetail]
 
+    # P2 (additiv §5.1): objektive Bereitschaft aus der Regel-Engine. Optional,
+    # damit Alt-Clients unverändert laufen (overall_score/qb_scores bleiben befüllt).
+    readiness: dict | None = None
+
     # Antworten
     answers: list[AnswerResponse]
+
+
+# ── P2 §5.2: Maßnahmenplan (Nachfolger /gaps) ─────────────────────────────────
+
+
+class PlanTodoResponse(BaseModel):
+    item_code: str
+    qb_key: str
+    titel: str
+    warum: str
+    aktion: dict | None = None   # {"typ": "...", "target": "..."}
+    prioritaet: int
+    severe: bool = False
+
+
+class PlanStaerkeResponse(BaseModel):
+    item_code: str
+    qb_key: str
+    titel: str
+    beleg: dict | None = None    # {"kind": "dokument"} wenn belegt
+
+
+class ActionPlanResponse(BaseModel):
+    assessment_id: int
+    staerken: list[PlanStaerkeResponse]
+    todos_by_qb: dict[str, list[PlanTodoResponse]]
+    total_todos: int
 
 
 class GapItem(BaseModel):

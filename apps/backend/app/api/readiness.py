@@ -19,6 +19,7 @@ from app.repositories import checklist_repository, readiness_repository
 from app.repositories.document_repository import get as get_document
 from app.repositories.organization_repository import get_organization_by_id
 from app.schemas.readiness import (
+    ActionPlanResponse,
     AnswerResponse,
     AnswerUpsertRequest,
     AssessmentCreateRequest,
@@ -180,6 +181,13 @@ def get_assessment_detail(
         k: QbScoreDetail(**v) for k, v in scores["qb_scores"].items()
     }
 
+    # P2 (additiv §5.1): objektive Bereitschaft aus der Regel-Engine. Defensiv:
+    # Fehler hier dürfen die (rückwärtskompatible) Detail-Antwort NICHT brechen.
+    try:
+        readiness_struct = readiness_service.build_readiness(db, ctx.org_id, resolved.id)
+    except Exception:  # pragma: no cover — additives Feld, nie blockierend
+        readiness_struct = None
+
     return AssessmentDetailResponse(
         id=assessment.id,
         public_token=assessment.public_token,
@@ -198,6 +206,7 @@ def get_assessment_detail(
         total_answered=scores["total_answered"],
         total_excluded=scores["total_excluded"],
         qb_scores=qb_scores_resp,
+        readiness=readiness_struct,
         answers=[AnswerResponse.model_validate(a) for a in answers],
     )
 
@@ -371,6 +380,21 @@ def get_gaps(
     if gaps is None:
         raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
     return GapsResponse(**gaps)
+
+
+@router.get("/assessments/{assessment_ref}/plan", response_model=ActionPlanResponse)
+def get_plan(
+    assessment_ref: str,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Maßnahmenplan (P2 §5.2) — Nachfolger von /gaps. Stärken + To-dos je QB
+    mit Ein-Klick-Vorlage, aus der objektiven Regel-Engine. /gaps bleibt erhalten."""
+    resolved = _resolve_assessment(db, ctx.org_id, assessment_ref)
+    plan = readiness_service.build_plan(db, ctx.org_id, resolved.id)
+    if plan is None:
+        raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
+    return ActionPlanResponse(**plan)
 
 
 @router.get("/assessments/{assessment_ref}/gaps.csv")
