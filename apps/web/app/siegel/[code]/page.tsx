@@ -11,6 +11,7 @@ import { useParams } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import type { SealVerify } from "@/lib/types";
 import { BrandMark } from "@/components/ui";
+import { GrowthPlant } from "@/components/illustrations/GrowthPlant";
 
 function fmt(iso: string | null): string {
   if (!iso) return "–";
@@ -42,8 +43,11 @@ export default function SiegelVerifyPage() {
           <p className="text-sm text-gray-500">Siegel wird geprüft …</p>
         ) : data?.valid ? (
           <>
-            <div className="mx-auto mb-3 w-12 h-12 rounded-full bg-ampel-gruen text-white flex items-center justify-center text-2xl" aria-hidden>
-              ✓
+            <div className="mx-auto mb-1 flex justify-center" aria-hidden>
+              <GrowthPlant progress={100} size={96} />
+            </div>
+            <div className="mx-auto mb-3 inline-flex items-center gap-1.5 rounded-full bg-ampel-gruen px-3 py-1 text-sm font-semibold text-white">
+              ✓ Geprüft
             </div>
             <h1 className="text-xl font-bold text-gray-900">Gültiges QM-Prüfsiegel</h1>
             <p className="text-base font-semibold text-petrol-800 mt-2">{data.org_name}</p>
