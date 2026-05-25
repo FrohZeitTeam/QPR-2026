@@ -18,8 +18,8 @@ const finalMp4Top = OUT + "qpr-demo.mp4";
 if (tl.singleAudio && existsSync(tl.singleAudio)) {
   const cmd =
     `ffmpeg -y -i "${video}" -i "${tl.singleAudio}" ` +
-    `-map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k ` +
-    `-movflags +faststart "${finalMp4Top}"`;
+    `-map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 -profile:v high -pix_fmt yuv420p ` +
+    `-c:a aac -b:a 192k -movflags +faststart "${finalMp4Top}"`;
   console.log("[mux] single-audio →", tl.singleAudio);
   execSync(cmd, { stdio: "inherit" });
   console.log("[mux] fertig →", finalMp4Top);
@@ -36,7 +36,7 @@ const finalMp4 = OUT + "qpr-demo.mp4";
 if (clips.length === 0) {
   // Kein Voiceover → nur stummes Transcode webm→mp4
   execSync(
-    `ffmpeg -y -i "${video}" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "${finalMp4}"`,
+    `ffmpeg -y -i "${video}" -c:v libx264 -preset slow -crf 18 -profile:v high -pix_fmt yuv420p -movflags +faststart "${finalMp4}"`,
     { stdio: "inherit" }
   );
   console.log("[mux] (stumm) →", finalMp4);
@@ -53,8 +53,8 @@ const filter = `${delays};${mixIns}amix=inputs=${clips.length}:normalize=0[aout]
 
 const cmd =
   `ffmpeg -y ${inputs} -filter_complex "${filter}" ` +
-  `-map 0:v -map "[aout]" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 160k ` +
-  `-movflags +faststart "${finalMp4}"`;
+  `-map 0:v -map "[aout]" -c:v libx264 -preset slow -crf 18 -profile:v high -pix_fmt yuv420p ` +
+  `-c:a aac -b:a 160k -movflags +faststart "${finalMp4}"`;
 
 console.log("[mux] clips:", clips.map((c) => `${c.id}@${(c.atMs / 1000).toFixed(1)}s`).join("  "));
 execSync(cmd, { stdio: "inherit" });

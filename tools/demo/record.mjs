@@ -17,6 +17,11 @@ import { BASE, STEPS, MIN_STEP_MS } from "./steps.mjs";
 const OUT = new URL("./output/", import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
 
+// Aufnahme in Full-HD; 2× Device-Scale → gestochen scharfer Text (Supersampling).
+const VW = Number(process.env.DEMO_W || 1920);
+const VH = Number(process.env.DEMO_H || 1080);
+const S = VW / 1280; // Skalierung der Overlays ggü. der 1280er-Basis
+
 const TS = Date.now();
 const EMAIL = `demo+${TS}@example.com`;
 const PASSWORD = "demoqpr12345";
@@ -40,30 +45,32 @@ if (SINGLE_AUDIO) {
 
 // ── Markup: Fortschrittsbalken (oben) + Untertitel-Band + Wasserzeichen (unten) ──
 function decorateJs(captionText, idx, total) {
+  const px = (n) => Math.round(n * S); // auf Aufnahme-Auflösung skaliert
   return `(() => {
     const C=${JSON.stringify(captionText)}, P=${((idx + 1) / total * 100).toFixed(1)};
     document.querySelectorAll('#__demo_bar,#__demo_cap,#__demo_wm').forEach(e=>e.remove());
     const bar=document.createElement('div'); bar.id='__demo_bar';
-    bar.style.cssText='position:fixed;top:0;left:0;height:4px;z-index:2147483647;width:'+P+'%;background:linear-gradient(90deg,#2ECC71,#F4C20D,#E67E22,#E74C3C);transition:width .5s ease';
+    bar.style.cssText='position:fixed;top:0;left:0;height:${px(5)}px;z-index:2147483647;width:'+P+'%;background:linear-gradient(90deg,#2ECC71,#F4C20D,#E67E22,#E74C3C);transition:width .5s ease';
     document.body.appendChild(bar);
     const cap=document.createElement('div'); cap.id='__demo_cap';
-    cap.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483647;padding:18px 28px;background:linear-gradient(0deg,rgba(26,82,118,.97),rgba(26,82,118,.80));color:#fff;font:600 23px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.28);display:flex;align-items:center;gap:14px';
-    cap.innerHTML='<span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:22px;height:22px;flex:none"><span style="background:#2ECC71;border-radius:3px"></span><span style="background:#F4C20D;border-radius:3px"></span><span style="background:#E67E22;border-radius:3px"></span><span style="background:#E74C3C;border-radius:3px"></span></span><span>'+C+'</span>';
+    cap.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483647;padding:${px(20)}px ${px(34)}px;background:linear-gradient(0deg,rgba(26,82,118,.97),rgba(26,82,118,.80));color:#fff;font:600 ${px(24)}px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.28);display:flex;align-items:center;gap:${px(16)}px';
+    cap.innerHTML='<span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:${px(2)}px;width:${px(26)}px;height:${px(26)}px;flex:none"><span style="background:#2ECC71;border-radius:${px(4)}px"></span><span style="background:#F4C20D;border-radius:${px(4)}px"></span><span style="background:#E67E22;border-radius:${px(4)}px"></span><span style="background:#E74C3C;border-radius:${px(4)}px"></span></span><span>'+C+'</span>';
     document.body.appendChild(cap);
     const wm=document.createElement('div'); wm.id='__demo_wm';
-    wm.style.cssText='position:fixed;top:14px;right:16px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.12);font:700 13px system-ui,sans-serif;color:#1A5276';
-    wm.innerHTML='<span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:1.5px;width:16px;height:16px"><span style="background:#2ECC71;border-radius:2px"></span><span style="background:#F4C20D;border-radius:2px"></span><span style="background:#E67E22;border-radius:2px"></span><span style="background:#E74C3C;border-radius:2px"></span></span>QPR-2026';
+    wm.style.cssText='position:fixed;top:${px(16)}px;right:${px(18)}px;z-index:2147483647;display:flex;align-items:center;gap:${px(8)}px;padding:${px(6)}px ${px(12)}px;border-radius:${px(9)}px;background:rgba(255,255,255,.88);box-shadow:0 2px 12px rgba(0,0,0,.14);font:700 ${px(15)}px system-ui,sans-serif;color:#1A5276';
+    wm.innerHTML='<span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:${px(2)}px;width:${px(18)}px;height:${px(18)}px"><span style="background:#2ECC71;border-radius:${px(2)}px"></span><span style="background:#F4C20D;border-radius:${px(2)}px"></span><span style="background:#E67E22;border-radius:${px(2)}px"></span><span style="background:#E74C3C;border-radius:${px(2)}px"></span></span>QPR-2026';
     document.body.appendChild(wm);
   })()`;
 }
 
 // Branded Vollbild-Karten für Intro/Outro
 function cardHtml(kind) {
-  const tile = `<span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:6px;width:104px;height:104px;margin:0 auto"><span style="background:#2ECC71;border-radius:14px"></span><span style="background:#F4C20D;border-radius:14px"></span><span style="background:#E67E22;border-radius:14px"></span><span style="background:#E74C3C;border-radius:14px"></span></span>`;
-  const wrap = (inner) => `<!doctype html><html><head><meta charset=utf-8></head><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 0%,#1f628f 0%,#1A5276 55%,#12405e 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff"><div style="text-align:center;max-width:760px;padding:0 32px">${inner}</div></body></html>`;
+  const px = (n) => Math.round(n * S);
+  const tile = `<span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:${px(6)}px;width:${px(104)}px;height:${px(104)}px;margin:0 auto"><span style="background:#2ECC71;border-radius:${px(14)}px"></span><span style="background:#F4C20D;border-radius:${px(14)}px"></span><span style="background:#E67E22;border-radius:${px(14)}px"></span><span style="background:#E74C3C;border-radius:${px(14)}px"></span></span>`;
+  const wrap = (inner) => `<!doctype html><html><head><meta charset=utf-8></head><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 0%,#1f628f 0%,#1A5276 55%,#12405e 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff"><div style="text-align:center;max-width:${px(760)}px;padding:0 ${px(32)}px">${inner}</div></body></html>`;
   if (kind === "intro")
-    return wrap(`${tile}<div style="font-size:52px;font-weight:800;letter-spacing:.5px;margin-top:28px">QPR-2026</div><div style="font-size:24px;font-weight:500;color:rgba(255,255,255,.9);margin-top:12px;line-height:1.4">Sicher in die MD-Qualitätsprüfung —<br>für ambulante Pflege- & Betreuungsdienste</div>`);
-  return wrap(`${tile}<div style="font-size:40px;font-weight:800;margin-top:26px">Jetzt kostenlos prüfen</div><div style="font-size:26px;font-weight:600;color:#9bd4ff;margin-top:14px">qpr.froehlichdienste.de</div><div style="font-size:17px;color:rgba(255,255,255,.75);margin-top:18px">14 Tage voller Zugang · ohne Kreditkarte</div>`);
+    return wrap(`${tile}<div style="font-size:${px(52)}px;font-weight:800;letter-spacing:.5px;margin-top:${px(28)}px">QPR-2026</div><div style="font-size:${px(24)}px;font-weight:500;color:rgba(255,255,255,.9);margin-top:${px(12)}px;line-height:1.4">Sicher in die MD-Qualitätsprüfung —<br>für ambulante Pflege- & Betreuungsdienste</div>`);
+  return wrap(`${tile}<div style="font-size:${px(40)}px;font-weight:800;margin-top:${px(26)}px">Jetzt kostenlos prüfen</div><div style="font-size:${px(26)}px;font-weight:600;color:#9bd4ff;margin-top:${px(14)}px">qpr.froehlichdienste.de</div><div style="font-size:${px(17)}px;color:rgba(255,255,255,.75);margin-top:${px(18)}px">14 Tage voller Zugang · ohne Kreditkarte</div>`);
 }
 
 // ── 1) Seed via API ──────────────────────────────────────────────────────────
@@ -105,10 +112,11 @@ u.verified_email_at=datetime.utcnow(); db.add(u); db.commit()"'`, { stdio: "pipe
 
 // ── 2) Aufnahme ─────────────────────────────────────────────────────────────────
 async function record(ctx) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--force-device-scale-factor=2", "--high-dpi-support=1"] });
   const context = await browser.newContext({
-    viewport: { width: 1280, height: 800 },
-    recordVideo: { dir: OUT, size: { width: 1280, height: 800 } },
+    viewport: { width: VW, height: VH },
+    deviceScaleFactor: 2,
+    recordVideo: { dir: OUT, size: { width: VW, height: VH } },
   });
   const page = await context.newPage();
   const t0 = Date.now();
