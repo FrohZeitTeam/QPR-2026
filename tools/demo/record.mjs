@@ -81,6 +81,8 @@ function cardHtml(kind) {
   const px = (n) => Math.round(n * S);
   const tile = `<span style="display:inline-grid;grid-template-columns:1fr 1fr;gap:${px(6)}px;width:${px(104)}px;height:${px(104)}px;margin:0 auto"><span style="background:#2ECC71;border-radius:${px(14)}px"></span><span style="background:#F4C20D;border-radius:${px(14)}px"></span><span style="background:#E67E22;border-radius:${px(14)}px"></span><span style="background:#E74C3C;border-radius:${px(14)}px"></span></span>`;
   const wrap = (inner) => `<!doctype html><html><head><meta charset=utf-8></head><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 0%,#1f628f 0%,#1A5276 55%,#12405e 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff"><div style="text-align:center;max-width:${px(760)}px;padding:0 ${px(32)}px">${inner}</div></body></html>`;
+  if (kind === "brand")
+    return wrap(`${tile}<div style="font-size:${px(52)}px;font-weight:800;letter-spacing:.4px;margin-top:${px(26)}px">QPR-2026</div><div style="font-size:${px(22)}px;font-weight:600;color:rgba(255,255,255,.9);margin-top:${px(10)}px">von Fröhlich Dienste</div><div style="font-size:${px(19)}px;font-weight:400;color:rgba(255,255,255,.72);margin-top:${px(14)}px;line-height:1.45">Vorbereitung auf die MD-Qualitätsprüfung —<br>für ambulante Pflege- & Betreuungsdienste</div>`);
   if (kind === "intro")
     return wrap(`${tile}<div style="font-size:${px(46)}px;font-weight:800;letter-spacing:.3px;margin-top:${px(26)}px">Ab 1. Juli 2026: A, B, C oder D</div><div style="font-size:${px(23)}px;font-weight:500;color:rgba(255,255,255,.92);margin-top:${px(14)}px;line-height:1.45">Die MD-Qualitätsprüfung wird strenger —<br>und ihre Ergebnisse werden <b style="color:#FCD34D">öffentlich</b> sichtbar.</div>`);
   return wrap(`${tile}<div style="font-size:${px(40)}px;font-weight:800;margin-top:${px(26)}px">Jetzt kostenlos prüfen</div><div style="font-size:${px(26)}px;font-weight:600;color:#9bd4ff;margin-top:${px(14)}px">qpr.froehlichdienste.de</div><div style="font-size:${px(17)}px;color:rgba(255,255,255,.75);margin-top:${px(18)}px">14 Tage voller Zugang · ohne Kreditkarte</div>`);
@@ -175,6 +177,7 @@ async function record(ctx) {
   }
 
   const actions = {
+    brand: async () => { await page.setContent(cardHtml("brand")); },
     intro: async () => { await page.setContent(cardHtml("intro")); },
     dashboard: async () => { await ensureLoggedIn(); await page.goto(BASE + "/dashboard", { waitUntil: "networkidle" }).catch(() => {}); },
     bestandsaufnahme: async () => { await page.goto(BASE + `/readiness/${ctx.ref}/bestandsaufnahme`, { waitUntil: "networkidle" }).catch(() => {}); },

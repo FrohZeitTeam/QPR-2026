@@ -1,24 +1,32 @@
 // Gemeinsame Schritt-/Narrations-Definition für Aufnahme (record.mjs),
 // Vertonung (tts*.mjs) und Mux (mux.mjs).
 //
-// Überarbeitet nach Testnutzer-Feedback: kürzer, Need/Problem zuerst (öffentliche
-// MD-Bewertung), neue Bestandsaufnahme (nicht die klassische), mit Auto-Scrollen.
+// Stand: an die final vom Kunden eingesprochene Bradford-Tonspur angepasst
+// (6 Segmente, ohne Ereignislog; narration == gesprochener Wortlaut → saubere
+// proportionale Sync bei SINGLE_AUDIO).
 
 export const BASE = process.env.DEMO_BASE || "https://qpr.froehlichdienste.de";
 
 export const STEPS = [
   {
+    id: "brand",
+    caption: "QPR-2026 — von Fröhlich Dienste",
+    narration:
+      "Fröhlich Dienste macht ambulante Pflege- und Betreuungsdienste fit für die neue Qualitätsprüfung des Medizinischen Dienstes.",
+    scroll: false,
+  },
+  {
     id: "intro",
     caption: "Ab 1. Juli 2026: Die MD-Prüfung wird strenger — und öffentlich",
     narration:
-      "Ab Juli 2026 prüft der Medizinische Dienst strenger — mit A bis D. Und die Ergebnisse werden veröffentlicht: schlechte Bewertungen sehen Angehörige sofort online.",
+      "Ab Juli 2026 prüft der Medizinische Dienst strenger — mit den Noten A bis D. Und die Ergebnisse werden veröffentlicht: schlechte Bewertungen sehen Angehörige sofort online.",
     scroll: false,
   },
   {
     id: "dashboard",
     caption: "QPR-2026 zeigt vorher, wo Sie stehen — eine Ampel je Qualitätsbereich",
     narration:
-      "QPR 2026 zeigt Ihnen vorher, wo Sie stehen — für jeden der fünf Qualitätsbereiche eine ehrliche Ampel auf einen Blick.",
+      "QPR 2026 zeigt Ihnen vorher, wo Sie stehen — für jeden der fünf neuen Qualitätsbereiche auf einen Blick.",
     scroll: true,
   },
   {
@@ -26,13 +34,6 @@ export const STEPS = [
     caption: "Geführte Bestandsaufnahme → sofort ein konkreter Maßnahmenplan",
     narration:
       "In der geführten Bestandsaufnahme beantworten Sie einfache Fragen, ganz ohne QM-Vorwissen. Zu jeder Lücke erhalten Sie sofort einen konkreten Maßnahmenplan mit passenden Vorlagen.",
-    scroll: true,
-  },
-  {
-    id: "ereignislog",
-    caption: "Vorfälle festhalten — pseudonym, ohne Namen",
-    narration:
-      "Stürze, Beschwerden oder besondere Vorfälle halten Sie hier mit wenigen Klicks fest — pseudonym, also ohne Namen. Nach der neuen QPR sollte das ab sofort so laufen: lückenlos und nachvollziehbar.",
     scroll: true,
   },
   {
