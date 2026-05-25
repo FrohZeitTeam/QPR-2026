@@ -385,8 +385,9 @@ class TestMappe:
 
         reader = PdfReader(io.BytesIO(resp.content))
         total = len(reader.pages)
-        # Deckblatt(1) + Checkliste(1) + 3 + 4 = 9 Seiten
-        assert total == 9, total
+        # Deckblatt(1) + Checkliste(1) + Prüfer-Item-Index (P6b, mehrseitig) + 3 + 4 Belege.
+        # Item-Index-Seitenzahl hängt vom Katalogumfang ab → strukturbewusst statt fix.
+        assert total >= 9, total
 
         # Outline vorhanden und enthält die Dokumenttitel.
         assert len(reader.outline) > 0, "kein PDF-Lesezeichen erzeugt"
@@ -414,7 +415,11 @@ class TestMappe:
             it for it in _outline_leaves(reader.outline) if it.title == "Risikoanalyse"
         )
         risiko_page = reader.get_destination_page_number(risiko) + 1
-        assert f"S. {risiko_page}" in (reader.pages[0].extract_text() or "")
+        # Die Startseite muss in der Vor-Matter (Deckblatt-TOC + Prüfer-Item-Index, P6a/b)
+        # genau so genannt sein wie das Outline-Ziel — egal auf welcher Vor-Seite
+        # (das Coverage-Deckblatt kann mehrseitig sein). Scannt alle Seiten VOR dem Beleg.
+        front = "".join((reader.pages[p].extract_text() or "") for p in range(risiko_page - 1))
+        assert f"S. {risiko_page}" in front, f"TOC/Index nennt Startseite S.{risiko_page} nicht"
 
 
 def _outline_leaves(items):
