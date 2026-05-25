@@ -69,24 +69,29 @@ export default function EreignissePage() {
         }
       />
 
-      {/* ── Rechtspflicht-Begründung ─────────────────────────────────────────── */}
-      <Alert tone="info" title="Warum dieser Log Pflicht ist">
-        Das Erfassen und Nachverfolgen kritischer Ereignisse ist keine Kür, sondern{" "}
-        <span className="font-semibold">gesetzliche Pflicht</span>: Pflege- und
-        Betreuungsdienste müssen ein internes Qualitätsmanagement mit
-        Fehler-, Beschwerde- und Risikomanagement führen (§§ 112–113 SGB XI).
-        Hinzu kommen Melde- und Schutzpflichten bei Gewalt, Vernachlässigung und
-        besonderen Vorkommnissen sowie die Sturz- und Dekubitusprophylaxe nach den
-        Expertenstandards (§ 113a SGB XI). Ein lückenlos geführter Ereignislog ist in
-        der MD-Prüfung ein zentraler Nachweis dafür, dass Ihr Dienst Risiken
-        proaktiv steuert — fehlende Einträge wirken wie fehlende Prozesse.
-      </Alert>
-
-      {/* ── Datenschutz-Hinweis (permanent visible) ──────────────────────────── */}
-      <Alert tone="warning" title="Datenschutz">
-        Bitte in keinem Freitextfeld Klarnamen, Geburtsdaten oder andere personenbezogene Daten
-        eintragen. Verwenden Sie ausschließlich Pseudonyme oder interne Kürzel.
-      </Alert>
+      {/* ── Kompakte Hinweis-Pills (Design-Refresh #116) + ausklappbares „Warum?" ── */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-petrol-200 bg-petrol-50 px-2.5 py-1 text-xs font-medium text-petrol-700">
+          § Pflicht nach §§ 112–113 SGB XI — lückenloser Log ist MD-Nachweis
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800">
+          🔒 Nur Pseudonyme, keine Klarnamen
+        </span>
+        <details className="group">
+          <summary className="cursor-pointer list-none text-xs font-semibold text-petrol-700 hover:underline">
+            Warum? Details ansehen →
+          </summary>
+          <div className="mt-2 rounded-lg border border-gray-200 bg-white p-3 text-xs leading-relaxed text-gray-600">
+            Pflege- und Betreuungsdienste müssen ein internes Qualitätsmanagement mit Fehler-,
+            Beschwerde- und Risikomanagement führen (§§ 112–113 SGB XI). Hinzu kommen Melde- und
+            Schutzpflichten bei Gewalt, Vernachlässigung und besonderen Vorkommnissen sowie die
+            Sturz- und Dekubitusprophylaxe nach den Expertenstandards (§ 113a SGB XI). Ein lückenlos
+            geführter Ereignislog ist in der MD-Prüfung ein zentraler Nachweis dafür, dass Ihr Dienst
+            Risiken proaktiv steuert — fehlende Einträge wirken wie fehlende Prozesse. Bitte in keinem
+            Freitextfeld Klarnamen, Geburtsdaten oder andere personenbezogene Daten eintragen.
+          </div>
+        </details>
+      </div>
 
       {/* ── Stats bar ─────────────────────────────────────────────────────────── */}
       {!loading && events.length > 0 && (
