@@ -1,0 +1,134 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<style>
+  :root{--petrol-900:#0E3A4F;--petrol-700:#1A5276;--petrol-500:#1F6E9C;--petrol-050:#EBF5FB;
+    --a:#1E8449;--b:#B7950B;--c:#CA6F1E;--d:#A93226;--ink:#1C1C1E;--ink2:#5b6470;--line:#E3E8EE;
+    --font:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif}
+  *{box-sizing:border-box;margin:0}body{font-family:var(--font);background:#F6F8FB;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .banner{max-width:1180px;margin:0 auto;padding:10px 24px}
+  .ph-note{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;border-radius:10px;padding:8px 14px;font-size:.82rem;font-weight:600}
+  .wrap{max-width:1180px;margin:0 auto;padding:8px 24px 28px;display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+  h1{font-size:1.5rem;font-weight:800;color:var(--petrol-900);margin-bottom:4px}
+  .sub{color:var(--ink2);font-size:.95rem;margin-bottom:18px}
+  .qb-head{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,var(--petrol-050),#fff);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:6px 0 12px}
+  .qb-ico{width:40px;height:40px;border-radius:11px;background:var(--petrol-700);display:grid;place-items:center;flex:0 0 auto}
+  .qb-head b{color:var(--petrol-900);font-size:1.02rem}.qb-head span{display:block;color:var(--ink2);font-size:.82rem}
+  /* Platzhalter-Skelett (klar als Dummy erkennbar, KEINE echten Fragen) */
+  .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .skl{background:#e9eef4;border-radius:6px;height:12px}
+  .q .qline{height:13px;width:78%;margin-bottom:14px;background:#dfe6ee;border-radius:6px}
+  .opt{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f1f4f8}
+  .opt:first-of-type{border-top:0}.radio{width:16px;height:16px;border-radius:50%;border:2px solid #c7ccd4;flex:0 0 auto}
+  .radio.on{border-color:var(--petrol-700);background:radial-gradient(circle,var(--petrol-700) 42%,#fff 46%)}
+  .optbar{height:10px;border-radius:5px;background:#eef2f7}
+  /* rechte Spalte */
+  .right{position:sticky;top:20px;display:flex;flex-direction:column;gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(14,58,79,.04)}
+  .card h2{font-size:1rem;font-weight:800;color:#1c1c1e;margin-bottom:14px}
+  .ring{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .ring .big{font-size:2rem;font-weight:800;color:var(--petrol-700);line-height:1}
+  .amp{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:.86rem;border-top:1px solid #f1f4f8}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:7px}
+  .tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px}
+  .illu-card{background:linear-gradient(180deg,#fff, var(--petrol-050));border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .illu-card p{font-size:.9rem;color:var(--petrol-900);font-weight:600;margin-top:8px}
+  .illu-card small{display:block;color:var(--ink2);font-size:.8rem;margin-top:3px;font-weight:400}
+  .grow-note{display:inline-block;margin-top:10px;font-size:.72rem;font-weight:700;color:var(--a);background:#E9F7EF;border:1px solid #bfe3cd;border-radius:100px;padding:3px 10px}
+  .tipp{display:flex;gap:12px;align-items:center;background:#fff;border:1px dashed #aed6f1;border-radius:14px;padding:14px}
+  .tipp p{font-size:.84rem;color:var(--ink2)}.tipp b{color:var(--petrol-700)}
+  .figcorner{display:flex;justify-content:center;opacity:.9;padding-top:4px}
+  .grow-row{display:flex;justify-content:center;gap:22px;margin-top:6px}
+  .grow-row figure{text-align:center}.grow-row figcaption{font-size:.66rem;color:var(--ink2);margin-top:2px}
+</style></head>
+<body>
+<div class="banner"><div class="ph-note">⚠︎ Layout-Mockup — Fragen &amp; Antworten links sind reine Platzhalter (keine echten QPR-Fragen). Es geht nur um die rechte Spalte: Illustrationen im freien Platz unter „Ihre Auswertung".</div></div>
+<div class="wrap">
+  <!-- LINKS: Platzhalter-Fragenliste (Skelett) -->
+  <div>
+    <h1>Readiness-Check</h1>
+    <div class="sub">Beantworten Sie die Fragen in Ihrem Tempo — Ihre Auswertung rechts aktualisiert sich automatisch.</div>
+
+    <div class="qb-head">
+      <span class="qb-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+      <div><b>QB1 · Pflege &amp; Versorgung</b><span>Das meiste hiervon haben Sie im Griff — los geht's.</span></div>
+    </div>
+
+    <!-- 6 Skelett-Karten als Platzhalter -->
+    <div class="q"><div class="qline"></div>
+      <div class="opt"><span class="radio on"></span><span class="optbar" style="width:46%"></span></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:38%"></span></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:22%"></span></div></div>
+    <div class="q"><div class="qline" style="width:66%"></div>
+      <div class="opt"><span class="radio on"></span><span class="optbar" style="width:42%"></span></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:30%"></span></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:20%"></span></div></div>
+    <div class="q"><div class="qline" style="width:82%"></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:48%"></span></div>
+      <div class="opt"><span class="radio on"></span><span class="optbar" style="width:28%"></span></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:18%"></span></div></div>
+    <div class="q"><div class="qline" style="width:72%"></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:40%"></span></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:34%"></span></div>
+      <div class="opt"><span class="radio on"></span><span class="optbar" style="width:24%"></span></div></div>
+    <div class="q"><div class="qline" style="width:60%"></div>
+      <div class="opt"><span class="radio on"></span><span class="optbar" style="width:36%"></span></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:30%"></span></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:20%"></span></div></div>
+    <div class="q"><div class="qline" style="width:75%"></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:44%"></span></div>
+      <div class="opt"><span class="radio on"></span><span class="optbar" style="width:26%"></span></div>
+      <div class="opt"><span class="radio"></span><span class="optbar" style="width:18%"></span></div></div>
+  </div>
+
+  <!-- RECHTS: Auswertung + Illustrationen im freien Platz -->
+  <div class="right">
+    <div class="card">
+      <h2>Ihre Auswertung</h2>
+      <div class="ring"><span class="big">62%</span><div><div style="font-weight:700;color:var(--a)">Auf gutem Weg</div><small style="color:var(--ink2)">Bearbeitungsstand QB1</small></div></div>
+      <div class="amp"><span><span class="dot" style="background:var(--a)"></span>QB1 Pflege &amp; Versorgung</span><span class="tag" style="background:#E9F7EF;color:var(--a)">grün</span></div>
+      <div class="amp"><span><span class="dot" style="background:var(--b)"></span>QB2 Vereinbarte Leistungen</span><span class="tag" style="background:#FEF9E7;color:var(--b)">gelb</span></div>
+      <div class="amp"><span><span class="dot" style="background:#dfe5ec"></span>QB3 Ärztl. verordnet</span><span class="tag" style="background:#f1f4f8;color:#8e8e93">offen</span></div>
+    </div>
+
+    <!-- Freier Platz: Ruhe-Illustration, die mit dem Fortschritt WÄCHST -->
+    <div class="illu-card">
+      <svg width="150" height="120" viewBox="0 0 150 120" fill="none" aria-hidden="true">
+        <ellipse cx="75" cy="108" rx="52" ry="7" fill="#1A5276" opacity="0.08"/>
+        <!-- Topf -->
+        <path d="M58 100 H92 L88 114 H62 Z" fill="#1A5276"/>
+        <!-- Pflanze: Wuchshöhe = Bearbeitungsstand (hier 62%) -->
+        <path d="M75 100 C61 90 57 70 61 56 C71 64 77 80 75 100Z" fill="#1E8449" opacity=".9"/>
+        <path d="M75 100 C89 88 95 68 91 54 C80 64 73 82 75 100Z" fill="#2ECC71" opacity=".9"/>
+        <path d="M75 102 C73 84 74 68 78 54" stroke="#1A5276" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p>Sie machen das großartig.</p>
+      <small>62 % geschafft — der Rest geht in Ihrem Tempo.</small>
+      <span class="grow-note">🌱 wächst mit Ihrem Bearbeitungsstand</span>
+      <div class="grow-row">
+        <figure><svg width="34" height="40" viewBox="0 0 60 80"><path d="M22 70h16l-3 8H25z" fill="#1A5276"/><path d="M30 70c-1-6 0-10 1-13" stroke="#1A5276" stroke-width="2"/><circle cx="30" cy="52" r="6" fill="#2ECC71"/></svg><figcaption>10 %</figcaption></figure>
+        <figure><svg width="34" height="40" viewBox="0 0 60 80"><path d="M22 70h16l-3 8H25z" fill="#1A5276"/><path d="M30 70c-1-12 0-18 2-24" stroke="#1A5276" stroke-width="2"/><path d="M30 50c-9-5-12-13-10-18 6 3 10 9 10 18z" fill="#2ECC71"/></svg><figcaption>50 %</figcaption></figure>
+        <figure><svg width="34" height="40" viewBox="0 0 60 80"><path d="M22 70h16l-3 8H25z" fill="#1A5276"/><path d="M30 70c-1-18 0-28 3-38" stroke="#1A5276" stroke-width="2"/><path d="M30 36c-10-6-13-15-11-20 7 3 11 10 11 20z" fill="#1E8449"/><path d="M30 36c10-6 13-15 11-20-7 3-11 10-11 20z" fill="#2ECC71"/></svg><figcaption>100 %</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tipp">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="20" r="13" fill="#FEF3C7" stroke="#FCD34D" stroke-width="2"/>
+        <path d="M20 32h8M21 36h6" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 12v4M24 24l-3-4h6l-3 4" stroke="#92400E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p><b>Tipp:</b> Antworten werden automatisch gespeichert — Sie können jederzeit pausieren.</p>
+    </div>
+
+    <div class="figcorner">
+      <svg width="170" height="110" viewBox="0 0 170 110" fill="none" aria-hidden="true">
+        <rect x="20" y="78" width="130" height="10" rx="3" fill="#1A5276" opacity=".15"/>
+        <circle cx="62" cy="40" r="14" fill="#1F6E9C"/>
+        <path d="M44 78c0-12 8-20 18-20s18 8 18 20Z" fill="#2471A3"/>
+        <rect x="92" y="50" width="40" height="28" rx="3" fill="#fff" stroke="#1A5276" stroke-width="2"/>
+        <path d="M99 60h26M99 66h20" stroke="#1A5276" stroke-width="2" stroke-linecap="round"/>
+        <path d="M101 71l4 4 7-7" stroke="#1E8449" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+</body></html>
