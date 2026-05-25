@@ -313,6 +313,144 @@ def build_gaps(
     }
 
 
+# ─── P2: objektive Bereitschaft + Maßnahmenplan (Engine-Verdrahtung) ─────────
+
+
+def _pruefteil_for(db: Session, org_id: int) -> str:
+    from app.repositories.organization_repository import get_organization_by_id
+    org = get_organization_by_id(db, org_id)
+    return getattr(org, "pruefteil", "1a") or "1a"
+
+
+def _intake_by_item(db: Session, org_id: int, assessment) -> dict[int, list]:
+    """Normalisiert intake_responses → IntakeQuestionAnswer je item_id (P2 §6.3).
+
+    Robust: liefert {} wenn das intake-Schema (P4) noch nicht migriert ist oder
+    keine Antworten existieren — dann greift der Legacy-Pfad.
+    """
+    from app.services import readiness_engine as eng
+    try:
+        from app.repositories import intake_repository
+    except Exception:  # pragma: no cover — intake noch nicht vorhanden
+        return {}
+
+    # Items des Assessment-Baums.
+    tree = checklist_repository.get_tree(db, assessment.version_id)
+    item_ids = [it.id for asp in tree for it in asp._items]
+    try:
+        questions = intake_repository.list_questions_for_items(db, item_ids)
+        if not questions:
+            return {}
+        q_by_id = {q.id: q for q in questions}
+        q_ids = [q.id for q in questions]
+        options = intake_repository.list_options_for_questions(db, q_ids)
+        opt_signal = {o.id: getattr(o, "signal", None) for o in options}
+        actions = intake_repository.list_actions_for_options(db, [o.id for o in options])
+        actions_by_opt: dict[int, list] = {}
+        for a in actions:
+            actions_by_opt.setdefault(a.option_id, []).append(a)
+        responses = intake_repository.list_responses(db, org_id, assessment.id)
+    except Exception:  # pragma: no cover
+        return {}
+
+    out: dict[int, list] = {}
+    for r in responses:
+        q = q_by_id.get(r.question_id)
+        if q is None:
+            continue
+        sigs = tuple(
+            opt_signal.get(oid) for oid in (r.selected_option_ids or [])
+            if opt_signal.get(oid)
+        )
+        chosen_actions: list[tuple[str, str]] = []
+        for oid in (r.selected_option_ids or []):
+            for a in actions_by_opt.get(oid, []):
+                chosen_actions.append((a.action_kind, a.target))
+        answer = eng.IntakeQuestionAnswer(
+            question_key=getattr(q, "question_key", ""),
+            input_kind=getattr(q, "input_kind", "single") or "single",
+            option_signals=sigs,
+            freetext_present=bool(r.freetext and r.freetext.strip()),
+            chosen_actions=tuple(chosen_actions),
+        )
+        out.setdefault(q.item_id, []).append(answer)
+    return out
+
+
+def build_readiness(db: Session, org_id: int, assessment_id: int) -> dict | None:
+    """Objektive Bereitschaft (P2 §5.1) — reine Engine über build_facts.
+
+    Gibt das additive ``readiness``-Dict zurück (oder None bei unbekanntem
+    Assessment). Schreibt NICHTS.
+    """
+    from app.services import facts_service, readiness_engine as eng
+
+    assessment = readiness_repository.get_assessment(db, org_id, assessment_id)
+    if assessment is None:
+        return None
+    pruefteil = _pruefteil_for(db, org_id)
+    catalog_tree = checklist_repository.get_tree(db, assessment.version_id)
+    facts = facts_service.build_facts(db, org_id)
+    answers = readiness_repository.list_answers(db, org_id, assessment_id)
+    legacy_by_item = {a.item_id: a.status for a in answers}
+    intake_by_item = _intake_by_item(db, org_id, assessment)
+
+    result = eng.derive(
+        catalog_tree, facts, intake_by_item, legacy_by_item, pruefteil=pruefteil
+    )
+    return result.readiness
+
+
+def build_plan(db: Session, org_id: int, assessment_id: int) -> dict | None:
+    """Maßnahmenplan (P2 §5.2, Nachfolger build_gaps) — reine Engine.
+
+    Liefert {assessment_id, staerken, todos_by_qb, total_todos} oder None.
+    """
+    from app.services import facts_service, readiness_engine as eng
+
+    assessment = readiness_repository.get_assessment(db, org_id, assessment_id)
+    if assessment is None:
+        return None
+    pruefteil = _pruefteil_for(db, org_id)
+    catalog_tree = checklist_repository.get_tree(db, assessment.version_id)
+    facts = facts_service.build_facts(db, org_id)
+    answers = readiness_repository.list_answers(db, org_id, assessment_id)
+    legacy_by_item = {a.item_id: a.status for a in answers}
+    intake_by_item = _intake_by_item(db, org_id, assessment)
+
+    plan = eng.build_action_plan(
+        catalog_tree, facts, intake_by_item, legacy_by_item, pruefteil=pruefteil
+    )
+    return {
+        "assessment_id": assessment_id,
+        "staerken": [
+            {
+                "item_code": s.item_code,
+                "qb_key": s.qb_key,
+                "titel": s.titel,
+                "beleg": {"kind": s.beleg_kind} if s.beleg_kind else None,
+            }
+            for s in plan.staerken
+        ],
+        "todos_by_qb": {
+            qb: [
+                {
+                    "item_code": t.item_code,
+                    "qb_key": t.qb_key,
+                    "titel": t.titel,
+                    "warum": t.warum,
+                    "aktion": {"typ": t.aktion[0], "target": t.aktion[1]} if t.aktion else None,
+                    "prioritaet": t.prioritaet,
+                    "severe": t.severe,
+                }
+                for t in todos
+            ]
+            for qb, todos in plan.todos_by_qb.items()
+        },
+        "total_todos": plan.total_todos,
+    }
+
+
 # ─── Mutation-Helpers mit Audit ──────────────────────────────────────────────
 
 
