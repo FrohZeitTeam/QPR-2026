@@ -158,6 +158,78 @@ def onboard(
     return {"user": UserResponse.model_validate(new_user)}
 
 
+class OrgOnboardGoogleRequest(BaseModel):
+    credential: str = Field(min_length=1)
+    org_name: str = Field(min_length=1, max_length=200)
+    pruefteil: Literal["1a", "1b"]
+    phone: str | None = Field(default=None, max_length=32)
+    ik_number: str | None = Field(default=None, max_length=20)
+    street: str | None = Field(default=None, max_length=255)
+    postal_code: str | None = Field(default=None, max_length=10)
+    city: str | None = Field(default=None, max_length=120)
+
+
+@router.post("/onboard-google", status_code=status.HTTP_201_CREATED)
+@limiter.limit(settings.login_rate_limit)
+def onboard_google(
+    request: Request,
+    payload: OrgOnboardGoogleRequest,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    """Registrierung mit „Mit Google fortfahren": Org anlegen, Inhaber ohne
+    Passwort (Login per Google), E-Mail durch Google bereits bestätigt.
+
+    Identität (E-Mail/Name) kommt aus dem verifizierten ID-Token — NICHT aus dem
+    Request, damit sie nicht manipulierbar ist. Org-Daten + Rechts-Zustimmung
+    (AGB/AVV/Datenschutz) stammen aus dem Formular.
+    """
+    from app.services import google_auth_service
+
+    ua, ip, device = _req_meta(request)
+    claims = google_auth_service.verify_id_token(payload.credential)
+    identity = google_auth_service.identity_from_claims(claims)
+
+    result = org_service.onboard_organization(
+        db,
+        org_name=payload.org_name,
+        pruefteil=payload.pruefteil,
+        email=identity["email"],
+        password=None,
+        first_name=identity["first_name"],
+        last_name=identity["last_name"],
+        phone=payload.phone,
+        ik_number=payload.ik_number,
+        street=payload.street,
+        postal_code=payload.postal_code,
+        city=payload.city,
+        user_agent=ua,
+        ip_address=ip,
+        device_name=device,
+        auth_provider="google",
+        google_sub=identity.get("sub"),
+    )
+    _set_cookies(response, result["access_token"], result["refresh_token"])
+
+    org = result["org"]
+    new_user = result["user"]
+    for doc_type, get_ver in _DOC_TYPE_TO_CURRENT_VERSION.items():
+        try:
+            record_agreement(
+                db,
+                org_id=org.id,
+                doc_type=doc_type,
+                version=get_ver(),
+                accepted_by_user_id=new_user.id,
+                ip_address=ip,
+                user_agent=ua,
+            )
+        except Exception:  # pragma: no cover — Protokollierung darf Onboarding nicht brechen
+            pass
+
+    return {"user": UserResponse.model_validate(new_user)}
+
+
 @router.get("", response_model=OrgResponse)
 def get_org(
     ctx: CurrentContext = Depends(get_current_context),

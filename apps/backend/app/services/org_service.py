@@ -86,7 +86,7 @@ def onboard_organization(
     org_name: str,
     pruefteil: str,
     email: str,
-    password: str,
+    password: str | None,
     first_name: str,
     last_name: str,
     phone: str | None = None,
@@ -97,18 +97,32 @@ def onboard_organization(
     user_agent: str | None = None,
     ip_address: str | None = None,
     device_name: str | None = None,
+    auth_provider: str = "password",
+    google_sub: str | None = None,
 ) -> dict:
     """Legt eine neue Organisation und ihren ersten Inhaber an.
 
-    Atomar: bei Email-Kollision → 409.
+    Atomar: bei Email-Kollision → 409. Bei auth_provider='google' wird KEIN
+    Passwort gesetzt (Login per Google-ID-Token) und die E-Mail gilt sofort als
+    bestätigt (Google liefert email_verified). Sonst Passwort-Konto wie bisher.
     """
-    password_policy.validate(password)
+    is_google = auth_provider == "google"
+    if is_google:
+        password_hash = None
+        verified_email_at = datetime.utcnow()
+    else:
+        if not password:
+            raise HTTPException(status_code=422, detail="Passwort erforderlich")
+        password_policy.validate(password)
+        password_hash = hash_password(password)
+        verified_email_at = None
 
     # Verhindert verwaiste „Ghost-Orgs"/Account-Squatting: eine global bereits
     # vergebene E-Mail kann keine zweite Organisation anlegen (sonst wäre der
     # neue Account per Login nie erreichbar).
     if get_user_by_email_global(db, email) is not None:
-        hash_password(password)  # Timing-Equalization
+        if not is_google:
+            hash_password(password)  # Timing-Equalization
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="E-Mail-Adresse ist bereits registriert",
@@ -130,11 +144,14 @@ def onboard_organization(
             db,
             org_id=org.id,
             email=email,
-            password_hash=hash_password(password),
+            password_hash=password_hash,
             first_name=first_name,
             last_name=last_name,
             role="inhaber",
             phone=phone,
+            auth_provider=auth_provider,
+            google_sub=google_sub,
+            verified_email_at=verified_email_at,
         )
     except IntegrityError:
         db.rollback()

@@ -45,6 +45,16 @@ class Settings(BaseSettings):
     def email_enabled(self) -> bool:
         return bool(self.smtp_host and self.smtp_user and self.smtp_password)
 
+    # Google-Login (Sign in with Google / Identity Services). Nur die OAuth-
+    # Client-ID nötig (reiner ID-Token-Flow, kein Client-Secret). Leer =
+    # deaktiviert → Backend lehnt /auth/google mit 503 ab, Frontend zeigt keinen
+    # Google-Button. Die Client-ID ist öffentlich (steht ohnehin im Browser-Code).
+    google_oauth_client_id: str = ""
+
+    @property
+    def google_oauth_enabled(self) -> bool:
+        return bool(self.google_oauth_client_id)
+
     # Billing (Stripe). Ein Tarif: 80 €/Monat, 24 Monate Mindestlaufzeit.
     # Leer = Billing deaktiviert (UI zeigt „Kontakt aufnehmen", keine Checkout-Calls).
     stripe_secret_key: str = ""

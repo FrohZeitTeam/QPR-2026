@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import type { Pruefteil } from "@/lib/types";
 import { Card, CardBody, Button, Input, Alert, BrandMark } from "@/components/ui";
+import { GoogleButton } from "@/components/auth/GoogleButton";
 import { cn } from "@/lib/cn";
 
 const PRUEFTEIL_OPTIONS: {
@@ -28,10 +29,16 @@ const PRUEFTEIL_OPTIONS: {
 ];
 
 export default function OnboardingPage() {
-  const { onboard } = useAuth();
+  const { onboard, onboardWithGoogle, loginWithGoogle } = useAuth();
   const router = useRouter();
 
   const [step, setStep] = useState<1 | 2>(1);
+
+  // Google-Registrierung: Identität + ID-Token kommen entweder vom Login-Handoff
+  // (?google=1 + sessionStorage) oder vom Google-Button auf Schritt 2. Im
+  // Google-Modus entfällt das Passwort; die E-Mail ist fix (aus dem Token).
+  const [googleMode, setGoogleMode] = useState(false);
+  const [googleCredential, setGoogleCredential] = useState<string | null>(null);
 
   // Step 1: Org
   const [orgName, setOrgName] = useState("");
@@ -55,6 +62,57 @@ export default function OnboardingPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  // Handoff vom Login: dort hat sich der/die Nutzer:in via Google angemeldet,
+  // hatte aber noch kein Konto → Identität + Token aus sessionStorage übernehmen.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("google") !== "1") return;
+    const raw = sessionStorage.getItem("qpr_google_onboard");
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw) as {
+        credential: string;
+        email: string;
+        first_name: string;
+        last_name: string;
+      };
+      setGoogleMode(true);
+      setGoogleCredential(data.credential);
+      setEmail(data.email);
+      setFirstName(data.first_name);
+      setLastName(data.last_name);
+    } catch {
+      /* ignorieren — Nutzer kann normal fortfahren */
+    }
+  }, []);
+
+  function enterGoogleMode(credential: string, identity: { email: string; first_name: string; last_name: string }) {
+    setGoogleMode(true);
+    setGoogleCredential(credential);
+    setEmail(identity.email);
+    setFirstName(identity.first_name);
+    setLastName(identity.last_name);
+    setError(null);
+  }
+
+  // Google-Button auf Schritt 2: holt über /auth/google die verifizierte Identität.
+  // Existiert bereits ein Konto → direkt eingeloggt (zum Dashboard); sonst → in den
+  // Google-Modus wechseln und mit den Org-Daten registrieren.
+  async function handleGoogleSignup(credential: string) {
+    setError(null);
+    try {
+      const identity = await loginWithGoogle(credential);
+      if (identity) {
+        enterGoogleMode(credential, identity);
+      } else {
+        router.replace("/dashboard");
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Google-Anmeldung fehlgeschlagen.");
+    }
+  }
+
   function handleNextStep(e: React.FormEvent) {
     e.preventDefault();
     setStep(2);
@@ -65,19 +123,33 @@ export default function OnboardingPage() {
     setError(null);
     setLoading(true);
     try {
-      await onboard({
-        org_name: orgName,
-        pruefteil,
-        email,
-        password,
-        first_name: firstName,
-        last_name: lastName,
-        phone: phone || null,
-        ik_number: ikNumber.trim() || null,
-        street: street.trim() || null,
-        postal_code: postalCode.trim() || null,
-        city: city.trim() || null,
-      });
+      if (googleMode && googleCredential) {
+        await onboardWithGoogle({
+          credential: googleCredential,
+          org_name: orgName,
+          pruefteil,
+          phone: phone || null,
+          ik_number: ikNumber.trim() || null,
+          street: street.trim() || null,
+          postal_code: postalCode.trim() || null,
+          city: city.trim() || null,
+        });
+        sessionStorage.removeItem("qpr_google_onboard");
+      } else {
+        await onboard({
+          org_name: orgName,
+          pruefteil,
+          email,
+          password,
+          first_name: firstName,
+          last_name: lastName,
+          phone: phone || null,
+          ik_number: ikNumber.trim() || null,
+          street: street.trim() || null,
+          postal_code: postalCode.trim() || null,
+          city: city.trim() || null,
+        });
+      }
       // Multi-Intent von der Marketing-Seite (?plan=multi) durchreichen → Konto/Billing
       // hebt den Multi-Zugang hervor; Einzel-/kein Plan → wie bisher zum Dashboard.
       const plan = new URLSearchParams(window.location.search).get("plan");
@@ -234,6 +306,24 @@ export default function OnboardingPage() {
           {/* Schritt 2: Konto */}
           {step === 2 && (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {googleMode ? (
+                <div className="flex items-center gap-2 rounded-lg bg-petrol-50 border border-petrol-100 px-3 py-2.5 text-sm text-petrol-800">
+                  <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.26 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06L5.84 9.9C6.71 7.31 9.14 5.38 12 5.38z"/>
+                  </svg>
+                  Mit Google angemeldet als <strong>{email}</strong>
+                </div>
+              ) : (
+                <GoogleButton
+                  text="signup_with"
+                  onCredential={handleGoogleSignup}
+                  onError={(m) => setError(m)}
+                />
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input
                   label="Vorname"
@@ -255,25 +345,29 @@ export default function OnboardingPage() {
 
               <Input
                 label="E-Mail-Adresse"
+                hint={googleMode ? "über Ihr Google-Konto bestätigt" : undefined}
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                readOnly={googleMode}
                 autoComplete="email"
                 placeholder="ihre@email.de"
               />
 
-              <Input
-                label="Passwort"
-                hint="mind. 10 Zeichen"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                minLength={10}
-                maxLength={128}
-                autoComplete="new-password"
-              />
+              {!googleMode && (
+                <Input
+                  label="Passwort"
+                  hint="mind. 10 Zeichen"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={10}
+                  maxLength={128}
+                  autoComplete="new-password"
+                />
+              )}
 
               <Input
                 label="Telefon"
@@ -350,7 +444,7 @@ export default function OnboardingPage() {
                   Zurück
                 </Button>
                 <Button type="submit" fullWidth loading={loading} disabled={!agbAccepted || !avvAccepted}>
-                  {loading ? "Wird registriert …" : "Konto erstellen"}
+                  {loading ? "Wird registriert …" : googleMode ? "Mit Google registrieren" : "Konto erstellen"}
                 </Button>
               </div>
             </form>

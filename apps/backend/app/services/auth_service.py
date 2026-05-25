@@ -165,6 +165,16 @@ def login_user(
             ),
         )
 
+    # Reines Google-Konto (kein Passwort gesetzt) → Passwort-Login nicht möglich.
+    if not user.password_hash:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=(
+                "Dieses Konto wurde mit Google angelegt. Bitte über „Mit Google "
+                "anmelden“ einloggen oder per „Passwort vergessen“ ein Passwort setzen."
+            ),
+        )
+
     if not verify_password(password, user.password_hash):
         _register_failed_login(db, user, ip_address=ip_address, user_agent=user_agent)
         raise _GENERIC_LOGIN_FAIL
@@ -191,6 +201,65 @@ def login_user(
         entity_id=user.id,
         ip_address=ip_address,
         user_agent=user_agent,
+    )
+    return {
+        "user": user,
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+    }
+
+
+def login_with_google(
+    db: Session,
+    *,
+    identity: dict,
+    user_agent: str | None,
+    ip_address: str | None,
+    device_name: str | None,
+) -> dict:
+    """Login per verifiziertem Google-ID-Token.
+
+    `identity` stammt aus google_auth_service (E-Mail bereits von Google bestätigt).
+    Existiert kein Konto → {"needs_onboarding": True} (Registrierung über Org-Onboarding).
+    Existiert eines → Session ausstellen; verknüpft google_sub bei Erstanmeldung
+    (Account-Linking für Bestands-Passwortkonten mit gleicher, bestätigter E-Mail).
+    """
+    email = identity["email"]
+    user = get_user_by_email_global(db, email)
+    if user is None:
+        return {"needs_onboarding": True, "identity": identity}
+    if user.deleted_at is not None or not user.is_active:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Konto ist deaktiviert.")
+
+    # google_sub bei Erstanmeldung verknüpfen; E-Mail gilt durch Google als bestätigt.
+    changed = False
+    if not user.google_sub and identity.get("sub"):
+        user.google_sub = identity["sub"]
+        changed = True
+    if user.verified_email_at is None:
+        user.verified_email_at = datetime.utcnow()
+        changed = True
+    if user.failed_login_attempts or user.locked_until:
+        user.failed_login_attempts = 0
+        user.locked_until = None
+        changed = True
+    if changed:
+        db.add(user)
+        db.commit()
+
+    access_token, refresh_token = _issue_session(
+        db, user=user, user_agent=user_agent, ip_address=ip_address, device_name=device_name
+    )
+    audit_repository.append(
+        db,
+        user_id=user.id,
+        org_id=user.org_id,
+        action="user.login",
+        entity_type="user",
+        entity_id=user.id,
+        ip_address=ip_address,
+        user_agent=user_agent,
+        payload={"provider": "google"},
     )
     return {
         "user": user,

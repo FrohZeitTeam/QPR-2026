@@ -8,7 +8,7 @@ import React, {
   useState,
 } from "react";
 import { apiFetch } from "./api";
-import type { User, OrgOnboardRequest } from "./types";
+import type { User, OrgOnboardRequest, Pruefteil } from "./types";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -17,15 +17,41 @@ interface AuthState {
   loading: boolean;
 }
 
+/** Identität aus einem verifizierten Google-ID-Token (für das Onboarding). */
+export interface GoogleIdentity {
+  email: string;
+  first_name: string;
+  last_name: string;
+}
+
+/** Org-Registrierung via Google (kein Passwort; Identität aus dem ID-Token). */
+export interface GoogleOnboardRequest {
+  credential: string;
+  org_name: string;
+  pruefteil: Pruefteil;
+  phone?: string | null;
+  ik_number?: string | null;
+  street?: string | null;
+  postal_code?: string | null;
+  city?: string | null;
+}
+
 interface AuthContextValue extends AuthState {
   /** Reload /auth/me from the server */
   refresh: () => Promise<void>;
   /** Login with email + password; sets HttpOnly cookies */
   login: (email: string, password: string) => Promise<void>;
+  /**
+   * Login per Google-ID-Token. Existiert ein Konto → eingeloggt (returns null).
+   * Existiert keines → returns die Google-Identität fürs Onboarding.
+   */
+  loginWithGoogle: (credential: string) => Promise<GoogleIdentity | null>;
   /** Logout; clears HttpOnly cookies */
   logout: () => Promise<void>;
   /** Onboard a new org + admin user */
   onboard: (data: OrgOnboardRequest) => Promise<void>;
+  /** Onboard a new org via Google (no password; org details from the form) */
+  onboardWithGoogle: (data: GoogleOnboardRequest) => Promise<void>;
 }
 
 // ─── Context ──────────────────────────────────────────────────────────────────
@@ -64,6 +90,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(data.user);
   }, []);
 
+  const loginWithGoogle = useCallback(
+    async (credential: string): Promise<GoogleIdentity | null> => {
+      const data = await apiFetch<
+        { user: User } | ({ needs_onboarding: true } & GoogleIdentity)
+      >("/auth/google", {
+        method: "POST",
+        body: JSON.stringify({ credential }),
+      });
+      if ("needs_onboarding" in data) {
+        return { email: data.email, first_name: data.first_name, last_name: data.last_name };
+      }
+      setUser(data.user);
+      return null;
+    },
+    []
+  );
+
+  const onboardWithGoogle = useCallback(async (payload: GoogleOnboardRequest) => {
+    const data = await apiFetch<{ user: User }>("/api/org/onboard-google", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    setUser(data.user);
+  }, []);
+
   const logout = useCallback(async () => {
     try {
       await apiFetch("/auth/logout", { method: "POST" });
@@ -81,7 +132,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, refresh, login, logout, onboard }}>
+    <AuthContext.Provider
+      value={{ user, loading, refresh, login, loginWithGoogle, logout, onboard, onboardWithGoogle }}
+    >
       {children}
     </AuthContext.Provider>
   );

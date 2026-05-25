@@ -17,7 +17,17 @@ class User(Base):
 
     email: Mapped[str] = mapped_column(String(255), index=True, nullable=False)
     phone: Mapped[str | None] = mapped_column(String(32), nullable=True)
-    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    # Nullable: Google-Nutzer haben kein Passwort (Login per ID-Token). Bei
+    # Passwort-Konten weiterhin gesetzt. Ein Google-Nutzer kann später per
+    # „Passwort vergessen" ein Passwort setzen (dann auch Passwort-Login möglich).
+    password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
+    # Anmeldeweg: 'password' (E-Mail+Passwort) oder 'google' (Sign in with Google).
+    auth_provider: Mapped[str] = mapped_column(
+        String(20), default="password", server_default="password", nullable=False
+    )
+    # Google-Subject (stabile Nutzer-ID aus dem ID-Token), für Verknüpfung/Audit.
+    google_sub: Mapped[str | None] = mapped_column(String(255), nullable=True, index=True)
 
     first_name: Mapped[str] = mapped_column(String(120), nullable=False)
     last_name: Mapped[str] = mapped_column(String(120), nullable=False)

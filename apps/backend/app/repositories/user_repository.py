@@ -42,11 +42,14 @@ def create_user(
     *,
     org_id: int,
     email: str,
-    password_hash: str,
+    password_hash: str | None,
     first_name: str,
     last_name: str,
     role: str,
     phone: str | None = None,
+    auth_provider: str = "password",
+    google_sub: str | None = None,
+    verified_email_at=None,
 ) -> User:
     user = User(
         org_id=org_id,
@@ -56,6 +59,9 @@ def create_user(
         last_name=last_name,
         role=role,
         phone=phone,
+        auth_provider=auth_provider,
+        google_sub=google_sub,
+        verified_email_at=verified_email_at,
     )
     db.add(user)
     db.commit()

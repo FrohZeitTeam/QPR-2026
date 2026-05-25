@@ -30,6 +30,7 @@ from app.services import password_policy
 from app.services.auth_service import (
     list_sessions_for_user,
     login_user,
+    login_with_google,
     logout_user,
     refresh_login,
     revoke_session,
@@ -96,6 +97,43 @@ def login(
     )
     _set_cookies(response, result["access_token"], result["refresh_token"])
     return {"user": result["user"]}
+
+
+class GoogleAuthRequest(BaseModel):
+    credential: str = Field(min_length=1, description="Google ID-Token (GIS)")
+
+
+@router.post("/google")
+@limiter.limit(settings.login_rate_limit)
+def google_auth(
+    request: Request,
+    payload: GoogleAuthRequest,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    """Login per „Mit Google anmelden" (Identity Services, ID-Token-Flow).
+
+    Verifiziert das ID-Token serverseitig. Existiert ein Konto → Session-Cookies
+    + {user}. Existiert keines → 200 {needs_onboarding: true, identity} (das
+    Frontend führt dann durch die Org-Registrierung mit Google).
+    """
+    from app.services import google_auth_service
+
+    ua, ip, device = _req_meta(request)
+    claims = google_auth_service.verify_id_token(payload.credential)
+    identity = google_auth_service.identity_from_claims(claims)
+    result = login_with_google(
+        db, identity=identity, user_agent=ua, ip_address=ip, device_name=device,
+    )
+    if result.get("needs_onboarding"):
+        return {
+            "needs_onboarding": True,
+            "email": identity["email"],
+            "first_name": identity["first_name"],
+            "last_name": identity["last_name"],
+        }
+    _set_cookies(response, result["access_token"], result["refresh_token"])
+    return {"user": UserResponse.model_validate(result["user"])}
 
 
 @router.post("/refresh", response_model=AuthResponse)

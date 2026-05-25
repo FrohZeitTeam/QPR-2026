@@ -5,15 +5,38 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { Card, CardBody, Button, Input, Alert } from "@/components/ui";
+import { GoogleButton } from "@/components/auth/GoogleButton";
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  async function handleGoogle(credential: string) {
+    setError(null);
+    setLoading(true);
+    try {
+      const needsOnboarding = await loginWithGoogle(credential);
+      if (needsOnboarding) {
+        // Kein Konto → mit Google zur Registrierung wechseln (Identität + Token
+        // werden für das Onboarding-Formular zwischengespeichert).
+        sessionStorage.setItem(
+          "qpr_google_onboard",
+          JSON.stringify({ credential, ...needsOnboarding })
+        );
+        router.push("/onboarding?google=1");
+        return;
+      }
+      router.replace("/dashboard");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Google-Anmeldung fehlgeschlagen.");
+      setLoading(false);
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -76,6 +99,14 @@ export default function LoginPage() {
               {loading ? "Wird angemeldet …" : "Anmelden"}
             </Button>
           </form>
+
+          <div className="mt-6">
+            <GoogleButton
+              text="signin_with"
+              onCredential={handleGoogle}
+              onError={(m) => setError(m)}
+            />
+          </div>
 
           <div className="mt-6 flex flex-col items-center gap-2 text-sm text-gray-500">
             <Link href="/forgot-password" className="text-petrol-700 hover:underline">
