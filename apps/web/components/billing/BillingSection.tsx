@@ -13,6 +13,10 @@ interface BillingStatus {
   has_subscription: boolean;
   price_eur: number;
   commitment_months: number;
+  // Multi-Zugang (#100)
+  multi_billing_enabled: boolean;
+  price_eur_multi: number;
+  is_multi: boolean;
 }
 
 const CONTACT_EMAIL = "info@froehlichdienste.de";
@@ -42,7 +46,7 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
       .finally(() => setLoading(false));
   }, []);
 
-  async function go(path: "/api/billing/checkout" | "/api/billing/portal") {
+  async function go(path: string) {
     setBusy(true);
     setError(null);
     try {
@@ -87,7 +91,9 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <h4 className="text-base font-semibold text-petrol-800">QPR-2026 Vollzugang</h4>
+              <h4 className="text-base font-semibold text-petrol-800">
+                {status?.is_multi ? "QPR-2026 Multi-Zugang" : "QPR-2026 Vollzugang"}
+              </h4>
               {active ? (
                 <Badge tone="green" dot>Aktiv</Badge>
               ) : status?.has_subscription ? (
@@ -97,7 +103,11 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
               )}
             </div>
             <p className="mt-1 text-sm text-gray-600">
-              Voller Funktionsumfang. <strong>{status?.price_eur ?? 80} € / Monat</strong> (netto),
+              {status?.is_multi ? (
+                <>Mehrere Standorte unter einem Zugang. <strong>{status?.price_eur_multi ?? 199} € / Monat</strong> (netto),</>
+              ) : (
+                <>Voller Funktionsumfang. <strong>{status?.price_eur ?? 80} € / Monat</strong> (netto),</>
+              )}{" "}
               Mindestlaufzeit {status?.commitment_months ?? 24} Monate.
             </p>
           </div>
@@ -115,26 +125,50 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
             </div>
           </dl>
         )}
+
+        {active && status?.is_multi && (
+          <p className="mt-3 text-sm">
+            <a href="/portfolio" className="text-petrol-700 font-medium hover:underline">
+              Standorte verwalten im Portfolio →
+            </a>
+          </p>
+        )}
       </div>
 
       {/* Aktionen */}
       {active ? (
-        <div className="flex flex-wrap items-center gap-3">
-          {isInhaber && status?.billing_enabled && (
-            <Button variant="secondary" onClick={() => go("/api/billing/portal")} loading={busy}>
-              Zahlungsdaten & Rechnungen
-            </Button>
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-3">
+            {isInhaber && status?.billing_enabled && (
+              <Button variant="secondary" onClick={() => go("/api/billing/portal")} loading={busy}>
+                Zahlungsdaten & Rechnungen
+              </Button>
+            )}
+            <p className="text-xs text-gray-500">
+              Kündigung/Änderung der Laufzeit bitte über uns: {" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-petrol-700 hover:underline">{CONTACT_EMAIL}</a>
+            </p>
+          </div>
+          {/* Aktiver Einzel-Tarif → Wechsel auf Multi über uns (kein Doppel-Abo per Self-Checkout). */}
+          {isInhaber && status?.multi_billing_enabled && !status?.is_multi && (
+            <p className="text-xs text-gray-500">
+              Mehrere Standorte? Auf den <strong>Multi-Zugang ({status?.price_eur_multi ?? 199} €/Monat)</strong> wechseln —{" "}
+              <a href={`mailto:${CONTACT_EMAIL}?subject=QPR-2026%20Multi-Zugang%20Upgrade`} className="text-petrol-700 hover:underline">
+                kurz bei uns melden
+              </a>.
+            </p>
           )}
-          <p className="text-xs text-gray-500">
-            Kündigung/Änderung der Laufzeit bitte über uns: {" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-petrol-700 hover:underline">{CONTACT_EMAIL}</a>
-          </p>
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-3">
           {isInhaber && status?.billing_enabled && (
             <Button onClick={() => go("/api/billing/checkout")} loading={busy}>
-              Jetzt abonnieren
+              Einzel abonnieren ({status?.price_eur ?? 80} €/Monat)
+            </Button>
+          )}
+          {isInhaber && status?.multi_billing_enabled && (
+            <Button variant="secondary" onClick={() => go("/api/billing/checkout?plan=multi")} loading={busy}>
+              Multi-Zugang ({status?.price_eur_multi ?? 199} €/Monat)
             </Button>
           )}
           <a
