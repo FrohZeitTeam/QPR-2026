@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import type { Pruefteil } from "@/lib/types";
-import { Card, CardBody, Button, Input, Alert, BrandMark } from "@/components/ui";
+import { Button, Input, Alert, BrandMark } from "@/components/ui";
+import { AuthSplitLayout } from "@/components/auth/AuthSplitLayout";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { cn } from "@/lib/cn";
 
@@ -166,13 +167,19 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="w-full max-w-lg">
-      <Card className="shadow-xl">
-        <CardBody className="p-8">
+    <AuthSplitLayout
+      headline="Jetzt starten."
+      subline="In wenigen Minuten zu Ihrem Konto — 14 Tage kostenlos, ohne Kreditkarte. Ihr Bearbeitungsstand wächst mit jedem Schritt."
+      plantProgress={25}
+      maxWidthClass="max-w-[520px]"
+    >
+      <div>
           {/* Marke */}
           <div className="mb-6 flex flex-col items-center text-center">
             <BrandMark size={44} title="QPR-2026" className="mb-2" />
-            <h1 className="text-2xl font-bold text-petrol-700">QPR-2026</h1>
+            <h1 className="text-2xl font-bold text-petrol-700">
+              QPR<span className="text-cta">-2026</span>
+            </h1>
             <p className="text-gray-500 text-sm mt-1">Pflege- oder Betreuungsdienst registrieren</p>
             <p className="text-gray-400 text-xs mt-1">von Fröhlich Dienste</p>
           </div>
@@ -468,8 +475,7 @@ export default function OnboardingPage() {
             <a href="/agb" target="_blank" rel="noopener" className="hover:text-petrol-700 hover:underline">AGB</a>
             <span className="text-gray-400">Anbieter: Fröhlich Dienste</span>
           </div>
-        </CardBody>
-      </Card>
-    </div>
+      </div>
+    </AuthSplitLayout>
   );
 }

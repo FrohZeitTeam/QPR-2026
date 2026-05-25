@@ -77,9 +77,19 @@ interface GoogleButtonProps {
   text?: "signin_with" | "signup_with" | "continue_with";
   onCredential: (credential: string) => void;
   onError?: (message: string) => void;
+  /** Trenner-Position relativ zum Button. Default "top" ("oder"). */
+  dividerPosition?: "top" | "bottom" | "none";
+  /** Trenner-Text. Default "oder". */
+  dividerLabel?: string;
 }
 
-export function GoogleButton({ text = "continue_with", onCredential, onError }: GoogleButtonProps) {
+export function GoogleButton({
+  text = "continue_with",
+  onCredential,
+  onError,
+  dividerPosition = "top",
+  dividerLabel = "oder",
+}: GoogleButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [clientId, setClientId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -130,14 +140,19 @@ export function GoogleButton({ text = "continue_with", onCredential, onError }: 
   // Kein Client-ID konfiguriert → Button (und Trenner) ausblenden.
   if (clientId === null) return null;
 
+  const divider = dividerPosition !== "none" && (
+    <div className="flex w-full items-center gap-3 text-xs text-gray-400">
+      <span className="h-px flex-1 bg-gray-200" />
+      {dividerLabel}
+      <span className="h-px flex-1 bg-gray-200" />
+    </div>
+  );
+
   return (
     <div className="flex flex-col items-center gap-3">
-      <div className="flex w-full items-center gap-3 text-xs text-gray-400">
-        <span className="h-px flex-1 bg-gray-200" />
-        oder
-        <span className="h-px flex-1 bg-gray-200" />
-      </div>
-      <div ref={ref} className="min-h-[44px]" aria-busy={!ready} />
+      {dividerPosition === "top" && divider}
+      <div ref={ref} className="flex min-h-[44px] w-full justify-center" aria-busy={!ready} />
+      {dividerPosition === "bottom" && divider}
     </div>
   );
 }

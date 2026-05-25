@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch, ApiRequestError } from "@/lib/api";
-import { Card, CardBody, Alert, Spinner } from "@/components/ui";
+import { Alert, Spinner } from "@/components/ui";
+import { AuthSplitLayout } from "@/components/auth/AuthSplitLayout";
 
 type State = "loading" | "success" | "error" | "notoken";
 
@@ -27,47 +28,48 @@ export default function VerifyEmailPage() {
   }, []);
 
   return (
-    <div className="w-full max-w-md">
-      <Card className="shadow-xl">
-        <CardBody className="p-8">
-          <div className="mb-8 text-center">
-            <h1 className="text-2xl font-bold text-petrol-700">QPR-2026</h1>
-            <p className="text-gray-500 text-sm mt-1">E-Mail-Bestätigung</p>
-          </div>
+    <AuthSplitLayout
+      headline="Nur noch ein Klick."
+      subline="Wir bestätigen Ihre E-Mail-Adresse — danach steht Ihrem geschützten Arbeiten nichts mehr im Weg."
+    >
+      <div className="mb-7 text-center">
+        <h1 className="text-2xl font-extrabold tracking-tight text-petrol-700">
+          QPR<span className="text-cta">-2026</span>
+        </h1>
+        <p className="mt-1 text-sm text-gray-500">E-Mail-Bestätigung</p>
+      </div>
 
-          {state === "loading" && (
-            <div className="flex flex-col items-center gap-3 py-4 text-petrol-600">
-              <Spinner size={28} />
-              <p className="text-sm text-gray-500">E-Mail wird bestätigt …</p>
-            </div>
-          )}
+      {state === "loading" && (
+        <div className="flex flex-col items-center gap-3 py-4 text-petrol-600">
+          <Spinner size={28} />
+          <p className="text-sm text-gray-500">E-Mail wird bestätigt …</p>
+        </div>
+      )}
 
-          {state === "success" && (
-            <Alert tone="success" title="E-Mail bestätigt ✓">
-              Vielen Dank! Sie können jetzt echte Daten von Pflegebedürftigen hochladen.
-            </Alert>
-          )}
+      {state === "success" && (
+        <Alert tone="success" title="E-Mail bestätigt ✓">
+          Vielen Dank! Sie können jetzt echte Daten von Pflegebedürftigen hochladen.
+        </Alert>
+      )}
 
-          {state === "error" && (
-            <Alert tone="error" title="Bestätigung fehlgeschlagen">
-              Der Link ist ungültig, abgelaufen oder wurde bereits verwendet. Melden Sie sich an
-              und fordern Sie über den Hinweis-Banner eine neue Bestätigungs-Mail an.
-            </Alert>
-          )}
+      {state === "error" && (
+        <Alert tone="error" title="Bestätigung fehlgeschlagen">
+          Der Link ist ungültig, abgelaufen oder wurde bereits verwendet. Melden Sie sich an
+          und fordern Sie über den Hinweis-Banner eine neue Bestätigungs-Mail an.
+        </Alert>
+      )}
 
-          {state === "notoken" && (
-            <Alert tone="warning" title="Kein Token gefunden">
-              Bitte öffnen Sie den vollständigen Link aus Ihrer Bestätigungs-E-Mail.
-            </Alert>
-          )}
+      {state === "notoken" && (
+        <Alert tone="warning" title="Kein Token gefunden">
+          Bitte öffnen Sie den vollständigen Link aus Ihrer Bestätigungs-E-Mail.
+        </Alert>
+      )}
 
-          <p className="mt-6 text-center text-sm text-gray-500">
-            <Link href="/dashboard" className="text-petrol-700 hover:underline font-medium">
-              Zum Dashboard →
-            </Link>
-          </p>
-        </CardBody>
-      </Card>
-    </div>
+      <p className="mt-6 text-center text-sm text-gray-500">
+        <Link href="/dashboard" className="font-medium text-petrol-700 hover:underline">
+          Zum Dashboard →
+        </Link>
+      </p>
+    </AuthSplitLayout>
   );
 }

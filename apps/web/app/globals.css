@@ -63,3 +63,37 @@
     @apply mx-auto w-full max-w-6xl;
   }
 }
+
+/* ─── Design-Refresh: geteilte Motive (Auth-Split-Screen, Fortschritts-Pflanze) ───
+   Verbindliche Animationen aus den Design-Mockups (qm/audits/mockups). Bewusst
+   global, weil sie über mehrere Seiten/Komponenten geteilt werden. Alle Effekte
+   respektieren prefers-reduced-motion (siehe unten). */
+
+@keyframes qpr-sun-glow {
+  0%, 100% { box-shadow: 0 0 60px 18px rgba(252, 211, 77, 0.5); }
+  50%      { box-shadow: 0 0 78px 26px rgba(252, 211, 77, 0.7); }
+}
+@keyframes qpr-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(125vw); }
+}
+@keyframes qpr-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50%      { transform: rotate(2.5deg); }
+}
+@keyframes qpr-sparkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+
+.qpr-sun-glow { animation: qpr-sun-glow 6s ease-in-out infinite; }
+.qpr-sway { animation: qpr-sway 5s ease-in-out infinite; transform-origin: bottom center; }
+.qpr-sparkle { animation: qpr-sparkle 2.2s ease-in-out infinite; transform-origin: center; }
+.qpr-drift-1 { animation: qpr-drift 34s linear infinite; }
+.qpr-drift-2 { animation: qpr-drift 46s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .qpr-sun-glow, .qpr-sway, .qpr-sparkle, .qpr-drift-1, .qpr-drift-2 {
+    animation: none !important;
+  }
+}
