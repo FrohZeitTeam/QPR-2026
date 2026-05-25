@@ -21,6 +21,7 @@ from app.models.intake import (
     OrgFact,
 )
 from app.models.digest import DigestSubscription, DigestLog
+from app.models.fachgespraech import FachgespraechSession, FachgespraechTurn
 
 __all__ = [
     "Organization",
@@ -48,4 +49,6 @@ __all__ = [
     "OrgFact",
     "DigestSubscription",
     "DigestLog",
+    "FachgespraechSession",
+    "FachgespraechTurn",
 ]
