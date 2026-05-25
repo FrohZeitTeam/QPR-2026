@@ -160,6 +160,186 @@ def send_expiry_digest(*, to: list[str], org_name: str, items: list[dict], docs_
     )
 
 
+# ─── Digest-Vorlagen (P5) ─────────────────────────────────────────────────────
+
+_DIGEST_KIND_LABELS: dict[str, str] = {
+    "weekly_overview": "Wöchentlicher QM-Überblick",
+    "training_guard": "Fortbildungs-Wächter",
+    "event_routine_weekly": "Maßnahmen-Reminder",
+    "event_routine_monthly": "Monats-Auswertung Ereignisse",
+}
+
+_CATEGORY_ICONS: dict[str, str] = {
+    "dokument": "📄",
+    "massnahme": "⚠️",
+    "fortbildung": "🎓",
+    "ereignis": "📊",
+    "eskalation": "🚨",
+    "haeufung": "📈",
+}
+
+
+def _digest_rows_html(rows: list[dict], base_url: str = "") -> str:
+    """Baut eine HTML-Zeilenliste aus den Digest-Rows."""
+    if not rows:
+        return (
+            "<p style='color:#2e7d32;font-weight:600'>✅ Alles grün — "
+            "keine Handlungsbedarfe diese Woche.</p>"
+        )
+    items = "".join(
+        f"<li style='padding:6px 0;border-bottom:1px solid #f0f0f0'>"
+        f"{_CATEGORY_ICONS.get(r.get('category',''), '•')} "
+        f"<span style='font-size:13px;color:#333'>{r.get('text','')}</span>"
+        f"</li>"
+        for r in rows
+    )
+    return f"<ul style='list-style:none;padding:0;margin:0'>{items}</ul>"
+
+
+def _digest_footer(unsubscribe_url: str, kind: str) -> str:
+    label = _DIGEST_KIND_LABELS.get(kind, kind)
+    return (
+        f"<p style='font-size:11px;color:#999;margin-top:14px'>"
+        f"Sie erhalten diesen automatischen QM-Digest ({label}). "
+        f"<a href='{unsubscribe_url}' style='color:#999'>Diesen Digest abbestellen</a>."
+        f"</p>"
+    )
+
+
+def send_weekly_digest(
+    *,
+    to: list[str],
+    org_name: str,
+    period_key: str,
+    rows: list[dict],
+    unsubscribe_url: str,
+) -> bool:
+    """Wöchentlicher QM-Überblick (Montags-Digest)."""
+    if not to:
+        return False
+    base = settings.frontend_base_url.rstrip("/") if settings.frontend_base_url else ""
+    n = len(rows)
+    status_line = (
+        "alles grün diese Woche 🟢"
+        if n == 0
+        else f"{n} Hinweis{'e' if n != 1 else ''} diese Woche"
+    )
+    body = (
+        f"<p>Hallo,</p>"
+        f"<p>hier ist der wöchentliche QM-Überblick für <strong>{org_name}</strong> "
+        f"({period_key}): <strong>{status_line}</strong></p>"
+        f"<div style='margin:16px 0'>{_digest_rows_html(rows, base)}</div>"
+    )
+    if base:
+        body += f"<p style='margin:16px 0'>{_button(f'{base}/dashboard', 'Zum Dashboard')}</p>"
+    body += _digest_footer(unsubscribe_url, "weekly_overview")
+
+    return send_email(
+        to=", ".join(to),
+        subject=f"QPR-2026 — QM-Überblick {period_key} ({org_name})",
+        html=_WRAP.format(body=body),
+        extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
+    )
+
+
+def send_training_guard(
+    *,
+    to: list[str],
+    org_name: str,
+    period_key: str,
+    rows: list[dict],
+    unsubscribe_url: str,
+) -> bool:
+    """Fortbildungs-/Pflichtschulungs-Wächter."""
+    if not to or not rows:
+        return False
+    base = settings.frontend_base_url.rstrip("/") if settings.frontend_base_url else ""
+    n = len(rows)
+    body = (
+        f"<p>Hallo,</p>"
+        f"<p>Der Fortbildungs-Wächter für <strong>{org_name}</strong> meldet "
+        f"<strong>{n} Hinweis{'e' if n != 1 else ''}</strong>:</p>"
+        f"<div style='margin:16px 0'>{_digest_rows_html(rows, base)}</div>"
+    )
+    if base:
+        body += f"<p style='margin:16px 0'>{_button(f'{base}/mitarbeiter', 'Mitarbeiterstamm öffnen')}</p>"
+    body += _digest_footer(unsubscribe_url, "training_guard")
+
+    return send_email(
+        to=", ".join(to),
+        subject=f"QPR-2026 — Fortbildungs-Wächter {period_key} ({org_name})",
+        html=_WRAP.format(body=body),
+        extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
+    )
+
+
+def send_event_routine_weekly(
+    *,
+    to: list[str],
+    org_name: str,
+    period_key: str,
+    rows: list[dict],
+    unsubscribe_url: str,
+) -> bool:
+    """Maßnahmen-Reminder (wöchentlich)."""
+    if not to or not rows:
+        return False
+    base = settings.frontend_base_url.rstrip("/") if settings.frontend_base_url else ""
+    n = len(rows)
+    body = (
+        f"<p>Hallo,</p>"
+        f"<p>Für <strong>{org_name}</strong> liegen <strong>{n} offene Maßnahme"
+        f"{'n' if n != 1 else ''}</strong> vor:</p>"
+        f"<div style='margin:16px 0'>{_digest_rows_html(rows, base)}</div>"
+    )
+    if base:
+        body += f"<p style='margin:16px 0'>{_button(f'{base}/ereignisse', 'Ereignisse öffnen')}</p>"
+    body += _digest_footer(unsubscribe_url, "event_routine_weekly")
+
+    return send_email(
+        to=", ".join(to),
+        subject=f"QPR-2026 — Maßnahmen-Reminder {period_key} ({org_name})",
+        html=_WRAP.format(body=body),
+        extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
+    )
+
+
+def send_event_routine_monthly(
+    *,
+    to: list[str],
+    org_name: str,
+    period_key: str,
+    rows: list[dict],
+    unsubscribe_url: str,
+) -> bool:
+    """Monatliche Ereignis-Auswertung."""
+    if not to or not rows:
+        return False
+    base = settings.frontend_base_url.rstrip("/") if settings.frontend_base_url else ""
+    n = len(rows)
+    body = (
+        f"<p>Hallo,</p>"
+        f"<p>Die monatliche Ereignis-Auswertung für <strong>{org_name}</strong> "
+        f"(Vormonat {period_key}) liegt vor — <strong>{n} Eintrag"
+        f"{'räge' if n != 1 else ''}</strong>:</p>"
+        f"<div style='margin:16px 0'>{_digest_rows_html(rows, base)}</div>"
+        f"<p style='font-size:12px;color:#555;margin-top:12px'>"
+        f"Für eine ausführliche Dokumentation können Sie über die "
+        f"<a href='{base}/dokumente'>Dokumentengenerierung</a> einen "
+        f"CIRS-Meldebogen oder Maßnahmen-Evaluierungsbogen erstellen.</p>"
+    )
+    if base:
+        body += f"<p style='margin:16px 0'>{_button(f'{base}/ereignisse', 'Ereignisse öffnen')}</p>"
+    body += _digest_footer(unsubscribe_url, "event_routine_monthly")
+
+    return send_email(
+        to=", ".join(to),
+        subject=f"QPR-2026 — Ereignis-Auswertung {period_key} ({org_name})",
+        html=_WRAP.format(body=body),
+        extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
+    )
+
+
 def send_member_invite(*, to: str, name: str, org_name: str, inviter_name: str,
                        login_url: str, reset_url: str) -> bool:
     body = (

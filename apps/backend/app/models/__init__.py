@@ -20,6 +20,7 @@ from app.models.intake import (
     IntakeResponse,
     OrgFact,
 )
+from app.models.digest import DigestSubscription, DigestLog
 
 __all__ = [
     "Organization",
@@ -45,4 +46,6 @@ __all__ = [
     "IntakeOptionAction",
     "IntakeResponse",
     "OrgFact",
+    "DigestSubscription",
+    "DigestLog",
 ]
