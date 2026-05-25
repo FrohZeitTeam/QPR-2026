@@ -43,9 +43,16 @@ function ItemList({ items, pt }: { items: Item[]; pt: "1a" | "1b" }) {
   return (
     <ul className="divide-y divide-gray-100">
       {filtered.map((i) => (
-        <li key={i.name} className="py-3 first:pt-0 last:pb-0">
-          <p className="text-sm font-medium text-gray-800">{i.name}</p>
-          <p className="text-sm text-gray-500 mt-0.5">{i.hint}</p>
+        <li key={i.name} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+          <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-petrol-50 text-petrol-600" aria-hidden="true">
+            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-gray-800">{i.name}</p>
+            <p className="mt-0.5 text-sm text-gray-500">{i.hint}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -62,7 +69,7 @@ export default function LaufendPage() {
   const pt: "1a" | "1b" = org?.pruefteil === "1b" ? "1b" : "1a";
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-4xl mx-auto">
       <PageHeader
         title="Laufend aktuell halten"
         description="Diese Dokumente und Nachweise leben vom Tagesgeschäft. Werden sie nicht laufend gepflegt, fällt das in der MD-Prüfung sofort auf — unabhängig davon, wie gut die Konzepte sind."
@@ -78,29 +85,31 @@ export default function LaufendPage() {
           entscheidend — eine gute Vorlage allein genügt nicht.
         </Alert>
 
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <CardTitle>Täglich pflegen</CardTitle>
-              <Badge tone="petrol">je Einsatz</Badge>
-            </div>
-          </CardHeader>
-          <CardBody className="px-6 py-5">
-            <ItemList items={DAILY} pt={pt} />
-          </CardBody>
-        </Card>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <CardTitle>Täglich pflegen</CardTitle>
+                <Badge tone="petrol">je Einsatz</Badge>
+              </div>
+            </CardHeader>
+            <CardBody className="px-6 py-5">
+              <ItemList items={DAILY} pt={pt} />
+            </CardBody>
+          </Card>
 
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <CardTitle>Wöchentlich / regelmäßig prüfen</CardTitle>
-              <Badge tone="gray">Turnus</Badge>
-            </div>
-          </CardHeader>
-          <CardBody className="px-6 py-5">
-            <ItemList items={WEEKLY} pt={pt} />
-          </CardBody>
-        </Card>
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <CardTitle>Wöchentlich / regelmäßig prüfen</CardTitle>
+                <Badge tone="gray">Turnus</Badge>
+              </div>
+            </CardHeader>
+            <CardBody className="px-6 py-5">
+              <ItemList items={WEEKLY} pt={pt} />
+            </CardBody>
+          </Card>
+        </div>
 
         <div className="flex flex-wrap gap-3">
           <Link
