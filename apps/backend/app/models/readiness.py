@@ -64,6 +64,13 @@ class ReadinessAssessment(Base):
 
     title: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
+    # Prüfjahr (#Versionierung): ordnet den Check einem Jahr zu, damit Dienste
+    # prognostisch jedes Jahr einen Check fahren und Verlauf/Verbesserungen
+    # vergleichen können. Explizit wählbar, vorbelegt mit dem aktuellen Jahr.
+    pruefjahr: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=lambda: datetime.utcnow().year
+    )
+
     status: Mapped[str] = mapped_column(
         String(20), nullable=False, default="in_progress"
     )
@@ -90,6 +97,7 @@ class ReadinessAssessment(Base):
             name="ck_readiness_assessment_status",
         ),
         Index("ix_readiness_assessments_org_status", "org_id", "status"),
+        Index("ix_readiness_assessments_org_pruefjahr", "org_id", "pruefjahr"),
     )
 
 

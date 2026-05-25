@@ -7,6 +7,11 @@ import { ApiRequestError } from "@/lib/api";
 import type { AssessmentListItem } from "@/lib/types";
 import { friendlyError } from "@/lib/errors";
 import { PageHeader, Button, Badge, Alert, Spinner, EmptyState } from "@/components/ui";
+import { VerlaufTrend } from "@/components/readiness/VerlaufTrend";
+
+const CURRENT_YEAR = new Date().getFullYear();
+// Auswahl beim Anlegen: Vorjahr bis zwei Jahre voraus (vorausschauende Vorbereitung).
+const YEAR_OPTIONS = [CURRENT_YEAR - 1, CURRENT_YEAR, CURRENT_YEAR + 1, CURRENT_YEAR + 2];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -49,6 +54,7 @@ function ActiveCheckCard({
             <Badge tone="petrol" dot>
               {statusLabel(assessment.status)}
             </Badge>
+            <Badge tone="gray">Prüfjahr {assessment.pruefjahr}</Badge>
           </div>
           <p className="font-semibold text-gray-900 truncate group-hover:text-petrol-700">
             {assessment.title ?? `Readiness-Check #${assessment.id}`}
@@ -97,6 +103,7 @@ function HistoryCard({
             <Badge tone={assessment.status === "completed" ? "green" : "gray"}>
               {statusLabel(assessment.status)}
             </Badge>
+            <Badge tone="gray">Prüfjahr {assessment.pruefjahr}</Badge>
             <span className="text-xs text-gray-400">
               Erstellt: {formatDate(assessment.created_at)}
             </span>
@@ -129,6 +136,7 @@ export default function ReadinessPage() {
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [year, setYear] = useState<number>(CURRENT_YEAR);
 
   const loadAssessments = useCallback(async () => {
     try {
@@ -162,14 +170,9 @@ export default function ReadinessPage() {
     setCreating(true);
     setError(null);
     try {
-      const now = new Intl.DateTimeFormat("de-DE", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }).format(new Date());
       const created = await apiFetch<AssessmentListItem>("/api/readiness/assessments", {
         method: "POST",
-        body: JSON.stringify({ title: `Readiness-Check ${now}` }),
+        body: JSON.stringify({ title: `Readiness-Check ${year}`, pruefjahr: year }),
       });
       router.push(`/readiness/${created.public_token}`);
     } catch (e) {
@@ -210,14 +213,34 @@ export default function ReadinessPage() {
               </p>
             </div>
           ) : (
-            <Button
-              onClick={handleCreate}
-              disabled={creating || loading}
-              loading={creating}
-              leftIcon={creating ? undefined : plusIcon}
-            >
-              {creating ? "Wird erstellt …" : "Neuen Readiness-Check starten"}
-            </Button>
+            <div className="flex flex-col items-start sm:items-end gap-1.5">
+              <div className="flex items-center gap-2">
+                <label htmlFor="pruefjahr" className="text-xs font-medium text-gray-500">
+                  Prüfjahr
+                </label>
+                <select
+                  id="pruefjahr"
+                  value={year}
+                  onChange={(e) => setYear(Number(e.target.value))}
+                  disabled={creating || loading}
+                  className="text-sm border border-gray-300 rounded-md px-2 py-1.5 bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+                >
+                  {YEAR_OPTIONS.map((y) => (
+                    <option key={y} value={y}>
+                      {y}
+                    </option>
+                  ))}
+                </select>
+                <Button
+                  onClick={handleCreate}
+                  disabled={creating || loading}
+                  loading={creating}
+                  leftIcon={creating ? undefined : plusIcon}
+                >
+                  {creating ? "Wird erstellt …" : "Check starten"}
+                </Button>
+              </div>
+            </div>
           )
         }
       />
@@ -274,11 +297,14 @@ export default function ReadinessPage() {
           </section>
         )}
 
-        {/* ── History ───────────────────────────────────────────────────────── */}
+        {/* ── Jahres-Verlauf / Trend (#Versionierung) ───────────────────────── */}
+        {!loading && <VerlaufTrend />}
+
+        {/* ── History (alle Checks) ─────────────────────────────────────────── */}
         {!loading && historyAssessments.length > 0 && (
           <section aria-labelledby="history-heading" className="space-y-3">
             <h2 id="history-heading" className="text-sm font-semibold text-gray-500 uppercase tracking-wide">
-              Verlauf
+              Alle Checks
             </h2>
             <div className="space-y-2">
               {historyAssessments.map((a) => (

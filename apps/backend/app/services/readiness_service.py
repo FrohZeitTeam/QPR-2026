@@ -249,6 +249,73 @@ def build_assessment_detail(
     }
 
 
+# Rang der Ampel für Jahresvergleich (höher = besser). grau = nicht bewertbar.
+_AMPEL_RANK = {"gruen": 3, "gelb": 2, "rot": 1, "grau": 0}
+
+
+def build_verlauf(db: Session, org_id: int) -> dict[str, Any]:
+    """Jahres-Verlauf der abgeschlossenen Readiness-Checks (#Versionierung).
+
+    Pro Prüfjahr zählt der zuletzt abgeschlossene Check als „Jahres-Stand". Liefert
+    je Jahr Gesamt-Bearbeitungsstand + Gesamt-Ampel + QB-Ampeln, aufsteigend nach
+    Jahr, samt Veränderung zum Vorjahr (Score-Delta + QB-Ampel besser/schlechter),
+    damit Verbesserungen erkennbar werden.
+    """
+    completed = readiness_repository.list_completed_assessments(db, org_id)
+
+    # Pro Jahr den zuletzt abgeschlossenen Check (Liste ist completed_at-absteigend).
+    latest_per_year: dict[int, Any] = {}
+    for a in completed:
+        if a.pruefjahr not in latest_per_year:
+            latest_per_year[a.pruefjahr] = a
+
+    jahre: list[dict[str, Any]] = []
+    for jahr in sorted(latest_per_year.keys()):
+        a = latest_per_year[jahr]
+        detail = build_assessment_detail(db, org_id, a.id)
+        if detail is None:  # pragma: no cover — defensiv
+            continue
+        scores = detail["scores"]
+        qb_ampeln = {k: v["ampel"] for k, v in scores["qb_scores"].items()}
+        jahre.append(
+            {
+                "pruefjahr": jahr,
+                "assessment_id": a.id,
+                "public_token": a.public_token,
+                "title": a.title,
+                "completed_at": a.completed_at,
+                "overall_score": scores["overall_score"],
+                "overall_ampel": scores["overall_ampel"],
+                "qb_ampeln": qb_ampeln,
+                # wird unten gegen das Vorjahr gefüllt:
+                "score_delta": None,
+                "qb_changes": {},
+            }
+        )
+
+    # Veränderung zum jeweils vorhergehenden Jahres-Stand.
+    for i in range(1, len(jahre)):
+        cur, prev = jahre[i], jahre[i - 1]
+        if cur["overall_score"] is not None and prev["overall_score"] is not None:
+            cur["score_delta"] = round(cur["overall_score"] - prev["overall_score"], 4)
+        changes: dict[str, str] = {}
+        for qb, ampel in cur["qb_ampeln"].items():
+            prev_ampel = prev["qb_ampeln"].get(qb)
+            if prev_ampel is None:
+                continue
+            cur_rank = _AMPEL_RANK.get(ampel, 0)
+            prev_rank = _AMPEL_RANK.get(prev_ampel, 0)
+            if cur_rank > prev_rank:
+                changes[qb] = "besser"
+            elif cur_rank < prev_rank:
+                changes[qb] = "schlechter"
+            else:
+                changes[qb] = "gleich"
+        cur["qb_changes"] = changes
+
+    return {"jahre": jahre, "anzahl_jahre": len(jahre)}
+
+
 def build_gaps(
     db: Session,
     org_id: int,
@@ -461,19 +528,26 @@ def create_assessment(
     version_id: int,
     title: str | None,
     user_id: int,
+    pruefjahr: int | None = None,
     ip_address: str | None = None,
     user_agent: str | None = None,
 ) -> tuple["ReadinessAssessment", bool]:
     """Erstellt ein neues Assessment oder gibt das aktive zurück (idempotent).
 
+    ``pruefjahr`` ist explizit wählbar (z. B. um sich vorausschauend für das
+    nächste Prüfjahr vorzubereiten); ohne Angabe wird das aktuelle Jahr gesetzt.
+
     Returns:
         (assessment, created) — created=True wenn neu angelegt, False wenn bereits vorhanden.
     """
+    from datetime import datetime
     from app.models.readiness import ReadinessAssessment  # local import to avoid circular
 
     existing = readiness_repository.get_active_assessment(db, org_id)
     if existing is not None:
         return existing, False
+
+    jahr = pruefjahr if pruefjahr is not None else datetime.utcnow().year
 
     assessment = readiness_repository.create_assessment(
         db,
@@ -481,6 +555,7 @@ def create_assessment(
         version_id=version_id,
         title=title,
         created_by_user_id=user_id,
+        pruefjahr=jahr,
     )
     audit_service.log(
         db,
@@ -491,7 +566,7 @@ def create_assessment(
         entity_id=assessment.id,
         ip_address=ip_address,
         user_agent=user_agent,
-        payload={"title": title, "version_id": version_id},
+        payload={"title": title, "version_id": version_id, "pruefjahr": jahr},
     )
     return assessment, True
 

@@ -23,6 +23,7 @@ def create_assessment(
     version_id: int,
     title: str | None,
     created_by_user_id: int | None,
+    pruefjahr: int,
 ) -> ReadinessAssessment:
     assessment = ReadinessAssessment(
         org_id=org_id,
@@ -30,11 +31,27 @@ def create_assessment(
         title=title,
         status="in_progress",
         created_by_user_id=created_by_user_id,
+        pruefjahr=pruefjahr,
     )
     db.add(assessment)
     db.commit()
     db.refresh(assessment)
     return assessment
+
+
+def list_completed_assessments(
+    db: Session, org_id: int
+) -> list[ReadinessAssessment]:
+    """Abgeschlossene Checks (für die Verlaufs-/Jahresansicht), neueste zuerst."""
+    return (
+        db.query(ReadinessAssessment)
+        .filter(
+            ReadinessAssessment.org_id == org_id,
+            ReadinessAssessment.status == "completed",
+        )
+        .order_by(ReadinessAssessment.completed_at.desc())
+        .all()
+    )
 
 
 def get_assessment(

@@ -260,6 +260,8 @@ export interface AssessmentListItem {
   org_id: number;
   version_id: number;
   title: string | null;
+  /** Prüfjahr (#Versionierung) — ordnet den Check einem Jahr zu. */
+  pruefjahr: number;
   status: AssessmentStatus;
   created_by_user_id: number | null;
   completed_at: string | null;
@@ -306,6 +308,7 @@ export interface AssessmentDetail {
   org_id: number;
   version_id: number;
   title: string | null;
+  pruefjahr: number;
   status: AssessmentStatus;
   created_by_user_id: number | null;
   completed_at: string | null;
@@ -346,6 +349,30 @@ export interface GapsResponse {
 export interface AssessmentCreateRequest {
   title?: string;
   pruefteil?: string;
+  /** Prüfjahr (#Versionierung) — optional; ohne Angabe setzt der Server das aktuelle Jahr. */
+  pruefjahr?: number;
+}
+
+// ── Jahres-Verlauf (#Versionierung) ──────────────────────────────────────────
+
+export interface VerlaufJahr {
+  pruefjahr: number;
+  assessment_id: number;
+  public_token: string;
+  title: string | null;
+  completed_at: string | null;
+  overall_score: number | null;
+  overall_ampel: string;
+  qb_ampeln: Record<string, string>;
+  /** Veränderung des Bearbeitungsstands ggü. Vorjahr (null beim ersten Jahr). */
+  score_delta: number | null;
+  /** qb_key → "besser" | "schlechter" | "gleich" (ggü. Vorjahr). */
+  qb_changes: Record<string, string>;
+}
+
+export interface VerlaufResponse {
+  jahre: VerlaufJahr[];
+  anzahl_jahre: number;
 }
 
 export interface AnswerUpsertRequest {

@@ -30,6 +30,7 @@ from app.schemas.readiness import (
     EvidenceResponse,
     GapsResponse,
     QbScoreDetail,
+    VerlaufResponse,
 )
 from app.services import readiness_pdf, readiness_service
 
@@ -107,6 +108,17 @@ def list_assessments(
     return readiness_repository.list_assessments(db, ctx.org_id)
 
 
+@router.get("/verlauf", response_model=VerlaufResponse)
+def get_verlauf(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Jahres-Verlauf der abgeschlossenen Checks: je Prüfjahr der zuletzt
+    abgeschlossene Stand mit Gesamt-Score, Gesamt-Ampel, QB-Ampeln und der
+    Veränderung zum Vorjahr — damit Verbesserungen erkennbar werden."""
+    return readiness_service.build_verlauf(db, ctx.org_id)
+
+
 @router.get("/active", response_model=AssessmentListItem)
 def get_active_assessment(
     ctx: CurrentContext = Depends(get_current_context),
@@ -154,6 +166,7 @@ def create_assessment(
         version_id=cv.id,
         title=payload.title,
         user_id=ctx.user.id,
+        pruefjahr=payload.pruefjahr,
         ip_address=ip,
         user_agent=ua,
     )
@@ -194,6 +207,7 @@ def get_assessment_detail(
         org_id=assessment.org_id,
         version_id=assessment.version_id,
         title=assessment.title,
+        pruefjahr=assessment.pruefjahr,
         status=assessment.status,
         created_by_user_id=assessment.created_by_user_id,
         completed_at=assessment.completed_at,

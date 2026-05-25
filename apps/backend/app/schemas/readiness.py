@@ -24,6 +24,8 @@ class AssessmentCreateRequest(BaseModel):
     # pruefteil: optional, falls explizit überschrieben werden soll.
     # Normalerweise wird die aktive Version der Org-pruefteil gebunden.
     pruefteil: str | None = None
+    # Prüfjahr (#Versionierung): explizit wählbar; ohne Angabe → aktuelles Jahr.
+    pruefjahr: int | None = Field(default=None, ge=2025, le=2099)
 
 
 class AssessmentPatchRequest(BaseModel):
@@ -53,6 +55,7 @@ class AssessmentListItem(BaseModel):
     org_id: int
     version_id: int
     title: str | None
+    pruefjahr: int
     status: str
     created_by_user_id: int | None
     completed_at: datetime | None
@@ -98,6 +101,7 @@ class AssessmentDetailResponse(BaseModel):
     org_id: int
     version_id: int
     title: str | None
+    pruefjahr: int
     status: str
     created_by_user_id: int | None
     completed_at: datetime | None
@@ -175,3 +179,27 @@ class EvidenceResponse(BaseModel):
     id: int
     answer_id: int
     document_id: int | None
+
+
+# ── Jahres-Verlauf (#Versionierung) ───────────────────────────────────────────
+
+
+class VerlaufJahr(BaseModel):
+    """Ein Jahres-Stand: der zuletzt abgeschlossene Check des Prüfjahrs."""
+
+    pruefjahr: int
+    assessment_id: int
+    public_token: str
+    title: str | None
+    completed_at: datetime | None
+    overall_score: float | None
+    overall_ampel: str
+    qb_ampeln: dict[str, str]
+    # Veränderung zum vorhergehenden Jahres-Stand (None beim ersten Jahr):
+    score_delta: float | None = None
+    qb_changes: dict[str, str] = {}   # qb_key → besser | schlechter | gleich
+
+
+class VerlaufResponse(BaseModel):
+    jahre: list[VerlaufJahr]
+    anzahl_jahre: int
