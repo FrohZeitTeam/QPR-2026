@@ -1,0 +1,108 @@
+---
+// SiegelBlock — das QM-Prüfsiegel „Vorbereitet nach QPR 2026" auf der Frontpage.
+// Zeigt, was Dienste nach abgeschlossener Bestandsaufnahme bekommen: ein Siegel
+// für Website/Flyer/Angehörigengespräch — inkl. Verifikations-Link + Backlink-Angebot.
+// Bewusst konservativ: Selbst-Vorbereitung, KEINE amtliche MD-Bewertung.
+---
+
+<section
+  style="padding: var(--space-16) 0 var(--space-20); background: var(--color-petrol-050);"
+  aria-labelledby="siegel-headline"
+>
+  <div class="container-wide">
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--space-10);
+        align-items: center;
+      "
+    >
+      <!-- Siegel-Visual -->
+      <div style="display: flex; justify-content: center;">
+        <div
+          style="
+            background: var(--color-white);
+            border: 1.5px solid var(--color-outline);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            box-shadow: 0 8px 30px rgba(26, 82, 118, 0.10);
+            max-width: 320px;
+            text-align: center;
+          "
+        >
+          <svg width="72" height="72" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin: 0 auto;">
+            <rect width="40" height="40" rx="9" fill="#1A5276"/>
+            <rect x="7" y="7" width="11" height="11" rx="3" fill="#2ECC71"/>
+            <rect x="22" y="7" width="11" height="11" rx="3" fill="#F4C20D"/>
+            <rect x="7" y="22" width="11" height="11" rx="3" fill="#E67E22"/>
+            <rect x="22" y="22" width="11" height="11" rx="3" fill="#E74C3C"/>
+          </svg>
+          <div style="margin-top: var(--space-4); font-size: 1.0625rem; font-weight: 700; color: var(--color-petrol-800);">
+            Vorbereitet nach QPR 2026
+          </div>
+          <div style="margin-top: var(--space-1); font-size: 0.8125rem; color: var(--color-neutral-600);">
+            Qualität fürs Pflege-Audit · QPR-2026
+          </div>
+          <div
+            style="
+              margin-top: var(--space-4);
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              font-size: 0.75rem;
+              font-weight: 600;
+              color: var(--color-ampel-a);
+              background: rgba(30, 132, 73, 0.10);
+              border-radius: var(--radius-pill);
+              padding: 4px 12px;
+            "
+          >
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7.5 5.5 11 12 4" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Verifizierbar per Link
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div>
+        <span class="section-label">Ihr sichtbarer Nachweis</span>
+        <h2 id="siegel-headline" style="margin-bottom: var(--space-4);">
+          Zeigen Sie, dass Sie vorbereitet sind.
+        </h2>
+        <p style="font-size: 1.0625rem; color: var(--color-neutral-600); line-height: 1.7; margin: 0 0 var(--space-5) 0;">
+          Sobald Ihre Bestandsaufnahme abgeschlossen ist und kein Qualitätsbereich auf Rot steht,
+          schalten wir Ihr <strong style="color: var(--color-neutral-900);">QM-Prüfsiegel</strong> frei.
+          Sie dürfen es auf Website, Flyer und im Angehörigengespräch zeigen — ein klares Signal an
+          Pflegebedürftige, Angehörige und Kostenträger.
+        </p>
+        <ul style="list-style: none; padding: 0; margin: 0 0 var(--space-6) 0; display: flex; flex-direction: column; gap: var(--space-3);">
+          {[
+            "Eigene Verifikationsseite — jede:r kann die Echtheit per Link prüfen.",
+            "Fertiger Einbett-Code für Ihre Website, inkl. Rück-Link zu QPR-2026.",
+            "Mit Stand-Datum: transparent, wann Sie sich vorbereitet haben.",
+          ].map(item => (
+            <li style="display: flex; align-items: flex-start; gap: var(--space-2); font-size: 0.9375rem; color: var(--color-neutral-700);">
+              <span style="color: var(--color-action-600); font-weight: 700; flex-shrink: 0;">✓</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a
+          href="/onboarding"
+          style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--color-action-600); color: #fff; padding: 14px 28px; border-radius: var(--radius-md); font-weight: 700; text-decoration: none;"
+          onmouseover="this.style.background='#154360'"
+          onmouseout="this.style.background='#2471A3'"
+        >
+          Siegel freischalten — jetzt prüfen
+        </a>
+        <p style="margin: var(--space-4) 0 0 0; font-size: 0.8125rem; color: var(--color-neutral-500); line-height: 1.6;">
+          Das Siegel bestätigt die <strong>Selbst-Vorbereitung</strong> mit QPR-2026 zum genannten
+          Stand. Es ist keine amtliche Bewertung des Medizinischen Dienstes.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
