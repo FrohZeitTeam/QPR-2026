@@ -61,6 +61,20 @@ def create_checkout_session(db: Session, org: Organization, *, success_url: str,
         success_url=success_url,
         cancel_url=cancel_url,
         allow_promotion_codes=True,
+        # Deutschsprachige, B2B-gerechte Checkout-Seite (#verschönern):
+        locale="de",
+        billing_address_collection="required",      # korrekte Rechnungsadresse
+        tax_id_collection={"enabled": True},          # USt-IdNr für Geschäftskunden
+        customer_update={"address": "auto", "name": "auto"},  # in Customer übernehmen
+        custom_text={
+            "submit": {
+                "message": (
+                    f"{settings.billing_price_eur} € netto pro Monat · "
+                    f"{settings.billing_commitment_months} Monate Mindestlaufzeit · "
+                    "Rechnung mit ausgewiesener MwSt. Jederzeit über das Kundenportal verwaltbar."
+                )
+            },
+        },
         subscription_data={"metadata": {"org_id": str(org.id)}},
         metadata={"org_id": str(org.id)},
     )
