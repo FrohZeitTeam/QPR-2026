@@ -601,21 +601,6 @@ export default function DashboardPage() {
             );
           })()}
 
-          {/* Freundlicher Hinweis statt Warnton */}
-          <Alert
-            tone="info"
-            title="Gut zu wissen"
-            icon={
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            }
-          >
-            Diese Übersicht ist Ihre persönliche Vorbereitung. Die verbindliche A–D-Bewertung
-            trifft später der Medizinische Dienst direkt vor Ort – anhand einzelner versorgter
-            Personen, nicht allein anhand der Unterlagen.
-          </Alert>
-
           {/* QB-Überblick — eine Reihe à 5 Karten (Top-Border je Ampel, #109) */}
           {qbEntries.length > 0 && (
             <div>
