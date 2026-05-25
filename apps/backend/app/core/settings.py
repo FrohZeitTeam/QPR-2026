@@ -49,15 +49,22 @@ class Settings(BaseSettings):
     # Leer = Billing deaktiviert (UI zeigt „Kontakt aufnehmen", keine Checkout-Calls).
     stripe_secret_key: str = ""
     stripe_webhook_secret: str = ""
-    stripe_price_id: str = ""  # Monats-Preis (von scripts.stripe_setup)
+    stripe_price_id: str = ""  # Einzel-Monatspreis (80 €) — von scripts.stripe_setup
+    # Multi-Zugang (199 €, Träger-Bündel #100) — separater Preis, eigener Tier 'multi'.
+    stripe_price_id_multi: str = ""
     # subscription_tier, der bei aktivem Abo gesetzt wird (= voller Funktionsumfang).
     stripe_plan_tier: str = "pro"
     billing_commitment_months: int = 24
-    billing_price_eur: int = 80  # nur Anzeige
+    billing_price_eur: int = 80         # nur Anzeige (Einzel)
+    billing_price_eur_multi: int = 199  # nur Anzeige (Multi-Zugang)
 
     @property
     def billing_enabled(self) -> bool:
         return bool(self.stripe_secret_key and self.stripe_price_id)
+
+    @property
+    def multi_billing_enabled(self) -> bool:
+        return bool(self.stripe_secret_key and self.stripe_price_id_multi)
 
     # Observability
     log_level: str = "INFO"

@@ -1,21 +1,59 @@
-"""Einmaliges Stripe-Setup: Produkt + Monats-Preis (80 €) anlegen.
+"""Stripe-Setup: Produkt(e) + Monatspreis(e) anlegen (idempotent).
 
 Voraussetzung: STRIPE_SECRET_KEY ist gesetzt (Test- oder Live-Key).
-Ausführen (idempotent — sucht vorhandenes Produkt per Name):
 
-    docker exec -e STRIPE_SECRET_KEY=sk_test_... qpr_backend_prod \
-        python -m scripts.stripe_setup
+    # nur Multi-Zugang (199 €) anlegen (Default — Einzelpreis existiert bereits):
+    docker exec -i qpr_backend_prod python -m scripts.stripe_setup multi
+    # beide:
+    docker exec -i qpr_backend_prod python -m scripts.stripe_setup all
 
-Gibt die Price-ID aus → in infra/prod/.env als STRIPE_PRICE_ID eintragen,
-dann Backend neu starten.
+Gibt die jeweilige Price-ID aus → in infra/prod/.env eintragen
+(STRIPE_PRICE_ID bzw. STRIPE_PRICE_ID_MULTI), dann Backend neu starten.
 """
 
 from __future__ import annotations
 
+import sys
+
 from app.core.settings import settings
 
-PRODUCT_NAME = "QPR-2026"
-PRICE_EUR = 80
+# key → (Produktname, Beschreibung, Preis €, Env-Variable)
+PRODUCTS = {
+    "single": (
+        "QPR-2026",
+        "QPR-2026 — Vorbereitung auf die MD-Qualitätsprüfung (alle Funktionen).",
+        80, "STRIPE_PRICE_ID",
+    ),
+    "multi": (
+        "QPR-2026 Multi-Zugang",
+        "QPR-2026 Multi-Zugang — ein Konto, unbegrenzt Standorte (Träger-Bündel).",
+        199, "STRIPE_PRICE_ID_MULTI",
+    ),
+}
+
+
+def ensure_price(stripe, name: str, description: str, eur: int, nickname: str):
+    products = stripe.Product.search(query=f"name:'{name}'")
+    product = products["data"][0] if products["data"] else stripe.Product.create(
+        name=name, description=description,
+    )
+    prices = stripe.Price.list(product=product["id"], active=True, limit=100)
+    monthly = next(
+        (
+            p for p in prices["data"]
+            if p.get("recurring", {}).get("interval") == "month"
+            and p.get("unit_amount") == eur * 100
+            and p.get("currency") == "eur"
+        ),
+        None,
+    )
+    created = monthly is None
+    if monthly is None:
+        monthly = stripe.Price.create(
+            product=product["id"], currency="eur", unit_amount=eur * 100,
+            recurring={"interval": "month"}, nickname=nickname,
+        )
+    return product, monthly, created
 
 
 def main() -> None:
@@ -25,39 +63,17 @@ def main() -> None:
 
     stripe.api_key = settings.stripe_secret_key
 
-    # Produkt suchen oder anlegen
-    products = stripe.Product.search(query=f"name:'{PRODUCT_NAME}'")
-    product = products["data"][0] if products["data"] else stripe.Product.create(
-        name=PRODUCT_NAME,
-        description="QPR-2026 — Vorbereitung auf die MD-Qualitätsprüfung (alle Funktionen).",
-    )
-    print(f"Produkt: {product['id']} ({product['name']})")
-
-    # Monats-Preis suchen oder anlegen
-    prices = stripe.Price.list(product=product["id"], active=True, limit=100)
-    monthly = next(
-        (
-            p for p in prices["data"]
-            if p.get("recurring", {}).get("interval") == "month"
-            and p.get("unit_amount") == PRICE_EUR * 100
-            and p.get("currency") == "eur"
-        ),
-        None,
-    )
-    if monthly is None:
-        monthly = stripe.Price.create(
-            product=product["id"],
-            currency="eur",
-            unit_amount=PRICE_EUR * 100,
-            recurring={"interval": "month"},
-            nickname="QPR-2026 Monatsabo",
-        )
-        print("Preis NEU angelegt.")
-    else:
-        print("Preis bereits vorhanden.")
+    which = sys.argv[1] if len(sys.argv) > 1 else "multi"  # Default: nur Multi
+    keys = list(PRODUCTS) if which == "all" else [which]
+    if any(k not in PRODUCTS for k in keys):
+        raise SystemExit("Argument: single | multi | all")
 
     print("\n→ In infra/prod/.env eintragen:")
-    print(f"STRIPE_PRICE_ID={monthly['id']}")
+    for k in keys:
+        name, desc, eur, envvar = PRODUCTS[k]
+        product, price, created = ensure_price(stripe, name, desc, eur, f"{name} Monatsabo")
+        print(f"# {name} ({eur} €): {'NEU angelegt' if created else 'bereits vorhanden'}")
+        print(f"{envvar}={price['id']}")
 
 
 if __name__ == "__main__":

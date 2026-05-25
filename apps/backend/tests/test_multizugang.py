@@ -88,6 +88,28 @@ class TestStandortEndpoint:
 
 # ─── Portfolio (API) ──────────────────────────────────────────────────────────
 
+class TestBillingTierMapping:
+    def test_tier_from_price_id(self, monkeypatch):
+        from app.core.settings import settings
+        from app.services import billing_service as bs
+        monkeypatch.setattr(settings, "stripe_price_id", "price_single", raising=False)
+        monkeypatch.setattr(settings, "stripe_price_id_multi", "price_multi", raising=False)
+
+        multi = {"items": {"data": [{"price": {"id": "price_multi"}}]}}
+        single = {"items": {"data": [{"price": {"id": "price_single"}}]}}
+        assert bs._tier_for_subscription(multi) == "multi"
+        assert bs._tier_for_subscription(single) == settings.stripe_plan_tier
+        assert bs._tier_for_subscription({}) == settings.stripe_plan_tier  # Fallback
+
+    def test_checkout_multi_503_when_unconfigured(self, monkeypatch):
+        from app.core.settings import settings
+        from app.services import billing_service as bs
+        monkeypatch.setattr(settings, "stripe_price_id_multi", "", raising=False)
+        with pytest.raises(HTTPException) as exc:
+            bs._price_for_plan("multi")
+        assert exc.value.status_code == 503
+
+
 class TestPortfolio:
     def test_includes_home_and_standort(self, client, onboarded_org, db_session):
         _set_tier(db_session, onboarded_org["org_id"], "multi")

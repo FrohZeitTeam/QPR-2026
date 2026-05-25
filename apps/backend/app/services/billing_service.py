@@ -50,14 +50,29 @@ def _ensure_customer(db: Session, org: Organization) -> str:
     return customer["id"]
 
 
-def create_checkout_session(db: Session, org: Organization, *, success_url: str, cancel_url: str) -> str:
-    """Erzeugt eine Stripe-Checkout-Session (Abo) und gibt die URL zurück."""
+def _price_for_plan(plan: str) -> tuple[str, int]:
+    """(price_id, anzeige_eur) für den gewählten Plan. 503, wenn nicht konfiguriert."""
+    if plan == "multi":
+        if not settings.stripe_price_id_multi:
+            raise HTTPException(status_code=503, detail="Multi-Zugang ist nicht konfiguriert.")
+        return settings.stripe_price_id_multi, settings.billing_price_eur_multi
+    return settings.stripe_price_id, settings.billing_price_eur
+
+
+def create_checkout_session(
+    db: Session, org: Organization, *, success_url: str, cancel_url: str, plan: str = "single",
+) -> str:
+    """Erzeugt eine Stripe-Checkout-Session (Abo) und gibt die URL zurück.
+
+    plan: 'single' (80 €) oder 'multi' (199 €, Träger-Bündel #100).
+    """
     stripe = _stripe()
+    price_id, price_eur = _price_for_plan(plan)
     customer_id = _ensure_customer(db, org)
     session = stripe.checkout.Session.create(
         mode="subscription",
         customer=customer_id,
-        line_items=[{"price": settings.stripe_price_id, "quantity": 1}],
+        line_items=[{"price": price_id, "quantity": 1}],
         success_url=success_url,
         cancel_url=cancel_url,
         allow_promotion_codes=True,
@@ -69,7 +84,7 @@ def create_checkout_session(db: Session, org: Organization, *, success_url: str,
         custom_text={
             "submit": {
                 "message": (
-                    f"{settings.billing_price_eur} € netto pro Monat · "
+                    f"{price_eur} € netto pro Monat · "
                     f"{settings.billing_commitment_months} Monate Mindestlaufzeit · "
                     "Rechnung mit ausgewiesener MwSt. Jederzeit über das Kundenportal verwaltbar."
                 )
@@ -126,6 +141,23 @@ def _org_by_customer(db: Session, customer_id: str | None, org_id: str | None) -
     return None
 
 
+def _tier_for_subscription(sub: dict) -> str:
+    """Leitet den subscription_tier aus der Preis-ID des Abos ab (Multi vs. Einzel).
+    Fällt auf settings.stripe_plan_tier zurück, wenn die Preis-ID unbekannt ist."""
+    price_id = None
+    try:
+        items = (sub.get("items") or {}).get("data") or []
+        if items:
+            price_id = (items[0].get("price") or {}).get("id")
+    except Exception:  # pragma: no cover — defensiv
+        price_id = None
+    if price_id and settings.stripe_price_id_multi and price_id == settings.stripe_price_id_multi:
+        return "multi"
+    if price_id and settings.stripe_price_id and price_id == settings.stripe_price_id:
+        return settings.stripe_plan_tier
+    return settings.stripe_plan_tier
+
+
 def _activate(db: Session, org: Organization, sub: dict) -> None:
     org.stripe_subscription_id = sub.get("id")
     org.subscription_status = sub.get("status")
@@ -134,7 +166,7 @@ def _activate(db: Session, org: Organization, sub: dict) -> None:
         org.current_period_end = datetime.utcfromtimestamp(int(cpe))
     active = sub.get("status") in ("active", "trialing")
     if active:
-        org.subscription_tier = settings.stripe_plan_tier
+        org.subscription_tier = _tier_for_subscription(sub)
         if org.commitment_until is None:
             org.commitment_until = datetime.utcnow() + timedelta(
                 days=30 * settings.billing_commitment_months

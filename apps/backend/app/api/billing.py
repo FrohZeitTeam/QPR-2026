@@ -29,6 +29,10 @@ class BillingStatus(BaseModel):
     has_subscription: bool
     price_eur: int
     commitment_months: int
+    # Multi-Zugang (#100)
+    multi_billing_enabled: bool
+    price_eur_multi: int
+    is_multi: bool
 
 
 class CheckoutResponse(BaseModel):
@@ -52,15 +56,21 @@ def billing_status(
         has_subscription=bool(org.stripe_subscription_id),
         price_eur=settings.billing_price_eur,
         commitment_months=settings.billing_commitment_months,
+        multi_billing_enabled=settings.multi_billing_enabled,
+        price_eur_multi=settings.billing_price_eur_multi,
+        is_multi=org.subscription_tier == "multi",
     )
 
 
 @router.post("/checkout", response_model=CheckoutResponse)
 def checkout(
+    plan: str = "single",
     ctx: CurrentContext = Depends(require_role("inhaber")),
     db: Session = Depends(get_db),
 ):
-    """Startet das Abo (nur Inhaber). Gibt die Stripe-Checkout-URL zurück."""
+    """Startet das Abo (nur Inhaber). plan='single' (80 €) oder 'multi' (199 €)."""
+    if plan not in ("single", "multi"):
+        raise HTTPException(status_code=422, detail="Ungültiger plan (single|multi).")
     org = get_organization_by_id(db, ctx.org_id)
     if org is None:
         raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
@@ -69,6 +79,7 @@ def checkout(
         db, org,
         success_url=f"{base}/konto?billing=success",
         cancel_url=f"{base}/konto?billing=cancel",
+        plan=plan,
     )
     return CheckoutResponse(url=url)
 
