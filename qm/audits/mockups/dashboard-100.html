@@ -72,7 +72,7 @@
   .ring-wrap svg{transform:rotate(-90deg);}
   .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
   .ring-center .pct{font-size:2.2rem;font-weight:800;color:var(--petrol-600);line-height:1;}
-  .ring-center small{font-size:.66rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:3px;}
+  .ring-center small{font-size:.56rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.01em;margin-top:4px;white-space:nowrap;}
   .hero-copy h2{font-size:1.12rem;font-weight:800;color:var(--petrol-900);margin-bottom:6px;}
   .hero-copy p{font-size:.88rem;color:var(--muted);line-height:1.5;margin-bottom:12px;max-width:34ch;}
   .grow-note{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;color:var(--a);
@@ -186,14 +186,15 @@
                   stroke-linecap="round" stroke-dasharray="427.3 427.3"/>
               </svg>
               <div class="ring-center">
-                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#1E8449" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:2px"><path d="M5 13l4 4L19 7"/></svg>
-                <span class="pct" style="color:#1E8449;font-size:1.5rem">100 %</span><small>Bearbeitungsstand</small>
+                <span style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1E8449;margin-bottom:5px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+                </span>
+                <span class="pct" style="color:#1E8449;font-size:1.6rem">100 %</span><small>abgeschlossen</small>
               </div>
             </div>
             <div class="hero-copy">
               <h2>Vollständig vorbereitet — alle 150 Prüfpunkte bearbeitet.</h2>
               <p>Ihr Bearbeitungsstand ist keine Qualitätsnote – die A–D-Bewertung trifft später der Medizinische Dienst vor Ort. Aber Sie gehen bestens vorbereitet in die Prüfung.</p>
-              <span class="grow-note">🌸 In voller Blüte — 100 % erreicht</span>
               <div class="bar"><span style="width:100%"></span></div>
               <div class="barlbl">150 / 150 Prüfpunkte · keine offenen Lücken</div>
             </div>
