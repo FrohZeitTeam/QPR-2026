@@ -773,3 +773,122 @@ export interface DigestPreviewResponse {
   item_count: number;
   rows: DigestRow[];
 }
+
+// ─── Fall-/Plausibilitäts-Modul (Projekt P3, R2) ───────────────────────────────
+
+export type CaseMobilitaet = "mobil" | "eingeschr" | "immobil";
+export type CaseKognition = "unauffaellig" | "leicht_mittel" | "schwer";
+export type CaseHkpAufwand = "keiner" | "gering" | "hoch";
+export type CaseStatus = "aktiv" | "archiviert";
+export type GliedIntern =
+  | "bedarf"
+  | "planung"
+  | "durchfuehrung"
+  | "wirksamkeit"
+  | "nachsteuerung";
+export type CaseSignal = "stark" | "teil" | "offen" | "nz";
+export type SignalStrang = "ergebnisqualitaet" | "schutz" | "info";
+export type CaseSchwere = "hinweis" | "risiko" | "schwer";
+
+export interface CareCase {
+  public_token: string;
+  org_id: number;
+  pruefteil: Pruefteil;
+  person_ref: string;
+  mobilitaet: CaseMobilitaet | null;
+  kognition: CaseKognition | null;
+  hkp_aufwand: CaseHkpAufwand | null;
+  in_musterstichprobe: boolean;
+  status: CaseStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CaseCreateRequest {
+  person_ref: string;
+  pruefteil?: Pruefteil;
+  mobilitaet?: CaseMobilitaet | null;
+  kognition?: CaseKognition | null;
+  hkp_aufwand?: CaseHkpAufwand | null;
+  in_musterstichprobe?: boolean;
+}
+
+export interface ChainGlied {
+  glied_intern: GliedIntern;
+  kettenglied: string;
+  signal: CaseSignal;
+  signal_strang: SignalStrang;
+  item_code: string | null;
+}
+
+export interface CaseChain {
+  qb_key: string;
+  aspect_code: string;
+  glieder: ChainGlied[];
+}
+
+export interface CaseFinding {
+  id: number | null;
+  regel_code: string;
+  qb_key: string;
+  aspect_code: string;
+  item_code: string | null;
+  schwere: CaseSchwere;
+  signal_strang: SignalStrang;
+  begruendung: string;
+  vertretbar: boolean | null;
+}
+
+export interface StrangResult {
+  ampel: AmpelValue | "grau";
+  schwaechste_glieder: Array<{
+    qb_key: string;
+    aspect_code: string;
+    glied_intern: GliedIntern;
+    kettenglied?: string;
+    signal?: CaseSignal;
+    item_code?: string | null;
+    begruendung?: string;
+  }>;
+}
+
+export interface CasePlausibilityDetail {
+  case: {
+    public_token: string;
+    person_ref: string;
+    mobilitaet: CaseMobilitaet | null;
+    kognition: CaseKognition | null;
+    hkp_aufwand: CaseHkpAufwand | null;
+    pruefteil: Pruefteil;
+    in_musterstichprobe: boolean;
+    status: CaseStatus;
+  };
+  chains: CaseChain[];
+  findings: CaseFinding[];
+  straenge: Record<string, StrangResult>;
+  disclaimer: string;
+  fachabnahme_aktiv: boolean;
+}
+
+export interface ChainLinkUpdateRequest {
+  qb_key: string;
+  item_code?: string | null;
+  signal: CaseSignal;
+  signal_strang?: SignalStrang;
+  belegt_durch_event_id?: number | null;
+  note?: string | null;
+}
+
+export interface StichprobeVorschlag {
+  vorschlag: Array<{
+    public_token: string;
+    person_ref: string;
+    mobilitaet: CaseMobilitaet | null;
+    kognition: CaseKognition | null;
+    hkp_aufwand: CaseHkpAufwand | null;
+    ergebnis_ampel: string | null;
+  }>;
+  schwaechste_glieder: Array<Record<string, unknown>>;
+  ziel: number;
+  disclaimer: string;
+}

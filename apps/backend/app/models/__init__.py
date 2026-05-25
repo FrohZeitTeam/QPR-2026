@@ -21,6 +21,11 @@ from app.models.intake import (
     OrgFact,
 )
 from app.models.digest import DigestSubscription, DigestLog
+from app.models.case_plausibility import (
+    CareCase,
+    CaseChainLink,
+    CasePlausibilityFinding,
+)
 
 __all__ = [
     "Organization",
@@ -48,4 +53,7 @@ __all__ = [
     "OrgFact",
     "DigestSubscription",
     "DigestLog",
+    "CareCase",
+    "CaseChainLink",
+    "CasePlausibilityFinding",
 ]
