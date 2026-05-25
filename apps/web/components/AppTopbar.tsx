@@ -6,6 +6,7 @@ import { roleLabel } from "@/lib/qb-labels";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { GLOSSARY } from "@/lib/glossary";
 import { TierBadge } from "@/components/ui/TierBadge";
+import { OrgSwitcher } from "@/components/OrgSwitcher";
 import { useAuth } from "@/lib/auth-context";
 
 interface AppTopbarProps {
@@ -55,6 +56,7 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
               />
             </span>
             <TierBadge org={org} />
+            <OrgSwitcher />
           </>
         ) : (
           <span className="text-gray-400 text-sm">Wird geladen …</span>

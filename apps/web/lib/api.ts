@@ -20,6 +20,27 @@ export function apiUrl(path: string): string {
   return `${BASE_URL}${path}`;
 }
 
+// ─── Aktive Org (Multi-Org #19) ─────────────────────────────────────────────────
+// Der Org-Wechsler legt die gewählte Mandanten-Org in localStorage ab; jeder Request
+// schickt sie als X-Org-Id. Ohne Eintrag → Heim-Org (Backend-Default).
+export const ACTIVE_ORG_KEY = "qpr_active_org";
+
+export function getActiveOrgId(): string | null {
+  if (typeof window === "undefined") return null;
+  return window.localStorage.getItem(ACTIVE_ORG_KEY);
+}
+
+export function setActiveOrgId(orgId: number | null): void {
+  if (typeof window === "undefined") return;
+  if (orgId === null) window.localStorage.removeItem(ACTIVE_ORG_KEY);
+  else window.localStorage.setItem(ACTIVE_ORG_KEY, String(orgId));
+}
+
+function applyActiveOrg(headers: Headers): void {
+  const id = getActiveOrgId();
+  if (id && !headers.has("X-Org-Id")) headers.set("X-Org-Id", id);
+}
+
 // ─── Error class ─────────────────────────────────────────────────────────────
 
 export class ApiRequestError extends Error {
@@ -154,6 +175,7 @@ export async function apiFetch<T = unknown>(
   if (typeof body === "string" && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
+  applyActiveOrg(headers);
 
   const res = await fetchWithRefresh(path, () =>
     fetch(url, {
@@ -195,11 +217,15 @@ export async function apiUpload<T = unknown>(
 ): Promise<T> {
   const url = `${BASE_URL}${path}`;
 
+  const headers = new Headers(options.headers);
+  applyActiveOrg(headers);
+
   const res = await fetchWithRefresh(path, () =>
     fetch(url, {
       method: "POST",
       ...options,
       body: form,
+      headers,
       credentials: "include",
       // Do NOT set Content-Type — browser sets it with the multipart boundary
     })
@@ -234,10 +260,14 @@ export async function apiBlob(
 ): Promise<{ blob: Blob; filename: string }> {
   const url = `${BASE_URL}${path}`;
 
+  const headers = new Headers(options.headers);
+  applyActiveOrg(headers);
+
   const res = await fetchWithRefresh(path, () =>
     fetch(url, {
       method: "GET",
       ...options,
+      headers,
       credentials: "include",
     })
   );

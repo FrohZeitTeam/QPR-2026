@@ -109,9 +109,8 @@ def get_current_context(
             status_code=status.HTTP_403_FORBIDDEN, detail="User ist inaktiv"
         )
 
-    # Token-Konsistenz prüfen — org und role müssen mit dem DB-Stand übereinstimmen.
-    # Falls ein User die Org wechselt oder seine Rolle geändert wird, wird der
-    # alte Token sofort ungültig (erzwingt Re-Login).
+    # Token-Konsistenz prüfen — das Token bildet die HEIM-Org/-Rolle ab und muss mit
+    # dem DB-Stand übereinstimmen (erzwingt Re-Login bei Heim-Org-/Rollenwechsel).
     if int(org_id_raw) != user.org_id or role_raw != user.role:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -119,7 +118,31 @@ def get_current_context(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    return CurrentContext(user=user, org_id=user.org_id, role=user.role)
+    # Aktive Org (#19): optionaler X-Org-Id-Header wählt einen anderen Mandanten.
+    # Ohne Header → Heim-Org (unverändertes Verhalten). Mit Header → gegen die
+    # Mitgliedschaften prüfen; fremde/nicht-zugewiesene Org → 404 (existenz-verbergend,
+    # wie der übrige Tenant-Schutz). Rolle kommt aus der Mitgliedschaft der aktiven Org.
+    org_id = user.org_id
+    role = user.role
+    requested = request.headers.get("x-org-id")
+    if requested:
+        try:
+            requested_id = int(requested)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Ungültige X-Org-Id")
+        if requested_id != user.org_id:
+            from app.repositories import membership_repository
+
+            membership = membership_repository.get(db, user.id, requested_id)
+            if membership is None:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail="Organisation nicht gefunden",
+                )
+            org_id = requested_id
+            role = membership.role
+
+    return CurrentContext(user=user, org_id=org_id, role=role)
 
 
 def require_usable_org(

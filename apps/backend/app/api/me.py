@@ -18,6 +18,48 @@ def get_me(ctx: CurrentContext = Depends(get_current_context)):
     return ctx.user
 
 
+class MyOrg(BaseModel):
+    org_id: int
+    name: str
+    pruefteil: str | None = None
+    role: str
+    is_primary: bool
+
+
+@router.get("/orgs", response_model=list[MyOrg])
+def list_my_orgs(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Alle Orgs, auf die der/die Nutzer:in zugreifen darf (Multi-Org, #19) —
+    Heim-Org + betreute Mandanten. Frontend nutzt das für den Org-Wechsler."""
+    from app.repositories import membership_repository
+    from app.repositories.organization_repository import get_organization_by_id
+
+    out: list[MyOrg] = []
+    seen: set[int] = set()
+    for m in membership_repository.list_for_user(db, ctx.user.id):
+        org = get_organization_by_id(db, m.org_id)
+        if org is None:
+            continue
+        seen.add(m.org_id)
+        out.append(MyOrg(
+            org_id=m.org_id, name=org.name,
+            pruefteil=getattr(org, "pruefteil", None),
+            role=m.role, is_primary=m.is_primary,
+        ))
+    # Defensiv: Heim-Org auch ohne Membership-Zeile sicher enthalten.
+    if ctx.user.org_id not in seen:
+        org = get_organization_by_id(db, ctx.user.org_id)
+        if org is not None:
+            out.insert(0, MyOrg(
+                org_id=org.id, name=org.name,
+                pruefteil=getattr(org, "pruefteil", None),
+                role=ctx.user.role, is_primary=True,
+            ))
+    return out
+
+
 @router.patch("", response_model=UserResponse)
 def update_me(
     payload: UserUpdateMe,

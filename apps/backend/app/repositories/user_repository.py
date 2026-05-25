@@ -60,6 +60,13 @@ def create_user(
     db.add(user)
     db.commit()
     db.refresh(user)
+    # Heim-Mitgliedschaft (#19): jeder User ist primäres Mitglied seiner Org.
+    from app.repositories import membership_repository
+
+    membership_repository.create(
+        db, user_id=user.id, org_id=org_id, role=role, is_primary=True
+    )
+    db.commit()
     return user
 
 

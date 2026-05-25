@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request, Response, UploadFile, status
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from sqlalchemy.orm import Session
 
 from app.api.auth import _set_cookies
@@ -223,6 +223,41 @@ def get_members(
     db: Session = Depends(get_db),
 ):
     return list_org_members(db, ctx.org_id)
+
+
+class BeraterGrantRequest(BaseModel):
+    email: EmailStr
+
+
+@router.post("/berater", status_code=status.HTTP_201_CREATED)
+def grant_berater_access(
+    payload: BeraterGrantRequest,
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """Gibt einem bestehenden Nutzer (per E-Mail) Berater-Zugriff auf DIESE Org (#19).
+    Multi-Org-Kanal: der Berater betreut den Mandanten unter seinem eigenen Login.
+    Voraussetzung: der Berater hat bereits ein QPR-Konto."""
+    from app.repositories.membership_repository import create as create_membership
+    from app.repositories.user_repository import get_user_by_email_global
+
+    berater = get_user_by_email_global(db, payload.email)
+    if berater is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Kein QPR-Konto mit dieser E-Mail gefunden. Der Berater muss sich zuerst registrieren.",
+        )
+    if berater.org_id == ctx.org_id:
+        raise HTTPException(status_code=422, detail="Dieser Nutzer gehört bereits zu Ihrer Organisation.")
+
+    create_membership(db, user_id=berater.id, org_id=ctx.org_id, role="berater", is_primary=False)
+    db.commit()
+    audit_service.log(
+        db, user_id=ctx.user.id, org_id=ctx.org_id,
+        action="org.berater_granted", entity_type="user", entity_id=berater.id,
+        payload={"berater_email": payload.email},
+    )
+    return {"granted": True, "berater_email": payload.email, "org_id": ctx.org_id}
 
 
 @router.post("/members/invite", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
