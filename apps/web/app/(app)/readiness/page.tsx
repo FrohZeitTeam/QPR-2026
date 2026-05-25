@@ -4,10 +4,12 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import { ApiRequestError } from "@/lib/api";
-import type { AssessmentListItem } from "@/lib/types";
+import type { AssessmentListItem, AssessmentDetail } from "@/lib/types";
 import { friendlyError } from "@/lib/errors";
 import { PageHeader, Button, Badge, Alert, Spinner, EmptyState } from "@/components/ui";
 import { VerlaufTrend } from "@/components/readiness/VerlaufTrend";
+import { ProgressRing } from "@/components/illustrations/ProgressRing";
+import { GrowthPlant } from "@/components/illustrations/GrowthPlant";
 
 const CURRENT_YEAR = new Date().getFullYear();
 // Auswahl beim Anlegen: Vorjahr bis zwei Jahre voraus (vorausschauende Vorbereitung).
@@ -34,48 +36,53 @@ function formatDate(iso: string) {
 
 function ActiveCheckCard({
   assessment,
+  detail,
   onClick,
 }: {
   assessment: AssessmentListItem;
+  detail: AssessmentDetail | null;
   onClick: () => void;
 }) {
+  const pct =
+    detail && detail.total_items > 0
+      ? Math.round((detail.total_answered / detail.total_items) * 100)
+      : null;
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="w-full text-left bg-petrol-50 border border-petrol-300 rounded-xl p-5 hover:border-petrol-500 hover:shadow-sm transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-1"
-    >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span className="text-xs font-semibold uppercase tracking-wide text-petrol-600">
-              Laufender Check
-            </span>
-            <Badge tone="petrol" dot>
-              {statusLabel(assessment.status)}
-            </Badge>
+    <div className="rounded-2xl border border-petrol-200 bg-white p-6 shadow-sm">
+      <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
+        {pct !== null && <ProgressRing percent={pct} size={132} className="shrink-0" />}
+        <div className="min-w-0 flex-1">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <Badge tone="petrol" dot>{statusLabel(assessment.status)}</Badge>
             <Badge tone="gray">Prüfjahr {assessment.pruefjahr}</Badge>
           </div>
-          <p className="font-semibold text-gray-900 truncate group-hover:text-petrol-700">
-            {assessment.title ?? `Readiness-Check #${assessment.id}`}
+          <p className="text-lg font-bold text-petrol-900">
+            {assessment.title ?? `Readiness-Check ${assessment.pruefjahr}`}
           </p>
-          <p className="text-xs text-gray-500 mt-1">
-            Erstellt: {formatDate(assessment.created_at)}
+          <p className="mt-1 text-xs text-gray-500">
+            Erstellt: {formatDate(assessment.created_at)} · zuletzt bearbeitet:{" "}
+            {formatDate(assessment.updated_at)}
+            {detail && detail.total_items > 0
+              ? ` · ${detail.total_answered} / ${detail.total_items} Prüfpunkte`
+              : ""}
           </p>
-        </div>
-        <div className="shrink-0 flex items-center">
-          <svg
-            className="w-5 h-5 text-petrol-500 transition-colors"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={1.5}
+          <Button
+            onClick={onClick}
+            className="mt-4"
+            rightIcon={
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            }
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
+            Readiness-Check fortsetzen
+          </Button>
+        </div>
+        <div className="hidden shrink-0 self-end sm:block">
+          <GrowthPlant progress={pct ?? 10} size={110} sway />
         </div>
       </div>
-    </button>
+    </div>
   );
 }
 
@@ -94,35 +101,41 @@ function HistoryCard({
       onClick={onClick}
       className="w-full text-left bg-white border border-gray-200 rounded-lg p-4 hover:border-petrol-300 hover:shadow-sm transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-1"
     >
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center gap-4">
+        {/* Schloss: abgeschlossene/archivierte Checks sind nur ansehbar (read-only) */}
+        <span className="grid h-9 w-9 flex-none place-items-center rounded-lg bg-gray-100 text-gray-400">
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 11v3m-6-3a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2v-6zm2-2V7a4 4 0 118 0v2" />
+          </svg>
+        </span>
         <div className="flex-1 min-w-0">
-          <p className="font-medium text-gray-800 truncate group-hover:text-petrol-700 text-sm">
-            {assessment.title ?? `Readiness-Check #${assessment.id}`}
+          <p className="truncate text-sm font-semibold text-gray-800 group-hover:text-petrol-700">
+            {assessment.title ?? `Readiness-Check ${assessment.pruefjahr}`}
           </p>
-          <div className="flex items-center gap-3 mt-1.5 flex-wrap">
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <Badge tone={assessment.status === "completed" ? "green" : "gray"}>
               {statusLabel(assessment.status)}
             </Badge>
             <Badge tone="gray">Prüfjahr {assessment.pruefjahr}</Badge>
-            <span className="text-xs text-gray-400">
-              Erstellt: {formatDate(assessment.created_at)}
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700">
+              <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 11v3m-6-3a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2v-6zm2-2V7a4 4 0 118 0v2" />
+              </svg>
+              Nur Ansicht
             </span>
-            {assessment.completed_at && (
-              <span className="text-xs text-gray-400">
-                Abgeschlossen: {formatDate(assessment.completed_at)}
-              </span>
-            )}
+            <span className="text-xs text-gray-400">
+              {assessment.completed_at
+                ? `Abgeschlossen: ${formatDate(assessment.completed_at)}`
+                : `Erstellt: ${formatDate(assessment.created_at)}`}
+            </span>
           </div>
         </div>
-        <svg
-          className="w-4 h-4 text-gray-300 group-hover:text-petrol-500 transition-colors shrink-0"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={1.5}
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
+        <span className="flex shrink-0 items-center gap-1 text-sm font-medium text-petrol-700">
+          Ansehen
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </span>
       </div>
     </button>
   );
@@ -137,6 +150,7 @@ export default function ReadinessPage() {
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [year, setYear] = useState<number>(CURRENT_YEAR);
+  const [activeDetail, setActiveDetail] = useState<AssessmentDetail | null>(null);
 
   const loadAssessments = useCallback(async () => {
     try {
@@ -165,6 +179,26 @@ export default function ReadinessPage() {
   useEffect(() => {
     loadAssessments();
   }, [loadAssessments]);
+
+  // Detail des laufenden Checks für den Bearbeitungsstand-Ring im Aktiv-Karten-Hero.
+  useEffect(() => {
+    const active = assessments.find((a) => a.status === "in_progress");
+    if (!active) {
+      setActiveDetail(null);
+      return;
+    }
+    let cancelled = false;
+    apiFetch<AssessmentDetail>(`/api/readiness/assessments/${active.id}`)
+      .then((d) => {
+        if (!cancelled) setActiveDetail(d);
+      })
+      .catch(() => {
+        if (!cancelled) setActiveDetail(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [assessments]);
 
   async function handleCreate() {
     setCreating(true);
@@ -282,18 +316,9 @@ export default function ReadinessPage() {
             </h2>
             <ActiveCheckCard
               assessment={inProgressAssessment}
+              detail={activeDetail}
               onClick={() => router.push(`/readiness/${inProgressAssessment.public_token}`)}
             />
-            <Button
-              onClick={() => router.push(`/readiness/${inProgressAssessment.public_token}`)}
-              leftIcon={
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              }
-            >
-              Readiness-Check fortsetzen
-            </Button>
           </section>
         )}
 

@@ -122,6 +122,34 @@ export default function LueckenPage() {
           </div>
         )}
 
+        {/* Dringlichkeits-Überblick (Design-Refresh #111): Kritisch/Wichtig/Hinweis */}
+        {!loading && gaps && gaps.total_gaps > 0 && (() => {
+          const all = Object.values(gaps.gaps_by_qb).flat();
+          const kritisch = all.filter((g) => g.status === "D" || g.status === "nein").length;
+          const wichtig = all.filter((g) => g.status === "C").length;
+          const hinweis = all.length - kritisch - wichtig;
+          const cards = [
+            { n: kritisch, label: "Kritisch", sub: "D / nein · negative Folgen", cls: "border-l-ampel-rot", num: "bg-ampel-rot" },
+            { n: wichtig, label: "Wichtig", sub: "C · Handlungsbedarf", cls: "border-l-ampel-orange", num: "bg-ampel-orange" },
+            { n: hinweis, label: "Hinweis", sub: "B / teilweise / offen", cls: "border-l-ampel-gelb", num: "bg-ampel-gelb" },
+          ];
+          return (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {cards.map((c) => (
+                <div key={c.label} className={`flex items-center gap-3 rounded-xl border border-gray-200 ${c.cls} border-l-4 bg-white p-4`}>
+                  <span className={`grid h-9 w-9 flex-none place-items-center rounded-lg text-sm font-extrabold text-white ${c.num}`}>
+                    {c.n}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-gray-800">{c.label}</p>
+                    <p className="text-xs text-gray-500">{c.sub}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
+
         {/* Content */}
         {!loading && gaps && (
           <Card>
