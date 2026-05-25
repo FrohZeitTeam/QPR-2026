@@ -48,6 +48,9 @@ export default function OnboardingPage() {
   const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("");
 
+  // AGB/AVV-Zustimmung (#54)
+  const [agbAccepted, setAgbAccepted] = useState(false);
+
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -278,16 +281,44 @@ export default function OnboardingPage() {
                 placeholder="+49 …"
               />
 
-              {/* Transparenz: Preis/Laufzeit + Einwilligung (DSGVO Art. 13, R2-5) */}
+              {/* Transparenz: Preis/Laufzeit (DSGVO Art. 13, R2-5) */}
               <div className="rounded-lg bg-petrol-50 border border-petrol-100 px-3 py-2.5 text-xs text-petrol-800 leading-relaxed">
                 <span className="font-semibold">14 Tage kostenlos testen</span> — voller
                 Funktionsumfang, ohne Kreditkarte. Danach 80 € / Monat (netto), Mindestlaufzeit
-                24 Monate. Mit „Konto erstellen" stimmen Sie unseren{" "}
-                <a href="/agb" target="_blank" rel="noopener" className="underline hover:text-petrol-900">AGB</a>{" "}
-                und der{" "}
-                <a href="/datenschutz" target="_blank" rel="noopener" className="underline hover:text-petrol-900">Datenschutzerklärung</a>{" "}
-                zu.
+                24 Monate.
               </div>
+
+              {/* AGB-Zustimmung per Checkbox (#54) */}
+              <label className="flex items-start gap-3 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  required
+                  checked={agbAccepted}
+                  onChange={(e) => setAgbAccepted(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-cta focus:ring-cta shrink-0"
+                  aria-required="true"
+                />
+                <span className="text-sm text-gray-700 leading-snug">
+                  Ich habe die{" "}
+                  <a href="/agb" target="_blank" rel="noopener" className="text-petrol-700 underline hover:text-petrol-900">
+                    AGB
+                  </a>{" "}
+                  und die{" "}
+                  <a href="/datenschutz" target="_blank" rel="noopener" className="text-petrol-700 underline hover:text-petrol-900">
+                    Datenschutzerklärung
+                  </a>{" "}
+                  gelesen und stimme diesen zu.{" "}
+                  <span className="text-red-500">*</span>
+                </span>
+              </label>
+
+              {/* AVV-Hinweis: wird nach Registrierung unter Konto → Recht & Daten sichtbar */}
+              <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 leading-relaxed">
+                <span className="font-semibold">DSGVO-Hinweis:</span> Sobald Sie echte
+                Pflegebedürftigendaten verarbeiten, ist die Auftragsverarbeitungs-Vereinbarung
+                (AVV) gesondert zu unterzeichnen — das dauert nur einen Moment und erledigen
+                Sie unter <span className="font-medium">Konto → Recht &amp; Daten</span>.
+              </p>
 
               <div className="flex gap-3 pt-2">
                 <Button
@@ -298,7 +329,7 @@ export default function OnboardingPage() {
                 >
                   Zurück
                 </Button>
-                <Button type="submit" fullWidth loading={loading}>
+                <Button type="submit" fullWidth loading={loading} disabled={!agbAccepted}>
                   {loading ? "Wird registriert …" : "Konto erstellen"}
                 </Button>
               </div>

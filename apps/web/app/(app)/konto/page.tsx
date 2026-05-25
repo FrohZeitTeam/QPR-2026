@@ -818,7 +818,6 @@ export default function KontoPage() {
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteFirstName, setInviteFirstName] = useState("");
   const [inviteLastName, setInviteLastName] = useState("");
-  const [invitePassword, setInvitePassword] = useState("");
   const [inviteRole, setInviteRole] = useState<UserRole>("pflegekraft");
   const [inviteSaving, setInviteSaving] = useState(false);
   const [inviteMsg, setInviteMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -970,10 +969,11 @@ export default function KontoPage() {
     try {
       const payload: MemberInviteRequest = {
         email: inviteEmail,
-        password: invitePassword,
         first_name: inviteFirstName,
         last_name: inviteLastName,
         role: inviteRole,
+        // Kein Klartext-Passwort vom Admin erforderlich (#52): Server generiert es.
+        // Die Person kann ihr Passwort über "Passwort vergessen" setzen.
       };
       await apiFetch("/api/org/members/invite", {
         method: "POST",
@@ -981,12 +981,11 @@ export default function KontoPage() {
       });
       setInviteMsg({
         type: "success",
-        text: `${inviteFirstName} ${inviteLastName} wurde erfolgreich eingeladen.`,
+        text: `${inviteFirstName} ${inviteLastName} wurde angelegt. Die Person kann ihr Passwort über „Passwort vergessen" auf der Login-Seite setzen.`,
       });
       setInviteEmail("");
       setInviteFirstName("");
       setInviteLastName("");
-      setInvitePassword("");
       setInviteRole("pflegekraft");
       loadMembers();
     } catch (e) {
@@ -1594,6 +1593,26 @@ export default function KontoPage() {
         </Section>
       )}
 
+      {/* ── Stammdaten-Import (Pflegesoftware) — #56: unter "Organisation", nicht "Recht" ── */}
+      {tab === "organisation" && isInhaber && (
+        <Section title="Stammdaten-Import (Pflegesoftware)">
+          {hasCapability(org, "integration") ? (
+            <StammdatenImportSection
+              onApplied={(updated) => {
+                setOrg(updated);
+                populateOrgForm(updated);
+              }}
+            />
+          ) : (
+            <UpgradeHint
+              cap="integration"
+              title="Stammdaten-Import aus Ihrer Pflegesoftware"
+              description="Importieren Sie Betriebsstammdaten per CSV-Export direkt aus Ihrer Pflegesoftware. Diese Zusatzfunktion ist nicht im Standard-Vollzugang enthalten — sprechen Sie uns an."
+            />
+          )}
+        </Section>
+      )}
+
       {/* ── Abo & Abrechnung ── */}
       {tab === "abo" && (
       <Section id="abo" title="Abo & Abrechnung">
@@ -1615,25 +1634,6 @@ export default function KontoPage() {
         </Section>
       )}
 
-      {/* ── Stammdaten-Import (Pflegesoftware) — Capability: integration ── */}
-      {tab === "recht" && isInhaber && (
-        <Section title="Stammdaten-Import (Pflegesoftware)">
-          {hasCapability(org, "integration") ? (
-            <StammdatenImportSection
-              onApplied={(updated) => {
-                setOrg(updated);
-                populateOrgForm(updated);
-              }}
-            />
-          ) : (
-            <UpgradeHint
-              cap="integration"
-              title="Stammdaten-Import aus Ihrer Pflegesoftware"
-              description="Importieren Sie Betriebsstammdaten per CSV-Export direkt aus Ihrer Pflegesoftware. Diese Zusatzfunktion ist nicht im Standard-Vollzugang enthalten — sprechen Sie uns an."
-            />
-          )}
-        </Section>
-      )}
 
       {/* ── Rechtliche Vereinbarungen ── */}
       {tab === "recht" && (
@@ -1708,15 +1708,10 @@ export default function KontoPage() {
                 onChange={(e) => setInviteEmail(e.target.value)}
                 required
               />
-              <Input
-                label="Passwort"
-                type="password"
-                value={invitePassword}
-                onChange={(e) => setInvitePassword(e.target.value)}
-                autoComplete="new-password"
-                required
-                minLength={8}
-              />
+              <Alert tone="info">
+                Kein Passwort erforderlich — die Person kann sich über „Passwort vergessen" auf der
+                Login-Seite ein Passwort setzen.
+              </Alert>
               <Select
                 label="Rolle"
                 value={inviteRole}

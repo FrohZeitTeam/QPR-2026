@@ -9,6 +9,7 @@ import { CoverageHeader } from "@/components/documents/CoverageHeader";
 import { SlotMatrix } from "@/components/documents/SlotMatrix";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "@/components/documents/constants";
 import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass } from "@/components/ui";
+import { AvvGateBanner } from "@/components/ui/AvvGateBanner";
 
 // ─── QB filter chips for the ZIP download ────────────────────────────────────
 
@@ -244,6 +245,11 @@ export default function DokumentePage() {
         title="Prüfungsmappe"
         description="Schließen Sie Lücken in Ihrer Mappen-Soll-Struktur: Laden Sie Nachweise direkt beim passenden Eintrag hoch oder erzeugen Sie Entwürfe. So ist die Zuordnung automatisch korrekt."
       />
+
+      {/* ── AVV-Gate-Banner (#55) — DSGVO Art. 28 ────────────────────────────── */}
+      {!orgLoading && org && !org.avv_accepted && (
+        <AvvGateBanner avvAccepted={false} anchorHref="/konto?tab=recht#vereinbarungen" />
+      )}
 
       {/* ── Demo-Hinweis-Banner ───────────────────────────────────────────────── */}
       {!orgLoading && isDemo && (
