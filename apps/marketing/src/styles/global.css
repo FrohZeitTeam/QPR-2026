@@ -29,6 +29,11 @@
   --color-ampel-b-bg: #FEF9E7;
   --color-ampel-c-bg: #FEF0E7;
   --color-ampel-d-bg: #FDEAEA;
+  /* WCAG-AA-feste TEXT-Varianten (b/c als Schrift auf hellem bg verfehlten 4.5:1:
+     #B7950B 2,87:1, #CA6F1E 3,62:1). Identisch zu den App-Tokens. Dots/Border
+     bleiben auf den kräftigeren Marken-Werten oben. */
+  --color-ampel-b-text: #8a5a12;
+  --color-ampel-c-text: #b5510e;
 
   /* Stichtag-Badge */
   --color-urgent-bg:     #FEF3C7;
@@ -300,13 +305,13 @@
   }
   .badge-yellow {
     display: inline-flex; align-items: center; gap: 0.4rem;
-    background: var(--color-ampel-b-bg); color: var(--color-ampel-b);
+    background: var(--color-ampel-b-bg); color: var(--color-ampel-b-text);
     font-weight: 600; font-size: 0.75rem; padding: 0.25rem 0.75rem;
     border-radius: 9999px; border: 1.5px solid var(--color-ampel-b);
   }
   .badge-orange {
     display: inline-flex; align-items: center; gap: 0.4rem;
-    background: var(--color-ampel-c-bg); color: var(--color-ampel-c);
+    background: var(--color-ampel-c-bg); color: var(--color-ampel-c-text);
     font-weight: 600; font-size: 0.75rem; padding: 0.25rem 0.75rem;
     border-radius: 9999px; border: 1.5px solid var(--color-ampel-c);
   }
@@ -319,8 +324,8 @@
 
   /* Ampel chips A/B/C/D */
   .chip-a { background: var(--color-ampel-a-bg); color: var(--color-ampel-a); }
-  .chip-b { background: var(--color-ampel-b-bg); color: var(--color-ampel-b); }
-  .chip-c { background: var(--color-ampel-c-bg); color: var(--color-ampel-c); }
+  .chip-b { background: var(--color-ampel-b-bg); color: var(--color-ampel-b-text); }
+  .chip-c { background: var(--color-ampel-c-bg); color: var(--color-ampel-c-text); }
   .chip-d { background: var(--color-ampel-d-bg); color: var(--color-ampel-d); }
 
   .bewertung-chip {
