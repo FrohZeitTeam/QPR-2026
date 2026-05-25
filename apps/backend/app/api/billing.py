@@ -33,6 +33,8 @@ class BillingStatus(BaseModel):
     multi_billing_enabled: bool
     price_eur_multi: int
     is_multi: bool
+    # Träger-Standort: über das Träger-Abo freigeschaltet, kein Eigen-Abo/Checkout.
+    is_standort: bool
 
 
 class CheckoutResponse(BaseModel):
@@ -59,6 +61,7 @@ def billing_status(
         multi_billing_enabled=settings.multi_billing_enabled,
         price_eur_multi=settings.billing_price_eur_multi,
         is_multi=org.subscription_tier == "multi",
+        is_standort=org.parent_org_id is not None,
     )
 
 

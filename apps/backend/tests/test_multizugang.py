@@ -134,6 +134,15 @@ class TestCheckoutGuards:
         r = client.post("/api/billing/checkout", headers={"X-Org-Id": str(st_id)})
         assert r.status_code == 409, r.text
 
+    def test_status_reports_is_standort(self, client, onboarded_org, db_session):
+        _set_tier(db_session, onboarded_org["org_id"], "multi")
+        st_id = client.post(
+            "/api/org/standorte", json={"name": "S1", "pruefteil": "1a"}
+        ).json()["id"]
+        assert client.get("/api/billing/status").json()["is_standort"] is False
+        st = client.get("/api/billing/status", headers={"X-Org-Id": str(st_id)}).json()
+        assert st["is_standort"] is True
+
     def test_no_double_subscription(self, client, onboarded_org, db_session):
         org = db_session.get(Organization, onboarded_org["org_id"])
         org.stripe_subscription_id = "sub_existing"

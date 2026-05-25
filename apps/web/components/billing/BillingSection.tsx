@@ -17,6 +17,7 @@ interface BillingStatus {
   multi_billing_enabled: boolean;
   price_eur_multi: number;
   is_multi: boolean;
+  is_standort: boolean;
 }
 
 const CONTACT_EMAIL = "info@froehlichdienste.de";
@@ -36,10 +37,13 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [flash, setFlash] = useState<"success" | "cancel" | null>(null);
+  const [planIntent, setPlanIntent] = useState<"multi" | null>(null);
 
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("billing");
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get("billing");
     if (p === "success" || p === "cancel") setFlash(p);
+    if (params.get("plan") === "multi") setPlanIntent("multi");
     apiFetch<BillingStatus>("/api/billing/status")
       .then(setStatus)
       .catch(() => setError("Abo-Status konnte nicht geladen werden."))
@@ -72,6 +76,27 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
     );
   }
 
+  // Träger-Standort: über das Träger-Abo freigeschaltet → kein eigenes Abo/Checkout.
+  if (status?.is_standort) {
+    return (
+      <div className="rounded-xl border border-petrol-200 bg-petrol-50/50 p-5">
+        <div className="flex items-center gap-2">
+          <h4 className="text-base font-semibold text-petrol-800">Über Träger-Abo freigeschaltet</h4>
+          <Badge tone="green" dot>Aktiv</Badge>
+        </div>
+        <p className="mt-2 text-sm text-gray-600">
+          Dieser Standort ist Teil eines Multi-Zugangs. Funktionsumfang und Abrechnung laufen
+          zentral über den Träger — hier ist kein eigenes Abo nötig.
+        </p>
+        <p className="mt-3 text-sm">
+          <a href="/portfolio" className="text-petrol-700 font-medium hover:underline">
+            Zum Portfolio (alle Standorte) →
+          </a>
+        </p>
+      </div>
+    );
+  }
+
   const active = status?.subscription_status === "active" || status?.subscription_status === "trialing";
 
   return (
@@ -83,6 +108,13 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
       )}
       {flash === "cancel" && (
         <Alert tone="info">Der Bezahlvorgang wurde abgebrochen — es wurde nichts berechnet.</Alert>
+      )}
+      {planIntent === "multi" && !active && !status?.is_multi && status?.multi_billing_enabled && (
+        <Alert tone="info" title="Multi-Zugang ausgewählt">
+          Ihre 14-tägige Testphase läuft bereits — alle Funktionen sind freigeschaltet.
+          Den Multi-Zugang ({status?.price_eur_multi ?? 199} €/Monat, unbegrenzt Standorte) können
+          Sie unten jederzeit abschließen.
+        </Alert>
       )}
       {error && <Alert tone="error">{error}</Alert>}
 
@@ -167,7 +199,12 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
             </Button>
           )}
           {isInhaber && status?.multi_billing_enabled && (
-            <Button variant="secondary" onClick={() => go("/api/billing/checkout?plan=multi")} loading={busy}>
+            <Button
+              variant={planIntent === "multi" ? "primary" : "secondary"}
+              className={planIntent === "multi" ? "ring-2 ring-petrol-400 ring-offset-2" : undefined}
+              onClick={() => go("/api/billing/checkout?plan=multi")}
+              loading={busy}
+            >
               Multi-Zugang ({status?.price_eur_multi ?? 199} €/Monat)
             </Button>
           )}

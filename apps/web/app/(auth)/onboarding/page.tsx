@@ -78,7 +78,10 @@ export default function OnboardingPage() {
         postal_code: postalCode.trim() || null,
         city: city.trim() || null,
       });
-      router.replace("/dashboard");
+      // Multi-Intent von der Marketing-Seite (?plan=multi) durchreichen → Konto/Billing
+      // hebt den Multi-Zugang hervor; Einzel-/kein Plan → wie bisher zum Dashboard.
+      const plan = new URLSearchParams(window.location.search).get("plan");
+      router.replace(plan === "multi" ? "/konto?plan=multi" : "/dashboard");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Registrierung fehlgeschlagen.");
     } finally {
