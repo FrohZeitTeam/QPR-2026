@@ -16,6 +16,8 @@ def test_onboard_then_me(client):
             "password": "supersecret123",
             "first_name": "Alice",
             "last_name": "Tester",
+            "agb_accepted": True,
+            "avv_accepted": True,
         },
     )
     assert response.status_code == 201

@@ -221,6 +221,8 @@ export interface OrgOnboardRequest {
   street?: string | null;
   postal_code?: string | null;
   city?: string | null;
+  agb_accepted: boolean;
+  avv_accepted: boolean;
 }
 
 // ─── Catalog ──────────────────────────────────────────────────────────────────

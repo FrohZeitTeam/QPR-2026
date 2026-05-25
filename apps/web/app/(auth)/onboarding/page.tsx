@@ -133,6 +133,8 @@ export default function OnboardingPage() {
           street: street.trim() || null,
           postal_code: postalCode.trim() || null,
           city: city.trim() || null,
+          agb_accepted: agbAccepted,
+          avv_accepted: avvAccepted,
         });
         sessionStorage.removeItem("qpr_google_onboard");
       } else {
@@ -148,6 +150,8 @@ export default function OnboardingPage() {
           street: street.trim() || null,
           postal_code: postalCode.trim() || null,
           city: city.trim() || null,
+          agb_accepted: agbAccepted,
+          avv_accepted: avvAccepted,
         });
       }
       // Multi-Intent von der Marketing-Seite (?plan=multi) durchreichen → Konto/Billing

@@ -21,6 +21,8 @@ _PAYLOAD = {
     "password": "verysecret123",
     "first_name": "Vera",
     "last_name": "Verify",
+    "agb_accepted": True,
+    "avv_accepted": True,
 }
 
 

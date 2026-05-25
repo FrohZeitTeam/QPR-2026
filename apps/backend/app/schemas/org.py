@@ -17,6 +17,10 @@ class OrgOnboardRequest(BaseModel):
     street: str | None = Field(default=None, max_length=255)
     postal_code: str | None = Field(default=None, max_length=10)
     city: str | None = Field(default=None, max_length=120)
+    # Pflicht-Zustimmung bei Registrierung (server-erzwungen, nicht nur UI):
+    # AGB+Datenschutz und AVV (Art. 28 DSGVO). Ohne beide → 422, keine Org-Anlage.
+    agb_accepted: bool = False
+    avv_accepted: bool = False
 
 
 class OrgResponse(BaseModel):

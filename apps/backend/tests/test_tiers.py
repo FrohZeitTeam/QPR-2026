@@ -52,6 +52,7 @@ def test_trial_is_14_days(client):
     client.post("/api/org/onboard", json={
         "org_name": "Trial14 GmbH", "pruefteil": "1a", "email": email,
         "password": "TestPass123!", "first_name": "T", "last_name": "14",
+        "agb_accepted": True, "avv_accepted": True,
     })
     org = client.get("/api/org").json()
     assert org["trial_days_left"] >= 13  # 14 Tage minus Epsilon

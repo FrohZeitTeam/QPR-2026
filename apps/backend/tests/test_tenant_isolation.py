@@ -36,6 +36,8 @@ def two_org_clients(db_session):
                 "password": "verysecret123",
                 "first_name": "Alpha",
                 "last_name": "Chef",
+                "agb_accepted": True,
+                "avv_accepted": True,
             },
         )
         assert r_a.status_code == 201
@@ -50,6 +52,8 @@ def two_org_clients(db_session):
                     "password": "verysecret123",
                     "first_name": "Beta",
                     "last_name": "Chef",
+                    "agb_accepted": True,
+                    "avv_accepted": True,
                 },
             )
             assert r_b.status_code == 201

@@ -13,12 +13,31 @@ def test_onboard_creates_inhaber(client):
             "password": "verysecret123",
             "first_name": "Chef",
             "last_name": "A",
+            "agb_accepted": True,
+            "avv_accepted": True,
         },
     )
     assert r.status_code == 201
     user = r.json()["user"]
     assert user["role"] == "inhaber"
     assert user["org_id"] is not None
+
+
+def test_onboard_without_consent_is_422(client):
+    """Ohne AGB/AVV-Zustimmung darf KEINE Org angelegt werden (Server-Gate, nicht
+    nur UI) — verhindert Bypass per Direkt-Request und falsches Zustimmungs-Protokoll."""
+    r = client.post(
+        "/api/org/onboard",
+        json={
+            "org_name": "Ohne Zustimmung",
+            "pruefteil": "1a",
+            "email": "chef@ohne.de",
+            "password": "verysecret123",
+            "first_name": "Ohne",
+            "last_name": "Consent",
+        },
+    )
+    assert r.status_code == 422, r.text
 
 
 def test_onboard_records_avv_acceptance(client):
@@ -33,6 +52,8 @@ def test_onboard_records_avv_acceptance(client):
             "password": "verysecret123",
             "first_name": "Chef",
             "last_name": "AVV",
+            "agb_accepted": True,
+            "avv_accepted": True,
         },
     )
     assert r.status_code == 201
@@ -51,6 +72,8 @@ def test_onboard_persists_ik_number(client):
             "first_name": "Chef",
             "last_name": "IK",
             "ik_number": "461234567",
+            "agb_accepted": True,
+            "avv_accepted": True,
         },
     )
     assert r.status_code == 201
@@ -73,6 +96,8 @@ def test_onboard_persists_address(client):
             "street": "Hauptstraße 12",
             "postal_code": "12345",
             "city": "Musterstadt",
+            "agb_accepted": True,
+            "avv_accepted": True,
         },
     )
     assert r.status_code == 201

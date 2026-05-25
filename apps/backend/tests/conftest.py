@@ -31,6 +31,8 @@ _ONBOARD_PAYLOAD = {
     "password": "verysecret123",
     "first_name": "Max",
     "last_name": "Muster",
+    "agb_accepted": True,
+    "avv_accepted": True,
 }
 
 
@@ -116,6 +118,8 @@ def second_org_client(db_session):
                 "password": "verysecret123",
                 "first_name": "Eva",
                 "last_name": "Zweiter",
+                "agb_accepted": True,
+                "avv_accepted": True,
             },
         )
         assert response.status_code == 201, response.text

@@ -42,7 +42,10 @@ def test_google_login_unknown_user_needs_onboarding(client, fake_google):
 def test_google_onboarding_creates_passwordless_verified_user(client, db_session, fake_google):
     r = client.post(
         "/api/org/onboard-google",
-        json={"credential": "tok", "org_name": "Beispiel Pflege", "pruefteil": "1a"},
+        json={
+            "credential": "tok", "org_name": "Beispiel Pflege", "pruefteil": "1a",
+            "agb_accepted": True, "avv_accepted": True,
+        },
     )
     assert r.status_code == 201, r.text
     user = get_user_by_email_global(db_session, _CLAIMS["email"])
@@ -58,7 +61,10 @@ def test_google_login_existing_user_sets_cookie(client, db_session, fake_google)
     # Erst registrieren …
     client.post(
         "/api/org/onboard-google",
-        json={"credential": "tok", "org_name": "Beispiel Pflege", "pruefteil": "1a"},
+        json={
+            "credential": "tok", "org_name": "Beispiel Pflege", "pruefteil": "1a",
+            "agb_accepted": True, "avv_accepted": True,
+        },
     )
     # … dann erneut „Mit Google anmelden" → Login (kein needs_onboarding).
     r = client.post("/auth/google", json={"credential": "tok"})
@@ -69,10 +75,22 @@ def test_google_login_existing_user_sets_cookie(client, db_session, fake_google)
     assert client.cookies.get("qpr_access")
 
 
+def test_google_onboarding_without_consent_is_422(client, fake_google):
+    # Direkter API-Aufruf ohne Zustimmung darf KEIN Konto anlegen (Server-Gate).
+    r = client.post(
+        "/api/org/onboard-google",
+        json={"credential": "tok", "org_name": "Ohne Zustimmung", "pruefteil": "1a"},
+    )
+    assert r.status_code == 422, r.text
+
+
 def test_password_login_blocked_for_google_only_account(client, db_session, fake_google):
     client.post(
         "/api/org/onboard-google",
-        json={"credential": "tok", "org_name": "Beispiel Pflege", "pruefteil": "1a"},
+        json={
+            "credential": "tok", "org_name": "Beispiel Pflege", "pruefteil": "1a",
+            "agb_accepted": True, "avv_accepted": True,
+        },
     )
     r = client.post("/auth/login", json={"email": _CLAIMS["email"], "password": "irgendwas123"})
     assert r.status_code == 401, r.text

@@ -215,6 +215,8 @@ def test_onboard_duplicate_global_email_conflicts(client):
         "password": "verysecret123",
         "first_name": "A",
         "last_name": "B",
+        "agb_accepted": True,
+        "avv_accepted": True,
     }
     assert client.post("/api/org/onboard", json=payload).status_code == 201
     # zweite Org mit gleicher E-Mail → 409

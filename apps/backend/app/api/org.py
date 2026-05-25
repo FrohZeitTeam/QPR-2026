@@ -40,6 +40,21 @@ _DOC_TYPE_TO_CURRENT_VERSION = {
 }
 
 
+def _require_consent(agb_accepted: bool, avv_accepted: bool) -> None:
+    """Erzwingt die Pflicht-Zustimmung (AGB/Datenschutz + AVV) serverseitig.
+
+    Gilt für BEIDE Registrierwege (Passwort und Google) gleichermaßen — so kann
+    die Zustimmung nicht per Direkt-Request am UI-Gate vorbei umgangen werden,
+    und das Zustimmungs-Protokoll bleibt wahrheitsgemäß (Art. 5(2) DSGVO).
+    """
+    if not (agb_accepted and avv_accepted):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="AGB/Datenschutz und die Auftragsverarbeitung (AVV) müssen "
+            "bestätigt werden, bevor ein Konto angelegt werden kann.",
+        )
+
+
 # Tiers die KEIN aktives Abo darstellen (→ Trial-Enforcement greift).
 # 'free' = nach Kündigung (billing_service._deactivate) → wieder als Demo behandeln.
 # 'standort' bleibt bewusst DRAUSSEN: ein Träger-Standort ist über das Träger-Abo
@@ -109,6 +124,7 @@ def onboard(
     response: Response,
     db: Session = Depends(get_db),
 ):
+    _require_consent(payload.agb_accepted, payload.avv_accepted)
     ua, ip, device = _req_meta(request)
     result = org_service.onboard_organization(
         db,
@@ -167,6 +183,9 @@ class OrgOnboardGoogleRequest(BaseModel):
     street: str | None = Field(default=None, max_length=255)
     postal_code: str | None = Field(default=None, max_length=10)
     city: str | None = Field(default=None, max_length=120)
+    # Pflicht-Zustimmung wie beim Passwort-Onboarding (server-erzwungen).
+    agb_accepted: bool = False
+    avv_accepted: bool = False
 
 
 @router.post("/onboard-google", status_code=status.HTTP_201_CREATED)
@@ -186,6 +205,7 @@ def onboard_google(
     """
     from app.services import google_auth_service
 
+    _require_consent(payload.agb_accepted, payload.avv_accepted)
     ua, ip, device = _req_meta(request)
     claims = google_auth_service.verify_id_token(payload.credential)
     identity = google_auth_service.identity_from_claims(claims)

@@ -712,6 +712,8 @@ def test_api_digest_rbac_pflegekraft_forbidden(client):
         "password": "secret1234",
         "first_name": "R",
         "last_name": "BAC",
+        "agb_accepted": True,
+        "avv_accepted": True,
     })
     assert r.status_code == 201
 

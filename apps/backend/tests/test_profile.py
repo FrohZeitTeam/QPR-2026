@@ -16,6 +16,8 @@ _ONBOARD = {
     "password": "verysecret123",
     "first_name": "Hans",
     "last_name": "Profil",
+    "agb_accepted": True,
+    "avv_accepted": True,
 }
 
 

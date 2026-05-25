@@ -34,6 +34,8 @@ export interface GoogleOnboardRequest {
   street?: string | null;
   postal_code?: string | null;
   city?: string | null;
+  agb_accepted: boolean;
+  avv_accepted: boolean;
 }
 
 interface AuthContextValue extends AuthState {
