@@ -71,6 +71,7 @@ items:
       - question_key: "q1"
         prompt: "Wie ist die bedarfsorientierte Kommunikation mit dem verordnenden Arzt geregelt (z. B. bei gesundheitlichen Veränderungen, vor Ablauf der Verordnung, bei unklarer Verordnung)?"
         input_kind: "single"
+        fact_key: "qb3_hkp_arzt_kommunikation"
         required: false
         options:
           - option_key: "log_je_person"
@@ -99,6 +100,7 @@ items:
       - question_key: "q1"
         prompt: "Wie stellen Sie sicher, dass die vertraglich definierten Qualifikationsanforderungen (§ 132a Abs. 4 SGB V) bei der Maßnahmendurchführung eingehalten werden?"
         input_kind: "single"
+        fact_key: "qb3_hkp_qualifikation"
         required: false
         options:
           - option_key: "matrix_tourenbindung"
@@ -127,6 +129,7 @@ items:
       - question_key: "q1"
         prompt: "Wie stellen Sie sicher, dass die einzelne Maßnahme dem aktuellen Stand des Wissens entspricht und ihre Durchführung belegt wird (erweiterte Versorgungsverantwortung § 37 Abs. 8 SGB V)?"
         input_kind: "single"
+        fact_key: "qb3_hkp_standard"
         required: false
         options:
           - option_key: "leitlinie_nachweis"
@@ -189,6 +192,7 @@ items:
       - question_key: "q1"
         prompt: "Wie reagieren Sie bei AKI-Versorgten auf Gefährdungen und wie ist die Notfallvorbereitung geregelt (z. B. Kanülen-/Beatmungszwischenfall, Stromausfall, Erschöpfung beim Weaning)?"
         input_kind: "single"
+        fact_key: "qb3_aki_notfallvorbereitung"
         required: false
         options:
           - option_key: "aki_notfallplan"
@@ -218,6 +222,7 @@ items:
         prompt: "Wie stellen Sie sicher, dass die AKI verordnungsgemäß erbracht wird (Therapieziele, Vitalparameter) und das Beatmungsentwöhnungs-/Dekanülierungspotenzial regelhaft erhoben wird?"
         help_text: "Die Potenzialerhebung (Muster 62A) ist grundsätzlich alle 6 Monate durchzuführen; jährlich nur bei dokumentiertem Negativbefund; ein vollständiger Verzicht ist erst nach 2x negativer Erhebung in Folge über mindestens 2 Jahre zulässig."
         input_kind: "single"
+        fact_key: "qb3_aki_erbringung_potenzial"
         required: false
         options:
           - option_key: "verordnungstreu_62a_6monate"
@@ -247,6 +252,7 @@ items:
       - question_key: "q1"
         prompt: "Wie ist die regelmäßige Kommunikation mit dem Arzt in der AKI organisiert?"
         input_kind: "single"
+        fact_key: "qb3_aki_arzt_kommunikation"
         required: false
         options:
           - option_key: "log_regelmaessig"
@@ -275,6 +281,7 @@ items:
       - question_key: "q1"
         prompt: "Wie stellen Sie sicher, dass die AKI-Leistungserbringung mit den vertraglichen Vereinbarungen (§ 132l Abs. 5 SGB V) übereinstimmt?"
         input_kind: "single"
+        fact_key: "qb3_aki_vertragskonformitaet"
         required: false
         options:
           - option_key: "vertrag_abgeglichen"
@@ -303,6 +310,7 @@ items:
       - question_key: "q1"
         prompt: "Wie stellen Sie sicher, dass die AKI-Durchführung dem aktuellen Stand des Wissens entspricht (z. B. Tracheostoma-/Kanülenmanagement, Beatmungsgeräte, Notfallmanagement, MPBetreibV)?"
         input_kind: "single"
+        fact_key: "qb3_aki_fachstandard"
         required: false
         options:
           - option_key: "qualifiziert_belegt"
@@ -331,6 +339,7 @@ items:
       - question_key: "q1"
         prompt: "Wie informieren und schulen Sie bei AKI-Versorgten die An- und Zugehörigen (Geräte-/Notfallhandling) und wie belegen Sie das?"
         input_kind: "single"
+        fact_key: "qb3_aki_angehoerigen_einweis"
         required: false
         options:
           - option_key: "einweisung_unterschrift"
@@ -359,6 +368,7 @@ items:
       - question_key: "q1"
         prompt: "Wie stellen Sie sicher, dass die AKI-Maßnahmen bedarfsgerecht (an den tatsächlichen intensivpflegerischen Bedarf angepasst) sind?"
         input_kind: "single"
+        fact_key: "qb3_aki_bedarfsgerechtigkeit"
         required: false
         options:
           - option_key: "planung_aktuell"
@@ -420,6 +430,7 @@ items:
       - question_key: "q1"
         prompt: "Wie ist bei pHKP-Versorgten das Vorgehen in Gefährdungs- und Krisensituationen geregelt (Frühwarnzeichen, Deeskalation, Notfallkontakte)?"
         input_kind: "single"
+        fact_key: "qb3_phkp_krisenplan"
         required: false
         options:
           - option_key: "krisenplan"
@@ -448,6 +459,7 @@ items:
       - question_key: "q1"
         prompt: "Wie stellen Sie sicher, dass die pHKP entsprechend der ärztlichen An-/Verordnung (inkl. Behandlungsplan) erbracht wird?"
         input_kind: "single"
+        fact_key: "qb3_phkp_erbringung_verordnung"
         required: false
         options:
           - option_key: "plan_abgeglichen"
@@ -477,6 +489,7 @@ items:
       - question_key: "q1"
         prompt: "Wie stellen Sie sicher, dass die pHKP-Maßnahmen bedarfsgerecht sind und Alltagsbewältigung sowie Pflegeakzeptanz stärken (z. B. Pflegebeziehung, Tagesstruktur, psychoedukative Maßnahmen)?"
         input_kind: "single"
+        fact_key: "qb3_phkp_bedarfsgerechtigkeit"
         required: false
         options:
           - option_key: "bedarfsgerecht_belegt"
@@ -506,6 +519,7 @@ items:
       - question_key: "q1"
         prompt: "Wie ist bei pHKP-Versorgten die Anleitung und Beratung der An- und Zugehörigen (systematischer Einbezug des sozialen Umfelds) geregelt?"
         input_kind: "single"
+        fact_key: "qb3_phkp_angehoerigen_einbezug"
         required: false
         options:
           - option_key: "anleitungsplan"
@@ -534,6 +548,7 @@ items:
       - question_key: "q1"
         prompt: "Wie ist die Kommunikation mit dem Arzt und ggf. weiteren Beteiligten (z. B. sozialpsychiatrischer Dienst) organisiert und dokumentiert (inkl. Fallbesprechungen)?"
         input_kind: "single"
+        fact_key: "qb3_phkp_kommunikation"
         required: false
         options:
           - option_key: "fallbesprechung_protokoll"
@@ -563,6 +578,7 @@ items:
       - question_key: "q1"
         prompt: "Wie stellen Sie sicher, dass die pHKP-Leistungserbringung mit dem Versorgungsvertrag und den Qualifikationsanforderungen (§ 132a Abs. 4 SGB V) übereinstimmt?"
         input_kind: "single"
+        fact_key: "qb3_phkp_qualifikation"
         required: false
         options:
           - option_key: "qualifikation_belegt"
