@@ -103,6 +103,8 @@ export function MassnahmenPlan({ plan, pruefteil, onJump }: MassnahmenPlanProps)
           <ol className="space-y-2">
             {plan.massnahmen.map((m, i) => {
               const prio = PRIO_UI[m.prioritaet] ?? PRIO_UI[1];
+              const dokActions = m.actions.filter((a) => a.action_kind === "dokument");
+              const otherActions = m.actions.filter((a) => a.action_kind !== "dokument");
               return (
                 <li key={`${m.item_code}-${i}`}>
                   <a
@@ -127,18 +129,14 @@ export function MassnahmenPlan({ plan, pruefteil, onJump }: MassnahmenPlanProps)
                         <span>·</span>
                         <span>{qbFriendly(m.qb_key, pruefteil)}</span>
                       </div>
-                      {m.actions.length > 0 && (
+                      {otherActions.length > 0 && (
                         <ul className="mt-1.5 space-y-0.5">
-                          {m.actions.map((a, j) => (
+                          {otherActions.map((a, j) => (
                             <li key={j} className="text-xs text-petrol-700 flex items-center gap-1">
                               <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                               </svg>
-                              {a.action_kind === "dokument"
-                                ? "Vorlage erstellen →"
-                                : a.action_kind === "nachweis"
-                                ? `Nachweis: ${a.target}`
-                                : a.target}
+                              {a.action_kind === "nachweis" ? `Nachweis: ${a.target}` : a.target}
                             </li>
                           ))}
                         </ul>
@@ -150,6 +148,29 @@ export function MassnahmenPlan({ plan, pruefteil, onJump }: MassnahmenPlanProps)
                       </svg>
                     </span>
                   </a>
+                  {/* Issue #33: „Vorlage erstellen" als echter Button (nicht Inline-Text/Anchor) */}
+                  {dokActions.length > 0 && (
+                    <div className="mt-1.5 flex flex-wrap gap-1.5 px-1">
+                      {dokActions.map((a, j) => (
+                        <button
+                          key={j}
+                          type="button"
+                          onClick={
+                            onJump
+                              ? () => onJump(m.qb_key, m.item_code)
+                              : undefined
+                          }
+                          className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-petrol-600 text-petrol-700 bg-petrol-50 hover:bg-petrol-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+                          title={`Zum Item ${m.item_code} springen und Vorlage erstellen`}
+                        >
+                          <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                          </svg>
+                          Vorlage erstellen
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </li>
               );
             })}
