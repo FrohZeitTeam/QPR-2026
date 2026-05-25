@@ -138,7 +138,13 @@ def build_catalog(db: Session, org_id: int, assessment) -> dict[str, Any]:
 
     qbs = [qb_info[k] for k in qb_order if qb_info[k]["items"]]
 
-    responses = intake_repository.list_responses(db, org_id, assessment.id)
+    all_responses = intake_repository.list_responses(db, org_id, assessment.id)
+    # Ghost-Response-Filter (#53): Antworten mit options=[], kein Freitext, kein Skalenwert
+    # werden aus dem Katalog herausgefiltert, damit Katalog-Count == Plan-Count gilt.
+    responses = [
+        r for r in all_responses
+        if (r.selected_option_ids or (r.freetext and r.freetext.strip()) or r.scale_value is not None)
+    ]
 
     return {
         "assessment_id": assessment.id,
@@ -294,8 +300,10 @@ def build_plan(db: Session, org_id: int, assessment) -> dict[str, Any]:
     question_to_item = {q.id: q.item_id for q in questions}
     migrated_item_ids = {q.item_id for q in questions}
 
-    # Optionen (id → (signal, actions)) für die Wirkung der gewählten Antworten.
+    # Optionen (id → (signal, is_default_nz, actions)) für die Wirkung der gewählten Antworten.
     q_ids = [q.id for q in questions]
+    # question_key je Frage (für den nz-Gate-Check: leistung_relevanz-Fragen identifizieren)
+    question_key_by_id = {q.id: q.question_key for q in questions}
     options = intake_repository.list_options_for_questions(db, q_ids)
     o_ids = [o.id for o in options]
     actions = intake_repository.list_actions_for_options(db, o_ids)
@@ -303,10 +311,25 @@ def build_plan(db: Session, org_id: int, assessment) -> dict[str, Any]:
     for a in actions:
         actions_by_option.setdefault(a.option_id, []).append(a)
     option_meta = {
-        o.id: (o.signal, actions_by_option.get(o.id, [])) for o in options
+        o.id: (o.signal, o.is_default_nz, actions_by_option.get(o.id, [])) for o in options
     }
 
     responses = intake_repository.list_responses(db, org_id, assessment.id)
+
+    # nz-Gate (#70): Items, bei denen die leistung_relevanz-Frage mit is_default_nz
+    # beantwortet wurde, werden vom Plan ausgeschlossen (Leistung nicht angeboten).
+    nz_gated_items: set[int] = set()
+    for r in responses:
+        item_id = question_to_item.get(r.question_id)
+        if item_id is None:
+            continue
+        qkey = question_key_by_id.get(r.question_id, "")
+        if qkey != "leistung_relevanz":
+            continue
+        for oid in (r.selected_option_ids or []):
+            meta = option_meta.get(oid)
+            if meta is not None and meta[1]:  # meta[1] = is_default_nz
+                nz_gated_items.add(item_id)
 
     # Je Item: gewählte Signale sammeln + Aktionen der Lücken-/Teil-Optionen.
     signals_by_item: dict[int, list[str]] = {iid: [] for iid in migrated_item_ids}
@@ -320,11 +343,14 @@ def build_plan(db: Session, org_id: int, assessment) -> dict[str, Any]:
         # reine Freitext-/Skalen-Antworten nicht mit → Fortschritt blieb < 100 %).
         if r.selected_option_ids or (r.freetext and r.freetext.strip()) or r.scale_value is not None:
             answered_questions += 1
+        # nz-Gate (#70): Items ohne angebotene Leistung nicht als Stärke/Lücke werten
+        if item_id in nz_gated_items:
+            continue
         for oid in (r.selected_option_ids or []):
             meta = option_meta.get(oid)
             if meta is None:
                 continue
-            signal, opt_actions = meta
+            signal, _is_nz, opt_actions = meta
             signals_by_item[item_id].append(signal)
             if signal in (eng.OFFEN, eng.TEIL):
                 for a in opt_actions:
@@ -335,7 +361,11 @@ def build_plan(db: Session, org_id: int, assessment) -> dict[str, Any]:
     derived_items: list[eng.DerivedItem] = []
     for iid in migrated_item_ids:
         qb_key, scorable, text = item_ctx[iid]
-        readiness = eng.item_from_options(signals_by_item[iid], scorable=scorable)
+        # nz-Gate (#70): als nz behandeln, wenn Leistung nicht angeboten
+        if iid in nz_gated_items:
+            readiness = eng.ItemReadiness(signal=eng.NZ, scorable=False)
+        else:
+            readiness = eng.item_from_options(signals_by_item[iid], scorable=scorable)
         # item_code aus dem Baum nachschlagen (für die Anzeige).
         derived_items.append(eng.DerivedItem(
             item_code=_item_code(tree, iid),
@@ -351,6 +381,7 @@ def build_plan(db: Session, org_id: int, assessment) -> dict[str, Any]:
         "assessment_id": assessment.id,
         "qb_ampeln": result.qb_ampeln,
         "overall_ampel": result.overall_ampel,
+        "overall_ampel_reason": result.overall_ampel_reason,
         "massnahmen": [
             {
                 "item_code": m.item_code,
@@ -363,7 +394,10 @@ def build_plan(db: Session, org_id: int, assessment) -> dict[str, Any]:
             }
             for m in result.massnahmen
         ],
-        "staerken": result.staerken,
+        "staerken": [
+            {"item_code": s.item_code, "qb_key": s.qb_key, "text": s.text}
+            for s in result.staerken
+        ],
         "answered_questions": answered_questions,
         "total_questions": len(questions),
     }

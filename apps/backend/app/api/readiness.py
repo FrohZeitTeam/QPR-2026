@@ -24,6 +24,7 @@ from app.schemas.readiness import (
     AssessmentCreateRequest,
     AssessmentDetailResponse,
     AssessmentListItem,
+    AssessmentPatchRequest,
     EvidenceLinkRequest,
     EvidenceResponse,
     GapsResponse,
@@ -192,12 +193,50 @@ def get_assessment_detail(
         updated_at=assessment.updated_at,
         overall_score=scores["overall_score"],
         overall_ampel=scores["overall_ampel"],
+        overall_ampel_reason=scores.get("overall_ampel_reason", ""),
         total_items=scores["total_items"],
         total_answered=scores["total_answered"],
         total_excluded=scores["total_excluded"],
         qb_scores=qb_scores_resp,
         answers=[AnswerResponse.model_validate(a) for a in answers],
     )
+
+
+@router.patch(
+    "/assessments/{assessment_ref}",
+    response_model=AssessmentListItem,
+)
+def patch_assessment(
+    assessment_ref: str,
+    payload: AssessmentPatchRequest,
+    request: Request,
+    ctx: CurrentContext = Depends(require_usable_org),
+    db: Session = Depends(get_db),
+):
+    """Benennt ein Assessment um (PATCH title). Behebt 405 (#40)."""
+    assessment = _resolve_assessment(db, ctx.org_id, assessment_ref)
+    if assessment.status in ("completed", "archived"):
+        raise HTTPException(
+            status_code=422,
+            detail="Abgeschlossene/archivierte Assessments können nicht umbenannt werden",
+        )
+    if payload.title is not None:
+        from app.repositories import readiness_repository as _rr
+        assessment = _rr.update_assessment(db, assessment, title=payload.title)
+        ip, ua = _req_meta(request)
+        from app.services import audit_service as _as
+        _as.log(
+            db,
+            user_id=ctx.user.id,
+            org_id=ctx.org_id,
+            action="readiness.rename",
+            entity_type="readiness_assessment",
+            entity_id=assessment.id,
+            ip_address=ip,
+            user_agent=ua,
+            payload={"title": payload.title},
+        )
+    return AssessmentListItem.model_validate(assessment)
 
 
 # ─── Answers ─────────────────────────────────────────────────────────────────

@@ -196,11 +196,20 @@ class Massnahme:
 
 
 @dataclass(frozen=True)
+class StaerkeItem:
+    """Stärke mit lesbarem Item-Text und QB-Zuordnung (#37)."""
+    item_code: str
+    qb_key: str
+    text: str
+
+
+@dataclass(frozen=True)
 class ReadinessResult:
     qb_ampeln: dict[str, str]
     overall_ampel: str
-    massnahmen: list[Massnahme]   # geordnet: severe → offen → teil
-    staerken: list[str]           # item_codes mit Signal „stark"
+    overall_ampel_reason: str      # Erklärung: warum overall_ampel = schlechtester QB (#71)
+    massnahmen: list[Massnahme]    # geordnet: severe → offen → teil
+    staerken: list[StaerkeItem]    # Items mit Signal „stark" (item_code + text + qb_key) (#37)
 
 
 def _overall_ampel(qb_ampeln: dict[str, str]) -> str:
@@ -212,6 +221,26 @@ def _overall_ampel(qb_ampeln: dict[str, str]) -> str:
     if "gruen" in vals:
         return "gruen"
     return "grau"
+
+
+def _overall_ampel_reason(qb_ampeln: dict[str, str], overall: str) -> str:
+    """Erklärtext warum die Overall-Ampel diesen Wert hat (#71).
+
+    Nennt den schwersten QB — damit ist der Ampelwert nachvollziehbar
+    auch wenn der Bearbeitungsstand-Score hoch ist.
+    """
+    if overall == "grau":
+        return "Noch keine Prüfbereiche bewertet."
+    if overall == "gruen":
+        return "Alle Prüfbereiche sind bereit."
+    worst_qbs = [qb for qb, a in qb_ampeln.items() if a == overall]
+    worst_qbs.sort()
+    qb_list = ", ".join(worst_qbs)
+    label = {"rot": "Handlungsbedarf", "gelb": "in Arbeit"}.get(overall, overall)
+    return (
+        f"Gesamtampel {overall} wegen {label} in: {qb_list}. "
+        "Der Bearbeitungsstand misst Vollständigkeit, die Ampel den schwersten Befund."
+    )
 
 
 def derive(items: list[DerivedItem]) -> ReadinessResult:
@@ -227,13 +256,13 @@ def derive(items: list[DerivedItem]) -> ReadinessResult:
     qb_ampeln = {qb: qb_ampel(rs) for qb, rs in by_qb.items()}
 
     massnahmen: list[Massnahme] = []
-    staerken: list[str] = []
+    staerken: list[StaerkeItem] = []
     for it in items:
         r = it.readiness
         if not r.scorable:
             continue
         if r.signal == STARK:
-            staerken.append(it.item_code)
+            staerken.append(StaerkeItem(item_code=it.item_code, qb_key=it.qb_key, text=it.text))
         elif r.signal == OFFEN:
             massnahmen.append(Massnahme(it.item_code, it.qb_key, it.text,
                                         0 if r.severe else 1, it.actions))
@@ -241,9 +270,11 @@ def derive(items: list[DerivedItem]) -> ReadinessResult:
             massnahmen.append(Massnahme(it.item_code, it.qb_key, it.text, 2, it.actions))
 
     massnahmen.sort(key=lambda m: (m.prioritaet, m.qb_key, m.item_code))
+    overall = _overall_ampel(qb_ampeln)
     return ReadinessResult(
         qb_ampeln=qb_ampeln,
-        overall_ampel=_overall_ampel(qb_ampeln),
+        overall_ampel=overall,
+        overall_ampel_reason=_overall_ampel_reason(qb_ampeln, overall),
         massnahmen=massnahmen,
         staerken=staerken,
     )

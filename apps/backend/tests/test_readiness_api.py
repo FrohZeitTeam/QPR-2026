@@ -497,3 +497,88 @@ class TestTenantIsolation:
 
         resp = seeded_client.get(f"/api/readiness/assessments/{foreign_id}/gaps")
         assert resp.status_code == 404
+
+
+# ─── #40 PATCH /assessments – Umbenennung ─────────────────────────────────────
+
+
+class TestPatchAssessment:
+    def test_patch_title(self, seeded_client):
+        """PATCH /assessments/{ref} benennt das Assessment um (#40)."""
+        resp = seeded_client.post("/api/readiness/assessments", json={"title": "Ursprung"})
+        assert resp.status_code == 201
+        ref = resp.json()["public_token"]
+
+        patch = seeded_client.patch(
+            f"/api/readiness/assessments/{ref}",
+            json={"title": "Umbenannt QPR 2026"},
+        )
+        assert patch.status_code == 200, patch.text
+        assert patch.json()["title"] == "Umbenannt QPR 2026"
+
+    def test_patch_completed_422(self, seeded_client):
+        """Abgeschlossenes Assessment kann nicht umbenannt werden (422)."""
+        aid = seeded_client.post("/api/readiness/assessments", json={}).json()["id"]
+        seeded_client.post(f"/api/readiness/assessments/{aid}/complete")
+        resp = seeded_client.patch(
+            f"/api/readiness/assessments/{aid}",
+            json={"title": "Versuch"},
+        )
+        assert resp.status_code == 422
+
+    def test_patch_foreign_404(self, seeded_client, seeded_second_client):
+        """Fremdes Assessment → 404 (Tenant-Isolation) (#40)."""
+        foreign_id = seeded_second_client.post(
+            "/api/readiness/assessments", json={}
+        ).json()["id"]
+        resp = seeded_client.patch(
+            f"/api/readiness/assessments/{foreign_id}",
+            json={"title": "Angriff"},
+        )
+        assert resp.status_code == 404
+
+
+# ─── #71 overall_ampel_reason in AssessmentDetail ─────────────────────────────
+
+
+class TestOverallAmpelReason:
+    def test_reason_present_in_detail(self, seeded_client):
+        """GET /assessments/{ref} liefert overall_ampel_reason (#71)."""
+        aid = seeded_client.post("/api/readiness/assessments", json={}).json()["id"]
+        # C-Antwort setzen → rot
+        item_id = seeded_client.get("/api/catalog/active").json()["aspects"][0]["items"][0]["id"]
+        seeded_client.put(
+            f"/api/readiness/assessments/{aid}/answers/{item_id}",
+            json={"status": "C"},
+        )
+        resp = seeded_client.get(f"/api/readiness/assessments/{aid}")
+        assert resp.status_code == 200
+        body = resp.json()
+        assert "overall_ampel_reason" in body
+        assert isinstance(body["overall_ampel_reason"], str)
+        assert body["overall_ampel_reason"]  # nicht leer wenn rot
+
+
+# ─── #38 negative_folgen in Gaps korrekt durchgereicht ────────────────────────
+
+
+class TestNegativeFolgenInGaps:
+    def test_negative_folgen_true_appears_in_gaps(self, seeded_client):
+        """negative_folgen=True an einer C/D-Antwort erscheint in /gaps (#38)."""
+        aid = seeded_client.post("/api/readiness/assessments", json={}).json()["id"]
+        item_id = seeded_client.get("/api/catalog/active").json()["aspects"][0]["items"][0]["id"]
+
+        # Antwort mit negative_folgen=True setzen
+        seeded_client.put(
+            f"/api/readiness/assessments/{aid}/answers/{item_id}",
+            json={"status": "C", "negative_folgen": True},
+        )
+        gaps = seeded_client.get(f"/api/readiness/assessments/{aid}/gaps").json()
+        all_gaps = [
+            g for gaps_list in gaps["gaps_by_qb"].values() for g in gaps_list
+        ]
+        matching = [g for g in all_gaps if g["item_id"] == item_id]
+        assert len(matching) == 1
+        assert matching[0]["negative_folgen"] is True, (
+            f"negative_folgen sollte True sein, ist: {matching[0]['negative_folgen']!r}"
+        )

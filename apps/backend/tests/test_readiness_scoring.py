@@ -70,11 +70,12 @@ def test_incomplete_does_not_force_gelb():
 
 
 def test_nothing_answered_is_neutral_not_gelb():
-    """Ein unberührter QB ist neutral (n/a/grau), NICHT gelb — behebt die
-    Plan↔Dashboard↔Report-Divergenz (Audit/R9-4)."""
+    """Ein unberührter QB ist neutral (grau), NICHT gelb — behebt die
+    Plan↔Dashboard↔Report-Divergenz (Audit/R9-4). "grau" harmonisiert
+    mit readiness_engine.qb_ampel() (#32 QB-Divergenz-Fix; war "n/a")."""
     tree = [_aspect("QB1", [_item(1), _item(2)])]
     res = compute_scores(tree, {})  # nichts beantwortet
-    assert res["qb_scores"]["QB1"]["ampel"] == "n/a"
+    assert res["qb_scores"]["QB1"]["ampel"] == "grau"
 
 
 def test_score_is_processing_progress_not_quality():
@@ -147,7 +148,8 @@ def test_freitext_no_score():
     qb = res["qb_scores"]["QB4"]
     assert qb["bewertungstyp"] == "freitext"
     assert qb["score"] is None
-    assert qb["ampel"] == "n/a"
+    # "grau" statt "n/a" — harmonisiert mit readiness_engine.qb_ampel() (#32)
+    assert qb["ampel"] == "grau"
 
 
 # ── Gesamt ───────────────────────────────────────────────────────────────────
@@ -168,5 +170,56 @@ def test_overall_progress_and_worst_ampel():
 def test_empty_catalog():
     res = compute_scores([], {})
     assert res["overall_score"] is None
-    assert res["overall_ampel"] == "n/a"
+    # "grau" statt "n/a" — harmonisiert mit readiness_engine.qb_ampel() (#32)
+    assert res["overall_ampel"] == "grau"
     assert res["total_items"] == 0
+
+
+# ── #32 QB-Ampel-Divergenz: grau statt n/a (kanonisch zu engine) ─────────────
+
+def test_ampel_uses_grau_not_na_for_unanswered():
+    """compute_scores liefert 'grau' (nicht 'n/a') für unbeantwortete QBs — #32."""
+    tree = [_aspect("QB1", [_item(1)])]
+    res = compute_scores(tree, {})
+    assert res["qb_scores"]["QB1"]["ampel"] == "grau"
+    assert res["overall_ampel"] == "grau"
+
+
+def test_binaer_unanswered_is_grau():
+    """Unberührter binärer QB → grau (nicht n/a) — #32."""
+    tree = [_aspect("QB5", [_item(1)], bewertungstyp="binaer")]
+    res = compute_scores(tree, {})
+    assert res["qb_scores"]["QB5"]["ampel"] == "grau"
+
+
+def test_freitext_is_always_grau():
+    """Freitext-QB hat keine Bewertung → immer grau (#32)."""
+    tree = [_aspect("QB4", [_item(1)], bewertungstyp="freitext")]
+    res = compute_scores(tree, {1: "offen"})
+    assert res["qb_scores"]["QB4"]["ampel"] == "grau"
+
+
+# ── #71 overall_ampel_reason ──────────────────────────────────────────────────
+
+def test_overall_ampel_reason_rot_nennt_qb():
+    """overall_ampel_reason nennt den schlimmsten QB wenn rot (#71)."""
+    tree = [_aspect("QB1", [_item(1)])]
+    res = compute_scores(tree, {1: "C"})
+    assert res["overall_ampel"] == "rot"
+    reason = res.get("overall_ampel_reason", "")
+    assert reason  # nicht leer
+    assert "QB1" in reason  # nennt den schlechten QB
+
+
+def test_overall_ampel_reason_gruen():
+    """overall_ampel_reason bei grün: positve Meldung (#71)."""
+    tree = [_aspect("QB1", [_item(1)])]
+    res = compute_scores(tree, {1: "A"})
+    assert res["overall_ampel"] == "gruen"
+    assert "bereit" in res.get("overall_ampel_reason", "").lower()
+
+
+def test_overall_ampel_reason_grau_empty_catalog():
+    """overall_ampel_reason bei leerem Katalog (#71)."""
+    res = compute_scores([], {})
+    assert res.get("overall_ampel_reason")  # vorhanden und nicht leer
