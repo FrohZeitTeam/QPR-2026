@@ -53,6 +53,7 @@ items:
         prompt: "Welche regelmaeßige QM-Massnahme zur Erkennung von Qualitaetsdefiziten fuehren Sie durch — und ist sie dokumentiert?"
         help_text: 'Statt "geeignet ja/nein": gefragt ist die konkrete, dokumentierte Massnahme. Mehrfachauswahl moeglich. Regelhafte Verfahren gemaess QPR 1b: Fallbesprechungen, Visiten, interne Audits, Kennzahlen-/Beschwerdeauswertung.'
         input_kind: "multi"
+        fact_key: "qb3_qm_massnahme_art"
         required: true
         options:
           - option_key: "fallbesprechung_protokoll"
@@ -87,6 +88,7 @@ items:
         prompt: "In welchem Abstand fuehren Sie diese QM-Massnahme durch?"
         help_text: "Regelmaessiger Turnus ist das objektive Kriterium — kein gesetzlich fixiertes Mindestintervall, aber Beleg muss den Rhythmus erkennbar machen."
         input_kind: "single"
+        fact_key: "qb3_qm_rhythmus"
         required: false
         options:
           - option_key: "monatlich_quartalsweise"
@@ -116,6 +118,7 @@ items:
         prompt: "Wie halten Sie fest, dass aus erkannten Qualitaetsproblemen Massnahmen entstehen und nachverfolgt werden?"
         help_text: "Objektiver Anker: schriftliche Nachverfolgbarkeit mit benannter Verantwortlichkeit, Frist und Erledigungsstatus. Beleg: Massnahmenplan oder Protokoll-Spalte."
         input_kind: "single"
+        fact_key: "qb3_qm_behebung"
         required: true
         options:
           - option_key: "massnahmenplan_kontrolle"
@@ -152,6 +155,7 @@ items:
         prompt: "Woran laesst sich erkennen, dass die Mitarbeitenden in die QM-Verfahren eingebunden sind?"
         help_text: "Objektiver Anker: belegbare Beteiligung (Teamsitzungen/Fallbesprechungen mit Protokoll, benannte QM-Ansprechperson, Einarbeitungskonzept mit QM-Anteil). Gesprachsinhalt mit Mitarbeitenden wird bei Pruefung beruecksichtigt."
         input_kind: "single"
+        fact_key: "qb3_qm_ma_einbezug"
         required: false
         options:
           - option_key: "protokollierte_beteiligung"
@@ -187,6 +191,7 @@ items:
         prompt: "Wie pruefen Sie, ob eine eingeleitete Massnahme zur Qualitaetssicherung tatsaechlich gewirkt hat?"
         help_text: "Objektiver Anker: dokumentierte Wirksamkeitspruefung (Soll/Ist-Vergleich, Re-Audit, Datum). Schliesst den PDCA-Kreis aus QB3.1.2."
         input_kind: "single"
+        fact_key: "qb3_qm_wirksamkeit"
         required: false
         options:
           - option_key: "dokumentierte_pruefung"
@@ -221,6 +226,7 @@ items:
         prompt: "Welchen Stand hat Ihr einrichtungsspezifischer Hygieneplan (Basishygiene und risikobewertungsbasierte Massnahmen)?"
         help_text: 'Statt "liegt vor ja/nein": gefragt ist der Bearbeitungsstand. Fuer den Betreuungsdienst § 36 SGB XI: einrichtungsbezogener Plan (keine Vorlage unveraendert). Bekanntheit und Anwendung bei Mitarbeitenden werden bei Pruefung beruecksichtigt.'
         input_kind: "single"
+        fact_key: "qb3_hygiene_plan_stand"
         required: true
         options:
           - option_key: "spezifisch_unterschrieben"
@@ -258,6 +264,7 @@ items:
         prompt: "Wann wurde Ihr Hygieneplan zuletzt anhand aktueller KRINKO-/RKI-Empfehlungen geprueft oder aktualisiert?"
         help_text: 'Statt "KRINKO-konform ja/nein": Datum-Anker. Jaehrliche, dokumentierte Aktualitaetspruefung ist der Massstab (12 Monate, nicht 24). KRINKO-Empfehlungen beziehen sich auf Basis- und Haendehygiene. Nachweis: Datums-Vermerk im Hygieneplan oder separates Pruefprotokoll.'
         input_kind: "single"
+        fact_key: "qb3_hygiene_krinko"
         required: true
         options:
           - option_key: "ja_unter_12m"
@@ -288,6 +295,7 @@ items:
         prompt: "Wie stellen Sie sicher, dass Desinfektionsmittel, Handschuhe und Schutzkleidung jederzeit verfuegbar sind?"
         help_text: 'Statt "stehen zur Verfuegung ja/nein": gefragt ist die nachvollziehbare Bereitstellung (Ausstattungsstandard je Tour/Einsatztasche, Bestandskontrolle). Der amtliche Beleg ist die Begehung/Inaugenscheinnahme.'
         input_kind: "single"
+        fact_key: "qb3_hygiene_mittel"
         required: false
         options:
           - option_key: "standard_mit_kontrolle"
@@ -317,6 +325,7 @@ items:
         prompt: "Wie kontrollieren Sie, dass die Hygienestandards im Alltag eingehalten werden?"
         help_text: 'Statt "regelmaessig ueberprueft ja/nein": gefragt sind Kontrollform, Turnus und Massnahmenableitung. Typischer Beleg: Begehungsprotokoll mit Datum und abgeleiteten Massnahmen. Gekoppelt an QB3.2.1 (Standard) und QB3.1.2 (Maengel → Massnahme).'
         input_kind: "single"
+        fact_key: "qb3_hygiene_kontrolle"
         required: false
         options:
           - option_key: "begehung_protokoll"
@@ -358,6 +367,7 @@ items:
         prompt: "Liegt fuer die verantwortliche Fachkraft (und Stellvertretung) ein dokumentierter Qualifikationsnachweis vor?"
         help_text: "Massstaebe: §§ 71, 113 SGB XI und Landesrecht. Gefragt ist der vorhandene Nachweis (Zertifikat, Abschlusszeugnis, Weiterbildungsnachweis). Der woechtliche Stundenumfang wird ebenfalls erfasst."
         input_kind: "single"
+        fact_key: "qb3_leitung_qual_nachweis"
         required: true
         options:
           - option_key: "nachweis_beide"
@@ -382,6 +392,7 @@ items:
         prompt: "In welchem woechentlichen Stundenumfang ist die verantwortliche Fachkraft taetig?"
         help_text: "Erfassung des Stundenumfangs als objektiver Beleg fuer die zeitliche Ressource; keine festgeschriebene Mindestgrenze, aber Relation zur Dienstgroesse wird bei Pruefung bewertet."
         input_kind: "single"
+        fact_key: "qb3_leitung_stundenumfang"
         required: false
         options:
           - option_key: "vollzeit"
@@ -411,6 +422,7 @@ items:
         prompt: "Liegt ein Nachweis vor, dass die verantwortliche Fachkraft in einem sozialversicherungspflichtigen Beschaeftigungsverhaeltnis taetig ist?"
         help_text: "Objektiver Anker: Arbeitsvertrag, Gehaltsabrechnung oder Bescheinigung des Arbeitgebers. Freie Mitarbeit / Honorarbasis ist nicht ausreichend."
         input_kind: "single"
+        fact_key: "qb3_leitung_sv_fachkraft"
         required: true
         options:
           - option_key: "nachweis_vorhanden"
@@ -440,6 +452,7 @@ items:
         prompt: "Liegt ein Nachweis vor, dass die stellvertretende Fachkraft in einem sozialversicherungspflichtigen Beschaeftigungsverhaeltnis taetig ist?"
         help_text: "Objektiver Anker: Arbeitsvertrag, Gehaltsabrechnung oder Bescheinigung des Arbeitgebers der Stellvertretung. Erforderlich gemaess QPR 1b Pruefbogen B."
         input_kind: "single"
+        fact_key: "qb3_leitung_sv_stellvertretung"
         required: true
         options:
           - option_key: "nachweis_vorhanden"
@@ -470,6 +483,7 @@ items:
         prompt: "Sind die Leitungsaufgaben der verantwortlichen Fachkraft in einer Stellenbeschreibung oder im Dienstplan dokumentiert?"
         help_text: 'Statt "genuegend Zeit ja/nein": objektiver Anker ist die dokumentierte Aufgabenzuweisung (Stellenbeschreibung mit Stunden-/Aufgabenumfang). Keine festgeschriebene Mindestgroesse, aber Relation zur Dienstgroesse (Beschaeftigte, Personen im Einzugsgebiet) wird bewertet. Organigramm als Ergnzungsbeleg.'
         input_kind: "single"
+        fact_key: "qb3_leitung_aufgaben"
         required: true
         options:
           - option_key: "stellenbeschreibung_mit_umfang"
@@ -501,6 +515,7 @@ items:
         prompt: "Wie ist sichergestellt, dass Betreuungsmassnahmen systematisch geplant, durchgefuehrt und evaluiert werden?"
         help_text: "Objektiver Anker: schriftliche Betreuungsplanung (§ 36 SGB XI) und QM-Verfahren, aus denen Planung/Evaluation nachvollziehbar werden. Beobachtungen aus der personenbezogenen Pruefung (QB1) werden herangezogen."
         input_kind: "single"
+        fact_key: "qb3_planung_evaluation"
         required: false
         options:
           - option_key: "schriftlich_evaluiert"

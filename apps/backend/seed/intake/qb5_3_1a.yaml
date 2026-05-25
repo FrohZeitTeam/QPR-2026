@@ -37,6 +37,7 @@ items:
         prompt: "Liegt ein schriftlicher Qualifikationsnachweis der verantwortlichen Pflegefachperson vor (PDL-Weiterbildung >= 460 Std. + >= 2 Jahre Berufserfahrung, § 71 SGB XI)?"
         help_text: "Objektiver Anker: Zeugnis/Zertifikat der Leistungs-Weiterbildung und Arbeitsvertrag/Zeugnis als Berufserfahrungs-Nachweis. Beides zusammen = stark. Nur Weiterbildung ohne Nachweis der Berufserfahrung = teil."
         input_kind: "single"
+        fact_key: "qb5_pdl_qual_nachweis"
         required: true
         options:
           - option_key: "wb_und_erfahrung_belegt"
@@ -69,6 +70,7 @@ items:
         prompt: "Welche Nachweise liegen konkret vor?"
         help_text: "Mehrfachauswahl moeglich. Wird nur ausgewertet, wenn pdl_qualifikation_nachweis nicht 'kein_nachweis'."
         input_kind: "multi"
+        fact_key: "qb5_pdl_qual_art"
         required: false
         options:
           - option_key: "pdl_zertifikat"
@@ -100,6 +102,7 @@ items:
         prompt: "Ist die verantwortliche Pflegefachperson sozialversicherungspflichtig beschaeftigt — und liegt der Arbeitsvertrag vor?"
         help_text: "Objektiver Anker: schriftlicher Arbeitsvertrag mit sv-pflichtiger Beschaeftigung. Nicht: muendliche Auskunft oder Organigramm-Eintrag allein."
         input_kind: "single"
+        fact_key: "qb5_pdl_sv_beschaeftigung"
         required: true
         options:
           - option_key: "sv_vertrag_vorhanden"
@@ -135,6 +138,7 @@ items:
         prompt: "Ist die Stellvertretung der verantwortlichen Pflegefachperson sozialversicherungspflichtig beschaeftigt — und liegt der Nachweis vor?"
         help_text: "Objektiver Anker: Organigramm + Arbeitsvertrag Stellvertretung. Falls keine Stellvertretung benoetigt wird (z. B. Einzelperson), ist 'nicht zutreffend' zu waehlen."
         input_kind: "single"
+        fact_key: "qb5_stv_sv_beschaeftigung"
         required: true
         options:
           - option_key: "sv_stv_belegt"
@@ -178,6 +182,7 @@ items:
         prompt: "Ist der zeitliche Umfang der Leitungsaufgaben schriftlich geregelt (Stellenbeschreibung, Dienstplan oder Freistellungs-Regelung)?"
         help_text: "Objektiver Anker statt 'genuegend ja/nein': Gibt es eine dokumentierbare Regelung (Stunden, Freistellungsanteil, dedizierte Leitungszeit)? Nur das ist beim Pruefer nachweisbar. Die Beourteilung 'genuegend' obliegt dem Pruefer; diese Frage erfasst den Nachweis-Status."
         input_kind: "single"
+        fact_key: "qb5_leitungszeit_dok"
         required: true
         options:
           - option_key: "regelung_schriftlich_belegt"
@@ -211,6 +216,7 @@ items:
         prompt: "Gibt es eine schriftliche Verfahrensanweisung zur Pflegeprozesssteuerung (Planung, Durchfuehrung, Evaluation) und wird ein Evaluations-/Verlaufsbogen genutzt?"
         help_text: "Objektiver Anker: schriftliche SOP/Verfahrensanweisung fuer den Pflegeprozess und ein ausgefuellter Evaluationsbogen als Beleg. Beides zusammen = stark. Nur eins vorhanden = teil."
         input_kind: "single"
+        fact_key: "qb5_pflegeprozess_vorgaben"
         required: true
         options:
           - option_key: "vorgabe_und_beleg"
@@ -241,6 +247,7 @@ items:
         prompt: "In welchem Abstand werden Pflegeplanungen und -evaluationen systematisch ueberprueft?"
         help_text: "Zeitanker fuer die Evaluation: kein gesetzlich fixes Intervall, aber ein dokumentierter Turnus (monatlich/quartalsweise) staerkt den Nachweis erheblich."
         input_kind: "single"
+        fact_key: "qb5_pflegeprozess_rhythmus"
         required: false
         options:
           - option_key: "monatlich"
@@ -272,6 +279,7 @@ items:
         prompt: "Liegen Dienst-/Tourenplan und Qualifikationsmatrix vor, aus denen die bedarfs- und qualifikationsgerechte Einsatzplanung ablesbar ist?"
         help_text: "Objektiver Anker: aktueller Dienstplan mit Qualifikations-Kennzeichnung (Fachkraft/Hilfskraft je Einsatz/Tour) und Qualifikationsmatrix. Beides zusammen = stark."
         input_kind: "single"
+        fact_key: "qb5_dienstplan_qualifikation"
         required: true
         options:
           - option_key: "plan_und_matrix_vorhanden"
@@ -302,6 +310,7 @@ items:
         prompt: "Wie aktuell ist der vorliegende Dienst-/Tourenplan?"
         help_text: "Datums-Anker: Ein veralteter Plan schwaeacht den Nachweis erheblich."
         input_kind: "single"
+        fact_key: "qb5_dienstplan_aktualitaet"
         required: false
         options:
           - option_key: "aktuell_dieser_monat"

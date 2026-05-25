@@ -189,20 +189,25 @@ def test_non_default_options_have_neutral_followup(intake):
 def test_leistungs_gating_per_block(intake):
     """HKP-/AKI-/pHKP-Items sind über genau einen Leistungs-fact_key gegatet und
     bieten je Frage eine 'erbringen wir nicht'-nz-Option (Grundpflege-Dienste
-    sehen keine HKP-Lücken)."""
+    sehen keine HKP-Lücken).
+
+    Inhaltliche (nicht-Gating) fact_keys auf Follow-up-Fragen sind erlaubt und
+    seit P4 auch erwünscht (Projektion in facts_service._project_intake).
+    """
     expected_gate = {"QB3.1": "leistung.hkp", "QB3.2": "leistung.aki", "QB3.3": "leistung.phkp"}
 
-    fact_keys_per_block: dict[str, set[str]] = {b: set() for b in expected_gate}
+    gating_keys_per_block: dict[str, set[str]] = {b: set() for b in expected_gate}
     for item in intake["items"]:
         block = item["item_code"].rsplit(".", 1)[0]  # z. B. "QB3.1"
         assert block in expected_gate, f"unerwarteter Block {block}"
         for q in item["questions"]:
             fk = q.get("fact_key")
-            if fk is not None:
-                assert fk in _GATING_FACT_KEYS, (
-                    f"{item['item_code']}: fact_key {fk!r} ist kein Leistungs-Gate"
+            if fk is not None and fk in _GATING_FACT_KEYS:
+                # Gating fact_key: muss zum richtigen Block gehören.
+                assert fk == expected_gate[block], (
+                    f"{item['item_code']}: Leistungs-Gate {fk!r} passt nicht zu Block {block!r}"
                 )
-                fact_keys_per_block[block].add(fk)
+                gating_keys_per_block[block].add(fk)
             # Jede Frage muss eine nz-Option als Default tragen (Leistungs-n.z.).
             assert any(o.get("is_default_nz") and o["signal"] == "nz" for o in q["options"]), (
                 f"{item['item_code']}/{q['question_key']}: fehlende nz-Default-Option"
@@ -210,7 +215,7 @@ def test_leistungs_gating_per_block(intake):
 
     # Pro Block muss der korrekte Leistungs-fact_key mindestens einmal vorkommen.
     for block, want in expected_gate.items():
-        assert want in fact_keys_per_block[block], (
+        assert want in gating_keys_per_block[block], (
             f"Block {block}: erwartetes Leistungs-Gate {want!r} nicht gesetzt"
         )
 

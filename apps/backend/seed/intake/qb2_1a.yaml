@@ -60,6 +60,10 @@ items:
       - question_key: "erfassung"
         prompt: "Wie halten Sie Beeintraechtigungen und Ressourcen der Mobilitaet (inkl. frueherem Status) fest?"
         input_kind: "single"
+        fact_key: "qb2_kontinenz_erfassung"
+        fact_key: "qb2_ernaehrung_erfassung"
+        fact_key: "qb2_kommunikation_erfassung"
+        fact_key: "qb2_mobilitaet_erfassung"
         required: false
         options:
           - option_key: "assessment"
@@ -91,6 +95,7 @@ items:
       - question_key: "intervall"
         prompt: "In welchen Abstaenden wiederholen Sie die Einschaetzung der Mobilitaet?"
         input_kind: "single"
+        fact_key: "qb2_mobilitaet_intervall"
         required: false
         options:
           - option_key: "ereignis_und_intervall"
@@ -116,6 +121,7 @@ items:
       - question_key: "planung_durchfuehrung"
         prompt: "Wie sind bewegungsfoerdernde/mobilisierende Massnahmen geplant und nachgewiesen?"
         input_kind: "single"
+        fact_key: "qb2_mobilitaet_planung"
         required: false
         options:
           - option_key: "plan_und_nachweis"
@@ -147,6 +153,7 @@ items:
       - question_key: "wirksamkeit"
         prompt: "Wird der Effekt der Mobilisation ueberprueft (z. B. Gehstrecke, Transferfaehigkeit)?"
         input_kind: "single"
+        fact_key: "qb2_mobilitaet_wirksamkeit"
         required: false
         options:
           - option_key: "dokumentiert"
@@ -173,6 +180,7 @@ items:
       - question_key: "hilfsmittel_sicherheit"
         prompt: "Wie stellen Sie den korrekten und sicheren Zustand von Mobilitaetshilfsmitteln (Rollator, Lifter, Pflegebett) sicher?"
         input_kind: "single"
+        fact_key: "qb2_mobilitaet_hilfsmittel"
         required: false
         options:
           - option_key: "erfasst_geprueft"
@@ -226,6 +234,7 @@ items:
       - question_key: "einschaetzung"
         prompt: "Wie erfassen Sie kognitive Beeintraechtigungen (alltagsnah, ohne medizinische Diagnostik)?"
         input_kind: "single"
+        fact_key: "qb2_kognition_einschaetzung"
         required: false
         options:
           - option_key: "strukturiert"
@@ -259,6 +268,7 @@ items:
       - question_key: "orientierungshilfen"
         prompt: "Wie sind Orientierungs-, Deutungs- und Erinnerungshilfen festgelegt und am Bedarf ausgerichtet?"
         input_kind: "single"
+        fact_key: "qb2_kognition_orientierung"
         required: false
         options:
           - option_key: "im_plan"
@@ -286,6 +296,7 @@ items:
       - question_key: "angehoerige_tagesstruktur"
         prompt: "Wie unterstuetzen und beraten Sie An- und Zugehoerige zu wirksamer Hilfe und bedaerfnisgerechter Tagesstruktur?"
         input_kind: "single"
+        fact_key: "qb2_kognition_angehoerige"
         required: false
         options:
           - option_key: "protokolliert"
@@ -331,6 +342,7 @@ items:
       - question_key: "erfassung"
         prompt: "Wo sind kommunikative Faehigkeiten, Hilfen und Einschraenkungen (Hoeren, Sehen, Sprache) festgehalten?"
         input_kind: "single"
+        fact_key: "qb2_kommunikation_erfassung"
         required: false
         options:
           - option_key: "anamnese_mit_hilfsmittel"
@@ -363,6 +375,7 @@ items:
       - question_key: "unterstuetzung"
         prompt: "Wie ist die kommunikationsfoerdernde Unterstuetzung (einschliesslich sozialer Kontakte) geplant und nachgewiesen?"
         input_kind: "single"
+        fact_key: "qb2_kommunikation_unterstuetzung"
         required: false
         options:
           - option_key: "plan_und_nachweis"
@@ -390,6 +403,7 @@ items:
       - question_key: "angehoerige"
         prompt: "Wie werden An- und Zugehoerige bei Bedarf zur Kommunikation unterstuetzt und beraten?"
         input_kind: "single"
+        fact_key: "qb2_kommunikation_angehoerige"
         required: false
         options:
           - option_key: "protokolliert"
@@ -435,6 +449,7 @@ items:
       - question_key: "erfassung_beurteilung"
         prompt: "Wie erfassen Sie Verhaltensweisen systematisch und beurteilen das Gefaehrdungs-/Bedarfspotenzial?"
         input_kind: "single"
+        fact_key: "qb2_verhalten_erfassung"
         required: false
         options:
           - option_key: "strukturiert_bewertet"
@@ -462,6 +477,7 @@ items:
       - question_key: "faktoren_massnahmen"
         prompt: "Wie identifizieren Sie verhaltenswirksame Faktoren und leiten Massnahmen ein?"
         input_kind: "single"
+        fact_key: "qb2_verhalten_faktoren"
         required: false
         options:
           - option_key: "geplant_dokumentiert"
@@ -489,6 +505,7 @@ items:
       - question_key: "beratung_angehoerige"
         prompt: "Wie beraten und leiten Sie An- und Zugehoerige zum Umgang mit den Verhaltensweisen an?"
         input_kind: "single"
+        fact_key: "qb2_verhalten_beratung_ang"
         required: false
         options:
           - option_key: "anleitungsplan"
@@ -514,6 +531,7 @@ items:
       - question_key: "integration"
         prompt: "Wie werden die Verhaltensweisen bei der Durchfuehrung der uebrigen Pflegemassnahmen beruecksichtigt?"
         input_kind: "single"
+        fact_key: "qb2_verhalten_integration"
         required: false
         options:
           - option_key: "im_plan"
@@ -562,6 +580,7 @@ items:
       - question_key: "nachweis"
         prompt: "Wie weisen Sie nach, dass die vereinbarte Koerperpflege tatsaechlich erbracht wurde?"
         input_kind: "single"
+        fact_key: "qb2_koerperpflege_nachweis"
         required: false
         options:
           - option_key: "taegliche_abzeichnung"
@@ -596,6 +615,7 @@ items:
       - question_key: "wuensche"
         prompt: "Wo sind die persoenlichen Wuensche zu Koerperpflege/Intimsphaere festgehalten (z. B. Geschlecht der Pflegekraft, Tageszeit, Rituale, religioese Wuensche)?"
         input_kind: "single"
+        fact_key: "qb2_koerperpflege_wuensche"
         required: false
         options:
           - option_key: "anamnese_und_plan"
@@ -629,6 +649,7 @@ items:
       - question_key: "hautbeobachtung"
         prompt: "Wie dokumentieren Sie Hautbeobachtungen, besonders an druckgefaehrdeten Stellen (unterhalb der Wundschwelle)?"
         input_kind: "single"
+        fact_key: "qb2_koerperpflege_haut"
         required: false
         options:
           - option_key: "verlaufsbogen"
@@ -687,6 +708,7 @@ items:
       - question_key: "erfassung"
         prompt: "Wie erfassen Sie die Ernaehrungs-/Fluessigkeitssituation und das Risiko einer Mangelernaehrung?"
         input_kind: "single"
+        fact_key: "qb2_ernaehrung_erfassung"
         required: false
         options:
           - option_key: "strukturiert"
@@ -714,6 +736,7 @@ items:
       - question_key: "unterstuetzung_nachsteuerung"
         prompt: "Wie ist die Unterstuetzung bei Essen/Trinken geplant und was passiert bei Auffaelligkeiten (z. B. Gewichtsverlust, Trinkverweigerung)?"
         input_kind: "single"
+        fact_key: "qb2_ernaehrung_nachsteuerung"
         required: false
         options:
           - option_key: "verlauf_und_meldung"
@@ -748,6 +771,7 @@ items:
       - question_key: "hilfsmittel"
         prompt: "Wie ist der fachgerechte Einsatz von Hilfsmitteln/kuenstlicher Ernaehrung (z. B. PEG, Trinkhilfen) sichergestellt und dokumentiert?"
         input_kind: "single"
+        fact_key: "qb2_ernaehrung_hilfsmittel"
         required: false
         options:
           - option_key: "dokumentiert"
@@ -799,6 +823,7 @@ items:
       - question_key: "erfassung"
         prompt: "Wie erfassen Sie die Kontinenzsituation (Kontinenzprofil)?"
         input_kind: "single"
+        fact_key: "qb2_kontinenz_erfassung"
         required: false
         options:
           - option_key: "assessment"
@@ -827,6 +852,7 @@ items:
       - question_key: "massnahmen"
         prompt: "Wie ist die Auswahl/Anpassung geeigneter Massnahmen und Kontinenzhilfsmittel an den Bedarf dokumentiert?"
         input_kind: "single"
+        fact_key: "qb2_kontinenz_massnahmen"
         required: false
         options:
           - option_key: "bedarfsgerecht"
@@ -859,6 +885,7 @@ items:
       - question_key: "beratung_einsatz"
         prompt: "Wie erfolgt die Hilfsmittelberatung und der fachgerechte Einsatz der Ausscheidungs-Hilfsmittel (inkl. Foerderpotenzial wie Toilettentraining)?"
         input_kind: "single"
+        fact_key: "qb2_kontinenz_beratung"
         required: false
         options:
           - option_key: "plan_und_doku"
@@ -913,6 +940,7 @@ items:
       - question_key: "interessen"
         prompt: "Wo sind Interessen und Gewohnheiten der versorgten Person festgehalten?"
         input_kind: "single"
+        fact_key: "qb2_psychosozial_interessen"
         required: false
         options:
           - option_key: "anamnese"
@@ -939,6 +967,7 @@ items:
       - question_key: "tagesstruktur"
         prompt: "Wie ist bei Bedarf eine individuelle Tagesstruktur erarbeitet und ihre Umsetzung nachgewiesen?"
         input_kind: "single"
+        fact_key: "qb2_psychosozial_tagesstruktur"
         required: false
         options:
           - option_key: "schriftlich_und_nachweis"
@@ -971,6 +1000,7 @@ items:
       - question_key: "beschaeftigung_kontakte"
         prompt: "Welche Unterstuetzung bei Beschaeftigung und sozialen Kontakten ist vereinbart und nachgewiesen?"
         input_kind: "single"
+        fact_key: "qb2_psychosozial_beschaeftigung"
         required: false
         options:
           - option_key: "plan_und_nachweis"
@@ -1025,6 +1055,8 @@ items:
       - question_key: "lernvoraussetzungen"
         prompt: "Wie erfassen Sie Lernvoraussetzungen und Fertigkeiten der An- und Zugehoerigen?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_lernvoraus"
+        fact_key: "qb2_anleitung_ang_lernvoraus"
         required: false
         options:
           - option_key: "im_anleitungsplan"
@@ -1052,6 +1084,8 @@ items:
       - question_key: "planung"
         prompt: "Liegt eine abgestimmte Planung edukativer Massnahmen fuer An- und Zugehoerige vor?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_planung"
+        fact_key: "qb2_anleitung_ang_planung"
         required: false
         options:
           - option_key: "vollstaendig"
@@ -1078,6 +1112,8 @@ items:
       - question_key: "methodik"
         prompt: "Wie erfolgt die Anleitung methodisch und mit Wissensvermittlung?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_methodik"
+        fact_key: "qb2_anleitung_ang_methodik"
         required: false
         options:
           - option_key: "methodisch"
@@ -1105,6 +1141,8 @@ items:
       - question_key: "kompetenzentwicklung"
         prompt: "Wie wird die Entwicklung der Pflegekompetenz erfasst und in die Planung einbezogen?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_kompetenz"
+        fact_key: "qb2_anleitung_ang_kompetenz"
         required: false
         options:
           - option_key: "verlauf"
@@ -1132,6 +1170,8 @@ items:
       - question_key: "qualifikation"
         prompt: "Wie ist sichergestellt, dass die Beratung durch eine Pflegefachperson (mind. dreijaehrige Ausbildung) erfolgt?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_qualifikation"
+        fact_key: "qb2_anleitung_ang_qualifikation"
         required: false
         options:
           - option_key: "nachgewiesen"
@@ -1180,6 +1220,7 @@ items:
       - question_key: "lernvoraussetzungen"
         prompt: "Wie erfassen Sie Lernvoraussetzungen und Fertigkeiten der versorgten Person?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_lernvoraus"
         required: false
         options:
           - option_key: "im_anleitungsplan"
@@ -1207,6 +1248,7 @@ items:
       - question_key: "planung"
         prompt: "Liegt eine abgestimmte Planung edukativer Massnahmen fuer die versorgte Person vor?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_planung"
         required: false
         options:
           - option_key: "vollstaendig"
@@ -1233,6 +1275,7 @@ items:
       - question_key: "methodik"
         prompt: "Wie erfolgt die Anleitung der versorgten Person methodisch und mit Wissensvermittlung?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_methodik"
         required: false
         options:
           - option_key: "methodisch"
@@ -1260,6 +1303,7 @@ items:
       - question_key: "kompetenzentwicklung"
         prompt: "Wie wird die Entwicklung der Selbstpflegekompetenz erfasst und in die Planung einbezogen?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_kompetenz"
         required: false
         options:
           - option_key: "verlauf"
@@ -1287,6 +1331,7 @@ items:
       - question_key: "qualifikation"
         prompt: "Wie ist sichergestellt, dass die Beratung durch eine Fachkraft (mind. dreijaehrige Ausbildung) erfolgt?"
         input_kind: "single"
+        fact_key: "qb2_anleitung_pat_qualifikation"
         required: false
         options:
           - option_key: "nachgewiesen"

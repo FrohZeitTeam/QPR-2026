@@ -47,6 +47,7 @@ items:
         prompt: "Welche regelmäßige QM-Maßnahme zur Erkennung von Qualitätsdefiziten führen Sie durch — und ist sie dokumentiert?"
         help_text: "Statt „geeignet ja/nein“: gefragt ist die konkrete, dokumentierte Maßnahme (interne Begehung/Audit, Fallbesprechung/Qualitätszirkel, Pflegevisite, Kennzahlen). Mehrfachauswahl möglich. Auto-Beleg aus dem Ereignislog (durchgeführte Begehungen/Fallbesprechungen)."
         input_kind: "multi"
+        fact_key: "qb5_qm_massnahme_art"
         required: true
         options:
           - option_key: "audit_protokoll"
@@ -81,6 +82,7 @@ items:
         prompt: "In welchem Abstand führen Sie diese QM-Maßnahme durch?"
         help_text: "Kein gesetzlich fixiertes Mindestintervall — der Abstand wird erfasst (nicht erzwungen). „Regelmäßig + dokumentiert“ sind die objektiven Anker."
         input_kind: "single"
+        fact_key: "qb5_qm_rhythmus"
         required: false
         options:
           - option_key: "monatlich"
@@ -152,6 +154,7 @@ items:
         prompt: "Wie halten Sie fest, dass aus erkannten Mängeln Maßnahmen entstehen und nachverfolgt werden?"
         help_text: "Objektiver Anker: schriftliche Nachverfolgbarkeit (Verantwortliche:r, Frist, Status). Gekoppelt an QB5.1.1 (Audit liefert die Mängel)."
         input_kind: "single"
+        fact_key: "qb5_qm_behebung"
         required: true
         options:
           - option_key: "massnahmenplan_kontrolle"
@@ -185,6 +188,7 @@ items:
         prompt: "Wie prüfen Sie, ob eine eingeleitete Maßnahme tatsächlich gewirkt hat?"
         help_text: "Objektiver Anker: dokumentierte Wirksamkeitsprüfung (Soll/Ist-Vergleich, Re-Audit, Datum). Schließt den PDCA-Kreis aus QB5.1.3."
         input_kind: "single"
+        fact_key: "qb5_qm_wirksamkeit"
         required: false
         options:
           - option_key: "dokumentierte_pruefung"
@@ -248,6 +252,7 @@ items:
         prompt: "Welchen Stand hat Ihr einrichtungsspezifischer Hygieneplan (Basis- und risikobasierte Maßnahmen)?"
         help_text: "Statt „liegt vor ja/nein“: gefragt ist der Bearbeitungsstand. Auto-Beleg aus erzeugtem Hygieneplan; Revisionsdatum = Erzeugungs-/Überarbeitungsdatum."
         input_kind: "single"
+        fact_key: "qb5_hygiene_plan_stand"
         required: true
         options:
           - option_key: "spezifisch_unterschrieben"
@@ -342,6 +347,7 @@ items:
         prompt: "Wie stellen Sie sicher, dass Desinfektionsmittel und PSA jederzeit verfügbar sind?"
         help_text: "Statt „stehen zur Verfügung ja/nein“: gefragt ist die nachvollziehbare Bereitstellung (Ausstattungsstandard je Tour/Einsatztasche, Bestandskontrolle). Der amtliche Beleg ist die Begehung/Inaugenscheinnahme."
         input_kind: "single"
+        fact_key: "qb5_hygiene_mittel"
         required: false
         options:
           - option_key: "standard_mit_kontrolle"
@@ -373,6 +379,7 @@ items:
         prompt: "Wie kontrollieren Sie, dass die Hygienestandards im Alltag eingehalten werden?"
         help_text: "Statt „regelmäßig überprüft ja/nein“: gefragt sind Kontrollform, Turnus und Maßnahmenableitung (Hygienebegehung mit Protokoll). Gekoppelt an QB5.2.1 (Standard) und QB5.1.3 (Mängel → Maßnahme)."
         input_kind: "single"
+        fact_key: "qb5_hygiene_kontrolle"
         required: false
         options:
           - option_key: "begehung_protokoll"
