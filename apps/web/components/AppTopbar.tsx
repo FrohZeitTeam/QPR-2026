@@ -55,7 +55,9 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
                 text={org.pruefteil === "1a" ? GLOSSARY.Pruefteil1a : GLOSSARY.Pruefteil1b}
               />
             </span>
-            <TierBadge org={org} />
+            <span className="hidden sm:contents">
+              <TierBadge org={org} />
+            </span>
             <OrgSwitcher />
           </>
         ) : (
@@ -68,7 +70,7 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
         <span className="hidden sm:inline text-sm text-gray-600">
           {user.first_name} {user.last_name}
         </span>
-        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">
+        <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">
           {roleLabel(user.role)}
         </span>
         <button

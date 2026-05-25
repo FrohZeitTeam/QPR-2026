@@ -154,6 +154,7 @@ export function QbTabs({ tabs, activeQb, onSelect, pruefteil = "1a", variant = "
           <button
             key={tab.qbKey}
             type="button"
+            aria-current={isActive ? "true" : undefined}
             onClick={() => onSelect(tab.qbKey)}
             className={`w-full text-left px-3 py-3 rounded-md transition-colors border focus:outline-none focus-visible:ring-2 focus-visible:ring-cta ${
               isActive

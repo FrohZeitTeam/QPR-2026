@@ -103,6 +103,12 @@ interface StatusSelectorProps {
   negativeFolgen?: boolean | null;
   onChange: (change: StatusChange) => void;
   disabled?: boolean;
+  /**
+   * Optional: ID des zugehörigen Fragetexts (z. B. aus ItemRow), damit
+   * Screenreader den Gruppen-Kontext hören (WCAG 1.3.1 / Issue #62).
+   * aria-labelledby auf die role="group"-Container-Divs gesetzt, wenn angegeben.
+   */
+  labelId?: string;
 }
 
 // ─── Hilfs-Mapping (ABCD) ───────────────────────────────────────────────────────
@@ -139,6 +145,7 @@ export function StatusSelector({
   negativeFolgen,
   onChange,
   disabled,
+  labelId,
 }: StatusSelectorProps) {
   // Geführte ABCD-Auswahl (lokal), damit „Nein → Folgeabfrage" interaktiv bleibt.
   const [choice, setChoice] = useState<AbcdChoice>(abcdChoiceFromStatus(value));
@@ -163,7 +170,12 @@ export function StatusSelector({
   // ── freitext ────────────────────────────────────────────────────────────────
   if (bewertungstyp === "freitext") {
     return (
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Status auswählen">
+      <div
+        className="flex flex-wrap gap-1.5"
+        role="group"
+        aria-label="Status auswählen"
+        aria-labelledby={labelId || undefined}
+      >
         <ChoiceButton
           label="Bearbeitet / dokumentiert"
           tone="green"
@@ -190,7 +202,12 @@ export function StatusSelector({
   // ── binär ────────────────────────────────────────────────────────────────────
   if (bewertungstyp === "binaer") {
     return (
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Status auswählen">
+      <div
+        className="flex flex-wrap gap-1.5"
+        role="group"
+        aria-label="Status auswählen"
+        aria-labelledby={labelId || undefined}
+      >
         <ChoiceButton
           label="Ja"
           tone="green"
@@ -240,7 +257,12 @@ export function StatusSelector({
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Selbsteinschätzung">
+      <div
+        className="flex flex-wrap items-center gap-1.5"
+        role="group"
+        aria-label="Selbsteinschätzung"
+        aria-labelledby={labelId || undefined}
+      >
         <ChoiceButton
           label="Ja"
           tone="green"
