@@ -22,7 +22,7 @@ const KIND_LABELS: Record<DigestKind, { title: string; description: string; freq
   weekly_overview: {
     title: "Wöchentlicher QM-Überblick",
     description:
-      "Jede Woche eine E-Mail mit ablaufenden Dokumenten, offenen Maßnahmen und Fortbildungshinweisen. Auch bei „alles grün" — schafft Vertrauen.",
+      "Jede Woche eine E-Mail mit ablaufenden Dokumenten, offenen Maßnahmen und Fortbildungshinweisen. Auch bei „alles grün“ — schafft Vertrauen.",
     freq: "Wöchentlich",
   },
   training_guard: {
