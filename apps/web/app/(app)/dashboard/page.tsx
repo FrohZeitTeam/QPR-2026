@@ -10,6 +10,8 @@ import { EmailVerifyBanner } from "@/components/ui/EmailVerifyBanner";
 import { WelcomeCard } from "@/components/onboarding/WelcomeCard";
 import { HeuteWaechter } from "@/components/cockpit/HeuteWaechter";
 import { SiegelCard } from "@/components/seal/SiegelCard";
+import { ProgressRing } from "@/components/illustrations/ProgressRing";
+import { GrowthPlant, plantStage } from "@/components/illustrations/GrowthPlant";
 import type { AssessmentDetail, AssessmentListItem, GapsResponse, GapItem, QbScoreDetail, Pruefteil, Org } from "@/lib/types";
 import { qbInfo, statusTone, ampelTone, statusShortLabel, TONE_CHIP_CLASS, type StatusTone } from "@/lib/qb-labels";
 import { GLOSSARY } from "@/lib/glossary";
@@ -45,6 +47,72 @@ function QuickLink({
   );
 }
 
+// ─── Schnellzugriff-Zeile (Design-Refresh: Icon-Kachel + Titel + Sublabel) ──────
+
+function qaInner(title: string, description: string, icon: React.ReactNode, cta?: boolean) {
+  return (
+    <>
+      <span className={`grid h-10 w-10 flex-none place-items-center rounded-[10px] ${cta ? "bg-white/20 text-white" : "bg-petrol-50 text-petrol-700"}`}>
+        {icon}
+      </span>
+      <span className="min-w-0 text-left">
+        <b className={`block text-sm font-semibold ${cta ? "text-white" : "text-gray-700"}`}>{title}</b>
+        <small className={`text-xs ${cta ? "text-white/85" : "text-gray-500"}`}>{description}</small>
+      </span>
+    </>
+  );
+}
+
+function QaLink({
+  href,
+  title,
+  description,
+  icon,
+  cta,
+}: {
+  href: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  cta?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`flex items-center gap-3 rounded-xl border p-3.5 transition-all ${
+        cta ? "border-cta bg-cta hover:bg-cta-hover" : "border-gray-200 bg-white hover:border-cta hover:shadow-sm"
+      }`}
+    >
+      {qaInner(title, description, icon, cta)}
+    </Link>
+  );
+}
+
+function QaButton({
+  onClick,
+  title,
+  description,
+  icon,
+  loading,
+}: {
+  onClick: () => void;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  loading?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={loading}
+      className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3.5 text-left transition-all hover:border-cta hover:shadow-sm disabled:opacity-60"
+    >
+      {qaInner(loading ? "Wird erstellt …" : title, description, icon)}
+    </button>
+  );
+}
+
 // ─── QB Score card ────────────────────────────────────────────────────────────
 
 const STATUS_DISPLAY_ORDER = [
@@ -54,16 +122,19 @@ const STATUS_DISPLAY_ORDER = [
   "entfaellt", "offen",
 ];
 
+/** Oben farbig akzentuierte Karte (Design-Refresh: 3px Top-Border je Ampel). */
 function cardBorder(tone: StatusTone): string {
-  return tone === "gruen"
-    ? "border-green-300"
-    : tone === "gelb"
-    ? "border-yellow-300"
-    : tone === "orange"
-    ? "border-orange-300"
-    : tone === "rot"
-    ? "border-red-300"
-    : "border-gray-200";
+  const top =
+    tone === "gruen"
+      ? "border-t-ampel-gruen"
+      : tone === "gelb"
+      ? "border-t-ampel-gelb"
+      : tone === "orange"
+      ? "border-t-ampel-orange"
+      : tone === "rot"
+      ? "border-t-ampel-rot"
+      : "border-t-gray-300";
+  return `border-gray-200 border-t-[3px] ${top}`;
 }
 
 /** Kurz-Verteilungstext analog zu QbTabs. */
@@ -210,20 +281,37 @@ function gapSeverityRank(status: string): number {
   }
 }
 
+/** Dringlichkeits-Label + Farben einer Lücke (Design-Refresh: KRITISCH/WICHTIG/HINWEIS). */
+function gapSeverity(status: string): { label: string; pill: string; border: string } {
+  switch (gapSeverityRank(status)) {
+    case 0:
+      return { label: "Kritisch", pill: "bg-ampel-rot text-white", border: "border-l-ampel-rot" };
+    case 1:
+      return { label: "Wichtig", pill: "bg-ampel-orange text-white", border: "border-l-ampel-orange" };
+    case 3:
+      return { label: "Hinweis", pill: "bg-ampel-gelb text-white", border: "border-l-ampel-gelb" };
+    default:
+      return { label: "Offen", pill: "bg-petrol-600 text-white", border: "border-l-petrol-300" };
+  }
+}
+
 function TopGapItem({ gap, qbKey, assessmentId }: { gap: GapItem; qbKey: string; assessmentId: number }) {
   const tone = statusTone(gap.status);
+  const sev = gapSeverity(gap.status);
   return (
     <Link
       href={`/readiness/${assessmentId}/bestandsaufnahme`}
-      className="flex items-start gap-3 p-3 bg-white border border-gray-200 rounded-lg hover:border-petrol-500 hover:shadow-sm transition-all"
+      className={`flex items-start gap-3 p-3.5 bg-white border border-gray-200 ${sev.border} border-l-4 rounded-xl hover:shadow-md transition-all`}
     >
+      <span className={`shrink-0 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold ${TONE_CHIP_CLASS[tone]}`}>
+        {qbKey}
+      </span>
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-          {/* Farbiges QB-Badge zur schnellen Zuordnung (#75) */}
-          <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold shrink-0 ${TONE_CHIP_CLASS[tone]}`}>
-            {qbKey}
+        <div className="flex items-center gap-2 mb-1 flex-wrap">
+          <span className={`inline-block text-[0.66rem] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded ${sev.pill}`}>
+            {sev.label}
           </span>
-          <span className="text-xs font-mono text-gray-400 shrink-0">{gap.item_code}</span>
+          <span className="text-xs font-mono text-gray-400">{gap.item_code}</span>
         </div>
         <p className="text-sm text-gray-800 line-clamp-2 leading-snug">{gap.text}</p>
         {gap.evidence_hint && (
@@ -232,13 +320,7 @@ function TopGapItem({ gap, qbKey, assessmentId }: { gap: GapItem; qbKey: string;
           </p>
         )}
       </div>
-      <svg
-        className="w-4 h-4 text-gray-400 shrink-0 mt-0.5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={2}
-      >
+      <svg className="w-4 h-4 text-gray-300 shrink-0 self-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
       </svg>
     </Link>
@@ -467,74 +549,57 @@ export default function DashboardPage() {
       {/* ── Assessments mit Daten: Score + Widgets ── */}
       {!isFresh && assessment && (
         <>
-          {/* Overall progress — Selbsteinschätzungs-Fortschritt (KEINE Qualitätsnote) */}
-          <Card>
-            <CardBody className="p-6">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-                <div className="shrink-0 flex flex-col items-center gap-2">
-                  <div className="w-24 h-24 rounded-full border-4 border-gray-300 flex items-center justify-center bg-gray-50">
-                    <span className="text-2xl font-bold tabular-nums text-gray-700">
-                      {assessment.overall_score !== null && assessment.overall_score !== undefined
-                        ? `${Math.round(assessment.overall_score * 100)}%`
-                        : assessment.total_items > 0
-                        ? `${Math.round((assessment.total_answered / assessment.total_items) * 100)}%`
-                        : "0%"}
-                    </span>
-                  </div>
-                  <span className="text-xs font-semibold text-gray-700 text-center max-w-[7rem] leading-tight">
-                    Bearbeitungsstand
-                  </span>
-                  <span className="text-[11px] text-gray-500 text-center max-w-[8rem] leading-tight">
-                    Anteil beantworteter Fragen – keine Qualitätsnote
-                  </span>
-                </div>
-                <div className="flex-1 w-full space-y-4">
-                  {/* Ermutigung + Fortschrittsbalken (Blau→Grün) */}
-                  <div>
-                    <p className="text-sm font-semibold text-gray-800">
-                      {encouragement(pctOf(assessment))}
-                    </p>
-                    <div className="mt-2 h-2.5 w-full bg-gray-100 rounded-full overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-petrol-500 to-green-500 transition-all duration-500"
-                        style={{ width: `${Math.max(pctOf(assessment), 2)}%` }}
-                      />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
-                    <div className="bg-gray-50 rounded-lg p-3">
-                      <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-                        Fragen gesamt
+          {/* ── Hero: Bearbeitungsstand-Ring + Fortschritts-Pflanze (#109) ── */}
+          {(() => {
+            const pct = pctOf(assessment);
+            const stage = plantStage(pct);
+            const plantCaption =
+              stage === 100
+                ? "Geschafft – Ihre Mappe blüht! 🌸"
+                : stage >= 75
+                ? "Fast ausgewachsen – weiter so!"
+                : stage >= 50
+                ? "Wächst kräftig 🌿"
+                : stage >= 25
+                ? "Erste Triebe – dranbleiben!"
+                : "Frisch gesät – los geht's!";
+            return (
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.35fr_1fr]">
+                <Card>
+                  <CardBody className="flex flex-col items-center gap-6 p-6 sm:flex-row sm:items-center">
+                    <ProgressRing percent={pct} className="shrink-0" />
+                    <div className="min-w-0">
+                      <h2 className="text-lg font-extrabold text-petrol-900">{encouragement(pct)}</h2>
+                      <p className="mt-1.5 max-w-[36ch] text-sm leading-relaxed text-gray-500">
+                        Sie haben {assessment.total_answered} von {assessment.total_items} Prüfpunkten
+                        bearbeitet. Ihr Bearbeitungsstand ist keine Qualitätsnote – die A–D-Bewertung
+                        trifft später der Medizinische Dienst vor Ort.
                       </p>
-                      <p className="text-xl font-bold text-gray-800 mt-1">
-                        {assessment.total_items}
+                      <div className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-gray-100">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-petrol-500 to-green-500 transition-all duration-500"
+                          style={{ width: `${Math.max(pct, 2)}%` }}
+                        />
+                      </div>
+                      <p className="mt-1.5 text-xs text-gray-500">
+                        {assessment.total_answered} / {assessment.total_items} Prüfpunkte
+                        {gaps && gaps.total_gaps > 0
+                          ? ` · ${gaps.total_gaps} offene ${gaps.total_gaps === 1 ? "Lücke" : "Lücken"} identifiziert`
+                          : ""}
                       </p>
                     </div>
-                    <div className="bg-gray-50 rounded-lg p-3">
-                      <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-                        Beantwortet
-                      </p>
-                      <p className="text-xl font-bold text-gray-800 mt-1">
-                        {assessment.total_answered}
-                      </p>
-                    </div>
-                    <div className="bg-gray-50 rounded-lg p-3">
-                      <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-                        Status
-                      </p>
-                      <p className="text-sm font-semibold text-gray-800 mt-1">
-                        {assessment.status === "in_progress"
-                          ? "In Bearbeitung"
-                          : assessment.status === "completed"
-                          ? "Abgeschlossen"
-                          : "Archiviert"}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                  </CardBody>
+                </Card>
+                <Card className="bg-gradient-to-b from-white to-petrol-50">
+                  <CardBody className="flex h-full flex-col items-center justify-center p-5 text-center">
+                    <GrowthPlant progress={pct} size={150} sway />
+                    <p className="mt-2 text-sm font-bold text-petrol-900">{plantCaption}</p>
+                    <p className="mt-0.5 text-xs text-gray-500">wächst mit Ihrem Bearbeitungsstand</p>
+                  </CardBody>
+                </Card>
               </div>
-            </CardBody>
-          </Card>
+            );
+          })()}
 
           {/* Freundlicher Hinweis statt Warnton */}
           <Alert
@@ -551,161 +616,150 @@ export default function DashboardPage() {
             Personen, nicht allein anhand der Unterlagen.
           </Alert>
 
-          {/* PDF-Download + Nächste Aktion / CTA */}
-          <div className="bg-petrol-50 rounded-xl border border-petrol-200 p-5">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-petrol-800">
-                  {assessment.total_answered} von {assessment.total_items} Prüfpunkten bearbeitet
-                </p>
-                {assessment.total_items > 0 && (
-                  <div className="mt-2 h-2 bg-white rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-petrol-500 rounded-full transition-all"
-                      style={{
-                        width: `${Math.round(
-                          (assessment.total_answered / assessment.total_items) * 100
-                        )}%`,
-                      }}
-                    />
-                  </div>
-                )}
-                {gaps && gaps.total_gaps > 0 && (
-                  <p className="text-xs text-petrol-700 mt-1.5">
-                    {gaps.total_gaps} {gaps.total_gaps === 1 ? "offene Lücke" : "offene Lücken"} identifiziert
-                  </p>
-                )}
-              </div>
-              <div className="shrink-0 flex flex-wrap gap-2">
-                {/* PDF-Download */}
-                <Button
-                  variant="secondary"
-                  onClick={handleDownloadPdf}
-                  disabled={downloadingPdf}
-                  loading={downloadingPdf}
-                  leftIcon={
-                    downloadingPdf ? undefined : (
-                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                    )
-                  }
-                >
-                  Readiness-Report (PDF)
-                </Button>
-                {/* CTA */}
-                <ButtonLink
-                  href={`/readiness/${assessment.id}/bestandsaufnahme`}
-                  rightIcon={
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                  }
-                >
-                  Readiness-Check fortsetzen
-                </ButtonLink>
-              </div>
-            </div>
-            {pdfError && (
-              <div className="mt-3">
-                <Alert tone="error">{pdfError}</Alert>
-              </div>
-            )}
-          </div>
-
-          {/* Top-3 offene Lücken — nach Dringlichkeit sortiert (#75) */}
-          {topGaps.length > 0 && (
-            <div>
-              <h2 className="text-base font-semibold text-gray-700 mb-3">
-                Dringendste Lücken
-              </h2>
-              <div className="space-y-2">
-                {topGaps.map(({ gap, qbKey }) => (
-                  <TopGapItem key={gap.item_id} gap={gap} qbKey={qbKey} assessmentId={assessment.id} />
-                ))}
-              </div>
-              {/* CTA als gut sichtbarer, vollbreiter Sekundär-Button (#75) */}
-              <ButtonLink
-                href={`/readiness/${assessment.id}/luecken`}
-                variant="secondary"
-                className="w-full mt-3 justify-center"
-                rightIcon={
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                }
-              >
-                Alle Lücken anzeigen
-              </ButtonLink>
-            </div>
-          )}
-
-          {/* QB cards */}
+          {/* QB-Überblick — eine Reihe à 5 Karten (Top-Border je Ampel, #109) */}
           {qbEntries.length > 0 && (
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <h2 className="text-base font-semibold text-gray-700">
-                  Qualitätsbereiche im Überblick
-                </h2>
+                <h2 className="text-base font-bold text-gray-700">Qualitätsbereiche im Überblick</h2>
                 <InfoTooltip text={GLOSSARY.QB} />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
                 {qbEntries.map(([qbKey, detail]) => (
-                  <QbCard
-                    key={qbKey}
-                    qbKey={qbKey}
-                    score={detail}
-                    assessmentId={assessment.id}
-                    pruefteil={pruefteil}
-                  />
+                  <QbCard key={qbKey} qbKey={qbKey} score={detail} assessmentId={assessment.id} pruefteil={pruefteil} />
                 ))}
               </div>
             </div>
           )}
+
+          {/* Dringendste Lücken + Schnellzugriff (#109) */}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
+            <div>
+              <h2 className="mb-3 text-base font-bold text-gray-700">Dringendste Lücken</h2>
+              {topGaps.length > 0 ? (
+                <>
+                  <div className="space-y-2.5">
+                    {topGaps.map(({ gap, qbKey }) => (
+                      <TopGapItem key={gap.item_id} gap={gap} qbKey={qbKey} assessmentId={assessment.id} />
+                    ))}
+                  </div>
+                  <ButtonLink
+                    href={`/readiness/${assessment.id}/luecken`}
+                    variant="secondary"
+                    className="mt-3 w-full justify-center"
+                    rightIcon={
+                      <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    }
+                  >
+                    {gaps ? `Alle ${gaps.total_gaps} Lücken anzeigen` : "Alle Lücken anzeigen"}
+                  </ButtonLink>
+                </>
+              ) : (
+                <div className="flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
+                  <span className="text-xl">✓</span>
+                  Aktuell keine offenen Lücken identifiziert – sehr gut!
+                </div>
+              )}
+            </div>
+
+            <div>
+              <h2 className="mb-3 text-base font-bold text-gray-700">Schnellzugriff</h2>
+              <div className="flex flex-col gap-2.5">
+                <QaLink
+                  href={`/readiness/${assessment.id}/bestandsaufnahme`}
+                  cta
+                  title="Readiness-Check fortsetzen"
+                  description="Bestandsaufnahme weiterführen"
+                  icon={
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+                      <path d="M13 9l3 3-3 3M3 12a9 9 0 1118 0 9 9 0 01-18 0z" />
+                    </svg>
+                  }
+                />
+                <QaButton
+                  onClick={handleDownloadPdf}
+                  loading={downloadingPdf}
+                  title="Readiness-Report (PDF)"
+                  description="Aktuellen Stand herunterladen"
+                  icon={
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+                      <path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  }
+                />
+                <QaLink
+                  href="/dokumente"
+                  title="Prüfungsmappe"
+                  description="Dokumente hochladen & verwalten"
+                  icon={
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+                      <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                  }
+                />
+                <QaLink
+                  href="/ereignisse"
+                  title="Ereignislog"
+                  description="Ereignisse & Maßnahmen dokumentieren"
+                  icon={
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+                      <path d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+                    </svg>
+                  }
+                />
+              </div>
+              {pdfError && (
+                <div className="mt-3">
+                  <Alert tone="error">{pdfError}</Alert>
+                </div>
+              )}
+            </div>
+          </div>
 
           {/* QM-Prüfsiegel (#18) */}
           <SiegelCard />
         </>
       )}
 
-      {/* Quick links — immer sichtbar */}
-      <div>
-        <h2 className="text-base font-semibold text-gray-700 mb-3">
-          Schnellzugriff
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <QuickLink
-            href="/readiness"
-            title="Readiness-Check"
-            description="Fragen beantworten und Ampelstatus ermitteln"
-            icon={
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            }
-          />
-          <QuickLink
-            href="/dokumente"
-            title="Prüfungsmappe"
-            description="Dokumente hochladen und verwalten"
-            icon={
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-              </svg>
-            }
-          />
-          <QuickLink
-            href="/ereignisse"
-            title="Ereignislog"
-            description="Ereignisse und Maßnahmen dokumentieren"
-            icon={
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-            }
-          />
+      {/* Schnellzugriff für die frische Leeransicht (sonst steckt er im Datenbereich) */}
+      {isFresh && (
+        <div>
+          <h2 className="text-base font-bold text-gray-700 mb-3">Schnellzugriff</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <QuickLink
+              href="/readiness"
+              title="Readiness-Check"
+              description="Fragen beantworten und Ampelstatus ermitteln"
+              icon={
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              }
+            />
+            <QuickLink
+              href="/dokumente"
+              title="Prüfungsmappe"
+              description="Dokumente hochladen und verwalten"
+              icon={
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              }
+            />
+            <QuickLink
+              href="/ereignisse"
+              title="Ereignislog"
+              description="Ereignisse und Maßnahmen dokumentieren"
+              icon={
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              }
+            />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
