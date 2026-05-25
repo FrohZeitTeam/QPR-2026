@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Fall-Detail / Wirksamkeitskette (Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3f4f6;-webkit-font-smoothing:antialiased;}
+  .mock-banner{background:#FEF3C7;color:#92400E;font-size:.78rem;text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;}
+  .page{max-width:1180px;margin:0 auto;padding:22px 24px 56px;}
+
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--cta);text-decoration:none;margin-bottom:16px;}
+  .head{display:flex;align-items:center;gap:14px;margin-bottom:8px;}
+  .av{width:46px;height:46px;border-radius:13px;background:var(--petrol-050);display:grid;place-items:center;font-weight:800;color:var(--petrol-700);flex:0 0 auto;font-size:.9rem;}
+  h1{font-size:1.55rem;font-weight:800;color:var(--petrol-900);letter-spacing:-.01em;}
+  .meta{color:var(--muted);font-size:.86rem;margin-top:2px;display:flex;flex-wrap:wrap;gap:6px 14px;}
+  .meta b{color:#374151;font-weight:600;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(14,58,79,.05);margin-top:20px;}
+  .card-pad{padding:22px 24px;}
+  .card h2{font-size:1.05rem;font-weight:800;color:var(--petrol-900);}
+  .card .sub{color:var(--muted);font-size:.85rem;margin-top:3px;line-height:1.5;}
+
+  /* Ampel-Legende */
+  .legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-left:auto;}
+  .lg{display:flex;align-items:center;gap:7px;font-size:.78rem;color:#4b5563;font-weight:600;}
+  .lg .ar{width:26px;height:6px;border-radius:3px;}
+  .ch-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+
+  /* Flow chain */
+  .chain-block{margin-top:22px;}
+  .chain-title{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:700;color:#374151;margin-bottom:14px;}
+  .qb-pill{font-size:.72rem;font-weight:700;background:var(--petrol-050);color:var(--petrol-700);border:1px solid #cfe6f4;border-radius:999px;padding:2px 10px;}
+  .flow{display:flex;align-items:stretch;}
+  .step{flex:1;min-width:0;text-align:center;}
+  .step-card{position:relative;border-radius:14px;padding:18px 10px 14px;border:1.5px solid;height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .step-card .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;}
+  .step-card .lbl{font-size:.86rem;font-weight:700;color:#1f2937;}
+  .step-card .sig{font-size:.72rem;font-weight:700;}
+  .step-card .dot{position:absolute;top:10px;right:10px;width:11px;height:11px;border-radius:50%;}
+  /* state: green */
+  .s-ok{background:#F3FAF5;border-color:#bfe3cd;}
+  .s-ok .ico{background:#EAF6EE;color:var(--a);} .s-ok .sig{color:var(--a);} .s-ok .dot{background:var(--a);}
+  /* state: weak/yellow */
+  .s-weak{background:#FEFBF0;border-color:#ECE0B0;}
+  .s-weak .ico{background:#FBF3D6;color:var(--b);} .s-weak .sig{color:var(--b);} .s-weak .dot{background:var(--b);}
+  /* state: break/red */
+  .s-break{background:#FCF1F0;border-color:#E8C4C0;}
+  .s-break .ico{background:#F8DAD7;color:var(--d);} .s-break .sig{color:var(--d);} .s-break .dot{background:var(--d);}
+  /* state: open/grey */
+  .s-open{background:#f8fafc;border-color:#e5e7eb;}
+  .s-open .ico{background:#eef2f7;color:#9ca3af;} .s-open .sig{color:#9ca3af;} .s-open .dot{background:#cbd5e1;}
+
+  /* arrows between steps */
+  .arrow{flex:0 0 40px;display:flex;align-items:center;justify-content:center;align-self:center;}
+  .arrow svg{display:block;}
+  .a-ok{color:var(--a);} .a-weak{color:var(--b);} .a-break{color:var(--d);} .a-open{color:#d1d5db;}
+  .a-break{animation:pulseRed 1.8s ease-in-out infinite;}
+  @keyframes pulseRed{0%,100%{opacity:1;}50%{opacity:.45;}}
+
+  .break-note{margin-top:14px;display:flex;align-items:center;gap:10px;background:#FCF1F0;border:1px solid #E8C4C0;border-radius:10px;padding:10px 14px;font-size:.83rem;color:#7a201a;}
+  .break-note b{color:var(--d);}
+
+  /* Success moment */
+  .success{margin-top:18px;display:flex;align-items:center;gap:18px;background:linear-gradient(180deg,#fff,#F3FAF5);border:1px solid #bfe3cd;border-radius:14px;padding:18px 22px;}
+  .success .grow{animation:sway 5s ease-in-out infinite;transform-origin:bottom center;flex:0 0 auto;}
+  @keyframes sway{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
+  .success h3{font-size:1rem;font-weight:800;color:var(--a);}
+  .success p{font-size:.85rem;color:#4b5563;margin-top:3px;}
+  .grow-note{display:inline-block;margin-top:8px;font-size:.72rem;font-weight:700;color:var(--a);background:#EAF6EE;border:1px solid #bfe3cd;border-radius:999px;padding:3px 10px;}
+
+  /* Befunde grouped by severity */
+  .sev-group{margin-top:16px;}
+  .sev-head{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;}
+  .sev-head .cnt{font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;}
+  .sev-schwer .sev-head{color:var(--d);} .sev-schwer .cnt{background:#F8DAD7;color:var(--d);}
+  .sev-risiko .sev-head{color:var(--c);} .sev-risiko .cnt{background:#FBE5D2;color:var(--c);}
+  .sev-hinweis .sev-head{color:var(--b);} .sev-hinweis .cnt{background:#FBF3D6;color:var(--b);}
+  .finding{border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:13px 16px;margin-bottom:10px;background:#fff;}
+  .finding.f-schwer{border-left-color:var(--d);}
+  .finding.f-risiko{border-left-color:var(--c);}
+  .finding.f-hinweis{border-left-color:var(--b);}
+  .finding .ftop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;}
+  .badge{font-size:.72rem;font-weight:700;border-radius:6px;padding:2px 8px;}
+  .b-schwer{background:#F8DAD7;color:var(--d);} .b-risiko{background:#FBE5D2;color:var(--c);} .b-hinweis{background:#FBF3D6;color:var(--b);}
+  .finding .loc{font-size:.74rem;color:#9ca3af;}
+  .finding p{font-size:.87rem;color:#374151;line-height:1.5;}
+  .finding .quit{margin-top:8px;font-size:.78rem;color:var(--cta);font-weight:600;text-decoration:none;}
+  .finding .quit:hover{text-decoration:underline;}
+
+  .disclaimer{font-size:.74rem;color:#9ca3af;margin-top:18px;line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. Wirksamkeitskette ist eine Design-Demo, keine echte Bewertung.</div>
+<div class="page">
+
+  <a class="back" href="#">← Zurück zur Übersicht</a>
+
+  <div class="head">
+    <span class="av">P3</span>
+    <div>
+      <h1>Person 3 <span style="font-size:.8rem;font-weight:600;color:#9ca3af;">· Pseudonym</span></h1>
+      <div class="meta"><span>Prüfteil <b>ambulant</b></span><span>Mobilität: <b>Immobil</b></span><span>Kognition: <b>Schwer</b></span><span>HKP: <b>Hoch</b></span></div>
+    </div>
+  </div>
+
+  <!-- Wirksamkeitskette card -->
+  <div class="card">
+    <div class="card-pad">
+      <div class="ch-head">
+        <div>
+          <h2>Wirksamkeits-Kette</h2>
+          <p class="sub">Jedes Glied trägt ein Signal. Ein farbiger Übergang zeigt, wie stark die Kette an dieser Stelle hält — ein roter Pfeil markiert einen Bruch.</p>
+        </div>
+        <div class="legend">
+          <span class="lg"><span class="ar" style="background:var(--a)"></span>OK</span>
+          <span class="lg"><span class="ar" style="background:var(--b)"></span>Schwach</span>
+          <span class="lg"><span class="ar" style="background:var(--d)"></span>Bruch</span>
+        </div>
+      </div>
+
+      <!-- Kette 1: mit Bruch -->
+      <div class="chain-block">
+        <div class="chain-title"><span class="qb-pill">QB2 · QB2.1</span> Körperbezogene Pflegemaßnahmen</div>
+        <div class="flow">
+          <div class="step">
+            <div class="step-card s-ok"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+              <span class="lbl">Bedarf</span><span class="sig">Stark</span>
+            </div>
+          </div>
+          <div class="arrow a-ok"><svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M2 11h32m0 0-7-6m7 6-7 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="step">
+            <div class="step-card s-ok"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <span class="lbl">Planung</span><span class="sig">Stark</span>
+            </div>
+          </div>
+          <div class="arrow a-weak"><svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M2 11h32m0 0-7-6m7 6-7 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/></svg></div>
+          <div class="step">
+            <div class="step-card s-weak"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span class="lbl">Durchführung</span><span class="sig">Teilweise</span>
+            </div>
+          </div>
+          <div class="arrow a-break"><svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M2 11h13m6 0h13m0 0-7-6m7 6-7 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="step">
+            <div class="step-card s-break"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span>
+              <span class="lbl">Wirksamkeit</span><span class="sig">Offen</span>
+            </div>
+          </div>
+          <div class="arrow a-open"><svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M2 11h32m0 0-7-6m7 6-7 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="step">
+            <div class="step-card s-open"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/><path d="M21 4v5h-5"/></svg></span>
+              <span class="lbl">Nachsteuerung</span><span class="sig">Offen</span>
+            </div>
+          </div>
+        </div>
+        <div class="break-note"><b>⚠ Bruch erkannt:</b> Durchführung belegt, aber die <b>Wirksamkeit ist offen</b> — dokumentieren Sie das Ergebnis, bevor der MD danach fragt.</div>
+      </div>
+
+      <!-- Kette 2: alles grün -->
+      <div class="chain-block">
+        <div class="chain-title"><span class="qb-pill">QB1 · QB1.3</span> Dekubitusprophylaxe</div>
+        <div class="flow">
+          <div class="step">
+            <div class="step-card s-ok"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+              <span class="lbl">Bedarf</span><span class="sig">Stark</span>
+            </div>
+          </div>
+          <div class="arrow a-ok"><svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M2 11h32m0 0-7-6m7 6-7 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="step">
+            <div class="step-card s-ok"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <span class="lbl">Planung</span><span class="sig">Stark</span>
+            </div>
+          </div>
+          <div class="arrow a-ok"><svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M2 11h32m0 0-7-6m7 6-7 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="step">
+            <div class="step-card s-ok"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span class="lbl">Durchführung</span><span class="sig">Stark</span>
+            </div>
+          </div>
+          <div class="arrow a-ok"><svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M2 11h32m0 0-7-6m7 6-7 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="step">
+            <div class="step-card s-ok"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span>
+              <span class="lbl">Wirksamkeit</span><span class="sig">Stark</span>
+            </div>
+          </div>
+          <div class="arrow a-ok"><svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M2 11h32m0 0-7-6m7 6-7 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="step">
+            <div class="step-card s-ok"><span class="dot"></span>
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/><path d="M21 4v5h-5"/></svg></span>
+              <span class="lbl">Nachsteuerung</span><span class="sig">Stark</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Erfolgs-Moment: alle Glieder grün -->
+        <div class="success">
+          <div class="grow">
+            <svg width="64" height="80" viewBox="0 0 64 80" fill="none" aria-hidden="true">
+              <path d="M22 64 H42 L39 76 H25 Z" fill="#1A5276"/>
+              <path d="M20 60 H44 L42 66 H22 Z" fill="#2471A3"/>
+              <path d="M32 62 C32 44 32 34 32 24" stroke="#1E8449" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M32 46 C19 42 14 31 16 22 C28 24 34 35 32 46Z" fill="#27AE60"/>
+              <path d="M32 40 C45 36 50 25 48 16 C36 18 30 29 32 40Z" fill="#2ECC71"/>
+              <path d="M32 30 C24 27 21 18 23 11 C31 13 35 23 32 30Z" fill="#1E8449"/>
+            </svg>
+          </div>
+          <div>
+            <h3>✓ Diese Kette hält durchgehend.</h3>
+            <p>Alle fünf Glieder von Bedarf bis Nachsteuerung sind belegt — eine schlüssige Wirksamkeits-Geschichte, die im Prüfgespräch trägt.</p>
+            <span class="grow-note">🌱 wächst mit jeder geschlossenen Kette</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Befunde grouped -->
+  <div class="card">
+    <div class="card-pad">
+      <h2>Plausibilitäts-Befunde</h2>
+      <p class="sub">Nach Schwere gruppiert — die wahrscheinlichsten Prüferfragen zuerst.</p>
+
+      <div class="sev-group sev-schwer">
+        <div class="sev-head">Schwer (D-Verdacht) <span class="cnt">1</span></div>
+        <div class="finding f-schwer">
+          <div class="ftop"><span class="badge b-schwer">Schwer (D-Verdacht)</span><span class="loc">QB2 · QB2.1 · Item 03</span></div>
+          <p>Maßnahme durchgeführt, aber kein Wirksamkeitsnachweis dokumentiert (Platzhalter-Befund). Im Prüfgespräch ein hohes Risiko für eine D-Einstufung.</p>
+          <a class="quit" href="#">Im Gespräch erklärbar (quittieren)</a>
+        </div>
+      </div>
+
+      <div class="sev-group sev-risiko">
+        <div class="sev-head">Risiko <span class="cnt">2</span></div>
+        <div class="finding f-risiko">
+          <div class="ftop"><span class="badge b-risiko">Risiko</span><span class="loc">QB1 · QB1.5</span></div>
+          <p>Evaluationsintervall überschritten — Nachsteuerung nicht zeitnah belegt (Platzhalter-Text).</p>
+          <a class="quit" href="#">Im Gespräch erklärbar (quittieren)</a>
+        </div>
+        <div class="finding f-risiko">
+          <div class="ftop"><span class="badge b-risiko">Risiko</span><span class="loc">QB2 · QB2.4</span><span class="badge" style="background:#eef2f7;color:#6b7280;">als erklärbar quittiert</span></div>
+          <p>Planung vorhanden, aber Bezug zum erfassten Bedarf unklar (Platzhalter-Text).</p>
+        </div>
+      </div>
+
+      <div class="sev-group sev-hinweis">
+        <div class="sev-head">Hinweis <span class="cnt">1</span></div>
+        <div class="finding f-hinweis">
+          <div class="ftop"><span class="badge b-hinweis">Hinweis</span><span class="loc">QB3 · QB3.2</span></div>
+          <p>Dokumentation formal vollständig, Formulierung könnte konkreter sein (Platzhalter-Text).</p>
+          <a class="quit" href="#">Im Gespräch erklärbar (quittieren)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="disclaimer">Hinweis: Diese Selbst-Plausibilisierung ist pseudonym, keine amtliche Note und ersetzt keine MD-Bewertung. Solange keine dokumentierte Fachabnahme vorliegt, gibt das Modul keine „grüne" Ergebnis-Ampel aus (lieber falsch-gelb als falsch-grün). (Platzhalter-Disclaimer)</p>
+
+</div>
+</body>
+</html>

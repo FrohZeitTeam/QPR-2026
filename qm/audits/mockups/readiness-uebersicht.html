@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>QPR-2026 — Readiness-Übersicht Mockup</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:var(--font);background:#f3f4f6;color:var(--ink);-webkit-font-smoothing:antialiased;}
+  .mock-banner{position:sticky;top:0;z-index:50;background:#FEF3C7;color:#92400E;font-size:.78rem;
+    text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;font-weight:600;}
+  .page{max-width:920px;margin:0 auto;padding:24px;}
+
+  .head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;}
+  h1{font-size:1.5rem;font-weight:800;color:var(--petrol-900);margin-bottom:3px;}
+  .sub{color:var(--muted);font-size:.92rem;max-width:46ch;}
+  .newbtn{display:inline-flex;align-items:center;gap:7px;background:var(--cta);color:#fff;border:none;
+    border-radius:10px;padding:11px 16px;font-size:.9rem;font-weight:700;cursor:pointer;flex:0 0 auto;
+    box-shadow:0 3px 12px rgba(36,113,163,.28);}
+  .yearsel{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-bottom:8px;font-size:.82rem;color:var(--muted);}
+  .yearsel select{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.85rem;background:#fff;}
+
+  .lbl{font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:26px 0 12px;}
+  .lbl:first-of-type{margin-top:8px;}
+
+  /* aktiver Check — große hervorgehobene Karte */
+  .active{background:linear-gradient(135deg,var(--petrol-050),#fff);border:1.5px solid var(--petrol-700);
+    border-radius:18px;padding:24px;display:flex;gap:26px;align-items:center;
+    box-shadow:0 6px 20px rgba(26,82,118,.10);position:relative;overflow:hidden;}
+  .active .plant{position:absolute;right:-6px;bottom:-6px;opacity:.5;}
+  .ring-wrap{position:relative;width:130px;height:130px;flex:0 0 auto;}
+  .ring-wrap svg{transform:rotate(-90deg);}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring-center .pct{font-size:1.9rem;font-weight:800;color:var(--petrol-700);line-height:1;}
+  .ring-center small{font-size:.62rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:2px;}
+  .active .info{flex:1;min-width:0;position:relative;z-index:2;}
+  .chiprow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px;}
+  .chip{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:100px;}
+  .c-live{background:var(--petrol-700);color:#fff;display:inline-flex;align-items:center;gap:6px;}
+  .c-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#7ED4A8;}
+  .c-year{background:#fff;border:1px solid var(--line);color:#374151;}
+  .active h2{font-size:1.2rem;font-weight:800;color:var(--petrol-900);margin-bottom:4px;}
+  .active .meta{font-size:.82rem;color:var(--muted);}
+  .active .go{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:var(--cta);color:#fff;
+    border:none;border-radius:10px;padding:11px 18px;font-size:.9rem;font-weight:700;cursor:pointer;
+    box-shadow:0 3px 12px rgba(36,113,163,.28);}
+
+  /* timeline */
+  .timeline{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+  .timeline h3{font-size:.95rem;font-weight:800;color:#374151;margin-bottom:16px;}
+  .tl{display:flex;align-items:flex-start;justify-content:space-between;position:relative;padding:0 8px;}
+  .tl::before{content:"";position:absolute;top:11px;left:24px;right:24px;height:3px;background:var(--line);border-radius:2px;}
+  .tlnode{position:relative;z-index:2;text-align:center;flex:1;}
+  .tlnode .dot{width:22px;height:22px;border-radius:50%;margin:0 auto 8px;border:3px solid #fff;
+    box-shadow:0 0 0 2px var(--line);background:#e5e7eb;display:grid;place-items:center;}
+  .tlnode.done .dot{background:var(--a);box-shadow:0 0 0 2px var(--a);}
+  .tlnode.now .dot{background:var(--cta);box-shadow:0 0 0 3px rgba(36,113,163,.25);width:26px;height:26px;}
+  .tlnode .yr{font-size:.84rem;font-weight:800;color:#374151;}
+  .tlnode .st{font-size:.72rem;color:var(--muted);}
+
+  /* read-only / archivierte Karten */
+  .ro{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:15px 18px;
+    display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+  .ro .lock{width:36px;height:36px;border-radius:9px;background:#eef2f7;color:#9ca3af;display:grid;place-items:center;flex:0 0 auto;}
+  .ro .body{flex:1;min-width:0;}
+  .ro .title{font-size:.9rem;font-weight:700;color:#4b5563;}
+  .ro .badges{display:flex;gap:8px;align-items:center;margin-top:5px;flex-wrap:wrap;}
+  .badge{font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:100px;}
+  .b-green{background:#E9F7EF;color:var(--a);} .b-gray{background:#f1f4f8;color:#6b7280;}
+  .b-view{background:#FDF1E7;color:var(--c);display:inline-flex;align-items:center;gap:5px;}
+  .ro .date{font-size:.74rem;color:#9ca3af;}
+  .ro .view{font-size:.82rem;font-weight:700;color:var(--petrol-700);text-decoration:none;white-space:nowrap;}
+  .ro .view:hover{text-decoration:underline;}
+  .ro-note{font-size:.78rem;color:var(--muted);margin:-2px 0 12px;display:flex;align-items:center;gap:6px;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. Keine echte Live-Seite.</div>
+<div class="page">
+
+  <div class="head">
+    <div>
+      <h1>Readiness-Check</h1>
+      <div class="sub">Überprüfen Sie die Readiness Ihrer Einrichtung für die MD-Qualitätsprüfung.</div>
+    </div>
+    <div>
+      <div class="yearsel">Prüfjahr
+        <select><option>2026</option><option>2027</option></select>
+      </div>
+      <button class="newbtn">＋ Check starten</button>
+    </div>
+  </div>
+
+  <!-- AKTIVER CHECK -->
+  <div class="lbl">Aktiver Check</div>
+  <div class="active">
+    <div class="ring-wrap">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="55" fill="none" stroke="#dfe9f1" stroke-width="13"/>
+        <!-- 68%: Umfang 2*pi*55=345.6; 68%=235 -->
+        <circle cx="65" cy="65" r="55" fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" stroke-dasharray="235 345.6"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2471A3"/><stop offset="1" stop-color="#27AE60"/></linearGradient></defs>
+      </svg>
+      <div class="ring-center"><span class="pct">68%</span><small>bearbeitet</small></div>
+    </div>
+    <div class="info">
+      <div class="chiprow">
+        <span class="chip c-live">In Bearbeitung</span>
+        <span class="chip c-year">Prüfjahr 2026</span>
+      </div>
+      <h2>Readiness-Check 2026</h2>
+      <div class="meta">Erstellt: 14.03.2026 · zuletzt bearbeitet: heute · 102 / 150 Prüfpunkte</div>
+      <button class="go">Readiness-Check fortsetzen →</button>
+    </div>
+    <div class="plant">
+      <svg width="150" height="160" viewBox="0 0 150 160" fill="none" aria-hidden="true">
+        <path d="M62 130 H98 L94 150 H66 Z" fill="#1A5276" opacity=".25"/>
+        <path d="M80 132 C80 92 80 72 80 50" stroke="#1E8449" stroke-width="4" stroke-linecap="round"/>
+        <path d="M80 96 C56 88 48 64 52 46 C76 54 86 78 80 96Z" fill="#27AE60"/>
+        <path d="M80 80 C106 72 116 50 112 32 C88 42 76 64 80 80Z" fill="#2ECC71"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- PRÜFJAHR-TIMELINE -->
+  <div class="lbl">Prüfjahr-Verlauf</div>
+  <div class="timeline">
+    <h3>Ihre Vorbereitung über die Jahre</h3>
+    <div class="tl">
+      <div class="tlnode done"><div class="dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></div><div class="yr">2024</div><div class="st">Abgeschlossen</div></div>
+      <div class="tlnode done"><div class="dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></div><div class="yr">2025</div><div class="st">Abgeschlossen</div></div>
+      <div class="tlnode now"><div class="dot"></div><div class="yr">2026</div><div class="st" style="color:var(--cta);font-weight:700">Laufend · 68%</div></div>
+      <div class="tlnode"><div class="dot"></div><div class="yr">2027</div><div class="st">Geplant</div></div>
+    </div>
+  </div>
+
+  <!-- ABGESCHLOSSENE / ARCHIVIERTE — read-only -->
+  <div class="lbl">Abgeschlossene Checks</div>
+  <div class="ro-note">🔒 Diese Checks sind abgeschlossen und nur zur Ansicht – sie lassen sich nicht mehr bearbeiten.</div>
+
+  <div class="ro">
+    <div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+    <div class="body">
+      <div class="title">Readiness-Check 2025</div>
+      <div class="badges">
+        <span class="badge b-green">Abgeschlossen</span>
+        <span class="badge b-gray">Prüfjahr 2025</span>
+        <span class="badge b-view">🔒 Nur Ansicht</span>
+        <span class="date">Abgeschlossen: 22.11.2025</span>
+      </div>
+    </div>
+    <a class="view" href="#">Ansehen →</a>
+  </div>
+
+  <div class="ro">
+    <div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+    <div class="body">
+      <div class="title">Readiness-Check 2024</div>
+      <div class="badges">
+        <span class="badge b-gray">Archiviert</span>
+        <span class="badge b-gray">Prüfjahr 2024</span>
+        <span class="badge b-view">🔒 Nur Ansicht</span>
+        <span class="date">Abgeschlossen: 09.10.2024</span>
+      </div>
+    </div>
+    <a class="view" href="#">Ansehen →</a>
+  </div>
+
+</div>
+</body>
+</html>

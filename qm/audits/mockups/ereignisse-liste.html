@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Ereignis- und Risikolog (Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3f4f6;-webkit-font-smoothing:antialiased;}
+  .mock-banner{background:#FEF3C7;color:#92400E;font-size:.78rem;text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;}
+  .page{max-width:1180px;margin:0 auto;padding:26px 24px 56px;}
+
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+  .logo{width:38px;height:38px;border-radius:10px;background:var(--petrol-700);position:relative;flex:0 0 auto;}
+  .logo span{position:absolute;width:13px;height:13px;border-radius:3px;}
+  .logo span:nth-child(1){left:5px;top:5px;background:#2ECC71;}
+  .logo span:nth-child(2){right:5px;top:5px;background:#F4C20D;}
+  .logo span:nth-child(3){left:5px;bottom:5px;background:#E67E22;}
+  .logo span:nth-child(4){right:5px;bottom:5px;background:#E74C3C;}
+  .brand b{font-size:1.05rem;font-weight:800;color:var(--petrol-900);}
+  .brand b i{font-style:normal;color:var(--cta);}
+
+  .head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:16px;}
+  h1{font-size:1.6rem;font-weight:800;color:var(--petrol-900);margin-bottom:6px;letter-spacing:-.01em;}
+  .head p{color:var(--muted);font-size:.92rem;max-width:64ch;line-height:1.55;}
+  .btn{background:var(--cta);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-size:.92rem;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(36,113,163,.25);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;}
+
+  /* Kompakte Hinweis-Zeile statt zwei Alert-Wände */
+  .hints{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin-bottom:18px;}
+  .hint{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid;}
+  .hint.law{background:var(--petrol-050);border-color:#cfe6f4;color:var(--petrol-700);}
+  .hint.privacy{background:#FFF7ED;border-color:#FED7AA;color:#9A3412;}
+  .hint-more{font-size:.78rem;color:var(--cta);font-weight:600;text-decoration:none;margin-left:auto;}
+
+  /* Stats-Bar mit Mini-Indikatoren */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(14,58,79,.04);}
+  .stat .lab{font-size:.74rem;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px;}
+  .stat .lab .si{width:8px;height:8px;border-radius:50%;}
+  .stat .row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px;}
+  .stat .val{font-size:1.7rem;font-weight:800;line-height:1;}
+  .stat .trend{font-size:.72rem;font-weight:700;display:inline-flex;align-items:center;gap:3px;}
+  .t-up{color:var(--d);} .t-down{color:var(--a);} .t-flat{color:#9ca3af;}
+  .spark{display:flex;align-items:flex-end;gap:2px;height:22px;margin-top:8px;}
+  .spark i{flex:1;background:#dbe7f0;border-radius:1px;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(14,58,79,.04);}
+  .filter{padding:13px 18px;margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .filter .lab{font-size:.85rem;font-weight:600;color:var(--muted);}
+  .sel{border:1px solid var(--line);border-radius:9px;padding:8px 30px 8px 12px;font-size:.85rem;color:#374151;background:#fff
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 10px center;appearance:none;min-width:140px;}
+  .filter .count{margin-left:auto;font-size:.78rem;color:#9ca3af;}
+
+  .tbl-card{padding:6px;}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;}
+  thead th{text-align:left;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#9ca3af;padding:11px 16px;border-bottom:1px solid var(--line);}
+  thead th.c{text-align:center;}
+  tbody td{padding:14px 16px;border-bottom:1px solid #f1f4f8;color:#4b5563;vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#f8fafc;}
+  .ev-title{display:flex;align-items:center;gap:11px;}
+  .ev-ico{width:34px;height:34px;border-radius:9px;background:var(--petrol-050);color:var(--petrol-700);display:grid;place-items:center;flex:0 0 auto;}
+  .ev-title b{font-weight:700;color:#1f2937;}
+  .ev-title small{display:block;font-weight:400;font-size:.72rem;color:#9ca3af;}
+  .sev{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;}
+  .sev .sd{width:9px;height:9px;border-radius:50%;}
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;border-radius:999px;padding:4px 11px;}
+  .st-offen{background:#eef2f7;color:#475569;}
+  .st-prog{background:#E4F0F8;color:var(--cta);}
+  .st-done{background:#EAF6EE;color:var(--a);}
+  .ma{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:#374151;}
+  .ma .mbar{width:46px;height:6px;border-radius:3px;background:#eef2f7;overflow:hidden;}
+  .ma .mbar i{display:block;height:100%;background:var(--a);border-radius:3px;}
+  td.c{text-align:center;}
+  .open-link{color:var(--cta);font-weight:700;font-size:.85rem;text-decoration:none;}
+  .open-link:hover{text-decoration:underline;}
+  td.r{text-align:right;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. Keine echten Ereignisdaten.</div>
+<div class="page">
+
+  <div class="topbar">
+    <div class="logo"><span></span><span></span><span></span><span></span></div>
+    <div class="brand"><b>QPR<i>-2026</i></b></div>
+  </div>
+
+  <div class="head">
+    <div>
+      <h1>Ereignis- und Risikolog</h1>
+      <p>Dokumentieren Sie meldepflichtige Ereignisse, Beinahe-Fehler und Risiken. Alle Einträge werden nach Schweregrad, Status und Maßnahmenstand geführt.</p>
+    </div>
+    <button class="btn">+ Neues Ereignis</button>
+  </div>
+
+  <!-- Kompakte Hinweis-Zeile (ersetzt die zwei Alert-Wände) -->
+  <div class="hints">
+    <span class="hint law">§ Pflicht nach §§ 112–113 SGB XI — lückenloser Log ist MD-Nachweis</span>
+    <span class="hint privacy">🔒 Nur Pseudonyme, keine Klarnamen</span>
+    <a class="hint-more" href="#">Warum? Details ansehen →</a>
+  </div>
+
+  <!-- Stats-Bar mit Mini-Trends -->
+  <div class="stats">
+    <div class="stat">
+      <div class="lab"><span class="si" style="background:#9ca3af"></span>Gesamt</div>
+      <div class="row"><span class="val" style="color:#374151">23</span><span class="trend t-up">▲ 4</span></div>
+      <div class="spark"><i style="height:40%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:90%"></i></div>
+    </div>
+    <div class="stat">
+      <div class="lab"><span class="si" style="background:var(--cta)"></span>Offen</div>
+      <div class="row"><span class="val" style="color:var(--cta)">7</span><span class="trend t-down">▼ 2</span></div>
+      <div class="spark"><i style="height:80%;background:#bcd8ec"></i><i style="height:70%;background:#bcd8ec"></i><i style="height:75%;background:#bcd8ec"></i><i style="height:55%;background:#bcd8ec"></i><i style="height:50%;background:#bcd8ec"></i><i style="height:45%;background:#bcd8ec"></i></div>
+    </div>
+    <div class="stat">
+      <div class="lab"><span class="si" style="background:var(--d)"></span>Kritisch</div>
+      <div class="row"><span class="val" style="color:var(--d)">2</span><span class="trend t-flat">– 0</span></div>
+      <div class="spark"><i style="height:30%;background:#e9c3bf"></i><i style="height:45%;background:#e9c3bf"></i><i style="height:30%;background:#e9c3bf"></i><i style="height:40%;background:#e9c3bf"></i><i style="height:40%;background:#e9c3bf"></i><i style="height:40%;background:#e9c3bf"></i></div>
+    </div>
+    <div class="stat">
+      <div class="lab"><span class="si" style="background:var(--a)"></span>Mit Maßnahmen</div>
+      <div class="row"><span class="val" style="color:var(--a)">18</span><span class="trend t-down">▲ 3</span></div>
+      <div class="spark"><i style="height:40%;background:#bfe3cd"></i><i style="height:50%;background:#bfe3cd"></i><i style="height:60%;background:#bfe3cd"></i><i style="height:70%;background:#bfe3cd"></i><i style="height:80%;background:#bfe3cd"></i><i style="height:95%;background:#bfe3cd"></i></div>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <div class="card filter">
+    <span class="lab">Filter:</span>
+    <select class="sel"><option>Alle Status</option></select>
+    <select class="sel"><option>Alle Typen</option></select>
+    <select class="sel"><option>Alle Schweregrade</option></select>
+    <span class="count">23 Ereignisse</span>
+  </div>
+
+  <!-- Tabelle -->
+  <div class="card tbl-card">
+    <table>
+      <thead>
+        <tr><th>Ereignis</th><th>Typ</th><th>Schweregrad</th><th>Datum</th><th>Status</th><th class="c">Maßnahmen</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="ev-title"><span class="ev-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 0 3-2m-3 2L9 6"/><path d="M5 12c0 4 3 8 7 8s7-4 7-8"/></svg></span><span><b>Sturz im Bad (Platzhalter)</b><small>Pseudonym P3</small></span></div></td>
+          <td>Sturz</td>
+          <td><span class="sev"><span class="sd" style="background:var(--d)"></span>Kritisch</span></td>
+          <td>20.05.2026</td>
+          <td><span class="status st-offen">● Offen</span></td>
+          <td class="c"><span class="ma"><span class="mbar"><i style="width:25%"></i></span>1/4</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+        <tr>
+          <td><div class="ev-title"><span class="ev-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Beschwerde Angehörige (Platzhalter)</b><small>Pseudonym P7</small></span></div></td>
+          <td>Beschwerde</td>
+          <td><span class="sev"><span class="sd" style="background:var(--c)"></span>Hoch</span></td>
+          <td>18.05.2026</td>
+          <td><span class="status st-prog">◐ In Bearbeitung</span></td>
+          <td class="c"><span class="ma"><span class="mbar"><i style="width:66%"></i></span>2/3</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+        <tr>
+          <td><div class="ev-title"><span class="ev-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 7-7a2.8 2.8 0 0 0-4-4l-7 7a2.8 2.8 0 0 0 4 4z"/><path d="m8.5 8.5 7 7"/></svg></span><span><b>Medikationsabweichung (Platzhalter)</b><small>Pseudonym P12</small></span></div></td>
+          <td>Medikationsfehler</td>
+          <td><span class="sev"><span class="sd" style="background:var(--b)"></span>Mittel</span></td>
+          <td>15.05.2026</td>
+          <td><span class="status st-prog">◐ In Bearbeitung</span></td>
+          <td class="c"><span class="ma"><span class="mbar"><i style="width:50%"></i></span>1/2</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+        <tr>
+          <td><div class="ev-title"><span class="ev-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg></span><span><b>Beinahe-Verwechslung (Platzhalter)</b><small>Pseudonym P4</small></span></div></td>
+          <td>Beinahe-Ereignis</td>
+          <td><span class="sev"><span class="sd" style="background:var(--a)"></span>Niedrig</span></td>
+          <td>11.05.2026</td>
+          <td><span class="status st-done">✓ Erledigt</span></td>
+          <td class="c"><span class="ma"><span class="mbar"><i style="width:100%"></i></span>3/3</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+        <tr>
+          <td><div class="ev-title"><span class="ev-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span><b>Dekubitus Kat. II (Platzhalter)</b><small>Pseudonym P9</small></span></div></td>
+          <td>Dekubitus</td>
+          <td><span class="sev"><span class="sd" style="background:var(--c)"></span>Hoch</span></td>
+          <td>07.05.2026</td>
+          <td><span class="status st-done">✓ Erledigt</span></td>
+          <td class="c"><span class="ma"><span class="mbar"><i style="width:100%"></i></span>4/4</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

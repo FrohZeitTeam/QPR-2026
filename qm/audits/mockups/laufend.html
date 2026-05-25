@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>QPR-2026 — Laufend (Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3f4f6;}
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;
+    font-size:.78rem;text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;font-weight:600;}
+  .page{max-width:960px;margin:0 auto;padding:50px 28px 60px;}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:22px;}
+  .logo{width:38px;height:38px;border-radius:10px;background:var(--petrol-700);position:relative;flex:0 0 auto;}
+  .logo span{position:absolute;width:13px;height:13px;border-radius:3px;}
+  .logo span:nth-child(1){left:5px;top:5px;background:#2ECC71;}
+  .logo span:nth-child(2){right:5px;top:5px;background:#F4C20D;}
+  .logo span:nth-child(3){left:5px;bottom:5px;background:#E67E22;}
+  .logo span:nth-child(4){right:5px;bottom:5px;background:#E74C3C;}
+  .brand b{font-size:1.05rem;font-weight:800;color:var(--petrol-900);}
+  .brand b i{font-style:normal;color:var(--cta);}
+  h1{font-size:1.65rem;font-weight:800;color:var(--petrol-900);margin:0;letter-spacing:-.02em;}
+  .sub{color:var(--muted);font-size:.9rem;margin:5px 0 22px;max-width:62ch;line-height:1.5;}
+
+  /* Heute-Wächter (prominent oben) */
+  .heute{background:linear-gradient(120deg,var(--petrol-700),var(--cta));color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:18px;display:flex;align-items:center;gap:20px;box-shadow:0 8px 24px rgba(14,58,79,.18);}
+  .heute .clock{width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.15);display:grid;place-items:center;flex:0 0 auto;}
+  .heute h2{margin:0;font-size:1.15rem;font-weight:800;}
+  .heute p{margin:4px 0 0;font-size:.86rem;color:rgba(255,255,255,.9);}
+  .heute .count{margin-left:auto;text-align:center;flex:0 0 auto;}
+  .heute .count .n{font-size:2.2rem;font-weight:800;line-height:1;}
+  .heute .count .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.85);}
+
+  .warn{display:flex;gap:12px;align-items:flex-start;background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:14px 16px;margin-bottom:22px;font-size:.85rem;color:#9A3412;line-height:1.5;}
+  .warn b{color:#7c2d12;}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(14,58,79,.04);}
+  .card-head{padding:16px 18px;border-bottom:1px solid #f1f4f8;}
+  .card-head .row{display:flex;align-items:center;gap:9px;}
+  .card-head h3{margin:0;font-size:1.02rem;font-weight:700;color:var(--petrol-900);}
+  .tag{font-size:.66rem;font-weight:700;padding:2px 9px;border-radius:999px;}
+  .tag.daily{background:var(--petrol-050);color:var(--petrol-700);}
+  .tag.weekly{background:#f3f4f6;color:var(--muted);}
+  .prog-top{display:flex;justify-content:space-between;font-size:.76rem;margin:12px 0 5px;}
+  .prog-top .l{color:var(--muted);}
+  .prog-top .v{font-weight:700;color:var(--petrol-900);}
+  .bar{height:8px;border-radius:5px;background:#eef2f7;overflow:hidden;}
+  .bar > span{display:block;height:100%;border-radius:5px;}
+
+  .tasks{list-style:none;margin:0;padding:6px 8px 8px;}
+  .task{display:flex;align-items:flex-start;gap:11px;padding:11px 10px;border-radius:10px;}
+  .task:hover{background:#fafbfc;}
+  .chk{width:20px;height:20px;border-radius:6px;flex:0 0 auto;margin-top:1px;border:2px solid #c7ccd4;display:grid;place-items:center;}
+  .chk.done{background:var(--a);border-color:var(--a);}
+  .chk.due{background:#FEF6E7;border-color:var(--c);}
+  .chk svg{display:block;}
+  .task .body{flex:1;min-width:0;}
+  .task .name{font-size:.88rem;font-weight:600;color:#374151;}
+  .task.done .name{color:#9ca3af;text-decoration:line-through;}
+  .task .hint{font-size:.76rem;color:var(--muted);margin-top:2px;line-height:1.4;}
+  .status{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;margin-top:2px;flex:0 0 auto;}
+  .status.done{background:#E9F7EF;color:var(--a);}
+  .status.due{background:#FEF6E7;color:var(--c);}
+  .status.open{background:#f3f4f6;color:var(--muted);}
+  .togo{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;color:var(--cta);margin-top:5px;text-decoration:none;}
+
+  .actions{display:flex;gap:12px;margin-top:22px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--cta);color:#fff;border:none;border-radius:9px;padding:11px 18px;font-size:.86rem;font-weight:700;cursor:pointer;text-decoration:none;}
+  .btn.sec{background:#fff;color:#374151;border:1px solid var(--line);}
+  .foot{font-size:.74rem;color:#9ca3af;margin-top:18px;line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Aufgaben/Stände sind Platzhalter, es geht um Design &amp; Layout. Keine echte Live-Seite.</div>
+
+<div class="page">
+  <div class="brand"><div class="logo"><span></span><span></span><span></span><span></span></div><b>QPR<i>-2026</i></b></div>
+
+  <h1>Laufend aktuell halten</h1>
+  <p class="sub">Diese Nachweise leben vom Tagesgeschäft. Werden sie nicht laufend gepflegt, fällt das in der MD-Prüfung sofort auf — unabhängig davon, wie gut die Konzepte sind.</p>
+
+  <!-- Heute-Wächter -->
+  <div class="heute">
+    <div class="clock">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    </div>
+    <div>
+      <h2>Heute zu erledigen</h2>
+      <p>Sonntag, 25. Mai 2026 · Diese Nachweise sind heute fällig oder offen.</p>
+    </div>
+    <div class="count"><div class="n">3</div><div class="lbl">offen heute</div></div>
+  </div>
+
+  <div class="warn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CA6F1E" stroke-width="2" style="flex:0 0 auto;margin-top:1px;"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+    <span>Die MD-Prüfung bewertet <b>Ergebnisqualität</b> anhand der realen Versorgung. Aktuelle, lückenlose laufende Nachweise sind dabei entscheidend — eine gute Vorlage allein genügt nicht.</span>
+  </div>
+
+  <div class="cards">
+    <!-- Täglich -->
+    <div class="card">
+      <div class="card-head">
+        <div class="row"><h3>Täglich pflegen</h3><span class="tag daily">je Einsatz</span></div>
+        <div class="prog-top"><span class="l">Heute erledigt</span><span class="v">4 / 6</span></div>
+        <div class="bar"><span style="width:67%;background:var(--b);"></span></div>
+      </div>
+      <ul class="tasks">
+        <li class="task done">
+          <span class="chk done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div class="body"><div class="name">Pflegedokumentation (Verlaufsbericht)</div><div class="hint">Je Klient:in zeitnah nach dem Einsatz fortschreiben.</div></div>
+          <span class="status done">erledigt</span>
+        </li>
+        <li class="task done">
+          <span class="chk done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div class="body"><div class="name">Leistungsnachweise</div><div class="hint">Erbrachte Leistungen je Einsatz dokumentieren &amp; unterschreiben lassen.</div></div>
+          <span class="status done">erledigt</span>
+        </li>
+        <li class="task">
+          <span class="chk due"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#CA6F1E" stroke-width="3"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="body"><div class="name">Medikamentengabe / Verabreichungsnachweis</div><div class="hint">Jede Gabe abzeichnen (sofern angeordnet).</div><a class="togo" href="#">Zur Aufgabe →</a></div>
+          <span class="status due">heute fällig</span>
+        </li>
+        <li class="task">
+          <span class="chk due"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#CA6F1E" stroke-width="3"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="body"><div class="name">Wunddokumentation</div><div class="hint">Bei jedem Verbandwechsel fortschreiben.</div><a class="togo" href="#">Zur Aufgabe →</a></div>
+          <span class="status due">heute fällig</span>
+        </li>
+        <li class="task done">
+          <span class="chk done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div class="body"><div class="name">Vitalwerte / Blutzucker / Bilanzierung</div><div class="hint">Bei ärztlicher Anordnung pro Messung eintragen.</div></div>
+          <span class="status done">erledigt</span>
+        </li>
+        <li class="task done">
+          <span class="chk done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div class="body"><div class="name">Ereignis-/Risikolog</div><div class="hint">Stürze, Beschwerden, Vorkommnisse unverzüglich eintragen.</div></div>
+          <span class="status done">erledigt</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Wöchentlich -->
+    <div class="card">
+      <div class="card-head">
+        <div class="row"><h3>Wöchentlich / regelmäßig</h3><span class="tag weekly">Turnus</span></div>
+        <div class="prog-top"><span class="l">Diese Woche erledigt</span><span class="v">2 / 4</span></div>
+        <div class="bar"><span style="width:50%;background:var(--c);"></span></div>
+      </div>
+      <ul class="tasks">
+        <li class="task done">
+          <span class="chk done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div class="body"><div class="name">Dienst- &amp; Tourenplanung</div><div class="hint">Aktuell halten, Vertretungen &amp; Qualifikationen berücksichtigen.</div></div>
+          <span class="status done">erledigt</span>
+        </li>
+        <li class="task">
+          <span class="chk"></span>
+          <div class="body"><div class="name">Pflegeplanung (Maßnahmenplan)</div><div class="hint">Bei Veränderung sofort, sonst im festgelegten Turnus evaluieren.</div><a class="togo" href="#">Zur Aufgabe →</a></div>
+          <span class="status open">offen</span>
+        </li>
+        <li class="task">
+          <span class="chk"></span>
+          <div class="body"><div class="name">Risikoassessments (Sturz, Dekubitus, Ernährung)</div><div class="hint">Bei Veränderung neu bewerten, sonst turnusmäßig.</div><a class="togo" href="#">Zur Aufgabe →</a></div>
+          <span class="status open">offen</span>
+        </li>
+        <li class="task done">
+          <span class="chk done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div class="body"><div class="name">Übergabe- / Teambesprechungsprotokolle</div><div class="hint">Regelmäßige Übergaben dokumentieren.</div></div>
+          <span class="status done">erledigt</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="#">Zum Ereignislog</a>
+    <a class="btn sec" href="#">Zu Dokumente &amp; Mappe</a>
+  </div>
+  <p class="foot">Orientierung nach den üblichen MD-Anforderungen für Pflegedienste (Teil 1a); die konkreten Pflichten richten sich nach Versorgungsvertrag und Leistungsart.</p>
+</div>
+</body>
+</html>

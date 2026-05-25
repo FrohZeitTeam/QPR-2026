@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Ereignis-Detail (Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3f4f6;-webkit-font-smoothing:antialiased;}
+  .mock-banner{background:#FEF3C7;color:#92400E;font-size:.78rem;text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;}
+  .page{max-width:820px;margin:0 auto;padding:22px 24px 56px;}
+
+  .crumb{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin-bottom:12px;}
+  .crumb a{color:var(--muted);text-decoration:none;}
+  .crumb a:hover{color:var(--petrol-700);}
+  .crumb .cur{color:#374151;font-weight:600;}
+  .privacy{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;border-radius:999px;padding:6px 13px;margin-bottom:18px;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(14,58,79,.05);}
+  .card-pad{padding:24px;}
+
+  /* Header card */
+  .h-top{display:flex;align-items:flex-start;gap:15px;}
+  .type-ico{width:50px;height:50px;border-radius:14px;background:var(--petrol-050);color:var(--petrol-700);display:grid;place-items:center;flex:0 0 auto;}
+  .h-main{flex:1;min-width:0;}
+  .h-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  h1{font-size:1.4rem;font-weight:800;color:var(--petrol-900);letter-spacing:-.01em;}
+  .h-main .typ{font-size:.85rem;color:var(--muted);margin-top:3px;}
+  .badge{font-size:.74rem;font-weight:700;border-radius:7px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px;}
+  .b-sev{background:#F8DAD7;color:var(--d);}
+  .b-sev .sd{width:8px;height:8px;border-radius:50%;background:var(--d);}
+  .b-stat{background:#eef2f7;color:#475569;}
+  .edit-btn{background:#fff;color:var(--petrol-700);border:1px solid var(--line);border-radius:9px;padding:9px 15px;font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+
+  .grid{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 24px;}
+  .grid dt{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#9ca3af;margin-bottom:4px;}
+  .grid dd{font-size:.88rem;color:#374151;font-weight:600;}
+
+  .desc{margin-top:22px;padding-top:20px;border-top:1px solid #f1f4f8;}
+  .desc .lab{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#9ca3af;margin-bottom:8px;}
+  .desc p{font-size:.9rem;color:#374151;line-height:1.6;}
+
+  /* Status selector — 3 farbcodierte Buttons */
+  .status-sec{margin-top:22px;padding-top:20px;border-top:1px solid #f1f4f8;}
+  .status-sec .lab{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#9ca3af;margin-bottom:12px;}
+  .st-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .st-btn{flex:1;min-width:170px;display:flex;align-items:center;gap:11px;border:2px solid;border-radius:13px;padding:13px 16px;cursor:pointer;background:#fff;transition:.15s;text-align:left;}
+  .st-btn .si{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;}
+  .st-btn .st-txt b{display:block;font-size:.9rem;font-weight:700;}
+  .st-btn .st-txt span{display:block;font-size:.72rem;color:var(--muted);}
+  /* offen (inactive) */
+  .st-offen{border-color:#e5e7eb;}
+  .st-offen .si{background:#eef2f7;color:#64748b;}
+  .st-offen:hover{border-color:#cbd5e1;background:#f8fafc;}
+  /* in bearbeitung (active) */
+  .st-prog{border-color:var(--cta);background:#F4FAFE;box-shadow:0 0 0 3px rgba(36,113,163,.12);}
+  .st-prog .si{background:var(--cta);color:#fff;}
+  .st-prog .st-txt b{color:var(--cta);}
+  /* erledigt (inactive) */
+  .st-done{border-color:#e5e7eb;}
+  .st-done .si{background:#EAF6EE;color:var(--a);}
+  .st-done:hover{border-color:#bfe3cd;background:#F3FAF5;}
+  .st-btn .check{margin-left:auto;color:var(--cta);font-weight:800;}
+
+  /* Maßnahmen mit Priorität + Fortschritt */
+  .ma-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+  .ma-head h2{font-size:1.05rem;font-weight:800;color:var(--petrol-900);}
+  .ma-prog{font-size:.78rem;color:var(--muted);font-weight:600;}
+  .ma-bar{height:7px;border-radius:4px;background:#eef2f7;overflow:hidden;margin:8px 0 18px;}
+  .ma-bar i{display:block;height:100%;width:50%;background:var(--a);border-radius:4px;}
+  .add-ma{font-size:.82rem;color:var(--cta);font-weight:700;text-decoration:none;}
+
+  .ma-item{display:flex;align-items:flex-start;gap:13px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;}
+  .ma-item.done{background:#F8FBF9;border-color:#dcefe3;}
+  .prio{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;font-size:.62rem;font-weight:800;}
+  .p-high{background:#F8DAD7;color:var(--d);}
+  .p-mid{background:#FBE5D2;color:var(--c);}
+  .p-low{background:#FBF3D6;color:var(--b);}
+  .ma-body{flex:1;min-width:0;}
+  .ma-body .mt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .ma-body b{font-size:.9rem;font-weight:700;color:#1f2937;}
+  .ma-body b.struck{text-decoration:line-through;color:#9ca3af;font-weight:600;}
+  .pill{font-size:.68rem;font-weight:700;border-radius:6px;padding:2px 8px;}
+  .pill-high{background:#F8DAD7;color:var(--d);}
+  .pill-mid{background:#FBE5D2;color:var(--c);}
+  .pill-low{background:#FBF3D6;color:var(--b);}
+  .ma-meta{font-size:.76rem;color:#9ca3af;margin-top:4px;}
+  .ma-state{flex:0 0 auto;font-size:.74rem;font-weight:700;}
+  .ms-open{color:#94a3b8;} .ms-done{color:var(--a);}
+  .chk{width:20px;height:20px;border-radius:6px;border:2px solid #cbd5e1;display:inline-block;}
+  .chk.on{background:var(--a);border-color:var(--a);position:relative;}
+  .chk.on::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. Keine echten Ereignisdaten.</div>
+<div class="page">
+
+  <div class="crumb"><a href="#">Ereignislog</a> › <span class="cur">Sturz im Bad (Platzhalter)</span></div>
+  <span class="privacy">🔒 Datenschutz: keine Klarnamen oder personenbezogenen Daten in Freitextfeldern.</span>
+
+  <!-- Header card -->
+  <div class="card">
+    <div class="card-pad">
+      <div class="h-top">
+        <span class="type-ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 0 3-2m-3 2L9 6"/><path d="M5 12c0 4 3 8 7 8s7-4 7-8"/></svg>
+        </span>
+        <div class="h-main">
+          <div class="h-row">
+            <h1>Sturz im Bad (Platzhalter)</h1>
+            <span class="badge b-sev"><span class="sd"></span>Kritisch</span>
+            <span class="badge b-stat">In Bearbeitung</span>
+          </div>
+          <div class="typ">Typ: Sturz</div>
+        </div>
+        <button class="edit-btn">✎ Bearbeiten</button>
+      </div>
+
+      <dl class="grid">
+        <div><dt>Datum</dt><dd>20.05.2026, 08:15</dd></div>
+        <div><dt>Qualitätsbereich</dt><dd>QB1 · Pflege &amp; Versorgung</dd></div>
+        <div><dt>Betroffene Person (Pseudonym)</dt><dd>Person 3</dd></div>
+        <div><dt>Erfasst am</dt><dd>20.05.2026</dd></div>
+      </dl>
+
+      <div class="desc">
+        <div class="lab">Beschreibung</div>
+        <p>Platzhalter-Beschreibung: Versorgte Person beim morgendlichen Transfer im Badezimmer gestürzt, keine sichtbaren Verletzungen, Hausarzt informiert. Dieser Text ist ein generischer Platzhalter und kein echter Ereignisbericht.</p>
+      </div>
+
+      <!-- Status-Selector: 3 farbcodierte Buttons -->
+      <div class="status-sec">
+        <div class="lab">Status ändern</div>
+        <div class="st-row">
+          <button class="st-btn st-offen">
+            <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span>
+            <span class="st-txt"><b>Offen</b><span>Noch nicht bearbeitet</span></span>
+          </button>
+          <button class="st-btn st-prog">
+            <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <span class="st-txt"><b>In Bearbeitung</b><span>Aktueller Status</span></span>
+            <span class="check">✓</span>
+          </button>
+          <button class="st-btn st-done">
+            <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="st-txt"><b>Erledigt</b><span>Maßnahmen abgeschlossen</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maßnahmen card -->
+  <div class="card" style="margin-top:20px;">
+    <div class="card-pad">
+      <div class="ma-head">
+        <h2>Maßnahmen</h2>
+        <span class="ma-prog">2 von 4 erledigt</span>
+      </div>
+      <div class="ma-bar"><i style="width:50%"></i></div>
+
+      <div class="ma-item">
+        <span class="prio p-high">HOCH</span>
+        <div class="ma-body">
+          <div class="mt"><b>Sofortmaßnahme dokumentieren (Platzhalter)</b><span class="pill pill-high">Priorität hoch</span></div>
+          <div class="ma-meta">Fällig: 21.05.2026 · zugewiesen: PDL</div>
+        </div>
+        <span class="ma-state ms-open"><span class="chk"></span></span>
+      </div>
+
+      <div class="ma-item">
+        <span class="prio p-mid">MITTEL</span>
+        <div class="ma-body">
+          <div class="mt"><b>Sturzrisiko-Assessment aktualisieren (Platzhalter)</b><span class="pill pill-mid">Priorität mittel</span></div>
+          <div class="ma-meta">Fällig: 24.05.2026 · zugewiesen: QM</div>
+        </div>
+        <span class="ma-state ms-open"><span class="chk"></span></span>
+      </div>
+
+      <div class="ma-item done">
+        <span class="prio p-mid">MITTEL</span>
+        <div class="ma-body">
+          <div class="mt"><b class="struck">Hausarzt informieren (Platzhalter)</b><span class="pill pill-mid">Priorität mittel</span></div>
+          <div class="ma-meta">Erledigt: 20.05.2026 · durch: Pflegekraft</div>
+        </div>
+        <span class="ma-state ms-done"><span class="chk on"></span></span>
+      </div>
+
+      <div class="ma-item done">
+        <span class="prio p-low">NIEDRIG</span>
+        <div class="ma-body">
+          <div class="mt"><b class="struck">Angehörige benachrichtigen (Platzhalter)</b><span class="pill pill-low">Priorität niedrig</span></div>
+          <div class="ma-meta">Erledigt: 20.05.2026 · durch: PDL</div>
+        </div>
+        <span class="ma-state ms-done"><span class="chk on"></span></span>
+      </div>
+
+      <a class="add-ma" href="#">+ Maßnahme hinzufügen</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

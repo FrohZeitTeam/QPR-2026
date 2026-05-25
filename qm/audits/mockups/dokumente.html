@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>QPR-2026 — Prüfungsmappe Mockup</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:var(--font);background:#f3f4f6;color:var(--ink);-webkit-font-smoothing:antialiased;}
+  .mock-banner{position:sticky;top:0;z-index:50;background:#FEF3C7;color:#92400E;font-size:.78rem;
+    text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;font-weight:600;}
+  .page{max-width:1100px;margin:0 auto;padding:24px;}
+
+  h1{font-size:1.5rem;font-weight:800;color:var(--petrol-900);margin-bottom:3px;}
+  .sub{color:var(--muted);font-size:.92rem;max-width:64ch;margin-bottom:20px;}
+
+  /* Coverage als QB-Heatmap */
+  .cov-h{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;}
+  .cov-h h2{font-size:1rem;font-weight:800;color:#374151;}
+  .cov-h .total{font-size:.82rem;color:var(--muted);}
+  .heat{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;}
+  .qbbox{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff;position:relative;overflow:hidden;}
+  .qbbox .qhead{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .qbbox .ic{font-size:1.3rem;}
+  .qbbox .k{font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+  .seg{display:flex;height:9px;border-radius:5px;overflow:hidden;background:#eef2f7;margin-bottom:10px;}
+  .seg i{display:block;height:100%;}
+  .s-full{background:var(--a);} .s-prog{background:var(--b);} .s-miss{background:#e74c3c;}
+  .legend{display:flex;flex-direction:column;gap:4px;font-size:.72rem;}
+  .legend .lr{display:flex;align-items:center;gap:6px;color:#4b5563;}
+  .legend .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto;}
+  .legend .lr b{margin-left:auto;font-weight:800;}
+  .qbbox.ok-full{border-color:#bfe3cd;} .qbbox.ok-full .ribbon{background:var(--a);}
+  .ribbon{position:absolute;top:0;right:0;font-size:.62rem;font-weight:800;color:#fff;padding:2px 10px;border-bottom-left-radius:10px;background:#9ca3af;}
+  .rb-miss{background:#e74c3c;} .rb-prog{background:var(--b);} .rb-full{background:var(--a);}
+
+  /* Generator CTA prominent */
+  .gen{background:linear-gradient(135deg,var(--petrol-700),var(--cta-dark));color:#fff;border-radius:16px;
+    padding:22px 24px;display:flex;align-items:center;gap:22px;margin-bottom:24px;box-shadow:0 6px 22px rgba(26,82,118,.25);}
+  .gen .gico{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto;}
+  .gen .gtxt{flex:1;}
+  .gen h3{font-size:1.15rem;font-weight:800;margin-bottom:4px;}
+  .gen p{font-size:.86rem;color:rgba(255,255,255,.88);line-height:1.45;max-width:54ch;}
+  .gen .gbtn{background:#fff;color:var(--petrol-900);border:none;border-radius:11px;padding:13px 22px;
+    font-size:.92rem;font-weight:800;cursor:pointer;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+
+  /* tabs */
+  .tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:18px;}
+  .tabs button{background:none;border:none;padding:0 0 10px;font-size:.9rem;font-weight:700;color:var(--muted);
+    border-bottom:2px solid transparent;cursor:pointer;}
+  .tabs button.on{color:var(--petrol-700);border-bottom-color:var(--petrol-700);}
+  .tabs button .ct{color:#9ca3af;font-weight:600;}
+
+  /* Tabelle mit Status-Icons */
+  .tablecard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  table{width:100%;border-collapse:collapse;font-size:.86rem;}
+  thead tr{background:#f9fafb;border-bottom:1px solid var(--line);}
+  th{text-align:left;padding:11px 14px;font-size:.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+  td{padding:13px 14px;border-bottom:1px solid #f1f4f8;vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#fafcfe;}
+  .docname{display:flex;align-items:center;gap:11px;}
+  .ftype{width:34px;height:40px;border-radius:5px;flex:0 0 auto;display:grid;place-items:center;font-size:.6rem;font-weight:800;color:#fff;position:relative;}
+  .ft-pdf{background:#d04437;} .ft-doc{background:#2b6cb0;}
+  .docname b{font-size:.88rem;color:#374151;font-weight:700;}
+  .docname small{display:block;font-size:.72rem;color:#9ca3af;}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:100px;}
+  .qb-pill{background:var(--petrol-050);color:var(--petrol-700);}
+  .stat{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;}
+  .sdot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+  .st-ok{color:var(--a);} .st-ok .sdot{background:var(--a);}
+  .st-draft{color:var(--b);} .st-draft .sdot{background:var(--b);}
+  .st-exp{color:var(--c);} .st-exp .sdot{background:var(--c);}
+  .valid{font-size:.8rem;color:#4b5563;} .valid.warn{color:var(--c);font-weight:700;}
+  .acts{display:flex;gap:6px;}
+  .act{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--muted);cursor:pointer;}
+  .act:hover{border-color:var(--cta);color:var(--cta);}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Dokumentnamen/Werte sind Platzhalter, es geht um Design &amp; Layout. Keine echte Live-Seite.</div>
+<div class="page">
+
+  <h1>Prüfungsmappe</h1>
+  <div class="sub">Schließen Sie Lücken in Ihrer Mappen-Soll-Struktur: Laden Sie Nachweise direkt beim passenden Eintrag hoch oder erzeugen Sie Entwürfe – die Zuordnung ist dann automatisch korrekt.</div>
+
+  <!-- COVERAGE HEATMAP -->
+  <div class="cov-h"><h2>Mappen-Abdeckung je Qualitätsbereich</h2><span class="total">28 von 41 Soll-Einträgen vollständig</span></div>
+  <div class="heat">
+    <div class="qbbox ok-full">
+      <span class="ribbon rb-full">vollständig</span>
+      <div class="qhead"><span class="ic">🛡️</span><span class="k">QB 1</span></div>
+      <div class="seg"><i class="s-full" style="width:100%"></i></div>
+      <div class="legend">
+        <div class="lr"><span class="dot s-full"></span>Vollständig <b>9</b></div>
+        <div class="lr"><span class="dot s-prog"></span>In Arbeit <b>0</b></div>
+        <div class="lr"><span class="dot s-miss"></span>Fehlend <b>0</b></div>
+      </div>
+    </div>
+    <div class="qbbox">
+      <span class="ribbon rb-prog">in Arbeit</span>
+      <div class="qhead"><span class="ic">🤝</span><span class="k">QB 2</span></div>
+      <div class="seg"><i class="s-full" style="width:60%"></i><i class="s-prog" style="width:25%"></i><i class="s-miss" style="width:15%"></i></div>
+      <div class="legend">
+        <div class="lr"><span class="dot s-full"></span>Vollständig <b>6</b></div>
+        <div class="lr"><span class="dot s-prog"></span>In Arbeit <b>2</b></div>
+        <div class="lr"><span class="dot s-miss"></span>Fehlend <b>1</b></div>
+      </div>
+    </div>
+    <div class="qbbox">
+      <span class="ribbon rb-miss">Lücken</span>
+      <div class="qhead"><span class="ic">💊</span><span class="k">QB 3</span></div>
+      <div class="seg"><i class="s-full" style="width:40%"></i><i class="s-prog" style="width:20%"></i><i class="s-miss" style="width:40%"></i></div>
+      <div class="legend">
+        <div class="lr"><span class="dot s-full"></span>Vollständig <b>4</b></div>
+        <div class="lr"><span class="dot s-prog"></span>In Arbeit <b>2</b></div>
+        <div class="lr"><span class="dot s-miss"></span>Fehlend <b>4</b></div>
+      </div>
+    </div>
+    <div class="qbbox">
+      <span class="ribbon rb-prog">in Arbeit</span>
+      <div class="qhead"><span class="ic">🏠</span><span class="k">QB 4</span></div>
+      <div class="seg"><i class="s-full" style="width:70%"></i><i class="s-prog" style="width:20%"></i><i class="s-miss" style="width:10%"></i></div>
+      <div class="legend">
+        <div class="lr"><span class="dot s-full"></span>Vollständig <b>5</b></div>
+        <div class="lr"><span class="dot s-prog"></span>In Arbeit <b>1</b></div>
+        <div class="lr"><span class="dot s-miss"></span>Fehlend <b>1</b></div>
+      </div>
+    </div>
+    <div class="qbbox ok-full">
+      <span class="ribbon rb-full">vollständig</span>
+      <div class="qhead"><span class="ic">🗂️</span><span class="k">QB 5</span></div>
+      <div class="seg"><i class="s-full" style="width:100%"></i></div>
+      <div class="legend">
+        <div class="lr"><span class="dot s-full"></span>Vollständig <b>4</b></div>
+        <div class="lr"><span class="dot s-prog"></span>In Arbeit <b>0</b></div>
+        <div class="lr"><span class="dot s-miss"></span>Fehlend <b>0</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERATOR CTA -->
+  <div class="gen">
+    <div class="gico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg></div>
+    <div class="gtxt">
+      <h3>Fehlende Unterlagen automatisch erzeugen</h3>
+      <p>Sie haben 6 offene Soll-Einträge. Erzeugen Sie passende, QPR-konforme Vorlagen-Entwürfe mit einem Klick – inklusive Ihrer Stammdaten.</p>
+    </div>
+    <button class="gbtn">Vorlage erzeugen →</button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button>Mappen-Soll</button>
+    <button class="on">Alle Dokumente <span class="ct">(14)</span></button>
+  </div>
+
+  <!-- TABELLE mit Status-Icons + Farbpunkten -->
+  <div class="tablecard">
+    <table>
+      <thead><tr>
+        <th>Dokument</th><th>Typ</th><th>QB</th><th>Status</th><th>Gültig bis</th><th>Hochgeladen</th><th></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="docname"><span class="ftype ft-pdf">PDF</span><div><b>Hygieneplan (Platzhalter)</b><small>hygieneplan_2026.pdf</small></div></div></td>
+          <td><span class="pill" style="background:#f1f4f8;color:#4b5563">Eigendokument</span></td>
+          <td><span class="pill qb-pill">QB 5</span></td>
+          <td><span class="stat st-ok"><span class="sdot"></span>Vollständig</span></td>
+          <td><span class="valid">31.12.2026</span></td>
+          <td><span class="valid">12.04.2026</span></td>
+          <td><div class="acts"><span class="act">↓</span><span class="act">⋯</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="docname"><span class="ftype ft-doc">DOC</span><div><b>Pflegevertrag-Vorlage (Platzhalter)</b><small>pflegevertrag_entwurf.docx</small></div></div></td>
+          <td><span class="pill" style="background:#FEF9E7;color:var(--b)">Entwurf</span></td>
+          <td><span class="pill qb-pill">QB 2</span></td>
+          <td><span class="stat st-draft"><span class="sdot"></span>In Arbeit</span></td>
+          <td><span class="valid">—</span></td>
+          <td><span class="valid">10.05.2026</span></td>
+          <td><div class="acts"><span class="act">↓</span><span class="act">⋯</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="docname"><span class="ftype ft-pdf">PDF</span><div><b>Fortbildungsnachweis (Platzhalter)</b><small>fortbildung_2025.pdf</small></div></div></td>
+          <td><span class="pill" style="background:#f1f4f8;color:#4b5563">Eigendokument</span></td>
+          <td><span class="pill qb-pill">QB 1</span></td>
+          <td><span class="stat st-exp"><span class="sdot"></span>Läuft bald ab</span></td>
+          <td><span class="valid warn">⚠ 30.06.2026</span></td>
+          <td><span class="valid">02.02.2026</span></td>
+          <td><div class="acts"><span class="act">↓</span><span class="act">⋯</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="docname"><span class="ftype ft-pdf">PDF</span><div><b>Notfallmanagement (Platzhalter)</b><small>notfallplan.pdf</small></div></div></td>
+          <td><span class="pill" style="background:#f1f4f8;color:#4b5563">Eigendokument</span></td>
+          <td><span class="pill qb-pill">QB 4</span></td>
+          <td><span class="stat st-ok"><span class="sdot"></span>Vollständig</span></td>
+          <td><span class="valid">unbefristet</span></td>
+          <td><span class="valid">28.03.2026</span></td>
+          <td><div class="acts"><span class="act">↓</span><span class="act">⋯</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>QPR-2026 — Dokument-Detail Mockup</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:var(--font);background:#f3f4f6;color:var(--ink);-webkit-font-smoothing:antialiased;}
+  .mock-banner{position:sticky;top:0;z-index:50;background:#FEF3C7;color:#92400E;font-size:.78rem;
+    text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;font-weight:600;}
+  .page{max-width:1080px;margin:0 auto;padding:24px;}
+
+  .crumb{font-size:.82rem;color:var(--muted);margin-bottom:14px;}
+  .crumb a{color:var(--petrol-700);text-decoration:none;}
+  .crumb a:hover{text-decoration:underline;}
+
+  /* Metadaten-Karte oben */
+  .metacard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:22px;
+    box-shadow:0 1px 3px rgba(14,58,79,.05);display:flex;gap:22px;align-items:flex-start;}
+  .doc-ico{width:60px;height:74px;border-radius:8px;background:#d04437;flex:0 0 auto;display:grid;place-items:center;
+    color:#fff;font-size:.72rem;font-weight:800;position:relative;box-shadow:0 4px 12px rgba(208,68,55,.25);}
+  .doc-ico::before{content:"";position:absolute;top:0;right:0;border-width:0 14px 14px 0;border-style:solid;border-color:#fff #f3f4f6 #b5392e #b5392e;}
+  .meta-main{flex:1;min-width:0;}
+  .meta-main h1{font-size:1.4rem;font-weight:800;color:var(--petrol-900);margin-bottom:9px;}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .badge{font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:100px;display:inline-flex;align-items:center;gap:6px;}
+  .b-type{background:#f1f4f8;color:#4b5563;} .b-qb{background:var(--petrol-050);color:var(--petrol-700);}
+  .b-ok{background:#E9F7EF;color:var(--a);} .b-exp{background:#FDF1E7;color:var(--c);}
+  .dl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid #f1f4f8;padding-top:16px;}
+  .dl dt{font-size:.68rem;font-weight:800;color:#9ca3af;text-transform:uppercase;letter-spacing:.04em;}
+  .dl dd{font-size:.92rem;color:#374151;font-weight:600;margin-top:3px;}
+  .actions{display:flex;flex-direction:column;gap:9px;flex:0 0 auto;align-self:stretch;}
+  .btn-dl{background:var(--cta);color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:.9rem;font-weight:800;
+    cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 3px 12px rgba(36,113,163,.28);white-space:nowrap;}
+  .btn-2{background:#fff;border:1px solid var(--line);color:var(--petrol-700);border-radius:10px;padding:11px 18px;
+    font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap;}
+
+  /* Vorschau: aktive Seite + Thumbnail-Streifen */
+  .pv-h{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .pv-h h2{font-size:1rem;font-weight:800;color:#374151;}
+  .pv-h .pc{font-size:.78rem;color:var(--muted);margin-left:auto;}
+  .viewer{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;}
+
+  /* thumb strip */
+  .strip{display:flex;flex-direction:column;gap:10px;}
+  .thumb{position:relative;border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#fff;
+    aspect-ratio:1/1.414;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:.15s;}
+  .thumb:hover{border-color:var(--cta);}
+  .thumb.on{border-color:var(--cta);box-shadow:0 0 0 3px rgba(36,113,163,.18);}
+  .thumb .lines{position:absolute;inset:10px 8px;display:flex;flex-direction:column;gap:4px;}
+  .thumb .lines i{display:block;height:3px;background:#e5e7eb;border-radius:2px;}
+  .thumb .lines i:nth-child(1){width:70%;height:5px;background:#cbd5e1;}
+  .thumb .pn{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:.66rem;font-weight:700;color:var(--muted);
+    background:rgba(255,255,255,.85);padding:2px;}
+  .thumb.on .pn{background:var(--cta);color:#fff;}
+
+  /* big active page */
+  .stage{background:#e9edf2;border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:center;}
+  .nav{display:flex;align-items:center;gap:14px;margin-bottom:18px;align-self:stretch;justify-content:center;}
+  .nav button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--petrol-700);font-size:1rem;}
+  .nav .lbl{font-size:.82rem;font-weight:700;color:#374151;}
+  .sheet{width:480px;max-width:100%;aspect-ratio:1/1.414;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(14,58,79,.18);
+    padding:42px 40px;position:relative;overflow:hidden;}
+  .sheet .wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:2.6rem;font-weight:800;
+    color:rgba(26,82,118,.07);letter-spacing:.1em;white-space:nowrap;pointer-events:none;}
+  .sheet h4{font-size:1.05rem;font-weight:800;color:var(--petrol-900);margin-bottom:4px;}
+  .sheet .ssub{font-size:.72rem;color:#9ca3af;margin-bottom:22px;}
+  .sheet .sk{height:9px;background:#eef2f7;border-radius:4px;margin-bottom:9px;}
+  .sheet .sk.t{height:13px;width:55%;background:#e2e8f0;margin-bottom:16px;}
+  .sheet .sk.s{width:88%;} .sheet .sk.s2{width:72%;} .sheet .sk.s3{width:94%;}
+  .ph-note{font-size:.72rem;color:#9ca3af;margin-top:16px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Metadaten &amp; Seiteninhalt sind Platzhalter, es geht um Design &amp; Layout. Keine echte Live-Seite.</div>
+<div class="page">
+
+  <div class="crumb"><a href="#">Prüfungsmappe</a> / <span>Hygieneplan (Platzhalter)</span></div>
+
+  <!-- METADATEN-KARTE -->
+  <div class="metacard">
+    <div class="doc-ico">PDF</div>
+    <div class="meta-main">
+      <h1>Hygieneplan (Platzhalter)</h1>
+      <div class="badges">
+        <span class="badge b-type">Eigendokument</span>
+        <span class="badge b-qb">🗂️ QB 5 · QM &amp; Hygiene</span>
+        <span class="badge b-ok">● Vollständig</span>
+        <span class="badge b-exp">⏳ gültig bis 31.12.2026</span>
+      </div>
+      <dl class="dl">
+        <div><dt>Typ</dt><dd>Eigendokument</dd></div>
+        <div><dt>Erstellt</dt><dd>12. Apr. 2026</dd></div>
+        <div><dt>Gültig bis</dt><dd>31. Dez. 2026</dd></div>
+        <div><dt>Dateigröße</dt><dd>1,4 MB · 6 Seiten</dd></div>
+      </dl>
+    </div>
+    <div class="actions">
+      <button class="btn-dl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>Herunterladen</button>
+      <button class="btn-2">In Mappe ersetzen</button>
+      <button class="btn-2">QB-Zuordnung ändern</button>
+    </div>
+  </div>
+
+  <!-- VORSCHAU: Thumbnail-Streifen + große aktive Seite -->
+  <div class="pv-h"><h2>Vorschau</h2><span class="pc">Seite 2 von 6</span></div>
+  <div class="viewer">
+
+    <!-- Thumbnail strip -->
+    <div class="strip">
+      <div class="thumb"><div class="lines"><i></i><i></i><i></i><i></i><i></i></div><div class="pn">1</div></div>
+      <div class="thumb on"><div class="lines"><i></i><i></i><i></i><i></i><i></i></div><div class="pn">Seite 2</div></div>
+      <div class="thumb"><div class="lines"><i></i><i></i><i></i><i></i></div><div class="pn">3</div></div>
+      <div class="thumb"><div class="lines"><i></i><i></i><i></i><i></i><i></i></div><div class="pn">4</div></div>
+      <div class="thumb"><div class="lines"><i></i><i></i><i></i></div><div class="pn">5</div></div>
+      <div class="thumb"><div class="lines"><i></i><i></i></div><div class="pn">6</div></div>
+    </div>
+
+    <!-- große aktive Seite -->
+    <div class="stage">
+      <div class="nav">
+        <button>‹</button>
+        <span class="lbl">Seite 2 von 6</span>
+        <button>›</button>
+      </div>
+      <div class="sheet">
+        <div class="wm">PLATZHALTER</div>
+        <h4>Hygieneplan — Abschnitt 2</h4>
+        <div class="ssub">Platzhalter-Vorschau · keine echten Inhalte</div>
+        <div class="sk t"></div>
+        <div class="sk s"></div>
+        <div class="sk s3"></div>
+        <div class="sk s2"></div>
+        <div class="sk s"></div>
+        <div class="sk s3"></div>
+        <div class="sk s2"></div>
+        <div class="sk" style="width:40%;margin:18px 0 9px;height:13px;background:#e2e8f0;"></div>
+        <div class="sk s"></div>
+        <div class="sk s3"></div>
+        <div class="sk s2"></div>
+      </div>
+      <div class="ph-note">Vorschau-Seiten als Thumbnails links — große Ansicht hier, kein langes Scrollen mehr.</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

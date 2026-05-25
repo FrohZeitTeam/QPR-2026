@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Onboarding Mockup</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3f4f6;}
+  .wrap{display:flex;min-height:100vh;margin-top:30px;}
+
+  /* ---------- LINKS: animierte Landschaft (geteilt mit Login) ---------- */
+  .scene{
+    position:relative;flex:1.05;overflow:hidden;
+    background:linear-gradient(180deg,#2C7BB6 0%, #3E92C9 38%, #6FB6DA 70%, #Bfe3F0 100%);
+    color:#fff;
+  }
+  .scene .copy{position:relative;z-index:6;padding:56px 56px 0;max-width:520px;}
+  .scene .brand{display:flex;align-items:center;gap:12px;margin-bottom:36px;}
+  .scene .logo{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.35);position:relative;}
+  .scene .logo span{position:absolute;width:14px;height:14px;border-radius:4px;}
+  .scene .logo span:nth-child(1){left:6px;top:6px;background:#2ECC71;}
+  .scene .logo span:nth-child(2){right:6px;top:6px;background:#F4C20D;}
+  .scene .logo span:nth-child(3){left:6px;bottom:6px;background:#E67E22;}
+  .scene .logo span:nth-child(4){right:6px;bottom:6px;background:rgba(255,255,255,0.55);}
+  .scene .brand b{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;}
+  .scene .brand b i{font-style:normal;color:#FCD34D;}
+  .scene h2{font-size:2rem;line-height:1.2;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;text-shadow:0 1px 14px rgba(14,58,79,.25);}
+  .scene p.sub{font-size:1.02rem;line-height:1.6;color:rgba(255,255,255,.92);margin:0 0 26px;max-width:40ch;text-shadow:0 1px 10px rgba(14,58,79,.25);}
+  .trust{display:flex;flex-direction:column;gap:10px;}
+  .trust .row{display:flex;align-items:center;gap:9px;font-size:.92rem;color:rgba(255,255,255,.95);}
+  .trust .ck{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+
+  .sun{position:absolute;right:64px;top:60px;width:84px;height:84px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, #FFF6D6 0%, #FFE08A 55%, #FCD34D 100%);
+    box-shadow:0 0 60px 18px rgba(252,211,77,.55);z-index:1;animation:sunGlow 6s ease-in-out infinite;}
+  @keyframes sunGlow{0%,100%{box-shadow:0 0 60px 18px rgba(252,211,77,.5);}50%{box-shadow:0 0 78px 26px rgba(252,211,77,.7);}}
+
+  .cloud{position:absolute;z-index:2;background:rgba(255,255,255,.9);border-radius:50px;filter:blur(.3px);opacity:.85;}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:rgba(255,255,255,.9);border-radius:50%;}
+  .c1{width:120px;height:34px;top:120px;left:-140px;animation:drift1 34s linear infinite;}
+  .c1::before{width:48px;height:48px;top:-20px;left:24px;}
+  .c1::after{width:36px;height:36px;top:-14px;left:64px;}
+  .c2{width:90px;height:26px;top:230px;left:-120px;animation:drift2 46s linear infinite;opacity:.7;}
+  .c2::before{width:36px;height:36px;top:-16px;left:18px;}
+  .c2::after{width:28px;height:28px;top:-10px;left:48px;}
+  @keyframes drift1{from{transform:translateX(0);}to{transform:translateX(125vw);}}
+  @keyframes drift2{from{transform:translateX(0);}to{transform:translateX(125vw);}}
+
+  .hills{position:absolute;left:0;right:0;bottom:0;z-index:3;line-height:0;}
+  .hills svg{display:block;width:100%;height:auto;}
+  .plant{position:absolute;bottom:18px;left:64px;z-index:5;animation:sway 5s ease-in-out infinite;transform-origin:bottom center;}
+  @keyframes sway{0%,100%{transform:rotate(-2.5deg);}50%{transform:rotate(2.5deg);}}
+  .grass{position:absolute;bottom:0;left:0;right:0;height:60px;z-index:4;
+    background:linear-gradient(180deg, rgba(30,132,73,0) 0%, rgba(30,132,73,.35) 100%);}
+  .anim-note{position:absolute;bottom:18px;right:20px;z-index:7;font-size:.72rem;
+    color:rgba(255,255,255,.85);background:rgba(14,58,79,.35);padding:5px 10px;border-radius:999px;backdrop-filter:blur(3px);}
+
+  /* ---------- RECHTS: Wizard ---------- */
+  .panel{flex:1.15;display:flex;align-items:flex-start;justify-content:center;background:#fff;position:relative;overflow-y:auto;}
+  .back{position:absolute;top:26px;left:30px;display:inline-flex;align-items:center;gap:7px;
+    font-size:.9rem;font-weight:600;color:var(--petrol-700);text-decoration:none;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;}
+  .form{width:100%;max-width:470px;padding:72px 32px 40px;}
+  .form .head{text-align:center;margin-bottom:26px;}
+  .form .head h1{font-size:1.5rem;font-weight:800;color:var(--petrol-700);margin:0;letter-spacing:-.01em;}
+  .form .head h1 i{font-style:normal;color:var(--cta);}
+  .form .head p{font-size:.86rem;color:var(--muted);margin:5px 0 0;}
+
+  /* Schritt-Anzeige */
+  .steps{display:flex;align-items:center;gap:0;margin-bottom:28px;}
+  .stp{display:flex;align-items:center;gap:9px;}
+  .stp .num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex:0 0 auto;}
+  .stp .num.on{background:var(--cta);color:#fff;box-shadow:0 3px 10px rgba(36,113,163,.32);}
+  .stp .num.off{background:#e5e7eb;color:#9ca3af;}
+  .stp .num.done{background:var(--a);color:#fff;}
+  .stp .lbl{font-size:.82rem;font-weight:600;}
+  .stp .lbl.on{color:var(--petrol-700);} .stp .lbl.off{color:#9ca3af;}
+  .steps .bar{flex:1;height:3px;border-radius:3px;background:#e5e7eb;margin:0 14px;position:relative;overflow:hidden;}
+  .steps .bar .fill{position:absolute;inset:0;width:100%;background:linear-gradient(90deg,var(--a),var(--cta));}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:.8rem;font-weight:600;color:#374151;margin-bottom:6px;}
+  .field .hint{font-weight:400;color:#9ca3af;font-size:.74rem;}
+  .field .inp{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;}
+  .field .ph{color:#9ca3af;font-size:.92rem;}
+  .field .inp.focus{border-color:var(--cta);box-shadow:0 0 0 3px rgba(36,113,163,.13);}
+  .row3{display:grid;grid-template-columns:1fr 2fr;gap:14px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+  .secline{font-size:.8rem;font-weight:700;color:#374151;margin:22px 0 12px;display:flex;align-items:center;gap:9px;}
+  .secline::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* Prüfteil-Karten */
+  .ptcard{display:flex;align-items:flex-start;gap:12px;padding:15px;border-radius:12px;border:2px solid var(--line);margin-bottom:11px;cursor:pointer;transition:.15s;}
+  .ptcard.sel{border-color:var(--cta);background:var(--petrol-050);}
+  .ptcard .ic{width:38px;height:38px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);}
+  .ptcard.sel .ic{background:var(--cta);border-color:var(--cta);}
+  .ptcard .rdo{width:18px;height:18px;border-radius:50%;border:2px solid #c7ccd4;flex:0 0 auto;margin-left:auto;margin-top:2px;}
+  .ptcard.sel .rdo{border-color:var(--cta);background:radial-gradient(circle,var(--cta) 42%,#fff 46%);}
+  .ptcard b{font-size:.9rem;color:#1f2937;display:block;}
+  .ptcard p{font-size:.78rem;color:var(--muted);margin:4px 0 0;line-height:1.5;}
+
+  .btn{width:100%;background:var(--cta);color:#fff;border:none;border-radius:10px;padding:13px;
+    font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(36,113,163,.28);}
+  .btn.ghost{background:#fff;color:var(--petrol-700);border:1px solid var(--line);box-shadow:none;}
+  .btnrow{display:flex;gap:12px;margin-top:8px;}
+
+  /* Trial-Hinweis & rechtliche Kästen */
+  .trial{background:var(--petrol-050);border:1px solid #cfe3f1;border-radius:10px;padding:12px 14px;font-size:.82rem;color:var(--petrol-900);line-height:1.55;margin:6px 0 18px;}
+  .trial b{color:var(--cta-dark);}
+  .legalbox{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:11px;background:#fcfdfe;}
+  .legalbox .cb{width:20px;height:20px;border-radius:6px;border:2px solid var(--cta);flex:0 0 auto;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;}
+  .legalbox.checked .cb{background:var(--cta);}
+  .legalbox .txt{font-size:.84rem;color:#374151;line-height:1.5;}
+  .legalbox .txt a{color:var(--petrol-700);font-weight:600;text-decoration:underline;}
+  .legalbox .txt .req{color:var(--d);}
+  .legalbox .txt small{display:block;color:#9ca3af;font-size:.72rem;margin-top:3px;}
+  .note{font-size:.74rem;color:#9ca3af;line-height:1.5;margin:2px 0 16px;}
+
+  .links{margin-top:22px;text-align:center;font-size:.86rem;color:var(--muted);}
+  .links a{color:var(--petrol-700);text-decoration:none;font-weight:600;}
+  .legal{margin-top:18px;padding-top:16px;border-top:1px solid #f1f1f1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:.72rem;color:#9ca3af;}
+  .legal a{color:#9ca3af;text-decoration:none;}
+
+  .panes{display:flex;}
+  .pane{flex:0 0 100%;}
+  /* zeige beide Schritte nebeneinander als Vorschau-Streifen? Nein — wir zeigen Schritt 1 prominent,
+     Schritt 2 als verkleinerte „nächster Schritt"-Vorschau ist nicht nötig; wir zeigen Schritt 1 voll. */
+
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;
+    font-size:.78rem;text-align:center;padding:6px 12px;border-bottom:1px solid #FDE68A;}
+
+  .stepcaption{text-align:center;font-size:.78rem;color:#9ca3af;margin:-12px 0 22px;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. Dies ist NICHT die echte Live-Seite.</div>
+<div class="wrap">
+
+  <!-- LINKS: Szene (geteilt mit Login) -->
+  <div class="scene">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+
+    <div class="copy">
+      <div class="brand">
+        <div class="logo"><span></span><span></span><span></span><span></span></div>
+        <b>QPR<i>-2026</i></b>
+      </div>
+      <h2>Willkommen bei QPR-2026.</h2>
+      <p class="sub">In zwei kurzen Schritten ist Ihr Dienst startklar — wir begleiten Sie ruhig durch die Vorbereitung auf die MD-Qualitätsprüfung.</p>
+      <div class="trust">
+        <div class="row"><span class="ck">✓</span> DSGVO-konform · Server in Deutschland</div>
+        <div class="row"><span class="ck">✓</span> MD-konform nach QPR-Richtlinie 2026</div>
+        <div class="row"><span class="ck">✓</span> 14 Tage kostenlos testen · ohne Kreditkarte</div>
+      </div>
+    </div>
+
+    <!-- wiegende Pflanze (Konsistenz-Motiv) -->
+    <div class="plant">
+      <svg width="70" height="96" viewBox="0 0 70 96" fill="none">
+        <rect x="20" y="74" width="30" height="20" rx="4" fill="#C97B3C"/>
+        <rect x="18" y="70" width="34" height="8" rx="3" fill="#E08A47"/>
+        <path d="M35 72 C35 50 35 40 35 30" stroke="#1E8449" stroke-width="4" stroke-linecap="round"/>
+        <path d="M35 50 C20 46 14 34 16 24 C30 26 37 38 35 50Z" fill="#27AE60"/>
+        <path d="M35 44 C50 40 56 28 54 18 C40 20 33 32 35 44Z" fill="#2ECC71"/>
+        <path d="M35 34 C26 30 22 20 24 12 C33 15 38 26 35 34Z" fill="#1E8449"/>
+      </svg>
+    </div>
+    <div class="grass"></div>
+
+    <div class="hills">
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none">
+        <path d="M0,120 C120,80 220,150 340,110 C440,78 520,130 600,100 L600,180 L0,180Z" fill="#1A7A4F" opacity=".55"/>
+        <path d="M0,150 C140,110 260,170 380,140 C480,116 540,160 600,140 L600,180 L0,180Z" fill="#16613F"/>
+      </svg>
+    </div>
+    <div class="anim-note">🎬 animiert: Wolken · Sonne · Pflanze</div>
+  </div>
+
+  <!-- RECHTS: Wizard -->
+  <div class="panel">
+    <a class="back" href="#">← Zur Anmeldung</a>
+    <div class="form">
+      <div class="head">
+        <h1>QPR<i>-2026</i></h1>
+        <p>Pflege- oder Betreuungsdienst registrieren · von Fröhlich Dienste</p>
+      </div>
+
+      <!-- Schritt-Anzeige 1 → 2 -->
+      <div class="steps">
+        <div class="stp"><span class="num on">1</span><span class="lbl on">Organisation</span></div>
+        <div class="bar"><div class="fill" style="width:50%"></div></div>
+        <div class="stp"><span class="num off">2</span><span class="lbl off">Ihr Konto</span></div>
+      </div>
+      <div class="stepcaption">Schritt 1 von 2 — erzählen Sie uns kurz von Ihrem Dienst</div>
+
+      <!-- SCHRITT 1 -->
+      <div class="field">
+        <label>Name des Dienstes</label>
+        <div class="inp focus"><span class="ph">z. B. Pflegedienst Müller GmbH</span></div>
+      </div>
+
+      <div class="field">
+        <label>IK-Nummer <span class="hint">· optional, erscheint auf der Prüfungsmappe</span></label>
+        <div class="inp"><span class="ph">z. B. 461234567</span></div>
+      </div>
+
+      <div class="field">
+        <label>Straße &amp; Hausnummer <span class="hint">· optional</span></label>
+        <div class="inp"><span class="ph">z. B. Hauptstraße 12</span></div>
+      </div>
+
+      <div class="row3" style="margin-bottom:6px;">
+        <div class="field">
+          <label>PLZ</label>
+          <div class="inp"><span class="ph">12345</span></div>
+        </div>
+        <div class="field">
+          <label>Ort</label>
+          <div class="inp"><span class="ph">z. B. Musterstadt</span></div>
+        </div>
+      </div>
+
+      <div class="secline">Welcher Prüfteil betrifft Sie?</div>
+
+      <!-- Prüfteil als freundliche Karten -->
+      <div class="ptcard sel">
+        <div class="ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+        </div>
+        <div>
+          <b>Teil 1a — Ambulanter Pflegedienst</b>
+          <p>Ambulante Pflege nach SGB V/XI (Grund- und Behandlungspflege). Für die meisten ambulanten Pflegedienste.</p>
+        </div>
+        <span class="rdo"></span>
+      </div>
+
+      <div class="ptcard">
+        <div class="ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </div>
+        <div>
+          <b>Teil 1b — Ambulanter Betreuungsdienst</b>
+          <p>Ambulanter Betreuungsdienst nach § 36 SGB XI (Alltagsbegleitung/Betreuung ohne körperbezogene Pflegemaßnahmen).</p>
+        </div>
+        <span class="rdo"></span>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn" style="margin-top:14px;">Weiter zu Schritt 2 →</button>
+      </div>
+
+      <!-- SCHRITT 2 — als sanfte „Vorschau" angedeutet, damit man den 2-Schritt-Aufbau sieht -->
+      <div class="secline" style="margin-top:34px;">Als Nächstes in Schritt 2</div>
+      <div class="trial">
+        <b>14 Tage kostenlos testen</b> — voller Funktionsumfang, ohne Kreditkarte. Danach 80 € / Monat (netto), Mindestlaufzeit 24 Monate.
+      </div>
+
+      <div class="row2">
+        <div class="field" style="margin-bottom:0;"><label>Vorname</label><div class="inp"><span class="ph">Platzhalter</span></div></div>
+        <div class="field" style="margin-bottom:0;"><label>Nachname</label><div class="inp"><span class="ph">Platzhalter</span></div></div>
+      </div>
+      <div class="field" style="margin-top:14px;"><label>E-Mail-Adresse</label><div class="inp"><span class="ph">ihre@email.de</span></div></div>
+      <div class="row2">
+        <div class="field" style="margin-bottom:14px;"><label>Passwort <span class="hint">· mind. 10 Zeichen</span></label><div class="inp"><span class="ph">••••••••••</span></div></div>
+        <div class="field" style="margin-bottom:14px;"><label>Telefon <span class="hint">· optional</span></label><div class="inp"><span class="ph">+49 …</span></div></div>
+      </div>
+
+      <!-- AGB/AVV als leicht lesbare Kästen statt Textwand -->
+      <div class="legalbox checked">
+        <span class="cb">✓</span>
+        <span class="txt">Ich habe <a href="#">AGB</a> und <a href="#">Datenschutzerklärung</a> gelesen und stimme zu. <span class="req">*</span></span>
+      </div>
+      <div class="legalbox checked">
+        <span class="cb">✓</span>
+        <span class="txt">Ich schließe die <a href="#">Auftragsverarbeitungs-Vereinbarung (AVV)</a> nach Art. 28 DSGVO ab.
+          <small>Voraussetzung für die Verarbeitung echter Pflegebedürftigendaten.</small>
+        </span>
+      </div>
+      <p class="note">Alle Vereinbarungen können Sie später jederzeit unter <b>Konto → Recht &amp; Daten</b> einsehen und herunterladen.</p>
+
+      <div class="btnrow">
+        <button class="btn ghost">← Zurück</button>
+        <button class="btn">Konto erstellen</button>
+      </div>
+
+      <div class="links">
+        Bereits registriert? <a href="#">Anmelden</a>
+      </div>
+      <div class="legal">
+        <a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a>
+        <span>Anbieter: Fröhlich Dienste</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

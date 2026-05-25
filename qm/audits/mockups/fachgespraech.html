@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>QPR-2026 — Fachgespräch (Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3f4f6;}
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;
+    font-size:.78rem;text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;font-weight:600;}
+  .page{max-width:840px;margin:0 auto;padding:50px 28px 60px;}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:22px;}
+  .logo{width:38px;height:38px;border-radius:10px;background:var(--petrol-700);position:relative;flex:0 0 auto;}
+  .logo span{position:absolute;width:13px;height:13px;border-radius:3px;}
+  .logo span:nth-child(1){left:5px;top:5px;background:#2ECC71;}
+  .logo span:nth-child(2){right:5px;top:5px;background:#F4C20D;}
+  .logo span:nth-child(3){left:5px;bottom:5px;background:#E67E22;}
+  .logo span:nth-child(4){right:5px;bottom:5px;background:#E74C3C;}
+  .brand b{font-size:1.05rem;font-weight:800;color:var(--petrol-900);}
+  .brand b i{font-style:normal;color:var(--cta);}
+  h1{font-size:1.65rem;font-weight:800;color:var(--petrol-900);margin:0;letter-spacing:-.02em;}
+  .sub{color:var(--muted);font-size:.9rem;margin:5px 0 18px;}
+
+  .disclaimer{display:flex;gap:10px;align-items:flex-start;background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px 15px;margin-bottom:14px;font-size:.8rem;color:#9A3412;line-height:1.5;}
+
+  /* Live score bar (sticky während Gespräch) */
+  .scorebar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(14,58,79,.04);}
+  .scorebar .row{display:flex;align-items:center;gap:14px;}
+  .scorebar .qb{font-size:.8rem;font-weight:700;color:var(--petrol-700);background:var(--petrol-050);padding:4px 10px;border-radius:8px;white-space:nowrap;}
+  .scorebar .label{font-size:.74rem;color:var(--muted);margin-left:auto;}
+  .scorebar .pct{font-size:1.05rem;font-weight:800;color:var(--a);}
+  .live-track{height:10px;border-radius:6px;background:#eef2f7;margin-top:11px;overflow:hidden;display:flex;}
+  .live-track i{display:block;height:100%;}
+  .seg-leg{display:flex;gap:16px;margin-top:9px;font-size:.72rem;color:var(--muted);}
+  .seg-leg span{display:inline-flex;align-items:center;gap:5px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+  /* Chat */
+  .chat{display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(14,58,79,.04);}
+  .msg{display:flex;gap:11px;max-width:84%;}
+  .msg.ki{align-self:flex-start;}
+  .msg.user{align-self:flex-end;flex-direction:row-reverse;}
+  .av{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;}
+  .av.ki{background:var(--petrol-700);}
+  .av.user{background:#cfe3f2;}
+  .bubble{border-radius:16px;padding:12px 15px;font-size:.88rem;line-height:1.5;}
+  .msg.ki .bubble{background:var(--petrol-050);border:1px solid #cfe3f2;border-top-left-radius:4px;color:var(--petrol-900);}
+  .msg.user .bubble{background:#EAF4FB;border:1px solid #d4e6f4;border-top-right-radius:4px;color:#1f2937;}
+  .who{font-size:.7rem;font-weight:700;margin-bottom:3px;}
+  .msg.ki .who{color:var(--petrol-600,#2E86C1);}
+  .msg.user .who{color:var(--cta);text-align:right;}
+  .src{display:inline-block;margin-top:7px;font-size:.7rem;color:var(--petrol-700);opacity:.7;}
+  /* inline eval chip under user msg */
+  .evalchip{align-self:flex-end;display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:600;margin:-6px 45px 0 0;}
+  .evalchip .b{font-weight:700;padding:2px 9px;border-radius:999px;}
+  .evalchip .b.green{background:#E9F7EF;color:var(--a);}
+  .evalchip .b.yellow{background:#FEF9E7;color:var(--b);}
+  .evalchip a{color:var(--cta);text-decoration:none;}
+
+  /* answer input */
+  .answer{margin-top:18px;border-top:1px solid #f1f4f8;padding-top:16px;}
+  .answer label{display:block;font-size:.8rem;font-weight:600;color:#374151;margin-bottom:6px;}
+  .ta{border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:74px;color:#9ca3af;font-size:.88rem;background:#fafbfc;}
+  .hint{font-size:.72rem;color:var(--muted);margin:7px 0 0;}
+  .answer .btns{display:flex;gap:10px;margin-top:12px;align-items:center;}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--cta);color:#fff;border:none;border-radius:9px;padding:11px 18px;font-size:.86rem;font-weight:700;cursor:pointer;}
+  .btn.sec{background:#fff;color:#374151;border:1px solid var(--line);}
+  .mic{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:.74rem;color:var(--muted);border:1px dashed #cbd5e1;border-radius:999px;padding:6px 12px;}
+  .mic .soon{background:#FEF9E7;color:var(--b);font-size:.62rem;font-weight:700;padding:1px 7px;border-radius:999px;text-transform:uppercase;}
+
+  /* Abschluss-Auswertung */
+  .sectlabel{font-size:.72rem;color:#9ca3af;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:38px 0 14px;border-top:1px dashed #cbd5e1;padding-top:26px;}
+  .eval{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(14,58,79,.04);}
+  .eval h2{margin:0 0 4px;font-size:1.2rem;font-weight:800;color:var(--petrol-900);}
+  .eval .lead{font-size:.86rem;color:var(--muted);margin:0 0 20px;}
+  .eval-grid{display:grid;grid-template-columns:1fr 220px;gap:26px;align-items:center;}
+  /* bar chart */
+  .bars{display:flex;flex-direction:column;gap:12px;}
+  .barrow{display:flex;align-items:center;gap:12px;font-size:.82rem;}
+  .barrow .lab{width:90px;flex:0 0 auto;color:#374151;display:flex;align-items:center;gap:6px;}
+  .barrow .track{flex:1;height:14px;border-radius:7px;background:#eef2f7;overflow:hidden;}
+  .barrow .track i{display:block;height:100%;border-radius:7px;}
+  .barrow .n{width:26px;text-align:right;font-weight:700;color:var(--ink);flex:0 0 auto;}
+  /* radar */
+  .radar-wrap{text-align:center;}
+  .radar-wrap figcaption{font-size:.72rem;color:var(--muted);margin-top:6px;}
+  .luecken{margin-top:22px;border-top:1px solid #f1f4f8;padding-top:18px;}
+  .luecken h3{font-size:.92rem;font-weight:700;color:var(--petrol-900);margin:0 0 10px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;}
+  .chip.d{background:#FBEAE8;color:var(--d);}
+  .chip.c{background:#FCEFE3;color:var(--c);}
+  .chip.b{background:#FEF9E7;color:var(--b);}
+  .reco{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,#fff,var(--petrol-050));border:1px dashed #aed6f1;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:.84rem;color:#374151;line-height:1.5;}
+  .reco b{color:var(--petrol-700);}
+  .eval .again{margin-top:20px;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Fragen/Antworten/Score sind Platzhalter, es geht um Design &amp; Layout. Keine echten QPR-Fragen.</div>
+
+<div class="page">
+  <div class="brand"><div class="logo"><span></span><span></span><span></span><span></span></div><b>QPR<i>-2026</i></b></div>
+
+  <h1>Fachgespräch üben</h1>
+  <p class="sub">Trainieren Sie das mündliche Fachgespräch der QPR-2026 mit einem KI-Prüfer.</p>
+
+  <div class="disclaimer">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#CA6F1E" stroke-width="2" style="flex:0 0 auto;margin-top:1px;"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+    <span>Übungssimulation — die Bewertungen sind eine Orientierung der KI und ersetzen keine echte MD-Prüfung. Bitte keine identifizierenden Daten versorgter Personen eingeben (nur Pseudonyme).</span>
+  </div>
+
+  <!-- Live-Score-Leiste -->
+  <div class="scorebar">
+    <div class="row">
+      <span class="qb">QB1 · Pflege &amp; Versorgung</span>
+      <span class="label">Live-Einschätzung · Frage 4 von 6</span>
+      <span class="pct">71 %</span>
+    </div>
+    <div class="live-track">
+      <i style="width:45%;background:var(--a);"></i>
+      <i style="width:26%;background:var(--b);"></i>
+      <i style="width:13%;background:var(--c);"></i>
+      <i style="width:16%;background:#eef2f7;"></i>
+    </div>
+    <div class="seg-leg">
+      <span><i class="dot" style="background:var(--a)"></i>sicher</span>
+      <span><i class="dot" style="background:var(--b)"></i>teilweise</span>
+      <span><i class="dot" style="background:var(--c)"></i>lückenhaft</span>
+      <span><i class="dot" style="background:#cbd5e1"></i>offen</span>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat">
+    <div class="msg ki">
+      <div class="av ki"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="14" r="1.2" fill="#fff" stroke="none"/><circle cx="15" cy="14" r="1.2" fill="#fff" stroke="none"/></svg></div>
+      <div>
+        <div class="who">Prüfer:in (KI)</div>
+        <div class="bubble">Schildern Sie bitte, wie Sie bei einer neu aufgenommenen Klientin das Sturzrisiko einschätzen und welche Maßnahmen daraus folgen.<span class="src">Quelle: 1.1 (Platzhalter)</span></div>
+      </div>
+    </div>
+
+    <div class="msg user">
+      <div class="av user"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1A5276" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg></div>
+      <div>
+        <div class="who">Ihre Antwort</div>
+        <div class="bubble">Wir nutzen ein standardisiertes Sturz-Assessment bei Aufnahme und bei Veränderung. Daraus leiten wir Maßnahmen im Pflegeplan ab und evaluieren sie im Turnus …</div>
+      </div>
+    </div>
+    <div class="evalchip"><span class="b green">● sicher beantwortet</span><a href="#">Begründung anzeigen ▾</a></div>
+
+    <div class="msg ki">
+      <div class="av ki"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="14" r="1.2" fill="#fff" stroke="none"/><circle cx="15" cy="14" r="1.2" fill="#fff" stroke="none"/></svg></div>
+      <div>
+        <div class="who">Prüfer:in (KI)</div>
+        <div class="bubble">Und wie dokumentieren Sie die Wirkung dieser Maßnahmen — woran erkennen Sie, dass das Sturzrisiko tatsächlich gesunken ist?<span class="src">Quelle: 1.4 (Platzhalter)</span></div>
+      </div>
+    </div>
+
+    <div class="msg user">
+      <div class="av user"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1A5276" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg></div>
+      <div>
+        <div class="who">Ihre Antwort</div>
+        <div class="bubble">Über die Verlaufsdokumentation … ehm, die Pflegekraft trägt das ein.</div>
+      </div>
+    </div>
+    <div class="evalchip"><span class="b yellow">● teilweise — Wirkungskontrolle unklar</span><a href="#">Begründung anzeigen ▾</a></div>
+
+    <div class="msg ki">
+      <div class="av ki"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="14" r="1.2" fill="#fff" stroke="none"/><circle cx="15" cy="14" r="1.2" fill="#fff" stroke="none"/></svg></div>
+      <div>
+        <div class="who">Prüfer:in (KI)</div>
+        <div class="bubble">Danke. Eine letzte Frage zur Zusammenarbeit mit dem behandelnden Arzt …</div>
+      </div>
+    </div>
+
+    <!-- Antwort-Eingabe -->
+    <div class="answer">
+      <label>Ihre Antwort</label>
+      <div class="ta">Antworten Sie fachlich … (Platzhalter)</div>
+      <p class="hint">Datenschutz: Geben Sie keine identifizierenden Daten versorgter Personen ein — nur Pseudonyme.</p>
+      <div class="btns">
+        <button class="btn">Antwort senden</button>
+        <button class="btn sec">Gespräch beenden</button>
+        <span class="mic">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+          Antwort einsprechen <span class="soon">bald · #101</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Abschluss-Auswertung ===== -->
+  <p class="sectlabel">↓ So sieht die Auswertung nach dem Gespräch aus</p>
+  <div class="eval">
+    <h2>Auswertung</h2>
+    <p class="lead">QB1 · Pflege &amp; Versorgung — 6 Fragen beantwortet · Gesamteinschätzung „auf gutem Weg".</p>
+
+    <div class="eval-grid">
+      <!-- Bar chart: Verteilung -->
+      <div class="bars">
+        <div class="barrow"><span class="lab"><span class="dot" style="background:var(--a)"></span>sicher</span><span class="track"><i style="width:67%;background:var(--a)"></i></span><span class="n">4</span></div>
+        <div class="barrow"><span class="lab"><span class="dot" style="background:var(--b)"></span>teilweise</span><span class="track"><i style="width:33%;background:var(--b)"></i></span><span class="n">1</span></div>
+        <div class="barrow"><span class="lab"><span class="dot" style="background:var(--c)"></span>lückenhaft</span><span class="track"><i style="width:17%;background:var(--c)"></i></span><span class="n">1</span></div>
+        <div class="barrow"><span class="lab"><span class="dot" style="background:var(--d)"></span>unsicher</span><span class="track"><i style="width:0%;background:var(--d)"></i></span><span class="n">0</span></div>
+      </div>
+      <!-- Radar / Spinnennetz -->
+      <figure class="radar-wrap" style="margin:0;">
+        <svg width="190" height="170" viewBox="0 0 200 180" fill="none">
+          <!-- grid pentagon rings -->
+          <g stroke="#e5e7eb" stroke-width="1" fill="none">
+            <polygon points="100,20 168,68 142,150 58,150 32,68"/>
+            <polygon points="100,48 146,80 128,128 72,128 54,80"/>
+            <polygon points="100,76 124,92 114,108 86,108 76,92"/>
+          </g>
+          <g stroke="#eef2f7" stroke-width="1">
+            <line x1="100" y1="100" x2="100" y2="20"/><line x1="100" y1="100" x2="168" y2="68"/>
+            <line x1="100" y1="100" x2="142" y2="150"/><line x1="100" y1="100" x2="58" y2="150"/>
+            <line x1="100" y1="100" x2="32" y2="68"/>
+          </g>
+          <!-- data polygon -->
+          <polygon points="100,32 150,72 128,138 70,142 50,74" fill="rgba(36,113,163,.18)" stroke="var(--cta)" stroke-width="2"/>
+          <g fill="var(--cta)">
+            <circle cx="100" cy="32" r="3"/><circle cx="150" cy="72" r="3"/><circle cx="128" cy="138" r="3"/><circle cx="70" cy="142" r="3"/><circle cx="50" cy="74" r="3"/>
+          </g>
+          <g font-size="8" fill="#6b7280" font-family="sans-serif">
+            <text x="100" y="13" text-anchor="middle">Einschätzung</text>
+            <text x="176" y="68" text-anchor="start">Maßnahmen</text>
+            <text x="146" y="166" text-anchor="middle">Wirkung</text>
+            <text x="54" y="166" text-anchor="middle">Doku</text>
+            <text x="24" y="70" text-anchor="end">Recht</text>
+          </g>
+        </svg>
+        <figcaption>Kompetenz-Profil (Platzhalter)</figcaption>
+      </figure>
+    </div>
+
+    <div class="luecken">
+      <h3>Top-Lücken</h3>
+      <div class="chips">
+        <span class="chip d">● Wirkungskontrolle nicht belegt</span>
+        <span class="chip c">● Evaluationsturnus nicht benannt</span>
+        <span class="chip b">● Arzt-Kommunikation nur angedeutet</span>
+      </div>
+    </div>
+
+    <div class="reco">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A5276" stroke-width="2" style="flex:0 0 auto;"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/></svg>
+      <span><b>Übungsempfehlung:</b> Üben Sie gezielt die <b>Wirkungskontrolle</b> — beschreiben Sie konkret, woran Sie den Erfolg einer Maßnahme festmachen und in welchem Turnus Sie evaluieren.</span>
+    </div>
+
+    <div class="again"><button class="btn">Neues Gespräch</button></div>
+  </div>
+</div>
+</body>
+</html>

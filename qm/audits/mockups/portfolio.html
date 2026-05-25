@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>QPR-2026 — Portfolio (Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3f4f6;}
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;
+    font-size:.78rem;text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;font-weight:600;}
+  .page{max-width:1024px;margin:0 auto;padding:50px 28px 60px;}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:22px;}
+  .logo{width:38px;height:38px;border-radius:10px;background:var(--petrol-700);position:relative;flex:0 0 auto;}
+  .logo span{position:absolute;width:13px;height:13px;border-radius:3px;}
+  .logo span:nth-child(1){left:5px;top:5px;background:#2ECC71;}
+  .logo span:nth-child(2){right:5px;top:5px;background:#F4C20D;}
+  .logo span:nth-child(3){left:5px;bottom:5px;background:#E67E22;}
+  .logo span:nth-child(4){right:5px;bottom:5px;background:#E74C3C;}
+  .brand b{font-size:1.05rem;font-weight:800;color:var(--petrol-900);}
+  .brand b i{font-style:normal;color:var(--cta);}
+  .head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px;}
+  h1{font-size:1.65rem;font-weight:800;color:var(--petrol-900);margin:0;letter-spacing:-.02em;}
+  .head p.sub{color:var(--muted);font-size:.92rem;margin:5px 0 0;max-width:54ch;}
+  .btn{background:var(--cta);color:#fff;border:none;border-radius:9px;padding:11px 18px;font-size:.88rem;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(36,113,163,.22);}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .ocard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 3px rgba(14,58,79,.04);transition:.15s;position:relative;overflow:hidden;}
+  .ocard:hover{border-color:#bcd4e6;box-shadow:0 6px 20px rgba(14,58,79,.08);}
+  .ocard .top{display:flex;align-items:flex-start;gap:14px;}
+  .role-ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;}
+  .role-ico.traeger{background:var(--petrol-050);color:var(--petrol-700);}
+  .role-ico.standort{background:#FEF6E7;color:var(--c);}
+  .role-ico.berater{background:#EAF4FB;color:var(--cta);}
+  .ocard .name{font-size:1.05rem;font-weight:700;color:var(--petrol-900);line-height:1.2;}
+  .role-tag{display:inline-block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:6px;margin-top:5px;}
+  .role-tag.traeger{background:var(--petrol-050);color:var(--petrol-700);}
+  .role-tag.standort{background:#FEF6E7;color:var(--c);}
+  .role-tag.berater{background:#EAF4FB;color:var(--cta);}
+  .teil{font-size:.66rem;font-weight:700;color:var(--muted);background:#f3f4f6;padding:2px 8px;border-radius:6px;margin-left:6px;}
+
+  /* Big ampel status */
+  .ampel-big{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto;}
+  .ampel-dot{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 6px rgba(0,0,0,.04);}
+  .ampel-dot.a{background:var(--a);box-shadow:0 0 0 6px rgba(30,132,73,.12);}
+  .ampel-dot.b{background:var(--b);box-shadow:0 0 0 6px rgba(183,149,11,.12);}
+  .ampel-dot.c{background:var(--c);box-shadow:0 0 0 6px rgba(202,111,30,.12);}
+  .ampel-dot.d{background:var(--d);box-shadow:0 0 0 6px rgba(169,50,38,.12);}
+  .ampel-lbl{font-size:.64rem;font-weight:700;color:var(--muted);text-transform:uppercase;}
+
+  .prog-wrap{}
+  .prog-top{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:5px;}
+  .prog-top .l{color:var(--muted);}
+  .prog-top .v{font-weight:700;color:var(--petrol-900);}
+  .bar{height:9px;border-radius:6px;background:#eef2f7;overflow:hidden;}
+  .bar > span{display:block;height:100%;border-radius:6px;}
+  .meta{display:flex;align-items:center;gap:14px;font-size:.78rem;color:var(--muted);flex-wrap:wrap;}
+  .gap{display:inline-flex;align-items:center;gap:5px;font-weight:700;}
+  .gap.has{color:var(--d);}
+  .gap.ok{color:var(--a);}
+  .footer-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f1f4f8;padding-top:13px;margin-top:2px;}
+  .open-btn{border:1px solid var(--line);background:#fff;color:var(--petrol-700);font-weight:600;font-size:.82rem;padding:7px 14px;border-radius:8px;cursor:pointer;}
+  .open-btn:hover{background:var(--petrol-050);}
+
+  /* add card */
+  .add-card{border:2px dashed #cbd5e1;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;color:var(--muted);cursor:pointer;background:#fafbfc;min-height:160px;}
+  .add-card:hover{border-color:var(--cta);color:var(--cta);}
+  .add-card .plus{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:1.4rem;font-weight:300;}
+
+  /* Empty state */
+  .empty{background:linear-gradient(180deg,#fff,var(--petrol-050));border:1px solid var(--line);border-radius:18px;padding:42px 30px;text-align:center;margin-top:8px;}
+  .empty h2{font-size:1.2rem;color:var(--petrol-900);font-weight:800;margin:16px 0 6px;}
+  .empty p{font-size:.9rem;color:var(--muted);max-width:46ch;margin:0 auto 18px;line-height:1.55;}
+  .grow-note{display:inline-block;font-size:.72rem;font-weight:700;color:var(--a);background:#E9F7EF;border:1px solid #bfe3cd;border-radius:999px;padding:3px 10px;margin-top:14px;}
+  .sectlabel{font-size:.72rem;color:#9ca3af;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:42px 0 14px;border-top:1px dashed #cbd5e1;padding-top:26px;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Standorte sind Platzhalter, es geht um Design &amp; Layout. Keine echte Live-Seite.</div>
+
+<div class="page">
+  <div class="brand"><div class="logo"><span></span><span></span><span></span><span></span></div><b>QPR<i>-2026</i></b></div>
+
+  <div class="head">
+    <div>
+      <h1>Portfolio</h1>
+      <p class="sub">Alle von Ihnen verwalteten Dienste auf einen Blick — mit Readiness-Status, Bearbeitungsstand und offenen Lücken je Standort.</p>
+    </div>
+    <button class="btn">+ Standort anlegen</button>
+  </div>
+
+  <div class="cards">
+
+    <!-- Träger / Heim -->
+    <div class="ocard">
+      <div class="top">
+        <div class="role-ico traeger">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/><path d="M9 10h.01M15 10h.01M9 13h.01M15 13h.01"/></svg>
+        </div>
+        <div>
+          <div class="name">Pflegedienst Sonnenschein (Träger)</div>
+          <span class="role-tag traeger">Träger / Heim</span><span class="teil">Teil 1a</span>
+        </div>
+        <div class="ampel-big"><div class="ampel-dot a"></div><span class="ampel-lbl">grün</span></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-top"><span class="l">Bearbeitungsstand</span><span class="v">84 %</span></div>
+        <div class="bar"><span style="width:84%;background:var(--a);"></span></div>
+      </div>
+      <div class="footer-row">
+        <div class="meta"><span class="gap ok">✓ keine offenen Lücken</span><span>Stand 24.05.2026</span></div>
+        <button class="open-btn">Öffnen →</button>
+      </div>
+    </div>
+
+    <!-- Standort -->
+    <div class="ocard">
+      <div class="top">
+        <div class="role-ico standort">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="name">Sozialstation Nord</div>
+          <span class="role-tag standort">Standort</span><span class="teil">Teil 1a</span>
+        </div>
+        <div class="ampel-big"><div class="ampel-dot c"></div><span class="ampel-lbl">orange</span></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-top"><span class="l">Bearbeitungsstand</span><span class="v">47 %</span></div>
+        <div class="bar"><span style="width:47%;background:var(--c);"></span></div>
+      </div>
+      <div class="footer-row">
+        <div class="meta"><span class="gap has">⚠ 3 Bereiche mit Handlungsbedarf</span><span>Stand 21.05.2026</span></div>
+        <button class="open-btn">Öffnen →</button>
+      </div>
+    </div>
+
+    <!-- Standort 2 -->
+    <div class="ocard">
+      <div class="top">
+        <div class="role-ico standort">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="name">Betreuungsdienst Süd</div>
+          <span class="role-tag standort">Standort</span><span class="teil">Teil 1b</span>
+        </div>
+        <div class="ampel-big"><div class="ampel-dot b"></div><span class="ampel-lbl">gelb</span></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-top"><span class="l">Bearbeitungsstand</span><span class="v">68 %</span></div>
+        <div class="bar"><span style="width:68%;background:var(--b);"></span></div>
+      </div>
+      <div class="footer-row">
+        <div class="meta"><span class="gap has">⚠ 1 Bereich mit Handlungsbedarf</span><span>Stand 23.05.2026</span></div>
+        <button class="open-btn">Öffnen →</button>
+      </div>
+    </div>
+
+    <!-- Berater-Mandant -->
+    <div class="ocard">
+      <div class="top">
+        <div class="role-ico berater">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17 7l2 2 3-4"/></svg>
+        </div>
+        <div>
+          <div class="name">Mandant: Häusliche Pflege Weber</div>
+          <span class="role-tag berater">Berater-Mandant</span><span class="teil">Teil 1a</span>
+        </div>
+        <div class="ampel-big"><div class="ampel-dot d"></div><span class="ampel-lbl">rot</span></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-top"><span class="l">Bearbeitungsstand</span><span class="v">22 %</span></div>
+        <div class="bar"><span style="width:22%;background:var(--d);"></span></div>
+      </div>
+      <div class="footer-row">
+        <div class="meta"><span class="gap has">⚠ 6 Bereiche mit Handlungsbedarf</span><span>Stand 12.05.2026</span></div>
+        <button class="open-btn">Öffnen →</button>
+      </div>
+    </div>
+
+    <!-- Add -->
+    <div class="add-card">
+      <div class="plus">+</div>
+      <span style="font-weight:600;font-size:.88rem;">Standort hinzufügen</span>
+      <span style="font-size:.76rem;">Über Ihren Multi-Zugang sofort freigeschaltet</span>
+    </div>
+  </div>
+
+  <!-- ===== Empty-State (zur Veranschaulichung mit eingeblendet) ===== -->
+  <p class="sectlabel">↓ So sieht das Portfolio aus, wenn noch nichts angelegt ist</p>
+  <div class="empty">
+    <!-- Organigramm-Illustration mit wachsender Pflanze -->
+    <svg width="280" height="150" viewBox="0 0 280 150" fill="none" aria-hidden="true">
+      <!-- root / Träger node -->
+      <rect x="108" y="14" width="64" height="34" rx="8" fill="#1A5276"/>
+      <rect x="120" y="24" width="40" height="5" rx="2.5" fill="#EBF5FB"/>
+      <rect x="126" y="34" width="28" height="4" rx="2" fill="#6FB6DA"/>
+      <!-- connectors -->
+      <path d="M140 48 V64 M52 64 H228 M52 64 V80 M140 64 V80 M228 64 V80" stroke="#cbd5e1" stroke-width="2" fill="none"/>
+      <!-- standort nodes -->
+      <rect x="22" y="80" width="60" height="30" rx="7" fill="#fff" stroke="#CA6F1E" stroke-width="2"/>
+      <circle cx="37" cy="95" r="4" fill="#CA6F1E"/><rect x="46" y="92" width="28" height="4" rx="2" fill="#e5e7eb"/><rect x="46" y="99" width="20" height="4" rx="2" fill="#eef2f7"/>
+      <rect x="110" y="80" width="60" height="30" rx="7" fill="#fff" stroke="#B7950B" stroke-width="2"/>
+      <circle cx="125" cy="95" r="4" fill="#B7950B"/><rect x="134" y="92" width="28" height="4" rx="2" fill="#e5e7eb"/><rect x="134" y="99" width="20" height="4" rx="2" fill="#eef2f7"/>
+      <rect x="198" y="80" width="60" height="30" rx="7" fill="#fff" stroke="#1E8449" stroke-width="2"/>
+      <circle cx="213" cy="95" r="4" fill="#1E8449"/><rect x="222" y="92" width="28" height="4" rx="2" fill="#e5e7eb"/><rect x="222" y="99" width="20" height="4" rx="2" fill="#eef2f7"/>
+      <!-- growing plant beside it -->
+      <g transform="translate(244,108)">
+        <rect x="6" y="28" width="22" height="14" rx="3" fill="#C97B3C"/>
+        <path d="M17 28 C9 22 6 12 8 5 C16 8 21 18 17 28Z" fill="#27AE60"/>
+        <path d="M17 26 C25 20 28 11 26 4 C18 7 13 17 17 26Z" fill="#2ECC71"/>
+      </g>
+    </svg>
+    <h2>Noch keine verwalteten Dienste</h2>
+    <p>Legen Sie Ihren ersten Standort an oder übernehmen Sie einen Mandanten. Jeder Dienst erscheint hier als eigene Karte mit Ampel-Status und Bearbeitungsstand — Ihr Träger-Baum wächst mit.</p>
+    <button class="btn">+ Ersten Standort anlegen</button>
+    <div><span class="grow-note">🌱 Ihr Portfolio wächst mit jedem Standort</span></div>
+  </div>
+</div>
+</body>
+</html>

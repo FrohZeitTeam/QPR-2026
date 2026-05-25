@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — So funktioniert's (Layout-Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --petrol-100:#D6EAF5;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;}
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;font-size:.78rem;text-align:center;padding:6px 12px;border-bottom:1px solid #FDE68A;}
+  .page{margin-top:30px;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  .label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cta);margin-bottom:.6rem;}
+  h1{font-size:2.3rem;font-weight:800;letter-spacing:-.02em;color:var(--petrol-900);margin:0 0 1rem;}
+  h2{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;color:var(--petrol-900);margin:0 0 .5rem;}
+  .lead{font-size:1.1rem;color:var(--muted);line-height:1.7;max-width:54ch;margin:0;}
+
+  /* Hero */
+  .hero{background:var(--petrol-050);padding:3.5rem 0 4rem;}
+
+  /* 3-Schritt-Tour mit verbindender Linie */
+  .tour{padding:4rem 0 3rem;}
+  .tour .center{text-align:center;margin-bottom:3rem;}
+  .steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+  .steps::before{content:"";position:absolute;top:38px;left:14%;right:14%;height:3px;
+    background:linear-gradient(90deg,var(--petrol-700),var(--cta),var(--a));border-radius:2px;z-index:0;}
+  .step{position:relative;z-index:1;text-align:center;}
+  .step .icon{width:76px;height:76px;border-radius:22px;margin:0 auto 1.1rem;
+    background:#fff;border:3px solid var(--petrol-100);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 20px rgba(26,82,118,.10);position:relative;}
+  .step .icon .num{position:absolute;top:-10px;right:-10px;width:30px;height:30px;border-radius:50%;
+    background:var(--petrol-700);color:#fff;font-size:.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+  .step h3{font-size:1.15rem;margin:0 0 .35rem;color:var(--petrol-900);}
+  .step .time{display:inline-block;font-size:.78rem;font-weight:600;color:var(--muted);background:#f3f4f6;border-radius:999px;padding:2px 10px;margin-bottom:.65rem;}
+  .step p{font-size:.92rem;color:var(--muted);line-height:1.6;margin:0;max-width:30ch;margin-inline:auto;}
+
+  /* Screenshot-Slideshow Platzhalter statt Video */
+  .demo{background:#fff;padding:1rem 0 3.5rem;}
+  .slideshow{border-radius:18px;background:linear-gradient(180deg,var(--petrol-050),#fff);border:1px solid var(--line);
+    padding:1.6rem;box-shadow:0 16px 48px rgba(26,82,118,.12);}
+  .ss-frame{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;}
+  .ss-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#f3f4f6;border-bottom:1px solid var(--line);}
+  .ss-bar i{width:11px;height:11px;border-radius:50%;display:inline-block;}
+  .ss-bar i:nth-child(1){background:#f87171;} .ss-bar i:nth-child(2){background:#fbbf24;} .ss-bar i:nth-child(3){background:#34d399;}
+  .ss-bar .url{margin-left:10px;font-size:.74rem;color:#9ca3af;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 12px;}
+  .ss-body{padding:22px;min-height:230px;}
+  .skl{background:#e9eef4;border-radius:6px;height:12px;display:block;}
+  .ss-app{display:grid;grid-template-columns:160px 1fr;gap:18px;}
+  .ss-side{background:var(--petrol-050);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:11px;}
+  .ss-side .row{display:flex;align-items:center;gap:8px;}
+  .ss-side .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+  .ss-main{display:flex;flex-direction:column;gap:13px;}
+  .ss-card{border:1px solid var(--line);border-radius:9px;padding:13px;display:flex;flex-direction:column;gap:9px;}
+  .ringbar{height:10px;border-radius:5px;background:#eef2f7;overflow:hidden;}
+  .ringbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),#27ae60);}
+  /* Slideshow Dots + Caption */
+  .ss-foot{display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;}
+  .ss-caption{font-size:.85rem;color:var(--muted);}
+  .ss-caption b{color:var(--petrol-700);}
+  .ss-dots{display:flex;gap:8px;}
+  .ss-dots span{width:9px;height:9px;border-radius:50%;background:#cbd5e1;}
+  .ss-dots span.on{background:var(--cta);width:26px;border-radius:5px;}
+  .fade{animation:fadeframe 1.4s ease both;}
+  @keyframes fadeframe{from{opacity:.5;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  /* Paradigmenwechsel: Rot/Grün-Gegenüberstellung */
+  .para{padding:3.5rem 0 4rem;background:var(--petrol-050);}
+  .para .center{text-align:center;margin-bottom:2.5rem;}
+  .compare{display:grid;grid-template-columns:1fr 56px 1fr;gap:0;align-items:stretch;}
+  .col{background:#fff;border-radius:16px;padding:1.7rem;border:1px solid var(--line);}
+  .col.before{border-top:5px solid var(--d);}
+  .col.after{border-top:5px solid var(--a);}
+  .col .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 11px;border-radius:999px;margin-bottom:.9rem;}
+  .col.before .tag{background:#FBEAE8;color:var(--d);}
+  .col.after .tag{background:#E9F7EF;color:var(--a);}
+  .col h3{font-size:1.05rem;margin:0 0 1rem;color:var(--petrol-900);}
+  .col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.8rem;}
+  .col li{display:flex;gap:.6rem;font-size:.92rem;color:var(--ink);line-height:1.45;}
+  .col li .mk{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;margin-top:1px;}
+  .col.before .mk{background:var(--d);} .col.after .mk{background:var(--a);}
+  .arrow{display:flex;align-items:center;justify-content:center;}
+  .arrow span{width:42px;height:42px;border-radius:50%;background:var(--petrol-700);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 4px 14px rgba(26,82,118,.3);}
+  .para-note{margin:2rem auto 0;max-width:640px;text-align:center;background:#fff;border:1px dashed #aed6f1;border-radius:14px;padding:1.1rem 1.4rem;font-size:.94rem;color:var(--muted);}
+
+  /* CTA (Marketing-Look: Wellen-Übergang + Petrol-Verlauf) */
+  .wave{background:#fff;line-height:0;} .wave svg{display:block;width:100%;height:110px;margin-bottom:-1px;}
+  .cta{background:linear-gradient(180deg,var(--petrol-700),var(--petrol-900));color:#fff;padding:4rem 0 4.5rem;text-align:center;}
+  .cta h2{color:#fff;margin-bottom:1rem;}
+  .cta p{color:rgba(255,255,255,.85);max-width:52ch;margin:0 auto 1.6rem;font-size:1.05rem;line-height:1.7;}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 20px;margin-bottom:1.6rem;font-size:.92rem;font-weight:600;}
+  .pill .pulse{width:9px;height:9px;border-radius:50%;background:#FCD34D;animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--cta);color:#fff;padding:16px 32px;border-radius:12px;font-size:1.1rem;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+  .cta small{display:block;margin-top:1rem;font-size:.85rem;color:rgba(255,255,255,.65);}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. (Keine echte Live-Seite.)</div>
+<div class="page">
+
+  <!-- Hero -->
+  <section class="hero"><div class="wrap">
+    <span class="label">Wie es funktioniert</span>
+    <h1>In 3 Schritten zur prüffertigen Mappe</h1>
+    <p class="lead">QPR-2026 ist kein Handbuch — es ist ein strukturiertes Werkzeug, das Ihren ambulanten Pflegedienst Schritt für Schritt auf den Medizinischen Dienst vorbereitet. Vom ersten Login bis zur fertigen Prüfungsmappe.</p>
+  </div></section>
+
+  <!-- 3-Schritt-Tour, visuell mit Icons + verbindender Linie -->
+  <section class="tour"><div class="wrap">
+    <div class="center"><span class="label">In 3 Schritten</span><h2>Ihr Weg — auf einen Blick</h2></div>
+    <div class="steps">
+      <div class="step">
+        <div class="icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A5276" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="num">1</span>
+        </div>
+        <h3>Readiness-Check ausfüllen</h3>
+        <span class="time">ca. 10–15 Min.</span>
+        <p>Strukturierter Fragebogen zu Ihren Qualitätsbereichen. QPR-2026 wertet automatisch aus und zeigt die Ampel — ohne Ratespiel.</p>
+      </div>
+      <div class="step">
+        <div class="icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2471A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13l2 2 4-4"/></svg>
+          <span class="num">2</span>
+        </div>
+        <h3>Lücken schließen</h3>
+        <span class="time">laufend</span>
+        <p>Dokumente hochladen, Fehlendes per Klick generieren und anpassen. Ihr Ereignisprotokoll pflegen Sie laufend im System.</p>
+      </div>
+      <div class="step">
+        <div class="icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9l8 5z"/><path d="M9 13l2 2 4-4"/></svg>
+          <span class="num">3</span>
+        </div>
+        <h3>Prüfungsmappe exportieren</h3>
+        <span class="time">1 Klick</span>
+        <p>Ein Klick — ein prüffertiges ZIP-Paket, strukturiert nach QPR-Anforderungen. Kein Papierchaos, kein Ordner-Suchen am Vorabend.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Screenshot-Slideshow statt fragilem Video -->
+  <section class="demo"><div class="wrap">
+    <div class="center" style="text-align:center;margin-bottom:1.75rem;">
+      <span class="label">Demo</span><h2>QPR-2026 im Überblick</h2>
+      <p class="lead" style="margin-inline:auto;">Statt eines Videos: eine geführte Screenshot-Tour durch die drei Schritte. (Platzhalter-Frames)</p>
+    </div>
+    <div class="slideshow">
+      <div class="ss-frame fade">
+        <div class="ss-bar"><i></i><i></i><i></i><span class="url">app.qpr-2026.de/readiness</span></div>
+        <div class="ss-body">
+          <div class="ss-app">
+            <div class="ss-side">
+              <span class="skl" style="width:70%;height:14px;background:#cdd9e6;"></span>
+              <div class="row"><span class="dot" style="background:var(--a)"></span><span class="skl" style="width:78%"></span></div>
+              <div class="row"><span class="dot" style="background:var(--b)"></span><span class="skl" style="width:64%"></span></div>
+              <div class="row"><span class="dot" style="background:var(--c)"></span><span class="skl" style="width:72%"></span></div>
+              <div class="row"><span class="dot" style="background:#dfe5ec"></span><span class="skl" style="width:55%"></span></div>
+              <div class="row"><span class="dot" style="background:#dfe5ec"></span><span class="skl" style="width:60%"></span></div>
+            </div>
+            <div class="ss-main">
+              <div class="ss-card">
+                <span class="skl" style="width:50%;height:14px;background:#cdd9e6;"></span>
+                <div class="ringbar"><i style="width:62%"></i></div>
+                <span class="skl" style="width:35%;height:10px;"></span>
+              </div>
+              <div class="ss-card">
+                <span class="skl" style="width:80%"></span>
+                <span class="skl" style="width:65%"></span>
+                <span class="skl" style="width:72%"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-foot">
+        <div class="ss-caption"><b>Schritt 1 von 3:</b> Readiness-Check mit Live-Ampel-Auswertung.</div>
+        <div class="ss-dots"><span class="on"></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Paradigmenwechsel: klare Rot/Grün-Gegenüberstellung -->
+  <section class="para"><div class="wrap">
+    <div class="center"><span class="label">Hintergrund</span><h2>Der Paradigmenwechsel: Was sich wirklich ändert</h2></div>
+    <div class="compare">
+      <div class="col before">
+        <span class="tag">Bisher</span>
+        <h3>Doku-Vollständigkeit</h3>
+        <ul>
+          <li><span class="mk">✗</span> Schulnoten 1–5 als Gesamtbewertung</li>
+          <li><span class="mk">✗</span> Fokus auf vollständige Pflegedokumentation</li>
+          <li><span class="mk">✗</span> Dicke Akten = gute Bewertung</li>
+          <li><span class="mk">✗</span> Bewertung wenig transparent</li>
+        </ul>
+      </div>
+      <div class="arrow"><span>→</span></div>
+      <div class="col after">
+        <span class="tag">Ab 1.7.2026</span>
+        <h3>Ergebnisqualität</h3>
+        <ul>
+          <li><span class="mk">✓</span> A/B/C/D-Bewertung je Qualitätsbereich</li>
+          <li><span class="mk">✓</span> Fokus auf tatsächliche Outcomes bei Pflegebedürftigen</li>
+          <li><span class="mk">✓</span> Risikomanagement &amp; Beschwerdebearbeitung zentral</li>
+          <li><span class="mk">✓</span> Klare Kriterien — nachvollziehbar für Dienste</li>
+        </ul>
+      </div>
+    </div>
+    <div class="para-note">QPR-2026 übersetzt diese neuen Anforderungen direkt in Ihren Arbeitsalltag — damit Sie wissen, worauf es wirklich ankommt.</div>
+  </div></section>
+
+  <!-- CTA -->
+  <div class="wave"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,40 C320,120 560,0 760,40 C1000,88 1200,120 1440,56 L1440,130 L0,130 Z" fill="#0E3A4F" opacity="0.35"/><path d="M0,70 C300,20 520,110 760,80 C1010,48 1230,10 1440,80 L1440,130 L0,130 Z" fill="#1A5276"/></svg></div>
+  <section class="cta"><div class="wrap">
+    <div class="pill"><span class="pulse"></span> Noch 37 Tage bis zum 1. Juli 2026</div>
+    <h2>Bereit? In 15 Minuten wissen Sie, wo Sie stehen.</h2>
+    <p>Der Readiness-Check ist kostenlos und erfordert keine Registrierung. Starten Sie jetzt — vor dem 1. Juli 2026.</p>
+    <a class="btn" href="#">Jetzt kostenlos prüfen — in 15 Minuten</a>
+    <small>14 Tage kostenlos testen — voller Funktionsumfang, keine Kreditkarte. Danach 80 € netto/Monat.</small>
+  </div></section>
+
+</div>
+</body>
+</html>

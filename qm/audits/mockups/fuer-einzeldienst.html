@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Für einzelne Dienste · Mockup</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --petrol-100:#D6EAF8;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:var(--font);color:var(--ink);background:#f3f4f6;-webkit-font-smoothing:antialiased;}
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;
+    font-size:.78rem;text-align:center;padding:6px 12px;border-bottom:1px solid #FDE68A;}
+  .page{margin-top:30px;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 28px;}
+  .wrap-wide{max-width:1080px;margin:0 auto;padding:0 28px;}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cta);}
+  .section-h{font-size:1.7rem;font-weight:800;color:var(--petrol-900);letter-spacing:-.02em;}
+
+  /* HERO petrol-050, single column, friendly */
+  .hero{background:var(--petrol-050);padding:3.5rem 0 3rem;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;top:0;right:0;width:42%;height:100%;
+    background:linear-gradient(135deg,var(--petrol-050) 0%,var(--petrol-100) 100%);border-radius:0 0 0 110px;}
+  .hero .wrap{position:relative;z-index:1;}
+  .hero .ico{width:58px;height:58px;border-radius:15px;background:#fff;border:1px solid var(--petrol-100);display:grid;place-items:center;margin-bottom:16px;}
+  .hero h1{font-size:2.1rem;font-weight:800;color:var(--petrol-900);letter-spacing:-.02em;margin:8px 0 12px;line-height:1.2;}
+  .hero p{font-size:1.08rem;color:var(--muted);line-height:1.7;max-width:56ch;}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;}
+  .btn-primary{background:var(--cta);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px;
+    box-shadow:0 4px 14px rgba(36,113,163,.28);display:inline-flex;align-items:center;gap:8px;}
+  .btn-link{color:var(--petrol-700);text-decoration:none;font-weight:600;padding:14px 12px;}
+
+  /* TIMELINE — die zentrale, eigene Identität dieser Seite */
+  .timeline-sec{padding:4rem 0 4rem;}
+  .timeline-sec .head{text-align:center;margin-bottom:2.8rem;}
+  .timeline{position:relative;padding-left:62px;}
+  .timeline::before{content:"";position:absolute;left:23px;top:8px;bottom:30px;width:3px;
+    background:linear-gradient(180deg,var(--cta) 0%,var(--a) 100%);border-radius:2px;}
+  .step{position:relative;margin-bottom:30px;}
+  .step .node{position:absolute;left:-62px;top:-2px;width:48px;height:48px;border-radius:14px;
+    display:grid;place-items:center;background:#fff;border:2px solid var(--petrol-100);box-shadow:0 3px 10px rgba(26,82,118,.08);}
+  .step .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;}
+  .step .num{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--cta);text-transform:uppercase;}
+  .step h3{font-size:1.12rem;font-weight:800;color:var(--petrol-900);margin:3px 0 6px;}
+  .step p{font-size:.94rem;color:var(--muted);line-height:1.6;}
+  .step .pill{display:inline-block;margin-top:9px;font-size:.74rem;font-weight:700;background:var(--petrol-050);color:var(--petrol-700);border-radius:7px;padding:3px 10px;}
+
+  /* Ampel result inline */
+  .ampel-row{display:flex;gap:8px;margin-top:10px;}
+  .ampel-row .a-chip{font-size:.74rem;font-weight:800;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;}
+  .ac-a{background:#E9F7EF;color:var(--a);} .ac-b{background:#FEF9E7;color:var(--b);}
+  .ac-c{background:#FDF0E6;color:var(--c);} .ac-d{background:#FDECEA;color:var(--d);}
+
+  /* gap list skeleton */
+  .gaplist{margin-top:10px;display:flex;flex-direction:column;gap:7px;}
+  .gaprow{display:flex;align-items:center;gap:10px;}
+  .gaprow .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+  .gaprow .skl{height:9px;border-radius:5px;background:#e9eef4;}
+
+  /* zip preview */
+  .zipbox{margin-top:10px;border:1px dashed #aed6f1;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;background:var(--petrol-050);}
+  .zipbox .fn{font-size:.82rem;color:var(--petrol-900);font-weight:600;}
+  .zipbox .sz{font-size:.72rem;color:var(--muted);margin-left:auto;}
+
+  /* BENEFITS single column */
+  .benefits{padding:3.5rem 0;background:#fff;border-top:1px solid var(--line);}
+  .benefits .head{text-align:center;margin-bottom:2.2rem;}
+  .blist{display:flex;flex-direction:column;gap:14px;}
+  .brow{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:18px 22px;align-items:flex-start;}
+  .brow .ic{width:42px;height:42px;border-radius:11px;background:#E9F7EF;display:grid;place-items:center;flex:0 0 auto;}
+  .brow h3{font-size:1.02rem;font-weight:800;color:var(--petrol-900);margin-bottom:4px;}
+  .brow p{font-size:.92rem;color:var(--muted);line-height:1.55;}
+
+  .wave{background:#fff;line-height:0;}
+  .wave svg{display:block;width:100%;height:clamp(70px,9vw,120px);margin-bottom:-1px;}
+
+  /* CTA */
+  .cta{background:linear-gradient(180deg,var(--petrol-700) 0%,var(--petrol-900) 100%);color:#fff;padding:4rem 0 4.5rem;text-align:center;}
+  .cta .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:8px 18px;font-size:.9rem;font-weight:600;margin-bottom:22px;}
+  .cta h2{font-size:1.9rem;font-weight:800;max-width:24ch;margin:0 auto 16px;letter-spacing:-.02em;}
+  .cta p{color:rgba(255,255,255,.85);max-width:52ch;margin:0 auto 26px;line-height:1.7;}
+  .cta .dot{width:9px;height:9px;border-radius:50%;background:#FCD34D;display:inline-block;}
+  .cta small{display:block;margin-top:16px;color:rgba(255,255,255,.65);font-size:.84rem;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. Nicht die echte Live-Seite.</div>
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="ico" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <path d="M8 22 L24 9 L40 22" stroke="#1A5276" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 21 V39 H36 V21" stroke="#1A5276" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 27 v4 a4 4 0 0 0 8 0 v-4" stroke="#2471A3" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="34" cy="33.5" r="2.4" fill="#fff" stroke="#2471A3" stroke-width="2.2"/>
+          <path d="M28 35 v1.5 a3 3 0 0 0 6 0 v-1.5" stroke="#2471A3" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="eyebrow">Für einzelne Dienste</span>
+      <h1>Prüfungsfähig — auch ohne eigene QM-Abteilung.</h1>
+      <p>Vom kleinen ambulanten Pflege- oder Betreuungsdienst bis zur Sozialstation: QPR-2026 führt Sie in wenigen Stunden durch die Vorbereitung auf die neue MD-Qualitätsprüfung — ohne QM-Vorwissen, ohne externe Berater.</p>
+      <div class="ctas">
+        <a href="#" class="btn-primary">Kostenlos prüfen — in 15 Minuten</a>
+        <a href="#" class="btn-link">Preise ansehen →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline-sec">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">So läuft's ab</span>
+        <h2 class="section-h">In wenigen Stunden prüffertig</h2>
+      </div>
+
+      <div class="timeline">
+
+        <div class="step">
+          <div class="node"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="#2471A3" stroke-width="2"/><path d="M12 9v4l3 2" stroke="#2471A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3h6" stroke="#2471A3" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="card">
+            <div class="num">Schritt 1</div>
+            <h3>15-Minuten-Check</h3>
+            <p>Beantworten Sie geführte Fragen je Qualitätsbereich — in einfacher Sprache, ohne Fachjargon. Antworten speichern sich automatisch.</p>
+            <span class="pill">⏱ ca. 15 Minuten</span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="node"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="8" r="3" fill="#1E8449"/><circle cx="12" cy="8" r="3" fill="#B7950B"/><circle cx="17" cy="8" r="3" fill="#A93226"/><path d="M4 16h16" stroke="#1A5276" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="card">
+            <div class="num">Schritt 2</div>
+            <h3>Ampel-Ergebnis</h3>
+            <p>QPR-2026 zeigt sofort per A/B/C/D-Ampel, wo Sie pro Qualitätsbereich stehen — grün heißt sicher, rot heißt Handlungsbedarf.</p>
+            <div class="ampel-row" aria-hidden="true">
+              <span class="a-chip ac-a">A</span><span class="a-chip ac-a">A</span><span class="a-chip ac-b">B</span><span class="a-chip ac-c">C</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="node"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#1A5276" stroke-width="2"/><path d="M8 9h8M8 13h6M8 17h4" stroke="#CA6F1E" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="card">
+            <div class="num">Schritt 3</div>
+            <h3>Lückenliste</h3>
+            <p>Eine klare Liste zeigt jede offene Lücke — sortiert nach Dringlichkeit. Platzhalter-Punkte:</p>
+            <div class="gaplist" aria-hidden="true">
+              <div class="gaprow"><span class="dot" style="background:var(--c)"></span><span class="skl" style="width:62%"></span></div>
+              <div class="gaprow"><span class="dot" style="background:var(--b)"></span><span class="skl" style="width:48%"></span></div>
+              <div class="gaprow"><span class="dot" style="background:var(--b)"></span><span class="skl" style="width:54%"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="node"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="#1A5276" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="#1A5276" stroke-width="2" stroke-linejoin="round"/><path d="M12 11v6M9 14l3 3 3-3" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="card">
+            <div class="num">Schritt 4</div>
+            <h3>Vorlagen-Generator</h3>
+            <p>Zu jeder Lücke gibt es eine fachlich geprüfte Vorlage — Sie füllen aus statt von Null zu formulieren.</p>
+            <span class="pill">📄 fertige Vorlage je Lücke</span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="node" style="border-color:#BFE3CD;background:#E9F7EF;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17 19 7" stroke="#1E8449" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="card" style="border-color:#BFE3CD;background:linear-gradient(180deg,#fff,#F2FBF6);">
+            <div class="num" style="color:var(--a)">Ziel erreicht</div>
+            <h3>ZIP-Export — die prüffertige Mappe</h3>
+            <p>Am Ende laden Sie eine sortierte ZIP-Mappe mit Deckblatt und Inhaltsverzeichnis herunter — genau so, wie der MD sie erwartet.</p>
+            <div class="zipbox" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#1A5276" stroke-width="2"/><path d="M10 3v3h4V3M11 9h2v2h-2zM11 12h2v2h-2z" stroke="#CA6F1E" stroke-width="1.6"/></svg>
+              <span class="fn">Pruefmappe_QPR-2026_Platzhalter.zip</span>
+              <span class="sz">~ 14 Dateien</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS single column -->
+  <section class="benefits">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Konkret für Sie gemacht</span>
+        <h2 class="section-h">Warum kleine Dienste QPR-2026 nutzen</h2>
+      </div>
+      <div class="blist">
+        <div class="brow">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1E8449" stroke-width="2"/><path d="M12 8v4l3 2" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h3>Ampel-Check in 15 Minuten</h3><p>Geführte Fragen je Qualitätsbereich — QPR-2026 zeigt sofort per A/B/C/D-Ampel, wo Sie stehen und was fehlt.</p></div>
+        </div>
+        <div class="brow">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="#1E8449" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 16h4" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h3>Fertige Vorlagen statt leeres Blatt</h3><p>Zu jeder Lücke eine passende, fachlich geprüfte Vorlage — ausfüllen statt von Null formulieren.</p></div>
+        </div>
+        <div class="brow">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#1E8449" stroke-width="2"/><path d="M8 8h8M8 12h6M8 16h4" stroke="#1E8449" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div><h3>Prüffertige Mappe per Klick</h3><p>Sortierte ZIP-Mappe mit Deckblatt und Inhaltsverzeichnis — genau so, wie der MD sie erwartet.</p></div>
+        </div>
+        <div class="brow">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1E8449" stroke-width="2"/><path d="M12 7v10M9.5 9.5c0-1.1 1.1-1.8 2.5-1.8s2.5.7 2.5 1.8-1 1.6-2.5 1.8-2.5.9-2.5 2 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7" stroke="#1E8449" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <div><h3>Bezahlbar für einen Standort</h3><p>Voller Funktionsumfang ab 80 € netto/Monat. 14 Tage kostenlos testen, keine Kreditkarte, monatlich kündbar.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+      <path d="M0,40 C320,120 560,0 760,40 C1000,88 1200,120 1440,56 L1440,130 L0,130 Z" fill="#0E3A4F" opacity="0.35"></path>
+      <path d="M0,70 C300,20 520,110 760,80 C1010,48 1230,10 1440,80 L1440,130 L0,130 Z" fill="#1A5276"></path>
+    </svg>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <span class="pill"><span class="dot"></span> Noch 37 Tage bis zum 1. Juli 2026</span>
+      <h2>In 15 Minuten wissen Sie, wo Ihr Dienst steht.</h2>
+      <p>Der Readiness-Check ist kostenlos und erfordert keine Registrierung. Starten Sie jetzt — vor dem 1. Juli 2026.</p>
+      <div><a href="#" class="btn-primary" style="font-size:1.05rem;padding:16px 30px;">Jetzt kostenlos prüfen</a></div>
+      <small>14 Tage kostenlos testen — voller Funktionsumfang, keine Kreditkarte. Danach 80 € netto/Monat.</small>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

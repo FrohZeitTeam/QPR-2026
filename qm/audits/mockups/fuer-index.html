@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Für wen (Segment-Übersicht) · Mockup</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --petrol-100:#D6EAF8;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:var(--font);color:var(--ink);background:#f3f4f6;-webkit-font-smoothing:antialiased;}
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;
+    font-size:.78rem;text-align:center;padding:6px 12px;border-bottom:1px solid #FDE68A;}
+  .page{margin-top:30px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  /* mini header */
+  .topbar{background:#fff;border-bottom:1px solid var(--line);}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.05rem;color:var(--petrol-900);letter-spacing:-.01em;}
+  .brand i{font-style:normal;color:var(--cta);}
+  .logo{width:34px;height:34px;border-radius:9px;background:var(--petrol-700);position:relative;flex:0 0 auto;}
+  .logo span{position:absolute;width:11px;height:11px;border-radius:3px;}
+  .logo span:nth-child(1){left:5px;top:5px;background:#2ECC71;}
+  .logo span:nth-child(2){right:5px;top:5px;background:#F4C20D;}
+  .logo span:nth-child(3){left:5px;bottom:5px;background:#E67E22;}
+  .logo span:nth-child(4){right:5px;bottom:5px;background:#E74C3C;}
+  .nav{display:flex;gap:24px;font-size:.9rem;color:var(--muted);}
+  .nav a{color:var(--muted);text-decoration:none;}
+  .nav a.active{color:var(--petrol-900);font-weight:600;}
+
+  /* hero */
+  .hero{background:var(--petrol-050);padding:3.5rem 0 2.5rem;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;top:0;right:0;width:46%;height:100%;
+    background:linear-gradient(135deg,var(--petrol-050) 0%,var(--petrol-100) 100%);border-radius:0 0 0 120px;z-index:0;}
+  .hero .wrap{position:relative;z-index:1;}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--cta);background:#fff;border:1px solid var(--petrol-100);border-radius:999px;padding:5px 13px;}
+  .hero h1{font-size:2.1rem;font-weight:800;color:var(--petrol-900);letter-spacing:-.02em;margin:16px 0 12px;}
+  .hero p{font-size:1.1rem;color:var(--muted);max-width:58ch;line-height:1.7;}
+
+  /* segment cards */
+  .cards{padding:3rem 0 1.5rem;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;}
+  .seg{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);
+    border-radius:18px;padding:30px 26px;text-decoration:none;color:inherit;transition:.18s;}
+  .seg:hover{border-color:var(--cta);box-shadow:0 10px 30px rgba(26,82,118,.12);transform:translateY(-3px);}
+  .seg .ico{width:60px;height:60px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;}
+  .seg.einzel .ico{background:var(--petrol-050);}
+  .seg.traeger .ico{background:#E9F7EF;}
+  .seg.berater .ico{background:#FEF9E7;}
+  .seg h3{font-size:1.25rem;font-weight:800;color:var(--petrol-900);margin-bottom:10px;letter-spacing:-.01em;}
+  .seg p{font-size:.94rem;color:var(--muted);line-height:1.65;flex:1;}
+  .seg .more{margin-top:20px;font-size:.94rem;font-weight:700;color:var(--cta);display:inline-flex;align-items:center;gap:6px;}
+  .seg.popular{border-color:var(--cta);box-shadow:0 8px 28px rgba(36,113,163,.14);}
+  .badge-pop{position:absolute;top:-13px;left:26px;background:var(--cta);color:#fff;font-size:.72rem;
+    font-weight:700;letter-spacing:.03em;padding:5px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(36,113,163,.3);}
+  .tagline{display:inline-block;margin-bottom:14px;font-size:.74rem;font-weight:700;border-radius:6px;padding:3px 9px;}
+  .seg.einzel .tagline{background:var(--petrol-050);color:var(--petrol-700);}
+  .seg.traeger .tagline{background:#E9F7EF;color:var(--a);}
+  .seg.berater .tagline{background:#FEF9E7;color:var(--b);}
+
+  /* reassurance strip */
+  .strip{padding:1rem 0 3.5rem;}
+  .strip .inner{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 36px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 28px;}
+  .strip .pt{display:flex;align-items:center;gap:9px;font-size:.9rem;color:#374151;}
+  .strip .ck{width:20px;height:20px;border-radius:50%;background:#E9F7EF;display:grid;place-items:center;flex:0 0 auto;}
+
+  /* growth motif footer note */
+  .grow{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 0 4rem;color:var(--muted);font-size:.9rem;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. Nicht die echte Live-Seite.</div>
+<div class="page">
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand"><span class="logo"><span></span><span></span><span></span><span></span></span> QPR<i>-2026</i></div>
+      <nav class="nav">
+        <a href="#">Funktionen</a>
+        <a href="#" class="active">Für wen</a>
+        <a href="#">Preise</a>
+        <a href="#">So funktioniert's</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Für wen</span>
+      <h1>QPR-2026 passt zu Ihrem Dienst</h1>
+      <p>Ob einzelner Dienst, Träger mit vielen Standorten oder QM-Beratung — wählen Sie Ihr Segment und sehen Sie, wie QPR-2026 Sie konkret auf die MD-Qualitätsprüfung vorbereitet.</p>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="wrap">
+      <div class="grid">
+
+        <!-- Einzeldienst: Haus + Stethoskop -->
+        <a href="#" class="seg einzel">
+          <div class="ico" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+              <path d="M8 22 L24 9 L40 22" stroke="#1A5276" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 21 V39 H36 V21" stroke="#1A5276" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Stethoskop im Haus -->
+              <path d="M20 27 v4 a4 4 0 0 0 8 0 v-4" stroke="#2471A3" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M28 35 v1.5 a3 3 0 0 0 6 0 v-1.5" stroke="#2471A3" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="34" cy="33.5" r="2.6" fill="#fff" stroke="#2471A3" stroke-width="2.2"/>
+              <circle cx="20" cy="27" r="1.6" fill="#1A5276"/>
+              <circle cx="28" cy="27" r="1.6" fill="#1A5276"/>
+            </svg>
+          </div>
+          <span class="tagline">In wenigen Stunden prüffertig</span>
+          <h3>Einzelne Dienste</h3>
+          <p>Vom kleinen ambulanten Pflege- oder Betreuungsdienst bis zur Sozialstation — prüfungsfähig ohne QM-Vorwissen und ohne externe Berater.</p>
+          <span class="more">Mehr erfahren <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#2471A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+
+        <!-- Träger: Netzwerk / Gebäude — als "beliebt" hervorgehoben -->
+        <a href="#" class="seg traeger popular">
+          <span class="badge-pop">Beliebt bei Verbünden</span>
+          <div class="ico" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+              <!-- zentrale Dachorganisation -->
+              <circle cx="24" cy="11" r="5" fill="#1E8449"/>
+              <!-- drei Standorte -->
+              <rect x="6" y="30" width="11" height="11" rx="1.5" stroke="#1A5276" stroke-width="2.4"/>
+              <rect x="18.5" y="30" width="11" height="11" rx="1.5" stroke="#1A5276" stroke-width="2.4"/>
+              <rect x="31" y="30" width="11" height="11" rx="1.5" stroke="#1A5276" stroke-width="2.4"/>
+              <!-- Verbindungslinien Netzwerk -->
+              <path d="M24 16 L11.5 30 M24 16 L24 30 M24 16 L36.5 30" stroke="#2471A3" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="11.5" cy="35.5" r="1.6" fill="#1A5276"/>
+              <circle cx="24" cy="35.5" r="1.6" fill="#1A5276"/>
+              <circle cx="36.5" cy="35.5" r="1.6" fill="#1A5276"/>
+            </svg>
+          </div>
+          <span class="tagline">Alle Standorte auf einem Stand</span>
+          <h3>Träger &amp; Verbünde</h3>
+          <p>Mehrere Standorte zentral vorbereiten — ein Login, alle Mandanten im Blick, einheitlicher Stand statt Insellösungen.</p>
+          <span class="more">Mehr erfahren <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#2471A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+
+        <!-- Berater: Handschlag -->
+        <a href="#" class="seg berater">
+          <div class="ico" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+              <path d="M4 20 l6-3 7 5 4-1 5 4" stroke="#B7950B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M44 20 l-6-3-6 4" stroke="#B7950B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 24 l4 3.5 a2.4 2.4 0 0 0 3.4-3.4" stroke="#1A5276" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24.5 27.6 l2.8 2.5 a2.2 2.2 0 0 0 3.1-3.1" stroke="#1A5276" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 17 l0 9 M38 17 l0 9" stroke="#1A5276" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="tagline">Mehr Mandanten in gleicher Zeit</span>
+          <h3>Berater &amp; Agenturen</h3>
+          <p>Betreuen Sie Mandanten unter einem Zugang — QPR-2026 als Lieferwerkzeug, mit dem Sie mehr Häuser prüfungssicher machen.</p>
+          <span class="more">Mehr erfahren <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#2471A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <div class="inner">
+        <div class="pt"><span class="ck"><svg width="11" height="11" viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 4" stroke="#1E8449" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span> MD-konform · QPR-Richtlinie 2026</div>
+        <div class="pt"><span class="ck"><svg width="11" height="11" viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 4" stroke="#1E8449" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Hosting in Deutschland · DSGVO-konform</div>
+        <div class="pt"><span class="ck"><svg width="11" height="11" viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 4" stroke="#1E8449" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span> 14 Tage testen · ohne Kreditkarte</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grow">
+    <svg width="40" height="48" viewBox="0 0 60 80" aria-hidden="true"><path d="M22 70h16l-3 8H25z" fill="#1A5276"/><path d="M30 70c-1-18 0-28 3-38" stroke="#1A5276" stroke-width="2"/><path d="M30 36c-10-6-13-15-11-20 7 3 11 10 11 20z" fill="#1E8449"/><path d="M30 36c10-6 13-15 11-20-7 3-11 10-11 20z" fill="#2ECC71"/></svg>
+    QPR-2026 wächst mit Ihnen — vom ersten Standort bis zum ganzen Verbund.
+  </div>
+
+</div>
+</body>
+</html>

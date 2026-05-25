@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Siegel-Verifikation (Layout-Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --petrol-100:#D6EAF5;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+    background:linear-gradient(135deg,var(--petrol-050) 0%, #fff 50%, var(--petrol-050) 100%);min-height:100vh;-webkit-font-smoothing:antialiased;}
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;font-size:.78rem;text-align:center;padding:6px 12px;border-bottom:1px solid #FDE68A;}
+  .page{margin-top:30px;padding:2.5rem 24px 3.5rem;}
+  .statenote{max-width:880px;margin:0 auto 1.6rem;font-size:.82rem;color:var(--muted);text-align:center;}
+  .statenote b{color:var(--petrol-700);}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:880px;margin:0 auto;align-items:start;}
+
+  .card{background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(14,58,79,.12);border:1px solid var(--line);padding:2.2rem 2rem;text-align:center;}
+  .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:1.4rem;}
+  .logo{width:46px;height:46px;border-radius:12px;background:var(--petrol-700);position:relative;flex:0 0 auto;}
+  .logo span{position:absolute;width:16px;height:16px;border-radius:5px;}
+  .logo span:nth-child(1){left:6px;top:6px;background:#2ECC71;}
+  .logo span:nth-child(2){right:6px;top:6px;background:#F4C20D;}
+  .logo span:nth-child(3){left:6px;bottom:6px;background:#E67E22;}
+  .logo span:nth-child(4){right:6px;bottom:6px;background:#E74C3C;}
+  .brand b{font-size:1.1rem;font-weight:700;color:var(--petrol-900);} .brand b i{font-style:normal;color:var(--cta);}
+
+  /* großes Siegel/Badge */
+  .seal{margin:0 auto 1.2rem;position:relative;width:128px;height:128px;}
+  .seal .badge{width:128px;height:128px;}
+  .seal .tick{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+
+  h1{font-size:1.4rem;font-weight:800;margin:0 0 .4rem;color:var(--petrol-900);}
+  .org{font-size:1.05rem;font-weight:700;color:var(--petrol-700);margin:.6rem 0 .2rem;}
+  .desc{font-size:.92rem;color:var(--ink);line-height:1.6;margin:.4rem 0 0;}
+  .meta{display:inline-flex;gap:1.2rem;margin-top:1rem;flex-wrap:wrap;justify-content:center;}
+  .meta div{font-size:.8rem;color:var(--muted);} .meta b{display:block;color:var(--petrol-900);font-size:.92rem;margin-top:2px;}
+  .statebar{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:1rem;}
+  .statebar.ok{background:#E9F7EF;color:var(--a);}
+  .statebar.bad{background:#FBEAE8;color:var(--d);}
+
+  .disclaimer{font-size:.74rem;color:#9ca3af;line-height:1.6;margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem;text-align:left;}
+  .disclaimer strong{color:var(--muted);}
+
+  .ph-skl{display:inline-block;height:11px;border-radius:5px;background:#e9eef4;}
+
+  .invalid-cta{margin-top:1.4rem;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:var(--cta);color:#fff;padding:13px 24px;border-radius:12px;font-size:.98rem;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(36,113,163,.28);}
+  .link{display:inline-block;margin-top:1rem;font-size:.8rem;color:var(--petrol-700);text-decoration:underline;text-underline-offset:2px;font-weight:600;}
+  .foot{font-size:.72rem;color:#9ca3af;margin-top:1rem;}
+
+  /* wachsende Pflanze klein im gültigen Fall (Konsistenz-Motiv) */
+  .grow{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-size:.74rem;font-weight:700;color:var(--a);background:#E9F7EF;border:1px solid #bfe3cd;border-radius:999px;padding:3px 12px;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. (Keine echte Live-Seite.)</div>
+<div class="page">
+  <p class="statenote">Mockup zeigt <b>beide Zustände nebeneinander</b>: links GÜLTIG (grün), rechts UNGÜLTIG (neutral-rot mit CTA). In der echten Seite erscheint nur einer.</p>
+  <div class="two">
+
+    <!-- GÜLTIG -->
+    <div class="card">
+      <div class="brand"><div class="logo"><span></span><span></span><span></span><span></span></div><b>QPR<i>-2026</i></b></div>
+      <div class="statebar ok">● Verifiziert</div>
+      <div class="seal">
+        <svg class="badge" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <path d="M64 6l13 9 16-2 6 15 14 8-4 16 8 14-11 12 1 16-16 4-9 14-15-6-15 6-9-14-16-4 1-16-11-12 8-14-4-16 14-8 6-15 16 2z" fill="#E9F7EF" stroke="#1E8449" stroke-width="2.5"/>
+          <circle cx="64" cy="64" r="38" fill="#fff" stroke="#1E8449" stroke-width="2"/>
+        </svg>
+        <div class="tick">
+          <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#1E8449" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="#1E8449" stroke="#1E8449"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff"/></svg>
+        </div>
+      </div>
+      <h1>Gültiges QM-Prüfsiegel</h1>
+      <div class="org">Pflegedienst Sonnenschein GmbH</div>
+      <p class="desc">hat sich mit QPR-2026 auf die MD-Qualitätsprüfung 2026 (Teil 1a) vorbereitet.</p>
+      <div class="meta">
+        <div>Prüfteil<b>Teil 1a · Pflege</b></div>
+        <div>Stand<b>15.05.2026</b></div>
+      </div>
+      <span class="grow">🌱 Vorbereitung abgeschlossen</span>
+      <p class="disclaimer">Dieses Siegel bestätigt die <strong>Selbst-Vorbereitung</strong> mit QPR-2026 zum angegebenen Stand. Es ist <strong>keine amtliche Bewertung</strong> des Medizinischen Dienstes und trifft keine Aussage über das Ergebnis einer tatsächlichen Prüfung.</p>
+      <p class="foot">QPR-2026 · von Fröhlich Dienste</p>
+    </div>
+
+    <!-- UNGÜLTIG -->
+    <div class="card">
+      <div class="brand"><div class="logo"><span></span><span></span><span></span><span></span></div><b>QPR<i>-2026</i></b></div>
+      <div class="statebar bad">● Nicht verifiziert</div>
+      <div class="seal">
+        <svg class="badge" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <path d="M64 6l13 9 16-2 6 15 14 8-4 16 8 14-11 12 1 16-16 4-9 14-15-6-15 6-9-14-16-4 1-16-11-12 8-14-4-16 14-8 6-15 16 2z" fill="#FBEAE8" stroke="#d9a39c" stroke-width="2.5"/>
+          <circle cx="64" cy="64" r="38" fill="#fff" stroke="#e3c4c0" stroke-width="2"/>
+        </svg>
+        <div class="tick">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#A93226" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+        </div>
+      </div>
+      <h1>Kein gültiges Siegel</h1>
+      <p class="desc" style="color:var(--muted);margin-top:.7rem;">Zu diesem Code liegt kein aktuell gültiges QM-Prüfsiegel vor. Möglicherweise ist der Link abgelaufen oder enthält einen Tippfehler.</p>
+
+      <div class="invalid-cta">
+        <a class="btn" href="#">Selbst eine QPR-Vorbereitung starten →</a>
+      </div>
+      <p class="disclaimer">Ein QM-Prüfsiegel bestätigt lediglich die <strong>Selbst-Vorbereitung</strong> eines Dienstes mit QPR-2026 zu einem bestimmten Stand. Es ist <strong>keine amtliche Bewertung</strong> des Medizinischen Dienstes.</p>
+      <a class="link" href="#">Mehr über QPR-2026 erfahren</a>
+      <p class="foot">QPR-2026 · von Fröhlich Dienste</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

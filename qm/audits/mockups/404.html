@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Seite nicht gefunden (Layout-Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --petrol-100:#D6EAF5;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;min-height:100vh;}
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;font-size:.78rem;text-align:center;padding:6px 12px;border-bottom:1px solid #FDE68A;}
+  .page{margin-top:30px;min-height:calc(100vh - 30px);display:flex;flex-direction:column;}
+  .main{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 24px;
+    background:radial-gradient(ellipse at 50% 0%, var(--petrol-050) 0%, #fff 60%);}
+  .box{max-width:640px;text-align:center;}
+  .illu{margin:0 auto 1.5rem;animation:floaty 5s ease-in-out infinite;transform-origin:center;}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-8px) rotate(1deg);}}
+  .code{font-size:3rem;font-weight:800;color:var(--petrol-700);letter-spacing:.04em;margin:.2rem 0 .4rem;}
+  h1{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;color:var(--petrol-900);margin:0 0 .75rem;}
+  p.lead{font-size:1.06rem;color:var(--muted);line-height:1.7;max-width:46ch;margin:0 auto 2rem;}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-bottom:2.3rem;}
+  .btn{display:inline-flex;align-items:center;gap:.45rem;padding:14px 26px;border-radius:12px;font-size:1rem;font-weight:700;text-decoration:none;transition:.15s;}
+  .btn.primary{background:var(--cta);color:#fff;box-shadow:0 4px 18px rgba(36,113,163,.28);}
+  .btn.primary:hover{background:var(--cta-dark);}
+  .btn.ghost{background:#fff;color:var(--petrol-700);border:1.5px solid var(--petrol-100);}
+  .btn.ghost:hover{background:var(--petrol-050);}
+  .links{border-top:1px solid var(--line);padding-top:1.5rem;display:flex;flex-wrap:wrap;gap:1.2rem 1.6rem;justify-content:center;}
+  .links a{color:var(--petrol-700);text-decoration:none;font-weight:600;font-size:.94rem;}
+  .links a:hover{text-decoration:underline;}
+  .links small{display:block;width:100%;color:#9ca3af;font-size:.78rem;font-weight:400;margin-bottom:.3rem;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. (Keine echte Live-Seite.)</div>
+<div class="page">
+  <div class="main">
+    <div class="box">
+
+      <!-- Große, freundliche 404-Illustration: verlegte Akte/Ordner mit Fragezeichen + großes Ampel-Motiv -->
+      <svg class="illu" width="280" height="220" viewBox="0 0 280 220" fill="none" aria-hidden="true">
+        <!-- Boden-Schatten -->
+        <ellipse cx="140" cy="196" rx="96" ry="13" fill="#1A5276" opacity="0.08"/>
+
+        <!-- großes Ampel-Kachel-Motiv als Aktendeckel-Logo -->
+        <rect x="78" y="58" width="124" height="124" rx="20" fill="#1A5276"/>
+        <rect x="92" y="72" width="44" height="44" rx="10" fill="#2ECC71"/>
+        <rect x="144" y="72" width="44" height="44" rx="10" fill="#F4C20D"/>
+        <rect x="92" y="124" width="44" height="44" rx="10" fill="#E67E22"/>
+        <rect x="144" y="124" width="44" height="44" rx="10" fill="#E74C3C"/>
+
+        <!-- verlegte Akte / Hängemappe, leicht herausragend -->
+        <g transform="rotate(-9 70 150)">
+          <rect x="30" y="120" width="74" height="58" rx="6" fill="#fff" stroke="#1A5276" stroke-width="3"/>
+          <rect x="30" y="120" width="74" height="14" rx="6" fill="#D6EAF5"/>
+          <path d="M40 146h54M40 156h40" stroke="#9bb6c9" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- schwebendes Fragezeichen in einer Sprechblase -->
+        <g transform="rotate(8 222 70)">
+          <circle cx="222" cy="66" r="30" fill="#EBF5FB" stroke="#2471A3" stroke-width="3"/>
+          <path d="M212 56c0-7 5-11 11-11s10 4 10 10c0 7-9 7-9 14" stroke="#2471A3" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="224" cy="82" r="2.6" fill="#2471A3"/>
+        </g>
+
+        <!-- kleine wiegende Pflanze (Konsistenz-Motiv) -->
+        <g transform="translate(196 150)">
+          <path d="M18 40h22l-4 14H22z" fill="#1A5276"/>
+          <path d="M29 40c-1-12 0-18 2-26" stroke="#1A5276" stroke-width="3" stroke-linecap="round"/>
+          <path d="M29 22c-10-5-13-14-11-19 7 3 11 10 11 19z" fill="#27AE60"/>
+          <path d="M29 28c10-5 13-14 11-19-7 3-11 10-11 19z" fill="#2ECC71"/>
+        </g>
+      </svg>
+
+      <div class="code">404</div>
+      <h1>Diese Seite haben wir verlegt</h1>
+      <p class="lead">Die Adresse ist vielleicht veraltet oder enthält einen Tippfehler. Kein Problem — hier finden Sie schnell zurück.</p>
+
+      <div class="btns">
+        <a class="btn primary" href="#">Zur Startseite</a>
+        <a class="btn ghost" href="#">Kostenlos starten →</a>
+      </div>
+
+      <div class="links">
+        <small>Beliebte Seiten</small>
+        <a href="#">Startseite</a>
+        <a href="#">So funktioniert's</a>
+        <a href="#">Preise</a>
+        <a href="#">Für wen</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

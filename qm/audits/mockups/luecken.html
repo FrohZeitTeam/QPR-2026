@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>QPR-2026 — Lückenliste Mockup</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:var(--font);background:#f3f4f6;color:var(--ink);-webkit-font-smoothing:antialiased;}
+  .mock-banner{position:sticky;top:0;z-index:50;background:#FEF3C7;color:#92400E;font-size:.78rem;
+    text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;font-weight:600;}
+  .page{max-width:920px;margin:0 auto;padding:24px;}
+
+  .back{font-size:.82rem;font-weight:600;color:var(--petrol-700);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;}
+  .head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;}
+  h1{font-size:1.5rem;font-weight:800;color:var(--petrol-900);margin-bottom:3px;}
+  .sub{color:var(--muted);font-size:.92rem;max-width:48ch;}
+  .exportbtn{display:inline-flex;align-items:center;gap:8px;background:var(--cta);color:#fff;border:none;
+    border-radius:10px;padding:11px 18px;font-size:.9rem;font-weight:700;cursor:pointer;flex:0 0 auto;
+    box-shadow:0 3px 12px rgba(36,113,163,.28);text-decoration:none;}
+
+  /* Schwere-Übersicht Zähler */
+  .counts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+  .cbox{border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;color:#fff;}
+  .cbox .n{font-size:1.9rem;font-weight:800;line-height:1;}
+  .cbox .t{font-size:.82rem;font-weight:700;opacity:.95;}
+  .cbox small{display:block;font-size:.7rem;opacity:.85;font-weight:500;}
+  .cb-krit{background:linear-gradient(135deg,var(--d),#8c2a20);}
+  .cb-wich{background:linear-gradient(135deg,var(--c),#a8581a);}
+  .cb-hin{background:linear-gradient(135deg,var(--b),#937609);}
+
+  /* Cluster */
+  .cluster{margin-bottom:26px;}
+  .ch{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .ch .ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:0 0 auto;}
+  .i-krit{background:var(--d);} .i-wich{background:var(--c);} .i-hin{background:var(--b);}
+  .ch h2{font-size:1.05rem;font-weight:800;color:#374151;}
+  .ch .cnt{font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:100px;}
+  .cnt-krit{background:#FBEAE8;color:var(--d);} .cnt-wich{background:#FDF1E7;color:var(--c);} .cnt-hin{background:#FEF9E7;color:var(--b);}
+
+  .gap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;
+    border-left:5px solid;display:flex;gap:14px;align-items:flex-start;}
+  .g-krit{border-left-color:var(--d);} .g-wich{border-left-color:var(--c);} .g-hin{border-left-color:var(--b);background:#FEFCF3;}
+  .qbicon{width:38px;height:38px;border-radius:10px;background:var(--petrol-050);display:grid;place-items:center;font-size:1.2rem;flex:0 0 auto;}
+  .gbody{flex:1;min-width:0;}
+  .gtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+  .qbtag{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:6px;}
+  .qt-1{background:#E9F7EF;color:var(--a);} .qt-2{background:#FEF9E7;color:var(--b);}
+  .qt-3{background:#FDF1E7;color:var(--c);} .qt-4{background:#FBEAE8;color:var(--d);} .qt-5{background:#f1f4f8;color:#6b7280;}
+  .code{font-size:.72rem;font-family:ui-monospace,monospace;color:#9ca3af;}
+  .aspect{font-size:.74rem;color:var(--muted);}
+  .negflag{font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:5px;background:var(--d);color:#fff;}
+  .gtxt{font-size:.9rem;color:var(--ink);line-height:1.4;}
+  .ev{margin-top:8px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:8px 11px;}
+  .ev .h{font-size:.72rem;font-weight:800;color:#b45309;margin-bottom:2px;}
+  .ev p{font-size:.78rem;color:#92400e;line-height:1.4;}
+  .fix{margin-top:10px;display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700;
+    color:var(--petrol-700);background:var(--petrol-050);border:1px solid #cfe2ee;border-radius:8px;padding:7px 12px;text-decoration:none;}
+  .fix:hover{background:#dfeef7;}
+  .grade{flex:0 0 auto;align-self:flex-start;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:7px;white-space:nowrap;}
+  .gr-d{background:#FBEAE8;color:var(--d);} .gr-c{background:#FDF1E7;color:var(--c);} .gr-b{background:#FEF9E7;color:var(--b);}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Prüfpunkt-Texte sind generische Platzhalter, keine echten QPR-Inhalte. Es geht um Design &amp; Layout.</div>
+<div class="page">
+
+  <a class="back" href="#">‹ Zurück zum Readiness-Check</a>
+  <div class="head">
+    <div>
+      <h1>Lückenliste</h1>
+      <div class="sub">Prüfpunkte mit Handlungsbedarf – nach Dringlichkeit gruppiert, mit Bereich-Zuordnung und Schnellfix.</div>
+    </div>
+    <a class="exportbtn" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Als CSV (Excel) exportieren
+    </a>
+  </div>
+
+  <!-- Schwere-Zähler -->
+  <div class="counts">
+    <div class="cbox cb-krit"><span class="n">2</span><span class="t">Kritisch<small>D / Nein · negative Folgen</small></span></div>
+    <div class="cbox cb-wich"><span class="n">6</span><span class="t">Wichtig<small>C · Handlungsbedarf</small></span></div>
+    <div class="cbox cb-hin"><span class="n">4</span><span class="t">Hinweis<small>B / teilweise</small></span></div>
+  </div>
+
+  <!-- CLUSTER: KRITISCH -->
+  <div class="cluster">
+    <div class="ch">
+      <span class="ico i-krit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4m0 4h.01M10.3 4l-7 12c-.8 1.3.2 3 1.7 3h14c1.5 0 2.5-1.7 1.7-3l-7-12c-.8-1.3-2.6-1.3-3.4 0z"/></svg></span>
+      <h2>Kritisch</h2>
+      <span class="cnt cnt-krit">2 Prüfpunkte</span>
+    </div>
+
+    <div class="gap g-krit">
+      <div class="qbicon">🏠</div>
+      <div class="gbody">
+        <div class="gtop"><span class="qbtag qt-4">QB4</span><span class="code">4.3.2</span><span class="aspect">Prüfteil: Versorgungssituation</span><span class="negflag">negative Folgen</span></div>
+        <p class="gtxt">Platzhalter-Prüfpunkt: Es liegen Hinweise auf eingetretene negative Folgen vor, die Dokumentation dazu ist unvollständig.</p>
+        <div class="ev"><div class="h">Fehlende Nachweise</div><p>Pflegedokumentation der betroffenen Person, Maßnahmenplan</p></div>
+        <a class="fix" href="#">⚡ Schnellfix: passenden Entwurf erzeugen</a>
+      </div>
+      <span class="grade gr-d">D</span>
+    </div>
+
+    <div class="gap g-krit">
+      <div class="qbicon">💊</div>
+      <div class="gbody">
+        <div class="gtop"><span class="qbtag qt-3">QB3</span><span class="code">3.2.1</span><span class="aspect">Prüfteil: Behandlungspflege</span></div>
+        <p class="gtxt">Platzhalter-Prüfpunkt: Eine erforderliche ärztliche Verordnung konnte für den geprüften Zeitraum nicht belegt werden.</p>
+        <div class="ev"><div class="h">Fehlende Nachweise</div><p>Aktuelle ärztliche Verordnung, Leistungsnachweis Behandlungspflege</p></div>
+        <a class="fix" href="#">⚡ Schnellfix: passenden Entwurf erzeugen</a>
+      </div>
+      <span class="grade gr-d">nein</span>
+    </div>
+  </div>
+
+  <!-- CLUSTER: WICHTIG -->
+  <div class="cluster">
+    <div class="ch">
+      <span class="ico i-wich"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5m0 3h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+      <h2>Wichtig</h2>
+      <span class="cnt cnt-wich">6 Prüfpunkte</span>
+    </div>
+
+    <div class="gap g-wich">
+      <div class="qbicon">💊</div>
+      <div class="gbody">
+        <div class="gtop"><span class="qbtag qt-3">QB3</span><span class="code">3.1.5</span><span class="aspect">Prüfteil: Verordnungsabgleich</span></div>
+        <p class="gtxt">Platzhalter-Prüfpunkt: Der Abgleich zwischen Verordnung und erbrachter Leistung ist nur teilweise nachvollziehbar.</p>
+        <div class="ev"><div class="h">Fehlende Nachweise</div><p>Leistungsnachweis mit Datum, Handzeichen der ausführenden Pflegekraft</p></div>
+        <a class="fix" href="#">⚡ Schnellfix: passenden Entwurf erzeugen</a>
+      </div>
+      <span class="grade gr-c">C</span>
+    </div>
+
+    <div class="gap g-wich">
+      <div class="qbicon">🤝</div>
+      <div class="gbody">
+        <div class="gtop"><span class="qbtag qt-2">QB2</span><span class="code">2.2.3</span><span class="aspect">Prüfteil: Vereinbarte Leistungen</span></div>
+        <p class="gtxt">Platzhalter-Prüfpunkt: Eine vereinbarte Leistung ist im geprüften Zeitraum nicht durchgängig dokumentiert.</p>
+        <a class="fix" href="#">⚡ Schnellfix: passenden Entwurf erzeugen</a>
+      </div>
+      <span class="grade gr-c">C</span>
+    </div>
+  </div>
+
+  <!-- CLUSTER: HINWEIS -->
+  <div class="cluster">
+    <div class="ch">
+      <span class="ico i-hin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 16v-4m0-4h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+      <h2>Hinweis</h2>
+      <span class="cnt cnt-hin">4 Prüfpunkte</span>
+    </div>
+
+    <div class="gap g-hin">
+      <div class="qbicon">🤝</div>
+      <div class="gbody">
+        <div class="gtop"><span class="qbtag qt-2">QB2</span><span class="code">2.4.1</span><span class="aspect">Prüfteil: Leistungsvereinbarung</span></div>
+        <p class="gtxt">Platzhalter-Hinweis: Zur besseren Nachvollziehbarkeit empfiehlt sich eine ergänzende Notiz – kein Blocker.</p>
+        <div class="ev"><div class="h">Hinweis/Beleg</div><p>Optionale Ergänzung der Leistungsvereinbarung</p></div>
+        <a class="fix" href="#">⚡ Schnellfix: passenden Entwurf erzeugen</a>
+      </div>
+      <span class="grade gr-b">B</span>
+    </div>
+
+    <div class="gap g-hin">
+      <div class="qbicon">🗂️</div>
+      <div class="gbody">
+        <div class="gtop"><span class="qbtag qt-5">QB5</span><span class="code">5.1.2</span><span class="aspect">Prüfteil: QM &amp; Hygiene</span></div>
+        <p class="gtxt">Platzhalter-Hinweis: Ein internes Dokument könnte aktualisiert werden, beeinträchtigt die Bewertung aber nicht.</p>
+      </div>
+      <span class="grade gr-b">teilweise</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

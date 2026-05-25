@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Für Träger & Verbünde · Mockup</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --petrol-100:#D6EAF8;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:var(--font);color:var(--ink);background:#f3f4f6;-webkit-font-smoothing:antialiased;}
+  .mock-banner{position:fixed;top:0;left:0;right:0;z-index:99;background:#FEF3C7;color:#92400E;
+    font-size:.78rem;text-align:center;padding:6px 12px;border-bottom:1px solid #FDE68A;}
+  .page{margin-top:30px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cta);}
+  .section-h{font-size:1.7rem;font-weight:800;color:var(--petrol-900);letter-spacing:-.02em;}
+
+  /* ---- HERO: Petrol mit Portfolio-Andeutung (mehrere Standorte unter einem Dach) ---- */
+  .hero{background:linear-gradient(180deg,var(--petrol-700) 0%,var(--petrol-900) 100%);color:#fff;padding:3.5rem 0 4rem;overflow:hidden;}
+  .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+  .hero .eyebrow{color:#7FC9E8;}
+  .hero h1{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;margin:14px 0 14px;line-height:1.2;}
+  .hero p{font-size:1.05rem;color:rgba(255,255,255,.88);line-height:1.7;max-width:50ch;}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;}
+  .btn-primary{background:var(--cta);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px;
+    box-shadow:0 4px 18px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:8px;}
+  .btn-ghost{color:#fff;text-decoration:none;font-weight:600;padding:14px 18px;border:1px solid rgba(255,255,255,.4);border-radius:10px;}
+
+  /* Portfolio illustration: ein Dach, mehrere Standorte */
+  .portfolio{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:22px;backdrop-filter:blur(4px);}
+  .portfolio .roof{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.92);font-weight:700;font-size:.95rem;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.16);}
+  .portfolio .roof .dach{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.16);display:grid;place-items:center;}
+  .sites{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+  .site{background:rgba(255,255,255,.95);border-radius:12px;padding:13px 14px;color:var(--ink);}
+  .site .nm{font-size:.82rem;font-weight:700;color:var(--petrol-900);display:flex;align-items:center;gap:7px;}
+  .site .nm .h{width:16px;height:16px;}
+  .site .bar{height:7px;border-radius:4px;background:#eef2f7;margin:9px 0 6px;overflow:hidden;}
+  .site .bar i{display:block;height:100%;border-radius:4px;}
+  .site .meta{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--muted);}
+  .chip{font-size:.7rem;font-weight:800;padding:2px 7px;border-radius:5px;}
+  .chip.a{background:#E9F7EF;color:var(--a);} .chip.b{background:#FEF9E7;color:var(--b);}
+  .chip.c{background:#FDF0E6;color:var(--c);} .chip.d{background:#FDECEA;color:var(--d);}
+
+  /* ---- VORHER / NACHHER ---- */
+  .compare{padding:4rem 0;}
+  .compare .head{text-align:center;margin-bottom:2.5rem;}
+  .compare .cols{display:grid;grid-template-columns:1fr 64px 1fr;gap:0;align-items:center;}
+  .vbox{border-radius:18px;padding:28px 26px;border:1.5px solid;}
+  .vbox.before{background:#FDECEA;border-color:#F3C8C2;}
+  .vbox.after{background:#E9F7EF;border-color:#BFE3CD;}
+  .vbox .tag{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:1rem;margin-bottom:18px;}
+  .vbox.before .tag{color:var(--d);} .vbox.after .tag{color:var(--a);}
+  .vbox .tag .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;}
+  .vbox.before .tag .ic{background:#F8D7D2;} .vbox.after .tag .ic{background:#CFEEDC;}
+  .vbox ul{list-style:none;display:flex;flex-direction:column;gap:14px;}
+  .vbox li{display:flex;gap:11px;font-size:.94rem;line-height:1.55;color:#374151;}
+  .vbox li .m{flex:0 0 auto;margin-top:2px;}
+  .arrow{display:grid;place-items:center;color:var(--cta);}
+
+  /* ---- BENEFITS 2x2 ---- */
+  .benefits{padding:4rem 0;background:#fff;border-top:1px solid var(--line);}
+  .benefits .head{text-align:center;margin-bottom:2.5rem;}
+  .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .bcard{display:flex;gap:16px;border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:#fff;}
+  .bcard .ic{width:46px;height:46px;border-radius:12px;background:var(--petrol-050);display:grid;place-items:center;flex:0 0 auto;}
+  .bcard h3{font-size:1.05rem;font-weight:800;color:var(--petrol-900);margin-bottom:6px;}
+  .bcard p{font-size:.92rem;color:var(--muted);line-height:1.6;}
+
+  /* wave transition white -> petrol */
+  .wave{background:#fff;line-height:0;}
+  .wave svg{display:block;width:100%;height:clamp(70px,9vw,120px);margin-bottom:-1px;}
+
+  /* ---- CTA (multi-spezifisch) ---- */
+  .cta{background:linear-gradient(180deg,var(--petrol-700) 0%,var(--petrol-900) 100%);color:#fff;padding:4rem 0 4.5rem;text-align:center;}
+  .cta .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:8px 18px;font-size:.9rem;font-weight:600;margin-bottom:22px;}
+  .cta h2{font-size:1.9rem;font-weight:800;max-width:22ch;margin:0 auto 16px;letter-spacing:-.02em;}
+  .cta p{color:rgba(255,255,255,.85);max-width:54ch;margin:0 auto 26px;line-height:1.7;}
+  .dot{width:9px;height:9px;border-radius:50%;background:#FCD34D;display:inline-block;}
+  .pricepill{display:inline-flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 16px;margin-top:18px;font-size:.9rem;color:rgba(255,255,255,.92);}
+  .pricepill b{font-size:1.2rem;font-weight:800;color:#fff;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. Nicht die echte Live-Seite.</div>
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <span class="eyebrow">Für Träger &amp; Verbünde</span>
+          <h1>Alle Standorte auf einem Stand — statt Insellösungen.</h1>
+          <p>Träger und Verbünde bereiten ihre Standorte mit QPR-2026 zentral auf die MD-Qualitätsprüfung vor: ein Login, jeder Standort im Blick, einheitliche Vorlagen und ein vergleichbarer Readiness-Stand über alle Häuser.</p>
+          <div class="ctas">
+            <a href="#" class="btn-primary">Multi-Zugang testen — 14 Tage</a>
+            <a href="#" class="btn-ghost">Demo für Ihren Verbund →</a>
+          </div>
+        </div>
+
+        <!-- Portfolio: ein Dach, mehrere Standorte -->
+        <div class="portfolio" aria-label="Portfolio-Andeutung (Platzhalter-Daten)">
+          <div class="roof">
+            <span class="dach"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11 12 4l9 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9h14v-9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Trägerverbund Musterregion · 4 Standorte
+          </div>
+          <div class="sites">
+            <div class="site">
+              <div class="nm"><svg class="h" viewBox="0 0 24 24" fill="none"><path d="M4 11 12 5l8 6M6 10v9h12v-9" stroke="#1A5276" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Sozialstation Nord</div>
+              <div class="bar"><i style="width:92%;background:var(--a);"></i></div>
+              <div class="meta"><span>92 % bereit</span><span class="chip a">A</span></div>
+            </div>
+            <div class="site">
+              <div class="nm"><svg class="h" viewBox="0 0 24 24" fill="none"><path d="M4 11 12 5l8 6M6 10v9h12v-9" stroke="#1A5276" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Pflegedienst Süd</div>
+              <div class="bar"><i style="width:74%;background:var(--b);"></i></div>
+              <div class="meta"><span>74 % bereit</span><span class="chip b">B</span></div>
+            </div>
+            <div class="site">
+              <div class="nm"><svg class="h" viewBox="0 0 24 24" fill="none"><path d="M4 11 12 5l8 6M6 10v9h12v-9" stroke="#1A5276" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Betreuung Mitte</div>
+              <div class="bar"><i style="width:48%;background:var(--c);"></i></div>
+              <div class="meta"><span>48 % bereit</span><span class="chip c">C</span></div>
+            </div>
+            <div class="site">
+              <div class="nm"><svg class="h" viewBox="0 0 24 24" fill="none"><path d="M4 11 12 5l8 6M6 10v9h12v-9" stroke="#1A5276" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Sozialstation West</div>
+              <div class="bar"><i style="width:88%;background:var(--a);"></i></div>
+              <div class="meta"><span>88 % bereit</span><span class="chip a">A</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VORHER / NACHHER -->
+  <section class="compare">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Die Ausgangslage</span>
+        <h2 class="section-h">Viele Standorte, viele Stände — bis QPR-2026 alles zusammenführt.</h2>
+      </div>
+      <div class="cols">
+        <div class="vbox before">
+          <span class="tag"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#A93226" stroke-width="2.4" stroke-linecap="round"/></svg></span> Ohne QPR-2026</span>
+          <ul>
+            <li><span class="m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#A93226" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#A93226" stroke-width="2" stroke-linecap="round"/></svg></span> Jeder Standort prüft sich anders — andere Vorlagen, anderer Reifegrad, kein Vergleich.</li>
+            <li><span class="m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#A93226" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#A93226" stroke-width="2" stroke-linecap="round"/></svg></span> Die Zentrale sieht erst bei der Prüfung, wo ein Haus wirklich steht — zu spät.</li>
+            <li><span class="m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#A93226" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#A93226" stroke-width="2" stroke-linecap="round"/></svg></span> Wissen und Vorlagen liegen verstreut statt einmal zentral gepflegt.</li>
+          </ul>
+        </div>
+        <div class="arrow"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#2471A3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="vbox after">
+          <span class="tag"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17 19 7" stroke="#1E8449" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Mit QPR-2026</span>
+          <ul>
+            <li><span class="m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1E8449" stroke-width="2"/><path d="M8 12.5 11 15.5 16 9" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Gleiche Checklisten, gleiche Vorlagen, gleiche Bewertungslogik für alle Häuser.</li>
+            <li><span class="m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1E8449" stroke-width="2"/><path d="M8 12.5 11 15.5 16 9" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Portfolio-Dashboard zeigt jeden Standort live — Handlungsbedarf früh erkennbar.</li>
+            <li><span class="m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1E8449" stroke-width="2"/><path d="M8 12.5 11 15.5 16 9" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Einmal zentral gepflegt, an alle Standorte ausgerollt.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS 2x2 -->
+  <section class="benefits">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">So hilft QPR-2026</span>
+        <h2 class="section-h">Für Verbünde gemacht</h2>
+      </div>
+      <div class="bgrid">
+        <div class="bcard">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 11 12 4l9 7M5 10v9h14v-9" stroke="#1A5276" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.4" fill="#2471A3"/></svg></div>
+          <div><h3>Alle Standorte unter einem Zugang</h3><p>Standorte selbst anlegen und unter einem Login verwalten — klar getrennte Daten, gemeinsam steuerbar.</p></div>
+        </div>
+        <div class="bcard">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="#1A5276" stroke-width="2"/><path d="M7 14v-3M11 14V8M15 14v-5" stroke="#2471A3" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div><h3>Portfolio-Dashboard</h3><p>Gesamt-Ampel und Bearbeitungsstand je Standort auf einen Blick — Handlungsbedarf erkennen, bevor der MD anklopft.</p></div>
+        </div>
+        <div class="bcard">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3 9-9" stroke="#1E8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" stroke="#1A5276" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div><h3>Einheitlicher Standard</h3><p>Gleiche Checklisten und Bewertungslogik für alle Häuser — Qualität wird vergleichbar statt zufällig.</p></div>
+        </div>
+        <div class="bcard">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1A5276" stroke-width="2"/><path d="M12 7v10M9.5 9.5c0-1.1 1.1-1.8 2.5-1.8s2.5.7 2.5 1.8-1 1.6-2.5 1.8-2.5.9-2.5 2 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7" stroke="#1E8449" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <div><h3>Ein Preis, unbegrenzt Standorte</h3><p>199 € netto/Monat — ein Vertrag, eine Rechnung, beliebig viele Standorte. Keine Pro-Standort-Abrechnung.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+      <path d="M0,40 C320,120 560,0 760,40 C1000,88 1200,120 1440,56 L1440,130 L0,130 Z" fill="#0E3A4F" opacity="0.35"></path>
+      <path d="M0,70 C300,20 520,110 760,80 C1010,48 1230,10 1440,80 L1440,130 L0,130 Z" fill="#1A5276"></path>
+    </svg>
+  </div>
+
+  <!-- CTA multi-spezifisch -->
+  <section class="cta">
+    <div class="wrap">
+      <span class="pill"><span class="dot"></span> Noch 37 Tage bis zum 1. Juli 2026</span>
+      <h2>Alle Standorte auf einen Blick — mit dem Multi-Zugang.</h2>
+      <p>14 Tage kostenlos testen — oder fragen Sie eine Demo für Ihren Verbund an. Ein Vertrag deckt all Ihre Häuser ab.</p>
+      <div><a href="#" class="btn-primary" style="font-size:1.05rem;padding:16px 30px;">Multi-Zugang starten</a></div>
+      <div class="pricepill"><b>199 €</b> netto/Monat · unbegrenzt Standorte</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

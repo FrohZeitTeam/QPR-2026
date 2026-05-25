@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPR-2026 — Fälle &amp; Plausibilität (Mockup)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3f4f6;-webkit-font-smoothing:antialiased;}
+  .mock-banner{background:#FEF3C7;color:#92400E;font-size:.78rem;text-align:center;padding:7px 12px;border-bottom:1px solid #FDE68A;}
+  .page{max-width:1180px;margin:0 auto;padding:26px 24px 56px;}
+
+  /* Brand + header */
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+  .logo{width:38px;height:38px;border-radius:10px;background:var(--petrol-700);position:relative;flex:0 0 auto;}
+  .logo span{position:absolute;width:13px;height:13px;border-radius:3px;}
+  .logo span:nth-child(1){left:5px;top:5px;background:#2ECC71;}
+  .logo span:nth-child(2){right:5px;top:5px;background:#F4C20D;}
+  .logo span:nth-child(3){left:5px;bottom:5px;background:#E67E22;}
+  .logo span:nth-child(4){right:5px;bottom:5px;background:#E74C3C;}
+  .brand b{font-size:1.05rem;font-weight:800;color:var(--petrol-900);letter-spacing:-.01em;}
+  .brand b i{font-style:normal;color:var(--cta);}
+
+  .head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px;}
+  h1{font-size:1.6rem;font-weight:800;color:var(--petrol-900);margin-bottom:6px;letter-spacing:-.01em;}
+  .head p{color:var(--muted);font-size:.92rem;max-width:64ch;line-height:1.55;}
+  .btn{background:var(--cta);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-size:.92rem;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(36,113,163,.25);white-space:nowrap;}
+  .btn.sec{background:#fff;color:var(--petrol-700);border:1px solid var(--line);box-shadow:none;}
+
+  /* compact note strip */
+  .notes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+  .note{display:flex;align-items:center;gap:8px;font-size:.8rem;padding:7px 13px;border-radius:999px;border:1px solid;font-weight:600;}
+  .note.info{background:var(--petrol-050);border-color:#cfe6f4;color:var(--petrol-700);}
+  .note.privacy{background:#FFF7ED;border-color:#FED7AA;color:#9A3412;}
+
+  /* ── Stichproben-Highlight-Card ── */
+  .sample{position:relative;overflow:hidden;border-radius:18px;padding:26px 28px;margin-bottom:26px;
+    background:linear-gradient(120deg, var(--petrol-700) 0%, var(--cta) 58%, #2E86C1 100%);color:#fff;
+    box-shadow:0 12px 30px rgba(26,82,118,.28);}
+  .sample::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);}
+  .sample .s-top{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+  .s-ico{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;flex:0 0 auto;}
+  .sample h2{font-size:1.22rem;font-weight:800;letter-spacing:-.01em;}
+  .sample .s-sub{font-size:.86rem;color:rgba(255,255,255,.88);margin-top:2px;}
+  .sample .s-btn{margin-left:auto;background:#fff;color:var(--petrol-700);border:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15);}
+
+  .crit-label{position:relative;z-index:2;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:rgba(255,255,255,.75);margin:20px 0 10px;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:2;}
+  .chip{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 14px;backdrop-filter:blur(2px);}
+  .chip .c-ico{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto;}
+  .chip .c-txt b{display:block;font-size:.82rem;font-weight:700;}
+  .chip .c-txt span{display:block;font-size:.72rem;color:rgba(255,255,255,.8);}
+
+  .sample-result{position:relative;z-index:2;margin-top:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px 18px;}
+  .sr-head{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700;margin-bottom:12px;}
+  .sr-pill{font-size:.72rem;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 9px;}
+  .sr-people{display:flex;flex-wrap:wrap;gap:8px;}
+  .person-pill{display:flex;align-items:center;gap:8px;background:#fff;color:var(--petrol-900);border-radius:999px;padding:5px 13px 5px 6px;font-size:.82rem;font-weight:600;}
+  .person-pill .av{width:22px;height:22px;border-radius:50%;background:var(--petrol-050);display:grid;place-items:center;font-size:.62rem;font-weight:800;color:var(--petrol-700);}
+  .person-pill.weak{box-shadow:0 0 0 2px var(--b);}
+  .person-pill .warn{color:var(--b);font-weight:800;}
+
+  /* Filter card */
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(14,58,79,.04);}
+  .filter{padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .filter .lab{font-size:.85rem;font-weight:600;color:var(--muted);}
+  .sel{border:1px solid var(--line);border-radius:9px;padding:8px 30px 8px 12px;font-size:.85rem;color:#374151;background:#fff
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 10px center;appearance:none;min-width:165px;}
+  .filter .count{margin-left:auto;font-size:.78rem;color:#9ca3af;}
+
+  /* Persons table card */
+  .tbl-card{padding:6px 6px 6px;}
+  .tbl-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px;}
+  .tbl-head h3{font-size:1rem;font-weight:800;color:var(--petrol-900);}
+  .tbl-head .legend{display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--muted);}
+  .tbl-head .legend .sw{width:12px;height:12px;border-radius:3px;background:#EAF6EE;border:1px solid #bfe3cd;}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;}
+  thead th{text-align:left;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#9ca3af;padding:10px 16px;border-bottom:1px solid var(--line);}
+  tbody td{padding:15px 16px;border-bottom:1px solid #f1f4f8;color:#4b5563;vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr.in-sample{background:#F3FAF5;}
+  tbody tr:hover{background:#f8fafc;}
+  tbody tr.in-sample:hover{background:#EAF6EE;}
+  .pseudo{display:flex;align-items:center;gap:10px;}
+  .pseudo .av{width:30px;height:30px;border-radius:50%;background:var(--petrol-050);display:grid;place-items:center;font-size:.66rem;font-weight:800;color:var(--petrol-700);flex:0 0 auto;}
+  .pseudo .pn{font-weight:700;color:#1f2937;}
+  .pseudo .pn small{display:block;font-weight:400;font-size:.72rem;color:#9ca3af;}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;}
+  .tdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
+  .badge-y{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;color:var(--a);background:#EAF6EE;border:1px solid #bfe3cd;border-radius:999px;padding:3px 10px;}
+  .dash{color:#cbd5e1;}
+  .open-link{color:var(--cta);font-weight:700;font-size:.85rem;text-decoration:none;}
+  .open-link:hover{text-decoration:underline;}
+  td.r{text-align:right;}
+</style>
+</head>
+<body>
+<div class="mock-banner">⚠︎ Layout-Mockup — Inhalte/Felder sind Platzhalter, es geht um Design &amp; Layout. Personen sind pseudonymisiert.</div>
+<div class="page">
+
+  <div class="topbar">
+    <div class="logo"><span></span><span></span><span></span><span></span></div>
+    <div class="brand"><b>QPR<i>-2026</i></b></div>
+  </div>
+
+  <div class="head">
+    <div>
+      <h1>Fälle &amp; Plausibilität</h1>
+      <p>Spielen Sie je versorgter Person (pseudonym) die Wirksamkeits-Kette Bedarf → Planung → Durchführung → Wirksamkeit → Nachsteuerung durch und schließen Sie schwache Glieder vor dem Prüftag.</p>
+    </div>
+    <button class="btn">+ Neuer Fall</button>
+  </div>
+
+  <div class="notes">
+    <span class="note info">ℹ︎ Selbsteinschätzung — keine MD-Bewertung, kein Gesamtscore.</span>
+    <span class="note privacy">🔒 Datenschutz: nur Pseudonyme, keine Klarnamen oder Geburtsdaten.</span>
+  </div>
+
+  <!-- ── Stichproben-Highlight-Card ── -->
+  <div class="sample">
+    <div class="s-top">
+      <div class="s-ico">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <h2>Stichproben-Vorschlag für den Prüftag</h2>
+        <div class="s-sub">Automatisch ausgewogener ~9er-Mix nach den MD-Achsen — schwache Glieder zuerst.</div>
+      </div>
+      <button class="s-btn">Mix neu vorschlagen</button>
+    </div>
+
+    <div class="crit-label">Verteilung über die Auswahl­kriterien</div>
+    <div class="chips">
+      <div class="chip">
+        <div class="c-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v6m0 0l-3 7m3-7l3 7M7 10l5 1 5-1"/></svg></div>
+        <div class="c-txt"><b>Mobilität</b><span>3 mobil · 4 eingeschr. · 2 immobil</span></div>
+      </div>
+      <div class="chip">
+        <div class="c-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 0-5 5c0 2 1 3 1 5 0 1-1 2-1 3a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3c0-1-1-2-1-3 0-2 1-3 1-5a5 5 0 0 0-5-5z"/></svg></div>
+        <div class="c-txt"><b>Kognition</b><span>4 unauffällig · 3 leicht-mittel · 2 schwer</span></div>
+      </div>
+      <div class="chip">
+        <div class="c-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><path d="M12 11v4m-2-2h4"/></svg></div>
+        <div class="c-txt"><b>HKP-Aufwand</b><span>2 kein · 4 gering · 3 hoch</span></div>
+      </div>
+    </div>
+
+    <div class="sample-result">
+      <div class="sr-head">Vorgeschlagene Auswahl <span class="sr-pill">9 Fälle</span> <span class="sr-pill" style="background:rgba(183,149,11,.35)">2 schwächste Glieder</span></div>
+      <div class="sr-people">
+        <span class="person-pill"><span class="av">P1</span> Person 1</span>
+        <span class="person-pill weak"><span class="av">P3</span> Person 3 <span class="warn">⚠</span></span>
+        <span class="person-pill"><span class="av">P4</span> Person 4</span>
+        <span class="person-pill"><span class="av">P7</span> Person 7</span>
+        <span class="person-pill weak"><span class="av">P9</span> Person 9 <span class="warn">⚠</span></span>
+        <span class="person-pill"><span class="av">12</span> Person 12</span>
+        <span class="person-pill"><span class="av">14</span> Person 14</span>
+        <span class="person-pill"><span class="av">18</span> Person 18</span>
+        <span class="person-pill"><span class="av">21</span> Person 21</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <div class="card filter">
+    <span class="lab">Filter:</span>
+    <select class="sel"><option>Alle Mobilität</option></select>
+    <select class="sel"><option>Alle Kognition</option></select>
+    <select class="sel"><option>Alle HKP-Aufwände</option></select>
+    <span class="count">14 Fälle</span>
+  </div>
+
+  <!-- Persons table -->
+  <div class="card tbl-card">
+    <div class="tbl-head">
+      <h3>Versorgte Personen (pseudonym)</h3>
+      <span class="legend"><span class="sw"></span> grün hinterlegt = Teil der Musterstichprobe</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Person</th><th>Mobilität</th><th>Kognition</th><th>HKP-Aufwand</th><th>Stichprobe</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="in-sample">
+          <td><div class="pseudo"><span class="av">P1</span><span class="pn">Person 1 <small>Pseudonym</small></span></div></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--a)"></span>Mobil</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--a)"></span>Unauffällig</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--b)"></span>Geringer HKP-Aufwand</span></td>
+          <td><span class="badge-y">✓ Ja</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+        <tr>
+          <td><div class="pseudo"><span class="av">P2</span><span class="pn">Person 2 <small>Pseudonym</small></span></div></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--b)"></span>Eingeschränkt mobil</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--a)"></span>Unauffällig</span></td>
+          <td><span class="tag"><span class="tdot" style="background:#cbd5e1"></span>Kein HKP-Aufwand</span></td>
+          <td><span class="dash">—</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+        <tr class="in-sample">
+          <td><div class="pseudo"><span class="av">P3</span><span class="pn">Person 3 <small>Pseudonym</small></span></div></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--d)"></span>Immobil</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--c)"></span>Schwer</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--c)"></span>Hoher HKP-Aufwand</span></td>
+          <td><span class="badge-y">✓ Ja</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+        <tr>
+          <td><div class="pseudo"><span class="av">P4</span><span class="pn">Person 4 <small>Pseudonym</small></span></div></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--b)"></span>Eingeschränkt mobil</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--b)"></span>Leicht bis mittel</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--b)"></span>Geringer HKP-Aufwand</span></td>
+          <td><span class="badge-y">✓ Ja</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+        <tr>
+          <td><div class="pseudo"><span class="av">P5</span><span class="pn">Person 5 <small>Pseudonym</small></span></div></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--a)"></span>Mobil</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--a)"></span>Unauffällig</span></td>
+          <td><span class="tag"><span class="tdot" style="background:#cbd5e1"></span>Kein HKP-Aufwand</span></td>
+          <td><span class="dash">—</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+        <tr>
+          <td><div class="pseudo"><span class="av">P6</span><span class="pn">Person 6 <small>Pseudonym</small></span></div></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--d)"></span>Immobil</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--b)"></span>Leicht bis mittel</span></td>
+          <td><span class="tag"><span class="tdot" style="background:var(--c)"></span>Hoher HKP-Aufwand</span></td>
+          <td><span class="dash">—</span></td>
+          <td class="r"><a class="open-link" href="#">Öffnen →</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
