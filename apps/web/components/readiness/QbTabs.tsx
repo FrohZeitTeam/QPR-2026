@@ -28,6 +28,9 @@ function dotClass(tone: StatusTone): string {
 /** Kurz-Verteilungstext für einen QB, abhängig vom Bewertungstyp. */
 function distributionLabel(score: QbScoreDetail | null, totalCount: number): string {
   if (!score) return "Nicht bewertet";
+  // #73: Ein QB ohne jede beantwortete Frage ist unberührt → „noch nicht bewertet",
+  // nie ein irreführender „0/15 ja"-Zähler.
+  if (score.items_answered === 0) return "Noch nicht bewertet";
   const c = score.counts ?? {};
   const sum = (...keys: string[]) => keys.reduce((acc, k) => acc + (c[k] ?? 0), 0);
 

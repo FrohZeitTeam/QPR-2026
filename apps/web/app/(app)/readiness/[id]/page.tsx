@@ -490,7 +490,9 @@ export default function AssessmentDetailPage() {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-gray-900">Geführte Bestandsaufnahme</span>
-              <Badge tone="petrol" dot>Neu</Badge>
+              {detail.total_answered === 0 && (
+                <Badge tone="petrol" dot>Neu</Badge>
+              )}
             </div>
             <p className="text-sm text-gray-600 mt-0.5">
               Sachliche Fragen statt Selbst-Benotung – das System leitet Stärken, Lücken und
