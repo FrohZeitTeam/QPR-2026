@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import Link from "next/link";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import { Button, Input, Badge, Alert, Spinner, EmptyState } from "@/components/ui";
 import { STAFF_FUNCTIONS, STAFF_FUNCTION_LABELS } from "@/lib/types";
 import type { StaffMember } from "@/lib/types";
+
+interface Training {
+  theme?: string;
+  date?: string;
+  hours?: number;
+}
 
 interface FormState {
   first_name: string;
@@ -34,6 +41,7 @@ export function StaffSection({ canManage }: { canManage: boolean }) {
   const [form, setForm] = useState<FormState>(EMPTY);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<number | null>(null);
 
   function load() {
     setLoading(true);
@@ -200,8 +208,12 @@ export function StaffSection({ canManage }: { canManage: boolean }) {
               </tr>
             </thead>
             <tbody>
-              {staff.map((m) => (
-                <tr key={m.id} className="border-b border-gray-50 last:border-0 align-top">
+              {staff.map((m) => {
+                const trainings = (m.training_history ?? []) as Training[];
+                const expanded = expandedId === m.id;
+                return (
+                <Fragment key={m.id}>
+                <tr className="border-b border-gray-50 last:border-0 align-top">
                   <td className="py-2 pr-4 text-gray-800 whitespace-nowrap">
                     {m.first_name} {m.last_name}
                     {!m.is_active && <span className="ml-1 text-xs text-gray-400">(inaktiv)</span>}
@@ -221,16 +233,137 @@ export function StaffSection({ canManage }: { canManage: boolean }) {
                   <td className="py-2 pr-4 text-gray-600 tabular-nums">{m.weiterbildung_ue ?? "—"}</td>
                   {canManage && (
                     <td className="py-2 whitespace-nowrap">
+                      <button
+                        onClick={() => setExpandedId(expanded ? null : m.id)}
+                        className="text-petrol-700 hover:underline text-xs mr-3"
+                      >
+                        {expanded ? "Fortbildungen ▲" : `Fortbildungen${trainings.length ? ` (${trainings.length})` : ""} ▾`}
+                      </button>
                       <button onClick={() => openEdit(m)} className="text-petrol-700 hover:underline text-xs mr-3">Bearbeiten</button>
                       <button onClick={() => remove(m)} className="text-ampel-rot hover:underline text-xs">Entfernen</button>
                     </td>
                   )}
                 </tr>
-              ))}
+                {canManage && expanded && (
+                  <tr className="border-b border-gray-50">
+                    <td colSpan={5} className="py-3 px-3 bg-petrol-50/30">
+                      <TrainingCertificates staff={m} />
+                    </td>
+                  </tr>
+                )}
+                </Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * Fortbildungen einer Mitarbeiterin / eines Mitarbeiters mit der Möglichkeit,
+ * je Eintrag ein Teilnahmebescheinigungs-PDF zu erzeugen. Das Zertifikat wird
+ * serverseitig als Dokument abgelegt und erscheint automatisch im
+ * Fortbildungsnachweis-Slot der Prüfungsmappe. Zusätzlich kann ad hoc eine
+ * Fortbildung erfasst und sofort bescheinigt werden.
+ */
+function TrainingCertificates({ staff }: { staff: StaffMember }) {
+  const trainings = (staff.training_history ?? []) as Training[];
+  const [busyIdx, setBusyIdx] = useState<number | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+
+  // Ad-hoc-Fortbildung (ohne dauerhafte Speicherung in der Historie)
+  const [theme, setTheme] = useState("");
+  const [date, setDate] = useState("");
+  const [hours, setHours] = useState("");
+  const [adHocBusy, setAdHocBusy] = useState(false);
+
+  async function createCert(
+    body: { training_index: number } | { theme: string; date: string | null; hours: number | null },
+    busyKey: number,
+  ) {
+    setBusyIdx(busyKey);
+    setErr(null);
+    setDone(null);
+    try {
+      const doc = await apiFetch<{ title: string }>(`/api/staff/${staff.id}/certificate`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+      setDone(doc.title);
+    } catch (e) {
+      setErr(e instanceof ApiRequestError ? e.detail : "Zertifikat konnte nicht erstellt werden.");
+    } finally {
+      setBusyIdx(null);
+      setAdHocBusy(false);
+    }
+  }
+
+  async function createAdHoc(e: React.FormEvent) {
+    e.preventDefault();
+    if (!theme.trim()) {
+      setErr("Bitte ein Thema angeben.");
+      return;
+    }
+    setAdHocBusy(true);
+    await createCert(
+      { theme: theme.trim(), date: date || null, hours: hours ? Number(hours) : null },
+      -1,
+    );
+    setTheme("");
+    setDate("");
+    setHours("");
+  }
+
+  return (
+    <div className="space-y-3">
+      <p className="text-xs font-medium text-gray-700">Fortbildungen & Zertifikate</p>
+
+      {done && (
+        <Alert tone="success">
+          „{done}" wurde erstellt und in der{" "}
+          <Link href="/dokumente" className="underline font-medium">Prüfungsmappe (Dokumente)</Link>{" "}
+          hinterlegt.
+        </Alert>
+      )}
+      {err && <Alert tone="error">{err}</Alert>}
+
+      {trainings.length === 0 ? (
+        <p className="text-xs text-gray-500">Keine Fortbildungen in der Historie hinterlegt.</p>
+      ) : (
+        <ul className="space-y-1.5">
+          {trainings.map((t, i) => (
+            <li key={i} className="flex items-center justify-between gap-3 text-sm bg-white rounded border border-gray-200 px-3 py-2">
+              <span className="text-gray-700">
+                <span className="font-medium">{t.theme ?? "—"}</span>
+                {t.date && <span className="text-gray-500"> · {t.date}</span>}
+                {t.hours != null && <span className="text-gray-500"> · {t.hours} UE</span>}
+              </span>
+              <Button
+                size="sm"
+                variant="secondary"
+                loading={busyIdx === i}
+                onClick={() => createCert({ training_index: i }, i)}
+              >
+                Zertifikat erstellen
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <form onSubmit={createAdHoc} className="rounded border border-gray-200 bg-white p-3 space-y-2">
+        <p className="text-xs text-gray-600">Weitere Fortbildung bescheinigen:</p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <Input label="Thema" value={theme} onChange={(e) => setTheme(e.target.value)} />
+          <Input label="Datum" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          <Input label="Umfang (UE)" hint="optional" type="number" min={0} value={hours} onChange={(e) => setHours(e.target.value)} />
+        </div>
+        <Button type="submit" size="sm" loading={adHocBusy}>Zertifikat erstellen</Button>
+      </form>
     </div>
   );
 }
