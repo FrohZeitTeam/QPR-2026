@@ -26,6 +26,32 @@ const description =
     </div>
   </section>
 
+  <!-- Demovideo -->
+  <section style="padding: 3rem 0 3.5rem; background: var(--color-white);" aria-labelledby="demo-video-headline">
+    <div class="container-narrow">
+      <div style="text-align: center; margin-bottom: 1.75rem;">
+        <span class="section-label">Demo</span>
+        <h2 id="demo-video-headline" style="margin-bottom: 0.5rem;">QPR-2026 in 80 Sekunden</h2>
+        <p style="font-size: 1rem; color: var(--color-neutral-600); max-width: 48ch; margin-inline: auto;">
+          Der komplette Weg im Überblick — vom Login über die Bestandsaufnahme bis zur prüffertigen Mappe und Ihrem Siegel.
+        </p>
+      </div>
+      <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 16px 48px rgba(26,82,118,.18); border: 1px solid var(--color-outline); background: #000;">
+        <video
+          controls
+          preload="metadata"
+          playsinline
+          poster="/demo/qpr-demo-poster.jpg"
+          style="display: block; width: 100%; height: auto;"
+        >
+          <source src="/demo/qpr-demo.mp4" type="video/mp4" />
+          Ihr Browser kann das Video nicht abspielen —
+          <a href="/demo/qpr-demo.mp4">Video herunterladen</a>.
+        </video>
+      </div>
+    </div>
+  </section>
+
   <ThreeSteps />
   <FeatureGrid />
 
