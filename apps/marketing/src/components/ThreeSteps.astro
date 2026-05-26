@@ -13,16 +13,7 @@
       <h2 id="steps-headline">In 3 Schritten zur prüffertigen Mappe</h2>
     </div>
 
-    <ol
-      style="
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.5rem;
-        list-style: none;
-        padding: 0;
-        margin: 0;
-      "
-    >
+    <ol class="three-steps">
 
       <li class="card" style="position: relative; padding-top: 2.5rem;">
         <div
@@ -119,3 +110,32 @@
 
   </div>
 </section>
+
+<style>
+  .three-steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  /* Verbindungslinie zwischen den drei Schritten */
+  .three-steps::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 12%;
+    right: 12%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-petrol-700), var(--color-action-600), var(--color-ampel-a));
+    border-radius: 2px;
+    z-index: 0;
+  }
+  .three-steps > li { z-index: 1; }
+  /* Auf schmalen Viewports (gestapelt) keine waagerechte Linie zeigen */
+  @media (max-width: 880px) {
+    .three-steps::before { display: none; }
+  }
+</style>

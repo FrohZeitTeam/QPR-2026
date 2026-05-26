@@ -1,52 +1,74 @@
 ---
-// Sektion 7 — FAQ / Einwandbehandlung (Top 6 aus Copy-Konzept)
+// Sektion 7 — FAQ / Einwandbehandlung
+// Kategorie-Filter-Chips (Alle/Prüfung/Preis/Datenschutz/Technik) auf der
+// vollständigen /faq-Seite; auf der Startseite nur die ersten `limit` Einträge.
 interface Props {
   limit?: number;
+  showFilter?: boolean;
 }
-const { limit } = Astro.props;
+const { limit, showFilter = false } = Astro.props;
 
 const allFaqs = [
   {
-    q: "Ersetzt QPR-2026 mein bestehendes QM-System?",
-    a: "Nein — QPR-2026 ist eine spezifische Ergänzung zur Prüfungsvorbereitung. Ihre bestehende QM-Software (Orgavision, myneva, roXtra o. ä.) läuft weiter. QPR-2026 fokussiert exklusiv auf die neuen MD-Qualitätsprüfungs-Richtlinien ab Juli 2026. Die beiden Systeme schließen sich nicht aus — sie ergänzen sich.",
-  },
-  {
-    q: "Wie sicher sind meine Daten?",
-    a: "Server und Verarbeitung ausschließlich in Deutschland, DSGVO-konform, Ende-zu-Ende-verschlüsselt. Ihre Daten werden nicht weitergegeben — nicht an Krankenkassen, nicht an den Medizinischen Dienst, nicht an Verbände. Auf Wunsch stellen wir Ihnen einen Auftragsverarbeitungsvertrag (AVV) nach Art. 28 DSGVO zur Verfügung.",
-  },
-  {
-    q: "Lohnt sich das noch, wenn die Prüfung in wenigen Wochen ist?",
-    a: "Gerade dann. Der Readiness-Check dauert 15 Minuten — und zeigt Ihnen sofort, welche Lücken prüfungsrelevant sind und welche nicht. So können Sie die verbleibende Zeit gezielt einsetzen, statt zu raten. Wer jetzt weiß, wo er steht, kann handeln. Wer es nicht weiß, hofft — und hofft ist keine Strategie vor einer C/D-Bewertung.",
-  },
-  {
-    q: "Ist QPR-2026 zu teuer für unseren kleinen Dienst?",
-    a: "QPR-2026 kostet 80 € netto pro Monat und Dienst — ein einziger Preis, voller Funktionsumfang inklusive Readiness-Check, ohne Tarif-Staffelung und ohne Pro-Kopf-Abrechnung. Das entspricht etwa einer einzigen externen Beraterstunde, steht Ihnen aber rund um die Uhr zur Verfügung. Sie testen alles 14 Tage kostenlos (ohne Kreditkarte), bevor Sie sich entscheiden.",
-  },
-  {
-    q: "Wir haben schon eine Prüfung hinter uns — brauchen wir das?",
-    a: "Das freut uns — und es zeigt, dass Sie grundsätzlich gut aufgestellt sind. Aber: Die neue QPR ab Juli 2026 ist kein Update der alten Systematik. Das Bewertungssystem wurde grundlegend geändert. Ergebnisqualität, neue Leitfragen, neue Bewertungslogik (A/B/C/D) — frühere Prüfungserfahrung ist ein Vorteil, aber kein Garant.",
-  },
-  {
-    q: "Wir haben keine Zeit für ein neues Tool.",
-    a: "QPR-2026 spart mehr Zeit, als es kostet. Der Readiness-Check dauert 15 Minuten. Die Dokumentengenerierung ersetzt Stunden manueller Recherche und Anpassung. Und die prüffertige ZIP-Mappe exportieren Sie per Klick — statt tagelang Ordner zusammenzusuchen. QPR-2026 ist kein Zeitfresser; es ist der Grund, warum Sie nicht mehr Samstagnacht im Büro sitzen müssen.",
-  },
-  {
+    cat: "Prüfung",
     q: "Was ist die neue MD-Qualitätsprüfung ab 1. Juli 2026?",
     a: "Ab dem 1. Juli 2026 gilt das neue QPR (Qualitätsprüfungs-Richtlinien) für ambulante Pflege- und Betreuungsdienste. Der Medizinische Dienst bewertet nicht mehr die Dokumentationsvollständigkeit, sondern die tatsächliche Ergebnisqualität. Die neue Bewertungssystematik A/B/C/D ersetzt das bisherige Schulnotensystem.",
   },
   {
+    cat: "Prüfung",
     q: "Was sind die 5 Qualitätsbereiche im neuen QPR?",
     a: "Das neue QPR umfasst: (1) Unterstützung bei der Selbstversorgung, (2) Unterstützung bei der Bewältigung krankheits-/therapiebedingter Anforderungen, (3) Unterstützung bei der Gestaltung des Alltagslebens, (4) Organisation, Steuerung, Kommunikation und (5) Sicherheit und Schutz. QPR-2026 deckt alle 5 Bereiche vollständig ab.",
   },
   {
+    cat: "Prüfung",
+    q: "Ersetzt QPR-2026 mein bestehendes QM-System?",
+    a: "Nein — QPR-2026 ist eine spezifische Ergänzung zur Prüfungsvorbereitung. Ihre bestehende QM-Software (Orgavision, myneva, roXtra o. ä.) läuft weiter. QPR-2026 fokussiert exklusiv auf die neuen MD-Qualitätsprüfungs-Richtlinien ab Juli 2026. Die beiden Systeme schließen sich nicht aus — sie ergänzen sich.",
+  },
+  {
+    cat: "Prüfung",
+    q: "Lohnt sich das noch, wenn die Prüfung in wenigen Wochen ist?",
+    a: "Gerade dann. Der Readiness-Check dauert 15 Minuten — und zeigt Ihnen sofort, welche Lücken prüfungsrelevant sind und welche nicht. So können Sie die verbleibende Zeit gezielt einsetzen, statt zu raten. Wer jetzt weiß, wo er steht, kann handeln. Wer es nicht weiß, hofft — und hofft ist keine Strategie vor einer C/D-Bewertung.",
+  },
+  {
+    cat: "Prüfung",
+    q: "Wir haben schon eine Prüfung hinter uns — brauchen wir das?",
+    a: "Das freut uns — und es zeigt, dass Sie grundsätzlich gut aufgestellt sind. Aber: Die neue QPR ab Juli 2026 ist kein Update der alten Systematik. Das Bewertungssystem wurde grundlegend geändert. Ergebnisqualität, neue Leitfragen, neue Bewertungslogik (A/B/C/D) — frühere Prüfungserfahrung ist ein Vorteil, aber kein Garant.",
+  },
+  {
+    cat: "Preis",
+    q: "Ist QPR-2026 zu teuer für unseren kleinen Dienst?",
+    a: "QPR-2026 kostet 80 € netto pro Monat und Dienst — ein einziger Preis, voller Funktionsumfang inklusive Readiness-Check, ohne Tarif-Staffelung und ohne Pro-Kopf-Abrechnung. Das entspricht etwa einer einzigen externen Beraterstunde, steht Ihnen aber rund um die Uhr zur Verfügung. Sie testen alles 14 Tage kostenlos (ohne Kreditkarte), bevor Sie sich entscheiden.",
+  },
+  {
+    cat: "Preis",
+    q: "Wir haben keine Zeit für ein neues Tool.",
+    a: "QPR-2026 spart mehr Zeit, als es kostet. Der Readiness-Check dauert 15 Minuten. Die Dokumentengenerierung ersetzt Stunden manueller Recherche und Anpassung. Und die prüffertige ZIP-Mappe exportieren Sie per Klick — statt tagelang Ordner zusammenzusuchen. QPR-2026 ist kein Zeitfresser; es ist der Grund, warum Sie nicht mehr Samstagnacht im Büro sitzen müssen.",
+  },
+  {
+    cat: "Datenschutz",
+    q: "Wie sicher sind meine Daten?",
+    a: "Server und Verarbeitung ausschließlich in Deutschland, DSGVO-konform, Ende-zu-Ende-verschlüsselt. Ihre Daten werden nicht weitergegeben — nicht an Krankenkassen, nicht an den Medizinischen Dienst, nicht an Verbände. Auf Wunsch stellen wir Ihnen einen Auftragsverarbeitungsvertrag (AVV) nach Art. 28 DSGVO zur Verfügung.",
+  },
+  {
+    cat: "Datenschutz",
     q: "Was passiert mit meinen Daten nach dem Test?",
     a: "Sie können alle Daten jederzeit exportieren und Ihr Konto löschen. Keine Abhängigkeit, keine versteckten Verträge. Daten werden nach Kontolöschung innerhalb von 30 Tagen unwiderruflich gelöscht.",
   },
   {
+    cat: "Technik",
     q: "Unterstützt QPR-2026 sowohl Teil 1a als auch Teil 1b?",
     a: "Ja. QPR Teil 1a betrifft ambulante Pflegedienste, Teil 1b ambulante Betreuungsdienste. Beide Module sind in QPR-2026 enthalten. Sie wählen beim Einrichten Ihres Dienstes, welches QPR für Sie gilt — oder aktivieren beide, falls Ihr Dienst beides anbietet.",
   },
 ];
+
+// Kategorie → Ampelfarben-Tag (Marken-CSS-Variablen)
+const catColor: Record<string, string> = {
+  "Prüfung": "var(--color-action-600)",
+  "Preis": "var(--color-ampel-b)",
+  "Datenschutz": "var(--color-ampel-a)",
+  "Technik": "var(--color-ampel-c)",
+};
+const categories = ["Alle", "Prüfung", "Preis", "Datenschutz", "Technik"];
 
 const faqs = limit ? allFaqs.slice(0, limit) : allFaqs;
 
@@ -72,12 +94,26 @@ const faqSchema = {
       <h2 id="faq-headline">Ihre Fragen — beantwortet, bevor Sie fragen müssen.</h2>
     </div>
 
+    {showFilter && (
+      <div class="faq-chips" role="group" aria-label="Fragen nach Kategorie filtern">
+        {categories.map((c, i) => (
+          <button
+            type="button"
+            class:list={["faq-chip", { on: i === 0 }]}
+            data-cat={c}
+            aria-pressed={i === 0 ? "true" : "false"}
+          >{c}</button>
+        ))}
+      </div>
+    )}
+
     <div style="display: flex; flex-direction: column; gap: 0.75rem;">
       {faqs.map((f) => (
         <details
-          class="card"
+          class="card faq-item"
           style="cursor: pointer;"
           name="faq"
+          data-cat={f.cat}
         >
           <summary
             style="
@@ -91,7 +127,12 @@ const faqSchema = {
               color: var(--color-neutral-900);
             "
           >
-            <span>{f.q}</span>
+            <span style="display: flex; align-items: flex-start; gap: 0.6rem;">
+              {showFilter && (
+                <span aria-hidden="true" style={`display:inline-block;width:8px;height:8px;border-radius:50%;margin-top:0.45rem;flex-shrink:0;background:${catColor[f.cat]};`}></span>
+              )}
+              <span>{f.q}</span>
+            </span>
             <svg
               width="20" height="20" viewBox="0 0 20 20" fill="currentColor"
               style="color: var(--color-neutral-600); flex-shrink: 0; transition: transform 200ms ease;"
@@ -104,6 +145,7 @@ const faqSchema = {
           <p style="color: var(--color-neutral-600); margin-top: 0.75rem; line-height: 1.7; margin-bottom: 0; font-size: 0.9375rem;">{f.a}</p>
         </details>
       ))}
+      <p class="faq-empty" hidden style="text-align:center; color: var(--color-neutral-600); margin: var(--space-6) 0 0;">Keine Fragen in dieser Kategorie.</p>
     </div>
 
     {limit && (
@@ -117,8 +159,66 @@ const faqSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </section>
 
+{showFilter && (
+  <script>
+    const chips = document.querySelectorAll<HTMLButtonElement>(".faq-chip");
+    const items = document.querySelectorAll<HTMLElement>(".faq-item");
+    const empty = document.querySelector<HTMLElement>(".faq-empty");
+
+    function applyFilter(cat: string) {
+      let visible = 0;
+      items.forEach((el) => {
+        const show = cat === "Alle" || el.dataset.cat === cat;
+        el.hidden = !show;
+        if (show) visible++;
+      });
+      if (empty) empty.hidden = visible !== 0;
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => {
+          c.classList.remove("on");
+          c.setAttribute("aria-pressed", "false");
+        });
+        chip.classList.add("on");
+        chip.setAttribute("aria-pressed", "true");
+        applyFilter(chip.dataset.cat || "Alle");
+      });
+    });
+  </script>
+)}
+
 <style>
   details[open] .faq-chevron {
     transform: rotate(180deg);
+  }
+
+  .faq-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    margin-bottom: var(--space-8);
+  }
+  .faq-chip {
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-neutral-200);
+    background: var(--color-white);
+    color: var(--color-neutral-600);
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  .faq-chip:hover {
+    border-color: var(--color-petrol-200);
+    color: var(--color-petrol-700);
+  }
+  .faq-chip.on {
+    background: var(--color-petrol-700);
+    border-color: var(--color-petrol-700);
+    color: #fff;
   }
 </style>

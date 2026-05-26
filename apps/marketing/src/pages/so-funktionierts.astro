@@ -55,77 +55,120 @@ const description =
   <ThreeSteps />
   <FeatureGrid />
 
-  <!-- Paradigmenwechsel-Erklärblock -->
-  <section style="padding: 4rem 0 5rem;" aria-labelledby="paradigma-headline">
+  <!-- Paradigmenwechsel-Erklärblock: Rot/Grün-Gegenüberstellung mit Pfeil -->
+  <section style="padding: 4rem 0 5rem; background: var(--color-petrol-050);" aria-labelledby="paradigma-headline">
     <div class="container-narrow">
       <div style="text-align: center; margin-bottom: 2.5rem;">
         <span class="section-label">Hintergrund</span>
         <h2 id="paradigma-headline">Der Paradigmenwechsel: Was sich wirklich ändert</h2>
       </div>
 
-      <div
-        style="
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-          gap: 1.5rem;
-        "
-      >
-        <div
-          class="card"
-          style="border-left: 4px solid var(--color-ampel-d);"
-        >
-          <h3 style="font-size: 1rem; font-weight: 700; margin: 0 0 0.75rem 0; color: var(--color-ampel-d);">
-            Bisher: Doku-Vollständigkeit
-          </h3>
-          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+      <div class="para-compare">
+        <div class="para-col para-before">
+          <span class="para-tag para-tag-before">Bisher</span>
+          <h3>Doku-Vollständigkeit</h3>
+          <ul>
             {[
               "Schulnoten 1–5 als Gesamtbewertung",
               "Fokus auf vollständige Pflegedokumentation",
               "Dicke Akten = gute Bewertung",
               "Bewertung wenig transparent",
             ].map(item => (
-              <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; color: var(--color-neutral-600);">
-                <span style="color: var(--color-ampel-d); font-weight: 700; flex-shrink: 0;">✗</span>
-                {item}
-              </li>
+              <li><span class="para-mk para-mk-before" aria-hidden="true">✗</span>{item}</li>
             ))}
           </ul>
         </div>
 
-        <div
-          class="card"
-          style="border-left: 4px solid var(--color-ampel-a);"
-        >
-          <h3 style="font-size: 1rem; font-weight: 700; margin: 0 0 0.75rem 0; color: var(--color-ampel-a);">
-            Ab 1.7.2026: Ergebnisqualität
-          </h3>
-          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+        <div class="para-arrow" aria-hidden="true"><span>→</span></div>
+
+        <div class="para-col para-after">
+          <span class="para-tag para-tag-after">Ab 1.7.2026</span>
+          <h3>Ergebnisqualität</h3>
+          <ul>
             {[
               "A/B/C/D-Bewertung je Qualitätsbereich",
               "Fokus auf tatsächliche Outcomes bei Pflegebedürftigen",
               "Risikomanagement und Beschwerdebearbeitung zentral",
               "Klare Kriterien — nachvollziehbar für Dienste",
             ].map(item => (
-              <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; color: var(--color-neutral-600);">
-                <span style="color: var(--color-ampel-a); font-weight: 700; flex-shrink: 0;">✓</span>
-                {item}
-              </li>
+              <li><span class="para-mk para-mk-after" aria-hidden="true">✓</span>{item}</li>
             ))}
           </ul>
         </div>
       </div>
 
-      <div
-        class="card-soft"
-        style="margin-top: 2rem; text-align: center;"
-      >
-        <p style="font-size: 0.9375rem; color: var(--color-neutral-600); margin: 0;">
-          QPR-2026 übersetzt diese neuen Anforderungen direkt in Ihren Arbeitsalltag —
-          damit Sie wissen, worauf es wirklich ankommt.
-        </p>
+      <div class="para-note">
+        QPR-2026 übersetzt diese neuen Anforderungen direkt in Ihren Arbeitsalltag —
+        damit Sie wissen, worauf es wirklich ankommt.
       </div>
     </div>
   </section>
+
+  <style>
+    .para-compare {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      align-items: stretch;
+    }
+    .para-col {
+      background: var(--color-white);
+      border-radius: 16px;
+      padding: 1.7rem;
+      border: 1px solid var(--color-outline);
+    }
+    .para-before { border-top: 5px solid var(--color-ampel-d); }
+    .para-after { border-top: 5px solid var(--color-ampel-a); }
+    .para-col h3 { font-size: 1.05rem; margin: 0 0 1rem; color: var(--color-petrol-900); }
+    .para-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.9rem;
+    }
+    .para-tag-before { background: var(--color-ampel-d-bg); color: var(--color-ampel-d); }
+    .para-tag-after { background: var(--color-ampel-a-bg); color: var(--color-ampel-a); }
+    .para-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+    .para-col li { display: flex; gap: 0.6rem; font-size: 0.92rem; color: var(--color-neutral-900); line-height: 1.45; }
+    .para-mk {
+      flex: 0 0 auto;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #fff;
+      margin-top: 1px;
+    }
+    .para-mk-before { background: var(--color-ampel-d); }
+    .para-mk-after { background: var(--color-ampel-a); }
+    .para-arrow { display: flex; align-items: center; justify-content: center; }
+    .para-arrow span {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--color-petrol-700);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 14px rgba(26, 82, 118, 0.3);
+    }
+    .para-note {
+      margin: 2rem auto 0;
+      max-width: 640px;
+      text-align: center;
+      background: var(--color-white);
+      border: 1px dashed var(--color-petrol-200);
+      border-radius: 14px;
+      padding: 1.1rem 1.4rem;
+      font-size: 0.94rem;
+      color: var(--color-neutral-600);
+    }
+    @media (max-width: 720px) {
+      .para-compare { grid-template-columns: 1fr; gap: 1rem; }
+      .para-arrow { transform: rotate(90deg); }
+    }
+  </style>
 
   <CTABlock
     headline="Bereit? In 15 Minuten wissen Sie, wo Sie stehen."

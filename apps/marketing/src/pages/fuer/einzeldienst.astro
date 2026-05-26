@@ -26,5 +26,181 @@ const description =
     ]}
     ctaHeadline="In 15 Minuten wissen Sie, wo Ihr Dienst steht."
     ctaSubline="Der Readiness-Check ist kostenlos und erfordert keine Registrierung. Starten Sie jetzt — vor dem 1. Juli 2026."
-  />
+    hidePain
+  >
+    <!-- Prozess-Timeline: 15-Min-Check → Ampel → Lücken → Generator → ZIP -->
+    <section slot="lead" style="padding: 4rem 0;" aria-labelledby="ablauf-headline">
+      <div class="container-narrow">
+        <div style="text-align: center; margin-bottom: 2.8rem;">
+          <span class="section-label">So läuft's ab</span>
+          <h2 id="ablauf-headline">In wenigen Stunden prüffertig</h2>
+        </div>
+
+        <ol class="ed-timeline">
+          <li class="ed-step">
+            <span class="ed-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="var(--color-action-600)" stroke-width="2"/><path d="M12 9v4l3 2" stroke="var(--color-action-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3h6" stroke="var(--color-action-600)" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <div class="card ed-card">
+              <div class="ed-num">Schritt 1</div>
+              <h3>15-Minuten-Check</h3>
+              <p>Beantworten Sie geführte Fragen je Qualitätsbereich — in einfacher Sprache, ohne Fachjargon. Ihre Antworten speichern sich automatisch.</p>
+              <span class="ed-pill">⏱ ca. 15 Minuten</span>
+            </div>
+          </li>
+
+          <li class="ed-step">
+            <span class="ed-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="8" r="3" fill="var(--color-ampel-a)"/><circle cx="12" cy="8" r="3" fill="var(--color-ampel-b)"/><circle cx="17" cy="8" r="3" fill="var(--color-ampel-d)"/><path d="M4 16h16" stroke="var(--color-petrol-700)" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <div class="card ed-card">
+              <div class="ed-num">Schritt 2</div>
+              <h3>Ampel-Ergebnis</h3>
+              <p>QPR-2026 zeigt sofort per A/B/C/D-Ampel, wo Sie pro Qualitätsbereich stehen — grün heißt sicher, rot heißt Handlungsbedarf.</p>
+              <div class="ed-ampel" aria-hidden="true">
+                <span class="ed-chip chip-a">A</span>
+                <span class="ed-chip chip-a">A</span>
+                <span class="ed-chip chip-b">B</span>
+                <span class="ed-chip chip-c">C</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="ed-step">
+            <span class="ed-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="var(--color-petrol-700)" stroke-width="2"/><path d="M8 9h8M8 13h6M8 17h4" stroke="var(--color-ampel-c)" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <div class="card ed-card">
+              <div class="ed-num">Schritt 3</div>
+              <h3>Lückenliste</h3>
+              <p>Eine klare Liste zeigt jede offene Lücke — sortiert nach Dringlichkeit, damit Sie zuerst das Wichtige angehen.</p>
+              <div class="ed-gaps" aria-hidden="true">
+                <span class="ed-gap"><span class="ed-dot" style="background: var(--color-ampel-c);"></span><span class="ed-skel" style="width:62%;"></span></span>
+                <span class="ed-gap"><span class="ed-dot" style="background: var(--color-ampel-b);"></span><span class="ed-skel" style="width:48%;"></span></span>
+                <span class="ed-gap"><span class="ed-dot" style="background: var(--color-ampel-b);"></span><span class="ed-skel" style="width:54%;"></span></span>
+              </div>
+            </div>
+          </li>
+
+          <li class="ed-step">
+            <span class="ed-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="var(--color-petrol-700)" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="var(--color-petrol-700)" stroke-width="2" stroke-linejoin="round"/><path d="M12 11v6M9 14l3 3 3-3" stroke="var(--color-ampel-a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="card ed-card">
+              <div class="ed-num">Schritt 4</div>
+              <h3>Vorlagen-Generator</h3>
+              <p>Zu jeder Lücke gibt es eine fachlich geprüfte Vorlage — Sie füllen aus statt von Null zu formulieren.</p>
+              <span class="ed-pill">📄 fertige Vorlage je Lücke</span>
+            </div>
+          </li>
+
+          <li class="ed-step">
+            <span class="ed-node ed-node-done" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17 19 7" stroke="var(--color-ampel-a)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="card ed-card ed-card-done">
+              <div class="ed-num" style="color: var(--color-ampel-a);">Ziel erreicht</div>
+              <h3>ZIP-Export — die prüffertige Mappe</h3>
+              <p>Am Ende laden Sie eine sortierte ZIP-Mappe mit Deckblatt und Inhaltsverzeichnis herunter — genau so, wie der Medizinische Dienst sie erwartet.</p>
+              <div class="ed-zip" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="var(--color-petrol-700)" stroke-width="2"/><path d="M10 3v3h4V3M11 9h2v2h-2zM11 12h2v2h-2z" stroke="var(--color-ampel-c)" stroke-width="1.6"/></svg>
+                <span class="ed-zip-fn">Pruefmappe_QPR-2026.zip</span>
+                <span class="ed-zip-sz">sortiert &amp; prüffertig</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </SegmentLanding>
+
+  <style>
+    .ed-timeline {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 62px;
+    }
+    .ed-timeline::before {
+      content: "";
+      position: absolute;
+      left: 23px;
+      top: 8px;
+      bottom: 30px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--color-action-600) 0%, var(--color-ampel-a) 100%);
+      border-radius: 2px;
+    }
+    .ed-step { position: relative; margin-bottom: 30px; }
+    .ed-step:last-child { margin-bottom: 0; }
+    .ed-node {
+      position: absolute;
+      left: -62px;
+      top: -2px;
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-white);
+      border: 2px solid var(--color-petrol-100);
+      box-shadow: 0 3px 10px rgba(26, 82, 118, 0.08);
+    }
+    .ed-node-done {
+      border-color: #BFE3CD;
+      background: var(--color-ampel-a-bg);
+    }
+    .ed-card { padding: 18px 22px; }
+    .ed-card-done {
+      border-color: #BFE3CD;
+      background: linear-gradient(180deg, #fff, var(--color-ampel-a-bg));
+    }
+    .ed-card h3 { margin: 3px 0 6px; color: var(--color-petrol-900); }
+    .ed-card p { font-size: 0.94rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0; }
+    .ed-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-action-600);
+    }
+    .ed-pill {
+      display: inline-block;
+      margin-top: 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--color-petrol-050);
+      color: var(--color-petrol-700);
+      border-radius: 7px;
+      padding: 3px 10px;
+    }
+    .ed-ampel { display: flex; gap: 8px; margin-top: 10px; }
+    .ed-chip {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .ed-gaps { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .ed-gap { display: flex; align-items: center; gap: 10px; }
+    .ed-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .ed-skel { height: 9px; border-radius: 5px; background: var(--color-petrol-050); }
+    .ed-zip {
+      margin-top: 10px;
+      border: 1px dashed var(--color-petrol-200);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-petrol-050);
+    }
+    .ed-zip-fn { font-size: 0.82rem; color: var(--color-petrol-900); font-weight: 600; }
+    .ed-zip-sz { font-size: 0.72rem; color: var(--color-neutral-600); margin-left: auto; }
+  </style>
 </BaseLayout>

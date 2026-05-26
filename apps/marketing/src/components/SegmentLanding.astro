@@ -25,6 +25,10 @@ interface Props {
   ctaText?: string;
   ctaHref?: string;
   priceNote?: string;
+  // Segment-spezifische Anpassungen: einzelne Standard-Blöcke ausblenden,
+  // um sie per <slot> durch eine eigene Sektion zu ersetzen.
+  hidePain?: boolean;
+  hideBenefits?: boolean;
 }
 
 const {
@@ -42,6 +46,8 @@ const {
   ctaText,
   ctaHref,
   priceNote,
+  hidePain = false,
+  hideBenefits = false,
 } = Astro.props;
 ---
 
@@ -76,7 +82,11 @@ const {
   </div>
 </section>
 
+<!-- Segment-spezifische Sektion (z. B. Prozess-Timeline, ROI-Rechner, Vergleich) -->
+<slot name="lead" />
+
 <!-- Ausgangslage: Ohne ↔ Mit QPR-2026 (Design-Refresh: Gegenüberstellung) -->
+{!hidePain && (
 <section style="padding: 4rem 0;" aria-labelledby="seg-pain-headline">
   <div class="container-narrow">
     <div style="text-align: center; margin-bottom: 2.5rem;">
@@ -117,8 +127,13 @@ const {
     </div>
   </div>
 </section>
+)}
+
+<!-- Segment-spezifische Sektion nach der Ausgangslage (z. B. ROI-Rechner) -->
+<slot />
 
 <!-- Nutzen / Wie QPR-2026 hilft -->
+{!hideBenefits && (
 <section style="padding: 4rem 0 5rem; background: var(--color-surface-dark);" aria-labelledby="seg-benefit-headline">
   <div class="container-wide">
     <div style="text-align: center; margin-bottom: 2.5rem; max-width: 56ch; margin-inline: auto;">
@@ -139,6 +154,7 @@ const {
     </div>
   </div>
 </section>
+)}
 
 <!-- Trust/Payoff: das QM-Prüfsiegel (#98 / grünes Ende vor dem CTA) -->
 <SiegelBlock />

@@ -26,5 +26,164 @@ const description =
     ]}
     ctaHeadline="Skalieren Sie Ihre QM-Beratung mit QPR-2026."
     ctaSubline="Testen Sie das Werkzeug kostenlos an einem Mandanten — oder sprechen Sie uns für ein Partner-/Agenturmodell an."
-  />
+    hidePain
+  >
+    <!-- ROI-/Zeitersparnis-Rechner -->
+    <section slot="lead" style="padding: 4rem 0;" aria-labelledby="roi-headline">
+      <div class="container-narrow">
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+          <span class="section-label">Ihr Hebel</span>
+          <h2 id="roi-headline">Was QPR-2026 Ihnen an Zeit spart</h2>
+          <p style="font-size: 1rem; color: var(--color-neutral-600); max-width: 50ch; margin: 0.5rem auto 0;">
+            Schätzwert auf Basis Ihrer Eckdaten — bewegen Sie die Regler, um Ihre Zeitersparnis pro Prüfzyklus zu sehen.
+          </p>
+        </div>
+
+        <div class="roi-calc">
+          <div class="roi-inputs">
+            <h3 style="margin: 0 0 18px;">Ihre Eckdaten</h3>
+            <div class="roi-ctrl">
+              <label for="roi-mandanten">Anzahl betreuter Mandanten</label>
+              <div class="roi-valrow"><span class="roi-val" id="roi-mandanten-val">8</span><span class="roi-unit">Mandanten</span></div>
+              <input type="range" id="roi-mandanten" min="1" max="40" value="8" step="1" class="roi-slider" />
+            </div>
+            <div class="roi-ctrl">
+              <label for="roi-stunden">Zeitaufwand pro Mandant &amp; Prüfung — heute</label>
+              <div class="roi-valrow"><span class="roi-val" id="roi-stunden-val">16</span><span class="roi-unit">Stunden</span></div>
+              <input type="range" id="roi-stunden" min="2" max="40" value="16" step="1" class="roi-slider" />
+            </div>
+            <p class="roi-note">Annahme: QPR-2026 spart rund <strong>75 %</strong> dieses Aufwands durch geführte Checklisten, Vorlagen und ZIP-Export. Werte sind eine Schätzung, kein verbindliches Versprechen.</p>
+          </div>
+          <div class="roi-result">
+            <span class="roi-lbl">Geschätzte Zeitersparnis</span>
+            <span class="roi-big"><span id="roi-saved">96</span> Std.</span>
+            <span class="roi-sub">über alle Mandanten pro Prüfzyklus</span>
+            <div class="roi-breakdown">
+              <div class="roi-brow"><span id="roi-formula">8 Mandanten × 12 Std.</span><b id="roi-saved-2">96 Std.</b></div>
+              <div class="roi-brow"><span>entspricht rund</span><b id="roi-weeks">≈ 2,5 Arbeitswochen</b></div>
+              <div class="roi-brow"><span>Kapazität für etwa</span><b id="roi-extra">+3 weitere Mandanten</b></div>
+            </div>
+            <span class="roi-grow">🌱 mehr Häuser prüfungssicher in gleicher Zeit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </SegmentLanding>
+
+  <script>
+    const SAVE_RATE = 0.75;     // Anteil des heutigen Aufwands, der wegfällt
+    const HOURS_PER_WEEK = 38;  // für Umrechnung in Arbeitswochen
+
+    const mInput = document.getElementById("roi-mandanten") as HTMLInputElement | null;
+    const hInput = document.getElementById("roi-stunden") as HTMLInputElement | null;
+
+    function fmt(n: number): string {
+      return n.toLocaleString("de-DE", { maximumFractionDigits: n < 10 ? 1 : 0 });
+    }
+
+    function update() {
+      if (!mInput || !hInput) return;
+      const mandanten = parseInt(mInput.value, 10);
+      const stunden = parseInt(hInput.value, 10);
+      const savedPerMandant = Math.round(stunden * SAVE_RATE);
+      const saved = mandanten * savedPerMandant;
+      const weeks = saved / HOURS_PER_WEEK;
+      // freigewordene Zeit / heutiger Aufwand je Mandant = zusätzliche Kapazität
+      const extra = stunden > 0 ? Math.floor(saved / stunden) : 0;
+
+      const set = (id: string, val: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      set("roi-mandanten-val", String(mandanten));
+      set("roi-stunden-val", String(stunden));
+      set("roi-saved", fmt(saved));
+      set("roi-saved-2", fmt(saved) + " Std.");
+      set("roi-formula", `${mandanten} Mandanten × ${savedPerMandant} Std.`);
+      set("roi-weeks", `≈ ${fmt(weeks)} Arbeitswochen`);
+      set("roi-extra", extra > 0 ? `+${extra} weitere Mandanten` : "—");
+    }
+
+    mInput?.addEventListener("input", update);
+    hInput?.addEventListener("input", update);
+    update();
+  </script>
+
+  <style>
+    .roi-calc {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--color-neutral-200);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--color-white);
+      box-shadow: 0 6px 24px rgba(26, 82, 118, 0.08);
+    }
+    .roi-inputs { padding: 30px 32px; border-right: 1px solid var(--color-neutral-200); }
+    .roi-inputs h3 { font-size: 1.05rem; color: var(--color-petrol-900); }
+    .roi-ctrl { margin-bottom: 22px; }
+    .roi-ctrl label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--color-neutral-700); margin-bottom: 10px; }
+    .roi-valrow { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+    .roi-val { font-size: 1.6rem; font-weight: 800; color: var(--color-action-600); font-variant-numeric: tabular-nums; }
+    .roi-unit { font-size: 0.84rem; color: var(--color-neutral-600); }
+    .roi-slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: var(--color-petrol-100);
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      accent-color: var(--color-action-600);
+    }
+    .roi-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--color-action-600);
+      box-shadow: 0 2px 6px rgba(36, 113, 163, 0.3);
+      cursor: pointer;
+    }
+    .roi-slider::-moz-range-thumb {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--color-action-600);
+      box-shadow: 0 2px 6px rgba(36, 113, 163, 0.3);
+      cursor: pointer;
+    }
+    .roi-note { font-size: 0.78rem; color: var(--color-neutral-600); line-height: 1.55; margin: 0; }
+    .roi-result {
+      padding: 30px 32px;
+      background: linear-gradient(180deg, #fff, var(--color-petrol-050));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .roi-lbl { font-size: 0.84rem; font-weight: 700; color: var(--color-neutral-600); text-transform: uppercase; letter-spacing: 0.06em; }
+    .roi-big { font-size: 3rem; font-weight: 800; color: var(--color-ampel-a); line-height: 1; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+    .roi-sub { font-size: 0.92rem; color: var(--color-neutral-600); }
+    .roi-breakdown { margin-top: 22px; border-top: 1px dashed var(--color-petrol-200); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .roi-brow { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--color-neutral-700); }
+    .roi-brow b { color: var(--color-petrol-900); }
+    .roi-grow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--color-ampel-a);
+      background: var(--color-ampel-a-bg);
+      border: 1px solid #BFE3CD;
+      border-radius: 100px;
+      padding: 5px 12px;
+      align-self: flex-start;
+    }
+    @media (max-width: 640px) {
+      .roi-calc { grid-template-columns: 1fr; }
+      .roi-inputs { border-right: none; border-bottom: 1px solid var(--color-neutral-200); }
+    }
+  </style>
 </BaseLayout>
