@@ -150,6 +150,29 @@ export function bewertungTone(b: FgBewertung | null): BadgeTone {
   }
 }
 
+/**
+ * Kurz-Label für den Inline-Eval-Chip unter der Antwort (Mockup #120):
+ * grün „sicher", gelb „teilweise", orange „lückenhaft", rot „unsicher".
+ */
+export function bewertungChipLabel(b: FgBewertung | null): string {
+  switch (b) {
+    case "A":
+    case "binaer_ja":
+      return "sicher beantwortet";
+    case "B":
+      return "teilweise";
+    case "C":
+      return "lückenhaft";
+    case "D":
+    case "binaer_nein":
+      return "unsicher";
+    case "freitext":
+      return "qualitatives Feedback";
+    default:
+      return "offen";
+  }
+}
+
 export function bewertungLabel(b: FgBewertung | null): string {
   switch (b) {
     case "A":

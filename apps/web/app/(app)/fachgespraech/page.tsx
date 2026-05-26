@@ -253,6 +253,13 @@ function kategorieFarbe(key: string): { bar: string; text: string; dot: string }
   return { bar: "bg-ampel-rot", text: "text-ampel-rot", dot: "bg-ampel-rot" };
 }
 
+/** Ampel-Einfärbung der Top-Lücken nach Rang (0 = höchste Relevanz → rot). */
+function lueckeChipFarbe(index: number): { cls: string; dot: string } {
+  if (index === 0) return { cls: "border-red-200 bg-red-50 text-red-700", dot: "bg-ampel-rot" };
+  if (index === 1) return { cls: "border-orange-200 bg-orange-50 text-orange-700", dot: "bg-ampel-orange" };
+  return { cls: "border-yellow-200 bg-yellow-50 text-yellow-800", dot: "bg-ampel-gelb" };
+}
+
 function SummaryView({ summary }: { summary: Record<string, unknown> }) {
   const verteilung = (summary.verteilung as Record<string, number>) || {};
   const topLuecken = (summary.top_luecken as string[]) || [];
@@ -299,17 +306,24 @@ function SummaryView({ summary }: { summary: Record<string, unknown> }) {
         )}
       </div>
 
-      {/* Top-Lücken als Pills */}
+      {/* Top-Lücken als farbige Ampel-Chips (Mockup #120): nach Rang absteigend
+          eingefärbt (rot → orange → gelb), wie im Mockup D/C/B. */}
       {topLuecken.length > 0 && (
         <div>
           <p className="mb-2 font-semibold text-gray-900">Top-Lücken</p>
           <div className="flex flex-wrap gap-2">
-            {topLuecken.map((l, i) => (
-              <span key={i} className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-medium text-red-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-ampel-rot" />
-                {l}
-              </span>
-            ))}
+            {topLuecken.map((l, i) => {
+              const c = lueckeChipFarbe(i);
+              return (
+                <span
+                  key={i}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${c.cls}`}
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />
+                  {l}
+                </span>
+              );
+            })}
           </div>
         </div>
       )}

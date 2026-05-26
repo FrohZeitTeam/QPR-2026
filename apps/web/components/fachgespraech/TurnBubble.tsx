@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { Badge } from "@/components/ui";
-import { bewertungLabel, bewertungTone, type FgTurn } from "@/lib/fachgespraech";
+import {
+  bewertungChipLabel,
+  bewertungLabel,
+  bewertungTone,
+  type FgTurn,
+} from "@/lib/fachgespraech";
 
 /**
  * Ein abgeschlossener Gesprächs-Turn: KI-Frage, Antwort der Fachkraft und — falls
@@ -37,6 +42,16 @@ export function TurnBubble({ turn }: { turn: FgTurn }) {
             <p className="text-xs font-semibold text-gray-500 mb-1">Ihre Antwort</p>
             <p className="whitespace-pre-wrap">{turn.antwort}</p>
           </div>
+        </div>
+      )}
+
+      {/* Inline-Eval-Chip direkt unter der Antwort (Mockup #120): grün „sicher",
+          gelb „teilweise", orange „lückenhaft", rot „unsicher". */}
+      {turn.antwort && turn.bewertung && (
+        <div className="flex justify-end">
+          <Badge tone={bewertungTone(turn.bewertung)} dot>
+            {bewertungChipLabel(turn.bewertung)}
+          </Badge>
         </div>
       )}
 

@@ -9,6 +9,7 @@
  * hier ist die Übersicht + Priorisierung.
  */
 
+import { GrowthPlant } from "@/components/illustrations/GrowthPlant";
 import { AMPEL_UI, type IntakePlan } from "@/lib/intake";
 import { qbFriendly } from "@/lib/qb-labels";
 
@@ -177,6 +178,27 @@ export function MassnahmenPlan({ plan, pruefteil, onJump }: MassnahmenPlanProps)
             })}
           </ol>
         )}
+      </div>
+
+      {/* Fortschritts-Pflanze (#106): wächst mit dem realen Bearbeitungsstand.
+          Speist GrowthPlant mit answeredPct — bei 100 % blüht sie. */}
+      <div className="rounded-xl border border-gray-200 bg-gradient-to-b from-white to-petrol-50 p-4 text-center">
+        <div className="flex justify-center">
+          <GrowthPlant progress={answeredPct} size={132} sway={answeredPct >= 100} />
+        </div>
+        <p className="mt-1 text-sm font-semibold text-petrol-900">
+          {answeredPct >= 100
+            ? "In voller Blüte — alles beantwortet."
+            : answeredPct >= 50
+              ? "Sie machen das großartig."
+              : "Schritt für Schritt wächst Ihr Bild."}
+        </p>
+        <p className="mt-0.5 text-xs text-gray-500">
+          {answeredPct} % geschafft — der Rest geht in Ihrem Tempo.
+        </p>
+        <span className="mt-2.5 inline-block rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-[11px] font-semibold text-green-700">
+          🌱 wächst mit Ihrem Bearbeitungsstand — bei 100 % blüht sie 🌸
+        </span>
       </div>
     </div>
   );
