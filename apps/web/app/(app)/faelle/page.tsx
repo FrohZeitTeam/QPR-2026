@@ -91,53 +91,65 @@ export default function FaellePage() {
         }
       />
 
-      <Alert tone="info" title="Selbsteinschätzung, keine MD-Bewertung">
-        Dieses Modul erzeugt eine pseudonyme Selbst-Plausibilisierung. Es ist
-        weder eine amtliche Note noch ein Fall-übergreifender Gesamtscore und
-        ersetzt keine MD-Bewertung. Leitlinie: lieber falsch-gelb als
-        falsch-grün.
-      </Alert>
-
-      <Alert tone="warning" title="Datenschutz">
-        Bitte in keinem Feld Klarnamen, Geburtsdaten oder andere personenbezogene
-        Daten eintragen. Verwenden Sie ausschließlich Pseudonyme („Person 3“).
-      </Alert>
+      {/* Kompakte Hinweis-Pills + ausklappbares „Warum?" (Design-Refresh #114) */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-petrol-200 bg-petrol-50 px-2.5 py-1 text-xs font-medium text-petrol-700">
+          ⓘ Selbsteinschätzung — keine MD-Bewertung, kein Gesamtscore
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800">
+          🔒 Datenschutz: nur Pseudonyme, keine Klarnamen oder Geburtsdaten
+        </span>
+        <details className="group">
+          <summary className="cursor-pointer list-none text-xs font-semibold text-petrol-700 hover:underline">
+            Warum? Details ansehen →
+          </summary>
+          <div className="mt-2 rounded-lg border border-gray-200 bg-white p-3 text-xs leading-relaxed text-gray-600">
+            Dieses Modul erzeugt eine pseudonyme Selbst-Plausibilisierung der Wirksamkeits-Kette
+            (Bedarf → Planung → Durchführung → Wirksamkeit → Nachsteuerung). Es ist weder eine
+            amtliche Note noch ein fallübergreifender Gesamtscore und ersetzt keine MD-Bewertung.
+            Leitlinie: lieber falsch-gelb als falsch-grün. Bitte in keinem Feld Klarnamen,
+            Geburtsdaten oder andere personenbezogene Daten eintragen — nur Pseudonyme („Person 3").
+          </div>
+        </details>
+      </div>
 
       {showForm && (
         <CaseForm onCreated={handleCreated} onCancel={() => setShowForm(false)} />
       )}
 
-      {/* ── Stichproben-Vorbereitung ──────────────────────────────────────── */}
-      <Card className="p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold text-gray-700">
-              Stichproben-Vorbereitung
-            </p>
-            <p className="text-xs text-gray-500">
-              Stellen Sie Ihre ~9er-Stichprobe nach den MD-Achsen zusammen.
+      {/* ── Stichproben-Vorschlag für den Prüftag (Design-Refresh #114) ──────── */}
+      <div
+        className="rounded-2xl p-5 text-white shadow-sm"
+        style={{ background: "linear-gradient(135deg, var(--color-petrol-700), var(--color-petrol-900))" }}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-base font-bold">Stichproben-Vorschlag für den Prüftag</p>
+            <p className="mt-0.5 text-sm text-white/80">
+              Automatisch ausgewogener Bei-Mix nach den MD-Achsen — schwache Glieder zuerst.
             </p>
           </div>
-          <Button
-            variant="secondary"
+          <button
+            type="button"
             onClick={loadVorschlag}
             disabled={vorschlagLoading || cases.length === 0}
+            className="shrink-0 rounded-lg bg-white/15 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/30 transition-colors hover:bg-white/25 disabled:opacity-50"
           >
-            {vorschlagLoading ? "Lädt …" : "Mix vorschlagen"}
-          </Button>
+            {vorschlagLoading ? "Lädt …" : vorschlag ? "Mix neu vorschlagen" : "Mix vorschlagen"}
+          </button>
         </div>
         {vorschlag && (
-          <div className="mt-4 space-y-3">
-            <p className="text-xs text-gray-500">
-              Vorschlag ({vorschlag.vorschlag.length} Fälle) – schwächste Glieder:{" "}
-              {vorschlag.schwaechste_glieder.length}
+          <div className="mt-4">
+            <p className="text-xs font-medium uppercase tracking-wide text-white/70">
+              Vorgeschlagene Auswahl · {vorschlag.vorschlag.length} Fälle ·{" "}
+              {vorschlag.schwaechste_glieder.length} schwächste Glieder
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               {vorschlag.vorschlag.map((v) => (
                 <Link
                   key={v.public_token}
                   href={`/faelle/${v.public_token}`}
-                  className="text-xs rounded-full border border-gray-200 px-3 py-1 hover:border-gray-300"
+                  className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-white/25"
                 >
                   {v.person_ref}
                 </Link>
@@ -145,7 +157,7 @@ export default function FaellePage() {
             </div>
           </div>
         )}
-      </Card>
+      </div>
 
       {/* ── Filter ────────────────────────────────────────────────────────── */}
       <Card className="p-4">
@@ -248,15 +260,24 @@ export default function FaellePage() {
                     <td className="px-4 py-3 text-gray-600">
                       {merkmal(c.hkp_aufwand, HKP_OPTIONS)}
                     </td>
-                    <td className="px-4 py-3 text-gray-600">
-                      {c.in_musterstichprobe ? "Ja" : "—"}
+                    <td className="px-4 py-3">
+                      {c.in_musterstichprobe ? (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-700">
+                          ✓ Ja
+                        </span>
+                      ) : (
+                        <span className="text-gray-300">—</span>
+                      )}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/faelle/${c.public_token}`}
-                        className="text-cta text-sm underline hover:no-underline"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-petrol-700 hover:underline"
                       >
                         Öffnen
+                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
                       </Link>
                     </td>
                   </tr>
