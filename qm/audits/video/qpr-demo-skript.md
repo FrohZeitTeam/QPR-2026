@@ -10,7 +10,7 @@ Zeitmarken = Segmentstart im Video.
 | 2 | 0:09 | Logo baut sich auf | „QPR-2026 bringt Ruhe in die Vorbereitung." | „QPR-2026 · Am Prüftag wissen, dass alles grün ist." |
 | 3 | 0:12 | Dashboard scrollt durch | „In nur 15 Minuten zeigt der Readiness-Check, wo Ihr Dienst steht." | „1 · Readiness-Check — in 15 Minuten" |
 | 4 | 0:19 | Lückenliste scrollt, A/B/C/D-Ampel | „Die Ampel A bis D macht jede Lücke sichtbar — priorisiert nach Dringlichkeit." | „2 · Ampel A/B/C/D zeigt jede Lücke" |
-| 5 | 0:27 | Dokumente/Mappe scrollt | „Über 35 Vorlagen werden automatisch befüllt — Ihre prüffertige Mappe als ZIP und PDF, per Klick." | „3 · Prüffertige Mappe — per Klick" · „35+ Vorlagen automatisch befüllt / Alles als ZIP & PDF exportierbar" |
+| 5 | 0:27 | Dokumente/Mappe scrollt | „Über 50 Vorlagen werden automatisch befüllt — Ihre prüffertige Mappe als ZIP und PDF, per Klick." | „3 · Prüffertige Mappe — per Klick" · „50+ Vorlagen automatisch befüllt / Alles als ZIP & PDF exportierbar" |
 | 6 | 0:32 | Pflanze blüht, QM-Siegel, CTA | „Geschafft — prüffertig und gelassen. Starten Sie heute, kostenlos." | „Geschafft — prüffertig & gelassen." · „QM-Prüfsiegel" · „Jetzt kostenlos prüfen — in 15 Minuten · qpr.froehlichdienste.de" |
 
 **Hinweise für die Vertonung**
