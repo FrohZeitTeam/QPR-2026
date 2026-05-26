@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --cta:#2471A3;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ag:#2ECC71; --ay:#F4C20D; --ao:#E67E22; --ar:#E74C3C;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;box-sizing:border-box;}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:var(--font);}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;}
+  .scene{position:absolute;inset:0;opacity:0;}
+  /* Backgrounds */
+  .bg-petrol{background:linear-gradient(135deg,var(--petrol-700),var(--petrol-900));}
+  .bg-light{background:radial-gradient(120% 120% at 50% 0%, #ffffff 0%, var(--petrol-050) 100%);}
+  /* generic */
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .cap{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:14px;}
+  .chip{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;
+    padding:14px 28px;font-size:30px;font-weight:800;color:var(--petrol-900);box-shadow:0 10px 30px rgba(14,58,79,.12);}
+  .chip .num{width:46px;height:46px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;font-size:26px;}
+  .sub{font-size:24px;color:#5b6b78;font-weight:600;}
+
+  /* device frame */
+  .frame{position:absolute;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #dfe6ec;
+    box-shadow:0 40px 90px rgba(14,58,79,.30);}
+  .frame .bar{height:46px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:9px;padding:0 18px;}
+  .frame .bar i{width:13px;height:13px;border-radius:50%;display:block;}
+  .frame .vp{position:relative;overflow:hidden;background:#fff;}
+  .frame .vp img{width:100%;display:block;will-change:transform;}
+
+  /* text */
+  .big{font-size:72px;font-weight:800;letter-spacing:-.02em;line-height:1.08;color:#fff;text-align:center;max-width:1300px;}
+  .big .grn{color:#7CE0A8;}
+  .badge-date{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+    color:#fff;border-radius:999px;padding:12px 26px;font-size:28px;font-weight:700;}
+  .dot{width:14px;height:14px;border-radius:50%;background:#FCD34D;}
+  .pbul{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:700;color:#fff;}
+  .pbul .x{width:40px;height:40px;border-radius:50%;background:rgba(231,76,60,.25);color:#ff8a7a;display:grid;place-items:center;font-size:26px;border:1px solid rgba(231,76,60,.5);}
+
+  /* PDF papers */
+  .pdf{position:absolute;width:120px;height:152px;background:#fff;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.25);}
+  .pdf::before{content:"PDF";position:absolute;left:10px;top:12px;font-size:16px;font-weight:800;color:#E74C3C;}
+  .pdf .ln{position:absolute;left:10px;right:10px;height:7px;border-radius:4px;background:#e8edf2;}
+
+  /* logo mark */
+  .mark{position:relative;width:150px;height:150px;border-radius:34px;background:var(--petrol-700);box-shadow:0 20px 50px rgba(14,58,79,.35);}
+  .mark .t{position:absolute;width:56px;height:56px;border-radius:15px;}
+  .wordmark{font-size:64px;font-weight:800;color:#fff;letter-spacing:-.02em;}
+  .wordmark i{font-style:normal;color:#7FC4E8;}
+
+  /* ampel chips */
+  .ampel-wrap{position:absolute;display:flex;flex-direction:column;gap:16px;}
+  .arow{display:flex;align-items:center;gap:18px;background:#fff;border-radius:16px;padding:16px 24px;box-shadow:0 16px 40px rgba(14,58,79,.16);min-width:520px;}
+  .arow .g{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:30px;}
+  .arow .nm{font-size:28px;font-weight:700;color:#374151;}
+  .arow .st{margin-left:auto;font-size:22px;font-weight:800;padding:8px 16px;border-radius:10px;}
+
+  /* plant */
+  .plantbox{position:absolute;transform-origin:bottom center;}
+
+  /* seal */
+  .seal{position:absolute;width:360px;height:360px;}
+  /* counter */
+  .counter{font-size:120px;font-weight:800;color:#fff;}
+  .ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:var(--petrol-700);}
+
+  .cta-btn{display:inline-flex;align-items:center;gap:14px;background:#fff;color:var(--petrol-900);font-size:36px;font-weight:800;
+    border-radius:16px;padding:22px 44px;box-shadow:0 20px 50px rgba(0,0,0,.25);}
+  .url{font-size:30px;color:rgba(255,255,255,.92);font-weight:700;margin-top:26px;letter-spacing:.01em;}
+</style></head>
+<body>
+<div id="stage">
+
+  <!-- S0 PROBLEM -->
+  <div class="scene bg-petrol" id="s0">
+    <div style="position:absolute; left:0; right:0; top:84px; display:flex; flex-direction:column; align-items:center; gap:22px;">
+      <div class="badge-date" id="s0date"><span class="dot"></span> Stichtag · 1. Juli 2026</div>
+      <div class="big" id="s0head" style="font-size:64px; max-width:1180px;">Die neue MD-Qualitätsprüfung<br>kommt — sind Sie bereit?</div>
+    </div>
+    <!-- Figur -->
+    <div id="figure" style="position:absolute; left:250px; top:520px;"></div>
+    <!-- PDFs -->
+    <div id="pdfs"></div>
+    <!-- Problem-Bullets -->
+    <div id="s0bul" style="position:absolute; right:170px; top:470px; display:flex; flex-direction:column; gap:34px;">
+      <div class="pbul" data-i="0"><span class="x">!</span> Über 50 geforderte Dokumente</div>
+      <div class="pbul" data-i="1"><span class="x">!</span> Prüfungsdruck, wenig Zeit</div>
+      <div class="pbul" data-i="2"><span class="x">!</span> Ergebnisse werden veröffentlicht</div>
+    </div>
+  </div>
+
+  <!-- S1 LOGO -->
+  <div class="scene bg-light" id="s1">
+    <div class="center" style="gap:40px;">
+      <div style="display:flex; align-items:center; gap:30px;">
+        <div class="mark" id="mark">
+          <span class="t" style="left:18px;top:18px;background:var(--ag);" data-k="0"></span>
+          <span class="t" style="right:18px;top:18px;background:var(--ay);" data-k="1"></span>
+          <span class="t" style="left:18px;bottom:18px;background:var(--ao);" data-k="2"></span>
+          <span class="t" style="right:18px;bottom:18px;background:var(--ar);" data-k="3"></span>
+        </div>
+        <div class="wordmark" style="color:var(--petrol-900)">QPR<i style="color:var(--cta)">-2026</i></div>
+      </div>
+      <div class="big" id="s1claim" style="color:var(--petrol-900)">Am Prüftag wissen, dass <span class="grn" style="color:var(--a)">alles grün ist.</span></div>
+    </div>
+  </div>
+
+  <!-- S2 READINESS -->
+  <div class="scene bg-light" id="s2">
+    <div class="cap" style="top:70px;"><div class="chip"><span class="num">1</span> Readiness-Check — in 15 Minuten</div></div>
+    <div class="frame" id="f2" style="left:430px;top:170px;width:1060px;height:820px;">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+        <span style="margin-left:14px;font-size:18px;color:#94a3b8;">qpr.froehlichdienste.de · Dashboard</span></div>
+      <div class="vp" style="height:774px;"><img id="img2" src="shot_dashboard.png"></div>
+    </div>
+  </div>
+
+  <!-- S3 AMPEL + LÜCKEN -->
+  <div class="scene bg-light" id="s3">
+    <div class="cap" style="top:70px;"><div class="chip"><span class="num">2</span> Ampel A/B/C/D zeigt jede Lücke</div></div>
+    <div class="frame" id="f3" style="left:120px;top:180px;width:880px;height:800px;">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+        <span style="margin-left:14px;font-size:18px;color:#94a3b8;">Lückenliste</span></div>
+      <div class="vp" style="height:754px;"><img id="img3" src="shot_luecken.png"></div>
+    </div>
+    <div class="ampel-wrap" id="amp" style="right:120px;top:300px;">
+      <div class="arow" data-i="0"><span class="g" style="background:var(--a)">A</span><span class="nm">Sichere Versorgung</span><span class="st" style="background:#E9F7EF;color:var(--a)">grün</span></div>
+      <div class="arow" data-i="1"><span class="g" style="background:var(--b)">B</span><span class="nm">Vereinbarte Leistungen</span><span class="st" style="background:#FEF9E7;color:var(--b)">gelb</span></div>
+      <div class="arow" data-i="2"><span class="g" style="background:var(--c)">C</span><span class="nm">Ärztl. Behandlung</span><span class="st" style="background:#FDF1E7;color:var(--c)">Handlungsbedarf</span></div>
+      <div class="arow" data-i="3"><span class="g" style="background:var(--d)">D</span><span class="nm">Rund um die Versorgung</span><span class="st" style="background:#FBEAE8;color:var(--d)">neg. Folgen</span></div>
+    </div>
+  </div>
+
+  <!-- S4 GENERATOR / MAPPE -->
+  <div class="scene bg-light" id="s4">
+    <div class="cap" style="top:70px;"><div class="chip"><span class="num">3</span> Prüffertige Mappe — per Klick</div></div>
+    <div class="frame" id="f4" style="left:120px;top:180px;width:980px;height:800px;">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+        <span style="margin-left:14px;font-size:18px;color:#94a3b8;">Dokumente &amp; Mappe</span></div>
+      <div class="vp" style="height:754px;"><img id="img4" src="shot_dokumente.png"></div>
+    </div>
+    <div id="s4side" style="position:absolute;right:130px;top:330px;display:flex;flex-direction:column;gap:26px;align-items:flex-start;">
+      <div class="chip" style="font-size:34px;">📄 35+ Vorlagen — automatisch befüllt</div>
+      <div class="chip" style="font-size:34px;">🗂️ Alles als ZIP &amp; PDF exportierbar</div>
+    </div>
+  </div>
+
+  <!-- S5 ERFOLG + SIEGEL + CTA -->
+  <div class="scene bg-petrol" id="s5">
+    <div class="center" id="s5wrap" style="gap:30px;">
+      <div id="s5plant" class="plantbox" style="position:relative;"></div>
+      <div class="big" id="s5head" style="font-size:58px;">Geschafft — prüffertig &amp; gelassen.</div>
+    </div>
+    <div class="seal" id="seal" style="right:230px;top:170px;"></div>
+    <div id="cta" style="position:absolute;left:0;right:0;bottom:120px;display:flex;flex-direction:column;align-items:center;">
+      <div class="cta-btn">Jetzt kostenlos prüfen — in 15 Minuten</div>
+      <div class="url">qpr.froehlichdienste.de</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const inv=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const easeIO=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const easeOut=p=>1-Math.pow(1-p,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+function fade(t,start,end,fi=0.45,fo=0.45){
+  const a=clamp((t-start)/fi,0,1);
+  const b=1-clamp((t-(end-fo))/fo,0,1);
+  return clamp(Math.min(a,b),0,1);
+}
+const SC={ s0:[0,7.6], s1:[7.4,14.8], s2:[14.6,22.4], s3:[22.2,27.6], s4:[27.4,34.6], s5:[34.4,58.5] };
+const el=id=>document.getElementById(id);
+
+// build figure (care worker) — worried/happy via param
+function figureSVG(happy){
+  const mouth = happy ? "M70 118 q20 22 40 0" : "M72 122 q18 -14 36 0";
+  const brow = happy ? "M58 84 h22 M100 84 h22" : "M58 90 l22 -8 M100 82 l22 8";
+  return `<svg width="280" height="360" viewBox="0 0 180 240">
+    <ellipse cx="90" cy="232" rx="62" ry="9" fill="#0a2230" opacity=".25"/>
+    <rect x="40" y="120" width="100" height="110" rx="26" fill="#2E86C1"/>
+    <rect x="40" y="120" width="100" height="34" rx="16" fill="#1A5276"/>
+    <rect x="78" y="120" width="24" height="40" rx="6" fill="#fff" opacity=".9"/>
+    <circle cx="90" cy="74" r="46" fill="#F1C9A5"/>
+    <path d="M44 70 a46 46 0 0 1 92 0 v-6 a46 30 0 0 0 -92 0z" fill="#5b3b2e"/>
+    <circle cx="72" cy="74" r="6" fill="#33414d"/>
+    <circle cx="108" cy="74" r="6" fill="#33414d"/>
+    <path d="${brow}" stroke="#5b3b2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="${mouth}" stroke="#9b5b46" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+el('figure').innerHTML=figureSVG(false);
+
+// PDFs
+const pdfHost=el('pdfs');
+const PDFS=[];
+const pdfPos=[[470,640,-12],[600,690,8],[540,560,-4],[660,600,16],[500,700,-18],[630,540,6],[700,660,-9],[460,540,12]];
+pdfPos.forEach((p,i)=>{ const d=document.createElement('div'); d.className='pdf';
+  d.innerHTML='<span class="ln" style="top:44px"></span><span class="ln" style="top:60px"></span><span class="ln" style="top:76px;right:40px"></span>';
+  pdfHost.appendChild(d); PDFS.push({d,x:p[0],y:p[1],r:p[2]}); });
+
+// plant SVG (bloom) for S5 — pot + leaves + flowers, animate grow via scaleY + flower opacity
+function plantSVG(){return `<svg id="plantsvg" width="300" height="380" viewBox="0 0 120 160">
+  <ellipse cx="60" cy="150" rx="42" ry="7" fill="#0a2230" opacity=".3"/>
+  <path d="M44 128 H76 L72 144 H48 Z" fill="#1A5276"/><path d="M42 122 H78 L76 130 H44 Z" fill="#E08A47"/>
+  <g id="stem">
+    <path d="M60 124 C60 92 60 70 60 46" stroke="#1E8449" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 106 C45 102 37 87 40 72 C57 78 64 92 60 106Z" fill="#27AE60"/>
+    <path d="M60 94 C77 88 85 71 81 56 C63 62 56 80 60 94Z" fill="#2ECC71"/>
+    <path d="M60 80 C48 75 42 62 45 50 C60 55 66 70 60 80Z" fill="#1E8449"/>
+  </g>
+  <g id="flowers">
+    <g transform="translate(60,40)" fill="#EC4899"><ellipse cx="0" cy="-8" rx="4" ry="6"/><ellipse cx="7.6" cy="-2.5" rx="4" ry="6" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="4" ry="6" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="4" ry="6" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="4" ry="6" transform="rotate(288 -7.6 -2.5)"/></g>
+    <circle cx="60" cy="40" r="4.2" fill="#F4C20D"/>
+    <g transform="translate(40,62) scale(.8)" fill="#F472B6"><ellipse cx="0" cy="-8" rx="4" ry="6"/><ellipse cx="7.6" cy="-2.5" rx="4" ry="6" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="4" ry="6" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="4" ry="6" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="4" ry="6" transform="rotate(288 -7.6 -2.5)"/></g>
+    <circle cx="40" cy="62" r="3.4" fill="#F4C20D"/>
+  </g></svg>`;}
+el('s5plant').innerHTML=plantSVG();
+
+// seal
+el('seal').innerHTML=`<svg width="360" height="360" viewBox="0 0 120 120">
+  <g id="sealg">
+  <circle cx="60" cy="60" r="50" fill="#E9F7EF" stroke="#1E8449" stroke-width="4"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#1E8449" stroke-width="2" stroke-dasharray="3 5" opacity=".6"/>
+  <path d="M40 61l13 13 27-28" stroke="#1E8449" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></svg>
+  <div style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:26px;font-weight:800;color:#fff;">QM-Prüfsiegel</div>`;
+
+const imgs={}; ['img2','img3','img4'].forEach(id=>imgs[id]=el(id));
+function scrollImg(id,p){ const im=imgs[id]; if(!im) return; const vp=im.parentElement;
+  const range=Math.max(0, im.clientHeight - vp.clientHeight);
+  im.style.transform='translateY('+(-range*easeIO(p))+'px)';
+}
+
+function render(t){
+  for(const k in SC){ el(k).style.opacity = fade(t,SC[k][0],SC[k][1]); }
+
+  // S0
+  { const [s,e]=SC.s0;
+    el('s0date').style.transform='translateY('+lerp(30,0,easeOut(inv(t,s+0.1,s+0.8)))+'px)';
+    el('s0date').style.opacity=inv(t,s+0.1,s+0.8);
+    el('s0head').style.opacity=inv(t,s+0.6,s+1.6);
+    el('s0head').style.transform='translateY('+lerp(30,0,easeOut(inv(t,s+0.6,s+1.6)))+'px)';
+    // Figur erscheint
+    const fp=inv(t,s+1.6,s+2.4); el('figure').style.opacity=fp;
+    const wob=Math.sin(t*6)*2.2*clamp(inv(t,s+2.4,s+3),0,1)*(t<e-1?1:0);
+    el('figure').style.transform='translateY('+lerp(40,0,easeOut(fp))+'px) rotate('+wob+'deg)';
+    // PDFs fliegen ein und stapeln
+    PDFS.forEach((o,i)=>{ const st=s+2.2+i*0.18; const p=easeOut(inv(t,st,st+0.7));
+      o.d.style.opacity=clamp(inv(t,st,st+0.2),0,1);
+      const fromX=o.x+(i%2?700:-700), fromY=o.y-300;
+      o.d.style.left=lerp(fromX,o.x,p)+'px'; o.d.style.top=lerp(fromY,o.y,p)+'px';
+      o.d.style.transform='rotate('+lerp(o.r*3,o.r,p)+'deg)';
+    });
+    // Bullets
+    document.querySelectorAll('#s0bul .pbul').forEach(b=>{ const i=+b.dataset.i; const st=s+3.4+i*0.7;
+      b.style.opacity=inv(t,st,st+0.5); b.style.transform='translateX('+lerp(40,0,easeOut(inv(t,st,st+0.5)))+'px)';});
+  }
+  // S1 logo tiles pop + claim
+  { const [s,e]=SC.s1;
+    document.querySelectorAll('#mark .t').forEach(tile=>{ const k=+tile.dataset.k; const st=s+0.3+k*0.16;
+      const p=easeOut(inv(t,st,st+0.4)); tile.style.opacity=p; tile.style.transform='scale('+lerp(0.2,1,p)+')';});
+    el('mark').style.transform='scale('+lerp(0.85,1,easeOut(inv(t,s+0.1,s+0.7)))+')';
+    el('s1claim').style.opacity=inv(t,s+1.1,s+1.8);
+    el('s1claim').style.transform='translateY('+lerp(24,0,easeOut(inv(t,s+1.1,s+1.8)))+'px)';
+  }
+  // S2 dashboard scroll + frame rise
+  { const [s,e]=SC.s2;
+    const rise=easeOut(inv(t,s,s+0.7)); el('f2').style.transform='translateY('+lerp(40,0,rise)+'px) scale('+lerp(0.97,1,rise)+')';
+    scrollImg('img2', inv(t,s+0.8,e-0.5));
+  }
+  // S3 lücken scroll + ampel rows reveal
+  { const [s,e]=SC.s3;
+    const rise=easeOut(inv(t,s,s+0.7)); el('f3').style.transform='translateX('+lerp(-40,0,rise)+'px)';
+    scrollImg('img3', inv(t,s+0.8,e-0.4));
+    document.querySelectorAll('#amp .arow').forEach(r=>{ const i=+r.dataset.i; const st=s+1.0+i*0.5;
+      const p=easeOut(inv(t,st,st+0.5)); r.style.opacity=p; r.style.transform='translateX('+lerp(60,0,p)+'px) scale('+lerp(.95,1,p)+')';});
+  }
+  // S4 dokumente scroll + side chips
+  { const [s,e]=SC.s4;
+    const rise=easeOut(inv(t,s,s+0.7)); el('f4').style.transform='translateX('+lerp(-40,0,rise)+'px)';
+    scrollImg('img4', inv(t,s+0.8,e-0.4));
+    document.querySelectorAll('#s4side .chip').forEach((c,i)=>{ const st=s+0.9+i*0.6;
+      const p=easeOut(inv(t,st,st+0.5)); c.style.opacity=p; c.style.transform='translateX('+lerp(60,0,p)+'px)';});
+  }
+  // S5 plant grow→bloom, seal stamp, CTA + sanfte Dauerbewegung (lange Schluss-Szene ~24s)
+  { const [s,e]=SC.s5;
+    const grow=easeOut(inv(t,s+0.3,s+3.0));
+    const ps=el('plantsvg'); if(ps){ ps.style.transformOrigin='60px 150px'; ps.style.transform='scaleY('+lerp(0.12,1,grow)+') scaleX('+lerp(0.5,1,grow)+')';
+      const fl=el('flowers'); if(fl) fl.style.opacity=inv(t,s+2.4,s+4.2);}
+    el('s5head').style.opacity=inv(t,s+3.0,s+4.4);
+    // Siegel-Stempel
+    const sp=inv(t,s+4.0,s+5.4); const sg=el('sealg');
+    el('seal').style.opacity=sp; if(sg) sg.style.transform='scale('+lerp(1.5,1,easeOut(sp))+') rotate('+lerp(-12,0,easeOut(sp))+'deg)';
+    el('seal').style.transformOrigin='180px 180px';
+    // CTA erscheint
+    el('cta').style.opacity=inv(t,s+6.2,s+7.6);
+    el('cta').style.transform='translateY('+lerp(30,0,easeOut(inv(t,s+6.2,s+7.6)))+'px)';
+    // sanfter Slow-Zoom über die ganze Schluss-Szene, damit sie nicht steht
+    const hold=easeIO(inv(t,s+7.0,e));
+    el('s5wrap').style.transform='scale('+lerp(1.0,1.05,hold)+')';
+    const btn=document.querySelector('#cta .cta-btn');
+    if(btn){ const pulse = t> s+7.6 ? (1+0.018*Math.sin((t-s)*2.4)) : 1; btn.style.transform='scale('+pulse+')'; }
+  }
+}
+// happy figure for S5: swap once
+window.__setHappy=()=>{ const f=el('figure'); f.innerHTML=figureSVG(true); f.dataset.happy='1'; };
+window.__render=render;
+window.__ready=false;
+let pending=3, done=()=>{ if(--pending<=0) window.__ready=true; };
+['img2','img3','img4'].forEach(id=>{ const im=el(id); if(im.complete) done(); else { im.onload=done; im.onerror=done; }});
+render(0);
+</script>
+</body></html>
