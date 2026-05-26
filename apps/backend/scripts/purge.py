@@ -1,5 +1,22 @@
 """Aufbewahrungsbereinigung (Purge-Cron).
 
+WICHTIG — Abgrenzung „Einfrieren" vs. „Löschen":
+    Dieser Cron ist NUR die routinemäßige Aufbewahrungs-Bereinigung. Er löscht
+    ausschließlich (a) abgelaufene/lang-widerrufene Refresh-Tokens und (b) bereits
+    soft-deletete Dokumente nach Ablauf der Frist.
+
+    • Abo läuft aus / Konto wird eingefroren (is_active=False, subscription_status):
+      Die Dokumente bleiben UNANGETASTET — sie sind revisionssicher verwahrt und
+      jederzeit wieder zugänglich/exportierbar. Dieser Cron rührt sie NICHT an.
+    • Konto-Löschung (Art. 17 DSGVO): SEPARATER, ausdrücklich bestätigter Vorgang
+      in `org_service.purge_organization` (Bestätigung „LÖSCHEN"). Dort werden die
+      Dokumentdateien physisch gelöscht — auch die sonst revisionssicher verwahrten —
+      und Personendaten anonymisiert. Erst dadurch werden Dokumente soft-deleted
+      und von diesem Cron später endgültig aus der DB entfernt.
+
+    Kurz: Einfrieren ≠ Löschen. Nur eine echte Konto-Löschung entfernt die
+    revisionssicher verwahrten Dokumente.
+
 Ausführung:
     python -m scripts.purge
 

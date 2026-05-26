@@ -385,6 +385,12 @@ def purge_organization(
 ) -> None:
     """Löscht/anonymisiert alle Daten der Organisation (Art. 17 DSGVO / §84 SGB X).
 
+    Dies ist der LÖSCH-Pfad — ausdrücklich abzugrenzen vom bloßen Einfrieren/
+    Abo-Auslauf: Wird ein Konto nur eingefroren oder läuft das Abo aus, bleiben
+    alle Dokumente revisionssicher verwahrt. HIER hingegen — bei einer echten
+    Konto-Löschung — werden auch diese revisionssicher verwahrten Dokumente
+    physisch und unwiderruflich gelöscht. Es gibt danach keine Wiederherstellung.
+
     Sicherheitsmechanismen:
     - Nur ein aktiver Inhaber kann diese Aktion auslösen.
     - Exakte Confirmation-Phrase "LÖSCHEN" erforderlich.

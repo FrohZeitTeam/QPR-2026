@@ -7,11 +7,21 @@ Umfang:
   - RefreshTokens:  Abgelaufene Tokens (expires_at < now) sowie widerrufene Tokens,
                     deren revoked_at-Zeitstempel älter als refresh_token_retention_days
                     ist, werden hard-gelöscht.
-  - Dokumente:      Soft-deleted Dokumente (deleted_at < now - soft_delete_retention_days)
-                    werden physisch via document_storage.delete() entfernt und dann aus
-                    der DB gelöscht.
+  - Dokumente:      Nur bereits SOFT-DELETETE Dokumente (deleted_at < now -
+                    soft_delete_retention_days) werden physisch via
+                    document_storage.delete() entfernt und aus der DB gelöscht.
   - User-Anonymisierung: Derzeit nicht implementiert. Anforderung dokumentiert für
                     zukünftige Phase (z. B. deleted_at-User nach X Jahren pseudonymisieren).
+
+Abgrenzung „Einfrieren" vs. „Löschen" (WICHTIG):
+  Dieser Service entfernt KEINE aktiven Dokumente. Wird ein Konto nur eingefroren
+  bzw. läuft das Abo aus (is_active=False / subscription_status), bleiben dessen
+  Dokumente revisionssicher verwahrt — sie sind hier nicht soft-deleted und werden
+  daher NICHT angefasst. Das physische Löschen der (sonst revisionssicher
+  verwahrten) Dokumente passiert ausschließlich bei einer echten Konto-Löschung
+  (Art. 17 DSGVO) in `org_service.purge_organization`; dort werden die Dateien
+  physisch entfernt und die Zeilen soft-deleted — dieser Cron räumt danach nur die
+  Karteileichen (DB-Zeilen) nach Fristablauf ab.
 
 Rückgabe: {"refresh_tokens": n, "documents": m}
 """
