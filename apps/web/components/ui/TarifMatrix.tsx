@@ -28,9 +28,13 @@ const VOLLZUGANG_FEATURES: string[] = [
   "Mehrere Nutzer · Support inklusive",
 ];
 
-const FREE_FEATURES: string[] = [
-  "Readiness-Check / Diagnose",
-  "Ampel-Auswertung & priorisierte Lückenliste",
+// Was auch nach einer Kündigung bestehen bleibt (ersetzt die frühere „Free"-Spalte:
+// es gibt keinen dauerhaft kostenlosen Tarif mehr — der Platz erklärt stattdessen
+// die revisionssichere Aufbewahrung).
+const RETENTION_POINTS: string[] = [
+  "Alle erstellten & hochgeladenen Dokumente bleiben gespeichert",
+  "Revisionssicher archiviert · DSGVO-konform, Server in Deutschland",
+  "Jederzeit als ZIP & PDF exportierbar — kein Datenverlust",
 ];
 
 function CheckRow({ text, on = true }: { text: string; on?: boolean }) {
@@ -95,20 +99,28 @@ export function TarifMatrix({ org }: TarifMatrixProps) {
       {isTrial && (
         <p className="text-sm text-gray-600">
           In der Testphase stehen Ihnen alle Funktionen des Vollzugangs zur
-          Verfügung. Danach bleibt die Diagnose dauerhaft kostenlos nutzbar.
+          Verfügung. Und keine Sorge: Ihre Dokumente bleiben dauerhaft
+          revisionssicher bei uns verwahrt — auch wenn Sie später kündigen.
         </p>
       )}
 
-      {/* Zwei Karten: Free vs. Vollzugang */}
+      {/* Zwei Karten: Aufbewahrungs-Zusicherung vs. Vollzugang */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Free */}
-        <div className="rounded-xl border border-gray-200 p-5">
-          <h3 className="font-semibold text-gray-800">Kostenlose Diagnose</h3>
-          <p className="mt-1 text-2xl font-bold text-petrol-800">
-            0 € <span className="text-sm font-normal text-gray-500">dauerhaft</span>
+        {/* Aufbewahrung — auch nach Kündigung */}
+        <div className="rounded-xl border border-gray-200 bg-petrol-50/40 p-5">
+          <h3 className="font-semibold text-gray-800">Auch nach einer Kündigung</h3>
+          <p className="mt-1 flex items-center gap-2 text-lg font-bold text-petrol-800">
+            <svg className="w-6 h-6 shrink-0 text-petrol-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4" />
+            </svg>
+            Revisionssicher verwahrt
+          </p>
+          <p className="text-xs text-gray-500 mt-1">
+            Ihre Dokumente bleiben bei uns gespeichert — Sie verlieren nichts.
           </p>
           <ul className="mt-4 space-y-2">
-            {FREE_FEATURES.map((f) => (
+            {RETENTION_POINTS.map((f) => (
               <CheckRow key={f} text={f} />
             ))}
           </ul>
