@@ -237,30 +237,40 @@ export function ActionList({ eventId, actions, onActionsChanged }: ActionListPro
   }
 
   const doneCount = actions.filter((a) => !!a.done_at).length;
+  const progressPct = actions.length > 0 ? Math.round((doneCount / actions.length) * 100) : 0;
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-gray-700">
-          Maßnahmen
+      <div className="flex items-center justify-between mb-1.5">
+        <h3 className="text-base font-bold text-petrol-800">Maßnahmen</h3>
+        <div className="flex items-center gap-3">
           {actions.length > 0 && (
-            <span className="ml-2 text-xs font-normal text-gray-400">
-              {doneCount}/{actions.length} erledigt
+            <span className="text-xs font-medium text-gray-500">
+              {doneCount} von {actions.length} erledigt
             </span>
           )}
-        </h3>
-        {!showAddForm && (
-          <button
-            onClick={() => setShowAddForm(true)}
-            className="flex items-center gap-1 text-xs font-medium text-petrol-700 hover:text-cta transition-colors"
-          >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            Maßnahme hinzufügen
-          </button>
-        )}
+          {!showAddForm && (
+            <button
+              onClick={() => setShowAddForm(true)}
+              className="flex items-center gap-1 text-xs font-semibold text-petrol-700 hover:text-cta transition-colors"
+            >
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              Maßnahme hinzufügen
+            </button>
+          )}
+        </div>
       </div>
+
+      {actions.length > 0 && (
+        <div className="h-1.5 rounded-full bg-gray-100 overflow-hidden mb-4">
+          <div
+            className="h-full rounded-full bg-ampel-gruen transition-all"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+      )}
 
       {actions.length === 0 && !showAddForm ? (
         <EmptyState

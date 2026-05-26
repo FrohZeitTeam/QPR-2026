@@ -25,12 +25,16 @@ function formatDateTime(iso: string): string {
 export function EventRow({ event }: EventRowProps) {
   const typeLabel = EVENT_TYPE_LABELS[event.event_type] ?? event.event_type;
 
+  const totalActions = event.actions.length;
+  const doneActions = event.actions.filter((a) => !!a.done_at).length;
+  const progressPct = totalActions > 0 ? Math.round((doneActions / totalActions) * 100) : 0;
+
   return (
     <tr className="hover:bg-gray-50 transition-colors">
       <td className="px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="text-gray-400">
-            <EventTypeIcon eventType={event.event_type} className="w-4 h-4" />
+        <div className="flex items-center gap-3">
+          <span className="w-9 h-9 rounded-lg bg-petrol-50 text-petrol-700 flex items-center justify-center flex-shrink-0">
+            <EventTypeIcon eventType={event.event_type} className="w-[18px] h-[18px]" />
           </span>
           <div>
             <Link
@@ -60,17 +64,23 @@ export function EventRow({ event }: EventRowProps) {
       <td className="px-4 py-3">
         <StatusBadge status={event.status} size="sm" />
       </td>
-      <td className="px-4 py-3 text-center">
-        <span
-          className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold ${
-            event.actions.length === 0
-              ? "bg-gray-100 text-gray-400"
-              : "bg-petrol-50 text-petrol-700"
-          }`}
-          title={`${event.actions.length} Maßnahme${event.actions.length !== 1 ? "n" : ""}`}
-        >
-          {event.actions.length}
-        </span>
+      <td className="px-4 py-3">
+        {totalActions === 0 ? (
+          <span className="inline-flex justify-center w-full text-xs text-gray-400">–</span>
+        ) : (
+          <span
+            className="flex items-center justify-center gap-2 text-xs font-semibold text-gray-700"
+            title={`${doneActions} von ${totalActions} Maßnahme${totalActions !== 1 ? "n" : ""} erledigt`}
+          >
+            <span className="w-12 h-1.5 rounded-full bg-gray-100 overflow-hidden flex-shrink-0">
+              <span
+                className="block h-full rounded-full bg-ampel-gruen"
+                style={{ width: `${progressPct}%` }}
+              />
+            </span>
+            {doneActions}/{totalActions}
+          </span>
+        )}
       </td>
       <td className="px-4 py-3">
         <Link

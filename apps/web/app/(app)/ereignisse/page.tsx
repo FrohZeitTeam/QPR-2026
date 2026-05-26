@@ -97,18 +97,22 @@ export default function EreignissePage() {
       {!loading && events.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: "Gesamt", value: events.length, color: "text-gray-700" },
-            { label: "Offen", value: openCount, color: openCount > 0 ? "text-blue-700" : "text-gray-400" },
-            { label: "Kritisch", value: criticalCount, color: criticalCount > 0 ? "text-red-700" : "text-gray-400" },
+            { label: "Gesamt", value: events.length, color: "text-gray-700", dot: "bg-gray-400" },
+            { label: "Offen", value: openCount, color: openCount > 0 ? "text-cta" : "text-gray-400", dot: "bg-cta" },
+            { label: "Kritisch", value: criticalCount, color: criticalCount > 0 ? "text-ampel-rot" : "text-gray-400", dot: "bg-ampel-rot" },
             {
               label: "Mit Maßnahmen",
               value: events.filter((e) => e.actions.length > 0).length,
-              color: "text-green-700",
+              color: "text-ampel-gruen",
+              dot: "bg-ampel-gruen",
             },
           ].map((stat) => (
-            <div key={stat.label} className="bg-white rounded-lg border border-gray-200 shadow-sm p-3 text-center">
-              <p className={`text-xl font-bold ${stat.color}`}>{stat.value}</p>
-              <p className="text-xs text-gray-500 mt-0.5">{stat.label}</p>
+            <div key={stat.label} className="bg-white rounded-xl border border-gray-200 shadow-sm p-3.5">
+              <p className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
+                <span className={`w-2 h-2 rounded-full ${stat.dot}`} />
+                {stat.label}
+              </p>
+              <p className={`text-2xl font-bold mt-1 leading-none ${stat.color}`}>{stat.value}</p>
             </div>
           ))}
         </div>
