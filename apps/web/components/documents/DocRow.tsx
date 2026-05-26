@@ -48,6 +48,23 @@ function formatBytes(bytes: number): string {
 }
 
 /**
+ * Farbiges Dateityp-Icon (Kürzel + Ampelfarbe) aus content_type/Dateiendung.
+ * Rein präsentativ — leitet sich aus vorhandenen Dokumentdaten ab.
+ */
+function fileTypeChip(filename: string, contentType: string): { label: string; cls: string } {
+  const ext = filename.split(".").pop()?.toLowerCase() ?? "";
+  const ct = contentType.toLowerCase();
+  if (ext === "pdf" || ct.includes("pdf")) return { label: "PDF", cls: "bg-[#d04437]" };
+  if (ext === "docx" || ext === "doc" || ct.includes("word") || ct.includes("officedocument.word"))
+    return { label: "DOC", cls: "bg-petrol-600" };
+  if (ext === "xlsx" || ext === "xls" || ct.includes("sheet") || ct.includes("excel"))
+    return { label: "XLS", cls: "bg-ampel-gruen" };
+  if (["png", "jpg", "jpeg", "gif", "webp"].includes(ext) || ct.startsWith("image/"))
+    return { label: "IMG", cls: "bg-cta" };
+  return { label: ext ? ext.slice(0, 3).toUpperCase() : "DOC", cls: "bg-gray-400" };
+}
+
+/**
  * Ableitung des Demo-Status: bevorzuge org.is_demo, fallback auf trial_active.
  * Ist org nicht geladen, nehmen wir kein Demo an (defensiv).
  */
@@ -87,6 +104,7 @@ export function DocRow({ doc, org, variantsByTemplate, onUpdated, onDeleted, onW
 
   const isDemo = resolveIsDemo(org);
   const isGenerated = doc.is_generated === true;
+  const ftype = fileTypeChip(doc.original_filename, doc.content_type);
 
   // Capability-Gating (soft, additiv zur is_demo-Logik). Trial hat Pro-Caps.
   const canWordExport = hasCapability(org, "word_export");
@@ -244,9 +262,19 @@ export function DocRow({ doc, org, variantsByTemplate, onUpdated, onDeleted, onW
       )}
       <tr className="hover:bg-gray-50 transition-colors">
         <td className="px-4 py-3">
-          <div className="font-medium text-gray-800 text-sm">{doc.title}</div>
-          <div className="text-xs text-gray-400 mt-0.5">
-            {doc.original_filename} · {formatBytes(doc.size_bytes)}
+          <div className="flex items-center gap-3">
+            <span
+              className={`flex-shrink-0 grid place-items-center w-[34px] h-10 rounded text-[10px] font-bold text-white ${ftype.cls}`}
+              aria-hidden
+            >
+              {ftype.label}
+            </span>
+            <div className="min-w-0">
+              <div className="font-medium text-gray-800 text-sm truncate">{doc.title}</div>
+              <div className="text-xs text-gray-400 mt-0.5 truncate">
+                {doc.original_filename} · {formatBytes(doc.size_bytes)}
+              </div>
+            </div>
           </div>
         </td>
         <td className="px-4 py-3">

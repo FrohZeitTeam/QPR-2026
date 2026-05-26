@@ -19,6 +19,8 @@ interface GeneratorPanelProps {
   isDemo?: boolean;
   /** Org für Capability-Gating (generator). Während Trial sind Pro-Caps aktiv. */
   org?: Org | null;
+  /** Anzahl offener Soll-Einträge (fehlende Pflicht-Slots) für den CTA-Text. */
+  openCount?: number;
 }
 
 // ─── Inline extra-fields form per template ───────────────────────────────────
@@ -200,7 +202,7 @@ function TemplateCard({ template, onGenerated }: TemplateCardProps) {
 
 // ─── GeneratorPanel ───────────────────────────────────────────────────────────
 
-export function GeneratorPanel({ onGenerated, isDemo = false, org }: GeneratorPanelProps) {
+export function GeneratorPanel({ onGenerated, isDemo = false, org, openCount }: GeneratorPanelProps) {
   const [templates, setTemplates] = useState<GeneratorTemplate[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -228,38 +230,48 @@ export function GeneratorPanel({ onGenerated, isDemo = false, org }: GeneratorPa
     }
   }, [open, canGenerate, loadTemplates]);
 
+  const hasOpen = typeof openCount === "number" && openCount > 0;
+
   return (
-    <div className="bg-white rounded-xl border border-cta/30 shadow-sm overflow-hidden">
-      {/* ── Header / toggle ──────────────────────────────────────────────────── */}
+    <div className="rounded-2xl shadow-sm overflow-hidden border border-petrol-700/20">
+      {/* ── Prominenter Generator-CTA-Block ──────────────────────────────────── */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-petrol-50/50 transition-colors"
+        className="w-full flex items-center gap-5 px-6 py-5 text-left bg-gradient-to-br from-petrol-600 to-petrol-800 text-white transition-shadow hover:shadow-lg"
         aria-expanded={open}
       >
-        <div className="w-9 h-9 rounded-lg bg-cta/10 flex items-center justify-center flex-shrink-0">
-          <svg className="w-5 h-5 text-cta" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        <div className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center flex-shrink-0">
+          <svg className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
+            <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z" />
+            <path d="M19 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" />
           </svg>
         </div>
-        <div className="flex-1">
-          <h2 className="text-base font-semibold text-petrol-800">Vorlage erzeugen</h2>
-          <p className="text-xs text-gray-500 mt-0.5">
-            Fehlende Dokumente automatisch als Entwurf generieren und in die Prüfungsmappe legen.
+        <div className="flex-1 min-w-0">
+          <h2 className="text-lg font-bold">Fehlende Unterlagen automatisch erzeugen</h2>
+          <p className="text-sm text-white/85 mt-1 leading-snug max-w-[54ch]">
+            {hasOpen
+              ? `Sie haben ${openCount} offene Soll-Einträge. Erzeugen Sie passende, QPR-konforme Vorlagen-Entwürfe mit einem Klick – inklusive Ihrer Stammdaten.`
+              : "Erzeugen Sie passende, QPR-konforme Vorlagen-Entwürfe mit einem Klick – inklusive Ihrer Stammdaten – und legen Sie sie direkt in die Prüfungsmappe."}
           </p>
         </div>
-        <svg
-          className={`w-5 h-5 text-gray-400 flex-shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={2}
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
+        <span className="flex-shrink-0 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-petrol-800 shadow-md">
+          {open ? "Schließen" : "Vorlage erzeugen"}
+          <svg
+            className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`}
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2.5}
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </span>
       </button>
 
       {/* ── Panel body ───────────────────────────────────────────────────────── */}
+      <div className="bg-white">
+      {/* (Wrapper für Body-Hintergrund) */}
       {open && !canGenerate && (
         <div className="px-5 pb-5 pt-4 border-t border-gray-100">
           <UpgradeHint
@@ -323,6 +335,7 @@ export function GeneratorPanel({ onGenerated, isDemo = false, org }: GeneratorPa
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }

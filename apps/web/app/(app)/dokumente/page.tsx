@@ -286,7 +286,7 @@ export default function DokumentePage() {
       ) : null}
 
       {/* ── Generator panel ───────────────────────────────────────────────────── */}
-      <GeneratorPanel onGenerated={refetchAll} isDemo={isDemo} org={org} />
+      <GeneratorPanel onGenerated={refetchAll} isDemo={isDemo} org={org} openCount={missing.length} />
 
       {/* ── Tabs ──────────────────────────────────────────────────────────────── */}
       <div className="border-b border-gray-200 flex gap-6">

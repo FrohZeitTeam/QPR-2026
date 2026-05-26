@@ -1,17 +1,27 @@
 "use client";
 
-import type { MappeCoverage, CoverageByQb, AmpelValue } from "@/lib/types";
-import { AmpelBadge } from "@/components/ui/Ampel";
-import { qbLabel } from "@/lib/qb-labels";
+import type { MappeCoverage, CoverageByQb } from "@/lib/types";
+import { qbLabel, qbInfo, type Pruefteil } from "@/lib/qb-labels";
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
-/** Ampel-Stufe je QB-Coverage. */
-function qbAmpel(qb: CoverageByQb): AmpelValue {
-  if (qb.slots_required === 0) return "n/a";
-  if (qb.coverage_percent >= 100) return "gruen";
-  if (qb.coverage_percent > 0) return "gelb";
-  return "rot";
+/**
+ * Zerlegt einen QB in drei Segmente (vollständig / in Arbeit / fehlend) aus den
+ * realen status_counts. Vollständig = slots_fulfilled (deckt freigegeben +
+ * läuft_ab). In Arbeit = entwurf + eigendokument. Fehlend = Rest (leer/abgelaufen).
+ */
+function qbSegments(qb: CoverageByQb) {
+  const sc = qb.status_counts ?? {};
+  const full = qb.slots_fulfilled;
+  const prog = (sc.entwurf ?? 0) + (sc.eigendokument ?? 0);
+  const miss = Math.max(0, qb.slots_required - full - prog);
+  return { full, prog, miss, total: qb.slots_required };
+}
+
+/** QB-Kürzel aus dem amtlichen Titel ("QB 5 – …" → "QB 5"). */
+function qbShort(qbKey: string): string {
+  const m = qbLabel(qbKey).match(/^QB\s*\d+/);
+  return m ? m[0] : qbKey;
 }
 
 // ─── Progress ring ────────────────────────────────────────────────────────────
@@ -151,6 +161,7 @@ interface CoverageHeaderProps {
 
 export function CoverageHeader({ coverage, missing, inProgress, onJumpToSlot }: CoverageHeaderProps) {
   const { overall, by_qb, warnings } = coverage;
+  const pruefteil = (coverage.pruefteil as Pruefteil) ?? "1a";
 
   const expiringItems = [
     ...warnings.expired.map((w) => ({
@@ -195,24 +206,70 @@ export function CoverageHeader({ coverage, missing, inProgress, onJumpToSlot }: 
         </div>
 
         <div className="flex-1 w-full">
-          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
-            Qualitätsbereiche
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {by_qb.map((qb) => (
-              <div
-                key={qb.qb_key}
-                className="flex items-center gap-2 rounded-lg border border-gray-100 bg-gray-50 px-3 py-2"
-              >
-                <AmpelBadge value={qbAmpel(qb)} size="sm" showLabel={false} score={null} />
-                <span className="text-xs font-medium text-gray-700 flex-1 truncate" title={qbLabel(qb.qb_key)}>
-                  {qbLabel(qb.qb_key)}
-                </span>
-                <span className="text-xs tabular-nums text-gray-500 flex-shrink-0">
-                  {qb.slots_fulfilled}/{qb.slots_required}
-                </span>
-              </div>
-            ))}
+          <div className="flex items-baseline gap-2 mb-3">
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
+              Mappen-Abdeckung je Qualitätsbereich
+            </h3>
+            <span className="text-xs text-gray-400 tabular-nums">
+              {overall.slots_fulfilled} von {overall.slots_required} Soll-Einträgen vollständig
+            </span>
+          </div>
+          {/* QB-Heatmap: pro Bereich Ampel-Segmente (vollständig / in Arbeit / fehlend) */}
+          <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+            {by_qb.map((qb) => {
+              const seg = qbSegments(qb);
+              const info = qbInfo(qb.qb_key, pruefteil);
+              // Ribbon-Stufe: alles voll → vollständig, sonst Lücken → "Lücken",
+              // teils erfüllt/in Arbeit → "in Arbeit".
+              const ribbon =
+                seg.total > 0 && seg.full >= seg.total
+                  ? { label: "vollständig", cls: "bg-ampel-gruen", border: "border-green-200" }
+                  : seg.miss > 0
+                  ? { label: "Lücken", cls: "bg-ampel-rot", border: "border-gray-200" }
+                  : { label: "in Arbeit", cls: "bg-ampel-gelb", border: "border-gray-200" };
+              const pct = (n: number) => (seg.total > 0 ? (n / seg.total) * 100 : 0);
+              return (
+                <div
+                  key={qb.qb_key}
+                  className={`relative overflow-hidden rounded-xl border bg-white p-3 ${ribbon.border}`}
+                  title={qbLabel(qb.qb_key, pruefteil)}
+                >
+                  <span className={`absolute top-0 right-0 rounded-bl-lg px-2 py-0.5 text-[10px] font-bold text-white ${ribbon.cls}`}>
+                    {ribbon.label}
+                  </span>
+                  <div className="flex items-center gap-1.5 mb-2 pr-12">
+                    <span className="text-base leading-none" aria-hidden>{info.icon}</span>
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">
+                      {qbShort(qb.qb_key)}
+                    </span>
+                  </div>
+                  {/* Segment-Balken */}
+                  <div className="flex h-2 w-full overflow-hidden rounded-full bg-gray-100 mb-2">
+                    {seg.full > 0 && <span className="h-full bg-ampel-gruen" style={{ width: `${pct(seg.full)}%` }} />}
+                    {seg.prog > 0 && <span className="h-full bg-ampel-gelb" style={{ width: `${pct(seg.prog)}%` }} />}
+                    {seg.miss > 0 && <span className="h-full bg-ampel-rot" style={{ width: `${pct(seg.miss)}%` }} />}
+                  </div>
+                  {/* Legende mit Zahlen */}
+                  <div className="space-y-0.5 text-[11px] text-gray-600">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 flex-shrink-0 rounded-sm bg-ampel-gruen" />
+                      <span className="flex-1">Vollständig</span>
+                      <b className="tabular-nums">{seg.full}</b>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 flex-shrink-0 rounded-sm bg-ampel-gelb" />
+                      <span className="flex-1">In Arbeit</span>
+                      <b className="tabular-nums">{seg.prog}</b>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 flex-shrink-0 rounded-sm bg-ampel-rot" />
+                      <span className="flex-1">Fehlend</span>
+                      <b className="tabular-nums">{seg.miss}</b>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
