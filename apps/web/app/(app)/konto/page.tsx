@@ -79,6 +79,55 @@ function Section({
   );
 }
 
+// ─── Vollständigkeits-Pill an Block-Headern (Design-Refresh #135) ─────────────
+// Rein presentational: leitet den Status aus den real vorhandenen Org-Feldern des
+// Blocks ab (keine Daten-/Logikänderung). Wird neben dem jeweiligen <h3> gezeigt.
+
+function CompletenessPill({ fields }: { fields: Array<string | boolean | null | undefined> }) {
+  const filled = fields.filter(
+    (f) => (typeof f === "boolean" ? f : f != null && String(f).trim() !== "")
+  ).length;
+  const total = fields.length;
+  if (total === 0) return null;
+  const complete = filled === total;
+  const none = filled === 0;
+  const cls = complete
+    ? "border-green-200 bg-green-50 text-ampel-gruen"
+    : none
+    ? "border-gray-200 bg-gray-50 text-gray-500"
+    : "border-amber-200 bg-amber-50 text-amber-800";
+  const offen = total - filled;
+  const status = complete
+    ? "vollständig"
+    : none
+    ? "offen"
+    : `${offen} Feld${offen === 1 ? "" : "er"} offen`;
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${cls}`}
+    >
+      <span aria-hidden="true">{complete ? "✓" : "•"}</span>
+      {status}
+    </span>
+  );
+}
+
+// Wrapper für einen Block-Header mit optionaler Vollständigkeits-Pill.
+function BlockHeader({
+  title,
+  pillFields,
+}: {
+  title: React.ReactNode;
+  pillFields?: Array<string | boolean | null | undefined>;
+}) {
+  return (
+    <div className="mb-3 flex items-center gap-2">
+      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{title}</h3>
+      {pillFields && <CompletenessPill fields={pillFields} />}
+    </div>
+  );
+}
+
 // ─── Statusanzeige für gespeicherte Meldungen ─────────────────────────────────
 
 function SaveMsg({ msg }: { msg: string | null }) {
@@ -1201,46 +1250,6 @@ export default function KontoPage() {
       {/* ── Organisation ── */}
       {tab === "organisation" && !loadingOrg && org && (
         <Section title="Organisation">
-          {/* Vollständigkeits-Überblick (Design-Refresh #135) — zeigt je Bereich,
-              welche Stammdaten noch fehlen (additiv, ohne das Formular zu ändern). */}
-          {(() => {
-            const groups = [
-              { label: "Adresse", fields: [org.street, org.postal_code, org.city] },
-              { label: "Rechtliche Angaben", fields: [org.legal_name, org.rechtsform, org.ik_number] },
-              { label: "Funktionsträger", fields: [org.leitung_name, org.leitung_qualifikation, org.qmb_name] },
-              { label: "Kontakt", fields: [org.contact_email, org.phone, org.website] },
-              { label: "Logo", fields: [org.has_logo ? "x" : null] },
-            ];
-            return (
-              <div className="mb-6 flex flex-wrap gap-2">
-                {groups.map((g) => {
-                  const filled = g.fields.filter((f) => f != null && String(f).trim() !== "").length;
-                  const total = g.fields.length;
-                  const complete = filled === total;
-                  const none = filled === 0;
-                  const cls = complete
-                    ? "border-green-200 bg-green-50 text-green-700"
-                    : none
-                    ? "border-gray-200 bg-gray-50 text-gray-500"
-                    : "border-amber-200 bg-amber-50 text-amber-800";
-                  const status = complete
-                    ? "vollständig"
-                    : none
-                    ? "offen"
-                    : `${total - filled} Feld${total - filled === 1 ? "" : "er"} offen`;
-                  return (
-                    <span
-                      key={g.label}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${cls}`}
-                    >
-                      <span aria-hidden="true">{complete ? "✓" : "•"}</span>
-                      {g.label}: {status}
-                    </span>
-                  );
-                })}
-              </div>
-            );
-          })()}
           <form onSubmit={handleOrgSave} className="space-y-6">
 
             {/* Basisdaten */}
@@ -1283,17 +1292,16 @@ export default function KontoPage() {
 
             {/* Block: Logo */}
             <div>
-              <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-                Logo
-              </h3>
+              <BlockHeader title="Logo" pillFields={[org.has_logo ?? false]} />
               <LogoUpload hasLogo={org.has_logo ?? false} disabled={!isInhaber} />
             </div>
 
             {/* Block: Adresse */}
             <div>
-              <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-                Adresse
-              </h3>
+              <BlockHeader
+                title="Adresse"
+                pillFields={[org.street, org.postal_code, org.city, org.country]}
+              />
               <div className="space-y-3">
                 <Input
                   label="Straße und Hausnummer"
@@ -1336,9 +1344,10 @@ export default function KontoPage() {
 
             {/* Block: Rechtliche Angaben */}
             <div>
-              <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-                Rechtliche Angaben
-              </h3>
+              <BlockHeader
+                title="Rechtliche Angaben"
+                pillFields={[org.legal_name, org.rechtsform, org.ust_id, org.register_no]}
+              />
               <div className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Input
@@ -1385,9 +1394,10 @@ export default function KontoPage() {
 
             {/* Block: Verantwortliche */}
             <div>
-              <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-                Verantwortliche
-              </h3>
+              <BlockHeader
+                title="Verantwortliche"
+                pillFields={[org.manager_name, org.leitung_name, org.leitung_qualifikation, org.dsb_name]}
+              />
               <div className="space-y-3">
                 <Input
                   label="Geschäftsführung / Trägervertretung"
@@ -1443,9 +1453,10 @@ export default function KontoPage() {
 
             {/* Block: Funktionsträger & Versorgungsprofil */}
             <div>
-              <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-                Funktionsträger &amp; Versorgungsprofil
-              </h3>
+              <BlockHeader
+                title={<>Funktionsträger &amp; Versorgungsprofil</>}
+                pillFields={[org.qmb_name, org.hygiene_beauftragter, org.stellv_leitung_name, org.versorgungsgebiet]}
+              />
               <p className="text-xs text-gray-500 mb-3">
                 Diese Angaben fließen direkt in generierte Dokumente (Organigramm,
                 Notfallplan, Hygiene-, QM- und Datenschutzunterlagen) ein und erhöhen
@@ -1574,9 +1585,10 @@ export default function KontoPage() {
 
             {/* Block: Kontakt & Abrechnung */}
             <div>
-              <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-                Kontakt &amp; Abrechnung
-              </h3>
+              <BlockHeader
+                title={<>Kontakt &amp; Abrechnung</>}
+                pillFields={[org.phone, org.website, org.contact_email, org.billing_email]}
+              />
               <div className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Input

@@ -47,9 +47,32 @@ export default function VerifyEmailPage() {
       )}
 
       {state === "success" && (
-        <Alert tone="success" title="E-Mail bestätigt ✓">
-          Vielen Dank! Sie können jetzt echte Daten von Pflegebedürftigen hochladen.
-        </Alert>
+        <div className="rounded-2xl border border-green-200 bg-green-50 px-6 py-8 text-center">
+          {/* Animiertes Häkchen (Pop + Ripple) — Design-Refresh #125. */}
+          <div className="relative mx-auto mb-5 flex h-[88px] w-[88px] items-center justify-center rounded-full bg-ampel-gruen shadow-[0_10px_28px_rgba(30,132,73,0.32)] qpr-pop">
+            <span
+              className="absolute rounded-full border-2 border-green-200 qpr-ripple"
+              style={{ inset: "-8px" }}
+              aria-hidden="true"
+            />
+            <svg
+              className="h-11 w-11"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#fff"
+              strokeWidth={2.6}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </div>
+          <h3 className="mb-2 text-xl font-extrabold text-green-800">E-Mail bestätigt!</h3>
+          <p className="text-sm leading-relaxed text-green-700">
+            Vielen Dank! Sie können jetzt echte Daten von Pflegebedürftigen hochladen.
+          </p>
+        </div>
       )}
 
       {state === "error" && (

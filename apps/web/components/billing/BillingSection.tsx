@@ -192,31 +192,70 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
           )}
         </div>
       ) : (
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="space-y-4">
+          {/* Stripe-Checkout-Hinweis-Box (Design-Refresh #135) — gestrichelter Rahmen.
+              Der Button löst die BESTEHENDE Checkout-Funktion go() aus. */}
           {isInhaber && status?.billing_enabled && (
-            <Button onClick={() => go("/api/billing/checkout")} loading={busy}>
-              Einzel abonnieren ({status?.price_eur ?? 80} €/Monat)
-            </Button>
+            <div className="flex flex-col gap-4 rounded-2xl border border-dashed border-petrol-300 bg-gradient-to-b from-white to-petrol-50/60 p-5 sm:flex-row sm:items-center">
+              <svg
+                className="hidden shrink-0 sm:block"
+                width="56"
+                height="56"
+                viewBox="0 0 56 56"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect x="6" y="14" width="44" height="30" rx="5" fill="#fff" stroke="#1A5276" strokeWidth="2" />
+                <rect x="6" y="20" width="44" height="6" fill="#2471A3" />
+                <rect x="12" y="33" width="16" height="4" rx="2" fill="#aed6f1" />
+                <circle cx="42" cy="38" r="9" fill="#E9F7EF" stroke="#1E8449" strokeWidth="2" />
+                <path d="M38 38l3 3 5-6" stroke="#1E8449" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <div className="flex-1">
+                <p className="text-sm leading-relaxed text-gray-700">
+                  <strong className="text-petrol-800">Bezahlung über Stripe-gehosteten Checkout.</strong>{" "}
+                  Beim Abschluss werden Sie auf die sichere, von Stripe gehostete Checkout-Seite
+                  weitergeleitet — Zahlungsdaten werden nie in QPR-2026 gespeichert.
+                </p>
+                <p className="mt-2 flex items-center gap-1.5 text-xs text-gray-500">
+                  <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="9" rx="2" />
+                    <path d="M8 11V8a4 4 0 018 0v3" />
+                  </svg>
+                  SSL-verschlüsselt · PCI-DSS-konform über Stripe
+                </p>
+              </div>
+              <Button
+                onClick={() => go("/api/billing/checkout")}
+                loading={busy}
+                className="shrink-0"
+              >
+                Einzel abonnieren ({status?.price_eur ?? 80} €/Monat)
+              </Button>
+            </div>
           )}
-          {isInhaber && status?.multi_billing_enabled && (
-            <Button
-              variant={planIntent === "multi" ? "primary" : "secondary"}
-              className={planIntent === "multi" ? "ring-2 ring-petrol-400 ring-offset-2" : undefined}
-              onClick={() => go("/api/billing/checkout?plan=multi")}
-              loading={busy}
+
+          <div className="flex flex-wrap items-center gap-3">
+            {isInhaber && status?.multi_billing_enabled && (
+              <Button
+                variant={planIntent === "multi" ? "primary" : "secondary"}
+                className={planIntent === "multi" ? "ring-2 ring-petrol-400 ring-offset-2" : undefined}
+                onClick={() => go("/api/billing/checkout?plan=multi")}
+                loading={busy}
+              >
+                Multi-Zugang ({status?.price_eur_multi ?? 199} €/Monat)
+              </Button>
+            )}
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=QPR-2026%20Onboarding`}
+              className="text-sm text-petrol-700 hover:underline font-medium"
             >
-              Multi-Zugang ({status?.price_eur_multi ?? 199} €/Monat)
-            </Button>
-          )}
-          <a
-            href={`mailto:${CONTACT_EMAIL}?subject=QPR-2026%20Onboarding`}
-            className="text-sm text-petrol-700 hover:underline font-medium"
-          >
-            Lieber persönlich? Onboarding per Telefon/E-Mail anfragen →
-          </a>
-          {!isInhaber && (
-            <p className="text-xs text-gray-500">Nur der Inhaber kann das Abo abschließen.</p>
-          )}
+              Lieber persönlich? Onboarding per Telefon/E-Mail anfragen →
+            </a>
+            {!isInhaber && (
+              <p className="text-xs text-gray-500">Nur der Inhaber kann das Abo abschließen.</p>
+            )}
+          </div>
         </div>
       )}
     </div>

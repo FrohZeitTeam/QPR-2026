@@ -85,15 +85,28 @@
   0%, 100% { opacity: 0.35; transform: scale(0.8); }
   50%      { opacity: 1; transform: scale(1.1); }
 }
+/* Erfolgs-Häkchen (verify-email #125): Pop beim Erscheinen + dezenter Ripple-Ring. */
+@keyframes qpr-pop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes qpr-ripple {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
 
 .qpr-sun-glow { animation: qpr-sun-glow 6s ease-in-out infinite; }
 .qpr-sway { animation: qpr-sway 5s ease-in-out infinite; transform-origin: bottom center; }
 .qpr-sparkle { animation: qpr-sparkle 2.2s ease-in-out infinite; transform-origin: center; }
 .qpr-drift-1 { animation: qpr-drift 34s linear infinite; }
 .qpr-drift-2 { animation: qpr-drift 46s linear infinite; }
+.qpr-pop { animation: qpr-pop 0.5s ease-out; }
+.qpr-ripple { animation: qpr-ripple 2.4s ease-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .qpr-sun-glow, .qpr-sway, .qpr-sparkle, .qpr-drift-1, .qpr-drift-2 {
+  .qpr-sun-glow, .qpr-sway, .qpr-sparkle, .qpr-drift-1, .qpr-drift-2,
+  .qpr-pop, .qpr-ripple {
     animation: none !important;
   }
 }

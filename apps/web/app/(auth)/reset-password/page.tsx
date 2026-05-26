@@ -7,6 +7,30 @@ import { apiFetch, ApiRequestError } from "@/lib/api";
 import { Button, Input, Alert } from "@/components/ui";
 import { AuthSplitLayout } from "@/components/auth/AuthSplitLayout";
 
+// Reine Frontend-Bewertung der Passwort-Stärke (keine API, keine Logikänderung).
+// Anforderungen entsprechen dem Mockup reset-password.html.
+function evalPasswordStrength(pw: string) {
+  const reqs = {
+    length: pw.length >= 10,
+    case: /[a-zäöü]/.test(pw) && /[A-ZÄÖÜ]/.test(pw),
+    digit: /\d/.test(pw),
+    special: /[^A-Za-z0-9]/.test(pw),
+  };
+  const score = (reqs.length ? 1 : 0) + (reqs.case ? 1 : 0) + (reqs.digit ? 1 : 0) + (reqs.special ? 1 : 0);
+  const LABELS = ["Sehr schwach", "Schwach", "Mittel", "Gut", "Stark — gut gewählt"];
+  return { reqs, score, label: LABELS[score] };
+}
+
+// Farb-Tokens je Stärke-Stufe (ampel-* gemäß Design-System).
+const STRENGTH_BAR = ["bg-ampel-rot", "bg-ampel-orange", "bg-ampel-gelb", "bg-ampel-gruen"];
+const STRENGTH_TEXT = [
+  "text-ampel-rot",
+  "text-ampel-orange",
+  "text-ampel-gelb",
+  "text-ampel-gruen",
+  "text-ampel-gruen",
+];
+
 export default function ResetPasswordPage() {
   const router = useRouter();
 
@@ -60,6 +84,8 @@ export default function ResetPasswordPage() {
       setLoading(false);
     }
   }
+
+  const strength = evalPasswordStrength(newPassword);
 
   return (
     <AuthSplitLayout
@@ -117,6 +143,40 @@ export default function ResetPasswordPage() {
               minLength={10}
               placeholder="Mindestens 10 Zeichen"
             />
+
+            {/* Passwort-Stärke-Meter (4 Balken) + Live-Anforderungen — reine
+                Frontend-Berechnung aus dem Passwort-State (Design-Refresh #124). */}
+            {newPassword.length > 0 && (
+              <div className="-mt-2" aria-live="polite">
+                <div className="mb-1.5 flex gap-1.5">
+                  {[0, 1, 2, 3].map((i) => (
+                    <span
+                      key={i}
+                      className={`h-1.5 flex-1 rounded-full ${
+                        i < strength.score ? STRENGTH_BAR[strength.score - 1] : "bg-gray-200"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <p className={`text-xs font-semibold ${STRENGTH_TEXT[strength.score]}`}>
+                  {strength.label}
+                </p>
+                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-500">
+                  <span className={strength.reqs.length ? "font-semibold text-ampel-gruen" : ""}>
+                    {strength.reqs.length ? "✓" : "○"} mind. 10 Zeichen
+                  </span>
+                  <span className={strength.reqs.case ? "font-semibold text-ampel-gruen" : ""}>
+                    {strength.reqs.case ? "✓" : "○"} Groß-/Kleinbuchstaben
+                  </span>
+                  <span className={strength.reqs.digit ? "font-semibold text-ampel-gruen" : ""}>
+                    {strength.reqs.digit ? "✓" : "○"} Ziffer
+                  </span>
+                  <span className={strength.reqs.special ? "font-semibold text-ampel-gruen" : ""}>
+                    {strength.reqs.special ? "✓" : "○"} Sonderzeichen
+                  </span>
+                </div>
+              </div>
+            )}
 
             <Button type="submit" fullWidth loading={loading}>
               {loading ? "Wird gesetzt …" : "Passwort setzen"}
