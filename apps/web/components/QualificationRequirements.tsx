@@ -116,14 +116,25 @@ export function QualificationRequirements({ pruefteil }: { pruefteil?: string | 
           </p>
         </CardHeader>
         <CardBody className="px-6 py-5">
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {roles.map((r) => (
-              <div key={r.role} className="border-b border-gray-100 last:border-0 pb-4 last:pb-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-medium text-gray-800 text-sm">{r.role}</span>
-                  <Badge tone="gray">{r.norm}</Badge>
+              <div
+                key={r.role}
+                className="rounded-xl border border-gray-200 bg-white p-4 flex gap-3"
+              >
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-petrol-50 text-petrol-700 grid place-items-center">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
                 </div>
-                <p className="text-sm text-gray-600 mt-1">{r.detail}</p>
+                <div className="min-w-0">
+                  <div className="flex items-start gap-2 flex-wrap">
+                    <span className="font-medium text-petrol-900 text-sm leading-tight">{r.role}</span>
+                    <Badge tone="gray">{r.norm}</Badge>
+                  </div>
+                  <p className="text-sm text-gray-600 mt-1">{r.detail}</p>
+                </div>
               </div>
             ))}
           </div>

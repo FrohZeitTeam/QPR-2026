@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import { Button, Input, Badge, Alert, Spinner, EmptyState } from "@/components/ui";
@@ -189,73 +189,109 @@ export function StaffSection({ canManage }: { canManage: boolean }) {
         </form>
       )}
 
-      {/* Liste */}
+      {/* Karten-Grid */}
       {staff.length === 0 ? (
         <EmptyState
           title="Noch keine Mitarbeitenden erfasst"
           description="Legen Sie Ihr Team an, um Dokumente automatisch korrekt zu befüllen."
         />
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-gray-100 text-left text-gray-600">
-                <th className="py-2 pr-4 font-medium">Name</th>
-                <th className="py-2 pr-4 font-medium">Funktionen</th>
-                <th className="py-2 pr-4 font-medium">Qualifikation</th>
-                <th className="py-2 pr-4 font-medium tabular-nums">UE</th>
-                {canManage && <th className="py-2 font-medium">Aktionen</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {staff.map((m) => {
-                const trainings = (m.training_history ?? []) as Training[];
-                const expanded = expandedId === m.id;
-                return (
-                <Fragment key={m.id}>
-                <tr className="border-b border-gray-50 last:border-0 align-top">
-                  <td className="py-2 pr-4 text-gray-800 whitespace-nowrap">
-                    {m.first_name} {m.last_name}
-                    {!m.is_active && <span className="ml-1 text-xs text-gray-400">(inaktiv)</span>}
-                  </td>
-                  <td className="py-2 pr-4">
-                    <div className="flex flex-wrap gap-1">
-                      {m.functions.length === 0 ? (
-                        <span className="text-gray-400">—</span>
-                      ) : (
-                        m.functions.map((f) => (
-                          <Badge key={f} tone="petrol">{STAFF_FUNCTION_LABELS[f] ?? f}</Badge>
-                        ))
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          {staff.map((m) => {
+            const trainings = (m.training_history ?? []) as Training[];
+            const expanded = expandedId === m.id;
+            const initials = `${m.first_name.charAt(0)}${m.last_name.charAt(0)}`.toUpperCase() || "?";
+            const since = m.qualification_date ? m.qualification_date.slice(0, 4) : null;
+            const qualLine = [m.primary_qualification, since ? `seit ${since}` : null]
+              .filter(Boolean)
+              .join(" · ");
+            return (
+              <div
+                key={m.id}
+                className={`rounded-xl border border-gray-200 bg-white p-4 flex flex-col gap-3 ${
+                  !m.is_active ? "opacity-60" : ""
+                }`}
+              >
+                {/* Kopf: Avatar + Name + Aktionen */}
+                <div className="flex items-start gap-3">
+                  <div className="h-10 w-10 shrink-0 rounded-full bg-petrol-50 text-petrol-700 grid place-items-center font-bold text-sm">
+                    {initials}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-semibold text-petrol-900 leading-tight truncate">
+                      {m.first_name} {m.last_name}
+                      {!m.is_active && (
+                        <span className="ml-1.5 text-xs font-normal text-gray-400">(inaktiv)</span>
                       )}
                     </div>
-                  </td>
-                  <td className="py-2 pr-4 text-gray-600">{m.primary_qualification ?? "—"}</td>
-                  <td className="py-2 pr-4 text-gray-600 tabular-nums">{m.weiterbildung_ue ?? "—"}</td>
+                    {qualLine && <div className="text-xs text-gray-500 mt-0.5">{qualLine}</div>}
+                  </div>
                   {canManage && (
-                    <td className="py-2 whitespace-nowrap">
+                    <div className="ml-auto flex items-center gap-1 shrink-0">
                       <button
-                        onClick={() => setExpandedId(expanded ? null : m.id)}
-                        className="text-petrol-700 hover:underline text-xs mr-3"
+                        type="button"
+                        onClick={() => openEdit(m)}
+                        title="Bearbeiten"
+                        aria-label={`${m.first_name} ${m.last_name} bearbeiten`}
+                        className="h-8 w-8 grid place-items-center rounded-md border border-gray-200 bg-white text-gray-500 hover:bg-gray-50 hover:text-petrol-700 transition-colors"
                       >
-                        {expanded ? "Fortbildungen ▲" : `Fortbildungen${trainings.length ? ` (${trainings.length})` : ""} ▾`}
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M11 4H5a2 2 0 00-2 2v13a2 2 0 002 2h13a2 2 0 002-2v-6" />
+                          <path d="M18.5 2.5a2.1 2.1 0 013 3L12 15l-4 1 1-4z" />
+                        </svg>
                       </button>
-                      <button onClick={() => openEdit(m)} className="text-petrol-700 hover:underline text-xs mr-3">Bearbeiten</button>
-                      <button onClick={() => remove(m)} className="text-ampel-rot hover:underline text-xs">Entfernen</button>
-                    </td>
+                      <button
+                        type="button"
+                        onClick={() => remove(m)}
+                        title="Entfernen"
+                        aria-label={`${m.first_name} ${m.last_name} entfernen`}
+                        className="h-8 w-8 grid place-items-center rounded-md border border-gray-200 bg-white text-gray-500 hover:bg-red-50 hover:text-ampel-rot hover:border-red-200 transition-colors"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m2 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6" />
+                          <path d="M10 11v6M14 11v6" />
+                        </svg>
+                      </button>
+                    </div>
                   )}
-                </tr>
-                {canManage && expanded && (
-                  <tr className="border-b border-gray-50">
-                    <td colSpan={5} className="py-3 px-3 bg-petrol-50/30">
-                      <TrainingCertificates staff={m} />
-                    </td>
-                  </tr>
+                </div>
+
+                {/* Funktions-Badges + UE */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {m.functions.length === 0 ? (
+                    <span className="text-xs text-gray-400">Keine Funktion hinterlegt</span>
+                  ) : (
+                    m.functions.map((f) => (
+                      <Badge key={f} tone="petrol">{STAFF_FUNCTION_LABELS[f] ?? f}</Badge>
+                    ))
+                  )}
+                  {m.weiterbildung_ue != null && (
+                    <Badge tone="gray" className="tabular-nums">{m.weiterbildung_ue} UE</Badge>
+                  )}
+                </div>
+
+                {/* Fortbildungen */}
+                {canManage && (
+                  <div className="border-t border-gray-100 pt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setExpandedId(expanded ? null : m.id)}
+                      className="text-petrol-700 hover:underline text-xs font-medium"
+                    >
+                      {expanded
+                        ? "Fortbildungen ▲"
+                        : `Fortbildungen${trainings.length ? ` (${trainings.length})` : ""} ▾`}
+                    </button>
+                    {expanded && (
+                      <div className="mt-3 rounded-lg bg-petrol-50/40 p-3">
+                        <TrainingCertificates staff={m} />
+                      </div>
+                    )}
+                  </div>
                 )}
-                </Fragment>
-                );
-              })}
-            </tbody>
-          </table>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>
