@@ -244,41 +244,84 @@ export default function FachgespraechPage() {
   );
 }
 
+/** Farbe je Einschätzungs-Kategorie (Design-Refresh #120). */
+function kategorieFarbe(key: string): { bar: string; text: string; dot: string } {
+  const k = key.toLowerCase();
+  if (k.includes("sicher") && !k.includes("un")) return { bar: "bg-ampel-gruen", text: "text-ampel-gruen", dot: "bg-ampel-gruen" };
+  if (k.includes("teil")) return { bar: "bg-ampel-gelb", text: "text-ampel-gelb", dot: "bg-ampel-gelb" };
+  if (k.includes("lücken") || k.includes("luecken")) return { bar: "bg-ampel-orange", text: "text-ampel-orange", dot: "bg-ampel-orange" };
+  return { bar: "bg-ampel-rot", text: "text-ampel-rot", dot: "bg-ampel-rot" };
+}
+
 function SummaryView({ summary }: { summary: Record<string, unknown> }) {
   const verteilung = (summary.verteilung as Record<string, number>) || {};
   const topLuecken = (summary.top_luecken as string[]) || [];
   const empfehlung = summary.empfehlung as string | undefined;
+  const gesamt = summary.gesamteinschaetzung as string | undefined;
+
+  const entries = Object.entries(verteilung);
+  const total = entries.reduce((acc, [, v]) => acc + (v || 0), 0);
+  const beantwortet = (summary.beantwortet as number | undefined) ?? total;
 
   return (
-    <div className="space-y-4 text-sm text-gray-700">
+    <div className="space-y-5 text-sm text-gray-700">
+      {(gesamt || beantwortet) && (
+        <p className="text-gray-500">
+          {beantwortet} {beantwortet === 1 ? "Frage" : "Fragen"} beantwortet
+          {gesamt ? <> · Gesamteinschätzung <span className="font-semibold text-petrol-800">„{gesamt}"</span></> : null}
+        </p>
+      )}
+
+      {/* Verteilung als farbige Balken */}
       <div>
-        <p className="font-medium text-gray-900">Verteilung der Einschätzungen</p>
-        {Object.keys(verteilung).length === 0 ? (
+        <p className="mb-2 font-semibold text-gray-900">Verteilung der Einschätzungen</p>
+        {entries.length === 0 ? (
           <p className="text-gray-500">Keine bewerteten Antworten.</p>
         ) : (
-          <ul className="list-disc pl-5">
-            {Object.entries(verteilung).map(([k, v]) => (
-              <li key={k}>
-                {k}: {v}
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-2">
+            {entries.map(([k, v]) => {
+              const c = kategorieFarbe(k);
+              const pct = total > 0 ? Math.round((v / total) * 100) : 0;
+              return (
+                <div key={k} className="flex items-center gap-3">
+                  <span className="flex w-28 items-center gap-1.5 text-xs font-medium capitalize text-gray-600">
+                    <span className={`h-2 w-2 rounded-full ${c.dot}`} />
+                    {k}
+                  </span>
+                  <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-gray-100">
+                    <div className={`h-full rounded-full ${c.bar}`} style={{ width: `${Math.max(pct, v > 0 ? 6 : 0)}%` }} />
+                  </div>
+                  <span className="w-6 text-right text-sm font-semibold tabular-nums text-gray-700">{v}</span>
+                </div>
+              );
+            })}
+          </div>
         )}
       </div>
+
+      {/* Top-Lücken als Pills */}
       {topLuecken.length > 0 && (
         <div>
-          <p className="font-medium text-gray-900">Top-Lücken</p>
-          <ul className="list-disc pl-5">
+          <p className="mb-2 font-semibold text-gray-900">Top-Lücken</p>
+          <div className="flex flex-wrap gap-2">
             {topLuecken.map((l, i) => (
-              <li key={i}>{l}</li>
+              <span key={i} className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-medium text-red-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-ampel-rot" />
+                {l}
+              </span>
             ))}
-          </ul>
+          </div>
         </div>
       )}
+
+      {/* Übungsempfehlung als hervorgehobener Kasten */}
       {empfehlung && (
-        <div>
-          <p className="font-medium text-gray-900">Übungsempfehlung</p>
-          <p>{empfehlung}</p>
+        <div className="flex items-start gap-3 rounded-xl border border-petrol-100 bg-petrol-50 p-4">
+          <span className="text-lg" aria-hidden="true">💡</span>
+          <div>
+            <p className="font-semibold text-petrol-900">Übungsempfehlung</p>
+            <p className="mt-0.5 text-petrol-800/90">{empfehlung}</p>
+          </div>
         </div>
       )}
     </div>
