@@ -76,38 +76,6 @@ const description =
           </div>
         </div>
 
-        <!-- Dezente „ein Dach, mehrere Standorte"-Visualisierung -->
-        <div class="tr-portfolio" aria-label="Beispielhafte Portfolio-Übersicht — ein Dach, mehrere Standorte">
-          <div class="tr-roof">
-            <span class="tr-roof-ic" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11 12 4l9 7" stroke="var(--color-petrol-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9h14v-9" stroke="var(--color-petrol-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            Ein Trägerverbund · mehrere Standorte · ein Konto
-          </div>
-          <div class="tr-sites">
-            <div class="tr-site">
-              <div class="tr-site-nm"><span class="tr-site-ic" aria-hidden="true">🏠</span> Sozialstation Nord</div>
-              <div class="tr-site-bar"><i style="width:92%;background:var(--color-ampel-a);"></i></div>
-              <div class="tr-site-meta"><span>92 % bereit</span><span class="bewertung-chip chip-a">A</span></div>
-            </div>
-            <div class="tr-site">
-              <div class="tr-site-nm"><span class="tr-site-ic" aria-hidden="true">🏠</span> Pflegedienst Süd</div>
-              <div class="tr-site-bar"><i style="width:74%;background:var(--color-ampel-b);"></i></div>
-              <div class="tr-site-meta"><span>74 % bereit</span><span class="bewertung-chip chip-b">B</span></div>
-            </div>
-            <div class="tr-site">
-              <div class="tr-site-nm"><span class="tr-site-ic" aria-hidden="true">🏠</span> Betreuung Mitte</div>
-              <div class="tr-site-bar"><i style="width:48%;background:var(--color-ampel-c);"></i></div>
-              <div class="tr-site-meta"><span>48 % bereit</span><span class="bewertung-chip chip-c">C</span></div>
-            </div>
-            <div class="tr-site">
-              <div class="tr-site-nm"><span class="tr-site-ic" aria-hidden="true">🏠</span> Sozialstation West</div>
-              <div class="tr-site-bar"><i style="width:88%;background:var(--color-ampel-a);"></i></div>
-              <div class="tr-site-meta"><span>88 % bereit</span><span class="bewertung-chip chip-a">A</span></div>
-            </div>
-          </div>
-          <p class="tr-portfolio-note">Beispielhafte Darstellung — die Zentrale sieht jeden Standort auf einen Blick.</p>
-        </div>
       </div>
     </section>
 
@@ -151,41 +119,6 @@ const description =
     @media (max-width: 720px) {
       .tr-cols { grid-template-columns: 1fr; gap: 1rem; }
       .tr-arrow { transform: rotate(90deg); }
-    }
-
-    .tr-portfolio {
-      margin-top: 2.5rem;
-      background: var(--color-petrol-050);
-      border: 1px solid var(--color-petrol-100);
-      border-radius: 18px;
-      padding: 22px 24px;
-    }
-    .tr-roof {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--color-petrol-900);
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--color-petrol-100);
-    }
-    .tr-roof-ic { width: 30px; height: 30px; border-radius: 8px; background: var(--color-petrol-100); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .tr-sites {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .tr-site { background: var(--color-white); border-radius: 12px; padding: 13px 14px; border: 1px solid var(--color-neutral-200); }
-    .tr-site-nm { font-size: 0.82rem; font-weight: 700; color: var(--color-petrol-900); display: flex; align-items: center; gap: 7px; }
-    .tr-site-ic { font-size: 0.95rem; }
-    .tr-site-bar { height: 7px; border-radius: 4px; background: var(--color-neutral-100); margin: 9px 0 6px; overflow: hidden; }
-    .tr-site-bar i { display: block; height: 100%; border-radius: 4px; }
-    .tr-site-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--color-neutral-600); }
-    .tr-portfolio-note { margin: 14px 0 0; font-size: 0.78rem; color: var(--color-neutral-600); text-align: center; }
-    @media (max-width: 560px) {
-      .tr-sites { grid-template-columns: 1fr; }
     }
   </style>
 </BaseLayout>
