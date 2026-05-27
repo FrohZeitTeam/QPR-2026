@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SegmentLanding from "../../components/SegmentLanding.astro";
+import Screenshot from "../../components/Screenshot.astro";
 
 const title = "QPR-2026 für Träger & Verbünde | Mehrere Standorte zentral prüfungssicher";
 const description =
@@ -107,6 +108,15 @@ const description =
           </div>
           <p class="tr-portfolio-note">Beispielhafte Darstellung — die Zentrale sieht jeden Standort auf einen Blick.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Echter Produkt-Screen (Default-Slot, nach den Vorteilen) -->
+    <section style="padding: 1rem 0 4rem;">
+      <div class="container-narrow" style="text-align: center;">
+        <span class="section-label">Einblick</span>
+        <h2 style="margin: 0.5rem 0 1.5rem;">Jeder Standort auf einen Blick</h2>
+        <Screenshot src="/screens/dashboard.png" alt="QPR-2026 Dashboard mit Ampel je Qualitätsbereich und Bearbeitungsstand" />
       </div>
     </section>
   </SegmentLanding>

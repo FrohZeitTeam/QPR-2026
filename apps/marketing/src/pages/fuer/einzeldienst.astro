@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SegmentLanding from "../../components/SegmentLanding.astro";
+import Screenshot from "../../components/Screenshot.astro";
 
 const title = "QPR-2026 für einzelne Pflege- & Betreuungsdienste | Prüfungsfähig ohne QM-Vorwissen";
 const description =
@@ -110,6 +111,15 @@ const description =
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Echter Produkt-Screen -->
+    <section style="padding: 1rem 0 4rem;">
+      <div class="container-narrow" style="text-align: center;">
+        <span class="section-label">Einblick</span>
+        <h2 style="margin: 0.5rem 0 1.5rem;">Der geführte Check — in der App</h2>
+        <Screenshot src="/screens/bestand.png" alt="Geführter Readiness-Check mit Fragen je Qualitätsbereich und Live-Auswertung" />
       </div>
     </section>
   </SegmentLanding>

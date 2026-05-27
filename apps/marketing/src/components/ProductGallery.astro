@@ -1,0 +1,72 @@
+---
+// ProductGallery — „So sieht QPR-2026 aus": echte App-Screens im Browser-Rahmen.
+import Screenshot from "./Screenshot.astro";
+
+interface Item { src: string; alt: string; title: string; text: string; }
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  sub?: string;
+  background?: string;
+  items?: Item[];
+}
+
+const DEFAULT_ITEMS: Item[] = [
+  {
+    src: "/screens/dashboard.png",
+    alt: "QPR-2026 Dashboard mit Bearbeitungsstand und Ampel je Qualitätsbereich",
+    title: "Ihr Dashboard",
+    text: "Bearbeitungsstand, Ampel je Qualitätsbereich und die dringendsten Lücken auf einen Blick.",
+  },
+  {
+    src: "/screens/luecken.png",
+    alt: "Priorisierte Lückenliste nach Dringlichkeit",
+    title: "Priorisierte Lücken",
+    text: "Kritisch, wichtig oder Hinweis — jede Lücke mit passendem Vorlagen-Entwurf.",
+  },
+  {
+    src: "/screens/bestand.png",
+    alt: "Geführter Readiness-Check mit Live-Auswertung",
+    title: "Geführter Check",
+    text: "Strukturierte Fragen je Qualitätsbereich, mit Live-Auswertung direkt daneben.",
+  },
+];
+
+const {
+  eyebrow = "Produkt",
+  heading = "So sieht QPR-2026 aus",
+  sub = "Echte Einblicke in die App — kein Stockfoto, kein Mockup.",
+  background = "var(--color-white, #ffffff)",
+  items = DEFAULT_ITEMS,
+} = Astro.props;
+---
+<section style={`padding: 4.5rem 0; background: ${background};`} aria-labelledby="produkt-gallery-headline">
+  <div class="container-wide">
+    <div style="text-align: center; margin-bottom: 2.75rem;">
+      <span class="section-label">{eyebrow}</span>
+      <h2 id="produkt-gallery-headline" style="margin: 0.5rem 0 0.5rem;">{heading}</h2>
+      <p style="font-size: 1rem; color: var(--color-neutral-600); max-width: 54ch; margin-inline: auto;">{sub}</p>
+    </div>
+    <div class="pg-grid">
+      {items.map((s) => (
+        <div class="pg-item">
+          <Screenshot src={s.src} alt={s.alt} />
+          <h3 style="font-size: 1.0625rem; color: var(--color-petrol-900, #0E3A4F); margin: 1rem 0 0.25rem;">{s.title}</h3>
+          <p style="font-size: 0.9375rem; color: var(--color-neutral-600); line-height: 1.55; margin: 0;">{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .pg-grid { grid-template-columns: 1fr; gap: 2rem; max-width: 560px; margin-inline: auto; }
+  }
+</style>
