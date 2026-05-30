@@ -119,6 +119,11 @@ jobs:
           # infra/prod ohne --delete: die nur auf dem Server liegende .env bleibt erhalten.
           rsync -az --exclude '.env' \
             infra/prod/         "$DEST/infra/prod/"
+          # infra/scripts + infra/cron: Backup-Skripte + Cron-Definitionen mitziehen.
+          rsync -az infra/scripts/  "$DEST/infra/scripts/"
+          rsync -az infra/cron/     "$DEST/infra/cron/"
+          # Skripte ausführbar machen (rsync setzt mode korrekt, aber sicherheitshalber)
+          ssh -o StrictHostKeyChecking=accept-new root@"$DEPLOY_HOST" "chmod +x $DEST/infra/scripts/*.sh 2>/dev/null || true"
 
       - name: Pre-Deploy — alten Stand als :previous taggen, pg_dump ziehen
         env:
