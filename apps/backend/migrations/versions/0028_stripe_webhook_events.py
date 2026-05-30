@@ -1,7 +1,7 @@
 """Stripe-Webhook-Idempotenz: Tabelle stripe_webhook_events
 
-Revision ID: 0027
-Revises: 0026
+Revision ID: 0028
+Revises: 0027
 Create Date: 2026-05-30 10:00:00.000000
 
 Hintergrund (Issue #224): Ohne diese Tabelle würde ein Stripe-Replay den
@@ -15,8 +15,8 @@ from alembic import op
 import sqlalchemy as sa
 
 
-revision: str = '0027'
-down_revision: Union[str, None] = '0026'
+revision: str = '0028'
+down_revision: Union[str, None] = '0027'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
