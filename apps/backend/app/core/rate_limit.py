@@ -1,6 +1,12 @@
 """Rate-Limit-Setup via slowapi.
 
 Key ist die Client-IP (X-Forwarded-For wenn hinter Caddy/Nginx).
+
+Storage: per Default "memory://" (Per-Prozess). Im Prod-Stack mit mehreren
+uvicorn-Workern MUSS LIMITER_STORAGE_URI auf einen zentralen Backend zeigen
+(z. B. redis://redis:6379/0), sonst hält jeder Worker eigene Counter und das
+effektive Limit wird ver-N-facht (Issue #217). Die Startup-Assertion in
+app/main.py verweigert den Start, falls workers>1 ohne zentralen Storage.
 """
 
 from slowapi import Limiter
@@ -17,4 +23,8 @@ _default_limits = (
     else []
 )
 
-limiter = Limiter(key_func=get_remote_address, default_limits=_default_limits)
+limiter = Limiter(
+    key_func=get_remote_address,
+    default_limits=_default_limits,
+    storage_uri=settings.limiter_storage_uri or "memory://",
+)

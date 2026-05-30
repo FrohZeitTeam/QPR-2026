@@ -90,6 +90,15 @@ class Settings(BaseSettings):
     login_rate_limit: str = "5/minute"
     global_rate_limit_per_minute: int = 240
     global_rate_limit_enabled: bool = True
+    # slowapi-Storage. "memory://" = Per-Prozess (Dev/Tests, korrekt nur bei
+    # genau einem Worker). Mit mehreren uvicorn-Workern MUSS hier ein
+    # zentraler Storage stehen (Redis empfohlen), sonst hält jeder Worker
+    # einen eigenen Counter → effektives Limit wird ver-N-facht.
+    # Prod: "redis://redis:6379/0" (siehe infra/prod/docker-compose.prod.yml).
+    # Eine Startup-Assertion in app/main.py refused den Start, wenn
+    # workers>1 (UVICORN_WORKERS oder QPR_WORKERS) und der Storage hier
+    # leer/memory:// bleibt.
+    limiter_storage_uri: str = "memory://"
 
     # Account-Lockout (zusätzlich zum IP-basierten Limiter).
     # Greift pro Account, deshalb wirksam auch gegen Brute-Force über

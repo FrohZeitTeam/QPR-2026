@@ -145,6 +145,54 @@ def health() -> dict:
 
 _INSECURE_SECRETS = frozenset({"", "change-me", "changeme", "secret", "dev", "test"})
 
+# slowapi-Storage-URIs, die NICHT prozess-übergreifend sind.
+# (memory:// = Per-Prozess, leer = Default → memory://)
+_LOCAL_LIMITER_STORAGES = frozenset({"", "memory://", "memory:"})
+
+
+def _detect_worker_count() -> int:
+    """Liest die uvicorn-Worker-Zahl aus der Umgebung.
+
+    Erkennt die Standard-uvicorn-Variable UVICORN_WORKERS sowie das im
+    Prod-Entrypoint genutzte QPR_WORKERS. Gibt 1 zurück, wenn weder
+    gesetzt noch parsebar.
+    """
+    for name in ("UVICORN_WORKERS", "QPR_WORKERS"):
+        raw = os.environ.get(name)
+        if not raw:
+            continue
+        try:
+            value = int(raw)
+        except ValueError:
+            continue
+        if value > 0:
+            return value
+    return 1
+
+
+def _require_central_limiter_storage_for_workers() -> None:
+    """Fail-fast, wenn workers>1 ohne zentralen slowapi-Storage starten.
+
+    Hintergrund (Issue #217): Mit dem Default-Storage "memory://" hält jeder
+    uvicorn-Worker einen eigenen Counter — das eingestellte Login-Limit
+    von z. B. 5/Minute wird so effektiv zu N×5/Minute. In Prod (mehrere
+    Worker hinter dem Reverse-Proxy) MUSS daher ein gemeinsamer Storage
+    (Redis o. Ä.) konfiguriert sein.
+    """
+    workers = _detect_worker_count()
+    if workers <= 1:
+        return
+    storage_uri = (settings.limiter_storage_uri or "").strip().lower()
+    if storage_uri in _LOCAL_LIMITER_STORAGES:
+        raise RuntimeError(
+            "Rate-Limit-Storage ist 'memory://' (per-Prozess), aber es laufen "
+            f"{workers} uvicorn-Worker (UVICORN_WORKERS/QPR_WORKERS). "
+            "Damit hält jeder Worker eigene Counter und das konfigurierte "
+            "Limit wird effektiv ver-N-facht. Bitte LIMITER_STORAGE_URI auf "
+            "einen zentralen Storage setzen (z. B. redis://redis:6379/0) — "
+            "siehe infra/prod/docker-compose.prod.yml."
+        )
+
 
 def _require_production_hardening() -> None:
     """Refuse to boot a production environment with insecure defaults."""
@@ -183,4 +231,5 @@ def _require_production_hardening() -> None:
 @app.on_event("startup")
 def on_startup() -> None:
     _require_production_hardening()
+    _require_central_limiter_storage_for_workers()
     logger.info("qpr_backend_started", env=settings.sentry_environment)

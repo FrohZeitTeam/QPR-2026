@@ -21,10 +21,21 @@ Internet ──TLS──▶ [vorhandener Host-nginx]
               ┌─ qpr_prod_net (172.28.0.0/16) ─────────────┐
               │  qpr_web_prod   :3000                       │
               │  qpr_backend_prod :8000 ─▶ qpr_postgres_prod│
+              │                          └▶ qpr_redis_prod  │
               │  qpr_marketing_prod :80                     │
               │  Volumes: qpr_prod_pgdata, qpr_prod_docstore│
               └─────────────────────────────────────────────┘
 ```
+
+### Redis (Rate-Limit-Storage, Issue #217)
+
+Mehrere uvicorn-Worker (`QPR_WORKERS=4`) teilen sich die slowapi-Counter über
+einen dedizierten Redis-Container (`qpr_redis_prod`, `redis:7-alpine`, nur
+intern, kein Port-Mapping, kein Persistenz-Volume — der Rate-Limit-State darf
+nach Neustart leer sein). Ohne zentralen Storage hielte jeder Worker eigene
+In-Memory-Counter und das Login-Limit von z. B. 5/Minute würde effektiv zu
+4×5/Minute. Eine Startup-Assertion in `app/main.py` refused den Backend-Start,
+falls `QPR_WORKERS>1` und `LIMITER_STORAGE_URI` leer/`memory://` ist.
 
 Single-Host/Pfad-basiert (empfohlen): Web-App und API unter **einem** Host →
 Cookies bleiben gleich-origin (`COOKIE_SAMESITE=lax`), kein CORS-Sonderfall.
@@ -99,6 +110,7 @@ Restore (DB): `gunzip -c db-STAMP.sql.gz | docker exec -i qpr_postgres_prod psql
 
 - [ ] `SECRET_KEY`, `POSTGRES_PASSWORD` stark & einmalig
 - [ ] `STORAGE_ENCRYPTION_KEY` gesetzt (sonst Klartext-Ablage) + Key sicher verwahrt
+- [ ] `LIMITER_STORAGE_URI=redis://redis:6379/0` gesetzt (Issue #217 — verpflichtend bei QPR_WORKERS>1)
 - [ ] Domain + TLS aktiv, danach `COOKIE_SECURE=true`
 - [ ] `QPR_FORWARDED_ALLOW_IPS` = Proxy-Quelle (Default-Gateway 172.28.0.1) — kein `*`
 - [ ] `SENTRY_DSN` gesetzt (Fehler-Monitoring)

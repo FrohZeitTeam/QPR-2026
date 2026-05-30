@@ -29,6 +29,23 @@ services:
       timeout: 5s
       retries: 10
 
+  # Zentraler Storage für slowapi-Rate-Limit-Counter (Issue #217).
+  # Ohne diesen würden 4 uvicorn-Worker je eigene In-Memory-Counter halten →
+  # effektives Limit ver-4-facht. Kein Port-Mapping (nur intern erreichbar),
+  # kein Persistenz-Volume (Rate-Limit-State darf nach Neustart leer sein).
+  redis:
+    image: redis:7-alpine
+    container_name: qpr_redis_prod
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    networks:
+      - qpr_prod_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
   backend:
     build:
       context: ../../apps/backend
@@ -42,8 +59,14 @@ services:
       # Innerhalb des Netzes erreicht das Backend Postgres unter dem Service-Namen.
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       STORAGE_DIR: /app/storage
+      # Zentraler slowapi-Storage (Issue #217). MUSS gesetzt sein, wenn
+      # mehrere uvicorn-Worker laufen (QPR_WORKERS>1 im Entrypoint).
+      # Startup-Assertion in app/main.py verweigert sonst den Start.
+      LIMITER_STORAGE_URI: redis://redis:6379/0
     depends_on:
       postgres:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     volumes:
       - qpr_prod_docstore:/app/storage

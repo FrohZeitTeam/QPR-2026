@@ -21,6 +21,10 @@ defusedxml==0.7.1
 structlog==24.4.0
 sentry-sdk[fastapi]==2.18.0
 slowapi==0.1.9
+# Zentraler slowapi-Storage in Prod (Issue #217): mehrere uvicorn-Worker
+# teilen sich denselben Counter via Redis. Dev/Tests bleiben "memory://"
+# (kein redis-Connect nötig — slowapi lädt das Backend erst beim Zugriff).
+redis==5.2.1
 # Wird transitiv von sentry-sdk[fastapi] → starlette-templates erwartet,
 # auch wenn wir keine Templates rendern. Ohne crasht Sentry-Init.
 jinja2==3.1.4
