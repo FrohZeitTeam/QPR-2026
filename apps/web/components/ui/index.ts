@@ -10,3 +10,5 @@ export type { AlertTone } from "./Feedback";
 export { PageHeader } from "./PageHeader";
 export { Spinner } from "./Spinner";
 export { BrandMark } from "./BrandMark";
+export { Toast } from "./Toast";
+export type { ToastState, ToastTone } from "./Toast";

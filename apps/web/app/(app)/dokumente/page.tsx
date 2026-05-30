@@ -10,7 +10,8 @@ import { SlotMatrix } from "@/components/documents/SlotMatrix";
 import { BatchUpload } from "@/components/documents/BatchUpload";
 import { MappeShareCard } from "@/components/documents/MappeShareCard";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "@/components/documents/constants";
-import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass } from "@/components/ui";
+import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass, Toast } from "@/components/ui";
+import type { ToastState } from "@/components/ui";
 import { EmailVerifyBanner } from "@/components/ui/EmailVerifyBanner";
 import { useAuth } from "@/lib/auth-context";
 
@@ -84,6 +85,12 @@ export default function DokumentePage() {
   const [zipError, setZipError] = useState<string | null>(null);
   const [pdfing, setPdfing] = useState(false);
   const [zipQbFilter, setZipQbFilter] = useState<Set<string>>(new Set());
+
+  // Download-Fortschritts-Toast (Issue #236). Mappe-ZIP/PDF kann 30 s+ dauern;
+  // ohne sichtbaren Progress klicken Inhaber:innen mehrfach. Wir zeigen einen
+  // einzigen Toast mit Elapsed-Timer und tauschen ihn am Ende gegen
+  // success/error aus.
+  const [downloadToast, setDownloadToast] = useState<ToastState | null>(null);
 
   // Ziel-Slot für „Lücke anspringen" (öffnet den Akkordeon-Bereich + scrollt)
   const [focusSlot, setFocusSlot] = useState<string | null>(null);
@@ -178,6 +185,14 @@ export default function DokumentePage() {
   async function handleZipDownload() {
     setZipping(true);
     setZipError(null);
+    // Progress-Toast einblenden — apiBlob hat (Stand QPR-MVP) kein onProgress,
+    // daher reicht Elapsed-Timer; Schätzung 30 s aus Beobachtungs-Daten.
+    setDownloadToast({
+      tone: "progress",
+      title: "Mappe wird erstellt …",
+      startedAt: typeof performance !== "undefined" ? performance.now() : Date.now(),
+      estimatedSeconds: 30,
+    });
     try {
       const qb_filter = zipQbFilter.size > 0 ? Array.from(zipQbFilter) : null;
       const { blob, filename } = await apiBlob("/api/documents/mappe.zip", {
@@ -191,8 +206,11 @@ export default function DokumentePage() {
       a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
+      setDownloadToast({ tone: "success", title: "Mappe heruntergeladen" });
     } catch (err) {
-      setZipError(err instanceof ApiRequestError ? err.detail : "ZIP-Download fehlgeschlagen.");
+      const detail = err instanceof ApiRequestError ? err.detail : "ZIP-Download fehlgeschlagen.";
+      setZipError(detail);
+      setDownloadToast({ tone: "error", title: "ZIP-Download fehlgeschlagen", detail });
     } finally {
       setZipping(false);
     }
@@ -202,6 +220,12 @@ export default function DokumentePage() {
   async function handlePdfDownload() {
     setPdfing(true);
     setZipError(null);
+    setDownloadToast({
+      tone: "progress",
+      title: "Mappe wird erstellt …",
+      startedAt: typeof performance !== "undefined" ? performance.now() : Date.now(),
+      estimatedSeconds: 30,
+    });
     try {
       const qb_filter = zipQbFilter.size > 0 ? Array.from(zipQbFilter) : null;
       const { blob, filename } = await apiBlob("/api/documents/mappe.pdf", {
@@ -215,8 +239,11 @@ export default function DokumentePage() {
       a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
+      setDownloadToast({ tone: "success", title: "Mappe heruntergeladen" });
     } catch (err) {
-      setZipError(err instanceof ApiRequestError ? err.detail : "PDF-Download fehlgeschlagen.");
+      const detail = err instanceof ApiRequestError ? err.detail : "PDF-Download fehlgeschlagen.";
+      setZipError(detail);
+      setDownloadToast({ tone: "error", title: "PDF-Download fehlgeschlagen", detail });
     } finally {
       setPdfing(false);
     }
@@ -642,6 +669,10 @@ export default function DokumentePage() {
           )}
         </div>
       )}
+
+      {/* Download-Fortschritts-Toast (Issue #236) — global pro Seite, da
+          ZIP- und PDF-Download nicht parallel ausgelöst werden. */}
+      <Toast toast={downloadToast} onDismiss={() => setDownloadToast(null)} />
     </div>
   );
 }
