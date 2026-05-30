@@ -622,6 +622,20 @@ def get_org_usage(
 # ─── Bestandssystem-Import: Org-Stammdaten aus CSV (Phase 4) ─────────────────
 
 
+@router.get("/import/profiles")
+def list_import_profiles(
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+):
+    """Listet unterstützte Vendor-Importprofile (Medifox/Vivendi/snap/…).
+
+    Für das Frontend: Dropdown-Optionen + Beispieldatei-Hinweis je Vendor.
+    Issue #229 — vendor-spezifische Import-Profile.
+    """
+    from app.services import vendor_import
+
+    return {"profiles": vendor_import.list_profiles()}
+
+
 @router.post("/import/stammdaten")
 @limiter.limit("10/minute")
 async def import_stammdaten_csv(
@@ -643,16 +657,37 @@ async def import_stammdaten_csv(
     data = await file.read()
     if len(data) > 2 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="CSV zu groß (max. 2 MB).")
-    try:
-        text = data.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        try:
-            text = data.decode("latin-1")
-        except Exception:
-            raise HTTPException(status_code=422, detail="CSV-Kodierung nicht lesbar (UTF-8/Latin-1 erwartet).")
 
-    result = vendor_import.parse_org_csv(text, vendor=vendor or getattr(
-        org_service.get_org(db, ctx.org_id), "pflegesoftware", None))
+    effective_vendor = vendor or getattr(
+        org_service.get_org(db, ctx.org_id), "pflegesoftware", None
+    )
+
+    # Encoding-Reihenfolge: vendor-spezifischer Default (z. B. CP1252 für
+    # MEDIFOX) zuerst, dann robuste Fallbacks. Profile dokumentieren das
+    # erwartete Encoding pro Pflegesoftware (Issue #229).
+    profile = vendor_import.get_profile(effective_vendor)
+    encoding_candidates = []
+    seen_enc: set[str] = set()
+    for enc in (profile.encoding, "utf-8-sig", "utf-8", "cp1252", "latin-1"):
+        norm = (enc or "").lower()
+        if norm and norm not in seen_enc:
+            seen_enc.add(norm)
+            encoding_candidates.append(enc)
+
+    text: str | None = None
+    for enc in encoding_candidates:
+        try:
+            text = data.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    if text is None:
+        raise HTTPException(
+            status_code=422,
+            detail="CSV-Kodierung nicht lesbar (UTF-8/CP1252/Latin-1 erwartet).",
+        )
+
+    result = vendor_import.parse_org_csv(text, vendor=effective_vendor)
 
     applied = False
     if apply and result["mapped"]:

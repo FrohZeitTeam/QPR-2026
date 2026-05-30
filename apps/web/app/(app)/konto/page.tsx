@@ -607,13 +607,78 @@ function importFieldLabel(key: string): string {
   return IMPORT_FIELD_LABELS[key] ?? key;
 }
 
-const VENDOR_OPTIONS: { value: ImportVendor | ""; label: string }[] = [
-  { value: "", label: "Automatisch erkennen" },
-  { value: "snap", label: "snap" },
-  { value: "medifox", label: "MEDIFOX DAN" },
-  { value: "vivendi", label: "Vivendi" },
-  { value: "myneva", label: "myneva" },
-  { value: "generic", label: "Generisch (CSV)" },
+interface VendorOption {
+  value: ImportVendor | "";
+  label: string;
+  /** UI-Hinweis: wie/wo der Export im Quellsystem erzeugt wird. */
+  hint?: string;
+  /** Stichworte für die "Welche Felder werden erwartet?"-Box. */
+  beispielfelder?: string[];
+}
+
+const VENDOR_OPTIONS: VendorOption[] = [
+  {
+    value: "",
+    label: "Automatisch erkennen",
+    hint: "QPR analysiert die Spaltennamen heuristisch. Geeignet, wenn Sie das Quellsystem nicht kennen.",
+  },
+  {
+    value: "medifox",
+    label: "MEDIFOX DAN",
+    hint:
+      "Export aus MEDIFOX DAN → Stammdaten → Einrichtung → 'Export' (CSV, CP1252, Semikolon). " +
+      "Erfahrungsbasiertes Mapping — bei Abweichungen greift die generische Heuristik.",
+    beispielfelder: [
+      "Einrichtungsname",
+      "IK-Nummer",
+      "Straße / PLZ / Ort",
+      "Pflegedienstleitung",
+      "Datenschutzbeauftragter",
+      "Versorgungsgebiet",
+    ],
+  },
+  {
+    value: "vivendi",
+    label: "Vivendi (Connext)",
+    hint:
+      "Export aus Vivendi → Mandant/Einrichtung → 'Stammdaten exportieren' (CSV, UTF-8, Semikolon). " +
+      "Erfahrungsbasiertes Mapping — bei Abweichungen greift die generische Heuristik.",
+    beispielfelder: [
+      "MandantName / EinrichtungName",
+      "IKNr / UStIdNr",
+      "Strasse / PLZ / Ort",
+      "PDL / StellvLeitung",
+      "DSB / DSBKontakt",
+      "Versorgungsregion",
+    ],
+  },
+  {
+    value: "snap",
+    label: "snap (Hephaistos)",
+    hint:
+      "Export aus snap → Einrichtung → 'Stammdaten exportieren' (CSV, UTF-8 mit BOM, Semikolon, oft 2-spaltig). " +
+      "Erfahrungsbasiertes Mapping — bei Abweichungen greift die generische Heuristik.",
+    beispielfelder: [
+      "Name der Einrichtung",
+      "IK-Nummer",
+      "Straße / PLZ / Ort",
+      "Pflegedienstleitung",
+      "Datenschutzbeauftragter",
+      "Pflegesoftware",
+    ],
+  },
+  {
+    value: "myneva",
+    label: "myneva",
+    hint:
+      "Stammdaten-Export aus myneva (CSV). Spaltenbezeichner variieren je Modul; QPR nutzt die generische Heuristik.",
+  },
+  {
+    value: "generic",
+    label: "Generisch (CSV)",
+    hint:
+      "Beliebige CSV (UTF-8 oder CP1252; Komma/Semikolon/Tab). Spalten werden per Keyword-Heuristik zugeordnet.",
+  },
 ];
 
 function StammdatenImportSection({
@@ -717,7 +782,7 @@ function StammdatenImportSection({
         </Field>
         <Select
           label="Pflegesoftware"
-          hint="optional"
+          hint="optional — bestimmt das Spalten-Mapping"
           value={vendor}
           onChange={(e) => setVendor(e.target.value as ImportVendor | "")}
         >
@@ -728,6 +793,25 @@ function StammdatenImportSection({
           ))}
         </Select>
       </div>
+
+      {/* Vendor-spezifischer Hinweis: Beispieldatei + erwartete Felder. */}
+      {(() => {
+        const opt = VENDOR_OPTIONS.find((o) => o.value === vendor);
+        if (!opt || (!opt.hint && !opt.beispielfelder)) return null;
+        return (
+          <div className="rounded-md border border-gray-100 bg-gray-50 p-3 text-xs text-gray-600 space-y-2">
+            {opt.hint && <p>{opt.hint}</p>}
+            {opt.beispielfelder && opt.beispielfelder.length > 0 && (
+              <div>
+                <span className="font-semibold text-gray-700">
+                  Erwartete Spalten (Auswahl):
+                </span>{" "}
+                {opt.beispielfelder.join(" · ")}
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       <div className="flex flex-wrap items-center gap-3">
         <Button
