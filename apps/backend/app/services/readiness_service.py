@@ -518,6 +518,61 @@ def build_plan(db: Session, org_id: int, assessment_id: int) -> dict | None:
     }
 
 
+# ─── Denormalisierte Summary für Portfolio-Hot-Path (Issue #223 part 2) ─────
+
+
+def recompute_org_summary(db: Session, org_id: int) -> None:
+    """Aktualisiert die ``org_readiness_summary``-Zeile dieser Org.
+
+    Lese-Sicht für das Portfolio (siehe Modell-Header). Nutzt das neueste
+    Assessment der Org (egal ob in_progress oder completed — das Portfolio zeigt
+    den aktuellen Stand, nicht nur den abgeschlossenen). Wenn die Org noch kein
+    Assessment hat, passiert nichts; das Portfolio fällt auf den Legacy-Pfad
+    zurück.
+
+    Aufruf NACH dem Schreibvorgang (gleicher Transaktionskontext der Session)
+    aus ``upsert_answer`` und ``complete_assessment``. Defensiv: Fehler beim
+    Recompute lassen den eigentlichen Schreibvorgang unangetastet — die Summary
+    ist eine Lese-Optimierung, kein Lock auf der Quellwahrheit. Bei Inkonsistenz
+    repariert ``scripts.backfill_readiness_summary`` idempotent.
+
+    Idempotent: UPDATE-then-INSERT-Fallback (kein DB-spezifisches ON CONFLICT —
+    funktioniert auf SQLite/Postgres gleich, ohne dialect-Imports).
+    """
+    from app.models.org_readiness_summary import OrgReadinessSummary
+
+    try:
+        assessments = readiness_repository.list_assessments(db, org_id)
+        if not assessments:
+            return
+        latest = assessments[0]
+        detail = build_assessment_detail(db, org_id, latest.id)
+        if detail is None:
+            return
+        sc = detail["scores"]
+        bereiche_rot = sum(
+            1 for v in sc.get("qb_scores", {}).values() if v.get("ampel") == "rot"
+        )
+        values = dict(
+            overall_ampel=sc.get("overall_ampel"),
+            overall_score=sc.get("overall_score"),
+            bereiche_rot=bereiche_rot,
+            total_items=sc.get("total_items"),
+            total_answered=sc.get("total_answered"),
+            last_updated=latest.updated_at or datetime.utcnow(),
+        )
+
+        existing = db.get(OrgReadinessSummary, org_id)
+        if existing is not None:
+            for k, v in values.items():
+                setattr(existing, k, v)
+        else:
+            db.add(OrgReadinessSummary(org_id=org_id, **values))
+        db.commit()
+    except Exception:  # pragma: no cover — Lese-Optimierung darf Hauptpfad nicht brechen
+        db.rollback()
+
+
 # ─── Mutation-Helpers mit Audit ──────────────────────────────────────────────
 
 
@@ -607,6 +662,9 @@ def upsert_answer(
         user_agent=user_agent,
         payload={"item_id": item_id, "status": status},
     )
+    # Portfolio-Cache aktuell halten (Issue #223 part 2). Innerhalb derselben
+    # Session — Recompute liest die soeben commiteten Antworten.
+    recompute_org_summary(db, org_id)
     return answer
 
 
@@ -636,4 +694,6 @@ def complete_assessment(
         ip_address=ip_address,
         user_agent=user_agent,
     )
+    # Portfolio-Cache aktuell halten (Issue #223 part 2).
+    recompute_org_summary(db, assessment.org_id)
     return assessment

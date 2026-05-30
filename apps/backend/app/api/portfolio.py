@@ -4,6 +4,11 @@ Aggregiert über ALLE Orgs, in denen der eingeloggte Nutzer Mitglied ist
 (Heim-Org + Standorte des Trägers + Berater-Mandanten). Pro Org ein
 Readiness-Kurzstatus. Hart tenant-sicher: nur eigene Mitgliedschaften; jeder
 Einzel-Score bleibt org-scoped.
+
+Performance (#223 part 2): Pro Org wird primär die denormalisierte
+``org_readiness_summary`` gelesen (1 SELECT je Org, kein Katalog-Tree-Build).
+Fallback auf den teuren ``build_assessment_detail``-Pfad nur für Orgs OHNE
+Summary-Eintrag (Legacy / vor Backfill / Edge-Cases).
 """
 
 from __future__ import annotations
@@ -16,6 +21,7 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context
 from app.db.session import get_db
+from app.models.org_readiness_summary import OrgReadinessSummary
 from app.repositories import membership_repository, readiness_repository
 from app.repositories.organization_repository import get_organization_by_id
 from app.services import readiness_service
@@ -61,17 +67,28 @@ def get_portfolio(
             continue
 
         ampel, score, rot, last, has_check = "n/a", None, 0, None, False
-        assessments = readiness_repository.list_assessments(db, org.id)
-        if assessments:
-            a = assessments[0]
+
+        # Hot path: denormalisierte Summary (1 SELECT, kein Tree-Build, #223 part 2).
+        summary = db.get(OrgReadinessSummary, org.id)
+        if summary is not None and summary.last_updated is not None:
             has_check = True
-            last = a.updated_at
-            detail = readiness_service.build_assessment_detail(db, org.id, a.id)
-            if detail is not None:
-                sc = detail["scores"]
-                ampel = sc.get("overall_ampel", "grau")
-                score = sc.get("overall_score")
-                rot = sum(1 for v in sc.get("qb_scores", {}).values() if v.get("ampel") == "rot")
+            ampel = summary.overall_ampel or "grau"
+            score = summary.overall_score
+            rot = summary.bereiche_rot or 0
+            last = summary.last_updated
+        else:
+            # Fallback für nicht-migrierte Orgs (vor Backfill / Legacy).
+            assessments = readiness_repository.list_assessments(db, org.id)
+            if assessments:
+                a = assessments[0]
+                has_check = True
+                last = a.updated_at
+                detail = readiness_service.build_assessment_detail(db, org.id, a.id)
+                if detail is not None:
+                    sc = detail["scores"]
+                    ampel = sc.get("overall_ampel", "grau")
+                    score = sc.get("overall_score")
+                    rot = sum(1 for v in sc.get("qb_scores", {}).values() if v.get("ampel") == "rot")
 
         items.append(PortfolioItem(
             org_id=org.id, name=org.name, pruefteil=org.pruefteil,
