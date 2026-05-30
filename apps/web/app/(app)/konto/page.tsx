@@ -24,6 +24,7 @@ import { TarifMatrix } from "@/components/ui/TarifMatrix";
 import { BillingSection } from "@/components/billing/BillingSection";
 import { EmailPrefsToggle } from "@/components/EmailPrefsToggle";
 import { LogoUpload } from "@/components/LogoUpload";
+import { SealOptInSection } from "@/components/seal/SealOptInSection";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
 import { hasCapability, isPaidTier } from "@/lib/capabilities";
 import {
@@ -1220,11 +1221,12 @@ export default function KontoPage() {
     { key: "abo", label: "Abo & Tarif" },
     ...(canManageMembers ? [{ key: "team", label: "Mitglieder" }] : []),
     ...(canManageMembers ? [{ key: "benachrichtigungen", label: "Benachrichtigungen" }] : []),
+    { key: "siegel", label: "Siegel" },
     { key: "recht", label: "Recht & Daten" },
   ];
   const [tab, setTab] = useState<string>("profil");
   useEffect(() => {
-    const valid = new Set(["profil", "organisation", "abo", "team", "benachrichtigungen", "recht"]);
+    const valid = new Set(["profil", "organisation", "abo", "team", "benachrichtigungen", "siegel", "recht"]);
     // Aliase für bookmarkbare/verlinkte Deep-Links (mehrfach von Testern gemeldet)
     const alias: Record<string, string> = { vereinbarungen: "recht", mitglieder: "team" };
     function applyDeepLink() {
@@ -1793,6 +1795,16 @@ export default function KontoPage() {
         </Section>
       )}
 
+
+      {/* ── Öffentliches Siegel-Verzeichnis (Issue #230) ── */}
+      {tab === "siegel" && (
+        <Section
+          title="QM-Siegel im öffentlichen Verzeichnis"
+          description="Backlink-/Trust-Asset für Ihren Dienst — wir veröffentlichen nichts ungefragt."
+        >
+          <SealOptInSection isInhaber={isInhaber} />
+        </Section>
+      )}
 
       {/* ── Rechtliche Vereinbarungen ── */}
       {tab === "recht" && (

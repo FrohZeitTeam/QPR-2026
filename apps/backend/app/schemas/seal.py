@@ -1,4 +1,4 @@
-"""Schemas für das QM-Prüfsiegel (#18)."""
+"""Schemas für das QM-Prüfsiegel (#18, Verzeichnis #230)."""
 
 from __future__ import annotations
 
@@ -16,6 +16,8 @@ class SealResponse(BaseModel):
     completed_at: datetime | None = None
     stand: datetime | None = None
     code: str  # öffentlicher Verifikations-Code (Assessment-Token)
+    # Opt-In ins öffentliche /siegel-Verzeichnis (Issue #230).
+    public_listed: bool = False
 
 
 class SealVerifyResponse(BaseModel):
@@ -24,3 +26,41 @@ class SealVerifyResponse(BaseModel):
     org_name: str
     pruefteil: str | None = None
     stand: datetime | None = None
+
+
+# ─── Verzeichnis / Opt-In (Issue #230) ───────────────────────────────────────
+
+
+class SealDirectoryItem(BaseModel):
+    """Ein Eintrag im öffentlichen /siegel-Verzeichnis (kein Auth nötig).
+
+    Bewusst minimal: nur was für die Listenansicht + den Deep-Link nach
+    /siegel/[code] gebraucht wird. Keine IK-Nummern, keine Adressen jenseits
+    von Stadt/Bundesland (das Verzeichnis ist Marketing, keine Auskunftei).
+    """
+    org_id: int
+    name: str
+    slug: str
+    pruefteil: str | None = None
+    ampel: str  # gruen | gelb (rot/grau erscheinen NIE — siehe seal_service)
+    bundesland: str | None = None
+    city: str | None = None
+    last_updated: datetime | None = None
+    seal_code: str  # Deep-Link-Token → /siegel/[code]
+
+
+class SealDirectoryResponse(BaseModel):
+    """Paged Liste; Filter werden serverseitig angewendet."""
+    items: list[SealDirectoryItem]
+    total: int
+    page: int
+    page_size: int
+
+
+class SealOptInRequest(BaseModel):
+    """Toggle für das öffentliche Verzeichnis."""
+    public_seal_optin: bool
+
+
+class SealOptInResponse(BaseModel):
+    public_seal_optin: bool

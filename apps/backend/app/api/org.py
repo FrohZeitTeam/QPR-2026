@@ -25,6 +25,7 @@ from app.schemas.org import (
     OrgResponse,
     OrgUpdateRequest,
 )
+from app.schemas.seal import SealOptInRequest, SealOptInResponse
 from app.schemas.user import UserResponse
 from app.services import audit_service, org_export_service, org_service
 
@@ -600,6 +601,37 @@ def accept_agreement(
         payload={"doc_type": payload.doc_type, "version": payload.version},
     )
     return {"doc_type": entry.doc_type, "version": entry.version, "accepted_at": entry.accepted_at}
+
+
+# ─── Öffentliches Siegel-Verzeichnis Opt-In (Issue #230) ────────────────────
+
+
+@router.patch("/seal-optin", response_model=SealOptInResponse)
+def patch_seal_optin(
+    payload: SealOptInRequest,
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """Schaltet die Org im öffentlichen /siegel-Verzeichnis sichtbar/unsichtbar.
+
+    Default ist AUS — wir veröffentlichen nichts ungefragt. Nur Inhaber:innen
+    dürfen das ändern (keine QMB-Mitarbeitenden), weil es eine
+    Außendarstellungs-Entscheidung ist. Beim Anschalten/Abschalten wird ein
+    Audit-Eintrag geschrieben.
+    """
+    from app.services import seal_service
+
+    new_value = seal_service.set_public_optin(db, ctx.org_id, payload.public_seal_optin)
+    audit_service.log(
+        db,
+        user_id=ctx.user.id,
+        org_id=ctx.org_id,
+        action="org.seal_optin",
+        entity_type="organization",
+        entity_id=ctx.org_id,
+        payload={"public_seal_optin": new_value},
+    )
+    return SealOptInResponse(public_seal_optin=new_value)
 
 
 # ─── Speicher-Quota-Status ───────────────────────────────────────────────────

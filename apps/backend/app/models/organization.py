@@ -98,6 +98,12 @@ class Organization(Base):
     # Abmeldung von Lifecycle-/Funnel-Mails (transaktionale Mails sind unberührt).
     lifecycle_opt_out: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
+    # Opt-In ins öffentliche /siegel-Verzeichnis (Issue #230, SEO/Backlink-Strategie).
+    # Default False — wir veröffentlichen NICHTS ungefragt. Toggle im Konto-Tab "Siegel".
+    public_seal_optin: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False, server_default=text("false")
+    )
+
     # Personalstamm (Mitarbeitende des Dienstes) — speist Dokumentengenerierung.
     # Default lazy="select": die meisten Endpunkte (Profil, Billing, Catalog, …)
     # brauchen den Personalstamm NICHT — ein unbedingtes selectin würde bei jedem

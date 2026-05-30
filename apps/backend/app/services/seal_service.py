@@ -1,4 +1,4 @@
-"""QM-Prüfsiegel (#18) — „vorbereitet nach QPR 2026".
+"""QM-Prüfsiegel (#18, Verzeichnis #230) — „vorbereitet nach QPR 2026".
 
 Leitplanken (bewusst, siehe Issue #18):
 - KEINE Irreführung: das Siegel bestätigt die **Selbst-Vorbereitung mit QPR-2026**,
@@ -7,20 +7,99 @@ Leitplanken (bewusst, siehe Issue #18):
 - An Substanz gekoppelt: nur „gültig", wenn die Bestandsaufnahme abgeschlossen ist
   UND kein offener Handlungsbedarf besteht (Ampel nicht rot).
 - Verifizierbar: der Code ist der öffentliche Assessment-Token; eine öffentliche
-  Verify-Seite bestätigt Echtheit + Stand. Opt-in durch Teilen des Links (kein
-  Verzeichnis, keine ungefragte Veröffentlichung).
+  Verify-Seite bestätigt Echtheit + Stand.
+- Verzeichnis #230: öffentliche Listung nur via expliziten Opt-In
+  (organizations.public_seal_optin) UND aktuelles, gültiges Siegel.
 """
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from sqlalchemy.orm import Session
 
+from app.models.organization import Organization
+from app.models.org_readiness_summary import OrgReadinessSummary
 from app.models.readiness import ReadinessAssessment
 from app.repositories import readiness_repository
 from app.repositories.organization_repository import get_organization_by_id
 from app.services.readiness_service import build_assessment_detail
+
+
+# Bundesland-Heuristik aus PLZ — Issue #230 listet Bundesland-Filter im Verzeichnis,
+# wir wollen dafür keine zweite Stamm-Tabelle pflegen. Postleitzonen 0..9 bilden
+# Bundesländer recht eindeutig ab; bei mehrdeutigen Zonen wählen wir das
+# bevölkerungsreichere Land. Wer es exakter braucht, ergänzt später eine
+# PLZ→Bundesland-Mapping-Tabelle (out-of-scope für #230).
+_BUNDESLAND_BY_PLZ_PREFIX: dict[str, str] = {
+    "01": "Sachsen", "02": "Sachsen", "03": "Brandenburg", "04": "Sachsen",
+    "06": "Sachsen-Anhalt", "07": "Thüringen", "08": "Sachsen", "09": "Sachsen",
+    "10": "Berlin", "11": "Berlin", "12": "Berlin", "13": "Berlin",
+    "14": "Brandenburg", "15": "Brandenburg", "16": "Brandenburg",
+    "17": "Mecklenburg-Vorpommern", "18": "Mecklenburg-Vorpommern",
+    "19": "Mecklenburg-Vorpommern",
+    "20": "Hamburg", "21": "Hamburg", "22": "Hamburg",
+    "23": "Schleswig-Holstein", "24": "Schleswig-Holstein", "25": "Schleswig-Holstein",
+    "26": "Niedersachsen", "27": "Niedersachsen", "28": "Bremen",
+    "29": "Niedersachsen", "30": "Niedersachsen", "31": "Niedersachsen",
+    "32": "Nordrhein-Westfalen", "33": "Nordrhein-Westfalen",
+    "34": "Hessen", "35": "Hessen", "36": "Hessen",
+    "37": "Niedersachsen", "38": "Niedersachsen", "39": "Sachsen-Anhalt",
+    "40": "Nordrhein-Westfalen", "41": "Nordrhein-Westfalen",
+    "42": "Nordrhein-Westfalen", "43": "Nordrhein-Westfalen",
+    "44": "Nordrhein-Westfalen", "45": "Nordrhein-Westfalen",
+    "46": "Nordrhein-Westfalen", "47": "Nordrhein-Westfalen",
+    "48": "Nordrhein-Westfalen", "49": "Niedersachsen",
+    "50": "Nordrhein-Westfalen", "51": "Nordrhein-Westfalen",
+    "52": "Nordrhein-Westfalen", "53": "Nordrhein-Westfalen",
+    "54": "Rheinland-Pfalz", "55": "Rheinland-Pfalz", "56": "Rheinland-Pfalz",
+    "57": "Nordrhein-Westfalen", "58": "Nordrhein-Westfalen",
+    "59": "Nordrhein-Westfalen",
+    "60": "Hessen", "61": "Hessen", "63": "Hessen", "64": "Hessen", "65": "Hessen",
+    "66": "Saarland", "67": "Rheinland-Pfalz",
+    "68": "Baden-Württemberg", "69": "Baden-Württemberg",
+    "70": "Baden-Württemberg", "71": "Baden-Württemberg",
+    "72": "Baden-Württemberg", "73": "Baden-Württemberg",
+    "74": "Baden-Württemberg", "75": "Baden-Württemberg",
+    "76": "Baden-Württemberg", "77": "Baden-Württemberg",
+    "78": "Baden-Württemberg", "79": "Baden-Württemberg",
+    "80": "Bayern", "81": "Bayern", "82": "Bayern", "83": "Bayern",
+    "84": "Bayern", "85": "Bayern", "86": "Bayern", "87": "Bayern",
+    "88": "Baden-Württemberg", "89": "Bayern",
+    "90": "Bayern", "91": "Bayern", "92": "Bayern", "93": "Bayern",
+    "94": "Bayern", "95": "Bayern", "96": "Bayern", "97": "Bayern",
+    "98": "Thüringen", "99": "Thüringen",
+}
+
+
+def bundesland_from_postal_code(postal: str | None) -> str | None:
+    """Heuristik PLZ → Bundesland. Robust gegen Whitespace und führende Nullen."""
+    if not postal:
+        return None
+    digits = re.sub(r"\D", "", postal)
+    if len(digits) < 2:
+        return None
+    return _BUNDESLAND_BY_PLZ_PREFIX.get(digits[:2])
+
+
+def _slugify(name: str) -> str:
+    """Sicherer URL-Slug aus dem Org-Namen.
+
+    Bewusst KEINE eigene Wahrheit (Slug ist nicht persistiert) — wird nur für
+    die SEO-Optik der Listenansicht erzeugt; der Lookup geht weiter über
+    ``seal_code`` (Assessment-Token). Doppelte Slugs sind unkritisch, weil der
+    Link an den Code gebunden ist.
+    """
+    if not name:
+        return ""
+    # ASCII-Folding für Umlaute + ß
+    folded = (
+        name.lower()
+        .replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    )
+    slug = re.sub(r"[^a-z0-9]+", "-", folded).strip("-")
+    return slug[:80]
 
 
 def _payload(db: Session, assessment: ReadinessAssessment) -> dict[str, Any]:
@@ -40,6 +119,7 @@ def _payload(db: Session, assessment: ReadinessAssessment) -> dict[str, Any]:
         "completed_at": assessment.completed_at,
         "stand": assessment.completed_at or assessment.updated_at,
         "code": assessment.public_token,
+        "public_listed": bool(getattr(org, "public_seal_optin", False)) if org else False,
     }
 
 
@@ -61,3 +141,127 @@ def verify(db: Session, token: str) -> dict[str, Any] | None:
     if assessment is None:
         return None
     return _payload(db, assessment)
+
+
+# ─── Verzeichnis (#230) ───────────────────────────────────────────────────────
+
+
+# Zugelassene Ampel-Werte im öffentlichen Verzeichnis. "rot" → nie listen (kein
+# Trust-Asset), "grau" → noch nichts beantwortet → auch nicht listen.
+_PUBLIC_AMPEL_OK = {"gruen", "gelb"}
+
+
+def set_public_optin(db: Session, org_id: int, optin: bool) -> bool:
+    """Setzt das Verzeichnis-Opt-In für eine Org. Liefert den neuen Wert.
+
+    Idempotent — wiederholtes Setzen desselben Werts ist erlaubt und ändert
+    nur ``updated_at`` nicht künstlich, wenn nichts zu tun ist.
+    """
+    org = db.get(Organization, org_id)
+    if org is None:
+        raise ValueError(f"Organisation {org_id} nicht gefunden")
+    new_value = bool(optin)
+    if bool(org.public_seal_optin) != new_value:
+        org.public_seal_optin = new_value
+        db.commit()
+    return bool(org.public_seal_optin)
+
+
+def list_directory(
+    db: Session,
+    *,
+    page: int = 1,
+    page_size: int = 24,
+    bundesland: str | None = None,
+    pruefteil: str | None = None,
+    ampel: str | None = None,
+) -> dict[str, Any]:
+    """Öffentliches /siegel-Verzeichnis — Issue #230.
+
+    Listet ausschließlich Orgs mit ``public_seal_optin = TRUE`` UND einem
+    aktuell gültigen Siegel (overall_ampel in {gruen, gelb}, Bestandsaufnahme
+    war abgeschlossen). „Gültig" lesen wir billig aus ``org_readiness_summary``
+    — Orgs ohne Summary (Edge-Case / vor Backfill) erscheinen NICHT, weil wir
+    sonst pro Listenzeile den teuren ``build_assessment_detail``-Pfad fahren
+    müssten (klassisches N+1, Begründung siehe Migration 0029).
+
+    Filter:
+    - ``bundesland`` — Match gegen die PLZ-Heuristik (siehe Modul-Doc).
+    - ``pruefteil`` — "1a" oder "1b".
+    - ``ampel`` — "gruen" oder "gelb" (alles andere wird ignoriert; "rot"/"grau"
+      sind hier ohnehin per Definition ausgeschlossen).
+    """
+    page = max(1, int(page))
+    page_size = max(1, min(100, int(page_size)))
+
+    # Basis-Query: Org + Summary, tenant-übergreifend, opt-in & substantiiert.
+    q = (
+        db.query(Organization, OrgReadinessSummary)
+        .join(OrgReadinessSummary, OrgReadinessSummary.org_id == Organization.id)
+        .filter(
+            Organization.public_seal_optin.is_(True),
+            Organization.deleted_at.is_(None),
+            Organization.is_active.is_(True),
+            OrgReadinessSummary.overall_ampel.in_(list(_PUBLIC_AMPEL_OK)),
+        )
+    )
+
+    if pruefteil in ("1a", "1b"):
+        q = q.filter(Organization.pruefteil == pruefteil)
+
+    if ampel in _PUBLIC_AMPEL_OK:
+        q = q.filter(OrgReadinessSummary.overall_ampel == ampel)
+
+    # Bundesland-Filter kann (mit der PLZ-Heuristik) nicht 1:1 als SQL ausgedrückt
+    # werden — wir filtern in Python NACH dem Page-Cut wäre falsch (Total wäre
+    # verzerrt). Lösung: alle Treffer laden (Verzeichnis hat realistisch < paar
+    # tausend Einträge auch im Vollausbau), dann Bundesland im Python-Filter
+    # anwenden. Wenn das Verzeichnis später wächst, ist es Zeit für eine echte
+    # Bundesland-Spalte.
+    rows = q.order_by(OrgReadinessSummary.last_updated.desc().nullslast(), Organization.name.asc()).all()
+
+    if bundesland:
+        rows = [
+            (org, summary)
+            for org, summary in rows
+            if bundesland_from_postal_code(org.postal_code) == bundesland
+        ]
+
+    total = len(rows)
+    start = (page - 1) * page_size
+    end = start + page_size
+    page_rows = rows[start:end]
+
+    # Pro Zeile: neuestes Assessment-Token holen (nur 1 Query — kann später noch
+    # in einen JOIN auf ReadinessAssessment gehoben werden, wenn nötig).
+    items: list[dict[str, Any]] = []
+    for org, summary in page_rows:
+        assessments = readiness_repository.list_assessments(db, org.id)
+        # Wir nehmen das neueste abgeschlossene Assessment für den Deep-Link —
+        # die Summary spiegelt zwar den Stand, aber der Code lebt am Assessment.
+        completed = next(
+            (a for a in assessments if a.status == "completed" and a.public_token),
+            None,
+        )
+        if completed is None:
+            # Defensiv: Summary sagt grün/gelb, aber kein completed Assessment
+            # gefunden → diesen Eintrag NICHT listen (Inkonsistenz, lieber aus).
+            continue
+        items.append({
+            "org_id": org.id,
+            "name": org.name,
+            "slug": _slugify(org.name),
+            "pruefteil": org.pruefteil,
+            "ampel": summary.overall_ampel or "grau",
+            "bundesland": bundesland_from_postal_code(org.postal_code),
+            "city": org.city,
+            "last_updated": summary.last_updated,
+            "seal_code": completed.public_token,
+        })
+
+    return {
+        "items": items,
+        "total": total,
+        "page": page,
+        "page_size": page_size,
+    }

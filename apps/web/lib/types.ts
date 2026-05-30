@@ -771,7 +771,7 @@ export interface CockpitToday {
   massnahmen: CockpitActionItem[];
 }
 
-// ─── QM-Prüfsiegel (#18) ────────────────────────────────────────────────────────
+// ─── QM-Prüfsiegel (#18, Verzeichnis #230) ──────────────────────────────────────
 export interface SealStatus {
   eligible: boolean;
   org_name: string;
@@ -780,6 +780,8 @@ export interface SealStatus {
   completed_at: string | null;
   stand: string | null;
   code: string;
+  /** Opt-In ins öffentliche /siegel-Verzeichnis (Issue #230). */
+  public_listed: boolean;
 }
 
 export interface SealVerify {
@@ -787,6 +789,11 @@ export interface SealVerify {
   org_name: string;
   pruefteil: Pruefteil | null;
   stand: string | null;
+}
+
+/** Mutation für PATCH /api/org/seal-optin (Issue #230). */
+export interface SealOptInResponse {
+  public_seal_optin: boolean;
 }
 
 // ─── Digest / Routine (P5) ────────────────────────────────────────────────────
