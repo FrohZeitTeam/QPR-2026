@@ -134,15 +134,76 @@ def _normalize_answer_signal(status: str | None, bewertungstyp: str) -> str:
     return s
 
 
-def _gap_signature(item_code: str, answer_signal: str, pruefteil: str) -> str:
+def _facts_signature(facts_ctx: dict[str, Any]) -> str:
+    """PII-sicheres, deterministisches Profil der Einrichtung für die Cache-Signatur.
+
+    Extrahiert genau die Dimensionen, die der Prompt unter ``EINRICHTUNGS-KONTEXT``
+    injiziert — und zwar so, dass
+
+      * **kein** exakter Personalbestand (Personalstärke nur als Bin),
+      * **kein** Klarname von Mitarbeitenden (functions nur als sha256-Hash),
+      * **keine** Org-ID (Orgs mit gleichem Profil teilen den Cache)
+
+    in die Signatur fließen. Der Rückgabewert ist ein kurzer, deterministischer
+    String der Form ``<bucket>:<funcs8>:<leist8>:<software>``, der direkt in den
+    ``_gap_signature``-Hash gemischt wird.
+    """
+    # Personalstärke in grobe Bins — schützt vor Reverse-Identification kleiner
+    # Pflegedienste anhand exakter Mitarbeiterzahl.
+    try:
+        count = int(facts_ctx.get("staff.count") or 0)
+    except (TypeError, ValueError):
+        count = 0
+    if count <= 0:
+        bucket = "0"
+    elif count <= 5:
+        bucket = "1-5"
+    elif count <= 15:
+        bucket = "6-15"
+    elif count <= 30:
+        bucket = "16-30"
+    else:
+        bucket = "31+"
+
+    # Funktionen sortiert hashen — Reihenfolge im Input darf die Signatur nicht
+    # verändern; volle Liste ginge mit PII-Risiko (z. B. seltene Rollen-Strings)
+    # in den Hash. Stattdessen: sha256, erste 8 Hex-Zeichen.
+    funcs = facts_ctx.get("staff.functions") or []
+    if not isinstance(funcs, (list, tuple)):
+        funcs = []
+    funcs_joined = "|".join(sorted(str(f) for f in funcs))
+    funcs_hash = hashlib.sha256(funcs_joined.encode("utf-8")).hexdigest()[:8]
+
+    # Leistungs-Keys (leistung.aki/phkp/…): sortierte (key, bool)-Liste hashen.
+    leist_pairs = sorted(
+        (k, bool(v)) for k, v in facts_ctx.items() if k.startswith("leistung.")
+    )
+    leist_joined = "|".join(f"{k}={int(v)}" for k, v in leist_pairs)
+    leist_hash = hashlib.sha256(leist_joined.encode("utf-8")).hexdigest()[:8]
+
+    # Pflegesoftware: kleingeschrieben — gleiche Software, geteilter Cache.
+    software_raw = facts_ctx.get("org.pflegesoftware")
+    software = str(software_raw).strip().lower() if software_raw else ""
+
+    return f"{bucket}:{funcs_hash}:{leist_hash}:{software}"
+
+
+def _gap_signature(
+    item_code: str,
+    answer_signal: str,
+    pruefteil: str,
+    facts_ctx: dict[str, Any] | None = None,
+) -> str:
     """Stabiler Hash über die Dimensionen, die die Maßnahmen bestimmen.
 
-    Bewusst KEINE org_id im Hash — gleiche regulatorische Lücke in einer
-    anderen Org desselben Prüfteils → gleicher Vorschlag, kein KI-Call. Der
-    Vorschlag ist generisch genug (keine Klarnamen, kein personenbezogener
-    Kontext), um über Orgs hinweg geteilt zu werden.
+    Cache pro Einrichtungs-Profil — zwei Orgs mit gleichem Profil
+    (Prüfteil, Personalstärke-Bin, Funktionen-Hash, Leistungen, Pflegesoftware)
+    teilen den Cache; unterschiedliche Profile bekommen unterschiedliche
+    Vorschläge. Bewusst weiterhin KEINE org_id im Hash — der Vorschlag ist
+    PII-frei und über Orgs gleichen Profils generalisierbar. Issue #241.
     """
-    raw = f"{item_code}|{answer_signal}|{pruefteil}".encode("utf-8")
+    facts_sig = _facts_signature(facts_ctx or {})
+    raw = f"{item_code}|{answer_signal}|{pruefteil}|{facts_sig}".encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
 
@@ -439,11 +500,18 @@ def suggest_actions_for_gap(
           den nächsten Aufruf neu fragen.
     """
     gap = _resolve_gap(db, org_id, assessment_id, gap_id)
-    signature = _gap_signature(gap.item_code, gap.answer_signal, gap.pruefteil)
+
+    # facts_ctx VOR der Signatur ermitteln — der Cache-Key hängt vom
+    # Einrichtungs-Profil ab (Issue #241). Bei deaktivierter KI bleibt der
+    # Cache-Hit auf historische Einträge gleichen Profils möglich.
+    facts_ctx = _build_org_facts_context(db, org_id)
+    signature = _gap_signature(
+        gap.item_code, gap.answer_signal, gap.pruefteil, facts_ctx
+    )
     ki_enabled = ki_service.is_configured()
 
     # Cache-Read (auch bei deaktivierter KI sinnvoll, falls historische Einträge
-    # vorliegen — die Daten sind generisch und über Orgs hinweg gültig).
+    # vorliegen — die Daten sind generisch und über Orgs gleichen Profils gültig).
     if not force_refresh:
         cached = _cache_get(db, signature)
         if cached is not None:
@@ -464,8 +532,6 @@ def suggest_actions_for_gap(
             "ki_enabled": False,
             "hint": _NO_KI_HINT,
         }
-
-    facts_ctx = _build_org_facts_context(db, org_id)
 
     try:
         actions = _call_ki(gap, facts_ctx)
@@ -514,6 +580,7 @@ __all__ = [
     "GapContext",
     "suggest_actions_for_gap",
     # exportiert für Tests
+    "_facts_signature",
     "_gap_signature",
     "_normalize_answer_signal",
     "_sanitize_response",

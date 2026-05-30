@@ -39,6 +39,106 @@ class TestGapSignature:
         b = kas._gap_signature("QB1.1.1", "offen", "1a")
         assert a != b
 
+    def test_changes_with_facts_ctx(self):
+        """Issue #241: zwei Orgs mit unterschiedlichem Profil → unterschiedliche Cache-Keys."""
+        small = {"staff.count": 3, "staff.functions": ["pdl"], "leistung.aki": True}
+        large = {"staff.count": 42, "staff.functions": ["pdl", "fk", "hk"], "leistung.aki": True}
+        a = kas._gap_signature("QB1.1.1", "C", "1a", small)
+        b = kas._gap_signature("QB1.1.1", "C", "1a", large)
+        assert a != b, "facts_ctx muss die Cache-Signatur beeinflussen"
+
+    def test_same_facts_same_signature_across_orgs(self):
+        """Zwei Orgs mit gleichem Profil teilen den Cache (PII-frei generalisierbar)."""
+        ctx = {
+            "staff.count": 8,
+            "staff.functions": ["pdl", "fk"],
+            "leistung.aki": True,
+            "leistung.phkp": False,
+            "org.pflegesoftware": "Vivendi",
+        }
+        a = kas._gap_signature("QB1.1.1", "C", "1a", dict(ctx))
+        b = kas._gap_signature("QB1.1.1", "C", "1a", dict(ctx))
+        assert a == b
+
+
+class TestFactsSignature:
+    def test_stable_for_same_inputs(self):
+        ctx = {
+            "staff.count": 8,
+            "staff.functions": ["pdl", "fk"],
+            "staff.qualifications": ["AP", "EP"],
+            "leistung.aki": True,
+            "leistung.phkp": False,
+            "org.pflegesoftware": "Vivendi",
+        }
+        assert kas._facts_signature(ctx) == kas._facts_signature(dict(ctx))
+
+    def test_sort_order_does_not_matter(self):
+        """Reihenfolge in Listen darf den Hash nicht ändern."""
+        a = kas._facts_signature({"staff.functions": ["pdl", "fk", "hk"]})
+        b = kas._facts_signature({"staff.functions": ["hk", "pdl", "fk"]})
+        assert a == b
+
+    def test_empty_ctx_yields_stable_default(self):
+        a = kas._facts_signature({})
+        b = kas._facts_signature({})
+        assert a == b
+        # Kein Crash, deterministischer String
+        assert isinstance(a, str) and ":" in a
+
+    def test_staff_count_binned_not_exact(self):
+        """Personalstärke fließt nur als Bin in den Hash — exakte Zahlen werden gepoolt."""
+        # 6 und 10 sind beide im Bin "6-15" → gleicher Sig-Bestandteil
+        a = kas._facts_signature({"staff.count": 6})
+        b = kas._facts_signature({"staff.count": 10})
+        assert a == b
+        # 5 (Bin "1-5") vs. 6 (Bin "6-15") → unterschiedlich
+        c = kas._facts_signature({"staff.count": 5})
+        assert a != c
+
+    def test_pii_staff_names_not_in_hash(self):
+        """PII-Test: Klarnamen in functions kommen nicht in den Bucket-Bin.
+
+        Selbst wenn fälschlich Personenkennungen in staff.functions landen,
+        ändert das nur den functions_hash — aber NICHT den Personalstärke-Bin.
+        Der Bin bleibt also stabil über verschiedene Personenkennungen hinweg.
+        """
+        ctx_a = {
+            "staff.count": 8,
+            "staff.functions": ["pdl-anna-müller", "fk-bernd-schmidt"],
+        }
+        ctx_b = {
+            "staff.count": 8,
+            "staff.functions": ["pdl-cora-meier", "fk-dirk-weber"],
+        }
+        sig_a = kas._facts_signature(ctx_a)
+        sig_b = kas._facts_signature(ctx_b)
+        # Beide Signaturen beginnen mit demselben Personalstärke-Bin ("6-15:")
+        bin_a = sig_a.split(":")[0]
+        bin_b = sig_b.split(":")[0]
+        assert bin_a == bin_b == "6-15"
+        # Klarnamen selbst dürfen nicht im Klartext erscheinen
+        for name in ("anna", "müller", "bernd", "schmidt", "cora", "meier", "dirk", "weber"):
+            assert name not in sig_a.lower()
+            assert name not in sig_b.lower()
+
+    def test_pflegesoftware_normalized_lowercase(self):
+        a = kas._facts_signature({"org.pflegesoftware": "Vivendi"})
+        b = kas._facts_signature({"org.pflegesoftware": "VIVENDI"})
+        c = kas._facts_signature({"org.pflegesoftware": "vivendi"})
+        assert a == b == c
+
+    def test_handles_invalid_types_gracefully(self):
+        """Defensiv: kaputte Datentypen lassen die Signatur nicht crashen."""
+        sig = kas._facts_signature(
+            {
+                "staff.count": "viele",  # int erwartet → 0
+                "staff.functions": "pdl",  # Liste erwartet → []
+                "leistung.aki": None,
+            }
+        )
+        assert isinstance(sig, str)
+
 
 class TestNormalizeAnswerSignal:
     @pytest.mark.parametrize(
