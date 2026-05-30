@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
+import { setPendingGoogleOnboard } from "@/lib/google-onboard-handoff";
 import { Button, Input, Alert } from "@/components/ui";
 import { AuthSplitLayout } from "@/components/auth/AuthSplitLayout";
 import { GoogleButton } from "@/components/auth/GoogleButton";
@@ -23,10 +24,9 @@ export default function LoginPage() {
     try {
       const needsOnboarding = await loginWithGoogle(credential);
       if (needsOnboarding) {
-        sessionStorage.setItem(
-          "qpr_google_onboard",
-          JSON.stringify({ credential, ...needsOnboarding })
-        );
+        // Issue fe-sec: credential NICHT mehr in sessionStorage ablegen, sondern
+        // nur in-memory (Modul-Scope) für die folgende Client-Navigation halten.
+        setPendingGoogleOnboard({ credential, ...needsOnboarding });
         router.push("/onboarding?google=1");
         return;
       }

@@ -4,6 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
+import {
+  clearPendingGoogleOnboard,
+  consumePendingGoogleOnboard,
+} from "@/lib/google-onboard-handoff";
 import type { Pruefteil } from "@/lib/types";
 import { Button, Input, Alert, BrandMark } from "@/components/ui";
 import { AuthSplitLayout } from "@/components/auth/AuthSplitLayout";
@@ -36,8 +40,9 @@ export default function OnboardingPage() {
   const [step, setStep] = useState<1 | 2>(1);
 
   // Google-Registrierung: Identität + ID-Token kommen entweder vom Login-Handoff
-  // (?google=1 + sessionStorage) oder vom Google-Button auf Schritt 2. Im
+  // (?google=1, In-Memory-Modul) oder vom Google-Button auf Schritt 2. Im
   // Google-Modus entfällt das Passwort; die E-Mail ist fix (aus dem Token).
+  // Das credential lebt NUR in React-State (in-memory) — kein Storage (Issue fe-sec).
   const [googleMode, setGoogleMode] = useState(false);
   const [googleCredential, setGoogleCredential] = useState<string | null>(null);
 
@@ -64,28 +69,21 @@ export default function OnboardingPage() {
   const [loading, setLoading] = useState(false);
 
   // Handoff vom Login: dort hat sich der/die Nutzer:in via Google angemeldet,
-  // hatte aber noch kein Konto → Identität + Token aus sessionStorage übernehmen.
+  // hatte aber noch kein Konto → Identität + Token aus dem In-Memory-Handoff
+  // übernehmen (Issue fe-sec; ersetzt das frühere sessionStorage-basierte Handoff).
+  // consume() löscht den Handoff zugleich — das Token lebt danach nur noch im
+  // React-State dieser Page und wird beim erfolgreichen Submit gelöscht.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("google") !== "1") return;
-    const raw = sessionStorage.getItem("qpr_google_onboard");
-    if (!raw) return;
-    try {
-      const data = JSON.parse(raw) as {
-        credential: string;
-        email: string;
-        first_name: string;
-        last_name: string;
-      };
-      setGoogleMode(true);
-      setGoogleCredential(data.credential);
-      setEmail(data.email);
-      setFirstName(data.first_name);
-      setLastName(data.last_name);
-    } catch {
-      /* ignorieren — Nutzer kann normal fortfahren */
-    }
+    const handoff = consumePendingGoogleOnboard();
+    if (!handoff) return;
+    setGoogleMode(true);
+    setGoogleCredential(handoff.credential);
+    setEmail(handoff.email);
+    setFirstName(handoff.first_name);
+    setLastName(handoff.last_name);
   }, []);
 
   function enterGoogleMode(credential: string, identity: { email: string; first_name: string; last_name: string }) {
@@ -137,7 +135,10 @@ export default function OnboardingPage() {
           agb_accepted: agbAccepted,
           avv_accepted: avvAccepted,
         });
-        sessionStorage.removeItem("qpr_google_onboard");
+        // Token nach erfolgreichem Onboarding sofort aus dem In-Memory-State
+        // löschen — keine Spuren in DevTools/Storage, kein Re-Use möglich.
+        setGoogleCredential(null);
+        clearPendingGoogleOnboard();
       } else {
         await onboard({
           org_name: orgName,
