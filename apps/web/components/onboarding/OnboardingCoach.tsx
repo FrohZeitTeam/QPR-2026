@@ -25,6 +25,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { apiFetch } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
+import type { User } from "@/lib/types";
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 
@@ -37,14 +39,20 @@ export interface OnboardingCoachProps {
 
 // ─── Schritte ─────────────────────────────────────────────────────────────────
 
+/** Kontext für die `showIf`-Bedingung eines Schritts. */
+type CoachStepContext = {
+  pathname: string;
+  user: User | null;
+};
+
 type CoachStep = {
   id: string;
   title: string;
   body: string;
   /** CSS-Selector (data-coach-Attribut) — null = zentriert ohne Pointer. */
   selector: string | null;
-  /** Schritt nur zeigen, wenn diese Bedingung erfüllt ist (z. B. Pfad). */
-  showIf?: (pathname: string) => boolean;
+  /** Schritt nur zeigen, wenn diese Bedingung erfüllt ist (z. B. Pfad/Rolle). */
+  showIf?: (ctx: CoachStepContext) => boolean;
 };
 
 const STEPS: CoachStep[] = [
@@ -70,12 +78,18 @@ const STEPS: CoachStep[] = [
     selector: '[data-coach-nav="/konto"]',
   },
   {
+    // Schritt 4 zeigt auf den Tab-Button „Alle Dokumente" — die MappeShareCard
+    // selbst wird nur gerendert, wenn der Tab "alle" aktiv ist UND der Nutzer
+    // Inhaber ist (siehe apps/web/app/(app)/dokumente/page.tsx). Direkt auf die
+    // Card zu zeigen wäre also fragil; der Tab-Button ist immer im DOM, sobald
+    // wir auf /dokumente sind. Der Body-Text leitet zur Card weiter (Issue #243).
     id: "md-versand",
     title: "4 / 5 – Mappe an den MD versenden",
     body:
-      `Wenn Ihre Mappe steht, erzeugen Sie hier einen signierten 7-Tage-Download-Link und schicken ihn direkt an den Medizinischen Dienst — kein Mailanhang-Chaos.`,
-    selector: '[data-coach="md-versand"]',
-    showIf: (pathname) => pathname.startsWith("/dokumente"),
+      `Sobald Sie unten auf „Alle Dokumente" klicken, finden Sie dort die Karte „Mappe an MD versenden" — ein signierter 7-Tage-Link an den MD.`,
+    selector: '[data-coach="dokumente-tab-alle"]',
+    showIf: ({ pathname, user }) =>
+      pathname.startsWith("/dokumente") && user?.role === "inhaber",
   },
   {
     id: "hilfe",
@@ -143,11 +157,13 @@ function wasSkippedThisSession(): boolean {
 
 export function OnboardingCoach({ dismissed, onDismissed }: OnboardingCoachProps) {
   const pathname = usePathname() ?? "/";
+  const { user } = useAuth();
 
-  // Aktive Schritte (Schritt 4 nur, wenn auf /dokumente und Card im DOM).
+  // Aktive Schritte: Schritt 4 hängt zusätzlich von der Inhaber-Rolle ab
+  // (MappeShareCard erscheint sonst gar nicht — siehe dokumente/page.tsx).
   const activeSteps = useMemo(
-    () => STEPS.filter((s) => !s.showIf || s.showIf(pathname)),
-    [pathname]
+    () => STEPS.filter((s) => !s.showIf || s.showIf({ pathname, user })),
+    [pathname, user]
   );
 
   const [stepIndex, setStepIndex] = useState<number>(0);

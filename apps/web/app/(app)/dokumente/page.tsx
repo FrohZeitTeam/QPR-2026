@@ -410,6 +410,7 @@ export default function DokumentePage() {
         </button>
         <button
           onClick={() => setTab("alle")}
+          data-coach="dokumente-tab-alle"
           className={`pb-2 text-sm font-medium border-b-2 transition-colors ${
             tab === "alle"
               ? "border-petrol-700 text-petrol-700"
