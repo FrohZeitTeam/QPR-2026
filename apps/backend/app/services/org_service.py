@@ -6,7 +6,7 @@ automatisch die Rolle 'inhaber'.
 
 from __future__ import annotations
 
-from fastapi import HTTPException, status
+from fastapi import BackgroundTasks, HTTPException, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -204,12 +204,17 @@ def invite_member(
     last_name: str,
     role: str,
     phone: str | None = None,
+    background_tasks: BackgroundTasks | None = None,
 ) -> User:
     """Legt einen weiteren User in derselben Org an.
 
     Wird kein Passwort übermittelt, generiert der Server ein kryptografisch
     sicheres Zufallspasswort (24 Zeichen, URL-safe). Die eingeladene Person
     kann es über den „Passwort vergessen"-Flow zurücksetzen.
+
+    SMTP-Versand der Einladungsmail wird — falls ``background_tasks`` übergeben
+    wird — in den FastAPI-Task-Hook eingereiht (kein 15s-Block in der Response).
+    Ohne Background-Tasks (z.B. interne Aufrufe) erfolgt der Versand synchron.
     """
     import secrets as _secrets
     if not password:
@@ -281,7 +286,7 @@ def invite_member(
             db, user_id=user.id, token=token,
             expires_at=datetime.utcnow() + timedelta(days=7),
         )
-        send_member_invite(
+        mail_kwargs = dict(
             to=user.email,
             name=user.first_name or user.email,
             org_name=(org.name if org else "Ihrer Organisation"),
@@ -289,6 +294,11 @@ def invite_member(
             login_url=f"{base}/login",
             reset_url=f"{base}/reset-password?token={token}",
         )
+        if background_tasks is not None:
+            # SMTP läuft asynchron — Endpoint kehrt sofort zurück.
+            background_tasks.add_task(send_member_invite, **mail_kwargs)
+        else:
+            send_member_invite(**mail_kwargs)
     return user
 
 

@@ -2,7 +2,7 @@ import logging
 import secrets
 from datetime import datetime, timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
@@ -220,12 +220,17 @@ class ResetPasswordRequest(BaseModel):
 def forgot_password(
     request: Request,
     payload: ForgotPasswordRequest,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
     """Erzeugt einen Passwort-Reset-Token und versendet den Reset-Link per Mail.
 
     Immer 200 (keine E-Mail-Enumeration). Ist SMTP nicht konfiguriert, wird der
     Token nur geloggt (Dev-Fallback). Rate-Limit: 5/Minute.
+
+    SMTP-Versand läuft in BackgroundTasks — die Response wartet nicht auf den
+    (potenziell 15s blockierenden) smtplib-Roundtrip. send_email schluckt Fehler
+    bereits intern, ein Hintergrund-Versand ist daher gefahrlos.
     """
     user = get_user_by_email_global(db, str(payload.email))
     if user is not None and user.is_active and user.deleted_at is None:
@@ -235,17 +240,17 @@ def forgot_password(
 
         base = settings.frontend_base_url.rstrip("/")
         reset_url = f"{base}/reset-password?token={token}"
-        sent = False
         if settings.email_enabled and base:
             from app.services.email_service import send_password_reset
-            sent = send_password_reset(
+            background_tasks.add_task(
+                send_password_reset,
                 to=user.email,
                 name=user.first_name or user.email,
                 reset_url=reset_url,
                 expires_minutes=_RESET_TOKEN_EXPIRE_MINUTES,
             )
-        if not sent:
-            # Fallback (kein SMTP / Versand fehlgeschlagen): Token loggen.
+        else:
+            # Fallback (kein SMTP konfiguriert): Token loggen (Dev-Hilfe).
             _logger.warning(
                 "password_reset_token_generated",
                 extra={"user_id": user.id, "token": token, "expires_at": expires_at.isoformat()},

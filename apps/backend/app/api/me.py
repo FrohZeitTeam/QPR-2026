@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -23,15 +23,21 @@ def get_me(ctx: CurrentContext = Depends(get_current_context)):
 @limiter.limit("3/minute")
 def resend_verification(
     request: Request,
+    background_tasks: BackgroundTasks,
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
     """Schickt dem eingeloggten Nutzer erneut die Bestätigungsmail (sofern noch
-    nicht bestätigt). Rate-Limit: 3/Minute."""
+    nicht bestätigt). Rate-Limit: 3/Minute.
+
+    SMTP-Versand läuft in BackgroundTasks — der Endpoint kehrt sofort zurück,
+    auch wenn der Mailserver Sekunden braucht."""
     if ctx.user.verified_email_at is not None:
         return {"ok": True, "already_verified": True}
-    sent = email_verification_service.send_verification_email(db, ctx.user)
-    return {"ok": True, "sent": sent}
+    scheduled = email_verification_service.schedule_verification_email(
+        db, ctx.user, background_tasks
+    )
+    return {"ok": True, "sent": scheduled}
 
 
 class MyOrg(BaseModel):

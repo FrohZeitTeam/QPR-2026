@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Form, HTTPException, Request, Response, UploadFile, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Form, HTTPException, Request, Response, UploadFile, status
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
@@ -122,6 +122,7 @@ def onboard(
     request: Request,
     payload: OrgOnboardRequest,
     response: Response,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
     _require_consent(payload.agb_accepted, payload.avv_accepted)
@@ -164,10 +165,14 @@ def onboard(
             pass
 
     # Bestätigungsmail an den neuen Inhaber (sanftes Gate — blockiert das Onboarding
-    # nicht, falls SMTP fehlt/fehlschlägt).
+    # nicht, falls SMTP fehlt/fehlschlägt). SMTP-Versand läuft in BackgroundTasks,
+    # damit der bis zu 15s langsame smtplib-Roundtrip die Onboard-Response nicht
+    # blockiert.
     try:
         from app.services import email_verification_service
-        email_verification_service.send_verification_email(db, new_user)
+        email_verification_service.schedule_verification_email(
+            db, new_user, background_tasks
+        )
     except Exception:  # pragma: no cover — Mailversand darf Onboarding nie brechen
         pass
 
@@ -448,6 +453,7 @@ def create_standort(
 @router.post("/members/invite", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 def invite_member(
     payload: MemberInviteRequest,
+    background_tasks: BackgroundTasks,
     ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
     _usable: CurrentContext = Depends(require_usable_org),
     db: Session = Depends(get_db),
@@ -462,6 +468,7 @@ def invite_member(
         last_name=payload.last_name,
         role=payload.role,
         phone=payload.phone,
+        background_tasks=background_tasks,
     )
 
 
