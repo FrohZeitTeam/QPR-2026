@@ -47,3 +47,28 @@ def test_seal_eligible_after_complete_and_public_verify(seeded_client):
 
     bogus = seeded_client.get("/api/seal/verify/does-not-exist").json()
     assert bogus["valid"] is False
+
+
+def test_seal_verify_payload_contract_for_metadata(seeded_client):
+    """Die öffentliche /api/seal/verify-Antwort muss alle Felder enthalten, die
+    die Server-Component-Siegel-Seite (#226) für Title/OG-Tags rendert:
+    org_name + pruefteil + stand. Wenn das jemand ändert, knallt es hier statt
+    erst beim Crawler."""
+    a = seeded_client.post("/api/readiness/assessments", json={"title": "T"}).json()
+    item_id = seeded_client.get("/api/catalog/active").json()["aspects"][0]["items"][0]["id"]
+    seeded_client.put(
+        f"/api/readiness/assessments/{a['id']}/answers/{item_id}",
+        json={"status": "erfuellt"},
+    )
+    assert seeded_client.post(f"/api/readiness/assessments/{a['id']}/complete").status_code == 200
+
+    code = seeded_client.get("/api/seal").json()["code"]
+    pub = seeded_client.get(f"/api/seal/verify/{code}").json()
+
+    # Vertrag mit dem Frontend (apps/web/lib/types.ts → SealVerify):
+    assert set(pub.keys()) >= {"valid", "org_name", "pruefteil", "stand"}
+    assert pub["valid"] is True
+    assert isinstance(pub["org_name"], str) and pub["org_name"]
+    # pruefteil darf null sein (z. B. Mischbetriebe), Stand ist ISO-Datum als String.
+    assert pub["pruefteil"] in {None, "1a", "1b"}
+    assert pub["stand"] is None or isinstance(pub["stand"], str)
