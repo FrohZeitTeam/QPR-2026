@@ -24,6 +24,7 @@ from app.models.refresh_token import RefreshToken
 from app.models.user import User
 from app.repositories import audit_repository
 from app.repositories.refresh_token_repository import (
+    claim_and_revoke_refresh_session,
     create_refresh_session,
     get_refresh_session_by_hash,
     list_user_refresh_sessions,
@@ -282,31 +283,41 @@ def refresh_login(
             detail="Kein Refresh-Token",
         )
 
-    session = get_refresh_session_by_hash(db, hash_refresh_token(refresh_token))
-    if session is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Refresh-Token ungültig oder widerrufen",
-        )
+    token_hash = hash_refresh_token(refresh_token)
 
-    # Reuse-Detection: ein BEREITS revokter Token wird wieder vorgelegt.
-    if session.revoked_at is not None:
-        revoked_count = revoke_family(db, session.family_id)
-        # Org-Kontext für die forensische Audit-Auswertung mitschreiben.
-        reuse_user = get_user_by_id(db, session.user_id)
+    # Atomarer Rotation-Claim: revoked die Session nur, wenn sie noch aktiv
+    # war. Verhindert race-bedingte Doppel-Rotationen in derselben Family
+    # (zwei parallele /auth/refresh-Calls mit demselben Token → genau einer
+    # gewinnt, der Verlierer geht in die Reuse-Detection unten).
+    session = claim_and_revoke_refresh_session(db, token_hash)
+
+    if session is None:
+        # Entweder unbekannter Token oder bereits revoked. Per SELECT
+        # unterscheiden, ob es eine bekannte (revokte) Zeile gibt — dann ist
+        # es Reuse (entweder echter Token-Diebstahl oder verlorener
+        # Rotations-Race) und die ganze Family wird widerrufen.
+        existing = get_refresh_session_by_hash(db, token_hash)
+        if existing is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Refresh-Token ungültig oder widerrufen",
+            )
+
+        revoked_count = revoke_family(db, existing.family_id)
+        reuse_user = get_user_by_id(db, existing.user_id)
         audit_repository.append(
             db,
-            user_id=session.user_id,
+            user_id=existing.user_id,
             org_id=reuse_user.org_id if reuse_user else None,
             action="user.refresh_reuse_detected",
             entity_type="user",
-            entity_id=session.user_id,
+            entity_id=existing.user_id,
             ip_address=ip_address,
             user_agent=user_agent,
             payload={
-                "family_id": session.family_id,
+                "family_id": existing.family_id,
                 "revoked_sessions": revoked_count,
-                "reused_session_id": session.id,
+                "reused_session_id": existing.id,
             },
         )
         raise HTTPException(
@@ -330,9 +341,9 @@ def refresh_login(
             detail="User nicht mehr verfügbar oder inaktiv",
         )
 
-    # Rotation: alte Session widerrufen, neue ausgeben — aber mit derselben
-    # family_id, damit eine spätere Reuse-Detection alle Nachfolger findet.
-    revoke_refresh_session(db, session)
+    # Alte Session wurde bereits in claim_and_revoke_refresh_session
+    # atomar revoked. Neue Session mit derselben family_id ausstellen,
+    # damit eine spätere Reuse-Detection alle Nachfolger findet.
     access_token, new_refresh_token = _issue_session(
         db,
         user=user,

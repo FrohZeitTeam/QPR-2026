@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from app.models.refresh_token import RefreshToken
@@ -49,6 +50,47 @@ def revoke_family(db: Session, family_id: str) -> int:
 
 
 def get_refresh_session_by_hash(db: Session, token_hash: str) -> RefreshToken | None:
+    return (
+        db.query(RefreshToken)
+        .filter(RefreshToken.token_hash == token_hash)
+        .one_or_none()
+    )
+
+
+def claim_and_revoke_refresh_session(
+    db: Session, token_hash: str
+) -> RefreshToken | None:
+    """Atomarer „Rotation-Claim": revoked die Session NUR, wenn sie noch
+    aktiv (revoked_at IS NULL) ist — in einem einzigen UPDATE-Roundtrip.
+
+    Liefert die (jetzt revokte) Session zurück, wenn der Aufrufer den Race
+    gewonnen hat. Liefert None, wenn die Zeile nicht existiert ODER bereits
+    revoked war — in beiden Fällen darf der Aufrufer KEINE neue Session
+    ausgeben. Reuse-Detection (Family-Revoke) unterscheidet anschließend per
+    SELECT, ob die Zeile existiert (→ Reuse) oder nicht (→ unbekannter Hash).
+
+    Race-Sicherheit:
+    - Postgres: das WHERE revoked_at IS NULL macht das UPDATE konkurrenzfrei,
+      genau eine konkurrierende Transaktion bekommt rowcount==1, die andere 0.
+    - SQLite: ohnehin serialisiertes Schreiben, gleiches Verhalten.
+    Damit kann nie ein zweiter gültiger Refresh-Branch in derselben Family
+    entstehen, selbst bei zwei parallelen /auth/refresh-Calls.
+    """
+    now = datetime.utcnow()
+    stmt = (
+        update(RefreshToken)
+        .where(
+            RefreshToken.token_hash == token_hash,
+            RefreshToken.revoked_at.is_(None),
+        )
+        .values(revoked_at=now)
+        .execution_options(synchronize_session=False)
+    )
+    result = db.execute(stmt)
+    db.commit()
+    if result.rowcount != 1:
+        return None
+    # Wir haben den Claim — Session-Objekt für Family/User-Kontext nachladen.
     return (
         db.query(RefreshToken)
         .filter(RefreshToken.token_hash == token_hash)
