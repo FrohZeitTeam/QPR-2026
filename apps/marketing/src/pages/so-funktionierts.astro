@@ -4,11 +4,12 @@ import ThreeSteps from "../components/ThreeSteps.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
 import CTABlock from "../components/CTABlock.astro";
 import ProductGallery from "../components/ProductGallery.astro";
+import { bestand, luecken, dashboard } from "../assets/screens";
 
 const stepShots = [
-  { src: "/screens/bestand.png", alt: "Geführter Readiness-Check mit Fragen je Qualitätsbereich", title: "Schritt 1 · Readiness-Check", text: "Strukturierte Fragen je Qualitätsbereich — in rund 15 Minuten ausgefüllt." },
-  { src: "/screens/luecken.png", alt: "Priorisierte Lückenliste nach Dringlichkeit", title: "Schritt 2 · Lücken schließen", text: "Jede Lücke nach Dringlichkeit sortiert — mit passendem Vorlagen-Entwurf." },
-  { src: "/screens/dashboard.png", alt: "Dashboard mit Ampel und Fortschritt bis zur fertigen Mappe", title: "Schritt 3 · Prüffertig", text: "Fortschritt und Ampel im Blick — bis Ihre Mappe steht." },
+  { src: bestand, alt: "Geführter Readiness-Check mit Fragen je Qualitätsbereich", title: "Schritt 1 · Readiness-Check", text: "Strukturierte Fragen je Qualitätsbereich — in rund 15 Minuten ausgefüllt." },
+  { src: luecken, alt: "Priorisierte Lückenliste nach Dringlichkeit", title: "Schritt 2 · Lücken schließen", text: "Jede Lücke nach Dringlichkeit sortiert — mit passendem Vorlagen-Entwurf." },
+  { src: dashboard, alt: "Dashboard mit Ampel und Fortschritt bis zur fertigen Mappe", title: "Schritt 3 · Prüffertig", text: "Fortschritt und Ampel im Blick — bis Ihre Mappe steht." },
 ];
 
 const title = "So funktioniert QPR-2026 — In 3 Schritten zur Prüfungsreife | QPR-2026";

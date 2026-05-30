@@ -3,8 +3,14 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+// Kanonische Domain für QPR-2026 — siehe apps/marketing/SEO.md
+// Wichtig: site, sitemap.customPages, BaseLayout.canonical und JSON-LD müssen
+// alle auf dieselbe Domain zeigen, sonst entstehen widersprüchliche Signale
+// für Google (Canonical-Konflikt, fehlerhafte OG-URLs, gemischte Sitemap-URLs).
+const SITE = 'https://qpr.froehlichdienste.de';
+
 export default defineConfig({
-  site: 'https://qpr-2026.de',
+  site: SITE,
   trailingSlash: 'never',
   build: {
     format: 'file',
@@ -16,11 +22,14 @@ export default defineConfig({
       priority: 0.7,
       lastmod: new Date(),
       customPages: [
-        'https://qpr-2026.de/',
-        'https://qpr-2026.de/so-funktionierts',
-        'https://qpr-2026.de/preise',
-        'https://qpr-2026.de/warteliste',
-        'https://qpr-2026.de/faq',
+        `${SITE}/`,
+        `${SITE}/so-funktionierts`,
+        `${SITE}/preise`,
+        `${SITE}/warteliste`,
+        `${SITE}/faq`,
+        `${SITE}/fuer/einzeldienst`,
+        `${SITE}/fuer/traeger`,
+        `${SITE}/fuer/berater`,
       ],
     }),
   ],

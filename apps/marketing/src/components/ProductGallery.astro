@@ -1,8 +1,12 @@
 ---
 // ProductGallery — „So sieht QPR-2026 aus": echte App-Screens im Browser-Rahmen.
+// Screens werden als Astro-Assets importiert (siehe src/assets/screens), damit
+// das Bauen AVIF/WebP-Varianten + srcset erzeugt.
 import Screenshot from "./Screenshot.astro";
+import type { ImageMetadata } from "astro";
+import { dashboard, luecken, bestand } from "../assets/screens";
 
-interface Item { src: string; alt: string; title: string; text: string; }
+interface Item { src: ImageMetadata; alt: string; title: string; text: string; }
 interface Props {
   eyebrow?: string;
   heading?: string;
@@ -13,19 +17,19 @@ interface Props {
 
 const DEFAULT_ITEMS: Item[] = [
   {
-    src: "/screens/dashboard.png",
+    src: dashboard,
     alt: "QPR-2026 Dashboard mit Bearbeitungsstand und Ampel je Qualitätsbereich",
     title: "Ihr Dashboard",
     text: "Bearbeitungsstand, Ampel je Qualitätsbereich und die dringendsten Lücken auf einen Blick.",
   },
   {
-    src: "/screens/luecken.png",
+    src: luecken,
     alt: "Priorisierte Lückenliste nach Dringlichkeit",
     title: "Priorisierte Lücken",
     text: "Kritisch, wichtig oder Hinweis — jede Lücke mit passendem Vorlagen-Entwurf.",
   },
   {
-    src: "/screens/bestand.png",
+    src: bestand,
     alt: "Geführter Readiness-Check mit Live-Auswertung",
     title: "Geführter Check",
     text: "Strukturierte Fragen je Qualitätsbereich, mit Live-Auswertung direkt daneben.",

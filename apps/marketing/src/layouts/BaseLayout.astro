@@ -17,9 +17,13 @@ const {
   ogImage = "/og/og-default.png",
 } = Astro.props;
 
-const siteUrl = Astro.site ?? "https://qpr.froehlichdienste.de";
+// Kanonische Domain — siehe apps/marketing/SEO.md.
+// Fallback nur greifen, falls Astro.site (astro.config.mjs) fehlt; in CI/prod
+// kommt sie immer aus der Config, damit canonical/og:url/JSON-LD übereinstimmen.
+const siteUrl = Astro.site ?? new URL("https://qpr.froehlichdienste.de");
 const canonical = new URL(canonicalPath, siteUrl).toString();
 const ogImageURL = new URL(ogImage, siteUrl).toString();
+const orgUrl = siteUrl.toString().replace(/\/$/, "");
 ---
 <!doctype html>
 <html lang="de">
@@ -46,6 +50,7 @@ const ogImageURL = new URL(ogImage, siteUrl).toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image:alt" content="QPR-2026 — Readiness-Check für die MD-Qualitätsprüfung" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -57,7 +62,8 @@ const ogImageURL = new URL(ogImage, siteUrl).toString();
       "@type": "Organization",
       "name": "QPR·2026",
       "legalName": "Fröhlich Dienste",
-      "url": "https://qpr.froehlichdienste.de",
+      "url": orgUrl,
+      "logo": new URL("/og/og-default.png", siteUrl).toString(),
       "description": "QPR-2026 macht ambulante Pflegedienste und Betreuungsdienste fit für die neue MD-Qualitätsprüfung ab 1. Juli 2026.",
       "address": {
         "@type": "PostalAddress",

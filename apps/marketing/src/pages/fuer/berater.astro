@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SegmentLanding from "../../components/SegmentLanding.astro";
 import Screenshot from "../../components/Screenshot.astro";
+import { luecken } from "../../assets/screens";
 
 const title = "QPR-2026 für Berater & Agenturen | Ihr Lieferwerkzeug für Mandanten";
 const description =
@@ -75,7 +76,7 @@ const description =
       <div class="container-narrow" style="text-align: center;">
         <span class="section-label">Einblick</span>
         <h2 style="margin: 0.5rem 0 1.5rem;">Lücken je Mandant — priorisiert</h2>
-        <Screenshot src="/screens/luecken.png" alt="Priorisierte Lückenliste nach Dringlichkeit, gruppiert je Qualitätsbereich" />
+        <Screenshot src={luecken} alt="Priorisierte Lückenliste nach Dringlichkeit, gruppiert je Qualitätsbereich" />
       </div>
     </section>
   </SegmentLanding>
