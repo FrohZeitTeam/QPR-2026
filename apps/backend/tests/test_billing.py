@@ -244,6 +244,171 @@ def test_webhook_endpoint_idempotent_via_http(client, db_session, monkeypatch):
     assert len(audits) == 1, "Replay darf keinen zweiten Audit-Eintrag schreiben"
 
 
+# ─── Self-Serve-Upgrade Single → Multi (Issue #227) ─────────────────────────
+
+
+def _enable_billing(monkeypatch):
+    """Stripe-Konfiguration in den Settings simulieren (kein echter API-Call)."""
+    monkeypatch.setattr(settings, "stripe_secret_key", "sk_test_x", raising=False)
+    monkeypatch.setattr(settings, "stripe_price_id", "price_single", raising=False)
+    monkeypatch.setattr(settings, "stripe_price_id_multi", "price_multi", raising=False)
+
+
+class _FakeSubscriptions:
+    """Minimaler Stripe-Stub: retrieve liefert Items-Liste, modify gibt Status zurück."""
+
+    def __init__(self):
+        self.last_modify_kwargs: dict | None = None
+
+    def retrieve(self, sub_id):  # noqa: D401
+        return {
+            "id": sub_id,
+            "status": "active",
+            "items": {"data": [{"id": "si_existing", "price": {"id": "price_single"}}]},
+        }
+
+    def Modify(self, sub_id, **kwargs):  # pragma: no cover — alternative API
+        return self.modify(sub_id, **kwargs)
+
+    def modify(self, sub_id, **kwargs):
+        self.last_modify_kwargs = {"sub_id": sub_id, **kwargs}
+        return {"id": sub_id, "status": "active"}
+
+
+class _FakeStripe:
+    def __init__(self):
+        self.Subscription = _FakeSubscriptions()
+        self.api_key = None
+
+
+def _patch_stripe(monkeypatch) -> _FakeStripe:
+    fake = _FakeStripe()
+    monkeypatch.setattr(billing_service, "_stripe", lambda: fake)
+    return fake
+
+
+def test_change_plan_single_to_multi_updates_org_and_audit(client, onboarded_org, db_session, monkeypatch):
+    """Self-Serve-Upgrade: Inhaber wechselt aktives Single-Abo auf Multi."""
+    _enable_billing(monkeypatch)
+    fake = _patch_stripe(monkeypatch)
+
+    # Org auf 'aktives Single-Abo' bringen.
+    org = db_session.query(Organization).first()
+    org.subscription_tier = "pro"
+    org.subscription_status = "active"
+    org.stripe_customer_id = "cus_change"
+    org.stripe_subscription_id = "sub_change"
+    db_session.commit()
+
+    r = client.post("/api/billing/change-plan", json={"target_tier": "multi"})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["tier"] == "multi"
+    assert body["changed"] is True
+
+    db_session.refresh(org)
+    assert org.subscription_tier == "multi"
+
+    # Stripe-API: Modify mit korrektem Item + neuem Preis aufgerufen.
+    assert fake.Subscription.last_modify_kwargs is not None
+    kw = fake.Subscription.last_modify_kwargs
+    assert kw["sub_id"] == "sub_change"
+    assert kw["items"] == [{"id": "si_existing", "price": "price_multi"}]
+
+    # Audit-Eintrag billing.plan_changed
+    audits = (
+        db_session.query(AuditLog)
+        .filter(AuditLog.action == "billing.plan_changed")
+        .all()
+    )
+    assert len(audits) == 1
+    payload = audits[0].payload_json
+    assert payload["tier_before"] == "pro"
+    assert payload["tier_after"] == "multi"
+    assert payload["stripe_subscription_id"] == "sub_change"
+    assert payload["stripe_price_id"] == "price_multi"
+
+
+def test_change_plan_idempotent_when_already_multi(client, onboarded_org, db_session, monkeypatch):
+    """Zweiter Aufruf bei tier='multi' → no-op (kein Stripe-Call, kein Audit)."""
+    _enable_billing(monkeypatch)
+    fake = _patch_stripe(monkeypatch)
+
+    org = db_session.query(Organization).first()
+    org.subscription_tier = "multi"
+    org.subscription_status = "active"
+    org.stripe_customer_id = "cus_idem"
+    org.stripe_subscription_id = "sub_idem"
+    db_session.commit()
+
+    r = client.post("/api/billing/change-plan", json={"target_tier": "multi"})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["tier"] == "multi"
+    assert body["changed"] is False
+
+    # Kein Stripe-Modify-Call.
+    assert fake.Subscription.last_modify_kwargs is None
+
+    # Kein billing.plan_changed-Audit erzeugt.
+    audits = (
+        db_session.query(AuditLog)
+        .filter(AuditLog.action == "billing.plan_changed")
+        .all()
+    )
+    assert len(audits) == 0
+
+
+def test_change_plan_forbidden_for_non_inhaber(client, onboarded_org, db_session, monkeypatch):
+    """Nicht-Inhaber (qmb) → 403."""
+    _enable_billing(monkeypatch)
+
+    # qmb einladen + einloggen.
+    inv = client.post(
+        "/api/org/members/invite",
+        json={
+            "email": "qmb_upgrade@muster.de",
+            "password": "verysecret123",
+            "first_name": "Qm",
+            "last_name": "Beauftragte",
+            "role": "qmb",
+        },
+    )
+    assert inv.status_code in (200, 201), inv.text
+    client.post("/auth/logout")
+    login = client.post(
+        "/auth/login",
+        json={"email": "qmb_upgrade@muster.de", "password": "verysecret123"},
+    )
+    assert login.status_code == 200, login.text
+
+    r = client.post("/api/billing/change-plan", json={"target_tier": "multi"})
+    assert r.status_code == 403, r.text
+
+
+def test_change_plan_rejects_unknown_target_tier(client, onboarded_org, monkeypatch):
+    """Unbekanntes target_tier → 422 (kein Stripe-Call)."""
+    _enable_billing(monkeypatch)
+    _patch_stripe(monkeypatch)
+    r = client.post("/api/billing/change-plan", json={"target_tier": "enterprise"})
+    assert r.status_code == 422, r.text
+
+
+def test_change_plan_requires_active_subscription(client, onboarded_org, db_session, monkeypatch):
+    """Ohne aktives Abo → 409, keine Org-Mutation."""
+    _enable_billing(monkeypatch)
+    _patch_stripe(monkeypatch)
+
+    org = db_session.query(Organization).first()
+    org.subscription_tier = "trial"
+    org.subscription_status = None
+    org.stripe_subscription_id = None
+    db_session.commit()
+
+    r = client.post("/api/billing/change-plan", json={"target_tier": "multi"})
+    assert r.status_code == 409, r.text
+
+
 def test_webhook_endpoint_bad_signature_returns_400(client, monkeypatch):
     """Signatur-Fehlerpfad bleibt 400 — Idempotenz greift erst NACH verify."""
     # Billing aktivieren, sonst kommt 503 statt 400.

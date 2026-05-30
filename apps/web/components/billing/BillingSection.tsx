@@ -38,6 +38,7 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const [flash, setFlash] = useState<"success" | "cancel" | null>(null);
   const [planIntent, setPlanIntent] = useState<"multi" | null>(null);
+  const [upgradeFlash, setUpgradeFlash] = useState<string | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -64,6 +65,40 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
           ? e.message
           : "Aktion fehlgeschlagen.";
       setError(msg);
+      setBusy(false);
+    }
+  }
+
+  async function upgradeToMulti() {
+    setBusy(true);
+    setError(null);
+    setUpgradeFlash(null);
+    try {
+      const res = await apiFetch<{ tier: string; changed: boolean }>(
+        "/api/billing/change-plan",
+        {
+          method: "POST",
+          body: JSON.stringify({ target_tier: "multi" }),
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+      setUpgradeFlash(
+        res.changed
+          ? "Multi-Zugang freigeschaltet — Sie können jetzt weitere Standorte anlegen."
+          : "Multi-Zugang ist bereits aktiv.",
+      );
+      // Status neu laden, damit die Karten den neuen Tier widerspiegeln.
+      const fresh = await apiFetch<BillingStatus>("/api/billing/status");
+      setStatus(fresh);
+    } catch (e) {
+      const msg =
+        e instanceof ApiRequestError && e.status === 503
+          ? "Multi-Zugang ist noch nicht freigeschaltet — bitte kontaktieren Sie uns."
+          : e instanceof Error
+          ? e.message
+          : "Upgrade fehlgeschlagen.";
+      setError(msg);
+    } finally {
       setBusy(false);
     }
   }
@@ -109,6 +144,9 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
       {flash === "cancel" && (
         <Alert tone="info">Der Bezahlvorgang wurde abgebrochen — es wurde nichts berechnet.</Alert>
       )}
+      {upgradeFlash && (
+        <Alert tone="success" title="Multi-Zugang">{upgradeFlash}</Alert>
+      )}
       {planIntent === "multi" && !active && !status?.is_multi && status?.multi_billing_enabled && (
         <Alert tone="info" title="Multi-Zugang ausgewählt">
           Ihre 14-tägige Testphase läuft bereits — alle Funktionen sind freigeschaltet.
@@ -136,7 +174,7 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
             </div>
             <p className="mt-1 text-sm text-gray-600">
               {status?.is_multi ? (
-                <>Mehrere Standorte unter einem Zugang. <strong>{status?.price_eur_multi ?? 199} € / Monat</strong> (netto),</>
+                <>Multi-Zugang (unbegrenzt Standorte). <strong>{status?.price_eur_multi ?? 199} € / Monat</strong> (netto),</>
               ) : (
                 <>Voller Funktionsumfang. <strong>{status?.price_eur ?? 80} € / Monat</strong> (netto),</>
               )}{" "}
@@ -181,14 +219,34 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-petrol-700 hover:underline">{CONTACT_EMAIL}</a>
             </p>
           </div>
-          {/* Aktiver Einzel-Tarif → Wechsel auf Multi über uns (kein Doppel-Abo per Self-Checkout). */}
+          {/* Aktiver Einzel-Tarif → Self-Serve-Upgrade auf Multi (#227).
+              Wechsel läuft direkt über die bestehende Stripe-Subscription
+              (Proration via Stripe-Default) — kein zweites Abo, kein mailto. */}
           {isInhaber && status?.multi_billing_enabled && !status?.is_multi && (
-            <p className="text-xs text-gray-500">
-              Mehrere Standorte? Auf den <strong>Multi-Zugang ({status?.price_eur_multi ?? 199} €/Monat)</strong> wechseln —{" "}
-              <a href={`mailto:${CONTACT_EMAIL}?subject=QPR-2026%20Multi-Zugang%20Upgrade`} className="text-petrol-700 hover:underline">
-                kurz bei uns melden
-              </a>.
-            </p>
+            <div className="rounded-2xl border border-dashed border-petrol-300 bg-gradient-to-b from-white to-petrol-50/60 p-5">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex-1">
+                  <h5 className="text-base font-semibold text-petrol-800">
+                    Multi-Zugang freischalten
+                  </h5>
+                  <p className="mt-1 text-sm text-gray-700">
+                    Mehrere Standorte unter einem Zugang — ideal für Träger.{" "}
+                    <strong>{status?.price_eur_multi ?? 199} € / Monat</strong> (netto),
+                    Mindestlaufzeit unverändert.
+                  </p>
+                  <p className="mt-1 text-xs text-gray-500">
+                    Die anteilige Verrechnung übernimmt Stripe automatisch.
+                  </p>
+                </div>
+                <Button
+                  onClick={upgradeToMulti}
+                  loading={busy}
+                  className="shrink-0"
+                >
+                  Jetzt upgraden
+                </Button>
+              </div>
+            </div>
           )}
         </div>
       ) : (

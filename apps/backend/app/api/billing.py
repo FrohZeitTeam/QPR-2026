@@ -41,6 +41,15 @@ class CheckoutResponse(BaseModel):
     url: str
 
 
+class ChangePlanRequest(BaseModel):
+    target_tier: str = "multi"
+
+
+class ChangePlanResponse(BaseModel):
+    tier: str
+    changed: bool
+
+
 @router.get("/status", response_model=BillingStatus)
 def billing_status(
     ctx: CurrentContext = Depends(get_current_context),
@@ -102,6 +111,34 @@ def checkout(
         plan=plan,
     )
     return CheckoutResponse(url=url)
+
+
+@router.post("/change-plan", response_model=ChangePlanResponse)
+def change_plan(
+    body: ChangePlanRequest,
+    ctx: CurrentContext = Depends(require_role("inhaber")),
+    db: Session = Depends(get_db),
+):
+    """Self-Serve-Upgrade Single → Multi (#227).
+
+    Wechselt die bestehende Stripe-Subscription auf den Multi-Preis (Proration via
+    Stripe-Default). Nur für Inhaber, idempotent bei bereits aktivem Multi-Zugang.
+    """
+    if body.target_tier != "multi":
+        raise HTTPException(status_code=422, detail="Nur target_tier='multi' wird unterstützt.")
+    org = get_organization_by_id(db, ctx.org_id)
+    if org is None:
+        raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
+
+    # Träger-Standort hat kein eigenes Abo → kein Plan-Wechsel.
+    if org.parent_org_id is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Dieser Standort ist über das Träger-Abo freigeschaltet.",
+        )
+
+    result = billing_service.change_plan(db, org, target_tier=body.target_tier)
+    return ChangePlanResponse(tier=result["tier"], changed=result["changed"])
 
 
 @router.post("/portal", response_model=CheckoutResponse)

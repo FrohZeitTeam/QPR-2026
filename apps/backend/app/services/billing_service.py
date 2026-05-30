@@ -104,6 +104,98 @@ def create_checkout_session(
     return session["url"]
 
 
+def change_plan(db: Session, org: Organization, *, target_tier: str = "multi") -> dict:
+    """Wechselt den Tarif einer Org direkt über die Stripe-Subscription-API.
+
+    Self-Serve-Upgrade Single → Multi (Issue #227): Inhaber mit aktivem Einzel-Abo
+    soll ohne neuen Checkout und ohne mailto-Umweg auf den Multi-Zugang wechseln
+    können. Stripe übernimmt Proration automatisch (Standard-Verhalten).
+
+    Idempotent: Wenn die Org bereits auf dem Ziel-Tier ist, no-op (kein Stripe-Call,
+    kein Audit-Eintrag, kein Tier-Wechsel). Gibt das aktualisierte Bild zurück.
+
+    Aktuell nur target_tier='multi' unterstützt (Downgrade läuft weiterhin manuell
+    über Telefon-Offboarding — siehe Kommentar im Modul-Docstring).
+    """
+    if target_tier != "multi":
+        raise HTTPException(
+            status_code=422,
+            detail="Nur Wechsel auf 'multi' wird unterstützt.",
+        )
+
+    # Idempotenz: schon Multi → no-op.
+    if org.subscription_tier == "multi":
+        return {
+            "tier": org.subscription_tier,
+            "changed": False,
+            "stripe_subscription_id": org.stripe_subscription_id,
+        }
+
+    if not org.stripe_subscription_id:
+        raise HTTPException(
+            status_code=409,
+            detail="Kein aktives Abo vorhanden — bitte zuerst abschließen.",
+        )
+    if org.subscription_status not in ("active", "trialing"):
+        raise HTTPException(
+            status_code=409,
+            detail="Abo ist nicht aktiv — Plan-Wechsel nicht möglich.",
+        )
+
+    new_price_id, _ = _price_for_plan("multi")
+    stripe = _stripe()
+
+    # Aktuelles Item ermitteln, damit wir es ersetzen (nicht hinzufügen).
+    sub = stripe.Subscription.retrieve(org.stripe_subscription_id)
+    items = (sub.get("items") or {}).get("data") or []
+    if not items:
+        raise HTTPException(
+            status_code=409,
+            detail="Stripe-Abo hat keine Items — bitte Support kontaktieren.",
+        )
+    current_item_id = items[0].get("id")
+
+    tier_before = org.subscription_tier
+    updated = stripe.Subscription.modify(
+        org.stripe_subscription_id,
+        items=[{"id": current_item_id, "price": new_price_id}],
+        proration_behavior="create_prorations",
+        metadata={"org_id": str(org.id)},
+    )
+
+    # Lokalen Org-Stand sofort spiegeln (Webhook synct später zusätzlich).
+    org.subscription_tier = "multi"
+    new_status = updated.get("status") if isinstance(updated, dict) else getattr(updated, "status", None)
+    if new_status:
+        org.subscription_status = new_status
+    db.commit()
+
+    audit_service.log(
+        db,
+        user_id=None,
+        org_id=org.id,
+        action="billing.plan_changed",
+        entity_type="organization",
+        entity_id=org.id,
+        payload={
+            "stripe_subscription_id": org.stripe_subscription_id,
+            "tier_before": tier_before,
+            "tier_after": org.subscription_tier,
+            "stripe_price_id": new_price_id,
+        },
+    )
+    logger.info(
+        "billing_plan_changed",
+        extra={"org_id": org.id, "tier_before": tier_before, "tier_after": "multi"},
+    )
+
+    return {
+        "tier": org.subscription_tier,
+        "changed": True,
+        "stripe_subscription_id": org.stripe_subscription_id,
+    }
+
+
 def create_portal_session(db: Session, org: Organization, *, return_url: str) -> str:
     """Stripe-Billing-Portal (Zahlungsdaten/Rechnungen). Kündigung läuft über uns."""
     if not org.stripe_customer_id:
