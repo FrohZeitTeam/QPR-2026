@@ -30,6 +30,7 @@ from app.models.case_plausibility import (
 )
 from app.models.fachgespraech import FachgespraechSession, FachgespraechTurn
 from app.models.ki_action_suggestion import KiActionSuggestion
+from app.models.mappe_share import MappeShare
 from app.models.stripe_webhook_event import StripeWebhookEvent
 
 __all__ = [
@@ -66,5 +67,6 @@ __all__ = [
     "FachgespraechTurn",
     "KiActionSuggestion",
     "EmailVerificationToken",
+    "MappeShare",
     "StripeWebhookEvent",
 ]

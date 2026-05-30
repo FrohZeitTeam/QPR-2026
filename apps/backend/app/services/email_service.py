@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import logging
 import smtplib
+from datetime import datetime
 from email.message import EmailMessage
 from email.utils import formataddr
 
@@ -356,6 +357,42 @@ def send_event_routine_monthly(
         subject=f"QPR-2026 — Ereignis-Auswertung {period_key} ({org_name})",
         html=_WRAP.format(body=body),
         extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
+    )
+
+
+def send_mappe_share(
+    *,
+    to: str,
+    org_name: str,
+    download_url: str,
+    expires_at: datetime,
+    sender_name: str | None = None,
+) -> bool:
+    """Mappen-Link an den MD (Issue #231).
+
+    Bewusst sachlich: der MD-Prüfer bekommt einen Einzeiler + Button + Hinweis
+    auf Gültigkeit + Hinweis dass der Link nur einmal-bzw-mehrfach geöffnet
+    werden kann. Keine Marketing-Phrasen — das ist ein Behörden-Touchpoint.
+    """
+    sender_line = f" von {sender_name}" if sender_name else ""
+    expires_str = expires_at.strftime("%d.%m.%Y, %H:%M")
+    body = (
+        f"<p>Guten Tag,</p>"
+        f"<p>im Auftrag der Einrichtung <strong>{org_name}</strong> erhalten Sie{sender_line}"
+        f" anbei den Zugriff auf die aktuelle Prüfungsmappe (QPR 2026) als ZIP-Archiv:</p>"
+        f"<p style='margin:18px 0'>{_button(download_url, 'Mappe herunterladen')}</p>"
+        f"<p style='font-size:12px;color:#666'>"
+        f"Der Link ist bis <strong>{expires_str}</strong> gültig und kann mehrfach genutzt werden. "
+        f"Falls der Button nicht funktioniert, kopieren Sie diese Adresse:<br>"
+        f"<span style='word-break:break-all'>{download_url}</span></p>"
+        f"<p style='font-size:12px;color:#666'>Bei Fragen zur Mappe wenden Sie sich bitte direkt "
+        f"an die Einrichtung. Diese Nachricht wurde automatisch durch QPR-2026 "
+        f"versendet (Sozialdatenschutz: nur autorisierte Empfänger).</p>"
+    )
+    return send_email(
+        to=to,
+        subject=f"QPR-2026 — Prüfungsmappe von {org_name}",
+        html=_WRAP.format(body=body),
     )
 
 

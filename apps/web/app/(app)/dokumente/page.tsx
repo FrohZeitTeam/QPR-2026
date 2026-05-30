@@ -8,6 +8,7 @@ import { GeneratorPanel } from "@/components/documents/GeneratorPanel";
 import { CoverageHeader } from "@/components/documents/CoverageHeader";
 import { SlotMatrix } from "@/components/documents/SlotMatrix";
 import { BatchUpload } from "@/components/documents/BatchUpload";
+import { MappeShareCard } from "@/components/documents/MappeShareCard";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "@/components/documents/constants";
 import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass } from "@/components/ui";
 import { EmailVerifyBanner } from "@/components/ui/EmailVerifyBanner";
@@ -447,6 +448,9 @@ export default function DokumentePage() {
       {/* ── Tab: Alle Dokumente (flache Liste + ZIP) ──────────────────────────── */}
       {tab === "alle" && (
         <div className="space-y-6">
+          {/* MD-Versand (1-Klick-Share, nur Inhaber sieht inhaltlich Daten) */}
+          {user?.role === "inhaber" && <MappeShareCard />}
+
           {/* ZIP download card */}
           <div className="bg-white rounded-xl border border-petrol-700/20 shadow-sm p-5">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
