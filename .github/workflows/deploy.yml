@@ -2,8 +2,20 @@ name: Deploy zu Produktion (Hetzner)
 
 # Auto-Deploy bei Push von Code/Infra auf main oder feat/qpr-mvp; reine docs-Commits
 # (z. B. stündliche Test-Runden) lösen dank Pfad-Filter KEINEN Deploy aus.
+#
+# Issue #221 — Pipeline gehärtet:
+#   1) Job "test"    läuft pytest + Web-/Marketing-Build vor jedem Deploy.
+#   2) Job "deploy"  taggt Images mit ${GITHUB_SHA}, markiert den bisherigen
+#                    Stand als ":previous" (Rollback-Anker), zieht ein Pre-Deploy-
+#                    pg_dump und prüft Backend/Web/Marketing per Healthcheck.
+#   3) Job "rollback" (manuell): startet den Stack auf einen alten SHA neu.
 on:
   workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Optionaler Git-SHA für Rollback (leer = aktueller HEAD-Deploy).'
+        required: false
+        default: ''
   push:
     branches: [main, feat/qpr-mvp]
     paths:
@@ -19,9 +31,65 @@ env:
   DEPLOY_HOST: 188.245.172.75
   DEPLOY_USER: root
   DEPLOY_DIR: /root/qpr
+  BACKUP_DIR: /var/lib/qpr-backups/pre-deploy
 
 jobs:
+  # ─────────────────────────────────────────────────────────────────────────
+  # 1) Test-Gate: bricht ab, bevor irgendetwas auf Prod landet.
+  # ─────────────────────────────────────────────────────────────────────────
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: apps/backend/requirements.txt
+
+      - name: Backend-Dependencies installieren
+        working-directory: apps/backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Pytest (Backend)
+        working-directory: apps/backend
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -x -q
+
+      - name: Node 20 einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: |
+            apps/web/package-lock.json
+            apps/marketing/package-lock.json
+
+      - name: Web (Next.js) — install & build
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Marketing (Astro) — install & build
+        working-directory: apps/marketing
+        run: |
+          npm ci
+          npm run build
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # 2) Deploy: SHA-Tag-Build, Vorgänger als ":previous" sichern, pg_dump,
+  #    docker compose up und mehrstufiger Healthcheck.
+  # ─────────────────────────────────────────────────────────────────────────
   deploy:
+    needs: [test]
+    # workflow_dispatch mit input.sha ist explizit der Rollback-Pfad → hier raus.
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.sha == '')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,38 +107,168 @@ jobs:
         run: |
           DEST="$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_DIR"
           # GESAMTES Backend syncen (app, migrations, seed, Dockerfile, entrypoint,
-          # requirements, alembic.ini). Vorher nur app/+tests/ → neue Migrationen
-          # (z. B. 0017_intake) und seed/ erreichten den Build-Context NIE → Intake-API 500.
-          # storage/ + .env + lokale DB ausgeschlossen (Server-Laufzeitdaten/Secrets).
+          # requirements, alembic.ini). storage/ + .env + lokale DB ausgeschlossen
+          # (Server-Laufzeitdaten/Secrets).
           rsync -az --exclude '__pycache__' --exclude '*.pyc' --exclude '.venv' \
             --exclude '.pytest_cache' --exclude 'storage' --exclude '*.db' --exclude '.env' \
             apps/backend/       "$DEST/apps/backend/"
           rsync -az --exclude 'node_modules' --exclude '.next' --exclude '.turbo' \
             apps/web/           "$DEST/apps/web/"
-          # marketing (Astro) — wurde bisher NIE gesynct → Impressum/Datenschutz/AGB
-          # blieben auf dem Erst-Stand (Platzhalter). Jetzt mitsyncen + bauen.
           rsync -az --exclude 'node_modules' --exclude '.next' --exclude '.astro' --exclude 'dist' \
             apps/marketing/     "$DEST/apps/marketing/"
           # infra/prod ohne --delete: die nur auf dem Server liegende .env bleibt erhalten.
           rsync -az --exclude '.env' \
             infra/prod/         "$DEST/infra/prod/"
 
-      - name: Container bauen & neu starten
+      - name: Pre-Deploy — alten Stand als :previous taggen, pg_dump ziehen
+        env:
+          SHA: ${{ github.sha }}
         run: |
-          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" '
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" "
+            set -e
+            mkdir -p '$BACKUP_DIR'
+            STAMP=\$(date +%Y%m%d-%H%M%S)
+
+            # (a) Rollback-Anker: aktuellen :latest jedes Service-Images als
+            #     :previous taggen. Wenn :latest fehlt (Erst-Deploy), still überspringen.
+            for img in qpr-prod/backend qpr-prod/web qpr-prod/marketing; do
+              if docker image inspect \"\$img:latest\" >/dev/null 2>&1; then
+                docker tag \"\$img:latest\" \"\$img:previous\"
+                echo \"✓ \$img:previous gesetzt (Rollback-Anker)\"
+              else
+                echo \"… \$img:latest nicht vorhanden — Erst-Deploy, kein :previous\"
+              fi
+            done
+
+            # (b) Pre-Deploy-pg_dump (best-effort; wenn Postgres aus ist, nicht abbrechen).
+            cd /root/qpr/infra/prod
+            if docker ps --format '{{.Names}}' | grep -q '^qpr_postgres_prod$'; then
+              if [ -f .env ]; then . ./.env; fi
+              echo \"[pre-deploy] pg_dump → $BACKUP_DIR/db-pre-\$STAMP-${SHA:0:7}.sql.gz\"
+              docker exec qpr_postgres_prod pg_dump -U \"\${POSTGRES_USER:-qpr}\" \"\${POSTGRES_DB:-qpr}\" \
+                | gzip > '$BACKUP_DIR'/db-pre-\$STAMP-${SHA:0:7}.sql.gz
+              # Aufräumen: nur die letzten 20 Pre-Deploy-Dumps behalten.
+              ls -1t '$BACKUP_DIR'/db-pre-*.sql.gz 2>/dev/null | tail -n +21 | xargs -r rm -f
+            else
+              echo \"… Postgres läuft nicht — pre-deploy-Dump übersprungen (Erst-Deploy?)\"
+            fi
+          "
+
+      - name: Container bauen, SHA-Tag setzen & neu starten
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" "
             set -e
             cd /root/qpr/infra/prod
-            docker compose -f docker-compose.prod.yml up -d --build backend web marketing
-            echo "✓ Container neu gebaut & gestartet (backend, web, marketing)"
-          '
+            # Neue Images bauen (compose-Default-Tag :latest aus docker-compose.prod.yml).
+            docker compose -f docker-compose.prod.yml build backend web marketing
 
-      - name: Health-Check (öffentliche URL, port-agnostisch)
+            # Jeden Build zusätzlich mit dem SHA taggen → Rollback-fähig.
+            for img in qpr-prod/backend qpr-prod/web qpr-prod/marketing; do
+              docker tag \"\$img:latest\" \"\$img:${SHA}\"
+              echo \"✓ \$img:${SHA} getaggt\"
+            done
+
+            # Hochziehen (--pull always übersprungen, wir bauen lokal).
+            docker compose -f docker-compose.prod.yml up -d backend web marketing
+            echo \"✓ Container neu gebaut & gestartet (backend, web, marketing) — SHA ${SHA}\"
+          "
+
+      - name: Healthcheck — Backend /health + Web /login + Marketing /preise
         run: |
+          set -e
           echo "Warte auf Backend-Health über https://qpr.froehlichdienste.de/health …"
+          BACKEND_OK=0
           for i in $(seq 1 20); do
             if curl -fsS https://qpr.froehlichdienste.de/health >/dev/null; then
-              echo "✓ Backend gesund"; curl -fsS https://qpr.froehlichdienste.de/health; echo ""; exit 0
+              echo "✓ Backend gesund"; BACKEND_OK=1; break
             fi
             sleep 3
           done
-          echo "✗ Health-Check fehlgeschlagen"; exit 1
+          if [ "$BACKEND_OK" -ne 1 ]; then
+            echo "✗ Backend-Healthcheck fehlgeschlagen — versuche Service-Restart"
+            ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" \
+              "cd /root/qpr/infra/prod && docker compose -f docker-compose.prod.yml restart backend web marketing"
+            exit 1
+          fi
+
+          echo "Prüfe Web /login …"
+          for i in $(seq 1 10); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -I https://qpr.froehlichdienste.de/login || echo 000)
+            if [ "$code" = "200" ]; then echo "✓ Web /login 200"; break; fi
+            sleep 3
+            if [ "$i" = "10" ]; then
+              echo "✗ Web /login != 200 (zuletzt: $code)"
+              ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" \
+                "cd /root/qpr/infra/prod && docker compose -f docker-compose.prod.yml restart web"
+              exit 1
+            fi
+          done
+
+          echo "Prüfe Marketing /preise …"
+          for i in $(seq 1 10); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -I https://qpr.froehlichdienste.de/preise || echo 000)
+            if [ "$code" = "200" ]; then echo "✓ Marketing /preise 200"; exit 0; fi
+            sleep 3
+          done
+          echo "✗ Marketing /preise != 200 (zuletzt: $code)"
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" \
+            "cd /root/qpr/infra/prod && docker compose -f docker-compose.prod.yml restart marketing"
+          exit 1
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # 3) Rollback: manuell, mit explizitem SHA-Input.
+  #    Erwartet, dass die Images qpr-prod/{backend,web,marketing}:<sha> bereits
+  #    auf dem Server gebaut wurden (Standardfall nach einem regulären Deploy).
+  #    Sonder-Alias: sha=previous → der letzte ":previous"-Stand wird wiederhergestellt.
+  # ─────────────────────────────────────────────────────────────────────────
+  rollback:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.sha != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SSH einrichten
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -t ed25519,rsa "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rollback auf gewünschten SHA
+        env:
+          ROLL_SHA: ${{ github.event.inputs.sha }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" "
+            set -e
+            TARGET='${ROLL_SHA}'
+            echo \"→ Rollback-Ziel: \$TARGET\"
+
+            for img in qpr-prod/backend qpr-prod/web qpr-prod/marketing; do
+              if ! docker image inspect \"\$img:\$TARGET\" >/dev/null 2>&1; then
+                echo \"✗ Image \$img:\$TARGET fehlt auf dem Server — Rollback abgebrochen.\"
+                echo \"  Vorhandene Tags:\"
+                docker images \"\$img\" --format '    {{.Tag}}'
+                exit 1
+              fi
+              # :latest auf das Rollback-Ziel umbiegen, damit docker-compose es zieht.
+              docker tag \"\$img:\$TARGET\" \"\$img:latest\"
+              echo \"✓ \$img:latest → \$TARGET\"
+            done
+
+            cd /root/qpr/infra/prod
+            docker compose -f docker-compose.prod.yml up -d backend web marketing
+            echo \"✓ Rollback auf \$TARGET ausgerollt\"
+          "
+
+      - name: Healthcheck nach Rollback
+        run: |
+          set -e
+          for i in $(seq 1 20); do
+            if curl -fsS https://qpr.froehlichdienste.de/health >/dev/null; then
+              echo "✓ Backend nach Rollback gesund"; exit 0
+            fi
+            sleep 3
+          done
+          echo "✗ Backend nach Rollback nicht gesund"; exit 1

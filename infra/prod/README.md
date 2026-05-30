@@ -95,6 +95,61 @@ Per Cron (täglich 03:30):
 
 Restore (DB): `gunzip -c db-STAMP.sql.gz | docker exec -i qpr_postgres_prod psql -U qpr qpr`
 
+## Deploy-Pipeline (CI/CD, Issue #221)
+
+Der GitHub-Actions-Workflow `.github/workflows/deploy.yml` deployt nicht direkt,
+sondern in **drei** Stufen:
+
+1. **`test`** — pytest (Backend) + `npm ci && npm run build` (Web + Marketing).
+   Schlägt einer dieser Schritte fehl, läuft `deploy` **nie** an.
+2. **`deploy`** (nur wenn `test` grün):
+   - rsync Quellcode auf den Server,
+   - **Pre-Deploy-Snapshot**: aktuelle `qpr-prod/*:latest`-Images werden zu
+     `qpr-prod/*:previous` umgehängt (Rollback-Anker) + `pg_dump` nach
+     `/var/lib/qpr-backups/pre-deploy/db-pre-<STAMP>-<SHA7>.sql.gz` (Retention 20),
+   - `docker compose build`, danach jedes Image zusätzlich mit dem Git-SHA
+     taggen (`qpr-prod/backend:<SHA>`, …),
+   - `docker compose up -d`,
+   - **Healthcheck** in drei Schritten: `GET /health` (Backend) + `HEAD /login`
+     (Web) + `HEAD /preise` (Marketing). Schlägt ein Schritt fehl, wird der
+     betroffene Service per `docker compose restart` neu gestartet und das
+     Deploy als rot markiert.
+3. **`rollback`** — separater Job, **nur** über *Run workflow* auslösbar mit
+   dem Input `sha` (Git-SHA eines früheren Deploys oder Alias `previous`).
+   Der Job hängt `qpr-prod/{backend,web,marketing}:<sha>` auf `:latest` zurück
+   und ruft `docker compose up -d` auf.
+
+### Rollback ausführen
+
+```bash
+# Letzten Stand vor dem aktuellen Deploy wiederherstellen:
+gh workflow run "Deploy zu Produktion (Hetzner)" -f sha=previous
+
+# Oder gezielt auf einen alten Commit:
+gh workflow run "Deploy zu Produktion (Hetzner)" -f sha=<voller-git-sha>
+```
+
+Voraussetzung: Das Image `qpr-prod/<service>:<sha>` ist auf dem Server noch
+vorhanden (`docker images qpr-prod/backend`). Da nur `:latest`/`:previous`
+sowie SHA-Tags lokal gehalten werden, lohnt sich gelegentliches Aufräumen
+mit `docker image prune` — **nicht** während eines Deploys.
+
+### Pre-Deploy-Backups
+
+Verzeichnis: `/var/lib/qpr-backups/pre-deploy/` (Container-Host).
+Aufbewahrung: 20 jüngste Dumps (`ls -1t | tail -n +21 | xargs rm`).
+Diese Snapshots ergänzen das tägliche `backup.sh` (siehe Abschnitt *Backups*)
+und greifen *vor* jedem Deploy.
+
+### Container-Healthchecks (`docker-compose.prod.yml`)
+
+| Service   | Probe                                  | Hinweis |
+|-----------|----------------------------------------|---------|
+| postgres  | `pg_isready`                           | bestand vorher |
+| backend   | `curl http://localhost:8000/health`    | bestand vorher |
+| web       | `wget --spider http://localhost:3000/login`  | neu — BusyBox-`wget` im node-alpine |
+| marketing | `wget --spider http://localhost/preise`      | neu — BusyBox-`wget` im nginx-alpine |
+
 ## Sicherheits-Checkliste vor Echtbetrieb
 
 - [ ] `SECRET_KEY`, `POSTGRES_PASSWORD` stark & einmalig

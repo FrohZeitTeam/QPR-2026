@@ -76,6 +76,14 @@ services:
       - qpr_prod_net
     ports:
       - "127.0.0.1:${QPR_WEB_PORT:-3010}:3000"
+    healthcheck:
+      # Next.js liefert /login als statisch geprerenderte Seite → 200 = Container ready.
+      # wget statt curl, weil das node:alpine-Image kein curl enthält.
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:3000/login || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   marketing:
     build:
@@ -88,6 +96,14 @@ services:
       - qpr_prod_net
     ports:
       - "127.0.0.1:${QPR_MARKETING_PORT:-4322}:80"
+    healthcheck:
+      # Astro-Static via nginx. /preise ist eine Hauptseite (siehe Healthcheck im
+      # Deploy-Workflow); wget aus dem nginx:alpine-Basisimage.
+      test: ["CMD-SHELL", "wget -q --spider http://localhost/preise || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
 networks:
   qpr_prod_net:
