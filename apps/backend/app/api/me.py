@@ -155,3 +155,36 @@ def change_password(
         entity_id=user.id,
     )
     return {"ok": True}
+
+
+# ── Onboarding-Coach (Issue #232) ────────────────────────────────────────────
+
+@router.post("/onboarding-coach/dismiss", status_code=status.HTTP_200_OK)
+def dismiss_onboarding_coach(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Setzt das Dismiss-Flag für den Onboarding-Coach (Walkthrough nach erstem
+    Login). Idempotent: erneuter Aufruf bleibt 200, Flag bleibt true.
+
+    Frontend ruft das auf, wenn der/die Nutzer:in „Nicht mehr zeigen" klickt
+    oder den letzten Schritt abschließt. ‚Skip' (kurzfristig wegklicken) wird
+    bewusst nur in sessionStorage gemerkt — der Coach kommt beim nächsten
+    Login zurück, sofern noch nicht dauerhaft dismisst.
+    """
+    user = ctx.user
+    if not user.onboarding_coach_dismissed:
+        user.onboarding_coach_dismissed = True
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+
+        audit_repository.append(
+            db,
+            user_id=user.id,
+            org_id=user.org_id,
+            action="user.onboarding_coach_dismiss",
+            entity_type="user",
+            entity_id=user.id,
+        )
+    return {"ok": True, "onboarding_coach_dismissed": True}

@@ -19,6 +19,8 @@ export interface User {
   created_at: string; // ISO datetime
   /** E-Mail-Eigentum bestätigt? Gate fürs Hochladen echter Patientendaten. */
   verified_email?: boolean;
+  /** Onboarding-Coach #232: wenn true, blendet das Frontend den Walkthrough aus. */
+  onboarding_coach_dismissed?: boolean;
 }
 
 export interface UserUpdateMe {

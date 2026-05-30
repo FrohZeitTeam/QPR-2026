@@ -124,7 +124,7 @@ export function MappeShareCard() {
   }
 
   return (
-    <Card className="p-5">
+    <Card className="p-5" data-coach="md-versand">
       <div className="flex items-center justify-between mb-3">
         <div>
           <h2 className="text-base font-semibold text-petrol-800">

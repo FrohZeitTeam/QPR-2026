@@ -46,6 +46,12 @@ class User(Base):
     )
     locked_until: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
+    # Onboarding-Coach (#232): Walkthrough nach erstem Login. Sobald der/die
+    # Nutzer:in „Nicht mehr zeigen" klickt, wird das Flag dauerhaft true.
+    onboarding_coach_dismissed: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="false", nullable=False
+    )
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, nullable=False
     )

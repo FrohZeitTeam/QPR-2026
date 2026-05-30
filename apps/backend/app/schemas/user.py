@@ -17,6 +17,8 @@ class UserResponse(BaseModel):
     created_at: datetime
     # Intern das Datum (aus dem ORM), nach außen nur das Flag (#E-Mail-Verifikation).
     verified_email_at: datetime | None = Field(default=None, exclude=True)
+    # Onboarding-Coach (#232): wenn true, blendet das Frontend den Walkthrough aus.
+    onboarding_coach_dismissed: bool = False
 
     @computed_field  # type: ignore[prop-decorator]
     @property

@@ -222,6 +222,7 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
+              data-coach-nav={item.href}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 isActive
                   ? "bg-cta text-white"

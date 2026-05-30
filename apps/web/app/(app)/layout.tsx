@@ -8,10 +8,11 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { AppTopbar } from "@/components/AppTopbar";
 import { TrialBanner } from "@/components/ui/TrialBanner";
 import { Spinner } from "@/components/ui";
+import { OnboardingCoach } from "@/components/onboarding/OnboardingCoach";
 import type { Org } from "@/lib/types";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
+  const { user, loading, refresh } = useAuth();
   const router = useRouter();
   const [org, setOrg] = useState<Org | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -74,6 +75,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="page-container">{children}</div>
         </main>
       </div>
+
+      {/* Onboarding-Coach (#232) — einmaliger Walkthrough nach erstem Login.
+          Backend-Flag entscheidet Anzeige; nach „Nicht mehr zeigen"/Abschluss
+          wird der User per refresh() neu geladen, sodass das Flag stabil ist. */}
+      <OnboardingCoach
+        dismissed={user.onboarding_coach_dismissed === true}
+        onDismissed={() => {
+          void refresh();
+        }}
+      />
     </div>
   );
 }
