@@ -11,7 +11,7 @@ der MD den Link erstmals geöffnet?".
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -30,8 +30,11 @@ class MappeShare(Base):
     recipient_email: Mapped[str] = mapped_column(String(255), nullable=False)
 
     # secrets.token_urlsafe(48) → 64 Zeichen, kollisionsfrei genug für Public-URL.
-    signed_token: Mapped[str] = mapped_column(
-        String(128), unique=True, index=True, nullable=False,
+    # NULLABLE seit Issue #240 — bei nicht-trusted Empfängern existiert das
+    # Download-Token erst nach Klick auf den Confirm-Link, damit ein
+    # Tippfehler keine Patientenmappe 7 Tage öffentlich macht.
+    signed_token: Mapped[str | None] = mapped_column(
+        String(128), unique=True, index=True, nullable=True,
     )
 
     expires_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
@@ -45,6 +48,23 @@ class MappeShare(Base):
 
     # Manuelles Widerrufen vor Ablauf (z. B. falsche E-Mail-Adresse).
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    # ── Two-Step-Confirm (Issue #240) ────────────────────────────────────────
+    # Confirm-Token wird nur für nicht-trusted Empfänger gesetzt; Klick auf
+    # den Confirm-Link generiert dann erst das echte signed_token und sendet
+    # die finale Mail an die selbst-bestätigte Adresse.
+    confirm_token: Mapped[str | None] = mapped_column(
+        String(128), unique=True, index=True, nullable=True,
+    )
+    recipient_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    # ── Versand-Status (Issue #240) ──────────────────────────────────────────
+    # Vorher: BG-Versand schluckt Exceptions stumm — der Inhaber sah „active"
+    # obwohl die Mail nie rausging. Jetzt machen wir den tatsächlichen
+    # SMTP-Status sichtbar (für UI + Audit-Wahrheit).
+    email_sent_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    email_failed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    email_error: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     created_by_user_id: Mapped[int | None] = mapped_column(
         Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True,

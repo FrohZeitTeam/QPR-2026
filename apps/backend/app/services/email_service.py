@@ -360,6 +360,48 @@ def send_event_routine_monthly(
     )
 
 
+def send_mappe_share_confirm(
+    *,
+    to: str,
+    org_name: str,
+    confirm_url: str,
+    expires_at: datetime,
+    sender_name: str | None = None,
+) -> bool:
+    """Two-Step-Confirm-Mail an nicht-trusted Empfänger (Issue #240).
+
+    Bewusst kein Download-Link! Wir senden nur eine Bestätigungs-Aufforderung:
+    Klick auf „Empfang bestätigen" generiert erst das eigentliche Download-Token
+    und versendet dann die finale Mappe-Mail. So führt ein Tippfehler des
+    Inhabers (falsche MD-Domain) nicht zu einer 7 Tage öffentlich
+    erreichbaren Patientenmappe, sondern nur zu einer ignorierten Confirm-Mail.
+    """
+    sender_line = f" (im Auftrag von {sender_name})" if sender_name else ""
+    expires_str = expires_at.strftime("%d.%m.%Y, %H:%M")
+    body = (
+        f"<p>Guten Tag,</p>"
+        f"<p>die Einrichtung <strong>{org_name}</strong>{sender_line} möchte Ihnen "
+        f"die aktuelle Prüfungsmappe (QPR 2026) über QPR-2026 zukommen lassen.</p>"
+        f"<p>Damit wir Patientendaten ausschließlich an den vorgesehenen Empfänger "
+        f"weiterreichen, bestätigen Sie bitte zuerst, dass Sie der berechtigte "
+        f"MD-Prüfer/die berechtigte MD-Prüferin sind. Erst nach Ihrer Bestätigung "
+        f"erhalten Sie eine zweite Mail mit dem eigentlichen Download-Link.</p>"
+        f"<p style='margin:18px 0'>{_button(confirm_url, 'Empfang bestätigen')}</p>"
+        f"<p style='font-size:12px;color:#666'>"
+        f"Diese Anfrage ist bis <strong>{expires_str}</strong> gültig. Falls Sie "
+        f"nicht der vorgesehene Empfänger sind, ignorieren Sie diese E-Mail bitte "
+        f"einfach — die Patientendaten werden dann <strong>nicht</strong> versendet.</p>"
+        f"<p style='font-size:12px;color:#666'>Falls der Button nicht funktioniert, "
+        f"kopieren Sie diese Adresse:<br>"
+        f"<span style='word-break:break-all'>{confirm_url}</span></p>"
+    )
+    return send_email(
+        to=to,
+        subject=f"QPR-2026 — Empfangsbestätigung für Prüfungsmappe von {org_name}",
+        html=_WRAP.format(body=body),
+    )
+
+
 def send_mappe_share(
     *,
     to: str,

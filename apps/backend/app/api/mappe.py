@@ -4,6 +4,12 @@ Liefert die Soll-Ist-Abdeckung der Prüfungsmappe und stellt den signierten
 7-Tage-Download-Link bereit, mit dem Inhaber die Mappe direkt an den
 Medizinischen Dienst verschicken können (statt sie selbst per Mail
 weiterzuleiten).
+
+Issue #240 (Hansen R13-4): drei zusätzliche Sicherheitsschichten gegen
+Tippfehler-Leaks von Patientendaten:
+  * Domain-Allowlist für bekannte MD/IKK-Domains
+  * Two-Step-Confirm-Token bei nicht-trusted Empfängern
+  * Versand-Status sichtbar machen (kein stilles Schlucken mehr)
 """
 
 from __future__ import annotations
@@ -33,7 +39,10 @@ from app.services import (
     org_service,
     pruefungsmappe_service,
 )
-from app.services.mappe_share_service import ShareExpiredError
+from app.services.mappe_share_service import (
+    ShareExpiredError,
+    ShareNotConfirmedError,
+)
 
 router = APIRouter(prefix="/api/mappe", tags=["mappe"])
 
@@ -63,7 +72,7 @@ def get_slots(
     }
 
 
-# ─── Share-Endpoints (Issue #231) ────────────────────────────────────────────
+# ─── Share-Endpoints (Issue #231 + #240) ─────────────────────────────────────
 
 
 class MappeShareCreateRequest(BaseModel):
@@ -73,7 +82,14 @@ class MappeShareCreateRequest(BaseModel):
 
 
 class MappeShareResponse(BaseModel):
-    """UI-Repräsentation eines Shares — inkl. Status für Listenansicht."""
+    """UI-Repräsentation eines Shares — inkl. Status für Listenansicht.
+
+    ``share_url`` ist nur gesetzt, wenn ein vollwertiges ``signed_token``
+    existiert (also: trusted Empfänger ODER nicht-trusted **nach** Confirm-
+    Klick). Für nicht-trusted/pending_confirm bleibt das Feld bewusst leer,
+    damit kein Inhaber den Link einfach aus dem UI kopiert und manuell
+    versendet — dann wäre der Allowlist-Schutz umgangen.
+    """
 
     id: int
     recipient_email: str
@@ -83,8 +99,13 @@ class MappeShareResponse(BaseModel):
     downloaded_at_first: str | None
     downloaded_at_last: str | None
     revoked_at: str | None
+    recipient_confirmed_at: str | None
     status: str
-    share_url: str
+    is_trusted_domain: bool
+    share_url: str | None
+    email_sent_at: str | None
+    email_failed_at: str | None
+    email_error: str | None
 
 
 def _build_share_url(token: str) -> str:
@@ -100,7 +121,23 @@ def _build_share_url(token: str) -> str:
     return f"/api/mappe/share/{token}/download"
 
 
+def _build_confirm_url(token: str) -> str:
+    """URL zum Two-Step-Confirm. Bewusst auf den Backend-Pfad — der Klick
+    setzt direkt ``recipient_confirmed_at`` und löst die Download-Mail aus,
+    ohne dass das Frontend dafür eine eigene Seite braucht.
+    """
+    base = (settings.frontend_base_url or "").rstrip("/")
+    if base:
+        # Frontend-Route landet auf /mappe-share/confirm/{token} und ruft
+        # ihrerseits die Backend-API — in der Erstauslieferung verzichten
+        # wir auf die Frontend-Seite und gehen direkt auf den Backend-Pfad.
+        return f"{base}/api/mappe/share/confirm/{token}"
+    return f"/api/mappe/share/confirm/{token}"
+
+
 def _to_response(share, share_url: str | None = None) -> MappeShareResponse:
+    if share_url is None and share.signed_token:
+        share_url = _build_share_url(share.signed_token)
     return MappeShareResponse(
         id=share.id,
         recipient_email=share.recipient_email,
@@ -110,33 +147,99 @@ def _to_response(share, share_url: str | None = None) -> MappeShareResponse:
         downloaded_at_first=share.downloaded_at_first.isoformat() if share.downloaded_at_first else None,
         downloaded_at_last=share.downloaded_at_last.isoformat() if share.downloaded_at_last else None,
         revoked_at=share.revoked_at.isoformat() if share.revoked_at else None,
+        recipient_confirmed_at=share.recipient_confirmed_at.isoformat() if share.recipient_confirmed_at else None,
         status=mappe_share_service.derive_status(share),
-        share_url=share_url or _build_share_url(share.signed_token),
+        is_trusted_domain=mappe_share_service.is_trusted_recipient(share.recipient_email),
+        share_url=share_url,
+        email_sent_at=share.email_sent_at.isoformat() if share.email_sent_at else None,
+        email_failed_at=share.email_failed_at.isoformat() if share.email_failed_at else None,
+        email_error=share.email_error,
     )
 
 
 def _send_share_email_bg(
     *,
+    share_id: int,
     to: str,
     org_name: str,
     download_url: str,
     expires_at,
     sender_name: str | None,
 ) -> None:
-    """Hintergrund-Task: Mail-Versand schluckt jegliche Exceptions — der Versand
-    darf den Request-Flow niemals abbrechen (siehe email_service.send_email)."""
+    """BG-Task: finale Download-Mail an trusted Empfänger / nach Confirm.
+
+    Schluckt Exceptions **nicht** stillschweigend — der Wrapper
+    ``send_with_status`` schreibt Erfolg oder Fehler an den Share-Datensatz,
+    damit der Inhaber im UI sieht, ob die Mail wirklich rausging.
+
+    Eigene Session, da BG-Task außerhalb des Request-Scopes läuft. Ein
+    äußeres try/except sorgt dafür, dass selbst ein DB-Initialisierungs-
+    Fehler im BG-Worker nicht durchschlägt — der Worker darf nicht crashen.
+    """
+    from app.db.session import SessionLocal
+
+    db = None
     try:
-        email_service.send_mappe_share(
-            to=to,
-            org_name=org_name,
-            download_url=download_url,
-            expires_at=expires_at,
-            sender_name=sender_name,
+        db = SessionLocal()
+        share = db.get(MappeShare, share_id)
+        if share is None:
+            return
+        mappe_share_service.send_with_status(
+            db,
+            share,
+            lambda: email_service.send_mappe_share(
+                to=to,
+                org_name=org_name,
+                download_url=download_url,
+                expires_at=expires_at,
+                sender_name=sender_name,
+            ),
         )
-    except Exception:
-        # Schluck-Logging übernimmt send_email selbst; defensiv noch ein Catch-All,
-        # damit ein BG-Task niemals den Worker zerlegt.
+    except Exception:  # noqa: BLE001 — BG darf nicht crashen
         pass
+    finally:
+        if db is not None:
+            db.close()
+
+
+def _send_confirm_email_bg(
+    *,
+    share_id: int,
+    to: str,
+    org_name: str,
+    confirm_url: str,
+    expires_at,
+    sender_name: str | None,
+) -> None:
+    """BG-Task: Two-Step-Confirm-Mail an nicht-trusted Empfänger.
+
+    Versendet KEINEN Download-Link, sondern nur den Confirm-Link. Der echte
+    Download-Mail-Versand passiert erst nach Confirm-Klick.
+    """
+    from app.db.session import SessionLocal
+
+    db = None
+    try:
+        db = SessionLocal()
+        share = db.get(MappeShare, share_id)
+        if share is None:
+            return
+        mappe_share_service.send_with_status(
+            db,
+            share,
+            lambda: email_service.send_mappe_share_confirm(
+                to=to,
+                org_name=org_name,
+                confirm_url=confirm_url,
+                expires_at=expires_at,
+                sender_name=sender_name,
+            ),
+        )
+    except Exception:  # noqa: BLE001 — BG darf nicht crashen
+        pass
+    finally:
+        if db is not None:
+            db.close()
 
 
 def _client_meta(request: Request) -> tuple[str | None, str | None]:
@@ -161,16 +264,25 @@ def create_mappe_share(
 
     Auth: nur Inhaber dürfen die Mappe an externe Stellen freigeben — Q&MB
     sollen das nicht ohne Inhaber-Freigabe können (Sozialdatenschutz).
+
+    Sicherheits-Flow seit Issue #240:
+      * Trusted Empfänger (Allowlist) → sofort vollwertiges Download-Token,
+        Mail mit Download-Link.
+      * Nicht-trusted Empfänger → ``signed_token`` bleibt leer, stattdessen
+        ``confirm_token`` + Confirm-Mail. Erst nach Klick wird das eigentliche
+        Token generiert und die Download-Mail versendet.
+
     Versand erfolgt asynchron via BackgroundTasks, damit der UI-Klick auch bei
-    langsamer SMTP-Antwort schnell zurückkommt.
+    langsamer SMTP-Antwort schnell zurückkommt. Versand-Status (Erfolg/Fehler)
+    landet jetzt sichtbar am Share-Datensatz (vorher: stumm geschluckt).
     """
+    recipient = str(payload.recipient_email)
     share = mappe_share_service.create_share(
         db,
         org_id=ctx.org_id,
-        recipient_email=str(payload.recipient_email),
+        recipient_email=recipient,
         created_by_user_id=ctx.user.id,
     )
-    download_url = _build_share_url(share.signed_token)
 
     sender_name = " ".join(
         part for part in (ctx.user.first_name, ctx.user.last_name) if part
@@ -178,21 +290,40 @@ def create_mappe_share(
     org = get_organization_by_id(db, ctx.org_id)
     org_name = org.name if org else ""
 
-    background_tasks.add_task(
-        _send_share_email_bg,
-        to=share.recipient_email,
-        org_name=org_name,
-        download_url=download_url,
-        expires_at=share.expires_at,
-        sender_name=sender_name,
-    )
+    trusted = mappe_share_service.is_trusted_recipient(share.recipient_email)
+    if trusted:
+        # Direkter Versand der vollwertigen Download-Mail.
+        download_url = _build_share_url(share.signed_token)
+        background_tasks.add_task(
+            _send_share_email_bg,
+            share_id=share.id,
+            to=share.recipient_email,
+            org_name=org_name,
+            download_url=download_url,
+            expires_at=share.expires_at,
+            sender_name=sender_name,
+        )
+        audit_action = "mappe.share_created"
+    else:
+        # Two-Step-Confirm: erst Bestätigungs-Mail, kein Download-Link enthalten.
+        confirm_url = _build_confirm_url(share.confirm_token)
+        background_tasks.add_task(
+            _send_confirm_email_bg,
+            share_id=share.id,
+            to=share.recipient_email,
+            org_name=org_name,
+            confirm_url=confirm_url,
+            expires_at=share.expires_at,
+            sender_name=sender_name,
+        )
+        audit_action = "mappe.share_pending_confirm"
 
     ip, ua = _client_meta(request)
     audit_service.log(
         db,
         user_id=ctx.user.id,
         org_id=ctx.org_id,
-        action="mappe.share_created",
+        action=audit_action,
         entity_type="mappe_share",
         entity_id=share.id,
         ip_address=ip,
@@ -200,10 +331,11 @@ def create_mappe_share(
         payload={
             "recipient_email": share.recipient_email,
             "expires_at": share.expires_at.isoformat(),
+            "trusted_domain": trusted,
         },
     )
 
-    return _to_response(share, download_url)
+    return _to_response(share)
 
 
 @router.get("/share", response_model=list[MappeShareResponse])
@@ -248,6 +380,70 @@ def revoke_mappe_share(
     return _to_response(share)
 
 
+@router.get("/share/confirm/{confirm_token}")
+def confirm_mappe_share(
+    confirm_token: str,
+    request: Request,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+):
+    """PUBLIC Endpoint — der nicht-trusted Empfänger bestätigt per Klick,
+    dass er der berechtigte Adressat ist (Issue #240).
+
+    Effekt:
+      * setzt ``recipient_confirmed_at = now()``
+      * generiert das eigentliche ``signed_token`` (falls noch nicht da)
+      * triggert den BG-Versand der finalen Download-Mail
+
+    Idempotent: ein zweiter Klick auf den gleichen Link liefert dieselbe
+    Bestätigung zurück, ohne neue Mail zu versenden.
+    """
+    try:
+        share = mappe_share_service.confirm_share(db, confirm_token)
+    except ShareExpiredError as exc:
+        raise HTTPException(status_code=status.HTTP_410_GONE, detail=str(exc))
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Confirm-Link nicht gefunden")
+
+    # Nur beim **ersten** Confirm-Klick die Download-Mail anstoßen — sonst
+    # spammt jeder Reload des Confirm-Links den Empfänger.
+    already_sent_download_mail = share.email_sent_at is not None and share.signed_token is not None
+    if not already_sent_download_mail:
+        download_url = _build_share_url(share.signed_token)
+        org = get_organization_by_id(db, share.org_id)
+        org_name = org.name if org else ""
+        background_tasks.add_task(
+            _send_share_email_bg,
+            share_id=share.id,
+            to=share.recipient_email,
+            org_name=org_name,
+            download_url=download_url,
+            expires_at=share.expires_at,
+            sender_name=None,
+        )
+
+    ip, ua = _client_meta(request)
+    audit_service.log(
+        db,
+        user_id=None,  # Public Confirm — kein Login
+        org_id=share.org_id,
+        action="mappe.share_confirmed",
+        entity_type="mappe_share",
+        entity_id=share.id,
+        ip_address=ip,
+        user_agent=ua,
+        payload={"recipient_email": share.recipient_email},
+    )
+
+    return {
+        "confirmed": True,
+        "message": (
+            "Danke. Wir senden Ihnen jetzt eine zweite E-Mail mit dem "
+            "eigentlichen Download-Link für die Prüfungsmappe."
+        ),
+    }
+
+
 @router.get("/share/{token}/download")
 def download_mappe_share(
     token: str,
@@ -261,6 +457,7 @@ def download_mappe_share(
       - Unbekanntes Token   → 404 (existenz-verbergend)
       - Abgelaufen/widerrufen → 410 Gone (RFC: Ressource war existent, ist
         aber dauerhaft entfernt — semantisch korrekter als 403 oder 404)
+      - Confirm fehlt (Issue #240) → 403 mit Hinweis auf Confirm-Mail
 
     Audit (mit IP/UA): ``mappe.share_downloaded`` — wichtiger Trust-Signal für
     den Inhaber („Der MD hat um 14:32 Uhr geöffnet").
@@ -269,6 +466,8 @@ def download_mappe_share(
         share = mappe_share_service.validate_token(db, token)
     except ShareExpiredError as exc:
         raise HTTPException(status_code=status.HTTP_410_GONE, detail=str(exc))
+    except ShareNotConfirmedError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc))
     except ValueError:
         # Existenz-Verberger: kein 401 → 404
         raise HTTPException(status_code=404, detail="Share nicht gefunden")

@@ -6,10 +6,17 @@
  * Sichtbar nur für Inhaber. Öffnet einen Dialog (E-Mail-Adresse + Bestätigung),
  * legt einen signierten 7-Tage-Share an, das Backend versendet die Mail im
  * Hintergrund. Darunter Liste aller bisherigen Shares mit Status:
- *   - active        → wartet auf MD-Öffnung
- *   - downloaded    → wurde n× heruntergeladen (Trust-Signal!)
- *   - expired       → 7 Tage abgelaufen
- *   - revoked       → vom Inhaber widerrufen
+ *   - active           → wartet auf MD-Öffnung
+ *   - downloaded       → wurde n× heruntergeladen (Trust-Signal!)
+ *   - pending_confirm  → Empfänger ohne MD-Domain → Two-Step-Confirm (Issue #240)
+ *   - expired          → 7 Tage abgelaufen
+ *   - revoked          → vom Inhaber widerrufen
+ *
+ * Issue #240 (Hansen R13-4): zusätzlich wird der **Versand-Status** je Zeile
+ * angezeigt — „Mail versendet ✓" / „Mail fehlgeschlagen — erneut" /
+ * „Wartet auf Bestätigung" / „Bestätigt am …" statt nur Zähler. So sieht
+ * der Inhaber sofort, ob die Mail wirklich rausging oder SMTP gestorben ist,
+ * und ob ein nicht-trusted Empfänger den Confirm-Klick schon erledigt hat.
  *
  * Designentscheidung: Liste lädt nach jedem Erfolg neu (kein optimistic update),
  * damit Download-Counter auch Veränderungen durch Public-Zugriffe spiegelt.
@@ -30,8 +37,13 @@ interface MappeShare {
   downloaded_at_first: string | null;
   downloaded_at_last: string | null;
   revoked_at: string | null;
-  status: "active" | "downloaded" | "expired" | "revoked";
-  share_url: string;
+  recipient_confirmed_at: string | null;
+  status: "active" | "downloaded" | "expired" | "revoked" | "pending_confirm";
+  is_trusted_domain: boolean;
+  share_url: string | null;
+  email_sent_at: string | null;
+  email_failed_at: string | null;
+  email_error: string | null;
 }
 
 function fmtDateTime(iso: string | null): string {
@@ -55,6 +67,8 @@ function statusTone(s: MappeShare["status"]): "petrol" | "green" | "yellow" | "r
       return "green";
     case "active":
       return "petrol";
+    case "pending_confirm":
+      return "yellow";
     case "expired":
       return "yellow";
     case "revoked":
@@ -68,11 +82,38 @@ function statusLabel(s: MappeShare["status"]): string {
       return "Heruntergeladen";
     case "active":
       return "Aktiv";
+    case "pending_confirm":
+      return "Wartet auf Bestätigung";
     case "expired":
       return "Abgelaufen";
     case "revoked":
       return "Widerrufen";
   }
+}
+
+/**
+ * Versand-Status (Issue #240) — neben dem fachlichen Status. Zeigt dem Inhaber,
+ * ob die Mail wirklich rausging oder nur an der falschen SMTP-Konfiguration
+ * gescheitert ist, und gibt bei nicht-trusted Empfängern Auskunft, ob der
+ * Confirm-Klick schon erledigt ist.
+ */
+function dispatchLine(s: MappeShare): { text: string; tone: "green" | "red" | "petrol" | "gray" } {
+  if (s.email_failed_at) {
+    return { text: "Mail fehlgeschlagen — erneut", tone: "red" };
+  }
+  if (!s.is_trusted_domain && s.recipient_confirmed_at) {
+    return {
+      text: `Bestätigt am ${fmtDateTime(s.recipient_confirmed_at)}`,
+      tone: "green",
+    };
+  }
+  if (!s.is_trusted_domain && !s.recipient_confirmed_at) {
+    return { text: "Wartet auf Bestätigung", tone: "petrol" };
+  }
+  if (s.email_sent_at) {
+    return { text: "Mail versendet ✓", tone: "green" };
+  }
+  return { text: "Versand läuft …", tone: "gray" };
 }
 
 export function MappeShareCard() {
@@ -157,6 +198,7 @@ export function MappeShareCard() {
               <tr className="border-b border-gray-200">
                 <th className="py-2 pr-4">Empfänger</th>
                 <th className="py-2 pr-4">Status</th>
+                <th className="py-2 pr-4">Versand</th>
                 <th className="py-2 pr-4">Downloads</th>
                 <th className="py-2 pr-4">Erste Öffnung</th>
                 <th className="py-2 pr-4">Gültig bis</th>
@@ -164,42 +206,72 @@ export function MappeShareCard() {
               </tr>
             </thead>
             <tbody>
-              {shares.map((s) => (
-                <tr key={s.id} className="border-b border-gray-100">
-                  <td className="py-2 pr-4 break-all">{s.recipient_email}</td>
-                  <td className="py-2 pr-4">
-                    <Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge>
-                  </td>
-                  <td className="py-2 pr-4 tabular-nums">{s.download_count}</td>
-                  <td className="py-2 pr-4 text-xs text-gray-600">
-                    {fmtDateTime(s.downloaded_at_first)}
-                  </td>
-                  <td className="py-2 pr-4 text-xs text-gray-600">
-                    {fmtDateTime(s.expires_at)}
-                  </td>
-                  <td className="py-2 pr-4">
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(s.share_url)}
-                        className="text-xs text-petrol-700 underline hover:no-underline"
-                        title="Link kopieren"
+              {shares.map((s) => {
+                const dispatch = dispatchLine(s);
+                return (
+                  <tr key={s.id} className="border-b border-gray-100">
+                    <td className="py-2 pr-4 break-all">
+                      <div>{s.recipient_email}</div>
+                      {!s.is_trusted_domain && (
+                        <div className="text-[11px] text-yellow-700">
+                          Domain nicht auf MD-/IKK-Allowlist — Two-Step-Bestätigung
+                        </div>
+                      )}
+                    </td>
+                    <td className="py-2 pr-4">
+                      <Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge>
+                    </td>
+                    <td className="py-2 pr-4 text-xs">
+                      <span
+                        className={
+                          dispatch.tone === "green"
+                            ? "text-green-700"
+                            : dispatch.tone === "red"
+                            ? "text-red-700"
+                            : dispatch.tone === "petrol"
+                            ? "text-petrol-700"
+                            : "text-gray-500"
+                        }
+                        title={s.email_error || undefined}
                       >
-                        Link
-                      </button>
-                      {s.status === "active" || s.status === "downloaded" ? (
-                        <button
-                          type="button"
-                          onClick={() => handleRevoke(s.id)}
-                          className="text-xs text-red-700 underline hover:no-underline"
-                        >
-                          Widerrufen
-                        </button>
-                      ) : null}
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                        {dispatch.text}
+                      </span>
+                    </td>
+                    <td className="py-2 pr-4 tabular-nums">{s.download_count}</td>
+                    <td className="py-2 pr-4 text-xs text-gray-600">
+                      {fmtDateTime(s.downloaded_at_first)}
+                    </td>
+                    <td className="py-2 pr-4 text-xs text-gray-600">
+                      {fmtDateTime(s.expires_at)}
+                    </td>
+                    <td className="py-2 pr-4">
+                      <div className="flex gap-2">
+                        {s.share_url ? (
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(s.share_url!)}
+                            className="text-xs text-petrol-700 underline hover:no-underline"
+                            title="Link kopieren"
+                          >
+                            Link
+                          </button>
+                        ) : null}
+                        {s.status === "active" ||
+                        s.status === "downloaded" ||
+                        s.status === "pending_confirm" ? (
+                          <button
+                            type="button"
+                            onClick={() => handleRevoke(s.id)}
+                            className="text-xs text-red-700 underline hover:no-underline"
+                          >
+                            Widerrufen
+                          </button>
+                        ) : null}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
