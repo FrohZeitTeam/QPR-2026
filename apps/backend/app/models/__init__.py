@@ -28,6 +28,7 @@ from app.models.case_plausibility import (
     CasePlausibilityFinding,
 )
 from app.models.fachgespraech import FachgespraechSession, FachgespraechTurn
+from app.models.stripe_webhook_event import StripeWebhookEvent
 
 __all__ = [
     "Organization",
@@ -61,4 +62,5 @@ __all__ = [
     "FachgespraechSession",
     "FachgespraechTurn",
     "EmailVerificationToken",
+    "StripeWebhookEvent",
 ]

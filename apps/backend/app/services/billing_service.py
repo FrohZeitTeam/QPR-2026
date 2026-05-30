@@ -14,14 +14,18 @@ optional bleibt.
 
 from __future__ import annotations
 
+import hashlib
 import logging
 from datetime import datetime, timedelta
 
 from fastapi import HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.settings import settings
 from app.models.organization import Organization
+from app.models.stripe_webhook_event import StripeWebhookEvent
+from app.services import audit_service
 
 logger = logging.getLogger("app.billing")
 
@@ -158,7 +162,9 @@ def _tier_for_subscription(sub: dict) -> str:
     return settings.stripe_plan_tier
 
 
-def _activate(db: Session, org: Organization, sub: dict) -> None:
+def _activate(db: Session, org: Organization, sub: dict, *, stripe_event_id: str | None = None) -> None:
+    tier_before = org.subscription_tier
+    commitment_before = org.commitment_until
     org.stripe_subscription_id = sub.get("id")
     org.subscription_status = sub.get("status")
     cpe = sub.get("current_period_end")
@@ -176,19 +182,121 @@ def _activate(db: Session, org: Organization, sub: dict) -> None:
         "billing_subscription_synced",
         extra={"org_id": org.id, "status": sub.get("status"), "tier": org.subscription_tier},
     )
+    # Audit-Eintrag erst NACH commit — die Org-Felder spiegeln den neuen Stand.
+    # Auf 'activated' mappen, sobald der Tarif erstmalig aus dem Free/Trial-Status
+    # heraus aktiviert wurde; sonst 'synced' (Periodenwechsel, Adresse, …).
+    action = (
+        "billing.subscription_activated"
+        if active and tier_before in (None, "free", "trial")
+        else "billing.subscription_synced"
+    )
+    audit_service.log(
+        db,
+        user_id=None,
+        org_id=org.id,
+        action=action,
+        entity_type="organization",
+        entity_id=org.id,
+        payload={
+            "stripe_event_id": stripe_event_id,
+            "stripe_subscription_id": org.stripe_subscription_id,
+            "status": org.subscription_status,
+            "tier_before": tier_before,
+            "tier_after": org.subscription_tier,
+            "commitment_until_before": commitment_before.isoformat() if commitment_before else None,
+            "commitment_until": org.commitment_until.isoformat() if org.commitment_until else None,
+        },
+    )
 
 
-def _deactivate(db: Session, org: Organization, sub: dict) -> None:
+def _deactivate(db: Session, org: Organization, sub: dict, *, stripe_event_id: str | None = None) -> None:
+    tier_before = org.subscription_tier
     org.subscription_status = sub.get("status") or "canceled"
     # Zugang bis Periodenende behalten; Tarif erst danach zurückstufen erledigt
     # der nächste Lauf/__ einfacher: sofort auf 'free' setzen wäre kundenunfreundlich.
     org.subscription_tier = "free"
     db.commit()
     logger.info("billing_subscription_canceled", extra={"org_id": org.id})
+    audit_service.log(
+        db,
+        user_id=None,
+        org_id=org.id,
+        action="billing.subscription_cancelled",
+        entity_type="organization",
+        entity_id=org.id,
+        payload={
+            "stripe_event_id": stripe_event_id,
+            "stripe_subscription_id": org.stripe_subscription_id,
+            "status": org.subscription_status,
+            "tier_before": tier_before,
+            "tier_after": org.subscription_tier,
+            "commitment_until": org.commitment_until.isoformat() if org.commitment_until else None,
+        },
+    )
 
 
-def handle_event(db: Session, event: dict) -> None:
-    """Verarbeitet die relevanten Stripe-Events idempotent."""
+def _claim_event(db: Session, event: dict, *, payload_hash: str | None = None) -> StripeWebhookEvent | None:
+    """Idempotenz-Wächter. Legt einen ``stripe_webhook_events``-Eintrag an und
+    gibt ihn zurück — oder ``None``, wenn das Event bereits verarbeitet wurde.
+
+    Wir nutzen das UNIQUE-Constraint auf ``event_id`` als Race-Schutz: ein
+    paralleler zweiter Worker scheitert beim INSERT mit IntegrityError und
+    sieht denselben „already processed"-Zweig.
+    """
+    event_id = event.get("id")
+    if not event_id:
+        # Stripe liefert immer eine event_id. Fehlt sie, ist das Event entweder
+        # synthetisch (Test) oder kaputt — in beiden Fällen NICHT idempotent
+        # speichern, sonst würde der Test-Pfad gegen das UNIQUE prallen.
+        return None
+
+    existing = (
+        db.query(StripeWebhookEvent)
+        .filter(StripeWebhookEvent.event_id == event_id)
+        .first()
+    )
+    if existing is not None:
+        if existing.processed_at is not None:
+            return None  # bereits erfolgreich verarbeitet → echter Replay
+        # Vorheriger Versuch ist zwischendurch gestorben (kein processed_at).
+        # Diesen Eintrag wiederverwenden statt zweiten INSERT zu provozieren.
+        return existing
+
+    entry = StripeWebhookEvent(
+        event_id=event_id,
+        event_type=event.get("type", ""),
+        received_at=datetime.utcnow(),
+        payload_hash=payload_hash,
+    )
+    db.add(entry)
+    try:
+        db.commit()
+    except IntegrityError:
+        # Race: ein paralleler Worker war schneller. Sicherheitshalber zurückrollen
+        # und so behandeln wie einen normalen Replay.
+        db.rollback()
+        return None
+    db.refresh(entry)
+    return entry
+
+
+def handle_event(db: Session, event: dict, *, payload_hash: str | None = None) -> None:
+    """Verarbeitet die relevanten Stripe-Events idempotent.
+
+    Erkennt Replays über ``stripe_webhook_events.event_id`` und bricht dann
+    früh ab, BEVOR ``_activate``/``_deactivate`` Org-Felder anfasst. So kann ein
+    re-delivertes Event weder ``commitment_until`` zurücksetzen noch einen
+    gekündigten Tarif reaktivieren.
+    """
+    claim = _claim_event(db, event, payload_hash=payload_hash)
+    if claim is None and event.get("id"):
+        logger.info(
+            "billing_webhook_replay_ignored",
+            extra={"event_id": event.get("id"), "type": event.get("type")},
+        )
+        return
+
+    stripe_event_id = event.get("id")
     etype = event.get("type", "")
     obj = event.get("data", {}).get("object", {})
 
@@ -197,14 +305,24 @@ def handle_event(db: Session, event: dict) -> None:
         sub_id = obj.get("subscription")
         if org and sub_id:
             sub = _stripe().Subscription.retrieve(sub_id)
-            _activate(db, org, sub)
+            _activate(db, org, sub, stripe_event_id=stripe_event_id)
     elif etype in ("customer.subscription.created", "customer.subscription.updated"):
         org = _org_by_customer(db, obj.get("customer"), (obj.get("metadata") or {}).get("org_id"))
         if org:
-            _activate(db, org, obj)
+            _activate(db, org, obj, stripe_event_id=stripe_event_id)
     elif etype == "customer.subscription.deleted":
         org = _org_by_customer(db, obj.get("customer"), (obj.get("metadata") or {}).get("org_id"))
         if org:
-            _deactivate(db, org, obj)
+            _deactivate(db, org, obj, stripe_event_id=stripe_event_id)
     else:
         logger.debug("billing_event_ignored", extra={"type": etype})
+
+    # processed_at erst am Schluss — ein Crash mittendrin lässt das Event
+    # offen, damit Stripe es erneut zustellen darf.
+    if claim is not None:
+        claim.processed_at = datetime.utcnow()
+        db.commit()
+
+
+def _payload_sha256(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()

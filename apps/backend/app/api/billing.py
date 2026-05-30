@@ -120,9 +120,16 @@ def portal(
 
 @router.post("/webhook", include_in_schema=False)
 async def webhook(request: Request, db: Session = Depends(get_db)):
-    """Stripe-Webhook (keine Auth, Signatur-verifiziert)."""
+    """Stripe-Webhook (keine Auth, Signatur-verifiziert).
+
+    Idempotenz (Issue #224): handle_event prüft die event_id gegen die Tabelle
+    stripe_webhook_events. Replays werden früh ausgesondert, bevor Org-Felder
+    angefasst werden.
+    """
     payload = await request.body()
     sig = request.headers.get("Stripe-Signature", "")
     event = billing_service.verify_event(payload, sig)
-    billing_service.handle_event(db, event)
+    billing_service.handle_event(
+        db, event, payload_hash=billing_service._payload_sha256(payload)
+    )
     return {"received": True}
