@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import type { Document, GeneratorTemplate, Org } from "@/lib/types";
 import { QbBadge } from "./QbBadge";
 import { ClassificationBadge } from "./ClassificationBadge";
 import { DOC_TYPE_LABELS } from "./constants";
 import { TemplatePreviewModal } from "./TemplatePreviewModal";
+import { qbInfo } from "@/lib/qb-labels";
 import { friendlyGeneratorError } from "@/lib/generator-labels";
 import { hasCapability } from "@/lib/capabilities";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
@@ -225,6 +226,32 @@ function TemplateCard({ template, onGenerated }: TemplateCardProps) {
   );
 }
 
+// ─── Hilfen: Gruppierung & Filterung ──────────────────────────────────────────
+
+/** Reihenfolge der QB-Gruppen in der UI. "ohne" am Ende für Templates ohne QB. */
+const QB_GROUP_ORDER: readonly string[] = ["QB1", "QB2", "QB3", "QB4", "QB5", "ohne"];
+
+/** Sammelt Vorlagen je QB-Schlüssel; null/unbekannt → Gruppe "ohne". */
+function groupByQb(templates: GeneratorTemplate[]): Record<string, GeneratorTemplate[]> {
+  const groups: Record<string, GeneratorTemplate[]> = {};
+  for (const tpl of templates) {
+    const key = tpl.qb_key && QB_GROUP_ORDER.includes(tpl.qb_key) ? tpl.qb_key : "ohne";
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(tpl);
+  }
+  return groups;
+}
+
+/** Case-/diakritik-unempfindlicher Vorlagen-Filter über title + description. */
+function filterTemplates(templates: GeneratorTemplate[], q: string): GeneratorTemplate[] {
+  const needle = q.trim().toLowerCase();
+  if (!needle) return templates;
+  return templates.filter((tpl) => {
+    const hay = `${tpl.title} ${tpl.description ?? ""}`.toLowerCase();
+    return hay.includes(needle);
+  });
+}
+
 // ─── GeneratorPanel ───────────────────────────────────────────────────────────
 
 export function GeneratorPanel({ onGenerated, isDemo = false, org, openCount }: GeneratorPanelProps) {
@@ -232,6 +259,8 @@ export function GeneratorPanel({ onGenerated, isDemo = false, org, openCount }: 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
 
   // Capability-Gating (soft): Generator nur ab Pro (im Trial freigeschaltet).
   const canGenerate = hasCapability(org, "generator");
@@ -256,6 +285,36 @@ export function GeneratorPanel({ onGenerated, isDemo = false, org, openCount }: 
   }, [open, canGenerate, loadTemplates]);
 
   const hasOpen = typeof openCount === "number" && openCount > 0;
+
+  // Gefilterte Vorlagen (Suche über title + description).
+  const filteredTemplates = useMemo(
+    () => filterTemplates(templates, search),
+    [templates, search]
+  );
+
+  // Gruppierung nach QB-Schlüssel, in fester Reihenfolge.
+  const grouped = useMemo(() => groupByQb(filteredTemplates), [filteredTemplates]);
+
+  // Welche QB-Gruppen sind tatsächlich befüllt? Reihenfolge stabil.
+  const visibleGroupKeys = useMemo(
+    () => QB_GROUP_ORDER.filter((k) => (grouped[k]?.length ?? 0) > 0),
+    [grouped]
+  );
+
+  const searchActive = search.trim().length > 0;
+  const totalCount = templates.length;
+  const matchCount = filteredTemplates.length;
+
+  function toggleGroup(key: string) {
+    setExpandedGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
+
+  /** Gruppen-Titel: "QB1 – warmer Name" bzw. "Ohne QB-Zuordnung". */
+  function groupTitle(key: string): string {
+    if (key === "ohne") return "Ohne QB-Zuordnung";
+    const info = qbInfo(key);
+    return `${key} – ${info.friendly}`;
+  }
 
   return (
     <div className="rounded-2xl shadow-sm overflow-hidden border border-petrol-700/20">
@@ -350,13 +409,100 @@ export function GeneratorPanel({ onGenerated, isDemo = false, org, openCount }: 
             </p>
           )}
 
-          {/* Template list */}
+          {/* Suchfeld + Gruppierung nach QB (Akkordeon) */}
           {!loading && !error && templates.length > 0 && (
-            <div className="space-y-3">
-              {templates.map((tpl) => (
-                <TemplateCard key={tpl.id} template={tpl} onGenerated={onGenerated} />
-              ))}
-            </div>
+            <>
+              <div className="mb-4">
+                <label htmlFor="generator-search" className="sr-only">
+                  Vorlagen durchsuchen
+                </label>
+                <div className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-400"
+                  >
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+                    </svg>
+                  </span>
+                  <input
+                    id="generator-search"
+                    type="search"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Vorlage suchen (Titel oder Beschreibung) …"
+                    className={`${controlClass} pl-9`}
+                    aria-label="Vorlagen durchsuchen"
+                  />
+                </div>
+                <p className="mt-1 text-xs text-gray-500">
+                  {searchActive
+                    ? `${matchCount} von ${totalCount} Vorlagen passen.`
+                    : `${totalCount} Vorlagen, gruppiert nach Qualitätsbereich.`}
+                </p>
+              </div>
+
+              {searchActive && matchCount === 0 && (
+                <p className="text-sm text-gray-500 text-center py-6">
+                  Keine Vorlage passt zur Suche.
+                </p>
+              )}
+
+              {matchCount > 0 && (
+                <div className="space-y-2">
+                  {visibleGroupKeys.map((groupKey) => {
+                    const groupTemplates = grouped[groupKey] ?? [];
+                    // Bei aktiver Suche: alle Treffer aufgeklappt; sonst eingeklappt by default.
+                    const isExpanded = searchActive ? true : !!expandedGroups[groupKey];
+                    return (
+                      <div
+                        key={groupKey}
+                        className="rounded-xl border border-gray-200 bg-white overflow-hidden"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleGroup(groupKey)}
+                          aria-expanded={isExpanded}
+                          aria-controls={`generator-group-${groupKey}`}
+                          // Bei aktiver Suche ist der Inhalt erzwungen offen — Button bleibt
+                          // bedienbar, der Klick beeinflusst jedoch nur den Suche-freien Zustand.
+                          className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-gray-50 transition-colors"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <QbBadge qbKey={groupKey === "ohne" ? null : groupKey} />
+                            <span className="text-sm font-semibold text-petrol-800 truncate">
+                              {groupTitle(groupKey)}
+                            </span>
+                            <span className="text-xs text-gray-500 shrink-0">
+                              ({groupTemplates.length})
+                            </span>
+                          </div>
+                          <svg
+                            className={`w-4 h-4 text-gray-500 transition-transform ${isExpanded ? "rotate-180" : ""}`}
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </button>
+                        {isExpanded && (
+                          <div
+                            id={`generator-group-${groupKey}`}
+                            className="px-3 pb-3 pt-1 space-y-3 border-t border-gray-100 bg-gray-50/50"
+                          >
+                            {groupTemplates.map((tpl) => (
+                              <TemplateCard key={tpl.id} template={tpl} onGenerated={onGenerated} />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
           )}
         </div>
       )}
