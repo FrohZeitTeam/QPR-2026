@@ -16,6 +16,7 @@ import {
   type IntakePlan,
 } from "@/lib/intake";
 import { qbFriendly, qbInfo } from "@/lib/qb-labels";
+import { useUnsavedChangesWarning } from "@/hooks/useUnsavedChangesWarning";
 
 function isAnswered(st?: IntakeAnswerState): boolean {
   return (st?.selected_option_ids?.length ?? 0) > 0 || !!st?.freetext;
@@ -40,6 +41,26 @@ export default function BestandsaufnahmePage() {
   const [completeConfirm, setCompleteConfirm] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [activeQb, setActiveQb] = useState<string | null>(null);
+
+  // Issue #234: Schutz vor Datenverlust beim Verlassen der Seite.
+  // `pendingSaves`  zählt laufende `putIntakeResponse`-Requests (optimistic
+  // → bestätigt). `freetextDrafts` enthält questionIds mit getippten, noch
+  // nicht via Blur gespeicherten Textarea-Entwürfen.
+  const [pendingSaves, setPendingSaves] = useState(0);
+  const [freetextDrafts, setFreetextDrafts] = useState<Set<number>>(() => new Set());
+  const isDirty = pendingSaves > 0 || freetextDrafts.size > 0;
+  const guard = useUnsavedChangesWarning(isDirty);
+
+  const handleFreetextDraftChange = useCallback((questionId: number, pending: boolean) => {
+    setFreetextDrafts((prev) => {
+      const has = prev.has(questionId);
+      if (pending === has) return prev;
+      const next = new Set(prev);
+      if (pending) next.add(questionId);
+      else next.delete(questionId);
+      return next;
+    });
+  }, []);
 
   const load = useCallback(async () => {
     setError(null);
@@ -136,6 +157,8 @@ export default function BestandsaufnahmePage() {
         return next;
       });
       setSaveError(null);
+      // Issue #234: Save-in-flight zählen → isDirty bis Server bestätigt hat.
+      setPendingSaves((n) => n + 1);
 
       putIntakeResponse(ref, questionId, {
         selected_option_ids: optionIds,
@@ -151,6 +174,9 @@ export default function BestandsaufnahmePage() {
             return next;
           });
           setSaveError(friendlyError(e, "Antwort konnte nicht gespeichert werden."));
+        })
+        .finally(() => {
+          setPendingSaves((n) => Math.max(0, n - 1));
         });
     },
     [ref, refreshPlan]
@@ -206,8 +232,12 @@ export default function BestandsaufnahmePage() {
   if (error) {
     return (
       <div className="max-w-2xl mx-auto pt-8 space-y-4">
+        {guard.modal}
         <Alert tone="error">{error}</Alert>
-        <button className="text-sm text-petrol-700 hover:underline" onClick={() => router.push("/readiness")}>
+        <button
+          className="text-sm text-petrol-700 hover:underline"
+          onClick={() => guard.confirmNavigation(() => router.push("/readiness"))}
+        >
           ← Zur Übersicht
         </button>
       </div>
@@ -260,6 +290,7 @@ export default function BestandsaufnahmePage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
+      {guard.modal}
       <Link
         href="/readiness"
         className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-petrol-700 transition-colors"
@@ -435,6 +466,7 @@ export default function BestandsaufnahmePage() {
                         answers={answers}
                         disabled={isCompleted}
                         onAnswer={handleAnswer}
+                        onFreetextDraftChange={handleFreetextDraftChange}
                       />
                     ))}
                   </section>
@@ -452,7 +484,13 @@ export default function BestandsaufnahmePage() {
                         Weiter zu {qbStats[activeIdx + 1].qb.qb_key} →
                       </Button>
                     ) : (
-                      <Button variant="secondary" size="sm" onClick={() => router.push(`/readiness/${ref}/luecken`)}>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() =>
+                          guard.confirmNavigation(() => router.push(`/readiness/${ref}/luecken`))
+                        }
+                      >
                         Zur Lückenliste →
                       </Button>
                     )}

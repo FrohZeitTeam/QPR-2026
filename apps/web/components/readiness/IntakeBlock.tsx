@@ -64,6 +64,12 @@ interface IntakeBlockProps {
   answers: Map<number, IntakeAnswerState>;
   disabled?: boolean;
   onAnswer: (questionId: number, optionIds: number[], freetext: string | null) => void;
+  /**
+   * Issue #234: signalisiert Freetext-Tipp-Aktivität (ungespeicherter Entwurf
+   * in einer Textarea). `pending=true` beim ersten Input, `false` bei Blur/Save.
+   * Wird vom Parent für die "Unsaved Changes"-Warnung verwendet.
+   */
+  onFreetextDraftChange?: (questionId: number, pending: boolean) => void;
 }
 
 export function IntakeBlock({
@@ -73,6 +79,7 @@ export function IntakeBlock({
   answers,
   disabled,
   onAnswer,
+  onFreetextDraftChange,
 }: IntakeBlockProps) {
   // Item-Signal = strengstes Signal über alle gewählten Optionen aller Fragen.
   const itemSignal = useMemo<IntakeSignal | null>(() => {
@@ -205,6 +212,7 @@ export function IntakeBlock({
               state={answers.get(q.id)}
               disabled={disabled}
               onAnswer={onAnswer}
+              onFreetextDraftChange={onFreetextDraftChange}
             />
           ))}
           {hiddenCount > 0 && (
@@ -268,9 +276,10 @@ interface IntakeQuestionRowProps {
   state?: IntakeAnswerState;
   disabled?: boolean;
   onAnswer: (questionId: number, optionIds: number[], freetext: string | null) => void;
+  onFreetextDraftChange?: (questionId: number, pending: boolean) => void;
 }
 
-function IntakeQuestionRow({ question, state, disabled, onAnswer }: IntakeQuestionRowProps) {
+function IntakeQuestionRow({ question, state, disabled, onAnswer, onFreetextDraftChange }: IntakeQuestionRowProps) {
   const selected = state?.selected_option_ids ?? [];
   const isMulti = question.input_kind === "multi";
   const hasFreetext = question.input_kind === "freetext_struct";
@@ -278,7 +287,16 @@ function IntakeQuestionRow({ question, state, disabled, onAnswer }: IntakeQuesti
 
   function saveFreetext(val: string) {
     const v = val.trim();
+    // Entwurfs-Status zurücksetzen, sobald Blur stattgefunden hat.
+    onFreetextDraftChange?.(question.id, false);
     if ((state?.freetext ?? "") !== v) onAnswer(question.id, selected, v || null);
+  }
+
+  function markDraft(val: string) {
+    // Pending, wenn aktueller Wert vom gespeicherten Stand abweicht.
+    const v = val;
+    const saved = state?.freetext ?? "";
+    onFreetextDraftChange?.(question.id, v !== saved);
   }
 
   function toggle(opt: IntakeOption) {
@@ -352,6 +370,7 @@ function IntakeQuestionRow({ question, state, disabled, onAnswer }: IntakeQuesti
         <textarea
           defaultValue={state?.freetext ?? ""}
           disabled={disabled}
+          onChange={(e) => markDraft(e.target.value)}
           onBlur={(e) => saveFreetext(e.target.value)}
           rows={2}
           placeholder="Optional: kurze Beschreibung / Notiz …"
@@ -370,6 +389,7 @@ function IntakeQuestionRow({ question, state, disabled, onAnswer }: IntakeQuesti
                 defaultValue={state?.freetext ?? ""}
                 disabled={disabled}
                 autoFocus={!state?.freetext}
+                onChange={(e) => markDraft(e.target.value)}
                 onBlur={(e) => saveFreetext(e.target.value)}
                 rows={2}
                 placeholder="z. B. läuft über unsere Pflegesoftware … / eigenes Formular … / QPR-Vorlage genutzt"
