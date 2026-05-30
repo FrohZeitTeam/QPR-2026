@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from sqlalchemy.orm import Session
+import functools
+
+from sqlalchemy.orm import Session, selectinload
 
 from app.models.checklist import ChecklistAspect, ChecklistItem, ChecklistVersion
 
@@ -73,27 +75,44 @@ def filter_tree_for_org(aspects: list[ChecklistAspect], org) -> list[ChecklistAs
     return out
 
 
-def get_tree(db: Session, version_id: int) -> list[ChecklistAspect]:
-    """Gibt alle Aspekte (sortiert) mit ihren Items für eine Version zurück.
+@functools.lru_cache(maxsize=8)
+def _get_tree_cached(db: Session, version_id: int) -> list[ChecklistAspect]:
+    """Implementierung von get_tree() mit LRU-Cache pro (db, version_id).
 
-    Lädt die Items-Liste via separater Query — vermeidet lazy-load-Probleme
-    ohne Beziehungs-Setup in den Models.
+    Eine einzige Aspekt-Query + EIN selectinload für alle Items (genau 2 Queries
+    statt N+1). Zweiter Aufruf mit identischer Session liefert 0 zusätzliche
+    Queries (Cache-Treffer).
+
+    WICHTIG: Die zurückgegebenen ChecklistAspect-/ChecklistItem-Objekte haben
+    SQLAlchemy-Identity (sie sind an die Session gebunden). Aufrufer dürfen sie
+    NICHT mutieren — der Katalog ist global/unveränderlich und das Resultat wird
+    sessionweit (und innerhalb des Caches) geteilt. Filtern/Anreichern bitte
+    immer auf einer Kopie/Projektion (z. B. filter_tree_for_org liefert eine
+    neue Liste, mutiert aber keine Aspekte).
     """
     aspects = (
         db.query(ChecklistAspect)
+        .options(selectinload(ChecklistAspect.items))
         .filter(ChecklistAspect.version_id == version_id)
-        .order_by(ChecklistAspect.sort_order)
+        .order_by(ChecklistAspect.sort_order, ChecklistAspect.id)
         .all()
     )
-    # Items eager nachladen und als Attribut anhängen
+    # Bestehende Aufrufer lesen historisch `aspect._items` — Alias auf die nun
+    # via selectinload geladene Relationship setzen, damit kein Call-Site-Refactor
+    # nötig ist. Liste statisch zuweisen (kein neues Query-Triggern beim Lesen).
     for aspect in aspects:
-        aspect._items = (
-            db.query(ChecklistItem)
-            .filter(ChecklistItem.aspect_id == aspect.id)
-            .order_by(ChecklistItem.sort_order)
-            .all()
-        )
+        aspect._items = list(aspect.items)
     return aspects
+
+
+def get_tree(db: Session, version_id: int) -> list[ChecklistAspect]:
+    """Gibt alle Aspekte (sortiert) mit ihren Items für eine Katalogversion zurück.
+
+    Dünner Wrapper über `_get_tree_cached` — der Cache liegt auf der internen
+    Funktion, damit Aufrufer die Funktion weiterhin direkt verwenden können.
+    Siehe `_get_tree_cached` für Mutations-Hinweis.
+    """
+    return _get_tree_cached(db, version_id)
 
 
 def get_item(db: Session, item_id: int) -> ChecklistItem | None:

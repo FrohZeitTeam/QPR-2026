@@ -21,7 +21,10 @@ from app.core.auth import (
 from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.repositories import document_repository
-from app.repositories.organization_repository import get_organization_by_id
+from app.repositories.organization_repository import (
+    get_organization_by_id,
+    get_organization_with_staff,
+)
 from app.schemas.document import (
     DOC_TYPES,
     QB_KEYS,
@@ -289,7 +292,8 @@ def get_document_preview_info(
     if doc is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dokument nicht gefunden")
 
-    org = get_organization_by_id(db, ctx.org_id)
+    # Preview rendert via _build_context (braucht Personalstamm) → staff eager laden.
+    org = get_organization_with_staff(db, ctx.org_id)
     tdef, context = _get_generated_tdef_and_context(doc, org)
 
     page_count = render_preview_page_count(tdef, context)
@@ -316,7 +320,8 @@ def get_document_preview_page(
     if doc is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dokument nicht gefunden")
 
-    org = get_organization_by_id(db, ctx.org_id)
+    # Preview-Render via _build_context → staff eager laden.
+    org = get_organization_with_staff(db, ctx.org_id)
     tdef, context = _get_generated_tdef_and_context(doc, org)
 
     # Render-Hash über Vorlage + Kontext + Doc-Version/-Status/-updated_at —
@@ -408,7 +413,8 @@ def render_variant(
         allowed = ["mappe"] + [v.key for v in tdef.variants]
         raise HTTPException(status_code=422, detail=f"Ungültige Variante. Erlaubt: {', '.join(allowed)}")
 
-    org = get_organization_by_id(db, ctx.org_id)
+    # Variant-Render via _build_context → staff eager laden.
+    org = get_organization_with_staff(db, ctx.org_id)
     is_demo = org_is_demo(org)
     ctx_render = _rebuild_context_from_stored(org, tdef, doc.generator_context or {}, doc=doc, variant=vdef)
     try:
@@ -494,7 +500,8 @@ def download_docx(
             detail="DOCX-Export ist nur für generierte Dokumente verfügbar.",
         )
 
-    org = get_organization_by_id(db, ctx.org_id)
+    # DOCX-Export rendert via _build_context → staff eager laden.
+    org = get_organization_with_staff(db, ctx.org_id)
     if org and org_is_demo(org):
         raise HTTPException(
             status_code=status.HTTP_402_PAYMENT_REQUIRED,
@@ -686,8 +693,9 @@ def generate_mappe(
 ):
     # Body ist optional: ohne/leerer Body → ganze Mappe (kein QB-Filter).
     qb_filter = payload.qb_filter if payload else None
-    # Org-Daten für Deckblatt laden
-    org = get_organization_by_id(db, ctx.org_id)
+    # Mappe rendert im Demo-Fall generierte Dokumente via _build_context
+    # (braucht Personalstamm) → staff eager mitladen.
+    org = get_organization_with_staff(db, ctx.org_id)
     org_name = org.name if org else ""
     pruefteil = org.pruefteil if org else ""
 
@@ -723,7 +731,8 @@ def generate_mappe_pdf(
     """Gesamtmappe als ein zusammengefügtes, druckbares PDF (Deckblatt +
     Checkliste + alle PDF-Dokumente)."""
     qb_filter = payload.qb_filter if payload else None
-    org = get_organization_by_id(db, ctx.org_id)
+    # Wie /mappe.zip — Demo-Render in der Mappe braucht staff_members.
+    org = get_organization_with_staff(db, ctx.org_id)
     org_name = org.name if org else ""
     pruefteil = org.pruefteil if org else ""
 

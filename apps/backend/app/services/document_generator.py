@@ -27,7 +27,10 @@ from sqlalchemy.orm import Session
 
 from app.models.document import Document
 from app.repositories import document_repository, readiness_repository
-from app.repositories.organization_repository import get_organization_by_id
+from app.repositories.organization_repository import (
+    get_organization_by_id,
+    get_organization_with_staff,
+)
 from app.services import audit_service, document_storage, mappe_slots
 from app.services.document_service import _check_quota
 
@@ -1477,7 +1480,10 @@ def generate_and_store(
     if tdef is None:
         raise HTTPException(status_code=404, detail="Vorlage nicht gefunden")
 
-    org = get_organization_by_id(db, org_id)
+    # Dokumentengenerator braucht den Personalstamm (Funktionsträger-Ableitung in
+    # _build_context) — daher explizit mit selectinload laden, nicht über den
+    # generischen get_organization_by_id (der wäre eine Zweit-Query wert).
+    org = get_organization_with_staff(db, org_id)
     if org is None:
         raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
 

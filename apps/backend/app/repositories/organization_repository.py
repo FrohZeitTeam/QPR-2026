@@ -1,12 +1,27 @@
 from datetime import datetime
 
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.models.organization import Organization
 
 
 def get_organization_by_id(db: Session, org_id: int) -> Organization | None:
     return db.get(Organization, org_id)
+
+
+def get_organization_with_staff(db: Session, org_id: int) -> Organization | None:
+    """Wie get_organization_by_id, lädt aber zusätzlich den Personalstamm eager.
+
+    Nur an Stellen verwenden, die staff_members WIRKLICH brauchen
+    (z. B. document_generator._build_context). Default-Load ohne staff verhindert
+    eine Zweit-Query auf jeder Org-Ladung (häufige Endpunkte brauchen staff nicht).
+    """
+    return (
+        db.query(Organization)
+        .options(selectinload(Organization.staff_members))
+        .filter(Organization.id == org_id)
+        .first()
+    )
 
 
 def create_organization(

@@ -21,7 +21,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
@@ -77,6 +77,16 @@ class ChecklistAspect(Base):
     auftragsabhaengig: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     # Reiner UI-Hinweis zur Anwendbarkeit (z. B. "nur bei Aufnahme/KH <= 6 Monate").
     filter_hinweis: Mapped[str | None] = mapped_column(String(300), nullable=True)
+
+    # Relationship auf Items — wird im Repository per selectinload eager geladen,
+    # damit get_tree() den Katalog in genau zwei Queries (aspects + items) holt
+    # statt N+1 (eine Items-Query pro Aspekt). Sortierung über ChecklistItem.sort_order.
+    items: Mapped[list["ChecklistItem"]] = relationship(
+        "ChecklistItem",
+        cascade="all, delete-orphan",
+        order_by="ChecklistItem.sort_order",
+        lazy="select",
+    )
 
     __table_args__ = (
         CheckConstraint(

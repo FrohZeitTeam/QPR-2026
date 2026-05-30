@@ -99,8 +99,12 @@ class Organization(Base):
     lifecycle_opt_out: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     # Personalstamm (Mitarbeitende des Dienstes) — speist Dokumentengenerierung.
+    # Default lazy="select": die meisten Endpunkte (Profil, Billing, Catalog, …)
+    # brauchen den Personalstamm NICHT — ein unbedingtes selectin würde bei jedem
+    # Org-Load eine zweite Query feuern. Wer staff_members WIRKLICH braucht
+    # (document_generator._build_context), lädt explizit per selectinload nach.
     staff_members = relationship(
-        "StaffMember", cascade="all, delete-orphan", lazy="selectin"
+        "StaffMember", cascade="all, delete-orphan"
     )
 
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)

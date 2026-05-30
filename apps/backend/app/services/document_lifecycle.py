@@ -128,11 +128,13 @@ def release(db: Session, *, org_id: int, doc_id: int, actor,
     # Disk-Full, interne WeasyPrint-Probleme), rollen den ORM-State zurück,
     # protokollieren ein 'doc.release_failed'-Audit und werfen 503.
     if doc.generator_template_id:
-        from app.repositories.organization_repository import get_organization_by_id
+        from app.repositories.organization_repository import get_organization_with_staff
         from app.services.document_generator import _build_context, get_template, render_pdf
 
         tdef = get_template(doc.generator_template_id)
-        org = get_organization_by_id(db, org_id)
+        # Re-Render generierter Dokumente braucht den Personalstamm
+        # (Funktionsträger-Ableitung) → explizit mit selectinload laden.
+        org = get_organization_with_staff(db, org_id)
         if tdef is not None and org is not None:
             ctx = _build_context(org, tdef, doc.generator_context or {}, doc=doc)
             try:
