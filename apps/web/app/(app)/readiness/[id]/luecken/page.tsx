@@ -158,6 +158,7 @@ export default function LueckenPage() {
                 gapsByQb={gaps.gaps_by_qb}
                 totalGaps={gaps.total_gaps}
                 assessmentId={gaps.assessment_id}
+                assessmentRef={assessmentRef}
               />
             </CardBody>
           </Card>

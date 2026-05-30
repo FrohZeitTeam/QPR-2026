@@ -3,6 +3,7 @@
 import type { GapItem } from "@/lib/types";
 import { qbLabel, statusTone, TONE_CHIP_CLASS } from "@/lib/qb-labels";
 import { GapTemplateActions } from "./GapTemplateActions";
+import { KiActionsPanel } from "./KiActionsPanel";
 
 // ─── Status label helper ──────────────────────────────────────────────────────
 
@@ -36,11 +37,17 @@ interface GapListProps {
   gapsByQb: Record<string, GapItem[]>;
   totalGaps: number;
   assessmentId: number;
+  /**
+   * Referenz (public_token oder numerische id) für API-Calls — bei
+   * fehlender Angabe wird ``assessmentId`` als Fallback verwendet.
+   */
+  assessmentRef?: string;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function GapList({ gapsByQb, totalGaps, assessmentId }: GapListProps) {
+export function GapList({ gapsByQb, totalGaps, assessmentId, assessmentRef }: GapListProps) {
+  const apiRef = assessmentRef ?? String(assessmentId);
   const qbEntries = Object.entries(gapsByQb).sort(([a], [b]) =>
     a.localeCompare(b)
   );
@@ -142,6 +149,12 @@ export function GapList({ gapsByQb, totalGaps, assessmentId }: GapListProps) {
                       itemCode={gap.item_code}
                       assessmentId={assessmentId}
                       answerId={gap.answer_id}
+                    />
+
+                    {/* KI-Maßnahmen je Lücke (Issue #228) — On-Demand-Laden. */}
+                    <KiActionsPanel
+                      assessmentRef={apiRef}
+                      gapId={gap.item_code}
                     />
                   </div>
                 );

@@ -32,7 +32,7 @@ from app.schemas.readiness import (
     QbScoreDetail,
     VerlaufResponse,
 )
-from app.services import readiness_pdf, readiness_service
+from app.services import ki_actions_service, readiness_pdf, readiness_service
 
 router = APIRouter(prefix="/api/readiness", tags=["readiness"])
 
@@ -409,6 +409,35 @@ def get_plan(
     if plan is None:
         raise HTTPException(status_code=404, detail="Assessment nicht gefunden")
     return ActionPlanResponse(**plan)
+
+
+@router.get("/assessments/{assessment_ref}/gaps/{gap_id}/ai-actions")
+def get_ai_actions_for_gap(
+    assessment_ref: str,
+    gap_id: str,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """KI-getriebene Maßnahmenvorschläge zu einer konkreten Lücke (Issue #228).
+
+    ``gap_id`` akzeptiert sowohl die numerische item_id der Lücke (aus
+    ``GapsResponse.gaps_by_qb[*].item_id``) als auch den item_code (z. B.
+    ``QB1.1.1``) — handlicher für Bookmarks/Links.
+
+    Verhalten:
+      * Cache-Hit (≤ 7 Tage) ⇒ ``cached: true``, kein KI-Aufruf.
+      * Cache-Miss + Anthropic konfiguriert ⇒ 3 konkrete Maßnahmen.
+      * Anthropic NICHT konfiguriert ⇒ leere ``actions`` + ``hint``-Text
+        (HTTP 200, KEIN 503). Die UI fällt auf statische Vorlagen-Aktionen
+        zurück — die Lücken-Liste bleibt auch ohne KI nutzbar.
+    """
+    resolved = _resolve_assessment(db, ctx.org_id, assessment_ref)
+    return ki_actions_service.suggest_actions_for_gap(
+        db,
+        org_id=ctx.org_id,
+        assessment_id=resolved.id,
+        gap_id=gap_id,
+    )
 
 
 @router.get("/assessments/{assessment_ref}/gaps.csv")

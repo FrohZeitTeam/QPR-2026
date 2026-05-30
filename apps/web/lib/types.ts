@@ -380,6 +380,23 @@ export interface GapsResponse {
   total_gaps: number;
 }
 
+/** KI-Maßnahme zu einer Readiness-Lücke (Issue #228). */
+export interface KiAction {
+  title: string;
+  detail: string;
+  effort_estimate: "gering" | "mittel" | "hoch";
+  links_to_template?: string | null;
+}
+
+/** Antwort von GET /api/readiness/assessments/{ref}/gaps/{gap_id}/ai-actions. */
+export interface KiActionsResponse {
+  item_code: string;
+  actions: KiAction[];
+  cached: boolean;
+  ki_enabled: boolean;
+  hint: string | null;
+}
+
 export interface AssessmentCreateRequest {
   title?: string;
   pruefteil?: string;
