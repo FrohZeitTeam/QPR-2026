@@ -1,0 +1,15 @@
+# QPR-2026 Off-Site-Backup (restic → Hetzner Storagebox).
+# Installation (als root):
+#   crontab -u root /opt/qpr/infra/cron/backup.crontab
+#
+# Logs landen unter /var/log/qpr-backup.log bzw. /var/log/qpr-restore-test.log.
+# /etc/qpr/restic.env muss existieren (siehe infra/scripts/install-restic.sh).
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Täglich 03:30 — vollständiges Backup + Retention.
+30 3 * * *      /opt/qpr/infra/scripts/backup.sh cron >> /var/log/qpr-backup.log 2>&1
+
+# Am 1. jedes Monats 04:30 — Restore-Smoke-Test gegen jüngsten Snapshot.
+30 4 1 * *      /opt/qpr/infra/scripts/backup-restore-test.sh >> /var/log/qpr-restore-test.log 2>&1
