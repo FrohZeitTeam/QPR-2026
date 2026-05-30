@@ -40,8 +40,11 @@ from app.models.document import Document
 from app.services import password_policy
 from app.services import document_storage
 
+import logging
 import secrets
 from datetime import datetime, timedelta
+
+logger = logging.getLogger(__name__)
 
 
 def _new_family_id() -> str:
@@ -407,12 +410,18 @@ def purge_organization(
     - Alle Aktionen in einer Transaktion (atomar).
 
     Wirkung:
-    - Alle Dokument-Dateien werden physisch gelöscht.
     - Document-Zeilen: soft-deleted (deleted_at gesetzt), storage_key bleibt für Audit.
     - Events, EventActions, ReadinessAssessments/Answers/Evidence: gelöscht.
     - Users: deaktiviert und anonymisiert (email, Namen, password_hash unbrauchbar).
     - RefreshTokens aller User: revoked.
     - Organization: is_active=False, deleted_at gesetzt.
+    - Audit-Eintrag (org.delete) wird append-only geschrieben — vor dem
+      physischen Löschen, damit ein Disk-Fehler den DSGVO-Nachweis nicht
+      verhindert.
+    - ERST DANACH werden die Dokument-Dateien best-effort physisch gelöscht.
+      Schlägt das fehl, bleibt die Karteileiche (deleted_at gesetzt,
+      Datei noch da) — purge_service räumt sie nach Ablauf der
+      Aufbewahrungsfrist nach.
     """
     if confirmation != _PURGE_CONFIRMATION:
         raise HTTPException(
@@ -424,16 +433,20 @@ def purge_organization(
     if org is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Organisation nicht gefunden")
 
-    # ── 1) Dokumente physisch löschen ─────────────────────────────────────────
+    # ── 1) Dokumente soft-deleten (storage_keys für späteres Aufräumen merken) ─
+    # WICHTIG: Hier wird NICHT mehr physisch gelöscht. Erst nach commit
+    # entfernen wir die Dateien, damit ein Disk-Fehler nicht den DSGVO-
+    # Löschmarker + Audit-Eintrag verhindert.
     documents = (
         db.query(Document)
         .filter(Document.org_id == org_id, Document.deleted_at.is_(None))
         .all()
     )
+    storage_keys_to_purge: list[str] = []
     for doc in documents:
-        # Physisch löschen (best-effort)
-        document_storage.delete(doc.storage_key)
         doc.deleted_at = datetime.utcnow()
+        if doc.storage_key:
+            storage_keys_to_purge.append(doc.storage_key)
 
     # ── 2) Events + EventActions löschen ─────────────────────────────────────
     event_ids = [
@@ -488,6 +501,9 @@ def purge_organization(
     org.deleted_at = datetime.utcnow()
 
     # ── 6) Audit-Eintrag (org_id bleibt referenzierbar, keine Klardaten) ─────
+    # audit_repository.append() committet bereits intern — damit sind ab hier
+    # alle DB-Mutationen persistiert. Ein anschließender Disk-Fehler beim
+    # physischen Löschen kann den DSGVO-Marker NICHT mehr zurücknehmen.
     audit_repository.append(
         db,
         user_id=actor.id,
@@ -495,10 +511,27 @@ def purge_organization(
         action="org.delete",
         entity_type="organization",
         entity_id=org_id,
-        payload={"org_id": org_id},
+        payload={"org_id": org_id, "documents_to_purge": len(storage_keys_to_purge)},
     )
 
+    # Falls der Repo-Layer in Zukunft mal kein implizites commit mehr macht:
+    # explizit absichern, dass alle Mutationen persistent sind, bevor wir
+    # die Files anfassen.
     db.commit()
+
+    # ── 7) Physisch löschen (best-effort, NACH DB-Commit) ────────────────────
+    # Pro Datei try/except: ein einzelner I/O-Fehler darf weder die Schleife
+    # abbrechen noch eine Exception nach außen werfen. Karteileichen werden
+    # später durch purge_service anhand deleted_at + storage_key aufgeräumt.
+    for storage_key in storage_keys_to_purge:
+        try:
+            document_storage.delete(storage_key)
+        except Exception:
+            logger.exception(
+                "purge_organization: physisches Löschen fehlgeschlagen "
+                "(org_id=%s, storage_key=%s) — wird durch purge_service nachgeholt",
+                org_id, storage_key,
+            )
 
 
 def get_org(db: Session, org_id: int):

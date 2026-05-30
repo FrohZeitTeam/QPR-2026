@@ -94,9 +94,16 @@ def _purge_refresh_tokens(db: Session, now: datetime) -> int:
 def _purge_documents(db: Session, now: datetime) -> int:
     """Hard-löscht soft-deleted Dokumente nach Ablauf der Aufbewahrungsfrist.
 
+    Greift auch Karteileichen aus org_service.purge_organization auf: dort
+    werden Dateien NACH dem DB-Commit best-effort gelöscht; schlägt das
+    Unlinken bei einem Disk-Fehler fehl, bleibt die Datei zurück (deleted_at
+    ist aber bereits gesetzt). Dieser Job räumt sie nach Ablauf der
+    Aufbewahrungsfrist nach.
+
     Ablauf:
     1. Physische Datei via document_storage.delete(storage_key) entfernen
-       (best-effort — Fehler werden ignoriert, da delete() bereits so implementiert).
+       (best-effort — delete() ist bereits idempotent gegenüber fehlenden
+       Dateien, fängt aber sonstige I/O-Fehler hier zusätzlich ab).
     2. DB-Zeile löschen.
     """
     cutoff = now - timedelta(days=settings.soft_delete_retention_days)
@@ -112,8 +119,15 @@ def _purge_documents(db: Session, now: datetime) -> int:
 
     count = len(docs)
     for doc in docs:
-        # Physische Datei zuerst entfernen (best-effort)
-        document_storage.delete(doc.storage_key)
+        # Physische Datei zuerst entfernen (best-effort). Auch wenn storage_key
+        # NOT NULL ist, defensiv gegen Altdaten/Imports prüfen.
+        if doc.storage_key:
+            try:
+                document_storage.delete(doc.storage_key)
+            except Exception:
+                # Disk-Fehler hier darf den DB-Cleanup nicht blockieren —
+                # wir wollen die Karteileiche zumindest aus der DB entfernen.
+                pass
         db.delete(doc)
     db.commit()
     return count
