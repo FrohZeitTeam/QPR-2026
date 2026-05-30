@@ -47,6 +47,25 @@ def _audit(db, actor, org_id, action, doc, extra=None):
     )
 
 
+def _release_failed_audit(db, actor, org_id, doc_id, version, *, reason, detail=None):
+    """Audit-Eintrag für gescheiterte Freigabe.
+
+    Wird NACH db.rollback() aufgerufen — die Doc-Mutationen sind weg, daher
+    rekonstruieren wir die Payload aus den Parametern statt aus doc (das wäre
+    durch rollback expired). Schreibt + committet eigenständig, damit der
+    Audit-Eintrag auch bei direkt folgender Exception bestehen bleibt.
+    """
+    payload = {"doc_id": doc_id, "version": version, "reason": reason}
+    if detail is not None:
+        # Detail auf vertretbare Länge kappen (Stacktrace-Schutz, keine PII).
+        payload["detail"] = detail[:500]
+    audit_service.log(
+        db, user_id=actor.id, org_id=org_id, action="doc.release_failed",
+        entity_type="document", entity_id=doc_id, payload=payload,
+    )
+    db.commit()
+
+
 # ── Übergänge ──────────────────────────────────────────────────────────────
 
 def submit(db: Session, *, org_id: int, doc_id: int, actor) -> Document:
@@ -100,16 +119,23 @@ def release(db: Session, *, org_id: int, doc_id: int, actor,
 
     # Generierte Dokumente nach Freigabe NEU rendern, damit die Lenkungs-Daten
     # (Gültig ab/bis, geprüft/freigegeben am, Status) in der gespeicherten Datei
-    # — und damit in der Prüfungsmappe — erscheinen (best effort).
+    # — und damit in der Prüfungsmappe — erscheinen.
+    #
+    # WICHTIG (Issue #219): Render-Fehler dürfen NICHT silent geschluckt werden.
+    # Sonst wäre der DB-Status 'freigegeben', die gespeicherte Datei aber der
+    # alte Entwurf — der MD-Prüfer bekäme formell ein falsches Dokument zu
+    # sehen. Wir fangen daher nur spezifische, bekannte Fehler (Engine fehlt,
+    # Disk-Full, interne WeasyPrint-Probleme), rollen den ORM-State zurück,
+    # protokollieren ein 'doc.release_failed'-Audit und werfen 503.
     if doc.generator_template_id:
-        try:
-            from app.repositories.organization_repository import get_organization_by_id
-            from app.services.document_generator import _build_context, get_template, render_pdf
+        from app.repositories.organization_repository import get_organization_by_id
+        from app.services.document_generator import _build_context, get_template, render_pdf
 
-            tdef = get_template(doc.generator_template_id)
-            org = get_organization_by_id(db, org_id)
-            if tdef is not None and org is not None:
-                ctx = _build_context(org, tdef, doc.generator_context or {}, doc=doc)
+        tdef = get_template(doc.generator_template_id)
+        org = get_organization_by_id(db, org_id)
+        if tdef is not None and org is not None:
+            ctx = _build_context(org, tdef, doc.generator_context or {}, doc=doc)
+            try:
                 pdf = render_pdf(tdef, ctx)
                 old_key = doc.storage_key
                 new_key, sha, size = document_storage.save(
@@ -120,8 +146,41 @@ def release(db: Session, *, org_id: int, doc_id: int, actor,
                 doc.size_bytes = size
                 if old_key and old_key != new_key:
                     document_storage.delete(old_key)
-        except Exception:
-            pass  # gespeicherte Datei bleibt unverändert, Freigabe gilt trotzdem
+            except HTTPException:
+                # Render-Engine signalisiert sauber 'nicht verfügbar' (503 etc.) —
+                # Status-Mutationen verwerfen, Audit schreiben, re-raise.
+                db.rollback()
+                _release_failed_audit(
+                    db, actor, org_id, doc_id, doc.version,
+                    reason="render_http_exception",
+                )
+                raise
+            except OSError as exc:
+                # Disk-Full beim save(), fehlende System-Libs, etc.
+                db.rollback()
+                _release_failed_audit(
+                    db, actor, org_id, doc_id, doc.version,
+                    reason="oserror", detail=str(exc),
+                )
+                raise HTTPException(
+                    status_code=http_status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail="Freigabe fehlgeschlagen: Dokument konnte nicht neu gerendert/gespeichert werden.",
+                ) from exc
+            except Exception as exc:
+                # WeasyPrint wirft bei internen Renderfehlern (kaputtes HTML,
+                # Schriftproblem, …) keine OSError. Trotzdem kein silent swallow:
+                # zurückrollen, ehrliche Fehlermeldung, Audit. Nur dieser eine
+                # Block fängt 'Exception' — bewusst, weil die WeasyPrint-Fehler-
+                # hierarchie nicht stabil/öffentlich ist.
+                db.rollback()
+                _release_failed_audit(
+                    db, actor, org_id, doc_id, doc.version,
+                    reason="render_error", detail=f"{type(exc).__name__}: {exc}",
+                )
+                raise HTTPException(
+                    status_code=http_status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail="Freigabe fehlgeschlagen: Render-Fehler beim Erzeugen des freigegebenen Dokuments.",
+                ) from exc
 
     # Vorgängerversion archivieren (atomar in derselben Transaktion)
     if doc.supersedes_id is not None:

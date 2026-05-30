@@ -123,6 +123,87 @@ def test_new_version_requires_released(client, onboarded_org):
     assert client.post(f"/api/documents/{d['id']}/new-version", json={}).status_code == 409
 
 
+# ── Issue #219: Render-Fehler bei release darf NICHT silent freigeben ──────
+
+def test_release_render_oserror_does_not_release(client, onboarded_org, db_session, monkeypatch):
+    """Wenn das Re-Render eines generierten Dokuments bei release() mit OSError
+    (Disk-Full, fehlende WeasyPrint-Libs) scheitert, darf das Dokument NICHT
+    auf 'freigegeben' commited werden — sonst sieht der MD-Prüfer ein altes
+    Entwurfs-PDF unter einem 'freigegeben'-Status. Stattdessen 503 + Audit.
+    """
+    from app.models.audit_log import AuditLog
+
+    # Erste Generierung darf NICHT scheitern — wir patchen das Re-Render
+    # erst NACH dem initialen Erzeugen.
+    monkeypatch.setattr(
+        "app.services.document_generator.render_pdf",
+        lambda *a, **k: b"%PDF-1.4\n%%EOF\n",
+    )
+    d = client.post("/api/generator/generate", json={"template_id": "hygieneplan"}).json()
+    assert d["status"] == "entwurf"
+
+    # Jetzt das vom release() benutzte render_pdf-Symbol scheitern lassen.
+    def _boom(*a, **k):
+        raise OSError("Disk full")
+
+    monkeypatch.setattr(
+        "app.services.document_generator.render_pdf", _boom,
+    )
+
+    r = client.post(f"/api/documents/{d['id']}/release", json={})
+    # Klare Fehlermeldung (nicht silent als 200 maskiert).
+    assert r.status_code == 503, r.text
+
+    # DB-Status darf NICHT 'freigegeben' sein.
+    fresh = client.get(f"/api/documents/{d['id']}").json()
+    assert fresh["status"] != "freigegeben"
+    assert fresh["is_released"] is False
+    # Titel-Präfix darf nicht entfernt worden sein.
+    assert fresh["title"].startswith("[ENTWURF]")
+
+    # Audit-Eintrag 'doc.release_failed' muss existieren.
+    entries = (
+        db_session.query(AuditLog)
+        .filter(AuditLog.action == "doc.release_failed",
+                AuditLog.entity_id == d["id"])
+        .all()
+    )
+    assert len(entries) == 1, "Audit-Eintrag 'doc.release_failed' fehlt"
+    assert entries[0].payload_json.get("reason") == "oserror"
+
+
+def test_release_render_unexpected_exception_does_not_release(client, onboarded_org, db_session, monkeypatch):
+    """Auch generische WeasyPrint-Renderfehler (RuntimeError o.ä.) dürfen das
+    Dokument nicht stillschweigend freigeben."""
+    from app.models.audit_log import AuditLog
+
+    monkeypatch.setattr(
+        "app.services.document_generator.render_pdf",
+        lambda *a, **k: b"%PDF-1.4\n%%EOF\n",
+    )
+    d = client.post("/api/generator/generate", json={"template_id": "hygieneplan"}).json()
+
+    def _boom(*a, **k):
+        raise RuntimeError("weasyprint internal failure")
+
+    monkeypatch.setattr("app.services.document_generator.render_pdf", _boom)
+
+    r = client.post(f"/api/documents/{d['id']}/release", json={})
+    assert r.status_code == 503, r.text
+
+    fresh = client.get(f"/api/documents/{d['id']}").json()
+    assert fresh["status"] != "freigegeben"
+
+    entries = (
+        db_session.query(AuditLog)
+        .filter(AuditLog.action == "doc.release_failed",
+                AuditLog.entity_id == d["id"])
+        .all()
+    )
+    assert len(entries) == 1
+    assert entries[0].payload_json.get("reason") == "render_error"
+
+
 # ── Reminder / Auto-Ablauf ──────────────────────────────────────────────────────
 
 def test_expiry_auto_sets_abgelaufen(db_session, onboarded_org):
