@@ -1,6 +1,16 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    text,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -66,6 +76,9 @@ class Organization(Base):
     trial_ends_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     # ── Billing (Stripe) ─────────────────────────────────────────────────────
+    # Eindeutigkeit + Lookup-Performance kommen aus dem partial-UNIQUE-Index
+    # (s. __table_args__ unten, Issue #220) — ein zusätzlicher index=True wäre
+    # redundant und würde nur Doppel-Pflege beim Schreiben kosten.
     stripe_customer_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     stripe_subscription_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     # active | trialing | past_due | canceled | unpaid | incomplete | None
@@ -102,4 +115,22 @@ class Organization(Base):
 
     __table_args__ = (
         CheckConstraint("pruefteil IN ('1a','1b')", name="ck_org_pruefteil"),
+        # Partial-UNIQUE-Indexe (Issue #220): zwei Orgs dürfen NICHT denselben
+        # Stripe-Customer/-Subscription halten — sonst wird das Webhook-Routing
+        # via .first() nondeterministisch. NULL ist erlaubt (Orgs ohne Abo).
+        # Sowohl Postgres als auch SQLite (>=3.8.0) unterstützen partial indexes.
+        Index(
+            "ix_orgs_stripe_customer_id",
+            "stripe_customer_id",
+            unique=True,
+            postgresql_where=text("stripe_customer_id IS NOT NULL"),
+            sqlite_where=text("stripe_customer_id IS NOT NULL"),
+        ),
+        Index(
+            "ix_orgs_stripe_subscription_id",
+            "stripe_subscription_id",
+            unique=True,
+            postgresql_where=text("stripe_subscription_id IS NOT NULL"),
+            sqlite_where=text("stripe_subscription_id IS NOT NULL"),
+        ),
     )
