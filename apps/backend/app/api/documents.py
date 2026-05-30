@@ -32,7 +32,7 @@ from app.schemas.document import (
     DocumentUpdateRequest,
     MappeRequest,
 )
-from app.services import document_lifecycle, document_service, pruefungsmappe_service
+from app.services import document_lifecycle, document_service, preview_cache, pruefungsmappe_service
 from app.services.document_generator import (
     _build_context,
     get_template,
@@ -319,11 +319,25 @@ def get_document_preview_page(
     org = get_organization_by_id(db, ctx.org_id)
     tdef, context = _get_generated_tdef_and_context(doc, org)
 
-    png_bytes = render_preview_page_png(tdef, context, page)
+    # Render-Hash über Vorlage + Kontext + Doc-Version/-Status/-updated_at —
+    # ändert sich automatisch bei Release, neuer Version oder Re-Render.
+    render_hash = preview_cache.compute_render_hash(doc, doc.generator_context)
+    cached = preview_cache.get(doc_id, page, render_hash)
+    if cached is not None:
+        png_bytes = cached
+        cache_status = "HIT"
+    else:
+        png_bytes = render_preview_page_png(tdef, context, page)
+        preview_cache.put(doc_id, page, render_hash, png_bytes)
+        cache_status = "MISS"
+
     headers = {
         "Content-Disposition": "inline",
+        # Browser/Proxy sollen NICHT cachen (Demo-Watermark, Auth) — der
+        # serverseitige LRU reicht und bleibt unter unserer Kontrolle.
         "Cache-Control": "no-store",
         "Content-Length": str(len(png_bytes)),
+        "X-Preview-Cache": cache_status,
     }
     return Response(content=png_bytes, media_type="image/png", headers=headers)
 

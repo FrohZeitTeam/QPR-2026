@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch, apiBlob } from "@/lib/api";
 import { friendlyError } from "@/lib/errors";
@@ -19,6 +19,44 @@ interface DocPreviewModalProps {
   onClose: () => void;
 }
 
+// ─── Concurrency-Limit (Issue #238) ──────────────────────────────────────────
+//
+// Bei 50-Seiten-Dokumenten würden sonst 50 parallele apiBlob-Requests laufen,
+// von denen jeder im Backend einen kompletten WeasyPrint-Render triggert. Wir
+// drosseln auf MAX_CONCURRENT parallele Requests via einer kleinen, eigenen
+// Promise-Queue (keine zusätzliche Dependency à la p-limit). Anstehende Tasks
+// landen in einer FIFO-Queue und werden abgearbeitet, sobald ein Slot frei wird.
+
+const MAX_CONCURRENT = 3;
+
+function createLimiter(max: number) {
+  let active = 0;
+  const queue: Array<() => void> = [];
+
+  const next = () => {
+    if (active >= max) return;
+    const job = queue.shift();
+    if (!job) return;
+    active++;
+    job();
+  };
+
+  return function run<T>(task: () => Promise<T>): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+      const job = () => {
+        task()
+          .then(resolve, reject)
+          .finally(() => {
+            active--;
+            next();
+          });
+      };
+      queue.push(job);
+      next();
+    });
+  };
+}
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function DocPreviewModal({ doc, onClose }: DocPreviewModalProps) {
@@ -27,13 +65,30 @@ export function DocPreviewModal({ doc, onClose }: DocPreviewModalProps) {
   const [metaError, setMetaError] = useState<string | null>(null);
   const [pageCount, setPageCount] = useState<number>(0);
 
-  // page index → object URL (null = loading, string = loaded, false = error)
+  // page index → object URL (null = noch nicht geladen, string = loaded,
+  // false = error). "Noch nicht geladen" deckt sowohl "noch nicht im
+  // sichtbaren Bereich" als auch "gerade in der Queue" ab — der visuelle
+  // Skeleton-Spinner wird ohnehin nur gezeigt, wenn das Item sichtbar ist.
   const [pages, setPages] = useState<(string | null | false)[]>([]);
 
-  // Keep track of object URLs to revoke on close
+  // Aktive Seite (für ±1-Prefetch der Detail-Ansicht).
+  const [currentPage, setCurrentPage] = useState<number>(0);
+
+  // Eine Limiter-Instanz pro geöffnetem Modal — die Promise-Queue bleibt damit
+  // an die Lebenszeit des Modals gebunden. useMemo, damit zwischenzeitliches
+  // Re-Rendern den Limiter nicht zurücksetzt.
+  const limit = useMemo(() => createLimiter(MAX_CONCURRENT), []);
+
+  // Welche Seiten sind bereits gestartet (im Flug oder fertig)? Verhindert,
+  // dass IntersectionObserver + Prefetch dieselbe Seite mehrfach in die Queue
+  // werfen.
+  const startedRef = useRef<Set<number>>(new Set());
+
+  // Object-URLs zum sauberen Aufräumen bei Close.
   const objectUrlsRef = useRef<string[]>([]);
 
   const overlayRef = useRef<HTMLDivElement>(null);
+  const pageRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   // ── Mount guard for createPortal ──────────────────────────────────────────
 
@@ -50,6 +105,8 @@ export function DocPreviewModal({ doc, onClose }: DocPreviewModalProps) {
       .then((data) => {
         setPageCount(data.page_count);
         setPages(Array(data.page_count).fill(null));
+        pageRefs.current = Array(data.page_count).fill(null);
+        startedRef.current = new Set();
       })
       .catch((err) => {
         setMetaError(friendlyError(err, "Vorschau konnte nicht geladen werden."));
@@ -57,36 +114,95 @@ export function DocPreviewModal({ doc, onClose }: DocPreviewModalProps) {
       .finally(() => setMetaLoading(false));
   }, [doc.id]);
 
-  // ── Load individual pages ──────────────────────────────────────────────────
+  // ── Load individual pages (concurrency-limited) ───────────────────────────
 
   const loadPage = useCallback(
-    async (index: number) => {
-      try {
-        const { blob } = await apiBlob(`/api/documents/${doc.id}/preview/${index}`);
-        const url = URL.createObjectURL(blob);
-        objectUrlsRef.current.push(url);
-        setPages((prev) => {
-          const next = [...prev];
-          next[index] = url;
-          return next;
-        });
-      } catch (err) {
-        console.error(`Seite ${index + 1} konnte nicht geladen werden:`, err);
-        setPages((prev) => {
-          const next = [...prev];
-          next[index] = false;
-          return next;
-        });
-      }
+    (index: number) => {
+      if (index < 0 || index >= pageCount) return;
+      if (startedRef.current.has(index)) return;
+      startedRef.current.add(index);
+
+      limit(async () => {
+        try {
+          const { blob } = await apiBlob(
+            `/api/documents/${doc.id}/preview/${index}`
+          );
+          const url = URL.createObjectURL(blob);
+          objectUrlsRef.current.push(url);
+          setPages((prev) => {
+            const next = [...prev];
+            next[index] = url;
+            return next;
+          });
+        } catch (err) {
+          console.error(`Seite ${index + 1} konnte nicht geladen werden:`, err);
+          // Bei Fehler aus 'started' wieder austragen → Retry bei erneutem
+          // Scroll in den Viewport möglich.
+          startedRef.current.delete(index);
+          setPages((prev) => {
+            const next = [...prev];
+            next[index] = false;
+            return next;
+          });
+        }
+      });
     },
-    [doc.id]
+    [doc.id, pageCount, limit]
   );
+
+  // ── Prefetch der aktuellen Seite ±1 ──────────────────────────────────────
+  //
+  // Sobald der User auf eine Seite scrollt, ziehen wir die Nachbar-Seiten vor,
+  // damit das nächste Stück Scroll-Weg nicht in den Skeleton-Spinner läuft.
+  // Concurrency-Limit + 'started'-Set verhindern Mehrfach-Calls.
 
   useEffect(() => {
     if (pageCount === 0) return;
-    for (let i = 0; i < pageCount; i++) {
-      loadPage(i);
+    loadPage(currentPage);
+    loadPage(currentPage - 1);
+    loadPage(currentPage + 1);
+  }, [currentPage, pageCount, loadPage]);
+
+  // ── IntersectionObserver: nur sichtbare Seiten anfordern ─────────────────
+  //
+  // Hauptbühne (große Seiten-Bilder). Erste sichtbare Seite wird zur
+  // currentPage befördert — dadurch greift oben automatisch das ±1-Prefetch.
+
+  useEffect(() => {
+    if (pageCount === 0 || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Welche Seiten sind aktuell mindestens teilweise sichtbar?
+        const visible: number[] = [];
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const idx = Number((e.target as HTMLElement).dataset.pageIdx);
+          if (Number.isNaN(idx)) continue;
+          visible.push(idx);
+          loadPage(idx);
+        }
+        if (visible.length > 0) {
+          // Die niedrigste sichtbare Seite ist der „aktuelle" Anker.
+          setCurrentPage((prev) => {
+            const lowest = Math.min(...visible);
+            return lowest !== prev ? lowest : prev;
+          });
+        }
+      },
+      {
+        root: null,
+        // 200 px Vorlauf — Seite ist schon angefordert, bevor sie wirklich
+        // sichtbar wird.
+        rootMargin: "200px 0px",
+        threshold: 0.01,
+      }
+    );
+
+    for (const el of pageRefs.current) {
+      if (el) observer.observe(el);
     }
+    return () => observer.disconnect();
   }, [pageCount, loadPage]);
 
   // ── Revoke object URLs on close ────────────────────────────────────────────
@@ -188,7 +304,9 @@ export function DocPreviewModal({ doc, onClose }: DocPreviewModalProps) {
           </svg>
           <span className="font-semibold text-sm truncate">{doc.title}</span>
           {!metaLoading && pageCount > 0 && (
-            <span className="text-xs text-white/50 shrink-0">({pageCount} {pageCount === 1 ? "Seite" : "Seiten"})</span>
+            <span className="text-xs text-white/50 shrink-0">
+              ({pageCount} {pageCount === 1 ? "Seite" : "Seiten"})
+            </span>
           )}
         </div>
         <button
@@ -237,11 +355,17 @@ export function DocPreviewModal({ doc, onClose }: DocPreviewModalProps) {
           {!metaLoading && !metaError && pages.map((pageUrl, idx) => (
             <div
               key={idx}
+              ref={(el) => {
+                pageRefs.current[idx] = el;
+              }}
+              data-page-idx={idx}
               className="w-full max-w-3xl bg-white rounded shadow-2xl overflow-hidden"
               aria-label={`Seite ${idx + 1} von ${pageCount}`}
             >
               {pageUrl === null ? (
-                /* Loading skeleton */
+                /* Loading skeleton — auch Platzhalter für Seiten, die noch nicht
+                   im Viewport angekommen sind. Der IntersectionObserver feuert
+                   loadPage(idx), sobald der Container sichtbar wird. */
                 <div className="flex items-center justify-center bg-gray-100 aspect-[1/1.414]">
                   <span className="w-8 h-8 border-3 border-petrol-700 border-t-transparent rounded-full animate-spin" />
                 </div>
