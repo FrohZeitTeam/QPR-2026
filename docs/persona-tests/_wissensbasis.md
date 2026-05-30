@@ -573,3 +573,45 @@ neue Use-Cases.
 **Neue Use-Case-Ideen (R7-4)**
 - **Träger-/Verbund-Tier:** MVP-Anforderungen im R7-4-Bericht. Marktpotenzial: ~2.200–3.000 Verbundträger DE, ARPU 3–5× Einzeldienst (350–400€/Mt bei 5 Standorten). First-Mover gegenüber orgavision im MD-Readiness-Segment.
 - **QMB-Dienstleister-Tier:** Gleiche Infrastruktur wie Träger-Tier (1 Account, N Kunden-Orgs). `traeger_name`-Feld ist Stub — echter Cross-Org-Zugriff fehlt auf DB-Ebene.
+
+---
+
+## Runde 13 (R13) — Phase-4-Verifikation: Sales 2.0 + Usability auf Prod (2026-05-30)
+**Kontext:** 4 Personas testen die 12 Phase-4-Features (Issues #213, #227-#237) gegen Prod-Commit f3ddaea. Yildiz (Erst-Login Inhaber, Sprachbarriere) · Sommer (externe QMB, 8 Mandanten, kritischer Power-User) · Müller (Inhaber Single→Multi-Upgrade) · Hansen (Verbund-QMB, 5 Standorte; Wiederkehrer aus R7-4).
+
+**HEART-Querschnitt:** happiness/engagement/adoption/retention/task alle Median 3 · NPS-Median 6.0 (Rückgang vom R11-Peak 7.6 → neue Features bringen neue Reibung) · aesthetics 4 · worth_80€ "teilweise"-Median (1× ja, 3× teilweise).
+
+**P0 — Müssen vor weiterer Sales-Aktivierung fallen**
+- ⬜ **MD-Versand: keine Empfänger-Allowlist + keine Two-Step-Confirm** [Hansen, R13-4, `apps/backend/app/api/mappe.py:148-206` + `MappeShareCard.tsx:310-321`, 3/3 Skeptiker bestätigt] — Nur Pydantic-`EmailStr`-Syntax, BG-Versand schluckt Exceptions stumm. Tippfehler in der MD-Adresse → 7 Tage öffentlich abrufbare Patientenmappe via `token_urlsafe(48)`. Art.-9-DSGVO-Risiko (Gesundheitsdaten). → Domain-Allowlist für bekannte MD-/IKK-Domains + Mail-Klick-Bestätigung vor ZIP-Freigabe. **Blocker für Hansens Audit-Termin 15.6.**
+
+**P1 — Trust- und Sales-Hebel**
+- ⬜ **KI-Cache teilt Vorschläge org-übergreifend trotz Einrichtungs-Kontext-Prompt** [Sommer, R13-2, `ki_actions_service.py:137-146, 251-262`, 3/3] — `_gap_signature` hasht nur `item_code|answer_signal|pruefteil`, aber `_user_prompt` injiziert staff.count/functions/leistung/pflegesoftware. Erster Org-Aufruf gewinnt den Cache-Key für alle anderen Orgs desselben Prüfteils. Kein PII-Leck (Allowlist), aber stiller Bruch des UI-Versprechens. → Entweder `facts_ctx`-Hash in `_gap_signature` aufnehmen ODER "EINRICHTUNGS-KONTEXT" aus Prompt streichen.
+- ⬜ **BatchUpload: UI verspricht ZIP, Backend kann es nicht** [Müller, R13-3, `dokumente/page.tsx:452-454, 799-800` + `BatchUpload.tsx:121` + `documents.py:169-216`, 3/3] — Werbe-Strings sagen „als ZIP/Mehrfach-Auswahl hochladen", `accept` enthält kein `.zip`, Backend iteriert nur `list[UploadFile]` ohne `zipfile`-Entpacken. → Quick-Fix: Strings entschärfen. Mittelfristig: Server-seitiges ZIP-Entpacken.
+- ⬜ **Onboarding-Coach: Schritt 4 zeigt Pfeil auf nicht-existentes Element** [Yildiz, R13-1, `OnboardingCoach.tsx:73-79` + `dokumente/page.tsx:509-512`, 3/3] — Coach filtert per `pathname.startsWith("/dokumente")`, aber `MappeShareCard` rendert nur bei `tab==="alle"` UND `role==="inhaber"`; Default-Tab ist `"mappe"`. Tooltip springt zentriert ohne Pointer/Highlight — wirkt kaputt im 90-s-Onboarding. → `showIf` an Tab-State+Rolle koppeln ODER Schritt aus Standard-Flow nehmen.
+- ⬜ **Onboarding-Coach auf Mobile defekt** [Yildiz, R13-1, `OnboardingCoach.tsx:56` + `AppSidebar.tsx:267-276`, 3/3] — `querySelector` trifft den ersten Match (Desktop-Link `hidden lg:flex`), `getBoundingClientRect()` liefert `{0,0,0,0}`. Tooltip+Highlight in linker oberer Ecke ohne Klickfläche → 4 von 5 Onboarding-Schritten auf Mobile kaputt. → Sidebar-Selektoren auf Mobile auto-öffnen ODER Hamburger als Target.
+
+**P2 — UX-/Trust-Politur (Bundle für nächsten Sprint)**
+- ⬜ **Anti-Halluzinations-Guard nur Längen-Check, keine §-Validierung** [Sommer, R13-2, `ki_actions_service.py:295-312`, 3/3 → Konsens P2] — Defense-in-Depth-Lücke, kein konkreter Schadenfall (Maßnahmen sind als KI-Vorschlag gelabelt).
+- ⬜ **Multi-Upgrade ohne Proration-Vorschau** [Müller, R13-3, `BillingSection.tsx:226-249`, 3/3] — Kein `Invoice.create_preview`/`upcoming` vor Klick. Stripe rechnet korrekt nachträglich ab — Trust-Polish, kein Bug.
+- ⬜ **„Überspringen" vs. „Nicht mehr zeigen" visuell identisch + unklar** [Yildiz, R13-1, `OnboardingCoach.tsx:228-233, 325-339`, 3/3 → Konsens P2] — Beide grauer Mini-Link, „Überspringen" persistiert nicht. → primärer/sekundärer Stil + Mini-Tooltip „(zeigen wir beim nächsten Login wieder)".
+- ⬜ **QM-Vokabular ohne Tooltips, obwohl `GLOSSARY`-Infrastruktur existiert** [Yildiz, R13-1, `dokumente/page.tsx:321` + `apps/web/lib/glossary.ts`, 3/3] — Mappe/Slot/Eigendokument/MD-Mappe/QM-Prüfsiegel/Mappen-Soll-Struktur fehlen im Glossar UND auf /dokumente + Coach. → 5 Einträge + 5 Tooltip-Wrappers (deckt R7/R12-Quick-Win mit ab).
+- ⬜ **Tab-Wechsel im BatchUpload verliert ausgewählte Files** [Müller, R13-3, 2/3 → Konsens P2] — Komponente unmountet, `useState<File[]>` weg. `useUnsavedChangesWarning` greift hier nicht (kein Anchor/beforeunload). → State im Parent halten ODER CSS-`hidden` statt unmount.
+- ⬜ **/siegel-Verzeichnis ist live aber leer; Opt-In wirbt mit Sichtbarkeit** [Hansen, R13-4, 2/3 → P2] — Cold-Start-UX-Problem (Default `public_seal_optin=false`); Fallback-Text existiert bereits. → Erste-Welle-Outreach an Bestandskunden.
+- ⬜ **Audit-Log IP/UA persistiert aber nicht im Inhaber-UI exportierbar** [Hansen, R13-4, `mappe.py:294-308`, 3/3 → P2] — Compliance erfüllt, UX-Gap. → Audit-Detail (IP/UA) aufklappbar + CSV-Export.
+- ⬜ **PLZ→Bundesland-Heuristik schluckt Mehrdeutigkeiten** [Hansen, R13-4, `seal_service.py:35-73`, 2/3 → P2] — `"21"`→Hamburg blockt 21339 Lüneburg/Niedersachsen falsch. → 5-stellig oder Disclaimer.
+- ⬜ **Progress-Toast hat `estimatedSeconds=30` hartcodiert + aria-live spammt 1Hz** [Hansen, R13-4, `Toast.tsx:39, 89-91`, 3/3] — Kein „dauert länger"-Fallback. → Dynamische Schätzung + 10-s-aria-Throttle.
+- ⬜ **Effort-Schätzung (gering/mittel/hoch) ohne Personal-Kalibrierung** [Sommer, R13-2, `ki_actions_service.py:201-202`, 2/3 → P2 unteres Ende] — Scheinpräzision-Risiko.
+
+**Adversarial verworfen (Persona behauptet, Skeptiker widerlegen — wichtig fürs Lernen)**
+- 🚫 „Coach + OnboardingCard kämpfen um den Bildschirm (4 CTAs gleichzeitig)" [Yildiz] — Mutual-Exclusive-Design verifiziert: OnboardingCard nur bei `coverage===0 && docs.length===0`, BatchUpload-Auto-Open greift NICHT bei 0% (1-29%), Coach-Backdrop nur ohne Rect.
+- 🚫 „Coach verschwindet bei Pfadwechsel ohne Persistenz" [Yildiz] — `useEffect`-Dependency `activeSteps.length` (Z.170) reklammert `stepIndex` bei jedem Pfadwechsel.
+- 🚫 „Vorlagen-Vorschau nur Seite 1" [Sommer] — Bewusster Single-Page-Teaser VOR Generierung; volle Multi-Page-Ansicht existiert in `DocPreviewModal` NACH Generierung.
+- 🚫 „MEDIFOX-Vendor-Import ohne UI" [Hansen] — Persona hat `StammdatenImportSection` in `konto/page.tsx:685ff` mit Vendor-Dropdown + Preview übersehen. (Wichtige Lehre: nächste Runden müssen `konto/page.tsx` als ganze Seite laden, nicht nur grep'en.)
+- 🚫 „Idempotenter Upgrade-Pfad gibt falsches Feedback" [Müller] — Nach `changed:false` lädt `BillingSection.tsx:91-92` `/api/billing/status` neu und blendet Button via `is_multi`-Check aus.
+
+**Positives Querschnitt (4/4 bestätigen)**
+- ✅ **PII-Allowlist + Graceful Degradation der KI-Maßnahmen** (`ki_actions_service.py:65-73, 458-466`) — keine Klarnamen im Prompt, sauberer Fallback ohne API-Key. Datenschutz-Argumentation gegenüber GF und Aufsicht damit führbar.
+- ✅ **MD-Versand-Mechanik ist 2026er-Hygiene** — 7-Tage-TTL, `secrets.token_urlsafe(48)`, RFC-korrektes 410 Gone bei Revoke, `require_role("inhaber")`, Audit mit IP/UA persistiert. (Nur Empfänger-Verifikation fehlt → P0.)
+- ✅ **Self-Serve-Upgrade-Mechanik + Webhook-Idempotenz** — `/api/billing/change-plan` via `Subscription.modify` ersetzt das Single-Abo direkt; `_claim_event` UNIQUE-Constraint + IntegrityError-Race-Schutz.
+- ✅ **/siegel-SEO-Hygiene** — canonical pro Filter, JSON-LD ItemList, GET-Form ohne JS, `robots: index`, UWG-konservatives Wording; CSV mit UTF-8-BOM für Excel-Umlaute.
+- ✅ **OnboardingCard mit drei klaren Wegen** + `data-coach`-Attribute statt CSS-Selektor-Bingo — refactoring-resistent.
