@@ -95,3 +95,38 @@ def test_opt_out_skips_org(db_session, monkeypatch):
     res = fs.run_funnel(db_session)
     assert res["sent"] == 0
     assert calls == []
+
+
+def test_failing_org_does_not_kill_funnel_for_others(db_session, monkeypatch):
+    """Pro-Org try/except: eine kaputte Org darf den Lauf nicht abbrechen."""
+    _enable_email(monkeypatch)
+    subjects: list[str] = []
+    monkeypatch.setattr(
+        fs.email_service, "send_lifecycle",
+        lambda **k: subjects.append(k["subject"]) or True,
+    )
+
+    org_bad = _org(db_session, name="Pflege Bad")
+    # Zweite Org darf identische Mail tragen — UNIQUE ist (org_id, email).
+    org_good = _org(db_session, name="Pflege Good")
+
+    # _ctx wirft nur für org_bad eine Exception → simuliert kaputte Daten/Antwort.
+    original_ctx = fs._ctx
+
+    def boom_ctx(db, org, today):
+        if org.id == org_bad.id:
+            raise RuntimeError("simulierte fehlende Org-Antwort")
+        return original_ctx(db, org, today)
+
+    monkeypatch.setattr(fs, "_ctx", boom_ctx)
+
+    res = fs.run_funnel(db_session)
+
+    # Der Lauf ist nicht gecrasht und hat ok+errors korrekt gezählt.
+    assert res["errors"] == 1
+    assert res["ok"] == 1
+    assert res["orgs"] == 2
+    # Die gesunde Org hat ihre Welcome-Mail trotzdem bekommen.
+    assert any("Willkommen" in s for s in subjects)
+    # Durations pro Org wurden erfasst.
+    assert len(res["durations"]) == 2

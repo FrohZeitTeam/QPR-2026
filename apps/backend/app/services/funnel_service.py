@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import logging
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Callable
@@ -33,6 +34,28 @@ from app.models.user import User
 from app.services import email_service
 
 logger = logging.getLogger("app.funnel")
+
+# Optionaler Sentry-Hook: nur melden, wenn das SDK initialisiert ist.
+try:  # pragma: no cover - reine Import-Resilienz
+    import sentry_sdk  # type: ignore
+except Exception:  # noqa: BLE001
+    sentry_sdk = None  # type: ignore
+
+
+def _report_org_error(org_id: int, scope: str, exc: BaseException) -> None:
+    """Loggt Fehler pro Org und meldet — falls verfügbar — an Sentry.
+
+    Wir wollen unter keinen Umständen, dass eine kaputte Org den ganzen
+    Cron-Lauf killt; deshalb wird hier defensiv geschluckt und protokolliert.
+    """
+    logger.exception(
+        "%s_failed", scope, extra={"org_id": org_id, "error": str(exc)}
+    )
+    if sentry_sdk is not None:
+        try:  # pragma: no cover - reine Telemetrie
+            sentry_sdk.capture_exception(exc)
+        except Exception:  # noqa: BLE001
+            pass
 
 _PAID_TIERS = {"basis", "pro", "integration"}
 
@@ -226,12 +249,18 @@ def send_welcome(db: Session, org: Organization, inhaber: User) -> None:
 
 
 def run_funnel(db: Session, *, now: datetime | None = None) -> dict:
-    """Wertet die Sequenz für alle Orgs aus und versendet fällige Schritte."""
+    """Wertet die Sequenz für alle Orgs aus und versendet fällige Schritte.
+
+    Die Pro-Org-Schleife ist durch try/except abgeschirmt: eine einzelne
+    fehlerhafte Org kann den Cron-Lauf nicht mehr abbrechen, alle Folge-Orgs
+    werden weiter bedient. Fehlerstatistik (errors, durations) wandert in das
+    Result-Dict für den Cron-Summary.
+    """
     today = (now or datetime.utcnow()).date()
     links = _links()
     if not links["base"]:
         logger.warning("funnel_skipped_no_frontend_url")
-        return {"sent": 0, "orgs": 0}
+        return {"sent": 0, "orgs": 0, "ok": 0, "errors": 0, "durations": []}
 
     orgs = (
         db.query(Organization)
@@ -241,15 +270,38 @@ def run_funnel(db: Session, *, now: datetime | None = None) -> dict:
         .all()
     )
     sent = 0
+    ok = 0
+    errors = 0
+    durations: list[float] = []
     for org in orgs:
-        recipient = _inhaber(db, org.id)
-        if recipient is None:
-            continue
-        done = _already(db, org.id)
-        ctx = _ctx(db, org, today)
-        for step in STEPS:
-            if step.key in done:
+        t0 = time.monotonic()
+        try:
+            recipient = _inhaber(db, org.id)
+            if recipient is None:
+                ok += 1
                 continue
-            if step.due(ctx) and _send_step(db, org, recipient, step, links):
-                sent += 1
-    return {"sent": sent, "orgs": len(orgs)}
+            done = _already(db, org.id)
+            ctx = _ctx(db, org, today)
+            for step in STEPS:
+                if step.key in done:
+                    continue
+                if step.due(ctx) and _send_step(db, org, recipient, step, links):
+                    sent += 1
+            ok += 1
+        except Exception as exc:  # noqa: BLE001 - bewusst breit, Cron darf nicht sterben
+            errors += 1
+            _report_org_error(org.id, "funnel", exc)
+            # Transaktion sauber zurückrollen, damit der nächste Org-Loop frisch arbeitet.
+            try:
+                db.rollback()
+            except Exception:  # noqa: BLE001
+                pass
+        finally:
+            durations.append(round(time.monotonic() - t0, 4))
+    return {
+        "sent": sent,
+        "orgs": len(orgs),
+        "ok": ok,
+        "errors": errors,
+        "durations": durations,
+    }

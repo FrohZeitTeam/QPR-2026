@@ -16,6 +16,8 @@ Rückgabe: {"expired": n, "reminders": m}
 
 from __future__ import annotations
 
+import logging
+import time
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -28,6 +30,27 @@ from app.models.document import Document
 from app.models.organization import Organization
 from app.models.user import User
 from app.services import audit_service, email_service
+
+logger = logging.getLogger("app.expiry")
+
+# Optionaler Sentry-Hook: nur melden, wenn das SDK initialisiert ist.
+try:  # pragma: no cover - reine Import-Resilienz
+    import sentry_sdk  # type: ignore
+except Exception:  # noqa: BLE001
+    sentry_sdk = None  # type: ignore
+
+
+def _report_org_error(org_id: int, scope: str, exc: BaseException) -> None:
+    """Pro-Org-Fehler protokollieren — einzelne kaputte Org darf den Lauf nicht killen."""
+    logger.exception(
+        "%s_failed", scope, extra={"org_id": org_id, "error": str(exc)}
+    )
+    if sentry_sdk is not None:
+        try:  # pragma: no cover - reine Telemetrie
+            sentry_sdk.capture_exception(exc)
+        except Exception:  # noqa: BLE001
+            pass
+
 
 _REMINDER_WINDOWS = (30, 14, 7)
 
@@ -79,7 +102,12 @@ def _already_reminded(db: Session, doc_id: int, window: int) -> bool:
     return any((a.payload_json or {}).get("window") == window for a in rows)
 
 
-def _collect_reminders(db: Session, today) -> int:
+def _collect_reminders(db: Session, today) -> tuple[int, int, int, list[float]]:
+    """Sammelt + versendet Reminder pro Org.
+
+    Returns (sent_count, ok_orgs, error_orgs, durations).
+    Pro-Org try/except: eine kaputte Org darf den Lauf nicht killen.
+    """
     # 1) Fällige (doc, window) sammeln, gruppiert nach Org.
     due_by_org: dict[int, list[tuple[Document, int]]] = {}
     for window in _REMINDER_WINDOWS:
@@ -101,47 +129,68 @@ def _collect_reminders(db: Session, today) -> int:
     # 2) Pro Org eine Sammel-Mail an Inhaber/QMB; bei Erfolg (oder ohne SMTP)
     #    die Reminder im Audit vermerken (Idempotenz). Versand-Fehler → nicht
     #    vermerken, damit der nächste Lauf erneut versucht.
-    base = settings.frontend_base_url.rstrip("/")
+    base = settings.frontend_base_url.rstrip("/") if settings.frontend_base_url else ""
     sent = 0
+    ok = 0
+    errors = 0
+    durations: list[float] = []
     for org_id, items in due_by_org.items():
-        delivered = False
-        if settings.email_enabled:
-            org = db.get(Organization, org_id)
-            recipients = _recipients(db, org_id)
-            if recipients:
-                delivered = email_service.send_expiry_digest(
-                    to=recipients,
-                    org_name=(org.name if org else "Ihrer Organisation"),
-                    docs_url=f"{base}/dokumente" if base else "",
-                    items=[
-                        {
-                            "title": d.title,
-                            "doc_type": d.doc_type,
-                            "window": w,
-                            "review_date": d.review_date.isoformat() if d.review_date else "",
-                        }
-                        for d, w in items
-                    ],
-                )
+        t0 = time.monotonic()
+        try:
+            delivered = False
+            if settings.email_enabled:
+                org = db.get(Organization, org_id)
+                recipients = _recipients(db, org_id)
+                if recipients:
+                    delivered = email_service.send_expiry_digest(
+                        to=recipients,
+                        org_name=(org.name if org else "Ihrer Organisation"),
+                        docs_url=f"{base}/dokumente" if base else "",
+                        items=[
+                            {
+                                "title": d.title,
+                                "doc_type": d.doc_type,
+                                "window": w,
+                                "review_date": d.review_date.isoformat() if d.review_date else "",
+                            }
+                            for d, w in items
+                        ],
+                    )
 
-        if delivered or not settings.email_enabled:
-            for d, window in items:
-                audit_service.log(
-                    db,
-                    user_id=d.responsible_user_id,
-                    org_id=d.org_id,
-                    action="document.reminder_sent",
-                    entity_type="document",
-                    entity_id=d.id,
-                    payload={"doc_id": d.id, "doc_type": d.doc_type, "qb_key": d.qb_key, "window": window},
-                )
-                sent += 1
-            db.commit()
-    return sent
+            if delivered or not settings.email_enabled:
+                for d, window in items:
+                    audit_service.log(
+                        db,
+                        user_id=d.responsible_user_id,
+                        org_id=d.org_id,
+                        action="document.reminder_sent",
+                        entity_type="document",
+                        entity_id=d.id,
+                        payload={"doc_id": d.id, "doc_type": d.doc_type, "qb_key": d.qb_key, "window": window},
+                    )
+                    sent += 1
+                db.commit()
+            ok += 1
+        except Exception as exc:  # noqa: BLE001 - bewusst breit, Cron darf nicht sterben
+            errors += 1
+            _report_org_error(org_id, "expiry_reminder", exc)
+            try:
+                db.rollback()
+            except Exception:  # noqa: BLE001
+                pass
+        finally:
+            durations.append(round(time.monotonic() - t0, 4))
+    return sent, ok, errors, durations
 
 
 def run_expiry(db: Session, *, now: datetime | None = None) -> dict[str, Any]:
     today = (now or datetime.utcnow()).date()
     expired = _auto_expire(db, today)        # zuerst ablaufen lassen
-    reminders = _collect_reminders(db, today)
-    return {"expired": expired, "reminders": reminders}
+    reminders, ok, errors, durations = _collect_reminders(db, today)
+    return {
+        "expired": expired,
+        "reminders": reminders,
+        "ok": ok,
+        "errors": errors,
+        "durations": durations,
+    }

@@ -14,6 +14,7 @@ SMTP-neutral: ohne SMTP wird nur geloggt, der digest_log trotzdem geschrieben.
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Any, Callable
@@ -30,6 +31,24 @@ from app.models.user import User
 from app.services import audit_service, cockpit_service, email_service
 
 logger = logging.getLogger("app.digest")
+
+# Optionaler Sentry-Hook: nur melden, wenn das SDK initialisiert ist.
+try:  # pragma: no cover - reine Import-Resilienz
+    import sentry_sdk  # type: ignore
+except Exception:  # noqa: BLE001
+    sentry_sdk = None  # type: ignore
+
+
+def _report_org_error(org_id: int, scope: str, exc: BaseException) -> None:
+    """Pro-Org-Fehler protokollieren — kaputte Org darf den Lauf nicht killen."""
+    logger.exception(
+        "%s_failed", scope, extra={"org_id": org_id, "error": str(exc)}
+    )
+    if sentry_sdk is not None:
+        try:  # pragma: no cover - reine Telemetrie
+            sentry_sdk.capture_exception(exc)
+        except Exception:  # noqa: BLE001
+            pass
 
 # ─── Schwellwerte (fachlich kommentiert) ──────────────────────────────────────
 
@@ -543,82 +562,97 @@ def run_digests(db: Session, *, now: datetime | None = None) -> dict[str, Any]:
     sent = 0
     skipped = 0
     logged_only = 0
+    ok = 0
+    errors = 0
+    durations: list[float] = []
 
     for org in orgs:
-        for job in JOBS:
-            sub = _subscription(db, org.id, job.kind)
+        t0 = time.monotonic()
+        try:
+            for job in JOBS:
+                sub = _subscription(db, org.id, job.kind)
 
-            # 1) Abo aktiv? (fehlende Zeile = Default-an)
-            if sub is not None and not sub.enabled:
-                continue
+                # 1) Abo aktiv? (fehlende Zeile = Default-an)
+                if sub is not None and not sub.enabled:
+                    continue
 
-            # 2) Fällig heute?
-            if not job.due(today, sub):
-                continue
+                # 2) Fällig heute?
+                if not job.due(today, sub):
+                    continue
 
-            period_key = job.period(today)
+                period_key = job.period(today)
 
-            # 3) Schon versendet diese Periode?
-            if _already_sent(db, org.id, job.kind, period_key):
-                skipped += 1
-                continue
+                # 3) Schon versendet diese Periode?
+                if _already_sent(db, org.id, job.kind, period_key):
+                    skipped += 1
+                    continue
 
-            # 4) Aggregat berechnen
+                # 4) Aggregat berechnen
+                try:
+                    payload = job.build(db, org, today)
+                except Exception as exc:  # noqa: BLE001
+                    logger.error(
+                        "digest_build_failed",
+                        extra={"org_id": org.id, "kind": job.kind, "error": str(exc)},
+                    )
+                    continue
+
+                # 5) Leer-Logik: send_empty=False → nur loggen, nicht senden
+                if payload.item_count == 0 and not job.send_empty:
+                    _mark_sent(db, org.id, job.kind, period_key, [], 0, False)
+                    logged_only += 1
+                    continue
+
+                # 6) Empfänger ermitteln
+                roles_csv = (sub.recipients_role if sub else "inhaber,qmb")
+                roles = [r.strip() for r in roles_csv.split(",") if r.strip()]
+                recipients = recipients_for(db, org.id, roles)
+
+                if not recipients:
+                    logger.warning(
+                        "digest_no_recipients",
+                        extra={"org_id": org.id, "kind": job.kind},
+                    )
+                    continue
+
+                # 7) Unsubscribe-URL (Wiederverwendung von funnel_service-Token)
+                from app.services.funnel_service import make_unsubscribe_token
+                token = make_unsubscribe_token(org.id)
+                unsub_url = f"{base}/api/digest/unsubscribe?token={token}&kind={job.kind}"
+
+                # 8) Versand
+                try:
+                    delivered = _send_digest(org, payload, recipients, unsub_url, job)
+                except Exception as exc:  # noqa: BLE001
+                    logger.error(
+                        "digest_send_failed",
+                        extra={"org_id": org.id, "kind": job.kind, "error": str(exc)},
+                    )
+                    continue
+
+                # 9) Idempotenz: nur markieren wenn delivered oder kein SMTP
+                if delivered or not settings.email_enabled:
+                    _mark_sent(
+                        db,
+                        org.id,
+                        job.kind,
+                        period_key,
+                        recipients,
+                        payload.item_count,
+                        delivered,
+                    )
+                    sent += 1
+                # Bei Versandfehler NICHT markieren → nächster Lauf versucht erneut
+            ok += 1
+        except Exception as exc:  # noqa: BLE001 - äußere Sicherung: Org darf nicht den Lauf killen
+            errors += 1
+            _report_org_error(org.id, "digest", exc)
             try:
-                payload = job.build(db, org, today)
-            except Exception as exc:  # noqa: BLE001
-                logger.error(
-                    "digest_build_failed",
-                    extra={"org_id": org.id, "kind": job.kind, "error": str(exc)},
-                )
-                continue
-
-            # 5) Leer-Logik: send_empty=False → nur loggen, nicht senden
-            if payload.item_count == 0 and not job.send_empty:
-                _mark_sent(db, org.id, job.kind, period_key, [], 0, False)
-                logged_only += 1
-                continue
-
-            # 6) Empfänger ermitteln
-            roles_csv = (sub.recipients_role if sub else "inhaber,qmb")
-            roles = [r.strip() for r in roles_csv.split(",") if r.strip()]
-            recipients = recipients_for(db, org.id, roles)
-
-            if not recipients:
-                logger.warning(
-                    "digest_no_recipients",
-                    extra={"org_id": org.id, "kind": job.kind},
-                )
-                continue
-
-            # 7) Unsubscribe-URL (Wiederverwendung von funnel_service-Token)
-            from app.services.funnel_service import make_unsubscribe_token
-            token = make_unsubscribe_token(org.id)
-            unsub_url = f"{base}/api/digest/unsubscribe?token={token}&kind={job.kind}"
-
-            # 8) Versand
-            try:
-                delivered = _send_digest(org, payload, recipients, unsub_url, job)
-            except Exception as exc:  # noqa: BLE001
-                logger.error(
-                    "digest_send_failed",
-                    extra={"org_id": org.id, "kind": job.kind, "error": str(exc)},
-                )
-                continue
-
-            # 9) Idempotenz: nur markieren wenn delivered oder kein SMTP
-            if delivered or not settings.email_enabled:
-                _mark_sent(
-                    db,
-                    org.id,
-                    job.kind,
-                    period_key,
-                    recipients,
-                    payload.item_count,
-                    delivered,
-                )
-                sent += 1
-            # Bei Versandfehler NICHT markieren → nächster Lauf versucht erneut
+                db.rollback()
+            except Exception:  # noqa: BLE001
+                pass
+        finally:
+            durations.append(round(time.monotonic() - t0, 4))
 
     return {
         "today": today.isoformat(),
@@ -626,6 +660,9 @@ def run_digests(db: Session, *, now: datetime | None = None) -> dict[str, Any]:
         "sent": sent,
         "logged_only": logged_only,
         "skipped_idempotent": skipped,
+        "ok": ok,
+        "errors": errors,
+        "durations": durations,
     }
 
 
