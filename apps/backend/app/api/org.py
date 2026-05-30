@@ -302,28 +302,57 @@ async def upload_org_logo(
     ctx: CurrentContext = Depends(require_role("inhaber")),
     db: Session = Depends(get_db),
 ):
+    """Lädt das Org-Logo hoch und speichert es als ``data:``-URL.
+
+    Sicherheits-Hardening (Issue be-sec-01):
+    * Der vom Client gemeldete ``content_type`` wird IGNORIERT — entscheidend ist
+      ausschließlich der echte Inhaltstyp (Magic-Bytes via libmagic / Header-Check).
+    * SVGs werden mit ``defusedxml`` geparst und gegen eine konservative
+      Tag-/Attribut-Whitelist gefiltert. Verbotene Tags wie ``<script>``,
+      ``<foreignObject>``, ``<iframe>``, ``<image href="…">`` sowie
+      Event-Handler (``onload`` & Co.) werden vor dem Einbetten entfernt.
+    * Externe URL-Referenzen (``xlink:href``, ``href``) sind nur als reine
+      Fragment-Anker (``#id``) erlaubt — schließt SSRF/Tracking-Pixel aus.
+    """
     import base64
 
-    content_type = (file.content_type or "").lower()
-    if content_type not in _LOGO_TYPES:
-        raise HTTPException(
-            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-            detail="Nur PNG, JPEG oder SVG erlaubt.",
-        )
+    from app.services.logo_sanitizer import sanitize_logo
+
+    # 1) Roh-Bytes lesen + Größen-Gate (vor Magic/Parse, um DoS klein zu halten).
     raw = await file.read()
     if len(raw) > _LOGO_MAX_BYTES:
         raise HTTPException(
             status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
             detail="Logo zu groß (max. 1,5 MB).",
         )
-    b64 = base64.b64encode(raw).decode("ascii")
+
+    # 2) Magic-Bytes-Erkennung + ggf. SVG-Sanitisierung.
+    # ValueError → echte Erkennungs-/Filter-Fehler (Client-Inhalt nicht akzeptabel).
+    try:
+        real_mime, payload = sanitize_logo(raw)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Logo abgelehnt: {exc}",
+        ) from exc
+
+    # Doppelte Absicherung: Sanitizer darf NUR die erlaubten MIMEs zurückgeben.
+    if real_mime not in _LOGO_TYPES:  # pragma: no cover — defense in depth
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail="Nur PNG, JPEG oder SVG erlaubt.",
+        )
+
+    # 3) Speichern als data:-URL (base64) — gefilterter Payload!
+    b64 = base64.b64encode(payload).decode("ascii")
     org = org_service.get_org(db, ctx.org_id)
-    org.logo_data_url = f"data:{content_type};base64,{b64}"
+    org.logo_data_url = f"data:{real_mime};base64,{b64}"
     db.commit()
     db.refresh(org)
     audit_service.log(
         db, user_id=ctx.user.id, org_id=ctx.org_id, action="org.logo.upload",
         entity_type="organization", entity_id=org.id,
+        payload={"mime": real_mime, "bytes": len(payload)},
     )
     return _org_response(org, db)
 

@@ -1196,6 +1196,64 @@ body::before {{
 """
 
 
+def _safe_url_fetcher(url: str):
+    """Custom ``url_fetcher`` für WeasyPrint (SSRF-Hardening, Issue be-sec-01).
+
+    WeasyPrints Default-Fetcher folgt ALLEN URL-Schemata, die ``urllib`` kennt
+    — auch ``http://``, ``https://`` und ``file:///etc/passwd``. Über einen
+    präparierten Template-Pfad oder ein per Konfiguration eingeschleustes
+    Logo könnte ein Angreifer interne URLs probieren (SSRF) oder lokale
+    Dateien einlesen.
+
+    Wir erlauben nur:
+
+    * ``data:`` — base64-eingebettete Bilder/Fonts (z. B. das Org-Logo).
+    * ``file://`` unterhalb von :data:`_TEMPLATES_DIR` — unsere eigenen
+      Templates/Assets, die WeasyPrint via ``base_url`` lädt.
+
+    Alles andere → :class:`PermissionError`, der WeasyPrint als
+    "Ressource nicht ladbar" interpretiert (Fallback: leeres Bild). So
+    bleibt die PDF-Generierung robust, ohne unkontrolliert Netzwerk-Verkehr
+    auszulösen.
+    """
+    # Lazy-Import: WeasyPrint ist optional installiert/loadbar.
+    from urllib.parse import unquote, urlparse
+
+    from weasyprint.urls import default_url_fetcher  # type: ignore[import-not-found]
+
+    parsed = urlparse(url)
+    scheme = parsed.scheme.lower()
+
+    if scheme == "data":
+        # data:-URLs sind selbstenthalten — kein Netzwerk, kein FS-Zugriff.
+        return default_url_fetcher(url)
+
+    if scheme == "file":
+        # Pfad auf den absoluten, aufgelösten Templates-Ordner einschränken.
+        # `path` von file:// ist URL-encoded; daher unquote vor resolve().
+        from pathlib import Path
+
+        try:
+            target = Path(unquote(parsed.path)).resolve()
+            templates_root = _TEMPLATES_DIR.resolve()
+        except (OSError, ValueError) as exc:
+            raise PermissionError(
+                f"file://-URL kann nicht aufgelöst werden: {url}"
+            ) from exc
+        try:
+            target.relative_to(templates_root)
+        except ValueError as exc:
+            raise PermissionError(
+                f"file://-Zugriff außerhalb des Templates-Ordners blockiert: {url}"
+            ) from exc
+        return default_url_fetcher(url)
+
+    # Alles andere (http, https, ftp, gopher, …) → hart blocken.
+    raise PermissionError(
+        f"URL-Schema '{scheme or '<leer>'}' in PDF-Render nicht erlaubt: {url}"
+    )
+
+
 def build_html(tdef: TemplateDef, context: dict) -> str:
     """Rendert die Jinja2-Vorlage zu einem HTML-String."""
     return _env.get_template(tdef.template).render(**context)
@@ -1226,7 +1284,11 @@ def render_pdf(tdef: TemplateDef, context: dict, *, watermark: bool = False) -> 
             detail="PDF-Engine nicht verfügbar (WeasyPrint-Systembibliotheken fehlen).",
         ) from exc
 
-    pdf_bytes = HTML(string=html, base_url=str(_TEMPLATES_DIR)).write_pdf()
+    pdf_bytes = HTML(
+        string=html,
+        base_url=str(_TEMPLATES_DIR),
+        url_fetcher=_safe_url_fetcher,
+    ).write_pdf()
 
     if watermark:
         pdf_bytes = _apply_copy_protection(pdf_bytes)

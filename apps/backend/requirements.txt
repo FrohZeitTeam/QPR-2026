@@ -16,6 +16,10 @@ passlib==1.7.4
 bcrypt==4.0.1
 email-validator==2.3.0
 defusedxml==0.7.1
+# Magic-Bytes-Erkennung für Logo-Upload (Issue be-sec-01): Client-content_type
+# ist nicht vertrauenswürdig — wir prüfen den echten Inhaltstyp anhand der
+# ersten Bytes (Hardening gegen XSS via getarnte SVGs).
+python-magic==0.4.27
 
 # Resilience / Observability
 structlog==24.4.0
