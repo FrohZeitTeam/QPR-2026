@@ -6,6 +6,7 @@ import type { Document, GeneratorTemplate, Org } from "@/lib/types";
 import { QbBadge } from "./QbBadge";
 import { ClassificationBadge } from "./ClassificationBadge";
 import { DOC_TYPE_LABELS } from "./constants";
+import { TemplatePreviewModal } from "./TemplatePreviewModal";
 import { friendlyGeneratorError } from "@/lib/generator-labels";
 import { hasCapability } from "@/lib/capabilities";
 import { UpgradeHint } from "@/components/ui/UpgradeHint";
@@ -116,6 +117,8 @@ function TemplateCard({ template, onGenerated }: TemplateCardProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  // Issue #233 — Vorab-Vorschau-Modal (lazy: PNG wird erst beim Öffnen geholt).
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   const hasExtraFields = template.extra_fields.length > 0;
   const docTypeLabel = DOC_TYPE_LABELS[template.doc_type] ?? template.doc_type;
@@ -155,6 +158,19 @@ function TemplateCard({ template, onGenerated }: TemplateCardProps) {
           {template.description && (
             <p className="text-xs text-gray-500 mt-1 line-clamp-2">{template.description}</p>
           )}
+          {/* Issue #233 — Vorab-Vorschau senkt Klick-Risiko vor dem Generieren. */}
+          <button
+            type="button"
+            onClick={() => setPreviewOpen(true)}
+            className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-petrol-700 hover:text-petrol-900 hover:underline focus:outline-none focus:ring-2 focus:ring-petrol-400/40 rounded-sm"
+            aria-label={`Vorschau ansehen: ${template.title}`}
+          >
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Vorschau ansehen
+          </button>
         </div>
 
         {/* Action button */}
@@ -195,6 +211,15 @@ function TemplateCard({ template, onGenerated }: TemplateCardProps) {
       {/* Expandable extra-fields form */}
       {hasExtraFields && expanded && (
         <ExtraFieldsForm template={template} onGenerated={() => { onGenerated(); setExpanded(false); }} />
+      )}
+
+      {/* Vorab-Vorschau-Modal (Issue #233) — lazy mount, PNG erst on demand. */}
+      {previewOpen && (
+        <TemplatePreviewModal
+          templateId={template.id}
+          templateTitle={template.title}
+          onClose={() => setPreviewOpen(false)}
+        />
       )}
     </div>
   );

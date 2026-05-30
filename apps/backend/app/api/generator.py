@@ -6,15 +6,17 @@ sie in der Prüfungsmappe ab (optional als Nachweis an einer Readiness-Antwort).
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context, require_usable_org
 from app.core.rate_limit import limiter
 from app.db.session import get_db
+from app.repositories.organization_repository import get_organization_with_staff
 from app.schemas.document import DocumentResponse
 from app.schemas.generator import GenerateRequest, GeneratorTemplateResponse, GeneratorVariantInfo
-from app.services import document_generator
+from app.services import document_generator, preview_cache
 
 router = APIRouter(prefix="/api/generator", tags=["generator"])
 
@@ -88,6 +90,76 @@ def list_generator_templates(
         )
         for t in templates
     ]
+
+
+@router.get("/templates/{template_id}/preview")
+def get_template_preview(
+    template_id: str,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Vorab-Vorschau einer Vorlage als PNG (erste Seite, Demo-Render).
+
+    Issue #233 — der Nutzer sieht VOR dem Generieren, was rauskommt. Damit das
+    Klick-Risiko sinkt und Vertrauen entsteht, rendert dieser Endpoint die
+    Vorlage on-demand mit den Org-Stammdaten (ohne Extra-Felder) und liefert
+    die ERSTE Seite als PNG mit eingebranntem Demo-Wasserzeichen zurück.
+
+    Best-effort: schlägt der WeasyPrint-/PyMuPDF-Render fehl, antwortet der
+    Endpoint mit 503 + JSON — das Frontend zeigt dann den freundlichen
+    Fallback-Hinweis im Modal. Kein Exception-Stacktrace nach außen.
+
+    Caching: org_id × template_id, LRU+TTL via preview_cache. Der Render ist
+    teuer (WeasyPrint → PDF → PyMuPDF → PNG), die Vorschau ist read-only und
+    je Org/Template stabil — Cache-Hit ist hier deutlich häufiger als Miss.
+    """
+    tdef = document_generator.get_template(template_id)
+    if tdef is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vorlage nicht gefunden.",
+        )
+
+    # Prüfteil-Gate (1a vs. 1b) — verhindert, dass eine 1b-Org eine 1a-only-
+    # Vorlage vorab anschaut, die sie ohnehin nicht erzeugen darf.
+    org = get_organization_with_staff(db, ctx.org_id)
+    pruefteil = org.pruefteil if org else None
+    if not document_generator._template_for_pruefteil(tdef, pruefteil):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vorlage für diesen Prüfteil nicht verfügbar.",
+        )
+
+    cached = preview_cache.get_template_preview(ctx.org_id, template_id)
+    if cached is not None:
+        png_bytes = cached
+        cache_status = "HIT"
+    else:
+        try:
+            context = document_generator._build_context(org, tdef, extra=None)
+            png_bytes = document_generator.render_preview_page_png(
+                tdef, context, page_index=0
+            )
+        except HTTPException:
+            raise
+        except Exception:
+            # Best-effort: KEIN 500 nach außen — Modal zeigt freundlichen Hinweis.
+            # 503 = "gerade nicht verfügbar", siehe Frontend-Fallback.
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Vorschau gerade nicht verfügbar.",
+            )
+        preview_cache.put_template_preview(ctx.org_id, template_id, png_bytes)
+        cache_status = "MISS"
+
+    headers = {
+        "Content-Disposition": "inline",
+        # Wie bei der Doku-Vorschau: KEIN Browser-/Proxy-Cache (Watermark, Auth).
+        "Cache-Control": "no-store",
+        "Content-Length": str(len(png_bytes)),
+        "X-Preview-Cache": cache_status,
+    }
+    return Response(content=png_bytes, media_type="image/png", headers=headers)
 
 
 @router.post("/generate", response_model=DocumentResponse, status_code=status.HTTP_201_CREATED)

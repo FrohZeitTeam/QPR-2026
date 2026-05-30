@@ -115,12 +115,60 @@ def invalidate(doc_id: int) -> int:
 
 
 def clear() -> None:
-    """Vollständiger Reset — vor allem für Tests gedacht."""
+    """Vollständiger Reset — vor allem für Tests gedacht. Setzt BEIDE Stores
+    (Dokument-Vorschau + Template-Vorschau, Issue #233) zurück, damit Tests
+    nicht unbeabsichtigt Einträge aus dem jeweils anderen Cache sehen."""
     with _lock:
         _store.clear()
+        _tpl_store.clear()
 
 
 def size() -> int:
     """Aktuelle Eintragsanzahl — für Tests/Monitoring."""
     with _lock:
         return len(_store)
+
+
+# ─── Template-Vorschau (Issue #233) ───────────────────────────────────────────
+#
+# Für die Vorab-Vorschau im Generator-Panel haben wir noch kein Document — nur
+# (org_id, template_id) und einen Demo-Render der ersten Seite. Damit das in
+# den gleichen LRU+TTL-Store passt, halten wir einen eigenen, parallelen Store
+# (gleiche Schranken, gleiches Lock). Dadurch interferiert die Template-Vorschau
+# nicht mit der Dokument-Vorschau (Issue #238) — beide bleiben unabhängig
+# invalidierbar.
+
+_tpl_store: OrderedDict[tuple[int, str], tuple[float, bytes]] = OrderedDict()
+
+
+def get_template_preview(org_id: int, template_id: str) -> bytes | None:
+    """Liefert gecachtes Template-Preview-PNG oder None. Aktualisiert LRU-Position."""
+    key = (org_id, template_id)
+    now = time.monotonic()
+    with _lock:
+        entry = _tpl_store.get(key)
+        if entry is None:
+            return None
+        ts, data = entry
+        if now - ts > _TTL_SECONDS:
+            _tpl_store.pop(key, None)
+            return None
+        _tpl_store.move_to_end(key)
+        return data
+
+
+def put_template_preview(org_id: int, template_id: str, data: bytes) -> None:
+    """Legt Template-Preview-PNG im Cache ab. Evictet ältesten Eintrag bei Überlauf."""
+    key = (org_id, template_id)
+    now = time.monotonic()
+    with _lock:
+        _tpl_store[key] = (now, data)
+        _tpl_store.move_to_end(key)
+        while len(_tpl_store) > _MAX_ENTRIES:
+            _tpl_store.popitem(last=False)
+
+
+def clear_template_previews() -> None:
+    """Vollständiger Reset des Template-Preview-Stores — für Tests."""
+    with _lock:
+        _tpl_store.clear()
