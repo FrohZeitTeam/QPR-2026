@@ -7,6 +7,7 @@ import { DocRow } from "@/components/documents/DocRow";
 import { GeneratorPanel } from "@/components/documents/GeneratorPanel";
 import { CoverageHeader } from "@/components/documents/CoverageHeader";
 import { SlotMatrix } from "@/components/documents/SlotMatrix";
+import { BatchUpload } from "@/components/documents/BatchUpload";
 import { DOC_TYPE_OPTIONS, QB_OPTIONS } from "@/components/documents/constants";
 import { PageHeader, Button, Alert, Spinner, EmptyState, Card, controlClass } from "@/components/ui";
 import { EmailVerifyBanner } from "@/components/ui/EmailVerifyBanner";
@@ -85,6 +86,17 @@ export default function DokumentePage() {
 
   // Ziel-Slot für „Lücke anspringen" (öffnet den Akkordeon-Bereich + scrollt)
   const [focusSlot, setFocusSlot] = useState<string | null>(null);
+
+  // ── Batch-Upload (Altbestand) — aufklappbare Card + Page-weite Zusammenfassung
+  // Default offen=null → wird nach erstem Coverage-Load anhand der Heuristik
+  // gesetzt (auto-collapse bei 0 % oder 100 %, offen bei < 30 %).
+  const [batchOpen, setBatchOpen] = useState<boolean | null>(null);
+  const [batchUserToggled, setBatchUserToggled] = useState(false);
+  const [batchSummary, setBatchSummary] = useState<{
+    created: number;
+    total: number;
+    unassigned: number;
+  } | null>(null);
 
   // ── Load org ─────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -240,6 +252,38 @@ export default function DokumentePage() {
   const inProgress = useMemo(() => deriveInProgress(slots), [slots]);
   const isDemo = resolveIsDemo(org);
 
+  // Auto-Collapse-Heuristik für die Batch-Card:
+  //  • < 30 % Mappen-Coverage → Onboarding-Fall mit Altbestand → aufgeklappt
+  //  • 0 % (komplett leer) oder 100 % (vollständig) → eingeklappt
+  //  • sonst eingeklappt (User kann manuell öffnen)
+  // Sobald der Nutzer manuell toggled, respektieren wir die Entscheidung.
+  useEffect(() => {
+    if (batchUserToggled) return;
+    if (!coverage) return;
+    const pct = coverage.overall.coverage_percent;
+    if (pct === 0 || pct >= 100) {
+      setBatchOpen(false);
+    } else if (pct < 30) {
+      setBatchOpen(true);
+    } else {
+      setBatchOpen(false);
+    }
+  }, [coverage, batchUserToggled]);
+
+  function handleBatchResult(res: { created: number; total: number; results: Array<{ ok: boolean; slot_key?: string | null }> }) {
+    const created = res.created;
+    const unassigned = res.results.filter((r) => r.ok && !r.slot_key).length;
+    setBatchSummary({ created, total: res.total, unassigned });
+  }
+
+  function jumpToUnassigned() {
+    setTab("alle");
+    // Filter zurücksetzen, damit alle (auch ungeordnete) Dokumente sichtbar sind.
+    setFilterQb("");
+    setFilterDocType("");
+    setFilterExpiring(false);
+  }
+
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* ── Page header ──────────────────────────────────────────────────────── */}
@@ -315,6 +359,75 @@ export default function DokumentePage() {
       {/* ── Tab: Mappen-Soll (Primäransicht) ──────────────────────────────────── */}
       {tab === "mappe" && (
         <div className="space-y-6">
+          {/* Bestandsdokumente importieren (Batch-Upload, aufklappbar) */}
+          <Card>
+            <button
+              type="button"
+              onClick={() => {
+                setBatchUserToggled(true);
+                setBatchOpen((prev) => !prev);
+              }}
+              className="w-full flex items-start gap-3 px-5 py-4 text-left hover:bg-gray-50 rounded-t-xl transition-colors"
+              aria-expanded={batchOpen ?? false}
+              aria-controls="batch-upload-body"
+              data-testid="batch-upload-toggle"
+            >
+              <svg
+                className={`w-5 h-5 text-petrol-700 mt-0.5 flex-shrink-0 transition-transform ${
+                  batchOpen ? "rotate-90" : ""
+                }`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-base font-semibold text-petrol-800">
+                  Bestandsdokumente importieren
+                </h3>
+                <p className="text-sm text-gray-600 mt-0.5">
+                  Sie haben schon QM-Dokumente? Laden Sie sie als ZIP/Mehrfach-Auswahl hoch —
+                  QPR-2026 ordnet sie automatisch dem passenden QB zu (Sie können nachbessern).
+                </p>
+              </div>
+            </button>
+
+            {batchSummary && (
+              <div className="px-5 pb-3">
+                <Alert tone={batchSummary.unassigned > 0 ? "warning" : "success"}>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="flex-1">
+                      {batchSummary.created} von {batchSummary.total} Dokument
+                      {batchSummary.total !== 1 ? "en" : ""} zugeordnet
+                      {batchSummary.unassigned > 0
+                        ? `, ${batchSummary.unassigned} manuelles Review nötig`
+                        : ""}
+                      .
+                    </span>
+                    {batchSummary.unassigned > 0 && (
+                      <button
+                        type="button"
+                        onClick={jumpToUnassigned}
+                        className="text-sm font-medium text-petrol-700 underline hover:no-underline"
+                        data-testid="jump-to-unassigned"
+                      >
+                        Zu den ungeordneten Dokumenten
+                      </button>
+                    )}
+                  </div>
+                </Alert>
+              </div>
+            )}
+
+            {batchOpen && (
+              <div id="batch-upload-body" className="px-5 pb-5">
+                <BatchUpload onUploaded={refetchAll} onBatchResult={handleBatchResult} />
+              </div>
+            )}
+          </Card>
+
           <Alert tone="info">
             Eigene Dokumente laden Sie direkt beim passenden Eintrag hoch
             (Button „Hochladen" je Eintrag) — dadurch wird die Zuordnung zur

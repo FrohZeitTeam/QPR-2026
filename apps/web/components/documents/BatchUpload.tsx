@@ -23,9 +23,15 @@ interface BatchResponse {
 interface BatchUploadProps {
   /** Nach erfolgreichem Bündel-Upload: Coverage + Slots + Dokumentliste neu laden. */
   onUploaded: () => void;
+  /**
+   * Optional: Roh-Antwort des Batch-Endpunkts (Created/Total/Results) an die
+   * übergeordnete Seite weiterreichen, damit sie eine Page-weite Zusammenfassung
+   * mit Link zu noch ungeordneten Dokumenten zeigen kann.
+   */
+  onBatchResult?: (res: BatchResponse) => void;
 }
 
-export function BatchUpload({ onUploaded }: BatchUploadProps) {
+export function BatchUpload({ onUploaded, onBatchResult }: BatchUploadProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
   const [dragOver, setDragOver] = useState(false);
@@ -69,6 +75,7 @@ export function BatchUpload({ onUploaded }: BatchUploadProps) {
       setFiles([]);
       if (fileInputRef.current) fileInputRef.current.value = "";
       if (res.created > 0) onUploaded();
+      onBatchResult?.(res);
     } catch (err) {
       setError(friendlyError(err, "Bündel-Upload fehlgeschlagen."));
     } finally {
