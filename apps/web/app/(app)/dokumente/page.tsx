@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import type { Document, Org, MappeCoverage, MappeSlotsResponse, MappeSlot, GeneratorTemplate, GeneratorTemplateVariant } from "@/lib/types";
 import { DocRow } from "@/components/documents/DocRow";
@@ -357,8 +358,40 @@ export default function DokumentePage() {
         />
       ) : null}
 
+      {/* ── Onboarding-Card „Erste Schritte" ─────────────────────────────────────
+          Wird nur eingeblendet, wenn die Mappe noch komplett leer ist
+          (0 % Coverage UND keine Dokumente). Verschwindet, sobald ≥1 Dokument
+          existiert oder die Coverage > 0 ist. Ergänzt — ersetzt nicht — den
+          bestehenden Empty-State der Dokument-Tabelle. */}
+      {!mappeLoading &&
+        !loading &&
+        coverage !== null &&
+        coverage.overall.coverage_percent === 0 &&
+        docs.length === 0 && (
+          <OnboardingCard
+            onShowGenerator={() => {
+              // GeneratorPanel ist eingewickelt in `#generator-panel` — wir
+              // scrollen dort hin; das Akkordeon selbst öffnet der Nutzer per
+              // Klick auf den prominenten CTA-Block.
+              const el = window.document.getElementById("generator-panel");
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            onShowBatchUpload={() => {
+              setTab("mappe");
+              setBatchUserToggled(true);
+              setBatchOpen(true);
+              requestAnimationFrame(() => {
+                const el = window.document.getElementById("batch-upload-card");
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+              });
+            }}
+          />
+        )}
+
       {/* ── Generator panel ───────────────────────────────────────────────────── */}
-      <GeneratorPanel onGenerated={refetchAll} isDemo={isDemo} org={org} openCount={missing.length} />
+      <div id="generator-panel">
+        <GeneratorPanel onGenerated={refetchAll} isDemo={isDemo} org={org} openCount={missing.length} />
+      </div>
 
       {/* ── Tabs ──────────────────────────────────────────────────────────────── */}
       <div className="border-b border-gray-200 flex gap-6">
@@ -388,7 +421,7 @@ export default function DokumentePage() {
       {tab === "mappe" && (
         <div className="space-y-6">
           {/* Bestandsdokumente importieren (Batch-Upload, aufklappbar) */}
-          <Card>
+          <Card id="batch-upload-card">
             <button
               type="button"
               onClick={() => {
@@ -674,5 +707,142 @@ export default function DokumentePage() {
           ZIP- und PDF-Download nicht parallel ausgelöst werden. */}
       <Toast toast={downloadToast} onDismiss={() => setDownloadToast(null)} />
     </div>
+  );
+}
+
+// ─── OnboardingCard ───────────────────────────────────────────────────────────
+//
+// Proaktive „Erste Schritte"-Card für den Onboarding-Fall (leere Mappe, 0
+// Dokumente). Zeigt drei klar getrennte Wege, mit denen der Nutzer sofort
+// produktiv werden kann, statt vor einer leeren Tabelle zu stehen.
+//
+// Die Card wird vom Eltern-Page-Component nur bedingt eingeblendet (siehe
+// dort) und blendet sich automatisch aus, sobald die ersten Dokumente
+// vorhanden sind. Sie ersetzt nicht den bestehenden Tabellen-Empty-State.
+
+interface OnboardingCardProps {
+  onShowGenerator: () => void;
+  onShowBatchUpload: () => void;
+}
+
+function OnboardingCard({ onShowGenerator, onShowBatchUpload }: OnboardingCardProps) {
+  return (
+    <Card
+      className="border-petrol-700/30 shadow-md"
+      data-testid="dokumente-onboarding-card"
+    >
+      <div className="px-6 pt-6 pb-2">
+        <h2 className="text-xl font-bold text-petrol-800">
+          Willkommen — so füllen Sie Ihre Prüfungsmappe
+        </h2>
+        <p className="text-sm text-gray-600 mt-1 max-w-[68ch]">
+          Ihre Mappe ist noch leer. Wählen Sie einen der drei Wege — Sie können
+          später jederzeit ergänzen oder kombinieren.
+        </p>
+      </div>
+
+      <div className="grid gap-4 px-6 pb-6 pt-4 sm:grid-cols-3">
+        {/* Weg 1: Vorlage erzeugen */}
+        <div className="flex flex-col rounded-xl border border-gray-200 bg-gray-50/60 p-4">
+          <div className="w-10 h-10 rounded-xl bg-petrol-700/10 flex items-center justify-center mb-3">
+            <svg
+              className="w-5 h-5 text-petrol-700"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z" />
+            </svg>
+          </div>
+          <h3 className="text-sm font-semibold text-petrol-800">
+            Vorlage erzeugen
+          </h3>
+          <p className="text-xs text-gray-600 mt-1 flex-1">
+            QPR-konforme Entwürfe mit Ihren Stammdaten — ideal, wenn Sie bei
+            null anfangen.
+          </p>
+          <Button
+            variant="primary"
+            size="sm"
+            className="mt-3 self-start"
+            onClick={onShowGenerator}
+            data-testid="onboarding-cta-generator"
+          >
+            Vorlage erzeugen
+          </Button>
+        </div>
+
+        {/* Weg 2: Bestandsdokument hochladen */}
+        <div className="flex flex-col rounded-xl border border-gray-200 bg-gray-50/60 p-4">
+          <div className="w-10 h-10 rounded-xl bg-petrol-700/10 flex items-center justify-center mb-3">
+            <svg
+              className="w-5 h-5 text-petrol-700"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1" />
+              <path d="M12 4v12m0-12l-4 4m4-4l4 4" />
+            </svg>
+          </div>
+          <h3 className="text-sm font-semibold text-petrol-800">
+            Bestandsdokument hochladen
+          </h3>
+          <p className="text-xs text-gray-600 mt-1 flex-1">
+            Schon vorhandene QM-Dokumente per ZIP oder Mehrfach-Auswahl
+            importieren — QPR-2026 ordnet automatisch zu.
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="mt-3 self-start"
+            onClick={onShowBatchUpload}
+            data-testid="onboarding-cta-batch-upload"
+          >
+            Hochladen starten
+          </Button>
+        </div>
+
+        {/* Weg 3: Diagnose starten */}
+        <div className="flex flex-col rounded-xl border border-gray-200 bg-gray-50/60 p-4">
+          <div className="w-10 h-10 rounded-xl bg-petrol-700/10 flex items-center justify-center mb-3">
+            <svg
+              className="w-5 h-5 text-petrol-700"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+            </svg>
+          </div>
+          <h3 className="text-sm font-semibold text-petrol-800">
+            Diagnose starten
+          </h3>
+          <p className="text-xs text-gray-600 mt-1 flex-1">
+            Sehen Sie sich erst an, was Ihre Einrichtung konkret braucht — der
+            Readiness-Check führt Sie durch alle Lücken.
+          </p>
+          <Link
+            href="/readiness"
+            className="mt-3 inline-flex items-center justify-center self-start rounded-lg border border-petrol-700 px-3 py-1.5 text-sm font-medium text-petrol-700 transition-colors hover:bg-petrol-700 hover:text-white"
+            data-testid="onboarding-cta-readiness"
+          >
+            Zur Diagnose
+          </Link>
+        </div>
+      </div>
+    </Card>
   );
 }
