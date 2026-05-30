@@ -106,6 +106,9 @@ export default function DokumentePage() {
     total: number;
     unassigned: number;
   } | null>(null);
+  // ── State-Persist: hochgezogene Files-Liste lebt im Parent, damit die
+  // Auswahl Tab-Wechsel (Card auf/zu, Subnavigation) überlebt.
+  const [batchFiles, setBatchFiles] = useState<File[]>([]);
 
   // ── Load org ─────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -449,8 +452,9 @@ export default function DokumentePage() {
                   Bestandsdokumente importieren
                 </h3>
                 <p className="text-sm text-gray-600 mt-0.5">
-                  Sie haben schon QM-Dokumente? Laden Sie sie als ZIP/Mehrfach-Auswahl hoch —
-                  QPR-2026 ordnet sie automatisch dem passenden QB zu (Sie können nachbessern).
+                  Sie haben schon QM-Dokumente? Laden Sie mehrere Dateien gleichzeitig hoch —
+                  ZIP-Dateien werden automatisch entpackt. QPR-2026 ordnet sie automatisch dem
+                  passenden QB zu (Sie können nachbessern).
                 </p>
               </div>
             </button>
@@ -484,7 +488,12 @@ export default function DokumentePage() {
 
             {batchOpen && (
               <div id="batch-upload-body" className="px-5 pb-5">
-                <BatchUpload onUploaded={refetchAll} onBatchResult={handleBatchResult} />
+                <BatchUpload
+                  onUploaded={refetchAll}
+                  onBatchResult={handleBatchResult}
+                  files={batchFiles}
+                  onFilesChange={setBatchFiles}
+                />
               </div>
             )}
           </Card>
@@ -796,8 +805,8 @@ function OnboardingCard({ onShowGenerator, onShowBatchUpload }: OnboardingCardPr
             Bestandsdokument hochladen
           </h3>
           <p className="text-xs text-gray-600 mt-1 flex-1">
-            Schon vorhandene QM-Dokumente per ZIP oder Mehrfach-Auswahl
-            importieren — QPR-2026 ordnet automatisch zu.
+            Mehrere QM-Dokumente gleichzeitig hochladen — ZIP-Dateien werden
+            automatisch entpackt. QPR-2026 ordnet automatisch zu.
           </p>
           <Button
             variant="secondary"

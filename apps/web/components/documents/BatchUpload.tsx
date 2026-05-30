@@ -11,6 +11,7 @@ interface BatchResultItem {
   doc_id?: number;
   slot_key?: string | null;
   suggested?: string | null;
+  source?: string | null;
   error?: string | null;
 }
 
@@ -29,11 +30,33 @@ interface BatchUploadProps {
    * mit Link zu noch ungeordneten Dokumenten zeigen kann.
    */
   onBatchResult?: (res: BatchResponse) => void;
+  /**
+   * Optional: vom Parent kontrollierte Files-Liste (State-Lift).
+   * Damit überlebt die Auswahl Tab-Wechsel zwischen Dokumente-Tabs.
+   * Wird beides gesetzt, ist die Komponente "controlled".
+   */
+  files?: File[];
+  onFilesChange?: (files: File[]) => void;
 }
 
-export function BatchUpload({ onUploaded, onBatchResult }: BatchUploadProps) {
+export function BatchUpload({
+  onUploaded,
+  onBatchResult,
+  files: filesProp,
+  onFilesChange,
+}: BatchUploadProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [files, setFiles] = useState<File[]>([]);
+  const isControlled = filesProp !== undefined && onFilesChange !== undefined;
+  const [filesUncontrolled, setFilesUncontrolled] = useState<File[]>([]);
+  const files = isControlled ? (filesProp as File[]) : filesUncontrolled;
+  const setFiles = (next: File[] | ((prev: File[]) => File[])) => {
+    const value = typeof next === "function" ? (next as (p: File[]) => File[])(files) : next;
+    if (isControlled) {
+      onFilesChange!(value);
+    } else {
+      setFilesUncontrolled(value);
+    }
+  };
   const [dragOver, setDragOver] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -118,13 +141,13 @@ export function BatchUpload({ onUploaded, onBatchResult }: BatchUploadProps) {
           multiple
           className="hidden"
           onChange={(e) => addFiles(e.target.files)}
-          accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
+          accept=".pdf,.docx,.doc,.xlsx,.xls,.txt,.png,.jpg,.jpeg,.zip"
         />
         <svg className="w-10 h-10 text-gray-300 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
         </svg>
         <p className="text-sm text-gray-500">Dateien hierhin ziehen oder klicken zum Auswählen</p>
-        <p className="text-xs text-gray-400 mt-1">PDF, Word, Excel, Bilder — mehrere möglich</p>
+        <p className="text-xs text-gray-400 mt-1">PDF, Word, Excel, Bilder, ZIP — mehrere möglich</p>
       </div>
 
       {/* Auswahl-Liste */}
@@ -190,7 +213,14 @@ export function BatchUpload({ onUploaded, onBatchResult }: BatchUploadProps) {
                     </svg>
                   )}
                 </span>
-                <span className="truncate flex-1 font-medium">{r.filename}</span>
+                <span className="truncate flex-1 font-medium">
+                  {r.filename}
+                  {r.source && r.source.startsWith("zip:") ? (
+                    <span className="ml-1 text-[10px] uppercase tracking-wide text-petrol-700">
+                      (aus {r.source.slice(4)})
+                    </span>
+                  ) : null}
+                </span>
                 <span className="flex-shrink-0 text-right">
                   {r.ok
                     ? r.slot_key

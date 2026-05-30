@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import io
+import logging
+import mimetypes
 import os
+import zipfile
 from datetime import date, datetime, timedelta
 from typing import Annotated
 from urllib.parse import quote
@@ -47,6 +50,41 @@ from app.services.document_generator import (
 )
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
+_logger = logging.getLogger("app.documents")
+
+# Max Größe pro entpacktem ZIP-Member (Schutz vor Zip-Bomben).
+_ZIP_MEMBER_MAX_BYTES = 50 * 1024 * 1024  # 50 MB
+# Hidden/Junk-Präfixe, die wir beim Entpacken überspringen.
+_ZIP_SKIP_PREFIXES = ("__MACOSX", ".")
+
+
+def _zip_member_is_skippable(name: str) -> bool:
+    """True, wenn das ZIP-Member ignoriert werden soll (Path-Traversal, Hidden,
+    Verzeichnisse). Bewusst defensiv: bei Mehrdeutigkeit lieber skippen."""
+    if not name:
+        return True
+    # Verzeichnis-Einträge im ZIP enden auf "/" — überspringen, der Inhalt
+    # kommt als eigene Member-Einträge.
+    if name.endswith("/"):
+        return True
+    # Path-Traversal: absolute Pfade, ".." Segmente, Windows-Drives.
+    normalized = name.replace("\\", "/")
+    if normalized.startswith("/") or ".." in normalized.split("/"):
+        return True
+    if len(normalized) >= 2 and normalized[1] == ":":
+        return True
+    # Hidden / OS-Junk (__MACOSX, .DS_Store, …) — auch in Unterordnern.
+    parts = normalized.split("/")
+    for part in parts:
+        if part.startswith(_ZIP_SKIP_PREFIXES):
+            return True
+    return False
+
+
+def _guess_content_type(filename: str) -> str:
+    """Heuristik: MIME-Typ aus Dateinamen ableiten (für entpackte ZIP-Member)."""
+    ctype, _ = mimetypes.guess_type(filename)
+    return ctype or "application/octet-stream"
 
 
 def _content_disposition(filename: str) -> str:
@@ -182,19 +220,27 @@ async def upload_documents_batch(
     """
     ip, ua = _req_meta(request)
     results: list[dict] = []
-    for f in files:
+
+    def _process_single(
+        *,
+        filename: str,
+        content_type: str,
+        data: bytes,
+        source: str,
+    ) -> None:
+        """Verarbeitet eine einzelne Datei (direkt hochgeladen oder aus ZIP)
+        und hängt das Ergebnis an `results` an. Fehler werden abgefangen,
+        damit ein Einzelfehler den Batch nicht abbricht."""
         try:
-            data = await f.read()
-            fn = f.filename or "upload"
-            slot = document_service.guess_slot_for_filename(fn)
+            slot = document_service.guess_slot_for_filename(filename)
             doc = document_service.upload_document(
                 db,
                 org_id=ctx.org_id,
                 uploaded_by_user_id=ctx.user.id,
-                filename=fn,
-                content_type=f.content_type or "application/octet-stream",
+                filename=filename,
+                content_type=content_type or "application/octet-stream",
                 data=data,
-                title=os.path.splitext(fn)[0][:255] or "Dokument",
+                title=os.path.splitext(filename)[0][:255] or "Dokument",
                 doc_type=(slot.accepts_doc_types[0] if slot and slot.accepts_doc_types else "sonstiges"),
                 qb_key=slot.qb_key if slot else None,
                 slot_key=slot.slot_key if slot else None,
@@ -202,18 +248,92 @@ async def upload_documents_batch(
                 user_agent=ua,
             )
             results.append({
-                "filename": fn,
+                "filename": filename,
                 "ok": True,
                 "doc_id": doc.id,
                 "slot_key": doc.slot_key,
                 "suggested": slot.slot_key if slot else None,
+                "source": source,
             })
         except HTTPException as e:
-            results.append({"filename": f.filename, "ok": False, "error": e.detail})
+            results.append({
+                "filename": filename, "ok": False, "error": e.detail, "source": source,
+            })
         except Exception:
-            results.append({"filename": f.filename, "ok": False, "error": "Upload fehlgeschlagen"})
+            results.append({
+                "filename": filename, "ok": False,
+                "error": "Upload fehlgeschlagen", "source": source,
+            })
+
+    for f in files:
+        fn = f.filename or "upload"
+        content = await f.read()
+        # ZIP-Archive werden serverseitig entpackt; jedes Member wird wie eine
+        # reguläre Datei behandelt (Vendor-Heuristik inklusive).
+        if fn.lower().endswith(".zip"):
+            try:
+                with zipfile.ZipFile(io.BytesIO(content)) as zf:
+                    members = zf.infolist()
+                    if not members:
+                        results.append({
+                            "filename": fn, "ok": False,
+                            "error": "ZIP enthält keine Dateien",
+                            "source": "direct",
+                        })
+                        continue
+                    for info in members:
+                        member_name = info.filename
+                        if _zip_member_is_skippable(member_name):
+                            _logger.info(
+                                "ZIP-Member übersprungen (hidden/traversal): %r in %r",
+                                member_name, fn,
+                            )
+                            continue
+                        if info.file_size > _ZIP_MEMBER_MAX_BYTES:
+                            _logger.warning(
+                                "ZIP-Member übersprungen (zu groß: %d Bytes): %r in %r",
+                                info.file_size, member_name, fn,
+                            )
+                            results.append({
+                                "filename": os.path.basename(member_name) or member_name,
+                                "ok": False,
+                                "error": "Datei im ZIP zu groß (>50 MB)",
+                                "source": f"zip:{fn}",
+                            })
+                            continue
+                        try:
+                            member_bytes = zf.read(info)
+                        except Exception:
+                            _logger.warning(
+                                "ZIP-Member nicht lesbar: %r in %r",
+                                member_name, fn,
+                            )
+                            continue
+                        # Nur Basename verwenden; Verzeichnispfade im ZIP
+                        # interessieren uns nicht (flach behandeln).
+                        member_fn = os.path.basename(member_name) or member_name
+                        _process_single(
+                            filename=member_fn,
+                            content_type=_guess_content_type(member_fn),
+                            data=member_bytes,
+                            source=f"zip:{fn}",
+                        )
+            except zipfile.BadZipFile:
+                results.append({
+                    "filename": fn, "ok": False,
+                    "error": "ZIP-Datei beschädigt", "source": "direct",
+                })
+            continue
+
+        _process_single(
+            filename=fn,
+            content_type=f.content_type or "application/octet-stream",
+            data=content,
+            source="direct",
+        )
+
     created = sum(1 for r in results if r["ok"])
-    return {"created": created, "total": len(files), "results": results}
+    return {"created": created, "total": len(results), "results": results}
 
 
 # ─── GET METADATA ───────────────────────────────────────────────────────────
