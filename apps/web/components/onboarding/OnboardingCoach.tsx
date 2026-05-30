@@ -51,9 +51,17 @@ type CoachStep = {
   body: string;
   /** CSS-Selector (data-coach-Attribut) — null = zentriert ohne Pointer. */
   selector: string | null;
+  /**
+   * Fallback-Selector für Mobile, wenn der Desktop-`selector` z. B. wegen
+   * `hidden lg:flex` unsichtbar ist (Issue #244). Wird nur benutzt, wenn der
+   * primäre Selector kein sichtbares Element findet.
+   */
+  mobileSelector?: string | null;
   /** Schritt nur zeigen, wenn diese Bedingung erfüllt ist (z. B. Pfad/Rolle). */
   showIf?: (ctx: CoachStepContext) => boolean;
 };
+
+const MOBILE_MENU_SELECTOR = '[data-coach="mobile-menu"]';
 
 const STEPS: CoachStep[] = [
   {
@@ -62,6 +70,7 @@ const STEPS: CoachStep[] = [
     body:
       "Beginnen Sie mit dem Readiness-Check: ehrliche Selbsteinschätzung in Ihrem Tempo. Sie können jederzeit pausieren und später weitermachen.",
     selector: '[data-coach-nav="/readiness"]',
+    mobileSelector: MOBILE_MENU_SELECTOR,
   },
   {
     id: "dokumente",
@@ -69,6 +78,7 @@ const STEPS: CoachStep[] = [
     body:
       `Unter „Dokumente & Mappe“ laden Sie bestehende Unterlagen hoch oder erzeugen fehlende per Klick aus geprüften Vorlagen.`,
     selector: '[data-coach-nav="/dokumente"]',
+    mobileSelector: MOBILE_MENU_SELECTOR,
   },
   {
     id: "siegel",
@@ -76,6 +86,7 @@ const STEPS: CoachStep[] = [
     body:
       `Sobald Ihr Stand grün ist, schalten Sie im Konto-Tab „Siegel“ ein öffentliches QM-Prüfsiegel frei — vertrauensbildend für Kostenträger und Angehörige.`,
     selector: '[data-coach-nav="/konto"]',
+    mobileSelector: MOBILE_MENU_SELECTOR,
   },
   {
     // Schritt 4 zeigt auf den Tab-Button „Alle Dokumente" — die MappeShareCard
@@ -97,6 +108,7 @@ const STEPS: CoachStep[] = [
     body:
       `Sie hängen fest? Im Konto-Tab „Hilfe & Support“ finden Sie Anleitungen, FAQ und unseren Kontakt. Wir lassen Sie nicht allein.`,
     selector: '[data-coach-nav="/konto"]',
+    mobileSelector: MOBILE_MENU_SELECTOR,
   },
 ];
 
@@ -153,6 +165,40 @@ function wasSkippedThisSession(): boolean {
   }
 }
 
+/**
+ * Findet das erste *sichtbare* Element für einen Selektor.
+ *
+ * Hintergrund Issue #244: Sidebar-Links existieren auf Mobile zwar im DOM
+ * (z. B. via Drawer-Snippet), sind aber durch `hidden lg:flex` versteckt —
+ * `getBoundingClientRect()` liefert dann `{0,0,0,0}`, der Coach setzt den
+ * Tooltip ins Off-Screen-Nichts. Wir betrachten ein Element nur als „echt
+ * vorhanden", wenn `offsetParent !== null` (kein `display:none` Vorfahre)
+ * UND `getClientRects()` mindestens ein Rect mit Fläche liefert.
+ *
+ * Fallback: wenn kein sichtbares Element existiert, liefern wir das erste
+ * überhaupt zurück (damit z. B. ein erst spät mountendes Element nicht
+ * dauerhaft als „weg" gilt — die Polling-Schleife greift dann beim nächsten
+ * Tick wieder).
+ */
+function findVisibleElement(selector: string): HTMLElement | null {
+  const list = document.querySelectorAll<HTMLElement>(selector);
+  if (list.length === 0) return null;
+  for (const el of Array.from(list)) {
+    if (el.offsetParent === null) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) return el;
+  }
+  return list[0] ?? null;
+}
+
+/** Element gilt als „messbar sichtbar": hat Fläche UND ist nicht display:none. */
+function isElementVisible(el: HTMLElement | null): boolean {
+  if (!el) return false;
+  if (el.offsetParent === null) return false;
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0;
+}
+
 // ─── Komponente ───────────────────────────────────────────────────────────────
 
 export function OnboardingCoach({ dismissed, onDismissed }: OnboardingCoachProps) {
@@ -202,14 +248,41 @@ export function OnboardingCoach({ dismissed, onDismissed }: OnboardingCoachProps
       setRect(null);
       return;
     }
-    const sel = currentStep.selector;
+    const primarySel = currentStep.selector;
+    const fallbackSel = currentStep.mobileSelector ?? null;
+    // Erinnert das letzte gescrollte Element, damit wir nicht bei jedem
+    // 500 ms-Polling-Tick erneut scrollen (würde Coach + Body „zittern" lassen).
+    let lastScrolled: HTMLElement | null = null;
 
     function measure() {
-      const el = document.querySelector(sel) as HTMLElement | null;
-      if (!el) {
+      // 1. Primär-Selektor versuchen (Desktop / dauerhaft sichtbares Target).
+      let el = findVisibleElement(primarySel);
+
+      // 2. Fallback auf Mobile-Selektor, wenn primär unsichtbar/abwesend.
+      //    Das fängt genau den Issue-#244-Fall ab: `hidden lg:flex` →
+      //    rect = {0,0,0,0} → wir schwenken auf den Hamburger-Button um.
+      if (!isElementVisible(el) && fallbackSel) {
+        const fb = findVisibleElement(fallbackSel);
+        if (isElementVisible(fb)) el = fb;
+      }
+
+      if (!el || !isElementVisible(el)) {
         setRect(null);
         return;
       }
+
+      // Sanftes Scrollen ins Viewport-Zentrum, bevor wir das Rect lesen.
+      // Nur beim ersten Treffer (oder Target-Wechsel), nicht im 500 ms-Loop —
+      // sonst „rüttelt" der Bildschirm.
+      if (el !== lastScrolled) {
+        lastScrolled = el;
+        try {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch {
+          // Ältere Browser ignorieren das Options-Objekt — ignorieren.
+        }
+      }
+
       setRect(el.getBoundingClientRect());
     }
 
