@@ -1,7 +1,7 @@
 """KI-Action-Suggestions: Cache-Tabelle für KI-Maßnahmenvorschläge (Issue #228).
 
-Revision ID: 0030
-Revises: 0029
+Revision ID: 0031
+Revises: 0030
 Create Date: 2026-05-30 19:00:00.000000
 
 Hintergrund
@@ -26,8 +26,8 @@ from alembic import op
 import sqlalchemy as sa
 
 
-revision: str = '0030'
-down_revision: Union[str, None] = '0029'
+revision: str = '0031'
+down_revision: Union[str, None] = '0030'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
