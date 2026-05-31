@@ -24,6 +24,7 @@ export default defineConfig({
       customPages: [
         `${SITE}/`,
         `${SITE}/so-funktionierts`,
+        `${SITE}/qm-cockpit`,
         `${SITE}/preise`,
         `${SITE}/warteliste`,
         `${SITE}/faq`,

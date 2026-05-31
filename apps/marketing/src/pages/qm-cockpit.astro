@@ -1,0 +1,357 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MdCountdown from "../components/MdCountdown.astro";
+
+const title = "QM-Cockpit: in 30 Tagen ready für den 1. Juli 2026";
+const description =
+  "Express-Setup in 15 Minuten, sanfter Drip-Modus oder voll-automatischer Auto-Pilot — das QM-Cockpit liefert die Tier-A-Top-10-Aushänge sofort und führt Sie strukturiert bis zum MD-Stichtag.";
+
+// Tier-A-Top-10 — Killer-Kit (Issue #277).
+// Server-Component (statisch): vermeidet einen Build-/Runtime-API-Call und
+// hält die Marketing-Page komplett statisch. Liste ist mit dem Killer-Kit-
+// Endpoint inhaltlich synchron; Updates erfolgen per PR.
+const tierATop10 = [
+  { code: "AUS-01", titel: "Aushang Hygieneplan", pflicht: "MD A2.1" },
+  { code: "AUS-02", titel: "Aushang Beschwerdemanagement", pflicht: "MD A4.3" },
+  { code: "AUS-03", titel: "Aushang Pflegevisite-Plan", pflicht: "MD A1.2" },
+  { code: "AUS-04", titel: "Aushang Schweigepflicht / DSGVO", pflicht: "MD A3.1" },
+  { code: "AUS-05", titel: "Aushang Brandschutzordnung Teil A", pflicht: "MD A5.4" },
+  { code: "AUS-06", titel: "Aushang Erste-Hilfe-Übersicht", pflicht: "MD A5.2" },
+  { code: "AUS-07", titel: "Aushang Medikamenten-Standard", pflicht: "MD A2.7" },
+  { code: "AUS-08", titel: "Aushang Verfahrensanweisung Sturz", pflicht: "MD A1.5" },
+  { code: "AUS-09", titel: "Aushang Verantwortlichkeiten / PDL/DSB/QMB", pflicht: "MD A6.1" },
+  { code: "AUS-10", titel: "Aushang Notfallnummern", pflicht: "MD A5.1" },
+];
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- ───────────────── HERO ───────────────── -->
+  <section
+    aria-labelledby="qmc-hero-headline"
+    style="background: var(--color-white); padding: var(--space-16) 0 var(--space-12); position: relative; overflow: hidden;"
+  >
+    <div
+      aria-hidden="true"
+      style="
+        position: absolute; top: 0; right: 0;
+        width: 50%; height: 100%;
+        background: linear-gradient(135deg, var(--color-petrol-050) 0%, var(--color-petrol-100) 100%);
+        border-radius: 0 0 0 120px; z-index: 0;
+      "
+    ></div>
+
+    <div
+      class="container-wide"
+      style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--space-6); align-items: flex-start;"
+    >
+      <div class="badge-urgent" role="status" aria-live="polite">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Stichtag: 1.&nbsp;Juli&nbsp;2026 — neue QPR-Richtlinie greift
+      </div>
+
+      <MdCountdown id="hero" />
+
+      <h1 id="qmc-hero-headline" style="margin: 0; color: var(--color-petrol-900); max-width: 22ch;">
+        QM in <span style="color: var(--color-ampel-a);">30 Tagen</span> ready.
+      </h1>
+
+      <p style="font-size: 1.125rem; line-height: 1.65; color: var(--color-neutral-600); max-width: 56ch; margin: 0;">
+        Die <strong style="color: var(--color-neutral-900); font-weight: 600;">Tier-A-Top-10-Aushänge</strong>
+        druckfertig in 15 Minuten — dazu Drip-Modus für sanfte Einführung
+        und Auto-Pilot für jährliche Wiederholung. Keine Lücke am Prüftag.
+      </p>
+
+      <div style="display: flex; gap: var(--space-5); flex-wrap: wrap; align-items: center;">
+        <a href="/onboarding/express" class="btn-primary">
+          Jetzt Express-Setup starten
+          <span aria-hidden="true" style="margin-left:0.4em;">→</span>
+        </a>
+        <a href="#modi" class="link-secondary">
+          Modi vergleichen
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── TIER-A-TOP-10 ───────────────── -->
+  <section
+    aria-labelledby="tier-a-headline"
+    style="padding: var(--space-16) 0; background: var(--color-neutral-100);"
+  >
+    <div class="container-wide">
+
+      <div style="text-align: center; margin-bottom: var(--space-10);">
+        <span class="section-label">Killer-Kit · Tier A</span>
+        <h2 id="tier-a-headline" style="margin: var(--space-2) 0 0 0;">
+          Die 10 Aushänge, die der MD garantiert sehen will
+        </h2>
+        <p style="font-size: 1rem; color: var(--color-neutral-600); max-width: 60ch; margin: var(--space-4) auto 0;">
+          Vorgefertigt, rechtskonform, sofort druckbar. Diese 10 Aushänge
+          decken die hochfrequenten Prüf-Items aus der QPR-Anlage&nbsp;1a/1b ab
+          — Sie starten den Stichtag mit grünen Ampeln.
+        </p>
+      </div>
+
+      <ol class="tier-a-grid" aria-label="Tier-A-Top-10-Aushänge">
+        {tierATop10.map((item, i) => (
+          <li class="tier-a-card">
+            <div class="tier-a-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</div>
+            <div class="tier-a-body">
+              <div class="tier-a-code">{item.code}</div>
+              <div class="tier-a-titel">{item.titel}</div>
+              <div class="tier-a-pflicht">
+                <span class="bewertung-chip chip-a" style="font-size:0.6875rem;">A</span>
+                <span>{item.pflicht}</span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div style="text-align:center; margin-top: var(--space-10);">
+        <a href="/onboarding/express" class="btn-primary">
+          Alle 10 Aushänge in 15 Minuten erzeugen
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────────────── DREI MODI ───────────────── -->
+  <section
+    id="modi"
+    aria-labelledby="modi-headline"
+    style="padding: var(--space-16) 0; background: var(--color-white);"
+  >
+    <div class="container-wide">
+
+      <div style="text-align: center; margin-bottom: var(--space-12);">
+        <span class="section-label">Drei Wege zur prüffertigen Mappe</span>
+        <h2 id="modi-headline">Express, Drip oder Auto-Pilot — Sie entscheiden</h2>
+      </div>
+
+      <div class="modi-grid">
+
+        <!-- Express -->
+        <article class="modus-card modus-express" aria-labelledby="modus-express-h">
+          <div class="modus-icon" aria-hidden="true">⚡</div>
+          <h3 id="modus-express-h">Express-Modus</h3>
+          <p class="modus-claim">15&nbsp;Minuten Setup — Tier-A-Top-10 sofort druckfertig.</p>
+          <ul class="modus-list">
+            <li>Geführter Mini-Onboarding-Flow</li>
+            <li>Logo, Adresse, PDL/DSB/QMB eintragen — fertig</li>
+            <li>ZIP-Download mit allen 10 Aushängen</li>
+            <li>Ideal für: Dienste mit Termindruck</li>
+          </ul>
+          <a href="/onboarding/express" class="btn-primary modus-cta">
+            Express starten
+          </a>
+        </article>
+
+        <!-- Drip -->
+        <article class="modus-card modus-drip" aria-labelledby="modus-drip-h">
+          <div class="modus-icon" aria-hidden="true">🌱</div>
+          <h3 id="modus-drip-h">Drip-Modus</h3>
+          <p class="modus-claim">Sanft eingeführt — täglich eine Aufgabe per E-Mail.</p>
+          <ul class="modus-list">
+            <li>30-Tage-Plan, Schritt für Schritt</li>
+            <li>Team-Übergabe ohne Überforderung</li>
+            <li>Aushänge entstehen im Praxisrhythmus</li>
+            <li>Ideal für: Teams mit Veränderungs-Skepsis</li>
+          </ul>
+          <a href="/onboarding/express?modus=drip" class="link-secondary modus-cta">
+            Drip kennenlernen
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Auto-Pilot -->
+        <article class="modus-card modus-auto" aria-labelledby="modus-auto-h">
+          <div class="modus-icon" aria-hidden="true">🛰️</div>
+          <h3 id="modus-auto-h">Auto-Pilot</h3>
+          <p class="modus-claim">Aushänge erneuern sich jährlich automatisch.</p>
+          <ul class="modus-list">
+            <li>Jahres-Reminder bei Pflicht-Aushängen</li>
+            <li>Versions-Stand + Audit-Log inklusive</li>
+            <li>PDL bestätigt per Klick — fertig</li>
+            <li>Ideal für: Dienste, die nie wieder daran denken wollen</li>
+          </ul>
+          <a href="/preise" class="link-secondary modus-cta">
+            Auto-Pilot freischalten
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────────────── CONVERSION-CTA ───────────────── -->
+  <section
+    aria-labelledby="qmc-cta-headline"
+    style="padding: var(--space-16) 0; background: linear-gradient(135deg, var(--color-petrol-700) 0%, var(--color-petrol-900) 100%); color: #fff;"
+  >
+    <div class="container-wide" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-5);">
+      <h2 id="qmc-cta-headline" style="color: #fff; margin: 0; max-width: 24ch;">
+        Noch <span style="color: var(--color-ampel-a-bg);">unter 30 Tagen</span> bis zum Stichtag.
+      </h2>
+      <MdCountdown id="cta" />
+      <p style="font-size: 1.0625rem; color: rgba(255,255,255,0.85); max-width: 56ch; margin: 0;">
+        Starten Sie heute den Express-Modus — Sie hängen heute Abend
+        die ersten Aushänge aus.
+      </p>
+      <a
+        href="/onboarding/express"
+        class="btn-primary"
+        style="background: #fff; color: var(--color-petrol-900); border: none;"
+      >
+        Jetzt Express-Setup starten
+        <span aria-hidden="true" style="margin-left:0.4em;">→</span>
+      </a>
+      <p style="font-size: 0.875rem; color: rgba(255,255,255,0.7); margin: 0;">
+        14 Tage testen · ohne Kreditkarte · Server in Deutschland
+      </p>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* Tier-A-Top-10 Grid */
+  .tier-a-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-4);
+  }
+  .tier-a-card {
+    display: flex;
+    align-items: stretch;
+    background: #fff;
+    border: 1px solid var(--color-petrol-100);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    gap: var(--space-3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .tier-a-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(26, 82, 118, 0.08);
+  }
+  .tier-a-num {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-petrol-700);
+    line-height: 1;
+    min-width: 2.25rem;
+  }
+  .tier-a-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  .tier-a-code {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-neutral-500);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .tier-a-titel {
+    font-size: 0.9375rem;
+    color: var(--color-petrol-900);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .tier-a-pflicht {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--color-neutral-500);
+    margin-top: 4px;
+  }
+
+  /* Modi Grid */
+  .modi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+  }
+  .modus-card {
+    background: #fff;
+    border: 1px solid var(--color-petrol-100);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    position: relative;
+  }
+  .modus-card.modus-express {
+    border-color: var(--color-ampel-a);
+    box-shadow: 0 8px 24px rgba(30, 132, 73, 0.12);
+  }
+  .modus-card.modus-express::before {
+    content: "Empfohlen";
+    position: absolute;
+    top: -10px;
+    left: var(--space-6);
+    background: var(--color-ampel-a);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+  }
+  .modus-icon {
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .modus-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--color-petrol-900);
+  }
+  .modus-claim {
+    font-size: 0.9375rem;
+    color: var(--color-petrol-700);
+    font-weight: 600;
+    margin: 0;
+  }
+  .modus-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .modus-list li {
+    font-size: 0.9375rem;
+    color: var(--color-neutral-600);
+    line-height: 1.5;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .modus-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-ampel-a);
+    font-weight: 700;
+  }
+  .modus-cta {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+</style>
