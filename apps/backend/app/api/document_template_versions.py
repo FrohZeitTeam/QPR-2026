@@ -21,7 +21,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app.core.auth import CurrentContext, require_usable_org
+from app.core.auth import CurrentContext, require_role, require_usable_org
 from app.db.session import get_db
 from app.models.user import User
 from app.repositories import document_template_version_repository as repo
@@ -31,6 +31,12 @@ from app.schemas.document_template_version import (
     TemplateVersionRestoreResponse,
 )
 from app.services import template_version_service
+from app.services.html_sanitizer import sanitize_template_html
+
+# Welle-2-Review: Schreibende Operationen (save / restore) gehen NUR an
+# Inhaber:innen + QMBs. Reads bleiben fuer jeden ``require_usable_org``-User
+# offen — Pflegekraefte sollen die Historie sehen koennen.
+_WRITE_ROLES = ("inhaber", "qmb")
 
 _MAX_CONTENT_BYTES = 5 * 1024 * 1024  # 5 MB, analog Drafts
 
@@ -67,21 +73,26 @@ def _user_email(db: Session, user_id: int | None) -> str | None:
 def save_version(
     draft_id: int,
     payload: _SaveVersionRequest,
-    ctx: CurrentContext = Depends(require_usable_org),
+    ctx: CurrentContext = Depends(require_role(*_WRITE_ROLES)),
     db: Session = Depends(get_db),
 ):
     """Speichert den aktuellen Inhalt als (potentiell neue) Version.
 
     Bloat-Schutz greift im Service:
       - identisch zur letzten Version => no-op
-      - Diff < 100 Zeichen          => Merge in letzte Version
-      - sonst                       => neue version_nr, alte > 50 fliegen raus
+      - SequenceMatcher-Ratio >= 0.98 => Merge in letzte Version
+      - sonst                          => neue version_nr, alte > 50 fliegen raus
+
+    Welle-2-Review: nur Inhaber:innen + QMBs duerfen Versionen schreiben.
+    ``content_html`` wird vorab gegen die Tiptap-Allowlist sanitisiert
+    (gleich wie Drafts-PUT).
     """
     draft = _resolve_draft(db, ctx, draft_id)
+    safe_html = sanitize_template_html(payload.content_html)
     version = template_version_service.record_save(
         db,
         draft=draft,
-        content_html=payload.content_html,
+        content_html=safe_html,
         user_id=ctx.user.id,
     )
     db.commit()
@@ -138,9 +149,15 @@ def get_version(
 def restore_version(
     draft_id: int,
     version_nr: int,
-    ctx: CurrentContext = Depends(require_usable_org),
+    ctx: CurrentContext = Depends(require_role(*_WRITE_ROLES)),
     db: Session = Depends(get_db),
 ):
+    """Rollback einer alten Version (additiv).
+
+    Welle-2-Review: nur Inhaber:innen + QMBs — sonst koennte eine Pflegekraft
+    versehentlich (oder boeswillig) den aktuellen Stand auf eine alte Fassung
+    zuruecksetzen.
+    """
     draft = _resolve_draft(db, ctx, draft_id)
     target = repo.get_version(db, draft_id=draft.id, version_nr=version_nr)
     if target is None:

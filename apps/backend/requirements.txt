@@ -16,6 +16,9 @@ passlib==1.7.4
 bcrypt==4.0.1
 email-validator==2.3.0
 defusedxml==0.7.1
+# HTML-Sanitization fuer Tiptap-Editor-Inhalte (Welle-2-Review, Issue #263):
+# Server-seitige Allowlist gegen Stored-XSS in Drafts/Slots/Versions.
+nh3==0.3.5
 # Magic-Bytes-Erkennung für Logo-Upload (Issue be-sec-01): Client-content_type
 # ist nicht vertrauenswürdig — wir prüfen den echten Inhaltstyp anhand der
 # ersten Bytes (Hardening gegen XSS via getarnte SVGs).

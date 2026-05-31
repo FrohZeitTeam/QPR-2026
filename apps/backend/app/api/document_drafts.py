@@ -18,13 +18,14 @@ import re
 from fastapi import APIRouter, Depends, HTTPException, Path, status
 from sqlalchemy.orm import Session
 
-from app.core.auth import CurrentContext, get_current_context
+from app.core.auth import CurrentContext, get_current_context, require_role
 from app.db.session import get_db
 from app.repositories import document_template_draft_repository as draft_repo
 from app.schemas.document_template_draft import (
     DocumentTemplateDraftRead,
     DocumentTemplateDraftWrite,
 )
+from app.services.html_sanitizer import sanitize_template_html
 
 router = APIRouter(prefix="/api/cockpit/document-drafts", tags=["document-drafts"])
 
@@ -70,19 +71,29 @@ def get_draft(
 def put_draft(
     payload: DocumentTemplateDraftWrite,
     template_key: str = Path(..., min_length=1, max_length=120),
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
     db: Session = Depends(get_db),
 ) -> DocumentTemplateDraftRead:
     """Schreibt/aktualisiert den Draft (Auto-Save vom Tiptap-Editor).
 
     Tenant-Isolation: org_id NUR aus ctx, niemals aus Body/Pfad.
+
+    Rollen-Gate (Welle-2-Review): nur Inhaber:innen und QMBs duerfen
+    Drafts schreiben — Pflegekraefte hatten zuvor implizit Schreibrechte,
+    weil nur ``get_current_context`` verlangt war.
+
+    HTML-Sanitization: ``content_html`` wird gegen die Tiptap-Allowlist
+    gefiltert, bevor er in die DB geht. Damit kann selbst ein bewusst
+    manipulierter Client kein ``<script>``/``<iframe>``/``onclick=…``
+    persistieren.
     """
     key = _validate_template_key(template_key)
+    safe_html = sanitize_template_html(payload.content_html)
     row = draft_repo.upsert(
         db,
         org_id=ctx.org_id,
         template_key=key,
-        content_html=payload.content_html,
+        content_html=safe_html,
         updated_by=ctx.user.id,
     )
     return DocumentTemplateDraftRead.model_validate(row)

@@ -134,3 +134,74 @@ def test_org_id_not_taken_from_body(client, second_org_client, onboarded_org):
     # ein boeswilliger Client auf fremde Orgs schreiben).
     r_a = client.get("/api/cockpit/document-drafts/test-key")
     assert r_a.json()["content_html"] == ""
+
+
+# ── Welle-2-Review: HTML-Sanitisierung + Rollen-Gate ─────────────────────────
+
+
+def test_put_strips_script_and_event_handlers(client, onboarded_org):
+    """``<script>``/``on*``-Handler werden serverseitig entfernt (Stored-XSS)."""
+    evil = (
+        "<p>OK</p>"
+        "<script>alert(1)</script>"
+        "<p onclick=\"alert(1)\">Klick</p>"
+        "<iframe src=\"https://evil.example.com\"></iframe>"
+    )
+    r = client.put(
+        "/api/cockpit/document-drafts/hygieneplan",
+        json={"content_html": evil},
+    )
+    assert r.status_code == 200, r.text
+    stored = r.json()["content_html"]
+    assert "<script" not in stored
+    assert "onclick" not in stored
+    assert "<iframe" not in stored
+    # Erlaubter Inhalt bleibt erhalten
+    assert "<p>OK</p>" in stored
+    assert "Klick" in stored
+
+
+def test_put_rejects_javascript_href(client, onboarded_org):
+    """``href=\"javascript:…\"`` darf nicht persistiert werden."""
+    payload = '<p><a href="javascript:alert(1)">x</a></p>'
+    r = client.put(
+        "/api/cockpit/document-drafts/hygieneplan",
+        json={"content_html": payload},
+    )
+    assert r.status_code == 200, r.text
+    stored = r.json()["content_html"]
+    assert "javascript:" not in stored
+
+
+def test_pflegekraft_cannot_write_draft(client, onboarded_org):
+    """Welle-2-Review: Pflegekraefte duerfen Drafts NICHT mehr ueberschreiben."""
+    invite = client.post(
+        "/api/org/members/invite",
+        json={
+            "email": "draftkraft@muster.de",
+            "first_name": "Pia",
+            "last_name": "Kraft",
+            "role": "pflegekraft",
+            "password": "verysecret123",
+        },
+    )
+    assert invite.status_code == 201, invite.text
+
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    with TestClient(app) as c2:
+        login = c2.post(
+            "/auth/login",
+            json={"email": "draftkraft@muster.de", "password": "verysecret123"},
+        )
+        assert login.status_code == 200, login.text
+        # GET ist erlaubt
+        r_get = c2.get("/api/cockpit/document-drafts/hygieneplan")
+        assert r_get.status_code == 200
+        # PUT verboten
+        r_put = c2.put(
+            "/api/cockpit/document-drafts/hygieneplan",
+            json={"content_html": "<p>geklaut</p>"},
+        )
+        assert r_put.status_code == 403

@@ -26,7 +26,7 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, Path, status
 from sqlalchemy.orm import Session
 
-from app.core.auth import CurrentContext, get_current_context
+from app.core.auth import CurrentContext, get_current_context, require_role
 from app.db.session import get_db
 from app.repositories import (
     document_template_draft_repository as draft_repo,
@@ -36,6 +36,7 @@ from app.schemas.document_template_slot import (
     DocumentTemplateSlotRead,
     DocumentTemplateSlotWrite,
 )
+from app.services.html_sanitizer import sanitize_template_html
 from app.services.template_slot_render import is_valid_slot_key
 
 router = APIRouter(
@@ -143,16 +144,23 @@ def put_slot(
     payload: DocumentTemplateSlotWrite,
     template_key: str = Path(..., min_length=1, max_length=120),
     slot_key: str = Path(..., min_length=1, max_length=40),
-    ctx: CurrentContext = Depends(get_current_context),
+    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
     db: Session = Depends(get_db),
 ) -> DocumentTemplateSlotRead:
     """Schreibt/aktualisiert den Slot (Auto-Save aus dem Sub-Editor).
 
     Tenant-Isolation: org_id NUR aus ctx, niemals aus Body/Pfad.
     Slot-Content wird beim Render NICHT erneut als Marker interpretiert.
+
+    Rollen-Gate (Welle-2-Review): nur Inhaber:innen und QMBs duerfen
+    Slots schreiben.
+
+    HTML-Sanitization: ``content_html`` wird gegen die Tiptap-Allowlist
+    gefiltert, bevor er in die DB geht.
     """
     tkey = _validate_template_key(template_key)
     skey = _validate_slot_key(slot_key)
+    safe_html = sanitize_template_html(payload.content_html)
 
     draft_id = _get_or_create_draft_id(
         db, org_id=ctx.org_id, template_key=tkey, user_id=ctx.user.id,
@@ -161,7 +169,7 @@ def put_slot(
         db,
         draft_id=draft_id,
         slot_key=skey,
-        content_html=payload.content_html,
+        content_html=safe_html,
         updated_by=ctx.user.id,
     )
     return DocumentTemplateSlotRead(

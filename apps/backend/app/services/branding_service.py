@@ -2,6 +2,11 @@
 
 Verantwortet:
 * Magic-Bytes-MIME-Detection (kein Vertrauen in Client-Content-Type).
+* SVG-Sanitisierung VOR dem Persistieren (Welle-2-Review): wir vertrauen NICHT
+  darauf, wie der Static-Mount die Datei spaeter ausliefert — selbst wenn der
+  Browser ein <img src="…"> referenziert, ist ein direkter URL-Aufruf
+  ``/static/branding/{org_id}/logo.svg`` Same-Origin und fuehrt enthaltene
+  ``<script>``/``<foreignObject>``/``on*``-Handler aus. Stored XSS.
 * Speichern des Logos unter ``app/static/branding/{org_id}/logo.{ext}``.
 * Aufräumen alter Logo-Dateien beim Re-Upload (sonst sammelt sich der Ordner zu).
 
@@ -10,17 +15,18 @@ Sicherheits-Notizen
 * Wir verlassen uns NICHT auf den vom Client gemeldeten Content-Type — der ist
   vom Browser/cURL trivial fälschbar. Stattdessen prüfen wir die ersten Bytes
   der Datei gegen eine kurze, harte Whitelist.
-* SVG ist textbasiert — minimaler Prefix-Check (`<svg` / `<?xml`). Im
-  PDF-Logo-Pfad (siehe app.services.logo_sanitizer) wird SVG zusätzlich gegen
-  Skript-Tags gefiltert. Hier reicht das Magic-Gate, da das Branding-Logo nur
-  als `<img src="…">` ausgeliefert wird und der Static-Mount keine Skripte
-  ausführt.
+* SVG ist textbasiert — minimaler Prefix-Check (`<svg` / `<?xml`). Vor dem
+  Schreiben filtern wir SVGs zusätzlich durch ``logo_sanitizer.sanitize_svg``
+  (defusedxml + Tag-/Attribut-Allowlist), damit weder Branding-Browser-Anzeige
+  noch PDF-Embedding ungewollten Skript-Inhalt aufnehmen.
 """
 
 from __future__ import annotations
 
 import shutil
 from pathlib import Path
+
+from app.services import logo_sanitizer
 
 
 # 500 KB Hard-Limit pro Logo — Branding-Assets sollten knackig sein, damit das
@@ -97,6 +103,18 @@ def save_logo(
     if mime is None:
         raise ValueError("Nur PNG, JPEG oder SVG erlaubt.")
     ext = _EXT_BY_MIME[mime]
+
+    # Welle-2-Review: SVGs werden VOR dem Persistieren strikt sanitisiert.
+    # ``logo_sanitizer.sanitize_svg`` parst per defusedxml und filtert gegen
+    # eine konservative Tag-/Attribut-Whitelist (kein <script>, kein
+    # <foreignObject>, keine on*-Handler, keine externen href-Refs). Eine
+    # XSS-Payload `<svg><script>...</script></svg>` ist damit beim direkten
+    # Aufruf der Static-URL harmlos.
+    if mime == "image/svg+xml":
+        try:
+            raw = logo_sanitizer.sanitize_svg(raw)
+        except logo_sanitizer.SvgSanitizeError as exc:
+            raise ValueError(f"SVG-Sanitisierung fehlgeschlagen: {exc}") from exc
 
     target_dir = branding_dir(org_id, base_dir=base_dir)
     # Alte Logo-Dateien dieser Org wegräumen (sonst bleiben logo.png + logo.svg

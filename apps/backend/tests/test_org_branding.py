@@ -314,3 +314,52 @@ def test_detect_logo_mime_rejects_html_pretending_to_be_svg():
     """`<svg>` muss im Prefix-Fenster vorkommen — bloße HTML-Schnipsel reichen nicht."""
     fake = b"<!DOCTYPE html><html><body>not an svg</body></html>"
     assert branding_service.detect_logo_mime(fake) is None
+
+
+# ─── 8) Welle-2-Review: SVG-Sanitisierung VOR Persistierung ──────────────────
+
+
+_EVIL_SVG = (
+    b'<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">'
+    b'<script>alert(document.cookie)</script>'
+    b'<rect width="10" height="10" fill="#000" onclick="alert(1)"/>'
+    b'<foreignObject><body xmlns="http://www.w3.org/1999/xhtml">'
+    b'<script>alert(2)</script></body></foreignObject>'
+    b'</svg>'
+)
+
+
+def test_upload_svg_strips_script_and_event_handlers(
+    client, onboarded_org, isolated_static
+):
+    """Welle-2-Review: gespeicherte SVG enthaelt KEINE <script>/<foreignObject>/on*.
+
+    Vor dem Fix landete der SVG-Bytes-Stream ungefiltert unter
+    /static/branding/{org_id}/logo.svg — direkter Aufruf der URL waere
+    Stored XSS auf der App-Domain gewesen.
+    """
+    r = client.post(
+        "/api/cockpit/branding/logo",
+        files={"file": ("evil.svg", _EVIL_SVG, "image/svg+xml")},
+    )
+    assert r.status_code == 200, r.text
+    svgs = list(isolated_static.rglob("logo.svg"))
+    assert len(svgs) == 1
+    payload = svgs[0].read_bytes()
+    assert b"<script" not in payload
+    assert b"onclick" not in payload
+    assert b"foreignObject" not in payload
+    # Erlaubter Rect-Inhalt bleibt
+    assert b"<rect" in payload
+
+
+def test_upload_rejects_svg_that_cannot_be_sanitised(
+    client, onboarded_org, isolated_static
+):
+    """Wenn das SVG nicht parsebar ist, MUSS save_logo 400 liefern."""
+    broken = b"<svg xmlns='http://www.w3.org/2000/svg'><rect"  # nicht geschlossen
+    r = client.post(
+        "/api/cockpit/branding/logo",
+        files={"file": ("broken.svg", broken, "image/svg+xml")},
+    )
+    assert r.status_code == 400, r.text

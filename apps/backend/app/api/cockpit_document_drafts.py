@@ -77,7 +77,12 @@ def preview_pdf(
 
     # 3) Cache-Lookup (vor Rate-Limit-Erhöhung — ein HIT soll *nicht* zählen,
     #    sonst dreht jeder Cache-Treffer den Counter unnötig hoch).
-    cached = draft_preview_service.get_cached_pdf(template_key, content_html)
+    #    Welle-2-Review: Cache ist org-gescoped (org_id ist Pflicht-Bestandteil
+    #    des Keys), damit Org A nicht aus Versehen ein PDF aus dem Cache von
+    #    Org B serviert bekommt.
+    cached = draft_preview_service.get_cached_pdf(
+        ctx.org_id, template_key, content_html
+    )
     if cached is not None:
         return Response(
             content=cached,
@@ -94,7 +99,9 @@ def preview_pdf(
 
     # 5) Render (WeasyPrint, watermark=False).
     pdf_bytes = draft_preview_service.render_html_to_pdf(content_html)
-    draft_preview_service.put_cached_pdf(template_key, content_html, pdf_bytes)
+    draft_preview_service.put_cached_pdf(
+        ctx.org_id, template_key, content_html, pdf_bytes
+    )
 
     return Response(
         content=pdf_bytes,

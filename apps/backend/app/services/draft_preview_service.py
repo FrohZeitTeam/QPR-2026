@@ -7,20 +7,27 @@ Stellt drei Dinge bereit:
   aber **ohne** Wasserzeichen und ohne Jinja2-Template, da der Body bereits
   vom Editor stammt).
 * :func:`get_cached_pdf` / :func:`put_cached_pdf` – kurzlebiger in-memory
-  Cache (TTL 60 s) gekeyed über (template_key, sha256(content_html)).
+  Cache (TTL 60 s) gekeyed über ``(org_id, template_key, sha256(content_html))``.
 * :func:`check_and_increment_rate_limit` – org-gebundener
   Stunden-Counter (max 30 Renders/Stunde/Org, reset am Stundenwechsel).
 
-Bewusst nichts persistiert: Vorschau ist flüchtig, der Editor ruft den
-Endpoint mit jedem Tipp-Pause-Trigger erneut auf. In-memory genügt, weil
-ein einzelner Backend-Prozess die Tipp-Pausen einer Org erhält
-(Sticky-Session auf Reverse-Proxy ist nicht erforderlich – im worst case
-sieht der User halt zweimal „MISS“).
+Welle-2-Review-Härtungen
+------------------------
+1. **Cache org-gescoped**: Vorher floss nur ``template_key + sha256(html)`` in
+   den Key — Org A und Org B mit identischem HTML teilten den Cache-Eintrag.
+   Kein Tenant-Datenleak (Daten sind Caller-supplied), aber Cache-Probing per
+   Timing möglich + Verletzung der Tenant-Isolations-Disziplin. Jetzt geht
+   ``org_id`` in den Key, der Cache ist pro Org getrennt.
+2. **Rate-Limit persistent**: Vorher in-memory pro Prozess — bei N gunicorn-/
+   uvicorn-Workern bekam jede Org N × 30 Renders/h. Jetzt: Redis-INCR mit
+   ``EXPIRE 3600`` (gleicher Storage wie ``settings.limiter_storage_uri``).
+   Fallback auf in-memory, wenn die Konfiguration ``memory://`` ist (Dev/Tests).
 """
 
 from __future__ import annotations
 
 import hashlib
+import logging
 import threading
 import time
 from dataclasses import dataclass
@@ -28,6 +35,10 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import HTTPException, status
+
+from app.core.settings import settings
+
+_logger = logging.getLogger("app.cockpit.preview_pdf")
 
 # Body-Limit: 5 MB roher HTML — alles darüber wird abgelehnt (Schutz vor
 # Speicher-/CPU-Spikes; ein realer Dokument-Entwurf liegt weit darunter).
@@ -57,19 +68,23 @@ def _now() -> float:
     return time.monotonic()
 
 
-def _cache_key(template_key: str, content_html: str) -> str:
-    """Stabiler Cache-Key: template_key + sha256(content_html).
+def _cache_key(org_id: int, template_key: str, content_html: str) -> str:
+    """Stabiler Cache-Key: org_id + template_key + sha256(content_html).
 
-    template_key fließt mit ein, damit unterschiedliche Vorlagen bei zufällig
-    identischem HTML-Inhalt nicht kollidieren.
+    Welle-2-Review: org_id ist Pflicht-Bestandteil — verhindert Cross-Tenant-
+    Sharing (selbst bei identischem HTML zwischen zwei Orgs wird zweimal
+    gerendert) und ist konsistent zur Tenant-Isolations-Disziplin im Rest
+    der Codebasis.
     """
     digest = hashlib.sha256(content_html.encode("utf-8")).hexdigest()
-    return f"{template_key}:{digest}"
+    return f"{org_id}:{template_key}:{digest}"
 
 
-def get_cached_pdf(template_key: str, content_html: str) -> Optional[bytes]:
+def get_cached_pdf(
+    org_id: int, template_key: str, content_html: str
+) -> Optional[bytes]:
     """Liefert gecachte PDF-Bytes oder None bei Miss/abgelaufen."""
-    key = _cache_key(template_key, content_html)
+    key = _cache_key(org_id, template_key, content_html)
     with _cache_lock:
         entry = _cache.get(key)
         if entry is None:
@@ -81,9 +96,11 @@ def get_cached_pdf(template_key: str, content_html: str) -> Optional[bytes]:
         return entry.pdf_bytes
 
 
-def put_cached_pdf(template_key: str, content_html: str, pdf_bytes: bytes) -> None:
+def put_cached_pdf(
+    org_id: int, template_key: str, content_html: str, pdf_bytes: bytes
+) -> None:
     """Speichert PDF-Bytes im in-memory Cache (TTL 60 s)."""
-    key = _cache_key(template_key, content_html)
+    key = _cache_key(org_id, template_key, content_html)
     with _cache_lock:
         _cache[key] = _CacheEntry(pdf_bytes=pdf_bytes, inserted_at=_now())
         # opportunistisches GC: bei jedem put auch abgelaufene Einträge entsorgen
@@ -117,38 +134,115 @@ class _RateBucket:
 _rate_lock = threading.Lock()
 _rate_buckets: dict[int, _RateBucket] = {}
 
+# Redis-Client wird lazy initialisiert (erst beim ersten Request). Bei
+# ``memory://`` oder fehlendem Redis fallen wir auf in-memory zurueck.
+_redis_client = None
+_redis_init_lock = threading.Lock()
+
+
+def _redis_url() -> str:
+    """Liefert die konfigurierte Storage-URL.
+
+    Identisch zur slowapi-Konfiguration in ``app.core.rate_limit`` —
+    in Prod ``redis://redis:6379/0``, in Tests/Dev ``memory://``.
+    """
+    return settings.limiter_storage_uri or "memory://"
+
+
+def _get_redis():
+    """Lazy Redis-Client. Liefert None, wenn kein Redis konfiguriert/erreichbar."""
+    global _redis_client
+    if _redis_client is not None:
+        return _redis_client
+    url = _redis_url()
+    if not url.startswith("redis://") and not url.startswith("rediss://"):
+        return None
+    with _redis_init_lock:
+        if _redis_client is not None:
+            return _redis_client
+        try:
+            import redis  # type: ignore
+            _redis_client = redis.Redis.from_url(
+                url, socket_timeout=0.5, socket_connect_timeout=0.5
+            )
+            # Ping einmalig — wenn das fehlschlaegt, lassen wir den Client
+            # gesetzt, damit nicht jeder Request neu connectet; spaetere
+            # Operationen werfen dann und fallen ueber except auf in-memory zurueck.
+            _redis_client.ping()
+        except Exception as exc:  # pragma: no cover — Boot-Path
+            _logger.warning("preview rate-limit: redis unavailable, falling back to in-memory: %s", exc)
+            _redis_client = None
+    return _redis_client
+
 
 def _current_hour_epoch() -> int:
     return int(time.time()) // 3600
 
 
+def _raise_rate_limited() -> None:
+    raise HTTPException(
+        status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+        detail=(
+            "Vorschau-Limit erreicht (30 Renders pro Stunde). "
+            "Bitte später erneut versuchen."
+        ),
+    )
+
+
 def check_and_increment_rate_limit(org_id: int) -> None:
     """Wirft 429, wenn die Org das Stunden-Limit überschritten hat.
 
-    Bei erfolgreichem Check wird der Counter atomar erhöht. Reset erfolgt
-    automatisch beim Stundenwechsel (neuer ``hour_epoch``).
+    Welle-2-Review: nutzt Redis-INCR + EXPIRE 3600, sobald ``limiter_storage_uri``
+    auf einen Redis-Endpoint zeigt — damit teilen sich ALLE uvicorn-/gunicorn-
+    Worker denselben Counter. Fallback auf in-memory, wenn kein Redis verfuegbar
+    (Dev/Tests laufen damit unveraendert).
+
+    Reset erfolgt automatisch beim Stundenwechsel (neue Bucket-Key bzw. Ablauf
+    der Redis-Key).
     """
     current = _current_hour_epoch()
+    rds = _get_redis()
+    if rds is not None:
+        # Redis-Pfad: atomar INCR + (einmalig) EXPIRE setzen.
+        key = f"draft_preview_rl:{org_id}:{current}"
+        try:
+            new_count = rds.incr(key)
+            # Bei Erstanlage Ablauf setzen — etwas grosszuegig 3700 s, damit
+            # ein knapper Stundenwechsel keine Frueh-Verfallenden Buckets erzeugt.
+            if new_count == 1:
+                rds.expire(key, 3700)
+            if new_count > RATE_LIMIT_PER_HOUR:
+                _raise_rate_limited()
+            return
+        except HTTPException:
+            raise
+        except Exception as exc:  # pragma: no cover — Redis kurzfristig weg
+            # Wir wollen die Vorschau nicht voellig blockieren, aber loggen.
+            _logger.warning("preview rate-limit: redis incr failed, falling back to in-memory: %s", exc)
+            # absichtlich kein return — durchfallen in den in-memory-Pfad
+
     with _rate_lock:
         bucket = _rate_buckets.get(org_id)
         if bucket is None or bucket.hour_epoch != current:
             bucket = _RateBucket(hour_epoch=current, count=0)
             _rate_buckets[org_id] = bucket
         if bucket.count >= RATE_LIMIT_PER_HOUR:
-            raise HTTPException(
-                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                detail=(
-                    "Vorschau-Limit erreicht (30 Renders pro Stunde). "
-                    "Bitte später erneut versuchen."
-                ),
-            )
+            _raise_rate_limited()
         bucket.count += 1
 
 
 def reset_rate_limit() -> None:
-    """Test-Helper: setzt alle Rate-Limit-Buckets zurück."""
+    """Test-Helper: setzt alle Rate-Limit-Buckets (in-memory + Redis) zurück."""
     with _rate_lock:
         _rate_buckets.clear()
+    rds = _get_redis()
+    if rds is not None:
+        try:
+            # Nur unsere Keys — verhindert versehentliches Flushen fremder Daten.
+            for key in rds.scan_iter("draft_preview_rl:*"):
+                rds.delete(key)
+        except Exception:  # pragma: no cover — bestes-Bemuehen in Tests
+            pass
 
 
 # ─── Rendering ────────────────────────────────────────────────────────────────

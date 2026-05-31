@@ -176,3 +176,36 @@ def test_preview_cache_hit_does_not_consume_rate_budget(
         r = client.post(url, json={"content_html": _SAMPLE_HTML})
         assert r.status_code == 200
         assert r.headers.get("X-Preview-Cache") == "HIT"
+
+
+# ─── Welle-2-Review: Cache ist org-gescoped ────────────────────────────────
+
+
+def test_cache_is_org_scoped(client, onboarded_org, second_org_client, monkeypatch):
+    """Org A und Org B mit identischem HTML teilen den Cache NICHT.
+
+    Vor dem Fix nutzte ``_cache_key`` nur ``template_key + sha256(html)`` —
+    zwei Orgs mit demselben Inhalt landeten im selben Cache-Eintrag.
+    Jetzt ist ``org_id`` Pflicht-Bestandteil des Keys.
+    """
+    monkeypatch.setattr(
+        draft_preview_service, "render_html_to_pdf", lambda html: b"%PDF-stub"
+    )
+
+    url = f"/api/cockpit/document-drafts/{_VALID_TEMPLATE}/preview-pdf"
+    body = {"content_html": _SAMPLE_HTML}
+
+    # Org A: MISS (Renderer wird gerufen)
+    r_a = client.post(url, json=body)
+    assert r_a.status_code == 200
+    assert r_a.headers.get("X-Preview-Cache") == "MISS"
+
+    # Org B mit *identischem* Body: MUSS ebenfalls MISS sein — sonst teilt sie
+    # sich den Eintrag mit Org A.
+    r_b = second_org_client.post(url, json=body)
+    assert r_b.status_code == 200, r_b.text
+    assert r_b.headers.get("X-Preview-Cache") == "MISS"
+
+    # Erst der ZWEITE Aufruf der gleichen Org liefert HIT.
+    r_a2 = client.post(url, json=body)
+    assert r_a2.headers.get("X-Preview-Cache") == "HIT"

@@ -87,7 +87,10 @@ def test_bloat_protection_caps_at_50(client, draft, monkeypatch):
     # Schwelle kurz absenken, damit jeder Save eine neue Version wird.
     from app.services import template_version_service
 
-    monkeypatch.setattr(template_version_service, "MIN_DIFF_CHARS", 1)
+    # Schwelle auf „nur exakt identisch ist klein" — jeder noch so kleine
+    # Edit wird zur neuen Version (sonst landen 55 winzige Schritte in einer
+    # einzigen Merge-Version und der Cap kann nicht greifen).
+    monkeypatch.setattr(template_version_service, "MIN_SIMILARITY", 1.0)
 
     for i in range(55):
         _save(client, draft.id, f"<p>Iteration {i} {'-' * 200}</p>")
@@ -107,7 +110,10 @@ def test_bloat_protection_caps_at_50(client, draft, monkeypatch):
 def test_list_versions_descending(client, draft, monkeypatch):
     from app.services import template_version_service
 
-    monkeypatch.setattr(template_version_service, "MIN_DIFF_CHARS", 1)
+    # Schwelle auf „nur exakt identisch ist klein" — jeder noch so kleine
+    # Edit wird zur neuen Version (sonst landen 55 winzige Schritte in einer
+    # einzigen Merge-Version und der Cap kann nicht greifen).
+    monkeypatch.setattr(template_version_service, "MIN_SIMILARITY", 1.0)
 
     for i in range(3):
         _save(client, draft.id, f"<p>v{i} {'-' * 200}</p>")
@@ -139,7 +145,10 @@ def test_version_detail_404(client, draft):
 def test_restore_creates_additive_top_version(client, draft, db_session, monkeypatch):
     from app.services import template_version_service
 
-    monkeypatch.setattr(template_version_service, "MIN_DIFF_CHARS", 1)
+    # Schwelle auf „nur exakt identisch ist klein" — jeder noch so kleine
+    # Edit wird zur neuen Version (sonst landen 55 winzige Schritte in einer
+    # einzigen Merge-Version und der Cap kann nicht greifen).
+    monkeypatch.setattr(template_version_service, "MIN_SIMILARITY", 1.0)
 
     _save(client, draft.id, "<p>Alt — " + "A" * 200 + "</p>")
     _save(client, draft.id, "<p>Neu — " + "B" * 200 + "</p>")
@@ -186,10 +195,31 @@ def test_foreign_org_cannot_restore(client, draft, second_org_client):
 # ── Service-Unit-Test (Diff-Funktion) ────────────────────────────────────────
 
 
-def test_diff_size_counts_length_and_mismatch():
-    from app.services.template_version_service import _diff_size
+def test_similarity_returns_full_ratio_for_identical():
+    """Welle-2-Review: SequenceMatcher.ratio() statt Hamming-Praefix-Diff.
 
-    assert _diff_size("abc", "abc") == 0
-    assert _diff_size("abc", "abd") == 1  # 1 Mismatch
-    assert _diff_size("abc", "abcd") == 1  # 1 Laengen-Diff
-    assert _diff_size("abc", "xyzabc") == 6  # 3 mismatch (abc vs xyz prefix) + 3 len_diff
+    Wichtig: ``_similarity`` muss kleine Mid-Document-Insertions als „klein"
+    erkennen — die alte Hamming-Variante zaehlte das verschobene Suffix
+    als Mismatch-Reihe und gab die Bloat-Schwelle de facto auf.
+    """
+    from app.services.template_version_service import _similarity
+
+    assert _similarity("abc", "abc") == 1.0
+    assert _similarity("", "") == 1.0
+    # 1-Zeichen-Insertion in der Mitte: muss aehnlich, NICHT disjunkt sein.
+    assert _similarity("abcdef", "abcXdef") > 0.9
+    # voellig verschieden -> deutlich unter 0.5
+    assert _similarity("aaaaaa", "bbbbbb") < 0.5
+
+
+def test_similarity_handles_mid_document_insertion_for_long_text():
+    """Regression: alte _diff_size lieferte fuer eine 1-Zeichen-Insertion in
+    einem 1000-Zeichen-Dokument einen Diff weit ueber 100 (Hamming-Drift) und
+    triggerte deshalb eine neue Version. ratio() liegt hier ueber 0.99 → Merge.
+    """
+    from app.services.template_version_service import _similarity, MIN_SIMILARITY
+
+    base = "Lorem ipsum dolor sit amet. " * 40
+    # Eine winzige Insertion mitten ins Dokument.
+    nudged = base[:500] + "X" + base[500:]
+    assert _similarity(base, nudged) >= MIN_SIMILARITY
