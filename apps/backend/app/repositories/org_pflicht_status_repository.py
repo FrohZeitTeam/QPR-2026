@@ -191,6 +191,9 @@ def bulk_upsert(
             status=item["status"],
             status_quelle=status_quelle,
             naechste_pruefung=item.get("naechste_pruefung"),
+            # 'notiz' im Bulk-Kontext = Inferenz-Begründung (Issue #259).
+            # Wird im UI als "Auto-Status-Erklärung" angezeigt.
+            notiz=item.get("notiz"),
             geaendert_durch=geaendert_durch,
             grund=grund,
         )

@@ -1,0 +1,21 @@
+/**
+ * Cockpit-Pflichten-Seite (Issues #257 + #253 + #254 + #259).
+ *
+ * Bewusst eigener Pfad /cockpit/atlas (statt Tab-Switch im bestehenden
+ * /cockpit/heute) gewählt: das Pflichten-Cockpit hat genug Eigenstand
+ * (Filter, Drip, Override, History), dass es eine eigene Route verdient —
+ * verlinkbar, browserisch zurück-fähig, kein Tab-State-Bug.
+ */
+import { PflichtenDashboard } from "@/components/cockpit/PflichtenDashboard";
+
+export const metadata = {
+  title: "Pflichten-Cockpit",
+};
+
+export default function CockpitAtlasPage() {
+  return (
+    <div className="mx-auto max-w-6xl">
+      <PflichtenDashboard />
+    </div>
+  );
+}

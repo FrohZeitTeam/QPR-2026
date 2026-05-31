@@ -31,6 +31,10 @@ class AtlasRepository:
         self.profil_vocabulary: dict[str, Any] = {}
         self.version: str = "unknown"
         self.version_meta: dict[str, str] = {}
+        # Tier-Map kommt aus scope/inventar.yaml (Issue #253) — die einzelnen
+        # Pflicht-YAMLs kennen ihr Tier NICHT, das ist eine Workshop-/Roadmap-
+        # Klassifikation, die wir hier zusammenführen.
+        self.tier_by_pflicht_id: dict[str, str] = {}
 
     @property
     def pflichten(self) -> list[Pflicht]:
@@ -46,6 +50,12 @@ class AtlasRepository:
 
     def by_kategorie(self, kategorie: str) -> list[Pflicht]:
         return [p for p in self.master_pflichten if p.kategorie == kategorie]
+
+    def get_tier(self, pflicht_id: str) -> str | None:
+        """Liefert 'A' | 'B' | 'C' oder None — Letzteres bedeutet:
+        Pflicht steht (noch) nicht im Long-List-Inventar oder hat dort
+        kein tier-Feld. UI rendert dann „—"."""
+        return self.tier_by_pflicht_id.get(pflicht_id)
 
 
 def load_atlas(atlas_path: Path | None = None, strict: bool = True) -> AtlasRepository:
@@ -79,6 +89,32 @@ def load_atlas(atlas_path: Path | None = None, strict: bool = True) -> AtlasRepo
     vocab_path = p / "scope" / "profil-vocabulary.yaml"
     if vocab_path.exists():
         repo.profil_vocabulary = yaml.safe_load(vocab_path.read_text(encoding="utf-8")) or {}
+
+    # Inventar-Long-List → Tier-Map (Issue #253).
+    # Datei darf fehlen (alte Atlas-Snapshots haben sie nicht) — dann ist
+    # tier_by_pflicht_id leer und alle Pflichten landen im "—"-Bucket.
+    inventar_path = p / "scope" / "inventar.yaml"
+    if inventar_path.exists():
+        try:
+            inventar = yaml.safe_load(inventar_path.read_text(encoding="utf-8")) or []
+        except Exception:
+            inventar = []
+        if isinstance(inventar, list):
+            for entry in inventar:
+                if not isinstance(entry, dict):
+                    continue
+                # Alias-Einträge erben das Tier vom Master — der Master steht
+                # immer vorher in der Sortierung tier > prioritaet > id.
+                pid = entry.get("id_vorschlag")
+                tier = entry.get("tier")
+                if not pid:
+                    continue
+                if tier in ("A", "B", "C"):
+                    repo.tier_by_pflicht_id[pid] = tier
+                else:
+                    alias_of = entry.get("alias_of")
+                    if alias_of and alias_of in repo.tier_by_pflicht_id:
+                        repo.tier_by_pflicht_id[pid] = repo.tier_by_pflicht_id[alias_of]
 
     # VERSION-Datei (qm-research-Snapshot-Pin)
     version_path = p / "VERSION"

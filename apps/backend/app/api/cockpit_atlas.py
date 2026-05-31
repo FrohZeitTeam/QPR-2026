@@ -16,9 +16,11 @@ from sqlalchemy.orm import Session
 from app.atlas import AtlasFilter, InferenceEngine
 from app.core.auth import CurrentContext, require_role
 from app.db.session import get_db
+from app.models.user import User
 from app.repositories import org_pflicht_status_repository as status_repo
 from app.schemas.cockpit_atlas import (
-    CalendarEntryOut, ComplianceScore, InferenzRunResult, PflichtMitStatus,
+    CalendarEntryOut, ComplianceScore, InferenzRunResult, OverrideRequest,
+    PflichtMitStatus, StatusHistoryEntry,
 )
 from app.schemas.profil_wizard import (
     ProfilFelderRead, ProfilFelderUpdate, ProfilFelderUpdateResult,
@@ -71,6 +73,12 @@ def get_relevante_pflichten(
     out: list[PflichtMitStatus] = []
     for fp in relevante:
         s = status_by_pflicht.get(fp.pflicht.id)
+        # Inferenz-Begründung nur ausliefern wenn der aktuelle Status auch
+        # tatsächlich aus der Inferenz stammt — bei manuellem Override würde
+        # die alte Begründung sonst falsch wirken.
+        begruendung = (
+            s.notiz if s is not None and s.status_quelle == "inferenz" else None
+        )
         out.append(PflichtMitStatus(
             id=fp.pflicht.id,
             titel=fp.pflicht.titel,
@@ -79,6 +87,8 @@ def get_relevante_pflichten(
             status_quelle=s.status_quelle if s is not None else None,
             naechste_pruefung=s.naechste_pruefung if s is not None else None,
             profil_unvollstaendig=fp.profil_unvollstaendig,
+            tier=atlas_repo.get_tier(fp.pflicht.id),
+            inferenz_begruendung=begruendung,
         ))
     return out
 
@@ -121,6 +131,9 @@ def post_inferenz_run(
         items.append({
             "pflicht_id": fp.pflicht.id,
             "status": status_value,
+            # Begründung der gematchten Regel — landet in org_pflicht_status.notiz,
+            # damit die UI im Detail-Drawer den "Warum?"-Block rendern kann (#259).
+            "notiz": result.begruendung or None,
         })
 
     # Pflicht-IDs, die einen Override hatten UND in den Inferenz-Vorschlägen vorkamen
@@ -152,6 +165,108 @@ def post_inferenz_run(
         count_overrides_geschuetzt=overrides_geschuetzt,
         count_klaerung_noetig=klaerung_noetig,
     )
+
+
+# ─── Issue #259: User-Override + History ─────────────────────────────────────
+
+
+@router.post("/status", response_model=PflichtMitStatus)
+def post_status_override(
+    payload: OverrideRequest,
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_WRITE_ROLES)),
+    db: Session = Depends(get_db),
+) -> PflichtMitStatus:
+    """User-Override des Pflicht-Status (ADR 0004 Grundprinzip 2).
+
+    Validiert pflicht_id gegen den geladenen Atlas (422 bei unbekannt). Schreibt
+    Override-Marker (ueberschrieben_durch, ueberschrieben_am) und History-Zeile.
+    Quelle wird hart auf 'manuell' gesetzt — auch wenn der Status danach zufällig
+    derselbe ist wie der Inferenz-Vorschlag.
+
+    Org-Scope kommt IMMER aus ctx.org_id, nie aus dem Body — kein Cross-Tenant-Risiko.
+    """
+    atlas_repo = _get_atlas_repo(request)
+
+    if atlas_repo.get(payload.pflicht_id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=f"Pflicht-ID '{payload.pflicht_id}' ist im Atlas unbekannt",
+        )
+
+    row = status_repo.override(
+        db,
+        org_id=ctx.org_id,
+        pflicht_id=payload.pflicht_id,
+        status=payload.status,
+        user_id=ctx.user.id,
+        grund=payload.grund,
+    )
+    db.commit()
+    db.refresh(row)
+
+    pflicht = atlas_repo.get(payload.pflicht_id)
+    # Begründung NICHT mitgeben — der aktuelle Status kommt jetzt vom User,
+    # nicht von der Inferenz. UI rendert „manuell" statt „auto".
+    return PflichtMitStatus(
+        id=pflicht.id,
+        titel=pflicht.titel,
+        kategorie=pflicht.kategorie,
+        status=row.status,
+        status_quelle=row.status_quelle,
+        naechste_pruefung=row.naechste_pruefung,
+        profil_unvollstaendig=False,
+        tier=atlas_repo.get_tier(pflicht.id),
+        inferenz_begruendung=None,
+    )
+
+
+@router.get(
+    "/status/{pflicht_id}/history",
+    response_model=list[StatusHistoryEntry],
+)
+def get_status_history(
+    pflicht_id: str,
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_READ_ROLES)),
+    db: Session = Depends(get_db),
+) -> list[StatusHistoryEntry]:
+    """Liefert die chronologische History (jüngste zuerst) eines Status.
+
+    Strikt org-scoped: liefert nur Einträge der aktiven Org. Eine fremde Pflicht-ID
+    aus einer fremden Org würde mit einer leeren Liste antworten — kein 404, das
+    würde nur unnötig Tenant-Existenz leaken.
+
+    geaendert_durch wird zur E-Mail aufgelöst (lesbarer Audit-Trail). Bei
+    inzwischen gelöschten Usern ist das Feld None (ON DELETE SET NULL).
+    """
+    _get_atlas_repo(request)  # 503-Wache (konsistent mit anderen Endpunkten)
+
+    rows = status_repo.get_history(db, ctx.org_id, pflicht_id)
+
+    # User-IDs in einem Sweep zu Emails resolven — vermeidet N+1.
+    user_ids = {r.geaendert_durch for r in rows if r.geaendert_durch is not None}
+    email_by_id: dict[int, str] = {}
+    if user_ids:
+        for u in db.query(User).filter(User.id.in_(user_ids)).all():
+            email_by_id[u.id] = u.email
+
+    return [
+        StatusHistoryEntry(
+            id=r.id,
+            alt_status=r.alt_status,
+            alt_status_quelle=r.alt_status_quelle,
+            neu_status=r.neu_status,
+            neu_status_quelle=r.neu_status_quelle,
+            geaendert_durch=(
+                email_by_id.get(r.geaendert_durch)
+                if r.geaendert_durch is not None else None
+            ),
+            grund=r.grund,
+            geaendert_am=r.geaendert_am,
+        )
+        for r in rows
+    ]
 
 
 # ─── Issue #249: Compliance-Score ────────────────────────────────────────────

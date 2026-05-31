@@ -1,10 +1,22 @@
-"""Schemas für die Atlas-Cockpit-Endpunkte (Issues #247 + #248 + #249 + #250)."""
+"""Schemas für die Atlas-Cockpit-Endpunkte (Issues #247 + #248 + #249 + #250 + #253 + #259)."""
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
+
+
+# Erlaubte Werte für status_repo.override(...) — synchron mit dem CHECK im
+# Modell-Kommentar und dem Wertesatz der UI-Status-Dropdown.
+StatusValue = Literal[
+    "erforderlich",
+    "erfuellt",
+    "nicht-erforderlich",
+    "anlassbezogen",
+    "klaerung-noetig",
+    "in-arbeit",
+]
 
 
 class PflichtMitStatus(BaseModel):
@@ -22,6 +34,39 @@ class PflichtMitStatus(BaseModel):
     # True wenn AtlasFilter ein für die Pflicht relevantes Profil-Feld als leer
     # erkannt hat — UI kann dann gezielt zur Profil-Vervollständigung auffordern.
     profil_unvollstaendig: bool = False
+    # Tier-Klassifikation aus scope/inventar.yaml (Issue #253). 'A' / 'B' / 'C'
+    # oder None wenn nicht im Long-List-Inventar.
+    tier: Literal["A", "B", "C"] | None = None
+    # Begründung aus der letzten Inferenz-Engine-Antwort (Issue #259).
+    # NUR befüllt wenn status_quelle == 'inferenz'. Sonst None.
+    inferenz_begruendung: str | None = None
+
+
+class OverrideRequest(BaseModel):
+    """User-Override eines Pflicht-Status (Issue #259).
+
+    pflicht_id muss aus dem aktiven Atlas-Repo stammen — sonst 422.
+    grund ist optional, wird aber stark empfohlen (Audit-Trail).
+    """
+
+    pflicht_id: str = Field(min_length=1, max_length=120)
+    status: StatusValue
+    grund: str | None = Field(default=None, max_length=2000)
+
+
+class StatusHistoryEntry(BaseModel):
+    """Eine Zeile aus org_pflicht_status_history (Issue #259)."""
+
+    id: int
+    alt_status: str | None
+    alt_status_quelle: str | None
+    neu_status: str
+    neu_status_quelle: str
+    # User-Email statt opaker user_id — UI braucht "wer war's", nicht eine Zahl.
+    # None wenn der ändernde User inzwischen gelöscht wurde (ON DELETE SET NULL).
+    geaendert_durch: str | None
+    grund: str | None
+    geaendert_am: datetime
 
 
 class InferenzRunResult(BaseModel):
