@@ -71,8 +71,10 @@ def _prune_old_snapshots(db: Session, org_id: int) -> None:
     """Loescht die aeltesten Snapshots, sodass max. ``MAX_SNAPSHOTS_PER_ORG``
     je Org uebrig bleiben. Loescht auch die zugehoerigen ZIP-Dateien.
 
-    Wird **vor** dem Anlegen eines neuen Snapshots aufgerufen, damit unter
-    keinen Umstaenden mehr als das Limit zugleich existieren.
+    Wird **nach** erfolgreichem Build des neuen Snapshots aufgerufen — sonst
+    verlieren wir alte Snapshots, wenn der Build crasht (Disk full, Storage
+    down). Die Reihenfolge "erst bauen, dann rotieren" stellt sicher, dass
+    der Nutzer nie ersatzlos Snapshots verliert, wenn etwas schiefgeht.
     """
     snapshots = (
         db.query(MappeSnapshot)
@@ -80,9 +82,9 @@ def _prune_old_snapshots(db: Session, org_id: int) -> None:
         .order_by(MappeSnapshot.created_at.desc(), MappeSnapshot.id.desc())
         .all()
     )
-    # Wir lassen (MAX-1) bestehen, damit nach dem nachfolgenden Insert
-    # genau MAX Snapshots existieren.
-    overflow = snapshots[MAX_SNAPSHOTS_PER_ORG - 1:]
+    # Da Rotation NACH Insert laeuft, behalten wir genau MAX und loeschen alles
+    # ab Index MAX (die aeltesten).
+    overflow = snapshots[MAX_SNAPSHOTS_PER_ORG:]
     for old in overflow:
         _delete_snapshot_file(old.zip_path)
         db.delete(old)
@@ -155,7 +157,9 @@ def build_snapshot(
          - ``manifest.json`` (UTF-8)
          - pro Item: ``{titel-safe}__{id}.{ext}`` mit den Klartext-Bytes
       5. ``zip_path`` / ``size_bytes`` / ``item_count`` setzen, commit.
-      6. Rotation: aelteste Snapshots ueber MAX hinaus loeschen.
+      6. Rotation NACH erfolgreichem Commit: aelteste Snapshots ueber MAX
+         hinaus loeschen. Crasht der Build vorher, bleiben alte Snapshots
+         erhalten — der Nutzer verliert nichts ersatzlos.
 
     Idempotenz wird **nicht** garantiert — jeder Aufruf erzeugt einen neuen
     Snapshot. Das ist Absicht (manueller Cut-Off).
@@ -168,9 +172,6 @@ def build_snapshot(
 
     docs = _collect_active_docs(db, org_id)
     now = datetime.utcnow()
-
-    # Rotation VOR Insert — sicherzustellen, dass MAX nie ueberschritten wird.
-    _prune_old_snapshots(db, org_id)
 
     snapshot = MappeSnapshot(
         org_id=org_id,
@@ -237,6 +238,10 @@ def build_snapshot(
     snapshot.item_count = len(items_meta)
     db.commit()
     db.refresh(snapshot)
+    # Rotation NACH erfolgreichem Build — sonst verlieren wir alte Snapshots,
+    # wenn der Build crasht.
+    _prune_old_snapshots(db, org_id)
+    db.commit()
     return snapshot
 
 

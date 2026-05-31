@@ -1,7 +1,7 @@
 """mappe_snapshots — Snapshot-Export der Pruefungsmappe (Issue #272).
 
 Revision ID: 0042
-Revises: 0039
+Revises: 0041
 Create Date: 2026-06-01 12:00:00.000000
 
 Hintergrund

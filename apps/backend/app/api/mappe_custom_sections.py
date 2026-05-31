@@ -33,6 +33,7 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, require_role
 from app.db.session import get_db
+from app.models.mappe_item import MappeItem
 from app.repositories import mappe_item_repository
 from app.schemas.mappe_custom_section import (
     MappeCustomSectionCreate,
@@ -82,18 +83,20 @@ def create_custom_section(
     """
     safe_beschreibung = sanitize_template_html(payload.beschreibung)
 
-    row = mappe_item_repository.create(
-        db,
+    # Atomar in einem einzigen INSERT erzeugen — sonst existiert die Zeile
+    # zwischenzeitlich als 'standard' (server_default) und ist bei
+    # 2nd-commit-failure als 'Phantom-standard' nicht mehr ueber den
+    # Custom-Section-Endpoint loeschbar (409 Conflict).
+    row = MappeItem(
         org_id=ctx.org_id,
         title=payload.titel,
         content_html=safe_beschreibung,
+        order_index=mappe_item_repository._next_order_index(db, org_id=ctx.org_id),
+        section_typ=SECTION_TYP_CUSTOM,
+        custom_titel=payload.titel,
+        custom_beschreibung=safe_beschreibung,
     )
-    # Custom-Felder setzen + Diskriminator umflaggen. Wir nutzen den
-    # existierenden create()-Pfad fuer order_index/Audit und ergaenzen
-    # hier additiv die Custom-spezifischen Spalten.
-    row.section_typ = SECTION_TYP_CUSTOM
-    row.custom_titel = payload.titel
-    row.custom_beschreibung = safe_beschreibung
+    db.add(row)
     db.commit()
     db.refresh(row)
     return _to_read(row)
