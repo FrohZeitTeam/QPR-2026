@@ -26,6 +26,7 @@ export default defineConfig({
         `${SITE}/so-funktionierts`,
         `${SITE}/qm-cockpit`,
         `${SITE}/preise`,
+        `${SITE}/killer-kit`,
         `${SITE}/warteliste`,
         `${SITE}/faq`,
         `${SITE}/fuer/einzeldienst`,
