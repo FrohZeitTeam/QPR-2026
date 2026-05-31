@@ -57,16 +57,43 @@ def _get_atlas_repo(request: Request):
 @router.get("/relevante-pflichten", response_model=list[PflichtMitStatus])
 def get_relevante_pflichten(
     request: Request,
+    nur_md: bool = Query(
+        default=False,
+        description=(
+            "Issue #279 — wenn True, werden nur Pflichten geliefert, die einen "
+            "md_qpr_aspekt.betrifft-Eintrag haben (= sind im MD-Prüf-Set). "
+            "Dient dem 30-Tage-MD-Sprint-Onboarding-Pfad."
+        ),
+    ),
     ctx: CurrentContext = Depends(require_role(*_ATLAS_READ_ROLES)),
     db: Session = Depends(get_db),
 ) -> list[PflichtMitStatus]:
     """Liefert die Liste der für die aktive Org relevanten Pflichten (N1-Filter)
-    inkl. bereits in der DB gespeicherter Status (falls Inferenz schon lief)."""
+    inkl. bereits in der DB gespeicherter Status (falls Inferenz schon lief).
+
+    Mit ?nur_md=true wird zusätzlich auf Pflichten gefiltert, deren
+    md_qpr_aspekt.betrifft-Liste nicht leer ist — das ist die Teilmenge,
+    die der MD bei der QPR-2026-Prüfung tatsächlich sehen will.
+    """
     atlas_repo = _get_atlas_repo(request)
 
     profil = build_org_profil_from_db(db, ctx.org_id)
     filt = AtlasFilter(atlas_repo)
     relevante = filt.relevante_pflichten(profil)
+
+    if nur_md:
+        # md_qpr_aspekt liegt im model_extra (Pflicht.model_config = extra='allow').
+        # Wir filtern tolerant: Dict muss da sein UND betrifft-Liste muss
+        # mind. einen Eintrag haben. Pruefteil-only ohne betrifft reicht NICHT,
+        # weil das in der Praxis nur Hinweis-Metadaten sind, kein echter
+        # MD-Pruefpunkt.
+        filtered: list = []
+        for fp in relevante:
+            extras = fp.pflicht.model_extra or {}
+            md = extras.get("md_qpr_aspekt") or {}
+            if md.get("betrifft"):
+                filtered.append(fp)
+        relevante = filtered
 
     # Bereits gespeicherte Status für DIESE Org laden (Lookup-Tabelle)
     status_rows = status_repo.get_by_org(db, ctx.org_id)

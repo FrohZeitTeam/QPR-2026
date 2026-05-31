@@ -218,7 +218,22 @@ function extractError(e: unknown, fallback: string): string {
   return fallback;
 }
 
-export function useAtlasPflichten(): UseAtlasPflichtenResult {
+/**
+ * Issue #279 — Optionale Filter-Konfiguration.
+ *
+ * `nurMd=true` reicht das Query-Param ?nur_md=true an den Backend-Endpunkt
+ * durch; die Pflichten-Liste wird auf md_qpr_aspekt-relevante Eintraege
+ * eingegrenzt. Default (undefined / false) ist unveraendertes Verhalten,
+ * damit bestehende Cockpit/Express-Calls nicht beeintraechtigt sind.
+ */
+export interface UseAtlasPflichtenOptions {
+  nurMd?: boolean;
+}
+
+export function useAtlasPflichten(
+  options: UseAtlasPflichtenOptions = {},
+): UseAtlasPflichtenResult {
+  const { nurMd = false } = options;
   const [pflichten, setPflichten] = useState<PflichtMitStatus[] | null>(null);
   const [isLoading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -240,16 +255,22 @@ export function useAtlasPflichten(): UseAtlasPflichtenResult {
   const reload = useCallback(() => {
     setLoading(true);
     setLoadError(null);
+    // Issue #279 — Query-Param nur anhaengen wenn aktiviert; sonst bleibt
+    // die URL exakt wie vor diesem Hook-Change (= keine Cache-Kollision
+    // im Browser/Service-Worker).
+    const pflichtenUrl = nurMd
+      ? "/api/cockpit/atlas/relevante-pflichten?nur_md=true"
+      : "/api/cockpit/atlas/relevante-pflichten";
     // Parallel — Pflichten-Endpoint und Score-Endpoint blocken sich nicht.
     Promise.allSettled([
-      apiFetch<PflichtMitStatus[]>("/api/cockpit/atlas/relevante-pflichten")
+      apiFetch<PflichtMitStatus[]>(pflichtenUrl)
         .then((p) => setPflichten(p))
         .catch((e) => {
           setLoadError(extractError(e, "Pflichten konnten nicht geladen werden."));
         }),
       loadScore(),
     ]).finally(() => setLoading(false));
-  }, [loadScore]);
+  }, [loadScore, nurMd]);
 
   useEffect(() => {
     reload();

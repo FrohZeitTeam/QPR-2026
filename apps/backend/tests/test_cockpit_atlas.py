@@ -237,3 +237,52 @@ class TestTenantIsolation:
         b_org_ids = {s.org_id for s in b_rows}
         assert b_org_ids == {org_b.id}, \
             f"Cross-Tenant-Leak: Org-B-Query liefert Status für Orgs {b_org_ids}"
+
+
+# ─── Issue #279: ?nur_md=true Filter ─────────────────────────────────────────
+
+class TestNurMdFilter:
+    """30-Tage-MD-Sprint-Onboarding-Pfad — der GET /relevante-pflichten-Endpoint
+    kann auf md_qpr_aspekt-Pflichten gefiltert werden, ohne neuen Endpoint."""
+
+    @requires_atlas
+    def test_nur_md_true_ist_echte_teilmenge_von_default(
+        self, client, onboarded_org
+    ):
+        _ensure_atlas_loaded(client)
+        full = client.get("/api/cockpit/atlas/relevante-pflichten")
+        md = client.get("/api/cockpit/atlas/relevante-pflichten?nur_md=true")
+        assert full.status_code == 200, full.text
+        assert md.status_code == 200, md.text
+
+        full_ids = {p["id"] for p in full.json()}
+        md_ids = {p["id"] for p in md.json()}
+
+        # MD-Filter darf nichts hinzufügen — nur reduzieren.
+        assert md_ids.issubset(full_ids), \
+            f"nur_md liefert IDs ausserhalb der Vollliste: {md_ids - full_ids}"
+
+        # Filter macht nur Sinn wenn er echt filtert — sonst waere die
+        # Atlas-Daten-Lage kaputt (keine Pflicht hat md_qpr_aspekt).
+        # Sicherheitsnetz: mindestens 1 Pflicht muss md-relevant sein.
+        assert len(md_ids) >= 1, \
+            "Kein md_qpr_aspekt im Atlas — entweder Daten kaputt oder " \
+            "der Filter ist falsch implementiert"
+
+    @requires_atlas
+    def test_nur_md_false_default_unveraendert(
+        self, client, onboarded_org
+    ):
+        """Default-Verhalten darf sich durch das neue Query-Param NICHT
+        aendern — sonst brechen die anderen Cockpit-Tests still."""
+        _ensure_atlas_loaded(client)
+        ohne = client.get("/api/cockpit/atlas/relevante-pflichten")
+        explizit_false = client.get(
+            "/api/cockpit/atlas/relevante-pflichten?nur_md=false"
+        )
+        assert ohne.status_code == 200
+        assert explizit_false.status_code == 200
+        assert (
+            {p["id"] for p in ohne.json()}
+            == {p["id"] for p in explizit_false.json()}
+        )
