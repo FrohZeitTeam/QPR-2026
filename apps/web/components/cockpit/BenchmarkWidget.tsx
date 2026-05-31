@@ -151,8 +151,13 @@ export function BenchmarkWidget({
     );
   }
 
-  const tier = scoreTier(score.score_prozent);
-  const istBewertbar = score.vergleich !== "nicht-bewertbar" && score.score_prozent !== null;
+  // Defensiv (Review-Fix): wenn Backend score!=null aber vergleich='nicht-bewertbar'
+  // liefert (Vertragsbruch), zeigen wir den leer-Tier — sonst rendert der Kreis
+  // eine Zahl, während daneben "Noch nicht bewertbar" steht.
+  const effectiveScore =
+    score.vergleich === "nicht-bewertbar" ? null : score.score_prozent;
+  const tier = scoreTier(effectiveScore);
+  const istBewertbar = score.vergleich !== "nicht-bewertbar" && effectiveScore !== null;
   const istMock = score.branchen_median_quelle === "mock";
   const vergleich = vergleichLabel(score.vergleich, score.branchen_median);
 
@@ -169,11 +174,11 @@ export function BenchmarkWidget({
                 : `Compliance-Score ${score.score_prozent} Prozent`
             }
           >
-            {score.score_prozent === null ? (
+            {effectiveScore === null ? (
               <span className="text-2xl font-bold">—</span>
             ) : (
               <span className="text-3xl font-bold leading-none">
-                {score.score_prozent}
+                {effectiveScore}
                 <span className="text-base font-medium">%</span>
               </span>
             )}
@@ -217,14 +222,19 @@ export function BenchmarkWidget({
               </p>
             )}
 
-            {/* Mock-Disclaimer — nur wenn bewertbar (sonst irrelevant) UND Mock */}
-            {istBewertbar && istMock && (
+            {/* Mock-Disclaimer (Review-Fix #262): IMMER sichtbar wenn Quelle='mock',
+                auch im nicht-bewertbar-Pfad. Compliance-Hinweis darf nicht
+                versteckt werden — User könnte den Wert sonst gegenüber MD/Aufsicht
+                zitieren. Amber-Banner konsistent zum versteckte-Pflichten-Banner. */}
+            {istMock && (
               <p
-                className="mt-2 text-xs text-gray-500"
+                className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900"
                 data-testid="benchmark-mock-disclaimer"
               >
-                ⚠ Branchen-Median ist heute eine Schätzung — echte Benchmark-Daten
-                in Vorbereitung.
+                <svg className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+                </svg>
+                Branchen-Median ist heute eine Orientierungs-Schätzung — echte Benchmark-Daten in Vorbereitung.
               </p>
             )}
           </div>
