@@ -87,6 +87,14 @@ export function ExpressTierA({
     [pflichten],
   );
 
+  // Stabile ID-Liste als Dependency für den Detail-Lade-Effect — sonst
+  // feuert er nach jedem bulkOverride neu (pflichten ist neue Referenz, aber
+  // ID-Set bleibt identisch). Vermeidet doppelte Detail-Fetches während Submit.
+  const tierAIdsKey = useMemo(
+    () => tierAPflichten.map((p) => p.id).sort().join("|"),
+    [tierAPflichten],
+  );
+
   const [rows, setRows] = useState<TierARow[]>([]);
   const [detailsLoading, setDetailsLoading] = useState(true);
   // Default UNAKTIV: kein Eintrag = unbestaetigt. Set haelt „bereits erfuellt"-IDs.
@@ -120,7 +128,8 @@ export function ExpressTierA({
     return () => {
       abandoned = true;
     };
-  }, [tierAPflichten, loadDetail]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tierAIdsKey, loadDetail]);
 
   const sortedRows = useMemo(() => {
     return [...rows].sort((a, b) => sortRank(a) - sortRank(b));
@@ -165,7 +174,9 @@ export function ExpressTierA({
     }
     setSubmitting(false);
     if (fehler.length === 0) {
-      onFertig();
+      // Kurzes Toast/Splash damit der User sieht: 'X Pflichten bestaetigt'
+      // bevor wir ins Cockpit navigieren (Review-Fix #256).
+      setTimeout(() => onFertig(), 1200);
     }
   }
 
@@ -204,11 +215,25 @@ export function ExpressTierA({
           <h2 className="text-lg font-semibold text-petrol-800">
             Express: Tier-A-Pflichten bestaetigen
           </h2>
-          <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-            <strong>Diese Liste ist priorisiert nach Sanktionsrisiko</strong> — bitte alle Punkte vor MD-Pruefung bestaetigen.
-            Aktivieren Sie nur Pflichten, die bereits nachweislich erfuellt sind.
+          <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 space-y-1">
+            <p>
+              <strong>Diese Liste ist priorisiert nach Sanktionsrisiko</strong> — bitte alle Punkte vor MD-Pruefung bestaetigen.
+              Aktivieren Sie nur Pflichten, die bereits nachweislich erfuellt sind.
+            </p>
+            <p className="text-xs text-amber-800">
+              ⚠ Jede Bestaetigung wird in der Audit-History protokolliert (wer/wann/Grund) und ist beim MD-Audit nachvollziehbar.
+              Eine Falschbestaetigung kann sanktionsrelevant sein.
+            </p>
           </div>
         </header>
+
+        {submitting === false && submitOk !== null && submitOk > 0 && submitErrors.length === 0 && (
+          <Alert tone="success">
+            <p>
+              ✓ {submitOk} Pflicht{submitOk === 1 ? "" : "en"} bestaetigt — Cockpit wird gleich geoeffnet …
+            </p>
+          </Alert>
+        )}
 
         {submitErrors.length > 0 && (
           <Alert tone="error">
