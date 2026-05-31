@@ -39,6 +39,7 @@ from app.api.org import router as org_router
 from app.api.portfolio import router as portfolio_router
 from app.api.readiness import router as readiness_router
 from app.api.seal import router as seal_router
+from app.api.updates import router as updates_router
 from app.api.voice_memo import router as voice_memo_router
 from app.core.logging import configure_logging, get_logger
 from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
@@ -156,6 +157,7 @@ app.include_router(portfolio_router)
 app.include_router(readiness_router)
 app.include_router(seal_router)
 app.include_router(branding_router)
+app.include_router(updates_router)
 app.include_router(voice_memo_router)
 
 
@@ -197,6 +199,26 @@ def _load_atlas_on_boot() -> None:
             "Atlas-Boot fehlgeschlagen — App läuft ohne Atlas: %s", e,
         )
         app.state.atlas_repo = None
+        return
+
+    # Issue #276 — Diff gegen letzten gespeicherten Atlas-Snapshot, ggf.
+    # broadcast() fuer alle Orgs. Service ist tolerant: ohne Version-Pin
+    # passiert nichts; DB-Fehler werden geschluckt, damit das Booten nie
+    # an einem Push-Detail haengen bleibt.
+    try:
+        from app.db.session import SessionLocal
+        from app.services import atlas_update_service
+        db = SessionLocal()
+        try:
+            atlas_update_service.detect_and_broadcast(db, atlas_repo=repo)
+        finally:
+            db.close()
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).warning(
+            "Atlas-Update-Broadcast fehlgeschlagen — wird beim naechsten "
+            "Boot erneut versucht: %s", e,
+        )
 
 
 _INSECURE_SECRETS = frozenset({"", "change-me", "changeme", "secret", "dev", "test"})

@@ -5,6 +5,7 @@ import type { Org, User } from "@/lib/types";
 import { roleLabel } from "@/lib/qb-labels";
 import { TierBadge } from "@/components/ui/TierBadge";
 import { OrgSwitcher } from "@/components/OrgSwitcher";
+import { UpdateBadge } from "@/components/UpdateBadge";
 import { useAuth } from "@/lib/auth-context";
 
 interface AppTopbarProps {
@@ -70,6 +71,8 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
 
       {/* Right: Testphase + Nutzer-Identität + Abmelden (eine Reihe) */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Atlas-Update-Glocke (Issue #276) — fuer alle Eingeloggten sichtbar. */}
+        <UpdateBadge />
         {org && (
           <span className="hidden sm:contents">
             <TierBadge org={org} />
