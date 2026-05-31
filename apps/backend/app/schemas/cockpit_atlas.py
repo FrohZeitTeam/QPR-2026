@@ -40,6 +40,12 @@ class PflichtMitStatus(BaseModel):
     # Begründung aus der letzten Inferenz-Engine-Antwort (Issue #259).
     # NUR befüllt wenn status_quelle == 'inferenz'. Sonst None.
     inferenz_begruendung: str | None = None
+    # Verantwortliche Rollen aus pflicht.verantwortlich (Issue #261). Spiegelt
+    # die YAML-Werte 1:1 (z.B. ['inhaber', 'pdl', 'qmb']). Frontend filtert
+    # via OR: Pflicht matcht, wenn MINDESTENS eine aktive Rolle in der Liste
+    # vorkommt. Spezial-Wert 'alle-mitarbeitende' matcht jeden Rollen-Chip
+    # (alle sollen es sehen) — das macht das Frontend, nicht das Schema.
+    verantwortlich: list[str] = Field(default_factory=list)
 
 
 class OverrideRequest(BaseModel):

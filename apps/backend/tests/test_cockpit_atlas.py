@@ -71,6 +71,28 @@ class TestGetRelevantePflichten:
         assert "Atlas" in r.json()["detail"]
 
     @requires_atlas
+    def test_liefert_verantwortlich_pro_pflicht(self, client, onboarded_org):
+        """Issue #261 — jede Pflicht trägt die Liste verantwortlicher Rollen
+        (für den Rollen-Filter-Chip-Bar im Cockpit).
+
+        Mindestens eine Pflicht muss eine nicht-leere verantwortlich-Liste
+        haben (sonst wäre der Filter sinnlos) und alle Werte sind strings.
+        """
+        _ensure_atlas_loaded(client)
+        r = client.get("/api/cockpit/atlas/relevante-pflichten")
+        assert r.status_code == 200, r.text
+        data = r.json()
+        assert all("verantwortlich" in p for p in data), \
+            "verantwortlich fehlt in mindestens einer Pflicht"
+        assert all(isinstance(p["verantwortlich"], list) for p in data)
+        # Strings only — Frontend filtert direkt darauf
+        for p in data:
+            for r_ in p["verantwortlich"]:
+                assert isinstance(r_, str)
+        # Mindestens eine Pflicht hat Rollen — sonst nutzlos
+        assert any(p["verantwortlich"] for p in data)
+
+    @requires_atlas
     def test_zeigt_status_aus_db_nach_inferenz_run(
         self, client, db_session, onboarded_org
     ):

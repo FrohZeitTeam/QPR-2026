@@ -18,6 +18,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Alert,
   Button,
@@ -32,9 +33,16 @@ import {
   type PflichtMitStatus,
   type PflichtStatus,
 } from "@/hooks/useAtlasPflichten";
+import {
+  matchesRollenFilter,
+  parseRollenQuery,
+  serializeRollenQuery,
+  type RolleKey,
+} from "@/lib/rollen";
 import { BenchmarkWidget } from "./BenchmarkWidget";
 import { PflichtCard } from "./PflichtCard";
 import { PflichtDetail } from "./PflichtDetail";
+import { RollenFilterBar } from "./RollenFilterBar";
 
 // ─── localStorage helpers ──────────────────────────────────────────────────
 
@@ -126,6 +134,33 @@ export function PflichtenDashboard() {
   const [filterStatus, setFilterStatus] = useState<string>("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
+  // Rollen-Filter (Issue #261). State lebt im URL-Query (?rolle=qmb,pdl) —
+  // damit ist die Sicht direkt linkbar. Beim Toggle wird router.replace
+  // genutzt, nicht push: jeder Chip-Klick darf NICHT die Browser-History
+  // verschmutzen (sonst funktioniert der Zurück-Button nicht mehr sinnvoll).
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const aktiveRollen: Set<RolleKey> = useMemo(
+    () => parseRollenQuery(searchParams.get("rolle")),
+    [searchParams],
+  );
+
+  const handleRollenChange = useCallback(
+    (next: Set<RolleKey>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      const serialized = serializeRollenQuery(next);
+      if (serialized) {
+        params.set("rolle", serialized);
+      } else {
+        params.delete("rolle");
+      }
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [router, pathname, searchParams],
+  );
+
   useEffect(() => {
     setMounted(true);
     setShowAll(readBool(orgKey("show_all"), false));
@@ -174,6 +209,11 @@ export function PflichtenDashboard() {
   // Versteckt-Counter: Pflichten ohne Tier oder mit nicht-aktivem Tier — wir
   // zeigen das als Banner ("N weitere Pflichten — 'Alles zeigen' aktivieren")
   // damit der User nicht denkt, das System hätte was vergessen.
+  //
+  // Hinweis Issue #261: Rollen-Filter zählt NICHT in den Versteckt-Counter
+  // rein. Der Counter sagt "wegen Tier ausgeblendet" — ein aktiver
+  // Rollen-Filter ist eine bewusste User-Wahl, kein systemseitiges
+  // Verstecken. Sonst wäre die Banner-Aussage missverständlich.
   const versteckte_count: number = useMemo(() => {
     if (!pflichten || showAll) return 0;
     return pflichten.filter((p) => {
@@ -187,7 +227,9 @@ export function PflichtenDashboard() {
   const sichtbar: PflichtMitStatus[] = useMemo(() => {
     if (!pflichten) return [];
     return pflichten.filter((p) => {
-      // Pinned → IMMER sichtbar, alle anderen Filter werden ignoriert
+      // Pinned → IMMER sichtbar, alle anderen Filter werden ignoriert.
+      // Inkl. Rollen-Filter: der User hat die Pflicht bewusst gepinnt,
+      // ein Rollen-Switch soll sie nicht plötzlich verstecken.
       if (pinned.has(p.id)) return true;
       // Drip-Filter (nur wenn nicht "Alles zeigen")
       if (!showAll) {
@@ -201,9 +243,19 @@ export function PflichtenDashboard() {
         if (filterStatus === "__none__" && p.status !== null) return false;
         if (filterStatus !== "__none__" && p.status !== filterStatus) return false;
       }
+      // Rollen-Filter (Issue #261) — OR-Match, 'alle-mitarbeitende' immer drin
+      if (!matchesRollenFilter(p.verantwortlich, aktiveRollen)) return false;
       return true;
     });
-  }, [pflichten, pinned, showAll, dripTiers, filterKategorie, filterStatus]);
+  }, [
+    pflichten,
+    pinned,
+    showAll,
+    dripTiers,
+    filterKategorie,
+    filterStatus,
+    aktiveRollen,
+  ]);
 
   const selected = useMemo(() => {
     if (!selectedId || !pflichten) return null;
@@ -236,6 +288,10 @@ export function PflichtenDashboard() {
 
       {/* Benchmark-Widget (Issue #262) — Score + Branchen-Vergleich + Mock-Disclaimer */}
       <BenchmarkWidget score={score} isLoading={isLoading} error={scoreError} />
+
+      {/* Rollen-Filter (Issue #261) — DSB/QMB/PDL/... als Chip-Bar.
+          State lebt im URL-Query, damit Sichten direkt linkbar sind. */}
+      <RollenFilterBar aktive={aktiveRollen} onChange={handleRollenChange} />
 
       {/* Toggle-Bar */}
       <div className="flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3">

@@ -9,8 +9,21 @@
 
 import { Badge } from "@/components/ui";
 import type { PflichtMitStatus } from "@/hooks/useAtlasPflichten";
+import { ROLLE_LABELS, isKnownRolle } from "@/lib/rollen";
 import { StatusBadge } from "./StatusBadge";
 import { TierBadge } from "./TierBadge";
+
+/**
+ * Verantwortlich-Rollen kompakt als " · "-Liste (z.B. "PDL · QMB").
+ * Unbekannte Werte (zukünftige YAML-Erweiterung) werden tolerant
+ * weitergereicht — sonst würde eine YAML-Änderung die Karte stumm leer machen.
+ */
+function rollenKurztext(rollen: string[]): string {
+  if (rollen.length === 0) return "";
+  return rollen
+    .map((r) => (isKnownRolle(r) ? ROLLE_LABELS[r] : r))
+    .join(" · ");
+}
 
 interface PflichtCardProps {
   pflicht: PflichtMitStatus;
@@ -66,6 +79,7 @@ export function PflichtCard({
   variant = "card",
 }: PflichtCardProps) {
   const showProfilHinweis = pflicht.profil_unvollstaendig;
+  const rollenText = rollenKurztext(pflicht.verantwortlich);
 
   if (variant === "row") {
     return (
@@ -86,7 +100,15 @@ export function PflichtCard({
           <p className="truncate text-sm font-medium text-gray-900">
             {pflicht.titel}
           </p>
-          <p className="truncate text-xs text-gray-500">{pflicht.kategorie}</p>
+          <p className="truncate text-xs text-gray-500">
+            {pflicht.kategorie}
+            {rollenText && (
+              <>
+                <span className="mx-1.5 text-gray-300">·</span>
+                <span className="text-gray-400">{rollenText}</span>
+              </>
+            )}
+          </p>
         </div>
         <TierBadge tier={pflicht.tier} />
         <StatusBadge status={pflicht.status} />
@@ -137,6 +159,18 @@ export function PflichtCard({
       {showProfilHinweis && (
         <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1">
           Profilangabe fehlt — bitte ergänzen für genauere Bewertung
+        </p>
+      )}
+
+      {/* Verantwortlich-Rollen (Issue #261) — klein und grau, damit die Karte
+          ihren Fokus auf Titel/Status behält. Nur rendern, wenn auch Rollen
+          definiert sind (alte oder generische Pflichten haben keine). */}
+      {rollenText && (
+        <p
+          className="truncate text-[11px] text-gray-400"
+          title={`Verantwortlich: ${rollenText}`}
+        >
+          {rollenText}
         </p>
       )}
     </div>

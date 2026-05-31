@@ -6,6 +6,7 @@
  * (Filter, Drip, Override, History), dass es eine eigene Route verdient —
  * verlinkbar, browserisch zurück-fähig, kein Tab-State-Bug.
  */
+import { Suspense } from "react";
 import { PflichtenDashboard } from "@/components/cockpit/PflichtenDashboard";
 
 export const metadata = {
@@ -15,7 +16,12 @@ export const metadata = {
 export default function CockpitAtlasPage() {
   return (
     <div className="mx-auto max-w-6xl">
-      <PflichtenDashboard />
+      {/* Suspense erforderlich, weil PflichtenDashboard intern useSearchParams
+          nutzt (Issue #261 Rollen-Filter im Query-String). Next 14 bailt sonst
+          den kompletten Pfad auf Client-Rendering aus. */}
+      <Suspense fallback={null}>
+        <PflichtenDashboard />
+      </Suspense>
     </div>
   );
 }

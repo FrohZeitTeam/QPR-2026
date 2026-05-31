@@ -43,6 +43,13 @@ export interface PflichtMitStatus {
   profil_unvollstaendig: boolean;
   tier: PflichtTier;
   inferenz_begruendung: string | null;
+  /**
+   * Verantwortliche Rollen (Issue #261) — z.B. ['inhaber','pdl','qmb'].
+   * Spiegelt pflicht.verantwortlich aus dem Atlas-YAML. Wird im Cockpit
+   * vom Rollen-Filter-Chip-Bar konsumiert. Spezialwert 'alle-mitarbeitende'
+   * = Pflicht betrifft jeden, niemals durch Filter wegblenden.
+   */
+  verantwortlich: string[];
 }
 
 /** Spiegelt StatusHistoryEntry aus apps/backend/app/schemas/cockpit_atlas.py. */

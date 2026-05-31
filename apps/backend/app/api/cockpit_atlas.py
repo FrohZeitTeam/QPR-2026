@@ -91,6 +91,9 @@ def get_relevante_pflichten(
             profil_unvollstaendig=fp.profil_unvollstaendig,
             tier=atlas_repo.get_tier(fp.pflicht.id),
             inferenz_begruendung=begruendung,
+            # Rollen-Filter-Sicht (Issue #261). Pydantic default_factory
+            # schützt vor None-Listen aus älteren YAMLs.
+            verantwortlich=list(fp.pflicht.pflicht.verantwortlich or []),
         ))
     return out
 
@@ -220,6 +223,10 @@ def post_status_override(
         profil_unvollstaendig=False,
         tier=atlas_repo.get_tier(pflicht.id),
         inferenz_begruendung=None,
+        # Konsistent zur List-Sicht — sonst würde der Frontend-Inplace-Update
+        # nach einem Override die Rollen-Liste leeren und der Rollen-Filter
+        # versteckt die Pflicht plötzlich.
+        verantwortlich=list(pflicht.pflicht.verantwortlich or []),
     )
 
 
