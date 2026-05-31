@@ -18,7 +18,7 @@ import os
 from datetime import date
 
 from fastapi import APIRouter, BackgroundTasks, Body, Depends, HTTPException, Request, status
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
@@ -34,6 +34,7 @@ from app.models.mappe_share import MappeShare
 from app.services import (
     audit_service,
     email_service,
+    mappe_preview_cache,
     mappe_share_service,
     mappe_slots,
     org_service,
@@ -70,6 +71,89 @@ def get_slots(
         "pruefteil": org.pruefteil,
         "slots": mappe_slots.compute_slots(org.pruefteil, docs, date.today()),
     }
+
+
+# ─── Live-PDF-Vorschau (Issue #271) ──────────────────────────────────────────
+
+
+@router.get("/preview-pdf")
+def get_preview_pdf(
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Streamt die aktuelle Gesamtmappe als PDF (Cover + TOC + alle Belege).
+
+    Verwendung: Live-Iframe-Vorschau im Cockpit-Mappen-Editor. Reorder/Edit-
+    Aktionen am Editor feuern ein Window-CustomEvent, das Frontend re-fetcht
+    den Endpoint → Inhaber sieht sofort die Wirkung.
+
+    Performance-Schutz:
+      * In-Memory-Cache (TTL 120 s) keyed auf ``(org_id, items-state-hash)``;
+        unveränderter Mappe-Zustand kostet keinen Re-Build.
+      * Rate-Limit max 10 Builds/Stunde/Org auf Cache-Misses — verhindert
+        teure Render-Stürme bei pathologischem Klick-Spam.
+
+    Tenant-Isolation: ``ctx.org_id`` ist die einzige Quelle der Wahrheit für
+    die Auswahl der Dokumente — kein Query/Body/Path-Parameter, also kein
+    Org-Override per URL möglich.
+
+    ``watermark=False``: die Vorschau zeigt das echte Dokument ohne Banner
+    (Demo-Tarif-Wasserzeichen auf generierten Belegen bleibt davon unberührt
+    — das ist Tarif-Logik, kein Vorschau-Marker).
+    """
+    docs = document_repository.list_docs(db, ctx.org_id)
+    state_hash = mappe_preview_cache.compute_items_state_hash(docs)
+
+    cached = mappe_preview_cache.get_cached(ctx.org_id, state_hash)
+    if cached is not None:
+        return Response(
+            content=cached,
+            media_type="application/pdf",
+            headers={
+                "Cache-Control": "private, max-age=0, must-revalidate",
+                "X-Mappe-Preview-Cache": "hit",
+            },
+        )
+
+    if not mappe_preview_cache.check_rate_limit(ctx.org_id):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=(
+                "Zu viele PDF-Vorschauen in der letzten Stunde. "
+                "Bitte später erneut versuchen."
+            ),
+        )
+
+    org = get_organization_with_staff(db, ctx.org_id)
+    org_name = org.name if org else ""
+    pruefteil = org.pruefteil if org else ""
+
+    tmp_path = pruefungsmappe_service.build_mappe_pdf_to_file(
+        db,
+        ctx.org_id,
+        qb_filter=None,
+        org_name=org_name,
+        pruefteil=pruefteil,
+        org=org,
+    )
+    try:
+        with open(tmp_path, "rb") as fh:
+            pdf_bytes = fh.read()
+    finally:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+
+    mappe_preview_cache.put_cached(ctx.org_id, state_hash, pdf_bytes)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Cache-Control": "private, max-age=0, must-revalidate",
+            "X-Mappe-Preview-Cache": "miss",
+        },
+    )
 
 
 # ─── Share-Endpoints (Issue #231 + #240) ─────────────────────────────────────
