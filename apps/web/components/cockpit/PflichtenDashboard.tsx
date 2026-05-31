@@ -32,6 +32,7 @@ import {
   type PflichtMitStatus,
   type PflichtStatus,
 } from "@/hooks/useAtlasPflichten";
+import { BenchmarkWidget } from "./BenchmarkWidget";
 import { PflichtCard } from "./PflichtCard";
 import { PflichtDetail } from "./PflichtDetail";
 
@@ -111,6 +112,8 @@ export function PflichtenDashboard() {
     override,
     loadHistory,
     loadDetail,
+    score,
+    scoreError,
   } = useAtlasPflichten();
 
   // localStorage-States werden erst nach Mount gelesen, damit SSR-Hydration
@@ -230,6 +233,9 @@ export function PflichtenDashboard() {
           </Button>
         }
       />
+
+      {/* Benchmark-Widget (Issue #262) — Score + Branchen-Vergleich + Mock-Disclaimer */}
+      <BenchmarkWidget score={score} isLoading={isLoading} error={scoreError} />
 
       {/* Toggle-Bar */}
       <div className="flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3">

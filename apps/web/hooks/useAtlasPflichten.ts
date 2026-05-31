@@ -1,12 +1,15 @@
 /**
- * Hook für das Pflichten-Cockpit (Issues #257 + #253 + #254 + #259).
+ * Hook für das Pflichten-Cockpit (Issues #257 + #253 + #254 + #259 + #262).
  *
  * - usePflichten()  lädt GET /api/cockpit/atlas/relevante-pflichten
  * - override()      POST /api/cockpit/atlas/status (User-Override)
  * - loadHistory()   GET /api/cockpit/atlas/status/{id}/history
+ * - score           parallel zu Pflichten geladener Compliance-Score (#262)
  *
  * Der Hook hält die Liste lokal, override() updated die betroffene Zeile
- * in-place (kein Vollreload) — schnelle UI-Reaktion.
+ * in-place (kein Vollreload) — schnelle UI-Reaktion. Nach einem Override
+ * wird der Score automatisch neu geladen (Status-Verteilung hat sich
+ * verändert) — sonst zeigt das Benchmark-Widget veraltete Werte.
  */
 "use client";
 
@@ -133,6 +136,35 @@ export interface PflichtDetail {
   inferenz_begruendung: string | null;
 }
 
+// ─── Issue #262: ComplianceScore ───────────────────────────────────────────
+
+/** Spiegelt ComplianceScore aus apps/backend/app/schemas/cockpit_atlas.py. */
+export interface ComplianceScore {
+  /**
+   * null wenn keine bewertbare Pflicht — UI MUSS in dem Fall „Noch nicht
+   * bewertbar" rendern, nicht 0%.
+   */
+  score_prozent: number | null;
+  relevante_pflichten: number;
+  bewertbare_pflichten: number;
+  erfuellte_pflichten: number;
+  status_verteilung: Record<string, number>;
+  branchen_median: number;
+  /**
+   * 'mock' bis Issue #262 echte Benchmark-Daten liefert — UI MUSS bei 'mock'
+   * den Orientierungswert-Disclaimer rendern. Bewusst string, nicht enum,
+   * damit Backend zukünftige Quellen ('benchmark_db', 'crawl', ...) ohne
+   * Frontend-Lockstep ausspielen kann.
+   */
+  branchen_median_quelle: string;
+  /**
+   * 'nicht-bewertbar' | 'median' |
+   * 'besser-als-median-um-N-prozentpunkte' |
+   * 'schlechter-als-median-um-N-prozentpunkte'
+   */
+  vergleich: string;
+}
+
 interface UseAtlasPflichtenResult {
   pflichten: PflichtMitStatus[] | null;
   isLoading: boolean;
@@ -145,6 +177,11 @@ interface UseAtlasPflichtenResult {
   ) => Promise<PflichtMitStatus>;
   loadHistory: (pflicht_id: string) => Promise<StatusHistoryEntry[]>;
   loadDetail: (pflicht_id: string) => Promise<PflichtDetail>;
+  // Issue #262 — null wenn noch nie geladen oder Fehler beim Score-Fetch.
+  // Score-Fehler blockt absichtlich NICHT das Cockpit (Pflichten-Liste
+  // bleibt nutzbar, Widget rendert dann „Score nicht verfügbar").
+  score: ComplianceScore | null;
+  scoreError: string | null;
 }
 
 function extractError(e: unknown, fallback: string): string {
@@ -157,15 +194,34 @@ export function useAtlasPflichten(): UseAtlasPflichtenResult {
   const [pflichten, setPflichten] = useState<PflichtMitStatus[] | null>(null);
   const [isLoading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [score, setScore] = useState<ComplianceScore | null>(null);
+  const [scoreError, setScoreError] = useState<string | null>(null);
+
+  const loadScore = useCallback(async (): Promise<void> => {
+    // Bewusst NICHT mit setLoading(true) gekoppelt — Pflichten-Liste soll
+    // weiter sichtbar bleiben, auch wenn der Score noch nachlädt oder failed.
+    try {
+      const s = await apiFetch<ComplianceScore>("/api/cockpit/atlas/score");
+      setScore(s);
+      setScoreError(null);
+    } catch (e) {
+      setScoreError(extractError(e, "Score konnte nicht geladen werden."));
+    }
+  }, []);
 
   const reload = useCallback(() => {
     setLoading(true);
     setLoadError(null);
-    apiFetch<PflichtMitStatus[]>("/api/cockpit/atlas/relevante-pflichten")
-      .then((p) => setPflichten(p))
-      .catch((e) => setLoadError(extractError(e, "Pflichten konnten nicht geladen werden.")))
-      .finally(() => setLoading(false));
-  }, []);
+    // Parallel — Pflichten-Endpoint und Score-Endpoint blocken sich nicht.
+    Promise.allSettled([
+      apiFetch<PflichtMitStatus[]>("/api/cockpit/atlas/relevante-pflichten")
+        .then((p) => setPflichten(p))
+        .catch((e) => {
+          setLoadError(extractError(e, "Pflichten konnten nicht geladen werden."));
+        }),
+      loadScore(),
+    ]).finally(() => setLoading(false));
+  }, [loadScore]);
 
   useEffect(() => {
     reload();
@@ -190,9 +246,13 @@ export function useAtlasPflichten(): UseAtlasPflichtenResult {
           ? cur
           : cur.map((p) => (p.id === pflicht_id ? updated : p)),
       );
+      // Score nachladen — Status-Verteilung und Score-Prozent ändern sich
+      // durch jeden Override. Fire-and-forget; Fehler werden im scoreError
+      // gespiegelt und das Widget rendert dann „nicht verfügbar".
+      void loadScore();
       return updated;
     },
-    [],
+    [loadScore],
   );
 
   const loadHistory = useCallback(
@@ -222,5 +282,7 @@ export function useAtlasPflichten(): UseAtlasPflichtenResult {
     override,
     loadHistory,
     loadDetail,
+    score,
+    scoreError,
   };
 }
