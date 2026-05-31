@@ -37,6 +37,7 @@ from app.api.org import router as org_router
 from app.api.portfolio import router as portfolio_router
 from app.api.readiness import router as readiness_router
 from app.api.seal import router as seal_router
+from app.api.voice_memo import router as voice_memo_router
 from app.core.logging import configure_logging, get_logger
 from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 from app.core.rate_limit import limiter
@@ -151,6 +152,7 @@ app.include_router(portfolio_router)
 app.include_router(readiness_router)
 app.include_router(seal_router)
 app.include_router(branding_router)
+app.include_router(voice_memo_router)
 
 
 @app.get("/", include_in_schema=False)

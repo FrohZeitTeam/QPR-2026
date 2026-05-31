@@ -151,6 +151,15 @@ class Settings(BaseSettings):
     ki_model: str = "claude-opus-4-7"
     ki_max_tokens: int = 4000
 
+    # Voice-Memo-Transkription (Issue #274)
+    # Primaer: OpenAI Whisper (audio/webm + audio/ogg). Wenn der Key fehlt,
+    # faellt der Service auf eine Anthropic-Beschreibung des Audio-Inhalts
+    # zurueck (kein echtes Speech-to-Text, aber ausreichend fuer den MVP-
+    # Fallback). Sind BEIDE Keys leer, liefert der Endpoint 503.
+    openai_api_key: str = ""
+    voice_memo_max_bytes: int = 5 * 1024 * 1024  # 5 MB
+    voice_memo_rate_per_hour: int = 20
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

@@ -38,6 +38,7 @@ from app.models.document_template_draft import DocumentTemplateDraft
 from app.models.document_template_slot import DocumentTemplateSlot
 from app.models.document_template_version import DocumentTemplateVersion
 from app.models.stripe_webhook_event import StripeWebhookEvent
+from app.models.auto_pilot_job import AutoPilotJob
 
 __all__ = [
     "Organization",
@@ -82,4 +83,5 @@ __all__ = [
     "DocumentTemplateSlot",
     "DocumentTemplateVersion",
     "StripeWebhookEvent",
+    "AutoPilotJob",
 ]

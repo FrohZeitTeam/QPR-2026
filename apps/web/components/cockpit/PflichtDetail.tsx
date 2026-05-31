@@ -31,6 +31,7 @@ import type {
 } from "@/hooks/useAtlasPflichten";
 import { StatusBadge, STATUS_OPTIONS, statusLabel } from "./StatusBadge";
 import { TierBadge } from "./TierBadge";
+import { VoiceRecorder } from "./VoiceRecorder";
 
 interface PflichtDetailProps {
   pflicht: PflichtMitStatus;
@@ -557,6 +558,28 @@ export function PflichtDetail({
                 </div>
               </form>
             )}
+          </section>
+
+          {/* 9b. Sprachnotiz (Issue #274) — Voice-Memo via Whisper anhaengen */}
+          <section>
+            <h3 className="mb-2 text-sm font-semibold text-petrol-800">
+              Sprachnotiz
+            </h3>
+            <p className="mb-2 text-xs text-gray-500">
+              Kurz aufnehmen, transkribieren lassen und als datierte
+              Protokoll-Notiz an diese Pflicht anhaengen.
+            </p>
+            <VoiceRecorder
+              pflichtId={pflicht.id}
+              onAttached={() => {
+                // Detail neu laden, damit die aktualisierte Notiz sichtbar wird.
+                loadDetail(pflicht.id)
+                  .then((d) => setDetail(d))
+                  .catch(() => {
+                    /* tolerieren — Notiz ist persistiert, nur die UI-Aktualisierung */
+                  });
+              }}
+            />
           </section>
 
           {/* 10. Recherche-Notiz (Audit-Hinweis am Ende — klein, grau) */}
