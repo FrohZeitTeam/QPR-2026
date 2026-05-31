@@ -38,6 +38,15 @@ class Organization(Base):
     # Eigenes Logo als Data-URL (data:image/...;base64,…) für generierte PDFs.
     logo_data_url: Mapped[str | None] = mapped_column(Text, nullable=True)
 
+    # ── Cockpit-Branding (Issue #264) ───────────────────────────────────────
+    # Im Gegensatz zu logo_data_url (Data-URL, PDF-Embedding) speichern wir hier
+    # eine Datei-Referenz unter app/static/branding/{org_id}/…
+    logo_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    primary_color: Mapped[str | None] = mapped_column(String(7), nullable=True)
+    secondary_color: Mapped[str | None] = mapped_column(String(7), nullable=True)
+    header_text: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    footer_text: Mapped[str | None] = mapped_column(String(500), nullable=True)
+
     # Leistungsspektrum-Flags (1a): blenden Spezial-Prüfaspekte ein/aus.
     # Default False → die meisten Dienste sehen QB3.2 (AKI)/QB3.3 (pHKP) NICHT.
     offers_aki: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
