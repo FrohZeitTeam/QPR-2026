@@ -1,0 +1,136 @@
+id: aki-leitende-pflegefachkraft-qualifikation
+titel: Verantwortliche Pflegefachkraft AKI — Fachweiterbildung Intensiv/Anästhesie plus Intensiv-Berufserfahrung
+kategorie: personalqualifikation
+tags:
+- ausserklinische-intensivpflege
+- aki
+- fachweiterbildung
+- intensivpflege
+- anaesthesie
+- paediatrische-intensivpflege
+- strukturqualitaet
+- sgb-v-§132l
+- sonderfaelle
+quelle:
+  gesetz: Rahmenempfehlung nach § 132l Abs. 1 SGB V zur Versorgung mit außerklinischer Intensivpflege (GKV-Spitzenverband
+    / Leistungserbringerverbände)
+  paragraph: Anlage Strukturqualität / Personelle Anforderungen (genauer Abschnitt TBD)
+  link: https://www.gkv-spitzenverband.de/pflegeversicherung/rahmenvertraege_richtlinien_dgs/ausserklinische_intensivpflege/ausserklinische_intensivpflege.jsp
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Rahmenempfehlung § 132l SGB V — Abschnitt Personelle Anforderungen / verantwortliche Pflegefachkraft
+    (vor Atlas-Reife verifizieren)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - intensivpflege-ambulant
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: Jeder Leistungserbringer der außerklinischen Intensivpflege (AKI) muss eine verantwortliche Pflegefachkraft
+    benennen, die eine abgeschlossene Fachweiterbildung Intensivpflege und Anästhesie (bei Versorgung Erwachsener) bzw. Fachweiterbildung
+    Pädiatrische Intensivpflege (bei Versorgung Versicherter unter 18 Jahren) nachweist und zusätzlich mehrjährige Berufserfahrung
+    in der intensivpflegerischen Versorgung mitbringt (Kontext nennt 2 Jahre — wortlautlich verifizieren). Der Nachweis ist
+    Voraussetzung für den Abschluss eines Versorgungsvertrags nach § 132l SGB V mit den Krankenkassen und wird im Rahmen der
+    MD-Strukturprüfung kontrolliert. Übergangsregelungen ermöglichen Pflegefachkräften ohne formale Fachweiterbildung, aber
+    mit langjähriger einschlägiger Intensiverfahrung, eine befristete Anerkennung — Ablauf-Stichtage 2025/2026 müssen aus
+    aktueller Fassung der Rahmenempfehlung verifiziert werden.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: vor Abschluss des Versorgungsvertrags nach § 132l SGB V mit den Krankenkassen; bei Personalwechsel auf
+    der Stelle der verantwortlichen Pflegefachkraft neuer Nachweis vor Tätigkeitsbeginn
+  nachweis:
+    typ: qualifikationsnachweis-personalakte (Zeugnis Fachweiterbildung Intensivpflege/Anästhesie bzw. Pädiatrische Intensivpflege
+      plus Arbeitszeugnisse als Nachweis der Intensiv-Berufserfahrung)
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine OWiG-Sanktion. Folgen sind vertragsrechtlich (§ 132l SGB V — Nicht-Erteilung oder Kündigung des Versorgungsvertrags,
+    Vergütungsrückforderung) und ggf. strafrechtlich (§ 263 StGB Abrechnungsbetrug bei wissentlich falscher Qualifikationsangabe).
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: 'initial erfasst — Recherche ohne Live-Web-Tools; §-Nummern der Rahmenempfehlung, exakte Dauer der Berufserfahrung
+    (Kontext: 2 Jahre) und Stichtage Übergangsregelung 2025/2026 vor Atlas-Reife review menschlich verifizieren'
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: true
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Korrekturhinweis zur Inventar-Quelle: Die konkrete Qualifikationsanforderung an die verantwortliche Pflegefachkraft eines
+  AKI-Leistungserbringers ergibt sich NICHT primär aus der AKI-RL des G-BA (diese regelt die ärztliche Verordnung), sondern
+  aus der Rahmenempfehlung nach § 132l Abs. 1 SGB V zwischen GKV-Spitzenverband und Leistungserbringerverbänden, Anlage Strukturqualität
+  / Personelle Anforderungen. Vor Produktnutzung: (1) exakten Abschnitt/§ der Rahmenempfehlung verifizieren, (2) Dauer der
+  geforderten Intensiv-Berufserfahrung wortlautlich prüfen (2 Jahre laut Kontext — plausibel, aber nicht direkt belegt), (3)
+  aktuellen Ablauf-Stichtag der Übergangsregelungen (Kontext: 2025/2026) prüfen, (4) klären ob nur die verantwortliche Pflegefachkraft
+  oder alle im AKI-Einsatz tätigen Pflegefachkräfte die Fachweiterbildung benötigen (letzteres wäre eine separate Pflicht-YAML).'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Wer außerklinische Intensivpflege (intensivpflege-ambulant oder Pflege-WG nach §38a) als SGB-V-Leistung erbringt,
+      fällt unter die Rahmenempfehlung nach §132l SGB V. Die verantwortliche Pflegefachkraft muss eine Fachweiterbildung Intensiv/Anästhesie
+      (bzw. Pädiatrische Intensivpflege) plus mehrjährige Intensiv-Berufserfahrung nachweisen — Voraussetzung für den Versorgungsvertrag.
+    next_steps:
+    - Zeugnis Fachweiterbildung Intensivpflege/Anästhesie (bzw. Pädiatrische Intensivpflege) der verantwortlichen Pflegefachkraft
+      in Personalakte ablegen
+    - Arbeitszeugnisse zum Nachweis der mehrjährigen Intensiv-Berufserfahrung beilegen
+    - Vor Abschluss/Verlängerung des Versorgungsvertrags nach §132l SGB V Nachweise an Krankenkasse übermitteln
+    - Übergangsregelung 2025/2026 prüfen, falls verantwortliche Pflegefachkraft (noch) keine formale Fachweiterbildung hat
+- wenn:
+    branche:
+      not_in:
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne Leistungssetting außerklinische Intensivpflege (weder intensivpflege-ambulant noch Pflege-WG §38a) greift
+      §132l SGB V und die zugehörige Rahmenempfehlung nicht. Eine spezielle verantwortliche Pflegefachkraft mit Fachweiterbildung
+      Intensiv/Anästhesie ist nicht vorgeschrieben.
+    review_in_monaten: 24
+    next_steps:
+    - Bei späterer Aufnahme von AKI-Leistungen (z.B. Beatmungspatient:innen, Trachealkanülen-Versorgung) Profil aktualisieren
+      — dann wird die Pflicht aktiv
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+    leistung:
+      not_in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: 'AKI-Setting ist angegeben, aber nicht als SGB-V-Leistung (häusliche Krankenpflege) abgerechnet. Das ist
+      ungewöhnlich, da AKI praktisch immer über §132l SGB V läuft. Klärung nötig: Wird AKI tatsächlich als Selbstzahler/private
+      Leistung erbracht, oder fehlt nur der Eintrag ''sgb-v-haeusliche-krankenpflege'' im Profil?'
+    next_steps:
+    - 'Profil-Feld ''leistung'' überprüfen: Wird mit Krankenkassen über §132l SGB V abgerechnet?'
+    - 'Falls ja: ''sgb-v-haeusliche-krankenpflege'' ergänzen → Pflicht wird erforderlich'
+    - 'Falls AKI nur als Privatleistung: vertragliche Anforderungen der privaten Kostenträger prüfen (oft analog zu §132l)'

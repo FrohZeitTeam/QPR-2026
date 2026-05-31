@@ -1,0 +1,119 @@
+id: wtg-wg-anzeigepflicht
+titel: Anzeige ambulant betreuter Wohngemeinschaft bei der Heimaufsicht (WTG-Landesrecht)
+kategorie: wohngemeinschaft
+tags:
+- wtg
+- heimaufsicht
+- wohngemeinschaft
+- sgb-xi-38a
+- landesrecht
+- anbieterverantwortet
+quelle:
+  gesetz: WTG/HeimG/PfleWoqG/WTPG der Bundesländer (landesrechtlich, in allen 16 Ländern unterschiedlich ausgestaltet)
+  paragraph: landesrechtlich unterschiedlich — z.B. WTG NRW (Anzeige-/Mitteilungspflicht), PfleWoqG BY, WTPG BW, HmbWBG HH
+  link: https://www.gesetze-im-internet.de/sgb_11/__38a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Bundesnorm § 38a SGB XI als Anker; eigentliche Anzeigepflicht in den jeweiligen Landes-WTG/HeimG.
+    §-Nummern pro Land vor Atlas-Freigabe einzeln nachzutragen.
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: Wer eine ambulant betreute Wohngemeinschaft im Sinne § 38a SGB XI betreibt oder pflegerisch versorgt, muss
+    diese vor Betriebsaufnahme (bzw. vor Aufnahme der pflegerischen Versorgung) der zuständigen Landesbehörde (in der Regel
+    Heimaufsicht/WTG-Behörde) anzeigen. Pflichtig sind je nach Landesrecht der ambulante Pflegedienst, die WG-Initiative oder
+    beide. Die WG ist organisatorisch dem ambulanten oder dem stationären Heimrecht zuzuordnen — entscheidend ist die Abgrenzung
+    "selbstbestimmt" (Bewohner organisieren WG eigenverantwortlich, freie Wahl des Pflegedienstes) versus "anbieterverantwortet"
+    (Pflegedienst hat strukturelle Steuerungsmacht). Anbieterverantwortete WG werden in fast allen Bundesländern wie eine
+    stationäre Einrichtung behandelt, mit voller Heimaufsicht, Personalvorgaben und laufender Prüfung. Falle für ambulante
+    Dienste, die ins WG-Segment expandieren ohne diese Abgrenzung sauber zu dokumentieren.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme des Betriebs der WG bzw. vor Aufnahme der pflegerischen Versorgung der WG durch den Pflegedienst
+    (genauer Wortlaut landesrechtlich, oft auch "unverzüglich" oder "binnen 3 Monaten")
+  nachweis:
+    typ: anzeigeschreiben-an-heimaufsicht-mit-eingangsbestaetigung
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Bußgeldnorm im jeweiligen Landes-WTG/HeimG (z.B. WTG NRW Bußgeldkatalog, PfleWoqG BY) — landesspezifisch
+    separat zu erfassen, daher hier nicht beziffert
+  weitere_folgen:
+  - betriebsuntersagung
+  - entzug-betriebserlaubnis
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Sammeleintrag für alle 16 Bundesländer)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Sammeleintrag mit bundesland: alle als Platzhalter; bei Atlas-Reife review in 16 Länder-spezifische Pflichten aufteilen
+  (z.B. wtg-nw-wg-anzeige, pflewoqg-by-wg-anzeige, wtpg-bw-wg-anzeige etc.) mit jeweils eigener §-Nummer, Frist-Wortlaut und
+  Bußgeldhöhe. Kernabgrenzung "selbstbestimmt vs. anbieterverantwortet" ist der entscheidende Trigger: anbieterverantwortete
+  WG kippt in volles Heimrecht (Personalmindeststandards, Heimaufsicht-Prüfung, Versorgungsvertrag stationär). Indizien Anbieterverantwortung:
+  Hausrecht beim Pflegedienst, keine freie Wahl, organisatorische Verflechtung Vermieter/Anbieter, Bewohnerakquise durch Anbieter.
+  § 38a SGB XI selbst (Wohngruppenzuschlag) löst die Anzeigepflicht NICHT aus — die ergibt sich ausschließlich aus dem Landes-WTG.
+  Pflegekassen-Meldung für § 38a-Zuschlag und WTG-Anzeige bei Heimaufsicht sind zwei separate Vorgänge.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Wer eine ambulant betreute WG nach § 38a SGB XI betreibt oder pflegerisch versorgt, muss diese vor Betriebsaufnahme
+      der zuständigen Landes-Heimaufsicht/WTG-Behörde anzeigen. Pflicht ist landesrechtlich in allen 16 Bundesländern verankert
+      (WTG/HeimG/PfleWoqG/WTPG).
+    next_steps:
+    - Zuständige Landes-Heimaufsicht/WTG-Behörde ermitteln (variiert je Bundesland)
+    - Anzeigeschreiben mit Beschreibung der WG (Bewohnerzahl, Konzept, Selbstbestimmtheit) erstellen
+    - Abgrenzung selbstbestimmt vs. anbieterverantwortet dokumentieren — bei anbieterverantworteter WG kippt Status ins Heimrecht
+    - Eingangsbestätigung der Behörde zu den Akten nehmen
+- wenn:
+    branche:
+      not_in:
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solange der Dienst keine ambulant betreute WG nach § 38a SGB XI betreibt oder pflegerisch versorgt, besteht
+      keine WTG-Anzeigepflicht für WGs. Bei Expansion ins WG-Segment (häufiges Wachstumsfeld ambulanter Dienste) wird die
+      Anzeigepflicht aktiv — vor Aufnahme der pflegerischen Versorgung.
+    review_in_monaten: 12
+    next_steps:
+    - Bei strategischer Planung einer WG-Versorgung Pflicht erneut prüfen
+    - Vor Vertragsabschluss mit WG-Initiative Heimaufsicht kontaktieren
+- wenn:
+    branche:
+      in:
+      - pflege-wg-§38a
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: WG-Segment ist angegeben, aber keine SGB-XI-Abrechnung — das ist ungewöhnlich, da § 38a SGB XI als Bundesanker
+      SGB-XI-Leistungen voraussetzt. Geltungsbereich der landesrechtlichen WTG-Anzeigepflicht kann trotzdem greifen (Landesrecht
+      ist leistungsunabhängig), aber Geschäftsmodell sollte geklärt werden.
+    next_steps:
+    - 'Klären: privat finanzierte WG ohne Pflegekassen-Abrechnung? Dann gilt Landes-WTG trotzdem'
+    - Versorgungsvertrag und Leistungsabrechnung mit der WG dokumentieren

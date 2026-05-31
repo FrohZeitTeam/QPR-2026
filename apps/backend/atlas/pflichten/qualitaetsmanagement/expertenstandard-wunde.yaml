@@ -1,0 +1,125 @@
+id: expertenstandard-wunde
+titel: Anwendung DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden"
+kategorie: qualitaetsmanagement
+tags:
+- dnqp
+- expertenstandard
+- wundversorgung
+- chronische-wunde
+- sgb-xi
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
+  paragraph: § 113a
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'Abs. 1: Entwicklung und Aktualisierung von Expertenstandards; unmittelbare Verbindlichkeit für zugelassene
+    Pflegeeinrichtungen — Wortlaut manuell prüfen.'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Pflegedienste, die Menschen mit chronischen Wunden (Dekubitus, Ulcus cruris, Diabetisches Fußsyndrom) versorgen,
+    müssen den DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden" anwenden. Konkret heißt das: strukturiertes
+    Wundassessment bei Erstkontakt, individuelle Wund- und Therapieplanung gemeinsam mit Arzt und Betroffenem, Schmerz- und
+    Lebensqualitäts-Erhebung, fachgerechte Wundversorgung nach aktuellem Stand, kontinuierliche Verlaufsdokumentation mit
+    Fotodokumentation und Evaluation. Die Einrichtung braucht eine schriftliche Verfahrensregelung sowie pflegerische Fachexpertise
+    Wunde im Team.'
+  verantwortlich:
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: mit Aufnahme eines Patienten mit chronischer Wunde — die Verfahrensregelung selbst vor Aufnahme des Betriebs
+  nachweis:
+    typ: verfahrensanweisung-wundmanagement + fallbezogene Wunddokumentation (Assessment, Wundverlaufsbogen, Fotodokumentation)
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine direkte Bußgeldnorm; Durchsetzung über Qualitätsprüfung §§ 114 ff. SGB XI (Maßnahmenbescheid) und
+    ggf. § 74 SGB XI (Kündigung Versorgungsvertrag)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtige Auslegungshinweise: (1) Der DNQP-Expertenstandard selbst ist kein Gesetz; verbindlich wird er über § 113a Abs.
+  1 SGB XI (Wortlaut „unmittelbar verbindlich für zugelassene Pflegeeinrichtungen" — Absatz/Satznummer manuell prüfen). (2)
+  Qualifikation: „Wundexperte ICW" oder „Pflegetherapeut Wunde WundDACH" ist NICHT explizit Pflicht, aber faktisch erwartet
+  bei Versorgungs-Schwerpunkt Wunde — MD-Prüfer messen daran. Eine separate Zertifikats-Pflicht-YAML wäre Überspitzung. (3)
+  Aktuelle DNQP-Version: 2. Aktualisierung 2015 — prüfen ob bis 2026 neue Aktualisierung. (4) MD-QPR-Bezug: ambulanter QPR-Indikator
+  „Wundversorgung" — QB-Code memory-only nicht belastbar, daher leer. (5) Aufbewahrung Wunddoku folgt nicht aus § 113a, sondern
+  aus allgemeiner Pflegedoku-Regelung (i.d.R. 5 Jahre) — bewusst null gesetzt.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Zugelassene Pflegeeinrichtungen mit SGB-XI- oder SGB-V-HKP-Leistung sind nach § 113a Abs. 1 SGB XI unmittelbar
+      an die DNQP-Expertenstandards gebunden. Sobald chronische Wunden versorgt werden (in den genannten Branchen praktisch
+      immer der Fall: Dekubitus, Ulcus cruris, DFS), ist eine schriftliche Verfahrensregelung Wundmanagement Pflicht — unabhängig
+      von Größe oder Rechtsform.'
+    next_steps:
+    - 'Schriftliche Verfahrensanweisung Wundmanagement nach DNQP-Expertenstandard erstellen/aktualisieren (aktuelle Version
+      pruefen: 2. Aktualisierung 2015 oder neuere DNQP-Veroeffentlichung)'
+    - 'Mindestens eine pflegerische Fachexpertise Wunde im Team sicherstellen (faktisch erwartet: Wundexperte ICW oder Pflegetherapeut
+      Wunde WundDACH)'
+    - Wundassessment-, Wundverlaufs- und Fotodokumentations-Formulare in die Pflegesoftware integrieren
+    - Verantwortlichkeit zwischen PDL und QMB festlegen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - betreutes-wohnen
+      - hospiz
+      - pflege-wg-§38a
+    leistung:
+      not_in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne SGB-XI-Versorgungsvertrag bzw. SGB-V-HKP-Leistungen greift die Bindungswirkung des § 113a SGB XI nicht.
+      Reine Betreutes-Wohnen-/Hospiz-Settings ohne Pflege-Zulassung sind nicht direkt verpflichtet, koennen den Standard aber
+      freiwillig anwenden.
+    next_steps:
+    - Pruefen ob mittelbar (z.B. Kooperationspartner-Pflegedienst) Wundversorgung erbracht wird — dann uebernimmt der Kooperationspartner
+      die Pflicht
+    review_in_monaten: 24

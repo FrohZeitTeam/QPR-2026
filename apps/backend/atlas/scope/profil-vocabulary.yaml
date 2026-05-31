@@ -1,0 +1,319 @@
+# Profil-Vocabulary für die Onboarding-Inferenz-Engine (ADR 0004)
+#
+# Single Source of Truth für alle Felder, die in pflicht.inferenz[].wenn
+# referenziert werden dürfen. Jedes Feld ist:
+#   - aus geltungsbereich (= im Pflicht-Schema verankert) ODER
+#   - aus Org-Stammdaten (Onboarding-Profil-Frage), Prefix 'org.'
+#
+# Verwendung:
+#   - Inferenz-Engine validiert: jedes wenn-Feld muss hier existieren
+#   - UI-Engine baut Onboarding-Formular aus diesem Vocabulary
+#   - Recherche-Agents nutzen diese Liste als erlaubtes Vokabular für inferenz-Regeln
+#
+# Wartung:
+#   - Bei neuem Feld: zuerst hier ergänzen, dann darf es in pflicht.inferenz referenziert werden
+#   - Felder, die nicht mehr genutzt werden: hier markieren mit 'status: veraltet', nicht löschen (Backwards-Compat für historische Inferenz-Regeln)
+
+version: v0.1.0
+stand: 2026-05-31
+
+# ─── Block 1: aus pflicht.geltungsbereich (Schema-verankert) ───────────────
+
+geltungsbereich:
+  rechtsform:
+    typ: enum_oder_array
+    werte: [GmbH, GbR, Einzelunternehmen, eG, gAG, gGmbH, UG, AG, OHG, KG, Verein, Stiftung, alle]
+    operatoren: [eq, in, not_in]
+    ui_label: "Rechtsform Ihres Pflegedienstes"
+    ui_hilfe: "Bei Trägerverbund: die Rechtsform der einzelnen Standort-Gesellschaft, nicht des Trägers"
+    ui_default: ""
+    pflichten_count: ~15
+
+  groesse.min_beschaeftigte:
+    typ: int
+    range: [0, 10000]
+    bin_vorschlag: [0, "1", "2-5", "6-15", "16-20", "21-50", "51-100", "101+"]
+    operatoren: [eq, gte, lte, gt, lt]
+    ui_label: "Anzahl Beschäftigte gesamt"
+    ui_hilfe: "Inkl. Honorarkräfte, Azubis, Minijobber, Praktikanten. Diese Zahl entscheidet z.B. ob Sicherheitsbeauftragte:r (ab 21) oder DSB (ab 20) Pflicht sind."
+    pflichten_count: ~30
+
+  groesse.max_beschaeftigte:
+    typ: int
+    range: [0, 10000]
+    operatoren: [lte, lt, eq]
+    ui_label: ""
+    ui_hilfe: "(intern berechnet aus Bin) — wird genutzt für nicht-erforderlich-Regeln"
+    versteckt: true
+
+  groesse.min_patienten:
+    typ: int
+    range: [0, 10000]
+    operatoren: [gte, lte, gt, lt]
+    ui_label: "Anzahl betreuter Klient:innen (Schnitt)"
+    ui_hilfe: "Nur für Personalbemessungs-Pflichten relevant"
+    pflichten_count: ~5
+
+  branche:
+    typ: enum_oder_array
+    werte: [pflege-ambulant, pflege-stationaer, tagespflege, kurzzeitpflege, intensivpflege-ambulant, hospiz, betreutes-wohnen, pflege-wg-§38a]
+    operatoren: [eq, in, not_in]
+    ui_label: "Welche Leistungs-Settings bieten Sie an?"
+    ui_hilfe: "Mehrfachauswahl möglich — Dienst kann z.B. ambulante Pflege + Tagespflege parallel betreiben"
+    pflichten_count: ~50
+
+  bundesland:
+    typ: enum_oder_array_oder_alle
+    werte: [BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN, ST, SH, TH, alle]
+    operatoren: [eq, in, not_in]
+    ui_label: "In welchen Bundesländern haben Sie Standorte?"
+    ui_hilfe: "Bei Trägerverbund alle Bundesländer angeben — Landesheim-, Brandschutz- und Hygiene-Verordnungen variieren"
+    pflichten_count: ~25
+
+  leistung:
+    typ: enum_oder_array
+    werte: [sgb-xi, sgb-v-haeusliche-krankenpflege, sgb-v-haushaltshilfe, private-zahler, entlastungsleistungen-§45b, tagespflege-§41, verhinderungspflege-§39, kurzzeitpflege-§42]
+    operatoren: [eq, in, not_in]
+    ui_label: "Welche Leistungen rechnen Sie ab?"
+    ui_hilfe: "Mehrfachauswahl. Bestimmt Abrechnungs-, Versorgungsvertrags- und QM-Pflichten."
+    pflichten_count: ~20
+
+# ─── Block 2: Org-Stammdaten (Onboarding-spezifisch, Prefix 'org.') ─────────
+
+org:
+  # Betriebliche Spezifika
+  org.btm_behandlung:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Versorgen Sie Patient:innen mit Betäubungsmitteln (BtM)?"
+    ui_hilfe: "z.B. Morphin-Pumpe, Fentanyl-Pflaster — auch wenn das BtM beim Klienten bleibt"
+    ui_default: false
+    pflichten_count: ~4
+
+  org.medizinprodukte_eigenbestand:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Stellt der Dienst eigene Medizinprodukte (statt nur Sanitätshaus-Versorgung)?"
+    ui_hilfe: "Beatmungsgeräte, Inhalatoren, eigene Pflegebetten/Lifter im Lager — nicht die Geräte des Klienten via Sani-Haus"
+    ui_default: false
+    pflichten_count: ~6
+
+  org.dienst_kfz:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Werden Dienst-Kfz im Außendienst eingesetzt?"
+    ui_hilfe: "Pool-Kfz oder Mitarbeiter-Privat-Kfz mit dienstlicher Nutzung. Betrifft UVV-Fahrzeugprüfung, Versicherungs-Pflichten."
+    ui_default: true
+    pflichten_count: ~3
+
+  org.ausbildende_einrichtung:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Bilden Sie Pflegekräfte aus (Pflegeschüler:innen)?"
+    ui_hilfe: "JArbSchG, Praxisanleitung, PflBG-spezifische Pflichten kommen ins Spiel"
+    ui_default: false
+    pflichten_count: ~5
+
+  org.auslandskraefte:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Beschäftigen Sie ausländische Pflegekräfte mit Anerkennungsverfahren?"
+    ui_hilfe: "Kräfte mit Defizitbescheid, im Anerkennungsverfahren, mit beruflicher Anerkennung aus dem EU/Drittland"
+    ui_default: false
+    pflichten_count: ~3
+
+  # IT / Datenschutz
+  org.pflegesoftware:
+    typ: string_nullable
+    werte_vorschlag: [Medifox, Vivendi, snap, Ophardt, Brainspot, andere, keine]
+    operatoren: [eq, in, neq]
+    ui_label: "Welche Pflegesoftware nutzen Sie?"
+    ui_hilfe: "Bestimmt DSGVO-Auftragsverarbeitungs-Pflichten, Stammdaten-Import-Möglichkeiten"
+    ui_default: ""
+    pflichten_count: ~4
+
+  org.cloud_pflegesoftware:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Werden Pflegedaten in der Cloud verarbeitet?"
+    ui_hilfe: "Cloud-Hosting durch Software-Anbieter oder eigenes Cloud-Setup → erhöhte TOM-Anforderungen DSGVO Art. 32"
+    ui_default: true
+    pflichten_count: ~3
+
+  # Multi-Standort
+  org.standorte_anzahl:
+    typ: int
+    range: [1, 100]
+    operatoren: [eq, gte, lte, gt, lt]
+    ui_label: "Wie viele Standorte/Niederlassungen?"
+    ui_hilfe: "Jeder Standort hat eigene Versorgungsvertrags-, IK-, Hygiene-Pflichten"
+    ui_default: 1
+    pflichten_count: ~3
+
+  # Bestehende Rollen (vermeidet Doppel-Belehrung)
+  org.bestehende_rollen.pdl:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Haben Sie bereits eine PDL bestellt?"
+    ui_default: false
+
+  org.bestehende_rollen.stellv_pdl:
+    typ: bool
+    operatoren: [eq]
+    ui_default: false
+
+  org.bestehende_rollen.qmb:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "QM-Beauftragte:r benannt?"
+    ui_default: false
+
+  org.bestehende_rollen.dsb:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Datenschutzbeauftragte:r (intern oder extern) benannt?"
+    ui_default: false
+
+  org.bestehende_rollen.hygienebeauftragte:
+    typ: bool
+    operatoren: [eq]
+    ui_default: false
+
+  org.bestehende_rollen.sicherheitsbeauftragte:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Sicherheitsbeauftragte:r (nach DGUV V1 §20, ab 21 MA) bestellt?"
+    ui_default: false
+
+  org.bestehende_rollen.brandschutzhelfer_anzahl:
+    typ: int
+    range: [0, 200]
+    operatoren: [eq, gte, lte]
+    ui_label: "Anzahl ausgebildete Brandschutzhelfer:innen"
+    ui_default: 0
+
+  org.bestehende_rollen.betriebsarzt:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Betriebsarzt bestellt (intern/extern/BGW-Unternehmermodell)?"
+    ui_default: false
+
+  org.bestehende_rollen.fasi:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Fachkraft für Arbeitssicherheit (Sifa) bestellt?"
+    ui_default: false
+
+  org.bestehende_rollen.mp_beauftragte:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Medizinprodukte-Beauftragte:r benannt (nur wenn org.medizinprodukte_eigenbestand)"
+    ui_default: false
+
+  # Personalspezifika (für anlassbezogene Pflichten)
+  org.beschaeftigte_unter_18:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Beschäftigen Sie Azubis oder Mitarbeiter unter 18?"
+    ui_hilfe: "Triggert JArbSchG-Pflichten (Arbeitszeitgrenzen, Untersuchungen)"
+    ui_default: false
+    pflichten_count: ~2
+
+  org.schwangere_beschaeftigte:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Aktuell schwangere oder stillende Beschäftigte?"
+    ui_hilfe: "Triggert MuSchG-Gefährdungsbeurteilung (anlassbezogen) — kann jederzeit eintreten"
+    ui_default: false
+
+  org.schwerbehinderte_beschaeftigte:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Schwerbehinderte Mitarbeitende beschäftigt?"
+    ui_hilfe: "SGB IX BEM, Inklusionsbeauftragte:r ab 5% Quote / 5 Personen"
+    ui_default: false
+
+  org.tarifgebunden:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Sind Sie an Tarifvertrag/kirchliches Arbeitsrecht gebunden?"
+    ui_hilfe: "Wichtig für Tariftreue-Nachweis nach SGB XI §72 Abs. 3a"
+    ui_default: false
+
+  org.eigene_geschaeftsraeume:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Haben Sie eigene Geschäftsräume (Büro/Stützpunkt)?"
+    ui_hilfe: "Triggert ArbStättV-Pflichten (Beleuchtung, Sanitär, Brandschutz, Fluchtwege)"
+    ui_default: true
+
+  # Spezialfall-Trigger
+  org.biostoffe_schutzstufe_3_4:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Versorgen Sie aktuell Patient:innen mit Erregern Schutzstufe 3 oder 4?"
+    ui_hilfe: "z.B. offene Tuberkulose. Triggert ArbMedVV Pflichtvorsorge (sonst nur Angebotsvorsorge)"
+    ui_default: false
+
+  org.alleinarbeit:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Arbeiten Pflegekräfte alleine im Hausbesuch (kein 2-Personen-Standard)?"
+    ui_hilfe: "Branchen-Default ja — triggert DGUV-Alleinarbeit-Maßnahmen"
+    ui_default: true
+
+  org.bargeldannahme:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Nehmen Sie Bargeld von Klient:innen an (Treuhand-Kassen, Einkäufe)?"
+    ui_hilfe: "Triggert GeldwG-Pflichten (selten, aber bei großen Trägern relevant)"
+    ui_default: false
+
+  org.eigene_lebensmittelabgabe:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Wird im Dienst eigenes Essen zubereitet (Tagespflege, mobile Mahlzeiten)?"
+    ui_hilfe: "Triggert LMHV/HACCP-Pflichten — meist Tagespflege"
+    ui_default: false
+
+  org.kfz_personenbefoerderung:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Befördern Sie Klient:innen mit eigenen Fahrzeugen (Tagespflege-Fahrdienst)?"
+    ui_hilfe: "Triggert P-Schein/Personenbeförderungs-Pflichten"
+    ui_default: false
+
+  org.handytelefonie_dienstlich:
+    typ: bool
+    operatoren: [eq]
+    ui_label: "Werden Klient:innen-Informationen per Messenger / Mobiltelefon kommuniziert?"
+    ui_hilfe: "DSGVO-Risiko bei privater Messenger-Nutzung (WhatsApp etc.) — eigene VVT-/TOM-Pflichten"
+    ui_default: true
+
+# ─── Vergleichs-Operatoren-Übersicht ───────────────────────────────────────
+
+operatoren:
+  eq: "exakter Match: feld == wert"
+  neq: "ungleich: feld != wert"
+  gte: "größer-gleich: feld >= wert (nur Zahlen)"
+  lte: "kleiner-gleich: feld <= wert (nur Zahlen)"
+  gt: "größer: feld > wert (nur Zahlen)"
+  lt: "kleiner: feld < wert (nur Zahlen)"
+  in: "wert in Liste: feld ∈ [wert1, wert2, ...]"
+  not_in: "wert nicht in Liste: feld ∉ [wert1, wert2, ...]"
+
+# ─── Notizen für die Implementierung ───────────────────────────────────────
+
+implementation_notes: |
+  - 'wenn'-Bedingungen sind AND-verknüpft: alle Felder im wenn-Objekt müssen matchen.
+  - Bei mehreren Inferenz-Regeln pro Pflicht: erste passende Regel gewinnt (Reihenfolge wichtig!).
+  - Wenn KEINE Regel matched: kein status_vorschlag → User entscheidet selbst (klassisches Manual).
+  - Bei Profil-Lücken (User hat ein wenn-relevantes Feld noch nicht ausgefüllt): status_vorschlag bleibt 'klaerung-noetig', UI fragt nach.
+
+# ─── Wartungsstand ──────────────────────────────────────────────────────────
+
+wartung:
+  letzte_aenderung: 2026-05-31
+  bearbeiter: lucas+claude
+  changelog:
+    - 2026-05-31: initial v0.1.0 — 14 geltungsbereich-Felder + 23 org-Felder

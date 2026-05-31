@@ -1,0 +1,105 @@
+id: ethik-kodex-icn-dbfk
+titel: ICN-Ethikkodex / DBfK-Ethikrichtlinien als fachlicher Referenzrahmen
+kategorie: personalqualifikation
+tags:
+- ethik
+- berufskodex
+- icn
+- dbfk
+- fem
+- peg-sonde
+- patientenwille
+- verbaende
+quelle:
+  gesetz: ICN Code of Ethics for Nurses (Ausgabe 2021), deutsche Fassung herausgegeben durch DBfK
+  paragraph: ''
+  link: https://www.dbfk.de/de/themen/ethik.php
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'ICN-Kodex 2021, vier Hauptelemente: Pflegende und Patienten/andere Pflegebedürftige; Pflegende und
+    Berufsausübung; Pflegende und Profession; Pflegende und globale Gesundheit'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: konzept
+  beschreibung: 'Der Pflegedienst sollte den ICN-Ethikkodex (deutsche Fassung des DBfK) als fachlichen Referenzrahmen im QM-Handbuch
+    verankern und in Stellenbeschreibungen / Einarbeitungsunterlagen für Pflegefachpersonen sichtbar machen. Der Kodex dient
+    als Orientierung bei ethischen Konflikten in der Versorgung — insbesondere bei PEG-Sonden-Entscheidungen, freiheitsentziehenden
+    Maßnahmen (FEM), Therapiezieländerungen am Lebensende und Konflikten zwischen Patientenwillen, Angehörigeninteressen und
+    ärztlicher Anordnung. Empfehlung: ethische Fallbesprechungen oder Ethik-Komitee-Konsultationen bei schwerwiegenden Konflikten
+    dokumentieren. Achtung: Es handelt sich um eine berufsständische Empfehlung des ICN / DBfK, NICHT um eine gesetzliche
+    Pflicht mit Bußgeld-Sanktion — mittelbar wirken aber Straf- und Zivilrecht (z.B. StGB §§ 223, 239, 323c; § 1906 BGB) sowie
+    Landespflegekammer-Berufsordnungen, wo vorhanden.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: anlassbezogen
+  erste_faelligkeit: mit Erstellung/Aktualisierung des QM-Handbuchs; bei jeder ethischen Konfliktsituation in der Versorgung
+  nachweis:
+    typ: verweis-im-qm-handbuch, ethik-fallbesprechungsprotokoll, dokumentation-im-pflegebericht
+    format: pdf
+    aufbewahrung_jahre: null
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7) — Achse verbaende, kein Bußgeld, Empfehlung des ICN/DBfK
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtig: ICN/DBfK-Kodex ist KEINE gesetzliche Pflicht und NICHT bußgeldbewehrt — daher sanktion-Block bewusst leer. Mittelbare
+  rechtliche Relevanz über StGB (Körperverletzung/Freiheitsberaubung/unterlassene Hilfeleistung), BGB § 1906/1906a (FEM mit
+  richterlicher Genehmigung) und § 630f BGB (Dokumentationspflicht) sowie ggf. Landespflegekammer-Berufsordnungen (nicht überall
+  vorhanden, Stand 2026 schwankend). Praktische QM-Relevanz: Verankerung im Handbuch + Ethik-Fallbesprechungen sind QM-Reife-Merkmal,
+  kein MD-QPR-Pflichtaspekt. Achse: verbaende. Selten formal in ambulanten Pflegediensten verankert — daher hoher Aufklärungs-
+  und Implementierungs-Nutzen im Cockpit-Produkt. Offene Punkte siehe Notebook.'
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne weitere Beschäftigte: Verankerung in Stellenbeschreibungen/Einarbeitungsunterlagen
+      und ethische Fallbesprechungen sind organisatorisch erst relevant, sobald weitere Pflegefachpersonen hinzukommen. Bei
+      ethischen Konflikten in der Versorgung (PEG, FEM, Therapiezieländerung) bleibt der ICN-Kodex aber als persönlicher Orientierungsrahmen
+      relevant.'
+    next_steps:
+    - 'Bei Einstellung erster Mitarbeiter: ICN-Ethikkodex (DBfK-Fassung) ins QM-Handbuch aufnehmen'
+    - Verweis auf DBfK-Quelle in Einarbeitungsunterlagen vorbereiten
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: In Pflege-Settings mit mind. einer beschäftigten Pflegefachperson ist die Verankerung des ICN-Ethikkodex
+      (DBfK-Fassung) im QM-Handbuch und in Stellenbeschreibungen ein etabliertes QM-Reife-Merkmal. Zwar handelt es sich um
+      eine berufsständische Empfehlung ohne direkte Bußgeld-Sanktion, aber mittelbar wirken StGB (§§ 223, 239, 323c), BGB
+      § 1906/1906a (FEM) und ggf. Landespflegekammer-Berufsordnungen — gerade bei FEM- und PEG-Entscheidungen sowie Therapiezieländerungen
+      am Lebensende ein praktisches Risiko-Thema.
+    next_steps:
+    - ICN-Ethikkodex (deutsche DBfK-Fassung) im QM-Handbuch verankern
+    - Verweis in Stellenbeschreibungen / Einarbeitungsunterlagen für Pflegefachpersonen aufnehmen
+    - Verfahren für ethische Fallbesprechungen (z.B. bei FEM, PEG, Therapiezieländerung) dokumentieren
+    - Prüfen, ob Landespflegekammer-Berufsordnung im Bundesland existiert und welche Berufspflichten daraus folgen
+    review_in_monaten: 24

@@ -1,0 +1,120 @@
+id: expertenstandard-dekubitusprophylaxe-dnqp
+titel: Expertenstandard Dekubitusprophylaxe (DNQP) umsetzen
+kategorie: qualitaetsmanagement
+tags:
+- dnqp
+- expertenstandard
+- dekubitus
+- pflegequalitaet
+- md-qpr
+- risikoeinschaetzung
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) — § 113a Expertenstandards zur Sicherung und Weiterentwicklung der Qualität in der
+    Pflege
+  paragraph: § 113a
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113a Abs. 1 SGB XI — unmittelbare Verbindlichkeit der Expertenstandards für zugelassene Pflegeeinrichtungen;
+    inhaltlich verwiesen auf DNQP-Expertenstandard 'Dekubitusprophylaxe in der Pflege' (2. Aktualisierung 2017, Hochschule
+    Osnabrück)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: konzept
+  beschreibung: 'Jeder zugelassene Pflegedienst muss den DNQP-Expertenstandard ''Dekubitusprophylaxe in der Pflege'' umsetzen.
+    Das heißt konkret: (1) bei jedem Pflegekunden bei Erstanamnese und danach in individuell festgelegten Abständen sowie
+    unverzüglich bei Zustandsveränderung systematisch das Dekubitusrisiko einschätzen (z.B. mit Braden- oder Norton-Skala
+    plus klinisches Urteil), (2) für gefährdete Kunden einen individuellen Bewegungsförderungs- und Druckentlastungsplan erstellen
+    und umsetzen, (3) geeignete druckverteilende Hilfsmittel auswählen und einsetzen, (4) hautpflegerische Maßnahmen planen
+    und dokumentieren, (5) Kunden und Angehörige zu Dekubitusrisiko und Prophylaxe schulen/beraten, (6) alle Mitarbeitenden
+    regelmäßig zum Standard fortbilden und (7) die Wirksamkeit der Prophylaxe intern auditieren/evaluieren. Die Verbindlichkeit
+    ergibt sich nicht aus dem DNQP-Dokument selbst, sondern aus §113a SGB XI, der den Expertenstandard für alle zugelassenen
+    Pflegeeinrichtungen unmittelbar verbindlich macht.
+
+    '
+  verantwortlich:
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: ab Aufnahme des Betriebs / bei Versorgungsbeginn jedes Pflegekunden
+  nachweis:
+    typ: pflegedokumentation-risikoeinschaetzung-und-massnahmenplan-pro-kunde-plus-verfahrensanweisung-und-fortbildungsnachweise
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine eigene Bußgeldnorm. Konsequenzen ergeben sich aus MD-Qualitätsprüfung nach §§ 114, 114a SGB XI (Bewertung,
+    Veröffentlichung), Vergütungskürzung sowie ggf. Kündigung des Versorgungsvertrags nach § 74 SGB XI bei gröblicher Pflichtverletzung.
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst per qm-research-agent (KI, memory-only, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: true
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
+  Verbindlichkeit nach §113a Abs. 1 SGB XI; DNQP-Expertenstandard ''Dekubitusprophylaxe in der Pflege'' in der 2. Aktualisierung
+  (2017, Hochschule Osnabrück) — vor Freigabe prüfen, ob zwischenzeitlich eine neuere Aktualisierung publiziert wurde. Frequenz
+  bewusst ''kontinuierlich'': Risikoeinschätzung läuft anlass-/zustandsadaptiert (Erstanamnese + bei Veränderung), nicht starr
+  jährlich. MD-QPR-Aspekt-Codes (qb…) nicht gegen aktuelle QPR-Ambulant gemappt — offen für Review. Schulungs- und Auditpflicht
+  im Standard enthalten (Kriterien S6/E6/P6 bzw. S1/E1/P1 ''Mitarbeiterkompetenz''), ggf. später in separate Pflicht-YAMLs
+  (Mitarbeiterschulung Dekubitusprophylaxe, internes Pflege-Audit) ausgliedern. Sanktion: keine Bußgeldnorm, aber MD-Prüfungsfolgen
+  + §74 SGB XI Versorgungsvertrag. Aufbewahrungsfrist Pflegedokumentation bewusst null gelassen — separate Pflicht ''Pflegedokumentation-
+  Aufbewahrung'' wird das regeln.
+
+  '
+inferenz:
+- wenn:
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: §113a Abs. 1 SGB XI macht den DNQP-Expertenstandard Dekubitusprophylaxe fuer alle zugelassenen Pflegeeinrichtungen
+      (SGB XI) unmittelbar verbindlich; auch SGB-V-HKP-Versorgung umfasst regelmaessig dekubitusgefaehrdete Klient:innen,
+      sodass der Standard als pflegefachlicher State of the Art gilt und in MD-QPR Pruefteil 1a abgefragt wird.
+    next_steps:
+    - Verfahrensanweisung Dekubitusprophylaxe nach DNQP (2. Akt. 2017) erstellen/aktualisieren
+    - Risikoeinschaetzung (z.B. Braden) + Massnahmenplanung in Pflegedokumentation/Software verankern
+    - Jaehrliche Pflichtfortbildung aller Pflegekraefte zum Standard planen und nachweisen
+- wenn:
+    branche:
+      in:
+      - betreutes-wohnen
+      - pflege-wg-§38a
+      - hospiz
+    leistung:
+      not_in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne Zulassung nach SGB XI bzw. ohne SGB-V-HKP-Leistungserbringung greift §113a SGB XI nicht unmittelbar;
+      reine Wohnformen/Hospizdienste ohne Pflegeleistung sind nicht Adressat des Expertenstandards.
+    review_in_monaten: 12

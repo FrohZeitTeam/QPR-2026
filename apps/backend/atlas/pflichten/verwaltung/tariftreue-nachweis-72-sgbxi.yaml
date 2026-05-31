@@ -1,0 +1,100 @@
+id: tariftreue-nachweis-72-sgbxi
+titel: Tariftreue-Nachweis gegenüber den Pflegekassen (Zulassungsvoraussetzung)
+kategorie: verwaltung
+tags:
+- tariftreue
+- sgb-xi
+- versorgungsvertrag
+- personalentlohnung
+- zulassung
+quelle:
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
+  paragraph: § 72 Abs. 3a
+  link: https://www.gesetze-im-internet.de/sgb_11/__72.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 72 Abs. 3a SGB XI in Verbindung mit Abs. 3b–3f sowie § 82c SGB XI; konkretisiert durch die Maßstäbe
+    des GKV-Spitzenverbandes nach § 72 Abs. 3c SGB XI
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: Jeder zugelassene Pflegedienst muss den Landesverbänden der Pflegekassen nachweisen, dass die Beschäftigten
+    in Pflege und Betreuung nach Tarif, nach einem kirchlichen Arbeitsrecht (AVR Caritas/Diakonie) oder mindestens auf dem
+    regional üblichen Tarif-Entlohnungsniveau bezahlt werden. Ohne diesen Nachweis ist keine Zulassung als Pflegeeinrichtung
+    möglich — bestehende Versorgungsverträge sind ohne Nachweis zu kündigen. Der Nachweis erfasst sämtliche Beschäftigte in
+    der Pflege und Betreuung, einschließlich Leiharbeitnehmer:innen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: jaehrlich
+  erste_faelligkeit: Vor Abschluss bzw. Fortbestand des Versorgungsvertrags; für Bestandseinrichtungen seit 01.09.2022 wirksam.
+    Änderungen (Tarifwechsel, Lohnanpassungen) sind anlassbezogen unverzüglich nachzumelden.
+  nachweis:
+    typ: tariftreue-erklaerung-mit-belegen-an-landesverband-pflegekassen
+    format: pdf
+    aufbewahrung_jahre: 10
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags) in Verbindung mit § 72 Abs. 3a Satz 2 SGB XI (Zulassungsvoraussetzung)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Erst-Recherche § 72 Abs. 3a SGB XI Tariftreue
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
+  Offene Punkte: (1) Aktueller Stand der GKV-Maßstäbe nach § 72 Abs. 3c SGB XI (Beschluss-Datum, Fundstelle, Stand 2026).
+  (2) Tatsächliche Wiederholungs-Frequenz — Gesetz nennt keine explizite Frequenz, `jaehrlich` ist Auslegung anhand der GKV-Praxis
+  und muss verifiziert werden; Alternative `anlassbezogen` ist verteidigbar. (3) Die umgangssprachliche ''80-%-Regel'' steht
+  so nicht im Gesetz — der Wortlaut spricht von ''mindestens dem regional üblichen Entlohnungsniveau'' nach § 82c SGB XI;
+  konkrete Schwellen aus den jährlichen Festlegungen des GKV-SV nach § 82c Abs. 5 SGB XI nachschlagen. (4) Sanktion: keine
+  OWi, sondern Versagung/Kündigung des Versorgungsvertrags nach § 74 SGB XI — wirtschaftlich existenzbedrohend. (5) Aufbewahrungsfrist
+  10 Jahre angesetzt analog Lohnunterlagen § 28f SGB IV / § 147 AO — keine spezifische Frist im § 72 SGB XI; bei Klärung anpassen.
+  (6) Rahmenverträge nach § 75 SGB XI können Verfahrensdetails landesspezifisch konkretisieren — Bundesland-Geltung trotzdem
+  ''alle'', weil die Pflicht selbst bundesgesetzlich ist. (7) Prüfen, ob PUEG 2023 oder spätere Novellen den Wortlaut verändert
+  haben.'
+inferenz:
+- wenn:
+    leistung: sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Jeder nach SGB XI zugelassene Pflegedienst muss gem. § 72 Abs. 3a SGB XI gegenüber den Landesverbänden der
+      Pflegekassen Tariftreue (Tarif, AVR oder mind. regional übliches Entlohnungsniveau nach § 82c SGB XI) nachweisen — ohne
+      Nachweis keine Zulassung bzw. Kündigung des Versorgungsvertrags nach § 74 SGB XI.
+    next_steps:
+    - Tariftreue-Erklärung mit Belegen (Tarifbindung/AVR oder Lohnvergleich nach § 82c SGB XI) erstellen
+    - Nachweis an zuständigen Landesverband der Pflegekassen übermitteln
+    - Änderungen (Tarifwechsel, Lohnanpassungen) anlassbezogen unverzüglich nachmelden
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: § 72 Abs. 3a SGB XI betrifft ausschließlich nach SGB XI zugelassene Pflegeeinrichtungen. Reine SGB-V- oder
+      Privatzahler-Dienste ohne SGB-XI-Versorgungsvertrag sind nicht adressiert. Bei späterer SGB-XI-Zulassung erneut prüfen.
+    review_in_monaten: 12

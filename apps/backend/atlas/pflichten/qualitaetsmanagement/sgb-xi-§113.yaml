@@ -1,0 +1,135 @@
+id: sgb-xi-§113
+titel: Einrichtungsinternes Qualitätsmanagement einführen und weiterentwickeln
+kategorie: qualitaetsmanagement
+tags:
+- qm-system
+- sgb-xi
+- massstaebe-grundsaetze
+- versorgungsvertrag
+- pdca
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
+  paragraph: § 113
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: 2026-05-30
+  fundstelle_in_quelle: § 113 Abs. 1 SGB XI sowie Maßstäbe und Grundsätze (MuG) nach § 113 Abs. 1 Satz 1, beschlossen vom
+    Qualitätsausschuss Pflege nach § 113b SGB XI; Versorgungsvertrags-Voraussetzung zusätzlich § 72 Abs. 3 Satz 1 Nr. 3 SGB
+    XI
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: konzept
+  beschreibung: 'Jeder nach § 72 SGB XI zugelassene ambulante Pflegedienst muss ein einrichtungsinternes Qualitätsmanagement-System
+    einführen, anwenden und kontinuierlich weiterentwickeln. Das umfasst mindestens: schriftliches QM-Handbuch mit Aufbau-
+    und Ablauforganisation, Verfahrensanweisungen für die Kernprozesse (Pflegeprozess, Personal, Hygiene, Beschwerden), regelmäßige
+    interne Audits/Bewertungen sowie eine systematische Beschwerde- und Fehlermeldekultur. Eine externe Zertifizierung (z.B.
+    ISO 9001) ist NICHT vorgeschrieben — Pflicht ist die Existenz und Wirksamkeit des Systems, nicht ein Zertifikat. Inhalte
+    und Mindestanforderungen sind in den Maßstäben und Grundsätzen (MuG) nach § 113 SGB XI konkretisiert.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Abschluss des Versorgungsvertrags nach § 72 SGB XI (QM-Einführung ist Zulassungsvoraussetzung); Weiterentwicklung
+    danach laufend
+  nachweis:
+    typ: qm-handbuch-und-bewertungsprotokolle
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags durch die Landesverbände der Pflegekassen bei nicht nur
+    vorübergehender Nichteinhaltung der Voraussetzungen des § 72); zusätzlich Auswirkung auf die Qualitätsdarstellung nach
+    § 115 Abs. 1a SGB XI
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: 2026-05-30
+  aenderung: initial erfasst durch KI-Recherche (Claude Opus 4.7, memory-only)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools, alle Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review.
+  Abgrenzung zur MD-QPR ist wichtig: § 113 ist die materielle QM-Pflicht (Adressat = Pflegedienst), §§ 114 ff. ist die externe
+  Prüfung dieser Pflicht durch den MD — beides separate Pflichten im Atlas. md_qpr_aspekt.betrifft bewusst leer gelassen —
+  wahrscheinlich QB6 ‚Organisation und Qualitätsmanagement'' im aktuellen Aspektkatalog ambulant, exakte Sub-Codes (z.B. qb6.1,
+  qb6.2) müssen gegen die geltende QPR-ambulant verifiziert werden, bevor Atlas-Reife auf review gesetzt wird. Pruefteil 2
+  (einrichtungsbezogene Aspekte) ist plausibel, aber ebenfalls vor Freigabe gegen aktuelle QPR prüfen. Aufbewahrung_jahre
+  bewusst null — SGB XI / MuG geben keine generelle Frist für QM-Aufzeichnungen vor (Pflegedokumentation ist separat zu regeln).
+  Verbreiteter Irrtum ‚ISO 9001 ist Pflicht'' aktiv verworfen, siehe Notebook. Sanktionsweg ist nicht OWi, sondern Vertragskündigung
+  nach § 74 — daher ordnungswidrigkeit:false und geldbusse_bis_eur:null; trotzdem wirtschaftlich existenzbedrohend für den
+  Pflegedienst.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte und noch keine Versorgungsvertrags-Zulassung nach § 72 SGB XI: ein
+      vollständiges QM-System ist erst Pflicht ab Aufnahme der Tätigkeit als zugelassener Pflegedienst. Konzept sollte vor
+      Versorgungsvertragsabschluss vorbereitet werden, aber laufende Anwendung ist erst nach Zulassung relevant.'
+    next_steps:
+    - QM-Handbuch-Entwurf parallel zur Versorgungsvertrags-Vorbereitung anlegen
+    - Bei tatsächlicher Aufnahme der ambulanten SGB-XI-Tätigkeit Status auf erforderlich heben
+    review_in_monaten: 6
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    org.bestehende_rollen.qmb: true
+    org.bestehende_rollen.pdl: true
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Ambulanter SGB-XI-Pflegedienst mit benannter PDL und QMB hat die personellen Voraussetzungen für ein funktionierendes
+      QM-System nach § 113 SGB XI typischerweise bereits umgesetzt; zu prüfen bleibt die inhaltliche Vollständigkeit (QM-Handbuch,
+      Verfahrensanweisungen, interne Audits, Beschwerdemanagement) und die kontinuierliche Weiterentwicklung gemäß MuG.
+    next_steps:
+    - QM-Handbuch auf Vollständigkeit prüfen (Aufbau-/Ablauforganisation, Kernprozesse)
+    - Letzte interne Bewertung/Audit dokumentieren
+    - Beschwerde- und Fehlermeldekultur überprüfen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Jeder nach § 72 SGB XI zugelassene ambulante Pflegedienst mit SGB-XI-Abrechnung muss zwingend ein einrichtungsinternes
+      QM-System einführen, anwenden und weiterentwickeln (§ 113 SGB XI i.V.m. den MuG). Fehlendes QM ist Kündigungsgrund des
+      Versorgungsvertrags nach § 74 SGB XI — wirtschaftlich existenzbedrohend.
+    next_steps:
+    - QM-Handbuch erstellen (Aufbau-/Ablauforganisation, Verfahrensanweisungen Kernprozesse)
+    - Beschwerde- und Fehlermeldesystem implementieren
+    - Erste interne Bewertung/Audit-Zyklus planen
+    - QM-Beauftragte:n benennen, falls noch nicht vorhanden
+    review_in_monaten: 12

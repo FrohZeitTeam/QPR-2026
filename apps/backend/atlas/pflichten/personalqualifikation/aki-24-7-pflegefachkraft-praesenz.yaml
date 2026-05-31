@@ -1,0 +1,119 @@
+id: aki-24-7-pflegefachkraft-praesenz
+titel: 24/7-Präsenz examinierter Pflegefachkraft bei 1:1-Intensivversorgung beatmeter Patient:innen
+kategorie: personalqualifikation
+tags:
+- intensivpflege
+- aki
+- beatmung
+- dienstplan
+- 1zu1-versorgung
+- examinierte-pflegefachkraft
+- md-pruefung
+quelle:
+  gesetz: Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege (AKI-RL) i.V.m.
+    § 37c SGB V und Rahmenempfehlungen nach § 132l Abs. 1 SGB V
+  paragraph: AKI-RL (G-BA) — personelle Anforderungen; § 37c SGB V; § 132l SGB V
+  link: https://www.g-ba.de/richtlinien/127/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'AKI-RL: Abschnitt zu personellen Anforderungen an Leistungserbringer (exakte §-/Anlagen-Angabe vor
+    Atlas-Reife verifizieren)'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: Bei 1:1-Versorgung von beatmeten oder trachealkanülierten Patient:innen in der außerklinischen Intensivpflege
+    muss die unmittelbare Leistungserbringung am Versicherten rund um die Uhr (24/7) durch eine examinierte Pflegefachkraft
+    mit zusätzlicher intensivpflege-spezifischer Qualifikation erfolgen. Pflegehilfskräfte/Pflegeassistenz sind in der direkten
+    Versorgung beatmeter Patient:innen nicht zulässig. Der Dienstplan muss lückenlos durch examinierte Kräfte besetzt sein
+    — jede Schicht (Tag, Nacht, Wochenende, Feiertag).
+  verantwortlich:
+  - pdl
+  - inhaber
+  frequenz: kontinuierlich
+  erste_faelligkeit: ab Übernahme/Beginn der außerklinischen Intensivpflege-Versorgung des Versicherten
+  nachweis:
+    typ: dienstplan-mit-qualifikationsnachweis
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 132l SGB V (Versorgungsvertrag außerklinische Intensivpflege) — Rückforderung/Vergütungskürzung und außerordentliche
+    Kündigung des Versorgungsvertrags bei Verstoß gegen personelle Anforderungen; konkrete Absatz-Verweisung vor Atlas-Reife
+    verifizieren
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - schadensersatz
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus Inventar-Hinweis IntensivpflegeRL (Dienstplanrisiko, MD-Prüfthema)
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkret offen: (a) exakte Fundstelle in AKI-RL G-BA, die 24/7-Pflegefachkraft-Präsenz wortlautlich vorschreibt; (b) Fundstelle
+  in GKV-SV-Rahmenempfehlung §132l SGB V, die Hilfskräfte in 1:1-Beatmungsversorgung explizit ausschließt; (c) genaue Definition
+  der intensivpflege-spezifischen Zusatzqualifikation (Fachweiterbildung Intensiv/Anästhesie vs. Basiskurs außerklinische
+  Beatmung DIGAB 120/200h) inkl. Übergangsfristen; (d) Sanktionsabsatz §132l SGB V präzisieren. MD-QPR-Mapping bewusst leer
+  — AKI wird nach §275b SGB V geprüft, nicht über SGB-XI-QPR-Katalog. Branche ist explizit intensivpflege-ambulant, nicht
+  generisch pflege-ambulant.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige in der außerklinischen Intensivpflege können faktisch keine 24/7-Dienstplanbesetzung
+      mit examinierten Pflegefachkräften gewährleisten. Die Pflicht wird erst relevant, sobald Beschäftigte eingestellt und
+      1:1-AKI-Versorgungsfälle übernommen werden.
+    next_steps:
+    - Vor Aufnahme der ersten AKI-Versorgung Personal mit Fachweiterbildung Intensiv/Anästhesie oder DIGAB-Qualifikation aufbauen
+    - Versorgungsvertrag nach § 132l SGB V erst nach Sicherstellung 24/7-Besetzung abschließen
+    review_in_monaten: 6
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Pflegedienst bietet ambulante Intensivpflege mit SGB-V-HKP-Abrechnung an. Damit greifen AKI-RL und § 132l
+      SGB V zwingend: 24/7-Präsenz examinierter Pflegefachkräfte mit Intensiv-Zusatzqualifikation bei 1:1-Beatmungsversorgung
+      ist verpflichtend, Hilfskräfte unzulässig. Verstoß führt zu Vergütungskürzung und Versorgungsvertrags-Kündigung.'
+    next_steps:
+    - Dienstplan-Tool aufsetzen, das lückenlose Besetzung durch examinierte Kräfte (Tag/Nacht/WE/Feiertag) erzwingt
+    - Qualifikationsnachweise (Examen + Intensiv-Fachweiterbildung/DIGAB) je Mitarbeitenden digital hinterlegen und mit Dienstplan
+      verknüpfen
+    - Lückenloses Backup-Konzept für Krankheits-/Ausfall-Schichten definieren
+    review_in_monaten: 3
+- wenn:
+    branche:
+      not_in:
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht greift nur in der außerklinischen Intensivpflege (1:1-Beatmungsversorgung nach AKI-RL/§ 37c SGB V).
+      Dienste ohne Branche intensivpflege-ambulant fallen nicht unter die personellen Anforderungen der AKI-RL.
+    next_steps:
+    - Bei späterem Einstieg in ambulante Intensivpflege Pflicht neu bewerten
+    review_in_monaten: 12

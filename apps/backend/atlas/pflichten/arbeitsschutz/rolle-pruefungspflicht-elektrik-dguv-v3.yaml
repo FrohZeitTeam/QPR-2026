@@ -1,0 +1,143 @@
+id: rolle-pruefungspflicht-elektrik-dguv-v3
+titel: Elektrofachkraft (EFK) für DGUV V3-Prüfungen benennen oder extern beauftragen
+kategorie: arbeitsschutz
+tags:
+- dguv-v3
+- elektrosicherheit
+- rollen
+- bestellung
+- efk
+- ortsveraenderliche-betriebsmittel
+quelle:
+  gesetz: DGUV Vorschrift 3 "Elektrische Anlagen und Betriebsmittel"
+  paragraph: § 3 i.V.m. § 2 Abs. 3
+  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/51/dguv-vorschrift-3-elektrische-anlagen-und-betriebsmittel
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 2 Abs. 3 (Definition Elektrofachkraft), § 3 (Verantwortung Unternehmer), § 5 (Prüfungen)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: 'Jeder Pflegedienst, der elektrische Betriebsmittel nutzt (Büro-PCs, Drucker, Kaffeemaschine, Ladegeräte,
+    Akku-Sauger, medizinisch-elektrische Geräte etc.), muss für die wiederkehrenden Prüfungen nach DGUV V3 eine Elektrofachkraft
+    (EFK) benennen. In der Pflegebranche praktisch immer durch schriftliche Beauftragung eines externen Elektro-Fachbetriebs
+    oder Prüfdienstleisters (TÜV, Dekra, spezialisierte Anbieter). Die EFK muss die fachliche Qualifikation nach DGUV V3 §
+    2 Abs. 3 erfüllen (Ausbildung, einschlägige Tätigkeit, Kenntnis der Bestimmungen). WICHTIG: Auch bei externer Beauftragung
+    bleibt die Unternehmerverantwortung für Auswahl, Beauftragung und Überwachung beim Inhaber (DGUV V1 § 13). Die Prüfung
+    selbst (Frequenzen, Protokolle) ist eine eigenständige Folge-Pflicht.'
+  verantwortlich:
+  - inhaber
+  frequenz: einmalig
+  erste_faelligkeit: vor erstmaliger Nutzung elektrischer Betriebsmittel im Betrieb; bei Wechsel des Dienstleisters/der Person
+    erneut
+  nachweis:
+    typ: beauftragungs-schreiben-oder-rahmenvertrag-mit-efk-qualifikationsnachweis
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: SGB VII § 209 Abs. 1 Nr. 1 (Bußgeld bei Verstoß gegen Unfallverhütungsvorschriften) — Höhe vor Atlas-Reife
+    verifizieren
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7-qm-research-agent
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Achse: rollen. Diese Pflicht bildet ausschließlich die Benennung/Beauftragung der EFK ab; die Prüfungsintervalle und -inhalte
+  für ortsveränderliche Betriebsmittel (Richtwert 24 Monate Büro nach DGUV Info 203-070, Tabelle 1B) sind als separate Pflicht
+  zu erfassen und sollten über setzt_voraus verlinkt werden (z.B. dguv-v3-§5-pruefung-ortsveraenderlich). Abgrenzung zu MPBetreibV/MPDG
+  (STK/MTK medizinisch-elektrischer Geräte) ebenfalls separat. Externe Beauftragung ist nach DGUV V3 zulässig — keine Pflicht
+  zur internen EFK-Anstellung.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+    groesse.max_beschaeftigte:
+      lte: 0
+    org.eigene_geschaeftsraeume: false
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne eigene Geschäftsräume nutzen typischerweise nur private/häusliche Elektrogeräte.
+      DGUV V3 greift erst sobald betrieblich genutzte elektrische Betriebsmittel im Einsatz sind (z.B. eigenes Büro, Diensthandy-Ladegeräte
+      als Arbeitsmittel). Bei Aufnahme eigener Betriebsmittel/Räume zwingend nachholen.
+    next_steps:
+    - Beim Bezug eigener Geschäftsräume oder Anschaffung erster betrieblicher Elektrogeräte EFK-Beauftragung anstoßen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+    org.eigene_geschaeftsraeume: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Mit eigenen Geschäftsräumen werden zwingend ortsveränderliche elektrische Betriebsmittel (Büro-PCs, Drucker,
+      Ladegeräte, Kaffeemaschine etc.) genutzt. Nach DGUV V3 § 3 muss der Unternehmer für die Prüfungen eine qualifizierte
+      Elektrofachkraft benennen oder extern (TÜV/Dekra/Elektrofachbetrieb) schriftlich beauftragen. Branchenüblich ist die
+      externe Beauftragung.
+    next_steps:
+    - Externen Elektro-Fachbetrieb / Prüfdienstleister auswählen
+    - Schriftliche Beauftragung bzw. Rahmenvertrag inkl. Qualifikationsnachweis EFK ablegen
+    - 'Folge-Pflicht: Prüfintervalle ortsveränderlich (DGUV V3 §5) anstoßen'
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald mind. ein:e Beschäftigte:r mitarbeitet, ist von der Nutzung elektrischer Betriebsmittel (Diensthandys,
+      Ladegeräte, Tablet, ggf. Pool-Kfz-Ladegeräte) auszugehen. Nach DGUV V3 § 3 trägt der Unternehmer die Verantwortung für
+      die Prüfung — eine qualifizierte EFK (intern oder extern beauftragt) ist zu benennen.
+    next_steps:
+    - Externe EFK / Prüfdienstleister beauftragen (schriftlich inkl. Qualifikationsnachweis)
+    - Folge-Pflicht DGUV V3 § 5 Prüfintervalle ortsveränderlich verknüpfen

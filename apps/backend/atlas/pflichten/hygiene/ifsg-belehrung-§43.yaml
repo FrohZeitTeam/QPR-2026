@@ -1,0 +1,138 @@
+id: ifsg-belehrung-§43
+titel: Belehrung nach §43 IfSG für Mitarbeitende mit Lebensmittelkontakt (Hauswirtschaft, Essen zubereiten/anreichen)
+kategorie: hygiene
+tags:
+- ifsg
+- lebensmittelhygiene
+- hauswirtschaft
+- belehrung
+- gesundheitsamt
+- infektionsschutz
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG)
+  paragraph: § 43
+  link: https://www.gesetze-im-internet.de/ifsg/__43.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 43 Abs. 1 (Erstbelehrung durch Gesundheitsamt) und Abs. 4 (Folgebelehrung durch Arbeitgeber)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-v-haushaltshilfe
+  - entlastungsleistungen-§45b
+  - tagespflege-§41
+  - verhinderungspflege-§39
+  - kurzzeitpflege-§42
+pflicht:
+  art: schulung
+  beschreibung: 'Mitarbeitende, die Lebensmittel zubereiten, behandeln oder ausgeben (typisch in der Pflege: Hauswirtschaftskräfte,
+    Mitarbeitende, die Mahlzeiten richten/anreichen), brauchen VOR Tätigkeitsbeginn eine Erstbelehrung durch das Gesundheitsamt
+    mit schriftlicher Bescheinigung (nicht älter als 3 Monate bei Tätigkeitsaufnahme). Danach muss der Arbeitgeber selbst
+    in regelmäßigen Abständen eine Folgebelehrung durchführen und dokumentieren. Häufiger Stolperstein in Pflegediensten:
+    Annahme ''wir kochen ja nicht'' — sobald regelmäßig Lebensmittel angefasst/zubereitet werden, greift §43 IfSG.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - hygienebeauftragte
+  frequenz: jaehrlich
+  erste_faelligkeit: Erstbelehrung durch Gesundheitsamt VOR erstmaliger Aufnahme der Tätigkeit; Bescheinigung bei Tätigkeitsbeginn
+    höchstens 3 Monate alt. Folgebelehrung durch Arbeitgeber turnusmäßig danach.
+  nachweis:
+    typ: Bescheinigung Gesundheitsamt (Erstbelehrung) + Folgebelehrungs-Protokoll mit Unterschrift Mitarbeitende:r und Belehrende:r
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: IfSG § 73 (Bußgeldvorschriften — konkrete Höhe für §43-Verstoß muss verifiziert werden)
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Felder mit Unsicherheit (Frequenz, Bußgeldhöhe, Aufbewahrungsdauer)
+    im Notebook als offen markiert
+  bearbeiter: claude-opus-4-7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kritische Prüfpunkte: (1) §43 Abs. 4 IfSG — Frequenz Folgebelehrung wortlautlich (jährlich vs. alle 2 Jahre); Auftrags-Kontext
+  sagt jährlich, Memory-Stand sagt 2 Jahre — Gesetzestext am 2026-05-31 gegenprüfen. (2) Bußgeldhöhe nach §73 IfSG für Verstoß
+  gegen §43-Belehrungspflicht — exakter Betrag aus Gesetzestext. (3) Aufbewahrungsdauer der Folgebelehrungs-Doku — keine §43-Vorgabe
+  gefunden, ggf. aus allgemeinen Hygieneplan-Pflichten ableiten. (4) Schwellenfrage "Essen anreichen vs. zubereiten" — uneinheitliche
+  Praxis der Gesundheitsämter, konservative Auslegung empfohlen. (5) Abgrenzung zur LMHV §4-Hygieneschulung — ergänzt sich,
+  ersetzt sich nicht; ggf. separate Pflicht anlegen.'
+inferenz:
+- wenn:
+    org.eigene_lebensmittelabgabe: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Sobald im Dienst Essen zubereitet oder ausgegeben wird (Tagespflege-Küche, mobile Mahlzeiten), greift §43
+      IfSG zwingend für alle Mitarbeitenden mit Lebensmittelkontakt: Erstbelehrung Gesundheitsamt vor Tätigkeitsbeginn + Folgebelehrung
+      durch Arbeitgeber.'
+    next_steps:
+    - Liste aller Mitarbeitenden mit Lebensmittelkontakt erstellen (Hauswirtschaft, Küche, ggf. Pflegekräfte beim Anreichen)
+    - Bescheinigungen Gesundheitsamt einsammeln/anfordern (max. 3 Monate alt bei Einstellung)
+    - Folgebelehrungs-Turnus festlegen und im Hygieneplan dokumentieren
+    - Vorlage Folgebelehrungs-Protokoll mit Unterschriftenfeld erstellen
+    review_in_monaten: 12
+- wenn:
+    org.eigene_lebensmittelabgabe: false
+    branche:
+      in:
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: 'In stationären/teilstationären Settings und Wohnformen werden in der Praxis regelmäßig Lebensmittel angereicht
+      oder portioniert, selbst wenn nicht zentral gekocht wird. Konservative Auslegung der Gesundheitsämter: schon das Anreichen
+      verpackter Speisen kann §43 IfSG triggern. Vocabulary hat kein Feld ''mitarbeitende_mit_lebensmittelkontakt'' — daher
+      klären, ob Lebensmittelkontakt im Dienst tatsächlich stattfindet.'
+    next_steps:
+    - 'Prüfen: Reichen Mitarbeitende Mahlzeiten an (auch verpackte)? Portionieren sie Speisen?'
+    - 'Bei Ja: Pflicht aktivieren und Belehrungs-Workflow aufsetzen'
+    - 'Bei Nein (z.B. externer Catering-Service liefert direkt zum Klienten): dokumentierte Abgrenzung im Hygieneplan'
+    review_in_monaten: 6
+- wenn:
+    org.eigene_lebensmittelabgabe: false
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: 'Rein ambulante Pflege ohne eigene Lebensmittelabgabe: §43 IfSG greift nur dann, wenn Mitarbeitende beim
+      Klienten Mahlzeiten zubereiten oder Hauswirtschaftsleistungen mit Lebensmittelkontakt erbringen. Profil braucht Feld
+      ''mitarbeitende_mit_lebensmittelkontakt'' (oder Leistungs-Indikator ''hauswirtschaft_mit_kochen''), um eindeutig zu
+      entscheiden.'
+    next_steps:
+    - Profil-Vocabulary erweitern um org.mitarbeitende_mit_lebensmittelkontakt (bool) oder Leistungs-Indikator Hauswirtschaft
+      mit Lebensmittelzubereitung
+    - 'Bis dahin: User-Rückfrage im Onboarding stellen, ob Mitarbeitende beim Klienten kochen/Mahlzeiten zubereiten'
+    review_in_monaten: 3

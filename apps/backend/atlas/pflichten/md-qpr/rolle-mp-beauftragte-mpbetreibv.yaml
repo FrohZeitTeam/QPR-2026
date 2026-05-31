@@ -1,0 +1,149 @@
+id: rolle-mp-beauftragte-mpbetreibv
+titel: Beauftragte:r für Medizinproduktesicherheit (BfMS) bestellen
+kategorie: md-qpr
+tags:
+- medizinprodukte
+- bfarm
+- vorkommnis-meldung
+- rueckruf
+- beauftragte
+quelle:
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  paragraph: § 6
+  link: https://www.gesetze-im-internet.de/mpbetreibv/__6.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 6 Abs. 1–3 MPBetreibV
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 21
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - intensivpflege-ambulant
+  - tagespflege
+  - kurzzeitpflege
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: Gesundheitseinrichtungen mit mehr als 20 hauptamtlich Beschäftigten müssen eine:n Beauftragte:n für Medizinproduktesicherheit
+    (BfMS) schriftlich bestellen. Diese Person ist zentrale Ansprechpartner:in für das BfArM, nimmt Sicherheits- und Rückruf-Informationen
+    der Hersteller entgegen, leitet sie intern weiter und koordiniert Vorkommnis-Meldungen an das BfArM. Name und Kontaktdaten
+    sind dem BfArM mitzuteilen und auf der Webseite oder in anderer geeigneter Form öffentlich zugänglich zu machen. Für ambulante
+    Pflegedienste ist die Anwendbarkeit juristisch umstritten — MD prüft das im QPR-Rahmen, daher pragmatisch ab > 20 Beschäftigten
+    bestellen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: sobald die Einrichtung mehr als 20 hauptamtlich Beschäftigte hat; bei Wechsel der Person unverzüglich
+    neu bestellen
+  nachweis:
+    typ: bestellungsurkunde-bfms-plus-bfarm-meldung
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MPBetreibV § 6 enthält keinen direkten Bußgeldtatbestand für unterlassene Bestellung. Indirekte Sanktionen
+    drohen über Vorkommnis-Meldepflichten (§ 92 MPDG, Bußgeld bis 30.000 EUR) und über Versorgungsvertrags-/MD-Prüfung. Direkter
+    Sanktionsnachweis fehlt — Mensch verifizieren.
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only Recherche, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Knackpunkt: Anwendbarkeit von § 6 MPBetreibV auf ambulante Pflegedienste ist umstritten (Begriff Gesundheitseinrichtung).
+  MD prüft Medizinprodukte-Sicherheit faktisch im QPR — daher Pflicht pragmatisch ab > 20 Beschäftigten annehmen. Schwellenwert
+  hauptamtlich Beschäftigte: Auslegung VZÄ vs. Kopfzahl offen. Sanktionsnorm in § 6 MPBetreibV selbst nicht ersichtlich; Sanktionierung
+  greift über Vorkommnis-Meldekette MPDG/MPAMIV. md_qpr_aspekt.betrifft leer, da konkreter QB-Code aus QPR-Katalog noch nicht
+  zugeordnet — vor review zuordnen.'
+inferenz:
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    branche:
+      not_in:
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne eigenen Medizinprodukte-Bestand und ohne stationäre/teilstationäre/intensive Versorgung ist § 6 MPBetreibV
+      faktisch nicht einschlägig — keine eigenen Medizinprodukte zu überwachen, keine BfMS-Pflicht.
+    review_in_monaten: 12
+    next_steps:
+    - Bei späterer Anschaffung eigener Medizinprodukte (Beatmung, Pflegebetten, Lifter) Pflicht neu prüfen.
+- wenn:
+    org.bestehende_rollen.mp_beauftragte: true
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: BfMS ist bereits benannt — Bestellpflicht aus § 6 MPBetreibV erfüllt. Aufgabe verlagert sich auf laufenden
+      Betrieb (BfArM-Meldung aktuell halten, Webseiten-Veröffentlichung, Re-Bestellung bei Personalwechsel).
+    review_in_monaten: 24
+    next_steps:
+    - Prüfen ob BfArM-Meldung und öffentliche Bekanntmachung (Webseite) aktuell sind.
+    - Re-Bestellung sicherstellen bei Personalwechsel der BfMS.
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 21
+    branche:
+      in:
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Gesundheitseinrichtung mit > 20 hauptamtlich Beschäftigten und stationärer/teilstationärer/intensiver Versorgung
+      — § 6 Abs. 1 MPBetreibV greift eindeutig: BfMS schriftlich bestellen, BfArM-Meldung, öffentliche Bekanntmachung.'
+    review_in_monaten: 12
+    next_steps:
+    - Geeignete Person mit medizinprodukte-fachlicher Sachkunde identifizieren (idealerweise PDL oder QMB).
+    - Schriftliche Bestellungsurkunde erstellen.
+    - BfArM-Meldung über Kontaktdaten absetzen.
+    - Veröffentlichung auf Webseite/in geeigneter Form sicherstellen.
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 21
+    branche:
+      in:
+      - pflege-ambulant
+    org.medizinprodukte_eigenbestand: true
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: 'Ambulanter Pflegedienst > 20 Beschäftigte MIT eigenem Medizinprodukte-Bestand: Anwendbarkeit von § 6 MPBetreibV
+      auf ambulante Dienste ist juristisch umstritten (Begriff ''Gesundheitseinrichtung''), MD prüft Medizinprodukte-Sicherheit
+      aber faktisch im QPR. Pragmatisch bestellen, um Versorgungsvertrag und QPR-Prüfung nicht zu gefährden.'
+    review_in_monaten: 12
+    next_steps:
+    - BfMS pragmatisch bestellen — Aufwand gering, Risiko bei MD-Prüfung/Vorkommnis hoch.
+    - Juristische Auslegung 'Gesundheitseinrichtung' im Auge behalten — bei Klarstellung Status neu bewerten.
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 20
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Schwellenwert § 6 Abs. 1 MPBetreibV (> 20 hauptamtlich Beschäftigte) nicht erreicht — keine BfMS-Bestellpflicht.
+      Vorkommnis-Meldepflichten nach MPDG bleiben unabhängig davon bestehen.
+    review_in_monaten: 12
+    next_steps:
+    - Bei Wachstum über 20 Beschäftigte hinaus Pflicht neu prüfen.
+    - 'Unabhängig davon: interne Person für Vorkommnis-Meldungen an BfArM benennen (gute Praxis, MPDG-konform).'

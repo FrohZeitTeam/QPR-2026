@@ -1,0 +1,133 @@
+id: beschwerdemanagement-konzept-verband
+titel: Schriftliches Beschwerdemanagement-Konzept (Verfahrensanweisung, Auswertung, Maßnahmen-Tracking)
+kategorie: qualitaetsmanagement
+tags:
+- beschwerdemanagement
+- qpr
+- verbandsempfehlung
+- pdca
+- kundenzufriedenheit
+quelle:
+  gesetz: Maßstäbe und Grundsätze (MuG) zur Qualität in der ambulanten Pflege nach § 113 SGB XI i.V.m. QPR-Erhebungsbogen
+    ambulant (GKV-Spitzenverband) sowie QM-Handbücher der Trägerverbände (bpa, ABVP, Caritas)
+  paragraph: § 113 SGB XI (Dachnorm); QPR-Aspekt Beschwerdemanagement (QB-Code verifizierungsbedürftig)
+  link: https://www.gkv-spitzenverband.de/pflegeversicherung/qualitaet_in_der_pflege/qpr_ambulant/qpr_ambulant.jsp
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: QPR-Erhebungsbogen ambulant, Abschnitt Organisation/QM — exakter Aspekt-Code manuell zu verifizieren;
+    ergänzend bpa/ABVP/Caritas QM-Musterhandbücher Kapitel Beschwerdemanagement
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: konzept
+  beschreibung: 'Der Pflegedienst braucht ein schriftliches Beschwerdemanagement-Konzept als Verfahrensanweisung. Eine reine
+    Beschwerde-Box im Flur reicht NICHT. Das Konzept muss regeln: (1) Wie Beschwerden eingehen können — mündlich, schriftlich,
+    telefonisch, anonym, durch Angehörige, durch Mitarbeitende; (2) Wer Beschwerden entgegennimmt und in welcher Frist sie
+    dokumentiert werden; (3) Wer die Beschwerden auswertet (i.d.R. PDL/QMB) und in welchem Rhythmus; (4) Wie aus Beschwerden
+    Maßnahmen abgeleitet, umgesetzt und auf Wirksamkeit geprüft werden (PDCA-Kreislauf); (5) Wie Beschwerdeführende über das
+    Ergebnis informiert werden. Auswertung mindestens jährlich, Ergebnis fließt ins QM-Berichtswesen. Bei der MD-Qualitätsprüfung
+    wird das Konzept eingesehen, ebenso die Beschwerdedokumentation und die daraus abgeleiteten Maßnahmen.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: jaehrlich
+  erste_faelligkeit: vor Aufnahme des Betriebs bzw. spätestens vor erster MD-Qualitätsprüfung
+  nachweis:
+    typ: verfahrensanweisung-plus-beschwerderegister-plus-auswertungsbericht
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine eigenständige Bußgeldnorm. Indirekte Folgen über QPR-Ergebnis (§ 114 ff. SGB XI) und ggf. Versorgungsvertragsprüfung
+    nach § 74 SGB XI.
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Verbandsachse, Quellen aus bpa/ABVP/Caritas-QM-Handbüchern + QPR-Erhebungsbogen ambulant
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkret offen: (a) exakter QB-Aspekt-Code im aktuellen QPR-Erhebungsbogen ambulant für Beschwerdemanagement (Vermutung qb6.x
+  — daher md_qpr_aspekt.betrifft leer gelassen); (b) wortlautliche Frequenz-Anforderung in bpa- vs. ABVP- vs. Caritas-Handbuch
+  (jährlich vs. quartalsweise); (c) Aufbewahrungsfrist Beschwerdedokumentation (Vermutung 5 Jahre analog Pflegedoku, nicht
+  durch eigene Norm gedeckt — aufbewahrung_jahre auf null gesetzt); (d) etwaige verbandsspezifische Rückmeldefrist (häufig
+  14 Tage in Mustern, nicht gesetzlich). Achse: verbaende — diese Pflicht ist primär verbandsgetrieben, gesetzliche Dachnorm
+  § 113 SGB XI dient der Anbindung. Sanktion: keine direkte Geldbuße; weitere_folgen=versorgungsvertrag-kuendigung ist nur
+  indirekte, im Einzelfall denkbare Folge bei systematischem Versagen — vor Freigabe kritisch prüfen, ob das in diese Kategorie
+  gehört oder entfernt werden sollte.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Schriftliches Beschwerdemanagement-Konzept ist QPR-Pruefaspekt (MD-Pruefung) und verbandsseitig (bpa/ABVP/Caritas)
+      verbindlich fuer alle Pflegedienste mit SGB XI- oder SGB V-Versorgungsvertrag in den genannten Settings. Wird bei der
+      MD-Qualitaetspruefung eingesehen.
+    next_steps:
+    - Verfahrensanweisung erstellen (Eingangskanaele, Fristen, Verantwortliche, PDCA, Rueckmeldung)
+    - Beschwerderegister anlegen (Vorlage)
+    - Jaehrliche Auswertung in QM-Berichtswesen einplanen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne SGB XI/V-relevante Pflegebranche (z.B. nur betreutes-wohnen oder hospiz ohne SGB-XI-Vertrag) greift
+      weder die QPR-Pruefung noch die verbandsbezogene QM-Pflicht zwingend; eine Beschwerdemanagement-Empfehlung kann freiwillig
+      umgesetzt werden.
+    next_steps:
+    - Branche-Auswahl pruefen, ggf. freiwillige Implementierung erwaegen
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Ohne SGB-XI- oder SGB-V-Abrechnung entfaellt die QPR-Pflicht direkt, allerdings verlangen Verbaende und Privatzahler-Vertraege
+      i.d.R. dennoch ein dokumentiertes Beschwerdemanagement. Klaerung mit Vertragspartnern / Verband empfohlen.
+    next_steps:
+    - Verbandsmitgliedschaft pruefen (bpa/ABVP/Caritas-Anforderung?)
+    - Privatzahler-Vertraege auf QM-Klausel pruefen
+    review_in_monaten: 6

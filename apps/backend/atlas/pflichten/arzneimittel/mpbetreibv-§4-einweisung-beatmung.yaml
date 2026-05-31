@@ -1,0 +1,120 @@
+id: mpbetreibv-§4-einweisung-beatmung
+titel: Einweisung in aktive Medizinprodukte (Beatmung, Absaugung) vor Erstanwendung
+kategorie: arzneimittel
+tags:
+- medizinprodukte
+- beatmung
+- absauggeraet
+- einweisung
+- mpbetreibv
+- intensivpflege
+quelle:
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  paragraph: § 4
+  link: https://www.gesetze-im-internet.de/mpbetreibv/__4.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 4 Abs. 2 und 3 (Einweisung durch Hersteller bzw. eingewiesene Person)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-xi
+  - private-zahler
+pflicht:
+  art: schulung
+  beschreibung: 'Wer aktive Medizinprodukte wie Heim-Beatmungsgeraete, Absauggeraete oder Sauerstoffkonzentratoren bei Patient:innen
+    anwendet, muss vor der ersten Anwendung in das konkrete Geraet eingewiesen worden sein — und zwar geraetespezifisch (nicht
+    "Beatmungsgeraete allgemein", sondern Marke + Modell). Die Erst-Einweisung erfolgt durch eine vom Hersteller beauftragte
+    Person; diese darf intern weitere Mitarbeitende einweisen. Jede Einweisung wird schriftlich dokumentiert: Datum, Geraet
+    (mit Seriennummer), eingewiesene Person, einweisende Person, Unterschriften. Ohne dokumentierte Einweisung darf das Geraet
+    nicht angewendet werden — auch nicht vertretungsweise.'
+  verantwortlich:
+  - pdl
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor erstmaliger Anwendung des Geraets bei Patient:innen, sowie bei jedem neuen Mitarbeitenden vor Erstanwendung
+  nachweis:
+    typ: einweisungsprotokoll-mp
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MPDG § 92 (Bussgeldvorschriften) — konkrete Hoechstbetraege ohne Live-Verifikation nicht eingetragen
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus:
+  - mpbetreibv-§13-bestandsverzeichnis
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen menschlich zu verifizieren)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife
+  review. Anlage 1 MPBetreibV nennt Geraetegruppen mit erweiterten Pflichten — Heim-Beatmungsgeraete fallen typischerweise
+  darunter. Wiederholungsfrequenz ("jaehrliche Auffrischung") ist NICHT wortlautlich aus MPBetreibV, daher hier `anlassbezogen`.
+  Aufbewahrungs- frist offen — vermutlich analog Medizinproduktebuch (§ 7) 5 Jahre, aber nicht belegt. Sanktion: MPDG § 92
+  ist die Sanktionsnorm; Hoechstbetrag ohne Live-Quelle nicht eingetragen.'
+inferenz:
+- wenn:
+    org.medizinprodukte_eigenbestand: true
+    branche:
+      in:
+      - intensivpflege-ambulant
+      - pflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Wenn der Dienst eigene aktive Medizinprodukte (Beatmungs-/Absauggeraete, Sauerstoffkonzentratoren) im Bestand
+      hat und in ambulanter (Intensiv-)Pflege einsetzt, ist die geraetespezifische Einweisung nach MPBetreibV § 4 vor jeder
+      Erstanwendung zwingend — Ordnungswidrigkeit nach MPDG § 92.
+    next_steps:
+    - Einweisungsprotokoll-Vorlage (Datum, Geraet inkl. Seriennummer, eingewiesene und einweisende Person, Unterschriften)
+      im QM hinterlegen
+    - Bestandsverzeichnis nach MPBetreibV § 13 als Voraussetzung pruefen/erstellen
+    - Medizinprodukte-Beauftragte:n (org.bestehende_rollen.mp_beauftragte) benennen, falls noch nicht erfolgt
+    - Hersteller-Ersteinweisung organisieren, intern befugte Einweiser:innen kaskadieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Intensivpflege-ambulant arbeitet praktisch immer mit aktiven Medizinprodukten (Beatmung, Absaugung) — auch
+      wenn die Geraete formal dem Klienten/Sani-Haus gehoeren, wendet das Pflegepersonal sie an und benoetigt eine dokumentierte
+      Einweisung. Klaerung ob Geraete im Eigenbestand oder via Klient/Sani-Haus, beeinflusst nur die Beschaffung der Einweisung,
+      nicht ihre Erforderlichkeit.
+    next_steps:
+    - Klaeren, ob Medizinprodukte im Eigenbestand sind (org.medizinprodukte_eigenbestand)
+    - 'Bei Fremd-Geraeten (Sani-Haus/Klient): sicherstellen, dass Hersteller-/Sani-Haus-Einweisung pro Geraet vor Erstanwendung
+      erfolgt und dokumentiert wird'
+    review_in_monaten: 6
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    branche:
+      not_in:
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Kein Eigenbestand an Medizinprodukten und keine Intensivpflege — aktuell keine aktiven Beatmungs-/Absauggeraete
+      in Anwendung. Pflicht wird relevant, sobald erstmals ein aktives Medizinprodukt (auch via Sani-Haus beim Klienten) durch
+      eigenes Personal angewendet werden soll.
+    next_steps:
+    - Pflicht reaktivieren, sobald erste:r Klient:in mit Beatmungs-/Absauggeraet versorgt wird oder Eigenbestand an Medizinprodukten
+      aufgebaut wird
+    - In Aufnahme-Checkliste fuer Neuklient:innen Frage nach aktiven Medizinprodukten aufnehmen
+    review_in_monaten: 12

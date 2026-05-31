@@ -1,0 +1,126 @@
+id: expertenstandard-beziehungsgestaltung-demenz
+titel: Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz implementieren
+kategorie: qualitaetsmanagement
+tags:
+- demenz
+- expertenstandard
+- dnqp
+- personenzentrierte-pflege
+- beziehungsgestaltung
+- sgb-xi
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard Beziehungsgestaltung in der Pflege von Menschen
+    mit Demenz
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113a Abs. 3 SGB XI (Verbindlichkeit) + DNQP-Veröffentlichung Hochschule Osnabrück
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: konzept
+  beschreibung: 'Jede nach SGB XI zugelassene Pflegeeinrichtung, die Menschen mit Demenz versorgt, muss den DNQP-Expertenstandard
+    Beziehungsgestaltung in der Pflege von Menschen mit Demenz in die eigenen Pflegeprozesse einbauen: schriftliche Verfahrensanweisung,
+    Schulung aller pflegerisch Tätigen in personenzentrierter Haltung und Kommunikationstechniken (z.B. Validation, biografieorientiertes
+    Arbeiten), strukturierte Erfassung der Beziehungs-Bedürfnisse pro Bewohner/Klient und regelmäßige Evaluation. Die Umsetzung
+    ist Teil der MD-Qualitätsprüfung.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: unverzüglich nach formaler Verbindlich-Erklärung durch die Vertragsparteien nach § 113a Abs. 3 SGB XI;
+    bei Neuzulassung vor Versorgungsbeginn
+  nachweis:
+    typ: verfahrensanweisung-mit-schulungsnachweisen-und-evaluationsprotokollen
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine Bußgeldnorm; versorgungsvertragliche Sanktionen über § 115 Abs. 2 SGB XI (Maßnahmenbescheid MD) und
+    § 74 SGB XI (Kündigung Versorgungsvertrag) bei schwerwiegender/wiederholter Nichterfüllung
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  pruefteil:
+  - 1a
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only-Recherche ohne Live-Web-Tools)
+  bearbeiter: Claude Opus 4.7 / qm-research-agent v1.0.0
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Jüngster der DNQP-Expertenstandards (Veröffentlichung 2018/2019), oft noch nicht in QM-Handbüchern implementiert. Formale
+  Verbindlich-Erklärung nach § 113a Abs. 3 SGB XI durch die Vertragsparteien muss am GKV-Spitzenverband-Bekanntmachungsverzeichnis
+  verifiziert werden — falls noch nicht erfolgt, gilt der Standard als wissenschaftliche Empfehlung mit Indizwirkung (Stand
+  des aktuellen pflegerischen Wissens, § 11 Abs. 1 SGB XI). Implementierungsschritte nach DNQP-Methodik: Fortbildung, Anpassung
+  Pflegestandards, modellhafte Implementierung, Audit. md_qpr_aspekt.betrifft bewusst leer gelassen, da konkrete QB-Codes
+  erst am aktuellen QPR-Volltext (ambulant/stationär) verifiziert werden müssen. Schulungs-Teilpflicht wurde nicht als separate
+  YAML angelegt, da sie integraler Bestandteil der Standard-Implementierung ist.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - pflege-wg-§38a
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: SGB-XI-zugelassene Pflegeeinrichtung in einer demenz-relevanten Branche — Expertenstandard nach § 113a SGB
+      XI ist verbindlich, sobald Menschen mit Demenz versorgt werden. Da das Vocabulary kein Feld zur expliziten Demenz-Versorgung
+      enthält, ist die Pflicht in der Praxis fast immer einschlägig (Demenzprävalenz in der Pflege >60%), aber formal noch
+      nicht zweifelsfrei aus dem Profil ableitbar.
+    next_steps:
+    - 'Profilfrage ergänzen: ''Versorgen Sie aktuell oder absehbar Menschen mit Demenz?'''
+    - DNQP-Expertenstandard Beziehungsgestaltung beschaffen (Hochschule Osnabrück)
+    - Schulungsplan personenzentrierte Pflege/Validation aufsetzen
+    review_in_monaten: 6
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne SGB-XI-Versorgungsvertrag greift § 113a SGB XI nicht; der Expertenstandard ist dann lediglich fachliche
+      Empfehlung ohne unmittelbare Verbindlichkeit. Reine Privatzahler- oder SGB-V-Dienste fallen formal nicht unter die Maßnahmenbescheide
+      nach § 115 SGB XI.
+    review_in_monaten: 24
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: In den verbleibenden Settings (z.B. Hospiz, betreutes Wohnen ohne Pflegeleistung, reine Intensivpflege außerhalb
+      SGB XI) gilt der Expertenstandard nach § 113a SGB XI nicht unmittelbar.
+    review_in_monaten: 24

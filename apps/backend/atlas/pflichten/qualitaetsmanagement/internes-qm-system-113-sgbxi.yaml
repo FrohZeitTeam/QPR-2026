@@ -1,0 +1,89 @@
+id: internes-qm-system-113-sgbxi
+titel: Einrichtungsinternes Qualitätsmanagement-System nach § 113 SGB XI
+kategorie: qualitaetsmanagement
+tags:
+- qm-handbuch
+- leitbild
+- beschwerdemanagement
+- interne-audits
+- kvp
+- md-pruefung
+- mug-ambulant
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — Soziale Pflegeversicherung
+  paragraph: § 113
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113 Abs. 1 SGB XI i.V.m. Maßstäben und Grundsätzen für die Qualität (MuG) des GKV-Spitzenverbandes,
+    ambulanter Bereich, Kapitel 'Einrichtungsinternes Qualitätsmanagement'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: konzept
+  beschreibung: 'Jeder zugelassene ambulante Pflegedienst muss ein einrichtungsinternes Qualitätsmanagement-System aufbauen,
+    schriftlich dokumentieren und nachweislich betreiben. Pflichtbestandteile nach den Maßstäben und Grundsätzen (MuG) des
+    GKV-Spitzenverbandes sind insbesondere: ein schriftliches Leitbild, ein QM-Handbuch mit Aufbau- und Ablauforganisation,
+    Prozess- und Verfahrensbeschreibungen für die pflegerischen Kernleistungen, ein Beschwerdemanagement, regelmäßige interne
+    Audits / Pflegevisiten, eine systematische Kunden- und Mitarbeiterbefragung, eine Kennzahlen-/Auswertungsstruktur sowie
+    ein dokumentierter kontinuierlicher Verbesserungsprozess (KVP). Das System ist bei MD-Qualitätsprüfungen nach § 114 SGB
+    XI vorzulegen; Mängel fließen in die Qualitätsdarstellung (Note D im schlechtesten Bewertungsbereich) und können zu Maßnahmenbescheiden
+    der Pflegekassen bis hin zur Kündigung des Versorgungsvertrages führen.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Abschluss bzw. spätestens mit Wirksamwerden des Versorgungsvertrags nach § 72 SGB XI
+  nachweis:
+    typ: qm-handbuch-mit-prozessdokumentation-audit-und-beschwerdenachweisen
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: SGB XI § 115 Abs. 2 (Maßnahmenbescheid, Vergütungskürzung) i.V.m. § 74 SGB XI (Kündigung Versorgungsvertrag);
+    zusätzlich Veröffentlichung 'Note D' im Rahmen der Qualitätsdarstellung nach § 115 Abs. 1a SGB XI
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+md_qpr_aspekt:
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
+  § 113 SGB XI ist Rahmen-Norm; inhaltliche Konkretisierung in den ''Maßstäben und Grundsätzen'' (MuG ambulant) des GKV-Spitzenverbandes,
+  deren aktueller Stand vor Freigabe gegen das Originaldokument zu prüfen ist. Sanktion ist KEIN OWi/Bußgeld, sondern verwaltungsrechtliche
+  Folge (Maßnahmenbescheid § 115 Abs. 2, ggf. Kündigung § 74). Note ''D'' in der Qualitätsdarstellung ist Reputations-/Vertragsfolge,
+  kein Bußgeld. Aufbewahrungsfrist nicht in § 113 wortlautlich geregelt — daher `aufbewahrung_jahre: null`. Empfehlung: nach
+  Atlas-Wachstum Beschwerdemanagement, interne Audits, Mitarbeiter-/Kundenbefragung als eigenständige Pflicht-YAMLs ausgliedern
+  und hier per `abhaengigkeiten.ersetzt` verlinken. QB-Sub-Codes der MD-QPR ambulant (Aspekt 6 ''Einrichtungsinternes QM'')
+  sind aus dem aktuellen QPR-Katalog manuell zu ergänzen und dann in `md_qpr_aspekt.betrifft` einzutragen.'
+inferenz:
+- wenn:
+    leistung: sgb-xi
+    branche: pflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Jeder nach SGB XI zugelassene ambulante Pflegedienst muss gemaess § 113 SGB XI i.V.m. den MuG des GKV-Spitzenverbandes
+      ein einrichtungsinternes QM-System aufbauen, dokumentieren und betreiben — ohne Ausnahme nach Groesse oder Rechtsform.
+      Nachweis ist bei jeder MD-Pruefung (§ 114) vorzulegen.
+    next_steps:
+    - Schriftliches Leitbild und QM-Handbuch (Aufbau-/Ablauforganisation) erstellen
+    - 'Pflicht-Bausteine implementieren: Beschwerdemanagement, interne Audits/Pflegevisiten, Kunden-/Mitarbeiterbefragung,
+      KVP'
+    - QMB benennen und QM-Reife jaehrlich gegen aktuelle MuG-Version abgleichen

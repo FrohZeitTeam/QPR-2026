@@ -1,0 +1,123 @@
+id: bdsg-bestellung-dsb-§38
+titel: Bestellung eines Datenschutzbeauftragten (DSB)
+kategorie: datenschutz
+tags:
+- dsgvo
+- bdsg
+- datenschutzbeauftragter
+- gesundheitsdaten
+quelle:
+  gesetz: Bundesdatenschutzgesetz (BDSG)
+  paragraph: § 38
+  link: https://www.gesetze-im-internet.de/bdsg_2018/__38.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 38 Abs. 1 BDSG i.V.m. Art. 37 Abs. 1 lit. b und c DSGVO
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 1
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: 'Der Pflegedienst muss schriftlich einen Datenschutzbeauftragten (intern oder extern) bestellen. Die 20-Personen-Schwelle
+    aus BDSG § 38 ist für Pflegedienste meist irrelevant — bereits weil Gesundheitsdaten (Art. 9 DSGVO) als Kerntätigkeit
+    umfangreich verarbeitet werden, greift Art. 37 Abs. 1 lit. c DSGVO. Faustregel: sobald mindestens ein angestellter Mitarbeiter
+    mit Patientendaten arbeitet, DSB bestellen. Die Bestellung ist zu dokumentieren und der zuständigen Landesaufsichtsbehörde
+    nach Art. 37 Abs. 7 DSGVO zu melden.'
+  verantwortlich:
+  - inhaber
+  frequenz: einmalig
+  erste_faelligkeit: unverzüglich nach Aufnahme der pflegerischen Tätigkeit bzw. Einstellung des ersten Mitarbeiters mit Patientendatenzugriff
+  nachweis:
+    typ: bestellungsurkunde-dsb
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a (Verstoss gegen Art. 37 DSGVO); bis 10 Mio. EUR oder 2 % des weltweiten Vorjahres-Jahresumsatzes
+    — der jeweils höhere Betrag
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch QM-Research-Agent (claude-opus-4-7), ohne Live-Web-Tools
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Strittig: Auslegung "umfangreich" i.S.v. Art. 37 Abs. 1 lit. c DSGVO für Pflegedienste — herrschende Aufsichtspraxis sieht
+  Pflegedienste regelmäßig als umfangreich an. Sanktion 10 Mio. EUR ist DSGVO-Generalrahmen, nicht spezifisch für Nicht-Bestellung
+  DSB; in der Praxis verhängen Aufsichtsbehörden i.d.R. niedrigere Summen. BDSG § 43 als nationale OWi-Norm wurde nicht explizit
+  als einschlägig verifiziert. Aufbewahrungsfrist Bestellungsurkunde: in DSGVO/BDSG nicht geregelt — daher null. Pflicht zur
+  Meldung an Aufsichtsbehörde (Art. 37 Abs. 7 DSGVO) sollte ggf. als separate Pflicht-YAML erfasst werden.'
+inferenz:
+- wenn:
+    org.bestehende_rollen.dsb: true
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Es ist bereits ein:e Datenschutzbeauftragte:r (intern oder extern) bestellt — die Pflicht aus § 38 BDSG i.V.m.
+      Art. 37 DSGVO ist damit erfuellt. Es bleibt nur die regelmaessige Pruefung, ob die Bestellung weiterhin gueltig ist
+      und der Aufsichtsbehoerde gemeldet wurde.
+    review_in_monaten: 24
+    next_steps:
+    - Bestellungsurkunde aktuell und unterschrieben pruefen
+    - Meldung an Landesaufsichtsbehoerde nach Art. 37 Abs. 7 DSGVO verifizieren
+    - Kontaktdaten DSB im Impressum/Datenschutzerklaerung pruefen
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - pflege-wg-§38a
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Pflegedienste verarbeiten als Kerntaetigkeit umfangreich Gesundheitsdaten (Art. 9 DSGVO). Damit greift Art.
+      37 Abs. 1 lit. c DSGVO unabhaengig von der 20-Personen-Schwelle des § 38 BDSG. Sobald mindestens ein:e Mitarbeiter:in
+      mit Patientendaten arbeitet, ist die DSB-Bestellung Pflicht; Verstoss ist OWi nach Art. 83 DSGVO mit Bussgeld bis 10
+      Mio. EUR oder 2 % des weltweiten Jahresumsatzes.
+    review_in_monaten: 12
+    next_steps:
+    - Internen oder externen DSB auswaehlen (Fachkunde + Zuverlaessigkeit nach Art. 37 Abs. 5 DSGVO)
+    - Schriftliche Bestellungsurkunde ausstellen und gegenzeichnen
+    - Bestellung an zustaendige Landesaufsichtsbehoerde melden (Art. 37 Abs. 7 DSGVO)
+    - Kontaktdaten DSB in Datenschutzerklaerung und Impressum aufnehmen
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - pflege-wg-§38a
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbststaendige:r ohne weitere Beschaeftigte: die DSB-Pflicht nach § 38 BDSG (Schwelle 20 Personen)
+      greift nicht, und auch Art. 37 Abs. 1 lit. c DSGVO ist umstritten, wenn ausschliesslich der Inhaber selbst Patientendaten
+      verarbeitet. Sobald ein:e Mitarbeiter:in mit Datenzugriff eingestellt wird, wird die Bestellung umgehend erforderlich.'
+    review_in_monaten: 12
+    next_steps:
+    - 'Bei Einstellung erster Mitarbeiter:in mit Patientendatenzugriff: Pflicht reaktivieren'
+    - Eigene Datenschutz-Pflichten (VVT, TOM, Datenschutzerklaerung) trotzdem erfuellen

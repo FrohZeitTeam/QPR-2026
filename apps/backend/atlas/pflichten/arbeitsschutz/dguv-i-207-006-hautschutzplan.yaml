@@ -1,0 +1,124 @@
+id: dguv-i-207-006-hautschutzplan
+titel: Hautschutzplan für Feuchtarbeit (Händedesinfektion) erstellen und aushängen
+kategorie: arbeitsschutz
+tags:
+- hautschutz
+- feuchtarbeit
+- haendedesinfektion
+- trgs-401
+- dguv-207-006
+- gefstoffv
+quelle:
+  gesetz: DGUV Information 207-006 „Hautschutz und Händehygiene in Pflegeberufen" i.V.m. TRGS 401 „Gefährdung durch Hautkontakt"
+  paragraph: TRGS 401 Nr. 5 (Maßnahmen) i.V.m. GefStoffV § 8 / § 14
+  link: https://publikationen.dguv.de/regelwerk/dguv-informationen/207-006
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: TRGS 401 Abschnitt 5 (Schutzmaßnahmen) und Anlage; DGUV Information 207-006 Kapitel Hautschutzplan/Aushang
+    am Waschplatz
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: aushang
+  beschreibung: 'Pflegedienst muss für alle Tätigkeitsbereiche mit Feuchtarbeit (in der Pflege regelhaft erfüllt durch häufige
+    Händedesinfektion und Schutzhandschuh-Tragen, Faustregel TRGS 401: mehr als 2 Stunden/Tag) einen schriftlichen Hautschutzplan
+    erstellen. Der Plan benennt produktscharf je Tätigkeit: (1) Hautschutzmittel vor der Arbeit, (2) Hautreinigungsmittel,
+    (3) Hautdesinfektionsmittel/Händedesinfektion, (4) Hautpflegemittel nach der Arbeit. Er wird am Waschplatz/Sanitärbereich
+    gut sichtbar ausgehängt und ist Bestandteil der Unterweisung nach GefStoffV § 14.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - sicherheitsbeauftragte
+  frequenz: anlassbezogen
+  erste_faelligkeit: mit Aufnahme des Betriebs bzw. bei Einführung/Wechsel von Hautschutz-, Reinigungs-, Desinfektions- oder
+    Pflegeprodukten; Überprüfung mindestens jährlich im Rahmen der Gefährdungsbeurteilung
+  nachweis:
+    typ: hautschutzplan-aushang-plus-unterweisungsprotokoll
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: GefStoffV § 22 i.V.m. ChemG § 26 (Bußgeldrahmen, konkrete Höhe für „Hautschutzplan fehlt" nicht eindeutig
+    spezifiziert)
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus:
+  - arbschg-§5-gefaehrdungsbeurteilung
+  - gefstoffv-§6-gefaehrdungsbeurteilung-gefahrstoffe
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent, Welle ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Besonders: (a) wortwörtliche Definition Feuchtarbeit/2h-Schwelle in TRGS 401 Nr. 2 bzw. Anlage, (b) Aktualität DGUV Information
+  207-006 (Ausgabe), (c) konkrete Bußgeldhöhe und ob „Aushang am Waschplatz" wortlautlich oder nur als gute Praxis dokumentiert
+  ist, (d) Aufbewahrungsfrist Unterweisungsnachweise. Pflicht-Abhängigkeit zu Gefährdungsbeurteilung (ArbSchG § 5, GefStoffV
+  § 6) ist zwingend — IDs sind erwartet, ggf. anpassen falls Atlas andere Slug-Konvention nutzt.'
+inferenz:
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte: Hautschutzplan nach TRGS 401/DGUV 207-006 zielt primär auf Schutz
+      Beschäftigter (Unterweisung gem. GefStoffV § 14). Solo-Unternehmer:in unterliegt selbst der Gefährdungsbeurteilung Gefahrstoffe,
+      ein formaler Aushang am Waschplatz wird jedoch erst mit Einstellung erster Mitarbeiter:innen verbindlich. Trotzdem als
+      Eigenschutz-Dokumentation sinnvoll.'
+    next_steps:
+    - Beim ersten Einstellungsschritt Hautschutzplan vor Arbeitsaufnahme erstellen und am Waschplatz aushängen
+    - Eigene Hautschutzmittel/Desinfektionsroutine im Rahmen der Gefährdungsbeurteilung Gefahrstoffe (GefStoffV § 6) dokumentieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Pflegedienste erfüllen durch häufige Händedesinfektion und Schutzhandschuh-Tragen regelhaft den Feuchtarbeits-Tatbestand
+      der TRGS 401 (Faustregel >2 h/Tag). Sobald mindestens eine beschäftigte Person diese Tätigkeit ausführt, ist ein schriftlicher
+      Hautschutzplan (Produkte für Schutz, Reinigung, Desinfektion, Pflege) verpflichtend zu erstellen, am Waschplatz auszuhängen
+      und in die Unterweisung nach GefStoffV § 14 einzubinden.
+    next_steps:
+    - Tätigkeitsbezogenen Hautschutzplan mit produktscharfer Benennung (Schutz/Reinigung/Desinfektion/Pflege) erstellen
+    - Aushang an allen Waschplätzen/Sanitärbereichen sicherstellen
+    - Inhalt in Unterweisung nach GefStoffV § 14 integrieren und Teilnahme dokumentieren
+    - Jährliche Überprüfung im Rahmen der Gefährdungsbeurteilung verankern
+    review_in_monaten: 12

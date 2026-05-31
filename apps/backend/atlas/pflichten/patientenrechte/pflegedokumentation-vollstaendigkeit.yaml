@@ -1,0 +1,96 @@
+id: pflegedokumentation-vollstaendigkeit
+titel: Pflegedokumentation vollständig, zeitnah und 10 Jahre aufbewahrt führen
+kategorie: patientenrechte
+tags:
+- dokumentationspflicht
+- sis
+- md-pruefung
+- beweislastumkehr
+- aufbewahrung
+quelle:
+  gesetz: Bürgerliches Gesetzbuch (BGB) — Behandlungsvertrag
+  paragraph: § 630f
+  link: https://www.gesetze-im-internet.de/bgb/__630f.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 630f Abs. 1–3 BGB (Dokumentationspflicht des Behandelnden, 10-Jahres-Aufbewahrung)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - private-zahler
+pflicht:
+  art: dokumentation
+  beschreibung: 'Für jeden Pflegebedürftigen ist eine vollständige Pflegedokumentation zu führen — in unmittelbarem zeitlichen
+    Zusammenhang mit jeder Maßnahme. Inhalt: Pflegeplanung (z. B. nach SIS), durchgeführte Maßnahmen, Verlaufsberichte, Risikoeinschätzungen
+    (Sturz, Dekubitus, Ernährung, Schmerz, Inkontinenz), Vitalzeichen, Medikamentengabe, Wundprotokolle, Arzt- und Angehörigenkontakte.
+    Eintragungen sind manipulationssicher (Datum, Uhrzeit, Handzeichen). Die Dokumentation ist 10 Jahre nach Versorgungsende
+    aufzubewahren. Fehlende Einträge führen zur Beweislastumkehr zulasten des Pflegedienstes (§ 630h Abs. 3 BGB) und sind
+    Hauptprüffeld des Medizinischen Dienstes.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - alle-mitarbeitende
+  frequenz: taeglich
+  erste_faelligkeit: ab dem ersten Pflegeeinsatz nach Versorgungsbeginn
+  nachweis:
+    typ: pflegedokumentation-pro-pflegebeduerftigen
+    format: digital-signiert
+    aufbewahrung_jahre: 10
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 630h Abs. 3 BGB (Beweislastumkehr bei Dokumentationsmängeln); § 74 SGB XI (Kündigung Versorgungsvertrag
+    bei groben Mängeln); MD-Qualitätsprüfung nach §§ 114 ff. SGB XI mit Vergütungs- und Reputationsfolgen
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+  - versorgungsvertrag-kuendigung
+md_qpr_aspekt:
+  pruefteil:
+  - 1a
+  - 1b
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch QM-Research-Agent (Claude Opus 4.7)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
+  Doppelte Rechtsgrundlage: BGB §630f (zivilrechtlich, formaler Anker mit 10-Jahres-Frist und Beweislastumkehr §630h Abs.
+  3) UND SGB XI (sozialrechtlich, MD-Prüfung nach §§114 ff., Vergütungsfähigkeit, MuG-amb der Selbstverwaltung gem. §113 SGB
+  XI). SIS (Strukturierte Informationssammlung) ist akzeptierter Branchen-Standard (Strukturmodell „Ein-STEP"), aber NICHT
+  gesetzlich vorgeschrieben — Einrichtungen dürfen klassisch nach Pflegeprozess dokumentieren, solange Inhalte vollständig
+  sind. Sub-Pflichten (BtM-Doku, Wundprotokoll-Details, MPBetreibV-Vitalzeichen-Geräte) in eigene Themen-Notebooks auslagern.
+  OFFEN für Reviewer: (1) genaue MD-QPR-Aspekt-Codes 2026 (qb…) abgleichen, derzeit nur pruefteil gesetzt; (2) Auslegung „10
+  Jahre nach Abschluss der Behandlung" = Versorgungsende — durch QM-Jurist:in bestätigen; (3) Verantwortlichkeits-Mapping
+  „Behandelnder" (Träger/Inhaber) vs. operative Doku-Pflicht (Pflegekraft); (4) ob `pflege-stationaer` und `tagespflege` analog
+  ergänzt werden sollen (eigene YAML wegen abweichender Prüfschemata empfohlen).'
+inferenz:
+- wenn:
+    branche: pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+      - private-zahler
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Pflegedokumentation nach § 630f BGB ist für jeden ambulanten Pflegedienst mit Behandlungsvertrag zwingend
+      — unabhängig von Größe, Rechtsform oder Bundesland. Zentrales MD-Prüfthema (Prüfteile 1a, 1b, 2) und bei Mängeln Beweislastumkehr
+      nach § 630h Abs. 3 BGB.
+    next_steps:
+    - Dokumentationssystem (digital oder Papier) festlegen, idealerweise nach SIS/Strukturmodell
+    - Verbindliche Schreibregeln (zeitnah, Handzeichen, manipulationssicher) in Dienstanweisung
+    - 10-Jahres-Archiv organisieren (DSGVO-konform, lesbar)
+    - Mitarbeitende auf Dokumentationspflicht und Haftungsfolgen schulen

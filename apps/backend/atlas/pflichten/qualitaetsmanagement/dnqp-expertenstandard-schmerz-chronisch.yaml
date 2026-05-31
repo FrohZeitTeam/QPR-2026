@@ -1,0 +1,123 @@
+id: dnqp-expertenstandard-schmerz-chronisch
+titel: Expertenstandard Schmerzmanagement bei chronischen Schmerzen anwenden
+kategorie: qualitaetsmanagement
+tags:
+- dnqp
+- expertenstandard
+- schmerz
+- chronisch
+- assessment
+- verlaufskontrolle
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege bei chronischen Schmerzen
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113a SGB XI (Verbindlichkeit Expertenstandards) + DNQP-Standard chronisch, Veröffentlichung 2015
+    (Aktualisierungsstand prüfen)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard zum Schmerzmanagement bei chronischen Schmerzen umsetzen:
+    differenziertes Initialassessment auf chronische Schmerzen (Dauer > 3 Monate bzw. über erwartete Heilungszeit hinaus),
+    Erfassung von Schmerzauswirkungen auf Alltag/Teilhabe, individuelle Schmerz- und Therapieziele mit der pflegebedürftigen
+    Person, schriftliche Verfahrensregelung, regelmäßige Verlaufskontrolle, Koordination mit Hausarzt/Schmerztherapeut, Schulung
+    der Pflegefachkräfte zu chronischem Schmerz, Dokumentation in der Pflegeakte.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - alle-mitarbeitende
+  frequenz: kontinuierlich
+  erste_faelligkeit: bei Versorgungsbeginn der pflegebedürftigen Person mit chronischen Schmerzen; Verfahrensregelung vor
+    Aufnahme des Pflegebetriebs
+  nachweis:
+    typ: verfahrensanweisung-plus-assessment-und-verlaufsdokumentation
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine direkte OWi-Norm; Durchsetzung über § 114 SGB XI (MD-Qualitätsprüfung) und Versorgungsvertragsrecht
+    §§ 72, 74 SGB XI — manuell verifizieren
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Bewusst getrennt vom akuten Expertenstandard. Definition chronischer Schmerz (> 3 Monate) gemäß DNQP-Präambel — wortlautliche
+  Verifikation offen. MD-QPR-Aspekt-Codes ergänzen. Aufbewahrungsfrist nach allg. Pflegedokumentationspflicht (§ 630f BGB),
+  nicht im Expertenstandard selbst.
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Nach § 113a SGB XI sind die DNQP-Expertenstandards für nach SGB XI zugelassene Pflegeeinrichtungen unmittelbar
+      verbindlich. Der Expertenstandard Schmerzmanagement bei chronischen Schmerzen ist daher in allen klassischen Pflege-Settings
+      mit SGB-XI-Abrechnung umzusetzen.
+    next_steps:
+    - Schriftliche Verfahrensregelung zum Schmerzmanagement chronisch erstellen/aktualisieren
+    - Initialassessment-Instrument für chronische Schmerzen (> 3 Monate) im Pflegeprozess verankern
+    - Verlaufsdokumentation und Koordination mit Hausarzt/Schmerztherapeut definieren
+    - Fortbildung der Pflegefachkräfte zu chronischem Schmerz nachweisen
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Settings ausserhalb der klassischen SGB-XI-Pflege (z.B. reines betreutes Wohnen, Pflege-WG nach §38a) sind
+      nicht Adressat des DNQP-Expertenstandards Schmerz chronisch nach § 113a SGB XI.
+    review_in_monaten: 24
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne SGB-XI-Versorgungsvertrag entfaellt die unmittelbare Bindungswirkung des Expertenstandards nach § 113a
+      SGB XI. Bei reinen Privatzahler-/SGB-V-Diensten kann der Standard fachlich empfohlen, aber nicht erzwungen werden.
+    review_in_monaten: 24

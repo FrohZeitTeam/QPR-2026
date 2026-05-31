@@ -1,0 +1,109 @@
+id: tagespflege-lebensmittelhygiene-haccp
+titel: HACCP-Eigenkontrollkonzept und Lebensmittelhygiene in der Tagespflege-Küche
+kategorie: hygiene
+tags:
+- lebensmittelhygiene
+- haccp
+- tagespflege
+- kueche
+- sonderfaelle
+- eigenkontrolle
+quelle:
+  gesetz: Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung (LMHV)
+  paragraph: Art. 5 VO (EG) 852/2004; § 3, § 4 LMHV
+  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02004R0852-20090420
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Art. 5 (HACCP-Verfahren), Anhang II (allgemeine Hygienevorschriften)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - tagespflege
+  bundesland: alle
+  leistung:
+  - tagespflege-§41
+pflicht:
+  art: konzept
+  beschreibung: 'Eine Tagespflege, die für ihre Gäste Mahlzeiten herstellt, zubereitet, portioniert, warmhält oder ausgibt,
+    gilt lebensmittelrechtlich als Lebensmittelunternehmer. Sie muss ein schriftliches Eigenkontrollkonzept nach HACCP-Grundsätzen
+    führen: kritische Punkte in der Küche identifizieren (Wareneingang, Lagerung, Warm-/Kalthaltung, Ausgabe), Grenzwerte
+    festlegen, Temperaturen messen und dokumentieren, Reinigungs- und Desinfektionsplan umsetzen sowie Korrekturmaßnahmen
+    bei Abweichungen festhalten. Für kleine Einrichtungen ist ein vereinfachtes, an Branchenleitlinien (z.B. Gemeinschaftsverpflegung)
+    angelehntes Konzept zulässig — die Dokumentation bleibt aber Pflicht und muss bei Kontrollen des Veterinär-/Lebensmittelamts
+    vorgelegt werden können.'
+  verantwortlich:
+  - inhaber
+  - hygienebeauftragte
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor erster Mahlzeitenabgabe an Gäste
+  nachweis:
+    typ: haccp-konzept-mit-temperaturlisten-und-reinigungsplan
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: LFGB § 60 i.V.m. LMHV (konkrete Bußgeldhöhe pflichtbezogen menschlich zu verifizieren)
+  weitere_folgen:
+  - betriebsuntersagung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Welle Sonderfaelle Tagespflege-Küche)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Schwesterpflicht § 43 IfSG (Erstbelehrung Gesundheitsamt + jährliche Wiederholungsbelehrung) ist NICHT in dieser YAML enthalten
+  und sollte als eigenes Pflicht-YAML (ifsg-§43-belehrung-tagespflege) ergänzt werden. Aufbewahrungsfrist HACCP-Doku gesetzlich
+  nicht fixiert (LMHV nennt keine Jahreszahl) — Branchen-Praxis 2 Jahre, daher null. Konkrete Temperatur-Grenzwerte (z.B.
+  ≥ 65 °C warm) stammen aus DIN 10508 / Branchenleitlinien, NICHT direkt aus LMHV — daher bewusst nicht in beschreibung nummeriert.
+  Bußgeldhöhe nach LFGB § 60 reicht bis 100.000 €, die direkte Verkettung zu "HACCP fehlt" ist aber pflicht-spezifisch zu
+  prüfen, daher Feld null.
+inferenz:
+- wenn:
+    branche:
+      in:
+      - tagespflege
+    org.eigene_lebensmittelabgabe: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Tagespflege mit eigener Mahlzeiten-Zubereitung/-Ausgabe gilt lebensmittelrechtlich als Lebensmittelunternehmer
+      und muss nach Art. 5 VO (EG) 852/2004 ein schriftliches HACCP-Eigenkontrollkonzept führen.
+    next_steps:
+    - Kritische Punkte in der Küche identifizieren (Wareneingang, Lagerung, Warm-/Kalthaltung, Ausgabe)
+    - Temperaturlisten und Reinigungs-/Desinfektionsplan aufsetzen
+    - Hygienebeauftragte:n als Verantwortlichkeit für HACCP-Dokumentation festlegen
+    - Schwesterpflicht § 43 IfSG (Erstbelehrung Gesundheitsamt) separat prüfen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - tagespflege
+    org.eigene_lebensmittelabgabe: false
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Tagespflege ohne eigene Lebensmittelabgabe (z.B. nur zugelieferte Fertigmahlzeiten ohne Warmhaltung/Portionierung
+      im Haus) löst HACCP-Eigenkontrollpflicht nicht aus — sobald jedoch eigene Zubereitung, Warmhaltung oder Portionierung
+      beginnt, wird die Pflicht erforderlich.
+    next_steps:
+    - Bei Einstieg in eigene Mahlzeiten-Zubereitung/Warmhaltung Status neu bewerten
+    - Catering-Vertrag mit Lieferant prüfen — Übergabe-Schnittstelle dokumentieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - tagespflege
+    org.eigene_lebensmittelabgabe: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Geltungsbereich der Pflicht ist branche=tagespflege mit eigener Mahlzeiten-Abgabe. Dienste ohne Tagespflege-Setting
+      und ohne eigene Lebensmittelabgabe fallen nicht unter HACCP-Eigenkontrollpflicht der LMHV.

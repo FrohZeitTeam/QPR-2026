@@ -1,0 +1,141 @@
+id: dguv-i-215-410-bildschirmarbeit-sehtest
+titel: Angebot Augenuntersuchung für Beschäftigte am Bildschirmarbeitsplatz (Verwaltung/PDL)
+kategorie: arbeitsschutz
+tags:
+- arbeitsmedizin
+- bildschirmarbeit
+- angebotsvorsorge
+- sehtest
+- verwaltung
+- buero
+quelle:
+  gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 4 — Tätigkeiten an Bildschirmgeräten; konkretisiert
+    durch DGUV Information 215-410
+  paragraph: Anhang Teil 4 Abs. 1 i.V.m. § 5 ArbMedVV
+  link: https://www.gesetze-im-internet.de/arbmedvv/anhang.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: ArbMedVV Anhang Teil 4 Abs. 1 (Angebotsvorsorge bei Tätigkeiten an Bildschirmgeräten); DGUV I 215-410
+    Kapitel zu Vorsorge / Augenuntersuchung
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: 'Der Arbeitgeber muss Beschäftigten, die an Bildschirmgeräten arbeiten (typisch im Pflegedienst: Verwaltung,
+    Disposition, Buchhaltung, PDL/QMB-Büro, Tourenplanung), eine arbeitsmedizinische Angebotsvorsorge anbieten. Diese umfasst
+    eine angemessene Untersuchung der Augen und des Sehvermögens durch einen Betriebsarzt. Wird dabei eine weitergehende Untersuchung
+    erforderlich, ist eine augenärztliche Untersuchung zu ermöglichen; bei Bedarf sind spezielle Sehhilfen für die Bildschirmarbeit
+    bereitzustellen, soweit normale Sehhilfen nicht ausreichen. Pflicht des Arbeitgebers ist das Angebot — die Annahme ist
+    freiwillig. Das Angebot, die Wahrnehmung bzw. Ablehnung und das Vorsorgeergebnis (ohne Diagnose) sind zu dokumentieren.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: 'vor Aufnahme einer Tätigkeit am Bildschirmarbeitsplatz; danach in regelmäßigen Abständen (Praxis: meist
+    alle 3 Jahre, ab 40 Jahren alle 5 Jahre — exakte Frequenz aus AMR 14.1 vor Atlas-Reife verifizieren)'
+  nachweis:
+    typ: vorsorgekartei-eintrag-angebot-bildschirmarbeit
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 11 ArbMedVV i.V.m. § 25 ArbSchG — exakter Bußgeldrahmen vor Atlas-Reife manuell verifizieren
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus:
+  - dguv-v2-bestellung-betriebsarzt
+  - arbschg-§5-gefaehrdungsbeurteilung
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus Inventar-Hinweis ArbMedVV Anhang Teil 4 / DGUV I 215-410; Sanktion und Frequenz mit Verifikations-Vorbehalt
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kernpunkte: (1) ArbMedVV Anhang Teil 4 ist die rechtsverbindliche Grundlage, DGUV I 215-410 ist konkretisierende Empfehlung.
+  (2) Frequenz wurde konservativ auf anlassbezogen gesetzt, da ArbMedVV-Wortlaut „in regelmäßigen Abständen" keine harte Frist
+  nennt — die in der Praxis verwendete 3/5-Jahres-Regel stammt aus den Arbeitsmedizinischen Regeln (AMR 14.1) und sollte vor
+  Reife-Stufung verifiziert werden. (3) Aufbewahrungsfrist der Vorsorgekartei (§ 3 ArbMedVV) ist gesondert geregelt — Wert
+  bewusst null gelassen statt geraten. (4) Sanktion: ArbMedVV § 11 listet ordnungswidrige Verstöße, Bußgeldhöhe wird über
+  § 25 ArbSchG vermittelt — exakte Maximalbuße (verbreitet kursiert 25.000 €, aber NICHT belegt für genau diesen Tatbestand)
+  bewusst leer (null). (5) Querverweis: ArbStättV Anhang Nr. 6 regelt die Bildschirmarbeitsplatz-Gestaltung (Beleuchtung,
+  Reflexion etc.) — eigene Pflicht, hier nicht abgebildet. (6) Abgrenzung Verwaltungskräfte im Pflegedienst: typischerweise
+  Disposition/Tourenplanung, Buchhaltung, PDL/QMB-Büro, Empfang — operativ tätige Pflegekräfte am Tablet/Smartphone fallen
+  i.d.R. NICHT unter Bildschirmarbeitsplatz im Sinne ArbMedVV Anhang Teil 4, da kein stationärer Bildschirmarbeitsplatz.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    org.eigene_geschaeftsraeume: true
+    groesse.min_beschaeftigte:
+      gte: 2
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: 'Bei eigenen Geschaeftsraeumen und mind. 2 Beschaeftigten ist in einem Pflegedienst praktisch immer mindestens
+      eine Verwaltungs-/Dispositions-/PDL-Position am stationaeren Bildschirmarbeitsplatz taetig. Damit greift ArbMedVV Anhang
+      Teil 4: Angebotsvorsorge Augenuntersuchung muss angeboten und dokumentiert werden. ''Vermutlich'' statt ''erforderlich'',
+      weil im Profil nicht zweifelsfrei erkennbar ist, ob tatsaechlich an stationaeren Bildschirmarbeitsplaetzen >= 1h/Tag
+      gearbeitet wird (Abgrenzung Tablet/mobile Doku).'
+    next_steps:
+    - Bildschirmarbeitsplaetze (Verwaltung, Disposition, Buchhaltung, PDL/QMB-Buero) inventarisieren
+    - 'Mit Betriebsarzt Angebotsvorsorge-Turnus vereinbaren (Praxis: 3 Jahre, ab 40 J. 5 Jahre)'
+    - Vorsorgekartei-Eintrag (Angebot/Wahrnehmung/Ablehnung) etablieren
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    org.eigene_geschaeftsraeume: false
+    groesse.max_beschaeftigte:
+      lte: 1
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Ohne eigene Geschaeftsraeume und bei Solo-Selbstaendigkeit existiert i.d.R. kein klassischer stationaerer
+      Bildschirmarbeitsplatz im Sinne ArbMedVV Anhang Teil 4 — Inhaber:innen selbst sind ohnehin nicht 'Beschaeftigte'. Pflicht
+      greift erst bei Einstellung von Verwaltungs-/Dispositionspersonal mit Bildschirm-Arbeitsplatz.
+    next_steps:
+    - Re-Evaluation bei Einstellung von Verwaltungs- oder Buero-Personal
+    - Re-Evaluation bei Anmietung eigener Geschaeftsraeume mit Buero-Arbeitsplatz
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht-Geltungsbereich ist explizit auf die genannten Pflege-Settings beschraenkt. Andere Branchen (z.B.
+      betreutes-wohnen, pflege-wg-§38a ohne Verwaltungsbetrieb im Sinne dieser Pflicht-YAML) fallen aus dem Scope dieser konkreten
+      Pflicht-Erfassung — bitte separat pruefen.
+    next_steps:
+    - 'Bei Branchenwechsel oder -erweiterung in Pflege-Setting: erneut pruefen'
+    review_in_monaten: 24

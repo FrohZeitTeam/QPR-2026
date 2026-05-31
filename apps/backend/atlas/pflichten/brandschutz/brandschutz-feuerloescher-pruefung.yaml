@@ -1,0 +1,123 @@
+id: brandschutz-feuerloescher-pruefung
+titel: Feuerlöscher alle 2 Jahre prüfen lassen (Sachkundigen-Prüfung)
+kategorie: brandschutz
+tags:
+- feuerloescher
+- instandhaltung
+- sachkundigenpruefung
+- din-14406
+quelle:
+  gesetz: DGUV Regel 205-001 „Betrieblicher Brandschutz in der Praxis" i. V. m. ASR A2.2 „Maßnahmen gegen Brände" und DIN
+    14406-4
+  paragraph: ''
+  link: https://publikationen.dguv.de/regelwerk/regeln/2666/dguv-regel-205-001-betrieblicher-brandschutz-in-der-praxis
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'DGUV R 205-001: Abschnitt Instandhaltung tragbarer Feuerlöscher; ASR A2.2: Ziffer 7 (Instandhaltung);
+    DIN 14406-4: Prüf-Intervall — exakte Fundstellen vor Atlas-Reife review verifizieren.'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  bundesland: alle
+pflicht:
+  art: pruefung
+  beschreibung: Alle tragbaren Feuerlöscher in Büro-, Aufenthalts- und Pflegestützpunkt-Räumen müssen spätestens alle 2 Jahre
+    von einer sachkundigen Person nach DIN 14406-4 (in der Praxis externer Brandschutz-Dienstleister) instand gehalten und
+    geprüft werden. Geprüfte Löscher erhalten eine Prüfplakette mit Monat/Jahr der nächsten Prüfung. Zusätzlich ist jeder
+    Löscher betrieblich regelmäßig (mindestens jährlich) auf augenscheinliche Mängel, Druck und Zugänglichkeit zu sichten.
+    Werden Dienstfahrzeuge mit Feuerlöschern ausgerüstet (Pflicht v. a. für Kraftomnibusse nach StVZO § 35g, bei PKW i. d.
+    R. freiwillig oder versicherungsbedingt), gilt das 2-Jahres-Intervall analog.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: alle-2-jahre
+  erste_faelligkeit: spätestens 2 Jahre nach Erstinbetriebnahme bzw. nach der letzten dokumentierten Sachkundigen-Prüfung
+    (Prüfplakette beachten)
+  nachweis:
+    typ: pruefprotokoll-und-pruefplakette
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: ''
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-only-Recherche, Quellen vor review zu verifizieren)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: true
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Frequenz „alle 2 Jahre" stammt rechtssystematisch aus DIN 14406-4 (kostenpflichtige Norm), nicht direkt aus einem Gesetzes-§;
+  DGUV R 205-001 und ASR A2.2 referenzieren auf „allgemein anerkannte Regeln der Technik". Sanktion bewusst leer: keine direkte
+  Bußgeld-Norm für versäumte Löscher-Prüfung; Auffangtatbestand könnte ArbSchG § 25 oder BetrSichV § 22 sein, juristisch klärungsbedürftig.
+  KFZ-Löscher (StVZO § 35g) bewusst NICHT als eigene Pflicht-YAML angelegt — Hinweis nur in beschreibung; eigene Recherche-Welle
+  empfohlen, wenn Pflegedienst Kraftomnibusse oder ähnliche Fahrzeugklassen betreibt. Aufbewahrungsfrist Prüfprotokoll = null,
+  da Quelle für konkrete Jahreszahl fehlt (praktisch min. bis zur Folgeprüfung).'
+inferenz:
+- wenn:
+    org.eigene_geschaeftsraeume: false
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig ohne eigene Geschäftsräume: keine Pflicht-Pflege-Stützpunkte mit Feuerlöschern. Pflicht
+      entsteht erst bei Anmietung von Büro-/Stützpunkträumen oder Einstellung von Personal mit Arbeitsstätte.'
+    next_steps:
+    - Bei Anmietung von Geschäftsräumen oder Aufstellung von Feuerlöschern Pflicht reaktivieren
+    - Sichtprüfung jährlich, Sachkundigen-Prüfung alle 2 Jahre dokumentieren
+    review_in_monaten: 12
+- wenn:
+    org.eigene_geschaeftsraeume: false
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Rein ambulanter Dienst ohne eigene Geschäftsräume (z. B. Home-Office-Modell, reine Außendienst-Struktur):
+      keine eigenen Räume mit Feuerlöschern. Pflicht greift erst bei Stützpunkt-/Büroanmietung. Feuerlöscher beim Klienten
+      zu Hause sind nicht in Verantwortung des Pflegedienstes.'
+    next_steps:
+    - 'Falls Dienst-Kfz mit freiwilligen Feuerlöschern ausgerüstet: 2-Jahres-Intervall freiwillig analog anwenden'
+    - Bei Anmietung eines Stützpunkts Pflicht aktivieren
+    review_in_monaten: 12
+- wenn:
+    org.eigene_geschaeftsraeume: true
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Sobald eigene Geschäftsräume (Büro, Stützpunkt, Tagespflege-, Pflegeheim-Räume) betrieben werden, gelten
+      ArbStättV/ASR A2.2 und DGUV R 205-001: tragbare Feuerlöscher sind vorzuhalten und alle 2 Jahre durch sachkundige Person
+      nach DIN 14406-4 zu prüfen (zzgl. jährliche Sichtprüfung). Gilt branchenübergreifend für alle Pflege-Settings im Geltungsbereich.'
+    next_steps:
+    - Bestandsaufnahme aller vorhandenen Feuerlöscher mit Standort und Prüfplakette
+    - Externen Brandschutz-Dienstleister mit 2-Jahres-Wartungsvertrag beauftragen
+    - Jährliche interne Sichtprüfung im QM-Kalender verankern
+    - Prüfprotokolle mind. bis zur Folgeprüfung aufbewahren
+    review_in_monaten: 24

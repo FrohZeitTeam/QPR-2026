@@ -1,0 +1,123 @@
+id: kuechenpflege-haccp-tagespflege
+titel: HACCP-Eigenkontrolle und Temperaturdokumentation bei Speisenausgabe in der Tagespflege
+kategorie: hygiene
+tags:
+- haccp
+- lebensmittelhygiene
+- temperaturkontrolle
+- kueche
+- speisenausgabe
+- cook-and-chill
+- schaedlingsmonitoring
+- tagespflege
+quelle:
+  gesetz: Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung (LMHV)
+  paragraph: Art. 5 VO (EG) 852/2004; § 3 LMHV
+  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A02004R0852-20210324
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Art. 5 Abs. 1 + 2 lit. g (HACCP-Grundsätze und Aufzeichnungspflicht); Anhang II Kap. IX (Lebensmittel-Anforderungen,
+    Temperaturkette); ergänzend § 3 LMHV (allgemeine Hygiene) und § 4 LMHV (Schulung Lebensmittelpersonal)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - tagespflege
+  bundesland: alle
+  leistung:
+  - tagespflege-§41
+pflicht:
+  art: dokumentation
+  beschreibung: 'Die Tagespflege ist als Endabgabestelle von Speisen Lebensmittelunternehmer und muss ein HACCP-basiertes
+    Eigenkontrollsystem führen — auch wenn Essen extern (Cook&Chill, Catering) geliefert wird. Pflicht-Aufzeichnungen sind:
+    tägliche Temperaturmessung bei Wareneingang (Kühlware ≤ 7°C, Tiefkühl ≤ -18°C), Heißausgabetemperatur (≥ 65°C in der Speise),
+    Kühlraum-/Kühlschrank-Temperaturen, Reinigungs- und Desinfektionsprotokolle (Küchenflächen, Geräte, Geschirrspüler-Endtemperatur
+    ≥ 65°C) sowie regelmäßige Schädlingsmonitoring-Befunde. Aufzeichnungen sind bei jeder Begehung durch die kommunale Lebensmittelüberwachung
+    vorzulegen.'
+  verantwortlich:
+  - inhaber
+  - hygienebeauftragte
+  frequenz: taeglich
+  erste_faelligkeit: mit Aufnahme der Speisenausgabe / vor erster Bewirtung von Tagesgästen
+  nachweis:
+    typ: haccp-dokumentation (temperaturjournal, reinigungsplan-quittierung, schaedlingsmonitoring-bericht)
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 100000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 60 Abs. 2 i.V.m. § 59 LFGB; § 10 LMHV (Bußgeldvorschriften)
+  weitere_folgen:
+  - betriebsuntersagung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Sonderfall: Tagespflege wird in der Praxis häufig fälschlich als „nur Sozialraum, keine Küche" eingestuft — sobald aber
+  Speisen ausgegeben werden (auch nur Aufwärmen externer Cook&Chill-Ware), gilt sie als Lebensmittelunternehmer i.S.d. Art.
+  3 Nr. 2 VO 178/2002. Frequenz „taeglich" ist Auslegung der Primärquelle (VO 852/2004 sagt nur „angemessen/regelmäßig") in
+  Verbindung mit DIN 10508 (Sekundärquelle) und Behördenpraxis. Aufbewahrungsfrist nicht primärquellenbelegt — Branchenpraxis:
+  2 Jahre, bundeslandabhängig. Bußgeldhöhe: § 60 LFGB sieht Rahmen bis 100.000 € vor; konkrete Tarife für Dokumentationsversäumnisse
+  sind landes-/kommunalbehördlich. Schulung Lebensmittelpersonal nach § 4 LMHV (jährlich) ist als separate Pflicht zu führen.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - tagespflege
+    org.eigene_lebensmittelabgabe: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Tagespflege mit eigener Speisenausgabe gilt als Lebensmittelunternehmer i.S.d. Art. 3 Nr. 2 VO 178/2002.
+      Damit greift die HACCP-Eigenkontroll- und Dokumentationspflicht nach Art. 5 VO (EG) 852/2004 und § 3 LMHV — auch bei
+      reinem Aufwärmen externer Cook&Chill-Ware. Bußgeld bis 100.000 EUR möglich.
+    next_steps:
+    - Hygienebeauftragte:r benennen (falls nicht vorhanden)
+    - Temperaturjournal (Wareneingang, Heißausgabe, Kühlung) einrichten
+    - Reinigungs- und Desinfektionsplan mit Quittierung etablieren
+    - Schädlingsmonitoring-Vertrag prüfen/abschließen
+    - Schulung Lebensmittelpersonal nach § 4 LMHV (jährlich) terminieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - tagespflege
+    org.eigene_lebensmittelabgabe: false
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: 'Tagespflege ohne deklarierte eigene Speisenausgabe — häufiger Fehler in der Praxis: sobald auch nur Kaffee/Kuchen
+      serviert, Cook&Chill aufgewärmt oder Frühstück gerichtet wird, gilt der Dienst als Endabgabestelle und damit als Lebensmittelunternehmer.
+      Vor Status ''nicht-erforderlich'' muss aktiv bestätigt werden, dass tatsächlich keinerlei Speisen/Getränke abgegeben
+      werden.'
+    next_steps:
+    - 'Rückfrage an Inhaber:in: Werden Gästen tatsächlich keine Speisen/Getränke gereicht (auch nicht Kaffee, Kuchen, aufgewärmte
+      Catering-Mahlzeiten)?'
+    - 'Bei Bestätigung: Feld org.eigene_lebensmittelabgabe auf false belassen, Pflicht entfällt'
+    - 'Bei Korrektur: Feld auf true setzen, Pflicht wird automatisch ''erforderlich'''
+    review_in_monaten: 6
+- wenn:
+    branche:
+      not_in:
+      - tagespflege
+    org.eigene_lebensmittelabgabe: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: 'Geltungsbereich der Pflicht ist auf branche=tagespflege beschränkt UND es findet keine eigene Lebensmittelabgabe
+      statt. HACCP-Eigenkontrollpflicht nach Art. 5 VO 852/2004 greift hier nicht. Hinweis: Bei späterem Ausbau (z.B. mobile
+      Mahlzeitendienste, Aufbau einer Tagespflege) muss Status neu bewertet werden.'
+    next_steps:
+    - Bei Geschäftsfelderweiterung um Tagespflege oder Essensauslieferung Pflicht erneut prüfen
+    review_in_monaten: 24

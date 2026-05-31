@@ -1,0 +1,140 @@
+id: expertenstandard-kontinenz
+titel: Expertenstandard Förderung der Harnkontinenz umsetzen
+kategorie: qualitaetsmanagement
+tags:
+- dnqp
+- expertenstandard
+- kontinenzfoerderung
+- sgb-xi
+- pflegeprozess
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Förderung der Harnkontinenz in der Pflege"
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113a Abs. 3 SGB XI (unmittelbare Verbindlichkeit der Expertenstandards für zugelassene Pflegeeinrichtungen)
+    sowie DNQP-Standardpublikation, Hochschule Osnabrück
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard "Förderung der Harnkontinenz in der Pflege" verbindlich umsetzen
+    — d.h. bei jedem Klienten eine Kontinenz-Ersteinschätzung durchführen (Kontinenzprofil), individuell fördernde, kompensierende
+    oder stabilisierende Maßnahmen planen, durchführen und in der Pflegedokumentation evaluieren. Wichtig: Es geht NICHT nur
+    darum, Vorlagen/Hilfsmittel zu liefern (= Versorgung), sondern aktiv Kontinenz zu erhalten oder wiederzugewinnen. Die
+    Umsetzung erfolgt über eine schriftliche Verfahrensanweisung im QM-Handbuch plus nachweisbare Pflegeplanung am einzelnen
+    Klienten.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - alle-mitarbeitende
+  frequenz: anlassbezogen
+  erste_faelligkeit: 'bei Aufnahme/Erstkontakt des Klienten sowie bei jeder Veränderung des Kontinenzstatus; Verfahrensanweisung
+    im QM: vor Aufnahme des Betriebs'
+  nachweis:
+    typ: verfahrensanweisung-im-qm-handbuch-plus-individuelle-pflegeplanung-und-evaluation-je-klient
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine direkte Bußgeld-Norm; Sanktion über § 114 ff. SGB XI (MD-Qualitätsprüfung), § 115 SGB XI (Veröffentlichung
+    Prüfergebnisse) und § 74 SGB XI (außerordentliche Kündigung Versorgungsvertrag bei groben Mängeln)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen manuell zu verifizieren)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Speziell offen: (1) aktueller DNQP-Aktualisierungsstand 2026 (letzte mir bekannte Version: 1. Aktualisierung 2014), (2)
+  konkrete QPR-Indikator-Codes (md_qpr_aspekt.betrifft leer gelassen, vor Review mappen), (3) Aufbewahrungsfrist der Kontinenz-Dokumentation
+  richtet sich nach den Rahmenverträgen nach § 75 SGB XI (länderspezifisch i.d.R. 3 Jahre nach Ende der Leistung, in einzelnen
+  Ländern abweichend) — daher null. Sanktion ist nicht bußgeldbewehrt, sondern wirkt über Versorgungsvertrag und MD-Prüfungs-Bewertung.
+  Häufige Verwechslung: Inkontinenzversorgung (Hilfsmittel nach § 33 SGB V) ist ein eigenes Thema und gehört NICHT in dieses
+  YAML.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Nach § 113a SGB XI sind die DNQP-Expertenstandards (inkl. Förderung der Harnkontinenz) für alle zugelassenen
+      Pflegeeinrichtungen mit SGB-XI-Versorgungsvertrag in ambulanter, stationärer, Tages- und Kurzzeitpflege unmittelbar
+      verbindlich. Verfahrensanweisung im QM-Handbuch plus individuelle Pflegeplanung sind Pflicht.
+    next_steps:
+    - DNQP-Expertenstandard 'Förderung der Harnkontinenz' (aktuelle Aktualisierung) beschaffen
+    - 'Verfahrensanweisung im QM-Handbuch erstellen (Kontinenzprofil-Assessment, Maßnahmenkatalog: fördernd/kompensierend/stabilisierend,
+      Evaluation)'
+    - PDL und QMB schulen, Mitarbeitende einweisen
+    - In Pflegedokumentation Kontinenz-Ersteinschätzung bei Aufnahme und bei Statusänderung sicherstellen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Ohne SGB-XI-Versorgungsvertrag greift die unmittelbare Verbindlichkeit nach § 113a SGB XI nicht. Bei Spezial-Settings
+      (Intensivpflege, Hospiz, betreutes Wohnen, Pflege-WG nach § 38a) ohne SGB-XI-Zulassung ist der Expertenstandard fachlich
+      Stand der Wissenschaft, aber nicht zwingend QM-pflichtig — Prüfung erst bei Aufnahme von SGB-XI-Leistungen oder bei
+      MDK/Träger-Anforderung.
+    next_steps:
+    - Bei künftigem Abschluss eines SGB-XI-Versorgungsvertrags Pflicht neu bewerten
+    - Trägervorgaben/Leistungsbeschreibung prüfen, ob Expertenstandard vertraglich gefordert ist
+    review_in_monaten: 12
+- wenn:
+    leistung:
+      in:
+      - sgb-xi
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Kombination SGB-XI-Abrechnung ohne klassisches Pflege-Setting ist atypisch. Es muss geklärt werden, ob tatsächlich
+      ein zugelassener Pflegedienst i.S.v. § 72 SGB XI vorliegt — nur dann greift § 113a SGB XI unmittelbar. Vocabulary deckt
+      diese Konstellation nicht eindeutig ab.
+    next_steps:
+    - Versorgungsvertrag/Zulassung nach § 72 SGB XI prüfen
+    - Branche-Auswahl im Onboarding-Profil verifizieren (Mehrfachauswahl korrekt gesetzt?)
+    review_in_monaten: 3

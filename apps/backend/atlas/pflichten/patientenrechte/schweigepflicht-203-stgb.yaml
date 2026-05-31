@@ -1,0 +1,96 @@
+id: schweigepflicht-203-stgb
+titel: Schriftliche Verpflichtung der Mitarbeitenden auf die Schweigepflicht (§ 203 StGB)
+kategorie: patientenrechte
+tags:
+- schweigepflicht
+- datenschutz
+- personalakte
+- belehrung
+- strafrecht
+quelle:
+  gesetz: Strafgesetzbuch (StGB)
+  paragraph: § 203
+  link: https://www.gesetze-im-internet.de/stgb/__203.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Abs. 1 Nr. 1 (Heilberufe) und Abs. 4 (berufsmäßig tätige Gehilfen)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: Jede Person, die im Pflegedienst Zugang zu Klientendaten erhält (examinierte Pflegefachkräfte, Pflegehilfskräfte,
+    Auszubildende, Praktikanten, Honorar- und Aushilfskräfte, ggf. Verwaltungs- und Reinigungspersonal mit Aktenzugriff),
+    wird vor dem ersten Einsatz schriftlich auf die strafrechtliche Schweigepflicht nach § 203 StGB sowie auf die Vertraulichkeit
+    personenbezogener Daten (§ 53 BDSG, DSGVO Art. 29) belehrt und unterschreibt eine entsprechende Verpflichtungserklärung.
+    Das unterzeichnete Original kommt in die Personalakte. Eine Offenbarung von Klientengeheimnissen ist nur mit ausdrücklicher
+    Schweigepflicht-Entbindung durch den Klienten oder bei gesetzlicher Offenbarungsbefugnis (z. B. Notstand, gesetzliche
+    Meldepflicht) zulässig.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: vor erstem Klientenkontakt bzw. vor Einsatzbeginn
+  nachweis:
+    typ: verpflichtungserklaerung-unterschrieben
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: 1
+  rechtsgrundlage: 'StGB § 203 Abs. 1 (Heilberufe: Freiheitsstrafe bis 1 Jahr oder Geldstrafe). Sanktion trifft die offenbarende
+    Person, nicht den Pflegedienst-Betrieb.'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. Auslegungs-Hinweise: (1) § 203 StGB greift kraft Berufsausübung, nicht kraft Unterschrift — die schriftliche Verpflichtung
+  dient als Beweis- sicherung und erfüllt parallel die Belehrungspflichten aus DSGVO Art. 29 und § 53 BDSG (Datengeheimnis).
+  Bewusst NICHT als separate Pflicht angelegt, um Doppelpflege zu vermeiden; ID ''bdsg-§53-datengeheimnis'' bleibt reserviert
+  falls Trennung später gewünscht. (2) Sanktion ist Strafrecht (Freiheitsstrafe bis 1 Jahr ODER Geldstrafe in Tagessätzen
+  nach § 40 StGB), keine Ordnungswidrigkeit — daher ''geldbusse_bis_eur: null'' und ''ordnungswidrigkeit: false''. Schärfere
+  Variante § 203 Abs. 6 StGB (gewerbsmäßig/Bereicherung, bis 2 Jahre) im Wortlaut zu prüfen. (3) Frequenz ''einmalig'' bewusst
+  eng gefasst — die Verpflichtungsunterschrift wird einmalig vor Einsatz geleistet; jährliche Datenschutzschulung gehört als
+  separate Pflicht in den Atlas (Empfehlung, nicht hier vermischen). (4) Aufbewahrungsfrist nicht gesetzlich für § 203 StGB
+  geregelt; Personalakten-Praxis verlangt Aufbewahrung mindestens bis Ende Beschäftigung + Verjährungsfrist — bewusst null
+  gelassen statt geraten. (5) Konflikt mit Auskunftspflichten: Polizei, Sozialdienst, Angehörige haben keinen automatischen
+  Anspruch — Offenbarung nur bei Klienten-Einwilligung (Schweigepflicht-Entbindung) oder gesetzlicher Offenbarungsbefugnis.
+  Im Verpflichtungsformular sollte das explizit benannt sein. (6) Sanktion gegen den Betrieb (nicht erfasst hier) ergibt sich
+  ggf. aus § 130 OWiG (Aufsichtspflichtverletzung) und § 43 BDSG — separate Pflicht-IDs falls Atlas das abbilden soll.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: § 203 StGB greift kraft Berufsausübung für alle Pflegedienste mit Klientendatenzugang. Schriftliche Verpflichtung
+      dient als Beweissicherung und erfüllt parallel DSGVO Art. 29 / § 53 BDSG. Pflicht trifft jeden Pflegedienst mit Personal,
+      unabhängig von Größe, Rechtsform oder Bundesland.
+    next_steps:
+    - Vorlage Verpflichtungserklärung (§ 203 StGB + DSGVO Art. 29 + § 53 BDSG) bereitstellen
+    - Belehrung + Unterschrift VOR erstem Klientenkontakt jedes neuen Mitarbeitenden (auch Azubis, Praktikanten, Aushilfen,
+      Reinigungspersonal mit Aktenzugriff)
+    - Original in Personalakte ablegen

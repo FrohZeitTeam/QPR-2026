@@ -1,0 +1,124 @@
+id: dguv-v1-massnahmen-aggression-uebergriffe
+titel: Gefährdungsbeurteilung psychische Belastung & Maßnahmen gegen Aggression/Übergriffe bei Klientenbesuchen
+kategorie: arbeitsschutz
+tags:
+- gefaehrdungsbeurteilung
+- psychische-belastung
+- gewaltpraevention
+- alleinarbeit
+- ambulant
+- aggression
+quelle:
+  gesetz: Arbeitsschutzgesetz (ArbSchG) i.V.m. DGUV Vorschrift 1
+  paragraph: ArbSchG § 5 (insb. Abs. 3 Nr. 6) i.V.m. DGUV V1 § 3
+  link: https://www.gesetze-im-internet.de/arbschg/__5.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: ArbSchG § 5 Abs. 1 (Beurteilung der Arbeitsbedingungen) und Abs. 3 Nr. 6 (psychische Belastungen);
+    DGUV V1 § 3 Abs. 1 (Grundpflichten Unternehmer)
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 1
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - verhinderungspflege-§39
+pflicht:
+  art: dokumentation
+  beschreibung: 'Der Pflegedienst muss eine schriftliche Gefährdungsbeurteilung führen, die ambulant-spezifische Risiken bei
+    Klientenbesuchen ausdrücklich abdeckt: Alleinarbeit in fremder Wohnung, körperliche und verbale Übergriffe (auch demenzbedingte
+    Aggression), Tiere des Klienten (insb. Hunde), Stolperfallen und psychische Belastung der Mitarbeitenden. Aus der Beurteilung
+    müssen konkrete Schutzmaßnahmen abgeleitet, umgesetzt und auf Wirksamkeit überprüft werden — zum Beispiel Tourenplanung
+    mit Risikomarkierung, Notfall-Kommunikation, Deeskalations-Schulung, Einzelfall-Begehung bei Neukunden mit bekannter Aggressionshistorie.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - fachkraft-arbeitssicherheit
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme des Betriebs bzw. vor Einsatz erster Mitarbeitender; danach bei jeder wesentlichen Änderung
+    (neuer Klient mit bekanntem Aggressionsrisiko, Unfall/Beinahe-Unfall, geänderte Tour, neue Tätigkeit)
+  nachweis:
+    typ: gefaehrdungsbeurteilung-dokument-mit-massnahmenplan-und-wirksamkeitspruefung
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: ArbSchG § 25 (Bußgeld nur nach vollziehbarer Anordnung der Aufsichtsbehörde); konkrete Obergrenze vor Atlas-Reife
+    verifizieren
+  weitere_folgen:
+  - haftpflicht
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Pflicht entsteht aus Verkettung ArbSchG §5 (insb. Abs. 3 Nr. 6 — psychische Belastungen, seit Novelle 2013) und DGUV V1
+  §3 — keine der beiden Normen allein begründet die ambulant-spezifische Ausprägung. Eigene GBU-Spalte für „Klientenbesuche"
+  ist fachlicher Standard (BGW-Branchenhilfe, DGUV Info 206-009), aber nicht wortlautlich gesetzlich gefordert. Frequenz „anlassbezogen"
+  gewählt, da ArbSchG keine feste Frequenz nennt; jährliche Überprüfung ist branchenübliche Empfehlung. Aufbewahrungsfrist
+  offen — § 6 ArbSchG fordert Dokumentation ohne Jahres-Angabe. Bußgeld-Obergrenze nach § 25 ArbSchG memory-basiert ~25.000
+  €, vor Freigabe verifizieren. Unterweisungspflicht (DGUV V1 § 4) ist separate Pflicht und nicht hier enthalten.
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte unterliegen nicht dem ArbSchG/DGUV V1 als Arbeitgeber; sobald die erste
+      Person beschäftigt wird, wird die ambulant-spezifische Gefährdungsbeurteilung (Alleinarbeit, Aggression, Übergriffe)
+      sofort erforderlich.
+    next_steps:
+    - 'Bei Einstellung erster Mitarbeiter:in: GBU psychische Belastung und Übergriffe erstellen'
+    - BGW-Branchenhilfe und DGUV Info 206-009 als Vorlage prüfen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    groesse.min_beschaeftigte:
+      gte: 1
+    org.alleinarbeit: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Ambulanter Dienst mit mindestens einer/m Beschäftigten und Alleinarbeit im Hausbesuch: ArbSchG § 5 Abs.
+      3 Nr. 6 (psychische Belastung) i.V.m. DGUV V1 § 3 verpflichtet zur dokumentierten Gefährdungsbeurteilung inkl. Maßnahmen
+      gegen Aggression/Übergriffe und Alleinarbeitsrisiken.'
+    next_steps:
+    - Schriftliche GBU mit eigener Spalte 'Klientenbesuch' erstellen
+    - Maßnahmenkatalog ableiten (Risikomarkierung Tour, Notfall-Kommunikation, Deeskalations-Schulung)
+    - Wirksamkeitsprüfung jährlich oder anlassbezogen dokumentieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald ein ambulanter oder ambulant-intensivpflegerischer Dienst Beschäftigte hat, greift die GBU-Pflicht
+      nach ArbSchG § 5 / DGUV V1 § 3; die ambulant-spezifischen Risiken (Aggression in fremder Wohnung, Tiere, Übergriffe)
+      sind fachlicher Standard und müssen abgedeckt werden, auch wenn Alleinarbeit nicht explizit bestätigt wurde.
+    next_steps:
+    - Klärung, ob Alleinarbeit faktisch stattfindet (Branchen-Default ja)
+    - GBU psychische Belastung + Übergriffe schriftlich dokumentieren
+    review_in_monaten: 12

@@ -1,0 +1,121 @@
+id: tagespflege-befoerderung-fahrdienst
+titel: Beförderung der Tagespflegegäste — Vertragsgestaltung, Sicherung, Versicherung
+kategorie: verwaltung
+tags:
+- tagespflege
+- befoerderung
+- fahrdienst
+- sonderfall
+- pbefg
+- rahmenvertrag
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) — Soziale Pflegeversicherung
+  paragraph: § 41 Abs. 1
+  link: https://www.gesetze-im-internet.de/sgb_11/__41.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 41 Abs. 1 SGB XI — Tagespflege einschließlich der erforderlichen Beförderung zwischen Wohnung und
+    Einrichtung; ergänzend Landesrahmenvertrag § 75 SGB XI, PBefG, StVO § 21 Abs. 1a, DIN 75078-2
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - tagespflege
+  bundesland: alle
+  leistung:
+  - tagespflege-§41
+  - sgb-xi
+pflicht:
+  art: konzept
+  beschreibung: 'Tagespflege-Einrichtungen müssen die Beförderung der Gäste zwischen Wohnung und Einrichtung sicherstellen
+    (Teil der teilstationären Leistung nach SGB XI § 41 Abs. 1). Dazu gehört: (1) schriftliche Regelung im Versorgungsvertrag/Tagespflege-Vertrag,
+    ob Beförderung im Pflegesatz enthalten ist oder gesondert berechnet wird (richtet sich nach Landesrahmenvertrag § 75 SGB
+    XI). (2) Bei Eigen-Fahrdienst: geeignetes Fahrzeug mit zugelassenem Rückhaltesystem für Rollstuhlnutzer nach DIN 75078-2
+    (Kraftknoten), Anschnall-/Sicherungspflicht nach StVO § 21 Abs. 1a, Fahrer mit geeigneter Fahrerlaubnis (Klasse B oder
+    höher; bei mehr als 8 Fahrgästen P-Schein/Klasse D1 erforderlich). (3) Bei externem Fahrdienst: schriftlicher Beförderungsvertrag
+    mit Haftungs-, Versicherungs- und Qualitätsregelungen — Vertragspartner muss eigenständig PBefG-Genehmigung und ausreichende
+    Versicherung nachweisen. (4) Klärung der PBefG-Genehmigungspflicht im Einzelfall mit der Landesgenehmigungsbehörde — Freistellung
+    nach Freistellungs-Verordnung greift nicht in jedem Fall. (5) Anpassung der KFZ-Haftpflicht-Versicherung an gewerbliche
+    Personenbeförderung.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme des Tagespflege-Betriebs bzw. vor erstmaliger Beförderung eines Gastes
+  nachweis:
+    typ: befoerderungskonzept-vertrag-versicherungsnachweis
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: PBefG § 61 (Ordnungswidrigkeiten bei ungenehmigter Personenbeförderung); StVO § 49 i.V.m. § 21 Abs. 1a
+    (Sicherungspflicht); SGB XI § 74 (Kündigung Versorgungsvertrag bei groben Pflichtverletzungen) — exakte Geldbußen-Höhen
+    manuell nachzuverifizieren
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Achse: sonderfaelle. Beförderung ist nach SGB XI § 41 Abs. 1 unselbständiger Teil der teilstationären Leistung (Wortlaut
+  sinngemäß: ''einschließlich der hierfür erforderlichen Beförderung''). Vergütung ist im Landesrahmenvertrag § 75 SGB XI
+  geregelt und länderspezifisch unterschiedlich (NRW: i.d.R. gesonderte Pauschale; BY: häufig im Pflegesatz integriert). PBefG-Freistellung
+  (FrStllgV) ist umstritten — bei eigenständigem Fahrdienst-Vertrag mit Dritten kann P-Schein-Pflicht greifen, daher Klärung
+  mit Landesgenehmigungsbehörde im Einzelfall. Rollstuhl-Sicherung nach DIN 75078-2 (''Kraftknoten'') ist faktisch verpflichtend
+  über StVO § 21 Abs. 1a, exaktes Bußgeld nach Bußgeldkatalog 2026 nicht ohne Live-Quelle belegbar (geldbusse_bis_eur: null).
+  UVV DGUV V 70 (Fahrzeuge) fordert jährliche Prüfung durch befähigte Person — separate Pflicht-YAML denkbar (dguv-v70-fahrzeugpruefung),
+  hier nicht enthalten. KFZ-Haftpflicht: gewerbliche Personenbeförderung erfordert höhere Deckung und besondere Versicherungsklasse.
+  Aufbewahrungsfrist Beförderungsdokumentation: kein direkter Beleg, null gelassen.'
+inferenz:
+- wenn:
+    branche: tagespflege
+    org.kfz_personenbefoerderung: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Tagespflege mit eigenem Fahrdienst (org.kfz_personenbefoerderung=true): § 41 Abs. 1 SGB XI macht die Beförderung
+      zum Teil der teilstationären Leistung; bei Eigen-Fahrdienst greifen StVO § 21 Abs. 1a (Sicherung), DIN 75078-2 (Kraftknoten)
+      und PBefG-Klärung zwingend. Befoerderungskonzept + Versicherungsnachweis vor Aufnahme erforderlich.'
+    next_steps:
+    - Befoerderungskonzept erstellen (Fahrzeug, Sicherung, Fahrerlaubnis)
+    - Rollstuhl-Rueckhaltesystem nach DIN 75078-2 pruefen/nachruesten
+    - PBefG-Genehmigungspflicht mit Landesgenehmigungsbehoerde klaeren
+    - KFZ-Haftpflicht auf gewerbliche Personenbefoerderung umstellen
+    - Regelung im Tagespflege-/Versorgungsvertrag (Pflegesatz vs. gesonderte Pauschale per Landesrahmenvertrag § 75 SGB XI)
+- wenn:
+    branche: tagespflege
+    org.kfz_personenbefoerderung: false
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Auch ohne eigenen Fahrdienst bleibt die Beförderungspflicht nach § 41 Abs. 1 SGB XI bestehen — sie muss
+      dann ueber einen externen Fahrdienst sichergestellt werden. Erforderlich: schriftlicher Befoerderungsvertrag mit Haftungs-/Versicherungs-/Qualitaetsregelungen,
+      Nachweis der PBefG-Genehmigung des Dienstleisters, vertragliche Regelung im Tagespflege-Vertrag.'
+    next_steps:
+    - Schriftlichen Befoerderungsvertrag mit externem Fahrdienst abschliessen
+    - PBefG-Genehmigung und Versicherungsnachweis des Dienstleisters einholen und ablegen
+    - Regelung im Tagespflege-Vertrag (Pflegesatz vs. gesonderte Berechnung)
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - tagespflege
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht ist explizit an branche=tagespflege gebunden (§ 41 SGB XI teilstationaere Tagespflege). Andere Settings
+      (ambulant, stationaer, Hospiz etc.) haben keine vergleichbare Befoerderungspflicht aus der Leistungsdefinition.
+    review_in_monaten: 24

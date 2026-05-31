@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lucasterix/qm-research/scope/_inventar_schema.json#v0.1.0",
+  "title": "QM-Pflicht (Inventar-Eintrag, Long-List)",
+  "description": "Leichteres Schema für Scope-Discovery — eine Vermutung über eine Pflicht, bevor sie tief recherchiert wird. Nach Tiefenrecherche wandert der Eintrag ins volle pflichten/-Verzeichnis.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id_vorschlag", "titel_skizze", "kategorie", "quelle_knapp", "status", "achse"],
+    "properties": {
+      "id_vorschlag": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*(?:-§§?[0-9]+[a-z]?)?(?:-[a-z0-9-§]+)*$",
+        "description": "Vorgeschlagene Pflicht-ID nach Pflicht-Schema-Konvention (kebab-case, ggf. -§<n> oder -§§<n>-<m>)."
+      },
+      "titel_skizze": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 200,
+        "description": "Kurzer Arbeitstitel — kann sich in der Tiefenrecherche noch ändern."
+      },
+      "kategorie": {
+        "type": "string",
+        "description": "Aus dem Pflicht-Schema-Kategorie-Enum ODER neuer Vorschlag (dann markieren mit '?-' Prefix)."
+      },
+      "quelle_knapp": {
+        "type": "string",
+        "description": "Z.B. 'ArbSchG §5' oder 'DGUV V1 §4'. Keine vollständige Quelle — nur Anker."
+      },
+      "quelle_link": {
+        "type": "string",
+        "format": "uri",
+        "description": "Optional: URL zur Quelle, wenn bekannt."
+      },
+      "status": {
+        "type": "string",
+        "enum": ["vermutet", "in_recherche", "recherchiert", "verworfen"],
+        "description": "vermutet=initial in Discovery, recherchiert=YAML in pflichten/ existiert, verworfen=keine echte Pflicht."
+      },
+      "prioritaet": {
+        "type": "string",
+        "enum": ["p0", "p1", "p2", "p3", "unklar"],
+        "description": "p0=muss zum Launch dabei sein, p1=erste 3 Monate, p2=später, p3=optional/Nische."
+      },
+      "sanktionsrisiko": {
+        "type": "string",
+        "enum": ["hoch", "mittel", "niedrig", "unklar"],
+        "description": "Subjektive Einschätzung: Geldbuße + Betriebsuntersagungs-Risiko bei Nichterfüllung."
+      },
+      "haeufigkeit": {
+        "type": "string",
+        "enum": ["einmalig", "anlassbezogen", "taeglich", "woechentlich", "monatlich", "quartal", "halbjaehrlich", "jaehrlich", "alle-2-jahre", "alle-3-jahre", "alle-5-jahre", "kontinuierlich", "unklar"]
+      },
+      "recherche_aufwand_h": {
+        "type": "number",
+        "minimum": 0.25,
+        "maximum": 40,
+        "description": "Geschätzter Aufwand für die Tiefenrecherche in Stunden."
+      },
+      "landesrechtlich_variant": {
+        "type": "boolean",
+        "description": "True wenn Pflicht zwischen Bundesländern variiert (Heim-/Pflege-Gesetze, MedHygVO)."
+      },
+      "betrifft_branche": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": ["pflege-ambulant", "pflege-stationaer", "tagespflege", "kurzzeitpflege", "intensivpflege-ambulant", "hospiz", "betreutes-wohnen", "pflege-wg-§38a"]
+        },
+        "uniqueItems": true
+      },
+      "tier": {
+        "type": "string",
+        "enum": ["A", "B", "C"],
+        "description": "Launch-Tier (siehe entscheidungen/0002-top-30-launch-priorisierung.md): A=Tag-1-Bundle, B=Quartal-1, C=später."
+      },
+      "alias_of": {
+        "type": "string",
+        "description": "Wenn dieser Eintrag ein Duplikat eines anderen Master-Eintrags ist: hier dessen id_vorschlag. Master bleibt eindeutig."
+      },
+      "achse": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Einzelne Discovery-Achse oder mit '+' verknüpfte Achsen, z.B. 'rechtsquellen' oder 'rechtsquellen+behoerden'.",
+            "pattern": "^(rechtsquellen|dguv|verbaende|behoerden|rollen|lebenszyklus|sonderfaelle|branchenspezifika)(\\+(rechtsquellen|dguv|verbaende|behoerden|rollen|lebenszyklus|sonderfaelle|branchenspezifika))*$"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["rechtsquellen", "dguv", "verbaende", "behoerden", "rollen", "lebenszyklus", "sonderfaelle", "branchenspezifika"]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        ],
+        "description": "Welche Discovery-Achse(n) diesen Eintrag gefunden haben. String mit '+' oder Array."
+      },
+      "cross_refs": {
+        "type": "array",
+        "items": { "type": "string" },
+        "uniqueItems": true,
+        "description": "id_vorschlag-Werte verwandter Pflichten."
+      },
+      "hinweis": {
+        "type": "string",
+        "description": "Kurzer Kontext: warum diese Pflicht relevant ist, welche Auslegungsfragen erwartbar sind, welche Sekundärquelle als Spur dient."
+      },
+      "uebersehen_risiko": {
+        "type": "boolean",
+        "description": "True wenn dies eine typische 'Aha'-Pflicht ist, die Pflegedienst-Inhaber oft übersehen. Wichtig fürs Compliance-Imposter-Syndrom."
+      }
+    }
+  }
+}

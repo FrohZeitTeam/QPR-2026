@@ -1,0 +1,126 @@
+id: expertenstandard-mobilitaet
+titel: Expertenstandard Erhaltung und Förderung der Mobilität in der Pflege
+kategorie: qualitaetsmanagement
+tags:
+- expertenstandard
+- dnqp
+- mobilitaet
+- assessment
+- pflegeprozess
+- sgb-xi
+quelle:
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 113a (Expertenstandards) i.V.m. DNQP-Expertenstandard
+    "Erhaltung und Förderung der Mobilität in der Pflege" (1. Aktualisierung 2020)
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113a Abs. 1 SGB XI; DNQP-Expertenstandard Mobilität, Kriterienebenen S (Struktur), P (Prozess),
+    E (Ergebnis)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Jede SGB-XI-zugelassene Pflegeeinrichtung muss den DNQP-Expertenstandard Mobilität anwenden: bei jeder versorgten
+    Person ist initial und bei Veränderungen ein systematisches Mobilitätsassessment (z.B. mittels validierter Instrumente
+    wie Esslinger Transferskala / Tinetti / De-Morton Mobility Index) durchzuführen, eine individuelle Maßnahmenplanung zur
+    Erhaltung oder Förderung der Mobilität abzuleiten, durchzuführen und zu evaluieren. Die Aktivierungsmaßnahmen und das
+    Assessment-Ergebnis sind in der Pflegedokumentation nachvollziehbar zu dokumentieren. Eine schriftliche Verfahrensanweisung
+    / SOP regelt Zuständigkeit, Assessment-Instrument, Re-Assessment-Anlässe und Maßnahmenkatalog.'
+  verantwortlich:
+  - pdl
+  - qmb
+  frequenz: anlassbezogen
+  erste_faelligkeit: bei Aufnahme/Übernahme der Versorgung; Re-Assessment bei relevanter Statusveränderung (z.B. Sturz, Krankenhausaufenthalt,
+    akute Erkrankung)
+  nachweis:
+    typ: assessment-bogen-und-massnahmenplan-in-pflegedokumentation
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine eigenständige Bußgeldnorm — Sanktion mittelbar über Qualitätsprüfung nach §§ 114 ff. SGB XI (Bewertung
+    im Prüfbericht) und Versorgungsvertrags-Folgen nach § 74 SGB XI
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
+  bearbeiter: Claude Opus 4.7
+  quelle_geaendert: true
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Speziell prüfen: (1) aktueller Wortlaut § 113a SGB XI (Verbindlichkeit), (2) gültige Version des DNQP-Expertenstandards
+  Mobilität (1. Akt. 2020 oder neuer?), (3) Mapping zu MD-QPR-Aspekten (vermutlich qb4.x Mobilität / qb4.1 oder qb4.2 — aus
+  QPR-Anlage ableiten), (4) Aufbewahrungsfrist Pflegedokumentation aus § 630f BGB / Landesrecht ergänzen, (5) Bezug zu weiteren
+  Expertenstandards (Sturzprophylaxe, Dekubitusprophylaxe) als abhaengigkeiten.setzt_voraus prüfen.'
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte: Expertenstandard Mobilität gilt zwar fachlich-inhaltlich (SGB-XI-Zulassung
+      vorausgesetzt), die schriftliche Verfahrensanweisung/SOP wird aber realistisch erst mit Einstellung weiterer Pflegekräfte
+      praxisrelevant. Bei Sturz/Statusveränderung des/der Klient:in trotzdem sofort assessment-pflichtig.'
+    next_steps:
+    - Validiertes Mobilitäts-Assessment-Instrument auswählen (Esslinger Transferskala / Tinetti / De-Morton)
+    - Mini-SOP für Einzelperson dokumentieren, sobald erste Mitarbeitende eingestellt werden
+    review_in_monaten: 6
+- wenn:
+    leistung:
+      in:
+      - sgb-xi
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'SGB-XI-zugelassene Einrichtung in einem vom Expertenstandard erfassten Versorgungssetting (ambulant/stationär/Tages-/Kurzzeit-/Intensivpflege
+      ambulant): § 113a SGB XI macht die Anwendung des DNQP-Expertenstandards Mobilität verbindlich. Schriftliche Verfahrensanweisung,
+      systematisches Assessment und Maßnahmenplanung sind QPR-relevant (Prüfteil 1a).'
+    next_steps:
+    - DNQP-Expertenstandard Mobilität (1. Akt. 2020) beschaffen und intern schulen
+    - SOP/Verfahrensanweisung mit Zuständigkeit (PDL/QMB), Assessment-Instrument, Re-Assessment-Anlässen und Maßnahmenkatalog
+      erstellen
+    - Assessment-Bogen + Maßnahmenplan in Pflegedokumentation integrieren (digitale Signatur)
+    - Schulungsnachweise der Pflegekräfte zum Standard ablegen
+    review_in_monaten: 12
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne SGB-XI-Versorgungsvertrag greift § 113a SGB XI nicht; DNQP-Expertenstandard Mobilität ist dann nicht
+      unmittelbar verbindlich. Bei reinen Privatzahler-/SGB-V-Konstellationen kann der Standard freiwillig angewandt werden
+      (Best Practice), ist aber nicht atlas-pflichtig.
+    next_steps:
+    - Bei späterer SGB-XI-Zulassung Pflicht-Status neu bewerten
+    review_in_monaten: 24

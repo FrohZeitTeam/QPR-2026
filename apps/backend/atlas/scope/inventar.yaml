@@ -1,0 +1,3442 @@
+# Pflichten-Long-List (nach Workshop-Konsolidierung Phase 2)
+# Aktualisiert 2026-05-31 gemäß entscheidungen/0002-top-30-launch-priorisierung.md
+# Anzahl: 234 Pflicht-Kandidaten (30 Tier-A, 10 Tier-B).
+# Schema: scope/_inventar_schema.json v0.1.0
+# Status: alle Einträge 'vermutet' — brauchen Tiefenrecherche in Phase 4.
+# Sortierung: tier (A>B>C>—) -> prioritaet -> kategorie -> id_vorschlag.
+# Aliase (24): markiert mit alias_of=<master-id>, bleiben für Audit-Trail erhalten.
+# cross_refs jetzt befüllt für Tier-A-Pflichten (Workshop-Konsistenz-Spezialist).
+
+- id_vorschlag: abrechnungsbetrug-strafrecht
+  titel_skizze: Vermeidung Abrechnungsbetrug §263 StGB / §263a (Computerbetrug)
+  kategorie: '?-strafrechtsrisiko'
+  quelle_knapp: StGB §263
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: monatlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  cross_refs: [pflegedokumentation-vollstaendigkeit, verhinderungspflege-abrechnung-39]
+  hinweis: 'Nicht erbrachte oder anders erbrachte Leistung als abgerechnet = Betrug. Reiner Compliance-Imposter-Killer: Viele kleine Dienste rechnen "wie alle" und unterschätzen das persönliche Strafbarkeitsrisiko des Inhabers/PDL. SOKO-Pflege ermittelt aktiv.'
+  uebersehen_risiko: true
+- id_vorschlag: arbmedvv-pflichtvorsorge-pflege
+  titel_skizze: 'Arbeitsmedizinische Pflicht- und Angebotsvorsorge (Hep B, TBC, Hautbelastung)'
+  kategorie: arbeitsschutz
+  quelle_knapp: 'ArbMedVV §§4,5 + Anhang Teil 2'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  cross_refs: [biostoffv-gefaehrdungsbeurteilung-pflege, dguv-i-250-014-hep-b-impfangebot, dguv-v2-betriebsaerztliche-betreuung]
+  hinweis: 'Pflichtvorsorge bei regelmäßigem Kontakt mit potenziell infektiösem Material; Angebotsvorsorge Feuchtarbeit >2h/Tag; Vorsorgekartei Pflicht.'
+  uebersehen_risiko: true
+- id_vorschlag: arbschg-gefaehrdungsbeurteilung-§5
+  titel_skizze: Gefährdungsbeurteilung aller Tätigkeiten (inkl. Außendienst/Touren)
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbSchG §5
+  quelle_link: 'https://www.gesetze-im-internet.de/arbschg/__5.html'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden+rechtsquellen
+  cross_refs: [biostoffv-gefaehrdungsbeurteilung-pflege, dguv-v1-unterweisung-jaehrlich]
+  hinweis: 'Muss tätigkeitsbezogen sein — Pflegetour, Bürotätigkeit, Reinigung, Verwaltung getrennt. Aufsicht (BG, GAA) prüft Existenz + Aktualität. Häufig fehlt Hausbesuchs-/Alleinarbeits-Gefährdung.'
+  uebersehen_risiko: false
+- id_vorschlag: bgw-anmeldung-gruendung
+  titel_skizze: Anmeldung bei BGW (Unfallversicherung) binnen einer Woche
+  kategorie: arbeitsschutz
+  quelle_knapp: SGB VII §192
+  quelle_link: 'https://www.bgw-online.de/'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: mittel
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  cross_refs: [dguv-arbeitsunfall-anzeige-3tage, dguv-v2-betriebsaerztliche-betreuung]
+  hinweis: '1-Wochen-Frist nach Aufnahme Tätigkeit; viele Gründer übersehen das, weil sie auf Pflegekasse fokussiert sind.'
+  uebersehen_risiko: true
+- id_vorschlag: biostoffv-gefaehrdungsbeurteilung-pflege
+  titel_skizze: Biostoff-Gefährdungsbeurteilung Schutzstufe 2 (TRBA 250)
+  kategorie: arbeitsschutz
+  quelle_knapp: BioStoffV §§4-7 + TRBA 250
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  cross_refs: [arbmedvv-pflichtvorsorge-pflege, arbschg-gefaehrdungsbeurteilung-§5, ifsg-hygieneplan-§36]
+  hinweis: Eigenständig zur allgemeinen GBU — fachkundige Person erforderlich. Sichere Instrumente (Stichschutz) Pflicht. TRBA 250 ist faktisch verbindlich für Pflege.
+  uebersehen_risiko: false
+- id_vorschlag: dguv-arbeitsunfall-anzeige-3tage
+  titel_skizze: 'Anzeige Arbeitsunfall mit >3 Tagen AU binnen 3 Tagen an BGW'
+  kategorie: arbeitsschutz
+  quelle_knapp: SGB VII §193 / DGUV V1 §31
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: Online über bgw-online.de; Wegeunfälle inbegriffen — bei ambulanter Pflege besonders hoch (Verkehrsunfälle zwischen Touren).
+  uebersehen_risiko: false
+- id_vorschlag: dguv-v1-unterweisung-jaehrlich
+  titel_skizze: Jährliche dokumentierte Sicherheitsunterweisung aller Beschäftigten
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V1 §4
+  quelle_link: 'https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant, pflege-stationaer]
+  achse: dguv
+  cross_refs: [arbschg-gefaehrdungsbeurteilung-§5, biostoffv-gefaehrdungsbeurteilung-pflege]
+  hinweis: 'Erstunterweisung vor Tätigkeitsaufnahme + mind. jährlich; bußgeldbewehrt; bei Audit/Unfall erstes Prüfdokument. Themen Pflege-spezifisch (Heben/Tragen, Nadelstich, Aggression).'
+  uebersehen_risiko: false
+- id_vorschlag: dguv-v2-betriebsaerztliche-betreuung
+  titel_skizze: Betriebsärztliche und sicherheitstechnische Betreuung sicherstellen
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V2
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  cross_refs: [arbmedvv-pflichtvorsorge-pflege, dguv-v1-ersthelfer-quote]
+  hinweis: 'Wahl zwischen Regelbetreuung (Einsatzzeit nach Anlage 2) oder alternativer bedarfsorientierter Betreuung (BGW-Modell, max. 50 MA) — Entscheidung schriftlich dokumentieren.'
+  uebersehen_risiko: false
+- id_vorschlag: btmvv-aufbewahrung-dokumentation
+  titel_skizze: BtM-Aufbewahrung + Patienten-Bezogene Dokumentation
+  kategorie: arzneimittel
+  quelle_knapp: BtMVV §5/§13
+  quelle_link: 'https://www.gesetze-im-internet.de/btmvv_1998/'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Bei Pflege bleibt BtM beim Patienten — Pflegedienst dokumentiert Verabreichung. Abweichungen müssen erklärbar sein. Polizei/Apothekenaufsicht prüft anlassbezogen.
+  uebersehen_risiko: false
+- id_vorschlag: dsgvo-tom-art32
+  titel_skizze: Technische und organisatorische Maßnahmen
+  kategorie: datenschutz
+  quelle_knapp: DSGVO Art. 32
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  cross_refs: [dsgvo-vvt-art30, rolle-dsb-bestellung-art37-dsgvo]
+  hinweis: 'Verschlüsselung mobile Geräte (Pflegetablets!), Zugriffsrechte-Konzept, Backup, Löschkonzept. Bei Tour-Tablets oft offene Schwachstelle.'
+  uebersehen_risiko: false
+- id_vorschlag: dsgvo-vvt-art30
+  titel_skizze: Verzeichnis von Verarbeitungstätigkeiten
+  kategorie: datenschutz
+  quelle_knapp: DSGVO Art. 30
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  cross_refs: [dsgvo-tom-art32, rolle-dsb-bestellung-art37-dsgvo]
+  hinweis: 'Trotz Ausnahme <250 MA Pflicht, weil Verarbeitung besonderer Daten (Art. 9 — Gesundheit) "nicht nur gelegentlich". Aufsichtsbehörden fragen bei Beschwerde sofort danach.'
+  uebersehen_risiko: false
+- id_vorschlag: rolle-dsb-bestellung-art37-dsgvo
+  titel_skizze: 'Datenschutzbeauftragte:n benennen und melden'
+  kategorie: datenschutz
+  quelle_knapp: DSGVO Art.37 / BDSG §38
+  quelle_link: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  cross_refs: [dsgvo-tom-art32, dsgvo-vvt-art30]
+  hinweis: Pflicht ab 20 Personen mit automatisierter Verarbeitung — in Pflege quasi immer erfüllt. Ggf. zusätzlich Art.9-Argument (Gesundheitsdaten) für Bestellpflicht ab 1 Person. Meldung an Aufsichtsbehörde nötig.
+  uebersehen_risiko: false
+- id_vorschlag: dguv-v1-ersthelfer-quote
+  titel_skizze: 'Ausreichende Anzahl ausgebildeter Ersthelfer (5%/10%) sicherstellen'
+  kategorie: erste-hilfe
+  quelle_knapp: DGUV V1 §26
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Pflegedienste oft Annahme "wir sind doch alle Pflegekräfte" — falsch: betrieblicher Ersthelfer mit DGUV-Lehrgang (9 UE) erforderlich, nicht BLS-Pflichtfortbildung. Auslegungsfrage: Quote bezogen auf Bürostandort oder Außendienst?'
+  uebersehen_risiko: true
+- id_vorschlag: ifsg-hygieneplan-§36
+  titel_skizze: Schriftlicher Hygieneplan + innerbetriebliche Verfahrensanweisungen
+  kategorie: hygiene
+  quelle_knapp: IfSG §36
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  cross_refs: [biostoffv-gefaehrdungsbeurteilung-pflege, hygiene-empfehlungen-rki-fachverband]
+  hinweis: '§36 IfSG listet ambulante Pflege explizit. Inhalt: Händehygiene, Flächendesinfektion, Wundversorgung, MRE, Wäsche, Abfall. Landes-MedHygVO konkretisiert ggf. Hygienebeauftragten.'
+  uebersehen_risiko: false
+- id_vorschlag: qpr-mdk-pruefung-anlasslos
+  titel_skizze: Duldung und Vorbereitung MD-Regelprüfung (anlasslose Qualitätsprüfung)
+  kategorie: md-qpr
+  quelle_knapp: SGB XI §114 + QPR ambulant
+  quelle_link: 'https://md-bund.de/themen/qualitaetspruefungen/'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  cross_refs: [expertenstandard-dekubitusprophylaxe-dnqp, internes-qm-system-113-sgbxi, pflegedokumentation-vollstaendigkeit]
+  hinweis: Mindestens einmal jährlich Regelprüfung; ab 2024 risikoorientiert. Stichprobengröße abhängig von Klientenanzahl.
+  uebersehen_risiko: false
+- id_vorschlag: pflegevertrag-mit-klienten
+  titel_skizze: Schriftlicher Pflegevertrag mit Leistungsverzeichnis und Kostentransparenz
+  kategorie: patientenrechte
+  quelle_knapp: SGB XI §120 + WBVG (analog)
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_11/__120.html'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  cross_refs: [pflegedokumentation-vollstaendigkeit, versorgungsvertrag-72-sgbxi]
+  hinweis: '§120 SGB XI verlangt schriftlichen Pflegevertrag. Kostenvoranschlag und Aufklärung über Pflegekassen-Leistungen, Eigenanteil, Kündigungsbedingungen.'
+  uebersehen_risiko: false
+- id_vorschlag: schweigepflicht-203-stgb
+  titel_skizze: Strafbewehrte Schweigepflicht nach §203 StGB
+  kategorie: patientenrechte
+  quelle_knapp: StGB §203
+  quelle_link: 'https://www.gesetze-im-internet.de/stgb/__203.html'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  cross_refs: [rolle-dsb-bestellung-art37-dsgvo]
+  hinweis: 'Strafrechtliche Sanktion (bis 1 Jahr Freiheitsstrafe) — schärfer als DSGVO-Bußgeld. Auch für Mitarbeitende ohne Heilberufs-Ausbildung (durch "Gehilfen"-Klausel).'
+  uebersehen_risiko: false
+- id_vorschlag: beatmung-mpbetreibv-einweisung
+  titel_skizze: 'Einweisungspflicht Medizinprodukte (Beatmung, Absaugung, PEG-Pumpen) nach MPBetreibV'
+  kategorie: personalqualifikation
+  quelle_knapp: MPBetreibV § 4
+  quelle_link: 'https://www.gesetze-im-internet.de/mpbetreibv/__4.html'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Geräteinweisung dokumentiert pro Mitarbeitender pro Gerätetyp — Medizinproduktebuch + STK/MTK-Überwachung. Bei AKI Pflicht.
+  uebersehen_risiko: false
+- id_vorschlag: masern-nachweis-einstellung
+  titel_skizze: Masern-Immunitätsnachweis bei Einstellung (geb. nach 1970)
+  kategorie: personalqualifikation
+  quelle_knapp: IfSG §20 Abs. 9a
+  quelle_link: 'https://www.gesetze-im-internet.de/ifsg/__20.html'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  cross_refs: [arbmedvv-pflichtvorsorge-pflege]
+  hinweis: 'Seit 03/2020; ohne Nachweis Beschäftigungsverbot. Trifft auch Praktikanten, Azubis, Honorarkräfte.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-pdl-bestellung-§71-sgb-xi
+  titel_skizze: Bestellung verantwortliche Pflegefachkraft (PDL) mit Qualifikationsnachweis
+  kategorie: personalqualifikation
+  quelle_knapp: SGB XI §71
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_11/__71.html'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  cross_refs: [rolle-pdl-stellvertretung, versorgungsvertrag-72-sgbxi]
+  hinweis: PDL muss 460h Weiterbildung + 2 Jahre Berufserfahrung in 5 Jahren vorweisen; Anerkennung bei Kassen via §71-Nachweis. Ohne PDL kein Versorgungsvertrag.
+  uebersehen_risiko: false
+- id_vorschlag: rolle-pdl-stellvertretung
+  titel_skizze: Stellvertretende PDL benennen und Qualifikation sichern
+  kategorie: personalqualifikation
+  quelle_knapp: Landesrahmenverträge §75 SGB XI
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  cross_refs: [rolle-pdl-bestellung-§71-sgb-xi]
+  hinweis: 'Pflicht zur permanenten Vertretung der PDL bei Abwesenheit; Anforderungen variieren je Bundesland (manche fordern PDL-Qualifikation der Vertretung, andere nur Pflegefachkraft).'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-pflegefachkraft-vorbehaltene-taetigkeiten-§4-pflbg
+  titel_skizze: Sicherstellung vorbehaltener pflegerischer Tätigkeiten durch Pflegefachkräfte
+  kategorie: personalqualifikation
+  quelle_knapp: PflBG §4
+  quelle_link: 'https://www.gesetze-im-internet.de/pflbg/__4.html'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Erhebung Pflegebedarf, Planung, Steuerung — nur durch Pflegefachkraft. Delegation an Hilfskräfte verboten. Strukturelle Organisationspflicht.'
+  uebersehen_risiko: false
+- id_vorschlag: erreichbarkeit-24-7
+  titel_skizze: 24/7-Erreichbarkeit (Rufbereitschaft) durch Pflegefachkraft
+  kategorie: qualitaetsmanagement
+  quelle_knapp: §72 SGB XI + Landes-Rahmenverträge
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Versorgungsvertrag-Voraussetzung. Klienten müssen rund um die Uhr eine Pflegefachkraft erreichen können. Bei kleinen Diensten teils nur über Notruf-Konstrukte — MD prüft, ob real eine Fachkraft drangeht.'
+  uebersehen_risiko: false
+- id_vorschlag: expertenstandard-dekubitusprophylaxe-dnqp
+  titel_skizze: Umsetzung Expertenstandard Dekubitusprophylaxe in Pflege
+  kategorie: qualitaetsmanagement
+  quelle_knapp: DNQP/§113a SGB XI
+  quelle_link: 'https://www.dnqp.de/expertenstandards-und-auditinstrumente/'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  cross_refs: [expertenstandard-chronische-wunden-dnqp, expertenstandard-sturzprophylaxe-dnqp, pflegedokumentation-vollstaendigkeit]
+  hinweis: Über §113a SGB XI rechtlich verbindlich; MD-Prüfung fragt explizit ab; aktualisierte Fassung 2017/2023; Audit-Instrumente vom DNQP
+  uebersehen_risiko: false
+- id_vorschlag: expertenstandard-sturzprophylaxe-dnqp
+  titel_skizze: Umsetzung Expertenstandard Sturzprophylaxe
+  kategorie: qualitaetsmanagement
+  quelle_knapp: DNQP/§113a SGB XI
+  quelle_link: 'https://www.dnqp.de'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 2. Aktualisierung 2022; zentral bei MD-Indikatoren-Erhebung; Sturzprotokoll-Pflicht
+  uebersehen_risiko: false
+- id_vorschlag: internes-qm-system-113-sgbxi
+  titel_skizze: Einrichtungsinternes Qualitätsmanagement nach §113 SGB XI + MuG ambulant
+  kategorie: qualitaetsmanagement
+  quelle_knapp: SGB XI §113 + MuG ambulant (GS-QSA)
+  quelle_link: 'https://www.gs-qsa-pflege.de/'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 4
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  cross_refs: [expertenstandard-dekubitusprophylaxe-dnqp, qpr-mdk-pruefung-anlasslos]
+  hinweis: 'MuG-Ambulant ist 100+ Seiten Detailanforderung — viele Inhaber kennen nur das Stichwort "QM-Handbuch", nicht die konkreten Strukturkriterien.'
+  uebersehen_risiko: false
+- id_vorschlag: pflegedokumentation-vollstaendigkeit
+  titel_skizze: 'Vollständige, zeitnahe und nachvollziehbare Pflegedokumentation'
+  kategorie: qualitaetsmanagement
+  quelle_knapp: BGB §630f + QPR ambulant
+  quelle_link: 'https://www.gesetze-im-internet.de/bgb/__630f.html'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  cross_refs: [expertenstandard-chronische-wunden-dnqp, expertenstandard-dekubitusprophylaxe-dnqp, expertenstandard-sturzprophylaxe-dnqp, pflegevertrag-mit-klienten]
+  hinweis: Doppelte Rechtsgrundlage (Patientenrechte BGB + SGB XI/QPR). Aufbewahrungsfrist 10 Jahre. Nachträgliche Änderungen müssen erkennbar bleiben.
+  uebersehen_risiko: false
+- id_vorschlag: ik-nummer-beantragen
+  titel_skizze: Institutionskennzeichen (IK) beantragen
+  kategorie: verwaltung
+  quelle_knapp: SGB V §293 / ARGE IK
+  quelle_link: 'https://www.dguv.de/arge-ik/'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Ohne IK keine elektronische Abrechnung — eigentlich Formalakt, aber Wartezeiten verzögern Start.'
+  uebersehen_risiko: false
+- id_vorschlag: tariftreue-nachweis-72-sgbxi
+  titel_skizze: Tariftreue-Nachweis gegenüber Pflegekassen (Tarifregister)
+  kategorie: verwaltung
+  quelle_knapp: §72 Abs. 3a SGB XI
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: Seit 01.09.2022 Zulassungsvoraussetzung; AVR-Caritas/AVR-DD/Tarifvertrag AGVP/Verdi sind faktische Bezugswerke; Verbandszugehörigkeit determiniert Tarifwahl
+  uebersehen_risiko: false
+- id_vorschlag: versorgungsvertrag-72-sgbxi
+  titel_skizze: Versorgungsvertrag nach §72 SGB XI abschließen und Voraussetzungen dauerhaft erfüllen
+  kategorie: verwaltung
+  quelle_knapp: SGB XI §72
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_11/__72.html'
+  status: vermutet
+  tier: A
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  cross_refs: [ik-nummer-beantragen, rolle-pdl-bestellung-§71-sgb-xi, tariftreue-nachweis-72-sgbxi]
+  hinweis: 'Ohne Versorgungsvertrag keine Abrechnung mit Pflegekassen. Voraussetzungen (verantwortliche Pflegefachkraft, Räume, Erreichbarkeit 24/7) müssen DAUERHAFT vorgehalten werden — nicht nur bei Antragsstellung.'
+  uebersehen_risiko: false
+- id_vorschlag: betrsichv-pruefung-arbeitsmittel
+  titel_skizze: 'Wiederkehrende Prüfung Arbeitsmittel (Pflegebetten, Lifter, Leitern, Dienst-Kfz, elektr. Betriebsmittel)'
+  kategorie: arbeitsschutz
+  quelle_knapp: 'BetrSichV §§3,14 + DGUV-V 3'
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: DGUV-V 3-Prüfung elektrischer Geräte alle 6–24 Monate; Pflegebetten DIN EN 60601-2-52; Personenlift Sachkundigenprüfung 1x/Jahr.
+  uebersehen_risiko: false
+- id_vorschlag: dguv-i-250-014-hep-b-impfangebot
+  titel_skizze: Hepatitis-B-Impfangebot (Pflichtvorsorge) für alle Pflegekräfte
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbMedVV Anhang Teil 2 i.V.m. DGUV Information 250-014
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Schnittstelle DGUV/ArbMedVV; nicht Impfpflicht, aber Angebotspflicht durch BA — Dokumentation der Ablehnung wichtig.'
+  uebersehen_risiko: false
+- id_vorschlag: sapv-btm-notfallvorrat
+  titel_skizze: BtM-Notfallvorrat und -Übergabe bei SAPV/Palliativpatienten
+  kategorie: arzneimittel
+  quelle_knapp: BtMVV § 5c
+  quelle_link: 'https://www.gesetze-im-internet.de/btmvv_1998/__5c.html'
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Restbestand-Übernahme bei Versterben, Patientenversorgung mit BtM aus Notfallvorrat, Dokumentation. Häufig falsch gehandhabt.'
+  uebersehen_risiko: true
+- id_vorschlag: pflege-wg-38a-anbieterverantwortungstrennung
+  titel_skizze: Trennung Anbieterverantwortung WG (§ 38a SGB XI) — keine Heim-ähnliche Struktur
+  kategorie: patientenrechte
+  quelle_knapp: SGB XI § 38a
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_11/__38a.html'
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Bewohner müssen Mieter+Pflegekunde getrennt entscheiden können — sonst Umqualifizierung zur stationären Einrichtung mit Heimrecht. Pauschale 214 EUR/Monat nur bei korrekter Konstruktion.
+  uebersehen_risiko: true
+- id_vorschlag: ausland-pflegekraefte-anerkennungsverfahren
+  titel_skizze: 'Berufsanerkennung ausländischer Pflegekräfte (Defizitbescheid, Kenntnisprüfung, Anpassungslehrgang)'
+  kategorie: personalqualifikation
+  quelle_knapp: 'PflBG § 2, BQFG, Landesanerkennungsgesetze'
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Einsatz als Pflegefachkraft erst nach voller Anerkennung — bis dahin Hilfskraft. Verstoß gegen § 4 PflBG (Vorbehaltsaufgaben) wenn nicht anerkannt aber als Fachkraft eingesetzt.
+  uebersehen_risiko: true
+- id_vorschlag: sapv-team-strukturqualitaet
+  titel_skizze: 'SAPV-Team-Strukturqualität (Palliativ-Care-Fachweiterbildung, Arzt-Pflege-Team, 24/7)'
+  kategorie: personalqualifikation
+  quelle_knapp: 'SAPV-RL G-BA, SGB V § 37b'
+  quelle_link: 'https://www.g-ba.de/richtlinien/64/'
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: '160h Palliative-Care-Weiterbildung für alle Teamkräfte, Mindestteamgröße, 24/7 Rufbereitschaft, Kooperation Palliativ-Arzt.'
+  uebersehen_risiko: false
+- id_vorschlag: expertenstandard-chronische-wunden-dnqp
+  titel_skizze: Expertenstandard Pflege von Menschen mit chronischen Wunden
+  kategorie: qualitaetsmanagement
+  quelle_knapp: DNQP/§113a SGB XI
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Ulcus cruris, Dekubitus, DFS; Wunddokumentation, Wundexpertise (ICW/DGfW-Zertifikate als faktischer Standard); MD prüft Wundverlauf intensiv'
+  uebersehen_risiko: false
+- id_vorschlag: ausland-pflegekraefte-aufenthalt-arbeitserlaubnis
+  titel_skizze: 'Aufenthalts- und Arbeitserlaubnis ausländischer Pflegekräfte (§ 19c AufenthG, BeschV)'
+  kategorie: verwaltung
+  quelle_knapp: 'AufenthG § 19c, BeschV'
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Arbeitgeber muss gültigen Aufenthaltstitel + Arbeitserlaubnis dokumentieren und Verlängerung tracken. Bei Verstoß SchwarzArbG-Risiko + Bußgeld.
+  uebersehen_risiko: true
+- id_vorschlag: pflege-wg-landesheimrecht-wtg
+  titel_skizze: Landesheimrecht (WTG NRW etc.) für Pflege-WGs — Anzeigepflicht und Prüfung
+  kategorie: verwaltung
+  quelle_knapp: 'Landesheimgesetze (WTG NRW, HmbWBG, BayPfleWoqG, WTPG BW)'
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 4
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Je nach Land Anzeige bei Heimaufsicht, regelmäßige Begehungen, Mindeststandards. Inhalte unterscheiden sich stark zwischen Ländern.'
+  uebersehen_risiko: true
+- id_vorschlag: verhinderungspflege-abrechnung-39
+  titel_skizze: 'Spezifika Abrechnung Verhinderungspflege (§ 39 SGB XI) — Stundensatz, Anrechnung KZP-Budget'
+  kategorie: verwaltung
+  quelle_knapp: 'SGB XI § 39, § 42'
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_11/__39.html'
+  status: vermutet
+  tier: B
+  prioritaet: p0
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: '6-Monats-Vorpflege-Voraussetzung, Übertragung KZP-Budget, ab PG 4 Hochrechnung Tag — Abrechnungsbetrug-Risiko bei Falschem Vorgehen.'
+  uebersehen_risiko: true
+- id_vorschlag: arbeitsunfall-meldung
+  titel_skizze: 'Arbeitsunfall an BGW melden (>3 AU-Tage)'
+  kategorie: arbeitsschutz
+  quelle_knapp: SGB VII §193 + DGUV V1 §13
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_7/__193.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: dguv-arbeitsunfall-anzeige-3tage
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Frist 3 Tage; Verbandbuch laufend führen (Aufbewahrung 5 Jahre).
+  uebersehen_risiko: false
+- id_vorschlag: arbschg-unterweisung-§12
+  titel_skizze: Jährliche dokumentierte Unterweisung aller Beschäftigten
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbSchG §12
+  status: vermutet
+  prioritaet: p0
+  alias_of: dguv-v1-unterweisung-jaehrlich
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Vor Beschäftigungsaufnahme + mind. jährlich, themenbezogen (Hygiene, Hautschutz, Stichschutz, Heben/Tragen, Brandschutz). Doku-Pflicht.'
+  uebersehen_risiko: false
+- id_vorschlag: asig-bestellung-ba-sifa-§§2-5
+  titel_skizze: Bestellung Betriebsarzt und Fachkraft für Arbeitssicherheit
+  kategorie: arbeitsschutz
+  quelle_knapp: 'ASiG §§2,5 / DGUV-V 2'
+  status: vermutet
+  prioritaet: p0
+  alias_of: dguv-v2-betriebsaerztliche-betreuung
+  sanktionsrisiko: hoch
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Selbst bei 1 Mitarbeiter Pflicht. Unternehmermodell <50 MA möglich, aber meist nicht umgesetzt. BGW-Mitgliedschaft regelt Anlassbetreuung.'
+  uebersehen_risiko: true
+- id_vorschlag: biostoffv-gefaehrdungsbeurteilung-biostoffe
+  titel_skizze: Gefährdungsbeurteilung Biostoffe (Schutzstufe)
+  kategorie: arbeitsschutz
+  quelle_knapp: 'BioStoffV §4–§8, TRBA 250'
+  quelle_link: 'https://www.baua.de/DE/Angebote/Regelwerk/TRBA/TRBA-250.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: biostoffv-gefaehrdungsbeurteilung-pflege
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Eigene GB neben ArbSchG-GB. Stichverletzungsregelung (TRBA 250) verlangt sichere Instrumente. Häufig Mangel bei Prüfung.
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v2-betriebsarzt-sifa
+  titel_skizze: Betriebsarzt + Sifa bestellen (oder Unternehmermodell)
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V2
+  status: vermutet
+  prioritaet: p0
+  alias_of: dguv-v2-betriebsaerztliche-betreuung
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Pflicht ab 1 MA. BGW bietet "Kompetenzzentrum" / Unternehmermodell. Wird oft NICHT umgesetzt — Bußgeld bei BG-Prüfung möglich.'
+  uebersehen_risiko: true
+- id_vorschlag: erstunterweisung-arbeitsschutz
+  titel_skizze: Erstunterweisung Arbeitsschutz bei Einstellung
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbSchG §12 + DGUV V1 §4
+  quelle_link: 'https://www.gesetze-im-internet.de/arbschg/__12.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: dguv-v1-unterweisung-jaehrlich
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Vor erster Tätigkeit, dokumentiert mit Unterschrift; Wiederholung min. jährlich.'
+  uebersehen_risiko: false
+- id_vorschlag: gefaehrdungsbeurteilung-initial
+  titel_skizze: Initiale Gefährdungsbeurteilung erstellen (inkl. psychischer Belastung)
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbSchG §5/§6
+  quelle_link: 'https://www.gesetze-im-internet.de/arbschg/__5.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: arbschg-gefaehrdungsbeurteilung-§5
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Muss VOR Tätigkeitsaufnahme vorliegen; psychische Belastung wird oft vergessen; Dokumentation pflicht (§6).
+  uebersehen_risiko: true
+- id_vorschlag: rolle-betriebsarzt-bestellung-asig-§2
+  titel_skizze: Betriebsarzt bestellen
+  kategorie: arbeitsschutz
+  quelle_knapp: ASiG §2 / DGUV V2
+  status: vermutet
+  prioritaet: p0
+  alias_of: dguv-v2-betriebsaerztliche-betreuung
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Pflicht ab 1 Beschäftigtem; Einsatzzeiten gem. DGUV V2 Anlage 2 (Pflege = Gruppe II oder III, höherer Stundensatz). Pflichtuntersuchungen G42/Hauterkrankungen.'
+  uebersehen_risiko: false
+- id_vorschlag: rolle-fasi-bestellung-asig-§6
+  titel_skizze: Fachkraft für Arbeitssicherheit (FaSi) bestellen
+  kategorie: arbeitsschutz
+  quelle_knapp: ASiG §6 / DGUV V2
+  status: vermutet
+  prioritaet: p0
+  alias_of: dguv-v2-betriebsaerztliche-betreuung
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Bestellpflicht ab 1 Beschäftigtem (!), oft als externer Dienstleister. Bei <50 MA alternative bedarfsorientierte Betreuung (Unternehmermodell) möglich, aber NUR nach BGW-Anmeldung+Schulung.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-unterweisungspflicht-arbschg-§12
+  titel_skizze: Jährliche Sicherheitsunterweisung aller Mitarbeitenden durchführen
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbSchG §12 / DGUV V1 §4
+  status: vermutet
+  prioritaet: p0
+  alias_of: dguv-v1-unterweisung-jaehrlich
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Pflicht des Arbeitgebers (=Rolle), nicht delegierbar in der Letztverantwortung. Inhalte: PSA, Hygiene, Nadelstichverletzungen, Hautschutz, Wegeunfälle. Dokumentation Pflicht.'
+  uebersehen_risiko: false
+- id_vorschlag: unterweisung-wiederholung-jaehrlich
+  titel_skizze: Jährliche Unterweisung Arbeits-/Hygiene-/Brandschutz wiederholen
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V1 §4 + IfSG-Belehrung
+  quelle_link: 'https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1'
+  status: vermutet
+  prioritaet: p0
+  alias_of: dguv-v1-unterweisung-jaehrlich
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Themen-Kanon: Arbeitsschutz, Hygiene, Brandschutz, Datenschutz, Notfall, Heben/Tragen; Nachweispflicht mit Unterschrift.'
+  uebersehen_risiko: false
+- id_vorschlag: dsgvo-dsb-benennen
+  titel_skizze: Datenschutzbeauftragten benennen (Pflicht ab 20 MA bzw. bei sensiblen Daten)
+  kategorie: datenschutz
+  quelle_knapp: DSGVO Art. 37 + BDSG §38
+  status: vermutet
+  prioritaet: p0
+  alias_of: rolle-dsb-bestellung-art37-dsgvo
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Auslegungs-Streit ob "Kerntätigkeit Gesundheitsdaten" automatisch DSB-Pflicht auslöst (Art. 37 Abs. 1 lit. c) — herrschende Meinung: ja, ab erstem MA.'
+  uebersehen_risiko: true
+- id_vorschlag: dsgvo-verzeichnis-verarbeitungstaetigkeiten
+  titel_skizze: Verzeichnis Verarbeitungstätigkeiten (VVT) führen
+  kategorie: datenschutz
+  quelle_knapp: DSGVO Art. 30
+  quelle_link: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'
+  status: vermutet
+  prioritaet: p0
+  alias_of: dsgvo-vvt-art30
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Landes-DSB kann anlassbezogen prüfen. Bei Pflege fast immer Datenschutz-Folgenabschätzung nötig (Art. 35) wegen Gesundheitsdaten.
+  uebersehen_risiko: false
+- id_vorschlag: gesundheitsamt-hygieneplan-§36
+  titel_skizze: 'Hygieneplan nach §36 IfSG erstellen & aktuell halten'
+  kategorie: hygiene
+  quelle_knapp: IfSG §36 Abs. 1 Nr. 2
+  quelle_link: 'https://www.gesetze-im-internet.de/ifsg/__36.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: ifsg-hygieneplan-§36
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Strittig ob §36 ambulante Pflege voll erfasst — viele Dienste haben keinen formellen Hygieneplan. Gesundheitsamt kann anlassbezogen prüfen.
+  uebersehen_risiko: true
+- id_vorschlag: hygieneplan-initial
+  titel_skizze: Hygieneplan vor Aufnahme erstellen
+  kategorie: hygiene
+  quelle_knapp: IfSG §36 i.V.m. §23
+  quelle_link: 'https://www.gesetze-im-internet.de/ifsg/__36.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: ifsg-hygieneplan-§36
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: §36 IfSG nennt Pflegeeinrichtungen explizit; Gesundheitsamt kann Vorlage verlangen. Länder-Hygieneverordnungen ergänzen.
+  uebersehen_risiko: false
+- id_vorschlag: ifsg-hygieneplan-ambulant
+  titel_skizze: Einrichtungsbezogener Hygieneplan §36 IfSG
+  kategorie: hygiene
+  quelle_knapp: IfSG §36
+  quelle_link: 'https://www.gesetze-im-internet.de/ifsg/__36.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: ifsg-hygieneplan-§36
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: '§36 IfSG nennt explizit "ambulante Pflegedienste". Hygieneplan + Begehungsrecht durch Gesundheitsamt. KRINKO-Empfehlungen als Stand der Wissenschaft.'
+  uebersehen_risiko: false
+- id_vorschlag: sgbxi-qpr-pruefung-§114
+  titel_skizze: Regelmäßige Qualitätsprüfung durch MD/PKV-Prüfdienst
+  kategorie: md-qpr
+  quelle_knapp: SGB XI §114
+  status: vermutet
+  prioritaet: p0
+  alias_of: qpr-mdk-pruefung-anlasslos
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: Mindestens 1x/Jahr Regelprüfung; Anlass- und Wiederholungsprüfung möglich. Veröffentlichung Ergebnistransparenz. Quasi alle QM-Doku läuft hier zusammen.
+  uebersehen_risiko: false
+- id_vorschlag: bgb-§630f-dokumentationspflicht
+  titel_skizze: Pflegedokumentation als gesetzliche Pflicht
+  kategorie: patientenrechte
+  quelle_knapp: BGB §630f
+  status: vermutet
+  prioritaet: p0
+  alias_of: pflegedokumentation-vollstaendigkeit
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: Beweislastumkehr bei fehlender Doku. Aufbewahrung 10 Jahre. Gilt analog für pflegerische Behandlung (h.M.).
+  uebersehen_risiko: false
+- id_vorschlag: pflegedoku-laufend
+  titel_skizze: 'Pflegedokumentation pro Klient:in führen'
+  kategorie: patientenrechte
+  quelle_knapp: BGB §630f + SGB XI §113
+  quelle_link: 'https://www.gesetze-im-internet.de/bgb/__630f.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: pflegedokumentation-vollstaendigkeit
+  sanktionsrisiko: hoch
+  haeufigkeit: taeglich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Aufbewahrung 10 Jahre nach Behandlungsende; SIS / Strukturmodell als Standard erwartet.
+  uebersehen_risiko: false
+- id_vorschlag: verantwortliche-pflegefachkraft-pdl-qualifikation
+  titel_skizze: Qualifikationsnachweis verantwortliche Pflegefachkraft (PDL) — 460h-Weiterbildung + 2 Jahre Praxis
+  kategorie: personalqualifikation
+  quelle_knapp: §71 SGB XI + Landes-Rahmenverträge
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_11/__71.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: rolle-pdl-bestellung-§71-sgb-xi
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Stundenzahl der Weiterbildung variiert zwischen Bundesländern (460-720h). Vertretungsregelung der PDL (mind. stellvertretende PDL) ist eigenständige Pflicht.
+  uebersehen_risiko: false
+- id_vorschlag: expertenstandard-dekubitus
+  titel_skizze: Expertenstandard Dekubitusprophylaxe umsetzen
+  kategorie: qualitaetsmanagement
+  quelle_knapp: §113a SGB XI + DNQP
+  quelle_link: 'https://www.dnqp.de/'
+  status: vermutet
+  prioritaet: p0
+  alias_of: expertenstandard-dekubitusprophylaxe-dnqp
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: §113a macht DNQP-Standards rechtsverbindlich. MD prüft Umsetzung in Versorgungssituationen. Risikoassessment muss in SIS dokumentiert sein.
+  uebersehen_risiko: false
+- id_vorschlag: sgbxi-internes-qm-§113
+  titel_skizze: Einrichtungsinternes Qualitätsmanagement nach SGB XI
+  kategorie: qualitaetsmanagement
+  quelle_knapp: SGB XI §113 + Maßstäbe/Richtlinien
+  status: vermutet
+  prioritaet: p0
+  alias_of: internes-qm-system-113-sgbxi
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 4
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: QPR ambulant 2023 + Expertenstandards §113a. Grundlage für MD-Qualitätsprüfung — Kern des gesamten QM-Handbuchs.
+  uebersehen_risiko: false
+- id_vorschlag: dguv-bgw-mitgliedschaft-anmeldung
+  titel_skizze: Anmeldung beim Unfallversicherungsträger BGW binnen 1 Woche nach Gründung
+  kategorie: verwaltung
+  quelle_knapp: SGB VII §192 (über DGUV-Achse vermittelt)
+  status: vermutet
+  prioritaet: p0
+  alias_of: bgw-anmeldung-gruendung
+  sanktionsrisiko: hoch
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: Pflicht-Mitgliedschaft; Beitragsbemessung nach Entgeltsumme; Unterlassung führt zu Säumniszuschlägen.
+  uebersehen_risiko: false
+- id_vorschlag: versorgungsvertrag-sgbxi-72
+  titel_skizze: Versorgungsvertrag mit Pflegekassen abschließen
+  kategorie: verwaltung
+  quelle_knapp: SGB XI §72
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_11/__72.html'
+  status: vermutet
+  prioritaet: p0
+  alias_of: versorgungsvertrag-72-sgbxi
+  sanktionsrisiko: hoch
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Voraussetzung jeder Abrechnung mit Pflegekasse; Verfahren über Landesverbände, PDL-Nachweis erforderlich.'
+  uebersehen_risiko: false
+- id_vorschlag: gewaltschutzkonzept-bagfw
+  titel_skizze: Gewaltschutzkonzept (Prävention/Intervention) nach BAGFW/AWO-Empfehlung
+  kategorie: '?-gewaltschutz'
+  quelle_knapp: BAGFW/AWO-Rahmenkonzept
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Nicht direkt gesetzlich, aber MD fragt nach Gewaltschutzkonzept; Schnittstelle §37 Abs. 3 SGB XI Beratungseinsatz und Kinderschutz; oft komplett vergessen ambulant'
+  uebersehen_risiko: true
+- id_vorschlag: bhk-standards-kinderintensivpflege
+  titel_skizze: BHK-Standards Kinderintensivpflege/häusliche Kinderkrankenpflege
+  kategorie: '?-kinderpflege'
+  quelle_knapp: BHK e.V. Empfehlungen
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Spezialqualifikation Pädiatrie; Schnittstelle Sozialrecht §43c SGB V häusliche Kinderkrankenpflege; oft unterschätzt von Erwachsenen-Diensten, die Kinder mitversorgen'
+  uebersehen_risiko: true
+- id_vorschlag: mpbetreibv-bestandsverzeichnis-medproducte
+  titel_skizze: Bestandsverzeichnis aktiver Medizinprodukte + STK-Termine
+  kategorie: '?-medizinprodukte'
+  quelle_knapp: MPBetreibV §13
+  quelle_link: 'https://www.gesetze-im-internet.de/mpbetreibv/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Auch ambulante Dienste sind Betreiber wenn sie Geräte mitnehmen/einsetzen (Absauggerät, Blutdruck, BZ-Messer). Einweisung jeder Anwender Pflicht.'
+  uebersehen_risiko: true
+- id_vorschlag: mpbetreibv-einweisung-personal
+  titel_skizze: Einweisung in Medizinprodukte dokumentieren
+  kategorie: '?-medizinprodukte'
+  quelle_knapp: MPBetreibV §4 (Allgemeine Anforderungen)
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Jede Pflegekraft, die ein Gerät bedient, braucht dokumentierte Einweisung. Bei Vorkommnis (z.B. PEG-Pumpe-Fehler) prüft BfArM/Gesundheitsamt.'
+  uebersehen_risiko: true
+- id_vorschlag: mpbetreibv-medizinprodukte-buch
+  titel_skizze: Medizinprodukte-Bestandsverzeichnis + Bestandsbuch
+  kategorie: '?-medizinprodukte'
+  quelle_knapp: MPBetreibV §13/§14
+  quelle_link: 'https://www.gesetze-im-internet.de/mpbetreibv/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Pflegedienst betreibt Medizinprodukte (Blutdruckgerät, Infusionspumpen, Absauggeräte). Pflicht zu Bestandsverzeichnis und ggf. Bestandsbuch (Anlage 1 Geräte).'
+  uebersehen_risiko: true
+- id_vorschlag: wtg-wg-anzeigepflicht
+  titel_skizze: Anzeigepflicht ambulant betreute Wohngemeinschaft (§38a SGB XI)
+  kategorie: '?-wohngemeinschaft'
+  quelle_knapp: WTG/HeimG der Länder (landesrechtlich)
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 4
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Wenn Pflegedienst eine WG betreut: in fast allen Bundesländern Anzeige bei Heimaufsicht + ggf. Abgrenzung "selbstbestimmt" vs. "anbieterverantwortet". Bei "anbieterverantwortet" wie Heim behandelt. Falle für ambulante Dienste, die in WG-Segment expandieren.'
+  uebersehen_risiko: true
+- id_vorschlag: arbeitsmedizinische-vorsorge-einstellung
+  titel_skizze: Arbeitsmedizinische Pflichtvorsorge anbieten/veranlassen
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbMedVV §4 + Anhang Teil 2 Biostoffe
+  quelle_link: 'https://www.gesetze-im-internet.de/arbmedvv/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Pflichtvorsorge bei regelmäßigem Kontakt zu Körperflüssigkeiten (Hepatitis-B-Impfangebot etc.); Angebotsvorsorge sonst.
+  uebersehen_risiko: true
+- id_vorschlag: arbeitszeiterfassung-laufend
+  titel_skizze: Systematische Arbeitszeit-Erfassung aller Beschäftigten
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbZG §16 + BAG 1 ABR 22/21
+  quelle_link: 'https://www.gesetze-im-internet.de/arbzg/__16.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: taeglich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'BAG-Urteil 09/2022 verlangt System-Erfassung; Gesetzgebung in Arbeit, Pflicht gilt aber bereits.'
+  uebersehen_risiko: true
+- id_vorschlag: arbmedvv-vorsorge-pflicht-hepatitis-b
+  titel_skizze: Pflichtvorsorge Biostoffe (inkl. Hepatitis-B-Impfangebot)
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbMedVV Anhang Teil 2
+  quelle_link: 'https://www.gesetze-im-internet.de/arbmedvv/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: alle-3-jahre
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Pflichtangebot Hepatitis-B-Impfung; Vorsorgekartei führen. Bei Stichverletzung Nachweis kritisch.
+  uebersehen_risiko: false
+- id_vorschlag: arbschg-arbeitszeit-dokumentation
+  titel_skizze: Arbeitszeit-Erfassung (BAG-Urteil 2022 / EuGH)
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbSchG §3 i.V.m. BAG 1 ABR 22/21
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Seit BAG-Urteil Pflicht zur objektiven Arbeitszeit-Erfassung. Pflege mit mobiler Arbeit schwierig — Gewerbeaufsicht/Zoll prüft.
+  uebersehen_risiko: true
+- id_vorschlag: dguv-bk-verdachtsanzeige
+  titel_skizze: 'Verdachtsanzeige Berufskrankheit (z.B. Hautekzem, MRSA, Rücken)'
+  kategorie: arbeitsschutz
+  quelle_knapp: BKV §202 SGB VII
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: Arbeitgeber UND Arzt anzeigepflichtig; in Pflege häufig BK 5101 (Hautkrankheiten) und BK 3101 (Infektionen).
+  uebersehen_risiko: true
+- id_vorschlag: dguv-i-207-006-hautschutzplan
+  titel_skizze: Hautschutzplan für Feuchtarbeit (Händedesinfektion) erstellen und aushängen
+  kategorie: arbeitsschutz
+  quelle_knapp: TRGS 401 i.V.m. DGUV Information 207-006
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Pflicht bei >2h/Tag Feuchtarbeit (in Pflege Standard); konkrete Produkte mit Hautschutz-/Hautpflegemittel benennen.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-mutterschutz-gefaehrdungsbeurteilung
+  titel_skizze: Mutterschutz-spezifische Gefährdungsbeurteilung schwangere Pflegekräfte
+  kategorie: arbeitsschutz
+  quelle_knapp: 'MuSchG §10 (Schnittstelle, oft über BGW thematisiert)'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Eher MuSchG-Achse, aber BGW prüft mit; Beschäftigungsverbote bei Heben/Infektionsrisiko/Nachtdienst.'
+  uebersehen_risiko: false
+- id_vorschlag: dguv-v1-asa-sitzung-vierteljaehrlich
+  titel_skizze: Arbeitsschutzausschuss (ASA) vierteljährlich ab 21 Beschäftigten
+  kategorie: arbeitsschutz
+  quelle_knapp: ASiG §11 (über DGUV V1/V2 vermittelt)
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: '4x/Jahr Sitzung mit BA, FaSi, Sicherheitsbeauftragten, Betriebsrat, Unternehmer; Protokolle aufbewahren. Sehr häufig vergessen bei wachsenden Diensten >20 MA.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v1-massnahmen-aggression-uebergriffe
+  titel_skizze: 'Gefährdungsbeurteilung psychische Belastung & Gewaltprävention Klientenbesuche'
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V1 §3 i.V.m. ArbSchG §5
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Ambulant-spezifisch: Alleinarbeit in fremder Wohnung, Hund des Klienten, demenzbedingte Aggression — eigene GBU-Spalte erforderlich, BGW-Branchenhilfe vorhanden.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v1-pflichtenuebertragung-schriftlich
+  titel_skizze: Schriftliche Pflichtenübertragung Arbeitsschutz nach §13 ArbSchG / §13 DGUV V1
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V1 §13
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Inhaber:in haftet persönlich, wenn nicht schriftlich an PDL/Tourenleitung delegiert; klassischer Imposter-Test.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v1-psa-bereitstellung-pflege
+  titel_skizze: 'PSA bereitstellen und Tragen kontrollieren (Handschuhe, Schürzen, FFP2)'
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V1 §29-31
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Pflicht zur kostenfreien Bereitstellung UND Unterweisung in der Anwendung; Schnittstelle Hygiene. Auslegung CoV-2: FFP2-Bereitstellung weiterhin Standard?'
+  uebersehen_risiko: false
+- id_vorschlag: dguv-v1-sicherheitsbeauftragter-bestellung
+  titel_skizze: 'Bestellung Sicherheitsbeauftragte:r ab 21 Beschäftigten'
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V1 §20
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Wird in kleinen/mittleren Pflegediensten regelmäßig vergessen — eigene Rolle, nicht identisch mit Fachkraft Arbeitssicherheit; Bestellung schriftlich, Schulung BGW.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v3-pruefung-elektrische-geraete
+  titel_skizze: DGUV-V 3-Prüfung ortsveränderlicher elektrischer Betriebsmittel
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV-V 3 §5 + TRBS 1201
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Bürotechnik, Ladegeräte, Pflege-Hilfsmittel — Prüfung durch Elektrofachkraft. In ambulanter Pflege regelmäßig nicht dokumentiert.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v3-pruefung-ortsveraenderlich
+  titel_skizze: Wiederkehrende Prüfung ortsveränderlicher elektrischer Betriebsmittel
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V3 §5
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Bürogeräte, Ladegeräte, Telefonladegeräte — Prüfintervall je nach Nutzung 6 Monate bis 2 Jahre (Richtwert TRBS); Plakette + Prüfprotokoll. Frequenzen aus BGI/DGUV-Vorgaben ableiten.'
+  uebersehen_risiko: false
+- id_vorschlag: gefstoffv-verzeichnis-betriebsanweisung
+  titel_skizze: 'Gefahrstoffverzeichnis + Betriebsanweisungen (Desinfektion, Reinigung)'
+  kategorie: arbeitsschutz
+  quelle_knapp: 'GefStoffV §§6,14'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Sicherheitsdatenblätter aktuell halten, Substitutionsprüfung dokumentieren (z.B. parfümfreie Desinfektion). Betriebsanweisung in verständlicher Sprache.'
+  uebersehen_risiko: false
+- id_vorschlag: muschg-gbu-§10
+  titel_skizze: Mutterschutz-Gefährdungsbeurteilung für alle Arbeitsplätze
+  kategorie: arbeitsschutz
+  quelle_knapp: MuSchG §10
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Anlassunabhängig — für jeden Arbeitsplatz, an dem Frauen tätig sein KÖNNEN, vorab. In Pflege (>80% weiblich) faktisch flächendeckend. Mitteilungspflicht an Schwangere.'
+  uebersehen_risiko: true
+- id_vorschlag: muschg-gefaehrdungsbeurteilung-werdende-muetter
+  titel_skizze: Spezielle Gefährdungsbeurteilung werdende/stillende Mütter
+  kategorie: arbeitsschutz
+  quelle_knapp: MuSchG §10
+  quelle_link: 'https://www.gesetze-im-internet.de/muschg_2018/__10.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Pflege fast immer Tätigkeitsverbot bei Schwangerschaft wegen Infektionsrisiko (CMV, Hepatitis). Aufsichtsbehörde (Gewerbeaufsicht) kann Sanktionen verhängen.'
+  uebersehen_risiko: true
+- id_vorschlag: nadelstichverletzung-protokoll
+  titel_skizze: Nadelstich-/Schnittverletzung dokumentieren + D-Arzt
+  kategorie: arbeitsschutz
+  quelle_knapp: TRBA 250 + ArbMedVV
+  quelle_link: 'https://www.baua.de/DE/Angebote/Regelwerk/TRBA/TRBA-250.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Eigene Prozeduren-SOP empfohlen; HIV/HBV/HCV-Sero-Status-Doku; oft kein Vorgehensplan im Dienst hinterlegt.
+  uebersehen_risiko: true
+- id_vorschlag: rolle-sicherheitsbeauftragte-dguv-v1-§20
+  titel_skizze: 'Sicherheitsbeauftragte:n bestellen (ab 20 Beschäftigte)'
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V1 §20
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Verwechslungsgefahr mit FaSi! Sicherheitsbeauftragte sind ehrenamtliche Beschäftigte, keine Fachkräfte. Ab 21 Beschäftigten Pflicht. Schulung via BGW.'
+  uebersehen_risiko: true
+- id_vorschlag: sgbix-bem-§167
+  titel_skizze: Betriebliches Eingliederungsmanagement (BEM) ab 6 Wochen AU
+  kategorie: arbeitsschutz
+  quelle_knapp: SGB IX §167 Abs. 2
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: Pflicht für jeden Betrieb (auch <10 MA). Fehlendes BEM = krankheitsbedingte Kündigung praktisch unmöglich. In Pflege bei hoher AU-Quote zentral.
+  uebersehen_risiko: true
+- id_vorschlag: arzneimittel-richten-stellen
+  titel_skizze: Medikamentenstellen / -richten Delegationsfähigkeit
+  kategorie: arzneimittel
+  quelle_knapp: PflBG §4 + Heilkundeübertragungs-RL
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Wer darf was: Pflegefachkraft vs. Pflegehilfskraft. Bei Stellen für mehrere Tage Voraus: Haftungsrisiko. Vier-Augen-Prinzip diskutiert, nicht überall Pflicht.'
+  uebersehen_risiko: true
+- id_vorschlag: btm-dokumentation-haeuslich
+  titel_skizze: Dokumentation BtM-Verabreichung in häuslicher Pflege
+  kategorie: arzneimittel
+  quelle_knapp: BtMG + BtMVV §13
+  quelle_link: 'https://www.gesetze-im-internet.de/btmvv_1998/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'BtM gehört dem Patienten, nicht dem Dienst — Aufbewahrung in der Häuslichkeit. ABER: Verabreichung muss lückenlos dokumentiert sein (Restmenge, Rückgabe an Apotheke/Angehörige). Spannungsfeld bei kognitiv eingeschränkten Klienten.'
+  uebersehen_risiko: true
+- id_vorschlag: btm-dokumentation-laufend
+  titel_skizze: BtM-Dokumentation bei Verabreichung von Betäubungsmitteln
+  kategorie: arzneimittel
+  quelle_knapp: BtMVV §13
+  quelle_link: 'https://www.gesetze-im-internet.de/btmvv_1998/__13.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Nur bei Stellen/Verabreichen — wer nur reicht, ist nicht Betreiber; trotzdem oft Dokumentationsvereinbarung mit Arzt nötig.'
+  uebersehen_risiko: true
+- id_vorschlag: arbstaettv-asr-a22-brandschutz
+  titel_skizze: Brandschutzorganisation Bürostandort (Brandschutzhelfer ASR A2.2)
+  kategorie: brandschutz
+  quelle_knapp: ArbStättV §3a + ASR A2.2
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Mind. 5% MA als Brandschutzhelfer ausgebildet; Flucht- und Rettungsplan ggf. Pflicht; Feuerlöscher prüfen alle 2 Jahre. Landesbauordnung kann verschärfen.'
+  uebersehen_risiko: false
+- id_vorschlag: dguv-i-205-023-brandschutzhelfer-quote
+  titel_skizze: 'Mind. 5% Brandschutzhelfer ausbilden (Bürostandort)'
+  kategorie: brandschutz
+  quelle_knapp: DGUV Information 205-023 i.V.m. ASR A2.2
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Auffrischung alle 3–5 Jahre empfohlen; Pflegedienste fokussieren auf Klientenwohnung, vergessen eigenen Bürostandort.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-brandschutzhelfer-asr-a2-2
+  titel_skizze: 'Brandschutzhelfer ausbilden (5% der Beschäftigten)'
+  kategorie: brandschutz
+  quelle_knapp: ASR A2.2
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Mind. 5% der Beschäftigten je Standort als Brandschutzhelfer ausgebildet (theoretisch + praktisch mit Feuerlöscher). Auffrischung 3–5 Jahre. Auch für reines Bürogebäude des Pflegedienstes Pflicht.'
+  uebersehen_risiko: true
+- id_vorschlag: bdsg-bestellung-dsb-§38
+  titel_skizze: Bestellung Datenschutzbeauftragter
+  kategorie: datenschutz
+  quelle_knapp: BDSG §38
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: Pflicht bei ≥20 Personen automatisierter Verarbeitung ODER bei umfangreicher Verarbeitung von Gesundheitsdaten (Art.37 DSGVO) — bei Pflege oft schon ab 1. Mitarbeiter argumentierbar.
+  uebersehen_risiko: true
+- id_vorschlag: datenpanne-meldung
+  titel_skizze: Datenschutzvorfall an LfD melden binnen 72h
+  kategorie: datenschutz
+  quelle_knapp: DSGVO Art. 33/34
+  quelle_link: 'https://dsgvo-gesetz.de/art-33-dsgvo/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Klassiker: verlorenes Handy mit Tourenplan, Mail an falschen Verteiler; viele Dienste haben kein internes Eskalations-SOP.'
+  uebersehen_risiko: true
+- id_vorschlag: datenschutz-verpflichtung-einstellung
+  titel_skizze: Verpflichtung auf Vertraulichkeit/Datengeheimnis bei Einstellung
+  kategorie: datenschutz
+  quelle_knapp: 'DSGVO Art. 28/29, BDSG §53'
+  quelle_link: 'https://dsgvo-gesetz.de/bdsg/53-bdsg/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Zusätzlich Verpflichtung auf Schweigepflicht §203 StGB — wird oft mit pauschaler AV-Klausel erschlagen statt separat unterschrieben.
+  uebersehen_risiko: true
+- id_vorschlag: dsgvo-art9-einwilligung-gesundheitsdaten
+  titel_skizze: Rechtsgrundlage Verarbeitung Gesundheitsdaten
+  kategorie: datenschutz
+  quelle_knapp: DSGVO Art. 9 Abs. 2 lit. h
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: Verarbeitung primär auf lit. h (Gesundheitsversorgung) + Schweigepflicht §203 StGB. Einwilligung oft fälschlich genutzt.
+  uebersehen_risiko: true
+- id_vorschlag: dsgvo-dsfa-pflegedokumentation
+  titel_skizze: Datenschutz-Folgenabschätzung (DSFA) für Pflegedokumentations-System
+  kategorie: datenschutz
+  quelle_knapp: DSGVO Art. 35
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 4
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Wird quasi nie gemacht. Liste Aufsichtsbehörden ("Muss-Liste") enthält Gesundheits-Großverarbeitung. Aufsichtsbehörden-Killer-Frage.'
+  uebersehen_risiko: true
+- id_vorschlag: dsgvo-meldung-datenpanne-art33
+  titel_skizze: Meldung Datenschutzverletzung innerhalb 72h
+  kategorie: datenschutz
+  quelle_knapp: DSGVO Art. 33/34
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Verlorenes Pflegetablet/Smartphone, Pflegedoku-Mappe im Auto gestohlen = meldepflichtig. Brauchen vorbereiteten Notfallprozess.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v1-erste-hilfe-organisation
+  titel_skizze: Ersthelfer-Quote + Erste-Hilfe-Material
+  kategorie: erste-hilfe
+  quelle_knapp: 'DGUV V1 §26 ff., ASR A4.3'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: alle-2-jahre
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: '10% Ersthelfer im Büro — bei mobiler Pflege oft vernachlässigt da "alle sind ja Pflegekräfte". Aber Bürokräfte/Hauswirtschaft separat zu zählen.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v1-ersthelfer-fortbildung-2j
+  titel_skizze: Fortbildung Ersthelfer alle 2 Jahre
+  kategorie: erste-hilfe
+  quelle_knapp: DGUV V1 §26 i.V.m. DGUV-Grundsatz 304-001
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: alle-2-jahre
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: Ohne Auffrischung verlieren Ersthelfer ihren Status — Quote kippt unbemerkt.
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v1-ersthelfer-§26
+  titel_skizze: 'Ausgebildete Ersthelfer im Betrieb (1 bei 2–20 MA, 10% darüber)'
+  kategorie: erste-hilfe
+  quelle_knapp: DGUV-V 1 §26 + ASR A4.3
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: alle-2-jahre
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Auffrischung alle 2 Jahre, BG übernimmt Kosten. Verbandkasten DIN 13157, Verbandbuch — auch in Touren-Fahrzeugen!'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v1-verbandbuch-fuehren
+  titel_skizze: Verbandbuch führen und 5 Jahre aufbewahren
+  kategorie: erste-hilfe
+  quelle_knapp: DGUV V1 §24 i.V.m. DGUV Information 204-021
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Jede Bagatellverletzung dokumentieren — wichtig für spätere Anerkennung als Arbeitsunfall (z.B. Nadelstich, der erst nach Monaten Hepatitis zeigt). Datenschutz: nicht offen zugänglich.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-ersthelfer-quote-dguv-v1-§26
+  titel_skizze: Ersthelfer-Quote sicherstellen + Ausbildung
+  kategorie: erste-hilfe
+  quelle_knapp: DGUV V1 §26
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: alle-2-jahre
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Mind. 5% (Verwaltung/Handel) bzw. 10% (sonstige Betriebe) der anwesenden Beschäftigten als Ersthelfer; Auffrischung alle 2 Jahre (BGW-anerkannte Stelle). Pflegekräfte gelten NICHT automatisch als Ersthelfer im arbeitsrechtlichen Sinne — wichtige Falle!'
+  uebersehen_risiko: true
+- id_vorschlag: hygiene-empfehlungen-rki-fachverband
+  titel_skizze: RKI-/KRINKO-Empfehlungen ambulante Pflege als faktischer Hygiene-Standard
+  kategorie: hygiene
+  quelle_knapp: RKI/KRINKO + Verbandsumsetzung
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Verbände (bpa, ABVP) bieten Hygieneplan-Muster gemäß KRINKO; faktischer Maßstab bei Gesundheitsamt-Prüfung; auch wenn TRBA 250 primär ArbSchG'
+  uebersehen_risiko: false
+- id_vorschlag: ifsg-meldepflicht-§6
+  titel_skizze: Meldepflichten nach §6 IfSG (Infektionskrankheiten)
+  kategorie: hygiene
+  quelle_knapp: IfSG §6/§8
+  quelle_link: 'https://www.gesetze-im-internet.de/ifsg/__6.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'PDL ist meldepflichtige Person — Norovirus, MRSA, TBC bei Klienten muss gemeldet werden. Praxis: oft nur Hausarzt informiert.'
+  uebersehen_risiko: true
+- id_vorschlag: ifsg-meldepflicht-§§6-8
+  titel_skizze: Melde- und Anzeigepflichten bei meldepflichtigen Erkrankungen
+  kategorie: hygiene
+  quelle_knapp: 'IfSG §§6,7,8'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Für ambulante Pflege primär §8 — Leitung muss bei Verdacht Meldung an Gesundheitsamt veranlassen. Wird oft als "Arzt-Aufgabe" gesehen, ist es aber nicht ausschließlich.'
+  uebersehen_risiko: true
+- id_vorschlag: ifsg-meldepflichten-pflege
+  titel_skizze: 'Meldepflichten nach §6/§7 IfSG (Norovirus, MRSA, etc.)'
+  kategorie: hygiene
+  quelle_knapp: 'IfSG §6, §7'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Häufungen meldepflichtiger Erkrankungen müssen ans Gesundheitsamt — auch Verdachtsfälle. Oft Unklarheit wer (Arzt vs. Pflege) meldet.
+  uebersehen_risiko: true
+- id_vorschlag: ifsg-meldung-vorfall
+  titel_skizze: Meldung an Gesundheitsamt bei meldepflichtiger Infektion
+  kategorie: hygiene
+  quelle_knapp: IfSG §6/§8
+  quelle_link: 'https://www.gesetze-im-internet.de/ifsg/__6.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Pflegedienst meldepflichtig (§8), unverzüglich/24h; Liste der Krankheiten muss im Dienst bekannt sein.'
+  uebersehen_risiko: true
+- id_vorschlag: medizinprodukte-aufbereitung-empfehlung
+  titel_skizze: Aufbereitung Medizinprodukte (KRINKO/BfArM) - Verbands-Umsetzungshilfen
+  kategorie: hygiene
+  quelle_knapp: KRINKO-BfArM-Empfehlung 2012
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Trotz primär gesetzlicher Quelle: Verbände bieten ambulant-taugliche Auslegung; Unterscheidung Einmal- vs. Mehrweg-Produkte oft unklar'
+  uebersehen_risiko: true
+- id_vorschlag: rki-haendehygiene-empfehlung
+  titel_skizze: KRINKO-Empfehlung Händehygiene umsetzen
+  kategorie: hygiene
+  quelle_knapp: RKI/KRINKO Empfehlung Händehygiene 2016
+  quelle_link: 'https://www.rki.de'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Vermutungswirkung nach §23 IfSG — wer abweicht muss begründen. MD prüft im Rahmen QPR mit.
+  uebersehen_risiko: false
+- id_vorschlag: rolle-hygienebeauftragte-pflegefachkraft
+  titel_skizze: Hygienebeauftragte Pflegefachkraft benennen
+  kategorie: hygiene
+  quelle_knapp: KRINKO/RKI + Landesheimgesetze
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: In ambulanter Pflege oft unklar geregelt; viele Länder fordern Hygienebeauftragte auch ambulant. Schulung 40h+ üblich; Auslegung uneinheitlich.
+  uebersehen_risiko: true
+- id_vorschlag: tagespflege-lebensmittelhygiene-haccp
+  titel_skizze: HACCP-Konzept und Personalbelehrung § 43 IfSG für Tagespflege-Küche
+  kategorie: hygiene
+  quelle_knapp: 'LMHV, VO (EG) 852/2004, IfSG § 43'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [tagespflege]
+  achse: sonderfaelle
+  hinweis: 'Wer Mahlzeiten anbietet, gilt lebensmittelrechtlich als Lebensmittelunternehmer — Belehrung Gesundheitsamt, Schulung, Temperaturdoku.'
+  uebersehen_risiko: true
+- id_vorschlag: mpbetreibv-bestandsverzeichnis-§13
+  titel_skizze: Bestandsverzeichnis aktiver Medizinprodukte
+  kategorie: md-qpr
+  quelle_knapp: MPBetreibV §13
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Auch für ausgeliehene/beim Patienten befindliche aktive MP, sofern Pflegedienst Betreiber ist (z.B. Absauggerät, Infusionspumpe). Häufig nur "Patienteneigentum" abgewunken — falsch wenn vom Dienst gestellt.'
+  uebersehen_risiko: true
+- id_vorschlag: mpbetreibv-einweisung-§4
+  titel_skizze: Einweisung in Medizinprodukte vor erster Anwendung
+  kategorie: md-qpr
+  quelle_knapp: MPBetreibV §4
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: Mitarbeiterbezogen + dokumentationspflichtig. Bei neuer MA → Nachweis aller eingesetzten MP-Typen erforderlich.
+  uebersehen_risiko: true
+- id_vorschlag: mpbetreibv-stk-mtk-§11
+  titel_skizze: Sicherheits-/messtechnische Kontrollen (STK/MTK)
+  kategorie: md-qpr
+  quelle_knapp: 'MPBetreibV §§11,14'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Anlage 1 (STK) + Anlage 2 (MTK) MPBetreibV — z.B. Blutdruckmessgeräte MTK 2 Jahre. Auch für nicht-aktive Messgeräte!'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-mp-beauftragte-mpbetreibv
+  titel_skizze: 'Beauftragte:r für Medizinproduktesicherheit (BfMS) bestellen'
+  kategorie: md-qpr
+  quelle_knapp: MPBetreibV §6
+  quelle_link: 'https://www.gesetze-im-internet.de/mpbetreibv/__6.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Pflicht für "Gesundheitseinrichtungen" — ob ambulante Pflege darunterfällt, juristisch teils umstritten, aber MD prüft das. Aufgabe: Kommunikation mit BfArM bei Vorkommnissen, Rückrufverwaltung.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-mp-einweisung-§4-mpbetreibv
+  titel_skizze: Einweisung in aktive Medizinprodukte durchführen + dokumentieren
+  kategorie: md-qpr
+  quelle_knapp: MPBetreibV §4
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Jede:r Anwender:in muss in jedes aktive MP (Pumpen, Absauggeräte, Beatmung) durch eingewiesene Person eingewiesen und im Medizinproduktebuch dokumentiert werden. MD-Prüfthema.'
+  uebersehen_risiko: false
+- id_vorschlag: aki-beatmungsentwoehnung-potenzialerhebung
+  titel_skizze: Pflicht zur Erhebung des Beatmungsentwöhnungs-Potenzials (Weaning-Potenzial)
+  kategorie: patientenrechte
+  quelle_knapp: 'SGB V § 37c, IntensivpflegeRL'
+  quelle_link: 'https://www.g-ba.de/richtlinien/119/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Vor und während AKI muss qualifizierter Arzt Weaning-Potenzial dokumentieren — Pflegedienst muss dies sicherstellen/einfordern. Patientenrechte-Kernthema der Reform.
+  uebersehen_risiko: true
+- id_vorschlag: aki-wohnformpruefung
+  titel_skizze: Geeignetheits-Prüfung der Wohnform (eigene Häuslichkeit vs. WG vs. Einrichtung) für AKI
+  kategorie: patientenrechte
+  quelle_knapp: 'SGB V § 37c, IntensivpflegeRL'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Pflegedienst muss Erreichbarkeit Notarzt, Stromversorgung, Hygiene-Eignung dokumentieren — neue Pflicht aus AKI-RL.'
+  uebersehen_risiko: true
+- id_vorschlag: bgb-§630e-aufklaerung-einwilligung
+  titel_skizze: Aufklärung und Einwilligung vor Maßnahmen
+  kategorie: patientenrechte
+  quelle_knapp: 'BGB §§630d,e'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: Pflegevertrag + Einwilligung Datenverarbeitung + Einwilligung freiheitsentziehende Maßnahmen / Fixierung — gerade bei Demenz heikel.
+  uebersehen_risiko: true
+- id_vorschlag: freiheitsentziehende-massnahmen-fem
+  titel_skizze: 'Umgang mit freiheitsentziehenden Maßnahmen (Bettgitter, Gurt, Sedierung)'
+  kategorie: patientenrechte
+  quelle_knapp: BGB §1906 (Betreuungsrecht) + Strafrecht
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Auch ambulant relevant (Bettgitter bei Demenzpatient zu Hause). Richterliche Genehmigung erforderlich. Ohne = Freiheitsberaubung §239 StGB. Werdler Routine-Bettgitter wird oft naiv eingesetzt.
+  uebersehen_risiko: true
+- id_vorschlag: kostenvoranschlag-vor-leistungserbringung
+  titel_skizze: Kostenvoranschlag vor jeder Leistungsausweitung (Transparenzpflicht)
+  kategorie: patientenrechte
+  quelle_knapp: SGB XI §120 Abs.2
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Bei Erweiterung des Leistungspakets muss neuer KV ausgestellt werden. Wird oft nur bei Erstaufnahme gemacht — Folgeänderungen schriftlich oft vergessen.
+  uebersehen_risiko: true
+- id_vorschlag: pflegeberatung-37-3-sgbxi
+  titel_skizze: Beratungseinsatz nach §37 Abs.3 SGB XI bei Pflegegeld-Empfängern
+  kategorie: patientenrechte
+  quelle_knapp: SGB XI §37 Abs.3
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_11/__37.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Eigenständiges Geschäftsfeld — Pflegegeld-Empfänger PG2-3 halbjährlich, PG4-5 quartalsweise. Standardisierter Beratungsbogen, Meldung an Kasse. Wird oft mit Pflegekursen verwechselt.'
+  uebersehen_risiko: true
+- id_vorschlag: pflegedoku-aufbewahrung-nach-ende
+  titel_skizze: Pflegedoku 10 Jahre nach Versorgungsende aufbewahren
+  kategorie: patientenrechte
+  quelle_knapp: BGB §630f Abs. 3
+  quelle_link: 'https://www.gesetze-im-internet.de/bgb/__630f.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Trigger ist Versorgungsende — bei Tod, Krankenhausverlegung, Wechsel; danach 10 Jahre Lagerung + Lösch-/Vernichtungs-Protokoll.'
+  uebersehen_risiko: true
+- id_vorschlag: schweigepflichtsentbindung-dokumentiert
+  titel_skizze: 'Schriftliche Schweigepflichtsentbindung pro Adressat (Hausarzt, Angehörige, andere)'
+  kategorie: patientenrechte
+  quelle_knapp: StGB §203 + BGB
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Nicht "pauschale" Entbindung — pro Empfänger separat. Bei Angehörigen-Kommunikation regelmäßig schwach dokumentiert.'
+  uebersehen_risiko: true
+- id_vorschlag: stgb-§203-schweigepflicht
+  titel_skizze: Berufliche Schweigepflicht §203 StGB
+  kategorie: patientenrechte
+  quelle_knapp: StGB §203
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Gilt für Pflegefachkräfte explizit seit 2017. Auch Auftragsverarbeiter (IT) müssen verpflichtet werden — §203 Abs. 4!'
+  uebersehen_risiko: true
+- id_vorschlag: aki-24-7-pflegefachkraft-praesenz
+  titel_skizze: '24/7-Präsenz examinierter Pflegefachkraft bei 1:1-Versorgung'
+  kategorie: personalqualifikation
+  quelle_knapp: IntensivpflegeRL
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Keine Hilfskräfte bei beatmeten Patienten — Dienstplanrisiko und MD-Prüfthema.
+  uebersehen_risiko: false
+- id_vorschlag: aki-leitende-pflegefachkraft-qualifikation
+  titel_skizze: Spezielle Qualifikation der leitenden Pflegefachkraft AKI (Fachweiterbildung Intensiv/Anästhesie oder Pädiatrie + Berufserfahrung)
+  kategorie: personalqualifikation
+  quelle_knapp: IntensivpflegeRL G-BA § TBD
+  quelle_link: 'https://www.g-ba.de/richtlinien/119/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Konkrete Anforderungen aus IntensivpflegeRL — Fachweiterbildung + 2 Jahre Intensiverfahrung. Übergangsregelungen bis 2025/2026.
+  uebersehen_risiko: false
+- id_vorschlag: ausland-pflegekraefte-sprachnachweis-b2
+  titel_skizze: Sprachnachweis B2 (Pflegesprach-/Patientenkommunikationsnachweis) für ausländische Pflegekräfte
+  kategorie: personalqualifikation
+  quelle_knapp: 'Länder-Anerkennungsgesetze, telc B2 Pflege'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: B2 allgemein + teilweise Fachsprachprüfung Pflege — Länder unterscheiden. Ohne Nachweis keine Berufserlaubnis.
+  uebersehen_risiko: false
+- id_vorschlag: berufsordnung-pflege-kammer
+  titel_skizze: 'Berufsordnung Pflegekammer (Fortbildung, Berufsethik, Meldepflicht)'
+  kategorie: personalqualifikation
+  quelle_knapp: 'Landespflegekammer-Berufsordnung (NRW, ggf. BW)'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Nur in Bundesländern mit aktiver Kammer; Fortbildungspunkte-Nachweis-Pflicht; Mitgliedsbeitrag; in RLP/NS wieder abgeschafft, daher volatil'
+  uebersehen_risiko: true
+- id_vorschlag: dgsmp-pebem-personalbemessung
+  titel_skizze: PeBeM-Personalbemessung (Rothgang) und Verbandsumsetzung ambulant
+  kategorie: personalqualifikation
+  quelle_knapp: §113c SGB XI
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Primär stationär entwickelt, aber Verbände diskutieren ambulante Adaption; relevant für Personalplanung und Vergütungsverhandlungen'
+  uebersehen_risiko: true
+- id_vorschlag: fortbildungs-pflicht-verband
+  titel_skizze: Verbandsempfehlung 24h/Jahr Fortbildung Pflegefachkräfte
+  kategorie: personalqualifikation
+  quelle_knapp: bpa/ABVP/Pflegekammer
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Keine bundeseinheitliche gesetzliche Pflicht außerhalb Kammer-Ländern, aber faktischer Maßstab; MD fragt nach Fortbildungsnachweisen'
+  uebersehen_risiko: true
+- id_vorschlag: ifsg-masern-§20
+  titel_skizze: Nachweis Masernimmunität für ab 1971 Geborene
+  kategorie: personalqualifikation
+  quelle_knapp: IfSG §20 Abs. 9/10
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Seit 1.3.2020 — gilt auch für ambulante Pflege als "Einrichtung der medizinischen Versorgung". Doku + Meldung Gesundheitsamt bei fehlendem Nachweis.'
+  uebersehen_risiko: true
+- id_vorschlag: kinderkrankenpflege-fachweiterbildung-paediatrie
+  titel_skizze: Spezielle Qualifikation für ambulante Kinderkrankenpflege (Gesundheits- und Kinderkrankenpflege oder Pädiatrie-WB)
+  kategorie: personalqualifikation
+  quelle_knapp: '§ 132a SGB V Rahmenempfehlungen, IntensivpflegeRL'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Versorgung von Kindern erfordert ausgebildete Kinderkrankenpflegekräfte oder entsprechende Weiterbildung — Kostenträger fordern Nachweis.
+  uebersehen_risiko: false
+- id_vorschlag: kinderpflege-erweitertes-fuehrungszeugnis-72a
+  titel_skizze: Erweitertes Führungszeugnis nach § 72a SGB VIII für Mitarbeitende mit Kontakt zu Minderjährigen
+  kategorie: personalqualifikation
+  quelle_knapp: SGB VIII § 72a
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_8/__72a.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Nicht nur Jugendhilfe — auch Kinderkrankenpflegedienste haben Pflicht zur Einsicht und Dokumentation. Auslegungsfrage: gilt für ALLE oder nur bei "betraut mit Beaufsichtigung/Betreuung".'
+  uebersehen_risiko: true
+- id_vorschlag: masernschutz-nachweis-pflege
+  titel_skizze: Masern-Immunitätsnachweis Pflicht für Pflegepersonal
+  kategorie: personalqualifikation
+  quelle_knapp: IfSG §20 Abs.8
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Seit 2020 Pflicht; Tätigkeitsverbot bei fehlendem Nachweis. Bußgeld bis 2.500 EUR.
+  uebersehen_risiko: true
+- id_vorschlag: pdl-stellvertretung-dauerhaft
+  titel_skizze: Ständige Vertretungsregelung der verantwortlichen Pflegefachkraft
+  kategorie: personalqualifikation
+  quelle_knapp: Landesrahmenvertrag §75 SGB XI
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Bei Urlaub/Krankheit der PDL muss eine ebenfalls qualifizierte Vertretung benannt sein. Wird bei MD-Prüfung abgefragt; viele kleine Dienste vergessen die schriftliche Benennung.
+  uebersehen_risiko: true
+- id_vorschlag: pdl-vertretungsregelung
+  titel_skizze: PDL-Vertretungsregelung bei Wechsel/Ausfall
+  kategorie: personalqualifikation
+  quelle_knapp: SGB XI §71 + MuG
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_11/__71.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: PDL-Ausfall ohne Vertretung kann Versorgungsvertrag gefährden; Meldung an Pflegekasse bei Wechsel.
+  uebersehen_risiko: true
+- id_vorschlag: pflbg-berufsbezeichnung-erlaubnis
+  titel_skizze: Erlaubnis zur Führung der Berufsbezeichnung (alle examinierten MA)
+  kategorie: personalqualifikation
+  quelle_knapp: 'PflBG §1, §2'
+  quelle_link: 'https://www.gesetze-im-internet.de/pflbg/__1.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Bei ausländischen Abschlüssen oft schwierig — Anerkennung durch Regierungspräsidium. MD verlangt Nachweise im QPR-Audit.
+  uebersehen_risiko: false
+- id_vorschlag: pflbg-vorbehaltene-taetigkeiten-§4
+  titel_skizze: Beachtung vorbehaltener pflegerischer Tätigkeiten
+  kategorie: personalqualifikation
+  quelle_knapp: PflBG §4
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Erhebung Pflegebedarf, Organisation Pflegeprozess, Steuerung/Analyse Pflegequalität dürfen nur examinierte Pflegefachpersonen. Bei Delegation an Helfer Strafbarkeit denkbar.'
+  uebersehen_risiko: true
+- id_vorschlag: pflichtfortbildung-fachkraefte
+  titel_skizze: 'Pflichtfortbildungen Pflegefachkräfte (z.B. Hygiene, Reanimation, MPG, Brand)'
+  kategorie: personalqualifikation
+  quelle_knapp: §72 SGB XI + MuG + ArbSchG
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Stundenzahl variiert nach Landesrahmenvertrag (oft 24h/Jahr für Fachkräfte, weniger für Hilfskräfte). Themen-Pflichten (Hygiene jährlich, Reanimation 2-jährlich, etc.) müssen nachgewiesen sein.'
+  uebersehen_risiko: false
+- id_vorschlag: rolle-pdl-anwesenheit
+  titel_skizze: Mindestpräsenz der PDL im Dienst (Stunden/Woche)
+  kategorie: personalqualifikation
+  quelle_knapp: Landesrahmenverträge (§ TBD)
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: Manche Bundesländer fordern Mindeststunden präsenter PDL-Tätigkeit; bei mehreren Standorten ggf. eigene PDL je Standort. Auslegung uneinheitlich.
+  uebersehen_risiko: true
+- id_vorschlag: rolle-pdl-fortbildung
+  titel_skizze: Verpflichtende jährliche Fortbildung der PDL
+  kategorie: personalqualifikation
+  quelle_knapp: Landesrahmenverträge / MuG
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: Üblicherweise 24h/Jahr Leitungsfortbildung gefordert; MD prüft Nachweise. Konkretisierung je Bundesland.
+  uebersehen_risiko: false
+- id_vorschlag: rolle-praxisanleiter-pflbg-§4
+  titel_skizze: 'Praxisanleiter:in bestellen (bei Ausbildung von Pflegefachpersonen)'
+  kategorie: personalqualifikation
+  quelle_knapp: PflAPrV §4
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Wenn Dienst ausbildet: berufspädagogische Zusatzqualifikation 300h + 24h jährliche Fortbildung; mind. 10% der Ausbildungszeit als Praxisanleitung. Refinanzierung über Ausbildungsfonds.'
+  uebersehen_risiko: false
+- id_vorschlag: tourenplanung-personaleinsatz-fachkraftquote
+  titel_skizze: Fachkraftquote / Personaleinsatz nach Qualifikation pro Tour
+  kategorie: personalqualifikation
+  quelle_knapp: Landes-Rahmenverträge §75 SGB XI
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Behandlungspflege LG2 darf nur durch Fachkraft (oder delegiert nachweislich). Quote landesabhängig (oft 50%). MD prüft Tourenplan-Stichproben.'
+  uebersehen_risiko: false
+- id_vorschlag: beatmung-notfallplan-stromausfall
+  titel_skizze: 'Individueller Notfall-/Eskalationsplan (Stromausfall, Geräteausfall, Trachealkanülen-Notfall)'
+  kategorie: qualitaetsmanagement
+  quelle_knapp: 'IntensivpflegeRL, MPBetreibV'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Pro beatmetem Patienten Notfallkette + Ersatzgerät + Sauerstoffvorrat + Energieversorger-Meldung. MD prüft.
+  uebersehen_risiko: true
+- id_vorschlag: beschwerdemanagement-konzept-verband
+  titel_skizze: Schriftliches Beschwerdemanagement-Konzept (Verbandsempfehlung)
+  kategorie: qualitaetsmanagement
+  quelle_knapp: bpa/ABVP/Caritas QM-Handbücher
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: QPR fragt explizit nach Beschwerdemanagement; reine Beschwerde-Box reicht nicht; Verfahrensanweisung + Auswertung + Maßnahmen-Tracking gefordert
+  uebersehen_risiko: false
+- id_vorschlag: expertenstandard-erhaltung-mobilitaet-dnqp
+  titel_skizze: Expertenstandard Erhaltung und Förderung der Mobilität
+  kategorie: qualitaetsmanagement
+  quelle_knapp: DNQP/§113a SGB XI
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: Mobilitäts-Assessment; Brücke zu Sturzprophylaxe; im ambulanten Setting oft nur kursorisch dokumentiert
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-ernaehrung
+  titel_skizze: Expertenstandard Ernährungsmanagement zur Sicherung oraler Ernährung
+  kategorie: qualitaetsmanagement
+  quelle_knapp: §113a SGB XI + DNQP
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'BMI/Gewichtsverlauf-Dokumentation; in ambulanten Diensten oft schwach umgesetzt weil "Klient isst zu Hause".'
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-ernaehrungsmanagement-dnqp
+  titel_skizze: Expertenstandard Ernährungsmanagement zur Sicherung oraler Ernährung
+  kategorie: qualitaetsmanagement
+  quelle_knapp: DNQP/§113a SGB XI
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Mangelernährungs-Screening (z.B. MUST, MNA-SF) als Pflichtbestandteil; oft unterschätzt ambulant'
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-kontinenzfoerderung-dnqp
+  titel_skizze: Expertenstandard Förderung der Harnkontinenz
+  kategorie: qualitaetsmanagement
+  quelle_knapp: DNQP/§113a SGB XI
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Miktionsprotokoll, Kontinenzprofile; oft vermischt mit Inkontinenzversorgung-Verordnungsthema'
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-schmerz
+  titel_skizze: Expertenstandard Schmerzmanagement (akut + chronisch)
+  kategorie: qualitaetsmanagement
+  quelle_knapp: §113a SGB XI + DNQP
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Zwei separate Standards (akut/chronisch) — werden oft als einer behandelt.
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-schmerzmanagement-dnqp
+  titel_skizze: Expertenstandard Schmerzmanagement (akut/chronisch)
+  kategorie: qualitaetsmanagement
+  quelle_knapp: DNQP/§113a SGB XI
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Zwei separate Standards (akut + chronisch); Schmerzerfassung mit validierten Skalen (NRS, BESD); oft lückenhaft im ambulanten Setting'
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-sturz
+  titel_skizze: Expertenstandard Sturzprophylaxe umsetzen
+  kategorie: qualitaetsmanagement
+  quelle_knapp: §113a SGB XI + DNQP
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Wie Dekubitus rechtsverbindlich. Sturzprotokoll bei Ereignis Pflicht.
+  uebersehen_risiko: false
+- id_vorschlag: expertenstandard-wunde
+  titel_skizze: Expertenstandard Pflege von Menschen mit chronischen Wunden
+  kategorie: qualitaetsmanagement
+  quelle_knapp: §113a SGB XI + DNQP
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Wundexperte (ICW/WundDACH-Zertifikat) ist NICHT explizit Pflicht, aber faktisch erwartet bei Wundversorgungs-Schwerpunkt.'
+  uebersehen_risiko: false
+- id_vorschlag: kurzzeitpflege-uebergangsmanagement
+  titel_skizze: 'Überleitungsmanagement Krankenhaus → KZP → Häuslichkeit (§ 39c, § 42)'
+  kategorie: qualitaetsmanagement
+  quelle_knapp: 'SGB V § 39c, SGB XI § 42, § 7a'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Entlassmanagement-Vertrag, Beratung § 7a, Übernahme der Pflegeüberleitung — bei ambulanten Diensten mit angeschlossener KZP oft unklar.'
+  uebersehen_risiko: false
+- id_vorschlag: qm-internes-audit
+  titel_skizze: Internes QM-Audit / Management-Review jährlich
+  kategorie: qualitaetsmanagement
+  quelle_knapp: SGB XI §113 + MuG
+  quelle_link: 'https://www.gs-qsa-pflege.de/'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Wird in QPR-Prüfung erwartet; Form frei, aber Dokumentation muss da sein.'
+  uebersehen_risiko: false
+- id_vorschlag: rolle-qmb-benennung
+  titel_skizze: 'QM-Beauftragte:r benennen und schulen'
+  kategorie: qualitaetsmanagement
+  quelle_knapp: SGB XI §113 / MuG ambulant
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Keine explizite gesetzliche Bestellungspflicht, aber QPR/MuG erwarten klare QM-Verantwortung; in der Praxis Bestellungs-Schreiben + QMB-Ausbildung (z.B. 80h).'
+  uebersehen_risiko: true
+- id_vorschlag: tagespflege-bewegungs-und-beschaeftigungsangebot
+  titel_skizze: Verpflichtende soziale Betreuung und Beschäftigung in Tagespflege
+  kategorie: qualitaetsmanagement
+  quelle_knapp: 'SGB XI § 43b, Tagespflege-MuG'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [tagespflege]
+  achse: sonderfaelle
+  hinweis: 'Konzept, Dokumentation der Angebote, Personalstellen § 43b — eigener Prüfpunkt.'
+  uebersehen_risiko: false
+- id_vorschlag: tagespflege-mug-eigenstaendig
+  titel_skizze: Eigene Maßstäbe und Grundsätze für Tagespflege (Tagespflege-MuG) anwenden
+  kategorie: qualitaetsmanagement
+  quelle_knapp: 'SGB XI § 113, Tagespflege-MuG'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [tagespflege]
+  achse: sonderfaelle
+  hinweis: QPR-ambulant gilt NICHT für Tagespflege — eigener Prüfkatalog. Wird oft verwechselt.
+  uebersehen_risiko: true
+- id_vorschlag: abrechnung-302-sgbv-datentraegeraustausch
+  titel_skizze: Elektronischer Datenträgeraustausch §302 SGB V / §105 SGB XI
+  kategorie: verwaltung
+  quelle_knapp: 'SGB V §302, SGB XI §105'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: monatlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Verbindliche Formate (EDIFACT). IK-Nummer Voraussetzung. Datenschutz-relevant (Verarbeitung Gesundheitsdaten über Abrechnungszentren). Datensignatur-Pflicht ab 2024 ausgebaut.
+  uebersehen_risiko: false
+- id_vorschlag: aki-uebergangsfrist-rezertifizierung-2026
+  titel_skizze: Übergangsfrist AKI-Verträge — Bestandsfälle bis 30.10.2024/Ende 2026 (je nach Konstellation)
+  kategorie: verwaltung
+  quelle_knapp: 'IntensivpflegeRL, GKV-SV Rahmenempfehlung § 132l'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Bestandspatienten haben Schutzfristen, aber neue Anträge sofort nach AKI-RL. Wer Stichtag versäumt, verliert Abrechnungsgrundlage.'
+  uebersehen_risiko: true
+- id_vorschlag: aki-versorgungsvertrag-132l
+  titel_skizze: Eigener Versorgungsvertrag nach § 132l SGB V für außerklinische Intensivpflege
+  kategorie: verwaltung
+  quelle_knapp: SGB V § 132l
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_5/__132l.html'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Seit AKI-RL 2023 müssen AKI-Anbieter einen separaten Versorgungsvertrag nach § 132l SGB V abschließen — alter HKP-Vertrag reicht nicht. Stichtag/Übergangsfristen kritisch.
+  uebersehen_risiko: true
+- id_vorschlag: betreutes-wohnen-abgrenzung-heim
+  titel_skizze: Abgrenzung Betreutes Wohnen vs. stationäre Einrichtung (Servicevertrag-Trennung)
+  kategorie: verwaltung
+  quelle_knapp: 'Landesheimgesetze, BGB § 305 ff. (AGB-Recht)'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: Wenn Servicevertrag obligatorisch an Mietvertrag gekoppelt → kann als Heim umqualifiziert werden. Landesheimaufsicht prüft.
+  uebersehen_risiko: true
+- id_vorschlag: haftungsversicherung-betriebshaftpflicht-pflege
+  titel_skizze: Berufs-/Betriebshaftpflicht mit branchenspezifischer Deckung
+  kategorie: verwaltung
+  quelle_knapp: Landes-Rahmenverträge §75 SGB XI (faktisch Pflicht)
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Mindestdeckung in Landes-Rahmenverträgen vorgegeben (oft 5 Mio Personen-/2 Mio Sach). Standard-BHV deckt Behandlungspflege oft NICHT vollständig.
+  uebersehen_risiko: true
+- id_vorschlag: heimaufsicht-bei-pflege-wg
+  titel_skizze: Heimaufsichtspflicht bei Betreuung ambulant-betreuter Wohngemeinschaften
+  kategorie: verwaltung
+  quelle_knapp: 'WTPG / Landes-WTG (BW, BY, NRW, etc.)'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 4
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'STARK landesvariant. Pflege-WGs können bei zu enger personeller/räumlicher Verflechtung als "Einrichtung" eingestuft werden — dann gilt Heimrecht zusätzlich. Inhaber bekommen Heimaufsichts-Prüfung neben MD.'
+  uebersehen_risiko: true
+- id_vorschlag: mindestlohn-zoll-aufzeichnungspflicht
+  titel_skizze: Mindestlohn-Aufzeichnungspflicht (Pflegebranche §17 MiLoG)
+  kategorie: verwaltung
+  quelle_knapp: 'MiLoG §17, Pflegebranche namentlich'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Pflege explizit in §2a SchwarzArbG genannt — Zoll/FKS prüft. Arbeitszeit-Aufzeichnung tagesgenau, 2 Jahre aufbewahren. Bußgeld bis 30.000 €.'
+  uebersehen_risiko: false
+- id_vorschlag: pflegemindestlohn-pflegekommission
+  titel_skizze: Pflege-Mindestlöhne der Pflegekommission einhalten
+  kategorie: verwaltung
+  quelle_knapp: PflegeArbbV (jeweils aktuelle Fassung)
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Höher als allgemeiner Mindestlohn, jährliche Anpassung. Differenziert nach Qualifikation. Zoll prüft.'
+  uebersehen_risiko: false
+- id_vorschlag: pflegerische-leistungserbringung-leistungskomplexe
+  titel_skizze: Leistungserbringung nach Leistungskomplex-Systematik (Punktwert)
+  kategorie: verwaltung
+  quelle_knapp: Landes-Rahmenverträge §89 SGB XI
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Leistungskomplexe vs. Zeitvergütung — landesabhängig. Falschabrechnung kann strafrechtlich als Abrechnungsbetrug (§263 StGB) gewertet werden — DAS ist das große Damoklesschwert über jedem Dienst.
+  uebersehen_risiko: false
+- id_vorschlag: rolle-inhaber-traegerverantwortung
+  titel_skizze: Trägerverantwortung Inhaber/Geschäftsführer dokumentieren
+  kategorie: verwaltung
+  quelle_knapp: SGB XI §72 + AVPfleWoqG (BY) / vergleichbar
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Träger muss persönliche Zuverlässigkeit nachweisen (Führungszeugnis, ggf. wirtschaftliche Leistungsfähigkeit). Bei Trägerwechsel Anzeigepflicht bei Kassen + Heimaufsicht.'
+  uebersehen_risiko: false
+- id_vorschlag: sgbv-rahmenempfehlung-§132a
+  titel_skizze: Rahmenverträge §132a SGB V (Häusliche Krankenpflege)
+  kategorie: verwaltung
+  quelle_knapp: SGB V §132a
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Landesrahmenverträge GKV regeln Personalschlüssel, Qualifikation, Abrechnung HKP. Vertragsanforderungen sind faktisch Compliance-Pflichten.'
+  uebersehen_risiko: false
+- id_vorschlag: tagespflege-befoerderung-fahrdienst
+  titel_skizze: Beförderungsleistung Tagespflege — Pflichten und Vertragsgestaltung
+  kategorie: verwaltung
+  quelle_knapp: 'SGB XI § 41 Abs. 1, Rahmenvertrag § 75'
+  status: vermutet
+  prioritaet: p1
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [tagespflege]
+  achse: sonderfaelle
+  hinweis: 'Beförderung ist Teil der teilstationären Leistung — Sicherungspflicht, Rollstuhlsicherung, P-Schein-Frage (PBefG), Versicherung.'
+  uebersehen_risiko: false
+- id_vorschlag: ausland-pflegekraefte-unterkunft-anwerbung
+  titel_skizze: 'Faire Anwerbung und Wohnraumstandards (Gütesiegel "Faire Anwerbung Pflege Deutschland")'
+  kategorie: '?-ethik-compliance'
+  quelle_knapp: 'DEFA-Anwerbe-Richtlinie, WHO-Kodex'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Nicht rechtlich verbindlich, aber zunehmend Kostenträger- und Reputationsanforderung — Triple-Win, Gütesiegel.'
+  uebersehen_risiko: false
+- id_vorschlag: digab-empfehlung-1-zu-1-aki
+  titel_skizze: 'DIGAB-Empfehlungen außerklinische Beatmung (Personal, Hygiene, Notfall)'
+  kategorie: '?-intensivpflege'
+  quelle_knapp: DIGAB-Empfehlung 2017+
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: hoch
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Eng verzahnt mit G-BA AKI-Richtlinie; Pflegefachkraft mit Zusatzqualifikation Beatmung; Notfallmanagement Tracheostoma-Wechsel; bei AKI-Versorgung 1:1 zwingend'
+  uebersehen_risiko: false
+- id_vorschlag: mpbetreibv-vorkommnis-meldung-bfarm
+  titel_skizze: Vorkommnis-Meldung an BfArM
+  kategorie: '?-medizinprodukte'
+  quelle_knapp: 'MPBetreibV §3 (Anwender-Pflichten), MPDG §83'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Anwender muss schwerwiegendes Vorkommnis melden (z.B. fehlerhafte Insulinpumpe). Praktisch kaum bekannt im Pflegedienst-Alltag.
+  uebersehen_risiko: true
+- id_vorschlag: asa-sitzung-quartalsweise
+  titel_skizze: 'ASA-Sitzung (Arbeitsschutzausschuss) quartalsweise ab >20 MA'
+  kategorie: arbeitsschutz
+  quelle_knapp: ASiG §11
+  quelle_link: 'https://www.gesetze-im-internet.de/asig/__11.html'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: quartal
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Greift bei vielen Diensten still und leise (>20 Beschäftigte inkl. Teilzeit); Protokoll-Pflicht.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-i-250-010-eignungsuntersuchung-fahren
+  titel_skizze: Eignungsuntersuchung (ehem. G25) für Pflegekräfte mit Dienstwagen prüfen
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV Information 250-010
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Streng genommen nur "Eignungsuntersuchung" wenn arbeitsvertraglich oder gesetzlich (z.B. Fahrpersonalrecht) verlangt — Auslegung schwierig, oft mit Vorsorge verwechselt.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v3-pruefung-ortsfest
+  titel_skizze: Prüfung ortsfester elektrischer Anlagen (E-Anlage Bürostandort)
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V3 §5
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Oft Sache des Vermieters; vertraglich klären, sonst fällt Pflicht auf Pflegedienst zurück.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v70-uvv-fahrzeugpruefung-jaehrlich
+  titel_skizze: Jährliche UVV-Prüfung Dienstfahrzeuge durch Sachkundigen
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V70 §57
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Zusätzlich zur HU/AU; oft mit Werkstattbesuch kombiniert, aber Prüfbescheinigung separat ablegen. Vergessen bei Leasing-Flotten — Leasinggeber übernimmt das NICHT automatisch.'
+  uebersehen_risiko: true
+- id_vorschlag: e-check-dguv-v3
+  titel_skizze: Wiederkehrende Prüfung elektrischer Betriebsmittel (E-Check)
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V3
+  quelle_link: 'https://publikationen.dguv.de/regelwerk/dguv-vorschriften/9'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Auch im Büro/Sozialraum (Wasserkocher, Kaffeemaschine, Ladegeräte) — wird in Pflegediensten fast nie gemacht.'
+  uebersehen_risiko: true
+- id_vorschlag: medizinprodukt-vorkommnis
+  titel_skizze: Vorkommnis mit Medizinprodukt an BfArM melden
+  kategorie: arbeitsschutz
+  quelle_knapp: MPBetreibV §3 + MPAMIV
+  quelle_link: 'https://www.gesetze-im-internet.de/mpbetreibv/__3.html'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Z.B. Defekt Absauggerät, Sturz aus Pflegebett — oft als "klärt der Hersteller" abgetan, eigene Meldepflicht bleibt.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-13-arbschg-pflichtenuebertragung
+  titel_skizze: Schriftliche Pflichtenübertragung an leitende Mitarbeitende
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbSchG §13 Abs.2 / OWiG §9
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Wenn Inhaber Pflichten an PDL/QMB überträgt, MUSS dies schriftlich, konkret, mit Befugnissen geschehen — sonst keine Haftungsentlastung. Wird fast immer informell gemacht. Riesige Imposter-Falle.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-gefahrstoffbeauftragte-gefstoffv
+  titel_skizze: Verantwortliche Person für Gefahrstoffe (Desinfektionsmittel etc.)
+  kategorie: arbeitsschutz
+  quelle_knapp: GefStoffV §6
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Gefährdungsbeurteilung für Desinfektionsmittel/Reinigungsstoffe + Sicherheitsdatenblätter + Betriebsanweisungen — Aufgabe liegt bei Unternehmer, häufig delegiert an PDL/QMB ohne formale Bestellung.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-pruefungspflicht-elektrik-dguv-v3
+  titel_skizze: Verantwortliche Elektrofachkraft für DGUV V3-Prüfungen benennen
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V3
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Für ortsveränderliche Betriebsmittel im Büro (PCs, Kaffeemaschine) Prüfung durch Elektrofachkraft, i.d.R. extern beauftragt. Verantwortung verbleibt beim Unternehmer.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-schwangerschaft-mutterschutzbeauftragte
+  titel_skizze: Gefährdungsbeurteilung Mutterschutz pro Tätigkeit erstellen
+  kategorie: arbeitsschutz
+  quelle_knapp: MuSchG §10
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'ANLASSUNABHÄNGIG für jeden Arbeitsplatz vorab — nicht erst bei konkreter Schwangerschaft. In Pflege oft Beschäftigungsverbot (Infektionsrisiko, Heben) zu klären. Bußgelder bis 30k EUR.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-arzneimittel-verantwortung-btmvv
+  titel_skizze: Verantwortliche Person für Betäubungsmittel benennen
+  kategorie: arzneimittel
+  quelle_knapp: BtMVV §13
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: hoch
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: Bei Verwaltung/Lagerung von BtM (z.B. Schmerzpumpen) Verantwortliche Person + BtM-Nachweisbuch + sichere Aufbewahrung. Strafrechtlich relevant.
+  uebersehen_risiko: true
+- id_vorschlag: rolle-brandschutzbeauftragte-erforderlich
+  titel_skizze: 'Brandschutzbeauftragte:n bestellen (bei erhöhter Gefährdung)'
+  kategorie: brandschutz
+  quelle_knapp: DGUV Information 205-003 / Landesbauordnung
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: Für reinen ambulanten Dienst i.d.R. NICHT verpflichtend (anders als bei Heimen/Tagespflege); nur bei besonderer Gefährdungsbeurteilung. Klärung sinnvoll.
+  uebersehen_risiko: false
+- id_vorschlag: aufbewahrung-personalakte
+  titel_skizze: Aufbewahrungsfristen Personalakten nach Ausscheiden
+  kategorie: datenschutz
+  quelle_knapp: BDSG §26 + AO §147 + HGB §257
+  quelle_link: 'https://www.gesetze-im-internet.de/bdsg_2018/__26.html'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Differenziert nach Dokumenttyp (3 / 6 / 10 Jahre), DSGVO-Löschpflicht für nicht-aufbewahrungspflichtige Teile; oft pauschal "alles 10 Jahre" = DSGVO-Verstoß.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v1-verbandmaterial-vorhalten
+  titel_skizze: Verbandmaterial (DIN 13157/13169) vorhalten und prüfen
+  kategorie: erste-hilfe
+  quelle_knapp: DGUV V1 §25
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: Auch in Dienstfahrzeugen und am Bürostandort; Verfallsdaten prüfen.
+  uebersehen_risiko: false
+- id_vorschlag: erste-hilfe-ausbildung-periodisch
+  titel_skizze: Ersthelfer-Ausbildung und Auffrischung alle 2 Jahre
+  kategorie: erste-hilfe
+  quelle_knapp: DGUV V1 §26
+  quelle_link: 'https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Mindestquote 5% (Verwaltung) bzw. 10% (sonst); in Pflegeteam oft als "alle sind Pflegekräfte = reicht" abgetan — stimmt formal nicht.'
+  uebersehen_risiko: true
+- id_vorschlag: hygiene-begehung-intern
+  titel_skizze: Interne Hygiene-Begehung nach Hygieneplan
+  kategorie: hygiene
+  quelle_knapp: IfSG §23 + Länder-Hygiene-VO
+  quelle_link: manuell suchen
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: 'Länderhygieneverordnungen variieren (z.B. MedHygVO BW, HygVO NRW); ambulant oft schwächer als stationär, aber nicht 0.'
+  uebersehen_risiko: true
+- id_vorschlag: ifsg-belehrung-§43
+  titel_skizze: 'Belehrung nach §43 IfSG bei Tätigkeiten mit Lebensmitteln (Hauswirtschaft, Essen anreichen)'
+  kategorie: hygiene
+  quelle_knapp: IfSG §43
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Bei Hauswirtschaftsleistungen mit Speisenzubereitung — Erstbelehrung Gesundheitsamt + jährliche Folgebelehrung durch AG. Wird in der Pflege häufig vergessen, weil "wir kochen ja nicht".'
+  uebersehen_risiko: true
+- id_vorschlag: kuechenpflege-haccp-tagespflege
+  titel_skizze: HACCP/Temperaturdokumentation Speisenausgabe Tagespflege
+  kategorie: hygiene
+  quelle_knapp: 'VO (EG) 852/2004, LMHV'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [tagespflege]
+  achse: sonderfaelle
+  hinweis: 'Auch bei Cook&Chill / Lieferung müssen Endausgabe-Temperaturen, Reinigung, Schädlingsmonitoring dokumentiert werden.'
+  uebersehen_risiko: false
+- id_vorschlag: kinderpflege-schutzkonzept-kinderschutz
+  titel_skizze: Schutzkonzept gegen Kindeswohlgefährdung (§ 8a SGB VIII analog / Selbstverpflichtung)
+  kategorie: patientenrechte
+  quelle_knapp: SGB VIII § 8a (analog)
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Bei pflegerischer Betreuung Minderjähriger zunehmend gefordert — Verfahren bei Verdacht auf Gefährdung, insoweit erfahrene Fachkraft.'
+  uebersehen_risiko: true
+- id_vorschlag: schluesselgewalt-und-bargeldverwaltung-klient
+  titel_skizze: Umgang mit Schlüsseln und Bargeld/Wertgegenständen der Klienten
+  kategorie: patientenrechte
+  quelle_knapp: MuG ambulant + QPR
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Schlüssel-Verwaltungsregelung Pflicht (Quittungen, sichere Aufbewahrung). Bargeldgeschäfte für Klienten — Quittungsführung. Diebstahlsverdacht häufiger MD-/Polizei-Anlass.'
+  uebersehen_risiko: true
+- id_vorschlag: erweitertes-fuehrungszeugnis-§72a
+  titel_skizze: Erweiterte Führungszeugnisse aller MA
+  kategorie: personalqualifikation
+  quelle_knapp: SGB XI §75 + Rahmenverträge (z.T. landesvertraglich)
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: alle-3-jahre
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: Landesvertraglich oft alle 3–5 Jahre Erneuerung. MD prüft bei Personalakten. Wird häufig nicht erneuert.
+  uebersehen_risiko: true
+- id_vorschlag: fuehrungszeugnis-einsicht
+  titel_skizze: Erweitertes Führungszeugnis bei Personal mit Kontakt zu Minderjährigen
+  kategorie: personalqualifikation
+  quelle_knapp: 'SGB VIII §72a (situativ, KiPa)'
+  quelle_link: 'https://www.gesetze-im-internet.de/sgb_8/__72a.html'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Nur bei Kinderintensivpflege / Familienpflege mit Minderjährigen einschlägig — bei Erwachsenenpflege i.d.R. nicht. Aber gute interne Praxis.
+  uebersehen_risiko: true
+- id_vorschlag: hospiz-ambulant-koordinator-foerderung
+  titel_skizze: 'Anforderungen ambulanter Hospizdienst (§ 39a SGB V) — Koordinator-Qualifikation, Förderfähigkeit'
+  kategorie: personalqualifikation
+  quelle_knapp: SGB V § 39a Abs. 2
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Wenn Pflegedienst auch ambulanten Hospizdienst anbietet — Koordinator mit Palliativ-Weiterbildung + 3 Jahre Berufserfahrung, Förderfähigkeit nach Rahmenvereinbarung.'
+  uebersehen_risiko: false
+- id_vorschlag: icw-wundexperten-zertifikat
+  titel_skizze: Wundexperten-Qualifikation (ICW/DGfW) als faktischer Standard
+  kategorie: personalqualifikation
+  quelle_knapp: ICW e.V. Curriculum
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Nicht gesetzlich vorgeschrieben, aber faktischer Maßstab bei Wundversorgung; Krankenkassen verlangen es teilweise in Verträgen nach §132a SGB V'
+  uebersehen_risiko: true
+- id_vorschlag: pflbg-praxisanleitung-10prozent
+  titel_skizze: 'Praxisanleitung 10% bei Auszubildenden sicherstellen'
+  kategorie: personalqualifikation
+  quelle_knapp: PflAPrV §4
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Nur wenn ausgebildet wird — aber dann strikt: Mindestens 10% der praktischen Ausbildung mit qualifizierter Praxisanleitung. Pflegeschulen prüfen.'
+  uebersehen_risiko: false
+- id_vorschlag: pflegekammer-mitgliedschaft-fortbildung-rlp
+  titel_skizze: Pflegekammer-Mitgliedschaft + Fortbildungs-Nachweis (nur RLP)
+  kategorie: personalqualifikation
+  quelle_knapp: HeilBG RLP + Pflegekammer-Satzung
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Nur RLP aktuell — examinierte Kräfte Pflichtmitglied, Beitrags- und Fortbildungspflicht. Inhaber muss überwachen, dass MA nachweisen.'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-agg-beschwerdestelle-§13
+  titel_skizze: AGG-Beschwerdestelle einrichten und bekannt machen
+  kategorie: personalqualifikation
+  quelle_knapp: AGG §13
+  quelle_link: 'https://www.gesetze-im-internet.de/agg/__13.html'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: Ab 1 Beschäftigtem Pflicht zur Einrichtung; muss schriftlich bekannt gegeben werden (Aushang/Mitarbeiterhandbuch). Wird quasi immer vergessen — Schadenersatzrisiko bei Diskriminierungsfällen.
+  uebersehen_risiko: true
+- id_vorschlag: rolle-inklusionsbeauftragte-sgb-ix-§181
+  titel_skizze: 'Inklusionsbeauftragte:n bestellen (ab 20 Arbeitsplätze)'
+  kategorie: personalqualifikation
+  quelle_knapp: SGB IX §181
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Bei ≥20 Arbeitsplätzen muss ein:e Inklusionsbeauftragte:r bestellt werden, schriftlich. Bei Nichtbeschäftigung Schwerbehinderter Ausgleichsabgabe — separate Pflicht.'
+  uebersehen_risiko: true
+- id_vorschlag: palliativ-versorgung-aapv-sapv-dgp
+  titel_skizze: DGP-Standards palliative Versorgung (AAPV/SAPV)
+  kategorie: pflegefachlich
+  quelle_knapp: DGP / §132d SGB V
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Wer Palliativpflege anbietet, sollte Palliative-Care-Weiterbildung (160h) haben; SAPV erfordert separaten Vertrag; AAPV oft unterversorgt'
+  uebersehen_risiko: true
+- id_vorschlag: abvp-qm-handbuch-vorlage
+  titel_skizze: ABVP-QM-Handbuch-Muster als faktischer Standard privatwirtschaftliche ambulante Pflege
+  kategorie: qualitaetsmanagement
+  quelle_knapp: ABVP-Mitgliederbereich
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Sehr operativ; oft Basis für eigenes QM kleiner Dienste, die kein eigenes Handbuch aufbauen können'
+  uebersehen_risiko: false
+- id_vorschlag: bpa-musterverfahrensanweisungen-qm
+  titel_skizze: bpa-Muster-Verfahrensanweisungen als Branchenstandard
+  kategorie: qualitaetsmanagement
+  quelle_knapp: bpa-Praxishilfen
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Nicht bußgeldbewehrt, aber faktischer Maßstab für ''angemessenes QM'' bei MD-Prüfung; bpa-Mitglieder bekommen Vorlagen'
+  uebersehen_risiko: false
+- id_vorschlag: expertenstandard-beziehungsgestaltung-demenz
+  titel_skizze: Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz
+  kategorie: qualitaetsmanagement
+  quelle_knapp: §113a SGB XI + DNQP
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Jüngster Standard; oft noch nicht implementiert in QM-Handbüchern.
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-beziehungsgestaltung-demenz-dnqp
+  titel_skizze: Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz
+  kategorie: qualitaetsmanagement
+  quelle_knapp: DNQP/§113a SGB XI
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Person-zentrierte Pflege; Validation; Konzept-Dokumentation oft fehlend, obwohl MD nach Demenzkonzept fragt'
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-entlassungsmanagement-dnqp
+  titel_skizze: Expertenstandard Entlassungsmanagement in der Pflege
+  kategorie: qualitaetsmanagement
+  quelle_knapp: DNQP/§113a SGB XI
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Eher Krankenhaus-Standard, aber Schnittstellenmanagement Klinik→ambulant für Pflegedienste relevant; oft als Aufnahmemanagement gespiegelt'
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-kontinenz
+  titel_skizze: Expertenstandard Förderung der Harnkontinenz
+  kategorie: qualitaetsmanagement
+  quelle_knapp: §113a SGB XI + DNQP
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Wird oft mit reiner Inkontinenzversorgung verwechselt — Standard fordert FÖRDERUNG, nicht nur Versorgung.'
+  uebersehen_risiko: true
+- id_vorschlag: expertenstandard-mobilitaet
+  titel_skizze: Expertenstandard Erhaltung und Förderung der Mobilität
+  kategorie: qualitaetsmanagement
+  quelle_knapp: §113a SGB XI + DNQP
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Mobilitätsassessment Pflicht; Aktivierung dokumentieren.
+  uebersehen_risiko: true
+- id_vorschlag: gewaltschutzkonzept-pflege
+  titel_skizze: Gewaltschutzkonzept (Klient und Mitarbeitende)
+  kategorie: qualitaetsmanagement
+  quelle_knapp: QPR ambulant + ?
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'In stationärer Pflege bereits explizit gefordert (§37 Abs.3 SGB IX und neu); ambulant zunehmend Prüfthema. Auch: Sensibilisierung für Gewalt gegen Pflegekräfte durch Klienten/Angehörige.'
+  uebersehen_risiko: true
+- id_vorschlag: notfallkonzept-stromausfall-pandemie
+  titel_skizze: 'Notfall- und Katastrophenschutz-Konzept (Stromausfall, Pandemie, Ausfall PDL)'
+  kategorie: qualitaetsmanagement
+  quelle_knapp: MuG ambulant + Landesrahmenvertrag
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Post-Corona verstärkt geprüft. Sauerstoff-versorgte Klienten brauchen Stromausfall-Plan. Vertretung der PDL bei längerer Erkrankung muss organisiert sein.
+  uebersehen_risiko: true
+- id_vorschlag: sis-strukturmodell-einsatz
+  titel_skizze: SIS / Strukturierte Informationssammlung als Dokumentationsmethode
+  kategorie: qualitaetsmanagement
+  quelle_knapp: ein-STEP / Strukturmodell
+  quelle_link: 'https://www.ein-step.de/'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Faktischer Standard, KEINE harte Rechtspflicht — aber QPR-Indikatoren orientieren sich daran. Wer ohne SIS arbeitet, muss alternative Doku-Tiefe nachweisen.'
+  uebersehen_risiko: true
+- id_vorschlag: agg-beschwerdestelle-§13
+  titel_skizze: Einrichtung AGG-Beschwerdestelle + Aushang
+  kategorie: verwaltung
+  quelle_knapp: 'AGG §§12,13'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: niedrig
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: Beschwerdestelle muss benannt + bekanntgemacht sein. Häufiges Manko bei Kleinbetrieben.
+  uebersehen_risiko: true
+- id_vorschlag: betriebsuebergang-info
+  titel_skizze: Informationspflicht bei Betriebsübergang §613a BGB
+  kategorie: verwaltung
+  quelle_knapp: BGB §613a
+  quelle_link: 'https://www.gesetze-im-internet.de/bgb/__613a.html'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Bei Praxis-/Dienstverkauf — Widerspruchsrecht MA 1 Monat; oft formal falsch gemacht.
+  uebersehen_risiko: true
+- id_vorschlag: entlastungsbetrag-45b-anbieteranerkennung
+  titel_skizze: Anerkennung als Anbieter von Angeboten zur Unterstützung im Alltag (§ 45a/b SGB XI) — landesrechtlich
+  kategorie: verwaltung
+  quelle_knapp: 'SGB XI § 45a, § 45b, Länder-AnFöVO'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 2
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: sonderfaelle
+  hinweis: 'Wer Entlastungsbetrag (125 EUR) abrechnen will, braucht landesrechtliche Anerkennung. Länder haben eigene Anerkennungs-Förder-Verordnungen mit unterschiedlichen Qualifikationsanforderungen.'
+  uebersehen_risiko: true
+- id_vorschlag: gobd-aufbewahrung-pflegedoku
+  titel_skizze: Aufbewahrung Pflegedoku/Tourenbelege gemäß GoBD + AO
+  kategorie: verwaltung
+  quelle_knapp: GoBD + AO §147
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: 'Steuerlich 10 Jahre; bei digitaler Doku Verfahrensdokumentation Pflicht. Aufsicht & FA verlangen bei Außenprüfung.'
+  uebersehen_risiko: true
+- id_vorschlag: ik-stelle-aenderungsmeldung
+  titel_skizze: Änderungen am Betrieb der IK-Stelle melden
+  kategorie: verwaltung
+  quelle_knapp: ARGE-IK Vergaberichtlinie
+  quelle_link: 'https://www.arge-ik.de/'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: behoerden
+  hinweis: 'Rechtsformwechsel, Inhaberwechsel, Adresse — sonst Abrechnungsstop. Wird oft übersehen, fällt erst beim Sammelabschluss auf.'
+  uebersehen_risiko: true
+- id_vorschlag: muschg-mitteilung-aufsicht-§27
+  titel_skizze: Mitteilung Schwangerschaft an Aufsichtsbehörde
+  kategorie: verwaltung
+  quelle_knapp: MuSchG §27
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: anlassbezogen
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: true
+  betrifft_branche: [pflege-ambulant]
+  achse: rechtsquellen
+  hinweis: Unverzüglich nach Kenntnis — wird oft vergessen. Bußgeld bis 5.000 €.
+  uebersehen_risiko: true
+- id_vorschlag: nachweisgesetz-arbeitsbedingungen
+  titel_skizze: Schriftliche Niederlegung wesentlicher Arbeitsbedingungen
+  kategorie: verwaltung
+  quelle_knapp: NachwG §2 (Stand 08/2022)
+  quelle_link: 'https://www.gesetze-im-internet.de/nachwg/__2.html'
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Seit 08/2022 erweiterte Angaben + Bußgeld bis 2.000€ je Verstoß; viele Arbeitsverträge sind noch alt.
+  uebersehen_risiko: true
+- id_vorschlag: pflegeleistungs-ergaenzungs-pflegekassen-meldung
+  titel_skizze: 'Meldepflichten an Pflegekassen bei Strukturveränderungen (PDL-Wechsel, Adresse)'
+  kategorie: verwaltung
+  quelle_knapp: §72 SGB XI + Versorgungsvertrag
+  status: vermutet
+  prioritaet: p2
+  sanktionsrisiko: mittel
+  haeufigkeit: unklar
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: Wechsel der verantwortlichen PFK ist meldepflichtig — sonst formal Verstoß gegen Versorgungsvertrag. Wird bei Personalwechsel oft vergessen.
+  uebersehen_risiko: true
+- id_vorschlag: ethik-kodex-icn-dbfk
+  titel_skizze: ICN-Ethikkodex/DBfK-Ethikrichtlinien als fachlicher Referenzrahmen
+  kategorie: '?-berufsethik'
+  quelle_knapp: ICN/DBfK
+  status: vermutet
+  prioritaet: p3
+  sanktionsrisiko: niedrig
+  haeufigkeit: einmalig
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Nicht bußgeldbewehrt, aber Referenz bei Konflikten (z.B. PEG-Sonde, FEM); selten formal in Pflegediensten verankert'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-i-215-410-bildschirmarbeit-sehtest
+  titel_skizze: Angebot Augenuntersuchung Bildschirmarbeitsplatz Verwaltung/PDL
+  kategorie: arbeitsschutz
+  quelle_knapp: ArbMedVV Anhang Teil 4 / DGUV Information 215-410
+  status: vermutet
+  prioritaet: p3
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: 'Nicht offensichtlich für reinen Pflegedienst — gilt für Bürokräfte Disposition, Buchhaltung, PDL.'
+  uebersehen_risiko: true
+- id_vorschlag: dguv-v1-aushang-uvv-zugaenglich
+  titel_skizze: UVV/DGUV-Vorschriften im Betrieb zugänglich machen (Aushang/Intranet)
+  kategorie: arbeitsschutz
+  quelle_knapp: DGUV V1 §2 Abs. 2
+  status: vermutet
+  prioritaet: p3
+  sanktionsrisiko: niedrig
+  haeufigkeit: kontinuierlich
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: dguv
+  hinweis: Heute durch digitale Bereitstellung erfüllt; Nachweis der Kenntnisnahme dennoch sinnvoll.
+  uebersehen_risiko: false
+- id_vorschlag: brandschutz-feuerloescher-pruefung
+  titel_skizze: Wiederkehrende Feuerlöscher-Prüfung alle 2 Jahre
+  kategorie: brandschutz
+  quelle_knapp: DGUV R 205-001 + ASR A2.2
+  quelle_link: 'https://publikationen.dguv.de/'
+  status: vermutet
+  prioritaet: p3
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Büro-Räume; bei Dienstfahrzeug-Löschern auch StVZO-Anforderung beachten.
+  uebersehen_risiko: false
+- id_vorschlag: indikatorenerhebung-stationaer-nicht
+  titel_skizze: '(Hinweis) Indikatorenerhebung ist stationär — ambulant: QPR'
+  kategorie: md-qpr
+  quelle_knapp: QPR ambulant
+  status: vermutet
+  prioritaet: p3
+  sanktionsrisiko: niedrig
+  haeufigkeit: jaehrlich
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: lebenszyklus
+  hinweis: Abgrenzungshinweis für Schema — nicht doppelt mit stationär verwechseln.
+  uebersehen_risiko: false
+- id_vorschlag: pflichten-pflege-charta-aufnahme
+  titel_skizze: Pflege-Charta (BMFSFJ) als Selbstverpflichtung im Aufnahmegespräch
+  kategorie: patientenrechte
+  quelle_knapp: BMFSFJ Pflege-Charta
+  status: vermutet
+  prioritaet: p3
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 0.5
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: verbaende
+  hinweis: 'Vom BMFSFJ; weder Verband noch Gesetz strikt, aber häufig in QM-Handbüchern referenziert; einige MD-Prüfer fragen danach'
+  uebersehen_risiko: true
+- id_vorschlag: rolle-arbeitnehmervertretung-betriebsrat-pflicht
+  titel_skizze: Wahlvorstand für Betriebsrat ermöglichen (ab 5 AN)
+  kategorie: personalqualifikation
+  quelle_knapp: 'BetrVG §1, §17'
+  status: vermutet
+  prioritaet: p3
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: rollen
+  hinweis: 'Keine Bestellungs-Pflicht des AG, aber Pflicht zur Duldung/Ermöglichung der Wahl ab 5 ständigen wahlberechtigten AN. Für QM-Atlas eher als "Hinweis-Pflicht" relevant.'
+  uebersehen_risiko: false
+- id_vorschlag: bundespflegestatistik-meldepflicht
+  titel_skizze: Meldung zur Bundespflegestatistik (zweijährlich)
+  kategorie: verwaltung
+  quelle_knapp: PflegestatistikVO + SGB XI §109
+  status: vermutet
+  prioritaet: p3
+  sanktionsrisiko: niedrig
+  haeufigkeit: unklar
+  recherche_aufwand_h: 1
+  landesrechtlich_variant: false
+  betrifft_branche: [pflege-ambulant]
+  achse: branchenspezifika
+  hinweis: 'Statistisches Landesamt fragt ab. Ordnungswidrigkeit bei Verweigerung. Wird oft als "lästig" abgetan und vergessen — kleines Bußgeld-Risiko aber real.'
+  uebersehen_risiko: true

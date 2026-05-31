@@ -1,0 +1,125 @@
+id: dguv-v1-psa-bereitstellung-pflege
+titel: PSA bereitstellen, geeignet auswählen und Tragen kontrollieren (Handschuhe, Schürzen, Atemschutz)
+kategorie: arbeitsschutz
+tags:
+- psa
+- infektionsschutz
+- dguv-v1
+- handschuhe
+- ffp2
+- schutzschuerze
+- hygiene-schnittstelle
+quelle:
+  gesetz: DGUV Vorschrift 1 (Grundsätze der Prävention)
+  paragraph: §§ 29–31
+  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Abschnitt 4 „Persönliche Schutzausrüstungen", §§ 29 (Bereitstellung), 30 (Benutzung), 31 (Besondere
+    Unterweisung); ergänzend ArbSchG § 3 Abs. 3 (Kostenfreiheit) und PSA-BV §§ 2–3.
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: Der Pflegedienst muss seinen Beschäftigten geeignete persönliche Schutzausrüstung (mindestens Einmalhandschuhe,
+    Schutzschürzen/Schutzkittel, Atemschutz nach Bedarf — FFP2/FFP3 bei begründeter Exposition gemäß Gefährdungsbeurteilung/TRBA
+    250) in ausreichender Menge, in passender Größe und kostenfrei bereitstellen. Die PSA muss CE-gekennzeichnet und für den
+    jeweiligen Einsatzzweck geeignet sein. Beschäftigte sind in der bestimmungsgemäßen Benutzung zu unterweisen; bei PSA gegen
+    tödliche oder bleibende Gesundheitsschäden (z.B. Atemschutz gegen Krankheitserreger der Risikogruppe ≥3) ist eine besondere
+    Unterweisung mit praktischer Übung erforderlich. Das tatsächliche Tragen ist durch Führungskräfte (PDL/Tourenleitung)
+    im Rahmen der Aufsichtspflicht zu kontrollieren.
+  verantwortlich:
+  - inhaber
+  - pdl
+  - sicherheitsbeauftragte
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme einer Tätigkeit mit Infektions- oder Kontaminationsrisiko (spätestens am ersten Einsatztag
+    der/des Beschäftigten)
+  nachweis:
+    typ: beschaffungs- und ausgabedokumentation, unterweisungsprotokoll psa, gefaehrdungsbeurteilung-psa
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: SGB VII § 209 i.V.m. DGUV Vorschrift 1 § 32 (Ordnungswidrigkeiten); Höhe nicht abschließend belegt — vor
+    Atlas-Freigabe prüfen.
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus:
+  - arbschg-§5-gefaehrdungsbeurteilung
+  - arbschg-§12-erstunterweisung
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent v1.0.0 / Claude Opus 4.7, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) Wortlaut „Tragen kontrollieren" steht nicht explizit in DGUV V1 § 29; abgeleitet aus Aufsichtspflicht
+  ArbSchG § 3 + DGUV V1 § 31. (2) FFP2 nicht pauschal Pflicht — nur bedarfsorientiert nach TRBA 250 / Gefährdungsbeurteilung;
+  pauschale CoV-2-Sonderregel ausgelaufen. (3) Bußgeldhöhe SGB VII § 209 (vermutlich 10.000 €) NICHT in YAML behauptet, weil
+  ohne Live-Verifikation. (4) `aufbewahrung_jahre` bewusst null — keine wortlautliche Frist in DGUV V1. (5) Schnittstelle
+  Hygiene/KRINKO: dort liegt Empfehlungs-, keine Pflicht-Ebene — bewusst nicht als eigene Pflicht-ID modelliert.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte: PSA-Bereitstellungs-Pflicht nach DGUV V1 §§ 29-31 richtet sich an
+      den Arbeitgeber gegenüber Beschäftigten. Ohne Beschäftigte greift die Pflicht nicht; sobald die erste Pflegekraft eingestellt
+      wird (auch Minijob/Honorar mit Weisungsbindung), wird sie sofort erforderlich.'
+    next_steps:
+    - Pflicht reaktivieren bei erster Einstellung
+    - Eigenschutz dennoch über TRBA 250 dokumentieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald ein Pflegedienst (ambulant, stationär, Tages-/Kurzzeit-, Intensiv-, Hospizpflege) mindestens eine
+      beschäftigte Person mit Infektions-/Kontaminationsrisiko hat, ist die kostenfreie Bereitstellung geeigneter, CE-gekennzeichneter
+      PSA (Handschuhe, Schürzen, bedarfsabhängig FFP2/3) inkl. Unterweisung und Tragekontrolle nach DGUV V1 §§ 29-31 i.V.m.
+      ArbSchG § 3 Abs. 3 und PSA-BV §§ 2-3 zwingend.
+    next_steps:
+    - Beschaffungs-/Ausgabedokumentation aufsetzen
+    - PSA-Unterweisung mit praktischer Übung für Atemschutz planen
+    - Tragekontrolle in PDL-/Tourenleitungs-Aufgaben verankern
+    - Verknüpfung zur Gefährdungsbeurteilung ArbSchG § 5 prüfen
+    review_in_monaten: 12

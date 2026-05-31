@@ -1,0 +1,145 @@
+id: pflegekammer-mitgliedschaft-fortbildung-rlp
+titel: Pflegekammer-Mitgliedschaft und Fortbildungs-Nachweis examinierter Pflegekräfte (nur Rheinland-Pfalz)
+kategorie: personalqualifikation
+tags:
+- pflegekammer
+- rlp
+- fortbildung
+- examinierte-pflegekraft
+- berufsrecht
+- behoerden
+quelle:
+  gesetz: Heilberufsgesetz Rheinland-Pfalz (HeilBG RLP) i.V.m. Hauptsatzung und Fortbildungsordnung der Landespflegekammer
+    Rheinland-Pfalz
+  paragraph: HeilBG RLP (Pflegeberufe-Abschnitt) + Hauptsatzung LPflK RLP + Fortbildungsordnung LPflK RLP — exakte §§ vor
+    Atlas-Reife zu verifizieren
+  link: https://www.pflegekammer-rlp.de/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Hauptsatzung (Mitgliedschaft + Meldepflicht), Beitragsordnung (Beiträge), Fortbildungsordnung (Fortbildungs-Nachweis),
+    HeilBG RLP (Errichtung Kammer + Berufsgerichtsbarkeit)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland:
+  - RP
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: Jede in Rheinland-Pfalz tätige examinierte Pflegekraft (Pflegefachfrau/-mann, Altenpfleger:in, Gesundheits-
+    und Krankenpfleger:in, Gesundheits- und Kinderkrankenpfleger:in) ist Pflichtmitglied der Landespflegekammer Rheinland-Pfalz,
+    muss sich bei der Kammer melden, Beiträge zahlen und ihre berufliche Fortbildung regelmäßig nachweisen. Der Pflegedienst-Inhaber
+    (bzw. die PDL) muss bei Einstellung und laufend sicherstellen, dass jede als Fachkraft eingesetzte Person tatsächlich
+    registriertes Kammermitglied mit gültiger Berufserlaubnis ist und ihrer Fortbildungspflicht nachkommt — sonst Risiko,
+    dass die Person nicht mehr als Fachkraft im Sinne des Versorgungsvertrags SGB XI gilt. Fortbildungsnachweise (Zertifikate,
+    Teilnahmebestätigungen) sind in der Personalakte zu führen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  - alle-mitarbeitende
+  frequenz: kontinuierlich
+  erste_faelligkeit: bei Einstellung jeder examinierten Pflegekraft (Prüfung Kammermitgliedschaft) sowie laufend gemäß Nachweiszeitraum
+    der Fortbildungsordnung LPflK RLP
+  nachweis:
+    typ: kammer-mitgliedsnachweis + fortbildungs-zertifikate in der personalakte
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Berufsgerichtsbarkeit nach HeilBG RLP (Rüge / Geldbuße / Ruhen der Berufserlaubnis); für Pflegedienst-Träger
+    ergänzend Versorgungsvertrags-Risiko nach SGB XI bei Einsatz nicht zugelassener Fachkräfte — exakte Sanktionsnorm vor
+    Atlas-Reife zu verifizieren
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only, ohne Live-Web-Tools — §§, Bußgeld-Höhe, Fortbildungs-Stundenzahl vor Status review
+    zwingend primärquellen-verifizieren)
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  RLP ist Stand Cutoff das einzige Bundesland mit aktiver, beitrags- und fortbildungspflichtiger Landespflegekammer für examinierte
+  Pflegekräfte (NRW-Kammer 2023 aufgelöst, Niedersachsen 2021 aufgelöst). Mitglied ist die einzelne examinierte Pflegekraft,
+  nicht der Betrieb — der Inhaber hat aber faktische Überwachungs-/Sicherstellungspflicht (Fachkraft-Qualifikation iSd SGB
+  XI). Frequenz ''kontinuierlich'' gewählt, weil die Pflicht ein laufender Zustand ist; der konkrete Nachweis-Zeitraum (Modell-Erinnerung:
+  24h in 2 Jahren, UNVERIFIZIERT) gehört in die Fortbildungsordnung LPflK RLP und ist im Notebook als offene Frage hinterlegt.
+  Pflegehelfer:innen sind NICHT Pflichtmitglied. Politischer Status der Kammer (mögliche Reformen / Auflösungsdebatten) vor
+  Atlas-Reife review tagesaktuell prüfen.'
+inferenz:
+- wenn:
+    bundesland:
+      in:
+      - RP
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald ein Pflegedienst in Rheinland-Pfalz tätig ist und mindestens eine pflegerische Branche (ambulant,
+      stationär, Tages-/Kurzzeit-/Intensivpflege, Hospiz) anbietet, beschäftigt er examinierte Pflegekräfte, die kraft Heilberufsgesetz
+      RLP Pflichtmitglied der Landespflegekammer sind. Inhaber/PDL muss Kammermitgliedschaft + Fortbildungsnachweis sicherstellen
+      (faktische Überwachungspflicht iSd SGB XI Fachkraft-Qualifikation).
+    next_steps:
+    - 'Bei Einstellung jeder examinierten Pflegekraft: Kammermitgliedsnachweis LPflK RLP einholen und in Personalakte ablegen'
+    - Pro Mitarbeitende:r jährlichen Fortbildungs-Tracker anlegen (Stundenzahl gemäß Fortbildungsordnung LPflK RLP — vor Atlas-Reife
+      verifizieren)
+    - Beitragszahlungs-Status der Mitarbeitenden bei Kammer regelmäßig prüfen (Ruhen der Berufserlaubnis = Fachkraft-Ausfall)
+    review_in_monaten: 6
+- wenn:
+    bundesland:
+      not_in:
+      - RP
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: RLP ist Stand 2026-05 das einzige Bundesland mit aktiver, beitrags- und fortbildungspflichtiger Landespflegekammer
+      für examinierte Pflegekräfte (NRW 2023 aufgelöst, NI 2021 aufgelöst). Ohne Standort in RP greift weder Pflichtmitgliedschaft
+      noch Fortbildungsnachweispflicht der LPflK RLP.
+    next_steps:
+    - Bei Standorterweiterung nach RLP Regel neu auswerten
+    review_in_monaten: 12
+- wenn:
+    bundesland:
+      in:
+      - RP
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: In RLP, aber Geltungsbereich der Pflicht beschränkt sich auf pflegerische Settings, in denen examinierte
+      Pflegekräfte als Fachkraft eingesetzt werden. Reine Settings wie betreutes Wohnen oder Pflege-WG §38a ohne examinierte
+      Fachkräfte lösen die Kammerpflicht nicht aus (Pflegehelfer:innen sind keine Pflichtmitglieder).
+    next_steps:
+    - Bei Aufnahme pflegerischer Versorgung mit examinierten Fachkräften Regel neu auswerten
+    review_in_monaten: 12

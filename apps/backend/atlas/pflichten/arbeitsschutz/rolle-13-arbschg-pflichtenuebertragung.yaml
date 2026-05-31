@@ -1,0 +1,124 @@
+id: rolle-13-arbschg-pflichtenuebertragung
+titel: Schriftliche Pflichtenübertragung an leitende Mitarbeitende (PDL/QMB)
+kategorie: arbeitsschutz
+tags:
+- pflichtenuebertragung
+- haftung
+- inhaber
+- leitung
+- owig
+- arbeitgeberpflichten
+quelle:
+  gesetz: Arbeitsschutzgesetz (ArbSchG)
+  paragraph: § 13 Abs. 2
+  link: https://www.gesetze-im-internet.de/arbschg/__13.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 13 Abs. 2 ArbSchG i.V.m. § 9 Abs. 2 OWiG
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: Wenn der Inhaber Arbeitgeber-Pflichten aus dem Arbeitsschutz (z.B. Gefährdungsbeurteilung, Unterweisungen,
+    Begehungen, PSA-Beschaffung, Hygiene-/Arbeitsmedizin-Themen) an die PDL, den QMB oder andere leitende Mitarbeitende delegieren
+    will, MUSS diese Übertragung schriftlich erfolgen — mit konkreter Aufgabenbeschreibung und ausdrücklicher Übertragung
+    der nötigen Entscheidungs-, Weisungs- und Budgetbefugnisse. Eine bloße Klausel im Arbeitsvertrag oder eine mündliche Absprache
+    reicht nicht. Ohne wirksame schriftliche Übertragung bleibt der Inhaber persönlich verantwortlich und haftet bei Verstößen
+    bußgeld- und ggf. strafrechtlich (OWiG § 9). Das Dokument sollte datiert, vom Inhaber unterschrieben und vom Beauftragten
+    gegengezeichnet sein und in der Personalakte sowie im QM-Handbuch abgelegt werden.
+  verantwortlich:
+  - inhaber
+  frequenz: einmalig
+  erste_faelligkeit: bei Bestellung des leitenden Mitarbeitenden bzw. bei Aufgabenübertragung; Aktualisierung anlassbezogen
+    bei Personalwechsel oder Aufgabenänderung
+  nachweis:
+    typ: bestellungsurkunde-pflichtenuebertragung
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: 'Nicht die Übertragung selbst ist sanktioniert. Folge fehlender wirksamer Übertragung: Inhaber bleibt Adressat
+    der Bußgeld-/Straftatbestände der jeweiligen Grundpflicht (z.B. ArbSchG § 25 Bußgeld bis 30.000 € — manuell verifizieren
+    —, ArbSchG § 26 Freiheitsstrafe bis 1 Jahr bei vorsätzlicher Gefährdung).'
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen manuell zu verifizieren)
+  bearbeiter: Claude-Opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Klassische Imposter-Falle im Pflegedienst-Alltag: PDL/QMB werden faktisch mit Arbeitsschutz beauftragt, ohne dass je ein
+  formelles Übertragungsdokument existiert — damit verbleibt die persönliche OWi-/Strafbarkeits-Adressatenstellung beim Inhaber,
+  obwohl er glaubt, sich entlastet zu haben. Vorlage im QM-Cockpit MUSS enthalten: (1) Inhaber/Arbeitgeber, (2) Beauftragte:r
+  mit Funktion, (3) konkrete Aufgabenliste (keine Pauschale "Arbeitsschutz"), (4) eingeräumte Befugnisse inkl. Budget/Weisung,
+  (5) Datum, (6) beide Unterschriften. Parallel-Norm DGUV Vorschrift 1 § 13 prüfen — ggf. separate Pflicht-YAML. Aufbewahrungsfrist
+  nicht gesetzlich explizit geregelt, daher null gelassen; Empfehlung: mindestens so lange wie Personalakte des Beauftragten
+  plus Verjährungsfristen.'
+inferenz:
+- wenn:
+    org.bestehende_rollen.pdl: true
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Sobald eine PDL bestellt ist, werden faktisch fast immer Arbeitgeber-Pflichten aus dem Arbeitsschutz (Gefährdungsbeurteilung,
+      Unterweisungen, Begehungen) auf sie delegiert. Ohne schriftliche Pflichtenübertragung nach § 13 Abs. 2 ArbSchG i.V.m.
+      § 9 Abs. 2 OWiG bleibt der Inhaber persönlich Adressat der Bußgeld-/Straftatbestände — klassische Imposter-Falle. Schriftliche
+      Übertragung dringend empfohlen.
+    next_steps:
+    - Bestellungsurkunde mit konkreter Aufgabenliste, Befugnissen, Budget und beidseitiger Unterschrift erstellen
+    - Dokument in Personalakte und QM-Handbuch ablegen
+    - Bei QMB-Bestellung separate Übertragung prüfen
+- wenn:
+    org.bestehende_rollen.qmb: true
+    org.bestehende_rollen.pdl: false
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: 'Auch wenn (noch) keine PDL bestellt ist: Sobald ein QMB benannt ist und Arbeitsschutz-relevante Aufgaben
+      (Hygiene, Unterweisungen, Begehungen) übernimmt, ist die schriftliche Pflichtenübertragung nach § 13 Abs. 2 ArbSchG
+      nötig, sonst haftet weiterhin der Inhaber persönlich.'
+    next_steps:
+    - Klären, welche Arbeitsschutz-Aufgaben der QMB faktisch übernimmt
+    - Schriftliche Pflichtenübertragung für diese konkreten Aufgaben aufsetzen
+- wenn:
+    org.bestehende_rollen.pdl: false
+    org.bestehende_rollen.qmb: false
+    org.bestehende_rollen.stellv_pdl: false
+    groesse.max_beschaeftigte:
+      lte: 5
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne PDL, stellv. PDL oder QMB und bei sehr kleinem Team (bis 5 MA) erfüllt der Inhaber die Arbeitgeber-Pflichten
+      selbst — es findet keine Delegation statt, also auch keine Pflichtenübertragung nötig. Sobald eine leitende Rolle bestellt
+      wird, neu prüfen.
+    next_steps:
+    - Bei Bestellung einer PDL/QMB Regel neu auswerten
+    - Inhaber bleibt selbst Adressat aller ArbSchG-Pflichten — eigene Unterweisung/Qualifikation prüfen
+    review_in_monaten: 12

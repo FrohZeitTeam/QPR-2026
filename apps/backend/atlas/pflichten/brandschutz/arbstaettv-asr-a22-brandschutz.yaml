@@ -1,0 +1,129 @@
+id: arbstaettv-asr-a22-brandschutz
+titel: Brandschutzorganisation Bürostandort (Brandschutzhelfer, Feuerlöscher, Flucht- und Rettungsplan)
+kategorie: brandschutz
+tags:
+- brandschutzhelfer
+- arbeitsstaette
+- feuerloescher
+- flucht-und-rettungsplan
+- asr
+quelle:
+  gesetz: Arbeitsstättenverordnung (ArbStättV) i.V.m. ASR A2.2 'Maßnahmen gegen Brände'
+  paragraph: § 3a ArbStättV; ASR A2.2 Punkt 7
+  link: https://www.gesetze-im-internet.de/arbst_ttv_2004/__3a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: ArbStättV § 3a Abs. 1 (Vermutungswirkung ASR); ArbStättV § 4 Abs. 4 (Instandhaltung); ASR A2.2 Punkte
+    6 und 7 (Brandschutzhelfer, Feuerlöscher)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  bundesland: alle
+  groesse:
+    min_beschaeftigte: 1
+pflicht:
+  art: konzept
+  beschreibung: 'Der Arbeitgeber muss am Bürostandort eine Brandschutzorganisation einrichten: (1) ausreichende Anzahl an
+    Beschäftigten zu Brandschutzhelfern ausbilden lassen — bei normaler Brandgefährdung gilt nach ASR A2.2 ein Anteil von
+    in der Regel 5 % der Beschäftigten als ausreichend (mind. jedoch eine Person, plus Abwesenheits-Vertretung). (2) Geeignete
+    Feuerlöscher in ausreichender Zahl und Art bereitstellen, sichtbar kennzeichnen und sachkundig instand halten (in der
+    Praxis Prüfung alle 2 Jahre nach DIN 14406-4 bzw. Herstellerangabe). (3) Flucht- und Rettungswege freihalten, kennzeichnen;
+    einen Flucht- und Rettungsplan nach ASR A1.3 erstellen und aushängen, wenn Lage, Ausdehnung oder Art der Nutzung der Arbeitsstätte
+    dies erfordern. Die konkrete Ausgestaltung basiert auf der Gefährdungsbeurteilung nach § 5 ArbSchG.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: jaehrlich
+  erste_faelligkeit: vor Aufnahme des Betriebs am jeweiligen Bürostandort
+  nachweis:
+    typ: brandschutzkonzept-mit-helfer-bestellung-pruefnachweis-feuerloescher
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 9 ArbStättV i.V.m. § 25 ArbSchG (Bußgeldhöhe vor Atlas-Reife verifizieren)
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus:
+  - arbschg-§5-gefaehrdungsbeurteilung
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus Inventar-Hinweis (ArbStättV §3a + ASR A2.2)
+  bearbeiter: claude-opus-4-7 (qm-research-agent, ohne Live-Web-Tools)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkret zu prüfen: (a) ASR-A2.2-Fundstelle für 5-%-Regel (Punkt 7.2?), (b) aktuelle Bußgeldobergrenze § 25 ArbSchG (25k
+  oder 30k EUR), (c) Prüfintervall Feuerlöscher in aktueller DIN 14406-4, (d) Wortlaut „Flucht- und Rettungsplan erforderlich"
+  in ASR A1.3 Punkt 9. Empfehlung: in nächster Welle in 3 atomare Pflichten splitten (Brandschutzhelfer-Ausbildung / Feuerlöscher-Instandhaltung
+  / Flucht- und Rettungsplan). Pflicht greift nur am Bürostandort als Arbeitsstätte — Patient:innen-Wohnungen sind keine Arbeitsstätte
+  i.S.d. ArbStättV. Brandschutzbeauftragter (anders als Brandschutzhelfer) ist im reinen Bürobetrieb i.d.R. nicht erforderlich;
+  ggf. Landesbauordnung prüfen. Frequenz „jaehrlich" wurde gewählt, weil die jährliche Unterweisung der Beschäftigten zum
+  Brandschutz / Verhalten im Brandfall (§ 12 ArbSchG, DGUV V1) faktisch jährlich erfolgen muss und das Konzept jährlich auf
+  Aktualität zu prüfen ist; die Wiederholungsausbildung der Brandschutzhelfer selbst ist nicht starr fixiert (DGUV Information
+  205-023 empfiehlt 3–5 Jahre).'
+inferenz:
+- wenn:
+    org.eigene_geschaeftsraeume: true
+    groesse.min_beschaeftigte:
+      gte: 1
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald am eigenen Bürostandort mindestens eine beschäftigte Person tätig ist, ist die Brandschutzorganisation
+      nach ArbStättV § 3a i.V.m. ASR A2.2 zwingend einzurichten (Brandschutzhelfer ~5 % der Beschäftigten, mind. 1 Person;
+      Feuerlöscher; Flucht- und Rettungswege/-plan).
+    next_steps:
+    - Gefährdungsbeurteilung nach ArbSchG § 5 als Grundlage prüfen/erstellen
+    - Mind. 1 Brandschutzhelfer:in ausbilden lassen (Ziel ~5 % der Beschäftigten)
+    - Feuerlöscher beschaffen, kennzeichnen und 2-jährliche Prüfung (DIN 14406-4) terminieren
+    - Flucht- und Rettungsplan nach ASR A1.3 erstellen und aushängen
+    - Jährliche Brandschutzunterweisung der Beschäftigten dokumentieren
+    review_in_monaten: 12
+- wenn:
+    org.eigene_geschaeftsraeume: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne eigenen Bürostandort/Stützpunkt existiert keine Arbeitsstätte i.S.d. ArbStättV, an der eine Brandschutzorganisation
+      nach § 3a / ASR A2.2 einzurichten wäre. Patient:innen-Wohnungen sind keine Arbeitsstätte des Pflegedienstes. Bei künftigem
+      Bezug eigener Räume neu bewerten.
+    next_steps:
+    - Bei Anmietung eigener Geschäftsräume Pflicht erneut prüfen
+    review_in_monaten: 24
+- wenn:
+    org.eigene_geschaeftsraeume: true
+    org.bestehende_rollen.brandschutzhelfer_anzahl:
+      gte: 1
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Bürostandort vorhanden und mindestens 1 Brandschutzhelfer:in ist bereits ausgebildet — die Pflicht greift
+      weiterhin (Konzept, Feuerlöscher, Flucht-/Rettungsplan, jährliche Unterweisung). Quote ~5 % der Beschäftigten und Vertretung
+      bei Abwesenheit ist zu verifizieren.
+    next_steps:
+    - Prüfen, ob Anzahl Brandschutzhelfer ~5 % der Beschäftigten + Vertretung abdeckt
+    - Prüfintervalle Feuerlöscher und Aktualität Flucht-/Rettungsplan kontrollieren
+    review_in_monaten: 12

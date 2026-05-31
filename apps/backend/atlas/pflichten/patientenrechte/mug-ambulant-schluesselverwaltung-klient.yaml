@@ -1,0 +1,113 @@
+id: mug-ambulant-schluesselverwaltung-klient
+titel: Schlüssel-Verwaltungsregelung für Klienten-Schlüssel (Schlüsselbuch + Quittung)
+kategorie: patientenrechte
+tags:
+- schluessel
+- eigentumsschutz
+- md-pruefung
+- qpr-ambulant
+- haftung
+quelle:
+  gesetz: Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung und -darstellung in der ambulanten Pflege (MuG
+    ambulant) nach § 113 SGB XI; ergänzend QPR ambulant nach § 114a SGB XI
+  paragraph: § 113 SGB XI (MuG); § 114a SGB XI (QPR)
+  link: https://www.gkv-spitzenverband.de/pflegeversicherung/qualitaet_in_der_pflege/ambulante_pflege/ambulante_pflege.jsp
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'MuG ambulant: Einrichtungsbezogene Qualitätsaspekte zum Schutz von Eigentum und Persönlichkeit der
+    Klienten; QPR ambulant: einrichtungsbezogene Aspekte zur Organisation — exakte Kapitel/Aspekt-Nummer manuell prüfen'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - private-zahler
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Der ambulante Pflegedienst muss schriftlich regeln, wie mit Wohnungsschlüsseln der Klienten umgegangen wird:
+    lückenloser Nachweis (Schlüsselbuch oder digitales Verzeichnis) wer wann welchen Schlüssel übernommen, ausgegeben und
+    zurückgegeben hat, Quittungsführung mit Unterschrift bei jeder Übergabe, sichere/verschlossene Aufbewahrung im Pflegedienst
+    (Tresor oder verschließbarer Schlüsselschrank), Anonymisierung der Schlüsselbezeichnung (kein Klartext-Name/Adresse am
+    Schlüsselanhänger), Verlust-Meldekette mit sofortiger Information des Klienten und ggf. Schlossumbau auf Kosten des Dienstes
+    je nach Verschuldensgrad.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme des Betriebs / vor erster Schlüsselübernahme von einem Klienten
+  nachweis:
+    typ: schluesselbuch-mit-quittungen
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine eigene Bußgeldnorm. Pflicht über Versorgungsvertrag (§ 72 SGB XI) bewehrt; Verletzung kann zur Kündigung
+    des Versorgungsvertrags (§ 74 SGB XI) führen. Zivilrechtlich Schadensersatz nach §§ 280, 823 BGB sowie Verwahrungsrecht
+    §§ 688 ff BGB. Strafrechtlich bei Missbrauch §§ 242, 246 StGB (Diebstahl/Unterschlagung) gegen einzelne Mitarbeitende.
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+md_qpr_aspekt:
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Schlüsselverwaltungsregelung aus MuG/QPR ambulant abgeleitet
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Es gibt KEINE bundes- oder landesgesetzliche Norm mit eigener Bußgeldhöhe für "Schlüsselbuch im Pflegedienst" — Pflicht
+  entsteht aus MuG/QPR (vertraglich via Versorgungsvertrag) plus zivil- und strafrechtlicher Allgemeinhaftung. Exakte QPR-Kriteriums-Nummer
+  (qb-Aspekt) und MuG-Kapitelnummer der aktuell gültigen Fassung sind nachzutragen. Aufbewahrungsdauer für ausgefüllte Schlüsselbücher
+  nicht normiert — Empfehlung: solange Klient versorgt + nachlaufende Verjährungsfrist (3 Jahre § 195 BGB / 10 Jahre § 199
+  BGB Höchstfrist), aber NICHT als Pflichtwert ins YAML geschrieben.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+      - private-zahler
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Ambulante Pflege/Intensivpflege mit Versorgungsvertrag (SGB XI/V) oder Privatzahlern impliziert regelmaessige
+      Schluesseluebernahme von Klienten in der Haeuslichkeit. MuG/QPR ambulant fordert eine schriftliche Schluesselverwaltungsregelung
+      (Schluesselbuch, Quittung, sichere Aufbewahrung, Anonymisierung, Verlustmeldekette); Verstoss kann zur Kuendigung des
+      Versorgungsvertrags (§ 74 SGB XI) sowie Haftpflicht-/Schadensersatzfolgen fuehren.
+    next_steps:
+    - Schluesselbuch (Papier oder digital) mit Spalten Klient/Schluessel-Nr./Datum/Empfang/Rueckgabe/Unterschrift anlegen
+    - Verschliessbaren Schluesselschrank oder Tresor in Geschaeftsraeumen installieren
+    - Anonymisierungs-Schema fuer Anhaenger definieren (z.B. Klient-Nr. statt Name/Adresse)
+    - Verfahrensanweisung Verlustmeldekette schreiben (Klient-Info, Schlossumbau-Regel, Versicherungsfall)
+    - PDL/QMB als Verantwortliche im QM-Handbuch hinterlegen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht stammt aus MuG/QPR ambulant und betrifft die Schluesseluebernahme in der Haeuslichkeit des Klienten.
+      Reine stationaere Settings (Heim, Tagespflege ohne Hausbesuche, Kurzzeitpflege, Hospiz, betreutes Wohnen) uebernehmen
+      keine Wohnungsschluessel von Klienten in dieser Form, daher entfaellt die Schluesselbuch-Pflicht aus diesem Rechtskreis.
+    next_steps:
+    - 'Falls Mischbetrieb mit ambulantem Standbein: Regel separat fuer ambulante Sparte aktivieren'
+    review_in_monaten: 24

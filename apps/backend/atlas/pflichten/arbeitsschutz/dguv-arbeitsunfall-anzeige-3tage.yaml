@@ -1,0 +1,97 @@
+id: dguv-arbeitsunfall-anzeige-3tage
+titel: Arbeitsunfall binnen 3 Tagen an die BGW melden
+kategorie: arbeitsschutz
+tags:
+- arbeitsunfall
+- meldepflicht
+- bgw
+- unfallversicherung
+- reaktiv
+quelle:
+  gesetz: Sozialgesetzbuch VII (SGB VII)
+  paragraph: § 193
+  link: https://www.gesetze-im-internet.de/sgb_7/__193.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 193 Abs. 1 Satz 1 — Anzeigepflicht des Unternehmers; ergänzend DGUV Vorschrift 1 § 31
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: meldung
+  beschreibung: Wenn ein Mitarbeitender einen Arbeitsunfall erleidet, der zu mehr als drei Tagen Arbeitsunfähigkeit führt,
+    oder wenn ein Mitarbeitender tödlich verunglückt, muss der Pflegedienst-Inhaber das binnen drei Tagen ab Kenntnis an die
+    BGW (Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege) melden. Auch Wegeunfälle vom/zum Dienst zählen.
+    Die Anzeige erfolgt elektronisch über das BGW-Online-Portal. Bei tödlichen oder Massenunfällen ist zusätzlich unverzüglich
+    (also nicht erst nach drei Tagen) zu informieren. Achtung — die Frist läuft ab dem Tag, an dem der Unternehmer von dem
+    Unfall erfährt, nicht ab dem Unfalltag.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: binnen 3 Tagen ab Kenntnis vom Unfall; bei tödlichem/Massenunfall unverzüglich
+  nachweis:
+    typ: bgw-unfallanzeige-eingangsbestaetigung
+    format: digital-signiert
+    aufbewahrung_jahre: 5
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000
+  rechtsgrundlage: SGB VII § 209 Abs. 1 Nr. 8 i.V.m. DGUV Vorschrift 1 § 32 — Höhe vor Atlas-Reife verifizieren
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), Memory-only ohne Live-Web-Tool
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. Insbesondere: (1) §193 Abs. 1 SGB VII Wortlaut zur 3-Tage-Schwelle und Fristbeginn, (2) DGUV V1 § 31 zur elektronischen
+  Form und Sofortmeldung bei tödlichem Unfall, (3) §209 Abs. 3 SGB VII Geldbußen-Obergrenze (aktueller Stand 2026), (4) §110
+  SGB VII zur Regress-Möglichkeit der BGW gegen den Unternehmer bei Pflichtverletzung. Verbandbuch nach DGUV V1 § 24 ist eigenständige
+  Pflicht (5 Jahre Aufbewahrung, jeder Bagatell-Unfall) — in separater Recherche-Session als eigene YAML ''dguv-v1-§24-verbandbuch''
+  anlegen. Bei GmbH-Pflegediensten greift § 9 OWiG (Handeln für einen anderen) — Geschäftsführer haftet persönlich. Anzeige
+  an die BGW ersetzt nicht die Meldung an das Gewerbeaufsichtsamt bei tödlichen/schweren Unfällen nach § 193 Abs. 5 SGB VII.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: SGB VII §193 ist eine reaktive Meldepflicht — sie greift nur, wenn tatsächlich ein Arbeitsunfall mit >3 Tagen
+      AU oder ein tödlicher/Massenunfall eintritt. Jeder Pflegedienst mit Beschäftigten muss den Prozess (BGW-Online-Zugang,
+      Frist-Tracking, Verantwortlichkeit Inhaber/PDL) vorbereitet haben, aber die konkrete Meldung erfolgt erst im Anlassfall
+      binnen 3 Tagen ab Kenntnis.
+    next_steps:
+    - BGW-Online-Portal-Zugang einrichten (vor erstem Unfall)
+    - Verantwortlichkeit Unfallmeldung im QM-Handbuch auf Inhaber/PDL festlegen
+    - Mitarbeitende über Meldepflicht an Vorgesetzte instruieren
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: 'Ohne Beschäftigte (reiner Solo-Inhaber ohne Angestellte) entfällt die Arbeitsunfallanzeige nach §193 SGB
+      VII — Inhaber selbst ist nicht über die BGW-Arbeitnehmer-Versicherung pflichtversichert (Ausnahme: freiwillige Unternehmerversicherung,
+      dann eigene Regeln).'
+    review_in_monaten: 12

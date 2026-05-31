@@ -1,0 +1,132 @@
+id: icw-wundexperten-zertifikat
+titel: Wundexperten-Qualifikation (ICW/DGfW/TÜV) für Mitarbeitende in der Wundversorgung
+kategorie: personalqualifikation
+tags:
+- wundversorgung
+- icw
+- dgfw
+- kassenvertrag
+- faktischer-standard
+- fortbildung
+quelle:
+  gesetz: Sozialgesetzbuch V (SGB V) i.V.m. Rahmen- und Landesverträgen nach § 132a SGB V
+  paragraph: § 132a SGB V
+  link: https://www.gesetze-im-internet.de/sgb_5/__132a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 132a Abs. 4 SGB V — Versorgungsverträge / Rahmenempfehlungen mit den Spitzenverbänden der Pflegedienste;
+    konkrete Qualifikations-Anforderungen ergeben sich aus den jeweiligen Landesverträgen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: Pflegedienste, die Wundversorgung als Leistung der häuslichen Krankenpflege (§ 37 SGB V) abrechnen, müssen
+    je nach Landes- bzw. Kassenvertrag (§ 132a SGB V) mindestens eine Pflegefachkraft mit anerkannter Wundexperten-Zusatzqualifikation
+    (z.B. Wundexperte ICW, Fachtherapeut Wunde DGfW, TÜV-zertifizierter Wundexperte) vorhalten. In vielen Verträgen ist diese
+    Qualifikation Voraussetzung für die Abrechenbarkeit komplexer Wundversorgungs-Positionen. Das Zertifikat ist auf Anforderung
+    der Kasse oder bei Prüfungen vorzulegen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme der Wundversorgung als Vertragsleistung — spätestens zum Vertragsabschluss nach § 132a SGB
+    V
+  nachweis:
+    typ: zertifikat
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine OWiG-Norm — Sanktion ergibt sich aus dem jeweiligen Versorgungsvertrag nach § 132a SGB V (Honorar-Rückforderung,
+    Vertragskündigung)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Welle Verbände/faktische Standards)
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtige Auslegungsfrage: Pflicht entsteht NICHT direkt aus § 132a SGB V, sondern erst aus den auf seiner Grundlage geschlossenen
+  Landes-/Kassenverträgen — also faktischer Standard mit Vertragspflicht-Charakter, keine bundesgesetzliche Pflicht. Reichweite
+  (mindestens eine Fachkraft vs. alle wundversorgenden MAs) ist vertragsabhängig und vor Freigabe pro Bundesland/Kasse zu
+  konsolidieren. Sanktion ist KEINE Ordnungswidrigkeit (geldbusse_bis_eur=null korrekt), sondern Vertragsverstoß mit Risiko
+  der Versorgungsvertrags-Kündigung. Parallel-Pflicht: DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden"
+  — separate YAML, kein Duplikat hier. Rezertifizierungs-Pflicht (ICW: 8 h Fortbildung/Jahr, Rezert alle 5 Jahre) als eigene
+  Folge-Pflicht icw-wundexperten-rezertifizierung erfassen. md_qpr_aspekt.betrifft leer gelassen, da QB-Codes für Wundversorgung
+  im Kontext nicht verifiziert — manuell ergänzen bei Atlas-Reife review.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte: Wundexperten-Zertifikat (ICW/DGfW/TÜV) erst relevant, sobald tatsächlich
+      Wundversorgung im Rahmen der häuslichen Krankenpflege nach §37 SGB V abgerechnet wird und/oder weitere Pflegefachkräfte
+      eingestellt werden. Bei Vertragsabschluss nach §132a SGB V neu prüfen.'
+    review_in_monaten: 6
+    next_steps:
+    - Prüfen, ob Versorgungsvertrag nach §132a SGB V Wundversorgungs-Positionen umfasst
+    - 'Bei Aufnahme der Wundversorgung als Vertragsleistung: eigene Qualifikation oder Kooperationspartner nachweisen'
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: 'Pflegedienst mit Beschäftigten, der häusliche Krankenpflege nach SGB V (potenziell inkl. Wundversorgung
+      §37) abrechnet: In den meisten Landes-/Kassenverträgen nach §132a SGB V ist mindestens eine Pflegefachkraft mit anerkannter
+      Wundexperten-Zusatzqualifikation (ICW/DGfW/TÜV) Voraussetzung für die Abrechenbarkeit komplexer Wundversorgungs-Positionen.
+      Konkrete Pflicht ist vertragsabhängig — pro Bundesland/Kasse zu verifizieren.'
+    review_in_monaten: 12
+    next_steps:
+    - Im jeweiligen Landes-/Kassenvertrag §132a SGB V prüfen, ob und in welchem Umfang Wundexperten-Qualifikation gefordert
+      ist
+    - Zertifikat einer Pflegefachkraft (Wundexperte ICW / Fachtherapeut Wunde DGfW / TÜV) einholen und aufbewahren
+    - 'Rezertifizierung (ICW: 8h Fortbildung/Jahr, Rezert alle 5 Jahre) als Folge-Pflicht einplanen'
+- wenn:
+    leistung:
+      not_in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne Abrechnung von häuslicher Krankenpflege nach SGB V (insb. §37 / Wundversorgung) entsteht aus den Versorgungsverträgen
+      nach §132a SGB V keine Pflicht zum Vorhalten einer Wundexperten-Zertifizierung. Reine SGB-XI- oder Privatzahler-Dienste
+      sind nicht betroffen.
+    review_in_monaten: 24
+    next_steps:
+    - Bei zukünftiger Erweiterung des Leistungsspektrums um SGB-V-HKP erneut prüfen

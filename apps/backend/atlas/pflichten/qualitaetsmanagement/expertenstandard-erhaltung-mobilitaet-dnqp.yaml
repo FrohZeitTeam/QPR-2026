@@ -1,0 +1,123 @@
+id: expertenstandard-erhaltung-mobilitaet-dnqp
+titel: Expertenstandard Erhaltung und Foerderung der Mobilitaet (DNQP) anwenden
+kategorie: qualitaetsmanagement
+tags:
+- dnqp
+- expertenstandard
+- mobilitaet
+- assessment
+- sturzprophylaxe-bruecke
+- pflegeplanung
+quelle:
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 113a (Expertenstandards) i.V.m. DNQP-Expertenstandard
+    "Erhaltung und Foerderung der Mobilitaet in der Pflege"
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113a Abs. 1 und Abs. 3 SGB XI; DNQP-Expertenstandard Mobilitaet, 1. Aktualisierung 2020, Standardkriterien
+    S1-S6/P1-P6/E1-E6
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard "Erhaltung und Foerderung der Mobilitaet" umsetzen: bei jedem
+    Pflegebeduerftigen ein geeignetes Mobilitaets-Assessment durchfuehren (z.B. beim Erstkontakt, bei Veraenderung des Gesundheitszustands),
+    individuell mobilitaetsfoerdernde Massnahmen planen, durchfuehren und evaluieren sowie dies nachvollziehbar in der Pflegedokumentation
+    festhalten. Im ambulanten Setting reicht in der Regel ein kursorisches Assessment beim Erstbesuch plus anlassbezogene
+    Reevaluation. Pflegende muessen ueber mobilitaetsbezogenes Fachwissen verfuegen (Strukturqualitaet). Ergebnis: der Pflegebeduerftige
+    hat seine Mobilitaet erhalten/gefoerdert oder ein dokumentierter Grund liegt vor. Brueckenfunktion zur Sturzprophylaxe
+    — beide Standards greifen ineinander.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - alle-mitarbeitende
+  frequenz: anlassbezogen
+  erste_faelligkeit: bei Erstaufnahme der Versorgung und bei jeder relevanten Veraenderung des Gesundheits- oder Mobilitaetszustands
+  nachweis:
+    typ: pflegedokumentation-mobilitaets-assessment-massnahmenplan-evaluation
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine OWiG-Sanktion in § 113a SGB XI selbst; mittelbare Folgen ueber MD-Qualitaetspruefung (§ 114 ff. SGB
+    XI), Notenabwertung in der QPR sowie ggf. Massnahmen nach § 115 SGB XI (Kuerzung Verguetung, Versorgungsvertragsmassnahmen)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft:
+  - qb4
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, memory-basiert)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bussgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: aktuelle DNQP-Aktualisierungs-Version, exakter Wortlaut Reevaluations-Frequenz, MD-QPR Aspekt-Codes (qb4.x)
+  fuer Mobilitaet, Aufbewahrungsfrist Pflegedokumentation. Saubere Trennung zur eigenen Pflicht expertenstandard-sturzprophylaxe-dnqp
+  — Mobilitaets-Assessment ist Voraussetzung fuer Sturzrisiko-Einschaetzung, beide Standards aber separat zu fuehren. Verbindlichkeit
+  nach § 113a Abs. 3 SGB XI ("unmittelbar verbindlich") gilt grundsaetzlich, im ambulanten Setting aber praktisch oft nur
+  kursorisch umsetzbar — MD prueft trotzdem. Kein OWiG-Bussgeld, Druckmittel ist QPR-Note und Versorgungsvertrag.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: DNQP-Expertenstandard Mobilitaet ist nach § 113a Abs. 3 SGB XI unmittelbar verbindlich fuer alle SGB-XI-zugelassenen
+      Pflegedienste in den Settings ambulant, stationaer, Tages- und Kurzzeitpflege. MD prueft die Umsetzung im Rahmen der
+      QPR (qb4).
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Expertenstandards nach § 113a SGB XI binden nur SGB-XI-Pflegeeinrichtungen. Settings wie reine Intensivpflege
+      (SGB V), Hospiz, betreutes Wohnen oder § 38a-WGs ohne SGB-XI-Versorgungsvertrag fallen nicht in den Geltungsbereich.
+    review_in_monaten: 24
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne SGB-XI-Versorgungsvertrag (z.B. reine Privatzahler-Dienste oder ausschliesslich SGB-V-haeusliche Krankenpflege)
+      greift § 113a SGB XI nicht; der DNQP-Standard ist dann nicht unmittelbar verbindlich, fachlich aber empfohlen.
+    review_in_monaten: 12

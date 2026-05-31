@@ -1,0 +1,153 @@
+id: hygiene-begehung-intern
+titel: Interne Hygiene-Begehung zur Überprüfung des Hygieneplans
+kategorie: hygiene
+tags:
+- hygieneplan
+- selbstaudit
+- infektionsschutz
+- begehung
+- ifsg
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG) — §§ 23, 36 i.V.m. Länder-Hygieneverordnungen (z.B. MedHygVO BW, HygVO NRW)
+  paragraph: § 36 Abs. 1 i.V.m. § 23 IfSG
+  link: https://www.gesetze-im-internet.de/ifsg/__36.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 36 Abs. 1 IfSG (Hygieneplan-Pflicht); ergänzend Länder-Hygieneverordnungen — Frequenz variiert je
+    Bundesland
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: begehung
+  beschreibung: Der Pflegedienst überprüft regelmäßig selbst (interne Begehung / Hygiene-Audit), ob die im Hygieneplan festgelegten
+    Verfahren (Händehygiene, Flächendesinfektion, Aufbereitung von Hilfsmitteln, Umgang mit Schutzkleidung, Wäschehygiene,
+    MRE-Management) im Alltag tatsächlich eingehalten werden. Begehungsergebnisse werden schriftlich dokumentiert; festgestellte
+    Abweichungen werden mit Maßnahmen und Wiedervorlage hinterlegt. Bei Begehungen des Gesundheitsamts nach § 23 / § 36 IfSG
+    dient das Protokoll als Nachweis der Selbstüberwachung.
+  verantwortlich:
+  - pdl
+  - hygienebeauftragte
+  - qmb
+  frequenz: jaehrlich
+  erste_faelligkeit: spätestens 12 Monate nach Betriebsaufnahme bzw. nach Inkraftsetzung des Hygieneplans; Folge-Begehungen
+    gemäß Festlegung im Hygieneplan
+  nachweis:
+    typ: begehungsprotokoll-hygiene
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 25000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 73 Abs. 1a Nr. 20 IfSG (mittelbar — sanktioniert Verstöße gegen § 36 Abs. 1 IfSG / Hygieneplan-Pflicht;
+    Anwendbarkeit auf unterlassene interne Begehung manuell prüfen)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus:
+  - hygieneplan-ifsg-§36
+md_qpr_aspekt:
+  betrifft:
+  - qb4
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst via qm-research-agent v1.0.0 (Memory-only, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Knackpunkte: (a) § 36 IfSG nennt KEINE wortlautliche Frequenz für interne Begehungen — `jaehrlich` ist Branchenpraxis/Hygieneplan-Selbstbindung,
+  nicht Gesetzeswortlaut; (b) § 23 IfSG adressiert primär medizinische Einrichtungen, ambulante Pflege nur mittelbar; (c)
+  Länder-Hygieneverordnungen variieren stark (BW MedHygVO, NRW HygVO, BY HygMedVO) — ambulant oft schwächer als stationär,
+  aber nicht 0; konkrete Länder-§ je Bundesland manuell ergänzen, ggf. eigene Pflicht-YAMLs pro Land; (d) Sanktionsnorm §
+  73 Abs. 1a Nr. 20 IfSG sanktioniert Hygieneplan-Verstoß bis 25.000 € — Übertragung auf unterlassene interne Begehung juristisch
+  zu prüfen; (e) abhaengigkeiten.setzt_voraus referenziert `hygieneplan-ifsg-§36` (separat zu erfassen, falls noch nicht im
+  Atlas); (f) aufbewahrung_jahre: null, weil nicht gesetzlich fixiert — Branchenpraxis 5 Jahre analog Hygieneplan-Doku; (g)
+  md_qpr_aspekt qb4 (Organisation/Hygiene) ist Heuristik — gegen aktuellen MD-QPR-Katalog ambulant verifizieren.'
+inferenz:
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht greift laut geltungsbereich nur fuer ambulante/stationaere Pflege, Tages-, Kurzzeit- und ambulante
+      Intensivpflege. Andere Settings (Hospiz, betreutes Wohnen, Pflege-WG §38a) sind nicht im Scope dieser Pflicht-YAML.
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbststaendige ohne Beschaeftigte fuehren typischerweise keine formale interne Hygiene-Begehung im
+      Sinne eines Audits durch; die Hygieneplan-Selbstkontrolle bleibt jedoch IfSG-Pflicht. Sobald Personal eingestellt wird
+      oder eine Hygienebegehung des Gesundheitsamts ansteht, wird die Pflicht aktiv.
+    review_in_monaten: 12
+    next_steps:
+    - Bei Personalaufbau Pflicht reaktivieren
+    - Hygieneplan-Pflicht (hygieneplan-ifsg-§36) bleibt unabhaengig bestehen
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    org.bestehende_rollen.hygienebeauftragte: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Hygienebeauftragte:r ist benannt — interne Hygiene-Begehung (mindestens jaehrlich) gehoert zum Kernaufgabenbereich
+      und dient als Nachweis der Selbstueberwachung gem. § 36 IfSG. Branche faellt in den Geltungsbereich.
+    review_in_monaten: 12
+    next_steps:
+    - Begehungsplan im Hygieneplan verankern
+    - Begehungsprotokoll-Vorlage bereitstellen
+    - Wiedervorlage fuer Folge-Begehung im Atlas terminieren
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Pflegedienst mit mindestens einer beschaeftigten Person im pflegerischen Setting — Hygieneplan-Pflicht nach
+      § 36 Abs. 1 IfSG inkl. branchenueblicher jaehrlicher Selbstueberwachung greift. Verantwortlich sind PDL/QMB auch ohne
+      separat benannte:n Hygienebeauftragte:n.
+    review_in_monaten: 12
+    next_steps:
+    - Verantwortlichkeit (PDL/QMB/Hygienebeauftragte) festlegen
+    - Begehungsprotokoll-Vorlage einfuehren
+    - Jaehrliche Wiedervorlage terminieren

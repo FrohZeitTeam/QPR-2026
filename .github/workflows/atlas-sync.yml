@@ -1,0 +1,78 @@
+name: Atlas-Validierung
+
+on:
+  push:
+    branches: [feat/qpr-mvp, main]
+    paths:
+      - 'apps/backend/atlas/**'
+      - 'apps/backend/app/atlas/**'
+      - 'apps/backend/tests/atlas/**'
+      - 'apps/backend/scripts/sync_atlas.sh'
+      - '.github/workflows/atlas-sync.yml'
+  pull_request:
+    paths:
+      - 'apps/backend/atlas/**'
+      - 'apps/backend/app/atlas/**'
+      - 'apps/backend/tests/atlas/**'
+  workflow_dispatch: {}
+
+jobs:
+  validate-atlas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install pyyaml jsonschema pydantic
+
+      - name: Atlas-Pin sichtbar
+        run: |
+          echo "=== apps/backend/atlas/VERSION ==="
+          cat apps/backend/atlas/VERSION || (echo "::error::VERSION-Datei fehlt — sync_atlas.sh laufen lassen" && exit 1)
+
+      - name: Schema-Validierung aller Pflichten
+        run: |
+          python -c "
+          import json, yaml
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          atlas = Path('apps/backend/atlas')
+          schema = json.loads((atlas / 'pflichten' / '_schema.json').read_text())
+          v = Draft202012Validator(schema)
+
+          def norm_dates(x):
+              import datetime
+              if isinstance(x, datetime.date): return x.isoformat()
+              if isinstance(x, dict): return {k: norm_dates(v) for k,v in x.items()}
+              if isinstance(x, list): return [norm_dates(v) for v in x]
+              return x
+
+          errs = []
+          count = 0
+          for f in sorted(atlas.glob('pflichten/**/*.yaml')):
+              if f.name == '_index.yaml': continue
+              count += 1
+              d = yaml.safe_load(f.read_text())
+              for e in v.iter_errors(norm_dates(d)):
+                  loc = '/'.join(str(p) for p in e.absolute_path)
+                  errs.append(f'{f.relative_to(atlas)} {loc}: {e.message[:150]}')
+          print(f'Geprüft: {count} Pflichten, Fehler: {len(errs)}')
+          for e in errs[:20]: print(f'  - {e}')
+          assert not errs, f'Atlas-Schema-Validierung fehlgeschlagen: {len(errs)} Fehler'
+          "
+
+      - name: Profil-Vocabulary vorhanden
+        run: |
+          [ -f apps/backend/atlas/scope/profil-vocabulary.yaml ] || (echo "::error::profil-vocabulary.yaml fehlt" && exit 1)
+
+      - name: Atlas-Tests (Skelett + Integration)
+        working-directory: apps/backend
+        run: |
+          pip install -r requirements.txt
+          PYTHONPATH=. pytest -q tests/atlas/

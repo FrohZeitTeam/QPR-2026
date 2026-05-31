@@ -140,7 +140,37 @@ def root() -> dict:
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "version": "0.1.0"}
+    atlas_info: dict = {"loaded": False}
+    repo = getattr(app.state, "atlas_repo", None)
+    if repo is not None:
+        atlas_info = {
+            "loaded": True,
+            "version": repo.version,
+            "pflichten_count": len(repo.pflichten),
+            "master_pflichten": len(repo.master_pflichten),
+            "snapshot_date": repo.version_meta.get("date", "unknown"),
+            "schema_version": repo.version_meta.get("schema_version", "unknown"),
+        }
+    return {"status": "ok", "version": "0.1.0", "atlas": atlas_info}
+
+
+@app.on_event("startup")
+def _load_atlas_on_boot() -> None:
+    """Lädt den Atlas (Issue #245) in app.state.atlas_repo.
+
+    Bei Schema-Fehlern: NICHT abbrechen (sonst startet die App nicht), aber
+    in app.state.atlas_repo=None markieren. /health zeigt loaded=False.
+    """
+    from app.atlas import load_atlas
+    try:
+        repo = load_atlas(strict=False)
+        app.state.atlas_repo = repo
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).warning(
+            "Atlas-Boot fehlgeschlagen — App läuft ohne Atlas: %s", e,
+        )
+        app.state.atlas_repo = None
 
 
 _INSECURE_SECRETS = frozenset({"", "change-me", "changeme", "secret", "dev", "test"})

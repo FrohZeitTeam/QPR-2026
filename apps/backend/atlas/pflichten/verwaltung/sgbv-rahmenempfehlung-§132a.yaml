@@ -1,0 +1,116 @@
+id: sgbv-rahmenempfehlung-§132a
+titel: Versorgungsvertrag HKP nach § 132a SGB V (Landesrahmenvertrag-Bindung)
+kategorie: verwaltung
+tags:
+- hkp
+- sgb-v
+- rahmenvertrag
+- versorgungsvertrag
+- abrechnung
+quelle:
+  gesetz: Fünftes Buch Sozialgesetzbuch (SGB V)
+  paragraph: § 132a
+  link: https://www.gesetze-im-internet.de/sgb_5/__132a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Abs. 1 (Rahmenempfehlung GKV-SV), Abs. 4 (Verträge Landesverbände / Leistungserbringer)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: Wer häusliche Krankenpflege (HKP) zulasten der gesetzlichen Krankenkassen erbringen will, muss einen Versorgungsvertrag
+    auf Basis des jeweiligen Landesrahmenvertrags nach § 132a Abs. 4 SGB V abgeschlossen haben. Der Vertrag regelt verbindlich
+    Eignung des Trägers, Qualifikation der verantwortlichen Pflegefachkraft und der Mitarbeitenden, Abrechnungs- und Datenträgeraustausch-Modalitäten
+    sowie Qualitätsanforderungen. Ohne gültigen Vertrag besteht kein Vergütungsanspruch gegen die Krankenkasse — bereits abgerechnete
+    Leistungen können zurückgefordert werden.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme der HKP-Leistungserbringung zulasten der GKV
+  nachweis:
+    typ: versorgungsvertrag-urkunde-und-beitrittserklaerung
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: vertragsrechtlich — Sanktionen ergeben sich aus § 132a Abs. 4 SGB V i. V. m. dem jeweiligen Landesrahmenvertrag
+    (keine OWiG-Sanktion)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tool)
+  bearbeiter: qm-research-agent (Claude Opus 4.7)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  § 132a SGB V ist Strukturnorm (Vertragsabschluss-Pflicht der Krankenkassen) — die Pflicht des Pflegedienstes ist faktisch
+  die Vertragsbindung selbst. Inhaltliche Pflichten (Personalqualifikation, Abrechnung nach § 302 SGB V, Hygiene) sollten
+  als eigene Pflichten-YAMLs modelliert werden, die hierauf via abhaengigkeiten.setzt_voraus verweisen. Landesrahmenverträge
+  variieren — ggf. pro Bundesland eigene Pflicht-Datensätze (z. B. landesrahmenvertrag-hkp-by). Aufbewahrungsfrist HKP-Abrechnungsbelege
+  offen — § 132a regelt sie nicht, vermutlich 10 Jahre aus § 257 HGB / § 147 AO + Landesrahmenvertrag, nicht geraten.
+inferenz:
+- wenn:
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Wer HKP zulasten der GKV erbringen will (Leistung sgb-v-haeusliche-krankenpflege) UND als ambulanter oder
+      Intensivpflege-Dienst tätig ist, benötigt zwingend einen Versorgungsvertrag nach § 132a Abs. 4 SGB V auf Basis des Landesrahmenvertrags.
+      Ohne Vertrag kein Vergütungsanspruch — bereits abgerechnete Leistungen können zurückgefordert werden.
+    next_steps:
+    - Beitritt zum Landesrahmenvertrag § 132a SGB V des Standort-Bundeslands prüfen/abschließen
+    - Versorgungsvertrags-Urkunde + Beitrittserklärung als PDF im Atlas hinterlegen
+    - 'Bei Multi-Bundesland-Betrieb: pro Bundesland eigene Vertragsbindung sicherstellen'
+    review_in_monaten: 12
+- wenn:
+    leistung:
+      not_in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: § 132a SGB V betrifft ausschließlich die Erbringung häuslicher Krankenpflege zulasten der GKV. Wenn der Dienst
+      keine SGB-V-HKP abrechnet (z.B. reiner SGB-XI-Pflegedienst, Tagespflege ohne HKP, reine Privatzahler), entfällt die
+      Versorgungsvertrags-Pflicht nach § 132a.
+    next_steps:
+    - 'Bei späterer Aufnahme von HKP-Leistungen: Status erneut prüfen'
+    review_in_monaten: 24
+- wenn:
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Leistung HKP ist aktiviert, aber keine der HKP-typischen Branchen (pflege-ambulant, intensivpflege-ambulant)
+      ist gewählt. Ungewöhnliche Konstellation — möglicherweise Hospiz/Pflege-WG mit HKP-Erbringung. Manuell klären, ob §
+      132a-Vertrag separat erforderlich ist oder über Versorgungsvertrag der Hauptbranche abgedeckt wird.
+    next_steps:
+    - Branchen-Setting verifizieren und ggf. um pflege-ambulant ergänzen
+    - Mit Landes-Krankenkassenverband klären, ob § 132a-Vertrag für die gewählte Settings-Kombination nötig ist
+    review_in_monaten: 3

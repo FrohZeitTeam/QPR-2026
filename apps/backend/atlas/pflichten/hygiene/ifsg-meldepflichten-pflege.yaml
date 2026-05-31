@@ -1,0 +1,146 @@
+id: ifsg-meldepflichten-pflege
+titel: Meldung von Häufungen meldepflichtiger Infektionen an das Gesundheitsamt
+kategorie: hygiene
+tags:
+- ifsg
+- meldepflicht
+- gesundheitsamt
+- norovirus
+- mrsa
+- ausbruch
+- haeufung
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG)
+  paragraph: § 6 Abs. 3 i.V.m. § 8 Abs. 1 Nr. 7 und § 9 Abs. 3
+  link: https://www.gesetze-im-internet.de/ifsg/__6.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 6 Abs. 3 (Häufung nosokomialer Infektionen), § 8 (zur Meldung Verpflichtete), § 9 Abs. 3 (Frist
+    24 h)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: meldung
+  beschreibung: Wenn in der Einrichtung zwei oder mehr gleichartige Erkrankungen auftreten, bei denen ein epidemischer Zusammenhang
+    wahrscheinlich oder zu vermuten ist (z.B. Norovirus-Ausbruch, MRSA-Häufung, gehäuft Atemwegsinfekte), muss die Einrichtungsleitung
+    dies unverzüglich, spätestens binnen 24 Stunden, an das zuständige Gesundheitsamt melden. Das gilt auch bei Verdachtsfällen
+    und auch dann, wenn noch kein Arzt eine Diagnose gestellt hat. Die ärztliche Einzelfall-Meldung (z.B. Norovirus-Nachweis)
+    bleibt Aufgabe des behandelnden Arztes bzw. des Labors — die Häufungs-Meldung trifft die Pflegedienst-Leitung zusätzlich.
+  verantwortlich:
+  - pdl
+  - hygienebeauftragte
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: unverzüglich bei Kenntnis einer Häufung, spätestens binnen 24 Stunden
+  nachweis:
+    typ: meldebogen-gesundheitsamt
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 25000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 73 Abs. 1a IfSG (Bußgeldhöhe manuell verifizieren)
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus:
+  - ifsg-hygieneplan
+md_qpr_aspekt:
+  betrifft:
+  - qb5
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
+  bearbeiter: claude-opus-4.7-qm-research-agent
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Knackpunkt: §6 Abs. 3 IfSG verweist auf Einrichtungen nach §23 Abs. 4 — ambulante Pflegedienste sind dort nicht explizit
+  gelistet, fallen jedoch unter §36 Abs. 1 Nr. 7. Die direkte Häufungs-Meldepflicht für ambulante Pflegedienste leitet sich
+  praxistauglich aus §6 Abs. 1 Nr. 2 (zwei oder mehr gleichartige Erkrankungen mit wahrscheinlichem epidemischen Zusammenhang)
+  i.V.m. §8 Abs. 1 Nr. 7 ab. Einzelfall-Meldung Norovirus (§7 Abs. 1 Nr. 34) und MRSA-Blut/Liquor-Nachweis (§7 Abs. 1 Nr.
+  38) sind Labor-/Arztpflicht, NICHT Pflegedienst-Pflicht. DEMIS-Anbindung (§14 IfSG) seit 2023 prüfen. Aufbewahrungsfrist
+  der Melde-Dokumentation in IfSG nicht geregelt — null gelassen, im Notebook offen.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne weitere Beschäftigte: Meldepflicht nach §6 Abs. 3 IfSG bleibt formal bestehen,
+      ist aber rein anlassbezogen (Häufung muss eintreten). Vorbereitung (Meldeweg, Gesundheitsamts-Kontakt) kann zurückgestellt
+      werden, bis tatsächlich ein zweiter gleichartiger Fall auftritt — bei Einzelversorgung statistisch unwahrscheinlich.'
+    review_in_monaten: 12
+    next_steps:
+    - Telefonnummer und E-Mail des zuständigen Gesundheitsamtes notieren
+    - 'Bei erstem Auffälligkeits-Fall: Vorbereitung auf erforderlich hochstufen'
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Pflegedienst mit SGB-XI- oder SGB-V-HKP-Versorgung in einer der pflegerelevanten Branchen: §6 Abs. 3 IfSG
+      i.V.m. §8 Abs. 1 Nr. 7 verpflichtet die Einrichtungsleitung zur Häufungs-Meldung binnen 24 h. Vorbereitung (Kenntnis
+      Meldeweg, Meldebogen, DEMIS-Zugang) muss sofort vorhanden sein, da im Ernstfall keine Recherche-Zeit bleibt. Bußgeld
+      bis 25.000 EUR (§73 Abs. 1a IfSG).'
+    review_in_monaten: 12
+    next_steps:
+    - Zuständiges Gesundheitsamt identifizieren (Sitz der Einrichtung bzw. Sitz des Klienten bei ambulant)
+    - Meldebogen des Gesundheitsamts oder DEMIS-Zugang (§14 IfSG) einrichten
+    - Verfahrensanweisung 'Verdacht auf Infektionshäufung' im Hygieneplan verankern
+    - PDL und Hygienebeauftragte:r auf 24-h-Meldefrist schulen
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Branche fällt nicht in den Geltungsbereich der Pflicht (z.B. ausschließlich Hospiz oder betreutes-Wohnen
+      ohne Pflegeleistung). §6 Abs. 3 IfSG knüpft an Pflegeeinrichtungen mit medizinisch-pflegerischer Versorgung an. Einzelfall-Meldepflichten
+      des behandelnden Arztes bleiben davon unberührt.
+    review_in_monaten: 24
+    next_steps:
+    - 'Bei Aufnahme von SGB-XI- oder HKP-Versorgung: Pflicht neu bewerten'

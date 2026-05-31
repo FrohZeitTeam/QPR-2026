@@ -1,0 +1,140 @@
+id: haftungsversicherung-betriebshaftpflicht-pflege
+titel: Berufs-/Betriebshaftpflicht mit branchenspezifischer Deckung (Pflege)
+kategorie: verwaltung
+tags:
+- haftpflicht
+- versicherung
+- versorgungsvertrag
+- rahmenvertrag-§75
+- behandlungspflege
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) iVm Landes-Rahmenverträgen nach § 75 SGB XI
+  paragraph: § 75 SGB XI (iVm § 72 SGB XI)
+  link: https://www.gesetze-im-internet.de/sgb_11/__75.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'Pflicht entsteht mittelbar: Landes-Rahmenverträge nach § 75 SGB XI konkretisieren Zulassungsvoraussetzungen
+    (u.a. Haftpflichtversicherung mit Mindestdeckung) für den Versorgungsvertrag nach § 72 SGB XI. Konkrete Deckungssummen
+    variieren je Bundesland — vor Atlas-Reife review pro Bundesland zu verifizieren.'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: 'Jeder zugelassene Pflegedienst muss durchgehend eine Berufs-/Betriebshaftpflichtversicherung mit branchenspezifischer
+    Deckung unterhalten. Die Mindestdeckungssummen sind im Landes-Rahmenvertrag nach § 75 SGB XI des jeweiligen Bundeslandes
+    festgelegt (häufige Größenordnung: 3–5 Mio EUR pauschal für Personen- und Sachschäden je Versicherungsfall, teils mit
+    separatem Vermögensschaden-Baustein). Eine Standard-Betriebshaftpflicht (AHB) reicht in der Praxis nicht aus, weil Behandlungspflege
+    (Injektionen, Verbandwechsel, Medikamentengabe nach SGB V) häufig vom Heilbehandlungs-Ausschluss erfasst ist — es braucht
+    einen Pflegedienst-/Heilwesen-Baustein, der Behandlungspflege explizit mitversichert. Ohne wirksame BHV ist die Zulassung
+    als Vertragspartner der Pflegekassen (Versorgungsvertrag § 72 SGB XI) gefährdet bzw. kündbar.'
+  verantwortlich:
+  - inhaber
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Abschluss des Versorgungsvertrags nach § 72 SGB XI (also vor Aufnahme des Betriebs als zugelassener
+    Pflegedienst)
+  nachweis:
+    typ: versicherungspolice-und-deckungsbestaetigung
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen) iVm Landes-Rahmenvertrag
+    § 75 SGB XI
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+  - betriebsuntersagung
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Welle qm-research)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkrete Mindestdeckungssummen NICHT im YAML hartcodiert, weil je Bundesland im Landes-Rahmenvertrag § 75 SGB XI unterschiedlich
+  (häufig zitiert: 5 Mio EUR Personen-/2 Mio EUR Sachschäden, aber nicht live verifiziert). Vor Reife review: (1) je Bundesland
+  aktuellen Rahmenvertrag prüfen und ggf. 16 Sub-Pflichten erzeugen oder Tabelle ergänzen, (2) klären ob für reine Privatzahler-Dienste
+  (ohne Versorgungsvertrag) eine andere Rechtsgrundlage greift, (3) Behandlungspflege-Deckung gegen Rahmenvertrag § 132a SGB
+  V abgleichen, (4) Aufbewahrungsfrist der Police final festlegen (vermutlich HGB § 257 = 10 Jahre nach Vertragsende, aber
+  nicht spezifisch belegt). Sanktion: keine direkte OWi/Geldbuße — mittelbare Sanktion über Vertragsrecht (Kündigung Versorgungsvertrag,
+  persönliche Haftung im Schadensfall).'
+inferenz:
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte: Bei Aufnahme des Pflegebetriebs ist die Berufs-/Betriebshaftpflicht
+      mit Heilwesen-Baustein erforderlich, vor erster Beschäftigung bzw. vor Versorgungsvertrags-Abschluss greift sie aber
+      faktisch nur, wenn Versorgungsvertrag oder Privatzahler-Betrieb tatsächlich startet — daher anlassbezogen zu klären,
+      sobald operativer Betrieb beginnt.'
+    next_steps:
+    - Pflegedienst-spezifische BHV-Police mit Heilwesen-/Behandlungspflege-Baustein einholen
+    - Mindestdeckung je Bundesland gemäß Landes-Rahmenvertrag § 75 SGB XI prüfen
+    review_in_monaten: 6
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Zulassungs-Voraussetzung für den Versorgungsvertrag nach § 72 SGB XI iVm Landes-Rahmenvertrag § 75 SGB XI:
+      Standard-AHB reicht nicht aus, da Behandlungspflege (SGB V) regelmäßig vom Heilbehandlungs-Ausschluss erfasst ist —
+      es braucht eine BHV mit Heilwesen-/Pflegedienst-Baustein und der im jeweiligen Landes-Rahmenvertrag definierten Mindestdeckung
+      (oft 3–5 Mio EUR pauschal). Ohne wirksame BHV droht Kündigung des Versorgungsvertrags und persönliche Haftung im Schadensfall.'
+    next_steps:
+    - Aktuellen Landes-Rahmenvertrag nach § 75 SGB XI auf Mindestdeckungssumme prüfen
+    - Police-Wording auf expliziten Einschluss Behandlungspflege (Injektionen, Verbandwechsel, Medikamentengabe) verifizieren
+    - Deckungsbestätigung als PDF zur Vorlage bei Kassen ablegen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: 'Pflege-Setting ohne SGB-XI/SGB-V-Leistungen (z.B. reiner Privatzahler-Dienst): Eine pflegespezifische Berufs-/Betriebshaftpflicht
+      mit Heilwesen-Baustein ist hier nicht zwingend über § 75 SGB XI getriggert, in der Praxis aber unverzichtbar wegen Behandlungspflege-Risiken
+      und persönlicher Haftung. Rechtsgrundlage und konkrete Mindestdeckung sind im Pflicht-YAML als offener Klärungspunkt
+      markiert.'
+    next_steps:
+    - Klären, ob Versorgungsvertrag/§ 132a SGB V-Vertrag besteht oder geplant ist
+    - 'Falls reiner Privatzahler: BHV mit Heilwesen-Baustein dennoch vertraglich empfohlen, Deckungshöhe nach Risikoprofil
+      festlegen'
+    review_in_monaten: 12

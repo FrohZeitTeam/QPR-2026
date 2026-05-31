@@ -1,0 +1,110 @@
+id: dsgvo-art-33
+titel: Datenpanne binnen 72h an Landesdatenschutzbeauftragte melden
+kategorie: datenschutz
+tags:
+- dsgvo
+- datenpanne
+- meldepflicht
+- aufsichtsbehoerde
+- gesundheitsdaten
+quelle:
+  gesetz: Datenschutz-Grundverordnung (DSGVO / EU 2016/679)
+  paragraph: Art. 33
+  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Art. 33 Abs. 1–5; Risikoausnahme in Abs. 1 Satz 1 a.E.
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: meldung
+  beschreibung: 'Sobald der Pflegedienst von einer Datenpanne Kenntnis erhält (verlorenes Diensthandy mit Tourenplan, gestohlener
+    Laptop mit Patientendaten, Mail mit Pflegedoku an falschen Verteiler, Hackerangriff auf Pflegesoftware, Brief an falsche
+    Adresse), muss er sie binnen 72 Stunden an die zuständige Landesdatenschutzbeauftragte des Bundeslandes melden — Inhalt
+    der Meldung: Art der Verletzung, Kategorien und ungefähre Zahl betroffener Personen, Datenkategorien, voraussichtliche
+    Folgen, getroffene Gegenmaßnahmen, Kontaktdaten Datenschutzbeauftragte. Bei verspäteter Meldung muss die Verzögerung begründet
+    werden. Bei voraussichtlich hohem Risiko für die Betroffenen müssen diese zusätzlich nach Art. 34 DSGVO unverzüglich benachrichtigt
+    werden. Eine Meldung darf nur unterbleiben, wenn die Verletzung voraussichtlich kein Risiko für die Rechte und Freiheiten
+    natürlicher Personen darstellt — bei Gesundheits-/Pflegedaten praktisch nie der Fall.'
+  verantwortlich:
+  - inhaber
+  - datenschutzbeauftragte
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: binnen 72 Stunden ab Kenntnis vom Vorfall
+  nachweis:
+    typ: meldebestaetigung-aufsichtsbehoerde-plus-interne-vorfallsdokumentation
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a (bis 10 Mio. EUR oder 2 % des weltweiten Vorjahres-Jahresumsatzes, je nachdem
+    welcher Betrag höher ist)
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus DSGVO Art. 33/34 — Welle „Lebenszyklus / Datenschutz-Eskalation"
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Aufbewahrungsfrist für Vorfallsdokumentation (Art. 33 Abs. 5) nicht wortlautlich in DSGVO geregelt — Praxis: mind. 3 Jahre
+  analog Verjährung Ordnungswidrigkeiten, eher länger; daher null statt geraten. Geldbuße: Höchstmaß nach Art. 83 Abs. 4 lit.
+  a; tatsächliche Bußgelder der LfDs gegen Pflegedienste in DE liegen empirisch meist im 4–6-stelligen Bereich — Tätigkeitsberichte
+  LfDI BW/LDI NRW/BayLDA prüfen. Frist 72h gilt ab „Kenntnis" (EDSA-Leitlinien 9/2022), nicht ab Vorfall. Art. 34 (Benachrichtigung
+  Betroffene bei hohem Risiko) und Art. 33 Abs. 5 (interne Doku ALLER Vorfälle) sind in beschreibung integriert — Empfehlung:
+  in späterer Welle als eigene Pflicht-YAMLs `dsgvo-art-34` und `dsgvo-art-33-abs5` ausgliedern. Klassiker laut Inventarhinweis:
+  verlorenes Handy mit Tourenplan, Mail an falschen Verteiler — viele Dienste haben kein internes Eskalations-SOP, daher Vorlage
+  „Datenpannen-Meldeformular + Eskalations-SOP (24h-intern/72h-extern)" hochpriorisieren. Zuständige Aufsichtsbehörde = Landes-DSB
+  des Hauptsitz-Bundeslands (NICHT BfDI für privatwirtschaftliche Pflegedienste). Schnittstelle § 203 StGB (Schweigepflicht)
+  bei Patientendaten beachten — eigene Pflicht/Risiko-Card sinnvoll.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'DSGVO Art. 33 ist eine anlassbezogene Meldepflicht: Sie greift erst, wenn eine Datenpanne tatsaechlich eintritt
+      (verlorenes Diensthandy, Mail an falschen Verteiler, Hackerangriff auf Pflegesoftware, gestohlener Laptop). Pflegedienste
+      verarbeiten ausnahmslos Gesundheitsdaten (Art. 9 DSGVO), daher greift die Risikoausnahme aus Art. 33 Abs. 1 Satz 1 a.E.
+      praktisch nie. Jeder Pflegedienst muss vorbereitet sein (internes Eskalations-SOP, Meldeformular), aber die eigentliche
+      Meldung erfolgt nur im Schadensfall binnen 72h ab Kenntnis.'
+    next_steps:
+    - Internes Datenpannen-Eskalations-SOP (24h intern / 72h extern) erstellen
+    - Meldeformular-Vorlage fuer Landes-DSB des Hauptsitz-Bundeslands bereithalten
+    - Mitarbeitende auf Erkennen und Sofort-Meldung von Datenpannen schulen
+    - Kontaktdaten der zustaendigen Landes-Aufsichtsbehoerde dokumentieren
+    - Art. 34 (Benachrichtigung Betroffener bei hohem Risiko) und Art. 33 Abs. 5 (interne Vorfallsdokumentation) mitdenken
+    review_in_monaten: 12

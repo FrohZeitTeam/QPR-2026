@@ -1,0 +1,68 @@
+id: ifsg-§20-9a-masern-nachweis-einstellung
+titel: Masern-Immunitätsnachweis vor Aufnahme der Tätigkeit
+kategorie: personalqualifikation
+tags:
+- masernschutzgesetz
+- infektionsschutz
+- einstellung
+- impfnachweis
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG)
+  paragraph: § 20 Abs. 9a (i.V.m. Abs. 8 und 9)
+  link: https://www.gesetze-im-internet.de/ifsg/__20.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 20 Abs. 8 IfSG (Personenkreis ab Geburtsjahrgang 1971), Abs. 9 (zulässige Nachweise), Abs. 9a (Nachweispflicht
+    vor Tätigkeitsaufnahme)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: Jede Person, die nach 1970 geboren ist und in einem ambulanten Pflegedienst tätig werden soll (Festangestellte,
+    Azubis, Honorar- und Leiharbeitskräfte, Praktikanten), muss VOR Aufnahme der Tätigkeit einen Nachweis über Masern-Immunität
+    vorlegen. Zulässig ist (a) eine Impfdokumentation über zwei Masern-Impfungen, (b) ein ärztliches Zeugnis über bestehende
+    Immunität, (c) ein ärztliches Zeugnis über eine dauerhafte medizinische Kontraindikation gegen die Impfung oder (d) eine
+    Bestätigung einer früheren Einrichtung, dass der Nachweis dort bereits geprüft wurde. Liegt der Nachweis nicht vor, darf
+    die Person nicht beschäftigt werden; die Einrichtungsleitung hat das zuständige Gesundheitsamt zu benachrichtigen. Das
+    Gesundheitsamt kann ein Tätigkeitsverbot aussprechen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: vor Aufnahme der Tätigkeit (Einstellung, Beginn Praktikum, Einsatzbeginn bei Honorar-/Leiharbeit)
+  nachweis:
+    typ: impfdokumentation-oder-aerztliches-zeugnis
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 73 IfSG (Bußgeldvorschriften) — konkreter Tatbestand und Bußgeldrahmen für Verstoß gegen § 20 Abs. 9a
+    noch am Gesetzestext zu verifizieren
+  weitere_folgen: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-only-Recherche durch KI, Quellen menschlich zu verifizieren)
+  bearbeiter: Claude Opus 4.7
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'masernschutz-nachweis-pflege' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. KONTEXT nennt Bußgeld bis 2.500 €; bewusst NICHT in geldbusse_bis_eur übernommen, da § 73 IfSG je Tatbestand unterschiedliche
+  Rahmen kennt — am Originaltext den konkreten Tatbestand für § 20 Abs. 9a-Verstoß identifizieren. Geltungsbereich "ambulante
+  Pflege" über Verweisungskette § 20 Abs. 8 → § 23 Abs. 3 IfSG hergeleitet; Verweisungskette am Volltext bestätigen. Jahrgang
+  1971 (Geburt nach 1970) plausibel, aber wortlautlich verifizieren. Aufbewahrungsfrist gesetzlich nicht geregelt, daher null.
+  Meldepflicht ans Gesundheitsamt als Annex in der Beschreibung integriert — bei Bedarf als eigene Pflicht ausgliedern.
+alias_of: masernschutz-nachweis-pflege

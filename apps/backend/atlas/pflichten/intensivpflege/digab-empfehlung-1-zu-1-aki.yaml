@@ -1,0 +1,125 @@
+id: digab-empfehlung-1-zu-1-aki
+titel: 1:1-Versorgung mit beatmungsqualifizierter Pflegefachkraft bei invasiver außerklinischer Intensivpflege (DIGAB-Standard)
+kategorie: intensivpflege
+tags:
+- beatmung
+- aki
+- tracheostoma
+- digab
+- personalschluessel
+- notfallmanagement
+- g-ba-aki-rl
+quelle:
+  gesetz: DIGAB-Empfehlung — Empfehlungen zur ärztlichen, pflegerischen und therapeutischen Versorgung beatmeter Patienten
+    in der außerklinischen Intensivpflege (2017, fortgeschrieben); rezipiert über G-BA Richtlinie zur außerklinischen Intensivpflege
+    (AKI-RL) und SGB V § 37c
+  paragraph: DIGAB-Empfehlung Abschnitt Personal/Qualifikation; AKI-RL §§ 6, 9 (prüfungsbedürftig)
+  link: https://www.digab.de/empfehlungen
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Empfehlung 2017, Kapitel Personalanforderungen und Notfallmanagement — exakte Seitenangabe vor Atlas-Freigabe
+    nachtragen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - intensivpflege-ambulant
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-xi
+pflicht:
+  art: konzept
+  beschreibung: 'Bei invasiv beatmeten Patienten (Tracheostoma, dauerhafte Beatmung) in der außerklinischen Intensivpflege
+    ist eine 1:1-Versorgung rund um die Uhr durch eine Pflegefachkraft mit nachgewiesener Zusatzqualifikation Beatmung (Curriculum
+    nach DIGAB/DGF, i.d.R. ca. 120 Std.) sicherzustellen. Der Pflegedienst muss schriftlich nachweisen: (a) Dienstplan mit
+    lückenloser 1:1-Besetzung, (b) Qualifikationsnachweise je eingesetzter Fachkraft, (c) Notfallkonzept inkl. Vorgehen bei
+    Tracheostoma-Dislokation, Kanülenwechsel, Beatmungsgerät-/Stromausfall, (d) Einweisung jeder Fachkraft am konkreten Patienten
+    und am eingesetzten Beatmungsgerät vor Erstdienst.'
+  verantwortlich:
+  - pdl
+  - inhaber
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme des ersten invasiv beatmeten Patienten in die Versorgung; je Patient erneut vor Einsatzbeginn
+    jeder einzelnen Pflegefachkraft
+  nachweis:
+    typ: personaleinsatzplanung, qualifikationsnachweise, notfallkonzept, einweisungsprotokoll-patient-und-geraet
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine unmittelbare OWi-Norm; Sanktion mittelbar über Kündigung Versorgungsvertrag (§ 132a SGB V), Entzug
+    Konzession nach Landes-Heimrecht, zivilrechtliche Haftung bei Patientenschaden; strafrechtliche Konsequenzen (§§ 222,
+    229 StGB) bei kausalem Schaden möglich
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - entzug-betriebserlaubnis
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools, DIGAB 2017 + AKI-RL als Bezugsquellen)
+  bearbeiter: claude-opus-4-7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  DIGAB-Empfehlung ist formal Fachgesellschaftsempfehlung, erlangt Pflichtcharakter über G-BA AKI-RL (seit 2023) und Versorgungsverträge
+  nach § 132a SGB V. Curriculum-Stundenzahl der Zusatzqualifikation Beatmung (~120 Std.) ist Branchen-Konvention, exakte Verankerung
+  in AKI-RL prüfen. Notfall-Schulungsfrequenz und Aufbewahrungsfristen für Dienstplan-/Qualifikationsnachweise nicht wortlautlich
+  aus DIGAB belegt — daher null bzw. nicht im YAML. md-qpr-Aspekt für intensivpflege-spezifische Personalpflichten noch nicht
+  im QB-Katalog gemappt — bei Bedarf Querverweis qb5.x ergänzen.
+inferenz:
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Anbieter ambulanter Intensivpflege müssen bei invasiv beatmeten Patienten den DIGAB-Standard (1:1-Versorgung
+      durch beatmungsqualifizierte Pflegefachkraft, Notfallkonzept, Einweisung an Patient und Gerät) sicherstellen. Über G-BA
+      AKI-RL und Versorgungsverträge nach §132a SGB V hat die DIGAB-Empfehlung Pflichtcharakter, sobald die Versorgung aufgenommen
+      wird.
+    next_steps:
+    - Curriculum Beatmung (DIGAB/DGF, ~120 Std.) je Pflegefachkraft nachweisen
+    - Dienstplan-Vorlage mit lückenloser 1:1-Besetzung etablieren
+    - Notfallkonzept (Tracheostoma-Dislokation, Kanülenwechsel, Beatmungsgerät-/Stromausfall) erstellen
+    - Einweisungsprotokoll patient- und gerätespezifisch vor Erstdienst je Fachkraft
+- wenn:
+    branche:
+      in:
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Pflege-WGs nach §38a SGB XI versorgen häufig, aber nicht zwingend, invasiv beatmete Patienten. Sobald ein
+      invasiv beatmeter Bewohner in der WG versorgt wird, gilt der DIGAB-Standard analog zur ambulanten Intensivpflege. Ohne
+      Beatmungspatienten greift die Pflicht nicht.
+    next_steps:
+    - Klären, ob in der WG aktuell invasiv beatmete Bewohner versorgt werden
+    - 'Bei Beatmung: Qualifikations- und Notfallkonzept-Nachweise wie ambulante AKI bereitstellen'
+    review_in_monaten: 6
+- wenn:
+    branche:
+      not_in:
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Die DIGAB-Empfehlung zur 1:1-Versorgung adressiert ausschließlich die außerklinische Intensivpflege bei invasiv
+      beatmeten Patienten. Dienste ohne Intensivpflege-Branche (z.B. reine ambulante Grundpflege, Tagespflege, stationäre
+      Pflege ohne AKI) führen typischerweise keine invasive Beatmungsversorgung durch.
+    next_steps:
+    - Status anpassen, falls die Einrichtung künftig in die AKI-Versorgung einsteigt
+    review_in_monaten: 24

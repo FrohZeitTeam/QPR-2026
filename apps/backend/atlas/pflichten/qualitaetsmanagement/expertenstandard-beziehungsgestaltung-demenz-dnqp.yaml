@@ -1,0 +1,133 @@
+id: expertenstandard-beziehungsgestaltung-demenz-dnqp
+titel: Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz
+kategorie: qualitaetsmanagement
+tags:
+- demenz
+- expertenstandard
+- dnqp
+- person-zentriert
+- validation
+- md-pruefung
+- konzept
+quelle:
+  gesetz: DNQP-Expertenstandard "Beziehungsgestaltung in der Pflege von Menschen mit Demenz" i.V.m. § 113a SGB XI
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: DNQP-Standard, Veröffentlichung Hochschule Osnabrück; § 113a Abs. 3 SGB XI zur Verbindlichkeit nach
+    Verfahrensbeschluss
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: konzept
+  beschreibung: 'Jede nach SGB XI zugelassene Pflegeeinrichtung muss ein schriftliches, einrichtungsspezifisches Konzept zur
+    Beziehungsgestaltung bei Menschen mit Demenz vorhalten und im Alltag nachweislich umsetzen. Kern: personenzentrierter
+    Ansatz, biografieorientierte Pflege, validierende Kommunikation, Förderung von Lebensqualität trotz kognitiver Einschränkung.
+    Pflegefachkräfte erkennen demenztypische Bedürfnisse, gestalten Beziehung aktiv, dokumentieren Maßnahmen im Pflegeprozess.
+    Der MD prüft das Konzept und seine Umsetzung im Rahmen der QPR — fehlende Konzept-Dokumentation ist einer der häufigsten
+    Befunde.'
+  verantwortlich:
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: mit Aufnahme der ersten/des ersten an Demenz erkrankten Klient:in; spätestens zum Stichtag des Verfahrensbeschlusses
+    nach § 113a Abs. 3 SGB XI
+  nachweis:
+    typ: demenzkonzept-mit-umsetzungsnachweis-im-pflegeprozess
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: ''
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — DNQP-Expertenstandard Beziehungsgestaltung Demenz i.V.m. § 113a SGB XI
+  bearbeiter: Claude Opus 4.7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: konkreter QB-Code in aktueller QPR (stationär/ambulant) für Demenz-Beziehungsgestaltung; Stichtag/Übergangsfrist
+  des Verfahrensbeschlusses nach § 113a Abs. 3 SGB XI; Sanktions-Rechtsgrundlage (vermutet § 115 Abs. 3 SGB XI, juristisch
+  zu verifizieren); Aufbewahrungsfrist Konzept-Doku; Aktualisierungsstand des Standards (1. Aktualisierung 2018/2019 — Nachfolge-Aktualisierung?).
+  Achse: verbaende (DNQP). MD-Praxis-Hinweis: Konzept-Dokumentation häufig fehlend, obwohl MD ausdrücklich nach Demenzkonzept
+  fragt — hoher Produkt-Nutzen für Vorlage.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+    leistung:
+      in:
+      - sgb-xi
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne weitere Beschäftigte: Demenz-Beziehungskonzept ist materiell erst relevant, sobald
+      tatsächlich an Demenz erkrankte Klient:innen versorgt werden. Erst mit Aufnahme der/des ersten Demenz-Klient:in wird
+      das schriftliche Konzept verpflichtend — daher anlassbezogen.'
+    next_steps:
+    - Konzeptvorlage bereitstellen, sobald erste:r Demenz-Klient:in versorgt wird
+    - Biografiebogen + validierende Kommunikation in Pflegeprozess-Dokumentation integrieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: SGB-XI-zugelassene Pflegeeinrichtungen (ambulant/stationär/Tages-/Kurzzeitpflege) sind nach § 113a SGB XI
+      an die DNQP-Expertenstandards gebunden, sobald sie per Verfahrensbeschluss verbindlich gemacht wurden. Der MD prüft
+      Demenzkonzept und dessen Umsetzung im Rahmen der QPR (Prüfteil 1a); fehlendes Konzept ist einer der häufigsten Befunde
+      — Risiko bis Versorgungsvertragskündigung.
+    next_steps:
+    - Schriftliches einrichtungsspezifisches Demenzkonzept (personenzentriert, biografieorientiert, validierend) erstellen
+    - Umsetzungsnachweis im Pflegeprozess sicherstellen (Biografie, Maßnahmen, Evaluation)
+    - PDL + QMB als Verantwortliche benennen
+    - Schulung Pflegefachkräfte zu Validation/personenzentrierter Pflege
+    review_in_monaten: 24
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Der DNQP-Expertenstandard nach § 113a SGB XI bindet ausschließlich nach SGB XI zugelassene Pflegeeinrichtungen.
+      Ohne SGB-XI-Versorgungsvertrag (z.B. reine Privatzahler-Dienste, reine SGB-V-Häusliche-Krankenpflege ohne SGB-XI-Zulassung)
+      greift die Verbindlichkeit nicht.
+    next_steps:
+    - Trotzdem fachlich empfohlen, sofern Demenz-Klientel versorgt wird — Konzept als Best Practice
+    review_in_monaten: 24

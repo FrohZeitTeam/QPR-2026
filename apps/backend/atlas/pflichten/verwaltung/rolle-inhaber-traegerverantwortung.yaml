@@ -1,0 +1,126 @@
+id: rolle-inhaber-traegerverantwortung
+titel: 'Trägerverantwortung: Persönliche Zuverlässigkeit und wirtschaftliche Leistungsfähigkeit dokumentieren'
+kategorie: verwaltung
+tags:
+- traeger
+- inhaber
+- geschaeftsfuehrung
+- zulassung
+- versorgungsvertrag
+- fuehrungszeugnis
+- traegerwechsel
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — i. V. m. landesrechtlichen Vorschriften (z. B. AVPfleWoqG Bayern)
+  paragraph: § 71, § 72 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__72.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 72 Abs. 3 SGB XI (Zulassungsvoraussetzungen Träger); § 71 Abs. 2 SGB XI (verantwortliche Pflegefachkraft
+    / Trägeranforderungen); landesrechtlich AVPfleWoqG (BY) für stationäre Einrichtungen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Der Träger (Inhaber bzw. vertretungsberechtigter Geschäftsführer) muss gegenüber den Landesverbänden der
+    Pflegekassen — und bei stationären Einrichtungen zusätzlich gegenüber der Heimaufsicht — seine persönliche Zuverlässigkeit
+    nachweisen. Üblich gefordert: aktuelles (in der Praxis erweitertes) Führungszeugnis, Nachweis ordnungsgemäßer Geschäftsführung
+    sowie Belege wirtschaftlicher Leistungsfähigkeit (z. B. Bonitätsauskunft, Betriebskonzept, Finanzplanung). Bei einem Trägerwechsel
+    (Inhaberwechsel, Umfirmierung, Rechtsformwechsel, Gesellschafterwechsel mit Kontrollwechsel) besteht unverzügliche Anzeigepflicht
+    gegenüber den Pflegekassen-Landesverbänden und — wo einschlägig — der zuständigen Heimaufsicht. Die Unterlagen sind im
+    QM-Ordner Trägerakte vorzuhalten.'
+  verantwortlich:
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Abschluss / Übernahme des Versorgungsvertrags nach § 72 SGB XI; erneut bei Trägerwechsel, Wechsel
+    der vertretungsberechtigten Personen oder Aufforderung durch Kassen/Heimaufsicht
+  nachweis:
+    typ: traegerakte-zuverlaessigkeitsnachweise
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen); ggf. landesrechtliche
+    Bußgeldnormen (z. B. PfleWoqG BY) — Sanktionsnorm separat menschlich zu prüfen
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - entzug-betriebserlaubnis
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Achse rollen, Quelle SGB XI §72 + AVPfleWoqG BY/vergleichbar)
+  bearbeiter: claude-opus-4.7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) konkrete Anzeigefrist Trägerwechsel im Rahmenvertrag § 75 SGB XI nachschlagen; (2) erweitertes vs. einfaches
+  Führungszeugnis (§ 30a vs. § 30 BZRG) für Träger gesetzlich nicht eindeutig — überwiegend Verwaltungspraxis der Kassen;
+  (3) AVPfleWoqG (BY) gilt primär stationär — für ambulante Dienste in BY ergibt sich die Anzeigepflicht primär aus § 72 SGB
+  XI; (4) § 121 SGB XI Bußgeldvorschriften prüfen, ob Verletzung der Trägerpflichten OWi-bewehrt ist (aktuell sanktion.ordnungswidrigkeit
+  konservativ auf false). Bei wesentlichen stationären Landesabweichungen ggf. eigene Landes-Pflicht-IDs erzeugen (rolle-inhaber-traegerverantwortung-by,
+  -nw, ...).'
+inferenz:
+- wenn:
+    leistung:
+      in:
+      - sgb-xi
+    branche:
+      in:
+      - pflege-stationaer
+      - kurzzeitpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Stationaere Einrichtungen (inkl. Kurzzeitpflege) benoetigen Versorgungsvertrag nach SGB XI §72 plus landesrechtliche
+      Heimaufsichts-Pruefung (z.B. AVPfleWoqG BY). Traegerzuverlaessigkeit (Fuehrungszeugnis, wirtschaftliche Leistungsfaehigkeit)
+      ist Zulassungsvoraussetzung und bei Traegerwechsel anzeigepflichtig.
+    next_steps:
+    - Erweitertes Fuehrungszeugnis (§30a BZRG) der vertretungsberechtigten Personen einholen
+    - Bonitaetsauskunft / Finanzplan / Betriebskonzept in Traegerakte ablegen
+    - 'Anzeige-Prozess fuer Traegerwechsel (Inhaber, Rechtsform, Kontrollwechsel) definieren - Empfaenger: Landesverbaende
+      Pflegekassen + Heimaufsicht'
+    review_in_monaten: 12
+- wenn:
+    leistung:
+      in:
+      - sgb-xi
+    branche:
+      in:
+      - pflege-ambulant
+      - tagespflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Ambulante Dienste und Tagespflege mit SGB-XI-Versorgungsvertrag muessen nach §72 Abs. 3 SGB XI Traegerzuverlaessigkeit
+      und wirtschaftliche Leistungsfaehigkeit gegenueber den Landesverbaenden der Pflegekassen nachweisen. Bei Traegerwechsel
+      besteht unverzueglich Anzeigepflicht.
+    next_steps:
+    - 'Aktuelles Fuehrungszeugnis der vertretungsberechtigten Personen einholen (Verwaltungspraxis: erweitert)'
+    - Wirtschaftliche Leistungsfaehigkeit dokumentieren (Bonitaet, Finanzplan)
+    - Trigger-Prozess fuer Traegerwechsel-Anzeige etablieren (Inhaberwechsel, Umfirmierung, Gesellschafterwechsel)
+    review_in_monaten: 12
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht knuepft an SGB-XI-Versorgungsvertrag (§72 SGB XI) an. Ohne SGB-XI-Zulassung entfaellt die Traegerzuverlaessigkeits-Pruefung
+      durch die Pflegekassen-Landesverbaende. Reine Privatzahler-/SGB-V-haeusliche-Krankenpflege-Dienste fallen nicht unter
+      §72 SGB XI - andere gewerberechtliche Zuverlaessigkeitspflichten (GewO §35) separat pruefen.
+    next_steps:
+    - 'Bei spaeterer SGB-XI-Zulassung: Pflicht reaktivieren'
+    - Gewerberechtliche Zuverlaessigkeit (GewO §35) separat als eigene Pflicht pruefen

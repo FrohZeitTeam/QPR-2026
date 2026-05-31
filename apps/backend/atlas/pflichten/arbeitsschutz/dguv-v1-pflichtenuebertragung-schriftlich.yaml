@@ -1,0 +1,131 @@
+id: dguv-v1-pflichtenuebertragung-schriftlich
+titel: Schriftliche Pflichtenübertragung Arbeitsschutz (Inhaber → PDL/Tourenleitung)
+kategorie: arbeitsschutz
+tags:
+- pflichtenuebertragung
+- haftung
+- inhaberhaftung
+- dguv-v1
+- arbschg
+- delegation
+quelle:
+  gesetz: DGUV Vorschrift 1 „Grundsätze der Prävention" i.V.m. Arbeitsschutzgesetz (ArbSchG)
+  paragraph: § 13 DGUV V1 i.V.m. § 13 Abs. 2 ArbSchG
+  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/100/dguv-vorschrift-1-grundsaetze-der-praevention
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: DGUV V1 § 13 „Pflichtenübertragung"; ArbSchG § 13 Abs. 2
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: 'Die Inhaberin/der Inhaber muss Arbeitsschutz-Aufgaben, die sie/er nicht selbst wahrnimmt (z.B. Unterweisungen,
+    Begehungen, Gefährdungsbeurteilung-Mitwirkung), schriftlich auf zuverlässige und fachkundige Personen (typisch: PDL, stellvertretende
+    PDL, Tourenleitung) übertragen. Das Dokument muss Aufgabenbereich, Verantwortungsumfang und Befugnisse konkret benennen
+    und von beiden Seiten unterschrieben sein. Ohne wirksame Übertragung bleibt die volle Verantwortung — und damit auch die
+    persönliche Haftung bei Arbeitsunfällen — beim Inhaber.'
+  verantwortlich:
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: bei Aufnahme des Betriebs bzw. bei Bestellung der übernehmenden Person; Anpassung bei jedem Funktions-
+    oder Personenwechsel
+  nachweis:
+    typ: bestellungsurkunde-pflichtenuebertragung
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: 'Kein direkter Bußgeldtatbestand für fehlende Übertragung selbst. Haftungsfolge: persönliche Verantwortung
+    des Inhabers für ALLE nicht wirksam übertragenen Arbeitsschutz-Pflichten — bei Arbeitsunfall potenziell § 222 StGB (fahrlässige
+    Tötung) / § 229 StGB (fahrlässige Körperverletzung) sowie zivilrechtliche Haftung.'
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), ohne Live-Web-Tools
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: true
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtig: §13 ArbSchG ist KEINE eigenständige Pflicht-Norm, sondern eine Übertragungs-Ermächtigung; die Sanktion folgt aus
+  der nicht-übertragenen Grund-Pflicht (z.B. § 5 GefBu, § 12 Unterweisung), für die der Inhaber dann selbst haftet. Klassischer
+  „Imposter-Test" bei inhabergeführten Pflegediensten: Übertragung fehlt oder ist nur mündlich. Sub-Frage Aufbewahrungsfrist:
+  empirisch 30 Jahre (so lange Person beschäftigt + Restverjährungsfrist bei Arbeitsunfällen) — aber nicht direkt aus DGUV
+  V1 belegt, daher null.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      gte: 2
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald der Inhaber Beschäftigte hat und Arbeitsschutz-Aufgaben (Unterweisung, Begehung, GefBu-Mitwirkung)
+      nicht alle selbst wahrnimmt, verlangt § 13 DGUV V1 i.V.m. § 13 Abs. 2 ArbSchG eine schriftliche Pflichtenübertragung
+      auf zuverlässige, fachkundige Personen (typisch PDL/stellv. PDL). Branche Pflege ist im geltungsbereich abgedeckt.
+    next_steps:
+    - Bestellungsurkunde Pflichtenübertragung an PDL ausstellen (Aufgaben, Verantwortung, Befugnisse konkret benennen)
+    - Beidseitige Unterschrift Inhaber + Beauftragte:r einholen
+    - Bei stellv. PDL und Tourenleitung ebenfalls einzelne Übertragungsurkunden erstellen
+    - Original in Personalakte, Kopie an Beauftragte:n
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.max_beschaeftigte:
+      lte: 1
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: 'Solo-Inhaber ohne weitere Beschäftigte: es gibt niemanden, auf den Arbeitsschutz-Pflichten übertragen werden
+      müssen — der Inhaber nimmt alle Aufgaben selbst wahr. Sobald die erste Pflegekraft eingestellt wird, kippt die Regel
+      auf ''erforderlich''.'
+    next_steps:
+    - 'Bei Einstellung erster MA: Pflichtenübertragung an PDL/Tourenleitung sofort nachholen'
+    review_in_monaten: 6
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht ist im geltungsbereich auf die genannten Pflege-Settings begrenzt (betreutes-wohnen und Pflege-WG
+      §38a sind dort nicht aufgeführt). Für andere Branchen greift die DGUV-V1-Pflichtenübertragung in dieser Pflicht-Definition
+      nicht.
+    review_in_monaten: 12

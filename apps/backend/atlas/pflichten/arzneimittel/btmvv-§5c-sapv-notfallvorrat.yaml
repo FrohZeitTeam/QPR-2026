@@ -1,0 +1,117 @@
+id: btmvv-§5c-sapv-notfallvorrat
+titel: BtM-Notfallvorrat und Restbestand-Rückführung bei SAPV-Patienten dokumentieren
+kategorie: arzneimittel
+tags:
+- btm
+- sapv
+- palliativ
+- notfallvorrat
+- restbestand
+- sonderfall
+quelle:
+  gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV)
+  paragraph: § 5c
+  link: https://www.gesetze-im-internet.de/btmvv_1998/__5c.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 5c BtMVV — Verschreiben für Patienten in der Palliativversorgung (Notfallvorrat); ergänzend § 13
+    BtMG, § 8 BtMVV (Karteikarte)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: dokumentation
+  beschreibung: 'Wenn dein Pflegedienst Patient:innen in der SAPV (oder allgemeinen Palliativversorgung) mitversorgt und Betäubungsmittel
+    aus einem Notfallvorrat zum Einsatz kommen, muss jede Entnahme sofort dokumentiert werden: Patient, Datum/Uhrzeit, Präparat,
+    Menge, verbleibender Bestand und Handzeichen. Stirbt der Patient, dürfen Restbestände NICHT bei den Angehörigen bleiben
+    — sie sind unverzüglich an die SAPV-Apotheke bzw. den verschreibenden Arzt zurückzuführen oder unter Zeugen der Vernichtung
+    zuzuführen. Eigenmächtiges Mitnehmen, Weitergeben oder Entsorgen über den Hausmüll ist eine Straftat nach BtMG.'
+  verantwortlich:
+  - pdl
+  - alle-mitarbeitende
+  frequenz: kontinuierlich
+  erste_faelligkeit: bei erster BtM-Entnahme aus Notfallvorrat bzw. unmittelbar nach Versterben des Patienten
+  nachweis:
+    typ: btm-notfallvorrat-karteikarte-und-uebergabeprotokoll
+    format: papier
+    aufbewahrung_jahre: 3
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: BtMG § 29 (Straftaten — unerlaubter Besitz/Abgabe von BtM), § 32 BtMG (Bußgeldvorschriften); BtMVV § 16
+    (Bußgeld bei Verstoß gegen Verschreibungs-/Dokumentationspflichten) — exakte Beträge memory-only, vor Atlas-Freigabe verifizieren
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - betriebsuntersagung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Sonderfall: § 5c BtMVV adressiert primär den SAPV-Arzt/Träger, Pflegedienst hat abgeleitete Dokumentations- und Übergabepflicht.
+  Restbestand-Rückführung nach Versterben ist die in der Praxis am häufigsten falsch gehandhabte Pflicht — Pflegekräfte nehmen
+  Reste oft im guten Glauben mit oder lassen sie bei Angehörigen, beides BtMG-relevant. Trennung AAPV/SAPV im Geltungsbereich
+  noch offen — derzeit konservativ auf pflege-ambulant + intensivpflege-ambulant + hospiz gesetzt (alle möglichen SAPV-Träger).
+  Aufbewahrungsfrist 3 Jahre aus § 8 BtMVV (Karteikarten) memory-only übernommen.'
+inferenz:
+- wenn:
+    org.btm_behandlung: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne BtM-Versorgung kein Notfallvorrat — § 5c BtMVV greift nicht. Wird relevant, sobald erstmals BtM-Patient
+      (Palliativ/SAPV) übernommen wird.
+    review_in_monaten: 12
+    next_steps:
+    - Bei Übernahme erster Palliativ-/SAPV-Klient:in mit BtM-Bedarf org.btm_behandlung auf true setzen — Pflicht wird sofort
+      aktiv.
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: § 5c BtMVV adressiert SAPV-/Palliativversorgung im häuslichen/hospizlichen Setting. Reine Tagespflege, Kurzzeitpflege,
+      betreutes Wohnen oder stationäre Pflege ohne SAPV-Anbindung fallen nicht unter die Notfallvorrats-Regelung dieses Paragraphen.
+    review_in_monaten: 24
+    next_steps:
+    - Bei Aufnahme einer SAPV-fähigen Branche (ambulant/intensiv/hospiz) Regel neu auswerten.
+- wenn:
+    org.btm_behandlung: true
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+      - hospiz
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: 'BtM-Versorgung + ambulant/intensiv/hospiz-Setting + SGB-V-HKP ist die typische Konstellation für SAPV-Mitversorgung
+      mit Notfallvorrat. Da das Vocabulary kein dediziertes Feld für SAPV-Teilnahme bietet (Klärungsbedarf: ''org.sapv_teilnahme''
+      fehlt), bleibt die endgültige Erforderlichkeit von der konkreten Patient:innen-Lage abhängig.'
+    review_in_monaten: 6
+    next_steps:
+    - Prüfen, ob aktuell SAPV-/AAPV-Patient:innen versorgt werden
+    - Karteikarte für Notfallvorrat-Entnahmen (BtMVV § 8) anlegen
+    - Übergabe-/Rückführungsprotokoll für Restbestände nach Versterben etablieren
+    - 'Vocabulary-Erweiterung anregen: org.sapv_teilnahme (bool)'

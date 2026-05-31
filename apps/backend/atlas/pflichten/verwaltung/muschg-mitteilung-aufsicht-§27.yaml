@@ -1,0 +1,109 @@
+id: muschg-mitteilung-aufsicht-§27
+titel: Mitteilung einer Schwangerschaft an die Aufsichtsbehörde
+kategorie: verwaltung
+tags:
+- mutterschutz
+- meldepflicht
+- personal
+- arbeitsschutz
+quelle:
+  gesetz: Mutterschutzgesetz (MuSchG)
+  paragraph: § 27
+  link: https://www.gesetze-im-internet.de/muschg_2018/__27.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 27 Abs. 1 MuSchG — Mitteilungspflicht des Arbeitgebers
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  bundesland: alle
+pflicht:
+  art: meldung
+  beschreibung: 'Sobald der Pflegedienst von der Schwangerschaft einer Beschäftigten Kenntnis erhält, muss die Inhaberin/der
+    Inhaber dies unverzüglich der je nach Bundesland zuständigen Aufsichtsbehörde (Gewerbeaufsicht, Amt für Arbeitsschutz,
+    Bezirksregierung o.ä.) mitteilen. Inhalt: Name, Tätigkeit, voraussichtlicher Entbindungstermin, Arbeitszeitlage. Wird
+    in der Praxis oft vergessen, weil viele Inhaber:innen die Mitteilung an die Krankenkasse für ausreichend halten — ist
+    sie nicht.'
+  verantwortlich:
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: unverzueglich nach Kenntnis der Schwangerschaft
+  nachweis:
+    typ: mitteilungs-kopie-an-aufsichtsbehoerde
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 5000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MuSchG § 32 Abs. 2 (Bußgeldvorschriften) — Höchstbetrag vor Atlas-Reife verifizieren
+abhaengigkeiten: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus Inventar-Hinweis MuSchG §27
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Insbesondere: (1) exakter Wortlaut § 27 Abs. 1 MuSchG, (2) Bußgeld-Höchstgrenze in § 32 MuSchG (Memory: 5.000 EUR — unverifiziert),
+  (3) zuständige Aufsichtsbehörde ist landesrechtlich unterschiedlich — im Produkt-UI als Bundesland-Mapping abbilden. Geldbuße
+  konservativ eingetragen, vor Freigabe gegen Gesetzestext prüfen.'
+inferenz:
+- wenn:
+    org.schwangere_beschaeftigte: true
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Sobald eine schwangere Beschäftigte im Betrieb bekannt ist, greift § 27 Abs. 1 MuSchG: der Arbeitgeber muss
+      unverzüglich Mitteilung an die zuständige Aufsichtsbehörde machen. Die Pflicht trifft alle Pflege-Settings unabhängig
+      von Rechtsform oder Größe.'
+    next_steps:
+    - Mitteilungs-Formular des zuständigen Landes-Amts (Gewerbeaufsicht/Amt für Arbeitsschutz/Bezirksregierung) heraussuchen
+      — variiert je Bundesland
+    - Mitteilung mit Name, Tätigkeit, voraussichtlicher Entbindungstermin und Arbeitszeitlage absenden
+    - Kopie der Mitteilung als Nachweis in Personalakte ablegen
+    - Parallel MuSchG-Gefährdungsbeurteilung anstoßen (separate Pflicht)
+    review_in_monaten: 1
+- wenn:
+    org.schwangere_beschaeftigte: false
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Aktuell keine schwangere Beschäftigte gemeldet — die Mitteilungspflicht nach § 27 MuSchG entsteht erst bei
+      Kenntnis einer Schwangerschaft. Da Beschäftigte vorhanden sind, kann der Anlass jederzeit eintreten; Prozess muss aber
+      nicht heute ausgelöst werden.
+    next_steps:
+    - 'Internen Prozess etablieren: PDL/HR meldet Schwangerschaft sofort an Inhaber:in'
+    - Vorlage für Mitteilung an Aufsichtsbehörde bereithalten (Bundesland-spezifisch)
+    - 'Bei Eintritt: Pflicht reaktivieren'
+    review_in_monaten: 6
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine Arbeitnehmerinnen, für die § 27 MuSchG greifen könnte.
+      Sobald die erste Mitarbeiterin eingestellt wird, kann die Mitteilungspflicht anlassbezogen entstehen.
+    next_steps:
+    - Bei erster Einstellung weiblicher Beschäftigter Pflicht-Status neu prüfen
+    review_in_monaten: 12

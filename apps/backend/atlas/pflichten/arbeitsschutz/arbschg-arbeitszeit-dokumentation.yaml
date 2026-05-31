@@ -1,0 +1,110 @@
+id: arbschg-arbeitszeit-dokumentation
+titel: Arbeitszeit objektiv und systematisch erfassen (Beginn, Ende, Dauer)
+kategorie: arbeitsschutz
+tags:
+- arbeitszeit
+- bag-urteil
+- eugh-ccoo
+- zoll-fks
+- mobile-arbeit
+- tourenplanung
+quelle:
+  gesetz: Arbeitsschutzgesetz (ArbSchG) i.V.m. BAG-Beschluss 1 ABR 22/21
+  paragraph: § 3 Abs. 2 Nr. 1 ArbSchG
+  link: https://www.gesetze-im-internet.de/arbschg/__3.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: BAG, Beschluss vom 13.09.2022 — 1 ABR 22/21 (Auslegung von § 3 Abs. 2 Nr. 1 ArbSchG in unionsrechtskonformer
+    Anwendung der RL 2003/88/EG; EuGH C-55/18 CCOO)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+pflicht:
+  art: dokumentation
+  beschreibung: Der Arbeitgeber muss ein System einrichten, mit dem Beginn, Ende und Dauer der täglichen Arbeitszeit aller
+    Beschäftigten objektiv, verlässlich und zugänglich erfasst werden — inklusive Pausen und Fahrtzeiten zwischen Patient:innen.
+    Die Form (Papier-Stundenzettel, App, elektronisches Zeiterfassungssystem) ist bisher frei; die Aufzeichnung darf an die
+    Beschäftigten delegiert werden, die Verantwortung bleibt beim Inhaber/der PDL. Reine Tourenplanung oder Soll-Dienstplan
+    reichen NICHT — es muss die tatsächlich geleistete Zeit erfasst werden.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: taeglich
+  erste_faelligkeit: unmittelbar seit BAG-Beschluss 13.09.2022 — bei Neueinstellung ab erstem Arbeitstag
+  nachweis:
+    typ: arbeitszeit-aufzeichnung-pro-mitarbeitende-und-tag
+    format: digital-signiert
+    aufbewahrung_jahre: 2
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: ArbSchG § 25 (nur nach vollziehbarer Anordnung der Arbeitsschutzbehörde); flankierend ArbZG § 22 für Mehrarbeit
+    > 8 h und MiLoG § 21 für Mindestlohn-relevante Aufzeichnungen — exakte Bußgeld-Obergrenzen vor Atlas-Freigabe verifizieren
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: 'initial erfasst (Welle behoerden, Quelle: ArbSchG §3 i.V.m. BAG 1 ABR 22/21)'
+  bearbeiter: claude-opus-4.7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Besonders kritisch: (1) Aktueller Stand ArbZG-Novelle/Referentenentwurf BMAS — falls verabschiedet, wird Erfassungspflicht
+  explizit im ArbZG kodifiziert und ggf. elektronische Form Pflicht; diese YAML dann überarbeiten. (2) Bußgeld-Obergrenzen
+  ArbSchG § 25 und ArbZG § 22 wortwörtlich prüfen — derzeit null gesetzt. (3) Aufbewahrungsfrist 2 Jahre stammt aus ArbZG
+  § 16 / MiLoG § 17 als robuste Untergrenze; ArbSchG selbst nennt keine Frist. (4) Sub-Pflichten (ArbZG § 16 Mehrarbeit, MiLoG
+  § 17 Mindestlohn-Aufzeichnung, ArbZG § 4 Pause) ggf. in späteren Wellen aufsplitten. (5) Branche pflege-ambulant fällt mutmaßlich
+  unter § 2a SchwarzArbG — damit MiLoG-§17-Aufzeichnungspflicht für alle Beschäftigten (nicht nur geringfügig); prüfen. (6)
+  Zoll-FKS und Gewerbeaufsicht prüfen — Tourenpflege mit mobiler Arbeit ist Risiko-Schwerpunkt.'
+inferenz:
+- wenn:
+    geltungsbereich.groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine Arbeitnehmer, deren Arbeitszeit zu erfassen waere. Die
+      ArbSchG-/BAG-Pflicht greift erst, sobald die erste Person eingestellt wird — dann ab Tag 1 zwingend.
+    next_steps:
+    - 'Bei erster Einstellung: System (Papier/App/elektronisch) auswaehlen und Beginn/Ende/Dauer ab Tag 1 erfassen'
+    - 'Vorab pruefen: gewuenschtes Pflegesoftware-Modul oder separate Zeiterfassungs-App'
+    review_in_monaten: 6
+- wenn:
+    geltungsbereich.branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    geltungsbereich.groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Ab der/dem ersten Beschaeftigten ist nach BAG-Beschluss 1 ABR 22/21 (13.09.2022) i.V.m. § 3 Abs. 2 Nr. 1
+      ArbSchG ein objektives, verlaessliches und zugaengliches System zur Erfassung von Beginn, Ende und Dauer der taeglichen
+      Arbeitszeit (inkl. Pausen und Fahrtzeiten) einzurichten. In der ambulanten Pflege zusaetzlich MiLoG § 17 / SchwarzArbG
+      § 2a relevant — Zoll-FKS-Pruefungsschwerpunkt.
+    next_steps:
+    - Zeiterfassungs-System auswaehlen (Pflegesoftware-Modul, Stand-alone-App oder Papier-Stundenzettel)
+    - Verfahrensanweisung 'Arbeitszeiterfassung' (Delegation an MA, Pflichten PDL/Inhaber, Pausenregelung, Fahrtzeiten zwischen
+      Klient:innen) erstellen
+    - Mitarbeitende einweisen; Aufbewahrung mind. 2 Jahre sicherstellen
+    - 'Bei Cloud-/App-Loesung: AVV pruefen und in VVT aufnehmen'
+    review_in_monaten: 12

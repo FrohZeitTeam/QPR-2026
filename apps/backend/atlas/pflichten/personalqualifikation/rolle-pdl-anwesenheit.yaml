@@ -1,0 +1,142 @@
+id: rolle-pdl-anwesenheit
+titel: Mindestpräsenz der verantwortlichen Pflegedienstleitung (PDL) im Dienst
+kategorie: personalqualifikation
+tags:
+- pdl
+- leitung
+- landesrahmenvertrag
+- sgb-xi
+- personalausstattung
+- standort
+quelle:
+  gesetz: SGB XI i.V.m. Landesrahmenverträgen nach § 75 SGB XI
+  paragraph: § 71 SGB XI (Verantwortliche Pflegefachkraft) i.V.m. § 75 SGB XI (Landesrahmenverträge)
+  link: https://www.gesetze-im-internet.de/sgb_11/__71.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 71 Abs. 2 SGB XI (Qualifikation/Hauptverantwortlichkeit PDL); konkrete Stundenanforderungen je nach
+    Landesrahmenvertrag § 75 SGB XI
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: Jeder ambulante Pflegedienst muss eine verantwortliche Pflegefachkraft (PDL) benennen, die den Dienst tatsächlich
+    und hauptverantwortlich leitet. Über die reine Benennung hinaus verlangen die Landesrahmenverträge nach § 75 SGB XI in
+    den meisten Bundesländern eine angemessene Präsenz/Stundenpräsenz der PDL im Dienst (häufig vollzeitnah, in einigen Ländern
+    mit konkreter Wochenstundenzahl, in anderen nur als Soll-Vorgabe). Bei mehreren organisatorisch eigenständigen Standorten/Niederlassungen
+    ist regelmäßig eine eigene verantwortliche PDL je Standort zu benennen. Die konkrete Mindeststundenzahl ist landesrahmenvertraglich
+    uneinheitlich und im jeweiligen Landesrahmenvertrag nachzuschlagen. Stellvertretung bei Abwesenheit (Urlaub/Krankheit)
+    ist sicherzustellen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme des Pflegebetriebs / vor Abschluss des Versorgungsvertrags nach § 72 SGB XI; bei Standorteröffnung
+    erneut
+  nachweis:
+    typ: arbeitsvertrag-pdl-mit-stundenangabe-und-stellenbeschreibung; bei mehreren standorten je standort
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 74 SGB XI (außerordentliche Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen)
+    — bezifferte Geldbuße nicht belegt
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-only-Recherche, ohne Live-Web-Tools)
+  bearbeiter: Claude Opus 4.7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkrete Wochenstundenzahl der PDL ist NICHT bundeseinheitlich geregelt, sondern primär Sache der Landesrahmenverträge nach
+  § 75 SGB XI; für jedes Bundesland gesonderte Pflicht-YAML mit konkretem Landesrahmenvertrag-Paragraphen empfohlen, sobald
+  die 16 Landesverträge gesichtet sind. Standortfrage (eigene PDL je Standort) ist Auslegungspraxis der Pflegekassen/MD und
+  landesrechtlich uneinheitlich. md_qpr_aspekt.betrifft leer gelassen, da QB-Codes nicht zitierfähig belegt; pruefteil 2 (Einrichtung/Strukturqualität)
+  als plausibel angesetzt, jedoch ebenfalls zu verifizieren. aufbewahrung_jahre null, da keine spezifische Aufbewahrungsfrist
+  für PDL-Arbeitsverträge in SGB XI belegt — allgemeine arbeitsrechtliche/handelsrechtliche Fristen greifen.
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte: PDL-Funktion wird faktisch von der Inhaberin/dem Inhaber selbst wahrgenommen,
+      sofern Pflegefachkraft-Qualifikation vorliegt. Eine separate PDL-Bestellung mit Stundenpräsenz wird erst relevant, sobald
+      Beschäftigte hinzukommen oder ein Versorgungsvertrag nach §72 SGB XI tatsächlich angestrebt wird.'
+    review_in_monaten: 6
+    next_steps:
+    - Pflegefachkraft-Qualifikation des Inhabers/der Inhaberin dokumentieren
+    - Bei Einstellung erster Beschäftigter Pflicht neu bewerten
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+    org.standorte_anzahl:
+      gte: 2
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Bei mehreren organisatorisch eigenständigen Standorten ist nach Auslegungspraxis der Pflegekassen/MD in der
+      Regel je Standort eine eigene verantwortliche PDL mit ausreichender Präsenz zu benennen. Arbeitsverträge mit Stundenangabe
+      je Standort sind nachzuweisen.
+    review_in_monaten: 12
+    next_steps:
+    - Je Standort PDL benennen und Arbeitsvertrag mit Stundenangabe vorhalten
+    - Stellvertretungsregelung je Standort dokumentieren
+    - Konkrete Mindeststunden im einschlägigen Landesrahmenvertrag (§75 SGB XI) je Bundesland prüfen
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Ambulante Pflegedienste mit SGB-XI- oder SGB-V-Versorgung müssen nach §71 SGB XI eine verantwortliche Pflegefachkraft
+      (PDL) benennen, die den Dienst hauptverantwortlich leitet. Die Landesrahmenverträge nach §75 SGB XI fordern zusätzlich
+      angemessene Präsenz (häufig vollzeitnah). Nachweis: Arbeitsvertrag mit Stundenangabe und Stellenbeschreibung.'
+    review_in_monaten: 12
+    next_steps:
+    - PDL mit Pflegefachkraft-Qualifikation (§71 Abs. 3 SGB XI) bestellen
+    - Arbeitsvertrag mit konkreter Wochenstundenzahl und Stellenbeschreibung vorhalten
+    - Stellvertretungsregelung schriftlich fixieren
+    - Konkrete Mindeststunden im einschlägigen Landesrahmenvertrag prüfen

@@ -1,0 +1,125 @@
+id: dgsmp-pebem-personalbemessung
+titel: PeBeM-Personalbemessung (Rothgang) — Verbandsempfehlung zur Übertragung auf ambulante Pflege
+kategorie: personalqualifikation
+tags:
+- personalbemessung
+- pebem
+- rothgang
+- verbaende
+- vverhandlungen
+- sgb-xi
+quelle:
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 113c (Personalbemessung in vollstationären
+    Pflegeeinrichtungen) — analoge Diskussion ambulant über Verbände
+  paragraph: '§ 113c (stationär; ambulant: keine direkte Rechtsgrundlage, Verbandsdiskussion)'
+  link: https://www.gesetze-im-internet.de/sgb_11/__113c.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: '§ 113c SGB XI Abs. 1–5 (vollstationär); ambulante Adaption: Stellungnahmen bpa/DBfK/Caritas/Diakonie/AWO
+    sowie Diskussionen DGSMP'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: konzept
+  beschreibung: 'Ambulanter Pflegedienst sollte ein nachvollziehbares Personalbemessungs-Konzept vorhalten, das sich an den
+    methodischen Grundsätzen des PeBeM-Algorithmus nach Rothgang (Bewohner-/Klient-Kategorisierung, qualifikationsbezogene
+    Zeitwerte, Fachkraft-/Hilfskraft-Mix) orientiert — als Grundlage für interne Personalplanung, Vergütungsverhandlungen
+    nach § 89 SGB XI und Verbandsanforderungen. Achtung: § 113c SGB XI ist wortlautlich nur für vollstationäre Einrichtungen
+    verbindlich; für ambulante Dienste gibt es derzeit KEINE gesetzlich bindende PeBeM-Pflicht. Trotzdem fordern Kostenträger
+    und Verbände zunehmend eine systematische Personalbedarfsbegründung. Inhaltlich: Klient-Strukturanalyse nach Pflegegraden,
+    abgeleiteter Personalbedarf nach Qualifikation, Soll-Ist-Abgleich, Fortschreibung mindestens jährlich.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: jaehrlich
+  erste_faelligkeit: bei Aufnahme des Betriebs bzw. zur nächsten Vergütungsverhandlung nach § 89 SGB XI
+  nachweis:
+    typ: personalbemessungs-konzept
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine direkte Sanktionsnorm — mittelbare Folgen über Vergütungsverhandlungen nach § 89 SGB XI und Versorgungsvertrag
+    nach § 72 SGB XI möglich
+  weitere_folgen: []
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Verbands-/Empfehlungs-Pflicht, keine bindende gesetzliche Grundlage ambulant; § 113c SGB XI
+    primär stationär
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  WICHTIG: § 113c SGB XI gilt wortlautlich nur vollstationär — eine ambulante Anwendung ist Verbands-/Wissenschafts-Diskussion
+  (Rothgang-Studie SOCIUM Uni Bremen 2020, bpa, DBfK, Caritas, Diakonie, AWO, DGSMP), KEINE bindende Bundespflicht. Daher:
+  art=konzept (kein nachweis-pflichtiges Dokument im OWi-Sinn), sanktion leer (keine eigene Sanktionsnorm), atlas_reife=entwurf.
+  Offene Punkte: (1) aktueller Stand möglicher Pflegereform mit ambulanter PeBeM-Erweiterung prüfen, (2) Beschlüsse Qualitätsausschuss
+  Pflege § 113b SGB XI prüfen, (3) Landesrahmenverträge nach § 75 SGB XI auf PeBeM-Bezüge prüfen, (4) Rothgang-Folgeprojekt
+  zur ambulanten Übertragung (falls beauftragt) recherchieren, (5) Originaldokumente Verbands-Stellungnahmen (bpa.de, dbfk.de,
+  caritas.de, diakonie.de) verlinken. Frequenz „jaehrlich" ist eine produktseitige Empfehlung (Fortschreibung), KEIN gesetzlicher
+  Wortlaut — vor Freigabe entweder durch Verbandsquelle belegen oder auf „anlassbezogen" ändern.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig ohne Beschaeftigte: PeBeM-Personalbemessungskonzept ist faktisch entbehrlich, solange
+      keine Mitarbeitenden zu planen sind. Bei Einstellung erster Kraefte oder zur naechsten Verguetungsverhandlung nach §
+      89 SGB XI wird das Konzept anlassbezogen relevant.'
+    next_steps:
+    - Bei Personalaufbau bzw. anstehender Verguetungsverhandlung Konzept nach Rothgang-Methodik erstellen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: 'Ambulanter SGB-XI-Pflegedienst: § 113c SGB XI ist wortlautlich nur stationaer bindend, aber Kostentraeger
+      und Verbaende (bpa, DBfK, Caritas, Diakonie, AWO) erwarten zunehmend ein nachvollziehbares Personalbemessungs-Konzept
+      als Grundlage fuer Verguetungsverhandlungen nach § 89 SGB XI und den Versorgungsvertrag nach § 72 SGB XI. Empfehlung:
+      Konzept jaehrlich fortschreiben.'
+    next_steps:
+    - Klient-Strukturanalyse nach Pflegegraden erstellen
+    - Personalbedarf nach Qualifikation (FK/HK-Mix) ableiten
+    - Soll-Ist-Abgleich dokumentieren
+    - Vor naechster Verguetungsverhandlung nach § 89 SGB XI vorlegen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Diese Pflicht ist auf ambulante Pflege zugeschnitten (Verbandsempfehlung zur Uebertragung von § 113c SGB
+      XI). Fuer andere Branchen (z.B. vollstationaer) gilt § 113c SGB XI direkt und bindend - dort greift eine eigene Pflicht.
+      Vocabulary kennt keinen Schalter, um die stationaere Originalpflicht hier zu adressieren; bitte separate Pflicht 'pebem-stationaer'
+      anlegen.
+    next_steps:
+    - Pruefen, ob fuer stationaere Settings eigene Pflicht 'pebem-stationaer' erforderlich ist
+    review_in_monaten: 6

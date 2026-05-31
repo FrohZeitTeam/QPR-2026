@@ -1,0 +1,123 @@
+id: mug-ambulant-bargeldverwaltung-klient
+titel: Quittungs- und Belegpflicht bei Bargeld- und Wertgegenstandsverwaltung für Klienten
+kategorie: patientenrechte
+tags:
+- bargeld
+- wertgegenstaende
+- eigentumsschutz
+- md-pruefung
+- qpr-ambulant
+- haftung
+- strafrechtsrisiko
+quelle:
+  gesetz: Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung und -darstellung in der ambulanten Pflege (MuG
+    ambulant) nach § 113 SGB XI; ergänzend QPR ambulant nach § 114a SGB XI
+  paragraph: § 113 SGB XI (MuG); § 114a SGB XI (QPR)
+  link: https://www.gkv-spitzenverband.de/pflegeversicherung/qualitaet_in_der_pflege/ambulante_pflege/ambulante_pflege.jsp
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'MuG ambulant: Einrichtungsbezogene Qualitätsaspekte zum Schutz von Klienten-Eigentum; QPR ambulant:
+    einrichtungsbezogene Aspekte — exakte Kapitel/Aspekt-Nummer manuell prüfen'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - private-zahler
+  - entlastungsleistungen-§45b
+pflicht:
+  art: dokumentation
+  beschreibung: 'Wenn Mitarbeitende des Pflegedienstes Bargeld oder Wertgegenstände eines Klienten entgegennehmen, treuhänderisch
+    verwahren oder Einkäufe/Erledigungen mit Klientengeld tätigen, muss jeder Vorgang lückenlos belegt werden: vom Klienten
+    (oder Angehörigen/Betreuer) unterschriebene Quittung über übernommenen Betrag, taggleiche Eintragung in ein Bargeldverwaltungsbuch
+    oder Klienten-Geldverwaltungsbogen mit Datum/Betrag/Verwendungszweck/Mitarbeiter-Unterschrift, Aufbewahrung sämtlicher
+    Originalbelege (Kassenzettel) und Rückgabe von Restgeld plus Belegen an den Klienten mit Gegenzeichnung. Empfohlen: Bargeldverwaltung
+    nur ausnahmsweise, Vier-Augen-Prinzip oder Foto-Dokumentation. Tätigkeit sollte vertraglich (Pflegevertrag) ausdrücklich
+    vereinbart oder ausgeschlossen werden.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - alle-mitarbeitende
+  frequenz: kontinuierlich
+  erste_faelligkeit: bei jedem einzelnen Bargeld-/Wertgegenstandsvorgang ab erster Übernahme
+  nachweis:
+    typ: bargeldverwaltungsbuch-mit-quittungen-und-originalbelegen
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine eigene Bußgeldnorm. Pflicht über Versorgungsvertrag (§ 72 SGB XI) bewehrt; Verletzung kann zur Kündigung
+    des Versorgungsvertrags (§ 74 SGB XI) führen. Zivilrechtlich Schadensersatz nach §§ 280, 823 BGB plus Auftrags-/Verwahrungsrecht
+    §§ 662 ff, 688 ff BGB. Strafrechtlich gegen einzelne Mitarbeitende §§ 242, 246, 263, 266 StGB (Diebstahl, Unterschlagung,
+    Betrug, Untreue) — Diebstahlsverdacht ist regelmäßiger Anlass für MD-Beanstandungen und Polizei-/Strafanzeigen.
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+  - betriebsuntersagung
+md_qpr_aspekt:
+  pruefteil:
+  - '2'
+abhaengigkeiten:
+  setzt_voraus:
+  - mug-ambulant-schluesselverwaltung-klient
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Bargeld-/Wertgegenstandsverwaltung mit Quittungspflicht aus MuG/QPR ambulant abgeleitet
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Pflicht entsteht nur, WENN der Dienst Bargeld-/Wertgegenstandsverwaltung anbietet — viele Dienste schließen das vertraglich
+  aus. Wenn angeboten, ist die Doku-Strenge praktisch absolut, weil Diebstahlsverdacht der häufigste Skandal-Trigger ist.
+  Keine eigene Bußgeldhöhe normiert. Aufbewahrungsfrist für Bargeldverwaltungs-Belege: in der Quelle nicht spezifiziert; in
+  Praxis oft an Steuer-/Aufbewahrungsfristen § 257 HGB / § 147 AO angelehnt (6 bzw. 10 Jahre), aber NICHT als Pflichtwert
+  ins YAML geschrieben — manuell klären. QB-Aspekt-Code (qb-Pattern) bewusst leer gelassen, weil exakter Code aus QPR-Katalog
+  nachzutragen ist (Schema-Pattern `^qb[1-9](\\.[0-9]+)*$` würde sonst formal valide aber inhaltlich geraten sein).'
+inferenz:
+- wenn:
+    org.bargeldannahme: true
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Der Dienst nimmt aktiv Bargeld/Wertgegenstaende von Klient:innen entgegen (Treuhand/Einkaeufe). Damit greift
+      die MuG/QPR-ambulant Quittungs- und Belegpflicht lueckenlos ab dem ersten Vorgang — inkl. Bargeldverwaltungsbuch, Originalbelegen
+      und Gegenzeichnung.
+- wenn:
+    org.bargeldannahme: false
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Dienst schliesst Bargeld-/Wertgegenstandsverwaltung aktuell aus. Pflicht entsteht erst, sobald ein Vorgang
+      stattfindet (z.B. Einkauf fuer Klient:in, Treuhand-Kasse). Vertraglicher Ausschluss im Pflegevertrag wird empfohlen;
+      bei Aenderung der Praxis sofort scharfschalten.
+    review_in_monaten: 12
+    next_steps:
+    - Im Pflegevertrag-Muster expliziten Ausschluss der Bargeldverwaltung verankern
+    - 'Mitarbeitenden-Belehrung: keine Bargeldannahme ohne PDL-Freigabe'
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht stammt aus MuG/QPR ambulant und gilt nur fuer ambulante Pflege bzw. ambulante Intensivpflege. Andere
+      Settings (stationaer, Tagespflege, Hospiz, betreutes Wohnen) haben eigene Bargeld-/Bewohnergeld-Regelwerke und fallen
+      nicht unter diese Pflicht.
+    review_in_monaten: 24

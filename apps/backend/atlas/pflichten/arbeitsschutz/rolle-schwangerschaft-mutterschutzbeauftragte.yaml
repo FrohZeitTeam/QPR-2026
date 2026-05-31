@@ -1,0 +1,118 @@
+id: rolle-schwangerschaft-mutterschutzbeauftragte
+titel: Anlassunabhängige Gefährdungsbeurteilung Mutterschutz für jede Tätigkeit
+kategorie: arbeitsschutz
+tags:
+- mutterschutz
+- gefaehrdungsbeurteilung
+- schwangerschaft
+- stillzeit
+- beschaeftigungsverbot
+- infektionsrisiko
+quelle:
+  gesetz: Mutterschutzgesetz (MuSchG)
+  paragraph: § 10
+  link: https://www.gesetze-im-internet.de/muschg_2018/__10.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 10 Abs. 1 und Abs. 2 — Beurteilung der Arbeitsbedingungen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: dokumentation
+  beschreibung: Der Arbeitgeber muss für JEDEN Arbeitsplatz und JEDE Tätigkeit im Pflegedienst vorab — also bevor überhaupt
+    jemand schwanger ist — beurteilen, welche Gefährdungen für eine schwangere oder stillende Frau bestünden (Infektionsrisiko,
+    Heben/Tragen über 5 kg dauerhaft bzw. 10 kg gelegentlich, Nachtarbeit, Akkord, Umgang mit Gefahrstoffen, alleinige Tätigkeit
+    beim Patienten). Ergebnis und Schutzmaßnahmen sind schriftlich zu dokumentieren. Wird eine Schwangerschaft gemeldet, dürfen
+    nicht erst dann Maßnahmen geprüft werden — die Beurteilung muss vorliegen und konkretisiert werden. In der Pflege führt
+    das häufig zu betrieblichem oder ärztlichem Beschäftigungsverbot.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der jeweiligen Tätigkeit im Betrieb — anlassunabhängig, also unabhängig davon ob aktuell
+    eine schwangere Mitarbeiterin beschäftigt ist; zusätzlich bei jeder Änderung der Arbeitsbedingungen erneut
+  nachweis:
+    typ: gefaehrdungsbeurteilung-dokumentation-pro-taetigkeit
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MuSchG § 32 (Bußgeldvorschriften, Verweis auf § 10) — konkrete Bußgeld-Obergrenze menschlich zu verifizieren
+abhaengigkeiten:
+  setzt_voraus: []
+md_qpr_aspekt:
+  betrifft: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offen: konkrete Bußgeld-Obergrenze nach § 32 MuSchG (Inventar-Hinweis nennt 30k EUR, MuSchG-Wortlaut nach memory eher 5k
+  EUR — vor Freigabe prüfen). Offen: Aufbewahrungsfrist Dokumentation nach § 14 MuSchG. Hinweis: Pflicht beschreibt die Gefährdungsbeurteilung
+  — eine gesetzliche Bestellungspflicht für eine "Mutterschutzbeauftragte" existiert nach jetzigem Stand NICHT (im Gegensatz
+  zu Hygiene-/Brandschutz-/Datenschutzbeauftragten). ID-Slug stammt aus dem Atlas-Inventar und wurde übernommen, der Pflicht-Inhalt
+  ist die Gefährdungsbeurteilung selbst. Verzahnung mit § 5 ArbSchG (allgemeine GB) beachten.'
+inferenz:
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbststaendige ohne Beschaeftigte unterliegen MuSchG nicht (keine Arbeitnehmerinnen). Pflicht entsteht
+      erst mit Einstellung der ersten weiblichen Beschaeftigten im gebaerfaehigen Alter; in der Pflegebranche aber so typisch,
+      dass die Pflicht beim Wachstum sofort relevant wird.
+    next_steps:
+    - Bei Einstellung erster Mitarbeiterin Gefaehrdungsbeurteilung Mutterschutz pro Taetigkeit erstellen
+    - Vorlage MuSchG § 10 vorhalten
+    review_in_monaten: 12
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 1
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: MuSchG § 10 verpflichtet jeden Arbeitgeber mit mindestens einer Beschaeftigten anlassunabhaengig zur Gefaehrdungsbeurteilung
+      fuer jede Taetigkeit — in Pflegebranchen sind Infektionsrisiko, Heben/Tragen, Nachtarbeit und Alleinarbeit typische
+      Gefaehrdungen und damit relevant unabhaengig davon, ob aktuell eine schwangere Mitarbeiterin beschaeftigt ist.
+    next_steps:
+    - Gefaehrdungsbeurteilung Mutterschutz pro Taetigkeit dokumentieren (PDF)
+    - Mit allgemeiner GB nach § 5 ArbSchG verzahnen
+    - Bei Schwangerschaftsmeldung konkretisieren statt neu erstellen
+    review_in_monaten: 24
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 1
+    org.schwangere_beschaeftigte: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Bei aktuell schwangerer oder stillender Beschaeftigter muss die anlassunabhaengige Gefaehrdungsbeurteilung
+      MuSchG § 10 nicht nur vorliegen, sondern wird zusaetzlich personenbezogen konkretisiert — ohne vorliegende Grundbeurteilung
+      droht direkt OWi nach § 32 MuSchG und in der Pflege regelmaessig betriebliches Beschaeftigungsverbot.
+    next_steps:
+    - Sofort pruefen ob taetigkeitsbezogene GB vorliegt
+    - Personenbezogene Konkretisierung dokumentieren
+    - Schutzmassnahmen / ggf. Beschaeftigungsverbot pruefen
+    review_in_monaten: 1

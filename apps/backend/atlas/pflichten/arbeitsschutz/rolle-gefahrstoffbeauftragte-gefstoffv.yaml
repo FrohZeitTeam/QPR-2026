@@ -1,0 +1,127 @@
+id: rolle-gefahrstoffbeauftragte-gefstoffv
+titel: Verantwortliche Person für Gefahrstoffe (Desinfektionsmittel, Reiniger)
+kategorie: arbeitsschutz
+tags:
+- gefahrstoffe
+- desinfektionsmittel
+- gefaehrdungsbeurteilung
+- rolle
+- pflichtenuebertragung
+quelle:
+  gesetz: Gefahrstoffverordnung (GefStoffV)
+  paragraph: § 6
+  link: https://www.gesetze-im-internet.de/gefstoffv_2010/__6.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 6 Abs. 1–4 Informationsermittlung und Gefährdungsbeurteilung; i.V.m. ArbSchG § 13 Abs. 2 (Pflichtenübertragung)
+    und TRGS 400 Abschnitt 2.4 (Fachkunde)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: 'Der Inhaber muss eine fachkundige Person benennen, die das Gefahrstoffmanagement verantwortet: Gefährdungsbeurteilung
+    nach § 6 GefStoffV für alle Tätigkeiten mit Desinfektionsmitteln, Flächen- und Instrumentenreinigern erstellen und aktuell
+    halten, Sicherheitsdatenblätter (SDB) einholen und ablegen, Betriebsanweisungen erstellen und jährliche Unterweisungen
+    organisieren. Ohne schriftliche Pflichtenübertragung nach ArbSchG § 13 Abs. 2 bleibt die Verantwortung in voller Höhe
+    beim Inhaber. In der Praxis übernimmt diese Aufgabe meist die PDL oder der QMB — dann muss die Übertragung schriftlich
+    dokumentiert und die Fachkunde nachweisbar sein (z. B. durch BGW-Seminar Gefahrstoffe in der Pflege).'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor erstmaligem Einsatz von Gefahrstoffen, also faktisch ab Betriebsaufnahme
+  nachweis:
+    typ: pflichtenuebertragung-und-fachkundenachweis
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: GefStoffV § 22 (Ordnungswidrigkeiten) i.V.m. ChemG § 26 — exakter Bußgeldrahmen vor Atlas-Reife review
+    verifizieren
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, manuelle Quellen-Verifikation ausstehend
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  GefStoffV kennt keinen namensgeschützten "Gefahrstoffbeauftragten" wie StörfallV; Pflicht liegt beim Unternehmer und kann
+  nach ArbSchG § 13 Abs. 2 schriftlich auf fachkundige Person (typ. PDL/QMB) übertragen werden. Fachkunde i.S.d. GefStoffV
+  § 2 Abs. 18 + TRGS 400 Abschnitt 2.4 — Pflegeausbildung allein reicht nicht, ergänzende Schulung (z. B. BGW) empfohlen.
+  Frequenz "anlassbezogen" gewählt, weil GefStoffV § 6 Abs. 4 nur "regelmäßige Überprüfung" + "unverzügliche Aktualisierung
+  bei maßgeblichen Veränderungen" wortlautlich nennt — keine Jahresfrist im Gesetz. Sanktionsnorm GefStoffV § 22 i.V.m. ChemG
+  § 26 wahrscheinlich, Bußgeldhöhe (Kandidat: bis 50.000 €) NICHT direkt belegt → null. Verwandte, separat zu erfassende Pflichten:
+  Gefährdungsbeurteilung selbst (§ 6 GefStoffV), Betriebsanweisungen (§ 14 Abs. 1 GefStoffV), jährliche Unterweisung Beschäftigte
+  (§ 14 Abs. 2 GefStoffV), Expositionsverzeichnis bei CMR (§ 14 Abs. 3 GefStoffV).'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: GefStoffV § 6 verpflichtet jeden Arbeitgeber mit Gefahrstoff-Tätigkeiten (Desinfektions-/Reinigungsmittel
+      sind in jedem Pflege-Setting unvermeidbar) zu Gefährdungsbeurteilung, SDB-Verwaltung, Betriebsanweisungen und Unterweisung.
+      Ohne schriftliche Pflichtenübertragung nach ArbSchG § 13 Abs. 2 haftet der Inhaber vollumfänglich — Benennung einer
+      fachkundigen verantwortlichen Person ist somit ab dem ersten Beschäftigten faktisch Pflicht.
+    next_steps:
+    - Schriftliche Pflichtenübertragung an PDL oder QMB aufsetzen (Vorlage ArbSchG § 13 Abs. 2)
+    - Fachkundenachweis sicherstellen (z. B. BGW-Seminar 'Gefahrstoffe in der Pflege')
+    - Gefahrstoffverzeichnis und SDB-Ordner anlegen, Betriebsanweisungen nach § 14 GefStoffV erstellen
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    org.bestehende_rollen.qmb: true
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Bei bereits bestelltem QMB ist die Übertragung des Gefahrstoffmanagements der Praxis-Regelfall (QMB verantwortet
+      meist Hygiene/Gefahrstoffe ohnehin). Es fehlt nur noch die schriftliche Pflichtenübertragung nach ArbSchG § 13 Abs.
+      2 plus Fachkundenachweis — diese sollten zeitnah formalisiert werden, damit die Inhaber-Haftung wirksam delegiert ist.
+    next_steps:
+    - Prüfen, ob schriftliche Pflichtenübertragung an QMB bereits existiert
+    - Fachkundenachweis des QMB für Gefahrstoffe ergänzen (BGW-Seminar o. ä.)
+    review_in_monaten: 3
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte sind nicht Arbeitgeber i.S.d. ArbSchG und unterliegen nicht der Pflicht
+      zur Übertragung von Arbeitgeberpflichten nach GefStoffV § 6 / ArbSchG § 13 Abs. 2. Eigeneinsatz von Desinfektionsmitteln
+      löst keine Bestellungspflicht aus. Sobald erstmalig Personal eingestellt wird, greift die Pflicht sofort.
+    next_steps:
+    - 'Bei erster Personaleinstellung: Gefährdungsbeurteilung nach § 6 GefStoffV erstellen und verantwortliche Person benennen/übertragen'
+    review_in_monaten: 12

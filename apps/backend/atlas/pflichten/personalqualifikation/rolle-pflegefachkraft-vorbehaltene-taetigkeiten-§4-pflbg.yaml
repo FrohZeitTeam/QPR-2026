@@ -1,0 +1,118 @@
+id: rolle-pflegefachkraft-vorbehaltene-taetigkeiten-§4-pflbg
+titel: Vorbehaltene Tätigkeiten — Pflegeprozess nur durch Pflegefachpersonen
+kategorie: personalqualifikation
+tags:
+- pflbg
+- pflegefachkraft
+- pflegeprozess
+- sis
+- erstbesuch
+- vorbehaltene-taetigkeiten
+quelle:
+  gesetz: Pflegeberufegesetz (PflBG)
+  paragraph: § 4
+  link: https://www.gesetze-im-internet.de/pflbg/__4.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 4 PflBG „Vorbehaltene Tätigkeiten" — Aufzählung Erhebung Pflegebedarf, Organisation/Gestaltung/Steuerung
+    des Pflegeprozesses, Analyse und Evaluation
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: Die Erhebung des Pflegebedarfs (insbesondere die Strukturierte Informationssammlung SIS und der Erstbesuch),
+    die Organisation, Gestaltung und Steuerung des Pflegeprozesses sowie die Analyse und Evaluation der Pflege dürfen ausschließlich
+    von Pflegefachpersonen mit gültiger Berufserlaubnis (Pflegefachfrau/Pflegefachmann, Gesundheits- und Krankenpflegerin/-pfleger,
+    Altenpflegerin/-pfleger nach altem Recht) durchgeführt werden. Pflegehilfskräfte und Personen mit Anerkennungsbescheid
+    bzw. Defizitbescheid (z. B. aus dem Ausland) dürfen diese Tätigkeiten nicht eigenverantwortlich, sondern nur unter Anleitung
+    und Verantwortung einer Pflegefachperson ausführen. Der Pflegedienst muss organisatorisch sicherstellen, dass bei jedem
+    Klienten Pflegeprozess, SIS und Evaluation namentlich einer Pflegefachperson zugeordnet sind.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme der pflegerischen Versorgung jedes Klienten
+  nachweis:
+    typ: dienstplan-skill-mix-und-pflegeprozess-zuordnung
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+md_qpr_aspekt:
+  pruefteil:
+  - 1a
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche memory-only, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. Die Zuordnung „SIS und Erstbesuch = vorbehaltene Tätigkeit" ist herrschende Auslegung (MD-QPR, MuG ambulant nach
+  § 113 SGB XI, Strukturmodell), aber nicht wortlautlich in § 4 PflBG. Sanktionsfeld bewusst leer: § 4 PflBG hat keine eigene
+  Sanktionsnorm — § 58 PflBG sanktioniert Berufsbezeichnungsmissbrauch, nicht die Übertragung vorbehaltener Tätigkeiten. Faktische
+  Folgen ergeben sich aus Versorgungsvertragsrecht (SGB XI § 71/§ 74, Eignungs­anforderung an PDL und Personalstruktur) und
+  zivilrechtlicher Haftung der Geschäftsführung. Geldbuße bis €-Betrag bewusst null — keine Stufe-1-Quelle. Aufbewahrungsfrist
+  null, da keine quellen- belegte feste Frist; in der Praxis 5 Jahre über Pflegedokumentations- Pflichten abgedeckt, das ist
+  aber eine andere Pflicht. md_qpr_aspekt betrifft ohne konkrete QB-Codes (pattern `qb[1-9]…` würde Pseudo- Belege erzeugen);
+  nur `pruefteil` 1a (personenbezogene Versorgung) und 2 (Einrichtungsstruktur) gesetzt, weil dort Personalqualifikation geprüft
+  wird. Vor Atlas-Reife: konkrete QB-Codes aus MD-QPR-Katalog nachtragen.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: '§ 4 PflBG gilt für jeden ambulanten Pflegedienst mit SGB-XI- oder SGB-V-HKP-Versorgung: SIS, Erstbesuch,
+      Pflegeprozesssteuerung und Evaluation sind vorbehaltene Tätigkeiten und dürfen ausschließlich von examinierten Pflegefachpersonen
+      verantwortet werden. Organisatorische Zuordnung im Dienstplan/Skill-Mix ist verpflichtend.'
+    next_steps:
+    - Verfahrensanweisung 'Vorbehaltene Tätigkeiten / Pflegeprozess' erstellen und im QM-Handbuch hinterlegen
+    - Im Dienstplan/Tourenplan jedem Klienten eine namentlich benannte verantwortliche Pflegefachperson für SIS und Evaluation
+      zuordnen
+    - Berufsurkunden aller Mitarbeitenden prüfen und Skill-Mix-Liste (Fachkraft vs. Hilfskraft vs. Anerkennungsverfahren)
+      führen
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+    org.auslandskraefte: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Bei Beschäftigung von Pflegekräften im Anerkennungsverfahren (Defizit-/Anerkennungsbescheid) ist zusätzlich
+      schriftlich zu regeln, dass diese vorbehaltene Tätigkeiten nur unter Anleitung und Verantwortung einer Pflegefachperson
+      ausführen dürfen — sonst droht faktische Verletzung von § 4 PflBG mit versorgungsvertragsrechtlichen Folgen.
+    next_steps:
+    - Anleitungs- und Delegationskonzept für Anerkennungskandidat:innen schriftlich fixieren
+    - Verantwortliche anleitende Pflegefachperson je Anerkennungskandidat:in benennen
+    - Tätigkeitskatalog (was darf eigenverantwortlich / was nur unter Anleitung) je Kandidat:in dokumentieren

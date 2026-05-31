@@ -1,0 +1,110 @@
+id: dguv-v3-pruefung-ortsfest
+titel: Wiederkehrende Prüfung ortsfester elektrischer Anlagen am Bürostandort
+kategorie: arbeitsschutz
+tags:
+- dguv
+- elektrosicherheit
+- betriebssicherheit
+- vermieter-vertrag
+quelle:
+  gesetz: DGUV Vorschrift 3 „Elektrische Anlagen und Betriebsmittel"
+  paragraph: § 5
+  link: https://publikationen.dguv.de/regelwerk/vorschriften/24/dguv-vorschrift-3-elektrische-anlagen-und-betriebsmittel
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 5 Abs. 1 — Prüfung durch Elektrofachkraft in bestimmten Zeitabständen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: pruefung
+  beschreibung: Die ortsfeste elektrische Anlage am Bürostandort (Verteilung, fest verlegte Leitungen, fest installierte Steckdosen
+    und Leuchten) muss wiederkehrend durch eine Elektrofachkraft auf ordnungsgemäßen Zustand geprüft werden. Über das Ergebnis
+    ist ein Prüfprotokoll zu führen. Auch wenn die Anlage zum Mietobjekt gehört, bleibt der Pflegedienst-Inhaber als Unternehmer
+    in der Pflicht — es sei denn, die Prüfung ist vertraglich auf den Vermieter übertragen und dessen Prüfprotokolle werden
+    regelmäßig angefordert und abgelegt.
+  verantwortlich:
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Inbetriebnahme bzw. unmittelbar nach Anmietung des Bürostandorts; Wiederholung nach Richtwert DGUV
+    Information 203-071 (Büro typ. alle 4 Jahre — Wert konservativ NICHT in YAML-Enum abbildbar, daher anlassbezogen und im
+    Notebook offen)
+  nachweis:
+    typ: pruefprotokoll-elektrofachkraft
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: SGB VII § 209 (Bußgeldnorm für Verstoß gegen Unfallverhütungsvorschriften); ergänzend BetrSichV § 22
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-Recherche ohne Live-Web-Tool)
+  bearbeiter: Claude-Opus-4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Frequenz bewusst auf anlassbezogen gesetzt: DGUV V3 § 5 selbst nennt keinen festen Zeitabstand, Richtwert 4 Jahre stammt
+  aus DGUV Information 203-071 (Tabelle 1B) und ist nicht 1:1 im Frequenz-Enum (kein alle-4-jahre) abbildbar. Vermieter-Konstellation
+  ist der häufigste Praxis-Fall: Pflegedienst-Inhaber bleibt verantwortlich, wenn keine vertragliche Übertragung dokumentiert
+  ist. Bußgeldhöhe und Aufbewahrungsfrist nicht direkt aus DGUV V3 belegbar — bitte vor Freigabe prüfen.'
+inferenz:
+- wenn:
+    org.eigene_geschaeftsraeume: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne eigene Geschäftsräume (Büro/Stützpunkt) existiert keine ortsfeste elektrische Anlage am Bürostandort,
+      für die der Pflegedienst-Inhaber als Unternehmer nach DGUV V3 § 5 prüfpflichtig wäre. Die Pflicht entfällt vollständig.
+    review_in_monaten: 24
+- wenn:
+    org.eigene_geschaeftsraeume: true
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte unterliegen der DGUV-Vorschrift 3 zwar formal (Unternehmer-Pflicht),
+      die Prüfung wird aber typischerweise erst anlassbezogen (vor Inbetriebnahme, bei Umbau oder Einstellung erster Mitarbeiter)
+      relevant. Auslösen sobald erste Beschäftigte hinzukommen oder Räume geändert werden.
+    next_steps:
+    - 'Mietvertrag prüfen: Ist Prüfung der ortsfesten Anlage auf Vermieter übertragen?'
+    - 'Falls ja: aktuelles Prüfprotokoll vom Vermieter anfordern und ablegen'
+    review_in_monaten: 12
+- wenn:
+    org.eigene_geschaeftsraeume: true
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Mit eigenen Geschäftsräumen und Beschäftigten ist die wiederkehrende Prüfung der ortsfesten elektrischen
+      Anlage durch eine Elektrofachkraft nach DGUV V3 § 5 verpflichtend. Der Inhaber bleibt Unternehmer-verantwortlich, auch
+      bei Mietverhältnis — sofern die Pflicht nicht vertraglich auf den Vermieter übertragen ist und dessen Prüfprotokolle
+      vorliegen.
+    next_steps:
+    - Letztes Prüfprotokoll der ortsfesten Anlage beschaffen (eigene Elektrofachkraft oder Vermieter)
+    - 'Mietvertrag prüfen: Ist Prüfpflicht delegiert? Falls ja: schriftliche Bestätigung und aktuelles Protokoll ablegen'
+    - 'Wiederholungsintervall festlegen (Richtwert DGUV Info 203-071: Büro typ. 4 Jahre)'
+    - Prüftermin in QM-Fristenkalender setzen
+    review_in_monaten: 12

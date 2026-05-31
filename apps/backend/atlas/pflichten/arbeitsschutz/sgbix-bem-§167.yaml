@@ -1,0 +1,122 @@
+id: sgbix-bem-§167
+titel: Betriebliches Eingliederungsmanagement (BEM) ab 6 Wochen AU
+kategorie: arbeitsschutz
+tags:
+- bem
+- eingliederungsmanagement
+- arbeitsunfaehigkeit
+- kuendigungsschutz
+- personalmanagement
+- schwerbehinderung
+quelle:
+  gesetz: Sozialgesetzbuch Neuntes Buch (SGB IX) — Rehabilitation und Teilhabe von Menschen mit Behinderungen
+  paragraph: § 167 Abs. 2
+  link: https://www.gesetze-im-internet.de/sgb_9_2018/__167.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 167 Abs. 2 Satz 1 SGB IX — Prävention / Betriebliches Eingliederungsmanagement
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  bundesland: alle
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Sobald ein:e Beschäftigte:r innerhalb von 12 Monaten länger als 6 Wochen ununterbrochen ODER wiederholt arbeitsunfähig
+    ist (Tage werden kumuliert), muss der Pflegedienst aktiv ein BEM-Verfahren anbieten. Das heißt: schriftliche Einladung
+    mit Aufklärung über Ziele, Ablauf und Datenverarbeitung; freiwilliges Erstgespräch; gemeinsam Maßnahmen klären, wie die
+    AU überwunden, einer erneuten AU vorgebeugt und der Arbeitsplatz erhalten werden kann (z. B. Reduktion Touren, Tagdienst
+    statt Nachtdienst, Hilfsmittel, Wiedereingliederung nach Hamburger Modell, Qualifizierung). BEM-Akte ist getrennt von
+    der Personalakte zu führen. Bei schwerbehinderten Beschäftigten zusätzlich SBV und ggf. Integrations-/Inklusionsamt beteiligen.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: sobald 6 Wochen AU innerhalb 12 Monaten erreicht sind (kumulativ oder am Stück) — unverzüglich danach
+    BEM-Einladung
+  nachweis:
+    typ: bem-akte-mit-einladung-protokoll-und-massnahmenplan
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine direkte Bußgeldnorm in § 167 SGB IX; mittelbare Folgen aus KSchG (Verhältnismäßigkeit krankheitsbedingter
+    Kündigung) und AGG i.V.m. § 164 SGB IX bei schwerbehinderten Beschäftigten
+  weitere_folgen:
+  - schadensersatz
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), ohne Live-Web-Tools
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kernpunkte vor Freigabe prüfen: (1) exakter Wortlaut § 167 Abs. 2 SGB IX inkl. der Sätze zu schriftlicher Einladung und
+  Datenverarbeitungs-Aufklärung; (2) Aufbewahrungsdauer BEM-Akte mit DSB klären (aktuell null, da gesetzlich nicht spezifiziert);
+  (3) ob SBV-Beteiligung (§ 178 SGB IX) als separate Pflicht-YAML auszulagern ist; (4) keine direkte Sanktionsnorm — Risiko
+  wirkt über KSchG-Rechtsprechung (BAG, st. Rspr. seit 12.07.2007 - 2 AZR 716/06) und AGG bei Schwerbehinderten. Pflege-spezifisch:
+  hohe AU-Quote macht strukturierten BEM-Prozess de facto Dauer-Aufgabe der PDL — Vorlagen-Set (Einladung, Erstgespräch-Protokoll,
+  Maßnahmenplan, Abschluss) priorisiert anlegen.'
+inferenz:
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben kein BEM-Adressatenkreis (BEM richtet sich an Arbeitgeber gegenüber
+      Beschäftigten). Sobald die erste Person eingestellt wird, wird BEM ab 6 Wochen AU innerhalb 12 Monaten verpflichtend
+      — daher anlassbezogen wieder aufgreifen.
+    next_steps:
+    - Vorlagen-Set (Einladungsschreiben, Erstgesprächs-Protokoll, Maßnahmenplan, Abschluss-Dokumentation) bei erster Einstellung
+      bereitstellen
+    - Profil-Frage groesse.min_beschaeftigte erneut abfragen bei nächstem Onboarding-Review
+    review_in_monaten: 12
+- wenn:
+    org.schwerbehinderte_beschaeftigte: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Bei schwerbehinderten Beschäftigten ist BEM nach § 167 Abs. 2 SGB IX besonders kritisch: Verstoß wirkt verschärft
+      über § 164 SGB IX i.V.m. AGG und macht eine spätere krankheitsbedingte Kündigung praktisch unwirksam (BAG-Rechtsprechung).
+      SBV ist zwingend zu beteiligen, ggf. auch Integrations-/Inklusionsamt — strukturierter BEM-Prozess inkl. getrennter
+      BEM-Akte muss sofort etabliert sein.'
+    next_steps:
+    - BEM-Verfahrensanweisung mit SBV-Beteiligungsschritt erstellen
+    - Getrennte BEM-Akte (physisch oder logisch getrennt von Personalakte) einrichten
+    - AU-Monitoring-Prozess (rollierende 12-Monats-Betrachtung) in PDL-Workflow integrieren
+    - Aufbewahrungsdauer BEM-Akte mit DSB klären (gesetzlich nicht fixiert)
+    review_in_monaten: 12
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: § 167 Abs. 2 SGB IX gilt für ALLE Arbeitgeber mit mindestens einem/einer Beschäftigten — keine Mitarbeiter-Mindestgrenze.
+      In der ambulanten/stationären Pflege ist die AU-Quote überdurchschnittlich hoch, sodass der 6-Wochen-Schwellenwert (kumulativ
+      innerhalb 12 Monaten) regelmäßig erreicht wird. Fehlendes BEM macht eine spätere krankheitsbedingte Kündigung in der
+      Regel unverhältnismäßig (st. BAG-Rspr. seit 2 AZR 716/06) — De-facto-Dauer-Aufgabe der PDL.
+    next_steps:
+    - 'Standard-Vorlagen-Set anlegen: Einladungsschreiben mit Datenverarbeitungs-Aufklärung, Erstgesprächs-Protokoll, Maßnahmenplan,
+      Abschluss-Dokumentation'
+    - AU-Trigger (kumulativ >6 Wochen in 12 Monaten) in Personalprozess/Pflegesoftware verankern
+    - Verantwortlichkeit zwischen Inhaber und PDL schriftlich fixieren
+    - Getrennte BEM-Akte einrichten (DSGVO Art. 9 — Gesundheitsdaten)
+    review_in_monaten: 12

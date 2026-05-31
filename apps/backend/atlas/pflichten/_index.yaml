@@ -1,0 +1,1795 @@
+_meta:
+  generiert_von: scripts/build_index.py
+  anzahl: 221
+  hinweis: 'AUTO-GENERIERT — nicht von Hand bearbeiten. Quelle: pflichten/**/*.yaml'
+statistik:
+  anzahl_gesamt: 221
+  pro_kategorie:
+    arbeitsschutz: 41
+    arzneimittel: 10
+    brandschutz: 7
+    datenschutz: 10
+    erste-hilfe: 8
+    hygiene: 13
+    intensivpflege: 1
+    md-qpr: 7
+    medizinprodukte: 4
+    patientenrechte: 19
+    personalqualifikation: 38
+    qualitaetsmanagement: 35
+    verwaltung: 27
+    wohngemeinschaft: 1
+  pro_atlas_reife:
+    entwurf: 221
+  in_produkt: 0
+  mit_vorlage: 1
+  mit_md_qpr_verknuepfung: 12
+pflichten:
+- id: arbeitsmedizinische-vorsorge-einstellung
+  titel: Arbeitsmedizinische Pflichtvorsorge bei Tätigkeiten mit Körperflüssigkeits-Kontakt veranlassen
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/arbeitsmedizinische-vorsorge-einstellung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: arbeitszeiterfassung-laufend
+  titel: Systematische Arbeitszeit-Erfassung aller Beschäftigten
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/arbeitszeiterfassung-laufend.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: arbmedvv-pflichtvorsorge-pflege
+  titel: Arbeitsmedizinische Pflichtvorsorge bei Tätigkeiten mit biologischen Arbeitsstoffen (Schutzstufe 3/4)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/arbmedvv-pflichtvorsorge-pflege.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: arbmedvv-vorsorge-pflicht-hepatitis-b
+  titel: Pflichtvorsorge Biostoffe inkl. Hepatitis-B-Impfangebot (ArbMedVV Anhang Teil 2)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/arbmedvv-vorsorge-pflicht-hepatitis-b.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: arbschg-arbeitszeit-dokumentation
+  titel: Arbeitszeit objektiv und systematisch erfassen (Beginn, Ende, Dauer)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/arbschg-arbeitszeit-dokumentation.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: arbschg-gefaehrdungsbeurteilung-§5
+  titel: Gefährdungsbeurteilung aller Tätigkeiten (inkl. psychischer Belastung)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/arbschg-gefaehrdungsbeurteilung-§5.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: asa-sitzung-quartalsweise
+  titel: ASA-Sitzung (Arbeitsschutzausschuss) mindestens vierteljährlich ab >20 Beschäftigten
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/asa-sitzung-quartalsweise.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: betrsichv-pruefung-arbeitsmittel
+  titel: Wiederkehrende Prüfung von Arbeitsmitteln (E-Check, UVV-Fahrzeug, eigene Pflegehilfsmittel)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/betrsichv-pruefung-arbeitsmittel.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: bgw-anmeldung-gruendung
+  titel: Anmeldung des Pflegedienstes bei der BGW binnen einer Woche nach Eröffnung
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/bgw-anmeldung-gruendung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: biostoffv-gefaehrdungsbeurteilung-pflege
+  titel: Gefährdungsbeurteilung biologische Arbeitsstoffe (BioStoffV + TRBA 250)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/biostoffv-gefaehrdungsbeurteilung-pflege.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-arbeitsunfall-anzeige-3tage
+  titel: Arbeitsunfall binnen 3 Tagen an die BGW melden
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-arbeitsunfall-anzeige-3tage.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-bk-verdachtsanzeige
+  titel: Verdachtsanzeige Berufskrankheit an die BGW
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-bk-verdachtsanzeige.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-i-207-006-hautschutzplan
+  titel: Hautschutzplan für Feuchtarbeit (Händedesinfektion) erstellen und aushängen
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-i-207-006-hautschutzplan.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-i-215-410-bildschirmarbeit-sehtest
+  titel: Angebot Augenuntersuchung für Beschäftigte am Bildschirmarbeitsplatz (Verwaltung/PDL)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-i-215-410-bildschirmarbeit-sehtest.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-i-250-010-eignungsuntersuchung-fahren
+  titel: Eignungsuntersuchung 'Fahr-, Steuer- und Überwachungstätigkeiten' (ehem. G25) für Pflegekräfte mit Dienstwagen
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-i-250-010-eignungsuntersuchung-fahren.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-i-250-014-hep-b-impfangebot
+  titel: Hepatitis-B-Impfung muss Pflegepersonal mit Patientenkontakt angeboten werden
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-i-250-014-hep-b-impfangebot.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-mutterschutz-gefaehrdungsbeurteilung
+  titel: Mutterschutz-Gefährdungsbeurteilung für schwangere Pflegekräfte
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-mutterschutz-gefaehrdungsbeurteilung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-asa-sitzung-vierteljaehrlich
+  titel: Arbeitsschutzausschuss (ASA) vierteljährlich tagen ab 21 Beschäftigten
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v1-asa-sitzung-vierteljaehrlich.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-aushang-uvv-zugaenglich
+  titel: UVV/DGUV-Vorschriften im Betrieb zugänglich machen
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v1-aushang-uvv-zugaenglich.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-massnahmen-aggression-uebergriffe
+  titel: Gefährdungsbeurteilung psychische Belastung & Maßnahmen gegen Aggression/Übergriffe bei Klientenbesuchen
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v1-massnahmen-aggression-uebergriffe.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-pflichtenuebertragung-schriftlich
+  titel: Schriftliche Pflichtenübertragung Arbeitsschutz (Inhaber → PDL/Tourenleitung)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v1-pflichtenuebertragung-schriftlich.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-psa-bereitstellung-pflege
+  titel: PSA bereitstellen, geeignet auswählen und Tragen kontrollieren (Handschuhe, Schürzen, Atemschutz)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v1-psa-bereitstellung-pflege.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-sicherheitsbeauftragter-bestellung
+  titel: Sicherheitsbeauftragte:r bestellen (ab mehr als 20 Beschäftigten)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v1-sicherheitsbeauftragter-bestellung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-unterweisung-jaehrlich
+  titel: Mitarbeiter-Unterweisung Arbeitsschutz — vor erstem Einsatz und mindestens jährlich
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v1-unterweisung-jaehrlich.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v2-betriebsaerztliche-betreuung
+  titel: Betriebsarzt und Fachkraft für Arbeitssicherheit schriftlich bestellen (DGUV V2 / ASiG)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v2-betriebsaerztliche-betreuung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v3-pruefung-elektrische-geraete
+  titel: Wiederkehrende Prüfung ortsveränderlicher elektrischer Betriebsmittel (DGUV V3)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v3-pruefung-elektrische-geraete.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v3-pruefung-ortsfest
+  titel: Wiederkehrende Prüfung ortsfester elektrischer Anlagen am Bürostandort
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v3-pruefung-ortsfest.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v3-pruefung-ortsveraenderlich
+  titel: Wiederkehrende Prüfung ortsveränderlicher elektrischer Betriebsmittel (DGUV V3)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v3-pruefung-ortsveraenderlich.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v70-uvv-fahrzeugpruefung-jaehrlich
+  titel: Jährliche UVV-Prüfung der Dienstfahrzeuge durch einen Sachkundigen
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/dguv-v70-uvv-fahrzeugpruefung-jaehrlich.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: e-check-dguv-v3
+  titel: Wiederkehrende Prüfung ortsveränderlicher elektrischer Betriebsmittel (E-Check nach DGUV V3)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/e-check-dguv-v3.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: gefstoffv-verzeichnis-betriebsanweisung
+  titel: Gefahrstoffverzeichnis + Betriebsanweisungen fuer Desinfektions- und Reinigungsmittel
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/gefstoffv-verzeichnis-betriebsanweisung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: medizinprodukt-vorkommnis
+  titel: Vorkommnis mit Medizinprodukt unverzüglich an BfArM melden
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/medizinprodukt-vorkommnis.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: muschg-gbu-§10
+  titel: Mutterschutz-Gefährdungsbeurteilung für alle Arbeitsplätze (anlassunabhängig)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/muschg-gbu-§10.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: muschg-gefaehrdungsbeurteilung-werdende-muetter
+  titel: Spezielle Gefährdungsbeurteilung für werdende und stillende Mütter
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/muschg-gefaehrdungsbeurteilung-werdende-muetter.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-13-arbschg-pflichtenuebertragung
+  titel: Schriftliche Pflichtenübertragung an leitende Mitarbeitende (PDL/QMB)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/rolle-13-arbschg-pflichtenuebertragung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-gefahrstoffbeauftragte-gefstoffv
+  titel: Verantwortliche Person für Gefahrstoffe (Desinfektionsmittel, Reiniger)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/rolle-gefahrstoffbeauftragte-gefstoffv.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-pruefungspflicht-elektrik-dguv-v3
+  titel: Elektrofachkraft (EFK) für DGUV V3-Prüfungen benennen oder extern beauftragen
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/rolle-pruefungspflicht-elektrik-dguv-v3.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-schwangerschaft-mutterschutzbeauftragte
+  titel: Anlassunabhängige Gefährdungsbeurteilung Mutterschutz für jede Tätigkeit
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/rolle-schwangerschaft-mutterschutzbeauftragte.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-sicherheitsbeauftragte-dguv-v1-§20
+  titel: Sicherheitsbeauftragte:n bestellen (ab mehr als 20 Beschäftigten)
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/rolle-sicherheitsbeauftragte-dguv-v1-§20.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sgbix-bem-§167
+  titel: Betriebliches Eingliederungsmanagement (BEM) ab 6 Wochen AU
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/sgbix-bem-§167.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: trba-250-nsv-protokoll
+  titel: 'Nadelstich-/Schnittverletzung: SOP + Einzelfall-Dokumentation + D-Arzt-Vorstellung'
+  kategorie: arbeitsschutz
+  pfad: pflichten/arbeitsschutz/trba-250-nsv-protokoll.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: arzneimittel-richten-stellen
+  titel: Medikamenten-Stellen und -Richten — wer darf was (Delegationsrahmen)
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/arzneimittel-richten-stellen.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: btm-dokumentation-haeuslich
+  titel: 'BtM-Verabreichung in der Häuslichkeit: lückenlos dokumentieren und Restmengen sauber übergeben'
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/btm-dokumentation-haeuslich.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: btm-dokumentation-laufend
+  titel: Laufende BtM-Dokumentation bei Stellen oder Verabreichen von Betäubungsmitteln
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/btm-dokumentation-laufend.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: btmvv-aufbewahrung-dokumentation
+  titel: 'BtM beim Patienten: Verabreichung dokumentieren, Abweichungen erklären können'
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/btmvv-aufbewahrung-dokumentation.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: btmvv-§14-nachweisfuehrung-ambulant
+  titel: BtM-Nachweisführung pro Klient (Bestand, Anwendung, Verbleib)
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/btmvv-§14-nachweisfuehrung-ambulant.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: btmvv-§5c-sapv-notfallvorrat
+  titel: BtM-Notfallvorrat und Restbestand-Rückführung bei SAPV-Patienten dokumentieren
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/btmvv-§5c-sapv-notfallvorrat.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mpbetreibv-§13-bestandsverzeichnis
+  titel: Bestandsverzeichnis aller aktiven nicht-implantierbaren Medizinprodukte
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/mpbetreibv-§13-bestandsverzeichnis.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mpbetreibv-§4-einweisung-beatmung
+  titel: Einweisung in aktive Medizinprodukte (Beatmung, Absaugung) vor Erstanwendung
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/mpbetreibv-§4-einweisung-beatmung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mpbetreibv-§6-beauftragte-mp-sicherheit
+  titel: Beauftragte:r fuer Medizinproduktesicherheit (ab > 20 Beschaeftigten)
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/mpbetreibv-§6-beauftragte-mp-sicherheit.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-arzneimittel-verantwortung-btmvv
+  titel: Verantwortliche Person für Betäubungsmittel (BtM) benennen
+  kategorie: arzneimittel
+  pfad: pflichten/arzneimittel/rolle-arzneimittel-verantwortung-btmvv.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: arbstaettv-asr-a22-brandschutz
+  titel: Brandschutzorganisation Bürostandort (Brandschutzhelfer, Feuerlöscher, Flucht- und Rettungsplan)
+  kategorie: brandschutz
+  pfad: pflichten/brandschutz/arbstaettv-asr-a22-brandschutz.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: asr-a22-brandschutzhelfer-ausbildung
+  titel: Brandschutzhelfer ausbilden (Theorie + Praxis, Auffrischung alle 3-5 Jahre)
+  kategorie: brandschutz
+  pfad: pflichten/brandschutz/asr-a22-brandschutzhelfer-ausbildung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: asr-a22-brandschutzhelfer
+  titel: Brandschutzhelfer bestellen (mindestens 5 % der Beschäftigten)
+  kategorie: brandschutz
+  pfad: pflichten/brandschutz/asr-a22-brandschutzhelfer.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: brandschutz-feuerloescher-pruefung
+  titel: Feuerlöscher alle 2 Jahre prüfen lassen (Sachkundigen-Prüfung)
+  kategorie: brandschutz
+  pfad: pflichten/brandschutz/brandschutz-feuerloescher-pruefung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-i-205-023-brandschutzhelfer-quote
+  titel: Mindestens 5 % der Beschäftigten als Brandschutzhelfer am Bürostandort ausbilden
+  kategorie: brandschutz
+  pfad: pflichten/brandschutz/dguv-i-205-023-brandschutzhelfer-quote.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-brandschutzbeauftragte-erforderlich
+  titel: Brandschutzbeauftragte:n schriftlich bestellen (bei erhöhter Brandgefährdung)
+  kategorie: brandschutz
+  pfad: pflichten/brandschutz/rolle-brandschutzbeauftragte-erforderlich.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-brandschutzhelfer-asr-a2-2
+  titel: Brandschutzhelfer ausbilden (mind. 5 % der Beschäftigten)
+  kategorie: brandschutz
+  pfad: pflichten/brandschutz/rolle-brandschutzhelfer-asr-a2-2.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: aufbewahrung-personalakte
+  titel: Aufbewahrungsfristen Personalakten nach Ausscheiden (3 / 6 / 10 Jahre + DSGVO-Löschung)
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/aufbewahrung-personalakte.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: bdsg-bestellung-dsb-§38
+  titel: Bestellung eines Datenschutzbeauftragten (DSB)
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/bdsg-bestellung-dsb-§38.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: datenschutz-verpflichtung-einstellung
+  titel: Verpflichtung neuer Mitarbeitender auf Vertraulichkeit und Schweigepflicht bei Einstellung
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/datenschutz-verpflichtung-einstellung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dsgvo-art-33
+  titel: Datenpanne binnen 72h an Landesdatenschutzbeauftragte melden
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/dsgvo-art-33.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dsgvo-art9-einwilligung-gesundheitsdaten
+  titel: Rechtsgrundlage für Verarbeitung von Gesundheitsdaten korrekt dokumentieren (Art. 9 lit. h, nicht Einwilligung)
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/dsgvo-art9-einwilligung-gesundheitsdaten.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dsgvo-dsfa-pflegedokumentation
+  titel: Datenschutz-Folgenabschätzung (DSFA) vor Einführung eines Pflegedokumentations-Systems
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/dsgvo-dsfa-pflegedokumentation.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dsgvo-meldung-datenpanne-art33
+  titel: Meldung einer Datenschutzverletzung an die Aufsichtsbehörde binnen 72 Stunden
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/dsgvo-meldung-datenpanne-art33.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dsgvo-tom-art32
+  titel: TOM-Konzept und Umsetzung nach DSGVO Art. 32 (mobile Pflegekraft-Geraete)
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/dsgvo-tom-art32.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dsgvo-vvt-art30
+  titel: Verzeichnis von Verarbeitungstätigkeiten (VVT) nach Art. 30 DSGVO
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/dsgvo-vvt-art30.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-dsb-bestellung-art37-dsgvo
+  titel: Datenschutzbeauftragte:n bestellen und an Aufsichtsbehörde melden
+  kategorie: datenschutz
+  pfad: pflichten/datenschutz/rolle-dsb-bestellung-art37-dsgvo.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-erste-hilfe-organisation
+  titel: Ersthelfer-Quote sicherstellen und Erste-Hilfe-Material bereitstellen
+  kategorie: erste-hilfe
+  pfad: pflichten/erste-hilfe/dguv-v1-erste-hilfe-organisation.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-ersthelfer-fortbildung-2j
+  titel: Fortbildung betrieblicher Ersthelfer alle 2 Jahre
+  kategorie: erste-hilfe
+  pfad: pflichten/erste-hilfe/dguv-v1-ersthelfer-fortbildung-2j.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-ersthelfer-quote
+  titel: Ersthelfer-Quote (mind. 10 % der anwesenden Versicherten) + 2-jährliche Auffrischung
+  kategorie: erste-hilfe
+  pfad: pflichten/erste-hilfe/dguv-v1-ersthelfer-quote.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-ersthelfer-§26
+  titel: Ausgebildete Ersthelfer im Betrieb vorhalten
+  kategorie: erste-hilfe
+  pfad: pflichten/erste-hilfe/dguv-v1-ersthelfer-§26.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-verbandbuch-fuehren
+  titel: Verbandbuch führen und 5 Jahre aufbewahren
+  kategorie: erste-hilfe
+  pfad: pflichten/erste-hilfe/dguv-v1-verbandbuch-fuehren.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dguv-v1-verbandmaterial-vorhalten
+  titel: Verbandmaterial (DIN 13157/13169) vorhalten und Vollständigkeit/Verfallsdaten prüfen
+  kategorie: erste-hilfe
+  pfad: pflichten/erste-hilfe/dguv-v1-verbandmaterial-vorhalten.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: erste-hilfe-ausbildung-periodisch
+  titel: Ersthelfer ausbilden und alle 2 Jahre fortbilden (Quote 5 % bzw. 10 %)
+  kategorie: erste-hilfe
+  pfad: pflichten/erste-hilfe/erste-hilfe-ausbildung-periodisch.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-ersthelfer-quote-dguv-v1-§26
+  titel: Ersthelfer-Quote im Betrieb sicherstellen (Ausbildung + Fortbildung)
+  kategorie: erste-hilfe
+  pfad: pflichten/erste-hilfe/rolle-ersthelfer-quote-dguv-v1-§26.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: hygiene-begehung-intern
+  titel: Interne Hygiene-Begehung zur Überprüfung des Hygieneplans
+  kategorie: hygiene
+  pfad: pflichten/hygiene/hygiene-begehung-intern.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: hygiene-empfehlungen-rki-fachverband
+  titel: Hygienemaßnahmen am Stand der KRINKO-Empfehlungen ausrichten
+  kategorie: hygiene
+  pfad: pflichten/hygiene/hygiene-empfehlungen-rki-fachverband.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: ifsg-belehrung-§43
+  titel: Belehrung nach §43 IfSG für Mitarbeitende mit Lebensmittelkontakt (Hauswirtschaft, Essen zubereiten/anreichen)
+  kategorie: hygiene
+  pfad: pflichten/hygiene/ifsg-belehrung-§43.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ifsg-hygieneplan-§36
+  titel: Schriftlicher Hygieneplan vor Aufnahme des Betriebs (IfSG §36)
+  kategorie: hygiene
+  pfad: pflichten/hygiene/ifsg-hygieneplan-§36.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ifsg-meldepflicht-§6
+  titel: Meldepflicht für Infektionskrankheiten nach §6 IfSG an das Gesundheitsamt
+  kategorie: hygiene
+  pfad: pflichten/hygiene/ifsg-meldepflicht-§6.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ifsg-meldepflicht-§§6-8
+  titel: Meldung meldepflichtiger Erkrankungen an das Gesundheitsamt
+  kategorie: hygiene
+  pfad: pflichten/hygiene/ifsg-meldepflicht-§§6-8.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ifsg-meldepflichten-pflege
+  titel: Meldung von Häufungen meldepflichtiger Infektionen an das Gesundheitsamt
+  kategorie: hygiene
+  pfad: pflichten/hygiene/ifsg-meldepflichten-pflege.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: ifsg-meldung-vorfall
+  titel: Meldung an Gesundheitsamt bei meldepflichtigem Infektionsverdacht oder -fall
+  kategorie: hygiene
+  pfad: pflichten/hygiene/ifsg-meldung-vorfall.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: kuechenpflege-haccp-tagespflege
+  titel: HACCP-Eigenkontrolle und Temperaturdokumentation bei Speisenausgabe in der Tagespflege
+  kategorie: hygiene
+  pfad: pflichten/hygiene/kuechenpflege-haccp-tagespflege.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: medizinprodukte-aufbereitung-empfehlung
+  titel: Aufbereitung von Medizinprodukten nach KRINKO/BfArM-Empfehlung
+  kategorie: hygiene
+  pfad: pflichten/hygiene/medizinprodukte-aufbereitung-empfehlung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: rki-haendehygiene-empfehlung
+  titel: KRINKO-Empfehlung Händehygiene im Pflegedienst umsetzen
+  kategorie: hygiene
+  pfad: pflichten/hygiene/rki-haendehygiene-empfehlung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-hygienebeauftragte-pflegefachkraft
+  titel: Hygienebeauftragte Pflegefachkraft (HBPK) benennen und qualifizieren
+  kategorie: hygiene
+  pfad: pflichten/hygiene/rolle-hygienebeauftragte-pflegefachkraft.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: tagespflege-lebensmittelhygiene-haccp
+  titel: HACCP-Eigenkontrollkonzept und Lebensmittelhygiene in der Tagespflege-Küche
+  kategorie: hygiene
+  pfad: pflichten/hygiene/tagespflege-lebensmittelhygiene-haccp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: digab-empfehlung-1-zu-1-aki
+  titel: 1:1-Versorgung mit beatmungsqualifizierter Pflegefachkraft bei invasiver außerklinischer Intensivpflege (DIGAB-Standard)
+  kategorie: intensivpflege
+  pfad: pflichten/intensivpflege/digab-empfehlung-1-zu-1-aki.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: indikatorenerhebung-stationaer-nicht
+  titel: 'Hinweis: Indikatorenerhebung gilt nur stationär — ambulant gilt die QPR'
+  kategorie: md-qpr
+  pfad: pflichten/md-qpr/indikatorenerhebung-stationaer-nicht.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mpbetreibv-bestandsverzeichnis-§13
+  titel: Bestandsverzeichnis aktiver Medizinprodukte führen (MPBetreibV §13)
+  kategorie: md-qpr
+  pfad: pflichten/md-qpr/mpbetreibv-bestandsverzeichnis-§13.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mpbetreibv-einweisung-§4
+  titel: Einweisung in Medizinprodukte vor erster Anwendung
+  kategorie: md-qpr
+  pfad: pflichten/md-qpr/mpbetreibv-einweisung-§4.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: mpbetreibv-stk-mtk-§11
+  titel: Sicherheits- und messtechnische Kontrollen (STK/MTK) an Medizinprodukten
+  kategorie: md-qpr
+  pfad: pflichten/md-qpr/mpbetreibv-stk-mtk-§11.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: qpr-mdk-pruefung-anlasslos
+  titel: Duldung und Mitwirkung an der MD-Qualitätsprüfung (Regel- und Anlassprüfung)
+  kategorie: md-qpr
+  pfad: pflichten/md-qpr/qpr-mdk-pruefung-anlasslos.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-mp-beauftragte-mpbetreibv
+  titel: Beauftragte:r für Medizinproduktesicherheit (BfMS) bestellen
+  kategorie: md-qpr
+  pfad: pflichten/md-qpr/rolle-mp-beauftragte-mpbetreibv.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-mp-einweisung-§4-mpbetreibv
+  titel: Einweisung in aktive Medizinprodukte durchführen und dokumentieren
+  kategorie: md-qpr
+  pfad: pflichten/md-qpr/rolle-mp-einweisung-§4-mpbetreibv.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mpbetreibv-bestandsverzeichnis-medproducte
+  titel: Bestandsverzeichnis aktiver Medizinprodukte führen
+  kategorie: medizinprodukte
+  pfad: pflichten/medizinprodukte/mpbetreibv-bestandsverzeichnis-medproducte.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mpbetreibv-einweisung-personal
+  titel: Dokumentierte Einweisung des Personals in aktive Medizinprodukte (PEG-Pumpe, Absauger, O2-Konzentrator etc.)
+  kategorie: medizinprodukte
+  pfad: pflichten/medizinprodukte/mpbetreibv-einweisung-personal.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mpbetreibv-medizinprodukte-buch
+  titel: Bestandsverzeichnis und Medizinproduktebuch für Medizinprodukte
+  kategorie: medizinprodukte
+  pfad: pflichten/medizinprodukte/mpbetreibv-medizinprodukte-buch.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mpbetreibv-vorkommnis-meldung-bfarm
+  titel: Schwerwiegende Vorkommnisse mit Medizinprodukten an BfArM melden
+  kategorie: medizinprodukte
+  pfad: pflichten/medizinprodukte/mpbetreibv-vorkommnis-meldung-bfarm.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: abrechnungsbetrug-strafrecht
+  titel: Compliance-Konzept gegen Abrechnungsbetrug (§§ 263, 263a StGB)
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/abrechnungsbetrug-strafrecht.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: aki-beatmungsentwoehnung-potenzialerhebung
+  titel: 'Weaning-Potenzial: ärztliche Erhebung sicherstellen und dokumentieren (AKI)'
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/aki-beatmungsentwoehnung-potenzialerhebung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: aki-wohnformpruefung
+  titel: Eignungsprüfung und Dokumentation der Wohnform vor Beginn der außerklinischen Intensivpflege (AKI)
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/aki-wohnformpruefung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: bgb-§630e-aufklaerung-einwilligung
+  titel: Aufklärung und Einwilligung vor pflegerischen Maßnahmen
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/bgb-§630e-aufklaerung-einwilligung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: freiheitsentziehende-massnahmen-fem
+  titel: Umgang mit freiheitsentziehenden Maßnahmen (Bettgitter, Gurt, Sedierung) — Genehmigung & Dokumentation
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/freiheitsentziehende-massnahmen-fem.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: gewaltschutzkonzept-bagfw
+  titel: Gewaltschutzkonzept ambulanter Pflegedienst (Prävention und Intervention)
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/gewaltschutzkonzept-bagfw.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: kinderpflege-schutzkonzept-kinderschutz
+  titel: Schutzkonzept gegen Kindeswohlgefährdung bei pflegerischer Betreuung Minderjähriger
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/kinderpflege-schutzkonzept-kinderschutz.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: kostenvoranschlag-vor-leistungserbringung
+  titel: Schriftlicher Kostenvoranschlag vor Vertragsschluss und vor jeder Leistungsausweitung
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/kostenvoranschlag-vor-leistungserbringung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mug-ambulant-bargeldverwaltung-klient
+  titel: Quittungs- und Belegpflicht bei Bargeld- und Wertgegenstandsverwaltung für Klienten
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/mug-ambulant-bargeldverwaltung-klient.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mug-ambulant-schluesselverwaltung-klient
+  titel: Schlüssel-Verwaltungsregelung für Klienten-Schlüssel (Schlüsselbuch + Quittung)
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/mug-ambulant-schluesselverwaltung-klient.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflege-wg-38a-anbieterverantwortungstrennung
+  titel: Trennung Anbieterverantwortung in ambulant betreuter Pflege-WG (keine heimähnliche Struktur)
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/pflege-wg-38a-anbieterverantwortungstrennung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflegeberatung-37-3-sgbxi
+  titel: Beratungseinsatz bei Pflegegeld-Empfängern nach § 37 Abs. 3 SGB XI
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/pflegeberatung-37-3-sgbxi.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflegedoku-aufbewahrung-nach-ende
+  titel: Pflegedokumentation 10 Jahre nach Versorgungsende aufbewahren
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/pflegedoku-aufbewahrung-nach-ende.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflegedokumentation-vollstaendigkeit
+  titel: Pflegedokumentation vollständig, zeitnah und 10 Jahre aufbewahrt führen
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/pflegedokumentation-vollstaendigkeit.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflegevertrag-mit-klienten
+  titel: Schriftlicher Pflegevertrag mit Klient:in nach § 120 SGB XI
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/pflegevertrag-mit-klienten.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflichten-pflege-charta-aufnahme
+  titel: Pflege-Charta im Aufnahmegespraech aushaendigen und besprechen (Selbstverpflichtung)
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/pflichten-pflege-charta-aufnahme.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: schweigepflicht-203-stgb
+  titel: Schriftliche Verpflichtung der Mitarbeitenden auf die Schweigepflicht (§ 203 StGB)
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/schweigepflicht-203-stgb.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: schweigepflichtsentbindung-dokumentiert
+  titel: Schriftliche Schweigepflichtsentbindung pro Adressat dokumentieren
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/schweigepflichtsentbindung-dokumentiert.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: stgb-§203-schweigepflicht
+  titel: Berufliche Schweigepflicht nach § 203 StGB — Pflegefachkräfte und Verpflichtung von IT-/Auftragsverarbeitern
+  kategorie: patientenrechte
+  pfad: pflichten/patientenrechte/stgb-§203-schweigepflicht.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: aki-24-7-pflegefachkraft-praesenz
+  titel: 24/7-Präsenz examinierter Pflegefachkraft bei 1:1-Intensivversorgung beatmeter Patient:innen
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/aki-24-7-pflegefachkraft-praesenz.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: aki-leitende-pflegefachkraft-qualifikation
+  titel: Verantwortliche Pflegefachkraft AKI — Fachweiterbildung Intensiv/Anästhesie plus Intensiv-Berufserfahrung
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/aki-leitende-pflegefachkraft-qualifikation.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ausland-pflegekraefte-anerkennungsverfahren
+  titel: Volle Berufsanerkennung ausländischer Pflegekräfte vor Einsatz als Pflegefachkraft
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/ausland-pflegekraefte-anerkennungsverfahren.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: ausland-pflegekraefte-sprachnachweis-b2
+  titel: Sprachnachweis B2 Deutsch für ausländische Pflegefachkräfte (Erteilungsvoraussetzung Berufserlaubnis)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/ausland-pflegekraefte-sprachnachweis-b2.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: beatmung-mpbetreibv-einweisung
+  titel: Einweisung in Medizinprodukte (Beatmung, Absaugung, PEG-Pumpe) nach MPBetreibV
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/beatmung-mpbetreibv-einweisung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: berufsordnung-pflege-kammer
+  titel: Berufsordnung der Landespflegekammer (Fortbildung, Berufsethik, Meldepflicht)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/berufsordnung-pflege-kammer.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: bhk-standards-kinderintensivpflege
+  titel: Spezialqualifikation Pflegefachkräfte für ambulante Kinderintensiv- und häusliche Kinderkrankenpflege (BHK-Standard)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/bhk-standards-kinderintensivpflege.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dgsmp-pebem-personalbemessung
+  titel: PeBeM-Personalbemessung (Rothgang) — Verbandsempfehlung zur Übertragung auf ambulante Pflege
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/dgsmp-pebem-personalbemessung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: erweitertes-fuehrungszeugnis-§72a
+  titel: Erweitertes Führungszeugnis für alle Mitarbeitenden mit Patientenkontakt
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/erweitertes-fuehrungszeugnis-§72a.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ethik-kodex-icn-dbfk
+  titel: ICN-Ethikkodex / DBfK-Ethikrichtlinien als fachlicher Referenzrahmen
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/ethik-kodex-icn-dbfk.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: fortbildungs-pflicht-verband
+  titel: 'Fortbildung Pflegefachkräfte: 24 h/Jahr (Verbandsempfehlung / Kammer-Pflicht)'
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/fortbildungs-pflicht-verband.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: fuehrungszeugnis-einsicht
+  titel: Einsicht in erweitertes Führungszeugnis bei Personal mit Kontakt zu Minderjährigen
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/fuehrungszeugnis-einsicht.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: hospiz-ambulant-koordinator-foerderung
+  titel: Ambulanter Hospizdienst nach § 39a SGB V — Koordinator mit Palliativ-Weiterbildung und Berufserfahrung als Förder-Voraussetzung
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/hospiz-ambulant-koordinator-foerderung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: icw-wundexperten-zertifikat
+  titel: Wundexperten-Qualifikation (ICW/DGfW/TÜV) für Mitarbeitende in der Wundversorgung
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/icw-wundexperten-zertifikat.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ifsg-masern-§20
+  titel: Nachweis Masernimmunität für nach 1970 geborene Beschäftigte
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/ifsg-masern-§20.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ifsg-§20-9a-masern-nachweis-einstellung
+  titel: Masern-Immunitätsnachweis vor Aufnahme der Tätigkeit
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/ifsg-§20-9a-masern-nachweis-einstellung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ifsg-§20-masern-einstellung
+  titel: Masern-Immunitätsnachweis bei Einstellung (Geburtsjahr nach 1970)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/ifsg-§20-masern-einstellung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: kinderkrankenpflege-fachweiterbildung-paediatrie
+  titel: Pädiatrische Pflegequalifikation bei Versorgung von Kindern (ambulant, insb. Intensivpflege)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/kinderkrankenpflege-fachweiterbildung-paediatrie.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: kinderpflege-erweitertes-fuehrungszeugnis-72a
+  titel: Erweitertes Führungszeugnis nach § 72a SGB VIII für Mitarbeitende mit Kontakt zu Minderjährigen
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/kinderpflege-erweitertes-fuehrungszeugnis-72a.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: masernschutz-nachweis-pflege
+  titel: Masern-Immunitätsnachweis für Pflegepersonal vor Tätigkeitsaufnahme
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/masernschutz-nachweis-pflege.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pdl-stellvertretung-dauerhaft
+  titel: Ständige Vertretung der verantwortlichen Pflegefachkraft (PDL) schriftlich benennen
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/pdl-stellvertretung-dauerhaft.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflbg-berufsbezeichnung-erlaubnis
+  titel: Erlaubnis zur Führung der Berufsbezeichnung — Nachweis in Personalakte
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/pflbg-berufsbezeichnung-erlaubnis.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflbg-praxisanleitung-10prozent
+  titel: 'Praxisanleitung: mindestens 10% der praktischen Ausbildung durch qualifizierte Praxisanleitung'
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/pflbg-praxisanleitung-10prozent.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflbg-vorbehaltene-taetigkeiten-§4
+  titel: Vorbehaltene pflegerische Tätigkeiten nur durch examinierte Pflegefachpersonen
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/pflbg-vorbehaltene-taetigkeiten-§4.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflegekammer-mitgliedschaft-fortbildung-rlp
+  titel: Pflegekammer-Mitgliedschaft und Fortbildungs-Nachweis examinierter Pflegekräfte (nur Rheinland-Pfalz)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/pflegekammer-mitgliedschaft-fortbildung-rlp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflichtfortbildung-fachkraefte
+  titel: Regelmäßige Pflichtfortbildung für Pflegefachkräfte (SGB XI / Landesrahmenvertrag)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/pflichtfortbildung-fachkraefte.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-agg-beschwerdestelle-§13
+  titel: AGG-Beschwerdestelle benennen und schriftlich bekanntmachen
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/rolle-agg-beschwerdestelle-§13.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-arbeitnehmervertretung-betriebsrat-pflicht
+  titel: Betriebsratswahl ermöglichen und Wahlvorstand dulden (ab 5 Arbeitnehmer)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/rolle-arbeitnehmervertretung-betriebsrat-pflicht.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-inklusionsbeauftragte-sgb-ix-§181
+  titel: Inklusionsbeauftragte:n schriftlich bestellen (ab 20 Arbeitsplätzen)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/rolle-inklusionsbeauftragte-sgb-ix-§181.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-pdl-anwesenheit
+  titel: Mindestpräsenz der verantwortlichen Pflegedienstleitung (PDL) im Dienst
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/rolle-pdl-anwesenheit.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-pdl-bestellung-§71-sgb-xi
+  titel: Bestellung verantwortliche Pflegefachkraft (PDL) mit Qualifikationsnachweis
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/rolle-pdl-bestellung-§71-sgb-xi.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-pdl-fortbildung
+  titel: Jährliche Fortbildung der verantwortlichen Pflegefachkraft (PDL)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/rolle-pdl-fortbildung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: rolle-pdl-stellvertretung
+  titel: Stellvertretende PDL mit voller Pflegedienstleitungs-Qualifikation
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/rolle-pdl-stellvertretung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: rolle-pflegefachkraft-vorbehaltene-taetigkeiten-§4-pflbg
+  titel: Vorbehaltene Tätigkeiten — Pflegeprozess nur durch Pflegefachpersonen
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/rolle-pflegefachkraft-vorbehaltene-taetigkeiten-§4-pflbg.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-praxisanleiter-pflbg-§4
+  titel: Praxisanleiter:in bestellen (bei Ausbildung von Pflegefachpersonen nach PflBG)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/rolle-praxisanleiter-pflbg-§4.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sapv-team-strukturqualitaet
+  titel: SAPV-Team — Strukturqualität (Palliative-Care-Weiterbildung, multiprofessionelles Team, 24/7-Rufbereitschaft)
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/sapv-team-strukturqualitaet.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sgb-xi-§71-pdl-qualifikation-bestellung
+  titel: Verantwortliche Pflegefachkraft (PDL) — Qualifikation und schriftliche Bestellung nach § 71 SGB XI
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/sgb-xi-§71-pdl-qualifikation-bestellung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sgb-xi-§71-pdl-vertretung
+  titel: PDL-Vertretungsregelung — dauerhafte Sicherstellung von PDL und Stellvertretung, Meldung bei Wechsel
+  kategorie: personalqualifikation
+  pfad: pflichten/personalqualifikation/sgb-xi-§71-pdl-vertretung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: abvp-qm-handbuch-vorlage
+  titel: ABVP-QM-Handbuch-Muster — faktischer Standard für kleine private ambulante Pflegedienste
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/abvp-qm-handbuch-vorlage.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: true
+  md_qpr_aspekte: 0
+- id: ausland-pflegekraefte-unterkunft-anwerbung
+  titel: Faire Anwerbung aus dem Ausland und Wohnraumstandards für angeworbene Pflegekräfte
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/ausland-pflegekraefte-unterkunft-anwerbung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: beatmung-notfallplan-stromausfall
+  titel: Individueller Notfall- und Eskalationsplan bei außerklinischer Beatmung (Strom-/Geräteausfall, Trachealkanülen-Notfall)
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/beatmung-notfallplan-stromausfall.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: beschwerdemanagement-konzept-verband
+  titel: Schriftliches Beschwerdemanagement-Konzept (Verfahrensanweisung, Auswertung, Maßnahmen-Tracking)
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/beschwerdemanagement-konzept-verband.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: bpa-musterverfahrensanweisungen-qm
+  titel: Verfahrensanweisungen im QM-System (bpa-Muster als faktischer Branchenstandard)
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/bpa-musterverfahrensanweisungen-qm.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: dnqp-expertenstandard-schmerz-akut
+  titel: Expertenstandard Schmerzmanagement bei akuten Schmerzen anwenden
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/dnqp-expertenstandard-schmerz-akut.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: dnqp-expertenstandard-schmerz-chronisch
+  titel: Expertenstandard Schmerzmanagement bei chronischen Schmerzen anwenden
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/dnqp-expertenstandard-schmerz-chronisch.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: erreichbarkeit-24-7
+  titel: Ständige Erreichbarkeit (24/7) für Klient:innen sicherstellen
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/erreichbarkeit-24-7.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-beziehungsgestaltung-demenz-dnqp
+  titel: Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-beziehungsgestaltung-demenz-dnqp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-beziehungsgestaltung-demenz
+  titel: Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz implementieren
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-beziehungsgestaltung-demenz.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-chronische-wunden-dnqp
+  titel: Expertenstandard Pflege von Menschen mit chronischen Wunden (DNQP) anwenden
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-chronische-wunden-dnqp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-dekubitusprophylaxe-dnqp
+  titel: Expertenstandard Dekubitusprophylaxe (DNQP) umsetzen
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-dekubitusprophylaxe-dnqp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-entlassungsmanagement-dnqp
+  titel: DNQP-Expertenstandard Entlassungsmanagement / Schnittstellenmanagement bei Übernahme aus Klinik
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-entlassungsmanagement-dnqp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-erhaltung-mobilitaet-dnqp
+  titel: Expertenstandard Erhaltung und Foerderung der Mobilitaet (DNQP) anwenden
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-erhaltung-mobilitaet-dnqp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: expertenstandard-ernaehrung
+  titel: Expertenstandard Ernährungsmanagement (orale Ernährung) umsetzen und dokumentieren
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-ernaehrung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-ernaehrungsmanagement-dnqp
+  titel: Mangelernährungs-Screening und Ernährungsmanagement nach DNQP-Expertenstandard
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-ernaehrungsmanagement-dnqp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-kontinenz
+  titel: Expertenstandard Förderung der Harnkontinenz umsetzen
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-kontinenz.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-kontinenzfoerderung-dnqp
+  titel: Expertenstandard Förderung der Harnkontinenz (DNQP) umsetzen
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-kontinenzfoerderung-dnqp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-mobilitaet
+  titel: Expertenstandard Erhaltung und Förderung der Mobilität in der Pflege
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-mobilitaet.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-schmerzmanagement-dnqp
+  titel: Expertenstandard Schmerzmanagement (akut und chronisch) umsetzen
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-schmerzmanagement-dnqp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-sturzprophylaxe-dnqp
+  titel: Expertenstandard Sturzprophylaxe (DNQP) verbindlich anwenden
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-sturzprophylaxe-dnqp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: expertenstandard-wunde
+  titel: Anwendung DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden"
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/expertenstandard-wunde.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: gewaltschutzkonzept-pflege
+  titel: Schriftliches Gewaltschutzkonzept (Klient:innen und Mitarbeitende)
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/gewaltschutzkonzept-pflege.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: internes-qm-system-113-sgbxi
+  titel: Einrichtungsinternes Qualitätsmanagement-System nach § 113 SGB XI
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/internes-qm-system-113-sgbxi.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: kurzzeitpflege-uebergangsmanagement
+  titel: Überleitungsmanagement Krankenhaus → Kurzzeitpflege → Häuslichkeit
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/kurzzeitpflege-uebergangsmanagement.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: notfallkonzept-stromausfall-pandemie
+  titel: 'Notfall- und Katastrophenschutz-Konzept: Stromausfall, Pandemie und Ausfall der PDL'
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/notfallkonzept-stromausfall-pandemie.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: palliativ-versorgung-aapv-sapv-dgp
+  titel: 'Palliative Versorgung (AAPV/SAPV): Qualifikation & DGP-Standards'
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/palliativ-versorgung-aapv-sapv-dgp.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-qmb-benennung
+  titel: QM-Beauftragte:n schriftlich benennen und qualifizieren
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/rolle-qmb-benennung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+- id: sgb-xi-§113-internes-qm-audit
+  titel: Jährliches internes QM-Audit / Management-Review
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/sgb-xi-§113-internes-qm-audit.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sgb-xi-§113
+  titel: Einrichtungsinternes Qualitätsmanagement einführen und weiterentwickeln
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/sgb-xi-§113.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sgb-xi-§113a-sturzprophylaxe
+  titel: Expertenstandard Sturzprophylaxe anwenden (Risikoeinschätzung + Maßnahmen + Sturzprotokoll)
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/sgb-xi-§113a-sturzprophylaxe.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sgb-xi-§113a
+  titel: Verbindliche Expertenstandards in der Pflege anwenden
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/sgb-xi-§113a.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sis-strukturmodell-einsatz
+  titel: Strukturierte Pflegeprozess-Dokumentation (SIS / Strukturmodell oder gleichwertig)
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/sis-strukturmodell-einsatz.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: tagespflege-bewegungs-und-beschaeftigungsangebot
+  titel: 'Tagespflege: Konzept, Personalstellen und Dokumentation der zusätzlichen Betreuung/Aktivierung (§ 43b SGB XI)'
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/tagespflege-bewegungs-und-beschaeftigungsangebot.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: tagespflege-mug-eigenstaendig
+  titel: Eigene Maßstäbe und Grundsätze für Tagespflege (Tagespflege-MuG) anwenden
+  kategorie: qualitaetsmanagement
+  pfad: pflichten/qualitaetsmanagement/tagespflege-mug-eigenstaendig.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: abrechnung-302-sgbv-datentraegeraustausch
+  titel: Elektronische Abrechnung mit Kranken- und Pflegekassen (Datentraegeraustausch nach §302 SGB V / §105 SGB XI)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/abrechnung-302-sgbv-datentraegeraustausch.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: agg-beschwerdestelle-§13
+  titel: AGG-Beschwerdestelle einrichten, benennen und bekanntmachen
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/agg-beschwerdestelle-§13.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: aki-uebergangsfrist-rezertifizierung-2026
+  titel: 'Übergangsfrist AKI-Bestandsfälle: Rezertifizierung/Neuverordnung bis Stichtag (30.10.2024 bzw. Ende 2026)'
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/aki-uebergangsfrist-rezertifizierung-2026.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: aki-versorgungsvertrag-132l
+  titel: Eigener Versorgungsvertrag nach § 132l SGB V für außerklinische Intensivpflege
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/aki-versorgungsvertrag-132l.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ausland-pflegekraefte-aufenthalt-arbeitserlaubnis
+  titel: Aufenthaltstitel und Arbeitserlaubnis ausländischer Pflegekräfte prüfen, dokumentieren und Verlängerung tracken
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/ausland-pflegekraefte-aufenthalt-arbeitserlaubnis.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: betreutes-wohnen-abgrenzung-heim
+  titel: Servicevertrag und Mietvertrag im Betreuten Wohnen rechtlich trennen
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/betreutes-wohnen-abgrenzung-heim.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: bgb-§613a
+  titel: Unterrichtung der Mitarbeitenden in Textform vor Betriebsübergang
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/bgb-§613a.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: bundespflegestatistik-meldepflicht
+  titel: Meldung zur Bundespflegestatistik (zweijährlich an das Statistische Landesamt)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/bundespflegestatistik-meldepflicht.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: entlastungsbetrag-45b-anbieteranerkennung
+  titel: Landesrechtliche Anerkennung als Anbieter von Angeboten zur Unterstützung im Alltag (§ 45a SGB XI)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/entlastungsbetrag-45b-anbieteranerkennung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: gobd-aufbewahrung-pflegedoku
+  titel: Aufbewahrung steuerlich relevanter Pflegedoku und Tourenbelege (GoBD/AO)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/gobd-aufbewahrung-pflegedoku.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: haftungsversicherung-betriebshaftpflicht-pflege
+  titel: Berufs-/Betriebshaftpflicht mit branchenspezifischer Deckung (Pflege)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/haftungsversicherung-betriebshaftpflicht-pflege.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: heimaufsicht-bei-pflege-wg
+  titel: 'Heimaufsicht bei Pflege-WG: Anzeige-, Duldungs- und Mitwirkungspflicht des Pflegedienstes'
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/heimaufsicht-bei-pflege-wg.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ik-nummer-beantragen
+  titel: Institutionskennzeichen (IK) bei ARGE IK beantragen
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/ik-nummer-beantragen.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: ik-stelle-aenderungsmeldung
+  titel: Änderungen am Betrieb der IK-Stelle melden (ARGE-IK)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/ik-stelle-aenderungsmeldung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: mindestlohn-zoll-aufzeichnungspflicht
+  titel: Tagesgenaue Arbeitszeit-Aufzeichnung nach Mindestlohngesetz (Zoll-/FKS-Prüfung)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/mindestlohn-zoll-aufzeichnungspflicht.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: muschg-mitteilung-aufsicht-§27
+  titel: Mitteilung einer Schwangerschaft an die Aufsichtsbehörde
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/muschg-mitteilung-aufsicht-§27.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: nachweisgesetz-arbeitsbedingungen
+  titel: Schriftliche Niederlegung wesentlicher Arbeitsbedingungen (NachwG)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/nachweisgesetz-arbeitsbedingungen.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflege-wg-landesheimrecht-wtg
+  titel: 'Pflege-WG: Anzeige- und Prüfpflichten nach Landesheimrecht (WTG, HmbWBG, PfleWoqG, WTPG u.a.)'
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/pflege-wg-landesheimrecht-wtg.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflegemindestlohn-pflegekommission
+  titel: Pflege-Mindestlöhne der Pflegekommission einhalten (PflegeArbbV)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/pflegemindestlohn-pflegekommission.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: pflegerische-leistungserbringung-leistungskomplexe
+  titel: Leistungserbringung nach Leistungskomplex-Systematik (Punktwert)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/pflegerische-leistungserbringung-leistungskomplexe.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: rolle-inhaber-traegerverantwortung
+  titel: 'Trägerverantwortung: Persönliche Zuverlässigkeit und wirtschaftliche Leistungsfähigkeit dokumentieren'
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/rolle-inhaber-traegerverantwortung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sgb-xi-§72-strukturmeldung
+  titel: Strukturveränderungen unverzüglich an Pflegekassen melden (PDL-Wechsel, Adresse, Träger)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/sgb-xi-§72-strukturmeldung.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: sgbv-rahmenempfehlung-§132a
+  titel: Versorgungsvertrag HKP nach § 132a SGB V (Landesrahmenvertrag-Bindung)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/sgbv-rahmenempfehlung-§132a.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: tagespflege-befoerderung-fahrdienst
+  titel: Beförderung der Tagespflegegäste — Vertragsgestaltung, Sicherung, Versicherung
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/tagespflege-befoerderung-fahrdienst.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: tariftreue-nachweis-72-sgbxi
+  titel: Tariftreue-Nachweis gegenüber den Pflegekassen (Zulassungsvoraussetzung)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/tariftreue-nachweis-72-sgbxi.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: verhinderungspflege-abrechnung-39
+  titel: Korrekte Abrechnung Verhinderungspflege — Vorpflege-Nachweis, Stundenabgrenzung, KZP-Budget-Übertragung
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/verhinderungspflege-abrechnung-39.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: versorgungsvertrag-72-sgbxi
+  titel: Versorgungsvertrag nach SGB XI dauerhaft erfüllen (Personal, Sachausstattung, QM, Wirtschaftlichkeit)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/versorgungsvertrag-72-sgbxi.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+- id: wtg-wg-anzeigepflicht
+  titel: Anzeige ambulant betreuter Wohngemeinschaft bei der Heimaufsicht (WTG-Landesrecht)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anzeigepflicht.yaml
+  atlas_reife: entwurf
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0

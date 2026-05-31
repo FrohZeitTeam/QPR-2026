@@ -1,0 +1,108 @@
+id: pflegeberatung-37-3-sgbxi
+titel: Beratungseinsatz bei Pflegegeld-Empfängern nach § 37 Abs. 3 SGB XI
+kategorie: patientenrechte
+tags:
+- pflegeberatung
+- pflegegeld
+- beratungsbesuch
+- sgb-xi
+- geschaeftsfeld
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
+  paragraph: § 37 Abs. 3
+  link: https://www.gesetze-im-internet.de/sgb_11/__37.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'Absatz 3 — Beratungseinsatz; ergänzend: Empfehlungen des GKV-Spitzenverbandes nach § 37 Abs. 5'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Pflegegeld-Empfänger müssen regelmäßig einen Beratungseinsatz durch eine zugelassene Pflegefachkraft (ambulanter
+    Pflegedienst oder anerkannte Beratungsstelle) im häuslichen Umfeld abrufen. Frequenz: bei Pflegegrad 2 und 3 halbjährlich,
+    bei Pflegegrad 4 und 5 vierteljährlich; bei Pflegegrad 1 freiwillig. Der durchführende Pflegedienst muss die Beratung
+    anhand des bundeseinheitlichen Beratungsbogens (Empfehlung GKV-Spitzenverband) durchführen, Beratungshinweise zur häuslichen
+    Pflege geben und das Ergebnis mit Zustimmung der versicherten Person an die zuständige Pflegekasse melden. Die Beratungspauschale
+    wird von der Pflegekasse vergütet. Wird oft mit Pflegekursen nach § 45 SGB XI verwechselt — § 37 Abs. 3 ist Einzelberatung
+    im Haushalt, kein Gruppenkurs.'
+  verantwortlich:
+  - pdl
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: erstmalig nach Bewilligung des Pflegegeldes; danach PG2/3 halbjährlich, PG4/5 quartalsweise
+  nachweis:
+    typ: beratungsbogen-gkv-sv
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: '§ 37 Abs. 6 SGB XI — Sanktion trifft den Pflegegeld-Empfänger (Kürzung/Entzug des Pflegegeldes), nicht
+    den Beratungsdienst. Für den Dienst: vertragsrechtliche Folgen über den Versorgungs-/Vergütungsvertrag mit der Pflegekasse
+    möglich.'
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus Inventar-Hinweis; eigenständiges Geschäftsfeld
+  bearbeiter: Claude Opus 4.7 (memory-only)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtig: Frequenz im Wortlaut (PG2/3 halbjährlich, PG4/5 quartalsweise) im Atlas als anlassbezogen abgebildet, weil Schema-Enum
+  die PG-abhängige Differenzierung nicht direkt kennt — Detail steht in der Beschreibung. Sanktion gegen den Dienst nicht
+  direkt OWi-bewehrt, daher geldbusse_bis_eur=null. Aufbewahrungsfrist Beratungsbogen nicht wortlautlich in § 37 Abs. 3 —
+  null. Abgrenzung zu § 45 SGB XI (Pflegekurse) im Notebook dokumentiert. Beratungsbogen-Format und Vergütungs-Sätze in GKV-SV-Empfehlungen
+  nach § 37 Abs. 5 SGB XI — beim Review konkrete Fassung referenzieren.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Beratungseinsätze nach § 37 Abs. 3 SGB XI sind ein zugelassenes Geschäftsfeld für ambulante Pflegedienste
+      mit SGB-XI-Versorgungsvertrag. Wer diese Konstellation hat, kann/sollte die Leistung anbieten und braucht die zugehörigen
+      Prozesse (Beratungsbogen, Meldung an Pflegekasse, Abrechnung).
+    next_steps:
+    - Bundeseinheitlichen Beratungsbogen des GKV-Spitzenverbandes beschaffen und in Pflegesoftware hinterlegen
+    - Pauschalen-Abrechnung mit den Pflegekassen klären (Vergütungsvereinbarung nach § 37 Abs. 3)
+    - Schulung der Fachkräfte für Durchführung und Dokumentation der Beratungseinsätze
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: § 37 Abs. 3 SGB XI-Beratungseinsätze dürfen ausschließlich von zugelassenen ambulanten Pflegediensten oder
+      anerkannten Beratungsstellen durchgeführt werden. Ohne ambulante Versorgung entfällt die Pflicht/Möglichkeit.
+    review_in_monaten: 24
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne SGB-XI-Versorgungsvertrag (z.B. reiner Privatzahler-Dienst oder nur SGB-V-Häusliche-Krankenpflege) fehlt
+      die Abrechnungsgrundlage gegenüber den Pflegekassen. Beratungseinsätze nach § 37 Abs. 3 SGB XI sind dann nicht durchführbar.
+    review_in_monaten: 12

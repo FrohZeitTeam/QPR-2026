@@ -16,7 +16,10 @@ from jsonschema import Draft202012Validator
 from app.atlas.models import Pflicht
 
 
-DEFAULT_ATLAS_PATH = Path(os.environ.get("ATLAS_PATH", "apps/backend/atlas"))
+DEFAULT_ATLAS_PATH = Path(os.environ.get(
+    "ATLAS_PATH",
+    str(Path(__file__).resolve().parent.parent.parent / "atlas"),
+))
 
 
 class AtlasRepository:
@@ -27,6 +30,7 @@ class AtlasRepository:
         self.pflichten_by_id: dict[str, Pflicht] = {}
         self.profil_vocabulary: dict[str, Any] = {}
         self.version: str = "unknown"
+        self.version_meta: dict[str, str] = {}
 
     @property
     def pflichten(self) -> list[Pflicht]:
@@ -75,7 +79,20 @@ def load_atlas(atlas_path: Path | None = None, strict: bool = True) -> AtlasRepo
     vocab_path = p / "scope" / "profil-vocabulary.yaml"
     if vocab_path.exists():
         repo.profil_vocabulary = yaml.safe_load(vocab_path.read_text(encoding="utf-8")) or {}
+
+    # VERSION-Datei (qm-research-Snapshot-Pin)
+    version_path = p / "VERSION"
+    if version_path.exists():
+        version_meta: dict[str, str] = {}
+        for line in version_path.read_text(encoding="utf-8").splitlines():
+            if ":" in line:
+                k, _, v = line.partition(":")
+                version_meta[k.strip()] = v.strip()
+        repo.version_meta = version_meta
+        repo.version = version_meta.get("commit", "unknown")[:12]
+    else:
         repo.version = repo.profil_vocabulary.get("version", "unknown")
+        repo.version_meta = {}
 
     # Pflichten
     pflicht_files = sorted(p.glob("pflichten/**/*.yaml"))

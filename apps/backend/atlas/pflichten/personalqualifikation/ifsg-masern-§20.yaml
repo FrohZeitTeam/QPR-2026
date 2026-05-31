@@ -1,0 +1,68 @@
+id: ifsg-masern-§20
+titel: Nachweis Masernimmunität für nach 1970 geborene Beschäftigte
+kategorie: personalqualifikation
+tags:
+- masernschutzgesetz
+- impfnachweis
+- infektionsschutz
+- personalakte
+- gesundheitsamt
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG)
+  paragraph: § 20 Abs. 9 und 10
+  link: https://www.gesetze-im-internet.de/ifsg/__20.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Abs. 8 (Personenkreis), Abs. 9 (Nachweispflicht + Meldung), Abs. 10 (Tätigkeitsverbot)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: Jeder ambulante Pflegedienst muss von allen nach dem 31.12.1970 geborenen Beschäftigten vor Tätigkeitsaufnahme
+    einen Nachweis über ausreichenden Masernimpfschutz (in der Regel zwei dokumentierte Masern-/MMR-Impfungen), eine ärztlich
+    bestätigte Immunität oder eine ärztlich bestätigte medizinische Kontraindikation verlangen und in der Personalakte ablegen.
+    Liegt kein Nachweis vor, ist die Person dem zuständigen Gesundheitsamt zu melden; eine Beschäftigung in patientennahen
+    Tätigkeiten ist ohne Nachweis nicht zulässig.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: vor Tätigkeitsaufnahme (bei Einstellung); für Bestandsfälle galt Übergangsfrist bis 31.07.2022
+  nachweis:
+    typ: impfnachweis-oder-aerztliches-zeugnis
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: IfSG § 73 Abs. 1a (Ordnungswidrigkeiten-Katalog, exakte Nummer am aktuellen Gesetzestext zu verifizieren)
+  weitere_folgen:
+  - betriebsuntersagung
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only, ohne Live-Web-Verifikation)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'masernschutz-nachweis-pflege' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Auslegungs-Knackpunkt: Reichweite für klassische ambulante Pflege (SGB XI) ohne ärztliche Eingriffe — herrschende Auslegung
+  (RKI/BMG) bejaht Anwendung als "Einrichtung der medizinischen Versorgung" seit 1.3.2020. Sanktionsnorm § 73 Abs. 1a IfSG,
+  exakte Buchstaben-Nummer (vermutlich Nr. 7d/7e) und Bußgeldhöhe (vermutlich bis 2.500 €) am Wortlaut prüfen.'
+alias_of: masernschutz-nachweis-pflege

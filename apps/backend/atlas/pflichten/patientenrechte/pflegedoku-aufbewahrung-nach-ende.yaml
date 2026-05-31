@@ -1,0 +1,141 @@
+id: pflegedoku-aufbewahrung-nach-ende
+titel: Pflegedokumentation 10 Jahre nach Versorgungsende aufbewahren
+kategorie: patientenrechte
+tags:
+- pflegedokumentation
+- aufbewahrung
+- lebenszyklus
+- dsgvo
+- loeschprotokoll
+quelle:
+  gesetz: Bürgerliches Gesetzbuch (BGB)
+  paragraph: § 630f Abs. 3
+  link: https://www.gesetze-im-internet.de/bgb/__630f.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'Abs. 3: Aufbewahrungsfrist 10 Jahre nach Abschluss der Behandlung, soweit nicht andere Vorschriften
+    längere Fristen vorsehen'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - private-zahler
+pflicht:
+  art: dokumentation
+  beschreibung: Die komplette Pflege-/Behandlungsdokumentation einer versorgten Person muss nach Ende der Versorgung (Tod,
+    Verlegung ins Krankenhaus, Anbieterwechsel, Vertragsende) weitere 10 Jahre aufbewahrt werden — Trigger ist das Versorgungsende,
+    nicht das Erstellungsdatum des einzelnen Eintrags. Nach Fristablauf ist die Dokumentation datenschutzkonform zu vernichten/löschen;
+    der Vernichtungs- bzw. Löschvorgang muss protokolliert werden (Art, Datum, Verantwortliche/r, Verfahren). Bei elektronischer
+    Dokumentation gilt die Frist analog, inklusive Backups. Für einzelne Bestandteile (z.B. Strahlenanwendung, Abrechnungsbelege)
+    können längere Fristen aus anderen Gesetzen gelten.
+  verantwortlich:
+  - inhaber
+  - pdl
+  - datenschutzbeauftragte
+  frequenz: anlassbezogen
+  erste_faelligkeit: mit Versorgungsende — Frist 10 Jahre, danach Vernichtung/Löschung mit Protokoll
+  nachweis:
+    typ: aufbewahrungs-und-loeschprotokoll
+    format: digital-signiert
+    aufbewahrung_jahre: 10
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Recherche aus Inventar-Trigger BGB §630f Abs. 3
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) §630f BGB ist zivilrechtlich ohne eigene Bußgeld-Sanktion; etwaige Sanktionen ergeben sich aus DSGVO
+  Art. 83 (Über-Aufbewahrung) oder Beweislastumkehr §630h Abs. 3 BGB (Unter-Aufbewahrung) — Sanktionsnorm separat ergänzen.
+  (2) Anwendbarkeit auf reine SGB-XI-Grundpflege ohne Behandlungsbezug juristisch umstritten — Praxis wendet 10 Jahre einheitlich
+  an. (3) Längere Fristen aus Spezialgesetzen (StrlSchV 30 Jahre für Strahlenanwendung, AO §147 für Abrechnungsbelege) bleiben
+  unberührt — als separate Pflichten erfassen. (4) Vernichtungsprotokoll-Pflicht ergibt sich aus DSGVO Art. 5 Abs. 2 (Rechenschaft)
+  i.V.m. Art. 17, nicht direkt aus §630f BGB.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte versorgen i.d.R. (noch) keine Klient:innen oder befinden sich in Gründung;
+      die 10-Jahres-Aufbewahrungspflicht nach §630f Abs. 3 BGB greift erst mit dem ersten Versorgungsende — bis dahin ist
+      nur eine vorbereitende Lösch-/Aufbewahrungsroutine sinnvoll.
+    next_steps:
+    - Lösch- und Aufbewahrungskonzept als Vorlage anlegen
+    - Erst bei erstem Versorgungsende aktiv umsetzen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+      - private-zahler
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Sobald ein Pflegedienst in einer der relevanten Branchen Leistungen mit Behandlungs-/Versorgungsbezug abrechnet
+      (SGB XI, SGB V HKP oder Privatzahler), greift §630f Abs. 3 BGB: Pflege-/Behandlungsdokumentation ist 10 Jahre nach Versorgungsende
+      aufzubewahren und anschließend datenschutzkonform mit Löschprotokoll zu vernichten.'
+    next_steps:
+    - Aufbewahrungs- und Löschkonzept dokumentieren (inkl. Backups bei Cloud-Software)
+    - Löschprotokoll-Vorlage (Art, Datum, Verantwortliche/r, Verfahren) erstellen
+    - Trigger 'Versorgungsende' im Pflegesoftware-Workflow definieren
+    - Längere Spezialfristen (z.B. AO §147 Abrechnungsbelege) separat prüfen
+    review_in_monaten: 24
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Settings außerhalb des Geltungsbereichs (z.B. reines betreutes Wohnen ohne Pflegeleistung, Pflege-WG §38a
+      ohne eigene Behandlungsdokumentation) lösen die §630f-BGB-Dokumentationspflicht nicht aus; etwaige DSGVO-Lösch-/Aufbewahrungspflichten
+      werden über separate Pflichten abgedeckt.
+    next_steps:
+    - Allgemeine DSGVO-Aufbewahrungs-/Löschpflichten separat prüfen
+    review_in_monaten: 24

@@ -1,0 +1,87 @@
+id: kinderpflege-erweitertes-fuehrungszeugnis-72a
+titel: Erweitertes Führungszeugnis nach § 72a SGB VIII für Mitarbeitende mit Kontakt zu Minderjährigen
+kategorie: personalqualifikation
+tags:
+- fuehrungszeugnis
+- kinderschutz
+- sgb-viii
+- personalakte
+- kinderkrankenpflege
+- sonderfall
+quelle:
+  gesetz: Sozialgesetzbuch Achtes Buch (SGB VIII) — Kinder- und Jugendhilfe
+  paragraph: § 72a
+  link: https://www.gesetze-im-internet.de/sgb_8/__72a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 72a Abs. 1, 3, 4 und 5 SGB VIII i.V.m. § 30a BZRG
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  - pflege-stationaer
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Vor Einstellung oder Beauftragung von Mitarbeitenden (haupt-, neben- oder ehrenamtlich), die in Kontakt mit
+    minderjährigen Patient:innen kommen, muss der Pflegedienst Einsicht in ein erweitertes Führungszeugnis nach § 30a BZRG
+    nehmen. Dokumentiert werden dürfen nur: Tatsache der Einsichtnahme, Datum des Führungszeugnisses, Ergebnis (keine einschlägigen
+    Eintragungen). Konkrete Straftaten dürfen NICHT in die Personalakte. Bei einschlägiger Vorstrafe nach den in § 72a Abs.
+    1 SGB VIII genannten §§ StGB (u.a. §§ 171, 174–174c, 176–180a, 181a, 182–184g, 184i–184l, 201a Abs. 3, 225, 232–233a,
+    234, 235, 236) ist Beschäftigung ausgeschlossen. Direkter Anwendungsbereich primär in der Kinder- und Jugendhilfe (SGB
+    VIII); für reine SGB-V-Kinderkrankenpflegedienste vertrags- und landesrechtlich häufig analog gefordert — siehe recherche_notiz.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der Tätigkeit / vor Einstellung; Führungszeugnis darf bei Vorlage nicht älter als 3 Monate
+    sein
+  nachweis:
+    typ: einsichtnahme-vermerk
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: 'Keine eigenständige Bußgeldnorm in § 72a SGB VIII. Sanktionierung erfolgt mittelbar über Trägerrecht:
+    Kündigung der Vereinbarung nach § 72a Abs. 4 SGB VIII bzw. der Versorgungsverträge nach § 132a SGB V / § 72 SGB XI, Wegfall
+    öffentlicher Förderung. Bei wissentlicher Beschäftigung einschlägig Vorbestrafter ggf. Aufsichtspflichtverletzung (§ 171
+    StGB) oder zivilrechtliche Haftung.'
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tools)
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'fuehrungszeugnis-einsicht' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  ACHTUNG Auslegungsfrage: § 72a SGB VIII gilt direkt nur für Träger der Kinder- und Jugendhilfe (SGB VIII). Reine Kinderkrankenpflegedienste
+  nach SGB V/XI fallen NICHT automatisch unter § 72a, werden aber faktisch häufig über Landesrahmenverträge, GKV-/MD-Anforderungen
+  oder Versorgungsverträge analog verpflichtet. Bei Mischbetrieben (Familienpflege § 20 SGB VIII + häusliche Krankenpflege
+  § 37 SGB V) greift § 72a direkt. Frequenz „anlassbezogen" gewählt, weil § 72a-Wortlaut nur „bei Übertragung der Aufgaben"
+  sagt; Wiederholungsturnus (BAGFW-Empfehlung 5 Jahre) ist Trägerpraxis, kein Gesetzeswortlaut — ggf. später `alle-5-jahre`
+  bei Vorliegen einer Stufe-1-Quelle (BMFSFJ-Rundschreiben / Landesgesetz). Aufbewahrung: § 72a Abs. 5 SGB VIII regelt Löschung
+  der gespeicherten Daten spätestens 3 Monate nach Beendigung der Tätigkeit — daher `aufbewahrung_jahre: null` (Monats-, nicht
+  Jahresfrist). Sanktion ohne konkrete Geldbuße belassen — keine Stufe-1-Bußgeldnorm in SGB VIII. Querverweis: § 30a BZRG
+  (Anspruchsgrundlage für Erweitertes Führungszeugnis), § 25 JArbSchG, ggf. landesrechtliche Verschärfungen (LKJHG BW, KJHG-AG
+  NRW). Datenschutz: nur Vermerk über Einsichtnahme, nicht Kopie ins Personalaktensystem.'
+alias_of: fuehrungszeugnis-einsicht

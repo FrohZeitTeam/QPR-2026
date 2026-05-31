@@ -1,0 +1,123 @@
+id: pflbg-vorbehaltene-taetigkeiten-§4
+titel: Vorbehaltene pflegerische Tätigkeiten nur durch examinierte Pflegefachpersonen
+kategorie: personalqualifikation
+tags:
+- pflbg
+- vorbehaltsaufgaben
+- pflegefachperson
+- delegation
+- strafrechtsrisiko
+- pflegeprozess
+quelle:
+  gesetz: Pflegeberufegesetz (PflBG)
+  paragraph: § 4
+  link: https://www.gesetze-im-internet.de/pflbg/__4.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 4 Abs. 1 und Abs. 2 PflBG (drei Vorbehaltsbereiche)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - tagespflege-§41
+  - kurzzeitpflege-§42
+  - verhinderungspflege-§39
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Der Pflegedienst muss organisatorisch sicherstellen, dass drei Kerntätigkeiten ausschließlich von examinierten
+    Pflegefachpersonen (Erlaubnis nach § 1 PflBG bzw. gleichgestellt nach Übergangsrecht) durchgeführt werden: (1) Erhebung
+    und Feststellung des individuellen Pflegebedarfs, (2) Organisation, Gestaltung und Steuerung des Pflegeprozesses, (3)
+    Analyse, Evaluation, Sicherung und Entwicklung der Qualität der Pflege. Diese Tätigkeiten dürfen NICHT an Pflegehelfer:innen,
+    einjährig ausgebildete Kräfte oder ungelernte Mitarbeitende delegiert werden. Tourenplanung, Einsatzplanung und Pflegeprozess-Dokumentation
+    müssen so gestaltet sein, dass die Zuordnung jederzeit nachweisbar ist. Verstöße können je nach Folgewirkung strafrechtlich
+    relevant werden (z.B. Körperverletzung, fahrlässige Tötung) und gefährden den Versorgungsvertrag.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: ab Aufnahme des Betriebs, fortlaufend bei jeder Einsatzplanung und Personaldisposition
+  nachweis:
+    typ: verfahrensanweisung-vorbehaltsaufgaben-plus-dienst-und-tourenplan-mit-qualifikationszuordnung
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 4 PflBG selbst ohne eigene OWi-/Straf-Norm; mittelbare Sanktionen über §§ 223, 222 StGB bei Schadenseintritt,
+    Versorgungsvertrag-Kündigung nach SGB XI/V, Entzug der Berufserlaubnis der delegierenden Pflegefachperson nach § 3 PflBG
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+  - betriebsuntersagung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst auf Basis § 4 PflBG (ohne Live-Web-Tools); Sanktionsfeld bewusst leer/null mangels eigener OWi-Norm
+    in § 4
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtig: § 4 PflBG hat KEINE eigene Bußgeld-/Strafnorm — Sanktionsfelder daher null. § 60 PflBG (unbefugtes Führen der Berufsbezeichnung)
+  ist ein separater Tatbestand und gehört in eine eigene Pflicht-YAML, nicht hierher. Übergangsregelungen § 64 / § 66 PflBG
+  zu gleichgestellten Berufsbezeichnungen (Altenpfleger:in, Gesundheits- und Krankenpfleger:in) sind praxisrelevant — Träger
+  muss konkret prüfen, wer als Pflegefachperson i.S.d. § 4 gilt. Abgrenzung Steuerung Pflegeprozess vs. einzelne Pflegemaßnahmen
+  ist in der Literatur strittig. MD-QPR-Aspekt-Mapping offen — vermutlich Qualifikations-/Personaleinsatz-Bereich des QPR-Katalogs.'
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige:r ohne Beschäftigte: Wenn der Inhaber selbst examinierte Pflegefachperson ist, erfüllt
+      er die Vorbehaltsaufgaben § 4 PflBG persönlich – eine formale organisatorische Sicherstellung (Verfahrensanweisung +
+      Qualifikationszuordnung in Tourenplan) wird erst relevant, sobald weitere Pflegekräfte (insb. Helfer:innen) eingesetzt
+      werden. Vorher anlassbezogen aktivieren.'
+    next_steps:
+    - Bei erster Einstellung einer Pflegehilfskraft oder einjährig ausgebildeten Kraft Pflicht reaktivieren
+    - Eigene Berufserlaubnis nach § 1 PflBG dokumentiert ablegen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Sobald mind. eine angestellte Pflegekraft eingesetzt wird und der Betrieb in einer der pflegerischen Branchen
+      (ambulant/stationär/Tagespflege/Kurzzeit/Intensiv/Hospiz) tätig ist, muss organisatorisch sichergestellt werden, dass
+      die drei Vorbehaltsaufgaben (Bedarfsfeststellung, Pflegeprozess-Steuerung, Qualitätssicherung) ausschließlich von examinierten
+      Pflegefachpersonen wahrgenommen werden. Pflicht greift sofort ab Betriebsaufnahme – Risiko bei Verstoß: §§ 223/222 StGB,
+      Versorgungsvertrags-Kündigung, Entzug der Berufserlaubnis der delegierenden Fachkraft.'
+    next_steps:
+    - Verfahrensanweisung 'Vorbehaltsaufgaben § 4 PflBG' erstellen und durch PDL/Inhaber freigeben
+    - Dienst- und Tourenplan-Software so konfigurieren, dass Qualifikation (Pflegefachperson vs. Helfer:in) je Einsatz dokumentiert
+      ist
+    - 'Übergangsregelungen § 64/§ 66 PflBG prüfen: welche Altenpfleger:innen / Gesundheits- und Krankenpfleger:innen gelten
+      gleichgestellt'
+    - QMB-Aufgabenbeschreibung um Stichprobenprüfung 'Vorbehaltsaufgaben-Zuordnung' ergänzen
+    review_in_monaten: 12

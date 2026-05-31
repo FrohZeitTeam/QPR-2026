@@ -1,0 +1,123 @@
+id: mpbetreibv-medizinprodukte-buch
+titel: Bestandsverzeichnis und Medizinproduktebuch für Medizinprodukte
+kategorie: medizinprodukte
+tags:
+- mpbetreibv
+- bestandsverzeichnis
+- medizinproduktebuch
+- geraetedokumentation
+- anlage-1
+quelle:
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  paragraph: § 13 und § 14
+  link: https://www.gesetze-im-internet.de/mpbetreibv/index.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 13 Bestandsverzeichnis; § 14 Medizinproduktebuch; Anlage 1 (Geräte, für die ein Medizinproduktebuch
+    zu führen ist)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: dokumentation
+  beschreibung: 'Jeder Pflegedienst, der aktive Medizinprodukte einsetzt (z.B. Blutdruckmessgeräte, Pulsoximeter, Infusions-
+    und Spritzenpumpen, Absauggeräte, Heim-Beatmungsgeräte), muss zwei Dokumentationen führen: (1) ein Bestandsverzeichnis
+    nach § 13 MPBetreibV mit allen nicht-implantierbaren aktiven Medizinprodukten — mit Bezeichnung, Hersteller, Typ, Seriennummer,
+    Anschaffungsjahr, CE-Kennzeichen und Standort. Das Verzeichnis darf elektronisch geführt werden, muss aber jederzeit verfügbar
+    sein. (2) Zusätzlich für jedes Gerät, das in Anlage 1 MPBetreibV aufgeführt ist (typisch in der Pflege: Infusionspumpen,
+    Spritzenpumpen, Beatmungsgeräte, externe Defibrillatoren), ein Medizinproduktebuch nach § 14 MPBetreibV mit Einweisungen,
+    sicherheits- und messtechnischen Kontrollen, Funktionsstörungen und Reparaturen. Beide Dokumentationen sind bei Zu- und
+    Abgang sowie bei jedem dokumentationspflichtigen Ereignis fortzuschreiben und bei Aufsichtsbegehungen (Gewerbeaufsicht,
+    Gesundheitsamt) vorzulegen.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Inbetriebnahme des ersten Medizinproduktes; jeweils aktualisieren bei Zu-/Abgang oder dokumentationspflichtigem
+    Ereignis
+  nachweis:
+    typ: bestandsverzeichnis-und-medizinproduktebuch
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkreter Tatbestand und Höhe manuell zu verifizieren
+  weitere_folgen:
+  - haftpflicht
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), ohne Live-Web-Tools
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) Wortlaut §13 zur Klassen-Eingrenzung (welche Klassen wirklich erfasst sind), (2) konkrete Anlage-1-Geräteliste
+  (Stand 2026), (3) Bußgeld-Höhe nach MPDG §92 mit korrektem Absatz-Bezug, (4) Aufbewahrungsfrist nach Außerbetriebnahme.
+  Logisch sind §13 (Bestandsverzeichnis) und §14 (Medizinproduktebuch) zwei unterschiedliche Pflichten; im Atlas-Review prüfen,
+  ob Aufspaltung in zwei IDs (mpbetreibv-§13-bestandsverzeichnis / mpbetreibv-§14-medizinproduktebuch) sinnvoller ist. Verwandte
+  Pflicht: Beauftragte/r für Medizinproduktesicherheit nach §6 MPBetreibV (separate YAML). md_qpr_aspekt.betrifft offen —
+  passende qb-Codes aus MD-QPR-Katalog für Geräte-Dokumentation noch zu mappen.'
+inferenz:
+- wenn:
+    org.medizinprodukte_eigenbestand: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald der Pflegedienst aktive Medizinprodukte im Eigenbestand vorhält (Blutdruckmessgerät, Pulsoximeter,
+      Pumpen, Beatmungsgeräte etc.), greift § 13 MPBetreibV (Bestandsverzeichnis) zwingend; für Anlage-1-Geräte (Infusions-/Spritzenpumpen,
+      Beatmungsgeräte, externe Defibrillatoren) zusätzlich § 14 MPBetreibV (Medizinproduktebuch). Pflicht ist kontinuierlich
+      fortzuschreiben und vor Inbetriebnahme einzurichten.
+    next_steps:
+    - Bestandsverzeichnis nach § 13 MPBetreibV digital anlegen (Bezeichnung, Hersteller, Typ, Serien-Nr., Anschaffungsjahr,
+      CE-Kennzeichen, Standort)
+    - Pruefen welche Geraete unter Anlage 1 MPBetreibV fallen und je Geraet ein Medizinproduktebuch (§ 14) anlegen
+    - Einweisungen, STK/MTK, Stoerungen und Reparaturen laufend dokumentieren
+    - Verantwortung an PDL/Inhaber bzw. Beauftragte:r fuer Medizinproduktesicherheit (§ 6 MPBetreibV) zuweisen
+    review_in_monaten: 12
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbststaendige ohne aktuellen Eigenbestand an Medizinprodukten haben aktuell keine Pflicht nach § 13/§
+      14 MPBetreibV. Sobald jedoch ein eigenes aktives Medizinprodukt (z.B. Pulsoximeter, Blutdruckmessgeraet) angeschafft
+      wird, wird die Pflicht vor Inbetriebnahme schlagartig aktiv. Daher anlassbezogen vormerken statt endgueltig ausschliessen.
+    next_steps:
+    - 'Trigger setzen: bei Anschaffung des ersten Medizinprodukts org.medizinprodukte_eigenbestand=true setzen und Pflicht
+      reaktivieren'
+    - Vorab-Vorlage Bestandsverzeichnis bereithalten
+    review_in_monaten: 12
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Werden keine eigenen Medizinprodukte vorgehalten (reine Versorgung ueber Sanitaetshaus / Geraete des Klienten),
+      trifft die Betreiberpflicht nach § 13/§ 14 MPBetreibV den Pflegedienst nicht. Pflicht liegt beim jeweiligen Inverkehrbringer/Betreiber
+      des Geraetes (Klient bzw. Sani-Haus).
+    next_steps:
+    - Intern dokumentieren dass kein Eigenbestand vorgehalten wird
+    - Bei kuenftiger Anschaffung eines aktiven Medizinprodukts Pflicht reaktivieren
+    review_in_monaten: 12

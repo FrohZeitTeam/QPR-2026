@@ -1,0 +1,84 @@
+id: dguv-v3-pruefung-elektrische-geraete
+titel: Wiederkehrende Prüfung ortsveränderlicher elektrischer Betriebsmittel (DGUV V3)
+kategorie: arbeitsschutz
+tags:
+- elektrosicherheit
+- dguv-v3
+- betriebsmittelpruefung
+- elektrofachkraft
+- trbs-1201
+quelle:
+  gesetz: DGUV Vorschrift 3 „Elektrische Anlagen und Betriebsmittel"
+  paragraph: § 5
+  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/47/dguv-vorschrift-3-elektrische-anlagen-und-betriebsmittel
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 5 Prüfungen — i.V.m. TRBS 1201 und DGUV Information 203-070/203-071 (Richtwerte für Prüffristen)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: pruefung
+  beschreibung: 'Alle ortsveränderlichen elektrischen Betriebsmittel im Pflegedienst (PCs, Drucker, Monitore, Ladegeräte für
+    Diensthandys/Tablets, Akkusauger, Wasserkocher, elektrische Bürogeräte) müssen vor erster Inbetriebnahme, nach jeder Änderung
+    oder Instandsetzung sowie in wiederkehrenden Zeitabständen durch eine Elektrofachkraft (oder elektrotechnisch unterwiesene
+    Person unter deren Aufsicht) geprüft werden. Geprüft wird Sicht, Schutzleiterwiderstand, Isolationswiderstand, Schutzleiter-
+    und Berührungsstrom sowie Funktion. Die Prüffristen richten sich nach Einsatzbedingungen — Richtwerte stehen in DGUV Information
+    203-070/203-071 (für Büroumgebung typisch 6 bis 24 Monate, je nach Fehlerquote). Über jede Prüfung ist ein Protokoll zu
+    führen und am Gerät eine Prüfplakette anzubringen. Wichtig: Medizinprodukte am Patienten (Pflegebett, Lifter, O2-Konzentrator)
+    fallen unter MPBetreibV, nicht unter diese Pflicht.'
+  verantwortlich:
+  - inhaber
+  - sicherheitsbeauftragte
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor erster Inbetriebnahme jedes Geräts; danach in unternehmensseitig festgelegten Prüfintervallen gemäß
+    Gefährdungsbeurteilung (Richtwerte DGUV Information 203-070)
+  nachweis:
+    typ: pruefprotokoll-elektrofachkraft
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: SGB VII § 209 Abs. 1 Nr. 1 (Verstoß gegen Unfallverhütungsvorschrift); zusätzlich BetrSichV § 22 / ArbSchG
+    § 25 bei Verstoß gegen Gefährdungsbeurteilungs-Pflicht
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'dguv-v3-pruefung-ortsveraenderlich' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kritische offene Punkte: (1) Wortlaut DGUV V3 § 5 gegen aktuelle Vorschrift-Fassung; (2) Höhe Bußgeld SGB VII § 209 (10.000
+  EUR ist Standardwert, ggf. veraltet); (3) Aufbewahrungsfrist Prüfprotokoll bewusst null gelassen — BetrSichV § 14 sagt nur
+  „bis zur nächsten Prüfung", verbreitete 4-Jahre-Praxis ist nicht wortlautlich belegt; (4) Frequenz „anlassbezogen" gewählt,
+  weil DGUV V3 keine starre Frist nennt — Richtwerte aus DGUV Information 203-070 (kein Verordnungsrang) in die Beschreibung
+  verlagert; (5) Patientenseitige Medizinprodukte (Pflegebett, Lifter) NICHT hier — gehören in eigene MPBetreibV-Pflicht unter
+  Kategorie medizinprodukte. In ambulanter Pflege ist diese Prüfung in der Praxis häufig undokumentiert, Schadensfall-Regress
+  durch BGW ist der wirtschaftlich größte Hebel.'
+alias_of: dguv-v3-pruefung-ortsveraenderlich

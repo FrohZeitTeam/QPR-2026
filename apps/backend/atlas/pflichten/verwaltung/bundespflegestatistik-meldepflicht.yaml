@@ -1,0 +1,122 @@
+id: bundespflegestatistik-meldepflicht
+titel: Meldung zur Bundespflegestatistik (zweijährlich an das Statistische Landesamt)
+kategorie: verwaltung
+tags:
+- bundesstatistik
+- meldepflicht
+- sgb-xi
+- branchenspezifisch
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. Pflegestatistik-Verordnung (PflegeStatV)
+  paragraph: § 109 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__109.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 109 Abs. 1–3 SGB XI (Bundesstatistik, Auskunftspflicht) i.V.m. PflegeStatV (Erhebungsmerkmale, Periodizität,
+    Stichtag)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: Jeder zugelassene Pflegedienst muss zweijährlich an das Statistische Landesamt seines Bundeslandes Daten zur
+    Bundespflegestatistik melden — typischerweise zum Stichtag 15. Dezember des Berichtsjahres. Abgefragt werden u.a. Träger,
+    Personal (Anzahl, Qualifikation, Beschäftigungsumfang), versorgte Pflegebedürftige (Anzahl, Pflegegrade, Leistungsarten)
+    und angebotene Leistungen. Die Auskunftspflicht ist bundesgesetzlich vorgeschrieben — Verweigerung oder verspätete/unvollständige
+    Meldung ist eine Ordnungswidrigkeit. Wird in der Praxis oft als lästig abgetan und vergessen, das Bußgeld-Risiko ist aber
+    real.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: alle-2-jahre
+  erste_faelligkeit: mit Aufnahme des Betriebs zum nächsten Erhebungsstichtag (typ. 15. Dezember des Berichtsjahres); konkrete
+    Anschreiben kommen vom Statistischen Landesamt
+  nachweis:
+    typ: meldebogen-bestaetigung
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Sanktionsnorm vor Atlas-Reife verifizieren (Verweis aus § 109 SGB XI auf BStatG § 23 wahrscheinlich; Bußgeldhöhe
+    nicht im YAML behauptet)
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-basiert, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Insbesondere: (1) aktuelle Fassung PflegeStatV (Stichtag 15.12.? Berichtsjahr-Schema?), (2) exakte OWi-/Bußgeldnorm (eigene
+  Norm in SGB XI/PflegeStatV oder Verweis auf § 23 BStatG bis 5.000 €), (3) ob Betreuungsdienste nach § 71 Abs. 1a SGB XI
+  miterfasst sind. geldbusse_bis_eur bewusst null gelassen, weil ohne Quellen-Direktbeleg nicht behauptbar.'
+inferenz:
+- wenn:
+    leistung:
+      in:
+      - sgb-xi
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Zugelassene Pflegedienste/-einrichtungen nach SGB XI in den von PflegeStatV erfassten Branchen unterliegen
+      der zweijährlichen Auskunftspflicht zur Bundespflegestatistik (§ 109 SGB XI i.V.m. PflegeStatV). Verweigerung ist Ordnungswidrigkeit.
+    next_steps:
+    - Zustaendiges Statistisches Landesamt identifizieren (richtet sich nach Standort-Bundesland)
+    - Anschreiben/Erhebungsbogen abwarten oder proaktiv anfordern (Stichtag typ. 15.12. des Berichtsjahres)
+    - Stammdaten zu Personal (Anzahl/Qualifikation/Beschaeftigungsumfang) und Klient:innen (Anzahl/Pflegegrade/Leistungsarten)
+      erhebungsfertig vorhalten
+    - Verantwortung (Inhaber/PDL) und Erinnerungstermin im QM-Kalender fixieren
+    review_in_monaten: 24
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Die Bundespflegestatistik nach § 109 SGB XI / PflegeStatV erfasst zugelassene Pflegeeinrichtungen mit SGB-XI-Versorgungsvertrag.
+      Ohne SGB-XI-Abrechnung (z.B. reine Privatzahler/SGB-V-Haeusliche-Krankenpflege) besteht keine Auskunftspflicht in dieser
+      Erhebung.
+    next_steps:
+    - Bei spaeterer SGB-XI-Zulassung Status erneut pruefen
+    - Pruefen, ob andere Statistik-/Meldepflichten (z.B. SGB V, Landesstatistiken) greifen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Branchen wie Hospiz, betreutes Wohnen und Pflege-WG nach §38a sind nicht im PflegeStatV-Standard-Geltungsbereich.
+      Ob im Einzelfall (z.B. Betreuungsdienste nach § 71 Abs. 1a SGB XI, gemischter Betrieb) eine Meldepflicht greift, muss
+      anhand der konkreten Zulassung/Vertragslage geprueft werden. Vocabulary bildet 'zugelassen-nach-SGB-XI' nicht eigenstaendig
+      ab — Klaerung anhand Versorgungsvertrag.
+    next_steps:
+    - Pruefen, ob ein SGB-XI-Versorgungsvertrag (§ 72 SGB XI) oder Anerkennung als Betreuungsdienst (§ 71 Abs. 1a SGB XI)
+      besteht
+    - Bei Statistischem Landesamt anfragen, ob Einrichtung in PflegeStatV-Erhebung gefuehrt wird
+    - 'Ergebnis im Profil ablegen, Regel ggf. praezisieren (Vorschlag: Vocabulary um Feld ''org.sgb_xi_zulassung'' ergaenzen)'
+    review_in_monaten: 6

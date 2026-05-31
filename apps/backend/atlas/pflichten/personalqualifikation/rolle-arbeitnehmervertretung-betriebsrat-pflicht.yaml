@@ -1,0 +1,107 @@
+id: rolle-arbeitnehmervertretung-betriebsrat-pflicht
+titel: Betriebsratswahl ermöglichen und Wahlvorstand dulden (ab 5 Arbeitnehmer)
+kategorie: personalqualifikation
+tags:
+- betriebsrat
+- betrvg
+- arbeitnehmervertretung
+- wahlvorstand
+- mitbestimmung
+quelle:
+  gesetz: Betriebsverfassungsgesetz (BetrVG)
+  paragraph: § 1, § 17
+  link: https://www.gesetze-im-internet.de/betrvg/__1.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 1 Abs. 1 BetrVG (Schwellwert 5 ständige wahlberechtigte AN), § 17 BetrVG (Wahl in betriebsratslosen
+    Betrieben)
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 5
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  bundesland: alle
+pflicht:
+  art: dokumentation
+  beschreibung: 'Sobald ein Pflegedienst in der Regel mindestens fünf ständige wahlberechtigte Arbeitnehmer beschäftigt (davon
+    drei wählbar), haben die Beschäftigten das Recht, einen Betriebsrat zu wählen. Der Arbeitgeber muss die Wahl dulden und
+    ermöglichen: er darf die Bildung eines Wahlvorstands nicht behindern, muss die Wahlkosten tragen, freigestellte Zeiten
+    gewähren und auf Anforderung Informationen (z.B. Wählerliste) bereitstellen. Eine aktive Initiative oder Bestellung durch
+    den Arbeitgeber ist NICHT vorgeschrieben — die Initiative liegt bei den Arbeitnehmern oder einer im Betrieb vertretenen
+    Gewerkschaft.'
+  verantwortlich:
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: sobald der Betrieb in der Regel mindestens 5 ständige wahlberechtigte Arbeitnehmer beschäftigt und Arbeitnehmer
+    oder eine Gewerkschaft die Wahl betreiben
+  nachweis:
+    typ: wahlunterlagen-bei-erfolgter-wahl / interner-vermerk-zur-betriebsgroesse
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: 1
+  rechtsgrundlage: § 119 BetrVG (Strafbarkeit der Wahlbehinderung), § 121 BetrVG (Bußgeldvorschrift) — Bußgeldhöhe manuell
+    zu verifizieren
+  weitere_folgen: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent v1.0.0, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtige Klarstellung: BetrVG begründet KEINE Errichtungs- oder Bestellungspflicht des Arbeitgebers — Betriebsratswahl ist
+  arbeitnehmerinitiiert (§ 17 Abs. 3 BetrVG). Die hier modellierte Pflicht ist eine Duldungs-/Ermöglichungs-/Nichtbehinderungs-Pflicht.
+  Behinderung der Wahl ist nach § 119 BetrVG Straftat (Freiheitsstrafe bis 1 Jahr oder Geldstrafe), Bußgeldrahmen nach § 121
+  BetrVG (typischerweise bis 10.000 EUR genannt, aber wortlautlich zu verifizieren — daher hier null). Kirchliche Träger (Caritas/Diakonie)
+  sind nach § 118 Abs. 2 BetrVG ausgenommen — eigene MAVO/MVG-Regelungen, im Geltungsbereich nicht explizit ausgeschlossen,
+  da hier nicht klar abgrenzbar. Für QM-Atlas eher Hinweis-Charakter: QMB/Inhaber soll bei Erreichen des Schwellwerts wissen,
+  dass eine Wahl möglich ist und nicht behindert werden darf.'
+inferenz:
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Solo-Selbstständige ohne Arbeitnehmer fallen nicht unter das BetrVG — § 1 BetrVG setzt mindestens 5 staendige
+      wahlberechtigte Arbeitnehmer voraus. Ohne Beschaeftigte existiert kein Betrieb im Sinne des BetrVG.
+    review_in_monaten: 12
+    next_steps:
+    - Bei Einstellung der ersten Beschaeftigten Pflicht erneut pruefen
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 4
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Schwellwert § 1 Abs. 1 BetrVG (5 staendige wahlberechtigte Arbeitnehmer, davon 3 waehlbar) nicht erreicht.
+      Solange weniger als 5 AN beschaeftigt sind, besteht keine Duldungs-/Ermoeglichungspflicht fuer eine Betriebsratswahl.
+    review_in_monaten: 12
+    next_steps:
+    - Bei Wachstum auf 5+ Beschaeftigte Pflicht reaktivieren
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 5
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Schwellwert nach § 1 BetrVG erreicht (>= 5 AN). Pflicht ist jedoch eine reine Duldungs-/Nichtbehinderungspflicht
+      — wird erst aktiv, wenn Arbeitnehmer oder eine Gewerkschaft die Wahl betreiben (§ 17 Abs. 3 BetrVG). Keine Initiativpflicht
+      des Arbeitgebers. Inhaber sollte aber informiert sein, dass bei Anlass Wahlvorstand zu dulden, Wahlkosten zu tragen
+      und Wahlbehinderung nach § 119 BetrVG strafbar ist.
+    review_in_monaten: 12
+    next_steps:
+    - Inhaber/PDL ueber Duldungspflicht und § 119 BetrVG (Strafbarkeit der Wahlbehinderung) informieren
+    - 'Bei Initiative durch AN/Gewerkschaft: Wahlvorstand-Bildung dulden, Waehlerliste bereitstellen, Wahlkosten tragen'
+    - Pruefen ob kirchlicher Traeger (Caritas/Diakonie) — dann § 118 Abs. 2 BetrVG, eigene MAVO/MVG-Regelungen

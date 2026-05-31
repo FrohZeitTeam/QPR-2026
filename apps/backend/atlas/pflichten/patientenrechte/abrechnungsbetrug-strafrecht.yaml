@@ -1,0 +1,120 @@
+id: abrechnungsbetrug-strafrecht
+titel: Compliance-Konzept gegen Abrechnungsbetrug (§§ 263, 263a StGB)
+kategorie: patientenrechte
+tags:
+- strafrecht
+- abrechnung
+- compliance
+- iks
+- vier-augen-prinzip
+- geschaeftsfuehrer-haftung
+quelle:
+  gesetz: Strafgesetzbuch (StGB)
+  paragraph: §§ 263, 263a
+  link: https://www.gesetze-im-internet.de/stgb/__263.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 263 Abs. 1 (Grundtatbestand Betrug), § 263 Abs. 3 (besonders schwerer Fall), § 263a (Computerbetrug,
+    Strafrahmen-Verweis auf § 263)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - verhinderungspflege-§39
+  - kurzzeitpflege-§42
+  - entlastungsleistungen-§45b
+pflicht:
+  art: konzept
+  beschreibung: 'Geschäftsführung und PDL müssen organisatorisch sicherstellen, dass gegenüber Pflege- und Krankenkassen ausschließlich
+    tatsächlich erbrachte Leistungen abgerechnet werden — und zwar in der Qualifikation, in der sie erbracht wurden. Typische
+    Fallen: Phantom-Einsätze, Doppelabrechnung derselben Leistung, Abrechnung einer Hilfskraft-Tätigkeit als Fachkraft-Leistung,
+    fehlende oder nachträglich „passend gemachte" Leistungsnachweise. Empfohlene Umsetzung im QM: schriftliche Compliance-Erklärung
+    im QM-Handbuch, Vier-Augen-Prinzip bei der Monatsabrechnung (Erfasser ≠ Freigeber), lückenlose tagesaktuelle Leistungsdokumentation
+    mit Unterschrift Pflegekraft und Klient, regelmäßige interne Stichproben-Audits der Abrechnung gegen die Dienstplan- und
+    Tourendaten, dokumentierte Schulung aller mit Abrechnung befassten Mitarbeitenden. Verstöße sind Straftaten (kein Bußgeld)
+    und treffen persönlich auch die Geschäftsführung (Garantenstellung). Schwerpunkt-Staats­ anwaltschaften („SOKO Pflege")
+    verfolgen aktiv.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme des Abrechnungsbetriebs gegenüber Kassen
+  nachweis:
+    typ: compliance-konzept-und-audit-protokolle
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: 5
+  rechtsgrundlage: StGB § 263 Abs. 1 (Grundtatbestand); § 263a verweist auf § 263 für den Strafrahmen
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - schadensersatz
+  - betriebsuntersagung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. Wichtige Hinweise zur Auslegung: (1) § 263 StGB sieht Geldstrafe (Tagessätze) ODER Freiheitsstrafe vor — daher `geldbusse_bis_eur:
+  null`, da das Schema das Tagessatz-Modell nicht abbildet; Geldstrafe wird nicht in Euro-Höchstbetrag ausgedrückt. (2) `freiheitsstrafe_
+  bis_jahre: 5` ist der Grundtatbestand nach Abs. 1; in besonders schweren Fällen nach § 263 Abs. 3 StGB (z. B. Gewerbsmäßigkeit,
+  Vermögensverlust großen Ausmaßes) bis zu 10 Jahre — bei Atlas-Reife evtl. als separate Variante modellieren. (3) Vier-Augen-Prinzip
+  und IKS sind organisatorische Best-Practices zur Erfüllung der Compliance-Pflicht, im StGB selbst nicht wortlautlich gefordert.
+  (4) § 130 OWiG (Aufsichtspflichtverletzung der GF) ist eigene Norm und gehört in eine separate Pflicht-YAML, nicht hier
+  mit vermengen. (5) `weitere_folgen.versorgungsvertrag-kuendigung` stützt sich auf SGB XI § 74 / § 115 Abs. 3 — exakte Norm
+  vor Freigabe verifizieren. (6) Frequenz `kontinuierlich` ist bewusst gewählt, weil das StGB keine periodische Frequenz vorgibt;
+  interne Audits sind anlassbezogen / nach internem Plan, aber das Compliance-System läuft dauerhaft.'
+inferenz:
+- wenn:
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+      - verhinderungspflege-§39
+      - kurzzeitpflege-§42
+      - entlastungsleistungen-§45b
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Jeder Pflegedienst, der gegenüber Pflege- oder Krankenkassen abrechnet, unterliegt §§ 263, 263a StGB. Geschäftsführung
+      trägt persönliche Garantenstellung — Compliance-Konzept mit Vier-Augen-Prinzip, Leistungsdokumentation und Stichproben-Audits
+      ist organisatorisch zwingend, um Phantom-Abrechnungen und Qualifikations-Upcoding zu verhindern.
+    next_steps:
+    - Schriftliche Compliance-Erklärung im QM-Handbuch verankern (Geschäftsführung unterzeichnet)
+    - 'Vier-Augen-Prinzip Abrechnung etablieren: Erfasser ≠ Freigeber, dokumentiert in Verfahrensanweisung'
+    - Stichproben-Audit Abrechnung vs. Tour-/Dienstplan-Daten mind. quartalsweise, Protokoll ablegen
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+      - verhinderungspflege-§39
+      - kurzzeitpflege-§42
+      - entlastungsleistungen-§45b
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Profil weist keine Kassen-Abrechnung aus (nur private Zahler?). § 263 StGB greift zwar grundsätzlich auch
+      bei Privatabrechnung, aber das spezifische 'SOKO Pflege'-Risiko und das hier beschriebene IKS-Konzept zielen auf Kassenabrechnung.
+      Klären, ob Privatabrechnungs-Volumen ein vergleichbares IKS rechtfertigt.
+    next_steps:
+    - 'Im Onboarding nachfragen: Wird gegenüber Pflege-/Krankenkassen abgerechnet?'
+    - 'Falls nur Private: leichteres internes Kontrollsystem prüfen'

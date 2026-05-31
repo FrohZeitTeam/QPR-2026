@@ -1,0 +1,104 @@
+id: mpbetreibv-§6-beauftragte-mp-sicherheit
+titel: Beauftragte:r fuer Medizinproduktesicherheit (ab > 20 Beschaeftigten)
+kategorie: arzneimittel
+tags:
+- medizinprodukte
+- beauftragte
+- mpbetreibv
+- mp-sicherheit
+quelle:
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  paragraph: § 6
+  link: https://www.gesetze-im-internet.de/mpbetreibv/__6.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 6 (Beauftragte:r fuer Medizinproduktesicherheit; Schwelle und Aufgaben)
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 21
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: Ambulante Pflegedienste mit regelmaessig mehr als 20 Beschaeftigten, die Medizinprodukte anwenden, benennen
+    eine:n Beauftragte:n fuer Medizinprodukte- sicherheit. Diese Person ist zentrale Ansprechperson fuer Behoerden, Hersteller
+    und Mitarbeitende bei Sicherheitsthemen rund um Medizinprodukte (z.B. Ruecknahmeaktionen, Sicherheitsinformationen des
+    Herstellers, interne Vorkommnis-Auswertung). Name + Kontaktdaten muessen der zustaendigen Behoerde bekanntgegeben werden
+    und auf der Website / im Internet veroeffentlicht sein.
+  verantwortlich:
+  - inhaber
+  frequenz: einmalig
+  erste_faelligkeit: bei Ueberschreiten der Schwelle von 20 Beschaeftigten; bei Wechsel der Person erneut
+  nachweis:
+    typ: bestellungsurkunde
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MPDG § 92 (Bussgeldvorschriften) — Hoechstbetrag ohne Live-Verifikation nicht eingetragen
+abhaengigkeiten: {}
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, §-Nummerierung zu verifizieren — Aufgabenkontext nannte §
+    10, vermutete korrekte Norm § 6)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife
+  review. WICHTIG: Aufgabenkontext nannte § 10 MPBetreibV fuer die/den Beauftragte:n; nach derzeitigem Kenntnisstand ist das
+  § 6 MPBetreibV. Vor Atlas-Reife klaeren, ob die geltende MPBetreibV-Fassung (Stand 2026) eine andere Nummerierung verwendet.
+  Schwelle ">20 Beschaeftigte" ebenfalls zu verifizieren — koennte sich auf "in der Gesundheitseinrichtung taetige" Personen
+  beziehen, nicht nur direkt Beschaeftigte. Wenn die Schwelle fuer ambulante Dienste praktisch selten erreicht wird: trotzdem
+  im Atlas belassen, weil grosse Intensivpflege-Anbieter sie ueberschreiten.'
+inferenz:
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: MPBetreibV § 6 greift nur, wenn der Dienst Medizinprodukte selbst anwendet/betreibt. Ohne eigenen MP-Bestand
+      (reine Sani-Haus-Versorgung) ist keine Beauftragten-Bestellung erforderlich.
+    review_in_monaten: 12
+    next_steps:
+    - Bei Aufbau eines eigenen MP-Bestands (z.B. Beatmungsgeraete, Pumpen) Pflicht neu pruefen
+- wenn:
+    org.medizinprodukte_eigenbestand: true
+    groesse.max_beschaeftigte:
+      lte: 20
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Schwelle nach MPBetreibV § 6 liegt bei mehr als 20 Beschaeftigten. Bei <= 20 MA besteht keine Bestellpflicht,
+      auch wenn Medizinprodukte angewendet werden.
+    review_in_monaten: 6
+    next_steps:
+    - Bei Wachstum ueber 20 MA Bestellung vorbereiten (Person + Behoerden-/Website-Veroeffentlichung)
+- wenn:
+    org.medizinprodukte_eigenbestand: true
+    groesse.min_beschaeftigte:
+      gte: 21
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Ambulanter/Intensivpflege-Dienst mit eigenem MP-Bestand und mehr als 20 Beschaeftigten erfuellt alle Tatbestandsmerkmale
+      des MPBetreibV § 6: Bestellung Beauftragte:r MP-Sicherheit, Behoerden-Meldung und Veroeffentlichung Pflicht.'
+    next_steps:
+    - Geeignete Person bestimmen (Sachkunde MP)
+    - Bestellungsurkunde unterzeichnen
+    - Kontaktdaten an zustaendige Landesbehoerde melden
+    - Name + Kontakt auf Website veroeffentlichen

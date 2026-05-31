@@ -1,0 +1,122 @@
+id: pflege-wg-landesheimrecht-wtg
+titel: 'Pflege-WG: Anzeige- und Prüfpflichten nach Landesheimrecht (WTG, HmbWBG, PfleWoqG, WTPG u.a.)'
+kategorie: verwaltung
+tags:
+- pflege-wg
+- landesheimrecht
+- heimaufsicht
+- wtg
+- anzeigepflicht
+- sonderfaelle
+quelle:
+  gesetz: Landesheimgesetze der Bundesländer (z.B. WTG NRW, HmbWBG, BayPfleWoqG, WTPG BW); flankierend § 38a SGB XI und WBVG
+  paragraph: je Bundesland unterschiedlich — siehe recherche_notiz; in YAML bewusst leer, weil nicht wortlautlich verifiziert
+  link: https://www.biva.de/landesheimrechte/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: BIVA-Übersicht Landesheimrechte (Sekundärquelle als Einstieg); Primärquellen je Land im Notebook gelistet,
+    jedoch ohne Live-Verifikation
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-wg-§38a
+  - betreutes-wohnen
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: Anbieterverantwortete Pflege-Wohngemeinschaften sind in den meisten Bundesländern vor Aufnahme des Betriebs
+    bei der zuständigen Heimaufsicht/WTG-Behörde anzuzeigen und unterliegen einer behördlichen Regel- oder Anlassprüfung.
+    Selbstverantwortete/selbstorganisierte Pflege-WGs sind in vielen Ländern aus dem Anwendungsbereich des Landesheimrechts
+    ausgenommen oder unterliegen nur reduzierten Pflichten. Welche Variante vorliegt, entscheidet sich nach landesrechtlichen
+    Kriterien (u.a. Wahlfreiheit des Pflegedienstes, Trennung von Vermieter/Pflegedienst/Initiator, Bewohnergremium). Konkrete
+    §-Norm, Anzeigefrist, Prüffrequenz und Bußgeldrahmen sind je Bundesland individuell zu klären — diese Pflicht ist ein
+    Atlas-Platzhalter, der je Bundesland in Einzel-Pflichten (z.B. pflege-wg-wtg-nw-§24, pflege-wg-hmbwbg-§13, pflege-wg-baypflewoqg-art20)
+    zu konkretisieren ist.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Inbetriebnahme der Pflege-WG (Frist landesabhängig, typ. 2-3 Monate Vorlauf; wortlautlich je Land
+    zu prüfen)
+  nachweis:
+    typ: anzeige-bestaetigung-heimaufsicht-und-pruefberichte
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: OWi-Tatbestände in den jeweiligen Landesheimgesetzen (z.B. WTG NRW, HmbWBG, PfleWoqG, WTPG) — je Land separat
+    zu erfassen; Bußgeldrahmen variieren stark (vierstellig bis fünfstellig)
+  weitere_folgen:
+  - betriebsuntersagung
+  - entzug-betriebserlaubnis
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst als Sammel-/Platzhalter-Pflicht; Aufsplittung in Einzel-Pflichten je Bundesland ausstehend
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Heimrecht ist seit Föderalismusreform 2006 reine Ländersache, 16 Landesgesetze mit teils erheblich unterschiedlichen Regelungen
+  für Pflege-WGs. Kern-Unterscheidung „anbieterverantwortet" vs. „selbstverantwortet" entscheidet, ob das Landesheimrecht
+  überhaupt greift. Vermutete §-Normen (UNGEPRÜFT, nicht in YAML aufzunehmen): NRW §§ 24 ff. WTG, HH § 13 HmbWBG, BY Art.
+  2 Abs. 3 / Art. 20 PfleWoqG, BW § 4 / § 18 WTPG. § 38a SGB XI ist KEIN heimrechtlicher Anzeigetatbestand, sondern nur leistungsrechtlich
+  (Wohngruppenzuschlag). Vor Atlas-Reife review unbedingt: (1) je Bundesland eigene YAML mit konkreter §-Nummer, Frist, Frequenz,
+  Bußgeld; (2) Wortlaut „selbstverantwortet" je Land; (3) Verhältnis zur MD-QPR-Prüfung (Doppelprüfung). Verwandte Pflicht-IDs
+  (geplant): pflege-wg-wtg-nw, pflege-wg-hmbwbg, pflege-wg-baypflewoqg, pflege-wg-wtpg-bw.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Pflege-WGs nach § 38a SGB XI fallen in den meisten Bundesländern unter das Landesheimrecht (WTG/HmbWBG/PfleWoqG/WTPG
+      u.a.) mit Anzeige- und Prüfpflichten bei der Heimaufsicht. Ob es sich konkret um eine anbieterverantwortete (= heimrechtspflichtig)
+      oder selbstverantwortete (= meist ausgenommen) WG handelt, lässt sich aus dem Profil nicht eindeutig ableiten — daher
+      'vermutlich-erforderlich', bis das landesspezifische Sub-Pflichtenset (NRW, HH, BY, BW etc.) konkretisiert ist.
+    next_steps:
+    - Klären, ob die Pflege-WG anbieter- oder selbstverantwortet organisiert ist (Wahlfreiheit des Pflegedienstes, Trennung
+      Vermieter/Pflegedienst/Initiator, Bewohnergremium).
+    - Bundeslandspezifische Anzeige bei zuständiger Heimaufsicht/WTG-Behörde vor Inbetriebnahme prüfen (typ. 2-3 Monate Vorlauf).
+    - 'Sobald Sub-Pflichten je Bundesland (z.B. pflege-wg-wtg-nw, pflege-wg-hmbwbg) im Atlas vorliegen: diese Sammel-Pflicht
+      durch die konkrete Landes-Pflicht ersetzen.'
+    review_in_monaten: 3
+- wenn:
+    branche:
+      not_in:
+      - pflege-wg-§38a
+      - betreutes-wohnen
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne Setting Pflege-WG (§ 38a SGB XI) oder betreutes Wohnen greift das Landesheimrecht für anbieterverantwortete
+      Wohngemeinschaften nicht. Klassische ambulante Touren-, Tagespflege- oder stationäre Settings haben eigene heimrechtliche
+      Pflichten (stationär) bzw. keine WG-spezifische Anzeigepflicht (ambulant).
+    review_in_monaten: 24
+- wenn:
+    branche:
+      in:
+      - betreutes-wohnen
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Betreutes Wohnen fällt je nach Landesheimrecht und konkreter Ausgestaltung (Service-Wohnen vs. Pflege-betreute
+      Wohnform mit Pflichtleistungspaket) unterschiedlich unter das WTG/HmbWBG/PfleWoqG. Profil enthält keine Felder zur Differenzierung
+      'reines Service-Wohnen' vs. 'pflegerisch betreute Wohnform' — daher Einzelfallprüfung pro Bundesland erforderlich. Profil
+      braucht zusätzliches Feld z.B. 'org.betreutes_wohnen_typ' (service vs. pflege-betreut) für trennscharfe Inferenz.
+    next_steps:
+    - 'Vocabulary um Feld ''org.betreutes_wohnen_typ'' erweitern (Werte: service-wohnen, pflege-betreut-mit-pflichtpaket,
+      gemischt).'
+    - Bundeslandspezifische Heimaufsicht kontaktieren und Anwendbarkeit des Landesheimrechts klären.

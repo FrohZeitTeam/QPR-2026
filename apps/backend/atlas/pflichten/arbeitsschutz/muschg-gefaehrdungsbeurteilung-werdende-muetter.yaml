@@ -1,0 +1,130 @@
+id: muschg-gefaehrdungsbeurteilung-werdende-muetter
+titel: Spezielle Gefährdungsbeurteilung für werdende und stillende Mütter
+kategorie: arbeitsschutz
+tags:
+- mutterschutz
+- gefaehrdungsbeurteilung
+- schwangerschaft
+- stillzeit
+- infektionsrisiko
+- cmv
+- hepatitis
+quelle:
+  gesetz: Mutterschutzgesetz (MuSchG)
+  paragraph: § 10
+  link: https://www.gesetze-im-internet.de/muschg_2018/__10.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 10 Abs. 1–3 (Beurteilung der Arbeitsbedingungen); ergänzend § 14 (Dokumentation/Information)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: dokumentation
+  beschreibung: Der Pflegedienst muss für jede Tätigkeit vorab beurteilen, ob und wie sie eine schwangere oder stillende Mitarbeiterin
+    gefährden könnte (allgemeine, tätigkeitsbezogene Beurteilung). Sobald eine Mitarbeiterin ihre Schwangerschaft oder Stillzeit
+    mitteilt, ist unverzüglich eine konkrete, individuelle Gefährdungsbeurteilung für ihren Arbeitsplatz durchzuführen, das
+    Ergebnis schriftlich zu dokumentieren und der Mitarbeiterin mitzuteilen. In der direkten Pflege führt das wegen Infektionsrisiken
+    (z. B. CMV, Hepatitis B/C, unklare Infektionslage bei Patienten) regelmäßig zu Umsetzung, Schutzmaßnahmen oder einem (teilweisen)
+    betrieblichen Beschäftigungsverbot nach § 11 MuSchG.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme jeder Tätigkeit (allgemeine Beurteilung); unverzüglich nach Mitteilung der Schwangerschaft
+    oder Stillzeit (individuelle Beurteilung)
+  nachweis:
+    typ: gefaehrdungsbeurteilung-dokument
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 30000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MuSchG § 32 (Bußgeldvorschriften); Aufsicht durch zuständige Arbeitsschutzbehörde (Gewerbeaufsicht / Amt
+    für Arbeitsschutz)
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  § 10 MuSchG kennt zwei Stufen (tätigkeitsbezogene Vorab-Beurteilung + individuelle Beurteilung nach Schwangerschaftsmeldung)
+  — beide in dieser Pflicht zusammengefasst, ggf. später splitten. Dokumentations-/Informationspflicht aus § 14 MuSchG ist
+  eingebettet. Bußgeldobergrenze 30.000 € aus § 32 MuSchG; exakte Tatbestands-Nummer noch zu verifizieren. Faktisches Tätigkeitsverbot
+  in der direkten Pflege folgt aus § 11 MuSchG (Infektionsgefährdung CMV/HBV/HCV) und ist Rechtsfolge, nicht Pflichtinhalt.
+  Aufbewahrungsfrist der Doku ist im MuSchG nicht beziffert (daher null). Bundesrecht — gilt in allen Bundesländern.
+inferenz:
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-selbstständige Pflegekraft ohne Beschäftigte: MuSchG § 10 setzt Arbeitgeber-Arbeitnehmerinnen-Verhältnis
+      voraus. Greift erst, sobald die erste Mitarbeiterin eingestellt wird.'
+    next_steps:
+    - Bei erster Einstellung einer weiblichen Mitarbeiterin allgemeine, tätigkeitsbezogene Gefährdungsbeurteilung erstellen
+    review_in_monaten: 12
+- wenn:
+    org.schwangere_beschaeftigte: true
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Aktuell schwangere/stillende Mitarbeiterin im Pflegedienst — § 10 MuSchG verlangt unverzüglich eine individuelle,
+      dokumentierte Gefährdungsbeurteilung. In der direkten Pflege regelmäßig Infektionsrisiko (CMV, HBV/HCV) mit Folge betriebliches
+      Beschäftigungsverbot nach § 11 MuSchG.
+    next_steps:
+    - Individuelle Gefährdungsbeurteilung für betroffene Mitarbeiterin sofort erstellen und schriftlich dokumentieren
+    - Ergebnis der Mitarbeiterin mitteilen (§ 14 MuSchG)
+    - Schutzmaßnahmen/Umsetzung/teilweises Beschäftigungsverbot prüfen (§ 11 MuSchG)
+    - Meldung an zuständige Arbeitsschutzbehörde (Gewerbeaufsicht) prüfen
+    review_in_monaten: 1
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Pflegedienst mit Beschäftigten: § 10 Abs. 1 MuSchG verlangt eine allgemeine, tätigkeitsbezogene Vorab-Gefährdungsbeurteilung
+      für alle Tätigkeiten unabhängig davon, ob aktuell eine schwangere Mitarbeiterin beschäftigt ist. Diese Vorab-Beurteilung
+      muss vorliegen, bevor eine Schwangerschaft gemeldet wird, damit dann nur noch die individuelle Konkretisierung erfolgt.'
+    next_steps:
+    - Allgemeine tätigkeitsbezogene Gefährdungsbeurteilung für alle Pflegetätigkeiten erstellen (Vorlage einsetzen)
+    - Beurteilung schriftlich dokumentieren und für Aufsichtsbehörde bereithalten
+    - Aktualisieren bei wesentlichen Änderungen der Tätigkeiten/Arbeitsplätze
+    review_in_monaten: 24

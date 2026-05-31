@@ -1,0 +1,127 @@
+id: beatmung-notfallplan-stromausfall
+titel: Individueller Notfall- und Eskalationsplan bei außerklinischer Beatmung (Strom-/Geräteausfall, Trachealkanülen-Notfall)
+kategorie: qualitaetsmanagement
+tags:
+- intensivpflege
+- beatmung
+- notfallmanagement
+- medizinprodukte
+- trachealkanuele
+- stromausfall
+- aki-rl
+quelle:
+  gesetz: Richtlinie des G-BA zur Verordnung von außerklinischer Intensivpflege (AKI-RL) i.V.m. Medizinprodukte-Betreiberverordnung
+    (MPBetreibV)
+  paragraph: AKI-RL (Anforderungen an Leistungserbringer / Versorgungskonzept) i.V.m. § 4 MPBetreibV
+  link: https://www.g-ba.de/richtlinien/121/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'AKI-RL: Abschnitt Anforderungen an die Leistungserbringung / Versorgungskonzept; MPBetreibV: § 4
+    betriebssichere Anwendung. Exakte §-Zuordnung vor Freigabe verifizieren.'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - intensivpflege-ambulant
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: konzept
+  beschreibung: 'Für jede beatmete Klientin / jeden beatmeten Klienten muss ein schriftlicher, individueller Notfall- und
+    Eskalationsplan vorliegen. Er beschreibt konkret: Verhalten bei Stromausfall (Akku-Laufzeit Beatmungsgerät, manuelle Beatmung,
+    Notruf-Kette), Verhalten bei Geräteausfall (Umschalten auf Ersatz-Beatmungsgerät, Beatmungsbeutel mit PEEP-Ventil), Verhalten
+    bei Trachealkanülen-Notfall (Dislokation, Verlegung, Cuff-Defekt — Wechsel-Set bettnah, Rückfall-Algorithmus), Sauerstoff-Reserve
+    (Vorhaltung und Wechsel-Intervalle), Erreichbarkeit von Hausarzt / Intensivarzt / Klinik / Rettungsdienst (mit Stichwort
+    „beatmeter Patient"), sowie die Meldung an den Energieversorger / Netzbetreiber als lebenserhaltend versorgte Person zur
+    Priorisierung bei Netzstörungen. Der Plan wird mit Angehörigen und allen einsatznahen Pflegekräften besprochen, ist am
+    Einsatzort sofort greifbar, wird bei jeder relevanten Veränderung (Geräte-/Kanülenwechsel, Umzug, Versorgerwechsel) aktualisiert
+    und vom MD im Rahmen der Qualitätsprüfung eingesehen.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der Versorgung; Aktualisierung anlassbezogen (Geräte-/Kanülenwechsel, Umzug, Wechsel Energieversorger)
+    sowie im Rahmen der internen Wiedervorlage
+  nachweis:
+    typ: individueller-notfallplan-pro-patient
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MPBetreibV § 13 i.V.m. MPDG § 92 (OWi-Tatbestände bei Verstoß gegen betriebssichere Anwendung von Medizinprodukten);
+    zusätzlich vertragsrechtliche Folgen aus Versorgungsvertrag nach SGB V / AKI-RL — exakte Bußgeldhöhe vor Freigabe manuell
+    zuordnen
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+md_qpr_aspekt:
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst auf Basis AKI-RL + MPBetreibV; §-Zuordnungen und Bußgeldhöhe als offene Fragen markiert
+  bearbeiter: claude-opus-4-7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Hauptpunkte: (1) AKI-RL hat HKP-RL für außerklinische Intensivpflege abgelöst — exakter Abschnitt für „individuelles Notfallmanagement"
+  vor Review prüfen. (2) MPBetreibV § 4 begründet betriebssichere Anwendung, daraus abgeleitet Pflicht zu funktionsbereitem
+  Ersatzgerät bei lebenserhaltender Beatmung — Wortlaut zur Ersatzgerät-Vorhaltung ist nicht in fixer Zahl normiert, sondern
+  Stand der Technik. (3) Energieversorger-Meldung ist gelebte MD-Prüfpraxis, in den Primärquellen aber nicht wortlautlich
+  als Pflicht — daher als Bestandteil des Notfallkonzepts (Verkehrssicherungspflicht), nicht als eigenständige §-Pflicht ausgewiesen.
+  (4) QB-Codes der MD-QPR-AKI vor Atlas-Freigabe ergänzen.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Außerklinische Intensivpflege mit Beatmung erfordert 24/7-Versorgung durch Fachpersonal — solo-selbstständig
+      faktisch nicht leistbar. Pflicht erst relevant, sobald Personal aufgebaut und ein beatmeter Klient versorgt wird.
+    review_in_monaten: 6
+    next_steps:
+    - 'Bei Aufnahme erste:r beatmete:r Klient:in: Pflicht aktivieren und individuellen Notfallplan vor Versorgungsbeginn erstellen'
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Dienst erbringt außerklinische Intensivpflege mit SGB-V-HKP — AKI-RL i.V.m. MPBetreibV §4 verlangt für jeden
+      beatmeten Klienten einen individuellen, schriftlichen Notfall- und Eskalationsplan (Strom-/Geräteausfall, Trachealkanülen-Notfall,
+      O2-Reserve, Erreichbarkeiten, Energieversorger-Meldung) vor Versorgungsbeginn.
+    review_in_monaten: 12
+    next_steps:
+    - Vorlage individueller Notfallplan pro Patient erstellen
+    - Akku-Laufzeiten + Ersatzgerät-Vorhaltung dokumentieren
+    - Energieversorger-Meldung als lebenserhaltend versorgte Person veranlassen
+    - Plan mit Angehörigen und einsatznahen Pflegekräften besprechen und am Einsatzort hinterlegen
+- wenn:
+    branche:
+      not_in:
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht greift ausschließlich für außerklinische Intensivpflege / Beatmungs-WGs nach §38a. Reine SGB-XI-Grundpflege,
+      Tagespflege, Kurzzeit-/Hospiz-Settings ohne invasive Beatmung sind nicht adressiert.
+    review_in_monaten: 24
+    next_steps:
+    - Bei zukünftiger Erweiterung um Intensivpflege-Versorgung Pflicht neu bewerten

@@ -1,0 +1,101 @@
+id: dsgvo-tom-art32
+titel: TOM-Konzept und Umsetzung nach DSGVO Art. 32 (mobile Pflegekraft-Geraete)
+kategorie: datenschutz
+tags:
+- dsgvo
+- tom
+- mobile-geraete
+- verschluesselung
+- gesundheitsdaten
+quelle:
+  gesetz: Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, DSGVO)
+  paragraph: Art. 32
+  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Kapitel IV Abschnitt 2 Art. 32 (Sicherheit der Verarbeitung), Abs. 1 lit. a-d und Abs. 2
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - private-zahler
+pflicht:
+  art: konzept
+  beschreibung: 'Jeder ambulante Pflegedienst muss als Verantwortlicher geeignete technische und organisatorische Massnahmen
+    (TOM) umsetzen, um die Sicherheit der verarbeiteten personenbezogenen Daten zu gewaehrleisten — gerade weil Pflegedienste
+    Gesundheitsdaten (besondere Kategorie nach Art. 9 DSGVO) verarbeiten. Konkret im Pflege-Alltag: Vollverschluesselung der
+    Tablets und Smartphones der Pflegekraefte (Geraeteebene), starke Zugangs- und Zugriffskontrolle in der Pflegesoftware
+    (individuelle Logins, Rollen, automatische Sperre), gesicherte Datenuebertragung, regelmaessige Backups mit Wiederherstellungstest,
+    Pseudonymisierung wo moeglich, dokumentierte Mitarbeiter-Schulungen zum Umgang mit Daten im Haushalt der Pflegebeduerftigen
+    sowie ein schriftliches TOM-Konzept, das alle Massnahmen beschreibt und bei Aufsichts-Anfragen vorgelegt werden kann (Rechenschaftspflicht
+    Art. 5 Abs. 2 DSGVO). Die Wirksamkeit der Massnahmen ist regelmaessig und bei wesentlichen Aenderungen der Verarbeitung
+    zu ueberpruefen.'
+  verantwortlich:
+  - inhaber
+  - datenschutzbeauftragte
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der Datenverarbeitung; spaetestens vor Inbetriebnahme mobiler Endgeraete
+  nachweis:
+    typ: tom-konzept-dokument
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a (bis 10 Mio EUR oder 2 Prozent des weltweiten Jahresumsatzes — der jeweils
+    hoehere Betrag)
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst via qm-research-agent (Claude Opus 4.7, ohne Web-Tools)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife
+  review. Art. 32 DSGVO ist eine Generalklausel ohne enumerierte Einzelpflichten; die im Beschreibungstext genannten Massnahmen
+  (Verschluesselung, Pseudonymisierung, Backup) sind vom Gesetz nur als Beispiele („unter anderem gegebenenfalls") benannt
+  — sie werden nach herrschender Aufsichtsbehoerden-Auffassung (BfDI, DSK, SDM) bei Gesundheitsdatenverarbeitung als faktisch
+  erforderlich angesehen. Konkrete Frequenz fuer TOM-Ueberpruefung ist nicht wortlautlich; bei Atlas-Reife pruefen, ob nachgelagerte
+  Aufsichts-Leitlinie eine Frequenz vorgibt (sonst bei `anlassbezogen` bleiben). Verwandte Pflichten zur Verlinkung sobald
+  angelegt: dsgvo-datenpanne-art33, dsgvo-betroffenenbenachr-art34, dsgvo-vvt-art30, dsgvo-dsfa-art35, bdsg-dsb-§38, art28-avv-pruefung.
+  Aufbewahrungsfrist TOM-Konzept gesetzlich nicht festgelegt — praktisch fuer Dauer der Verarbeitung + Rechenschaftspflicht-Nachweisbarkeit.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: DSGVO Art. 32 greift fuer jeden Verantwortlichen, der personenbezogene Daten verarbeitet — ambulante Pflegedienste
+      verarbeiten zwingend Gesundheitsdaten (Art. 9 DSGVO) und brauchen daher ein dokumentiertes TOM-Konzept. Keine Bagatell-/Schwellenwert-Ausnahme.
+    next_steps:
+    - TOM-Konzept als PDF erstellen (Verschluesselung mobiler Geraete, Zugriffskontrolle Pflegesoftware, Backup-Konzept, Schulungsnachweise)
+    - Geraeteverschluesselung auf allen Tablets/Smartphones der Pflegekraefte aktivieren und dokumentieren
+    - Wirksamkeitspruefung der TOM mindestens jaehrlich + bei Aenderungen (z.B. Software-Wechsel) terminieren
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    org.cloud_pflegesoftware: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Bei Cloud-Pflegesoftware verschaerft sich die TOM-Pflicht: zusaetzlich Transportverschluesselung, Auftragsverarbeitungs-Kontrolle
+      und Wiederherstellbarkeit dokumentieren. TOM-Konzept muss Cloud-spezifische Risiken explizit adressieren.'
+    next_steps:
+    - TOM-Konzept um Cloud-Abschnitt erweitern (TLS, Rechenzentrums-Standort, Verfuegbarkeit)
+    - AV-Vertrag mit Cloud-Anbieter pruefen und TOM-Anlage des Anbieters in eigenes Konzept einbinden
+    - Restore-Test der Cloud-Backups mindestens jaehrlich durchfuehren und dokumentieren

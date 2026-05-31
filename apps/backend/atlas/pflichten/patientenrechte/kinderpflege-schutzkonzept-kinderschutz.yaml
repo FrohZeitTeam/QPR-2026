@@ -1,0 +1,135 @@
+id: kinderpflege-schutzkonzept-kinderschutz
+titel: Schutzkonzept gegen Kindeswohlgefährdung bei pflegerischer Betreuung Minderjähriger
+kategorie: patientenrechte
+tags:
+- kinderschutz
+- kindeswohl
+- sonderfaelle
+- kinderkrankenpflege
+- kinderintensivpflege
+- insofa
+- selbstverpflichtung
+quelle:
+  gesetz: Sozialgesetzbuch Achtes Buch — Kinder- und Jugendhilfe (SGB VIII), § 8a (analog) i. V. m. § 8b (Anspruch auf Beratung
+    durch insoweit erfahrene Fachkraft)
+  paragraph: § 8a SGB VIII (analog), § 8b SGB VIII
+  link: https://www.gesetze-im-internet.de/sgb_8/__8a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 8a Abs. 1–4 SGB VIII (Schutzauftrag, Vereinbarung mit Trägern), § 8b Abs. 1 SGB VIII (Beratungsanspruch
+    durch insoweit erfahrene Fachkraft)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-xi
+  - private-zahler
+pflicht:
+  art: konzept
+  beschreibung: 'Pflegedienste, die Minderjährige (vor allem in der häuslichen Kinderkrankenpflege oder Kinderintensivpflege)
+    pflegerisch betreuen, sollen ein schriftliches Schutzkonzept gegen Kindeswohlgefährdung vorhalten: Risikoanalyse pro Versorgungssetting,
+    Verhaltenskodex für Mitarbeitende, klares Verfahren bei Verdacht (Wer? Was? In welcher Reihenfolge? Wann Jugendamt? Wann
+    Polizei?), Beschwerde- und Meldewege für Kind, Eltern und Mitarbeitende, Anbindung an eine insoweit erfahrene Fachkraft
+    (insoFa) — über das Jugendamt (Beratungsanspruch nach § 8b SGB VIII) oder einen freien Träger. Direkte Geltung von § 8a
+    SGB VIII besteht nur bei SGB-VIII-Trägerschaft; für reine SGB-V/SGB-XI-Pflegedienste ist die Pflicht in der Regel eine
+    Selbstverpflichtung bzw. ergibt sich mittelbar aus der Garantenstellung, Berufspflicht und zunehmend aus Versorgungs-
+    und Rahmenverträgen.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der Versorgung eines minderjährigen Patienten; Überprüfung anlassbezogen (z. B. Vorfall,
+    neue Empfehlung, Vertragsänderung) — jährliche Aktualisierung ist Best Practice, aber nicht gesetzlich fixiert
+  nachweis:
+    typ: schutzkonzept-dokument-mit-verfahrensanweisung-und-insofa-kontaktnachweis
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: 'Keine Bußgeldnorm in § 8a SGB VIII selbst. Mittelbare Folgen bei Unterlassen + Schaden: Strafrecht (z.
+    B. §§ 223, 225, 13 StGB — Garantenstellung), zivilrechtliche Haftung, Kündigung des Versorgungsvertrags nach SGB V § 132a
+    / SGB XI § 74 möglich.'
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Welle sonderfaelle); § 8a SGB VIII analog / Selbstverpflichtung, insoFa-Anbindung über § 8b
+    SGB VIII; Pflichtcharakter und Sanktionsweg bewusst zurückhaltend formuliert, da direkte Geltung für SGB-V/XI-Pflegedienste
+    umstritten
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: true
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kernfrage: Adressatenkreis § 8a SGB VIII ist auf SGB-VIII-Träger beschränkt; ambulante Pflege SGB V/XI fällt nicht direkt
+  darunter — daher „analog / Selbstverpflichtung". Bei Mischträgerschaft (z. B. Eingliederungshilfe-Anteile, Pflege-WG mit
+  Jugendhilfe-Bezug) kann direkte Pflicht entstehen — dann ggf. eigene YAML. Prüfen: (1) aktuelle Bundesrahmenempfehlung HKP
+  / Rahmenverträge SGB V § 132a Kinderkrankenpflege auf Schutzkonzept-Klauseln, (2) landesrechtliche Heim-/WTG-Pflichten in
+  NW, BY, BW, (3) § 72a SGB VIII / erweitertes Führungszeugnis-Pflicht für Mitarbeitende mit Kindkontakt — eigene Pflicht-YAML
+  sinnvoll? (4) UBSKM/BMFSFJ-Empfehlungen. Kategorie patientenrechte vergeben gemäß Atlas-Vorgabe; inhaltlich Überschneidung
+  mit strafrechtsrisiko und personalqualifikation. md_qpr_aspekt leer gelassen — MD-QPR-Katalog adressiert primär Erwachsenenpflege,
+  Kinderschutz-spezifischer Aspekt nicht eindeutig zuordenbar.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Intensivpflege-ambulant und Pflege-WGs nach §38a versorgen typischerweise auch minderjährige Patient:innen
+      (insbesondere Kinderintensivpflege). Schutzkonzept gegen Kindeswohlgefährdung mit insoFa-Anbindung (§8b SGB VIII) ist
+      hier als Selbstverpflichtung und mittelbare Pflicht aus Garantenstellung sowie zunehmenden Rahmenvertrags-Klauseln (SGB
+      V §132a Kinderkrankenpflege) zu führen.
+    review_in_monaten: 12
+    next_steps:
+    - Risikoanalyse pro Versorgungssetting erstellen
+    - Verhaltenskodex für Mitarbeitende verschriftlichen
+    - Verfahrensanweisung bei Verdacht (Jugendamt/Polizei-Eskalation) festlegen
+    - insoFa-Kontakt über Jugendamt (§8b SGB VIII) oder freien Träger sichern und dokumentieren
+    - Beschwerde- und Meldewege für Kind, Eltern und Mitarbeitende einrichten
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: 'Ambulante Pflege mit HKP-Leistung (SGB V) versorgt potenziell auch Kinderkrankenpflege-Fälle. Ob tatsächlich
+      Minderjährige betreut werden, ist nicht direkt aus dem Vocabulary ableitbar - daher ''vermutlich-erforderlich'' mit
+      Klärung: bei Versorgung Minderjähriger ist Schutzkonzept als Selbstverpflichtung anzulegen, da §8a SGB VIII analog wirkt.'
+    review_in_monaten: 6
+    next_steps:
+    - 'Klären: Werden aktuell oder geplant Minderjährige versorgt?'
+    - 'Falls ja: Schutzkonzept aufsetzen und insoFa-Kontakt etablieren'
+    - 'Falls nein: als anlassbezogen-spaeter führen, Trigger ''erste minderjährige Versorgung'' definieren'
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht ist branchen-spezifisch auf ambulante Pflege, Kinderintensivpflege und Pflege-WGs zugeschnitten (Geltungsbereich
+      der Pflicht). Stationäre Pflege, Hospiz, betreutes Wohnen für Erwachsene etc. fallen nicht unter den Adressatenkreis
+      dieser konkreten Pflicht.

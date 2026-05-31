@@ -1,0 +1,134 @@
+id: mpbetreibv-stk-mtk-§11
+titel: Sicherheits- und messtechnische Kontrollen (STK/MTK) an Medizinprodukten
+kategorie: md-qpr
+tags:
+- medizinprodukte
+- stk
+- mtk
+- mpbetreibv
+- blutdruckmessgeraet
+- wartung
+quelle:
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  paragraph: §§ 11, 14 sowie Anlagen 1 und 2
+  link: https://www.gesetze-im-internet.de/mpbetreibv/__11.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: '§ 11 (STK, Anlage 1) und § 14 (MTK, Anlage 2 — z.B. Blutdruckmessgeräte: Frist 2 Jahre)'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: pruefung
+  beschreibung: 'Wer Medizinprodukte betreibt, muss diese nach den Vorgaben der MPBetreibV regelmäßig prüfen lassen. Zwei
+    Regime: (1) Sicherheitstechnische Kontrollen (STK) für aktive Medizinprodukte aus Anlage 1 — typisch im Pflegedienst:
+    Absauggeräte, Sauerstoffkonzentratoren, Infusionspumpen, Beatmungsgeräte, Defibrillatoren. (2) Messtechnische Kontrollen
+    (MTK) für messende Medizinprodukte aus Anlage 2 — auch nicht-aktive Geräte! Klassiker im Pflegedienst: Blutdruckmessgeräte
+    (Frist 2 Jahre laut Anlage 2). Durchführung nur durch befähigte/sachkundige Personen (Medizintechnik-Firma oder eichtechnische
+    Behörde für MTK). Ergebnisse müssen ins Medizinproduktebuch eingetragen werden; bei MTK zusätzlich Plakette/Aufkleber
+    mit nächstem Fälligkeitstermin am Gerät. Wer die Frist verpasst, darf das Gerät nicht weiterbetreiben.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: alle-2-jahre
+  erste_faelligkeit: Frist je Gerät individuell — bei MTK Blutdruckmessgeräten alle 2 Jahre ab letzter Kontrolle bzw. ab Inbetriebnahme;
+    STK-Fristen nach Anlage 1 oder Herstellerangabe.
+  nachweis:
+    typ: pruef-protokoll-medizinproduktebuch
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Medizinprodukterecht-Durchführungsgesetz (MPDG) §§ 92 ff. — Bußgeldrahmen vor Übernahme manuell prüfen
+  weitere_folgen:
+  - betriebsuntersagung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: 'initial erfasst (Welle: Inventar-Achse rechtsquellen, Quelle MPBetreibV §§ 11, 14)'
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtige Punkte für menschlichen Review: (a) exakte Bußgeldobergrenze nach MPDG § 92 (vermutet bis 30.000 EUR, NICHT im
+  YAML behauptet); (b) Aufbewahrungsfrist für STK-/MTK-Protokolle (vermutet bis zur nächsten Kontrolle, mindestens 5 Jahre
+  — bitte gegen § 11 Abs. 4 MPBetreibV im aktuellen Wortlaut prüfen); (c) Anlage 2 enthält weitere MTK-pflichtige Geräteklassen
+  (Tonometer, Audiometer, Diagnostikwaagen) — für ambulanten Standard-Pflegedienst untypisch, daher nicht in beschreibung
+  aufgenommen; (d) Abgrenzung zu RiliBÄK (POCT/Blutzucker) explizit nicht Teil dieser Pflicht — eigene Pflicht-YAML nötig;
+  (e) STK und MTK strukturell zwei getrennte Pflichtenkreise — bewusst hier als kombinierte Atlas-Pflicht erfasst, da Pflegedienste
+  sie typischerweise als ein Wartungsregime über einen Medizintechnik-Dienstleister bündeln. Bei Bedarf später in mpbetreibv-stk-§11
+  und mpbetreibv-mtk-§14 splitten.'
+inferenz:
+- wenn:
+    org.medizinprodukte_eigenbestand: true
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Dienst hält eigene Medizinprodukte vor (z.B. Blutdruckmessgeräte, Absauggeräte, Infusionspumpen, Sauerstoffkonzentratoren).
+      MPBetreibV §§ 11, 14 verpflichten den Betreiber zu STK (Anlage 1) und MTK (Anlage 2, z.B. RR-Geräte alle 2 Jahre). Ohne
+      fristgerechte Kontrolle Betriebsverbot des Geräts und Bußgeld nach MPDG.
+    next_steps:
+    - Geräteinventar (Medizinproduktebuch) aufnehmen
+    - Wartungsvertrag mit Medizintechnik-Dienstleister abschließen (STK/MTK)
+    - MTK-Fristen (z.B. Blutdruckmessgeräte alle 2 Jahre) im Kalender hinterlegen
+    - Plakettenkontrolle an jedem Gerät dokumentieren
+    review_in_monaten: 12
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    branche:
+      in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Ambulanter Dienst ohne eigenen Medizinprodukte-Bestand: STK/MTK liegt beim Sanitätshaus/Hersteller. Wird
+      relevant, sobald der Dienst auch nur ein eigenes Blutdruckmessgerät oder einen Defibrillator vorhält — das ist in der
+      Praxis fast unvermeidlich. Daher anlassbezogen vormerken statt komplett ausschließen.'
+    next_steps:
+    - Bei Anschaffung des ersten eigenen Medizinprodukts Pflicht aktivieren
+    - Auch geliehene Geräte aus eigenem Pool prüfen
+    review_in_monaten: 12
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    branche:
+      in:
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Stationäre/teilstationäre Settings und Intensivpflege betreiben in der Praxis nahezu immer eigene Medizinprodukte
+      (Blutdruckmessgeräte, Absauggeräte, Pflegebetten mit Wiegefunktion, AED). Die Angabe 'kein Eigenbestand' ist hier untypisch
+      und sollte verifiziert werden, bevor die Pflicht als nicht-erforderlich eingestuft wird.
+    next_steps:
+    - Geräteinventar im Standort überprüfen — sind wirklich keine eigenen Medizinprodukte vorhanden?
+    - 'Falls doch vorhanden: org.medizinprodukte_eigenbestand auf true setzen'
+    review_in_monaten: 6

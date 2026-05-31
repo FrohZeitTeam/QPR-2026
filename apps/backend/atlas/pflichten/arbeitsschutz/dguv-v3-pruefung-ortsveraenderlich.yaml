@@ -1,0 +1,137 @@
+id: dguv-v3-pruefung-ortsveraenderlich
+titel: Wiederkehrende Prüfung ortsveränderlicher elektrischer Betriebsmittel (DGUV V3)
+kategorie: arbeitsschutz
+tags:
+- dguv
+- elektrosicherheit
+- betriebsmittelpruefung
+- betrsichv
+quelle:
+  gesetz: DGUV Vorschrift 3 „Elektrische Anlagen und Betriebsmittel"
+  paragraph: § 5
+  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/9/dguv-vorschrift-3-elektrische-anlagen-und-betriebsmittel
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 5 „Prüfungen" inkl. Durchführungsanweisung; ergänzend DGUV Information 203-071 Tab. 1B
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: pruefung
+  beschreibung: 'Alle ortsveränderlichen elektrischen Betriebsmittel im Pflegedienst (Bürogeräte wie PCs, Drucker, Monitore,
+    Telefonladegeräte, Akku-Ladegeräte, Verlängerungskabel, Steckerleisten, mobile Pflegehilfsmittel mit Netzbetrieb) müssen
+    in regelmäßigen Abständen durch eine Elektrofachkraft oder eine elektrotechnisch unterwiesene Person mit geeigneter Mess-
+    und Prüftechnik geprüft werden. Richtwert nach DGUV Information 203-071: 6 Monate bis 24 Monate je nach Beanspruchung;
+    Büro-/Verwaltungsumfeld typischerweise bis zu 24 Monate, höher beanspruchte Geräte (z.B. mobile Geräte im Patienteneinsatz)
+    deutlich kürzer. Über jede Prüfung ist ein Prüfprotokoll (Prüfbuch) zu führen; die Geräte werden in der Praxis mit einer
+    Prüfplakette mit nächstem Prüftermin gekennzeichnet.'
+  verantwortlich:
+  - inhaber
+  - sicherheitsbeauftragte
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor erstmaliger Inbetriebnahme; danach in Intervallen gemäß Gefährdungsbeurteilung (Richtwert DGUV Information
+    203-071 Tab. 1B)
+  nachweis:
+    typ: pruefprotokoll-betriebsmittel
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 209 SGB VII (Bußgeldvorschriften zu Unfallverhütungsvorschriften); ergänzend BetrSichV § 22 (Ordnungswidrigkeiten)
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-Recall ohne Live-Web-Tools, Frequenz/Bußgeld offen)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Frequenz im YAML als anlassbezogen markiert, weil DGUV V3 § 5 selbst keine wortlautliche Frequenz nennt; konkrete Richtwerte
+  (6 Monate bis 24 Monate) stehen in der Durchführungsanweisung sowie in DGUV Information 203-071 Tab. 1B und müssen pro Gerätegruppe
+  per Gefährdungsbeurteilung festgelegt werden. Sanktion: DGUV-UVV ist über § 209 SGB VII bußgeldbewehrt — konkrete Höhe nicht
+  im Speicher belegt, daher null. BetrSichV § 14 ergänzt die Pflicht zur Aufzeichnung. Aufbewahrungsfrist Prüfprotokoll nicht
+  wortlautlich belegt → null. Plakette ist Stand-der-Technik-Praxis, keine wortlautliche Pflicht.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    org.eigene_geschaeftsraeume: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald ein Pflegedienst eigene Geschaeftsraeume betreibt, existieren faktisch immer ortsveraenderliche elektrische
+      Betriebsmittel (PCs, Drucker, Monitore, Telefonladegeraete, Verlaengerungskabel, Steckerleisten). Damit greift DGUV
+      V3 § 5 i.V.m. DGUV Information 203-071 Tab. 1B (Pruefintervall 6 bis 24 Monate je nach Beanspruchung). Pruefung durch
+      Elektrofachkraft oder elektrotechnisch unterwiesene Person ist verpflichtend, Pruefprotokoll ist zu fuehren.
+    next_steps:
+    - Inventarliste aller ortsveraenderlichen Elektrogeraete erstellen (Buero + Pflege-Hilfsmittel)
+    - Gefaehrdungsbeurteilung zur Festlegung der Pruefintervalle je Geraetegruppe
+    - Elektrofachkraft (intern oder extern, oft ueber BGW-Netzwerk) beauftragen
+    - Pruefprotokoll-Vorlage und Plakettensystem etablieren
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    org.eigene_geschaeftsraeume: false
+    org.dienst_kfz: true
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Auch ohne eigene Geschaeftsraeume existieren bei Dienst-Kfz-Einsatz typischerweise ortsveraenderliche Elektro-Betriebsmittel
+      (Akku-Ladegeraete, mobile Drucker, Tablet-Ladegeraete, ggf. mobile Pflegehilfsmittel mit Netzbetrieb). Pruefumfang ist
+      kleiner, Pflicht greift aber dem Grunde nach. Manuelle Bestaetigung empfohlen, ob tatsaechlich Elektrogeraete im Eigentum/Verantwortung
+      des Dienstes betrieben werden.
+    next_steps:
+    - 'Pruefen: Welche Elektrogeraete sind im Eigentum des Dienstes?'
+    - 'Wenn ja: Gefaehrdungsbeurteilung + Elektrofachkraft-Pruefung'
+    - 'Wenn nur Mitarbeiter-Privatgeraete: dokumentieren und keine DGUV-V3-Pflicht'
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    org.eigene_geschaeftsraeume: false
+    org.dienst_kfz: false
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Ohne eigene Geschaeftsraeume und ohne Dienst-Kfz ist unklar, ob der Dienst ueberhaupt ortsveraenderliche
+      elektrische Betriebsmittel im eigenen Verantwortungsbereich betreibt. Profil-Vocabulary enthaelt kein explizites Feld
+      'org.elektrische_betriebsmittel_vorhanden'. Fuer eine eindeutige Inferenz waere ein solches Feld noetig.
+    next_steps:
+    - Profil-Vocabulary um Feld 'org.elektrische_betriebsmittel_vorhanden' (bool) erweitern
+    - 'Manuelle Klaerung mit User: PCs/Drucker/Ladegeraete im Bestand des Dienstes?'
+    review_in_monaten: 6

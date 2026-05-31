@@ -1,0 +1,107 @@
+id: arbeitsmedizinische-vorsorge-einstellung
+titel: Arbeitsmedizinische Pflichtvorsorge bei Tätigkeiten mit Körperflüssigkeits-Kontakt veranlassen
+kategorie: arbeitsschutz
+tags:
+- arbeitsmedizin
+- biostoffe
+- vorsorge
+- einstellung
+- hepatitis-b
+- betriebsarzt
+quelle:
+  gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)
+  paragraph: § 4 i. V. m. Anhang Teil 2 Abs. 1
+  link: https://www.gesetze-im-internet.de/arbmedvv/__4.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 4 Pflichtvorsorge; Anhang Teil 2 (Biologische Arbeitsstoffe) Abs. 1 Nr. 2 — nicht gezielte Tätigkeiten
+    mit regelmäßigem Kontakt zu Körperflüssigkeiten, Ausscheidungen oder Geweben
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: 'Vor Aufnahme einer Tätigkeit mit regelmäßigem Kontakt zu Körperflüssigkeiten, Ausscheidungen oder Geweben
+    (z.B. Wundversorgung, Inkontinenzversorgung, Injektionen, Blutentnahme) muss der Pflegedienst arbeitsmedizinische Pflichtvorsorge
+    beim Betriebsarzt veranlassen — Termin organisieren, Mitarbeitende freistellen, Kosten tragen. Inhalt: Beratung zu biologischen
+    Arbeitsstoffen, Angebot der Hepatitis-B-Impfung, ggf. weitere Impfangebote. Mitarbeitende sind zur Teilnahme verpflichtet;
+    ohne nachweisliche Vorsorge darf die Tätigkeit nicht aufgenommen werden. Vorsorgebescheinigung in der Personalakte ablegen,
+    Eintrag in die Vorsorgekartei.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der gefährdenden Tätigkeit (i. d. R. bei Einstellung); Nachfolgevorsorge nach betriebsärztlicher
+    Festlegung
+  nachweis:
+    typ: vorsorgebescheinigung-und-vorsorgekartei
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: ArbMedVV § 9 i. V. m. ArbSchG § 25 (Bußgeldhöhe vor Atlas-Reife verifizieren)
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus:
+  - biostoffv-gefaehrdungsbeurteilung
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent v1.0.0, claude-opus-4-7, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'arbmedvv-pflichtvorsorge-pflege' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offen: konkrete Nachfolge-Frequenz (AMR, nicht ArbMedVV), Aufbewahrungsfrist Vorsorgekartei (vermutlich bis Ende Beschäftigungsverhältnis
+  bzw. 40 Jahre bei bestimmten Biostoffen — ArbMedVV § 3 Abs. 4 prüfen), exakte Bußgeldhöhe ArbSchG § 25 (vermutet 25.000
+  €, nicht verifiziert). Hepatitis-B-Impfangebot ist Teil der Pflichtvorsorge, separate Pflicht-YAML aus BioStoffV/TRBA 250
+  sinnvoll. Abgrenzung zur Angebotsvorsorge (§ 5 ArbMedVV) für Tätigkeiten ohne regelmäßigen Körperflüssigkeits-Kontakt: eigene
+  Pflicht-ID nötig. Achse: lebenszyklus (Einstellung).'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: In allen pflegerischen Branchen besteht regelmäßiger Kontakt zu Körperflüssigkeiten/Ausscheidungen/Geweben
+      (Wundversorgung, Inkontinenz, Injektionen). ArbMedVV § 4 i.V.m. Anhang Teil 2 Abs. 1 fordert Pflichtvorsorge vor Aufnahme
+      der Tätigkeit — d.h. bei jeder Einstellung.
+    next_steps:
+    - Betriebsarztvertrag prüfen / Betriebsarzt beauftragen
+    - Prozess 'Pflichtvorsorge vor Einstellung' im Onboarding-SOP verankern (Termin, Freistellung, Kostenübernahme)
+    - Vorsorgekartei anlegen und Vorsorgebescheinigungen in Personalakte ablegen
+- wenn:
+    branche:
+      in:
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Bei betreutem Wohnen / Pflege-WG hängt es davon ab, ob das Personal selbst pflegerische Tätigkeiten mit Körperflüssigkeits-Kontakt
+      durchführt oder nur Betreuungs-/Hauswirtschaftsleistungen. Erst nach Klärung der Tätigkeitsprofile entscheidbar (ggf.
+      parallel Angebotsvorsorge nach § 5 ArbMedVV).
+alias_of: arbmedvv-pflichtvorsorge-pflege

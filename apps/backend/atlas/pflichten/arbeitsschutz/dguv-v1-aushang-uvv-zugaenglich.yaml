@@ -1,0 +1,117 @@
+id: dguv-v1-aushang-uvv-zugaenglich
+titel: UVV/DGUV-Vorschriften im Betrieb zugänglich machen
+kategorie: arbeitsschutz
+tags:
+- dguv
+- uvv
+- aushang
+- intranet
+- arbeitsschutz-basics
+quelle:
+  gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
+  paragraph: § 2 Abs. 2
+  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Erster Abschnitt — Pflichten des Unternehmers, § 2 Grundpflichten des Unternehmers, Absatz 2
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: aushang
+  beschreibung: 'Der Pflegedienst muss den Beschäftigten die für den Betrieb geltenden Unfallverhütungsvorschriften (DGUV-Vorschriften)
+    und das zugehörige Regelwerk dauerhaft zugänglich machen. Heute erfüllbar über Intranet, freigegebenen Netzlaufwerk-Ordner
+    oder mobile App — wichtig ist, dass alle Versicherten (auch Tour-/Außendienstkräfte und Aushilfen) ohne Hürde Einsicht
+    nehmen können. Klassischer Papier-Aushang im Büro genügt nur, wenn Mitarbeitende dort regelmäßig sind. Praxisempfehlung:
+    bei digitaler Bereitstellung zusätzlich Kenntnisnahme im Rahmen der Unterweisung dokumentieren.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: mit Aufnahme des Betriebs bzw. unverzüglich nach Bestellung; Aktualisierung anlassbezogen bei Änderung
+    der UVV
+  nachweis:
+    typ: bereitstellungsnachweis-intranet-oder-aushang-foto
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: SGB VII § 209 (Bußgeldvorschriften für Verstöße gegen Unfallverhütungsvorschriften) — Anwendbarkeit auf
+    § 2 Abs. 2 DGUV V1 im Einzelfall zu prüfen
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: 'initial erfasst (Welle: DGUV-Achse, KI-Recherche ohne Live-Web-Tools)'
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wortlaut '§ 2 Abs. 2 DGUV V1' aus Inventar übernommen; Pflicht ist Bereitstellung, nicht Aushang im engen Sinn — digitales
+  Intranet erfüllt die Pflicht, sofern alle Versicherten effektiven Zugriff haben. Nachweis der Kenntnisnahme ergibt sich
+  aus separater Unterweisungspflicht (§ 4 DGUV V1 / § 12 ArbSchG), wird dort erfasst und nicht hier dupliziert. Bußgeldrahmen
+  aus § 209 SGB VII nicht eindeutig auf § 2 Abs. 2 DGUV V1 zuordenbar — daher geldbusse_bis_eur=null, Mensch muss prüfen.
+  Aufbewahrungsfrist für Bereitstellungsnachweis in DGUV V1 nicht geregelt — null, Praxis-Empfehlung 5 Jahre analog Unterweisungen.
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: DGUV V1 § 2 Abs. 2 verpflichtet jeden Unternehmer mit Beschäftigten, die geltenden UVV/DGUV-Vorschriften
+      den Versicherten zugänglich zu machen. Gilt rechtsform- und größenunabhängig für alle Pflege-Settings (Geltungsbereich
+      umfasst alle acht Pflege-Branchen). Sobald ein Pflegedienst mindestens eine versicherte Person beschäftigt, ist die
+      Bereitstellung (Intranet/Aushang) Pflicht.
+    next_steps:
+    - Bereitstellungsweg wählen (Intranet/Netzlaufwerk/App vs. Papier-Aushang) und für alle Versicherten — inkl. Tour-/Außendienst
+      — zugänglich machen
+    - DGUV-Vorschrift 1 und einschlägige Branchen-UVV (z.B. DGUV V23 Wäscherei, BGW-spezifisch) verlinken/hinterlegen
+    - Kenntnisnahme im Rahmen der jährlichen Unterweisung (§ 4 DGUV V1) dokumentieren
+    - Bereitstellungsnachweis (Screenshot Intranet oder Aushang-Foto) ablegen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht ist im erfassten Geltungsbereich explizit auf Pflege-Settings begrenzt. Liegt keine Pflege-Branche
+      vor, greift diese spezifische Ausprägung der DGUV-V1-Bereitstellungspflicht im Famora-Atlas nicht; eine analoge UVV-Bereitstellungspflicht
+      aus anderer BG kann jedoch bestehen.
+    review_in_monaten: 24

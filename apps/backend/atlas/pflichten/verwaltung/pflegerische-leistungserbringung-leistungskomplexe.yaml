@@ -1,0 +1,127 @@
+id: pflegerische-leistungserbringung-leistungskomplexe
+titel: Leistungserbringung nach Leistungskomplex-Systematik (Punktwert)
+kategorie: verwaltung
+tags:
+- abrechnung
+- leistungskomplexe
+- punktwert
+- rahmenvertrag
+- sgb-xi
+- abrechnungsbetrug
+- landesrecht
+quelle:
+  gesetz: SGB XI § 89 (Grundsaetze der Verguetungsregelung) i.V.m. Landes-Rahmenvertraegen nach § 89 SGB XI (Anlage Leistungskomplex-Katalog)
+  paragraph: § 89
+  link: https://www.gesetze-im-internet.de/sgb_11/__89.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: '§ 89 Abs. 1-3 SGB XI: Verguetung wird in Rahmenvertraegen zwischen Pflegekassen und Leistungserbringern
+    auf Landesebene vereinbart; Anlagen enthalten Leistungskomplex-Katalog mit Punktzahlen, Punktwert wird separat verhandelt.'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - verhinderungspflege-§39
+  - kurzzeitpflege-§42
+pflicht:
+  art: dokumentation
+  beschreibung: Jede gegenueber der Pflegekasse abgerechnete Leistung muss vollstaendig nach dem im jeweiligen Landes-Rahmenvertrag
+    (§ 89 SGB XI) definierten Leistungskomplex (LK) tatsaechlich erbracht und einzelfallbezogen dokumentiert werden. Abgerechnet
+    wird nach Punktzahl x Landes-Punktwert. Wer einen LK abrechnet, ohne ihn (vollstaendig) erbracht zu haben — oder wer den
+    falschen LK ansetzt, weil er hoeher verguetet wird — begeht keine bloße Vertragsverletzung, sondern Abrechnungsbetrug
+    (§ 263 StGB) mit Freiheitsstrafe bis 5 Jahre, in besonders schweren Faellen bis 10 Jahre. Leistungsnachweise (vom Patienten/Angehoerigen
+    gegengezeichnete Leistungsdokumentation pro Einsatz) sind die forensische Pflichtdokumentation gegenueber Pflegekasse,
+    MD und Staatsanwaltschaft.
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: mit jedem einzelnen Einsatz / jeder einzelnen Abrechnung ab Aufnahme des Versorgungsvertrags nach § 72
+    SGB XI
+  nachweis:
+    typ: leistungsnachweis-einzelfallbezogen-mit-unterschrift-leistungsempfaenger
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: 5
+  rechtsgrundlage: 'StGB § 263 Abs. 1 (Betrug, Grundtatbestand) — in besonders schweren Faellen § 263 Abs. 3 StGB bis 10 Jahre;
+    zusaetzlich vertraglich: Rueckforderung und Kuendigung Versorgungsvertrag nach § 72 / § 74 SGB XI'
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - schadensersatz
+  - betriebsuntersagung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Meta-Pflicht LK-Abrechnungstreue; Landes-spezifische Punktwerte/Kataloge bewusst nicht im YAML,
+    da landesabhaengig
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtige Hinweise: (1) Leistungskomplex-Systematik ist NICHT bundeseinheitlich — sie ergibt sich aus Landes-Rahmenvertraegen
+  nach § 89 SGB XI. Einige Bundeslaender (u.a. BE, HH, teilweise NW) bieten Wahl zwischen LK-Systematik und Zeitverguetung
+  (Leistungsmodule/Minutenwerte). Pro Land ggf. eigene Pflicht-YAML mit Punktwert + Katalog-Version. (2) § 263 StGB ist KEINE
+  Ordnungswidrigkeit sondern Straftat — daher ordnungswidrigkeit=false und freiheitsstrafe_bis_jahre=5 (Grundtatbestand).
+  In besonders schweren Faellen (§ 263 Abs. 3) bis 10 Jahre — konservativ 5 angesetzt. (3) Aufbewahrungsfrist Leistungsnachweise:
+  bundeseinheitliche feste Jahres-Zahl nicht in § 89 oder § 104 SGB XI — Markt zitiert "mind. 5 Jahre" aus Rahmenvertraegen,
+  muss pro Land verifiziert werden, daher null. (4) MD-QPR-Aspekt bewusst weggelassen: MD-Pruefungen bewerten Pflege-Qualitaet,
+  Abrechnungspruefungen laufen ueber Pflegekassen-Pruefdienst nach § 79 SGB XI bzw. Staatsanwaltschaft. (5) Diese Pflicht
+  ist Doppel-Kategorie-Kandidat: "verwaltung" (Hauptverortung Inventar) + Querverweis "strafrechtsrisiko" via Tags — bei kuenftiger
+  Re-Kategorisierung pruefen.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Ambulante Pflegedienste mit SGB-XI-Versorgungsvertrag rechnen Pflegesachleistungen nach § 36 SGB XI zwingend
+      nach der Leistungskomplex-Systematik (oder alternativ Zeitverguetung) des jeweiligen Landes-Rahmenvertrags (§ 89 SGB
+      XI) ab. Korrekte LK-Zuordnung und Einzelleistungsnachweis sind Pflicht — Falschabrechnung erfuellt § 263 StGB (Abrechnungsbetrug).
+    next_steps:
+    - Landes-Rahmenvertrag nach § 89 SGB XI fuer das eigene Bundesland beschaffen (Leistungskomplex-Katalog + aktueller Punktwert)
+    - Leistungsnachweis-Formular einfuehren (einzelfallbezogen, vom Leistungsempfaenger unterschrieben)
+    - Pflegesoftware so konfigurieren, dass nur tatsaechlich erbrachte LK abrechenbar sind (4-Augen-Prinzip / PDL-Freigabe)
+    - Mitarbeiterschulung Abrechnungsbetrug + Konsequenzen (mind. jaehrlich)
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Die Leistungskomplex-Systematik nach Landes-Rahmenvertrag § 89 SGB XI gilt nur fuer die ambulante Pflege
+      (Pflegesachleistungen § 36 SGB XI). Stationaere Einrichtungen, Tagespflege, Kurzzeitpflege und betreutes Wohnen rechnen
+      ueber andere Verguetungssysteme ab (Pflegesatz, Tagessatz, Verpflegungs-/Investitionskosten).
+    review_in_monaten: 24
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      not_in:
+      - sgb-xi
+      - verhinderungspflege-§39
+      - kurzzeitpflege-§42
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ambulanter Dienst ohne SGB-XI-Leistungen (z.B. nur SGB-V-haeusliche-Krankenpflege oder reine Privatzahler)
+      rechnet nicht ueber Pflegekassen-Punktwertsystem ab. SGB-V-HKP laeuft ueber Vertraege nach § 132a SGB V, Privatzahler
+      nach individueller Stundenverguetung — die LK-Pflicht nach Landes-Rahmenvertrag § 89 SGB XI greift nicht.
+    review_in_monaten: 12

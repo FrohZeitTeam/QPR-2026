@@ -1,0 +1,136 @@
+id: dnqp-expertenstandard-schmerz-akut
+titel: Expertenstandard Schmerzmanagement bei akuten Schmerzen anwenden
+kategorie: qualitaetsmanagement
+tags:
+- dnqp
+- expertenstandard
+- schmerz
+- akut
+- assessment
+- pflegefachlich
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege bei akuten Schmerzen
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113a SGB XI (Verbindlichkeit Expertenstandards) + DNQP-Standard akut, 1. Aktualisierung 2011
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard zum Schmerzmanagement bei akuten Schmerzen umsetzen: systematisches
+    Schmerz-Assessment bei Versorgungsbeginn und bei jeder Schmerz-Episode, geeignete Schmerz-Einschätzungsinstrumente (z.B.
+    NRS, VRS, bei kognitiv eingeschränkten Personen BESD/ECPA), schriftliche Verfahrensregelung, Verlaufskontrolle, interdisziplinäre
+    Abstimmung mit dem Hausarzt zur medikamentösen/nicht-medikamentösen Therapie, Schulung der Pflegefachkräfte. Dokumentation
+    in der Pflegeakte.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - alle-mitarbeitende
+  frequenz: anlassbezogen
+  erste_faelligkeit: bei Versorgungsbeginn der pflegebedürftigen Person; Verfahrensregelung vor Aufnahme des Pflegebetriebs
+  nachweis:
+    typ: verfahrensanweisung-plus-assessment-dokumentation
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine direkte OWi-Norm; Durchsetzung über § 114 SGB XI (MD-Qualitätsprüfung) und Versorgungsvertragsrecht
+    §§ 72, 74 SGB XI — manuell verifizieren
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Bewusst getrennt vom chronischen Expertenstandard (separate DNQP-Veröffentlichung). MD-QPR-Aspekt-Codes (vermutlich qb6.x
+  ambulant) gegen aktuellen QPR-Katalog ergänzen. Aufbewahrungsfrist Assessment-Dokumentation richtet sich nach allg. Pflegedokumentationspflicht
+  (§ 630f BGB, i.d.R. 10 Jahre) — nicht im Expertenstandard geregelt, daher null.
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    leistung:
+      in:
+      - sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: DNQP-Expertenstandard Schmerzmanagement akut ist nach § 113a SGB XI für alle SGB-XI-zugelassenen Pflegedienste
+      in den genannten Settings verbindlich. Akute Schmerzepisoden treten in jedem Pflegesetting auf, daher ist eine schriftliche
+      Verfahrensregelung und Assessment-Praxis verpflichtend vor Aufnahme des Pflegebetriebs.
+    review_in_monaten: 36
+    next_steps:
+    - Schriftliche Verfahrensregelung Schmerzmanagement akut erstellen (Assessment-Instrumente NRS/VRS sowie BESD/ECPA für
+      kognitiv eingeschränkte Klient:innen)
+    - Initial-Assessment bei Versorgungsbeginn und bei jeder neuen Schmerzepisode dokumentieren
+    - Pflegefachkräfte zum Expertenstandard schulen (Nachweis in Personalakte)
+    - Interdisziplinäre Abstimmung mit Hausärzt:innen zur medikamentösen/nicht-medikamentösen Therapie regeln
+    - Verlaufskontrolle und Wirkungs-Reevaluation in Pflegedokumentation integrieren
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Verbindlichkeit aus § 113a SGB XI greift formal nur bei SGB-XI-Zulassung. Ohne SGB-XI-Leistung (z.B. reine
+      Privatzahler oder ausschließlich SGB-V-HKP) gilt der Expertenstandard nicht direkt — aber haftungsrechtlich (Stand der
+      pflegerischen Wissenschaft, § 630a BGB) und versorgungsvertraglich faktisch dennoch geboten. Klärung mit Versorgungsvertrag/Trägerprofil
+      empfohlen.
+    review_in_monaten: 12
+    next_steps:
+    - Prüfen, ob faktische Anwendung trotz fehlender SGB-XI-Bindung sinnvoll/haftungsrelevant ist
+    - 'Bei reiner Privatzahler-Klientel: interne Pflegestandards an DNQP orientieren (Stand der Wissenschaft)'
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Settings wie betreutes-wohnen oder pflege-wg-§38a ohne pflegerische SGB-XI-Versorgung fallen nicht in den
+      Geltungsbereich des DNQP-Expertenstandards Schmerzmanagement akut nach § 113a SGB XI.

@@ -1,0 +1,129 @@
+id: gobd-aufbewahrung-pflegedoku
+titel: Aufbewahrung steuerlich relevanter Pflegedoku und Tourenbelege (GoBD/AO)
+kategorie: verwaltung
+tags:
+- gobd
+- ao
+- aufbewahrung
+- verfahrensdokumentation
+- steuerrecht
+- tourenbelege
+quelle:
+  gesetz: Abgabenordnung (AO) i.V.m. GoBD (BMF-Schreiben vom 28.11.2019)
+  paragraph: § 147 AO
+  link: https://www.gesetze-im-internet.de/ao_1977/__147.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 147 Abs. 1, Abs. 3 AO; GoBD Rn. 107 ff. (Unveränderbarkeit), Rn. 151 ff. (Verfahrensdokumentation)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - private-zahler
+  - entlastungsleistungen-§45b
+  - verhinderungspflege-§39
+  - kurzzeitpflege-§42
+pflicht:
+  art: dokumentation
+  beschreibung: Pflegedoku, Tourenbelege, Leistungsnachweise und alle weiteren Unterlagen, die Grundlage für die Leistungsabrechnung
+    gegenüber Pflegekasse, Krankenkasse oder Selbstzahler sind, gelten als steuerlich relevante Belege und müssen nach § 147
+    AO geordnet, vollständig und unveränderbar aufbewahrt werden. Bei digitaler Erfassung (Tablet-Doku, Tourenplaner, MD-Connect)
+    ist zusätzlich eine schriftliche Verfahrensdokumentation nach GoBD zu führen, die Inhalt, Aufbau, Ablauf und Ergebnisse
+    des DV-Verfahrens nachvollziehbar beschreibt. Bei Außenprüfung durch das Finanzamt muss lesbarer Zugriff auf alle Belege
+    im gesamten Aufbewahrungszeitraum gewährleistet sein.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: mit Aufnahme des Geschäftsbetriebs; Verfahrensdokumentation vor Inbetriebnahme jeder neuen Doku-Software
+  nachweis:
+    typ: aufbewahrungs-system-plus-verfahrensdokumentation
+    format: digital-signiert
+    aufbewahrung_jahre: 10
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 379 AO (Steuergefährdung) und Schätzungsbefugnis § 162 AO bei Verwerfung der Ordnungsmäßigkeit; Bußgeldhöhe
+    gegen Pflegedienst nicht direkt aus § 147 AO ableitbar — vor Atlas-Freigabe verifizieren
+  weitere_folgen:
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent v1.0.0, Modell Claude Opus 4.7, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kritische offene Punkte: (1) Aufbewahrungsfrist 8 vs. 10 Jahre nach Bürokratieentlastungsgesetz IV (2024/2025) für Buchungsbelege
+  — wegen paralleler 10-Jahre-Frist aus § 630f BGB für Patientendoku konservativ 10 Jahre angesetzt. (2) Sanktion: § 147 AO
+  selbst enthält keine OWi-Norm; Bußgeldsumme deshalb null — typische Risiken sind § 379 AO bis 25.000 EUR (Steuergefährdung,
+  nicht jeder Aufbewahrungsverstoß einschlägig) und vor allem § 162 AO Schätzungsbefugnis bei Verwerfung der Ordnungsmäßigkeit
+  (wirtschaftlich oft schwerer als die Geldbuße). (3) Verfahrensdokumentation ist nach GoBD Rn. 151 ff. Pflicht bei jeder
+  DV-gestützten Belegerstellung — separat als Pflichtinhalt geprüft, nicht als separate Pflicht-YAML. (4) Verhältnis zu §
+  630f BGB (zivilrechtliche Aufbewahrung Patientendoku, 10 Jahre) gehört in eigene YAML in Kategorie patientenrechte. (5)
+  MD-QPR-Aspekt leer, da Thema rein steuerrechtlich und nicht pflegefachlich (kein direkter QB-Bezug erkennbar).'
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      lte: 0
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig vor Geschäftsaufnahme: GoBD-Aufbewahrungs- und Verfahrensdokumentations-Pflichten greifen
+      erst mit tatsächlicher Aufnahme des Geschäftsbetriebs und erster Leistungsabrechnung. Vor Erstabrechnung anlassbezogen
+      vorbereiten (Tablet-Doku-Auswahl, Verfahrensdokumentation entwerfen).'
+    next_steps:
+    - Vor erster Abrechnung Verfahrensdokumentation nach GoBD Rn. 151 ff. erstellen
+    - Aufbewahrungs-System (digital, unveränderbar, 10 Jahre) festlegen
+    - Mit Aufnahme des Geschäftsbetriebs Status auf 'erforderlich' wechseln
+    review_in_monaten: 6
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+      - private-zahler
+      - entlastungsleistungen-§45b
+      - verhinderungspflege-§39
+      - kurzzeitpflege-§42
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Jeder Pflegedienst mit Leistungsabrechnung gegenüber Pflege-/Krankenkasse oder Selbstzahlern erzeugt steuerlich
+      relevante Belege (Pflegedoku, Tourenbelege, Leistungsnachweise) und unterliegt damit zwingend § 147 AO + GoBD. Bei digitaler
+      Erfassung (Tablet, MD-Connect, Tourenplaner — Branchenstandard) ist zusätzlich Verfahrensdokumentation Pflicht. Aufbewahrungsfrist
+      konservativ 10 Jahre (parallel § 630f BGB).
+    next_steps:
+    - Verfahrensdokumentation für jede eingesetzte Doku-/Tourensoftware erstellen und aktuell halten
+    - Unveränderbarkeit der Belege technisch absichern (GoBD Rn. 107 ff.)
+    - Lesbaren Zugriff über 10 Jahre für Außenprüfung sicherstellen
+    - 'Bei Software-Wechsel: Migrations- und Archivkonzept dokumentieren'
+    review_in_monaten: 12

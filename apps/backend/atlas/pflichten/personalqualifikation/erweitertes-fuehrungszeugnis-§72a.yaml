@@ -1,0 +1,134 @@
+id: erweitertes-fuehrungszeugnis-§72a
+titel: Erweitertes Führungszeugnis für alle Mitarbeitenden mit Patientenkontakt
+kategorie: personalqualifikation
+tags:
+- fuehrungszeugnis
+- bzrg
+- personalakte
+- landesrahmenvertrag
+- sgb-xi
+- md-pruefung
+quelle:
+  gesetz: Bundeszentralregistergesetz (BZRG) i.V.m. SGB XI § 75 Landesrahmenverträge
+  paragraph: § 30a BZRG; § 75 SGB XI
+  link: https://www.gesetze-im-internet.de/bzrg/__30a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 30a BZRG (Erteilung eFZ); konkrete Vorlage-/Erneuerungspflicht je Landesrahmenvertrag nach § 75
+    SGB XI
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: 'Vor Einstellung muss jede/r Mitarbeitende mit Patientenkontakt ein erweitertes Führungszeugnis nach § 30a
+    BZRG vorlegen. Das Zeugnis darf bei Einstellung nicht älter als 3 Monate sein und wird in der Personalakte abgelegt. In
+    den meisten Bundesländern verlangen die Rahmenverträge nach § 75 SGB XI zusätzlich eine periodische Erneuerung (Praxis:
+    alle 3 bis 5 Jahre — exakte Frist im jeweiligen Landesrahmenvertrag prüfen). Der MD kontrolliert die Vorlage im Rahmen
+    der Personalakten-Stichprobe.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Arbeitsaufnahme; Zeugnis darf bei Vorlage nicht älter als 3 Monate sein
+  nachweis:
+    typ: erweitertes-fuehrungszeugnis-original-oder-kopie
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine bundeseinheitliche Bußgeldnorm. Sanktion typischerweise über Vertragsverletzung Landesrahmenvertrag
+    § 75 SGB XI und ggf. § 74 SGB XI (Kündigung Versorgungsvertrag) — manuell verifizieren.
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent, Welle Behörden)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkrete Erneuerungsfrequenz (3 vs. 5 Jahre) muss pro Landesrahmenvertrag nach § 75 SGB XI individuell geprüft werden —
+  ggf. Aufsplitten in bundeslandspezifische YAMLs (z.B. erweitertes-fuehrungszeugnis-be, -bb, -nw). § 72a SGB VIII gilt direkt
+  NUR bei Betreuung Minderjähriger (z.B. Kinder-Intensivpflege) — dann separate Pflicht-YAML. ID-Slug nutzt §72a aus Inventar-Kompatibilität,
+  der eigentliche Rechtsrahmen ist BZRG § 30a + Landesrahmenvertrag. MD-QPR-Aspekt (qb-Code Personalführung) nicht final zugeordnet
+  — bitte gegen aktuelle MD-QPR-Richtlinie abgleichen. Aufbewahrungsfrist eFZ nicht bundesgesetzlich geregelt: DSGVO-Minimierung
+  vs. Nachweispflicht abwägen — Praxis-Vorschlag: bis Austritt + Aufbewahrungsfrist Personalakte (i.d.R. 10 J nach § 257 HGB
+  / § 147 AO bei lohnsteuerrelevanten Bestandteilen, aber NICHT speziell für eFZ).'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Pflegedienste mit Patientenkontakt im SGB-XI- oder SGB-V-Bereich müssen nach § 30a BZRG i.V.m. § 75 SGB XI
+      vor Einstellung jedes Mitarbeitenden mit Patientenkontakt ein erweitertes Führungszeugnis (max. 3 Monate alt) einholen
+      und in der Personalakte ablegen. Wird durch MD im Rahmen der Personalakten-Stichprobe geprüft; Verstoß kann zur Kündigung
+      des Versorgungsvertrags führen.
+    next_steps:
+    - 'Prozess Einstellungs-Checkliste: eFZ-Vorlage vor Arbeitsaufnahme verankern'
+    - 'Personalakten-Stichprobe: für alle Bestandsmitarbeitenden eFZ-Vorlage und -Datum dokumentieren'
+    - 'Landesrahmenvertrag nach § 75 SGB XI prüfen: konkrete Erneuerungsfrist (i.d.R. 3-5 Jahre) und Wiedervorlage im QM einplanen'
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Außerhalb der pflegerischen Settings mit direktem Patientenkontakt (z.B. reines betreutes-wohnen ohne Pflegeleistungen,
+      Pflege-WG § 38a ohne eigenen Versorgungsvertrag) entfällt die Pflicht aus Landesrahmenvertrag § 75 SGB XI. § 30a BZRG
+      kann separat aus § 72a SGB VIII bei Minderjährigen-Betreuung greifen — dann eigene Pflicht.
+    review_in_monaten: 12
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Ohne SGB-XI-/SGB-V-Versorgungsvertrag fehlt der typische Vertragsanker (Landesrahmenvertrag § 75 SGB XI).
+      Bei reinen Privatzahler-/Entlastungs-Diensten mit Patientenkontakt ist eFZ trotzdem branchenüblich (Sorgfaltspflicht,
+      Haftung, Versicherungs-Anforderungen) — aber rechtlich nicht zwingend bundeseinheitlich. Einzelfall- und Landesrecht
+      prüfen.
+    next_steps:
+    - Prüfen ob Landesrecht (Heimgesetz/WTG) oder Versorgungsvertrag eFZ-Pflicht trotzdem fordert
+    - Hausinterne Richtlinie als Best Practice etablieren
+    review_in_monaten: 12

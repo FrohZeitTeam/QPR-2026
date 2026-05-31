@@ -1,0 +1,137 @@
+id: arzneimittel-richten-stellen
+titel: Medikamenten-Stellen und -Richten — wer darf was (Delegationsrahmen)
+kategorie: arzneimittel
+tags:
+- delegation
+- medikamentenmanagement
+- pflegefachkraft
+- pflegehilfskraft
+- haftung
+- uebernahmeverantwortung
+quelle:
+  gesetz: 'Pflegeberufegesetz (PflBG) — Vorbehaltene Tätigkeiten; ergänzend: SGB V § 63 Abs. 3c (Heilkundeübertragung) und
+    G-BA Heilkundeübertragungs-RL'
+  paragraph: § 4 PflBG (Vorbehalt); § 63 Abs. 3c SGB V (Heilkundeübertragung)
+  link: https://www.gesetze-im-internet.de/pflbg/__4.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 4 PflBG Abs. 1 Nr. 1-3 (Vorbehaltsaufgaben); G-BA-RL Anlage 1/2 (übertragbare Tätigkeiten)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-xi
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Der Pflegedienst muss schriftlich regeln, wer Medikamente stellen, richten und verabreichen darf. Grundsatz:
+    Anordnung durch den behandelnden Arzt (Verordnung), Durchführung durch qualifiziertes Pflegepersonal. Das reine Stellen/Richten
+    (Befüllen Wochendispenser nach ärztlicher Verordnung) ist keine vorbehaltene Tätigkeit nach § 4 PflBG und darf nach individueller
+    Eignungsprüfung und Einweisung auch an Pflegehilfskräfte delegiert werden — die Auswahl-, Anleitungs- und Überwachungsverantwortung
+    bleibt bei einer examinierten Pflegefachkraft (Durchführungsverantwortung), die Anordnungsverantwortung beim Arzt, die
+    Übernahmeverantwortung bei der konkret handelnden Person. Beim Stellen für mehrere Tage im Voraus muss die VA das Vorgehen
+    bei zwischenzeitlichen Medikationsänderungen festlegen (Verwechslungs-/Haftungsrisiko). BTM-Gabe und i.v.-Applikation
+    sind nicht an Hilfskräfte delegierbar. Ein generelles Vier-Augen-Prinzip ist bundesrechtlich nicht vorgeschrieben, wird
+    aber als QM-Standard empfohlen.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme des Betriebs / vor erstmaliger Übernahme der Medikamentenversorgung eines Klienten
+  nachweis:
+    typ: verfahrensanweisung-medikamentenmanagement-plus-individuelle-delegationsnachweise-plus-einweisungsprotokolle-pro-mitarbeiterin
+    format: pdf
+    aufbewahrung_jahre: 10
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: 'Keine spezifische OWiG-Norm zum Medikamentenstellen. Sanktionsrisiken im Schadensfall: §§ 222, 229 StGB
+    (fahrlässige Tötung/Körperverletzung); Versorgungsvertragskündigung nach § 74 SGB XI bei groben Pflichtverletzungen; zivilrechtliche
+    Haftung nach §§ 280, 823 BGB.'
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Delegationsrahmen Medikamentenmanagement (Stellen/Richten), § 4 PflBG (kein Vorbehalt) plus
+    Delegationsdoktrin
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kernaussagen (kein § 4-PflBG-Vorbehalt für Medikamentenstellen; Delegation an Hilfskräfte zulässig bei Einweisung + Überwachung
+  durch Fachkraft; kein bundesweites Vier-Augen-Prinzip) sind in der Pflegerechts-Literatur und MD-Auslegungshinweisen breit
+  konsentiert, aber NICHT direkt in einer Bundesnorm wortlautlich geregelt — daher ist die Pflicht im Atlas als organisatorische
+  Verfahrensanweisungs-Pflicht (Pflegedienst MUSS regeln) modelliert, nicht als ge­setz­liche Einzelhandlungspflicht. Vor
+  Freigabe: (a) § 4 PflBG-Wortlaut prüfen, (b) Heilkundeübertragungs-RL Geltungsbereich klären, (c) MD-QPR-Aspektcodes (vermutlich
+  qb4.1/qb4.2 Medikamentöse Versorgung) ergänzen, (d) Höchstdauer Vorab-Stellen recherchieren, (e) Aufbewahrungsfrist 10 Jahre
+  gegen § 630f BGB / § 113 SGB XI gegenprüfen, (f) BTM-spezifische Sub-Pflicht (BtMVV) als eigene Pflicht-ID anlegen.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+      - sgb-xi
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne weitere Beschäftigte haben keinen Delegationsrahmen zu regeln — die handelnde Person
+      ist zwangsläufig die examinierte Fachkraft selbst. Sobald Hilfskräfte/weitere MA eingestellt werden, muss die VA Medikamentenmanagement
+      zwingend erstellt werden.
+    next_steps:
+    - Bei Einstellung erster Pflegehilfskraft VA Medikamentenstellen/-richten aufsetzen
+    - Individuelle Eignungsprüfung und Einweisungsprotokoll vorbereiten
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+      - sgb-xi
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Ambulanter Pflegedienst mit Beschäftigten und SGB-V-HKP- oder SGB-XI-Leistungen muss schriftlich regeln,
+      wer Medikamente stellen/richten/verabreichen darf (Delegationsrahmen, Durchführungs- vs. Übernahmeverantwortung). Pflicht
+      wird kontinuierlich vor erster Medikamentenversorgung wirksam — ohne VA besteht Haftungs- und Versorgungsvertragsrisiko
+      (§§ 280, 823 BGB; § 74 SGB XI).
+    next_steps:
+    - VA Medikamentenmanagement (Stellen/Richten/Verabreichen) erstellen
+    - Delegationsmatrix Fachkraft/Hilfskraft mit BTM- und i.v.-Ausschluss festlegen
+    - Individuelle Einweisungsprotokolle pro Mitarbeiter:in (10 Jahre aufbewahren)
+    - Regelung Vorgehen bei Medikationsänderungen während Vorab-Stellen-Zeitraum
+    review_in_monaten: 24
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Pflicht ist im Geltungsbereich auf branche=pflege-ambulant eingegrenzt. Für stationäre, Tagespflege, Hospiz
+      etc. existieren parallele/abweichende Regelungswerke (Heimrecht, Heimpersonalverordnung, ggf. Landesrecht). Eine eigene
+      Pflicht-ID für diese Settings sollte angelegt werden — Vocabulary erlaubt keine differenzierte Aussage hier.
+    next_steps:
+    - Pflicht-Variante für stationäre/teilstationäre Settings recherchieren und separat anlegen
+    review_in_monaten: 6

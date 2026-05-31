@@ -1,0 +1,117 @@
+id: rolle-pdl-fortbildung
+titel: Jährliche Fortbildung der verantwortlichen Pflegefachkraft (PDL)
+kategorie: personalqualifikation
+tags:
+- pdl
+- fortbildung
+- leitungsqualifikation
+- landesrahmenvertrag
+- mug
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. Landesrahmenverträgen nach § 75 SGB XI und Maßstäben und Grundsätzen (MuG) nach
+    § 113 SGB XI
+  paragraph: § 71 Abs. 3 SGB XI (Rahmen); konkrete Stundenzahl in den jeweiligen Landesrahmenverträgen
+  link: https://www.gesetze-im-internet.de/sgb_11/__71.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: '§ 71 Abs. 3 SGB XI — Anforderungen an die verantwortliche Pflegefachkraft; ergänzend: jeweiliger
+    Landesrahmenvertrag § 75 SGB XI (Kapitel Personalanforderungen / Leitungsqualifikation)'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: Die verantwortliche Pflegefachkraft (PDL) muss sich regelmäßig fortbilden — in der Praxis fordern die Landesrahmenverträge
+    nach § 75 SGB XI üblicherweise mindestens 24 Stunden Leitungs-Fortbildung pro Jahr (Stundenzahl ist je Bundesland unterschiedlich,
+    teils 16 h, teils 24 h). Nachweise (Teilnahme­bescheinigungen, Zertifikate) sind aufzubewahren und im Rahmen der MD-Qualitätsprüfung
+    sowie bei Anlassprüfungen des MD/der Pflegekassen vorzulegen. Themen sollten pflegefachliche, rechtliche und Leitungs-/Management-Aspekte
+    abdecken.
+  verantwortlich:
+  - pdl
+  - inhaber
+  frequenz: jaehrlich
+  erste_faelligkeit: erstes volles Kalenderjahr nach Bestellung zur verantwortlichen Pflegefachkraft
+  nachweis:
+    typ: teilnahmebescheinigung-zertifikat
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 74 SGB XI (außerordentliche Kündigung des Versorgungsvertrags bei Wegfall der Voraussetzungen); § 115
+    SGB XI (Maßnahmen bei Qualitätsmängeln)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+md_qpr_aspekt:
+  betrifft:
+  - qb1
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Welle qm-research-agent)
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Achtung: Die häufig zitierten 24 h/Jahr stehen NICHT im Bundesgesetz, sondern in den Landesrahmenverträgen nach § 75 SGB
+  XI — Stundenzahl je BL unterschiedlich (teils 16 h, teils 24 h, teils ohne feste Zahl). Vor Atlas-Reife "freigegeben" einzelne
+  Landesrahmenverträge prüfen und ggf. in eigene YAMLs aufspalten (z.B. rolle-pdl-fortbildung-nw, -by, -bw). Sanktion läuft
+  NICHT über § 121 SGB XI Bußgeld, sondern über Versorgungsvertrags-Risiko nach § 74 SGB XI bzw. Qualitätsmängel-Maßnahmen
+  nach § 115 SGB XI. Aufbewahrungsfrist Nachweis nicht belegt → null.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    org.bestehende_rollen.pdl: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Ambulanter Pflegedienst mit SGB-XI-Versorgungsvertrag und bestellter PDL: Landesrahmenvertrag nach § 75
+      SGB XI fordert jährliche Leitungs-Fortbildung (typ. 16-24 h/Jahr je Bundesland). Nachweise sind in der MD-QPR vorzulegen.'
+    next_steps:
+    - Landesrahmenvertrag des Standort-Bundeslands prüfen (genaue Stundenzahl 16/24 h)
+    - Fortbildungsplanung für laufendes Kalenderjahr erstellen
+    - Teilnahmebescheinigungen/Zertifikate in PDL-Akte ablegen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    org.bestehende_rollen.pdl: false
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Pflicht ist an die Bestellung einer verantwortlichen Pflegefachkraft (PDL) gebunden. Solange keine PDL bestellt
+      ist (oder Vor-Gründung), läuft die Fortbildungs-Frequenz nicht. Wird mit PDL-Bestellung anlassbezogen aktiv (erstes
+      volles Kalenderjahr nach Bestellung).
+    next_steps:
+    - PDL erst bestellen (siehe Pflicht 'rolle-pdl-bestellung')
+    - Nach Bestellung Fortbildungs-Pflicht reaktivieren
+    review_in_monaten: 6
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Diese Pflicht-YAML deckt explizit nur branche=pflege-ambulant. Für stationäre Pflege, Tagespflege, Kurzzeitpflege
+      etc. gelten eigene Landesrahmenverträge mit ggf. abweichenden PDL-Fortbildungs-Anforderungen — separate Pflicht-YAMLs
+      nötig, daher hier keine Aussage.
+    next_steps:
+    - Eigene Pflicht-YAMLs für stationäre/teilstationäre Settings anlegen
+    - Landesrahmenverträge nach § 75 SGB XI je Setting prüfen

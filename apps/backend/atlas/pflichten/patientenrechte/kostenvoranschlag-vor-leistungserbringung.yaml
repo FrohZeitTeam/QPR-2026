@@ -1,0 +1,125 @@
+id: kostenvoranschlag-vor-leistungserbringung
+titel: Schriftlicher Kostenvoranschlag vor Vertragsschluss und vor jeder Leistungsausweitung
+kategorie: patientenrechte
+tags:
+- pflegevertrag
+- transparenz
+- kostenaufklaerung
+- sgb-xi
+- leistungsaenderung
+quelle:
+  gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) — Soziale Pflegeversicherung
+  paragraph: § 120 Abs. 1 und 2
+  link: https://www.gesetze-im-internet.de/sgb_11/__120.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Abs. 1 (Schriftform Pflegevertrag mit Angabe der Leistungen und Entgelte); Abs. 2 (Informationspflicht
+    gegenüber Pflegebedürftigem) — Wortlaut Abs. 2 vor Atlas-Reife review menschlich verifizieren.
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - verhinderungspflege-§39
+  - kurzzeitpflege-§42
+  - tagespflege-§41
+  - entlastungsleistungen-§45b
+  - private-zahler
+pflicht:
+  art: dokumentation
+  beschreibung: 'Vor Vertragsschluss MUSS dem Pflegebedürftigen (bzw. der bevollmächtigten Person) ein schriftlicher Kostenvoranschlag
+    bzw. eine schriftliche Leistungs- und Entgeltübersicht ausgehändigt werden, aus der Art, Umfang und voraussichtliche Kosten
+    der vereinbarten Leistungen klar hervorgehen. Wird das Leistungspaket nachträglich erweitert, geändert oder reduziert
+    (z. B. zusätzliche Module, neue Leistungskomplexe, geänderte Einsatzfrequenz), ist eine aktualisierte schriftliche Kostenaufstellung
+    zu erstellen und gegenzuzeichnen — eine reine mündliche Absprache oder eine nur in der Pflegedokumentation vermerkte Erweiterung
+    reicht nicht. Häufiger Fehler in der Praxis: KV nur bei Erstaufnahme, spätere Erweiterungen formlos.'
+  verantwortlich:
+  - pdl
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Beginn der Leistungserbringung; bei Leistungsänderung vor Inkrafttreten der Änderung
+  nachweis:
+    typ: unterzeichneter Kostenvoranschlag bzw. Vertragsanpassung mit Datum und Unterschrift Pflegebedürftiger/Bevollmächtigter
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine direkte OWi-Norm im SGB XI bekannt. Zivilrechtliche Folgen aus § 120 SGB XI i.V.m. BGB-Vertragsrecht
+    (Vergütungsausschluss für nicht vertraglich vereinbarte Leistungen), versorgungsvertragliche Folgen gem. §§ 72, 74 SGB
+    XI bei wiederholtem Verstoß.
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Pflicht zur schriftlichen Kostenaufklärung vor Vertragsschluss und vor jeder Leistungsausweitung
+    aus § 120 SGB XI abgeleitet.
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Spezifisch zu prüfen: (1) Wortlaut SGB XI § 120 Abs. 2 — enthält Abs. 2 explizit die Kosteninformationspflicht oder steht
+  diese in Abs. 1? (2) Existiert eine OWi-Norm (§ 121 SGB XI?) oder im jeweiligen Landesrahmenvertrag nach § 75 SGB XI eine
+  Sanktionierung des fehlenden aktualisierten KV? (3) Aufbewahrungsfrist Pflegeverträge final klären (10 Jahre Handelsrecht
+  vs. 5 Jahre Pflegedoku). (4) MD-QPR-Aspekt-Code (vermutlich QB 6 Organisation/Transparenz) ergänzen. (5) Wording „bei jeder
+  Erweiterung" ist Auslegungsfolgerung aus Schriftform-Pflicht, nicht wortlautlich Gesetz — im Produkt-UI ggf. mit Hinweis
+  versehen.'
+inferenz:
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte und (noch) ohne Klient:innen: schriftlicher KV ist erst beim ersten
+      Pflegevertragsabschluss bzw. bei jeder Leistungsausweitung relevant. Pflicht wird ausgelöst, sobald der erste Klient
+      versorgt wird.'
+    next_steps:
+    - Mustervorlage 'Schriftlicher Kostenvoranschlag / Leistungs- und Entgeltübersicht' bereitlegen, damit beim ersten Vertragsschluss
+      sofort einsatzbereit.
+    - 'Prozess definieren: Aktualisierung des KV bei jeder Leistungsänderung (zusätzliche Module, Frequenzänderung).'
+    review_in_monaten: 6
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - verhinderungspflege-§39
+      - kurzzeitpflege-§42
+      - tagespflege-§41
+      - entlastungsleistungen-§45b
+      - private-zahler
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Pflegedienst im Geltungsbereich SGB XI / private Zahler: § 120 Abs. 1 SGB XI verlangt schriftlichen Pflegevertrag
+      mit Angabe der Leistungen und Entgelte vor Leistungsbeginn. Jede spätere Leistungsausweitung erfordert eine aktualisierte,
+      gegengezeichnete Kostenaufstellung — formlose oder nur in der Pflegedoku vermerkte Erweiterungen reichen nicht aus (Vergütungsausschluss,
+      versorgungsvertragliche Risiken nach §§ 72, 74 SGB XI).'
+    next_steps:
+    - Vorlage 'Kostenvoranschlag / Leistungs- und Entgeltübersicht' erstellen oder freigeben (PDF, Unterschriftsfelder Pflegebedürftige:r
+      + Bevollmächtigte:r + PDL/Inhaber).
+    - 'Prozess für Leistungsänderungen verankern: bei jeder Erweiterung/Reduktion neuer schriftlicher KV vor Inkrafttreten,
+      Gegenzeichnung dokumentieren.'
+    - 'PDL und Aufnahme-Verantwortliche schulen: häufiger Praxisfehler ist KV nur bei Erstaufnahme, spätere Änderungen formlos.'
+    - Aufbewahrung KV im Klientenakt sicherstellen (Frist final klären — Handelsrecht 10 J. vs. Pflegedoku 5 J.).
+    review_in_monaten: 12

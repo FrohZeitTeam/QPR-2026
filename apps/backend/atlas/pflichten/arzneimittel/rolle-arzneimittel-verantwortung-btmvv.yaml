@@ -1,0 +1,132 @@
+id: rolle-arzneimittel-verantwortung-btmvv
+titel: Verantwortliche Person für Betäubungsmittel (BtM) benennen
+kategorie: arzneimittel
+tags:
+- btm
+- btmvv
+- strafrechtsrisiko
+- rollenbestellung
+- schmerztherapie
+quelle:
+  gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV) i.V.m. Betäubungsmittelgesetz (BtMG)
+  paragraph: § 13 BtMVV (i.V.m. §§ 14, 15 BtMVV und § 5 BtMG)
+  link: https://www.gesetze-im-internet.de/btmvv_1998/__13.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 13 BtMVV (Verschreiben für den Stationsbedarf u.a.); ergänzend § 14 BtMVV (Nachweisführung), § 15
+    BtMVV (Aufbewahrung), § 5 Abs. 1 Nr. 6 BtMG (verantwortliche Person bei Erlaubnis-Inhabern)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  - hospiz
+  - pflege-stationaer
+  - kurzzeitpflege
+  - tagespflege
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: bestellung
+  beschreibung: 'Sobald der Pflegedienst Betäubungsmittel (BtM) selbst lagert, verwaltet oder verabreicht (z.B. Opioid-Pflaster,
+    MST-Tropfen, Schmerzpumpen, Notfallvorrat in der SAPV/Hospiz nach § 13 BtMVV), muss schriftlich eine verantwortliche Person
+    benannt werden — meist die PDL oder eine erfahrene Pflegefachkraft. Diese Person ist zuständig für: BtM-Nachweisbuch nach
+    § 14 BtMVV, sichere Aufbewahrung nach § 15 BtMVV (separater verschlossener BtM-Schrank, Zugriff dokumentiert), Kontrolle
+    Eingang/Bestand/Verbrauch, Meldung von Verlust/Diebstahl an Polizei und BfArM. Verstöße sind nicht nur Ordnungswidrigkeit,
+    sondern können nach § 29 BtMG strafrechtlich verfolgt werden.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: vor erstmaligem Umgang mit Betäubungsmitteln im Dienst; bei Personalwechsel unverzüglich neu zu bestellen
+  nachweis:
+    typ: bestellungsurkunde-btm-verantwortliche-person
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: 5
+  rechtsgrundlage: § 29 BtMG (Strafvorschriften bei unbefugtem Umgang); § 32 BtMG (Ordnungswidrigkeiten, Höhe in Quelle verifizieren)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - betriebsuntersagung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus Inventar-Quelle BtMVV § 13 (Rollen-Achse, Strafrechtsrisiko-Pflicht)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtige offene Punkte: (1) § 13 BtMVV ist primär eine Verschreibungs-Sondernorm (Praxisbedarf, Hospiz, SAPV, Rettungsdienst)
+  — die organisatorische Bestellpflicht einer „verantwortlichen Person" im normalen ambulanten Pflegedienst ergibt sich rechtlich
+  eher aus Kombi § 14/15 BtMVV + Trägersorgfaltspflicht, nicht wortlautlich aus § 13. (2) Der Begriff „verantwortliche Person
+  nach BtMG § 5" ist erlaubnispflichtiger Status für BtM-Verkehrserlaubnis-Inhaber (Apotheken, Hersteller) und i.d.R. NICHT
+  auf Pflegedienste anwendbar, solange BtM patientenbezogen verschrieben werden. Diese Pflicht modelliert daher die in der
+  Branche übliche „interne BtM-Beauftragte" — der Begriff ist gesetzlich nicht legal definiert. (3) Geldbußen-Höhe nach §
+  32 BtMG bewusst null gelassen — Wortlaut prüfen. (4) Aufbewahrungsfrist BtM-Buch (vermutlich 3 Jahre nach § 14 BtMVV) bewusst
+  null — Wortlaut prüfen. (5) Pflicht greift faktisch nur bei eigenem BtM-Bestand; bei reiner Verabreichung patientenbezogen
+  verschriebener BtM ohne Lagerung minimal-Variante (Dokumentation auf Patientenebene). Eingrenzung Branche/Leistung vor Atlas-Freigabe
+  schärfen. Siehe verwandte (noch anzulegende) Pflichten: arzneimittel-btm-nachweisbuch-btmvv-§14, arzneimittel-btm-aufbewahrung-btmvv-§15,
+  arzneimittel-btm-verlustmeldung-btmg.'
+inferenz:
+- wenn:
+    org.btm_behandlung: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Wenn der Dienst angibt, keine Patient:innen mit Betäubungsmitteln zu versorgen, gibt es keinen Anlass zur
+      Bestellung einer BtM-verantwortlichen Person. Wird BtM-Versorgung später aufgenommen, muss die Pflicht vor erstmaligem
+      Umgang erfüllt werden (anlassbezogener Trigger).
+    next_steps:
+    - Profil-Flag org.btm_behandlung bei Aufnahme von Palliativ-/SAPV-/Schmerzpatient:innen aktualisieren
+    review_in_monaten: 12
+- wenn:
+    org.btm_behandlung: true
+    branche:
+      in:
+      - hospiz
+      - intensivpflege-ambulant
+      - pflege-stationaer
+      - kurzzeitpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: In Hospiz, Intensivpflege, stationärer und Kurzzeitpflege ist eigener BtM-Bestand (Notfallvorrat, Schmerzpumpen,
+      Opioide) faktisch Standard. Damit greifen §§ 14/15 BtMVV (Nachweisbuch, Aufbewahrung) und die Trägersorgfaltspflicht
+      zur schriftlichen Benennung einer verantwortlichen Person. Verstöße sind nach § 29 BtMG strafrechtlich bewehrt.
+    next_steps:
+    - Bestellungsurkunde für BtM-verantwortliche Person (i.d.R. PDL oder erfahrene Pflegefachkraft) ausstellen und unterschreiben
+      lassen
+    - BtM-Schrank gemäß § 15 BtMVV einrichten (verschlossen, Zugriff dokumentiert)
+    - BtM-Nachweisbuch nach § 14 BtMVV anlegen
+    - Verfahrensanweisung Verlust-/Diebstahlmeldung an Polizei und BfArM ergänzen
+    review_in_monaten: 12
+- wenn:
+    org.btm_behandlung: true
+    branche:
+      in:
+      - pflege-ambulant
+      - tagespflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Im ambulanten/Tagespflege-Setting werden BtM meist patientenbezogen verschrieben und beim Klienten gelagert
+      — dann reicht Dokumentation auf Patientenebene. Sobald der Dienst aber selbst BtM lagert/verwaltet (z.B. Notfallvorrat,
+      eigene Pumpenbestückung, zentrales Depot), ist die schriftliche Benennung einer verantwortlichen Person Pflicht. Konkrete
+      Lagersituation muss geprüft werden.
+    next_steps:
+    - 'Prüfen: Werden BtM nur patientenbezogen verabreicht oder auch im Dienst (zentral) gelagert?'
+    - 'Bei eigenem Bestand: Bestellungsurkunde ausstellen, BtM-Schrank + Nachweisbuch einrichten'
+    - 'Bei reiner patientenbezogener Verabreichung: SOP zur Dokumentation auf Patientenebene reicht — Pflicht entfällt'
+    review_in_monaten: 6

@@ -1,0 +1,84 @@
+id: e-check-dguv-v3
+titel: Wiederkehrende Prüfung ortsveränderlicher elektrischer Betriebsmittel (E-Check nach DGUV V3)
+kategorie: arbeitsschutz
+tags:
+- dguv-v3
+- elektrosicherheit
+- betriebsmittelpruefung
+- bgw
+- betrsichv
+- lebenszyklus
+quelle:
+  gesetz: DGUV Vorschrift 3 (Elektrische Anlagen und Betriebsmittel)
+  paragraph: § 5
+  link: https://publikationen.dguv.de/regelwerk/vorschriften/55/elektrische-anlagen-und-betriebsmittel
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 5 Prüfungen; konkretisierende Richtwerte in DGUV Information 203-071
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  bundesland: alle
+pflicht:
+  art: pruefung
+  beschreibung: 'Alle ortsveränderlichen elektrischen Betriebsmittel im Pflegedienst müssen regelmäßig durch eine Elektrofachkraft
+    (oder eine elektrotechnisch unterwiesene Person unter Verantwortung einer Elektrofachkraft) auf elektrische Sicherheit
+    geprüft werden — nach DIN VDE 0701-0702. Das betrifft NICHT nur medizintechnische oder pflegerelevante Geräte, sondern
+    AUSDRÜCKLICH AUCH alle Bürogeräte und Sozialraum-Geräte: Wasserkocher, Kaffeemaschine, Mikrowelle, Toaster, Drucker, Monitore,
+    Ladegeräte, Verlängerungskabel, Steckdosenleisten, Föhn, Staubsauger, dienstlich genutzte Handy- und Tablet-Ladegeräte.
+    Die Frequenz ist risikobasiert (DGUV Information 203-071): Bürobetrieb ca. 24 Monate, gemischter Betrieb ca. 12 Monate,
+    raue Umgebung kürzer. Jede Prüfung wird mit Prüfplakette am Gerät und schriftlichem Prüfprotokoll dokumentiert. Geräte
+    ohne gültige Prüfplakette dürfen formal nicht weiterbetrieben werden.'
+  verantwortlich:
+  - inhaber
+  - sicherheitsbeauftragte
+  frequenz: jaehrlich
+  erste_faelligkeit: vor erstmaliger Inbetriebnahme bzw. bei Übernahme in den Betrieb; danach im Richtwert-Intervall nach
+    DGUV Information 203-071 (Büro ca. 24 Monate, gemischter Pflegebetrieb ca. 12 Monate)
+  nachweis:
+    typ: pruefprotokoll-mit-pruefplakette
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: BetrSichV § 22 (OWi) bzw. § 23 (Straftat bei Gefahr für Leben/Gesundheit); parallel BGW-Beitragszuschlag
+    bei Unfall mit Mangel-Bezug
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Claude Opus 4.7, qm-research-agent v1.0.0, ohne Live-Web-Tools — alle Quellen prüfungsbedürftig)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'dguv-v3-pruefung-ortsveraenderlich' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) exakte Bußgeldhöhe BetrSichV § 22 belegen, (2) Richtwert-Tabelle DGUV Information 203-071 wortwörtlich
+  zitieren, (3) Aufbewahrungsfrist Prüfprotokoll klären (DGUV V3 selbst nennt keine Frist, Praxis 4 J. via BGW-Beitragsregress),
+  (4) Sonderfall mitgebrachte Privatgeräte / Klienten-Haushalt prüfen. Praxis-Relevanz HOCH: Bürogeräte (Wasserkocher, Kaffeemaschine,
+  Ladegeräte) werden in Pflegediensten fast nie geprüft — typischer MD-Begehungs- und Versicherer-Befund. Cross-Check mit
+  BGW-Branchenregel "Gesundheitsdienst" sinnvoll.'
+alias_of: dguv-v3-pruefung-ortsveraenderlich

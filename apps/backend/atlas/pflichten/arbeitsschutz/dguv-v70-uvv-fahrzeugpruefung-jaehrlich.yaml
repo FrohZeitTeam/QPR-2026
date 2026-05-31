@@ -1,0 +1,103 @@
+id: dguv-v70-uvv-fahrzeugpruefung-jaehrlich
+titel: Jährliche UVV-Prüfung der Dienstfahrzeuge durch einen Sachkundigen
+kategorie: arbeitsschutz
+tags:
+- dguv
+- fahrzeuge
+- flotte
+- leasing
+- sachkundigenpruefung
+- uvv
+quelle:
+  gesetz: DGUV Vorschrift 70 "Fahrzeuge"
+  paragraph: § 57
+  link: https://publikationen.dguv.de/regelwerk/vorschriften/1156/fahrzeuge
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Abschnitt VI Prüfungen, § 57 — Prüfung der Fahrzeuge durch Sachkundige (zu verifizieren gegen aktuelle
+    Fassung)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: pruefung
+  beschreibung: 'Alle vom Pflegedienst betrieblich eingesetzten Fahrzeuge (Dienstwagen, Touren-PKW, Transporter — auch Leasing-
+    und Mietfahrzeuge) sind mindestens einmal jährlich durch einen Sachkundigen (in der Regel Kfz-Meister, TÜV/DEKRA-Sachverständiger
+    oder qualifizierte Werkstatt) auf ihren betriebssicheren Zustand zu prüfen. Die Prüfung ist NICHT identisch mit HU/AU
+    und auch nicht durch diese ersetzt — sie kann zwar im selben Werkstatttermin durchgeführt werden, muss aber eine eigene
+    Prüfbescheinigung ergeben. Diese ist im Fahrzeug bzw. in der Flottenakte aufzubewahren. Achtung Leasing: Der Leasinggeber
+    übernimmt die UVV-Prüfung NICHT automatisch — Halter im UVV-Sinn ist der einsetzende Betrieb.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: jaehrlich
+  erste_faelligkeit: vor erster betrieblicher Inbetriebnahme des Fahrzeugs, danach spätestens 12 Monate nach letzter Prüfung
+  nachweis:
+    typ: pruefbescheinigung-sachkundiger
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: SGB VII § 209 (Bußgeldtatbestand bei Verstoß gegen UVV) — konkrete Bußgeldhöhe manuell zu verifizieren
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus Inventar-Eintrag DGUV V70 §57
+  bearbeiter: claude-opus-4.7-qm-research-agent
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Insbesondere: (1) §-Nummer in aktueller DGUV-V70-Fassung (§ 57 vs. § 36 ältere Fassung), (2) Bußgeldhöhe nach SGB VII §
+  209, (3) Aufbewahrungsfrist Prüfbescheinigung (Empfehlung 2 Jahre bis zur Folgeprüfung), (4) Auslegungsfrage Privat-PKW
+  mit dienstlicher Nutzung. Quelle DGUV Grundsatz 314-003 als Konkretisierung zur Sachkunde-Anforderung ergänzend prüfen.
+  Praxistipp aus Inventar: Prüfbescheinigung separat vom HU-Bericht ablegen, da unterschiedliche Rechtsgrundlagen.'
+inferenz:
+- wenn:
+    org.dienst_kfz: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Bei Einsatz von Dienst-Kfz (inkl. Leasing/Pool/dienstlich genutzte Privat-PKW) ist der Pflegedienst Halter
+      im UVV-Sinn und muss alle betrieblich eingesetzten Fahrzeuge jährlich durch einen Sachkundigen nach DGUV V70 §57 prüfen
+      lassen.
+    next_steps:
+    - Sachkundigen-Werkstatt (Kfz-Meister/TÜV/DEKRA) beauftragen
+    - Prüfbescheinigung pro Fahrzeug in Flottenakte ablegen (separat von HU-Bericht)
+    - 12-Monats-Wiedervorlage je Fahrzeug einrichten
+    review_in_monaten: 12
+- wenn:
+    org.dienst_kfz: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne betrieblich eingesetzte Fahrzeuge entfällt die UVV-Fahrzeugprüfung. Sobald der Dienst Dienst-Kfz (auch
+      Leasing oder dienstlich genutzte Privat-PKW) einsetzt, greift die jährliche Sachkundigenprüfung.
+    next_steps:
+    - Bei Anschaffung/Leasing eines Dienst-Kfz Profilfeld aktualisieren
+    - Vor erster betrieblicher Inbetriebnahme Sachkundigenprüfung durchführen lassen
+    review_in_monaten: 12
+- wenn:
+    org.kfz_personenbefoerderung: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Bei Personenbeförderung von Klient:innen (z.B. Tagespflege-Fahrdienst) sind die eingesetzten Fahrzeuge zwingend
+      betriebliche Fahrzeuge im Sinne der DGUV V70 und unterliegen damit der jährlichen Sachkundigenprüfung — unabhängig davon,
+      ob es sich um Pool- oder Leasingfahrzeuge handelt.
+    next_steps:
+    - Alle Personentransport-Fahrzeuge in Flottenliste erfassen
+    - Sachkundigenprüfung jährlich terminieren, idealerweise mit HU/AU koppeln (aber separate Bescheinigung!)
+    review_in_monaten: 12

@@ -1,0 +1,115 @@
+id: rki-haendehygiene-empfehlung
+titel: KRINKO-Empfehlung Händehygiene im Pflegedienst umsetzen
+kategorie: hygiene
+tags:
+- haendehygiene
+- krinko
+- rki
+- infektionsschutz
+- hygieneplan
+- md-qpr-relevant
+quelle:
+  gesetz: KRINKO-Empfehlung „Händehygiene in Einrichtungen des Gesundheitswesens" (RKI/KRINKO 2016)
+  paragraph: Bundesgesundheitsblatt 59 (2016) 1189–1220
+  link: https://www.rki.de/DE/Themen/Infektionskrankheiten/Krankenhaushygiene/Kommission/Empfehlungen/Empfehlungen_node.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Kapitel 4 (Indikationen der Händedesinfektion) und Kapitel 6 (Schulung); konkrete Seiten manuell verifizieren
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: konzept
+  beschreibung: 'Der Pflegedienst muss die KRINKO-Empfehlung Händehygiene im Hygieneplan abbilden und im Alltag umsetzen:
+    5 Indikationen der Händedesinfektion (WHO/KRINKO) sind allen Mitarbeitenden bekannt, ein VAH-gelistetes alkoholisches
+    Händedesinfektionsmittel ist überall verfügbar wo gepflegt wird (auch in der Tour-Tasche bei ambulant), Schmuck-/Ringe-Frei-Regel
+    an Händen und Unterarmen, Hautschutz- und Hautpflegeplan, regelmäßige Schulung des Personals. Die Empfehlung ist formal
+    keine Pflicht, hat aber über § 23 IfSG Vermutungswirkung — wer davon abweicht, muss schriftlich begründen können. Der
+    MD prüft die Umsetzung im Rahmen der QPR mit.'
+  verantwortlich:
+  - pdl
+  - hygienebeauftragte
+  - qmb
+  frequenz: jaehrlich
+  erste_faelligkeit: mit Aufnahme des Betriebs bzw. bei Einstellung neuer Mitarbeitender (Erstunterweisung), danach mindestens
+    jährliche Wiederholung der Händehygiene-Schulung
+  nachweis:
+    typ: schulungsnachweis-und-hygieneplan-kapitel
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus:
+  - ifsg-§36-hygieneplan
+md_qpr_aspekt:
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — KRINKO-Händehygiene-Empfehlung 2016 als Hygieneplan-Baustein mit Vermutungswirkung § 23 IfSG
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtig: KRINKO ist Empfehlung, keine Pflicht — Verbindlichkeit entsteht über § 23 Abs. 3 IfSG (Vermutungswirkung Stand
+  der medizinischen Wissenschaft) und mittelbar über § 36 IfSG (Hygieneplan-Pflicht). Direkte Geldbuße KRINKO-Verstoß: keine.
+  Mittelbare Sanktion bei fehlender Umsetzung im Hygieneplan: § 73 IfSG bis 25.000 € — gehört aber zur Pflicht ifsg-§36-hygieneplan,
+  nicht hierher. Schulungsfrequenz „jaehrlich" ist Branchenstandard (TRBA 250, allgemeine Arbeitsschutz-Unterweisung) — KRINKO
+  2016 selbst spricht von „regelmäßig" ohne starre Zahl. Aufbewahrung Schulungsnachweise: bewusst null gelassen, manuell klären
+  (TRBA 250 ggf. 2 Jahre, IfSG-Hygiene-Doku-Praxis 5 Jahre). MD-QPR-Aspekt-Codes (qb-Nummern) noch nicht eingetragen — Mensch
+  muss aktuelle QPR-Aspekt-Liste konsultieren. Anwendbarkeit § 23 IfSG auf ambulante Pflege juristisch umstritten — faktisch
+  durch MD-Prüfpraxis aber etabliert.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: KRINKO-Händehygiene-Empfehlung gilt über Vermutungswirkung § 23 IfSG für alle Pflege-Settings mit direktem
+      Patient:innenkontakt. MD prüft Umsetzung im Rahmen der QPR (Prüfteil 2). Schulung mindestens jährlich + Hygieneplan-Kapitel
+      + VAH-gelistetes Händedesinfektionsmittel erforderlich.
+    next_steps:
+    - Hygieneplan-Kapitel Händehygiene erstellen/prüfen (5 WHO-Indikationen)
+    - VAH-gelistetes alkoholisches Händedesinfektionsmittel beschaffen (auch Tour-Tasche bei ambulant)
+    - Jährliche Schulung aller pflegerisch Tätigen planen und dokumentieren
+    - Hautschutz- und Hautpflegeplan erstellen
+    - Schmuck-/Ringe-Frei-Regel im QM-Handbuch verankern
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Betreutes Wohnen und Pflege-WG nach §38a sind keine klassischen Pflege-Settings im Geltungsbereich der KRINKO-Händehygiene-Empfehlung
+      (kein direkter behandlungspflegerischer Versorgungsauftrag). Wenn dort dennoch SGB-V-Leistungen erbracht werden, greift
+      die Pflicht über die andere Branche.
+    next_steps:
+    - Prüfen, ob zusätzlich SGB-V-häusliche-Krankenpflege erbracht wird — dann gilt KRINKO doch
+    - Allgemeine Hygiene-Basics dennoch im QM verankern (best practice)
+    review_in_monaten: 24

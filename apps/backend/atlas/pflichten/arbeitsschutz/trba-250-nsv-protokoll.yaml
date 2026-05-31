@@ -1,0 +1,125 @@
+id: trba-250-nsv-protokoll
+titel: 'Nadelstich-/Schnittverletzung: SOP + Einzelfall-Dokumentation + D-Arzt-Vorstellung'
+kategorie: arbeitsschutz
+tags:
+- nadelstichverletzung
+- nsv
+- biostoffv
+- d-arzt
+- postexpositionsprophylaxe
+- hiv-hbv-hcv
+- arbeitsmedizinische-vorsorge
+quelle:
+  gesetz: TRBA 250 (Biologische Arbeitsstoffe im Gesundheitswesen und in der Wohlfahrtspflege) i.V.m. ArbMedVV § 5a und SGB
+    VII § 34
+  paragraph: TRBA 250 Pkt. 4.2.5 / 6; ArbMedVV § 5a; SGB VII § 34
+  link: https://www.baua.de/DE/Angebote/Regelwerk/TRBA/TRBA-250.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: TRBA 250 Abschnitt 6 (Maßnahmen nach Exposition); ArbMedVV § 5a (Vorsorge nach Exposition)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Jeder Pflegedienst muss eine schriftliche Vorgehensanweisung haben, was eine Pflegekraft nach einem Nadelstich,
+    einer Schnitt- oder Schürfverletzung mit potenziell infektiösem Material sofort zu tun hat: Stichkanal bluten lassen bzw.
+    spreizen, mit Antiseptikum spülen, unverzüglich den nächstgelegenen Durchgangsarzt aufsuchen (Adresse muss in der SOP
+    stehen), Ereignis ins Verbandbuch und in eine eigene NSV-Einzelfall-Dokumentation eintragen. Die NSV-Doku enthält: Datum/Uhrzeit,
+    Tätigkeit, Instrument, Indexpatient (sofern bekannt), durchgeführte Erstmaßnahmen, D-Arzt-Befund, sowie den HIV-/HBV-/HCV-Sero-Status
+    der betroffenen Pflegekraft im Verlauf (Initialserologie + Nachkontrollen). Bei Arbeitsunfähigkeit > 3 Tagen zusätzlich
+    Unfallanzeige an die BGW (§ 193 SGB VII).'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: anlassbezogen
+  erste_faelligkeit: SOP muss vor Aufnahme des Betriebs vorliegen; Einzelfall-Dokumentation unverzueglich nach jedem Ereignis
+  nachweis:
+    typ: nsv-einzelfall-dokumentation-plus-verbandbuch-plus-d-arzt-bericht
+    format: pdf
+    aufbewahrung_jahre: 40
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: BioStoffV § 19 (OWiG) bei fehlender Betriebsanweisung/Maßnahmen nach Exposition; SGB VII bei unterlassener
+    Unfallanzeige
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus:
+  - biostoffv-gefaehrdungsbeurteilung
+  - hygieneplan-ifsg
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Welle Lebenszyklus, KI-Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7 / qm-research-agent v1.0.0
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) Frequenz Sero-Nachkontrollen (DGUV-Info 250-455 / RKI) nicht im YAML, da nicht wortlautlich in Primärnorm.
+  (2) Aufbewahrung 40 Jahre nach ArbMedVV § 7 / BioStoffV Anhang II — Geltung für jede NSV oder nur RG3-Exposition prüfen.
+  (3) Bußgeld-Obergrenze BioStoffV § 19 / ChemG § 28 verifizieren. (4) D-Arzt-Pflicht koppelt an SGB VII § 34 — in der Pflege
+  wegen PEP-Zeitfenster faktisch immer indiziert; SOP-Formulierung bewusst „sofortige Vorstellung". (5) Eigene SOP vs. Bestandteil
+  Hygieneplan/Betriebsanweisung § 14 BioStoffV — hier als eigenständige Verfahrensanweisung modelliert, weil prüf- und schulungsrelevant
+  abgrenzbar.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte sind nicht Adressat der Arbeitgeber-Pflicht nach TRBA 250/BioStoffV
+      (keine Beschäftigten = keine NSV-Schutzpflicht im arbeitsrechtlichen Sinne). Bei erster Einstellung wird SOP sofort
+      erforderlich.
+    next_steps:
+    - 'Bei Einstellung erster Pflegekraft: SOP NSV erstellen'
+    - D-Arzt-Adresse in der Region recherchieren und in SOP eintragen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Jeder Pflegedienst mit Beschäftigten in den genannten Settings hat Umgang mit potenziell infektiösem Material
+      (Kanülen, Lanzetten, Wundversorgung). TRBA 250 Pkt. 6 i.V.m. BioStoffV § 13 verlangt eine schriftliche Verfahrensanweisung
+      für Maßnahmen nach Exposition; SGB VII § 34 macht die D-Arzt-Vorstellung pflichtig. Aufbewahrung 40 Jahre nach ArbMedVV.
+    next_steps:
+    - SOP 'Vorgehen nach Nadelstich-/Schnittverletzung' erstellen
+    - Nächstgelegene D-Arzt-Praxis identifizieren und in SOP fixieren
+    - NSV-Einzelfall-Dokumentationsvorlage anlegen (HIV/HBV/HCV-Sero-Verlauf)
+    - Verbandbuch sicherstellen
+    - Mitarbeiter-Schulung zu Sofortmaßnahmen
+    review_in_monaten: 24

@@ -1,0 +1,112 @@
+id: rolle-hygienebeauftragte-pflegefachkraft
+titel: Hygienebeauftragte Pflegefachkraft (HBPK) benennen und qualifizieren
+kategorie: hygiene
+tags:
+- hygienemanagement
+- rolle
+- benennung
+- krinko
+- landesrecht
+- infektionsschutz
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG) i.V.m. KRINKO-Empfehlungen und Medizinhygiene-Verordnungen der Laender
+  paragraph: § 23 IfSG (Verordnungsermaechtigung Abs. 8) i.V.m. § 36 IfSG; KRINKO-Empfehlung "Infektionspraevention in Heimen"
+    2005
+  link: https://www.gesetze-im-internet.de/ifsg/__23.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 23 Abs. 3 (Adressatenkreis) und Abs. 8 (Landes-Verordnungsermaechtigung); KRINKO-Empfehlung BGBl
+    2005, 48:1061-1080, Abschnitt zur Hygieneorganisation
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: bestellung
+  beschreibung: Der Pflegedienst benennt schriftlich eine Hygienebeauftragte Pflegefachkraft (HBPK) mit nachgewiesener Zusatzqualifikation
+    (marktueblich 40-Stunden-Lehrgang nach RKI/DGKH-Curriculum). Die HBPK ist verantwortlich fuer den Hygieneplan, Schulung
+    der Mitarbeitenden, Begehungen, Ausbruchs-Management und Schnittstelle zum Gesundheitsamt. In kleinen ambulanten Diensten
+    haeufig in Personalunion mit PDL — Auslegung nach Bundesland pruefen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: bei Betriebsaufnahme bzw. unverzueglich bei Ausscheiden der bisherigen HBPK
+  nachweis:
+    typ: bestellungsurkunde-mit-qualifikationsnachweis
+    format: pdf
+    aufbewahrung_jahre: null
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Rechtsgrundlage in ambulanter Pflege unklar, Quellen und §-Nummern menschlich zu verifizieren
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bussgelder manuell verifizieren vor Atlas-Reife review.
+  KRITISCH: Bundesrechtliche Pflicht zur Benennung einer HBPK in der AMBULANTEN Pflege ist NICHT eindeutig belegt. § 23 IfSG
+  listet ambulante Pflegedienste nicht im Adressatenkreis; Pflicht ergibt sich ggf. erst ueber Landes-Medizinhygiene-VOs (sehr
+  uneinheitlich) und KRINKO-Empfehlungen (Stand der Wissenschaft via § 23 Abs. 3 IfSG, aber keine direkte Bussgeldnorm). Vor
+  Freigabe: (a) Bundeslaender-Matrix erstellen, (b) bei reiner KRINKO-Empfehlung statt Landes-Pflicht ggf. als Empfehlung
+  kennzeichnen oder pro Bundesland aufsplitten, (c) Sanktion vollstaendig leer gelassen weil keine direkte Bussgeldnorm in
+  § 73 IfSG fuer "keine HBPK benannt" gefunden; mittelbare Folgen (Versorgungsvertrags-Pruefung MD) sind moeglich aber pruefungsbedürftig,
+  (d) 40h-Schulung ist Marktkonvention, keine bundesgesetzliche Stundenzahl fuer Pflege.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: In stationaeren Settings, Tages- und Kurzzeitpflege ergibt sich die Pflicht zur Benennung einer Hygienebeauftragten
+      Pflegefachkraft regelmaessig aus den Medizinhygiene-Verordnungen der Laender i.V.m. § 23 IfSG und KRINKO-Empfehlung
+      2005 zur Infektionspraevention in Heimen.
+    next_steps:
+    - HBPK schriftlich bestellen
+    - 40h-Lehrgang nach RKI/DGKH-Curriculum nachweisen
+    - Hygieneplan und Schulungsplan etablieren
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    org.bestehende_rollen.hygienebeauftragte: false
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Fuer ambulante Pflegedienste (inkl. Intensivpflege ambulant) ist die bundesrechtliche Pflicht zur Benennung
+      einer HBPK nicht eindeutig — sie ergibt sich nur ueber landesrechtliche Medizinhygiene-Verordnungen, die stark variieren.
+      Ohne Bundesland-Auswertung pro Standort und Pruefung der jeweiligen Landes-VO kann der Status nicht abschliessend bestimmt
+      werden.
+    next_steps:
+    - Landes-Medizinhygiene-Verordnung pro Standort pruefen
+    - Bundeslaender-Matrix der HBPK-Pflicht in ambulanter Pflege ergaenzen
+    - Bei Unklarheit als gute fachliche Praxis (KRINKO) trotzdem benennen
+    review_in_monaten: 6
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    org.bestehende_rollen.hygienebeauftragte: true
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Eine Hygienebeauftragte ist bereits benannt — die Bestellungs-Pflicht (einmalige Handlung) ist damit erfuellt.
+      Periodische Folge-Pflichten (Fortbildung, Re-Bestellung bei Personalwechsel) sind separate Pflichten und nicht von dieser
+      Bestellungs-Pflicht abgedeckt.
+    next_steps:
+    - Bestellungsurkunde und Qualifikationsnachweis (40h-Lehrgang) im Atlas hinterlegen
+    - Bei Ausscheiden der HBPK unverzueglich neu bestellen
+    review_in_monaten: 24

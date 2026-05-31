@@ -1,0 +1,91 @@
+id: dguv-v2-betriebsaerztliche-betreuung
+titel: Betriebsarzt und Fachkraft für Arbeitssicherheit schriftlich bestellen (DGUV V2 / ASiG)
+kategorie: arbeitsschutz
+tags:
+- arbeitsmedizin
+- arbeitssicherheit
+- dguv-v2
+- asig
+- bgw
+- unternehmermodell
+- bestellung
+quelle:
+  gesetz: Gesetz über Betriebsärzte, Sicherheitsingenieure und andere Fachkräfte für Arbeitssicherheit (ASiG) i.V.m. DGUV
+    Vorschrift 2 (BGW)
+  paragraph: ASiG §§ 2, 5, 6; DGUV V2 § 2 mit Anlagen 2 und 3
+  link: https://www.gesetze-im-internet.de/asig/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: ASiG §§ 2 (Betriebsarzt), 5 (Bestellung BA), 6 (Bestellung Sifa); DGUV V2 Anlage 2 (Regelbetreuung)
+    und Anlage 3 (alternative bedarfsorientierte Betreuung / Unternehmermodell BGW)
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 1
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: 'Jeder ambulante Pflegedienst muss ab dem ersten Beschäftigten einen Betriebsarzt UND eine Fachkraft für Arbeitssicherheit
+    (Sifa) schriftlich bestellen — meist durch Vertrag mit einem externen BGW-Vertragspartner. Zwei Wege sind zulässig: (1)
+    Regelbetreuung mit festen Einsatzzeiten pro Jahr nach DGUV V2 Anlage 2 (Branchenanwendung BGW, abhängig von der Beschäftigtenzahl
+    und der Betreuungsgruppe), oder (2) für Kleinbetriebe mit in der Regel bis zu 50 Beschäftigten das alternative Unternehmermodell
+    der BGW nach DGUV V2 Anlage 3: der Inhaber bzw. die Inhaberin absolviert Motivations- und Informations-Seminare und ruft
+    BA/Sifa anlassbezogen ab. In beiden Fällen ist die schriftliche Bestellung Pflicht und vorzuhalten; bei BGW-Prüfung oder
+    Arbeitsschutz-Begehung ist sie vorzulegen.'
+  verantwortlich:
+  - inhaber
+  frequenz: einmalig
+  erste_faelligkeit: vor Aufnahme der Beschäftigung des ersten Mitarbeitenden (spätestens mit dessen Arbeitsbeginn)
+  nachweis:
+    typ: schriftliche Bestellung / Betreuungsvertrag mit BA und Sifa (bzw. Teilnahmebescheinigungen Unternehmermodell)
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: DGUV V2 § 6 (Ordnungswidrigkeiten) i.V.m. SGB VII § 209 — exakter Bußgeldrahmen vor Atlas-Reife verifizieren
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche memory-only, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. Offene Punkte (siehe Themen-Notebook): (a) konkrete Höhe Bußgeld nach SGB VII § 209 Abs. 1 Nr. 1; (b) Schriftform
+  vs. Textform in ASiG §§ 5/6 nach aktuellem Stand; (c) Schwellenwert Unternehmermodell „bis 50 Beschäftigte" wortlautlich
+  aus DGUV V2 Anlage 3; (d) Einsatzzeiten- Tabelle DGUV V2 Anlage 2 Pflege als separate Pflicht `dguv-v2-einsatzzeiten-pflege`
+  zu modellieren; (e) weitere Praxis-Folge „BGW-Beitragsanpassung bei Nichtbestellung" ist im Schema-Enum `weitere_folgen`
+  nicht abbildbar — ggf. Schema-ADR. Hinweis Pfadwahl: Unternehmermodell ist Alternative innerhalb DGUV V2, nicht Befreiung
+  — die Bestellpflicht bleibt in beiden Modellen bestehen. ASA (ASiG § 11) ab > 20 Beschäftigte ist eine separate Pflicht
+  und nicht hier modelliert.'
+inferenz:
+- wenn:
+    branche: pflege-ambulant
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: ASiG §§ 5, 6 i.V.m. DGUV V2 verpflichten jeden Arbeitgeber ab dem ersten Beschäftigten zur schriftlichen
+      Bestellung von Betriebsarzt UND Sifa — entweder als Regelbetreuung (Anlage 2) oder im BGW-Unternehmermodell (Anlage
+      3, bis ca. 50 MA).
+    next_steps:
+    - 'Betreuungsmodell wählen: Regelbetreuung vs. BGW-Unternehmermodell (bis ~50 MA)'
+    - Betreuungsvertrag mit BGW-Vertragspartner für BA + Sifa schriftlich abschließen bzw. Teilnahme am Unternehmermodell-Seminar
+      buchen
+    - Bestellungsurkunden / Verträge / Teilnahmebescheinigungen für BGW-Begehung vorhalten
+- wenn:
+    branche: pflege-ambulant
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Solo-Selbstständige ohne Beschäftigte sind keine Arbeitgeber i.S.d. ASiG — Bestellpflicht greift erst mit
+      Einstellung des ersten Mitarbeitenden.
+    review_in_monaten: 12

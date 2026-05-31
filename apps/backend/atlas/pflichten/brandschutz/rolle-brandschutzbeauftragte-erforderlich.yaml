@@ -1,0 +1,122 @@
+id: rolle-brandschutzbeauftragte-erforderlich
+titel: Brandschutzbeauftragte:n schriftlich bestellen (bei erhöhter Brandgefährdung)
+kategorie: brandschutz
+tags:
+- brandschutz
+- rollen
+- gefaehrdungsbeurteilung
+- sonderbau
+- landesrecht
+quelle:
+  gesetz: DGUV Information 205-003 (Aufgaben, Qualifikation, Ausbildung und Bestellung von Brandschutzbeauftragten) i.V.m.
+    jeweiliger Landesbauordnung / Sonderbau-Verordnung
+  paragraph: ''
+  link: https://publikationen.dguv.de/regelwerk/dguv-informationen/1090/aufgaben-qualifikation-ausbildung-und-bestellung-von-brandschutzbeauftragten
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: DGUV Information 205-003 Abschnitt 3 (Bestellung) — exakte Abschnittsnummer vor Atlas-Reife verifizieren
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: Wenn die Gefährdungsbeurteilung eine erhöhte Brandgefährdung ergibt oder die Baugenehmigung / Sonderbau-Verordnung
+    des Bundeslandes es verlangt (z.B. bei angeschlossener Tagespflege, größeren Bürostandorten mit Lagerflächen, E-Mobilitäts-Ladeplätzen),
+    muss der Betrieb eine:n Brandschutzbeauftragte:n schriftlich bestellen. Für einen reinen ambulanten Dienst mit normalem
+    Büro ohne stationäre Räume entsteht diese Pflicht in der Regel NICHT — Brandschutzhelfer (separate Pflicht) reichen dann.
+    Bestellung erfolgt schriftlich durch die Geschäftsführung; die bestellte Person muss vorab eine anerkannte Ausbildung
+    nach DGUV Information 205-003 / vfdb 12-09/01 absolviert haben.
+  verantwortlich:
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: sobald Gefährdungsbeurteilung erhöhte Brandgefährdung feststellt ODER baurechtliche/versicherungsrechtliche
+    Auflage greift
+  nachweis:
+    typ: bestellungsurkunde-brandschutzbeauftragte
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: ''
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus:
+  - arbschg-§5-gefaehrdungsbeurteilung
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
+  bearbeiter: Claude Opus 4.7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kernpunkte: (1) Für reinen ambulanten Dienst i.d.R. KEINE Bestellpflicht — Pflicht entsteht erst aus erhöhter Brandgefährdung
+  (DGUV Information 205-003) oder Sonderbau-Verordnung des Bundeslandes (z.B. wenn Tagespflege angeschlossen). (2) Brandschutzhelfer-Pflicht
+  (DGUV Information 205-023, ASR A2.2) ist DAVON UNABHÄNGIG und immer einschlägig — separate Pflicht. (3) Bundeseinheitliche
+  §-Bestellpflicht existiert nicht; Landesrecht / Sonderbau-VO maßgeblich — vor Freigabe ggf. pro Bundesland aufspalten oder
+  bewusst als anlassbezogene Rahmenpflicht belassen. (4) Sanktion direkt nicht belegt; mittelbar über Bauaufsicht, Sachversicherer
+  (Prämienanpassung/Leistungsverweigerung), und im Brandfall ggf. §§ 222/319 StGB (Strafrechtsrisiko). (5) Qualifikationsanforderung
+  an die Person (Ausbildung nach DGUV 205-003 / vfdb 12-09/01) ist Voraussetzung für gültige Bestellung — ggf. eigene Pflicht-YAML
+  „brandschutzbeauftragte-qualifikation" anlegen.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - tagespflege
+      - pflege-stationaer
+      - kurzzeitpflege
+      - hospiz
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Sobald neben dem ambulanten Dienst eine Tagespflege, Kurzzeit-/stationäre Pflege oder ein Hospiz betrieben
+      wird, handelt es sich baurechtlich regelmäßig um Sonderbauten mit erhöhter Brandgefährdung (Aufenthaltsräume für hilfsbedürftige
+      Personen, größere Personenzahl). Landesbauordnung/Sonderbau-VO bzw. die Gefährdungsbeurteilung verlangen dann typischerweise
+      eine:n schriftlich bestellte:n Brandschutzbeauftragte:n nach DGUV Information 205-003. Endgültige Pflicht hängt vom
+      konkreten Bauantrag/Brandschutzkonzept ab — daher 'vermutlich-erforderlich' statt harter Pflicht.
+    next_steps:
+    - Baugenehmigung / Brandschutzkonzept des Standorts auf Auflage 'Brandschutzbeauftragte:r' prüfen
+    - Gefährdungsbeurteilung Brandschutz aktualisieren und Ergebnis dokumentieren
+    - 'Bei Bestätigung: Person mit Ausbildung nach DGUV 205-003 / vfdb 12-09/01 schriftlich durch GF bestellen'
+    review_in_monaten: 12
+- wenn:
+    branche:
+    - pflege-ambulant
+    org.eigene_geschaeftsraeume: true
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige:r mit eigenem Büro, aber ohne weitere Beschäftigte: Eine erhöhte Brandgefährdung im
+      Sinne von DGUV 205-003 liegt im klassischen Heimbüro praktisch nie vor, eine baurechtliche Auflage zur Bestellung einer/eines
+      Brandschutzbeauftragten ist hier untypisch. Pflicht kann aber später entstehen, wenn Wachstum, Lagerflächen, E-Mobilitäts-Ladeplätze
+      oder ein Sonderbau hinzukommen — daher anlassbezogen weiter beobachten, nicht endgültig verneinen.'
+    next_steps:
+    - 'Bei Anmietung größerer/neuer Geschäftsräume: Brandschutzkonzept und Gefährdungsbeurteilung erneut prüfen'
+    - Brandschutzhelfer-Pflicht (separate Pflicht) bleibt davon unberührt
+    review_in_monaten: 24
+- wenn:
+    branche:
+    - pflege-ambulant
+    org.eigene_geschaeftsraeume: true
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: 'Reiner ambulanter Pflegedienst mit normalem Büro-Standort ohne stationäre Räume, ohne Tagespflege-Anschluss
+      und ohne bekannten Sonderbau-Status: Laut DGUV Information 205-003 entsteht hier in der Regel KEINE Bestellpflicht für
+      Brandschutzbeauftragte; Brandschutzhelfer (separate Pflicht, immer einschlägig) reichen. Pflicht kann aufleben, wenn
+      die Gefährdungsbeurteilung erhöhte Brandgefährdung feststellt oder baurechtliche/versicherungsrechtliche Auflagen greifen.'
+    next_steps:
+    - Gefährdungsbeurteilung Brandschutz dokumentiert vorhalten
+    - Bei wesentlichen Änderungen am Standort (Lager, Ladepunkte, Erweiterung) erneut prüfen
+    - Separate Pflicht 'Brandschutzhelfer ausbilden' nicht vergessen
+    review_in_monaten: 24

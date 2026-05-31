@@ -1,0 +1,73 @@
+id: ifsg-§20-masern-einstellung
+titel: Masern-Immunitätsnachweis bei Einstellung (Geburtsjahr nach 1970)
+kategorie: personalqualifikation
+tags:
+- masern
+- impfnachweis
+- einstellung
+- ifsg
+- masernschutzgesetz
+- personalakte
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG)
+  paragraph: § 20 Abs. 9a
+  link: https://www.gesetze-im-internet.de/ifsg/__20.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 20 Absatz 9a in Verbindung mit Absatz 8 IfSG
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: 'Vor Beginn der Tätigkeit muss jede neu eingestellte Person, die nach dem 31.12.1970 geboren ist, einen Masern-Immunitätsnachweis
+    vorlegen. Zulässig sind: ärztliches Impfzeugnis über zwei Masernimpfungen, ärztliches Attest über Immunität (z.B. positiver
+    Titer), ärztliches Attest über eine medizinische Kontraindikation gegen die Impfung, oder ein bereits zuvor erbrachter
+    Nachweis. Ohne Nachweis darf die Person nicht in der Einrichtung tätig werden — das gilt nicht nur für festangestellte
+    Pflegekräfte, sondern auch für Azubis, Praktikant:innen, FSJ/BFD und Honorarkräfte. Die Einrichtungsleitung muss bei fehlendem
+    Nachweis zusätzlich das zuständige Gesundheitsamt benachrichtigen.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: vor Beginn der Tätigkeit (bei Einstellung)
+  nachweis:
+    typ: impfausweis-oder-aerztliches-attest
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: IfSG § 73 (Bußgeldvorschriften) — konkrete Tatbestandsnummer für Verstoß gegen § 20 Abs. 9a menschlich
+    zu verifizieren
+  weitere_folgen:
+  - betriebsuntersagung
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Erstrecherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'masernschutz-nachweis-pflege' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Gilt seit 01.03.2020 (Masernschutzgesetz). Geburtsjahrgrenze: nach dem 31.12.1970. Personenkreis weiter als "Beschäftigte":
+  auch Azubis, Praktikanten, FSJ/BFD, Honorarkräfte. Bestandsmitarbeitende waren bis 31.07.2022 zu erfassen (Übergangsfrist)
+  — hier nicht abgebildet, diese YAML deckt NEU-Einstellungen. Separate Pflicht-YAML "Meldung an Gesundheitsamt bei fehlendem
+  Nachweis" ist offen (Empfehlung: in nächster Welle anlegen). Aufbewahrungsfrist nicht explizit im IfSG; null gelassen. Sanktionshöhe
+  nach § 73 IfSG: in Sekundärquellen kursieren bis zu 2.500 EUR, ohne Primärquellverifikation hier null.'
+alias_of: masernschutz-nachweis-pflege

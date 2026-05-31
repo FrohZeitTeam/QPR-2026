@@ -1,0 +1,81 @@
+id: bgw-anmeldung-gruendung
+titel: Anmeldung des Pflegedienstes bei der BGW binnen einer Woche nach Eröffnung
+kategorie: arbeitsschutz
+tags:
+- bgw
+- gruendung
+- unfallversicherung
+- anmeldung
+quelle:
+  gesetz: Siebtes Buch Sozialgesetzbuch (SGB VII) - Gesetzliche Unfallversicherung
+  paragraph: § 192
+  link: https://www.gesetze-im-internet.de/sgb_7/__192.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 192 Abs. 1 SGB VII - Mitteilungspflicht binnen einer Woche nach Eröffnung/Übernahme des Unternehmens
+    (Absatz-Nummer vor Atlas-Reife verifizieren)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+pflicht:
+  art: meldung
+  beschreibung: Wer ein ambulantes Pflegeunternehmen neu eröffnet oder übernimmt, muss das Unternehmen binnen einer Woche
+    schriftlich oder elektronisch bei der zuständigen Berufsgenossenschaft - das ist für die ambulante Pflege immer die BGW
+    (Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege) - anmelden. Praktisch geht das über das Online-Formular
+    der BGW (bgw-online.de). Mitzuteilen sind u.a. Art des Unternehmens, Eröffnungs-/Übernahmedatum, Zahl der Beschäftigten
+    und voraussichtliche Lohnsumme. Die Anmeldung löst die Pflichtmitgliedschaft, den Unfallversicherungsschutz aller Beschäftigten
+    und die spätere laufende Beitragspflicht aus. Die Pflicht trifft den Unternehmer (Inhaber/Geschäftsführer) persönlich.
+  verantwortlich:
+  - inhaber
+  frequenz: einmalig
+  erste_faelligkeit: binnen einer Woche nach Eröffnung oder Übernahme des Unternehmens
+  nachweis:
+    typ: bgw-anmeldebestaetigung-und-mitgliedsnummer
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: SGB VII § 209 (Bußgeldvorschriften) - konkrete Obergrenze vor Atlas-Reife aus Gesetzestext verifizieren
+  weitere_folgen:
+  - haftpflicht
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only, ohne Live-Web-Tools)
+  bearbeiter: Claude Opus 4.7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools - Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. Offene Punkte: (1) Exakte Absatz-Nummer der Wochenfrist in § 192 SGB VII in aktueller Fassung. (2) Bußgeld-Obergrenze
+  nach § 209 SGB VII bei Verstoß gegen § 192. (3) Säumniszuschläge bei verspäteter Beitragszahlung gehören rechtlich zu §
+  24 SGB IV, nicht in dieses YAML - eigene Pflicht ''sgb-iv-§24-saeumniszuschlag'' anlegen. (4) Folgepflichten als eigene
+  YAMLs zu erfassen: laufende Beitragspflicht (SGB VII § 150), Stammdatenmeldung bei Änderungen (§ 192 weitere Absätze), Lohnnachweis-Pflicht
+  (§ 165 SGB VII). (5) Frage ''persönliche Haftung des Inhabers'' ergibt sich aus der Unternehmer-Adressierung in § 192, nicht
+  aus eigener Sanktionsnorm. (6) BGW-Unternehmermodell ist freiwillige Alternative zur Regelbetreuung nach DGUV V2 - eigene
+  Pflicht/Option, nicht hier. (7) Persönliche Pflichtversicherung des Unternehmers in der BGW (Pflegedienst-Branche) folgt
+  aus BGW-Satzung - vor Atlas-Reife dort verifizieren, ob auch Solo-Selbstständige ohne Beschäftigte anmeldepflichtig sind.
+  (8) Wortlaut Kontext ''nach Aufnahme der Beschäftigung'' vs. Gesetzeswortlaut ''nach Eröffnung/Übernahme des Unternehmens''
+  - im Beschreibungstext der Gesetzeswortlaut gewählt.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Nach § 192 SGB VII muss jeder neu eröffnete/übernommene ambulante Pflegedienst binnen einer Woche bei der
+      BGW angemeldet werden — gilt unabhängig von Rechtsform, Größe oder Bundesland. Bei bereits laufendem Betrieb gilt die
+      Pflicht als nachzuholen, falls die Anmeldung nie erfolgt ist.
+    next_steps:
+    - Online-Anmeldung über bgw-online.de (Art des Unternehmens, Eröffnungsdatum, Beschäftigtenzahl, voraussichtliche Lohnsumme)
+    - BGW-Mitgliedsnummer + Anmeldebestätigung als Nachweis ablegen
+    - Prüfen ob persönliche Unternehmer-Pflichtversicherung (BGW-Satzung Pflegebranche) zusätzlich anzumelden ist

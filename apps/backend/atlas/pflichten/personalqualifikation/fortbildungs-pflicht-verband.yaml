@@ -1,0 +1,84 @@
+id: fortbildungs-pflicht-verband
+titel: 'Fortbildung Pflegefachkräfte: 24 h/Jahr (Verbandsempfehlung / Kammer-Pflicht)'
+kategorie: personalqualifikation
+tags:
+- fortbildung
+- personalentwicklung
+- verbaende
+- pflegekammer
+- md-pruefung
+quelle:
+  gesetz: Verbandsempfehlung bpa/ABVP (De-facto-Branchenstandard); ergänzend Berufsordnungen der Landespflegekammern (z.B.
+    HeilBG RP / Berufsordnung LPflK RP); MD-QPR-Prüfsystematik nach § 114 ff. SGB XI
+  paragraph: kein bundeseinheitlicher §; siehe SGB XI § 112a / § 113 (Qualitätsmaßstäbe) und kammerrechtliche Berufsordnungen
+    in RP/SH/NRW
+  link: https://www.bpa.de/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: bpa- und ABVP-Arbeitshilfen zur Personalqualifikation; exakte Fundstelle (Ausgabe/Seite) vor Atlas-Reife
+    verifizieren
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: Jeder ambulante Pflegedienst sollte sicherstellen, dass jede examinierte Pflegefachkraft pro Kalenderjahr
+    mindestens 24 Stunden fachliche Fortbildung absolviert (interne Schulungen, externe Seminare, Fachkongresse, E-Learning).
+    Die Fortbildungen sind individuell pro Mitarbeiterin/Mitarbeiter zu dokumentieren (Teilnahmebescheinigungen, Fortbildungsplan,
+    Personalakte). Rechtsgrundlage ist KEINE bundeseinheitliche Stundenzahl im Gesetz, sondern eine Verbandsempfehlung von
+    bpa und ABVP, die sich als faktischer MD-Prüfmaßstab durchgesetzt hat. In Bundesländern mit Pflegekammer (z.B. Rheinland-Pfalz)
+    gilt für Kammermitglieder zusätzlich die kammerrechtliche Fortbildungspflicht aus der jeweiligen Berufsordnung. Bei MD-Qualitätsprüfungen
+    werden Fortbildungsnachweise regelmäßig abgefragt; fehlende oder lückenhafte Nachweise führen zu Qualitätsabwertungen
+    und Mängelbescheiden.
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: jaehrlich
+  erste_faelligkeit: jährlich pro Kalenderjahr und pro Pflegefachkraft; bei Neueinstellungen anteilig
+  nachweis:
+    typ: fortbildungsnachweis-pro-mitarbeiter (Teilnahmebescheinigung, Zertifikat, interner Schulungsbeleg)
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine direkte Sanktionsnorm — mittelbare Folgen über MD-Qualitätsprüfung (§ 114 ff. SGB XI), Transparenzberichterstattung
+    (§ 115 SGB XI) und Versorgungsvertrag (§ 73 SGB XI); in Kammer-Ländern berufsrechtliche Konsequenzen über jeweiliges Heilberufs-/Pflegekammergesetz
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+md_qpr_aspekt:
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Welle Verbandsempfehlungen)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'pflichtfortbildung-fachkraefte' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kernbefund: KEINE bundeseinheitliche gesetzliche 24h-Pflicht. Die Zahl ist Verbandsempfehlung (bpa/ABVP), wird aber von
+  MD-Prüfdiensten als faktischer Maßstab herangezogen. Vor Freigabe klären: (1) exakte bpa/ABVP-Fundstelle, (2) wortlautliche
+  Stundenzahl in Berufsordnung LPflK RP (separat als landesrechtliche Pflicht erfassen, z.B. bo-lpflk-rp-fortbildung), (3)
+  Status Pflegekammern SH/NRW, (4) Wechselwirkung mit § 132a SGB V Rahmenverträgen. Bewusste Entscheidung: bundesland=alle
+  UND eine eigene Landes-YAML später ergänzen (Kammer-Pflicht ist strenger als Verbandsempfehlung). aufbewahrung_jahre=null,
+  da keine Quelle eine konkrete Frist nennt (Vermutung: analog § 257 HGB / Personalakte, aber nicht belegt).'
+alias_of: pflichtfortbildung-fachkraefte

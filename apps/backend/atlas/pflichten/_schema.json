@@ -1,0 +1,393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lucasterix/qm-research/pflichten/_schema.json#v0.2.0",
+  "title": "QM-Pflicht (Pflegedienst Deutschland)",
+  "description": "Strukturierte Beschreibung einer QM- oder Compliance-Pflicht für ambulante/stationäre Pflegedienste. Single Source of Truth für das QM-Cockpit-Produkt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "titel", "kategorie", "quelle", "geltungsbereich", "pflicht", "status", "historie"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*(?:-§§?[0-9]+[a-z]?(?:-[0-9]+[a-z]?)?)?(?:-[a-z0-9-§]+)*$",
+      "description": "Kebab-case, eindeutig im Atlas. Konvention: <quellen-slug>-§<paragraph> z.B. 'dguv-v1-§4', 'arbschg-§5', oder '§§6-8' für Paragraphen-Bereich. Frei wählbar wenn keine §-Zuordnung."
+    },
+    "titel": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 200,
+      "description": "Sprechende Kurzform — wie ein Pflegedienst-Inhaber es nennen würde."
+    },
+    "kategorie": {
+      "type": "string",
+      "enum": [
+        "arbeitsschutz",
+        "hygiene",
+        "datenschutz",
+        "md-qpr",
+        "brandschutz",
+        "erste-hilfe",
+        "arzneimittel",
+        "personalqualifikation",
+        "patientenrechte",
+        "verwaltung",
+        "qualitaetsmanagement",
+        "umweltschutz",
+        "medizinprodukte",
+        "strafrechtsrisiko",
+        "intensivpflege",
+        "wohngemeinschaft"
+      ],
+      "description": "Top-Level-Kategorie. Bestimmt das Unterverzeichnis. 16 Kategorien (4 neu via ADR 0003: medizinprodukte, strafrechtsrisiko, intensivpflege, wohngemeinschaft)."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9-§]+$" },
+      "uniqueItems": true,
+      "description": "Optionale Querverweis-Tags (z.B. ['arbeitsmedizin', 'fortbildung'])."
+    },
+
+    "quelle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gesetz", "link", "abgerufen"],
+      "properties": {
+        "gesetz": {
+          "type": "string",
+          "description": "Offizielle Bezeichnung — z.B. 'Arbeitsschutzgesetz (ArbSchG)' oder 'DGUV Vorschrift 1'."
+        },
+        "paragraph": {
+          "type": "string",
+          "description": "§-Angabe wie '§ 5' oder '§§ 8-10'. Leer wenn keine §-Struktur."
+        },
+        "link": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL zur Primärquelle (möglichst URL-stabil, z.B. gesetze-im-internet.de)."
+        },
+        "abgerufen": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO-Datum YYYY-MM-DD der letzten manuellen Verifikation."
+        },
+        "lokal_kopie": {
+          "type": "string",
+          "description": "Pfad relativ zum Repo-Root, z.B. 'quellen/gesetze/arbschg.pdf'. Optional, empfohlen wenn URL fragil."
+        },
+        "fundstelle_in_quelle": {
+          "type": "string",
+          "description": "Wo im Dokument: Seite, Absatz, Tabellen-Eintrag etc."
+        }
+      }
+    },
+
+    "geltungsbereich": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["branche"],
+      "properties": {
+        "rechtsform": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["GmbH", "GbR", "Einzelunternehmen", "eG", "gAG", "gGmbH", "UG", "AG", "OHG", "KG", "Verein", "Stiftung", "alle"]
+          },
+          "uniqueItems": true,
+          "description": "Leer-Array oder ['alle'] = keine Einschränkung."
+        },
+        "groesse": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min_beschaeftigte": { "type": "integer", "minimum": 0 },
+            "max_beschaeftigte": { "type": "integer", "minimum": 0 },
+            "min_patienten": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "branche": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "pflege-ambulant",
+              "pflege-stationaer",
+              "tagespflege",
+              "kurzzeitpflege",
+              "intensivpflege-ambulant",
+              "hospiz",
+              "betreutes-wohnen",
+              "pflege-wg-§38a"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "bundesland": {
+          "oneOf": [
+            { "type": "string", "enum": ["alle"] },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["BW", "BY", "BE", "BB", "HB", "HH", "HE", "MV", "NI", "NW", "RP", "SL", "SN", "ST", "SH", "TH"]
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          ]
+        },
+        "leistung": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["sgb-xi", "sgb-v-haeusliche-krankenpflege", "sgb-v-haushaltshilfe", "private-zahler", "entlastungsleistungen-§45b", "tagespflege-§41", "verhinderungspflege-§39", "kurzzeitpflege-§42"]
+          },
+          "uniqueItems": true,
+          "description": "Optional: Pflicht nur bei bestimmten Leistungsangeboten."
+        }
+      }
+    },
+
+    "pflicht": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["art", "verantwortlich", "frequenz", "beschreibung"],
+      "properties": {
+        "art": {
+          "type": "string",
+          "enum": [
+            "nachweis",
+            "aushang",
+            "schulung",
+            "protokoll",
+            "dokumentation",
+            "bestellung",
+            "meldung",
+            "begehung",
+            "pruefung",
+            "konzept",
+            "verfahrensanweisung"
+          ],
+          "description": "Typ der Pflicht — bestimmt UI-Darstellung und Vorlage."
+        },
+        "beschreibung": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Inhalt der Pflicht in Klartext, einrichtungs-tauglich formuliert (nicht juristisch)."
+        },
+        "verantwortlich": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "inhaber",
+              "qmb",
+              "pdl",
+              "stellv-pdl",
+              "sicherheitsbeauftragte",
+              "hygienebeauftragte",
+              "datenschutzbeauftragte",
+              "brandschutzbeauftragte",
+              "ersthelfer",
+              "betriebsarzt",
+              "fachkraft-arbeitssicherheit",
+              "alle-mitarbeitende"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "frequenz": {
+          "type": "string",
+          "enum": [
+            "einmalig",
+            "anlassbezogen",
+            "taeglich",
+            "woechentlich",
+            "monatlich",
+            "quartal",
+            "halbjaehrlich",
+            "jaehrlich",
+            "alle-2-jahre",
+            "alle-3-jahre",
+            "alle-5-jahre",
+            "kontinuierlich"
+          ]
+        },
+        "erste_faelligkeit": {
+          "type": "string",
+          "description": "Frei formuliert — z.B. 'bei Einstellung', 'vor Aufnahme des Betriebs', 'binnen 30 Tagen nach Bestellung'."
+        },
+        "nachweis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "typ": { "type": "string", "description": "z.B. 'unterweisungsprotokoll', 'aushang-pdf', 'zertifikat'." },
+            "format": { "type": "string", "enum": ["pdf", "docx", "papier", "digital-signiert", "fotodokumentation", "video"] },
+            "aufbewahrung_jahre": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        }
+      }
+    },
+
+    "sanktion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ordnungswidrigkeit": { "type": "boolean" },
+        "geldbusse_bis_eur": { "type": ["integer", "null"], "minimum": 0 },
+        "freiheitsstrafe_bis_jahre": { "type": ["integer", "null"], "minimum": 0 },
+        "rechtsgrundlage": { "type": "string", "description": "z.B. 'ArbSchG § 25' — Sanktionsnorm separat zur Pflichtnorm." },
+        "weitere_folgen": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["versorgungsvertrag-kuendigung", "haftpflicht", "betriebsuntersagung", "entzug-betriebserlaubnis", "schadensersatz"] },
+          "uniqueItems": true
+        }
+      }
+    },
+
+    "abhaengigkeiten": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "setzt_voraus": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true,
+          "description": "IDs anderer Pflichten, die zuerst erfüllt sein müssen."
+        },
+        "ersetzt": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true,
+          "description": "IDs von Pflichten, die durch Erfüllung dieser Pflicht entfallen."
+        }
+      }
+    },
+
+    "md_qpr_aspekt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "betrifft": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^qb[1-9](\\.[0-9]+)*$" },
+          "uniqueItems": true,
+          "description": "QB-Aspekt-Codes aus dem MD-QPR-Katalog, z.B. ['qb5.3.1']."
+        },
+        "pruefteil": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["1a", "1b", "2"] },
+          "uniqueItems": true
+        }
+      }
+    },
+
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vorlage_vorhanden", "in_produkt"],
+      "properties": {
+        "vorlage_vorhanden": { "type": "boolean", "description": "Gibt es im QM-Cockpit eine vorgefertigte Vorlage für den Nachweis?" },
+        "in_produkt": { "type": "boolean", "description": "Wird die Pflicht im Produkt-UI angezeigt?" },
+        "ki_pruefung_implementiert": { "type": "boolean", "description": "KI-gestützte Erfüllungsprüfung vorhanden?" },
+        "atlas_reife": {
+          "type": "string",
+          "enum": ["entwurf", "review", "freigegeben", "ueberarbeitung"],
+          "description": "Reife im Atlas — nur 'freigegeben' fließt in Produkt-Releases."
+        }
+      }
+    },
+
+    "historie": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["datum", "aenderung", "bearbeiter"],
+        "properties": {
+          "datum": { "type": "string", "format": "date" },
+          "aenderung": { "type": "string" },
+          "bearbeiter": { "type": "string", "description": "Kurz-Name oder GitHub-Handle." },
+          "quelle_geaendert": { "type": "boolean", "description": "True wenn Rechtsstand geändert wurde (nicht nur Tippfehler)." }
+        }
+      }
+    },
+
+    "recherche_notiz": {
+      "type": "string",
+      "description": "Freitext für Auslegungsfragen, Konflikte, Verweise auf ADRs, offene Punkte. Kein Klartext aus Sekundärquellen — nur Hinweise."
+    },
+
+    "alias_of": {
+      "type": "string",
+      "description": "Wenn diese Pflicht ein Duplikat eines anderen Master-Eintrags ist: hier dessen id. Master bleibt eindeutig. Aliase werden im Produkt-UI nicht direkt angezeigt, aber der Atlas-Validator nutzt sie für Cross-Refs-Auflösung."
+    },
+
+    "inferenz": {
+      "type": "array",
+      "description": "Regeln für die Onboarding-Inferenz-Engine (ADR 0004). Bei Match liefert die Engine einen status_vorschlag, der dem User als Empfehlung gezeigt wird — niemals als harter Status. User kann jederzeit overriden. Regeln werden in Reihenfolge geprüft, erste passende gewinnt.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["wenn", "dann"],
+        "properties": {
+          "wenn": {
+            "type": "object",
+            "description": "Profil-Bedingungen (AND-verknüpft). Schlüssel referenzieren Profil-Felder via Punkt-Notation, z.B. 'groesse.min_beschaeftigte' oder 'org.btm_behandlung'. Werte sind erwartete Werte ODER Vergleichs-Objekte ({gte: N} / {lte: N} / {in: [...]} / {eq: x}).",
+            "additionalProperties": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "number" },
+                { "type": "boolean" },
+                { "type": "array" },
+                { "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "eq": {},
+                    "neq": {},
+                    "gte": { "type": "number" },
+                    "lte": { "type": "number" },
+                    "gt": { "type": "number" },
+                    "lt": { "type": "number" },
+                    "in": { "type": "array" },
+                    "not_in": { "type": "array" }
+                  }
+                }
+              ]
+            }
+          },
+          "dann": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status_vorschlag", "begruendung"],
+            "properties": {
+              "status_vorschlag": {
+                "type": "string",
+                "enum": ["erforderlich", "vermutlich-erforderlich", "nicht-erforderlich", "anlassbezogen-spaeter", "klaerung-noetig"],
+                "description": "Empfehlung für den User. Niemals harter Status."
+              },
+              "begruendung": {
+                "type": "string",
+                "minLength": 10,
+                "description": "Klartext warum diese Empfehlung — wird im UI dem User angezeigt."
+              },
+              "next_steps": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Optionale konkrete Handlungsvorschläge wenn status erforderlich oder vermutlich-erforderlich."
+              },
+              "review_in_monaten": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60,
+                "description": "Optional: Wenn 'nicht-erforderlich', nach N Monaten erneut prüfen (z.B. bei Wachstum)."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

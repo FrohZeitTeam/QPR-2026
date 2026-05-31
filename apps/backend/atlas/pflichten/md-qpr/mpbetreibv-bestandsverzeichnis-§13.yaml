@@ -1,0 +1,129 @@
+id: mpbetreibv-bestandsverzeichnis-§13
+titel: Bestandsverzeichnis aktiver Medizinprodukte führen (MPBetreibV §13)
+kategorie: md-qpr
+tags:
+- medizinprodukte
+- bestandsverzeichnis
+- mpbetreibv
+- aktive-medizinprodukte
+- betreiberpflicht
+quelle:
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  paragraph: § 13
+  link: https://www.gesetze-im-internet.de/mpbetreibv/__13.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 13 Abs. 1 und 2 MPBetreibV — Bestandsverzeichnis für aktive nicht-implantierbare Medizinprodukte
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: dokumentation
+  beschreibung: 'Der Pflegedienst muss als Betreiber ein Bestandsverzeichnis aller aktiven nicht-implantierbaren Medizinprodukte
+    führen — fortlaufend, vollständig und prüfbar. Eingetragen werden u.a. Bezeichnung/Typ, Serien-/Loskennzeichen, Anschaffungsjahr,
+    CE-Kennzeichen mit Kennnummer der Benannten Stelle, UDI bzw. Identifikationsnummer und der betriebliche Standort. Wichtig
+    und in der Praxis oft falsch gemacht: Die Pflicht gilt AUCH für Geräte, die der Pflegedienst seinen Patient:innen zur
+    häuslichen Versorgung leihweise zur Verfügung stellt (z.B. Absauggerät, Infusionspumpe, Ernährungspumpe), sofern der Pflegedienst
+    Betreiber im Sinne von § 2 MPBetreibV ist. Pauschal als "Patienteneigentum" abzuwinken ist falsch, wenn das Gerät vom
+    Dienst gestellt oder durch das Personal des Dienstes betrieben wird. Elektronische Führung ist zulässig.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: bei Inbetriebnahme des ersten aktiven nicht-implantierbaren Medizinprodukts; spätestens vor Aufnahme
+    des Betriebs
+  nachweis:
+    typ: bestandsverzeichnis
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkrete Ziffer/Nummer für Verstoß gegen MPBetreibV § 13 noch wortlautlich
+    zu verifizieren
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, §-Wortlaut und Bußgeld-Zuordnung manuell zu verifizieren
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kern-Knackpunkt: Betreiber-Begriff nach § 2 MPBetreibV — Pflicht greift AUCH für vom Dienst gestellte Geräte beim Patienten
+  (Absauggerät, Infusionspumpe, Ernährungspumpe, Sauerstoffkonzentrator). Häufiger Praxis-Fehler: Klassifizierung als "Patienteneigentum"
+  obwohl Dienst Betreiber ist. Offen: konkrete Bußgeld-Nummer in MPDG § 92, Aufbewahrungsfrist nach Aussonderung (vermutlich
+  Verweis auf § 10 MPBetreibV/Medizinprodukte-Buch), exakte MD-QPR-qb-Code-Zuordnung. Bei Pumpen/Beatmungsgeräten zusätzlich
+  Schnittstelle zu § 10 (Medizinprodukte-Buch) und § 11 (sicherheitstechnische Kontrollen) prüfen — eigene Pflichten, nicht
+  hier abgebildet.'
+inferenz:
+- wenn:
+    org.medizinprodukte_eigenbestand: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald der Dienst eigene aktive Medizinprodukte stellt (z.B. Absauggeräte, Infusions-/Ernährungspumpen, Sauerstoffkonzentratoren)
+      ist er Betreiber nach § 2 MPBetreibV und muss zwingend ein Bestandsverzeichnis nach § 13 MPBetreibV führen — auch wenn
+      die Geräte beim Patienten stehen.
+    next_steps:
+    - 'Bestandsverzeichnis-Vorlage (digital) anlegen mit Pflichtfeldern: Bezeichnung/Typ, Serien-/Loskennzeichen, Anschaffungsjahr,
+      CE-Kennnummer Benannte Stelle, UDI, Standort'
+    - Erstinventur aller aktiven nicht-implantierbaren Medizinprodukte (inkl. Leihgeräte beim Patienten)
+    - Verantwortlichkeit zuweisen (PDL oder MP-Beauftragte:r) und Update-Prozess bei Neuanschaffung/Aussonderung definieren
+    - Schnittstellen zu § 10 (Medizinprodukte-Buch) und § 11 (STK) prüfen
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    branche:
+      in:
+      - intensivpflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - hospiz
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: 'Dienst gibt zwar keinen eigenen Medizinprodukte-Bestand an, das Setting (Intensiv/stationär/Tages-/Kurzzeit/Hospiz)
+      macht Betreiber-Status nach § 2 MPBetreibV aber wahrscheinlich (Pflegebetten, Lifter, Pumpen, Absauggeräte vor Ort).
+      Häufiger Praxis-Fehler: Geräte werden als ''Patienteneigentum'' oder ''Sani-Haus-Leihgabe'' klassifiziert, obwohl der
+      Dienst sie betreibt. Profil-Frage ''org.medizinprodukte_eigenbestand'' sollte präzisiert/rückgefragt werden.'
+    next_steps:
+    - 'Rückfrage an User: ''Werden in Ihrer Einrichtung aktive Medizinprodukte eingesetzt, die nicht ausschließlich Patienteneigentum
+      sind (Pflegebetten, Lifter, Absauggerät, Pumpe, O2-Konzentrator)?'''
+    - 'Falls ja: Status auf ''erforderlich'' setzen und Bestandsverzeichnis anlegen'
+    review_in_monaten: 6
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    branche:
+      in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Auch rein ambulante Dienste werden faktisch oft Betreiber aktiver Medizinprodukte (Absauggerät, Infusions-/Ernährungspumpe,
+      Sauerstoffkonzentrator), die sie ihren Klient:innen stellen oder durch eigenes Personal betreiben. Negation von 'org.medizinprodukte_eigenbestand'
+      ist erfahrungsgemäß zu eng interpretiert — sobald ein einziges solches Gerät vom Dienst betrieben wird, greift § 13
+      MPBetreibV.
+    next_steps:
+    - 'Mit User klären: ''Stellen Sie auch nur ein einziges aktives Gerät (Pumpe, Absauger, O2-Konzentrator) zur Verfügung
+      oder bedienen es regelmäßig?'''
+    - 'Falls ja: Bestandsverzeichnis (auch klein) anlegen — Pflicht greift ab dem 1. Gerät'
+    - 'Falls definitiv nein: Status auf ''nicht-erforderlich'' anlassbezogen, bei nächster Neuanschaffung re-evaluieren'
+    review_in_monaten: 12

@@ -1,0 +1,119 @@
+id: ausland-pflegekraefte-aufenthalt-arbeitserlaubnis
+titel: Aufenthaltstitel und Arbeitserlaubnis ausländischer Pflegekräfte prüfen, dokumentieren und Verlängerung tracken
+kategorie: verwaltung
+tags:
+- auslaenderbeschaeftigung
+- aufenthaltsrecht
+- fachkraefteeinwanderung
+- schwarzarbeit
+- personal
+- sonderfaelle
+quelle:
+  gesetz: Aufenthaltsgesetz (AufenthG) i.V.m. Beschäftigungsverordnung (BeschV)
+  paragraph: § 4a, § 19c AufenthG; BeschV
+  link: https://www.gesetze-im-internet.de/aufenthg_2004/__4a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 4a Abs. 5 AufenthG (Prüf- und Aufbewahrungspflicht des Arbeitgebers); § 19c AufenthG (Aufenthaltstitel
+    zur Erwerbstätigkeit); BeschV (konkrete Zulassungsvoraussetzungen)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: Vor jeder Einstellung einer Pflegekraft aus einem Drittstaat (kein EU-/EWR-Staat, keine Schweiz) muss sich
+    der Pflegedienst als Arbeitgeber davon überzeugen, dass ein gültiger Aufenthaltstitel vorliegt, der die konkrete Beschäftigung
+    als Pflegefachkraft oder Pflegehilfskraft ausdrücklich erlaubt (in der Regel Aufenthaltserlaubnis nach § 19c AufenthG
+    i.V.m. der einschlägigen BeschV-Vorschrift, ggf. mit Zusatzblatt zu Tätigkeit, Arbeitgeber und Befristung). Eine Kopie
+    des Titels (Vorder- und Rückseite bzw. Zusatzblatt mit Nebenbestimmungen) ist in elektronischer oder Papierform für die
+    gesamte Dauer der Beschäftigung in der Personalakte aufzubewahren. Das Ablaufdatum jedes Titels ist proaktiv zu überwachen
+    (Wiedervorlage), sodass die Verlängerung rechtzeitig vor Fristablauf bei der Ausländerbehörde beantragt wird — beschäftigt
+    der Pflegedienst eine Person nach Ablauf des Titels weiter, liegt eine illegale Beschäftigung vor (Schwarzarbeit i.S.d.
+    SchwarzArbG, Bußgeld bzw. Strafbarkeit). Wegfall der Beschäftigungserlaubnis ist innerhalb von vier Wochen ab Kenntnis
+    der Ausländerbehörde mitzuteilen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der Beschäftigung; danach laufende Wiedervorlage spätestens vor Ablauf des Aufenthaltstitels
+  nachweis:
+    typ: kopie-aufenthaltstitel-mit-zusatzblatt-und-fristen-wiedervorlage
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 98 AufenthG (Bußgeldvorschriften, u.a. Verstoß gegen Aufbewahrungspflicht § 4a Abs. 5); § 11 SchwarzArbG
+    (illegale Ausländerbeschäftigung, Geldbuße); ggf. § 10, § 11 SchwarzArbG (Straftatbestände bei vorsätzlicher Beschäftigung
+    ohne erforderliche Genehmigung) — konkrete Bußgeld-Höchstgrenzen vor Atlas-Reife review verifizieren
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - betriebsuntersagung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-only, ohne Live-Web-Verifikation)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkrete BeschV-Vorschrift hängt vom Einzelfall ab (anerkannte Pflegefachkraft vs. Pflegehilfskraft aus Vermittlungsabsprache
+  der BA mit Drittstaaten, beschleunigtes Fachkräfteverfahren nach § 81a AufenthG). Sanktionsnorm-Wahl (§ 98 AufenthG vs.
+  § 404 SGB III vs. § 10/§ 11 SchwarzArbG) und exakte Bußgeld-Höchstgrenzen sind tatbestandsabhängig und müssen vor Freigabe
+  je Konstellation belegt werden. Berufsanerkennung der Pflegequalifikation (Landesrecht/PflBG) ist eine separate, ergänzende
+  Pflicht und sollte als eigene YAML erfasst und über abhaengigkeiten.setzt_voraus verknüpft werden, sobald vorhanden. Mitteilungspflicht
+  nach § 4a Abs. 5 S. 4 AufenthG (Wegfall Beschäftigungserlaubnis, 4-Wochen-Frist) ist in die Beschreibung integriert.
+inferenz:
+- wenn:
+    org.auslandskraefte: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Wenn der Pflegedienst ausländische Pflegekräfte mit Anerkennungsverfahren beschäftigt (org.auslandskraefte=true),
+      greift unmittelbar die Prüf-, Dokumentations- und Wiedervorlage-Pflicht nach § 4a Abs. 5 AufenthG i.V.m. § 19c AufenthG/BeschV.
+      Verstoß = Schwarzarbeit (SchwarzArbG) plus Bußgeld nach § 98 AufenthG.
+    next_steps:
+    - Kopie Aufenthaltstitel (Vorder-/Rückseite) und Zusatzblatt mit Nebenbestimmungen in Personalakte ablegen
+    - Wiedervorlage je Mitarbeiter:in 4-6 Wochen vor Ablauf des Titels einrichten
+    - Prozess für 4-Wochen-Mitteilung an Ausländerbehörde bei Wegfall Beschäftigungserlaubnis dokumentieren
+    - 'Vor Atlas-Reife: konkrete BeschV-Vorschrift und Bußgeld-Höchstgrenzen verifizieren'
+    review_in_monaten: 6
+- wenn:
+    org.auslandskraefte: false
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte und ohne aktuelle Auslandskräfte: Pflicht ist heute nicht relevant,
+      wird aber sofort schlagend, sobald eine Drittstaats-Pflegekraft eingestellt wird. Anlassbezogen vormerken, nicht aus
+      dem Kanon entfernen.'
+    next_steps:
+    - Bei erster geplanter Einstellung einer Drittstaats-Pflegekraft Pflicht aktivieren und vor Vertragsschluss Aufenthaltstitel
+      prüfen
+    review_in_monaten: 12
+- wenn:
+    org.auslandskraefte: false
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Aktuell keine ausländischen Pflegekräfte im Anerkennungsverfahren beschäftigt — Pflicht entsteht erst bei
+      Einstellung einer Drittstaats-Pflegekraft. EU-/EWR-/CH-Kräfte sind nicht erfasst. Wegen Fachkräftemangel und üblicher
+      Anwerbeprogramme aber realistisch anlassbezogen vormerken statt 'nicht-erforderlich' setzen.
+    next_steps:
+    - Bei Beginn eines Anwerbe-/Vermittlungsprogramms (BA-Triple-Win, private Vermittlung) Pflicht reaktivieren
+    - HR-Onboarding-Checkliste um Aufenthaltstitel-Prüfschritt ergänzen
+    review_in_monaten: 12

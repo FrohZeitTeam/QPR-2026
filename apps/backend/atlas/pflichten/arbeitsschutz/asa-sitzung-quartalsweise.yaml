@@ -1,0 +1,78 @@
+id: asa-sitzung-quartalsweise
+titel: ASA-Sitzung (Arbeitsschutzausschuss) mindestens vierteljährlich ab >20 Beschäftigten
+kategorie: arbeitsschutz
+tags:
+- asa
+- arbeitsschutzausschuss
+- asig
+- sitzung
+- protokoll
+- lebenszyklus
+quelle:
+  gesetz: Arbeitssicherheitsgesetz (ASiG)
+  paragraph: § 11
+  link: https://www.gesetze-im-internet.de/asig/__11.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 11 ASiG — Arbeitsschutzausschuss
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 21
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: protokoll
+  beschreibung: 'Pflegedienste mit mehr als 20 Beschäftigten (inkl. Teilzeit, i.d.R. Kopfzahl) müssen einen Arbeitsschutzausschuss
+    (ASA) bilden und mindestens einmal pro Quartal tagen lassen. Teilnehmende: Arbeitgeber oder Beauftragte:r, zwei Betriebsratsmitglieder
+    (sofern vorhanden), Betriebsarzt, Fachkraft für Arbeitssicherheit, Sicherheitsbeauftragte. Über jede Sitzung ist ein Protokoll
+    zu führen (Branchenpraxis), das bei Begehungen durch Berufsgenossenschaft oder Gewerbeaufsicht vorzuzeigen ist.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - fachkraft-arbeitssicherheit
+  - betriebsarzt
+  - sicherheitsbeauftragte
+  frequenz: quartal
+  erste_faelligkeit: sobald Schwelle von mehr als 20 Beschäftigten dauerhaft überschritten ist (erste ASA-Sitzung binnen 3
+    Monaten nach Überschreiten)
+  nachweis:
+    typ: sitzungsprotokoll
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: ASiG selbst enthält keine eigenständige Bußgeldnorm für § 11 — indirekte Folgen über Anordnungen des Unfallversicherungsträgers
+    / der Aufsichtsbehörde möglich.
+  weitere_folgen: []
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent, memory-only-Modus, Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'dguv-v1-asa-sitzung-vierteljaehrlich' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) Zählweise ''mehr als 20 Beschäftigte'' (Teilzeit/Azubi/Leiharbeit) BG-Praxis prüfen. (2) Direkte Bußgeldnorm
+  für Nichtbildung ASA? § 209 SGB VII / Landesrecht prüfen. (3) Aufbewahrungsfrist ASA-Protokoll gesetzlich nicht geregelt,
+  Branchenpraxis 5 Jahre. (4) Wortlaut ''mehr als zwanzig'' → Schwelle ab 21 Beschäftigten. (5) Protokollpflicht herrschende
+  Auslegung, nicht explizit in § 11 ASiG wortlautlich.'
+alias_of: dguv-v1-asa-sitzung-vierteljaehrlich

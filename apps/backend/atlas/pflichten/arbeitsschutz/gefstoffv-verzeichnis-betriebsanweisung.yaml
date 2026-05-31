@@ -1,0 +1,129 @@
+id: gefstoffv-verzeichnis-betriebsanweisung
+titel: Gefahrstoffverzeichnis + Betriebsanweisungen fuer Desinfektions- und Reinigungsmittel
+kategorie: arbeitsschutz
+tags:
+- gefahrstoffe
+- desinfektion
+- reinigung
+- betriebsanweisung
+- sicherheitsdatenblatt
+- substitutionspruefung
+- unterweisung
+quelle:
+  gesetz: Gefahrstoffverordnung (GefStoffV)
+  paragraph: §§ 6, 14
+  link: https://www.gesetze-im-internet.de/gefstoffv_2010/__6.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 6 Abs. 1 (Informationsermittlung/Substitutionspruefung), § 6 Abs. 12 (Verzeichnis); § 14 Abs. 1
+    (Betriebsanweisung), § 14 Abs. 2 (muendliche Unterweisung mind. jaehrlich, verstaendliche Sprache)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  groesse:
+    min_beschaeftigte: 1
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: Jeder Pflegedienst muss ein Gefahrstoffverzeichnis fuehren, in dem jedes eingesetzte Desinfektions- und Reinigungsmittel
+    mit Bezeichnung, Gefaehrdungseinstufung, Einsatzbereich und Mengenangabe erfasst ist. Grundlage sind die aktuellen Sicherheitsdatenblaetter
+    der Hersteller — die muessen aktiv beschafft und aktuell gehalten werden. Vor der Auswahl eines Mittels ist zu pruefen
+    und schriftlich zu dokumentieren, ob ein weniger gefaehrlicher Ersatzstoff (z. B. parfuem- oder aldehydfreie Desinfektion)
+    verwendbar ist (Substitutionspruefung). Fuer jede Taetigkeit mit Gefahrstoffen ist eine arbeitsplatz- und stoffbezogene
+    Betriebsanweisung in verstaendlicher Form und Sprache zu erstellen (Gefahren, Schutzmassnahmen, Verhalten im Gefahrfall,
+    Erste Hilfe, sachgerechte Entsorgung). Auf Basis der Betriebsanweisung sind alle Mitarbeitenden vor erstmaliger Taetigkeit
+    und danach mindestens jaehrlich muendlich zu unterweisen; die Unterweisung ist zu dokumentieren.
+  verantwortlich:
+  - inhaber
+  - pdl
+  - sicherheitsbeauftragte
+  frequenz: jaehrlich
+  erste_faelligkeit: vor Aufnahme von Taetigkeiten mit Gefahrstoffen; bei Einstellung neuer Mitarbeitender vor erstmaligem
+    Kontakt; Verzeichnis und Betriebsanweisung bei jedem neuen/geaenderten Stoff anlassbezogen aktualisieren
+  nachweis:
+    typ: gefahrstoffverzeichnis-liste, sammlung-sicherheitsdatenblaetter, betriebsanweisungen-je-stoff-bzw-taetigkeit, substitutionspruefungs-dokumentation,
+      unterweisungsprotokolle
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: GefStoffV § 22 i. V. m. ChemG § 26 (genauer Bussgeldrahmen vor Atlas-Freigabe verifizieren)
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus:
+  - arbschg-§5-gefaehrdungsbeurteilung
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkretisierung durch TRGS 400 (Gefaehrdungsbeurteilung) und TRGS 555 (Betriebsanweisung) der BAuA beachten — diese geben
+  Form/Inhalt vor. Sicherheitsdatenblaetter sind Herstellerpflicht nach REACH Art. 31, der Pflegedienst hat Beschaffungs-
+  und Aktualisierungspflicht. Substitutionspruefung in der Praxis oft unterdokumentiert — eigenes Dokument empfohlen (z. B.
+  „Begruendung Wirkstoffauswahl Flaechendesinfektion"). Bei Mitarbeitenden mit geringen Deutschkenntnissen ist Betriebsanweisung
+  in entsprechender Sprache bereitzustellen (§ 14 Abs. 2 Satz 2). Bei Atlas-Reife review pruefen, ob Aufteilung in zwei Pflichten
+  (gefstoffv-§6-verzeichnis, gefstoffv-§14-betriebsanweisung) sinnvoller ist. Abhaengigkeit zur Gefaehrdungsbeurteilung nach
+  ArbSchG § 5 / GefStoffV § 6 Abs. 1 zwingend.
+inferenz:
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig (0 Beschäftigte): GefStoffV §14 Betriebsanweisung + Unterweisung greifen erst, wenn Beschäftigte
+      mit Gefahrstoffen umgehen. Verzeichnis nach §6 Abs. 12 bleibt sinnvoll, aber formale Betriebsanweisung/Unterweisung
+      wird erst bei erster Einstellung verpflichtend.'
+    next_steps:
+    - 'Bei erster Einstellung: Verzeichnis und Betriebsanweisung VOR Tätigkeitsaufnahme erstellen'
+    - Sicherheitsdatenblätter der genutzten Desinfektions-/Reinigungsmittel jetzt schon sammeln
+    review_in_monaten: 12
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 1
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Jeder Pflegedienst mit mindestens einer/m Beschäftigten setzt Desinfektions- und Reinigungsmittel ein (Flächen-/Händedesinfektion
+      ist Branchenstandard). Damit greifen GefStoffV §6 (Verzeichnis + Substitutionsprüfung) und §14 (Betriebsanweisung +
+      jährliche mündliche Unterweisung in verständlicher Sprache) unmittelbar.
+    next_steps:
+    - Sicherheitsdatenblätter aller eingesetzten Mittel beschaffen und aktuell halten
+    - Gefahrstoffverzeichnis nach TRGS 400/555 anlegen
+    - Substitutionsprüfung dokumentieren (z.B. aldehyd-/parfümfrei)
+    - Betriebsanweisung je Stoff/Tätigkeit erstellen — bei Beschäftigten mit geringen Deutschkenntnissen in deren Sprache
+    - Erstunterweisung vor Tätigkeitsaufnahme, danach jährlich, Protokoll führen
+    - Voraussetzung Gefährdungsbeurteilung nach ArbSchG §5 sicherstellen
+    review_in_monaten: 12

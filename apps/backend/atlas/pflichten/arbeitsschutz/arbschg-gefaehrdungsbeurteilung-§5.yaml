@@ -1,0 +1,85 @@
+id: arbschg-gefaehrdungsbeurteilung-§5
+titel: Gefährdungsbeurteilung aller Tätigkeiten (inkl. psychischer Belastung)
+kategorie: arbeitsschutz
+tags:
+- gefaehrdungsbeurteilung
+- psychische-belastung
+- arbschg
+- dguv-v1
+quelle:
+  gesetz: Arbeitsschutzgesetz (ArbSchG)
+  paragraph: § 5
+  link: https://www.gesetze-im-internet.de/arbschg/__5.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 5 Abs. 1–3, insb. Abs. 3 Nr. 6 (psychische Belastungen)
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 1
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+pflicht:
+  art: dokumentation
+  beschreibung: Jeder ambulante Pflegedienst mit mindestens einem Beschäftigten muss für alle Tätigkeiten eine schriftliche
+    Gefährdungsbeurteilung erstellen — also systematisch ermitteln, welchen Gefahren die Mitarbeitenden bei der Arbeit ausgesetzt
+    sind, und passende Schutzmaßnahmen ableiten. Pflichtbestandteile sind unter anderem Heben/Tragen von Patient:innen, Biostoffe
+    und Stich-/Schnittverletzungen, Alleinarbeit beim Hausbesuch, Schichtdienst sowie ausdrücklich auch psychische Belastung
+    (seit 2013-Novelle). Die Beurteilung ist zu dokumentieren, die Maßnahmen umzusetzen und ihre Wirksamkeit zu überprüfen;
+    bei Änderungen (neue Tätigkeit, neuer Patient:innen-Kreis, neue Arbeitsmittel, Unfall) ist sie anzupassen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der Tätigkeit der ersten beschäftigten Person
+  nachweis:
+    typ: gefaehrdungsbeurteilungs-dokumentation
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 25000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: ArbSchG § 25 Abs. 1 Nr. 1 i.V.m. § 22 (nur bei Verstoß gegen vollziehbare Behörden-Anordnung)
+  weitere_folgen:
+  - haftpflicht
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche memory-only, Quellen menschlich zu verifizieren)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. Frequenz bewusst ''anlassbezogen'', da §5 ArbSchG keine feste Wiederholungsfrequenz nennt; laufende Anpassungspflicht
+  folgt aus §3 Abs. 1 S. 2 ArbSchG und DGUV V1 §3. Psychische Belastung ist seit Novelle 2013 in §5 Abs. 3 Nr. 6 ArbSchG ausdrücklich
+  Pflichtbestandteil. Sanktion NICHT direkt aus §5, sondern erst nach vollziehbarer Anordnung der Aufsichtsbehörde nach §22
+  (Bußgeldrahmen bis 25.000 € gemäß §25 Abs. 1 Nr. 1 ArbSchG). Aufbewahrungsfrist im ArbSchG nicht beziffert — daher null.
+  Verwandte Pflichten in eigenen YAMLs: ASiG-Bestellung Betriebsarzt/FaSi, DGUV V1 §3 (parallele Rechtsgrundlage), Unterweisungspflicht
+  nach §12 ArbSchG, BioStoffV-Gefährdungsbeurteilung (speziellere Norm bei Biostoffen — lex specialis), TRBA 250 für Gesundheitsdienst.'
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald der Pflegedienst mindestens eine beschäftigte Person hat, greift § 5 ArbSchG ausnahmslos — schriftliche
+      Gefährdungsbeurteilung aller Tätigkeiten inkl. psychischer Belastung (§5 Abs. 3 Nr. 6) ist Pflicht vor Tätigkeitsaufnahme.
+      Bei reiner Inhaber-Soloarbeit ohne Beschäftigte greift ArbSchG nicht.
+    next_steps:
+    - Gefährdungsbeurteilung für alle Tätigkeiten erstellen (Heben/Tragen, Biostoffe, Stich-/Schnitt, Alleinarbeit, Schicht,
+      psychische Belastung)
+    - Schutzmaßnahmen ableiten, umsetzen und Wirksamkeit dokumentieren
+    - Bei jeder Änderung (neue Tätigkeit, Unfall, neuer Patient:innen-Kreis) fortschreiben
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne Beschäftigte (reiner Solo-Inhaber) ist ArbSchG nicht anwendbar. Bei erster Einstellung sofort fällig.
+    review_in_monaten: 12

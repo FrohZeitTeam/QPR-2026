@@ -1,0 +1,96 @@
+id: versorgungsvertrag-72-sgbxi
+titel: Versorgungsvertrag nach SGB XI dauerhaft erfüllen (Personal, Sachausstattung, QM, Wirtschaftlichkeit)
+kategorie: verwaltung
+tags:
+- sgb-xi
+- zulassung
+- versorgungsvertrag
+- rahmenvertrag
+- pflegekassen
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
+  paragraph: § 72
+  link: https://www.gesetze-im-internet.de/sgb_11/__72.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 72 Abs. 1–3 SGB XI (Zulassung durch Versorgungsvertrag) i. V. m. § 75 SGB XI (Rahmenverträge der
+    Landesverbände) und § 113 SGB XI (QM)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Ein ambulanter Pflegedienst darf Leistungen nach SGB XI nur erbringen und gegenüber den Pflegekassen abrechnen,
+    wenn ein Versorgungsvertrag mit den Landesverbänden der Pflegekassen geschlossen wurde (Zulassung). Die Voraussetzungen
+    des Versorgungsvertrags müssen NICHT nur beim Abschluss, sondern DAUERHAFT erfüllt sein: ausreichend qualifiziertes Personal
+    unter ständiger Verantwortung einer ausgebildeten Pflegefachkraft (PDL), geeignete Sachausstattung (Räume, Hilfsmittel,
+    EDV), funktionierendes Qualitätsmanagement-System sowie wirtschaftliche Leistungsfähigkeit. Fällt eine dieser Voraussetzungen
+    weg, können die Landesverbände den Versorgungsvertrag kündigen — der Pflegedienst verliert dann seine Zulassung und damit
+    die Abrechnungsgrundlage gegenüber den Pflegekassen. Die Anforderungen werden über den Rahmenvertrag der Landesverbände
+    (§ 75 SGB XI) bundesland-spezifisch konkretisiert.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme des Betriebs (Abschluss Versorgungsvertrag), danach durchgehend
+  nachweis:
+    typ: versorgungsvertrag-und-eignungsnachweise
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags) — Paragraphennummer vor Atlas-Reife review menschlich verifizieren
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - entzug-betriebserlaubnis
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche memory-only, Quellen prüfungsbedürftig)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
+  Insbesondere: (1) Kündigungs-Paragraph — Aufgabenstellung nennt § 73 SGB XI, vermutlich aber § 74 SGB XI (Umnummerierung
+  im Zuge mehrerer Pflegestärkungsgesetze); im Volltext auf gesetze-im-internet.de gegenprüfen. (2) Die Tariftreue-Pflicht
+  aus § 72 Abs. 3a SGB XI (eingeführt ab 01.09.2022) wird gemäß Vorgabe SEPARAT als eigene Pflicht modelliert (vorgeschlagene
+  ID `tariftreue-72-3a-sgbxi`) und ist NICHT Gegenstand dieses YAMLs. (3) Die Einzel-Voraussetzungen (verantwortliche Pflegefachkraft
+  nach § 71 SGB XI, QM nach § 113 SGB XI, Hygiene, Datenschutz, Brandschutz, Arbeitsschutz) sind bzw. werden als eigenständige
+  Pflichten im Atlas erfasst und gehören in `abhaengigkeiten.setzt_voraus`, sobald deren IDs angelegt sind (Kandidaten: `verantwortliche-pflegefachkraft-71-sgbxi`,
+  `qm-system-113-sgbxi`, `md-qpr-114-sgbxi`). (4) Konkretisierung der Anforderungen erfolgt über die Rahmenverträge der Landesverbände
+  nach § 75 SGB XI — bundesland-spezifische Ergänzungspflichten ggf. separat erfassen.'
+inferenz:
+- wenn:
+    leistung: sgb-xi
+    branche: pflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Ohne Versorgungsvertrag nach § 72 SGB XI keine Zulassung und keine Abrechnung gegenüber Pflegekassen. Voraussetzungen
+      (qualifiziertes Personal unter PDL-Verantwortung, Sachausstattung, QM, Wirtschaftlichkeit) müssen dauerhaft erfüllt
+      sein, sonst droht Kündigung nach § 74 SGB XI.
+    next_steps:
+    - Versorgungsvertrag mit Landesverbänden der Pflegekassen abschließen bzw. Bestand prüfen
+    - Eignungsnachweise (PDL-Qualifikation, QM-Handbuch, Sachausstattung, Wirtschaftlichkeit) aktuell halten
+    - Bundesland-spezifischen Rahmenvertrag nach § 75 SGB XI beachten
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne SGB-XI-Leistungserbringung (z. B. reine Privatzahler oder reine SGB-V-Krankenpflege) ist kein Versorgungsvertrag
+      nach § 72 SGB XI erforderlich. Bei späterer Aufnahme von SGB-XI-Leistungen neu prüfen.
+    review_in_monaten: 12

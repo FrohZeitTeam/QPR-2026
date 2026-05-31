@@ -1,0 +1,128 @@
+id: aki-wohnformpruefung
+titel: Eignungsprüfung und Dokumentation der Wohnform vor Beginn der außerklinischen Intensivpflege (AKI)
+kategorie: patientenrechte
+tags:
+- aki
+- intensivpflege
+- beatmung
+- versorgungsort
+- wohnform
+- haeuslichkeit
+- intensivpflege-wg
+- g-ba-richtlinie
+quelle:
+  gesetz: Sozialgesetzbuch Fünftes Buch (SGB V) — § 37c Außerklinische Intensivpflege i.V.m. Außerklinische-Intensivpflege-Richtlinie
+    des G-BA (AKI-RL)
+  paragraph: § 37c SGB V; AKI-RL (G-BA)
+  link: https://www.gesetze-im-internet.de/sgb_5/__37c.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 37c Abs. 2 SGB V (Versorgungsort-Steuerung); konkrete Eignungs-Kriterien in der AKI-RL des G-BA
+    — exakter Abschnitt vor Atlas-Reife review zu verifizieren
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - intensivpflege-ambulant
+  - pflege-ambulant
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: pruefung
+  beschreibung: 'Vor Beginn der außerklinischen Intensivpflege (AKI) und bei jeder wesentlichen Änderung der Wohnsituation
+    muss der Intensivpflegedienst die Eignung des Versorgungsorts (eigene Häuslichkeit, Intensivpflege-WG nach § 38a SGB XI,
+    vollstationäre Einrichtung) prüfen und schriftlich dokumentieren. Zu prüfen und festzuhalten sind mindestens: (1) Erreichbarkeit
+    von Notarzt und Rettungsdienst (Anfahrtszeit, Adresse für Rettungseinsatz, Zugang zur Wohnung), (2) gesicherte Stromversorgung
+    inkl. Vorkehrungen für Stromausfall bei beatmungspflichtigen Patient:innen, (3) Hygiene-Eignung der Räumlichkeiten (ausreichend
+    Platz für Beatmungs- und Absauggeräte, sanitäre Verhältnisse, Möglichkeit zur Trennung reiner/unreiner Bereiche, Lagerung
+    von Verbrauchsmaterial). Die Dokumentation ist Grundlage für die Mitteilung an Krankenkasse und MD im Rahmen der Verordnung
+    nach § 37c SGB V und muss bei wesentlichen Veränderungen (z.B. Umzug, Ausfall pflegender Angehöriger, neue bauliche Mängel)
+    aktualisiert werden.'
+  verantwortlich:
+  - pdl
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Beginn der außerklinischen Intensivpflege bzw. vor Aufnahme der/des Versicherten in die Versorgung
+  nachweis:
+    typ: eignungsprotokoll-versorgungsort
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine eigene Bußgeldnorm in § 37c SGB V / AKI-RL belegt — Folgen primär leistungsrechtlich (Verweigerung
+    der Kostenübernahme, Versorgungsvertrags-Risiken nach § 132l SGB V)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7) — Memory-Recherche ohne Live-Web-Tools
+  bearbeiter: qm-research-agent v1.0.0 (Claude Opus 4.7)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Insbesondere zu verifizieren: (a) exakter Abschnitt der AKI-RL des G-BA, in dem die drei Eignungs-Kriterien (Notarzt-Erreichbarkeit,
+  Strom-/Notstromversorgung, Hygiene-Eignung) normiert sind; (b) Wortlaut "Notstrom" vs. "gesicherte Stromversorgung"; (c)
+  ob eine fixe Aufbewahrungsfrist der Eignungs-Dokumentation in AKI-RL oder Rahmenempfehlung nach § 132l SGB V genannt ist;
+  (d) Verteilung der Verantwortung zwischen Leistungserbringer (Dokumentation der Verhältnisse) und Krankenkasse/MD (formale
+  Eignungsfeststellung); (e) Trennung dieser Pflicht von der ärztlichen AKI-Verordnung (separate Pflicht).'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Wer als Intensivpflegedienst (intensivpflege-ambulant) außerklinische Intensivpflege nach § 37c SGB V erbringt,
+      muss vor Versorgungsbeginn die Eignung des Versorgungsorts (Notarzt-Erreichbarkeit, Stromversorgung, Hygiene) prüfen
+      und dokumentieren. Die Pflicht greift sobald der Dienst HKP nach SGB V abrechnet.
+    next_steps:
+    - Eignungsprotokoll-Vorlage (Notarzt-Erreichbarkeit, Notstrom, Hygiene) anlegen
+    - Prozess 'Vor Versorgungsbeginn AKI' im QM-Handbuch verankern
+    - Verantwortung PDL/Inhaber dokumentieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-wg-§38a
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Anbieter einer Pflege-WG nach § 38a SGB XI, die HKP nach SGB V erbringen, fallen in den Anwendungsbereich
+      der AKI-RL, sobald in der WG Intensivpflege/Beatmung versorgt wird. Da das Vocabulary kein explizites Feld 'versorgt
+      Beatmungs-/AKI-Patienten' enthält, ist die Pflicht wahrscheinlich, aber endgültige Triggerung hängt vom konkreten Patientenklientel
+      ab — Klärung im Onboarding nötig.
+    next_steps:
+    - Im Onboarding nachfragen, ob in der WG AKI-/Beatmungspatient:innen versorgt werden
+    - 'Bei Ja: Eignungsprotokoll-Pflicht aktivieren'
+    - Profil-Vocabulary um Feld 'org.aki_versorgung' erweitern prüfen
+    review_in_monaten: 6
+- wenn:
+    branche:
+      not_in:
+      - intensivpflege-ambulant
+      - pflege-ambulant
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Die Eignungsprüfung des Versorgungsorts nach § 37c SGB V / AKI-RL betrifft ausschließlich Dienste, die außerklinische
+      Intensivpflege in häuslicher Umgebung oder Intensivpflege-WG erbringen. Reine Tagespflege, stationäre Pflege, Hospiz,
+      Kurzzeitpflege oder betreutes Wohnen ohne ambulanten HKP-Auftrag sind nicht adressiert.
+    next_steps:
+    - Status nur prüfen, falls künftig AKI-/Beatmungsversorgung aufgenommen wird
+    review_in_monaten: 24

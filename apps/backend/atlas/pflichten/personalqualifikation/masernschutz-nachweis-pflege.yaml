@@ -1,0 +1,101 @@
+id: masernschutz-nachweis-pflege
+titel: Masern-Immunitätsnachweis für Pflegepersonal vor Tätigkeitsaufnahme
+kategorie: personalqualifikation
+tags:
+- masernschutz
+- impfnachweis
+- ifsg
+- einstellung
+- infektionsschutz
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG)
+  paragraph: § 20 Abs. 8
+  link: https://www.gesetze-im-internet.de/ifsg/__20.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 20 Absatz 8 (Masernschutz, eingeführt durch Masernschutzgesetz 2020)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: Alle nach 1970 geborenen Mitarbeitenden in Pflegeeinrichtungen müssen vor Aufnahme ihrer Tätigkeit einen Masern-Immunitätsnachweis
+    vorlegen — entweder ärztliches Zeugnis über ausreichenden Impfschutz (in der Regel zwei Masern-Impfungen), Nachweis über
+    Immunität nach durchgemachter Erkrankung oder ein ärztliches Attest über eine medizinische Kontraindikation gegen die
+    Impfung. Ohne Nachweis darf die Einrichtungsleitung die Person nicht beschäftigen oder mit Tätigkeiten in der Einrichtung
+    betrauen. Gilt auch für Auszubildende, Praktikanten und langfristig eingesetzte Dienstleister, soweit sie Kontakt zu Pflegebedürftigen
+    haben.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: vor Tätigkeitsaufnahme (bei Neueinstellung)
+  nachweis:
+    typ: aerztliches-zeugnis-impfschutz-oder-immunitaet
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 2500
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: IfSG § 73 (Bußgeldvorschriften) — exakter Absatz/Nummer für § 20 Abs. 8 vor Atlas-Reife verifizieren
+  weitere_folgen:
+  - haftpflicht
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (QM-Research-Agent, Memory-only-Recherche)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Insbesondere: (1) exakte Bußgeld-Rechtsgrundlage in § 73 IfSG samt Höhe für Beschäftigung ohne Nachweis (Memory: 2500 EUR
+  — Rahmen § 73 Abs. 1a/Abs. 2 prüfen). (2) Aufbewahrungsfrist des Nachweises ist gesetzlich nicht explizit geregelt — analog
+  Personalakten-Frist setzen nach interner Klärung. (3) Meldepflicht der Einrichtungsleitung ans Gesundheitsamt bei fehlendem
+  Nachweis (§ 20 Abs. 9 IfSG) ist eigenständige Pflicht — separate YAML masernschutz-meldepflicht-leitung anlegen. (4) Übergangsfristen
+  für Bestandspersonal liefen am 31.07.2022 aus — aktuell sind alle Beschäftigten in Pflegeeinrichtungen erfasst.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: IfSG § 20 Abs. 8 verpflichtet alle Pflegeeinrichtungen mit Kontakt zu Pflegebedürftigen zum Masern-Immunitätsnachweis
+      für nach 1970 geborene Beschäftigte vor Tätigkeitsaufnahme. Branche pflege-ambulant/stationaer/tagespflege/kurzzeitpflege/intensivpflege-ambulant/hospiz
+      fällt vollständig unter den Anwendungsbereich.
+    next_steps:
+    - Nachweise aller nach 1970 geborenen Mitarbeitenden sammeln (Impfausweis, Immunitätsnachweis oder Kontraindikations-Attest)
+    - 'Prozess für Neueinstellungen verankern: Nachweis vor erstem Arbeitstag'
+    - 'Bei fehlendem Nachweis: Meldung ans Gesundheitsamt prüfen (§ 20 Abs. 9 IfSG)'
+- wenn:
+    branche:
+      in:
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Für betreutes-wohnen und Pflege-WG nach §38a SGB XI ist die Anwendbarkeit von IfSG § 20 Abs. 8 nicht eindeutig
+      — hängt davon ab, ob die Einrichtung als 'Gemeinschaftseinrichtung' im Sinne des § 33 IfSG bzw. als Pflegeeinrichtung
+      eingestuft wird und ob direkter pflegerischer Kontakt zu Pflegebedürftigen besteht. Klärung mit Gesundheitsamt / juristisch
+      nötig.
+    next_steps:
+    - Beim zuständigen Gesundheitsamt Einstufung der Einrichtung erfragen
+    - Vertragsverhältnisse Pflege-Erbringung dokumentieren
+    - Im Zweifel Nachweise einholen (rechtssichere Variante)
+    review_in_monaten: 6

@@ -1,0 +1,110 @@
+id: btmvv-aufbewahrung-dokumentation
+titel: 'BtM beim Patienten: Verabreichung dokumentieren, Abweichungen erklären können'
+kategorie: arzneimittel
+tags:
+- btm
+- betaeubungsmittel
+- medikamentenmanagement
+- dokumentationspflicht
+- apothekenaufsicht
+- behoerden
+quelle:
+  gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV) i.V.m. Betäubungsmittelgesetz (BtMG)
+  paragraph: BtMVV §§ 5, 13; BtMG § 15
+  link: https://www.gesetze-im-internet.de/btmvv_1998/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: BtMVV § 13 (Verschreiben in Einrichtungen) — analog für ambulante Versorgung über Patientenverordnung;
+    BtMG § 15 (Sicherungspflicht gegen unbefugte Entnahme)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'BtM bleiben im ambulanten Setting Eigentum des Patienten und werden bei ihm zu Hause aufbewahrt — der Pflegedienst
+    lagert NICHT zentral. Wenn die Pflegekraft ein BtM verabreicht (z.B. Morphin-Tropfen, Fentanyl-Pflaster-Wechsel, BtM-Tablette),
+    muss sie jede Gabe nachvollziehbar dokumentieren: Datum, Uhrzeit, Wirkstoff, Dosis/Stückzahl, Handzeichen. Bestands-Abweichungen
+    (Pflaster zerrissen, Tablette zu Boden gefallen, Patient hat verweigert) müssen erklärbar sein und schriftlich vermerkt
+    werden — sonst steht im Verdachtsfall (Polizei, Apothekenaufsicht, Angehörige) Entwendung im Raum.'
+  verantwortlich:
+  - pdl
+  - alle-mitarbeitende
+  frequenz: kontinuierlich
+  erste_faelligkeit: mit erster BtM-Verabreichung beim Patienten
+  nachweis:
+    typ: btm-verabreichungsnachweis-pro-patient (Teil der Pflegedokumentation)
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: 5
+  rechtsgrundlage: BtMG § 29 (Strafvorschriften bei unerlaubtem Umgang/Veruntreuung); BtMG § 32 / BtMVV § 16 (Ordnungswidrigkeiten
+    — Bußgeldrahmen ohne Live-Verifikation nicht belastbar)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - betriebsuntersagung
+md_qpr_aspekt:
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) Exakte §-Verankerung der Pflegedienst-Dokumentationspflicht — BtMVV regelt primär Apotheke/Praxis/stationäre
+  Einrichtung; ambulante Pflicht leitet sich faktisch aus BtMG § 15 (Sicherungspflicht) + SGB XI (Pflegedoku) + MD-QPR ab.
+  (2) Aufbewahrungsfrist offen — null gesetzt, plausibel 10 Jahre (Pflegedoku-Praxis) oder 3 Jahre (BtMVV-Apothekenfrist)
+  — Mensch klärt. (3) Bußgeldrahmen aus BtMVV § 16/BtMG § 32 nicht belastbar memoriert — null statt Halluzination. (4) Freiheitsstrafe
+  bis 5 J. aus BtMG § 29 nur bei vorsätzlicher Veruntreuung/unerlaubtem Umgang, nicht bei reinen Dokumentationsmängeln. (5)
+  md_qpr_aspekt.betrifft (z.B. qb4.x Medikamentengabe) bewusst weggelassen — exakter QB-Code muss gegen aktuellen MD-QPR-Katalog
+  geprüft werden. (6) Apothekenaufsicht-/Polizei-Prüfung ist anlassbezogen (Verdachtsfall, Apotheken-Beanstandung), keine
+  Routinebegehung des Pflegedienstes.'
+inferenz:
+- wenn:
+    org.btm_behandlung: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald der Dienst mindestens einen Patienten mit BtM-Verordnung versorgt, gilt für jede Verabreichung die
+      Dokumentationspflicht (Datum, Uhrzeit, Wirkstoff, Dosis, Handzeichen) inkl. nachvollziehbarer Erklaerung von Bestandsabweichungen
+      — Grundlage BtMG §15 Sicherungspflicht + Pflegedoku-Pflicht.
+    next_steps:
+    - BtM-Verabreichungsnachweis-Vorlage pro Patient in Pflegedoku etablieren
+    - Mitarbeitende auf BtM-Doku + Abweichungsmeldung schulen (Pflaster zerrissen, Tablette verloren, Verweigerung)
+    - Verfahrensanweisung 'BtM beim Patienten' verabschieden (PDL-Verantwortung)
+- wenn:
+    org.btm_behandlung: false
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Aktuell kein BtM-Patient im Bestand — Pflicht greift faktisch erst mit der ersten BtM-Verordnung. Bei Aufnahme
+      eines Palliativ-/Schmerzpatienten oder Intensivklienten muss die Doku-Vorlage sofort scharfgeschaltet werden.
+    next_steps:
+    - Bei BtM-Erstaufnahme Verfahrensanweisung + Vorlage aktivieren
+- wenn:
+    branche:
+      in:
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - hospiz
+      - betreutes-wohnen
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Diese Pflicht ist auf das ambulante Setting zugeschnitten (BtM verbleibt beim Patienten zu Hause). Stationaere/teilstationaere
+      Einrichtungen unterliegen einem anderen Regime nach BtMVV §13 (zentrale Lagerung, Bestandsbuch, Einrichtungs-Verschreibung)
+      — eigene Pflicht.
+    review_in_monaten: 12

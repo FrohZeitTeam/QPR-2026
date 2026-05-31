@@ -1,0 +1,132 @@
+id: ausland-pflegekraefte-sprachnachweis-b2
+titel: Sprachnachweis B2 Deutsch für ausländische Pflegefachkräfte (Erteilungsvoraussetzung Berufserlaubnis)
+kategorie: personalqualifikation
+tags:
+- sprachnachweis
+- anerkennung-ausland
+- berufserlaubnis
+- pflegefachkraft
+- telc
+- fachsprachpruefung
+quelle:
+  gesetz: Pflegeberufegesetz (PflBG)
+  paragraph: § 2 Abs. 1 Nr. 4
+  link: https://www.gesetze-im-internet.de/pflbg/__2.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: '§ 2 Abs. 1 Nr. 4 PflBG: für die Berufsausübung erforderliche Deutschkenntnisse; Konkretisierung B2
+    GER + ggf. Fachsprachprüfung Pflege durch Länder-Anerkennungsbehörden (Bund-Länder-AG Beschluss 26./27.06.2014)'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: Vor Einsatz einer im Ausland ausgebildeten Person als Pflegefachfrau/Pflegefachmann (bzw. Altenpflegerin/Altenpfleger,
+    Gesundheits- und Krankenpflegerin/-pfleger nach altem Recht) muss eine gültige deutsche Berufserlaubnis vorliegen. Voraussetzung
+    für deren Erteilung sind Deutschkenntnisse auf Niveau B2 GER (allgemeinsprachlich, z.B. Goethe-Zertifikat B2 oder telc
+    Deutsch B2). Mehrere Bundesländer (u.a. BY, BW, NRW, NI, HE, RP) verlangen zusätzlich eine bestandene Fachsprachprüfung
+    Pflege bei der zuständigen Anerkennungsbehörde oder ein als gleichwertig anerkanntes Zertifikat (z.B. telc Deutsch B1·B2
+    Pflege oder telc Deutsch B2·C1 Medizin Pflege). Der Pflegedienst hat den Nachweis (Urkunde Berufserlaubnis + zugrundeliegendes
+    Sprachzertifikat) vor Aufnahme der Tätigkeit zu prüfen und in der Personalakte abzulegen. Einsatz ohne gültige Berufserlaubnis
+    ist als Pflegefachkraft unzulässig (Erlaubnisvorbehalt § 4 PflBG).
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: vor Aufnahme der Tätigkeit als Pflegefachkraft (Einstellungszeitpunkt)
+  nachweis:
+    typ: kopie-berufserlaubnisurkunde-plus-sprachzertifikat-in-personalakte
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: PflBG § 58 (Bußgeldvorschriften — konkrete Höhe manuell verifizieren) i.V.m. § 4 PflBG (Erlaubnisvorbehalt);
+    ggf. Landesrecht
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Memory-only)
+  bearbeiter: Claude Opus 4.7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkret zu prüfen: (1) Wortlaut § 2 Abs. 1 Nr. 4 PflBG (sagt das Gesetz B2 explizit oder nur „erforderliche Sprachkenntnisse"?),
+  (2) tatsächliche Bußgeldhöhe nach § 58 PflBG für Einsatz ohne Erlaubnis, (3) Länderliste mit/ohne Fachsprachprüfung Pflege
+  Stand 2026, (4) EU/EWR-Sonderregel nach RL 2005/36/EG (nachträgliche Sprachprüfung). Für länderspezifische Fachsprachprüfungs-Pflicht
+  ggf. separate YAMLs anlegen (z.B. ausland-pflegekraefte-fachsprachpruefung-by). Aufbewahrungsfrist null gelassen — keine
+  spezifische PflBG-Frist; arbeitsrechtliche Personalakten-Logik (10–30 Jahre nach Ausscheiden) müsste separat dokumentiert
+  werden.'
+inferenz:
+- wenn:
+    org.auslandskraefte: true
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Pflegedienst beschäftigt ausländische Pflegekräfte mit Anerkennungsverfahren in einer Pflege-Branche — vor
+      Einsatz als Pflegefachkraft sind Berufserlaubnis + Sprachnachweis B2 GER (ggf. zzgl. Fachsprachprüfung Pflege) zwingend
+      nachzuweisen (§ 2 Abs. 1 Nr. 4 PflBG i.V.m. § 4 PflBG Erlaubnisvorbehalt).
+    next_steps:
+    - Kopie der deutschen Berufserlaubnisurkunde aller betroffenen Mitarbeitenden in Personalakte ablegen
+    - Zugrundeliegendes Sprachzertifikat (Goethe B2 / telc Deutsch B2 / telc B1·B2 Pflege / telc B2·C1 Medizin Pflege) prüfen
+      und archivieren
+    - Bundeslandspezifisch prüfen, ob zusätzlich Fachsprachprüfung Pflege bei Anerkennungsbehörde Pflicht ist (BY, BW, NRW,
+      NI, HE, RP)
+    - Einstellungs-Checkliste um Punkt 'Berufserlaubnis vor Tätigkeitsaufnahme' ergänzen
+    review_in_monaten: 12
+- wenn:
+    org.auslandskraefte: false
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Derzeit keine ausländischen Pflegekräfte mit Anerkennungsverfahren beschäftigt. Pflicht entsteht sofort beim
+      ersten Einstellungsversuch einer im Ausland ausgebildeten Pflegefachkraft — bei Personalplanung mit Ausland-Recruiting
+      sofort aktivieren.
+    next_steps:
+    - Beim Recruiting ausländischer Pflegekräfte (z.B. Triple-Win, Agenturen, EU-Mobilität) diese Pflicht reaktivieren
+    - HR-Prozess so anlegen, dass bei jeder Bewerbung mit Auslandsabschluss die Berufserlaubnis vor Vertragsschluss geprüft
+      wird
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht betrifft nur Einsatz als Pflegefachkraft nach PflBG in pflegerischen Settings. Bei reinem betreutes-wohnen
+      / pflege-wg-§38a ohne eigene Pflegefachkraft-Anstellung greift PflBG-Erlaubnisvorbehalt nicht (Versorgung läuft i.d.R.
+      über separaten Pflegedienst).
+    next_steps:
+    - Bei Aufnahme einer pflegerischen Branche (z.B. ambulante Pflege) Pflicht neu prüfen
+    review_in_monaten: 24

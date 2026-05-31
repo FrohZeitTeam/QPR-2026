@@ -1,0 +1,132 @@
+id: kinderkrankenpflege-fachweiterbildung-paediatrie
+titel: Pädiatrische Pflegequalifikation bei Versorgung von Kindern (ambulant, insb. Intensivpflege)
+kategorie: personalqualifikation
+tags:
+- paediatrie
+- kinderkrankenpflege
+- fachweiterbildung
+- intensivpflege
+- aki
+- sgb-v
+- rahmenempfehlung
+- landesrahmenvertrag
+quelle:
+  gesetz: SGB V (§ 132a Rahmenempfehlungen häusliche Krankenpflege; § 37c Außerklinische Intensivpflege) i. V. m. G-BA-Richtlinie
+    außerklinische Intensivpflege (AKI-RL) und Landesrahmenverträgen nach § 132a SGB V
+  paragraph: § 132a SGB V; § 37c SGB V; AKI-RL (G-BA)
+  link: https://www.gesetze-im-internet.de/sgb_5/__132a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Personalanforderungen ergeben sich aus Rahmenempfehlungen § 132a Abs. 1 SGB V und AKI-RL des G-BA;
+    konkrete Fundstelle pädiatrische Qualifikation in AKI-RL menschlich zu verifizieren
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: 'Wer als ambulanter Pflegedienst Kinder oder Jugendliche pflegt — besonders in der außerklinischen Intensivpflege
+    (AKI) und bei häuslicher Krankenpflege — muss pro versorgtem Kind Pflegefachkräfte mit pädiatrischer Qualifikation einsetzen:
+    entweder examinierte Gesundheits- und Kinderkrankenpfleger:innen (GKKP, alte Ausbildung), Pflegefachfrauen/-männer mit
+    Vertiefungseinsatz Pädiatrie nach PflBG, oder Pflegefachkräfte mit anerkannter pädiatrischer Fachweiterbildung (z. B.
+    Pädiatrische Intensivpflege, DKG-empfohlen, je nach Landesrecht). Kostenträger (Kranken-/Pflegekassen, MD) fordern den
+    Qualifikationsnachweis bei Genehmigung der Verordnung und bei Begehung; ohne Nachweis droht Ablehnung der Vergütung und
+    Kündigung des Versorgungsvertrags.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme der Versorgung des ersten pädiatrischen Patienten / vor Abschluss des Versorgungsvertrags
+    für Kinder-AKI
+  nachweis:
+    typ: qualifikationsnachweise (Berufsurkunde GKKP/Pflegefachperson, Zeugnis Vertiefungseinsatz Pädiatrie, Fachweiterbildungs-Zertifikat
+      Pädiatrische Intensivpflege, ggf. Bestellungs-/Einsatzplan)
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine eigenständige OWiG-Norm — Folgen ergeben sich aus § 132a Abs. 4 SGB V (Kündigung Versorgungsvertrag),
+    Vergütungsrückforderung, sowie zivil-/strafrechtlicher Haftung bei Pflegefehler (§§ 222, 229 StGB)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: 'initial erfasst (Inventar-Quelle: § 132a SGB V Rahmenempfehlungen, IntensivpflegeRL; Achse sonderfaelle)'
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Schlüsselfragen: (1) exakte Fundstelle in der AKI-RL des G-BA für pädiatrische Qualifikationsanforderung; (2) Übergangsregelung
+  GKKP nach PflBG § 58 (Stand nach PflBRefG-Verlängerung); (3) Landesrahmenverträge § 132a SGB V — welche Bundesländer verlangen
+  explizit GKKP/Päd.-Weiterbildung, ggf. eigene Bundesland-YAMLs anlegen; (4) Verhältnis zu HKP-RL (Leistungen für Kinder
+  außerhalb AKI). Querverweis sinnvoll zu künftiger YAML aki-rl-personalanforderung-intensivpflege und allgemeiner personalqualifikation-pflegefachkraft.
+  Tone-of-Voice bewusst nicht-juristisch, weil Pflegedienst-Inhaber:innen oft fälschlich annehmen, generalistische PflBG-Ausbildung
+  reiche ohne Päd.-Vertiefung für Kinder-AKI.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Außerklinische Intensivpflege (AKI) mit SGB-V-HKP-Abrechnung erfordert nach § 37c SGB V i.V.m. AKI-RL pädiatrische
+      Qualifikation, sobald Kinder versorgt werden. Da AKI-Dienste regelhaft pädiatrische Klient:innen übernehmen können,
+      ist Nachweis von GKKP/Vertiefung Pädiatrie/Fachweiterbildung verpflichtend vorzuhalten.
+    next_steps:
+    - Qualifikationsnachweise (Berufsurkunde GKKP, Zeugnis Vertiefungseinsatz Pädiatrie oder Fachweiterbildungs-Zertifikat
+      Pädiatrische Intensivpflege) sammeln
+    - Einsatzplan pro pädiatrischem Klient mit qualifizierter Fachkraft hinterlegen
+    - Versorgungsvertrag mit Krankenkasse auf pädiatrische Personalanforderung prüfen
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Ambulante Pflege mit SGB-V-HKP kann Kinder versorgen (HKP-RL). Ob Pflicht greift, hängt vom konkreten Klientel
+      ab — Vocabulary hat kein Feld 'versorgt_kinder/jugendliche'. Bei Aufnahme pädiatrischer Patient:innen wird Qualifikationsnachweis
+      sofort erforderlich; ohne pädiatrische Klientel greift Pflicht nicht.
+    next_steps:
+    - Klären, ob aktuell oder geplant Kinder/Jugendliche versorgt werden
+    - 'Falls ja: Qualifikationsmix prüfen (GKKP, PflBG-Vertiefung Pädiatrie, Fachweiterbildung)'
+    - Profilfeld 'org.versorgt_paediatrische_patienten' im Vocabulary ergänzen
+    review_in_monaten: 6
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht beschränkt sich laut geltungsbereich auf ambulante Pflege und ambulante Intensivpflege nach SGB V.
+      Stationäre/teilstationäre Settings (Tagespflege, Kurzzeitpflege, stationär, Hospiz, betreutes Wohnen, Pflege-WG) rechnen
+      Kinderversorgung nicht über § 132a/§ 37c ab und sind von dieser Personalanforderung nicht erfasst.
+    next_steps:
+    - Bei späterer Ausweitung auf ambulante HKP/AKI Pflicht erneut bewerten
+    review_in_monaten: 24

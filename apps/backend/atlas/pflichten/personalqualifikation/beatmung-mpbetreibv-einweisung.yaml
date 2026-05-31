@@ -1,0 +1,116 @@
+id: beatmung-mpbetreibv-einweisung
+titel: Einweisung in Medizinprodukte (Beatmung, Absaugung, PEG-Pumpe) nach MPBetreibV
+kategorie: personalqualifikation
+tags:
+- medizinprodukte
+- mpbetreibv
+- beatmung
+- absaugung
+- peg-pumpe
+- einweisung
+- intensivpflege
+- medizinproduktebuch
+quelle:
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  paragraph: § 4
+  link: https://www.gesetze-im-internet.de/mpbetreibv/__4.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen an das Betreiben und Anwenden); ergaenzend § 7 (Medizinproduktebuch),
+    § 11 (STK)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - intensivpflege-ambulant
+  - tagespflege
+  - kurzzeitpflege
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-xi
+pflicht:
+  art: schulung
+  beschreibung: Jede Mitarbeiterin und jeder Mitarbeiter darf ein aktives Medizinprodukt (z.B. Heimbeatmungsgeraet, Absauggeraet,
+    PEG-/Ernaehrungspumpe, Infusionspumpe) erst dann am Patienten anwenden, wenn eine geraete- und personenbezogene Einweisung
+    erfolgt ist. Die Erst-Einweisung in der Einrichtung erfolgt durch eine vom Hersteller beauftragte Person an mindestens
+    eine vom Betreiber benannte Person (Geraetebeauftragte:r); diese darf weitere Anwender:innen einweisen. Einweisung ist
+    pro Person und pro Geraetetyp im Medizinproduktebuch zu dokumentieren (Datum, Geraet inkl. Seriennummer, Inhalt, Einweisende:r,
+    Unterschrift). Ohne dokumentierte Einweisung darf das Geraet nicht bedient werden — auch nicht voruebergehend.
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor erstmaliger Anwendung des Geraets durch die jeweilige Person; bei Einstellung neuer Mitarbeitender;
+    bei Inbetriebnahme eines neuen Geraetetyps; bei wesentlichen Aenderungen am Geraet
+  nachweis:
+    typ: einweisungsprotokoll-medizinproduktebuch
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MPBetreibV § 14 i.V.m. MPDG § 92 — konkrete Hoechstbetraege manuell verifizieren
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Welle Sonderfaelle/Personalqualifikation, memory-only)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) Aktuelle Absatz-Nummerierung MPBetreibV § 4 nach letzter Novelle, (2) Aufbewahrungsfrist Medizinproduktebuch
+  § 7, (3) Hoechstbetrag Geldbuße § 14 MPBetreibV / § 92 MPDG, (4) Verzahnung mit G-BA AKI-Richtlinie (Strukturqualitaet ausserklinische
+  Intensivpflege), (5) Abgrenzung welche Geraete genau der erweiterten Einweisungspflicht Anlage 1 unterliegen. STK/MTK nach
+  § 11 MPBetreibV ist separate Pflicht (eigene YAML mpbetreibv-§11-stk noch zu erfassen) und sollte spaeter als setzt_voraus
+  / verwandte Pflicht verlinkt werden. Tone: kein Geraet ohne dokumentierte Einweisung — auch nicht "kurz mal".'
+inferenz:
+- wenn:
+    branche: intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Ausserklinische Intensivpflege bedeutet faktisch Heimbeatmung, Absaugung, ggf. PEG-/Infusionspumpen. MPBetreibV
+      § 4 verlangt geraete- und personenbezogene Einweisung vor Erstanwendung — Dokumentation im Medizinproduktebuch ist Pflicht.
+    next_steps:
+    - Geraetebeauftragte:n pro Geraetetyp benennen + durch Hersteller einweisen lassen
+    - Medizinproduktebuch je Geraet anlegen (Seriennummer, Einweisungen pro Person, STK-Termine)
+    - Kein Einsatz neuer MA am Geraet ohne dokumentierte Einweisung — in Einarbeitungs-Checkliste verankern
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - hospiz
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+      - sgb-xi
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Auch ausserhalb der Intensivpflege werden in der Regel aktive Medizinprodukte angewendet (Absauggeraet, PEG-/Ernaehrungspumpe,
+      Infusionspumpe, ggf. Sauerstoffkonzentrator). Sobald mindestens ein solches Geraet — egal ob im Eigenbestand oder leihweise
+      vom Klienten/Sani-Haus — bedient wird, greift § 4 MPBetreibV. User muss bestaetigen, ob aktive MP tatsaechlich angewendet
+      werden.
+    next_steps:
+    - Liste aller aktuell angewendeten aktiven Medizinprodukte erstellen (auch Geraete im Klienten-Eigentum)
+    - Pro Geraetetyp Geraetebeauftragte:n + dokumentierte Hersteller-Einweisung sicherstellen
+    - Medizinproduktebuch fuehren — Aufbewahrungsfrist gem. § 7 MPBetreibV pruefen

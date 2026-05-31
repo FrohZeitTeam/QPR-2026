@@ -1,0 +1,102 @@
+id: mpbetreibv-§13-bestandsverzeichnis
+titel: Bestandsverzeichnis aller aktiven nicht-implantierbaren Medizinprodukte
+kategorie: arzneimittel
+tags:
+- medizinprodukte
+- bestandsverzeichnis
+- mpbetreibv
+- inventar
+quelle:
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  paragraph: § 13
+  link: https://www.gesetze-im-internet.de/mpbetreibv/__13.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 13 (Bestandsverzeichnis fuer aktive nicht-implantierbare Medizinprodukte)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+pflicht:
+  art: dokumentation
+  beschreibung: 'Der Pflegedienst fuehrt ein vollstaendiges Bestandsverzeichnis aller aktiven nicht-implantierbaren Medizinprodukte,
+    die er betreibt — vom Heim-Beatmungs- geraet ueber Absaugpumpe und Inhalator bis zum elektrischen Pflegebett und Lifter.
+    Pro Geraet sind mindestens zu erfassen: Bezeichnung, Typ, Hersteller, Seriennummer, Standort/zugeordnete:r Patient:in,
+    Anschaffungsdatum, CE-Kennung bzw. Konformitaetserklaerung. Das Verzeichnis muss bei Behoerdenpruefungen (z.B. durch das
+    zustaendige Regierungspraesidium / die zustaendige Aufsichts- behoerde) jederzeit vorlegbar sein.'
+  verantwortlich:
+  - pdl
+  - inhaber
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: ab Inbetriebnahme des ersten Medizinprodukts; laufend zu pflegen
+  nachweis:
+    typ: bestandsverzeichnis
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MPDG § 92 (Bussgeldvorschriften) — Hoechstbetrag ohne Live-Verifikation nicht eingetragen
+abhaengigkeiten: {}
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen menschlich zu verifizieren)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife
+  review. Frequenz `kontinuierlich`, weil das Verzeichnis bei jeder Beschaffung/Aussonderung zu aktualisieren ist — MPBetreibV
+  nennt keine Pflege-Frequenz, aber die Pflicht zur Aktualitaet ergibt sich aus dem Sinn der Norm (jederzeitige Vorlage).
+  Aufbewahrungsfrist nicht aus MPBetreibV § 13 wortwoertlich entnehmbar — offen.
+inferenz:
+- wenn:
+    org.medizinprodukte_eigenbestand: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald der Pflegedienst eigene aktive nicht-implantierbare Medizinprodukte betreibt (Beatmungsgeräte, Absaugpumpen,
+      Inhalatoren, elektrische Pflegebetten, Lifter), greift die Bestandsverzeichnis-Pflicht nach MPBetreibV §13 zwingend.
+      Das Verzeichnis muss laufend gepflegt und jederzeit gegenüber der Aufsichtsbehörde vorlegbar sein.
+    next_steps:
+    - 'Bestandsverzeichnis-Vorlage (digital signiert) anlegen mit Pflichtfeldern: Bezeichnung, Typ, Hersteller, Seriennummer,
+      Standort/Patient:in, Anschaffungsdatum, CE-Kennung/Konformitätserklärung'
+    - Verantwortlichkeit (PDL/QMB/Inhaber) eindeutig zuweisen und Prozess für Zu-/Abgänge definieren
+    - Bestand erstmalig erfassen, danach kontinuierlich bei jeder Beschaffung/Aussonderung aktualisieren
+    review_in_monaten: 12
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Ohne eigenen Medizinprodukte-Bestand (nur Sani-Haus-Versorgung beim Klienten) besteht aktuell keine Verzeichnispflicht
+      nach MPBetreibV §13. Sobald der Dienst jedoch eigene aktive nicht-implantierbare Medizinprodukte anschafft (z.B. eigenes
+      Beatmungsgerät, Pflegebett im Lager), wird die Pflicht sofort schlagend — gerade in der ambulanten Intensivpflege ein
+      realistisches Szenario.
+    next_steps:
+    - 'Bei erster Anschaffung eines eigenen Medizinprodukts: Bestandsverzeichnis sofort eröffnen'
+    - Beschaffungs-Workflow so gestalten, dass die Erfassung im Bestandsverzeichnis zwingender Bestandteil ist
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    org.medizinprodukte_eigenbestand: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Geltungsbereich der Pflicht umfasst pflege-ambulant und intensivpflege-ambulant; ohne diese Settings und
+      ohne eigenen Medizinprodukte-Bestand entfällt die Bestandsverzeichnis-Pflicht nach MPBetreibV §13 für den Dienst.
+    next_steps:
+    - Bei späterer Aufnahme ambulanter/intensivpflegerischer Leistungen oder Anschaffung eigener Medizinprodukte erneut prüfen
+    review_in_monaten: 24

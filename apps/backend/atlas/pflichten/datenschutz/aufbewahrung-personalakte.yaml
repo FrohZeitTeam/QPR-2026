@@ -1,0 +1,118 @@
+id: aufbewahrung-personalakte
+titel: Aufbewahrungsfristen Personalakten nach Ausscheiden (3 / 6 / 10 Jahre + DSGVO-Löschung)
+kategorie: datenschutz
+tags:
+- personalakte
+- aufbewahrung
+- dsgvo
+- loeschkonzept
+- lohnkonto
+- lebenszyklus
+quelle:
+  gesetz: BDSG § 26 i.V.m. AO § 147 und HGB § 257 (sowie DSGVO Art. 5/17)
+  paragraph: BDSG § 26; AO § 147; HGB § 257
+  link: https://www.gesetze-im-internet.de/ao_1977/__147.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: AO § 147 Abs. 1 Nr. 1, 4, 4a + Abs. 3 (10 J. Lohnkonten/Buchungsbelege); HGB § 257 Abs. 4 (6 J. Handelsbriefe
+    / 10 J. Handelsbücher); BDSG § 26 + DSGVO Art. 5 Abs. 1 lit. e (Speicherbegrenzung)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: konzept
+  beschreibung: 'Personalakten ausgeschiedener Mitarbeitender dürfen nicht pauschal 10 Jahre archiviert werden. Aufbewahrung
+    muss nach Dokumenttyp differenziert sein: Lohnkonten, lohnsteuerrelevante Belege und Buchungsbelege 10 Jahre (AO § 147),
+    Handelsbriefe / Sozialversicherungs-Korrespondenz 6 Jahre (HGB § 257), allgemeine Personalunterlagen ohne Beleg-/Buchführungsfunktion
+    grundsätzlich nach Zweckwegfall zu löschen (Faustregel an arbeitsrechtlicher Verjährung: ca. 3 Jahre). Pflegedienst braucht
+    ein schriftliches Lösch- und Aufbewahrungskonzept, das die Aktenbestandteile segmentiert (physisch oder im DMS) und Löschtermine
+    setzt. Pauschale 10-Jahres-Archivierung aller Bestandteile = DSGVO-Verstoß gegen Art. 5 Abs. 1 lit. e (Speicherbegrenzung).'
+  verantwortlich:
+  - inhaber
+  - datenschutzbeauftragte
+  - pdl
+  frequenz: jaehrlich
+  erste_faelligkeit: spätestens beim Ausscheiden des/der Mitarbeitenden; Löschprüfung danach jährlich
+  nachweis:
+    typ: loesch-und-aufbewahrungskonzept-plus-loeschprotokoll
+    format: pdf
+    aufbewahrung_jahre: 10
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: DSGVO Art. 83 Abs. 5 lit. a (bis 20 Mio. EUR oder 4 % Jahresumsatz) bei Verstoß gegen Speicherbegrenzung;
+    konkrete Bußgeldhöhe für Personalakten-Übermaß nicht belegt
+  weitere_folgen:
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Drei Aufbewahrungsregime parallel (3/6/10 Jahre) + DSGVO-Speicherbegrenzung. Pflicht ist Lösch-/Aufbewahrungskonzept + jährliche
+  Löschprüfung, nicht die Aufbewahrung selbst. Häufiger Praxisfehler: pauschale 10-Jahres-Archivierung aller Akten — DSGVO-Verstoß.
+  Offene Fragen: konkrete Bußgeldhöhe für diesen Fall (Art. 83 DSGVO theoretisch bis 20 Mio. EUR / 4 % Umsatz, real meist
+  deutlich niedriger; im Atlas konservativ null), Sonderfristen für AU-Bescheinigungen / Abmahnungen / Bewerbungsunterlagen,
+  Wechselwirkung §35 SGB I bei patientennaher Datenverarbeitung. BDSG §26 selbst nennt keine Frist — er ist Rechtsgrundlage
+  der Beschäftigtendatenverarbeitung, Fristen folgen aus AO/HGB/DSGVO. Frequenz "jaehrlich" ist interpretiert (jährliche Löschprüfung
+  als Best Practice), nicht wortlautlich aus Gesetz — bei Atlas-Review hinterfragen.'
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 1
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald mindestens ein:e Beschäftigte:r vorhanden ist, entstehen Personalakten mit lohnsteuerrelevanten Belegen
+      (AO §147, 10 J.), Handelsbriefen/SV-Korrespondenz (HGB §257, 6 J.) und sonstigen Beschäftigtendaten (DSGVO Art. 5 Abs.
+      1 lit. e). Pflegedienste aller Settings unterliegen BDSG §26 und brauchen ein schriftliches Lösch- und Aufbewahrungskonzept
+      — pauschale 10-Jahres-Archivierung ist DSGVO-Verstoß.
+    next_steps:
+    - Lösch- und Aufbewahrungskonzept aufsetzen (Segmentierung 3/6/10 Jahre)
+    - DMS oder physische Aktenstruktur nach Dokumenttyp gliedern
+    - Jährliche Löschprüfung als wiederkehrenden Termin etablieren
+    - Löschprotokoll-Vorlage einführen
+    review_in_monaten: 12
+- wenn:
+    groesse.max_beschaeftigte:
+      eq: 0
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne Beschäftigte (reiner Inhaber-Betrieb ohne Minijobber, Honorarkräfte, Azubis) existieren keine Personalakten
+      — die Aufbewahrungs- und Löschpflichten nach BDSG §26 / AO §147 / HGB §257 greifen mangels Datenverarbeitung von Beschäftigtendaten
+      nicht. Bei erster Einstellung wird die Pflicht sofort aktiv.
+    next_steps:
+    - Bei erster Einstellung Pflicht reaktivieren
+    - Profil aktualisieren sobald Personal hinzukommt
+    review_in_monaten: 12

@@ -1,0 +1,139 @@
+id: sgb-xi-§113a
+titel: Verbindliche Expertenstandards in der Pflege anwenden
+kategorie: qualitaetsmanagement
+tags:
+- expertenstandards
+- sgb-xi
+- dnqp
+- dekubitus
+- sturz
+- schmerz
+- kontinenz
+- mobilitaet
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
+  paragraph: § 113a
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: 2026-05-30
+  fundstelle_in_quelle: '§ 113a Abs. 3 SGB XI: ‚Die Expertenstandards sind für alle Pflegekassen und deren Verbände sowie
+    für die zugelassenen Pflegeeinrichtungen … unmittelbar verbindlich.'''
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Jeder nach § 72 SGB XI zugelassene Pflegedienst muss die nach § 113a SGB XI verbindlich eingeführten Expertenstandards
+    in der täglichen Pflegepraxis anwenden. Dazu gehört: das jeweilige Risiko bei jeder Pflegeperson systematisch einschätzen
+    (z.B. Dekubitus-, Sturz-, Schmerzrisiko), passende Maßnahmen planen und durchführen, die Wirkung dokumentieren und evaluieren.
+    Die Expertenstandards müssen in interne Verfahrensanweisungen überführt, Mitarbeitende geschult und die Umsetzung im Rahmen
+    des QM überprüft werden. Aktuell relevant (Stand vor Verifikation): Dekubitusprophylaxe, Sturzprophylaxe, Schmerzmanagement
+    (akut/chronisch), Kontinenzförderung, Mobilitätsförderung, Ernährungsmanagement, Mundgesundheit — die genaue Liste der
+    in Kraft gesetzten Expertenstandards muss vor Atlas-Reife geprüft werden.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - alle-mitarbeitende
+  frequenz: kontinuierlich
+  erste_faelligkeit: mit Inkrafttreten / Aufnahme der versorgungsvertraglichen Tätigkeit; bei neuen / aktualisierten Expertenstandards
+    spätestens mit dem vom Qualitätsausschuss festgelegten Einführungsdatum
+  nachweis:
+    typ: verfahrensanweisungen-und-pflegedokumentation
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Mittelbar über § 74 SGB XI (Versorgungsvertrags-Kündigung wegen Qualitätsmängeln) sowie Auswirkung in der
+    MD-Qualitätsprüfung nach §§ 114, 114a SGB XI und in der Qualitätsdarstellung nach § 115 Abs. 1a SGB XI
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus:
+  - sgb-xi-§113
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: 2026-05-30
+  aenderung: initial erfasst durch KI-Recherche (Claude Opus 4.7, memory-only)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools, alle Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review.
+  § 113a Abs. 3 SGB XI macht die Expertenstandards explizit ‚unmittelbar verbindlich'' — wortlautlich aus dem Gesetz, deshalb
+  art:verfahrensanweisung und nicht nur Empfehlung. Aktuelle Liste der in Kraft gesetzten Expertenstandards (Stand 2026) muss
+  aus den Beschlüssen des Qualitätsausschusses Pflege / DNQP-Veröffentlichungen verifiziert werden — Mundgesundheit war zuletzt
+  in Einführung, Status für 2026 prüfen. md_qpr_aspekt.betrifft bewusst leer — die Expertenstandards berühren mehrere personenbezogene
+  QB (typisch QB1 Pflege, QB2 Versorgung) und werden in den Prüfteilen 1a (personenbezogen) und 1b (Versorgungs-Aspekte ohne
+  Personenbezug) der MD-QPR ambulant abgeprüft, exakte Sub-Codes vor Freigabe verifizieren. setzt_voraus: sgb-xi-§113, weil
+  die Anwendung der Expertenstandards Teil und Konkretisierung des einrichtungsinternen QM ist.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte (lte:0): Expertenstandards sind nach § 113a Abs. 3 SGB XI zwar verbindlich,
+      sobald ein Versorgungsvertrag besteht, aber die Pflicht zur Überführung in Verfahrensanweisungen und Schulung greift
+      erst bei Aufnahme der versorgungsvertraglichen Tätigkeit/Personalaufbau — daher zunächst anlassbezogen, sobald MA eingestellt
+      werden.'
+    next_steps:
+    - Beim ersten Personalzugang Verfahrensanweisungen für die in Kraft gesetzten Expertenstandards (Dekubitus, Sturz, Schmerz,
+      Kontinenz, Mobilität, Ernährung, ggf. Mundgesundheit) aufsetzen
+    - Vor Versorgungsvertragsabschluss eigene Anwendungspraxis für jeden Expertenstandard dokumentieren
+    review_in_monaten: 6
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Zugelassener ambulanter Pflegedienst nach SGB XI mit Beschäftigten: § 113a Abs. 3 SGB XI macht die vom Qualitätsausschuss
+      verbindlich eingeführten Expertenstandards unmittelbar verbindlich. Verfahrensanweisungen, Schulung der MA und Umsetzung
+      in Pflegedokumentation sind QM-Pflicht und MD-prüfungsrelevant (QPR Prüfteile 1a/1b).'
+    next_steps:
+    - Aktuelle Liste der in Kraft gesetzten Expertenstandards aus Beschlüssen des Qualitätsausschusses Pflege / DNQP abrufen
+    - Pro Expertenstandard interne Verfahrensanweisung (Risikoeinschätzung, Maßnahmen, Evaluation) erstellen
+    - Mitarbeitende verpflichtend schulen und Schulungsnachweise führen
+    - Umsetzung in Pflegedokumentation regelmäßig per QM-Audit prüfen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne SGB-XI-Versorgungsvertrag (z.B. nur Privatzahler/SGB-V-HKP) entfällt die unmittelbare Verbindlichkeit
+      nach § 113a Abs. 3 SGB XI. Expertenstandards bleiben allerdings fachlicher Standard und können haftungsrechtlich relevant
+      werden (Sorgfaltspflicht), sind hier aber keine SGB-XI-Pflicht.
+    next_steps:
+    - Bei späterer Aufnahme von SGB-XI-Leistungen Regel neu auswerten
+    - Freiwillige Orientierung an DNQP-Standards empfohlen (Haftungsschutz)
+    review_in_monaten: 24

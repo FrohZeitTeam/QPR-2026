@@ -1,0 +1,141 @@
+id: dguv-bk-verdachtsanzeige
+titel: Verdachtsanzeige Berufskrankheit an die BGW
+kategorie: arbeitsschutz
+tags:
+- berufskrankheit
+- bgw
+- meldepflicht
+- bk-5101
+- bk-3101
+- bk-2108
+- unfallversicherung
+quelle:
+  gesetz: Sozialgesetzbuch VII (SGB VII) — Gesetzliche Unfallversicherung
+  paragraph: § 202
+  link: https://www.gesetze-im-internet.de/sgb_7/__202.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: 'SGB VII § 202 Anzeige bei Verdacht auf Berufskrankheit; Sanktion: § 209 SGB VII; BK-Liste: BKV Anlage
+    1 (insb. Nrn. 5101, 3101, 2108)'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: meldung
+  beschreibung: 'Sobald der Pflegedienst (Inhaber:in / PDL) Anhaltspunkte dafür hat, dass bei einer Mitarbeiterin oder einem
+    Mitarbeiter eine Berufskrankheit vorliegt oder vorgelegen hat, ist unverzüglich eine Verdachtsanzeige an den zuständigen
+    Unfallversicherungsträger (für Pflege: Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege, BGW) und an die
+    für den Arbeitsschutz zuständige Landesbehörde zu erstatten. Typische Anlässe in der Pflege: wiederkehrendes Hand- oder
+    Unterarmekzem (BK 5101), Infektionskrankheit nach Erregerkontakt z.B. MRSA, Tuberkulose, Hepatitis (BK 3101), bandscheibenbedingte
+    LWS-Erkrankung durch jahrelanges Heben und Tragen von Patienten (BK 2108). Die Anzeige erfolgt mit dem amtlichen DGUV-Formular
+    Unternehmer-Anzeige Berufskrankheit (Papier oder elektronisch über BGW-Extranet). Die betroffene Mitarbeiterin ist über
+    die Anzeige zu informieren; sie erhält ein Recht auf Kopie. Wichtig: Die ärztliche Anzeigepflicht nach § 193 SGB VII besteht
+    parallel und unabhängig — Arzt UND Arbeitgeber sind anzeigepflichtig.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: unverzüglich nach Kenntnis vom Verdacht (in der Praxis innerhalb von drei Tagen — exakte Fristquelle
+    ist zu verifizieren)
+  nachweis:
+    typ: bk-anzeige-formular-dguv
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 209 SGB VII (Bußgeldvorschriften) — konkrete Bußgeldhöhe für Verletzung der Anzeigepflicht nach § 202
+    SGB VII ohne Live-Verifikation nicht belegt
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent, Claude Opus 4.7, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) wortlautliche 3-Tages-Frist in § 202 SGB VII vs. § 193 SGB VII / Anzeige-VO; (2) konkrete Bußgeldhöhe
+  nach § 209 SGB VII (verbreitet zitiert: bis 2.500 €, nicht eigenständig belegt); (3) Aufbewahrungsfrist der BK-Anzeige-Kopie
+  nicht im SGB VII geregelt — ggf. DGUV V1 § 24 oder Personalakten-Frist (10+ Jahre nach Beendigung) heranziehen; (4) Ob Anzeige
+  zwingend elektronisch über BGW-Extranet zu erfolgen hat (Stand 2026) oder Papier-Formular weiter zulässig ist. Parallele
+  ärztliche Anzeigepflicht nach § 193 SGB VII (Arzt) ist NICHT Gegenstand dieser YAML — Adressat dort = behandelnde:r Arzt/Ärztin,
+  nicht Pflegedienst. Cross-Referenz: BKV Anlage 1 für BK-Nummern; DGUV V1 § 24 für ergänzende Dokumentationspflicht. Branche
+  pflege-wg-§38a und betreutes-wohnen bewusst NICHT gesetzt: dort ist Arbeitgeber-Konstellation oft anders (Angehörige als
+  AG, kein klassischer UV-Träger BGW) — vor Aufnahme separat prüfen.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine Mitarbeiter, für die eine Verdachtsanzeige nach § 202 SGB
+      VII erstattet werden könnte. Pflicht wird erst relevant bei Einstellung der ersten Beschäftigten.
+    next_steps:
+    - Bei Einstellung erster Beschäftigter Pflicht reaktivieren
+    - DGUV-Formular Unternehmer-Anzeige Berufskrankheit bereithalten
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Pflegedienste mit Beschäftigten unterliegen § 202 SGB VII: Bei Verdacht auf Berufskrankheit (BK 5101 Hand-/Unterarmekzem,
+      BK 3101 Infektionen, BK 2108 LWS) ist der Arbeitgeber zur unverzüglichen Verdachtsanzeige an BGW und Arbeitsschutzbehörde
+      verpflichtet. Verstoß ist Ordnungswidrigkeit nach § 209 SGB VII.'
+    next_steps:
+    - DGUV-Formular Unternehmer-Anzeige Berufskrankheit im QM-Handbuch hinterlegen
+    - BGW-Extranet-Zugang für PDL/Inhaber einrichten
+    - Prozess für Erkennung typischer BK-Anlässe (Hautprobleme, Infektionen, Rückenleiden) in PDL-Routine verankern
+    - Mitarbeiter-Information über Anzeigerecht (Kopie) im Personalprozess sicherstellen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Für betreutes-wohnen und Pflege-WG nach § 38a SGB XI ist die Arbeitgeber-Konstellation oft atypisch (z.B.
+      Angehörige als AG, kein klassischer BGW-Versicherungsverhältnis). Geltungsbereich der Pflicht muss einzelfallbezogen
+      geprüft werden — Vocabulary erlaubt keine feinere Differenzierung nach AG-Konstellation.
+    next_steps:
+    - Versicherungsverhältnis bei BGW klären (welcher UV-Träger zuständig?)
+    - 'Bei klassischer AG-Stellung: Pflicht aktivieren'
+    - 'Bei Angehörigen-AG-Modell: gesonderte UV-Träger-Prüfung'
+    review_in_monaten: 6

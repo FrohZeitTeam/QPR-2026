@@ -1,0 +1,100 @@
+id: mindestlohn-zoll-aufzeichnungspflicht
+titel: Tagesgenaue Arbeitszeit-Aufzeichnung nach Mindestlohngesetz (Zoll-/FKS-Prüfung)
+kategorie: verwaltung
+tags:
+- mindestlohn
+- arbeitszeit
+- zoll
+- fks
+- schwarzarbeit
+- lohnbuchhaltung
+quelle:
+  gesetz: Mindestlohngesetz (MiLoG)
+  paragraph: § 17
+  link: https://www.gesetze-im-internet.de/milog/__17.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 17 Abs. 1 (Aufzeichnungspflicht), Abs. 2 (Aufbewahrung 2 Jahre); i.V.m. § 2a SchwarzArbG (Pflegebranche
+    namentlich)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+pflicht:
+  art: dokumentation
+  beschreibung: Der Pflegedienst muss für jeden Beschäftigten Beginn, Ende und Dauer der täglichen Arbeitszeit aufzeichnen
+    — spätestens bis zum Ablauf des siebten auf den Tag der Arbeitsleistung folgenden Kalendertages. Die Pflege ist in § 2a
+    SchwarzArbG namentlich genannt, deshalb gilt diese verschärfte Pflicht für ALLE Mitarbeitenden (nicht nur Minijobber).
+    Die Aufzeichnungen sind 2 Jahre aufzubewahren und der Finanzkontrolle Schwarzarbeit (FKS) des Zolls bei Prüfungen vorzulegen.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: taeglich
+  erste_faelligkeit: mit erstem Arbeitstag des ersten Beschäftigten
+  nachweis:
+    typ: arbeitszeitnachweis-pro-mitarbeiter
+    format: digital-signiert
+    aufbewahrung_jahre: 2
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 30000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 21 Abs. 1 Nr. 7 und 9 i.V.m. Abs. 3 MiLoG (Bußgeldrahmen bis 30.000 € für Verstoß gegen Aufzeichnungs-/Aufbewahrungspflicht
+    — Höhe vor Atlas-Reife review verifizieren)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent v1.0.0, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Spezifisch zu prüfen: (a) Wortlaut "binnen 7 Tagen" in § 17 Abs. 1 MiLoG aktueller Stand; (b) Bußgeldhöhe 30.000 € speziell
+  für Aufzeichnungsverstoß (§ 21 MiLoG mehrfach novelliert); (c) MiLoDokV-Schwellenwerte als ggf. eigene Pflicht-YAML; (d)
+  Abgrenzung zu § 16 ArbZG; (e) Pflegebranche explizit in § 2a Abs. 1 Nr. 5/6 SchwarzArbG (Nummerierung prüfen). Prüfbehörde:
+  FKS Zoll, NICHT MD/Heimaufsicht.'
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine MiLoG-Aufzeichnungspflicht. Sobald die erste Person eingestellt
+      wird (auch Minijob/Aushilfe), greift die tagesgenaue Aufzeichnungspflicht nach § 17 MiLoG i.V.m. § 2a SchwarzArbG sofort.
+    next_steps:
+    - 'Bei Einstellung der ersten Beschäftigten: Arbeitszeit-Aufzeichnungssystem aktivieren (digital signiert)'
+    - Pflegesoftware-Zeiterfassungsmodul konfigurieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Pflegebranche ist in § 2a SchwarzArbG namentlich genannt, daher gilt die verschärfte MiLoG-Aufzeichnungspflicht
+      für ALLE Beschäftigten (nicht nur Minijobber). Beginn, Ende und Dauer der täglichen Arbeitszeit müssen binnen 7 Kalendertagen
+      aufgezeichnet und 2 Jahre aufbewahrt werden. Bußgeld bis 30.000 € bei Verstoß, FKS Zoll prüft.
+    next_steps:
+    - Tagesgenaue Arbeitszeiterfassung pro Mitarbeiter:in einführen (digital signiert)
+    - Aufbewahrung 2 Jahre sicherstellen (auch nach Austritt)
+    - 'FKS-Prüfprozess vorbereiten: Aufzeichnungen müssen vor Ort vorlegbar sein'
+    - Abgrenzung zu § 16 ArbZG-Aufzeichnung dokumentieren
+    review_in_monaten: 12

@@ -1,0 +1,135 @@
+id: rolle-qmb-benennung
+titel: QM-Beauftragte:n schriftlich benennen und qualifizieren
+kategorie: qualitaetsmanagement
+tags:
+- qmb
+- rollen
+- sgb-xi
+- mug-ambulant
+- qpr
+- internes-qm
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. Maßstäben und Grundsätzen nach § 113 SGB XI (MuG ambulant, GKV-Spitzenverband)
+  paragraph: § 113 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113 SGB XI (Ermächtigung MuG) sowie MuG ambulant Abschnitt zum einrichtungsinternen Qualitätsmanagement;
+    QPR ambulant (Aspekte zur QM-Organisation)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: bestellung
+  beschreibung: 'Der Pflegedienst muss intern eine verantwortliche Person für das Qualitätsmanagement benennen (in der Praxis
+    QM-Beauftragte:r, häufig in Personalunion mit der PDL) und diese Rolle nachvollziehbar mit ausreichender Qualifikation
+    hinterlegen. Üblich und vom MD erwartet: schriftliches Bestellungsschreiben mit Aufgaben/Befugnissen, Qualifikationsnachweis
+    (in der Branche meist QMB-Grundkurs, ohne dass eine konkrete Stundenzahl gesetzlich vorgegeben ist) sowie kontinuierliche
+    Fortbildung. Rechtsgrundlage ist nicht ein expliziter SGB-XI-Paragraph, sondern die Pflicht zum einrichtungsinternen QM
+    nach § 113 SGB XI in Verbindung mit den MuG ambulant; bei QPR-Prüfungen wird die Klarheit dieser QM-Verantwortung abgefragt.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: mit Aufnahme des Betriebs bzw. bei Wechsel der QM-Verantwortung; Fortbildung kontinuierlich
+  nachweis:
+    typ: bestellungsschreiben-und-qualifikationsnachweis
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine OWi-Norm im SGB XI; mittelbare Folgen über Maßnahmen nach § 115 SGB XI (Vergütungskürzung, Anordnungen)
+    bis hin zur Kündigung des Versorgungsvertrags nach § 74 SGB XI bei gravierenden / wiederholten QM-Mängeln
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft:
+  - qb6
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtige Auslegungspunkte: (1) Es gibt KEINE wortlautliche Bestellungspflicht für einen ‚QMB‘ im SGB XI; die Pflicht ergibt
+  sich aus § 113 SGB XI i.V.m. den MuG ambulant (einrichtungsinternes QM) und wird in der QPR-Praxis als benannte QM-Verantwortung
+  geprüft. (2) Die in der Branche verbreiteten ‚80 Stunden QMB-Ausbildung‘ sind KEINE gesetzliche Vorgabe, sondern Anbieter-Standard
+  (TÜV/Akademien) — daher nicht im beschreibung-Feld als Pflicht-Stundenzahl. (3) Personalunion QMB/PDL ist zulässig, MD erwartet
+  aber Rollenklarheit (Bestellungsschreiben mit Aufgaben/Befugnissen). (4) Frequenz: Erstbestellung einmalig + anlassbezogen
+  (Wechsel); Fortbildung wortlautlich nur als ‚regelmäßig‘ — keine belegte Stundenzahl. (5) Sanktion: keine OWi/Bußgeld; mittelbare
+  Folgen über §§ 115, 74 SGB XI (Vergütungskürzung, Versorgungsvertragskündigung). (6) MD-QPR-Aspekt qb6 ist Platzhalter —
+  vor review gegen aktuellen QPR-Katalog ambulant abgleichen. (7) Aufbewahrungsfrist für Bestellungsschreiben gesetzlich nicht
+  definiert → null; pragmatisch Dauer der Beschäftigung + branchenüblich 5 Jahre, aber das gehört in eine Empfehlung, nicht
+  ins Pflicht-YAML.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte: Die QM-Verantwortung liegt zwangsläufig beim Inhaber selbst, eine
+      formelle interne Benennung ist faktisch entbehrlich. Sobald Personal eingestellt wird, ist die Bestellung schriftlich
+      nachzuholen.'
+    review_in_monaten: 6
+    next_steps:
+    - Bei erstem Personaleinsatz QMB-Rolle formell schriftlich bestellen
+    - Eigenen QMB-Qualifikationsnachweis (Grundkurs) dokumentieren
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    org.bestehende_rollen.qmb: true
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: QM-Beauftragte:r ist laut Profil bereits benannt. Pflicht zur einrichtungsinternen QM-Verantwortung nach
+      § 113 SGB XI i.V.m. MuG ambulant ist damit grundsätzlich erfüllt; nur Nachweis (Bestellungsschreiben + Qualifikation
+      + Fortbildung) muss gepflegt sein.
+    review_in_monaten: 24
+    next_steps:
+    - Bestellungsschreiben mit Aufgaben/Befugnissen ablegen
+    - Qualifikationsnachweis + laufende Fortbildungen dokumentieren
+    - Bei Personalwechsel Neu-Bestellung auslösen
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    org.bestehende_rollen.qmb: false
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Ambulanter Pflegedienst mit SGB-XI-Versorgungsvertrag und mindestens einem Beschäftigten: Einrichtungsinternes
+      QM nach § 113 SGB XI i.V.m. MuG ambulant verlangt eine benannte QM-Verantwortung, die der MD in der QPR-Prüfung abfragt.
+      Aktuell ist niemand benannt — Bestellung schriftlich nachzuholen (Personalunion mit PDL zulässig).'
+    review_in_monaten: 3
+    next_steps:
+    - QMB-Person festlegen (häufig PDL in Personalunion)
+    - Schriftliches Bestellungsschreiben mit Aufgaben/Befugnissen erstellen
+    - Qualifikationsnachweis (QMB-Grundkurs branchenüblich) beilegen
+    - Fortbildungsplan etablieren

@@ -1,0 +1,90 @@
+id: indikatorenerhebung-stationaer-nicht
+titel: 'Hinweis: Indikatorenerhebung gilt nur stationär — ambulant gilt die QPR'
+kategorie: md-qpr
+tags:
+- qpr-ambulant
+- indikatoren
+- abgrenzung
+- lebenszyklus
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) — § 113b i. V. m. § 114 Abs. 2 sowie MuG stationär (GKV-SV)
+  paragraph: § 113b SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113b.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Beauftragung indikatorengestützte Qualitätsdarstellung — stationär eingeführt; ambulante Variante
+    nicht im Regelbetrieb.
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Klarstellung für ambulante Pflegedienste: Die indikatorengestützte Ergebniserhebung nach § 113b SGB XI gilt
+    ausschließlich für vollstationäre Pflegeeinrichtungen (Datenauswertungsstelle DAS). Ambulant gibt es keine analoge Pflicht
+    zur halbjährlichen Indikatorenerhebung. Qualität wird ambulant über die Qualitätsprüfungs-Richtlinien (QPR ambulant) im
+    Rahmen der MD-Prüfung bewertet — nicht über interne Indikatoren-Datenerhebung. Dieser Eintrag dient als Routing-Hinweis
+    im Atlas, damit ambulante Anwender nicht versehentlich stationäre Pflichten zugewiesen bekommen.'
+  verantwortlich:
+  - qmb
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: bei Einrichtung des QM-Cockpits / bei Onboarding neuer Pflegedienst-Mandanten
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Abgrenzungs-Hinweis ambulant vs. stationär (Indikatorenerhebung)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Dieser Eintrag ist eine Negativ-/Abgrenzungspflicht (keine Handlungspflicht im engeren Sinne) und dient als Routing-/Filter-Hinweis.
+  Vor Freigabe: Aktuellen Stand der ambulanten Indikatoren-Modellprojekte prüfen, da sich der Status künftig ändern kann (siehe
+  offene Fragen im Notebook).'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Die indikatorengestützte Ergebniserhebung nach § 113b SGB XI gilt ausschließlich für vollstationäre Pflegeeinrichtungen.
+      Ambulante Dienste haben keine analoge Pflicht — Qualität wird ambulant über die QPR im MD-Prüfverfahren bewertet. Dieser
+      Eintrag ist ein reiner Abgrenzungs-/Routing-Hinweis im Atlas.
+    review_in_monaten: 12
+    next_steps:
+    - Eintrag im Atlas als Negativ-/Abgrenzungsregel ablegen, damit ambulante Mandanten nicht versehentlich stationäre Indikatoren-Pflichten
+      zugewiesen bekommen.
+    - Status der ambulanten Indikatoren-Modellprojekte (DAS, GKV-SV) jährlich prüfen — bei Einführung eines ambulanten Pendants
+      Regel updaten.
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Dieser Atlas-Eintrag ist als reine Abgrenzungs-Information für ambulante Dienste konzipiert (Routing-Hinweis).
+      Für stationäre, teilstationäre oder andere Settings ist dieser Eintrag nicht einschlägig — die eigentliche stationäre
+      Indikatorenerhebungs-Pflicht ist ein separater Atlas-Eintrag. Bitte korrekten Pflicht-Eintrag für das tatsächliche Setting
+      auswählen.
+    next_steps:
+    - Pflicht-Eintrag 'indikatorenerhebung-stationaer' (Positiv-Pflicht für stationäre Einrichtungen) im Atlas suchen und
+      stattdessen verwenden.
+    - Geltungsbereich dieses Eintrags ggf. enger auf branche=pflege-ambulant fassen, damit andere Settings ihn gar nicht erst
+      evaluieren.

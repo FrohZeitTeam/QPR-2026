@@ -1,0 +1,124 @@
+id: abvp-qm-handbuch-vorlage
+titel: ABVP-QM-Handbuch-Muster — faktischer Standard für kleine private ambulante Pflegedienste
+kategorie: qualitaetsmanagement
+tags:
+- abvp
+- verbandsvorlage
+- qm-handbuch
+- mustervorlage
+- private-pflege
+- kleinbetrieb
+quelle:
+  gesetz: 'ABVP — Arbeitgeber- und BerufsVerband Privater Pflege e.V., QM-Handbuch-Muster (Mitgliederbereich); Bezugsnorm:
+    Sozialgesetzbuch Elftes Buch (SGB XI)'
+  paragraph: § 113 SGB XI (Bezugsnorm); Verbandsmuster ohne eigene Norm-§
+  link: https://www.abvp.de/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: ABVP-Mitgliederbereich, Rubrik Qualitaetsmanagement / QM-Handbuch-Muster ambulant (Versionsstand manuell
+    zu verifizieren)
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    max_beschaeftigte: 20
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - private-zahler
+pflicht:
+  art: konzept
+  beschreibung: 'Das ABVP stellt seinen Mitgliedern ein QM-Handbuch-Muster fuer ambulante Pflegedienste bereit, das in der
+    Praxis vor allem von kleinen privaten Diensten ohne eigene QM-Stabsstelle als Grundgeruest uebernommen und an die eigene
+    Einrichtung angepasst wird. Es ist KEINE eigenstaendige gesetzliche Pflicht, sondern ein Hilfsmittel zur Erfuellung der
+    QM-Pflicht aus § 113 SGB XI in Verbindung mit den Massstaeben und Grundsaetzen (MuG) des Qualitaetsausschusses nach §
+    113b SGB XI. Praxis-Hinweis: 1:1-Uebernahme ohne hausspezifische Anpassung wird in MD-Pruefungen nach QPR auffaellig —
+    das Muster ersetzt nicht die eigene Prozessbeschreibung.'
+  verantwortlich:
+  - inhaber
+  - qmb
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: mit Aufnahme des Pflegebetriebs / vor MD-Erstpruefung
+  nachweis:
+    typ: qm-handbuch-dokumentation
+    format: digital-signiert
+    aufbewahrung_jahre: null
+status:
+  vorlage_vorhanden: true
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — ABVP-Verbandsmuster als faktischer Standard fuer kleine private ambulante Pflegedienste; KEINE
+    eigene Rechtspflicht, Bezugsnorm § 113 SGB XI
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtig: Diese YAML dokumentiert ein VERBANDLICHES HILFSMITTEL, keine eigenstaendige Rechtspflicht. Die eigentliche QM-Pflicht
+  ist in einer separaten Atlas-Entry (z.B. sgb-xi-§113-qm-system-ambulant) zu fuehren; diese Entry verweist auf das ABVP-Muster
+  als eine moegliche Erfuellungsvariante neben bpa/DBfK/BAH-Mustern und kommerziellen QM-Suiten. Empirie zum "faktischen Standard"-Status
+  (Marktanteil unter privaten Kleinbetrieben) ist nicht durch Primaerquelle belegt — Aussage steht unter Vorbehalt. Sanktionen
+  treffen die Mutter-Pflicht (§ 113 SGB XI / QPR-Auffaelligkeit -> § 115 SGB XI Massnahmen / § 74 SGB XI Versorgungsvertragsfolgen),
+  nicht das Verbandsmuster selbst — daher sanktion-Block bewusst leer. Lizenz-/Urheberrechts-Status des ABVP-Musters fuer
+  Re-Use im QM-Cockpit ungeklaert; vor vorlage_vorhanden-Aktivierung im Produkt klaeren. Achse: verbaende.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig ohne weitere Beschäftigte: ein QM-Handbuch nach ABVP-Muster ist faktisch erst mit Personalaufbau
+      bzw. spätestens vor MD-Erstprüfung erforderlich. Die zugrundeliegende QM-Pflicht nach § 113 SGB XI besteht zwar, das
+      spezifische Verbandsmuster ist aber Hilfsmittel und kann zum Anlass (Personaleinstellung, MD-Anmeldung) eingeführt werden.'
+    next_steps:
+    - Vor erster MD-Prüfung ABVP-Muster oder Alternative (bpa/DBfK) auswählen
+    - Hausspezifische Anpassung einplanen — 1:1-Übernahme führt zu MD-Auffälligkeiten
+    review_in_monaten: 6
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    groesse.max_beschaeftigte:
+      lte: 20
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Kleiner privater ambulanter Pflegedienst mit SGB-XI-Versorgungsvertrag und ≤20 Beschäftigten — exakte Zielgruppe
+      des ABVP-QM-Handbuch-Musters. Die QM-Pflicht nach § 113 SGB XI besteht ohnehin; das ABVP-Muster ist faktischer Standard
+      zur Erfüllung. Alternativen (bpa/DBfK/BAH-Muster, kommerzielle QM-Suiten) gleichwertig, daher 'vermutlich' statt 'erforderlich'.
+    next_steps:
+    - ABVP-Mitgliedschaft prüfen (Voraussetzung für Musterbezug)
+    - 'Bei Nicht-Mitgliedschaft: Alternative QM-Vorlage wählen'
+    - Hausspezifische Anpassung dokumentieren — kein 1:1-Copy
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+    groesse.min_beschaeftigte:
+      gte: 21
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Mit >20 Beschäftigten liegt der Dienst außerhalb des typischen ABVP-Musterzielbereichs (Kleinbetrieb). Größere
+      Dienste haben i.d.R. eigene QMB-Stabsstelle bzw. nutzen umfassendere QM-Systeme (DIN EN 15224, kommerzielle Suiten).
+      Die zugrundeliegende QM-Pflicht aus § 113 SGB XI bleibt selbstverständlich bestehen — sie ist über eine eigene Atlas-Entry
+      abgebildet, nicht über dieses Verbandsmuster.
+    next_steps:
+    - QM-Erfüllung über separate Pflicht-Entry § 113 SGB XI nachweisen
+    - Alternative QM-Systeme (z.B. zertifizierte QM-Suite) prüfen
+    review_in_monaten: 24

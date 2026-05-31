@@ -1,0 +1,134 @@
+id: dguv-v1-ersthelfer-§26
+titel: Ausgebildete Ersthelfer im Betrieb vorhalten
+kategorie: erste-hilfe
+tags:
+- ersthelfer
+- erste-hilfe
+- dguv
+- fortbildung
+- bgw
+quelle:
+  gesetz: DGUV Vorschrift 1 „Grundsätze der Prävention"
+  paragraph: § 26
+  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 26 Abs. 1 (Mindestzahl) und Abs. 3 (Fortbildung alle 2 Jahre); ergänzend ASR A4.3
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 2
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  bundesland: alle
+pflicht:
+  art: schulung
+  beschreibung: 'Jeder Pflegedienst muss eine Mindestanzahl ausgebildeter betrieblicher Ersthelfer vorhalten: bei 2 bis 20
+    anwesenden Versicherten mindestens 1 Ersthelfer, ab 21 anwesenden Versicherten mindestens 10 % (Pflege zählt als „sonstiger
+    Betrieb"). Die Ausbildung erfolgt bei einer von der BGW ermächtigten Stelle (9 Unterrichtseinheiten Grundausbildung).
+    Die Fortbildung muss alle 2 Jahre absolviert werden, sonst gilt die Person nicht mehr als ausgebildete:r Ersthelfer:in.
+    Kosten trägt die BGW (direkte Abrechnung mit der Ausbildungsstelle). In Touren-Fahrzeugen ist zusätzlich Erste-Hilfe-Material
+    vorzuhalten; ein Verbandbuch ist für jede Erste-Hilfe-Leistung zu führen.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: alle-2-jahre
+  erste_faelligkeit: vor Aufnahme der betrieblichen Tätigkeit bzw. unmittelbar nach Einstellung der/des ersten in Frage kommenden
+    Mitarbeitenden
+  nachweis:
+    typ: ersthelfer-zertifikat-und-namensliste
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: DGUV Vorschrift 1 § 30 i.V.m. § 209 SGB VII (Höhe vor Freigabe gegen aktuelle SGB-VII-Fassung verifizieren)
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: true
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Quote „10 % der anwesenden Versicherten" gilt für „sonstige Betriebe" (inkl. Pflege); 5 % nur für reine Verwaltungs-/Handelsbetriebe
+  — daher hier 10 %. Bezugsgröße „anwesende Versicherte" bei Tour-Diensten unklar (Schicht-/Tagespräsenz). Bußgeld 10.000
+  € stammt aus § 209 SGB VII (Verweis aus DGUV V 1 § 30) — vor Freigabe verifizieren. Verbandkasten-Pflicht (ASR A4.3 → DIN
+  13157 stationär, DIN 13164 für KFZ/Touren-Fahrzeuge nach StVZO § 35h) und Verbandbuch-Pflicht (DGUV V 1 § 24 Abs. 6, Aufbewahrung
+  üblich 5 Jahre) sollten als eigene Pflicht-Einträge erfasst werden — Hinweis im Notebook unter Offene Fragen.
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      lte: 0
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige (0 Beschäftigte) haben keine Versicherten i.S.d. DGUV V1 — Pflicht greift erst, wenn
+      mindestens 2 Personen (Inhaber zählt mit) im Betrieb tätig sind. Bei Einstellung erster Mitarbeitender sofort fällig.
+    next_steps:
+    - 'Bei erster Einstellung: BGW-ermächtigte Ausbildungsstelle kontaktieren, Ersthelfer-Grundausbildung (9 UE) buchen —
+      Kosten trägt BGW.'
+    review_in_monaten: 12
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 2
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Ab 2 Beschäftigten verpflichtet DGUV V1 § 26 zu mindestens 1 ausgebildetem Ersthelfer (bei 2–20 anwesenden
+      Versicherten); ab 21 anwesenden Versicherten mind. 10 % (Pflege = sonstiger Betrieb). Fortbildung alle 2 Jahre, sonst
+      erlischt Status.
+    next_steps:
+    - Ersthelfer-Quote berechnen (mind. 1 bei 2–20 MA, sonst 10 % der anwesenden Versicherten).
+    - Schulungstermine bei BGW-ermächtigter Stelle buchen (9 UE Grundausbildung, dann alle 2 Jahre Auffrischung).
+    - Namensliste der Ersthelfer pflegen und im Betrieb aushängen.
+    - Erste-Hilfe-Material in Touren-Kfz (DIN 13164) sicherstellen; Verbandbuch führen.
+    review_in_monaten: 24
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Geltungsbereich der Pflicht ist auf die genannten Pflege-Settings beschränkt. Andere Branchen (z. B. betreutes-wohnen
+      ohne Pflegeleistung oder reine Pflege-WG nach §38a ohne Beschäftigte) fallen nicht unter diese spezifische Pflicht-Konfiguration.

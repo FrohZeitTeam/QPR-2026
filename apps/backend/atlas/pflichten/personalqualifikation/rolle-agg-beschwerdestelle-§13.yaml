@@ -1,0 +1,99 @@
+id: rolle-agg-beschwerdestelle-§13
+titel: AGG-Beschwerdestelle benennen und schriftlich bekanntmachen
+kategorie: personalqualifikation
+tags:
+- agg
+- antidiskriminierung
+- beschwerdestelle
+- rollen
+- bekanntmachung
+quelle:
+  gesetz: Allgemeines Gleichbehandlungsgesetz (AGG)
+  paragraph: § 13
+  link: https://www.gesetze-im-internet.de/agg/__13.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 13 Abs. 1 AGG (Beschwerderecht); Bekanntmachungspflicht ergibt sich aus § 12 Abs. 5 AGG
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 1
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: Jeder Pflegedienst mit mindestens einer beschäftigten Person muss eine zuständige Stelle benennen, an die
+    sich Mitarbeitende bei Diskriminierung (z.B. wegen Geschlecht, Herkunft, Religion, Alter, Behinderung, sexueller Identität)
+    beschweren können. Die Beschwerdestelle kann eine Person (z.B. PDL, Inhaber:in, externe:r Ombudsmann/-frau) oder ein Gremium
+    sein und muss erreichbar sein. Zusätzlich muss der AGG-Wortlaut samt Benennung der Beschwerdestelle im Betrieb sichtbar
+    bekanntgemacht werden — per Aushang am Schwarzen Brett, im Mitarbeiterhandbuch oder über das Mitarbeiterportal. Wird in
+    der Praxis fast immer vergessen und ist im Diskriminierungsfall ein Haftungsmultiplikator.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: einmalig
+  erste_faelligkeit: bei Einstellung der/des ersten Beschäftigten, vor Aufnahme des Betriebs
+  nachweis:
+    typ: bestellungsurkunde-und-aushang
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 15 AGG (Entschädigung und Schadensersatz gegenüber Beschäftigten) — keine direkte OWiG-Geldbuße im AGG
+    für das Versäumnis der Beschwerdestelle, aber massiver Beweislast-Nachteil und Schadenersatzrisiko bei Diskriminierungsklagen
+  weitere_folgen:
+  - schadensersatz
+  - haftpflicht
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus Inventar-Eintrag "AGG §13"
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  § 13 AGG selbst enthält keine Schwellenwert-Regelung; die Pflicht greift ab dem ersten Beschäftigten im Sinne § 6 AGG. Bekanntmachungspflicht
+  ist formal in § 12 Abs. 5 AGG geregelt, hier operativ mit der Bestellung gebündelt. Keine Ordnungswidrigkeit/Geldbuße im
+  AGG für dieses Versäumnis — Risiko liegt in § 15 AGG (Entschädigung) bei späteren Diskriminierungsfällen sowie Beweislastumkehr
+  nach § 22 AGG. Aufbewahrungsfrist für Beschwerdedokumentation nicht in § 13 belegt (Praxis 3 Jahre wegen Verjährung) → null
+  gelassen. Vor Freigabe: prüfen ob seit letzter Novelle § 13 unverändert; prüfen ob Landesantidiskriminierungsgesetze (z.B.
+  LADG Berlin) zusätzliche Anforderungen begründen.'
+inferenz:
+- wenn:
+    groesse.max_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-Selbstständige ohne Beschäftigte fallen nicht unter § 6 AGG (Beschäftigtenbegriff). Sobald die erste
+      Person eingestellt wird, greift die Pflicht zur Benennung und Bekanntmachung der AGG-Beschwerdestelle sofort.
+    review_in_monaten: 6
+    next_steps:
+    - 'Bei erster Einstellung: Beschwerdestelle (Person oder Gremium) benennen und AGG-Wortlaut + Benennung am Schwarzen Brett
+      / im Mitarbeiterportal aushängen'
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: § 13 AGG i.V.m. § 6 AGG greift ab der/dem ersten Beschäftigten. Beschwerdestelle muss benannt und nach §
+      12 Abs. 5 AGG zusammen mit dem AGG-Wortlaut bekanntgemacht werden. Versäumnis erzeugt keine OWiG-Geldbuße, aber Beweislastumkehr
+      nach § 22 AGG und Schadensersatzrisiko nach § 15 AGG.
+    review_in_monaten: 24
+    next_steps:
+    - Beschwerdestelle bestimmen (z.B. PDL, Inhaber:in, externe Ombudsperson oder Gremium)
+    - Schriftliche Bestellungsurkunde erstellen
+    - AGG-Wortlaut + Benennung am Schwarzen Brett aushängen oder im Mitarbeiterhandbuch/-portal sichtbar publizieren
+    - Erreichbarkeit (Kontaktweg) intern dokumentieren

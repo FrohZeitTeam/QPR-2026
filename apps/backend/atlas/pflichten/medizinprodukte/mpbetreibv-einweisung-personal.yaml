@@ -1,0 +1,130 @@
+id: mpbetreibv-einweisung-personal
+titel: Dokumentierte Einweisung des Personals in aktive Medizinprodukte (PEG-Pumpe, Absauger, O2-Konzentrator etc.)
+kategorie: medizinprodukte
+tags:
+- medizinprodukte
+- einweisung
+- mpbetreibv
+- bfarm
+- vorkommnis
+- geraeteeinweiser
+quelle:
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  paragraph: § 4
+  link: https://www.gesetze-im-internet.de/mpbetreibv/__4.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen) — Einweisungspflicht für aktiv betriebene Medizinprodukte;
+    konkreter Absatz ist vor Atlas-Reife zu verifizieren.
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - intensivpflege-ambulant
+  - tagespflege
+  - kurzzeitpflege
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: schulung
+  beschreibung: Jede Pflegekraft, die ein aktives Medizinprodukt am Patienten anwendet (z.B. PEG-/Ernährungspumpe, Spritzenpumpe,
+    Absauggerät, Sauerstoffkonzentrator, Inhalator, Blutzuckermessgerät mit Datenanbindung), muss vor der erstmaligen Anwendung
+    nachweislich eingewiesen sein — entweder direkt durch den Hersteller bzw. eine vom Hersteller autorisierte Person oder
+    durch eine vom Betreiber benannte, selbst vom Hersteller eingewiesene Person (geräteeinweisende Person). Die Einweisung
+    erfolgt produktspezifisch (pro Gerätetyp, nicht pauschal) und ist schriftlich zu dokumentieren mit Datum, Gerät (Hersteller,
+    Modell, Seriennummer/UDI), Inhalt, einweisende Person und eingewiesener Person mit Unterschrift. Der Nachweis ist vorzuhalten
+    und im Falle eines Vorkommnisses (BfArM-/Gesundheitsamt-Prüfung) vorzulegen.
+  verantwortlich:
+  - pdl
+  - inhaber
+  - qmb
+  frequenz: einmalig
+  erste_faelligkeit: vor erstmaliger Anwendung des jeweiligen Medizinprodukts; zusätzlich anlassbezogen (neues Gerät, neue
+    Funktion, neue Mitarbeitende, nach Vorkommnis oder Hersteller-Sicherheitsmeldung/FSCA)
+  nachweis:
+    typ: einweisungsprotokoll-mit-unterschrift
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: MPBetreibV § 13 (Bußgeldvorschriften); bei Vorkommnissen zusätzlich MPDG § 92 — exakte Höhe vor Atlas-Reife
+    verifizieren
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), ohne Live-Web-Tools
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) aktueller Absatz in § 4 MPBetreibV nach letzter Novelle, (2) konkreter Bußgeldrahmen § 13 MPBetreibV
+  bzw. MPDG § 92, (3) Aufbewahrungsfrist Einweisungsnachweis (Gesetz schweigt — Praxis: Dauer des Beschäftigungsverhältnisses
+  + nachgelagert), (4) Abgrenzung/Sub-Pflicht Re-Einweisung nach Vorkommnis/FSCA, (5) ggf. eigenes YAML für Anlage-1-Produkte
+  (Bestandsverzeichnis/Medizinproduktebuch). MD-QPR-Aspekt-Code bewusst leer — passender QB-Code (Bereich Personal/Qualifikation
+  bzw. medizinische Versorgung) ist beim QPR-Mapping zu ergänzen. Pflicht ist abzugrenzen zur Unterweisungspflicht nach §
+  12 ArbSchG / § 12 BetrSichV (eigenes YAML im Bereich arbeitsschutz).'
+inferenz:
+- wenn:
+    org.medizinprodukte_eigenbestand: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Bei eigenem Bestand aktiver Medizinprodukte (Beatmungsgeräte, Pumpen, O2-Konzentratoren, Absauger) ist die
+      produktspezifische, dokumentierte Einweisung jeder anwendenden Pflegekraft vor Erstanwendung nach MPBetreibV § 4 zwingend
+      — Bußgeldbewehrt nach § 13 MPBetreibV.
+    next_steps:
+    - Bestandsverzeichnis aktiver Medizinprodukte (Anlage 1) erstellen/aktualisieren
+    - Pro Gerätetyp geräteeinweisende Person benennen (selbst herstellereingewiesen)
+    - Einweisungsprotokoll-Vorlage einführen (Datum, Gerät/UDI, Inhalt, Unterschriften)
+    - Re-Einweisungs-Trigger definieren (neue MA, neues Gerät, Vorkommnis/FSCA)
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    branche:
+      in:
+      - intensivpflege-ambulant
+      - hospiz
+      - pflege-stationaer
+      - tagespflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Auch ohne eigenen Gerätebestand werden in Intensivpflege, Hospiz, stationärer Pflege und Tagespflege typischerweise
+      aktive Medizinprodukte am Patienten angewendet (Hersteller-/Sanitätshaus-Leihgeräte). Die Einweisungspflicht nach MPBetreibV
+      § 4 bindet sich an die anwendende Person, nicht an die Eigentumslage — Klärung pro Setting empfohlen.
+    next_steps:
+    - Erheben, welche aktiven MP tatsächlich am Klienten angewendet werden (auch Sanitätshaus-Geräte)
+    - Einweisungsnachweise vom Hersteller/Sanitätshaus für jede Pflegekraft pro Gerätetyp einholen
+    - 'Bei wiederkehrender Anwendung: eigene geräteeinweisende Person etablieren'
+    review_in_monaten: 6
+- wenn:
+    org.medizinprodukte_eigenbestand: false
+    branche:
+      in:
+      - pflege-ambulant
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Bei rein ambulanter Pflege ohne Eigenbestand hängt die Einweisungspflicht davon ab, ob die Pflegekräfte aktive
+      Medizinprodukte (Pumpen, Absauger, O2) am Klienten anwenden — Vocabulary hat dazu kein eigenes Feld. Profil braucht
+      Feld 'org.aktive_mp_anwendung_am_patienten' (bool) zur sauberen Abgrenzung; bis dahin manuelle Klärung.
+    next_steps:
+    - 'Im Onboarding nachfragen: Werden aktive Medizinprodukte (auch Leihgeräte) durch eigene Pflegekräfte am Klienten bedient?'
+    - Vocabulary-Erweiterung um 'org.aktive_mp_anwendung_am_patienten' prüfen
+    - 'Bis dahin: Pflicht als anwendbar markieren, sobald auch nur ein einziges aktives MP genutzt wird'

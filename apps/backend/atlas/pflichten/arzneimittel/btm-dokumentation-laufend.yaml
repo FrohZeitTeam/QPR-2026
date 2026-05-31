@@ -1,0 +1,123 @@
+id: btm-dokumentation-laufend
+titel: Laufende BtM-Dokumentation bei Stellen oder Verabreichen von Betäubungsmitteln
+kategorie: arzneimittel
+tags:
+- btm
+- betaeubungsmittel
+- medikamentenmanagement
+- palliativ
+- dokumentation
+quelle:
+  gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV)
+  paragraph: § 13
+  link: https://www.gesetze-im-internet.de/btmvv_1998/__13.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 13 Abs. 1–3 BtMVV — Nachweisführung über Verbleib und Bestand von Betäubungsmitteln in Einrichtungen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - intensivpflege-ambulant
+  - hospiz
+  - kurzzeitpflege
+  - tagespflege
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Sobald eine Pflegekraft Betäubungsmittel (BtM) für Patient:innen stellt (z.B. Schmerzpflaster wechselt, Tropfen
+    aufzieht, in Dosette einlegt) oder aktiv verabreicht (Injektion, sublingual, transdermal), muss jeder Zu- und Abgang patientenbezogen
+    lückenlos dokumentiert werden: Datum, Uhrzeit, Präparat, Stärke, Menge, Restbestand, Handzeichen. Wer BtM nur reicht (Patient
+    nimmt eigenständig aus eigenem Vorrat), ist nicht Betreiber im Sinne BtMVV — trotzdem ist in der Praxis fast immer eine
+    schriftliche Dokumentationsvereinbarung mit der verordnenden Ärzt:in nötig, in der die laufende BtM-Dokumentation durch
+    den Pflegedienst geregelt wird. Bei eigenem BtM-Bestand der Einrichtung (z.B. Palliativ-Notfall-Vorrat) gilt § 13 BtMVV
+    direkt: Nachweis im amtlichen Formblatt oder einem vom BfArM zugelassenen Verfahren.'
+  verantwortlich:
+  - pdl
+  - alle-mitarbeitende
+  frequenz: anlassbezogen
+  erste_faelligkeit: bei erstmaligem Stellen oder Verabreichen eines BtM bei einer Patientin oder einem Patienten
+  nachweis:
+    typ: btm-karteikarte-patientenbezogen
+    format: papier
+    aufbewahrung_jahre: 3
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: BtMG § 32 (Bußgeldvorschriften) — exakte Höhe und Tatbestandszuordnung vor Atlas-Freigabe verifizieren
+  weitere_folgen:
+  - haftpflicht
+  - versorgungsvertrag-kuendigung
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch QM-Research-Agent (Claude Opus 4.7), ohne Live-Web-Tools
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kernfrage offen: ob § 13 BtMVV reine ambulante Pflegedienste OHNE eigenen BtM-Bestand direkt verpflichtet, oder ob die Pflicht
+  über die ärztliche Verordnung und eine Dokumentationsvereinbarung (Arzt ↔ Pflegedienst) konstruiert ist. Praxisstandard
+  (Apothekerkammern, BfArM-Hinweise) ist eine patientenbezogene BtM-Karteikarte mit Zu-/Abgangsbuchführung — unabhängig von
+  der dogmatischen Einordnung. Aufbewahrungsfrist 3 Jahre nach § 13 Abs. 3 BtMVV — Wortlaut prüfen. BtMG § 32 als OWi-Sanktion
+  ist plausibel, exakte Maximalbuße NICHT hier zitiert (Halluzinationsrisiko). Abgrenzung: reines Reichen aus Patientenvorrat
+  ist KEINE BtMVV-Pflicht des Pflegedienstes — der Pflegedienst dokumentiert dann pflegerisch (SGB XI / Pflegedokumentation),
+  nicht nach BtMVV. MD-QPR-Mapping bewusst leer gelassen, da QB-Code aus offiziellem Katalog manuell zu ergänzen.'
+inferenz:
+- wenn:
+    org.btm_behandlung: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Sobald der Pflegedienst Betaeubungsmittel fuer Patient:innen stellt oder verabreicht (z.B. Schmerzpflaster
+      wechseln, Morphin-Tropfen aufziehen, Fentanyl-Pflaster applizieren), ist eine lueckenlose patientenbezogene Dokumentation
+      (Datum, Uhrzeit, Praeparat, Staerke, Menge, Restbestand, Handzeichen) zwingend. Rechtsgrundlage: § 13 BtMVV direkt bei
+      eigenem BtM-Bestand, mittelbar via Dokumentationsvereinbarung mit der verordnenden Aerzt:in bei BtM aus Patientenvorrat.
+      Verstoss ist Ordnungswidrigkeit (BtMG § 32) und kann zu Haftpflicht- sowie Versorgungsvertrags-Folgen fuehren.'
+    next_steps:
+    - Patientenbezogene BtM-Karteikarte (Papier) je BtM-Patient:in anlegen
+    - Dokumentationsvereinbarung mit verordnenden Aerzt:innen schriftlich abschliessen
+    - Schulung aller stellenden/verabreichenden Pflegekraefte zu Zu-/Abgangsbuchung und Handzeichen-Pflicht
+    - Aufbewahrungsfrist 3 Jahre nach letzter Eintragung sicherstellen (§ 13 Abs. 3 BtMVV)
+    - 'Bei eigenem Notfall-BtM-Bestand (Palliativ): amtliches BfArM-Formblatt oder zugelassenes Verfahren verwenden'
+    review_in_monaten: 12
+- wenn:
+    org.btm_behandlung: false
+    branche:
+      in:
+      - hospiz
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Hospiz und ambulante Intensivpflege haben in der Praxis nahezu immer BtM-Patient:innen (Schmerztherapie,
+      Palliativ-Notfall-Vorrat). Wenn der User angegeben hat, KEINE BtM zu versorgen, ist das in diesen Branchen ein Plausibilitaets-Warnsignal
+      — entweder ist der Profil-Eintrag falsch oder die Versorgung wird ohne BtM-Stellen/Verabreichen geleistet (selten).
+      Klaerung mit User noetig, bevor Pflicht als nicht-erforderlich markiert wird.
+    next_steps:
+    - 'Rueckfrage an User: stellen/verabreichen Pflegekraefte wirklich nie BtM (auch keine Pflaster, keine Tropfen)?'
+    - 'Wenn doch BtM-Versorgung: org.btm_behandlung auf true setzen und Standard-Regel greifen lassen'
+    - 'Wenn wirklich kein BtM: in Profil-Notiz dokumentieren (Audit-Begruendung)'
+    review_in_monaten: 6
+- wenn:
+    org.btm_behandlung: false
+    branche:
+      not_in:
+      - hospiz
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Pflegedienst gibt aktuell an, keine BtM zu stellen oder zu verabreichen. Pflicht greift erst bei erstmaligem
+      BtM-Einsatz (z.B. neue Palliativ-Patient:in mit Morphin-Pumpe, Schmerzpflaster-Wechsel). Bis dahin keine BtM-Karteikarte-Pflicht,
+      aber Vorlage und Prozess sollten bereitstehen, damit beim ersten BtM-Fall sofort regelkonform dokumentiert wird.
+    next_steps:
+    - BtM-Karteikarten-Vorlage und Stellprozess vorbereiten (auch wenn aktuell ungenutzt)
+    - 'Trigger im Onboarding-Profil setzen: bei Aenderung org.btm_behandlung -> true sofort Status auf erforderlich heben'
+    - 'PDL sensibilisieren: erster BtM-Auftrag = sofort Dokumentationsvereinbarung mit Aerzt:in + Karteikarte starten'
+    review_in_monaten: 12

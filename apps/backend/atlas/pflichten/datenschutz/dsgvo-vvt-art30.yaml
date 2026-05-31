@@ -1,0 +1,104 @@
+id: dsgvo-vvt-art30
+titel: Verzeichnis von Verarbeitungstätigkeiten (VVT) nach Art. 30 DSGVO
+kategorie: datenschutz
+tags:
+- dsgvo
+- vvt
+- gesundheitsdaten
+- art-9
+- dokumentationspflicht
+quelle:
+  gesetz: Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, DSGVO)
+  paragraph: Art. 30
+  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Art. 30 Abs. 1 (Inhalt) und Abs. 5 (Ausnahme, die für Pflege NICHT greift, da Art. 9-Verarbeitung)
+geltungsbereich:
+  rechtsform:
+  - alle
+  groesse:
+    min_beschaeftigte: 1
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-v-haushaltshilfe
+  - private-zahler
+  - entlastungsleistungen-§45b
+  - tagespflege-§41
+  - verhinderungspflege-§39
+  - kurzzeitpflege-§42
+pflicht:
+  art: dokumentation
+  beschreibung: 'Der Pflegedienst muss ein internes, schriftliches oder elektronisches Verzeichnis aller Verarbeitungstätigkeiten
+    personenbezogener Daten führen. Inhalt je Verarbeitung mindestens: Name und Kontaktdaten des Verantwortlichen (ggf. Vertreter
+    und Datenschutzbeauftragter), Zwecke der Verarbeitung, Kategorien der betroffenen Personen (Klient:innen, Mitarbeitende,
+    Angehörige, Ärzt:innen), Kategorien der personenbezogenen Daten (insbesondere Gesundheitsdaten nach Art. 9), Kategorien
+    der Empfänger (Pflegekassen, MD, Hausärzte, Steuerberater, IT-Dienstleister), ggf. Drittland-Übermittlungen, vorgesehene
+    Löschfristen je Datenkategorie und eine allgemeine Beschreibung der technischen und organisatorischen Maßnahmen (TOM).
+    Die Größen-Ausnahme „< 250 Beschäftigte" greift in der Pflege NICHT, weil regelmäßig Gesundheitsdaten (besondere Kategorien
+    nach Art. 9 DSGVO) verarbeitet werden. Das VVT ist der Aufsichtsbehörde auf Anfrage unverzüglich vorzulegen.'
+  verantwortlich:
+  - inhaber
+  - datenschutzbeauftragte
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme jeder Verarbeitung personenbezogener Daten (faktisch vor Betriebsaufnahme)
+  nachweis:
+    typ: verzeichnis-verarbeitungstaetigkeiten
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000000
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Art. 83 Abs. 4 lit. a DSGVO (Sanktionsrahmen bis 10 Mio. EUR oder 2 % des weltweiten Vorjahresumsatzes
+    — der höhere Wert)
+  weitere_folgen: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. Die Größen-Ausnahme Art. 30 Abs. 5 greift in der Pflege definitiv nicht (Art. 9 Gesundheitsdaten). Frequenz ist
+  als `kontinuierlich` gesetzt, weil Art. 30 keine ausdrückliche Aktualisierungs- Frequenz nennt, das VVT aber jederzeit aktuell
+  vorlegbar sein muss (Abs. 4). `aufbewahrung_jahre: null`, weil Art. 30 keine Aufbewahrungsfrist für ausgediente VVT-Stände
+  regelt — Praxis-Empfehlung wäre „solange Verantwortlicher existiert", aber nicht wortlautlich belegt. Verwandte, NICHT hier
+  abgebildete Pflichten: Benennung Datenschutzbeauftragte:r (§ 38 BDSG / Art. 37 DSGVO), Informationspflichten Art. 13/14,
+  TOM-Dokumentation Art. 32, AV-Verträge Art. 28 — jeweils eigene YAMLs anzulegen. Sanktions-Festbetrag 10 Mio. EUR aus Art.
+  83 Abs. 4 lit. a wortwörtlich; der prozentuale Alternativwert (2 % Umsatz) ist für Einzel-Pflegedienste in der Regel niedriger.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Jeder Pflegedienst verarbeitet ab erster Klient:in/Mitarbeiter:in Gesundheitsdaten (Art. 9 DSGVO). Die <250-MA-Ausnahme
+      aus Art. 30 Abs. 5 greift dadurch NICHT — VVT ist ab Tag 1 Pflicht und der Aufsichtsbehörde auf Anfrage vorzulegen.
+      Bußgeldrahmen bis 10 Mio. EUR / 2 % Jahresumsatz.
+    next_steps:
+    - VVT-Vorlage anlegen (Verantwortlicher, DSB, Zwecke, Datenkategorien, Empfänger, Löschfristen, TOM)
+    - 'Mindest-Verarbeitungen erfassen: Klientenakte, Personalakte, Abrechnung Pflegekasse/MD, Tourenplanung, ggf. Cloud-Pflegesoftware'
+    - Verantwortlichkeit zwischen Inhaber:in und DSB schriftlich klären und VVT digital signieren

@@ -1,0 +1,142 @@
+id: palliativ-versorgung-aapv-sapv-dgp
+titel: 'Palliative Versorgung (AAPV/SAPV): Qualifikation & DGP-Standards'
+kategorie: qualitaetsmanagement
+tags:
+- palliativ
+- sapv
+- aapv
+- dgp
+- dhpv
+- personalqualifikation
+- palliative-care-weiterbildung
+- sterbebegleitung
+quelle:
+  gesetz: Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; G-BA SAPV-Richtlinie; GKV-Empfehlungen
+    nach § 132d Abs. 2 SGB V; DGP-Curriculum Palliative Care für Pflegende (160h)
+  paragraph: § 37b SGB V, § 132d SGB V
+  link: https://www.gesetze-im-internet.de/sgb_5/__132d.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 132d Abs. 2 SGB V (GKV-Empfehlungen zu sächlichen/personellen Anforderungen); G-BA SAPV-RL § 5 (Personelle
+    Anforderungen)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - sgb-xi
+pflicht:
+  art: konzept
+  beschreibung: 'Pflegedienste, die palliative Versorgung anbieten, müssen zwei Pfade sauber trennen: (1) AAPV (Allgemeine
+    Ambulante Palliativversorgung) als Regelleistung im Rahmen SGB V/XI — hier empfiehlt die DGP nachdrücklich, dass mindestens
+    eine Pflegefachkraft pro Team die anerkannte Palliative-Care-Weiterbildung (160 Stunden, Basiscurriculum nach DGP/DHPV)
+    absolviert hat; das ist haftungs- und MD-prüfungsrelevant (Schmerzmanagement, Sterbebegleitung). (2) SAPV (Spezialisierte
+    Ambulante Palliativversorgung) nach §§ 37b, 132d SGB V darf nur erbracht werden, wenn ein separater Versorgungsvertrag
+    mit den Krankenkassen besteht UND ein multiprofessionelles Palliative-Care-Team (PCT) mit qualifizierten Pflegefachkräften
+    (Palliative-Care-Weiterbildung 160h) sowie Palliativmedizinern, 24/7-Rufbereitschaft und Kooperationspartnern (Hospiz,
+    Apotheke, Seelsorge) vorgehalten wird. Dokumentationspflichten: schriftliches Palliativ-Versorgungskonzept, Qualifikationsnachweise
+    der Mitarbeitenden, Kooperationsverträge.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: 'vor Aufnahme palliativer Versorgung (AAPV: bei Aufnahme erster Palliativpatient; SAPV: vor Abschluss
+    Versorgungsvertrag mit Krankenkassen)'
+  nachweis:
+    typ: palliativ-versorgungskonzept, qualifikationszertifikate-palliative-care, kooperationsvertraege, sapv-versorgungsvertrag
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: 'Keine direkte OWiG-Bewehrung. Folgen primär vertragsrechtlich: bei SAPV-Vertragsverletzung Kündigung des
+    Versorgungsvertrags durch Krankenkassen (§ 132d SGB V); bei AAPV haftungsrechtliche Folgen und MD-Abwertung im QPR'
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — DGP-Standards AAPV/SAPV, Personalqualifikation Palliative Care 160h, Trennung AAPV (Empfehlung)
+    vs. SAPV (Pflicht via Versorgungsvertrag)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kernpunkt: AAPV vs. SAPV strikt trennen. AAPV = Regelleistung jedes ambulanten Pflegedienstes ohne kodifizierte Qualifikationspflicht,
+  DGP empfiehlt Palliative-Care-Weiterbildung 160h. SAPV = nur mit separatem Versorgungsvertrag nach § 132d SGB V; verbindliche
+  Qualifikationsanforderungen aus GKV-Empfehlungen § 132d Abs. 2 und G-BA SAPV-RL § 5. MD-QPR-Aspekte: Schmerzmanagement und
+  Sterbebegleitung sind in Prüfteil 1a/1b relevant — exakte qb-Codes (Schmerz/Palliation) bei nächster Iteration aus MD-QPR-Katalog
+  ergänzen. Offene Verifikationen: G-BA SAPV-RL Wortlaut § 5, GKV-Empfehlung Stand, DGP-S3-Leitlinie aktuelle Version (AWMF
+  128/001OL). Verbände-Achse: DGP (Fachgesellschaft) und DHPV (Dachverband Hospiz) sind keine Gesetzgeber, ihre Curricula
+  werden aber vertraglich von Kassen referenziert. Sanktion bewusst leer gehalten — keine OWiG-Bewehrung gefunden; Folge ist
+  Vertragskündigung durch Kassen bei SAPV-Verletzung.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Hospizdienste erbringen per Definition palliative Versorgung — Palliativ-Versorgungskonzept, qualifizierte
+      Palliative-Care-Pflegefachkräfte (160h DGP/DHPV-Curriculum) und Kooperationsstrukturen sind Kern-Geschäftsmodell und
+      MD-prüfungsrelevant (QPR 1a/1b).
+    next_steps:
+    - Palliativ-Versorgungskonzept schriftlich erstellen/aktualisieren
+    - Qualifikationsnachweise Palliative-Care-Weiterbildung (160h) der Pflegefachkräfte sammeln
+    - 'Bei SAPV-Erbringung: Versorgungsvertrag nach § 132d SGB V und Kooperationsverträge (Palliativmediziner, Apotheke, Seelsorge,
+      24/7-Rufbereitschaft) prüfen'
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Ambulante Intensivpflege mit SGB-V-HKP betreut häufig Palliativpatienten (Beatmung Endstadium, Tumorpatienten);
+      AAPV-Standards der DGP (mind. eine Pflegefachkraft mit 160h Palliative-Care-Weiterbildung) sind faktisch erwartbar und
+      MD-prüfungsrelevant — explizite Klärung ob Palliativfälle versorgt werden.
+    next_steps:
+    - Prüfen ob aktiv Palliativpatienten betreut werden (auch ohne SAPV-Vertrag)
+    - 'Falls ja: AAPV-Konzept erstellen und Qualifikationsstand der Mitarbeitenden dokumentieren'
+    - Bedarf SAPV-Versorgungsvertrag nach § 132d SGB V evaluieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Klassische ambulante Pflege mit SGB-V-HKP kann jederzeit erste Palliativpatienten aufnehmen — dann greift
+      AAPV-Empfehlung der DGP (Palliative-Care-Weiterbildung 160h für mind. eine PFK) zwingend; ohne aktuelle Palliativversorgung
+      jedoch nicht akut zu strukturieren. Vocabulary hat aktuell kein Feld 'org.palliativ_versorgung_aktiv' — bei nächster
+      Vocabulary-Iteration ergänzen.
+    next_steps:
+    - Bei Aufnahme erstes Palliativpatienten Status auf 'erforderlich' setzen
+    - Vorausschauend mind. eine Pflegefachkraft für Palliative-Care-Weiterbildung (160h) qualifizieren
+    - 'Vocabulary-Lücke: Feld org.palliativ_versorgung_aktiv (bool) ergänzen für präzisere Inferenz'
+    review_in_monaten: 12

@@ -1,0 +1,80 @@
+id: sgb-xi-§113-internes-qm-audit
+titel: Jährliches internes QM-Audit / Management-Review
+kategorie: qualitaetsmanagement
+tags:
+- qualitaetsmanagement
+- audit
+- management-review
+- sgb-xi
+- mug
+quelle:
+  gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i. V. m. Maßstäben und Grundsätzen (MuG) nach § 113 SGB XI
+  paragraph: § 113
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: SGB XI § 113 Abs. 1 (Maßstäbe und Grundsätze für ein einrichtungsinternes QM-System); konkrete Frequenz
+    aus MuG / QPR-Praxis abzuleiten — Fundstelle offen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: protokoll
+  beschreibung: Der Pflegedienst muss sein einrichtungsinternes Qualitätsmanagement regelmäßig (in der Regel mindestens jährlich)
+    selbst überprüfen und bewerten — typischerweise als internes Audit plus Management-Review. Geprüft wird, ob die QM-Prozesse
+    (Pflegeplanung, Hygiene, Beschwerden, Schulungen, Risikomanagement etc.) gelebt werden, ob Ziele erreicht wurden und welche
+    Verbesserungsmaßnahmen nötig sind. Form ist gesetzlich nicht vorgegeben, aber die Durchführung und das Ergebnis müssen
+    dokumentiert sein — bei der MD-Qualitätsprüfung wird genau das verlangt.
+  verantwortlich:
+  - inhaber
+  - qmb
+  - pdl
+  frequenz: jaehrlich
+  erste_faelligkeit: spätestens 12 Monate nach Aufnahme des Betriebs, danach jährlich wiederkehrend
+  nachweis:
+    typ: audit-bericht-und-management-review-protokoll
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine OWiG-Sanktion; mittelbare Folgen über Qualitätsabschläge und Versorgungsvertragsrecht (§ 115, §§
+    72-74 SGB XI) — Rechtsgrundlage prüfungsbedürftig
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only Recherche, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4.7 (qm-research-agent)
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'internes-qm-system-113-sgbxi' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Frequenz "jaehrlich" basiert auf etablierter QPR-Prüfpraxis + MuG-Systematik, nicht auf wortlautlichem § 113 SGB XI — konkrete
+  Fundstelle in der aktuellen MuG-Fassung (GKV-SV) muss vor Freigabe nachgetragen werden. Form ist frei: weder Methodik noch
+  Mindestinhalt sind normiert. Sanktion: keine direkte Geldbuße in SGB XI — wirkt über Versorgungsvertrags-Kündigung (§ 74)
+  und Qualitätsabschläge (§ 115). md_qpr_aspekt.betrifft offen, weil QB-Mapping im Repo noch nicht fixiert — typischerweise
+  QM-Bereich der QPR ambulant.'
+alias_of: internes-qm-system-113-sgbxi

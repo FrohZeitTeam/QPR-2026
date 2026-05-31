@@ -1,0 +1,91 @@
+id: sgb-xi-§113a-sturzprophylaxe
+titel: Expertenstandard Sturzprophylaxe anwenden (Risikoeinschätzung + Maßnahmen + Sturzprotokoll)
+kategorie: qualitaetsmanagement
+tags:
+- expertenstandard
+- dnqp
+- sturz
+- sturzprophylaxe
+- pflegedokumentation
+- sgb-xi
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Sturzprophylaxe in der Pflege
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: '§ 113a Abs. 1 SGB XI: unmittelbare Verbindlichkeit der Expertenstandards für zugelassene Pflegeeinrichtungen;
+    inhaltlich konkretisiert durch DNQP-Expertenstandard Sturzprophylaxe in der Pflege (2. Aktualisierung 2022)'
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard Sturzprophylaxe systematisch umsetzen: (1) bei jedem Pflegebedürftigen
+    zu Beginn des pflegerischen Auftrags und anlassbezogen bei Veränderungen eine Sturzrisikoeinschätzung durchführen und
+    dokumentieren, (2) bei erkanntem Risiko individuelle Maßnahmen planen und durchführen (Information/Beratung, Umgebungsanpassung,
+    Bewegungsförderung, Hilfsmittel), (3) jedes Sturzereignis lückenlos in einem Sturzprotokoll dokumentieren (Hergang, Verletzungen,
+    Maßnahmen, Re-Assessment) und (4) Wirksamkeit der Maßnahmen evaluieren. Eine schriftliche Verfahrensanweisung im QM-Handbuch
+    ist Voraussetzung. Bei MD-Qualitätsprüfung wird Umsetzung anhand der Pflegedokumentation geprüft.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - alle-mitarbeitende
+  frequenz: anlassbezogen
+  erste_faelligkeit: bei Aufnahme in die pflegerische Versorgung; Sturzprotokoll unverzüglich bei Sturzereignis
+  nachweis:
+    typ: verfahrensanweisung-im-qm-handbuch + sturzrisikoeinschaetzung-pro-klient + sturzprotokoll-pro-ereignis
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine eigenständige OWi-Norm — Sanktion mittelbar über § 115 SGB XI (Folgen aus der Qualitätsprüfung),
+    Pflegenoten/Qualitätsdarstellung und im Schadensfall zivilrechtliche Haftung (Beweislastumkehr bei voll beherrschbarem
+    Risiko)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig
+  bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'expertenstandard-sturzprophylaxe-dnqp' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  § 113a SGB XI macht die DNQP-Expertenstandards unmittelbar verbindlich für zugelassene Pflegeeinrichtungen — daher rechtsverbindlich
+  wie Dekubitusprophylaxe. Keine eigenständige Geldbuße; Sanktion läuft über MD-Qualitätsprüfung (§ 114 ff. SGB XI), Pflegenoten/Qualitätsdarstellung
+  und im Schadensfall zivilrechtliche Haftung. Frequenz bewusst anlassbezogen statt jaehrlich — Expertenstandard fordert Assessment
+  "zu Beginn und bei Veränderungen", kein fixes Intervall. Sturzprotokoll-Pflicht ergibt sich aus Stufe S5 (Evaluation) des
+  Expertenstandards + allgemeiner Pflegedokumentationspflicht. Aufbewahrungsjahre null gelassen, da kein direkter §-Beleg
+  — übliche Praxis 10 Jahre über Pflegedokumentation/Haftungsfristen, vor Atlas-Reife konkretisieren. md_qpr_aspekt.betrifft
+  leer, weil konkreter qb-Code aus aktuellem QPR-Katalog manuell zu verifizieren (Sturz ist Bestandteil der Qualitätsindikatorik
+  nach QPR-Reform 2019/2023). Pruefteil 1a (Indikator) + 2 (Pflegefachgespräch/Doku) konservativ angenommen.
+alias_of: expertenstandard-sturzprophylaxe-dnqp

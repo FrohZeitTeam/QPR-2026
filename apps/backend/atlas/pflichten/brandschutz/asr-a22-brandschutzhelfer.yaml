@@ -1,0 +1,133 @@
+id: asr-a22-brandschutzhelfer
+titel: Brandschutzhelfer bestellen (mindestens 5 % der Beschäftigten)
+kategorie: brandschutz
+tags:
+- brandschutz
+- arbeitsschutz
+- bestellung
+- asr-a22
+- notfallorganisation
+quelle:
+  gesetz: Technische Regel für Arbeitsstätten ASR A2.2 (Maßnahmen gegen Brände) i. V. m. § 10 Abs. 2 Arbeitsschutzgesetz (ArbSchG)
+    und § 4 Abs. 4 Arbeitsstättenverordnung (ArbStättV)
+  paragraph: ASR A2.2 Punkt 7.3 i. V. m. § 10 Abs. 2 ArbSchG
+  link: https://www.baua.de/DE/Angebote/Regelwerk/ASR/ASR-A2-2
+  abgerufen: 2026-05-30
+  fundstelle_in_quelle: ASR A2.2 Punkt 7.3 „Brandschutzhelfer"
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: bestellung
+  beschreibung: 'Jeder Pflegedienst muss eine ausreichende Zahl an Brandschutzhelfern bestellen. Als Regelquote nach ASR A2.2
+    gilt: mindestens 5 % der Beschäftigten je Standort (mindestens 1 Person, auch in Klein-Diensten). Bei erhöhter Brandgefährdung
+    oder größeren Einrichtungen sind mehr Brandschutzhelfer erforderlich. Die Bestellung erfolgt schriftlich durch den Arbeitgeber
+    und muss bei Personalwechsel/Ausscheiden nachgesteuert werden. Schichtbetrieb und Außendienst (typisch bei ambulant) sind
+    so abzudecken, dass zu jeder Anwesenheits-Zeit mindestens eine bestellte Person verfügbar ist.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme des Betriebs bzw. unverzüglich bei Wegfall einer bestellten Person
+  nachweis:
+    typ: bestellungsschreiben
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 30000
+  freiheitsstrafe_bis_jahre: 1
+  rechtsgrundlage: § 25 Abs. 1 Nr. 1 i. V. m. § 22 Abs. 3 ArbSchG; § 9 ArbStättV
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: 2026-05-30
+  aenderung: initial erfasst (KI-Recherche memory-only, Quellen noch menschlich zu verifizieren)
+  bearbeiter: claude-opus-4.7
+  quelle_geaendert: false
+recherche_notiz: Recherche ohne Live-Web-Tools, alle Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review.
+  Die 5-%-Quote ist nicht direkt in ArbSchG/ArbStättV genannt, sondern in ASR A2.2 Punkt 7.3. Über die Vermutungswirkung des
+  § 3a Abs. 1 ArbStättV ist sie aber praktisch verbindlich — Abweichung nach unten verlangt dokumentierten Nachweis der Gleichwertigkeit
+  über die Gefährdungsbeurteilung (§ 5 ArbSchG). Aufbewahrungsfrist des Bestellungsschreibens auf null gesetzt — Quelle nennt
+  keine konkrete Frist, in der Praxis solange aufzubewahren wie die Bestellung gilt (zzgl. üblicher Nachweis-Aufbewahrung).
+  Geldbuße 30.000 € = Stand § 25 Abs. 2 ArbSchG nach Novelle 2021, vor Veröffentlichung gegen aktuellen Gesetzesstand 2026
+  prüfen. Siehe verknüpfte Pflicht asr-a22-brandschutzhelfer-ausbildung für die Schulungs-Komponente.
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+    org.eigene_geschaeftsraeume: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: ASR A2.2 Punkt 7.3 i.V.m. § 10 Abs. 2 ArbSchG verpflichtet jeden Arbeitgeber mit eigenen Arbeitsstätten zur
+      Bestellung von Brandschutzhelfern (Regelquote 5 % der Beschäftigten, mind. 1 Person). Gilt für alle Pflege-Settings
+      ohne Mindestgröße, daher bereits ab dem ersten Beschäftigten und eigenen Geschäftsräumen verbindlich.
+    next_steps:
+    - Mindestens eine Person zur Brandschutzhelfer-Ausbildung anmelden (Verknüpfung asr-a22-brandschutzhelfer-ausbildung)
+    - Schriftliches Bestellungsschreiben durch Inhaber/PDL erstellen
+    - 5-%-Quote anhand aktueller Beschäftigtenzahl prüfen und Schicht-/Außendienst-Abdeckung sicherstellen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+    org.eigene_geschaeftsraeume: false
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Ohne eigene Geschäftsräume (reiner Außendienst ohne Stützpunkt) ist die ArbStättV-Anwendung und damit die
+      ASR-A2.2-Quote unklar. Pflicht greift dennoch über § 10 ArbSchG, sobald irgendeine Arbeitsstätte (auch kleiner Stützpunkt/Home-Office
+      mit Arbeitnehmern) existiert. Profil muss konkretisieren, ob tatsächlich keinerlei Arbeitsstätte vorhanden ist.
+    next_steps:
+    - Klären, ob wirklich keine Arbeitsstätte (auch kein Mini-Stützpunkt) genutzt wird
+    - 'Bei Arbeitsstätte > 0: Brandschutzhelfer trotzdem bestellen'
+    review_in_monaten: 6
+- wenn:
+    org.bestehende_rollen.brandschutzhelfer_anzahl:
+      gte: 1
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Mindestens ein Brandschutzhelfer ist bereits benannt — Grundpflicht damit dem Anschein nach erfüllt. Quotenprüfung
+      (>= 5 % der Beschäftigten je Standort, Schicht-/Außendienst-Abdeckung) und Aktualität der schriftlichen Bestellung bleiben
+      aber regelmäßig zu prüfen, insbesondere bei Personalwechsel.
+    next_steps:
+    - Quote 5 % der Beschäftigten gegen aktuelle MA-Zahl rechnen
+    - Bestellungsschreiben auf Aktualität und Schicht-/Außendienst-Abdeckung prüfen
+    - Nachsteuern bei Ausscheiden bestellter Personen
+    review_in_monaten: 12

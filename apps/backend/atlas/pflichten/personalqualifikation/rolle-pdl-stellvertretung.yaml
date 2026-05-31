@@ -1,0 +1,130 @@
+id: rolle-pdl-stellvertretung
+titel: Stellvertretende PDL mit voller Pflegedienstleitungs-Qualifikation
+kategorie: personalqualifikation
+tags:
+- pdl
+- stellvertretung
+- leitung
+- weiterbildung
+- dienstplan
+quelle:
+  gesetz: Sozialgesetzbuch XI (SGB XI) — Anforderungen an die verantwortliche Pflegefachkraft, i. V. m. Rahmenvertrag nach
+    § 75 SGB XI NRW
+  paragraph: § 71 Abs. 3 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__71.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 71 Abs. 3 SGB XI (Grundanforderung verantwortliche Pflegefachkraft) — Stellvertretungs-Spezifizierung
+    über Landes-Rahmenvertrag NRW; konkrete Klausel manuell nachtragen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland:
+  - NW
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: 'Jeder ambulante Pflegedienst in NRW muss eine ständige Stellvertretung der verantwortlichen Pflegefachkraft
+    (PDL) benennen, die selbst alle Voraussetzungen einer PDL erfüllt: Pflegefachkraft-Examen, mindestens zwei Jahre hauptberufliche
+    Tätigkeit in der Pflege innerhalb der letzten fünf Jahre und eine abgeschlossene Weiterbildung zur Leitung einer pflegerischen
+    Einheit im Umfang von mindestens 460 Stunden. Eine normale Pflegefachkraft ohne PDL-Weiterbildung reicht für die Vertretung
+    im Urlaubs- oder Krankheitsfall nicht aus. Die Vertretungszeiten müssen im Dienstplan eindeutig dokumentiert sein (wer
+    vertritt wann); der MD prüft das im Rahmen der Qualitätsprüfung.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: vor Aufnahme des Betriebs bzw. unverzüglich beim Ausscheiden der bisherigen Stellvertretung
+  nachweis:
+    typ: qualifikationsnachweis-stellv-pdl-plus-dienstplan-dokumentation
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen) — Sanktionsnorm
+    prüfungsbedürftig
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+abhaengigkeiten:
+  setzt_voraus:
+  - rolle-pdl
+md_qpr_aspekt:
+  betrifft:
+  - qb6
+  pruefteil:
+  - '2'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only-Recherche, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
+
+  Kernaussage „Stellvertretung mit voller PDL-Qualifikation" ist für NRW Praxisstandard und wird vom MD im Rahmen der Regelprüfung
+  kontrolliert; die explizite Quelle liegt im Landes-Rahmenvertrag nach § 75 SGB XI (NRW) bzw. in den Empfehlungen des GKV-Spitzenverbandes
+  nach § 132a Abs. 1 SGB V (mindestens 460 Std. Weiterbildung Leitung einer pflegerischen Einheit).
+
+  Andere Bundesländer haben teils geringere Anforderungen an die Vertretung — daher Geltungsbereich bewusst auf [NW] beschränkt;
+  für weitere Länder eigene Pflicht-IDs anlegen (z. B. rolle-pdl-stellvertretung-by, rolle-pdl-stellvertretung-bw …) sobald
+  Quellenlage je Land verifiziert ist.
+
+  Abhängigkeit `rolle-pdl` ist als Stub gesetzt — die Basis-Pflicht (verantwortliche Pflegefachkraft nach § 71 SGB XI) ist
+  noch nicht im Atlas und muss separat erfasst werden.
+
+  Frequenz `kontinuierlich`, weil die Anforderung strukturell durchgehend gilt (nicht periodisch nachzuweisen, sondern dauerhaft
+  sicherzustellen).
+
+  `sanktion.geldbusse_bis_eur` bewusst `null` — keine direkte Bußgeldnorm bekannt; primäres Risiko ist Kündigung des Versorgungsvertrags
+  nach § 74 SGB XI durch die Pflegekassen.
+
+  '
+inferenz:
+- wenn:
+    bundesland: NW
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Ambulante Pflegedienste in NRW mit SGB-XI- oder SGB-V-Versorgungsvertrag benoetigen zwingend eine staendige
+      Stellvertretung der PDL mit voller PDL-Qualifikation (Examen + 2 Jahre Berufserfahrung in den letzten 5 Jahren + 460-Std-Weiterbildung
+      Leitung pflegerischer Einheit). Pruefungsrelevant durch MD (QPR QB6).
+    next_steps:
+    - Qualifikationsnachweise der Stellvertretung pruefen (Examen, Berufserfahrung, 460-Std-Weiterbildungs-Zertifikat)
+    - Schriftliche Benennung der Stellvertretung dokumentieren
+    - Vertretungsregelung im Dienstplan eindeutig kennzeichnen (wer vertritt wann)
+- wenn:
+    bundesland:
+      not_in:
+      - NW
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Diese Pflicht-Variante ist bewusst auf NRW (Rahmenvertrag § 75 SGB XI NW) beschraenkt. Andere Bundeslaender
+      haben abweichende Stellvertretungs-Anforderungen — eigene laenderspezifische Pflicht-ID erforderlich. Vor Anwendung
+      Quellenlage im jeweiligen Landesrahmenvertrag pruefen.
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht gilt explizit nur fuer ambulante Pflege und ambulante Intensivpflege. Stationaere Einrichtungen,
+      Tagespflege etc. haben eigene Stellvertretungs-Regelungen (z.B. Landes-Heimgesetze).
+    review_in_monaten: 12

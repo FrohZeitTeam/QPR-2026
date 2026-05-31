@@ -1,0 +1,138 @@
+id: pflbg-berufsbezeichnung-erlaubnis
+titel: Erlaubnis zur Führung der Berufsbezeichnung — Nachweis in Personalakte
+kategorie: personalqualifikation
+tags:
+- pflbg
+- berufserlaubnis
+- personalakte
+- auslaendische-anerkennung
+- md-qpr
+quelle:
+  gesetz: Pflegeberufegesetz (PflBG)
+  paragraph: §§ 1, 2 (i.V.m. §§ 40–42 für ausländische Abschlüsse)
+  link: https://www.gesetze-im-internet.de/pflbg/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 1 Berufsbezeichnungen; § 2 Erlaubniserteilung; §§ 40–42 Anerkennung
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: Für jede examinierte Pflegekraft (Pflegefachfrau/-mann, Altenpfleger:in, Gesundheits- und Krankenpfleger:in,
+    Gesundheits- und Kinderkrankenpfleger:in) muss vor Aufnahme der Tätigkeit die behördliche Erlaubnisurkunde zur Führung
+    der Berufsbezeichnung in der Personalakte vorliegen. Die Erlaubnis erteilt die zuständige Landesbehörde (i.d.R. Regierungspräsidium/Bezirksregierung/Landesamt).
+    Bei im Ausland erworbenen Abschlüssen ist der Anerkennungsbescheid der zuständigen Stelle nach §§ 40–42 PflBG erforderlich
+    — eine Aufenthaltsgenehmigung allein reicht NICHT. Der Pflegedienst nimmt Einsicht in das Original, fertigt eine Kopie
+    für die Personalakte und prüft die Identität. Ohne gültige Erlaubnis darf die Person nicht als Fachkraft im Sinne der
+    Personalbemessung nach SGB XI / Rahmenvertrag eingesetzt werden. Im MD-QPR-Audit wird der Nachweis stichprobenartig geprüft.
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: einmalig
+  erste_faelligkeit: vor Aufnahme der Beschäftigung als examinierte Pflegekraft; anlassbezogen erneut bei Namensänderung,
+    Mitteilung über Widerruf/Ruhen der Erlaubnis oder Wechsel der Aufenthaltsgrundlage bei ausländischen Fachkräften
+  nachweis:
+    typ: erlaubnisurkunde-kopie
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: PflBG § 58 (Strafvorschrift unbefugte Führung der Berufsbezeichnung — richtet sich primär gegen die Person);
+    mittelbare Folgen für den Pflegedienst über Rahmenvertrag SGB XI und ggf. § 263 StGB bei Fachkraftquoten-Abrechnung
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (qm-research-agent v1.0.0, Claude Opus 4.7, ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Wichtige offene Punkte: (1) Wortlaut PflBG § 2 (Sprachniveau, Versagungsgründe) am gesetze-im-internet.de-Volltext prüfen;
+  (2) Sanktionsnorm § 58 PflBG bestätigen und prüfen, ob/welche Bußgeldnorm den Pflegedienst direkt trifft (vs. nur Strafnorm
+  gegen Person); (3) Aufbewahrungsfrist für Erlaubnis-Kopie in Personalakte ist nicht PflBG-spezifisch geregelt — i.d.R. analog
+  Personalakten-Frist (oft 10 Jahre nach Ausscheiden) — separate Pflicht zur Personalakten-Aufbewahrung verknüpfen; (4) MD-QPR-QB-Code
+  Personalqualifikation aus aktuellem QPR-Katalog nachtragen; (5) Übergangsregelung KrPflG/AltPflG-Alterlaubnisse über §§
+  64, 66 PflBG fortgeltend — Wortlaut prüfen; (6) Liste der zuständigen Anerkennungsstellen je Bundesland als Begleit-Doku
+  im Produkt sinnvoll (z.B. RP Stuttgart BW, BezReg Düsseldorf NRW, LAGuS MV).'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Bei SGB-XI-/SGB-V-Versorgung in den gelisteten Pflege-Settings ist die Fachkraftquote bindend; für jede examinierte
+      Pflegekraft muss die Erlaubnisurkunde nach PflBG §§ 1, 2 vor Tätigkeitsaufnahme in der Personalakte vorliegen. Fehlt
+      der Nachweis, droht Kündigung des Versorgungsvertrags und ggf. Betrugsvorwurf bei Fachkraftquoten-Abrechnung.
+    next_steps:
+    - 'Personalakten-Stichprobe: für jede examinierte Pflegekraft Erlaubnisurkunde-Kopie ablegen'
+    - 'Prozess definieren: Einsichtnahme Original + Kopie + Identitätsprüfung vor Vertragsbeginn'
+    - Bei ausländischen Abschlüssen Anerkennungsbescheid nach §§ 40-42 PflBG anfordern (Aufenthaltstitel reicht NICHT)
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Pflicht greift nur für Pflege-Settings mit examinierter Pflege. Betreutes Wohnen ohne Pflege und reine Pflege-WGs
+      §38a (ohne eigenen Versorgungsvertrag) beschäftigen i.d.R. keine examinierten Pflegefachkräfte im Sinne der Fachkraftquote.
+    review_in_monaten: 12
+    next_steps:
+    - Bei Aufnahme von Pflege-Leistungen oder Einstellung examinierter Pflegekräfte Pflicht reaktivieren
+- wenn:
+    org.auslandskraefte: true
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Bei Beschäftigung ausländischer Pflegekräfte mit Anerkennungsverfahren ist zwingend der Anerkennungsbescheid
+      der zuständigen Landesstelle nach §§ 40-42 PflBG nachzuweisen. Defizitbescheid oder Aufenthaltstitel allein berechtigen
+      NICHT zur Führung der Berufsbezeichnung — Einsatz als Fachkraft ist erst nach voller Anerkennung zulässig.
+    next_steps:
+    - Separate Spalte in Personalakte für Anerkennungsbescheid + Datum der vollen Anerkennung
+    - Bis zur vollen Anerkennung Einsatz nur als Pflegehelfer:in dokumentieren (nicht in Fachkraftquote zählen)
+    - Liste der zuständigen Anerkennungsstellen je Bundesland (RP/BezReg/LAGuS) bereithalten

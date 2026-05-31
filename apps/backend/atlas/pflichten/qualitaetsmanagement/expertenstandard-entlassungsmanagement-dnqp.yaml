@@ -1,0 +1,132 @@
+id: expertenstandard-entlassungsmanagement-dnqp
+titel: DNQP-Expertenstandard Entlassungsmanagement / Schnittstellenmanagement bei Übernahme aus Klinik
+kategorie: qualitaetsmanagement
+tags:
+- dnqp
+- expertenstandard
+- entlassungsmanagement
+- schnittstellenmanagement
+- ueberleitung
+- aufnahmemanagement
+quelle:
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, i.V.m. DNQP-Expertenstandard Entlassungsmanagement
+    in der Pflege (2. Aktualisierung 2019)
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: SGB XI § 113a Abs. 1 (Entwicklung und Aktualisierung von Expertenstandards) i.V.m. DNQP-Expertenstandard
+    Entlassungsmanagement in der Pflege, 2. Aktualisierung 2019, Hochschule Osnabrück
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - kurzzeitpflege
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: konzept
+  beschreibung: 'Der Pflegedienst muss ein schriftliches Konzept zum Schnittstellen- bzw. Überleitungsmanagement haben und
+    bei jeder Übernahme einer pflegebedürftigen Person aus dem Krankenhaus oder der Kurzzeitpflege ein strukturiertes Aufnahme-/Übernahmegespräch
+    führen, die erhaltenen Überleitungsinformationen (Pflegeüberleitungsbogen, Medikation, Wundstatus, Hilfsmittel) systematisch
+    auswerten und in die Pflegeplanung übernehmen. Grundlage ist der DNQP-Expertenstandard Entlassungsmanagement (Spiegel-Anwendung
+    auf der Empfängerseite) sowie §113a SGB XI als Rahmen für verbindliche Pflege-Expertenstandards. Ziel: Versorgungsbrüche
+    und Drehtür-Effekte vermeiden.'
+  verantwortlich:
+  - pdl
+  - qmb
+  frequenz: anlassbezogen
+  erste_faelligkeit: pro Patient bei Übernahme aus Klinik/Kurzzeitpflege; Konzept selbst einmalig erstellen und bei Aktualisierung
+    des Expertenstandards überarbeiten
+  nachweis:
+    typ: konzept-schnittstellenmanagement-plus-ueberleitungsdokumentation-in-pflegeakte
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: Keine direkte OWi-Norm. Mittelbare Folgen über Versorgungsvertragsrecht §§ 72–74 SGB XI bei wiederholten
+    Qualitätsmängeln; zivilrechtliche Haftung wegen Verstoß gegen Stand der pflegerisch-medizinischen Erkenntnisse (BGH-Rspr.).
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Recherche ohne Live-Web-Tools, qm-research-agent v1.0.0 / Claude-Opus-4.7)
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: true
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) Ist der DNQP-ES Entlassungsmanagement tatsächlich über §113a SGB XI als verbindlicher Expertenstandard
+  beschlossen (Vertragsparteien-Beschluss)? Vermutlich NEIN — anders als Dekubitus/Sturz/Ernährung/Schmerz/Kontinenz/Mobilität/Demenz-Beziehungsgestaltung.
+  Der Entlassungs-ES ist primär Krankenhaus-Standard. Wenn nicht §113a-beschlossen, dann gilt er für ambulante Dienste nur
+  als haftungsrelevanter Stand der Erkenntnisse, nicht als gesetzliche Pflicht. (2) Korrekte QPR-A-Aspekt-Nummer für Schnittstellenmanagement
+  ambulant offen — md_qpr_aspekt.betrifft daher leer gelassen. (3) §39 Abs. 1a SGB V (Entlassmanagement KH) ist NICHT die
+  Pflichtnorm für den ambulanten Pflegedienst; Pflegedienst ist Informationsempfänger. (4) Aufbewahrung der Überleitungsdokumentation
+  in der Pflegeakte folgt allgemeiner Pflegedokumentations-Frist (Vermutung 5 Jahre, nicht direkt belegt) — daher null. (5)
+  Achse: verbaende (DNQP, GKV-Spitzenverband, BAGFW).'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - kurzzeitpflege
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Pflegedienste der Branchen ambulant/stationaer/Kurzzeitpflege mit SGB-XI- oder SGB-V-HKP-Versorgung uebernehmen
+      regelmaessig Klient:innen aus Klinik/Kurzzeitpflege. Schriftliches Schnittstellen-/Ueberleitungskonzept und strukturierte
+      Aufnahmegespraeche sind als haftungsrelevanter Stand der pflegerischen Erkenntnisse (DNQP-ES Entlassungsmanagement,
+      Spiegel-Anwendung) sowie ueber §113a SGB XI mittelbar verbindlich.
+    next_steps:
+    - Schriftliches Konzept Schnittstellen-/Ueberleitungsmanagement erstellen (Vorlage DNQP-ES 2. Aktualisierung 2019)
+    - Aufnahme-/Uebernahmegespraechs-Formular in Pflegesoftware hinterlegen
+    - Pflegeueberleitungsbogen-Auswertung als SOP definieren (Medikation, Wundstatus, Hilfsmittel)
+    - PDL/QMB als Verantwortliche im QM-Handbuch benennen
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - kurzzeitpflege
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Dienste ohne ambulante/stationaere Pflege oder Kurzzeitpflege (z.B. reines betreutes Wohnen, Tagespflege
+      ohne Klinik-Uebernahme, Hospiz) sind keine typischen Empfaenger von Krankenhaus-Ueberleitungen im Sinne des DNQP-ES
+      Entlassungsmanagement. Bei Aenderung des Leistungsspektrums neu pruefen.
+    next_steps:
+    - Bei Aufnahme einer ambulanten/stationaeren oder Kurzzeitpflege-Versorgung Regel neu evaluieren
+    review_in_monaten: 24
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Ohne SGB-XI- oder SGB-V-HKP-Abrechnung greift §113a SGB XI nicht direkt. Klinik-/Kurzzeitpflege-Uebernahmen
+      koennen aber dennoch vorkommen (z.B. reine Privatzahler-Versorgung nach KH-Entlassung). Konzept und Ueberleitungsprozess
+      bleiben als haftungsrelevanter Stand der pflegerischen Erkenntnisse empfohlen — finale Pflicht haengt vom konkreten
+      Versorgungsmix ab.
+    next_steps:
+    - Klaeren, ob Klient:innen aus Klinik oder Kurzzeitpflege uebernommen werden
+    - 'Falls ja: DNQP-Konzept analog umsetzen, auch ohne SGB-XI-Bindung'
+    review_in_monaten: 12

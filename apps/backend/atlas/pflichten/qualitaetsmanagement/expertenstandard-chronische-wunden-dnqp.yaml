@@ -1,0 +1,146 @@
+id: expertenstandard-chronische-wunden-dnqp
+titel: Expertenstandard Pflege von Menschen mit chronischen Wunden (DNQP) anwenden
+kategorie: qualitaetsmanagement
+tags:
+- dnqp
+- expertenstandard
+- wundversorgung
+- chronische-wunden
+- ulcus-cruris
+- dekubitus
+- diabetisches-fusssyndrom
+- wunddokumentation
+- verbaende
+- md-qpr
+quelle:
+  gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i.V.m. DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden"
+    (2. Aktualisierung 2015)
+  paragraph: § 113a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 113a Abs. 1 SGB XI (Entwicklung und Einführung von Expertenstandards) i.V.m. unmittelbarer Verbindlichkeit
+    nach Einführung; DNQP-Standard Abschnitte zu Assessment, Maßnahmen, Dokumentation, Qualifikation
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Jeder zugelassene Pflegedienst muss bei Versorgung von Menschen mit chronischen Wunden (Ulcus cruris venosum/arteriosum/mixtum,
+    Dekubitus ab Kategorie 2, Diabetisches Fußsyndrom mit Wunde länger als 4–8 Wochen) den DNQP-Expertenstandard anwenden.
+    Konkret heißt das: (1) initiales pflegerisches Wundassessment durch eine Pflegefachkraft mit pflegerischer Expertise zu
+    chronischen Wunden (Wundart, -lokalisation, -größe, -tiefe, Wundgrund, Wundrand, Exsudat, Schmerz, wund- und therapiebedingte
+    Einschränkungen, Lebensqualität); (2) Maßnahmenplanung in Abstimmung mit Arzt und Betroffenen (lokale Wundversorgung inkl.
+    Verbandwechsel, Druckentlastung/Kompression je nach Genese, Schmerzmanagement, Ernährung, Schulung der Betroffenen/Angehörigen);
+    (3) Durchführung der Maßnahmen inkl. fachgerechter Verbandwechsel nach ärztlicher Verordnung; (4) lückenlose Wunddokumentation
+    mit Verlauf (Foto und/oder Messung empfohlen); (5) regelmäßiges Reassessment und Anpassung. Schriftliche Verfahrensanweisung
+    „Wundversorgung" als hausinterner Standard verbindlich.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+  erste_faelligkeit: bei Aufnahme der Versorgung einer Person mit chronischer Wunde — initiales Assessment unverzüglich; Reassessment
+    anlassbezogen bei Veränderung sowie bei jedem Verbandwechsel
+  nachweis:
+    typ: Wunddokumentation (Erst- und Verlaufsassessment, Fotodokumentation, Verbandwechselprotokoll) + hausinterne Verfahrensanweisung
+      „Wundversorgung" + Qualifikationsnachweis(e) der eingesetzten Pflegefachkraft mit pflegerischer Expertise
+    format: digital-signiert
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 113a SGB XI selbst nicht bußgeldbewehrt; Folgen mittelbar über §§ 72, 74 SGB XI (Versorgungsvertrag/Kündigung),
+    MD-QPR-Qualitätsbewertung, § 280 BGB / § 823 BGB (zivilrechtliche Haftung bei Behandlungsfehler)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), Recherche ohne Live-Web-Tools
+  bearbeiter: qm-research-agent (Claude Opus 4.7)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Insbesondere: (a) aktuellster DNQP-Stand (ggf. 3. Aktualisierung nach 2015?) auf dnqp.de prüfen; (b) Wortlaut § 113a SGB
+  XI zur „unmittelbaren Verbindlichkeit" exakt zitieren; (c) qb-Codes der MD-QPR (ambulant/stationär) für Wundversorgung präzise
+  zuordnen und in md_qpr_aspekt.betrifft eintragen; (d) Aufbewahrungsfrist Pflegedokumentation (§ 630f BGB = 10 Jahre vs.
+  ggf. längere Fristen) klären und aufbewahrung_jahre setzen; (e) ICW/DGfW-Wundexperten-Zertifikat ist FAKTISCHER Standard,
+  nicht Rechtspflicht — ggf. separate Empfehlungs-Pflicht in Kategorie personalqualifikation anlegen; (f) Verbandwechsel-Frequenz
+  richtet sich nach ärztlicher Verordnung, daher hier kontinuierlich gewählt.'
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte: Expertenstandard wird relevant, sobald tatsächlich Klient:innen mit
+      chronischen Wunden versorgt werden. Bis dahin kein operativer Aufwand, aber sofort scharf bei erstem Wundfall.'
+    review_in_monaten: 6
+    next_steps:
+    - Bei erster Versorgung einer Person mit chronischer Wunde (Ulcus, Dekubitus ab Kat. 2, DFS > 4-8 Wochen) Verfahrensanweisung
+      Wundversorgung aktivieren
+    - Eigene Wundexpertise (ICW/DGfW-Wundexperte) anstreben oder Kooperation mit Wundexpert:in sicherstellen
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Zugelassener Pflegedienst (SGB XI oder SGB V HKP) in Pflege-Setting mit chronisch-Wund-Versorgungsrisiko:
+      DNQP-Expertenstandard nach § 113a SGB XI ist unmittelbar verbindlich und MD-QPR-prüfungsrelevant (Prüfteil 1a).'
+    review_in_monaten: 12
+    next_steps:
+    - Hausinterne Verfahrensanweisung Wundversorgung erstellen/aktualisieren auf Basis DNQP 2. Aktualisierung 2015 (ggf. neueren
+      Stand prüfen)
+    - Mindestens eine Pflegefachkraft mit pflegerischer Expertise zu chronischen Wunden benennen (ICW/DGfW-Wundexperten-Zertifikat
+      empfohlen)
+    - Wunddokumentations-Vorlage (Assessment, Foto, Verbandwechselprotokoll) im PVS/QM-Handbuch verankern
+    - Schulung aller Pflegefachkräfte zu Erst-Assessment und Reassessment-Triggern
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Settings ausserhalb Pflege-Branchen (z.B. reines betreutes-wohnen, Pflege-WG § 38a, Hospiz ohne SGB-XI-Zulassung)
+      sind nicht direkt vom DNQP-Standard nach § 113a SGB XI gebunden. Bei Mischbetrieb mit Pflege-Setting greift die vorherige
+      Regel.
+    review_in_monaten: 24
+    next_steps:
+    - Bei Aufnahme einer pflegerischen Leistung mit SGB-XI/SGB-V-Zulassung neu bewerten
+    - 'Auch ohne formale Pflicht: DNQP-Standard als Best-Practice für Versorgungsqualität nutzen'

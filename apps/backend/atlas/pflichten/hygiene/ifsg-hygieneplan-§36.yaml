@@ -1,0 +1,91 @@
+id: ifsg-hygieneplan-§36
+titel: Schriftlicher Hygieneplan vor Aufnahme des Betriebs (IfSG §36)
+kategorie: hygiene
+tags:
+- hygieneplan
+- infektionsschutz
+- krinko
+- gesundheitsamt
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG)
+  paragraph: § 36 Abs. 1
+  link: https://www.gesetze-im-internet.de/ifsg/__36.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 36 Abs. 1 — Pflicht zur Erstellung innerbetrieblicher Verfahrensweisen zur Infektionshygiene in
+    Hygieneplänen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+pflicht:
+  art: konzept
+  beschreibung: 'Jeder ambulante Pflegedienst muss vor Aufnahme des Betriebs einen schriftlichen Hygieneplan haben. Inhalt:
+    Reinigungs- und Desinfektions-Verfahren fuer alle infektionsrelevanten Taetigkeiten, Haendehygiene, persoenliche Schutzausruestung
+    (PSA), Vorgehen bei multiresistenten Erregern (MRE), Waeschehygiene, Abfallentsorgung, Schulung und Belehrung der Mitarbeitenden,
+    Vorgehen bei meldepflichtigen Erkrankungen. Die KRINKO-Empfehlungen des Robert Koch-Instituts gelten als anerkannter Stand
+    der medizinischen Wissenschaft und konkretisieren den Plan. Bei Begehungen des Gesundheitsamts ist der Plan vorzulegen.
+    Der Plan ist fortlaufend zu pflegen (Aenderungen bei Personal, Verfahren, Erregerlage).'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme des Betriebs
+  nachweis:
+    typ: hygieneplan-dokument
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: IfSG § 73 (Bußgeldvorschriften, konkreter Absatz vor Atlas-Reife zu verifizieren)
+  weitere_folgen:
+  - betriebsuntersagung
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife
+  review. Offene Punkte: (1) Wortlaut §36 Abs. 1 IfSG aktuelle Fassung — greift die Norm wortlautlich fuer alle ambulanten
+  Pflegedienste oder primaer fuer ambulante Intensivpflege? (2) Genauer Bußgeld-Höchstsatz nach §73 IfSG fuer Verstoss gegen
+  Hygieneplan-Pflicht — Absatz und Euro-Betrag aus Wortlaut belegen. (3) Frequenz der Aktualisierung ist nicht wortlautlich
+  („jaehrlich") im IfSG geregelt — anlassbezogen gesetzt; landesrechtliche MedHygVO einzelner Bundeslaender koennen Frequenz
+  konkretisieren (separate Pflicht-YAMLs sinnvoll). (4) Hygienebeauftragte/r ist KRINKO-Empfehlung, in einzelnen Bundeslaendern
+  Pflicht — bewusst NICHT in `verantwortlich` aufgenommen, bis Bundesland-spezifische Pflicht-YAMLs vorliegen. (5) Aufbewahrungsfrist
+  des Hygieneplans nicht im §36 IfSG wortlautlich geregelt — `aufbewahrung_jahre: null`. Praxis: solange der Plan gilt + Aenderungsfassungen
+  archivieren.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: IfSG §36 Abs. 1 verpflichtet ambulante Pflegedienste (insb. mit medizinischer/behandlungspflegerischer Tätigkeit)
+      vor Betriebsaufnahme zu einem schriftlichen Hygieneplan. Gilt unabhängig von Größe oder Rechtsform — bei Begehung durch
+      Gesundheitsamt vorzulegen.
+    next_steps:
+    - 'Hygieneplan auf Basis KRINKO-Empfehlungen (RKI) erstellen: Händehygiene, PSA, Reinigung/Desinfektion, MRE, Wäsche,
+      Abfall, Schulung, Meldewege'
+    - Plan vor erster Klientenaufnahme schriftlich vorliegen lassen und durch Inhaber/PDL freigeben
+    - Mitarbeitende auf Hygieneplan einweisen und Belehrung dokumentieren
+- wenn:
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Diese Pflicht-YAML deckt nur ambulante/intensivpflege-ambulante Dienste ab. Stationäre Einrichtungen, Tages-/Kurzzeitpflege
+      und Pflege-WGs fallen unter andere Normen (IfSG §23, landesrechtliche MedHygVO) — separate Pflicht-YAML nötig, bevor
+      automatisch zugeordnet wird.

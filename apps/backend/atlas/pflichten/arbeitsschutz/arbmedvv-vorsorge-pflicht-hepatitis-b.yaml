@@ -1,0 +1,146 @@
+id: arbmedvv-vorsorge-pflicht-hepatitis-b
+titel: Pflichtvorsorge Biostoffe inkl. Hepatitis-B-Impfangebot (ArbMedVV Anhang Teil 2)
+kategorie: arbeitsschutz
+tags:
+- arbeitsmedizin
+- biostoffe
+- hepatitis-b
+- impfangebot
+- vorsorgekartei
+- stichverletzung
+- nadelstich
+quelle:
+  gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)
+  paragraph: § 4 i.V.m. Anhang Teil 2 Abs. 1; § 6 Abs. 2 (Impfangebot); § 3 Abs. 4 (Vorsorgekartei)
+  link: https://www.gesetze-im-internet.de/arbmedvv/
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Anhang Teil 2 Absatz 1 — gezielte Tätigkeiten mit biologischen Arbeitsstoffen
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: nachweis
+  beschreibung: Der Arbeitgeber muss für Beschäftigte mit regelmässigem Kontakt zu Körperflüssigkeiten, -ausscheidungen oder
+    -geweben (praktisch alle Pflegekräfte) arbeitsmedizinische Pflichtvorsorge nach ArbMedVV Anhang Teil 2 veranlassen — vor
+    Aufnahme der Tätigkeit und danach in regelmässigen Abständen. Im Rahmen der Vorsorge ist eine Hepatitis-B-Impfung kostenfrei
+    anzubieten (Annahme freiwillig, Ablehnung dokumentieren). Über jede Vorsorge ist eine Vorsorgekartei zu führen (Anlass,
+    Datum, Name). Nach Stichverletzung greift zusätzlich Anlassvorsorge — Nachweis der angebotenen Postexpositionsprophylaxe
+    und ggf. Titerkontrolle ist im BG-Anerkennungsverfahren beweiserheblich.
+  verantwortlich:
+  - inhaber
+  - pdl
+  - betriebsarzt
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der Tätigkeit mit Biostoffen (Erstvorsorge); danach Nachfolgevorsorge nach AMR 2.1; zusätzlich
+    anlassbezogen nach Stichverletzung/Exposition
+  nachweis:
+    typ: vorsorgebescheinigung-betriebsarzt-plus-vorsorgekartei
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 11 ArbMedVV (Ordnungswidrigkeiten) i.V.m. § 25 ArbSchG — Höhe bedarf manueller Verifikation am Gesetzestext
+  weitere_folgen:
+  - haftpflicht
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (memory-only Recherche, ohne Live-Web-Tools)
+  bearbeiter: Claude Opus 4.7 (qm-research-agent)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) konkrete Frequenz der Nachfolgevorsorge via AMR 2.1; (2) Aufbewahrungsfrist Vorsorgekartei bei Biostoffen
+  Teil 2 (nicht-krebserzeugend); (3) maximale Geldbusse aus § 25 ArbSchG / § 11 ArbMedVV; (4) Abgrenzung zur veralteten G42-Terminologie.
+  Wichtig: Hepatitis-B-Impfung ist Angebot innerhalb der Pflichtvorsorge, nicht eigenständige Impfpflicht — Ablehnung durch
+  Beschäftigte muss dokumentiert sein. Bei Stichverletzung ist lückenlose Dokumentation (Vorsorgekartei, Titer, PEP-Angebot)
+  im BG-Verfahren beweiserheblich.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte sind selbst keine ''Beschäftigten'' im Sinne der ArbMedVV — Pflichtvorsorge
+      greift erst, sobald die erste Pflegekraft mit Biostoffkontakt eingestellt wird. Empfehlung: anlassbezogen aktivieren
+      bei erster Einstellung.'
+    next_steps:
+    - Aktivierung sobald erste:r Mitarbeiter:in mit Patient:innenkontakt eingestellt wird
+    - Betriebsarzt-Vertrag vorab vorbereiten (DGUV V2)
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+    leistung:
+      in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+    groesse.min_beschaeftigte:
+      gte: 1
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald mindestens eine beschäftigte Pflegekraft in einem der einschlägigen Pflege-Settings (SGB XI / SGB
+      V häusliche Krankenpflege) tätig ist, besteht regelmäßiger Kontakt zu Körperflüssigkeiten — damit greift Pflichtvorsorge
+      nach ArbMedVV Anhang Teil 2 Abs. 1 inkl. Hepatitis-B-Impfangebot und Vorsorgekartei vor Aufnahme der Tätigkeit.
+    next_steps:
+    - Betriebsarzt beauftragen (sofern noch nicht vorhanden, vgl. org.bestehende_rollen.betriebsarzt)
+    - Erstvorsorge VOR Tätigkeitsaufnahme jeder neuen Pflegekraft terminieren
+    - Vorsorgekartei (Anlass, Datum, Name) anlegen — getrennt von Personalakte
+    - Hepatitis-B-Impfangebot dokumentieren, Ablehnung schriftlich erfassen
+    - Nachfolgevorsorge-Intervalle nach AMR 2.1 in QM-Kalender hinterlegen
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - betreutes-wohnen
+      - pflege-wg-§38a
+    leistung:
+      not_in:
+      - sgb-xi
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: In reinem Betreutem Wohnen / Pflege-WG ohne SGB-XI- oder SGB-V-Pflegeleistung ist regelmäßiger Biostoffkontakt
+      der Beschäftigten nicht automatisch gegeben. Pflicht hängt vom konkreten Tätigkeitsprofil ab (z.B. Grundpflege, Wundversorgung)
+      — Gefährdungsbeurteilung nach BioStoffV entscheidet, ob Pflicht- oder nur Angebotsvorsorge greift.
+    next_steps:
+    - Gefährdungsbeurteilung Biostoffe nach BioStoffV durchführen
+    - Bei tatsächlichem Biostoffkontakt → Pflichtvorsorge analog Hauptregel
+    - Sonst ggf. nur Angebotsvorsorge (ArbMedVV Anhang Teil 2 Abs. 2)
+    review_in_monaten: 6

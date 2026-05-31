@@ -1,0 +1,135 @@
+id: verhinderungspflege-abrechnung-39
+titel: Korrekte Abrechnung Verhinderungspflege — Vorpflege-Nachweis, Stundenabgrenzung, KZP-Budget-Übertragung
+kategorie: verwaltung
+tags:
+- verhinderungspflege
+- abrechnung
+- sgb-xi
+- kurzzeitpflege
+- abrechnungsbetrug
+- sonderfaelle
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — § 39 Häusliche Pflege bei Verhinderung der Pflegeperson, i.V.m. § 42 Kurzzeitpflege
+  paragraph: § 39, § 42
+  link: https://www.gesetze-im-internet.de/sgb_11/__39.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 39 Abs. 1 (Vorpflege 6 Monate, Höchstbetrag, Höchstdauer 6 Wochen je Kalenderjahr); § 39 Abs. 2
+    (hälftiges Pflegegeld); § 42 (KZP-Budget, Übertragungsmöglichkeit)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - intensivpflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  - verhinderungspflege-§39
+  - kurzzeitpflege-§42
+pflicht:
+  art: dokumentation
+  beschreibung: 'Bei der Abrechnung von Verhinderungspflege als ambulanter Pflegedienst müssen mehrere Voraussetzungen lückenlos
+    dokumentiert und korrekt umgesetzt werden: (1) Nachweis, dass die private Pflegeperson den Pflegebedürftigen mindestens
+    6 Monate vor der ersten VP-Inanspruchnahme in häuslicher Umgebung gepflegt hat. (2) Korrekte Einstufung als stundenweise
+    (≤ 8 h/Tag, Pflegegeld läuft voll weiter, KEIN Tag aus dem Jahres-Höchstanspruch) oder tageweise (> 8 h/Tag, anteiliges
+    Pflegegeld nur hälftig, voller Tag aus Budget). (3) Saubere Trennung des VP-Budgets vom Kurzzeitpflege-Budget (§ 42) inkl.
+    korrekt dokumentierter Übertragung des KZP-Anteils auf VP, falls ausgeschöpft. (4) Einsatzzeiten mit Beginn/Ende pro Einsatz
+    schriftlich beim Pflegebedürftigen/Angehörigen unterzeichnen lassen. Falschabrechnung — auch fahrlässig — ist Abrechnungsbetrug
+    und kann strafrechtlich verfolgt werden.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: anlassbezogen
+  erste_faelligkeit: 'vor erster VP-Abrechnung pro Pflegebedürftigem: Vorpflege-Nachweis prüfen; bei jedem Einsatz: Einsatzzeit
+    dokumentieren; mit jeder Monatsrechnung an Pflegekasse'
+  nachweis:
+    typ: vp-einsatznachweis-mit-zeit-und-unterschrift-pflegebeduerftiger-angehoeriger-plus-vorpflege-beleg
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: 5
+  rechtsgrundlage: § 263 StGB (Betrug) — bei elektronischer Abrechnung ggf. zusätzlich § 263a StGB (Computerbetrug); zivilrechtliche
+    Rückforderung durch Pflegekasse; vertragsrechtlich § 74 SGB XI (Kündigung Versorgungsvertrag bei groben Pflichtverletzungen).
+    Bei gewerbsmäßiger Begehung Strafrahmen § 263 Abs. 3 StGB bis 10 Jahre — Rechtsstand und konkrete Strafzumessung menschlich
+    verifizieren.
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - schadensersatz
+  - betriebsuntersagung
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (Claude Opus 4.7, qm-research-agent v1.0.0, Welle Sonderfaelle); Quellen ohne Live-Web-Tool —
+    Verifikation §-Wortlaut + aktueller Rechtsstand PUEG ausstehend
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkret offen: (a) aktuelle Jahresbeträge VP/KZP nach PUEG-Reformstufen (Gemeinsamer Jahresbetrag ab 01.07.2025 für PG 4/5;
+  ab 01.07.2026 evtl. erweitert) — keine Eurobeträge im YAML, da nicht verifizierbar. (b) 8-Stunden-Schwelle Tag-vs-Stunde:
+  wortlautlich nicht in § 39 SGB XI, sondern Verwaltungspraxis GKV-SV / BSG-Rechtsprechung — Quelle prüfen. (c) Aufbewahrungsfrist
+  VP-Belege: bewusst null gelassen, da Konflikt §§ 147 AO (10 J. Buchhaltung / 6 J. Geschäftsbriefe) vs. sozialrechtliche
+  Aufbewahrung — nicht raten. (d) PG-4-Hochrechnung aus Kontext-Hinweis: konnte nicht eindeutig zugeordnet werden — vermutlich
+  Verwaltungspraxis bei Stunden-zu-Tag-Umrechnung; nicht als Frequenz, sondern als Risiko-Hinweis in Beschreibung gefasst.
+  (e) Strafnorm § 263 StGB bewusst als rechtsgrundlage benannt, weil § 39 SGB XI selbst KEINE Sanktionsnorm enthält — Trennung
+  Pflicht-§ vs. Sanktions-§ eingehalten.'
+inferenz:
+- wenn:
+    leistung:
+      in:
+      - verhinderungspflege-§39
+    branche:
+      in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Wenn der ambulante (oder ambulante Intensiv-)Pflegedienst Verhinderungspflege nach § 39 SGB XI abrechnet,
+      sind Vorpflege-Nachweis, korrekte stunden-/tageweise Abgrenzung, Trennung VP/KZP-Budget und unterschriebene Einsatzzeit-Dokumentation
+      zwingend — Falschabrechnung ist Abrechnungsbetrug (§ 263 StGB).
+    review_in_monaten: 6
+    next_steps:
+    - VP-Einsatznachweis-Vorlage mit Unterschriftfeld Pflegebedürftige:r/Angehörige:r bereitstellen
+    - Vorpflege-Beleg-Prüfprozess (≥ 6 Monate häusliche Pflege) vor erster VP-Abrechnung pro Klient:in etablieren
+    - Stunden-/Tagesabgrenzung (≤ 8 h vs. > 8 h) in Pflegesoftware-Abrechnungslogik prüfen
+    - Aktuelle PUEG-Beträge (Gemeinsamer Jahresbetrag PG 4/5 ab 01.07.2025) verifizieren
+- wenn:
+    leistung:
+      not_in:
+      - verhinderungspflege-§39
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Wenn der Dienst keine Verhinderungspflege nach § 39 SGB XI abrechnet, entfallen die spezifischen VP-Abrechnungspflichten
+      (Vorpflege-Nachweis, KZP-Übertragung, stunden-/tageweise Abgrenzung). Allgemeine SGB-XI-Abrechnungspflichten bleiben
+      durch andere Pflichten abgedeckt.
+    review_in_monaten: 12
+    next_steps:
+    - Bei Aufnahme von VP in das Leistungsspektrum diese Pflicht reaktivieren
+- wenn:
+    leistung:
+      in:
+      - verhinderungspflege-§39
+    branche:
+      not_in:
+      - pflege-ambulant
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: 'VP-Leistung ist angegeben, aber Branche ist nicht ambulant/Intensivpflege-ambulant — Geltungsbereich der
+      Pflicht ist ausdrücklich auf ambulante Settings beschränkt. Konstellation prüfen: entweder Branche/Leistung-Profil inkonsistent
+      oder Sonderfall (z.B. Kombinationsangebot).'
+    next_steps:
+    - Profil-Konsistenz Branche vs. Leistung prüfen
+    - 'Bei Bestätigung der VP-Abrechnung trotz nicht-ambulanter Branche: rechtliche Zulässigkeit mit Pflegekasse klären'

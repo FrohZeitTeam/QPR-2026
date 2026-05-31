@@ -1,0 +1,119 @@
+id: fuehrungszeugnis-einsicht
+titel: Einsicht in erweitertes Führungszeugnis bei Personal mit Kontakt zu Minderjährigen
+kategorie: personalqualifikation
+tags:
+- fuehrungszeugnis
+- kinderschutz
+- personalakte
+- kipa
+- sgb-viii
+quelle:
+  gesetz: Sozialgesetzbuch Achtes Buch (SGB VIII) — Kinder- und Jugendhilfe
+  paragraph: § 72a
+  link: https://www.gesetze-im-internet.de/sgb_8/__72a.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: Abs. 1 (Tätigkeitsausschluss), Abs. 3-4 (Einsichtnahme bei Trägern/Vereinbarungen), Abs. 5 (Datenspeicherung)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - intensivpflege-ambulant
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+  - verhinderungspflege-§39
+pflicht:
+  art: nachweis
+  beschreibung: 'Vor Einstellung von Mitarbeitenden, die in nicht nur gelegentlichem Kontakt mit minderjährigen Klient:innen
+    stehen (insbesondere Kinderintensivpflege, Familienpflege mit Kindern im Haushalt), muss der Pflegedienst Einsicht in
+    ein erweitertes Führungszeugnis nach § 30a BZRG nehmen. Geprüft wird, ob einschlägige Verurteilungen nach den in § 72a
+    Abs. 1 SGB VIII genannten Straftatbeständen (u.a. Sexualdelikte, Misshandlung Schutzbefohlener) vorliegen — wer einschlägig
+    vorbestraft ist, darf nicht eingesetzt werden. Gespeichert werden dürfen nur: Datum der Einsicht, dass Einsicht erfolgte,
+    und ob einschlägige Verurteilungen vorliegen — NICHT das Führungszeugnis selbst. Die Daten sind spätestens 3 Monate nach
+    Beendigung der Tätigkeit zu löschen.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der Tätigkeit (§ 72a Abs. 1 SGB VIII)
+  nachweis:
+    typ: vermerk-einsichtnahme-personalakte
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine direkte Bußgeldnorm in § 72a SGB VIII; faktische Folgen über Vereinbarungen nach § 72a Abs. 4 SGB
+    VIII und allg. zivil-/vertragsrechtliche Haftung
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst — § 72a SGB VIII situativ bei Kinderintensivpflege/Familienpflege; ohne Live-Web verifiziert
+  bearbeiter: claude-opus-4-7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte: (1) konkrete Wiederholungs-Frequenz — § 72a SGB VIII fixiert keine Frist, 5-Jahres-Praxis ist verbreitet
+  aber nicht gesetzlich. Daher hier anlassbezogen. (2) Aufbewahrungsfrist 3 Monate nach Tätigkeitsende laut § 72a Abs. 5 SGB
+  VIII — daher aufbewahrung_jahre=null, da nicht in Jahren ausdrückbar; im Vorlagentext klären. (3) Nicht einschlägig in reiner
+  Erwachsenenpflege — Branchen-Filter eng halten. (4) Pflicht greift formal nur bei Trägern, die Leistungen der Jugendhilfe
+  erbringen oder per Vereinbarung nach § 72a Abs. 4 SGB VIII eingebunden sind — bei reinen SGB-V-HKP-Leistungen für Kinder
+  ist die direkte Anwendbarkeit umstritten, gute Praxis aber dringend empfohlen.'
+inferenz:
+- wenn:
+    branche:
+      in:
+      - intensivpflege-ambulant
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Kinderintensivpflege impliziert regelmäßigen, nicht nur gelegentlichen Kontakt zu minderjährigen Klient:innen.
+      Damit greift § 72a SGB VIII analog/per Vereinbarung — vor Einstellung muss zwingend Einsicht in das erweiterte Führungszeugnis
+      genommen werden.
+    next_steps:
+    - Prozess 'Einsichtnahme erweitertes Führungszeugnis' in Personaleinstellungs-Workflow verankern
+    - Vermerk-Vorlage für Personalakte erstellen (nur Datum/Einsicht erfolgt/keine einschlägigen Verurteilungen)
+    - Löschroutine 3 Monate nach Tätigkeitsende etablieren
+    review_in_monaten: 12
+- wenn:
+    branche:
+      in:
+      - pflege-ambulant
+    leistung:
+      in:
+      - sgb-v-haeusliche-krankenpflege
+  dann:
+    status_vorschlag: vermutlich-erforderlich
+    begruendung: Bei ambulanter Pflege mit HKP-Leistungen kann Kinder-HKP (z.B. Trachealkanüle, Beatmung im Elternhaus) Teil
+      des Versorgungsspektrums sein. Ob tatsächlich Minderjährige versorgt werden, ist anhand der Klient:innenstruktur zu
+      prüfen — formell ist § 72a SGB VIII für SGB-V-HKP umstritten, gute Praxis bei Kinder-Klient:innen aber dringend empfohlen.
+    next_steps:
+    - Prüfen, ob aktuell oder absehbar Minderjährige versorgt werden
+    - 'Bei Ja: Pflicht aktivieren und Einsichtnahme-Prozess etablieren'
+    - 'Bei Nein: anlassbezogen bei nächstem Kinder-Versorgungsauftrag aktivieren'
+    review_in_monaten: 12
+- wenn:
+    branche:
+      not_in:
+      - intensivpflege-ambulant
+      - pflege-ambulant
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: In reinen Erwachsenen-Settings (z.B. stationär, Tagespflege, Hospiz, betreutes Wohnen ohne Kinderklientel)
+      besteht kein regelmäßiger Kontakt zu minderjährigen Schutzbefohlenen i.S.d. § 72a SGB VIII. Pflicht greift hier nicht.
+    next_steps:
+    - Bei Aufnahme von Kinder-/Jugendpflege-Leistungen Pflicht reaktivieren
+    review_in_monaten: 24

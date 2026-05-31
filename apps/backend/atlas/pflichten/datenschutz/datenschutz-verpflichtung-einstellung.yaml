@@ -1,0 +1,121 @@
+id: datenschutz-verpflichtung-einstellung
+titel: Verpflichtung neuer Mitarbeitender auf Vertraulichkeit und Schweigepflicht bei Einstellung
+kategorie: datenschutz
+tags:
+- einstellung
+- vertraulichkeit
+- datengeheimnis
+- schweigepflicht
+- onboarding
+quelle:
+  gesetz: Datenschutz-Grundverordnung (DSGVO) Art. 29 i.V.m. Art. 32 Abs. 4; BDSG § 53 (analog für nicht-öffentliche Stellen);
+    StGB § 203
+  paragraph: Art. 29 DSGVO; § 53 BDSG; § 203 StGB
+  link: https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: DSGVO Art. 29 (Verarbeitung unter Aufsicht des Verantwortlichen); BDSG § 53 (Vertraulichkeit); StGB
+    § 203 Abs. 4 (berufsmäßig tätige Gehilfen)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  - intensivpflege-ambulant
+  - hospiz
+  - betreutes-wohnen
+  - pflege-wg-§38a
+  bundesland: alle
+pflicht:
+  art: nachweis
+  beschreibung: 'Jede neue Mitarbeiterin und jeder neue Mitarbeiter — inklusive Aushilfen, Praktikanten und Honorarkräfte
+    mit Patientendaten-Zugriff — muss VOR dem ersten Zugriff auf Patientendaten schriftlich auf Vertraulichkeit (Datengeheimnis)
+    und auf die strafrechtliche Schweigepflicht nach § 203 StGB verpflichtet werden. Wichtig: eine pauschale Klausel im Arbeitsvertrag
+    reicht den Aufsichtsbehörden in der Regel nicht — die Verpflichtung sollte ein eigenständig unterschriebenes Dokument
+    sein, in dem § 203 StGB ausdrücklich genannt und das Strafmaß erläutert wird. Das Dokument bleibt in der Personalakte,
+    denn bei Datenschutz-Beschwerden oder MD-Prüfungen wird der Nachweis verlangt.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - datenschutzbeauftragte
+  frequenz: einmalig
+  erste_faelligkeit: bei Einstellung, vor erstem Zugriff auf Patientendaten
+  nachweis:
+    typ: unterschriebene-verpflichtungserklaerung-vertraulichkeit-und-203stgb
+    format: papier
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: 1
+  rechtsgrundlage: DSGVO Art. 83 Abs. 4 (Verstoß gegen organisatorische Pflichten nach Art. 32); StGB § 203 Abs. 1 Nr. 1 i.V.m.
+    Abs. 4 für Verletzung der Schweigepflicht durch berufsmäßig tätige Gehilfen
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus: []
+  ersetzt: []
+md_qpr_aspekt:
+  betrifft: []
+  pruefteil: []
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst
+  bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Kritische offene Punkte: (1) § 53 BDSG gilt textlich für öffentliche Stellen — Anker für private Pflegedienste ist primär
+  DSGVO Art. 29 + Art. 32 Abs. 4, BDSG § 53 nur analog/best-practice. (2) Geldbußen-Höhe bewusst null gelassen — Art. 83 DSGVO
+  nennt zwar 10 Mio €/2 % Umsatz, in der Praxis bei Pflegediensten nie ausgeschöpft; konkrete Bußgeldfälle für reine Unterlassung
+  der Verpflichtungserklärung sind selten dokumentiert. (3) Freiheitsstrafe bis 1 Jahr gilt für tatsächliche Offenbarung durch
+  Gehilfen nach § 203 StGB, nicht direkt für unterlassene Verpflichtung — das ist eher Organisationsverschulden. (4) Aufbewahrungsfrist
+  nirgends gesetzlich geregelt; Praxis: Personalakte-Dauer + 3–10 Jahre. (5) Pauschale AV-Klausel statt eigener Erklärung
+  wird in Praxis oft genutzt, von Aufsichtsbehörden aber regelmäßig bemängelt — Hinweis im Beschreibungstext explizit gemacht.
+  (6) Wiederholungs-Schulung Datenschutz ist eigene Pflicht (jährlich), hier NICHT abgedeckt.'
+inferenz:
+- wenn:
+    groesse.min_beschaeftigte:
+      lte: 0
+  dann:
+    status_vorschlag: anlassbezogen-spaeter
+    begruendung: Solo-selbstständige Pflegekraft ohne Beschäftigte hat aktuell niemanden auf Vertraulichkeit/§ 203 StGB zu
+      verpflichten. Pflicht entsteht erst mit Einstellung der ersten Person mit Patientendaten-Zugriff (inkl. Honorarkräfte,
+      Aushilfen, Praktikant:innen).
+    next_steps:
+    - Vor erster Einstellung Vorlage 'Verpflichtungserklärung Vertraulichkeit + § 203 StGB' bereitstellen
+    - 'Onboarding-Checkliste anlegen: Unterschrift VOR erstem Patientendaten-Zugriff'
+    - Personalakte-Ablageprozess festlegen
+    review_in_monaten: 6
+- wenn:
+    groesse.min_beschaeftigte:
+      gte: 1
+    branche:
+      in:
+      - pflege-ambulant
+      - pflege-stationaer
+      - tagespflege
+      - kurzzeitpflege
+      - intensivpflege-ambulant
+      - hospiz
+      - betreutes-wohnen
+      - pflege-wg-§38a
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Sobald mindestens eine beschäftigte Person Zugriff auf Patientendaten hat, ist die schriftliche Verpflichtung
+      auf Datengeheimnis (DSGVO Art. 29 i.V.m. Art. 32 Abs. 4) und Schweigepflicht nach § 203 StGB verbindlich. Pauschale
+      Arbeitsvertragsklausel reicht den Aufsichtsbehörden in der Regel nicht — eigenständig unterschriebenes Dokument mit
+      ausdrücklicher Nennung von § 203 StGB ist Pflicht und bei MD-Prüfung/Datenschutzbeschwerden nachzuweisen.
+    next_steps:
+    - Verpflichtungserklärungs-Vorlage erstellen (inkl. § 203 StGB Strafmaß-Hinweis)
+    - 'Bestandsprüfung: alle aktuellen Mitarbeitenden — fehlt jemandem die Erklärung, nachholen'
+    - 'Onboarding-Prozess verankern: Unterschrift vor erstem Patientendaten-Zugriff'
+    - Ablage in Personalakte sicherstellen
+    review_in_monaten: 12

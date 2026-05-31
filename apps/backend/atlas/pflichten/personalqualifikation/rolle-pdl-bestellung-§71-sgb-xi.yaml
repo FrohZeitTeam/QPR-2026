@@ -1,0 +1,103 @@
+id: rolle-pdl-bestellung-§71-sgb-xi
+titel: Bestellung verantwortliche Pflegefachkraft (PDL) mit Qualifikationsnachweis
+kategorie: personalqualifikation
+tags:
+- pdl
+- pflegedienstleitung
+- sgb-xi
+- versorgungsvertrag
+- qualifikation
+- weiterbildung
+quelle:
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
+  paragraph: § 71
+  link: https://www.gesetze-im-internet.de/sgb_11/__71.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 71 Abs. 1–3 SGB XI (verantwortliche Pflegefachkraft / Qualifikation)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  - pflege-stationaer
+  - tagespflege
+  - kurzzeitpflege
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: bestellung
+  beschreibung: 'Jeder zugelassene Pflegedienst (ambulant wie stationär) muss eine verantwortliche Pflegefachkraft (Pflegedienstleitung,
+    PDL) schriftlich bestellen. Diese Person muss eine abgeschlossene Ausbildung als Pflegefachkraft (Altenpflege, Gesundheits-
+    und Krankenpflege, Pflegefachfrau/-mann), nachweisliche praktische Berufserfahrung als Pflegefachkraft (üblich: mindestens
+    zwei Jahre hauptberuflich innerhalb der letzten acht Jahre) sowie eine abgeschlossene Weiterbildung zur leitenden Pflegefachkraft
+    (in der Praxis: ca. 460 Stunden, je nach Landes-Weiterbildungsverordnung) vorweisen. Die Qualifikation ist gegenüber den
+    Pflegekassen im Rahmen des Versorgungsvertrags nach § 72 SGB XI nachzuweisen. Ohne fachlich geeignete PDL kein Versorgungsvertrag
+    — keine PDL = kein zugelassener Pflegedienst.'
+  verantwortlich:
+  - inhaber
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme des Pflegebetriebs / vor Abschluss des Versorgungsvertrags; bei jedem Wechsel der PDL unverzüglich
+    neu
+  nachweis:
+    typ: bestellungsurkunde-plus-qualifikationszertifikate (Berufsurkunde, Weiterbildungs-Zertifikat, Tätigkeitsnachweise)
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 72 SGB XI (Versagung Versorgungsvertrag) i.V.m. § 74 SGB XI (Kündigung Versorgungsvertrag)
+  weitere_folgen:
+  - versorgungsvertrag-kuendigung
+  - betriebsuntersagung
+abhaengigkeiten:
+  setzt_voraus: []
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst aus Inventar-Hinweis SGB XI §71 (PDL-Bestellung + Qualifikation)
+  bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
+  quelle_geaendert: false
+- datum: '2026-05-31'
+  aenderung: als Alias von 'sgb-xi-§71-pdl-qualifikation-bestellung' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  bearbeiter: lucas+claude (dedup-auto-apply)
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Konkret zu klären: (1) Stundenzahl 460h Weiterbildung — § 71 SGB XI selbst nennt keine Stundenzahl, Wert stammt aus Landes-Weiterbildungsverordnungen,
+  ggf. landesspezifische Sub-Pflichten anlegen. (2) Wortlaut „zwei Jahre innerhalb der letzten fünf bzw. acht Jahre" — Gesetzesfassung
+  2026 prüfen. (3) Sanktion ist nicht bußgeldbewehrt, sondern vertragsrechtlich via §§ 72/74 SGB XI (Versagung/Kündigung Versorgungsvertrag)
+  — existenzbedrohend, aber kein OWiG-Tatbestand. (4) Stellvertretungsregelung für PDL ggf. als separate Pflicht-ID erfassen.
+  (5) Landesheimrechte (WTG NRW, BayPfleWoqG etc.) können Qualifikationsanforderungen ergänzen.'
+inferenz:
+- wenn:
+    leistung: sgb-xi
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Jeder nach SGB XI zugelassene Pflegedienst (ambulant/stationaer/Tages-/Kurzzeitpflege) muss gemaess § 71
+      SGB XI eine verantwortliche Pflegefachkraft (PDL) schriftlich bestellen und deren Qualifikation (Pflegefachkraft-Ausbildung
+      + ca. 2 Jahre Berufserfahrung + Weiterbildung leitende Pflegefachkraft, i.d.R. ~460h) nachweisen — ohne PDL kein Versorgungsvertrag
+      nach § 72 SGB XI.
+    next_steps:
+    - PDL schriftlich bestellen (Bestellungsurkunde)
+    - Qualifikationsnachweise zusammenstellen (Berufsurkunde, Weiterbildungs-Zertifikat, Taetigkeitsnachweise) und Pflegekassen
+      im Rahmen Versorgungsvertrag vorlegen
+    - Stellvertretungsregelung dokumentieren
+- wenn:
+    leistung:
+      not_in:
+      - sgb-xi
+  dann:
+    status_vorschlag: klaerung-noetig
+    begruendung: Ohne SGB-XI-Zulassung (z.B. reine Betreuungs-/Haushaltshilfe oder Privatzahler-Modell) entfaellt § 71 SGB
+      XI formal. In der Praxis greifen aber haeufig landesrechtliche Heimgesetze (WTG NRW, BayPfleWoqG etc.) oder SGB-V-Anforderungen
+      mit eigenen Leitungsqualifikationen — Betriebsmodell und Landesrecht muessen geklaert werden.
+    next_steps:
+    - 'Klaeren: Liegt Versorgungsvertrag nach § 72 SGB XI vor oder ist er geplant?'
+    - Landesheimrecht / SGB-V-Rahmenvertraege auf parallele PDL-Anforderungen pruefen
+alias_of: sgb-xi-§71-pdl-qualifikation-bestellung

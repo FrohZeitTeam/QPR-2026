@@ -1,0 +1,127 @@
+id: betrsichv-pruefung-arbeitsmittel
+titel: Wiederkehrende Prüfung von Arbeitsmitteln (E-Check, UVV-Fahrzeug, eigene Pflegehilfsmittel)
+kategorie: arbeitsschutz
+tags:
+- betrsichv
+- dguv-v3
+- dguv-v70
+- e-check
+- uvv-fahrzeug
+- befaehigte-person
+quelle:
+  gesetz: Betriebssicherheitsverordnung (BetrSichV)
+  paragraph: § 14
+  link: https://www.gesetze-im-internet.de/betrsichv_2015/__14.html
+  abgerufen: '2026-05-31'
+  fundstelle_in_quelle: § 14 Absatz 1 und 2 (wiederkehrende Prüfung, befähigte Person), i.V.m. Anhang 2 und 3 (besondere Vorschriften)
+geltungsbereich:
+  rechtsform:
+  - alle
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+pflicht:
+  art: pruefung
+  beschreibung: 'Jedes Arbeitsmittel des Pflegedienstes muss in regelmäßigen Abständen von einer befähigten Person geprüft
+    werden — Frist und Umfang ergeben sich aus der Gefährdungsbeurteilung. Konkret betrifft das im ambulanten Pflegedienst:
+    (1) ortsveränderliche elektrische Geräte im Büro/Stützpunkt (Drucker, Ladegeräte, Pflege-Tablets, Kühlschrank) — DGUV-Vorschrift
+    3 (E-Check); Richtwerte aus DGUV Information 203-070 (Büro typ. 24 Monate). (2) Dienstfahrzeuge — DGUV Vorschrift 70 §
+    57: mindestens einmal jährlich UVV-Prüfung durch befähigte Person (zusätzlich zur TÜV-HU). (3) Eigene mobile Pflegehilfsmittel
+    wie Patientenlifter oder Schulungs-Pflegebetten, sofern im Eigentum des Pflegedienstes. Pflegebetten/Lifter, die der Klient
+    über Sanitätshaus oder Krankenkasse bezieht, sind NICHT Arbeitsmittel des Pflegedienstes — dort bleibt die Prüfpflicht
+    beim Eigentümer. Über jede Prüfung ist ein Prüfprotokoll zu erstellen und aufzubewahren; geprüfte Geräte tragen eine Prüfplakette
+    mit Datum der nächsten Prüfung.
+
+    '
+  verantwortlich:
+  - inhaber
+  - sicherheitsbeauftragte
+  frequenz: anlassbezogen
+  erste_faelligkeit: 'Vor erster Inbetriebnahme jedes Arbeitsmittels; danach in Fristen gemäß Gefährdungsbeurteilung (Dienst-Kfz:
+    jährlich nach DGUV V70 § 57).'
+  nachweis:
+    typ: pruefprotokoll-mit-plakette
+    format: pdf
+    aufbewahrung_jahre: null
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: null
+  freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: BetrSichV § 22 (Ordnungswidrigkeiten); bei Gefährdung von Leben/Gesundheit BetrSichV § 23 (Straftat)
+  weitere_folgen:
+  - haftpflicht
+  - schadensersatz
+abhaengigkeiten:
+  setzt_voraus:
+  - betrsichv-§3-gefaehrdungsbeurteilung-arbeitsmittel
+md_qpr_aspekt: {}
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: entwurf
+historie:
+- datum: '2026-05-31'
+  aenderung: initial erfasst (KI-Entwurf, ohne Live-Web-Verifikation)
+  bearbeiter: Claude Opus 4.7
+  quelle_geaendert: false
+recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
+  review. Frequenz wurde bewusst auf ''anlassbezogen'' gesetzt, weil BetrSichV § 14 die Frist nicht selbst nennt, sondern
+  auf die Gefährdungsbeurteilung verweist. Wortlautlich ''mindestens jährlich'' ist nur DGUV Vorschrift 70 § 57 (Fahrzeuge).
+  DGUV Information 203-070 nennt für Büro- Geräte typische 24-Monats-Richtwerte — Richtwerte, keine bußgeldbewehrte Pflichtfrist.
+  Sub-Aufspaltung in eigene IDs für DGUV V3 (`dguv-v3-§5`) und DGUV V70 (`dguv-v70-§57`) sollte beim nächsten Atlas-Review
+  erwogen werden, weil die Frequenz dann sauber differenziert (V3 anlassbezogen / V70 jährlich) und Sanktion separat zugeordnet
+  werden kann (DGUV-Vorschriften sind bußgeldbewehrt über § 209 SGB VII bzw. landesrechtliche Übertragung). Pflegebetten/Lifter
+  beim Klienten: separates Regime (Eigentümer-Prüfpflicht, MPBetreibV § 11 STK bei aktiven Medizinprodukten — eigene Pflicht-ID
+  anlegen). Sanktion BetrSichV § 22 ist als Rechtsgrundlage belegt, die konkrete Höchstgeldbuße wurde NICHT in den Output
+  geschrieben, weil die Summe nicht sicher aus der Quelle reproduzierbar war — bitte aus aktueller BetrSichV-Fassung nachtragen.
+
+  '
+inferenz:
+- wenn:
+    org.eigene_geschaeftsraeume: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: Mit eigenen Geschäftsräumen existieren ortsveränderliche elektrische Arbeitsmittel (Drucker, Ladegeräte,
+      Tablets, Kühlschrank), die nach BetrSichV § 14 i.V.m. DGUV V3 wiederkehrend durch eine befähigte Person geprüft werden
+      müssen. Frist gemäß Gefährdungsbeurteilung (Büro-Richtwert 24 Monate nach DGUV Information 203-070).
+    next_steps:
+    - Bestandsliste aller ortsveränderlichen elektrischen Arbeitsmittel anlegen
+    - Befähigte Person beauftragen (intern oder externer Dienstleister)
+    - Prüfprotokolle archivieren und Prüfplaketten anbringen
+    review_in_monaten: 24
+- wenn:
+    org.dienst_kfz: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Bei Einsatz von Dienst-Kfz greift DGUV Vorschrift 70 § 57: mindestens einmal jährlich UVV-Fahrzeugprüfung
+      durch befähigte Person (zusätzlich zur TÜV-HU). Verankert in BetrSichV § 14 als wiederkehrende Arbeitsmittelprüfung.'
+    next_steps:
+    - Jährlichen UVV-Prüftermin pro Fahrzeug planen
+    - Prüfprotokoll DGUV V70 § 57 ablegen
+    - Prüfplakette am Fahrzeug anbringen
+    review_in_monaten: 12
+- wenn:
+    org.medizinprodukte_eigenbestand: true
+  dann:
+    status_vorschlag: erforderlich
+    begruendung: 'Eigene Pflegehilfsmittel des Dienstes (Lifter, Pflegebetten, Inhalatoren etc.) sind Arbeitsmittel im Sinne
+      der BetrSichV § 14 und müssen wiederkehrend durch eine befähigte Person geprüft werden. Hinweis: Aktive Medizinprodukte
+      zusätzlich MPBetreibV § 11 STK — separate Pflicht.'
+    next_steps:
+    - Inventarliste eigener Pflegehilfsmittel führen
+    - Prüffristen aus Gefährdungsbeurteilung ableiten
+    - Prüfprotokolle und Plaketten dokumentieren
+    review_in_monaten: 12
+- wenn:
+    org.eigene_geschaeftsraeume: false
+    org.dienst_kfz: false
+    org.medizinprodukte_eigenbestand: false
+  dann:
+    status_vorschlag: nicht-erforderlich
+    begruendung: Ohne eigene Geschäftsräume, ohne Dienst-Kfz und ohne eigene Medizinprodukte/Pflegehilfsmittel existieren
+      keine prüfpflichtigen Arbeitsmittel des Pflegedienstes. Pflegebetten/Lifter, die der Klient via Sanitätshaus/Krankenkasse
+      bezieht, sind kein Arbeitsmittel des Dienstes (Prüfpflicht beim Eigentümer).
+    next_steps:
+    - Bei Anschaffung erster Arbeitsmittel Pflicht reaktivieren
+    review_in_monaten: 12
