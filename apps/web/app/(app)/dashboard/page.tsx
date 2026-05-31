@@ -9,6 +9,7 @@ import { PageHeader, Card, CardBody, Button, ButtonLink, Badge, Alert, Spinner }
 import { EmailVerifyBanner } from "@/components/ui/EmailVerifyBanner";
 import { WelcomeCard } from "@/components/onboarding/WelcomeCard";
 import { HeuteWaechter } from "@/components/cockpit/HeuteWaechter";
+import { WeiterbildungsAlertsBanner } from "@/components/cockpit/WeiterbildungsAlertsBanner";
 import { SiegelCard } from "@/components/seal/SiegelCard";
 import { ProgressRing } from "@/components/illustrations/ProgressRing";
 import { GrowthPlant, plantStage } from "@/components/illustrations/GrowthPlant";
@@ -540,6 +541,9 @@ export default function DashboardPage() {
 
       {/* ── Fristen-Wächter: der ruhige Morgenblick „heute alles grün" (#14) ── */}
       {!isFresh && <HeuteWaechter />}
+
+      {/* ── Weiterbildungs-Alerts: bald ablaufende Pflicht-Schulungen (#275) ── */}
+      {!isFresh && <WeiterbildungsAlertsBanner />}
 
       {/* ── Frisches Assessment: motivierende Leeransicht ── */}
       {isFresh && (

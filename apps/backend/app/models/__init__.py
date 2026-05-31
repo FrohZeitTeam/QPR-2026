@@ -14,6 +14,7 @@ from app.models.password_reset_token import PasswordResetToken
 from app.models.email_verification_token import EmailVerificationToken
 from app.models.email_funnel import EmailFunnelSent
 from app.models.staff_member import StaffMember
+from app.models.mitarbeiter_weiterbildung import MitarbeiterWeiterbildung
 from app.models.user_org_membership import UserOrgMembership
 from app.models.intake import (
     IntakeQuestion,
@@ -59,6 +60,7 @@ __all__ = [
     "PasswordResetToken",
     "EmailFunnelSent",
     "StaffMember",
+    "MitarbeiterWeiterbildung",
     "UserOrgMembership",
     "IntakeQuestion",
     "IntakeOption",
