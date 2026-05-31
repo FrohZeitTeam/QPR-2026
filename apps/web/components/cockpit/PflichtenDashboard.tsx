@@ -154,13 +154,31 @@ export function PflichtenDashboard() {
     writeBool(orgKey("layout_list"), next === "list");
   }, []);
 
-  // Filterung
-  const dripTiers = useMemo(() => defaultDripTiers(), []);
+  // Filterung — dripTiers im State, aus useEffect berechnet (kein Side-Effect
+  // im useMemo, plus erlaubt späteres Live-Refresh, z.B. nach Tag-7-Schwelle).
+  const [dripTiers, setDripTiers] = useState<Set<"A" | "B" | "C">>(new Set(["A"]));
+  useEffect(() => {
+    if (!mounted) return;
+    setDripTiers(defaultDripTiers());
+  }, [mounted]);
 
   const kategorien = useMemo(() => {
     if (!pflichten) return [];
     return Array.from(new Set(pflichten.map((p) => p.kategorie))).sort();
   }, [pflichten]);
+
+  // Versteckt-Counter: Pflichten ohne Tier oder mit nicht-aktivem Tier — wir
+  // zeigen das als Banner ("N weitere Pflichten — 'Alles zeigen' aktivieren")
+  // damit der User nicht denkt, das System hätte was vergessen.
+  const versteckte_count: number = useMemo(() => {
+    if (!pflichten || showAll) return 0;
+    return pflichten.filter((p) => {
+      if (pinned.has(p.id)) return false;  // ist sichtbar via Pin
+      if (p.tier === null) return true;     // ohne Tier: versteckt
+      if (!dripTiers.has(p.tier as "A" | "B" | "C")) return true;
+      return false;
+    }).length;
+  }, [pflichten, showAll, pinned, dripTiers]);
 
   const sichtbar: PflichtMitStatus[] = useMemo(() => {
     if (!pflichten) return [];
@@ -170,7 +188,7 @@ export function PflichtenDashboard() {
       // Drip-Filter (nur wenn nicht "Alles zeigen")
       if (!showAll) {
         if (p.tier === null) return false;
-        if (!dripTiers.has(p.tier)) return false;
+        if (!dripTiers.has(p.tier as "A" | "B" | "C")) return false;
       }
       // Kategorie-Filter
       if (filterKategorie && p.kategorie !== filterKategorie) return false;
@@ -228,6 +246,21 @@ export function PflichtenDashboard() {
             </span>
           </span>
         </label>
+
+        {/* Versteckt-Banner — ADR 0004 Grundprinzip 2: nichts bevormundet */}
+        {versteckte_count > 0 && (
+          <button
+            type="button"
+            onClick={handleToggleShowAll}
+            className="ml-3 inline-flex items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs text-amber-900 hover:bg-amber-100"
+            title="Diese Pflichten sind aktuell ausgeblendet (Tier-C, ohne Tier, oder spätere Phase)"
+          >
+            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {versteckte_count} weitere Pflicht{versteckte_count === 1 ? "" : "en"} ausgeblendet — Alles zeigen
+          </button>
+        )}
 
         <div className="ml-auto flex items-center gap-2">
           <span className="text-xs text-gray-500">Ansicht:</span>
