@@ -246,7 +246,9 @@ def put_profil(
     _get_atlas_repo(request)  # 503 wenn Atlas nicht geladen
 
     try:
-        profil_dict, geaendert = apply_profil_update(db, ctx.org_id, payload.root)
+        profil_dict, geaendert = apply_profil_update(
+            db, ctx.org_id, payload.root, user_id=ctx.user.id,
+        )
     except ValueError as e:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

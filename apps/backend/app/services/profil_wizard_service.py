@@ -184,20 +184,29 @@ def apply_profil_update(
     db: Session,
     org_id: int,
     felder: dict[str, Any],
+    user_id: int | None = None,
 ) -> tuple[dict[str, Any], list[str]]:
     """Schreibt jeden Key als OrgFact ('atlas.<feldname>') und liefert Profil zurück.
+
+    ATOMARITÄT (Review-Fix): Validierung läuft VOR Schreib-Operationen.
+    Bei einem einzigen ungültigen Feld werden KEINE Werte persistiert — die
+    UI bekommt 422 mit allen Fehlern, der DB-Zustand ist unverändert.
+
+    AUDIT: jeder Update-Lauf erzeugt einen audit_logs-Eintrag mit den
+    geänderten Pfaden (compliance-Trail: wer-hat-wann-was-erklärt).
 
     Returns:
         (profil_read_dict, geaenderte_pfade)
 
     Raises:
-        ValueError mit Liste unbekannter / ungültiger Felder.
+        ValueError mit allen Validierungs-Fehlern, BEVOR irgendetwas geschrieben wurde.
     """
     if not isinstance(felder, dict):
         raise ValueError("Body muss ein Objekt sein.")
 
+    # ── Phase 1: Validierung (KEINE Schreibvorgänge) ──────────────────────────
     fehler: list[str] = []
-    geaendert: list[str] = []
+    validated: list[tuple[str, str, Any]] = []  # (path, orgprofil_feld, coerced_value)
 
     for path, raw_value in felder.items():
         spec = PROFIL_FIELD_MAP.get(path)
@@ -209,13 +218,15 @@ def apply_profil_update(
         except ValueError as e:
             fehler.append(str(e))
             continue
+        validated.append((path, spec[0], value))
 
-        orgprofil_feld = spec[0]
-        # Für Sub-Dict-Felder ('org_bestehende_rollen.pdl') speichern wir
-        # einzelne Sub-Keys als eigene OrgFact-Zeilen (atlas.org_bestehende_rollen.pdl).
-        # Der org_profil_builder._overlay_org_facts kennt das Pattern: er macht
-        # setattr(profil, feld, value) — bei 'org_bestehende_rollen.pdl' wäre
-        # das hasattr-False. Daher bauen wir das dict-Mergen hier ab (s.u.).
+    if fehler:
+        # Atomarer Abbruch: nichts in der DB verändert.
+        raise ValueError("; ".join(fehler))
+
+    # ── Phase 2: Schreibvorgänge (nur wenn ALLE Felder valide) ────────────────
+    geaendert: list[str] = []
+    for path, orgprofil_feld, value in validated:
         fact_key = f"atlas.{orgprofil_feld}"
         set_fact(
             db,
@@ -224,14 +235,29 @@ def apply_profil_update(
             value=value,
             source="manuell",
             confidence="explizit",
-            reason="Profil-Wizard (Issue #251)",
+            reason=f"Profil-Wizard (Issue #251) user_id={user_id}",
         )
         geaendert.append(path)
 
-    if fehler:
-        # Wir schreiben die gültigen Werte trotzdem (nicht-atomar), aber
-        # signalisieren den Fehler an die UI. Caller wandelt in 422 um.
-        raise ValueError("; ".join(fehler))
+    # ── Phase 3: Audit-Log ────────────────────────────────────────────────────
+    if geaendert:
+        try:
+            from app.services import audit_service
+            audit_service.log(
+                db,
+                user_id=user_id,
+                org_id=org_id,
+                action="profil.update",
+                entity_type="org_profil",
+                entity_id=org_id,
+                payload={"pfade": geaendert, "count": len(geaendert)},
+            )
+        except Exception:  # pragma: no cover — Audit darf den User-Flow nicht brechen
+            import logging
+            logging.getLogger(__name__).warning(
+                "Audit-Log für profil.update fehlgeschlagen (user_id=%s, org_id=%s)",
+                user_id, org_id,
+            )
 
     profil = build_profil_read(db, org_id)
     return profil, geaendert
