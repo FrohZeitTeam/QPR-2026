@@ -32,6 +32,9 @@ from app.models.fachgespraech import FachgespraechSession, FachgespraechTurn
 from app.models.ki_action_suggestion import KiActionSuggestion
 from app.models.mappe_share import MappeShare
 from app.models.org_pflicht_status import OrgPflichtStatus, OrgPflichtStatusHistory
+from app.models.document_template_draft import DocumentTemplateDraft
+from app.models.document_template_slot import DocumentTemplateSlot
+from app.models.document_template_version import DocumentTemplateVersion
 from app.models.stripe_webhook_event import StripeWebhookEvent
 
 __all__ = [
@@ -71,5 +74,8 @@ __all__ = [
     "MappeShare",
     "OrgPflichtStatus",
     "OrgPflichtStatusHistory",
+    "DocumentTemplateDraft",
+    "DocumentTemplateSlot",
+    "DocumentTemplateVersion",
     "StripeWebhookEvent",
 ]

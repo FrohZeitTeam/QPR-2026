@@ -1,0 +1,136 @@
+"""Tests fuer Document-Template-Drafts (Issue #263, Tiptap-Foundation).
+
+Geprueft wird:
+- GET fuer noch-nicht-existierenden Key liefert leeren Draft (kein 404).
+- PUT erstellt neuen Draft.
+- PUT auf bestehenden Key aktualisiert ihn (Idempotenz / Auto-Save-Flow).
+- Tenant-Isolation: Org A sieht NICHT die Drafts von Org B (selbst bei
+  identischem template_key).
+- Invalid template_key -> 400 (Path-Hygiene).
+- 5-MB-Limit: zu grosser Body -> 413 (BodySizeLimitMiddleware) bzw. 422
+  (Pydantic max_length, falls Content-Length umgangen wird).
+- Auth erforderlich (kein Cookie -> 401).
+"""
+from __future__ import annotations
+
+
+def test_get_returns_empty_draft_when_missing(client, onboarded_org):
+    """Noch nie geschriebener Key -> leerer Draft, kein 404 (Editor-UX)."""
+    r = client.get("/api/cockpit/document-drafts/hygieneplan")
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["template_key"] == "hygieneplan"
+    assert body["content_html"] == ""
+    assert body["updated_by"] is None
+
+
+def test_put_creates_draft(client, onboarded_org):
+    """Erstes PUT legt einen Draft an und liefert ihn zurueck."""
+    html = "<h1>Hygieneplan</h1><p>Inhalt v1.</p>"
+    r = client.put(
+        "/api/cockpit/document-drafts/hygieneplan",
+        json={"content_html": html},
+    )
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["template_key"] == "hygieneplan"
+    assert body["content_html"] == html
+    assert body["updated_by"] is not None
+    first_updated = body["updated_at"]
+
+    # GET nach PUT liefert denselben Inhalt
+    r2 = client.get("/api/cockpit/document-drafts/hygieneplan")
+    assert r2.status_code == 200
+    assert r2.json()["content_html"] == html
+    assert r2.json()["updated_at"] == first_updated
+
+
+def test_put_updates_existing_draft_idempotent(client, onboarded_org):
+    """Wiederholtes PUT (Auto-Save) ueberschreibt den Inhalt, bleibt 1 Eintrag."""
+    client.put(
+        "/api/cockpit/document-drafts/qm-handbuch",
+        json={"content_html": "<p>v1</p>"},
+    )
+    r2 = client.put(
+        "/api/cockpit/document-drafts/qm-handbuch",
+        json={"content_html": "<p>v2</p>"},
+    )
+    assert r2.status_code == 200
+    assert r2.json()["content_html"] == "<p>v2</p>"
+
+    # GET zeigt v2 — Auto-Save hat das Vorgaenger-Update ueberschrieben.
+    r = client.get("/api/cockpit/document-drafts/qm-handbuch")
+    assert r.json()["content_html"] == "<p>v2</p>"
+
+
+def test_tenant_isolation_strict(client, second_org_client, onboarded_org):
+    """Org A sieht NICHT die Drafts von Org B — selbst bei gleichem Key."""
+    # Org A schreibt Hygieneplan
+    client.put(
+        "/api/cockpit/document-drafts/hygieneplan",
+        json={"content_html": "<p>Org A geheim</p>"},
+    )
+
+    # Org B (separate Cookies) sieht den eigenen — leeren — Draft.
+    r_b = second_org_client.get("/api/cockpit/document-drafts/hygieneplan")
+    assert r_b.status_code == 200
+    assert r_b.json()["content_html"] == ""
+
+    # Org B schreibt eigenen Draft
+    second_org_client.put(
+        "/api/cockpit/document-drafts/hygieneplan",
+        json={"content_html": "<p>Org B Daten</p>"},
+    )
+
+    # Beide sehen ihre eigenen Inhalte
+    assert client.get(
+        "/api/cockpit/document-drafts/hygieneplan"
+    ).json()["content_html"] == "<p>Org A geheim</p>"
+    assert second_org_client.get(
+        "/api/cockpit/document-drafts/hygieneplan"
+    ).json()["content_html"] == "<p>Org B Daten</p>"
+
+
+def test_invalid_template_key_rejected(client, onboarded_org):
+    """Ungueltige Keys (Grossbuchstaben, Sonderzeichen) werden mit 400 abgelehnt."""
+    r = client.put(
+        "/api/cockpit/document-drafts/Invalid%20Key",
+        json={"content_html": "<p>x</p>"},
+    )
+    assert r.status_code in (400, 404)  # 404 falls bereits durch Pfad-Mapping abgelehnt
+
+    r2 = client.put(
+        "/api/cockpit/document-drafts/UPPER",
+        json={"content_html": "<p>x</p>"},
+    )
+    assert r2.status_code == 400
+
+
+def test_auth_required(client):
+    """Ohne Cookie -> 401."""
+    r = client.get("/api/cockpit/document-drafts/hygieneplan")
+    assert r.status_code == 401
+
+
+def test_body_size_limit_5mb(client, onboarded_org):
+    """Bodies ueber 5 MB werden von der BodySizeLimitMiddleware geblockt."""
+    huge = "x" * (5 * 1024 * 1024 + 1024)  # > 5 MB
+    r = client.put(
+        "/api/cockpit/document-drafts/hygieneplan",
+        json={"content_html": huge},
+    )
+    # Entweder 413 (Middleware via Content-Length) oder 422 (Pydantic max_length).
+    assert r.status_code in (413, 422), r.text
+
+
+def test_org_id_not_taken_from_body(client, second_org_client, onboarded_org):
+    """Auch wenn das Frontend org_id im Body mitschickt, wird ctx.org_id genutzt."""
+    # Org B schreibt mit zusaetzlichem org_id-Feld (was die API ignorieren MUSS).
+    second_org_client.put(
+        "/api/cockpit/document-drafts/test-key",
+        json={"content_html": "<p>Org B</p>", "org_id": 99999},
+    )
+    # Org A sieht KEINEN Draft (waere das Body-org_id genutzt worden, koennte
+    # ein boeswilliger Client auf fremde Orgs schreiben).
+    r_a = client.get("/api/cockpit/document-drafts/test-key")
+    assert r_a.json()["content_html"] == ""

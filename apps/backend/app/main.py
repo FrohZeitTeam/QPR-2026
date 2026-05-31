@@ -13,8 +13,12 @@ from app.api.cases import router as cases_router
 from app.api.catalog import router as catalog_router
 from app.api.cockpit import router as cockpit_router
 from app.api.atlas_public import router as atlas_public_router
+from app.api.branding import router as branding_router
 from app.api.cockpit_atlas import router as cockpit_atlas_router
 from app.api.config import router as config_router
+from app.api.cockpit_document_drafts import router as cockpit_document_drafts_router
+from app.api.document_drafts import router as document_drafts_router
+from app.api.document_template_versions import router as document_template_versions_router
 from app.api.documents import router as documents_router
 from app.api.email_prefs import router as email_prefs_router
 from app.api.staff import router as staff_router
@@ -122,6 +126,9 @@ app.include_router(cockpit_atlas_router)
 app.include_router(atlas_public_router)
 app.include_router(config_router)
 app.include_router(documents_router)
+app.include_router(document_drafts_router)
+app.include_router(document_template_versions_router)
+app.include_router(cockpit_document_drafts_router)
 app.include_router(email_prefs_router)
 app.include_router(staff_router)
 app.include_router(events_router)
@@ -135,6 +142,7 @@ app.include_router(org_router)
 app.include_router(portfolio_router)
 app.include_router(readiness_router)
 app.include_router(seal_router)
+app.include_router(branding_router)
 
 
 @app.get("/", include_in_schema=False)
