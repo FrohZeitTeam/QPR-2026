@@ -36,14 +36,20 @@ class InferenzRunResult(BaseModel):
 class ComplianceScore(BaseModel):
     """Compliance-Score (Issue #249) — Org-Reife auf Basis Atlas-Filter + Status."""
 
-    score_prozent: int = Field(ge=0, le=100)
+    # null wenn keine bewertbare Pflicht (alle relevanten Pflichten haben neutralen
+    # Status nicht-erforderlich/klaerung-noetig) — UI rendert dann „—" statt 0%.
+    score_prozent: int | None = Field(default=None, ge=0, le=100)
     relevante_pflichten: int
     bewertbare_pflichten: int
     erfuellte_pflichten: int
     # status → count (z.B. {'erfuellt': 12, 'erforderlich': 4, 'offen': 47})
     status_verteilung: dict[str, int]
     branchen_median: int = Field(ge=0, le=100)
-    # 'median' | 'besser-als-median-um-N-prozentpunkte' | 'schlechter-als-median-um-N-prozentpunkte'
+    # Klarer Mock-Marker für die UI — Issue #262 ersetzt mit 'benchmark_db'.
+    # UI MUSS einen 'Orientierungswert'-Disclaimer rendern wenn Quelle = 'mock'.
+    branchen_median_quelle: str = "mock"
+    # 'nicht-bewertbar' | 'median' | 'besser-als-median-um-N-prozentpunkte' |
+    # 'schlechter-als-median-um-N-prozentpunkte'
     vergleich: str
 
 

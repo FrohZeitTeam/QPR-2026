@@ -116,19 +116,24 @@ def generate_calendar_for_org(
     relevante = filt.relevante_pflichten(profil)
 
     status_rows = status_repo.get_by_org(db, org_id)
+    # O(1)-Dict für status-Lookup — vermeidet O(N²) bei 200 Pflichten × 200 status_rows
+    status_by_pflicht = {s.pflicht_id: s for s in status_rows}
     naechste_by_pflicht = {
-        s.pflicht_id: s.naechste_pruefung for s in status_rows
+        pid: s.naechste_pruefung for pid, s in status_by_pflicht.items()
         if s.naechste_pruefung is not None
     }
+
+    # Vokabular-Drift: unbekannte Frequenzen einmal pro Run loggen statt silent skip
+    import logging
+    _logger = logging.getLogger(__name__)
+    unbekannte_freqs: set[str] = set()
 
     entries: list[CalendarEntry] = []
     for fp in relevante:
         pflicht = fp.pflicht
         # Status „nicht-erforderlich" wird in calendar ignoriert — entlastete
         # Pflichten haben keine Fälligkeit.
-        status_row = next(
-            (s for s in status_rows if s.pflicht_id == pflicht.id), None,
-        )
+        status_row = status_by_pflicht.get(pflicht.id)
         if status_row is not None and status_row.status == "nicht-erforderlich":
             continue
 
@@ -136,7 +141,11 @@ def generate_calendar_for_org(
         faellig_am = naechste_by_pflicht.get(pflicht.id)
         # 2) sonst Frequenz-basierte Schätzung
         if faellig_am is None:
-            faellig_am = _estimate_faelligkeit(pflicht.pflicht.frequenz, today)
+            freq = pflicht.pflicht.frequenz
+            faellig_am = _estimate_faelligkeit(freq, today)
+            # Unbekannte Frequenz (nicht im _FREQ_TO_DAYS-Map) → Vokabular-Drift!
+            if faellig_am is None and freq not in _FREQ_TO_DAYS:
+                unbekannte_freqs.add(freq)
         if faellig_am is None:
             continue  # Pflicht ohne Auto-Pfad (einmalig/kontinuierlich/etc.)
 
@@ -154,4 +163,13 @@ def generate_calendar_for_org(
             ))
 
     entries.sort(key=lambda e: (e.faellig_am, e.pflicht_id, e.mahn_typ))
+
+    if unbekannte_freqs:
+        _logger.warning(
+            "calendar_generator: %d Pflicht(en) mit unbekannter Frequenz übersprungen — "
+            "Atlas-Vokabular-Drift? Werte: %s. Bitte _FREQ_TO_DAYS in calendar_generator.py "
+            "ergänzen.",
+            len(unbekannte_freqs), sorted(unbekannte_freqs),
+        )
+
     return entries

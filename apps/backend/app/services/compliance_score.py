@@ -64,13 +64,15 @@ def _median_for_profil(branchen: list[str]) -> int:
     return _BRANCHEN_MEDIAN_DEFAULT
 
 
-def _vergleich_string(score: int, median: int) -> str:
+def _vergleich_string(score: int | None, median: int) -> str:
     """Erzeugt einen menschen-lesbaren Vergleichs-String fürs UI.
 
-    Format: 'besser-als-X-prozent' / 'schlechter-als-X-prozent' / 'median'.
-    Differenz ist ein simpler Punkt-Abstand und KEIN Perzentil-Rang — bis
-    Issue #262 reicht das für die UI-Mockup-Phase.
+    Score=None signalisiert „nicht bewertbar" (alle Pflichten neutral) — dann
+    KEIN Vergleichs-Statement, sondern ehrlicher Marker. Verhindert die UX-Falle
+    „Org pflegt Inferenz sauber → sieht 'schlechter als Median um 64 Punkte'".
     """
+    if score is None:
+        return "nicht-bewertbar"
     diff = score - median
     if diff == 0:
         return "median"
@@ -120,12 +122,13 @@ def calculate_org_score(
     bewertbare = relevante_count - neutral_count
     erfuellte = sum(verteilung.get(s, 0) for s in _ERFUELLT_STATUS)
 
+    # Score=None statt 0 wenn nichts bewertbar — vermeidet UX-Bestrafung von Orgs,
+    # die ehrlich alle Pflichten als 'nicht-erforderlich' inferiert haben.
     if bewertbare <= 0:
-        score = 0
+        score: int | None = None
     else:
-        score = int(round(erfuellte * 100 / bewertbare))
-        # Hartes Clamping auf [0,100] — Sicherheit gegen Rundungs-Surprises
-        score = max(0, min(100, score))
+        raw = int(round(erfuellte * 100 / bewertbare))
+        score = max(0, min(100, raw))
 
     median = _median_for_profil(profil.branche)
     vergleich = _vergleich_string(score, median)
@@ -137,5 +140,6 @@ def calculate_org_score(
         "erfuellte_pflichten": erfuellte,
         "status_verteilung": verteilung,
         "branchen_median": median,
+        "branchen_median_quelle": "mock",  # Issue #262 ersetzt mit echter benchmark_db
         "vergleich": vergleich,
     }
