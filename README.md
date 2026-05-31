@@ -1,55 +1,90 @@
-# QPR-2026
+# QPR-2026 → QM-Cockpit
 
-**Macht ambulante Pflege- und Betreuungsdienste fit für die neue MD-Qualitätsprüfung ab 1. Juli 2026.**
+**Vom MD-Readiness-Tool zum digitalen QM-Cockpit für ambulante Pflegedienste.**
 
-Ab dem 1. Juli 2026 gelten die neuen Qualitätsprüfungs-Richtlinien (QPR) des
-Medizinischen Dienstes für die ambulante Pflege — **Teil 1a** (ambulante
-Pflegedienste, §71 Abs.1 SGB XI) und **Teil 1b** (ambulante Betreuungsdienste,
-§71 Abs.1a SGB XI). Der Paradigmenwechsel von Dokumentationsvollständigkeit auf
-**Ergebnisqualität** (neue A/B/C/D-Bewertung) verunsichert die Branche.
+Ursprünglich: prüfungsfähig machen für die neue MD-QPR ab 1.7.2026.
+Aktuell ([ADR 0001](apps/backend/atlas/ADR-0001-PIVOT.md)): die MD-Readiness ist der **Marketing-Anker**, das Produkt selbst ist ein **Compliance-Cockpit** über den ganzen Pflege-QM-Kanon — Arbeitsschutz, Hygiene, Datenschutz, Brandschutz, Erste Hilfe, Personalqualifikation, Patientenrechte, Medizinprodukte, Auto-Pilot-Aushänge etc.
 
-QPR-2026 ist ein **B2B-Multi-Tenant-SaaS**, das Dienste prüfungsfähig macht.
+Der Atlas (221 Pflichten, 207 Master, Schema v0.2.0) wird im separaten Repo [lucasterix/qm-research](https://github.com/lucasterix/qm-research) gepflegt und als versionierter Snapshot in `apps/backend/atlas/` gespiegelt.
 
-## Module (MVP)
-
-1. **QPR-Readiness-Check** — Self-Assessment über die 5 Qualitätsbereiche,
-   Ampel-Dashboard (grün/gelb/rot), Lückenliste, Readiness-Report (PDF).
-2. **Prüfungsmappe** — Dokumente hochladen, nach Qualitätsbereich
-   strukturieren, als prüffertige ZIP-Mappe mit Deckblatt/Inhaltsverzeichnis
-   exportieren.
-3. **Ereignis-/Risikolog** — Stürze, Beschwerden, Gewalt/Vernachlässigung etc.
-   mit Maßnahmen-Tracking und Audit-Trail.
-
-## Architektur
+## Architektur (Phase 5 — QM-Cockpit-Rebuild)
 
 ```
 apps/
-├── backend/      FastAPI + SQLAlchemy 2.0 + Alembic (api → services → repositories → models/schemas)
-├── web/          Next.js (App Router, TS, Tailwind) — eingeloggtes Tool
-└── marketing/    Astro — öffentliche Landing-/Preise-/Warteliste-Seite
+├── backend/                    FastAPI + SQLAlchemy 2.0 + Alembic
+│   ├── app/atlas/              Atlas-Loader, Filter (N1), Inference (N2)
+│   ├── app/api/cockpit_atlas.py 5 Atlas-Endpunkte (Filter, Inferenz, Score, Calendar, Detail, Profil, Status)
+│   ├── app/models/org_pflicht_status.py  Status pro (Org, Pflicht) + Append-Only-History
+│   ├── app/services/profil_wizard_service.py  37-Felder-Profil-Persistierung via OrgFact
+│   ├── app/services/compliance_score.py  Score-Berechnung mit Branchen-Median-Mock
+│   ├── app/services/calendar_generator.py  Mahn-Kalender aus pflicht.frequenz
+│   └── atlas/                  qm-research-Snapshot (221 YAMLs + Profil-Vocabulary)
+├── web/                        Next.js 14 App Router + TypeScript
+│   ├── app/(app)/cockpit/atlas/  Pflichten-Dashboard
+│   ├── app/(app)/onboarding/profil/  6-Schritte-Profil-Wizard
+│   ├── components/cockpit/       PflichtenDashboard, PflichtCard, PflichtDetail, BenchmarkWidget, StatusBadge, TierBadge
+│   ├── components/onboarding/    ProfilWizard, ProfilFeld
+│   └── hooks/{useAtlasProfil, useAtlasPflichten}  GET/PUT/POST mit debounced Auto-Save
+└── marketing/                  Astro — public Landing
 infra/
-└── dev/          docker-compose (backend + postgres)
-docs/             qpr-fachgrundlagen.md (5 QB, Prüfablauf, A/B/C/D, Quellen)
+└── dev/                        docker-compose (backend + postgres)
+docs/                           Konzept, Persona-Tests, fachliche Grundlagen
 ```
 
-**Multi-Tenant:** Ein *Pflegedienst* ist ein Tenant (`organization`) mit
-mehreren Nutzern (Rollen `inhaber`, `qmb`, `pflegekraft`). Alle Daten sind
-`org_id`-scoped; Cross-Tenant-Zugriff liefert 404. Auth via JWT in
-HttpOnly-Cookies mit Refresh-Rotation + Reuse-Detection. Append-only Audit-Log
-(DB-Trigger). Patterns übernommen aus dem Schwesterprojekt *famora*.
+**Multi-Tenant:** jeder Pflegedienst = `organization`. Alle Daten `org_id`-scoped via `CurrentContext`. Auth via JWT in HttpOnly-Cookies mit Refresh-Rotation. Append-only Audit-Logs für `audit_logs` UND `org_pflicht_status_history` (DB-Trigger SQLite + Postgres).
+
+## Atlas-Integration
+
+Der Atlas lebt versioniert in einem **separaten privaten Repo** ([lucasterix/qm-research](https://github.com/lucasterix/qm-research)). Beim Boot lädt `app.atlas.load_atlas()` alle YAMLs aus `apps/backend/atlas/`, validiert gegen `pflichten/_schema.json` v0.2.0 und stellt sie in-memory bereit. Update-Workflow:
+
+```bash
+git clone git@github.com:lucasterix/qm-research.git /tmp/qm-research   # einmalig
+cd qpr-2026
+bash apps/backend/scripts/sync_atlas.sh                                # Pflichten + Vocabulary spiegeln
+pytest tests/atlas/                                                    # Integration verifizieren
+git commit + push                                                      # Snapshot ist Repo-Inhalt
+```
+
+`/health` zeigt `atlas: {loaded, version, pflichten_count, master_pflichten, snapshot_date, schema_version}` — Boot-Status sofort sichtbar.
+
+## Atlas-Endpunkte (alle unter `/api/cockpit/atlas/`)
+
+| Endpoint | Inhalt |
+|---|---|
+| `GET /relevante-pflichten` | N1-Filter-Output: gefilterte Pflichten + Status |
+| `POST /inferenz-run` | N2-Inferenz: schreibt status_vorschläge via bulk_upsert, respektiert User-Overrides |
+| `GET /score` | Compliance-Score + Branchen-Median (Mock-Marker) + Vergleich-String |
+| `GET /calendar?horizon_days=180` | Auto-generierter Mahn-Kalender aus `pflicht.frequenz` |
+| `GET /pflicht/{id}` | Detail-View: Quelle, Cross-Refs (resolved), Sanktion, Verantwortlich, Frequenz, Nachweis, Recherche-Notiz |
+| `GET /profil` | aktuelles Org-Profil + Liste geantworteter Felder |
+| `PUT /profil` | Profil-Update (atomar, Audit-Log, 37 Felder via Pfad-Notation) |
+| `POST /status` | User-Override mit grund + History-Eintrag |
+| `GET /status/{id}/history` | Override-Historie mit user-email |
+
+Alle Endpunkte: `require_role(inhaber|qmb)`, **org_id immer aus Session** (nie aus Body/Query), 503 bei nicht geladenem Atlas.
+
+## Onboarding-Modell 2.0 ([ADR 0004](apps/backend/atlas/ADR-0004-ONBOARDING.md))
+
+| Schicht | Inhalt |
+|---|---|
+| **1. Profil-First** | 37-Felder-Wizard aus `scope/profil-vocabulary.yaml`, debounced Auto-Save |
+| **2. Inferenz-Engine** | `pflicht.inferenz`-Regeln liefern `status_vorschlag` mit Begründung |
+| **3. Drip-Default** | Tag 1: nur Tier-A, Tag 7: + Tier-B (localStorage onboarding_started_at) |
+| **4. Override jederzeit** | „Alles zeigen"-Toggle + Pin pro Pflicht + Status-Override-Form |
+| **5. Audit-Trail** | Jeder Override → `org_pflicht_status_history` mit `alt_status`, `neu_status`, `geaendert_durch`, `grund` |
+
+**Grundprinzip:** Inferenz ist Empfehlung, nie harter Status. Nichts ist gesperrt, nichts wird bevormundet.
 
 ## Status
 
-| Komponente | Stand |
-|---|---|
-| Backend (FastAPI) | ✅ 3 Module + Katalog/Readiness, **114 Tests grün** |
-| Checklisten-Katalog | ✅ Teil 1a (5 QB) + Teil 1b (4 QB), versioniert, geseedet |
-| Web-App (Next.js) | ✅ Auth/Onboarding, Dashboard, Readiness-Wizard, Mappe, Ereignislog |
-| Marketing (Astro) | ✅ 9 Seiten |
-| Infra (Docker) | ✅ dev-compose |
-| KI-Module (Konzept-Generator, Fachgespräch-Simulator) | ⏳ später (nur im Datenmodell vorgesehen) |
+**Backend Phase 5 Foundation:** ✅ Issues #245-#250 (Atlas-Snapshot, Status-Modell, N1/N2 APIs, Score, Calendar)
+**Frontend Phase 5 Cockpit:** ✅ Issues #251-#262 (Profil-Wizard, Pflichten-Dashboard, Detail-Drawer, Drip, Override, Benchmark-Widget)
+**Tests:** 130+ im Atlas-Sprint, Frontend tsc clean
+**Atlas-Snapshot:** v0.2.0, 221 YAMLs, 207 Master + 14 Aliase, Pin auf [qm-research@48a1e39](https://github.com/lucasterix/qm-research/commit/48a1e39)
 
-## Setup (lokal)
+Restliche Roadmap-Issues siehe **[Epic #280](https://github.com/FrohZeitTeam/QPR-2026/issues/280)**.
+
+## Setup
 
 ### Backend
 ```bash
@@ -57,9 +92,11 @@ cd apps/backend
 uv venv --python 3.12 .venv && source .venv/bin/activate
 uv pip install -r requirements.txt
 alembic upgrade head
-python -m seed.seed_checklists        # lädt die QPR-Kataloge (Teil 1a + 1b)
-uvicorn app.main:app --reload         # http://localhost:8000/docs
-pytest -q                             # 114 Tests
+python -m seed.seed_checklists                        # QPR-Kataloge (Teil 1a + 1b)
+bash scripts/sync_atlas.sh                            # Atlas-Snapshot aktualisieren (optional)
+uvicorn app.main:app --reload                         # http://localhost:8000/docs
+pytest -q                                              # alle Tests
+pytest -q tests/atlas/ tests/test_cockpit_atlas*.py   # nur Atlas-Sprint
 ```
 
 ### Web-App
@@ -76,8 +113,12 @@ cd apps/marketing && npm install && npm run dev
 
 ### Alles per Docker (Backend + Postgres)
 ```bash
-cd infra/dev && docker compose up    # Backend auf :8000, Migration + Seed automatisch
+cd infra/dev && docker compose up                       # Backend :8000, Migration + Seed automatisch
 ```
+
+## Deployment
+
+`feat/qpr-mvp`-Branch löst GitHub Actions deploy.yml aus → Hetzner-VM mit `docker compose pull/up`. `/health` zeigt deployed Atlas-Version. Atlas-Validierung läuft als separater Workflow `atlas-sync.yml` bei jedem `apps/backend/atlas/`-Push.
 
 ## Lizenz
 
