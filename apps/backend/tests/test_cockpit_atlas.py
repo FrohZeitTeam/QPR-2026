@@ -1,0 +1,219 @@
+"""Tests für die Atlas-Cockpit-Endpunkte (Issues #247 + #248).
+
+Voraussetzung: apps/backend/atlas/ ist vorhanden (echter qm-research-Snapshot).
+Wenn der Atlas-Mount fehlt, werden die End-to-End-Tests übersprungen, die
+503-Tests laufen aber immer (sie patchen app.state.atlas_repo explizit auf None).
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from app.models.organization import Organization
+from app.models.user import User
+from app.repositories import org_pflicht_status_repository as status_repo
+
+
+ATLAS_PATH = Path(__file__).resolve().parent.parent / "atlas"
+requires_atlas = pytest.mark.skipif(
+    not (ATLAS_PATH / "pflichten" / "_schema.json").exists(),
+    reason="Atlas-Snapshot fehlt unter apps/backend/atlas/",
+)
+
+
+# ─── Hilfen ──────────────────────────────────────────────────────────────────
+
+def _org_user_ids(db, onboarded_org):
+    user = db.query(User).filter(User.email == onboarded_org["email"]).one()
+    org = db.query(Organization).filter(Organization.id == user.org_id).one()
+    return org.id, user.id
+
+
+def _ensure_atlas_loaded(client):
+    """Forciert den Boot-Hook explizit (TestClient ruft startup einmal beim
+    Context-Enter; wir setzen hier sicher den Repo)."""
+    from app.atlas import load_atlas
+    if getattr(client.app.state, "atlas_repo", None) is None:
+        try:
+            client.app.state.atlas_repo = load_atlas(strict=False)
+        except Exception:
+            client.app.state.atlas_repo = None
+
+
+def _force_atlas_none(client):
+    client.app.state.atlas_repo = None
+
+
+# ─── GET /relevante-pflichten ────────────────────────────────────────────────
+
+class TestGetRelevantePflichten:
+    @requires_atlas
+    def test_liefert_mindestens_eine_pflicht_für_onboarded_org(
+        self, client, onboarded_org
+    ):
+        _ensure_atlas_loaded(client)
+        r = client.get("/api/cockpit/atlas/relevante-pflichten")
+        assert r.status_code == 200, r.text
+        data = r.json()
+        assert isinstance(data, list)
+        assert len(data) >= 1
+        # Schema-Form prüfen
+        first = data[0]
+        assert "id" in first and "titel" in first and "kategorie" in first
+        # Status sollte noch None sein (Inferenz wurde nicht getriggert)
+        assert first.get("status") is None
+
+    def test_503_wenn_atlas_repo_none(self, client, onboarded_org):
+        _force_atlas_none(client)
+        r = client.get("/api/cockpit/atlas/relevante-pflichten")
+        assert r.status_code == 503
+        assert "Atlas" in r.json()["detail"]
+
+    @requires_atlas
+    def test_zeigt_status_aus_db_nach_inferenz_run(
+        self, client, db_session, onboarded_org
+    ):
+        _ensure_atlas_loaded(client)
+        # Inferenz triggern
+        post = client.post("/api/cockpit/atlas/inferenz-run")
+        assert post.status_code == 200, post.text
+        # Dann lesen — mindestens eine Pflicht hat jetzt einen Status
+        r = client.get("/api/cockpit/atlas/relevante-pflichten")
+        assert r.status_code == 200
+        with_status = [p for p in r.json() if p.get("status")]
+        assert len(with_status) >= 1
+        # status_quelle wurde gesetzt
+        assert any(p.get("status_quelle") == "inferenz" for p in with_status)
+
+
+# ─── POST /inferenz-run ──────────────────────────────────────────────────────
+
+class TestPostInferenzRun:
+    @requires_atlas
+    def test_leerer_body_und_schreibt_status_in_db(
+        self, client, db_session, onboarded_org
+    ):
+        _ensure_atlas_loaded(client)
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+
+        r = client.post("/api/cockpit/atlas/inferenz-run")
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert body["count_evaluated"] >= 1
+        assert body["count_upserted"] >= 1
+        assert body["count_overrides_geschuetzt"] == 0  # noch keine Overrides
+
+        # DB-Verifikation
+        db_session.expire_all()
+        rows = status_repo.get_by_org(db_session, org_id)
+        assert len(rows) >= 1
+        assert all(s.status_quelle == "inferenz" for s in rows)
+
+    @requires_atlas
+    def test_bestehender_user_override_bleibt_erhalten(
+        self, client, db_session, onboarded_org
+    ):
+        _ensure_atlas_loaded(client)
+        org_id, user_id = _org_user_ids(db_session, onboarded_org)
+
+        # Erst initiale Inferenz, damit wir eine echte Pflicht-ID kennen
+        r1 = client.post("/api/cockpit/atlas/inferenz-run")
+        assert r1.status_code == 200
+
+        db_session.expire_all()
+        rows = status_repo.get_by_org(db_session, org_id)
+        assert rows, "Initialer Inferenz-Lauf hat nichts geschrieben"
+
+        # Eine Pflicht per Override fixieren
+        target_id = rows[0].pflicht_id
+        status_repo.override(
+            db_session,
+            org_id=org_id,
+            pflicht_id=target_id,
+            status="nicht-erforderlich",
+            user_id=user_id,
+            grund="Test-Override",
+        )
+        db_session.commit()
+
+        # Zweiter Inferenz-Lauf — darf den Override nicht überschreiben
+        r2 = client.post("/api/cockpit/atlas/inferenz-run")
+        assert r2.status_code == 200
+        body = r2.json()
+        assert body["count_overrides_geschuetzt"] >= 1
+
+        db_session.expire_all()
+        protected = status_repo.get(db_session, org_id, target_id)
+        assert protected.status == "nicht-erforderlich"
+        assert protected.status_quelle == "manuell"
+        assert protected.ueberschrieben_durch == user_id
+
+    def test_503_wenn_atlas_repo_none(self, client, onboarded_org):
+        _force_atlas_none(client)
+        r = client.post("/api/cockpit/atlas/inferenz-run")
+        assert r.status_code == 503
+
+
+# ─── Tenant-Isolation ────────────────────────────────────────────────────────
+
+class TestTenantIsolation:
+    @requires_atlas
+    def test_zweite_org_sieht_nur_eigene_status(
+        self, client, db_session, onboarded_org, second_org_client
+    ):
+        """Org A triggert Inferenz, Org B macht das auch — beide sehen
+        AUSSCHLIESSLICH ihre eigenen Status. Kein Cross-Tenant-Leak.
+        """
+        _ensure_atlas_loaded(client)
+        _ensure_atlas_loaded(second_org_client)
+
+        # Org A: Inferenz
+        ra = client.post("/api/cockpit/atlas/inferenz-run")
+        assert ra.status_code == 200
+
+        # Org A overrided eine Pflicht auf "nicht-erforderlich" — soll
+        # bei Org B NICHT auftauchen
+        org_a_id = client.post("/api/me").json() if False else None
+        # Stattdessen direkt über DB einen distinkten Marker setzen:
+        org_a_id, user_a_id = _org_user_ids(db_session, onboarded_org)
+        rows_a = status_repo.get_by_org(db_session, org_a_id)
+        assert rows_a, "Org A hat nach Inferenz keinen Status — Test-Setup defekt"
+        target = rows_a[0].pflicht_id
+        status_repo.override(
+            db_session, org_id=org_a_id, pflicht_id=target,
+            status="nicht-erforderlich", user_id=user_a_id, grund="A-only",
+        )
+        db_session.commit()
+
+        # Org B liest — die Pflicht darf nicht den A-Override sehen
+        rb = second_org_client.get("/api/cockpit/atlas/relevante-pflichten")
+        assert rb.status_code == 200
+        b_view = {p["id"]: p for p in rb.json()}
+        if target in b_view:
+            # Org B kennt die Pflicht zwar (kommt aus Atlas), aber NICHT mit
+            # A's Override-Status — entweder None oder eigener Status.
+            assert b_view[target]["status"] != "nicht-erforderlich" or \
+                   b_view[target]["status_quelle"] != "manuell"
+
+        # Org B macht eigene Inferenz
+        rb2 = second_org_client.post("/api/cockpit/atlas/inferenz-run")
+        assert rb2.status_code == 200
+
+        # DB-Check: A's Override unverändert
+        db_session.expire_all()
+        a_after = status_repo.get(db_session, org_a_id, target)
+        assert a_after.status == "nicht-erforderlich"
+        assert a_after.ueberschrieben_durch == user_a_id
+
+        # Und Org B hat KEINE Status mit user_a_id als ueberschrieben_durch
+        org_b = db_session.query(Organization).filter(
+            Organization.id != org_a_id
+        ).first()
+        assert org_b is not None
+        b_rows = status_repo.get_by_org(db_session, org_b.id)
+        # Beide Orgs haben jetzt Status — sie überlappen in pflicht_id (Atlas
+        # ist gemeinsam), aber jeder Status-Eintrag ist org-spezifisch.
+        b_org_ids = {s.org_id for s in b_rows}
+        assert b_org_ids == {org_b.id}, \
+            f"Cross-Tenant-Leak: Org-B-Query liefert Status für Orgs {b_org_ids}"

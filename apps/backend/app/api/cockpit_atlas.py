@@ -1,0 +1,142 @@
+"""Atlas-Cockpit-Endpunkte (Issues #247 + #248).
+
+GET  /api/cockpit/atlas/relevante-pflichten — N1-Filter-Output für die aktive Org
+POST /api/cockpit/atlas/inferenz-run        — Triggert N2-Engine und schreibt Status
+
+Beide Endpunkte sind strikt org-scoped: die org_id stammt IMMER aus dem
+CurrentContext (Cookie-Session), NIE aus Body/Query. Damit kein Cross-Tenant-Leak.
+"""
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from sqlalchemy.orm import Session
+
+from app.atlas import AtlasFilter, InferenceEngine
+from app.core.auth import CurrentContext, require_role
+from app.db.session import get_db
+from app.repositories import org_pflicht_status_repository as status_repo
+from app.schemas.cockpit_atlas import InferenzRunResult, PflichtMitStatus
+from app.services.org_profil_builder import build_org_profil_from_db
+
+router = APIRouter(prefix="/api/cockpit/atlas", tags=["cockpit-atlas"])
+
+# Wer darf den Atlas sehen / Inferenz triggern?
+# Heute: Inhaber + QMB. PDL/MA bekommen das nicht (Verantwortlich-Verteilung
+# kommt erst über Aufgaben-Routing, nicht über Listen-Sichtbarkeit).
+_ATLAS_READ_ROLES = ("inhaber", "qmb")
+_ATLAS_WRITE_ROLES = ("inhaber", "qmb")
+
+
+def _get_atlas_repo(request: Request):
+    """Holt app.state.atlas_repo oder wirft 503."""
+    repo = getattr(request.app.state, "atlas_repo", None)
+    if repo is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Atlas wird noch geladen oder ist nicht konfiguriert",
+        )
+    return repo
+
+
+@router.get("/relevante-pflichten", response_model=list[PflichtMitStatus])
+def get_relevante_pflichten(
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_READ_ROLES)),
+    db: Session = Depends(get_db),
+) -> list[PflichtMitStatus]:
+    """Liefert die Liste der für die aktive Org relevanten Pflichten (N1-Filter)
+    inkl. bereits in der DB gespeicherter Status (falls Inferenz schon lief)."""
+    atlas_repo = _get_atlas_repo(request)
+
+    profil = build_org_profil_from_db(db, ctx.org_id)
+    filt = AtlasFilter(atlas_repo)
+    relevante = filt.relevante_pflichten(profil)
+
+    # Bereits gespeicherte Status für DIESE Org laden (Lookup-Tabelle)
+    status_rows = status_repo.get_by_org(db, ctx.org_id)
+    status_by_pflicht = {s.pflicht_id: s for s in status_rows}
+
+    out: list[PflichtMitStatus] = []
+    for fp in relevante:
+        s = status_by_pflicht.get(fp.pflicht.id)
+        out.append(PflichtMitStatus(
+            id=fp.pflicht.id,
+            titel=fp.pflicht.titel,
+            kategorie=fp.pflicht.kategorie,
+            status=s.status if s is not None else None,
+            status_quelle=s.status_quelle if s is not None else None,
+            naechste_pruefung=s.naechste_pruefung if s is not None else None,
+            profil_unvollstaendig=fp.profil_unvollstaendig,
+        ))
+    return out
+
+
+@router.post("/inferenz-run", response_model=InferenzRunResult)
+def post_inferenz_run(
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_WRITE_ROLES)),
+    db: Session = Depends(get_db),
+) -> InferenzRunResult:
+    """Triggert die Inferenz-Engine (N2) für die aktive Org.
+
+    Schreibt Status-Vorschläge in org_pflicht_status via bulk_upsert. Bestehende
+    User-Overrides bleiben unangetastet (ADR 0004 Grundprinzip 2).
+    """
+    atlas_repo = _get_atlas_repo(request)
+
+    profil = build_org_profil_from_db(db, ctx.org_id)
+    filt = AtlasFilter(atlas_repo)
+    engine = InferenceEngine()
+
+    relevante = filt.relevante_pflichten(profil)
+
+    # Pre-Count vorhandener Overrides — damit wir wissen wie viele geschützt wurden.
+    pre_status = {s.pflicht_id: s for s in status_repo.get_by_org(db, ctx.org_id)}
+
+    items: list[dict] = []
+    klaerung_noetig = 0
+    count_evaluated = 0
+    for fp in relevante:
+        result = engine.evaluate(fp.pflicht, profil)
+        if result is None:
+            # Pflicht hat keine Inferenz oder keine Regel matchte → kein Schreiben,
+            # damit erscheint die Pflicht in der GET-Liste ohne status (= UI „neu").
+            continue
+        count_evaluated += 1
+        status_value = result.status_vorschlag.value
+        if status_value == "klaerung-noetig" or result.profil_unvollstaendig:
+            klaerung_noetig += 1
+        items.append({
+            "pflicht_id": fp.pflicht.id,
+            "status": status_value,
+        })
+
+    # Pflicht-IDs, die einen Override hatten UND in den Inferenz-Vorschlägen vorkamen
+    inferenz_ids = {it["pflicht_id"] for it in items}
+    overrides_geschuetzt = sum(
+        1
+        for pid, s in pre_status.items()
+        if pid in inferenz_ids and s.ueberschrieben_durch is not None
+    )
+
+    rows = status_repo.bulk_upsert(
+        db,
+        org_id=ctx.org_id,
+        items=items,
+        status_quelle="inferenz",
+        geaendert_durch=ctx.user.id,
+        grund="Atlas-Inferenz-Lauf",
+    )
+    db.commit()
+
+    # count_upserted: tatsächlich (neu oder upgedatet) durchgeschriebene Rows
+    # (= Anzahl items minus geschützte Overrides — bulk_upsert returnt für
+    # geschützte Overrides die bestehende Row ohne Änderung)
+    count_upserted = len(rows) - overrides_geschuetzt
+
+    return InferenzRunResult(
+        count_evaluated=count_evaluated,
+        count_upserted=count_upserted,
+        count_overrides_geschuetzt=overrides_geschuetzt,
+        count_klaerung_noetig=klaerung_noetig,
+    )
