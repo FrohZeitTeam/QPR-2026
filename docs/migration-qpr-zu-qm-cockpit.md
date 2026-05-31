@@ -77,6 +77,9 @@ die heuristische Ableitung (Architektur §3.3, ADR 0004).
 
 - **Neue Alembic-Migration**: `00XX_atlas_profile_backfill.py` (Data-Migration,
   keine DDL).
+  > TODO (Issue #281): Platzhalter `00XX` ist noch nicht durch die finale
+  > Revision-Nummer ersetzt — wird beim Mergen der Migration mit
+  > `alembic revision`-Output befuellt. Bis dahin keinen produktiven Run starten.
 - Wiederverwendbarer Service: `app/services/atlas_profile_backfill.py` mit
   `backfill_org(org_id: int, db: Session) -> int` (return: #facts geschrieben).
 - Aufrufbar auch ad-hoc nach **neuer Onboarding-Profil-Wizard-Submission**

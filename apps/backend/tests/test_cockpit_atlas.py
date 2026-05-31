@@ -286,3 +286,90 @@ class TestNurMdFilter:
             {p["id"] for p in ohne.json()}
             == {p["id"] for p in explizit_false.json()}
         )
+
+    @requires_atlas
+    def test_md_filter_haelt_dem_atlas_status_stand(
+        self, client, onboarded_org, monkeypatch
+    ):
+        """Issue #279 polish: zwei Atlas-Edge-Cases duerfen NICHT im
+        nur_md=true-Pool landen.
+
+        1) Pflicht mit md_qpr_aspekt-Dict, aber leerer betrifft-Liste
+           — Pruefteil-only ohne echten MD-Pruefpunkt.
+        2) Pflicht mit md_qpr_aspekt-Dict OHNE betrifft-Key
+           — Hinweis-Metadaten ohne Pruefpunkt-Mapping.
+
+        Wir patchen die FilteredPflicht-Liste, damit das Verhalten
+        unabhaengig vom konkreten Atlas-Snapshot reproduzierbar ist.
+        """
+        _ensure_atlas_loaded(client)
+
+        from app.atlas.filter import FilteredPflicht
+        from app.atlas.models import Pflicht
+        from app.api import cockpit_atlas as cockpit_atlas_module
+
+        atlas_repo = client.app.state.atlas_repo
+        assert atlas_repo is not None, "Atlas-Setup defekt"
+
+        # Echte Master-Pflichten aus dem Atlas leihen — wir manipulieren nur
+        # das md_qpr_aspekt-Extra-Feld via model_copy, damit Geltungsbereich,
+        # Quelle etc. valide bleiben und der Endpoint nicht an Pydantic crasht.
+        masters = atlas_repo.master_pflichten
+        assert len(masters) >= 3, "Atlas hat zu wenig Pflichten fuer den Test"
+
+        def _with_extras(base: Pflicht, extras: dict) -> Pflicht:
+            """Klont eine Pflicht und setzt model_extra deterministisch."""
+            copy = base.model_copy(deep=True)
+            # __pydantic_extra__ ist das Backing-Dict hinter model_extra,
+            # wenn model_config(extra='allow') aktiv ist.
+            object.__setattr__(copy, "__pydantic_extra__", extras)
+            return copy
+
+        # Case 1: md_qpr_aspekt vorhanden, aber betrifft = [] (leere Liste).
+        leere_betrifft = _with_extras(
+            masters[0],
+            {"md_qpr_aspekt": {"betrifft": [], "pruefteil": "TI-1"}},
+        )
+        # Case 2: md_qpr_aspekt vorhanden, KEIN betrifft-Key.
+        kein_betrifft_key = _with_extras(
+            masters[1],
+            {"md_qpr_aspekt": {"pruefteil": "TI-2"}},
+        )
+        # Sanity-Anchor: eine Pflicht, die DEFINITIV im md-Pool landen muss.
+        positiv = _with_extras(
+            masters[2],
+            {"md_qpr_aspekt": {"betrifft": ["P5.1"], "pruefteil": "TI-3"}},
+        )
+
+        fake_pool = [
+            FilteredPflicht(leere_betrifft),
+            FilteredPflicht(kein_betrifft_key),
+            FilteredPflicht(positiv),
+        ]
+
+        class _StubFilter:
+            def __init__(self, repo):
+                self.repo = repo
+
+            def relevante_pflichten(self, _profil):
+                return fake_pool
+
+        monkeypatch.setattr(cockpit_atlas_module, "AtlasFilter", _StubFilter)
+
+        r = client.get("/api/cockpit/atlas/relevante-pflichten?nur_md=true")
+        assert r.status_code == 200, r.text
+        ids = {p["id"] for p in r.json()}
+
+        assert leere_betrifft.id not in ids, (
+            "Pflicht mit leerer md_qpr_aspekt.betrifft-Liste darf NICHT im "
+            "nur_md=true-Pool sein — sie hat keinen echten MD-Pruefpunkt."
+        )
+        assert kein_betrifft_key.id not in ids, (
+            "Pflicht mit md_qpr_aspekt OHNE betrifft-Key darf NICHT im "
+            "nur_md=true-Pool sein — Hinweis-Metadaten reichen nicht."
+        )
+        # Positiv-Anker: zeigt dass der Filter ueberhaupt etwas durchlaesst,
+        # sonst koennte der Test wahr sein, weil der Pool leer ist.
+        assert positiv.id in ids, (
+            "Stub-Setup defekt — Positiv-Pflicht muesste im md-Pool sein"
+        )

@@ -41,10 +41,11 @@ class KillerKitItem(BaseModel):
 
 # ─── Cache (lazy, beim ersten Aufruf) ─────────────────────────────────────────
 
-# Modul-Level-Cache. Wird beim ersten Request beim "atlas_repo"-Objekt
-# zwischengespeichert (id-basiert) — bei Atlas-Reload (Tests, Boot-Cycle)
-# wird neu berechnet.
-_CACHE: dict[int, list[KillerKitItem]] = {}
+# Modul-Level-Cache mit GENAU EINEM Eintrag. Key = id(atlas_repo) — wenn das
+# Repo wechselt (Tests, Boot-Cycle), wird der alte Eintrag verworfen statt
+# zusaetzlich gespeichert. Das verhindert einen langsamen Memory-Leak ueber
+# wiederholte Test-Setups oder Atlas-Reloads in derselben Worker-Lifetime.
+_CACHE: dict[str, Any] = {"repo_id": None, "items": None}
 
 
 # ─── Sortier-Hilfen ───────────────────────────────────────────────────────────
@@ -194,8 +195,9 @@ def get_killer_kit(request: Request) -> list[KillerKitItem]:
         )
 
     cache_key = id(atlas_repo)
-    cached = _CACHE.get(cache_key)
-    if cached is None:
-        cached = _build_killer_kit(atlas_repo)
-        _CACHE[cache_key] = cached
-    return cached
+    if _CACHE.get("repo_id") != cache_key:
+        # Repo hat gewechselt (oder Cache ist leer / wurde geclearted) —
+        # neu berechnen und den alten Eintrag ueberschreiben statt anhaengen.
+        _CACHE["items"] = _build_killer_kit(atlas_repo)
+        _CACHE["repo_id"] = cache_key
+    return _CACHE["items"]

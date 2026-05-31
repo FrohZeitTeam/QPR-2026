@@ -4,7 +4,8 @@
 //
 // Props:
 //  - id (optional): Eindeutiger Suffix, falls mehrere Countdowns auf einer Seite stehen.
-//  - target (optional): ISO-Datum als String. Default: 2026-07-01T00:00:00.
+//  - target (optional): ISO-Datum als String. Default: 2026-06-30T22:00:00Z
+//    (= 1.7.2026 00:00 Europe/Berlin in CEST/UTC+2).
 //
 // Verwendet die globalen Petrol-CSS-Variablen aus styles/global.css.
 
@@ -13,7 +14,11 @@ interface Props {
   target?: string;
 }
 
-const { id = "md", target = "2026-07-01T00:00:00" } = Astro.props;
+// UTC-Suffix ist Pflicht: ohne 'Z' interpretiert new Date(...) den String je
+// nach Browser-Locale als Local-Time — Besucher in anderen Zeitzonen saehen
+// einen anderen Countdown. Wir fixieren den Stichtag auf 1.7.2026 00:00
+// Europe/Berlin (= 30.6.2026 22:00 UTC, da Sommerzeit).
+const { id = "md", target = "2026-06-30T22:00:00Z" } = Astro.props;
 
 const daysId = `cd-${id}-days`;
 const hoursId = `cd-${id}-hours`;
@@ -99,7 +104,8 @@ const unitsId = `cd-${id}-units`;
       return String(n).padStart(2, '0');
     }
     document.querySelectorAll<HTMLElement>('.md-countdown').forEach((root) => {
-      const targetStr = root.dataset.target || '2026-07-01T00:00:00';
+      // Fallback in UTC, gleicher Wert wie der Astro-Prop-Default oben.
+      const targetStr = root.dataset.target || '2026-06-30T22:00:00Z';
       const target = new Date(targetStr);
       const unitsId = root.dataset.unitsId || '';
       const daysId = root.dataset.daysId || '';
