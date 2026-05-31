@@ -18,6 +18,7 @@ from app.api.cockpit_atlas import router as cockpit_atlas_router
 from app.api.config import router as config_router
 from app.api.cockpit_document_drafts import router as cockpit_document_drafts_router
 from app.api.document_drafts import router as document_drafts_router
+from app.api.document_template_slots import router as document_template_slots_router
 from app.api.document_template_versions import router as document_template_versions_router
 from app.api.documents import router as documents_router
 from app.api.email_prefs import router as email_prefs_router
@@ -127,6 +128,7 @@ app.include_router(atlas_public_router)
 app.include_router(config_router)
 app.include_router(documents_router)
 app.include_router(document_drafts_router)
+app.include_router(document_template_slots_router)
 app.include_router(document_template_versions_router)
 app.include_router(cockpit_document_drafts_router)
 app.include_router(email_prefs_router)
