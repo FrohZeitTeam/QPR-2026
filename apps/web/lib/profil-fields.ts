@@ -20,6 +20,12 @@ export interface ProfilFeldDef {
   ui_hilfe?: string;
   /** Wizard-Schritt 1..6. */
   schritt: 1 | 2 | 3 | 4 | 5 | 6;
+  /**
+   * Express-Modus (Issue #256): Felder mit express:true werden im Express-
+   * Wizard für die Morgen-Pruefung gezeigt — kleinster Satz an Stammdaten,
+   * der die Inferenz fuer Tier-A-Sanktionspflichten ausreichend praezisiert.
+   */
+  express?: boolean;
 }
 
 // ─── Schritt 1: Org-Basis ──────────────────────────────────────────────────
@@ -49,17 +55,17 @@ const LEISTUNGEN = [
 export const PROFIL_FIELDS: readonly ProfilFeldDef[] = [
   // Schritt 1: Org-Basis (Rechtsform / Bundesland / Größe)
   {
-    feld_pfad: "rechtsform", typ: "enum", werte: RECHTSFORMEN, schritt: 1,
+    feld_pfad: "rechtsform", typ: "enum", werte: RECHTSFORMEN, schritt: 1, express: true,
     ui_label: "Rechtsform Ihres Pflegedienstes",
     ui_hilfe: "Bei Trägerverbund: die Rechtsform der einzelnen Standort-Gesellschaft, nicht des Trägers",
   },
   {
-    feld_pfad: "bundesland", typ: "enum_array", werte: BUNDESLAENDER, schritt: 1,
+    feld_pfad: "bundesland", typ: "enum_array", werte: BUNDESLAENDER, schritt: 1, express: true,
     ui_label: "In welchen Bundesländern haben Sie Standorte?",
     ui_hilfe: "Bei Trägerverbund alle Bundesländer angeben — Landesheim-, Brandschutz- und Hygiene-Verordnungen variieren",
   },
   {
-    feld_pfad: "groesse.min_beschaeftigte", typ: "int", schritt: 1,
+    feld_pfad: "groesse.min_beschaeftigte", typ: "int", schritt: 1, express: true,
     ui_label: "Anzahl Beschäftigte gesamt",
     ui_hilfe: "Inkl. Honorarkräfte, Azubis, Minijobber, Praktikanten. Diese Zahl entscheidet z.B. ob Sicherheitsbeauftragte:r (ab 21) oder DSB (ab 20) Pflicht sind.",
   },
@@ -76,19 +82,19 @@ export const PROFIL_FIELDS: readonly ProfilFeldDef[] = [
 
   // Schritt 2: Leistungs-Mix
   {
-    feld_pfad: "branche", typ: "enum_array", werte: BRANCHEN, schritt: 2,
+    feld_pfad: "branche", typ: "enum_array", werte: BRANCHEN, schritt: 2, express: true,
     ui_label: "Welche Leistungs-Settings bieten Sie an?",
     ui_hilfe: "Mehrfachauswahl möglich — Dienst kann z.B. ambulante Pflege + Tagespflege parallel betreiben",
   },
   {
-    feld_pfad: "leistung", typ: "enum_array", werte: LEISTUNGEN, schritt: 2,
+    feld_pfad: "leistung", typ: "enum_array", werte: LEISTUNGEN, schritt: 2, express: true,
     ui_label: "Welche Leistungen rechnen Sie ab?",
     ui_hilfe: "Mehrfachauswahl. Bestimmt Abrechnungs-, Versorgungsvertrags- und QM-Pflichten.",
   },
 
   // Schritt 3: Betrieblich (BtM / MP / Kfz / Software)
   {
-    feld_pfad: "org.btm_behandlung", typ: "bool", schritt: 3,
+    feld_pfad: "org.btm_behandlung", typ: "bool", schritt: 3, express: true,
     ui_label: "Versorgen Sie Patient:innen mit Betäubungsmitteln (BtM)?",
     ui_hilfe: "z.B. Morphin-Pumpe, Fentanyl-Pflaster — auch wenn das BtM beim Klienten bleibt",
   },
@@ -197,7 +203,7 @@ export const PROFIL_FIELDS: readonly ProfilFeldDef[] = [
     ui_hilfe: "z.B. offene Tuberkulose. Triggert ArbMedVV Pflichtvorsorge (sonst nur Angebotsvorsorge)",
   },
   {
-    feld_pfad: "org.alleinarbeit", typ: "bool", schritt: 5,
+    feld_pfad: "org.alleinarbeit", typ: "bool", schritt: 5, express: true,
     ui_label: "Arbeiten Pflegekräfte alleine im Hausbesuch (kein 2-Personen-Standard)?",
     ui_hilfe: "Branchen-Default ja — triggert DGUV-Alleinarbeit-Maßnahmen",
   },
@@ -237,3 +243,12 @@ export const SCHRITT_TITEL: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
 export function fieldsForSchritt(schritt: 1 | 2 | 3 | 4 | 5 | 6): ProfilFeldDef[] {
   return PROFIL_FIELDS.filter((f) => f.schritt === schritt);
 }
+
+/**
+ * Express-Modus (Issue #256): kleinster Satz Profil-Felder fuer die
+ * Morgen-Pruefung — Inhaber soll in 5 Minuten genug Stammdaten setzen,
+ * damit die Atlas-Inferenz Tier-A-Sanktionspflichten korrekt aufschluesselt.
+ */
+export const EXPRESS_FIELDS: readonly ProfilFeldDef[] = PROFIL_FIELDS.filter(
+  (f) => f.express === true,
+);

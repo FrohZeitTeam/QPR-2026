@@ -165,6 +165,21 @@ export interface ComplianceScore {
   vergleich: string;
 }
 
+/**
+ * Issue #256: Bulk-Override-Item fuer den Express-Modus. Ein Result-Eintrag
+ * pro Pflicht — Erfolge tragen `ok:true` + den frischen PflichtMitStatus,
+ * Fehler tragen `ok:false` + extrahierten Detail-String fuer die UI.
+ */
+export interface BulkOverrideItem {
+  pflicht_id: string;
+  status: PflichtStatus;
+  grund?: string;
+}
+
+export type BulkOverrideResult =
+  | { ok: true; pflicht_id: string; pflicht: PflichtMitStatus }
+  | { ok: false; pflicht_id: string; error: string };
+
 interface UseAtlasPflichtenResult {
   pflichten: PflichtMitStatus[] | null;
   isLoading: boolean;
@@ -175,6 +190,12 @@ interface UseAtlasPflichtenResult {
     status: PflichtStatus,
     grund?: string,
   ) => Promise<PflichtMitStatus>;
+  /**
+   * Issue #256 — Express-Bulk-Bestaetigung. Parallele POST /status Calls
+   * via Promise.allSettled, damit ein einzelner Fehler den Rest NICHT
+   * killt. UI rendert die ok:false-Items separat.
+   */
+  bulkOverride: (items: BulkOverrideItem[]) => Promise<BulkOverrideResult[]>;
   loadHistory: (pflicht_id: string) => Promise<StatusHistoryEntry[]>;
   loadDetail: (pflicht_id: string) => Promise<PflichtDetail>;
   // Issue #262 — null wenn noch nie geladen oder Fehler beim Score-Fetch.
@@ -255,6 +276,49 @@ export function useAtlasPflichten(): UseAtlasPflichtenResult {
     [loadScore],
   );
 
+  const bulkOverride = useCallback(
+    async (items: BulkOverrideItem[]): Promise<BulkOverrideResult[]> => {
+      // Promise.allSettled, NICHT Promise.all — sonst killt der erste 4xx
+      // alle uebrigen Bestaetigungen. Express-Workflow muss robust sein.
+      const settled = await Promise.allSettled(
+        items.map((it) =>
+          apiFetch<PflichtMitStatus>("/api/cockpit/atlas/status", {
+            method: "POST",
+            body: JSON.stringify({
+              pflicht_id: it.pflicht_id,
+              status: it.status,
+              grund: it.grund ?? null,
+            }),
+          }),
+        ),
+      );
+      const results: BulkOverrideResult[] = settled.map((r, i) => {
+        const id = items[i].pflicht_id;
+        if (r.status === "fulfilled") {
+          return { ok: true, pflicht_id: id, pflicht: r.value };
+        }
+        return {
+          ok: false,
+          pflicht_id: id,
+          error: extractError(r.reason, "Status konnte nicht gesetzt werden."),
+        };
+      });
+      // Inplace-Update aller Erfolgs-Rows — kein Vollreload noetig.
+      setPflichten((cur) => {
+        if (cur === null) return cur;
+        const byId = new Map<string, PflichtMitStatus>();
+        for (const r of results) if (r.ok) byId.set(r.pflicht_id, r.pflicht);
+        if (byId.size === 0) return cur;
+        return cur.map((p) => byId.get(p.id) ?? p);
+      });
+      // Score nachladen — Status-Verteilung hat sich (potenziell stark)
+      // veraendert. Fire-and-forget wie bei override().
+      void loadScore();
+      return results;
+    },
+    [loadScore],
+  );
+
   const loadHistory = useCallback(
     async (pflicht_id: string): Promise<StatusHistoryEntry[]> => {
       // pflicht_id muss URL-encoded werden — IDs enthalten Paragraph-Zeichen (§).
@@ -280,6 +344,7 @@ export function useAtlasPflichten(): UseAtlasPflichtenResult {
     loadError,
     reload,
     override,
+    bulkOverride,
     loadHistory,
     loadDetail,
     score,

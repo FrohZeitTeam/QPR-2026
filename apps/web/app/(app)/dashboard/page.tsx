@@ -502,6 +502,33 @@ export default function DashboardPage() {
         </div>
       )}
 
+      {/* ── Issue #256: Express-CTA fuer Erst-Nutzer ohne Daten ──
+          Wenn das Assessment noch frisch ist (= Inhaber hat noch nichts
+          beantwortet), bieten wir prominent den Express-Pfad an. Drip-Default
+          bleibt: Wer nichts klickt, geht weiter durch den Normal-Wizard. */}
+      {isFresh && (
+        <Link
+          href="/onboarding/express"
+          className="flex items-center gap-4 rounded-xl border border-amber-300 bg-gradient-to-r from-amber-50 to-petrol-50 px-5 py-4 hover:border-petrol-500 hover:shadow-sm transition-all"
+        >
+          <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-amber-100 text-2xl">
+            ⚡
+          </span>
+          <span className="min-w-0 flex-1">
+            <b className="block text-sm font-bold text-petrol-900">
+              Morgen steht eine MD-Pruefung an? Express-Setup in 15-20 Minuten
+            </b>
+            <small className="block text-xs text-petrol-700/80 mt-0.5">
+              Nur die wichtigsten Stammdaten + Tier-A-Bestaetigung — ohne den
+              vollen Profil-Wizard durchzuklicken.
+            </small>
+          </span>
+          <svg className="w-5 h-5 text-petrol-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </Link>
+      )}
+
       {/* ── First-Run-Willkommen (einmalig, dismissible) ── */}
       {isFresh && user && assessment && (
         <WelcomeCard
