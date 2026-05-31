@@ -172,9 +172,21 @@ def _overlay_org_facts(db: Session, org_id: int, profil: OrgProfil) -> None:
     ).all()
     for row in rows:
         field = row.fact_key[len("atlas."):]
+        value: Any = row.value_json
+        # Sub-dict-Pfad ('org_bestehende_rollen.pdl') — merge in dict-Feld.
+        # Konvention vom Profil-Wizard (Issue #251): pro Sub-Key eine OrgFact-Zeile.
+        if "." in field:
+            top, _, sub = field.partition(".")
+            current = getattr(profil, top, None)
+            if isinstance(current, dict):
+                try:
+                    current[sub] = value
+                    setattr(profil, top, current)
+                except Exception:
+                    continue
+            continue
         if not hasattr(profil, field):
             continue
-        value: Any = row.value_json
         try:
             setattr(profil, field, value)
         except Exception:

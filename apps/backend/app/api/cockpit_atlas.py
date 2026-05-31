@@ -20,9 +20,15 @@ from app.repositories import org_pflicht_status_repository as status_repo
 from app.schemas.cockpit_atlas import (
     CalendarEntryOut, ComplianceScore, InferenzRunResult, PflichtMitStatus,
 )
+from app.schemas.profil_wizard import (
+    ProfilFelderRead, ProfilFelderUpdate, ProfilFelderUpdateResult,
+)
 from app.services.calendar_generator import generate_calendar_for_org
 from app.services.compliance_score import calculate_org_score
 from app.services.org_profil_builder import build_org_profil_from_db
+from app.services.profil_wizard_service import (
+    apply_profil_update, build_profil_read,
+)
 
 router = APIRouter(prefix="/api/cockpit/atlas", tags=["cockpit-atlas"])
 
@@ -196,3 +202,58 @@ def get_calendar(
         )
         for e in entries
     ]
+
+
+# ─── Issue #251: Profil-First-Wizard ─────────────────────────────────────────
+#
+# GET /profil  — komplettes OrgProfil (mit Defaults aus profil-vocabulary.yaml)
+#                + Liste der explizit beantworteten Pfade
+# PUT /profil  — partielles Update (Pfad-Notation → Wert); persistiert je Feld
+#                eine OrgFact-Zeile mit fact_key='atlas.<feldname>'.
+#
+# Auth wie der Rest des Atlas-Tabs: nur Inhaber + QMB.
+# 503 wenn Atlas-Mount fehlt (analog zu den anderen /atlas/-Endpoints).
+
+
+@router.get("/profil", response_model=ProfilFelderRead)
+def get_profil(
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_WRITE_ROLES)),
+    db: Session = Depends(get_db),
+) -> ProfilFelderRead:
+    """Liefert das aktuelle OrgProfil + Liste der explizit beantworteten Felder.
+
+    Defaults aus profil-vocabulary.yaml bleiben drin — die UI nutzt
+    `geantwortete_felder`, um Fortschritt/Pflicht-Pings zu rendern.
+    """
+    _get_atlas_repo(request)  # 503 wenn Atlas nicht geladen
+    data = build_profil_read(db, ctx.org_id)
+    return ProfilFelderRead(**data)
+
+
+@router.put("/profil", response_model=ProfilFelderUpdateResult)
+def put_profil(
+    payload: ProfilFelderUpdate,
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_WRITE_ROLES)),
+    db: Session = Depends(get_db),
+) -> ProfilFelderUpdateResult:
+    """Setzt einzelne Profil-Felder (Pfad-Notation als Keys).
+
+    Schreibt je Feld einen OrgFact (source='manuell', confidence='explizit').
+    Bei unbekannten oder typ-falschen Feldern: 422 mit Sammel-Fehler.
+    """
+    _get_atlas_repo(request)  # 503 wenn Atlas nicht geladen
+
+    try:
+        profil_dict, geaendert = apply_profil_update(db, ctx.org_id, payload.root)
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(e),
+        )
+
+    return ProfilFelderUpdateResult(
+        profil=ProfilFelderRead(**profil_dict),
+        geaenderte_felder=geaendert,
+    )
