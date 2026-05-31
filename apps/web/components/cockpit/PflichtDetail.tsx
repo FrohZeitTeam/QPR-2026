@@ -1,18 +1,30 @@
 "use client";
 
 /**
- * PflichtDetail (Issue #259) — Drawer mit allen Details + Override-Form + History.
+ * PflichtDetail (Issue #259 + Issue #258) — Drawer mit voller Atlas-Sicht +
+ * Override-Form + History.
  *
- * Pragmatisch als rechtsseitiger Side-Drawer umgesetzt (statt Modal):
- *   - Less context-switch — die Liste bleibt im Hintergrund sichtbar.
- *   - Override-Workflow + Historie nebeneinander.
+ * Aufbau (von oben nach unten, Issue #258):
+ *   1. Header: Titel + Tier + Status (bestehend, Issue #259)
+ *   2. Beschreibung
+ *   3. Quelle (Gesetz, §, externer Link, abgerufen-Datum, Fundstelle)
+ *   4. Verantwortlich + Frequenz (Chips)
+ *   5. Sanktion (OWi-Markierung + Bußgeld + Rechtsgrundlage)
+ *   6. Verwandte Pflichten (cross_refs + setzt_voraus) → Klick = Drawer-Switch
+ *   7. Nachweis (typ + format + Aufbewahrung)
+ *   8. Inferenz-Begründung (bestehend)
+ *   9. Override-Form (bestehend)
+ *  10. Recherche-Notiz (klein, grau — Audit-Trail-Hinweis)
+ *  11. History (bestehend)
  *
- * History wird LAZY beim Öffnen geladen — keine N×History-Requests beim Listing.
+ * Detail wird LAZY beim Öffnen geladen (parallel zur History) — keine
+ * N×Detail-Requests beim Listing.
  */
 
 import { useEffect, useState } from "react";
 import { Alert, Badge, Button, Select, Spinner, Textarea } from "@/components/ui";
 import type {
+  PflichtDetail as PflichtDetailType,
   PflichtMitStatus,
   PflichtStatus,
   StatusHistoryEntry,
@@ -29,6 +41,13 @@ interface PflichtDetailProps {
     grund: string,
   ) => Promise<void>;
   loadHistory: (pflicht_id: string) => Promise<StatusHistoryEntry[]>;
+  loadDetail: (pflicht_id: string) => Promise<PflichtDetailType>;
+  /**
+   * Cross-Ref-Klick — schaltet den Drawer auf eine andere Pflicht um.
+   * Optional: wenn nicht gesetzt, wird kein Klick-Handler gerendert
+   * (Drawer ist read-only auf die aktuelle Pflicht).
+   */
+  onSwitchPflicht?: (pflicht_id: string) => void;
 }
 
 function fmtDateTime(iso: string): string {
@@ -45,11 +64,37 @@ function fmtDateTime(iso: string): string {
   }
 }
 
+function fmtDate(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat("de-DE", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    }).format(new Date(iso));
+  } catch {
+    return iso;
+  }
+}
+
+function fmtEur(n: number): string {
+  try {
+    return new Intl.NumberFormat("de-DE", {
+      style: "currency",
+      currency: "EUR",
+      maximumFractionDigits: 0,
+    }).format(n);
+  } catch {
+    return `${n} €`;
+  }
+}
+
 export function PflichtDetail({
   pflicht,
   onClose,
   onOverride,
   loadHistory,
+  loadDetail,
+  onSwitchPflicht,
 }: PflichtDetailProps) {
   const [overrideStatus, setOverrideStatus] = useState<PflichtStatus>(
     pflicht.status ?? "erforderlich",
@@ -63,12 +108,20 @@ export function PflichtDetail({
   const [historyLoading, setHistoryLoading] = useState(true);
   const [historyError, setHistoryError] = useState<string | null>(null);
 
-  // History laden, sobald die Pflicht-ID wechselt.
+  const [detail, setDetail] = useState<PflichtDetailType | null>(null);
+  const [detailLoading, setDetailLoading] = useState(true);
+  const [detailError, setDetailError] = useState<string | null>(null);
+
+  // Detail + History parallel laden, sobald die Pflicht-ID wechselt.
   useEffect(() => {
     let cancelled = false;
     setHistoryLoading(true);
     setHistoryError(null);
     setHistory(null);
+    setDetailLoading(true);
+    setDetailError(null);
+    setDetail(null);
+
     loadHistory(pflicht.id)
       .then((h) => {
         if (!cancelled) setHistory(h);
@@ -83,10 +136,26 @@ export function PflichtDetail({
       .finally(() => {
         if (!cancelled) setHistoryLoading(false);
       });
+
+    loadDetail(pflicht.id)
+      .then((d) => {
+        if (!cancelled) setDetail(d);
+      })
+      .catch((e: unknown) => {
+        if (!cancelled) {
+          setDetailError(
+            e instanceof Error ? e.message : "Pflicht-Details konnten nicht geladen werden.",
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setDetailLoading(false);
+      });
+
     return () => {
       cancelled = true;
     };
-  }, [pflicht.id, loadHistory]);
+  }, [pflicht.id, loadHistory, loadDetail]);
 
   // ESC schließt Drawer
   useEffect(() => {
@@ -116,6 +185,27 @@ export function PflichtDetail({
       setSubmitting(false);
     }
   }
+
+  // verwandte Pflichten = cross_refs + abhaengigkeiten.setzt_voraus
+  // (Dedup nach id, cross_refs gewinnt bei Konflikt — selten, aber möglich).
+  const verwandte = (() => {
+    if (!detail) return [];
+    const seen = new Set<string>();
+    const out: { id: string; titel: string; tone: "neutral" | "voraussetzt" }[] = [];
+    for (const cr of detail.cross_refs) {
+      if (!seen.has(cr.id)) {
+        out.push({ id: cr.id, titel: cr.titel, tone: "neutral" });
+        seen.add(cr.id);
+      }
+    }
+    for (const cr of detail.abhaengigkeiten.setzt_voraus) {
+      if (!seen.has(cr.id)) {
+        out.push({ id: cr.id, titel: cr.titel, tone: "voraussetzt" });
+        seen.add(cr.id);
+      }
+    }
+    return out;
+  })();
 
   return (
     <div className="fixed inset-0 z-50 flex">
@@ -173,7 +263,191 @@ export function PflichtDetail({
         </header>
 
         <div className="space-y-5 px-5 py-5">
-          {/* Inferenz-Status-Sektion */}
+          {/* Detail-Loading-State (Atlas-Felder) */}
+          {detailLoading && (
+            <div className="flex items-center gap-2 text-xs text-gray-500">
+              <Spinner size={14} /> Atlas-Details werden geladen …
+            </div>
+          )}
+          {detailError && (
+            <Alert tone="error">
+              {detailError}
+            </Alert>
+          )}
+
+          {/* 2. Beschreibung */}
+          {detail?.pflicht?.beschreibung && (
+            <section>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                Was ist zu tun
+              </h3>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-gray-800">
+                {detail.pflicht.beschreibung}
+              </p>
+            </section>
+          )}
+
+          {/* 3. Quelle */}
+          {detail?.quelle && (
+            <section>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                Quelle
+              </h3>
+              <div className="rounded-md border border-gray-200 bg-gray-50/60 px-3 py-2 text-sm">
+                <p className="font-medium text-petrol-800">
+                  {detail.quelle.gesetz}
+                  {detail.quelle.paragraph ? ` · ${detail.quelle.paragraph}` : ""}
+                </p>
+                <p className="mt-1">
+                  <a
+                    href={detail.quelle.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-petrol-600 underline hover:text-petrol-800"
+                  >
+                    {detail.quelle.link}
+                  </a>
+                </p>
+                {detail.quelle.fundstelle_in_quelle && (
+                  <p className="mt-1 text-xs text-gray-600">
+                    Fundstelle: {detail.quelle.fundstelle_in_quelle}
+                  </p>
+                )}
+                <p className="mt-1 text-xs text-gray-500">
+                  abgerufen: {fmtDate(detail.quelle.abgerufen)}
+                  {detail.quelle.lokal_kopie ? ` · Kopie: ${detail.quelle.lokal_kopie}` : ""}
+                </p>
+              </div>
+            </section>
+          )}
+
+          {/* 4. Verantwortlich + Frequenz */}
+          {detail?.pflicht && (
+            <section>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                Verantwortlich & Frequenz
+              </h3>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {detail.pflicht.verantwortlich.map((v) => (
+                  <Badge key={`v-${v}`} tone="petrol">
+                    {v}
+                  </Badge>
+                ))}
+                <Badge tone="gray">Frequenz: {detail.pflicht.frequenz}</Badge>
+                {detail.pflicht.erste_faelligkeit && (
+                  <span className="text-xs text-gray-600">
+                    · erste Fälligkeit: {detail.pflicht.erste_faelligkeit}
+                  </span>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* 5. Sanktion */}
+          {detail?.sanktion && (
+            <section>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                Sanktion bei Verstoß
+              </h3>
+              <div className="rounded-md border border-red-200 bg-red-50/70 px-3 py-2 text-sm">
+                <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                  {detail.sanktion.ordnungswidrigkeit && (
+                    <Badge tone="red">OWi</Badge>
+                  )}
+                  {detail.sanktion.geldbusse_bis_eur != null && (
+                    <Badge tone="red">
+                      Bußgeld bis {fmtEur(detail.sanktion.geldbusse_bis_eur)}
+                    </Badge>
+                  )}
+                  {detail.sanktion.freiheitsstrafe_bis_jahre != null && (
+                    <Badge tone="red">
+                      Freiheitsstrafe bis {detail.sanktion.freiheitsstrafe_bis_jahre} J.
+                    </Badge>
+                  )}
+                </div>
+                {detail.sanktion.rechtsgrundlage && (
+                  <p className="text-xs text-red-900">
+                    Rechtsgrundlage: {detail.sanktion.rechtsgrundlage}
+                  </p>
+                )}
+                {detail.sanktion.weitere_folgen.length > 0 && (
+                  <p className="mt-1 text-xs text-red-900">
+                    Weitere Folgen: {detail.sanktion.weitere_folgen.join(", ")}
+                  </p>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* 6. Verwandte Pflichten */}
+          {verwandte.length > 0 && (
+            <section>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                Verwandte Pflichten
+              </h3>
+              <ul className="space-y-1">
+                {verwandte.map((v) => (
+                  <li key={v.id}>
+                    {onSwitchPflicht ? (
+                      <button
+                        type="button"
+                        onClick={() => onSwitchPflicht(v.id)}
+                        disabled={v.titel === "[unbekannt]"}
+                        className="group flex w-full items-start gap-2 rounded-md border border-gray-200 bg-white px-2.5 py-1.5 text-left text-xs hover:border-petrol-300 hover:bg-petrol-50 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {v.tone === "voraussetzt" && (
+                          <Badge tone="yellow">setzt voraus</Badge>
+                        )}
+                        <span className="flex-1 text-gray-800 group-hover:text-petrol-800">
+                          {v.titel}
+                        </span>
+                        <span className="font-mono text-[10px] text-gray-400">
+                          {v.id}
+                        </span>
+                      </button>
+                    ) : (
+                      <div className="flex items-start gap-2 rounded-md border border-gray-200 bg-white px-2.5 py-1.5 text-xs">
+                        {v.tone === "voraussetzt" && (
+                          <Badge tone="yellow">setzt voraus</Badge>
+                        )}
+                        <span className="flex-1 text-gray-800">{v.titel}</span>
+                        <span className="font-mono text-[10px] text-gray-400">
+                          {v.id}
+                        </span>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* 7. Nachweis */}
+          {detail?.pflicht?.nachweis &&
+            (detail.pflicht.nachweis.typ ||
+              detail.pflicht.nachweis.format ||
+              detail.pflicht.nachweis.aufbewahrung_jahre != null) && (
+              <section>
+                <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  Nachweis
+                </h3>
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  {detail.pflicht.nachweis.typ && (
+                    <Badge tone="gray">Typ: {detail.pflicht.nachweis.typ}</Badge>
+                  )}
+                  {detail.pflicht.nachweis.format && (
+                    <Badge tone="gray">Format: {detail.pflicht.nachweis.format}</Badge>
+                  )}
+                  {detail.pflicht.nachweis.aufbewahrung_jahre != null && (
+                    <Badge tone="gray">
+                      Aufbewahrung: {detail.pflicht.nachweis.aufbewahrung_jahre} J.
+                    </Badge>
+                  )}
+                </div>
+              </section>
+            )}
+
+          {/* Inferenz-Status-Sektion (8 + 9 — bestehend) */}
           <section className="rounded-lg border border-gray-200 bg-gray-50/60 p-4">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
               Aktueller Status
@@ -261,7 +535,19 @@ export function PflichtDetail({
             )}
           </section>
 
-          {/* History */}
+          {/* 10. Recherche-Notiz (Audit-Hinweis am Ende — klein, grau) */}
+          {detail?.recherche_notiz && (
+            <section>
+              <h3 className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-gray-400">
+                Recherche-Notiz (Atlas-intern)
+              </h3>
+              <p className="whitespace-pre-line rounded border border-dashed border-gray-200 bg-gray-50 px-3 py-2 text-[11px] leading-relaxed text-gray-500">
+                {detail.recherche_notiz}
+              </p>
+            </section>
+          )}
+
+          {/* 11. History (bestehend) */}
           <section>
             <h3 className="mb-2 text-sm font-semibold text-petrol-800">
               Änderungshistorie

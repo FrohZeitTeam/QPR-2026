@@ -110,6 +110,7 @@ export function PflichtenDashboard() {
     reload,
     override,
     loadHistory,
+    loadDetail,
   } = useAtlasPflichten();
 
   // localStorage-States werden erst nach Mount gelesen, damit SSR-Hydration
@@ -373,6 +374,16 @@ export function PflichtenDashboard() {
           onClose={() => setSelectedId(null)}
           onOverride={handleOverride}
           loadHistory={loadHistory}
+          loadDetail={loadDetail}
+          onSwitchPflicht={(id) => {
+            // Cross-Ref-Klick: nur umschalten, wenn die Ziel-Pflicht auch
+            // in der aktuellen Org-relevanten Liste ist. Sonst (nicht im N1-
+            // Filter, z.B. weil Profil-Schnittmenge leer) bleiben wir wo wir
+            // sind — der User sieht trotzdem den Titel via [unbekannt]-Fallback
+            // bzw. die volle Cross-Ref-Liste.
+            const target = pflichten?.find((p) => p.id === id);
+            if (target) setSelectedId(id);
+          }}
         />
       )}
     </div>

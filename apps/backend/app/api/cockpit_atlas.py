@@ -19,8 +19,10 @@ from app.db.session import get_db
 from app.models.user import User
 from app.repositories import org_pflicht_status_repository as status_repo
 from app.schemas.cockpit_atlas import (
-    CalendarEntryOut, ComplianceScore, InferenzRunResult, OverrideRequest,
-    PflichtMitStatus, StatusHistoryEntry,
+    AbhaengigkeitenRead, CalendarEntryOut, ComplianceScore, CrossRefRead,
+    GeltungsbereichRead, InferenzRunResult, MdQprAspektRead, NachweisRead,
+    OverrideRequest, PflichtDetailRead, PflichtInhaltRead, PflichtMitStatus,
+    QuelleRead, SanktionRead, StatusHistoryEntry,
 )
 from app.schemas.profil_wizard import (
     ProfilFelderRead, ProfilFelderUpdate, ProfilFelderUpdateResult,
@@ -267,6 +269,146 @@ def get_status_history(
         )
         for r in rows
     ]
+
+
+# ─── Issue #258: Pflicht-Detail-View ────────────────────────────────────────
+
+
+def _resolve_cross_ref(atlas_repo, ref_id: str) -> CrossRefRead:
+    """Löst eine Pflicht-ID zu {id, titel} auf — graceful bei kaputten Verweisen.
+
+    Defekte Cross-Refs (z.B. Tippfehler im YAML oder gelöschte Pflicht) liefern
+    titel='[unbekannt]', kein Crash. UI zeigt sie weiterhin, der Klick führt
+    aber nirgendwohin sinnvoll — das Tagging '[unbekannt]' macht das transparent.
+    """
+    other = atlas_repo.get(ref_id)
+    return CrossRefRead(id=ref_id, titel=other.titel if other is not None else "[unbekannt]")
+
+
+@router.get("/pflicht/{pflicht_id}", response_model=PflichtDetailRead)
+def get_pflicht_detail(
+    pflicht_id: str,
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_READ_ROLES)),
+    db: Session = Depends(get_db),
+) -> PflichtDetailRead:
+    """Volle Atlas-Sicht einer Pflicht (Issue #258).
+
+    Liefert Quelle, Sanktion, Cross-Refs (resolved), Verantwortlich, Nachweis
+    etc. PLUS den aktuellen Org-Status (org-scoped via ctx.org_id, niemals
+    aus Path-Param).
+
+    Fehler:
+        503 — Atlas-Repo noch nicht geladen (Boot-Race oder ATLAS_PATH fehlt)
+        404 — Atlas-Repo da, aber pflicht_id unbekannt
+    """
+    atlas_repo = _get_atlas_repo(request)
+    pflicht = atlas_repo.get(pflicht_id)
+    if pflicht is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Pflicht-ID '{pflicht_id}' nicht im Atlas gefunden",
+        )
+
+    # Atlas-Felder einsammeln (Pflicht.model_config = extra='allow', daher
+    # liegen sanktion/recherche_notiz/abhaengigkeiten/md_qpr_aspekt/tags im
+    # model_extra-Dict — wir greifen tolerant zu).
+    extras = pflicht.model_extra or {}
+
+    sanktion_dict = extras.get("sanktion")
+    sanktion_obj = SanktionRead(**sanktion_dict) if sanktion_dict else None
+
+    abh_dict = extras.get("abhaengigkeiten") or {}
+    abhaengigkeiten = AbhaengigkeitenRead(
+        setzt_voraus=[
+            _resolve_cross_ref(atlas_repo, rid)
+            for rid in (abh_dict.get("setzt_voraus") or [])
+        ],
+        ersetzt=[
+            _resolve_cross_ref(atlas_repo, rid)
+            for rid in (abh_dict.get("ersetzt") or [])
+        ],
+    )
+
+    md_dict = extras.get("md_qpr_aspekt") or None
+    md_qpr_aspekt = (
+        MdQprAspektRead(
+            betrifft=md_dict.get("betrifft") or [],
+            pruefteil=md_dict.get("pruefteil") or [],
+        )
+        if md_dict and (md_dict.get("betrifft") or md_dict.get("pruefteil"))
+        else None
+    )
+
+    # cross_refs ist im Pflicht-Modell als deklariertes (optionales) Feld,
+    # nicht in model_extra — fallback auf [] bei None.
+    cross_refs = [
+        _resolve_cross_ref(atlas_repo, rid)
+        for rid in (pflicht.cross_refs or [])
+    ]
+
+    # Status-Anreicherung — get(...) ist org-scoped via ctx.org_id, kein Leak.
+    s = status_repo.get(db, ctx.org_id, pflicht_id)
+    if s is not None:
+        begruendung = s.notiz if s.status_quelle == "inferenz" else None
+        # ueberschrieben_durch → Email auflösen (User kann inzwischen
+        # gelöscht sein → ON DELETE SET NULL → None tolerieren)
+        ueberschrieben_email: str | None = None
+        if s.ueberschrieben_durch is not None:
+            u = db.query(User).filter(User.id == s.ueberschrieben_durch).first()
+            if u is not None:
+                ueberschrieben_email = u.email
+        status_value = s.status
+        status_quelle_value = s.status_quelle
+        naechste_pruefung_value = s.naechste_pruefung
+    else:
+        begruendung = None
+        ueberschrieben_email = None
+        status_value = None
+        status_quelle_value = None
+        naechste_pruefung_value = None
+
+    # Pflicht-Block normalisieren (Enum → str für JSON-Serialisierung)
+    pflicht_inhalt = PflichtInhaltRead(
+        art=pflicht.pflicht.art.value if hasattr(pflicht.pflicht.art, "value") else str(pflicht.pflicht.art),
+        beschreibung=pflicht.pflicht.beschreibung,
+        verantwortlich=pflicht.pflicht.verantwortlich,
+        frequenz=pflicht.pflicht.frequenz,
+        erste_faelligkeit=pflicht.pflicht.erste_faelligkeit,
+        nachweis=(
+            NachweisRead(**pflicht.pflicht.nachweis) if pflicht.pflicht.nachweis else None
+        ),
+    )
+
+    return PflichtDetailRead(
+        id=pflicht.id,
+        titel=pflicht.titel,
+        kategorie=pflicht.kategorie,
+        tier=atlas_repo.get_tier(pflicht.id),
+        tags=list(extras.get("tags") or []),
+        quelle=QuelleRead(**pflicht.quelle.model_dump()),
+        pflicht=pflicht_inhalt,
+        sanktion=sanktion_obj,
+        geltungsbereich=GeltungsbereichRead(
+            # leistung/rechtsform sind im Quell-Modell optional → für die
+            # API-Response zu leeren Listen normalisieren (UI braucht keine
+            # null-Branches).
+            **{
+                **pflicht.geltungsbereich.model_dump(),
+                "leistung": pflicht.geltungsbereich.leistung or [],
+                "rechtsform": pflicht.geltungsbereich.rechtsform or [],
+            }
+        ),
+        cross_refs=cross_refs,
+        abhaengigkeiten=abhaengigkeiten,
+        md_qpr_aspekt=md_qpr_aspekt,
+        recherche_notiz=extras.get("recherche_notiz"),
+        status=status_value,
+        status_quelle=status_quelle_value,
+        naechste_pruefung=naechste_pruefung_value,
+        ueberschrieben_durch_email=ueberschrieben_email,
+        inferenz_begruendung=begruendung,
+    )
 
 
 # ─── Issue #249: Compliance-Score ────────────────────────────────────────────

@@ -1,8 +1,8 @@
-"""Schemas für die Atlas-Cockpit-Endpunkte (Issues #247 + #248 + #249 + #250 + #253 + #259)."""
+"""Schemas für die Atlas-Cockpit-Endpunkte (Issues #247 + #248 + #249 + #250 + #253 + #259 + #258)."""
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -106,3 +106,117 @@ class CalendarEntryOut(BaseModel):
     faellig_am: date
     mahn_typ: Literal["faellig", "30tage", "60tage", "90tage"]
     verantwortlich: list[str]
+
+
+# ─── Issue #258: Pflicht-Detail-View ────────────────────────────────────────
+
+
+class QuelleRead(BaseModel):
+    """Quelle einer Pflicht (Spiegel von app.atlas.models.Quelle ohne 'extra')."""
+
+    gesetz: str
+    paragraph: str | None = None
+    link: str
+    abgerufen: date
+    lokal_kopie: str | None = None
+    fundstelle_in_quelle: str | None = None
+
+
+class NachweisRead(BaseModel):
+    """Atlas-Nachweis-Block — bewusst optional, viele Pflichten haben null-Felder."""
+
+    typ: str | None = None
+    format: str | None = None
+    aufbewahrung_jahre: int | None = None
+
+
+class PflichtInhaltRead(BaseModel):
+    """Pflicht-Block aus dem Atlas (was, wer, wie oft, Nachweis)."""
+
+    art: str
+    beschreibung: str
+    verantwortlich: list[str]
+    frequenz: str
+    erste_faelligkeit: str | None = None
+    nachweis: NachweisRead | None = None
+
+
+class SanktionRead(BaseModel):
+    """Sanktion-Block — None heisst: keine Sanktion definiert (kein Bußgeld)."""
+
+    ordnungswidrigkeit: bool = False
+    geldbusse_bis_eur: int | None = None
+    freiheitsstrafe_bis_jahre: int | None = None
+    rechtsgrundlage: str | None = None
+    weitere_folgen: list[str] = Field(default_factory=list)
+
+
+class GeltungsbereichRead(BaseModel):
+    """Geltungsbereich — wer/wo ist die Pflicht überhaupt einschlägig."""
+
+    rechtsform: list[str] = Field(default_factory=list)
+    # Pydantic darf hier alle Schemas tolerieren — groesse ist immer
+    # min/max/min_patienten als int, sonst leer.
+    groesse: dict[str, int] = Field(default_factory=dict)
+    branche: list[str] = Field(default_factory=list)
+    # bundesland kann "alle" (str) ODER list[str] sein — wir bleiben weich.
+    bundesland: str | list[str] = "alle"
+    leistung: list[str] = Field(default_factory=list)
+
+
+class CrossRefRead(BaseModel):
+    """Aufgelöste Cross-Ref: id + Titel der referenzierten Pflicht.
+
+    titel ist '[unbekannt]' wenn der Verweis im Atlas nicht (mehr) auflösbar
+    ist — graceful degradation, kein 500 wegen defektem YAML.
+    """
+
+    id: str
+    titel: str
+
+
+class AbhaengigkeitenRead(BaseModel):
+    """Resolved Abhängigkeiten — IDs + Titel statt nackter IDs."""
+
+    setzt_voraus: list[CrossRefRead] = Field(default_factory=list)
+    ersetzt: list[CrossRefRead] = Field(default_factory=list)
+
+
+class MdQprAspektRead(BaseModel):
+    """MD-QPR-Aspekt — wenn vorhanden, sind beide Listen optional befüllt."""
+
+    betrifft: list[str] = Field(default_factory=list)
+    pruefteil: list[str] = Field(default_factory=list)
+
+
+class PflichtDetailRead(BaseModel):
+    """Volle Atlas-Sicht einer Pflicht + Org-Status (Issue #258).
+
+    Wird vom Drawer im Cockpit gelesen, um Quelle, Sanktion, Cross-Refs etc.
+    anzuzeigen. Status-Felder spiegeln PflichtMitStatus — der Drawer braucht
+    ein einheitliches Schema, kein zweites Roundtrip.
+    """
+
+    # Identität + Klassifikation (wie PflichtMitStatus)
+    id: str
+    titel: str
+    kategorie: str
+    tier: Literal["A", "B", "C"] | None = None
+    tags: list[str] = Field(default_factory=list)
+
+    # Atlas-Sicht
+    quelle: QuelleRead
+    pflicht: PflichtInhaltRead
+    sanktion: SanktionRead | None = None
+    geltungsbereich: GeltungsbereichRead
+    cross_refs: list[CrossRefRead] = Field(default_factory=list)
+    abhaengigkeiten: AbhaengigkeitenRead = Field(default_factory=AbhaengigkeitenRead)
+    md_qpr_aspekt: MdQprAspektRead | None = None
+    recherche_notiz: str | None = None
+
+    # Org-Status (wie PflichtMitStatus)
+    status: str | None = None
+    status_quelle: str | None = None
+    naechste_pruefung: date | None = None
+    ueberschrieben_durch_email: str | None = None
+    inferenz_begruendung: str | None = None

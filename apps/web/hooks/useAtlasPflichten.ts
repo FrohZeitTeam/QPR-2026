@@ -54,6 +54,85 @@ export interface StatusHistoryEntry {
   geaendert_am: string;
 }
 
+// ─── Issue #258: PflichtDetail ─────────────────────────────────────────────
+
+export interface QuelleRead {
+  gesetz: string;
+  paragraph: string | null;
+  link: string;
+  abgerufen: string; // ISO date
+  lokal_kopie: string | null;
+  fundstelle_in_quelle: string | null;
+}
+
+export interface NachweisRead {
+  typ: string | null;
+  format: string | null;
+  aufbewahrung_jahre: number | null;
+}
+
+export interface PflichtInhaltRead {
+  art: string;
+  beschreibung: string;
+  verantwortlich: string[];
+  frequenz: string;
+  erste_faelligkeit: string | null;
+  nachweis: NachweisRead | null;
+}
+
+export interface SanktionRead {
+  ordnungswidrigkeit: boolean;
+  geldbusse_bis_eur: number | null;
+  freiheitsstrafe_bis_jahre: number | null;
+  rechtsgrundlage: string | null;
+  weitere_folgen: string[];
+}
+
+export interface GeltungsbereichRead {
+  rechtsform: string[];
+  groesse: Record<string, number>;
+  branche: string[];
+  bundesland: string | string[];
+  leistung: string[];
+}
+
+export interface CrossRefRead {
+  id: string;
+  titel: string;
+}
+
+export interface AbhaengigkeitenRead {
+  setzt_voraus: CrossRefRead[];
+  ersetzt: CrossRefRead[];
+}
+
+export interface MdQprAspektRead {
+  betrifft: string[];
+  pruefteil: string[];
+}
+
+/** Spiegelt PflichtDetailRead aus apps/backend/app/schemas/cockpit_atlas.py. */
+export interface PflichtDetail {
+  id: string;
+  titel: string;
+  kategorie: string;
+  tier: PflichtTier;
+  tags: string[];
+  quelle: QuelleRead;
+  pflicht: PflichtInhaltRead;
+  sanktion: SanktionRead | null;
+  geltungsbereich: GeltungsbereichRead;
+  cross_refs: CrossRefRead[];
+  abhaengigkeiten: AbhaengigkeitenRead;
+  md_qpr_aspekt: MdQprAspektRead | null;
+  recherche_notiz: string | null;
+  status: PflichtStatus | null;
+  status_quelle: string | null;
+  naechste_pruefung: string | null;
+  ueberschrieben_durch_email: string | null;
+  inferenz_begruendung: string | null;
+}
+
 interface UseAtlasPflichtenResult {
   pflichten: PflichtMitStatus[] | null;
   isLoading: boolean;
@@ -65,6 +144,7 @@ interface UseAtlasPflichtenResult {
     grund?: string,
   ) => Promise<PflichtMitStatus>;
   loadHistory: (pflicht_id: string) => Promise<StatusHistoryEntry[]>;
+  loadDetail: (pflicht_id: string) => Promise<PflichtDetail>;
 }
 
 function extractError(e: unknown, fallback: string): string {
@@ -124,5 +204,23 @@ export function useAtlasPflichten(): UseAtlasPflichtenResult {
     [],
   );
 
-  return { pflichten, isLoading, loadError, reload, override, loadHistory };
+  const loadDetail = useCallback(
+    async (pflicht_id: string): Promise<PflichtDetail> => {
+      // Issue #258: volle Atlas-Sicht für den Drawer (Quelle, Sanktion,
+      // Cross-Refs, Nachweis, recherche_notiz). § im id wird URL-encoded.
+      const path = `/api/cockpit/atlas/pflicht/${encodeURIComponent(pflicht_id)}`;
+      return apiFetch<PflichtDetail>(path);
+    },
+    [],
+  );
+
+  return {
+    pflichten,
+    isLoading,
+    loadError,
+    reload,
+    override,
+    loadHistory,
+    loadDetail,
+  };
 }
