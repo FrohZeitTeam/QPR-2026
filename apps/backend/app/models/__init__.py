@@ -30,6 +30,7 @@ from app.models.case_plausibility import (
 )
 from app.models.fachgespraech import FachgespraechSession, FachgespraechTurn
 from app.models.ki_action_suggestion import KiActionSuggestion
+from app.models.mappe_item import MappeItem
 from app.models.mappe_share import MappeShare
 from app.models.org_pflicht_status import OrgPflichtStatus, OrgPflichtStatusHistory
 from app.models.document_template_draft import DocumentTemplateDraft
@@ -71,6 +72,7 @@ __all__ = [
     "FachgespraechTurn",
     "KiActionSuggestion",
     "EmailVerificationToken",
+    "MappeItem",
     "MappeShare",
     "OrgPflichtStatus",
     "OrgPflichtStatusHistory",
