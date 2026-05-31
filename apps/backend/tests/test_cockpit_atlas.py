@@ -174,8 +174,6 @@ class TestTenantIsolation:
 
         # Org A overrided eine Pflicht auf "nicht-erforderlich" — soll
         # bei Org B NICHT auftauchen
-        org_a_id = client.post("/api/me").json() if False else None
-        # Stattdessen direkt über DB einen distinkten Marker setzen:
         org_a_id, user_a_id = _org_user_ids(db_session, onboarded_org)
         rows_a = status_repo.get_by_org(db_session, org_a_id)
         assert rows_a, "Org A hat nach Inferenz keinen Status — Test-Setup defekt"

@@ -53,7 +53,12 @@ def upsert(
     geaendert_durch: int | None = None,
     grund: str | None = None,
 ) -> OrgPflichtStatus:
-    """Erstellt oder aktualisiert den Status. Erzeugt IMMER einen History-Eintrag."""
+    """Erstellt oder aktualisiert den Status.
+
+    History-Eintrag wird IMMER beim Anlegen geschrieben (alt_status=None).
+    Bei Update: NUR wenn status oder status_quelle sich geändert haben — vermeidet
+    Bloat bei wiederholten Inferenz-Läufen mit identischem Ergebnis.
+    """
     existing = get(db, org_id, pflicht_id)
     alt_status = existing.status if existing else None
     alt_quelle = existing.status_quelle if existing else None
@@ -70,8 +75,11 @@ def upsert(
         )
         db.add(row)
         db.flush()
+        history_needed = True
     else:
         row = existing
+        # Diff-Check für History: status oder Quelle geändert?
+        history_needed = (row.status != status) or (row.status_quelle != status_quelle)
         row.status = status
         row.status_quelle = status_quelle
         if naechste_pruefung is not None:
@@ -82,20 +90,20 @@ def upsert(
             row.notiz = notiz
         db.flush()
 
-    # History — auch beim Erstellen (alt_status=None signalisiert Initial)
-    hist = OrgPflichtStatusHistory(
-        org_pflicht_status_id=row.id,
-        org_id=org_id,
-        pflicht_id=pflicht_id,
-        alt_status=alt_status,
-        alt_status_quelle=alt_quelle,
-        neu_status=status,
-        neu_status_quelle=status_quelle,
-        geaendert_durch=geaendert_durch,
-        grund=grund,
-    )
-    db.add(hist)
-    db.flush()
+    if history_needed:
+        hist = OrgPflichtStatusHistory(
+            org_pflicht_status_id=row.id,
+            org_id=org_id,
+            pflicht_id=pflicht_id,
+            alt_status=alt_status,
+            alt_status_quelle=alt_quelle,
+            neu_status=status,
+            neu_status_quelle=status_quelle,
+            geaendert_durch=geaendert_durch,
+            grund=grund,
+        )
+        db.add(hist)
+        db.flush()
     return row
 
 
