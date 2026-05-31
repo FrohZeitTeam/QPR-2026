@@ -375,12 +375,12 @@ export function PflichtenDashboard() {
           onOverride={handleOverride}
           loadHistory={loadHistory}
           loadDetail={loadDetail}
+          relevantIds={new Set((pflichten ?? []).map((p) => p.id))}
           onSwitchPflicht={(id) => {
             // Cross-Ref-Klick: nur umschalten, wenn die Ziel-Pflicht auch
-            // in der aktuellen Org-relevanten Liste ist. Sonst (nicht im N1-
-            // Filter, z.B. weil Profil-Schnittmenge leer) bleiben wir wo wir
-            // sind — der User sieht trotzdem den Titel via [unbekannt]-Fallback
-            // bzw. die volle Cross-Ref-Liste.
+            // in der aktuellen Org-relevanten Liste ist. Out-of-Scope-Refs
+            // werden in PflichtDetail bereits disabled gerendert (via
+            // relevantIds-prop), kein silent No-Op mehr.
             const target = pflichten?.find((p) => p.id === id);
             if (target) setSelectedId(id);
           }}

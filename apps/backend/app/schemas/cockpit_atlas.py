@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 # Erlaubte Werte für status_repo.override(...) — synchron mit dem CHECK im
@@ -123,7 +123,13 @@ class QuelleRead(BaseModel):
 
 
 class NachweisRead(BaseModel):
-    """Atlas-Nachweis-Block — bewusst optional, viele Pflichten haben null-Felder."""
+    """Atlas-Nachweis-Block — bewusst optional, viele Pflichten haben null-Felder.
+
+    extra='ignore' weil das Atlas-Schema neue Keys ergänzen darf (z.B.
+    'format_optionen', 'aufbewahrung_quelle' in zukünftigen YAMLs), ohne
+    dass dieser Endpoint mit 500 crashed."""
+
+    model_config = ConfigDict(extra="ignore")
 
     typ: str | None = None
     format: str | None = None
@@ -142,7 +148,11 @@ class PflichtInhaltRead(BaseModel):
 
 
 class SanktionRead(BaseModel):
-    """Sanktion-Block — None heisst: keine Sanktion definiert (kein Bußgeld)."""
+    """Sanktion-Block — None heisst: keine Sanktion definiert (kein Bußgeld).
+
+    extra='ignore' aus dem gleichen Atlas-Erweiterungs-Schutzgrund wie NachweisRead."""
+
+    model_config = ConfigDict(extra="ignore")
 
     ordnungswidrigkeit: bool = False
     geldbusse_bis_eur: int | None = None

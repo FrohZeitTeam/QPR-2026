@@ -48,6 +48,12 @@ interface PflichtDetailProps {
    * (Drawer ist read-only auf die aktuelle Pflicht).
    */
   onSwitchPflicht?: (pflicht_id: string) => void;
+  /**
+   * Set der für die aktuelle Org N1-relevanten Pflicht-IDs. Cross-Refs auf
+   * NICHT relevante Pflichten werden disabled gerendert mit Tooltip
+   * "für diese Org nicht relevant" — kein silent No-Op (Review-Fix #258).
+   */
+  relevantIds?: Set<string>;
 }
 
 function fmtDateTime(iso: string): string {
@@ -95,6 +101,7 @@ export function PflichtDetail({
   loadHistory,
   loadDetail,
   onSwitchPflicht,
+  relevantIds,
 }: PflichtDetailProps) {
   const [overrideStatus, setOverrideStatus] = useState<PflichtStatus>(
     pflicht.status ?? "erforderlich",
@@ -174,9 +181,15 @@ export function PflichtDetail({
       await onOverride(pflicht.id, overrideStatus, overrideGrund);
       setShowOverrideForm(false);
       setOverrideGrund("");
-      // History nach erfolgreichem Override neu laden
-      const fresh = await loadHistory(pflicht.id);
+      // History + Detail parallel neu laden: Detail enthält status_quelle,
+      // ueberschrieben_durch_email, inferenz_begruendung — die wären sonst
+      // stale ('Inferenz: ...' obwohl gerade per Override manuell überschrieben).
+      const [fresh, freshDetail] = await Promise.all([
+        loadHistory(pflicht.id),
+        loadDetail(pflicht.id),
+      ]);
       setHistory(fresh);
+      setDetail(freshDetail);
     } catch (e: unknown) {
       setSubmitError(
         e instanceof Error ? e.message : "Override fehlgeschlagen.",
@@ -386,13 +399,23 @@ export function PflichtDetail({
                 Verwandte Pflichten
               </h3>
               <ul className="space-y-1">
-                {verwandte.map((v) => (
+                {verwandte.map((v) => {
+                  const isUnknown = v.titel === "[unbekannt]";
+                  const isOutOfScope = !!(relevantIds && !relevantIds.has(v.id));
+                  const isDisabled = isUnknown || isOutOfScope;
+                  const tooltip = isUnknown
+                    ? "Verwandte Pflicht ist im Atlas nicht (mehr) auffindbar"
+                    : isOutOfScope
+                    ? "Diese Pflicht ist für Ihre Org nicht relevant"
+                    : "";
+                  return (
                   <li key={v.id}>
                     {onSwitchPflicht ? (
                       <button
                         type="button"
                         onClick={() => onSwitchPflicht(v.id)}
-                        disabled={v.titel === "[unbekannt]"}
+                        disabled={isDisabled}
+                        title={tooltip || undefined}
                         className="group flex w-full items-start gap-2 rounded-md border border-gray-200 bg-white px-2.5 py-1.5 text-left text-xs hover:border-petrol-300 hover:bg-petrol-50 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         {v.tone === "voraussetzt" && (
@@ -417,7 +440,8 @@ export function PflichtDetail({
                       </div>
                     )}
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </section>
           )}
