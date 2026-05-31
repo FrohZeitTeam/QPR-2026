@@ -1,21 +1,27 @@
-"""Atlas-Cockpit-Endpunkte (Issues #247 + #248).
+"""Atlas-Cockpit-Endpunkte (Issues #247 + #248 + #249 + #250).
 
 GET  /api/cockpit/atlas/relevante-pflichten — N1-Filter-Output für die aktive Org
 POST /api/cockpit/atlas/inferenz-run        — Triggert N2-Engine und schreibt Status
+GET  /api/cockpit/atlas/score               — Compliance-Score (#249)
+GET  /api/cockpit/atlas/calendar            — Auto-generierter Mahn-Kalender (#250)
 
-Beide Endpunkte sind strikt org-scoped: die org_id stammt IMMER aus dem
+Alle Endpunkte sind strikt org-scoped: die org_id stammt IMMER aus dem
 CurrentContext (Cookie-Session), NIE aus Body/Query. Damit kein Cross-Tenant-Leak.
 """
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy.orm import Session
 
 from app.atlas import AtlasFilter, InferenceEngine
 from app.core.auth import CurrentContext, require_role
 from app.db.session import get_db
 from app.repositories import org_pflicht_status_repository as status_repo
-from app.schemas.cockpit_atlas import InferenzRunResult, PflichtMitStatus
+from app.schemas.cockpit_atlas import (
+    CalendarEntryOut, ComplianceScore, InferenzRunResult, PflichtMitStatus,
+)
+from app.services.calendar_generator import generate_calendar_for_org
+from app.services.compliance_score import calculate_org_score
 from app.services.org_profil_builder import build_org_profil_from_db
 
 router = APIRouter(prefix="/api/cockpit/atlas", tags=["cockpit-atlas"])
@@ -140,3 +146,53 @@ def post_inferenz_run(
         count_overrides_geschuetzt=overrides_geschuetzt,
         count_klaerung_noetig=klaerung_noetig,
     )
+
+
+# ─── Issue #249: Compliance-Score ────────────────────────────────────────────
+
+@router.get("/score", response_model=ComplianceScore)
+def get_compliance_score(
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_READ_ROLES)),
+    db: Session = Depends(get_db),
+) -> ComplianceScore:
+    """Compliance-Score der aktiven Org.
+
+    Liefert score_prozent + Verteilung + Branchen-Median-Mock + Vergleichs-String.
+    Branchen-Median ist HEUTE ein Mock (siehe compliance_score._BRANCHEN_MEDIAN_MOCK),
+    Issue #262 ersetzt das durch echte benchmark_db-Auswertung.
+    """
+    atlas_repo = _get_atlas_repo(request)
+    result = calculate_org_score(atlas_repo, db, ctx.org_id)
+    return ComplianceScore(**result)
+
+
+# ─── Issue #250: Calendar-Auto-Generation ────────────────────────────────────
+
+@router.get("/calendar", response_model=list[CalendarEntryOut])
+def get_calendar(
+    request: Request,
+    horizon_days: int = Query(default=180, ge=1, le=730),
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_READ_ROLES)),
+    db: Session = Depends(get_db),
+) -> list[CalendarEntryOut]:
+    """Auto-generierter Mahn-Kalender der Org.
+
+    Pro relevanter Pflicht (N1-Filter) werden 90/60/30/Fällig-Mahnungen
+    erzeugt — Fälligkeit kommt aus org_pflicht_status.naechste_pruefung oder
+    aus einer frequenz-basierten Schätzung (heute + freq-offset).
+    """
+    atlas_repo = _get_atlas_repo(request)
+    entries = generate_calendar_for_org(
+        atlas_repo, db, ctx.org_id, horizon_days=horizon_days,
+    )
+    return [
+        CalendarEntryOut(
+            pflicht_id=e.pflicht_id,
+            titel=e.titel,
+            faellig_am=e.faellig_am,
+            mahn_typ=e.mahn_typ,
+            verantwortlich=e.verantwortlich,
+        )
+        for e in entries
+    ]
