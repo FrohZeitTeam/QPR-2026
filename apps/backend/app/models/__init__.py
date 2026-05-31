@@ -32,6 +32,7 @@ from app.models.fachgespraech import FachgespraechSession, FachgespraechTurn
 from app.models.ki_action_suggestion import KiActionSuggestion
 from app.models.mappe_item import MappeItem
 from app.models.mappe_share import MappeShare
+from app.models.mappe_snapshot import MappeSnapshot
 from app.models.org_pflicht_status import OrgPflichtStatus, OrgPflichtStatusHistory
 from app.models.document_template_draft import DocumentTemplateDraft
 from app.models.document_template_slot import DocumentTemplateSlot
@@ -74,6 +75,7 @@ __all__ = [
     "EmailVerificationToken",
     "MappeItem",
     "MappeShare",
+    "MappeSnapshot",
     "OrgPflichtStatus",
     "OrgPflichtStatusHistory",
     "DocumentTemplateDraft",
