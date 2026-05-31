@@ -70,7 +70,9 @@ export const ROLLE_ALLE = "alle-mitarbeitende" as const;
  * matchen (außer keine aktive Rolle gesetzt ist).
  */
 export function isKnownRolle(value: string): value is RolleKey {
-  return value in ROLLE_LABELS;
+  // Object.prototype.hasOwnProperty statt 'in' — schützt gegen
+  // Prototype-Properties (?rolle=toString würde sonst fälschlich true geben).
+  return Object.prototype.hasOwnProperty.call(ROLLE_LABELS, value);
 }
 
 /**
