@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import update
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.models.refresh_token import RefreshToken
@@ -60,42 +61,78 @@ def get_refresh_session_by_hash(db: Session, token_hash: str) -> RefreshToken | 
 def claim_and_revoke_refresh_session(
     db: Session, token_hash: str
 ) -> RefreshToken | None:
-    """Atomarer „Rotation-Claim": revoked die Session NUR, wenn sie noch
-    aktiv (revoked_at IS NULL) ist — in einem einzigen UPDATE-Roundtrip.
+    """Atomarer „Rotation-Claim" via SELECT ... FOR UPDATE.
 
-    Liefert die (jetzt revokte) Session zurück, wenn der Aufrufer den Race
-    gewonnen hat. Liefert None, wenn die Zeile nicht existiert ODER bereits
-    revoked war — in beiden Fällen darf der Aufrufer KEINE neue Session
-    ausgeben. Reuse-Detection (Family-Revoke) unterscheidet anschließend per
-    SELECT, ob die Zeile existiert (→ Reuse) oder nicht (→ unbekannter Hash).
+    Pattern (Issue #225):
+    1. SELECT FOR UPDATE auf die refresh_tokens-Zeile mit passendem Hash —
+       sperrt die Row exklusiv bis Commit/Rollback.
+    2. Prüfe revoked_at IS NULL. Wenn schon revoked → None (Aufrufer mappt
+       auf 401 "Token wurde bereits verwendet — Session gesperrt").
+    3. Setze revoked_at = now() und committe → Row wird freigegeben.
+
+    Damit kann selbst bei zwei gleichzeitigen /auth/refresh-Calls mit
+    demselben Token nur genau EIN Worker den Claim gewinnen; der andere
+    sieht revoked_at != NULL und bekommt None zurück. KEIN Per-Worker-
+    State (kein In-Memory-Lock), die Serialisierung passiert in der DB.
 
     Race-Sicherheit:
-    - Postgres: das WHERE revoked_at IS NULL macht das UPDATE konkurrenzfrei,
-      genau eine konkurrierende Transaktion bekommt rowcount==1, die andere 0.
-    - SQLite: ohnehin serialisiertes Schreiben, gleiches Verhalten.
-    Damit kann nie ein zweiter gültiger Refresh-Branch in derselben Family
-    entstehen, selbst bei zwei parallelen /auth/refresh-Calls.
+    - Postgres: ``SELECT ... FOR UPDATE`` blockiert konkurrierende Sperr-
+      Anforderungen bis die haltende Transaktion committet. Der Verlierer
+      liest den schon revokten Zustand und gibt None zurück.
+    - SQLite (Tests): kennt kein FOR UPDATE; ``with_for_update()`` wird
+      stillschweigend ignoriert. Da SQLite ohnehin Writes serialisiert
+      und unsere TestingSession StaticPool+single-connection nutzt, ist
+      das Verhalten äquivalent.
     """
     now = datetime.utcnow()
-    stmt = (
-        update(RefreshToken)
-        .where(
-            RefreshToken.token_hash == token_hash,
-            RefreshToken.revoked_at.is_(None),
+    try:
+        # Step 1: SELECT ... FOR UPDATE — sperrt die Zeile exklusiv auf
+        # Postgres (no-op auf SQLite, dort serialisiert BEGIN IMMEDIATE).
+        row = (
+            db.query(RefreshToken)
+            .filter(RefreshToken.token_hash == token_hash)
+            .with_for_update()
+            .one_or_none()
         )
-        .values(revoked_at=now)
-        .execution_options(synchronize_session=False)
-    )
-    result = db.execute(stmt)
-    db.commit()
-    if result.rowcount != 1:
+
+        if row is None:
+            # Step 2a: unbekannter Hash → kein Claim. Aufrufer differenziert
+            # zwischen Reuse (Zeile existiert revokt) und unbekannt.
+            db.commit()  # Sperre/Transaktion sauber schließen.
+            return None
+
+        if row.revoked_at is not None:
+            # Step 2b: schon revoked → Race verloren bzw. Replay. Aufrufer
+            # mappt auf 401 "Token wurde bereits verwendet — Session gesperrt".
+            db.commit()
+            return None
+
+        # Step 3: konditionales UPDATE als finalen Claim. Auf Postgres ist
+        # das wegen FOR UPDATE schon konkurrenzfrei; auf SQLite (WAL,
+        # mehrere Connections) garantiert das WHERE revoked_at IS NULL,
+        # dass nur EIN Thread rowcount==1 sieht — selbst wenn zwei Reader
+        # die Zeile noch unrevoked gesehen haben.
+        stmt = (
+            update(RefreshToken)
+            .where(
+                RefreshToken.id == row.id,
+                RefreshToken.revoked_at.is_(None),
+            )
+            .values(revoked_at=now)
+            .execution_options(synchronize_session=False)
+        )
+        result = db.execute(stmt)
+        db.commit()
+        if result.rowcount != 1:
+            # Anderer Thread war schneller mit dem UPDATE.
+            return None
+        db.refresh(row)
+        return row
+    except OperationalError:
+        # SQLite kann unter Last "database is locked" werfen — semantisch
+        # gleichbedeutend mit "anderer Worker hält den Claim".
+        db.rollback()
         return None
-    # Wir haben den Claim — Session-Objekt für Family/User-Kontext nachladen.
-    return (
-        db.query(RefreshToken)
-        .filter(RefreshToken.token_hash == token_hash)
-        .one_or_none()
-    )
 
 
 def list_user_refresh_sessions(db: Session, user_id: int) -> list[RefreshToken]:
