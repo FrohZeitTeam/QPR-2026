@@ -11,20 +11,56 @@ import secrets
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 
+import bcrypt
 from jose import jwt
-from passlib.context import CryptContext
 
 from app.core.settings import settings
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# Production-Standard bcrypt-Rounds. 12 = ~250ms auf moderner CPU,
+# guter Trade-off zwischen Security und Login-Latency. Erhoehen wenn
+# Hardware schneller wird (z.B. 13/14 in 5-7 Jahren).
+_BCRYPT_ROUNDS = 12
 
 
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    """bcrypt-Hash mit 12 Rounds. Format: ``$2b$12$...`` (60 chars).
+
+    Direkter bcrypt-Wrapper — passlib 1.7.4 ist unmaintained und crasht
+    auf bcrypt 5.x (Issue #297). Hash-Format ist byte-identisch mit
+    altem passlib-Output, daher keine DB-Migration noetig.
+    """
+    return bcrypt.hashpw(
+        password.encode("utf-8"), bcrypt.gensalt(rounds=_BCRYPT_ROUNDS)
+    ).decode("utf-8")
 
 
 def verify_password(plain_password: str, password_hash: str) -> bool:
-    return pwd_context.verify(plain_password, password_hash)
+    """Verify gegen bcrypt-Hash. Wrong-Password gibt ``False``, kein Raise.
+
+    Wirft auch bei truncated/leerem Hash kein Exception — bcrypt.checkpw
+    wuerde sonst ValueError werfen, was wir nicht bis in den Login-Handler
+    durchreichen wollen.
+    """
+    try:
+        return bcrypt.checkpw(
+            plain_password.encode("utf-8"), password_hash.encode("utf-8")
+        )
+    except (ValueError, TypeError):
+        return False
+
+
+def needs_rehash(password_hash: str) -> bool:
+    """True wenn Hash mit < ``_BCRYPT_ROUNDS`` Rounds erzeugt wurde.
+
+    Genutzt fuer transparente Rehash-on-Login, wenn wir die Round-Zahl
+    spaeter erhoehen. Bei kaputtem Format ebenfalls True (Hash neu setzen).
+    """
+    try:
+        # bcrypt-Hash: $2b$<rounds>$<salt+hash>
+        rounds = int(password_hash.split("$")[2])
+        return rounds < _BCRYPT_ROUNDS
+    except (IndexError, ValueError):
+        return True
 
 
 # Whitelist erlaubter JWT-Algorithmen. "none" wird so explizit blockiert,
