@@ -162,24 +162,27 @@ const isAdmin = true;
         </div>
       </div>
 
-      <!-- Hero-Tile 2: MD-Countdown -->
-      <div class="hero-tile hero-md">
-        <div class="hero-tile-label">MD-Stichtag</div>
-        <div class="md-countdown-wrap">
-          <div class="md-days">
-            <span class="md-num">{countdownDays}</span>
-            <span class="md-unit">Tage</span>
+      <!-- Hero-Tile 2: GrowthPlant (Fortschritts-Pflanze, Stage 75 fuer Score 87 %) -->
+      <div class="hero-tile hero-plant">
+        <div class="hero-tile-label">Ihr Wachstum</div>
+        <div class="plant-wrap">
+          <svg viewBox="0 0 120 160" width="200" height="250" class="plant-svg" role="img" aria-label="Fortschritts-Pflanze – Bearbeitungsstand 87 Prozent">
+            <!-- Pot -->
+            <ellipse cx="60" cy="150" rx="40" ry="6" fill="#1A5276" opacity=".08" />
+            <path d="M44 128 H76 L72 144 H48 Z" fill="#1A5276" />
+            <path d="M42 122 H78 L76 130 H44 Z" fill="#E08A47" />
+            <!-- Stage 75: kräftig, fast ausgewachsen, 4 Blätter -->
+            <path d="M60 124 C60 96 60 78 60 56" stroke="#1E8449" stroke-width="4" stroke-linecap="round" />
+            <path d="M60 104 C46 100 39 86 42 72 C58 78 64 92 60 104Z" fill="#27AE60" />
+            <path d="M60 92 C76 86 84 70 80 56 C62 62 56 80 60 92Z" fill="#2ECC71" />
+            <path d="M60 78 C48 73 42 60 45 48 C60 53 66 68 60 78Z" fill="#1E8449" />
+            <path d="M60 66 C72 61 78 49 75 39 C62 44 56 58 60 66Z" fill="#27AE60" />
+          </svg>
+          <div class="plant-caption">
+            <div class="plant-title">Bei {score.pct}% — fast in voller Bluete</div>
+            <div class="plant-sub">in {countdownDays} Tagen vor MD-Pruefung 1.7.2026</div>
           </div>
-          <div class="md-meta">
-            <div class="md-date">Pruefung ab 1. Juli 2026</div>
-            <div class="md-progress">
-              <div class="md-progress-bar"><span style="width:60%"></span></div>
-              <div class="md-progress-label">Setup 60 % · Mappe 87 % · Auto-Pilot aktiv</div>
-            </div>
-          </div>
-        </div>
-        <div class="md-actions">
-          <a href="/mockups/cockpit-mappe" class="btn-primary md-cta">Pruefungsmappe oeffnen</a>
+          <div class="plant-stage-badge">🌱 Wachstumsstufe 4/5</div>
         </div>
       </div>
     </section>
@@ -526,54 +529,60 @@ const isAdmin = true;
     .donut-meta strong { color: var(--color-ampel-a); font-size: 1.125rem; }
     .donut-meta .muted { font-size: 0.75rem; margin-top: 4px; }
 
-    /* MD-Countdown */
-    .md-countdown-wrap {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 24px;
-      align-items: center;
+    /* GrowthPlant-Hero (Pflanze rechts vom Donut, ersetzt MD-Countdown) */
+    .hero-plant {
+      background: linear-gradient(135deg, #E8F4F6 0%, #C5E8EB 100%);
+      position: relative;
+      overflow: hidden;
     }
-    .md-days {
-      background: linear-gradient(135deg, var(--color-petrol-700), var(--color-petrol-900));
-      color: #fff;
-      border-radius: var(--radius-md);
-      padding: 18px 24px;
+    .plant-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 4px 12px rgba(14,58,79,0.25);
-      animation: tick 2s ease-in-out infinite;
+      gap: 12px;
+      position: relative;
     }
-    @keyframes tick {
-      0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.02); }
+    .plant-svg {
+      filter: drop-shadow(0 6px 14px rgba(30,132,73,0.18));
+      animation: plant-sway 6s ease-in-out infinite;
+      transform-origin: 60px 150px;
     }
-    .md-num {
-      font-size: 3rem; font-weight: 800; line-height: 1;
-      font-variant-numeric: tabular-nums;
+    @keyframes plant-sway {
+      0%, 100% { transform: rotate(-1deg); }
+      50%      { transform: rotate(1deg); }
     }
-    .md-unit {
-      font-size: 0.75rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      opacity: 0.85;
-      margin-top: 6px;
+    .plant-caption {
+      text-align: center;
+      max-width: 320px;
     }
-    .md-meta { display: flex; flex-direction: column; gap: 10px; }
-    .md-date { font-size: 1.0625rem; font-weight: 600; color: var(--color-petrol-900); }
-    .md-progress-bar {
-      height: 8px;
-      background: var(--color-neutral-200);
-      border-radius: 4px;
-      overflow: hidden;
+    .plant-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--color-petrol-900);
+      margin-bottom: 4px;
+      line-height: 1.3;
     }
-    .md-progress-bar span {
-      display: block; height: 100%;
-      background: linear-gradient(90deg, var(--color-action-600), var(--color-ampel-a));
-      border-radius: 4px;
+    .plant-sub {
+      font-size: 0.8125rem;
+      color: var(--color-petrol-700);
+      opacity: 0.75;
+      line-height: 1.4;
     }
-    .md-progress-label { font-size: 0.75rem; color: var(--color-neutral-600); }
-    .md-actions { margin-top: 16px; }
-    .md-cta { width: 100%; }
+    .plant-stage-badge {
+      position: absolute;
+      bottom: -8px;
+      right: -8px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid var(--color-petrol-200);
+      color: var(--color-petrol-900);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(4px);
+      box-shadow: var(--shadow-sm);
+    }
 
     /* ─── Quick-Actions ─── */
     .quick-actions {
@@ -992,9 +1001,6 @@ const isAdmin = true;
       .quick-actions,
       .three-col,
       .auto-pilot-grid {
-        grid-template-columns: 1fr;
-      }
-      .md-countdown-wrap {
         grid-template-columns: 1fr;
       }
       .greeting { flex-direction: column; align-items: flex-start; }
