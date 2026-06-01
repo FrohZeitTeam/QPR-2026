@@ -139,14 +139,14 @@ class Organization(Base):
         # via .first() nondeterministisch. NULL ist erlaubt (Orgs ohne Abo).
         # Sowohl Postgres als auch SQLite (>=3.8.0) unterstützen partial indexes.
         Index(
-            "ix_orgs_stripe_customer_id",
+            "uq_org_stripe_customer",
             "stripe_customer_id",
             unique=True,
             postgresql_where=text("stripe_customer_id IS NOT NULL"),
             sqlite_where=text("stripe_customer_id IS NOT NULL"),
         ),
         Index(
-            "ix_orgs_stripe_subscription_id",
+            "uq_org_stripe_subscription",
             "stripe_subscription_id",
             unique=True,
             postgresql_where=text("stripe_subscription_id IS NOT NULL"),

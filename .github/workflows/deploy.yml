@@ -227,6 +227,7 @@ jobs:
   #    Erwartet, dass die Images qpr-prod/{backend,web,marketing}:<sha> bereits
   #    auf dem Server gebaut wurden (Standardfall nach einem regulären Deploy).
   #    Sonder-Alias: sha=previous → der letzte ":previous"-Stand wird wiederhergestellt.
+  #    Fallback ohne CI: `ssh root@$DEPLOY_HOST /root/qpr/infra/scripts/rollback.sh <sha>`
   # ─────────────────────────────────────────────────────────────────────────
   rollback:
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.sha != ''

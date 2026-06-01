@@ -145,6 +145,19 @@ vorhanden (`docker images qpr-prod/backend`). Da nur `:latest`/`:previous`
 sowie SHA-Tags lokal gehalten werden, lohnt sich gelegentliches Aufräumen
 mit `docker image prune` — **nicht** während eines Deploys.
 
+**Fallback ohne GitHub-Actions** (Runner-Ausfall, kein Internet vom Laptop):
+direkt auf dem Host ausführen — derselbe Effekt wie der CI-`rollback`-Job:
+
+```bash
+ssh root@188.245.172.75 '/root/qpr/infra/scripts/rollback.sh previous'
+ssh root@188.245.172.75 '/root/qpr/infra/scripts/rollback.sh <git-sha>'
+ssh root@188.245.172.75 '/root/qpr/infra/scripts/rollback.sh <git-sha> backend'  # nur ein Service
+```
+
+Das Skript prüft die Image-Tag-Existenz, biegt `:latest` um, ruft
+`docker compose up -d --force-recreate` und macht einen 30-s-Healthcheck
+gegen `/health`. Smoke-Tests dazu: `bash infra/scripts/tests/test_rollback.sh`.
+
 ### Pre-Deploy-Backups
 
 Verzeichnis: `/var/lib/qpr-backups/pre-deploy/` (Container-Host).
