@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MdCountdown from "../components/MdCountdown.astro";
+import SchemaOrg from "../components/SchemaOrg.astro";
 
-const title = "QM-Cockpit: in 30 Tagen ready für den 1. Juli 2026";
+const title = "QM-Cockpit: in 30 Tagen MD-Prüfungs-vorbereitet für den 1. Juli 2026";
 const description =
   "Express-Setup in 15 Minuten, sanfter Drip-Modus oder voll-automatischer Auto-Pilot — das QM-Cockpit liefert die Tier-A-Top-10-Aushänge sofort und führt Sie strukturiert bis zum MD-Stichtag.";
 
@@ -25,6 +26,8 @@ const tierATop10 = [
 ---
 
 <BaseLayout title={title} description={description}>
+
+  <SchemaOrg page="qm-cockpit" />
 
   <!-- ───────────────── HERO ───────────────── -->
   <section
@@ -53,7 +56,7 @@ const tierATop10 = [
       <MdCountdown id="hero" />
 
       <h1 id="qmc-hero-headline" style="margin: 0; color: var(--color-petrol-900); max-width: 22ch;">
-        QM in <span style="color: var(--color-ampel-a);">30 Tagen</span> ready.
+        In <span style="color: var(--color-ampel-a);">30 Tagen</span> MD-Prüfungs-vorbereitet.
       </h1>
 
       <p style="font-size: 1.125rem; line-height: 1.65; color: var(--color-neutral-600); max-width: 56ch; margin: 0;">
