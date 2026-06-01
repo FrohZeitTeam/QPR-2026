@@ -16,6 +16,7 @@ from app.api.cockpit import router as cockpit_router
 from app.api.atlas_public import router as atlas_public_router
 from app.api.branding import router as branding_router
 from app.api.cockpit_atlas import router as cockpit_atlas_router
+from app.api.cockpit_chat import router as cockpit_chat_router
 from app.api.config import router as config_router
 from app.api.cockpit_document_drafts import router as cockpit_document_drafts_router
 from app.api.delegations import router as delegations_router
@@ -30,6 +31,7 @@ from app.api.events import router as events_router
 from app.api.fachgespraech import router as fachgespraech_router
 from app.api.facts import router as facts_router
 from app.api.generator import router as generator_router
+from app.api.import_dokumente import router as import_dokumente_router
 from app.api.intake import router as intake_router
 from app.api.mappe import router as mappe_router
 from app.api.mappe_custom_sections import router as mappe_custom_sections_router
@@ -133,6 +135,7 @@ app.include_router(cases_router)
 app.include_router(catalog_router)
 app.include_router(cockpit_router)
 app.include_router(cockpit_atlas_router)
+app.include_router(cockpit_chat_router)
 app.include_router(atlas_public_router)
 app.include_router(config_router)
 app.include_router(documents_router)
@@ -148,6 +151,7 @@ app.include_router(events_router)
 app.include_router(fachgespraech_router)
 app.include_router(facts_router)
 app.include_router(generator_router)
+app.include_router(import_dokumente_router)
 app.include_router(intake_router)
 app.include_router(mappe_router)
 app.include_router(mappe_items_router)

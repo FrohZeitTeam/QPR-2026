@@ -42,6 +42,7 @@ from app.models.stripe_webhook_event import StripeWebhookEvent
 from app.models.auto_pilot_job import AutoPilotJob
 from app.models.atlas_update import AtlasUpdate, OrgUpdateNotification
 from app.models.chat_conversation import ChatConversation, ChatMessage
+from app.models.import_batch import ImportBatch, ImportItem
 from app.models.pflicht_delegation import PflichtDelegation
 
 __all__ = [
@@ -93,5 +94,7 @@ __all__ = [
     "OrgUpdateNotification",
     "ChatConversation",
     "ChatMessage",
+    "ImportBatch",
+    "ImportItem",
     "PflichtDelegation",
 ]
