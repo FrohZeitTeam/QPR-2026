@@ -21,6 +21,8 @@ export interface User {
   verified_email?: boolean;
   /** Onboarding-Coach #232: wenn true, blendet das Frontend den Walkthrough aus. */
   onboarding_coach_dismissed?: boolean;
+  /** R&D-Admin-Flag — entkoppelt von role=inhaber. Whitelist via ADMIN_EMAILS-ENV. */
+  is_admin?: boolean;
 }
 
 export interface UserUpdateMe {

@@ -139,9 +139,10 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
   const baseItems = showPortfolio
     ? [NAV_ITEMS[0], PORTFOLIO_ITEM, ...NAV_ITEMS.slice(1)]
     : NAV_ITEMS;
-  // R&D-Menupunkt nur fuer Inhaber:innen anhaengen. Backend prueft die Rolle
-  // nochmal — die Sidebar-Sichtbarkeit ist nur Komfort, kein Sicherheitsfeature.
-  const navItems = user.role === "inhaber"
+  // R&D-Menupunkt nur fuer is_admin-User (ADMIN_EMAILS-Whitelist, entkoppelt
+  // von role=inhaber — sonst saehen alle Kunden den internen Bereich).
+  // Backend prueft das Flag nochmal via require_admin — Sidebar nur Komfort.
+  const navItems = user.is_admin
     ? [...baseItems, RND_ITEM]
     : baseItems;
 

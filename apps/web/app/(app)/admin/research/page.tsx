@@ -63,7 +63,7 @@ export default function ResearchAdminPage() {
 
   useEffect(() => {
     if (authLoading || !user) return;
-    if (user.role !== "inhaber" && user.role !== "qmb") return;
+    if (!user.is_admin) return;
     setLoading(true);
     setError(null);
     apiFetch<ResearchQuestionListItem[]>("/api/admin/research/questions")
@@ -137,18 +137,18 @@ export default function ResearchAdminPage() {
   if (!user) {
     return null;
   }
-  if (user.role !== "inhaber" && user.role !== "qmb") {
+  if (!user.is_admin) {
     return (
       <div className="max-w-2xl">
         <PageHeader
           title="R&D Research"
-          description="Dieser Bereich ist Inhaber:innen und QMB vorbehalten."
+          description="Interner Bereich — nur fuer das R&D-Team."
         />
         <Card>
           <CardBody>
             <p className="text-sm text-gray-700">
-              Sie haben aktuell keine Berechtigung fuer den R&D-Bereich. Falls Sie
-              denken, das ist ein Fehler, melden Sie sich bei Ihrer Inhaber:in.
+              Sie haben aktuell keine Berechtigung fuer den R&D-Bereich.
+              Falls das ein Fehler ist, kontaktieren Sie das R&D-Team.
             </p>
           </CardBody>
         </Card>
