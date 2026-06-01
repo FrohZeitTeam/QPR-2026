@@ -159,6 +159,38 @@ cd apps/web     && npx tsc --noEmit && npx eslint .             # tsc muss 0 sei
 python apps/backend/scripts/validate_atlas_schema.py            # muss 0 sein
 ```
 
+## Deploy-Safety (Spill-Pravention)
+
+Am 2026-06-01 wurde versehentlich QPR-Code nach `/opt/famora/repo/` synchronisiert
+(Multi-Repo-Crossover). Seitdem gilt:
+
+- **NIEMALS** `rsync` direkt aufrufen, wenn das Ziel auf dem Prod-Host liegt.
+  Stattdessen IMMER ueber den Wrapper:
+  ```bash
+  infra/scripts/deploy-rsync.sh <source-dir> <target-dir> [extra-rsync-args]
+  ```
+- Erlaubte Ziel-Pfade (Whitelist im Wrapper, Regex
+  `^/opt/qpr/(apps/(backend|web|marketing)|infra)(/|$)`):
+  - `/opt/qpr/apps/backend`
+  - `/opt/qpr/apps/web`
+  - `/opt/qpr/apps/marketing`
+  - `/opt/qpr/infra`
+- Jeder andere Pfad (inkl. `/opt/famora/...`, `/opt/qpr/../etc`,
+  `/root/qpr-test`) wird mit `exit 99` geblockt + Sentry-Capture
+  (`tag:deploy_guard`).
+- Origin-Check: Source-Repo muss `FrohZeitTeam/QPR-2026` sein. Famora-Working-Copy
+  → Wrapper blockt.
+- Compose-Check: Wenn Source `docker-compose.prod.yml` enthaelt, muss diese
+  `image: qpr-prod/...` referenzieren.
+- Tests: `bash infra/scripts/tests/test_deploy_rsync.sh` (7 Cases, alle gruen
+  vor Commit).
+- Hintergrund + Lessons Learned: `docs/deploy-safety-adr.md` (ADR-0009).
+
+Wenn ein neuer Whitelist-Pfad noetig ist (z.B. `/opt/qpr/apps/admin`):
+1. Regex in `deploy-rsync.sh` erweitern
+2. Test-Case in `test_deploy_rsync.sh` hinzufuegen
+3. ADR-0009 mit Aenderungs-Notiz updaten
+
 ## Commit + Push
 
 - Commits direkt auf `feat/qpr-mvp` (Branch der CI/CD triggert)
