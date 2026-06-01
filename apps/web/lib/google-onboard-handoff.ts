@@ -19,7 +19,7 @@
 
 import type { GoogleIdentity } from "./auth-context";
 
-export interface GoogleOnboardHandoff extends GoogleIdentity {
+interface GoogleOnboardHandoff extends GoogleIdentity {
   /** Google-ID-Token (JWT). Nur in-memory, niemals in Storage schreiben. */
   credential: string;
 }
@@ -45,9 +45,4 @@ export function consumePendingGoogleOnboard(): GoogleOnboardHandoff | null {
 /** Manuelles Löschen (z. B. wenn die Nutzer:in den Flow abbricht). */
 export function clearPendingGoogleOnboard(): void {
   pending = null;
-}
-
-/** Nur für Tests / Debug-Zwecke: prüft, ob ein Handoff vorgemerkt ist. */
-export function hasPendingGoogleOnboard(): boolean {
-  return pending !== null;
 }

@@ -6,7 +6,7 @@
 // ─── Klassifikations-Labels ───────────────────────────────────────────────────
 
 /** Nutzerfreundliche Bezeichnungen für technische Klassifikationswerte. */
-export const CLASSIFICATION_LABELS: Record<string, string> = {
+const CLASSIFICATION_LABELS: Record<string, string> = {
   TEMPLATE: "Vorlage (sofort)",
   HYBRID: "Vorlage + KI-Text",
   KI: "KI-generiert",
@@ -23,7 +23,7 @@ export function classificationLabel(classification: string): string {
 // ─── Tooltip-Texte ────────────────────────────────────────────────────────────
 
 /** Kurze Erklärungen für den Info-Tooltip je Klassifikation. */
-export const CLASSIFICATION_TOOLTIPS: Record<string, string> = {
+const CLASSIFICATION_TOOLTIPS: Record<string, string> = {
   TEMPLATE:
     "Diese Vorlage wird direkt aus einem fertigen Muster erstellt – ohne KI-Unterstützung. Sofort nutzbar.",
   HYBRID:
@@ -38,7 +38,7 @@ export function classificationTooltip(classification: string): string {
 
 // ─── Nutzerfreundliche 503-Fehlermeldung ──────────────────────────────────────
 
-export const KI_UNAVAILABLE_MESSAGE =
+const KI_UNAVAILABLE_MESSAGE =
   "Die KI-Funktion ist für Ihren Dienst noch nicht aktiviert. Bitte wenden Sie sich an den Support.";
 
 /**

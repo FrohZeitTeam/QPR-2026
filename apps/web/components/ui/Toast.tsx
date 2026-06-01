@@ -17,7 +17,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 
-export type ToastTone = "info" | "progress" | "success" | "error";
+type ToastTone = "info" | "progress" | "success" | "error";
 
 const TONE_CLASSES: Record<ToastTone, string> = {
   info: "bg-petrol-700 text-white",

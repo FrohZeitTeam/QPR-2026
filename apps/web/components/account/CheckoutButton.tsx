@@ -96,5 +96,3 @@ export function CheckoutButton({
     </div>
   );
 }
-
-export default CheckoutButton;

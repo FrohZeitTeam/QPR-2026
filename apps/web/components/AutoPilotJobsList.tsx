@@ -236,5 +236,3 @@ export function AutoPilotJobsList() {
     </div>
   );
 }
-
-export default AutoPilotJobsList;

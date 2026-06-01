@@ -31,7 +31,7 @@ import { Button } from "@/components/ui";
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 
-export interface OnboardingCoachProps {
+interface OnboardingCoachProps {
   /** Aus dem Auth-Context (oder /api/me) — Flag aus dem Backend. */
   dismissed: boolean;
   /** Wird nach erfolgreichem Backend-Dismiss aufgerufen (z. B. refresh()). */

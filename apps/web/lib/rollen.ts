@@ -61,7 +61,7 @@ export const ROLLEN_ORDER: RolleKey[] = [
 ];
 
 /** Spezialwert: Pflicht betrifft jeden Mitarbeitenden — niemals ausfiltern. */
-export const ROLLE_ALLE = "alle-mitarbeitende" as const;
+const ROLLE_ALLE = "alle-mitarbeitende" as const;
 
 /**
  * Type-Guard: rohe YAML-Strings → bekannter RolleKey?

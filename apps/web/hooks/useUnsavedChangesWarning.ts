@@ -39,7 +39,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 
-export interface UnsavedChangesGuard {
+interface UnsavedChangesGuard {
   /**
    * Programmatische Navigation kapseln. Wenn dirty → Modal; sonst sofort.
    */
@@ -233,5 +233,3 @@ export function useUnsavedChangesWarning(
 
   return { confirmNavigation, modal, cancel };
 }
-
-export default useUnsavedChangesWarning;

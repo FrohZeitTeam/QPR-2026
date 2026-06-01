@@ -66,7 +66,7 @@ export interface StatusHistoryEntry {
 
 // ─── Issue #258: PflichtDetail ─────────────────────────────────────────────
 
-export interface QuelleRead {
+interface QuelleRead {
   gesetz: string;
   paragraph: string | null;
   link: string;
@@ -75,13 +75,13 @@ export interface QuelleRead {
   fundstelle_in_quelle: string | null;
 }
 
-export interface NachweisRead {
+interface NachweisRead {
   typ: string | null;
   format: string | null;
   aufbewahrung_jahre: number | null;
 }
 
-export interface PflichtInhaltRead {
+interface PflichtInhaltRead {
   art: string;
   beschreibung: string;
   verantwortlich: string[];
@@ -90,7 +90,7 @@ export interface PflichtInhaltRead {
   nachweis: NachweisRead | null;
 }
 
-export interface SanktionRead {
+interface SanktionRead {
   ordnungswidrigkeit: boolean;
   geldbusse_bis_eur: number | null;
   freiheitsstrafe_bis_jahre: number | null;
@@ -98,7 +98,7 @@ export interface SanktionRead {
   weitere_folgen: string[];
 }
 
-export interface GeltungsbereichRead {
+interface GeltungsbereichRead {
   rechtsform: string[];
   groesse: Record<string, number>;
   branche: string[];
@@ -106,17 +106,17 @@ export interface GeltungsbereichRead {
   leistung: string[];
 }
 
-export interface CrossRefRead {
+interface CrossRefRead {
   id: string;
   titel: string;
 }
 
-export interface AbhaengigkeitenRead {
+interface AbhaengigkeitenRead {
   setzt_voraus: CrossRefRead[];
   ersetzt: CrossRefRead[];
 }
 
-export interface MdQprAspektRead {
+interface MdQprAspektRead {
   betrifft: string[];
   pruefteil: string[];
 }
@@ -226,7 +226,7 @@ function extractError(e: unknown, fallback: string): string {
  * eingegrenzt. Default (undefined / false) ist unveraendertes Verhalten,
  * damit bestehende Cockpit/Express-Calls nicht beeintraechtigt sind.
  */
-export interface UseAtlasPflichtenOptions {
+interface UseAtlasPflichtenOptions {
   nurMd?: boolean;
 }
 

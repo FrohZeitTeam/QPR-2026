@@ -351,5 +351,3 @@ export function MappenEditor({ readOnly = false }: MappenEditorProps) {
     </div>
   );
 }
-
-export default MappenEditor;

@@ -25,7 +25,7 @@ export interface GoogleIdentity {
 }
 
 /** Org-Registrierung via Google (kein Passwort; Identität aus dem ID-Token). */
-export interface GoogleOnboardRequest {
+interface GoogleOnboardRequest {
   credential: string;
   org_name: string;
   pruefteil: Pruefteil;

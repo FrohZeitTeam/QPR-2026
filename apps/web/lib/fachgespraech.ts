@@ -9,7 +9,7 @@
 import { apiFetch } from "@/lib/api";
 
 export type FgMode = "einfach" | "standard" | "streng";
-export type FgBewertung =
+type FgBewertung =
   | "A"
   | "B"
   | "C"
@@ -19,13 +19,13 @@ export type FgBewertung =
   | "freitext"
   | "offen";
 
-export interface FgQbOption {
+interface FgQbOption {
   qb_key: string;
   qb_title: string;
   bewertungstyp: string;
 }
 
-export interface FgModeOption {
+interface FgModeOption {
   key: FgMode;
   label: string;
 }
@@ -37,7 +37,7 @@ export interface FgOptions {
   disclaimer: string;
 }
 
-export interface FgFeedbackJson {
+interface FgFeedbackJson {
   luecken?: string[];
   staerken?: string[];
   quelle_item_code?: string | null;
@@ -66,27 +66,20 @@ export interface FgSessionSummary {
   closed_at: string | null;
 }
 
-export interface FgSessionDetail extends FgSessionSummary {
-  facts_snapshot: Record<string, unknown> | null;
-  summary_json: Record<string, unknown> | null;
-  turns: FgTurn[];
-  disclaimer: string;
-}
-
-export interface FgStartResponse {
+interface FgStartResponse {
   session: FgSessionSummary;
   frage: FgTurn;
   disclaimer: string;
 }
 
-export interface FgAnswerResponse {
+interface FgAnswerResponse {
   bewerteter_turn: FgTurn;
   naechste_frage: FgTurn | null;
   abgeschlossen: boolean;
   disclaimer: string;
 }
 
-export interface FgFinishResponse {
+interface FgFinishResponse {
   summary: Record<string, unknown>;
   disclaimer: string;
 }
@@ -102,14 +95,6 @@ export function startSession(qb_key: string, mode: FgMode) {
   });
 }
 
-export function listSessions() {
-  return apiFetch<FgSessionSummary[]>("/api/fachgespraech/sessions");
-}
-
-export function getSession(id: number) {
-  return apiFetch<FgSessionDetail>(`/api/fachgespraech/sessions/${id}`);
-}
-
 export function submitAnswer(id: number, antwort: string) {
   return apiFetch<FgAnswerResponse>(`/api/fachgespraech/sessions/${id}/antwort`, {
     method: "POST",
@@ -121,10 +106,6 @@ export function finishSession(id: number) {
   return apiFetch<FgFinishResponse>(`/api/fachgespraech/sessions/${id}/abschluss`, {
     method: "POST",
   });
-}
-
-export function deleteSession(id: number) {
-  return apiFetch<void>(`/api/fachgespraech/sessions/${id}`, { method: "DELETE" });
 }
 
 // ─── Ampel-Mapping (Bewertung → Badge-Ton + Label) ──────────────────────────────

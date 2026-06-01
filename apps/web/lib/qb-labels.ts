@@ -7,7 +7,7 @@
 
 export type Pruefteil = "1a" | "1b";
 
-export interface QbInfo {
+interface QbInfo {
   /** Warmer Klartext-Name (prominent in der UI). */
   friendly: string;
   /** Amtlicher QPR-Titel (kleine Unterzeile, für Nachvollziehbarkeit). */
@@ -21,7 +21,7 @@ export interface QbInfo {
  * 1a hat QB1–QB5; 1b hat QB1, QB2, QB4, QB5 (kein QB3 – das sind die
  * ärztlich verordneten Maßnahmen, die es im Betreuungsdienst nicht gibt).
  */
-export const QB_INFO: Record<Pruefteil, Record<string, QbInfo>> = {
+const QB_INFO: Record<Pruefteil, Record<string, QbInfo>> = {
   "1a": {
     QB1: { icon: "🛡️", friendly: "Sichere Versorgung & Risiken im Blick", official: "QB 1 – Allgemeine und risikobezogene Aspekte" },
     QB2: { icon: "🤝", friendly: "Was wir vereinbart haben",              official: "QB 2 – Individuell vereinbarte Leistungen" },
@@ -66,7 +66,7 @@ export function qbLabel(key: string, pruefteil: Pruefteil = "1a"): string {
 // ─── Rollen-Labels ────────────────────────────────────────────────────────────
 
 /** Lesbare Bezeichnungen für Benutzerrollen. */
-export const ROLE_LABELS: Record<string, string> = {
+const ROLE_LABELS: Record<string, string> = {
   inhaber: "Inhaber/in",
   qmb: "QMB",
   pflegekraft: "Pflegekraft",
@@ -158,11 +158,3 @@ export const TONE_CHIP_CLASS: Record<StatusTone, string> = {
   grau: "bg-gray-100 text-gray-600",
 };
 
-/** Tailwind-Klassen für die Kachelfärbung (Rahmen + Hintergrund) je Tönung. */
-export const TONE_CARD_CLASS: Record<StatusTone, string> = {
-  gruen: "border-green-300 bg-green-50/60",
-  gelb: "border-yellow-300 bg-yellow-50/60",
-  orange: "border-orange-300 bg-orange-50/60",
-  rot: "border-red-300 bg-red-50/60",
-  grau: "border-gray-200 bg-white",
-};

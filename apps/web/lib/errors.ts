@@ -6,7 +6,7 @@
  * Alle anderen Fehler → generischer Text aus dem API-Fehler oder Fallback.
  */
 
-export const TRIAL_EXPIRED_MESSAGE =
+const TRIAL_EXPIRED_MESSAGE =
   "Ihre Testphase ist abgelaufen. Bitte schalten Sie Ihren Vollzugang frei (info@froehlichdienste.de).";
 
 /**

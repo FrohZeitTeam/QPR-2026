@@ -76,7 +76,7 @@ function loadGisScript(): Promise<void> {
 
 // Diskriminierte Union: erzwingt im UI-Code eine bewusste Verzweigung statt
 // „truthy/falsy auf clientId".
-export type ConfigState =
+type ConfigState =
   | { kind: "loading" }
   | { kind: "ready"; clientId: string }
   | { kind: "disabled" }

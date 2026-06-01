@@ -23,7 +23,7 @@ export function apiUrl(path: string): string {
 // ─── Aktive Org (Multi-Org #19) ─────────────────────────────────────────────────
 // Der Org-Wechsler legt die gewählte Mandanten-Org in localStorage ab; jeder Request
 // schickt sie als X-Org-Id. Ohne Eintrag → Heim-Org (Backend-Default).
-export const ACTIVE_ORG_KEY = "qpr_active_org";
+const ACTIVE_ORG_KEY = "qpr_active_org";
 
 export function getActiveOrgId(): string | null {
   if (typeof window === "undefined") return null;

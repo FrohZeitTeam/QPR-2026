@@ -11,7 +11,7 @@ import { apiFetch } from "@/lib/api";
 
 // item_codes mit Bibliotheks-Bezug — Union über beide Prüfteile. Das Backend
 // entscheidet prüfteil-genau; das Panel versteckt sich bei leerer Antwort.
-export const LIBRARY_ITEMS = new Set([
+const LIBRARY_ITEMS = new Set([
   "QB5.1.2", "QB5.2.2", "QB5.3.5",   // 1a
   "QB1.2.1", "QB1.3.1", "QB3.2.2",   // 1b
 ]);

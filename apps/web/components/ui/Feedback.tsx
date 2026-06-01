@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 // ─── Alert / Callout ───────────────────────────────────────────────────────────
 
-export type AlertTone = "info" | "success" | "warning" | "error";
+type AlertTone = "info" | "success" | "warning" | "error";
 
 const ALERT_TONE: Record<AlertTone, string> = {
   info: "bg-petrol-50 border-petrol-200 text-petrol-800",
@@ -65,9 +65,3 @@ export function EmptyState({ icon, title, description, action, className }: Empt
   );
 }
 
-// ─── Skeleton ────────────────────────────────────────────────────────────────────
-
-/** Lade-Platzhalter (Pulse). */
-export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-md bg-gray-200", className)} />;
-}

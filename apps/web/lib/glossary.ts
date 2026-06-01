@@ -26,16 +26,12 @@ export const GLOSSARY: Record<string, string> = {
     "Readiness-Check: Interne Vorbereitung auf die MD-Qualitätsprüfung. Sie beantworten alle Prüfkriterien selbst und erkennen so Lücken, bevor der Prüfer kommt.",
 };
 
-export function glossaryText(key: keyof typeof GLOSSARY): string {
-  return GLOSSARY[key] ?? "";
-}
-
 /**
  * Fachbegriffe, die in Readiness-Fragen vorkommen und für Quereinsteiger ohne
  * Pflege-Ausbildung erklärt werden (Persona-Befund 10). Werden im Fragetext
  * erkannt und als Tooltip-Chip angeboten.
  */
-export const FACHBEGRIFFE: { label: string; pattern: RegExp; text: string }[] = [
+const FACHBEGRIFFE: { label: string; pattern: RegExp; text: string }[] = [
   { label: "Dekubitus", pattern: /dekubitus\w*/i, text: "Druckgeschwür: Hautschädigung durch anhaltenden Druck (v. a. bei Immobilität). Vorbeugung = Dekubitusprophylaxe (DNQP-Expertenstandard)." },
   { label: "Kontraktur", pattern: /kontraktur\w*/i, text: "Dauerhafte Versteifung/Verkürzung von Gelenken oder Muskeln durch Bewegungsmangel; Vorbeugung durch Bewegungsförderung." },
   { label: "PEG", pattern: /\bPEG\b/, text: "Perkutane endoskopische Gastrostomie: künstlicher Ernährungszugang durch die Bauchdecke in den Magen." },

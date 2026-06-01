@@ -25,5 +25,3 @@ export const logger = {
   // damit Sentry/Browser-DevTools sie aufgreifen koennen.
   error: (...args: LogArgs) => console.error(...args),
 };
-
-export default logger;

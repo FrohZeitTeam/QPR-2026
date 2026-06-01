@@ -181,5 +181,3 @@ export function RefundRequestForm() {
     </section>
   );
 }
-
-export default RefundRequestForm;

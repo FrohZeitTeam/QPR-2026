@@ -10,10 +10,10 @@
 import { apiFetch } from "@/lib/api";
 
 export type IntakeSignal = "stark" | "teil" | "offen" | "nz";
-export type IntakeInputKind = "single" | "multi" | "scale" | "freetext_struct";
-export type IntakeActionKind = "dokument" | "prozess" | "nachweis";
+type IntakeInputKind = "single" | "multi" | "scale" | "freetext_struct";
+type IntakeActionKind = "dokument" | "prozess" | "nachweis";
 
-export interface IntakeAction {
+interface IntakeAction {
   action_kind: IntakeActionKind;
   target: string;
 }
@@ -29,7 +29,7 @@ export interface IntakeOption {
   actions: IntakeAction[];
 }
 
-export interface IntakeQuestion {
+interface IntakeQuestion {
   id: number;
   item_id: number;
   question_key: string;
@@ -51,7 +51,7 @@ export interface IntakeItem {
   questions: IntakeQuestion[];
 }
 
-export interface IntakeQbGroup {
+interface IntakeQbGroup {
   qb_key: string;
   qb_title: string;
   bewertungstyp: string;
@@ -59,7 +59,7 @@ export interface IntakeQbGroup {
   items: IntakeItem[];
 }
 
-export interface IntakeResponse {
+interface IntakeResponse {
   id: number;
   question_id: number;
   selected_option_ids: number[];
@@ -78,7 +78,7 @@ export interface IntakeCatalog {
   total_question_count: number;
 }
 
-export interface IntakeMassnahme {
+interface IntakeMassnahme {
   item_code: string;
   qb_key: string;
   text: string;
@@ -87,7 +87,7 @@ export interface IntakeMassnahme {
 }
 
 /** Stärke mit lesbarem Item-Text (#37). */
-export interface IntakeStaerke {
+interface IntakeStaerke {
   item_code: string;
   qb_key: string;
   text: string;

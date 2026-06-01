@@ -8,7 +8,7 @@
  * feld_pfad ist gleichzeitig der Server-Key im PUT-Body.
  */
 
-export type ProfilFeldTyp = "bool" | "int" | "enum" | "enum_array" | "string";
+type ProfilFeldTyp = "bool" | "int" | "enum" | "enum_array" | "string";
 
 export interface ProfilFeldDef {
   /** Pfad-Notation (Server-Key), z.B. 'org.btm_behandlung'. */

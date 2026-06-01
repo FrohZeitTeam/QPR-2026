@@ -50,7 +50,7 @@ interface UpdateResult {
   geaenderte_felder: string[];
 }
 
-export type ProfilFelderUpdate = Record<string, unknown>;
+type ProfilFelderUpdate = Record<string, unknown>;
 
 interface UseAtlasProfilResult {
   profil: AtlasProfil | null;

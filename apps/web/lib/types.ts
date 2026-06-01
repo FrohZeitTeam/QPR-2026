@@ -56,15 +56,6 @@ export interface PortfolioResponse {
   anzahl: number;
 }
 
-export interface StandortCreateRequest {
-  name: string;
-  pruefteil: Pruefteil;
-  ik_number?: string | null;
-  street?: string | null;
-  postal_code?: string | null;
-  city?: string | null;
-}
-
 export interface Org {
   id: number;
   name: string;
@@ -120,7 +111,7 @@ export interface Org {
 }
 
 /** Tarif-Schlüssel (Phase 5). Trial zeigt die Pro-Vorschau. */
-export type TierKey = "free" | "basis" | "pro" | "multi" | "integration" | "trial";
+type TierKey = "free" | "basis" | "pro" | "multi" | "integration" | "trial";
 
 export interface OrgUpdateRequest {
   name?: string;
@@ -168,7 +159,7 @@ export type ImportVendor =
   | "myneva"
   | "generic";
 
-export interface StammdatenImportUnmapped {
+interface StammdatenImportUnmapped {
   column: string;
   value: string;
 }
@@ -205,10 +196,6 @@ export interface MemberInviteRequest {
   last_name: string;
   role: UserRole;
   phone?: string | null;
-}
-
-export interface MemberRoleUpdateRequest {
-  role: UserRole;
 }
 
 // ─── Onboarding ───────────────────────────────────────────────────────────────
@@ -257,7 +244,7 @@ export interface CatalogAspect {
   items: CatalogItem[];
 }
 
-export interface CatalogVersionMeta {
+interface CatalogVersionMeta {
   id: number;
   pruefteil: string;
   version: string;
@@ -289,7 +276,7 @@ export type AnswerStatus =
   | "ja"
   | "nein"
   | "tnz";
-export type AssessmentStatus = "in_progress" | "completed" | "archived";
+type AssessmentStatus = "in_progress" | "completed" | "archived";
 export type AmpelValue = "gruen" | "gelb" | "rot" | "n/a";
 
 export interface AssessmentListItem {
@@ -385,7 +372,7 @@ export interface GapsResponse {
 }
 
 /** KI-Maßnahme zu einer Readiness-Lücke (Issue #228). */
-export interface KiAction {
+interface KiAction {
   title: string;
   detail: string;
   effort_estimate: "gering" | "mittel" | "hoch";
@@ -399,13 +386,6 @@ export interface KiActionsResponse {
   cached: boolean;
   ki_enabled: boolean;
   hint: string | null;
-}
-
-export interface AssessmentCreateRequest {
-  title?: string;
-  pruefteil?: string;
-  /** Prüfjahr (#Versionierung) — optional; ohne Angabe setzt der Server das aktuelle Jahr. */
-  pruefjahr?: number;
 }
 
 // ── Jahres-Verlauf (#Versionierung) ──────────────────────────────────────────
@@ -428,13 +408,6 @@ export interface VerlaufJahr {
 export interface VerlaufResponse {
   jahre: VerlaufJahr[];
   anzahl_jahre: number;
-}
-
-export interface AnswerUpsertRequest {
-  status: AnswerStatus;
-  note?: string | null;
-  // Bei C/D-Einstufung: bereits negative Folgen eingetreten? (→ D statt C)
-  negative_folgen?: boolean | null;
 }
 
 // ─── Documents ───────────────────────────────────────────────────────────────
@@ -502,17 +475,13 @@ export interface DocumentReleaseRequest {
   change_note?: string | null;
 }
 
-export interface DocumentRejectRequest {
-  reason: string;
-}
-
 export interface DocumentNewVersionRequest {
   change_note?: string | null;
 }
 
 // ─── Generator ────────────────────────────────────────────────────────────────
 
-export interface GeneratorTemplateExtraField {
+interface GeneratorTemplateExtraField {
   key: string;
   label: string;
   multiline?: boolean;
@@ -541,10 +510,6 @@ export interface GeneratorTemplate {
   variants?: GeneratorTemplateVariant[];
 }
 
-export interface MappeRequest {
-  qb_filter?: string[] | null;
-}
-
 // ─── Mappen-Soll-Slot-Modell (Phase 1) ────────────────────────────────────────
 
 /** Status eines Slots in der Mappen-Soll-Ansicht. */
@@ -561,7 +526,7 @@ export type SlotStatus =
 export type SlotKind = "dokument" | "praxisnachweis";
 
 /** Knapp gehaltene Dokument-Referenz innerhalb eines Slots. */
-export interface SlotDocument {
+interface SlotDocument {
   id: number;
   title: string;
   is_generated: boolean;
@@ -598,7 +563,7 @@ export interface MappeSlotsResponse {
   slots: MappeSlot[];
 }
 
-export interface CoverageOverall {
+interface CoverageOverall {
   slots_required: number;
   slots_fulfilled: number;
   slots_in_progress: number;
@@ -614,7 +579,7 @@ export interface CoverageByQb {
   status_counts: Record<string, number>;
 }
 
-export interface CoverageWarningItem {
+interface CoverageWarningItem {
   slot_key: string;
   qb_key: string;
   title: string;
@@ -713,20 +678,6 @@ export interface EventActionUpdateRequest {
   result_text?: string | null;
 }
 
-// ─── Config ───────────────────────────────────────────────────────────────────
-
-export interface ConfigResponse {
-  pruefteil_options: string[];
-  roles: string[];
-}
-
-// ─── API Error ────────────────────────────────────────────────────────────────
-
-export interface ApiError {
-  status: number;
-  detail: string;
-}
-
 // ─── Personalstamm (Mitarbeiter & Qualifikationen) ────────────────────────────
 
 export interface StaffMember {
@@ -765,7 +716,7 @@ export const STAFF_FUNCTION_LABELS: Record<string, string> = Object.fromEntries(
 );
 
 // ─── Fristen-Wächter / „Heute"-Überblick (#14) ──────────────────────────────────
-export interface CockpitDocItem {
+interface CockpitDocItem {
   id: number;
   title: string;
   qb_key: string | null;
@@ -775,7 +726,7 @@ export interface CockpitDocItem {
   kind: "abgelaufen" | "faellig";
 }
 
-export interface CockpitActionItem {
+interface CockpitActionItem {
   id: number;
   event_id: number;
   event_title: string;
@@ -839,18 +790,7 @@ export interface DigestSettingsResponse {
   subscriptions: DigestSubscription[];
 }
 
-export interface DigestSubscriptionIn {
-  digest_kind: DigestKind;
-  enabled: boolean;
-  weekday: number | null;
-  recipients_role: string;
-}
-
-export interface DigestSettingsUpdate {
-  subscriptions: DigestSubscriptionIn[];
-}
-
-export interface DigestRow {
+interface DigestRow {
   category: string;
   text: string;
   extra: Record<string, unknown>;
@@ -868,7 +808,7 @@ export interface DigestPreviewResponse {
 export type CaseMobilitaet = "mobil" | "eingeschr" | "immobil";
 export type CaseKognition = "unauffaellig" | "leicht_mittel" | "schwer";
 export type CaseHkpAufwand = "keiner" | "gering" | "hoch";
-export type CaseStatus = "aktiv" | "archiviert";
+type CaseStatus = "aktiv" | "archiviert";
 export type GliedIntern =
   | "bedarf"
   | "planung"
@@ -876,7 +816,7 @@ export type GliedIntern =
   | "wirksamkeit"
   | "nachsteuerung";
 export type CaseSignal = "stark" | "teil" | "offen" | "nz";
-export type SignalStrang = "ergebnisqualitaet" | "schutz" | "info";
+type SignalStrang = "ergebnisqualitaet" | "schutz" | "info";
 export type CaseSchwere = "hinweis" | "risiko" | "schwer";
 
 export interface CareCase {
@@ -916,7 +856,7 @@ export interface CaseChain {
   glieder: ChainGlied[];
 }
 
-export interface CaseFinding {
+interface CaseFinding {
   id: number | null;
   regel_code: string;
   qb_key: string;
@@ -957,15 +897,6 @@ export interface CasePlausibilityDetail {
   straenge: Record<string, StrangResult>;
   disclaimer: string;
   fachabnahme_aktiv: boolean;
-}
-
-export interface ChainLinkUpdateRequest {
-  qb_key: string;
-  item_code?: string | null;
-  signal: CaseSignal;
-  signal_strang?: SignalStrang;
-  belegt_durch_event_id?: number | null;
-  note?: string | null;
 }
 
 export interface StichprobeVorschlag {

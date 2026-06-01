@@ -33,36 +33,15 @@ export type Capability =
   | "integration"
   | "multi_site";
 
-export const CAPABILITY = {
-  DIAGNOSE: "diagnose",
-  MAPPE: "mappe",
-  EVENTS: "events",
-  GENERATOR: "generator",
-  WORD_EXPORT: "word_export",
-  DUAL_USE: "dual_use",
-  VERSIONING: "versioning",
-  INTEGRATION: "integration",
-  MULTI_SITE: "multi_site",
-} as const satisfies Record<string, Capability>;
-
 // ─── Tarife ────────────────────────────────────────────────────────────────────
 
-export type Tier = "free" | "basis" | "pro" | "multi" | "integration" | "trial";
-
-/** Die kaufbaren Tarife (Trial ist kein eigener Kauf-Tarif). */
-export const PURCHASABLE_TIERS: Exclude<Tier, "trial">[] = [
-  "free",
-  "basis",
-  "pro",
-  "multi",
-  "integration",
-];
+type Tier = "free" | "basis" | "pro" | "multi" | "integration" | "trial";
 
 /**
  * Tarif → erstmals freigeschaltete Capabilities (monoton, additiv).
  * Referenz / Fallback, falls `org.capabilities` fehlt.
  */
-export const TIER_CAPABILITIES: Record<Exclude<Tier, "trial">, Capability[]> = {
+const TIER_CAPABILITIES: Record<Exclude<Tier, "trial">, Capability[]> = {
   free: ["diagnose"],
   basis: ["diagnose", "mappe", "events"],
   pro: [
@@ -96,42 +75,6 @@ export const TIER_CAPABILITIES: Record<Exclude<Tier, "trial">, Capability[]> = {
     "integration",
     "multi_site",
   ],
-};
-
-/**
- * Welcher (kaufbare) Tarif schaltet eine Capability ERSTMALS frei?
- * Genutzt für „ab Basis/Pro/Integration"-Hinweise.
- */
-export const CAPABILITY_TIER: Record<Capability, Exclude<Tier, "trial">> = {
-  diagnose: "free",
-  mappe: "basis",
-  events: "basis",
-  generator: "pro",
-  word_export: "pro",
-  dual_use: "pro",
-  versioning: "pro",
-  integration: "integration",
-  multi_site: "multi",
-};
-
-// ─── Tarif-Labels & Reihenfolge ────────────────────────────────────────────────
-
-/** Anzeige-Reihenfolge / Rang eines Tarifs (Trial ~ Pro-Vorschau). */
-export const TIER_RANK: Record<Tier, number> = {
-  free: 0,
-  basis: 1,
-  pro: 2,
-  trial: 2,
-  multi: 3,
-  integration: 4,
-};
-
-export const TIER_LABEL: Record<Exclude<Tier, "trial">, string> = {
-  free: "Free / Diagnose",
-  basis: "Basis",
-  pro: "Pro",
-  multi: "Multi-Zugang",
-  integration: "Integration",
 };
 
 // ─── hasCapability ─────────────────────────────────────────────────────────────
