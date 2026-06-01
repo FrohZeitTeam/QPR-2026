@@ -83,15 +83,30 @@ if settings.sentry_dsn:
     def _before_send(event, hint):
         return _scrub(event)
 
+    # Release-Tag: settings.sentry_release > GIT_SHA-Env > "unknown".
+    # GIT_SHA wird von docker-compose.prod.yml als Build-/Container-Label
+    # injiziert; ohne Tag waeren Crash-Issues nicht eindeutig einer Version
+    # zuzuordnen, was die Diagnose von Restart-Loops massiv erschwert.
+    _release_tag = (
+        settings.sentry_release
+        or os.environ.get("GIT_SHA")
+        or "unknown"
+    )
+
     sentry_sdk.init(
         dsn=settings.sentry_dsn,
         environment=settings.sentry_environment,
-        release=settings.sentry_release or None,
+        release=_release_tag,
         traces_sample_rate=settings.sentry_traces_sample_rate,
         send_default_pii=False,
         before_send=_before_send,
         integrations=[FastApiIntegration(), SqlalchemyIntegration()],
     )
+    # Tags global setzen, damit jedes Event (auch capture_message) den
+    # Release-Bezug haelt — Alert-Regel "neuer release X taucht > N-mal in
+    # 10 min auf" wird damit zuverlaessig ausgeloest.
+    sentry_sdk.set_tag("release", _release_tag)
+    sentry_sdk.set_tag("git_sha", os.environ.get("GIT_SHA", "unknown"))
 
 app = FastAPI(
     title="QPR-2026 API",
@@ -114,6 +129,39 @@ async def _recursion_error_handler(request: Request, exc: RecursionError):
     return JSONResponse(
         status_code=422,
         content={"detail": "Anfrage konnte nicht verarbeitet werden (zu tief verschachtelt)"},
+    )
+
+
+@app.exception_handler(Exception)
+async def _unhandled_exception_handler(request: Request, exc: Exception):
+    """Globaler Fallback: meldet *jede* unerwartete Exception an Sentry,
+    bevor FastAPI das 500-Default zurueckgibt.
+
+    Hintergrund: ohne explizites capture verschluckte die FastAPI-Default-
+    Behandlung manche Exceptions, die nicht durch die SentryAsgiMiddleware
+    propagierten (z. B. innerhalb der StreamingResponse-Iteration). Das war
+    der Grund, warum der 7h-Restart-Loop in Sentry unsichtbar war.
+    """
+    if settings.sentry_dsn:
+        try:
+            import sentry_sdk
+
+            with sentry_sdk.push_scope() as scope:
+                scope.set_tag("where", "global_handler")
+                scope.set_tag("path", request.url.path)
+                scope.set_tag("method", request.method)
+                sentry_sdk.capture_exception(exc)
+        except Exception:  # noqa: BLE001
+            # Sentry-Versand darf den Response-Pfad nie killen.
+            logger.exception("sentry_capture_failed")
+    logger.error(
+        "unhandled_exception",
+        exc_type=type(exc).__name__,
+        path=request.url.path,
+    )
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Interner Serverfehler"},
     )
 
 
@@ -217,6 +265,25 @@ def health(response: Response) -> dict:
     healthy = db_ok and atlas_info["loaded"]
     if not healthy:
         response.status_code = 503
+        # Crash-Detector: jeder fehlgeschlagene Healthcheck ist ein
+        # error-Level-Sentry-Event (kein info), damit die Alert-Regel
+        # "neue error-Issues in 5 min" sofort eine Mail ausloest.
+        if settings.sentry_dsn:
+            try:
+                import sentry_sdk
+
+                with sentry_sdk.push_scope() as scope:
+                    scope.set_tag("where", "health_check")
+                    scope.set_tag("db_ok", str(db_ok).lower())
+                    scope.set_tag("atlas_loaded", str(atlas_info["loaded"]).lower())
+                    scope.set_extra("db_error", db_error)
+                    scope.set_extra("atlas_info", atlas_info)
+                    sentry_sdk.capture_message(
+                        "health_check_failed",
+                        level="error",
+                    )
+            except Exception:  # noqa: BLE001
+                logger.exception("sentry_capture_failed")
 
     payload: dict = {
         "status": "ok" if healthy else "degraded",
@@ -360,3 +427,37 @@ def on_startup() -> None:
     _require_production_hardening()
     _require_central_limiter_storage_for_workers()
     logger.info("qpr_backend_started", env=settings.sentry_environment)
+    # Lifecycle-Breadcrumb (Issue: 7h-Restart-Loop blieb unbemerkt).
+    # info-Level reicht hier — die Alert-Regel zaehlt Starts in 10 min,
+    # ein Restart-Loop wird also auch ohne error-Level sichtbar.
+    if settings.sentry_dsn:
+        try:
+            import sentry_sdk
+
+            sentry_sdk.capture_message(
+                "backend_startup_complete",
+                level="info",
+            )
+        except Exception:  # noqa: BLE001
+            logger.exception("sentry_capture_failed")
+
+
+@app.on_event("shutdown")
+def on_shutdown() -> None:
+    """Sauberer Shutdown-Marker. warning-Level, weil ein Shutdown im
+    Steady-State nicht passieren sollte — Restart-Loop wird so eindeutig
+    in Sentry sichtbar (alle 60 s ein warning-Event)."""
+    logger.warning("qpr_backend_shutdown", env=settings.sentry_environment)
+    if settings.sentry_dsn:
+        try:
+            import sentry_sdk
+
+            sentry_sdk.capture_message(
+                "backend_shutdown",
+                level="warning",
+            )
+            # Flush blockiert max 2 s — verhindert, dass das Event beim
+            # SIGTERM verloren geht.
+            sentry_sdk.flush(timeout=2.0)
+        except Exception:  # noqa: BLE001
+            logger.exception("sentry_capture_failed")

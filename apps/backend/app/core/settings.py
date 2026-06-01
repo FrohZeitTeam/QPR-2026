@@ -94,6 +94,9 @@ class Settings(BaseSettings):
     sentry_dsn: str = ""
     sentry_environment: str = "dev"
     sentry_traces_sample_rate: float = 0.0
+    # Release-Tag fuer Sentry. Wird primaer aus GIT_SHA-Env befuellt (gesetzt
+    # via docker-compose.prod.yml-Label). Erlaubt Sentry-Alerts pro Commit zu
+    # gruppieren und Regressionen klar dem Restart-/Crash-Bauteil zuzuordnen.
     sentry_release: str = ""
 
     # Rate-Limiting
