@@ -62,11 +62,17 @@ class Settings(BaseSettings):
     stripe_price_id: str = ""  # Einzel-Monatspreis (80 €) — von scripts.stripe_setup
     # Multi-Zugang (199 €, Träger-Bündel #100) — separater Preis, eigener Tier 'multi'.
     stripe_price_id_multi: str = ""
+    # Flex-Plan (Issue #13): 199 €/Monat, monatlich kündbar — kein 24-Monats-Commitment.
+    # Adressiert Kunden, die das 24-Monats-Bindungsrisiko scheuen und bereit sind,
+    # dafür den höheren Monatspreis zu zahlen. Tier identisch zum Einzel-Tarif.
+    stripe_price_id_flex: str = ""
     # subscription_tier, der bei aktivem Abo gesetzt wird (= voller Funktionsumfang).
     stripe_plan_tier: str = "pro"
     billing_commitment_months: int = 24
     billing_price_eur: int = 80         # nur Anzeige (Einzel)
     billing_price_eur_multi: int = 199  # nur Anzeige (Multi-Zugang)
+    billing_price_eur_flex: int = 199   # nur Anzeige (Flex, monatlich kündbar)
+    billing_commitment_months_flex: int = 0  # Flex hat keine Mindestlaufzeit
 
     @property
     def billing_enabled(self) -> bool:
@@ -75,6 +81,10 @@ class Settings(BaseSettings):
     @property
     def multi_billing_enabled(self) -> bool:
         return bool(self.stripe_secret_key and self.stripe_price_id_multi)
+
+    @property
+    def flex_billing_enabled(self) -> bool:
+        return bool(self.stripe_secret_key and self.stripe_price_id_flex)
 
     # Observability
     log_level: str = "INFO"

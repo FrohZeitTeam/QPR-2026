@@ -54,13 +54,34 @@ def _ensure_customer(db: Session, org: Organization) -> str:
     return customer["id"]
 
 
-def _price_for_plan(plan: str) -> tuple[str, int]:
-    """(price_id, anzeige_eur) für den gewählten Plan. 503, wenn nicht konfiguriert."""
+def _price_for_plan(plan: str) -> tuple[str, int, int]:
+    """(price_id, anzeige_eur, commitment_months) für den gewählten Plan.
+
+    Issue #13: ``flex`` (199 €/Monat, monatlich kündbar) als dritte Option neben
+    ``single`` (80 €, 24 Monate) und ``multi`` (199 €, 24 Monate). 503, wenn der
+    jeweilige Plan in den Settings nicht konfiguriert ist.
+    """
     if plan == "multi":
         if not settings.stripe_price_id_multi:
             raise HTTPException(status_code=503, detail="Multi-Zugang ist nicht konfiguriert.")
-        return settings.stripe_price_id_multi, settings.billing_price_eur_multi
-    return settings.stripe_price_id, settings.billing_price_eur
+        return (
+            settings.stripe_price_id_multi,
+            settings.billing_price_eur_multi,
+            settings.billing_commitment_months,
+        )
+    if plan == "flex":
+        if not settings.stripe_price_id_flex:
+            raise HTTPException(status_code=503, detail="Flex-Plan ist nicht konfiguriert.")
+        return (
+            settings.stripe_price_id_flex,
+            settings.billing_price_eur_flex,
+            settings.billing_commitment_months_flex,
+        )
+    return (
+        settings.stripe_price_id,
+        settings.billing_price_eur,
+        settings.billing_commitment_months,
+    )
 
 
 def create_checkout_session(
@@ -68,11 +89,19 @@ def create_checkout_session(
 ) -> str:
     """Erzeugt eine Stripe-Checkout-Session (Abo) und gibt die URL zurück.
 
-    plan: 'single' (80 €) oder 'multi' (199 €, Träger-Bündel #100).
+    plan: 'single' (80 €, 24 Monate), 'multi' (199 €, Träger-Bündel #100,
+    24 Monate) oder 'flex' (199 €, monatlich kündbar, Issue #13).
     """
     stripe = _stripe()
-    price_id, price_eur = _price_for_plan(plan)
+    price_id, price_eur, commitment_months = _price_for_plan(plan)
     customer_id = _ensure_customer(db, org)
+    # Issue #13: Flex-Plan hat KEINE Mindestlaufzeit — der Checkout-Hinweis
+    # darf das nicht behaupten, sonst widerspricht er der Marketingaussage.
+    commitment_text = (
+        f"{commitment_months} Monate Mindestlaufzeit"
+        if commitment_months > 0
+        else "monatlich kündbar"
+    )
     session = stripe.checkout.Session.create(
         mode="subscription",
         customer=customer_id,
@@ -89,7 +118,7 @@ def create_checkout_session(
             "submit": {
                 "message": (
                     f"{price_eur} € netto pro Monat · "
-                    f"{settings.billing_commitment_months} Monate Mindestlaufzeit · "
+                    f"{commitment_text} · "
                     "Rechnung mit ausgewiesener MwSt. Jederzeit über das Kundenportal verwaltbar."
                 )
             },
@@ -142,7 +171,7 @@ def change_plan(db: Session, org: Organization, *, target_tier: str = "multi") -
             detail="Abo ist nicht aktiv — Plan-Wechsel nicht möglich.",
         )
 
-    new_price_id, _ = _price_for_plan("multi")
+    new_price_id, _, _ = _price_for_plan("multi")
     stripe = _stripe()
 
     # Aktuelles Item ermitteln, damit wir es ersetzen (nicht hinzufügen).
@@ -237,6 +266,24 @@ def _org_by_customer(db: Session, customer_id: str | None, org_id: str | None) -
     return None
 
 
+def _is_flex_subscription(sub: dict) -> bool:
+    """True, wenn das Abo auf dem Flex-Plan läuft (199 €, monatlich kündbar).
+
+    Issue #13: Wir erkennen Flex-Abos rein über die ``stripe_price_id_flex``-
+    Settings-Variable. Ist sie nicht gesetzt, kann kein Abo Flex sein → False.
+    """
+    if not settings.stripe_price_id_flex:
+        return False
+    try:
+        items = (sub.get("items") or {}).get("data") or []
+        if not items:
+            return False
+        price_id = (items[0].get("price") or {}).get("id")
+        return price_id == settings.stripe_price_id_flex
+    except Exception:  # pragma: no cover — defensiv
+        return False
+
+
 def _tier_for_subscription(sub: dict) -> str:
     """Leitet den subscription_tier aus der Preis-ID des Abos ab (Multi vs. Einzel).
     Fällt auf settings.stripe_plan_tier zurück, wenn die Preis-ID unbekannt ist.
@@ -257,12 +304,15 @@ def _tier_for_subscription(sub: dict) -> str:
         price_id = None
 
     # Bekannte Preis-IDs → Tier-Zuordnung (zentral, damit ein einziger Ort
-    # die Wahrheit hält).
+    # die Wahrheit hält). Flex-Plan teilt sich den Single-Tier (= voller
+    # Funktionsumfang, nur Vertrags-/Preis-Unterschied) — siehe Issue #13.
     price_to_tier: dict[str, str] = {}
     if settings.stripe_price_id_multi:
         price_to_tier[settings.stripe_price_id_multi] = "multi"
     if settings.stripe_price_id:
         price_to_tier[settings.stripe_price_id] = settings.stripe_plan_tier
+    if settings.stripe_price_id_flex:
+        price_to_tier[settings.stripe_price_id_flex] = settings.stripe_plan_tier
 
     if price_id and price_id in price_to_tier:
         return price_to_tier[price_id]
@@ -303,7 +353,10 @@ def _activate(db: Session, org: Organization, sub: dict, *, stripe_event_id: str
     active = sub.get("status") in ("active", "trialing")
     if active:
         org.subscription_tier = _tier_for_subscription(sub)
-        if org.commitment_until is None:
+        # Flex-Plan (Issue #13): KEIN commitment_until setzen — der Kunde
+        # ist explizit monatlich kündbar und darf nicht im Nachhinein an
+        # eine 24-Monats-Frist gebunden werden.
+        if org.commitment_until is None and not _is_flex_subscription(sub):
             org.commitment_until = datetime.utcnow() + timedelta(
                 days=30 * settings.billing_commitment_months
             )
