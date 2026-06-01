@@ -3,21 +3,37 @@
 /**
  * /admin/research — R&D Research-Page (Admin-only).
  *
- * Listet alle Research-Fragen aus ``/api/admin/research/questions`` mit
- * - Status-Counter im Header („8 offen / 3 in-research / 2 abgeschlossen"),
- * - Filter-Bar (Status, Kategorie, Prioritaet),
- * - Karten-Liste mit Upload-Komponenten je Frage.
+ * Layout (Sprint 14 — Mockup admin-research.astro 1:1 als React):
+ *   1. PageHeader mit Kicker + Lead.
+ *   2. StatusTileGrid (4 Tiles): Fragen-Status, Atlas-Reifegrad,
+ *      Templates-Coverage, MD-Countdown.
+ *   3. ChipFilterBar (Status, Kategorie, Prioritaet) — Chips statt Selects.
+ *   4. ResearchQuestionList als 2-Spalten-Grid.
+ *   5. Empty-State (alle Fragen abgeschlossen): grosse Petrol-Grafik.
  *
- * Zugriff: Backend prueft Rolle (inhaber/qmb) — Frontend zeigt zusaetzlich
- * eine ehrliche Fehlerseite, wenn ein Nutzer mit anderer Rolle die URL
- * direkt aufruft, statt einen leeren Hintergrund.
+ * Datenquellen:
+ *   * /api/admin/research/questions    — Fragen-Liste + Status-Stats.
+ *   * /api/admin/atlas/reife-stats     — Reifegrad-Verteilung (Sprint 14 live).
+ *   * /api/cockpit/atlas/relevante-pflichten — Templates-Coverage (Approximation).
+ *
+ * Reife-Stats und Coverage degradieren bei 4xx/5xx graceful zu Fallback-Tile.
  */
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
-import { PageHeader, Card, CardBody, Select } from "@/components/ui";
+import { PageHeader, Card, CardBody } from "@/components/ui";
 import { ResearchQuestionList } from "@/components/admin/ResearchQuestionList";
+import {
+  StatusTileGrid,
+  AtlasReifeStatTile,
+  type StatusTileData,
+} from "@/components/admin/StatusTileGrid";
+import {
+  ChipFilterBar,
+  type ChipFilterGroup,
+} from "@/components/admin/ChipFilterBar";
 import type {
   ResearchQuestionListItem,
   ResearchKategorie,
@@ -35,15 +51,74 @@ const KATEGORIE_VALUES: ResearchKategorie[] = [
   "fachlich",
 ];
 
+const STATUS_LABEL: Record<string, string> = {
+  offen: "Offen",
+  "in-research": "In Research",
+  abgeschlossen: "Abgeschlossen",
+};
+const KATEGORIE_LABEL: Record<string, string> = {
+  klinisch: "Klinisch",
+  regulatorisch: "Regulatorisch",
+  technisch: "Technisch",
+  "atlas-coverage": "Atlas-Coverage",
+  fachlich: "Fachlich",
+};
+const PRIO_LABEL: Record<string, string> = {
+  p0: "P0",
+  p1: "P1",
+  p2: "P2",
+};
+
 interface StaffLite {
   id: number;
   first_name: string;
   last_name: string;
 }
 
+interface ReifeStatsResponse {
+  entwurf: number;
+  review: number;
+  freigegeben: number;
+  gesamt: number;
+  live_sichtbar: number;
+}
+
+interface PflichtMitStatusLite {
+  id: string;
+  // weitere Felder existieren — wir lesen nur id fuer Counting.
+}
+
+const REVIEW_DATE_ISO = "2026-07-13"; // Juristen-Review-Termin (Mockup-Konstante)
+
 function shortName(s: StaffLite): string {
   const last = s.last_name?.charAt(0) ?? "";
   return `${s.first_name} ${last ? last + "." : ""}`.trim();
+}
+
+function computeCountdown(target: Date, now: Date) {
+  let diff = Math.max(0, target.getTime() - now.getTime());
+  const weeks = Math.floor(diff / (1000 * 60 * 60 * 24 * 7));
+  diff -= weeks * 1000 * 60 * 60 * 24 * 7;
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  diff -= days * 1000 * 60 * 60 * 24;
+  const hours = Math.floor(diff / (1000 * 60 * 60));
+  return { weeks, days, hours };
+}
+
+function pad2(n: number): string {
+  return n.toString().padStart(2, "0");
+}
+
+function formatDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleDateString("de-DE", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
+  } catch {
+    return iso;
+  }
 }
 
 export default function ResearchAdminPage() {
@@ -56,11 +131,12 @@ export default function ResearchAdminPage() {
   const [filterKategorie, setFilterKategorie] = useState<string>("all");
   const [filterPrio, setFilterPrio] = useState<string>("all");
 
-  // Uploader-Auflösung — Backend liefert nur ``uploaded_by_user_id``.
-  // Wir holen die Staff-Liste der aktuellen Org (Inhaber-Sicht); fremde User
-  // (z. B. QMB einer anderen Org) fallen auf „User #ID" zurueck.
   const [userLookup, setUserLookup] = useState<Record<number, string>>({});
 
+  const [reifeStats, setReifeStats] = useState<ReifeStatsResponse | null>(null);
+  const [coverageCount, setCoverageCount] = useState<number | null>(null);
+
+  // Hauptliste der Fragen.
   useEffect(() => {
     if (authLoading || !user) return;
     if (!user.is_admin) return;
@@ -79,15 +155,12 @@ export default function ResearchAdminPage() {
       .finally(() => setLoading(false));
   }, [authLoading, user]);
 
-  // Staff fuer Uploader-Anzeige; rein optional — der aktuelle User wird
-  // zumindest selbst aufgeloest, damit die Footer-Zeile „… von Daniel R."
-  // ohne extra Roundtrip funktioniert.
+  // Staff-Lookup fuer Uploader-Auflösung.
   useEffect(() => {
     if (!user) return;
     const initial: Record<number, string> = {};
     initial[user.id] = `${user.first_name} ${user.last_name?.charAt(0) ?? ""}.`.trim();
     setUserLookup(initial);
-
     apiFetch<StaffLite[]>("/api/staff")
       .then((rows) => {
         setUserLookup((prev) => {
@@ -99,8 +172,26 @@ export default function ResearchAdminPage() {
       .catch(() => null);
   }, [user]);
 
+  // Reife-Stats fuer Tile 2.
+  useEffect(() => {
+    if (!user?.is_admin) return;
+    apiFetch<ReifeStatsResponse>("/api/admin/atlas/reife-stats")
+      .then(setReifeStats)
+      .catch(() => setReifeStats(null));
+  }, [user]);
+
+  // Coverage-Approximation: Anzahl relevanter Pflichten.
+  // Templates-Anzahl haben wir clientseitig nicht — wir zeigen daher
+  // "N relevante Pflichten" und vermerken den Coverage-Ausbau als Roadmap.
+  useEffect(() => {
+    if (!user?.is_admin) return;
+    apiFetch<PflichtMitStatusLite[]>("/api/cockpit/atlas/relevante-pflichten")
+      .then((rows) => setCoverageCount(rows.length))
+      .catch(() => setCoverageCount(null));
+  }, [user]);
+
   const counters = useMemo(() => {
-    if (!items) return { offen: 0, inResearch: 0, abgeschlossen: 0 };
+    if (!items) return { offen: 0, inResearch: 0, abgeschlossen: 0, total: 0 };
     let offen = 0;
     let inResearch = 0;
     let abgeschlossen = 0;
@@ -109,7 +200,7 @@ export default function ResearchAdminPage() {
       else if (i.status === "in-research") inResearch += 1;
       else if (i.status === "abgeschlossen") abgeschlossen += 1;
     }
-    return { offen, inResearch, abgeschlossen };
+    return { offen, inResearch, abgeschlossen, total: items.length };
   }, [items]);
 
   const filtered = useMemo(() => {
@@ -122,6 +213,149 @@ export default function ResearchAdminPage() {
     });
   }, [items, filterStatus, filterKategorie, filterPrio]);
 
+  // Status-Tile-Daten — berechnet sobald Items + Stats verfuegbar sind.
+  const tiles = useMemo<StatusTileData[]>(() => {
+    const total = counters.total;
+    const offen = counters.offen;
+    const inR = counters.inResearch;
+    const done = counters.abgeschlossen;
+
+    const fragenTile: StatusTileData = {
+      kind: "splash",
+      label: "Fragen total",
+      value: total.toString(),
+      sub:
+        total === 0
+          ? "Noch keine Fragen im System."
+          : `${offen} offen · ${inR} in Research · ${done} abgeschlossen`,
+      splash: [
+        { color: "#5D6D7E", weight: Math.max(offen, 0) },
+        { color: "#F39C12", weight: Math.max(inR, 0) },
+        { color: "#1E8449", weight: Math.max(done, 0) },
+      ],
+    };
+
+    const atlasTile: StatusTileData = reifeStats
+      ? {
+          kind: "custom",
+          label: "Atlas-Reifegrad",
+          value: reifeStats.gesamt.toString(),
+          sub: `${reifeStats.freigegeben} freigegeben · ${reifeStats.review} Review · ${reifeStats.entwurf} Entwurf`,
+          children: (
+            <AtlasReifeStatTile
+              freigegeben={reifeStats.freigegeben}
+              review={reifeStats.review}
+              entwurf={reifeStats.entwurf}
+            />
+          ),
+        }
+      : {
+          kind: "splash",
+          label: "Atlas-Reifegrad",
+          value: "…",
+          sub: "Reife-Stats werden geladen.",
+          splash: [{ color: "#BDC3C7", weight: 1 }],
+        };
+
+    const templatesTile: StatusTileData = (() => {
+      const cov = coverageCount;
+      if (reifeStats && cov !== null) {
+        // Templates-Coverage ist eine Approximation: Anteil der relevanten
+        // Pflichten, die juristisch freigegeben sind — diese haben in Sprint 2
+        // i. d. R. ein Template hinterlegt. Solange das Templates-Repo noch
+        // nicht eigenstaendig ist, ist das die ehrlichste Schaetzung.
+        const covered = reifeStats.freigegeben;
+        const pct = cov > 0 ? (covered / cov) * 100 : 0;
+        return {
+          kind: "splash",
+          label: "Templates-Coverage",
+          value: `${covered} / ${cov}`,
+          sub: `${pct.toFixed(1)}% Coverage — Ausbau in Sprint 2`,
+          splash: [
+            { color: "#2471A3", weight: covered },
+            { color: "#E5E5EA", weight: Math.max(cov - covered, 0) || 1 },
+          ],
+        };
+      }
+      return {
+        kind: "splash",
+        label: "Templates-Coverage",
+        value: "…",
+        sub: "Coverage wird geladen.",
+        splash: [{ color: "#E5E5EA", weight: 1 }],
+      };
+    })();
+
+    const now = new Date();
+    const target = new Date(REVIEW_DATE_ISO + "T00:00:00");
+    const cd = computeCountdown(target, now);
+    const countdownTile: StatusTileData = {
+      kind: "countdown",
+      label: "Naechste Pruefung",
+      value: `${cd.weeks} Wo`,
+      sub: `Juristen-Review am ${formatDate(REVIEW_DATE_ISO)}`,
+      countdown: [
+        { num: pad2(cd.weeks), lbl: "Wochen" },
+        { num: pad2(cd.days), lbl: "Tage" },
+        { num: pad2(cd.hours), lbl: "Std" },
+      ],
+    };
+
+    return [fragenTile, atlasTile, templatesTile, countdownTile];
+  }, [counters, reifeStats, coverageCount]);
+
+  // Chip-Filter-Konfiguration.
+  const filterGroups = useMemo<ChipFilterGroup[]>(() => {
+    if (!items) return [];
+    const byStatus: Record<string, number> = {};
+    const byKategorie: Record<string, number> = {};
+    const byPrio: Record<string, number> = {};
+    for (const i of items) {
+      byStatus[i.status] = (byStatus[i.status] ?? 0) + 1;
+      byKategorie[i.kategorie] = (byKategorie[i.kategorie] ?? 0) + 1;
+      byPrio[i.prioritaet] = (byPrio[i.prioritaet] ?? 0) + 1;
+    }
+
+    return [
+      {
+        name: "Status",
+        value: filterStatus,
+        onChange: setFilterStatus,
+        options: [
+          { value: "all", label: `Alle (${items.length})` },
+          ...STATUS_VALUES.map((s) => ({
+            value: s,
+            label: `${STATUS_LABEL[s] ?? s} (${byStatus[s] ?? 0})`,
+          })),
+        ],
+      },
+      {
+        name: "Kategorie",
+        value: filterKategorie,
+        onChange: setFilterKategorie,
+        options: [
+          { value: "all", label: "Alle" },
+          ...KATEGORIE_VALUES.map((k) => ({
+            value: k,
+            label: `${KATEGORIE_LABEL[k] ?? k} (${byKategorie[k] ?? 0})`,
+          })),
+        ],
+      },
+      {
+        name: "Prioritaet",
+        value: filterPrio,
+        onChange: setFilterPrio,
+        options: [
+          { value: "all", label: "Alle" },
+          ...PRIO_VALUES.map((p) => ({
+            value: p,
+            label: `${PRIO_LABEL[p] ?? p} (${byPrio[p] ?? 0})`,
+          })),
+        ],
+      },
+    ];
+  }, [items, filterStatus, filterKategorie, filterPrio]);
+
   function handleStatusChange(id: string, newStatus: string) {
     setItems((prev) =>
       prev === null
@@ -130,7 +364,7 @@ export default function ResearchAdminPage() {
     );
   }
 
-  // ── Auth/Role-Gating ───────────────────────────────────────────────────
+  // ── Auth/Role-Gating ─────────────────────────────────────────────────────
   if (authLoading) {
     return <p className="text-sm text-gray-500">Wird geladen …</p>;
   }
@@ -147,8 +381,8 @@ export default function ResearchAdminPage() {
         <Card>
           <CardBody>
             <p className="text-sm text-gray-700">
-              Sie haben aktuell keine Berechtigung fuer den R&D-Bereich.
-              Falls das ein Fehler ist, kontaktieren Sie das R&D-Team.
+              Sie haben aktuell keine Berechtigung fuer den R&D-Bereich. Falls das
+              ein Fehler ist, kontaktieren Sie das R&D-Team.
             </p>
           </CardBody>
         </Card>
@@ -156,70 +390,30 @@ export default function ResearchAdminPage() {
     );
   }
 
-  // ── Reguläre Anzeige ──────────────────────────────────────────────────
+  const allDone =
+    items !== null &&
+    items.length > 0 &&
+    counters.abgeschlossen === counters.total;
+
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="mx-auto max-w-7xl">
+      <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-petrol-600">
+        R&D · Interner Workspace
+      </div>
       <PageHeader
-        title="R&D Research-Fragen"
-        description={
-          <span>
-            <span className="font-medium text-petrol-700">{counters.offen}</span> offen
-            {" / "}
-            <span className="font-medium text-petrol-700">{counters.inResearch}</span> in-research
-            {" / "}
-            <span className="font-medium text-petrol-700">{counters.abgeschlossen}</span> abgeschlossen
-            <span className="ml-2 text-xs text-gray-500">
-              — pro Frage: Karte anklicken zum Aufklappen, dann PDF/DOCX hochladen.
-            </span>
-          </span>
-        }
+        title="R&D Research — Atlas-Anreicherung"
+        description="Pro Frage: ausfuehrliche Recherche-Antwort hochladen, juristisches Review triggern, ins Pflicht-YAML uebersetzen. Vom Wissen zur freigegebenen Atlas-Pflicht in drei Schritten."
       />
 
-      <Card className="mb-4">
-        <CardBody>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <Select
-              label="Status"
-              value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
-            >
-              <option value="all">Alle</option>
-              {STATUS_VALUES.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </Select>
-            <Select
-              label="Kategorie"
-              value={filterKategorie}
-              onChange={(e) => setFilterKategorie(e.target.value)}
-            >
-              <option value="all">Alle</option>
-              {KATEGORIE_VALUES.map((k) => (
-                <option key={k} value={k}>
-                  {k}
-                </option>
-              ))}
-            </Select>
-            <Select
-              label="Prioritaet"
-              value={filterPrio}
-              onChange={(e) => setFilterPrio(e.target.value)}
-            >
-              <option value="all">Alle</option>
-              {PRIO_VALUES.map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
-              ))}
-            </Select>
-          </div>
-        </CardBody>
-      </Card>
+      <StatusTileGrid tiles={tiles} />
+
+      <ChipFilterBar groups={filterGroups} />
 
       {error && (
-        <p className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+        <p
+          className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+          role="alert"
+        >
           {error}
         </p>
       )}
@@ -235,6 +429,8 @@ export default function ResearchAdminPage() {
             </p>
           </CardBody>
         </Card>
+      ) : allDone ? (
+        <EmptyAllDone total={counters.total} />
       ) : (
         <ResearchQuestionList
           items={filtered}
@@ -243,5 +439,48 @@ export default function ResearchAdminPage() {
         />
       )}
     </div>
+  );
+}
+
+/**
+ * Empty-State, wenn ALLE Fragen abgeschlossen sind. Grosse Petrol-Grafik
+ * mit Haken im Kreis, plus CTA zurueck zum Atlas-Cockpit.
+ */
+function EmptyAllDone({ total }: { total: number }) {
+  return (
+    <section className="mb-8 rounded-2xl border border-dashed border-petrol-500 bg-[#F8FBFC] p-10">
+      <div className="flex flex-col items-center gap-3 text-center">
+        <svg
+          width="120"
+          height="120"
+          viewBox="0 0 120 120"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <circle cx="60" cy="60" r="55" stroke="#1A5276" strokeWidth="2" />
+          <path
+            d="M30 60 L52 78 L92 38"
+            stroke="#1A5276"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        </svg>
+        <h3 className="m-0 text-2xl font-bold text-petrol-800">
+          Atlas zu 100 % recherchiert
+        </h3>
+        <p className="m-0 text-sm text-gray-600">
+          Alle {total} Fragen abgeschlossen — juristisches Review bereit.
+        </p>
+        <Link
+          href="/cockpit/atlas"
+          className="mt-3 inline-block rounded-lg bg-petrol-600 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-petrol-800 hover:text-white"
+        >
+          Atlas-Reife pruefen →
+        </Link>
+      </div>
+    </section>
   );
 }
