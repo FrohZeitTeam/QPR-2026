@@ -1,0 +1,618 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Mockup: Pflicht-Detail-Drawer — QPR-2026";
+const description =
+  "Statisches UI-Mockup fuer den Pflicht-Detail-Drawer: Quelle, Tabs (Was/Sanktion/Inferenz/Templates/Cross/Notiz/Audit), Override-Form.";
+---
+
+<BaseLayout title={title} description={description}>
+  <section
+    style="background: var(--color-neutral-100); min-height: 100vh; padding: var(--space-12) 0;"
+  >
+    <div
+      style="max-width: 80rem; margin-inline: auto; padding-inline: var(--space-6);"
+    >
+      <!-- Page-Header -->
+      <header style="margin-bottom: var(--space-8);">
+        <div
+          style="display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-action-600); margin-bottom: var(--space-2);"
+        >
+          UI-Mockup · Sprint 13
+        </div>
+        <h1
+          style="font-size: clamp(1.75rem, 2.5vw, 2.25rem); margin-bottom: var(--space-2);"
+        >
+          Pflicht-Detail-Drawer
+        </h1>
+        <p
+          style="font-size: 1rem; color: var(--color-neutral-600); max-width: 56rem; line-height: 1.65;"
+        >
+          Side-Drawer im Cockpit fuer eine einzelne Pflicht. Volle Sicht inkl.
+          Quelle, Was-zu-tun, Sanktion, Inferenz-Regel, Templates, Cross-Refs,
+          Recherche-Notiz, Audit-History und Override-Form.
+        </p>
+      </header>
+
+      <!-- Faux App-Background hinter dem Drawer -->
+      <div
+        style="position: relative; background: var(--color-white); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-lg); overflow: hidden; min-height: 1280px; box-shadow: var(--shadow-sm);"
+      >
+        <!-- Faux Cockpit-Hintergrund -->
+        <div
+          aria-hidden="true"
+          style="position: absolute; inset: 0; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); filter: blur(1.5px); opacity: 0.45;"
+        >
+          <div
+            style="height: 48px; background: var(--color-petrol-050); border-radius: var(--radius-md);"
+          ></div>
+          <div
+            style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4);"
+          >
+            <div
+              style="height: 120px; background: var(--color-neutral-100); border-left: 4px solid var(--color-ampel-d); border-radius: var(--radius-md);"
+            ></div>
+            <div
+              style="height: 120px; background: var(--color-neutral-100); border-left: 4px solid var(--color-ampel-c); border-radius: var(--radius-md);"
+            ></div>
+            <div
+              style="height: 120px; background: var(--color-neutral-100); border-left: 4px solid var(--color-neutral-300); border-radius: var(--radius-md);"
+            ></div>
+          </div>
+          <div
+            style="height: 200px; background: var(--color-neutral-100); border-radius: var(--radius-md);"
+          ></div>
+          <div
+            style="height: 200px; background: var(--color-neutral-100); border-radius: var(--radius-md);"
+          ></div>
+        </div>
+
+        <!-- Backdrop-Overlay -->
+        <div
+          aria-hidden="true"
+          style="position: absolute; inset: 0; background: rgba(14, 58, 79, 0.45); backdrop-filter: blur(2px);"
+        ></div>
+
+        <!-- DRAWER -->
+        <aside
+          role="dialog"
+          aria-labelledby="drawer-title"
+          style="position: absolute; top: 0; right: 0; bottom: 0; width: 100%; max-width: 720px; background: var(--color-white); box-shadow: -16px 0 48px rgba(14, 58, 79, 0.25); display: flex; flex-direction: column; z-index: 2;"
+        >
+          <!-- Drawer-Header -->
+          <div
+            style="padding: var(--space-6) var(--space-6) var(--space-4); border-bottom: 1px solid var(--color-neutral-200); position: relative;"
+          >
+            <button
+              aria-label="Drawer schliessen"
+              style="position: absolute; top: var(--space-4); right: var(--space-4); width: 36px; height: 36px; border-radius: var(--radius-sm); border: 1px solid var(--color-neutral-200); background: var(--color-white); color: var(--color-neutral-600); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;"
+            >
+              ✕
+            </button>
+
+            <!-- ID-Pill + Reifegrad nebeneinander -->
+            <div
+              style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); flex-wrap: wrap;"
+            >
+              <span
+                style="font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; background: var(--color-petrol-050); color: var(--color-petrol-700); padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--color-petrol-100); letter-spacing: 0.04em;"
+              >
+                DGUV-V1-§22-BSH
+              </span>
+              <span
+                style="display: inline-flex; align-items: center; gap: var(--space-1); background: var(--color-ampel-a-bg); color: var(--color-ampel-a); font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: var(--radius-pill); border: 1.5px solid var(--color-ampel-a); text-transform: uppercase; letter-spacing: 0.04em;"
+              >
+                <span
+                  style="width: 8px; height: 8px; border-radius: 50%; background: var(--color-ampel-a);"
+                ></span>
+                Freigegeben
+              </span>
+              <span
+                style="font-size: 0.75rem; color: var(--color-neutral-600); font-style: italic;"
+              >
+                geprueft 28.05.2026 durch RA Dr. M.
+              </span>
+            </div>
+
+            <h2
+              id="drawer-title"
+              style="font-size: 1.375rem; font-weight: 700; color: var(--color-petrol-900); line-height: 1.3; letter-spacing: -0.01em; margin: 0; padding-right: var(--space-12);"
+            >
+              Brandschutzhelfer bestellen (mindestens 5&nbsp;% der Beschaeftigten)
+            </h2>
+
+            <div
+              style="display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-3); font-size: 0.8125rem; color: var(--color-neutral-600);"
+            >
+              <span><strong style="color: var(--color-petrol-900);">Tier-A</strong> · Pflicht</span>
+              <span aria-hidden="true">·</span>
+              <span>Status: <strong style="color: var(--color-ampel-a);">erfuellt</strong></span>
+              <span aria-hidden="true">·</span>
+              <span>Frequenz: <strong>jaehrlich</strong></span>
+            </div>
+          </div>
+
+          <!-- Drawer-Body (scrollt) -->
+          <div
+            style="flex: 1; overflow-y: auto; padding: var(--space-6);"
+          >
+            <!-- ───── Quelle-Box ───── -->
+            <div
+              style="background: var(--color-petrol-050); border: 1px solid var(--color-petrol-100); border-left: 4px solid var(--color-petrol-700); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); margin-bottom: var(--space-6);"
+            >
+              <div
+                style="display: inline-block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-petrol-700); margin-bottom: var(--space-2);"
+              >
+                Primaerquelle
+              </div>
+              <div
+                style="font-size: 1rem; font-weight: 600; color: var(--color-petrol-900); margin-bottom: var(--space-1);"
+              >
+                DGUV Vorschrift 1 — Grundsaetze der Praevention
+              </div>
+              <div
+                style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-petrol-700); margin-bottom: var(--space-3);"
+              >
+                § 22 Abs. 1 Satz 1
+              </div>
+              <a
+                href="https://publikationen.dguv.de/dguv/pdf/10002/v-1.pdf"
+                rel="noopener"
+                target="_blank"
+                style="display: inline-flex; align-items: center; gap: var(--space-1); font-size: 0.875rem; color: var(--color-action-600); text-decoration: none; font-weight: 500;"
+              >
+                publikationen.dguv.de/dguv/pdf/10002/v-1.pdf
+                <span aria-hidden="true">↗</span>
+              </a>
+              <div
+                style="font-size: 0.75rem; color: var(--color-neutral-600); font-style: italic; margin-top: var(--space-2);"
+              >
+                Abgerufen 28.05.2026 · geprueft Originalquelle · lokale Kopie ✓
+              </div>
+            </div>
+
+            <!-- ───── Tab-Nav ───── -->
+            <nav
+              aria-label="Pflicht-Sektionen"
+              style="display: flex; gap: var(--space-1); border-bottom: 1px solid var(--color-neutral-200); margin-bottom: var(--space-6); overflow-x: auto;"
+            >
+              <button
+                style="background: none; border: none; padding: var(--space-3) var(--space-4); font-size: 0.875rem; font-weight: 600; color: var(--color-petrol-900); border-bottom: 2px solid var(--color-petrol-700); cursor: pointer; white-space: nowrap;"
+              >
+                Was ist zu tun
+              </button>
+              <button
+                style="background: none; border: none; padding: var(--space-3) var(--space-4); font-size: 0.875rem; font-weight: 500; color: var(--color-neutral-600); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;"
+              >
+                Sanktion
+              </button>
+              <button
+                style="background: none; border: none; padding: var(--space-3) var(--space-4); font-size: 0.875rem; font-weight: 500; color: var(--color-neutral-600); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;"
+              >
+                Inferenz
+              </button>
+              <button
+                style="background: none; border: none; padding: var(--space-3) var(--space-4); font-size: 0.875rem; font-weight: 500; color: var(--color-neutral-600); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;"
+              >
+                Templates <span style="background: var(--color-neutral-200); color: var(--color-neutral-700); font-size: 0.6875rem; padding: 1px 6px; border-radius: var(--radius-pill); margin-left: 4px;">2</span>
+              </button>
+              <button
+                style="background: none; border: none; padding: var(--space-3) var(--space-4); font-size: 0.875rem; font-weight: 500; color: var(--color-neutral-600); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;"
+              >
+                Cross-Refs
+              </button>
+              <button
+                style="background: none; border: none; padding: var(--space-3) var(--space-4); font-size: 0.875rem; font-weight: 500; color: var(--color-neutral-600); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;"
+              >
+                Recherche-Notiz
+              </button>
+              <button
+                style="background: none; border: none; padding: var(--space-3) var(--space-4); font-size: 0.875rem; font-weight: 500; color: var(--color-neutral-600); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;"
+              >
+                Audit-History
+              </button>
+            </nav>
+
+            <!-- ───── Sektion: Was ist zu tun ───── -->
+            <section style="margin-bottom: var(--space-8);">
+              <h3
+                style="font-size: 1rem; font-weight: 700; color: var(--color-petrol-900); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"
+              >
+                <span aria-hidden="true" style="color: var(--color-petrol-500);">●</span>
+                Was ist zu tun
+              </h3>
+              <p
+                style="font-size: 0.9375rem; line-height: 1.7; color: var(--color-neutral-700); margin-bottom: var(--space-4);"
+              >
+                Der Arbeitgeber hat dafuer zu sorgen, dass eine ausreichende Zahl von
+                Beschaeftigten zu Brandschutzhelfern ausgebildet wird. Als ausreichend gilt in
+                der Regel ein Anteil von <strong>5&nbsp;% der Beschaeftigten</strong>. In
+                Gesundheitseinrichtungen mit erhoehter Brandgefaehrdung (z.&nbsp;B.
+                stationaere Pflege) kann ein hoeherer Anteil erforderlich sein.
+              </p>
+
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);"
+              >
+                <div
+                  style="background: var(--color-neutral-100); border-radius: var(--radius-md); padding: var(--space-4);"
+                >
+                  <div
+                    style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-neutral-600); margin-bottom: var(--space-1);"
+                  >
+                    Verantwortlich
+                  </div>
+                  <ul
+                    style="margin: 0; padding-left: var(--space-4); font-size: 0.875rem; color: var(--color-neutral-900); line-height: 1.7;"
+                  >
+                    <li>Geschaeftsfuehrung (Arbeitgeber)</li>
+                    <li>Brandschutzbeauftragte/r (operativ)</li>
+                    <li>PDL (Schichtkoordination)</li>
+                  </ul>
+                </div>
+                <div
+                  style="background: var(--color-neutral-100); border-radius: var(--radius-md); padding: var(--space-4);"
+                >
+                  <div
+                    style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-neutral-600); margin-bottom: var(--space-1);"
+                  >
+                    Frequenz
+                  </div>
+                  <div style="font-size: 0.875rem; color: var(--color-neutral-900); line-height: 1.7;">
+                    <div><strong>Bestellung:</strong> einmalig, danach Pflege Liste</div>
+                    <div><strong>Auffrischung:</strong> alle 3-5 Jahre</div>
+                    <div><strong>Naechste Faelligkeit:</strong> <span style="color: var(--color-ampel-a); font-weight: 600;">15.09.2026</span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ───── Sektion: Sanktion ───── -->
+            <section style="margin-bottom: var(--space-8);">
+              <h3
+                style="font-size: 1rem; font-weight: 700; color: var(--color-petrol-900); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"
+              >
+                <span aria-hidden="true" style="color: var(--color-ampel-d);">●</span>
+                Sanktion bei Verstoss
+              </h3>
+              <div
+                style="background: var(--color-ampel-d-bg); border: 1px solid var(--color-ampel-d); border-left: 4px solid var(--color-ampel-d); border-radius: var(--radius-md); padding: var(--space-5);"
+              >
+                <div
+                  style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); flex-wrap: wrap;"
+                >
+                  <span
+                    style="background: var(--color-ampel-d); color: var(--color-white); font-size: 0.6875rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: 0.04em;"
+                  >
+                    Ordnungswidrigkeit: JA
+                  </span>
+                  <span
+                    style="font-size: 0.75rem; color: var(--color-ampel-d); font-family: var(--font-mono);"
+                  >
+                    DGUV V1 § 22 Abs. 4
+                  </span>
+                </div>
+
+                <div style="text-align: center; padding: var(--space-3) 0; border-block: 1px dashed rgba(169, 50, 38, 0.3); margin-bottom: var(--space-4);">
+                  <div
+                    style="font-size: 0.75rem; font-weight: 600; color: var(--color-ampel-d); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: var(--space-1);"
+                  >
+                    Bussgeld bis
+                  </div>
+                  <div
+                    style="font-size: 2.5rem; font-weight: 800; color: var(--color-ampel-d); line-height: 1; letter-spacing: -0.02em;"
+                  >
+                    10.000&nbsp;EUR
+                  </div>
+                </div>
+
+                <div
+                  style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ampel-d); margin-bottom: var(--space-2);"
+                >
+                  Weitere Folgen
+                </div>
+                <ul
+                  style="margin: 0; padding-left: var(--space-4); font-size: 0.875rem; color: var(--color-neutral-900); line-height: 1.7;"
+                >
+                  <li>Untersagung der Betriebsaufnahme durch Aufsichtsbehoerde</li>
+                  <li>Zivilrechtliche Haftung bei Brandfall (grobe Fahrlaessigkeit)</li>
+                  <li>MD-Pruef-Abwertung in Qualitaetspruefung (Kategorie A)</li>
+                  <li>Versicherungsschutz-Risiko (BG / Betriebshaftpflicht)</li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- ───── Sektion: Inferenz ───── -->
+            <section style="margin-bottom: var(--space-8);">
+              <h3
+                style="font-size: 1rem; font-weight: 700; color: var(--color-petrol-900); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"
+              >
+                <span aria-hidden="true" style="color: var(--color-petrol-500);">●</span>
+                Inferenz-Regel
+              </h3>
+              <div
+                style="border: 1px dashed var(--color-petrol-700); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--color-petrol-050);"
+              >
+                <div
+                  style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-petrol-700); margin-bottom: var(--space-3);"
+                >
+                  Regel · auto-evaluiert
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4);">
+                  <div
+                    style="padding: var(--space-3) var(--space-4); background: var(--color-white); border-radius: var(--radius-md); border: 1px solid var(--color-petrol-100);"
+                  >
+                    <div
+                      style="font-size: 0.6875rem; font-weight: 700; color: var(--color-neutral-600); letter-spacing: 0.04em; margin-bottom: var(--space-1);"
+                    >
+                      WENN
+                    </div>
+                    <div
+                      style="color: var(--color-petrol-900); font-weight: 600; font-size: 0.875rem; line-height: 1.45;"
+                    >
+                      <code style="background: var(--color-petrol-100); padding: 1px 4px; border-radius: 4px; font-size: 0.8125rem;">groesse.min_beschaeftigte &gt;= 1</code>
+                      <br /><span style="color: var(--color-neutral-600); font-weight: 500;">UND</span><br />
+                      <code style="background: var(--color-petrol-100); padding: 1px 4px; border-radius: 4px; font-size: 0.8125rem;">branche IN [pflege-ambulant, pflege-stationaer, ...]</code>
+                    </div>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    style="color: var(--color-petrol-500); font-size: 28px; font-weight: 300;"
+                  >→</span>
+                  <div
+                    style="padding: var(--space-3) var(--space-4); background: var(--color-white); border-radius: var(--radius-md); border: 1px solid var(--color-petrol-100);"
+                  >
+                    <div
+                      style="font-size: 0.6875rem; font-weight: 700; color: var(--color-neutral-600); letter-spacing: 0.04em; margin-bottom: var(--space-1);"
+                    >
+                      DANN
+                    </div>
+                    <div
+                      style="color: var(--color-petrol-900); font-weight: 600; font-size: 0.875rem; line-height: 1.45;"
+                    >
+                      <code style="background: var(--color-petrol-100); padding: 1px 4px; border-radius: 4px; font-size: 0.8125rem;">status_vorschlag = erforderlich</code>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-petrol-700); margin-bottom: var(--space-1);"
+                >
+                  Begruendung
+                </div>
+                <p
+                  style="font-size: 0.875rem; color: var(--color-neutral-700); line-height: 1.6; margin: 0;"
+                >
+                  Brandschutzhelfer-Pflicht greift ab dem ersten Mitarbeitenden in
+                  Gesundheitseinrichtungen wegen erhoehter Brandgefaehrdung (Patient:innen
+                  mit eingeschraenkter Mobilitaet, sauerstoffbetriebene Geraete,
+                  Desinfektionsmittel).
+                </p>
+              </div>
+            </section>
+
+            <!-- ───── Sektion: Templates ───── -->
+            <section style="margin-bottom: var(--space-8);">
+              <h3
+                style="font-size: 1rem; font-weight: 700; color: var(--color-petrol-900); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"
+              >
+                <span aria-hidden="true" style="color: var(--color-action-600);">●</span>
+                Templates
+                <span style="background: var(--color-petrol-050); color: var(--color-petrol-700); font-size: 0.6875rem; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-pill); margin-left: var(--space-1);">2 verfuegbar</span>
+              </h3>
+
+              <!-- Template 1 -->
+              <div
+                style="display: grid; grid-template-columns: 120px 1fr; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); margin-bottom: var(--space-3); background: var(--color-white);"
+              >
+                <div
+                  aria-hidden="true"
+                  style="aspect-ratio: 1 / 1.41; background: var(--color-neutral-100); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-sm); display: flex; flex-direction: column; padding: 8px; gap: 4px;"
+                >
+                  <div style="height: 6px; background: var(--color-petrol-700); border-radius: 2px; width: 60%;"></div>
+                  <div style="height: 4px; background: var(--color-neutral-300); border-radius: 2px; width: 100%;"></div>
+                  <div style="height: 4px; background: var(--color-neutral-300); border-radius: 2px; width: 80%;"></div>
+                  <div style="height: 14px; background: var(--color-ampel-d); border-radius: 2px; width: 70%; margin-top: 6px;"></div>
+                  <div style="height: 4px; background: var(--color-neutral-300); border-radius: 2px; width: 90%;"></div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+                  <div style="font-size: 0.9375rem; font-weight: 600; color: var(--color-petrol-900);">aushang-a3.html</div>
+                  <div style="font-size: 0.8125rem; color: var(--color-neutral-600);">
+                    Aushang, A3 portrait · Auto-merge mit Stammdaten · druckbar in 1 Klick
+                  </div>
+                  <div style="display: flex; gap: var(--space-2); margin-top: auto;">
+                    <button class="btn-primary" style="padding: 8px 14px; font-size: 0.8125rem; min-height: auto;">PDF herunterladen</button>
+                    <button class="btn-secondary" style="padding: 8px 14px; font-size: 0.8125rem; min-height: auto;">HTML</button>
+                    <button class="btn-secondary" style="padding: 8px 14px; font-size: 0.8125rem; min-height: auto;">Vorschau</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Template 2 -->
+              <div
+                style="display: grid; grid-template-columns: 120px 1fr; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); background: var(--color-white);"
+              >
+                <div
+                  aria-hidden="true"
+                  style="aspect-ratio: 1 / 1.41; background: var(--color-neutral-100); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-sm); display: flex; flex-direction: column; padding: 8px; gap: 4px;"
+                >
+                  <div style="height: 5px; background: var(--color-petrol-700); border-radius: 2px; width: 70%;"></div>
+                  <div style="height: 3px; background: var(--color-neutral-300); border-radius: 2px; width: 100%; margin-top: 4px;"></div>
+                  <div style="height: 3px; background: var(--color-neutral-300); border-radius: 2px; width: 100%;"></div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 4px;">
+                    <div style="height: 3px; background: var(--color-neutral-200); border-radius: 1px;"></div>
+                    <div style="height: 3px; background: var(--color-neutral-200); border-radius: 1px;"></div>
+                    <div style="height: 3px; background: var(--color-neutral-200); border-radius: 1px;"></div>
+                    <div style="height: 3px; background: var(--color-neutral-200); border-radius: 1px;"></div>
+                  </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+                  <div style="font-size: 0.9375rem; font-weight: 600; color: var(--color-petrol-900);">stellvertretungs-liste.docx</div>
+                  <div style="font-size: 0.8125rem; color: var(--color-neutral-600);">
+                    DOCX-Vorlage · Liste benannter Brandschutzhelfer mit Aufgaben und Vertretungen
+                  </div>
+                  <div style="display: flex; gap: var(--space-2); margin-top: auto;">
+                    <button class="btn-primary" style="padding: 8px 14px; font-size: 0.8125rem; min-height: auto;">DOCX herunterladen</button>
+                    <button class="btn-secondary" style="padding: 8px 14px; font-size: 0.8125rem; min-height: auto;">PDF</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ───── Sektion: Cross-Refs ───── -->
+            <section style="margin-bottom: var(--space-8);">
+              <h3
+                style="font-size: 1rem; font-weight: 700; color: var(--color-petrol-900); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"
+              >
+                <span aria-hidden="true" style="color: var(--color-action-600);">●</span>
+                Cross-Refs · verknuepfte Pflichten
+              </h3>
+              <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+                <a href="#" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--color-petrol-050); border: 1px solid var(--color-petrol-100); border-radius: var(--radius-pill); font-size: 0.8125rem; color: var(--color-petrol-900); text-decoration: none; font-weight: 500;">
+                  <span style="font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-petrol-500);">P-052</span> Fluchtwegplan
+                </a>
+                <a href="#" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--color-petrol-050); border: 1px solid var(--color-petrol-100); border-radius: var(--radius-pill); font-size: 0.8125rem; color: var(--color-petrol-900); text-decoration: none; font-weight: 500;">
+                  <span style="font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-petrol-500);">P-051</span> Brandschutzunterweisung
+                </a>
+                <a href="#" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--color-petrol-050); border: 1px solid var(--color-petrol-100); border-radius: var(--radius-pill); font-size: 0.8125rem; color: var(--color-petrol-900); text-decoration: none; font-weight: 500;">
+                  <span style="font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-petrol-500);">P-061</span> Erste-Hilfe-Helfer
+                </a>
+                <a href="#" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--color-petrol-050); border: 1px solid var(--color-petrol-100); border-radius: var(--radius-pill); font-size: 0.8125rem; color: var(--color-petrol-900); text-decoration: none; font-weight: 500;">
+                  <span style="font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-petrol-500);">P-018</span> Gefaehrdungsbeurteilung Brand
+                </a>
+              </div>
+            </section>
+
+            <!-- ───── Sektion: Recherche-Notiz ───── -->
+            <section style="margin-bottom: var(--space-8);">
+              <h3
+                style="font-size: 1rem; font-weight: 700; color: var(--color-petrol-900); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"
+              >
+                <span aria-hidden="true" style="color: var(--color-petrol-500);">●</span>
+                Recherche-Notiz
+              </h3>
+              <div
+                style="background: var(--color-petrol-050); border-left: 3px solid var(--color-petrol-500); border-radius: var(--radius-sm); padding: var(--space-4) var(--space-5);"
+              >
+                <div
+                  style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-petrol-700); margin-bottom: var(--space-2);"
+                >
+                  R&amp;D-Eintrag · RA Dr. M. · 28.05.2026
+                </div>
+                <p
+                  style="font-style: italic; font-size: 0.9375rem; line-height: 1.7; color: var(--color-neutral-700); margin: 0 0 var(--space-3);"
+                >
+                  „Die 5&nbsp;%-Quote ist Regelfall, kein starres Mindest. In ambulanten
+                  Pflegediensten mit hoher Aussendienst-Quote pruefen wir individuell, ob
+                  die anwesenden Buero-Beschaeftigten allein die Quote erfuellen. Bei
+                  stationaerer Pflege ist eine 24/7-Abdeckung pro Schicht zu sichern —
+                  hier reicht 5&nbsp;% in der Regel NICHT."
+                </p>
+                <div
+                  style="font-size: 0.75rem; color: var(--color-neutral-600); padding-top: var(--space-2); border-top: 1px solid var(--color-petrol-100);"
+                >
+                  Quellen-Audit: DGUV V1 (Original), DGUV Information 205-023, BGW
+                  Branchenleitfaden Pflege 2024 · 3 Quellen verglichen
+                </div>
+              </div>
+            </section>
+
+            <!-- ───── Sektion: Audit-History ───── -->
+            <section style="margin-bottom: var(--space-6);">
+              <h3
+                style="font-size: 1rem; font-weight: 700; color: var(--color-petrol-900); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"
+              >
+                <span aria-hidden="true" style="color: var(--color-neutral-600);">●</span>
+                Audit-History
+              </h3>
+              <ol
+                style="list-style: none; margin: 0; padding: 0; position: relative;"
+              >
+                <li style="display: grid; grid-template-columns: 90px 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-neutral-200);">
+                  <div style="font-size: 0.75rem; color: var(--color-neutral-600); font-family: var(--font-mono);">28.05.2026</div>
+                  <div>
+                    <div style="font-size: 0.875rem; color: var(--color-neutral-900);"><strong>Status &rarr; freigegeben</strong> · von RA Dr. M.</div>
+                    <div style="font-size: 0.8125rem; color: var(--color-neutral-600); font-style: italic;">Originalquelle DGUV V1 lokal verifiziert, Inferenz-Regel auf Pflege-Branchen geschaerft.</div>
+                  </div>
+                </li>
+                <li style="display: grid; grid-template-columns: 90px 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-neutral-200);">
+                  <div style="font-size: 0.75rem; color: var(--color-neutral-600); font-family: var(--font-mono);">15.05.2026</div>
+                  <div>
+                    <div style="font-size: 0.875rem; color: var(--color-neutral-900);"><strong>Status &rarr; in review</strong> · von M. Schulte (R&amp;D)</div>
+                    <div style="font-size: 0.8125rem; color: var(--color-neutral-600); font-style: italic;">Inferenz-Regel hinzugefuegt, Sanktion mit § 22 Abs. 4 belegt.</div>
+                  </div>
+                </li>
+                <li style="display: grid; grid-template-columns: 90px 1fr; gap: var(--space-3); padding: var(--space-3) 0;">
+                  <div style="font-size: 0.75rem; color: var(--color-neutral-600); font-family: var(--font-mono);">02.05.2026</div>
+                  <div>
+                    <div style="font-size: 0.875rem; color: var(--color-neutral-900);"><strong>Pflicht angelegt</strong> · von KI-Entwurf (Atlas-Crawl v3)</div>
+                    <div style="font-size: 0.8125rem; color: var(--color-neutral-600); font-style: italic;">Erstentwurf basierend auf DGUV-Atlas-Scan, Status: Entwurf.</div>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </div>
+
+          <!-- Drawer-Footer: sticky Override-Form -->
+          <div
+            style="border-top: 1px solid var(--color-neutral-200); background: var(--color-petrol-050); padding: var(--space-5) var(--space-6);"
+          >
+            <div
+              style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-petrol-700); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"
+            >
+              User-Override
+              <span title="Setzt den Status fuer DEINE Einrichtung — Atlas-Wert bleibt unveraendert." style="cursor: help; color: var(--color-neutral-400);" aria-hidden="true">ⓘ</span>
+            </div>
+
+            <div
+              style="display: grid; grid-template-columns: 200px 1fr; gap: var(--space-3); margin-bottom: var(--space-3);"
+            >
+              <label style="display: flex; flex-direction: column; gap: 4px;">
+                <span style="font-size: 0.75rem; font-weight: 600; color: var(--color-neutral-700);">Status</span>
+                <select
+                  style="padding: 8px 12px; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-sm); font-size: 0.875rem; background: var(--color-white); color: var(--color-petrol-900); font-family: var(--font-sans);"
+                >
+                  <option>erforderlich (Inferenz)</option>
+                  <option selected>erfuellt</option>
+                  <option>nicht zutreffend</option>
+                  <option>in arbeit</option>
+                  <option>nicht erforderlich</option>
+                </select>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 4px;">
+                <span style="font-size: 0.75rem; font-weight: 600; color: var(--color-neutral-700);">Begruendung <span style="color: var(--color-neutral-400); font-weight: 400;">(Pflicht bei Override)</span></span>
+                <textarea
+                  rows="2"
+                  placeholder="z. B. '3 Brandschutzhelfer ausgebildet 09/2025, naechste Auffrischung 09/2028' …"
+                  style="padding: 8px 12px; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-sm); font-size: 0.875rem; background: var(--color-white); color: var(--color-petrol-900); font-family: var(--font-sans); resize: vertical; line-height: 1.5;"
+                >3 Brandschutzhelfer (Mueller, Becker, Vogt) ausgebildet 09/2025, naechste Auffrischung 09/2028.</textarea>
+              </label>
+            </div>
+
+            <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center;">
+              <button class="btn-primary" style="padding: 10px 20px; font-size: 0.875rem; min-height: auto;">
+                User-Override speichern
+              </button>
+              <button class="btn-secondary" style="padding: 10px 20px; font-size: 0.875rem; min-height: auto;">
+                Auf Inferenz-Wert zuruecksetzen
+              </button>
+              <span style="margin-left: auto; font-size: 0.75rem; color: var(--color-neutral-600); font-style: italic;">
+                Letzter Override: 12.04.2026 von L. Schmutz
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Footer-Notiz -->
+      <footer style="margin-top: var(--space-6); text-align: center;">
+        <p
+          style="display: inline-block; background: var(--color-urgent-bg); border: 1px solid var(--color-urgent-border); border-radius: var(--radius-pill); padding: 6px 16px; font-size: 0.8125rem; color: var(--color-urgent-text); font-weight: 600;"
+        >
+          MOCKUP — Live-Implementation kommt in Sprint 14. <span style="font-weight: 400;">Im Live-System unter <code style="background: rgba(0,0,0,0.06); padding: 1px 6px; border-radius: 4px; font-size: 0.75rem;">/cockpit/atlas → Pflicht-Klick</code>.</span>
+        </p>
+      </footer>
+    </div>
+  </section>
+</BaseLayout>
