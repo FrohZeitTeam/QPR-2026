@@ -34,7 +34,7 @@ slowapi==0.1.9
 # Zentraler slowapi-Storage in Prod (Issue #217): mehrere uvicorn-Worker
 # teilen sich denselben Counter via Redis. Dev/Tests bleiben "memory://"
 # (kein redis-Connect nötig — slowapi lädt das Backend erst beim Zugriff).
-redis==5.2.1
+redis==8.0.0
 # Wird transitiv von sentry-sdk[fastapi] → starlette-templates erwartet,
 # auch wenn wir keine Templates rendern. Ohne crasht Sentry-Init.
 jinja2==3.1.6
@@ -48,8 +48,8 @@ PyYAML==6.0.2
 jsonschema==4.25.1
 
 # Testing
-pytest==8.3.3
-pytest-asyncio==0.24.0
+pytest==9.0.3
+pytest-asyncio==1.4.0
 httpx==0.28.1
 
 # Dokument-Generierung (HTML/CSS -> PDF)
