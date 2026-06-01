@@ -150,6 +150,11 @@ class Settings(BaseSettings):
     # Trial / Demo (Pricing Phase 5: 14-Tage-Trial statt 7)
     trial_days: int = 14
 
+    # MD-Stichtag (1. Juli 2026, neuer QPR-Richtlinie). Steuert den
+    # Stichtag-E-Mail-Funnel (T-30/T-14/T-7/T-1). Im ISO-Format hier, damit
+    # ENV-Override (MD_STICHTAG=2026-07-01) trivial bleibt.
+    md_stichtag: str = "2026-07-01"
+
     # Per-Org-Speicherquota
     max_documents_per_org: int = 500
     max_storage_bytes_per_org: int = 524288000  # 500 MB

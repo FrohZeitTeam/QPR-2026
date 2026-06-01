@@ -71,6 +71,13 @@ class User(Base):
     tutorial_use_case: Mapped[str | None] = mapped_column(String(40), nullable=True)
     tutorial_completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
+    # MD-Stichtag-Funnel (T-30/T-14/T-7/T-1 vor 1.7.2026). Default true: alle
+    # bestehenden User bekommen die Erinnerungen, bis sie via /api/me/email-prefs
+    # explizit absagen. Transaktionale Mails sind unberuehrt (eigene Pfade).
+    receive_md_funnel: Mapped[bool] = mapped_column(
+        Boolean, default=True, server_default=sa.true(), nullable=False
+    )
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, nullable=False
     )

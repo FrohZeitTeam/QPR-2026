@@ -124,4 +124,14 @@ const description =
       .tr-arrow { transform: rotate(90deg); }
     }
   </style>
+  <script is:inline>
+    (function () {
+      if (typeof window === 'undefined') return;
+      try {
+        if (typeof window.plausible === 'function') {
+          window.plausible('segment_landing_view', { props: { segment: 'traeger' } });
+        }
+      } catch (_) { /* silent */ }
+    })();
+  </script>
 </BaseLayout>

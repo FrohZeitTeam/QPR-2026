@@ -13,6 +13,7 @@ from app.models.org_agreement import OrgAgreement
 from app.models.password_reset_token import PasswordResetToken
 from app.models.email_verification_token import EmailVerificationToken
 from app.models.email_funnel import EmailFunnelSent
+from app.models.md_funnel_send import MdFunnelSend
 from app.models.staff_member import StaffMember
 from app.models.mitarbeiter_weiterbildung import MitarbeiterWeiterbildung
 from app.models.user_org_membership import UserOrgMembership
@@ -68,6 +69,7 @@ __all__ = [
     "OrgAgreement",
     "PasswordResetToken",
     "EmailFunnelSent",
+    "MdFunnelSend",
     "StaffMember",
     "MitarbeiterWeiterbildung",
     "UserOrgMembership",

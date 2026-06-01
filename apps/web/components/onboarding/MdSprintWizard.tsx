@@ -29,6 +29,7 @@ import { Alert, Button, Card, CardBody, Spinner } from "@/components/ui";
 import { useAtlasPflichten } from "@/hooks/useAtlasPflichten";
 import { ExpressStammdaten } from "./ExpressStammdaten";
 import { ExpressTierA } from "./ExpressTierA";
+import { TRACK_EVENTS, track } from "@/lib/track";
 
 type Phase = "stammdaten" | "inferenz" | "tier_a";
 
@@ -42,6 +43,11 @@ interface InferenzResult {
 export function MdSprintWizard() {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("stammdaten");
+
+  // MD-Sprint-Start als Conversion-Event (Funnel-Stufe).
+  useEffect(() => {
+    track(TRACK_EVENTS.MD_SPRINT_START);
+  }, []);
 
   const [inferenzRunning, setInferenzRunning] = useState(false);
   const [inferenzError, setInferenzError] = useState<string | null>(null);
@@ -200,7 +206,10 @@ export function MdSprintWizard() {
       pflichten={pflichten}
       loadDetail={loadDetail}
       bulkOverride={bulkOverride}
-      onFertig={() => router.push("/cockpit/atlas")}
+      onFertig={() => {
+        track(TRACK_EVENTS.ONBOARDING_COMPLETE, { variant: "md_sprint" });
+        router.push("/cockpit/atlas");
+      }}
     />
   );
 }

@@ -13,6 +13,7 @@ import { Button, Input, Alert, BrandMark } from "@/components/ui";
 import { AuthSplitLayout } from "@/components/auth/AuthSplitLayout";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { cn } from "@/lib/cn";
+import { TRACK_EVENTS, track } from "@/lib/track";
 
 const PRUEFTEIL_OPTIONS: {
   value: Pruefteil;
@@ -114,6 +115,9 @@ export default function OnboardingPage() {
 
   function handleNextStep(e: React.FormEvent) {
     e.preventDefault();
+    // Funnel-Start: Schritt 1 -> 2 ist die echte Intent-Bestaetigung
+    // (Pruefteil gewaehlt). Vor diesem Klick ist die Seite nur ein "Landing".
+    track(TRACK_EVENTS.ONBOARDING_START, { pruefteil });
     setStep(2);
   }
 
@@ -156,6 +160,13 @@ export default function OnboardingPage() {
           avv_accepted: avvAccepted,
         });
       }
+      // Funnel-Endstufe: erfolgreicher Account-Anlage. Wir feuern HIER und
+      // nicht im AuthContext, damit auch der signup-Pfad (vs. Login) klar
+      // getrennt im Plausible-Dashboard erscheint.
+      track(TRACK_EVENTS.SIGNUP_COMPLETED, {
+        method: googleMode ? "google" : "email",
+        pruefteil,
+      });
       // Multi-Intent von der Marketing-Seite (?plan=multi) durchreichen → Konto/Billing
       // hebt den Multi-Zugang hervor; Einzel-/kein Plan → wie bisher zum Dashboard.
       const plan = new URLSearchParams(window.location.search).get("plan");

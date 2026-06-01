@@ -11,6 +11,7 @@
  */
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui";
+import { TRACK_EVENTS, track } from "@/lib/track";
 
 interface ChatInputProps {
   value: string;
@@ -30,6 +31,17 @@ export function ChatInput({
   maxLength = 4000,
 }: ChatInputProps) {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  // Erste Chat-Frage pro Mount feuert genau einmal — wir wollen Funnel-
+  // Conversion messen, nicht jede Folge-Frage. Bewusst NICHT in localStorage
+  // gespeichert: pro Session reicht, sonst verlieren wir Re-Engagement-Signale.
+  const firstQuestionSent = useRef(false);
+  const sendWithTracking = () => {
+    if (!firstQuestionSent.current) {
+      firstQuestionSent.current = true;
+      track(TRACK_EVENTS.CHAT_FIRST_QUESTION);
+    }
+    onSend();
+  };
 
   // Auto-Grow: Hoehe an Inhalt anpassen (max 6 Zeilen ≈ 9rem).
   useEffect(() => {
@@ -43,7 +55,7 @@ export function ChatInput({
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       if (!disabled && value.trim().length > 0) {
-        onSend();
+        sendWithTracking();
       }
     }
   }
@@ -65,7 +77,7 @@ export function ChatInput({
           aria-label="Chat-Eingabe"
         />
         <Button
-          onClick={onSend}
+          onClick={sendWithTracking}
           disabled={disabled || value.trim().length === 0}
           loading={loading}
           variant="primary"

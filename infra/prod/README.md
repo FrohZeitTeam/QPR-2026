@@ -106,6 +106,23 @@ Per Cron (täglich 03:30):
 
 Restore (DB): `gunzip -c db-STAMP.sql.gz | docker exec -i qpr_postgres_prod psql -U qpr qpr`
 
+## MD-Stichtag-Funnel (Drip 1.7.2026)
+
+Stuendlicher Cron-Lauf — der Service ist idempotent (UNIQUE org_id+milestone)
+und tut ausserhalb der T-30/T-14/T-7/T-1-Fenster faktisch nichts. Lieber
+stuendlich als taeglich, weil so ein verpasster Cron-Slot von der naechsten
+Stunde nachgeholt wird.
+
+```cron
+0 * * * *  cd /opt/qpr/infra/prod && \
+  ./cron_wrap.sh md_funnel \
+    docker exec qpr_backend_prod python -m app.services.md_funnel_service \
+    >> /var/log/qpr-cron.log 2>&1
+```
+
+Der `cron_wrap.sh`-Wrapper schreibt eine `[cron_wrap] FAIL …`-Zeile, die das
+Monitoring (Promtail/Loki) zum Alert nimmt — bitte den Marker NICHT umbenennen.
+
 ## Deploy-Pipeline (CI/CD, Issue #221)
 
 Der GitHub-Actions-Workflow `.github/workflows/deploy.yml` deployt nicht direkt,

@@ -98,7 +98,7 @@ import MoneyBackBadge from "./MoneyBackBadge.astro";
 
       <!-- CTA-Gruppe -->
       <div style="display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; margin-top: var(--space-2);" id="hero-cta-group">
-        <a href="/onboarding" class="btn-primary">
+        <a href="/onboarding" class="btn-primary" data-cta="hero">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex-shrink:0;">
             <circle cx="7.75" cy="7.75" r="4.5" stroke="#fff" stroke-width="1.75"/>
             <path d="M11.25 11.25l4 4" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
@@ -363,5 +363,25 @@ import MoneyBackBadge from "./MoneyBackBadge.astro";
     }
     update();
     setInterval(update, 30000);
+  })();
+</script>
+
+<script is:inline>
+  // Plausible-Conversion-Event: Hero-CTA-Klick. Wir taggen ALLE Elemente mit
+  // data-cta="hero" im Hero-Bereich; bewusst KEIN globaler Listener, damit
+  // dieselbe Logik wiederverwendbar auf anderen Pages funktioniert.
+  (function () {
+    'use strict';
+    if (typeof window === 'undefined') return;
+    var nodes = document.querySelectorAll('[data-cta="hero"]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].addEventListener('click', function () {
+        try {
+          if (typeof window.plausible === 'function') {
+            window.plausible('hero_cta_click');
+          }
+        } catch (_) { /* silent */ }
+      });
+    }
   })();
 </script>

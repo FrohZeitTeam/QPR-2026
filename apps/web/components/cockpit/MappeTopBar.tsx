@@ -12,6 +12,7 @@
 
 import { Button } from "@/components/ui";
 import { MappeProgressRing } from "./MappeProgressRing";
+import { TRACK_EVENTS, track } from "@/lib/track";
 
 interface MappeTopBarProps {
   title: string;
@@ -73,7 +74,13 @@ export function MappeTopBar({
           <Button
             variant="primary"
             size="sm"
-            onClick={onSnapshot}
+            onClick={() => {
+              // Conversion-Event: gemessen wird der BUTTON-Klick, nicht der
+              // Server-Erfolg — das misst die Intention, was fuer Funnel-
+              // Tracking aussagekraeftiger ist als das Endergebnis.
+              track(TRACK_EVENTS.MAPPE_SNAPSHOT_CREATED);
+              onSnapshot?.();
+            }}
             disabled={busy}
             aria-label="Snapshot erstellen"
           >

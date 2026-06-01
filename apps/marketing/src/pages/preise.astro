@@ -118,6 +118,29 @@ const description =
     </div>
   </section>
 
+
+<script is:inline>
+  // Plausible-Conversion-Event: Pricing-Checkout-Klick (variant aus href).
+  (function () {
+    'use strict';
+    if (typeof window === 'undefined') return;
+    var nodes = document.querySelectorAll('[data-checkout-cta]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].addEventListener('click', function (ev) {
+        try {
+          var href = (ev.currentTarget && ev.currentTarget.getAttribute('href')) || '';
+          // Variant aus ?checkout= ableiten - robust gegen Reihenfolge der Params.
+          var match = href.match(/[?&]checkout=([a-z]+)/);
+          var variant = match ? match[1] : 'unknown';
+          if (typeof window.plausible === 'function') {
+            window.plausible('checkout_initiated', { props: { variant: variant } });
+          }
+        } catch (_) { /* silent */ }
+      });
+    }
+  })();
+</script>
+
 </BaseLayout>
 
 <style>

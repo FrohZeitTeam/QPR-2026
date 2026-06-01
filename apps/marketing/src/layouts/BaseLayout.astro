@@ -56,6 +56,25 @@ const orgUrl = siteUrl.toString().replace(/\/$/, "");
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
+    <!--
+      Plausible Analytics (DSGVO-konform, kein Cookie, kein Consent-Banner-Trigger).
+      Self-Host-Alternative: <script defer data-domain="qpr.froehlichdienste.de"
+      src="https://stats.froehlichdienste.de/js/script.js"></script>
+      (siehe https://plausible.io/docs/self-hosting). Domain-Wert MUSS exakt mit
+      dem Plausible-Site-Eintrag uebereinstimmen.
+    -->
+    <script
+      defer
+      data-domain="qpr.froehlichdienste.de"
+      src="https://plausible.io/js/script.js"
+    ></script>
+    <script is:inline>
+      // Hilfsfunktion fuer Plausible-Custom-Events vor Script-Load (Queue).
+      window.plausible = window.plausible || function () {
+        (window.plausible.q = window.plausible.q || []).push(arguments);
+      };
+    </script>
+
     <!-- Structured Data: Organization -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",

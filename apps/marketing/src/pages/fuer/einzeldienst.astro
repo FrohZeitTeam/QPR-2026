@@ -216,4 +216,16 @@ const description =
     .ed-zip-fn { font-size: 0.82rem; color: var(--color-petrol-900); font-weight: 600; }
     .ed-zip-sz { font-size: 0.72rem; color: var(--color-neutral-600); margin-left: auto; }
   </style>
+  <script is:inline>
+    // Plausible: Segment-Landing-View. Bewusst NICHT in BaseLayout - wir
+    // wollen pro Segment unterschiedliche Props (Funnel-Vergleich).
+    (function () {
+      if (typeof window === 'undefined') return;
+      try {
+        if (typeof window.plausible === 'function') {
+          window.plausible('segment_landing_view', { props: { segment: 'einzeldienst' } });
+        }
+      } catch (_) { /* silent */ }
+    })();
+  </script>
 </BaseLayout>
