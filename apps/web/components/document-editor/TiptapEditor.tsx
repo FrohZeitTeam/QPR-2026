@@ -27,6 +27,7 @@ import {
   type ResolveContext,
   type VariableKey,
 } from "@/lib/document-variables";
+import { logger } from "@/lib/logger";
 
 export interface TiptapEditorProps {
   value: string;
@@ -120,7 +121,7 @@ export function TiptapEditor({
   useEffect(() => {
     if (chipSpec.name !== "variableChip") {
       // istanbul ignore next
-      console.warn("VariableChipNode name drift:", chipSpec.name);
+      logger.warn("VariableChipNode name drift:", chipSpec.name);
     }
   }, [chipSpec]);
 

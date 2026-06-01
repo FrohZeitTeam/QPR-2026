@@ -1,0 +1,15 @@
+[bandit]
+# Gemeinsame Bandit-Konfiguration fuer QPR-Backend.
+# CI ruft `bandit -r app/ -ll -ii` aus apps/backend/ — die Datei wird
+# automatisch beruecksichtigt.
+#
+# Skipped Checks (mit Begruendung, damit das nicht stillschweigend wuchert):
+#   B101  assert_used        — Tests/Asserts in Pydantic-Validatoren erlaubt.
+#   B105  hardcoded_password_string  — bezieht sich oft auf Konstanten-Namen,
+#                                       nicht echte Secrets (HMAC-Keys aus Env).
+#   B106  hardcoded_password_funcarg — wie B105, false-positives durch Settings-DI.
+#   B110  try_except_pass    — bewusste Best-Effort-Pfade (Telemetry, Cleanup).
+#   B112  try_except_continue — Loops mit weichem Fehler-Skip in Importern.
+#
+# Wenn ein neuer Skip dazu soll: bitte mit kurzem Kommentar erweitern.
+skips: B101,B105,B106,B110,B112

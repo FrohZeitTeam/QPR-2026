@@ -72,9 +72,12 @@ jobs:
 
       # — HARD: Bandit blockt nur bei Medium+High (-ll = Level >=Medium,
       #         -ii = Confidence >=Medium). Low-Findings ignoriert.
+      #         --ini .bandit zieht zusaetzlich die projekt-spezifische
+      #         Skip-Liste (B101/B105/B106/B110/B112) — Begruendung in
+      #         apps/backend/.bandit.
       - name: Bandit — Security-Scan (Medium+)
         working-directory: apps/backend
-        run: bandit -r app/ -ll -ii
+        run: bandit --ini .bandit -r app/ -ll -ii
 
       # — SOFT: pip-audit als Reporter (warn-only). Bekannter Bestand an
       #         transitive Advisories soll PR-Flow nicht blocken, bis die

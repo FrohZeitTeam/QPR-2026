@@ -22,6 +22,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Alert, Badge, Button, EmptyState, Spinner } from "@/components/ui";
 import { ApiRequestError, apiFetch } from "@/lib/api";
+import { logger } from "@/lib/logger";
 
 interface Item {
   id: number;
@@ -157,7 +158,7 @@ export function ItemReviewList({ batchId }: Props) {
           // Einzelne Fails ueberspringen — Bulk soll nicht abbrechen.
           // Wir loggen den Fehler in die Konsole, damit der QMB ggf. nachfasst.
           // eslint-disable-next-line no-console
-          console.warn(`Bulk-Bestaetigen Item ${item.id}:`, err);
+          logger.warn(`Bulk-Bestaetigen Item ${item.id}:`, err);
         }
       }
       await reload();

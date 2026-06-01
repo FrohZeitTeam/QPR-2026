@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch, apiBlob } from "@/lib/api";
 import { friendlyError } from "@/lib/errors";
+import { logger } from "@/lib/logger";
 import type { Document } from "@/lib/types";
 
 // ─── Backend response type ────────────────────────────────────────────────────
@@ -135,7 +136,7 @@ export function DocPreviewModal({ doc, onClose }: DocPreviewModalProps) {
             return next;
           });
         } catch (err) {
-          console.error(`Seite ${index + 1} konnte nicht geladen werden:`, err);
+          logger.error(`Seite ${index + 1} konnte nicht geladen werden:`, err);
           // Bei Fehler aus 'started' wieder austragen → Retry bei erneutem
           // Scroll in den Viewport möglich.
           startedRef.current.delete(index);

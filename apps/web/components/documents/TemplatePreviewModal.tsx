@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { apiBlob, ApiRequestError } from "@/lib/api";
+import { logger } from "@/lib/logger";
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -64,7 +65,7 @@ export function TemplatePreviewModal({
         // → immer derselbe freundliche Hinweis. Stacktrace bleibt in der
         // Konsole zur Diagnose.
         if (!(err instanceof ApiRequestError)) {
-          console.error("Vorschau konnte nicht geladen werden:", err);
+          logger.error("Vorschau konnte nicht geladen werden:", err);
         }
         setError("Vorschau gerade nicht verfügbar.");
       })
