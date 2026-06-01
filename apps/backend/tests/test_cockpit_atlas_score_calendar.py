@@ -63,6 +63,10 @@ def _pflicht(
             verantwortlich=verantwortlich or ["inhaber"],
             frequenz=frequenz,
         ),
+        # ADR 0005: master_pflichten filtert auf atlas_reife in
+        # {review, freigegeben}. Ohne diesen Block würden Test-Pflichten als
+        # 'entwurf' eingestuft und durch den Live-Filter fallen.
+        status={"atlas_reife": "freigegeben"},
     )
 
 
