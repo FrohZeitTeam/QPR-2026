@@ -15,7 +15,11 @@ ein erfundener KI-Chat ueber Compliance-Pflichten waertlos waere).
 """
 from __future__ import annotations
 
+import json
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -24,6 +28,8 @@ from app.db.session import get_db
 from app.repositories import chat_repository
 from app.services import cockpit_chat
 from app.services.html_sanitizer import sanitize_template_html
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/chat", tags=["cockpit-chat"])
 
@@ -202,6 +208,62 @@ def post_chat_message(
         response=assistant_text,
         tool_calls=[ToolCallOut(**tc) for tc in tool_records],
         conversation_id=conv.id,
+    )
+
+
+@router.post("/message/stream")
+async def post_chat_message_stream(
+    payload: ChatMessageIn,
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_CHAT_WRITE_ROLES)),
+    db: Session = Depends(get_db),
+) -> StreamingResponse:
+    """SSE-Endpoint: streamt Tool-Use-Loop + Anthropic-Antwort in Echtzeit.
+
+    Eventtypen (event:-Header pro Frame):
+        conversation_started, tool_call_started, tool_call_finished,
+        text_delta, done, error.
+
+    Headers ``Cache-Control: no-cache`` + ``X-Accel-Buffering: no``
+    deaktivieren nginx-Buffering — sonst landen alle Frames erst am
+    Stream-Ende beim Client (kein echtes Streaming).
+    """
+    atlas_repo = _get_atlas_repo(request)
+
+    org_id = ctx.org_id
+    user_id = ctx.user.id
+
+    async def _sse_iter():
+        try:
+            agen = cockpit_chat.stream_chat_turn(
+                db=db,
+                org_id=org_id,
+                user_id=user_id,
+                atlas_repo=atlas_repo,
+                user_message=payload.message,
+                conversation_id=payload.conversation_id,
+            )
+            async for event in agen:
+                event_type = event.get("type", "message")
+                # SSE-Format: event:<type>\ndata:<json>\n\n
+                payload_json = json.dumps(event, ensure_ascii=False, default=str)
+                yield f"event: {event_type}\ndata: {payload_json}\n\n"
+        except Exception as exc:  # pragma: no cover — Last-Resort
+            logger.exception("SSE-Stream-Outer-Error")
+            err = json.dumps(
+                {"type": "error", "detail": f"Interner Fehler: {exc!s}"},
+                ensure_ascii=False,
+            )
+            yield f"event: error\ndata: {err}\n\n"
+
+    return StreamingResponse(
+        _sse_iter(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+            "Connection": "keep-alive",
+        },
     )
 
 

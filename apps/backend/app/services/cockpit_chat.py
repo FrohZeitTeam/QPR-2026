@@ -31,7 +31,10 @@ das KI-Surface frei von Cross-Tenant-Risiken.
 """
 from __future__ import annotations
 
+import asyncio
+import json
 import logging
+from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Any
@@ -791,6 +794,29 @@ def _require_anthropic_client():
     return anthropic.Anthropic(api_key=settings.anthropic_api_key)
 
 
+def _require_async_anthropic_client():
+    """Liefert einen Async-Anthropic-Client fuer Streaming — 503 wenn nicht konfiguriert.
+
+    Streaming braucht den async-Client, weil ``messages.stream(...)`` nur
+    auf ``AsyncAnthropic`` einen async-Iterator liefert. Der sync-Client
+    blockiert sonst den Event-Loop, was die SSE-Antwort an andere Clients
+    stalled (FastAPI laeuft single-threaded pro Worker).
+    """
+    if not settings.anthropic_api_key:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="KI-Chat ist derzeit nicht verfuegbar (kein API-Key konfiguriert).",
+        )
+    try:
+        import anthropic
+    except ImportError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="KI-Paket nicht installiert (anthropic fehlt).",
+        ) from exc
+    return anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key)
+
+
 def run_chat_turn(
     *,
     db: Session,
@@ -925,3 +951,331 @@ def derive_title(first_message: str) -> str:
         return msg or "Neue Frage"
     cut = msg[:60].rsplit(" ", 1)[0]
     return (cut + "…") if cut else (msg[:60] + "…")
+
+
+# ─── SSE-Streaming ──────────────────────────────────────────────────────────
+
+
+async def stream_chat_turn(
+    *,
+    db: Session,
+    org_id: int,
+    user_id: int | None,
+    atlas_repo: Any,
+    user_message: str,
+    conversation_id: int | None = None,
+    client: Any | None = None,
+) -> AsyncIterator[dict[str, Any]]:
+    """Async-Generator: liefert SSE-Events fuer einen kompletten Chat-Turn.
+
+    Yields Event-Dicts mit ``type`` und passendem Payload:
+    * ``conversation_started`` — ``{conversation_id, user_message_id}``
+    * ``tool_call_started``    — ``{tool_name, tool_input, call_id}``
+    * ``tool_call_finished``   — ``{call_id, result_summary}``
+    * ``text_delta``           — ``{delta}``
+    * ``done``                 — ``{assistant_message_id, total_text, tool_calls}``
+    * ``error``                — ``{detail}``
+
+    Persistenz:
+        * User-Message wird SOFORT (vor Anthropic) committed (wie POST /message).
+        * Bei CancelledError (Client-Disconnect) wird die bisher gesammelte
+          Assistant-Antwort partiell persistiert — UI kann beim Neuladen den
+          abgebrochenen Turn sehen ("...(Stream abgebrochen)").
+
+    Tenant-Isolation: ``org_id`` wird in ChatService verdrahtet — Modell
+    kann kein anderes Tenant adressieren.
+    """
+    from app.repositories import chat_repository
+    from app.services.html_sanitizer import sanitize_template_html
+    import re as _re
+
+    # ── User-Message sanitisieren (HTML strippen) ──────────────────
+    cleaned = sanitize_template_html(user_message or "")
+    user_text = _re.sub(r"<[^>]+>", "", cleaned).strip()
+    if not user_text:
+        yield {"type": "error", "detail": "Leere Nachricht nach Sanitisierung."}
+        return
+
+    # ── Rate-Limit (DB-basiert, identisch zu sync-Endpoint) ────────
+    try:
+        check_rate_limit(db, org_id)
+    except HTTPException as exc:
+        yield {"type": "error", "detail": str(exc.detail)}
+        return
+
+    # ── Conversation laden oder anlegen ────────────────────────────
+    if conversation_id is None:
+        conv = chat_repository.create_conversation(
+            db,
+            org_id=org_id,
+            user_id=user_id,
+            titel=derive_title(user_text),
+        )
+        history: list[dict[str, Any]] = []
+    else:
+        conv = chat_repository.get_conversation(db, conversation_id, org_id)
+        if conv is None:
+            yield {"type": "error", "detail": "Conversation nicht gefunden"}
+            return
+        history = [
+            {"role": m.role, "content": m.content}
+            for m in chat_repository.list_messages(db, conv.id, org_id)
+        ]
+
+    # ── User-Message persistieren BEVOR der Stream startet ─────────
+    user_msg = chat_repository.add_message(
+        db, conversation=conv, role="user", content=user_text,
+    )
+    db.commit()
+    db.refresh(user_msg)
+    db.refresh(conv)
+    conv_id = conv.id
+    user_msg_id = user_msg.id
+
+    yield {
+        "type": "conversation_started",
+        "conversation_id": conv_id,
+        "user_message_id": user_msg_id,
+    }
+
+    # ── Anthropic-Client + Service ─────────────────────────────────
+    try:
+        anthropic_client = client or _require_async_anthropic_client()
+    except HTTPException as exc:
+        yield {"type": "error", "detail": str(exc.detail)}
+        return
+
+    service = ChatService(db=db, org_id=org_id, atlas_repo=atlas_repo)
+
+    messages: list[dict[str, Any]] = list(history)
+    if len(messages) > _MAX_HISTORY_MESSAGES:
+        messages = messages[-_MAX_HISTORY_MESSAGES:]
+    messages.append({"role": "user", "content": user_text})
+
+    tools = _tool_specs()
+    total_text = ""
+    idle_timeout = float(settings.chat_stream_idle_timeout_seconds or 60)
+
+    async def _persist_partial() -> int | None:
+        """Speichert die bisher gesammelte Assistant-Antwort.
+
+        Aufruf bei CancelledError oder Error im Stream — UI sieht den
+        partiellen Turn beim Neuladen ('...(abgebrochen)').
+        """
+        if not total_text and not service.tool_records:
+            return None
+        msg = chat_repository.add_message(
+            db,
+            conversation=conv,
+            role="assistant",
+            content=(total_text + "\n\n(Stream abgebrochen)").strip(),
+            tool_calls=service.tool_records,
+        )
+        db.commit()
+        return msg.id
+
+    try:
+        for _round in range(_MAX_TOOL_ROUNDS):
+            round_tool_uses: list[dict[str, Any]] = []
+            round_text_blocks: list[str] = []
+            round_content_blocks: list[dict[str, Any]] = []
+            stop_reason: str | None = None
+            # Pro Tool-Call sammeln wir input_json_delta-Fragmente, damit der
+            # finale .input zusammengebaut werden kann.
+            tool_input_buffers: dict[int, dict[str, Any]] = {}
+
+            async def _consume_stream():
+                """Konsumiert Anthropic-Stream-Events fuer EINE Round."""
+                nonlocal stop_reason
+                async with anthropic_client.messages.stream(
+                    model=settings.ki_model,
+                    max_tokens=min(settings.ki_max_tokens, 2000),
+                    system=[
+                        {
+                            "type": "text",
+                            "text": _SYSTEM_PROMPT,
+                            "cache_control": {"type": "ephemeral"},
+                        }
+                    ],
+                    tools=tools,
+                    messages=messages,
+                ) as stream:
+                    async for event in stream:
+                        yield event
+                    # Nach Stream-Ende: finale Message holen
+                    final_msg = await stream.get_final_message()
+                    yield {"__final__": final_msg}
+
+            try:
+                async for event in _idle_timeout_iter(_consume_stream(), idle_timeout):
+                    # Final-Message-Sentinel
+                    if isinstance(event, dict) and "__final__" in event:
+                        fm = event["__final__"]
+                        stop_reason = getattr(fm, "stop_reason", None)
+                        # Komplette content-Bloecke fuer Re-Injection im naechsten Round
+                        for b in getattr(fm, "content", []) or []:
+                            round_content_blocks.append(_block_to_dict(b))
+                        continue
+
+                    etype = getattr(event, "type", None)
+
+                    if etype == "content_block_start":
+                        block = getattr(event, "content_block", None)
+                        btype = getattr(block, "type", None)
+                        idx = getattr(event, "index", 0)
+                        if btype == "tool_use":
+                            tool_input_buffers[idx] = {
+                                "id": getattr(block, "id", ""),
+                                "name": getattr(block, "name", ""),
+                                "json": "",
+                            }
+                            yield {
+                                "type": "tool_call_started",
+                                "tool_name": getattr(block, "name", ""),
+                                "tool_input": {},
+                                "call_id": getattr(block, "id", ""),
+                            }
+
+                    elif etype == "content_block_delta":
+                        delta = getattr(event, "delta", None)
+                        dtype = getattr(delta, "type", None)
+                        if dtype == "text_delta":
+                            text = getattr(delta, "text", "") or ""
+                            if text:
+                                total_text += text
+                                round_text_blocks.append(text)
+                                yield {"type": "text_delta", "delta": text}
+                        elif dtype == "input_json_delta":
+                            idx = getattr(event, "index", 0)
+                            partial = getattr(delta, "partial_json", "") or ""
+                            buf = tool_input_buffers.get(idx)
+                            if buf is not None:
+                                buf["json"] += partial
+
+                    elif etype == "message_delta":
+                        delta = getattr(event, "delta", None)
+                        sr = getattr(delta, "stop_reason", None)
+                        if sr:
+                            stop_reason = sr
+
+                    elif etype == "message_stop":
+                        # Letztes Event vor get_final_message
+                        pass
+            except asyncio.TimeoutError:
+                yield {
+                    "type": "error",
+                    "detail": (
+                        f"Anthropic-Stream Idle-Timeout nach "
+                        f"{idle_timeout:.0f}s."
+                    ),
+                }
+                await _persist_partial()
+                return
+
+            # Tool-Use-Bloecke aus den Buffers materialisieren
+            for idx, buf in tool_input_buffers.items():
+                try:
+                    parsed_input = json.loads(buf["json"]) if buf["json"] else {}
+                except json.JSONDecodeError:
+                    parsed_input = {}
+                round_tool_uses.append({
+                    "id": buf["id"],
+                    "name": buf["name"],
+                    "input": parsed_input,
+                })
+
+            # stop_reason == tool_use → Tools ausfuehren + nochmal in den Loop
+            if stop_reason == "tool_use" and round_tool_uses:
+                # Assistant-Message (mit Tool-Use-Bloecken) ans History anhaengen
+                messages.append({
+                    "role": "assistant",
+                    "content": round_content_blocks,
+                })
+
+                tool_results: list[dict[str, Any]] = []
+                for tu in round_tool_uses:
+                    yield {
+                        "type": "tool_call_started",
+                        "tool_name": tu["name"],
+                        "tool_input": tu["input"],
+                        "call_id": tu["id"],
+                    }
+                    result = service.run_tool(tu["name"], dict(tu["input"]))
+                    summary = service._tool_records[-1].summary if service._tool_records else ""
+                    yield {
+                        "type": "tool_call_finished",
+                        "call_id": tu["id"],
+                        "result_summary": summary,
+                    }
+                    tool_results.append({
+                        "type": "tool_result",
+                        "tool_use_id": tu["id"],
+                        "content": _stringify_result(result),
+                    })
+                messages.append({"role": "user", "content": tool_results})
+                continue
+
+            break
+        else:
+            # Loop-Cap erreicht
+            note = "\n\n(Hinweis: maximale Tool-Auswertungen erreicht.)"
+            total_text = (total_text + note).strip()
+            yield {"type": "text_delta", "delta": note}
+
+        # ── Assistant-Message final persistieren ───────────────────
+        assistant_msg = chat_repository.add_message(
+            db,
+            conversation=conv,
+            role="assistant",
+            content=total_text.strip(),
+            tool_calls=service.tool_records,
+        )
+        db.commit()
+        db.refresh(assistant_msg)
+
+        yield {
+            "type": "done",
+            "assistant_message_id": assistant_msg.id,
+            "total_text": total_text.strip(),
+            "tool_calls": service.tool_records,
+        }
+
+    except (asyncio.CancelledError, GeneratorExit):
+        # Client hat disconnected → partielle Antwort sichern (best-effort).
+        #
+        # FastAPI/Starlette closed bei Client-Disconnect den StreamingResponse-
+        # Generator via ``aclose()`` — Python wirft dabei ``GeneratorExit`` an
+        # die aktuell aktive yield-Stelle. uvicorn cancelled zusaetzlich die
+        # umgebende Task → ``CancelledError``. Beide muessen das Partial-Persist
+        # triggern, damit die User-Frage und der bis-dahin gestreamte Text
+        # nicht verloren gehen (UI zeigt "...(Stream abgebrochen)").
+        try:
+            await _persist_partial()
+        except Exception:  # pragma: no cover — Cleanup-Fehler darf nicht maskieren
+            logger.exception("Partial-persist nach Cancel/GeneratorExit fehlgeschlagen")
+        raise
+    except Exception as exc:  # pragma: no cover — Sicherheitsnetz
+        logger.exception("stream_chat_turn fehlgeschlagen")
+        try:
+            await _persist_partial()
+        except Exception:
+            logger.exception("Partial-persist nach Error fehlgeschlagen")
+        yield {"type": "error", "detail": f"Stream-Fehler: {exc!s}"}
+
+
+async def _idle_timeout_iter(
+    aiter: AsyncIterator[Any], timeout_seconds: float,
+) -> AsyncIterator[Any]:
+    """Wrappt einen async-Iterator und wirft TimeoutError, wenn zwischen zwei
+    Events laenger als ``timeout_seconds`` nichts kommt.
+
+    Wir koennen nicht ``asyncio.wait_for(__anext__())`` direkt nutzen, weil
+    bei Timeout der underlying Stream sauber geschlossen werden muss — das
+    macht ``__anext__`` cancellation-safe ueber den shielded helper.
+    """
+    while True:
+        try:
+            item = await asyncio.wait_for(aiter.__anext__(), timeout=timeout_seconds)
+        except StopAsyncIteration:
+            return
+        yield item

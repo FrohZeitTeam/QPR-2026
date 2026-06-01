@@ -169,6 +169,11 @@ class Settings(BaseSettings):
     ki_model: str = "claude-opus-4-7"
     ki_max_tokens: int = 4000
 
+    # SSE-Streaming-Chat (Issue: Streaming-Antworten an Web-Cockpit).
+    # Wenn Anthropic-Stream so lange nichts schickt → abbrechen, partielle
+    # Antwort persistieren. Schuetzt vor Frontend-Hangs bei API-Stillstand.
+    chat_stream_idle_timeout_seconds: int = 60
+
     # Voice-Memo-Transkription (Issue #274)
     # Primaer: OpenAI Whisper (audio/webm + audio/ogg). Wenn der Key fehlt,
     # faellt der Service auf eine Anthropic-Beschreibung des Audio-Inhalts
