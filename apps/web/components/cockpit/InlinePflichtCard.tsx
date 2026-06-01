@@ -159,7 +159,8 @@ export function InlinePflichtCard({
     <div
       data-tour="inline-pflicht-card"
       className={cn(
-        "rounded-lg border border-gray-200 border-l-4 bg-white p-4",
+        "group rounded-lg border border-gray-200 border-l-4 bg-white p-4 transition-all",
+        "hover:border-petrol-300 hover:shadow-md",
         stripe,
         isEntwurf && "opacity-80 bg-gray-50",
       )}
@@ -248,9 +249,10 @@ export function InlinePflichtCard({
           <button
             type="button"
             onClick={() => onOpen(detail.id)}
-            className="text-xs font-semibold text-petrol-700 hover:text-petrol-900 hover:underline"
+            className="inline-flex items-center gap-0.5 text-xs font-semibold text-petrol-700 transition-colors hover:text-petrol-900 hover:underline"
           >
-            Details ansehen →
+            Details ansehen
+            <span aria-hidden className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </button>
         )}
       </div>

@@ -127,9 +127,36 @@ export function ChatHistorySidebar({
       </div>
 
       {groups.length === 0 ? (
-        <p className="px-1 py-3 text-xs text-gray-500">
-          Noch keine Konversationen.
-        </p>
+        <div className="px-1 py-6 text-center">
+          <div
+            aria-hidden
+            className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-petrol-50 text-petrol-600"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </div>
+          <p className="mb-3 text-xs text-gray-500">
+            Noch keine Gespraeche.
+          </p>
+          <button
+            type="button"
+            onClick={onNew}
+            className="inline-flex items-center gap-1.5 rounded-md bg-petrol-700 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-petrol-800"
+          >
+            <span aria-hidden>+</span>
+            Neues Gespraech
+          </button>
+        </div>
       ) : (
         <div className="space-y-3">
           {groups.map((g) => (

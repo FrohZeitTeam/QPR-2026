@@ -1,35 +1,45 @@
 "use client";
 
 /**
- * ChatWindow — Hauptbereich des QM-Chats (Issue #255 + UI-Refresh Phase B).
+ * ChatWindow — Hauptbereich des QM-Chats (Issue #255 + UI-Refresh Phase B+).
  *
  * Layout (Mockup-Vorlage: apps/marketing/.../cockpit-chat.astro):
  *   [Sidebar 240px] [Chat-Stream flex-1]
  *      - History     - Disclaimer-Banner (optional)
  *      - + Neu       - Messages (User + Assistant + ToolCallPill + InlineCard)
- *                    - SuggestedPrompts
- *                    - ChatInput
+ *                    - SuggestedPrompts (kontextuell)
+ *                    - ChatInput (sticky bottom)
+ *
+ * UI-Refresh Phase B+ — Chat-UX
+ * ------------------------------
+ * - Loading-Wahrnehmung: prominente "Denkende-KI"-Card mit 3 pulsierenden
+ *   Dots + rotierender Status-Hint ("Atlas wird durchsucht…" → "Pruefe
+ *   relevante Pflichten…" → "Formuliere Antwort…"). Tooltip: "Tool-Use
+ *   kann 30–60 Sek dauern bei komplexen Fragen".
+ * - SuggestedPrompts werden kontextualisiert:
+ *     leerer Chat   → Hero im EmptyState (gross, zentriert).
+ *     Antwort da    → kompakte Folgefrage-Zeile unter der letzten Antwort.
+ *     waehrend send → ausgeblendet.
+ * - Chat-Stream auf weichem Petrol-50-Gradient (sehr subtle) statt flat-white.
+ * - Scroll-to-bottom-Button (floating) wenn der User nach oben gescrolled hat.
  *
  * Strukturierte Antworten
  * ------------------------
  * Backend liefert `tool_calls: ToolCall[]` und `response: string`.
  * - Tool-Calls werden ALS EIGENE Stream-Elemente (ToolCallPill) VOR der
- *   Assistant-Bubble gerendert, NICHT mehr unten in der Bubble — das matcht
- *   den Mockup-Flow.
- * - Wir scannen den Assistant-Text auf Atlas-Pflicht-IDs (Regex unten) und
- *   rendern fuer jeden Treffer eine InlinePflichtCard unter der Bubble.
- *   Detail wird lazy via /api/cockpit/atlas/pflicht/{id} geladen + gecached.
+ *   Assistant-Bubble gerendert, NICHT mehr unten in der Bubble.
+ * - Wir scannen den Assistant-Text auf Atlas-Pflicht-IDs und rendern fuer
+ *   jeden Treffer eine InlinePflichtCard unter der Bubble.
  *
  * Drawer
  * ------
  * Klick auf "Details ansehen" in einer InlinePflichtCard oeffnet den
- * vorhandenen PflichtDetail-Drawer. Wir haben dafuer die Pflicht (als
- * PflichtMitStatus-Shape) — die ableiten wir aus dem geladenen Detail.
+ * vorhandenen PflichtDetail-Drawer.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Alert, EmptyState, PageHeader, Spinner } from "@/components/ui";
+import { Alert, EmptyState } from "@/components/ui";
 import type {
   PflichtDetail as PflichtDetailType,
   PflichtMitStatus,
@@ -37,12 +47,13 @@ import type {
   StatusHistoryEntry,
 } from "@/hooks/useAtlasPflichten";
 import { ApiRequestError, apiFetch } from "@/lib/api";
+import { cn } from "@/lib/cn";
 import { ChatInput } from "./ChatInput";
 import { ChatHistorySidebar, type HistoryItem } from "./ChatHistorySidebar";
 import { DisclaimerBanner } from "./DisclaimerBanner";
 import { InlinePflichtCard, isReviewOrEntwurf } from "./InlinePflichtCard";
 import { PflichtDetail } from "./PflichtDetail";
-import { SuggestedPrompts } from "./SuggestedPrompts";
+import { DEFAULT_PROMPTS, SuggestedPrompts } from "./SuggestedPrompts";
 import { ToolCallPill } from "./ToolCallPill";
 
 // ─── Typen (spiegeln das Backend-Schema) ──────────────────────────────────
@@ -79,17 +90,6 @@ interface ChatTurnResponse {
 }
 
 // ─── Pflicht-ID-Erkennung im Assistant-Text ────────────────────────────────
-//
-// Atlas-IDs treten in zwei Formen auf:
-//   1. SHORT-FORM in Caps:  "P-051", "QM-13"  → \b[A-Z]{1,5}-\d+\b
-//   2. SLUG-FORM:           "asr-a22-brandschutzhelfer", "dguv-v1-22"
-//      → \b[a-z]+(?:-[a-z0-9]+){1,5}\b mit mind. 2 Bindestrichen ODER bekanntem
-//        Praefix. Wir bleiben pragmatisch: 2+ Segmente alpha-num, kein Leerzeichen.
-//
-// Mehrfach-Erwaehnungen derselben ID werden dedupliziert (Set).
-//
-// FALSE-POSITIVES sind tolerabel: die loadDetail-Call schlaegt mit 404 fehl,
-// die InlinePflichtCard zeigt dann den Fehler-State — kein Crash.
 const SHORT_ID_RE = /\b[A-Z]{1,5}-\d{1,6}\b/g;
 const SLUG_ID_RE = /\b[a-z]{2,}(?:-[a-z0-9]+){2,}\b/g;
 
@@ -100,21 +100,15 @@ function extractPflichtIds(text: string): string[] {
   return Array.from(found);
 }
 
-// ─── Default-Suggestions (Mockup-Set) ─────────────────────────────────────
-const DEFAULT_SUGGESTIONS = [
-  "Welche Pflichten gelten ab 10 Mitarbeitern?",
-  "Brauche ich einen Datenschutzbeauftragten?",
-  "Wie oft muss die Brandschutzunterweisung wiederholt werden?",
-  "Welche Aushaenge sind Pflicht?",
+// ─── Status-Hints fuer den Thinking-Loader ────────────────────────────────
+const THINKING_HINTS = [
+  "Atlas wird durchsucht…",
+  "Pruefe relevante Pflichten…",
+  "Formuliere Antwort…",
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────
 
-/**
- * Erzeugt einen PflichtMitStatus-Shape aus einem geladenen Detail.
- * Wird gebraucht, damit der bestehende PflichtDetail-Drawer geoeffnet werden
- * kann, ohne dass wir die ganze Cockpit-Liste laden muessen.
- */
 function detailToPflicht(detail: PflichtDetailType): PflichtMitStatus {
   return {
     id: detail.id,
@@ -130,6 +124,72 @@ function detailToPflicht(detail: PflichtDetailType): PflichtMitStatus {
   };
 }
 
+// ─── Thinking-Card ────────────────────────────────────────────────────────
+
+/**
+ * "KI denkt nach…"-Card mit 3 pulsierenden Petrol-Dots und rotierendem Hint.
+ * Wechselt alle 8 Sekunden den Hint, beginnend mit dem ersten. Beim Unmount
+ * (sending=false) wird das Intervall sauber abgeraeumt.
+ */
+function ThinkingCard() {
+  const [hintIdx, setHintIdx] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => {
+      setHintIdx((i) => (i + 1) % THINKING_HINTS.length);
+    }, 8000);
+    return () => clearInterval(t);
+  }, []);
+  useEffect(() => {
+    const t = setInterval(() => setElapsed((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      title="Tool-Use kann 30–60 Sek dauern bei komplexen Fragen"
+      className={cn(
+        "flex w-fit max-w-md items-center gap-3 rounded-xl",
+        "border border-petrol-200 border-l-4 border-l-petrol-600",
+        "bg-petrol-50/80 px-4 py-3 shadow-sm",
+      )}
+    >
+      <div className="flex items-end gap-1" aria-hidden>
+        <span
+          className="inline-block h-2 w-2 animate-bounce rounded-full bg-petrol-600"
+          style={{ animationDelay: "0ms", animationDuration: "1.2s" }}
+        />
+        <span
+          className="inline-block h-2 w-2 animate-bounce rounded-full bg-petrol-500"
+          style={{ animationDelay: "180ms", animationDuration: "1.2s" }}
+        />
+        <span
+          className="inline-block h-2 w-2 animate-bounce rounded-full bg-petrol-400"
+          style={{ animationDelay: "360ms", animationDuration: "1.2s" }}
+        />
+      </div>
+      <div className="flex-1">
+        <div className="text-sm font-semibold text-petrol-900">
+          {THINKING_HINTS[hintIdx]}
+        </div>
+        <div className="text-[11px] text-gray-500">
+          KI greift auf den Atlas zu — kann 30–60 Sek dauern.
+        </div>
+      </div>
+      {elapsed > 5 && (
+        <div
+          className="shrink-0 rounded-full bg-white px-2 py-0.5 font-mono text-[10px] text-gray-500 border border-petrol-100"
+          aria-label={`${elapsed} Sekunden vergangen`}
+        >
+          {elapsed}s
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ─── Komponente ───────────────────────────────────────────────────────────
 
 export function ChatWindow() {
@@ -141,8 +201,7 @@ export function ChatWindow() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [sendError, setSendError] = useState<string | null>(null);
 
-  // Detail-Cache: pflicht_id → state. Wird ueber Assistant-Bubbles geteilt,
-  // damit dieselbe ID nicht mehrfach geladen wird.
+  // Detail-Cache: pflicht_id → state.
   type DetailState = {
     detail: PflichtDetailType | null;
     loading: boolean;
@@ -150,14 +209,15 @@ export function ChatWindow() {
   };
   const [detailCache, setDetailCache] = useState<Record<string, DetailState>>({});
 
-  // Drawer-State: aktive Pflicht-ID + ihr Detail.
+  // Drawer-State
   const [drawerId, setDrawerId] = useState<string | null>(null);
 
-  // ─── Pre-Fill aus URL (Cross-Link Readiness → Chat, Phase A) ─────────
-  // ``/cockpit/chat?prompt=…`` aus dem "Frag KI"-Button im Readiness-
-  // Wizard. Wir uebernehmen den Wert genau EINMAL in das Input-Feld;
-  // weitere Toggles der URL aendern den Input nicht (sonst wuerde der
-  // Nutzer beim Tippen überschrieben).
+  // Scroll-to-bottom-Steuerung
+  const streamRef = useRef<HTMLDivElement | null>(null);
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+  const [showScrollDown, setShowScrollDown] = useState(false);
+
+  // ─── Pre-Fill aus URL ───────────────────────────────────────────────
   const searchParams = useSearchParams();
   const prefillApplied = useRef(false);
   useEffect(() => {
@@ -205,8 +265,6 @@ export function ChatWindow() {
     setSendError(null);
   }, []);
 
-  // Detail lazy laden + cachen. Wird sowohl von InlinePflichtCard als auch
-  // vom PflichtDetail-Drawer benutzt (Drawer-Signatur: liefert Promise zurueck).
   const loadDetail = useCallback(
     async (pflichtId: string): Promise<PflichtDetailType> => {
       const cached = detailCache[pflichtId]?.detail;
@@ -223,7 +281,6 @@ export function ChatWindow() {
   );
 
   // Trigger: ergaenze fuer alle IDs in neuen Assistant-Messages den Cache.
-  // useEffect statt useMemo, damit setState im Effect erlaubt ist.
   useEffect(() => {
     const allIds = new Set<string>();
     for (const m of messages) {
@@ -232,7 +289,6 @@ export function ChatWindow() {
     }
     if (allIds.size === 0) return;
 
-    // Liste der IDs, die noch nicht im Cache sind.
     const toLoad: string[] = [];
     setDetailCache((prev) => {
       const next = { ...prev };
@@ -245,7 +301,6 @@ export function ChatWindow() {
       return next;
     });
 
-    // Parallele Fetches. Fehler werden pro-ID geloggt — kein globaler Crash.
     for (const id of toLoad) {
       const path = `/api/cockpit/atlas/pflicht/${encodeURIComponent(id)}`;
       apiFetch<PflichtDetailType>(path)
@@ -270,7 +325,6 @@ export function ChatWindow() {
     }
   }, [messages]);
 
-  // History-Loader (an PflichtDetail-Drawer durchgereicht).
   const loadHistory = useCallback(
     async (pflichtId: string): Promise<StatusHistoryEntry[]> => {
       const path = `/api/cockpit/atlas/status/${encodeURIComponent(pflichtId)}/history`;
@@ -279,7 +333,6 @@ export function ChatWindow() {
     [],
   );
 
-  // Override-Handler (an PflichtDetail-Drawer durchgereicht).
   const handleOverride = useCallback(
     async (
       pflichtId: string,
@@ -294,7 +347,6 @@ export function ChatWindow() {
           grund: grund || null,
         }),
       });
-      // Detail-Cache invalidieren, damit das Drawer-Refresh frische Felder bekommt.
       setDetailCache((prev) => {
         const next = { ...prev };
         delete next[pflichtId];
@@ -380,15 +432,31 @@ export function ChatWindow() {
   const pickSuggestion = useCallback(
     (p: string) => {
       setInput(p);
-      // Direkt senden — entspricht dem Mockup-Verhalten (Chip = One-Click-Frage).
       void sendMessage(p);
     },
     [sendMessage],
   );
 
+  // ─── Auto-Scroll: bei neuen Messages oder sending → bottom, ausser User
+  //     ist absichtlich hochgescrolled (showScrollDown=true). ────────────
+  useEffect(() => {
+    if (showScrollDown) return; // User hat selbst hochgescrolled, nicht stoeren
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, sending, showScrollDown]);
+
+  function handleScroll() {
+    const el = streamRef.current;
+    if (!el) return;
+    const distance = el.scrollHeight - el.scrollTop - el.clientHeight;
+    setShowScrollDown(distance > 120);
+  }
+
+  function scrollToBottom() {
+    setShowScrollDown(false);
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }
+
   // ─── Disclaimer-Trigger ─────────────────────────────────────────────
-  // Banner erscheint, wenn die LETZTE Assistant-Message Atlas-Pflichten
-  // zitiert, die im Review-/Entwurfs-Status sind.
   const disclaimer = useMemo(() => {
     const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
     if (!lastAssistant) return { visible: false, count: 0 };
@@ -416,14 +484,13 @@ export function ChatWindow() {
   const drawerDetail = drawerId ? detailCache[drawerId]?.detail ?? null : null;
   const drawerPflicht = drawerDetail ? detailToPflicht(drawerDetail) : null;
 
+  // Letzte Assistant-Message → Trigger fuer kompakte Folgefrage-Chips
+  const lastIsAssistant =
+    messages.length > 0 && messages[messages.length - 1].role === "assistant";
+
   // ─── Render ──────────────────────────────────────────────────────────
   return (
     <div className="flex flex-col gap-4">
-      <PageHeader
-        title="QM-Chat"
-        description="Frag den Atlas — KI antwortet mit echten Pflichten und Quellen."
-      />
-
       {loadError && (
         <Alert tone="warning" title="Verlauf konnte nicht geladen werden">
           {loadError}
@@ -446,66 +513,103 @@ export function ChatWindow() {
 
         {/* ── Chat-Pane ──────────────────────────────────────── */}
         <section
-          className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-4"
+          className="relative flex flex-col rounded-xl border border-gray-200 bg-gradient-to-b from-white to-petrol-50/40 shadow-sm"
           role="log"
           aria-live="polite"
           aria-label="Chat-Verlauf"
         >
-          <div className="flex-1 space-y-4 overflow-y-auto" style={{ minHeight: "55vh" }}>
+          <div
+            ref={streamRef}
+            onScroll={handleScroll}
+            className="flex-1 space-y-4 overflow-y-auto px-4 pt-4 pb-2"
+            style={{ minHeight: "55vh", maxHeight: "70vh" }}
+          >
             {messages.length === 0 && !sending ? (
-              <EmptyState
-                title="Stell deine Frage"
-                description={
-                  'Beispiele: "Was muss ich fuer Brandschutz tun?", '
-                  + '"Welche Pflichten habe ich beim Hygieneplan?", '
-                  + '"Was ist mein aktueller Compliance-Status?".'
-                }
-              />
-            ) : (
-              messages.map((m) => (
-                <MessageElement
-                  key={m.id}
-                  message={m}
-                  detailCache={detailCache}
-                  onOpenDrawer={(id) => setDrawerId(id)}
+              <div className="flex h-full flex-col items-center justify-center gap-6 py-8">
+                <EmptyState
+                  title="Stell deine Frage"
+                  description='Frag was zu deinen Pflichten. Beispiele unten — oder schreib selbst.'
                 />
-              ))
-            )}
-            {sending && (
-              <div className="flex items-center gap-2 text-sm text-gray-500">
-                <Spinner size={14} />
-                <span>KI denkt nach…</span>
+                <div className="w-full max-w-2xl">
+                  <SuggestedPrompts
+                    prompts={DEFAULT_PROMPTS}
+                    onPick={pickSuggestion}
+                    disabled={sending}
+                    variant="hero"
+                    label="Schnellstart"
+                  />
+                </div>
               </div>
+            ) : (
+              <>
+                {messages.map((m) => (
+                  <MessageElement
+                    key={m.id}
+                    message={m}
+                    detailCache={detailCache}
+                    onOpenDrawer={(id) => setDrawerId(id)}
+                  />
+                ))}
+                {sending && <ThinkingCard />}
+                {!sending && lastIsAssistant && (
+                  <SuggestedPrompts
+                    prompts={DEFAULT_PROMPTS}
+                    onPick={pickSuggestion}
+                    disabled={sending}
+                    variant="compact"
+                  />
+                )}
+              </>
             )}
+            <div ref={bottomRef} />
           </div>
 
-          {sendError && (
-            <Alert tone="warning" title="Senden fehlgeschlagen">
-              {sendError}
-            </Alert>
+          {/* Scroll-to-bottom-Floating-Button */}
+          {showScrollDown && (
+            <button
+              type="button"
+              onClick={scrollToBottom}
+              aria-label="Zum Ende scrollen"
+              title="Zum Ende scrollen"
+              className="absolute bottom-28 right-6 z-10 grid h-9 w-9 place-items-center rounded-full border border-gray-200 bg-white text-petrol-700 shadow-md transition-all hover:bg-petrol-50 hover:shadow-lg"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
           )}
 
-          <SuggestedPrompts
-            prompts={DEFAULT_SUGGESTIONS}
-            onPick={pickSuggestion}
-            disabled={sending}
-          />
+          {sendError && (
+            <div className="px-4 pb-2">
+              <Alert tone="warning" title="Senden fehlgeschlagen">
+                {sendError}
+              </Alert>
+            </div>
+          )}
 
-          <ChatInput
-            value={input}
-            onChange={setInput}
-            onSend={handleSend}
-            loading={sending}
-            disabled={sending}
-          />
+          {/* Sticky Input-Container (sticky bottom innerhalb der Section) */}
+          <div className="sticky bottom-0 rounded-b-xl bg-white px-3 pb-2">
+            <ChatInput
+              value={input}
+              onChange={setInput}
+              onSend={handleSend}
+              loading={sending}
+              disabled={sending}
+            />
+          </div>
         </section>
       </div>
 
-      {/* Drawer wird ueber InlinePflichtCard.Details-Link geoeffnet. Wir
-          rendern ihn nur, wenn das Detail bereits im Cache ist — sonst kommt
-          beim Klick auf "Details" gar nichts und wir zeigen einen Spinner
-          (das uebernimmt der Effect oben, der das Detail bereits beim
-          Stream-Render geladen hat — Klick passiert also IMMER nach Load). */}
       {drawerPflicht && (
         <PflichtDetail
           pflicht={drawerPflicht}
@@ -530,6 +634,29 @@ interface MessageElementProps {
   onOpenDrawer: (pflichtId: string) => void;
 }
 
+/**
+ * KI-Avatar (klein, petrol-Kreis mit Sparkle-Glyph). Bewusst kein extra
+ * Asset — pures SVG inline, damit kein Network-Roundtrip.
+ */
+function AssistantAvatar() {
+  return (
+    <div
+      aria-hidden
+      className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-petrol-600 text-white shadow-sm"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden
+      >
+        <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z" />
+      </svg>
+    </div>
+  );
+}
+
 function MessageElement({
   message,
   detailCache,
@@ -538,30 +665,31 @@ function MessageElement({
   if (message.role === "user") {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[80%] whitespace-pre-wrap break-words rounded-2xl rounded-br-sm bg-petrol-700 px-4 py-3 text-sm text-white">
+        <div className="max-w-[80%] whitespace-pre-wrap break-words rounded-2xl rounded-br-sm bg-petrol-700 px-4 py-2.5 text-sm text-white shadow-sm">
           {message.content}
         </div>
       </div>
     );
   }
 
-  // Assistant-Block: zuerst Tool-Call-Pills (sequentiell), dann Bubble,
-  // dann InlinePflichtCards fuer jede zitierte Atlas-ID.
+  // Assistant-Block: Avatar + Inhalt (Tool-Pills, Bubble, InlineCards).
   const ids = extractPflichtIds(message.content);
 
   return (
-    <div className="space-y-3">
-      {message.tool_calls?.map((tc, i) => (
-        <ToolCallPill
-          key={`${message.id}-tc-${i}`}
-          tool={tc.tool}
-          input={tc.input}
-          summary={tc.summary}
-        />
-      ))}
+    <div className="flex items-start gap-2.5">
+      <AssistantAvatar />
+      <div className="min-w-0 flex-1 space-y-2.5">
+        {message.tool_calls?.map((tc, i) => (
+          <ToolCallPill
+            key={`${message.id}-tc-${i}`}
+            tool={tc.tool}
+            input={tc.input}
+            summary={tc.summary}
+            loading={false}
+          />
+        ))}
 
-      <div className="flex justify-start">
-        <div className="max-w-[90%] rounded-2xl rounded-bl-sm border border-petrol-100 bg-petrol-50 px-4 py-3 text-sm text-gray-900">
+        <div className="max-w-[95%] rounded-2xl rounded-tl-sm border border-gray-200 border-l-4 border-l-petrol-600 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm">
           <div className="whitespace-pre-wrap break-words leading-relaxed">
             {message.content}
           </div>
