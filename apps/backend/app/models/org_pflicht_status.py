@@ -13,19 +13,30 @@ from datetime import date, datetime
 from typing import Any
 
 from sqlalchemy import (
-    JSON, Date, DateTime, ForeignKey, Integer, String, Text,
+    Index, JSON, Date, DateTime, ForeignKey, Integer, String, Text,
     UniqueConstraint, event,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
 
 class OrgPflichtStatus(Base):
-    """Aktueller Status einer Pflicht für eine Org. Ein Eintrag pro (org, pflicht_id)."""
+    """Aktueller Status einer Pflicht für eine Org. Ein Eintrag pro (org, pflicht_id).
+
+    Issue #223 — Composite-Indexe für Atlas-Cockpit-Performance:
+    - ix_org_pflicht_status_org_pflicht (org_id, pflicht_id) — Lookup pro
+      Pflicht in einer Org (get(), upsert-Check, get_pflicht_detail).
+    - ix_org_pflicht_status_org_quelle (org_id, status_quelle) — Filter z.B.
+      „nur User-Overrides einer Org" für Score/Audit-Sweeps.
+    Indexe werden in Migration 0051 angelegt und müssen hier (ORM-Modell)
+    deklariert sein, damit `create_all()` in den SQLite-Tests sie kennt.
+    """
     __tablename__ = "org_pflicht_status"
     __table_args__ = (
         UniqueConstraint("org_id", "pflicht_id", name="uq_org_pflicht"),
+        Index("ix_org_pflicht_status_org_pflicht", "org_id", "pflicht_id"),
+        Index("ix_org_pflicht_status_org_quelle", "org_id", "status_quelle"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
@@ -51,6 +62,20 @@ class OrgPflichtStatus(Base):
         Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True,
     )
     ueberschrieben_am: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    # Issue #223 — Beziehung zu User für N+1-Vermeidung in den Cockpit-
+    # Endpunkten. Per Default lazy='select' (also kein implizites JOIN),
+    # die Atlas-Endpoints opt-in'en explizit via `selectinload(user_override)`,
+    # damit z.B. Score-Sweeps die Email-Auflösung in EINEM zusätzlichen
+    # SELECT ... WHERE users.id IN (...) erledigen — statt N Single-Row-
+    # Queries (wie der manuelle Sweep im History-Endpoint).
+    user_override = relationship(
+        "User",
+        primaryjoin="OrgPflichtStatus.ueberschrieben_durch == User.id",
+        foreign_keys=[ueberschrieben_durch],
+        lazy="select",
+        viewonly=True,
+    )
 
     # Wann ist die nächste Aktion fällig? (z.B. jährliche Auffrischung)
     naechste_pruefung: Mapped[date | None] = mapped_column(Date, nullable=True, index=True)

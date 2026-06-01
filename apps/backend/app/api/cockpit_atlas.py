@@ -386,10 +386,14 @@ def get_pflicht_detail(
     if s is not None:
         begruendung = s.notiz if s.status_quelle == "inferenz" else None
         # ueberschrieben_durch → Email auflösen (User kann inzwischen
-        # gelöscht sein → ON DELETE SET NULL → None tolerieren)
+        # gelöscht sein → ON DELETE SET NULL → None tolerieren).
+        # Issue #223 — wir greifen über die ``user_override``-Relationship
+        # statt einer manuellen db.query(User)-Suche. Für die Detail-Sicht
+        # ist das nur ein lazy-Load (kein N+1), aber die Konvention macht es
+        # konsistent mit dem List-Pfad (selectinload-Sweep).
         ueberschrieben_email: str | None = None
         if s.ueberschrieben_durch is not None:
-            u = db.query(User).filter(User.id == s.ueberschrieben_durch).first()
+            u = s.user_override
             if u is not None:
                 ueberschrieben_email = u.email
         status_value = s.status

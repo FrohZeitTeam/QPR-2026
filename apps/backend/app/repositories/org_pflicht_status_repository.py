@@ -10,15 +10,31 @@ from datetime import datetime
 from typing import Iterable, Sequence
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.models.org_pflicht_status import OrgPflichtStatus, OrgPflichtStatusHistory
 
 
-def get_by_org(db: Session, org_id: int) -> Sequence[OrgPflichtStatus]:
-    return db.execute(
-        select(OrgPflichtStatus).where(OrgPflichtStatus.org_id == org_id)
-    ).scalars().all()
+def get_by_org(
+    db: Session,
+    org_id: int,
+    *,
+    with_user_override: bool = False,
+) -> Sequence[OrgPflichtStatus]:
+    """Lädt alle Status-Zeilen einer Org.
+
+    Issue #223 — Performance-Tweak: Wenn der Aufrufer die Override-User-Emails
+    auflösen wird (Score, Audit-Sweeps, Detail-Anreicherung), kann er
+    `with_user_override=True` setzen — dann wird die ``user_override``-
+    Relationship via ``selectinload`` in EINER zusätzlichen ``WHERE users.id
+    IN (...)``-Query mitgeladen, statt pro Zeile einen Einzel-SELECT
+    abzusetzen. Die getroffene Lookup-Query nutzt zudem den Composite-Index
+    ``ix_org_pflicht_status_org_pflicht (org_id, pflicht_id)``.
+    """
+    q = select(OrgPflichtStatus).where(OrgPflichtStatus.org_id == org_id)
+    if with_user_override:
+        q = q.options(selectinload(OrgPflichtStatus.user_override))
+    return db.execute(q).scalars().all()
 
 
 def get(db: Session, org_id: int, pflicht_id: str) -> OrgPflichtStatus | None:
