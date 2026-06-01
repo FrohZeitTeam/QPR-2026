@@ -249,7 +249,7 @@ def verify_event(payload: bytes, sig_header: str) -> dict:
         )
     except Exception as exc:
         logger.warning("billing_webhook_bad_signature", extra={"error": str(exc)})
-        raise HTTPException(status_code=400, detail="Ungültige Webhook-Signatur.")
+        raise HTTPException(status_code=400, detail="Ungültige Webhook-Signatur.") from None
 
 
 def _org_by_customer(db: Session, customer_id: str | None, org_id: str | None) -> Organization | None:

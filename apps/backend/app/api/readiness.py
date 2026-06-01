@@ -523,7 +523,7 @@ def get_report_pdf(
     try:
         pdf_bytes = readiness_pdf.build_report_pdf(db, ctx.org_id, resolved.id)
     except ValueError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
     headers = {
         "Content-Disposition": f'attachment; filename="readiness_report_{resolved.id}.pdf"',

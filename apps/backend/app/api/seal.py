@@ -53,15 +53,15 @@ def create_seal(
     raw = request.query_params.get("assessment_id")
     try:
         assessment_id = int(raw) if raw is not None else None
-    except ValueError:
-        raise HTTPException(status_code=400, detail="Ungültige assessment_id")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Ungültige assessment_id") from exc
 
     try:
         data = seal_service.create_siegel(
             db, org_id=ctx.org_id, assessment_id=assessment_id
         )
     except SealError as e:
-        raise HTTPException(status_code=e.http_status, detail=str(e))
+        raise HTTPException(status_code=e.http_status, detail=str(e)) from e
     return SealResponse(**data)
 
 
@@ -129,7 +129,7 @@ def delete_seal(
             db, siegel_id=siegel_id, ctx_org_id=ctx.org_id
         )
     except SealError as e:
-        raise HTTPException(status_code=e.http_status, detail=str(e))
+        raise HTTPException(status_code=e.http_status, detail=str(e)) from e
 
     if assessment.status == "completed":
         assessment.status = "in_progress"

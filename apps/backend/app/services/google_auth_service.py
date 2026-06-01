@@ -82,7 +82,7 @@ def verify_id_token(credential: str) -> dict:
     try:
         header = jwt.get_unverified_header(credential)
     except JWTError:
-        raise _INVALID
+        raise _INVALID from None
     key = _key_for(header.get("kid"))
     if key is None:
         raise _INVALID
@@ -96,7 +96,7 @@ def verify_id_token(credential: str) -> dict:
         )
     except JWTError as exc:
         logger.info("google_token_rejected", extra={"error": str(exc)})
-        raise _INVALID
+        raise _INVALID from None
 
     if claims.get("iss") not in _ISSUERS:
         raise _INVALID

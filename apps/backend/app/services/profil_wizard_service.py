@@ -120,7 +120,7 @@ def _coerce_value(path: str, raw: Any) -> Any:
         try:
             return int(raw)
         except (TypeError, ValueError) as e:
-            raise ValueError(f"{path}: int erwartet ({e})")
+            raise ValueError(f"{path}: int erwartet ({e})") from e
 
     if typ == "string":
         return str(raw) if raw is not None else None

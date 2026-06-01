@@ -155,12 +155,12 @@ def onboard_organization(
             google_sub=google_sub,
             verified_email_at=verified_email_at,
         )
-    except IntegrityError:
+    except IntegrityError as exc:
         db.rollback()
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="E-Mail bereits in dieser Organisation vergeben",
-        )
+        ) from exc
 
     audit_repository.append(
         db,
@@ -254,12 +254,12 @@ def invite_member(
             role=role,
             phone=phone,
         )
-    except IntegrityError:
+    except IntegrityError as exc:
         db.rollback()
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="E-Mail bereits in dieser Organisation vergeben",
-        )
+        ) from exc
 
     audit_repository.append(
         db,

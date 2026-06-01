@@ -485,9 +485,9 @@ def confirm_mappe_share(
     try:
         share = mappe_share_service.confirm_share(db, confirm_token)
     except ShareExpiredError as exc:
-        raise HTTPException(status_code=status.HTTP_410_GONE, detail=str(exc))
-    except ValueError:
-        raise HTTPException(status_code=404, detail="Confirm-Link nicht gefunden")
+        raise HTTPException(status_code=status.HTTP_410_GONE, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail="Confirm-Link nicht gefunden") from exc
 
     # Nur beim **ersten** Confirm-Klick die Download-Mail anstoßen — sonst
     # spammt jeder Reload des Confirm-Links den Empfänger.
@@ -549,12 +549,12 @@ def download_mappe_share(
     try:
         share = mappe_share_service.validate_token(db, token)
     except ShareExpiredError as exc:
-        raise HTTPException(status_code=status.HTTP_410_GONE, detail=str(exc))
+        raise HTTPException(status_code=status.HTTP_410_GONE, detail=str(exc)) from exc
     except ShareNotConfirmedError as exc:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc))
-    except ValueError:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except ValueError as exc:
         # Existenz-Verberger: kein 401 → 404
-        raise HTTPException(status_code=404, detail="Share nicht gefunden")
+        raise HTTPException(status_code=404, detail="Share nicht gefunden") from exc
 
     # Zähler/Zeitstempel sofort hochziehen — auch wenn ZIP-Build später scheitert,
     # ist der Zugriff dokumentiert (Audit-Wahrheit > Statistik-Genauigkeit).

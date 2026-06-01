@@ -170,13 +170,13 @@ async def upload_document(
     if valid_from:
         try:
             vf = date.fromisoformat(valid_from)
-        except ValueError:
-            raise HTTPException(status_code=422, detail="valid_from: ungültiges Datum (ISO 8601 erwartet)")
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail="valid_from: ungültiges Datum (ISO 8601 erwartet)") from exc
     if valid_until:
         try:
             vu = date.fromisoformat(valid_until)
-        except ValueError:
-            raise HTTPException(status_code=422, detail="valid_until: ungültiges Datum (ISO 8601 erwartet)")
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail="valid_until: ungültiges Datum (ISO 8601 erwartet)") from exc
 
     if vf is not None and vu is not None and vu < vf:
         raise HTTPException(status_code=422, detail="valid_until darf nicht vor valid_from liegen")
@@ -546,11 +546,11 @@ def _get_pdf_bytes_for_doc(doc, org) -> tuple[bytes, bool]:
     try:
         with document_storage.open_stream(doc.storage_key) as f:
             return f.read(), False
-    except FileNotFoundError:
+    except FileNotFoundError as exc:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Datei nicht mehr im Storage vorhanden",
-        )
+        ) from exc
 
 
 def _rebuild_context_from_stored(org, tdef, extra: dict, doc=None, variant=None) -> dict:
@@ -592,8 +592,8 @@ def render_variant(
         pdf_bytes = render_pdf(tdef, ctx_render, watermark=is_demo)
     except HTTPException:
         raise
-    except Exception:
-        raise HTTPException(status_code=500, detail="Rendering fehlgeschlagen")
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="Rendering fehlgeschlagen") from exc
 
     suffix = "" if vdef.key == "mappe" else f"_{vdef.key}"
     base = doc.original_filename.rsplit(".", 1)[0].replace("/", "-")
@@ -635,11 +635,11 @@ def download_document(
 
     try:
         stream = document_storage.open_stream(doc.storage_key)
-    except FileNotFoundError:
+    except FileNotFoundError as exc:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Datei nicht mehr im Storage vorhanden",
-        )
+        ) from exc
 
     headers = {
         "Content-Disposition": _content_disposition(doc.original_filename),

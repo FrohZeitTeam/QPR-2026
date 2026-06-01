@@ -293,13 +293,13 @@ def create_delegation(
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Mitarbeiter:in nicht gefunden",
-            )
+            ) from exc
         if code == "pflicht_id_empty":
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                 detail="pflicht_id darf nicht leer sein",
-            )
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=code)
+            ) from exc
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=code) from exc
 
     audit_service.log(
         db,
@@ -403,13 +403,13 @@ def confirm_delegation(
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Delegation nicht gefunden",
-            )
+            ) from exc
         if code == "delegation_already_confirmed":
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail="Delegation bereits bestaetigt",
-            )
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=code)
+            ) from exc
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=code) from exc
 
     audit_service.log(
         db,

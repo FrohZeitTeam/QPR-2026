@@ -548,7 +548,7 @@ def put_profil(
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=str(e),
-        )
+        ) from e
 
     return ProfilFelderUpdateResult(
         profil=ProfilFelderRead(**profil_dict),

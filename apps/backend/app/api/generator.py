@@ -142,13 +142,13 @@ def get_template_preview(
             )
         except HTTPException:
             raise
-        except Exception:
+        except Exception as exc:
             # Best-effort: KEIN 500 nach außen — Modal zeigt freundlichen Hinweis.
             # 503 = "gerade nicht verfügbar", siehe Frontend-Fallback.
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail="Vorschau gerade nicht verfügbar.",
-            )
+            ) from exc
         preview_cache.put_template_preview(ctx.org_id, template_id, png_bytes)
         cache_status = "MISS"
 

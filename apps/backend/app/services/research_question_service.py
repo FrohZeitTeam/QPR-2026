@@ -248,7 +248,7 @@ def resolve_stored_path(stored_path: str) -> Path:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Datei nicht gefunden",
-        )
+        ) from None
     if not target.exists():
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

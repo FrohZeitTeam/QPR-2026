@@ -170,7 +170,7 @@ def restore_version(
             user_id=ctx.user.id,
         )
     except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e)) from e
     db.commit()
     db.refresh(new_version)
     return TemplateVersionRestoreResponse(

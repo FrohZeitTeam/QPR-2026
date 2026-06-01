@@ -313,7 +313,7 @@ def post_refund_request(
             db, org_id=ctx.org_id, user_id=ctx.user.id, reason=body.reason,
         )
     except refund_service.RefundOutOfWindow as exc:
-        raise HTTPException(status_code=403, detail=str(exc))
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
     return RefundRequestOut(
         id=req.id,
         status=req.status,

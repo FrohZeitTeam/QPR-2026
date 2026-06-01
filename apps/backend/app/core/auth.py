@@ -66,7 +66,7 @@ def get_current_user(
 
         user = get_user_by_id(db, int(user_id_raw))
     except (JWTError, ValueError):
-        raise credentials_exception
+        raise credentials_exception from None
 
     if user is None:
         raise credentials_exception
@@ -103,7 +103,7 @@ def get_current_context(
 
         user = get_user_by_id(db, int(user_id_raw))
     except (JWTError, ValueError):
-        raise credentials_exception
+        raise credentials_exception from None
 
     if user is None:
         raise credentials_exception
@@ -131,8 +131,8 @@ def get_current_context(
     if requested:
         try:
             requested_id = int(requested)
-        except ValueError:
-            raise HTTPException(status_code=400, detail="Ungültige X-Org-Id")
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="Ungültige X-Org-Id") from exc
         if requested_id != user.org_id:
             from app.repositories import membership_repository
 

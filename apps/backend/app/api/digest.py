@@ -99,7 +99,7 @@ def preview_digest(
     try:
         payload = digest_service.build_preview(db, ctx.org_id, kind)
     except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
     return DigestPreviewResponse(
         kind=payload.kind,
@@ -129,7 +129,7 @@ def send_test_digest(
     try:
         payload = digest_service.build_preview(db, ctx.org_id, kind)
     except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
     recipient = ctx.user.email
     if not recipient:
