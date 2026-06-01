@@ -9,6 +9,9 @@ tags:
 - psa
 - hygiene
 - patientensicherheit
+readiness_qb_refs:
+- 3.4.4
+- 4.2.2
 quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 4

@@ -6,6 +6,9 @@ tags:
 - infektionsschutz
 - einstellung
 - impfnachweis
+readiness_qb_refs:
+- 4.2.1
+- 5.1.4
 quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
   paragraph: § 20 Abs. 9a (i.V.m. Abs. 8 und 9)

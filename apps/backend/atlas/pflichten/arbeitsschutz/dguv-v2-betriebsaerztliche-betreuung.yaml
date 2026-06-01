@@ -9,6 +9,9 @@ tags:
 - bgw
 - unternehmermodell
 - bestellung
+readiness_qb_refs:
+- 3.4.8
+- 4.2.4
 quelle:
   gesetz: Gesetz über Betriebsärzte, Sicherheitsingenieure und andere Fachkräfte für Arbeitssicherheit (ASiG) i.V.m. DGUV
     Vorschrift 2 (BGW)

@@ -7,6 +7,8 @@ tags:
 - bgw
 - unfallversicherung
 - reaktiv
+readiness_qb_refs:
+- 3.4.6
 quelle:
   gesetz: Sozialgesetzbuch VII (SGB VII)
   paragraph: § 193

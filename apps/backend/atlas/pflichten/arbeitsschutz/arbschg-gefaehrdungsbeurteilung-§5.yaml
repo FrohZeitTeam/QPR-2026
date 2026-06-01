@@ -6,6 +6,9 @@ tags:
 - psychische-belastung
 - arbschg
 - dguv-v1
+readiness_qb_refs:
+- 3.4.1
+- 3.4.2
 quelle:
   gesetz: Arbeitsschutzgesetz (ArbSchG)
   paragraph: § 5

@@ -6,6 +6,8 @@ tags:
 - versorgungsvertrag
 - rahmenvertrag-75-sgb-xi
 - pflegefachkraft
+readiness_qb_refs:
+- 1.2.1
 quelle:
   gesetz: SGB XI § 71 (Verantwortliche Pflegefachkraft) i. V. m. Rahmenvertrag § 75 SGB XI für die ambulante Pflege
   paragraph: § 71 SGB XI; Rahmenvertrag § 75 SGB XI (länderspezifisch)

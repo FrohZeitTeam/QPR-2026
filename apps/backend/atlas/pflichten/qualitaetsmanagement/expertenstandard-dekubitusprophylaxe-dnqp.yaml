@@ -8,6 +8,8 @@ tags:
 - pflegequalitaet
 - md-qpr
 - risikoeinschaetzung
+readiness_qb_refs:
+- 6.2.2
 quelle:
   gesetz: Sozialgesetzbuch XI (SGB XI) — § 113a Expertenstandards zur Sicherung und Weiterentwicklung der Qualität in der
     Pflege

@@ -8,6 +8,8 @@ tags:
 - dokumentationspflicht
 - apothekenaufsicht
 - behoerden
+readiness_qb_refs:
+- 6.3.1
 quelle:
   gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV) i.V.m. Betäubungsmittelgesetz (BtMG)
   paragraph: BtMVV §§ 5, 13; BtMG § 15

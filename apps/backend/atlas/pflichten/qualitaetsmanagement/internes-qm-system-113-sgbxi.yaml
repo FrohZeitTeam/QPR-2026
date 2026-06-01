@@ -9,6 +9,8 @@ tags:
 - kvp
 - md-pruefung
 - mug-ambulant
+readiness_qb_refs:
+- 5.6.2
 quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — Soziale Pflegeversicherung
   paragraph: § 113

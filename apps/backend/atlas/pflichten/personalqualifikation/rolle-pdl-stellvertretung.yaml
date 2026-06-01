@@ -7,6 +7,9 @@ tags:
 - leitung
 - weiterbildung
 - dienstplan
+readiness_qb_refs:
+- 4.1.2
+- 5.5.2
 quelle:
   gesetz: Sozialgesetzbuch XI (SGB XI) — Anforderungen an die verantwortliche Pflegefachkraft, i. V. m. Rahmenvertrag nach
     § 75 SGB XI NRW

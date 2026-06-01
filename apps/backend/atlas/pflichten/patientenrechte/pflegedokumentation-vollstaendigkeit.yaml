@@ -7,6 +7,9 @@ tags:
 - md-pruefung
 - beweislastumkehr
 - aufbewahrung
+readiness_qb_refs:
+- 6.1.2
+- 6.2.1
 quelle:
   gesetz: Bürgerliches Gesetzbuch (BGB) — Behandlungsvertrag
   paragraph: § 630f

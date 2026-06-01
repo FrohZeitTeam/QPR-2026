@@ -7,6 +7,8 @@ tags:
 - aufnahme
 - selbstbestimmung
 - verguetung
+readiness_qb_refs:
+- 6.1.1
 quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) - Soziale Pflegeversicherung
   paragraph: § 120

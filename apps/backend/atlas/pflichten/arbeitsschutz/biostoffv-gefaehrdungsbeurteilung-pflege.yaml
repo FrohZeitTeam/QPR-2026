@@ -7,6 +7,9 @@ tags:
 - gefaehrdungsbeurteilung
 - infektionsschutz-mitarbeiter
 - schutzstufe-2
+readiness_qb_refs:
+- 3.4.3
+- 5.1.5
 quelle:
   gesetz: Verordnung über Sicherheit und Gesundheitsschutz bei Tätigkeiten mit Biologischen Arbeitsstoffen (Biostoffverordnung
     - BioStoffV)

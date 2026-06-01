@@ -7,6 +7,8 @@ tags:
 - personalakte
 - belehrung
 - strafrecht
+readiness_qb_refs:
+- 7.3.3
 quelle:
   gesetz: Strafgesetzbuch (StGB)
   paragraph: § 203

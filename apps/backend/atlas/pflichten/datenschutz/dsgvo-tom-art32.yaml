@@ -7,6 +7,8 @@ tags:
 - mobile-geraete
 - verschluesselung
 - gesundheitsdaten
+readiness_qb_refs:
+- 7.3.2
 quelle:
   gesetz: Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, DSGVO)
   paragraph: Art. 32

@@ -8,6 +8,8 @@ tags:
 - iks
 - vier-augen-prinzip
 - geschaeftsfuehrer-haftung
+readiness_qb_refs:
+- 5.6.1
 quelle:
   gesetz: Strafgesetzbuch (StGB)
   paragraph: §§ 263, 263a

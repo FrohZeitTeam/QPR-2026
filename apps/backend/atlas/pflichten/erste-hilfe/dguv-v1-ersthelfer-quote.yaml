@@ -8,6 +8,8 @@ tags:
 - quote
 - auffrischung
 - bgw
+readiness_qb_refs:
+- 3.4.7
 quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 26

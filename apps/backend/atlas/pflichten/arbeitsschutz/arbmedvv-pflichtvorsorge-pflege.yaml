@@ -7,6 +7,9 @@ tags:
 - pflichtvorsorge
 - betriebsarzt
 - infektionsschutz
+readiness_qb_refs:
+- 3.4.5
+- 4.2.3
 quelle:
   gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)
   paragraph: § 4 i.V.m. Anhang Teil 2

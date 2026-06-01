@@ -8,6 +8,8 @@ tags:
 - md-pruefung
 - risikoeinschaetzung
 - pflegedokumentation
+readiness_qb_refs:
+- 6.2.3
 quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
   paragraph: § 113a

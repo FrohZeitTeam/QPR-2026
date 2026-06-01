@@ -7,6 +7,9 @@ tags:
 - versorgungsvertrag
 - rahmenvertrag
 - pflegekassen
+readiness_qb_refs:
+- 1.1.1
+- 5.5.1
 quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
   paragraph: § 72

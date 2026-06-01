@@ -7,6 +7,8 @@ tags:
 - versorgungsvertrag
 - personalentlohnung
 - zulassung
+readiness_qb_refs:
+- 1.1.2
 quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
   paragraph: § 72 Abs. 3a

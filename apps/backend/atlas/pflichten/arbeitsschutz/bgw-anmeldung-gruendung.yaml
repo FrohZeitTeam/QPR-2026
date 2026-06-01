@@ -6,6 +6,8 @@ tags:
 - gruendung
 - unfallversicherung
 - anmeldung
+readiness_qb_refs:
+- 3.4.1
 quelle:
   gesetz: Siebtes Buch Sozialgesetzbuch (SGB VII) - Gesetzliche Unfallversicherung
   paragraph: § 192

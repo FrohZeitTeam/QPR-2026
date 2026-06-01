@@ -8,6 +8,8 @@ tags:
 - sis
 - erstbesuch
 - vorbehaltene-taetigkeiten
+readiness_qb_refs:
+- 4.1.3
 quelle:
   gesetz: Pflegeberufegesetz (PflBG)
   paragraph: § 4
