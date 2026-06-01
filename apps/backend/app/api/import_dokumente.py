@@ -59,6 +59,10 @@ MAX_UPLOAD_BYTES = 100 * 1024 * 1024
 MAX_ZIP_MEMBER_BYTES = 50 * 1024 * 1024
 # Maximale Anzahl Items pro Batch (vermeidet endlose Batches).
 MAX_ITEMS_PER_BATCH = 200
+# Defense-in-depth (Issue #284): pypdf hat eine lange Historie von DoS-CVEs
+# bei manipulierten PDFs (rekursive Outlines, riesige Seitenzahlen). Wir
+# refusen alles >500 Seiten frueh, BEVOR pypdf das Dokument tiefer parst.
+MAX_PDF_PAGES = 500
 # Rate-Limit pro Org pro Stunde.
 IMPORT_RATE_PER_HOUR = 5
 
@@ -224,6 +228,48 @@ def _extract_files(
     return out
 
 
+def _reject_oversized_pdfs(items: list[tuple[str, bytes, str]]) -> None:
+    """Defense-in-depth (Issue #284) gegen pypdf-DoS-CVEs.
+
+    Wir parsen JEDES hochgeladene PDF einmalig sehr leichtgewichtig
+    (nur Trailer/Pages-Tree) und lehnen Dokumente mit > ``MAX_PDF_PAGES``
+    Seiten frueh ab. So vermeiden wir, dass praeparierte „Pixelbomben" tief
+    in die spaeteren pypdf-Pfade (Mappe, Preview) gelangen, wo sie CPU/RAM
+    eskalieren koennen.
+    """
+    from pypdf import PdfReader  # lokal — keine globale Importpflicht
+    from pypdf.errors import PdfReadError
+
+    for dateiname, data, ctype in items:
+        # Heuristik: nur echte PDFs pruefen (DOCX hat anderen Pfad).
+        is_pdf = (
+            "pdf" in (ctype or "").lower()
+            or dateiname.lower().endswith(".pdf")
+            or data[:5] == b"%PDF-"
+        )
+        if not is_pdf:
+            continue
+        try:
+            reader = PdfReader(io.BytesIO(data))
+            n_pages = len(reader.pages)
+        except (PdfReadError, ValueError, OSError) as exc:
+            # Kaputte PDFs lassen wir hier passieren — die spaetere
+            # Klassifikation/Pruefung faengt sie individuell. Wir wollen
+            # NICHT den ganzen Batch killen.
+            _logger.info(
+                "PDF %s nicht parsebar (skip page-check): %s", dateiname, exc,
+            )
+            continue
+        if n_pages > MAX_PDF_PAGES:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail=(
+                    f"PDF '{dateiname}' hat {n_pages} Seiten — Limit liegt "
+                    f"bei {MAX_PDF_PAGES}. Bitte aufteilen."
+                ),
+            )
+
+
 def _excerpt_for_classification(data: bytes, filename: str) -> str:
     """Heuristischer Text-Auszug fuer die KI.
 
@@ -338,6 +384,10 @@ async def upload(
 
     # 5) Entpacken / einzelne Datei wrappen.
     extracted = _extract_files(raw, top_mime, top_name)
+
+    # 5b) Defense-in-depth (Issue #284): PDFs mit >MAX_PDF_PAGES Seiten
+    #     vor pypdf-/Mappe-Pfaden ablehnen, um DoS-Vektoren zu reduzieren.
+    _reject_oversized_pdfs(extracted)
 
     # 6) Batch + Items anlegen — KI-Klassifikation pro Item inline.
     atlas_inventar = _atlas_inventar(request)
