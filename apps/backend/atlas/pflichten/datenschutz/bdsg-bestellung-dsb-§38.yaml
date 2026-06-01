@@ -6,6 +6,8 @@ tags:
 - bdsg
 - datenschutzbeauftragter
 - gesundheitsdaten
+readiness_qb_refs:
+- '7.3.4'
 quelle:
   gesetz: Bundesdatenschutzgesetz (BDSG)
   paragraph: § 38

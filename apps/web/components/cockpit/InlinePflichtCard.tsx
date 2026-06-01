@@ -194,6 +194,24 @@ export function InlinePflichtCard({
         </p>
       )}
 
+      {/* Cross-Link Readiness (Phase A): Sub-Zeile, falls Mapping gepflegt.
+          Jeder Eintrag verlinkt in den Readiness-Wizard auf den passenden QB. */}
+      {detail.readiness_qb_refs && detail.readiness_qb_refs.length > 0 && (
+        <p className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px] text-petrol-700">
+          <span className="text-gray-500">Im Readiness-Check:</span>
+          {detail.readiness_qb_refs.map((qb) => (
+            <a
+              key={qb}
+              href={`/readiness/aspect/${encodeURIComponent(qb)}`}
+              className="inline-flex items-center rounded border border-petrol-200 bg-petrol-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-petrol-700 hover:bg-petrol-100"
+              title={`Im Readiness-Wizard QB ${qb} oeffnen`}
+            >
+              QB {qb}
+            </a>
+          ))}
+        </p>
+      )}
+
       {/* Sanktion */}
       {detail.sanktion && (
         <div className="mt-3 rounded-md border border-red-100 bg-red-50/60 px-2.5 py-2 text-xs">

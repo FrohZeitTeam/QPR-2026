@@ -6,6 +6,9 @@ tags:
 - infektionsschutz
 - krinko
 - gesundheitsamt
+readiness_qb_refs:
+- '5.1.1'
+- '5.1.2'
 quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
   paragraph: § 36 Abs. 1

@@ -148,6 +148,12 @@ export interface PflichtDetail {
   abhaengigkeiten: AbhaengigkeitenRead;
   md_qpr_aspekt: MdQprAspektRead | null;
   recherche_notiz: string | null;
+  /**
+   * Cross-Link Atlas ↔ Readiness (Phase A): Readiness-Item-Codes (z.B.
+   * "5.2.1"), die diese Atlas-Pflicht referenzieren. Leere Liste = kein
+   * Mapping gepflegt — UI rendert keine "Im Readiness ansehen"-Pill.
+   */
+  readiness_qb_refs: string[];
   status: PflichtStatus | null;
   status_quelle: string | null;
   naechste_pruefung: string | null;

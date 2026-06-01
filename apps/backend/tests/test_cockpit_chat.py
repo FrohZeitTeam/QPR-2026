@@ -508,6 +508,223 @@ class TestChatServiceTools:
         assert "Inferenz" in spec["description"]
 
 
+# ─── Service-Level: get_readiness_status (Cross-Link Chat ↔ Readiness) ─────
+
+
+class TestReadinessStatusTool:
+    """Tests fuer das Phase-A-Cross-Link-Tool ``get_readiness_status``.
+
+    Strategie: wir mocken die zwei Helfer-Aufrufe ins ``readiness_repository``
+    und ``readiness_service``, damit kein Katalog-Seed noetig ist. Das Tool
+    hat genau zwei Pfade (Score-Uebersicht vs. einzelnes Item) — beide werden
+    abgedeckt.
+    """
+
+    def test_ist_in_tool_specs(self):
+        specs = cockpit_chat._tool_specs()
+        names = [s["name"] for s in specs]
+        assert "get_readiness_status" in names
+        spec = next(s for s in specs if s["name"] == "get_readiness_status")
+        assert "question_code" in spec["input_schema"]["properties"]
+        # required leer — Tool funktioniert auch ohne Argument
+        assert spec["input_schema"].get("required") == []
+
+    def test_kein_assessment_liefert_hinweis(
+        self, db_session, onboarded_org, monkeypatch,
+    ):
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        monkeypatch.setattr(
+            "app.repositories.readiness_repository.get_active_assessment",
+            lambda db, oid: None,
+        )
+        monkeypatch.setattr(
+            "app.repositories.readiness_repository.list_completed_assessments",
+            lambda db, oid: [],
+        )
+        svc = cockpit_chat.ChatService(
+            db=db_session, org_id=org_id, atlas_repo=_StubAtlasRepo(),
+        )
+        result = svc.run_tool("get_readiness_status", {})
+        assert result["assessment_id"] is None
+        assert "noch kein" in result["hinweis"].lower()
+
+    def test_score_uebersicht_liefert_top_gaps_sortiert(
+        self, db_session, onboarded_org, monkeypatch,
+    ):
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        fake_assessment = SimpleNamespace(
+            id=42, version_id=1, pruefjahr=2026,
+        )
+        monkeypatch.setattr(
+            "app.repositories.readiness_repository.get_active_assessment",
+            lambda db, oid: fake_assessment,
+        )
+        monkeypatch.setattr(
+            "app.services.readiness_service.build_assessment_detail",
+            lambda db, oid, aid: {
+                "scores": {
+                    "overall_score": 0.6,
+                    "overall_ampel": "rot",
+                    "overall_ampel_reason": "QB5 ist rot.",
+                    "total_items": 10,
+                    "total_answered": 6,
+                    "qb_scores": {
+                        "QB5": {"ampel": "rot", "score": 0.4},
+                        "QB6": {"ampel": "gruen", "score": 1.0},
+                    },
+                },
+                "answers": [],
+            },
+        )
+        monkeypatch.setattr(
+            "app.services.readiness_service.build_gaps",
+            lambda db, oid, aid: {
+                "total_gaps": 3,
+                "gaps_by_qb": {
+                    "QB5": [
+                        {
+                            "item_code": "5.2.1",
+                            "aspect_title": "Pflegeplanung",
+                            "text": "Plan vorhanden?",
+                            "status": "offen",
+                        },
+                        {
+                            "item_code": "5.2.2",
+                            "aspect_title": "Pflegeplanung",
+                            "text": "Plan gepflegt?",
+                            "status": "D",
+                        },
+                        {
+                            "item_code": "5.2.3",
+                            "aspect_title": "Pflegeplanung",
+                            "text": "Plan kommuniziert?",
+                            "status": "C",
+                        },
+                    ],
+                },
+            },
+        )
+        svc = cockpit_chat.ChatService(
+            db=db_session, org_id=org_id, atlas_repo=_StubAtlasRepo(),
+        )
+        result = svc.run_tool("get_readiness_status", {})
+        assert result["assessment_id"] == 42
+        assert result["compliance_score"] == 0.6
+        assert result["overall_ampel"] == "rot"
+        assert result["total_gaps"] == 3
+        # Top-Gaps nach Severity sortiert: D vor C vor offen
+        codes = [g["item_code"] for g in result["top_gaps"]]
+        assert codes == ["5.2.2", "5.2.3", "5.2.1"]
+        # qb_ampeln enthaelt beide QBs
+        assert result["qb_ampeln"]["QB5"]["ampel"] == "rot"
+        # Compliance-Score-Hinweis ist enthalten (kein Qualitaetsnoten-Missverstaendnis)
+        assert "Bearbeitungsstand" in result["hinweis"]
+
+    def test_question_code_liefert_einzelnes_item(
+        self, db_session, onboarded_org, monkeypatch,
+    ):
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        fake_assessment = SimpleNamespace(
+            id=42, version_id=1, pruefjahr=2026,
+        )
+        # Ein Fake-Item im Tree, das ueber item_code "5.2.1" matcht.
+        fake_item = SimpleNamespace(
+            id=101,
+            item_code="5.2.1",
+            text="Ist die individuelle Pflegeplanung dokumentiert?",
+            evidence_hint="Pflegeplan im Dokumentationssystem.",
+        )
+        fake_aspect = SimpleNamespace(
+            qb_key="QB5",
+            aspect_code="qb5.2",
+            aspect_title="Individuelle Pflegeplanung",
+            bewertungstyp="ABCD",
+            _items=[fake_item],
+        )
+        fake_answer = SimpleNamespace(
+            item_id=101, status="C", note="Plan teilweise gepflegt.",
+        )
+        monkeypatch.setattr(
+            "app.repositories.readiness_repository.get_active_assessment",
+            lambda db, oid: fake_assessment,
+        )
+        monkeypatch.setattr(
+            "app.services.readiness_service.build_assessment_detail",
+            lambda db, oid, aid: {
+                "scores": {
+                    "overall_score": 0.6, "overall_ampel": "gelb",
+                    "overall_ampel_reason": "",
+                    "total_items": 1, "total_answered": 1, "qb_scores": {},
+                },
+                "answers": [fake_answer],
+            },
+        )
+        monkeypatch.setattr(
+            "app.repositories.checklist_repository.get_tree",
+            lambda db, vid: [fake_aspect],
+        )
+        monkeypatch.setattr(
+            "app.services.readiness_service._filter_tree",
+            lambda db, oid, tree: tree,
+        )
+        svc = cockpit_chat.ChatService(
+            db=db_session, org_id=org_id, atlas_repo=_StubAtlasRepo(),
+        )
+
+        # Akzeptiere beide Schreibweisen: "5.2.1" und "QB5.2.1"
+        for code in ("5.2.1", "QB5.2.1"):
+            result = svc.run_tool(
+                "get_readiness_status", {"question_code": code},
+            )
+            assert "error" not in result, (
+                f"Code {code!r} crashed: {result}"
+            )
+            assert result["item_code"] == "5.2.1"
+            assert result["qb_key"] == "QB5"
+            assert result["status"] == "C"
+            assert result["aspect_title"] == "Individuelle Pflegeplanung"
+            # Hinweis enthaelt deep-link in den Readiness-Wizard
+            assert "readiness/" in result["hinweis"]
+
+    def test_question_code_unbekannt_liefert_error(
+        self, db_session, onboarded_org, monkeypatch,
+    ):
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        fake_assessment = SimpleNamespace(
+            id=42, version_id=1, pruefjahr=2026,
+        )
+        monkeypatch.setattr(
+            "app.repositories.readiness_repository.get_active_assessment",
+            lambda db, oid: fake_assessment,
+        )
+        monkeypatch.setattr(
+            "app.services.readiness_service.build_assessment_detail",
+            lambda db, oid, aid: {
+                "scores": {
+                    "overall_score": None, "overall_ampel": "grau",
+                    "overall_ampel_reason": "", "total_items": 0,
+                    "total_answered": 0, "qb_scores": {},
+                },
+                "answers": [],
+            },
+        )
+        monkeypatch.setattr(
+            "app.repositories.checklist_repository.get_tree",
+            lambda db, vid: [],
+        )
+        monkeypatch.setattr(
+            "app.services.readiness_service._filter_tree",
+            lambda db, oid, tree: tree,
+        )
+        svc = cockpit_chat.ChatService(
+            db=db_session, org_id=org_id, atlas_repo=_StubAtlasRepo(),
+        )
+        result = svc.run_tool(
+            "get_readiness_status", {"question_code": "99.99.99"},
+        )
+        assert "error" in result
+
+
 # ─── Service-Level: Tool-Use-Loop ───────────────────────────────────────────
 
 

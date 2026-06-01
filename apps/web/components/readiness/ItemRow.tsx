@@ -178,6 +178,33 @@ export function ItemRow({
                 </svg>
               </button>
             )}
+            {/* Cross-Link Readiness → Chat (Phase A): "Frag KI"-Button
+                praellfuelt eine Erklaerfrage zum konkreten Item und
+                springt in den Cockpit-Chat. */}
+            <a
+              href={`/cockpit/chat?prompt=${encodeURIComponent(
+                `Erklaer mir QB ${item.item_code}: ${item.text}`,
+              )}`}
+              className="inline-flex items-center gap-1 rounded-md border border-petrol-200 bg-petrol-50 px-1.5 py-0.5 text-[10px] font-semibold text-petrol-700 hover:bg-petrol-100"
+              title={`KI-Erklaerung zu QB ${item.item_code} anfragen`}
+              aria-label={`KI-Erklaerung zu QB ${item.item_code} anfragen`}
+            >
+              <svg
+                aria-hidden
+                className="w-3 h-3"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+              Frag KI
+            </a>
           </div>
           <p className="text-sm text-gray-800 leading-snug">{item.text}</p>
           {(() => {

@@ -27,7 +27,8 @@
  * PflichtMitStatus-Shape) — die ableiten wir aus dem geladenen Detail.
  */
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Alert, EmptyState, PageHeader, Spinner } from "@/components/ui";
 import type {
   PflichtDetail as PflichtDetailType,
@@ -151,6 +152,22 @@ export function ChatWindow() {
 
   // Drawer-State: aktive Pflicht-ID + ihr Detail.
   const [drawerId, setDrawerId] = useState<string | null>(null);
+
+  // ─── Pre-Fill aus URL (Cross-Link Readiness → Chat, Phase A) ─────────
+  // ``/cockpit/chat?prompt=…`` aus dem "Frag KI"-Button im Readiness-
+  // Wizard. Wir uebernehmen den Wert genau EINMAL in das Input-Feld;
+  // weitere Toggles der URL aendern den Input nicht (sonst wuerde der
+  // Nutzer beim Tippen überschrieben).
+  const searchParams = useSearchParams();
+  const prefillApplied = useRef(false);
+  useEffect(() => {
+    if (prefillApplied.current) return;
+    const p = searchParams?.get("prompt");
+    if (p && p.trim()) {
+      setInput(p);
+      prefillApplied.current = true;
+    }
+  }, [searchParams]);
 
   // ─── API-Calls ───────────────────────────────────────────────────────
 

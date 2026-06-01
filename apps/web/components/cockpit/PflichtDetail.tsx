@@ -367,6 +367,7 @@ export function PflichtDetail({
                   frequenz={detail?.pflicht?.frequenz ?? ""}
                   ersteFaelligkeit={detail?.pflicht?.erste_faelligkeit ?? null}
                   nachweis={detail?.pflicht?.nachweis ?? null}
+                  readinessQbRefs={detail?.readiness_qb_refs ?? []}
                 />
 
                 {/* Voice-Memo + Delegation: leben weiter im "Was zu tun"-Tab

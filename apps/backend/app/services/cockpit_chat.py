@@ -79,6 +79,10 @@ _SYSTEM_PROMPT = (
     "warum eine Pflicht relevant ist, nutze get_pflicht_relevanz_grund VOR "
     "get_pflicht_detail — das Tool liefert den Inferenz-Trace (Geltungsbereich-"
     "Match + gematchte Wenn-Dann-Regel). "
+    "Wenn der User nach dem Readiness-/QPR-Check fragt ('Wie stehe ich beim "
+    "Readiness?', 'Was steht bei QB 5.2.1?', 'Erklaer mir QB X'), nutze "
+    "get_readiness_status — mit question_code fuer ein einzelnes Item, ohne "
+    "Argument fuer Score + Top-Gaps. "
     "Antwort-Format wenn du EINE konkrete Pflicht beschreibst: "
     "'Laut Atlas-Pflicht {id} aus {quelle.gesetz} §{quelle.paragraph}: "
     "{pflicht.beschreibung}. Sanktion: {sanktion}. Naechste Schritte: "
@@ -184,6 +188,33 @@ def _tool_specs() -> list[dict[str, Any]]:
                 "type": "object",
                 "properties": {
                     "pflicht_id": {"type": "string"},
+                },
+                "required": [],
+            },
+        },
+        {
+            "name": "get_readiness_status",
+            "description": (
+                "Liefert den Stand des QPR-Readiness-Checks der Org. Ohne "
+                "Argumente: Gesamt-Ampel + Bearbeitungsstand-Score + Top-5 "
+                "offene Gaps (Items mit C/D/nein/offen). Mit ``question_code`` "
+                "(z.B. '5.2.1', 'QB5.2.1'): liefert das einzelne Readiness-"
+                "Item inkl. aktueller Bewertung, Aspekt-Titel, QB-Schluessel "
+                "und Hinweis (evidence_hint). Nutze dieses Tool wenn der User "
+                "fragt 'Wie bin ich beim Readiness-Check?' oder 'Was steht "
+                "bei QB 5.2.1?'."
+            ),
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "question_code": {
+                        "type": "string",
+                        "description": (
+                            "Optional. Item-Code wie '5.2.1' oder QB-Aspekt-"
+                            "Code wie 'QB5.2'. Wenn weggelassen, liefert das "
+                            "Tool die Score-Uebersicht."
+                        ),
+                    },
                 },
                 "required": [],
             },
@@ -463,6 +494,137 @@ class ChatService:
             counter[r.status] = counter.get(r.status, 0) + 1
         return {"gesamt": len(rows), "verteilung": counter}
 
+    # ── Tool: get_readiness_status ───────────────────────────────────────
+    def _tool_get_readiness_status(
+        self, question_code: str | None = None,
+    ) -> dict[str, Any]:
+        """Cross-Link Chat → Readiness (Phase A).
+
+        Ohne ``question_code``: Compliance-Score + Top-5-Gaps des aktuellen
+        Assessments. Mit ``question_code``: spezifisches Item + Bewertung.
+
+        Der "Compliance-Score" hier ist der Readiness-Bearbeitungsstand (#K2)
+        — bewusst KEINE Qualitaetsnote, sondern Anteil beantworteter Items.
+        Das ist eine konsistente Lesart zum Readiness-Wizard.
+        """
+        from app.repositories import readiness_repository
+        from app.services import readiness_service
+
+        # Aktives Assessment finden — wenn keins existiert, sind wir fertig.
+        assessment = readiness_repository.get_active_assessment(self.db, self.org_id)
+        if assessment is None:
+            # Fallback: irgendein bereits completed-Assessment? Sonst nichts.
+            completed = readiness_repository.list_completed_assessments(
+                self.db, self.org_id,
+            )
+            if not completed:
+                return {
+                    "hinweis": (
+                        "Es wurde noch kein Readiness-Check angelegt — "
+                        "lege im Cockpit unter 'Readiness' einen neuen "
+                        "Selbstcheck an."
+                    ),
+                    "assessment_id": None,
+                }
+            assessment = completed[0]
+
+        # Detail laden — enthaelt Scores + Items + Ampel.
+        detail = readiness_service.build_assessment_detail(
+            self.db, self.org_id, assessment.id,
+        )
+        if detail is None:  # pragma: no cover — defensive
+            return {"error": "Assessment konnte nicht geladen werden."}
+
+        scores = detail["scores"]
+
+        # ── Einzelnes Item ─────────────────────────────────────────
+        if question_code:
+            # Normalisierung: User tippt evtl. "QB5.2.1" oder "5.2.1".
+            qc = question_code.strip()
+            qc_norm = qc.upper().lstrip("Q").lstrip("B")  # "QB5.2.1" → "5.2.1"
+            # Tree erneut laden — wir brauchen Aspekt + Item-Texte.
+            from app.repositories import checklist_repository
+            tree = checklist_repository.get_tree(self.db, assessment.version_id)
+            tree = readiness_service._filter_tree(self.db, self.org_id, tree)
+            answers_map = {
+                a.item_id: a for a in detail["answers"]
+            }
+            for aspect in tree:
+                for item in aspect._items:
+                    ic = (item.item_code or "").upper()
+                    if ic in {qc.upper(), f"QB{qc_norm}", qc_norm}:
+                        ans = answers_map.get(item.id)
+                        return {
+                            "assessment_id": assessment.id,
+                            "item_code": item.item_code,
+                            "qb_key": aspect.qb_key,
+                            "aspect_code": aspect.aspect_code,
+                            "aspect_title": aspect.aspect_title,
+                            "text": item.text,
+                            "evidence_hint": item.evidence_hint,
+                            "bewertungstyp": getattr(
+                                aspect, "bewertungstyp", "ABCD",
+                            ) or "ABCD",
+                            "status": ans.status if ans else None,
+                            "note": ans.note if ans else None,
+                            "hinweis": (
+                                "Im Readiness-Wizard unter "
+                                f"/readiness/{assessment.id}/qb/{aspect.qb_key} "
+                                "bewertbar."
+                            ),
+                        }
+            return {
+                "error": (
+                    f"Item '{question_code}' wurde im aktuellen Readiness-"
+                    f"Katalog (Version {assessment.version_id}) nicht "
+                    "gefunden."
+                ),
+            }
+
+        # ── Score-Uebersicht + Top-5-Gaps ──────────────────────────
+        gaps = readiness_service.build_gaps(self.db, self.org_id, assessment.id)
+        top_gaps: list[dict[str, Any]] = []
+        if gaps:
+            # Flatten + Severity-Sortierung (D > C > nein > offen > B/teilweise).
+            sev_rank = {
+                "D": 0, "C": 1, "nein": 2, "offen": 3,
+                "B": 4, "teilweise": 5,
+            }
+            flat: list[dict[str, Any]] = []
+            for qb_key, items in (gaps.get("gaps_by_qb") or {}).items():
+                for it in items:
+                    flat.append({
+                        "qb_key": qb_key,
+                        "item_code": it.get("item_code"),
+                        "aspect_title": it.get("aspect_title"),
+                        "text": it.get("text"),
+                        "status": it.get("status"),
+                    })
+            flat.sort(key=lambda g: sev_rank.get(g.get("status") or "", 99))
+            top_gaps = flat[:5]
+
+        qb_ampeln = {
+            k: {"ampel": v.get("ampel"), "score": v.get("score")}
+            for k, v in (scores.get("qb_scores") or {}).items()
+        }
+        return {
+            "assessment_id": assessment.id,
+            "pruefjahr": getattr(assessment, "pruefjahr", None),
+            "compliance_score": scores.get("overall_score"),
+            "overall_ampel": scores.get("overall_ampel"),
+            "overall_ampel_reason": scores.get("overall_ampel_reason"),
+            "total_items": scores.get("total_items"),
+            "total_answered": scores.get("total_answered"),
+            "qb_ampeln": qb_ampeln,
+            "top_gaps": top_gaps,
+            "total_gaps": (gaps or {}).get("total_gaps", 0),
+            "hinweis": (
+                "compliance_score = Bearbeitungsstand (Anteil beantworteter "
+                "Items), KEINE Qualitaetsnote. Ampel reflektiert den "
+                "schwersten Befund je QB."
+            ),
+        }
+
     # ── Dispatch ─────────────────────────────────────────────────────────
     def run_tool(self, name: str, raw_input: dict[str, Any]) -> dict[str, Any]:
         """Fuehrt ein vom Modell vorgeschlagenes Tool aus. Whitelist-Dispatch."""
@@ -494,6 +656,10 @@ class ChatService:
             elif name == "get_org_status":
                 result = self._tool_get_org_status(
                     pflicht_id=sanitized.get("pflicht_id"),
+                )
+            elif name == "get_readiness_status":
+                result = self._tool_get_readiness_status(
+                    question_code=sanitized.get("question_code"),
                 )
             else:
                 result = {"error": f"Unbekanntes Tool: {name}"}
@@ -569,6 +735,22 @@ def _summarize_tool_result(
         if raw_input.get("pflicht_id"):
             return f"get_org_status({args}) → {result.get('status')}"
         return f"get_org_status() → {result.get('gesamt', 0)} Status-Eintraege"
+    if tool == "get_readiness_status":
+        if "error" in result:
+            return f"get_readiness_status({args}) → {result['error']}"
+        if raw_input.get("question_code"):
+            return (
+                f"get_readiness_status({args}) → "
+                f"{result.get('item_code') or '?'}: "
+                f"{result.get('status') or 'unbeantwortet'}"
+            )
+        gaps = result.get("total_gaps", 0)
+        score = result.get("compliance_score")
+        score_pct = f"{round(score * 100)}%" if isinstance(score, (int, float)) else "—"
+        return (
+            f"get_readiness_status() → Score {score_pct}, "
+            f"Ampel {result.get('overall_ampel', '?')}, {gaps} Gaps"
+        )
     return f"{tool}({args})"
 
 

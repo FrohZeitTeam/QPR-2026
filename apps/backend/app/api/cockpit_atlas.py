@@ -437,6 +437,9 @@ def get_pflicht_detail(
         abhaengigkeiten=abhaengigkeiten,
         md_qpr_aspekt=md_qpr_aspekt,
         recherche_notiz=extras.get("recherche_notiz"),
+        readiness_qb_refs=[
+            str(r) for r in (extras.get("readiness_qb_refs") or [])
+        ],
         status=status_value,
         status_quelle=status_quelle_value,
         naechste_pruefung=naechste_pruefung_value,

@@ -7,6 +7,9 @@ tags:
 - datengeheimnis
 - schweigepflicht
 - onboarding
+readiness_qb_refs:
+- '7.3.1'
+- '7.3.2'
 quelle:
   gesetz: Datenschutz-Grundverordnung (DSGVO) Art. 29 i.V.m. Art. 32 Abs. 4; BDSG § 53 (analog für nicht-öffentliche Stellen);
     StGB § 203

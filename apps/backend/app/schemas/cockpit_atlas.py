@@ -247,6 +247,13 @@ class PflichtDetailRead(BaseModel):
     md_qpr_aspekt: MdQprAspektRead | None = None
     recherche_notiz: str | None = None
 
+    # Cross-Link Atlas ↔ Readiness (Phase A): optionale Liste von Readiness-
+    # QB-Item-Codes (z.B. ["5.2.1"]), die diese Atlas-Pflicht referenzieren.
+    # Wird im PflichtDetail-Drawer als "Im Readiness ansehen"-Pill gerendert
+    # und in der InlinePflichtCard als Sub-Zeile. Leere Liste = kein Mapping
+    # gepflegt — UI rendert nichts.
+    readiness_qb_refs: list[str] = Field(default_factory=list)
+
     # Org-Status (wie PflichtMitStatus)
     status: str | None = None
     status_quelle: str | None = None
