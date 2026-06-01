@@ -9,6 +9,7 @@ import { AppTopbar } from "@/components/AppTopbar";
 import { TrialBanner } from "@/components/ui/TrialBanner";
 import { Spinner } from "@/components/ui";
 import { OnboardingCoach } from "@/components/onboarding/OnboardingCoach";
+import { TutorialProvider } from "@/components/tutorial/TutorialWizard";
 import type { Org } from "@/lib/types";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -50,6 +51,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
+    <TutorialProvider>
     <div className="flex min-h-screen bg-gray-50">
       {/* Skip-Link (WCAG 2.4.1 Bypass Blocks) — sichtbar bei Tastatur-Fokus */}
       <a
@@ -86,5 +88,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         }}
       />
     </div>
+    </TutorialProvider>
   );
 }

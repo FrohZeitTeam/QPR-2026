@@ -127,6 +127,18 @@ const NAV_ITEMS = [
   },
 ];
 
+// Spotlight-Tour-Hooks pro Route. Stabile Schluessel — werden von
+// `lib/tutorial-flows.ts` als CSS-Selector referenziert. Routen ohne Eintrag
+// erhalten kein data-tour-Attribut (undefined wird nicht gerendert).
+const TOUR_HOOK_BY_HREF: Record<string, string | undefined> = {
+  "/dashboard": "nav-dashboard",
+  "/cockpit/atlas": "nav-atlas",
+  "/cockpit/chat": "nav-chat",
+  "/cockpit/mappe": "nav-mappe",
+  "/dokumente": "mappe-link", // Sidebar fasst Dokumente & Mappe zusammen.
+  "/onboarding/profil": "nav-profil",
+};
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 interface AppSidebarProps {
@@ -243,17 +255,26 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1" aria-label="Hauptnavigation">
+      <nav
+        className="flex-1 px-3 py-4 space-y-1"
+        aria-label="Hauptnavigation"
+        data-tour="sidebar"
+      >
         {navItems.map((item) => {
           const isActive =
             pathname === item.href ||
             (item.href !== "/dashboard" && pathname.startsWith(item.href));
+          // Mapping fuer Spotlight-Tour: pro NAV-Route ein stabiles Hook.
+          // Die Tutorial-Flows referenzieren diese Selektoren in
+          // lib/tutorial-flows.ts.
+          const tourHook = TOUR_HOOK_BY_HREF[item.href];
           return (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
               data-coach-nav={item.href}
+              data-tour={tourHook}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 isActive
                   ? "bg-cta text-white"

@@ -135,7 +135,7 @@ export function ProfilWizard() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-tour="profil-wizard">
       {/* Progress-Indicator */}
       <Card>
         <CardBody className="py-4">

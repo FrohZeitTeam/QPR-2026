@@ -157,6 +157,7 @@ export function InlinePflichtCard({
 
   return (
     <div
+      data-tour="inline-pflicht-card"
       className={cn(
         "rounded-lg border border-gray-200 border-l-4 bg-white p-4",
         stripe,

@@ -1,0 +1,192 @@
+"use client";
+
+/**
+ * TutorialWizard — Top-Level-Orchestrator fuer das First-Run-Tutorial.
+ *
+ * Verantwortlich fuer:
+ * - State-Machine `selector → tour → done`
+ * - Server-Sync gegen `/api/me/tutorial-completion` (Initial-Status, Start,
+ *   Abschluss, Skip)
+ * - Provider fuer `useTutorial()`, damit beliebige UI-Stellen (z.B. der
+ *   Topbar-Button "Tour wiederholen") das Tutorial erneut triggern koennen.
+ *
+ * Anzeige-Logik:
+ * - Bei Mount wird der Completion-Status vom Backend geladen.
+ * - completed === false  → Wizard automatisch oeffnen (phase=selector).
+ * - completed === true   → Wizard bleibt zu, ausser ein manueller Trigger
+ *   (Topbar-Button) ruft `openTutorial()` auf.
+ *
+ * Bewusst minimal-invasiv: keine Routes, kein globales Mounting nötig
+ * ausserhalb des AppLayout. Ein einziger Provider an der Wurzel des
+ * (app)-Layouts reicht.
+ */
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import { apiFetch } from "@/lib/api";
+import { TUTORIAL_FLOWS, type UseCase } from "@/lib/tutorial-flows";
+import { SpotlightTour } from "./SpotlightTour";
+import { UseCaseSelector } from "./UseCaseSelector";
+
+type Phase = "hidden" | "selector" | "tour" | "done";
+
+interface TutorialContextValue {
+  /** Manuell oeffnen (z.B. via Topbar-Button "Tour wiederholen"). */
+  openTutorial: () => void;
+  /** Aktuelle Phase — vor allem fuer Debug/Tests. */
+  phase: Phase;
+}
+
+const TutorialContext = createContext<TutorialContextValue | null>(null);
+
+interface TutorialCompletionResponse {
+  completed: boolean;
+  use_case: UseCase | null;
+  completed_at: string | null;
+}
+
+interface TutorialProviderProps {
+  children: ReactNode;
+}
+
+export function TutorialProvider({ children }: TutorialProviderProps) {
+  const [phase, setPhase] = useState<Phase>("hidden");
+  const [useCase, setUseCase] = useState<UseCase | null>(null);
+  const [currentStep, setCurrentStep] = useState(0);
+  // Schluesselt eine erneute Initialisierung (z.B. nach Reset). Verhindert,
+  // dass der Wizard bei manuellem Re-Trigger den Status doppelt liest.
+  const [manualTrigger, setManualTrigger] = useState(false);
+
+  // Initial-Status vom Backend laden. Wir zeigen den Wizard automatisch,
+  // wenn der User das Tutorial noch nicht abgeschlossen hat. Bei manuellem
+  // Re-Trigger ueberspringen wir den Check und gehen direkt in den Selector.
+  useEffect(() => {
+    let cancelled = false;
+    if (manualTrigger) return;
+    apiFetch<TutorialCompletionResponse>("/api/me/tutorial-completion")
+      .then((res) => {
+        if (cancelled) return;
+        if (!res.completed) setPhase("selector");
+      })
+      .catch(() => {
+        // Stillschweigend ignorieren — z.B. wenn der Endpoint im Dev-Modus
+        // (noch) nicht erreichbar ist. Wir wollen den App-Start nicht
+        // blockieren, nur weil das Tutorial nicht laden konnte.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [manualTrigger]);
+
+  const openTutorial = useCallback(() => {
+    setUseCase(null);
+    setCurrentStep(0);
+    setManualTrigger(true);
+    setPhase("selector");
+  }, []);
+
+  const handleSelect = useCallback((uc: UseCase) => {
+    setUseCase(uc);
+    setCurrentStep(0);
+    setPhase("tour");
+    // Mark started: Backend bekommt completed=false + use_case (auch wenn
+    // das Backend den use_case im Reset-Pfad nicht persistiert, dokumentieren
+    // wir damit den Start im Audit-Log).
+    void apiFetch("/api/me/tutorial-completion", {
+      method: "PUT",
+      body: JSON.stringify({ use_case: uc, completed: false }),
+    }).catch(() => {
+      // Best-effort — UI-Flow geht weiter, auch wenn das Backend kurz weg ist.
+    });
+  }, []);
+
+  const handleSkip = useCallback(() => {
+    setPhase("hidden");
+  }, []);
+
+  const handleComplete = useCallback(() => {
+    setPhase("done");
+    if (!useCase) {
+      setPhase("hidden");
+      return;
+    }
+    void apiFetch("/api/me/tutorial-completion", {
+      method: "PUT",
+      body: JSON.stringify({ use_case: useCase, completed: true }),
+    })
+      .catch(() => {
+        // Best-effort: lokal weiter, der Status wird beim naechsten Login
+        // korrigiert.
+      })
+      .finally(() => {
+        setPhase("hidden");
+      });
+  }, [useCase]);
+
+  const tourSteps = useMemo(() => {
+    if (!useCase) return [];
+    return TUTORIAL_FLOWS[useCase].steps.map((s) => ({
+      target_selector: s.target_selector,
+      title: s.title,
+      body: s.body,
+      position: s.position ?? "bottom",
+    }));
+  }, [useCase]);
+
+  const ctxValue = useMemo<TutorialContextValue>(
+    () => ({ openTutorial, phase }),
+    [openTutorial, phase],
+  );
+
+  return (
+    <TutorialContext.Provider value={ctxValue}>
+      {children}
+      {phase === "selector" && (
+        <div
+          role="presentation"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 px-4 py-8 overflow-y-auto"
+        >
+          <UseCaseSelector
+            onSelect={handleSelect}
+            onSkip={handleSkip}
+            selected={useCase}
+          />
+        </div>
+      )}
+      {phase === "tour" && tourSteps.length > 0 && (
+        <SpotlightTour
+          steps={tourSteps}
+          currentStep={currentStep}
+          onNext={() =>
+            setCurrentStep((s) => Math.min(s + 1, tourSteps.length - 1))
+          }
+          onPrev={() => setCurrentStep((s) => Math.max(s - 1, 0))}
+          onSkip={handleSkip}
+          onComplete={handleComplete}
+        />
+      )}
+    </TutorialContext.Provider>
+  );
+}
+
+/**
+ * Hook fuer Konsumenten (z.B. Topbar-Button). Wirft, wenn ausserhalb des
+ * Providers gerufen — das ist Absicht: das Tutorial soll nur dort
+ * ansprechbar sein, wo der Provider hochgezogen wurde.
+ */
+export function useTutorial(): TutorialContextValue {
+  const ctx = useContext(TutorialContext);
+  if (!ctx) {
+    throw new Error("useTutorial must be used within <TutorialProvider>");
+  }
+  return ctx;
+}
+
+export default TutorialProvider;

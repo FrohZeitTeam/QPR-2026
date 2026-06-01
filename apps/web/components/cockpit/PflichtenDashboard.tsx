@@ -327,14 +327,16 @@ export function PflichtenDashboard() {
   return (
     <div className="space-y-5">
       {/* Top-Bar: Titel + Score-Donut + Stat-Tiles */}
-      <AtlasTopBar
-        score={score}
-        pflichtenGelten={pflichten?.length ?? 0}
-        erforderlich={statusCounts.erforderlich}
-        anlassbezogen={statusCounts.anlassbezogen}
-        klaerungNoetig={statusCounts.klaerung}
-        isLoading={isLoading}
-      />
+      <div data-tour="atlas-cockpit-tiles">
+        <AtlasTopBar
+          score={score}
+          pflichtenGelten={pflichten?.length ?? 0}
+          erforderlich={statusCounts.erforderlich}
+          anlassbezogen={statusCounts.anlassbezogen}
+          klaerungNoetig={statusCounts.klaerung}
+          isLoading={isLoading}
+        />
+      </div>
 
       {/* Reifegrad-Filter-Bar (sticky) */}
       <section className="sticky top-0 z-10 -mx-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-petrol-100 bg-white px-4 py-3 shadow-sm">

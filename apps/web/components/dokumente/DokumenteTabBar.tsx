@@ -47,7 +47,7 @@ function renderCount(value: number | null): string {
 
 export function DokumenteTabBar({ active, onChange, counts }: DokumenteTabBarProps) {
   return (
-    <div className="border-b border-gray-200 flex gap-6 overflow-x-auto" role="tablist">
+    <div className="border-b border-gray-200 flex gap-6 overflow-x-auto" role="tablist" data-tour="dokumente-tabs">
       {TABS.map((t) => {
         const isActive = active === t.key;
         const c = counts[t.key];

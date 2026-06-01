@@ -29,7 +29,7 @@ export function ReifegradFilterTabs({
   counts,
 }: ReifegradFilterTabsProps) {
   return (
-    <div role="tablist" aria-label="Reifegrad-Filter" className="flex flex-wrap gap-1">
+    <div role="tablist" aria-label="Reifegrad-Filter" className="flex flex-wrap gap-1" data-tour="reifegrad-filter">
       {TABS.map((t) => {
         const isActive = active === t.key;
         return (

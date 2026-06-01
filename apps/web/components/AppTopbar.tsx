@@ -7,6 +7,7 @@ import { TierBadge } from "@/components/ui/TierBadge";
 import { OrgSwitcher } from "@/components/OrgSwitcher";
 import { UpdateBadge } from "@/components/UpdateBadge";
 import { useAuth } from "@/lib/auth-context";
+import { useTutorial } from "@/components/tutorial/TutorialWizard";
 
 interface AppTopbarProps {
   org: Org | null;
@@ -20,6 +21,7 @@ interface AppTopbarProps {
 export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbarProps) {
   const { logout } = useAuth();
   const router = useRouter();
+  const { openTutorial } = useTutorial();
 
   async function handleLogout() {
     await logout();
@@ -78,6 +80,18 @@ export function AppTopbar({ org, user, onMenuOpen, menuOpen = false }: AppTopbar
             <TierBadge org={org} />
           </span>
         )}
+        {/* Tour-Retrigger: 🎓 oeffnet den TutorialWizard erneut.
+            Bewusst neben Nutzer-Identitaet — die "Tour wiederholen"-Geste
+            erwartet man dort, wo Account-/Hilfe-Aktionen sitzen. */}
+        <button
+          type="button"
+          onClick={() => openTutorial()}
+          aria-label="Tour wiederholen"
+          title="Tour wiederholen"
+          className="hidden sm:inline-flex items-center justify-center h-9 w-9 rounded-md text-gray-500 hover:text-petrol-700 hover:bg-petrol-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+        >
+          <span aria-hidden className="text-lg leading-none">🎓</span>
+        </button>
         <div className="hidden sm:flex items-center gap-2.5">
           <span
             className="flex h-9 w-9 items-center justify-center rounded-full bg-petrol-50 text-petrol-700 text-xs font-bold ring-1 ring-petrol-100"

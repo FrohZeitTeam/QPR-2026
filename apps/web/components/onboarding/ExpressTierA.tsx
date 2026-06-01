@@ -209,7 +209,7 @@ export function ExpressTierA({
   }
 
   return (
-    <Card>
+    <Card data-tour="express-tier-a">
       <CardBody className="space-y-4">
         <header className="border-b border-gray-100 pb-3 space-y-2">
           <h2 className="text-lg font-semibold text-petrol-800">

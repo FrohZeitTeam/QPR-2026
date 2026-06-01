@@ -51,7 +51,7 @@ export function ChatInput({
   const remaining = maxLength - value.length;
 
   return (
-    <div className="border-t border-gray-200 bg-white px-4 py-3">
+    <div className="border-t border-gray-200 bg-white px-4 py-3" data-tour="chat-input">
       <div className="flex gap-2 items-end">
         <textarea
           ref={textareaRef}

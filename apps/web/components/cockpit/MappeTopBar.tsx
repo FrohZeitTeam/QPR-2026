@@ -69,15 +69,17 @@ export function MappeTopBar({
 
       {/* Action-Buttons */}
       <div className="flex flex-wrap items-center gap-2">
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={onSnapshot}
-          disabled={busy}
-          aria-label="Snapshot erstellen"
-        >
-          Snapshot erstellen
-        </Button>
+        <span data-tour="snapshot-btn" className="inline-flex">
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={onSnapshot}
+            disabled={busy}
+            aria-label="Snapshot erstellen"
+          >
+            Snapshot erstellen
+          </Button>
+        </span>
         <Button
           variant="secondary"
           size="sm"

@@ -299,6 +299,7 @@ export function PflichtDetail({
       />
       {/* Drawer */}
       <aside
+        data-tour="pflicht-drawer"
         className="flex h-full w-full max-w-2xl flex-col overflow-hidden bg-white shadow-2xl"
         role="dialog"
         aria-labelledby="pflicht-detail-titel"

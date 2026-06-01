@@ -109,13 +109,15 @@ export function ExpressStammdaten({ onWeiter }: Props) {
         </div>
 
         <footer className="flex items-center justify-end pt-3 border-t border-gray-100">
-          <Button
-            type="button"
-            onClick={handleWeiter}
-            disabled={isSaving}
-          >
-            Inferenz starten
-          </Button>
+          <span data-tour="inferenz-trigger" className="inline-flex">
+            <Button
+              type="button"
+              onClick={handleWeiter}
+              disabled={isSaving}
+            >
+              Inferenz starten
+            </Button>
+          </span>
         </footer>
       </CardBody>
     </Card>
