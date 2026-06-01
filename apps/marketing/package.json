@@ -17,7 +17,10 @@
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource/inter": "^5.2.8",
     "@tailwindcss/vite": "^4.3.0",
-    "astro": "^5.18.2",
+    "astro": "^6.0.0",
     "tailwindcss": "^4.3.0"
+  },
+  "overrides": {
+    "vite": "^7.3.5"
   }
 }
