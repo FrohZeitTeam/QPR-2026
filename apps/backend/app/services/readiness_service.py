@@ -14,7 +14,6 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from app.core.settings import settings
 from app.repositories import checklist_repository, readiness_repository
 from app.services import audit_service
 
@@ -586,7 +585,7 @@ def create_assessment(
     pruefjahr: int | None = None,
     ip_address: str | None = None,
     user_agent: str | None = None,
-) -> tuple["ReadinessAssessment", bool]:
+) -> tuple[ReadinessAssessment, bool]:
     """Erstellt ein neues Assessment oder gibt das aktive zurück (idempotent).
 
     ``pruefjahr`` ist explizit wählbar (z. B. um sich vorausschauend für das
@@ -596,7 +595,6 @@ def create_assessment(
         (assessment, created) — created=True wenn neu angelegt, False wenn bereits vorhanden.
     """
     from datetime import datetime
-    from app.models.readiness import ReadinessAssessment  # local import to avoid circular
 
     existing = readiness_repository.get_active_assessment(db, org_id)
     if existing is not None:
@@ -638,8 +636,7 @@ def upsert_answer(
     negative_folgen: bool | None = None,
     ip_address: str | None = None,
     user_agent: str | None = None,
-) -> "ReadinessAnswer":
-    from app.models.readiness import ReadinessAnswer  # local import
+) -> ReadinessAnswer:
 
     answer = readiness_repository.upsert_answer(
         db,
@@ -671,12 +668,11 @@ def upsert_answer(
 def complete_assessment(
     db: Session,
     *,
-    assessment: "ReadinessAssessment",
+    assessment: ReadinessAssessment,
     user_id: int,
     ip_address: str | None = None,
     user_agent: str | None = None,
-) -> "ReadinessAssessment":
-    from app.models.readiness import ReadinessAssessment  # local import
+) -> ReadinessAssessment:
 
     assessment = readiness_repository.update_assessment(
         db,

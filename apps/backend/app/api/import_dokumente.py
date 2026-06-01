@@ -32,7 +32,6 @@ import logging
 import mimetypes
 import zipfile
 from datetime import datetime
-from typing import Optional
 
 from fastapi import (
     APIRouter, Body, Depends, File, HTTPException, Request, UploadFile, status,
@@ -42,7 +41,7 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context, require_role
 from app.db.session import get_db
-from app.models.import_batch import ImportBatch, ImportItem
+from app.models.import_batch import ImportItem
 from app.repositories import import_batch_repository as repo
 from app.repositories import document_repository
 from app.services import dokument_classifier, document_storage
@@ -90,11 +89,11 @@ class UploadResponse(BaseModel):
 class ItemRead(BaseModel):
     id: int
     dateiname: str
-    vorgeschlagene_pflicht_id: Optional[str]
-    confidence: Optional[float]
-    reasoning: Optional[str]
+    vorgeschlagene_pflicht_id: str | None
+    confidence: float | None
+    reasoning: str | None
     status: str
-    dokument_id: Optional[int]
+    dokument_id: int | None
 
 
 class BatchRead(BaseModel):
@@ -110,7 +109,7 @@ class BatchRead(BaseModel):
 class BestaetigenRequest(BaseModel):
     # Optionale Uebersteuerung der KI-Vorschlag-Pflicht. Wenn None,
     # wird die vorgeschlagene Pflicht uebernommen.
-    pflicht_id: Optional[str] = Field(default=None, max_length=120)
+    pflicht_id: str | None = Field(default=None, max_length=120)
 
 
 def _to_item_read(item: ImportItem) -> ItemRead:
@@ -242,7 +241,7 @@ def _excerpt_for_classification(data: bytes, filename: str) -> str:
     # filtern danach nicht-printable Zeichen aus.
     try:
         text = data[:20_000].decode("latin-1", errors="ignore")
-    except Exception:  # noqa: BLE001
+    except Exception:
         return ""
     printable = "".join(
         ch if ch.isprintable() or ch in "\n\t " else " "
@@ -484,7 +483,7 @@ def bestaetigen(
     if atlas_repo is not None:
         try:
             valid_ids = {p.id for p in atlas_repo.master_pflichten}
-        except Exception:  # noqa: BLE001 — Atlas-Repo-Implementierungen
+        except Exception:
             valid_ids = set()
         if valid_ids and chosen not in valid_ids:
             raise HTTPException(
@@ -521,7 +520,7 @@ def bestaetigen(
     item.vorgeschlagene_pflicht_id = chosen
 
     # Batch-Counter inkrementieren.
-    batch = item.batch_id  # noqa: F841 — fuer Lesbarkeit unten
+    batch = item.batch_id
     batch_row = repo.get_batch(db, batch_id=item.batch_id, org_id=ctx.org_id)
     if batch_row is not None:
         batch_row.confirmed_count = (batch_row.confirmed_count or 0) + 1
@@ -556,7 +555,7 @@ def ablehnen(
     if item.storage_key:
         try:
             document_storage.delete(item.storage_key)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             _logger.warning(
                 "Storage-Delete fuer %s fehlgeschlagen: %s",
                 item.storage_key, exc,

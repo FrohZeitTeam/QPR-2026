@@ -24,7 +24,7 @@ from app.db.session import get_db
 from app.models.org_readiness_summary import OrgReadinessSummary
 from app.models.organization import Organization
 from app.models.readiness import ReadinessAssessment
-from app.repositories import membership_repository, readiness_repository
+from app.repositories import membership_repository
 from app.services import readiness_service
 
 router = APIRouter(prefix="/api/portfolio", tags=["portfolio"])

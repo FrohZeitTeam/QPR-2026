@@ -18,7 +18,7 @@ import hashlib
 import logging
 from datetime import datetime, timedelta
 
-from fastapi import HTTPException, status
+from fastapi import HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -247,7 +247,7 @@ def verify_event(payload: bytes, sig_header: str) -> dict:
         return stripe.Webhook.construct_event(
             payload, sig_header, settings.stripe_webhook_secret
         )
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("billing_webhook_bad_signature", extra={"error": str(exc)})
         raise HTTPException(status_code=400, detail="Ungültige Webhook-Signatur.")
 
@@ -337,7 +337,7 @@ def _tier_for_subscription(sub: dict) -> str:
                 "billing_price_tier_mismatch",
                 level="error",
             )
-        except Exception:  # noqa: BLE001
+        except Exception:
             pass
     return settings.stripe_plan_tier
 

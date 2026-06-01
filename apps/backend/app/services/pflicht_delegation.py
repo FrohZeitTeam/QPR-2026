@@ -24,7 +24,6 @@ import logging
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import Optional
 
 from sqlalchemy.orm import Session
 
@@ -122,7 +121,7 @@ def create_delegation(
 
 def resolve_by_token(
     db: Session, token: str,
-) -> Optional[PflichtDelegation]:
+) -> PflichtDelegation | None:
     """Loest einen Upload-Token zu einer Delegation auf.
 
     Returns

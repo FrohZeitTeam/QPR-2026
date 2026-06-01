@@ -14,7 +14,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime
-from typing import Any, Callable
+from typing import Any
+from collections.abc import Callable
 
 # Signal-Strings (Spiegel von readiness_engine, ohne Import-Zyklus).
 _STARK = "stark"

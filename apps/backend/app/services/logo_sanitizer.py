@@ -32,8 +32,8 @@ Ergebnis
 
 from __future__ import annotations
 
-from typing import Iterable
-from xml.etree import ElementTree as _ETStdlib
+from collections.abc import Iterable
+from xml.etree import ElementTree as _ETStdlib  # nosec B405 - parse uses defusedxml, stdlib only for serialization
 
 from defusedxml import ElementTree as _ET
 

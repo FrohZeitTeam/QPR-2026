@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Form, HTTPException, Request, Response, UploadFile, status
@@ -15,7 +15,7 @@ from app.repositories.agreement_repository import (
     get_latest_for,
     record as record_agreement,
 )
-from app.repositories.user_repository import get_user_by_id, list_org_members
+from app.repositories.user_repository import list_org_members
 from app.schemas.org import (
     AgreementAcceptRequest,
     AgreementStatusItem,

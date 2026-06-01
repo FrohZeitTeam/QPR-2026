@@ -65,7 +65,7 @@ class ChatConversation(Base):
         DateTime, default=datetime.utcnow, nullable=False, index=True,
     )
 
-    messages: Mapped[list["ChatMessage"]] = relationship(
+    messages: Mapped[list[ChatMessage]] = relationship(
         "ChatMessage",
         back_populates="conversation",
         cascade="all, delete-orphan",

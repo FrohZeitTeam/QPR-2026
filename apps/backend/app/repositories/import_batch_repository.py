@@ -7,7 +7,7 @@ ueber ``import_batches`` gegen die Org.
 from __future__ import annotations
 
 from datetime import datetime, timedelta
-from typing import Sequence
+from collections.abc import Sequence
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session

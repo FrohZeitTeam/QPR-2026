@@ -19,7 +19,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app.core.auth import CurrentContext, get_current_context, require_role
+from app.core.auth import CurrentContext, require_role
 from app.db.session import get_db
 from app.repositories import chat_repository
 from app.services import cockpit_chat

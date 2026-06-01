@@ -315,10 +315,11 @@ def _derive_items(items: list[DerivedItem]) -> ReadinessResult:
 # einem ReadinessResult + einer reicheren ``readiness``/``straenge``-Struktur;
 # ``build_action_plan`` produziert den handlungsorientierten Maßnahmenplan.
 
-from typing import Any, Iterable  # noqa: E402
+from typing import Any
+from collections.abc import Iterable
 
-from app.services.rules import engine as rules_engine  # noqa: E402  (Re-Export §6)
-from app.services.rules.engine import Catalog, RuleResult  # noqa: E402
+from app.services.rules import engine as rules_engine
+from app.services.rules.engine import Catalog, RuleResult
 
 
 @dataclass(frozen=True)

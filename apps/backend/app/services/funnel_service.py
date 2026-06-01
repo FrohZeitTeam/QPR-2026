@@ -22,7 +22,7 @@ import logging
 import time
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Callable
+from collections.abc import Callable
 
 from sqlalchemy.orm import Session
 
@@ -38,7 +38,7 @@ logger = logging.getLogger("app.funnel")
 # Optionaler Sentry-Hook: nur melden, wenn das SDK initialisiert ist.
 try:  # pragma: no cover - reine Import-Resilienz
     import sentry_sdk  # type: ignore
-except Exception:  # noqa: BLE001
+except Exception:
     sentry_sdk = None  # type: ignore
 
 
@@ -54,7 +54,7 @@ def _report_org_error(org_id: int, scope: str, exc: BaseException) -> None:
     if sentry_sdk is not None:
         try:  # pragma: no cover - reine Telemetrie
             sentry_sdk.capture_exception(exc)
-        except Exception:  # noqa: BLE001
+        except Exception:
             pass
 
 _PAID_TIERS = {"basis", "pro", "integration"}
@@ -73,7 +73,7 @@ def verify_unsubscribe_token(token: str) -> int | None:
         expected = hmac.new(settings.secret_key.encode(), oid_str.encode(), hashlib.sha256).hexdigest()[:32]
         if hmac.compare_digest(mac, expected):
             return int(oid_str)
-    except Exception:  # noqa: BLE001
+    except Exception:
         return None
     return None
 
@@ -244,7 +244,7 @@ def send_welcome(db: Session, org: Organization, inhaber: User) -> None:
     step = next(s for s in STEPS if s.key == "welcome")
     try:
         _send_step(db, org, inhaber, step, _links())
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.error("funnel_welcome_failed", extra={"org_id": org.id, "error": str(exc)})
 
 
@@ -288,13 +288,13 @@ def run_funnel(db: Session, *, now: datetime | None = None) -> dict:
                 if step.due(ctx) and _send_step(db, org, recipient, step, links):
                     sent += 1
             ok += 1
-        except Exception as exc:  # noqa: BLE001 - bewusst breit, Cron darf nicht sterben
+        except Exception as exc:
             errors += 1
             _report_org_error(org.id, "funnel", exc)
             # Transaktion sauber zurückrollen, damit der nächste Org-Loop frisch arbeitet.
             try:
                 db.rollback()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
         finally:
             durations.append(round(time.monotonic() - t0, 4))

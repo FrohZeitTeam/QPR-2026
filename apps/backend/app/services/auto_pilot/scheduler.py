@@ -103,7 +103,7 @@ def run_daily(
                     extra={"job_id": job.id, "job_typ": job.job_typ},
                 )
                 result.skipped_unsupported.append(job.id)
-        except Exception as exc:  # noqa: BLE001 — eine kaputte Org darf den Rest nicht killen
+        except Exception as exc:
             logger.exception(
                 "auto_pilot_scheduler_job_failed",
                 extra={
@@ -116,7 +116,7 @@ def run_daily(
             result.errors.append((job.id, str(exc)))
             try:
                 db.rollback()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
 
     logger.info(

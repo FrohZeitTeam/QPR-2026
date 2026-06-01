@@ -412,9 +412,7 @@ def _apply_org_facts(db: Session, org_id: int, facts: Facts) -> None:
             reason=f.reason,
             valid_at=f.valid_at,
         )
-        if f.confidence == EXPLIZIT:
-            _set(facts, f.fact_key, f.value_json, prov)
-        elif f.fact_key not in facts.values:
+        if f.confidence == EXPLIZIT or f.fact_key not in facts.values:
             _set(facts, f.fact_key, f.value_json, prov)
 
 

@@ -28,7 +28,6 @@ from sqlalchemy.orm import Session
 from app.models.document import Document
 from app.repositories import document_repository, readiness_repository
 from app.repositories.organization_repository import (
-    get_organization_by_id,
     get_organization_with_staff,
 )
 from app.services import audit_service, document_storage, mappe_slots
@@ -945,7 +944,7 @@ def _only_1a_template_ids() -> set[str]:
     1a sind. Fachliche Quelle = mappe_slots.required_for (lazy import → kein Zyklus)."""
     global _ONLY_1A_SLOT_DERIVED
     if _ONLY_1A_SLOT_DERIVED is None:
-        from app.services import mappe_slots  # noqa: PLC0415
+        from app.services import mappe_slots
         by_tpl: dict[str, set[str]] = {}
         for s in mappe_slots.MAPPE_SLOTS:
             if s.generator_template_id:
@@ -987,7 +986,7 @@ def _render_user_prompt(prompt_template: str, org_context: dict) -> str:
         return prompt_template
 
 
-def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant: "VariantDef | None" = None) -> dict:
+def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant: VariantDef | None = None) -> dict:
     from app.services import ki_service  # lazy import — kein API-Key nötig beim Import
 
     extra = extra or {}
@@ -1345,9 +1344,9 @@ def render_preview_page_count(tdef: TemplateDef, context: dict) -> int:
     """
     pdf_bytes = render_pdf(tdef, context, watermark=False)
     try:
-        import pymupdf as fitz  # noqa: PLC0415
+        import pymupdf as fitz
     except ImportError:
-        import fitz  # type: ignore[no-redef]  # noqa: PLC0415
+        import fitz  # type: ignore[no-redef]
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     count = len(doc)
     doc.close()
@@ -1367,9 +1366,9 @@ def render_preview_page_png(
     """
     pdf_bytes = render_pdf(tdef, context, watermark=True)
     try:
-        import pymupdf as fitz  # noqa: PLC0415
+        import pymupdf as fitz
     except ImportError:
-        import fitz  # type: ignore[no-redef]  # noqa: PLC0415
+        import fitz  # type: ignore[no-redef]
 
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     try:

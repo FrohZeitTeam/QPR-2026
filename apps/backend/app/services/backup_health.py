@@ -47,7 +47,7 @@ HEALTHY_MAX_AGE_HOURS = 26
 # ist. Test-Umgebungen ohne Sentry sollen weder importieren noch crashen.
 try:  # pragma: no cover - reine Import-Resilienz
     import sentry_sdk  # type: ignore
-except Exception:  # noqa: BLE001
+except Exception:
     sentry_sdk = None  # type: ignore
 
 
@@ -180,7 +180,7 @@ def run_heartbeat_check(
     if sentry_sdk is not None:
         try:  # pragma: no cover - reine Telemetrie
             sentry_sdk.capture_message(msg, level="error")
-        except Exception:  # noqa: BLE001
+        except Exception:
             pass
 
     return status

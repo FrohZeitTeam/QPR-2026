@@ -9,7 +9,7 @@ API-Layer mappt auf HTTP 422).
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Sequence
+from collections.abc import Sequence
 
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session

@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from typing import Iterable
+from collections.abc import Iterable
 
 from app.core.settings import settings
 
@@ -165,7 +165,7 @@ def classify(
         )
 
     try:
-        import anthropic  # noqa: PLC0415
+        import anthropic
     except ImportError as exc:
         raise ClassifierUnavailable(
             "KI-Paket nicht installiert (anthropic fehlt in requirements.txt)"

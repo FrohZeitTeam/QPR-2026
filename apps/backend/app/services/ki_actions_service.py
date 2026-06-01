@@ -203,7 +203,7 @@ def _gap_signature(
     PII-frei und über Orgs gleichen Profils generalisierbar. Issue #241.
     """
     facts_sig = _facts_signature(facts_ctx or {})
-    raw = f"{item_code}|{answer_signal}|{pruefteil}|{facts_sig}".encode("utf-8")
+    raw = f"{item_code}|{answer_signal}|{pruefteil}|{facts_sig}".encode()
     return hashlib.sha256(raw).hexdigest()
 
 

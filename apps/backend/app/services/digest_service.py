@@ -17,7 +17,8 @@ import logging
 import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
-from typing import Any, Callable
+from typing import Any
+from collections.abc import Callable
 
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -35,7 +36,7 @@ logger = logging.getLogger("app.digest")
 # Optionaler Sentry-Hook: nur melden, wenn das SDK initialisiert ist.
 try:  # pragma: no cover - reine Import-Resilienz
     import sentry_sdk  # type: ignore
-except Exception:  # noqa: BLE001
+except Exception:
     sentry_sdk = None  # type: ignore
 
 
@@ -47,7 +48,7 @@ def _report_org_error(org_id: int, scope: str, exc: BaseException) -> None:
     if sentry_sdk is not None:
         try:  # pragma: no cover - reine Telemetrie
             sentry_sdk.capture_exception(exc)
-        except Exception:  # noqa: BLE001
+        except Exception:
             pass
 
 # ─── Schwellwerte (fachlich kommentiert) ──────────────────────────────────────
@@ -590,7 +591,7 @@ def run_digests(db: Session, *, now: datetime | None = None) -> dict[str, Any]:
                 # 4) Aggregat berechnen
                 try:
                     payload = job.build(db, org, today)
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:
                     logger.error(
                         "digest_build_failed",
                         extra={"org_id": org.id, "kind": job.kind, "error": str(exc)},
@@ -623,7 +624,7 @@ def run_digests(db: Session, *, now: datetime | None = None) -> dict[str, Any]:
                 # 8) Versand
                 try:
                     delivered = _send_digest(org, payload, recipients, unsub_url, job)
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:
                     logger.error(
                         "digest_send_failed",
                         extra={"org_id": org.id, "kind": job.kind, "error": str(exc)},
@@ -644,12 +645,12 @@ def run_digests(db: Session, *, now: datetime | None = None) -> dict[str, Any]:
                     sent += 1
                 # Bei Versandfehler NICHT markieren → nächster Lauf versucht erneut
             ok += 1
-        except Exception as exc:  # noqa: BLE001 - äußere Sicherung: Org darf nicht den Lauf killen
+        except Exception as exc:
             errors += 1
             _report_org_error(org.id, "digest", exc)
             try:
                 db.rollback()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
         finally:
             durations.append(round(time.monotonic() - t0, 4))

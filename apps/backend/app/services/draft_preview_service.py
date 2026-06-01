@@ -32,7 +32,6 @@ import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 from fastapi import HTTPException, status
 
@@ -82,7 +81,7 @@ def _cache_key(org_id: int, template_key: str, content_html: str) -> str:
 
 def get_cached_pdf(
     org_id: int, template_key: str, content_html: str
-) -> Optional[bytes]:
+) -> bytes | None:
     """Liefert gecachte PDF-Bytes oder None bei Miss/abgelaufen."""
     key = _cache_key(org_id, template_key, content_html)
     with _cache_lock:

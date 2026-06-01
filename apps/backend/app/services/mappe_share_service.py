@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import secrets
 from datetime import datetime, timedelta
-from typing import Callable
+from collections.abc import Callable
 
 from sqlalchemy.orm import Session
 
@@ -307,7 +307,7 @@ def send_with_status(
     now = now or datetime.utcnow()
     try:
         result = send_fn()
-    except Exception as exc:  # noqa: BLE001 — bewusst breit, BG-Task darf nicht crashen
+    except Exception as exc:
         share.email_failed_at = now
         # str(exc)[:500] hält das Audit-Feld kompakt; volle Stacktraces
         # gehören ins Worker-Log, nicht in eine UI-sichtbare DB-Spalte.

@@ -1,12 +1,12 @@
 # Core
-fastapi==0.135.1
-uvicorn==0.42.0
-pydantic==2.12.5
+fastapi==0.136.3
+uvicorn==0.48.0
+pydantic==2.13.4
 pydantic-settings==2.13.1
-python-multipart==0.0.20
+python-multipart==0.0.27
 
 # Database
-SQLAlchemy==2.0.48
+SQLAlchemy==2.0.50
 alembic==1.18.4
 psycopg2-binary==2.9.11
 
@@ -25,8 +25,8 @@ nh3==0.3.5
 python-magic==0.4.27
 
 # Resilience / Observability
-structlog==24.4.0
-sentry-sdk[fastapi]==2.18.0
+structlog==25.5.0
+sentry-sdk[fastapi]==2.61.1
 slowapi==0.1.9
 # Zentraler slowapi-Storage in Prod (Issue #217): mehrere uvicorn-Worker
 # teilen sich denselben Counter via Redis. Dev/Tests bleiben "memory://"
@@ -34,7 +34,7 @@ slowapi==0.1.9
 redis==5.2.1
 # Wird transitiv von sentry-sdk[fastapi] → starlette-templates erwartet,
 # auch wenn wir keine Templates rendern. Ohne crasht Sentry-Init.
-jinja2==3.1.4
+jinja2==3.1.6
 
 # PDF (für spätere Katalog-/Report-Generierung)
 reportlab==4.2.5

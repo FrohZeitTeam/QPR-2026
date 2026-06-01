@@ -38,7 +38,7 @@ komplett, weil nh3 ``script`` als Block-Tag fuehrt).
 """
 from __future__ import annotations
 
-from typing import Iterable
+from collections.abc import Iterable
 
 import nh3
 

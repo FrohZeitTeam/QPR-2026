@@ -30,7 +30,6 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime
-from typing import Optional
 
 from fastapi import (
     APIRouter,
@@ -231,7 +230,7 @@ def _pflicht_titel(pflicht_id: str) -> str:
         for p in repo.pflichten:
             if getattr(p, "id", None) == pflicht_id:
                 return getattr(p, "titel", None) or pflicht_id
-    except Exception:  # noqa: BLE001
+    except Exception:
         # Atlas ist optional — Crash darf den Public-Endpoint nicht abreissen
         pass
     return pflicht_id
@@ -344,7 +343,7 @@ def create_delegation(
 
 @router.get("", response_model=list[DelegationRead])
 def list_delegations(
-    status_filter: Optional[str] = Query(default=None, alias="status"),
+    status_filter: str | None = Query(default=None, alias="status"),
     ctx: CurrentContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):

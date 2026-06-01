@@ -14,7 +14,6 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from app.atlas.models import OrgProfil
 from app.models.intake import OrgFact
 from app.services.facts_service import set_fact
 from app.services.org_profil_builder import build_org_profil_from_db

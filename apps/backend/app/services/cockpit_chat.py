@@ -381,7 +381,7 @@ def _require_anthropic_client():
             detail="KI-Chat ist derzeit nicht verfuegbar (kein API-Key konfiguriert).",
         )
     try:
-        import anthropic  # noqa: PLC0415
+        import anthropic
     except ImportError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

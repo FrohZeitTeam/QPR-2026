@@ -25,7 +25,6 @@ KMS-Key wieder oeffnen koennen).
 from __future__ import annotations
 
 import json
-import os
 import zipfile
 from datetime import datetime
 from pathlib import Path

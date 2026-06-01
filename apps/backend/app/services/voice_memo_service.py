@@ -133,7 +133,7 @@ def _whisper_transcribe(audio_bytes: bytes, content_type: str) -> str:
 
     try:
         text = (resp.json().get("text") or "").strip()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise VoiceMemoTranscriptionError(
             f"Whisper-API lieferte kein JSON: {exc}"
         ) from exc

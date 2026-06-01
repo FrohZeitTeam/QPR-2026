@@ -31,7 +31,6 @@ from app.repositories.user_repository import (
     get_user_by_email,
     get_user_by_email_global,
     get_user_by_id,
-    list_org_members,
 )
 from app.repositories.refresh_token_repository import revoke_all_refresh_sessions_for_user
 from app.models.event import Event, EventAction

@@ -253,7 +253,7 @@ def run_for_org(
         try:
             from app.atlas import load_atlas
             atlas_repo = load_atlas(strict=False)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning(
                 "auto_pilot_atlas_unavailable",
                 extra={"org_id": org_id, "error": str(exc)},
@@ -324,7 +324,7 @@ def run_for_org(
                 commit=False,
             )
             generated_docs.append(doc)
-        except Exception as exc:  # noqa: BLE001 — ein kaputter Aushang killt nicht den Lauf
+        except Exception as exc:
             logger.exception(
                 "auto_pilot_dguv_render_failed",
                 extra={"org_id": org_id, "pflicht_id": pflicht.id, "error": str(exc)},

@@ -151,7 +151,7 @@ async def _unhandled_exception_handler(request: Request, exc: Exception):
                 scope.set_tag("path", request.url.path)
                 scope.set_tag("method", request.method)
                 sentry_sdk.capture_exception(exc)
-        except Exception:  # noqa: BLE001
+        except Exception:
             # Sentry-Versand darf den Response-Pfad nie killen.
             logger.exception("sentry_capture_failed")
     logger.error(
@@ -245,7 +245,7 @@ def health(response: Response) -> dict:
         with SessionLocal() as db:
             db.execute(text("SELECT 1"))
         db_ok = True
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         db_error = type(exc).__name__
 
     # 2) Atlas — wird beim Startup geladen. Ohne ihn ist die App funktional
@@ -282,7 +282,7 @@ def health(response: Response) -> dict:
                         "health_check_failed",
                         level="error",
                     )
-            except Exception:  # noqa: BLE001
+            except Exception:
                 logger.exception("sentry_capture_failed")
 
     payload: dict = {
@@ -438,7 +438,7 @@ def on_startup() -> None:
                 "backend_startup_complete",
                 level="info",
             )
-        except Exception:  # noqa: BLE001
+        except Exception:
             logger.exception("sentry_capture_failed")
 
 
@@ -459,5 +459,5 @@ def on_shutdown() -> None:
             # Flush blockiert max 2 s — verhindert, dass das Event beim
             # SIGTERM verloren geht.
             sentry_sdk.flush(timeout=2.0)
-        except Exception:  # noqa: BLE001
+        except Exception:
             logger.exception("sentry_capture_failed")

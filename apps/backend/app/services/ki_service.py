@@ -90,7 +90,7 @@ def generate_section(*, system_prompt: str | None = None, user_prompt: str) -> s
 
     # Lazy import: anthropic erst hier laden
     try:
-        import anthropic  # noqa: PLC0415
+        import anthropic
     except ImportError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -185,7 +185,7 @@ def chat_structured(
         )
 
     try:
-        import anthropic  # noqa: PLC0415
+        import anthropic
     except ImportError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

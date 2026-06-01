@@ -5,7 +5,7 @@ Globaler Checklisten-Katalog (nicht org-mutierend).
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context

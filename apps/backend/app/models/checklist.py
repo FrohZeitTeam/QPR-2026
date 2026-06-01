@@ -15,7 +15,6 @@ from sqlalchemy import (
     Date,
     DateTime,
     ForeignKey,
-    Index,
     Integer,
     String,
     Text,
@@ -81,7 +80,7 @@ class ChecklistAspect(Base):
     # Relationship auf Items — wird im Repository per selectinload eager geladen,
     # damit get_tree() den Katalog in genau zwei Queries (aspects + items) holt
     # statt N+1 (eine Items-Query pro Aspekt). Sortierung über ChecklistItem.sort_order.
-    items: Mapped[list["ChecklistItem"]] = relationship(
+    items: Mapped[list[ChecklistItem]] = relationship(
         "ChecklistItem",
         cascade="all, delete-orphan",
         order_by="ChecklistItem.sort_order",

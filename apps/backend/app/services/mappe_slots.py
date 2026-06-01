@@ -19,7 +19,7 @@ Entscheidungen (gelockt):
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date
 
 
@@ -57,7 +57,7 @@ _SLOT_UPLOAD_HINTS: dict[str, str] = {
 }
 
 
-def _upload_hint(slot: "SlotDef") -> str:
+def _upload_hint(slot: SlotDef) -> str:
     """Hinweis, WAS hochzuladen ist — nur für Slots ohne Generator-Vorlage."""
     if slot.generator_template_id:
         return ""

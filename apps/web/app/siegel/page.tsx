@@ -96,7 +96,7 @@ function parseFilters(
   const pageRaw = get("page");
 
   return {
-    bundesland: BUNDESLAENDER.includes(bundesland as any) ? bundesland : undefined,
+    bundesland: BUNDESLAENDER.includes(bundesland as typeof BUNDESLAENDER[number]) ? bundesland : undefined,
     pruefteil: pruefteil === "1a" || pruefteil === "1b" ? pruefteil : undefined,
     ampel: ampel === "gruen" || ampel === "gelb" ? ampel : undefined,
     page: pageRaw && /^\d+$/.test(pageRaw) ? Math.max(1, parseInt(pageRaw, 10)) : 1,

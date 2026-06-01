@@ -49,7 +49,7 @@ def send_email(
             server.send_message(msg)
         logger.info("email_sent", extra={"to": to, "subject": subject})
         return True
-    except Exception as exc:  # noqa: BLE001 — Versand darf den Flow nie abbrechen
+    except Exception as exc:
         logger.error("email_send_failed", extra={"to": to, "subject": subject, "error": str(exc)})
         return False
 

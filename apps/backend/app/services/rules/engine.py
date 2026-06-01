@@ -41,7 +41,7 @@ class Catalog:
     item_codes: tuple[str, ...] = ()
 
     @classmethod
-    def from_tree(cls, tree: list, pruefteil: str) -> "Catalog":
+    def from_tree(cls, tree: list, pruefteil: str) -> Catalog:
         aspects: list[str] = []
         items: list[str] = []
         for aspect in tree or []:

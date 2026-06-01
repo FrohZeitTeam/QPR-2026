@@ -279,7 +279,7 @@ def _send_share_email_bg(
                 sender_name=sender_name,
             ),
         )
-    except Exception:  # noqa: BLE001 — BG darf nicht crashen
+    except Exception:
         pass
     finally:
         if db is not None:
@@ -319,7 +319,7 @@ def _send_confirm_email_bg(
                 sender_name=sender_name,
             ),
         )
-    except Exception:  # noqa: BLE001 — BG darf nicht crashen
+    except Exception:
         pass
     finally:
         if db is not None:

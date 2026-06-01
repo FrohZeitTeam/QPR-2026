@@ -873,7 +873,7 @@ def _draw_footer(c: canvas.Canvas) -> None:
     )
 
 
-def _page_number_overlay(page_no: int, total: int, width: float, height: float) -> "object":
+def _page_number_overlay(page_no: int, total: int, width: float, height: float) -> object:
     """Erzeugt eine transparente ReportLab-Seite mit „Seite X von N" zentriert
     am unteren Rand und gibt das pypdf-PageObject zurück (zum Überlagern via
     merge_page). Die Größe wird je Seite übergeben, damit das Overlay auch bei

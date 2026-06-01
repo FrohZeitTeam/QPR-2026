@@ -7,7 +7,7 @@ audit-fest.
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Iterable, Sequence
+from collections.abc import Iterable, Sequence
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload

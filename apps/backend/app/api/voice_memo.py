@@ -24,10 +24,9 @@ erlaubt.
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Optional
 
 from fastapi import (
-    APIRouter, Body, Depends, File, Form, HTTPException, UploadFile, status,
+    APIRouter, Body, Depends, File, HTTPException, UploadFile, status,
 )
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -55,7 +54,7 @@ class TranscribeResponse(BaseModel):
 class AttachRequest(BaseModel):
     pflicht_id: str = Field(..., min_length=1, max_length=120)
     transcript_text: str = Field(..., min_length=1, max_length=20_000)
-    audio_url_optional: Optional[str] = Field(default=None, max_length=512)
+    audio_url_optional: str | None = Field(default=None, max_length=512)
 
 
 class VoiceMemoRead(BaseModel):

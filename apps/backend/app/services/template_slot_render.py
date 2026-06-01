@@ -22,7 +22,7 @@ und Render-Operation erzwungen.
 from __future__ import annotations
 
 import re
-from typing import Mapping
+from collections.abc import Mapping
 
 # Whitelist fuer slot_key. Bewusst eng: keine Punkte, kein Underscore, kein
 # Slash — damit bleibt der Key aussagekraftig und CSS-/Attribut-tauglich.
@@ -70,7 +70,7 @@ def render_template_with_slots(
         if is_valid_slot_key(key)
     }
 
-    def _replace(match: "re.Match[str]") -> str:
+    def _replace(match: re.Match[str]) -> str:
         key = match.group("key").lower()
         # .get(key, "") — fehlender Slot wird zu leerer Stelle (kein Marker im
         # Output, kein Literal-Leak).

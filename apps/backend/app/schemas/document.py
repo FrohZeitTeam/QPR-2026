@@ -68,7 +68,7 @@ class DocumentResponse(BaseModel):
     is_released: bool = False
 
     @model_validator(mode="after")
-    def _compute_is_generated(self) -> "DocumentResponse":
+    def _compute_is_generated(self) -> DocumentResponse:
         self.is_generated = self.generator_template_id is not None
         self.is_released = self.status == "freigegeben"
         return self

@@ -36,7 +36,7 @@ logger = logging.getLogger("app.expiry")
 # Optionaler Sentry-Hook: nur melden, wenn das SDK initialisiert ist.
 try:  # pragma: no cover - reine Import-Resilienz
     import sentry_sdk  # type: ignore
-except Exception:  # noqa: BLE001
+except Exception:
     sentry_sdk = None  # type: ignore
 
 
@@ -48,7 +48,7 @@ def _report_org_error(org_id: int, scope: str, exc: BaseException) -> None:
     if sentry_sdk is not None:
         try:  # pragma: no cover - reine Telemetrie
             sentry_sdk.capture_exception(exc)
-        except Exception:  # noqa: BLE001
+        except Exception:
             pass
 
 
@@ -171,12 +171,12 @@ def _collect_reminders(db: Session, today) -> tuple[int, int, int, list[float]]:
                     sent += 1
                 db.commit()
             ok += 1
-        except Exception as exc:  # noqa: BLE001 - bewusst breit, Cron darf nicht sterben
+        except Exception as exc:
             errors += 1
             _report_org_error(org_id, "expiry_reminder", exc)
             try:
                 db.rollback()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
         finally:
             durations.append(round(time.monotonic() - t0, 4))

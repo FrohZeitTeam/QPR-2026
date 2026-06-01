@@ -15,7 +15,6 @@ from sqlalchemy.orm import Session
 from app.core.security import (
     create_access_token,
     create_refresh_token_value,
-    hash_password,
     hash_refresh_token,
     verify_password,
 )
@@ -35,7 +34,6 @@ from app.repositories.user_repository import (
     get_user_by_email_global,
     get_user_by_id,
 )
-from app.services import password_policy
 
 
 def _device_label(device_name: str | None, user_agent: str | None) -> str | None:
