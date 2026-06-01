@@ -69,7 +69,7 @@ def upgrade() -> None:
         sa.Column('atlas_update_id', sa.Integer(), nullable=False),
         sa.Column(
             'gelesen', sa.Boolean(),
-            nullable=False, server_default=sa.text('0'),
+            nullable=False, server_default=sa.false(),
         ),
         sa.Column('gelesen_am', sa.DateTime(), nullable=True),
         sa.Column('created_at', sa.DateTime(), nullable=False),
