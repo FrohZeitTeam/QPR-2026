@@ -39,6 +39,18 @@ class KillerKitItem(BaseModel):
     tier: str | None = None
 
 
+class GlossarItem(BaseModel):
+    """Eintrag im Atlas-Glossar (Issue #69) — Tooltip-Quelle fuer Fachbegriffe."""
+    term: str = Field(description="Fachbegriff/Akronym (z.B. 'KRINKO', 'SGB XI').")
+    definition: str = Field(
+        description="Kurze Definition (max. ~240 Zeichen), gespeist aus dem Atlas."
+    )
+    source_pflicht_id: str | None = Field(
+        default=None,
+        description="ID der Pflicht im Atlas, aus der die Definition stammt.",
+    )
+
+
 # ─── Cache (lazy, beim ersten Aufruf) ─────────────────────────────────────────
 
 # Modul-Level-Cache mit GENAU EINEM Eintrag. Key = id(atlas_repo) — wenn das
@@ -46,6 +58,10 @@ class KillerKitItem(BaseModel):
 # zusaetzlich gespeichert. Das verhindert einen langsamen Memory-Leak ueber
 # wiederholte Test-Setups oder Atlas-Reloads in derselben Worker-Lifetime.
 _CACHE: dict[str, Any] = {"repo_id": None, "items": None}
+
+# Glossar-Cache: gleiches Schema wie _CACHE, separat damit Killer-Kit und
+# Glossar sich nicht gegenseitig invalidieren.
+_GLOSSAR_CACHE: dict[str, Any] = {"repo_id": None, "items": None}
 
 
 # ─── Sortier-Hilfen ───────────────────────────────────────────────────────────
@@ -201,3 +217,34 @@ def get_killer_kit(request: Request) -> list[KillerKitItem]:
         _CACHE["items"] = _build_killer_kit(atlas_repo)
         _CACHE["repo_id"] = cache_key
     return _CACHE["items"]
+
+
+@router.get("/glossar", response_model=list[GlossarItem])
+def get_glossar(request: Request) -> list[GlossarItem]:
+    """Liefert das Atlas-Glossar (Issue #69) — Top-50 Pflicht-Fachbegriffe.
+
+    Quelle ist der geladene AtlasRepository (Pflicht-Titel + recherche_notiz
+    + quelle.gesetz/paragraph). Cockpit-UI nutzt die Liste, um Begriffe per
+    dotted-underline + Tooltip im Text zu hinterlegen.
+
+    Cache-Strategie: In-Memory pro AtlasRepository — wird nur bei Atlas-Reload
+    neu berechnet.
+
+    Returns:
+        503 — wenn der Atlas nicht geladen ist (z.B. Submodule fehlt).
+    """
+    atlas_repo = getattr(request.app.state, "atlas_repo", None)
+    if atlas_repo is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Atlas wird noch geladen oder ist nicht konfiguriert",
+        )
+
+    from app.services.atlas_glossar import extract_terms
+
+    cache_key = id(atlas_repo)
+    if _GLOSSAR_CACHE.get("repo_id") != cache_key:
+        raw_items = extract_terms(atlas_repo, limit=50)
+        _GLOSSAR_CACHE["items"] = [GlossarItem(**i) for i in raw_items]
+        _GLOSSAR_CACHE["repo_id"] = cache_key
+    return _GLOSSAR_CACHE["items"]
