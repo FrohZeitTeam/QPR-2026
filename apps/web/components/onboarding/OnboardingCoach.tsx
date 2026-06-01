@@ -27,6 +27,7 @@ import { usePathname } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import type { User } from "@/lib/types";
+import { Button } from "@/components/ui";
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 
@@ -430,22 +431,24 @@ export function OnboardingCoach({ dismissed, onDismissed }: OnboardingCoachProps
 
           <div className="flex items-center gap-2">
             {stepIndex > 0 && (
-              <button
+              <Button
                 type="button"
                 onClick={handlePrev}
-                className="inline-flex items-center justify-center min-h-[36px] px-3 rounded-md text-sm font-medium text-petrol-700 hover:bg-petrol-50 border border-petrol-200"
+                variant="secondary"
+                size="sm"
               >
                 Zurück
-              </button>
+              </Button>
             )}
-            <button
+            <Button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center justify-center min-h-[36px] px-4 rounded-md text-sm font-semibold text-white bg-cta hover:opacity-90"
+              variant="primary"
+              size="sm"
               autoFocus
             >
               {isLast ? "Fertig" : "Weiter"}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

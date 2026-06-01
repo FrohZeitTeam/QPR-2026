@@ -13,6 +13,7 @@ import { useState } from "react";
 import type { Org } from "@/lib/types";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
+import { Button } from "./Button";
 
 interface TrialBannerProps {
   org: Org | null;
@@ -123,14 +124,15 @@ export function TrialBanner({ org }: TrialBannerProps) {
 
         <div className="flex shrink-0 items-center gap-2 sm:pl-3">
           {isInhaber ? (
-            <button
+            <Button
               type="button"
               onClick={freischalten}
-              disabled={busy}
-              className="inline-flex items-center justify-center rounded-md bg-cta px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover disabled:opacity-60"
+              loading={busy}
+              variant="primary"
+              size="md"
             >
               {busy ? "Wird geöffnet …" : "Jetzt freischalten"}
-            </button>
+            </Button>
           ) : (
             <span className="text-xs text-amber-700">
               Bitte Inhaber:in um die Freischaltung bitten.

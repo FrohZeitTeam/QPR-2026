@@ -5,7 +5,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Spinner } from "./Spinner";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "success";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT: Record<ButtonVariant, string> = {
@@ -14,6 +14,7 @@ const VARIANT: Record<ButtonVariant, string> = {
     "bg-white text-petrol-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400",
   ghost: "bg-transparent text-petrol-700 border-transparent hover:bg-petrol-50",
   danger: "bg-ampel-rot text-white border-transparent hover:brightness-110 shadow-sm",
+  success: "bg-ampel-gruen text-white border-transparent hover:brightness-110 shadow-sm",
 };
 
 const SIZE: Record<ButtonSize, string> = {

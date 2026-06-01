@@ -12,6 +12,7 @@
 
 import type { Org } from "@/lib/types";
 import { resolveTier, isPaidTier } from "@/lib/capabilities";
+import { ButtonLink } from "./Button";
 
 const SUPPORT_EMAIL = "info@froehlichdienste.de";
 
@@ -152,15 +153,19 @@ export function TarifMatrix({ org }: TarifMatrixProps) {
       {/* Buchung / Kontakt */}
       {!isPaid && (
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
-          <a
+          <ButtonLink
             href={mailtoHref}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-cta text-white text-sm font-medium rounded-md hover:bg-cta-hover transition-colors"
+            external
+            variant="primary"
+            size="md"
+            leftIcon={
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            }
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
             Vollzugang buchen
-          </a>
+          </ButtonLink>
           <span className="text-xs text-gray-400">
             Einrichtung & Buchung begleiten wir persönlich — Sie schreiben uns,
             wir melden uns. Keine Zahlung im Tool.

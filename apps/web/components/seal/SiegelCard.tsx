@@ -9,7 +9,7 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import type { SealStatus } from "@/lib/types";
-import { BrandMark } from "@/components/ui";
+import { BrandMark, Button, ButtonLink } from "@/components/ui";
 
 /** Ziel des Backlinks im einbettbaren Siegel — die öffentliche Landingpage. */
 const LANDING_URL = "https://qpr.froehlichdienste.de";
@@ -88,25 +88,28 @@ export function SiegelCard() {
               className="flex-1 min-w-0 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded px-2.5 py-1.5"
               onFocus={(e) => e.currentTarget.select()}
             />
-            <button
+            <Button
               type="button"
+              size="sm"
+              variant="primary"
+              className="shrink-0"
               onClick={() => {
                 navigator.clipboard?.writeText(verifyUrl);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1500);
               }}
-              className="shrink-0 text-xs font-medium px-3 py-1.5 rounded bg-cta text-white hover:bg-cta-hover transition-colors"
             >
               {copied ? "Kopiert ✓" : "Link kopieren"}
-            </button>
-            <a
+            </Button>
+            <ButtonLink
               href={`/siegel/${seal.code}`}
-              target="_blank"
-              rel="noopener"
-              className="shrink-0 text-xs font-medium px-3 py-1.5 rounded border border-gray-300 text-gray-700 hover:bg-gray-50"
+              external
+              size="sm"
+              variant="secondary"
+              className="shrink-0"
             >
               Verifikationsseite ansehen
-            </a>
+            </ButtonLink>
           </div>
           <p className="text-[11px] text-gray-400 leading-relaxed">
             Über diesen Link kann jede:r die Echtheit prüfen. Das Siegel bestätigt die
@@ -122,17 +125,19 @@ export function SiegelCard() {
                   Fertiger HTML-Code für Footer oder „Über uns" — zeigt das Siegel und verlinkt zurück.
                 </p>
               </div>
-              <button
+              <Button
                 type="button"
+                size="sm"
+                variant="primary"
+                className="shrink-0"
                 onClick={() => {
                   navigator.clipboard?.writeText(buildEmbedSnippet(verifyUrl));
                   setEmbedCopied(true);
                   setTimeout(() => setEmbedCopied(false), 1500);
                 }}
-                className="shrink-0 text-xs font-medium px-3 py-1.5 rounded bg-cta text-white hover:bg-cta-hover transition-colors"
               >
                 {embedCopied ? "Kopiert ✓" : "Code kopieren"}
-              </button>
+              </Button>
             </div>
 
             {/* Live-Vorschau des einbettbaren Siegels */}
