@@ -39,11 +39,13 @@ from app.models.document_template_draft import DocumentTemplateDraft
 from app.models.document_template_slot import DocumentTemplateSlot
 from app.models.document_template_version import DocumentTemplateVersion
 from app.models.stripe_webhook_event import StripeWebhookEvent
+from app.models.stripe_plan import StripePlan
 from app.models.auto_pilot_job import AutoPilotJob
 from app.models.atlas_update import AtlasUpdate, OrgUpdateNotification
 from app.models.chat_conversation import ChatConversation, ChatMessage
 from app.models.import_batch import ImportBatch, ImportItem
 from app.models.pflicht_delegation import PflichtDelegation
+from app.models.refund_request import RefundRequest
 
 __all__ = [
     "Organization",
@@ -89,6 +91,7 @@ __all__ = [
     "DocumentTemplateSlot",
     "DocumentTemplateVersion",
     "StripeWebhookEvent",
+    "StripePlan",
     "AutoPilotJob",
     "AtlasUpdate",
     "OrgUpdateNotification",
@@ -97,4 +100,5 @@ __all__ = [
     "ImportBatch",
     "ImportItem",
     "PflichtDelegation",
+    "RefundRequest",
 ]

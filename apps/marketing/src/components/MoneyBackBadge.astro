@@ -1,0 +1,129 @@
+---
+// MoneyBackBadge — 30-Tage-Geld-zurueck-Garantie als Risiko-Umkehr (Issue #91).
+//
+// Wird im Hero (unter dem CTA) und in der Pricing-Seite (an jeder Plan-Karte)
+// eingebunden. Zwei Varianten:
+//
+//   variant="inline"  — kompakter Pille-Look fuer Mini-Proof-Zeilen im Hero
+//   variant="block"   — eigenstaendiger Trust-Block fuer Pricing/Plan-Karten
+//
+// Die Garantie ist juristisch hart: Backend-Service `app/services/refund.py`
+// erlaubt den Self-Service-Antrag nur innerhalb von 30 Tagen seit Abo-Start.
+// Marketing-seitig versprechen wir deshalb nichts, was wir nicht halten.
+
+interface Props {
+  variant?: "inline" | "block";
+  ctaHref?: string;
+}
+
+const { variant = "inline", ctaHref = "/preise" } = Astro.props;
+---
+
+{variant === "inline" && (
+  <span
+    class="mb-badge mb-badge-inline"
+    aria-label="30 Tage Geld zurueck Garantie"
+  >
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path
+        d="M2 7.5 5.5 11 12 4"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <strong>30 Tage Geld zurück</strong>
+    <span class="mb-badge-suffix">— ohne Wenn und Aber</span>
+  </span>
+)}
+
+{variant === "block" && (
+  <aside
+    class="mb-badge mb-badge-block"
+    role="note"
+    aria-label="30 Tage Geld zurueck Garantie"
+  >
+    <div class="mb-badge-block-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+        <path
+          d="M7 12.5 10.5 16 17 9"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <div class="mb-badge-block-text">
+      <strong>30 Tage Geld-zurück-Garantie</strong>
+      <span>
+        Wenn QPR-2026 in den ersten 30 Tagen nicht das hält, was wir versprechen,
+        erstatten wir Ihren vollen Beitrag zurück — ohne Diskussion.
+        <a href={ctaHref} class="mb-badge-link">Bedingungen ansehen</a>.
+      </span>
+    </div>
+  </aside>
+)}
+
+<style>
+  .mb-badge {
+    color: var(--color-ampel-a, #1E8449);
+  }
+
+  .mb-badge-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: var(--color-ampel-a-bg, #E8F5EC);
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .mb-badge-inline strong {
+    font-weight: 700;
+  }
+
+  .mb-badge-inline .mb-badge-suffix {
+    color: var(--color-neutral-600, #4a5568);
+    font-weight: 400;
+  }
+
+  .mb-badge-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-ampel-a, #1E8449);
+    border-radius: 12px;
+    background: var(--color-ampel-a-bg, #E8F5EC);
+  }
+
+  .mb-badge-block-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .mb-badge-block-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-neutral-800, #1a202c);
+  }
+
+  .mb-badge-block-text strong {
+    color: var(--color-ampel-a, #1E8449);
+    font-weight: 700;
+  }
+
+  .mb-badge-link {
+    color: var(--color-petrol-700, #2C7873);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

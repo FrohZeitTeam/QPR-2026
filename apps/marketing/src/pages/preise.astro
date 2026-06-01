@@ -3,10 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PriceTable from "../components/PriceTable.astro";
 import CTABlock from "../components/CTABlock.astro";
 import SchemaOrg from "../components/SchemaOrg.astro";
+import MoneyBackBadge from "../components/MoneyBackBadge.astro";
 
 const title = "Preise — QPR-2026 für ambulante Pflege- & Betreuungsdienste | QPR-2026";
 const description =
-  "Preise für QPR-2026: kostenloser Readiness-Check + Vollzugang für 80 € netto/Monat pro Dienst. Für Träger der Multi-Zugang für 199 € netto/Monat, unbegrenzt Standorte. 24 Monate Laufzeit, 14 Tage kostenlos testen.";
+  "Preise für QPR-2026: 80 € netto/Monat mit 24 Monaten Bindung oder 199 € netto/Monat monatlich kündbar — Sie entscheiden. Für Träger der Multi-Zugang für 199 € netto/Monat, unbegrenzt Standorte. 14 Tage kostenlos testen.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/preise">
 
@@ -17,14 +18,22 @@ const description =
       <span class="section-label" style="color: #FCD34D;">Preise</span>
       <h1 style="margin-bottom: 1rem; color: #fff;">Investition, die sich vor dem 1. Juli rechnet</h1>
       <p style="font-size: 1.125rem; color: rgba(255,255,255,0.9); max-width: 54ch; margin-inline: auto; line-height: 1.7;">
-        Voller Funktionsumfang ohne Tarif-Staffelung: 80 € netto/Monat je Dienst —
-        oder als Träger der Multi-Zugang für 199 € netto/Monat mit unbegrenzt Standorten.
+        Voller Funktionsumfang ohne Tarif-Staffelung — Sie wählen die Laufzeit:
+        80 €/Monat mit 24-Monats-Bindung oder 199 €/Monat monatlich kündbar.
+        Als Träger der Multi-Zugang für 199 €/Monat mit unbegrenzt Standorten.
         14 Tage kostenlos testen, ohne Kreditkarte.
       </p>
     </div>
   </section>
 
   <PriceTable />
+
+  <!-- 30-Tage-Geld-zurueck-Garantie (Issue #91) — Risiko-Umkehr unter den Plan-Karten -->
+  <section style="padding: 1.5rem 0 0;">
+    <div class="container-narrow">
+      <MoneyBackBadge variant="block" ctaHref="/agb#refund" />
+    </div>
+  </section>
 
   <!-- FAQ Preise -->
   <section style="padding: 3rem 0 5rem; background: var(--color-neutral-100);">
@@ -34,7 +43,11 @@ const description =
         {[
           {
             q: "Was kostet QPR-2026?",
-            a: "Ein einzelner Dienst zahlt 80 € netto pro Monat — voller Funktionsumfang inklusive Readiness-Check, ohne Tarif-Staffelung und ohne Pro-Kopf-Abrechnung. Träger und Verbünde mit mehreren Standorten nutzen den Multi-Zugang für 199 € netto/Monat: ein Konto, unbegrenzt Standorte, eine Rechnung. Sie testen alles 14 Tage kostenlos (ohne Kreditkarte), bevor Sie sich entscheiden.",
+            a: "Ein einzelner Dienst hat zwei Optionen: 80 € netto pro Monat bei 24 Monaten Mindestlaufzeit (günstigster Monatspreis) ODER 199 € netto pro Monat monatlich kündbar (kein Commitment, maximale Flexibilität). Beide Varianten bieten den identischen Funktionsumfang. Träger und Verbünde mit mehreren Standorten nutzen den Multi-Zugang für 199 € netto/Monat: ein Konto, unbegrenzt Standorte, eine Rechnung. Sie testen alles 14 Tage kostenlos (ohne Kreditkarte), bevor Sie sich entscheiden.",
+          },
+          {
+            q: "Was ist der Unterschied zwischen 80 € und 199 € pro Monat?",
+            a: "Der Funktionsumfang ist identisch — es geht nur um Laufzeit vs. Flexibilität. Die 80 €/Monat gelten bei 24 Monaten Mindestlaufzeit (kalkulierbar über zwei Prüfungszyklen). Die 199 €/Monat sind monatlich kündbar — kein Vertrags-Commitment, ideal wenn Sie sich noch nicht festlegen möchten oder eine zeitlich begrenzte Lösung suchen. Beide Optionen beinhalten 14 Tage kostenlosen Test und können nicht parallel laufen — Sie entscheiden sich beim Buchen für einen Weg, können später aber wechseln (z. B. nach den ersten 24 Monaten in Flex überführen). Träger entscheiden sich für den Multi-Zugang (199 € unabhängig von der Standort-Zahl).",
           },
           {
             q: "Gibt es versteckte Kosten oder Zusatzmodule?",
@@ -42,7 +55,7 @@ const description =
           },
           {
             q: "Welche Vertragslaufzeit hat der Vollzugang?",
-            a: "Der Vollzugang läuft über 24 Monate — kalkulierbar über zwei Prüfungszyklen hinweg. Vorher überzeugen Sie sich 14 Tage kostenlos. Die Einrichtung und Buchung begleiten wir persönlich; sprechen Sie uns an unter info@froehlichdienste.de.",
+            a: "Sie wählen: 24 Monate Bindung zu 80 € netto/Monat (günstigster Monatspreis, kalkulierbar über zwei Prüfungszyklen) oder monatlich kündbar zu 199 € netto/Monat (Flex-Plan, kein Commitment). In beiden Varianten überzeugen Sie sich vorher 14 Tage kostenlos. Die Einrichtung und Buchung begleiten wir persönlich; sprechen Sie uns an unter info@froehlichdienste.de.",
           },
           {
             q: "Was ist beim Preis inklusive?",
@@ -77,7 +90,7 @@ const description =
   <CTABlock
     headline="Klarheit in 15 Minuten."
     subline="Testen Sie QPR-2026 14 Tage kostenlos — voller Funktionsumfang inklusive Readiness-Check, ohne Kreditkarte."
-    priceNote="14 Tage kostenlos testen, keine Kreditkarte. Danach 80 € netto/Monat je Dienst — oder 199 € für den Träger-Multi-Zugang (unbegrenzt Standorte)."
+    priceNote="14 Tage kostenlos testen, keine Kreditkarte. Danach 80 €/Monat (24 Monate Bindung) oder 199 €/Monat (monatlich kündbar) — Sie entscheiden. Träger-Multi 199 € (unbegrenzt Standorte)."
   />
 
   {/* Issue #72: Direkt-Buchen-CTA fuer Inhaber, die SOFORT abschliessen wollen.
@@ -90,14 +103,17 @@ const description =
       </p>
       <div style="display: inline-flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
         <a href="/konto?checkout=single" class="btn-secondary" data-checkout-cta>
-          Jetzt Vollzugang buchen (80 €) →
+          80 € · 24 Monate →
+        </a>
+        <a href="/konto?checkout=flex" class="btn-secondary" data-checkout-cta>
+          199 € · monatlich kündbar →
         </a>
         <a href="/konto?checkout=multi" class="btn-secondary" data-checkout-cta>
-          Jetzt Multi-Zugang buchen (199 €) →
+          Multi-Zugang (199 €) →
         </a>
       </div>
       <p style="font-size: 0.8125rem; color: var(--color-neutral-400); margin-top: 0.75rem;">
-        Sicherer Stripe-Checkout · Rechnung mit MwSt · Mindestlaufzeit 24 Monate
+        Sicherer Stripe-Checkout · Rechnung mit MwSt · 80 €-Plan mit 24-Monats-Bindung, Flex-Plan monatlich kündbar
       </p>
     </div>
   </section>

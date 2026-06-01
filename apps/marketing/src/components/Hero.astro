@@ -1,5 +1,6 @@
 ---
 // Hero — Petrol Refined, Dashboard-Mock, Stichtag-Countdown
+import MoneyBackBadge from "./MoneyBackBadge.astro";
 ---
 
 <section
@@ -129,6 +130,11 @@
         <span aria-hidden="true" style="color: var(--color-neutral-300);">·</span>
         <span>14 Tage ohne Kreditkarte</span>
       </p>
+
+      <!-- 30-Tage-Geld-zurueck-Garantie (Issue #91) — Risiko-Umkehr unter dem CTA -->
+      <div style="margin-top: var(--space-1);">
+        <MoneyBackBadge variant="inline" />
+      </div>
 
       <!-- Trust-Badges -->
       <div
