@@ -45,6 +45,38 @@ Stack: FastAPI + SQLAlchemy 2.0 + Alembic Backend · Next.js 14 App-Router Front
 - Bei Schema-Fehlern: Warning-Log + `atlas_repo=None` → `/health` zeigt `loaded:false`.
 - Atlas-Endpunkte antworten 503 wenn `atlas_repo=None` (nie 500).
 
+### 6. Atlas-Reifegrad-Workflow (ADR 0005)
+Jede Pflicht-YAML hat `status.atlas_reife` (required). Werte:
+
+- `entwurf` (Default) — KI-recherchiert, juristisch UNGEPRUEFT.
+  **Im Live-Cockpit AUSGEBLENDET.** Nur Admin/R&D-Endpoints sehen sie.
+- `review` — In juristischer Pruefung. Im Cockpit NUR mit Disclaimer.
+- `freigegeben` — Juristisch freigegeben, regulaer im Cockpit.
+
+**Live-Filter ist standardmaessig aktiv:**
+- `AtlasRepository.master_pflichten` → liefert nur `review`+`freigegeben`.
+- Alle Live-Endpoints (cockpit_atlas, cockpit_chat, auto_pilot, generator)
+  nutzen diese Property → kein manueller Filter notwendig.
+- Wer Entwuerfe sehen muss (R&D-Dashboard, Admin-Tabelle, Tests):
+  `repo.get_all_including_entwurf()`.
+
+**Override per Settings:**
+- `settings.atlas_reife_filter='live'` (Default) — Filter aktiv.
+- `settings.atlas_reife_filter='all'` — Filter aus, nur fuer Dev/CI/R&D.
+
+**Workflow neue Pflicht:**
+1. Atlas-Crawler erzeugt YAML mit `atlas_reife: entwurf` → kein Cockpit-Impact.
+2. Reviewer prueft, hebt auf `review` → Cockpit sichtbar mit Disclaimer.
+3. Jurist gibt frei → `freigegeben`.
+
+**R&D-Dashboard:**
+- `GET /api/admin/atlas/reife-stats` → Verteilung der Reifegrade.
+- `GET /api/admin/atlas/pflichten` → alle Master-Pflichten inkl. Entwurf.
+
+**Migration neuer Pflichten:** `python apps/backend/scripts/atlas_reife_set_default.py`
+setzt `entwurf` auf YAMLs ohne Feld und hebt kuratierte P0-IDs auf `review`.
+Niemals downgraden — `freigegeben` bleibt stabil bei Re-Runs.
+
 ## Test-Setup
 
 ```bash

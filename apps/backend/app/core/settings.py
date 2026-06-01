@@ -179,6 +179,15 @@ class Settings(BaseSettings):
     # auf und setzt User.is_admin=True fuer jede gematchte Mail.
     admin_emails: str = ""
 
+    # Atlas-Reifegrad-Filter (ADR 0005).
+    # 'live' (Default): AtlasRepository.master_pflichten liefert NUR Pflichten
+    #   mit atlas_reife in [review, freigegeben]. 'entwurf'-Pflichten sind
+    #   juristisch ungepruefte KI-Recherche und werden im Live-Cockpit
+    #   ausgeblendet — sie waeren ein Haftungsrisiko gegenueber Kunden.
+    # 'all': Override fuer R&D / Dev / Admin-Tooling — alle Pflichten inkl.
+    #   entwurf werden zurueckgeliefert. NIE im Produkt-UI verwenden.
+    atlas_reife_filter: str = "live"
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

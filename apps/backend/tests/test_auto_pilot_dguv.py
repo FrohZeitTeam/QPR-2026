@@ -422,13 +422,19 @@ def test_end_to_end_with_real_atlas(client, onboarded_org, db_session) -> None:
 
     Mindestens 1 DGUV-Aushang ist im Snapshot (siehe Atlas-Versionierung;
     Repo enthaelt z.B. dguv-v1-aushang-uvv-zugaenglich.yaml).
+
+    ADR 0005: Wir laden den Atlas mit reife_filter_mode='all', damit der Test
+    auch laeuft, solange die DGUV-Aushang-Pflichten noch atlas_reife='entwurf'
+    sind. Sobald sie auf 'review'/'freigegeben' gehoben werden, kann der
+    Mode-Override entfallen — die Test-Intention ist ohnehin der Service,
+    nicht der Reife-Filter.
     """
     from app.atlas import load_atlas
     from app.services.auto_pilot.dguv_aushaenge import (
         run_for_org, select_dguv_aushaenge,
     )
 
-    repo = load_atlas(strict=False)
+    repo = load_atlas(strict=False, reife_filter_mode="all")
     pflichten = select_dguv_aushaenge(repo)
     assert len(pflichten) >= 1
 

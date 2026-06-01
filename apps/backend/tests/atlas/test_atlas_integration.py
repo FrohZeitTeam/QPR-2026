@@ -28,7 +28,9 @@ class TestAtlasLoader:
         assert len(repo.pflichten) >= 200, f"Erwartet >=200 Pflichten, gefunden {len(repo.pflichten)}"
 
     def test_master_und_aliase_getrennt(self):
-        repo = load_atlas(strict=False)
+        # ADR 0005: master_pflichten ist live-gefiltert (review+freigegeben).
+        # Fuer den Aliase-vs.-Master-Vergleich brauchen wir den vollen Pool.
+        repo = load_atlas(strict=False, reife_filter_mode="all")
         master = repo.master_pflichten
         aliases = [p for p in repo.pflichten if p.alias_of is not None]
         assert len(master) + len(aliases) == len(repo.pflichten)
@@ -49,7 +51,9 @@ class TestAtlasLoader:
 @requires_atlas
 class TestAtlasFilterIntegration:
     def setup_method(self):
-        self.repo = load_atlas(strict=False)
+        # ADR 0005: 'all' damit Filter-Asserts ueber die Vollmenge der Pflichten
+        # laufen — der Reife-Filter ist hier nicht das Pruef-Subjekt.
+        self.repo = load_atlas(strict=False, reife_filter_mode="all")
         self.filter = AtlasFilter(self.repo)
 
     def test_nrw_gmbh_ambulant_25ma(self):
@@ -105,7 +109,9 @@ class TestAtlasFilterIntegration:
 @requires_atlas
 class TestInferenceIntegration:
     def setup_method(self):
-        self.repo = load_atlas(strict=False)
+        # ADR 0005: 'all' — Inferenz-Tests pruefen Datenqualitaet aller
+        # Pflichten, nicht nur der live-sichtbaren.
+        self.repo = load_atlas(strict=False, reife_filter_mode="all")
         self.filter = AtlasFilter(self.repo)
         self.engine = InferenceEngine()
 

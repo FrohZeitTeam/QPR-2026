@@ -44,6 +44,7 @@ from app.api.me import router as me_router
 from app.api.org import router as org_router
 from app.api.portfolio import router as portfolio_router
 from app.api.readiness import router as readiness_router
+from app.api.atlas_admin import router as atlas_admin_router
 from app.api.research_questions import router as research_questions_router
 from app.api.seal import router as seal_router
 from app.api.updates import router as updates_router
@@ -216,6 +217,7 @@ app.include_router(org_router)
 app.include_router(portfolio_router)
 app.include_router(readiness_router)
 app.include_router(research_questions_router)
+app.include_router(atlas_admin_router)
 app.include_router(seal_router)
 app.include_router(branding_router)
 app.include_router(updates_router)
@@ -259,7 +261,10 @@ def health(response: Response) -> dict:
             "loaded": True,
             "version": repo.version,
             "pflichten_count": len(repo.pflichten),
-            "master_pflichten": len(repo.master_pflichten),
+            "master_pflichten": len(repo.master_pflichten),  # ADR 0005: live-gefiltert
+            "master_pflichten_inkl_entwurf": len(repo.get_all_including_entwurf()),
+            "reife_filter_mode": repo.reife_filter_mode,
+            "reife_stats": repo.reife_stats(),
             "snapshot_date": repo.version_meta.get("date", "unknown"),
             "schema_version": repo.version_meta.get("schema_version", "unknown"),
         }

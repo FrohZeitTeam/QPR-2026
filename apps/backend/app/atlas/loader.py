@@ -21,6 +21,27 @@ DEFAULT_ATLAS_PATH = Path(os.environ.get(
     str(Path(__file__).resolve().parent.parent.parent / "atlas"),
 ))
 
+# Reifegrade die im Live-Cockpit sichtbar sein duerfen (ADR 0005).
+# 'entwurf' = KI-recherchiert, juristisch UNGEPRUEFT — bleibt unsichtbar.
+LIVE_REIFEGRADE: frozenset[str] = frozenset({"review", "freigegeben"})
+
+
+def _reife_of(p: Pflicht) -> str:
+    """Liest atlas_reife aus dem (verschachtelten) status-Block der Pflicht.
+
+    Pflicht.model_config erlaubt extra="allow" und die Schema-Datei legt
+    status.atlas_reife als verschachteltes Feld ab — die Pflicht selbst hat
+    aber kein Pydantic-Feld dafuer. Wir lesen pragmatisch aus dem extra-
+    Block, mit Fallback 'entwurf'. So funktioniert der Filter auch bei
+    aelteren YAMLs ohne Feld."""
+    extra = getattr(p, "__pydantic_extra__", None) or {}
+    status_block = extra.get("status") if isinstance(extra, dict) else None
+    if isinstance(status_block, dict):
+        val = status_block.get("atlas_reife")
+        if isinstance(val, str):
+            return val
+    return "entwurf"
+
 
 class AtlasRepository:
     """In-Memory-Repository aller Atlas-Pflichten + Profil-Vocabulary."""
@@ -35,6 +56,10 @@ class AtlasRepository:
         # Pflicht-YAMLs kennen ihr Tier NICHT, das ist eine Workshop-/Roadmap-
         # Klassifikation, die wir hier zusammenführen.
         self.tier_by_pflicht_id: dict[str, str] = {}
+        # ADR 0005: Reife-Filter-Modus. 'live' (Default) blendet 'entwurf' aus,
+        # 'all' liefert alle Pflichten (Admin-/R&D-Override). Wird vom Loader
+        # aus settings.atlas_reife_filter gesetzt.
+        self.reife_filter_mode: str = "live"
 
     @property
     def pflichten(self) -> list[Pflicht]:
@@ -42,8 +67,48 @@ class AtlasRepository:
 
     @property
     def master_pflichten(self) -> list[Pflicht]:
-        """Alle Pflichten, die KEIN Alias sind (für UI-Anzeige)."""
+        """Live-gefilterte Pflichten fuer UI / Cockpit / Inferenz-Engine.
+
+        ADR 0005: liefert nur Pflichten mit ``atlas_reife in {review,
+        freigegeben}`` UND ohne ``alias_of`` (Aliase werden im UI nicht
+        gerendert). Wer Entwurfs-Pflichten sehen will (R&D-Dashboard, Admin-
+        Stats, Tests), muss ``get_all_including_entwurf()`` aufrufen.
+
+        Override fuer ganze Prozesse via Settings: ``atlas_reife_filter='all'``
+        setzt ``reife_filter_mode='all'`` und schaltet den Filter komplett ab —
+        nur in Dev/R&D verwenden, NIE im Produkt-UI."""
+        if self.reife_filter_mode == "all":
+            return [p for p in self.pflichten if p.alias_of is None]
+        return [
+            p for p in self.pflichten
+            if p.alias_of is None and _reife_of(p) in LIVE_REIFEGRADE
+        ]
+
+    def get_all_including_entwurf(self) -> list[Pflicht]:
+        """Alle Master-Pflichten OHNE Reife-Filter — fuer Admin/R&D.
+
+        Aliase (alias_of != None) werden weiterhin ausgeblendet, weil sie nur
+        Duplikat-Marker sind und in keiner UI-Liste auftauchen sollen.
+        Verwende diese Methode ausschliesslich in Admin-Endpoints,
+        R&D-Statistiken und Migrations-Scripten. NIEMALS aus User-facing
+        Endpoints (Cockpit, Chat, Generator)."""
         return [p for p in self.pflichten if p.alias_of is None]
+
+    def reife_stats(self) -> dict[str, int]:
+        """Liefert Verteilung der Reifegrade ueber alle Master-Pflichten.
+
+        Keys: 'entwurf', 'review', 'freigegeben', 'gesamt'. Genutzt vom
+        R&D-Dashboard und vom /api/admin/atlas/reife-stats-Endpoint, um
+        sichtbar zu machen, wie viel des Atlas noch ungepruefter Entwurf
+        ist."""
+        out = {"entwurf": 0, "review": 0, "freigegeben": 0}
+        masters = self.get_all_including_entwurf()
+        for p in masters:
+            r = _reife_of(p)
+            if r in out:
+                out[r] += 1
+        out["gesamt"] = len(masters)
+        return out
 
     def get(self, pflicht_id: str) -> Pflicht | None:
         return self.pflichten_by_id.get(pflicht_id)
@@ -58,12 +123,20 @@ class AtlasRepository:
         return self.tier_by_pflicht_id.get(pflicht_id)
 
 
-def load_atlas(atlas_path: Path | None = None, strict: bool = True) -> AtlasRepository:
+def load_atlas(
+    atlas_path: Path | None = None,
+    strict: bool = True,
+    reife_filter_mode: str | None = None,
+) -> AtlasRepository:
     """Lädt den Atlas (Pflichten + Vocabulary + Version-Pin).
 
     Args:
         atlas_path: Pfad zum qm-research-Mount (Default: ATLAS_PATH env var).
         strict: Wenn True, hartes Failen bei Schema-Verstößen.
+        reife_filter_mode: 'live' (Default — nur review+freigegeben sichtbar)
+            oder 'all' (Override fuer R&D/Admin). Bei None wird
+            settings.atlas_reife_filter gezogen — lazy Import um zirkulaere
+            Importe in den Tests zu vermeiden.
 
     Raises:
         FileNotFoundError: Atlas nicht gefunden.
@@ -77,6 +150,13 @@ def load_atlas(atlas_path: Path | None = None, strict: bool = True) -> AtlasRepo
         )
 
     repo = AtlasRepository(p)
+    if reife_filter_mode is None:
+        try:
+            from app.core.settings import settings as _settings
+            reife_filter_mode = _settings.atlas_reife_filter
+        except Exception:
+            reife_filter_mode = "live"
+    repo.reife_filter_mode = reife_filter_mode if reife_filter_mode in ("live", "all") else "live"
 
     # Schema
     schema_path = p / "pflichten" / "_schema.json"

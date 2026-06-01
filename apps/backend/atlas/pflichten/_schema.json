@@ -286,15 +286,16 @@
     "status": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["vorlage_vorhanden", "in_produkt"],
+      "required": ["vorlage_vorhanden", "in_produkt", "atlas_reife"],
       "properties": {
         "vorlage_vorhanden": { "type": "boolean", "description": "Gibt es im QM-Cockpit eine vorgefertigte Vorlage für den Nachweis?" },
         "in_produkt": { "type": "boolean", "description": "Wird die Pflicht im Produkt-UI angezeigt?" },
         "ki_pruefung_implementiert": { "type": "boolean", "description": "KI-gestützte Erfüllungsprüfung vorhanden?" },
         "atlas_reife": {
           "type": "string",
-          "enum": ["entwurf", "review", "freigegeben", "ueberarbeitung"],
-          "description": "Reife im Atlas — nur 'freigegeben' fließt in Produkt-Releases."
+          "enum": ["entwurf", "review", "freigegeben"],
+          "default": "entwurf",
+          "description": "Reifegrad-Workflow (ADR 0005): 'entwurf' = KI-recherchiert, juristisch UNGEPRUEFT — wird im Live-Cockpit AUSGEBLENDET. 'review' = in juristischer Pruefung, im Cockpit NUR mit Disclaimer. 'freigegeben' = juristisch freigegeben, regulaer im Cockpit. Live-Filter (AtlasRepository.master_pflichten) liefert standardmaessig nur review+freigegeben."
         }
       }
     },

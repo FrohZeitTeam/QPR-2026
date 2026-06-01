@@ -96,6 +96,10 @@ def main() -> int:
 
     error_count = 0
     file_count = 0
+    # ADR 0005: Reifegrad-Verteilung zaehlen — fuer R&D-Dashboard und
+    # CI-Sichtbarkeit ("wie viele Pflichten sind noch entwurf?").
+    reife_counts: dict[str, int] = {"entwurf": 0, "review": 0, "freigegeben": 0}
+    reife_missing = 0
 
     for yaml_file in yaml_files:
         file_count += 1
@@ -123,7 +127,23 @@ def main() -> int:
                 path = "/".join(str(p) for p in err.absolute_path) or "<root>"
                 print(f"::error file={yaml_file}::{rel} :: {path}: {err.message}")
 
+        # Reife-Statistik (auch bei Schema-Verletzungen weiterzaehlen — wir
+        # brauchen das fuer das R&D-Dashboard unabhaengig vom Pass/Fail).
+        status_block = data.get("status") if isinstance(data, dict) else None
+        reife = status_block.get("atlas_reife") if isinstance(status_block, dict) else None
+        if reife in reife_counts:
+            reife_counts[reife] += 1
+        else:
+            reife_missing += 1
+
     print(f"\nAtlas-Schema-Validate: {file_count} Datei(en) geprueft, {error_count} Verletzung(en).")
+    print(
+        "Reifegrad-Verteilung (ADR 0005): "
+        f"entwurf={reife_counts['entwurf']}, "
+        f"review={reife_counts['review']}, "
+        f"freigegeben={reife_counts['freigegeben']}, "
+        f"missing={reife_missing}"
+    )
     if error_count:
         print("FEHLGESCHLAGEN — Schema-Verletzungen blockieren CI (Issue #293).", file=sys.stderr)
         return 1
