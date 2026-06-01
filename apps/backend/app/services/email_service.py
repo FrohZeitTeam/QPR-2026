@@ -198,22 +198,72 @@ _CATEGORY_ICONS: dict[str, str] = {
     "haeufung": "📈",
 }
 
+# Mapping Kategorie → Frontend-Pfad. Wenn die Row im extra-Dict eine passende
+# Detail-ID liefert (siehe _row_deeplink), wird daraus ein vollqualifizierter
+# Deep-Link gebaut; ansonsten fällt es auf den Listen-Pfad zurück.
+_CATEGORY_PATHS: dict[str, str] = {
+    "dokument": "/dokumente",
+    "massnahme": "/ereignisse",
+    "fortbildung": "/mitarbeiter",
+    "ereignis": "/ereignisse",
+    "eskalation": "/ereignisse",
+    "haeufung": "/ereignisse",
+}
+
+
+def _row_deeplink(category: str, extra: dict, base_url: str) -> str:
+    """Baut einen vollqualifizierten Deep-Link zum passenden Detail-Eintrag.
+
+    Erwartet base_url ohne trailing slash (z. B. https://qpr.froehlichdienste.de).
+    Fällt auf die Listen-Seite zurück, wenn keine spezifische ID vorhanden ist.
+    """
+    path = _CATEGORY_PATHS.get(category, "/dashboard")
+    # category-spezifische ID aus extra ziehen (siehe digest_service.DigestRow.extra)
+    detail_id: int | str | None = None
+    if category == "fortbildung":
+        detail_id = extra.get("staff_id")
+    elif category == "massnahme":
+        # extra entstammt cockpit_service.today_overview → 'event_id' verlinkt das Ereignis
+        detail_id = extra.get("event_id") or extra.get("id")
+    elif category == "dokument":
+        detail_id = extra.get("document_id") or extra.get("id")
+    elif category in ("ereignis", "eskalation", "haeufung"):
+        detail_id = extra.get("event_id") or extra.get("id")
+    suffix = f"/{detail_id}" if detail_id not in (None, "") else ""
+    return f"{base_url}{path}{suffix}"
+
 
 def _digest_rows_html(rows: list[dict], base_url: str = "") -> str:
-    """Baut eine HTML-Zeilenliste aus den Digest-Rows."""
+    """Baut eine HTML-Zeilenliste aus den Digest-Rows.
+
+    Wenn ``base_url`` gesetzt ist, wird jeder Eintrag zu einem klickbaren
+    Deep-Link in die Web-App (Fix für Issue #294: ``base_url`` wurde zuvor
+    durchgereicht aber nie verwendet → broken / nicht-existente Links).
+    """
     if not rows:
         return (
             "<p style='color:#2e7d32;font-weight:600'>✅ Alles grün — "
             "keine Handlungsbedarfe diese Woche.</p>"
         )
-    items = "".join(
-        f"<li style='padding:6px 0;border-bottom:1px solid #f0f0f0'>"
-        f"{_CATEGORY_ICONS.get(r.get('category',''), '•')} "
-        f"<span style='font-size:13px;color:#333'>{r.get('text','')}</span>"
-        f"</li>"
-        for r in rows
-    )
-    return f"<ul style='list-style:none;padding:0;margin:0'>{items}</ul>"
+    base = (base_url or "").rstrip("/")
+    parts: list[str] = []
+    for r in rows:
+        category = r.get("category", "")
+        icon = _CATEGORY_ICONS.get(category, "•")
+        text = r.get("text", "")
+        if base:
+            href = _row_deeplink(category, r.get("extra") or {}, base)
+            content = (
+                f"<a href='{href}' style='color:#1a5276;text-decoration:none'>{text}</a>"
+            )
+        else:
+            content = text
+        parts.append(
+            f"<li style='padding:6px 0;border-bottom:1px solid #f0f0f0'>"
+            f"{icon} <span style='font-size:13px;color:#333'>{content}</span>"
+            f"</li>"
+        )
+    return f"<ul style='list-style:none;padding:0;margin:0'>{''.join(parts)}</ul>"
 
 
 def _digest_footer(unsubscribe_url: str, kind: str) -> str:
