@@ -95,29 +95,43 @@ function HistoryCard({
   assessment: AssessmentListItem;
   onClick: () => void;
 }) {
+  // Issue #107: Karte darf NICHT als „Fortsetzen"-CTA wirken — abgeschlossene
+  // Checks sind read-only. Optisch gedämpfter Look + Tooltip auf der ganzen Karte.
+  const isAbgeschlossen = assessment.status === "completed";
+  const readOnlyTitle = isAbgeschlossen
+    ? "Abgeschlossener Check — nur zum Ansehen (read-only). Für Änderungen bitte einen neuen Check starten."
+    : "Archivierter Check — nur zum Ansehen (read-only).";
   return (
     <button
       type="button"
       onClick={onClick}
-      className="w-full text-left bg-white border border-gray-200 rounded-lg p-4 hover:border-petrol-300 hover:shadow-sm transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-1"
+      title={readOnlyTitle}
+      aria-label={`${assessment.title ?? `Readiness-Check ${assessment.pruefjahr}`} — ${readOnlyTitle}`}
+      className="w-full text-left bg-gray-50 border border-gray-200 rounded-lg p-4 hover:border-petrol-300 hover:bg-white hover:shadow-sm transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-1"
     >
       <div className="flex items-center gap-4">
         {/* Schloss: abgeschlossene/archivierte Checks sind nur ansehbar (read-only) */}
-        <span className="grid h-9 w-9 flex-none place-items-center rounded-lg bg-gray-100 text-gray-400">
+        <span
+          className="grid h-9 w-9 flex-none place-items-center rounded-lg bg-gray-200 text-gray-500"
+          title={readOnlyTitle}
+        >
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 11v3m-6-3a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2v-6zm2-2V7a4 4 0 118 0v2" />
           </svg>
         </span>
         <div className="flex-1 min-w-0">
-          <p className="truncate text-sm font-semibold text-gray-800 group-hover:text-petrol-700">
+          <p className="truncate text-sm font-semibold text-gray-700 group-hover:text-petrol-700">
             {assessment.title ?? `Readiness-Check ${assessment.pruefjahr}`}
           </p>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            <Badge tone={assessment.status === "completed" ? "green" : "gray"}>
+            <Badge tone={isAbgeschlossen ? "green" : "gray"}>
               {statusLabel(assessment.status)}
             </Badge>
             <Badge tone="gray">Prüfjahr {assessment.pruefjahr}</Badge>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700">
+            <span
+              className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-amber-200"
+              title={readOnlyTitle}
+            >
               <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 11v3m-6-3a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2v-6zm2-2V7a4 4 0 118 0v2" />
               </svg>
@@ -130,11 +144,16 @@ function HistoryCard({
             </span>
           </div>
         </div>
-        <span className="flex shrink-0 items-center gap-1 text-sm font-medium text-petrol-700">
-          Ansehen
+        {/* Bewusst KEIN CTA-Look (keine Primärfarbe, kein „weiter"-Pfeil): „Ansehen" statt „Fortsetzen". */}
+        <span
+          className="flex shrink-0 items-center gap-1 text-sm font-medium text-gray-500 group-hover:text-petrol-700"
+          title={readOnlyTitle}
+        >
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
           </svg>
+          Ansehen
         </span>
       </div>
     </button>
@@ -328,9 +347,24 @@ export default function ReadinessPage() {
         {/* ── History (alle Checks) ─────────────────────────────────────────── */}
         {!loading && historyAssessments.length > 0 && (
           <section aria-labelledby="history-heading" className="space-y-3">
-            <h2 id="history-heading" className="text-sm font-semibold text-gray-500 uppercase tracking-wide">
-              Alle Checks
-            </h2>
+            <div className="flex items-center gap-2">
+              <h2
+                id="history-heading"
+                className="text-sm font-semibold text-gray-500 uppercase tracking-wide"
+                title="Abgeschlossene und archivierte Checks — nur zum Ansehen (read-only)."
+              >
+                Alle Checks
+              </h2>
+              <span
+                className="inline-flex items-center gap-1 rounded-md bg-gray-100 px-1.5 py-0.5 text-[11px] font-medium text-gray-500"
+                title="Diese Karten sind read-only. Zum Bearbeiten einen neuen Check starten."
+              >
+                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 11v3m-6-3a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2v-6zm2-2V7a4 4 0 118 0v2" />
+                </svg>
+                read-only
+              </span>
+            </div>
             <div className="space-y-2">
               {historyAssessments.map((a) => (
                 <HistoryCard
