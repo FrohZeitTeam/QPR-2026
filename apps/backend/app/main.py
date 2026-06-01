@@ -1,8 +1,9 @@
 import os
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy import text
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
@@ -177,7 +178,30 @@ def root() -> dict:
 
 
 @app.get("/health")
-def health() -> dict:
+def health(response: Response) -> dict:
+    """Strenger Healthcheck (Issue: 7h-Restart-Loop blieb unbemerkt).
+
+    Prüft aktiv DB-Connectivity UND Atlas-Geladen-Status. Liefert HTTP 503,
+    wenn eines der beiden fehlt — Docker-Healthcheck und externe Uptime-
+    Monitore können daran automatisch erkennen, dass der Container kaputt
+    ist. Vorher gab dieselbe Route immer 200 zurück, solange der Prozess
+    irgendwie lief — Crash-Loops blieben dadurch lokal.
+    """
+    # 1) DB-Roundtrip — billig, aber catcht Connection-Pool/DSN-/Migrationen-
+    # Probleme zuverlässig.
+    db_ok = False
+    db_error: str | None = None
+    try:
+        from app.db.session import SessionLocal
+
+        with SessionLocal() as db:
+            db.execute(text("SELECT 1"))
+        db_ok = True
+    except Exception as exc:  # noqa: BLE001
+        db_error = type(exc).__name__
+
+    # 2) Atlas — wird beim Startup geladen. Ohne ihn ist die App funktional
+    # leer; sichtbar machen statt verstecken.
     atlas_info: dict = {"loaded": False}
     repo = getattr(app.state, "atlas_repo", None)
     if repo is not None:
@@ -189,7 +213,18 @@ def health() -> dict:
             "snapshot_date": repo.version_meta.get("date", "unknown"),
             "schema_version": repo.version_meta.get("schema_version", "unknown"),
         }
-    return {"status": "ok", "version": "0.1.0", "atlas": atlas_info}
+
+    healthy = db_ok and atlas_info["loaded"]
+    if not healthy:
+        response.status_code = 503
+
+    payload: dict = {
+        "status": "ok" if healthy else "degraded",
+        "version": "0.1.0",
+        "db": {"ok": db_ok, **({"error": db_error} if db_error else {})},
+        "atlas": atlas_info,
+    }
+    return payload
 
 
 @app.on_event("startup")

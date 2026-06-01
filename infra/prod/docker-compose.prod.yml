@@ -52,7 +52,13 @@ services:
       dockerfile: Dockerfile
     image: qpr-prod/backend:latest
     container_name: qpr_backend_prod
-    restart: unless-stopped
+    # Bewusst NICHT "unless-stopped": Bei einem kaputten Build/Migration restartet
+    # Docker sonst stundenlang still im Hintergrund (siehe 7h-Lapsus). Mit
+    # "on-failure:5" gibt Docker nach 5 erfolglosen Restarts auf und lässt den
+    # Container STOPPED. Folge: Reverse-Proxy liefert 502/503 nach außen, der
+    # Marketing-Healthcheck in Uptime-Kuma schlägt sofort an, und der Defekt wird
+    # für einen Menschen sichtbar — statt im Kreis zu rotieren.
+    restart: on-failure:5
     env_file:
       - .env
     environment:
@@ -76,6 +82,11 @@ services:
       # Nur lokal — der Host-Reverse-Proxy leitet /api,/auth,/health hierher.
       - "127.0.0.1:${QPR_BACKEND_PORT:-8090}:8000"
     healthcheck:
+      # /health prüft jetzt DB-Connection + Atlas-Geladen und liefert 503,
+      # wenn etwas fehlt (siehe app/main.py::health). Damit erkennt der
+      # Docker-Healthcheck nicht nur "Prozess lebt", sondern "Backend
+      # tatsächlich funktional". --fail-with-body würde auch in den Logs
+      # erscheinen — wir bleiben aber bei -f, um die Logs nicht zu fluten.
       test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health || exit 1"]
       interval: 30s
       timeout: 5s
