@@ -1,34 +1,51 @@
 "use client";
 
 /**
- * MappenEditor — Editor fuer eigene Mappen-Abschnitte / Trennblaetter (Issue #270).
+ * MappenEditor — Editor fuer Mappen-Items + Custom-Sections (Issues #269/#270/#271).
  *
- * Hintergrund
- * -----------
- * Die Pruefungsmappe besteht aus zwei Item-Typen:
- *   1. `standard` — atlas-gebundene Items (kommen aus der Pflichten-Sammlung,
- *      werden hier nur readonly angezeigt; nicht loeschbar, nicht inline editierbar).
- *   2. `custom-section` — eigene Trennblaetter mit Titel + Beschreibung, vom
- *      Trager frei anlegbar/editierbar/loeschbar.
- *
- * Dieser Editor zeigt die Liste der Items der aktiven Org, erlaubt am Ende der
- * Liste das Anlegen einer neuen Custom-Section (Inline-Formular) und bietet
- * fuer jedes Custom-Item ein Inline-Edit (Titel + Beschreibung) plus Loeschen.
+ * Funktionsumfang
+ * ---------------
+ *  1. Liste aller Mappen-Items (standard + custom) der aktiven Org.
+ *  2. Drag&Drop-Reorder via @dnd-kit/sortable. Optimistic update +
+ *     Rollback bei API-Fehler. Triggert nach Erfolg `window`-Event
+ *     `mappe:reorder`, der den Live-PDF-Iframe rechts neu laedt.
+ *  3. Custom-Sections: anlegen, inline editieren, loeschen.
+ *  4. Pin/Hide pro Item (LocalStorage, Org-Prefix). Versteckte Items
+ *     werden ausgefiltert; ein Banner gibt sie wieder frei.
  *
  * Backend
  * -------
- * - GET    /api/mappe/items                       — komplette Liste (standard + custom)
- * - POST   /api/mappe/custom-section              — neuer Custom-Abschnitt
- * - PUT    /api/mappe/custom-section/{id}         — Titel + Beschreibung aendern
- * - DELETE /api/mappe/custom-section/{id}         — Loeschen
+ *  - GET    /api/mappe/items                       — komplette Liste
+ *  - POST   /api/mappe/items/reorder               — Reorder per ID-Liste
+ *  - POST   /api/mappe/custom-section              — neuer Custom-Abschnitt
+ *  - PUT    /api/mappe/custom-section/{id}         — Titel + Beschreibung
+ *  - DELETE /api/mappe/custom-section/{id}         — Loeschen
  *
- * Tenant-Isolation laeuft am Backend ueber `ctx.org_id` (Cookie-Session);
- * Frontend muss keine org_id mitschicken.
+ * Tenant-Isolation laeuft am Backend ueber `ctx.org_id`; LocalStorage-Keys
+ * tragen die aktive Org-ID im Suffix (siehe `orgKey`).
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { apiFetch, ApiRequestError } from "@/lib/api";
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+
+import { apiFetch, ApiRequestError, getActiveOrgId } from "@/lib/api";
 import { Alert, Button, Card, Input, Spinner, Textarea } from "@/components/ui";
 
 // ─── Typen ──────────────────────────────────────────────────────────────────
@@ -37,12 +54,9 @@ type SectionTyp = "standard" | "custom-section";
 
 interface MappeItem {
   id: number;
-  // Generische Felder (atlas-gebundene Items nutzen title/content_html;
-  // custom-section spiegelt zusaetzlich custom_titel/custom_beschreibung).
   title: string;
   content_html: string;
   order_index: number;
-  // Felder die nur fuer custom-section gesetzt sind.
   section_typ?: SectionTyp;
   custom_titel?: string | null;
   custom_beschreibung?: string | null;
@@ -63,21 +77,199 @@ function friendlyError(err: unknown): string {
 }
 
 function isCustom(item: MappeItem): boolean {
-  // Items aus dem mappe_items-Pool ohne explizites section_typ-Feld (alte
-  // Liste-Endpoints liefern es ggf. nicht zurueck) gelten konservativ als
-  // standard — Edit/Delete bleiben dann aus.
   return item.section_typ === "custom-section";
+}
+
+function orgKey(suffix: string): string {
+  const id = getActiveOrgId() ?? "global";
+  return `mappe_${suffix}_${id}`;
+}
+
+function readNumberSet(key: string): Set<number> {
+  if (typeof window === "undefined") return new Set();
+  const raw = window.localStorage.getItem(key);
+  if (!raw) return new Set();
+  try {
+    const arr = JSON.parse(raw) as unknown;
+    if (Array.isArray(arr)) {
+      return new Set(arr.filter((x): x is number => typeof x === "number"));
+    }
+  } catch {
+    // ignore corrupt JSON
+  }
+  return new Set();
+}
+
+function writeNumberSet(key: string, value: Set<number>): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(key, JSON.stringify(Array.from(value).sort((a, b) => a - b)));
+}
+
+function notifyReorder(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent("mappe:reorder"));
+}
+
+// ─── Sortable Wrapper ───────────────────────────────────────────────────────
+
+interface SortableItemProps {
+  id: number;
+  children: (handleProps: {
+    attributes: ReturnType<typeof useSortable>["attributes"];
+    listeners: ReturnType<typeof useSortable>["listeners"];
+    isDragging: boolean;
+  }) => React.ReactNode;
+}
+
+function SortableItem({ id, children }: SortableItemProps) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id });
+
+  const style: React.CSSProperties = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.6 : 1,
+  };
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      {children({ attributes, listeners, isDragging })}
+    </div>
+  );
+}
+
+// ─── DragHandle ─────────────────────────────────────────────────────────────
+
+function DragHandle(props: {
+  attributes: ReturnType<typeof useSortable>["attributes"];
+  listeners: ReturnType<typeof useSortable>["listeners"];
+}) {
+  return (
+    <button
+      type="button"
+      aria-label="Ziehen zum Sortieren"
+      title="Ziehen zum Sortieren"
+      style={{
+        cursor: "grab",
+        padding: "0.25rem 0.5rem",
+        background: "transparent",
+        border: "1px solid transparent",
+        color: "#666",
+        fontSize: "1.1rem",
+        lineHeight: 1,
+      }}
+      {...props.attributes}
+      {...props.listeners}
+    >
+      ⠿
+    </button>
+  );
+}
+
+// ─── ItemHeader (Pin/Hide-Toggles + Drag-Handle) ────────────────────────────
+
+interface ItemHeaderProps {
+  item: MappeItem;
+  pinned: boolean;
+  onTogglePin: (id: number) => void;
+  onHide: (id: number) => void;
+  dragAttributes: ReturnType<typeof useSortable>["attributes"];
+  dragListeners: ReturnType<typeof useSortable>["listeners"];
+  rightSlot?: React.ReactNode;
+}
+
+function ItemHeader({
+  item,
+  pinned,
+  onTogglePin,
+  onHide,
+  dragAttributes,
+  dragListeners,
+  rightSlot,
+}: ItemHeaderProps) {
+  const title = item.custom_titel ?? item.title;
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "0.5rem",
+        justifyContent: "space-between",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: "0.25rem", minWidth: 0 }}>
+        <DragHandle attributes={dragAttributes} listeners={dragListeners} />
+        <h3 style={{ margin: 0, fontSize: "1rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          {title}
+        </h3>
+        {pinned && (
+          <span title="Angeheftet" style={{ fontSize: "0.75rem", color: "#b45309" }}>
+            (angeheftet)
+          </span>
+        )}
+      </div>
+      <div style={{ display: "flex", gap: "0.25rem", alignItems: "center" }}>
+        <button
+          type="button"
+          onClick={() => onTogglePin(item.id)}
+          title={pinned ? "Pin entfernen" : "Anheften"}
+          aria-label={pinned ? "Pin entfernen" : "Anheften"}
+          style={{
+            background: "transparent",
+            border: "1px solid #d4d4d8",
+            borderRadius: 4,
+            padding: "0.15rem 0.4rem",
+            fontSize: "0.85rem",
+            cursor: "pointer",
+          }}
+        >
+          {pinned ? "★" : "☆"}
+        </button>
+        <button
+          type="button"
+          onClick={() => onHide(item.id)}
+          title="Ausblenden"
+          aria-label="Ausblenden"
+          style={{
+            background: "transparent",
+            border: "1px solid #d4d4d8",
+            borderRadius: 4,
+            padding: "0.15rem 0.4rem",
+            fontSize: "0.85rem",
+            cursor: "pointer",
+          }}
+        >
+          🙈
+        </button>
+        {rightSlot}
+      </div>
+    </div>
+  );
 }
 
 // ─── CustomSectionBlock — Einzelne Custom-Section mit Inline-Edit ───────────
 
 interface CustomSectionBlockProps {
   item: MappeItem;
+  pinned: boolean;
+  onTogglePin: (id: number) => void;
+  onHide: (id: number) => void;
   onSaved: (updated: MappeItem) => void;
   onDeleted: (id: number) => void;
+  dragAttributes: ReturnType<typeof useSortable>["attributes"];
+  dragListeners: ReturnType<typeof useSortable>["listeners"];
 }
 
-function CustomSectionBlock({ item, onSaved, onDeleted }: CustomSectionBlockProps) {
+function CustomSectionBlock({
+  item,
+  pinned,
+  onTogglePin,
+  onHide,
+  onSaved,
+  onDeleted,
+  dragAttributes,
+  dragListeners,
+}: CustomSectionBlockProps) {
   const [editing, setEditing] = useState(false);
   const [titel, setTitel] = useState(item.custom_titel ?? item.title);
   const [beschreibung, setBeschreibung] = useState(
@@ -113,6 +305,7 @@ function CustomSectionBlock({ item, onSaved, onDeleted }: CustomSectionBlockProp
       );
       onSaved(updated);
       setEditing(false);
+      notifyReorder();
     } catch (err) {
       setError(friendlyError(err));
     } finally {
@@ -127,6 +320,7 @@ function CustomSectionBlock({ item, onSaved, onDeleted }: CustomSectionBlockProp
     try {
       await apiFetch(`/api/mappe/custom-section/${item.id}`, { method: "DELETE" });
       onDeleted(item.id);
+      notifyReorder();
     } catch (err) {
       setError(friendlyError(err));
       setSaving(false);
@@ -136,37 +330,43 @@ function CustomSectionBlock({ item, onSaved, onDeleted }: CustomSectionBlockProp
   return (
     <Card>
       <div style={{ padding: "1rem" }}>
-        {!editing ? (
-          <>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-              <h3 style={{ margin: 0 }}>{item.custom_titel ?? item.title}</h3>
-              <div style={{ display: "flex", gap: "0.5rem" }}>
+        <ItemHeader
+          item={item}
+          pinned={pinned}
+          onTogglePin={onTogglePin}
+          onHide={onHide}
+          dragAttributes={dragAttributes}
+          dragListeners={dragListeners}
+          rightSlot={
+            !editing ? (
+              <>
                 <Button variant="secondary" onClick={() => setEditing(true)} disabled={saving}>
                   Bearbeiten
                 </Button>
                 <Button variant="danger" onClick={remove} disabled={saving}>
                   Loeschen
                 </Button>
-              </div>
-            </div>
-            {(item.custom_beschreibung ?? item.content_html) ? (
-              <div
-                style={{ marginTop: "0.5rem" }}
-                // Beschreibung wird server-seitig durch sanitize_template_html
-                // gefiltert (Allowlist) — kein zusaetzlicher Client-Sanitizer
-                // noetig.
-                dangerouslySetInnerHTML={{
-                  __html: item.custom_beschreibung ?? item.content_html ?? "",
-                }}
-              />
-            ) : (
-              <p style={{ color: "var(--muted, #666)", marginTop: "0.5rem" }}>
-                Keine Beschreibung hinterlegt.
-              </p>
-            )}
-          </>
+              </>
+            ) : null
+          }
+        />
+        {!editing ? (
+          (item.custom_beschreibung ?? item.content_html) ? (
+            <div
+              style={{ marginTop: "0.5rem" }}
+              // Beschreibung wird server-seitig durch sanitize_template_html
+              // gefiltert (Allowlist) — kein zusaetzlicher Client-Sanitizer noetig.
+              dangerouslySetInnerHTML={{
+                __html: item.custom_beschreibung ?? item.content_html ?? "",
+              }}
+            />
+          ) : (
+            <p style={{ color: "var(--muted, #666)", marginTop: "0.5rem" }}>
+              Keine Beschreibung hinterlegt.
+            </p>
+          )
         ) : (
-          <>
+          <div style={{ marginTop: "0.5rem" }}>
             <Input
               label="Titel"
               value={titel}
@@ -190,7 +390,7 @@ function CustomSectionBlock({ item, onSaved, onDeleted }: CustomSectionBlockProp
                 Abbrechen
               </Button>
             </div>
-          </>
+          </div>
         )}
       </div>
     </Card>
@@ -199,11 +399,34 @@ function CustomSectionBlock({ item, onSaved, onDeleted }: CustomSectionBlockProp
 
 // ─── StandardItemBlock — Readonly-Anzeige fuer atlas-gebundene Items ────────
 
-function StandardItemBlock({ item }: { item: MappeItem }) {
+interface StandardItemBlockProps {
+  item: MappeItem;
+  pinned: boolean;
+  onTogglePin: (id: number) => void;
+  onHide: (id: number) => void;
+  dragAttributes: ReturnType<typeof useSortable>["attributes"];
+  dragListeners: ReturnType<typeof useSortable>["listeners"];
+}
+
+function StandardItemBlock({
+  item,
+  pinned,
+  onTogglePin,
+  onHide,
+  dragAttributes,
+  dragListeners,
+}: StandardItemBlockProps) {
   return (
     <Card>
       <div style={{ padding: "1rem" }}>
-        <h3 style={{ margin: 0 }}>{item.title}</h3>
+        <ItemHeader
+          item={item}
+          pinned={pinned}
+          onTogglePin={onTogglePin}
+          onHide={onHide}
+          dragAttributes={dragAttributes}
+          dragListeners={dragListeners}
+        />
         <p style={{ color: "var(--muted, #666)", marginTop: "0.5rem", fontSize: "0.85rem" }}>
           Atlas-gebunden — Bearbeitung erfolgt im Atlas-Modul.
         </p>
@@ -242,6 +465,7 @@ function NewCustomSectionForm({ onCreated }: { onCreated: (created: MappeItem) =
       });
       onCreated(created);
       reset();
+      notifyReorder();
     } catch (err) {
       setError(friendlyError(err));
     } finally {
@@ -299,6 +523,21 @@ function NewCustomSectionForm({ onCreated }: { onCreated: (created: MappeItem) =
 export function MappenEditor({ readOnly = false }: MappenEditorProps) {
   const [items, setItems] = useState<MappeItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<Set<number>>(new Set());
+  const [hidden, setHidden] = useState<Set<number>>(new Set());
+  const [showHidden, setShowHidden] = useState(false);
+  const [reorderError, setReorderError] = useState<string | null>(null);
+
+  // LocalStorage-Hydration nach Mount (orgKey braucht localStorage).
+  useEffect(() => {
+    setPinned(readNumberSet(orgKey("pinned")));
+    setHidden(readNumberSet(orgKey("hidden")));
+  }, []);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
 
   const reload = useCallback(async () => {
     setError(null);
@@ -311,8 +550,90 @@ export function MappenEditor({ readOnly = false }: MappenEditorProps) {
   }, []);
 
   useEffect(() => {
-    reload();
+    void reload();
   }, [reload]);
+
+  const togglePin = useCallback((id: number) => {
+    setPinned((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      writeNumberSet(orgKey("pinned"), next);
+      return next;
+    });
+  }, []);
+
+  const hideItem = useCallback((id: number) => {
+    setHidden((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      writeNumberSet(orgKey("hidden"), next);
+      return next;
+    });
+  }, []);
+
+  const unhideAll = useCallback(() => {
+    setHidden(() => {
+      const empty = new Set<number>();
+      writeNumberSet(orgKey("hidden"), empty);
+      return empty;
+    });
+    setShowHidden(false);
+  }, []);
+
+  const onCreated = useCallback((created: MappeItem) => {
+    setItems((prev) => (prev ? [...prev, created] : [created]));
+  }, []);
+
+  const onSaved = useCallback((updated: MappeItem) => {
+    setItems((prev) =>
+      prev ? prev.map((it) => (it.id === updated.id ? updated : it)) : prev,
+    );
+  }, []);
+
+  const onDeleted = useCallback((id: number) => {
+    setItems((prev) => (prev ? prev.filter((it) => it.id !== id) : prev));
+  }, []);
+
+  // Drag-End: optimistic update, dann Reorder posten. Rollback bei Fehler.
+  const handleDragEnd = useCallback(
+    async (event: DragEndEvent) => {
+      const { active, over } = event;
+      if (!over || active.id === over.id || !items) return;
+
+      const oldIndex = items.findIndex((it) => it.id === Number(active.id));
+      const newIndex = items.findIndex((it) => it.id === Number(over.id));
+      if (oldIndex < 0 || newIndex < 0) return;
+
+      const reordered = arrayMove(items, oldIndex, newIndex);
+      const previous = items;
+      setItems(reordered);
+      setReorderError(null);
+
+      try {
+        const refreshed = await apiFetch<MappeItem[]>("/api/mappe/items/reorder", {
+          method: "POST",
+          body: JSON.stringify({ item_ids: reordered.map((it) => it.id) }),
+        });
+        setItems(refreshed);
+        notifyReorder();
+      } catch (err) {
+        setItems(previous);
+        setReorderError(friendlyError(err));
+      }
+    },
+    [items],
+  );
+
+  // Sichtbare Items: pinned zuerst, dann der Rest. Versteckte ausgefiltert
+  // (ausser showHidden).
+  const visibleItems = useMemo(() => {
+    if (!items) return [];
+    const filtered = showHidden ? items : items.filter((it) => !hidden.has(it.id));
+    const pinnedList = filtered.filter((it) => pinned.has(it.id));
+    const restList = filtered.filter((it) => !pinned.has(it.id));
+    return [...pinnedList, ...restList];
+  }, [items, hidden, pinned, showHidden]);
 
   if (items === null && !error) {
     return <Spinner />;
@@ -321,32 +642,84 @@ export function MappenEditor({ readOnly = false }: MappenEditorProps) {
     return <Alert tone="error">Konnte Mappen-Items nicht laden: {error}</Alert>;
   }
 
-  const onCreated = (created: MappeItem) => {
-    setItems((prev) => (prev ? [...prev, created] : [created]));
-  };
-  const onSaved = (updated: MappeItem) => {
-    setItems((prev) =>
-      prev ? prev.map((it) => (it.id === updated.id ? updated : it)) : prev,
-    );
-  };
-  const onDeleted = (id: number) => {
-    setItems((prev) => (prev ? prev.filter((it) => it.id !== id) : prev));
-  };
+  const hiddenCount = hidden.size;
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-      {(items ?? []).map((item) =>
-        isCustom(item) ? (
-          <CustomSectionBlock
-            key={item.id}
-            item={item}
-            onSaved={onSaved}
-            onDeleted={onDeleted}
-          />
-        ) : (
-          <StandardItemBlock key={item.id} item={item} />
-        ),
+      {reorderError && (
+        <Alert tone="error">Reorder fehlgeschlagen: {reorderError}</Alert>
       )}
+      {hiddenCount > 0 && (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "0.5rem",
+            background: "#fef3c7",
+            border: "1px solid #fcd34d",
+            borderRadius: 4,
+            padding: "0.5rem 0.75rem",
+            fontSize: "0.85rem",
+          }}
+        >
+          <span>
+            {hiddenCount} {hiddenCount === 1 ? "Item ist" : "Items sind"} versteckt.
+          </span>
+          <div style={{ display: "flex", gap: "0.5rem" }}>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setShowHidden((v) => !v)}
+            >
+              {showHidden ? "Wieder ausblenden" : "Alle anzeigen"}
+            </Button>
+            <Button variant="secondary" size="sm" onClick={unhideAll}>
+              Alle einblenden
+            </Button>
+          </div>
+        </div>
+      )}
+
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext
+          items={visibleItems.map((it) => it.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          {visibleItems.map((item) => (
+            <SortableItem key={item.id} id={item.id}>
+              {({ attributes, listeners }) =>
+                isCustom(item) ? (
+                  <CustomSectionBlock
+                    item={item}
+                    pinned={pinned.has(item.id)}
+                    onTogglePin={togglePin}
+                    onHide={hideItem}
+                    onSaved={onSaved}
+                    onDeleted={onDeleted}
+                    dragAttributes={attributes}
+                    dragListeners={listeners}
+                  />
+                ) : (
+                  <StandardItemBlock
+                    item={item}
+                    pinned={pinned.has(item.id)}
+                    onTogglePin={togglePin}
+                    onHide={hideItem}
+                    dragAttributes={attributes}
+                    dragListeners={listeners}
+                  />
+                )
+              }
+            </SortableItem>
+          ))}
+        </SortableContext>
+      </DndContext>
+
       {!readOnly && <NewCustomSectionForm onCreated={onCreated} />}
     </div>
   );
