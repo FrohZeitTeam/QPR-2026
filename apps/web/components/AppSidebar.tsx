@@ -18,6 +18,17 @@ const PORTFOLIO_ITEM = {
   ),
 };
 
+// R&D-Eintrag — nur fuer Inhaber:innen sichtbar (Backend gate auf inhaber/qmb).
+const RND_ITEM = {
+  label: "R&D",
+  href: "/admin/research",
+  icon: (
+    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+    </svg>
+  ),
+};
+
 // ─── Nav items ────────────────────────────────────────────────────────────────
 
 const NAV_ITEMS = [
@@ -125,9 +136,14 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
       .then((orgs) => setShowPortfolio(Array.isArray(orgs) && orgs.length >= 2))
       .catch(() => setShowPortfolio(false));
   }, []);
-  const navItems = showPortfolio
+  const baseItems = showPortfolio
     ? [NAV_ITEMS[0], PORTFOLIO_ITEM, ...NAV_ITEMS.slice(1)]
     : NAV_ITEMS;
+  // R&D-Menupunkt nur fuer Inhaber:innen anhaengen. Backend prueft die Rolle
+  // nochmal — die Sidebar-Sichtbarkeit ist nur Komfort, kein Sicherheitsfeature.
+  const navItems = user.role === "inhaber"
+    ? [...baseItems, RND_ITEM]
+    : baseItems;
 
   // Close on Escape key
   useEffect(() => {

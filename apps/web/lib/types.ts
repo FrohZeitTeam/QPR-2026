@@ -979,3 +979,59 @@ export interface StichprobeVorschlag {
   ziel: number;
   disclaimer: string;
 }
+
+// ─── R&D Research-Page (Admin) ───────────────────────────────────────────────
+// Mirror der Pydantic-Schemas in apps/backend/app/schemas/research_question.py
+
+export type ResearchStatus = "offen" | "in-research" | "abgeschlossen";
+export type ResearchPrioritaet = "p0" | "p1" | "p2";
+export type ResearchKategorie =
+  | "klinisch"
+  | "regulatorisch"
+  | "technisch"
+  | "atlas-coverage"
+  | "fachlich";
+
+export interface ResearchQuestionListItem {
+  id: string;
+  titel: string;
+  kategorie: ResearchKategorie | string;
+  prioritaet: ResearchPrioritaet | string;
+  status: ResearchStatus | string;
+  upload_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ResearchUpload {
+  id: number;
+  question_id: string;
+  filename: string;
+  size_bytes: number;
+  content_type: string;
+  uploaded_by_user_id: number | null;
+  uploaded_at: string;
+  notiz: string | null;
+}
+
+export interface ResearchQuestionDetail {
+  id: string;
+  titel: string;
+  kategorie: ResearchKategorie | string;
+  frage: string;
+  erwartete_quellen: string | null;
+  akzeptanzkriterien: string | null;
+  atlas_pflicht_ids: string[];
+  prioritaet: ResearchPrioritaet | string;
+  status: ResearchStatus | string;
+  created_at: string;
+  updated_at: string;
+  uploads: ResearchUpload[];
+}
+
+export interface ResearchUploadResponse {
+  upload_id: number;
+  question_id: string;
+  filename: string;
+  size_bytes: number;
+}
