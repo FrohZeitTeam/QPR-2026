@@ -28,17 +28,28 @@ def seeded_client(client, db_session, onboarded_org):
     return client
 
 
+_POSITIVE_BY_TYP = {"ABCD": "erfuellt", "binaer": "ja", "freitext": "erfuellt"}
+
+
 def _complete_assessment(client) -> str:
-    """Onboardete Org → Assessment anlegen, 1 Antwort grün, abschließen.
+    """Onboardete Org → Assessment anlegen, alle Items grün, abschließen.
+
+    Issue #103: Das Siegel verlangt ≥80% Bearbeitungsstand. Wir antworten daher
+    ALLE Katalog-Items positiv — sonst greift das Min-Schwellwert-Gate und das
+    Verzeichnis bliebe selbst bei opt-in leer. Der zulässige Status ist je
+    Bewertungstyp unterschiedlich (ABCD → ``erfuellt``, binaer → ``ja``).
 
     Liefert den public_token (= seal_code) zurück.
     """
     a = client.post("/api/readiness/assessments", json={"title": "T"}).json()
-    item_id = client.get("/api/catalog/active").json()["aspects"][0]["items"][0]["id"]
-    client.put(
-        f"/api/readiness/assessments/{a['id']}/answers/{item_id}",
-        json={"status": "erfuellt"},
-    )
+    catalog = client.get("/api/catalog/active").json()
+    for aspect in catalog["aspects"]:
+        status = _POSITIVE_BY_TYP.get(aspect.get("bewertungstyp") or "ABCD", "erfuellt")
+        for item in aspect["items"]:
+            client.put(
+                f"/api/readiness/assessments/{a['id']}/answers/{item['id']}",
+                json={"status": status},
+            )
     assert client.post(f"/api/readiness/assessments/{a['id']}/complete").status_code == 200
     return a["public_token"]
 

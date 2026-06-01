@@ -7,18 +7,20 @@ GET  /api/seal/directory        → öffentliches Verzeichnis (KEIN Login, #230)
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context
 from app.db.session import get_db
 from app.schemas.seal import (
+    PublicSealResponse,
     SealDirectoryItem,
     SealDirectoryResponse,
     SealResponse,
     SealVerifyResponse,
 )
 from app.services import seal_service
+from app.services.seal_service import SealError
 
 router = APIRouter(prefix="/api/seal", tags=["seal"])
 
@@ -33,6 +35,107 @@ def get_seal(
     if data is None:
         raise HTTPException(status_code=404, detail="Noch keine Bestandsaufnahme vorhanden")
     return SealResponse(**data)
+
+
+@router.post("", response_model=SealResponse, status_code=201)
+def create_seal(
+    request: Request,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Stellt das Siegel für die EIGENE aktive Org aus (Issue #103).
+
+    Hartes Gate: 422 wenn der Bearbeitungsstand unter dem Mindest-Schwellwert
+    liegt — kein „1%-Siegel". Optional kann ``assessment_id`` (Query) ein
+    bestimmtes Assessment der Org adressieren; ohne Angabe wird das neueste
+    genutzt. Fremde Assessment-IDs → 404 (existenz-verbergend).
+    """
+    raw = request.query_params.get("assessment_id")
+    try:
+        assessment_id = int(raw) if raw is not None else None
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Ungültige assessment_id")
+
+    try:
+        data = seal_service.create_siegel(
+            db, org_id=ctx.org_id, assessment_id=assessment_id
+        )
+    except SealError as e:
+        raise HTTPException(status_code=e.http_status, detail=str(e))
+    return SealResponse(**data)
+
+
+def _optional_context(
+    request: Request,
+    db: Session = Depends(get_db),
+) -> CurrentContext | None:
+    """Versucht den CurrentContext aufzulösen, ohne 401 zu werfen.
+
+    Wird vom öffentlichen Siegel-Endpoint genutzt — eingeloggte Nutzer sehen
+    ihr eigenes Siegel mit voller View, anonyme Besucher bekommen die
+    Public-View (sofern ``public_seal_optin``).
+    """
+    try:
+        return get_current_context(request=request, bearer_token=None, db=db)
+    except HTTPException:
+        return None
+
+
+@router.get("/public/{siegel_id}", response_model=PublicSealResponse)
+def get_public_seal(
+    siegel_id: int,
+    ctx: CurrentContext | None = Depends(_optional_context),
+    db: Session = Depends(get_db),
+):
+    """Öffentliche Siegel-Detail-View per ID — mit harter Org-Isolation (#103).
+
+    - Eigene Org (authentifiziert): volle View (inkl. ``progress_pct``).
+    - Fremde Org / Unauth: nur sichtbar wenn Org public_seal_optin=True UND
+      Siegel ``eligible``. Sonst 404 (kein Existenz-Leak).
+    """
+    requesting_org_id = ctx.org_id if ctx is not None else None
+    data = seal_service.get_public_siegel(
+        db, siegel_id=siegel_id, requesting_org_id=requesting_org_id
+    )
+    if data is None:
+        raise HTTPException(status_code=404, detail="Siegel nicht gefunden")
+
+    # Für die eigene Org kommt der volle _payload zurück — auf das Public-Schema
+    # mappen (zusätzliche Felder ignoriert Pydantic einfach).
+    return PublicSealResponse(
+        eligible=bool(data.get("eligible", False)),
+        org_name=str(data.get("org_name", "")),
+        pruefteil=data.get("pruefteil"),
+        ampel=str(data.get("ampel", "n/a")),
+        stand=data.get("stand"),
+        code=str(data.get("code", "")),
+    )
+
+
+@router.delete("/{siegel_id}", status_code=204)
+def delete_seal(
+    siegel_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Löscht ein Siegel — NUR durch die Eigentümer-Org (Issue #103).
+
+    Wir entfernen das Siegel hier durch Zurücksetzen des Assessments auf
+    ``in_progress`` (rohes DELETE des Assessments würde Antworten + Evidenz
+    mitreißen, was disproportional ist). Fremde Orgs → 404.
+    """
+    try:
+        assessment = seal_service.assert_can_edit_siegel(
+            db, siegel_id=siegel_id, ctx_org_id=ctx.org_id
+        )
+    except SealError as e:
+        raise HTTPException(status_code=e.http_status, detail=str(e))
+
+    if assessment.status == "completed":
+        assessment.status = "in_progress"
+        assessment.completed_at = None
+        db.commit()
+    return None
 
 
 @router.get("/verify/{code}", response_model=SealVerifyResponse)

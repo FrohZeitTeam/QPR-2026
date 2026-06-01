@@ -27,6 +27,15 @@ from app.repositories.organization_repository import get_organization_by_id
 from app.services.readiness_service import build_assessment_detail
 
 
+# Mindest-Bearbeitungsstand für die Siegel-Ausstellung (Issue #103). Unterhalb
+# dieser Schwelle ist das öffentliche „QPR-vorbereitet"-Versprechen substanzlos
+# und damit irreführend (UWG-Risiko). Wert konservativ wählen — 80% Coverage
+# der bewertbaren Items entspricht „weit überwiegend bearbeitet" und ist
+# fachlich tragbar. Wird zentral hier gehalten, damit die Schwelle an einer
+# Stelle anpassbar bleibt (kein Magic-Number über mehrere Module verstreut).
+SEAL_MIN_PROGRESS_PCT: float = 0.80
+
+
 # Bundesland-Heuristik aus PLZ — Issue #230 listet Bundesland-Filter im Verzeichnis,
 # wir wollen dafür keine zweite Stamm-Tabelle pflegen. Postleitzonen 0..9 bilden
 # Bundesländer recht eindeutig ab; bei mehrdeutigen Zonen wählen wir das
@@ -105,11 +114,15 @@ def _slugify(name: str) -> str:
 def _payload(db: Session, assessment: ReadinessAssessment) -> dict[str, Any]:
     org = get_organization_by_id(db, assessment.org_id)
     detail = build_assessment_detail(db, assessment.org_id, assessment.id)
-    overall = (detail or {}).get("scores", {}).get("overall_ampel", "n/a")
+    scores = (detail or {}).get("scores", {})
+    overall = scores.get("overall_ampel", "n/a")
+    progress = scores.get("overall_score")  # 0..1 oder None
 
     completed = assessment.status == "completed" and assessment.completed_at is not None
-    # Gültig nur bei abgeschlossener Bestandsaufnahme OHNE offenen Handlungsbedarf.
-    eligible = completed and overall in ("gruen", "gelb")
+    # Gültig nur bei abgeschlossener Bestandsaufnahme OHNE offenen Handlungsbedarf
+    # UND Mindest-Bearbeitungsstand (Issue #103: keine substanzlosen Siegel).
+    meets_threshold = progress is not None and progress >= SEAL_MIN_PROGRESS_PCT
+    eligible = completed and overall in ("gruen", "gelb") and meets_threshold
 
     return {
         "eligible": eligible,
@@ -120,6 +133,8 @@ def _payload(db: Session, assessment: ReadinessAssessment) -> dict[str, Any]:
         "stand": assessment.completed_at or assessment.updated_at,
         "code": assessment.public_token,
         "public_listed": bool(getattr(org, "public_seal_optin", False)) if org else False,
+        # Bearbeitungsstand 0..1 — UI nutzt das für „erst x% erreicht"-Hinweise.
+        "progress_pct": progress,
     }
 
 
@@ -141,6 +156,146 @@ def verify(db: Session, token: str) -> dict[str, Any] | None:
     if assessment is None:
         return None
     return _payload(db, assessment)
+
+
+# ─── Siegel-Erstellung & öffentliche Detail-View (Issue #103) ─────────────────
+
+
+class SealError(Exception):
+    """Service-Level-Fehler bei der Siegel-Erstellung.
+
+    Wird vom API-Layer auf den passenden HTTP-Status (422 / 403 / 404) gemappt.
+    Service bleibt damit framework-frei und unit-testbar.
+    """
+
+    def __init__(self, code: str, message: str, http_status: int = 422):
+        super().__init__(message)
+        self.code = code
+        self.http_status = http_status
+
+
+def create_siegel(
+    db: Session,
+    *,
+    org_id: int,
+    assessment_id: int | None = None,
+) -> dict[str, Any]:
+    """Stellt ein Siegel für ``org_id`` aus — strikt mit Mindest-Schwellwert.
+
+    Verhalten:
+    - Lädt das angegebene Assessment ORG-SCOPED (fremde Org → 404, kein Leak).
+    - Ohne ``assessment_id`` wird das neueste Assessment der Org genutzt.
+    - Wirft ``SealError("min_progress", 422)``, wenn der Bearbeitungsstand
+      unter ``SEAL_MIN_PROGRESS_PCT`` liegt — das verhindert das „1%-Siegel"
+      aus Issue #103 (Vertrauens-/UWG-Risiko).
+    - Wirft ``SealError("not_completed", 422)``, wenn die Bestandsaufnahme
+      nicht abgeschlossen ist oder die Ampel rot ist (kein gültiges Siegel).
+    """
+    if assessment_id is not None:
+        assessment = readiness_repository.get_assessment(db, org_id, assessment_id)
+        if assessment is None:
+            # Tenant-Isolation: existenz-verbergend wie überall im System.
+            raise SealError("not_found", "Bestandsaufnahme nicht gefunden", http_status=404)
+    else:
+        items = readiness_repository.list_assessments(db, org_id)
+        if not items:
+            raise SealError("not_found", "Noch keine Bestandsaufnahme vorhanden", http_status=404)
+        assessment = items[0]
+
+    payload = _payload(db, assessment)
+    progress = payload.get("progress_pct")
+
+    if progress is None or progress < SEAL_MIN_PROGRESS_PCT:
+        pct = int(round((progress or 0.0) * 100))
+        threshold = int(round(SEAL_MIN_PROGRESS_PCT * 100))
+        raise SealError(
+            "min_progress",
+            f"Mindest-Schwellwert nicht erreicht: {pct}% von {threshold}% Bearbeitungsstand.",
+            http_status=422,
+        )
+
+    if not payload.get("eligible"):
+        # Über min_progress hinaus blockiert auch rote Ampel / nicht abgeschlossen
+        # die Ausstellung — Wording konservativ (keine Detail-Leaks).
+        raise SealError(
+            "not_completed",
+            "Siegel kann nicht ausgestellt werden — Bestandsaufnahme nicht "
+            "abgeschlossen oder offener Handlungsbedarf (Ampel rot).",
+            http_status=422,
+        )
+
+    return payload
+
+
+def get_public_siegel(
+    db: Session,
+    *,
+    siegel_id: int,
+    requesting_org_id: int | None = None,
+) -> dict[str, Any] | None:
+    """Liefert die öffentliche Sicht auf ein Siegel — mit harter Org-Isolation.
+
+    ``siegel_id`` ist die ``readiness_assessments.id`` (das Siegel hängt am
+    Assessment). Drei Zugriffspfade:
+
+    1. **Auth + eigene Org** (``requesting_org_id == assessment.org_id``):
+       volle View — inkl. ``progress_pct``, ``code``.
+    2. **Auth + fremde Org**: 403 (kein Edit/Mutation; öffentliche View nur
+       wenn die Org das Verzeichnis-Opt-In aktiv hat, sonst 404).
+    3. **Unauthentifiziert** (``requesting_org_id is None``): View NUR wenn
+       die Org explizit ``public_seal_optin = True`` gesetzt hat UND das
+       Siegel ``eligible`` ist (kein „dunkles" Siegel im Web). Sonst None.
+
+    Liefert ``None``, wenn das Siegel nicht öffentlich sichtbar ist — der API-
+    Layer mappt das auf 404. Wirft ``SealError("forbidden", 403)`` für den
+    eindeutigen Fall „auth user versucht Schreib-Zugriff auf fremdes Siegel"
+    (siehe ``assert_can_edit_siegel``).
+    """
+    assessment = db.get(ReadinessAssessment, siegel_id)
+    if assessment is None:
+        return None
+
+    # Eigene Org → volle View.
+    if requesting_org_id is not None and assessment.org_id == requesting_org_id:
+        return _payload(db, assessment)
+
+    # Fremde Org / unauth → nur wenn Opt-In + gültiges Siegel.
+    org = get_organization_by_id(db, assessment.org_id)
+    if org is None or not bool(getattr(org, "public_seal_optin", False)):
+        return None
+
+    payload = _payload(db, assessment)
+    if not payload.get("eligible"):
+        return None
+
+    # Öffentliche Sicht: konservativ um sensible Felder beschneiden.
+    return {
+        "eligible": payload["eligible"],
+        "org_name": payload["org_name"],
+        "pruefteil": payload["pruefteil"],
+        "ampel": payload["ampel"],
+        "stand": payload["stand"],
+        "code": payload["code"],
+    }
+
+
+def assert_can_edit_siegel(
+    db: Session,
+    *,
+    siegel_id: int,
+    ctx_org_id: int,
+) -> ReadinessAssessment:
+    """Tenant-Guard für Edit/Delete-Pfade auf einem Siegel.
+
+    Liefert das Assessment zurück, wenn ``ctx_org_id`` der Eigentümer ist.
+    Wirft ``SealError("not_found", 404)`` für unbekannte Siegel UND für fremde
+    Orgs — existenz-verbergend, damit man nicht per Probing die Existenz fremder
+    Siegel nachweisen kann. (Gleiche Linie wie ``readiness_repository.get_assessment``.)
+    """
+    assessment = db.get(ReadinessAssessment, siegel_id)
+    if assessment is None or assessment.org_id != ctx_org_id:
+        raise SealError("not_found", "Siegel nicht gefunden", http_status=404)
+    return assessment
 
 
 # ─── Verzeichnis (#230) ───────────────────────────────────────────────────────

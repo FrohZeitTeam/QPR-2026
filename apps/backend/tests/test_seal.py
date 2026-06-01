@@ -13,6 +13,34 @@ def seeded_client(client, db_session, onboarded_org):
     return client
 
 
+_POSITIVE_BY_TYP = {
+    "ABCD": "erfuellt",  # → A (volle Erfüllung)
+    "binaer": "ja",
+    "freitext": "erfuellt",  # akzeptiert, wirkt aber nicht auf den Score
+}
+
+
+def _answer_all_assessable(client, assessment_id: int) -> None:
+    """Antwortet ALLE bewertbaren Items eines Assessments positiv.
+
+    Issue #103: Das Siegel verlangt ≥80% Bearbeitungsstand. Tests, die ein
+    gültiges Siegel brauchen, müssen also faktisch alle Items beantworten —
+    sonst greift das neue Min-Schwellwert-Gate (genau richtig so).
+
+    Der zulässige Status ist je Bewertungstyp unterschiedlich (siehe Engine):
+    ABCD → ``erfuellt`` (= A), binaer → ``ja``. Falscher Status liefert 422.
+    """
+    catalog = client.get("/api/catalog/active").json()
+    for aspect in catalog["aspects"]:
+        typ = aspect.get("bewertungstyp") or "ABCD"
+        status = _POSITIVE_BY_TYP.get(typ, "erfuellt")
+        for item in aspect["items"]:
+            client.put(
+                f"/api/readiness/assessments/{assessment_id}/answers/{item['id']}",
+                json={"status": status},
+            )
+
+
 def test_seal_404_without_assessment(client, onboarded_org):
     """Ohne Bestandsaufnahme gibt es noch kein Siegel."""
     assert client.get("/api/seal").status_code == 404
@@ -27,13 +55,10 @@ def test_seal_not_eligible_while_in_progress(seeded_client):
 
 
 def test_seal_eligible_after_complete_and_public_verify(seeded_client):
-    """Abgeschlossen + kein roter Bereich → gültiges Siegel, öffentlich verifizierbar."""
+    """Abgeschlossen + kein roter Bereich + ≥80% Bearbeitungsstand → gültiges
+    Siegel, öffentlich verifizierbar (Issue #103-konform)."""
     a = seeded_client.post("/api/readiness/assessments", json={"title": "T"}).json()
-    item_id = seeded_client.get("/api/catalog/active").json()["aspects"][0]["items"][0]["id"]
-    seeded_client.put(
-        f"/api/readiness/assessments/{a['id']}/answers/{item_id}",
-        json={"status": "erfuellt"},
-    )
+    _answer_all_assessable(seeded_client, a["id"])
     assert seeded_client.post(f"/api/readiness/assessments/{a['id']}/complete").status_code == 200
 
     seal = seeded_client.get("/api/seal").json()
@@ -55,11 +80,7 @@ def test_seal_verify_payload_contract_for_metadata(seeded_client):
     org_name + pruefteil + stand. Wenn das jemand ändert, knallt es hier statt
     erst beim Crawler."""
     a = seeded_client.post("/api/readiness/assessments", json={"title": "T"}).json()
-    item_id = seeded_client.get("/api/catalog/active").json()["aspects"][0]["items"][0]["id"]
-    seeded_client.put(
-        f"/api/readiness/assessments/{a['id']}/answers/{item_id}",
-        json={"status": "erfuellt"},
-    )
+    _answer_all_assessable(seeded_client, a["id"])
     assert seeded_client.post(f"/api/readiness/assessments/{a['id']}/complete").status_code == 200
 
     code = seeded_client.get("/api/seal").json()["code"]

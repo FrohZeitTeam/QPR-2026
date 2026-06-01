@@ -18,6 +18,24 @@ class SealResponse(BaseModel):
     code: str  # öffentlicher Verifikations-Code (Assessment-Token)
     # Opt-In ins öffentliche /siegel-Verzeichnis (Issue #230).
     public_listed: bool = False
+    # Bearbeitungsstand 0..1 (Issue #103). UI rendert „x % bearbeitet" und
+    # blendet den Create-Button erst ab Mindest-Schwellwert frei.
+    progress_pct: float | None = None
+
+
+class PublicSealResponse(BaseModel):
+    """Öffentliche Siegel-Detail-View — id-basiert, mit org-Isolation (#103).
+
+    Bewusst NUR die Felder, die das öffentliche /siegel/[id]-Frontend wirklich
+    rendert. ``progress_pct`` bleibt der eigenen Org vorbehalten (interner
+    Bearbeitungsstand ist kein Public-Trust-Asset).
+    """
+    eligible: bool
+    org_name: str
+    pruefteil: str | None = None
+    ampel: str
+    stand: datetime | None = None
+    code: str
 
 
 class SealVerifyResponse(BaseModel):
