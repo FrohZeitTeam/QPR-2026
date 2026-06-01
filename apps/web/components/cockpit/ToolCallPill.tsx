@@ -20,7 +20,36 @@
  * bleibt Sans-Serif, gruen.
  */
 
+import { useEffect, useState } from "react";
+
 import { cn } from "@/lib/cn";
+
+/**
+ * Check-Badge mit kleinem Reveal-Effekt: kurzer Scale-In von 0.6 → 1.0 +
+ * Fade-In. Wird gemountet, sobald der Tool-Call von loading=true zu
+ * loading=false wechselt (ToolCallPill re-rendert dann mit `<CheckReveal/>`
+ * statt mit dem Pulse-Dot, also ist das ein frisches mount).
+ */
+function CheckRevealBadge() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    // Auf naechsten Frame setzen, damit die Transition wirklich animiert
+    const id = window.requestAnimationFrame(() => setMounted(true));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+  return (
+    <span
+      className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-green-100 text-[10px] font-bold text-green-700 transition-all duration-300 ease-out"
+      style={{
+        transform: mounted ? "scale(1)" : "scale(0.55)",
+        opacity: mounted ? 1 : 0,
+      }}
+      aria-hidden
+    >
+      ✓
+    </span>
+  );
+}
 
 interface ToolCallPillProps {
   /** Tool-Name, z.B. "get_atlas_pflichten" */
@@ -85,12 +114,7 @@ export function ToolCallPill({
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-petrol-600" />
           </span>
         ) : (
-          <span
-            className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-green-100 text-[10px] font-bold text-green-700"
-            aria-hidden
-          >
-            ✓
-          </span>
+          <CheckRevealBadge />
         )}
 
         <span className="text-gray-500">{loading ? "KI prueft" : "Geprueft"}:</span>

@@ -10,31 +10,34 @@
  *                    - SuggestedPrompts (kontextuell)
  *                    - ChatInput (sticky bottom)
  *
- * UI-Refresh Phase B+ — Chat-UX
- * ------------------------------
- * - Loading-Wahrnehmung: prominente "Denkende-KI"-Card mit 3 pulsierenden
- *   Dots + rotierender Status-Hint ("Atlas wird durchsucht…" → "Pruefe
- *   relevante Pflichten…" → "Formuliere Antwort…"). Tooltip: "Tool-Use
- *   kann 30–60 Sek dauern bei komplexen Fragen".
- * - SuggestedPrompts werden kontextualisiert:
- *     leerer Chat   → Hero im EmptyState (gross, zentriert).
- *     Antwort da    → kompakte Folgefrage-Zeile unter der letzten Antwort.
- *     waehrend send → ausgeblendet.
- * - Chat-Stream auf weichem Petrol-50-Gradient (sehr subtle) statt flat-white.
- * - Scroll-to-bottom-Button (floating) wenn der User nach oben gescrolled hat.
+ * SSE-Streaming (Phase C)
+ * -----------------------
+ * Statt eines einzelnen blockierenden POSTs auf `/api/chat/message` rufen wir
+ * jetzt den Streaming-Endpoint `/api/chat/message/stream` via dem SSE-Helper
+ * `lib/chat-stream.ts`. Events:
  *
- * Strukturierte Antworten
- * ------------------------
- * Backend liefert `tool_calls: ToolCall[]` und `response: string`.
- * - Tool-Calls werden ALS EIGENE Stream-Elemente (ToolCallPill) VOR der
- *   Assistant-Bubble gerendert, NICHT mehr unten in der Bubble.
- * - Wir scannen den Assistant-Text auf Atlas-Pflicht-IDs und rendern fuer
- *   jeden Treffer eine InlinePflichtCard unter der Bubble.
+ *   - conversation_started → setConversationId
+ *   - tool_call_started    → streamingTools.set(call_id, loading=true)
+ *   - tool_call_finished   → streamingTools.set(call_id, loading=false, summary)
+ *   - text_delta           → streamingText += delta (Live-Token-Effekt)
+ *   - done                 → Assistant-Message in messages[] mergen,
+ *                            streamingText="", streamingTools.clear()
+ *   - error                → sendError + Cleanup
  *
- * Drawer
- * ------
- * Klick auf "Details ansehen" in einer InlinePflichtCard oeffnet den
- * vorhandenen PflichtDetail-Drawer.
+ * Stop-Button: AbortController.abort() bricht den Stream sauber ab. Der
+ * bereits angekommene Text wird **nicht** verworfen — er wird in eine
+ * (partial) Assistant-Message uebernommen, damit der User sieht, was schon
+ * da war (Backend persistiert ebenfalls best-effort).
+ *
+ * Markdown
+ * --------
+ * Sowohl der Live-Stream-Text als auch finalisierte Assistant-Messages werden
+ * durch `AssistantMarkdown` gerendert — Listen, Tabellen, fett, kursiv, Code.
+ *
+ * Pflicht-Card-Detection
+ * ----------------------
+ * Atlas-Pflicht-IDs im Assistant-Text werden weiterhin via Regex extrahiert
+ * und unter der Bubble als `InlinePflichtCard` gerendert (Phase A).
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -47,7 +50,13 @@ import type {
   StatusHistoryEntry,
 } from "@/hooks/useAtlasPflichten";
 import { ApiRequestError, apiFetch } from "@/lib/api";
+import {
+  StreamHttpError,
+  streamChatMessage,
+  type ToolCallRecord,
+} from "@/lib/chat-stream";
 import { cn } from "@/lib/cn";
+import { AssistantMarkdown } from "./AssistantMarkdown";
 import { ChatInput } from "./ChatInput";
 import { ChatHistorySidebar, type HistoryItem } from "./ChatHistorySidebar";
 import { DisclaimerBanner } from "./DisclaimerBanner";
@@ -83,10 +92,15 @@ interface ConversationDetail extends ConversationListItem {
   messages: ChatMessage[];
 }
 
-interface ChatTurnResponse {
-  response: string;
-  tool_calls: ToolCall[];
-  conversation_id: number;
+/**
+ * Stream-State: live-aktualisierte Tool-Calls (key = call_id) und
+ * Token-buffer fuer den Live-Markdown-Render.
+ */
+interface StreamingTool {
+  tool_name: string;
+  input: Record<string, unknown>;
+  status: "loading" | "done";
+  summary: string;
 }
 
 // ─── Pflicht-ID-Erkennung im Assistant-Text ────────────────────────────────
@@ -127,11 +141,11 @@ function detailToPflicht(detail: PflichtDetailType): PflichtMitStatus {
 // ─── Thinking-Card ────────────────────────────────────────────────────────
 
 /**
- * "KI denkt nach…"-Card mit 3 pulsierenden Petrol-Dots und rotierendem Hint.
- * Wechselt alle 8 Sekunden den Hint, beginnend mit dem ersten. Beim Unmount
- * (sending=false) wird das Intervall sauber abgeraeumt.
+ * "KI denkt nach…"-Card mit 3 pulsierenden Petrol-Dots + rotierendem Hint.
+ * Wird im Streaming-Modus nur angezeigt, **solange noch nichts angekommen
+ * ist** (kein Text, keine Tool-Calls).
  */
-function ThinkingCard() {
+function ThinkingCard({ onStop }: { onStop?: () => void }) {
   const [hintIdx, setHintIdx] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
@@ -146,47 +160,79 @@ function ThinkingCard() {
   }, []);
 
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      title="Tool-Use kann 30–60 Sek dauern bei komplexen Fragen"
+    <div className="flex items-start gap-2">
+      <div
+        role="status"
+        aria-live="polite"
+        title="Tool-Use kann 30–60 Sek dauern bei komplexen Fragen"
+        className={cn(
+          "flex w-fit max-w-md items-center gap-3 rounded-xl",
+          "border border-petrol-200 border-l-4 border-l-petrol-600",
+          "bg-petrol-50/80 px-4 py-3 shadow-sm",
+        )}
+      >
+        <div className="flex items-end gap-1" aria-hidden>
+          <span
+            className="inline-block h-2 w-2 animate-bounce rounded-full bg-petrol-600"
+            style={{ animationDelay: "0ms", animationDuration: "1.2s" }}
+          />
+          <span
+            className="inline-block h-2 w-2 animate-bounce rounded-full bg-petrol-500"
+            style={{ animationDelay: "180ms", animationDuration: "1.2s" }}
+          />
+          <span
+            className="inline-block h-2 w-2 animate-bounce rounded-full bg-petrol-400"
+            style={{ animationDelay: "360ms", animationDuration: "1.2s" }}
+          />
+        </div>
+        <div className="flex-1">
+          <div className="text-sm font-semibold text-petrol-900">
+            {THINKING_HINTS[hintIdx]}
+          </div>
+          <div className="text-[11px] text-gray-500">
+            KI greift auf den Atlas zu — kann 30–60 Sek dauern.
+          </div>
+        </div>
+        {elapsed > 5 && (
+          <div
+            className="shrink-0 rounded-full bg-white px-2 py-0.5 font-mono text-[10px] text-gray-500 border border-petrol-100"
+            aria-label={`${elapsed} Sekunden vergangen`}
+          >
+            {elapsed}s
+          </div>
+        )}
+      </div>
+      {onStop && <StopButton onStop={onStop} />}
+    </div>
+  );
+}
+
+// ─── Stop-Button ──────────────────────────────────────────────────────────
+
+function StopButton({ onStop }: { onStop: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onStop}
+      title="Antwort abbrechen"
+      aria-label="Antwort abbrechen"
       className={cn(
-        "flex w-fit max-w-md items-center gap-3 rounded-xl",
-        "border border-petrol-200 border-l-4 border-l-petrol-600",
-        "bg-petrol-50/80 px-4 py-3 shadow-sm",
+        "inline-flex shrink-0 items-center gap-1.5 self-start rounded-full",
+        "border border-petrol-300 bg-white px-3 py-1.5 text-xs font-semibold text-petrol-700",
+        "transition-colors hover:border-petrol-500 hover:bg-petrol-50 hover:text-petrol-900",
       )}
     >
-      <div className="flex items-end gap-1" aria-hidden>
-        <span
-          className="inline-block h-2 w-2 animate-bounce rounded-full bg-petrol-600"
-          style={{ animationDelay: "0ms", animationDuration: "1.2s" }}
-        />
-        <span
-          className="inline-block h-2 w-2 animate-bounce rounded-full bg-petrol-500"
-          style={{ animationDelay: "180ms", animationDuration: "1.2s" }}
-        />
-        <span
-          className="inline-block h-2 w-2 animate-bounce rounded-full bg-petrol-400"
-          style={{ animationDelay: "360ms", animationDuration: "1.2s" }}
-        />
-      </div>
-      <div className="flex-1">
-        <div className="text-sm font-semibold text-petrol-900">
-          {THINKING_HINTS[hintIdx]}
-        </div>
-        <div className="text-[11px] text-gray-500">
-          KI greift auf den Atlas zu — kann 30–60 Sek dauern.
-        </div>
-      </div>
-      {elapsed > 5 && (
-        <div
-          className="shrink-0 rounded-full bg-white px-2 py-0.5 font-mono text-[10px] text-gray-500 border border-petrol-100"
-          aria-label={`${elapsed} Sekunden vergangen`}
-        >
-          {elapsed}s
-        </div>
-      )}
-    </div>
+      <svg
+        width="10"
+        height="10"
+        viewBox="0 0 10 10"
+        fill="currentColor"
+        aria-hidden
+      >
+        <rect width="10" height="10" rx="1.5" />
+      </svg>
+      Stop
+    </button>
   );
 }
 
@@ -200,6 +246,15 @@ export function ChatWindow() {
   const [sending, setSending] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [sendError, setSendError] = useState<string | null>(null);
+
+  // ─── Streaming-State (SSE) ──────────────────────────────────────────
+  const [streamingText, setStreamingText] = useState("");
+  // Reihenfolge-Erhalt: Map (call_id → StreamingTool). React rendert
+  // Map in Insertion-Order, was unserer Anzeige-Order entspricht.
+  const [streamingTools, setStreamingTools] = useState<
+    Map<string, StreamingTool>
+  >(new Map());
+  const streamControllerRef = useRef<AbortController | null>(null);
 
   // Detail-Cache: pflicht_id → state.
   type DetailState = {
@@ -228,6 +283,13 @@ export function ChatWindow() {
       prefillApplied.current = true;
     }
   }, [searchParams]);
+
+  // ─── Cleanup: laufenden Stream beim Unmount abbrechen ───────────────
+  useEffect(() => {
+    return () => {
+      streamControllerRef.current?.abort();
+    };
+  }, []);
 
   // ─── API-Calls ───────────────────────────────────────────────────────
 
@@ -260,9 +322,12 @@ export function ChatWindow() {
   }, []);
 
   const startNewChat = useCallback(() => {
+    streamControllerRef.current?.abort();
     setActiveId(null);
     setMessages([]);
     setSendError(null);
+    setStreamingText("");
+    setStreamingTools(new Map());
   }, []);
 
   const loadDetail = useCallback(
@@ -356,13 +421,30 @@ export function ChatWindow() {
     [],
   );
 
-  // ─── Senden ──────────────────────────────────────────────────────────
+  // ─── Senden (SSE-Stream) ─────────────────────────────────────────────
+
+  /**
+   * Setzt die Streaming-Buffers zurueck und entfernt den AbortController.
+   * Wird gerufen in `done`, `error`, finally und beim manuellen Stop.
+   */
+  const cleanupStream = useCallback(() => {
+    streamControllerRef.current = null;
+    setSending(false);
+    setStreamingText("");
+    setStreamingTools(new Map());
+  }, []);
+
+  const stopStream = useCallback(() => {
+    streamControllerRef.current?.abort();
+  }, []);
 
   const sendMessage = useCallback(
     async (text: string) => {
       if (!text.trim() || sending) return;
       setSending(true);
       setSendError(null);
+      setStreamingText("");
+      setStreamingTools(new Map());
 
       const tempId = -Date.now();
       const optimistic: ChatMessage = {
@@ -375,31 +457,141 @@ export function ChatWindow() {
       setMessages((prev) => [...prev, optimistic]);
       setInput("");
 
+      const ctrl = new AbortController();
+      streamControllerRef.current = ctrl;
+
+      // Lokaler Buffer fuer total_text → wir koennen darauf zurueckfallen,
+      // wenn `done` keinen `total_text` liefert (defensive).
+      let localText = "";
+
       try {
-        const resp = await apiFetch<ChatTurnResponse>("/api/chat/message", {
-          method: "POST",
-          body: JSON.stringify({
-            message: text,
-            conversation_id: activeId ?? undefined,
-          }),
-        });
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: Date.now(),
-            role: "assistant",
-            content: resp.response,
-            tool_calls: resp.tool_calls,
-            created_at: new Date().toISOString(),
-          },
-        ]);
-        if (resp.conversation_id !== activeId) {
-          setActiveId(resp.conversation_id);
-          void loadConversations();
+        for await (const ev of streamChatMessage({
+          message: text,
+          conversation_id: activeId ?? undefined,
+          signal: ctrl.signal,
+        })) {
+          if (ev.type === "conversation_started") {
+            if (ev.conversation_id !== activeId) {
+              setActiveId(ev.conversation_id);
+            }
+            continue;
+          }
+
+          if (ev.type === "tool_call_started") {
+            setStreamingTools((prev) => {
+              const next = new Map(prev);
+              const existing = next.get(ev.call_id);
+              next.set(ev.call_id, {
+                tool_name: ev.tool_name,
+                input:
+                  ev.tool_input && Object.keys(ev.tool_input).length
+                    ? ev.tool_input
+                    : (existing?.input ?? {}),
+                status: "loading",
+                summary: existing?.summary ?? "",
+              });
+              return next;
+            });
+            continue;
+          }
+
+          if (ev.type === "tool_call_finished") {
+            setStreamingTools((prev) => {
+              const next = new Map(prev);
+              const existing = next.get(ev.call_id);
+              if (existing) {
+                next.set(ev.call_id, {
+                  ...existing,
+                  status: "done",
+                  summary: ev.result_summary,
+                });
+              }
+              return next;
+            });
+            continue;
+          }
+
+          if (ev.type === "text_delta") {
+            localText += ev.delta;
+            setStreamingText(localText);
+            continue;
+          }
+
+          if (ev.type === "done") {
+            const finalText = (ev.total_text ?? localText).trim();
+            const finalToolCalls: ToolCall[] = (ev.tool_calls ?? []).map(
+              (tc: ToolCallRecord) => ({
+                tool: tc.tool,
+                input: tc.input,
+                summary: tc.summary,
+              }),
+            );
+            setMessages((prev) => [
+              ...prev,
+              {
+                id: ev.assistant_message_id ?? Date.now(),
+                role: "assistant",
+                content: finalText,
+                tool_calls: finalToolCalls,
+                created_at: new Date().toISOString(),
+              },
+            ]);
+            // Conversation-Liste evtl. um neuen Titel-Eintrag aktualisieren
+            void loadConversations();
+            cleanupStream();
+            return;
+          }
+
+          if (ev.type === "error") {
+            // Optimistic User-Message bleibt stehen, der Fehler-Banner
+            // erklaert dem User, was schiefging.
+            setSendError(ev.detail || "Stream-Fehler.");
+            cleanupStream();
+            return;
+          }
         }
+
+        // Stream lief regulaer aus, ohne `done` zu schicken (z.B. weil der
+        // User abgebrochen hat ueber AbortController). Den bisher
+        // angekommenen Text als (partiellen) Assistant-Eintrag persistieren,
+        // damit nichts verschwindet.
+        if (localText.trim()) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: Date.now(),
+              role: "assistant",
+              content: localText.trim(),
+              tool_calls: [],
+              created_at: new Date().toISOString(),
+            },
+          ]);
+        }
+        cleanupStream();
       } catch (err) {
+        // AbortError → Stop-Button: still abbrechen, partiellen Text
+        // ggf. bewahren.
+        if ((err as { name?: string } | null)?.name === "AbortError") {
+          if (localText.trim()) {
+            setMessages((prev) => [
+              ...prev,
+              {
+                id: Date.now(),
+                role: "assistant",
+                content: localText.trim(),
+                tool_calls: [],
+                created_at: new Date().toISOString(),
+              },
+            ]);
+          }
+          cleanupStream();
+          return;
+        }
+
+        // Optimistic User-Message bei harten Errors zurueckrollen
         setMessages((prev) => prev.filter((m) => m.id !== tempId));
-        if (err instanceof ApiRequestError) {
+
+        if (err instanceof StreamHttpError) {
           if (err.status === 503) {
             setSendError(
               "Der QM-Chat ist gerade nicht verfuegbar (KI-Service nicht konfiguriert). "
@@ -415,14 +607,15 @@ export function ChatWindow() {
           } else {
             setSendError(err.detail);
           }
+        } else if (err instanceof Error) {
+          setSendError(err.message);
         } else {
           setSendError("Unerwarteter Fehler beim Senden.");
         }
-      } finally {
-        setSending(false);
+        cleanupStream();
       }
     },
-    [activeId, loadConversations, sending],
+    [activeId, cleanupStream, loadConversations, sending],
   );
 
   const handleSend = useCallback(() => {
@@ -442,7 +635,7 @@ export function ChatWindow() {
   useEffect(() => {
     if (showScrollDown) return; // User hat selbst hochgescrolled, nicht stoeren
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, sending, showScrollDown]);
+  }, [messages, sending, streamingText, streamingTools, showScrollDown]);
 
   function handleScroll() {
     const el = streamRef.current;
@@ -487,6 +680,9 @@ export function ChatWindow() {
   // Letzte Assistant-Message → Trigger fuer kompakte Folgefrage-Chips
   const lastIsAssistant =
     messages.length > 0 && messages[messages.length - 1].role === "assistant";
+
+  // Live-Bubble sichtbar wenn schon Text oder Tool-Calls eintrudeln
+  const hasLiveContent = streamingText.length > 0 || streamingTools.size > 0;
 
   // ─── Render ──────────────────────────────────────────────────────────
   return (
@@ -550,7 +746,21 @@ export function ChatWindow() {
                     onOpenDrawer={(id) => setDrawerId(id)}
                   />
                 ))}
-                {sending && <ThinkingCard />}
+
+                {/* Live-Bubble: Tool-Pills + Markdown-Token-Stream */}
+                {sending && hasLiveContent && (
+                  <LiveAssistantBubble
+                    streamingText={streamingText}
+                    streamingTools={streamingTools}
+                    onStop={stopStream}
+                  />
+                )}
+
+                {/* Verbinde-Indikator: solange noch nichts vom Server kam */}
+                {sending && !hasLiveContent && (
+                  <ThinkingCard onStop={stopStream} />
+                )}
+
                 {!sending && lastIsAssistant && (
                   <SuggestedPrompts
                     prompts={DEFAULT_PROMPTS}
@@ -623,6 +833,49 @@ export function ChatWindow() {
   );
 }
 
+// ─── Live-Assistant-Bubble waehrend Streaming ─────────────────────────────
+
+interface LiveAssistantBubbleProps {
+  streamingText: string;
+  streamingTools: Map<string, StreamingTool>;
+  onStop: () => void;
+}
+
+function LiveAssistantBubble({
+  streamingText,
+  streamingTools,
+  onStop,
+}: LiveAssistantBubbleProps) {
+  const tools = Array.from(streamingTools.entries());
+  return (
+    <div className="flex items-start gap-2.5">
+      <AssistantAvatar />
+      <div className="min-w-0 flex-1 space-y-2.5">
+        {tools.map(([callId, t]) => (
+          <ToolCallPill
+            key={`live-tc-${callId}`}
+            tool={t.tool_name}
+            input={t.input}
+            summary={t.summary}
+            loading={t.status === "loading"}
+          />
+        ))}
+
+        {streamingText && (
+          <div className="max-w-[95%] rounded-2xl rounded-tl-sm border border-gray-200 border-l-4 border-l-petrol-600 bg-white px-4 py-3 shadow-sm">
+            <AssistantMarkdown text={streamingText} />
+            <span
+              className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse rounded-sm bg-petrol-500 align-middle"
+              aria-hidden
+            />
+          </div>
+        )}
+      </div>
+      <StopButton onStop={onStop} />
+    </div>
+  );
+}
+
 // ─── Stream-Element: User-Bubble | Assistant-Bubble + ToolCalls + InlineCards ─
 
 interface MessageElementProps {
@@ -689,10 +942,8 @@ function MessageElement({
           />
         ))}
 
-        <div className="max-w-[95%] rounded-2xl rounded-tl-sm border border-gray-200 border-l-4 border-l-petrol-600 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm">
-          <div className="whitespace-pre-wrap break-words leading-relaxed">
-            {message.content}
-          </div>
+        <div className="max-w-[95%] rounded-2xl rounded-tl-sm border border-gray-200 border-l-4 border-l-petrol-600 bg-white px-4 py-3 shadow-sm">
+          <AssistantMarkdown text={message.content} />
 
           {ids.length > 0 && (
             <div className="mt-3 space-y-2">
