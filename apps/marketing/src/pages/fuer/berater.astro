@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SegmentLanding from "../../components/SegmentLanding.astro";
+import SchemaOrg from "../../components/SchemaOrg.astro";
 import Screenshot from "../../components/Screenshot.astro";
 import { luecken } from "../../assets/screens";
 
@@ -9,6 +10,7 @@ const description =
   "QM-Berater und Agenturen betreuen ihre Mandanten mit QPR-2026 unter einem Zugang — mehr ambulante Dienste in gleicher Zeit prüfungssicher machen, mit fertigen Vorlagen und vergleichbarem Readiness-Stand.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/fuer/berater">
+  <SchemaOrg page="landing" />
   <SegmentLanding
     icon="🤝"
     eyebrow="Für Berater & Agenturen"

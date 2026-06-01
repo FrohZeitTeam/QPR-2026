@@ -1,0 +1,173 @@
+---
+// Strukturierte Daten (JSON-LD) fuer Segment-/Landing-Pages.
+// Drei Schema-Typen werden gerendert:
+//   - Service ("QM-Cockpit fuer ambulante Pflege")
+//   - Offer (Einzel-Dienst 80 EUR, Traeger-Multi 199 EUR)
+//   - FAQPage (5-8 Q&As; Default-Set deckt Hero + Modi ab)
+//
+// Aufruf: <SchemaOrg page="qm-cockpit" /> oder <SchemaOrg page="..." faqs={[...]} />.
+// Wird zusaetzlich zur Organization-Markup aus BaseLayout.astro geladen
+// (kein Konflikt — verschiedene @type pro <script>-Tag).
+//
+// Validierung: Google Rich-Results-Test bzw. https://validator.schema.org.
+
+interface FaqEntry {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  /** Logischer Seitenname — beeinflusst Service-Name + URL. */
+  page?: "qm-cockpit" | "killer-kit" | "preise" | "landing";
+  /** Optional: eigene FAQs (sonst werden Default-Q&As aus Hero/Modi genommen). */
+  faqs?: FaqEntry[];
+}
+
+const { page = "landing", faqs } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://qpr.froehlichdienste.de");
+const pageUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const orgUrl = siteUrl.toString().replace(/\/$/, "");
+
+// ─── Service-Schema ──────────────────────────────────────────────────────────
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "QM-Cockpit fuer ambulante Pflege",
+  "serviceType": "Qualitaetsmanagement-Software fuer ambulante Pflege- und Betreuungsdienste",
+  "description":
+    "QM-Cockpit fuer ambulante Pflege- und Betreuungsdienste: Readiness-Check, Tier-A-Top-10-Aushaenge, Dokumenten-Generator und Audit-Log — vorbereitet auf die neue MD-Qualitaetspruefungs-Richtlinie ab 1. Juli 2026.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Froehlich Dienste",
+    "url": orgUrl,
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Deutschland",
+  },
+  "audience": {
+    "@type": "BusinessAudience",
+    "audienceType":
+      "Ambulante Pflegedienste, ambulante Betreuungsdienste, Traeger, Verbuende",
+  },
+  "url": pageUrl,
+};
+
+// ─── Offer-Schema (zwei Tarife) ──────────────────────────────────────────────
+const offerSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "QPR-2026 — QM-Cockpit",
+  "description":
+    "Volle QPR-2026-Funktionalitaet: Readiness-Check, Dokumenten-Generator, Versionierung, Audit-Log. Wahlweise als Einzeldienst- oder Traeger-Multi-Zugang.",
+  "brand": {
+    "@type": "Brand",
+    "name": "QPR-2026",
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Einzeldienst — Vollzugang",
+      "price": "80.00",
+      "priceCurrency": "EUR",
+      "businessFunction": "https://purl.org/goodrelations/v1#Sell",
+      "availability": "https://schema.org/InStock",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "80.00",
+        "priceCurrency": "EUR",
+        "unitText": "MON",
+        "valueAddedTaxIncluded": false,
+      },
+      "eligibleCustomerType": "https://schema.org/Business",
+      "url": new URL("/preise", siteUrl).toString(),
+    },
+    {
+      "@type": "Offer",
+      "name": "Traeger-Multi — unbegrenzt Standorte",
+      "price": "199.00",
+      "priceCurrency": "EUR",
+      "businessFunction": "https://purl.org/goodrelations/v1#Sell",
+      "availability": "https://schema.org/InStock",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "199.00",
+        "priceCurrency": "EUR",
+        "unitText": "MON",
+        "valueAddedTaxIncluded": false,
+      },
+      "eligibleCustomerType": "https://schema.org/Business",
+      "url": new URL("/preise", siteUrl).toString(),
+    },
+  ],
+};
+
+// ─── FAQ-Schema ──────────────────────────────────────────────────────────────
+// Default-Set: 6 Q&As, abgeleitet aus Hero + Modi (qm-cockpit.astro)
+// + zentraler Preis-/Pruefungs-Logik (siehe FAQ.astro / preise.astro).
+const defaultFaqs: FaqEntry[] = [
+  {
+    q: "Was ist die neue MD-Qualitaetspruefung ab 1. Juli 2026?",
+    a: "Ab dem 1. Juli 2026 gilt die neue QPR (Qualitaetspruefungs-Richtlinien) fuer ambulante Pflege- und Betreuungsdienste. Der Medizinische Dienst bewertet die tatsaechliche Ergebnisqualitaet anstatt nur die Dokumentation; das Schulnoten-System wird durch die A/B/C/D-Bewertung ersetzt.",
+  },
+  {
+    q: "Wie schnell ist mein Dienst mit dem QM-Cockpit pruefbereit?",
+    a: "Der Express-Modus liefert die Tier-A-Top-10-Aushaenge in 15 Minuten druckfertig. Sie tragen Logo, Adresse und Verantwortliche (PDL, DSB, QMB) ein und erhalten ein ZIP mit den 10 wichtigsten Aushaengen.",
+  },
+  {
+    q: "Was bietet der Drip-Modus?",
+    a: "Der Drip-Modus fuehrt Ihr Team in 30 Tagen schrittweise durch alle Pflicht-Aushaenge — taeglich eine Aufgabe per E-Mail. Ideal fuer Teams, die Veraenderung sanft einfuehren wollen.",
+  },
+  {
+    q: "Was passiert nach der ersten Pruefung — wie bleibt mein QM aktuell?",
+    a: "Der Auto-Pilot erneuert Pflicht-Aushaenge jaehrlich automatisch, schickt Jahres-Reminder und protokolliert Versions-Staende. Die PDL bestaetigt per Klick — keine Pflege noetig.",
+  },
+  {
+    q: "Was kostet QPR-2026?",
+    a: "Ein einzelner Dienst zahlt 80 EUR netto pro Monat (voller Funktionsumfang, keine Pro-Kopf-Abrechnung). Traeger nutzen den Multi-Zugang fuer 199 EUR netto/Monat mit unbegrenzten Standorten. 14 Tage kostenlos testen, ohne Kreditkarte.",
+  },
+  {
+    q: "Wie sicher sind meine Daten?",
+    a: "Server und Verarbeitung ausschliesslich in Deutschland, DSGVO-konform, Ende-zu-Ende-verschluesselt. Auf Wunsch AVV nach Art. 28 DSGVO. Daten werden nach Kontoloeschung innerhalb von 30 Tagen geloescht.",
+  },
+];
+
+const faqList = faqs && faqs.length > 0 ? faqs : defaultFaqs;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqList.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": f.a,
+    },
+  })),
+};
+
+// Hinweis: page-Variable steht fuer zukuenftige seiten-spezifische Anpassungen
+// (z.B. Service-Name pro Landing) bereit, wird aktuell nur als Marker benutzt.
+const dataPage = page;
+---
+
+<script
+  type="application/ld+json"
+  data-schema="service"
+  data-page={dataPage}
+  set:html={JSON.stringify(serviceSchema)}
+/>
+<script
+  type="application/ld+json"
+  data-schema="offer"
+  data-page={dataPage}
+  set:html={JSON.stringify(offerSchema)}
+/>
+<script
+  type="application/ld+json"
+  data-schema="faq"
+  data-page={dataPage}
+  set:html={JSON.stringify(faqSchema)}
+/>

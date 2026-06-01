@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SegmentLanding from "../../components/SegmentLanding.astro";
+import SchemaOrg from "../../components/SchemaOrg.astro";
 import Screenshot from "../../components/Screenshot.astro";
 import { bestand } from "../../assets/screens";
 
@@ -9,6 +10,7 @@ const description =
   "Kleiner ambulanter Pflege- oder Betreuungsdienst? QPR-2026 bereitet Sie in wenigen Stunden auf die MD-Qualitätsprüfung ab 1. Juli 2026 vor — Ampel-Check, editierbare Vorlagen, sortierte Mappe. Ohne QM-Abteilung.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/fuer/einzeldienst">
+  <SchemaOrg page="landing" />
   <SegmentLanding
     icon="🏠"
     eyebrow="Für einzelne Dienste"

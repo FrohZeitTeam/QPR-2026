@@ -2,12 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PriceTable from "../components/PriceTable.astro";
 import CTABlock from "../components/CTABlock.astro";
+import SchemaOrg from "../components/SchemaOrg.astro";
 
 const title = "Preise — QPR-2026 für ambulante Pflege- & Betreuungsdienste | QPR-2026";
 const description =
   "Preise für QPR-2026: kostenloser Readiness-Check + Vollzugang für 80 € netto/Monat pro Dienst. Für Träger der Multi-Zugang für 199 € netto/Monat, unbegrenzt Standorte. 24 Monate Laufzeit, 14 Tage kostenlos testen.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/preise">
+
+  <SchemaOrg page="preise" />
 
   <section style="background: linear-gradient(135deg, var(--color-petrol-700) 0%, var(--color-petrol-900) 100%); color: #fff; padding: 4rem 0 4.5rem;">
     <div class="container-narrow" style="text-align: center;">

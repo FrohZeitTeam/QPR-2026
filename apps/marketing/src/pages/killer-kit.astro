@@ -9,6 +9,7 @@
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CTABlock from "../components/CTABlock.astro";
+import SchemaOrg from "../components/SchemaOrg.astro";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -152,6 +153,7 @@ const items = loadKillerKit();
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/killer-kit">
+  <SchemaOrg page="killer-kit" />
   <section
     style="background: linear-gradient(135deg, var(--color-petrol-700) 0%, var(--color-petrol-900) 100%); color: #fff; padding: 4rem 0 3rem;"
     class="hero-section"

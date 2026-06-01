@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SegmentLanding from "../../components/SegmentLanding.astro";
+import SchemaOrg from "../../components/SchemaOrg.astro";
 import Screenshot from "../../components/Screenshot.astro";
 import { portfolio } from "../../assets/screens";
 
@@ -9,6 +10,7 @@ const description =
   "Mehrere Standorte und Einrichtungen auf die MD-Qualitätsprüfung 2026 vorbereiten — zentral, mit einheitlichem Stand statt Insellösungen. QPR-2026 für Träger und Verbünde der ambulanten Pflege.";
 ---
 <BaseLayout title={title} description={description} canonicalPath="/fuer/traeger">
+  <SchemaOrg page="landing" />
   <SegmentLanding
     icon="🏢"
     eyebrow="Für Träger & Verbünde"
