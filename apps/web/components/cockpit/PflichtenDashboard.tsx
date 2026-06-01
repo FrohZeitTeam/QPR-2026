@@ -130,7 +130,7 @@ export function PflichtenDashboard() {
   const [kategorieAktiv, setKategorieAktiv] = useState<Set<string>>(new Set());
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  // Rollen-Filter (Issue #261) — State im URL-Query.
+  // Rollen-Filter (Issue #261) + Status-Filter (?filter=klaerung) — State im URL-Query.
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -138,6 +138,25 @@ export function PflichtenDashboard() {
     () => parseRollenQuery(searchParams.get("rolle")),
     [searchParams],
   );
+
+  // Status-Filter aus URL (z.B. Dashboard-Card "3 Pflichten brauchen Klärung"
+  // linkt mit ?filter=klaerung). Kurzcode → echter Status-Enum-Wert.
+  const aktiverStatusFilter: string | null = useMemo(() => {
+    const f = searchParams.get("filter");
+    if (!f) return null;
+    if (f === "klaerung") return "klaerung-noetig";
+    if (f === "erforderlich") return "erforderlich";
+    if (f === "anlassbezogen") return "anlassbezogen";
+    if (f === "in-arbeit") return "in-arbeit";
+    return null;
+  }, [searchParams]);
+
+  const handleStatusFilterClear = useCallback(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("filter");
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }, [router, pathname, searchParams]);
 
   const handleRollenChange = useCallback(
     (next: Set<RolleKey>) => {
@@ -292,6 +311,9 @@ export function PflichtenDashboard() {
         // Rollen-Filter
         if (!matchesRollenFilter(pflicht.verantwortlich, aktiveRollen)) return false;
 
+        // Status-Filter aus URL (Dashboard-Cards linken hierher)
+        if (aktiverStatusFilter && pflicht.status !== aktiverStatusFilter) return false;
+
         // MD-QPR-Filter — Heuristik bis Backend ein Feld liefert:
         // wir koennen es nicht streng filtern (kein md_qpr in
         // PflichtMitStatus). State wird trotzdem getoggelt + persistiert,
@@ -309,6 +331,7 @@ export function PflichtenDashboard() {
     reifegradTab,
     kategorieAktiv,
     aktiveRollen,
+    aktiverStatusFilter,
     nurMd,
   ]);
 
@@ -324,6 +347,17 @@ export function PflichtenDashboard() {
     [override],
   );
 
+  // Lesbares Label fuer den aktiven Status-Filter (URL-getrieben).
+  const aktiverStatusFilterLabel: string | null = useMemo(() => {
+    switch (aktiverStatusFilter) {
+      case "klaerung-noetig": return "Klärung nötig";
+      case "erforderlich": return "Erforderlich";
+      case "anlassbezogen": return "Anlassbezogen";
+      case "in-arbeit": return "In Arbeit";
+      default: return null;
+    }
+  }, [aktiverStatusFilter]);
+
   return (
     <div className="space-y-5">
       {/* Top-Bar: Titel + Score-Donut + Stat-Tiles */}
@@ -337,6 +371,23 @@ export function PflichtenDashboard() {
           isLoading={isLoading}
         />
       </div>
+
+      {/* Aktiver Status-Filter (z.B. Dashboard-Link "Klärung nötig") */}
+      {aktiverStatusFilterLabel && (
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm">
+          <span className="text-amber-900">
+            Gefiltert nach Status: <strong className="font-semibold">{aktiverStatusFilterLabel}</strong>
+            {" "}— {sichtbar.length} Pflicht{sichtbar.length === 1 ? "" : "en"}.
+          </span>
+          <button
+            type="button"
+            onClick={handleStatusFilterClear}
+            className="rounded border border-amber-400 bg-white px-3 py-1 text-xs font-medium text-amber-900 hover:bg-amber-100"
+          >
+            Filter entfernen
+          </button>
+        </div>
+      )}
 
       {/* Reifegrad-Filter-Bar (sticky) */}
       <section className="sticky top-0 z-10 -mx-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-petrol-100 bg-white px-4 py-3 shadow-sm">
