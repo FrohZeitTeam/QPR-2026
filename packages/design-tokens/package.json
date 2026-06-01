@@ -1,0 +1,17 @@
+{
+  "name": "@qpr/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zentrale Design-Tokens (Farben/Spacing/Radii/Schatten) für apps/web + apps/marketing — #22.",
+  "exports": {
+    ".": "./src/tokens.mjs",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.ts": "./src/tokens.ts"
+  },
+  "main": "./src/tokens.mjs",
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs",
+    "test": "node scripts/build-tokens.mjs && test -s dist/tokens.css"
+  }
+}

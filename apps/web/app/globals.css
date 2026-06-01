@@ -1,32 +1,33 @@
 @import "tailwindcss";
 
+/* Kanonische Design-Tokens aus packages/design-tokens (single source of truth, #22).
+   Wird per `prebuild` (siehe package.json) aus tokens.ts regeneriert nach
+   app/_generated/tokens.css. Definiert Tailwind-v4-@theme-Variablen (Farben,
+   Spacing, Radien, Schatten, Typo) gemeinsam für Marketing + App. */
+@import "./_generated/tokens.css";
+
+/* Legacy-Shim: bestehende Komponenten verwenden hunderte Klassen wie
+   `bg-petrol-50`, `bg-cta`, `text-ampel-gruen`. Bis zur Migration auf die
+   kanonischen Namen (`bg-petrol-100`, `bg-action-600`, `text-ampel-a`, …)
+   bleiben diese Aliase erhalten, sind aber auf die kanonischen Hex-Werte
+   gemappt → kein CI-Drift mehr Marketing↔App. */
 @theme {
-  --color-petrol-50: #eaf0f6;
-  --color-petrol-100: #d0e1ef;
-  --color-petrol-200: #a1c3df;
+  /* Petrol-Stufen, die in der App genutzt aber nicht im kanonischen Set sind */
+  --color-petrol-50:  #EBF5FB;   /* = petrol-050 */
   --color-petrol-300: #72a5cf;
   --color-petrol-400: #4387bf;
-  --color-petrol-500: #2e86c1;
-  --color-petrol-600: #1a5276;
-  --color-petrol-700: #144060;
+  --color-petrol-600: #1a5276;   /* = action-700 */
   --color-petrol-800: #0e2e48;
-  --color-petrol-900: #081c2c;
 
-  /* Eine Marken-Quelle (= Marketing global.css / Visual-Konzept): action-600 ist die
-     CTA-BASIS, action-700 der Hover. Früher nutzte die App versehentlich den Hover-Ton
-     #1a5276 als Basis → sichtbarer CI-Drift Marketing↔App (#22). #2471A3 = 5,3:1 auf
-     Weiß (WCAG AA ✓), #1a5276 ~6:1. (#2e86c1 mit 3,97:1 wäre AA-Fail — daher NICHT.) */
-  --color-cta: #2471A3;
-  --color-cta-hover: #1a5276;
+  /* CTA-Aliase → kanonische action-Töne */
+  --color-cta:       var(--color-action-600);
+  --color-cta-hover: var(--color-action-700);
 
-  /* Ampelfarben WCAG-AA-konform (≥4.5:1 auf Weiß) — vorher gruen 4.25:1, gelb 2.99:1. */
-  --color-ampel-gruen: #1e7040;
-  --color-ampel-gelb: #8a5a12;
-  /* C („Defizit mit Risiko") als eigene Orange-Stufe ≠ D (rot) — 4-stufige A/B/C/D-Treue. */
-  --color-ampel-orange: #b5510e;
-  --color-ampel-rot: #b5341e;
-
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Ampel-Aliase (alte deutsche Namen) → kanonische A/B/C/D */
+  --color-ampel-gruen:  var(--color-ampel-a);
+  --color-ampel-gelb:   var(--color-ampel-b-text);
+  --color-ampel-orange: var(--color-ampel-c-text);
+  --color-ampel-rot:    var(--color-ampel-d);
 }
 
 @layer base {

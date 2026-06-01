@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "design-tokens": "node ../../packages/design-tokens/scripts/build-tokens.mjs",
+    "predev": "npm run design-tokens",
+    "prebuild": "npm run design-tokens",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

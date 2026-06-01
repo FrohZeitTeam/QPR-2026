@@ -22,6 +22,16 @@ dist/
 .astro/
 .turbo/
 
+# Generierte Design-Token-Artefakte (#22 — Quelle: packages/design-tokens/src/tokens.ts).
+# Werden per `prebuild`/`predev` aus den TS-Tokens regeneriert; NICHT commiten,
+# sonst entsteht erneut CI-Drift, wenn jemand die generierte CSS direkt editiert.
+apps/web/app/_generated/
+apps/marketing/src/styles/_generated/
+# Ausnahme: die kanonische dist/tokens.css im Package darf committed werden,
+# damit der Repo-Snapshot ohne Build-Step konsistent ist.
+!packages/design-tokens/dist/
+!packages/design-tokens/dist/**
+
 # OS / IDE
 .DS_Store
 .idea/

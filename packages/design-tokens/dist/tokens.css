@@ -1,0 +1,94 @@
+/* AUTO-GENERATED from packages/design-tokens/src/tokens.ts — DO NOT EDIT.
+   Quelle: packages/design-tokens/src/tokens.ts
+   Regeneration: `npm run build` im Package oder `prebuild` in beiden Apps. */
+
+@theme {
+  /* ── Farben (Palette) ── */
+  --color-petrol-900: #0E3A4F;
+  --color-petrol-700: #1A5276;
+  --color-petrol-500: #1F6E9C;
+  --color-petrol-200: #AED6F1;
+  --color-petrol-100: #D6EAF8;
+  --color-petrol-050: #EBF5FB;
+  --color-action-700: #1A5276;
+  --color-action-600: #2471A3;
+  --color-action-400: #5DADE2;
+  --color-ampel-a: #1E8449;
+  --color-ampel-b: #B7950B;
+  --color-ampel-c: #CA6F1E;
+  --color-ampel-d: #A93226;
+  --color-ampel-a-bg: #E9F7EF;
+  --color-ampel-b-bg: #FEF9E7;
+  --color-ampel-c-bg: #FEF0E7;
+  --color-ampel-d-bg: #FDEAEA;
+  --color-ampel-b-text: #8a5a12;
+  --color-ampel-c-text: #b5510e;
+  --color-urgent-bg: #FEF3C7;
+  --color-urgent-border: #FCD34D;
+  --color-urgent-text: #92400E;
+  --color-neutral-900: #1C1C1E;
+  --color-neutral-700: #3A3A40;
+  --color-neutral-600: #4A4A52;
+  --color-neutral-400: #8E8E93;
+  --color-neutral-300: #C7C7CC;
+  --color-neutral-200: #E5E5EA;
+  --color-neutral-100: #F5F5F7;
+  --color-white: #FFFFFF;
+
+  /* ── Semantische Aliase ── */
+  --color-primary: var(--color-petrol-700);
+  --color-primary-dark: var(--color-petrol-900);
+  --color-primary-soft: var(--color-petrol-100);
+  --color-accent: var(--color-action-600);
+  --color-surface: var(--color-white);
+  --color-surface-alt: var(--color-neutral-100);
+  --color-surface-dark: var(--color-petrol-050);
+  --color-ink-900: var(--color-neutral-900);
+  --color-ink-600: var(--color-neutral-600);
+  --color-ink-300: var(--color-neutral-400);
+  --color-green: var(--color-ampel-a);
+  --color-green-soft: var(--color-ampel-a-bg);
+  --color-yellow: var(--color-ampel-b);
+  --color-yellow-soft: var(--color-ampel-b-bg);
+  --color-orange: var(--color-ampel-c);
+  --color-orange-soft: var(--color-ampel-c-bg);
+  --color-red: var(--color-ampel-d);
+  --color-red-soft: var(--color-ampel-d-bg);
+  --color-outline: var(--color-neutral-200);
+
+  /* ── Spacing (8px-Basis) ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ── Border-Radius ── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 100px;
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --shadow-cta: 0 4px 14px rgba(36,113,163,0.32);
+
+  /* ── Typografie ── */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+
+  /* ── Breakpoints ── */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
