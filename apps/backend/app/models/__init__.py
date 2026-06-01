@@ -46,6 +46,7 @@ from app.models.chat_conversation import ChatConversation, ChatMessage
 from app.models.import_batch import ImportBatch, ImportItem
 from app.models.pflicht_delegation import PflichtDelegation
 from app.models.refund_request import RefundRequest
+from app.models.research_question import ResearchQuestion, ResearchUpload
 
 __all__ = [
     "Organization",
@@ -101,4 +102,6 @@ __all__ = [
     "ImportItem",
     "PflichtDelegation",
     "RefundRequest",
+    "ResearchQuestion",
+    "ResearchUpload",
 ]

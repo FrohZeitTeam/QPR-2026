@@ -44,6 +44,7 @@ from app.api.me import router as me_router
 from app.api.org import router as org_router
 from app.api.portfolio import router as portfolio_router
 from app.api.readiness import router as readiness_router
+from app.api.research_questions import router as research_questions_router
 from app.api.seal import router as seal_router
 from app.api.updates import router as updates_router
 from app.api.voice_memo import router as voice_memo_router
@@ -214,6 +215,7 @@ app.include_router(me_router)
 app.include_router(org_router)
 app.include_router(portfolio_router)
 app.include_router(readiness_router)
+app.include_router(research_questions_router)
 app.include_router(seal_router)
 app.include_router(branding_router)
 app.include_router(updates_router)
