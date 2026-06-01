@@ -225,6 +225,288 @@ class TestChatServiceTools:
         result = svc.run_tool("evil_tool", {})
         assert "error" in result
 
+    def test_pflicht_detail_with_string_date(self, db_session, onboarded_org):
+        """REGRESSIONS-Test fuer Chat-Detail-isoformat-Crash.
+
+        Atlas-YAMLs liefern ``erste_faelligkeit`` haeufig als Freitext
+        (z.B. ``"binnen 72 Stunden"`` oder ``"vor erstmaligem Einsatz"``).
+        Der Tool-Handler darf darauf NICHT mehr ``.isoformat()`` aufrufen
+        — sonst crashed der Chat in Produktion mit AttributeError, was wir
+        bei P-051/Brandschutz-Aushang real gesehen haben.
+        """
+        from datetime import date as _date
+
+        from app.atlas.models import (
+            Geltungsbereich, Pflicht, PflichtArt, PflichtInhalt, Quelle,
+        )
+
+        p_str = Pflicht(
+            id="P-STR",
+            titel="Pflicht mit String-Datum",
+            kategorie="Hygiene",
+            quelle=Quelle(
+                gesetz="IfSG",
+                paragraph="6",
+                link="https://example.test/ifsg-6",
+                abgerufen=_date(2026, 1, 1),
+            ),
+            geltungsbereich=Geltungsbereich(branche=[]),
+            pflicht=PflichtInhalt(
+                art=PflichtArt.MELDUNG,
+                beschreibung="Meldung infektioeser Erkrankungen.",
+                verantwortlich=["qmb"],
+                frequenz="anlassbezogen",
+                # ⚠️ String statt date — Atlas-Schema erlaubt das.
+                erste_faelligkeit="binnen 72 Stunden",
+            ),
+            cross_refs=[],
+        )
+
+        repo = _StubAtlasRepo()
+        repo._by_id["P-STR"] = p_str  # noqa: SLF001 — Test-Patching
+
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        svc = cockpit_chat.ChatService(
+            db=db_session, org_id=org_id, atlas_repo=repo,
+        )
+        # Vor dem Fix: AttributeError → in run_tool als {"error": ...} gefangen.
+        # Nach dem Fix: erfolgreicher Detail-Block, String passiert durch.
+        result = svc.run_tool("get_pflicht_detail", {"pflicht_id": "P-STR"})
+        assert "error" not in result, f"Crashed mit: {result.get('error')}"
+        assert result["id"] == "P-STR"
+        assert result["pflicht"]["erste_faelligkeit"] == "binnen 72 Stunden"
+
+    def test_pflicht_detail_includes_inferenz_and_recherche(
+        self, db_session, onboarded_org,
+    ):
+        """Detail-Tool muss inferenz (kompakt), recherche_notiz,
+        entwurf_disclaimer, md_qpr_aspekt, cross_refs (resolved mit Titel),
+        aufbewahrung_jahre, sanktion (komplett), verantwortlich und frequenz
+        zurueckliefern — damit die KI WARUM/WIE/WO-Fragen beantworten kann
+        und die Atlas-Entwurf-Disclaimer-Pflicht eingehalten wird."""
+        from datetime import date as _date
+
+        from app.atlas.models import (
+            Geltungsbereich, InferenzRegel, Pflicht, PflichtArt,
+            PflichtInhalt, Quelle,
+        )
+
+        p_rich = Pflicht(
+            id="P-RICH",
+            titel="Reiche Pflicht",
+            kategorie="Arbeitsschutz",
+            quelle=Quelle(
+                gesetz="GefStoffV",
+                paragraph="§ 6",
+                link="https://example.test/gefstoffv-6",
+                abgerufen=_date(2026, 1, 1),
+            ),
+            geltungsbereich=Geltungsbereich(branche=["pflege-ambulant"]),
+            pflicht=PflichtInhalt(
+                art=PflichtArt.BESTELLUNG,
+                beschreibung="Fachkundige Person fuer Gefahrstoffe benennen.",
+                verantwortlich=["inhaber", "pdl"],
+                frequenz="anlassbezogen",
+                erste_faelligkeit="vor erstmaligem Einsatz",
+                nachweis={"typ": "bestellung", "aufbewahrung_jahre": 10},
+            ),
+            inferenz=[
+                InferenzRegel(
+                    wenn={"branche": {"in": ["pflege-ambulant"]}},
+                    dann={
+                        "status_vorschlag": "erforderlich",
+                        "begruendung": "GefStoffV § 6 greift ab erstem MA.",
+                        "next_steps": ["Pflichtenuebertragung aufsetzen"],
+                    },
+                ),
+            ],
+            cross_refs=["P-051"],
+            # extras (model_extra) via model_config extra="allow":
+            tags=["gefahrstoffe", "rolle"],
+            sanktion={
+                "ordnungswidrigkeit": True,
+                "geldbusse_bis_eur": None,
+                "freiheitsstrafe_bis_jahre": None,
+                "rechtsgrundlage": "GefStoffV § 22 i.V.m. ChemG § 26",
+            },
+            recherche_notiz=(
+                "Recherche ohne Live-Web-Tools — Quellen manuell verifizieren "
+                "vor Atlas-Reife review."
+            ),
+            md_qpr_aspekt={
+                "betrifft": ["leitung"],
+                "pruefteil": ["7.2"],
+            },
+        )
+
+        repo = _StubAtlasRepo()
+        repo._by_id["P-RICH"] = p_rich  # noqa: SLF001
+
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        svc = cockpit_chat.ChatService(
+            db=db_session, org_id=org_id, atlas_repo=repo,
+        )
+        result = svc.run_tool("get_pflicht_detail", {"pflicht_id": "P-RICH"})
+        assert "error" not in result, f"Crash: {result.get('error')}"
+
+        # Inferenz: kompakt, 1 Regel
+        assert isinstance(result["inferenz"], list)
+        assert len(result["inferenz"]) == 1
+        regel = result["inferenz"][0]
+        assert regel["status_vorschlag"] == "erforderlich"
+        assert "GefStoffV" in regel["begruendung"]
+        assert "wenn" in regel
+
+        # Recherche-Notiz + Entwurf-Disclaimer (manuell verifizieren → True)
+        assert "manuell verifizieren" in result["recherche_notiz"]
+        assert result["entwurf_disclaimer"] is True
+
+        # md_qpr_aspekt
+        assert result["md_qpr_aspekt"]["betrifft"] == ["leitung"]
+        assert result["md_qpr_aspekt"]["pruefteil"] == ["7.2"]
+
+        # cross_refs resolved (mit Titel — P-051 ist im Stub-Repo)
+        assert result["cross_refs"] == [
+            {"id": "P-051", "titel": "Brandschutz-Aushang"},
+        ]
+
+        # aufbewahrung_jahre aus nachweis-Subdict
+        assert result["aufbewahrung_jahre"] == 10
+
+        # sanktion komplett
+        assert result["sanktion"]["ordnungswidrigkeit"] is True
+        assert result["sanktion"]["rechtsgrundlage"].startswith("GefStoffV")
+
+        # verantwortlich + frequenz auf Top-Level (vorher nur in pflicht-Block)
+        assert result["verantwortlich"] == ["inhaber", "pdl"]
+        assert result["frequenz"] == "anlassbezogen"
+
+    def test_get_pflicht_relevanz_grund_unbekannte_id(
+        self, db_session, onboarded_org,
+    ):
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        svc = cockpit_chat.ChatService(
+            db=db_session, org_id=org_id, atlas_repo=_StubAtlasRepo(),
+        )
+        result = svc.run_tool(
+            "get_pflicht_relevanz_grund", {"pflicht_id": "P-XXX"},
+        )
+        assert "error" in result
+
+    def test_get_pflicht_relevanz_grund_irrelevant_pfad(
+        self, db_session, onboarded_org,
+    ):
+        """Pflicht mit Geltungsbereich, der nicht zur Org passt → relevant=False."""
+        from datetime import date
+
+        from app.atlas.models import (
+            Geltungsbereich, Pflicht, PflichtArt, PflichtInhalt, Quelle,
+        )
+
+        # Pflicht nur fuer stationaere Pflege → unsere ambulant-Org matcht NICHT.
+        p_off = Pflicht(
+            id="P-OFF",
+            titel="Stationaere-Only-Pflicht",
+            kategorie="Test",
+            quelle=Quelle(
+                gesetz="X", paragraph="1", link="https://example.test/x",
+                abgerufen=date(2026, 1, 1),
+            ),
+            geltungsbereich=Geltungsbereich(branche=["pflege-stationaer"]),
+            pflicht=PflichtInhalt(
+                art=PflichtArt.DOKUMENTATION,
+                beschreibung="Nur stationaer.",
+                verantwortlich=["inhaber"],
+                frequenz="jaehrlich",
+            ),
+            cross_refs=[],
+        )
+        repo = _StubAtlasRepo()
+        repo._by_id["P-OFF"] = p_off  # noqa: SLF001 — Test-Patching
+
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        svc = cockpit_chat.ChatService(
+            db=db_session, org_id=org_id, atlas_repo=repo,
+        )
+        result = svc.run_tool(
+            "get_pflicht_relevanz_grund", {"pflicht_id": "P-OFF"},
+        )
+        assert result["relevant"] is False
+        assert "Geltungsbereich" in result["begruendung"]
+        assert result["id"] == "P-OFF"
+
+    def test_get_pflicht_relevanz_grund_relevant_mit_inferenz(
+        self, db_session, onboarded_org,
+    ):
+        """Pflicht im Geltungsbereich + matchende Inferenz-Regel → relevant=True
+        mit geltungsbereich_match + inferenz_match (wenn/dann)."""
+        from datetime import date
+
+        from app.atlas.models import (
+            Geltungsbereich, InferenzRegel, Pflicht, PflichtArt,
+            PflichtInhalt, Quelle,
+        )
+
+        # Pflicht ohne Branche-Beschraenkung + Inferenz-Regel die immer matcht
+        # (org_dienst_kfz=True ist Default im OrgProfil).
+        p_rel = Pflicht(
+            id="P-REL",
+            titel="Pflicht mit Inferenz",
+            kategorie="Test",
+            quelle=Quelle(
+                gesetz="Y", paragraph="2", link="https://example.test/y",
+                abgerufen=date(2026, 1, 1),
+            ),
+            geltungsbereich=Geltungsbereich(branche=[]),
+            pflicht=PflichtInhalt(
+                art=PflichtArt.DOKUMENTATION,
+                beschreibung="Relevante Test-Pflicht.",
+                verantwortlich=["inhaber"],
+                frequenz="jaehrlich",
+            ),
+            inferenz=[
+                InferenzRegel(
+                    wenn={"org.dienst_kfz": True},
+                    dann={
+                        "status_vorschlag": "erforderlich",
+                        "begruendung": "Org hat Dienst-Kfz → UVV-Pruefung Pflicht.",
+                        "next_steps": ["Pruefintervall festlegen"],
+                    },
+                ),
+            ],
+            cross_refs=[],
+        )
+        repo = _StubAtlasRepo()
+        repo._by_id["P-REL"] = p_rel  # noqa: SLF001 — Test-Patching
+
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        svc = cockpit_chat.ChatService(
+            db=db_session, org_id=org_id, atlas_repo=repo,
+        )
+        result = svc.run_tool(
+            "get_pflicht_relevanz_grund", {"pflicht_id": "P-REL"},
+        )
+        assert result["relevant"] is True
+        assert result["id"] == "P-REL"
+        # Geltungsbereich-Match enthaelt alle erwarteten Schluessel
+        gb = result["geltungsbereich_match"]
+        assert {"rechtsform", "groesse", "branche", "bundesland", "leistung"} <= gb.keys()
+        # Inferenz-Match: wenn-Regel + dann.status_vorschlag + dann.begruendung
+        inf = result["inferenz_match"]
+        assert inf is not None
+        assert inf["wenn"] == {"org.dienst_kfz": True}
+        assert inf["dann"]["status_vorschlag"] == "erforderlich"
+        assert "Dienst-Kfz" in inf["dann"]["begruendung"]
+
+    def test_get_pflicht_relevanz_grund_ist_in_tool_specs(self):
+        """Tool muss in der Spec-Liste auftauchen, damit Anthropic es kennt."""
+        specs = cockpit_chat._tool_specs()
+        names = [s["name"] for s in specs]
+        assert "get_pflicht_relevanz_grund" in names
+        spec = next(s for s in specs if s["name"] == "get_pflicht_relevanz_grund")
+        assert "pflicht_id" in spec["input_schema"]["required"]
+        assert "Inferenz" in spec["description"]
+
 
 # ─── Service-Level: Tool-Use-Loop ───────────────────────────────────────────
 

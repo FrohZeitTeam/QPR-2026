@@ -33,13 +33,13 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.atlas import AtlasFilter
+from app.atlas import AtlasFilter, InferenceEngine
 from app.core.settings import settings
 from app.repositories import (
     chat_repository,
@@ -74,7 +74,20 @@ _SYSTEM_PROMPT = (
     "Wenn du eine Pflicht nennst, gib die Pflicht-ID (z.B. P-051) und die "
     "Rechtsquelle (Gesetz/Paragraf) an, die du aus den Tool-Results gelesen "
     "hast. Wenn du etwas nicht aus den Tools belegen kannst, sag das offen — "
-    "rate nicht und erfinde keine Pflicht-IDs."
+    "rate nicht und erfinde keine Pflicht-IDs. "
+    "Wenn der User fragt 'Warum gilt das fuer mich?', 'Wo steht das?' oder "
+    "warum eine Pflicht relevant ist, nutze get_pflicht_relevanz_grund VOR "
+    "get_pflicht_detail — das Tool liefert den Inferenz-Trace (Geltungsbereich-"
+    "Match + gematchte Wenn-Dann-Regel). "
+    "Antwort-Format wenn du EINE konkrete Pflicht beschreibst: "
+    "'Laut Atlas-Pflicht {id} aus {quelle.gesetz} §{quelle.paragraph}: "
+    "{pflicht.beschreibung}. Sanktion: {sanktion}. Naechste Schritte: "
+    "{inferenz[0].begruendung if vorhanden}.' "
+    "WICHTIG (Entwurf-Disclaimer): Wenn das Tool-Result 'entwurf_disclaimer': "
+    "true liefert ODER recherche_notiz den Hinweis 'manuell verifizieren' "
+    "enthaelt, MUSST du am Ende deiner Antwort warnen: "
+    "'Hinweis: diese Pflicht ist im Atlas noch im Entwurf-Status, bitte "
+    "zusaetzlich juristisch pruefen.'"
 )
 
 _KEYWORD_LIMIT = 25  # Max Pflichten in list-Tool-Result (sonst zu viel Kontext)
@@ -135,6 +148,28 @@ def _tool_specs() -> list[dict[str, Any]]:
                 "type": "object",
                 "properties": {},
                 "required": [],
+            },
+        },
+        {
+            "name": "get_pflicht_relevanz_grund",
+            "description": (
+                "Erklaert warum eine Atlas-Pflicht fuer die aktuelle Org gilt, "
+                "mit Inferenz-Trace. Liefert (1) ob die Pflicht ueberhaupt im "
+                "Geltungsbereich der Org liegt (Rechtsform/Groesse/Branche/"
+                "Bundesland/Leistung), und (2) welche Wenn-Dann-Regel aus der "
+                "Inferenz greift inkl. Status-Vorschlag und Begruendung. "
+                "Nutze dieses Tool VOR get_pflicht_detail, wenn der User "
+                "fragt 'Warum gilt das fuer mich?' oder 'Wo steht das?'."
+            ),
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "pflicht_id": {
+                        "type": "string",
+                        "description": "Pflicht-ID wie 'P-051'.",
+                    },
+                },
+                "required": ["pflicht_id"],
             },
         },
         {
@@ -225,6 +260,7 @@ class ChatService:
 
         extras = pflicht.model_extra or {}
         quelle = pflicht.quelle.model_dump() if pflicht.quelle else {}
+        nachweis = pflicht.pflicht.nachweis or {}
         pflicht_block = {
             "art": (
                 pflicht.pflicht.art.value
@@ -234,17 +270,58 @@ class ChatService:
             "beschreibung": pflicht.pflicht.beschreibung,
             "verantwortlich": list(pflicht.pflicht.verantwortlich or []),
             "frequenz": pflicht.pflicht.frequenz,
-            "erste_faelligkeit": (
-                pflicht.pflicht.erste_faelligkeit.isoformat()
-                if pflicht.pflicht.erste_faelligkeit else None
-            ),
+            # ACHTUNG: Atlas-Schema erlaubt erste_faelligkeit als String
+            # (z.B. "binnen 72 Stunden") UND optional als ISO-date. Hart
+            # .isoformat() crashed daher auf realen YAMLs → defensiver
+            # Type-Check.
+            "erste_faelligkeit": _safe_iso(pflicht.pflicht.erste_faelligkeit),
         }
 
-        # Quelle als Dict serialisieren (date → ISO).
-        quelle_clean = {
-            k: (v.isoformat() if hasattr(v, "isoformat") else v)
-            for k, v in quelle.items()
-        }
+        # Quelle defensiv: date-Felder via _safe_iso, Strings passieren durch.
+        quelle_clean = {k: _safe_iso(v) for k, v in quelle.items()}
+
+        # Inferenz: kompakte Liste {wenn, status_vorschlag, begruendung}
+        inferenz_kompakt: list[dict[str, Any]] = []
+        for regel in (pflicht.inferenz or []):
+            wenn = regel.wenn if isinstance(regel.wenn, dict) else {}
+            dann = regel.dann if isinstance(regel.dann, dict) else {}
+            inferenz_kompakt.append({
+                "wenn": wenn,
+                "status_vorschlag": dann.get("status_vorschlag"),
+                "begruendung": dann.get("begruendung"),
+            })
+
+        # recherche_notiz: Atlas-Reife-Hinweis (max 2000 chars). Wenn der
+        # Text "manuell verifizieren" enthaelt, ist die Pflicht im Entwurf-
+        # Status → Disclaimer-Flag fuer die KI.
+        recherche_notiz_raw = extras.get("recherche_notiz")
+        recherche_notiz: str | None = None
+        entwurf_disclaimer = False
+        if isinstance(recherche_notiz_raw, str) and recherche_notiz_raw.strip():
+            recherche_notiz = recherche_notiz_raw[:2000]
+            if "manuell verifizieren" in recherche_notiz_raw.lower():
+                entwurf_disclaimer = True
+
+        # md_qpr_aspekt: { betrifft: [...], pruefteil: [...] }
+        md_qpr_raw = extras.get("md_qpr_aspekt") or {}
+        md_qpr_aspekt = {
+            "betrifft": list(md_qpr_raw.get("betrifft") or []),
+            "pruefteil": list(md_qpr_raw.get("pruefteil") or []),
+        } if isinstance(md_qpr_raw, dict) else None
+
+        # cross_refs aufgeloest (mit Titel — falls Ziel im Atlas)
+        cross_refs_resolved: list[dict[str, Any]] = []
+        for ref_id in (pflicht.cross_refs or []):
+            ziel = self.atlas_repo.get(ref_id)
+            cross_refs_resolved.append({
+                "id": ref_id,
+                "titel": ziel.titel if ziel is not None else None,
+            })
+
+        # aufbewahrung_jahre kann auf nachweis.aufbewahrung_jahre liegen
+        aufbewahrung_jahre = None
+        if isinstance(nachweis, dict):
+            aufbewahrung_jahre = nachweis.get("aufbewahrung_jahre")
 
         return {
             "id": pflicht.id,
@@ -253,15 +330,103 @@ class ChatService:
             "tier": self.atlas_repo.get_tier(pflicht.id),
             "quelle": quelle_clean,
             "pflicht": pflicht_block,
+            "verantwortlich": list(pflicht.pflicht.verantwortlich or []),
+            "frequenz": pflicht.pflicht.frequenz,
             "sanktion": extras.get("sanktion"),
-            "cross_refs": list(pflicht.cross_refs or []),
+            "cross_refs": cross_refs_resolved,
             "tags": list(extras.get("tags") or []),
+            "inferenz": inferenz_kompakt,
+            "recherche_notiz": recherche_notiz,
+            "entwurf_disclaimer": entwurf_disclaimer,
+            "md_qpr_aspekt": md_qpr_aspekt,
+            "aufbewahrung_jahre": aufbewahrung_jahre,
         }
 
     # ── Tool: get_org_profil ─────────────────────────────────────────────
     def _tool_get_org_profil(self) -> dict[str, Any]:
         profil = build_org_profil_from_db(self.db, self.org_id)
         return profil.as_flat_dict()
+
+    # ── Tool: get_pflicht_relevanz_grund ─────────────────────────────────
+    def _tool_get_pflicht_relevanz_grund(self, pflicht_id: str) -> dict[str, Any]:
+        """Erklaert WARUM eine Pflicht fuer die Org relevant ist.
+
+        Ablauf:
+        1) Pflicht aus Atlas laden — Fehler wenn unbekannt.
+        2) AtlasFilter.matches() prueft Geltungsbereich (N1).
+           Nicht im Geltungsbereich → relevant=False.
+        3) InferenceEngine.evaluate() liefert die erste matchende
+           Wenn-Dann-Regel (N2) inkl. Status-Vorschlag + Begruendung.
+        4) Antwort enthaelt Geltungsbereich-Spec und Inferenz-Trace.
+        """
+        pflicht = self.atlas_repo.get(pflicht_id)
+        if pflicht is None:
+            return {"error": f"Pflicht-ID '{pflicht_id}' nicht im Atlas gefunden"}
+
+        profil = build_org_profil_from_db(self.db, self.org_id)
+
+        # (1) Geltungsbereich-Match (N1)
+        filt = AtlasFilter(self.atlas_repo)
+        match, unvollstaendig = filt.matches(pflicht, profil)
+        if not match:
+            return {
+                "id": pflicht.id,
+                "titel": pflicht.titel,
+                "relevant": False,
+                "begruendung": "Pflicht greift nicht (Geltungsbereich).",
+                "geltungsbereich": pflicht.geltungsbereich.model_dump(),
+            }
+
+        gb_spec = pflicht.geltungsbereich.model_dump()
+        geltungsbereich_match = {
+            "rechtsform": {
+                "erwartet": list(gb_spec.get("rechtsform") or []) or "alle",
+                "org_wert": profil.rechtsform,
+            },
+            "groesse": {
+                "erwartet": gb_spec.get("groesse") or {},
+                "org_beschaeftigte": profil.groesse_min_beschaeftigte,
+            },
+            "branche": {
+                "erwartet": list(gb_spec.get("branche") or []) or "alle",
+                "org_wert": list(profil.branche or []),
+            },
+            "bundesland": {
+                "erwartet": gb_spec.get("bundesland") or "alle",
+                "org_wert": list(profil.bundesland or []),
+            },
+            "leistung": {
+                "erwartet": list(gb_spec.get("leistung") or []) or "alle",
+                "org_wert": list(profil.leistung or []),
+            },
+            "profil_unvollstaendig": unvollstaendig,
+        }
+
+        # (2) Inferenz-Match (N2) — erste matchende Regel gewinnt
+        engine = InferenceEngine()
+        inf_result = engine.evaluate(pflicht, profil)
+        inferenz_match: dict[str, Any] | None = None
+        if inf_result is not None and pflicht.inferenz:
+            regel = pflicht.inferenz[inf_result.matched_regel_index]
+            inferenz_match = {
+                "regel_index": inf_result.matched_regel_index,
+                "wenn": dict(regel.wenn or {}),
+                "dann": {
+                    "status_vorschlag": inf_result.status_vorschlag.value,
+                    "begruendung": inf_result.begruendung,
+                    "next_steps": list(inf_result.next_steps or []),
+                    "review_in_monaten": inf_result.review_in_monaten,
+                },
+                "profil_unvollstaendig": inf_result.profil_unvollstaendig,
+            }
+
+        return {
+            "id": pflicht.id,
+            "titel": pflicht.titel,
+            "relevant": True,
+            "geltungsbereich_match": geltungsbereich_match,
+            "inferenz_match": inferenz_match,
+        }
 
     # ── Tool: get_org_status ─────────────────────────────────────────────
     def _tool_get_org_status(self, pflicht_id: str | None = None) -> dict[str, Any]:
@@ -309,6 +474,12 @@ class ChatService:
                     result = {"error": "pflicht_id ist required."}
                 else:
                     result = self._tool_get_pflicht_detail(str(pflicht_id))
+            elif name == "get_pflicht_relevanz_grund":
+                pflicht_id = sanitized.get("pflicht_id")
+                if not pflicht_id:
+                    result = {"error": "pflicht_id ist required."}
+                else:
+                    result = self._tool_get_pflicht_relevanz_grund(str(pflicht_id))
             elif name == "get_org_profil":
                 result = self._tool_get_org_profil()
             elif name == "get_org_status":
@@ -333,6 +504,36 @@ class ChatService:
         return [r.to_dict() for r in self._tool_records]
 
 
+def _safe_iso(val: Any) -> Any:
+    """Defensiver date-Serializer fuer Atlas-Felder.
+
+    Hintergrund: Das Atlas-YAML-Schema erlaubt fuer Datumsfelder zwei Formen
+    nebeneinander —
+      * echtes ISO-date (Pydantic parst es als ``datetime.date``), oder
+      * Freitext-Frist wie ``"binnen 72 Stunden"`` /
+        ``"vor erstmaligem Einsatz"`` (Pydantic laesst den String stehen,
+        weil ``erste_faelligkeit`` als ``str | None`` typisiert ist).
+
+    Ohne diesen Helper crashed ``val.isoformat()`` auf den Freitext-Werten
+    mit ``AttributeError: 'str' object has no attribute 'isoformat'`` —
+    in Produktion genau der Chat-Detail-Crash, der mit P-051/Brandschutz-
+    Aushang sichtbar wurde.
+    """
+    if val is None:
+        return None
+    if isinstance(val, (date, datetime)):
+        return val.isoformat()
+    if isinstance(val, str):
+        return val
+    # Pydantic-Strings oder andere isoformat-fähige Objekte
+    if hasattr(val, "isoformat"):
+        try:
+            return val.isoformat()
+        except Exception:
+            return str(val)
+    return None
+
+
 def _summarize_tool_result(
     tool: str, raw_input: dict[str, Any], result: dict[str, Any],
 ) -> str:
@@ -344,6 +545,15 @@ def _summarize_tool_result(
         if "error" in result:
             return f"get_pflicht_detail({args}) → {result['error']}"
         return f"get_pflicht_detail({args}) → {result.get('titel', '?')}"
+    if tool == "get_pflicht_relevanz_grund":
+        if "error" in result:
+            return f"get_pflicht_relevanz_grund({args}) → {result['error']}"
+        if not result.get("relevant"):
+            return f"get_pflicht_relevanz_grund({args}) → nicht relevant"
+        inf = result.get("inferenz_match") or {}
+        dann = inf.get("dann") or {}
+        status = dann.get("status_vorschlag") or "ohne-Inferenz"
+        return f"get_pflicht_relevanz_grund({args}) → relevant ({status})"
     if tool == "get_org_profil":
         return "get_org_profil() → Profil geladen"
     if tool == "get_org_status":
