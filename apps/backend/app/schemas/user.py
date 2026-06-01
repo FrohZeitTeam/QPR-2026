@@ -22,6 +22,10 @@ class UserResponse(BaseModel):
     # R&D-Admin-Flag — Frontend gibt darauf z.B. Zugang zur /admin/research-Page frei.
     # Default false: jeder normale Kunde sieht den Admin-Bereich nicht.
     is_admin: bool = False
+    # Tutorial-Wizard (#299): Frontend liest beim Mount, ob der Wizard schon
+    # durchlaufen wurde und welcher Use-Case gewählt wurde.
+    tutorial_completed: bool = False
+    tutorial_use_case: str | None = None
 
     @computed_field  # type: ignore[prop-decorator]
     @property

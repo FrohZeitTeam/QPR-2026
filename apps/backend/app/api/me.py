@@ -1,3 +1,6 @@
+from datetime import datetime
+from typing import Literal
+
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -188,3 +191,95 @@ def dismiss_onboarding_coach(
             entity_id=user.id,
         )
     return {"ok": True, "onboarding_coach_dismissed": True}
+
+
+# ── Tutorial-Wizard (Issue #299) ─────────────────────────────────────────────
+
+# Use-Case-Slugs des Wizards. Pydantic-Literal statt CHECK-Constraint, weil
+# sich die Liste in den nächsten Sprints noch ändern wird.
+TutorialUseCase = Literal[
+    "md-prep", "compliance-laufend", "konkrete-frage", "vorlagen", "alles"
+]
+
+
+class TutorialCompletionResponse(BaseModel):
+    completed: bool
+    use_case: str | None = None
+    completed_at: datetime | None = None
+
+
+class TutorialCompletionRequest(BaseModel):
+    # use_case ist optional, weil im Reset-Mode (completed=false) der
+    # Frontend-Code nicht zwingend einen Use-Case mitschickt. Bei completed=true
+    # MUSS er gesetzt sein — das prüfen wir manuell, damit wir eine sprechende
+    # Fehlermeldung liefern können.
+    use_case: TutorialUseCase | None = None
+    completed: bool = True
+
+
+@router.get("/tutorial-completion", response_model=TutorialCompletionResponse)
+def get_tutorial_completion(
+    ctx: CurrentContext = Depends(get_current_context),
+):
+    """Aktueller Tutorial-Status für den eingeloggten User.
+
+    Frontend nutzt das beim Mount der App, um zu entscheiden, ob der Wizard
+    angezeigt wird oder die Haupt-UI direkt erscheint.
+    """
+    user = ctx.user
+    return TutorialCompletionResponse(
+        completed=user.tutorial_completed,
+        use_case=user.tutorial_use_case,
+        completed_at=user.tutorial_completed_at,
+    )
+
+
+@router.put("/tutorial-completion", response_model=TutorialCompletionResponse)
+def update_tutorial_completion(
+    payload: TutorialCompletionRequest,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Setzt den Tutorial-Status.
+
+    - ``completed=true`` + ``use_case=...``: Wizard abgeschlossen, completed_at
+      auf jetzt.
+    - ``completed=false``: Reset-Mode — alle drei Felder zurück auf Default
+      (Support-Workflow: "Wizard nochmal zeigen").
+    """
+    user = ctx.user
+
+    if payload.completed:
+        if payload.use_case is None:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="use_case ist erforderlich, wenn completed=true",
+            )
+        user.tutorial_completed = True
+        user.tutorial_use_case = payload.use_case
+        user.tutorial_completed_at = datetime.utcnow()
+        audit_action = "user.tutorial_complete"
+    else:
+        user.tutorial_completed = False
+        user.tutorial_use_case = None
+        user.tutorial_completed_at = None
+        audit_action = "user.tutorial_reset"
+
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+
+    audit_repository.append(
+        db,
+        user_id=user.id,
+        org_id=user.org_id,
+        action=audit_action,
+        entity_type="user",
+        entity_id=user.id,
+    )
+
+    return TutorialCompletionResponse(
+        completed=user.tutorial_completed,
+        use_case=user.tutorial_use_case,
+        completed_at=user.tutorial_completed_at,
+    )

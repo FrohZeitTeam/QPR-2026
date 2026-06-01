@@ -60,6 +60,17 @@ class User(Base):
         Boolean, default=False, server_default="false", nullable=False
     )
 
+    # Tutorial-Wizard (#299): persistierter Wizard-Status nach Erst-Login.
+    # `tutorial_use_case` ist einer der Slugs (md-prep | compliance-laufend |
+    # konkrete-frage | vorlagen | alles) — Validation server-seitig in der
+    # Pydantic-Schema-Klasse, nicht per CHECK-Constraint (Use-Cases sind noch
+    # in Bewegung). Reset-Mode setzt alle drei Felder zurück.
+    tutorial_completed: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=sa.false(), nullable=False
+    )
+    tutorial_use_case: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    tutorial_completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, nullable=False
     )
