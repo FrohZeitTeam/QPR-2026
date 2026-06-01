@@ -402,22 +402,27 @@ class ChatService:
             "profil_unvollstaendig": unvollstaendig,
         }
 
-        # (2) Inferenz-Match (N2) — erste matchende Regel gewinnt
+        # (2) Inferenz-Match (N2) — erste matchende Regel gewinnt.
+        # Sprint 3: wir verwenden ``evaluate_single(trace=True)``, damit der
+        # Chat dieselbe strukturierte Erklaerung liefert wie der Admin-Debug-
+        # Drawer (welches wenn-Feld hat wie gematcht, welche Felder fehlen).
         engine = InferenceEngine()
-        inf_result = engine.evaluate(pflicht, profil)
+        trace = engine.evaluate_single(pflicht, profil, trace=True)
+        assert isinstance(trace, dict)  # trace=True → immer dict
         inferenz_match: dict[str, Any] | None = None
-        if inf_result is not None and pflicht.inferenz:
-            regel = pflicht.inferenz[inf_result.matched_regel_index]
+        if trace["matched_rule_index"] is not None and pflicht.inferenz:
+            regel = pflicht.inferenz[trace["matched_rule_index"]]
             inferenz_match = {
-                "regel_index": inf_result.matched_regel_index,
+                "regel_index": trace["matched_rule_index"],
                 "wenn": dict(regel.wenn or {}),
                 "dann": {
-                    "status_vorschlag": inf_result.status_vorschlag.value,
-                    "begruendung": inf_result.begruendung,
-                    "next_steps": list(inf_result.next_steps or []),
-                    "review_in_monaten": inf_result.review_in_monaten,
+                    "status_vorschlag": trace["status_vorschlag"],
+                    "begruendung": trace["begruendung"],
+                    "next_steps": list(regel.dann.get("next_steps") or []),
+                    "review_in_monaten": regel.dann.get("review_in_monaten"),
                 },
-                "profil_unvollstaendig": inf_result.profil_unvollstaendig,
+                "matched_wenn_fields": trace["matched_wenn_fields"],
+                "profil_unvollstaendig_felder": trace["profil_unvollstaendig_felder"],
             }
 
         return {
@@ -426,6 +431,10 @@ class ChatService:
             "relevant": True,
             "geltungsbereich_match": geltungsbereich_match,
             "inferenz_match": inferenz_match,
+            # Sprint 3: vollstaendiges Trace mit ausgewerteten Bedingungen.
+            # Auch ohne match (None) verfuegbar, damit das Chat-UI sagen kann
+            # "Profil unvollstaendig — diese Felder fehlen".
+            "inferenz_trace": trace,
         }
 
     # ── Tool: get_org_status ─────────────────────────────────────────────

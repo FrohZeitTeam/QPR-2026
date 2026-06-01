@@ -15,14 +15,16 @@ from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.atlas import AtlasFilter
+from app.atlas.inference import InferenceEngine
 from app.atlas.loader import TemplateInfo
-from app.core.auth import CurrentContext, require_role
+from app.core.auth import CurrentContext, require_admin, require_role
 from app.db.session import get_db
 from app.models.user import User
 from app.repositories import org_pflicht_status_repository as status_repo
 from app.schemas.cockpit_atlas import (
     AbhaengigkeitenRead, CalendarEntryOut, ComplianceScore, CrossRefRead,
-    GeltungsbereichRead, InferenzRunResult, MdQprAspektRead, NachweisRead,
+    GeltungsbereichRead, InferenzRunResult, InferenzTraceRead,
+    InferenzTraceWennFeld, MdQprAspektRead, NachweisRead,
     OverrideRequest, PflichtDetailRead, PflichtInhaltRead, PflichtMitStatus,
     QuelleRead, SanktionRead, StatusHistoryEntry, TemplateRead,
 )
@@ -441,6 +443,56 @@ def get_pflicht_detail(
         ueberschrieben_durch_email=ueberschrieben_email,
         inferenz_begruendung=begruendung,
         templates=template_reads,
+    )
+
+
+# ─── Sprint 3: Inferenz-Trace (Admin-Debug-Modus) ───────────────────────────
+
+
+@router.get(
+    "/pflicht/{pflicht_id}/inferenz-trace",
+    response_model=InferenzTraceRead,
+)
+def get_inferenz_trace(
+    pflicht_id: str,
+    request: Request,
+    ctx: CurrentContext = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> InferenzTraceRead:
+    """Admin-Debug: zeigt, WIE die Inferenz-Engine zu ihrer Empfehlung kam.
+
+    Liefert pro wenn-Feld der gematchten Regel den Profil-Wert, den
+    Vergleichs-Operator und den im Atlas hinterlegten Wert. Zusaetzlich
+    werden Profil-Felder gelistet, die fuer eine sichere Bewertung fehlen.
+
+    Strikt ``require_admin`` (R&D-Whitelist) — nicht rollen-basiert: das ist
+    ein Diagnose-Tool, kein Org-Feature. Die Auswertung laeuft trotzdem
+    gegen die org_id aus ``ctx`` (die Org des eingeloggten Admins) — kein
+    Cross-Tenant-Path-Param.
+    """
+    atlas_repo = _get_atlas_repo(request)
+    pflicht = atlas_repo.get(pflicht_id)
+    if pflicht is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Pflicht-ID '{pflicht_id}' nicht im Atlas gefunden",
+        )
+
+    profil = build_org_profil_from_db(db, ctx.org_id)
+    engine = InferenceEngine()
+    trace = engine.evaluate_single(pflicht, profil, trace=True)
+    # trace ist hier IMMER ein dict (trace=True), aber Type-Narrow fuer mypy.
+    assert isinstance(trace, dict)
+
+    return InferenzTraceRead(
+        pflicht_id=trace["pflicht_id"],
+        status_vorschlag=trace["status_vorschlag"],
+        begruendung=trace["begruendung"],
+        matched_rule_index=trace["matched_rule_index"],
+        matched_wenn_fields=[
+            InferenzTraceWennFeld(**f) for f in trace["matched_wenn_fields"]
+        ],
+        profil_unvollstaendig_felder=trace["profil_unvollstaendig_felder"],
     )
 
 

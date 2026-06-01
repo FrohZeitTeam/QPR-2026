@@ -1,8 +1,8 @@
-"""Schemas für die Atlas-Cockpit-Endpunkte (Issues #247 + #248 + #249 + #250 + #253 + #259 + #258)."""
+"""Schemas für die Atlas-Cockpit-Endpunkte (Issues #247 + #248 + #249 + #250 + #253 + #259 + #258 + Sprint-3-Inferenz-Trace)."""
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -257,3 +257,37 @@ class PflichtDetailRead(BaseModel):
     # Atlas-Template-File-Infrastructure: leere Liste wenn keine Vorlage
     # gepflegt — UI zeigt dann "Vorlagen werden gepflegt …".
     templates: list[TemplateRead] = Field(default_factory=list)
+
+
+# ─── Sprint 3: Inferenz-Trace (Admin-Debug-Modus) ────────────────────────────
+
+
+class InferenzTraceWennFeld(BaseModel):
+    """Ein einzelnes wenn-Feld einer Inferenz-Regel — pro Feld eine Zeile im
+    Debug-Drawer. ``ok`` zeigt, ob die Teilbedingung griff (alle muessen
+    griffen damit die Regel matched)."""
+
+    feld: str
+    profil_wert: Any = None
+    vergleich: str
+    atlas_wert: Any = None
+    ok: bool
+
+
+class InferenzTraceRead(BaseModel):
+    """Volles Inferenz-Trace einer Pflicht fuer den Admin-Debug-Modus.
+
+    Liefert (a) welche Regel gematcht hat, (b) wie jede wenn-Bedingung
+    konkret aufgeloest wurde (Profil-Wert vs. Atlas-Wert) und (c) welche
+    Profil-Felder fehlen, sodass die Inferenz unsicher ist.
+
+    ``matched_rule_index`` und ``status_vorschlag`` sind None, wenn KEINE
+    Regel matched — dann zeigt das UI "Inferenz hat nicht gegriffen" und
+    listet die ``profil_unvollstaendig_felder``."""
+
+    pflicht_id: str
+    status_vorschlag: str | None = None
+    begruendung: str
+    matched_rule_index: int | None = None
+    matched_wenn_fields: list[InferenzTraceWennFeld] = Field(default_factory=list)
+    profil_unvollstaendig_felder: list[str] = Field(default_factory=list)
