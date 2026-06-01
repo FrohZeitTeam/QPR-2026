@@ -14,6 +14,7 @@ import type { Org } from "@/lib/types";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "./Button";
+import { CheckoutButton } from "@/components/account/CheckoutButton";
 
 interface TrialBannerProps {
   org: Org | null;
@@ -23,6 +24,7 @@ export function TrialBanner({ org }: TrialBannerProps) {
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const isInhaberRole = user?.role === "inhaber";
 
   // Defensiv: keine Felder → kein Banner
   if (!org || org.trial_active === undefined) return null;
@@ -55,18 +57,19 @@ export function TrialBanner({ org }: TrialBannerProps) {
           Testphase{daysText ? ` · ${daysText}` : ""}
         </span>
         <span className="text-petrol-800">
-          Voller Funktionsumfang aktiv. Für dauerhaften Zugriff:
+          Voller Funktionsumfang aktiv. Fuer dauerhaften Zugriff:
         </span>
-        <a
-          href="mailto:info@froehlichdienste.de?subject=QPR-2026%20Vollzugang%20freischalten"
-          className="inline-flex items-center gap-1.5 rounded-md bg-cta px-3 py-1 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-cta-hover shrink-0"
-        >
-          <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          Vollzugang anfragen
-        </a>
-        <span className="text-xs text-petrol-500">wir helfen gern.</span>
+        {isInhaberRole ? (
+          <CheckoutButton
+            label="Vollzugang buchen"
+            size="sm"
+            className="shrink-0"
+          />
+        ) : (
+          <span className="text-xs text-petrol-500">
+            Inhaber:in kann den Vollzugang im Konto-Tab buchen.
+          </span>
+        )}
       </div>
     );
   }

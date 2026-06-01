@@ -45,10 +45,31 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
     const p = params.get("billing");
     if (p === "success" || p === "cancel") setFlash(p);
     if (params.get("plan") === "multi") setPlanIntent("multi");
+    // Issue #72: Marketing-Seite ?checkout=single|multi → direkt Stripe-Checkout
+    // ohne Zwischenschritt. Nur, wenn Inhaber + billing_enabled. Sonst wird der
+    // Param verworfen und die normale Aktions-Box gerendert.
+    const checkoutIntent = params.get("checkout");
     apiFetch<BillingStatus>("/api/billing/status")
-      .then(setStatus)
+      .then((s) => {
+        setStatus(s);
+        if (
+          (checkoutIntent === "single" || checkoutIntent === "multi") &&
+          isInhaber &&
+          s.billing_enabled &&
+          !s.is_standort &&
+          !(s.has_subscription && (s.subscription_status === "active" || s.subscription_status === "trialing"))
+        ) {
+          const path =
+            checkoutIntent === "multi"
+              ? "/api/billing/checkout?plan=multi"
+              : "/api/billing/checkout";
+          // fire-and-forget; go() managed Busy/Error & Redirect.
+          go(path);
+        }
+      })
       .catch(() => setError("Abo-Status konnte nicht geladen werden."))
       .finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function go(path: string) {

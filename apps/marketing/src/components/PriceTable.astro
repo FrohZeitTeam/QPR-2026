@@ -18,6 +18,11 @@ const tiers = [
     ],
     cta: "14 Tage kostenlos testen",
     ctaHref: "/onboarding",
+    // Issue #72: Self-Service-Checkout direkt – Inhaber, die bewusst SOFORT
+    // ohne Test buchen, landen ueber den App-Login auf der Konto-/Checkout-Seite,
+    // wo die Stripe-Session ohne mailto-Umweg gestartet wird.
+    secondaryCta: "Jetzt buchen",
+    secondaryHref: "/konto?checkout=single",
     highlight: true,
   },
   {
@@ -34,6 +39,8 @@ const tiers = [
     ],
     cta: "Multi-Zugang starten",
     ctaHref: "/onboarding?plan=multi",
+    secondaryCta: "Jetzt buchen",
+    secondaryHref: "/konto?checkout=multi",
     highlight: false,
   },
 ];
@@ -137,6 +144,16 @@ const tiers = [
           >
             {t.cta} →
           </a>
+          {t.secondaryCta && (
+            <a
+              href={t.secondaryHref}
+              class="btn-secondary"
+              style="text-align: center; justify-content: center; font-size: 0.875rem;"
+              data-checkout-cta
+            >
+              {t.secondaryCta} →
+            </a>
+          )}
         </li>
       ))}
     </ul>
