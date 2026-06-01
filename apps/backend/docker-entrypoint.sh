@@ -26,6 +26,10 @@ if [ "$RUN_SEED" = "true" ]; then
   # verhindern (sonst Crash-Loop → 502). Schlägt er fehl, bleibt der Intake-Inhalt
   # ggf. unvollständig, aber API + Legacy-Pfad laufen weiter.
   python -m seed.seed_intake || echo "[entrypoint] WARN: seed_intake fehlgeschlagen — Start wird fortgesetzt"
+  echo "[entrypoint] seed research questions (idempotent, nicht-fatal)"
+  # Ebenfalls nicht-fatal: die R&D-Research-Page ist Admin-only und nicht
+  # versorgungs­kritisch — ein Fehler hier darf den API-Start nicht blockieren.
+  python -m scripts.seed_research_questions || echo "[entrypoint] WARN: seed_research_questions fehlgeschlagen — Start wird fortgesetzt"
 fi
 
 echo "[entrypoint] starting uvicorn (workers=$QPR_WORKERS, forwarded-allow-ips=$QPR_FORWARDED_ALLOW_IPS)"
