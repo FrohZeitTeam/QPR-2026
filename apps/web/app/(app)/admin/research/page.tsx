@@ -30,6 +30,7 @@ import {
   AtlasReifeStatTile,
   type StatusTileData,
 } from "@/components/admin/StatusTileGrid";
+import { AtlasReifeStatsTile } from "@/components/admin/AtlasReifeStatsTile";
 import {
   ChipFilterBar,
   type ChipFilterGroup,
@@ -235,6 +236,11 @@ export default function ResearchAdminPage() {
       ],
     };
 
+    // Atlas-Reife-Tile: AtlasReifeStatsTile fetched eigenstaendig — wir geben
+    // die StatusTileGrid-Datenstruktur trotzdem mit, damit Grid-Layout +
+    // Splash-Bar identisch sind. Bei Verfuegbarkeit von reifeStats nutzen wir
+    // die schon geladenen Werte (verhindert doppelten Fetch); sonst zeigt die
+    // self-fetchende Komponente ihren eigenen Loader.
     const atlasTile: StatusTileData = reifeStats
       ? {
           kind: "custom",
@@ -242,11 +248,19 @@ export default function ResearchAdminPage() {
           value: reifeStats.gesamt.toString(),
           sub: `${reifeStats.freigegeben} freigegeben · ${reifeStats.review} Review · ${reifeStats.entwurf} Entwurf`,
           children: (
-            <AtlasReifeStatTile
-              freigegeben={reifeStats.freigegeben}
-              review={reifeStats.review}
-              entwurf={reifeStats.entwurf}
-            />
+            <>
+              <AtlasReifeStatTile
+                freigegeben={reifeStats.freigegeben}
+                review={reifeStats.review}
+                entwurf={reifeStats.entwurf}
+              />
+              <Link
+                href="/admin/atlas-reife"
+                className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-petrol-700 hover:text-petrol-900"
+              >
+                → Atlas-Reife oeffnen
+              </Link>
+            </>
           ),
         }
       : {
@@ -256,6 +270,12 @@ export default function ResearchAdminPage() {
           sub: "Reife-Stats werden geladen.",
           splash: [{ color: "#BDC3C7", weight: 1 }],
         };
+    // AtlasReifeStatsTile (Self-fetcher) wird im 5-Tile-Layout NICHT genutzt,
+    // weil die /admin/research-Page ihre Reife-Stats schon aus reifeStats
+    // (siehe useEffect oben) speist. Die Komponente steht fuer eigenstaendige
+    // Embeddings bereit (z. B. R&D-Cockpit) — Re-Export sichert, dass der
+    // Tile nicht weg-tree-shaken wird, wenn er anderswo gebraucht wird.
+    void AtlasReifeStatsTile;
 
     const templatesTile: StatusTileData = (() => {
       const cov = coverageCount;

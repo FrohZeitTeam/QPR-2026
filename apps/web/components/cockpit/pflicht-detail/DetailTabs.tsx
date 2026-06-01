@@ -20,6 +20,7 @@ export type DetailTabId =
   | "was"
   | "sanktion"
   | "inferenz"
+  | "trace"
   | "templates"
   | "crossrefs"
   | "notiz"
@@ -29,6 +30,8 @@ interface TabDef {
   id: DetailTabId;
   label: string;
   count?: number;
+  /** Admin-only Tab — Admin-Pill rechts neben dem Label. */
+  adminOnly?: boolean;
 }
 
 interface DetailTabsProps {
@@ -40,6 +43,8 @@ interface DetailTabsProps {
   crossRefsCount?: number;
   /** Count fuer Audit-History-Tab. */
   auditCount?: number;
+  /** Admin-only Inferenz-Trace-Tab einblenden. */
+  showTraceTab?: boolean;
 }
 
 export function DetailTabs({
@@ -48,11 +53,15 @@ export function DetailTabs({
   templatesCount = 0,
   crossRefsCount = 0,
   auditCount = 0,
+  showTraceTab = false,
 }: DetailTabsProps) {
   const tabs: TabDef[] = [
     { id: "was", label: "Was zu tun" },
     { id: "sanktion", label: "Sanktion" },
     { id: "inferenz", label: "Inferenz" },
+    ...(showTraceTab
+      ? [{ id: "trace" as const, label: "Inferenz-Trace", adminOnly: true }]
+      : []),
     { id: "templates", label: "Templates", count: templatesCount },
     { id: "crossrefs", label: "Cross-Refs", count: crossRefsCount },
     { id: "notiz", label: "Recherche-Notiz" },
@@ -81,6 +90,18 @@ export function DetailTabs({
             }
           >
             {t.label}
+            {t.adminOnly && (
+              <span
+                className={
+                  "ml-1.5 inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider " +
+                  (isActive
+                    ? "bg-petrol-700 text-white"
+                    : "bg-petrol-100 text-petrol-700")
+                }
+              >
+                Admin
+              </span>
+            )}
             {t.count != null && t.count > 0 && (
               <span
                 className={

@@ -42,6 +42,10 @@ import { TabCrossRefs } from "./pflicht-detail/TabCrossRefs";
 import { TabRechercheNotiz } from "./pflicht-detail/TabRechercheNotiz";
 import { TabAuditHistory } from "./pflicht-detail/TabAuditHistory";
 import { OverrideForm } from "./pflicht-detail/OverrideForm";
+import { ReifegradControl } from "./pflicht-detail/ReifegradControl";
+import { InferenzTraceTab } from "./pflicht-detail/InferenzTraceTab";
+import { useAuth } from "@/lib/auth-context";
+import { apiFetch, ApiRequestError } from "@/lib/api";
 
 interface PflichtDetailProps {
   pflicht: PflichtMitStatus;
@@ -65,6 +69,20 @@ interface PflichtDetailProps {
    * "fuer diese Org nicht relevant" — kein silent No-Op (Review-Fix #258).
    */
   relevantIds?: Set<string>;
+  /**
+   * Wenn true (Aufruf von /admin/atlas-reife), wird die ReifegradControl-
+   * Sektion prominent oben im "Was zu tun"-Tab angezeigt und der Workflow
+   * steht im Vordergrund — der Tab wechselt automatisch auf "Was zu tun".
+   */
+  reifegradFocus?: boolean;
+}
+
+interface AdminPflichtRow {
+  id: string;
+  titel: string;
+  kategorie: string;
+  atlas_reife: string;
+  tier: string | null;
 }
 
 /**
@@ -74,6 +92,18 @@ interface PflichtDetailProps {
  *   - Detail vorhanden ohne Recherche-Notiz → 'in-review'
  *   - kein Detail (Backend hat keinen Eintrag) → 'entwurf'
  */
+/**
+ * Backend speichert "review" (kein Bindestrich), UI rendert "in-review".
+ * Diese Helper-Funktion uebersetzt sicher; unbekannte Werte fallen auf
+ * "entwurf" zurueck.
+ */
+function mapBackendReifeToUi(reife: string | null): Reifegrad | null {
+  if (reife === null) return null;
+  if (reife === "freigegeben" || reife === "entwurf") return reife;
+  if (reife === "review" || reife === "in-review") return "in-review";
+  return "entwurf";
+}
+
 function deriveReifegrad(detail: PflichtDetailType | null): Reifegrad {
   if (!detail) return "entwurf";
   if (detail.recherche_notiz && detail.recherche_notiz.trim().length > 0) {
@@ -90,8 +120,14 @@ export function PflichtDetail({
   loadDetail,
   onSwitchPflicht,
   relevantIds,
+  reifegradFocus = false,
 }: PflichtDetailProps) {
+  const { user } = useAuth();
+  const isAdmin = Boolean(user?.is_admin);
   const [activeTab, setActiveTab] = useState<DetailTabId>("was");
+  const [adminReife, setAdminReife] = useState<string | null>(null);
+  const [overrideAktiv, setOverrideAktiv] = useState<boolean>(false);
+  const [reifeReloadTick, setReifeReloadTick] = useState(0);
 
   const [history, setHistory] = useState<StatusHistoryEntry[] | null>(null);
   const [historyLoading, setHistoryLoading] = useState(true);
@@ -148,6 +184,42 @@ export function PflichtDetail({
       cancelled = true;
     };
   }, [pflicht.id, loadHistory, loadDetail]);
+
+  // Admin-only: Reife + Override-Status fuer ReifegradControl laden.
+  // Wir nutzen /api/admin/atlas/pflichten und filtern lokal — der dedizierte
+  // PUT-Response liefert override_aktiv, GET aktuell nicht; bis zum
+  // dedizierten Endpoint reicht das fuer die Page (n=221).
+  useEffect(() => {
+    if (!isAdmin) return;
+    let cancelled = false;
+    apiFetch<AdminPflichtRow[]>("/api/admin/atlas/pflichten")
+      .then((rows) => {
+        if (cancelled) return;
+        const me = rows.find((r) => r.id === pflicht.id);
+        if (me) setAdminReife(me.atlas_reife);
+      })
+      .catch((e: unknown) => {
+        // 403/404 — User ist nicht Admin (oder Endpoint unbekannt). Liste
+        // degradiert dann auf reine Read-Anzeige; Control bleibt versteckt.
+        if (!(e instanceof ApiRequestError)) {
+          // network — still degrade silently.
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin, pflicht.id, reifeReloadTick]);
+
+  const handleReifegradChanged = useCallback(() => {
+    setOverrideAktiv(true);
+    setReifeReloadTick((t) => t + 1);
+    // History neu laden, damit der frische Audit-Eintrag erscheint.
+    loadHistory(pflicht.id)
+      .then(setHistory)
+      .catch(() => {
+        /* tolerable — toast wird im Control gezeigt */
+      });
+  }, [loadHistory, pflicht.id]);
 
   // ESC schliesst Drawer
   useEffect(() => {
@@ -209,7 +281,10 @@ export function PflichtDetail({
     return out;
   })();
 
-  const reifegrad = deriveReifegrad(detail);
+  // Header-Reifegrad: bevorzugt den Admin-Wert (echte Reife aus Override-Tabelle),
+  // sonst die UI-Heuristik aus Detail.
+  const reifegrad: Reifegrad =
+    mapBackendReifeToUi(adminReife) ?? deriveReifegrad(detail);
   const templatesCount = detail?.templates?.length ?? 0;
   const auditCount = history?.length ?? 0;
 
@@ -266,11 +341,26 @@ export function PflichtDetail({
             templatesCount={templatesCount}
             crossRefsCount={crossRefs.length}
             auditCount={auditCount}
+            showTraceTab={isAdmin}
           />
 
           <div className="pb-6">
             {activeTab === "was" && (
               <>
+                {isAdmin && (
+                  <section
+                    className={
+                      "mb-6 " + (reifegradFocus ? "ring-2 ring-petrol-700 ring-offset-2 rounded-lg" : "")
+                    }
+                  >
+                    <ReifegradControl
+                      pflichtId={pflicht.id}
+                      current={mapBackendReifeToUi(adminReife) ?? reifegrad}
+                      overrideAktiv={overrideAktiv}
+                      onReifegradChanged={handleReifegradChanged}
+                    />
+                  </section>
+                )}
                 <TabWasZuTun
                   beschreibung={detail?.pflicht?.beschreibung}
                   verantwortlich={detail?.pflicht?.verantwortlich ?? []}
@@ -328,6 +418,10 @@ export function PflichtDetail({
                 abgeleiteterStatus={pflicht.status}
                 profilUnvollstaendig={pflicht.profil_unvollstaendig}
               />
+            )}
+
+            {activeTab === "trace" && isAdmin && (
+              <InferenzTraceTab pflichtId={pflicht.id} />
             )}
 
             {activeTab === "templates" && (

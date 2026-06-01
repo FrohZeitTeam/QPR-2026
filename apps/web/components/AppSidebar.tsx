@@ -29,6 +29,18 @@ const RND_ITEM = {
   ),
 };
 
+// Atlas-Reife — Reifegrad-Workspace, nur sichtbar bei is_admin.
+const ATLAS_REIFE_ITEM = {
+  label: "Atlas-Reife",
+  href: "/admin/atlas-reife",
+  icon: (
+    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3M4 12a8 8 0 1116 0 8 8 0 01-16 0z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 21h6" />
+    </svg>
+  ),
+};
+
 // ─── Nav items ────────────────────────────────────────────────────────────────
 
 const NAV_ITEMS = [
@@ -142,8 +154,10 @@ export function AppSidebar({ user, mobileOpen = false, onClose }: AppSidebarProp
   // R&D-Menupunkt nur fuer is_admin-User (ADMIN_EMAILS-Whitelist, entkoppelt
   // von role=inhaber — sonst saehen alle Kunden den internen Bereich).
   // Backend prueft das Flag nochmal via require_admin — Sidebar nur Komfort.
+  // Sprint 3: zusaetzlich Atlas-Reife — der Reifegrad-Workspace, gleiches
+  // Gate.
   const navItems = user.is_admin
-    ? [...baseItems, RND_ITEM]
+    ? [...baseItems, RND_ITEM, ATLAS_REIFE_ITEM]
     : baseItems;
 
   // Close on Escape key
