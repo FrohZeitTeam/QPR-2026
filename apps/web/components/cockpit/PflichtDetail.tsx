@@ -29,6 +29,7 @@ import type {
   PflichtStatus,
   StatusHistoryEntry,
 } from "@/hooks/useAtlasPflichten";
+import { DelegationButton } from "./DelegationButton";
 import { StatusBadge, STATUS_OPTIONS, statusLabel } from "./StatusBadge";
 import { TierBadge } from "./TierBadge";
 import { VoiceRecorder } from "./VoiceRecorder";
@@ -579,6 +580,22 @@ export function PflichtDetail({
                     /* tolerieren — Notiz ist persistiert, nur die UI-Aktualisierung */
                   });
               }}
+            />
+          </section>
+
+          {/* 9c. Delegation an Mitarbeiter:in (Issue #260) */}
+          <section>
+            <h3 className="mb-2 text-sm font-semibold text-petrol-800">
+              An Mitarbeiter:in delegieren
+            </h3>
+            <p className="mb-2 text-xs text-gray-500">
+              Generiert einen Self-Service-Upload-Link (gueltig 14 Tage). Die
+              MA laedt den Nachweis ohne Login hoch — Sie bestaetigen ihn im
+              Cockpit.
+            </p>
+            <DelegationButton
+              pflichtId={pflicht.id}
+              pflichtTitel={pflicht.titel}
             />
           </section>
 

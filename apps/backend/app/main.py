@@ -18,6 +18,7 @@ from app.api.branding import router as branding_router
 from app.api.cockpit_atlas import router as cockpit_atlas_router
 from app.api.config import router as config_router
 from app.api.cockpit_document_drafts import router as cockpit_document_drafts_router
+from app.api.delegations import router as delegations_router
 from app.api.document_drafts import router as document_drafts_router
 from app.api.document_template_slots import router as document_template_slots_router
 from app.api.document_template_versions import router as document_template_versions_router
@@ -139,6 +140,7 @@ app.include_router(document_drafts_router)
 app.include_router(document_template_slots_router)
 app.include_router(document_template_versions_router)
 app.include_router(cockpit_document_drafts_router)
+app.include_router(delegations_router)
 app.include_router(email_prefs_router)
 app.include_router(staff_router)
 app.include_router(weiterbildungen_router)

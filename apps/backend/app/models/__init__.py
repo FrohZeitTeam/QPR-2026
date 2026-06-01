@@ -41,6 +41,8 @@ from app.models.document_template_version import DocumentTemplateVersion
 from app.models.stripe_webhook_event import StripeWebhookEvent
 from app.models.auto_pilot_job import AutoPilotJob
 from app.models.atlas_update import AtlasUpdate, OrgUpdateNotification
+from app.models.chat_conversation import ChatConversation, ChatMessage
+from app.models.pflicht_delegation import PflichtDelegation
 
 __all__ = [
     "Organization",
@@ -89,4 +91,7 @@ __all__ = [
     "AutoPilotJob",
     "AtlasUpdate",
     "OrgUpdateNotification",
+    "ChatConversation",
+    "ChatMessage",
+    "PflichtDelegation",
 ]
