@@ -433,6 +433,13 @@ def purge_organization(
     if org is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Organisation nicht gefunden")
 
+    # Idempotenz: bereits gelöschte Org -> no-op. Ein zweiter Aufruf (Doppelklick,
+    # Retry nach 500) darf weder erneut anonymisieren (Idempotenzbruch) noch einen
+    # zweiten Audit-Eintrag schreiben. Der DSGVO-Marker (deleted_at) ist
+    # idempotenter Endzustand — wir stoppen hier sauber.
+    if org.deleted_at is not None:
+        return
+
     # ── 1) Dokumente soft-deleten (storage_keys für späteres Aufräumen merken) ─
     # WICHTIG: Hier wird NICHT mehr physisch gelöscht. Erst nach commit
     # entfernen wir die Dateien, damit ein Disk-Fehler nicht den DSGVO-
