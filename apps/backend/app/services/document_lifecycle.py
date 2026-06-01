@@ -7,15 +7,19 @@ Audit und Versionsketten (supersede) sind hier gekapselt.
 
 from __future__ import annotations
 
+import logging
 from datetime import date, datetime, timedelta
 
 from fastapi import HTTPException, status as http_status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.document import Document
 from app.models.readiness import ReadinessAnswerEvidence
 from app.repositories import document_repository
 from app.services import audit_service, document_storage, preview_cache
+
+logger = logging.getLogger(__name__)
 
 _REVIEW_ROLES = {"inhaber", "qmb"}
 _REVIEW_INTERVAL_DAYS = 3 * 365
@@ -152,14 +156,39 @@ def release(db: Session, *, org_id: int, doc_id: int, actor,
                 # Render-Engine signalisiert sauber 'nicht verfügbar' (503 etc.) —
                 # Status-Mutationen verwerfen, Audit schreiben, re-raise.
                 db.rollback()
+                logger.warning(
+                    "document.release: HTTPException beim Re-Render doc_id=%s version=%s",
+                    doc_id, doc.version,
+                )
                 _release_failed_audit(
                     db, actor, org_id, doc_id, doc.version,
                     reason="render_http_exception",
                 )
                 raise
+            except FileNotFoundError as exc:
+                # Storage-Key nicht (mehr) im Filesystem — separater Zweig, weil
+                # FileNotFoundError zwar OSError-Subklasse ist, aber semantisch
+                # eine andere Ursache hat (Storage-Inkonsistenz statt Disk-Full).
+                db.rollback()
+                logger.error(
+                    "document.release: Datei nicht gefunden doc_id=%s version=%s err=%s",
+                    doc_id, doc.version, exc,
+                )
+                _release_failed_audit(
+                    db, actor, org_id, doc_id, doc.version,
+                    reason="file_not_found", detail=str(exc),
+                )
+                raise HTTPException(
+                    status_code=http_status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail="Freigabe fehlgeschlagen: Dokument-Datei nicht auffindbar.",
+                ) from exc
             except OSError as exc:
                 # Disk-Full beim save(), fehlende System-Libs, etc.
                 db.rollback()
+                logger.error(
+                    "document.release: OSError beim Re-Render/Save doc_id=%s version=%s err=%s",
+                    doc_id, doc.version, exc,
+                )
                 _release_failed_audit(
                     db, actor, org_id, doc_id, doc.version,
                     reason="oserror", detail=str(exc),
@@ -168,20 +197,39 @@ def release(db: Session, *, org_id: int, doc_id: int, actor,
                     status_code=http_status.HTTP_503_SERVICE_UNAVAILABLE,
                     detail="Freigabe fehlgeschlagen: Dokument konnte nicht neu gerendert/gespeichert werden.",
                 ) from exc
-            except Exception as exc:
-                # WeasyPrint wirft bei internen Renderfehlern (kaputtes HTML,
-                # Schriftproblem, …) keine OSError. Trotzdem kein silent swallow:
-                # zurückrollen, ehrliche Fehlermeldung, Audit. Nur dieser eine
-                # Block fängt 'Exception' — bewusst, weil die WeasyPrint-Fehler-
-                # hierarchie nicht stabil/öffentlich ist.
+            except IntegrityError as exc:
+                # DB-Constraint-Verletzung beim Speichern der neuen Storage-Keys
+                # (z. B. UNIQUE auf sha256 bei Doppel-Generierung).
                 db.rollback()
+                logger.warning(
+                    "document.release: IntegrityError doc_id=%s version=%s err=%s",
+                    doc_id, doc.version, exc,
+                )
+                _release_failed_audit(
+                    db, actor, org_id, doc_id, doc.version,
+                    reason="integrity_error", detail=str(exc),
+                )
+                raise HTTPException(
+                    status_code=http_status.HTTP_409_CONFLICT,
+                    detail="Freigabe fehlgeschlagen: Datenkonflikt beim Speichern (Constraint-Verletzung).",
+                ) from exc
+            except Exception as exc:
+                # Letzte Schutzlinie für WeasyPrint-Interna (kaputtes HTML, Schrift-
+                # problem etc.): die Fehlerhierarchie ist nicht stabil/öffentlich,
+                # daher hier ein bewusst breiter Fang — aber MIT vollem Stacktrace-
+                # Logging und 500 statt silent swallow. (Issue #219)
+                db.rollback()
+                logger.exception(
+                    "document.release: unerwarteter Render-Fehler doc_id=%s version=%s",
+                    doc_id, doc.version,
+                )
                 _release_failed_audit(
                     db, actor, org_id, doc_id, doc.version,
                     reason="render_error", detail=f"{type(exc).__name__}: {exc}",
                 )
                 raise HTTPException(
-                    status_code=http_status.HTTP_503_SERVICE_UNAVAILABLE,
-                    detail="Freigabe fehlgeschlagen: Render-Fehler beim Erzeugen des freigegebenen Dokuments.",
+                    status_code=http_status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail="Freigabe fehlgeschlagen: Unerwarteter Render-Fehler.",
                 ) from exc
 
     # Vorgängerversion archivieren (atomar in derselben Transaktion)

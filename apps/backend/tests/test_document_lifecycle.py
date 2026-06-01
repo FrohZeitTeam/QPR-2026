@@ -189,7 +189,10 @@ def test_release_render_unexpected_exception_does_not_release(client, onboarded_
     monkeypatch.setattr("app.services.document_generator.render_pdf", _boom)
 
     r = client.post(f"/api/documents/{d['id']}/release", json={})
-    assert r.status_code == 503, r.text
+    # Issue #219: unbekannte/generische Fehler -> 500 (nicht mehr pauschal 503,
+    # damit Monitoring/Alerts „echte" Bugs von „Service nicht verfügbar"-Lagen
+    # unterscheiden können). Audit + Rollback bleiben unverändert.
+    assert r.status_code == 500, r.text
 
     fresh = client.get(f"/api/documents/{d['id']}").json()
     assert fresh["status"] != "freigegeben"
