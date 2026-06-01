@@ -26,6 +26,7 @@ from app.api.document_template_versions import router as document_template_versi
 from app.api.documents import router as documents_router
 from app.api.email_prefs import router as email_prefs_router
 from app.api.staff import router as staff_router
+from app.api.stripe_webhook import router as stripe_webhook_router
 from app.api.weiterbildungen import router as weiterbildungen_router
 from app.api.events import router as events_router
 from app.api.fachgespraech import router as fachgespraech_router
@@ -146,6 +147,7 @@ app.include_router(cockpit_document_drafts_router)
 app.include_router(delegations_router)
 app.include_router(email_prefs_router)
 app.include_router(staff_router)
+app.include_router(stripe_webhook_router)
 app.include_router(weiterbildungen_router)
 app.include_router(events_router)
 app.include_router(fachgespraech_router)
