@@ -38,7 +38,7 @@ from app.schemas.document import (
     DocumentUpdateRequest,
     MappeRequest,
 )
-from app.services import document_lifecycle, document_service, preview_cache, pruefungsmappe_service
+from app.services import document_lifecycle, document_service, pdf_preview_cache, preview_cache, pruefungsmappe_service
 from app.services.document_generator import (
     _build_context,
     get_template,
@@ -465,6 +465,57 @@ def get_document_preview_page(
         "X-Preview-Cache": cache_status,
     }
     return Response(content=png_bytes, media_type="image/png", headers=headers)
+
+
+@router.get("/{doc_id}/preview-pdf")
+def get_document_preview_pdf(
+    doc_id: int,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Liefert das vollständige Vorschau-PDF eines generierten Dokuments.
+
+    Lazy-Load-Endpunkt für das Vorschau-Modal (Issue #238):
+    - LRU+TTL-Cache (50 PDFs, 5min) gegen redundante WeasyPrint-Läufe.
+    - Concurrency-Semaphor (max 3 parallele Renders) gegen Worker-Overload.
+    - Demo-Tarif → watermarkiertes PDF mit Kopierschutz (inline).
+    - Cache-Control: no-store (kein Browser-/Proxy-Cache, da Auth + Watermark).
+    """
+    doc = document_repository.get(db, ctx.org_id, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dokument nicht gefunden")
+
+    org = get_organization_with_staff(db, ctx.org_id)
+    tdef, context = _get_generated_tdef_and_context(doc, org)
+
+    render_hash = preview_cache.compute_render_hash(doc, doc.generator_context)
+    cached = pdf_preview_cache.get(doc_id, render_hash)
+    if cached is not None:
+        pdf_bytes = cached
+        cache_status = "HIT"
+    else:
+        # Concurrency-Limit: max 3 parallele WeasyPrint-Läufe. Synchroner
+        # Endpunkt läuft im Threadpool → Thread-Semaphor passt.
+        with pdf_preview_cache.acquire_render_slot_sync():
+            # Double-Check innerhalb des Slots — falls ein paralleler Aufruf
+            # gerade fertig wurde, sparen wir uns den Render.
+            cached2 = pdf_preview_cache.get(doc_id, render_hash)
+            if cached2 is not None:
+                pdf_bytes = cached2
+                cache_status = "HIT"
+            else:
+                is_demo = org_is_demo(org)
+                pdf_bytes = render_pdf(tdef, context, watermark=is_demo)
+                pdf_preview_cache.put(doc_id, render_hash, pdf_bytes)
+                cache_status = "MISS"
+
+    headers = {
+        "Content-Disposition": "inline",
+        "Cache-Control": "no-store",
+        "Content-Length": str(len(pdf_bytes)),
+        "X-Preview-Cache": cache_status,
+    }
+    return Response(content=pdf_bytes, media_type="application/pdf", headers=headers)
 
 
 # ─── DOWNLOAD ───────────────────────────────────────────────────────────────

@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from app.models.document import Document
 from app.models.readiness import ReadinessAnswerEvidence
 from app.repositories import document_repository
-from app.services import audit_service, document_storage, preview_cache
+from app.services import audit_service, document_storage, pdf_preview_cache, preview_cache
 
 logger = logging.getLogger(__name__)
 
@@ -243,6 +243,7 @@ def release(db: Session, *, org_id: int, doc_id: int, actor,
     # Preview-PNG-Cache leeren: Status/Watermark/Storage haben sich geändert,
     # alte Bytes sind nicht mehr repräsentativ. (Issue #238)
     preview_cache.invalidate(doc.id)
+    pdf_preview_cache.invalidate(doc.id)
     _audit(db, actor, org_id, "document.release", doc,
            {"valid_from": vf.isoformat(), "review_date": rd.isoformat()})
     db.commit()
@@ -351,6 +352,7 @@ def new_version(db: Session, *, org_id: int, doc_id: int, actor, change_note: st
     # Preview-Cache des Vorgängers leeren — der MD-Prüfer sieht sonst noch die
     # alten Seiten, obwohl die Versionskette weitergedreht hat. (Issue #238)
     preview_cache.invalidate(parent.id)
+    pdf_preview_cache.invalidate(parent.id)
     _audit(db, actor, org_id, "document.new_version", child,
            {"parent_id": parent.id, "new_version": child.version})
     db.commit()
