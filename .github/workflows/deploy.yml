@@ -35,9 +35,97 @@ env:
 
 jobs:
   # ─────────────────────────────────────────────────────────────────────────
+  # 0) Lint-Gate (Issue #293): blockt vor pytest bei harten Regeln.
+  #    Philosophie:
+  #      • HARD-Block: F821 (Undefined-Name), TypeScript-Errors, Atlas-Schema,
+  #                    npm-audit high+, eslint-Errors (nicht Warnings).
+  #      • SOFT/Warn:  ruff E501/Format, bandit-Low/Medium, eslint-Warnings,
+  #                    pip-audit (zunaechst warn-only, sonst CI-Spam bei Bestand).
+  #    Begruendung: hartes Block-Modell wuerde bei ~1000 ruff-Bestand-Issues
+  #    sofort jede PR blocken — Quality-Gate kommt schrittweise. Was hart
+  #    blockt, sind echte Korrektheits-Defekte (Undefined-Name, kaputtes TS,
+  #    kaputtes Atlas-Schema, bekannte high-CVEs in Deps).
+  # ─────────────────────────────────────────────────────────────────────────
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Python-Lint-Tools installieren
+        run: pip install --quiet ruff bandit pip-audit jsonschema PyYAML
+
+      # — HARD: nur F821 (Undefined Name) blockt; alles andere warn-only.
+      - name: Ruff — Hard-Block (F821 Undefined-Name)
+        working-directory: apps/backend
+        run: ruff check app/ --select=F821 --output-format=github
+
+      # — SOFT: voller Rule-Set (E,F,W,B) nur als GitHub-Annotations sichtbar.
+      - name: Ruff — Soft-Warn (E,F,W,B inkl. Format)
+        working-directory: apps/backend
+        continue-on-error: true
+        run: ruff check app/ --select=E,F,W,B,F821,F841 --output-format=github
+
+      # — HARD: Bandit blockt nur bei Medium+High (-ll = Level >=Medium,
+      #         -ii = Confidence >=Medium). Low-Findings ignoriert.
+      - name: Bandit — Security-Scan (Medium+)
+        working-directory: apps/backend
+        run: bandit -r app/ -ll -ii
+
+      # — SOFT: pip-audit als Reporter (warn-only). Bekannter Bestand an
+      #         transitive Advisories soll PR-Flow nicht blocken, bis die
+      #         Known-Issues-Whitelist gepflegt ist. Findings landen im
+      #         Run-Log als Forensik.
+      - name: pip-audit — Dependency-Advisories (warn-only)
+        working-directory: apps/backend
+        continue-on-error: true
+        run: pip-audit --requirement requirements.txt --skip-editable --strict
+
+      - name: Node 20 einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: |
+            apps/web/package-lock.json
+            apps/marketing/package-lock.json
+
+      - name: Web — npm ci
+        working-directory: apps/web
+        run: npm ci
+
+      # — HARD: TypeScript-Errors blocken. Kein Bestand bekannt, also strict.
+      - name: TypeScript — tsc --noEmit (Hard-Block)
+        working-directory: apps/web
+        run: npx tsc --noEmit
+
+      # — SOFT (Issue #293 Stage 1): ESLint berichtet, blockt aber noch nicht.
+      #   Aktueller Bestand: ~16 errors + ~14 warnings (no-unescaped-entities,
+      #   no-img-element, exhaustive-deps, no-unused-vars). Ziel Stage 2 sobald
+      #   Backlog leer: continue-on-error entfernen + --max-warnings=50.
+      - name: ESLint — Soft-Warn (Backlog vorhanden)
+        working-directory: apps/web
+        continue-on-error: true
+        run: npx eslint .
+
+      # — HARD: npm-audit blockt nur bei high|critical.
+      - name: npm audit — high+ (Hard-Block)
+        working-directory: apps/web
+        run: npm audit --omit=dev --audit-level=high
+
+      # — HARD: Atlas-Schema-Validate. Block bei jedem Schema-Verstoss.
+      - name: Atlas — Pflichten-Schema (Hard-Block)
+        run: python apps/backend/scripts/validate_atlas_schema.py
+
+  # ─────────────────────────────────────────────────────────────────────────
   # 1) Test-Gate: bricht ab, bevor irgendetwas auf Prod landet.
   # ─────────────────────────────────────────────────────────────────────────
   test:
+    needs: [lint]
     runs-on: ubuntu-latest
     # Postgres-Service-Container, damit der Alembic-Postgres-Kompat-Test
     # (tests/test_alembic_postgres_compat.py) eine echte DB hat. Catcht

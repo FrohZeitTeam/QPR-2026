@@ -104,6 +104,29 @@ cd apps/web && npx tsc --noEmit && npm run build
 - Write-Schemas haben implizit `extra='forbid'` (Default)
 - Literal-Types für Status/Quelle statt SQL-Enums (Atlas-erweiterbar)
 
+## Lint-Gate-Philosophie (Issue #293)
+
+CI hat einen `lint`-Job, der VOR `test` läuft und Deploy blockt. Zweistufiges Modell:
+
+- **HARD-Block** (rote PR, Deploy verhindert): F821 (Undefined Name), `tsc --noEmit`,
+  Atlas-Schema-Validate (`scripts/validate_atlas_schema.py`), `bandit -ll -ii`
+  (Medium+), `npm audit --audit-level=high`.
+- **SOFT/Warn** (nur Annotations, kein Block): voller Ruff-Rule-Set (E/F/W/B),
+  ESLint (16 Errors + 14 Warnings Bestand), `pip-audit`. Wird scharf geschaltet,
+  sobald Backlog abgebaut ist.
+
+Warum so: ein hartes „alles muss clean sein"-Gate würde bei ~1000 ruff-E501-Issues
+und 16 ESLint-react/no-unescaped-entities-Errors jede PR sofort blocken. Stattdessen
+blockt nur, was echte Korrektheits-Defekte sind. Die Soft-Gates schreien laut im
+PR-Log und schaffen sozialen Druck, ohne Lieferung zu blockieren.
+
+Lokal vor Commit:
+```bash
+cd apps/backend && ruff check app/ --select=F821                # muss 0 sein
+cd apps/web     && npx tsc --noEmit && npx eslint .             # tsc muss 0 sein
+python apps/backend/scripts/validate_atlas_schema.py            # muss 0 sein
+```
+
 ## Commit + Push
 
 - Commits direkt auf `feat/qpr-mvp` (Branch der CI/CD triggert)

@@ -116,6 +116,38 @@ cd apps/marketing && npm install && npm run dev
 cd infra/dev && docker compose up                       # Backend :8000, Migration + Seed automatisch
 ```
 
+## Development Workflow — Lint & Quality-Gates (Issue #293)
+
+CI hat einen `lint`-Job, der vor jedem `pytest` läuft und Deploy hart blockt.
+Lokal vor jedem Commit ausführen, sonst rote PR:
+
+**Python (Backend)**
+```bash
+cd apps/backend
+ruff check app/ --select=F821                       # HARD: muss 0 sein (Undefined-Name)
+ruff check app/ --select=E,F,W,B                    # SOFT: nur Reporter (Backlog ~1000)
+bandit -r app/ -ll -ii                              # HARD: blockt bei Medium+High
+pip-audit -r requirements.txt --strict              # SOFT: warn-only, bis Whitelist
+```
+
+**Frontend (Web)**
+```bash
+cd apps/web
+npx tsc --noEmit                                    # HARD: TypeScript-Errors blocken
+npx eslint .                                        # SOFT: ~16 Errors Backlog, bald HARD
+npm audit --omit=dev --audit-level=high             # HARD: high+ CVE = Block
+```
+
+**Atlas (Pflicht-YAMLs)**
+```bash
+python apps/backend/scripts/validate_atlas_schema.py  # HARD: alle 221 YAMLs gegen _schema.json
+```
+
+Strategie: harte Block-Gates nur für echte Defekte (Undefined-Name, kaputtes TS,
+Schema-Verletzung, bekannte CVE). Soft-Gates schreien laut in PR-Annotations,
+blockieren aber nicht — sonst würde der Bestand jede Lieferung verhindern.
+Ziel: Backlog schrittweise abbauen, dann Soft → Hard hochziehen.
+
 ## Deployment
 
 `feat/qpr-mvp`-Branch löst GitHub Actions deploy.yml aus → Hetzner-VM mit `docker compose pull/up`. `/health` zeigt deployed Atlas-Version. Atlas-Validierung läuft als separater Workflow `atlas-sync.yml` bei jedem `apps/backend/atlas/`-Push.
