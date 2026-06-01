@@ -1,0 +1,136 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "QPR-2026 UI-Mockups — Reality-Check Cycle Sprint 2";
+const description =
+  "Vorschau auf neue Pages — kreatives Redesign nach Sprint-1 Feature-Erweiterungen.";
+
+// Die 5 Mockup-Cards. Reihenfolge bewusst nach UI-Flow, nicht alphabetisch.
+const mockups = [
+  {
+    href: "/mockups/cockpit-chat",
+    title: "Cockpit-Chat",
+    description:
+      "KI-Dialog mit Quelle, Sanktion und Inferenz. Tool-Calls, Pflicht-Cards und Reifegrad-Badges direkt im Stream.",
+    badge: "Sprint 14",
+  },
+  {
+    href: "/mockups/cockpit-mappe",
+    title: "Cockpit-Mappe",
+    description:
+      "Designbare Mappe mit Drag&Drop und Snapshots. Pflicht-Dokumente sortieren, gruppieren und exportieren.",
+    badge: "Sprint 14",
+  },
+  {
+    href: "/mockups/pflicht-detail-drawer",
+    title: "Pflicht-Detail-Drawer",
+    description:
+      "Volle Pflicht-Sicht mit Templates, Audit, Override. Side-Panel mit allen Quellen, Sanktionen und History.",
+    badge: "Sprint 15",
+  },
+  {
+    href: "/mockups/admin-research",
+    title: "Admin-Research",
+    description:
+      "R&D-Page Redesign mit Status-Tiles und Drop-Zone. Recherche-Jobs starten, beobachten und Ergebnisse pruefen.",
+    badge: "Sprint 15",
+  },
+  {
+    href: "/mockups/cockpit-atlas",
+    title: "Cockpit-Atlas",
+    description:
+      "Pflichten-Uebersicht mit Reifegrad-Filter und Sticky-Sidebar. Alle Pflichten auf einen Blick, gefiltert nach Status.",
+    badge: "Sprint 16",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- Mockup-Banner: kein echtes UI -->
+  <div style="background:#FEF3C7; border-bottom:1px solid #FCD34D; color:#92400E; text-align:center; padding:8px 16px; font-size:13px; font-weight:600;">
+    MOCKUP-HUB — statische Vorschauen kommender QPR-Pages. Kein echtes UI, keine Login-Pflicht.
+  </div>
+
+  <!-- Page-Header -->
+  <section style="background:var(--color-petrol-050); border-bottom:1px solid var(--color-petrol-100); padding:48px 0;">
+    <div style="max-width:80rem; margin:0 auto; padding:0 24px;">
+      <span class="section-label">QPR-2026 · Reality-Check Cycle · Sprint 2</span>
+      <h1 style="font-size:2.25rem; margin:8px 0 12px 0; line-height:1.2;">
+        UI-Mockups — Reality-Check Cycle Sprint 2
+      </h1>
+      <p style="color:var(--color-neutral-600); max-width:52rem; margin:0; line-height:1.6; font-size:1.0625rem;">
+        Vorschau auf neue Pages — kreatives Redesign nach Sprint-1 Feature-Erweiterungen.
+        Jeder Mockup ist eine statische Astro-Page, die das neue UI-Konzept zeigt — ohne API,
+        ohne State, ohne Login. Ziel: Designer- und Stakeholder-Review vor der Live-Implementation.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mockup-Grid -->
+  <section style="padding:48px 0;">
+    <div style="max-width:80rem; margin:0 auto; padding:0 24px;">
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:24px;">
+        {mockups.map((mockup) => (
+          <a
+            href={mockup.href}
+            style="display:block; background:white; border:1px solid var(--color-neutral-200); border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; transition:transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;"
+            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 24px rgba(0,0,0,0.08)'; this.style.borderColor='var(--color-petrol-300)';"
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='var(--color-neutral-200)';"
+          >
+            <!-- Screenshot-Placeholder (gray box) -->
+            <div style="background:linear-gradient(135deg, #E5E7EB 0%, #D1D5DB 100%); aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+              <!-- Mock-Geometrie statt echtem Screenshot -->
+              <div style="position:absolute; inset:0; padding:16px; display:flex; flex-direction:column; gap:8px; opacity:0.5;">
+                <div style="background:#9CA3AF; height:24px; width:60%; border-radius:4px;"></div>
+                <div style="background:#9CA3AF; height:12px; width:80%; border-radius:4px;"></div>
+                <div style="background:#9CA3AF; height:12px; width:70%; border-radius:4px;"></div>
+                <div style="display:flex; gap:8px; margin-top:8px; flex:1;">
+                  <div style="background:#9CA3AF; flex:1; border-radius:4px;"></div>
+                  <div style="background:#9CA3AF; flex:2; border-radius:4px;"></div>
+                </div>
+              </div>
+              <span style="position:relative; z-index:1; color:#4B5563; font-size:13px; font-weight:600; background:rgba(255,255,255,0.85); padding:6px 12px; border-radius:6px;">
+                Screenshot-Placeholder
+              </span>
+            </div>
+
+            <!-- Card-Body -->
+            <div style="padding:20px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <h2 style="font-size:1.25rem; margin:0; color:var(--color-petrol-900);">
+                  {mockup.title}
+                </h2>
+                <span style="font-size:11px; font-weight:600; color:var(--color-petrol-700); background:var(--color-petrol-050); padding:3px 8px; border-radius:999px; border:1px solid var(--color-petrol-200);">
+                  {mockup.badge}
+                </span>
+              </div>
+              <p style="color:var(--color-neutral-600); font-size:14px; line-height:1.5; margin:0 0 16px 0; min-height:42px;">
+                {mockup.description}
+              </p>
+              <span style="display:inline-flex; align-items:center; gap:6px; color:var(--color-petrol-700); font-weight:600; font-size:14px;">
+                Mockup ansehen
+                <span aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section style="background:var(--color-neutral-050); border-top:1px solid var(--color-neutral-200); padding:32px 0;">
+    <div style="max-width:80rem; margin:0 auto; padding:0 24px; text-align:center;">
+      <p style="color:var(--color-neutral-600); font-size:14px; margin:0; line-height:1.6;">
+        Live-Implementation kommt in Sprint X.Y. Aktuelle App:
+        <a href="https://qpr.froehlichdienste.de/cockpit/" style="color:var(--color-petrol-700); font-weight:600; text-decoration:none;">
+          qpr.froehlichdienste.de/cockpit/*
+        </a>
+      </p>
+    </div>
+  </section>
+
+</BaseLayout>
