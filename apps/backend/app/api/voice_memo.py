@@ -49,7 +49,7 @@ router = APIRouter(prefix="/api/voice-memo", tags=["voice-memo"])
 
 class TranscribeResponse(BaseModel):
     transcript: str
-    engine: str  # whisper | anthropic-fallback
+    engine: str  # whisper | stub
 
 
 class AttachRequest(BaseModel):

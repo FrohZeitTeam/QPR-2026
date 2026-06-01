@@ -33,7 +33,11 @@ class VoiceMemoTranscriptionError(RuntimeError):
 @dataclass
 class TranscriptionResult:
     text: str
-    engine: str  # "whisper" | "anthropic-fallback" | "stub"
+    # ``whisper``: echtes STT via OpenAI Whisper-1.
+    # ``stub``: kein echter API-Call (Anthropic hat noch kein STT) — Frontend
+    #   MUSS dem Nutzer deutlich anzeigen, dass das Audio NICHT transkribiert
+    #   wurde und der Hinweistext nur eine Marker-Notiz ist.
+    engine: str  # "whisper" | "stub"
 
 
 # Erlaubte Container/Codecs aus dem Browser-Recorder (MediaRecorder API).
@@ -90,8 +94,11 @@ def transcribe(audio_bytes: bytes, content_type: str) -> TranscriptionResult:
                 "Whisper-Transkription fehlgeschlagen — Fallback auf Anthropic.",
             )
 
+    # Anthropic-Fallback ist ein Stub (kein echter API-Call, Claude bietet
+    # noch kein STT). Daher engine="stub", NICHT "anthropic-fallback" — sonst
+    # haelt das Frontend den Stub-Hinweistext faelschlich fuer ein Transkript.
     text = _anthropic_fallback(audio_bytes, content_type)
-    return TranscriptionResult(text=text, engine="anthropic-fallback")
+    return TranscriptionResult(text=text, engine="stub")
 
 
 def _whisper_transcribe(audio_bytes: bytes, content_type: str) -> str:

@@ -214,10 +214,14 @@ def _load_atlas_on_boot() -> None:
         finally:
             db.close()
     except Exception as e:
+        # Bewusst error, NICHT warning: bei Multi-Worker-Boot kann ein Race
+        # auf uq_atlas_updates_version auftreten. Die UNIQUE-Constraint
+        # schuetzt die Datenintegritaet, aber wir wollen lautstark sehen,
+        # wenn die erste-Boot-Baseline doppelt geschrieben werden wollte.
         import logging
-        logging.getLogger(__name__).warning(
+        logging.getLogger(__name__).error(
             "Atlas-Update-Broadcast fehlgeschlagen — wird beim naechsten "
-            "Boot erneut versucht: %s", e,
+            "Boot erneut versucht: %s", e, exc_info=True,
         )
 
 

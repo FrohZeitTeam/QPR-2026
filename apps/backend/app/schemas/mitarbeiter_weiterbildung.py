@@ -13,6 +13,23 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from app.models.mitarbeiter_weiterbildung import WEITERBILDUNGS_TYPEN
 
 
+def _validate_nachweis_url(v: str | None) -> str | None:
+    """Akzeptiert nur ``http(s)://`` URLs oder relative Pfade (``/...``).
+
+    Hintergrund: ``nachweis_datei_url`` wird im Frontend direkt als
+    ``<a href={...}>`` gerendert. Ohne Schema-Validierung ist
+    ``javascript:fetch(...)`` ein XSS-Vektor (Insider: QMB → Inhaber).
+    ``rel="noopener"`` schützt **nicht** gegen javascript:-Schemas.
+    """
+    if v is None or v == "":
+        return v
+    if not (v.startswith("http://") or v.startswith("https://") or v.startswith("/")):
+        raise ValueError(
+            "nachweis_datei_url muss http(s)://-URL oder relativer Pfad (/...) sein"
+        )
+    return v
+
+
 class WeiterbildungResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -45,6 +62,11 @@ class WeiterbildungCreateRequest(BaseModel):
             )
         return v
 
+    @field_validator("nachweis_datei_url")
+    @classmethod
+    def _check_url_scheme(cls, v: str | None) -> str | None:
+        return _validate_nachweis_url(v)
+
 
 class WeiterbildungUpdateRequest(BaseModel):
     weiterbildungs_typ: str | None = Field(default=None, max_length=32)
@@ -61,6 +83,11 @@ class WeiterbildungUpdateRequest(BaseModel):
                 f"weiterbildungs_typ muss einer von {WEITERBILDUNGS_TYPEN} sein"
             )
         return v
+
+    @field_validator("nachweis_datei_url")
+    @classmethod
+    def _check_url_scheme(cls, v: str | None) -> str | None:
+        return _validate_nachweis_url(v)
 
 
 class WeiterbildungAlert(BaseModel):

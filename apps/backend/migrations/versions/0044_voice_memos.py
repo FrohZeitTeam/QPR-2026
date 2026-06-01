@@ -1,7 +1,7 @@
 """voice_memos — Sprachnotizen mit Whisper-Transkript (Issue #274).
 
 Revision ID: 0044
-Revises: 0042
+Revises: 0043
 Create Date: 2026-06-01 14:00:00.000000
 
 Hintergrund
@@ -26,7 +26,7 @@ import sqlalchemy as sa
 
 
 revision: str = '0044'
-down_revision: Union[str, None] = '0042'
+down_revision: Union[str, None] = '0043'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

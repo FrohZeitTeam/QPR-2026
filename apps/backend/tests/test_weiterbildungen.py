@@ -129,6 +129,79 @@ def test_weiterbildung_crud_happy_path(client, onboarded_org):
 # ─── Validation ──────────────────────────────────────────────────────────────
 
 
+def test_nachweis_url_javascript_scheme_rejected(client, onboarded_org):
+    """Regression #275: javascript:-Schema in nachweis_datei_url muss 422 sein.
+
+    Hintergrund: Frontend rendert die URL direkt als <a href={...}>. Ohne
+    Schema-Validator ist ``javascript:fetch('/api/me')`` ein Insider-XSS-
+    Vektor (QMB → Inhaber). ``rel='noopener'`` schuetzt nicht gegen
+    javascript:-Schemas.
+    """
+    sid = _create_staff(client)
+
+    bad_urls = [
+        "javascript:alert(1)",
+        "JavaScript:alert(1)",
+        "data:text/html,<script>alert(1)</script>",
+        "vbscript:msgbox",
+        "file:///etc/passwd",
+        "ftp://example.test/x",
+    ]
+    for url in bad_urls:
+        r = client.post(
+            "/api/weiterbildungen",
+            json={
+                "mitarbeiter_id": sid,
+                "weiterbildungs_typ": "erste-hilfe",
+                "absolviert_am": "2026-01-15",
+                "gueltig_bis": "2028-01-15",
+                "nachweis_datei_url": url,
+            },
+        )
+        assert r.status_code == 422, f"erwartet 422 fuer {url!r}: {r.text}"
+
+    # http(s) und relative Pfade weiterhin akzeptiert
+    for ok_url in [
+        "https://example.test/nachweis.pdf",
+        "http://intranet.local/nachweis.pdf",
+        "/storage/nachweise/123.pdf",
+        None,
+        "",
+    ]:
+        body = {
+            "mitarbeiter_id": sid,
+            "weiterbildungs_typ": "erste-hilfe",
+            "absolviert_am": "2026-01-15",
+            "gueltig_bis": "2028-01-15",
+        }
+        if ok_url is not None:
+            body["nachweis_datei_url"] = ok_url
+        r = client.post("/api/weiterbildungen", json=body)
+        assert r.status_code == 201, f"erwartet 201 fuer {ok_url!r}: {r.text}"
+        # cleanup, sonst kollidiert evtl. die UNIQUE-Constraint
+        client.delete(f"/api/weiterbildungen/{r.json()['id']}")
+
+
+def test_nachweis_url_javascript_scheme_rejected_on_update(client, onboarded_org):
+    """Regression #275: javascript:-Schema im UPDATE muss 422 sein."""
+    sid = _create_staff(client)
+    r = client.post(
+        "/api/weiterbildungen",
+        json={
+            "mitarbeiter_id": sid,
+            "weiterbildungs_typ": "erste-hilfe",
+            "absolviert_am": "2026-01-15",
+            "gueltig_bis": "2028-01-15",
+        },
+    )
+    wb_id = r.json()["id"]
+    u = client.put(
+        f"/api/weiterbildungen/{wb_id}",
+        json={"nachweis_datei_url": "javascript:alert(1)"},
+    )
+    assert u.status_code == 422, u.text
+
+
 def test_invalid_typ_rejected(client, onboarded_org):
     sid = _create_staff(client)
     r = client.post(

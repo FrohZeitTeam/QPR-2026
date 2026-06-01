@@ -53,6 +53,7 @@ class DguvRunResult:
     skipped: list[str]
     qmb_recipients: list[str]
     email_sent: bool
+    deduped: list[str]
 
     @property
     def count(self) -> int:
@@ -265,10 +266,31 @@ def run_for_org(
         extra={"org_id": org_id, "pflichten_count": len(pflichten)},
     )
 
+    # Idempotenz: Pro (org_id, generator_template_id, today) wird hoechstens
+    # ein Document erzeugt. Verhindert, dass Mehrfach-Klick auf
+    # POST /run-now Dokumentenliste + Mail-Inbox zumuellt.
+    today = date.today()
+    existing_today_keys = {
+        row[0]
+        for row in db.query(Document.generator_template_id)
+        .filter(
+            Document.org_id == org_id,
+            Document.generator_template_id.like("auto_pilot_dguv:%"),
+            Document.created_at >= today,
+        )
+        .all()
+        if row[0]
+    }
+
     generated_docs: list[Document] = []
     skipped: list[str] = []
+    deduped: list[str] = []
 
     for pflicht in pflichten:
+        generator_key = f"auto_pilot_dguv:{pflicht.id}"
+        if generator_key in existing_today_keys:
+            deduped.append(pflicht.id)
+            continue
         try:
             pdf_bytes = _render_aushang_pdf(pflicht, org.name)
             safe_title = pflicht.titel.replace("/", "-").replace("\\", "-")
@@ -291,7 +313,7 @@ def run_for_org(
                 valid_from=date.today(),
                 valid_until=None,
                 uploaded_by_user_id=actor_user_id,
-                generator_template_id=f"auto_pilot_dguv:{pflicht.id}",
+                generator_template_id=generator_key,
                 generator_context={
                     "pflicht_id": pflicht.id,
                     "gesetz": pflicht.quelle.gesetz,
@@ -329,12 +351,20 @@ def run_for_org(
         payload={
             "generated_count": len(generated_docs),
             "skipped": skipped,
+            "deduped": deduped,
             "recipients_count": len(recipients),
             "email_sent": email_sent,
         },
     )
 
-    # Job-Status aktualisieren
+    # Job-Status aktualisieren — nur weiterschieben, wenn der Lauf
+    # tatsaechlich (mind. eine) Pflicht behandelt hat.
+    #
+    # Robustheit: scheitern ALLE PDF-Renders, wird die Periode nicht still
+    # weitergeschoben — sonst waere der naechste Versuch erst in 12 Monaten.
+    # Akzeptanz-Bedingung: entweder mindestens ein Dokument erzeugt, oder
+    # alles bereits heute idempotent abgedeckt (deduped == alle Pflichten,
+    # also re-runs am selben Tag).
     job = (
         db.query(AutoPilotJob)
         .filter(
@@ -343,16 +373,34 @@ def run_for_org(
         )
         .one_or_none()
     )
+    period_advanced = False
     if job is not None:
-        today = date.today()
-        job.letzte_ausfuehrung = today
-        # +12 Monate (Schaltjahr-tolerant ueber relativedelta-Fallback)
-        try:
-            job.naechste_ausfuehrung = today.replace(year=today.year + 1)
-        except ValueError:
-            # 29.02. → 28.02. im Folgejahr
-            job.naechste_ausfuehrung = today.replace(
-                year=today.year + 1, day=28,
+        all_handled_via_idempotency = (
+            bool(pflichten)
+            and len(deduped) == len(pflichten)
+            and not skipped
+        )
+        if generated_docs or all_handled_via_idempotency:
+            job.letzte_ausfuehrung = today
+            # +12 Monate (Schaltjahr-tolerant)
+            try:
+                job.naechste_ausfuehrung = today.replace(year=today.year + 1)
+            except ValueError:
+                # 29.02. → 28.02. im Folgejahr
+                job.naechste_ausfuehrung = today.replace(
+                    year=today.year + 1, day=28,
+                )
+            period_advanced = True
+        else:
+            logger.warning(
+                "auto_pilot_dguv_period_not_advanced",
+                extra={
+                    "org_id": org_id,
+                    "pflichten_count": len(pflichten),
+                    "skipped_count": len(skipped),
+                    "deduped_count": len(deduped),
+                    "reason": "alle_pflichten_gescheitert_oder_leer",
+                },
             )
         db.commit()
 
@@ -362,7 +410,9 @@ def run_for_org(
             "org_id": org_id,
             "generated_count": len(generated_docs),
             "skipped_count": len(skipped),
+            "deduped_count": len(deduped),
             "email_sent": email_sent,
+            "period_advanced": period_advanced,
         },
     )
 
@@ -372,4 +422,5 @@ def run_for_org(
         skipped=skipped,
         qmb_recipients=recipients,
         email_sent=email_sent,
+        deduped=deduped,
     )

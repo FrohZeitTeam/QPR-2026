@@ -339,6 +339,19 @@ def test_normalize_mime_allowlist():
     assert voice_memo_service.normalize_mime("") is None
 
 
+def test_anthropic_only_returns_engine_stub(monkeypatch):
+    """Regression #274: Anthropic-Fallback hat keinen echten STT-Call und
+    MUSS daher engine='stub' liefern — NICHT 'anthropic-fallback'. Sonst
+    glauben Frontend/Tests faelschlich, das Audio sei transkribiert worden.
+    """
+    monkeypatch.setattr(settings, "openai_api_key", "", raising=False)
+    monkeypatch.setattr(settings, "anthropic_api_key", "sk-ant-x", raising=False)
+    result = voice_memo_service.transcribe(b"dummy-audio-bytes", "audio/webm")
+    assert result.engine == "stub"
+    # Stub-Text muss klar als nicht-transkribiert erkennbar sein
+    assert "nicht automatisch transkribiert" in result.text
+
+
 def test_is_enabled_reflects_keys(monkeypatch):
     monkeypatch.setattr(settings, "openai_api_key", "", raising=False)
     monkeypatch.setattr(settings, "anthropic_api_key", "", raising=False)

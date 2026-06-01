@@ -345,6 +345,77 @@ class TestAutoPilotApi:
 # ─── Atlas-End-to-End (echter Snapshot, optional) ────────────────────────────
 
 
+class TestIdempotency:
+    """Regression: Mehrfach-Aufruf darf NICHT Document-Duplikate erzeugen."""
+
+    def test_double_run_now_dedupes(
+        self, client, onboarded_org, db_session, monkeypatch,
+    ) -> None:
+        _attach_atlas(client, _mini_atlas_repo())
+        client.get("/api/auto-pilot/jobs")  # Default-Job anlegen
+
+        # 1. Lauf — erzeugt 2 Dokumente
+        r1 = client.post("/api/auto-pilot/jobs/dguv-aushaenge/run-now")
+        assert r1.status_code == 200, r1.text
+        assert len(r1.json()["generated_documents"]) == 2
+
+        # 2. Lauf am selben Tag — darf KEINE neuen Dokumente erzeugen
+        r2 = client.post("/api/auto-pilot/jobs/dguv-aushaenge/run-now")
+        assert r2.status_code == 200, r2.text
+        assert len(r2.json()["generated_documents"]) == 0
+
+        # In Summe NUR 2 Dokumente in der DB
+        org = _org_for(db_session, onboarded_org["email"])
+        docs = (
+            db_session.query(Document)
+            .filter(Document.org_id == org.id)
+            .filter(Document.generator_template_id.like("auto_pilot_dguv:%"))
+            .all()
+        )
+        assert len(docs) == 2
+
+
+class TestRobustness:
+    """Regression: 100% PDF-Render-Fail darf NICHT die Periode weiterschieben."""
+
+    def test_all_pdf_renders_fail_does_not_advance_period(
+        self, client, onboarded_org, db_session, monkeypatch,
+    ) -> None:
+        from app.services.auto_pilot import dguv_aushaenge
+
+        org = _org_for(db_session, onboarded_org["email"])
+        # Job mit alter naechste_ausfuehrung — wenn die Periode trotz Total-
+        # Fail weitergeschoben wuerde, waere sie >= heute+360 Tage.
+        original_naechste = date.today() - timedelta(days=1)
+        job = AutoPilotJob(
+            org_id=org.id, job_typ="dguv-aushaenge",
+            naechste_ausfuehrung=original_naechste, aktiv=True,
+        )
+        db_session.add(job)
+        db_session.commit()
+
+        # Renderer monkeypatchen → wirft fuer JEDE Pflicht.
+        def _broken_render(pflicht, org_name):  # noqa: ANN001
+            raise RuntimeError(f"render-fail-{pflicht.id}")
+
+        monkeypatch.setattr(
+            dguv_aushaenge, "_render_aushang_pdf", _broken_render,
+        )
+
+        result = dguv_aushaenge.run_for_org(
+            db_session, org_id=org.id,
+            atlas_repo=_mini_atlas_repo(), actor_user_id=None,
+        )
+
+        assert result.count == 0
+        assert len(result.skipped) == 2
+
+        db_session.refresh(job)
+        # Periode NICHT weitergeschoben — der naechste Versuch ist nicht in
+        # 12 Monaten, sondern bleibt am alten Datum stehen.
+        assert job.naechste_ausfuehrung == original_naechste
+
+
 @requires_atlas
 def test_end_to_end_with_real_atlas(client, onboarded_org, db_session) -> None:
     """Smoke-Test: echter Atlas-Snapshot, run_for_org laeuft durch.

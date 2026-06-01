@@ -1,7 +1,7 @@
 """mitarbeiter_weiterbildungen — Weiterbildungs-Tracker für MA (Issue #275).
 
 Revision ID: 0045
-Revises: 0042
+Revises: 0044
 Create Date: 2026-06-01 14:30:00.000000
 
 Hintergrund
@@ -23,12 +23,12 @@ Tenant-Isolation
 (nie aus dem Request-Body). FK auf ``staff_members.id`` ON DELETE CASCADE —
 wird die Mitarbeiter:in gelöscht, wandern die Weiterbildungs-Einträge mit.
 
-Hinweis zur Revisions-Kette
----------------------------
-Letzter bestehender HEAD ist 0042 (mappe_snapshots). Parallel-Issues belegen
-0043/0044. Dieses Skript nutzt 0042 als Down-Revision, um nicht in den Pfad
-anderer Agents zu collidieren — sollte beim Merge eine Bereinigung der
-Linearität nötig sein, geschieht das im Merge-Commit.
+Revisions-Kette
+---------------
+Linearisiert auf 0044 (voice_memos) als Down-Revision. Welle-4 hatte
+ursprünglich für jedes Parallel-Issue 0042 als Down-Revision gesetzt — das
+ergibt vier Heads und bricht ``alembic upgrade head`` in Production. Linearer
+DAG: 0042 → 0043 → 0044 → 0045 → 0046.
 """
 from typing import Sequence, Union
 
@@ -37,7 +37,7 @@ import sqlalchemy as sa
 
 
 revision: str = '0045'
-down_revision: Union[str, None] = '0042'
+down_revision: Union[str, None] = '0044'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

@@ -72,6 +72,10 @@ def broadcast_to_all_orgs(
     Idempotent dank ``uq_org_update_notification(org_id, atlas_update_id)``:
     bereits existierende Eintraege werden uebersprungen. Zaehlt die Anzahl
     NEU erzeugter Notifications.
+
+    Skalierung: Bei N Orgs wird ein einziges ``bulk_insert_mappings`` statt
+    N einzelner ``db.add`` verwendet — verhindert lange Schreib-Holds, wenn
+    der Org-Bestand waechst.
     """
     existing = {
         row[0]
@@ -83,23 +87,21 @@ def broadcast_to_all_orgs(
     }
     org_ids = [row[0] for row in db.execute(select(Organization.id)).all()]
     now = datetime.utcnow()
-    created = 0
-    for org_id in org_ids:
-        if org_id in existing:
-            continue
-        db.add(
-            OrgUpdateNotification(
-                org_id=org_id,
-                atlas_update_id=atlas_update.id,
-                gelesen=False,
-                gelesen_am=None,
-                created_at=now,
-            )
-        )
-        created += 1
-    if created:
+    payload = [
+        {
+            "org_id": org_id,
+            "atlas_update_id": atlas_update.id,
+            "gelesen": False,
+            "gelesen_am": None,
+            "created_at": now,
+        }
+        for org_id in org_ids
+        if org_id not in existing
+    ]
+    if payload:
+        db.bulk_insert_mappings(OrgUpdateNotification, payload)
         db.flush()
-    return created
+    return len(payload)
 
 
 def list_for_org(

@@ -1,7 +1,7 @@
 """atlas_updates + org_update_notifications — Push neue Pflichten (Issue #276).
 
 Revision ID: 0046
-Revises: 0042
+Revises: 0045
 Create Date: 2026-06-01 14:00:00.000000
 
 Hintergrund
@@ -27,9 +27,11 @@ API-Layer ausschliesslich aus ``ctx.org_id`` gelesen (nie aus dem Request).
 Beim Mark-Gelesen-Endpoint wird zusaetzlich gegen ``org_id`` gefiltert,
 damit fremde Notifications nicht manipuliert werden koennen.
 
-Achtung: wir nennen die Revision-ID 0046, obwohl 0043-0045 noch nicht
-existieren. Welle-4 hat fuer parallele Issues feste Revision-Slots
-reserviert (276 → 0046).
+Revisions-Kette
+---------------
+Linear: 0042 → 0043 → 0044 → 0045 → 0046. Welle-4 hatte ursprünglich 0042
+als Down-Revision je Parallel-Issue gewählt — das führt zu vier Heads und
+bricht ``alembic upgrade head``. Wurde nachträglich linearisiert.
 """
 from typing import Sequence, Union
 
@@ -38,7 +40,7 @@ import sqlalchemy as sa
 
 
 revision: str = '0046'
-down_revision: Union[str, None] = '0042'
+down_revision: Union[str, None] = '0045'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
