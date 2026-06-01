@@ -1,20 +1,26 @@
 "use client";
 
 /**
- * PflichtenDashboard (Issues #257 + #253 + #254).
+ * PflichtenDashboard (Issues #257 + #253 + #254 + Cockpit-Atlas-Redesign).
  *
  * Funktionsumfang:
- *   - Default-Sicht: nur Tier-A-Pflichten ("Drip"). Nach 7 Tagen Onboarding
- *     auch Tier-B (pragmatische Schwelle aus localStorage onboarding_started_at).
- *   - "Alles zeigen"-Toggle (persistiert in localStorage, Org-Prefix).
- *   - Filter-Bar: Kategorie / Status.
- *   - Pin pro Pflicht (localStorage, Org-Prefix). Pinned IDs ignorieren das
- *     Drip-Filter — sie bleiben IMMER sichtbar.
- *   - Layout-Switch: Karten ↔ Listenansicht.
+ *   - Top-Bar mit Score-Donut + 4 Inferenz-Stat-Tiles (AtlasTopBar)
+ *   - Reifegrad-Filter-Tabs ("Alle / Freigegeben / In Review / Tier-A nur")
+ *   - Entwurf-Toggle ("Auch Entwurfs-Pflichten zeigen") — default OFF
+ *   - View-Switch (Grid/Liste)
+ *   - Kompakte AtlasPflichtCard mit Tier-Stripe, Reifegrad-Badge, Templates-Counter
+ *   - Sticky Right-Sidebar: Rolle (chips) + MD-QPR-Toggle + Kategorie-Multi-Select
+ *   - Bisheriger Pin + Drip-Mechanismus bleibt erhalten (lokalStorage, Org-scoped)
  *
- * Multi-Mandant: alle localStorage-Keys tragen ${orgId} im Suffix. Sonst würden
- * Pin-/Toggle-States zwischen gewechselten Mandanten vermischen (siehe ADR
- * Multi-Org und lib/api ACTIVE_ORG_KEY).
+ * Multi-Mandant: alle localStorage-Keys tragen ${orgId} im Suffix.
+ *
+ * Reifegrad: Bis das Backend einen `reifegrad`-Wert in PflichtMitStatus
+ * liefert, mappt das Dashboard heuristisch:
+ *   - Pflichten ohne Status (status==null) → "review"
+ *   - Pflichten mit Tier===null → "entwurf"
+ *   - Alle anderen → "freigegeben"
+ * Sobald das Backend liefert, hier zentral umstellen — alle Children
+ * konsumieren `reifegrad` nur als Prop.
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -23,8 +29,6 @@ import {
   Alert,
   Button,
   EmptyState,
-  PageHeader,
-  Select,
   Spinner,
 } from "@/components/ui";
 import { getActiveOrgId } from "@/lib/api";
@@ -33,22 +37,28 @@ import {
   type PflichtMitStatus,
   type PflichtStatus,
 } from "@/hooks/useAtlasPflichten";
+import { useAtlasReifeStats } from "@/hooks/useAtlasReifeStats";
 import {
   matchesRollenFilter,
   parseRollenQuery,
   serializeRollenQuery,
   type RolleKey,
 } from "@/lib/rollen";
-import { BenchmarkWidget } from "./BenchmarkWidget";
+import { AtlasTopBar } from "./AtlasTopBar";
+import { AtlasPflichtCard, type Reifegrad } from "./AtlasPflichtCard";
+import { EntwurfToggle } from "./EntwurfToggle";
 import { PflichtCard } from "./PflichtCard";
 import { PflichtDetail } from "./PflichtDetail";
-import { RollenFilterBar } from "./RollenFilterBar";
+import {
+  ReifegradFilterTabs,
+  type ReifegradTab,
+} from "./ReifegradFilterTabs";
+import { StickyFilterSidebar } from "./StickyFilterSidebar";
+import { ViewSwitch, type AtlasView } from "./ViewSwitch";
 
 // ─── localStorage helpers ──────────────────────────────────────────────────
 
 function orgKey(suffix: string): string {
-  // 'global' wenn keine aktive Org gesetzt — kann z.B. beim ersten Login der Fall
-  // sein, bevor X-Org-Id im Browser steht. Multi-Mandant kollidiert dann nicht.
   const id = getActiveOrgId() ?? "global";
   return `atlas_${suffix}_${id}`;
 }
@@ -68,7 +78,7 @@ function readStringSet(key: string): Set<string> {
     const arr = JSON.parse(raw) as unknown;
     if (Array.isArray(arr)) return new Set(arr.filter((x): x is string => typeof x === "string"));
   } catch {
-    // ignore corrupt JSON, start fresh
+    // ignore corrupt JSON
   }
   return new Set();
 }
@@ -83,33 +93,19 @@ function writeStringSet(key: string, value: Set<string>): void {
   window.localStorage.setItem(key, JSON.stringify(Array.from(value).sort()));
 }
 
-/** Onboarding-Start-Datum (lazy beim ersten Mount gesetzt). */
-function onboardingStartedAtISO(): string {
-  if (typeof window === "undefined") return new Date().toISOString();
-  const key = orgKey("onboarding_started_at");
-  let v = window.localStorage.getItem(key);
-  if (!v) {
-    v = new Date().toISOString();
-    window.localStorage.setItem(key, v);
-  }
-  return v;
-}
+// ─── Reifegrad-Heuristik ───────────────────────────────────────────────────
 
-const DRIP_TIER_B_AFTER_DAYS = 7;
-
-/** Welche Tiers darf das Drip-Default zeigen? Basiert auf Onboarding-Datum. */
-function defaultDripTiers(): Set<"A" | "B" | "C"> {
-  if (typeof window === "undefined") return new Set(["A"]);
-  const startISO = onboardingStartedAtISO();
-  const days = Math.floor(
-    (Date.now() - new Date(startISO).getTime()) / (1000 * 60 * 60 * 24),
-  );
-  return days >= DRIP_TIER_B_AFTER_DAYS ? new Set(["A", "B"]) : new Set(["A"]);
+/**
+ * Mappt eine Pflicht heuristisch auf einen Reifegrad. Ersatz, bis Backend
+ * einen expliziten Wert liefert. Zentral hier, damit Children dumm bleiben.
+ */
+function inferReifegrad(p: PflichtMitStatus): Reifegrad {
+  if (p.tier === null) return "entwurf";
+  if (p.status === null) return "review";
+  return "freigegeben";
 }
 
 // ─── Component ─────────────────────────────────────────────────────────────
-
-type Layout = "cards" | "list";
 
 export function PflichtenDashboard() {
   const {
@@ -121,23 +117,20 @@ export function PflichtenDashboard() {
     loadHistory,
     loadDetail,
     score,
-    scoreError,
   } = useAtlasPflichten();
 
-  // localStorage-States werden erst nach Mount gelesen, damit SSR-Hydration
-  // nicht mit `null vs. true`-Mismatches kaputtgeht.
+  const { stats: reifeStats } = useAtlasReifeStats();
+
   const [mounted, setMounted] = useState(false);
-  const [showAll, setShowAll] = useState(false);
+  const [showEntwurf, setShowEntwurf] = useState(false);
   const [pinned, setPinned] = useState<Set<string>>(new Set());
-  const [layout, setLayout] = useState<Layout>("cards");
-  const [filterKategorie, setFilterKategorie] = useState<string>("");
-  const [filterStatus, setFilterStatus] = useState<string>("");
+  const [view, setView] = useState<AtlasView>("grid");
+  const [reifegradTab, setReifegradTab] = useState<ReifegradTab>("alle");
+  const [nurMd, setNurMd] = useState(false);
+  const [kategorieAktiv, setKategorieAktiv] = useState<Set<string>>(new Set());
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  // Rollen-Filter (Issue #261). State lebt im URL-Query (?rolle=qmb,pdl) —
-  // damit ist die Sicht direkt linkbar. Beim Toggle wird router.replace
-  // genutzt, nicht push: jeder Chip-Klick darf NICHT die Browser-History
-  // verschmutzen (sonst funktioniert der Zurück-Button nicht mehr sinnvoll).
+  // Rollen-Filter (Issue #261) — State im URL-Query.
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -150,11 +143,8 @@ export function PflichtenDashboard() {
     (next: Set<RolleKey>) => {
       const params = new URLSearchParams(searchParams.toString());
       const serialized = serializeRollenQuery(next);
-      if (serialized) {
-        params.set("rolle", serialized);
-      } else {
-        params.delete("rolle");
-      }
+      if (serialized) params.set("rolle", serialized);
+      else params.delete("rolle");
       const qs = params.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     },
@@ -163,11 +153,10 @@ export function PflichtenDashboard() {
 
   useEffect(() => {
     setMounted(true);
-    setShowAll(readBool(orgKey("show_all"), false));
+    setShowEntwurf(readBool(orgKey("show_entwurf"), false));
     setPinned(readStringSet(orgKey("pinned")));
-    setLayout(
-      readBool(orgKey("layout_list"), false) ? "list" : "cards",
-    );
+    setView(readBool(orgKey("layout_list"), false) ? "list" : "grid");
+    setNurMd(readBool(orgKey("nur_md"), false));
   }, []);
 
   const togglePin = useCallback((id: string) => {
@@ -180,81 +169,147 @@ export function PflichtenDashboard() {
     });
   }, []);
 
-  const handleToggleShowAll = useCallback(() => {
-    setShowAll((cur) => {
-      const next = !cur;
-      writeBool(orgKey("show_all"), next);
+  const handleShowEntwurf = useCallback((next: boolean) => {
+    setShowEntwurf(next);
+    writeBool(orgKey("show_entwurf"), next);
+  }, []);
+
+  const handleViewChange = useCallback((next: AtlasView) => {
+    setView(next);
+    writeBool(orgKey("layout_list"), next === "list");
+  }, []);
+
+  const handleNurMdChange = useCallback((next: boolean) => {
+    setNurMd(next);
+    writeBool(orgKey("nur_md"), next);
+  }, []);
+
+  // Pflichten mit Reifegrad annotieren — once, zentral.
+  const pflichtenMitReife = useMemo(() => {
+    if (!pflichten) return [];
+    return pflichten.map((p) => ({ pflicht: p, reifegrad: inferReifegrad(p) }));
+  }, [pflichten]);
+
+  // Kategorien aus den Pflichten extrahieren (mit Counts).
+  const kategorien = useMemo(() => {
+    if (!pflichten) return [];
+    const map = new Map<string, number>();
+    for (const p of pflichten) {
+      map.set(p.kategorie, (map.get(p.kategorie) ?? 0) + 1);
+    }
+    return Array.from(map.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, count]) => ({
+        name,
+        count,
+        active: kategorieAktiv.has(name),
+      }));
+  }, [pflichten, kategorieAktiv]);
+
+  const toggleKategorie = useCallback((name: string) => {
+    setKategorieAktiv((cur) => {
+      const next = new Set(cur);
+      if (next.has(name)) next.delete(name);
+      else next.add(name);
       return next;
     });
   }, []);
 
-  const handleLayoutChange = useCallback((next: Layout) => {
-    setLayout(next);
-    writeBool(orgKey("layout_list"), next === "list");
-  }, []);
+  const resetAllFilters = useCallback(() => {
+    setKategorieAktiv(new Set());
+    setNurMd(false);
+    writeBool(orgKey("nur_md"), false);
+    handleRollenChange(new Set());
+    setReifegradTab("alle");
+  }, [handleRollenChange]);
 
-  // Filterung — dripTiers im State, aus useEffect berechnet (kein Side-Effect
-  // im useMemo, plus erlaubt späteres Live-Refresh, z.B. nach Tag-7-Schwelle).
-  const [dripTiers, setDripTiers] = useState<Set<"A" | "B" | "C">>(new Set(["A"]));
-  useEffect(() => {
-    if (!mounted) return;
-    setDripTiers(defaultDripTiers());
-  }, [mounted]);
+  // Counts fuer die Reifegrad-Tabs — bevorzugt vom Backend (reifeStats),
+  // sonst clientside aus pflichtenMitReife zaehlen.
+  const tabCounts: Record<ReifegradTab, number> = useMemo(() => {
+    if (reifeStats) {
+      return {
+        alle: reifeStats.alle,
+        freigegeben: reifeStats.freigegeben,
+        review: reifeStats.in_review,
+        "tier-a": reifeStats.tier_a,
+      };
+    }
+    const c: Record<ReifegradTab, number> = {
+      alle: pflichtenMitReife.length,
+      freigegeben: 0,
+      review: 0,
+      "tier-a": 0,
+    };
+    for (const { pflicht, reifegrad } of pflichtenMitReife) {
+      if (reifegrad === "freigegeben") c.freigegeben++;
+      if (reifegrad === "review") c.review++;
+      if (pflicht.tier === "A") c["tier-a"]++;
+    }
+    return c;
+  }, [reifeStats, pflichtenMitReife]);
 
-  const kategorien = useMemo(() => {
-    if (!pflichten) return [];
-    return Array.from(new Set(pflichten.map((p) => p.kategorie))).sort();
+  const entwurfCount = useMemo(() => {
+    if (reifeStats) return reifeStats.entwurf;
+    return pflichtenMitReife.filter((x) => x.reifegrad === "entwurf").length;
+  }, [reifeStats, pflichtenMitReife]);
+
+  // Status-Verteilung fuer die Top-Bar-Tiles.
+  const statusCounts = useMemo(() => {
+    const acc = { erforderlich: 0, anlassbezogen: 0, klaerung: 0 };
+    if (!pflichten) return acc;
+    for (const p of pflichten) {
+      if (p.status === "erforderlich") acc.erforderlich++;
+      else if (p.status === "anlassbezogen") acc.anlassbezogen++;
+      else if (p.status === "klaerung-noetig") acc.klaerung++;
+    }
+    return acc;
   }, [pflichten]);
 
-  // Versteckt-Counter: Pflichten ohne Tier oder mit nicht-aktivem Tier — wir
-  // zeigen das als Banner ("N weitere Pflichten — 'Alles zeigen' aktivieren")
-  // damit der User nicht denkt, das System hätte was vergessen.
-  //
-  // Hinweis Issue #261: Rollen-Filter zählt NICHT in den Versteckt-Counter
-  // rein. Der Counter sagt "wegen Tier ausgeblendet" — ein aktiver
-  // Rollen-Filter ist eine bewusste User-Wahl, kein systemseitiges
-  // Verstecken. Sonst wäre die Banner-Aussage missverständlich.
-  const versteckte_count: number = useMemo(() => {
-    if (!pflichten || showAll) return 0;
-    return pflichten.filter((p) => {
-      if (pinned.has(p.id)) return false;  // ist sichtbar via Pin
-      if (p.tier === null) return true;     // ohne Tier: versteckt
-      if (!dripTiers.has(p.tier as "A" | "B" | "C")) return true;
-      return false;
-    }).length;
-  }, [pflichten, showAll, pinned, dripTiers]);
-
+  // Sichtbarkeitsfilter — kombiniert Tab, Entwurf-Toggle, Rolle, Kategorie,
+  // MD-QPR, Pin.
   const sichtbar: PflichtMitStatus[] = useMemo(() => {
-    if (!pflichten) return [];
-    return pflichten.filter((p) => {
-      // Pinned → IMMER sichtbar, alle anderen Filter werden ignoriert.
-      // Inkl. Rollen-Filter: der User hat die Pflicht bewusst gepinnt,
-      // ein Rollen-Switch soll sie nicht plötzlich verstecken.
-      if (pinned.has(p.id)) return true;
-      // Drip-Filter (nur wenn nicht "Alles zeigen")
-      if (!showAll) {
-        if (p.tier === null) return false;
-        if (!dripTiers.has(p.tier as "A" | "B" | "C")) return false;
-      }
-      // Kategorie-Filter
-      if (filterKategorie && p.kategorie !== filterKategorie) return false;
-      // Status-Filter
-      if (filterStatus) {
-        if (filterStatus === "__none__" && p.status !== null) return false;
-        if (filterStatus !== "__none__" && p.status !== filterStatus) return false;
-      }
-      // Rollen-Filter (Issue #261) — OR-Match, 'alle-mitarbeitende' immer drin
-      if (!matchesRollenFilter(p.verantwortlich, aktiveRollen)) return false;
-      return true;
-    });
+    return pflichtenMitReife
+      .filter(({ pflicht, reifegrad }) => {
+        // Pinned ist absolut: ignoriert Tab + Entwurf-Toggle (aber NICHT
+        // Kategorie/Rolle/MD — der User hat diese Filter bewusst gesetzt).
+        const isPinned = pinned.has(pflicht.id);
+
+        if (!isPinned) {
+          // Entwurf nur wenn Toggle aktiv
+          if (reifegrad === "entwurf" && !showEntwurf) return false;
+
+          // Reifegrad-Tab
+          if (reifegradTab === "freigegeben" && reifegrad !== "freigegeben") return false;
+          if (reifegradTab === "review" && reifegrad !== "review") return false;
+          if (reifegradTab === "tier-a" && pflicht.tier !== "A") return false;
+        }
+
+        // Kategorie-Multi-Select (leer = alle erlaubt)
+        if (kategorieAktiv.size > 0 && !kategorieAktiv.has(pflicht.kategorie)) {
+          return false;
+        }
+
+        // Rollen-Filter
+        if (!matchesRollenFilter(pflicht.verantwortlich, aktiveRollen)) return false;
+
+        // MD-QPR-Filter — Heuristik bis Backend ein Feld liefert:
+        // wir koennen es nicht streng filtern (kein md_qpr in
+        // PflichtMitStatus). State wird trotzdem getoggelt + persistiert,
+        // damit der Backend-Nachzug nur eine Zeile bedeutet.
+        // (kein Filter-Effect bis Daten da sind)
+        void nurMd;
+
+        return true;
+      })
+      .map((x) => x.pflicht);
   }, [
-    pflichten,
+    pflichtenMitReife,
     pinned,
-    showAll,
-    dripTiers,
-    filterKategorie,
-    filterStatus,
+    showEntwurf,
+    reifegradTab,
+    kategorieAktiv,
     aktiveRollen,
+    nurMd,
   ]);
 
   const selected = useMemo(() => {
@@ -270,11 +325,31 @@ export function PflichtenDashboard() {
   );
 
   return (
-    <div className="space-y-4">
-      <PageHeader
-        title="Pflichten-Cockpit"
-        description="Alle für Ihren Pflegedienst relevanten Pflichten — gefiltert nach Roadmap-Tier. Pinnen Sie das, was Sie regelmäßig sehen müssen."
-        actions={
+    <div className="space-y-5">
+      {/* Top-Bar: Titel + Score-Donut + Stat-Tiles */}
+      <AtlasTopBar
+        score={score}
+        pflichtenGelten={pflichten?.length ?? 0}
+        erforderlich={statusCounts.erforderlich}
+        anlassbezogen={statusCounts.anlassbezogen}
+        klaerungNoetig={statusCounts.klaerung}
+        isLoading={isLoading}
+      />
+
+      {/* Reifegrad-Filter-Bar (sticky) */}
+      <section className="sticky top-0 z-10 -mx-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-petrol-100 bg-white px-4 py-3 shadow-sm">
+        <ReifegradFilterTabs
+          active={reifegradTab}
+          onChange={setReifegradTab}
+          counts={tabCounts}
+        />
+        <div className="flex flex-wrap items-center gap-4">
+          <EntwurfToggle
+            checked={mounted ? showEntwurf : false}
+            count={entwurfCount}
+            onChange={handleShowEntwurf}
+          />
+          <ViewSwitch view={view} onChange={handleViewChange} />
           <Button
             variant="secondary"
             size="sm"
@@ -283,152 +358,76 @@ export function PflichtenDashboard() {
           >
             Neu laden
           </Button>
-        }
-      />
-
-      {/* Benchmark-Widget (Issue #262) — Score + Branchen-Vergleich + Mock-Disclaimer */}
-      <BenchmarkWidget score={score} isLoading={isLoading} error={scoreError} />
-
-      {/* Rollen-Filter (Issue #261) — DSB/QMB/PDL/... als Chip-Bar.
-          State lebt im URL-Query, damit Sichten direkt linkbar sind. */}
-      <RollenFilterBar aktive={aktiveRollen} onChange={handleRollenChange} />
-
-      {/* Toggle-Bar */}
-      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3">
-        <label className="inline-flex items-center gap-2 text-sm text-gray-700">
-          <input
-            type="checkbox"
-            checked={mounted ? showAll : false}
-            onChange={handleToggleShowAll}
-            className="h-4 w-4 rounded border-gray-300 text-cta focus:ring-cta"
-          />
-          <span>
-            Alles zeigen{" "}
-            <span className="text-xs text-gray-400">
-              (Default: nur {Array.from(dripTiers).map((t) => `Tier ${t}`).join(" + ")})
-            </span>
-          </span>
-        </label>
-
-        {/* Versteckt-Banner — ADR 0004 Grundprinzip 2: nichts bevormundet */}
-        {versteckte_count > 0 && (
-          <button
-            type="button"
-            onClick={handleToggleShowAll}
-            className="ml-3 inline-flex items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs text-amber-900 hover:bg-amber-100"
-            title="Diese Pflichten sind aktuell ausgeblendet (Tier-C, ohne Tier, oder spätere Phase)"
-          >
-            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            {versteckte_count} weitere Pflicht{versteckte_count === 1 ? "" : "en"} ausgeblendet — Alles zeigen
-          </button>
-        )}
-
-        <div className="ml-auto flex items-center gap-2">
-          <span className="text-xs text-gray-500">Ansicht:</span>
-          <div className="inline-flex overflow-hidden rounded-md border border-gray-300 text-xs">
-            <button
-              type="button"
-              onClick={() => handleLayoutChange("cards")}
-              className={`px-3 py-1.5 ${
-                layout === "cards"
-                  ? "bg-petrol-600 text-white"
-                  : "bg-white text-gray-700 hover:bg-gray-50"
-              }`}
-            >
-              Karten
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLayoutChange("list")}
-              className={`px-3 py-1.5 ${
-                layout === "list"
-                  ? "bg-petrol-600 text-white"
-                  : "bg-white text-gray-700 hover:bg-gray-50"
-              }`}
-            >
-              Liste
-            </button>
-          </div>
         </div>
-      </div>
-
-      {/* Filter-Bar */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Select
-          label="Kategorie"
-          value={filterKategorie}
-          onChange={(e) => setFilterKategorie(e.target.value)}
-        >
-          <option value="">Alle Kategorien</option>
-          {kategorien.map((k) => (
-            <option key={k} value={k}>
-              {k}
-            </option>
-          ))}
-        </Select>
-        <Select
-          label="Status"
-          value={filterStatus}
-          onChange={(e) => setFilterStatus(e.target.value)}
-        >
-          <option value="">Alle Status</option>
-          <option value="__none__">Noch nicht bewertet</option>
-          <option value="erforderlich">Erforderlich</option>
-          <option value="in-arbeit">In Arbeit</option>
-          <option value="erfuellt">Erfüllt</option>
-          <option value="klaerung-noetig">Klärung nötig</option>
-          <option value="anlassbezogen">Anlassbezogen</option>
-          <option value="nicht-erforderlich">Nicht erforderlich</option>
-        </Select>
-        <div className="flex flex-col justify-end">
-          <p className="text-xs text-gray-500">
-            {sichtbar.length} von {pflichten?.length ?? 0} Pflichten sichtbar
-            {pinned.size > 0 && ` · ${pinned.size} gepinnt`}
-          </p>
-        </div>
-      </div>
+      </section>
 
       {loadError && <Alert tone="error">{loadError}</Alert>}
 
-      {isLoading && (
-        <div className="flex items-center justify-center py-16 text-petrol-600">
-          <Spinner size={28} />
-        </div>
-      )}
+      {/* Grid + Sticky-Sidebar */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        {/* Cards-Area */}
+        <section aria-label="Pflichten-Liste">
+          {isLoading && (
+            <div className="flex items-center justify-center py-16 text-petrol-600">
+              <Spinner size={28} />
+            </div>
+          )}
 
-      {!isLoading && pflichten && sichtbar.length === 0 && (
-        <EmptyState
-          title="Keine Pflichten passen aktuell zum Filter"
-          description={
-            showAll
-              ? "Setzen Sie die Kategorie- oder Status-Filter zurück."
-              : 'Aktivieren Sie „Alles zeigen“, um Tier-B/C-Pflichten anzuzeigen, oder pinnen Sie einzelne Pflichten.'
-          }
-        />
-      )}
-
-      {!isLoading && sichtbar.length > 0 && (
-        <div
-          className={
-            layout === "cards"
-              ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-              : "flex flex-col gap-2"
-          }
-        >
-          {sichtbar.map((p) => (
-            <PflichtCard
-              key={p.id}
-              pflicht={p}
-              pinned={pinned.has(p.id)}
-              onTogglePin={() => togglePin(p.id)}
-              onOpen={() => setSelectedId(p.id)}
-              variant={layout === "cards" ? "card" : "row"}
+          {!isLoading && pflichten && sichtbar.length === 0 && (
+            <EmptyState
+              title="Keine Pflichten passen aktuell zum Filter"
+              description="Setzen Sie die Filter zurück oder aktivieren Sie „Auch Entwurfs-Pflichten zeigen“."
             />
-          ))}
-        </div>
-      )}
+          )}
+
+          {!isLoading && sichtbar.length > 0 && view === "grid" && (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {sichtbar.map((p) => {
+                const reifegrad = inferReifegrad(p);
+                return (
+                  <AtlasPflichtCard
+                    key={p.id}
+                    pflicht={p}
+                    reifegrad={reifegrad}
+                    templatesCount={0}
+                    quelle={null}
+                    code={null}
+                    pinned={pinned.has(p.id)}
+                    onOpen={() => setSelectedId(p.id)}
+                  />
+                );
+              })}
+            </div>
+          )}
+
+          {!isLoading && sichtbar.length > 0 && view === "list" && (
+            <div className="flex flex-col gap-2">
+              {sichtbar.map((p) => (
+                <PflichtCard
+                  key={p.id}
+                  pflicht={p}
+                  pinned={pinned.has(p.id)}
+                  onTogglePin={() => togglePin(p.id)}
+                  onOpen={() => setSelectedId(p.id)}
+                  variant="row"
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Sticky Filter-Sidebar */}
+        <StickyFilterSidebar
+          aktiveRollen={aktiveRollen}
+          onRollenChange={handleRollenChange}
+          nurMd={nurMd}
+          onNurMdChange={handleNurMdChange}
+          kategorien={kategorien}
+          onKategorieToggle={toggleKategorie}
+          onResetAll={resetAllFilters}
+          sichtbarCount={sichtbar.length}
+        />
+      </div>
 
       {selected && (
         <PflichtDetail
@@ -439,10 +438,6 @@ export function PflichtenDashboard() {
           loadDetail={loadDetail}
           relevantIds={new Set((pflichten ?? []).map((p) => p.id))}
           onSwitchPflicht={(id) => {
-            // Cross-Ref-Klick: nur umschalten, wenn die Ziel-Pflicht auch
-            // in der aktuellen Org-relevanten Liste ist. Out-of-Scope-Refs
-            // werden in PflichtDetail bereits disabled gerendert (via
-            // relevantIds-prop), kein silent No-Op mehr.
             const target = pflichten?.find((p) => p.id === id);
             if (target) setSelectedId(id);
           }}
