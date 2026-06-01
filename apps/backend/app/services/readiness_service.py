@@ -10,12 +10,15 @@ Enthält:
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from sqlalchemy.orm import Session
 
 from app.repositories import checklist_repository, readiness_repository
 from app.services import audit_service
+
+if TYPE_CHECKING:
+    from app.models.readiness import ReadinessAnswer, ReadinessAssessment
 
 # QPR-Feinschliff: typ-bewusste Bewertung statt generischer Ampel.
 # A/B/C/D (personenbezogen), ja/nein/tnz (binär), Freitext (ohne Score).

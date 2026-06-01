@@ -355,7 +355,6 @@ def _guard_against_false_green(result: dict, answer: str | None, bewertungstyp: 
     'offen' (bei binär: 'binaer_nein'). Greift unabhängig von der KI-Einstufung,
     also auch dann, wenn die KI gemockt/fehlerhaft ein „A" liefert.
     """
-    bewertung = result.get("bewertung")
     if is_evasive(answer):
         if bewertungstyp == "binaer":
             result["bewertung"] = "binaer_nein"
