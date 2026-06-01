@@ -47,6 +47,8 @@ from app.models.import_batch import ImportBatch, ImportItem
 from app.models.pflicht_delegation import PflichtDelegation
 from app.models.refund_request import RefundRequest
 from app.models.research_question import ResearchQuestion, ResearchUpload
+from app.models.atlas_reife_override import AtlasReifeOverride
+from app.models.atlas_reife_audit import AtlasReifeAudit
 
 __all__ = [
     "Organization",
@@ -104,4 +106,6 @@ __all__ = [
     "RefundRequest",
     "ResearchQuestion",
     "ResearchUpload",
+    "AtlasReifeOverride",
+    "AtlasReifeAudit",
 ]

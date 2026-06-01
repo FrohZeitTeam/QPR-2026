@@ -45,6 +45,7 @@ from app.api.org import router as org_router
 from app.api.portfolio import router as portfolio_router
 from app.api.readiness import router as readiness_router
 from app.api.atlas_admin import router as atlas_admin_router
+from app.api.atlas_reife_audit import router as atlas_reife_audit_router
 from app.api.research_questions import router as research_questions_router
 from app.api.seal import router as seal_router
 from app.api.updates import router as updates_router
@@ -218,6 +219,7 @@ app.include_router(portfolio_router)
 app.include_router(readiness_router)
 app.include_router(research_questions_router)
 app.include_router(atlas_admin_router)
+app.include_router(atlas_reife_audit_router)
 app.include_router(seal_router)
 app.include_router(branding_router)
 app.include_router(updates_router)
@@ -326,10 +328,17 @@ def _load_atlas_on_boot() -> None:
     # an einem Push-Detail haengen bleibt.
     try:
         from app.db.session import SessionLocal
+        from app.services import atlas_reife_audit as _reife_audit
         from app.services import atlas_update_service
         db = SessionLocal()
         try:
             atlas_update_service.detect_and_broadcast(db, atlas_repo=repo)
+            # Sprint-3 Reife-Audit-Hook: nach jedem Atlas-Reload pruefen wir,
+            # ob sich ein Reifegrad gegenueber dem Audit-Stand veraendert
+            # hat. Aenderungen werden mit user_id=None + grund='atlas-sync'
+            # festgehalten, damit der Trail vollstaendig bleibt — auch wenn
+            # der Wechsel von der YAML-Pipeline und nicht vom Admin kam.
+            _reife_audit.sync_reife_changes(db, atlas_repo=repo)
         finally:
             db.close()
     except Exception as e:

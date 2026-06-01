@@ -170,6 +170,38 @@ class AtlasRepository:
         kein tier-Feld. UI rendert dann „—"."""
         return self.tier_by_pflicht_id.get(pflicht_id)
 
+    def get_effective_reife(
+        self,
+        pflicht_id: str,
+        override_map: dict[str, str] | None = None,
+    ) -> str:
+        """Effektive Reife = Override (DB) WENN vorhanden, sonst YAML-Wert.
+
+        Der Loader selbst kennt die DB nicht — wir lassen den Caller den
+        Override-Snapshot (``override_map``) hereinreichen. So bleibt das
+        Atlas-Repo testbar (keine DB-Session noetig) und Caller die nur den
+        YAML-Wert wollen koennen ``override_map=None`` reichen (= reines
+        YAML-Verhalten).
+
+        Args:
+            pflicht_id: Atlas-Slug.
+            override_map: Optionales Mapping ``{pflicht_id: override_reife}``,
+                z.B. aus ``atlas_reife_override_repository.all_as_map(db)``.
+
+        Returns:
+            Einer der Werte ``entwurf|review|freigegeben``. Unbekannte
+            Pflicht-IDs geben ``entwurf`` zurueck (gleicher Fallback wie
+            ``_reife_of`` — kein Crash).
+        """
+        if override_map:
+            ov = override_map.get(pflicht_id)
+            if ov is not None:
+                return ov
+        p = self.pflichten_by_id.get(pflicht_id)
+        if p is None:
+            return "entwurf"
+        return _reife_of(p)
+
     def templates_for_pflicht(self, pflicht_id: str) -> list[TemplateInfo]:
         """Liefert alle Templates fuer eine Pflicht.
 
