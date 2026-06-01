@@ -32,6 +32,7 @@ from app.api.events import router as events_router
 from app.api.fachgespraech import router as fachgespraech_router
 from app.api.facts import router as facts_router
 from app.api.generator import router as generator_router
+from app.api.health_backup import router as health_backup_router
 from app.api.import_dokumente import router as import_dokumente_router
 from app.api.intake import router as intake_router
 from app.api.mappe import router as mappe_router
@@ -153,6 +154,7 @@ app.include_router(events_router)
 app.include_router(fachgespraech_router)
 app.include_router(facts_router)
 app.include_router(generator_router)
+app.include_router(health_backup_router)
 app.include_router(import_dokumente_router)
 app.include_router(intake_router)
 app.include_router(mappe_router)
