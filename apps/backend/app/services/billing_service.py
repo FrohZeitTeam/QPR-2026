@@ -239,7 +239,15 @@ def _org_by_customer(db: Session, customer_id: str | None, org_id: str | None) -
 
 def _tier_for_subscription(sub: dict) -> str:
     """Leitet den subscription_tier aus der Preis-ID des Abos ab (Multi vs. Einzel).
-    Fällt auf settings.stripe_plan_tier zurück, wenn die Preis-ID unbekannt ist."""
+    Fällt auf settings.stripe_plan_tier zurück, wenn die Preis-ID unbekannt ist.
+
+    Multi-Zugang-Restposten (#108): Wenn die price_id NICHT in unserer
+    PRICE_TO_TIER-Abbildung steht (z. B. unkonfiguriertes Setting oder neuer
+    Tarif im Stripe-Dashboard angelegt), ist der stille Fallback auf den
+    Einzel-Tarif gefährlich — ein Multi-Kunde würde fälschlich als Einzel
+    geführt und bekäme das Standort-Bündel nicht. Wir loggen das deshalb als
+    `log.error` + Sentry-Capture, damit wir den Drift früh sehen, und fallen
+    *erst danach* auf den konfigurierten Default zurück."""
     price_id = None
     try:
         items = (sub.get("items") or {}).get("data") or []
@@ -247,10 +255,40 @@ def _tier_for_subscription(sub: dict) -> str:
             price_id = (items[0].get("price") or {}).get("id")
     except Exception:  # pragma: no cover — defensiv
         price_id = None
-    if price_id and settings.stripe_price_id_multi and price_id == settings.stripe_price_id_multi:
-        return "multi"
-    if price_id and settings.stripe_price_id and price_id == settings.stripe_price_id:
-        return settings.stripe_plan_tier
+
+    # Bekannte Preis-IDs → Tier-Zuordnung (zentral, damit ein einziger Ort
+    # die Wahrheit hält).
+    price_to_tier: dict[str, str] = {}
+    if settings.stripe_price_id_multi:
+        price_to_tier[settings.stripe_price_id_multi] = "multi"
+    if settings.stripe_price_id:
+        price_to_tier[settings.stripe_price_id] = settings.stripe_plan_tier
+
+    if price_id and price_id in price_to_tier:
+        return price_to_tier[price_id]
+
+    # Mismatch: Stripe lieferte eine Preis-ID, die wir nicht kennen.
+    # `not price_id` ist ein eigener (harmloser) Fall — Stripe-Sub ohne Items
+    # passiert bei Trials/Drafts. Nur echte Mismatches alarmieren.
+    if price_id:
+        logger.error(
+            "billing_price_tier_mismatch",
+            extra={
+                "price_id": price_id,
+                "sub_id": sub.get("id"),
+                "known_price_ids": list(price_to_tier.keys()),
+                "fallback_tier": settings.stripe_plan_tier,
+            },
+        )
+        try:  # pragma: no cover — Sentry ist optional/nur in Prod konfiguriert
+            import sentry_sdk
+
+            sentry_sdk.capture_message(
+                "billing_price_tier_mismatch",
+                level="error",
+            )
+        except Exception:  # noqa: BLE001
+            pass
     return settings.stripe_plan_tier
 
 

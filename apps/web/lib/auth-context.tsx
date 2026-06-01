@@ -121,6 +121,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await apiFetch("/auth/logout", { method: "POST" });
     } finally {
+      // Multi-Zugang-Restposten (#108): Beim Logout MUSS die aktive Mandanten-Org
+      // gecleart werden — sonst loggt sich Nutzer A aus, Nutzer B loggt sich am
+      // selben Browser ein und sieht plötzlich Daten aus org_id von A (X-Org-Id
+      // wird aus localStorage weiterverwendet). Zusätzlich alle org-scoped
+      // Feature-Keys (Pin-State, Onboarding-Toggles, Welcome-Dismiss, …) löschen,
+      // damit kein UI-State von Nutzer A bei Nutzer B erscheint.
+      if (typeof window !== "undefined") {
+        try {
+          window.localStorage.removeItem("qpr_active_org");
+          // Alle org-scoped Keys haben org-spezifische Suffixe — wir kennen den
+          // Präfix nicht zwingend, deshalb iterieren und alles wegräumen, was
+          // wie ein Feature/Org-Key aussieht (`qpr_*` oder enthält `:orgId:` /
+          // `_orgId_`-Muster). Sicherheitsventile: nur Keys mit `qpr_`-Präfix.
+          const toRemove: string[] = [];
+          for (let i = 0; i < window.localStorage.length; i++) {
+            const key = window.localStorage.key(i);
+            if (key && key.startsWith("qpr_")) toRemove.push(key);
+          }
+          for (const k of toRemove) window.localStorage.removeItem(k);
+        } catch {
+          // Privatmodus / Quota-Fehler → ignorieren, Logout darf nicht brechen.
+        }
+      }
       setUser(null);
     }
   }, []);

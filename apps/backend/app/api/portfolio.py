@@ -22,8 +22,9 @@ from sqlalchemy.orm import Session
 from app.core.auth import CurrentContext, get_current_context
 from app.db.session import get_db
 from app.models.org_readiness_summary import OrgReadinessSummary
+from app.models.organization import Organization
+from app.models.readiness import ReadinessAssessment
 from app.repositories import membership_repository, readiness_repository
-from app.repositories.organization_repository import get_organization_by_id
 from app.services import readiness_service
 
 router = APIRouter(prefix="/api/portfolio", tags=["portfolio"])
@@ -60,16 +61,63 @@ def get_portfolio(
     if ctx.user.org_id not in managed:
         managed[ctx.user.org_id] = (ctx.user.role, True)
 
+    if not managed:
+        return PortfolioResponse(orgs=[], anzahl=0)
+
+    # Bulk-Load (Issue #108, Multi-Zugang-Restposten): statt N×db.get(...)
+    # in der Schleife alle Orgs + Summaries + letzte Assessments in genau
+    # drei SELECTs holen. Die Schleife enricht dann ohne weitere DB-Calls,
+    # solange die Summary-Zeile existiert (Hot-Path) — nur der Legacy-
+    # Fallback ruft pro fehlender Summary noch build_assessment_detail.
+    org_ids = list(managed.keys())
+    orgs_by_id: dict[int, Organization] = {
+        o.id: o
+        for o in db.query(Organization)
+        .filter(Organization.id.in_(org_ids))
+        .filter(Organization.deleted_at.is_(None))
+        .all()
+    }
+    summaries_by_id: dict[int, OrgReadinessSummary] = {
+        s.org_id: s
+        for s in db.query(OrgReadinessSummary)
+        .filter(OrgReadinessSummary.org_id.in_(org_ids))
+        .all()
+    }
+    # Nur für Orgs ohne Summary (= Fallback-Pfad) die Assessments bulk-laden.
+    fallback_ids = [
+        oid for oid in org_ids
+        if oid in orgs_by_id and (
+            summaries_by_id.get(oid) is None
+            or summaries_by_id[oid].last_updated is None
+        )
+    ]
+    latest_assessment_by_org: dict[int, ReadinessAssessment] = {}
+    if fallback_ids:
+        # Pro Org das jüngste Assessment in EINER Query (created_at DESC,
+        # Python-side dedupliziert — billiger als ein Window-Function-SQL).
+        rows = (
+            db.query(ReadinessAssessment)
+            .filter(ReadinessAssessment.org_id.in_(fallback_ids))
+            .order_by(
+                ReadinessAssessment.org_id,
+                ReadinessAssessment.created_at.desc(),
+            )
+            .all()
+        )
+        for a in rows:
+            latest_assessment_by_org.setdefault(a.org_id, a)
+
     items: list[PortfolioItem] = []
     for org_id, (role, is_primary) in managed.items():
-        org = get_organization_by_id(db, org_id)
-        if org is None or org.deleted_at is not None:
+        org = orgs_by_id.get(org_id)
+        if org is None:
             continue
 
         ampel, score, rot, last, has_check = "n/a", None, 0, None, False
 
-        # Hot path: denormalisierte Summary (1 SELECT, kein Tree-Build, #223 part 2).
-        summary = db.get(OrgReadinessSummary, org.id)
+        # Hot path: denormalisierte Summary (kein zusätzlicher DB-Call —
+        # alles oben gebulkt, #223 part 2 + #108).
+        summary = summaries_by_id.get(org.id)
         if summary is not None and summary.last_updated is not None:
             has_check = True
             ampel = summary.overall_ampel or "grau"
@@ -78,9 +126,8 @@ def get_portfolio(
             last = summary.last_updated
         else:
             # Fallback für nicht-migrierte Orgs (vor Backfill / Legacy).
-            assessments = readiness_repository.list_assessments(db, org.id)
-            if assessments:
-                a = assessments[0]
+            a = latest_assessment_by_org.get(org.id)
+            if a is not None:
                 has_check = True
                 last = a.updated_at
                 detail = readiness_service.build_assessment_detail(db, org.id, a.id)
