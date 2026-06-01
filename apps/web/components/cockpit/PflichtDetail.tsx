@@ -599,6 +599,45 @@ export function PflichtDetail({
             />
           </section>
 
+          {/* 9b. Templates (Atlas-Template-File-Infrastructure) */}
+          <section>
+            <h3 className="mb-2 text-sm font-semibold text-petrol-800">
+              Vorlagen
+            </h3>
+            {detail && detail.templates && detail.templates.length > 0 ? (
+              <ul className="space-y-1.5">
+                {detail.templates.map((tpl) => (
+                  <li
+                    key={`${tpl.kind}-${tpl.format}`}
+                    className="flex items-center justify-between gap-3 rounded border border-gray-200 bg-white px-3 py-2 text-sm"
+                  >
+                    <div className="min-w-0">
+                      <div className="truncate font-medium text-gray-800">
+                        {tpl.titel}
+                      </div>
+                      <div className="text-[11px] uppercase tracking-wide text-gray-500">
+                        {tpl.kind} &middot; {tpl.format}
+                        {tpl.last_review && ` · Stand ${tpl.last_review}`}
+                      </div>
+                    </div>
+                    <a
+                      href={tpl.download_url}
+                      className="shrink-0 rounded border border-petrol-300 px-2.5 py-1 text-xs font-medium text-petrol-700 hover:bg-petrol-50"
+                      download
+                    >
+                      Download
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-xs text-gray-500">
+                Vorlagen werden gepflegt &mdash; derzeit keine spezifische
+                Vorlage verfuegbar.
+              </p>
+            )}
+          </section>
+
           {/* 10. Recherche-Notiz (Audit-Hinweis am Ende — klein, grau) */}
           {detail?.recherche_notiz && (
             <section>

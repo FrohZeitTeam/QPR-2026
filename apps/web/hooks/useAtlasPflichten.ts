@@ -121,6 +121,18 @@ interface MdQprAspektRead {
   pruefteil: string[];
 }
 
+/**
+ * Atlas-Template-File-Infrastructure — eine Vorlage zur Pflicht.
+ * download_url ist relativ zum Backend-Root (Cookie-Auth, Inhaber/QMB).
+ */
+export interface TemplateRead {
+  kind: string;
+  format: string;
+  titel: string;
+  download_url: string;
+  last_review: string | null;
+}
+
 /** Spiegelt PflichtDetailRead aus apps/backend/app/schemas/cockpit_atlas.py. */
 export interface PflichtDetail {
   id: string;
@@ -141,6 +153,12 @@ export interface PflichtDetail {
   naechste_pruefung: string | null;
   ueberschrieben_durch_email: string | null;
   inferenz_begruendung: string | null;
+  /**
+   * Atlas-Template-File-Infrastructure: leere Liste wenn keine Vorlage
+   * gepflegt — UI rendert dann den dezenten "Vorlagen werden gepflegt …"-
+   * Hinweis statt die Sektion zu verstecken.
+   */
+  templates: TemplateRead[];
 }
 
 // ─── Issue #262: ComplianceScore ───────────────────────────────────────────

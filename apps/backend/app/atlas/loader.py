@@ -2,11 +2,18 @@
 
 Erwartet die qm-research-Dateien unter $ATLAS_PATH (Default: apps/backend/atlas/
 als git-Submodule). Schema-Validierung läuft beim Boot — harte Fehler kein Silent-Skip.
+
+Templates (File-Infrastructure):
+    Pro Pflicht koennen unter ``atlas/templates/{pflicht_id}/{kind}.{ext}`` Dateien
+    abgelegt werden (HTML/DOCX/PDF). Beim Boot scannt der Loader das Verzeichnis
+    und baut einen In-Memory-Index ``templates_by_pflicht_id``. Neue Vorlagen via
+    ``sync_atlas.sh`` ohne Code-Deploy einspielbar.
 """
 from __future__ import annotations
 
 import json
 import os
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +21,38 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from app.atlas.models import Pflicht
+
+
+# Erlaubte Template-Arten (kind) und Formate. Werden im Loader gegen den
+# Dateinamen geprueft — unbekannte Kinds landen NICHT im Index (silent skip
+# + Log-Warnung), damit ein verirrtes README.md/.gitkeep nicht den Boot bricht.
+_ALLOWED_TEMPLATE_KINDS: frozenset[str] = frozenset({
+    "aushang", "sop", "nachweis", "formular", "konzept", "infoblatt", "stub",
+})
+_ALLOWED_TEMPLATE_FORMATS: frozenset[str] = frozenset({"html", "pdf", "docx"})
+
+# Default-Verzeichnis fuer den Stub-Fallback ("Vorlage fehlt" -> generischer Stub).
+_DEFAULT_TEMPLATE_DIR = "_default"
+
+
+@dataclass(frozen=True)
+class TemplateInfo:
+    """Metadaten + Pfad zu einer einzelnen Atlas-Template-Datei.
+
+    Wird vom API-Layer in ``download_url`` umgewandelt — wir geben hier KEIN
+    URL-Feld, damit das Schema unabhaengig vom Routing-Prefix bleibt (Tests
+    benutzen ggf. einen anderen Pfad).
+    """
+
+    pflicht_id: str
+    kind: str
+    format: str
+    dateiname: str
+    datei_pfad: Path
+    titel: str
+    variablen: tuple[str, ...] = ()
+    last_review: str | None = None
+    quelle: str | None = None
 
 
 DEFAULT_ATLAS_PATH = Path(os.environ.get(
@@ -60,6 +99,15 @@ class AtlasRepository:
         # 'all' liefert alle Pflichten (Admin-/R&D-Override). Wird vom Loader
         # aus settings.atlas_reife_filter gesetzt.
         self.reife_filter_mode: str = "live"
+        # Template-File-Index (Atlas-Template-File-Infrastructure).
+        # Pro pflicht_id eine Liste der dort gefundenen Templates. Pflichten
+        # ohne Eintrag bekommen via API eine LEERE Liste — kein 404, weil das
+        # nur Tenant-Leak waere ("welche Pflicht hat Vorlage" != "existiert
+        # Pflicht").
+        self.templates_by_pflicht_id: dict[str, list[TemplateInfo]] = {}
+        # Generischer Default-Stub (Fallback). None wenn _default/ nicht
+        # existiert (sehr alter Atlas-Snapshot).
+        self.default_template: TemplateInfo | None = None
 
     @property
     def pflichten(self) -> list[Pflicht]:
@@ -121,6 +169,17 @@ class AtlasRepository:
         Pflicht steht (noch) nicht im Long-List-Inventar oder hat dort
         kein tier-Feld. UI rendert dann „—"."""
         return self.tier_by_pflicht_id.get(pflicht_id)
+
+    def templates_for_pflicht(self, pflicht_id: str) -> list[TemplateInfo]:
+        """Liefert alle Templates fuer eine Pflicht.
+
+        Bewusst leere Liste statt Exception fuer unbekannte Pflichten — die
+        Atlas-API ruft das im Detail-Endpoint auf und soll dort kein 404
+        wegen fehlender Vorlage werfen. Das ``_default``-Sprungbrett (Stub)
+        wird NICHT automatisch eingemischt — die UI entscheidet bewusst, wann
+        sie "Stub verfuegbar" anzeigt (siehe ``default_template``).
+        """
+        return list(self.templates_by_pflicht_id.get(pflicht_id, ()))
 
 
 def load_atlas(
@@ -241,7 +300,99 @@ def load_atlas(
             + (f"\n  ... +{len(errors)-10} weitere" if len(errors) > 10 else "")
         )
 
+    # Templates-Index: nicht-fatal, auch ohne strict — neue Templates sollen
+    # auch in alten Atlas-Snapshots ohne templates/ noch tolerant geladen
+    # werden (leere Map ist legitim).
+    _load_templates_index(p, repo, strict=strict)
+
     return repo
+
+
+def _load_templates_index(
+    atlas_path: Path, repo: AtlasRepository, *, strict: bool,
+) -> None:
+    """Scannt ``atlas/templates/`` und befuellt ``repo.templates_by_pflicht_id``.
+
+    Datei-Namens-Konvention: ``templates/{pflicht_id}/{kind}.{ext}`` plus eine
+    ``_meta.yaml`` pro Pflicht-Verzeichnis mit ``titel``, ``variablen``,
+    ``last_review`` etc. Dateien ohne passendes ``_meta``-Item werden tolerant
+    aufgenommen mit Auto-Titel (= "{pflicht_id} / {kind}"), damit eine schnell
+    drangelegte Vorlage ohne YAML-Pflege auch sofort downloadbar ist.
+    """
+    templates_root = atlas_path / "templates"
+    if not templates_root.exists():
+        return
+
+    for entry in sorted(templates_root.iterdir()):
+        if not entry.is_dir():
+            continue
+        if entry.name.startswith(".") or entry.name in {"__pycache__"}:
+            continue
+
+        pflicht_id = entry.name
+        meta_path = entry / "_meta.yaml"
+        meta_items: dict[tuple[str, str], dict[str, Any]] = {}
+        if meta_path.exists():
+            try:
+                meta_doc = yaml.safe_load(meta_path.read_text(encoding="utf-8")) or {}
+            except Exception:
+                meta_doc = {}
+            if isinstance(meta_doc, dict):
+                for item in meta_doc.get("templates") or []:
+                    if not isinstance(item, dict):
+                        continue
+                    k = (item.get("kind"), item.get("format"))
+                    if k[0] and k[1]:
+                        meta_items[k] = item
+
+        items_for_pflicht: list[TemplateInfo] = []
+        for f in sorted(entry.iterdir()):
+            if not f.is_file():
+                continue
+            if f.name.startswith("_") or f.name.startswith("."):
+                continue
+            stem, _, ext = f.name.rpartition(".")
+            if not stem or not ext:
+                continue
+            kind = stem.lower()
+            fmt = ext.lower()
+            if kind not in _ALLOWED_TEMPLATE_KINDS or fmt not in _ALLOWED_TEMPLATE_FORMATS:
+                # Unbekannte Kind/Format-Kombi tolerieren, damit z.B. eine
+                # versehentliche `.txt`-Notiz nicht den Boot bricht. In strict
+                # waere das hartes Failen denkbar — wir folgen aber bewusst
+                # dem Pflichten-Loader, der ebenfalls fortfaehrt und Fehler
+                # in errors[] sammelt. Templates sind kein Boot-Kriterium.
+                continue
+
+            meta_item = meta_items.get((kind, fmt)) or {}
+            titel = str(meta_item.get("titel") or f"{pflicht_id} / {kind}")
+            variablen = tuple(meta_item.get("variablen") or [])
+            last_review = meta_item.get("last_review")
+            quelle = meta_item.get("quelle")
+
+            info = TemplateInfo(
+                pflicht_id=pflicht_id,
+                kind=kind,
+                format=fmt,
+                dateiname=f.name,
+                datei_pfad=f,
+                titel=titel,
+                variablen=variablen,
+                last_review=str(last_review) if last_review is not None else None,
+                quelle=str(quelle) if quelle is not None else None,
+            )
+
+            if pflicht_id == _DEFAULT_TEMPLATE_DIR:
+                # Erstes Treffer-Template wird Default-Stub. Spaetere ueberschreiben
+                # NICHT, damit man stub.html eindeutig als Fallback markieren
+                # kann und nicht versehentlich ein zweites File den Stub stiehlt.
+                if repo.default_template is None:
+                    repo.default_template = info
+            else:
+                items_for_pflicht.append(info)
+
+        if items_for_pflicht and pflicht_id != _DEFAULT_TEMPLATE_DIR:
+            repo.templates_by_pflicht_id[pflicht_id] = items_for_pflicht
 
 
 def _normalize_dates(value: Any) -> Any:

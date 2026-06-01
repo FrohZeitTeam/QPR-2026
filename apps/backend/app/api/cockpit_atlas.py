@@ -11,9 +11,11 @@ CurrentContext (Cookie-Session), NIE aus Body/Query. Damit kein Cross-Tenant-Lea
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.atlas import AtlasFilter
+from app.atlas.loader import TemplateInfo
 from app.core.auth import CurrentContext, require_role
 from app.db.session import get_db
 from app.models.user import User
@@ -22,7 +24,7 @@ from app.schemas.cockpit_atlas import (
     AbhaengigkeitenRead, CalendarEntryOut, ComplianceScore, CrossRefRead,
     GeltungsbereichRead, InferenzRunResult, MdQprAspektRead, NachweisRead,
     OverrideRequest, PflichtDetailRead, PflichtInhaltRead, PflichtMitStatus,
-    QuelleRead, SanktionRead, StatusHistoryEntry,
+    QuelleRead, SanktionRead, StatusHistoryEntry, TemplateRead,
 )
 from app.schemas.profil_wizard import (
     ProfilFelderRead, ProfilFelderUpdate, ProfilFelderUpdateResult,
@@ -262,6 +264,26 @@ def get_status_history(
 # ─── Issue #258: Pflicht-Detail-View ────────────────────────────────────────
 
 
+# Atlas-Template-File-Infrastructure: MIME-Map fuer die download-Endpoint-Response.
+# DOCX bewusst als octet-stream — Word akzeptiert das, und einige Proxys reissen
+# den exakten ms-officedocument-Subtype kaputt. PDF / HTML wie ueblich.
+_TEMPLATE_MIME: dict[str, str] = {
+    "html": "text/html; charset=utf-8",
+    "pdf": "application/pdf",
+    "docx": "application/octet-stream",
+}
+
+
+def _template_download_url(t: TemplateInfo) -> str:
+    """URL fuer das Frontend — relativ, kein Host-Praefix (Cookie-Auth).
+
+    Wir benutzen den ``pflicht_id``/``kind``-Pfad statt einer opaque ID, weil
+    das Stable ist (Dateiname kann sich aendern; die Pflicht-ID und der
+    semantische Kind ist die Vertrags-Schnittstelle).
+    """
+    return f"/api/cockpit/atlas/template/{t.pflicht_id}/{t.kind}"
+
+
 def _resolve_cross_ref(atlas_repo, ref_id: str) -> CrossRefRead:
     """Löst eine Pflicht-ID zu {id, titel} auf — graceful bei kaputten Verweisen.
 
@@ -372,6 +394,24 @@ def get_pflicht_detail(
         ),
     )
 
+    # Atlas-Template-File-Infrastructure: zusaetzliche Sektion "templates".
+    # Leere Liste wenn keine Vorlage gepflegt — UI rendert dann den
+    # "Vorlagen werden gepflegt …"-Hinweis. ``getattr`` damit aeltere
+    # Repos ohne den Index (z.B. aus Mock-Tests) nicht crashen.
+    raw_templates = (
+        getattr(atlas_repo, "templates_for_pflicht", lambda _x: [])(pflicht.id)
+    )
+    template_reads = [
+        TemplateRead(
+            kind=t.kind,
+            format=t.format,
+            titel=t.titel,
+            download_url=_template_download_url(t),
+            last_review=t.last_review,
+        )
+        for t in raw_templates
+    ]
+
     return PflichtDetailRead(
         id=pflicht.id,
         titel=pflicht.titel,
@@ -400,6 +440,69 @@ def get_pflicht_detail(
         naechste_pruefung=naechste_pruefung_value,
         ueberschrieben_durch_email=ueberschrieben_email,
         inferenz_begruendung=begruendung,
+        templates=template_reads,
+    )
+
+
+# ─── Atlas-Template-File-Infrastructure: Template-Download ──────────────────
+
+
+@router.get("/template/{pflicht_id}/{kind}")
+def download_template(
+    pflicht_id: str,
+    kind: str,
+    request: Request,
+    ctx: CurrentContext = Depends(require_role(*_ATLAS_READ_ROLES)),
+) -> FileResponse:
+    """Streamt ein Atlas-Template (HTML/PDF/DOCX) als Datei-Antwort.
+
+    Auth-Gate: Inhaber + QMB (wie Atlas-Lesen). Org-Scope ist *nicht* relevant —
+    Templates sind globale Vorlagen, nicht org-spezifische Daten. Die org_id
+    aus ctx loggen wir trotzdem nicht hier, weil Audit auf Storage-Ebene
+    laeuft (Issue #258-Konvention).
+
+    Fehler:
+        503 — Atlas-Repo noch nicht geladen.
+        404 — Pflicht ohne Templates ODER kind unbekannt fuer diese Pflicht.
+              (Wir leaken kein "Pflicht existiert"/"existiert nicht" Unter-
+              schied — der Detail-Endpoint hat das schon getan.)
+    """
+    atlas_repo = _get_atlas_repo(request)
+
+    if not hasattr(atlas_repo, "templates_for_pflicht"):
+        # Defensive: aelteres Repo ohne Templates-Index.
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Keine Vorlage gefunden",
+        )
+
+    templates = atlas_repo.templates_for_pflicht(pflicht_id)
+    match: TemplateInfo | None = next(
+        (t for t in templates if t.kind == kind.lower()), None,
+    )
+    if match is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=(
+                f"Keine Vorlage '{kind}' fuer Pflicht '{pflicht_id}' verfuegbar"
+            ),
+        )
+
+    if not match.datei_pfad.exists():
+        # Boot-Index zeigt auf eine Datei, die zur Laufzeit nicht (mehr) da
+        # ist. Sollte nicht passieren ausserhalb von Test-Setups, aber wir
+        # rendern 503 statt 500, damit ein laufender Sync-Vorgang fuer den
+        # User als "nochmal versuchen" lesbar bleibt.
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Vorlage wird gerade aktualisiert — bitte erneut versuchen",
+        )
+
+    media_type = _TEMPLATE_MIME.get(match.format, "application/octet-stream")
+    return FileResponse(
+        path=match.datei_pfad,
+        media_type=media_type,
+        filename=match.dateiname,
     )
 
 

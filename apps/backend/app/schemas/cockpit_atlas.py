@@ -205,6 +205,23 @@ class MdQprAspektRead(BaseModel):
     pruefteil: list[str] = Field(default_factory=list)
 
 
+class TemplateRead(BaseModel):
+    """Ein im Atlas hinterlegtes Template (Atlas-Template-File-Infrastructure).
+
+    download_url ist relativ zum Backend-Root und braucht Auth wie der Rest
+    des Atlas-Tabs (Inhaber/QMB). format ist 'html' | 'pdf' | 'docx'; UI rendert
+    den Download-Button mit passender Beschriftung.
+    """
+
+    model_config = ConfigDict(extra="ignore")
+
+    kind: str
+    format: str
+    titel: str
+    download_url: str
+    last_review: str | None = None
+
+
 class PflichtDetailRead(BaseModel):
     """Volle Atlas-Sicht einer Pflicht + Org-Status (Issue #258).
 
@@ -236,3 +253,7 @@ class PflichtDetailRead(BaseModel):
     naechste_pruefung: date | None = None
     ueberschrieben_durch_email: str | None = None
     inferenz_begruendung: str | None = None
+
+    # Atlas-Template-File-Infrastructure: leere Liste wenn keine Vorlage
+    # gepflegt — UI zeigt dann "Vorlagen werden gepflegt …".
+    templates: list[TemplateRead] = Field(default_factory=list)

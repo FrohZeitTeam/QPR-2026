@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ pflicht_titel }} &mdash; Vorlagen-Stub</title>
+  <style>
+    @page { size: A4 portrait; margin: 22mm 18mm; }
+    body { font-family: "Helvetica", "Arial", sans-serif; font-size: 11pt; color: #111; }
+    h1 { font-size: 20pt; border-bottom: 2px solid #888; padding-bottom: 3mm; }
+    .badge { display: inline-block; background: #fff3cd; color: #856404;
+             padding: 2mm 4mm; border-radius: 2mm; font-size: 9.5pt; margin-bottom: 6mm; }
+    .meta { color: #555; font-size: 10pt; margin: 4mm 0 8mm 0; }
+    h2 { font-size: 12pt; color: #444; margin-top: 8mm; }
+    .field { border: 1px dashed #aaa; padding: 4mm; min-height: 18mm;
+             background: #fafafa; color: #999; }
+    .footer { margin-top: 16mm; font-size: 8.5pt; color: #888; border-top: 1px solid #ccc; padding-top: 2mm; }
+  </style>
+</head>
+<body>
+  <div class="badge">Vorlagen-Stub &mdash; noch keine spezifische Vorlage gepflegt</div>
+  <h1>{{ pflicht_titel }}</h1>
+  <div class="meta">
+    Einrichtung: <strong>{{ org_name }}</strong> &middot;
+    Pflicht-ID: <code>{{ pflicht_id }}</code> &middot;
+    Stand: {{ stand_datum }}
+  </div>
+
+  <p>
+    Fuer diese Pflicht existiert noch keine massgeschneiderte Vorlage in der
+    Famora-Bibliothek. Dieses Dokument ist ein generischer Stub mit Platzhaltern,
+    den die zustaendige Rolle ({{ verantwortlich }}) ausfuellen kann, bis eine
+    spezifische Vorlage gepflegt wird.
+  </p>
+
+  <h2>1. Anlass / Geltungsbereich</h2>
+  <div class="field">{{ anlass }}</div>
+
+  <h2>2. Vorgehen / Massnahmen</h2>
+  <div class="field">{{ massnahmen }}</div>
+
+  <h2>3. Nachweis / Dokumentation</h2>
+  <div class="field">{{ nachweis }}</div>
+
+  <h2>4. Beteiligte Personen</h2>
+  <div class="field">{{ beteiligte }}</div>
+
+  <div class="footer">
+    Quelle der Pflicht: {{ quelle_gesetz }} {{ quelle_paragraph }} &middot;
+    Naechste Pruefung: {{ naechste_pruefung }}
+  </div>
+</body>
+</html>

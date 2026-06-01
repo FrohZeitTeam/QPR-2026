@@ -1,0 +1,21 @@
+pflicht_id: ifsg-hygieneplan-§36
+templates:
+  - kind: konzept
+    format: html
+    dateiname: konzept.html
+    titel: "Hygieneplan Grundpflege (IfSG § 36)"
+    variablen:
+      - org_name
+      - leistungsart
+      - stand_datum
+      - hygienebeauftragte
+      - geltungsbereich_beschreibung
+      - haendehygiene_zeilen
+      - flaechenreinigung_zeilen
+      - psa_beschreibung
+      - meldepflicht_beschreibung
+      - belehrung_frequenz
+      - naechste_schulung
+      - naechste_pruefung
+    last_review: 2026-05-30
+    quelle: "IfSG § 36 i.V.m. RKI-Empfehlungen"

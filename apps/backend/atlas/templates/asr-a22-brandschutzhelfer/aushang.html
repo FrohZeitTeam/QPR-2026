@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Brandschutzhelfer — Aushang nach ASR A2.2</title>
+  <style>
+    @page { size: A3 portrait; margin: 18mm; }
+    body { font-family: "Helvetica", "Arial", sans-serif; color: #111; }
+    h1 { font-size: 48pt; margin: 0 0 8mm 0; }
+    h2 { font-size: 24pt; margin: 12mm 0 4mm 0; color: #b30000; }
+    .meta { font-size: 14pt; color: #444; }
+    .helfer { font-size: 22pt; margin: 4mm 0; }
+    .footer { position: fixed; bottom: 10mm; left: 18mm; right: 18mm;
+              font-size: 10pt; color: #666; border-top: 1px solid #ccc; padding-top: 3mm; }
+  </style>
+</head>
+<body>
+  <h1>Brandschutzhelfer</h1>
+  <div class="meta">
+    Einrichtung: <strong>{{ org_name }}</strong><br />
+    Standort: {{ standort }}<br />
+    Stand: {{ stand_datum }}
+  </div>
+
+  <h2>Im Brandfall ansprechbar:</h2>
+  {% for helfer in brandschutzhelfer_liste %}
+    <div class="helfer">
+      {{ helfer.name }} &mdash; {{ helfer.bereich }} (Tel. {{ helfer.tel }})
+    </div>
+  {% endfor %}
+
+  <h2>Verhalten im Brandfall</h2>
+  <ol style="font-size: 18pt; line-height: 1.5;">
+    <li>Ruhe bewahren — Brand melden (112).</li>
+    <li>Gefährdete Personen warnen, ggf. evakuieren.</li>
+    <li>Erst Löschversuch wenn ungefährlich — sonst Bereich verlassen.</li>
+    <li>Sammelplatz aufsuchen: <strong>{{ sammelplatz }}</strong>.</li>
+  </ol>
+
+  <div class="footer">
+    Rechtsgrundlage: ASR A2.2 / DGUV Information 205-023 &middot;
+    Verantwortlich: {{ verantwortlich }} &middot;
+    Naechste Pruefung: {{ naechste_pruefung }}
+  </div>
+</body>
+</html>

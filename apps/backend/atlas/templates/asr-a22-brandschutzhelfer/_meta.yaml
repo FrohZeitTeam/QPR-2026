@@ -1,0 +1,16 @@
+pflicht_id: asr-a22-brandschutzhelfer
+templates:
+  - kind: aushang
+    format: html
+    dateiname: aushang.html
+    titel: "Brandschutzhelfer-Aushang (A3, ASR A2.2)"
+    variablen:
+      - org_name
+      - standort
+      - stand_datum
+      - brandschutzhelfer_liste
+      - sammelplatz
+      - verantwortlich
+      - naechste_pruefung
+    last_review: 2026-05-30
+    quelle: "ASR A2.2 / DGUV Information 205-023"

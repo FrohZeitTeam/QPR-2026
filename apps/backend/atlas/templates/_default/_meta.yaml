@@ -1,0 +1,21 @@
+pflicht_id: _default
+templates:
+  - kind: stub
+    format: html
+    dateiname: stub.html
+    titel: "Generischer Vorlagen-Stub (Fallback)"
+    variablen:
+      - pflicht_titel
+      - pflicht_id
+      - org_name
+      - stand_datum
+      - verantwortlich
+      - anlass
+      - massnahmen
+      - nachweis
+      - beteiligte
+      - quelle_gesetz
+      - quelle_paragraph
+      - naechste_pruefung
+    last_review: 2026-05-30
+    quelle: "Famora-Default-Stub"

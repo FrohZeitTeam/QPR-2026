@@ -12,12 +12,12 @@ Module:
 """
 
 from app.atlas.models import OrgProfil, Pflicht, InferenceResult, StatusVorschlag
-from app.atlas.loader import load_atlas, AtlasRepository
+from app.atlas.loader import load_atlas, AtlasRepository, TemplateInfo
 from app.atlas.filter import AtlasFilter
 from app.atlas.inference import InferenceEngine
 
 __all__ = [
     "OrgProfil", "Pflicht", "InferenceResult", "StatusVorschlag",
-    "load_atlas", "AtlasRepository",
+    "load_atlas", "AtlasRepository", "TemplateInfo",
     "AtlasFilter", "InferenceEngine",
 ]

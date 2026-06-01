@@ -1,0 +1,22 @@
+pflicht_id: expertenstandard-schmerzmanagement-dnqp
+templates:
+  - kind: formular
+    format: html
+    dateiname: formular.html
+    titel: "Schmerzassessment-Formular (DNQP)"
+    variablen:
+      - org_name
+      - klient_name
+      - klient_geburtsdatum
+      - assessment_datum
+      - schmerz_vorhanden
+      - lokalisation
+      - nrs_ruhe
+      - nrs_belastung
+      - nrs_max
+      - schmerz_beschreibung
+      - massnahmen
+      - wiederbewertung_geplant
+      - durchgefuehrt_von
+    last_review: 2026-05-30
+    quelle: "DNQP-Expertenstandard Schmerzmanagement"

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Hygieneplan {{ org_name }} ({{ stand_datum }})</title>
+  <style>
+    @page { size: A4 portrait; margin: 22mm 18mm; }
+    body { font-family: "Helvetica", "Arial", sans-serif; font-size: 11pt; color: #111; line-height: 1.45; }
+    h1 { font-size: 22pt; border-bottom: 2px solid #0050a0; padding-bottom: 3mm; }
+    h2 { font-size: 14pt; color: #0050a0; margin-top: 8mm; }
+    table { width: 100%; border-collapse: collapse; margin: 4mm 0; }
+    th, td { border: 1px solid #999; padding: 2mm 3mm; text-align: left; vertical-align: top; }
+    th { background: #eef3f9; }
+    .meta { color: #444; font-size: 10pt; }
+    .footer { font-size: 9pt; color: #666; margin-top: 12mm; border-top: 1px solid #ccc; padding-top: 2mm; }
+  </style>
+</head>
+<body>
+  <h1>Hygieneplan nach &sect; 36 IfSG</h1>
+  <div class="meta">
+    Einrichtung: <strong>{{ org_name }}</strong> &middot;
+    Leistungsart: {{ leistungsart }} &middot;
+    Stand: {{ stand_datum }} &middot;
+    Verantwortlich: {{ hygienebeauftragte }}
+  </div>
+
+  <h2>1. Geltungsbereich</h2>
+  <p>{{ geltungsbereich_beschreibung }}</p>
+
+  <h2>2. Haendehygiene</h2>
+  <table>
+    <thead><tr><th>Anlass</th><th>Mittel</th><th>Einwirkzeit</th></tr></thead>
+    <tbody>
+      {% for zeile in haendehygiene_zeilen %}
+      <tr><td>{{ zeile.anlass }}</td><td>{{ zeile.mittel }}</td><td>{{ zeile.einwirkzeit }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>3. Flaechen- und Geraetereinigung</h2>
+  <table>
+    <thead><tr><th>Bereich</th><th>Frequenz</th><th>Verfahren</th><th>Mittel</th></tr></thead>
+    <tbody>
+      {% for zeile in flaechenreinigung_zeilen %}
+      <tr><td>{{ zeile.bereich }}</td><td>{{ zeile.frequenz }}</td><td>{{ zeile.verfahren }}</td><td>{{ zeile.mittel }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>4. Persoenliche Schutzausruestung</h2>
+  <p>{{ psa_beschreibung }}</p>
+
+  <h2>5. Meldepflichten nach &sect;&sect; 6, 8 IfSG</h2>
+  <p>{{ meldepflicht_beschreibung }}</p>
+
+  <h2>6. Schulungen &amp; Belehrungen</h2>
+  <p>Belehrung nach &sect; 43 IfSG: {{ belehrung_frequenz }}. Naechste Schulung: {{ naechste_schulung }}.</p>
+
+  <div class="footer">
+    Begehung Gesundheitsamt nach &sect; 36 Abs. 2 IfSG &middot;
+    Naechste interne Pruefung: {{ naechste_pruefung }} &middot;
+    Hygienebeauftragte: {{ hygienebeauftragte }}
+  </div>
+</body>
+</html>

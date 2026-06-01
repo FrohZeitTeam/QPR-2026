@@ -222,3 +222,17 @@ Schema-Erweiterung):
 - **ADRs:**
   - `apps/backend/atlas/ADR-0001-PIVOT.md` — Pivot zum QM-Cockpit
   - `apps/backend/atlas/ADR-0004-ONBOARDING.md` — Onboarding-Modell 2.0
+  - `apps/backend/atlas/ADR-0005-REIFEGRAD.md` — Live-Filter `review|freigegeben`
+  - `apps/backend/atlas/ADR-0006-TEMPLATES.md` — Atlas-Template-File-Infrastructure
+
+## Atlas-Templates (Workflow)
+
+- Templates liegen als Files unter `apps/backend/atlas/templates/{pflicht_id}/{kind}.{ext}`
+  (kind: `aushang|sop|nachweis|formular|konzept|infoblatt`).
+- Pro Pflicht-Verzeichnis eine `_meta.yaml` (Titel, Variablen, last_review).
+- Neue Vorlagen entstehen in `qm-research/templates/` und werden via
+  `bash apps/backend/scripts/sync_atlas.sh` ins Backend gespiegelt — kein Deploy,
+  nur Container-Restart, damit der In-Memory-Index `templates_by_pflicht_id`
+  neu gebaut wird.
+- Fallback fuer Pflichten ohne eigene Vorlage: `templates/_default/stub.html`,
+  vom UI sichtbar als "Stub verfuegbar".

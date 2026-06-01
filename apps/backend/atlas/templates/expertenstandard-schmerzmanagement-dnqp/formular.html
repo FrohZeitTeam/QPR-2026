@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Schmerzassessment (DNQP-Expertenstandard)</title>
+  <style>
+    @page { size: A4 portrait; margin: 18mm; }
+    body { font-family: "Helvetica", "Arial", sans-serif; font-size: 10.5pt; color: #111; }
+    h1 { font-size: 18pt; margin: 0 0 4mm 0; }
+    h2 { font-size: 12pt; color: #004080; margin: 6mm 0 2mm 0; }
+    .row { display: flex; gap: 6mm; margin-bottom: 3mm; }
+    .row > div { flex: 1; }
+    label { display: block; font-size: 9pt; color: #555; }
+    .field { border-bottom: 1px solid #999; min-height: 6mm; padding: 1mm 0; }
+    .scale { display: flex; gap: 2mm; margin-top: 1mm; }
+    .scale span { border: 1px solid #999; padding: 1mm 2mm; min-width: 6mm; text-align: center; }
+    .footer { font-size: 8.5pt; color: #666; margin-top: 8mm; border-top: 1px solid #ccc; padding-top: 2mm; }
+  </style>
+</head>
+<body>
+  <h1>Schmerzassessment</h1>
+  <p style="font-size: 9.5pt; color: #555;">
+    nach DNQP-Expertenstandard "Schmerzmanagement in der Pflege" &middot;
+    Einrichtung: <strong>{{ org_name }}</strong>
+  </p>
+
+  <h2>Klient/Patient</h2>
+  <div class="row">
+    <div><label>Name</label><div class="field">{{ klient_name }}</div></div>
+    <div><label>Geburtsdatum</label><div class="field">{{ klient_geburtsdatum }}</div></div>
+    <div><label>Datum / Uhrzeit</label><div class="field">{{ assessment_datum }}</div></div>
+  </div>
+
+  <h2>Schmerz-Screening</h2>
+  <div class="row">
+    <div>
+      <label>Schmerzen vorhanden?</label>
+      <div class="field">{{ schmerz_vorhanden }} (ja/nein)</div>
+    </div>
+    <div>
+      <label>Lokalisation</label>
+      <div class="field">{{ lokalisation }}</div>
+    </div>
+  </div>
+
+  <h2>Schmerzstaerke (NRS 0&ndash;10)</h2>
+  <div class="scale">
+    <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
+    <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+  </div>
+  <div class="row">
+    <div><label>In Ruhe</label><div class="field">{{ nrs_ruhe }}</div></div>
+    <div><label>Bei Belastung</label><div class="field">{{ nrs_belastung }}</div></div>
+    <div><label>Maximal in 24h</label><div class="field">{{ nrs_max }}</div></div>
+  </div>
+
+  <h2>Charakter, Dauer, Trigger</h2>
+  <div class="field" style="min-height: 14mm;">{{ schmerz_beschreibung }}</div>
+
+  <h2>Massnahmen</h2>
+  <div class="field" style="min-height: 14mm;">{{ massnahmen }}</div>
+
+  <h2>Wiederbewertung geplant am</h2>
+  <div class="field">{{ wiederbewertung_geplant }}</div>
+
+  <div class="footer">
+    Durchgefuehrt von: {{ durchgefuehrt_von }} &middot;
+    Unterschrift: ______________________ &middot;
+    Quelle: DNQP-Expertenstandard "Schmerzmanagement"
+  </div>
+</body>
+</html>

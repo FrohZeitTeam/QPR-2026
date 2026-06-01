@@ -40,6 +40,25 @@ rm -rf "$TARGET_DIR/pflichten" "$TARGET_DIR/scope"
 cp -r "$QM_RESEARCH_PATH/pflichten" "$TARGET_DIR/"
 cp -r "$QM_RESEARCH_PATH/scope" "$TARGET_DIR/"
 
+# Atlas-Template-File-Infrastructure: rsync der Templates aus qm-research/templates/
+# nach apps/backend/atlas/templates/. Lokale Beispiel-Templates bleiben drin
+# (no --delete), damit dieser Sync-Pfad nicht aus Versehen die Demo killt,
+# solange qm-research/templates noch im Aufbau ist. Sobald qm-research/templates
+# autoritative Quelle ist, --delete aktivieren.
+if [[ -d "$QM_RESEARCH_PATH/templates" ]]; then
+    mkdir -p "$TARGET_DIR/templates"
+    rsync -av --exclude '.git*' --exclude '__pycache__' \
+        "$QM_RESEARCH_PATH/templates/" "$TARGET_DIR/templates/" \
+        | tail -5
+    TCOUNT=$(find "$TARGET_DIR/templates" -type f \
+        \( -name '*.html' -o -name '*.pdf' -o -name '*.docx' \) | wc -l | tr -d ' ')
+    echo "✓ Templates-Sync: $TCOUNT Vorlage(n) im Atlas-Snapshot"
+else
+    echo "(i) qm-research/templates/ existiert nicht — Templates-Sync uebersprungen"
+    TCOUNT=$(find "$TARGET_DIR/templates" -type f \
+        \( -name '*.html' -o -name '*.pdf' -o -name '*.docx' \) 2>/dev/null | wc -l | tr -d ' ')
+fi
+
 # ADRs übernehmen (nur die für Backend relevanten)
 for adr in 0001-md-qpr-2026-als-anker 0004-onboarding-modell-2.0; do
     src="$QM_RESEARCH_PATH/entscheidungen/${adr}.md"
@@ -63,6 +82,7 @@ source: https://github.com/lucasterix/qm-research
 pflichten_count: $PCOUNT
 master_pflichten: $MASTER
 aliase: $ALIASES
+templates_count: ${TCOUNT:-0}
 schema_version: 0.2.0
 profil_vocabulary_version: 0.1.0
 EOF
