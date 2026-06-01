@@ -359,6 +359,35 @@ def test_bestaetigen_422_when_no_pflicht_anywhere(
     assert r2.status_code == 422
 
 
+def test_bestaetigen_override_rejects_unknown_pflicht_id(
+    client, onboarded_org, classifier_stub, atlas_stub, db_session,
+):
+    """KRITISCH: Override mit pflicht_id, die NICHT im Atlas existiert,
+    MUSS mit 422 abgelehnt werden — sonst landet jeder beliebige String
+    als pflicht_id in der Dokumenten-Bibliothek (Datenmuell, manipulierter
+    Frontend-Client, Tippfehler).
+    """
+    r1 = _upload(
+        client, data=_make_pdf_bytes("h"),
+        mime="application/pdf", name="hygiene.pdf",
+    )
+    bid = r1.json()["batch_id"]
+    iid = db_session.query(ImportItem).filter_by(batch_id=bid).first().id
+
+    r2 = client.put(
+        f"/api/import/items/{iid}/bestaetigen",
+        json={"pflicht_id": "qm.erfunden.999"},
+    )
+    assert r2.status_code == 422
+    detail = r2.json().get("detail", "")
+    assert "Atlas" in detail or "existiert nicht" in detail.lower()
+
+    # Item bleibt im vorschlag-Status — kein Document erzeugt.
+    item = db_session.query(ImportItem).filter_by(id=iid).one()
+    assert item.status == "vorschlag"
+    assert item.dokument_id is None
+
+
 def test_bestaetigen_409_when_already_confirmed(
     client, onboarded_org, classifier_stub, atlas_stub, db_session,
 ):

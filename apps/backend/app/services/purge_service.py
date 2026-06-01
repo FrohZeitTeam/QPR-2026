@@ -34,9 +34,15 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from app.core.settings import settings
+from app.models.chat_conversation import ChatConversation
 from app.models.document import Document
 from app.models.refresh_token import RefreshToken
 from app.services import document_storage
+
+
+# DSGVO-Mindestlimit fuer KI-Dialoge mit ggf. PII (Klientennamen, Diagnosen).
+# Ueber dieses Default-Limit hinaus halten wir Chat-Verlaeufe nicht vor.
+CHAT_RETENTION_DAYS = 180
 
 
 def purge(db: Session, *, now: datetime | None = None) -> dict[str, Any]:
@@ -47,15 +53,73 @@ def purge(db: Session, *, now: datetime | None = None) -> dict[str, Any]:
         now: Referenzzeitpunkt (default: datetime.utcnow()). Für Tests überschreibbar.
 
     Returns:
-        {"refresh_tokens": n, "documents": m} mit den Anzahlen gelöschter Einträge.
+        {"refresh_tokens": n, "documents": m, "chat_conversations": c}
+        mit den Anzahlen gelöschter Einträge.
     """
     if now is None:
         now = datetime.utcnow()
 
     n_tokens = _purge_refresh_tokens(db, now)
     n_docs = _purge_documents(db, now)
+    n_chats = purge_old_chat_conversations(
+        db, retention_days=CHAT_RETENTION_DAYS, now=now,
+    )
 
-    return {"refresh_tokens": n_tokens, "documents": n_docs}
+    return {
+        "refresh_tokens": n_tokens,
+        "documents": n_docs,
+        "chat_conversations": n_chats,
+    }
+
+
+def purge_old_chat_conversations(
+    db: Session,
+    *,
+    retention_days: int = CHAT_RETENTION_DAYS,
+    now: datetime | None = None,
+) -> int:
+    """Loescht ChatConversations + Cascade-ChatMessages, deren ``updated_at``
+    aelter als ``retention_days`` ist.
+
+    Hintergrund (DSGVO)
+    -------------------
+    In der Pflege-Domaene koennen Nutzer in KI-Dialogen Klientennamen,
+    Diagnosen oder andere sensible Daten erwaehnen. Ohne diesen periodischen
+    Cleanup wuerde die DB unbegrenzt als PII-Lager wachsen — ein klarer
+    Verstoss gegen Art. 5 Abs. 1 lit. e DSGVO (Speicherbegrenzung).
+
+    Implementierung
+    ---------------
+    ``ChatMessage`` ist via ``cascade="all, delete-orphan"`` an
+    ``ChatConversation`` gebunden. Wir nutzen pro-Row-``db.delete()``,
+    damit der ORM-Cascade greift — eine bulk ``query.delete()`` wuerde
+    die Cascade ueberspringen und Karteileichen in ``chat_messages``
+    hinterlassen (FK ``ondelete="CASCADE"`` greift erst beim Flush, aber
+    nur, wenn die Session die Beziehung kennt).
+
+    Args:
+        db: SQLAlchemy-Session.
+        retention_days: Aufbewahrungsfrist in Tagen (Default 180).
+        now: Referenzzeitpunkt fuer Tests.
+
+    Returns:
+        Anzahl geloeschter Conversations (Cascade-Messages werden mitgezaehlt
+        durch die Datenbank, nicht hier).
+    """
+    if now is None:
+        now = datetime.utcnow()
+    cutoff = now - timedelta(days=retention_days)
+
+    conversations = (
+        db.query(ChatConversation)
+        .filter(ChatConversation.updated_at < cutoff)
+        .all()
+    )
+    count = len(conversations)
+    for conv in conversations:
+        db.delete(conv)
+    db.commit()
+    return count
 
 
 # ─── Interne Helfer ───────────────────────────────────────────────────────────

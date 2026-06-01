@@ -251,13 +251,30 @@ def send_invite_email(
     Best-effort: bei nicht konfiguriertem SMTP wird False zurueckgegeben (kein
     Crash, kein Rollback der Delegation — der QMB sieht die Delegation in
     der Liste und kann den Link manuell teilen).
+
+    HTML-Escape
+    -----------
+    ``mitarbeiter_name`` kommt aus ``StaffMember.full_name``, das vom QMB
+    im UI frei eingegeben wird; ``org_name`` und ``pflicht_titel`` koennen
+    ebenfalls aus QMB-Eingabe stammen. Wir escapen alle drei mit
+    ``html.escape()`` und ``quote=True``, damit selbst Mail-Clients, die HTML
+    aktiv rendern, keinen unbeabsichtigten Markup-/XSS-Vektor sehen. Das
+    ``upload_link``-Feld wird aus eigener Token-Generierung gebaut (32 Hex)
+    — wir escapen trotzdem defensiv, damit das Pattern nicht in Schule macht.
     """
+    from html import escape
+
     from app.services.email_service import _WRAP, _button, send_email
 
-    safe_pflicht = (pflicht_titel or "").strip() or "Pflichtnachweis"
+    safe_pflicht = escape(
+        (pflicht_titel or "").strip() or "Pflichtnachweis", quote=True,
+    )
+    safe_name = escape((mitarbeiter_name or "").strip(), quote=True)
+    safe_org = escape((org_name or "").strip(), quote=True)
+    safe_link = escape(upload_link or "", quote=True)
     body = (
-        f"<p>Hallo {mitarbeiter_name},</p>"
-        f"<p><strong>{org_name}</strong> bittet Sie, einen Nachweis fuer die "
+        f"<p>Hallo {safe_name},</p>"
+        f"<p><strong>{safe_org}</strong> bittet Sie, einen Nachweis fuer die "
         f"folgende Pflicht hochzuladen:</p>"
         f"<p style='margin:12px 0;padding:10px 14px;background:#f4f7fa;"
         f"border-radius:6px;font-weight:600'>{safe_pflicht}</p>"
@@ -267,7 +284,7 @@ def send_invite_email(
         f"<p style='margin:18px 0'>{_button(upload_link, 'Dokument hochladen')}</p>"
         f"<p style='font-size:12px;color:#666'>Der Link ist 14 Tage gueltig. "
         f"Falls der Button nicht funktioniert, kopieren Sie diese Adresse:<br>"
-        f"<span style='word-break:break-all'>{upload_link}</span></p>"
+        f"<span style='word-break:break-all'>{safe_link}</span></p>"
         f"<p style='font-size:12px;color:#666'>Bei Fragen wenden Sie sich "
         f"bitte direkt an die Einrichtung. Diese Nachricht wurde "
         f"automatisch durch QPR-2026 versendet.</p>"

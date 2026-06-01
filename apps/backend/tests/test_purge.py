@@ -256,9 +256,87 @@ class TestPurgeDocuments:
 
 
 def test_purge_returns_dict_with_both_counters(db_session):
-    """purge() gibt immer ein dict mit refresh_tokens und documents zurück."""
+    """purge() gibt immer ein dict mit refresh_tokens, documents und
+    chat_conversations zurück."""
     result = purge(db_session)
     assert "refresh_tokens" in result
     assert "documents" in result
+    assert "chat_conversations" in result
     assert isinstance(result["refresh_tokens"], int)
     assert isinstance(result["documents"], int)
+    assert isinstance(result["chat_conversations"], int)
+
+
+# ─── ChatConversations (DSGVO) ───────────────────────────────────────────────
+
+
+class TestChatConversationCleanup:
+    """KI-Chats koennen PII enthalten (Pflege-Domain: Klienten/Diagnosen).
+    Ohne Retention waechst die DB unbegrenzt — Verstoss gegen Art. 5 Abs. 1
+    lit. e DSGVO (Speicherbegrenzung). Wir kappen Default 180 Tage.
+    """
+
+    def test_alte_conversations_werden_geloescht(self, db_session):
+        from app.models.chat_conversation import (
+            ChatConversation,
+            ChatMessage,
+        )
+        from app.services.purge_service import (
+            CHAT_RETENTION_DAYS,
+            purge_old_chat_conversations,
+        )
+
+        org = _make_org(db_session)
+        user = _make_user(db_session, org.id)
+        now = datetime.utcnow()
+
+        # Alt: 200 Tage alt -> Default 180 Tage -> wird geloescht
+        old = ChatConversation(
+            org_id=org.id, user_id=user.id, titel="alte Q&A",
+            created_at=now - timedelta(days=200),
+            updated_at=now - timedelta(days=200),
+        )
+        db_session.add(old)
+        db_session.flush()
+        db_session.add(ChatMessage(
+            conversation_id=old.id, org_id=org.id, role="user",
+            content="Klient Mueller hat Diabetes",
+        ))
+
+        # Frisch: 10 Tage alt -> bleibt
+        fresh = ChatConversation(
+            org_id=org.id, user_id=user.id, titel="frische Q&A",
+            created_at=now - timedelta(days=10),
+            updated_at=now - timedelta(days=10),
+        )
+        db_session.add(fresh)
+        db_session.commit()
+
+        n = purge_old_chat_conversations(
+            db_session, retention_days=CHAT_RETENTION_DAYS, now=now,
+        )
+        assert n == 1
+        remaining = db_session.query(ChatConversation).all()
+        assert len(remaining) == 1
+        assert remaining[0].titel == "frische Q&A"
+        # Cascade: Messages der alten Conv sind weg
+        msgs = db_session.query(ChatMessage).all()
+        assert all(m.conversation_id != old.id for m in msgs)
+
+    def test_purge_zaehlt_chat_conversations(self, db_session):
+        from app.models.chat_conversation import ChatConversation
+
+        org = _make_org(db_session)
+        user = _make_user(db_session, org.id)
+        now = datetime.utcnow()
+
+        for i in range(3):
+            db_session.add(ChatConversation(
+                org_id=org.id, user_id=user.id, titel=f"old-{i}",
+                created_at=now - timedelta(days=400),
+                updated_at=now - timedelta(days=400),
+            ))
+        db_session.commit()
+
+        result = purge(db_session, now=now)
+        assert result["chat_conversations"] == 3

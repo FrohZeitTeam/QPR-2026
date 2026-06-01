@@ -251,6 +251,45 @@ class TestRunChatTurn:
         assert records == []
         assert len(fake.calls) == 1
 
+    def test_history_truncation_kappt_lange_sessions(
+        self, db_session, onboarded_org,
+    ):
+        """Bei einer History von mehr als _MAX_HISTORY_MESSAGES wird der
+        aelteste Kontext gekappt — sonst waechst der Token-Verbrauch pro
+        Turn quadratisch (Kosten- und Latenz-Risiko).
+        """
+        org_id, _ = _org_user_ids(db_session, onboarded_org)
+        # Synthetische Riesen-History: 30 alternierende Messages
+        big_history = []
+        for i in range(30):
+            role = "user" if i % 2 == 0 else "assistant"
+            big_history.append({"role": role, "content": f"msg-{i}"})
+
+        fake = _FakeAnthropic([
+            _FakeResponse(
+                content=[_FakeBlock(type="text", text="OK")],
+                stop_reason="end_turn",
+            ),
+        ])
+        cockpit_chat.run_chat_turn(
+            db=db_session,
+            org_id=org_id,
+            atlas_repo=_StubAtlasRepo(),
+            history=big_history,
+            user_message="Folgefrage",
+            client=fake,
+        )
+        sent_msgs = fake.calls[0]["messages"]
+        # History gekappt auf _MAX_HISTORY_MESSAGES + 1 neue User-Message
+        assert len(sent_msgs) == cockpit_chat._MAX_HISTORY_MESSAGES + 1
+        # Aelteste Messages sind verworfen — msg-0 darf nicht mehr vorkommen
+        assert not any(
+            isinstance(m.get("content"), str) and m["content"] == "msg-0"
+            for m in sent_msgs
+        )
+        # Letzte ist die neue User-Frage
+        assert sent_msgs[-1]["content"] == "Folgefrage"
+
     def test_tool_use_loop_ein_round(self, db_session, onboarded_org):
         org_id, _ = _org_user_ids(db_session, onboarded_org)
         # Round 1: Modell ruft get_pflicht_detail

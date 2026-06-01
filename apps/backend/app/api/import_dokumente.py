@@ -436,6 +436,7 @@ def get_batch(
 )
 def bestaetigen(
     item_id: int,
+    request: Request,
     payload: BestaetigenRequest = Body(default_factory=BestaetigenRequest),
     ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
     db: Session = Depends(get_db),
@@ -445,6 +446,15 @@ def bestaetigen(
     Wenn ``pflicht_id`` im Body gesetzt ist, ueberschreibt sie den KI-Vorschlag.
     Ohne Body-Pflicht uebernehmen wir die ``vorgeschlagene_pflicht_id`` —
     fehlt auch die, antwortet der Endpoint mit 422.
+
+    Atlas-Validierung
+    -----------------
+    Die finale ``chosen`` pflicht_id wird gegen ``app.state.atlas_repo``
+    gepruegt. Der Halluzinations-Guard im Klassifikator schuetzt nur den
+    KI-Pfad — eine manuelle Uebersteuerung durch den QMB (oder ein
+    manipuliertes Frontend) muss hier sauber gegen das Atlas-Inventar
+    laufen, sonst koennen beliebige 120-Zeichen-Strings als pflicht_id in
+    die Items-Tabelle und damit in die Dokumentenbibliothek wandern.
     """
     item = repo.get_item(db, item_id=item_id, org_id=ctx.org_id)
     if item is None:
@@ -466,6 +476,23 @@ def bestaetigen(
                 "Keine Pflicht zugeordnet — bitte pflicht_id im Body angeben."
             ),
         )
+
+    # Atlas-Existenz pruefen — verhindert Datenmuell durch manuelle
+    # Uebersteuerung. Der KI-Pfad wird bereits durch den dokument_classifier-
+    # Halluzinations-Guard validiert, der Override-Pfad NICHT — also hier.
+    atlas_repo = getattr(request.app.state, "atlas_repo", None)
+    if atlas_repo is not None:
+        try:
+            valid_ids = {p.id for p in atlas_repo.master_pflichten}
+        except Exception:  # noqa: BLE001 — Atlas-Repo-Implementierungen
+            valid_ids = set()
+        if valid_ids and chosen not in valid_ids:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=(
+                    f"Pflicht-ID '{chosen}' existiert nicht im Atlas."
+                ),
+            )
 
     # Document-Row anlegen. doc_type aus Dateiendung heuristisch ableiten
     # (PDF/DOCX → 'sonstiges'; finer-grained type-detection ist nicht Teil

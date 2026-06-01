@@ -40,6 +40,7 @@ from fastapi import (
     File,
     HTTPException,
     Query,
+    Request,
     UploadFile,
     status,
 )
@@ -47,6 +48,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, get_current_context, require_role
+from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.models.document import Document
 from app.models.organization import Organization
@@ -126,6 +128,91 @@ _ALLOWED_MIMES = frozenset({
 })
 
 _ALLOWED_EXTENSIONS = frozenset({".pdf", ".jpg", ".jpeg", ".png"})
+
+
+# ── Magic-Byte-Validierung (Defense-in-Depth) ────────────────────────────────
+#
+# Wir prueffen nicht nur den vom Browser gemeldeten Content-Type und die
+# Datei-Endung, sondern auch die echten Magic-Bytes am Anfang der Datei.
+# Damit kann ein boeswilliger MA kein gespooftes Office-Makro-Dokument oder
+# eine HTML-Datei mit JS unter dem Tarnnamen "nachweis.pdf" einschleusen, das
+# spaeter im Browser eines QMB geoeffnet wird (Stored-XSS / Doc-Execution).
+#
+# Quelle der Magic-Bytes:
+#   PDF: %PDF-          (0x25 50 44 46 2D)  — ASCII "%PDF-"
+#   JPG: 0xFF 0xD8 0xFF (alle JPEG-Varianten beginnen so)
+#   PNG: 0x89 P N G ...
+
+_PDF_MAGIC = b"%PDF-"
+_JPEG_MAGIC_PREFIX = b"\xff\xd8\xff"
+_PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+
+
+def _detect_signature_mime(raw: bytes) -> str | None:
+    """Bestimmt MIME aus den ersten Bytes — None wenn unbekannt.
+
+    Wir verlassen uns hier NICHT auf libmagic, weil libmagic in der
+    Pflege-Domain teils nicht installiert ist (vgl. logo_sanitizer-Fallback).
+    Die drei erlaubten Formate haben sehr deutliche Header — der
+    Pure-Python-Check ist robust genug.
+    """
+    if not raw:
+        return None
+    if raw.startswith(_PDF_MAGIC):
+        return "application/pdf"
+    if raw.startswith(_JPEG_MAGIC_PREFIX):
+        return "image/jpeg"
+    if raw.startswith(_PNG_MAGIC):
+        return "image/png"
+    return None
+
+
+def _cross_check_signature(
+    *, declared_mime: str, suffix: str, raw: bytes,
+) -> None:
+    """Wirft 415, wenn Magic-Bytes nicht zum deklarierten MIME passen.
+
+    Wir akzeptieren JPG-Subvarianten (image/jpg ≡ image/jpeg) und ignorieren
+    Suffix-Varianten beim Cross-Check — Suffix wird vorher schon gegen die
+    Allowlist gepruegt.
+    """
+    real = _detect_signature_mime(raw)
+    if real is None:
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail=(
+                "Dateiinhalt entspricht keinem erlaubten Format "
+                "(PDF, JPG, PNG)."
+            ),
+        )
+
+    # JPEG-Synonym normalisieren
+    norm_declared = (
+        "image/jpeg" if declared_mime == "image/jpg" else declared_mime
+    )
+    if real != norm_declared:
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail=(
+                f"Dateiinhalt ({real}) widerspricht dem gemeldeten Content-Type "
+                f"({declared_mime}) — Upload abgelehnt."
+            ),
+        )
+
+    # Zusaetzlich: Suffix muss zu echtem MIME passen, sonst ".pdf"-Spoof als JPG.
+    expected_suffixes: dict[str, frozenset[str]] = {
+        "application/pdf": frozenset({".pdf"}),
+        "image/jpeg": frozenset({".jpg", ".jpeg"}),
+        "image/png": frozenset({".png"}),
+    }
+    if suffix not in expected_suffixes.get(real, frozenset()):
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail=(
+                f"Dateiendung {suffix!r} passt nicht zum echten Inhaltstyp "
+                f"({real})."
+            ),
+        )
 
 
 def _pflicht_titel(pflicht_id: str) -> str:
@@ -341,12 +428,25 @@ def confirm_delegation(
 
 
 @router.get("/upload/{token}", response_model=PublicDelegationMeta)
-def public_get_meta(token: str, db: Session = Depends(get_db)):
+@limiter.limit("30/minute")
+def public_get_meta(
+    request: Request,
+    token: str,
+    db: Session = Depends(get_db),
+):
     """Liefert minimale Meta-Daten fuer den Upload-Flow.
 
     Token-Validierung: Format (32 hex), Existenz, Alter (<14 Tage), Status.
     Bei jeder Fehlbedingung: 404 (existenz-verbergend — wir verraten nicht,
     ob ein Token *jemals* existiert hat).
+
+    Rate-Limit
+    ----------
+    Dedizierter Per-IP-Endpoint-Limit (30/min). Das globale 240/min/IP-Limit
+    gilt fuer ALLE Endpoints — ein Brute-Force-Angreifer koennte sich also
+    bis zu 240 Token-Guesses pro Minute leisten, ohne dass andere Endpoints
+    der gleichen IP zur Rate-Bremse beitragen. Hier kappen wir das Token-
+    Surface gesondert.
     """
     delegation = delegation_service.resolve_by_token(db, token)
     if delegation is None:
@@ -372,7 +472,9 @@ def public_get_meta(token: str, db: Session = Depends(get_db)):
     response_model=PublicUploadResponse,
     status_code=status.HTTP_201_CREATED,
 )
+@limiter.limit("30/minute")
 async def public_upload_file(
+    request: Request,
     token: str,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
@@ -383,8 +485,22 @@ async def public_upload_file(
     -------------
     * Token gueltig (Format/Alter/Status) — sonst 404.
     * MIME in Allowlist (PDF, JPG, PNG) — sonst 415.
+    * Magic-Bytes der Datei stimmen mit MIME ueberein — sonst 415.
     * Dateigroesse <= 20 MB — sonst 413.
     * Datei nicht leer — sonst 400.
+
+    Defense-in-Depth
+    ----------------
+    Wir verlassen uns NICHT auf den vom Browser gemeldeten Content-Type
+    allein (der ist client-controlled). Nach dem chunked-Read pruefen wir
+    die echten Magic-Bytes des Dateiinhalts und brechen ab, wenn z.B. eine
+    ".pdf"-Datei in Wahrheit ein HTML-Dokument ist (Stored-XSS-Vektor, wenn
+    sie spaeter vom QMB im Browser geoeffnet wird).
+
+    Rate-Limit
+    ----------
+    Dedizierter Per-IP-Endpoint-Limit (30/min). Schuetzt Token-Surface
+    unabhaengig vom globalen 240/min/IP-Limit.
 
     Das Dokument wird im Storage der ``org_id`` der Delegation abgelegt
     (NIE aus dem Request abgeleitet). Status der Delegation wechselt auf
@@ -438,6 +554,15 @@ async def public_upload_file(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Leerer Upload",
         )
+
+    # Magic-Byte-Cross-Check: Browser-gemeldeter Content-Type und Endung muessen
+    # zum echten Datei-Header passen. Verhindert das Einschleusen von HTML/JS
+    # oder Office-Makros unter dem Deckmantel ".pdf"/".png" — diese koennten
+    # sonst spaeter im QMB-Browser oder in einem Mappe-Snapshot ausgefuehrt
+    # werden (logo_sanitizer.py macht das fuer Logo-Uploads bereits vor).
+    _cross_check_signature(
+        declared_mime=content_type, suffix=suffix, raw=data,
+    )
 
     # Storage-Write — org_id ist die der Delegation, NICHT aus dem Request
     storage_key, sha256, size = document_storage.save(

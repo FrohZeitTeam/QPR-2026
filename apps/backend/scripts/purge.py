@@ -48,6 +48,7 @@ def main() -> None:
             f"[QPR purge] {started.strftime('%Y-%m-%dT%H:%M:%SZ')} "
             f"refresh_tokens={result['refresh_tokens']} "
             f"documents={result['documents']} "
+            f"chat_conversations={result.get('chat_conversations', 0)} "
             f"elapsed_ms={elapsed_ms}"
         )
     except Exception as exc:  # noqa: BLE001

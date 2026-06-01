@@ -377,6 +377,90 @@ def test_upload_rejects_empty(client, onboarded_org):
     assert r.status_code == 400, r.text
 
 
+def test_upload_rejects_spoofed_magic_bytes(client, onboarded_org):
+    """Datei ist als application/pdf deklariert, Inhalt ist aber HTML/JS —
+    der Magic-Byte-Cross-Check MUSS das ablehnen (Defense-in-Depth gegen
+    Stored-XSS, falls QMB die Datei spaeter im Browser oeffnet).
+    """
+    ma_id = _create_staff(client)
+    r = client.post(
+        "/api/delegations",
+        json={"pflicht_id": "PF.HYG.001", "mitarbeiter_id": ma_id},
+    )
+    token = r.json()["upload_link"].rsplit("/", 1)[-1]
+
+    client.cookies.clear()
+    # Sieht wie HTML aus, aber deklariert als PDF mit .pdf-Endung
+    spoofed = b"<html><script>alert(1)</script></html>"
+    files = {"file": ("nachweis.pdf", spoofed, "application/pdf")}
+    r = client.post(f"/api/delegations/upload/{token}/file", files=files)
+    assert r.status_code == 415, r.text
+
+
+def test_upload_rejects_mismatched_signature(client, onboarded_org):
+    """PNG-Magic-Bytes aber als application/pdf deklariert -> 415."""
+    ma_id = _create_staff(client)
+    r = client.post(
+        "/api/delegations",
+        json={"pflicht_id": "PF.HYG.001", "mitarbeiter_id": ma_id},
+    )
+    token = r.json()["upload_link"].rsplit("/", 1)[-1]
+
+    client.cookies.clear()
+    # Echte PNG-Magic-Bytes, aber als PDF deklariert
+    png_payload = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
+    files = {"file": ("nachweis.pdf", png_payload, "application/pdf")}
+    r = client.post(f"/api/delegations/upload/{token}/file", files=files)
+    assert r.status_code == 415, r.text
+
+
+def test_upload_accepts_real_png(client, onboarded_org):
+    """Echte PNG-Magic-Bytes + image/png-MIME + .png-Endung -> 201."""
+    ma_id = _create_staff(client)
+    r = client.post(
+        "/api/delegations",
+        json={"pflicht_id": "PF.HYG.001", "mitarbeiter_id": ma_id},
+    )
+    token = r.json()["upload_link"].rsplit("/", 1)[-1]
+
+    client.cookies.clear()
+    png_payload = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
+    files = {"file": ("nachweis.png", png_payload, "image/png")}
+    r = client.post(f"/api/delegations/upload/{token}/file", files=files)
+    assert r.status_code == 201, r.text
+
+
+def test_invite_email_escapes_html_fields(monkeypatch):
+    """``mitarbeiter_name``, ``org_name``, ``pflicht_titel`` koennen aus QMB-
+    Eingabe kommen — der HTML-Body MUSS sie escapen, damit kein Markup-Vektor
+    durchsickert (Defense-in-Depth gegen Mail-Client-XSS).
+    """
+    from app.services import pflicht_delegation as svc
+
+    captured = {}
+
+    def _fake_send(*, to, subject, html):
+        captured["html"] = html
+        return True
+
+    monkeypatch.setattr(
+        "app.services.email_service.send_email", _fake_send,
+    )
+
+    svc.send_invite_email(
+        to="ma@example.test",
+        mitarbeiter_name="Anna <script>alert(1)</script> Test",
+        org_name="Org &amp; <img src=x>",
+        pflicht_titel="Pflicht 'XSS' & friends",
+        upload_link="https://example.test/upload/abc",
+    )
+    html = captured.get("html", "")
+    assert "<script>alert(1)</script>" not in html
+    assert "&lt;script&gt;" in html
+    # Echter ampersand muss escaped sein (doppel-escape ist akzeptabel)
+    assert "<img src=x>" not in html
+
+
 # ─── Foreign MA ──────────────────────────────────────────────────────────────
 
 

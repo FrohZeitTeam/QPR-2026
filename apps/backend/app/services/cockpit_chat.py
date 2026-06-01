@@ -58,6 +58,13 @@ RATE_LIMIT_WINDOW = timedelta(hours=1)
 # Mehr deutet auf Modell-Loop hin → wir brechen ab und liefern was wir haben.
 _MAX_TOOL_ROUNDS = 8
 
+# ── History-Truncation ────────────────────────────────────────────────────
+# Wir halten max. die letzten 20 Messages (~10 User + 10 Assistant) im Context.
+# Bei laengeren Sessions ist aelterer Kontext fuer Compliance-Q&A selten wert
+# das doppelte Token-Budget — Anthropic billed jede Message in jedem Turn.
+# Ohne Cap waechst Token-Verbrauch + Latenz pro Turn quadratisch.
+_MAX_HISTORY_MESSAGES = 20
+
 # ── Anthropic-Konfig ──────────────────────────────────────────────────────
 _SYSTEM_PROMPT = (
     "Du bist QM-Assistent fuer ambulante Pflegedienste. "
@@ -414,6 +421,12 @@ def run_chat_turn(
     service = ChatService(db=db, org_id=org_id, atlas_repo=atlas_repo)
 
     messages: list[dict[str, Any]] = list(history)
+    # History-Truncation: bei sehr langen Conversations nur den juengsten
+    # Schwanz behalten, damit Token-Budget + Latenz pro Turn nicht
+    # quadratisch wachsen. Wir kappen VOR dem Append der aktuellen Frage,
+    # damit die neue User-Message garantiert dabei ist.
+    if len(messages) > _MAX_HISTORY_MESSAGES:
+        messages = messages[-_MAX_HISTORY_MESSAGES:]
     messages.append({"role": "user", "content": user_message})
 
     tools = _tool_specs()
