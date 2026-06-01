@@ -135,12 +135,12 @@ export function ResearchUploadButton({ questionId, onUploaded }: Props) {
           accept={ACCEPT}
           onChange={handleFileChange}
           disabled={busy}
-          className="block text-sm text-gray-700 file:mr-3 file:rounded-md file:border file:border-gray-300 file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-petrol-700 hover:file:bg-gray-50"
+          className="block text-sm text-gray-700 file:mr-3 file:rounded-md file:border file:border-petrol-300 file:bg-white file:px-3 file:py-2 file:text-sm file:font-medium file:text-petrol-700 hover:file:bg-petrol-50 hover:file:border-petrol-400 file:cursor-pointer"
           aria-label="PDF oder DOCX auswaehlen"
         />
         {file && (
-          <span className="text-xs text-gray-500">
-            {(file.size / 1024 / 1024).toFixed(2)} MB
+          <span className="text-xs text-gray-600 font-medium">
+            {file.name} — {(file.size / 1024 / 1024).toFixed(2)} MB
           </span>
         )}
       </div>
@@ -160,15 +160,33 @@ export function ResearchUploadButton({ questionId, onUploaded }: Props) {
         <Button
           type="button"
           variant="primary"
-          size="sm"
+          size="md"
           onClick={handleUpload}
           loading={busy}
           disabled={busy || !file}
+          leftIcon={
+            !busy ? (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            ) : undefined
+          }
         >
-          {busy ? "Wird hochgeladen …" : "Hochladen"}
+          {busy ? "Wird hochgeladen …" : "PDF/DOCX hochladen"}
         </Button>
         {file && !busy && (
-          <Button type="button" variant="ghost" size="sm" onClick={reset}>
+          <Button type="button" variant="ghost" size="md" onClick={reset}>
             Abbrechen
           </Button>
         )}

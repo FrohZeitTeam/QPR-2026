@@ -161,7 +161,18 @@ export default function ResearchAdminPage() {
     <div className="max-w-5xl mx-auto">
       <PageHeader
         title="R&D Research-Fragen"
-        description={`${counters.offen} offen / ${counters.inResearch} in-research / ${counters.abgeschlossen} abgeschlossen`}
+        description={
+          <span>
+            <span className="font-medium text-petrol-700">{counters.offen}</span> offen
+            {" / "}
+            <span className="font-medium text-petrol-700">{counters.inResearch}</span> in-research
+            {" / "}
+            <span className="font-medium text-petrol-700">{counters.abgeschlossen}</span> abgeschlossen
+            <span className="ml-2 text-xs text-gray-500">
+              — pro Frage: Karte anklicken zum Aufklappen, dann PDF/DOCX hochladen.
+            </span>
+          </span>
+        }
       />
 
       <Card className="mb-4">
