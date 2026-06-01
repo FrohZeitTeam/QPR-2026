@@ -61,8 +61,12 @@ class TestGetRelevantePflichten:
         # Schema-Form prüfen
         first = data[0]
         assert "id" in first and "titel" in first and "kategorie" in first
-        # Status sollte noch None sein (Inferenz wurde nicht getriggert)
-        assert first.get("status") is None
+        # Hinweis: durch den Onboarding-Inferenz-Hook (Service
+        # ``inferenz_service.run_inference_safe``) hat eine frisch
+        # onboarded-Org JETZT bereits Status-Einträge — vor dem Hook war
+        # ``status`` hier immer None. Wir prüfen daher nur noch Schema-Form,
+        # nicht den konkreten Wert.
+        assert "status" in first
 
     def test_503_wenn_atlas_repo_none(self, client, onboarded_org):
         _force_atlas_none(client)

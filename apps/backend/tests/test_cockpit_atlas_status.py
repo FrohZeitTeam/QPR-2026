@@ -164,18 +164,29 @@ class TestGetStatusHistory:
         assert hr.status_code == 200, hr.text
         hist = hr.json()
         assert len(hist) >= 3
-        # Email statt opake user_id ausgeliefert
-        assert all(h["geaendert_durch"] == onboarded_org["email"] for h in hist)
         # Jüngste zuerst
         ts = [h["geaendert_am"] for h in hist]
         assert ts == sorted(ts, reverse=True)
-        # Quelle in allen Override-Zeilen 'manuell'
-        assert all(h["neu_status_quelle"] == "manuell" for h in hist)
+        # Override-Zeilen — durch den Onboarding-Inferenz-Hook kann in der
+        # History VOR den manuellen Overrides eine 'inferenz'-Initialzeile
+        # stehen. Wir prüfen daher nur, dass die JÜNGSTEN drei Einträge
+        # (die unsere Overrides oben sind) 'manuell' sind und die Email
+        # tragen.
+        latest_3 = hist[:3]
+        assert all(h["neu_status_quelle"] == "manuell" for h in latest_3)
+        assert all(h["geaendert_durch"] == onboarded_org["email"] for h in latest_3)
 
     @requires_atlas
     def test_history_leer_wenn_pflicht_nie_geaendert(self, client, onboarded_org):
         _ensure_atlas_loaded(client)
-        pid = _pick_known_pflicht_id(client)
+        # Wir suchen eine Pflicht, die der Onboarding-Inferenz-Hook NICHT
+        # bewertet hat (Pflichten ohne Inferenz-Regel ODER ohne matching
+        # Profil → status=None). Sonst hätte sie schon einen History-Eintrag.
+        r = client.get("/api/cockpit/atlas/relevante-pflichten")
+        assert r.status_code == 200
+        unevaluiert = [p for p in r.json() if p.get("status") is None]
+        assert unevaluiert, "Atlas/Setup defekt — keine unbewertete Pflicht"
+        pid = unevaluiert[0]["id"]
         r = client.get(f"/api/cockpit/atlas/status/{pid}/history")
         assert r.status_code == 200
         assert r.json() == []
@@ -203,18 +214,20 @@ class TestGetStatusHistory:
             json={"pflicht_id": pid, "status": "anlassbezogen", "grund": "B"},
         )
 
-        # Org A sieht nur 1 Eintrag (grund = "A")
+        # Org A sieht ihren manuellen Override-Eintrag (kann zusätzlich eine
+        # Inferenz-Initialzeile durch den Onboarding-Hook enthalten — die
+        # ist Org-eigen). Wir filtern auf manuelle Override-Zeilen.
         ra = client.get(f"/api/cockpit/atlas/status/{pid}/history")
         assert ra.status_code == 200
-        a_hist = ra.json()
-        assert len(a_hist) == 1
-        assert a_hist[0]["grund"] == "A"
-        assert a_hist[0]["geaendert_durch"] == onboarded_org["email"]
+        a_manuell = [h for h in ra.json() if h["neu_status_quelle"] == "manuell"]
+        assert len(a_manuell) == 1
+        assert a_manuell[0]["grund"] == "A"
+        assert a_manuell[0]["geaendert_durch"] == onboarded_org["email"]
 
-        # Org B sieht nur ihren eigenen Eintrag
+        # Org B sieht nur ihren eigenen manuellen Eintrag
         rb = second_org_client.get(f"/api/cockpit/atlas/status/{pid}/history")
         assert rb.status_code == 200
-        b_hist = rb.json()
-        assert len(b_hist) == 1
-        assert b_hist[0]["grund"] == "B"
-        assert b_hist[0]["geaendert_durch"] == "inhaber@zweiter.de"
+        b_manuell = [h for h in rb.json() if h["neu_status_quelle"] == "manuell"]
+        assert len(b_manuell) == 1
+        assert b_manuell[0]["grund"] == "B"
+        assert b_manuell[0]["geaendert_durch"] == "inhaber@zweiter.de"

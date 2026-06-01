@@ -275,7 +275,14 @@ class TestStatusAnreicherung:
     @requires_atlas
     def test_status_felder_none_wenn_nie_evaluiert(self, client, onboarded_org):
         _ensure_atlas_loaded(client)
-        pid = _pick_known_pflicht_id(client)
+        # Wir suchen eine Pflicht, die der Onboarding-Inferenz-Hook NICHT
+        # bewertet hat (z. B. ohne Inferenz-Regel) — sonst hätte sie schon
+        # status/status_quelle gesetzt. Vor dem Hook genügte _pick_known_pflicht_id.
+        r_list = client.get("/api/cockpit/atlas/relevante-pflichten")
+        assert r_list.status_code == 200
+        unevaluiert = [p for p in r_list.json() if p.get("status") is None]
+        assert unevaluiert, "Setup defekt — keine unbewertete Pflicht"
+        pid = unevaluiert[0]["id"]
         r = client.get(f"/api/cockpit/atlas/pflicht/{pid}")
         assert r.status_code == 200, r.text
         body = r.json()

@@ -177,6 +177,23 @@ def onboard(
     except Exception:  # pragma: no cover — Mailversand darf Onboarding nie brechen
         pass
 
+    # Initial-Inferenz: damit eine frisch registrierte Org sofort ein nicht-
+    # leeres ``org_pflicht_status`` hat (Chat-USP „Was gilt für mich?" muss
+    # auch direkt nach Registrierung Treffer liefern). Das Profil enthält zu
+    # diesem Zeitpunkt nur die pruefteil-Heuristik (Default-Branche aus
+    # org_profil_builder) — der erste Lauf füllt den Status mit Tier-1-/Tier-2-
+    # Pflichten anhand der Default-Profil-Annahmen, weitere Aufrufe nach
+    # PUT /profil verfeinern automatisch.
+    from app.services.inferenz_service import run_inference_safe
+    atlas_repo = getattr(request.app.state, "atlas_repo", None)
+    run_inference_safe(
+        db,
+        org.id,
+        atlas_repo,
+        user_id=new_user.id,
+        grund="Atlas-Inferenz (Onboarding)",
+    )
+
     return {"user": UserResponse.model_validate(new_user)}
 
 
@@ -252,6 +269,17 @@ def onboard_google(
             )
         except Exception:  # pragma: no cover — Protokollierung darf Onboarding nicht brechen
             pass
+
+    # Initial-Inferenz analog zum Passwort-Pfad (siehe onboard() oben).
+    from app.services.inferenz_service import run_inference_safe
+    atlas_repo = getattr(request.app.state, "atlas_repo", None)
+    run_inference_safe(
+        db,
+        org.id,
+        atlas_repo,
+        user_id=new_user.id,
+        grund="Atlas-Inferenz (Onboarding/Google)",
+    )
 
     return {"user": UserResponse.model_validate(new_user)}
 

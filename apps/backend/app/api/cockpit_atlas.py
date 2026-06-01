@@ -13,7 +13,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy.orm import Session
 
-from app.atlas import AtlasFilter, InferenceEngine
+from app.atlas import AtlasFilter
 from app.core.auth import CurrentContext, require_role
 from app.db.session import get_db
 from app.models.user import User
@@ -29,6 +29,9 @@ from app.schemas.profil_wizard import (
 )
 from app.services.calendar_generator import generate_calendar_for_org
 from app.services.compliance_score import calculate_org_score
+from app.services.inferenz_service import (
+    run_inference_for_org, run_inference_safe,
+)
 from app.services.org_profil_builder import build_org_profil_from_db
 from app.services.profil_wizard_service import (
     apply_profil_update, build_profil_read,
@@ -135,68 +138,19 @@ def post_inferenz_run(
 
     Schreibt Status-Vorschläge in org_pflicht_status via bulk_upsert. Bestehende
     User-Overrides bleiben unangetastet (ADR 0004 Grundprinzip 2).
+
+    Refactoring: Die eigentliche Logik liegt in ``inferenz_service`` — derselbe
+    Hook wird nach PUT /profil und beim Onboarding aufgerufen.
     """
     atlas_repo = _get_atlas_repo(request)
-
-    profil = build_org_profil_from_db(db, ctx.org_id)
-    filt = AtlasFilter(atlas_repo)
-    engine = InferenceEngine()
-
-    relevante = filt.relevante_pflichten(profil)
-
-    # Pre-Count vorhandener Overrides — damit wir wissen wie viele geschützt wurden.
-    pre_status = {s.pflicht_id: s for s in status_repo.get_by_org(db, ctx.org_id)}
-
-    items: list[dict] = []
-    klaerung_noetig = 0
-    count_evaluated = 0
-    for fp in relevante:
-        result = engine.evaluate(fp.pflicht, profil)
-        if result is None:
-            # Pflicht hat keine Inferenz oder keine Regel matchte → kein Schreiben,
-            # damit erscheint die Pflicht in der GET-Liste ohne status (= UI „neu").
-            continue
-        count_evaluated += 1
-        status_value = result.status_vorschlag.value
-        if status_value == "klaerung-noetig" or result.profil_unvollstaendig:
-            klaerung_noetig += 1
-        items.append({
-            "pflicht_id": fp.pflicht.id,
-            "status": status_value,
-            # Begründung der gematchten Regel — landet in org_pflicht_status.notiz,
-            # damit die UI im Detail-Drawer den "Warum?"-Block rendern kann (#259).
-            "notiz": result.begruendung or None,
-        })
-
-    # Pflicht-IDs, die einen Override hatten UND in den Inferenz-Vorschlägen vorkamen
-    inferenz_ids = {it["pflicht_id"] for it in items}
-    overrides_geschuetzt = sum(
-        1
-        for pid, s in pre_status.items()
-        if pid in inferenz_ids and s.ueberschrieben_durch is not None
-    )
-
-    rows = status_repo.bulk_upsert(
+    result = run_inference_for_org(
         db,
-        org_id=ctx.org_id,
-        items=items,
-        status_quelle="inferenz",
-        geaendert_durch=ctx.user.id,
-        grund="Atlas-Inferenz-Lauf",
+        ctx.org_id,
+        atlas_repo,
+        user_id=ctx.user.id,
+        grund="Atlas-Inferenz-Lauf (manuell)",
     )
-    db.commit()
-
-    # count_upserted: tatsächlich (neu oder upgedatet) durchgeschriebene Rows
-    # (= Anzahl items minus geschützte Overrides — bulk_upsert returnt für
-    # geschützte Overrides die bestehende Row ohne Änderung)
-    count_upserted = len(rows) - overrides_geschuetzt
-
-    return InferenzRunResult(
-        count_evaluated=count_evaluated,
-        count_upserted=count_upserted,
-        count_overrides_geschuetzt=overrides_geschuetzt,
-        count_klaerung_noetig=klaerung_noetig,
-    )
+    return InferenzRunResult(**result)
 
 
 # ─── Issue #259: User-Override + History ─────────────────────────────────────
@@ -537,8 +491,14 @@ def put_profil(
 
     Schreibt je Feld einen OrgFact (source='manuell', confidence='explizit').
     Bei unbekannten oder typ-falschen Feldern: 422 mit Sammel-Fehler.
+
+    Inferenz-Hook: nach erfolgreichem Update wird die N2-Inferenz automatisch
+    nachgezogen (synchron in derselben Request) — sonst bliebe
+    ``org_pflicht_status`` leer und der Chat-USP „Was gilt für mich?" lieferte
+    Null. Fehler in der Inferenz brechen das Profil-Update NICHT (siehe
+    ``run_inference_safe`` — best-effort).
     """
-    _get_atlas_repo(request)  # 503 wenn Atlas nicht geladen
+    atlas_repo = _get_atlas_repo(request)  # 503 wenn Atlas nicht geladen
 
     try:
         profil_dict, geaendert = apply_profil_update(
@@ -549,6 +509,17 @@ def put_profil(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=str(e),
         ) from e
+
+    # Hook: Inferenz nachziehen — nur wenn tatsächlich Felder geändert wurden.
+    # Bei einem leeren / no-op-PUT muss die Inferenz nicht erneut laufen.
+    if geaendert:
+        run_inference_safe(
+            db,
+            ctx.org_id,
+            atlas_repo,
+            user_id=ctx.user.id,
+            grund="Atlas-Inferenz (nach Profil-Update)",
+        )
 
     return ProfilFelderUpdateResult(
         profil=ProfilFelderRead(**profil_dict),
