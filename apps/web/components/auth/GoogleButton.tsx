@@ -6,8 +6,22 @@
  * Lädt das GIS-Script, holt die öffentliche OAuth-Client-ID aus /api/config und
  * rendert Googles offiziellen Button. Beim Klick liefert GIS ein ID-Token
  * (credential), das wir über onCredential an den aufrufenden Flow geben
- * (Login bzw. Google-Onboarding). Ist keine Client-ID konfiguriert, rendert
- * die Komponente nichts (Feature-Flag über das Vorhandensein der ID).
+ * (Login bzw. Google-Onboarding).
+ *
+ * Drei explizite Zustände für /api/config (statt früherem catch→null, das jeden
+ * Fehler stillschweigend als „Feature aus" interpretiert hat — siehe Vorfall vom
+ * 2026-05-30: Backend war 7h in Restart-Loop, /api/config gab 502, der Button
+ * UND der Trenner verschwanden, sodass auch der E-Mail-Login-Pfad nicht mehr als
+ * Alternative wahrgenommen wurde):
+ *
+ *   1. READY    — Config geladen, Feature an, Client-ID da  → Google-Button rendern.
+ *   2. DISABLED — Config geladen, Feature aus oder keine ID → nichts rendern
+ *                 (intendiertes Verhalten via Feature-Flag).
+ *   3. ERROR    — /api/config schlug fehl (5xx/4xx/Network/Parse)
+ *                 → dezente Inline-Notiz im Button-Slot anzeigen, damit der
+ *                 Nutzer weiß, dass Google-Login gerade nicht geht und der
+ *                 E-Mail-Login der richtige Weg ist. Kein Layout-Shift, da der
+ *                 Slot dieselbe Mindesthöhe wie der echte Button behält.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -60,15 +74,34 @@ function loadGisScript(): Promise<void> {
   return scriptPromise;
 }
 
-// Client-ID einmal cachen (über mehrere Buttons / Renders hinweg).
-let configPromise: Promise<string | null> | null = null;
-function fetchClientId(): Promise<string | null> {
+// Diskriminierte Union: erzwingt im UI-Code eine bewusste Verzweigung statt
+// „truthy/falsy auf clientId".
+export type ConfigState =
+  | { kind: "loading" }
+  | { kind: "ready"; clientId: string }
+  | { kind: "disabled" }
+  | { kind: "error"; message: string };
+
+// Config einmal cachen (über mehrere Buttons / Renders hinweg). Auch Fehler
+// werden gecached — sonst würde jeder Re-Mount erneut gegen ein kaputtes
+// Backend laufen. Bei Bedarf kann ein Reload der Seite den Cache leeren.
+let configPromise: Promise<ConfigState> | null = null;
+
+const ERROR_MESSAGE =
+  "Anmeldedienst vorübergehend nicht erreichbar. Bitte E-Mail-Login verwenden oder später erneut versuchen.";
+
+function fetchConfigState(): Promise<ConfigState> {
   if (configPromise) return configPromise;
   configPromise = apiFetch<{ google_oauth_client_id?: string; google_oauth_enabled?: boolean }>(
     "/api/config"
   )
-    .then((c) => (c.google_oauth_enabled && c.google_oauth_client_id ? c.google_oauth_client_id : null))
-    .catch(() => null);
+    .then<ConfigState>((c) => {
+      if (c.google_oauth_enabled && c.google_oauth_client_id) {
+        return { kind: "ready", clientId: c.google_oauth_client_id };
+      }
+      return { kind: "disabled" };
+    })
+    .catch<ConfigState>(() => ({ kind: "error", message: ERROR_MESSAGE }));
   return configPromise;
 }
 
@@ -91,13 +124,13 @@ export function GoogleButton({
   dividerLabel = "oder",
 }: GoogleButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [clientId, setClientId] = useState<string | null>(null);
+  const [state, setState] = useState<ConfigState>({ kind: "loading" });
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    fetchClientId().then((id) => {
-      if (!cancelled) setClientId(id);
+    fetchConfigState().then((s) => {
+      if (!cancelled) setState(s);
     });
     return () => {
       cancelled = true;
@@ -105,7 +138,8 @@ export function GoogleButton({
   }, []);
 
   useEffect(() => {
-    if (!clientId || !ref.current) return;
+    if (state.kind !== "ready" || !ref.current) return;
+    const clientId = state.clientId;
     let cancelled = false;
     loadGisScript()
       .then(() => {
@@ -135,11 +169,14 @@ export function GoogleButton({
     return () => {
       cancelled = true;
     };
-  }, [clientId, text, onCredential, onError]);
+  }, [state, text, onCredential, onError]);
 
-  // Kein Client-ID konfiguriert → Button (und Trenner) ausblenden.
-  if (clientId === null) return null;
+  // (2) DISABLED — Feature-Flag aus oder keine Client-ID konfiguriert.
+  //     Button und Trenner ausblenden (Original-Verhalten).
+  if (state.kind === "disabled") return null;
 
+  // (1) Trenner wird sowohl im READY- als auch im ERROR- und LOADING-Fall
+  //     gezeigt, damit der Nutzer den Slot als „alternativer Login" erkennt.
   const divider = dividerPosition !== "none" && (
     <div className="flex w-full items-center gap-3 text-xs text-gray-400">
       <span className="h-px flex-1 bg-gray-200" />
@@ -151,7 +188,20 @@ export function GoogleButton({
   return (
     <div className="flex flex-col items-center gap-3">
       {dividerPosition === "top" && divider}
-      <div ref={ref} className="flex min-h-[44px] w-full justify-center" aria-busy={!ready} />
+      {state.kind === "error" ? (
+        // (3) ERROR — Slot behält Mindesthöhe (kein Layout-Shift) und erklärt
+        //     dem Nutzer, dass er auf E-Mail-Login ausweichen soll.
+        <div
+          role="status"
+          className="flex min-h-[44px] w-full items-center justify-center rounded border border-amber-300 bg-amber-50 px-3 text-center text-xs text-amber-900"
+        >
+          {state.message}
+        </div>
+      ) : (
+        // (1) READY (oder LOADING — GIS rendert in diesen Container, sobald
+        //     state auf ready wechselt).
+        <div ref={ref} className="flex min-h-[44px] w-full justify-center" aria-busy={!ready} />
+      )}
       {dividerPosition === "bottom" && divider}
     </div>
   );
