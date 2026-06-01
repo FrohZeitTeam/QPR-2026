@@ -444,6 +444,32 @@ def on_startup() -> None:
             logger.exception("sentry_capture_failed")
 
 
+@app.on_event("startup")
+def _bootstrap_admin_users() -> None:
+    """Setzt ``users.is_admin=True`` fuer alle Mails aus ``ADMIN_EMAILS``.
+
+    Laeuft NACH Atlas-Load + Hardening-Checks. Idempotent — wiederholte Starts
+    bumpen nichts. Fehler werden geschluckt, damit der Bootstrap die App nicht
+    am Start hindert (Fehlende ENV ist explizit erlaubt und liefert 0).
+    """
+    if not settings.admin_emails:
+        return
+    try:
+        from app.db.session import SessionLocal
+        from app.services import admin_bootstrap
+
+        with SessionLocal() as db:
+            promoted = admin_bootstrap.ensure_admin_users(db)
+        if promoted:
+            logger.info("admin_bootstrap_complete", promoted=promoted)
+    except Exception as e:
+        logger.error(
+            "admin_bootstrap_failed",
+            error=type(e).__name__,
+            detail=str(e),
+        )
+
+
 @app.on_event("shutdown")
 def on_shutdown() -> None:
     """Sauberer Shutdown-Marker. warning-Level, weil ein Shutdown im

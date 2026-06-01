@@ -1,6 +1,6 @@
 """R&D-Research-Page Admin-API — Wissensluecken + Quellen-Uploads.
 
-Endpoints (alle hinter ``require_role("inhaber", "qmb")``):
+Endpoints (alle hinter ``require_admin`` — R&D-Whitelist via is_admin-Flag):
 * ``GET    /api/admin/research/questions``                          — Liste mit Upload-Counts
 * ``GET    /api/admin/research/questions/{id}``                     — Detail + Uploads
 * ``POST   /api/admin/research/questions/{id}/upload``              — PDF/DOCX (max 50 MB)
@@ -10,10 +10,11 @@ Endpoints (alle hinter ``require_role("inhaber", "qmb")``):
 
 CLAUDE.md
 ---------
-Der Admin-Bereich ist aktuell NUR fuer Inhaber/QMB freigegeben. Eine echte
-User-Whitelist (``is_admin``-Flag oder Role ``rnd-researcher``) wird in einer
-Folge-PR ergaenzt — das Datenmodell traegt bereits ``uploaded_by_user_id``
-fuer die spaetere Auditierung pro Researcher.
+Der Admin-Bereich ist NUR fuer User mit ``is_admin=true`` freigegeben — eine
+globale R&D-Whitelist (NICHT die org-Rolle ``inhaber``!). Bootstrap der
+Whitelist passiert via ENV ``ADMIN_EMAILS`` (kommasepariert) beim App-Start
+(siehe ``services/admin_bootstrap.py``). ``uploaded_by_user_id`` traegt die
+Auditierung pro Researcher.
 
 Tenant-Isolation
 ----------------
@@ -45,7 +46,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from app.core.auth import CurrentContext, require_role
+from app.core.auth import CurrentContext, require_admin
 from app.db.session import get_db
 from app.models.research_question import (
     RESEARCH_STATUSES,
@@ -109,7 +110,7 @@ def _get_question_or_404(db: Session, question_id: str) -> ResearchQuestion:
     response_model=list[ResearchQuestionListItem],
 )
 def list_questions(
-    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
+    ctx: CurrentContext = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     """Listet alle Research-Fragen mit Upload-Counts.
@@ -148,7 +149,7 @@ def list_questions(
 )
 def get_question(
     question_id: str,
-    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
+    ctx: CurrentContext = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     """Detail-Ansicht inkl. komplettem Frage-Text und Uploads."""
@@ -165,7 +166,7 @@ async def upload_file(
     question_id: str,
     file: UploadFile = File(...),
     notiz: str | None = Body(default=None),
-    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
+    ctx: CurrentContext = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     """Laedt eine PDF/DOCX hoch (max 50 MB) und legt einen Upload-Eintrag an.
@@ -268,7 +269,7 @@ async def upload_file(
 def download_upload(
     question_id: str,
     upload_id: int,
-    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
+    ctx: CurrentContext = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     """Streamt eine Upload-Datei als Attachment.
@@ -307,7 +308,7 @@ def download_upload(
 def set_status(
     question_id: str,
     payload: ResearchStatusUpdate = Body(...),
-    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
+    ctx: CurrentContext = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     """Setzt den Status (offen/in-research/abgeschlossen)."""
@@ -350,7 +351,7 @@ def set_status(
 def delete_upload(
     question_id: str,
     upload_id: int,
-    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
+    ctx: CurrentContext = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     """Loescht einen Upload.

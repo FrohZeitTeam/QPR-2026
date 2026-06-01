@@ -173,6 +173,12 @@ class Settings(BaseSettings):
     voice_memo_max_bytes: int = 5 * 1024 * 1024  # 5 MB
     voice_memo_rate_per_hour: int = 20
 
+    # R&D-Admin-Whitelist (Issue: Trennung von org-Rolle "inhaber" und
+    # globaler Plattform-Admin-Berechtigung). Kommasepariert, leer = niemand
+    # ist admin. Beim App-Start ruft main.py admin_bootstrap.ensure_admin_users()
+    # auf und setzt User.is_admin=True fuer jede gematchte Mail.
+    admin_emails: str = ""
+
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

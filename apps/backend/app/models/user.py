@@ -1,5 +1,6 @@
 from datetime import datetime
 
+import sqlalchemy as sa
 from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -38,6 +39,13 @@ class User(Base):
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     role: Mapped[str] = mapped_column(String(20), nullable=False)
+
+    # Globales R&D-Admin-Flag (NICHT die org-Rolle "inhaber"). Bewusst getrennt:
+    # `role=inhaber` hat JEDER Org-Kunde — `is_admin=true` nur die R&D-Whitelist
+    # aus services/admin_bootstrap.py (ENV-gesteuert, Bootstrap beim App-Start).
+    is_admin: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=sa.false(), default=False
+    )
 
     # Brute-Force-Schutz: bei fortlaufenden Fehlversuchen wird der Account
     # für eine konfigurierbare Dauer gesperrt; Reset bei erfolgreichem Login.

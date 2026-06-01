@@ -5,7 +5,7 @@ Abgedeckte Faelle
 * Auflisten + Detail
 * Upload-Round-Trip (POST + GET download)
 * MIME/Size/Magic-Bytes-Reject
-* Auth-Gate: Pflegekraft 403
+* Auth-Gate: Pflegekraft 403 / non-admin Inhaber 403 / Admin 200
 * Status-Lifecycle (offen -> in-research -> abgeschlossen)
 * Eigentums-Check beim DELETE
 """
@@ -18,6 +18,23 @@ import pytest
 from app.models.research_question import ResearchQuestion, ResearchUpload
 from app.models.user import User
 from app.services import research_question_service as svc
+
+
+# ── Inhaber → Admin (Research-Bereich ist hinter ``require_admin``) ────────
+
+
+@pytest.fixture()
+def onboarded_org(onboarded_org, db_session):
+    """Promotet den vom Original-Fixture angelegten Inhaber zum Admin, damit
+    die hier getesteten R&D-Endpoints (``require_admin``) erreichbar sind.
+    Ueberschreibt das Conftest-Fixture lokal nur fuer dieses Test-Modul."""
+    user = db_session.query(User).filter(
+        User.email == "inhaber@muster.de"
+    ).one()
+    if not user.is_admin:
+        user.is_admin = True
+        db_session.commit()
+    return onboarded_org
 
 
 # ── Helpers ─────────────────────────────────────────────────────────────────

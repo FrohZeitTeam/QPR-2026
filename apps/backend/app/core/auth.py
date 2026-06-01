@@ -202,6 +202,23 @@ def require_verified_email(
     return ctx
 
 
+def require_admin(
+    ctx: CurrentContext = Depends(get_current_context),
+) -> CurrentContext:
+    """Dependency: erlaubt nur User mit ``is_admin=True`` (R&D-Whitelist).
+
+    Bewusst NICHT an die org-Rolle "inhaber" gekoppelt — der Admin-Bereich
+    ist global (R&D-Team), nicht org-intern. Bootstrap der Whitelist passiert
+    via ``settings.admin_emails`` (siehe ``services/admin_bootstrap.py``).
+    """
+    if not ctx.user.is_admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin-Berechtigung erforderlich",
+        )
+    return ctx
+
+
 def require_role(*roles: str) -> Callable:
     """Dependency-Factory: gibt eine Dependency zurück, die 403 wirft wenn
     ctx.role nicht in roles.
