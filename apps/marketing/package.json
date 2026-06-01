@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "design-tokens": "node ../../packages/design-tokens/scripts/build-tokens.mjs",
+    "design-tokens": "node ./scripts/design-tokens.mjs",
     "predev": "npm run design-tokens",
     "prebuild": "npm run design-tokens",
     "dev": "astro dev",
