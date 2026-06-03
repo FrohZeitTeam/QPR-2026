@@ -1,3 +1,4 @@
+import os
 from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config, pool, text
@@ -17,7 +18,17 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
-config.set_main_option("sqlalchemy.url", settings.database_url)
+# URL-Resolution (in dieser Reihenfolge):
+# 1. RUNTIME-ENV `DATABASE_URL` — fuer Tests (test_alembic_postgres_compat
+#    setzt sie nach Modul-Import; settings ist schon Singleton).
+# 2. Bereits via Config gesetzte URL (z.B. command.upgrade(cfg, ...) mit
+#    cfg.set_main_option vor Import).
+# 3. settings.database_url — Default-Pfad fuer Prod-Boot via entrypoint.
+_runtime_url = os.environ.get("DATABASE_URL")
+if _runtime_url:
+    config.set_main_option("sqlalchemy.url", _runtime_url)
+elif not config.get_main_option("sqlalchemy.url"):
+    config.set_main_option("sqlalchemy.url", settings.database_url)
 
 
 def run_migrations_offline() -> None:
