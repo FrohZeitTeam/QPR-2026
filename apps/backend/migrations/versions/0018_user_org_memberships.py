@@ -38,16 +38,19 @@ def upgrade() -> None:
     # primäre Mitgliedschaft (entspricht users.org_id/role) — additiv, ändert nichts
     # am bestehenden Verhalten.
     #
-    # WICHTIG — Engine-Kompat:
-    # - `now()` ist Postgres-spezifisch und crasht auf SQLite mit
-    #   "no such function: now" (siehe Failed-CI-Run 26899642576). Standard-SQL
-    #   `CURRENT_TIMESTAMP` funktioniert in SQLite, Postgres, MySQL.
-    # - `true` ist auf SQLite (>=3.23) zwar erlaubt, aber `1` ist universell
-    #   und Postgres caste'd es automatisch zu BOOLEAN.
+    # Engine-Kompat:
+    # - `now()` raw ist Postgres-spezifisch und crasht auf SQLite mit
+    #   "no such function: now". Standard-SQL `CURRENT_TIMESTAMP` ist in beiden ok.
+    # - `is_primary BOOLEAN` ist in Postgres strikt — Integer-Literal `1` wirft
+    #   "is of type boolean but expression is of type integer". SQLite akzeptiert
+    #   TRUE-Keyword erst ab 3.23 (2018), darunter braucht es `1`.
+    #   Loesung: pro Dialect das passende Literal.
+    bind = op.get_bind()
+    bool_true = "TRUE" if bind.dialect.name != "sqlite" else "1"
     op.execute(
-        """
+        f"""
         INSERT INTO user_org_memberships (user_id, org_id, role, is_primary, created_at)
-        SELECT id, org_id, role, 1, CURRENT_TIMESTAMP
+        SELECT id, org_id, role, {bool_true}, CURRENT_TIMESTAMP
         FROM users
         WHERE deleted_at IS NULL
         """
