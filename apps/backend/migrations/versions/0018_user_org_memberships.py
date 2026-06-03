@@ -37,10 +37,17 @@ def upgrade() -> None:
     # Backfill: jeder bestehende (nicht gelöschte) User bekommt seine Heim-Org als
     # primäre Mitgliedschaft (entspricht users.org_id/role) — additiv, ändert nichts
     # am bestehenden Verhalten.
+    #
+    # WICHTIG — Engine-Kompat:
+    # - `now()` ist Postgres-spezifisch und crasht auf SQLite mit
+    #   "no such function: now" (siehe Failed-CI-Run 26899642576). Standard-SQL
+    #   `CURRENT_TIMESTAMP` funktioniert in SQLite, Postgres, MySQL.
+    # - `true` ist auf SQLite (>=3.23) zwar erlaubt, aber `1` ist universell
+    #   und Postgres caste'd es automatisch zu BOOLEAN.
     op.execute(
         """
         INSERT INTO user_org_memberships (user_id, org_id, role, is_primary, created_at)
-        SELECT id, org_id, role, true, now()
+        SELECT id, org_id, role, 1, CURRENT_TIMESTAMP
         FROM users
         WHERE deleted_at IS NULL
         """
