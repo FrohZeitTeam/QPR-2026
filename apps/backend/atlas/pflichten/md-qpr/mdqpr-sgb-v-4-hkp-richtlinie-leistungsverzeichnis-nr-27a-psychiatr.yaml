@@ -1,0 +1,64 @@
+id: mdqpr-sgb-v-4-hkp-richtlinie-leistungsverzeichnis-nr-27a-psychiatr
+titel: 'HKP-Richtlinie, Leistungsverzeichnis Nr. 27a — Psychiatrische häusliche Krankenpflege: Durchführen
+  von Maßnahmen zur Bewältigung von Krisensituationen'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Häusliche Krankenpflege-Richtlinie (HKP-RL) des G-BA, Anlage/Leistungsverzeichnis Nr. 27a (Richtlinie
+    nach § 92 Abs. 1 S. 2 Nr. 6 u. Abs. 7 SGB V)
+  paragraph: Leistungsverzeichnis (Anlage) Nr. 27a, Spiegelstrich 'Durchführen von Maßnahmen zur Bewältigung
+    von Krisensituationen'; i.V.m. § 4 HKP-RL (Besonderheiten der psychiatrischen häuslichen Krankenpflege)
+  link: https://www.g-ba.de/downloads/62-492-3999/HKP-RL_2025-10-16_iK-2025-12-12.pdf
+  abgerufen: '2026-06-02'
+  fassung: HKP-RL i.d.F. mit Inkrafttreten 12.12.2025 (geprüfte konsolidierte G-BA-Lesefassung HKP-RL_2025-10-16_iK-2025-12-12).
+    Di
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: bestellung
+  beschreibung: Nummer 27a des Leistungsverzeichnisses definiert verbindlich den Leistungsinhalt der psychiatrischen
+    häuslichen Krankenpflege (pHKP). Dazu zählt ausdrücklich das 'Durchführen von Maßnahmen zur Bewältigung
+    von Krisensituationen' neben dem Erarbeiten der Pflegeakzeptanz (Beziehungsaufbau), dem Training von
+    Fähigkeiten/Entwickeln kompensatorischer Hilfen und der Unterstützung der Kontaktaufnahme. Damit ist
+    die angemessene Reaktion auf Krisen kein 'Extra', sondern eine geschuldete Kern-Leistung der pHKP.
+    Ergänzend benennt § 4 Abs. 8 HKP-RL als verordnungsbegründende Fähigkeitsstörung ausdrücklich Einbußen
+    beim 'Erkennen und Überwinden von Konfliktsituationen und Krisen'.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.2
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Dienst muss in Maßnahmen-/Pflegeplanung und Durchführungsnachweis belegen,
+  dass bei (über Verordnung/Diagnosen, Behandlungsplan, Beobachtung/Informationserfassung) bekannten Risiken
+  und bei auftretenden, psychisch bedingten Krisen zeitnah Hilfestellungen angeboten und gemeinsam mit
+  der versorgten Person (ggf. sozialem Umfeld) Handlungsstrategien zur Bewältigung/Vermeidung von Krisen
+  entwickelt wur'

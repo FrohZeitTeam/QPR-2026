@@ -1,0 +1,60 @@
+id: mdqpr-sgb-v-33-33-sgb-v-hilfsmittel-versorgungsanspruch-inkl-ausbi
+titel: §33 SGB V — Hilfsmittel-Versorgungsanspruch inkl. Ausbildung/Einweisung in den Gebrauch (leistungsrechtliche
+  Grundlage des 'erforderlichen Hilfsmittels')
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB V
+  paragraph: §33 Abs.1 Satz 1 (Anspruch auf im Einzelfall erforderliche Hilfsmittel) und Abs.1 Satz 5
+    (Anspruch umfasst notwendige Leistungen 'wie … die Ausbildung in ihrem Gebrauch')
+  link: https://www.gesetze-im-internet.de/sgb_5/__33.html
+  abgerufen: '2026-06-02'
+  fassung: Stand 01.01.2026 (zuletzt geändert durch Art. 3 Gesetz zur Befugniserweiterung und Entbürokratisierung
+    in der Pflege [BE
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: dokumentation
+  beschreibung: '§33 Abs.1 Satz 1: Versicherte haben Anspruch auf Hilfsmittel, ''die im Einzelfall erforderlich
+    sind'' (am Gesetzestext bestätigt). §33 Abs.1 Satz 5: der Anspruch umfasst notwendige Leistungen ''wie
+    … die Ausbildung in ihrem Gebrauch'' (am Gesetzestext bestätigt). Stützt das QPR-Tatbestandsmerkmal
+    ''erforderliche Hilfsmittel'' und die Beratungs-/Einweisungserwartung. Inkontinenzhilfsmittel zur
+    Krankenbehandlung fallen unter §33 SGB V (ärztliche Verordnung), pflegeerleichternde Hilfsmittel unter
+    §40 SGB XI.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.7.3
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Bei fehlendem/erforderlichem Hilfsmittel Beschaffung bzw. ärztliche Verordnung
+  anregen und dokumentieren; bei abgelehntem/nicht genehmigtem Hilfsmittel ist der Aspekt ggf. nicht relevant
+  (''entfällt'').'

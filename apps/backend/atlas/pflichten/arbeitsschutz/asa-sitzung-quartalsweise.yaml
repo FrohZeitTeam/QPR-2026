@@ -12,8 +12,10 @@ quelle:
   gesetz: Arbeitssicherheitsgesetz (ASiG)
   paragraph: § 11
   link: https://www.gesetze-im-internet.de/asig/__11.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 11 ASiG — Arbeitsschutzausschuss
+  fassung: Aktuelle konsolidierte Fassung gesetze-im-internet.de (Stand 2026-06-03); § 11 ASiG inhaltlich
+    seit Jahren unverändert
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,10 +31,11 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: protokoll
-  beschreibung: 'Pflegedienste mit mehr als 20 Beschäftigten (inkl. Teilzeit, i.d.R. Kopfzahl) müssen einen Arbeitsschutzausschuss
-    (ASA) bilden und mindestens einmal pro Quartal tagen lassen. Teilnehmende: Arbeitgeber oder Beauftragte:r, zwei Betriebsratsmitglieder
-    (sofern vorhanden), Betriebsarzt, Fachkraft für Arbeitssicherheit, Sicherheitsbeauftragte. Über jede Sitzung ist ein Protokoll
-    zu führen (Branchenpraxis), das bei Begehungen durch Berufsgenossenschaft oder Gewerbeaufsicht vorzuzeigen ist.'
+  beschreibung: 'Pflegedienste mit mehr als 20 Beschäftigten (inkl. Teilzeit, i.d.R. Kopfzahl) müssen
+    einen Arbeitsschutzausschuss (ASA) bilden und mindestens einmal pro Quartal tagen lassen. Teilnehmende:
+    Arbeitgeber oder Beauftragte:r, zwei Betriebsratsmitglieder (sofern vorhanden), Betriebsarzt, Fachkraft
+    für Arbeitssicherheit, Sicherheitsbeauftragte. Über jede Sitzung ist ein Protokoll zu führen (Branchenpraxis),
+    das bei Begehungen durch Berufsgenossenschaft oder Gewerbeaufsicht vorzuzeigen ist.'
   verantwortlich:
   - inhaber
   - pdl
@@ -40,8 +43,8 @@ pflicht:
   - betriebsarzt
   - sicherheitsbeauftragte
   frequenz: quartal
-  erste_faelligkeit: sobald Schwelle von mehr als 20 Beschäftigten dauerhaft überschritten ist (erste ASA-Sitzung binnen 3
-    Monaten nach Überschreiten)
+  erste_faelligkeit: sobald Schwelle von mehr als 20 Beschäftigten dauerhaft überschritten ist (erste
+    ASA-Sitzung binnen 3 Monaten nach Überschreiten)
   nachweis:
     typ: sitzungsprotokoll
     format: pdf
@@ -50,8 +53,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ASiG selbst enthält keine eigenständige Bußgeldnorm für § 11 — indirekte Folgen über Anordnungen des Unfallversicherungsträgers
-    / der Aufsichtsbehörde möglich.
+  rechtsgrundlage: ASiG selbst enthält keine eigenständige Bußgeldnorm für § 11 — indirekte Folgen über
+    Anordnungen des Unfallversicherungsträgers / der Aufsichtsbehörde möglich.
   weitere_folgen: []
 abhaengigkeiten:
   setzt_voraus: []
@@ -60,19 +63,54 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, memory-only-Modus, Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
 - datum: '2026-05-31'
-  aenderung: als Alias von 'dguv-v1-asa-sitzung-vierteljaehrlich' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  aenderung: als Alias von 'dguv-v1-asa-sitzung-vierteljaehrlich' markiert (Dedup-Pass nach ADR 0002/0003,
+    dedup-aktionsplan)
   bearbeiter: lucas+claude (dedup-auto-apply)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) Zählweise ''mehr als 20 Beschäftigte'' (Teilzeit/Azubi/Leiharbeit) BG-Praxis prüfen. (2) Direkte Bußgeldnorm
-  für Nichtbildung ASA? § 209 SGB VII / Landesrecht prüfen. (3) Aufbewahrungsfrist ASA-Protokoll gesetzlich nicht geregelt,
-  Branchenpraxis 5 Jahre. (4) Wortlaut ''mehr als zwanzig'' → Schwelle ab 21 Beschäftigten. (5) Protokollpflicht herrschende
-  Auslegung, nicht explizit in § 11 ASiG wortlautlich.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: pflicht.beschreibung: Zählweise ''(inkl.
+  Teilzeit, i.d.R. Kopfzahl)'' ist FALSCH. § 11 Satz 2 ASiG ordnet anteilige Zählung an: Teilzeitbeschäftigte
+  mit FIX: recherche_notiz Punkt (1): Zählweise ist jetzt geklärt — anteilig nach § 11 S. 2 ASiG, NICHT
+  Kopfzahl. Offenen Punkt schließen. FIX: recherche_notiz Punkt (4): Schwelle ''mehr als zwanzig'' → ab
+  21 ist bestätigt, aber unter Berücksichtigung der anteiligen Teilzeitzählung (gewichtete K OFFEN: recherche_notiz
+  Punkt (2): Direkte Bußgeldnorm für Nichtbildung des ASA bestätigt NICHT vorhanden (§ 20 ASiG nennt §
+  11  OFFEN: recherche_notiz Punkt (3): Aufbewahrungsfrist ASA-Protokoll (aufbewahrung_jahre: null) ist
+  gesetzlich nicht geregelt; Br || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
+  verifizieren vor Atlas-Reife review. Offene Punkte: (1) Zählweise ''mehr als 20 Beschäftigte'' (Teilzeit/Azubi/Leiharbeit)
+  BG-Praxis prüfen. (2) Direkte Bußgeldnorm für Nichtbildung ASA? § 209 SGB VII / Landesrecht prüfen.
+  (3) Aufbewahrungsfrist ASA-Protokoll gesetzlich nicht geregelt, Branchenpraxis 5 Jahre. (4) Wortlaut
+  ''mehr als zwanzig'' → Schwelle ab 21 Beschäftigten. (5) Protokollpflicht herrschende Auslegung, nicht
+  explizit in § 11 ASiG wortlautlich.'
 alias_of: dguv-v1-asa-sitzung-vierteljaehrlich
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'pflicht.beschreibung: Zählweise ''(inkl. Teilzeit, i.d.R. Kopfzahl)'' ist FALSCH. § 11 Satz 2 ASiG
+    ordnet anteilige Zählung an: Teilzeitbeschäftigte mit regelmäßiger wöchentlicher Arbeitszeit von nicht '
+  - 'recherche_notiz Punkt (1): Zählweise ist jetzt geklärt — anteilig nach § 11 S. 2 ASiG, NICHT Kopfzahl.
+    Offenen Punkt schließen.'
+  - 'recherche_notiz Punkt (4): Schwelle ''mehr als zwanzig'' → ab 21 ist bestätigt, aber unter Berücksichtigung
+    der anteiligen Teilzeitzählung (gewichtete Kopfzahl > 20).'
+  - 'quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03'' aktualisieren.'
+  - 'quelle.gesetz: amtlichen Langtitel ergänzen (''Gesetz über Betriebsärzte, Sicherheitsingenieure und
+    andere Fachkräfte für Arbeitssicherheit'').'
+  - 'quelle.paragraph / fundstelle_in_quelle: amtliche Überschrift lautet ''Arbeitsschutzausschuß'' (mit
+    ß), nicht ''Arbeitsschutzausschuss''.'

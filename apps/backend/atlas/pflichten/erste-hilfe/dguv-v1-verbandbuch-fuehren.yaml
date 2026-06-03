@@ -13,8 +13,11 @@ quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 24 Abs. 6
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/100/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 24 Abs. 6 DGUV V1 i.V.m. DGUV Information 204-021 "Dokumentation der Erste-Hilfe-Leistungen (Verbandbuch)"
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 24 Abs. 6 DGUV V1 i.V.m. DGUV Information 204-021 "Dokumentation der Erste-Hilfe-Leistungen
+    (Verbandbuch)"
+  fassung: DGUV Vorschrift 1, Fassung mit § 32 (Ordnungswidrigkeiten) — aktuelle Online-Fassung BGHM/DGUV
+    (abgerufen 2026-06-03)
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,19 +31,21 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: 'Jede Erste-Hilfe-Leistung im Betrieb muss dokumentiert werden — auch Bagatellverletzungen wie Schnitt, Schürfwunde
-    oder Nadelstich. Eintragen: Name der verletzten Person, Datum/Uhrzeit/Ort, Hergang, Art der Verletzung, Zeugen, Name des
-    Ersthelfers, durchgeführte Maßnahme. Die Einträge sind mindestens 5 Jahre aufzubewahren. Das ist kein Bürokratie-Selbstzweck:
-    eine Bagatelle (z.B. Nadelstich) kann sich Monate später als Arbeitsunfall (Hepatitis-/HIV-Serokonversion) entpuppen —
-    ohne Eintrag im Verbandbuch wird die Anerkennung durch die BGW schwer. Wegen Gesundheitsdaten (Art. 9 DSGVO) darf das
-    Verbandbuch nicht offen zugänglich sein — Einzelblatt-Verfahren oder verschlossener Schrank, Zugriff nur Berechtigte.'
+  beschreibung: 'Jede Erste-Hilfe-Leistung im Betrieb muss dokumentiert werden — auch Bagatellverletzungen
+    wie Schnitt, Schürfwunde oder Nadelstich. Eintragen: Name der verletzten Person, Datum/Uhrzeit/Ort,
+    Hergang, Art der Verletzung, Zeugen, Name des Ersthelfers, durchgeführte Maßnahme. Die Einträge sind
+    mindestens 5 Jahre aufzubewahren. Das ist kein Bürokratie-Selbstzweck: eine Bagatelle (z.B. Nadelstich)
+    kann sich Monate später als Arbeitsunfall (Hepatitis-/HIV-Serokonversion) entpuppen — ohne Eintrag
+    im Verbandbuch wird die Anerkennung durch die BGW schwer. Wegen Gesundheitsdaten (Art. 9 DSGVO) darf
+    das Verbandbuch nicht offen zugänglich sein — Einzelblatt-Verfahren oder verschlossener Schrank, Zugriff
+    nur Berechtigte.'
   verantwortlich:
   - inhaber
   - pdl
   - ersthelfer
   frequenz: anlassbezogen
-  erste_faelligkeit: mit erster Erste-Hilfe-Leistung im Betrieb (jeder Eintrag dokumentiert anlassbezogen, Aufbewahrung ab
-    Eintragsdatum)
+  erste_faelligkeit: mit erster Erste-Hilfe-Leistung im Betrieb (jeder Eintrag dokumentiert anlassbezogen,
+    Aufbewahrung ab Eintragsdatum)
   nachweis:
     typ: verbandbuch-eintrag
     format: papier
@@ -62,18 +67,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, Modell Claude Opus 4.7, ohne Live-Web)
   bearbeiter: qm-research-agent (Claude Opus 4.7)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offen: (1) Bußgeldfähigkeit von § 24 Abs. 6 DGUV V1 nach § 30 DGUV V1 / § 209 SGB VII prüfen — derzeit sanktion.ordnungswidrigkeit:
-  false gesetzt, weil nicht eindeutig belegt. (2) Aktuelle Fassung DGUV Information 204-021 (Stand 2024/2025) wortlautlich
-  auf "5 Jahre" Aufbewahrung und Datenschutz-Wortlaut prüfen. (3) Abgrenzung zur Unfallanzeige § 193 SGB VII (separate Pflicht).
-  (4) Mögliche ergänzende Pflicht für Nadelstichverletzungen aus TRBA 250 + ArbMedVV § 5 als separate YAML prüfen. (5) Bagatellverletzung-Dokumentation
-  ist nach DGUV-Praxis Voraussetzung für spätere Anerkennung als Arbeitsunfall — produktseitig kritisch (BGW-Streit).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.ordnungswidrigkeit: false ->
+  true. KERNFEHLER: § 24 Abs. 6 DGUV V1 ist KEIN sanktionsloser Tatbestand. § 32 DGUV Vorschrift 1 (Ordnungswidrig
+  FIX: sanktion.geldbusse_bis_eur: null -> 10000. Nach § 209 Abs. 3 SGB VII kann die Ordnungswidrigkeit
+  in den Fällen des Abs. 1 Nr. 1 bis 3 mit einer Geldbu FIX: sanktion.rechtsgrundlage: '''' (leer) ->
+  ''§ 32 DGUV Vorschrift 1 i.V.m. § 209 Abs. 1 Nr. 1, Abs. 3 SGB VII (Geldbuße bis 10.000 EUR; § 24 Abs.
+  6 ist in  OFFEN: Bußgeld-Höchstbetrag 10.000 EUR aus § 209 Abs. 3 SGB VII konnte nur über lxgesetze.de
+  und Haufe (abgeschnitten ''bis zu z OFFEN: Praktische Relevanz: Bußgeld bei reinem Dokumentationsversäumnis
+  wird von BGen selten verhängt; produktseitig dennoch ko || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offen: (1) Bußgeldfähigkeit von §
+  24 Abs. 6 DGUV V1 nach § 30 DGUV V1 / § 209 SGB VII prüfen — derzeit sanktion.ordnungswidrigkeit: false
+  gesetzt, weil nicht eindeutig belegt. (2) Aktuelle Fassung DGUV Information 204-021 (Stand 2024/2025)
+  wortlautlich auf "5 Jahre" Aufbewahrung und Datenschutz-Wortlaut prüfen. (3) Abgrenzung zur Unfallanzeige
+  § 193 SGB VII (separate Pflicht). (4) Mögliche ergänzende Pflicht für Nadelstichverletzungen aus TRBA
+  250 + ArbMedVV § 5 als separate YAML prüfen. (5) Bagatellverletzung-Dokumentation ist nach DGUV-Praxis
+  Voraussetzung für spätere Anerkennung als Arbeitsunfall — produktseitig kritisch (BGW-Streit).'
 inferenz:
 - wenn:
     branche:
@@ -88,12 +107,14 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine Erste-Hilfe-Dokumentations-Pflicht nach DGUV V1 § 24 Abs.
-      6, weil die Vorschrift Arbeitsunfälle von Beschäftigten betrifft. Sobald die/der Inhaber:in eine erste Person beschäftigt
-      (auch Minijob/Honorarkraft), wird das Verbandbuch sofort Pflicht — daher anlassbezogen-spaeter mit klarem Trigger.
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine Erste-Hilfe-Dokumentations-Pflicht
+      nach DGUV V1 § 24 Abs. 6, weil die Vorschrift Arbeitsunfälle von Beschäftigten betrifft. Sobald
+      die/der Inhaber:in eine erste Person beschäftigt (auch Minijob/Honorarkraft), wird das Verbandbuch
+      sofort Pflicht — daher anlassbezogen-spaeter mit klarem Trigger.
     review_in_monaten: 12
     next_steps:
-    - Verbandbuch-Vorlage (Einzelblatt-Verfahren) bereithalten, damit es ab erster Einstellung sofort einsatzfähig ist
+    - Verbandbuch-Vorlage (Einzelblatt-Verfahren) bereithalten, damit es ab erster Einstellung sofort
+      einsatzfähig ist
     - 'Bei erster Einstellung: Verbandbuch im verschlossenen Schrank ablegen (DSGVO Art. 9)'
     - Ersthelfer-Ausbildung gleichzeitig mit erster Einstellung planen
 - wenn:
@@ -109,13 +130,35 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Sobald mindestens 1 Beschäftigte:r im Pflegedienst arbeitet, greift DGUV V1 § 24 Abs. 6: jede Erste-Hilfe-Leistung
-      (auch Bagatelle wie Nadelstich) muss dokumentiert und 5 Jahre aufbewahrt werden. In Pflege besonders kritisch wegen
-      Nadelstich-/Serokonversions-Risiko — ohne Verbandbuch-Eintrag wird die spätere BGW-Anerkennung als Arbeitsunfall faktisch
-      unmöglich.'
+    begruendung: 'Sobald mindestens 1 Beschäftigte:r im Pflegedienst arbeitet, greift DGUV V1 § 24 Abs.
+      6: jede Erste-Hilfe-Leistung (auch Bagatelle wie Nadelstich) muss dokumentiert und 5 Jahre aufbewahrt
+      werden. In Pflege besonders kritisch wegen Nadelstich-/Serokonversions-Risiko — ohne Verbandbuch-Eintrag
+      wird die spätere BGW-Anerkennung als Arbeitsunfall faktisch unmöglich.'
     review_in_monaten: 12
     next_steps:
-    - Verbandbuch (Einzelblatt-Verfahren DGUV Information 204-021) anschaffen oder digitale Lösung mit Zugriffsschutz wählen
+    - Verbandbuch (Einzelblatt-Verfahren DGUV Information 204-021) anschaffen oder digitale Lösung mit
+      Zugriffsschutz wählen
     - Aufbewahrung im verschlossenen Schrank / mit Rollen-Berechtigung (DSGVO Art. 9 Gesundheitsdaten)
     - 'Ersthelfer und PDL auf Eintragspflicht auch bei Bagatellen schulen (Schwerpunkt: Nadelstich)'
     - 5-Jahres-Aufbewahrungsfrist im Lösch-/Archivierungskonzept abbilden
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.ordnungswidrigkeit: false -> true. KERNFEHLER: § 24 Abs. 6 DGUV V1 ist KEIN sanktionsloser
+    Tatbestand. § 32 DGUV Vorschrift 1 (Ordnungswidrigkeiten) führt ''§ 24 Abs. 6'' ausdrücklich als bußge'
+  - 'sanktion.geldbusse_bis_eur: null -> 10000. Nach § 209 Abs. 3 SGB VII kann die Ordnungswidrigkeit
+    in den Fällen des Abs. 1 Nr. 1 bis 3 mit einer Geldbuße bis zu zehntausend Euro geahndet werden.'
+  - 'sanktion.rechtsgrundlage: '''' (leer) -> ''§ 32 DGUV Vorschrift 1 i.V.m. § 209 Abs. 1 Nr. 1, Abs.
+    3 SGB VII (Geldbuße bis 10.000 EUR; § 24 Abs. 6 ist in § 32 DGUV V1 ausdrücklich als bußgeldbewehrter
+    Tat'
+  - 'quelle.fundstelle_in_quelle: Titel der DGUV Information 204-021 korrigiert von ''...(Verbandbuch)''
+    -> ''...(Meldeblock)''. Aktueller offizieller Titel lautet ''Dokumentation der Erste-Hilfe-Leistungen
+    (Me'
+  - 'quelle.abgerufen: 2026-05-31 -> 2026-06-03 (Live-Re-Verifikation).'

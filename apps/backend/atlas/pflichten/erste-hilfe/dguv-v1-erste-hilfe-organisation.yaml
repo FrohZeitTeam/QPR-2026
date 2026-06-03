@@ -11,9 +11,11 @@ quelle:
   gesetz: DGUV Vorschrift 1 „Grundsätze der Prävention"
   paragraph: §§ 24-26 (i.V.m. ASR A4.3)
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 24 (Allgemeine Pflichten Unternehmer Erste Hilfe), § 25 (Erste-Hilfe-Material), § 26 (Zahl + Ausbildung
-    Ersthelfer); ASR A4.3 zu Verbandkasten DIN 13157/13169
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 24 (Allgemeine Pflichten Unternehmer Erste Hilfe), § 25 (Erste-Hilfe-Material),
+    § 26 (Zahl + Ausbildung Ersthelfer); ASR A4.3 zu Verbandkasten DIN 13157/13169
+  fassung: DGUV Vorschrift 1 in der zuletzt aktualisierten Fassung (Stand 2022; Grundfassung 11/2013,
+    redaktionelle Anpassungen); S
 geltungsbereich:
   rechtsform:
   - alle
@@ -25,20 +27,22 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: bestellung
-  beschreibung: 'Der Pflegedienst muss eine ausreichende Zahl ausgebildeter Ersthelfer bestellen und schriftlich benennen.
-    Faustregel der BGW: bei mehr als 20 Beschäftigten mindestens 5% des Pflegepersonals und 10% der reinen Büro-/Verwaltungs-/Hauswirtschaftskräfte
-    (separat gezählt), bei bis zu 20 Beschäftigten mindestens 1 Ersthelfer. Ersthelfer brauchen einen 9-UE-Erste-Hilfe-Lehrgang
-    bei einer von der DGUV ermächtigten Stelle (z.B. DRK, ASB, JUH, MHD) und müssen die Ausbildung alle 2 Jahre durch eine
-    9-UE-Fortbildung auffrischen. Achtung Pflege-Mythos: examinierte Pflegekräfte sind NICHT automatisch Ersthelfer im Sinne
-    der DGUV V1 — auch sie brauchen die formale Bestellung und den aktuellen Fortbildungsnachweis. Zusätzlich muss in der
-    Geschäftsstelle ein Verbandkasten nach DIN 13157 (klein, bis 50 Beschäftigte) oder DIN 13169 (groß, ab 50 Beschäftigte)
-    gut zugänglich vorgehalten und regelmäßig auf Vollständigkeit/Verfallsdatum geprüft werden; in jedem Dienstfahrzeug ein
-    Verbandkasten nach DIN 13164 (KFZ).'
+  beschreibung: 'Der Pflegedienst muss eine ausreichende Zahl ausgebildeter Ersthelfer bestellen und schriftlich
+    benennen. Faustregel der BGW: bei mehr als 20 Beschäftigten mindestens 5% des Pflegepersonals und
+    10% der reinen Büro-/Verwaltungs-/Hauswirtschaftskräfte (separat gezählt), bei bis zu 20 Beschäftigten
+    mindestens 1 Ersthelfer. Ersthelfer brauchen einen 9-UE-Erste-Hilfe-Lehrgang bei einer von der DGUV
+    ermächtigten Stelle (z.B. DRK, ASB, JUH, MHD) und müssen die Ausbildung alle 2 Jahre durch eine 9-UE-Fortbildung
+    auffrischen. Achtung Pflege-Mythos: examinierte Pflegekräfte sind NICHT automatisch Ersthelfer im
+    Sinne der DGUV V1 — auch sie brauchen die formale Bestellung und den aktuellen Fortbildungsnachweis.
+    Zusätzlich muss in der Geschäftsstelle ein Verbandkasten nach DIN 13157 (klein, bis 50 Beschäftigte)
+    oder DIN 13169 (groß, ab 50 Beschäftigte) gut zugänglich vorgehalten und regelmäßig auf Vollständigkeit/Verfallsdatum
+    geprüft werden; in jedem Dienstfahrzeug ein Verbandkasten nach DIN 13164 (KFZ).'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: alle-2-jahre
-  erste_faelligkeit: vor Aufnahme des Betriebs (Ersthelfer-Bestellung) bzw. bei Einstellung neuer Mitarbeiter (Quote nachprüfen)
+  erste_faelligkeit: vor Aufnahme des Betriebs (Ersthelfer-Bestellung) bzw. bei Einstellung neuer Mitarbeiter
+    (Quote nachprüfen)
   nachweis:
     typ: ersthelfer-bestellung-und-fortbildungszertifikat
     format: pdf
@@ -58,18 +62,31 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Insbesondere offen: (1) exakte Quote 5% vs. 10% für ambulante Pflege per BGW-Auslegung, (2) Wortlaut „alle 2 Jahre" — ist
-  das in DGUV V1 § 26 selbst oder erst in DGUV Grundsatz 304-001, (3) Aufbewahrungsfrist Ersthelfer-Bestellung (null gesetzt
-  mangels Quellenbeleg), (4) BGW-spezifischer Bußgeldkatalog. Der Pflege-Mythos „alle sind Pflegekräfte = Ersthelfer" ist
-  explizit auflösungsbedürftig: Bürokräfte/Hauswirtschaft sind separat zu zählen, und auch Pflegekräfte brauchen formale Bestellung
-  + 9-UE-Fortbildung alle 2 Jahre.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: YAML
+  nennt ''DGUV V1 § 30'' als Ordnungswidrigkeiten-Norm. Die Ordnungswidrigkeiten-Tatbestandsnorm der DGUV
+  Vorschrift FIX: INHALTLICHER FEHLER (beschreibung + inferenz): Die Prozentquote ist invertiert. § 26
+  Abs. 1 DGUV V1: bei >20 anwesenden Versicherten 5% in VERWALTUNGS FIX: geldbusse_bis_eur=10000 BESTÄTIGT:
+  § 209 Abs. 3 SGB VII sieht für Fälle des Abs. 1 Nr. 1-3a eine Geldbuße bis 10.000 EUR vor; Verstoß gegen
+  Unfallverh OFFEN: pflicht.art-Enum nicht eingesehen — ob ''bereitstellung'' oder eine kombinierte Art
+  zulässig/treffender ist als ''bestellun OFFEN: Aufbewahrungsfrist der Ersthelfer-Bestellung (aufbewahrung_jahre:
+  null): DGUV V1 nennt keine ausdrückliche Aufbewahrungs || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Insbesondere offen: (1) exakte Quote 5% vs. 10%
+  für ambulante Pflege per BGW-Auslegung, (2) Wortlaut „alle 2 Jahre" — ist das in DGUV V1 § 26 selbst
+  oder erst in DGUV Grundsatz 304-001, (3) Aufbewahrungsfrist Ersthelfer-Bestellung (null gesetzt mangels
+  Quellenbeleg), (4) BGW-spezifischer Bußgeldkatalog. Der Pflege-Mythos „alle sind Pflegekräfte = Ersthelfer"
+  ist explizit auflösungsbedürftig: Bürokräfte/Hauswirtschaft sind separat zu zählen, und auch Pflegekräfte
+  brauchen formale Bestellung + 9-UE-Fortbildung alle 2 Jahre.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
@@ -82,12 +99,13 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-selbstständige Pflegekraft ohne Beschäftigte: DGUV V1 § 26 verlangt Ersthelfer-Quote nur für ''Versicherte''
-      bzw. Beschäftigte. Ohne Personal entfällt die Bestellpflicht; sobald jedoch der erste Mitarbeiter eingestellt wird (auch
-      Minijob/Honorar), greift mindestens 1 Ersthelfer + Verbandkasten DIN 13157 in Geschäftsstelle und DIN 13164 in jedem
-      genutzten Dienst-Kfz.'
+    begruendung: 'Solo-selbstständige Pflegekraft ohne Beschäftigte: DGUV V1 § 26 verlangt Ersthelfer-Quote
+      nur für ''Versicherte'' bzw. Beschäftigte. Ohne Personal entfällt die Bestellpflicht; sobald jedoch
+      der erste Mitarbeiter eingestellt wird (auch Minijob/Honorar), greift mindestens 1 Ersthelfer +
+      Verbandkasten DIN 13157 in Geschäftsstelle und DIN 13164 in jedem genutzten Dienst-Kfz.'
     next_steps:
-    - Bei erster Einstellung Ersthelfer-Lehrgang (9 UE) bei DGUV-ermächtigter Stelle (DRK/ASB/JUH/MHD) organisieren
+    - Bei erster Einstellung Ersthelfer-Lehrgang (9 UE) bei DGUV-ermächtigter Stelle (DRK/ASB/JUH/MHD)
+      organisieren
     - Verbandkasten DIN 13157 für Geschäftsräume beschaffen
     review_in_monaten: 12
 - wenn:
@@ -101,15 +119,37 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Sobald mindestens eine Beschäftigte (inkl. Minijob/Honorar/Azubi) im Pflegedienst tätig ist, greift DGUV
-      V1 §§ 24-26: formale Bestellung mind. eines Ersthelfers mit aktuellem 9-UE-Lehrgang und 2-jährlicher Fortbildung sowie
-      Bereitstellung eines Verbandkastens DIN 13157 in der Geschäftsstelle. Examinierte Pflegekräfte sind NICHT automatisch
-      Ersthelfer im Sinne der DGUV — formale Bestellung + Fortbildungsnachweis sind zwingend. Bei mehr als 20 Beschäftigten
-      gilt die BGW-Quote (5% Pflegepersonal, 10% Büro/Hauswirtschaft separat). Verstöße bis 10.000 EUR Bußgeld (SGB VII §
-      209). Bei Dienst-Kfz zusätzlich DIN 13164 pro Fahrzeug.'
+    begruendung: 'Sobald mindestens eine Beschäftigte (inkl. Minijob/Honorar/Azubi) im Pflegedienst tätig
+      ist, greift DGUV V1 §§ 24-26: formale Bestellung mind. eines Ersthelfers mit aktuellem 9-UE-Lehrgang
+      und 2-jährlicher Fortbildung sowie Bereitstellung eines Verbandkastens DIN 13157 in der Geschäftsstelle.
+      Examinierte Pflegekräfte sind NICHT automatisch Ersthelfer im Sinne der DGUV — formale Bestellung
+      + Fortbildungsnachweis sind zwingend. Bei mehr als 20 Beschäftigten gilt die BGW-Quote (5% Pflegepersonal,
+      10% Büro/Hauswirtschaft separat). Verstöße bis 10.000 EUR Bußgeld (SGB VII § 209). Bei Dienst-Kfz
+      zusätzlich DIN 13164 pro Fahrzeug.'
     next_steps:
     - 'Ersthelfer-Quote berechnen (1 bis 20 MA; ab 21 MA: 5% Pflege + 10% Verwaltung)'
     - Schriftliche Ersthelfer-Bestellung dokumentieren
     - Fortbildungsturnus 2 Jahre im QM-Kalender hinterlegen
     - Verbandkasten-Prüfung (Vollständigkeit/Verfall) als wiederkehrende Aufgabe etablieren
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage FALSCH: YAML nennt ''DGUV V1 § 30'' als Ordnungswidrigkeiten-Norm. Die Ordnungswidrigkeiten-Tatbestandsnorm
+    der DGUV Vorschrift 1 ist § 32 (Überschrift ''Ordnungswidrigkeiten''), '
+  - 'INHALTLICHER FEHLER (beschreibung + inferenz): Die Prozentquote ist invertiert. § 26 Abs. 1 DGUV
+    V1: bei >20 anwesenden Versicherten 5% in VERWALTUNGS- UND HANDELSBETRIEBEN und 10% in SONSTIGEN Betrie'
+  - 'geldbusse_bis_eur=10000 BESTÄTIGT: § 209 Abs. 3 SGB VII sieht für Fälle des Abs. 1 Nr. 1-3a eine
+    Geldbuße bis 10.000 EUR vor; Verstoß gegen Unfallverhütungsvorschrift fällt unter Abs. 1 Nr. 1.'
+  - 'quelle.gesetz BESTÄTIGT: ''DGUV Vorschrift 1 „Grundsätze der Prävention"'' ist exakt korrekt.'
+  - '§§ 24-26 als Fundstelle BESTÄTIGT mit Präzisierung der Überschriften: § 24 = ''Allgemeine Pflichten
+    des Unternehmers''; § 25 = ''Erforderliche Einrichtungen und Sachmittel'' (nicht nur ''Erste-Hilfe-Materi'
+  - 'Fortbildungsturnus ''alle 2 Jahre'' BESTÄTIGT und steht im VORSCHRIFTENTEXT selbst: § 26 Abs. 3 (bzw.
+    Abs. 2) DGUV V1: ''...in der Regel in Zeitabständen von zwei Jahren fortgebildet...''. Die recherche_n'

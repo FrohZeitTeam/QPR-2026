@@ -1,0 +1,66 @@
+id: mdqpr-richtlinie-ueber-die-vero-hkp-richtlinie-nr-27a-psychiatrisc
+titel: 'HKP-Richtlinie Nr. 27a — Psychiatrische häusliche Krankenpflege (materielle Inhalts-/Zielpflicht:
+  Ziele Alltagsbewältigung, Pflegeakzeptanz, Krisenbewältigung; ärztlicher Behandlungsplan; Maßnahmenkat'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Richtlinie über die Verordnung von häuslicher Krankenpflege (HKP-RL) des G-BA, Verzeichnis verordnungsfähiger
+    Maßnahmen (Leistungsverzeichnis), Nummer 27a
+  paragraph: Leistungsverzeichnis Nr. 27a (pHKP); ärztlicher Behandlungsplan als Bestandteil der ärztlichen
+    An-/Verordnung
+  link: https://www.g-ba.de/richtlinien/11/
+  abgerufen: '2026-06-02'
+  fassung: 'Aktuelle konsolidierte HKP-RL: Stand 16.10.2025, in Kraft getreten 12.12.2025 (G-BA-Beschluss
+    16.10.2025). pHKP-Grundbes'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Nr. 27a definiert die pHKP inhaltlich: Sie soll Menschen mit schwerer psychischer Störung
+    dabei unterstützen, ihr Leben im eigenen Zuhause möglichst selbständig zu bewältigen (= Alltagsbewältigung).
+    Ziele: Stabilisierung, Förderung selbständiger Alltagsbewältigung, Krisenbewältigung, Aufbau einer
+    tragfähigen Pflegebeziehung (Pflegeakzeptanz). Bestandteil der ärztlichen Verordnung ist ein vom Arzt
+    erstellter Behandlungsplan (Indikation, Funktionsstörungen, Behandlungsziele, Häufigkeit, Dauer).
+    Der Maßnahmenkatalog umfasst u.a. Aufbau/Gestaltung der Pflegebeziehung, Krisenintervention, Förderung
+    von Alltagskompetenzen, psychoedukative Maßnahmen, Tagesstrukturierung, Vermittlung von Kontakten
+    zu weiterführenden Einrichtungen — deckungsgleich mit der QPR-Leitfrage 4. Dies ist die materielle
+    Quelle der Begriffe ''bedarfsgerecht / Alltagsbewältigung / Pflegeakzeptanz''. G-BA-Themenseite bestätigt:
+    ''Die möglichen Leistungsbestandteile der psychiatrischen häuslichen Krankenpflege sind unter Nr.
+    27a des Leistungsverzeichnisses zur Richtlinie geregelt.'''
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.4
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Ärztliche An-/Verordnung inkl. vollständigem Behandlungsplan muss vorliegen
+  und in der Doku erfasst sein; die erbrachten Maßnahmen müssen sich aus dem 27a-Katalog ableiten und
+  auf die dort genannten Ziele (Alltagsbewältigung, Pflegeakzeptanz, Krisen) bezogen sein.'

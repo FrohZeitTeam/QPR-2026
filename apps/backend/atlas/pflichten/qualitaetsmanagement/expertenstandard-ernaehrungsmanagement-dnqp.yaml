@@ -11,13 +11,15 @@ tags:
 - mna-sf
 - sgb-xi
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung und Förderung der
-    oralen Ernährung in der Pflege"
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung
+    und Förderung der oralen Ernährung in der Pflege"
   paragraph: § 113a SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 113a SGB XI (Verbindlichkeit der Expertenstandards) i.V.m. DNQP-Expertenstandard Ernährung, 1. Aktualisierung
-    2017 (Hochschule Osnabrück)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 113a SGB XI (Verbindlichkeit der Expertenstandards) i.V.m. DNQP-Expertenstandard
+    Ernährung, 1. Aktualisierung 2017 (Hochschule Osnabrück)
+  fassung: SGB XI Stand der Onlinefassung gesetze-im-internet.de (abgerufen 03.06.2026); § 113a SGB XI
+    aufgehoben durch PUEG v. 19.
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,18 +34,19 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: konzept
-  beschreibung: 'Der Pflegedienst muss ein systematisches Ernährungsmanagement nach dem DNQP-Expertenstandard umsetzen: bei
-    jeder neu versorgten Person ist zu Beginn der Pflege ein Screening auf Mangelernährungsrisiko durchzuführen (z.B. mit
-    MUST, MNA-SF, NRS-2002 oder PEMU); bei Hinweisen auf ein Risiko folgt ein tieferes Assessment, eine Maßnahmenplanung gemeinsam
-    mit Klient, Angehörigen, Arzt/Ernährungsfachkraft sowie eine regelmäßige Evaluation. Das gesamte Vorgehen — Screening-Instrument,
-    Verantwortlichkeiten, Eskalationspfad — ist in einer hausinternen Verfahrensanweisung (Standard) zu beschreiben und in
-    der Pflegedokumentation nachweisbar umzusetzen.'
+  beschreibung: 'Der Pflegedienst muss ein systematisches Ernährungsmanagement nach dem DNQP-Expertenstandard
+    umsetzen: bei jeder neu versorgten Person ist zu Beginn der Pflege ein Screening auf Mangelernährungsrisiko
+    durchzuführen (z.B. mit MUST, MNA-SF, NRS-2002 oder PEMU); bei Hinweisen auf ein Risiko folgt ein
+    tieferes Assessment, eine Maßnahmenplanung gemeinsam mit Klient, Angehörigen, Arzt/Ernährungsfachkraft
+    sowie eine regelmäßige Evaluation. Das gesamte Vorgehen — Screening-Instrument, Verantwortlichkeiten,
+    Eskalationspfad — ist in einer hausinternen Verfahrensanweisung (Standard) zu beschreiben und in der
+    Pflegedokumentation nachweisbar umzusetzen.'
   verantwortlich:
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: bei Beginn der Pflege (Erstscreening); danach in individuell festzulegenden Abständen sowie anlassbezogen
-    bei Veränderungen (Gewichtsverlust, Krankheit, Krankenhausentlassung etc.)
+  erste_faelligkeit: bei Beginn der Pflege (Erstscreening); danach in individuell festzulegenden Abständen
+    sowie anlassbezogen bei Veränderungen (Gewichtsverlust, Krankheit, Krankenhausentlassung etc.)
   nachweis:
     typ: screening-bogen-plus-verfahrensanweisung-plus-pflegedokumentation
     format: digital-signiert
@@ -52,9 +55,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigene OWi-Norm. Folgen bei Nichteinhaltung über § 115 Abs. 2 SGB XI (Maßnahmen bei Qualitätsmängeln,
-    Vergütungskürzung), MD-Qualitätsprüfung (Notenabwertung in QPR-Aspekten zur Nahrungs-/Flüssigkeitsversorgung) sowie ggf.
-    § 74 SGB XI (Kündigung Versorgungsvertrag).
+  rechtsgrundlage: Keine eigene OWi-Norm. Folgen bei Nichteinhaltung über § 115 Abs. 2 SGB XI (Maßnahmen
+    bei Qualitätsmängeln, Vergütungskürzung), MD-Qualitätsprüfung (Notenabwertung in QPR-Aspekten zur
+    Nahrungs-/Flüssigkeitsversorgung) sowie ggf. § 74 SGB XI (Kündigung Versorgungsvertrag).
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -65,17 +68,30 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7-qm-research-agent
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) Aktualität der DNQP-Fassung (2017 oder neuer?), (2) genaue QB-Codes im MD-QPR-Katalog (ambulant Q5.x
-  bzw. stationär QB5.x.x) eintragen, (3) Wortlaut § 113a SGB XI (Abs./Satz) gegenprüfen, (4) Aufbewahrungsfrist faktisch über
-  Pflegedokumentation (i.d.R. 10 Jahre), keine DNQP-eigene Frist, (5) DNQP schreibt KEIN spezifisches Screening-Instrument
-  vor — MUST/MNA-SF/NRS-2002/PEMU sind exemplarisch.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 113a SGB XI''
+  ist FALSCH — § 113a SGB XI ist durch das PUEG (BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben (''§
+  113a (weggefallen FIX: quelle.link: Verweis auf .../__113a.html zeigt nur eine leere/weggefallene Norm
+  — irreführend. Ersetzen durch https://www.gesetze-im-internet.de/sgb_1 FIX: quelle.fundstelle_in_quelle:
+  ''Verbindlichkeit der Expertenstandards (§ 113a)'' ist überholt — neu formulieren: DNQP-Expertenstandard
+  ist fachlicher Sta OFFEN: Exakter QPR-Aspekt/Item-Code für Nahrungs-/Flüssigkeitsversorgung: QPR ambulant
+  (gültig 01.07.2026, MD-Bund 2025) bzw. Q OFFEN: Genaue DNQP-Fassung: ''1. Aktualisierung 2017'' wurde
+  nicht gegen eine evtl. neuere DNQP-Veröffentlichung gegengeprüft (DN || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Aktualität
+  der DNQP-Fassung (2017 oder neuer?), (2) genaue QB-Codes im MD-QPR-Katalog (ambulant Q5.x bzw. stationär
+  QB5.x.x) eintragen, (3) Wortlaut § 113a SGB XI (Abs./Satz) gegenprüfen, (4) Aufbewahrungsfrist faktisch
+  über Pflegedokumentation (i.d.R. 10 Jahre), keine DNQP-eigene Frist, (5) DNQP schreibt KEIN spezifisches
+  Screening-Instrument vor — MUST/MNA-SF/NRS-2002/PEMU sind exemplarisch.'
 inferenz:
 - wenn:
     leistung:
@@ -92,11 +108,13 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige ohne weitere Beschäftigte: DNQP-Expertenstandard gilt grundsätzlich für jeden SGB-XI-Versorger,
-      ist aber in der Solo-Phase ohne Klient:innen-Versorgung praktisch nicht umsetzbar. Sobald erste:r Klient:in versorgt
-      wird, ist Erstscreening Pflicht — daher Re-Trigger bei Aufnahme erste:r Klient:in.'
+    begruendung: 'Solo-Selbstständige ohne weitere Beschäftigte: DNQP-Expertenstandard gilt grundsätzlich
+      für jeden SGB-XI-Versorger, ist aber in der Solo-Phase ohne Klient:innen-Versorgung praktisch nicht
+      umsetzbar. Sobald erste:r Klient:in versorgt wird, ist Erstscreening Pflicht — daher Re-Trigger
+      bei Aufnahme erste:r Klient:in.'
     next_steps:
-    - 'Vor Aufnahme erste:r SGB-XI-Klient:in: hausinterne Verfahrensanweisung ''Ernährungsmanagement'' anlegen'
+    - 'Vor Aufnahme erste:r SGB-XI-Klient:in: hausinterne Verfahrensanweisung ''Ernährungsmanagement''
+      anlegen'
     - Screening-Instrument auswählen (MUST, MNA-SF, NRS-2002 oder PEMU)
     - Re-Evaluation sobald Klient:innen-Versorgung aufgenommen wird
     review_in_monaten: 6
@@ -113,12 +131,14 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: § 113a SGB XI macht die DNQP-Expertenstandards für alle SGB-XI-Leistungserbringer verbindlich. Bei den genannten
-      Branchen (ambulant, stationär, Tages-, Kurzzeit-, Intensivpflege ambulant) ist das Ernährungsmanagement-Konzept inkl.
-      Screening-Verfahren und Verfahrensanweisung MD-prüfrelevant (QPR 1a).
+    begruendung: § 113a SGB XI macht die DNQP-Expertenstandards für alle SGB-XI-Leistungserbringer verbindlich.
+      Bei den genannten Branchen (ambulant, stationär, Tages-, Kurzzeit-, Intensivpflege ambulant) ist
+      das Ernährungsmanagement-Konzept inkl. Screening-Verfahren und Verfahrensanweisung MD-prüfrelevant
+      (QPR 1a).
     next_steps:
     - Verfahrensanweisung 'Ernährungsmanagement nach DNQP-Expertenstandard' erstellen
-    - Screening-Instrument festlegen (MUST, MNA-SF, NRS-2002 oder PEMU) und Verantwortlichkeiten (PDL/QMB) dokumentieren
+    - Screening-Instrument festlegen (MUST, MNA-SF, NRS-2002 oder PEMU) und Verantwortlichkeiten (PDL/QMB)
+      dokumentieren
     - Erstscreening bei jeder Neuaufnahme + Re-Screening anlassbezogen in Pflegedokumentation nachweisen
     - Eskalationspfad zu Hausarzt/Ernährungsfachkraft regeln
     review_in_monaten: 24
@@ -129,8 +149,32 @@ inferenz:
   dann:
     status_vorschlag: nicht-erforderlich
     begruendung: Verbindlichkeit der DNQP-Expertenstandards greift über § 113a SGB XI nur bei SGB-XI-Leistungserbringern.
-      Reine Privatzahler-/SGB-V-HKP-/Haushaltshilfe-Dienste ohne SGB-XI-Versorgungsvertrag fallen formal nicht unter § 113a
-      (Best Practice empfohlen, aber nicht gesetzlich erzwungen).
+      Reine Privatzahler-/SGB-V-HKP-/Haushaltshilfe-Dienste ohne SGB-XI-Versorgungsvertrag fallen formal
+      nicht unter § 113a (Best Practice empfohlen, aber nicht gesetzlich erzwungen).
     next_steps:
     - 'Bei Erweiterung um SGB-XI-Versorgungsvertrag: Pflicht erneut prüfen'
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: ''§ 113a SGB XI'' ist FALSCH — § 113a SGB XI ist durch das PUEG (BGBl. 2023 I Nr.
+    155) zum 01.07.2023 aufgehoben (''§ 113a (weggefallen)'', bestätigt via gesetze-im-internet.de). Verbind'
+  - 'quelle.link: Verweis auf .../__113a.html zeigt nur eine leere/weggefallene Norm — irreführend. Ersetzen
+    durch https://www.gesetze-im-internet.de/sgb_11/__113.html .'
+  - 'quelle.fundstelle_in_quelle: ''Verbindlichkeit der Expertenstandards (§ 113a)'' ist überholt — neu
+    formulieren: DNQP-Expertenstandard ist fachlicher Standard / anerkannter Stand des Wissens; Verbindlich'
+  - 'sanktion.rechtsgrundlage: ''§ 115 Abs. 2 SGB XI (Maßnahmen bei Qualitätsmängeln, Vergütungskürzung)''
+    vermischt zwei Absätze. § 115 Abs. 2 = Maßnahmen/Bescheid/Fristsetzung; die Vergütungskürzung steht '
+  - 'inferenz (beide ''erforderlich''-/''nicht-erforderlich''-Zweige): Begründung ''§ 113a SGB XI macht
+    die DNQP-Expertenstandards … verbindlich'' bzw. ''Verbindlichkeit … greift über § 113a'' auf § 113
+    Abs. 1 SGB'
+  - 'recherche_notiz Punkt (3) ''Wortlaut § 113a SGB XI (Abs./Satz) gegenprüfen'' ist erledigt/obsolet:
+    § 113a existiert nicht mehr. DNQP-Fassung Ernährung = 1. Aktualisierung 2017 (bestätigt als aktuell
+    gen'

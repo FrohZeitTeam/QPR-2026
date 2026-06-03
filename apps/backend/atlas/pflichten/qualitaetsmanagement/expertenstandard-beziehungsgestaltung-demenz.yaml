@@ -9,12 +9,14 @@ tags:
 - beziehungsgestaltung
 - sgb-xi
 quelle:
-  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard Beziehungsgestaltung in der Pflege von Menschen
-    mit Demenz
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard Beziehungsgestaltung in der
+    Pflege von Menschen mit Demenz
   paragraph: § 113a SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 113a Abs. 3 SGB XI (Verbindlichkeit) + DNQP-Veröffentlichung Hochschule Osnabrück
+  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a SGB XI aufgehoben durch Pflegeunterstützungs-
+    und -entlastungsgese
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,18 +31,19 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: konzept
-  beschreibung: 'Jede nach SGB XI zugelassene Pflegeeinrichtung, die Menschen mit Demenz versorgt, muss den DNQP-Expertenstandard
-    Beziehungsgestaltung in der Pflege von Menschen mit Demenz in die eigenen Pflegeprozesse einbauen: schriftliche Verfahrensanweisung,
-    Schulung aller pflegerisch Tätigen in personenzentrierter Haltung und Kommunikationstechniken (z.B. Validation, biografieorientiertes
-    Arbeiten), strukturierte Erfassung der Beziehungs-Bedürfnisse pro Bewohner/Klient und regelmäßige Evaluation. Die Umsetzung
+  beschreibung: 'Jede nach SGB XI zugelassene Pflegeeinrichtung, die Menschen mit Demenz versorgt, muss
+    den DNQP-Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz in die eigenen
+    Pflegeprozesse einbauen: schriftliche Verfahrensanweisung, Schulung aller pflegerisch Tätigen in personenzentrierter
+    Haltung und Kommunikationstechniken (z.B. Validation, biografieorientiertes Arbeiten), strukturierte
+    Erfassung der Beziehungs-Bedürfnisse pro Bewohner/Klient und regelmäßige Evaluation. Die Umsetzung
     ist Teil der MD-Qualitätsprüfung.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: kontinuierlich
-  erste_faelligkeit: unverzüglich nach formaler Verbindlich-Erklärung durch die Vertragsparteien nach § 113a Abs. 3 SGB XI;
-    bei Neuzulassung vor Versorgungsbeginn
+  erste_faelligkeit: unverzüglich nach formaler Verbindlich-Erklärung durch die Vertragsparteien nach
+    § 113a Abs. 3 SGB XI; bei Neuzulassung vor Versorgungsbeginn
   nachweis:
     typ: verfahrensanweisung-mit-schulungsnachweisen-und-evaluationsprotokollen
     format: pdf
@@ -49,8 +52,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine Bußgeldnorm; versorgungsvertragliche Sanktionen über § 115 Abs. 2 SGB XI (Maßnahmenbescheid MD) und
-    § 74 SGB XI (Kündigung Versorgungsvertrag) bei schwerwiegender/wiederholter Nichterfüllung
+  rechtsgrundlage: keine Bußgeldnorm; versorgungsvertragliche Sanktionen über § 115 Abs. 2 SGB XI (Maßnahmenbescheid
+    MD) und § 74 SGB XI (Kündigung Versorgungsvertrag) bei schwerwiegender/wiederholter Nichterfüllung
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -64,20 +67,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only-Recherche ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 / qm-research-agent v1.0.0
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Jüngster der DNQP-Expertenstandards (Veröffentlichung 2018/2019), oft noch nicht in QM-Handbüchern implementiert. Formale
-  Verbindlich-Erklärung nach § 113a Abs. 3 SGB XI durch die Vertragsparteien muss am GKV-Spitzenverband-Bekanntmachungsverzeichnis
-  verifiziert werden — falls noch nicht erfolgt, gilt der Standard als wissenschaftliche Empfehlung mit Indizwirkung (Stand
-  des aktuellen pflegerischen Wissens, § 11 Abs. 1 SGB XI). Implementierungsschritte nach DNQP-Methodik: Fortbildung, Anpassung
-  Pflegestandards, modellhafte Implementierung, Audit. md_qpr_aspekt.betrifft bewusst leer gelassen, da konkrete QB-Codes
-  erst am aktuellen QPR-Volltext (ambulant/stationär) verifiziert werden müssen. Schulungs-Teilpflicht wurde nicht als separate
-  YAML angelegt, da sie integraler Bestandteil der Standard-Implementierung ist.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz: ENTFERNEN der Konstruktion
+  ''SGB XI i.V.m. DNQP-Expertenstandard'' als Pflichtbasis — Pflicht-Anker ist § 11 Abs. 1 SGB XI; DNQP-Standard
+  FIX: quelle.paragraph: ''§ 113a SGB XI'' FALSCH → § 113a SGB XI ist seit 01.07.2023 WEGGEFALLEN (aufgehoben
+  durch PUEG, BGBl. 2023 I Nr. 155). Korrekt: § 11  FIX: quelle.link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  zeigt nur ''(weggefallen)'' → ersetzen durch https://www.gesetze-im-internet.de/sgb_1 OFFEN: Aktualisierung
+  des DNQP-Standards: Erste Überarbeitung läuft, finale Veröffentlichung für Herbst 2026 angekündigt (Komme
+  OFFEN: Konkrete QPR-Prüfteil-/QB-Code-Zuordnung (md_qpr_aspekt) am aktuellen QPR-Volltext (ambulant/stationär,
+  Fassung gültig 0 || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. Jüngster der DNQP-Expertenstandards (Veröffentlichung 2018/2019), oft noch nicht
+  in QM-Handbüchern implementiert. Formale Verbindlich-Erklärung nach § 113a Abs. 3 SGB XI durch die Vertragsparteien
+  muss am GKV-Spitzenverband-Bekanntmachungsverzeichnis verifiziert werden — falls noch nicht erfolgt,
+  gilt der Standard als wissenschaftliche Empfehlung mit Indizwirkung (Stand des aktuellen pflegerischen
+  Wissens, § 11 Abs. 1 SGB XI). Implementierungsschritte nach DNQP-Methodik: Fortbildung, Anpassung Pflegestandards,
+  modellhafte Implementierung, Audit. md_qpr_aspekt.betrifft bewusst leer gelassen, da konkrete QB-Codes
+  erst am aktuellen QPR-Volltext (ambulant/stationär) verifiziert werden müssen. Schulungs-Teilpflicht
+  wurde nicht als separate YAML angelegt, da sie integraler Bestandteil der Standard-Implementierung ist.'
 inferenz:
 - wenn:
     branche:
@@ -92,10 +108,10 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: SGB-XI-zugelassene Pflegeeinrichtung in einer demenz-relevanten Branche — Expertenstandard nach § 113a SGB
-      XI ist verbindlich, sobald Menschen mit Demenz versorgt werden. Da das Vocabulary kein Feld zur expliziten Demenz-Versorgung
-      enthält, ist die Pflicht in der Praxis fast immer einschlägig (Demenzprävalenz in der Pflege >60%), aber formal noch
-      nicht zweifelsfrei aus dem Profil ableitbar.
+    begruendung: SGB-XI-zugelassene Pflegeeinrichtung in einer demenz-relevanten Branche — Expertenstandard
+      nach § 113a SGB XI ist verbindlich, sobald Menschen mit Demenz versorgt werden. Da das Vocabulary
+      kein Feld zur expliziten Demenz-Versorgung enthält, ist die Pflicht in der Praxis fast immer einschlägig
+      (Demenzprävalenz in der Pflege >60%), aber formal noch nicht zweifelsfrei aus dem Profil ableitbar.
     next_steps:
     - 'Profilfrage ergänzen: ''Versorgen Sie aktuell oder absehbar Menschen mit Demenz?'''
     - DNQP-Expertenstandard Beziehungsgestaltung beschaffen (Hochschule Osnabrück)
@@ -107,9 +123,9 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne SGB-XI-Versorgungsvertrag greift § 113a SGB XI nicht; der Expertenstandard ist dann lediglich fachliche
-      Empfehlung ohne unmittelbare Verbindlichkeit. Reine Privatzahler- oder SGB-V-Dienste fallen formal nicht unter die Maßnahmenbescheide
-      nach § 115 SGB XI.
+    begruendung: Ohne SGB-XI-Versorgungsvertrag greift § 113a SGB XI nicht; der Expertenstandard ist dann
+      lediglich fachliche Empfehlung ohne unmittelbare Verbindlichkeit. Reine Privatzahler- oder SGB-V-Dienste
+      fallen formal nicht unter die Maßnahmenbescheide nach § 115 SGB XI.
     review_in_monaten: 24
 - wenn:
     branche:
@@ -121,6 +137,27 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: In den verbleibenden Settings (z.B. Hospiz, betreutes Wohnen ohne Pflegeleistung, reine Intensivpflege außerhalb
-      SGB XI) gilt der Expertenstandard nach § 113a SGB XI nicht unmittelbar.
+    begruendung: In den verbleibenden Settings (z.B. Hospiz, betreutes Wohnen ohne Pflegeleistung, reine
+      Intensivpflege außerhalb SGB XI) gilt der Expertenstandard nach § 113a SGB XI nicht unmittelbar.
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: ENTFERNEN der Konstruktion ''SGB XI i.V.m. DNQP-Expertenstandard'' als Pflichtbasis
+    — Pflicht-Anker ist § 11 Abs. 1 SGB XI; DNQP-Standard ist privatrechtliches Empfehlungswerk (Hochschule'
+  - 'quelle.paragraph: ''§ 113a SGB XI'' FALSCH → § 113a SGB XI ist seit 01.07.2023 WEGGEFALLEN (aufgehoben
+    durch PUEG, BGBl. 2023 I Nr. 155). Korrekt: § 11 Abs. 1 Satz 1 SGB XI.'
+  - 'quelle.link: https://www.gesetze-im-internet.de/sgb_11/__113a.html zeigt nur ''(weggefallen)'' →
+    ersetzen durch https://www.gesetze-im-internet.de/sgb_11/__11.html'
+  - 'quelle.fundstelle_in_quelle: ''§ 113a Abs. 3 SGB XI (Verbindlichkeit)'' FALSCH — diese Vorschrift
+    existiert nicht mehr; eine Verbindlich-Erklärung dieses Standards hat es ZUDEM nie gegeben.'
+  - 'quelle.abgerufen: ''2026-05-31'' → ''2026-06-03'' (Re-Verifikation).'
+  - 'pflicht.art: ''konzept'' → ''empfehlung''. Es besteht keine spezifische gesetzliche Implementierungspflicht
+    für genau diesen Standard; nur die allgemeine Pflicht zu fachgerechter Versorgung (§ 11 Abs. 1) '

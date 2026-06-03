@@ -1,0 +1,78 @@
+id: mdqpr-1b-sgb-xi-113-verbindlichkeit-der-qm-qualitaetssicherungs-anfor
+titel: Verbindlichkeit der QM-/Qualitätssicherungs-Anforderungen für Betreuungsdienste — § 113 Abs. 1
+  SGB XI (unmittelbar verbindlich) i.V.m. der § 112a-Richtlinie als dedizierter Betreuungsdienst-Track
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: § 113 Abs. 1 SGB XI (Verbindlichkeit der Maßstäbe/Grundsätze) i.V.m. § 112a SGB XI (Richtlinien
+    des MD Bund zu QM/Qualitätssicherung für ambulante Betreuungsdienste); für die Anwendung über § 71
+    Abs. 1a SGB XI
+  paragraph: § 113 Abs. 1 S. 11 (unmittelbare Verbindlichkeit, von 11 Sätzen); § 113 Abs. 1 S. 7 (Verweis
+    auf § 112a-Richtlinie für Betreuungsdienste); § 112a (Ermächtigung MD Bund, BMG-Genehmigung in Abs.
+    4)
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-03'
+  fassung: '§ 113 Abs. 1 SGB XI Stand 2026 (BEEP-Fassung, BGBl. 2025 I Nr. 371 v. 22.12.2025, wirksam
+    01.01.2026): am Rohtext-Vollte'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: '§ 113 Abs. 1 hat am Volltext exakt 11 Sätze. S. 11 (verbatim, am Rohtext gegengezählt):
+    ''Sie sind für alle Pflegekassen und deren Verbände sowie für die zugelassenen Pflegeeinrichtungen
+    unmittelbar verbindlich.'' → KORREKTUR-BESTÄTIGUNG: ''unmittelbar verbindlich'' steht in Satz 11 (kanonischer
+    Anker bestätigt; eine Zwischen-Quelle hatte fälschlich 9 Sätze gezählt — am Volltext widerlegt). S.
+    7 (verbatim) verweist auf die § 112a-Schiene für Betreuungsdienste: ''Darüber hinaus ist in den Vereinbarungen
+    zu regeln, dass die Mitarbeiterinnen und Mitarbeiter von ambulanten Pflegediensten, die Betreuungsmaßnahmen
+    erbringen, entsprechend den Richtlinien nach § 112a zu den Anforderungen an das Qualitätsmanagement
+    und die Qualitätssicherung für ambulante Betreuungsdienste qualifiziert sein müssen.'' WICHTIGE PRÄZISIERUNG
+    ggü. Vorfassung: Für ambulante BETREUUNGSDIENSTE ist nicht die MuG ambulant (Fassung 28.04.2025, die
+    die Pflegedienste adressiert) der unmittelbare normkonkretisierende Träger, sondern die Richtlinie
+    nach § 112a SGB XI (vom MD Bund im Benehmen mit dem GKV-Spitzenverband beschlossen, BMG-genehmigt).
+    Die QPR Teil 1b nennt als Prüfbasis u. a. ''den aktuellen Stand des Wissens'' und löst ab 01.07.2026
+    die bisherige § 112a-Richtlinie (Fassung 01.04.2021) ab/ersetzt sie. Damit ist § 112a die normkonkretisierende
+    Brücke zwischen § 11 Abs. 1 und der QPR-Leitfrage für Betreuungsdienste.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.1
+  - qb1.2.2
+  - qb1.3.2
+  - qb2.2.3
+  - qb3.1.1
+  - qb3.3.3
+  - qb3.3.5
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 7 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.2.3) | Erfüllung: Die § 112a-Richtlinie
+  / QPR Teil 1b (Betreuungsdienst-Teil) heranziehen, um die einrichtungsinternen QM-Vorgaben (Erkennen/Reagieren/Beraten
+  bei Destabilisierung) im QM-Handbuch zu spiegeln; im Einzelfall reicht die nachvollziehbare Beratungsdokumentation.
+  NICHT die MuG ambulant (Pflegedienste) als unmittelbare Betreuungsdienst-Grundlage zitieren.'

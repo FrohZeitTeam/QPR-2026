@@ -11,12 +11,15 @@ tags:
 - strafrechtsrisiko
 - demenz
 quelle:
-  gesetz: Bürgerliches Gesetzbuch (BGB) — Genehmigung freiheitsentziehender Maßnahmen, i.V.m. StGB § 239 (Freiheitsberaubung)
+  gesetz: Bürgerliches Gesetzbuch (BGB) — Genehmigung freiheitsentziehender Maßnahmen, i.V.m. StGB § 239
+    (Freiheitsberaubung)
   paragraph: § 1831 BGB (vormals § 1906 BGB bis 31.12.2022); StGB § 239
   link: https://www.gesetze-im-internet.de/bgb/__1831.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 1831 Abs. 4 BGB — unterbringungsähnliche Maßnahmen (Bettgitter, Gurte, Medikamente mit Sinn der
-    Bewegungseinschränkung); StGB § 239 für Sanktionierung ohne Genehmigung
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 1831 Abs. 4 BGB — unterbringungsähnliche Maßnahmen (Bettgitter, Gurte, Medikamente
+    mit Sinn der Bewegungseinschränkung); StGB § 239 für Sanktionierung ohne Genehmigung
+  fassung: § 1831 BGB Fassung seit 01.01.2023 (Betreuungsrechtsreform; vormals § 1906 BGB bis 31.12.2022).
+    StGB § 239 und FamFG § 3
 geltungsbereich:
   rechtsform:
   - alle
@@ -34,15 +37,17 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Bei nicht-einwilligungsfähigen Pflegebedürftigen darf jede Maßnahme, die regelmäßig oder über längeren Zeitraum
-    die Bewegungsfreiheit einschränkt — also Bettgitter (beidseits hoch), Bauchgurt/Fixiergurt, Sitzgurt im Rollstuhl, sedierende
-    Medikamente mit dem Zweck der Ruhigstellung, abgeschlossene Türen — nur mit Genehmigung des Betreuungsgerichts angewendet
-    werden. Antrag stellt der/die rechtliche Betreuer:in oder Bevollmächtigte. Der Pflegedienst muss intern eine schriftliche
-    FeM-Verfahrensanweisung haben, die regelt: (1) Indikationsprüfung mit milderer-Mittel-Prüfung (Werdenfelser-Weg-Logik),
-    (2) Einholung/Vorlage der richterlichen Genehmigung vor Anwendung (außer Notfall), (3) tägliche Dokumentation jeder einzelnen
-    FeM-Anwendung (Art, Dauer, Begründung, Beobachtung, durchführende Person), (4) regelmäßige Re-Evaluation und Reduktionsversuch.
-    Ohne Genehmigung mitwirkende Pflegekräfte und Leitung machen sich nach § 239 StGB (Freiheitsberaubung), bei Sedierung/Gurtverletzungen
-    zusätzlich nach § 223 StGB (Körperverletzung) strafbar.'
+  beschreibung: 'Bei nicht-einwilligungsfähigen Pflegebedürftigen darf jede Maßnahme, die regelmäßig oder
+    über längeren Zeitraum die Bewegungsfreiheit einschränkt — also Bettgitter (beidseits hoch), Bauchgurt/Fixiergurt,
+    Sitzgurt im Rollstuhl, sedierende Medikamente mit dem Zweck der Ruhigstellung, abgeschlossene Türen
+    — nur mit Genehmigung des Betreuungsgerichts angewendet werden. Antrag stellt der/die rechtliche Betreuer:in
+    oder Bevollmächtigte. Der Pflegedienst muss intern eine schriftliche FeM-Verfahrensanweisung haben,
+    die regelt: (1) Indikationsprüfung mit milderer-Mittel-Prüfung (Werdenfelser-Weg-Logik), (2) Einholung/Vorlage
+    der richterlichen Genehmigung vor Anwendung (außer Notfall), (3) tägliche Dokumentation jeder einzelnen
+    FeM-Anwendung (Art, Dauer, Begründung, Beobachtung, durchführende Person), (4) regelmäßige Re-Evaluation
+    und Reduktionsversuch. Ohne Genehmigung mitwirkende Pflegekräfte und Leitung machen sich nach § 239
+    StGB (Freiheitsberaubung), bei Sedierung/Gurtverletzungen zusätzlich nach § 223 StGB (Körperverletzung)
+    strafbar.'
   verantwortlich:
   - inhaber
   - pdl
@@ -59,9 +64,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: 5
-  rechtsgrundlage: StGB § 239 (Freiheitsberaubung, Grundtatbestand bis 5 Jahre Freiheitsstrafe; Qualifikation Abs. 3/4 bis
-    10 Jahre); ergänzend StGB § 223 (Körperverletzung) bei Fixierungsfolgen oder ungewollter Sedierung; SGB XI § 74 (Kündigung
-    Versorgungsvertrag)
+  rechtsgrundlage: StGB § 239 (Freiheitsberaubung, Grundtatbestand bis 5 Jahre Freiheitsstrafe; Qualifikation
+    Abs. 3/4 bis 10 Jahre); ergänzend StGB § 223 (Körperverletzung) bei Fixierungsfolgen oder ungewollter
+    Sedierung; SGB XI § 74 (Kündigung Versorgungsvertrag)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -75,28 +80,37 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, §-Nummern post-Reform 2023 (§ 1906 → § 1831 BGB) und Strafmaß
-    manuell zu verifizieren
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, §-Nummern post-Reform 2023 (§ 1906 → § 1831
+    BGB) und Strafmaß manuell zu verifizieren
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kritische Punkte: (1) § 1906 BGB wurde durch Vormundschafts- und Betreuungsrechtsreform per 01.01.2023 in § 1831 BGB überführt
-  — bitte aktuellen Gesetzestext gegen Modellwissen prüfen; ggf. ist § 1832 BGB für unterbringungsähnliche Maßnahmen einschlägig.
-  (2) Dies ist Strafrecht, keine OWi — Sanktion daher `ordnungswidrigkeit: false`, `freiheitsstrafe_bis_jahre: 5` (StGB §
-  239 Abs. 1 Grundtatbestand), bei Tod/schwerer Folge bis 10 Jahre (§ 239 Abs. 3/4). (3) Werdenfelser Weg (AG München seit
-  2007) ist Praxis-Empfehlung zur Reduktion von FeM, keine Rechtsnorm — kann aber als Vorlagen-Grundlage für die milder-Mittel-Prüfung
-  dienen. (4) MD-QPR-Aspekt-Code (QB) konnte nicht zuverlässig zugeordnet werden — vermutlich QB 4.x (Mobilität/Gewaltprävention),
-  aktuelle MD-QPR-Richtlinie (Stand 2024/2025) prüfen. (5) Aufbewahrungsfrist der FeM-Einzeldokumentation `null` gesetzt —
-  analog Pflegedokumentation typischerweise 10 Jahre (§ 113 SGB XI / MB-RUG), aber FeM-spezifisch nicht belegt. (6) Befristung
-  richterlicher Genehmigung: max. 2 Jahre (vgl. § 329 FamFG), bei stabiler Grunderkrankung verkürzte Verlängerungsintervalle
-  — wortlautlich zu prüfen. (7) Ambulanter Geltungsbereich: bei häuslicher Pflege mit Bettgitter bei Demenzpatient:in greift
-  § 1831 BGB analog — Pflegedienst hat Hinweispflicht gegenüber Betreuung/Bevollmächtigten, darf bei fehlender Genehmigung
-  nicht mitwirken (Mitwirkungsverweigerung). (8) Sedierung als FeM: nur wenn primärer Zweck Bewegungseinschränkung — medizinisch
-  indizierte Sedierung (z.B. Schmerztherapie) fällt nicht hierunter; Off-Label-Einsatz von Neuroleptika/Benzodiazepinen zur
-  Ruhigstellung jedoch ja.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (bestanden); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (bestanden). FIX: BESTAETIGT quelle.paragraph: § 1831 Abs.
+  4 BGB ist die exakt einschlaegige Norm fuer unterbringungsaehnliche freiheitsentziehende Massnahmen
+  (mechanis FIX: BESTAETIGT/GESCHLOSSEN recherche_notiz Punkt (1): § 1832 BGB ist NICHT einschlaegig —
+  § 1832 regelt aerztliche Zwangsmassnahmen (Untersuchung/Heilbeha FIX: BESTAETIGT Reform/Fassung: § 1906
+  BGB wurde per 01.01.2023 durch die Vormundschafts- und Betreuungsrechtsreform (BGBl. 2021 I S. 882)
+  inhaltlich in §  OFFEN: Exakte Qualitaetsaspekt-/Qualitaetsbereich-Nummer fuer FeM in der neuen QPR
+  ambulant Teil 1a (gueltig 01.07.2026): Sekun OFFEN: Aufbewahrungsfrist der FeM-Einzelfall-Dokumentation
+  (nachweis.aufbewahrung_jahre = null): keine FeM-spezifische gesetzli || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Kritische Punkte: (1) §
+  1906 BGB wurde durch Vormundschafts- und Betreuungsrechtsreform per 01.01.2023 in § 1831 BGB überführt
+  — bitte aktuellen Gesetzestext gegen Modellwissen prüfen; ggf. ist § 1832 BGB für unterbringungsähnliche
+  Maßnahmen einschlägig. (2) Dies ist Strafrecht, keine OWi — Sanktion daher `ordnungswidrigkeit: false`,
+  `freiheitsstrafe_bis_jahre: 5` (StGB § 239 Abs. 1 Grundtatbestand), bei Tod/schwerer Folge bis 10 Jahre
+  (§ 239 Abs. 3/4). (3) Werdenfelser Weg (AG München seit 2007) ist Praxis-Empfehlung zur Reduktion von
+  FeM, keine Rechtsnorm — kann aber als Vorlagen-Grundlage für die milder-Mittel-Prüfung dienen. (4) MD-QPR-Aspekt-Code
+  (QB) konnte nicht zuverlässig zugeordnet werden — vermutlich QB 4.x (Mobilität/Gewaltprävention), aktuelle
+  MD-QPR-Richtlinie (Stand 2024/2025) prüfen. (5) Aufbewahrungsfrist der FeM-Einzeldokumentation `null`
+  gesetzt — analog Pflegedokumentation typischerweise 10 Jahre (§ 113 SGB XI / MB-RUG), aber FeM-spezifisch
+  nicht belegt. (6) Befristung richterlicher Genehmigung: max. 2 Jahre (vgl. § 329 FamFG), bei stabiler '
 inferenz:
 - wenn:
     branche:
@@ -108,10 +122,11 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: In stationären, teilstationären und intensivpflegerischen Settings sowie Pflege-WGs versorgen Pflegedienste
-      regelmäßig nicht-einwilligungsfähige Personen (Demenz, schwere kognitive Einschränkungen) mit potenziell freiheitsentziehenden
-      Maßnahmen (Bettgitter, Gurte, Sedierung). Eine schriftliche FeM-Verfahrensanweisung nach § 1831 BGB ist daher als Grundprozess
-      zwingend vorzuhalten; ohne diese drohen § 239 StGB (Freiheitsberaubung, bis 5 Jahre Freiheitsstrafe), Versorgungsvertragskündigung
+    begruendung: In stationären, teilstationären und intensivpflegerischen Settings sowie Pflege-WGs versorgen
+      Pflegedienste regelmäßig nicht-einwilligungsfähige Personen (Demenz, schwere kognitive Einschränkungen)
+      mit potenziell freiheitsentziehenden Maßnahmen (Bettgitter, Gurte, Sedierung). Eine schriftliche
+      FeM-Verfahrensanweisung nach § 1831 BGB ist daher als Grundprozess zwingend vorzuhalten; ohne diese
+      drohen § 239 StGB (Freiheitsberaubung, bis 5 Jahre Freiheitsstrafe), Versorgungsvertragskündigung
       und Entzug der Betriebserlaubnis.
     next_steps:
     - FeM-Verfahrensanweisung mit Werdenfelser-Weg-Logik (milderer-Mittel-Prüfung) erstellen
@@ -130,13 +145,15 @@ inferenz:
       - private-zahler
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: 'Auch ambulante Pflegedienste treffen regelmäßig auf Demenz-Patient:innen mit Bettgittern oder anderen FeM
-      in der häuslichen Versorgung. § 1831 BGB greift analog: der Pflegedienst hat Hinweispflicht gegenüber Betreuung/Bevollmächtigten
-      und darf bei fehlender richterlicher Genehmigung nicht mitwirken (Mitwirkungsverweigerung). Eine FeM-Verfahrensanweisung
-      mit Eskalations-/Hinweispflicht-Prozess ist daher de facto erforderlich; Status ''vermutlich-erforderlich'', weil nicht
-      jeder ambulante Dienst aktiv solche Fälle hat — ist aber bei der Erstaufnahme einer betroffenen Person zwingend.'
+    begruendung: 'Auch ambulante Pflegedienste treffen regelmäßig auf Demenz-Patient:innen mit Bettgittern
+      oder anderen FeM in der häuslichen Versorgung. § 1831 BGB greift analog: der Pflegedienst hat Hinweispflicht
+      gegenüber Betreuung/Bevollmächtigten und darf bei fehlender richterlicher Genehmigung nicht mitwirken
+      (Mitwirkungsverweigerung). Eine FeM-Verfahrensanweisung mit Eskalations-/Hinweispflicht-Prozess
+      ist daher de facto erforderlich; Status ''vermutlich-erforderlich'', weil nicht jeder ambulante
+      Dienst aktiv solche Fälle hat — ist aber bei der Erstaufnahme einer betroffenen Person zwingend.'
     next_steps:
-    - Verfahrensanweisung 'Umgang mit FeM in der häuslichen Versorgung' inkl. Hinweispflicht und Mitwirkungsverweigerung erstellen
+    - Verfahrensanweisung 'Umgang mit FeM in der häuslichen Versorgung' inkl. Hinweispflicht und Mitwirkungsverweigerung
+      erstellen
     - Pflegekräfte zur Erkennung von FeM (auch Sedierung/Off-Label-Neuroleptika) sensibilisieren
     - Dokumentationsvorlage für angetroffene FeM beim Erstbesuch/Re-Assessment einführen
     review_in_monaten: 12
@@ -151,10 +168,34 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Für Branchen außerhalb der pflegerischen Versorgung nicht-einwilligungsfähiger Personen (z.B. reines betreutes
-      Wohnen oder Hospiz mit anderen rechtlichen Rahmenbedingungen) ist § 1831 BGB im Pflegekontext nicht einschlägig — eine
-      eigene FeM-Verfahrensanweisung des Dienstes ist daher nicht erforderlich. Bei Anlass (z.B. Aufnahme demenzieller Klient:innen)
-      ist jedoch eine Neubewertung nötig.
+    begruendung: Für Branchen außerhalb der pflegerischen Versorgung nicht-einwilligungsfähiger Personen
+      (z.B. reines betreutes Wohnen oder Hospiz mit anderen rechtlichen Rahmenbedingungen) ist § 1831
+      BGB im Pflegekontext nicht einschlägig — eine eigene FeM-Verfahrensanweisung des Dienstes ist daher
+      nicht erforderlich. Bei Anlass (z.B. Aufnahme demenzieller Klient:innen) ist jedoch eine Neubewertung
+      nötig.
     next_steps:
     - Bei Aufnahme nicht-einwilligungsfähiger Klient:innen Pflichtstatus neu bewerten
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'BESTAETIGT quelle.paragraph: § 1831 Abs. 4 BGB ist die exakt einschlaegige Norm fuer unterbringungsaehnliche
+    freiheitsentziehende Massnahmen (mechanische Vorrichtungen wie Bettgitter/Gurte, Medikament'
+  - 'BESTAETIGT/GESCHLOSSEN recherche_notiz Punkt (1): § 1832 BGB ist NICHT einschlaegig — § 1832 regelt
+    aerztliche Zwangsmassnahmen (Untersuchung/Heilbehandlung/Eingriff gegen den natuerlichen Willen),
+    ni'
+  - 'BESTAETIGT Reform/Fassung: § 1906 BGB wurde per 01.01.2023 durch die Vormundschafts- und Betreuungsrechtsreform
+    (BGBl. 2021 I S. 882) inhaltlich in § 1831 BGB ueberfuehrt. Der alte § 1906 traegt diese'
+  - 'BESTAETIGT sanktion Grundtatbestand: StGB § 239 Abs. 1 = Freiheitsstrafe bis 5 Jahre oder Geldstrafe.
+    freiheitsstrafe_bis_jahre: 5 ist korrekt; ordnungswidrigkeit: false ist korrekt (Strafrecht, keine'
+  - 'KORREKTUR/PRAEZISIERUNG sanktion.rechtsgrundlage: Der bisherige Text ''Qualifikation Abs. 3/4 bis
+    10 Jahre'' ist unpraezise. Korrekt: Abs. 3 = 1 bis 10 Jahre (Dauer > 1 Woche ODER schwere Gesundheitssch'
+  - 'BESTAETIGT § 329 FamFG (recherche_notiz Punkt 6): Genehmigung der Unterbringung/unterbringungsaehnlichen
+    Massnahme endet spaetestens nach 1 Jahr, bei offensichtlich langer Beduerftigkeit spaetestens n'

@@ -11,9 +11,11 @@ quelle:
   gesetz: Arbeitsstättenverordnung (ArbStättV) i.V.m. ASR A2.2 'Maßnahmen gegen Brände'
   paragraph: § 3a ArbStättV; ASR A2.2 Punkt 7
   link: https://www.gesetze-im-internet.de/arbst_ttv_2004/__3a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: ArbStättV § 3a Abs. 1 (Vermutungswirkung ASR); ArbStättV § 4 Abs. 4 (Instandhaltung); ASR A2.2 Punkte
-    6 und 7 (Brandschutzhelfer, Feuerlöscher)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: ArbStättV § 3a Abs. 1 (Vermutungswirkung ASR); ArbStättV § 4 Abs. 4 (Instandhaltung);
+    ASR A2.2 Punkte 6 und 7 (Brandschutzhelfer, Feuerlöscher)
+  fassung: 'ArbStättV i.d.F. der Bekanntmachung vom 03.12.2004, zuletzt geänd.; ASR A2.2 (Ausgabe Mai
+    2018, GMBl-Bekanntmachung des '
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,12 +32,13 @@ geltungsbereich:
     min_beschaeftigte: 1
 pflicht:
   art: konzept
-  beschreibung: 'Der Arbeitgeber muss am Bürostandort eine Brandschutzorganisation einrichten: (1) ausreichende Anzahl an
-    Beschäftigten zu Brandschutzhelfern ausbilden lassen — bei normaler Brandgefährdung gilt nach ASR A2.2 ein Anteil von
-    in der Regel 5 % der Beschäftigten als ausreichend (mind. jedoch eine Person, plus Abwesenheits-Vertretung). (2) Geeignete
-    Feuerlöscher in ausreichender Zahl und Art bereitstellen, sichtbar kennzeichnen und sachkundig instand halten (in der
-    Praxis Prüfung alle 2 Jahre nach DIN 14406-4 bzw. Herstellerangabe). (3) Flucht- und Rettungswege freihalten, kennzeichnen;
-    einen Flucht- und Rettungsplan nach ASR A1.3 erstellen und aushängen, wenn Lage, Ausdehnung oder Art der Nutzung der Arbeitsstätte
+  beschreibung: 'Der Arbeitgeber muss am Bürostandort eine Brandschutzorganisation einrichten: (1) ausreichende
+    Anzahl an Beschäftigten zu Brandschutzhelfern ausbilden lassen — bei normaler Brandgefährdung gilt
+    nach ASR A2.2 ein Anteil von in der Regel 5 % der Beschäftigten als ausreichend (mind. jedoch eine
+    Person, plus Abwesenheits-Vertretung). (2) Geeignete Feuerlöscher in ausreichender Zahl und Art bereitstellen,
+    sichtbar kennzeichnen und sachkundig instand halten (in der Praxis Prüfung alle 2 Jahre nach DIN 14406-4
+    bzw. Herstellerangabe). (3) Flucht- und Rettungswege freihalten, kennzeichnen; einen Flucht- und Rettungsplan
+    nach ASR A1.3 erstellen und aushängen, wenn Lage, Ausdehnung oder Art der Nutzung der Arbeitsstätte
     dies erfordern. Die konkrete Ausgestaltung basiert auf der Gefährdungsbeurteilung nach § 5 ArbSchG.'
   verantwortlich:
   - inhaber
@@ -60,22 +63,36 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Hinweis (ArbStättV §3a + ASR A2.2)
   bearbeiter: claude-opus-4-7 (qm-research-agent, ohne Live-Web-Tools)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Konkret zu prüfen: (a) ASR-A2.2-Fundstelle für 5-%-Regel (Punkt 7.2?), (b) aktuelle Bußgeldobergrenze § 25 ArbSchG (25k
-  oder 30k EUR), (c) Prüfintervall Feuerlöscher in aktueller DIN 14406-4, (d) Wortlaut „Flucht- und Rettungsplan erforderlich"
-  in ASR A1.3 Punkt 9. Empfehlung: in nächster Welle in 3 atomare Pflichten splitten (Brandschutzhelfer-Ausbildung / Feuerlöscher-Instandhaltung
-  / Flucht- und Rettungsplan). Pflicht greift nur am Bürostandort als Arbeitsstätte — Patient:innen-Wohnungen sind keine Arbeitsstätte
-  i.S.d. ArbStättV. Brandschutzbeauftragter (anders als Brandschutzhelfer) ist im reinen Bürobetrieb i.d.R. nicht erforderlich;
-  ggf. Landesbauordnung prüfen. Frequenz „jaehrlich" wurde gewählt, weil die jährliche Unterweisung der Beschäftigten zum
-  Brandschutz / Verhalten im Brandfall (§ 12 ArbSchG, DGUV V1) faktisch jährlich erfolgen muss und das Konzept jährlich auf
-  Aktualität zu prüfen ist; die Wiederholungsausbildung der Brandschutzhelfer selbst ist nicht starr fixiert (DGUV Information
-  205-023 empfiehlt 3–5 Jahre).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''ASR A2.2 Punkt 7''
+  ist zu grob/teils falsch. Korrekt: Feuerlöscher-Ausstattung = ASR A2.2 PUNKT 5 (''Ausstattung für alle
+  Arbeitsstät FIX: fundstelle_in_quelle: Instandhaltung der Feuerlösch-/Brandmeldeeinrichtungen steht
+  in § 4 ABS. 3 ArbStättV (Sicherheitseinrichtungen instand halten +  FIX: fundstelle_in_quelle: ''ASR
+  A2.2 Punkte 6 und 7 (Brandschutzhelfer, Feuerlöscher)'' falsch zugeordnet — richtig: Feuerlöscher =
+  Punkt 5, Brandschutzhelf OFFEN: DIN 14406-4 Prüfintervall Feuerlöscher (im YAML ''alle 2 Jahre''): nicht
+  gegen DIN-Primärtext re-verifiziert (DIN ist kost OFFEN: ASR A1.3 ''Flucht- und Rettungsplan'' Punkt-9-Wortlaut
+  nicht final am ASR-A1.3-Primärtext geprüft (hier nur § 4 Abs. 4 Arb || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Konkret zu prüfen: (a)
+  ASR-A2.2-Fundstelle für 5-%-Regel (Punkt 7.2?), (b) aktuelle Bußgeldobergrenze § 25 ArbSchG (25k oder
+  30k EUR), (c) Prüfintervall Feuerlöscher in aktueller DIN 14406-4, (d) Wortlaut „Flucht- und Rettungsplan
+  erforderlich" in ASR A1.3 Punkt 9. Empfehlung: in nächster Welle in 3 atomare Pflichten splitten (Brandschutzhelfer-Ausbildung
+  / Feuerlöscher-Instandhaltung / Flucht- und Rettungsplan). Pflicht greift nur am Bürostandort als Arbeitsstätte
+  — Patient:innen-Wohnungen sind keine Arbeitsstätte i.S.d. ArbStättV. Brandschutzbeauftragter (anders
+  als Brandschutzhelfer) ist im reinen Bürobetrieb i.d.R. nicht erforderlich; ggf. Landesbauordnung prüfen.
+  Frequenz „jaehrlich" wurde gewählt, weil die jährliche Unterweisung der Beschäftigten zum Brandschutz
+  / Verhalten im Brandfall (§ 12 ArbSchG, DGUV V1) faktisch jährlich erfolgen muss und das Konzept jährlich
+  auf Aktualität zu prüfen ist; die Wiederholungsausbildung der Brandschutzhelfer selbst ist nicht starr
+  fixiert (DGUV Information 205-023 empfiehlt 3–5 Jahre).'
 inferenz:
 - wenn:
     org.eigene_geschaeftsraeume: true
@@ -92,9 +109,9 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald am eigenen Bürostandort mindestens eine beschäftigte Person tätig ist, ist die Brandschutzorganisation
-      nach ArbStättV § 3a i.V.m. ASR A2.2 zwingend einzurichten (Brandschutzhelfer ~5 % der Beschäftigten, mind. 1 Person;
-      Feuerlöscher; Flucht- und Rettungswege/-plan).
+    begruendung: Sobald am eigenen Bürostandort mindestens eine beschäftigte Person tätig ist, ist die
+      Brandschutzorganisation nach ArbStättV § 3a i.V.m. ASR A2.2 zwingend einzurichten (Brandschutzhelfer
+      ~5 % der Beschäftigten, mind. 1 Person; Feuerlöscher; Flucht- und Rettungswege/-plan).
     next_steps:
     - Gefährdungsbeurteilung nach ArbSchG § 5 als Grundlage prüfen/erstellen
     - Mind. 1 Brandschutzhelfer:in ausbilden lassen (Ziel ~5 % der Beschäftigten)
@@ -106,9 +123,9 @@ inferenz:
     org.eigene_geschaeftsraeume: false
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne eigenen Bürostandort/Stützpunkt existiert keine Arbeitsstätte i.S.d. ArbStättV, an der eine Brandschutzorganisation
-      nach § 3a / ASR A2.2 einzurichten wäre. Patient:innen-Wohnungen sind keine Arbeitsstätte des Pflegedienstes. Bei künftigem
-      Bezug eigener Räume neu bewerten.
+    begruendung: Ohne eigenen Bürostandort/Stützpunkt existiert keine Arbeitsstätte i.S.d. ArbStättV,
+      an der eine Brandschutzorganisation nach § 3a / ASR A2.2 einzurichten wäre. Patient:innen-Wohnungen
+      sind keine Arbeitsstätte des Pflegedienstes. Bei künftigem Bezug eigener Räume neu bewerten.
     next_steps:
     - Bei Anmietung eigener Geschäftsräume Pflicht erneut prüfen
     review_in_monaten: 24
@@ -120,10 +137,33 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Bürostandort vorhanden und mindestens 1 Brandschutzhelfer:in ist bereits ausgebildet — die Pflicht greift
-      weiterhin (Konzept, Feuerlöscher, Flucht-/Rettungsplan, jährliche Unterweisung). Quote ~5 % der Beschäftigten und Vertretung
-      bei Abwesenheit ist zu verifizieren.
+    begruendung: Bürostandort vorhanden und mindestens 1 Brandschutzhelfer:in ist bereits ausgebildet
+      — die Pflicht greift weiterhin (Konzept, Feuerlöscher, Flucht-/Rettungsplan, jährliche Unterweisung).
+      Quote ~5 % der Beschäftigten und Vertretung bei Abwesenheit ist zu verifizieren.
     next_steps:
     - Prüfen, ob Anzahl Brandschutzhelfer ~5 % der Beschäftigten + Vertretung abdeckt
     - Prüfintervalle Feuerlöscher und Aktualität Flucht-/Rettungsplan kontrollieren
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: ''ASR A2.2 Punkt 7'' ist zu grob/teils falsch. Korrekt: Feuerlöscher-Ausstattung
+    = ASR A2.2 PUNKT 5 (''Ausstattung für alle Arbeitsstätten''), Brandschutzhelfer + 5-%-Regel = PUNKT
+    7.3(2'
+  - 'fundstelle_in_quelle: Instandhaltung der Feuerlösch-/Brandmeldeeinrichtungen steht in § 4 ABS. 3
+    ArbStättV (Sicherheitseinrichtungen instand halten + Funktionsprüfung), NICHT in § 4 Abs. 4. § 4 Abs.
+    4'
+  - 'fundstelle_in_quelle: ''ASR A2.2 Punkte 6 und 7 (Brandschutzhelfer, Feuerlöscher)'' falsch zugeordnet
+    — richtig: Feuerlöscher = Punkt 5, Brandschutzhelfer = Punkt 7.3, Punkt 6 = erhöhte Brandgefährdung '
+  - 'sanktion.rechtsgrundlage: ''§ 9 ArbStättV i.V.m. § 25 ArbSchG (Bußgeldhöhe ... verifizieren)'' präzisieren
+    zu ''§ 9 Abs. 1 ArbStättV i.V.m. § 25 Abs. 1 Nr. 1 u. Abs. 2 ArbSchG''. Die offene Frage 25k vs 3'
+  - 'sanktion.geldbusse_bis_eur: von null auf 5000 setzen (§ 25 Abs. 2 ArbSchG für § 25 Abs. 1 Nr. 1 Tatbestände).'
+  - 'sanktion: Straftat-Eskalation ergänzen — § 9 Abs. 2 ArbStättV i.V.m. § 26 Nr. 2 ArbSchG bei vorsätzlicher
+    Gefährdung von Leben/Gesundheit (freiheitsstrafe_bis_jahre: 1).'

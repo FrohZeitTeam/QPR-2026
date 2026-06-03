@@ -10,8 +10,10 @@ quelle:
   gesetz: Mutterschutzgesetz (MuSchG)
   paragraph: § 27
   link: https://www.gesetze-im-internet.de/muschg_2018/__27.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 27 Abs. 1 MuSchG — Mitteilungspflicht des Arbeitgebers
+  fassung: MuSchG i.d.F. der Bekanntmachung 2018 (MuSchG 2018, gesetze-im-internet "muschg_2018"); § 27
+    und § 32 in der am 2026-06-
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,11 +28,11 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: meldung
-  beschreibung: 'Sobald der Pflegedienst von der Schwangerschaft einer Beschäftigten Kenntnis erhält, muss die Inhaberin/der
-    Inhaber dies unverzüglich der je nach Bundesland zuständigen Aufsichtsbehörde (Gewerbeaufsicht, Amt für Arbeitsschutz,
-    Bezirksregierung o.ä.) mitteilen. Inhalt: Name, Tätigkeit, voraussichtlicher Entbindungstermin, Arbeitszeitlage. Wird
-    in der Praxis oft vergessen, weil viele Inhaber:innen die Mitteilung an die Krankenkasse für ausreichend halten — ist
-    sie nicht.'
+  beschreibung: 'Sobald der Pflegedienst von der Schwangerschaft einer Beschäftigten Kenntnis erhält,
+    muss die Inhaberin/der Inhaber dies unverzüglich der je nach Bundesland zuständigen Aufsichtsbehörde
+    (Gewerbeaufsicht, Amt für Arbeitsschutz, Bezirksregierung o.ä.) mitteilen. Inhalt: Name, Tätigkeit,
+    voraussichtlicher Entbindungstermin, Arbeitszeitlage. Wird in der Praxis oft vergessen, weil viele
+    Inhaber:innen die Mitteilung an die Krankenkasse für ausreichend halten — ist sie nicht.'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
@@ -49,16 +51,29 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Hinweis MuSchG §27
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Insbesondere: (1) exakter Wortlaut § 27 Abs. 1 MuSchG, (2) Bußgeld-Höchstgrenze in § 32 MuSchG (Memory: 5.000 EUR — unverifiziert),
-  (3) zuständige Aufsichtsbehörde ist landesrechtlich unterschiedlich — im Produkt-UI als Bundesland-Mapping abbilden. Geldbuße
-  konservativ eingetragen, vor Freigabe gegen Gesetzestext prüfen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
+  (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de + dejure.org). FIX: sanktion.rechtsgrundlage:
+  ''MuSchG § 32 Abs. 2 (Bußgeldvorschriften) — Höchstbetrag vor Atlas-Reife verifizieren'' -> ''§ 32 Abs.
+  1 Nr. 11 i.V.m. § 32 Ab FIX: sanktion.geldbusse_bis_eur: 5000 BESTÄTIGT. § 27-Verstöße (§ 32 Abs.1 Nr.11–15)
+  fallen in die 5.000-EUR-Stufe; 30.000 EUR gilt nur für Nr. 1–5, 8, 16, OFFEN: nachweis.aufbewahrung_jahre
+  ist null: § 27 Abs. 5 MuSchG schreibt eine Aufbewahrung der Unterlagen ''mindestens bis zum A OFFEN:
+  Genaues Bundesland->Aufsichtsbehörde-Mapping nicht abschließend recherchiert (16 Länder); nur Stichproben
+  (NRW, Niedersa || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. Insbesondere: (1) exakter Wortlaut § 27 Abs. 1 MuSchG, (2) Bußgeld-Höchstgrenze
+  in § 32 MuSchG (Memory: 5.000 EUR — unverifiziert), (3) zuständige Aufsichtsbehörde ist landesrechtlich
+  unterschiedlich — im Produkt-UI als Bundesland-Mapping abbilden. Geldbuße konservativ eingetragen, vor
+  Freigabe gegen Gesetzestext prüfen.'
 inferenz:
 - wenn:
     org.schwangere_beschaeftigte: true
@@ -73,12 +88,12 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Sobald eine schwangere Beschäftigte im Betrieb bekannt ist, greift § 27 Abs. 1 MuSchG: der Arbeitgeber muss
-      unverzüglich Mitteilung an die zuständige Aufsichtsbehörde machen. Die Pflicht trifft alle Pflege-Settings unabhängig
-      von Rechtsform oder Größe.'
+    begruendung: 'Sobald eine schwangere Beschäftigte im Betrieb bekannt ist, greift § 27 Abs. 1 MuSchG:
+      der Arbeitgeber muss unverzüglich Mitteilung an die zuständige Aufsichtsbehörde machen. Die Pflicht
+      trifft alle Pflege-Settings unabhängig von Rechtsform oder Größe.'
     next_steps:
-    - Mitteilungs-Formular des zuständigen Landes-Amts (Gewerbeaufsicht/Amt für Arbeitsschutz/Bezirksregierung) heraussuchen
-      — variiert je Bundesland
+    - Mitteilungs-Formular des zuständigen Landes-Amts (Gewerbeaufsicht/Amt für Arbeitsschutz/Bezirksregierung)
+      heraussuchen — variiert je Bundesland
     - Mitteilung mit Name, Tätigkeit, voraussichtlicher Entbindungstermin und Arbeitszeitlage absenden
     - Kopie der Mitteilung als Nachweis in Personalakte ablegen
     - Parallel MuSchG-Gefährdungsbeurteilung anstoßen (separate Pflicht)
@@ -89,9 +104,9 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Aktuell keine schwangere Beschäftigte gemeldet — die Mitteilungspflicht nach § 27 MuSchG entsteht erst bei
-      Kenntnis einer Schwangerschaft. Da Beschäftigte vorhanden sind, kann der Anlass jederzeit eintreten; Prozess muss aber
-      nicht heute ausgelöst werden.
+    begruendung: Aktuell keine schwangere Beschäftigte gemeldet — die Mitteilungspflicht nach § 27 MuSchG
+      entsteht erst bei Kenntnis einer Schwangerschaft. Da Beschäftigte vorhanden sind, kann der Anlass
+      jederzeit eintreten; Prozess muss aber nicht heute ausgelöst werden.
     next_steps:
     - 'Internen Prozess etablieren: PDL/HR meldet Schwangerschaft sofort an Inhaber:in'
     - Vorlage für Mitteilung an Aufsichtsbehörde bereithalten (Bundesland-spezifisch)
@@ -102,8 +117,33 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine Arbeitnehmerinnen, für die § 27 MuSchG greifen könnte.
-      Sobald die erste Mitarbeiterin eingestellt wird, kann die Mitteilungspflicht anlassbezogen entstehen.
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine Arbeitnehmerinnen, für die § 27 MuSchG
+      greifen könnte. Sobald die erste Mitarbeiterin eingestellt wird, kann die Mitteilungspflicht anlassbezogen
+      entstehen.
     next_steps:
     - Bei erster Einstellung weiblicher Beschäftigter Pflicht-Status neu prüfen
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de
+    + dejure.org).'
+  - 'sanktion.rechtsgrundlage: ''MuSchG § 32 Abs. 2 (Bußgeldvorschriften) — Höchstbetrag vor Atlas-Reife
+    verifizieren'' -> ''§ 32 Abs. 1 Nr. 11 i.V.m. § 32 Abs. 2 MuSchG''. Der Tatbestand (unterlassene/falsche'
+  - 'sanktion.geldbusse_bis_eur: 5000 BESTÄTIGT. § 27-Verstöße (§ 32 Abs.1 Nr.11–15) fallen in die 5.000-EUR-Stufe;
+    30.000 EUR gilt nur für Nr. 1–5, 8, 16, 17 (Quelle: dejure.org/§32, gesetze-im-internet/§'
+  - 'quelle.fundstelle_in_quelle: ''§ 27 Abs. 1 MuSchG — Mitteilungspflicht des Arbeitgebers'' -> präzisieren
+    auf ''§ 27 Abs. 1 Satz 1 MuSchG — Pflicht zur unverzüglichen Benachrichtigung der Aufsichtsbehörde'
+  - 'Hinweis (kein Fehler): amtlicher Titel von § 27 lautet ''Mitteilungs- und Aufbewahrungspflichten
+    des Arbeitgebers, Offenbarungsverbot der mit der Überwachung beauftragten Personen''. Der YAML-Titel
+    ''Mit'
+  - 'Inhalt der Mitteilung BESTÄTIGT: Benachrichtigung der Aufsichtsbehörde unverzüglich nach Kenntnis
+    von Schwangerschaft/Stillzeit; Pflicht besteht auch ohne Einwilligung der Frau; ferner ausgelöst bei
+    b'

@@ -11,9 +11,11 @@ quelle:
   gesetz: Mutterschutzgesetz (MuSchG)
   paragraph: § 10
   link: https://www.gesetze-im-internet.de/muschg_2018/__10.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 10 Abs. 1 MuSchG — Beurteilung der Arbeitsbedingungen hinsichtlich Gefährdungen für schwangere oder
-    stillende Frauen, anlassunabhängig für jede Tätigkeit
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 10 Abs. 1 MuSchG — Beurteilung der Arbeitsbedingungen hinsichtlich Gefährdungen
+    für schwangere oder stillende Frauen, anlassunabhängig für jede Tätigkeit
+  fassung: MuSchG 2018 (Neufassung des Mutterschutzrechts, in Kraft seit 01.01.2018); § 10, § 14, § 27,
+    § 32 zum Abrufdatum unverän
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,20 +29,21 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: 'Der Arbeitgeber muss für JEDEN Arbeitsplatz und JEDE Tätigkeit, an dem bzw. bei der eine Frau (auch potentiell)
-    beschäftigt sein kann, vorab beurteilen, welche Gefährdungen für eine schwangere oder stillende Frau und ihr Kind bestehen.
-    Diese Mutterschutz-Gefährdungsbeurteilung ist anlassunabhängig — sie muss VORHANDEN sein, bevor überhaupt eine Schwangerschaft
-    gemeldet wird. In Pflegediensten (überwiegend weibliche Belegschaft) gilt das faktisch flächendeckend für alle Arbeitsplätze.
-    Typisch zu prüfen: schweres Heben/Umlagern, Infektionsrisiken, Umgang mit Desinfektionsmitteln/Zytostatika, Schicht-,
-    Nacht- und Sonntagsarbeit, Alleinarbeit, psychische Belastung. Das Ergebnis ist zu dokumentieren; Beschäftigte sind über
-    das Ergebnis und ggf. erforderliche Maßnahmen zu informieren (§ 14 MuSchG).'
+  beschreibung: 'Der Arbeitgeber muss für JEDEN Arbeitsplatz und JEDE Tätigkeit, an dem bzw. bei der eine
+    Frau (auch potentiell) beschäftigt sein kann, vorab beurteilen, welche Gefährdungen für eine schwangere
+    oder stillende Frau und ihr Kind bestehen. Diese Mutterschutz-Gefährdungsbeurteilung ist anlassunabhängig
+    — sie muss VORHANDEN sein, bevor überhaupt eine Schwangerschaft gemeldet wird. In Pflegediensten (überwiegend
+    weibliche Belegschaft) gilt das faktisch flächendeckend für alle Arbeitsplätze. Typisch zu prüfen:
+    schweres Heben/Umlagern, Infektionsrisiken, Umgang mit Desinfektionsmitteln/Zytostatika, Schicht-,
+    Nacht- und Sonntagsarbeit, Alleinarbeit, psychische Belastung. Das Ergebnis ist zu dokumentieren;
+    Beschäftigte sind über das Ergebnis und ggf. erforderliche Maßnahmen zu informieren (§ 14 MuSchG).'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme der Tätigkeit am jeweiligen Arbeitsplatz; Aktualisierung bei jeder wesentlichen Änderung
-    der Arbeitsbedingungen, der eingesetzten Stoffe oder der Tätigkeit
+  erste_faelligkeit: vor Aufnahme der Tätigkeit am jeweiligen Arbeitsplatz; Aktualisierung bei jeder wesentlichen
+    Änderung der Arbeitsbedingungen, der eingesetzten Stoffe oder der Tätigkeit
   nachweis:
     typ: gefaehrdungsbeurteilung-mutterschutz
     format: pdf
@@ -49,7 +52,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 32 MuSchG (Bußgeldvorschriften) — exakter Bußgeldrahmen für Verstoß gegen § 10 menschlich zu verifizieren
+  rechtsgrundlage: § 32 MuSchG (Bußgeldvorschriften) — exakter Bußgeldrahmen für Verstoß gegen § 10 menschlich
+    zu verifizieren
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -62,15 +66,28 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: exakte Bußgeldhöhe aus § 32 MuSchG, Aufbewahrungsfrist der GBU-Doku, ggf. Aufsplittung in separate Pflichten
-  für (a) Mitteilung an Beschäftigte nach § 14 und (b) anlassbezogene Schutzmaßnahmen nach § 10 Abs. 2 i.V.m. §§ 11-13. Verhältnis
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCH bzw.
+  unpräzise. YAML nennt nur generisch ''§ 32 MuSchG'' und flaggt den Rahmen als unverifiziert. KORREKT:
+  § 32 Abs. 1  FIX: sanktion.geldbusse_bis_eur: von null auf 5000 korrigieren. § 32 Abs. 2 MuSchG: Geldbuße
+  bis 30.000 EUR NUR für Nrn. 1-5, 8, 16, 17; ''in den übrigen Fä FIX: nachweis.aufbewahrung_jahre: von
+  null auf 2 korrigieren. Primärquelle § 27 Abs. 5 MuSchG: Unterlagen nach § 27 Abs. 3 (u.a. ''Ergebnis
+  der Beurteilung  OFFEN: frequenz=''anlassbezogen'' im YAML ist konzeptionell streitbar: § 10 Abs. 1
+  GBU ist gerade ANLASSUNABHÄNGIG (Grund-GBU für OFFEN: Mögliche Aufsplittung in Teilpflichten (a) GBU
+  § 10 Abs. 1, (b) Information § 14 Abs. 2, (c) konkrete Schutzmaßnahmen §  || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: exakte Bußgeldhöhe
+  aus § 32 MuSchG, Aufbewahrungsfrist der GBU-Doku, ggf. Aufsplittung in separate Pflichten für (a) Mitteilung
+  an Beschäftigte nach § 14 und (b) anlassbezogene Schutzmaßnahmen nach § 10 Abs. 2 i.V.m. §§ 11-13. Verhältnis
   zur allgemeinen GBU nach § 5 ArbSchG (Integration moeglich) im Notebook erlaeutert.'
 inferenz:
 - wenn:
@@ -78,9 +95,9 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-selbststaendige Pflegekraft ohne Beschaeftigte: § 10 MuSchG setzt voraus, dass eine Frau beschaeftigt
-      werden koennte. Ohne MA keine MuSchG-GBU noetig — sobald die erste Person (auch maennlich, da Stellen-faehig fuer Frauen)
-      eingestellt wird, wird sie erforderlich.'
+    begruendung: 'Solo-selbststaendige Pflegekraft ohne Beschaeftigte: § 10 MuSchG setzt voraus, dass
+      eine Frau beschaeftigt werden koennte. Ohne MA keine MuSchG-GBU noetig — sobald die erste Person
+      (auch maennlich, da Stellen-faehig fuer Frauen) eingestellt wird, wird sie erforderlich.'
     next_steps:
     - Bei erster Einstellung Pflicht reaktivieren
     - Beim Wechsel zu Arbeitgeberstatus Mutterschutz-GBU erstellen
@@ -98,14 +115,39 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: '§ 10 MuSchG ist anlassunabhaengig: Sobald mindestens 1 Beschaeftigte:r vorliegt und die Branche Pflege ist
-      (ueberwiegend weibliche Belegschaft, typische Gefaehrdungen wie Heben/Umlagern, Infektionen, Schicht-/Nachtarbeit, Desinfektionsmittel),
-      muss fuer JEDEN Arbeitsplatz vorab eine Mutterschutz-GBU vorliegen — unabhaengig davon, ob aktuell jemand schwanger
-      ist.'
+    begruendung: '§ 10 MuSchG ist anlassunabhaengig: Sobald mindestens 1 Beschaeftigte:r vorliegt und
+      die Branche Pflege ist (ueberwiegend weibliche Belegschaft, typische Gefaehrdungen wie Heben/Umlagern,
+      Infektionen, Schicht-/Nachtarbeit, Desinfektionsmittel), muss fuer JEDEN Arbeitsplatz vorab eine
+      Mutterschutz-GBU vorliegen — unabhaengig davon, ob aktuell jemand schwanger ist.'
     next_steps:
     - Arbeitsplatz-Inventar erstellen
-    - Mutterschutz-spezifische Gefaehrdungen je Taetigkeit beurteilen (Heben, Infektion, Schicht, Alleinarbeit, Desinfektionsmittel)
+    - Mutterschutz-spezifische Gefaehrdungen je Taetigkeit beurteilen (Heben, Infektion, Schicht, Alleinarbeit,
+      Desinfektionsmittel)
     - Ergebnis dokumentieren (PDF)
     - Beschaeftigte nach § 14 MuSchG informieren
     - Integration in allgemeine GBU (§ 5 ArbSchG) pruefen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage: FALSCH bzw. unpräzise. YAML nennt nur generisch ''§ 32 MuSchG'' und flaggt
+    den Rahmen als unverifiziert. KORREKT: § 32 Abs. 1 Nr. 6 MuSchG erfasst den Verstoß gegen § 10 Abs.
+    1'
+  - 'sanktion.geldbusse_bis_eur: von null auf 5000 korrigieren. § 32 Abs. 2 MuSchG: Geldbuße bis 30.000
+    EUR NUR für Nrn. 1-5, 8, 16, 17; ''in den übrigen Fällen'' (dazu zählt Nr. 6 = § 10-GBU) bis 5.000
+    EUR.'
+  - 'nachweis.aufbewahrung_jahre: von null auf 2 korrigieren. Primärquelle § 27 Abs. 5 MuSchG: Unterlagen
+    nach § 27 Abs. 3 (u.a. ''Ergebnis der Beurteilung der Arbeitsbedingungen nach § 10'') sind mindestens'
+  - 'quelle.fundstelle_in_quelle: präzisieren. Die amtliche Überschrift von § 10 lautet vollständig ''Beurteilung
+    der Arbeitsbedingungen; Schutzmaßnahmen'' (nicht nur ''Beurteilung der Arbeitsbedingungen''). A'
+  - 'pflicht.beschreibung / nachweis: Dokumentationspflicht stützt sich nicht nur auf § 10, sondern primär
+    auf § 14 Abs. 1 MuSchG (''Dokumentation'') — Information der Beschäftigten = § 14 Abs. 2 MuSchG. YAM'
+  - 'quelle.gesetz: Fassungsbezeichnung ergänzen — ''MuSchG i.d.F. vom 23.05.2017 (BGBl. I S. 1228), in
+    Kraft seit 01.01.2018'' statt nur ''Mutterschutzgesetz (MuSchG)''.'

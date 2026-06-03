@@ -1,0 +1,54 @@
+id: mdqpr-arbschg-3-psa-kostenfrei-fuer-beschaeftigte-grundpflicht-des
+titel: PSA kostenfrei für Beschäftigte — Grundpflicht des Arbeitgebers
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Arbeitsschutzgesetz (ArbSchG)
+  paragraph: § 3 Abs. 3
+  link: https://www.gesetze-im-internet.de/arbschg/__3.html
+  abgerufen: '2026-06-03'
+  fassung: geltende Fassung (gesetze-im-internet, Abruf 03.06.2026); § 3 ('Grundpflichten des Arbeitgebers')
+    hat genau 3 Absätze, d
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Verbatim § 3 Abs. 3 ArbSchG: ''Kosten für Maßnahmen nach diesem Gesetz darf der Arbeitgeber
+    nicht den Beschäftigten auferlegen.'' D. h. Desinfektionsmittel und PSA sind den Mitarbeitern unentgeltlich
+    bereitzustellen — Verfügbarkeit darf nicht von einer Eigenbeschaffung der Mitarbeiter abhängen.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb5.2.3
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb5.2.3) | Erfüllung: Nachweisbar,
+  dass der Dienst (nicht die Mitarbeiter) die Hygienemittel/PSA stellt; keine ''mitbringen''-Praxis.'

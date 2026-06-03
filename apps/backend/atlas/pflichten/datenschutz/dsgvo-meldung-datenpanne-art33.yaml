@@ -11,8 +11,10 @@ quelle:
   gesetz: Datenschutz-Grundverordnung (DSGVO) — Verordnung (EU) 2016/679
   paragraph: Art. 33
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: Kapitel IV Abschnitt 2, Art. 33 Abs. 1-5
+  fassung: DSGVO i.d.F. Verordnung (EU) 2016/679 vom 27.04.2016, anwendbar seit 25.05.2018 — Art. 33 seit
+    Inkrafttreten unverändert
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,15 +30,17 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: meldung
-  beschreibung: 'Jeder Pflegedienst muss eine Verletzung des Schutzes personenbezogener Daten (z.B. verlorenes oder gestohlenes
-    Pflegetablet/Smartphone, gestohlene Pflegedoku-Mappe aus dem Auto, Fehlversand von Pflegeberichten, Hackerangriff auf
-    die Pflegesoftware) unverzüglich und möglichst innerhalb von 72 Stunden, nachdem sie bekannt wurde, an die zuständige
-    Landes-Datenschutzaufsicht melden — es sei denn, die Verletzung führt voraussichtlich nicht zu einem Risiko für die Rechte
-    und Freiheiten der Betroffenen. Bei Gesundheits- und Pflegedaten ist ein Risiko fast immer gegeben. Die Meldung muss Art
-    und Umfang des Vorfalls, betroffene Personenkategorien, voraussichtliche Folgen und ergriffene Gegenmaßnahmen enthalten.
-    Verspätete Meldungen sind möglich, müssen aber begründet werden. Zusätzlich müssen ALLE Datenschutzverletzungen — auch
-    nicht meldepflichtige — intern dokumentiert werden (Vorfall-Register, Art. 33 Abs. 5). Pflicht setzt einen vorbereiteten
-    Notfallprozess voraus: Erkennen → Sofort-Eindämmung → Bewertung Risiko → Meldung → Dokumentation.'
+  beschreibung: 'Jeder Pflegedienst muss eine Verletzung des Schutzes personenbezogener Daten (z.B. verlorenes
+    oder gestohlenes Pflegetablet/Smartphone, gestohlene Pflegedoku-Mappe aus dem Auto, Fehlversand von
+    Pflegeberichten, Hackerangriff auf die Pflegesoftware) unverzüglich und möglichst innerhalb von 72
+    Stunden, nachdem sie bekannt wurde, an die zuständige Landes-Datenschutzaufsicht melden — es sei denn,
+    die Verletzung führt voraussichtlich nicht zu einem Risiko für die Rechte und Freiheiten der Betroffenen.
+    Bei Gesundheits- und Pflegedaten ist ein Risiko fast immer gegeben. Die Meldung muss Art und Umfang
+    des Vorfalls, betroffene Personenkategorien, voraussichtliche Folgen und ergriffene Gegenmaßnahmen
+    enthalten. Verspätete Meldungen sind möglich, müssen aber begründet werden. Zusätzlich müssen ALLE
+    Datenschutzverletzungen — auch nicht meldepflichtige — intern dokumentiert werden (Vorfall-Register,
+    Art. 33 Abs. 5). Pflicht setzt einen vorbereiteten Notfallprozess voraus: Erkennen → Sofort-Eindämmung
+    → Bewertung Risiko → Meldung → Dokumentation.'
   verantwortlich:
   - inhaber
   - datenschutzbeauftragte
@@ -51,8 +55,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 10000000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a (bis 10 Mio. EUR oder 2 % des weltweiten Jahresumsatzes, je nachdem welcher
-    Betrag höher ist)
+  rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a (bis 10 Mio. EUR oder 2 % des weltweiten Jahresumsatzes,
+    je nachdem welcher Betrag höher ist)
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -66,32 +70,47 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — DSGVO Art. 33 Meldepflicht 72h inkl. Notfallprozess
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) Wortlaut Art. 33 Abs. 1 (72h ab Kenntnis) verifizieren; (2) Bußgeldrahmen 10 Mio EUR / 2 % aus Art. 83
-  Abs. 4 lit. a verifizieren — nicht mit Art. 83 Abs. 5 (20 Mio / 4 %) verwechseln; (3) Aufbewahrungsfrist für internes Vorfall-Register
-  in DSGVO nicht explizit, deshalb null gelassen; (4) Separate YAML für Art. 34 (Benachrichtigung Betroffene bei hohem Risiko)
-  noch anlegen — gehört nicht in diese Pflicht; (5) abhaengigkeiten.setzt_voraus könnte später auf VVT (Art. 30) und DSB-Bestellung
-  (Art. 37) verweisen, sobald diese Pflichten im Atlas existieren — bewusst leer statt Phantom-IDs; (6) Bei Vorfall durch
-  Auftragsverarbeiter greift Art. 33 Abs. 2 (AV muss Verantwortlichen unverzüglich informieren) — separate Pflicht/Vertragsklausel
-  modellieren.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (bestanden); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (bestanden). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
+  (echtes Re-Verifizierungsdatum gegen Live-Primärquelle) FIX: quelle.link: EUR-Lex-CELEX-Link bleibt
+  fachlich gueltig, aber zur direkten §-Verifikation Primaer-Volltext-Anker ergaenzen/ersetzen durch https://dsgv
+  FIX: recherche_notiz: offene Verifikations-Punkte (1) Wortlaut Art. 33 Abs. 1 72h und (2) Bußgeldrahmen
+  10 Mio/2 % aus Art. 83 Abs. 4 lit. a sind nun gegen OFFEN: Separate YAML fuer Art. 34 DSGVO (Benachrichtigung
+  der Betroffenen bei voraussichtlich hohem Risiko) noch anzulegen — be OFFEN: abhaengigkeiten.setzt_voraus
+  weiterhin leer: sobald Atlas-IDs fuer VVT (Art. 30) und DSB-Bestellung (Art. 37/38) existie || Recherche
+  ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene
+  Punkte: (1) Wortlaut Art. 33 Abs. 1 (72h ab Kenntnis) verifizieren; (2) Bußgeldrahmen 10 Mio EUR / 2
+  % aus Art. 83 Abs. 4 lit. a verifizieren — nicht mit Art. 83 Abs. 5 (20 Mio / 4 %) verwechseln; (3)
+  Aufbewahrungsfrist für internes Vorfall-Register in DSGVO nicht explizit, deshalb null gelassen; (4)
+  Separate YAML für Art. 34 (Benachrichtigung Betroffene bei hohem Risiko) noch anlegen — gehört nicht
+  in diese Pflicht; (5) abhaengigkeiten.setzt_voraus könnte später auf VVT (Art. 30) und DSB-Bestellung
+  (Art. 37) verweisen, sobald diese Pflichten im Atlas existieren — bewusst leer statt Phantom-IDs; (6)
+  Bei Vorfall durch Auftragsverarbeiter greift Art. 33 Abs. 2 (AV muss Verantwortlichen unverzüglich informieren)
+  — separate Pflicht/Vertragsklausel modellieren.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständige ohne Beschäftigte verarbeiten zwar Gesundheitsdaten (Pflegedoku, Tablet, Software), aber
-      die Meldepflicht nach DSGVO Art. 33 wird nur anlassbezogen ausgelöst (verlorenes Tablet, Hackerangriff, Fehlversand).
-      Da kein laufender Prozess vorzubereiten ist, der nicht ohnehin im DSB-/VVT-Setup steckt, im Onboarding nicht hart erforderlich
-      — Notfallprozess sollte aber dokumentiert sein, sobald ein Vorfall eintritt.
+    begruendung: Solo-Selbstständige ohne Beschäftigte verarbeiten zwar Gesundheitsdaten (Pflegedoku,
+      Tablet, Software), aber die Meldepflicht nach DSGVO Art. 33 wird nur anlassbezogen ausgelöst (verlorenes
+      Tablet, Hackerangriff, Fehlversand). Da kein laufender Prozess vorzubereiten ist, der nicht ohnehin
+      im DSB-/VVT-Setup steckt, im Onboarding nicht hart erforderlich — Notfallprozess sollte aber dokumentiert
+      sein, sobald ein Vorfall eintritt.
     next_steps:
-    - Kurz-Notfallprozess Datenpanne (Erkennen, Eindämmen, Bewerten, Melden, Dokumentieren) als 1-Pager hinterlegen
+    - Kurz-Notfallprozess Datenpanne (Erkennen, Eindämmen, Bewerten, Melden, Dokumentieren) als 1-Pager
+      hinterlegen
     - Kontaktdaten zuständige Landes-Datenschutzaufsicht griffbereit halten
     - Internes Vorfall-Register (auch für Null-Vorfälle) anlegen — Art. 33 Abs. 5
     review_in_monaten: 12
@@ -110,15 +129,39 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: Jeder Pflegedienst mit Beschäftigten verarbeitet sensible Gesundheitsdaten (Art. 9 DSGVO). Datenschutzverletzungen
-      (verlorenes Pflegetablet, gestohlene Doku-Mappe aus dem Dienst-Kfz, Fehlversand von Pflegeberichten, Ransomware auf
-      Pflegesoftware) sind realistische Szenarien — bei Gesundheitsdaten ist das Risiko für Betroffene fast immer gegeben,
-      damit greift die 72h-Meldepflicht praktisch immer. Notfallprozess + internes Vorfall-Register müssen vor dem ersten
-      Vorfall stehen, sonst ist die 72h-Frist nicht haltbar. Bußgeldrahmen bis 10 Mio EUR / 2 % Jahresumsatz.
+    begruendung: Jeder Pflegedienst mit Beschäftigten verarbeitet sensible Gesundheitsdaten (Art. 9 DSGVO).
+      Datenschutzverletzungen (verlorenes Pflegetablet, gestohlene Doku-Mappe aus dem Dienst-Kfz, Fehlversand
+      von Pflegeberichten, Ransomware auf Pflegesoftware) sind realistische Szenarien — bei Gesundheitsdaten
+      ist das Risiko für Betroffene fast immer gegeben, damit greift die 72h-Meldepflicht praktisch immer.
+      Notfallprozess + internes Vorfall-Register müssen vor dem ersten Vorfall stehen, sonst ist die 72h-Frist
+      nicht haltbar. Bußgeldrahmen bis 10 Mio EUR / 2 % Jahresumsatz.
     next_steps:
     - 'Notfallprozess Datenpanne schriftlich festlegen (Eskalationskette: Erkenner → PDL → DSB → Inhaber)'
     - Meldeformular der zuständigen Landes-Datenschutzaufsicht vorab identifizieren und Kontaktdaten dokumentieren
     - Internes Vorfall-Register etablieren (Art. 33 Abs. 5) — auch für nicht meldepflichtige Vorfälle
     - 'Mitarbeiter-Schulung: Was ist eine Datenpanne, an wen sofort melden, 72h-Uhr läuft ab Kenntnis'
-    - 'AV-Verträge mit Pflegesoftware-Anbieter prüfen: Informationspflicht des AV nach Art. 33 Abs. 2 enthalten?'
+    - 'AV-Verträge mit Pflegesoftware-Anbieter prüfen: Informationspflicht des AV nach Art. 33 Abs. 2
+      enthalten?'
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (echtes Re-Verifizierungsdatum gegen Live-Primärquelle)'
+  - 'quelle.link: EUR-Lex-CELEX-Link bleibt fachlich gueltig, aber zur direkten §-Verifikation Primaer-Volltext-Anker
+    ergaenzen/ersetzen durch https://dsgvo-gesetz.de/art-33-dsgvo/ (Erwaegungsgruende + Vol'
+  - 'recherche_notiz: offene Verifikations-Punkte (1) Wortlaut Art. 33 Abs. 1 72h und (2) Bußgeldrahmen
+    10 Mio/2 % aus Art. 83 Abs. 4 lit. a sind nun gegen Live-Primaerquelle BESTAETIGT — Notiz entsprechen'
+  - 'atlas_reife: ''entwurf'' -> kann auf ''verifiziert'' angehoben werden (alle tragenden Aussagen gegen
+    Primaerquelle bestaetigt)'
+  - 'Hinweis (kein Fehler): sanktion.geldbusse_bis_eur=10000000 erfasst nur die Fixbetrag-Alternative;
+    die ''2 %-Jahresumsatz, je nachdem hoeher''-Alternative ist nur im Freitext rechtsgrundlage abgebildet
+    —'
+  - geldbusse_bis_eur kann das alternative 2-%-Jahresumsatz-Kriterium nicht strukturell abbilden (nur
+    Freitext) — irrefuehrend, wenn das Schema-Feld isoliert gelesen wird

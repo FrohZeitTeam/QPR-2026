@@ -7,15 +7,14 @@ tags:
 - md-pruefung
 - beweislastumkehr
 - aufbewahrung
-readiness_qb_refs:
-- 6.1.2
-- 6.2.1
 quelle:
   gesetz: Bürgerliches Gesetzbuch (BGB) — Behandlungsvertrag
   paragraph: § 630f
   link: https://www.gesetze-im-internet.de/bgb/__630f.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 630f Abs. 1–3 BGB (Dokumentationspflicht des Behandelnden, 10-Jahres-Aufbewahrung)
+  fassung: geltende Fassung (zuletzt geänderte Fassung gesetze-im-internet.de, abgerufen 2026-06-03; §
+    630f unverändert seit Patien
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,12 +27,13 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: dokumentation
-  beschreibung: 'Für jeden Pflegebedürftigen ist eine vollständige Pflegedokumentation zu führen — in unmittelbarem zeitlichen
-    Zusammenhang mit jeder Maßnahme. Inhalt: Pflegeplanung (z. B. nach SIS), durchgeführte Maßnahmen, Verlaufsberichte, Risikoeinschätzungen
-    (Sturz, Dekubitus, Ernährung, Schmerz, Inkontinenz), Vitalzeichen, Medikamentengabe, Wundprotokolle, Arzt- und Angehörigenkontakte.
-    Eintragungen sind manipulationssicher (Datum, Uhrzeit, Handzeichen). Die Dokumentation ist 10 Jahre nach Versorgungsende
-    aufzubewahren. Fehlende Einträge führen zur Beweislastumkehr zulasten des Pflegedienstes (§ 630h Abs. 3 BGB) und sind
-    Hauptprüffeld des Medizinischen Dienstes.'
+  beschreibung: 'Für jeden Pflegebedürftigen ist eine vollständige Pflegedokumentation zu führen — in
+    unmittelbarem zeitlichen Zusammenhang mit jeder Maßnahme. Inhalt: Pflegeplanung (z. B. nach SIS),
+    durchgeführte Maßnahmen, Verlaufsberichte, Risikoeinschätzungen (Sturz, Dekubitus, Ernährung, Schmerz,
+    Inkontinenz), Vitalzeichen, Medikamentengabe, Wundprotokolle, Arzt- und Angehörigenkontakte. Eintragungen
+    sind manipulationssicher (Datum, Uhrzeit, Handzeichen). Die Dokumentation ist 10 Jahre nach Versorgungsende
+    aufzubewahren. Fehlende Einträge führen zur Beweislastumkehr zulasten des Pflegedienstes (§ 630h Abs.
+    3 BGB) und sind Hauptprüffeld des Medizinischen Dienstes.'
   verantwortlich:
   - inhaber
   - pdl
@@ -48,8 +48,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 630h Abs. 3 BGB (Beweislastumkehr bei Dokumentationsmängeln); § 74 SGB XI (Kündigung Versorgungsvertrag
-    bei groben Mängeln); MD-Qualitätsprüfung nach §§ 114 ff. SGB XI mit Vergütungs- und Reputationsfolgen
+  rechtsgrundlage: § 630h Abs. 3 BGB (Beweislastumkehr bei Dokumentationsmängeln); § 74 SGB XI (Kündigung
+    Versorgungsvertrag bei groben Mängeln); MD-Qualitätsprüfung nach §§ 114 ff. SGB XI mit Vergütungs-
+    und Reputationsfolgen
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -69,16 +70,30 @@ historie:
   aenderung: initial erfasst durch QM-Research-Agent (Claude Opus 4.7)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
-  Doppelte Rechtsgrundlage: BGB §630f (zivilrechtlich, formaler Anker mit 10-Jahres-Frist und Beweislastumkehr §630h Abs.
-  3) UND SGB XI (sozialrechtlich, MD-Prüfung nach §§114 ff., Vergütungsfähigkeit, MuG-amb der Selbstverwaltung gem. §113 SGB
-  XI). SIS (Strukturierte Informationssammlung) ist akzeptierter Branchen-Standard (Strukturmodell „Ein-STEP"), aber NICHT
-  gesetzlich vorgeschrieben — Einrichtungen dürfen klassisch nach Pflegeprozess dokumentieren, solange Inhalte vollständig
-  sind. Sub-Pflichten (BtM-Doku, Wundprotokoll-Details, MPBetreibV-Vitalzeichen-Geräte) in eigene Themen-Notebooks auslagern.
-  OFFEN für Reviewer: (1) genaue MD-QPR-Aspekt-Codes 2026 (qb…) abgleichen, derzeit nur pruefteil gesetzt; (2) Auslegung „10
-  Jahre nach Abschluss der Behandlung" = Versorgungsende — durch QM-Jurist:in bestätigen; (3) Verantwortlichkeits-Mapping
-  „Behandelnder" (Träger/Inhaber) vs. operative Doku-Pflicht (Pflegekraft); (4) ob `pflege-stationaer` und `tagespflege` analog
-  ergänzt werden sollen (eigene YAML wegen abweichender Prüfschemata empfohlen).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (bestanden); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (bestanden). FIX: BESTÄTIGT quelle.paragraph: § 630f BGB trägt
+  die exakte amtliche Überschrift ''Dokumentation der Behandlung''; YAML-Feld quelle.gesetz lautet ''Bürgerlic
+  FIX: BESTÄTIGT § 630f Abs. 1: Pflicht zur Dokumentation ''in unmittelbarem zeitlichen Zusammenhang mit
+  der Behandlung'' (Papier oder elektronisch); Änderunge FIX: BESTÄTIGT § 630f Abs. 2: aufzuzeichnen sind
+  sämtliche fachlich wesentlichen Maßnahmen und Ergebnisse, insbesondere Anamnese, Diagnosen, Untersuchungen
+  OFFEN: MD-QPR-Aspekt-Codes für die ab 01.07.2026 geltende neue QPR ambulant abgleichen und md_qpr_aspekt.pruefteil
+  von der alte OFFEN: Sub-Pflichten (BtM-Dokumentation, Wundprotokoll-Details, MPBetreibV-Vitalzeichen-Geräte)
+  in eigene Themen-YAMLs auslager || Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell
+  verifizieren vor Atlas-Reife review/freigegeben. Doppelte Rechtsgrundlage: BGB §630f (zivilrechtlich,
+  formaler Anker mit 10-Jahres-Frist und Beweislastumkehr §630h Abs. 3) UND SGB XI (sozialrechtlich, MD-Prüfung
+  nach §§114 ff., Vergütungsfähigkeit, MuG-amb der Selbstverwaltung gem. §113 SGB XI). SIS (Strukturierte
+  Informationssammlung) ist akzeptierter Branchen-Standard (Strukturmodell „Ein-STEP"), aber NICHT gesetzlich
+  vorgeschrieben — Einrichtungen dürfen klassisch nach Pflegeprozess dokumentieren, solange Inhalte vollständig
+  sind. Sub-Pflichten (BtM-Doku, Wundprotokoll-Details, MPBetreibV-Vitalzeichen-Geräte) in eigene Themen-Notebooks
+  auslagern. OFFEN für Reviewer: (1) genaue MD-QPR-Aspekt-Codes 2026 (qb…) abgleichen, derzeit nur pruefteil
+  gesetzt; (2) Auslegung „10 Jahre nach Abschluss der Behandlung" = Versorgungsende — durch QM-Jurist:in
+  bestätigen; (3) Verantwortlichkeits-Mapping „Behandelnder" (Träger/Inhaber) vs. operative Doku-Pflicht
+  (Pflegekraft); (4) ob `pflege-stationaer` und `tagespflege` analog ergänzt werden sollen (eigene YAML
+  wegen abweichender Prüfschemata empfohlen).'
 inferenz:
 - wenn:
     branche: pflege-ambulant
@@ -89,11 +104,35 @@ inferenz:
       - private-zahler
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedokumentation nach § 630f BGB ist für jeden ambulanten Pflegedienst mit Behandlungsvertrag zwingend
-      — unabhängig von Größe, Rechtsform oder Bundesland. Zentrales MD-Prüfthema (Prüfteile 1a, 1b, 2) und bei Mängeln Beweislastumkehr
-      nach § 630h Abs. 3 BGB.
+    begruendung: Pflegedokumentation nach § 630f BGB ist für jeden ambulanten Pflegedienst mit Behandlungsvertrag
+      zwingend — unabhängig von Größe, Rechtsform oder Bundesland. Zentrales MD-Prüfthema (Prüfteile 1a,
+      1b, 2) und bei Mängeln Beweislastumkehr nach § 630h Abs. 3 BGB.
     next_steps:
     - Dokumentationssystem (digital oder Papier) festlegen, idealerweise nach SIS/Strukturmodell
     - Verbindliche Schreibregeln (zeitnah, Handzeichen, manipulationssicher) in Dienstanweisung
     - 10-Jahres-Archiv organisieren (DSGVO-konform, lesbar)
     - Mitarbeitende auf Dokumentationspflicht und Haftungsfolgen schulen
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'BESTÄTIGT quelle.paragraph: § 630f BGB trägt die exakte amtliche Überschrift ''Dokumentation der
+    Behandlung''; YAML-Feld quelle.gesetz lautet ''Bürgerliches Gesetzbuch (BGB) — Behandlungsvertrag''
+    — empfo'
+  - 'BESTÄTIGT § 630f Abs. 1: Pflicht zur Dokumentation ''in unmittelbarem zeitlichen Zusammenhang mit
+    der Behandlung'' (Papier oder elektronisch); Änderungen nur zulässig, wenn ursprünglicher Inhalt +
+    Änder'
+  - 'BESTÄTIGT § 630f Abs. 2: aufzuzeichnen sind sämtliche fachlich wesentlichen Maßnahmen und Ergebnisse,
+    insbesondere Anamnese, Diagnosen, Untersuchungen, Befunde, Therapien und Wirkungen, Eingriffe und '
+  - 'BESTÄTIGT § 630f Abs. 3: Aufbewahrung ''für die Dauer von zehn Jahren nach Abschluss der Behandlung'',
+    sofern keine anderen gesetzlichen Fristen — 10-Jahres-Frist + Bezug ''Versorgungsende'' korrekt; Ausl'
+  - 'BESTÄTIGT § 630h Abs. 3 BGB: exakter Wortlaut belegt — fehlende Aufzeichnung (§630f Abs.1/2) oder
+    Nicht-Aufbewahrung (§630f Abs.3) löst Vermutung aus, dass die Maßnahme nicht getroffen wurde. Hinweis:'
+  - BESTÄTIGT § 74 SGB XI trägt amtliche Überschrift 'Kündigung von Versorgungsverträgen'; außerordentliche
+    fristlose Kündigung (Abs. 2) bei gröblicher Verletzung gesetzlicher/vertraglicher Pflichten gege

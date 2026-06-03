@@ -11,9 +11,11 @@ quelle:
   gesetz: Technische Regel für Arbeitsstätten ASR A2.2 „Maßnahmen gegen Brände"
   paragraph: Pkt. 6.2 und Pkt. 7.3
   link: https://www.baua.de/DE/Angebote/Regelwerk/ASR/ASR-A2-2.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Pkt. 6.2 Anzahl Brandschutzhelfer (5 %-Regelvermutung normale Brandgefährdung); Pkt. 7.3 Ausbildung
-    (theoretischer und praktischer Teil inkl. Löschübung)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Pkt. 6.2 Anzahl Brandschutzhelfer (5 %-Regelvermutung normale Brandgefährdung);
+    Pkt. 7.3 Ausbildung (theoretischer und praktischer Teil inkl. Löschübung)
+  fassung: 'ASR A2.2 Ausgabe Mai 2018 (GMBl 2018, S. 446); zuletzt geändert GMBl 2025, S. 365 (Mai-2025-Änderung:
+    Begriffsbestimmung'
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,12 +31,14 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: schulung
-  beschreibung: Der Arbeitgeber muss eine ausreichende Anzahl von Beschäftigten als Brandschutzhelfer benennen und ausbilden
-    lassen — bei normaler Brandgefährdung (Standard für Pflegedienst-Bürostandort) gilt die Regelvermutung von mindestens
-    5 % der anwesenden Beschäftigten je Standort. Die Ausbildung umfasst zwingend einen theoretischen Teil (Brandentstehung,
-    betriebliche Brandschutzorganisation, Verhalten im Brandfall) UND einen praktischen Teil mit Löschübung am realen oder
-    Trainings-Feuerlöscher. Auch ein reines Bürogebäude fällt darunter. Bei Mehrschicht-Betrieb muss in jeder Schicht mindestens
-    ein ausgebildeter Brandschutzhelfer anwesend sein. Auffrischung empfohlen alle 3–5 Jahre gem. DGUV Information 205-023.
+  beschreibung: Der Arbeitgeber muss eine ausreichende Anzahl von Beschäftigten als Brandschutzhelfer
+    benennen und ausbilden lassen — bei normaler Brandgefährdung (Standard für Pflegedienst-Bürostandort)
+    gilt die Regelvermutung von mindestens 5 % der anwesenden Beschäftigten je Standort. Die Ausbildung
+    umfasst zwingend einen theoretischen Teil (Brandentstehung, betriebliche Brandschutzorganisation,
+    Verhalten im Brandfall) UND einen praktischen Teil mit Löschübung am realen oder Trainings-Feuerlöscher.
+    Auch ein reines Bürogebäude fällt darunter. Bei Mehrschicht-Betrieb muss in jeder Schicht mindestens
+    ein ausgebildeter Brandschutzhelfer anwesend sein. Auffrischung empfohlen alle 3–5 Jahre gem. DGUV
+    Information 205-023.
   verantwortlich:
   - inhaber
   - pdl
@@ -48,9 +52,9 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ArbSchG § 25 i.V.m. ArbStättV § 9 (Verstoß gegen § 4 Abs. 4 ArbStättV — keine ausreichende Brandschutzorganisation).
-    Bußgeldhöchstrahmen ArbSchG § 25 bis 25.000 € — konkrete Subsumtion „fehlender Brandschutzhelfer" durch Aufsichtsbehörde
-    im Einzelfall.
+  rechtsgrundlage: ArbSchG § 25 i.V.m. ArbStättV § 9 (Verstoß gegen § 4 Abs. 4 ArbStättV — keine ausreichende
+    Brandschutzorganisation). Bußgeldhöchstrahmen ArbSchG § 25 bis 25.000 € — konkrete Subsumtion „fehlender
+    Brandschutzhelfer" durch Aufsichtsbehörde im Einzelfall.
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -60,16 +64,29 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle qm-research, ohne Live-Web-Tools — Quellen manuell verifizieren)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: konkrete Bußgeldsubsumtion durch Landesarbeitsschutz, Aufbewahrungsjahre Schulungsnachweis, „pro Standort
-  vs. pro Schicht"-Auslegung der 5 %-Quote, Anerkennung Trainings-Feuerlöscher als praktische Übung. Auffrischungsfrequenz
-  im YAML konservativ auf alle-3-jahre gesetzt (frühestes Intervall der DGUV 205-023-Empfehlung 3–5 Jahre).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: 5-%-Regel und Ausbildung
+  stehen in ASR A2.2 Pkt. 7.3 (Abs. 2 = 5-%-Regelvermutung; Abs. 4 = Theorie-Unterweisung; Abs. 5 = praktisch
+  FIX: fundstelle_in_quelle: anpassen — 5-%-Regel = Pkt. 7.3(2) verbatim ''Die Anzahl von Brandschutzhelfern
+  ergibt sich aus der Gefährdungsbeurteilung. Ein A FIX: sanktion.rechtsgrundlage: § 4 Abs. 4 ArbStättV
+  streichen — regelt Verkehrs-/Flucht-/Rettungswege + Flucht- u. Rettungsplan, nicht Brandschutzorganisat
+  OFFEN: Konkrete Bußgeld-Subsumtion in der Praxis: Ob die Aufsichtsbehörde ''fehlender Brandschutzhelfer''
+  direkt als OWi nach § 2 OFFEN: Aufbewahrungsdauer des Schulungs-/Teilnahmenachweises: weder ASR A2.2
+  noch ArbSchG nennen eine konkrete Frist (YAML: nul || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: konkrete Bußgeldsubsumtion durch
+  Landesarbeitsschutz, Aufbewahrungsjahre Schulungsnachweis, „pro Standort vs. pro Schicht"-Auslegung
+  der 5 %-Quote, Anerkennung Trainings-Feuerlöscher als praktische Übung. Auffrischungsfrequenz im YAML
+  konservativ auf alle-3-jahre gesetzt (frühestes Intervall der DGUV 205-023-Empfehlung 3–5 Jahre).'
 inferenz:
 - wenn:
     org.bestehende_rollen.brandschutzhelfer_anzahl:
@@ -78,8 +95,8 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständig ohne Beschäftigte hat keinen weiteren Bedarf an Brandschutzhelfern — Pflicht greift erst
-      mit Einstellung von Personal in eigenen Geschäftsräumen.
+    begruendung: Solo-Selbstständig ohne Beschäftigte hat keinen weiteren Bedarf an Brandschutzhelfern
+      — Pflicht greift erst mit Einstellung von Personal in eigenen Geschäftsräumen.
     review_in_monaten: 12
     next_steps:
     - Bei erster Einstellung Brandschutzhelfer-Ausbildung planen (5%-Regel ASR A2.2)
@@ -89,8 +106,9 @@ inferenz:
     org.eigene_geschaeftsraeume: false
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständig ohne eigene Geschäftsräume und ohne Beschäftigte — ASR A2.2 setzt eine Arbeitsstätte mit
-      Beschäftigten voraus. Pflicht wird relevant bei Einstellung von MA oder Anmietung eigener Räume.
+    begruendung: Solo-Selbstständig ohne eigene Geschäftsräume und ohne Beschäftigte — ASR A2.2 setzt
+      eine Arbeitsstätte mit Beschäftigten voraus. Pflicht wird relevant bei Einstellung von MA oder Anmietung
+      eigener Räume.
     review_in_monaten: 12
     next_steps:
     - 'Sobald MA eingestellt oder Büro angemietet: Brandschutzhelfer-Ausbildung organisieren'
@@ -101,8 +119,9 @@ inferenz:
       lte: 20
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Mindestens ein Brandschutzhelfer ist benannt — bei bis zu 20 MA reicht 1 Brandschutzhelfer rechnerisch für
-      die 5%-Regelvermutung. Auffrischung alle 3 Jahre (DGUV 205-023) und Schichtabdeckung bleiben zu prüfen.
+    begruendung: Mindestens ein Brandschutzhelfer ist benannt — bei bis zu 20 MA reicht 1 Brandschutzhelfer
+      rechnerisch für die 5%-Regelvermutung. Auffrischung alle 3 Jahre (DGUV 205-023) und Schichtabdeckung
+      bleiben zu prüfen.
     review_in_monaten: 12
     next_steps:
     - Ausbildungsnachweis (theoretisch + praktische Löschübung) prüfen
@@ -115,9 +134,9 @@ inferenz:
     org.eigene_geschaeftsraeume: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienst mit Beschäftigten und eigenen Geschäftsräumen, aber noch kein Brandschutzhelfer ausgebildet
-      — ASR A2.2 Pkt. 6.2 verlangt mind. 5% der anwesenden Beschäftigten (mind. 1 Person) mit Ausbildung (Theorie + praktische
-      Löschübung).
+    begruendung: Pflegedienst mit Beschäftigten und eigenen Geschäftsräumen, aber noch kein Brandschutzhelfer
+      ausgebildet — ASR A2.2 Pkt. 6.2 verlangt mind. 5% der anwesenden Beschäftigten (mind. 1 Person)
+      mit Ausbildung (Theorie + praktische Löschübung).
     review_in_monaten: 3
     next_steps:
     - 'Brandschutzhelfer-Schulung beauftragen (extern: BGW, Feuerwehr, private Anbieter)'
@@ -130,10 +149,34 @@ inferenz:
     org.eigene_geschaeftsraeume: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienst mit Beschäftigten und eigenen Geschäftsräumen unterliegt ASR A2.2 Pkt. 6.2/7.3 — mind. 5% der
-      Beschäftigten je Standort als Brandschutzhelfer ausbilden (Theorie + Löschübung, Auffrischung alle 3-5 Jahre).
+    begruendung: Pflegedienst mit Beschäftigten und eigenen Geschäftsräumen unterliegt ASR A2.2 Pkt. 6.2/7.3
+      — mind. 5% der Beschäftigten je Standort als Brandschutzhelfer ausbilden (Theorie + Löschübung,
+      Auffrischung alle 3-5 Jahre).
     review_in_monaten: 36
     next_steps:
     - Aktuelle Anzahl Brandschutzhelfer gegen 5%-Regel prüfen
     - Auffrischungsintervall festlegen (3 Jahre konservativ)
     - In jeder Schicht mind. 1 BSH sicherstellen
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: 5-%-Regel und Ausbildung stehen in ASR A2.2 Pkt. 7.3 (Abs. 2 = 5-%-Regelvermutung;
+    Abs. 4 = Theorie-Unterweisung; Abs. 5 = praktische Löschübung) — NICHT in Pkt. 6.2. Pkt. 6 = ''Ausst'
+  - 'fundstelle_in_quelle: anpassen — 5-%-Regel = Pkt. 7.3(2) verbatim ''Die Anzahl von Brandschutzhelfern
+    ergibt sich aus der Gefährdungsbeurteilung. Ein Anteil von 5 % der Beschäftigten ist in der Regel
+    a'
+  - 'sanktion.rechtsgrundlage: § 4 Abs. 4 ArbStättV streichen — regelt Verkehrs-/Flucht-/Rettungswege
+    + Flucht- u. Rettungsplan, nicht Brandschutzorganisation/Brandschutzhelfer. § 9 ArbStättV listet ''fehle'
+  - 'sanktion.geldbusse_bis_eur / Höchstrahmen: § 25 ArbSchG sieht max. 30.000 € vor (dreißigtausend Euro),
+    NICHT 25.000 €. § 9 Abs. 1 ArbStättV verweist auf § 25 Abs. 1 Nr. 1 ArbSchG.'
+  - 'Pflicht-Rechtsgrundlage ergänzen: statutarische Wurzel ist § 10 Abs. 2 ArbSchG (''Der Arbeitgeber
+    hat diejenigen Beschäftigten zu benennen, die Aufgaben der Ersten Hilfe, Brandbekämpfung und Evakuierun'
+  - 'Auffrischungsintervall: Die ASR A2.2 selbst (Hinweis zu Pkt. 7.3) empfiehlt Wiederholung der Unterweisung
+    mit Übung ''in Abständen von 2 bis 5 Jahren'' (bei normaler Brandgefährdung). Die YAML nennt ''3–'

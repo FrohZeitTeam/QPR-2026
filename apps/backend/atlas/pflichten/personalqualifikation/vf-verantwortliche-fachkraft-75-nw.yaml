@@ -1,0 +1,107 @@
+id: vf-verantwortliche-fachkraft-75-nw
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Nordrhein-Westfalen
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: Rahmenvertrag über die ambulante pflegerische Versorgung gemäß § 75 Abs. 1 SGB XI für das Land
+    Nordrhein-Westfalen (in Kraft 01.07.1995, unterzeichnet 12.10.1995). Die konkreten VF-Eignungskriterien
+    sind im Rahmenvertrag selbst NICHT zahlenmäßig ausformuliert — § 21 verweist auf die Qualitätsvereinbarung
+    nach § 80 SGB XI (heute § 113 SGB XI) bzw. die bundesgesetzlichen Anforderungen des § 71 SGB XI. Operationalisiert
+    werden die VF-Kriterien für NRW durch den 'Gemeinsamen Struktur-Erhebungsbogen der Landesverbände
+    der Pflegekassen in Nordrhein-Westfalen zur Beantragung eines Versorgungsvertrages gemäß § 72 SGB
+    XI für ambulante Pflegeeinrichtungen' (Stand 15.11.2022).
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: 'https://www.biva.de/dokumente/gesetze/Landesrahmenvertrag_AP_NRW.pdf ; Struktur-Erhebungsbogen:
+    https://www.vdab.de/fileadmin/Wissensplattform/Nordrhein-Westfalen/Rahmenvertraege/Paragraf-75-SGB-XI/Strukturerhebungsbogen_Nov._2022.pdf
+    ; § 71 SGB XI: https://www.sozialgesetzbuch-sgb.de/sgbxi/71.html'
+  abgerufen: '2026-06-03'
+  fassung: 'Rahmenvertrag: Inkrafttreten 01.07.1995, unterzeichnet 12.10.1995 (BIVA-gehostete Fassung;
+    PDF-Metadaten 2003/2016). Str'
+  fundstelle_in_quelle: Rahmenvertrag § 75 Abs. 1 SGB XI NRW (ambulant), Abschnitt III, § 21 'Sicherstellung
+    der Leistungen, Qualifikation des Personals', insb. Abs. 4 (Nachweis der fachlichen Qualifikation
+    der verantwortlic
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - NW
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Nordrhein-Westfalen nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Nicht ausdrücklich als
+    Wortlaut-Anforderung an die VF im NRW-Rahmenvertrag geregelt. Der Rahmenvertrag (§ 21 Abs. 2) unterscheidet
+    sozialversicherungspflichtig Beschäftigte von geringfügig Beschäftigten und empfiehlt, dass der Anteil
+    der durch geringfügig Beschäftigte erbrachten Pflegeleistungen 20 v.H. möglichst nicht übersteigen
+    soll; eine explizite SV-Pflicht speziell für die VF ist im gesichteten Text nicht formuliert. Der
+    Struktur-Erhebungsbogen erfasst die VF-Funktion getrennt und fragt ''Stunden/Woche'' der VF ab (Ziffer
+    3.1.4), ohne SV-Status der VF zu fixieren — offen/nicht ausdrücklich geregelt. | Mindestumfang: Keine
+    feste Mindest-Wochenstundenzahl im NRW-Rahmenvertrag geregelt. Der Struktur-Erhebungsbogen (Ziffer
+    3.1.4) erfasst die VF lediglich mit ''____ Stunden/Woche im Pflegedienst beschäftigt'', ohne eine
+    Untergrenze oder Vollzeitpflicht vorzuschreiben. Eine Vollzeit-/Mindeststundenvorgabe für die VF konnte
+    im Quelltext nicht belegt werden — siehe open_questions. | Stellensplitting: Im NRW-Rahmenvertrag
+    und im Struktur-Erhebungsbogen NICHT ausdrücklich geregelt. Es ist genau eine verantwortliche Pflegefachkraft
+    sowie eine Stellvertretung vorgesehen (Ziffern 3.1 und 3.2); eine Aufteilung der VF-Funktion auf mehrere
+    Personen oder eine Quote (wie z.B. ''maximal zwei Personen'' in anderen Ländern) ist im gesic'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Nordrhein-Westfalen
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'FAKTISCHE FEHLATTRIBUTION (korrigieren): Die Behauptung ''Ein abgeschlossenes einschlägiges (Pflege-)Studium
+    kann die 460h-Weiterbildung NACH § 71 SGB XI ersetzen'' ist durch den Gesetzeswortlaut NICHT gedeckt.
+    Der vollstaendige verbatim-Text von § 71 Abs. 3 SGB XI (gesetze-im-internet.de) enthaelt KEINE Studium-/Hochschul-Ersetzungsklausel
+    — er nennt nur die vier Berufe (+ Heilerziehungspfleger), die Rahmenfrist (2 Jahre in 8 Jahren) und
+    die 460h-Weiterbildung (''soll nicht unterschreiten''). Auch der NRW-Strukturbogen erwaehnt Studium/Hochschule
+    mit 0 Treffern. Die ''Studium ersetzt Weiterbildung''-Regel ist gaengige Weiterbildungstraeger-/Verwaltungspraxis
+    (manche Laender rechnen ein einschlaegiges Hochschulstudium an), aber KEINE Vorgabe des § 71 SGB XI.
+    Aussage entweder streichen oder als Praxis/Traegerregel kennzeichnen, nicht als § 71 SGB XI.'
+  - 'RAHMENVERTRAG NICHT VOLLTEXT-VERIFIZIERBAR: Die BIVA-PDF (Landesrahmenvertrag_AP_NRW.pdf) existiert
+    und ist korrekt betitelt (Metadaten creationDate 2003-08-28, modDate 2016-02-15), ist aber ein reiner
+    Scan OHNE Textebene (0 extrahierbare Zeichen). Die zitierten §-Verweise (§ 21 Abs. 4, § 21 Abs. 2
+    mit 20%-Empfehlung, § 8 lit. d Fuehrungszeugnis) konnten daher NICHT am Originaltext bestaetigt werden
+    — sie beruhen laut Recherche selbst auf OCR-Rekonstruktion. Die Recherche flaggt dies korrekt in open_questions;
+    die §-Nummern sollten als ''OCR-rekonstruiert, am Original zu verifizieren'' gekennzeichnet bleiben.'
+  - 'FUEHRUNGSZEUGNIS-QUELLE PRAEZISIEREN: Die Fuehrungszeugnis-Pflicht ist UNABHAENGIG bestaetigt — aber
+    ueber den Strukturbogen, Anlage ''Nachstehende Unterlagen'' (Seite 10): ''Aktueller Auszug aus dem
+    Bundeszentralregister ... (Fuehrungszeugnis) fuer die verantwortliche Pflegefachkraft und Stellvertretung,
+    nicht aelter als drei Monate''. Die Zuordnung zu ''Rahmenvertrag § 8 lit. d'' ist NICHT verifiziert
+    (Scan); besser primaer auf den Strukturbogen-Annex stuetzen.'
+  - 'CURRENCY-CAVEAT BERECHTIGT: Die auffindbare NRW-ambulante-Rahmenvertragsfassung beruht auf dem Vertrag
+    von 1995 (Inkrafttreten 01.07.1995); eine neuere konsolidierte, offiziell datierte oeffentliche Fassung
+    der NRW-Pflegekassenverbaende wurde NICHT lokalisiert. Operationalisierung erfolgt zu Recht ueber
+    den aktuellen Strukturbogen (Stand 15.11.2022, per Metadaten bestaetigt) + Bundesrecht § 71 Abs. 3
+    SGB XI.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Der ambulante NRW-Rahmenvertrag
+  (Inkrafttreten 01.07.1995) regelt die konkreten VF-Eignungskriterien (460h, Rahmenfrist) NICHT im Vertragstext
+  selbst, sondern verweist über § 21 auf die Qualitätsverei | OFFEN: Mindest-Wochenstundenzahl / Vollzeitpflicht
+  der VF: im NRW-Rahmenvertrag und im Struktur-Erhebungsbogen NICHT festgelegt (nur freies ''Stunden/Woche''-Feld).
+  Eine etwaige Verwaltungspraxis-Untergrenze d | OFFEN: Stellensplitting (Aufteilung der VF-Funktion auf
+  mehrere Personen) und eine etwaige Quote: im gesichteten NRW-Text nicht geregelt — unklar, ob zulässig.'

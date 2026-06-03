@@ -8,12 +8,15 @@ tags:
 - sonderbau
 - landesrecht
 quelle:
-  gesetz: DGUV Information 205-003 (Aufgaben, Qualifikation, Ausbildung und Bestellung von Brandschutzbeauftragten) i.V.m.
-    jeweiliger Landesbauordnung / Sonderbau-Verordnung
+  gesetz: DGUV Information 205-003 (Aufgaben, Qualifikation, Ausbildung und Bestellung von Brandschutzbeauftragten)
+    i.V.m. jeweiliger Landesbauordnung / Sonderbau-Verordnung
   paragraph: ''
   link: https://publikationen.dguv.de/regelwerk/dguv-informationen/1090/aufgaben-qualifikation-ausbildung-und-bestellung-von-brandschutzbeauftragten
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: DGUV Information 205-003 Abschnitt 3 (Bestellung) — exakte Abschnittsnummer vor Atlas-Reife verifizieren
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: DGUV Information 205-003 Abschnitt 3 (Bestellung) — exakte Abschnittsnummer vor
+    Atlas-Reife verifizieren
+  fassung: 'DGUV Information 205-003, Ausgabe Dezember 2020 (ersetzt Fassung November 2014; ausschließlich
+    gültig seit 01.01.2024). '
 geltungsbereich:
   rechtsform:
   - alle
@@ -22,11 +25,12 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: bestellung
-  beschreibung: Wenn die Gefährdungsbeurteilung eine erhöhte Brandgefährdung ergibt oder die Baugenehmigung / Sonderbau-Verordnung
-    des Bundeslandes es verlangt (z.B. bei angeschlossener Tagespflege, größeren Bürostandorten mit Lagerflächen, E-Mobilitäts-Ladeplätzen),
-    muss der Betrieb eine:n Brandschutzbeauftragte:n schriftlich bestellen. Für einen reinen ambulanten Dienst mit normalem
-    Büro ohne stationäre Räume entsteht diese Pflicht in der Regel NICHT — Brandschutzhelfer (separate Pflicht) reichen dann.
-    Bestellung erfolgt schriftlich durch die Geschäftsführung; die bestellte Person muss vorab eine anerkannte Ausbildung
+  beschreibung: Wenn die Gefährdungsbeurteilung eine erhöhte Brandgefährdung ergibt oder die Baugenehmigung
+    / Sonderbau-Verordnung des Bundeslandes es verlangt (z.B. bei angeschlossener Tagespflege, größeren
+    Bürostandorten mit Lagerflächen, E-Mobilitäts-Ladeplätzen), muss der Betrieb eine:n Brandschutzbeauftragte:n
+    schriftlich bestellen. Für einen reinen ambulanten Dienst mit normalem Büro ohne stationäre Räume
+    entsteht diese Pflicht in der Regel NICHT — Brandschutzhelfer (separate Pflicht) reichen dann. Bestellung
+    erfolgt schriftlich durch die Geschäftsführung; die bestellte Person muss vorab eine anerkannte Ausbildung
     nach DGUV Information 205-003 / vfdb 12-09/01 absolviert haben.
   verantwortlich:
   - inhaber
@@ -52,21 +56,35 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
   bearbeiter: Claude Opus 4.7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kernpunkte: (1) Für reinen ambulanten Dienst i.d.R. KEINE Bestellpflicht — Pflicht entsteht erst aus erhöhter Brandgefährdung
-  (DGUV Information 205-003) oder Sonderbau-Verordnung des Bundeslandes (z.B. wenn Tagespflege angeschlossen). (2) Brandschutzhelfer-Pflicht
-  (DGUV Information 205-023, ASR A2.2) ist DAVON UNABHÄNGIG und immer einschlägig — separate Pflicht. (3) Bundeseinheitliche
-  §-Bestellpflicht existiert nicht; Landesrecht / Sonderbau-VO maßgeblich — vor Freigabe ggf. pro Bundesland aufspalten oder
-  bewusst als anlassbezogene Rahmenpflicht belassen. (4) Sanktion direkt nicht belegt; mittelbar über Bauaufsicht, Sachversicherer
-  (Prämienanpassung/Leistungsverweigerung), und im Brandfall ggf. §§ 222/319 StGB (Strafrechtsrisiko). (5) Qualifikationsanforderung
-  an die Person (Ausbildung nach DGUV 205-003 / vfdb 12-09/01) ist Voraussetzung für gültige Bestellung — ggf. eigene Pflicht-YAML
-  „brandschutzbeauftragte-qualifikation" anlegen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.link: KORRIGIEREN — bisheriger
+  Link /regelwerk/dguv-informationen/1090/... liefert HTTP 404 (toter Link). Korrekte kanonische URL:
+  https://publ FIX: fundstelle_in_quelle: KORRIGIEREN — Angabe ''Abschnitt 3 (Bestellung)'' ist falsch.
+  Laut amtlichem Inhaltsverzeichnis ist Bestellung = Kapitel 2, Kapite FIX: quelle.fassung/PDF-Referenz:
+  AKTUALISIEREN — Datei verweist implizit (recherche_notiz, alte PDF 205-003_2014.pdf) auf die 2014er-Fassung.
+  Aktuelle und OFFEN: Konkrete Bestellpflicht-Schwellen und exakte OWi-/Bußgeld-Norm sind länderspezifisch
+  und je Sonderbau-VO unterschiedlich OFFEN: Ob und ab welcher Schwelle eine angeschlossene Tagespflege/stationäre
+  Pflege/Hospiz im jeweiligen Land baurechtlich als  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Kernpunkte: (1) Für reinen ambulanten Dienst
+  i.d.R. KEINE Bestellpflicht — Pflicht entsteht erst aus erhöhter Brandgefährdung (DGUV Information 205-003)
+  oder Sonderbau-Verordnung des Bundeslandes (z.B. wenn Tagespflege angeschlossen). (2) Brandschutzhelfer-Pflicht
+  (DGUV Information 205-023, ASR A2.2) ist DAVON UNABHÄNGIG und immer einschlägig — separate Pflicht.
+  (3) Bundeseinheitliche §-Bestellpflicht existiert nicht; Landesrecht / Sonderbau-VO maßgeblich — vor
+  Freigabe ggf. pro Bundesland aufspalten oder bewusst als anlassbezogene Rahmenpflicht belassen. (4)
+  Sanktion direkt nicht belegt; mittelbar über Bauaufsicht, Sachversicherer (Prämienanpassung/Leistungsverweigerung),
+  und im Brandfall ggf. §§ 222/319 StGB (Strafrechtsrisiko). (5) Qualifikationsanforderung an die Person
+  (Ausbildung nach DGUV 205-003 / vfdb 12-09/01) ist Voraussetzung für gültige Bestellung — ggf. eigene
+  Pflicht-YAML „brandschutzbeauftragte-qualifikation" anlegen.'
 inferenz:
 - wenn:
     branche:
@@ -77,11 +95,12 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Sobald neben dem ambulanten Dienst eine Tagespflege, Kurzzeit-/stationäre Pflege oder ein Hospiz betrieben
-      wird, handelt es sich baurechtlich regelmäßig um Sonderbauten mit erhöhter Brandgefährdung (Aufenthaltsräume für hilfsbedürftige
-      Personen, größere Personenzahl). Landesbauordnung/Sonderbau-VO bzw. die Gefährdungsbeurteilung verlangen dann typischerweise
-      eine:n schriftlich bestellte:n Brandschutzbeauftragte:n nach DGUV Information 205-003. Endgültige Pflicht hängt vom
-      konkreten Bauantrag/Brandschutzkonzept ab — daher 'vermutlich-erforderlich' statt harter Pflicht.
+    begruendung: Sobald neben dem ambulanten Dienst eine Tagespflege, Kurzzeit-/stationäre Pflege oder
+      ein Hospiz betrieben wird, handelt es sich baurechtlich regelmäßig um Sonderbauten mit erhöhter
+      Brandgefährdung (Aufenthaltsräume für hilfsbedürftige Personen, größere Personenzahl). Landesbauordnung/Sonderbau-VO
+      bzw. die Gefährdungsbeurteilung verlangen dann typischerweise eine:n schriftlich bestellte:n Brandschutzbeauftragte:n
+      nach DGUV Information 205-003. Endgültige Pflicht hängt vom konkreten Bauantrag/Brandschutzkonzept
+      ab — daher 'vermutlich-erforderlich' statt harter Pflicht.
     next_steps:
     - Baugenehmigung / Brandschutzkonzept des Standorts auf Auflage 'Brandschutzbeauftragte:r' prüfen
     - Gefährdungsbeurteilung Brandschutz aktualisieren und Ergebnis dokumentieren
@@ -95,12 +114,14 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige:r mit eigenem Büro, aber ohne weitere Beschäftigte: Eine erhöhte Brandgefährdung im
-      Sinne von DGUV 205-003 liegt im klassischen Heimbüro praktisch nie vor, eine baurechtliche Auflage zur Bestellung einer/eines
-      Brandschutzbeauftragten ist hier untypisch. Pflicht kann aber später entstehen, wenn Wachstum, Lagerflächen, E-Mobilitäts-Ladeplätze
-      oder ein Sonderbau hinzukommen — daher anlassbezogen weiter beobachten, nicht endgültig verneinen.'
+    begruendung: 'Solo-Selbstständige:r mit eigenem Büro, aber ohne weitere Beschäftigte: Eine erhöhte
+      Brandgefährdung im Sinne von DGUV 205-003 liegt im klassischen Heimbüro praktisch nie vor, eine
+      baurechtliche Auflage zur Bestellung einer/eines Brandschutzbeauftragten ist hier untypisch. Pflicht
+      kann aber später entstehen, wenn Wachstum, Lagerflächen, E-Mobilitäts-Ladeplätze oder ein Sonderbau
+      hinzukommen — daher anlassbezogen weiter beobachten, nicht endgültig verneinen.'
     next_steps:
-    - 'Bei Anmietung größerer/neuer Geschäftsräume: Brandschutzkonzept und Gefährdungsbeurteilung erneut prüfen'
+    - 'Bei Anmietung größerer/neuer Geschäftsräume: Brandschutzkonzept und Gefährdungsbeurteilung erneut
+      prüfen'
     - Brandschutzhelfer-Pflicht (separate Pflicht) bleibt davon unberührt
     review_in_monaten: 24
 - wenn:
@@ -111,12 +132,35 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: 'Reiner ambulanter Pflegedienst mit normalem Büro-Standort ohne stationäre Räume, ohne Tagespflege-Anschluss
-      und ohne bekannten Sonderbau-Status: Laut DGUV Information 205-003 entsteht hier in der Regel KEINE Bestellpflicht für
-      Brandschutzbeauftragte; Brandschutzhelfer (separate Pflicht, immer einschlägig) reichen. Pflicht kann aufleben, wenn
-      die Gefährdungsbeurteilung erhöhte Brandgefährdung feststellt oder baurechtliche/versicherungsrechtliche Auflagen greifen.'
+    begruendung: 'Reiner ambulanter Pflegedienst mit normalem Büro-Standort ohne stationäre Räume, ohne
+      Tagespflege-Anschluss und ohne bekannten Sonderbau-Status: Laut DGUV Information 205-003 entsteht
+      hier in der Regel KEINE Bestellpflicht für Brandschutzbeauftragte; Brandschutzhelfer (separate Pflicht,
+      immer einschlägig) reichen. Pflicht kann aufleben, wenn die Gefährdungsbeurteilung erhöhte Brandgefährdung
+      feststellt oder baurechtliche/versicherungsrechtliche Auflagen greifen.'
     next_steps:
     - Gefährdungsbeurteilung Brandschutz dokumentiert vorhalten
     - Bei wesentlichen Änderungen am Standort (Lager, Ladepunkte, Erweiterung) erneut prüfen
     - Separate Pflicht 'Brandschutzhelfer ausbilden' nicht vergessen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.link: KORRIGIEREN — bisheriger Link /regelwerk/dguv-informationen/1090/... liefert HTTP 404
+    (toter Link). Korrekte kanonische URL: https://publikationen.dguv.de/regelwerk/dguv-informationen/387'
+  - 'fundstelle_in_quelle: KORRIGIEREN — Angabe ''Abschnitt 3 (Bestellung)'' ist falsch. Laut amtlichem
+    Inhaltsverzeichnis ist Bestellung = Kapitel 2, Kapitel 3 = Aufgaben. Korrekt: ''Kapitel 2 (Bestellung
+    vo'
+  - 'quelle.fassung/PDF-Referenz: AKTUALISIEREN — Datei verweist implizit (recherche_notiz, alte PDF 205-003_2014.pdf)
+    auf die 2014er-Fassung. Aktuelle und seit 01.01.2024 ausschließlich gültige Ausgabe is'
+  - 'quelle.gesetz: PRÄZISIEREN — Reihenfolge/Gewichtung anpassen. Verbindliche Pflichtenquelle ist das
+    Bauordnungsrecht der Länder (Landesbauordnung/Sonderbau-VO/Baugenehmigungs-Auflage) bzw. §5 ArbSchG-G'
+  - 'sanktion.ordnungswidrigkeit/rechtsgrundlage: PRÄZISIEREN — ''false'' + leer ist nur für den pflichtfreien
+    ambulanten Grundfall korrekt. Greift eine Landes-/Sonderbau-Bestellpflicht, kann ein Verstoß ein'
+  - 'abgerufen: AKTUALISIEREN auf 2026-06-03 (Live-Re-Verifikation).'

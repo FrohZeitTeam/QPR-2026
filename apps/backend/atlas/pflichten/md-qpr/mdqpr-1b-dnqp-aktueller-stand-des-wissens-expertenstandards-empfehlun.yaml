@@ -1,0 +1,62 @@
+id: mdqpr-1b-dnqp-aktueller-stand-des-wissens-expertenstandards-empfehlun
+titel: Aktueller Stand des Wissens / Expertenstandards (Empfehlungs-Kanal, NICHT eigenständige Pflicht)
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: QPR Teil 1b, S. 15 Nr. 4 ('der aktuelle Stand des Wissens'); fachlich DNQP-Expertenstandards;
+    gesetzlich KEIN § 113a SGB XI mehr
+  paragraph: § 113a SGB XI (aufgehoben/weggefallen, wirksam 01.07.2023); QPR Teil 1b S. 15 Nr. 4 'Basis
+    der Prüfungen'
+  link: https://md-bund.de/fileadmin/dokumente/Publikationen/SPV/PV_Qualitaetspruefung/QPR_Teil_1b_Ambulante_Betreuungsdienste_05_12_2025.pdf
+  abgerufen: '2026-06-03'
+  fassung: Aufhebung § 113a SGB XI durch Pflegeunterstützungs- und -entlastungsgesetz (PUEG) v. 19.06.2023
+    (BGBl. I Nr. 155), wirks
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Die QPR Teil 1b zieht den ''aktuellen Stand des Wissens'' als Prüfgrundlage heran (S.
+    15, Nr. 4, verbatim verifiziert); methodisch entspricht das strukturierte Vorgehen (Assessment/Informationssammlung
+    -> Planung) dem Pflegeprozess-Verständnis der DNQP-Expertenstandards. WICHTIG: § 113a SGB XI (Verbindlichkeit
+    der Expertenstandards) wurde aufgehoben (dejure: ''weggefallen''), wirksam 01.07.2023. Expertenstandards
+    sind daher Empfehlung/Stand des Wissens, keine unmittelbare Einzelpflicht; ihre Beachtung wird mittelbar
+    über § 11 Abs. 1 + § 113 SGB XI rechtlich relevant.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.1
+  - qb1.2.2
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | Erfüllung: Strukturiertes Assessment am fachlichen Stand orientieren
+  (Ressourcen-/Fähigkeitenorientierung), ohne dies als eigenständige gesetzliche Pflicht misszuverstehen.'

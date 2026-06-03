@@ -1,0 +1,72 @@
+id: mdqpr-rahmenvertrag-75-9-rahmenempfehlung-nach-132l-abs-1-sgb-v-9
+titel: 'Rahmenempfehlung nach § 132l Abs. 1 SGB V — § 9: Einzelheiten zu Inhalt und Umfang der Zusammenarbeit
+  des Leistungserbringers mit der verordnenden Ärztin/dem verordnenden Arzt (bundesweite Vertragsgru'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Rahmenempfehlungen nach § 132l Abs. 1 SGB V zur Versorgung mit außerklinischer Intensivpflege
+    vom 03.04.2023 (GKV-Spitzenverband + Bundesverbände der Leistungserbringer), § 9; verbindlich über
+    die individuellen Versorgungsverträge nach § 132l Abs. 5 SGB V — die Inhalte der Rahmenempfehlungen
+    sind den Verträgen nach Abs. 5 zugrunde zu legen (§ 132l Abs. 1 letzter Satz SGB V, verbatim verifiziert)
+  paragraph: § 9 Abs. 2 Satz 2 (Pflicht zur Information über Gesundheitszustand + Vitalzeichen-Grenzwerte
+    — 'ist verpflichtet … zu informieren'); § 9 Abs. 2 Satz 1 (Bericht bei Veränderung der Pflegesituation/der
+    verordneten Leistungen); § 9 Abs. 2 Satz 4 (unverzügliche Information bei Wegfall des AKI-Bedarfs);
+    § 9 Abs. 3 Satz 1 (unverzügliche Information bei Entwöhnungs-/Dekanülierungspotenzial) + § 9 Abs.
+    3 Satz 2 (Dokumentationspflicht); § 9 Abs. 1 (24/7-Erreichbarkeit, persönliche Erreichbarkeit). Ergänzend
+    § 10 Abs. 10 (Prozessbeschreibung für die Kommunikation mit Arzt/Pflegeteam/Geräteprovider/ggf. Heilmittelerbringer/Kostenträger
+    — verbatim verifiziert)
+  link: https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/ambulante_leistungen/ausserklinische_intensivpflege/AKI-Rahmenempfehlung-2023-04-03.pdf
+  abgerufen: '2026-06-02'
+  fassung: Rahmenempfehlung vom 03.04.2023 (bundesweit, GKV-Spitzenverband + Leistungserbringer-Bundesverbände)
+    — Titel/Datum verba
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Wortgleiche, eigenständige Pflicht auf der Vertragsebene (alle Pinpoints verbatim aus
+    dem PDF verifiziert): Der AKI-Leistungserbringer berichtet dem Arzt bei Veränderungen der Pflegesituation/der
+    verordneten Leistungen (§ 9 Abs. 2 S. 1) und ''ist verpflichtet'', den Arzt über Veränderungen des
+    Gesundheitszustandes und über Unter-/Überschreitung definierter Vitalzeichen-Grenzwerte zu informieren
+    (§ 9 Abs. 2 S. 2). Bei Wegfall des AKI-Bedarfs: unverzügliche Information (§ 9 Abs. 2 S. 4). Bei Anzeichen
+    für Entwöhnungs-/Dekanülierungspotenzial: unverzügliche Information + Dokumentation (§ 9 Abs. 3 S.
+    1+2). Diese Rahmenempfehlung wird nach § 132l Abs. 5 SGB V den individuellen Versorgungsverträgen
+    zugrunde gelegt — also genau dem Vertrag, dessen Einhaltung QB3.2.4/QB3.2.5 prüfen (QPR-Informationserfassungsfeld
+    3: ''Vertrag nach § 132l Absatz 5 SGB V'').'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.4
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Zusätzlich zur AKI-RL-Erfüllung sollte der Dienst eine schriftliche Prozessbeschreibung
+  für die Kommunikation mit den verschiedenen Akteuren (Arzt, Pflegeteam, Geräteprovider, ggf. Heilmittelerbringer,
+  Kostenträger) vorhalten (§ 10 Abs. 10) und die 24/7-/persönliche Erreichbarkeit nachweisen (§ 9 Abs.
+  1). Im konkreten Prüffall ist der individuelle Vertrag nach § 132l Abs. 5 SGB V heranzuziehen, da'

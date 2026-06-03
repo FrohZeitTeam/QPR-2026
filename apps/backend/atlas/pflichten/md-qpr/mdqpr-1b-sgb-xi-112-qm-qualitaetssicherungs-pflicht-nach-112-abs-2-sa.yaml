@@ -1,0 +1,68 @@
+id: mdqpr-1b-sgb-xi-112-qm-qualitaetssicherungs-pflicht-nach-112-abs-2-sa
+titel: QM-/Qualitätssicherungs-Pflicht nach § 112 Abs. 2 Satz 1 SGB XI (materieller Pflicht-Anker, muss)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — Soziale Pflegeversicherung
+  paragraph: § 112 Abs. 2 Satz 1
+  link: https://www.gesetze-im-internet.de/sgb_11/__112.html
+  abgerufen: '2026-06-03'
+  fassung: geltende Fassung Stand 2026 (gesetze-im-internet.de, live abgerufen 2026-06-03)
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Verbatim live bestätigt (gesetze-im-internet.de, 2026-06-03): ''Die zugelassenen Pflegeeinrichtungen
+    sind verpflichtet, Maßnahmen der Qualitätssicherung sowie ein Qualitätsmanagement nach Maßgabe der
+    Vereinbarungen nach § 113 durchzuführen und bei Qualitätsprüfungen nach § 114 mitzuwirken.'' Das ist
+    der materielle ''muss''-Pflichtanker hinter QB3.1.1: die laufende Durchführung eines einrichtungsinternen
+    QM (inkl. Verfahren zur Identifizierung von Qualitätsdefiziten) ist Rechtspflicht jeder zugelassenen
+    ambulanten Pflegeeinrichtung. Für ambulante Betreuungsdienste (QPR Teil 1b) gilt § 112 über die Verweisung
+    in § 71 Abs. 1a SGB XI entsprechend (Vorschriften für Pflegedienste sind auf Betreuungsdienste entsprechend
+    anzuwenden). § 112 Abs. 2 hat genau 2 Sätze (Satz 1 = Kernpflicht; Satz 2 = stationäre Konkretisierung),
+    live gegengezählt.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.2.2
+  - qb3.1.1
+  - qb3.1.2
+  - qb5.2.4
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 4 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb5.2.4] CODE-MAPPING WIDERLEGT (vom Dossier korrekt erkannt): Der Aufgaben-Header nennt das Item
+    ''QB3.2.4 (QB3 — Hygiene/Einrichtungsebene)''. Primaerquelle QP'
+  - '[qb5.2.4] ATLAS-INTERNE BESTAETIGUNG der Korrektur: Bereits vorhandene YAML pflichten/md-qpr/mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh.'
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb5.2.4) | OFFENE PINPOINTS vor
+  Freigabe prüfen (disputed QB-Items: qb5.2.4) | Erfüllung: Nachweis eines dokumentierten, gelebten einrichtungsinternen
+  QM, das regelhaft Verfahren zur Defizit-Identifikation anwendet (z. B. Fallbesprechungen, Pflegevisiten/Visiten,
+  interne Audits, Kennzahlen/Indikatoren) — unabhängig von externen Prüfungen.'

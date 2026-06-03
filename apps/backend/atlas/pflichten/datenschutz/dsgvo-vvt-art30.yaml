@@ -7,14 +7,15 @@ tags:
 - gesundheitsdaten
 - art-9
 - dokumentationspflicht
-readiness_qb_refs:
-- 7.3.1
 quelle:
   gesetz: Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, DSGVO)
   paragraph: Art. 30
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Art. 30 Abs. 1 (Inhalt) und Abs. 5 (Ausnahme, die für Pflege NICHT greift, da Art. 9-Verarbeitung)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Art. 30 Abs. 1 (Inhalt) und Abs. 5 (Ausnahme, die für Pflege NICHT greift, da
+    Art. 9-Verarbeitung)
+  fassung: DSGVO in Kraft seit 25.05.2018, konsolidierte Fassung (Verordnung (EU) 2016/679); seither unveraendert
+    in Art. 30 und Ar
 geltungsbereich:
   rechtsform:
   - alle
@@ -41,14 +42,16 @@ geltungsbereich:
   - kurzzeitpflege-§42
 pflicht:
   art: dokumentation
-  beschreibung: 'Der Pflegedienst muss ein internes, schriftliches oder elektronisches Verzeichnis aller Verarbeitungstätigkeiten
-    personenbezogener Daten führen. Inhalt je Verarbeitung mindestens: Name und Kontaktdaten des Verantwortlichen (ggf. Vertreter
-    und Datenschutzbeauftragter), Zwecke der Verarbeitung, Kategorien der betroffenen Personen (Klient:innen, Mitarbeitende,
-    Angehörige, Ärzt:innen), Kategorien der personenbezogenen Daten (insbesondere Gesundheitsdaten nach Art. 9), Kategorien
-    der Empfänger (Pflegekassen, MD, Hausärzte, Steuerberater, IT-Dienstleister), ggf. Drittland-Übermittlungen, vorgesehene
-    Löschfristen je Datenkategorie und eine allgemeine Beschreibung der technischen und organisatorischen Maßnahmen (TOM).
-    Die Größen-Ausnahme „< 250 Beschäftigte" greift in der Pflege NICHT, weil regelmäßig Gesundheitsdaten (besondere Kategorien
-    nach Art. 9 DSGVO) verarbeitet werden. Das VVT ist der Aufsichtsbehörde auf Anfrage unverzüglich vorzulegen.'
+  beschreibung: 'Der Pflegedienst muss ein internes, schriftliches oder elektronisches Verzeichnis aller
+    Verarbeitungstätigkeiten personenbezogener Daten führen. Inhalt je Verarbeitung mindestens: Name und
+    Kontaktdaten des Verantwortlichen (ggf. Vertreter und Datenschutzbeauftragter), Zwecke der Verarbeitung,
+    Kategorien der betroffenen Personen (Klient:innen, Mitarbeitende, Angehörige, Ärzt:innen), Kategorien
+    der personenbezogenen Daten (insbesondere Gesundheitsdaten nach Art. 9), Kategorien der Empfänger
+    (Pflegekassen, MD, Hausärzte, Steuerberater, IT-Dienstleister), ggf. Drittland-Übermittlungen, vorgesehene
+    Löschfristen je Datenkategorie und eine allgemeine Beschreibung der technischen und organisatorischen
+    Maßnahmen (TOM). Die Größen-Ausnahme „< 250 Beschäftigte" greift in der Pflege NICHT, weil regelmäßig
+    Gesundheitsdaten (besondere Kategorien nach Art. 9 DSGVO) verarbeitet werden. Das VVT ist der Aufsichtsbehörde
+    auf Anfrage unverzüglich vorzulegen.'
   verantwortlich:
   - inhaber
   - datenschutzbeauftragte
@@ -62,8 +65,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 10000000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Art. 83 Abs. 4 lit. a DSGVO (Sanktionsrahmen bis 10 Mio. EUR oder 2 % des weltweiten Vorjahresumsatzes
-    — der höhere Wert)
+  rechtsgrundlage: Art. 83 Abs. 4 lit. a DSGVO (Sanktionsrahmen bis 10 Mio. EUR oder 2 % des weltweiten
+    Vorjahresumsatzes — der höhere Wert)
   weitere_folgen: []
 status:
   vorlage_vorhanden: false
@@ -75,14 +78,28 @@ historie:
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
-  review. Die Größen-Ausnahme Art. 30 Abs. 5 greift in der Pflege definitiv nicht (Art. 9 Gesundheitsdaten). Frequenz ist
-  als `kontinuierlich` gesetzt, weil Art. 30 keine ausdrückliche Aktualisierungs- Frequenz nennt, das VVT aber jederzeit aktuell
-  vorlegbar sein muss (Abs. 4). `aufbewahrung_jahre: null`, weil Art. 30 keine Aufbewahrungsfrist für ausgediente VVT-Stände
-  regelt — Praxis-Empfehlung wäre „solange Verantwortlicher existiert", aber nicht wortlautlich belegt. Verwandte, NICHT hier
-  abgebildete Pflichten: Benennung Datenschutzbeauftragte:r (§ 38 BDSG / Art. 37 DSGVO), Informationspflichten Art. 13/14,
-  TOM-Dokumentation Art. 32, AV-Verträge Art. 28 — jeweils eigene YAMLs anzulegen. Sanktions-Festbetrag 10 Mio. EUR aus Art.
-  83 Abs. 4 lit. a wortwörtlich; der prozentuale Alternativwert (2 % Umsatz) ist für Einzel-Pflegedienste in der Regel niedriger.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
+  (echtes Re-Verifizierungsdatum) FIX: quelle.link: EUR-Lex-CELEX-Link lieferte beim Abruf nur trunkierten
+  Inhalt (Art. 30/83 nicht enthalten); als belastbare Primaerquelle dejure.org/geset FIX: pflicht.beschreibung:
+  ''... der Aufsichtsbehoerde auf Anfrage unverzueglich vorzulegen'' -> Wort ''unverzueglich'' ist NICHT
+  im Wortlaut von Art. 30 Abs.  OFFEN: Genaue Aufbewahrungsdauer ausgedienter VVT-Staende: Art. 30 regelt
+  dies nicht (aufbewahrung_jahre: null korrekt); keine  OFFEN: Prozentualer Alternativwert (2 % Jahresumsatz)
+  als ''in der Regel niedriger fuer Einzel-Pflegedienste'' ist eine Plausibil || Recherche ohne Live-Web-Tools
+  — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife review. Die Größen-Ausnahme
+  Art. 30 Abs. 5 greift in der Pflege definitiv nicht (Art. 9 Gesundheitsdaten). Frequenz ist als `kontinuierlich`
+  gesetzt, weil Art. 30 keine ausdrückliche Aktualisierungs- Frequenz nennt, das VVT aber jederzeit aktuell
+  vorlegbar sein muss (Abs. 4). `aufbewahrung_jahre: null`, weil Art. 30 keine Aufbewahrungsfrist für
+  ausgediente VVT-Stände regelt — Praxis-Empfehlung wäre „solange Verantwortlicher existiert", aber nicht
+  wortlautlich belegt. Verwandte, NICHT hier abgebildete Pflichten: Benennung Datenschutzbeauftragte:r
+  (§ 38 BDSG / Art. 37 DSGVO), Informationspflichten Art. 13/14, TOM-Dokumentation Art. 32, AV-Verträge
+  Art. 28 — jeweils eigene YAMLs anzulegen. Sanktions-Festbetrag 10 Mio. EUR aus Art. 83 Abs. 4 lit. a
+  wortwörtlich; der prozentuale Alternativwert (2 % Umsatz) ist für Einzel-Pflegedienste in der Regel
+  niedriger.'
 inferenz:
 - wenn:
     branche:
@@ -97,10 +114,32 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Jeder Pflegedienst verarbeitet ab erster Klient:in/Mitarbeiter:in Gesundheitsdaten (Art. 9 DSGVO). Die <250-MA-Ausnahme
-      aus Art. 30 Abs. 5 greift dadurch NICHT — VVT ist ab Tag 1 Pflicht und der Aufsichtsbehörde auf Anfrage vorzulegen.
-      Bußgeldrahmen bis 10 Mio. EUR / 2 % Jahresumsatz.
+    begruendung: Jeder Pflegedienst verarbeitet ab erster Klient:in/Mitarbeiter:in Gesundheitsdaten (Art.
+      9 DSGVO). Die <250-MA-Ausnahme aus Art. 30 Abs. 5 greift dadurch NICHT — VVT ist ab Tag 1 Pflicht
+      und der Aufsichtsbehörde auf Anfrage vorzulegen. Bußgeldrahmen bis 10 Mio. EUR / 2 % Jahresumsatz.
     next_steps:
     - VVT-Vorlage anlegen (Verantwortlicher, DSB, Zwecke, Datenkategorien, Empfänger, Löschfristen, TOM)
-    - 'Mindest-Verarbeitungen erfassen: Klientenakte, Personalakte, Abrechnung Pflegekasse/MD, Tourenplanung, ggf. Cloud-Pflegesoftware'
+    - 'Mindest-Verarbeitungen erfassen: Klientenakte, Personalakte, Abrechnung Pflegekasse/MD, Tourenplanung,
+      ggf. Cloud-Pflegesoftware'
     - Verantwortlichkeit zwischen Inhaber:in und DSB schriftlich klären und VVT digital signieren
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (echtes Re-Verifizierungsdatum)'
+  - 'quelle.link: EUR-Lex-CELEX-Link lieferte beim Abruf nur trunkierten Inhalt (Art. 30/83 nicht enthalten);
+    als belastbare Primaerquelle dejure.org/gesetze/DSGVO/30.html (bzw. fuer Sanktion .../83.html) '
+  - 'pflicht.beschreibung: ''... der Aufsichtsbehoerde auf Anfrage unverzueglich vorzulegen'' -> Wort
+    ''unverzueglich'' ist NICHT im Wortlaut von Art. 30 Abs. 4; dort heisst es nur ''stellen ... der Aufsichtsbe'
+  - 'fundstelle_in_quelle: praeziser fassen — Inhalt Verantwortlicher = Abs. 1, Form (schriftlich/elektronisch)
+    = Abs. 3, Vorlage Aufsichtsbehoerde = Abs. 4, Groessen-Ausnahme + Rueckausnahme Art. 9 = Abs.'
+  - 'historie/recherche_notiz: Re-Verifizierungs-Eintrag fuer 2026-06-03 ergaenzen und atlas_reife von
+    ''entwurf'' hochstufen, da tragende Aussagen gegen Primaerquelle bestaetigt.'
+  - quelle.link verweist auf einen EUR-Lex-Abruf, der nur trunkierten Verordnungstext lieferte; nicht
+    selbsttragend als Primaerbeleg.

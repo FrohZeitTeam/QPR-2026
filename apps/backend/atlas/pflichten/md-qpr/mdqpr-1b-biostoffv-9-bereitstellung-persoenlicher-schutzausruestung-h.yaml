@@ -1,0 +1,67 @@
+id: mdqpr-1b-biostoffv-9-bereitstellung-persoenlicher-schutzausruestung-h
+titel: Bereitstellung persoenlicher Schutzausruestung (Handschuhe, Schutzkleidung) durch den Arbeitgeber
+  bei Taetigkeiten mit Biostoffen
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: BioStoffV (Biostoffverordnung) § 9 — Schutzmaßnahmen
+  paragraph: '§ 9 BioStoffV; PSA-Pflicht ergibt sich aus dem Zusammenspiel § 9 Abs. 1/2 (Hygienemaßnahmen)
+    + § 9 Abs. 3 Satz 2 Nr. 5 (Reinigung/Wartung/Instandhaltung/Entsorgung der ZUR VERFUEGUNG GESTELLTEN
+    PSA — setzt Bereitstellung voraus) i.V.m. § 8 BioStoffV (Gefaehrdungsbeurteilung), § 3 Abs. 2 ArbSchG
+    und PSA-Benutzungsverordnung. KORREKTUR: Der Wortlaut steht in Abs. 3 SATZ 2 Nr. 5 (Abs. 3 hat Satz
+    1 = Chapeau, Satz 2 = nummerierte Liste), nicht nur ''Abs. 3 Nr. 5''.'
+  link: https://www.gesetze-im-internet.de/biostoffv_2013/__9.html
+  abgerufen: '2026-06-03'
+  fassung: BioStoffV idgF (Neufassung 2013, zuletzt geaendert; bundeseinheitlich gueltig 2026). § 9-Absatzstruktur
+    am Volltext best
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Der Arbeitgeber muss bei Taetigkeiten mit biologischen Arbeitsstoffen (ambulante Pflege
+    = i.d.R. Schutzstufe 2, ungezielte Taetigkeit) die erforderliche persoenliche Schutzausruestung einschl.
+    Schutzkleidung und Schutzhandschuhe zur Verfuegung stellen sowie reinigen, warten, instand halten
+    und sachgerecht entsorgen. Wortlaut § 9 Abs. 3 Satz 2 Nr. 5: ''zur Verfuegung gestellte persoenliche
+    Schutzausruestung einschliesslich Schutzkleidung zu reinigen, zu warten, instand zu halten und sachgerecht
+    zu entsorgen; Beschaeftigte muessen die bereitgestellte persoenliche Schutzausruestung verwenden,
+    solange eine Gefaehrdung besteht'' — setzt das Bereitstellen voraus. Konkretisiert durch TRBA 250.
+    Hinweis: Es gibt KEINE eigene BioStoffV-Nummer ''Bereitstellung in ausreichender Stueckzahl''; die
+    Bereitstellungspflicht ist eine Zusammenschau aus § 8/§ 9 BioStoffV + § 3 ArbSchG + PSA-BV.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.3
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.3) | Erfüllung: Nachweis:
+  Gefaehrdungsbeurteilung biologische Arbeitsstoffe (§ 8 BioStoffV), Hygieneplan/Hautschutzplan, Betriebsanweisung,
+  dokumentierte Bereitstellung und Bestaende (Spender, Handschuhe in passenden Groessen, Schutzkittel/-schuerzen),
+  Beschaffungs-/Lagernachweise.'

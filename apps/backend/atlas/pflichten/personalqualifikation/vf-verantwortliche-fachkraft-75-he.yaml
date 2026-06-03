@@ -1,0 +1,74 @@
+id: vf-verantwortliche-fachkraft-75-he
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Hessen
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: 'Hessen hat KEINEN ambulanten Landesrahmenvertrag nach §75 Abs. 1 SGB XI (bestätigt durch BAGFW-Übersicht:
+    ambulant "fehlt"). Maßgebliche Landesregelung ist (1) der Musterversorgungsvertrag nach §72 SGB XI
+    für ambulante Pflegedienste (Fassung gültig ab 01.09.2022) — §12 "Leitende Pflegefachkraft" verweist
+    nur auf §71 Abs. 1 und 3 SGB XI — sowie (2) das konkretisierende vdek-Hessen-Merkblatt "Erläuterungen
+    zum Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen" (Stand September 2024) der Landesverbände
+    der Pflegekassen in Hessen, das die fachlichen VF-Voraussetzungen ausbuchstabiert.'
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: 'https://www.vdek.com/LVen/HES/Vertragspartner/Pflege/ambulante-pflege.html (Merkblatt: https://www.vdek.com/content/vdeksite/LVen/HES/Vertragspartner/Pflege/ambulante-pflege/_jcr_content/par/download_1416359137/file.res/Merkblatt%20zur%20Checkliste%20ambulant%20allgemein%20Sept.%2024.pdf
+    ; Versorgungsvertrag: https://www.vdek.com/LVen/HES/Vertragspartner/Pflege/ambulante-pflege/_jcr_content/par/download/file.res/Versorgungsvertrag.pdf
+    )'
+  abgerufen: '2026-06-03'
+  fassung: 'Versorgungsvertrag §72 SGB XI: Fassung gültig ab 01.09.2022. Zulassungs-Merkblatt: Stand September
+    2024.'
+  fundstelle_in_quelle: 'Versorgungsvertrag §72 SGB XI, §12 "Leitende Pflegefachkraft" Abs. 1-2 (Pflege
+    unter ständiger Verantwortung einer Pflegefachkraft i.S.d. §71 Abs. 1 und 3 SGB XI). Konkretisierung:
+    vdek-Hessen "Erläut'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - HE
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Hessen nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja, ausdrücklich gefordert. Wortlaut
+    Merkblatt: ''Die verantwortliche Pflegefachkraft muss in dieser Funktion in einem sozialversicherungspflichtigen
+    Beschäftigungsverhältnis tätig sein.'' Kein konkreter Stunden-/Prozentwert im Merkblatt genannt. |
+    Mindestumfang: Nicht ausdrücklich beziffert. Weder der Versorgungsvertrag §72 (§12) noch das Zulassungs-Merkblatt
+    (Stand Sept. 2024) nennen eine konkrete Mindest-Wochenstundenzahl oder Vollzeitpflicht. Anforderung
+    ist ''ständige Verantwortung'' (§12 Abs.1 Versorgungsvertrag) plus sozialversicherungspflichtige Beschäftigung
+    in dieser Funktion. | Stellensplitting: Nicht ausdrücklich geregelt. Die hessischen Dokumente sprechen
+    durchgängig von ''einer'' verantwortlichen Pflegefachkraft und einer ''stellvertretenden'' Pflegefachkraft;
+    eine ausdrückliche Erlaubnis oder Quote für Aufteilung der VF-Funktion auf mehrere Personen ist nicht
+    enthalten. -> offen. | Inhaber als VF: Nicht ausdrücklich geregelt. Die hessischen Quellen verbieten
+    dies nicht und stellen keine besonderen Bedingungen auf; die Funktion knüpft an Qualifikation und
+    sozialversicherungspflichtige Beschäftigung ''in dieser Funktion'' an. Ob ein Inhaber zugleich VF
+    sein darf -> offen (nicht explizit aus den Quellen ableitbar). | Vertretung: Ja: Es ist eine examinierte
+    Pflegefachkraft als stellvertretende (verantwortliche) Pflegefachkraft '
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: ueberarbeitung
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Hessen
+  bearbeiter: mdqpr-16laender-vf-workflow
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | DÜNNE BASIS: kein/unvollständig
+  ausformulierter §75-RV — Re-Recherche/Primärquellen-Sichtung nötig. | OFFEN: Hessen hat KEINEN ambulanten
+  Landesrahmenvertrag nach §75 Abs. 1 SGB XI (BAGFW-Übersicht Stand Jan. 2018: ambulant fehlt; nur voll-/teilstationär
+  vorhanden). Die VF-Kriterien stammen daher aus dem Mus | OFFEN: Mindest-Wochenstundenzahl / Vollzeitpflicht
+  der VF ist in den hessischen Dokumenten NICHT beziffert (nur ''ständige Verantwortung'' + sozialversicherungspflichtige
+  Beschäftigung ''in dieser Funktion''). K | OFFEN: Zulässigkeit und ggf. Quote eines Stellensplittings
+  (Aufteilung der VF-Funktion auf mehrere Personen) ist nicht ausdrücklich geregelt -> offen.'

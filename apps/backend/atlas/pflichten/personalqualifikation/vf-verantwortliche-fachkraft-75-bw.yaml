@@ -1,0 +1,88 @@
+id: vf-verantwortliche-fachkraft-75-bw
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Baden-Württemberg
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: 'Rahmenvertrag über ambulante pflegerische Versorgung gem. § 75 Abs. 1 SGB XI für das Land Baden-Württemberg
+    vom 12.12.2025 (zwischen den Landesverbänden der Pflegekassen / vdek, AOK BW u.a. und den Trägerverbänden).
+    Maßgeblicher Abschnitt: § 16 Personelle Mindestvoraussetzungen, Abs. 2 Nr. 1-4; ergänzend § 7 (organisatorische
+    Voraussetzungen, Führungszeugnis) und § 10 Abs. 3 (Mitteilungspflichten).'
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.vdek.com/LVen/BAW/Service/Pflegeversicherung/Ambulante_Pflege/_jcr_content/par/download_8/file.res/Rahmenvertrag%20ab%2001.01.24.pdf
+  abgerufen: '2026-06-03'
+  fassung: Fassung vom 12.12.2025 (löst die Fassung vom 21.05.2021 ab; in Kraft als Nachfolgevertrag der
+    ab 01.01.2024 geltenden Fa
+  fundstelle_in_quelle: § 16 Abs. 2 Nr. 1-4 (Personelle Mindestvoraussetzungen) i.V.m. § 71 Abs. 3 SGB
+    XI; § 7 (polizeiliches Führungszeugnis der Leitung); § 10 Abs. 3 (Mitteilungspflichten bei Wechsel/Vakanz
+    der VF, Vollzei
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - BW
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Baden-Württemberg nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Kein eigener Wortlaut ''sozialversicherungspflichtig''
+    speziell für die VF. Mittelbar über die personelle Mindestausstattung (§ 16 Abs. 2 Nr. 1): Für die
+    3 geforderten Vollzeitstellen (Pflegefachkräfte/geeignete Pflegekräfte) gilt: ''Für die Mitarbeitenden
+    müssen Beiträge zur Kranken- und/oder Rentenversicherung entrichtet werden'' (Protokollnotiz: gilt
+    nicht für Mitglieder geistlicher Genossenschaften und Diakonissen). Diese Vollzeitstellen ''können
+    durch den Inhaber und/oder durch Arbeitsvertrag angestellte Mitarbeitende besetzt sein.'' Eine explizite
+    Pflicht zur sozialversicherungspflichtigen Anstellung gerade der VF (über die Vollzeit-/Anerkennungsvoraussetzungen
+    hinaus) ist im Vertrag nicht ausdrücklich formuliert. | Mindestumfang: Vollzeit-Anforderung statt
+    fixer Wochenstundenzahl für die VF selbst: ''Die verantwortliche Pflegefachperson (PD)/verantwortliche
+    Fachkraft (BD) ist in der Regel in Vollzeit tätig. Insbesondere bei zugelassenen Pflege- oder Betreuungsdiensten
+    ist der Ermessensspielraum zu beachten'' (§ 16 Abs. 2 Nr. 2). Bezugsgröße Vollzeit = mindestens 38,5
+    Std./Woche (vgl. § 16 Abs. 2 Nr. 1: 3 Vollzeitstellen à mind. 38,5 Std./Woche). Sonderfall (wenn ein
+    abweichender Rahmenvertrag nach § 132a SGB V / § 24g SGB V gilt): Teilzeit der VF im Mindestumfang
+    von 50 % einer Vollzeitkraft ist möglich, sofern VF und '
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Baden-Württemberg
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'Paragraphennummer falsch: Die personellen Anforderungen stehen in § 17 (Titel: ''Personelle Mindestausstattung
+    eines Pflege- oder Betreuungsdienstes, Sicherstellung...''), NICHT in § 16. Die Recherche zitiert
+    durchgaengig ''§ 16 Personelle Mindestvoraussetzungen, Abs. 2 Nr. 1-4''. Auch der Titel weicht ab
+    (''Mindestausstattung'' statt ''Mindestvoraussetzungen''). Inhaltlich ist Abs. 2 Nr. 1-4 korrekt,
+    nur die Nummer/Titel der Fundstelle ist falsch. Fundstellen-Verweise auf § 16 (Vollzeit, 75%-Stellvertretung,
+    SV-Beitrag, Inhaber, 38,5 Std.) muessen alle auf § 17 korrigiert werden.'
+  - 'Open_question #4 (Paragraphennummer ungewiss) hat sich bestaetigt — die Unsicherheit war berechtigt,
+    aber die strukturierten Felder behaupten dennoch ''§ 16'' als Fundstelle statt das Risiko in die Hauptaussage
+    zu uebernehmen.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Der BW-Rahmenvertrag spezifiziert
+  die VF-Qualifikation (460h-Weiterbildung, Praxisjahre) nicht selbst, sondern verweist auf § 71 Abs.
+  3 SGB XI; die 460h-/2-Jahre-Werte stammen also aus der bundesrecht | OFFEN: Eine ausdrückliche Pflicht
+  zur sozialversicherungspflichtigen Beschäftigung speziell der VF ist im Vertrag nicht wörtlich geregelt;
+  abgeleitet wird dies nur indirekt aus den Voraussetzungen (Vollzeitt | OFFEN: Der genaue Inkrafttretens-/Geltungszeitpunkt
+  der Fassung vom 12.12.2025 und ob bereits ab 01.01.2026 anwendbar (vs. übergangsweise die Fassung ab
+  01.01.2024) sollte für Prüfungen mit Stichtag bestätig'

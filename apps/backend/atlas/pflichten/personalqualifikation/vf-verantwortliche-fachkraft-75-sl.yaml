@@ -1,0 +1,99 @@
+id: vf-verantwortliche-fachkraft-75-sl
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Saarland
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: 'Rahmenvertrag gemäß § 75 Abs. 1 SGB XI zur ambulanten pflegerischen Versorgung im Saarland
+    (zwischen den Landesverbänden der Pflegekassen im Saarland — AOK Rheinland-Pfalz/Saarland, BKK-LV
+    Mitte, KNAPPSCHAFT, IKK Südwest, SVLFG, vdek als Bevollmächtigter — unter Beteiligung des PKV-Verbandes,
+    des Medizinischen Dienstes und der Träger der ambulanten Pflegeeinrichtungen / Saarländische Pflegegesellschaft).
+    Maßgeblich: § 8 (Organisatorische und personelle Voraussetzungen) und § 17 Abs. 4–7 (Sicherstellung
+    der Leistungen, Qualifikation des Personals). Die konkreten Qualifikationsanforderungen werden über
+    § 71 Abs. 3 SGB XI i.V.m. Ziffer 3.1.5.1–3.1.5.5 der bundeseinheitlichen Maßstäbe und Grundsätze (MuG)
+    nach § 113 SGB XI in der ambulanten Pflege eingebunden, auf die der Rahmenvertrag ausdrücklich verweist.'
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.biva.de/dokumente/gesetze/Landesrahmenvertrag_AP_SL.pdf
+  abgerufen: '2026-06-03'
+  fassung: 'Rahmenvertrag-Dokument trägt im Kopf ''Stand: Unterschriftsverfahren'' (50-seitige PDF inkl.
+    Anlagen, 25 Seiten Vertragste'
+  fundstelle_in_quelle: 'Rahmenvertrag gem. § 75 Abs. 1 SGB XI zur ambulanten pflegerischen Versorgung
+    im Saarland: § 8 Abs. 1 (ständige Verantwortung einer VF), § 8 Abs. 4 d)/g) (Nachweise: Führungszeugnis,
+    Berufsqualifikati'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - SL
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Saarland nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja, ausdrücklich gefordert. Rahmenvertrag
+    SL § 17 Abs. 4 Satz 1: ''Für die Funktion der Verantwortlichen Pflegefachkraft ist ein Beschäftigungsumfang
+    von 1,0 Vollzeit-Äquivalent in einem sozialversicherungspflichtigen Beschäftigungsverhältnis erforderlich
+    ...''. Ausnahme von der SV-Pflicht (§ 17 Abs. 4 Satz 3): gilt nicht für Personen, die als Eigentümer
+    oder Geschäftsführer oder als Mitglied einer geistlichen Genossenschaft, Diakonissen oder Kirchenbeamte
+    im jeweiligen Pflegedienst hauptberuflich tätig sind. Inhaltsgleich MuG Ziffer 3.1.5.5: VF muss in
+    dieser Funktion in einem sozialversicherungspflichtigen Beschäftigungsverhältnis tätig sein; erfüllt
+    auch, sofern VF Eigentümer/Gesellschafter des Dienstes ist und der Tätigkeitsschwerpunkt der PDL sich
+    auf diesen Dienst bezieht. | Mindestumfang: 1,0 Vollzeit-Äquivalent (VZÄ) gefordert; Besetzung der
+    Stelle jedoch auch in Teilzeit für mindestens 50 % der tarifvertraglichen bzw. üblichen Arbeitszeit
+    möglich (Rahmenvertrag SL § 17 Abs. 4 Satz 1). Konkrete Stundenzahl je Woche nicht im Vertrag genannt
+    — abhängig vom Tarif/üblicher Arbeitszeit (50% davon als Mindestbesetzung). Zusätzlich sind weitere
+    Pflegefachkräfte mit Qualifikation nach § 71 Abs. 3 SGB XI zu beschäftigen, deren Arbeitszeiten in
+    Summe einer Vollzeitkraft entsprechen (§ 17 Abs. 4 Satz 4). | Stellensplitting: Grundsä'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Saarland
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'FAKTISCHE KORREKTUR einer open_question: Die Recherche behauptet, das Inkrafttretensdatum 01.10.2020
+    stamme nur aus einer Branchenmeldung (pflegeinform.de) und nicht aus dem Vertragstext. Das ist falsch.
+    Der Vertragstext selbst legt es fest: § 36 Abs. 1 (Seite 22, Z.1211 der extrahierten PDF) lautet woertlich
+    ''Dieser Rahmenvertrag tritt am 01.10.2020 in Kraft.'' Die open_question dazu ist somit gegenstandslos.
+    Der Header ''Stand: Unterschriftsverfahren'' und die leeren Datumsfelder im Unterschriftsblock (Seite
+    23) bedeuten nur, dass die veroeffentlichte BIVA-Kopie das Vor-Unterschrifts-Layout ist; das Inkrafttretensdatum
+    ist vertragsintern fixiert.'
+  - 'Geringfuegige Absatznummerierung in § 17 Abs. 4: Die SV-Ausnahme fuer Eigentuemer/Geschaeftsfuehrer/geistliche
+    Genossenschaft/Diakonissen/Kirchenbeamte steht in Satz 2 (nicht Satz 3, wie zitiert). Die Regel zu
+    ''weitere Pflegefachkraefte... in der Summe einer Vollzeitkraft'' steht in Satz 3 (von der Recherche
+    als ''Satz 4'' bezeichnet). Inhaltlich beide korrekt, nur Satznummern verschoben.'
+  - 'Die Recherche zitiert ''acht Jahre'' (Anlage 2 Nr. 1c) als VF-Berufserfahrungsfrist. Verifiziert
+    (extrahierte PDF Z.2553/2554). HINWEIS: Im Dokument gibt es eine zweite, nicht VF-bezogene ''acht-Jahre''-Stelle
+    bei Leistungskomplex 18b (pflegerische Betreuung in Psychiatrie/Gerontopsychiatrie, 360-Std.-Gerontopsych.-Fortbildung)
+    — diese ist nicht mit der VF-Berufserfahrung zu verwechseln. Die Recherche stuetzt die acht-Jahre-Frist
+    korrekt auf Anlage 2 Nr. 1c.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Das vorliegende Rahmenvertrags-PDF
+  (BIVA-Quelle) trägt im Kopf ''Stand: Unterschriftsverfahren'' und nennt kein explizites Unterzeichnungs-/Inkrafttretensdatum
+  im Text; das Datum 01.10.2020 stammt aus e | OFFEN: Diskrepanz bei der Berufserfahrungs-Rahmenfrist:
+  Die SL-Anlage 2 (Nr. 1c) formuliert ''innerhalb der letzten ACHT Jahre mind. zwei Jahre hauptberuflich
+  (§ 71 Abs. 3 SGB XI)'', die bundeseinheitliche MuG | OFFEN: Das Stellensplitting 0,75+0,25 VZAE (§ 17
+  Abs. 5 d) ist textlich in den Kontext des raeumlichen Verbunds mit einer Tagespflege gestellt. Ob diese
+  Aufteilungsmoeglichkeit auch fuer einen reinen, allein'

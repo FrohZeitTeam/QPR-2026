@@ -1,0 +1,70 @@
+id: mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh
+titel: KRINKO-/RKI-Empfehlungen — fachlicher Maßstab für Inhalt und Aktualität der Hygiene-Verfahrensweisen
+  (Empfehlung; Vermutungswirkung über § 35 Abs. 1 Satz 2 IfSG)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Empfehlungen der Kommission für Infektionsprävention in medizinischen Einrichtungen und in Einrichtungen
+    und Unternehmen der Pflege und Eingliederungshilfe (KRINKO) beim Robert Koch-Institut (Vermutungswirkung
+    verankert in § 35 Abs. 1 Satz 2 IfSG i.V.m. § 23 Abs. 1 IfSG)
+  paragraph: kein eigener § für die Empfehlungen; Vermutungswirkung für Pflegeeinrichtungen in § 35 Abs.
+    1 Satz 2 IfSG (NICHT § 23 Abs. 3 Satz 2 — das ist die Krankenhaus-Schiene)
+  link: https://www.gesetze-im-internet.de/ifsg/__35.html
+  abgerufen: '2026-06-03'
+  fassung: 'jeweils aktuelle KRINKO-Empfehlungen (laufend fortgeschrieben); IfSG-Vermutungswirkung in
+    der Fassung v. 16.09.2022 (in '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Für ambulante Pflegedienste steht die Vermutungswirkung in § 35 Abs. 1 SATZ 2 IfSG (am
+    Volltext gegengezählt, bestätigt; verbatim): ''Die Einhaltung des Standes der medizinischen Wissenschaft
+    oder der Pflegewissenschaft im Hinblick auf die Infektionsprävention im Rahmen der Durchführung medizinischer
+    oder pflegerischer Maßnahmen wird vermutet, wenn jeweils die veröffentlichten Empfehlungen der Kommission
+    für Infektionsprävention in medizinischen Einrichtungen und in Einrichtungen und Unternehmen der Pflege
+    und Eingliederungshilfe nach § 23 Absatz 1 beachtet worden sind.'' (Die parallele Vermutungswirkung
+    in § 23 Abs. 3 Satz 2 gilt für Krankenhäuser/medizinische Einrichtungen, nicht für ambulante Pflegedienste.)
+    KRINKO liefert den inhaltlichen Maßstab, gegen den die regelmäßige Überprüfung der Verfahrensweisen
+    erfolgt; KRINKO selbst ist Empfehlung/fachliche Referenz, KEINE eigenständige Pflicht. Ergänzender
+    Guardrail: Auch die DNQP-Expertenstandards sind seit Aufhebung des § 113a SGB XI (durch das PUEG,
+    BGBl. 2023 I Nr. 155 v. 19.06.2023, zum 01.07.2023) keine unmittelbar verbindliche Pflicht mehr, sondern
+    fachliche Empfehlung — daher hier konsequent ''art: empfehlung''.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb5.2.4
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend:  | FREIGABE: externer Rechtsreview
+  empfohlen (QB-Items: qb5.2.4) | Erfüllung: Hygieneplan/Verfahrensweisen mit KRINKO-Bezug und Datum versehen;
+  bei jeder Revision aktuelle KRINKO-Fassungen (Händehygiene, Flächendesinfektion, MRSA, Aufbereitung
+  von Medizinprodukten) gegenprüfen und Revisionsdatum dokumentieren — genau die ''regelmäßige Überprüfung''
+  aus QB5.2.4.'

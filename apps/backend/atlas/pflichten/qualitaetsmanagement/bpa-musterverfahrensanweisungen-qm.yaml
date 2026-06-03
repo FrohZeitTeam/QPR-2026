@@ -9,13 +9,15 @@ tags:
 - md-pruefung
 - mug-ambulant
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) — i.V.m. Massstaebe und Grundsaetze (MuG) ambulant nach § 113 SGB XI
+  gesetz: Sozialgesetzbuch XI (SGB XI) — i.V.m. Massstaebe und Grundsaetze (MuG) ambulant nach § 113 SGB
+    XI
   paragraph: § 113
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 113 Abs. 1 SGB XI — Massstaebe und Grundsaetze zur Sicherung und Weiterentwicklung der Pflegequalitaet;
-    Konkretisierung der Anforderung an einrichtungsinternes Qualitaetsmanagement in der jeweils gueltigen MuG ambulant (Qualitaetsausschuss
-    nach § 113b SGB XI).
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 113 Abs. 1 SGB XI — Massstaebe und Grundsaetze zur Sicherung und Weiterentwicklung
+    der Pflegequalitaet; Konkretisierung der Anforderung an einrichtungsinternes Qualitaetsmanagement
+    in der jeweils gueltigen MuG ambulant (Qualitaetsausschuss nach § 113b SGB XI).
+  fassung: SGB XI § 113 geltende Fassung 2026; MuG ambulant Fassung 28.04.2025, gültig ab 01.07.2026 (Bundesanzeiger-Veröffentlichu
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,20 +31,21 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Pflegedienste muessen ihre wesentlichen Pflege-, Versorgungs- und Organisationsablaeufe in schriftlichen
-    Verfahrensanweisungen (VA) festlegen und im einrichtungsinternen QM-Handbuch vorhalten. Inhalt: u.a. Pflegeprozess, Medikamentenmanagement,
-    Sturzprophylaxe, Wundversorgung, Hygiene, Notfall, Beschwerdemanagement, Personalfuehrung. bpa-Muster-Verfahrensanweisungen
-    sind kein gesetzlich vorgeschriebenes Dokument, gelten aber bei MD-Pruefungen als faktischer Branchenstandard — gleichwertige
-    Eigen- oder Fremdvorlagen (DBfK, AWO, Diakonie, Caritas, Vincentz) sind ebenso zulaessig. Wer als bpa-Mitglied die Verbandsmuster
-    nutzt, kann diese in der MD-Pruefung als ‚angemessen‘ argumentieren; wer eigene Vorlagen einsetzt, muss inhaltliche Gleichwertigkeit
-    nachweisen koennen.'
+  beschreibung: 'Pflegedienste muessen ihre wesentlichen Pflege-, Versorgungs- und Organisationsablaeufe
+    in schriftlichen Verfahrensanweisungen (VA) festlegen und im einrichtungsinternen QM-Handbuch vorhalten.
+    Inhalt: u.a. Pflegeprozess, Medikamentenmanagement, Sturzprophylaxe, Wundversorgung, Hygiene, Notfall,
+    Beschwerdemanagement, Personalfuehrung. bpa-Muster-Verfahrensanweisungen sind kein gesetzlich vorgeschriebenes
+    Dokument, gelten aber bei MD-Pruefungen als faktischer Branchenstandard — gleichwertige Eigen- oder
+    Fremdvorlagen (DBfK, AWO, Diakonie, Caritas, Vincentz) sind ebenso zulaessig. Wer als bpa-Mitglied
+    die Verbandsmuster nutzt, kann diese in der MD-Pruefung als ‚angemessen‘ argumentieren; wer eigene
+    Vorlagen einsetzt, muss inhaltliche Gleichwertigkeit nachweisen koennen.'
   verantwortlich:
   - qmb
   - pdl
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme des Pflegebetriebs / vor erster MD-Qualitaetspruefung; danach Aktualisierung bei jeder relevanten
-    Rechts-, Richtlinien- oder Prozessaenderung.
+  erste_faelligkeit: vor Aufnahme des Pflegebetriebs / vor erster MD-Qualitaetspruefung; danach Aktualisierung
+    bei jeder relevanten Rechts-, Richtlinien- oder Prozessaenderung.
   nachweis:
     typ: qm-handbuch-mit-verfahrensanweisungen
     format: digital-signiert
@@ -51,9 +54,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte OWi-Sanktion. Indirekte Folgen bei QM-Defiziten ueber § 115 SGB XI (Massnahmenbescheid, Verguetungskuerzung),
-    Pruefergebnis-Veroeffentlichung (Transparenzbericht / Pflegenoten-Nachfolge nach QDVS) sowie ggfs. Versorgungsvertragskuendigung
-    nach § 74 SGB XI.
+  rechtsgrundlage: Keine direkte OWi-Sanktion. Indirekte Folgen bei QM-Defiziten ueber § 115 SGB XI (Massnahmenbescheid,
+    Verguetungskuerzung), Pruefergebnis-Veroeffentlichung (Transparenzbericht / Pflegenoten-Nachfolge
+    nach QDVS) sowie ggfs. Versorgungsvertragskuendigung nach § 74 SGB XI.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -68,19 +71,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle bpa-Verbandsstandards, Inventar-Achse verbaende)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bussgelder manuell verifizieren vor Atlas-Reife review.
-  Wichtig: bpa-Muster selbst sind KEINE Rechtsnorm und nicht bussgeldbewehrt; die Pflicht zur Verfahrensanweisung leitet sich
-  aus § 113 SGB XI i.V.m. den Massstaeben und Grundsaetzen (MuG ambulant, beschlossen vom Qualitaetsausschuss nach § 113b
-  SGB XI) ab. bpa-Vorlagen sind ein faktischer Branchenmassstab fuer ‚angemessenes QM‘ in der MD-Pruefung — gleichwertig sind
-  DBfK-, AWO-, Diakonie-, Caritas- und Vincentz-Vorlagen. md_qpr_aspekt qb1 (Aufbau-/Ablauforganisation, QM) ist generisch
-  gesetzt — exakte Aspekt-Codes (qb1.x) gegen aktuelle QPR-Aspektliste pruefen. Aufbewahrungsfrist offen (Dokumente solange
-  gueltig + Vorhaltepflicht). Achse: verbaende.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Hinweis auf die aktuelle
+  Fassung ergänzen — MuG ambulant Fassung 28.04.2025, in Kraft 01.07.2026 (zeitgleich mit angepasster
+  QPR nach § FIX: quelle.paragraph / fundstelle_in_quelle: Verbindlichkeit präzisieren — die Unmittelbar-Verbindlich-Klausel
+  steht in § 113 Abs. 1 SATZ 11 SGB XI (verif FIX: sanktion.rechtsgrundlage: Absatz-Präzisierung bei §
+  115 SGB XI — Maßnahmenbescheid = § 115 Abs. 1; Vergütungskürzung = § 115 Abs. 3 (für die Dauer der OFFEN:
+  MuG-Volltext (Fassung 28.04.2025, Teil 1b) nicht im Detail gegen die exakte Formulierungs-/Dokumentationspflicht
+  für sch OFFEN: md_qpr_aspekt qb1 / pruefteil ''2'': generisch gesetzt; exakte Aspekt-Codes gegen die
+  ab 01.07.2026 angepasste QPR (§ 114a || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bussgelder
+  manuell verifizieren vor Atlas-Reife review. Wichtig: bpa-Muster selbst sind KEINE Rechtsnorm und nicht
+  bussgeldbewehrt; die Pflicht zur Verfahrensanweisung leitet sich aus § 113 SGB XI i.V.m. den Massstaeben
+  und Grundsaetzen (MuG ambulant, beschlossen vom Qualitaetsausschuss nach § 113b SGB XI) ab. bpa-Vorlagen
+  sind ein faktischer Branchenmassstab fuer ‚angemessenes QM‘ in der MD-Pruefung — gleichwertig sind DBfK-,
+  AWO-, Diakonie-, Caritas- und Vincentz-Vorlagen. md_qpr_aspekt qb1 (Aufbau-/Ablauforganisation, QM)
+  ist generisch gesetzt — exakte Aspekt-Codes (qb1.x) gegen aktuelle QPR-Aspektliste pruefen. Aufbewahrungsfrist
+  offen (Dokumente solange gueltig + Vorhaltepflicht). Achse: verbaende.'
 inferenz:
 - wenn:
     branche:
@@ -94,12 +110,13 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: Einrichtungsinternes QM mit schriftlichen Verfahrensanweisungen ist nach § 113 SGB XI i.V.m. den Maßstäben
-      und Grundsätzen (MuG) für alle SGB-XI-Pflegeeinrichtungen (ambulant, stationär, Tages- und Kurzzeitpflege) verpflichtend.
-      bpa-Muster oder gleichwertige Verbandsvorlagen sind in der MD-Prüfung faktischer Branchenstandard.
+    begruendung: Einrichtungsinternes QM mit schriftlichen Verfahrensanweisungen ist nach § 113 SGB XI
+      i.V.m. den Maßstäben und Grundsätzen (MuG) für alle SGB-XI-Pflegeeinrichtungen (ambulant, stationär,
+      Tages- und Kurzzeitpflege) verpflichtend. bpa-Muster oder gleichwertige Verbandsvorlagen sind in
+      der MD-Prüfung faktischer Branchenstandard.
     next_steps:
-    - QM-Handbuch mit Verfahrensanweisungen (Pflegeprozess, Medikamente, Sturz, Wunde, Hygiene, Notfall, Beschwerde) erstellen
-      oder beziehen (bpa/DBfK/AWO/Diakonie/Caritas/Vincentz).
+    - QM-Handbuch mit Verfahrensanweisungen (Pflegeprozess, Medikamente, Sturz, Wunde, Hygiene, Notfall,
+      Beschwerde) erstellen oder beziehen (bpa/DBfK/AWO/Diakonie/Caritas/Vincentz).
     - Verantwortlichkeit bei QMB/PDL/Inhaber dokumentieren.
     - Vor erster MD-Qualitätsprüfung Vollständigkeit und Aktualität prüfen.
     review_in_monaten: 12
@@ -112,9 +129,9 @@ inferenz:
       - kurzzeitpflege
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht ergibt sich aus § 113 SGB XI für ambulante/stationäre/Tages-/Kurzzeitpflege. Andere Settings (z.B.
-      Intensivpflege-ambulant, Hospiz, betreutes Wohnen, Pflege-WG §38a) fallen nicht unter den Geltungsbereich dieser MuG-bezogenen
-      VA-Pflicht.
+    begruendung: Pflicht ergibt sich aus § 113 SGB XI für ambulante/stationäre/Tages-/Kurzzeitpflege.
+      Andere Settings (z.B. Intensivpflege-ambulant, Hospiz, betreutes Wohnen, Pflege-WG §38a) fallen
+      nicht unter den Geltungsbereich dieser MuG-bezogenen VA-Pflicht.
     next_steps:
     - Bei Ausweitung auf SGB-XI-Versorgungsvertrag (ambulant/stationär/Tages-/Kurzzeitpflege) erneut prüfen.
     review_in_monaten: 24
@@ -124,8 +141,30 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne SGB-XI-Versorgungsvertrag greift die MuG-/§113-Pflicht zum einrichtungsinternen QM mit Verfahrensanweisungen
-      nicht. Reine SGB-V-, Privatzahler- oder §45b-Anbieter ohne SGB-XI-Zulassung sind nicht adressiert.
+    begruendung: Ohne SGB-XI-Versorgungsvertrag greift die MuG-/§113-Pflicht zum einrichtungsinternen
+      QM mit Verfahrensanweisungen nicht. Reine SGB-V-, Privatzahler- oder §45b-Anbieter ohne SGB-XI-Zulassung
+      sind nicht adressiert.
     next_steps:
     - Sobald SGB-XI-Versorgungsvertrag abgeschlossen wird, Pflicht reaktivieren.
     review_in_monaten: 18
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: Hinweis auf die aktuelle Fassung ergänzen — MuG ambulant Fassung 28.04.2025, in Kraft
+    01.07.2026 (zeitgleich mit angepasster QPR nach § 114a Abs. 7 SGB XI); der neue Teil 1b ersetzt ab '
+  - 'quelle.paragraph / fundstelle_in_quelle: Verbindlichkeit präzisieren — die Unmittelbar-Verbindlich-Klausel
+    steht in § 113 Abs. 1 SATZ 11 SGB XI (verifiziert via dejure.org und buzer.de); das einrichtu'
+  - 'sanktion.rechtsgrundlage: Absatz-Präzisierung bei § 115 SGB XI — Maßnahmenbescheid = § 115 Abs. 1;
+    Vergütungskürzung = § 115 Abs. 3 (für die Dauer der Pflichtverletzung). § 74 SGB XI für Versorgungsve'
+  - 'quelle.abgerufen: auf 2026-06-03 aktualisieren (re-verifiziert mit Live-Primärquellen).'
+  - 'Verweis ''QDVS / Transparenzbericht / Pflegenoten-Nachfolge'': korrekt als Qualitätsdarstellung nach
+    § 115 SGB XI rubriziert; Begriff ''Pflegenoten-Nachfolge'' ist umgangssprachlich — formal Qualitätsdars'
+  - 'Fehlende Satz-Präzision: Verbindlichkeit ist § 113 Abs. 1 Satz 11 (nicht nur ''Abs. 1''); QM-Verankerung
+    ist Satz 1.'

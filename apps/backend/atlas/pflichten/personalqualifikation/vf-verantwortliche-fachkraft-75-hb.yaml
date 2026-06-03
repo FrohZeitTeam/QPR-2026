@@ -1,0 +1,102 @@
+id: vf-verantwortliche-fachkraft-75-hb
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Bremen
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: Maßgeblich für die konkreten VF-Kriterien in Bremen sind die bundesweit unmittelbar verbindlichen
+    „Maßstäbe und Grundsätze für die Qualität und Qualitätssicherung sowie für die Entwicklung eines einrichtungsinternen
+    Qualitätsmanagements nach § 113 SGB XI in der ambulanten Pflege" (vom 27.05.2011, zuletzt geändert
+    am 24.10.2023), Abschnitt 2.3. Der eigentliche ambulante Bremer Landesrahmenvertrag nach § 75 Abs.
+    1 SGB XI („Rahmenvertrag über die ambulante pflegerische Versorgung gemäß § 75 Abs. 1 SGB XI", Stand
+    31.03.1995, in Kraft seit 01.04.1995) enthält in § 19 (Sicherstellung der Leistungen, Qualifikation
+    des Personals) selbst KEINE konkreten VF-Qualifikationskriterien, sondern verweist auf die Qualitätsvereinbarung
+    nach § 80 SGB XI (heute abgelöst durch die MuG nach § 113 SGB XI) und verlangt nur, dass der Träger
+    die fachliche Qualifikation der verantwortlichen Pflegefachkraft und ihrer Stellvertretung gegenüber
+    den Landesverbänden der Pflegekassen nachweist (§ 19 Abs. 4).
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.vdek.com/LVen/BRE/Vertragspartner/Pflegeversicherung/ambulante-pflege.html
+  abgerufen: '2026-06-03'
+  fassung: 'Bremer Landesrahmenvertrag ambulant: Stand 31.03.1995 (in Kraft 01.04.1995); auf der vdek-Seite
+    Bremen als „Stand 31.05.'
+  fundstelle_in_quelle: 'MuG § 113 SGB XI ambulant, Abschnitt 2.3 „Personelle Strukturanforderungen":
+    2.3.1 Funktion der VF / Vertretung; 2.3.2.1 Ausbildung; 2.3.2.2 Berufserfahrung; 2.3.2.3 Weiterbildung;
+    2.3.2.4 Übergangsre'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - HB
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Bremen nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja. MuG 2.3.2.5 Satz 1: ''Die verantwortliche
+    Pflegefachkraft muss in dieser Funktion in einem sozialversicherungspflichtigen Beschäftigungsverhältnis
+    tätig sein.'' Ausgenommen: Mitglieder geistlicher Genossenschaften, Diakonissen sowie Kirchenbeamtinnen/-beamte.
+    | Mindestumfang: Keine ausdrückliche Mindest-Wochenstundenzahl/Vollzeitvorgabe für die VF im maßgeblichen
+    Dokument (MuG § 113 ambulant, Stand 24.10.2023) und im Bremer Rahmenvertrag (1995) gefunden. Indirekt
+    gefordert: sozialversicherungspflichtiges Beschäftigungsverhältnis (2.3.2.5) bzw. bei Inhaber:innen
+    der ''Tätigkeitsschwerpunkt der Pflegedienstleitung'' auf dem jeweiligen ambulanten Pflegedienst.
+    | Stellensplitting: Keine ausdrückliche Quoten-/Stellensplitting-Regelung für die Aufteilung der VF-Funktion
+    auf mehrere Personen innerhalb EINES Pflegedienstes gefunden. Geregelt ist nur der Verbundfall (MuG
+    2.3.1): Ist der Pflegedienst Teil einer Verbundeinrichtung mit Gesamtversorgungsvertrag nach § 72
+    Abs. 2 SGB XI, kann EINE VF für mehrere/alle Verbund-Einrichtungen verantwortlich sein, wenn vertraglich
+    vereinbart und die qualitätsgesicherte Leistungserbringung nicht beeinträchtigt wird. | Inhaber als
+    VF: Ja. MuG 2.3.2.5 Satz 2: Die SV-Pflicht-Voraussetzung ist auch erfüllt, sofern die VF Eigentümer:in
+    bzw. Gesellschafter:in des ambulanten Pflegedienstes ist UND sich der'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Bremen
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - Bremer Landesrahmenvertrag-PDF auf vdek (soziales.bremen.de) ist ein reiner Scan (PFU ScanSnap, 25
+    S., kein extrahierbarer Text) — nicht text-verifizierbar. Verifikation der RV-§19-Inhalte erfolgte
+    ueber die text-extrahierbare BIVA-Kopie (https://www.biva.de/dokumente/gesetze/Landesrahmenvertrag_AP_HB.pdf),
+    die titelgleich denselben 'Rahmenvertrag ueber die ambulante pflegerische Versorgung gemaess § 75
+    Abs. 1 SGB XI' enthaelt.
+  - Die Recherche bezeichnet den VF-Nachweis als '§ 19 Abs. 4'. Die OCR der BIVA-Kopie rendert Paragraphenzeichen
+    unsauber (z.B. '9 36' = § 36, '5 80' = § 80), sodass die exakte Nummer '§ 19' nicht direkt lesbar
+    ist; der Absatz steht unmittelbar vor '§ 20 Arbeitshilfen', was mit § 19 konsistent ist. Wortlaut
+    von Abs. 4 (Nachweis der fachlichen Qualifikation der verantwortlichen Pflegefachkraft UND ihrer Stellvertretung
+    gegenueber den Landesverbaenden der Pflegekassen) ist verbatim bestaetigt.
+  - 'Datums-Nuance (in der Recherche bereits korrekt als open question/Hinweis markiert): Vertrag traegt
+    Unterschriftsdatum ''Bremen, 31. Maerz 1995'' und tritt laut Kapitel IX ''01.04.1995 in Kraft''. Die
+    vdek-Seite Bremen fuehrt ihn als ''Stand 31.05.1995'' — diese vdek-Angabe ist also eine Label-Abweichung
+    gegenueber dem tatsaechlichen Dokument (31.03.1995).'
+  - 'Mindest-Wochenstunden/Vollzeit fuer die VF: weder in MuG 2.3 noch im Bremer RV beziffert — bestaetigt;
+    Recherche ueberzieht hier nicht (sie behauptet keine Stundenzahl). Strukturerhebungsbogen-Felder wurden
+    nicht text-verifiziert (open question bleibt offen).'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Mindest-Wochenstunden/Vollzeit
+  für die VF sind weder im Bremer ambulanten Rahmenvertrag (1995) noch in den maßgeblichen MuG § 113 ambulant
+  (Stand 24.10.2023) ausdrücklich beziffert; gefordert ist nur  | OFFEN: Der eigentliche ambulante Bremer
+  Landesrahmenvertrag stammt von 1995 und verweist für die Personalqualifikation noch auf die (überholte)
+  § 80-Qualitätsvereinbarung; ob Bremen über die bundesverbindlic | OFFEN: Ein ausdrückliches Stellensplitting
+  (Aufteilung der VF-Funktion auf mehrere Personen innerhalb eines Pflegedienstes inkl. Quote) ist nicht
+  geregelt; nur der Verbund-/Gesamtversorgungsvertrags-Fall (§ '

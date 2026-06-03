@@ -12,9 +12,11 @@ quelle:
   gesetz: Fünftes Buch Sozialgesetzbuch (SGB V)
   paragraph: § 132l
   link: https://www.gesetze-im-internet.de/sgb_5/__132l.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 132l Abs. 1–5 SGB V; ergänzend AKI-Richtlinie des G-BA und Rahmenempfehlung nach § 132l Abs. 1 SGB
-    V des GKV-Spitzenverbands
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 132l Abs. 1–5 SGB V; ergänzend AKI-Richtlinie des G-BA und Rahmenempfehlung
+    nach § 132l Abs. 1 SGB V des GKV-Spitzenverbands
+  fassung: § 132l SGB V eingeführt durch GKV-IPReG v. 23.10.2020 (BGBl. I S. 2220); maßgeblich für AKI
+    zudem § 37c SGB V (Leistungs
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,31 +29,34 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: Wer außerklinische Intensivpflege (AKI) erbringt — egal ob in der eigenen Häuslichkeit der Versicherten, in
-    einer Beatmungs-WG oder in einer stationären Einrichtung — braucht einen eigenständigen Versorgungsvertrag nach § 132l
-    SGB V mit den Krankenkassen. Der alte Vertrag für häusliche Krankenpflege nach § 132a SGB V reicht für AKI-Leistungen
-    NICHT aus. Ohne § 132l-Vertrag dürfen keine AKI-Leistungen zu Lasten der GKV abgerechnet werden. Der Vertrag stellt hohe
-    Anforderungen an Personal (Qualifikation in der außerklinischen Beatmungspflege, verantwortliche Pflegefachkraft mit spezieller
-    Weiterbildung), Konzept (Entwöhnungs- und Potenzialerhebungskonzept) und Strukturqualität. Bestandsanbieter mussten innerhalb
-    der gesetzlich/in der Rahmenempfehlung festgelegten Übergangsfrist umstellen — diese Frist ist abgelaufen.
+  beschreibung: Wer außerklinische Intensivpflege (AKI) erbringt — egal ob in der eigenen Häuslichkeit
+    der Versicherten, in einer Beatmungs-WG oder in einer stationären Einrichtung — braucht einen eigenständigen
+    Versorgungsvertrag nach § 132l SGB V mit den Krankenkassen. Der alte Vertrag für häusliche Krankenpflege
+    nach § 132a SGB V reicht für AKI-Leistungen NICHT aus. Ohne § 132l-Vertrag dürfen keine AKI-Leistungen
+    zu Lasten der GKV abgerechnet werden. Der Vertrag stellt hohe Anforderungen an Personal (Qualifikation
+    in der außerklinischen Beatmungspflege, verantwortliche Pflegefachkraft mit spezieller Weiterbildung),
+    Konzept (Entwöhnungs- und Potenzialerhebungskonzept) und Strukturqualität. Bestandsanbieter mussten
+    innerhalb der gesetzlich/in der Rahmenempfehlung festgelegten Übergangsfrist umstellen — diese Frist
+    ist abgelaufen.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: einmalig
-  erste_faelligkeit: 'vor Aufnahme der AKI-Leistungserbringung; für Bestandsanbieter mit AKI-Tätigkeit zum Inkrafttreten der
-    AKI-RL: innerhalb der in der Rahmenempfehlung nach § 132l Abs. 1 SGB V festgelegten Übergangsfrist (Stichtag manuell verifizieren)'
+  erste_faelligkeit: 'vor Aufnahme der AKI-Leistungserbringung; für Bestandsanbieter mit AKI-Tätigkeit
+    zum Inkrafttreten der AKI-RL: innerhalb der in der Rahmenempfehlung nach § 132l Abs. 1 SGB V festgelegten
+    Übergangsfrist (Stichtag manuell verifizieren)'
   nachweis:
-    typ: unterzeichneter Versorgungsvertrag nach § 132l SGB V mit den Landesverbänden der Krankenkassen / Ersatzkassen, inkl.
-      Anlagen (Personalliste, Konzept, Qualifikationsnachweise verantwortliche Pflegefachkraft)
+    typ: unterzeichneter Versorgungsvertrag nach § 132l SGB V mit den Landesverbänden der Krankenkassen
+      / Ersatzkassen, inkl. Anlagen (Personalliste, Konzept, Qualifikationsnachweise verantwortliche Pflegefachkraft)
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Kein OWi-Tatbestand im SGB V; Sanktion erfolgt vergütungsrechtlich: ohne § 132l-Vertrag besteht kein Vergütungsanspruch
-    gegen die GKV (§ 132l Abs. 1 SGB V i.V.m. AKI-RL). Bereits abgerechnete Leistungen ohne Vertrag sind rückforderbar; ergänzend
-    Kündigung des § 132a-Vertrags möglich.'
+  rechtsgrundlage: 'Kein OWi-Tatbestand im SGB V; Sanktion erfolgt vergütungsrechtlich: ohne § 132l-Vertrag
+    besteht kein Vergütungsanspruch gegen die GKV (§ 132l Abs. 1 SGB V i.V.m. AKI-RL). Bereits abgerechnete
+    Leistungen ohne Vertrag sind rückforderbar; ergänzend Kündigung des § 132a-Vertrags möglich.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -65,19 +70,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kritisch zu prüfen: (1) exakter Stichtag der Übergangsfrist nach Rahmenempfehlung GKV-SV § 132l Abs. 1 SGB V (ursprünglich
-  30.10.2023, mehrfach verlängert), (2) konkrete Personal- und Qualifikationsanforderungen (verantwortliche Pflegefachkraft
-  mit Weiterbildung außerklinische Beatmung, Pflegefachkraftquote), (3) Wechselwirkung mit § 37c SGB V (Potenzialerhebung)
-  und AKI-Richtlinie des G-BA. Quelle der Pflicht ist § 132l SGB V, eingeführt durch GKV-IPReG vom 23.10.2020 (BGBl. I S.
-  2220). Sanktionsmechanik ist nicht OWi-rechtlich, sondern vergütungs- und vertragsrechtlich — daher sanktion.ordnungswidrigkeit=false
-  und geldbusse_bis_eur=null.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle falsch: dort steht
+  ''§ 132l Abs. 1–5 SGB V'' — § 132l hat tatsächlich 8 Absätze. Korrekt: ''§ 132l SGB V (insb. Abs. 1,
+  2, 5); ergän FIX: recherche_notiz: Stichtag der Übergangsfrist ist FALSCH (''ursprünglich 30.10.2023,
+  mehrfach verlängert''). Korrekt: § 132a-Verträge galten fort längste FIX: erste_faelligkeit/beschreibung:
+  konkreter Übergangs-Stichtag ist 30.06.2024 (12 Monate nach Rahmenempfehlung 03.04.2023) — kann statt
+  ''Stichtag manuel OFFEN: Konkrete Personal-/Qualifikationsanforderungen (verantwortliche Pflegefachkraft
+  mit Weiterbildung außerklinische Beatmun OFFEN: Rückforderbarkeit ohne § 132l-Vertrag ist allgemeine
+  vergütungsrechtliche Folge (kein spezifischer Rückforderungs-Paragr || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Kritisch zu prüfen: (1)
+  exakter Stichtag der Übergangsfrist nach Rahmenempfehlung GKV-SV § 132l Abs. 1 SGB V (ursprünglich 30.10.2023,
+  mehrfach verlängert), (2) konkrete Personal- und Qualifikationsanforderungen (verantwortliche Pflegefachkraft
+  mit Weiterbildung außerklinische Beatmung, Pflegefachkraftquote), (3) Wechselwirkung mit § 37c SGB V
+  (Potenzialerhebung) und AKI-Richtlinie des G-BA. Quelle der Pflicht ist § 132l SGB V, eingeführt durch
+  GKV-IPReG vom 23.10.2020 (BGBl. I S. 2220). Sanktionsmechanik ist nicht OWi-rechtlich, sondern vergütungs-
+  und vertragsrechtlich — daher sanktion.ordnungswidrigkeit=false und geldbusse_bis_eur=null.'
 inferenz:
 - wenn:
     branche:
@@ -89,14 +107,16 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Wer außerklinische Intensivpflege (AKI) als Leistung der häuslichen Krankenpflege nach SGB V erbringt — sei
-      es in der eigenen Häuslichkeit oder in einer Beatmungs-WG nach §38a — benötigt zwingend einen eigenständigen Versorgungsvertrag
-      nach §132l SGB V. Ein §132a-Vertrag reicht NICHT aus; ohne §132l-Vertrag besteht kein Vergütungsanspruch gegen die GKV.
+    begruendung: Wer außerklinische Intensivpflege (AKI) als Leistung der häuslichen Krankenpflege nach
+      SGB V erbringt — sei es in der eigenen Häuslichkeit oder in einer Beatmungs-WG nach §38a — benötigt
+      zwingend einen eigenständigen Versorgungsvertrag nach §132l SGB V. Ein §132a-Vertrag reicht NICHT
+      aus; ohne §132l-Vertrag besteht kein Vergütungsanspruch gegen die GKV.
     next_steps:
-    - Prüfen, ob ein unterzeichneter §132l-Versorgungsvertrag mit den Landesverbänden der Krankenkassen/Ersatzkassen vorliegt
+    - Prüfen, ob ein unterzeichneter §132l-Versorgungsvertrag mit den Landesverbänden der Krankenkassen/Ersatzkassen
+      vorliegt
     - 'Bei Bestandsanbietern: Ablauf der Übergangsfrist nach Rahmenempfehlung GKV-SV verifizieren'
-    - Personalliste, Konzept (Entwöhnungs-/Potenzialerhebung) und Qualifikationsnachweise der verantwortlichen Pflegefachkraft
-      als Anlagen bereithalten
+    - Personalliste, Konzept (Entwöhnungs-/Potenzialerhebung) und Qualifikationsnachweise der verantwortlichen
+      Pflegefachkraft als Anlagen bereithalten
 - wenn:
     branche:
       not_in:
@@ -105,11 +125,13 @@ inferenz:
       - pflege-stationaer
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: §132l SGB V greift ausschließlich für außerklinische Intensivpflege. Dienste ohne intensivpflegerisches Setting
-      (z.B. reine ambulante Grundpflege, Tagespflege, Hospiz, betreutes Wohnen) benötigen keinen §132l-Vertrag. Status sollte
-      anlassbezogen geprüft werden, wenn der Dienst künftig AKI-Leistungen aufnimmt.
+    begruendung: §132l SGB V greift ausschließlich für außerklinische Intensivpflege. Dienste ohne intensivpflegerisches
+      Setting (z.B. reine ambulante Grundpflege, Tagespflege, Hospiz, betreutes Wohnen) benötigen keinen
+      §132l-Vertrag. Status sollte anlassbezogen geprüft werden, wenn der Dienst künftig AKI-Leistungen
+      aufnimmt.
     next_steps:
-    - 'Bei geplanter Erweiterung des Leistungsspektrums auf AKI: §132l-Vertrag rechtzeitig vor Leistungsaufnahme abschließen'
+    - 'Bei geplanter Erweiterung des Leistungsspektrums auf AKI: §132l-Vertrag rechtzeitig vor Leistungsaufnahme
+      abschließen'
     review_in_monaten: 24
 - wenn:
     branche:
@@ -122,11 +144,34 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Branche deutet auf intensivpflegerisches Setting hin, aber SGB-V-häusliche-Krankenpflege ist nicht als abgerechnete
-      Leistung gewählt. Da AKI typischerweise über SGB V abgerechnet wird, muss geklärt werden, ob tatsächlich AKI-Leistungen
-      erbracht/abgerechnet werden oder ob das Setting rein über SGB XI / private Zahler läuft.
+    begruendung: Branche deutet auf intensivpflegerisches Setting hin, aber SGB-V-häusliche-Krankenpflege
+      ist nicht als abgerechnete Leistung gewählt. Da AKI typischerweise über SGB V abgerechnet wird,
+      muss geklärt werden, ob tatsächlich AKI-Leistungen erbracht/abgerechnet werden oder ob das Setting
+      rein über SGB XI / private Zahler läuft.
     next_steps:
     - 'Klären: Werden Beatmungs-/AKI-Leistungen erbracht und über die GKV abgerechnet?'
     - 'Falls ja: leistung-Feld um sgb-v-haeusliche-krankenpflege ergänzen und Regel 1 greift (erforderlich)'
     - 'Falls nein: Setting dokumentieren, Pflicht ist nicht-erforderlich'
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'fundstelle_in_quelle falsch: dort steht ''§ 132l Abs. 1–5 SGB V'' — § 132l hat tatsächlich 8 Absätze.
+    Korrekt: ''§ 132l SGB V (insb. Abs. 1, 2, 5); ergänzend G-BA AKI-Richtlinie und Rahmenempfehlungen
+    na'
+  - 'recherche_notiz: Stichtag der Übergangsfrist ist FALSCH (''ursprünglich 30.10.2023, mehrfach verlängert'').
+    Korrekt: § 132a-Verträge galten fort längstens 12 Monate nach Vereinbarung der Rahmenempfehlun'
+  - 'erste_faelligkeit/beschreibung: konkreter Übergangs-Stichtag ist 30.06.2024 (12 Monate nach Rahmenempfehlung
+    03.04.2023) — kann statt ''Stichtag manuell verifizieren'' eingetragen werden.'
+  - 'Präzisierung: der fortgeltende Altvertrag war ein Vertrag nach § 132a Abs. 4 SGB V (nicht nur ''§
+    132a'' allgemein).'
+  - quelle.abgerufen auf 2026-06-03 aktualisieren (bisher 2026-05-31).
+  - 'Hinweis (optional): titel ist eine beschreibende Formulierung; amtliche Überschrift lautet ''Versorgung
+    mit außerklinischer Intensivpflege, Verordnungsermächtigung''.'

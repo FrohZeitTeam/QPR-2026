@@ -1,5 +1,6 @@
 id: arbmedvv-pflichtvorsorge-pflege
-titel: Arbeitsmedizinische Pflichtvorsorge bei Tätigkeiten mit biologischen Arbeitsstoffen (Schutzstufe 3/4)
+titel: Arbeitsmedizinische Pflichtvorsorge bei Tätigkeiten mit biologischen Arbeitsstoffen (Schutzstufe
+  3/4)
 kategorie: arbeitsschutz
 tags:
 - arbeitsmedizin
@@ -7,16 +8,15 @@ tags:
 - pflichtvorsorge
 - betriebsarzt
 - infektionsschutz
-readiness_qb_refs:
-- 3.4.5
-- 4.2.3
 quelle:
   gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)
   paragraph: § 4 i.V.m. Anhang Teil 2
   link: https://www.gesetze-im-internet.de/arbmedvv/__4.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 4 Abs. 1 (Veranlassungspflicht) und § 4 Abs. 2 (Teilnahme als Tätigkeitsvoraussetzung); Anhang Teil
-    2 Abs. 1 (Biostoffe, Auslöser-Tatbestände)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 4 Abs. 1 (Veranlassungspflicht) und § 4 Abs. 2 (Teilnahme als Tätigkeitsvoraussetzung);
+    Anhang Teil 2 Abs. 1 (Biostoffe, Auslöser-Tatbestände)
+  fassung: ArbMedVV i.d.F. zuletzt geändert durch Art. 1 V v. 11.5.2026 (BGBl. 2026 I Nr. 136; Umsetzung
+    EURL 2024/869); Ausfertigu
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,20 +26,21 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: Wenn Pflegekräfte Tätigkeiten mit biologischen Arbeitsstoffen der Schutzstufe 3 oder 4 ausüben (z. B. Versorgung
-    von Patient:innen mit offener Tuberkulose) oder die im Anhang Teil 2 genannten nicht gezielten Tätigkeiten mit regelmässigem
-    Kontakt zu Körperflüssigkeiten unter den dort geregelten Bedingungen erfüllt sind, MUSS der Pflegedienst die arbeitsmedizinische
-    Vorsorge bei einem Betriebsarzt aktiv veranlassen. Die Vorsorge ist Voraussetzung für die Tätigkeitsaufnahme — ohne Bescheinigung
-    darf die Person die Tätigkeit nicht ausüben. Der Arbeitgeber erhält keine Diagnose, nur die formale Bescheinigung über
-    die durchgeführte Vorsorge, ggf. mit Hinweis auf erforderliche Nachvorsorge. Jede Vorsorge ist in die Vorsorgekartei nach
-    § 3 Abs. 4 ArbMedVV einzutragen.
+  beschreibung: Wenn Pflegekräfte Tätigkeiten mit biologischen Arbeitsstoffen der Schutzstufe 3 oder 4
+    ausüben (z. B. Versorgung von Patient:innen mit offener Tuberkulose) oder die im Anhang Teil 2 genannten
+    nicht gezielten Tätigkeiten mit regelmässigem Kontakt zu Körperflüssigkeiten unter den dort geregelten
+    Bedingungen erfüllt sind, MUSS der Pflegedienst die arbeitsmedizinische Vorsorge bei einem Betriebsarzt
+    aktiv veranlassen. Die Vorsorge ist Voraussetzung für die Tätigkeitsaufnahme — ohne Bescheinigung
+    darf die Person die Tätigkeit nicht ausüben. Der Arbeitgeber erhält keine Diagnose, nur die formale
+    Bescheinigung über die durchgeführte Vorsorge, ggf. mit Hinweis auf erforderliche Nachvorsorge. Jede
+    Vorsorge ist in die Vorsorgekartei nach § 3 Abs. 4 ArbMedVV einzutragen.
   verantwortlich:
   - inhaber
   - pdl
   - betriebsarzt
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme der Tätigkeit mit biologischen Arbeitsstoffen Schutzstufe 3/4; Folgevorsorge nach Festlegung
-    durch Betriebsarzt
+  erste_faelligkeit: vor Aufnahme der Tätigkeit mit biologischen Arbeitsstoffen Schutzstufe 3/4; Folgevorsorge
+    nach Festlegung durch Betriebsarzt
   nachweis:
     typ: Vorsorgebescheinigung Betriebsarzt + Eintrag in Vorsorgekartei
     format: pdf
@@ -48,8 +49,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ArbMedVV § 9 (Ordnungswidrigkeiten) — konkrete Bussgeld-Obergrenze und Bezug zu ArbSchG § 25 vor Atlas-Reife
-    manuell verifizieren
+  rechtsgrundlage: ArbMedVV § 9 (Ordnungswidrigkeiten) — konkrete Bussgeld-Obergrenze und Bezug zu ArbSchG
+    § 25 vor Atlas-Reife manuell verifizieren
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -63,39 +64,44 @@ status:
   atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Quellen aus Memory; Bussgeld-Höhe und § 9-Auslegung markiert
-    als prüfungsbedürftig
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Quellen aus Memory; Bussgeld-Höhe und §
+    9-Auslegung markiert als prüfungsbedürftig
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife
-  review.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: zitiert
+  ''§ 9 ArbMedVV (Ordnungswidrigkeiten)''. § 9 ArbMedVV regelt den ''Ausschuss für Arbeitsmedizin'', NICHT
+  Ordnungs FIX: sanktion.rechtsgrundlage -> ''§ 10 Abs. 1 ArbMedVV i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG''.
+  § 10 Abs. 1 ArbMedVV stellt explizit auf Verstöße gegen § 4 Abs.  FIX: sanktion.geldbusse_bis_eur: war
+  null -> auf 5000 setzen. § 25 Abs. 2 ArbSchG: Fälle des Abs. 1 Nr. 1 (Rechtsverordnungs-Verstöße, hierunter
+  ArbMedVV)  OFFEN: aufbewahrung_jahre bewusst null — fachlich entscheiden, ob die verbale Frist ''§ 3
+  Abs. 4 ArbMedVV: bis Beendigung des Be OFFEN: Anhang Teil 2 ArbMedVV im Detail nicht Wort-für-Wort gegen
+  Live-Quelle geprüft (nur § 4 verweist auf ''Anhang''); die konk || Recherche ohne Live-Web-Tools — Quellen-Links,
+  §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife review.
 
 
-  Geltungs-Realität: Pflicht-Vorsorge nach § 4 trifft ambulante Pflege in der Praxis selten — Standardfall ist Schutzstufe
-  2 → Angebotsvorsorge nach § 5 (siehe Folge-Pflicht `arbmedvv-angebotsvorsorge-pflege`, noch zu erfassen). Diese YAML deckt
-  nur den engeren Pflicht-Vorsorge-Fall ab (Schutzstufe 3/4 bzw. konkretisierende Tatbestände des Anhangs Teil 2).
+  Geltungs-Realität: Pflicht-Vorsorge nach § 4 trifft ambulante Pflege in der Praxis selten — Standardfall
+  ist Schutzstufe 2 → Angebotsvorsorge nach § 5 (siehe Folge-Pflicht `arbmedvv-angebotsvorsorge-pflege`,
+  noch zu erfassen). Diese YAML deckt nur den engeren Pflicht-Vorsorge-Fall ab (Schutzstufe 3/4 bzw. konkretisierende
+  Tatbestände des Anhangs Teil 2).
 
 
-  Frequenz: ArbMedVV nennt keine starre Frequenz im Verordnungstext — daher `anlassbezogen` (Erstvorsorge vor Tätigkeit, Nachvorsorge
-  nach Betriebsarzt-Urteil, in der Praxis oft alle 36 Monate, aber NICHT verordnungswortlautlich). Pauschale Frequenz-Eintragung
-  wäre Halluzination.
+  Frequenz: ArbMedVV nennt keine starre Frequenz im Verordnungstext — daher `anlassbezogen` (Erstvorsorge
+  vor Tätigkeit, Nachvorsorge nach Betriebsarzt-Urteil, in der Praxis oft alle 36 Monate, aber NICHT verordnungswortlautlich).
+  Pauschale Frequenz-Eintragung wäre Halluzination.
 
 
-  Aufbewahrung Vorsorgekartei: § 3 Abs. 4 ArbMedVV verlangt Führung der Kartei "während der Beschäftigung". Konkrete Nachfrist
-  nach Ende der Tätigkeit ist im Verordnungstext für den Standard-Pflegefall nicht eindeutig belegt — bewusst `null` gelassen,
-  nicht erfunden.
+  Aufbewahrung Vorsorgekartei: § 3 Abs. 4 ArbMedVV verlangt Führung der Kartei "während der Beschäftigung".
+  Konkrete Nachfrist nach Ende der Tätigkeit ist im Verordnungstext für den Standard-Pflegefall nicht
+  eindeutig belegt — bewusst `null` gelassen, nicht erfunden.
 
 
-  Verwandte, noch zu erfassende Pflichten (separate YAMLs): `arbmedvv-angebotsvorsorge-pflege` (§ 5, Standardfall HepB-Risiko),
-  `arbmedvv-kontrollvorsorge-nadelstich` (anlassbezogen nach Stichverletzung), `arbmedvv-vorsorgekartei-§3` (Querschnitt —
-  strukturierte Kartei statt loser Bescheinigungen), `dguv-v2-betriebsarzt-bestellung` (Bestellung Betriebsarzt nach ASiG/DGUV
-  V2 — Voraussetzung, aber andere Rechtsgrundlage).
-
-
-  Begriff "G42": historischer DGUV-Untersuchungsgrundsatz, nach ArbMedVV-Reform 2013 ohne eigene Rechtskraft — nicht im `titel`/`beschreibung`
-  verwendet, obwohl in der Pflegepraxis noch geläufig.
-
-  '
+  Verwandte, noch zu erfassende Pflichten (separate YAMLs): `arbmedvv-angebotsvorsorge-pflege` (§ 5, Standardfall
+  HepB-Risiko), `arbmedvv-kontrollvorsorge-nadel'
 inferenz:
 - wenn:
     branche:
@@ -104,11 +110,13 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Pflichtvorsorge nach ArbMedVV § 4 i.V.m. Anhang Teil 2 greift nur bei Tätigkeiten mit Biostoffen Schutzstufe
-      3/4 (z.B. Versorgung von Patient:innen mit offener TBC). Im Standardfall ambulanter Pflege liegt Schutzstufe 2 → Angebotsvorsorge
-      (separate Pflicht). Erst bei konkretem Auftreten eines Schutzstufe-3/4-Falls aktivieren.
+    begruendung: Pflichtvorsorge nach ArbMedVV § 4 i.V.m. Anhang Teil 2 greift nur bei Tätigkeiten mit
+      Biostoffen Schutzstufe 3/4 (z.B. Versorgung von Patient:innen mit offener TBC). Im Standardfall
+      ambulanter Pflege liegt Schutzstufe 2 → Angebotsvorsorge (separate Pflicht). Erst bei konkretem
+      Auftreten eines Schutzstufe-3/4-Falls aktivieren.
     next_steps:
-    - 'Bei Aufnahme eines Patienten mit offener TBC / Schutzstufe-3-Erreger: Betriebsarzt VOR Tätigkeit beauftragen'
+    - 'Bei Aufnahme eines Patienten mit offener TBC / Schutzstufe-3-Erreger: Betriebsarzt VOR Tätigkeit
+      beauftragen'
     - Vorsorgekartei nach § 3 Abs. 4 ArbMedVV führen
     - 'Im Hygiene-/Pandemie-Plan Trigger ergänzen: ''meldepflichtige Infektion → ArbMedVV § 4 prüfen'''
 - wenn:
@@ -118,6 +126,28 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Diese YAML-Variante ist explizit auf ambulante und ambulante Intensivpflege beschnitten. Für stationäre/Tagespflege/Hospiz
-      wird die Pflicht über eine andere Geltungs-Konstellation erfasst.
+    begruendung: Diese YAML-Variante ist explizit auf ambulante und ambulante Intensivpflege beschnitten.
+      Für stationäre/Tagespflege/Hospiz wird die Pflicht über eine andere Geltungs-Konstellation erfasst.
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage FALSCH: zitiert ''§ 9 ArbMedVV (Ordnungswidrigkeiten)''. § 9 ArbMedVV regelt
+    den ''Ausschuss für Arbeitsmedizin'', NICHT Ordnungswidrigkeiten. Korrekte OWi-Norm ist § 10 ArbMedVV '
+  - sanktion.rechtsgrundlage -> '§ 10 Abs. 1 ArbMedVV i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG'. § 10 Abs. 1 ArbMedVV
+    stellt explizit auf Verstöße gegen § 4 Abs. 1, § 4 Abs. 2, § 3 Abs. 4 S. 1 und § 5 Abs. 1 S. 1
+  - 'sanktion.geldbusse_bis_eur: war null -> auf 5000 setzen. § 25 Abs. 2 ArbSchG: Fälle des Abs. 1 Nr.
+    1 (Rechtsverordnungs-Verstöße, hierunter ArbMedVV) = bis 5.000 EUR. ACHTUNG: die in Praxis/Altliterat'
+  - 'sanktion.freiheitsstrafe_bis_jahre: war null -> auf 1 setzen. § 10 Abs. 2 ArbMedVV i.V.m. § 26 Nr.
+    2 ArbSchG: vorsätzliche Gefährdung von Leben/Gesundheit -> Freiheitsstrafe bis zu 1 Jahr oder Geldstr'
+  - 'quelle.fassung ergänzen: ArbMedVV zuletzt geändert durch Art. 1 V v. 11.5.2026 (BGBl. 2026 I Nr.
+    136, Umsetzung EURL 2024/869). abgerufen 2026-05-31 lag vor dieser Prüfung; auf 2026-06-03 aktualisiere'
+  - 'BESTÄTIGT: § 4 ArbMedVV = ''Pflichtvorsorge''. Abs. 1 = Veranlassungspflicht ''nach Maßgabe des Anhangs'',
+    vor Aufnahme der Tätigkeit + in regelmäßigen Abständen. Abs. 2 = Tätigkeitsverbot ohne Teilnahme.'

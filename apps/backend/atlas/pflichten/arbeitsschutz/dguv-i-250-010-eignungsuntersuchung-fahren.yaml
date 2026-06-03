@@ -1,5 +1,6 @@
 id: dguv-i-250-010-eignungsuntersuchung-fahren
-titel: Eignungsuntersuchung 'Fahr-, Steuer- und Überwachungstätigkeiten' (ehem. G25) für Pflegekräfte mit Dienstwagen
+titel: Eignungsuntersuchung 'Fahr-, Steuer- und Überwachungstätigkeiten' (ehem. G25) für Pflegekräfte
+  mit Dienstwagen
 kategorie: arbeitsschutz
 tags:
 - arbeitsmedizin
@@ -12,8 +13,10 @@ quelle:
   gesetz: DGUV Information 250-010 'Eignungsuntersuchungen in der betrieblichen Praxis'
   paragraph: ''
   link: https://publikationen.dguv.de/regelwerk/informationen/4097/eignungsuntersuchungen-in-der-betrieblichen-praxis
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Abschnitte zu Fahr-, Steuer- und Überwachungstätigkeiten (vormals BG-Grundsatz G 25); Prüfung erforderlich
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Abschnitte zu Fahr-, Steuer- und Überwachungstätigkeiten (vormals BG-Grundsatz
+    G 25); Prüfung erforderlich
+  fassung: Ausgabe/Stand Mai 2024 (Neufassung; ersetzt Fassung Januar 2015)
 geltungsbereich:
   rechtsform:
   - alle
@@ -25,21 +28,23 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: pruefung
-  beschreibung: 'Wenn Pflegekräfte einen Dienstwagen für Patientenfahrten nutzen, sollte der Arbeitgeber im Rahmen der Gefährdungsbeurteilung
-    prüfen, ob eine arbeitsmedizinische Eignungsuntersuchung ''Fahr-, Steuer- und Überwachungstätigkeiten'' (vormals G25)
-    sinnvoll/erforderlich ist. WICHTIG: Es besteht KEINE generelle gesetzliche Pflicht für normale PKW-Dienstwagen (Klasse
-    B, keine Fahrgastbeförderung). Eine Eignungsuntersuchung ist nur zulässig, wenn (a) eine Rechtsgrundlage besteht (z. B.
-    FeV § 48 bei Fahrgastbeförderung), (b) sie im Arbeitsvertrag/Tarif geregelt ist oder (c) die Gefährdungsbeurteilung sie
-    konkret begründet. Eignungsuntersuchung NICHT mit arbeitsmedizinischer Vorsorge (ArbMedVV) verwechseln — beides sind getrennte
-    Termine mit unterschiedlichem Rechtsregime und Datenfluss (Eignung: Ergebnis an Arbeitgeber; Vorsorge: nur Teilnahmenachweis).'
+  beschreibung: 'Wenn Pflegekräfte einen Dienstwagen für Patientenfahrten nutzen, sollte der Arbeitgeber
+    im Rahmen der Gefährdungsbeurteilung prüfen, ob eine arbeitsmedizinische Eignungsuntersuchung ''Fahr-,
+    Steuer- und Überwachungstätigkeiten'' (vormals G25) sinnvoll/erforderlich ist. WICHTIG: Es besteht
+    KEINE generelle gesetzliche Pflicht für normale PKW-Dienstwagen (Klasse B, keine Fahrgastbeförderung).
+    Eine Eignungsuntersuchung ist nur zulässig, wenn (a) eine Rechtsgrundlage besteht (z. B. FeV § 48
+    bei Fahrgastbeförderung), (b) sie im Arbeitsvertrag/Tarif geregelt ist oder (c) die Gefährdungsbeurteilung
+    sie konkret begründet. Eignungsuntersuchung NICHT mit arbeitsmedizinischer Vorsorge (ArbMedVV) verwechseln
+    — beides sind getrennte Termine mit unterschiedlichem Rechtsregime und Datenfluss (Eignung: Ergebnis
+    an Arbeitgeber; Vorsorge: nur Teilnahmenachweis).'
   verantwortlich:
   - inhaber
   - pdl
   - betriebsarzt
   - fachkraft-arbeitssicherheit
   frequenz: anlassbezogen
-  erste_faelligkeit: im Rahmen der Gefährdungsbeurteilung vor Aufnahme der Fahrtätigkeit; Wiederholung nach DGUV-I 250-010-Tabellen
-    (z. B. alle 3-5 Jahre bei begründeter Anordnung, anlassbezogen bei Auffälligkeiten)
+  erste_faelligkeit: im Rahmen der Gefährdungsbeurteilung vor Aufnahme der Fahrtätigkeit; Wiederholung
+    nach DGUV-I 250-010-Tabellen (z. B. alle 3-5 Jahre bei begründeter Anordnung, anlassbezogen bei Auffälligkeiten)
   nachweis:
     typ: eignungsbescheinigung-betriebsarzt
     format: pdf
@@ -48,22 +53,36 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — als Empfehlung/bedingte Pflicht klassifiziert, NICHT als generelle gesetzliche Pflicht
+  aenderung: initial erfasst — als Empfehlung/bedingte Pflicht klassifiziert, NICHT als generelle gesetzliche
+    Pflicht
   bearbeiter: claude-opus-4-7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  KRITISCH: Diese ''Pflicht'' ist eine bedingte Empfehlung, KEINE generelle Pflicht. DGUV Information (nicht Vorschrift/Regel)
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Titel veraltet — DGUV
+  Information 250-010 wurde in der Neufassung Mai 2024 von ''Eignungsuntersuchungen in der betrieblichen
+  Praxis'' in  FIX: quelle.link: TOTER LINK — bisheriger Link /regelwerk/informationen/4097/... liefert
+  HTTP 404. Korrekte aktuelle URL: https://publikationen.dguv.de/reg FIX: quelle.abgerufen: auf 2026-06-03
+  setzen (war 2026-05-31, ohne Live-Quelle erfasst). OFFEN: PDF-Volltext der Mai-2024-Fassung (download/article/2906)
+  ist Binär und per WebFetch nicht parsebar — exakte Wiederholun OFFEN: aufbewahrung_jahre weiterhin offen
+  (null): DGUV-I 250-010 trifft keine eindeutige eigene Aufbewahrungsfrist für Eignungs || Recherche ohne
+  Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. KRITISCH:
+  Diese ''Pflicht'' ist eine bedingte Empfehlung, KEINE generelle Pflicht. DGUV Information (nicht Vorschrift/Regel)
   = unverbindlich. Generelle Pflicht nur bei: Fahrgastbeförderung (FeV § 48 — eigene Pflicht-YAML ''fev-§48-fahrgastbefoerderung''
-  nötig, wenn Tagespflege-Fahrdienst), LKW > 3,5 t (Fahrpersonalrecht), Tarifvertrag (AVR/TVöD prüfen), Arbeitsvertrag, oder
-  begründeter Gefährdungsbeurteilung. Eignungsuntersuchung ≠ Vorsorge (ArbMedVV) — getrennte Termine, getrennter Datenfluss,
-  datenschutzrechtlich sensibel (DSGVO Art. 9 Gesundheitsdaten). ''sanktion''-Feld bewusst leer: für ''DGUV-Information nicht
-  befolgt'' gibt es KEINE direkte Sanktionsnorm; Bußgelder existieren nur in den jeweiligen Spezialgesetzen (FeV, Fahrpersonalrecht).
-  Frequenz ''anlassbezogen'' gewählt, weil Wiederholungsintervalle in DGUV-I 250-010 differenziert nach Tätigkeit und Alter
-  — wortlautliche Übernahme einer einzelnen Frequenz wäre Halluzination. aufbewahrung_jahre: null — Quelle prüft, ob 5 oder
-  10 Jahre (analog ArbMedVV) gilt; manuell klären.'
+  nötig, wenn Tagespflege-Fahrdienst), LKW > 3,5 t (Fahrpersonalrecht), Tarifvertrag (AVR/TVöD prüfen),
+  Arbeitsvertrag, oder begründeter Gefährdungsbeurteilung. Eignungsuntersuchung ≠ Vorsorge (ArbMedVV)
+  — getrennte Termine, getrennter Datenfluss, datenschutzrechtlich sensibel (DSGVO Art. 9 Gesundheitsdaten).
+  ''sanktion''-Feld bewusst leer: für ''DGUV-Information nicht befolgt'' gibt es KEINE direkte Sanktionsnorm;
+  Bußgelder existieren nur in den jeweiligen Spezialgesetzen (FeV, Fahrpersonalrecht). Frequenz ''anlassbezogen''
+  gewählt, weil Wiederholungsintervalle in DGUV-I 250-010 differenziert nach Tätigkeit und Alter — wortlautliche
+  Übernahme einer einzelnen Frequenz wäre Halluzination. aufbewahrung_jahre: null — Quelle prüft, ob 5
+  oder 10 Jahre (analog ArbMedVV) gilt; manuell klären.'
 inferenz:
 - wenn:
     org.kfz_personenbefoerderung: true
@@ -72,9 +91,9 @@ inferenz:
       - tagespflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Bei Personenbeförderung von Klient:innen (typ. Tagespflege-Fahrdienst) greift FeV §48 — Eignungsuntersuchung
-      (Fahr-/Steuer-/Überwachungstätigkeit, ehem. G25) ist hier nicht bloß Empfehlung, sondern aus Rechtsgrundlage abgeleitet
-      erforderlich.
+    begruendung: Bei Personenbeförderung von Klient:innen (typ. Tagespflege-Fahrdienst) greift FeV §48
+      — Eignungsuntersuchung (Fahr-/Steuer-/Überwachungstätigkeit, ehem. G25) ist hier nicht bloß Empfehlung,
+      sondern aus Rechtsgrundlage abgeleitet erforderlich.
     next_steps:
     - Betriebsarzt mit Eignungsuntersuchung beauftragen (vor Aufnahme der Fahrtätigkeit)
     - Gefährdungsbeurteilung dokumentieren, in der die Fahrgastbeförderung als Anlass benannt wird
@@ -87,9 +106,10 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Für normale PKW-Dienstwagen (Klasse B, ohne Fahrgastbeförderung) besteht KEINE generelle gesetzliche Pflicht.
-      DGUV-I 250-010 ist eine Information (unverbindlich). Eignungsuntersuchung wird nur dann erforderlich, wenn Gefährdungsbeurteilung,
-      Tarif- oder Arbeitsvertrag dies konkret begründen — anlassbezogen prüfen.
+    begruendung: Für normale PKW-Dienstwagen (Klasse B, ohne Fahrgastbeförderung) besteht KEINE generelle
+      gesetzliche Pflicht. DGUV-I 250-010 ist eine Information (unverbindlich). Eignungsuntersuchung wird
+      nur dann erforderlich, wenn Gefährdungsbeurteilung, Tarif- oder Arbeitsvertrag dies konkret begründen
+      — anlassbezogen prüfen.
     next_steps:
     - In der Gefährdungsbeurteilung 'Fahrtätigkeit' explizit bewerten und Entscheidung dokumentieren
     - Arbeits-/Tarifvertrag (z. B. AVR/TVöD) auf Eignungsuntersuchungs-Klausel prüfen
@@ -100,9 +120,32 @@ inferenz:
     org.kfz_personenbefoerderung: false
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne Dienst-Kfz und ohne Personenbeförderung gibt es keinen betrieblichen Anlass für eine Eignungsuntersuchung
-      Fahr-/Steuer-/Überwachungstätigkeit. Pflicht entfällt mangels Tätigkeit.
+    begruendung: Ohne Dienst-Kfz und ohne Personenbeförderung gibt es keinen betrieblichen Anlass für
+      eine Eignungsuntersuchung Fahr-/Steuer-/Überwachungstätigkeit. Pflicht entfällt mangels Tätigkeit.
     next_steps:
-    - 'Status in Gefährdungsbeurteilung kurz dokumentieren (Begründung: keine Fahrtätigkeit im Auftrag des Arbeitgebers)'
+    - 'Status in Gefährdungsbeurteilung kurz dokumentieren (Begründung: keine Fahrtätigkeit im Auftrag
+      des Arbeitgebers)'
     - Bei späterer Einführung von Dienst-Kfz/Fahrdienst Pflicht neu bewerten
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: Titel veraltet — DGUV Information 250-010 wurde in der Neufassung Mai 2024 von ''Eignungsuntersuchungen
+    in der betrieblichen Praxis'' in ''Eignungsbeurteilungen in der betrieblichen Praxis'
+  - 'quelle.link: TOTER LINK — bisheriger Link /regelwerk/informationen/4097/... liefert HTTP 404. Korrekte
+    aktuelle URL: https://publikationen.dguv.de/regelwerk/dguv-informationen/2906/eignungsbeurteilung'
+  - 'quelle.abgerufen: auf 2026-06-03 setzen (war 2026-05-31, ohne Live-Quelle erfasst).'
+  - 'quelle: Fassungs-Angabe ergänzen — ''Stand Mai 2024'' (ersetzt Fassung Januar 2015); Atlas-YAML enthält
+    bisher keine Fassungs-/Ausgabe-Angabe.'
+  - 'titel (Hauptfeld) + fundstelle_in_quelle: ''Eignungsuntersuchung'' an Titel-Stellen begrifflich auf
+    neue DGUV-Terminologie ''Eignungsbeurteilung'' angleichen (die untersuchungsbezogene Bezeichnung im
+    Pfli'
+  - 'Nomenklatur G25: optional ergänzen, dass ''G 25'' seit Mitte 2022 offiziell ''DGUV Empfehlung Fahr-,
+    Steuer- und Überwachungstätigkeiten (E FSÜ)'' heißt — Empfehlung, ausdrücklich unverbindlich. ''vormals '

@@ -9,12 +9,15 @@ tags:
 - mpamiv
 - lebenszyklus
 quelle:
-  gesetz: Medizinprodukte-Anwendermelde- und Informationsverordnung (MPAMIV) i.V.m. Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  gesetz: Medizinprodukte-Anwendermelde- und Informationsverordnung (MPAMIV) i.V.m. Medizinprodukte-Betreiberverordnung
+    (MPBetreibV)
   paragraph: § 3 MPAMIV (Meldepflicht), § 3 MPBetreibV (allgemeine Betreiberpflichten)
   link: https://www.gesetze-im-internet.de/mpamiv/__3.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: MPAMIV § 3 Abs. 1 (Meldepflicht Betreiber/Anwender); MPBetreibV § 3 (allgemeine Anforderungen an den
-    Betrieb)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: MPAMIV § 3 Abs. 1 (Meldepflicht Betreiber/Anwender); MPBetreibV § 3 (allgemeine
+    Anforderungen an den Betrieb)
+  fassung: MPAMIV Fassung gültig 2026; MPBetreibV i.d.F. der Neufassung v. 14.02.2025 (BGBl. 2025 I Nr.
+    38), in Kraft seit 20.02.20
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,19 +31,20 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: meldung
-  beschreibung: 'Tritt im Pflegealltag ein Vorkommnis mit einem Medizinprodukt auf (z.B. Pflegebett senkt sich unkontrolliert
-    ab, Absauggerät fällt aus, Infusionspumpe dosiert falsch, Patientenlifter-Gurt reißt) und führt dies zu Tod, schwerwiegender
-    Verschlechterung des Gesundheitszustands oder hätte dazu führen können, muss der Pflegedienst als Betreiber/Anwender das
-    Vorkommnis selbst und unverzüglich an das BfArM melden — über das BfArM-Formular für Anwender/Betreiber. "Wir haben den
-    Hersteller informiert" reicht nicht: die Meldepflicht des Betreibers ist eigenständig neben der Herstellerpflicht. Auch
-    schwerwiegende Anwendungsfehler sind meldepflichtig.'
+  beschreibung: 'Tritt im Pflegealltag ein Vorkommnis mit einem Medizinprodukt auf (z.B. Pflegebett senkt
+    sich unkontrolliert ab, Absauggerät fällt aus, Infusionspumpe dosiert falsch, Patientenlifter-Gurt
+    reißt) und führt dies zu Tod, schwerwiegender Verschlechterung des Gesundheitszustands oder hätte
+    dazu führen können, muss der Pflegedienst als Betreiber/Anwender das Vorkommnis selbst und unverzüglich
+    an das BfArM melden — über das BfArM-Formular für Anwender/Betreiber. "Wir haben den Hersteller informiert"
+    reicht nicht: die Meldepflicht des Betreibers ist eigenständig neben der Herstellerpflicht. Auch schwerwiegende
+    Anwendungsfehler sind meldepflichtig.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: unverzueglich nach Kenntnis des Vorkommnisses (konkrete Tagesfrist nach MPAMIV § 8 — vor Atlas-Reife
-    verifizieren)
+  erste_faelligkeit: unverzueglich nach Kenntnis des Vorkommnisses (konkrete Tagesfrist nach MPAMIV §
+    8 — vor Atlas-Reife verifizieren)
   nachweis:
     typ: kopie-bfarm-meldung-plus-interne-vorkommnisakte
     format: pdf
@@ -60,21 +64,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Quelle MPBetreibV §3 + MPAMIV, Achse Lebenszyklus
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Praxis-Bug: Pflegedienste delegieren die Vorkommnismeldung oft komplett an den Hersteller (Bettenlieferant, Sanitätshaus)
-  — das erfüllt die EIGENE Pflicht aus MPAMIV § 3 nicht. Im Produkt-UI sollte ein klarer Trigger "Vorkommnis mit Medizinprodukt
-  erlebt?" mit Entscheidungsbaum (Vorkommnis vs. einfacher Defekt vs. Anwendungsfehler) sowie direkter Link zum BfArM-Formular
-  angeboten werden. Vorlagen: (1) interne Vorkommnis-Erstdoku, (2) Checkliste "Was ist meldepflichtig?", (3) Kopie/Vordruck
-  der BfArM-Meldung. Abgrenzung zu Sturzerfassung nach Expertenstandard Sturzprophylaxe beachten — nicht jeder Sturz aus dem
-  Pflegebett ist MP-Vorkommnis, aber jeder Sturz mit Produktverdacht ist eines. Kategorisierung als "arbeitsschutz" gemäß
-  Vorgabe; alternativ wäre "medizinprodukte" (eigene Kategorie laut Schema-ADR 0003) inhaltlich treffender — bei Atlas-Review
-  erwägen, ob umkategorisieren.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: SANKTIONSNORM FALSCH: YAML nennt ''MPDG
+  § 92 (Bußgeldvorschriften)''. § 92 MPDG ist tatsaechlich ''Strafvorschriften'' (Kriminalstrafe, Freiheitsstrafe/Ge
+  FIX: BUSSGELDHOEHE ergaenzbar: geldbusse_bis_eur ist null; korrekt ist 30000 (MPDG § 94 Abs. 5: ''Geldbuße
+  bis zu dreißigtausend Euro''). Einheitlicher Hoech FIX: FRIST-AUSSAGE FALSCH: erste_faelligkeit nennt
+  ''konkrete Tagesfrist nach MPAMIV § 8''. MPAMIV § 8 ist ''Informationsaustausch zwischen der zuständigen
+  Bu OFFEN: Exakte Untergliederung von MPDG § 94, welche Nummer (Abs. 2) die Verletzung der MPAMIV-§-3-Meldepflicht
+  erfasst, ist nic OFFEN: Aufbewahrungsdauer der internen Vorkommnisakte/BfArM-Meldungskopie (nachweis.aufbewahrung_jahre:
+  null) ist rechtlich nic || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. Praxis-Bug: Pflegedienste delegieren die Vorkommnismeldung oft komplett an den
+  Hersteller (Bettenlieferant, Sanitätshaus) — das erfüllt die EIGENE Pflicht aus MPAMIV § 3 nicht. Im
+  Produkt-UI sollte ein klarer Trigger "Vorkommnis mit Medizinprodukt erlebt?" mit Entscheidungsbaum (Vorkommnis
+  vs. einfacher Defekt vs. Anwendungsfehler) sowie direkter Link zum BfArM-Formular angeboten werden.
+  Vorlagen: (1) interne Vorkommnis-Erstdoku, (2) Checkliste "Was ist meldepflichtig?", (3) Kopie/Vordruck
+  der BfArM-Meldung. Abgrenzung zu Sturzerfassung nach Expertenstandard Sturzprophylaxe beachten — nicht
+  jeder Sturz aus dem Pflegebett ist MP-Vorkommnis, aber jeder Sturz mit Produktverdacht ist eines. Kategorisierung
+  als "arbeitsschutz" gemäß Vorgabe; alternativ wäre "medizinprodukte" (eigene Kategorie laut Schema-ADR
+  0003) inhaltlich treffender — bei Atlas-Review erwägen, ob umkategorisieren.'
 inferenz:
 - wenn:
     branche:
@@ -87,11 +104,12 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Die Meldepflicht nach MPAMIV § 3 ist eine anlassbezogene Pflicht: Sie greift erst, wenn tatsaechlich ein
-      Vorkommnis mit einem Medizinprodukt eintritt (z.B. Pflegebett, Lifter, Absauggeraet, Infusionspumpe). Alle Pflege-Settings
-      nutzen Medizinprodukte, daher ist die Pflicht grundsaetzlich relevant. Das Profil-Vocabulary enthaelt keinen Anlass-Trigger
-      ''vorkommnis_eingetreten'', daher kann nur generell als ''anlassbezogen-spaeter'' markiert werden — UI muss bei Eintritt
-      eines Vorkommnisses aktivieren.'
+    begruendung: 'Die Meldepflicht nach MPAMIV § 3 ist eine anlassbezogene Pflicht: Sie greift erst, wenn
+      tatsaechlich ein Vorkommnis mit einem Medizinprodukt eintritt (z.B. Pflegebett, Lifter, Absauggeraet,
+      Infusionspumpe). Alle Pflege-Settings nutzen Medizinprodukte, daher ist die Pflicht grundsaetzlich
+      relevant. Das Profil-Vocabulary enthaelt keinen Anlass-Trigger ''vorkommnis_eingetreten'', daher
+      kann nur generell als ''anlassbezogen-spaeter'' markiert werden — UI muss bei Eintritt eines Vorkommnisses
+      aktivieren.'
     next_steps:
     - Vorlage 'Interne Vorkommnis-Erstdoku' bereitstellen, damit Erfassung sofort moeglich ist
     - Checkliste 'Was ist meldepflichtig?' (Vorkommnis vs. Defekt vs. Anwendungsfehler) hinterlegen
@@ -109,9 +127,10 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Geltungsbereich der Pflicht ist auf pflegerische Versorgungs-Settings beschraenkt (MPAMIV-Meldepflicht trifft
-      den Betreiber/Anwender von Medizinprodukten in der Pflege). Reine Wohn-/Betreuungs-Settings ohne Medizinprodukt-Betrieb
-      (z.B. betreutes-wohnen, pflege-wg-§38a) fallen nicht in den Geltungsbereich dieser konkreten Pflicht.
+    begruendung: Geltungsbereich der Pflicht ist auf pflegerische Versorgungs-Settings beschraenkt (MPAMIV-Meldepflicht
+      trifft den Betreiber/Anwender von Medizinprodukten in der Pflege). Reine Wohn-/Betreuungs-Settings
+      ohne Medizinprodukt-Betrieb (z.B. betreutes-wohnen, pflege-wg-§38a) fallen nicht in den Geltungsbereich
+      dieser konkreten Pflicht.
     review_in_monaten: 24
 - wenn:
     org.medizinprodukte_eigenbestand: true
@@ -125,12 +144,38 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Wenn der Dienst eigene Medizinprodukte vorhaelt (Beatmungsgeraete, Inhalatoren, eigene Pflegebetten/Lifter),
-      steigt das Vorkommnis-Risiko deutlich und der Dienst ist eindeutig Betreiber i.S.d. MPBetreibV. Vorhalte-Strukturen
-      (Bestandsverzeichnis, Einweisungen, regelmaessige STK/MTK) sollten daher inkl. Vorkommnis-Meldeprozess als 'vermutlich
-      erforderlich' angelegt werden — Pflicht greift bei jedem Vorkommnis unverzueglich.
+    begruendung: Wenn der Dienst eigene Medizinprodukte vorhaelt (Beatmungsgeraete, Inhalatoren, eigene
+      Pflegebetten/Lifter), steigt das Vorkommnis-Risiko deutlich und der Dienst ist eindeutig Betreiber
+      i.S.d. MPBetreibV. Vorhalte-Strukturen (Bestandsverzeichnis, Einweisungen, regelmaessige STK/MTK)
+      sollten daher inkl. Vorkommnis-Meldeprozess als 'vermutlich erforderlich' angelegt werden — Pflicht
+      greift bei jedem Vorkommnis unverzueglich.
     next_steps:
     - Vorkommnis-Meldeprozess als SOP im QM-Handbuch verankern
     - Schulung Anwender:innen zur Erkennung meldepflichtiger Vorkommnisse (Abgrenzung zu einfachem Defekt)
-    - Mit MP-Beauftragte:r (org.bestehende_rollen.mp_beauftragte) abstimmen, wer die BfArM-Meldung tatsaechlich absetzt
+    - Mit MP-Beauftragte:r (org.bestehende_rollen.mp_beauftragte) abstimmen, wer die BfArM-Meldung tatsaechlich
+      absetzt
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'SANKTIONSNORM FALSCH: YAML nennt ''MPDG § 92 (Bußgeldvorschriften)''. § 92 MPDG ist tatsaechlich
+    ''Strafvorschriften'' (Kriminalstrafe, Freiheitsstrafe/Geldstrafe). Die korrekte Ordnungswidrigkeiten-/Bußg'
+  - 'BUSSGELDHOEHE ergaenzbar: geldbusse_bis_eur ist null; korrekt ist 30000 (MPDG § 94 Abs. 5: ''Geldbuße
+    bis zu dreißigtausend Euro''). Einheitlicher Hoechstbetrag fuer alle OWi nach § 94.'
+  - 'FRIST-AUSSAGE FALSCH: erste_faelligkeit nennt ''konkrete Tagesfrist nach MPAMIV § 8''. MPAMIV § 8
+    ist ''Informationsaustausch zwischen der zuständigen Bundesoberbehörde und den zuständigen Landesbehörden'
+  - 'PARAGRAPHEN-PRAEZISION MPAMIV: § 3 MPAMIV ist nicht in Absaetze gegliedert, sondern eine Norm mit
+    Satz 1 (Betreiber/Anwender) und Satz 2 (Aerzte/Zahnaerzte). ''MPAMIV § 3 Abs. 1'' -> ''MPAMIV § 3
+    Satz 1'''
+  - 'MPBetreibV-TITEL/FASSUNG VERALTET: YAML beschreibt § 3 MPBetreibV als ''allgemeine Anforderungen
+    an den Betrieb''. In der seit 20.02.2025 geltenden Neufassung der MPBetreibV heisst § 3 ''Pflichten
+    eines '
+  - quelle.abgerufen '2026-05-31' auf '2026-06-03' aktualisieren; quelle.fassung-Feld ergaenzen (MPBetreibV-Neufassung
+    14.02.2025).

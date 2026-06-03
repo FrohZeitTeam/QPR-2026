@@ -1,0 +1,81 @@
+id: mdqpr-rahmenvertrag-75-132l-vertragliche-qualitaets-qualifikations
+titel: Vertragliche Qualitäts-/Qualifikationsanforderungen für AKI-Leistungserbringer (vertragliche Baseline
+  der Aufnahme/Übernahme) + Prüf- und Sanktionsanker
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB V § 132l (Versorgung mit außerklinischer Intensivpflege) — Verträge (Abs. 5) und Rahmenempfehlungen
+    (Abs. 1)
+  paragraph: '§ 132l Abs. 5 SGB V: Satz 1 (Landesverbände der Krankenkassen und Ersatzkassen schließen
+    gemeinsam und einheitlich Verträge mit zuverlässigen Leistungserbringern); Satz 6 (Pflicht zu einrichtungsinternem
+    QM entsprechend Abs. 2 Nr. 4 UND zur Teilnahme an Qualitäts-/Abrechnungsprüfungen nach § 275b); Satz
+    7 (bei in einer Prüfung nach § 275b Abs.1 Satz 1 bis 3 festgestellten Qualitätsmängeln entscheiden
+    Landesverbände/Krankenkassen nach Anhörung des Leistungserbringers über Maßnahmen, Bescheid mit angemessener
+    Frist zur Mängelbeseitigung); Satz 8 (Übergangsregelung: Verträge nach § 132a Abs. 4 gelten fort,
+    bis sie durch Verträge nach Satz 1 abgelöst werden, längstens 12 Monate nach Vereinbarung der Rahmenempfehlungen
+    nach Abs. 1). § 132l Abs. 1 SGB V (bundesweite Rahmenempfehlungen, bis 31.10.2022 zu vereinbaren,
+    den Verträgen zugrunde zu legen). [KORRIGIERT: Satz-Pinpoints vormals systematisch um eins verschoben
+    (5.7/5.8); live am Volltext gegengezählt: QM+§275b = Satz 6, Maßnahmen = Satz 7, §132a-Fortgeltung
+    = Satz 8.]'
+  link: https://www.gesetze-im-internet.de/sgb_5/__132l.html
+  abgerufen: '2026-06-03'
+  fassung: gesetze-im-internet.de Abruf 03.06.2026; geltende Fassung. § 132l eingeführt durch GKV-IPReG
+    (in Kraft 29.10.2020); jüng
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: schulung
+  beschreibung: Die Landesverbände der Krankenkassen und die Ersatzkassen schließen gemeinsam und einheitlich
+    Verträge mit zuverlässigen, geeigneten AKI-Leistungserbringern (Abs. 5 Satz 1). Diese sind verpflichtet,
+    ein einrichtungsinternes QM entsprechend Abs. 2 Nr. 4 durchzuführen und an Qualitäts-/Abrechnungsprüfungen
+    nach § 275b teilzunehmen (Abs. 5 Satz 6). Werden bei einer Prüfung nach § 275b Abs. 1 Satz 1 bis 3
+    Qualitätsmängel festgestellt, entscheiden die Landesverbände der Krankenkassen/Krankenkassen nach
+    Anhörung des Leistungserbringers über die zu treffenden Maßnahmen, erteilen einen Bescheid und setzen
+    eine angemessene Frist zur Mängelbeseitigung (Abs. 5 Satz 7). Verträge nach § 132a Abs. 4 gelten übergangsweise
+    fort (Abs. 5 Satz 8). Den Verträgen liegen die bundesweiten Rahmenempfehlungen nach Abs. 1 (bis 31.10.2022
+    zu vereinbaren) zugrunde.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.1
+  - qb5.3.1
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: § 132l Abs. 5 SGB V: die Verträge
+  werden von den Landesverbänden der Krankenkassen/Ersatzkassen ''gemeinsam und einheitlich'' auf Landesebene
+  geschlossen — die konkreten Aufnahme-/Übernahme- und Qualifikationsanforderungen können daher je Land/Vertrag
+  variieren. Bundesweite Rahmenempfehlung nach § 132l Abs. 1 SGB V als gemeinsamer Rahmen. Für die spätere
+  16-Länder-Phase: hier ist der § 132l-Abs.5-Vertrag das landesabhängige Instrument (analog zu § 132a
+  Abs. 4 für die psych. HKP in QB3.3). | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.1)
+  | Erfüllung: Der einschlägige § 132l-Abs.5-Vertrag muss in der Akte vorliegen; die vertraglich geforderten
+  Qualifikationen des eingesetzten Personals und der vereinbarte Aufnahme-/Übernahmeprozess sind einzuhalten
+  und zu dokumentieren. Permanente Interventionsbereitschaft/Anwesenheit durch geeignete Pflegefachperson
+  ist nachzuweisen.'

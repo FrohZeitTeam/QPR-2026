@@ -1,0 +1,127 @@
+id: mdqpr-sgb-xi-11-qualitaetsgrundsatz-humane-und-aktivierende-pflege
+titel: Qualitätsgrundsatz humane und aktivierende Pflege unter Achtung der Menschenwürde
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: § 11 Abs. 1 S. 1 und S. 4
+  link: https://www.gesetze-im-internet.de/sgb_11/__11.html
+  abgerufen: '2026-06-03'
+  fassung: 'gesetze-im-internet.de, geltende Fassung am 2026-06-03 (BEEP-Fassung: Pflegeprozessverantwortung
+    der Pflegefachpersonen '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: '§ 11 Abs. 1 S. 1: Pflegeeinrichtungen ''pflegen, versorgen und betreuen die Pflegebedürftigen
+    … entsprechend dem allgemein anerkannten Stand medizinisch-pflegerischer Erkenntnisse''. § 11 Abs.
+    1 S. 4: ''Inhalt und Organisation der Leistungen haben eine humane und aktivierende Pflege unter Achtung
+    der Menschenwürde zu gewährleisten.'' Der Begriff ''aktivierende Pflege'' und die ausdrückliche Nennung
+    des Betreuens bilden den allgemeinen Qualitätsrahmen, in den die Unterstützung bei Beschäftigung und
+    sozialen Kontakten eingebettet ist. EHRLICH: § 11 Abs. 1 nennt NICHT ausdrücklich ''soziale Kontakte'',
+    ''soziale Teilhabe'' oder ''Beschäftigung'' (live am 2026-06-03 bestätigt) – diese konkreten Begriffe
+    stehen in § 36 Abs. 2 S. 3 Nr. 2, nicht in § 11. § 11 liefert nur den allgemeinen Maßstab (Betreuung,
+    aktivierende Pflege, Würde). CURRENCY: Die Pflegeprozessverantwortung der Pflegefachpersonen (Abs.
+    1 S. 2, mit Legaldefinition in S. 3) wurde durch das BEEP (in Kraft 01.01.2026) eingefügt, NICHT durch
+    das PUEG. § 113a SGB XI (Verbindlichkeit von Expertenstandards) wurde durch das PUEG zum 01.07.2023
+    aufgehoben – DNQP-Expertenstandards sind insoweit Empfehlung, nicht eigenständige gesetzliche Pflicht,
+    und werden hier nicht als solche herangezogen.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.2
+  - qb1.1.3
+  - qb1.2.1
+  - qb1.2.2
+  - qb1.2.3
+  - qb1.2.4
+  - qb1.3.1
+  - qb1.3.2
+  - qb2.1.1
+  - qb2.1.2
+  - qb2.1.3
+  - qb2.10.1
+  - qb2.10.2
+  - qb2.10.3
+  - qb2.10.4
+  - qb2.2.1
+  - qb2.2.3
+  - qb2.3.1
+  - qb2.3.2
+  - qb2.3.3
+  - qb2.4.1
+  - qb2.4.2
+  - qb2.4.3
+  - qb2.4.4
+  - qb2.5.1
+  - qb2.5.2
+  - qb2.5.3
+  - qb2.6.1
+  - qb2.6.2
+  - qb2.6.3
+  - qb2.7.2
+  - qb2.8.1
+  - qb2.8.2
+  - qb2.8.3
+  - qb2.9.1
+  - qb2.9.2
+  - qb2.9.3
+  - qb2.9.4
+  - qb3.1.1
+  - qb3.1.4
+  - qb3.2.3
+  - qb3.2.6
+  - qb3.2.8
+  - qb3.3.1
+  - qb4.1.1
+  - qb4.1.2
+  - qb4.1.3
+  - qb4.2.1
+  - qb4.2.2
+  - qb4.2.3
+  - qb5.1.2
+  - qb5.1.4
+  - qb5.2.2
+  - qb5.2.4
+  - qb5.3.5
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 55 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
+    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
+    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend:  | FREIGABE: externer Rechtsreview
+  empfohlen (QB-Items: qb2.8.3, qb2.9.4, qb3.1.4, qb3.2.6, qb4.2.2, qb5.2.2, qb5.2.4) | OFFENE PINPOINTS
+  vor Freigabe prüfen (disputed QB-Items: qb3.2.6) | Erfüllung: Allgemeiner Maßstab: Die Unterstützung
+  muss aktivierend (Ressourcen erhaltend/fördernd) und an der Würde/Selbstbestimmung der Person orientiert
+  sein – nicht nur ''Verrichtung''. Dient als Auslegungsmaßstab für die A-D-Bewertung, ist aber kein eigenständiger
+  Item-Beleg.'

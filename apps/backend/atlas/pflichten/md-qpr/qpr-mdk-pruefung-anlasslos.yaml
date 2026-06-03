@@ -6,8 +6,6 @@ tags:
 - qpr
 - qualitaetssicherung
 - sgb-xi
-readiness_qb_refs:
-- 5.6.3
 quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
   paragraph: § 114
@@ -64,7 +62,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: entwurf
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch KI-Recherche (Claude Opus 4.7, ohne Live-Web-Tools)

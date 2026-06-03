@@ -8,13 +8,16 @@ tags:
 - qpr-ambulant
 - haftung
 quelle:
-  gesetz: Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung und -darstellung in der ambulanten Pflege (MuG
-    ambulant) nach § 113 SGB XI; ergänzend QPR ambulant nach § 114a SGB XI
+  gesetz: Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung und -darstellung in der ambulanten
+    Pflege (MuG ambulant) nach § 113 SGB XI; ergänzend QPR ambulant nach § 114a SGB XI
   paragraph: § 113 SGB XI (MuG); § 114a SGB XI (QPR)
   link: https://www.gkv-spitzenverband.de/pflegeversicherung/qualitaet_in_der_pflege/ambulante_pflege/ambulante_pflege.jsp
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: 'MuG ambulant: Einrichtungsbezogene Qualitätsaspekte zum Schutz von Eigentum und Persönlichkeit der
-    Klienten; QPR ambulant: einrichtungsbezogene Aspekte zur Organisation — exakte Kapitel/Aspekt-Nummer manuell prüfen'
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: 'MuG ambulant: Einrichtungsbezogene Qualitätsaspekte zum Schutz von Eigentum und
+    Persönlichkeit der Klienten; QPR ambulant: einrichtungsbezogene Aspekte zur Organisation — exakte
+    Kapitel/Aspekt-Nummer manuell prüfen'
+  fassung: 'MuG ambulant: vom 27.05.2011, zuletzt geändert 24.10.2023 (Bundesanzeiger 17.01.2024, in Kraft
+    seit 01.02.2024). QPR Tei'
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,12 +31,12 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der ambulante Pflegedienst muss schriftlich regeln, wie mit Wohnungsschlüsseln der Klienten umgegangen wird:
-    lückenloser Nachweis (Schlüsselbuch oder digitales Verzeichnis) wer wann welchen Schlüssel übernommen, ausgegeben und
-    zurückgegeben hat, Quittungsführung mit Unterschrift bei jeder Übergabe, sichere/verschlossene Aufbewahrung im Pflegedienst
-    (Tresor oder verschließbarer Schlüsselschrank), Anonymisierung der Schlüsselbezeichnung (kein Klartext-Name/Adresse am
-    Schlüsselanhänger), Verlust-Meldekette mit sofortiger Information des Klienten und ggf. Schlossumbau auf Kosten des Dienstes
-    je nach Verschuldensgrad.'
+  beschreibung: 'Der ambulante Pflegedienst muss schriftlich regeln, wie mit Wohnungsschlüsseln der Klienten
+    umgegangen wird: lückenloser Nachweis (Schlüsselbuch oder digitales Verzeichnis) wer wann welchen
+    Schlüssel übernommen, ausgegeben und zurückgegeben hat, Quittungsführung mit Unterschrift bei jeder
+    Übergabe, sichere/verschlossene Aufbewahrung im Pflegedienst (Tresor oder verschließbarer Schlüsselschrank),
+    Anonymisierung der Schlüsselbezeichnung (kein Klartext-Name/Adresse am Schlüsselanhänger), Verlust-Meldekette
+    mit sofortiger Information des Klienten und ggf. Schlossumbau auf Kosten des Dienstes je nach Verschuldensgrad.'
   verantwortlich:
   - pdl
   - qmb
@@ -48,9 +51,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigene Bußgeldnorm. Pflicht über Versorgungsvertrag (§ 72 SGB XI) bewehrt; Verletzung kann zur Kündigung
-    des Versorgungsvertrags (§ 74 SGB XI) führen. Zivilrechtlich Schadensersatz nach §§ 280, 823 BGB sowie Verwahrungsrecht
-    §§ 688 ff BGB. Strafrechtlich bei Missbrauch §§ 242, 246 StGB (Diebstahl/Unterschlagung) gegen einzelne Mitarbeitende.
+  rechtsgrundlage: Keine eigene Bußgeldnorm. Pflicht über Versorgungsvertrag (§ 72 SGB XI) bewehrt; Verletzung
+    kann zur Kündigung des Versorgungsvertrags (§ 74 SGB XI) führen. Zivilrechtlich Schadensersatz nach
+    §§ 280, 823 BGB sowie Verwahrungsrecht §§ 688 ff BGB. Strafrechtlich bei Missbrauch §§ 242, 246 StGB
+    (Diebstahl/Unterschlagung) gegen einzelne Mitarbeitende.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -62,18 +66,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Schlüsselverwaltungsregelung aus MuG/QPR ambulant abgeleitet
   bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Es gibt KEINE bundes- oder landesgesetzliche Norm mit eigener Bußgeldhöhe für "Schlüsselbuch im Pflegedienst" — Pflicht
-  entsteht aus MuG/QPR (vertraglich via Versorgungsvertrag) plus zivil- und strafrechtlicher Allgemeinhaftung. Exakte QPR-Kriteriums-Nummer
-  (qb-Aspekt) und MuG-Kapitelnummer der aktuell gültigen Fassung sind nachzutragen. Aufbewahrungsdauer für ausgefüllte Schlüsselbücher
-  nicht normiert — Empfehlung: solange Klient versorgt + nachlaufende Verjährungsfrist (3 Jahre § 195 BGB / 10 Jahre § 199
-  BGB Höchstfrist), aber NICHT als Pflichtwert ins YAML geschrieben.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz präzisieren: MuG ambulant
+  nach § 113 SGB XI (unmittelbar verbindlich, § 113 Abs. 1 letzter Satz) PLUS QPR Teil 1a nach § 114a
+  ABS. 7 SGB FIX: quelle.paragraph: bisher nur ''manuell prüfen'' — jetzt exakt verortet: MuG ambulant
+  Kap. 2.1 ''Sachliche Ausstattung und Organisation'' (Wortlaut: ''Wohnu FIX: md_qpr_aspekt.pruefteil
+  korrigieren: ''2'' ist als Prüfteil-Nummer (Teil 2 / Allgemeine Angaben, Frage 2.1) plausibel für die
+  ALTE QPR Teil 1a (2020/202 OFFEN: Exakte Frage-/Kriteriums-Nummer und Bezeichnung des Schlüssel-Aspekts
+  in der NEUEN QPR ambulant Teil 1a (ab 01.07.2026,  OFFEN: Wortlaut der NEUEN MuG ambulant (ab 01.07.2026)
+  zum Schlüssel-Passus nicht geprüft — ob Kap. 2.1 unverändert übernommen  || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Es gibt KEINE bundes- oder
+  landesgesetzliche Norm mit eigener Bußgeldhöhe für "Schlüsselbuch im Pflegedienst" — Pflicht entsteht
+  aus MuG/QPR (vertraglich via Versorgungsvertrag) plus zivil- und strafrechtlicher Allgemeinhaftung.
+  Exakte QPR-Kriteriums-Nummer (qb-Aspekt) und MuG-Kapitelnummer der aktuell gültigen Fassung sind nachzutragen.
+  Aufbewahrungsdauer für ausgefüllte Schlüsselbücher nicht normiert — Empfehlung: solange Klient versorgt
+  + nachlaufende Verjährungsfrist (3 Jahre § 195 BGB / 10 Jahre § 199 BGB Höchstfrist), aber NICHT als
+  Pflichtwert ins YAML geschrieben.'
 inferenz:
 - wenn:
     branche:
@@ -87,12 +105,14 @@ inferenz:
       - private-zahler
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ambulante Pflege/Intensivpflege mit Versorgungsvertrag (SGB XI/V) oder Privatzahlern impliziert regelmaessige
-      Schluesseluebernahme von Klienten in der Haeuslichkeit. MuG/QPR ambulant fordert eine schriftliche Schluesselverwaltungsregelung
-      (Schluesselbuch, Quittung, sichere Aufbewahrung, Anonymisierung, Verlustmeldekette); Verstoss kann zur Kuendigung des
-      Versorgungsvertrags (§ 74 SGB XI) sowie Haftpflicht-/Schadensersatzfolgen fuehren.
+    begruendung: Ambulante Pflege/Intensivpflege mit Versorgungsvertrag (SGB XI/V) oder Privatzahlern
+      impliziert regelmaessige Schluesseluebernahme von Klienten in der Haeuslichkeit. MuG/QPR ambulant
+      fordert eine schriftliche Schluesselverwaltungsregelung (Schluesselbuch, Quittung, sichere Aufbewahrung,
+      Anonymisierung, Verlustmeldekette); Verstoss kann zur Kuendigung des Versorgungsvertrags (§ 74 SGB
+      XI) sowie Haftpflicht-/Schadensersatzfolgen fuehren.
     next_steps:
-    - Schluesselbuch (Papier oder digital) mit Spalten Klient/Schluessel-Nr./Datum/Empfang/Rueckgabe/Unterschrift anlegen
+    - Schluesselbuch (Papier oder digital) mit Spalten Klient/Schluessel-Nr./Datum/Empfang/Rueckgabe/Unterschrift
+      anlegen
     - Verschliessbaren Schluesselschrank oder Tresor in Geschaeftsraeumen installieren
     - Anonymisierungs-Schema fuer Anhaenger definieren (z.B. Klient-Nr. statt Name/Adresse)
     - Verfahrensanweisung Verlustmeldekette schreiben (Klient-Info, Schlossumbau-Regel, Versicherungsfall)
@@ -105,9 +125,34 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht stammt aus MuG/QPR ambulant und betrifft die Schluesseluebernahme in der Haeuslichkeit des Klienten.
-      Reine stationaere Settings (Heim, Tagespflege ohne Hausbesuche, Kurzzeitpflege, Hospiz, betreutes Wohnen) uebernehmen
-      keine Wohnungsschluessel von Klienten in dieser Form, daher entfaellt die Schluesselbuch-Pflicht aus diesem Rechtskreis.
+    begruendung: Pflicht stammt aus MuG/QPR ambulant und betrifft die Schluesseluebernahme in der Haeuslichkeit
+      des Klienten. Reine stationaere Settings (Heim, Tagespflege ohne Hausbesuche, Kurzzeitpflege, Hospiz,
+      betreutes Wohnen) uebernehmen keine Wohnungsschluessel von Klienten in dieser Form, daher entfaellt
+      die Schluesselbuch-Pflicht aus diesem Rechtskreis.
     next_steps:
     - 'Falls Mischbetrieb mit ambulantem Standbein: Regel separat fuer ambulante Sparte aktivieren'
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz präzisieren: MuG ambulant nach § 113 SGB XI (unmittelbar verbindlich, § 113 Abs. 1
+    letzter Satz) PLUS QPR Teil 1a nach § 114a ABS. 7 SGB XI — die QPR werden vom Medizinischen Dienst
+    Bund'
+  - 'quelle.paragraph: bisher nur ''manuell prüfen'' — jetzt exakt verortet: MuG ambulant Kap. 2.1 ''Sachliche
+    Ausstattung und Organisation'' (Wortlaut: ''Wohnungsschlüssel der pflegebedürftigen Menschen werden'
+  - 'md_qpr_aspekt.pruefteil korrigieren: ''2'' ist als Prüfteil-Nummer (Teil 2 / Allgemeine Angaben,
+    Frage 2.1) plausibel für die ALTE QPR Teil 1a (2020/2021), aber die Bezeichnung sollte ''QPR Teil
+    1a, Prüf'
+  - 'quelle.fassung ergänzen/aktualisieren: bisher keine Fassung angegeben. MuG ambulant i.d.F. 24.10.2023
+    (in Kraft 01.02.2024); QPR Teil 1a Stand Oktober 2020. NEUE MuG + QPR ambulant ab 01.07.2026 (QPR '
+  - 'quelle.link ersetzen: generische GKV-Landingpage durch die konkreten Primärquellen-PDFs (MuG-Vereinbarungstext
+    + QPR Teil 1a) und die MD-Bund-Quelle für die 2026er Fassung.'
+  - 'sanktion.rechtsgrundlage: § 74 SGB XI (Kündigung) als regelhafte Folge entschärfen — nur bei gröblicher/nicht
+    nur vorübergehender Pflichtverletzung durch die Landesverbände der Pflegekassen; einzelner'

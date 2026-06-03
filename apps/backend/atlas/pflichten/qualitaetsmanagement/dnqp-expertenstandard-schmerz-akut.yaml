@@ -9,11 +9,15 @@ tags:
 - assessment
 - pflegefachlich
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege bei akuten Schmerzen
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege bei
+    akuten Schmerzen
   paragraph: § 113a SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 113a SGB XI (Verbindlichkeit Expertenstandards) + DNQP-Standard akut, 1. Aktualisierung 2011
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 113a SGB XI (Verbindlichkeit Expertenstandards) + DNQP-Standard akut, 1. Aktualisierung
+    2011
+  fassung: 'SGB XI in der Fassung nach PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155); § 113a aufgehoben/weggefallen
+    mit Wirkung zum '
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,17 +33,19 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard zum Schmerzmanagement bei akuten Schmerzen umsetzen: systematisches
-    Schmerz-Assessment bei Versorgungsbeginn und bei jeder Schmerz-Episode, geeignete Schmerz-Einschätzungsinstrumente (z.B.
-    NRS, VRS, bei kognitiv eingeschränkten Personen BESD/ECPA), schriftliche Verfahrensregelung, Verlaufskontrolle, interdisziplinäre
-    Abstimmung mit dem Hausarzt zur medikamentösen/nicht-medikamentösen Therapie, Schulung der Pflegefachkräfte. Dokumentation
-    in der Pflegeakte.'
+  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard zum Schmerzmanagement bei akuten Schmerzen
+    umsetzen: systematisches Schmerz-Assessment bei Versorgungsbeginn und bei jeder Schmerz-Episode, geeignete
+    Schmerz-Einschätzungsinstrumente (z.B. NRS, VRS, bei kognitiv eingeschränkten Personen BESD/ECPA),
+    schriftliche Verfahrensregelung, Verlaufskontrolle, interdisziplinäre Abstimmung mit dem Hausarzt
+    zur medikamentösen/nicht-medikamentösen Therapie, Schulung der Pflegefachkräfte. Dokumentation in
+    der Pflegeakte.'
   verantwortlich:
   - pdl
   - qmb
   - alle-mitarbeitende
   frequenz: anlassbezogen
-  erste_faelligkeit: bei Versorgungsbeginn der pflegebedürftigen Person; Verfahrensregelung vor Aufnahme des Pflegebetriebs
+  erste_faelligkeit: bei Versorgungsbeginn der pflegebedürftigen Person; Verfahrensregelung vor Aufnahme
+    des Pflegebetriebs
   nachweis:
     typ: verfahrensanweisung-plus-assessment-dokumentation
     format: digital-signiert
@@ -63,16 +69,29 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Bewusst getrennt vom chronischen Expertenstandard (separate DNQP-Veröffentlichung). MD-QPR-Aspekt-Codes (vermutlich qb6.x
-  ambulant) gegen aktuellen QPR-Katalog ergänzen. Aufbewahrungsfrist Assessment-Dokumentation richtet sich nach allg. Pflegedokumentationspflicht
-  (§ 630f BGB, i.d.R. 10 Jahre) — nicht im Expertenstandard geregelt, daher null.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH: quelle.paragraph ''§ 113a
+  SGB XI'' ist FALSCH/OBSOLET. § 113a SGB XI wurde durch das PUEG (Art. 1 G. v. 19.06.2023, BGBl. 2023
+  I Nr. 155) mit  FIX: KRITISCH: quelle.link ''https://www.gesetze-im-internet.de/sgb_11/__113a.html''
+  zeigt nur ''§ 113a (weggefallen)'' — auf korrekten Anker § 11 SGB XI (http FIX: Korrekter gesetzlicher
+  Anker für die (indirekte) Verbindlichkeit: § 11 Abs. 1 SGB XI — verifizierter Wortlaut: ''Die Pflegeeinrichtungen
+  pflegen, verso OFFEN: Produkt-/Atlas-Entscheidung: eigener YAML-Eintrag für ''akut'' beibehalten (didaktisch
+  sinnvoll, da differenziertes Akutsc OFFEN: md_qpr_aspekt: exakte QPR-Qualitätsaspekt-Codes (stationär
+  Schmerz-Modul / ambulant) gegen aktuellen QPR-Katalog (Fassun || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Bewusst getrennt vom chronischen Expertenstandard
+  (separate DNQP-Veröffentlichung). MD-QPR-Aspekt-Codes (vermutlich qb6.x ambulant) gegen aktuellen QPR-Katalog
+  ergänzen. Aufbewahrungsfrist Assessment-Dokumentation richtet sich nach allg. Pflegedokumentationspflicht
+  (§ 630f BGB, i.d.R. 10 Jahre) — nicht im Expertenstandard geregelt, daher null.'
 inferenz:
 - wenn:
     branche:
@@ -88,16 +107,18 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: DNQP-Expertenstandard Schmerzmanagement akut ist nach § 113a SGB XI für alle SGB-XI-zugelassenen Pflegedienste
-      in den genannten Settings verbindlich. Akute Schmerzepisoden treten in jedem Pflegesetting auf, daher ist eine schriftliche
-      Verfahrensregelung und Assessment-Praxis verpflichtend vor Aufnahme des Pflegebetriebs.
+    begruendung: DNQP-Expertenstandard Schmerzmanagement akut ist nach § 113a SGB XI für alle SGB-XI-zugelassenen
+      Pflegedienste in den genannten Settings verbindlich. Akute Schmerzepisoden treten in jedem Pflegesetting
+      auf, daher ist eine schriftliche Verfahrensregelung und Assessment-Praxis verpflichtend vor Aufnahme
+      des Pflegebetriebs.
     review_in_monaten: 36
     next_steps:
-    - Schriftliche Verfahrensregelung Schmerzmanagement akut erstellen (Assessment-Instrumente NRS/VRS sowie BESD/ECPA für
-      kognitiv eingeschränkte Klient:innen)
+    - Schriftliche Verfahrensregelung Schmerzmanagement akut erstellen (Assessment-Instrumente NRS/VRS
+      sowie BESD/ECPA für kognitiv eingeschränkte Klient:innen)
     - Initial-Assessment bei Versorgungsbeginn und bei jeder neuen Schmerzepisode dokumentieren
     - Pflegefachkräfte zum Expertenstandard schulen (Nachweis in Personalakte)
-    - Interdisziplinäre Abstimmung mit Hausärzt:innen zur medikamentösen/nicht-medikamentösen Therapie regeln
+    - Interdisziplinäre Abstimmung mit Hausärzt:innen zur medikamentösen/nicht-medikamentösen Therapie
+      regeln
     - Verlaufskontrolle und Wirkungs-Reevaluation in Pflegedokumentation integrieren
 - wenn:
     branche:
@@ -113,10 +134,10 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Verbindlichkeit aus § 113a SGB XI greift formal nur bei SGB-XI-Zulassung. Ohne SGB-XI-Leistung (z.B. reine
-      Privatzahler oder ausschließlich SGB-V-HKP) gilt der Expertenstandard nicht direkt — aber haftungsrechtlich (Stand der
-      pflegerischen Wissenschaft, § 630a BGB) und versorgungsvertraglich faktisch dennoch geboten. Klärung mit Versorgungsvertrag/Trägerprofil
-      empfohlen.
+    begruendung: Verbindlichkeit aus § 113a SGB XI greift formal nur bei SGB-XI-Zulassung. Ohne SGB-XI-Leistung
+      (z.B. reine Privatzahler oder ausschließlich SGB-V-HKP) gilt der Expertenstandard nicht direkt —
+      aber haftungsrechtlich (Stand der pflegerischen Wissenschaft, § 630a BGB) und versorgungsvertraglich
+      faktisch dennoch geboten. Klärung mit Versorgungsvertrag/Trägerprofil empfohlen.
     review_in_monaten: 12
     next_steps:
     - Prüfen, ob faktische Anwendung trotz fehlender SGB-XI-Bindung sinnvoll/haftungsrelevant ist
@@ -132,5 +153,30 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Settings wie betreutes-wohnen oder pflege-wg-§38a ohne pflegerische SGB-XI-Versorgung fallen nicht in den
-      Geltungsbereich des DNQP-Expertenstandards Schmerzmanagement akut nach § 113a SGB XI.
+    begruendung: Settings wie betreutes-wohnen oder pflege-wg-§38a ohne pflegerische SGB-XI-Versorgung
+      fallen nicht in den Geltungsbereich des DNQP-Expertenstandards Schmerzmanagement akut nach § 113a
+      SGB XI.
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'KRITISCH: quelle.paragraph ''§ 113a SGB XI'' ist FALSCH/OBSOLET. § 113a SGB XI wurde durch das PUEG
+    (Art. 1 G. v. 19.06.2023, BGBl. 2023 I Nr. 155) mit Wirkung zum 01.07.2023 AUFGEHOBEN (''§ 113a (weggef'
+  - 'KRITISCH: quelle.link ''https://www.gesetze-im-internet.de/sgb_11/__113a.html'' zeigt nur ''§ 113a
+    (weggefallen)'' — auf korrekten Anker § 11 SGB XI (https://www.gesetze-im-internet.de/sgb_11/__11.html)
+    u'
+  - 'Korrekter gesetzlicher Anker für die (indirekte) Verbindlichkeit: § 11 Abs. 1 SGB XI — verifizierter
+    Wortlaut: ''Die Pflegeeinrichtungen pflegen, versorgen und betreuen die Pflegebedürftigen ... entspr'
+  - 'KRITISCH (Titel/Scope veraltet): Es gibt seit Sommer 2020 KEINEN eigenständigen DNQP-Standard nur
+    für ''akute Schmerzen'' mehr. Die früher getrennten Standards ''akute Schmerzen'' (1. Akt. 2011) und
+    ''chro'
+  - 'fundstelle_in_quelle korrigieren: aktuell ''DNQP-Expertenstandard Schmerzmanagement in der Pflege,
+    Aktualisierung 2020 (kombiniert akut + chronisch)''; Verbindlichkeitsanker NICHT ''§ 113a (Verbindlichke'
+  - 'sanktion.rechtsgrundlage präzisieren: Durchsetzung erfolgt primär über Maßnahmenbescheid der Landesverbände
+    der Pflegekassen nach § 115 Abs. 2 SGB XI (nach MD-Prüfung § 114/§ 114a), nicht primär über '

@@ -1,0 +1,68 @@
+id: mdqpr-1b-sgb-xi-115-versorgungsvertrags-baseline-und-sanktionsnorm-du
+titel: Versorgungsvertrags-Baseline und Sanktionsnorm (Durchsetzung jeder QPR-Pflicht)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: § 115 Abs. 2 SGB XI (Maßnahmenbescheid) i.V.m. § 74 SGB XI (Kündigung Versorgungsvertrag) und
+    § 72 SGB XI (Versorgungsvertrag als Zulassungsvoraussetzung)
+  paragraph: § 115 Abs. 2 S. 1 (Maßnahmenbescheid+Frist), S. 2 (Kündigung § 74 Abs. 1 / schwerwiegend
+    Abs. 2), S. 3 (§ 73 Abs. 2 entspr.)
+  link: https://www.gesetze-im-internet.de/sgb_11/__115.html
+  abgerufen: '2026-06-03'
+  fassung: 'SGB XI Stand 2026; § 115 Abs. 2 am Volltext bestätigt (3 Sätze: S.1 Maßnahmenbescheid+Frist,
+    S.2 Kündigung § 74 Abs. 1/A'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: '§ 115 Abs. 2 hat am Volltext 3 Sätze. S. 1 (verbatim): Soweit bei einer Prüfung Qualitätsmängel
+    festgestellt werden, entscheiden die Landesverbände der Pflegekassen nach Anhörung des Trägers (und
+    unter Beteiligung des Sozialhilfeträgers), welche Maßnahmen zu treffen sind, ''erteilen dem Träger
+    der Einrichtung hierüber einen Bescheid und setzen ihm darin zugleich eine angemessene Frist zur Beseitigung
+    der festgestellten Mängel.'' S. 2 (verbatim): ''Werden nach Satz 1 festgestellte Mängel nicht fristgerecht
+    beseitigt, können die Landesverbände der Pflegekassen gemeinsam den Versorgungsvertrag gemäß § 74
+    Abs. 1, in schwerwiegenden Fällen nach § 74 Abs. 2, kündigen.'' S. 3: ''§ 73 Abs. 2 gilt entsprechend.''
+    Dies ist die durchgreifende Sanktionsnorm für eine C/D-Bewertung bei QB1.3.2 — Baseline für nahezu
+    jede QPR-Pflicht, kein eigenständiger Extern-Trigger.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.3.2
+  - qb2.2.2
+  - qb3.1.2
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 3 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Durchsetzung über die Landesverbände
+  der Pflegekassen; die konkret geschuldeten Leistungsinhalte/Standards können in den Rahmenverträgen
+  nach § 75 SGB XI (Landesebene) und den Einzelverträgen näher bestimmt sein. Für die spätere 16-Länder-Phase
+  zu flaggen: § 75-Rahmenvertrag-Abhängigkeit für Betreuungsdienste (hier nicht je Land recherchiert).
+  | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.2.2) | Erfüllung: Keine direkte Einzelhandlung;
+  relevant für die Risikoeinordnung, warum die Beratungsdokumentation bei QB1.3.2 belastbar sein muss.'

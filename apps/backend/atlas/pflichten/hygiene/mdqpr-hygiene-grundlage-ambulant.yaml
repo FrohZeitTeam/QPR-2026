@@ -1,0 +1,71 @@
+id: mdqpr-hygiene-grundlage-ambulant
+titel: Hygiene- und Infektionsschutz im ambulanten Pflegedienst — Grundlage MuG/§113 SGB XI (nicht Landes-MedHygVO)
+kategorie: hygiene
+tags:
+- hygiene
+- infektionsschutz
+- hygieneplan
+- md-qpr-teil-1a
+- md-qpr-teil-1b
+- bundesweit
+quelle:
+  gesetz: Maßstäbe und Grundsätze (MuG) nach § 113 SGB XI (Hygiene/Infektionsschutz, QB5) i.V.m. BioStoffV / TRBA 250 und RKI/KRINKO-Empfehlungen
+  paragraph: § 113 SGB XI (MuG); BioStoffV §§ 4-7 + TRBA 250; § 35 IfSG (Bundes-Grundpflicht ambulante Pflege)
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-03'
+  fassung: MuG-Hygieneplan-Anforderung in Kraft 01.02.2024 (Beschluss 24.10.2023); umfassende Neufassung ambulant gültig ab 01.07.2026 (synchron zur neuen QPR)
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: konzept
+  beschreibung: >-
+    Ambulante Pflegedienste unterliegen in KEINEM Bundesland der Landes-Hygieneverordnung (MedHygVO nach § 23 Abs. 5/8 IfSG):
+    deren Anwendungsbereich (§ 1) erfasst abschließend medizinische Einrichtungen i.e.S. (Krankenhäuser, ambulantes Operieren,
+    Vorsorge/Reha, Dialyse, Tageskliniken, teils invasive Praxen) — "ambulant" meint dort ambulantes Operieren, nicht ambulante
+    Pflege (16/16 Länder bestätigt). Die Hygiene-/Infektionsschutz-Pflicht des ambulanten Dienstes folgt daher bundeseinheitlich aus
+    drei Quellen: (1) MuG nach § 113 SGB XI (Hygiene/Infektionsschutz als MD-QPR-Prüfgegenstand QB5, inkl. Hygieneplan-Pflicht);
+    (2) BioStoffV i.V.m. TRBA 250 (unmittelbare Arbeitgeberpflicht — Gefährdungsbeurteilung, Hygieneplan, PSA, Unterweisung);
+    (3) RKI/KRINKO-Empfehlungen als anerkannter Stand der Wissenschaft. Praxishilfe (nicht bindend): länderübergreifender
+    Rahmenhygieneplan ambulante Pflege bzw. NRW LZG-Rahmenhygieneplan.
+  verantwortlich:
+  - pdl
+  - hygienebeauftragte
+  - inhaber
+  frequenz: kontinuierlich
+  nachweis:
+    typ: hygieneplan
+    format: digital-signiert
+    aufbewahrung_jahre: null
+md_qpr_aspekt:
+  betrifft:
+  - qb5
+  pruefteil:
+  - '1a'
+  - '1b'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-Hygiene Workflow — adversariale Gegenprüfung Anwendungsbereich (16/16 Länder konvergent)
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-Hygiene-Recherche (§23/§35 IfSG vs MedHygVO); einheitliches Ergebnis ambulant nicht erfasst
+  bearbeiter: mdqpr-16laender-hygiene-workflow
+recherche_notiz: >-
+  16-Länder-Phase QB5. EINHEITLICH: MedHygVO erfasst reguläre ambulante Pflegedienste in keinem Land. Sonder-Settings (Hinweis, kein
+  Default): BB BbgPflegeHygV (30.09.2024, § 35 IfSG) für vollstationär + außerklinische Intensivpflege-Wohnformen; HB PflegeHygVO in
+  Vorbereitung (Q1/2026). NORM-PRÄZISIERUNG: für ambulante Pflege ist § 35 IfSG (nicht § 23 Abs. 3) die Bundes-Grundpflicht; MedHygVO
+  stützen sich auf § 23 Abs. 5/8. Bestandsfehler-Querverweis: ifsg-hygieneplan-§36.yaml (§ 36 IfSG) ist zu überarbeiten. Currency:
+  MuG-Neufassung 01.07.2026 als Update-Trigger vormerken. Vor zitierfester Endfassung: SN-Überclaim/ST-Typenkatalog/SL-Sunset prüfen.

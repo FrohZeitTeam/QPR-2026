@@ -10,16 +10,15 @@ tags:
 - einweisung
 - intensivpflege
 - medizinproduktebuch
-readiness_qb_refs:
-- 4.3.1
-- 6.4.1
 quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
   paragraph: § 4
   link: https://www.gesetze-im-internet.de/mpbetreibv/__4.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen an das Betreiben und Anwenden); ergaenzend § 7 (Medizinproduktebuch),
-    § 11 (STK)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen an das Betreiben und Anwenden); ergaenzend
+    § 7 (Medizinproduktebuch), § 11 (STK)
+  fassung: Konsolidierte Fassung MPBetreibV ("mpbetreibv_2025" auf gesetze-im-internet.de); Stammverordnung
+    BJNR026000016 i.d.F. de
 geltungsbereich:
   rechtsform:
   - alle
@@ -36,19 +35,21 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: schulung
-  beschreibung: Jede Mitarbeiterin und jeder Mitarbeiter darf ein aktives Medizinprodukt (z.B. Heimbeatmungsgeraet, Absauggeraet,
-    PEG-/Ernaehrungspumpe, Infusionspumpe) erst dann am Patienten anwenden, wenn eine geraete- und personenbezogene Einweisung
-    erfolgt ist. Die Erst-Einweisung in der Einrichtung erfolgt durch eine vom Hersteller beauftragte Person an mindestens
-    eine vom Betreiber benannte Person (Geraetebeauftragte:r); diese darf weitere Anwender:innen einweisen. Einweisung ist
-    pro Person und pro Geraetetyp im Medizinproduktebuch zu dokumentieren (Datum, Geraet inkl. Seriennummer, Inhalt, Einweisende:r,
-    Unterschrift). Ohne dokumentierte Einweisung darf das Geraet nicht bedient werden — auch nicht voruebergehend.
+  beschreibung: Jede Mitarbeiterin und jeder Mitarbeiter darf ein aktives Medizinprodukt (z.B. Heimbeatmungsgeraet,
+    Absauggeraet, PEG-/Ernaehrungspumpe, Infusionspumpe) erst dann am Patienten anwenden, wenn eine geraete-
+    und personenbezogene Einweisung erfolgt ist. Die Erst-Einweisung in der Einrichtung erfolgt durch
+    eine vom Hersteller beauftragte Person an mindestens eine vom Betreiber benannte Person (Geraetebeauftragte:r);
+    diese darf weitere Anwender:innen einweisen. Einweisung ist pro Person und pro Geraetetyp im Medizinproduktebuch
+    zu dokumentieren (Datum, Geraet inkl. Seriennummer, Inhalt, Einweisende:r, Unterschrift). Ohne dokumentierte
+    Einweisung darf das Geraet nicht bedient werden — auch nicht voruebergehend.
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: vor erstmaliger Anwendung des Geraets durch die jeweilige Person; bei Einstellung neuer Mitarbeitender;
-    bei Inbetriebnahme eines neuen Geraetetyps; bei wesentlichen Aenderungen am Geraet
+  erste_faelligkeit: vor erstmaliger Anwendung des Geraets durch die jeweilige Person; bei Einstellung
+    neuer Mitarbeitender; bei Inbetriebnahme eines neuen Geraetetyps; bei wesentlichen Aenderungen am
+    Geraet
   nachweis:
     typ: einweisungsprotokoll-medizinproduktebuch
     format: papier
@@ -78,19 +79,34 @@ historie:
   aenderung: initial erfasst (Welle Sonderfaelle/Personalqualifikation, memory-only)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) Aktuelle Absatz-Nummerierung MPBetreibV § 4 nach letzter Novelle, (2) Aufbewahrungsfrist Medizinproduktebuch
-  § 7, (3) Hoechstbetrag Geldbuße § 14 MPBetreibV / § 92 MPDG, (4) Verzahnung mit G-BA AKI-Richtlinie (Strukturqualitaet ausserklinische
-  Intensivpflege), (5) Abgrenzung welche Geraete genau der erweiterten Einweisungspflicht Anlage 1 unterliegen. STK/MTK nach
-  § 11 MPBetreibV ist separate Pflicht (eigene YAML mpbetreibv-§11-stk noch zu erfassen) und sollte spaeter als setzt_voraus
-  / verwandte Pflicht verlinkt werden. Tone: kein Geraet ohne dokumentierte Einweisung — auch nicht "kurz mal".'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: URL/Fassung: quelle.link und fundstelle
+  verweisen auf veralteten Pfad /mpbetreibv/__4.html (liefert HTTP 404). Korrekter, aktueller Pfad: https://www.
+  FIX: fundstelle_in_quelle: ''§ 7 (Medizinproduktebuch)'' ist FALSCH. § 7 MPBetreibV regelt heute ''Instandhaltung
+  von Produkten''. Das Medizinproduktebuch ist  FIX: fundstelle_in_quelle: ''§ 11 (STK)'' ist FALSCH.
+  Sicherheitstechnische Kontrollen (STK) = § 12 MPBetreibV. § 11 MPBetreibV regelt ''Betreiben und Benutze
+  OFFEN: Genauer Wortlaut/Satzgliederung von § 4 Abs. 3 MPBetreibV (Ausnahmen von der Einweisungspflicht:
+  Gebrauchsanweisung nich OFFEN: Exaktes Inkrafttreten/Datum der letzten Novelle (2024/2025) der konsolidierten
+  ''mpbetreibv_2025''-Fassung nicht abschließ || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Aktuelle Absatz-Nummerierung MPBetreibV
+  § 4 nach letzter Novelle, (2) Aufbewahrungsfrist Medizinproduktebuch § 7, (3) Hoechstbetrag Geldbuße
+  § 14 MPBetreibV / § 92 MPDG, (4) Verzahnung mit G-BA AKI-Richtlinie (Strukturqualitaet ausserklinische
+  Intensivpflege), (5) Abgrenzung welche Geraete genau der erweiterten Einweisungspflicht Anlage 1 unterliegen.
+  STK/MTK nach § 11 MPBetreibV ist separate Pflicht (eigene YAML mpbetreibv-§11-stk noch zu erfassen)
+  und sollte spaeter als setzt_voraus / verwandte Pflicht verlinkt werden. Tone: kein Geraet ohne dokumentierte
+  Einweisung — auch nicht "kurz mal".'
 inferenz:
 - wenn:
     branche: intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ausserklinische Intensivpflege bedeutet faktisch Heimbeatmung, Absaugung, ggf. PEG-/Infusionspumpen. MPBetreibV
-      § 4 verlangt geraete- und personenbezogene Einweisung vor Erstanwendung — Dokumentation im Medizinproduktebuch ist Pflicht.
+    begruendung: Ausserklinische Intensivpflege bedeutet faktisch Heimbeatmung, Absaugung, ggf. PEG-/Infusionspumpen.
+      MPBetreibV § 4 verlangt geraete- und personenbezogene Einweisung vor Erstanwendung — Dokumentation
+      im Medizinproduktebuch ist Pflicht.
     next_steps:
     - Geraetebeauftragte:n pro Geraetetyp benennen + durch Hersteller einweisen lassen
     - Medizinproduktebuch je Geraet anlegen (Seriennummer, Einweisungen pro Person, STK-Termine)
@@ -109,11 +125,34 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Auch ausserhalb der Intensivpflege werden in der Regel aktive Medizinprodukte angewendet (Absauggeraet, PEG-/Ernaehrungspumpe,
-      Infusionspumpe, ggf. Sauerstoffkonzentrator). Sobald mindestens ein solches Geraet — egal ob im Eigenbestand oder leihweise
-      vom Klienten/Sani-Haus — bedient wird, greift § 4 MPBetreibV. User muss bestaetigen, ob aktive MP tatsaechlich angewendet
-      werden.
+    begruendung: Auch ausserhalb der Intensivpflege werden in der Regel aktive Medizinprodukte angewendet
+      (Absauggeraet, PEG-/Ernaehrungspumpe, Infusionspumpe, ggf. Sauerstoffkonzentrator). Sobald mindestens
+      ein solches Geraet — egal ob im Eigenbestand oder leihweise vom Klienten/Sani-Haus — bedient wird,
+      greift § 4 MPBetreibV. User muss bestaetigen, ob aktive MP tatsaechlich angewendet werden.
     next_steps:
     - Liste aller aktuell angewendeten aktiven Medizinprodukte erstellen (auch Geraete im Klienten-Eigentum)
     - Pro Geraetetyp Geraetebeauftragte:n + dokumentierte Hersteller-Einweisung sicherstellen
     - Medizinproduktebuch fuehren — Aufbewahrungsfrist gem. § 7 MPBetreibV pruefen
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'URL/Fassung: quelle.link und fundstelle verweisen auf veralteten Pfad /mpbetreibv/__4.html (liefert
+    HTTP 404). Korrekter, aktueller Pfad: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
+    (I'
+  - 'fundstelle_in_quelle: ''§ 7 (Medizinproduktebuch)'' ist FALSCH. § 7 MPBetreibV regelt heute ''Instandhaltung
+    von Produkten''. Das Medizinproduktebuch ist § 13 MPBetreibV; die Einweisungs-Eintragung steht '
+  - 'fundstelle_in_quelle: ''§ 11 (STK)'' ist FALSCH. Sicherheitstechnische Kontrollen (STK) = § 12 MPBetreibV.
+    § 11 MPBetreibV regelt ''Betreiben und Benutzen von ausgewählten aktiven Produkten'' (Anlage 1) i'
+  - Einweisungskaskade (Hersteller/beauftragte Person -> Betreiber-Beauftragte:r -> weitere Anwender)
+    ist in § 11 Abs. 1 S. 1 Nr. 2 und § 11 Abs. 2 verortet und gilt nur für Anlage-1-Produkte (z.B. Heimbe
+  - 'sanktion.rechtsgrundlage ''MPBetreibV § 14 i.V.m. MPDG § 92'' ist doppelt FALSCH: (a) Ordnungswidrigkeiten
+    = § 19 MPBetreibV (§ 14 ist ''Bestandsverzeichnis''); (b) Bußgeldnorm = § 94 Abs. 2 Nr. 10 MPDG, '
+  - 'sanktion.geldbusse_bis_eur war null -> Höchstbetrag 30.000 EUR (§ 94 Abs. 3 MPDG, ''bis zu dreißigtausend
+    Euro''). ordnungswidrigkeit: true bestätigt.'

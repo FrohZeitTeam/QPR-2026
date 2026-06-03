@@ -7,17 +7,16 @@ tags:
 - gefaehrdungsbeurteilung
 - infektionsschutz-mitarbeiter
 - schutzstufe-2
-readiness_qb_refs:
-- 3.4.3
-- 5.1.5
 quelle:
-  gesetz: Verordnung über Sicherheit und Gesundheitsschutz bei Tätigkeiten mit Biologischen Arbeitsstoffen (Biostoffverordnung
-    - BioStoffV)
+  gesetz: Verordnung über Sicherheit und Gesundheitsschutz bei Tätigkeiten mit Biologischen Arbeitsstoffen
+    (Biostoffverordnung - BioStoffV)
   paragraph: §§ 4–8
   link: https://www.gesetze-im-internet.de/biostoffv_2013/
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 4 (Gefährdungsbeurteilung), § 5 (Informationsermittlung), § 6 (Durchführung), § 7 (Schutzstufenzuordnung),
-    § 8 (Schutzmaßnahmen); konkretisiert durch TRBA 250 (BAuA)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 4 (Gefährdungsbeurteilung), § 5 (Informationsermittlung), § 6 (Durchführung),
+    § 7 (Schutzstufenzuordnung), § 8 (Schutzmaßnahmen); konkretisiert durch TRBA 250 (BAuA)
+  fassung: BioStoffV v. 15.07.2013, zuletzt geändert durch Artikel 2 der Verordnung vom 11. Mai 2026 (BGBl.
+    2026 I Nr. 136). TRBA 2
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,22 +29,24 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: dokumentation
-  beschreibung: 'Jeder ambulante Pflegedienst muss eine schriftliche Gefährdungsbeurteilung für Tätigkeiten mit biologischen
-    Arbeitsstoffen (Blut, Sekrete, Ausscheidungen, Erreger) erstellen, bevor Mitarbeitende mit Patienten arbeiten. Pflege
-    gilt rechtlich als "nicht gezielte Tätigkeit", weil weder Patient noch konkreter Erreger vorher feststehen — die Beurteilung
-    stützt sich auf typische zu erwartende Belastungen und ordnet die Tätigkeiten in der Regel der Schutzstufe 2 zu (Hepatitis-B-Niveau).
-    Aus der Beurteilung leitet der Pflegedienst ab und dokumentiert: persönliche Schutzausrüstung (insbesondere Einmalhandschuhe),
-    Angebot arbeitsmedizinischer Vorsorge inkl. Schutzimpfungen (Hepatitis B), Hautschutz- und Händehygieneplan, Einsatz stich-
-    und schnittsicherer Instrumente bei Injektionen/Blutentnahmen (TRBA 250), Betriebsanweisung sowie verpflichtende Unterweisung
-    der Mitarbeitenden vor Tätigkeitsaufnahme. Bei wesentlichen Änderungen der Tätigkeit, der Patientenstruktur oder neuen
-    Erkenntnissen (z. B. neuer Erreger, neues Medizinprodukt) ist die Beurteilung zu aktualisieren.'
+  beschreibung: 'Jeder ambulante Pflegedienst muss eine schriftliche Gefährdungsbeurteilung für Tätigkeiten
+    mit biologischen Arbeitsstoffen (Blut, Sekrete, Ausscheidungen, Erreger) erstellen, bevor Mitarbeitende
+    mit Patienten arbeiten. Pflege gilt rechtlich als "nicht gezielte Tätigkeit", weil weder Patient noch
+    konkreter Erreger vorher feststehen — die Beurteilung stützt sich auf typische zu erwartende Belastungen
+    und ordnet die Tätigkeiten in der Regel der Schutzstufe 2 zu (Hepatitis-B-Niveau). Aus der Beurteilung
+    leitet der Pflegedienst ab und dokumentiert: persönliche Schutzausrüstung (insbesondere Einmalhandschuhe),
+    Angebot arbeitsmedizinischer Vorsorge inkl. Schutzimpfungen (Hepatitis B), Hautschutz- und Händehygieneplan,
+    Einsatz stich- und schnittsicherer Instrumente bei Injektionen/Blutentnahmen (TRBA 250), Betriebsanweisung
+    sowie verpflichtende Unterweisung der Mitarbeitenden vor Tätigkeitsaufnahme. Bei wesentlichen Änderungen
+    der Tätigkeit, der Patientenstruktur oder neuen Erkenntnissen (z. B. neuer Erreger, neues Medizinprodukt)
+    ist die Beurteilung zu aktualisieren.'
   verantwortlich:
   - inhaber
   - pdl
   - fachkraft-arbeitssicherheit
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme der Tätigkeiten mit biologischen Arbeitsstoffen (d. h. vor Einsatz der ersten Pflegekraft
-    beim Patienten)
+  erste_faelligkeit: vor Aufnahme der Tätigkeiten mit biologischen Arbeitsstoffen (d. h. vor Einsatz der
+    ersten Pflegekraft beim Patienten)
   nachweis:
     typ: gefaehrdungsbeurteilung-dokument
     format: pdf
@@ -54,7 +55,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: BioStoffV § 23 (Ordnungswidrigkeiten); konkrete Bußgeldhöhe i. V. m. ArbSchG § 25 — manuell verifizieren
+  rechtsgrundlage: BioStoffV § 23 (Ordnungswidrigkeiten); konkrete Bußgeldhöhe i. V. m. ArbSchG § 25 —
+    manuell verifizieren
 abhaengigkeiten:
   setzt_voraus: []
   ersetzt: []
@@ -69,15 +71,28 @@ historie:
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern (insb. BioStoffV §§ 4–8 und § 23) und Geldbußen
-  manuell verifizieren vor Atlas-Reife review. Pflege ist nach BioStoffV "nicht gezielte Tätigkeit"; Default-Einstufung Schutzstufe
-  2 nach TRBA 250 (Hepatitis-B-Niveau). TRBA 250 Punkt 4.2.5 (stich-/schnittsichere Instrumente) ist für Injektionen, Insulin-Pens
-  und Blutentnahmen besonders relevant — exakte Nummer prüfen. Frequenz wurde als "anlassbezogen" gesetzt, weil BioStoffV
-  § 4 Abs. 3 nicht wortlautlich "jährlich" sagt; viele Berater-Vorlagen schreiben dennoch jährliche Review-Routine vor (Best
-  Practice, nicht Pflicht). Aufbewahrungsfrist der GBU-Dokumentation nicht aus BioStoffV direkt ableitbar — offen gelassen.
-  Schutzimpfungs-Angebot (Hepatitis B) ergibt sich aus BioStoffV § 8 i. V. m. ArbMedVV und wird als separate Pflicht empfohlen
-  (z. B. arbmedvv-impfangebot-pflege). Verantwortlichkeit: Adressat der BioStoffV ist der Arbeitgeber (= inhaber); in der
-  Pflege-Praxis delegiert an PDL und FaSi.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§§ 4–8'' ist falsch/irreführend
+  — korrigieren zu ''§ 4 (Gefährdungsbeurteilung), § 5 (Tätigkeiten mit Schutzstufenzuordnung), § 7 (Do
+  FIX: quelle.fundstelle_in_quelle: Überschriften falsch zugeordnet. Korrekt laut amtlicher Inhaltsübersicht:
+  § 4 = Gefährdungsbeurteilung, § 5 = Tätigkeiten FIX: sanktion.rechtsgrundlage: ''BioStoffV § 23 (Ordnungswidrigkeiten)''
+  ist FALSCH — § 23 existiert in der BioStoffV nicht. Korrekt: § 20 (Ordnungswidrigkei OFFEN: § 21 BioStoffV
+  (Straftaten) Wortlaut nicht im Detail gegen Volltext geprüft — Annahme i. V. m. § 26 ArbSchG plausibel,
+  a OFFEN: Genaue Untergliederungs-/Punktnummer in TRBA 250 Neufassung 11/2025 (war 2018 = 4.2.5) gegen
+  den amtlichen Volltext der  || Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern (insb. BioStoffV
+  §§ 4–8 und § 23) und Geldbußen manuell verifizieren vor Atlas-Reife review. Pflege ist nach BioStoffV
+  "nicht gezielte Tätigkeit"; Default-Einstufung Schutzstufe 2 nach TRBA 250 (Hepatitis-B-Niveau). TRBA
+  250 Punkt 4.2.5 (stich-/schnittsichere Instrumente) ist für Injektionen, Insulin-Pens und Blutentnahmen
+  besonders relevant — exakte Nummer prüfen. Frequenz wurde als "anlassbezogen" gesetzt, weil BioStoffV
+  § 4 Abs. 3 nicht wortlautlich "jährlich" sagt; viele Berater-Vorlagen schreiben dennoch jährliche Review-Routine
+  vor (Best Practice, nicht Pflicht). Aufbewahrungsfrist der GBU-Dokumentation nicht aus BioStoffV direkt
+  ableitbar — offen gelassen. Schutzimpfungs-Angebot (Hepatitis B) ergibt sich aus BioStoffV § 8 i. V.
+  m. ArbMedVV und wird als separate Pflicht empfohlen (z. B. arbmedvv-impfangebot-pflege). Verantwortlichkeit:
+  Adressat der BioStoffV ist der Arbeitgeber (= inhaber); in der Pflege-Praxis delegiert an PDL und FaSi.'
 inferenz:
 - wenn:
     branche:
@@ -86,9 +101,9 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: BioStoffV §§4-8 verpflichtet jeden ambulanten Pflegedienst zur schriftlichen Gefährdungsbeurteilung biologischer
-      Arbeitsstoffe (Default Schutzstufe 2 nach TRBA 250) vor Einsatz der ersten Pflegekraft beim Patienten — unabhängig von
-      Größe oder Rechtsform.
+    begruendung: BioStoffV §§4-8 verpflichtet jeden ambulanten Pflegedienst zur schriftlichen Gefährdungsbeurteilung
+      biologischer Arbeitsstoffe (Default Schutzstufe 2 nach TRBA 250) vor Einsatz der ersten Pflegekraft
+      beim Patienten — unabhängig von Größe oder Rechtsform.
     next_steps:
     - Gefährdungsbeurteilung biologische Arbeitsstoffe (Schutzstufe 2) schriftlich erstellen
     - Betriebsanweisung + Hautschutz-/Hygieneplan ableiten und Mitarbeitende vor Tätigkeitsaufnahme unterweisen
@@ -100,6 +115,30 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Diese Pflicht-Fassung ist auf ambulante/Intensivpflege-ambulant zugeschnitten. Stationäre Pflege/Tagespflege
-      haben eigene BioStoffV-Beurteilungen (separate Pflichten im Atlas).
+    begruendung: Diese Pflicht-Fassung ist auf ambulante/Intensivpflege-ambulant zugeschnitten. Stationäre
+      Pflege/Tagespflege haben eigene BioStoffV-Beurteilungen (separate Pflichten im Atlas).
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: ''§§ 4–8'' ist falsch/irreführend — korrigieren zu ''§ 4 (Gefährdungsbeurteilung),
+    § 5 (Tätigkeiten mit Schutzstufenzuordnung), § 7 (Dokumentation), § 11 (Schutzmaßnahmen im Gesundheits'
+  - 'quelle.fundstelle_in_quelle: Überschriften falsch zugeordnet. Korrekt laut amtlicher Inhaltsübersicht:
+    § 4 = Gefährdungsbeurteilung, § 5 = Tätigkeiten MIT Schutzstufenzuordnung (NICHT ''Informationserm'
+  - 'sanktion.rechtsgrundlage: ''BioStoffV § 23 (Ordnungswidrigkeiten)'' ist FALSCH — § 23 existiert in
+    der BioStoffV nicht. Korrekt: § 20 (Ordnungswidrigkeiten), Wortlaut verweist auf § 25 Abs. 1 Nr. 1
+    ArbS'
+  - 'sanktion.geldbusse_bis_eur: kann konkretisiert werden — über § 25 Abs. 2 ArbSchG bis 25.000 EUR (war
+    null/''manuell verifizieren''; jetzt verifiziert).'
+  - 'pflicht.frequenz: ''anlassbezogen'' ist unvollständig. § 4 Abs. 2 BioStoffV verlangt die GBU ''mindestens
+    jedes zweite Jahr zu überprüfen und bei Bedarf zu aktualisieren'' PLUS unverzüglich bei maßgeblich'
+  - 'recherche_notiz/beschreibung: Annahme ''BioStoffV § 4 Abs. 3 sagt nicht jährlich'' teilweise daneben
+    — die periodische Pflicht steht in § 4 Abs. 2 und lautet ''jedes zweite Jahr'' (Mindestrhythmus),
+    nicht'

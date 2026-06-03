@@ -11,10 +11,13 @@ quelle:
   gesetz: Sozialgesetzbuch XI (SGB XI) iVm Landes-Rahmenverträgen nach § 75 SGB XI
   paragraph: § 75 SGB XI (iVm § 72 SGB XI)
   link: https://www.gesetze-im-internet.de/sgb_11/__75.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: 'Pflicht entsteht mittelbar: Landes-Rahmenverträge nach § 75 SGB XI konkretisieren Zulassungsvoraussetzungen
-    (u.a. Haftpflichtversicherung mit Mindestdeckung) für den Versorgungsvertrag nach § 72 SGB XI. Konkrete Deckungssummen
-    variieren je Bundesland — vor Atlas-Reife review pro Bundesland zu verifizieren.'
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: 'Pflicht entsteht mittelbar: Landes-Rahmenverträge nach § 75 SGB XI konkretisieren
+    Zulassungsvoraussetzungen (u.a. Haftpflichtversicherung mit Mindestdeckung) für den Versorgungsvertrag
+    nach § 72 SGB XI. Konkrete Deckungssummen variieren je Bundesland — vor Atlas-Reife review pro Bundesland
+    zu verifizieren.'
+  fassung: SGB XI in der ab 2024 geltenden Fassung (gesetze-im-internet.de, Stand abgerufen 2026-06-03);
+    Landes-Rahmenvertrag Niede
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,18 +33,20 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: 'Jeder zugelassene Pflegedienst muss durchgehend eine Berufs-/Betriebshaftpflichtversicherung mit branchenspezifischer
-    Deckung unterhalten. Die Mindestdeckungssummen sind im Landes-Rahmenvertrag nach § 75 SGB XI des jeweiligen Bundeslandes
-    festgelegt (häufige Größenordnung: 3–5 Mio EUR pauschal für Personen- und Sachschäden je Versicherungsfall, teils mit
-    separatem Vermögensschaden-Baustein). Eine Standard-Betriebshaftpflicht (AHB) reicht in der Praxis nicht aus, weil Behandlungspflege
-    (Injektionen, Verbandwechsel, Medikamentengabe nach SGB V) häufig vom Heilbehandlungs-Ausschluss erfasst ist — es braucht
-    einen Pflegedienst-/Heilwesen-Baustein, der Behandlungspflege explizit mitversichert. Ohne wirksame BHV ist die Zulassung
-    als Vertragspartner der Pflegekassen (Versorgungsvertrag § 72 SGB XI) gefährdet bzw. kündbar.'
+  beschreibung: 'Jeder zugelassene Pflegedienst muss durchgehend eine Berufs-/Betriebshaftpflichtversicherung
+    mit branchenspezifischer Deckung unterhalten. Die Mindestdeckungssummen sind im Landes-Rahmenvertrag
+    nach § 75 SGB XI des jeweiligen Bundeslandes festgelegt (häufige Größenordnung: 3–5 Mio EUR pauschal
+    für Personen- und Sachschäden je Versicherungsfall, teils mit separatem Vermögensschaden-Baustein).
+    Eine Standard-Betriebshaftpflicht (AHB) reicht in der Praxis nicht aus, weil Behandlungspflege (Injektionen,
+    Verbandwechsel, Medikamentengabe nach SGB V) häufig vom Heilbehandlungs-Ausschluss erfasst ist — es
+    braucht einen Pflegedienst-/Heilwesen-Baustein, der Behandlungspflege explizit mitversichert. Ohne
+    wirksame BHV ist die Zulassung als Vertragspartner der Pflegekassen (Versorgungsvertrag § 72 SGB XI)
+    gefährdet bzw. kündbar.'
   verantwortlich:
   - inhaber
   frequenz: kontinuierlich
-  erste_faelligkeit: vor Abschluss des Versorgungsvertrags nach § 72 SGB XI (also vor Aufnahme des Betriebs als zugelassener
-    Pflegedienst)
+  erste_faelligkeit: vor Abschluss des Versorgungsvertrags nach § 72 SGB XI (also vor Aufnahme des Betriebs
+    als zugelassener Pflegedienst)
   nachweis:
     typ: versicherungspolice-und-deckungsbestaetigung
     format: pdf
@@ -50,8 +55,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen) iVm Landes-Rahmenvertrag
-    § 75 SGB XI
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen)
+    iVm Landes-Rahmenvertrag § 75 SGB XI
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -61,20 +66,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle qm-research)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Konkrete Mindestdeckungssummen NICHT im YAML hartcodiert, weil je Bundesland im Landes-Rahmenvertrag § 75 SGB XI unterschiedlich
-  (häufig zitiert: 5 Mio EUR Personen-/2 Mio EUR Sachschäden, aber nicht live verifiziert). Vor Reife review: (1) je Bundesland
-  aktuellen Rahmenvertrag prüfen und ggf. 16 Sub-Pflichten erzeugen oder Tabelle ergänzen, (2) klären ob für reine Privatzahler-Dienste
-  (ohne Versorgungsvertrag) eine andere Rechtsgrundlage greift, (3) Behandlungspflege-Deckung gegen Rahmenvertrag § 132a SGB
-  V abgleichen, (4) Aufbewahrungsfrist der Police final festlegen (vermutlich HGB § 257 = 10 Jahre nach Vertragsende, aber
-  nicht spezifisch belegt). Sanktion: keine direkte OWi/Geldbuße — mittelbare Sanktion über Vertragsrecht (Kündigung Versorgungsvertrag,
-  persönliche Haftung im Schadensfall).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.link/paragraph: § 75 SGB XI (gesetze-im-internet)
+  enthält KEINE Haftpflicht-Klausel — verifiziert: weder § 72 noch § 75 SGB XI nennen eine Vers FIX: Mindestdeckung
+  ueberstellt: beschreibung + inferenz behaupten eine ''im Landes-Rahmenvertrag definierte Mindestdeckung
+  (oft 3-5 Mio EUR)''. Verifiziert: FIX: SGB-V-Rechtsgrundlage fehlt im quelle-Block: geltungsbereich.leistung
+  enthaelt ''sgb-v-haeusliche-krankenpflege'', der Haftpflicht-Nachweis fuer haeusli OFFEN: Konkrete Deckungssummen
+  je Bundesland: 16 Landes-Rahmenvertraege einzeln pruefen — ob ueberhaupt ein Bundesland einen fe OFFEN:
+  Stand/Aktualitaet des herangezogenen NI-Rahmenvertrags (Anlage Stand 01.09.2015) — ob zwischenzeitlich
+  neuere Fassung mi || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. Konkrete Mindestdeckungssummen NICHT im YAML hartcodiert, weil je Bundesland
+  im Landes-Rahmenvertrag § 75 SGB XI unterschiedlich (häufig zitiert: 5 Mio EUR Personen-/2 Mio EUR Sachschäden,
+  aber nicht live verifiziert). Vor Reife review: (1) je Bundesland aktuellen Rahmenvertrag prüfen und
+  ggf. 16 Sub-Pflichten erzeugen oder Tabelle ergänzen, (2) klären ob für reine Privatzahler-Dienste (ohne
+  Versorgungsvertrag) eine andere Rechtsgrundlage greift, (3) Behandlungspflege-Deckung gegen Rahmenvertrag
+  § 132a SGB V abgleichen, (4) Aufbewahrungsfrist der Police final festlegen (vermutlich HGB § 257 = 10
+  Jahre nach Vertragsende, aber nicht spezifisch belegt). Sanktion: keine direkte OWi/Geldbuße — mittelbare
+  Sanktion über Vertragsrecht (Kündigung Versorgungsvertrag, persönliche Haftung im Schadensfall).'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
@@ -89,9 +107,9 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: 'Solo-Selbstständig ohne Beschäftigte: Bei Aufnahme des Pflegebetriebs ist die Berufs-/Betriebshaftpflicht
-      mit Heilwesen-Baustein erforderlich, vor erster Beschäftigung bzw. vor Versorgungsvertrags-Abschluss greift sie aber
-      faktisch nur, wenn Versorgungsvertrag oder Privatzahler-Betrieb tatsächlich startet — daher anlassbezogen zu klären,
-      sobald operativer Betrieb beginnt.'
+      mit Heilwesen-Baustein erforderlich, vor erster Beschäftigung bzw. vor Versorgungsvertrags-Abschluss
+      greift sie aber faktisch nur, wenn Versorgungsvertrag oder Privatzahler-Betrieb tatsächlich startet
+      — daher anlassbezogen zu klären, sobald operativer Betrieb beginnt.'
     next_steps:
     - Pflegedienst-spezifische BHV-Police mit Heilwesen-/Behandlungspflege-Baustein einholen
     - Mindestdeckung je Bundesland gemäß Landes-Rahmenvertrag § 75 SGB XI prüfen
@@ -110,13 +128,15 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Zulassungs-Voraussetzung für den Versorgungsvertrag nach § 72 SGB XI iVm Landes-Rahmenvertrag § 75 SGB XI:
-      Standard-AHB reicht nicht aus, da Behandlungspflege (SGB V) regelmäßig vom Heilbehandlungs-Ausschluss erfasst ist —
-      es braucht eine BHV mit Heilwesen-/Pflegedienst-Baustein und der im jeweiligen Landes-Rahmenvertrag definierten Mindestdeckung
-      (oft 3–5 Mio EUR pauschal). Ohne wirksame BHV droht Kündigung des Versorgungsvertrags und persönliche Haftung im Schadensfall.'
+    begruendung: 'Zulassungs-Voraussetzung für den Versorgungsvertrag nach § 72 SGB XI iVm Landes-Rahmenvertrag
+      § 75 SGB XI: Standard-AHB reicht nicht aus, da Behandlungspflege (SGB V) regelmäßig vom Heilbehandlungs-Ausschluss
+      erfasst ist — es braucht eine BHV mit Heilwesen-/Pflegedienst-Baustein und der im jeweiligen Landes-Rahmenvertrag
+      definierten Mindestdeckung (oft 3–5 Mio EUR pauschal). Ohne wirksame BHV droht Kündigung des Versorgungsvertrags
+      und persönliche Haftung im Schadensfall.'
     next_steps:
     - Aktuellen Landes-Rahmenvertrag nach § 75 SGB XI auf Mindestdeckungssumme prüfen
-    - Police-Wording auf expliziten Einschluss Behandlungspflege (Injektionen, Verbandwechsel, Medikamentengabe) verifizieren
+    - Police-Wording auf expliziten Einschluss Behandlungspflege (Injektionen, Verbandwechsel, Medikamentengabe)
+      verifizieren
     - Deckungsbestätigung als PDF zur Vorlage bei Kassen ablegen
     review_in_monaten: 12
 - wenn:
@@ -129,12 +149,35 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: 'Pflege-Setting ohne SGB-XI/SGB-V-Leistungen (z.B. reiner Privatzahler-Dienst): Eine pflegespezifische Berufs-/Betriebshaftpflicht
-      mit Heilwesen-Baustein ist hier nicht zwingend über § 75 SGB XI getriggert, in der Praxis aber unverzichtbar wegen Behandlungspflege-Risiken
-      und persönlicher Haftung. Rechtsgrundlage und konkrete Mindestdeckung sind im Pflicht-YAML als offener Klärungspunkt
+    begruendung: 'Pflege-Setting ohne SGB-XI/SGB-V-Leistungen (z.B. reiner Privatzahler-Dienst): Eine
+      pflegespezifische Berufs-/Betriebshaftpflicht mit Heilwesen-Baustein ist hier nicht zwingend über
+      § 75 SGB XI getriggert, in der Praxis aber unverzichtbar wegen Behandlungspflege-Risiken und persönlicher
+      Haftung. Rechtsgrundlage und konkrete Mindestdeckung sind im Pflicht-YAML als offener Klärungspunkt
       markiert.'
     next_steps:
     - Klären, ob Versorgungsvertrag/§ 132a SGB V-Vertrag besteht oder geplant ist
-    - 'Falls reiner Privatzahler: BHV mit Heilwesen-Baustein dennoch vertraglich empfohlen, Deckungshöhe nach Risikoprofil
-      festlegen'
+    - 'Falls reiner Privatzahler: BHV mit Heilwesen-Baustein dennoch vertraglich empfohlen, Deckungshöhe
+      nach Risikoprofil festlegen'
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.link/paragraph: § 75 SGB XI (gesetze-im-internet) enthält KEINE Haftpflicht-Klausel — verifiziert:
+    weder § 72 noch § 75 SGB XI nennen eine Versicherung. Die operative Fundstelle ist die Haftpfl'
+  - 'Mindestdeckung ueberstellt: beschreibung + inferenz behaupten eine ''im Landes-Rahmenvertrag definierte
+    Mindestdeckung (oft 3-5 Mio EUR)''. Verifiziert: der NI-Rahmenvertrag fordert nur ''ausreichende Ve'
+  - 'SGB-V-Rechtsgrundlage fehlt im quelle-Block: geltungsbereich.leistung enthaelt ''sgb-v-haeusliche-krankenpflege'',
+    der Haftpflicht-Nachweis fuer haeusliche Krankenpflege folgt aber aus §§ 132, 132a SGB '
+  - 'Sanktionsnorm praezisieren: rechtsgrundlage nennt ''§ 74 SGB XI (Kuendigung bei Wegfall der Zulassungsvoraussetzungen)''.
+    Verifiziert: § 74 Abs. 1 erlaubt ordentliche Kuendigung der Pflegekassen NUR bei'
+  - 'abgerufen-Datum aktualisieren: 2026-05-31 -> 2026-06-03 (gesetze-im-internet § 72/§ 74/§ 75 SGB XI
+    am 2026-06-03 re-geprueft).'
+  - 'Verbindlichkeits-Nuance: beschreibung suggeriert die Haftpflicht sei unmittelbare Zulassungsvoraussetzung
+    ''jedes zugelassenen Pflegedienstes''. Genauer: Zulassungsvoraussetzung ist § 72 Abs. 3 (Gewaehr'

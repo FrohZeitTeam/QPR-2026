@@ -8,17 +8,17 @@ tags:
 - gesundheitsdaten
 - bestellung
 - meldung
-readiness_qb_refs:
-- 7.3.4
 quelle:
   gesetz: Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, DSGVO)
   paragraph: Art. 37
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Art. 37 Abs. 1 lit. c (Kerntätigkeit = umfangreiche Verarbeitung besonderer Kategorien nach Art. 9);
-    ergänzend Art. 37 Abs. 6 (externer DSB), Art. 37 Abs. 7 (Veröffentlichungs- und Meldepflicht); ergänzend BDSG § 38 Abs.
-    1 (https://www.gesetze-im-internet.de/bdsg_2018/__38.html) als nationale Zusatzschwelle ab 20 ständig automatisiert verarbeitenden
-    Personen.
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Art. 37 Abs. 1 lit. c (Kerntätigkeit = umfangreiche Verarbeitung besonderer Kategorien
+    nach Art. 9); ergänzend Art. 37 Abs. 6 (externer DSB), Art. 37 Abs. 7 (Veröffentlichungs- und Meldepflicht);
+    ergänzend BDSG § 38 Abs. 1 (https://www.gesetze-im-internet.de/bdsg_2018/__38.html) als nationale
+    Zusatzschwelle ab 20 ständig automatisiert verarbeitenden Personen.
+  fassung: 'DSGVO: konsolidierte Fassung seit 24.05.2016 / Geltung ab 25.05.2018, unverändert für Art.
+    37 u. 83. BDSG: Bundesdatensc'
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,18 +33,19 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: bestellung
-  beschreibung: 'Jeder Pflegedienst muss eine:n Datenschutzbeauftragte:n (DSB) schriftlich bestellen. Begründung: Die Kerntätigkeit
-    besteht in der laufenden Verarbeitung von Gesundheitsdaten (besondere Kategorie nach Art. 9 DSGVO) — damit greift Art.
-    37 Abs. 1 lit. c DSGVO unabhängig von der Beschäftigten-Zahl. Zusätzlich gilt nach BDSG § 38 die Schwelle von in der Regel
-    20 Personen, die ständig automatisiert mit personenbezogenen Daten arbeiten. Der:die DSB darf intern (qualifizierte:r
-    Mitarbeiter:in ohne Interessenkonflikt) oder extern (Dienstleister) sein. Die Kontaktdaten müssen veröffentlicht (z. B.
-    im Impressum und in der Datenschutzerklärung) und der zuständigen Landesaufsichtsbehörde gemeldet werden. Bei Nicht-Bestellung
-    haftet die Geschäftsführung persönlich für Bußgelder.'
+  beschreibung: 'Jeder Pflegedienst muss eine:n Datenschutzbeauftragte:n (DSB) schriftlich bestellen.
+    Begründung: Die Kerntätigkeit besteht in der laufenden Verarbeitung von Gesundheitsdaten (besondere
+    Kategorie nach Art. 9 DSGVO) — damit greift Art. 37 Abs. 1 lit. c DSGVO unabhängig von der Beschäftigten-Zahl.
+    Zusätzlich gilt nach BDSG § 38 die Schwelle von in der Regel 20 Personen, die ständig automatisiert
+    mit personenbezogenen Daten arbeiten. Der:die DSB darf intern (qualifizierte:r Mitarbeiter:in ohne
+    Interessenkonflikt) oder extern (Dienstleister) sein. Die Kontaktdaten müssen veröffentlicht (z. B.
+    im Impressum und in der Datenschutzerklärung) und der zuständigen Landesaufsichtsbehörde gemeldet
+    werden. Bei Nicht-Bestellung haftet die Geschäftsführung persönlich für Bußgelder.'
   verantwortlich:
   - inhaber
   frequenz: einmalig
-  erste_faelligkeit: 'vor Aufnahme der ersten Verarbeitung personenbezogener Gesundheitsdaten (praktisch: vor Betriebsaufnahme);
-    Meldung an die Aufsichtsbehörde unverzüglich nach Bestellung'
+  erste_faelligkeit: 'vor Aufnahme der ersten Verarbeitung personenbezogener Gesundheitsdaten (praktisch:
+    vor Betriebsaufnahme); Meldung an die Aufsichtsbehörde unverzüglich nach Bestellung'
   nachweis:
     typ: bestellurkunde-dsb-plus-meldebestaetigung-aufsichtsbehoerde
     format: pdf
@@ -53,8 +54,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 10000000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a — bis 10 Mio EUR oder 2 % des weltweiten Jahresumsatzes, je nachdem welcher
-    Betrag höher ist
+  rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a — bis 10 Mio EUR oder 2 % des weltweiten Jahresumsatzes,
+    je nachdem welcher Betrag höher ist
   weitere_folgen:
   - haftpflicht
 status:
@@ -67,16 +68,30 @@ historie:
   aenderung: initial erfasst (Memory-only-Recherche, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4.7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
-  review. Auslegungs-Streit: BDSG § 38 (20-Personen-Schwelle) vs. DSGVO Art. 37 Abs. 1 lit. c (Kerntätigkeit Gesundheitsdaten)
-  — Atlas folgt der strengeren Auslegung, Pflicht ab erstem Beschäftigten via Art. 37 Abs. 1 lit. c, weil Pflegedokumentation
-  systematische Verarbeitung besonderer Kategorien ist. Bußgeldrahmen aus Art. 83 Abs. 4 lit. a (10 Mio / 2 %), NICHT Art.
-  83 Abs. 5 (20 Mio / 4 %) — letzterer betrifft Verstöße gegen Grundsätze und Betroffenenrechte, nicht die Bestellpflicht.
-  Externer DSB nach Art. 37 Abs. 6 zulässig. Aufgaben des DSB regelt Art. 39 (separate Pflicht-Hypothesen "Aufgabenwahrnehmung",
-  "DSB-Schulung" verworfen, weil keine eigene wortlautliche Frequenz im Gesetz). Zuständige Aufsichtsbehörde landesabhängig
-  (16 Landesbeauftragte); im Atlas bewusst nicht je Bundesland aufgesplittet, weil die Pflicht bundeseinheitlich besteht und
-  nur die Meldeadresse variiert. Aufbewahrungsfrist der Bestellurkunde ist im DSGVO/BDSG nicht normiert → null, Praxis-Empfehlung
-  "Dauer der Bestellung + 3 Jahre" wäre Sekundärquelle und gehört nicht ins YAML.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: VERBINDLICHKEIT ÜBERZOGEN (Kernfehler):
+  Die Begründung ''Pflicht ab erstem Beschäftigten / unabhängig von der Beschäftigten-Zahl via Art. 37
+  Abs. 1 lit FIX: BDSG-§-38-FRAMING INVERTIERT: § 38 Abs. 1 Satz 1 lautet wörtlich ''Ergänzend zu Artikel
+  37 Absatz 1 Buchstabe b und c'' — § 38 ist also eine ergänzende/ FIX: ''schriftlich bestellen'' IST
+  KEINE PFLICHT: Weder Art. 37 noch § 38 BDSG verlangen Schriftform; das Gesetz spricht nur von ''benennen''.
+  Die frühere Schr OFFEN: DSK-Kurzpapier Nr. 12 (PDF) konnte nicht maschinell ausgelesen werden (binär/encoded);
+  die 10-/20-Personen-Aussage stütz OFFEN: Anhebung der DSK-Schwelle von 10 auf 20 Personen (Angleichung
+  an § 38 BDSG n.F.): Verhältnis ''10 (lit. c)'' vs. ''20 (§ 38 || Recherche ohne Live-Web-Tools — Quellen-Links,
+  §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife review. Auslegungs-Streit: BDSG § 38 (20-Personen-Schwelle)
+  vs. DSGVO Art. 37 Abs. 1 lit. c (Kerntätigkeit Gesundheitsdaten) — Atlas folgt der strengeren Auslegung,
+  Pflicht ab erstem Beschäftigten via Art. 37 Abs. 1 lit. c, weil Pflegedokumentation systematische Verarbeitung
+  besonderer Kategorien ist. Bußgeldrahmen aus Art. 83 Abs. 4 lit. a (10 Mio / 2 %), NICHT Art. 83 Abs.
+  5 (20 Mio / 4 %) — letzterer betrifft Verstöße gegen Grundsätze und Betroffenenrechte, nicht die Bestellpflicht.
+  Externer DSB nach Art. 37 Abs. 6 zulässig. Aufgaben des DSB regelt Art. 39 (separate Pflicht-Hypothesen
+  "Aufgabenwahrnehmung", "DSB-Schulung" verworfen, weil keine eigene wortlautliche Frequenz im Gesetz).
+  Zuständige Aufsichtsbehörde landesabhängig (16 Landesbeauftragte); im Atlas bewusst nicht je Bundesland
+  aufgesplittet, weil die Pflicht bundeseinheitlich besteht und nur die Meldeadresse variiert. Aufbewahrungsfrist
+  der Bestellurkunde ist im DSGVO/BDSG nicht normiert → null, Praxis-Empfehlung "Dauer der Bestellung
+  + 3 Jahre" wäre Sekundärquelle und gehört nicht ins YAML.'
 inferenz:
 - wenn:
     branche:
@@ -90,11 +105,37 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienste verarbeiten als Kerntätigkeit umfangreich Gesundheitsdaten (besondere Kategorie nach Art. 9
-      DSGVO). Damit greift die DSB-Bestellpflicht nach Art. 37 Abs. 1 lit. c DSGVO unabhängig von der Beschäftigtenzahl —
-      der strengere Maßstab gegenüber BDSG § 38 (20-Personen-Schwelle). Geschäftsführung haftet persönlich für Bußgelder bis
-      10 Mio EUR / 2 % Jahresumsatz.
+    begruendung: Pflegedienste verarbeiten als Kerntätigkeit umfangreich Gesundheitsdaten (besondere Kategorie
+      nach Art. 9 DSGVO). Damit greift die DSB-Bestellpflicht nach Art. 37 Abs. 1 lit. c DSGVO unabhängig
+      von der Beschäftigtenzahl — der strengere Maßstab gegenüber BDSG § 38 (20-Personen-Schwelle). Geschäftsführung
+      haftet persönlich für Bußgelder bis 10 Mio EUR / 2 % Jahresumsatz.
     next_steps:
-    - DSB benennen (intern qualifiziert ohne Interessenkonflikt ODER externer Dienstleister nach Art. 37 Abs. 6)
-    - Schriftliche Bestellungsurkunde ausstellen + Kontaktdaten in Impressum und Datenschutzerklärung veröffentlichen
+    - DSB benennen (intern qualifiziert ohne Interessenkonflikt ODER externer Dienstleister nach Art.
+      37 Abs. 6)
+    - Schriftliche Bestellungsurkunde ausstellen + Kontaktdaten in Impressum und Datenschutzerklärung
+      veröffentlichen
     - DSB unverzüglich an zuständige Landesaufsichtsbehörde melden (Online-Formular des LfDI)
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'VERBINDLICHKEIT ÜBERZOGEN (Kernfehler): Die Begründung ''Pflicht ab erstem Beschäftigten / unabhängig
+    von der Beschäftigten-Zahl via Art. 37 Abs. 1 lit. c'' ist nicht haltbar. Aufsichtsbehörden (DSK,
+    be'
+  - 'BDSG-§-38-FRAMING INVERTIERT: § 38 Abs. 1 Satz 1 lautet wörtlich ''Ergänzend zu Artikel 37 Absatz
+    1 Buchstabe b und c'' — § 38 ist also eine ergänzende/absenkende nationale Schwelle (ab i.d.R. 20
+    Person'
+  - '''schriftlich bestellen'' IST KEINE PFLICHT: Weder Art. 37 noch § 38 BDSG verlangen Schriftform;
+    das Gesetz spricht nur von ''benennen''. Die frühere Schriftform (§ 4f BDSG-alt) wurde abgeschafft.
+    ''Schrif'
+  - quelle.abgerufen von '2026-05-31' auf '2026-06-03' aktualisieren (echtes Re-Verifikationsdatum).
+  - atlas_reife von 'entwurf' auf 'verifiziert' anhebbar NACH Einarbeitung der Schwellen-/Wortlaut-Korrekturen;
+    recherche_notiz-Passage 'Atlas folgt der strengeren Auslegung, Pflicht ab erstem Beschäftigt
+  - 'BESTÄTIGT KORREKT (keine Änderung nötig): quelle.gesetz (DSGVO 2016/679), quelle.paragraph Art. 37,
+    Art. 37 Abs. 6 (externer DSB), Abs. 7 (Veröffentlichung + Mitteilung an Aufsichtsbehörde), Bußgeldra'

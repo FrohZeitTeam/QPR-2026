@@ -1,0 +1,94 @@
+id: vf-verantwortliche-fachkraft-75-rp
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Rheinland-Pfalz
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: Rahmenvertrag nach § 75 Abs. 1 SGB XI zur ambulanten Pflege in Rheinland-Pfalz, § 8 (Verantwortliche
+    Pflegefachkraft) i.V.m. § 9 (Stellvertretende verantwortliche Pflegefachkraft) und § 13 (Personelle
+    Mindestbesetzung)
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.vdek.com/LVen/RLP/Vertragspartner/Pflege/Ambulante_Pflege/_jcr_content/par/download/file.res/Rahmenvertrag%20inkl.%20Anlagen.pdf
+  abgerufen: '2026-06-03'
+  fassung: Fassung vom 28.11.2024, in Kraft seit 01.01.2025 (ersetzt den bisherigen ambulanten Rahmenvertrag
+    gem. § 75 SGB XI in RP
+  fundstelle_in_quelle: § 8 Abs. 3-8 sowie § 9 Abs. 1-3 des Rahmenvertrags nach § 75 Abs. 1 SGB XI zur
+    ambulanten Pflege in Rheinland-Pfalz (vom 28.11.2024); ergänzend § 13 (Personelle Mindestbesetzung)
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - RP
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Rheinland-Pfalz nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: § 8 Abs. 7: Die VF soll in
+    einem sozialversicherungspflichtigen Beschaeftigungsverhaeltnis taetig sein (Vollzeit; Teilzeit ab
+    50 % unter o.g. Bedingung). Die stv. VF ist nach § 9 Abs. 2 hauptberuflich im Rahmen eines sozialversicherungspflichtigen
+    Beschaeftigungsverhaeltnisses taetig. | Mindestumfang: § 8 Abs. 7: Die VF SOLL in dieser Funktion
+    in Vollzeit taetig sein. Eine Teilzeitbeschaeftigung im Mindestumfang von 50 % einer Vollzeittaetigkeit
+    ist moeglich, wenn diese zusammen mit der stellvertretenden VF mindestens 1,5 Vollzeitstellen je Pflegedienst
+    ergibt. Konkrete Wochenstundenzahl ist im Vertrag nicht beziffert (Vollzeit-Begriff). Ergaenzend §
+    13 Abs. 1: personelle Mindestbesetzung = mind. drei Vollzeitaequivalente insgesamt (VF + stv. VF +
+    weitere SV-pflichtige Pflegefachkraefte). | Stellensplitting: Fuer die VF selbst ist kein Splitting
+    auf mehrere Personen vorgesehen; § 8 Abs. 7 erlaubt lediglich Teilzeit der VF ab 50 %, wenn VF + stv.
+    VF zusammen mindestens 1,5 VZ-Stellen je Pflegedienst ergeben. Fuer die stellvertretende VF: § 9 Abs.
+    2 laesst ein Stellensplitting von maximal zwei Pflegefachkraeften zu. Bei Verbundeinrichtung mit Gesamtversorgungsvertrag
+    nach § 72 Abs. 2 SGB XI kann eine VF (bzw. stv. VF) fuer mehrere/alle Einrichtungen des Verbunds verantwortlich
+    sein (§ 8 Abs. 8, § 9 Abs. 3). | Inhaber als '
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Rheinland-Pfalz
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'MISATTRIBUTION (material): Die erste open_question behauptet, der Rahmenvertrag bzw. seine Personalanforderungen
+    haetten eine auf 12 Monate begrenzte Laufzeit (01.01.2025-31.12.2025) mit anschliessender Neubewertung,
+    weshalb die Geltung fuer Juli 2026 unsicher sei. Das ist falsch. Die ''12 Monate / 01.01.2025-31.12.2025
+    / Neubewertung''-Klausel steht ausschliesslich in Anlage 1, Leistungskomplex 18 (Einsatz einer zweiten
+    Pflegekraft) und begrenzt nur die ABRECHENBARKEIT einer zweiten Pflegekraft beim Hausbesuch -- nicht
+    die VF-Kriterien und nicht die Vertragsgeltung.'
+  - 'Tatsaechliche Laufzeit-Regelung: § 42 Abs. 1 ''Dieser Rahmenvertrag tritt am 01.01.2025 in Kraft''
+    (ersetzt Fassung 01.11.1995); § 42 Abs. 2 Kuendigung nur mit Frist von 1 Jahr; § 42 Abs. 3 bleibt
+    ueber Kuendigungstermin hinaus verbindlich bis zu einer Neuregelung. KEIN Ablaufdatum -> VF-Kriterien
+    (§§ 8/9/13) sind fuer Juli 2026 zweifelsfrei in Kraft. Die Selbst-Zweifel der Recherche an der 2026-Geltung
+    sind unbegruendet.'
+  - 'MINOR: § 8 Abs. 7 formuliert ''...mindestens 1,5 Vollzeitstellen je Pflegedienst BETRAEGT'' (nicht
+    ''ergeben''); inhaltlich identisch, nur Paraphrase.'
+  - 'MINOR/unbelegt: Die Behauptung, in den Antragsunterlagen/Vordrucken wuerden Geschaeftsfuehrung/Inhaber:in
+    und PDL getrennt gefuehrt, ist nicht aus dem Rahmenvertrag belegbar (Vertragstext schweigt zur Personalunion
+    Inhaber=VF) -- die Recherche kennzeichnet dies aber selbst als nicht geregelt; die tragende Aussage
+    (§ 8 Abs. 7 verlangt SV-pflichtige Beschaeftigung) ist verbatim bestaetigt.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Der Rahmenvertrag (28.11.2024)
+  regelt die Personalanforderungen ab 01.01.2025 mit einer auf 12 Monate begrenzten Laufzeit (01.01.2025-31.12.2025)
+  mit anschliessender Neubewertung durch die Vertragspar | OFFEN: Zulaessigkeit der Personalunion Inhaber
+  = verantwortliche Pflegefachkraft ist im Vertragstext nicht ausdruecklich geregelt; die Auslegung haengt
+  v.a. an der SV-pflichtigen Beschaeftigung (§ 8 Abs. 7). | OFFEN: Die 460-Stunden-Weiterbildung ist als
+  Soll-Vorschrift (''soll 460 Stunden nicht unterschreiten'') formuliert und verweist fuer Art/Inhalt/Umfang
+  auf die Massstaebe und Grundsaetze nach § 113 SGB XI; Det'

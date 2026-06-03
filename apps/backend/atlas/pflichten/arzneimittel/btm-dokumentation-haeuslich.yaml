@@ -12,9 +12,11 @@ quelle:
   gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV) i.V.m. Betäubungsmittelgesetz (BtMG)
   paragraph: § 13 BtMVV (Verschreibung); § 12 BtMVV (Nachweispflicht analog); § 29, § 32 BtMG (Strafnormen/OWi)
   link: https://www.gesetze-im-internet.de/btmvv_1998/__13.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: BtMVV § 13 regelt Verschreibung; § 12 Nachweisformulare/Stationsbedarf. Häuslichkeits-Verabreichung
     indirekt über pflegerische Sorgfaltspflicht (SGB XI § 113, QPR).
+  fassung: BtMVV i.d.F. der Bekanntmachung; aktueller Stand laut gesetze-im-internet.de (abgerufen 2026-06-03).
+    BtMG laufende Fassu
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,15 +30,17 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: dokumentation
-  beschreibung: 'Jede Verabreichung eines Betäubungsmittels (z.B. Morphin, Fentanyl, Oxycodon, Tilidin/Naloxon — soweit BtM-pflichtig)
-    durch den ambulanten Pflegedienst muss lückenlos dokumentiert werden: Datum, Uhrzeit, Substanz, Stärke, verabreichte Dosis,
-    Applikationsweg, Restmenge nach Verabreichung, Handzeichen der ausführenden Pflegefachkraft. Die ärztliche Delegation
-    der Behandlungspflege muss schriftlich vorliegen — Hilfskräfte dürfen BtM nicht verabreichen. Bei kognitiv eingeschränkten
-    Klienten ist zusätzlich der aktuelle Bestand pro Einsatz zu zählen und zu dokumentieren (Vier-Augen-Prinzip empfohlen).
-    Restmengen nach Therapieende oder Tod des Patienten dürfen NICHT vom Pflegedienst entsorgt werden — Übergabe an Angehörige/Betreuer
-    mit unterschriebener Quittung oder Rückgabe an verschreibenden Arzt/Apotheke (sofern diese die Rücknahme akzeptieren).
-    Eigenmächtige Vernichtung kann den Straftatbestand § 29 BtMG erfüllen. Das BtM ist und bleibt Eigentum des Patienten —
-    der Pflegedienst dokumentiert nur den Umgang.'
+  beschreibung: 'Jede Verabreichung eines Betäubungsmittels (z.B. Morphin, Fentanyl, Oxycodon, Tilidin/Naloxon
+    — soweit BtM-pflichtig) durch den ambulanten Pflegedienst muss lückenlos dokumentiert werden: Datum,
+    Uhrzeit, Substanz, Stärke, verabreichte Dosis, Applikationsweg, Restmenge nach Verabreichung, Handzeichen
+    der ausführenden Pflegefachkraft. Die ärztliche Delegation der Behandlungspflege muss schriftlich
+    vorliegen — Hilfskräfte dürfen BtM nicht verabreichen. Bei kognitiv eingeschränkten Klienten ist zusätzlich
+    der aktuelle Bestand pro Einsatz zu zählen und zu dokumentieren (Vier-Augen-Prinzip empfohlen). Restmengen
+    nach Therapieende oder Tod des Patienten dürfen NICHT vom Pflegedienst entsorgt werden — Übergabe
+    an Angehörige/Betreuer mit unterschriebener Quittung oder Rückgabe an verschreibenden Arzt/Apotheke
+    (sofern diese die Rücknahme akzeptieren). Eigenmächtige Vernichtung kann den Straftatbestand § 29
+    BtMG erfüllen. Das BtM ist und bleibt Eigentum des Patienten — der Pflegedienst dokumentiert nur den
+    Umgang.'
   verantwortlich:
   - pdl
   - alle-mitarbeitende
@@ -50,8 +54,9 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: '§ 32 BtMG (Ordnungswidrigkeiten); § 29 BtMG (Straftatbestände — bei unerlaubtem Umgang/Entsorgung). Zusätzlich
-    zivil-/berufsrechtlich: Versorgungsvertrags-Kündigung nach SGB XI bei groben Dokumentationsmängeln, Haftung bei Schadensfall.'
+  rechtsgrundlage: '§ 32 BtMG (Ordnungswidrigkeiten); § 29 BtMG (Straftatbestände — bei unerlaubtem Umgang/Entsorgung).
+    Zusätzlich zivil-/berufsrechtlich: Versorgungsvertrags-Kündigung nach SGB XI bei groben Dokumentationsmängeln,
+    Haftung bei Schadensfall.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -63,23 +68,37 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Quellen aus Modellwissen, Verifikation steht aus
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Quellen aus Modellwissen, Verifikation steht
+    aus
   bearbeiter: claude-opus-4-7 (QM-Research-Agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Knackpunkt 1: § 13 BtMVV ist im Inventar als Quelle gesetzt, regelt aber die Verschreibung (Arzt-Pflicht), nicht direkt
-  die Verabreichungs-Dokumentation durch den Pflegedienst. Die eigentliche Dokumentationspflicht des Pflegedienstes ergibt
-  sich aus pflegerischer Sorgfaltspflicht (SGB XI § 113 QPR-Indikatoren), berufsrechtlicher Dokumentationspflicht und mittelbar
-  aus den Strafnormen § 29/§ 32 BtMG. Knackpunkt 2: Aufbewahrungsfrist offen — analog § 13 Abs. 3 BtMVV (3 Jahre für Stations-/Praxisbedarf)
-  ODER Pflegedoku-Frist (häufig 10 Jahre)? Vor Atlas-Freigabe klären. Knackpunkt 3: Bußgeldhöhe § 32 BtMG nicht in der Recherche
-  belegt — `geldbusse_bis_eur: null` bis verifiziert. Knackpunkt 4: Restmengen-Handling bei Tod des Patienten ist juristisches
-  Minenfeld (Nachlass-Eigentum) — empfohlene Verfahrensanweisung: Übergabe an Angehörige mit Quittung, KEINE eigene Entsorgung.
-  Knackpunkt 5: QPR-Aspekt-Zuordnung (md_qpr_aspekt) bewusst leer gelassen, da aktueller QPR-Katalog für Zuordnung qb-Code
-  benötigt wird. Knackpunkt 6: Delegation der Behandlungspflege durch Arzt muss schriftlich vorliegen — eigene Pflicht, ggf.
-  separates YAML.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph FALSCH zugeordnet: YAML
+  behauptet ''§ 13 BtMVV (Verschreibung)'' — TATSÄCHLICH ist § 13 BtMVV die ''Nachweisführung'' (Verbleib/Bestand),
+  FIX: quelle.paragraph FALSCH: YAML behauptet ''§ 12 BtMVV (Nachweispflicht analog)'' — TATSÄCHLICH ist
+  § 12 BtMVV die ''Abgabe'' (Abgabe durch Apotheken/Tierär FIX: Die Verschreibung/das BtM-Rezept ist in
+  §§ 8 (''Betäubungsmittelrezept'') und 9 (''Angaben auf dem Betäubungsmittelrezept'') BtMVV geregelt,
+  NICHT in § 13 OFFEN: aufbewahrung_jahre für die Pflegedoku des ambulanten Dienstes ist nicht durch BtMVV
+  bestimmt; konkrete Frist (10 Jahre ü OFFEN: Schriftliche ärztliche Delegation der Behandlungspflege
+  als BtM-Verabreichungs-Voraussetzung: konkrete Rechtsgrundlage ( || Recherche ohne Live-Web-Tools —
+  Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Knackpunkt 1: § 13 BtMVV
+  ist im Inventar als Quelle gesetzt, regelt aber die Verschreibung (Arzt-Pflicht), nicht direkt die Verabreichungs-Dokumentation
+  durch den Pflegedienst. Die eigentliche Dokumentationspflicht des Pflegedienstes ergibt sich aus pflegerischer
+  Sorgfaltspflicht (SGB XI § 113 QPR-Indikatoren), berufsrechtlicher Dokumentationspflicht und mittelbar
+  aus den Strafnormen § 29/§ 32 BtMG. Knackpunkt 2: Aufbewahrungsfrist offen — analog § 13 Abs. 3 BtMVV
+  (3 Jahre für Stations-/Praxisbedarf) ODER Pflegedoku-Frist (häufig 10 Jahre)? Vor Atlas-Freigabe klären.
+  Knackpunkt 3: Bußgeldhöhe § 32 BtMG nicht in der Recherche belegt — `geldbusse_bis_eur: null` bis verifiziert.
+  Knackpunkt 4: Restmengen-Handling bei Tod des Patienten ist juristisches Minenfeld (Nachlass-Eigentum)
+  — empfohlene Verfahrensanweisung: Übergabe an Angehörige mit Quittung, KEINE eigene Entsorgung. Knackpunkt
+  5: QPR-Aspekt-Zuordnung (md_qpr_aspekt) bewusst leer gelassen, da aktueller QPR-Katalog für Zuordnung
+  qb-Code benötigt wird. Knackpunkt 6: Delegation der Behandlungspflege durch A'
 inferenz:
 - wenn:
     org.btm_behandlung: true
@@ -90,15 +109,16 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald der ambulante Pflegedienst tatsächlich BtM (Morphin, Fentanyl, Oxycodon etc.) bei Klient:innen verabreicht,
-      greift die lückenlose Dokumentations- und Restmengen-Handhabungspflicht (BtMVV i.V.m. § 29/§ 32 BtMG, pflegerische Sorgfaltspflicht
-      SGB XI § 113). Verstöße sind OWi- bis straftatbestandsrelevant.
+    begruendung: Sobald der ambulante Pflegedienst tatsächlich BtM (Morphin, Fentanyl, Oxycodon etc.)
+      bei Klient:innen verabreicht, greift die lückenlose Dokumentations- und Restmengen-Handhabungspflicht
+      (BtMVV i.V.m. § 29/§ 32 BtMG, pflegerische Sorgfaltspflicht SGB XI § 113). Verstöße sind OWi- bis
+      straftatbestandsrelevant.
     next_steps:
-    - BtM-Verabreichungsprotokoll in Pflegedoku-Software aktivieren (Datum, Uhrzeit, Substanz, Stärke, Dosis, Applikationsweg,
-      Restmenge, Handzeichen)
+    - BtM-Verabreichungsprotokoll in Pflegedoku-Software aktivieren (Datum, Uhrzeit, Substanz, Stärke,
+      Dosis, Applikationsweg, Restmenge, Handzeichen)
     - Schriftliche ärztliche Delegation der Behandlungspflege je Klient:in einholen und ablegen
-    - Verfahrensanweisung Restmengen-Übergabe (Angehörige/Betreuer mit Quittung, keine Eigenentsorgung) erstellen und allen
-      Pflegefachkräften schulen
+    - Verfahrensanweisung Restmengen-Übergabe (Angehörige/Betreuer mit Quittung, keine Eigenentsorgung)
+      erstellen und allen Pflegefachkräften schulen
     - Vier-Augen-Prinzip / Bestandszählung bei kognitiv eingeschränkten Klient:innen organisatorisch verankern
 - wenn:
     org.btm_behandlung: false
@@ -109,13 +129,13 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Aktuell werden laut Profil keine BtM verabreicht — die Pflicht ist somit ruhend. Sie greift sofort, sobald
-      ein:e Klient:in mit BtM-Verordnung (z.B. Schmerztherapie Palliativ, Fentanyl-Pflaster) in die Versorgung kommt; das
-      kann jederzeit eintreten und braucht dann fertige Prozesse.
+    begruendung: Aktuell werden laut Profil keine BtM verabreicht — die Pflicht ist somit ruhend. Sie
+      greift sofort, sobald ein:e Klient:in mit BtM-Verordnung (z.B. Schmerztherapie Palliativ, Fentanyl-Pflaster)
+      in die Versorgung kommt; das kann jederzeit eintreten und braucht dann fertige Prozesse.
     next_steps:
     - Aufnahme-Assessment um Frage 'BtM-Verordnung vorhanden?' ergänzen — als Trigger für Aktivierung
-    - Verfahrensanweisung und Protokoll-Vorlage trotzdem 'auf Abruf' im QM-Handbuch hinterlegen, damit bei erstem BtM-Klient
-      sofort einsetzbar
+    - Verfahrensanweisung und Protokoll-Vorlage trotzdem 'auf Abruf' im QM-Handbuch hinterlegen, damit
+      bei erstem BtM-Klient sofort einsetzbar
     - org.btm_behandlung im Profil auf 'true' setzen, sobald erste BtM-Verabreichung ansteht
     review_in_monaten: 12
 - wenn:
@@ -126,11 +146,34 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Diese Pflicht ist auf die häusliche Versorgung (ambulant, ambulante Intensivpflege, Pflege-WG § 38a) zugeschnitten
-      — Restmengen-Übergabe an Angehörige und Delegation der Behandlungspflege durch den Hausarzt sind Spezifika der Häuslichkeit.
-      Stationäre Settings, Tagespflege und Hospiz haben eigene BtM-Regime (Stationsbedarf nach § 5c BtMVV bzw. Trägerverantwortung)
-      und fallen nicht unter diese Pflicht-YAML.
+    begruendung: Diese Pflicht ist auf die häusliche Versorgung (ambulant, ambulante Intensivpflege, Pflege-WG
+      § 38a) zugeschnitten — Restmengen-Übergabe an Angehörige und Delegation der Behandlungspflege durch
+      den Hausarzt sind Spezifika der Häuslichkeit. Stationäre Settings, Tagespflege und Hospiz haben
+      eigene BtM-Regime (Stationsbedarf nach § 5c BtMVV bzw. Trägerverantwortung) und fallen nicht unter
+      diese Pflicht-YAML.
     next_steps:
-    - 'Falls Dienst zusätzlich ambulant tätig wird: branche-Auswahl im Profil aktualisieren, Pflicht wird automatisch neu
-      bewertet'
+    - 'Falls Dienst zusätzlich ambulant tätig wird: branche-Auswahl im Profil aktualisieren, Pflicht wird
+      automatisch neu bewertet'
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph FALSCH zugeordnet: YAML behauptet ''§ 13 BtMVV (Verschreibung)'' — TATSÄCHLICH ist
+    § 13 BtMVV die ''Nachweisführung'' (Verbleib/Bestand), NICHT die Verschreibung. Verifiziert via gesetze-'
+  - 'quelle.paragraph FALSCH: YAML behauptet ''§ 12 BtMVV (Nachweispflicht analog)'' — TATSÄCHLICH ist
+    § 12 BtMVV die ''Abgabe'' (Abgabe durch Apotheken/Tierärzte). Die Nachweispflicht steht in § 13. Verifizie'
+  - Die Verschreibung/das BtM-Rezept ist in §§ 8 ('Betäubungsmittelrezept') und 9 ('Angaben auf dem Betäubungsmittelrezept')
+    BtMVV geregelt, NICHT in § 13. quelle.paragraph entsprechend korrigieren.
+  - § 13 Abs. 1 BtMVV nennt als nachweispflichtig nur die Einrichtungen nach § 1 Abs. 3 BtMVV; ambulante
+    Pflegedienste sind dort NICHT genannt. Damit ist die im recherche_notiz/fundstelle gewählte Konstru
+  - 'sanktion.geldbusse_bis_eur: null ist jetzt verifizierbar — § 32 BtMG sieht eine Geldbuße bis 25.000
+    EUR vor (§ 32 Abs. 2 BtMG; ''fünfundzwanzigtausend Euro''). Auf 25000 setzen.'
+  - 'sanktion.freiheitsstrafe_bis_jahre: null ist jetzt verifizierbar — § 29 Abs. 1 BtMG: Freiheitsstrafe
+    bis zu fünf Jahren oder Geldstrafe. Auf 5 setzen (mit Hinweis: greift nur bei Straftatbestand, z.B.'

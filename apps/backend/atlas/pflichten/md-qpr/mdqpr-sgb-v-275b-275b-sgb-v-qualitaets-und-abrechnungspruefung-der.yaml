@@ -1,0 +1,81 @@
+id: mdqpr-sgb-v-275b-275b-sgb-v-qualitaets-und-abrechnungspruefung-der
+titel: § 275b SGB V — Qualitäts- und Abrechnungsprüfung der § 132a-Abs.4-Leistungserbringer durch den
+  Medizinischen Dienst (Enforcement-Basis)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB V
+  paragraph: § 275b Abs. 1 Satz 1 und Satz 3 (Veranlassung Regelprüfung + Verweis § 132a Abs. 4 / § 132l
+    Abs. 5 = Satz 1; materieller Prüfgegenstand Leistungs-/Qualitätsanforderungen + Abrechnung, anlassbezogen
+    = Satz 3)
+  link: https://www.gesetze-im-internet.de/sgb_5/__275b.html
+  abgerufen: '2026-06-02'
+  fassung: Fassung aufgrund des Intensivpflege- und Rehabilitationsstärkungsgesetzes (GKV-IPReG, 23.10.2020,
+    BGBl. I S. 2220), Art.
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: pruefung
+  beschreibung: '§ 275b Abs. 1 Satz 1: Die Landesverbände der Krankenkassen und die Ersatzkassen veranlassen
+    gemeinsam und einheitlich Regelprüfungen durch den Medizinischen Dienst bei Leistungserbringern, mit
+    denen Verträge nach § 132a Abs. 4 (bzw. § 132l Abs. 5) bestehen und die keiner Regelprüfung nach §
+    114 Abs. 2 SGB XI unterliegen (§ 114 Abs. 2 bis 3 SGB XI gilt entsprechend). — § 275b Abs. 1 Satz
+    3 (materieller Prüfgegenstand, verbatim sinngemäß): Der Medizinische Dienst führt bei diesen § 132a-Abs.4-
+    / § 132l-Abs.5-Leistungserbringern AUCH ANLASSBEZOGEN Prüfungen durch, ''ob die Leistungs- und Qualitätsanforderungen
+    nach diesem Buch und den nach diesem Buch abgeschlossenen vertraglichen Vereinbarungen für Leistungen
+    nach § 37 oder nach § 37c erfüllt sind und ob die Abrechnung ordnungsgemäß erfolgt ist''. Dies ist
+    die SGB-V-Rechtsgrundlage, auf der die MD-Prüfung von QB3 (HKP/pHKP/AKI) fußt — abzugrenzen von der
+    § 114/§ 115 SGB XI-Kette der SGB-XI-Pflegeleistungen. WICHTIG (Pinpoint-Korrektur): der substanzielle
+    ''geprüft wird ob...''-Inhalt steht in Satz 3, NICHT in Satz 1.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.5
+  - qb3.2.6
+  - qb3.2.8
+  - qb3.3.3
+  - qb3.3.7
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 5 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
+    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
+    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Prüfung wird von den Landesverbänden
+  der Krankenkassen + Ersatzkassen (regional) veranlasst; der materielle Prüfmaßstab umfasst ausdrücklich
+  die regional vereinbarten Verträge nach § 132a Abs. 4. Für die Bundesland-Phase relevant als regionale
+  Veranlassungs-/Vertragsebene. | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.5, qb3.2.6,
+  qb3.3.3, qb3.3.7) | OFFENE PINPOINTS vor Freigabe prüfen (disputed QB-Items: qb3.2.6) | Erfüllung: Erklärt,
+  WARUM der MD diese SGB-V-Vertragsübereinstimmung überhaupt prüfen darf (Abs. 1 Satz 1 = Regelprüfung-Veranlassung
+  mit § 132a-Abs.4-Verweis; Abs. 1 Satz 3 = anlassbezogener Prüfgegenstand inkl. vertraglicher Vereinbarungen
+  + Abrechnung). Für QB3.3.7 keine eigene Dokumentationspflicht des Dienstes, aber relevant zur korrekten
+  Provenienz (SGB-V-Schiene, nicht SGB-XI-§114/§115).'

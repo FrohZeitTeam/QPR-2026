@@ -1,0 +1,84 @@
+id: mdqpr-ifsg-23-krinko-empfehlungen-beim-rki-als-fachlicher-massstab
+titel: KRINKO-Empfehlungen beim RKI als fachlicher Maßstab / Vermutungswirkung (Infektionsschutzgesetz)
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: Infektionsschutzgesetz (IfSG) + KRINKO-Empfehlungen (RKI)
+  paragraph: § 23 Abs. 1 (KRINKO-Einrichtung, neue Bezeichnung); Abs. 3 Satz 1 (Einrichtungsliste), Abs.
+    3 Satz 2 (Vermutungswirkung); Abs. 5 Satz 1 (Hygieneplan-Pflicht); Abs. 8 (Landes-RVO)
+  link: https://www.gesetze-im-internet.de/ifsg/__23.html
+  abgerufen: '2026-06-02'
+  fassung: IfSG § 23, geltende Fassung 2026-06-02. Die neue KRINKO-Bezeichnung in Abs. 1 wurde durch das
+    Gesetz zur Stärkung des Sc
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Satz-genau gegen den Volltext verifiziert: § 23 Abs. 3 Satz 1 enthält die Einrichtungsliste
+    (''Die Leiter folgender Einrichtungen ...''), § 23 Abs. 3 Satz 2 enthält die Vermutungswirkung (verbatim:
+    ''Die Einhaltung des Standes der medizinischen Wissenschaft auf diesem Gebiet wird vermutet, wenn
+    jeweils die veröffentlichten Empfehlungen der Kommission für Krankenhaushygiene und Infektionsprävention
+    beim Robert Koch-Institut und der Kommission Antiinfektiva, Resistenz und Therapie beim Robert Koch-Institut
+    beachtet worden sind.''). WICHTIGE NUANCE bestätigt: ambulante Pflegedienste sind weder in Abs. 3
+    Satz 1 noch in der Hygieneplan-Liste Abs. 5 Satz 1 aufgeführt; die Vermutungswirkung gilt unmittelbar
+    nur für die gelisteten Einrichtungen. KRINKO-Empfehlungen haben keinen eigenen Rechtscharakter (begründete
+    Abweichung möglich) — sie geben den ''Stand der medizinischen Wissenschaft'' wieder. Für den regulären
+    ambulanten Pflegedienst ist die KRINKO daher EMPFEHLUNG/fachlicher Referenzmaßstab, relevant über
+    die QPR-Frage QB5.2.2 und über § 11 SGB XI, nicht über eine direkte § 23-Pflicht. NAMENS-NUANCE: §
+    23 Abs. 1 verwendet die NEUE KRINKO-Bezeichnung (= identisch mit der QPR-Prüffrage); Abs. 3 Satz 2
+    behielt für die Vermutungswirkung die ALTE Bezeichnung — die Zitatfassung des Dossiers (alte Bezeichnung
+    in Abs. 3 S. 2) ist daher korrekt.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.6
+  - qb5.2.1
+  - qb5.2.2
+  - qb5.2.3
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 4 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
+    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
+    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: § 23 Abs.
+  8 IfSG ermächtigt die Landesregierungen zu Rechtsverordnungen; die Landes-Medizinhygieneverordnungen
+  (MedHygVO) der 16 Bundesländer können Hygieneplan-/Infektionspräventionspflichten auf weitere Einrichtungen
+  erstrecken. Der konkrete Pflichtenumfang für ambulante Pflege ist landesrechtsabhängig — zu klären in
+  der späteren 16-Länder-Phase (hier NICHT recherchiert). | FREIGABE: externer Rechtsreview empfohlen
+  (QB-Items: qb3.2.6, qb5.2.2, qb5.2.3) | OFFENE PINPOINTS vor Freigabe prüfen (disputed QB-Items: qb3.2.6)
+  | Erfüllung: Hygieneplan-Inhalte sollten erkennbar an einschlägigen, aktuell veröffentlichten KRINKO-Empfehlungen
+  ausgerichtet sein (Aktualität! ''aktuelle Fassung'' lt. evidence_hint); Abweichungen sind zulässig,
+  müssen aber fachlich begründet sein. Zusätzlich die jeweils geltende Landes-MedHygVO beachten, soweit
+  einschlägig.'

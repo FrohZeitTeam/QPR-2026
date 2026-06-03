@@ -11,8 +11,10 @@ quelle:
   gesetz: DGUV Vorschrift 1 „Grundsätze der Prävention" (i.V.m. SGB VII § 22)
   paragraph: § 20 DGUV V1 (i.V.m. § 22 SGB VII)
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 20 Sicherheitsbeauftragte; Anlage 2 (Zahl der Sicherheitsbeauftragten)
+  fassung: § 22 SGB VII in der ab 29.05.2026 geltenden Fassung (geändert durch Art. 3 Gesetz zur Durchführung
+    der VO (EU) 2024/2748
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,11 +31,11 @@ geltungsbereich:
 pflicht:
   art: bestellung
   beschreibung: 'Pflegedienste mit regelmäßig mehr als 20 Beschäftigten müssen mindestens eine:n Sicherheitsbeauftragte:n
-    schriftlich bestellen. Die Person kommt aus dem Kreis der Beschäftigten, übt die Aufgabe ehrenamtlich/unterstützend aus
-    und ergänzt — ersetzt aber NICHT — die Fachkraft für Arbeitssicherheit. Sie unterstützt den Unternehmer bei der Durchführung
-    von Maßnahmen zur Verhütung von Arbeitsunfällen und Berufskrankheiten, achtet auf vorhandene Schutzeinrichtungen und macht
-    auf Unfall- und Gesundheitsgefahren aufmerksam. Aus- und Fortbildung über die zuständige Berufsgenossenschaft (für Pflege:
-    BGW).'
+    schriftlich bestellen. Die Person kommt aus dem Kreis der Beschäftigten, übt die Aufgabe ehrenamtlich/unterstützend
+    aus und ergänzt — ersetzt aber NICHT — die Fachkraft für Arbeitssicherheit. Sie unterstützt den Unternehmer
+    bei der Durchführung von Maßnahmen zur Verhütung von Arbeitsunfällen und Berufskrankheiten, achtet
+    auf vorhandene Schutzeinrichtungen und macht auf Unfall- und Gesundheitsgefahren aufmerksam. Aus-
+    und Fortbildung über die zuständige Berufsgenossenschaft (für Pflege: BGW).'
   verantwortlich:
   - inhaber
   - pdl
@@ -47,8 +49,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 209 SGB VII (Bußgeldvorschriften UV-Träger) — konkrete Höhe für Verstoß gegen § 22 SGB VII / § 20 DGUV
-    V1 manuell verifizieren
+  rechtsgrundlage: § 209 SGB VII (Bußgeldvorschriften UV-Träger) — konkrete Höhe für Verstoß gegen § 22
+    SGB VII / § 20 DGUV V1 manuell verifizieren
 abhaengigkeiten:
   setzt_voraus: []
   ersetzt: []
@@ -56,30 +58,43 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Rolle klar von Fachkraft für Arbeitssicherheit (ASiG § 5) und Brandschutzbeauftragte:r abgrenzen. Praxis-Falle in kleinen/mittleren
-  Pflegediensten: bei Wachstum über 20 MA wird Bestellung oft vergessen. Schwellenwert wortlautlich „mehr als 20" → ab 21
-  Beschäftigten. Fortbildungsfrequenz nicht primärquellig fixiert (BGW-Empfehlung 3–5 Jahre). Anzahl-Staffel bei >20 MA aus
-  DGUV V1 Anlage 2 (branchen-/größenabhängig) ergänzen, sobald BGW-konkrete Tabelle vorliegt.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: VERALTETER SCHWELLENWERT (tragender
+  Fehler): geltungsbereich.groesse.min_beschaeftigte=21 ist seit der § 22-SGB-VII-Reform (29.05.2026)
+  falsch. Die pa FIX: pflicht.beschreibung korrigieren: ''Pflegedienste mit regelmäßig mehr als 20 Beschäftigten
+  müssen ... bestellen'' ist überholt. Neu formulieren: ab 50 B FIX: quelle.gesetz/paragraph: Primat umkehren
+  – maßgeblich ist § 22 SGB VII (höherrangiges Gesetz, neu gefasst). DGUV V1 § 20 ist nachrangig und derzeit
+  ni OFFEN: DGUV V1 § 20: Wird/ist der Wortlaut an die SGB-VII-Reform angepasst? Stand 2026-06-03 noch
+  ''mehr als 20'' – Anpassungs-/Ü OFFEN: Konkretisierung ''besondere Gefährdung für Leben und Gesundheit''
+  im Band 21–49 für Pflegedienste: Reicht der typische Pfl || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Rolle klar von Fachkraft für Arbeitssicherheit
+  (ASiG § 5) und Brandschutzbeauftragte:r abgrenzen. Praxis-Falle in kleinen/mittleren Pflegediensten:
+  bei Wachstum über 20 MA wird Bestellung oft vergessen. Schwellenwert wortlautlich „mehr als 20" → ab
+  21 Beschäftigten. Fortbildungsfrequenz nicht primärquellig fixiert (BGW-Empfehlung 3–5 Jahre). Anzahl-Staffel
+  bei >20 MA aus DGUV V1 Anlage 2 (branchen-/größenabhängig) ergänzen, sobald BGW-konkrete Tabelle vorliegt.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbststaendige ohne Beschaeftigte sind kein Betrieb i.S.d. § 20 DGUV V1. Pflicht entsteht erst, wenn
-      regelmaessig mehr als 20 Beschaeftigte taetig sind — also weit nach erster Einstellung. Frueh-Warnen, sobald Schwelle
-      in Sicht.
+    begruendung: Solo-Selbststaendige ohne Beschaeftigte sind kein Betrieb i.S.d. § 20 DGUV V1. Pflicht
+      entsteht erst, wenn regelmaessig mehr als 20 Beschaeftigte taetig sind — also weit nach erster Einstellung.
+      Frueh-Warnen, sobald Schwelle in Sicht.
     next_steps:
     - 'Beobachten: sobald Mitarbeitendenzahl Richtung 20 waechst, Pflicht reaktivieren'
-    - Bei erstem Personalaufbau Arbeitsschutzorganisation (Fasi, Betriebsarzt) priorisieren — Sicherheitsbeauftragte:r kommt
-      erst spaeter
+    - Bei erstem Personalaufbau Arbeitsschutzorganisation (Fasi, Betriebsarzt) priorisieren — Sicherheitsbeauftragte:r
+      kommt erst spaeter
     review_in_monaten: 12
 - wenn:
     groesse.min_beschaeftigte:
@@ -94,8 +109,9 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: § 20 DGUV V1 fordert Bestellung erst bei regelmaessig MEHR ALS 20 Beschaeftigten (= ab 21). Unterhalb dieser
-      Schwelle besteht keine Bestellungspflicht. Schwelle bei Personalwachstum erneut pruefen.
+    begruendung: § 20 DGUV V1 fordert Bestellung erst bei regelmaessig MEHR ALS 20 Beschaeftigten (= ab
+      21). Unterhalb dieser Schwelle besteht keine Bestellungspflicht. Schwelle bei Personalwachstum erneut
+      pruefen.
     next_steps:
     - Bei Wachstum >20 Beschaeftigte zwingend nachholen — Bestellungsurkunde schriftlich
     - Trotz Nicht-Pflicht freiwillige Benennung moeglich und von BGW empfohlen
@@ -115,8 +131,8 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: 'Ab 21 Beschaeftigten greift § 20 DGUV V1 i.V.m. § 22 SGB VII: mindestens ein:e Sicherheitsbeauftragte:r
-      ist schriftlich zu bestellen. Profil zeigt: noch nicht erfolgt → akuter Handlungsbedarf, Ordnungswidrigkeit nach § 209
-      SGB VII moeglich.'
+      ist schriftlich zu bestellen. Profil zeigt: noch nicht erfolgt → akuter Handlungsbedarf, Ordnungswidrigkeit
+      nach § 209 SGB VII moeglich.'
     next_steps:
     - Geeignete:n Beschaeftigte:n auswaehlen (aus dem Mitarbeitendenkreis, nicht extern)
     - Schriftliche Bestellungsurkunde ausstellen und gegenzeichnen lassen
@@ -138,10 +154,36 @@ inferenz:
     org.bestehende_rollen.sicherheitsbeauftragte: true
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflichtschwelle (>20 Beschaeftigte) erreicht, aber Sicherheitsbeauftragte:r bereits bestellt. Erst-Bestellung
-      damit erledigt. Pruefen, ob Anzahl-Staffel der DGUV V1 Anlage 2 bei weiterem Wachstum zusaetzliche Bestellungen verlangt.
+    begruendung: Pflichtschwelle (>20 Beschaeftigte) erreicht, aber Sicherheitsbeauftragte:r bereits bestellt.
+      Erst-Bestellung damit erledigt. Pruefen, ob Anzahl-Staffel der DGUV V1 Anlage 2 bei weiterem Wachstum
+      zusaetzliche Bestellungen verlangt.
     next_steps:
     - Bestellungsurkunde + Nachweis BGW-Grundausbildung im QM-Ordner ablegen
     - Fortbildung gemaess BGW-Empfehlung (3–5 Jahre) terminieren
     - Bei weiterem Personalwachstum DGUV V1 Anlage 2 (Anzahl-Staffel) erneut pruefen
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'VERALTETER SCHWELLENWERT (tragender Fehler): geltungsbereich.groesse.min_beschaeftigte=21 ist seit
+    der § 22-SGB-VII-Reform (29.05.2026) falsch. Die pauschale Pflicht ab ''mehr als 20 Beschäftigten''
+    exi'
+  - 'pflicht.beschreibung korrigieren: ''Pflegedienste mit regelmäßig mehr als 20 Beschäftigten müssen
+    ... bestellen'' ist überholt. Neu formulieren: ab 50 Beschäftigten verpflichtend; im Band 21–49 nur
+    bei '
+  - 'quelle.gesetz/paragraph: Primat umkehren – maßgeblich ist § 22 SGB VII (höherrangiges Gesetz, neu
+    gefasst). DGUV V1 § 20 ist nachrangig und derzeit nicht reform-synchron; das im YAML zitierte ''§
+    22 SG'
+  - 'quelle.link: auf https://www.gesetze-im-internet.de/sgb_7/__22.html (Primärquelle Gesetz) setzen
+    statt nur DGUV-Publikationsportal; DGUV-Link als Sekundärbeleg behalten.'
+  - 'quelle.fassung ergänzen: ''in der ab 29.05.2026 geltenden Fassung (BGBl. 2026 I Nr. 140)'' – atlas_reife
+    darf nicht auf ''geprüft'', solange Fassung nicht dokumentiert ist.'
+  - 'SANKTION konkretisieren (war null/unverifiziert): sanktion.geldbusse_bis_eur=10000; sanktion.rechtsgrundlage=''§
+    209 Abs. 1 Nr. 3a i.V.m. Abs. 3 SGB VII''. Verstoß gegen die Bestellpflicht ist seit 29.0'

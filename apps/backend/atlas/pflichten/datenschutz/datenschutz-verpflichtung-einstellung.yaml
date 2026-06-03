@@ -7,17 +7,16 @@ tags:
 - datengeheimnis
 - schweigepflicht
 - onboarding
-readiness_qb_refs:
-- '7.3.1'
-- '7.3.2'
 quelle:
-  gesetz: Datenschutz-Grundverordnung (DSGVO) Art. 29 i.V.m. Art. 32 Abs. 4; BDSG § 53 (analog für nicht-öffentliche Stellen);
-    StGB § 203
+  gesetz: Datenschutz-Grundverordnung (DSGVO) Art. 29 i.V.m. Art. 32 Abs. 4; BDSG § 53 (analog für nicht-öffentliche
+    Stellen); StGB § 203
   paragraph: Art. 29 DSGVO; § 53 BDSG; § 203 StGB
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: DSGVO Art. 29 (Verarbeitung unter Aufsicht des Verantwortlichen); BDSG § 53 (Vertraulichkeit); StGB
-    § 203 Abs. 4 (berufsmäßig tätige Gehilfen)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: DSGVO Art. 29 (Verarbeitung unter Aufsicht des Verantwortlichen); BDSG § 53 (Vertraulichkeit);
+    StGB § 203 Abs. 4 (berufsmäßig tätige Gehilfen)
+  fassung: DSGVO (VO (EU) 2016/679), konsolidierte Fassung; StGB § 203 in der seit 09.11.2017 geltenden
+    Fassung (Gesetz zur Neurege
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,12 +32,13 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: 'Jede neue Mitarbeiterin und jeder neue Mitarbeiter — inklusive Aushilfen, Praktikanten und Honorarkräfte
-    mit Patientendaten-Zugriff — muss VOR dem ersten Zugriff auf Patientendaten schriftlich auf Vertraulichkeit (Datengeheimnis)
-    und auf die strafrechtliche Schweigepflicht nach § 203 StGB verpflichtet werden. Wichtig: eine pauschale Klausel im Arbeitsvertrag
-    reicht den Aufsichtsbehörden in der Regel nicht — die Verpflichtung sollte ein eigenständig unterschriebenes Dokument
-    sein, in dem § 203 StGB ausdrücklich genannt und das Strafmaß erläutert wird. Das Dokument bleibt in der Personalakte,
-    denn bei Datenschutz-Beschwerden oder MD-Prüfungen wird der Nachweis verlangt.'
+  beschreibung: 'Jede neue Mitarbeiterin und jeder neue Mitarbeiter — inklusive Aushilfen, Praktikanten
+    und Honorarkräfte mit Patientendaten-Zugriff — muss VOR dem ersten Zugriff auf Patientendaten schriftlich
+    auf Vertraulichkeit (Datengeheimnis) und auf die strafrechtliche Schweigepflicht nach § 203 StGB verpflichtet
+    werden. Wichtig: eine pauschale Klausel im Arbeitsvertrag reicht den Aufsichtsbehörden in der Regel
+    nicht — die Verpflichtung sollte ein eigenständig unterschriebenes Dokument sein, in dem § 203 StGB
+    ausdrücklich genannt und das Strafmaß erläutert wird. Das Dokument bleibt in der Personalakte, denn
+    bei Datenschutz-Beschwerden oder MD-Prüfungen wird der Nachweis verlangt.'
   verantwortlich:
   - inhaber
   - pdl
@@ -53,8 +53,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: 1
-  rechtsgrundlage: DSGVO Art. 83 Abs. 4 (Verstoß gegen organisatorische Pflichten nach Art. 32); StGB § 203 Abs. 1 Nr. 1 i.V.m.
-    Abs. 4 für Verletzung der Schweigepflicht durch berufsmäßig tätige Gehilfen
+  rechtsgrundlage: DSGVO Art. 83 Abs. 4 (Verstoß gegen organisatorische Pflichten nach Art. 32); StGB
+    § 203 Abs. 1 Nr. 1 i.V.m. Abs. 4 für Verletzung der Schweigepflicht durch berufsmäßig tätige Gehilfen
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -68,30 +68,44 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kritische offene Punkte: (1) § 53 BDSG gilt textlich für öffentliche Stellen — Anker für private Pflegedienste ist primär
-  DSGVO Art. 29 + Art. 32 Abs. 4, BDSG § 53 nur analog/best-practice. (2) Geldbußen-Höhe bewusst null gelassen — Art. 83 DSGVO
-  nennt zwar 10 Mio €/2 % Umsatz, in der Praxis bei Pflegediensten nie ausgeschöpft; konkrete Bußgeldfälle für reine Unterlassung
-  der Verpflichtungserklärung sind selten dokumentiert. (3) Freiheitsstrafe bis 1 Jahr gilt für tatsächliche Offenbarung durch
-  Gehilfen nach § 203 StGB, nicht direkt für unterlassene Verpflichtung — das ist eher Organisationsverschulden. (4) Aufbewahrungsfrist
-  nirgends gesetzlich geregelt; Praxis: Personalakte-Dauer + 3–10 Jahre. (5) Pauschale AV-Klausel statt eigener Erklärung
-  wird in Praxis oft genutzt, von Aufsichtsbehörden aber regelmäßig bemängelt — Hinweis im Beschreibungstext explizit gemacht.
-  (6) Wiederholungs-Schulung Datenschutz ist eigene Pflicht (jährlich), hier NICHT abgedeckt.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz / quelle.paragraph: BDSG
+  § 53 als Anker STREICHEN. § 53 BDSG (Datengeheimnis) steht in Teil 3 BDSG (Umsetzung EU-RL 2016/680,
+  Polizei/Ju FIX: quelle.gesetz: Reihenfolge/Gewichtung anpassen — Art. 32 Abs. 4 ist die operative Pflichtnorm,
+  Art. 29 die materielle Weisungsbindung; Art. 5 Abs. 2 ( FIX: quelle.link: eur-lex CELEX-Link deckt nur
+  die DSGVO ab, nicht BDSG/StGB; durch normgenaue Primärquellen ersetzen (dejure.org/gesetze/DSGVO/32.html
+  und OFFEN: Art. 83 DSGVO im genauen Wortlaut nur über dejure/WebFetch-Zusammenfassung bestätigt (Art.
+  32 in Abs. 4, bis 10 Mio/2 %; OFFEN: Ob einzelne Landesdatenschutzbehörden in konkreten Pflege-Fällen
+  die schriftliche Verpflichtungserklärung faktisch als N || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Kritische offene Punkte: (1) § 53
+  BDSG gilt textlich für öffentliche Stellen — Anker für private Pflegedienste ist primär DSGVO Art. 29
+  + Art. 32 Abs. 4, BDSG § 53 nur analog/best-practice. (2) Geldbußen-Höhe bewusst null gelassen — Art.
+  83 DSGVO nennt zwar 10 Mio €/2 % Umsatz, in der Praxis bei Pflegediensten nie ausgeschöpft; konkrete
+  Bußgeldfälle für reine Unterlassung der Verpflichtungserklärung sind selten dokumentiert. (3) Freiheitsstrafe
+  bis 1 Jahr gilt für tatsächliche Offenbarung durch Gehilfen nach § 203 StGB, nicht direkt für unterlassene
+  Verpflichtung — das ist eher Organisationsverschulden. (4) Aufbewahrungsfrist nirgends gesetzlich geregelt;
+  Praxis: Personalakte-Dauer + 3–10 Jahre. (5) Pauschale AV-Klausel statt eigener Erklärung wird in Praxis
+  oft genutzt, von Aufsichtsbehörden aber regelmäßig bemängelt — Hinweis im Beschreibungstext explizit
+  gemacht. (6) Wiederholungs-Schulung Datenschutz ist eigene Pflicht (jährlich), hier NICHT abgedeckt.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-selbstständige Pflegekraft ohne Beschäftigte hat aktuell niemanden auf Vertraulichkeit/§ 203 StGB zu
-      verpflichten. Pflicht entsteht erst mit Einstellung der ersten Person mit Patientendaten-Zugriff (inkl. Honorarkräfte,
-      Aushilfen, Praktikant:innen).
+    begruendung: Solo-selbstständige Pflegekraft ohne Beschäftigte hat aktuell niemanden auf Vertraulichkeit/§
+      203 StGB zu verpflichten. Pflicht entsteht erst mit Einstellung der ersten Person mit Patientendaten-Zugriff
+      (inkl. Honorarkräfte, Aushilfen, Praktikant:innen).
     next_steps:
     - Vor erster Einstellung Vorlage 'Verpflichtungserklärung Vertraulichkeit + § 203 StGB' bereitstellen
     - 'Onboarding-Checkliste anlegen: Unterschrift VOR erstem Patientendaten-Zugriff'
@@ -112,13 +126,36 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald mindestens eine beschäftigte Person Zugriff auf Patientendaten hat, ist die schriftliche Verpflichtung
-      auf Datengeheimnis (DSGVO Art. 29 i.V.m. Art. 32 Abs. 4) und Schweigepflicht nach § 203 StGB verbindlich. Pauschale
-      Arbeitsvertragsklausel reicht den Aufsichtsbehörden in der Regel nicht — eigenständig unterschriebenes Dokument mit
-      ausdrücklicher Nennung von § 203 StGB ist Pflicht und bei MD-Prüfung/Datenschutzbeschwerden nachzuweisen.
+    begruendung: Sobald mindestens eine beschäftigte Person Zugriff auf Patientendaten hat, ist die schriftliche
+      Verpflichtung auf Datengeheimnis (DSGVO Art. 29 i.V.m. Art. 32 Abs. 4) und Schweigepflicht nach
+      § 203 StGB verbindlich. Pauschale Arbeitsvertragsklausel reicht den Aufsichtsbehörden in der Regel
+      nicht — eigenständig unterschriebenes Dokument mit ausdrücklicher Nennung von § 203 StGB ist Pflicht
+      und bei MD-Prüfung/Datenschutzbeschwerden nachzuweisen.
     next_steps:
     - Verpflichtungserklärungs-Vorlage erstellen (inkl. § 203 StGB Strafmaß-Hinweis)
     - 'Bestandsprüfung: alle aktuellen Mitarbeitenden — fehlt jemandem die Erklärung, nachholen'
     - 'Onboarding-Prozess verankern: Unterschrift vor erstem Patientendaten-Zugriff'
     - Ablage in Personalakte sicherstellen
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz / quelle.paragraph: BDSG § 53 als Anker STREICHEN. § 53 BDSG (Datengeheimnis) steht
+    in Teil 3 BDSG (Umsetzung EU-RL 2016/680, Polizei/Justiz) und gilt ausschließlich für öffentliche
+    Stel'
+  - 'quelle.gesetz: Reihenfolge/Gewichtung anpassen — Art. 32 Abs. 4 ist die operative Pflichtnorm, Art.
+    29 die materielle Weisungsbindung; Art. 5 Abs. 2 (Rechenschaft) ergänzen, da er die schriftliche For'
+  - 'quelle.link: eur-lex CELEX-Link deckt nur die DSGVO ab, nicht BDSG/StGB; durch normgenaue Primärquellen
+    ersetzen (dejure.org/gesetze/DSGVO/32.html und /29.html, gesetze-im-internet.de/stgb/__203.html)'
+  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (tatsaechliches Abrufdatum).'
+  - 'quelle.fundstelle_in_quelle: § 203 StGB-Verweis von ''Abs. 4 (berufsmäßig tätige Gehilfen)'' präzisieren
+    auf Abs. 3 (Zulässigkeit der Offenbarung an Gehilfen/mitwirkende Personen) und Abs. 4 (eigene Str'
+  - 'pflicht.beschreibung: Formulierung ''eigenständig unterschriebenes Dokument … ist Pflicht'' entschärfen.
+    Korrekt: gesetzliche Pflicht ist die SICHERSTELLUNG der weisungsgebundenen/vertraulichen Verarbei'

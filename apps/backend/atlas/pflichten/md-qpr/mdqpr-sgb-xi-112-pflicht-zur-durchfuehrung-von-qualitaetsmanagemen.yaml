@@ -1,0 +1,59 @@
+id: mdqpr-sgb-xi-112-pflicht-zur-durchfuehrung-von-qualitaetsmanagemen
+titel: Pflicht zur Durchführung von Qualitätsmanagement nach § 113 — Bindungswirkung der MuG
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: '§ 112 Abs. 2 Satz 1 (Pflicht: ''Die zugelassenen Pflegeeinrichtungen sind verpflichtet,
+    Maßnahmen der Qualitätssicherung sowie ein Qualitätsmanagement nach Maßgabe der Vereinbarungen nach
+    § 113 durchzuführen ...'') i. V. m. § 113 Abs. 1 Satz 11 (''Sie sind für alle Pflegekassen und deren
+    Verbände sowie für die zugelassenen Pflegeeinrichtungen unmittelbar verbindlich.'')'
+  link: https://www.gesetze-im-internet.de/sgb_11/__112.html
+  abgerufen: '2026-06-02'
+  fassung: geltende Fassung Stand 2026 (gesetze-im-internet.de, abgerufen 2026-06-02); § 113 Abs. 1 hat
+    11 Sätze — Satz 10 = Veröff
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Gesetzliche Pflichtanker: § 112 Abs. 2 SGB XI verpflichtet zugelassene Pflegeeinrichtungen,
+    ein QM ''nach Maßgabe der Vereinbarungen nach § 113'' zu betreiben; § 113 Abs. 1 Satz 11 macht diese
+    Vereinbarungen (= die MuG) unmittelbar verbindlich. Erst dadurch wird die MuG-Aussage ''alle betroffenen
+    Mitarbeiter einbezogen'' (QB5.1.5) zu echter Rechtspflicht (muss), nicht bloß Empfehlung.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb5.1.1
+  - qb5.1.5
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Nachweis eines dokumentierten, gelebten einrichtungsinternen QM, in dem die
+  Mitarbeiter-Einbeziehung sichtbar verankert ist (QM-Handbuch/Verfahrensbeschreibungen + Belege der Beteiligung).'

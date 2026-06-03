@@ -1,0 +1,60 @@
+id: mdqpr-bgb-1831-freiheitsentziehende-massnahmen-genehmigungspflicht
+titel: Freiheitsentziehende Maßnahmen — Genehmigungspflicht bei 'vermeidbaren Einschränkungen der Freiheit'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: BGB (Betreuungsrecht)
+  paragraph: § 1831 BGB (Abs. 2 Genehmigung Unterbringung; Abs. 4 i.V.m. Abs. 2 entsprechend für freiheitsentziehende
+    Maßnahmen; vormals § 1906 BGB)
+  link: https://www.gesetze-im-internet.de/bgb/__1831.html
+  abgerufen: '2026-06-02'
+  fassung: BGB § 1831 i.d.F. seit Betreuungsrechtsreform 1.1.2023 (Gesetz zur Reform des Vormundschafts-
+    und Betreuungsrechts, BGBl
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: QB4.2.1 nennt ausdrücklich 'vermeidbare Einschränkungen der Freiheit, Handlungs- und Entscheidungsautonomie'
+    als wahrzunehmende Anzeichen. § 1831 BGB (verbatim bestätigt; Überschrift 'Freiheitsentziehende Unterbringung
+    und freiheitsentziehende Maßnahmen') macht freiheitsentziehende Unterbringung nur mit Genehmigung
+    des Betreuungsgerichts zulässig (Abs. 2; Eilfälle mit nachträglicher Genehmigung); für freiheitsentziehende
+    Maßnahmen (mechanische Vorrichtungen, Medikamente o.Ä. über längeren Zeitraum/regelmäßig) gilt nach
+    Abs. 4 die Genehmigungspflicht entsprechend. Eine ohne Genehmigung erfolgte freiheitsentziehende Maßnahme
+    ist rechtswidrig und ein klares 'Anzeichen'.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb4.2.1
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Bei FeM-Anzeichen: Nachweis richterlicher Genehmigung bzw. dokumentierte
+  Prüfung milderer Mittel; Mitarbeiter müssen genehmigungslose/vermeidbare Freiheitsbeschränkungen als
+  Anzeichen erkennen und thematisieren.'

@@ -1,0 +1,61 @@
+id: mdqpr-bgb-323c-straf-zivilrechtliche-backstops-bei-tatsaechlicher
+titel: Straf-/zivilrechtliche Backstops bei tatsächlicher Gefährdung (kein QPR-Prüfgegenstand, aber realer
+  Maßnahmen-Rahmen)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: StGB / BGB (allgemeine Rechtsordnung)
+  paragraph: §323c Abs.1 StGB (unterlassene Hilfeleistung); §1831 BGB (freiheitsentziehende Unterbringung
+    / richterliche Genehmigung; post-2023-Reform, vormals §1906 BGB); ggf. §§223 ff. StGB
+  link: https://www.gesetze-im-internet.de/stgb/__323c.html
+  abgerufen: '2026-06-03'
+  fassung: §323c StGB Abs.1 verbatim am 2026-06-03 bestätigt (gesetze-im-internet). §1831 BGB als geltende
+    Numerierung (Betreuungsr
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Bei tatsächlich erkannter erheblicher Gefährdung greifen allgemeine Rechtspflichten:
+    Hilfeleistungspflicht §323c Abs.1 StGB (verbatim bestätigt: ''Wer bei Unglücksfällen oder gemeiner
+    Gefahr oder Not nicht Hilfe leistet, obwohl dies erforderlich und ihm den Umständen nach zuzumuten
+    ... ist, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft.''); bei freiheitsentziehender
+    Unterbringung die richterliche Genehmigung nach §1831 BGB. Diese sind NICHT Prüfgegenstand des QPR-Items
+    QB4.2.2 (das nur Beratung/Fachgespräch ist), bilden aber den realen Handlungsrahmen, an dem sich ''angemessene
+    Reaktion/Maßnahmen'' fachlich orientieren.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb4.2.2
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb4.2.2) | Erfüllung: Nicht als
+  QPR-Erfüllungskriterium dokumentieren; dient als fachlicher Orientierungsrahmen, was ''angemessene Reaktion''
+  in gravierenden Fällen bedeutet.'

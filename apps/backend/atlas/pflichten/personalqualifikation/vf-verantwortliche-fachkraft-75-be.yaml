@@ -1,0 +1,94 @@
+id: vf-verantwortliche-fachkraft-75-be
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Berlin
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: Rahmenvertrag gemäß § 75 Abs. 1 und 2 SGB XI zur ambulanten pflegerischen Versorgung (Berlin)
+    — geschlossen zwischen den Landesverbänden der Pflegekassen, dem vdek (Bevollmächtigter), weiteren
+    Kassen(verbänden) und dem Land Berlin (Senatsverwaltung für Gesundheit und Soziales)
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.vdek.com/LVen/BERBRA/Vertragspartner/Pflege/Berlin/ambulante_pflege/_jcr_content/par/download/file.res/RV_amb-Pfl_Vers_010315.pdf
+  abgerufen: '2026-06-03'
+  fassung: Stand/Inkrafttreten 01.03.2015 (unterzeichnet Berlin, den 01.03.2015); aktuell gültige Fassung
+    gemäß berlin.de und vdek
+  fundstelle_in_quelle: § 10 (Personelle Voraussetzungen / Qualifikation des Personals, Abs. 3 Buchst.
+    a und d) sowie § 11 (Ständig verantwortliche Pflegefachkraft und stellvertretende Pflegefachkraft,
+    Abs. 1-4); Inkrafttret
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - BE
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Berlin nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja. § 10 Abs. 3 Buchst. a: Personalmindestvorhaltung
+    von mindestens 501 Stunden monatlich ''in sozialversicherungspflichtiger Beschäftigung arbeitsvertraglich
+    zu gewährleisten''; davon entfällt ein Teil auf die ständig verantwortliche Pflegefachkraft. Anlage
+    (Antrag): ''Die verantwortliche Pflegefachkraft übt die Tätigkeit in einem sozialversicherungspflichtigen
+    Beschäftigungsverhältnis mit dem Träger/Pflegedienst aus'' (mit Angabe der wöchentlichen Arbeitszeit).
+    Geringfügig Beschäftigte sind nicht auf das Mindestpersonal anrechenbar (§ 10 Abs. 3 Buchst. c). |
+    Mindestumfang: § 10 Abs. 3 Buchst. a: ständig verantwortliche Pflegefachkraft ''19,5 bis 42 Wochenstunden
+    (Vollzeit)''. Bei Teilzeitbeschäftigten ist insgesamt der Umfang einer Vollzeitbeschäftigung mit zwei
+    Beschäftigten zu gewährleisten. (Untergrenze für die einzelne Stelle 19,5 Std./Woche; Vollzeit = bis
+    42 Std./Woche.) | Stellensplitting: Eingeschränkt zulässig. § 10 Abs. 3 Buchst. a: ''Bei Teilzeitbeschäftigten
+    ist insgesamt der Umfang einer Vollzeitbeschäftigung mit zwei Beschäftigten zu gewährleisten.'' Die
+    VF-Funktion (und ebenso die Stellvertretung) kann also in Teilzeit auf maximal zwei Beschäftigte aufgeteilt
+    werden, die zusammen den Umfang einer Vollzeitstelle abdecken. Eine explizite Quote/Prozentvorgabe
+    je Teilstelle nennt der Vertrag nicht (Untergrenze der Einzelste'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Berlin
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - Minor/interpretive only — no substantive errors. The cited link resolves to a real 37-page scanned-but-text-layered
+    PDF whose title, parties (vdek als Bevollmächtigter, Land Berlin/Senatsverwaltung, AOK Nordost, Ersatzkassen,
+    Leistungserbringerverbände), and content match the research verbatim.
+  - The phrase '(Vollzeit)' in '19,5 bis 42 Wochenstunden (Vollzeit)' grammatically qualifies the upper
+    bound (42 Std. = Vollzeit). The research's framing of 19,5 as an explicit per-Stelle 'Untergrenze'
+    is a reasonable interpretation, not a verbatim floor statement — the research already flags this nuance
+    in open_questions, so it is honest.
+  - '§11 citation structure verified: Abs. 1 = fachliche Voraussetzungen i.V.m. §71/§113 SGB XI; Abs.
+    2 a) = Berufserlaubnis + 2 Jahre Berufserfahrung in 8 Jahren hauptberuflich (Heilerziehungspflege
+    bei überwiegend Behinderten, dort ''2 Jahre in 5 Jahren'' lt. Quelltext, Tippfehler ''fünf acht''
+    im OCR); Abs. 2 b) = 460-Std.-Weiterbildung ODER bwl/pflegewiss./sozialwiss. Studium FH/Uni; Abs.
+    2 c) = Inhaber/Gesellschafter-Ausnahme bei hauptberuflicher Leitung; Abs. 3 = Stellvertretung erfüllt
+    Abs. 2 außer Buchst. b); Abs. 4 = Meldepflicht. Alles bestätigt.'
+  - 'Note: §11 Abs. 2 a) (Quelltext) nennt für Heilerziehungspfleger ''zwei Jahre innerhalb der letzten
+    acht Jahre'' (OCR zeigt verstümmelt ''fünf acht''); für die regulären Pflegefachkräfte ''2 Jahre in
+    8 Jahren''. Die Recherche zitiert korrekt ''zwei Jahre innerhalb der letzten acht Jahre''.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Der Rahmenvertrag stammt
+  vom 01.03.2015; eine neuere konsolidierte Fassung war auf berlin.de/vdek (Stand Abruf 03.06.2026) nicht
+  ausgewiesen — etwaige spätere Änderungsvereinbarungen wurden nicht geso | OFFEN: Bei der Teilzeit-/Splitting-Regelung
+  (''Vollzeitbeschäftigung mit zwei Beschäftigten'') ist keine prozentuale Mindestquote je Teilstelle
+  festgelegt; die Auslegung im konkreten Prüfkontext (max. zwei Per | OFFEN: Der Vertragstext verweist
+  für die fachlichen Voraussetzungen ergänzend auf § 71 SGB XI und die bundesweiten Maßstäbe und Grundsätze
+  nach § 113 SGB XI (ambulant) in der jeweils geltenden Fassung; deren'

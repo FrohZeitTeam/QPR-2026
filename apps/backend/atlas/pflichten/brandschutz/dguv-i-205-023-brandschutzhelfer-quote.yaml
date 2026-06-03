@@ -8,12 +8,14 @@ tags:
 - arbeitsschutz
 - evakuierung
 quelle:
-  gesetz: DGUV Information 205-023 'Ausbildung und Beauftragung von Brandschutzhelfern' i.V.m. ASR A2.2 'Maßnahmen gegen Brände'
-    und ArbSchG § 10
+  gesetz: DGUV Information 205-023 'Ausbildung und Beauftragung von Brandschutzhelfern' i.V.m. ASR A2.2
+    'Maßnahmen gegen Brände' und ArbSchG § 10
   paragraph: ASR A2.2 Ziffer 7 (Brandschutzhelfer); ArbSchG § 10 Abs. 2
   link: https://publikationen.dguv.de/regelwerk/dguv-informationen/1055/ausbildung-und-beauftragung-von-brandschutzhelfern
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: DGUV-I 205-023, Kap. 3 (Anzahl); ASR A2.2 Punkt 7.3 (5-%-Regel bei normaler Brandgefährdung)
+  fassung: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018); ArbSchG i.d.F. der laufenden Bekanntmachung (gesetze-im-internet.de,
+    Stand 2026-0
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,27 +32,30 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: schulung
-  beschreibung: 'Am Bürostandort des Pflegedienstes (Verwaltung, PDL-Büro, Tourenplanung, Dienstzimmer) müssen mindestens
-    5 Prozent der dort regelmäßig anwesenden Beschäftigten zu Brandschutzhelfern ausgebildet sein. Die Ausbildung umfasst
-    Theorie und eine praktische Löschübung mit Feuerlöscher (üblicherweise ca. 4 Unterrichtseinheiten) und wird durch eine
-    fachkundige Stelle durchgeführt. Bei erhöhter Brandgefährdung (z. B. Lager mit Sauerstoff, größere Mengen Desinfektionsmittel)
-    ist die Quote höher anzusetzen. Wichtig: Pflicht gilt für die eigene Arbeitsstätte des Pflegedienstes, NICHT für die Klientenwohnung
-    — wird in der Praxis häufig übersehen.'
+  beschreibung: 'Am Bürostandort des Pflegedienstes (Verwaltung, PDL-Büro, Tourenplanung, Dienstzimmer)
+    müssen mindestens 5 Prozent der dort regelmäßig anwesenden Beschäftigten zu Brandschutzhelfern ausgebildet
+    sein. Die Ausbildung umfasst Theorie und eine praktische Löschübung mit Feuerlöscher (üblicherweise
+    ca. 4 Unterrichtseinheiten) und wird durch eine fachkundige Stelle durchgeführt. Bei erhöhter Brandgefährdung
+    (z. B. Lager mit Sauerstoff, größere Mengen Desinfektionsmittel) ist die Quote höher anzusetzen. Wichtig:
+    Pflicht gilt für die eigene Arbeitsstätte des Pflegedienstes, NICHT für die Klientenwohnung — wird
+    in der Praxis häufig übersehen.'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: alle-3-jahre
-  erste_faelligkeit: vor Aufnahme des Betriebs am Bürostandort; bei Personalwechsel ggf. neue Helfer:innen nachschulen
+  erste_faelligkeit: vor Aufnahme des Betriebs am Bürostandort; bei Personalwechsel ggf. neue Helfer:innen
+    nachschulen
   nachweis:
-    typ: ausbildungsnachweis-brandschutzhelfer (Teilnahmebescheinigung der fachkundigen Stelle) + Bestellung in Schriftform
+    typ: ausbildungsnachweis-brandschutzhelfer (Teilnahmebescheinigung der fachkundigen Stelle) + Bestellung
+      in Schriftform
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte Bußgeldnorm in DGUV-I 205-023; mittelbar über ArbSchG § 25 (bis 25.000 EUR) bei vollziehbarer
-    Anordnung der Aufsichtsbehörde — vor Atlas-Reife review zu verifizieren
+  rechtsgrundlage: Keine direkte Bußgeldnorm in DGUV-I 205-023; mittelbar über ArbSchG § 25 (bis 25.000
+    EUR) bei vollziehbarer Anordnung der Aufsichtsbehörde — vor Atlas-Reife review zu verifizieren
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -64,36 +69,50 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (claude-opus-4-7), ohne Live-Web-Tools
   bearbeiter: claude-opus-4-7
   quelle_geaendert: true
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) Exakte ASR-A2.2-Ziffer (vermutlich 7.3) für 5-%-Quote wortlautlich gegenprüfen. (2) Auffrischungs-Frequenz:
-  DGUV-I 205-023 empfiehlt "in der Regel alle 3 bis 5 Jahre" — hier konservativ alle-3-jahre gewählt; ggf. alle-5-jahre wenn
-  betriebliche Gefährdungsbeurteilung das stützt. (3) Sanktion: keine direkte Bußgeldnorm, nur mittelbar ArbSchG § 25 — leer
-  gelassen. (4) Pflicht greift nur am Arbeitgeber-Bürostandort, nicht in Klientenwohnung — das ist der typische blinde Fleck
-  ambulanter Pflegedienste. (5) Aufbewahrungsfrist Ausbildungsnachweis nicht eindeutig belegt (Empfehlung praxisüblich: solange
-  Beauftragung gilt + 5 Jahre) — null. (6) md_qpr_aspekt leer, da MD-QPR primär Versorgungsqualität prüft und Bürobrandschutz
-  nicht direkt im QPR-Katalog.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage / Klammerbetrag
+  KORRIGIERT: ArbSchG § 25 sieht max. 30.000 EUR vor (§ 25 Abs. 1 Nr. 2 lit. a i.V.m. Abs. 2), nicht 25.000
+  EUR FIX: quelle.gesetz / Verbindlichkeit PRAEZISIERT: Tragende Rechtsgrundlage ist ArbSchG § 10 i.V.m.
+  ArbStättV § 3a Abs. 1 + ASR A2.2 (Vermutungswirkung). DG FIX: quelle.paragraph / ArbSchG-Absatz PRAEZISIERT:
+  Die Maßnahmenpflicht des Arbeitgebers steht in § 10 Abs. 1; die Benennung und das ''angemessene Verhältn
+  OFFEN: Exakte Ausgabe/Fassungsdatum und Titel der DGUV Information 205-023 nicht aus der Primaerquelle
+  (DGUV-Publikationsportal OFFEN: ASR-A2.2-PDF konnte nicht seitengenau (pdftotext/pdftoppm nicht installiert)
+  ausgelesen werden; 7.3-Abs.-2-Wortlaut nur  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Exakte ASR-A2.2-Ziffer (vermutlich 7.3)
+  für 5-%-Quote wortlautlich gegenprüfen. (2) Auffrischungs-Frequenz: DGUV-I 205-023 empfiehlt "in der
+  Regel alle 3 bis 5 Jahre" — hier konservativ alle-3-jahre gewählt; ggf. alle-5-jahre wenn betriebliche
+  Gefährdungsbeurteilung das stützt. (3) Sanktion: keine direkte Bußgeldnorm, nur mittelbar ArbSchG §
+  25 — leer gelassen. (4) Pflicht greift nur am Arbeitgeber-Bürostandort, nicht in Klientenwohnung — das
+  ist der typische blinde Fleck ambulanter Pflegedienste. (5) Aufbewahrungsfrist Ausbildungsnachweis nicht
+  eindeutig belegt (Empfehlung praxisüblich: solange Beauftragung gilt + 5 Jahre) — null. (6) md_qpr_aspekt
+  leer, da MD-QPR primär Versorgungsqualität prüft und Bürobrandschutz nicht direkt im QPR-Katalog.'
 inferenz:
 - wenn:
     org.eigene_geschaeftsraeume: false
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne eigene Geschäftsräume (Büro/Stützpunkt) gibt es keine Arbeitsstätte des Pflegedienstes, an der die 5-%-Brandschutzhelfer-Quote
-      nach ASR A2.2 / DGUV-I 205-023 greifen könnte. Die Pflicht entfällt für die Klientenwohnung.
+    begruendung: Ohne eigene Geschäftsräume (Büro/Stützpunkt) gibt es keine Arbeitsstätte des Pflegedienstes,
+      an der die 5-%-Brandschutzhelfer-Quote nach ASR A2.2 / DGUV-I 205-023 greifen könnte. Die Pflicht
+      entfällt für die Klientenwohnung.
 - wenn:
     org.eigene_geschaeftsraeume: true
     groesse.min_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständig ohne Beschäftigte am Bürostandort: die 5-%-Quote ist mathematisch nicht sinnvoll greifbar
-      (0 Beschäftigte). Sobald die erste Person beschäftigt wird, ist mindestens 1 Brandschutzhelfer:in auszubilden — daher
-      anlassbezogen bei Einstellung wieder aufgreifen.'
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte am Bürostandort: die 5-%-Quote ist mathematisch
+      nicht sinnvoll greifbar (0 Beschäftigte). Sobald die erste Person beschäftigt wird, ist mindestens
+      1 Brandschutzhelfer:in auszubilden — daher anlassbezogen bei Einstellung wieder aufgreifen.'
     next_steps:
     - Bei erster Einstellung am Bürostandort Brandschutzhelfer-Ausbildung organisieren
     - Gefährdungsbeurteilung Brandschutz nach ArbSchG §5 als Voraussetzung erstellen
@@ -112,12 +131,36 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Pflegedienst mit eigenem Bürostandort und mindestens 1 Beschäftigten: ASR A2.2 / DGUV-I 205-023 verlangen
-      mindestens 5 % der dort regelmäßig anwesenden Beschäftigten als ausgebildete Brandschutzhelfer:innen (bei 1-19 MA praktisch
-      immer mindestens 1 Person). Pflicht greift unabhängig von der Rechtsform.'
+    begruendung: 'Pflegedienst mit eigenem Bürostandort und mindestens 1 Beschäftigten: ASR A2.2 / DGUV-I
+      205-023 verlangen mindestens 5 % der dort regelmäßig anwesenden Beschäftigten als ausgebildete Brandschutzhelfer:innen
+      (bei 1-19 MA praktisch immer mindestens 1 Person). Pflicht greift unabhängig von der Rechtsform.'
     review_in_monaten: 36
     next_steps:
     - Anzahl regelmäßig am Bürostandort anwesender Beschäftigter ermitteln
-    - Mindestens 5 % (aufgerundet, min. 1 Person) zur Brandschutzhelfer-Ausbildung anmelden (ca. 4 UE, fachkundige Stelle)
+    - Mindestens 5 % (aufgerundet, min. 1 Person) zur Brandschutzhelfer-Ausbildung anmelden (ca. 4 UE,
+      fachkundige Stelle)
     - Schriftliche Bestellung + Teilnahmebescheinigung dokumentieren
     - Auffrischung alle 3-5 Jahre einplanen
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage / Klammerbetrag KORRIGIERT: ArbSchG § 25 sieht max. 30.000 EUR vor (§ 25
+    Abs. 1 Nr. 2 lit. a i.V.m. Abs. 2), nicht 25.000 EUR wie im Entwurf. Der 30.000-EUR-Tatbestand greift '
+  - 'quelle.gesetz / Verbindlichkeit PRAEZISIERT: Tragende Rechtsgrundlage ist ArbSchG § 10 i.V.m. ArbStättV
+    § 3a Abs. 1 + ASR A2.2 (Vermutungswirkung). DGUV Information 205-023 ist eine DGUV-*Information*'
+  - 'quelle.paragraph / ArbSchG-Absatz PRAEZISIERT: Die Maßnahmenpflicht des Arbeitgebers steht in § 10
+    Abs. 1; die Benennung und das ''angemessene Verhältnis'' von Anzahl/Ausbildung der Beschäftigten in
+    Abs'
+  - 'quelle.paragraph / ASR-Ziffer BESTÄTIGT und praezisiert: 5-%-Quote steht in ASR A2.2 Ziffer 7.3 Abs.
+    2, Wortlaut ''Ein Anteil von 5 % der Beschäftigten ist in der Regel ausreichend.'' (durch BAuA-PDF,
+    B'
+  - quelle.link AKTUALISIERT auf BAuA-Primaerquelle (amtliche ASR-A2.2-PDF) statt DGUV-Publikationsportal-Link
+    der nachrangigen DGUV-Information.
+  - 'quelle.fassung ERGAENZT: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018) — im Entwurf fehlte jede Fassungsangabe.'

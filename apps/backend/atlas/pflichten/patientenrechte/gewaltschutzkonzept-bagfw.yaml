@@ -12,13 +12,16 @@ tags:
 - kinderschutz
 - mitarbeiterschutz
 quelle:
-  gesetz: BAGFW-Rahmenkonzept zur Gewaltprävention in Einrichtungen der Pflege (Bundesarbeitsgemeinschaft der Freien Wohlfahrtspflege)
-    — ergänzend AWO-Bundesverband Handlungsempfehlung Gewaltschutz
+  gesetz: BAGFW-Rahmenkonzept zur Gewaltprävention in Einrichtungen der Pflege (Bundesarbeitsgemeinschaft
+    der Freien Wohlfahrtspflege) — ergänzend AWO-Bundesverband Handlungsempfehlung Gewaltschutz
   paragraph: ''
   link: https://www.bagfw.de
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Verbands-Rahmenkonzept Gewaltprävention — exakter Titel/Jahr/Seitenangabe manuell zu verifizieren;
-    ergänzend Schnittstelle SGB XI § 37 Abs. 3 (Beratungseinsatz) und KKG §§ 4, 5 / SGB VIII § 8a
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Verbands-Rahmenkonzept Gewaltprävention — exakter Titel/Jahr/Seitenangabe manuell
+    zu verifizieren; ergänzend Schnittstelle SGB XI § 37 Abs. 3 (Beratungseinsatz) und KKG §§ 4, 5 / SGB
+    VIII § 8a
+  fassung: SGB XI Fassung 2026; bundeseinheitliche Gewaltschutz-Empfehlungen des Qualitätsausschusses
+    Pflege vom 17.02.2026 (Veröff
 geltungsbereich:
   rechtsform:
   - alle
@@ -34,20 +37,21 @@ geltungsbereich:
   - entlastungsleistungen-§45b
 pflicht:
   art: konzept
-  beschreibung: 'Der ambulante Pflegedienst erstellt ein schriftliches Gewaltschutzkonzept mit zwei Stoßrichtungen: Prävention
-    (Risikoanalyse, Verhaltenskodex, Mitarbeiter-Schulung, Personalbemessung, Selbstbestimmungs-Standards) und Intervention
-    (Meldewege intern und extern, Krisenintervention, Schutz von Whistleblowern, Kooperation mit Pflegekasse, Jugendamt bzw.
-    Insoweit-erfahrener-Fachkraft, Polizei). Das Konzept deckt drei Gewaltrichtungen ab — Gewalt von Pflegekräften gegen Pflegebedürftige,
-    Gewalt von An-/Zugehörigen gegen Pflegebedürftige, Gewalt gegen Pflegekräfte. Schnittstelle zum Beratungseinsatz nach
-    § 37 Abs. 3 SGB XI: Meldekette bei Hinweisen auf Gewalt im Haushalt ist dokumentiert. Bei Kindern im Haushalt zusätzlich
-    Kinderschutz-Verfahren nach §§ 4 KKG, § 8a SGB VIII.'
+  beschreibung: 'Der ambulante Pflegedienst erstellt ein schriftliches Gewaltschutzkonzept mit zwei Stoßrichtungen:
+    Prävention (Risikoanalyse, Verhaltenskodex, Mitarbeiter-Schulung, Personalbemessung, Selbstbestimmungs-Standards)
+    und Intervention (Meldewege intern und extern, Krisenintervention, Schutz von Whistleblowern, Kooperation
+    mit Pflegekasse, Jugendamt bzw. Insoweit-erfahrener-Fachkraft, Polizei). Das Konzept deckt drei Gewaltrichtungen
+    ab — Gewalt von Pflegekräften gegen Pflegebedürftige, Gewalt von An-/Zugehörigen gegen Pflegebedürftige,
+    Gewalt gegen Pflegekräfte. Schnittstelle zum Beratungseinsatz nach § 37 Abs. 3 SGB XI: Meldekette
+    bei Hinweisen auf Gewalt im Haushalt ist dokumentiert. Bei Kindern im Haushalt zusätzlich Kinderschutz-Verfahren
+    nach §§ 4 KKG, § 8a SGB VIII.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: jaehrlich
-  erste_faelligkeit: mit Aufnahme des Betriebs bzw. spätestens vor nächster MD-Qualitätsprüfung; jährliche Evaluation und
-    Fortschreibung
+  erste_faelligkeit: mit Aufnahme des Betriebs bzw. spätestens vor nächster MD-Qualitätsprüfung; jährliche
+    Evaluation und Fortschreibung
   nachweis:
     typ: konzept-dokument-plus-evaluationsprotokoll
     format: pdf
@@ -56,8 +60,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte Bußgeldnorm — indirekte Folgen über MD-Qualitätsprüfung (Ergebnisbewertung), § 115 SGB XI
-    (Maßnahmen bei Qualitätsmängeln) und § 74 SGB XI (außerordentliche Kündigung Versorgungsvertrag) bei systematischen Mängeln
+  rechtsgrundlage: Keine direkte Bußgeldnorm — indirekte Folgen über MD-Qualitätsprüfung (Ergebnisbewertung),
+    § 115 SGB XI (Maßnahmen bei Qualitätsmängeln) und § 74 SGB XI (außerordentliche Kündigung Versorgungsvertrag)
+    bei systematischen Mängeln
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -71,24 +76,37 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Verbandsempfehlung BAGFW/AWO, keine direkte gesetzliche Pflicht; Schnittstellen § 37 Abs. 3
-    SGB XI und Kinderschutz benannt
+  aenderung: initial erfasst — Verbandsempfehlung BAGFW/AWO, keine direkte gesetzliche Pflicht; Schnittstellen
+    § 37 Abs. 3 SGB XI und Kinderschutz benannt
   bearbeiter: claude-opus-4-7 (QM-Research-Agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Die Pflicht ist eine VERBANDSEMPFEHLUNG (BAGFW/AWO), keine bußgeldbewehrte gesetzliche Pflicht. De-facto-Verbindlichkeit
-  entsteht über MD-Qualitätsprüfung (Aspekt „Schutz vor Gewalt" — qb-Code muss manuell aus aktuellem QPR-Katalog ergänzt werden),
-  Landesrahmenverträge § 75 SGB XI sowie allgemeine Pflichten aus Versorgungsvertrag § 72 SGB XI und § 11 SGB XI (Würde, Selbstbestimmung).
-  Ambulante Dienste vergessen dieses Konzept regelmäßig — stationäre haben es über Heim-/Wohn- und Teilhabegesetze der Länder
-  ohnehin. Schnittstellen: (a) § 37 Abs. 3 SGB XI Beratungseinsatz — Meldekette bei Gewalthinweisen; (b) §§ 4, 5 KKG und §
-  8a SGB VIII — Kinderschutz bei Kindern im Haushalt, Insoweit-erfahrene-Fachkraft (IseF) muss benannt oder über Jugendamt
-  erreichbar sein; (c) § 4 ArbSchG / § 5 ArbSchG — Schutz der Mitarbeitenden vor Gewalt durch Patient:innen oder Angehörige
-  (psychische Belastungen). Offene Punkte siehe Notebook — vor Atlas-Reife review zwingend menschliche Verifikation des aktuellen
-  BAGFW/AWO-Konzeptstandes, des konkreten MD-QPR-Aspekt-Codes (qb6.x vermutet) und der Frage, ob ein Landesrahmenvertrag das
-  Konzept explizit verlangt.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: KORRIGIEREN — Primärquelle
+  ist NICHT das BAGFW/AWO-Rahmenkonzept, sondern § 113 Abs. 4 Satz 3 SGB XI (gesetzlicher Auftrag) i.V.m.
+  den  FIX: quelle.paragraph: KORRIGIEREN — war leer (''''), muss ''§ 113 Abs. 4 Satz 3 SGB XI'' lauten
+  (Auftragsnorm für die bundeseinheitlichen Gewaltschutz-Empfehl FIX: quelle.link: KORRIGIEREN — generischer
+  Link ''https://www.bagfw.de'' durch belastbare Primärfundstelle ersetzen: https://www.der-paritaetische.de/alle-m
+  OFFEN: Exakter QPR-ambulant-Prüfaspekt-Code für ''Schutz vor Gewalt'' (md_qpr_aspekt.pruefteil aktuell
+  nur ''1a'' angegeben — gegen OFFEN: Volltext-Bestätigung des Wortlauts § 113 Abs. 4 Satz 3 SGB XI direkt
+  aus gesetze-im-internet — die gecachten/partiellen  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Die Pflicht ist eine VERBANDSEMPFEHLUNG (BAGFW/AWO),
+  keine bußgeldbewehrte gesetzliche Pflicht. De-facto-Verbindlichkeit entsteht über MD-Qualitätsprüfung
+  (Aspekt „Schutz vor Gewalt" — qb-Code muss manuell aus aktuellem QPR-Katalog ergänzt werden), Landesrahmenverträge
+  § 75 SGB XI sowie allgemeine Pflichten aus Versorgungsvertrag § 72 SGB XI und § 11 SGB XI (Würde, Selbstbestimmung).
+  Ambulante Dienste vergessen dieses Konzept regelmäßig — stationäre haben es über Heim-/Wohn- und Teilhabegesetze
+  der Länder ohnehin. Schnittstellen: (a) § 37 Abs. 3 SGB XI Beratungseinsatz — Meldekette bei Gewalthinweisen;
+  (b) §§ 4, 5 KKG und § 8a SGB VIII — Kinderschutz bei Kindern im Haushalt, Insoweit-erfahrene-Fachkraft
+  (IseF) muss benannt oder über Jugendamt erreichbar sein; (c) § 4 ArbSchG / § 5 ArbSchG — Schutz der
+  Mitarbeitenden vor Gewalt durch Patient:innen oder Angehörige (psychische Belastungen). Offene Punkte
+  siehe Notebook — vor Atlas-Reife review zwingend menschliche Verifikation des aktuellen BAGFW/AWO-Konzeptstandes,
+  des konkreten MD-QPR-Aspekt-Codes (qb6.x verm'
 inferenz:
 - wenn:
     branche:
@@ -99,9 +117,10 @@ inferenz:
     org.bestehende_rollen.qmb: true
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: 'Ambulante Pflege/Intensivpflege/Pflege-WG mit bestehendem QMB: Gewaltschutzkonzept ist BAGFW/AWO-Verbandsempfehlung
-      ohne direkte Bußgeldnorm, wird aber faktisch über MD-Qualitätspruefung (Schutz vor Gewalt) eingefordert. Mit QMB ist
-      die organisatorische Voraussetzung zur Erstellung gegeben - Konzept sollte vorhanden sein bzw. zeitnah erstellt werden.'
+    begruendung: 'Ambulante Pflege/Intensivpflege/Pflege-WG mit bestehendem QMB: Gewaltschutzkonzept ist
+      BAGFW/AWO-Verbandsempfehlung ohne direkte Bußgeldnorm, wird aber faktisch über MD-Qualitätspruefung
+      (Schutz vor Gewalt) eingefordert. Mit QMB ist die organisatorische Voraussetzung zur Erstellung
+      gegeben - Konzept sollte vorhanden sein bzw. zeitnah erstellt werden.'
     next_steps:
     - Bestehendes Konzept auf 3 Gewaltrichtungen pruefen (Mitarbeiter→Klient, Angehoerige→Klient, Klient/Angehoerige→Mitarbeiter)
     - Meldekette § 37 Abs. 3 SGB XI Beratungseinsatz dokumentieren
@@ -118,10 +137,11 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: 'Ambulanter Pflegedienst mit Beschaeftigten: Verbandsempfehlung BAGFW/AWO, keine bußgeldbewehrte Pflicht,
-      aber de-facto verbindlich ueber MD-QPR (Pruefteil 1a, Schutz vor Gewalt), Versorgungsvertrag § 72 SGB XI und § 11 SGB
-      XI (Wuerde/Selbstbestimmung). Wird in ambulanten Diensten regelmaeßig vergessen - bei Qualitaetsmaengeln drohen Maßnahmen
-      nach § 115 SGB XI bis hin zur Versorgungsvertragskuendigung nach § 74 SGB XI.'
+    begruendung: 'Ambulanter Pflegedienst mit Beschaeftigten: Verbandsempfehlung BAGFW/AWO, keine bußgeldbewehrte
+      Pflicht, aber de-facto verbindlich ueber MD-QPR (Pruefteil 1a, Schutz vor Gewalt), Versorgungsvertrag
+      § 72 SGB XI und § 11 SGB XI (Wuerde/Selbstbestimmung). Wird in ambulanten Diensten regelmaeßig vergessen
+      - bei Qualitaetsmaengeln drohen Maßnahmen nach § 115 SGB XI bis hin zur Versorgungsvertragskuendigung
+      nach § 74 SGB XI.'
     next_steps:
     - Risikoanalyse erstellen (Praevention)
     - Verhaltenskodex + Mitarbeiterschulung etablieren
@@ -139,11 +159,34 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbststaendig ohne Beschaeftigte im ambulanten Setting: Gewaltschutzkonzept als Verbandsempfehlung
-      weiterhin sinnvoll (Eigenschutz, Klientensituationen), aber operative Dringlichkeit gering ohne Team-Schulungsbedarf.
-      Sobald erste Beschaeftigte eingestellt werden oder MD-Qualitaetspruefung ansteht, wird Konzept de-facto erforderlich.'
+    begruendung: 'Solo-Selbststaendig ohne Beschaeftigte im ambulanten Setting: Gewaltschutzkonzept als
+      Verbandsempfehlung weiterhin sinnvoll (Eigenschutz, Klientensituationen), aber operative Dringlichkeit
+      gering ohne Team-Schulungsbedarf. Sobald erste Beschaeftigte eingestellt werden oder MD-Qualitaetspruefung
+      ansteht, wird Konzept de-facto erforderlich.'
     next_steps:
     - 'Trigger setzen: bei Einstellung erster Beschaeftigter Konzept erstellen'
     - 'Trigger setzen: spaetestens vor erster MD-Qualitaetspruefung'
     - Einfache Schutz-/Meldekette fuer Eigenschutz und Klientenhinweise dokumentieren
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: KORRIGIEREN — Primärquelle ist NICHT das BAGFW/AWO-Rahmenkonzept, sondern § 113 Abs.
+    4 Satz 3 SGB XI (gesetzlicher Auftrag) i.V.m. den ''Bundeseinheitlichen Empfehlungen zur Förderung
+    de'
+  - 'quelle.paragraph: KORRIGIEREN — war leer (''''), muss ''§ 113 Abs. 4 Satz 3 SGB XI'' lauten (Auftragsnorm
+    für die bundeseinheitlichen Gewaltschutz-Empfehlungen).'
+  - 'quelle.link: KORRIGIEREN — generischer Link ''https://www.bagfw.de'' durch belastbare Primärfundstelle
+    ersetzen: https://www.der-paritaetische.de/alle-meldungen/bundeseinheitliche-empfehlungen-fuer-die-'
+  - 'quelle.abgerufen: AKTUALISIEREN 2026-05-31 -> 2026-06-03.'
+  - 'fundstelle_in_quelle: PRÄZISIEREN — Verweis auf ''exakter Titel/Jahr manuell zu verifizieren'' ist
+    überholt: exakter Titel + Datum jetzt bekannt (Qualitätsausschuss Pflege, 17.02.2026 / 19.05.2026).'
+  - 'pflicht.beschreibung / recherche_notiz: ERGÄNZEN — neue QPR ambulant (gültig ab 01.07.2026, §§ 114
+    ff. SGB XI) prüft ''Schutz vor Gewalt/Vernachlässigung'' aktiv; das erhöht die de-facto-Verbindlichkeit'

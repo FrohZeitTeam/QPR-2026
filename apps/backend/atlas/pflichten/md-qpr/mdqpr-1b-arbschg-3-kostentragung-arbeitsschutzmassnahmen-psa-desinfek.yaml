@@ -1,0 +1,57 @@
+id: mdqpr-1b-arbschg-3-kostentragung-arbeitsschutzmassnahmen-psa-desinfek
+titel: 'Kostentragung: Arbeitsschutzmaßnahmen (PSA, Desinfektionsmittel) duerfen nicht den Beschaeftigten
+  auferlegt werden'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: ArbSchG (Arbeitsschutzgesetz) § 3 — Grundpflichten des Arbeitgebers
+  paragraph: § 3 Abs. 3 ArbSchG (Kostentragung), i.V.m. Abs. 1 (erforderliche Maßnahmen) und Abs. 2 (geeignete
+    Organisation, erforderliche Mittel)
+  link: https://www.gesetze-im-internet.de/arbschg/__3.html
+  abgerufen: '2026-06-03'
+  fassung: 'ArbSchG idgF (bundeseinheitlich 2026). Abs.-Zuordnung am Volltext bestaetigt: Kostensatz steht
+    in Abs. 3.'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Wortlaut Abs. 3 am Volltext bestaetigt: ''Kosten fuer Maßnahmen nach diesem Gesetz darf
+    der Arbeitgeber nicht den Beschaeftigten auferlegen.'' Daraus folgt, dass Desinfektionsmittel, Handschuhe
+    und Schutzkleidung kostenfrei und in ausreichender Menge bereitzustellen sind; der Arbeitgeber muss
+    zudem fuer geeignete Organisation und erforderliche Mittel sorgen (Abs. 1/2).'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.3
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.3) | Erfüllung: Dokumentation,
+  dass PSA/Desinfektionsmittel arbeitgeberseitig gestellt werden; keine Eigenbeschaffung durch Mitarbeitende.'

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/lucasterix/qm-research/pflichten/_schema.json#v0.2.0",
+  "$id": "https://github.com/lucasterix/qm-research/pflichten/_schema.json#v0.3.0",
   "title": "QM-Pflicht (Pflegedienst Deutschland)",
   "description": "Strukturierte Beschreibung einer QM- oder Compliance-Pflicht für ambulante/stationäre Pflegedienste. Single Source of Truth für das QM-Cockpit-Produkt.",
   "type": "object",
@@ -47,13 +47,6 @@
       "description": "Optionale Querverweis-Tags (z.B. ['arbeitsmedizin', 'fortbildung'])."
     },
 
-    "readiness_qb_refs": {
-      "type": "array",
-      "items": { "type": "string", "pattern": "^(QB)?[0-9]+(\\.[0-9]+){1,3}$" },
-      "uniqueItems": true,
-      "description": "Cross-Link Atlas ↔ Readiness (Phase A): Liste der Readiness-Item-Codes (z.B. ['5.2.1']), zu denen diese Pflicht inhaltlich gehoert. Wird im Cockpit als Link-Pill 'Im Readiness ansehen' gerendert; im Chat als Sub-Zeile der InlinePflichtCard. Optional — fehlend oder leer = kein Mapping."
-    },
-
     "quelle": {
       "type": "object",
       "additionalProperties": false,
@@ -75,7 +68,20 @@
         "abgerufen": {
           "type": "string",
           "format": "date",
-          "description": "ISO-Datum YYYY-MM-DD der letzten manuellen Verifikation."
+          "description": "ISO-Datum YYYY-MM-DD der letzten manuellen Verifikation (wann WIR zuletzt geprüft haben)."
+        },
+        "fassung": {
+          "type": "string",
+          "description": "Fassung/Revision der QUELLE selbst — z.B. '20260120', 'Neufassung 11/2025', 'Fassung 28.04.2025'. Getrennt von 'abgerufen': beantwortet 'welcher Rechtsstand', nicht 'wann geschaut'."
+        },
+        "stand_datum": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO-Datum, ab dem diese Fassung der Quelle in Kraft ist (z.B. '2026-07-01'). Basis für Aktualitäts-Diffing."
+        },
+        "content_hash": {
+          "type": "string",
+          "description": "Hash (z.B. sha256) des gespiegelten Quellen-Inhalts in quellen/. Ermöglicht Change-Detection: ändert sich der Quelltext, ändert sich der Hash."
         },
         "lokal_kopie": {
           "type": "string",
@@ -293,16 +299,15 @@
     "status": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["vorlage_vorhanden", "in_produkt", "atlas_reife"],
+      "required": ["vorlage_vorhanden", "in_produkt"],
       "properties": {
         "vorlage_vorhanden": { "type": "boolean", "description": "Gibt es im QM-Cockpit eine vorgefertigte Vorlage für den Nachweis?" },
         "in_produkt": { "type": "boolean", "description": "Wird die Pflicht im Produkt-UI angezeigt?" },
         "ki_pruefung_implementiert": { "type": "boolean", "description": "KI-gestützte Erfüllungsprüfung vorhanden?" },
         "atlas_reife": {
           "type": "string",
-          "enum": ["entwurf", "review", "freigegeben"],
-          "default": "entwurf",
-          "description": "Reifegrad-Workflow (ADR 0005): 'entwurf' = KI-recherchiert, juristisch UNGEPRUEFT — wird im Live-Cockpit AUSGEBLENDET. 'review' = in juristischer Pruefung, im Cockpit NUR mit Disclaimer. 'freigegeben' = juristisch freigegeben, regulaer im Cockpit. Live-Filter (AtlasRepository.master_pflichten) liefert standardmaessig nur review+freigegeben."
+          "enum": ["entwurf", "review", "freigegeben", "ueberarbeitung"],
+          "description": "Reife im Atlas — nur 'freigegeben' fließt in Produkt-Releases."
         }
       }
     },
@@ -320,6 +325,40 @@
           "bearbeiter": { "type": "string", "description": "Kurz-Name oder GitHub-Handle." },
           "quelle_geaendert": { "type": "boolean", "description": "True wenn Rechtsstand geändert wurde (nicht nur Tippfehler)." }
         }
+      }
+    },
+
+    "validierung": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Adversariale Cross-Model-Verifikation (qm-research-validator). Maschinelles Prüf-Verdikt vor menschlichem Sign-off — hinterlässt eine Spur (vorher: Validator existierte nur als Prompt).",
+      "properties": {
+        "modell": { "type": "string", "description": "Prüf-Modell, möglichst anderes als das Recherche-Modell (Cross-Checking gegen halluzinierte Quellen)." },
+        "datum": { "type": "string", "format": "date" },
+        "verdikt": {
+          "type": "string",
+          "enum": ["bestanden", "mit-auflagen", "durchgefallen"],
+          "description": "Nur 'bestanden' erlaubt atlas_reife='freigegeben'."
+        },
+        "lens": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "description": "Geprüfte Achsen, z.B. ['currency','paragraph','pflicht-vs-empfehlung','sanktion']." },
+        "befunde": { "type": "array", "items": { "type": "string" }, "description": "Offene/behobene Prüf-Befunde." }
+      }
+    },
+
+    "freigabe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer", "datum"],
+      "description": "Menschlicher Sign-off — die einzige nicht automatisierbare Stelle (METHODE §6.3). Erst damit wird 'freigegeben' zulässig.",
+      "properties": {
+        "reviewer": { "type": "string", "description": "Name/Handle des freigebenden Menschen." },
+        "datum": { "type": "string", "format": "date" },
+        "rolle": {
+          "type": "string",
+          "enum": ["gruender", "extern-jurist", "extern-qm"],
+          "description": "Freigabe-Stufe (gestuftes Modell): 'gruender' für verifizierte Standard-Items; 'extern-*' für Hochsanktion (Strafrecht/OWi-Bußgeld), umstrittene Auslegung oder Landesrecht-Varianten."
+        },
+        "kommentar": { "type": "string" }
       }
     },
 
@@ -397,5 +436,30 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "$comment": "Freigabe-Gate mit Zähnen: 'freigegeben' (= fließt ins Produkt) ist nur zulässig mit vollständiger Provenance-Kette — Cross-Model-Verdikt 'bestanden' + menschlicher Sign-off. Verhindert, dass atlas_reife per String-Edit auf 'freigegeben' gesetzt wird.",
+      "if": {
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "required": ["atlas_reife"],
+            "properties": { "atlas_reife": { "const": "freigegeben" } }
+          }
+        }
+      },
+      "then": {
+        "required": ["validierung", "freigabe", "quelle"],
+        "properties": {
+          "validierung": {
+            "required": ["verdikt"],
+            "properties": { "verdikt": { "const": "bestanden" } }
+          },
+          "freigabe": { "required": ["reviewer", "datum"] },
+          "quelle": { "required": ["abgerufen"] }
+        }
+      }
+    }
+  ]
 }

@@ -1,0 +1,75 @@
+id: mdqpr-1b-ifsg-23-infektionshygiene-nach-stand-der-medizinischen-wisse
+titel: Infektionshygiene nach Stand der medizinischen Wissenschaft (RKI/KRINKO) — fuer regulaere ambulante
+  Pflege NICHT unmittelbar einschlaegig
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: IfSG (Infektionsschutzgesetz) § 23 — Nosokomiale Infektionen; Resistenzen
+  paragraph: '§ 23 Abs. 3 IfSG (Einrichtungsliste + ''Stand der medizinischen Wissenschaft'' + KRINKO-/RKI-Vermutungswirkung);
+    § 23 Abs. 5 (Hygieneplan fuer § 23-Einrichtungen); § 23 Abs. 8 (Verordnungsermaechtigung der Laender).
+    KORREKTUR/PRAEZISIERUNG: Der Hygieneplan fuer Krankenhaeuser/medizinische Einrichtungen steht in §
+    23 ABS. 5 IfSG — NICHT in § 36; und § 36 Abs. 1 betrifft Gemeinschafts-/Massenunterkuenfte, nicht
+    Pflege.'
+  link: https://www.gesetze-im-internet.de/ifsg/__23.html
+  abgerufen: '2026-06-03'
+  fassung: 'IfSG idgF. Am Volltext geprueft: § 23 Abs. 3 (Einrichtungsliste/KRINKO), § 23 Abs. 5 (Hygieneplan),
+    § 23 Abs. 8 (Laender'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: '§ 23 Abs. 3: Die Leiter der dort gelisteten Einrichtungen muessen sicherstellen, dass
+    die nach dem Stand der medizinischen Wissenschaft erforderlichen Maßnahmen zur Verhuetung nosokomialer
+    Infektionen getroffen werden; Einhaltung wird bei Beachtung der KRINKO-/RKI-Empfehlungen vermutet.
+    Die Liste des § 23 Abs. 3 (am Volltext geprueft: Nr. 1-11 = Krankenhaeuser, Einrichtungen fuer ambulantes
+    Operieren, Vorsorge-/Reha-Einrichtungen, Dialyse, Tageskliniken, Entbindungseinrichtungen, vergleichbare
+    Behandlungs-/Versorgungseinrichtungen, Arzt-/Zahnarzt-/Psychotherapeutenpraxen, Praxen sonstiger Heilberufe,
+    OeGD-Einrichtungen, Rettungsdienste) enthaelt ambulante Pflegedienste NICHT. Auch § 36 Abs. 1 (am
+    Volltext geprueft: Gemeinschaftseinrichtungen § 33, Obdachlosenunterkuenfte, Asylbewerberunterkuenfte,
+    sonstige Massenunterkuenfte, JVA — Nr. 2 weggefallen) listet ambulante Pflegedienste NICHT. Fuer den
+    Normalfall ist die Hygiene-Pflicht ueber Arbeitsschutzrecht (BioStoffV/TRBA 250) + § 11/§ 113 SGB
+    XI verankert, nicht unmittelbar ueber IfSG. (Hinweis: Ob ambulante Intensiv-/Beatmungspflege ueber
+    Auffang-Nr. ''vergleichbare Behandlungs-/Versorgungseinrichtungen'' in § 23 Abs. 3 faellt, ist auslegungsbeduerftig
+    und nicht eindeutig — siehe still_open.)'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.2
+  - qb3.2.3
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: § 23 Abs. 8 IfSG (am Volltext bestaetigt)
+  ermaechtigt die LANDESREGIERUNGEN zu Rechtsverordnungen (MedHygVO/HygMedVO der Laender), die ambulante
+  (Intensiv-)Pflege unterschiedlich einbeziehen und konkrete Vorgaben (auch zu Schutzausruestung) machen
+  koennen. KLAR fuer die 16-Laender-Phase zu flaggen. | FREIGABE: externer Rechtsreview empfohlen (QB-Items:
+  qb3.2.3) | Erfüllung: Nur wenn die Einrichtung tatsaechlich unter § 23 Abs. 3 faellt (bzw. eine Landes-MedHygVO
+  greift): Hygieneplan, Beachtung KRINKO-Empfehlungen. Sonst NICHT als IfSG-Pflicht heranziehen — Pflicht
+  ueber BioStoffV/TRBA 250 + § 11 SGB XI begruenden.'

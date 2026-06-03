@@ -11,13 +11,15 @@ tags:
 - sgb-xi
 - md-qpr
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandards Schmerzmanagement in der Pflege (akute Schmerzen, 1.
-    Aktualisierung 2011; chronische Schmerzen, 1. Aktualisierung 2020)
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandards Schmerzmanagement in der Pflege (akute
+    Schmerzen, 1. Aktualisierung 2011; chronische Schmerzen, 1. Aktualisierung 2020)
   paragraph: § 113a SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 113a Abs. 1 und Abs. 2 SGB XI (Verbindlichkeit der Expertenstandards); DNQP-Veröffentlichungen über
-    www.dnqp.de
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 113a Abs. 1 und Abs. 2 SGB XI (Verbindlichkeit der Expertenstandards); DNQP-Veröffentlichungen
+    über www.dnqp.de
+  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (nach PUEG vom 19.06.2023, BGBl. I Nr. 155);
+    DNQP-Expertenstandard Schmerz
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,30 +35,32 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der Pflegedienst muss die DNQP-Expertenstandards zum Schmerzmanagement bei akuten und chronischen Schmerzen
-    umsetzen. Konkret heißt das: bei jedem Patienten/jeder Patientin systematisches Schmerz-Erstassessment mit einem validierten
-    Instrument (z.B. NRS für kommunikationsfähige, BESD für Menschen mit fortgeschrittener Demenz), schriftliche Festlegung
-    individueller Schmerzziele, regelmaessige Verlaufskontrolle (Reassessment), Reaktion auf Schmerzereignisse, Information/Schulung
-    von Patient und Angehörigen sowie multiprofessionelle Abstimmung mit Hausarzt. Grundlage ist eine schriftliche Verfahrensanweisung
-    plus Mitarbeiter-Schulung; Nachweis erfolgt über die Pflegedokumentation (Assessment, Schmerzverlaufsprotokoll, Reassessment).'
+  beschreibung: 'Der Pflegedienst muss die DNQP-Expertenstandards zum Schmerzmanagement bei akuten und
+    chronischen Schmerzen umsetzen. Konkret heißt das: bei jedem Patienten/jeder Patientin systematisches
+    Schmerz-Erstassessment mit einem validierten Instrument (z.B. NRS für kommunikationsfähige, BESD für
+    Menschen mit fortgeschrittener Demenz), schriftliche Festlegung individueller Schmerzziele, regelmaessige
+    Verlaufskontrolle (Reassessment), Reaktion auf Schmerzereignisse, Information/Schulung von Patient
+    und Angehörigen sowie multiprofessionelle Abstimmung mit Hausarzt. Grundlage ist eine schriftliche
+    Verfahrensanweisung plus Mitarbeiter-Schulung; Nachweis erfolgt über die Pflegedokumentation (Assessment,
+    Schmerzverlaufsprotokoll, Reassessment).'
   verantwortlich:
   - pdl
   - qmb
   - inhaber
   frequenz: kontinuierlich
-  erste_faelligkeit: mit Aufnahme jedes Patienten/jeder Patientin (Erstassessment innerhalb der pflegerischen Aufnahmephase);
-    Verfahrensanweisung muss vor Betriebsstart vorliegen
+  erste_faelligkeit: mit Aufnahme jedes Patienten/jeder Patientin (Erstassessment innerhalb der pflegerischen
+    Aufnahmephase); Verfahrensanweisung muss vor Betriebsstart vorliegen
   nachweis:
-    typ: verfahrensanweisung-plus-pflegedokumentation (Schmerzersterfassung, Schmerzverlaufsprotokoll, Reassessment-Dokumentation,
-      Schulungsnachweise)
+    typ: verfahrensanweisung-plus-pflegedokumentation (Schmerzersterfassung, Schmerzverlaufsprotokoll,
+      Reassessment-Dokumentation, Schulungsnachweise)
     format: digital-signiert
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine eigene Bußgeld-Norm in § 113a SGB XI; mittelbare Folgen über § 115 SGB XI (Maßnahmen bei Qualitätsmängeln
-    nach MD-Prüfung) und ggf. Kürzung der Pflegevergütung sowie Bewertung im Pflege-Transparenzbericht
+  rechtsgrundlage: keine eigene Bußgeld-Norm in § 113a SGB XI; mittelbare Folgen über § 115 SGB XI (Maßnahmen
+    bei Qualitätsmängeln nach MD-Prüfung) und ggf. Kürzung der Pflegevergütung sowie Bewertung im Pflege-Transparenzbericht
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -67,18 +71,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Zwei DNQP-Standards (akut 2011 1. Akt., chronisch 2020 1. Akt.) in einer Pflicht zusammengeführt, da organisatorisch identische
-  Umsetzung. NRS/BESD sind etablierte, aber nicht namentlich in § 113a SGB XI vorgeschriebene Instrumente. Reassessment-Frequenz
-  im Standard nicht hart beziffert — daher kontinuierlich. Sanktion: keine direkte Geldbuße, nur mittelbare Folgen über MD-Prüfung/§
-  115 SGB XI. md_qpr_aspekt-Mapping (vermutlich QB4/QB6) offen — manuell aus QPR-Ambulant-Katalog nachtragen. Im ambulanten
-  Setting laut MD-Berichten häufig lückenhaft (kein systematisches Reassessment, fehlende validierte Skalen).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 113a SGB XI''
+  ist FALSCH/VERALTET — § 113a wurde durch das PUEG vom 19.06.2023 (BGBl. I Nr. 155) mit Wirkung 01.07.2023
+  aufgehoben FIX: quelle.link: ''https://www.gesetze-im-internet.de/sgb_11/__113a.html'' verweist auf
+  eine weggefallene Norm — auf https://www.gesetze-im-internet.de/sgb_ FIX: quelle.fundstelle_in_quelle:
+  ''§ 113a Abs. 1 und Abs. 2 SGB XI (Verbindlichkeit der Expertenstandards)'' ist gegenstandslos — diese
+  Absätze existieren n OFFEN: DNQP-Originaltitel/Auflagenjahr nur aus Sekundärquellen + Suchtreffern bestätigt;
+  DNQP-PDF (Schmerz-Akt2020_Auszug.pdf)  OFFEN: Exakte Satznummer der Verbindlichkeitsklausel in § 113
+  Abs. 1 (hier als Satz 5 angenommen) am Volltext gesetze-im-intern || Recherche ohne Live-Web-Tools —
+  Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Zwei DNQP-Standards (akut
+  2011 1. Akt., chronisch 2020 1. Akt.) in einer Pflicht zusammengeführt, da organisatorisch identische
+  Umsetzung. NRS/BESD sind etablierte, aber nicht namentlich in § 113a SGB XI vorgeschriebene Instrumente.
+  Reassessment-Frequenz im Standard nicht hart beziffert — daher kontinuierlich. Sanktion: keine direkte
+  Geldbuße, nur mittelbare Folgen über MD-Prüfung/§ 115 SGB XI. md_qpr_aspekt-Mapping (vermutlich QB4/QB6)
+  offen — manuell aus QPR-Ambulant-Katalog nachtragen. Im ambulanten Setting laut MD-Berichten häufig
+  lückenhaft (kein systematisches Reassessment, fehlende validierte Skalen).'
 inferenz:
 - wenn:
     branche:
@@ -94,9 +112,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienste mit SGB-XI- oder SGB-V-HKP-Versorgungsvertrag sind nach § 113a SGB XI an die verbindlichen
-      DNQP-Expertenstandards gebunden — Schmerzmanagement (akut/chronisch) ist Kernstandard und MD-prüfungsrelevant (QPR).
-      Erfordert schriftliche Verfahrensanweisung + Schmerzersterfassung/Reassessment in jeder Patientendokumentation.
+    begruendung: Pflegedienste mit SGB-XI- oder SGB-V-HKP-Versorgungsvertrag sind nach § 113a SGB XI an
+      die verbindlichen DNQP-Expertenstandards gebunden — Schmerzmanagement (akut/chronisch) ist Kernstandard
+      und MD-prüfungsrelevant (QPR). Erfordert schriftliche Verfahrensanweisung + Schmerzersterfassung/Reassessment
+      in jeder Patientendokumentation.
     next_steps:
     - Verfahrensanweisung Schmerzmanagement (akut + chronisch) erstellen oder DNQP-Vorlage adaptieren
     - Validiertes Assessment-Instrument festlegen (NRS für kommunikationsfähige, BESD für Demenz)
@@ -112,12 +131,37 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: DNQP-Schmerzmanagement-Standard ist primär für SGB-XI-Pflegeeinrichtungen verbindlich (§ 113a). Bei betreutem
-      Wohnen / Hospiz / Pflege-WG hängt die Anwendbarkeit vom konkreten Leistungsumfang und ggf. parallelem Pflegedienst-Versorgungsvertrag
-      ab — Geltungsbereich der Pflicht deckt diese Settings nicht direkt ab und Vocabulary kennt keinen Trenner zwischen 'reine
-      Wohnform' vs. 'mit Pflegeleistung'.
+    begruendung: DNQP-Schmerzmanagement-Standard ist primär für SGB-XI-Pflegeeinrichtungen verbindlich
+      (§ 113a). Bei betreutem Wohnen / Hospiz / Pflege-WG hängt die Anwendbarkeit vom konkreten Leistungsumfang
+      und ggf. parallelem Pflegedienst-Versorgungsvertrag ab — Geltungsbereich der Pflicht deckt diese
+      Settings nicht direkt ab und Vocabulary kennt keinen Trenner zwischen 'reine Wohnform' vs. 'mit
+      Pflegeleistung'.
     next_steps:
     - Prüfen, ob parallel SGB-XI-Versorgungsvertrag (ambulant) besteht
     - 'Bei Hospiz: Rahmenvereinbarung § 39a SGB V auf Schmerzmanagement-Pflichten prüfen'
     - Pflicht ggf. als 'good practice' freiwillig adaptieren
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: ''§ 113a SGB XI'' ist FALSCH/VERALTET — § 113a wurde durch das PUEG vom 19.06.2023
+    (BGBl. I Nr. 155) mit Wirkung 01.07.2023 aufgehoben (gesetze-im-internet.de zeigt ''§ 113a (weggefalle'
+  - 'quelle.link: ''https://www.gesetze-im-internet.de/sgb_11/__113a.html'' verweist auf eine weggefallene
+    Norm — auf https://www.gesetze-im-internet.de/sgb_11/__113.html umstellen.'
+  - 'quelle.fundstelle_in_quelle: ''§ 113a Abs. 1 und Abs. 2 SGB XI (Verbindlichkeit der Expertenstandards)''
+    ist gegenstandslos — diese Absätze existieren nicht mehr. Die Verbindlichkeitsklausel ''unmittelba'
+  - 'Verbindlichkeit FALSCH dargestellt: Seit Aufhebung des § 113a sind die DNQP-Expertenstandards keine
+    ''verbindlichen'' Standards kraft Gesetzes mehr — der Qualitätsausschuss Pflege ''empfiehlt'' deren
+    Einf'
+  - 'Faktischer Fehler im Standard-Titel: akute und chronische Schmerzen wurden 2020 zu EINEM vereinheitlichten
+    DNQP-Standard ''Schmerzmanagement in der Pflege'' (Aktualisierung 2020) zusammengeführt. quelle'
+  - 'sanktion.rechtsgrundlage präzisieren: § 115 SGB XI mit Absätzen benennen — Maßnahmenbescheid § 115
+    Abs. 2, Vergütungskürzung § 115 Abs. 3, Kündigung über § 74. Aussage ''keine eigene Bußgeld-Norm in
+    § '

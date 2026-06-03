@@ -1,5 +1,6 @@
 id: aki-uebergangsfrist-rezertifizierung-2026
-titel: 'Übergangsfrist AKI-Bestandsfälle: Rezertifizierung/Neuverordnung bis Stichtag (30.10.2024 bzw. Ende 2026)'
+titel: 'Übergangsfrist AKI-Bestandsfälle: Rezertifizierung/Neuverordnung bis Stichtag (30.10.2024 bzw.
+  Ende 2026)'
 kategorie: verwaltung
 tags:
 - aki
@@ -10,13 +11,15 @@ tags:
 - abrechnungsgrundlage
 - sgb-v
 quelle:
-  gesetz: Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege (AKI-RL) i.V.m.
-    § 37c SGB V und Rahmenempfehlung nach § 132l Abs. 1 SGB V (GKV-Spitzenverband)
+  gesetz: Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege
+    (AKI-RL) i.V.m. § 37c SGB V und Rahmenempfehlung nach § 132l Abs. 1 SGB V (GKV-Spitzenverband)
   paragraph: AKI-RL Übergangsbestimmung (Schlussvorschrift) i.V.m. § 132l SGB V
   link: https://www.g-ba.de/richtlinien/113/
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: AKI-RL Schlussvorschrift/Übergangsregelung — exakte §-Nummer manuell zu verifizieren; ergänzend Rahmenempfehlung
-    § 132l Abs. 1 SGB V (GKV-SV)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: AKI-RL Schlussvorschrift/Übergangsregelung — exakte §-Nummer manuell zu verifizieren;
+    ergänzend Rahmenempfehlung § 132l Abs. 1 SGB V (GKV-SV)
+  fassung: AKI-RL aktuelle Fassung in Kraft seit 01.04.2026 (zuletzt geändert durch Beschluss vom 22.01.2026,
+    BAnz AT 31.03.2026 B4
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,35 +31,38 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: 'Bestandspatient:innen in außerklinischer Intensivpflege (AKI) genießen Übergangsschutz: Die Versorgung darf
-    nach Inkrafttreten der AKI-RL zunächst weiterlaufen, muss aber bis zum jeweiligen Stichtag auf die neuen Anforderungen
-    umgestellt werden. Konkret bedeutet das: (1) für Bestandsfälle ist bis spätestens 30.10.2024 eine Erstverordnung gemäß
-    AKI-RL durch einen qualifizierten verordnenden Arzt einzuholen (inkl. Erhebung des Potenzials zur Beatmungsentwöhnung,
-    soweit zutreffend); (2) längstens bis Ende 2026 darf in bestimmten Konstellationen (z.B. wenn das Potenzialassessment
-    nicht fristgerecht möglich war oder bei laufenden Bestandsversorgungen ohne Entwöhnungspotenzial) auf Basis der bisherigen
-    Verordnung weiterversorgt werden. Neuanträge nach Inkrafttreten der AKI-RL müssen sofort die Vollanforderungen erfüllen.
-    Der Pflegedienst muss pro Patient:in nachweisen: Stichtag-Tracking, vorliegende AKI-konforme Verordnung, Personalqualifikation,
-    Konzept gemäß § 132l. Wer den Stichtag versäumt, verliert ab dem Tag X die Abrechnungsgrundlage gegenüber der Krankenkasse
-    — auch bei laufender, faktisch erbrachter Versorgung.'
+  beschreibung: 'Bestandspatient:innen in außerklinischer Intensivpflege (AKI) genießen Übergangsschutz:
+    Die Versorgung darf nach Inkrafttreten der AKI-RL zunächst weiterlaufen, muss aber bis zum jeweiligen
+    Stichtag auf die neuen Anforderungen umgestellt werden. Konkret bedeutet das: (1) für Bestandsfälle
+    ist bis spätestens 30.10.2024 eine Erstverordnung gemäß AKI-RL durch einen qualifizierten verordnenden
+    Arzt einzuholen (inkl. Erhebung des Potenzials zur Beatmungsentwöhnung, soweit zutreffend); (2) längstens
+    bis Ende 2026 darf in bestimmten Konstellationen (z.B. wenn das Potenzialassessment nicht fristgerecht
+    möglich war oder bei laufenden Bestandsversorgungen ohne Entwöhnungspotenzial) auf Basis der bisherigen
+    Verordnung weiterversorgt werden. Neuanträge nach Inkrafttreten der AKI-RL müssen sofort die Vollanforderungen
+    erfüllen. Der Pflegedienst muss pro Patient:in nachweisen: Stichtag-Tracking, vorliegende AKI-konforme
+    Verordnung, Personalqualifikation, Konzept gemäß § 132l. Wer den Stichtag versäumt, verliert ab dem
+    Tag X die Abrechnungsgrundlage gegenüber der Krankenkasse — auch bei laufender, faktisch erbrachter
+    Versorgung.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: 'pro Bestandsfall vor dem patientenindividuellen Stichtag — kommunizierte Eckdaten: Erstverordnung nach
-    AKI-RL bis 30.10.2024, Auslauf Bestandsversorgungen längstens Ende 2026 (genaue Frist je Konstellation aus AKI-RL Übergangsregelung
-    + Rahmenempfehlung § 132l manuell verifizieren)'
+  erste_faelligkeit: 'pro Bestandsfall vor dem patientenindividuellen Stichtag — kommunizierte Eckdaten:
+    Erstverordnung nach AKI-RL bis 30.10.2024, Auslauf Bestandsversorgungen längstens Ende 2026 (genaue
+    Frist je Konstellation aus AKI-RL Übergangsregelung + Rahmenempfehlung § 132l manuell verifizieren)'
   nachweis:
-    typ: 'patientenbezogene Akte: AKI-konforme Verordnung, Potenzialerhebung Beatmungsentwöhnung, Versorgungskonzept § 132l,
-      Personalqualifikationsnachweise, Stichtag-Tracking-Liste'
+    typ: 'patientenbezogene Akte: AKI-konforme Verordnung, Potenzialerhebung Beatmungsentwöhnung, Versorgungskonzept
+      § 132l, Personalqualifikationsnachweise, Stichtag-Tracking-Liste'
     format: digital-signiert
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 132l SGB V i.V.m. Versorgungsvertrag mit der Krankenkasse — keine ordnungsrechtliche Bußgeldnorm, sondern
-    sozialrechtlicher Vergütungsausschluss bei Nichterfüllung der AKI-RL-Anforderungen nach Ablauf der Übergangsfrist
+  rechtsgrundlage: § 132l SGB V i.V.m. Versorgungsvertrag mit der Krankenkasse — keine ordnungsrechtliche
+    Bußgeldnorm, sondern sozialrechtlicher Vergütungsausschluss bei Nichterfüllung der AKI-RL-Anforderungen
+    nach Ablauf der Übergangsfrist
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -67,20 +73,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — AKI-Übergangsfrist Bestandsfälle, Recherche ohne Live-Web-Tools
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kritische Verifikationspunkte: (1) exakte §-Nummer der Übergangsbestimmung in der aktuellen Fassung der AKI-RL (vermutete
-  Schlussvorschrift); (2) wortgenauer Stichtag 30.10.2024 vs. ggf. 31.10.2024 und Auslauf Ende 2026 — Kombination aus AKI-RL
-  und Rahmenempfehlung § 132l (GKV-SV); (3) ob WG-Konstellationen nach § 132l Abs. 5 SGB V identisch oder abweichend geregelt
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: link: ''https://www.g-ba.de/richtlinien/113/''
+  -> ''https://www.g-ba.de/richtlinien/123/'' (Verzeichnis 113 ist falsch; AKI-RL liegt unter /richtlinien/12
+  FIX: titel/erste_faelligkeit/beschreibung: Stichtag ''30.10.2024 Erstverordnung nach AKI-RL'' ist frei
+  erfunden — eine solche Erstverordnungs-Frist existiert FIX: titel/beschreibung/erste_faelligkeit: ''Auslauf
+  Bestandsversorgungen laengstens Ende 2026'' ist frei erfunden. Keine Frist Ende 2026. Die Ausnahme zur
+  P OFFEN: Wortlaut-Verifikation der genauen §§ 5a/5b/14 AKI-RL in der aktuell gueltigen Fassung (iK 01.04.2026):
+  Die PDF-Volltexte OFFEN: Pruefen, ob der Beschluss vom 22.01.2026 (Fernbehandlung/Versorgungshinweise,
+  iK 01.04.2026) die Potenzialerhebungs-/Bes || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Kritische Verifikationspunkte: (1) exakte §-Nummer der
+  Übergangsbestimmung in der aktuellen Fassung der AKI-RL (vermutete Schlussvorschrift); (2) wortgenauer
+  Stichtag 30.10.2024 vs. ggf. 31.10.2024 und Auslauf Ende 2026 — Kombination aus AKI-RL und Rahmenempfehlung
+  § 132l (GKV-SV); (3) ob WG-Konstellationen nach § 132l Abs. 5 SGB V identisch oder abweichend geregelt
   sind (evtl. separate Pflicht-YAML in Kategorie wohngemeinschaft); (4) Sanktionsmechanik ''Verlust Abrechnungsgrundlage''
-  — vertragliche Rückforderungsregelung der Kassen klären; (5) politisches Monitoring: mögliche Verlängerung der Frist Ende
-  2026 wegen Versorgungslücken-Risiko bei Beatmungspatienten. Verwandte Pflichten im Atlas: AKI-Personalqualifikation, Potenzialerhebung
-  Beatmungsentwöhnung, Versorgungskonzept § 132l, Pflege-WG-Sonderregeln.'
+  — vertragliche Rückforderungsregelung der Kassen klären; (5) politisches Monitoring: mögliche Verlängerung
+  der Frist Ende 2026 wegen Versorgungslücken-Risiko bei Beatmungspatienten. Verwandte Pflichten im Atlas:
+  AKI-Personalqualifikation, Potenzialerhebung Beatmungsentwöhnung, Versorgungskonzept § 132l, Pflege-WG-Sonderregeln.'
 inferenz:
 - wenn:
     branche:
@@ -92,9 +111,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Pflegedienst erbringt außerklinische Intensivpflege (AKI) als SGB-V-häusliche-Krankenpflege. Damit greifen
-      die AKI-RL-Übergangsbestimmungen für Bestandsfälle: bis 30.10.2024 AKI-konforme Erstverordnung, längstens bis Ende 2026
-      Auslauf bisheriger Versorgungen. Ohne Stichtag-Tracking droht Verlust der Abrechnungsgrundlage.'
+    begruendung: 'Pflegedienst erbringt außerklinische Intensivpflege (AKI) als SGB-V-häusliche-Krankenpflege.
+      Damit greifen die AKI-RL-Übergangsbestimmungen für Bestandsfälle: bis 30.10.2024 AKI-konforme Erstverordnung,
+      längstens bis Ende 2026 Auslauf bisheriger Versorgungen. Ohne Stichtag-Tracking droht Verlust der
+      Abrechnungsgrundlage.'
     next_steps:
     - Bestandsfall-Liste aller AKI-Patient:innen anlegen mit individuellem Stichtag
     - AKI-konforme Verordnung durch qualifizierten Arzt einholen (inkl. Potenzialerhebung Beatmungsentwöhnung)
@@ -112,9 +132,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Branche Intensivpflege/Pflege-WG ist gegeben, aber SGB-V-häusliche-Krankenpflege wird laut Profil nicht abgerechnet.
-      AKI-Versorgung ohne SGB-V-HKP-Abrechnung ist atypisch — entweder Profil-Lücke (Leistung nachtragen) oder reine Privatzahler-AKI
-      (dann gelten andere Vertragsgrundlagen). Vor Statusentscheidung klären.
+    begruendung: Branche Intensivpflege/Pflege-WG ist gegeben, aber SGB-V-häusliche-Krankenpflege wird
+      laut Profil nicht abgerechnet. AKI-Versorgung ohne SGB-V-HKP-Abrechnung ist atypisch — entweder
+      Profil-Lücke (Leistung nachtragen) oder reine Privatzahler-AKI (dann gelten andere Vertragsgrundlagen).
+      Vor Statusentscheidung klären.
     next_steps:
     - 'Profilfrage prüfen: Wird tatsächlich keine SGB-V-HKP abgerechnet?'
     - 'Falls reine Privat-AKI: separater Pflicht-Pfad ohne AKI-RL-Bindung prüfen'
@@ -127,9 +148,34 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflegedienst bietet weder ambulante Intensivpflege noch Pflege-WG nach § 38a an. Die AKI-RL und ihre Übergangsbestimmungen
-      adressieren ausschließlich außerklinische Intensivpflege-Settings. Damit entfällt die Rezertifizierungs-/Stichtag-Pflicht.
+    begruendung: Pflegedienst bietet weder ambulante Intensivpflege noch Pflege-WG nach § 38a an. Die
+      AKI-RL und ihre Übergangsbestimmungen adressieren ausschließlich außerklinische Intensivpflege-Settings.
+      Damit entfällt die Rezertifizierungs-/Stichtag-Pflicht.
     next_steps:
-    - 'Bei Aufnahme von AKI-Versorgung oder WG-§38a-Setting: Pflicht reaktivieren und sofort Erstverordnung sowie Personalqualifikation
-      prüfen'
+    - 'Bei Aufnahme von AKI-Versorgung oder WG-§38a-Setting: Pflicht reaktivieren und sofort Erstverordnung
+      sowie Personalqualifikation prüfen'
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'link: ''https://www.g-ba.de/richtlinien/113/'' -> ''https://www.g-ba.de/richtlinien/123/'' (Verzeichnis
+    113 ist falsch; AKI-RL liegt unter /richtlinien/123/)'
+  - 'titel/erste_faelligkeit/beschreibung: Stichtag ''30.10.2024 Erstverordnung nach AKI-RL'' ist frei
+    erfunden — eine solche Erstverordnungs-Frist existiert nicht. Zu korrigieren auf die tatsaechliche
+    Fakte'
+  - 'titel/beschreibung/erste_faelligkeit: ''Auslauf Bestandsversorgungen laengstens Ende 2026'' ist frei
+    erfunden. Keine Frist Ende 2026. Die Ausnahme zur Potenzialerhebung wurde mit Beschluss 05.12.2024
+    (i'
+  - 'titel: ''...bis Stichtag (30.10.2024 bzw. Ende 2026)'' -> Stichtage korrigieren auf: Ende 2024 (urspruengliche
+    Ausnahme) -> 30.06.2025 (verlaengert) -> ab 01.07.2025 dauerhafte Ausnahmeregelung; Bestand'
+  - 'beschreibung: Bestandsfall-Definition praezisieren: Versicherte, die bereits vor dem 31.10.2023 (bzw.
+    bis einschl. 30.06.2025) AKI erhielten, benoetigen keine regelmaessige Potenzialerhebung, wenn dau'
+  - 'quelle.gesetz/paragraph: Tragende §-Norm ist § 37c SGB V (Abs. 1: Verordnungsanspruch durch besonders
+    qualifizierte/n Vertragsarzt/-aerztin + G-BA-Auftrag zur AKI-RL). § 132l SGB V ist die Grundlage f'

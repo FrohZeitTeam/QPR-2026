@@ -7,8 +7,6 @@ tags:
 - sgb-xi
 - gruendung
 - stammdaten
-readiness_qb_refs:
-- 1.1.3
 quelle:
   gesetz: Sozialgesetzbuch Fünftes Buch (SGB V)
   paragraph: § 293
@@ -49,7 +47,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: entwurf
 historie:
 - datum: 2026-05-31
   aenderung: initial erfasst

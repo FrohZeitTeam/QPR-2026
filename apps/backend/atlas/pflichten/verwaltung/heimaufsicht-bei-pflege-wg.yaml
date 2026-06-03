@@ -11,13 +11,15 @@ tags:
 - einrichtungsstatus
 - doppelaufsicht
 quelle:
-  gesetz: Landes-Wohn- und Teilhabegesetze (WTPG BW, PfleWoqG BY, WTG NRW, HGBP HE, NuWG NI, LWTG RP u. a. — bundesweit 16
-    Landesgesetze nach Föderalismusreform 2006)
-  paragraph: landesvariant — z. B. WTPG BW § 13 (Anzeige) / § 17 (Prüfung); PfleWoqG BY Art. 11 (Anzeige) / Art. 17 (Prüfung);
-    WTG NRW § 14 (Anzeige) / § 23 (Prüfung)
+  gesetz: Landes-Wohn- und Teilhabegesetze (WTPG BW, PfleWoqG BY, WTG NRW, HGBP HE, NuWG NI, LWTG RP u.
+    a. — bundesweit 16 Landesgesetze nach Föderalismusreform 2006)
+  paragraph: landesvariant — z. B. WTPG BW § 13 (Anzeige) / § 17 (Prüfung); PfleWoqG BY Art. 11 (Anzeige)
+    / Art. 17 (Prüfung); WTG NRW § 14 (Anzeige) / § 23 (Prüfung)
   link: https://www.landesrecht-bw.de/jportal/?quelle=jlink&query=WoTPG+BW&psml=bsbawueprod.psml
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: WTPG BW als Leitquelle; andere Länder analog — Mapping siehe recherche_notiz
+  fassung: WTPG BW i.d.F. gültig ab 29.07.2023 (Ausfertigung 20.05.2014); PfleWoqG BY i.d.F. der Novelle
+    2023 (GVBl. 2023 S. 431; A
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,18 +34,19 @@ geltungsbereich:
   - entlastungsleistungen-§45b
 pflicht:
   art: meldung
-  beschreibung: 'Wer als ambulanter Pflegedienst eine Pflege-WG versorgt und dabei in eine Trägerrolle rutscht (eigener Vermietungs-
-    bzw. Pflegevertrag, gekoppelte Verträge, 24/7-Präsenz, keine echte Wahlfreiheit der Bewohner), gilt nach dem jeweiligen
-    Landes-WTG als Träger einer „Einrichtung mit umfassendem Leistungsangebot" bzw. einer „anbieterverantworteten Wohngemeinschaft".
-    Folge: vor Betriebsaufnahme muss die WG bei der zuständigen Heimaufsicht (Landratsamt / Kommunale Behörde) angezeigt werden,
-    und der Pflegedienst muss Begehungen, Bewohnerbefragungen und Dokumenten-Einsicht dulden — zusätzlich zu jeder MD-Qualitätsprüfung
+  beschreibung: 'Wer als ambulanter Pflegedienst eine Pflege-WG versorgt und dabei in eine Trägerrolle
+    rutscht (eigener Vermietungs- bzw. Pflegevertrag, gekoppelte Verträge, 24/7-Präsenz, keine echte Wahlfreiheit
+    der Bewohner), gilt nach dem jeweiligen Landes-WTG als Träger einer „Einrichtung mit umfassendem Leistungsangebot"
+    bzw. einer „anbieterverantworteten Wohngemeinschaft". Folge: vor Betriebsaufnahme muss die WG bei
+    der zuständigen Heimaufsicht (Landratsamt / Kommunale Behörde) angezeigt werden, und der Pflegedienst
+    muss Begehungen, Bewohnerbefragungen und Dokumenten-Einsicht dulden — zusätzlich zu jeder MD-Qualitätsprüfung
     nach SGB XI § 114.'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: jaehrlich
-  erste_faelligkeit: vor Aufnahme der WG-Versorgung — landestypisch 3 Monate vor Betriebsbeginn anzuzeigen; Regelprüfung danach
-    mindestens einmal jährlich, regelmäßig unangemeldet
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung — landestypisch 3 Monate vor Betriebsbeginn anzuzeigen;
+    Regelprüfung danach mindestens einmal jährlich, regelmäßig unangemeldet
   nachweis:
     typ: anzeige-an-heimaufsicht-plus-pruefberichte-der-behoerde
     format: pdf
@@ -52,8 +55,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: landesvariant — z. B. WTPG BW § 28; PfleWoqG BY Art. 25; WTG NRW § 33 (jeweils Bußgeldrahmen bis 25.000
-    € als üblicher Höchstrahmen, landesabhängig)
+  rechtsgrundlage: landesvariant — z. B. WTPG BW § 28; PfleWoqG BY Art. 25; WTG NRW § 33 (jeweils Bußgeldrahmen
+    bis 25.000 € als üblicher Höchstrahmen, landesabhängig)
   weitere_folgen:
   - betriebsuntersagung
   - entzug-betriebserlaubnis
@@ -68,25 +71,37 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Sammel-Pflicht über alle 16 Landes-WTG, eine YAML statt 16 Länder-Spezifika (Begründung im
-    Notebook)
+  aenderung: initial erfasst — Sammel-Pflicht über alle 16 Landes-WTG, eine YAML statt 16 Länder-Spezifika
+    (Begründung im Notebook)
   bearbeiter: claude-opus-4-7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  KRITISCHE ACHSE: Heimrecht ist seit Föderalismusreform 2006 reines Landesrecht; jedes Bundesland hat ein eigenes Gesetz
-  mit teils stark abweichenden Schwellenwerten zur Abgrenzung selbstverantwortet vs. anbieterverantwortet. Empfehlung: diese
-  Sammel-YAML später in 16 landes-spezifische YAMLs aufteilen (heimaufsicht-bei-pflege-wg-bw, -by, -nw etc.) — für Atlas-Reife
-  freigegeben unverzichtbar. Mapping-Hinweise: WTPG BW §§ 4–6 (Begriff), § 13 (Anzeige), § 17 (Prüfung), § 28 (OWiG bis 25.000
-  €). PfleWoqG BY Art. 2 Abs. 3 (Begriff), Art. 11 (Anzeige), Art. 17 (Prüfung), Art. 25 (OWiG bis 25.000 €). WTG NRW §§ 24
-  ff. (WG-spezifisch), § 14 (Anzeige), § 23 (Prüfung), § 33 (OWiG). Frequenz `jaehrlich` aus WTPG BW § 17 Abs. 1 abgeleitet
-  — manche Länder (z. B. NRW) prüfen anbieterverantwortete WGs reduziert/anlassbezogen, daher im Review prüfen. Bußgeld 25.000
-  € ist der häufigste Höchstrahmen, aber landesabhängig — wenn nicht für alle Länder haltbar, im Review auf null setzen oder
-  min/max-Range im Notebook ergänzen. WICHTIG für Inhaber: doppelte Aufsicht (MD nach SGB XI + Heimaufsicht nach Landes-WTG)
-  — beide unabhängig, beide bußgeldbewehrt. Folgepflicht-Vorschlag: eigene Selbstcheck-Pflicht `pflege-wg-einrichtungsstatus-pruefung`
-  für die Abgrenzungsfrage „kippt meine WG ins Heimrecht?".'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: WTPG BW Anzeige § 13
+  -> § 14 (Anzeigepflicht der ambulant betreuten und der vollständig selbstverantworteten Wohngemeinschaft).
+  FIX: quelle.paragraph: WTPG BW Prüfung § 17 -> § 18 (Überprüfung der Qualität in ambulant betreuten
+  Wohngemeinschaften); § 17 regelt stationäre Einrichtung FIX: quelle.paragraph: PfleWoqG BY Anzeige Art.
+  11 -> Art. 21 (Anzeige ambulant betreute WG, spätestens 3 Monate vor Gründung). OFFEN: WTG NRW § 42:
+  exakter Höchstbetrag der Geldbuße aus Primärquelle nicht abrufbar (recht.nrw-Volltext lieferte in den
+  Snap OFFEN: Prüf-/Begehungsfrequenz für anbieterverantwortete WGs ist landesabhängig (BW § 18 vs. NRW
+  reduzierte Prüfung anbieterver || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
+  verifizieren vor Atlas-Reife review. KRITISCHE ACHSE: Heimrecht ist seit Föderalismusreform 2006 reines
+  Landesrecht; jedes Bundesland hat ein eigenes Gesetz mit teils stark abweichenden Schwellenwerten zur
+  Abgrenzung selbstverantwortet vs. anbieterverantwortet. Empfehlung: diese Sammel-YAML später in 16 landes-spezifische
+  YAMLs aufteilen (heimaufsicht-bei-pflege-wg-bw, -by, -nw etc.) — für Atlas-Reife freigegeben unverzichtbar.
+  Mapping-Hinweise: WTPG BW §§ 4–6 (Begriff), § 13 (Anzeige), § 17 (Prüfung), § 28 (OWiG bis 25.000 €).
+  PfleWoqG BY Art. 2 Abs. 3 (Begriff), Art. 11 (Anzeige), Art. 17 (Prüfung), Art. 25 (OWiG bis 25.000
+  €). WTG NRW §§ 24 ff. (WG-spezifisch), § 14 (Anzeige), § 23 (Prüfung), § 33 (OWiG). Frequenz `jaehrlich`
+  aus WTPG BW § 17 Abs. 1 abgeleitet — manche Länder (z. B. NRW) prüfen anbieterverantwortete WGs reduziert/anlassbezogen,
+  daher im Review prüfen. Bußgeld 25.000 € ist der häufigste Höchstrahmen, aber landesabhängig — wenn
+  nicht für alle Länder haltbar, im Review auf null setzen oder min/max-Range im Notebook ergänzen. WICHTIG
+  für Inhaber: doppelte Aufsicht (MD nach SGB XI + Heimaufsicht nach Landes-WTG)'
 inferenz:
 - wenn:
     branche:
@@ -94,15 +109,16 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald der Dienst eine Pflege-WG nach §38a SGB XI versorgt, besteht das konkrete Risiko, dass die WG nach
-      Landes-WTG als anbieterverantwortet eingestuft wird. In dem Fall ist eine Anzeige bei der Heimaufsicht vor Betriebsaufnahme
-      zwingend (bundesweit alle 16 Landes-WTG), unabhängig von Bundesland oder Größe — Bußgeld bis 25.000 EUR. Mindestens
-      muss aktiv geprüft und ggf. angezeigt werden.
+    begruendung: Sobald der Dienst eine Pflege-WG nach §38a SGB XI versorgt, besteht das konkrete Risiko,
+      dass die WG nach Landes-WTG als anbieterverantwortet eingestuft wird. In dem Fall ist eine Anzeige
+      bei der Heimaufsicht vor Betriebsaufnahme zwingend (bundesweit alle 16 Landes-WTG), unabhängig von
+      Bundesland oder Größe — Bußgeld bis 25.000 EUR. Mindestens muss aktiv geprüft und ggf. angezeigt
+      werden.
     next_steps:
     - 'Pflege-WG-Konstellation prüfen: eigene Mietverträge/Träger-Rolle/24-7-Präsenz → kippt in anbieterverantwortet?'
     - Zuständige Heimaufsicht im Bundesland identifizieren (Landratsamt/Kommune)
-    - Anzeige nach Landes-WTG (z.B. WTPG BW §13, PfleWoqG BY Art.11, WTG NRW §14) vorbereiten — Frist i.d.R. 3 Monate vor
-      Betriebsaufnahme
+    - Anzeige nach Landes-WTG (z.B. WTPG BW §13, PfleWoqG BY Art.11, WTG NRW §14) vorbereiten — Frist
+      i.d.R. 3 Monate vor Betriebsaufnahme
     - Folgepflicht pflege-wg-einrichtungsstatus-pruefung als Selbstcheck etablieren
     review_in_monaten: 12
 - wenn:
@@ -114,10 +130,10 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Beim Betreuten Wohnen mit SGB-XI-Leistung besteht je nach Vertragsgestaltung (gekoppelte Verträge, Wahlfreiheit,
-      Service-Pauschalen) das Risiko, dass das Setting nach Landes-WTG als Einrichtung mit umfassendem Leistungsangebot oder
-      anbieterverantwortete Wohnform eingestuft wird. Eine Einzelfallprüfung ist erforderlich, weil die Schwellenwerte stark
-      landesabhängig sind.
+    begruendung: Beim Betreuten Wohnen mit SGB-XI-Leistung besteht je nach Vertragsgestaltung (gekoppelte
+      Verträge, Wahlfreiheit, Service-Pauschalen) das Risiko, dass das Setting nach Landes-WTG als Einrichtung
+      mit umfassendem Leistungsangebot oder anbieterverantwortete Wohnform eingestuft wird. Eine Einzelfallprüfung
+      ist erforderlich, weil die Schwellenwerte stark landesabhängig sind.
     next_steps:
     - 'Vertragskonstellation prüfen: Sind Miet- und Pflegevertrag entkoppelt? Echte Wahlfreiheit?'
     - Landes-WTG des Standorts heranziehen (Schwellenwerte variieren)
@@ -130,9 +146,29 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne Versorgung einer Pflege-WG nach §38a SGB XI und ohne Betreutes-Wohnen-Setting greift das Landes-Heimrecht
-      für den ambulanten Pflegedienst nicht — die Pflicht zur Anzeige bei der Heimaufsicht entfällt. Die regulären MD-Qualitätsprüfungen
-      nach SGB XI §114 bleiben davon unberührt.
+    begruendung: Ohne Versorgung einer Pflege-WG nach §38a SGB XI und ohne Betreutes-Wohnen-Setting greift
+      das Landes-Heimrecht für den ambulanten Pflegedienst nicht — die Pflicht zur Anzeige bei der Heimaufsicht
+      entfällt. Die regulären MD-Qualitätsprüfungen nach SGB XI §114 bleiben davon unberührt.
     next_steps:
     - Anlassbezogen prüfen, falls der Dienst künftig WG- oder Betreutes-Wohnen-Versorgung aufnimmt
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: WTPG BW Anzeige § 13 -> § 14 (Anzeigepflicht der ambulant betreuten und der vollständig
+    selbstverantworteten Wohngemeinschaft).'
+  - 'quelle.paragraph: WTPG BW Prüfung § 17 -> § 18 (Überprüfung der Qualität in ambulant betreuten Wohngemeinschaften);
+    § 17 regelt stationäre Einrichtungen, nicht WG.'
+  - 'quelle.paragraph: PfleWoqG BY Anzeige Art. 11 -> Art. 21 (Anzeige ambulant betreute WG, spätestens
+    3 Monate vor Gründung).'
+  - 'quelle.paragraph: PfleWoqG BY Prüfung Art. 17 -> Art. 11 (wiederkehrende/anlassbezogene Prüfung).'
+  - 'quelle.paragraph: WTG NRW Anzeige § 14 -> § 9 (Anzeigepflichten); anbieterverantwortete WG-Anforderungen
+    in § 26.'
+  - 'quelle.paragraph: WTG NRW Prüfung § 23 -> §§ 14-15 (Durchführung/Mittel der behördlichen Qualitätssicherung).'

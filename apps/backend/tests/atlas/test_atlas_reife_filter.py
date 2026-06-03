@@ -129,9 +129,12 @@ class TestReifeStats:
             ("p2", "entwurf"),
             ("p3", "review"),
             ("p4", "freigegeben"),
+            ("p5", "ueberarbeitung"),
         ])
         stats = repo.reife_stats()
-        assert stats == {"entwurf": 2, "review": 1, "freigegeben": 1, "gesamt": 4}
+        assert stats == {
+            "entwurf": 2, "review": 1, "freigegeben": 1, "ueberarbeitung": 1, "gesamt": 5,
+        }
 
     def test_stats_ignorieren_aliase(self):
         repo = _make_repo([("master", "review")])
@@ -182,5 +185,8 @@ class TestRealAtlasReifeBootstrap:
     def test_reife_stats_summieren_zur_gesamtzahl(self):
         repo = load_atlas(strict=False)
         s = repo.reife_stats()
-        assert s["entwurf"] + s["review"] + s["freigegeben"] == s["gesamt"]
+        assert (
+            s["entwurf"] + s["review"] + s["freigegeben"] + s["ueberarbeitung"]
+            == s["gesamt"]
+        )
         assert s["review"] >= 20, f"Erwartet >=20 P0-Pflichten auf review, gefunden {s['review']}"

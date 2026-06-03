@@ -11,9 +11,11 @@ quelle:
   gesetz: Arbeitsschutzgesetz (ArbSchG) i.V.m. BAG-Beschluss 1 ABR 22/21
   paragraph: '§ 3 Abs. 2 Nr. 1 ArbSchG (Sekundäranker: § 16 ArbZG)'
   link: https://www.gesetze-im-internet.de/arbschg/__3.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: ArbSchG § 3 Abs. 2 Nr. 1 (Organisationspflicht); BAG, Beschluss vom 13.09.2022 - 1 ABR 22/21, Rn.
-    26 ff. (Auslegung)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: ArbSchG § 3 Abs. 2 Nr. 1 (Organisationspflicht); BAG, Beschluss vom 13.09.2022
+    - 1 ABR 22/21, Rn. 26 ff. (Auslegung)
+  fassung: ArbSchG i.d.F. der Bekanntmachung; § 3 unverändert (Stand 06/2026). ArbZG-Novelle (§ 16 Abs.
+    2 n.F. zur elektronischen V
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,12 +33,13 @@ geltungsbereich:
     min_beschaeftigte: 1
 pflicht:
   art: dokumentation
-  beschreibung: Der Pflegedienst muss Beginn, Ende und Dauer der täglichen Arbeitszeit jeder/jedes Beschäftigten objektiv,
-    verlässlich und zugänglich erfassen — laufend, nicht nur bei Überstunden. Form (Papier oder elektronisch) ist offen, solange
-    die Daten nicht nachträglich unbemerkt änderbar sind. Die Erfassung kann an die Beschäftigten delegiert werden (Selbsterfassung),
-    die Verantwortung für ein funktionierendes System bleibt jedoch beim Arbeitgeber. Diese Pflicht gilt nach BAG-Beschluss
-    vom 13.09.2022 bereits jetzt unmittelbar aus § 3 Abs. 2 Nr. 1 ArbSchG, unabhängig davon, ob die geplante ArbZG-Novelle
-    (§ 16 Abs. 2 n.F.) in Kraft ist.
+  beschreibung: Der Pflegedienst muss Beginn, Ende und Dauer der täglichen Arbeitszeit jeder/jedes Beschäftigten
+    objektiv, verlässlich und zugänglich erfassen — laufend, nicht nur bei Überstunden. Form (Papier oder
+    elektronisch) ist offen, solange die Daten nicht nachträglich unbemerkt änderbar sind. Die Erfassung
+    kann an die Beschäftigten delegiert werden (Selbsterfassung), die Verantwortung für ein funktionierendes
+    System bleibt jedoch beim Arbeitgeber. Diese Pflicht gilt nach BAG-Beschluss vom 13.09.2022 bereits
+    jetzt unmittelbar aus § 3 Abs. 2 Nr. 1 ArbSchG, unabhängig davon, ob die geplante ArbZG-Novelle (§
+    16 Abs. 2 n.F.) in Kraft ist.
   verantwortlich:
   - inhaber
   - pdl
@@ -50,8 +53,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 22 Abs. 1 Nr. 9 ArbZG (bis 30.000 EUR, betrifft enge ArbZG-§-16-Aufzeichnung) und § 25 ArbSchG (bis 25.000
-    EUR, nur bei Missachtung vollziehbarer Anordnung der Arbeitsschutzbehörde)
+  rechtsgrundlage: § 22 Abs. 1 Nr. 9 ArbZG (bis 30.000 EUR, betrifft enge ArbZG-§-16-Aufzeichnung) und
+    § 25 ArbSchG (bis 25.000 EUR, nur bei Missachtung vollziehbarer Anordnung der Arbeitsschutzbehörde)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -64,21 +67,62 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Recherche ohne Live-Web-Tools, Wave: lebenszyklus)'
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
 - datum: '2026-05-31'
-  aenderung: als Alias von 'arbschg-arbeitszeit-dokumentation' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  aenderung: als Alias von 'arbschg-arbeitszeit-dokumentation' markiert (Dedup-Pass nach ADR 0002/0003,
+    dedup-aktionsplan)
   bearbeiter: lucas+claude (dedup-auto-apply)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Primärer Rechtsanker ist ArbSchG § 3 Abs. 2 Nr. 1 i.V.m. BAG 1 ABR 22/21 vom 13.09.2022 (CCOO-Anknüpfung EuGH C-55/18).
-  ArbZG § 16 in aktueller Fassung deckt nur Überstunden-/Sonntagsaufzeichnung — geplante Novelle (§ 16 Abs. 2 ArbZG n.F.,
-  Referentenentwurf BMAS 04/2023) würde Vollerfassung kodifizieren; Inkrafttreten vor Atlas-Reife prüfen. Sanktionsfeld konservativ
-  befüllt: direkte Bußgeldnorm für „keine Vollerfassung" fehlt; § 22 ArbZG greift nur für die enge ArbZG-§-16-Pflicht, § 25
-  ArbSchG nur nach behördlicher Anordnung. Aufbewahrungsfrist 2 Jahre analog ArbZG/MiLoG (offene Frage). Form Papier ODER
-  elektronisch zulässig — format=digital-signiert ist Produkt-Empfehlung, nicht gesetzliche Vorgabe.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: ''§ 25 ArbSchG
+  (bis 25.000 EUR ...)'' KORRIGIEREN auf ''§ 25 ArbSchG (bis 30.000 EUR)''. § 25 Abs. 2 i.V.m. Abs. 1
+  Nr. 2 Buchst. FIX: sanktion.geldbusse_bis_eur: 30000 bleibt korrekt — beide einschlägigen Normen (§
+  22 Abs. 2 ArbZG und § 25 Abs. 2 ArbSchG) kappen bei 30.000 EUR; die i FIX: sanktion.rechtsgrundlage
+  / recherche_notiz: Präzisierung empfohlen — § 25 ArbSchG enthält KEINEN direkten Bußgeldtatbestand für
+  Verstöße gegen § 3 Arb OFFEN: Aufbewahrungsfrist (nachweis.aufbewahrung_jahre: 2): Für § 16 Abs. 2 ArbZG
+  gilt eine 2-Jahres-Frist; eine eigenständige  OFFEN: Exakte BAG-Randnummer (Rn. 26 ff.) nicht ziffergenau
+  gegen den Entscheidungsvolltext verifiziert (nur Pressemitteilung/S || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Primärer Rechtsanker ist
+  ArbSchG § 3 Abs. 2 Nr. 1 i.V.m. BAG 1 ABR 22/21 vom 13.09.2022 (CCOO-Anknüpfung EuGH C-55/18). ArbZG
+  § 16 in aktueller Fassung deckt nur Überstunden-/Sonntagsaufzeichnung — geplante Novelle (§ 16 Abs.
+  2 ArbZG n.F., Referentenentwurf BMAS 04/2023) würde Vollerfassung kodifizieren; Inkrafttreten vor Atlas-Reife
+  prüfen. Sanktionsfeld konservativ befüllt: direkte Bußgeldnorm für „keine Vollerfassung" fehlt; § 22
+  ArbZG greift nur für die enge ArbZG-§-16-Pflicht, § 25 ArbSchG nur nach behördlicher Anordnung. Aufbewahrungsfrist
+  2 Jahre analog ArbZG/MiLoG (offene Frage). Form Papier ODER elektronisch zulässig — format=digital-signiert
+  ist Produkt-Empfehlung, nicht gesetzliche Vorgabe.'
 alias_of: arbschg-arbeitszeit-dokumentation
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage: ''§ 25 ArbSchG (bis 25.000 EUR ...)'' KORRIGIEREN auf ''§ 25 ArbSchG (bis
+    30.000 EUR)''. § 25 Abs. 2 i.V.m. Abs. 1 Nr. 2 Buchst. a ArbSchG nennt wörtlich ''dreißigtausend Euro''
+    — '
+  - 'sanktion.geldbusse_bis_eur: 30000 bleibt korrekt — beide einschlägigen Normen (§ 22 Abs. 2 ArbZG
+    und § 25 Abs. 2 ArbSchG) kappen bei 30.000 EUR; die im Freitext genannten 25.000 EUR widersprachen
+    dem '
+  - 'sanktion.rechtsgrundlage / recherche_notiz: Präzisierung empfohlen — § 25 ArbSchG enthält KEINEN
+    direkten Bußgeldtatbestand für Verstöße gegen § 3 ArbSchG (Grundpflichten). Sanktioniert werden nur
+    (a)'
+  - 'quelle.fundstelle_in_quelle: BAG-Randnummer ''Rn. 26 ff.'' ist plausibel, konnte über die Live-Quellen
+    nicht ziffergenau gegengeprüft werden — als ''Rn. 26 ff. (laut Volltext)'' kennzeichnen oder gegen
+    de'
+  - 'quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikationsdatum).'
+  - 'recherche_notiz / Sekundäranker: Klarstellen, dass § 16 ArbZG in aktueller Fassung (Abs. 2) bereits
+    eine Aufzeichnungspflicht enthält, diese aber auf über die werktägliche Arbeitszeit hinausgehende
+    Ar'

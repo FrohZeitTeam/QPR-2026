@@ -1,0 +1,67 @@
+id: mdqpr-sgb-xi-120-pflegevertrag-bei-haeuslicher-pflege-gesonderte-b
+titel: 'Pflegevertrag bei häuslicher Pflege: gesonderte Beschreibung von Art, Inhalt und Umfang der vereinbarten
+  Leistungen'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: § 120 Abs. 3 Satz 1 SGB XI (i.V.m. § 120 Abs. 1 SGB XI als Begründung der Pflegevertrags-Verpflichtung)
+  link: https://www.gesetze-im-internet.de/sgb_11/__120.html
+  abgerufen: '2026-06-03'
+  fassung: SGB XI, geltende Fassung 2026 (gesetze-im-internet.de; § 120 Abs. 3 Satz 1 verbatim verifiziert
+    2026-06-03). Die Ergänzu
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: '§ 120 Abs. 1 SGB XI begründet dem Grunde nach die Verpflichtung des zugelassenen Pflegedienstes,
+    den Pflegebedürftigen nach Art und Schwere seiner Pflegebedürftigkeit entsprechend den in Anspruch
+    genommenen Leistungen der häuslichen Pflegehilfe (§ 36) zu versorgen (Pflegevertrag). Die Festlegung
+    von ''Art, Inhalt und Umfang der Leistungen'' steht NICHT in Abs. 1, sondern in § 120 Abs. 3 Satz
+    1 (Wortlaut verbatim verifiziert 2026-06-03 gegen gesetze-im-internet.de UND dejure.org): ''In dem
+    Pflegevertrag sind mindestens Art, Inhalt und Umfang der Leistungen einschließlich der dafür mit den
+    Kostenträgern nach § 89 vereinbarten Vergütungen für jede Leistung oder jeden Leistungskomplex einschließlich
+    ergänzender Unterstützungsleistungen bei der Nutzung von digitalen Pflegeanwendungen gesondert zu
+    beschreiben.'' (Operatives Verb = ''gesondert zu beschreiben'', NICHT ''aufzuführen'' — frühere Fassung
+    des Dossiers war hier falsch zitiert.) Das ''bedarfsgerecht/den individuellen Vereinbarungen entsprechend''
+    aus der QPR-Qualitätsaussage 2.1 ist dieser vereinbarte Auftrag — der QB2 wird laut Richtlinie nur
+    geprüft, wenn die Mobilitätsunterstützung Bestandteil der Vereinbarung ist.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.1.2
+  - qb2.5.1
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Pflegevertrag mit konkret benannten, gesondert beschriebenen Mobilitäts-/Fortbewegungsleistungen
+  (Art, Inhalt, Umfang) ODER dokumentierte Vereinbarung im Pflegeprozess; Maßnahmenplanung muss zum vereinbarten
+  Auftrag passen. HINWEIS: § 120 schreibt für den Pflegevertrag selbst KEINE Schriftform vor — ''in der
+  Regel schriftlich'' gilt nach Abs. 3 nur für die Kosten-Unterrichtung vor Vertragsschluss. N'

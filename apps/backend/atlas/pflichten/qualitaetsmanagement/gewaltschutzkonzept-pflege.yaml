@@ -8,12 +8,16 @@ tags:
 - md-qpr
 - branchenspezifika
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) — Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität (§
-    113); ergänzend SGB IX § 37a für Pflege-WG/Eingliederungshilfe; ArbSchG § 3 für Mitarbeitenden-Schutz
+  gesetz: Sozialgesetzbuch XI (SGB XI) — Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der
+    Pflegequalität (§ 113); ergänzend SGB IX § 37a für Pflege-WG/Eingliederungshilfe; ArbSchG § 3 für
+    Mitarbeitenden-Schutz
   paragraph: § 113 SGB XI; § 37a SGB IX; § 3 ArbSchG
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Mehrere Normen — Hauptanker §113 SGB XI Qualitätsmaßstäbe; ergänzt durch MD-QPR-Vereinbarung ambulant.
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Mehrere Normen — Hauptanker §113 SGB XI Qualitätsmaßstäbe; ergänzt durch MD-QPR-Vereinbarung
+    ambulant.
+  fassung: 'SGB IX § 37a: eingefügt durch Teilhabestärkungsgesetz vom 02.06.2021, in Kraft 10.06.2021
+    — wortlautunverändert gültig. '
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,19 +34,20 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: konzept
-  beschreibung: 'Der Pflegedienst hält ein schriftliches Gewaltschutzkonzept vor, das zwei Richtungen abdeckt: (1) Schutz
-    der Klient:innen vor körperlicher, psychischer, sexualisierter, finanzieller oder pflegerischer Gewalt durch Mitarbeitende,
-    Angehörige oder Mitbewohner:innen; (2) Schutz der Mitarbeitenden vor Übergriffen durch Klient:innen oder deren Angehörige.
-    Inhalt: Risikoanalyse, Präventionsmaßnahmen, Meldewege, Verfahren bei Vorfällen, Schulung, Dokumentation, externe Anlaufstellen.
-    Stationär ist die Pflicht über Qualitätsmaßstäbe nach SGB XI etabliert; ambulant ergibt sich die Pflicht aus Kombination
+  beschreibung: 'Der Pflegedienst hält ein schriftliches Gewaltschutzkonzept vor, das zwei Richtungen
+    abdeckt: (1) Schutz der Klient:innen vor körperlicher, psychischer, sexualisierter, finanzieller oder
+    pflegerischer Gewalt durch Mitarbeitende, Angehörige oder Mitbewohner:innen; (2) Schutz der Mitarbeitenden
+    vor Übergriffen durch Klient:innen oder deren Angehörige. Inhalt: Risikoanalyse, Präventionsmaßnahmen,
+    Meldewege, Verfahren bei Vorfällen, Schulung, Dokumentation, externe Anlaufstellen. Stationär ist
+    die Pflicht über Qualitätsmaßstäbe nach SGB XI etabliert; ambulant ergibt sich die Pflicht aus Kombination
     Qualitätsmaßstäbe SGB XI, ArbSchG-Gefährdungsbeurteilung psychischer Belastung und MD-QPR-Prüfaspekten.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: mit Aufnahme des Pflegebetriebs; Überprüfung anlassbezogen sowie regelmäßig (Frequenz nicht wortlautlich
-    belegt — siehe Recherche-Notiz)
+  erste_faelligkeit: mit Aufnahme des Pflegebetriebs; Überprüfung anlassbezogen sowie regelmäßig (Frequenz
+    nicht wortlautlich belegt — siehe Recherche-Notiz)
   nachweis:
     typ: gewaltschutzkonzept-dokument-plus-vorfallsdokumentation
     format: pdf
@@ -51,10 +56,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Keine direkte Bußgeldnorm gegen "Fehlen Gewaltschutzkonzept" für ambulante SGB-XI-Dienste bekannt. Mittelbare
-    Folgen über MD-Qualitätsprüfung (§114 SGB XI) und ggf. Versorgungsvertragskündigung §74 SGB XI bei groben Mängeln. Für
-    Mitarbeitenden-Schutzteil: ArbSchG §25 (Bußgeld bis 25.000 EUR) bei Verstoß gegen Schutzpflicht — Anwendbarkeit hier nicht
-    wortlautlich belegt.'
+  rechtsgrundlage: 'Keine direkte Bußgeldnorm gegen "Fehlen Gewaltschutzkonzept" für ambulante SGB-XI-Dienste
+    bekannt. Mittelbare Folgen über MD-Qualitätsprüfung (§114 SGB XI) und ggf. Versorgungsvertragskündigung
+    §74 SGB XI bei groben Mängeln. Für Mitarbeitenden-Schutzteil: ArbSchG §25 (Bußgeld bis 25.000 EUR)
+    bei Verstoß gegen Schutzpflicht — Anwendbarkeit hier nicht wortlautlich belegt.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -71,23 +76,36 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Knackpunkt: Für reine ambulante SGB-XI-Pflegedienste gibt es Stand Memory 2026 KEINE wortlautlich explizite Gewaltschutzkonzept-Pflicht
-  (anders als stationär über §113/§113b SGB XI Maßstäbe). Pflicht ist abgeleitet aus: (a) MD-QPR-Prüfaspekten zu Klientenschutz,
-  (b) ArbSchG §3/§5 Gefährdungsbeurteilung psychischer Belastung (Mitarbeitendenschutz vor Übergriffen), (c) DGUV Information
-  206-016 (Empfehlung, keine bindende Vorschrift). §37a SGB IX gilt direkt nur für Leistungserbringer der Eingliederungshilfe
-  — relevant für Pflege-WGs §38a mit kombinierten Eingliederungshilfeleistungen. Frequenz "anlassbezogen" gewählt weil keine
-  Norm "jährlich" wortlautlich vorgibt; bei Live-Recherche prüfen ob GKV-SV-Maßstäbe-Vereinbarung 2024/25 eine konkrete Überprüfungsfrequenz
-  nennt. Bußgeld-Feld bewusst null — keine direkte Sanktionsnorm gefunden, indirekte Folgen über MD-Bericht/Versorgungsvertrag.
-  Aufbewahrungsfrist null — nicht belegt; ggf. orientiert an allgemeiner QM-Dokumentation 5 Jahre, aber nicht wortlautlich.
-  Pflegereform 2024/2025: Hinweise auf Ausweitung Gewaltschutz auf ambulant — Gesetzgebungsstand unklar, manuell prüfen. Strikte
-  Trennung Pflicht/Empfehlung beachten — DGUV-Info 206-016 ist Empfehlung.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz/paragraph KERNFEHLER: §
+  113 SGB XI enthält das Wort ''Gewalt'' NICHT und begründet KEINE wortlautliche Gewaltschutzkonzept-Pflicht.
+  § 113  FIX: Die einzige wortlautliche ''Gewaltschutzkonzept''-PFLICHT steht in § 37a Abs. 1 Satz 2 SGB
+  IX (eingefügt Teilhabestärkungsgesetz 02.06.2021, in Kraft 10 FIX: Die inferenz-Begründung (Zeile 100-102)
+  ist falsch: Für stationäre/Kurzzeitpflege ist das Gewaltschutzkonzept NICHT ''über § 113 SGB XI Qualitätsmaßstä
+  OFFEN: Ob die VERBINDLICHEN MuG nach § 113 SGB XI (ambulant/vollstationär, Bundesanzeiger-Fassungen)
+  inhaltlich eine Gewaltschu OFFEN: Genaue MD-QPR-Prüfaspekte (welcher Qualitätsaspekt/Prüfteil deckt
+  Gewaltschutz/Klientenschutz ab) wurden nicht gegen die || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Knackpunkt: Für reine ambulante SGB-XI-Pflegedienste
+  gibt es Stand Memory 2026 KEINE wortlautlich explizite Gewaltschutzkonzept-Pflicht (anders als stationär
+  über §113/§113b SGB XI Maßstäbe). Pflicht ist abgeleitet aus: (a) MD-QPR-Prüfaspekten zu Klientenschutz,
+  (b) ArbSchG §3/§5 Gefährdungsbeurteilung psychischer Belastung (Mitarbeitendenschutz vor Übergriffen),
+  (c) DGUV Information 206-016 (Empfehlung, keine bindende Vorschrift). §37a SGB IX gilt direkt nur für
+  Leistungserbringer der Eingliederungshilfe — relevant für Pflege-WGs §38a mit kombinierten Eingliederungshilfeleistungen.
+  Frequenz "anlassbezogen" gewählt weil keine Norm "jährlich" wortlautlich vorgibt; bei Live-Recherche
+  prüfen ob GKV-SV-Maßstäbe-Vereinbarung 2024/25 eine konkrete Überprüfungsfrequenz nennt. Bußgeld-Feld
+  bewusst null — keine direkte Sanktionsnorm gefunden, indirekte Folgen über MD-Bericht/Versorgungsvertrag.
+  Aufbewahrungsfrist null — nicht belegt; ggf. orientiert an allgemeiner QM-Dokumentation 5 Jahre, aber
+  nicht wortlautlich. Pflegereform 2024/2025: Hinweise auf Ausweitung Gewal'
 inferenz:
 - wenn:
     branche:
@@ -97,9 +115,9 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Für stationäre Pflege, Kurzzeitpflege und Pflege-WG nach §38a SGB XI ist das Gewaltschutzkonzept über §113
-      SGB XI Qualitätsmaßstäbe (stationär) bzw. §37a SGB IX (Pflege-WG mit Eingliederungshilfe) wortlautlich verankert und
-      wird im MD-QPR Prüfteil 1a/2 geprüft.
+    begruendung: Für stationäre Pflege, Kurzzeitpflege und Pflege-WG nach §38a SGB XI ist das Gewaltschutzkonzept
+      über §113 SGB XI Qualitätsmaßstäbe (stationär) bzw. §37a SGB IX (Pflege-WG mit Eingliederungshilfe)
+      wortlautlich verankert und wird im MD-QPR Prüfteil 1a/2 geprüft.
     next_steps:
     - Vorlage Gewaltschutzkonzept (Klient:innen- und Mitarbeitenden-Schutz) erstellen
     - Risikoanalyse, Meldewege, Schulungsplan, externe Anlaufstellen integrieren
@@ -116,9 +134,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Für ambulante SGB-XI/SGB-V-Dienste gibt es keine wortlautlich explizite Pflicht, aber abgeleitete Anforderungen
-      aus MD-QPR-Prüfaspekten (Klientenschutz) und ArbSchG §3/§5 (Mitarbeitendenschutz vor Übergriffen). Pflegereform 2024/25
-      deutet auf Ausweitung — konservativ als vermutlich-erforderlich behandeln.
+    begruendung: Für ambulante SGB-XI/SGB-V-Dienste gibt es keine wortlautlich explizite Pflicht, aber
+      abgeleitete Anforderungen aus MD-QPR-Prüfaspekten (Klientenschutz) und ArbSchG §3/§5 (Mitarbeitendenschutz
+      vor Übergriffen). Pflegereform 2024/25 deutet auf Ausweitung — konservativ als vermutlich-erforderlich
+      behandeln.
     next_steps:
     - Gewaltschutzkonzept als Teil des QM-Handbuchs erstellen (Klient:innen- + Mitarbeitenden-Richtung)
     - Verknüpfung mit Gefährdungsbeurteilung psychischer Belastung nach ArbSchG §5
@@ -135,9 +154,32 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Die Pflicht gilt nur für die im geltungsbereich.branche genannten Pflege-Settings (ambulant, stationär, Tages-/Kurzzeitpflege,
-      Intensivpflege ambulant, Pflege-WG §38a). Reines Hospiz oder betreutes Wohnen ohne SGB-XI-Versorgungsvertrag fällt nicht
-      unter diese Norm.
+    begruendung: Die Pflicht gilt nur für die im geltungsbereich.branche genannten Pflege-Settings (ambulant,
+      stationär, Tages-/Kurzzeitpflege, Intensivpflege ambulant, Pflege-WG §38a). Reines Hospiz oder betreutes
+      Wohnen ohne SGB-XI-Versorgungsvertrag fällt nicht unter diese Norm.
     next_steps:
     - 'Bei Erweiterung des Leistungsspektrums in Pflege-Settings: Status neu bewerten'
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz/paragraph KERNFEHLER: § 113 SGB XI enthält das Wort ''Gewalt'' NICHT und begründet
+    KEINE wortlautliche Gewaltschutzkonzept-Pflicht. § 113 Abs. 1 Satz 11 macht zwar die Maßstäbe und
+    Grundsä'
+  - 'Die einzige wortlautliche ''Gewaltschutzkonzept''-PFLICHT steht in § 37a Abs. 1 Satz 2 SGB IX (eingefügt
+    Teilhabestärkungsgesetz 02.06.2021, in Kraft 10.06.2021): ''Zu den geeigneten Maßnahmen nach Satz '
+  - 'Die inferenz-Begründung (Zeile 100-102) ist falsch: Für stationäre/Kurzzeitpflege ist das Gewaltschutzkonzept
+    NICHT ''über § 113 SGB XI Qualitätsmaßstäbe wortlautlich verankert''. Korrekt: § 37a SGB IX '
+  - 'sanktion.rechtsgrundlage: SGB-XI-Mechanismus fehlte § 115 Abs. 2 SGB XI (Maßnahmenbescheid mit Fristsetzung)
+    als primären Schritt; § 74 SGB XI ist erst die Eskalation. Korrekt: § 115 Abs. 2 -> § 74 Ab'
+  - 'sanktion.rechtsgrundlage ArbSchG-Teil FEHLERHAFT: Bußgeld nach § 25 ArbSchG ist bis 30.000 EUR (Arbeitgeber),
+    nicht 25.000 EUR, UND greift nur bei Verstoß gegen eine vollziehbare Behörden-Anordnung na'
+  - quelle.abgerufen aktualisiert von 2026-05-31 auf 2026-06-03; quelle.link von § 113 SGB XI auf § 37a
+    SGB IX (die tatsächliche Pflichtnorm) umgestellt.

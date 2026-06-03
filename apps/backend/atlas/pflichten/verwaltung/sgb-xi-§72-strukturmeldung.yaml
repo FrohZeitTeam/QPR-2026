@@ -12,10 +12,12 @@ quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
   paragraph: § 72 i.V.m. § 71 SGB XI sowie Landesrahmenverträge nach § 75 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__72.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 72 Abs. 1 und Abs. 3 SGB XI (Versorgungsvertrag, Voraussetzungen) i.V.m. § 71 Abs. 3 SGB XI (verantwortliche
-    Pflegefachkraft als Zulassungsvoraussetzung). Konkrete Anzeigeform/-frist in den jeweiligen Landesrahmenverträgen nach
-    § 75 SGB XI.
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 72 Abs. 1 und Abs. 3 SGB XI (Versorgungsvertrag, Voraussetzungen) i.V.m. § 71
+    Abs. 3 SGB XI (verantwortliche Pflegefachkraft als Zulassungsvoraussetzung). Konkrete Anzeigeform/-frist
+    in den jeweiligen Landesrahmenverträgen nach § 75 SGB XI.
+  fassung: SGB XI in der ab 2025 geltenden Fassung (gesetze-im-internet.de, abgerufen 2026-06-03); § 72
+    mit Abs. 1-4 inkl. 1a, 3a-3
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,18 +32,19 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: meldung
-  beschreibung: 'Jede Änderung der für den Versorgungsvertrag wesentlichen Strukturmerkmale ist den Landesverbänden der Pflegekassen
-    unverzüglich schriftlich anzuzeigen. Dazu gehören insbesondere: Wechsel der verantwortlichen Pflegefachkraft (PDL) und
-    ihrer Stellvertretung (§ 71 Abs. 3 SGB XI — Zulassungsvoraussetzung), Adresse/Betriebsstätte, Trägerwechsel, Rechtsformwechsel,
-    wesentliche Änderung des Leistungsangebots. Wer den PDL-Wechsel verschweigt, betreibt formal eine Einrichtung ohne wirksamen
-    Versorgungsvertrag — mit Kündigungs- und Vergütungsrückforderungsrisiko. Konkrete Frist und Formular ergeben sich aus
-    dem für das Bundesland geltenden Landesrahmenvertrag nach § 75 SGB XI.'
+  beschreibung: 'Jede Änderung der für den Versorgungsvertrag wesentlichen Strukturmerkmale ist den Landesverbänden
+    der Pflegekassen unverzüglich schriftlich anzuzeigen. Dazu gehören insbesondere: Wechsel der verantwortlichen
+    Pflegefachkraft (PDL) und ihrer Stellvertretung (§ 71 Abs. 3 SGB XI — Zulassungsvoraussetzung), Adresse/Betriebsstätte,
+    Trägerwechsel, Rechtsformwechsel, wesentliche Änderung des Leistungsangebots. Wer den PDL-Wechsel
+    verschweigt, betreibt formal eine Einrichtung ohne wirksamen Versorgungsvertrag — mit Kündigungs-
+    und Vergütungsrückforderungsrisiko. Konkrete Frist und Formular ergeben sich aus dem für das Bundesland
+    geltenden Landesrahmenvertrag nach § 75 SGB XI.'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: anlassbezogen
-  erste_faelligkeit: unverzüglich (§ 121 BGB — ohne schuldhaftes Zögern) nach Eintritt bzw. Kenntnis der Strukturänderung;
-    konkrete Tagesfrist gemäß Landesrahmenvertrag
+  erste_faelligkeit: unverzüglich (§ 121 BGB — ohne schuldhaftes Zögern) nach Eintritt bzw. Kenntnis der
+    Strukturänderung; konkrete Tagesfrist gemäß Landesrahmenvertrag
   nachweis:
     typ: meldung-an-landesverband-pflegekassen
     format: pdf
@@ -50,8 +53,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Pflichtverletzung); ergänzend zivilrechtliche Vergütungsrückforderung
-    für Leistungen ohne wirksamen Versorgungsvertrag
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Pflichtverletzung); ergänzend zivilrechtliche
+    Vergütungsrückforderung für Leistungen ohne wirksamen Versorgungsvertrag
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -65,18 +68,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — § 72 SGB XI + Landesrahmenverträge, Schwerpunkt PDL- und Adresswechsel
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Wichtige offene Punkte: (1) Konkrete Frist und Formular pro Landesrahmenvertrag (§ 75 SGB XI) nachschlagen — variiert zwischen
-  Bundesländern. (2) Ob § 121 SGB XI eine direkte Bußgeld-Tatbestandsnummer für unterlassene Strukturmeldung enthält, ist
-  nicht eindeutig belegbar — daher Sanktion konservativ über § 74 SGB XI (Vertragskündigung) statt OWi geführt. (3) Parallele
-  Meldepflicht an Aufsichtsbehörde nach Landes-Heimrecht bzw. Landes-WTG ggf. eigene Pflicht-YAML. (4) Gewerberechtliche Adressmeldung
-  nach GewO § 14 läuft separat. (5) Bei Personalwechsel der PDL in der Praxis häufig vergessen — Risiko für ungewollten Versorgungsvertragsbruch.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: Die Strukturmelde-/Anzeigepflicht
+  ergibt sich NICHT unmittelbar aus dem Gesetzestext des § 72 SGB XI. § 72 regelt den Versorgungsver FIX:
+  quelle.paragraph / fundstelle_in_quelle: Verweis auf ''Landesrahmenverträge nach § 75 SGB XI'' als Quelle
+  der konkreten Anzeigeform/-frist ist UNZUTREFF FIX: sanktion.rechtsgrundlage: ''§ 74 SGB XI'' ohne Absatz
+  ist zu unscharf. Die Verletzung der vertraglichen Anzeigepflicht ist ein wichtiger Grund für die K OFFEN:
+  Die ''3 Werktage''-Frist für den PDL-/Vertretungswechsel ist typisch in Musterversorgungsverträgen (AOK/vdek),
+  variiert ab OFFEN: Genauer Wortlaut ''§ 74 Abs. 2 SGB XI als wichtiger Grund bei Anzeigepflichtverletzung''
+  stammt aus Sekundärquellen/Vertra || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
+  verifizieren vor Atlas-Reife review. Wichtige offene Punkte: (1) Konkrete Frist und Formular pro Landesrahmenvertrag
+  (§ 75 SGB XI) nachschlagen — variiert zwischen Bundesländern. (2) Ob § 121 SGB XI eine direkte Bußgeld-Tatbestandsnummer
+  für unterlassene Strukturmeldung enthält, ist nicht eindeutig belegbar — daher Sanktion konservativ
+  über § 74 SGB XI (Vertragskündigung) statt OWi geführt. (3) Parallele Meldepflicht an Aufsichtsbehörde
+  nach Landes-Heimrecht bzw. Landes-WTG ggf. eigene Pflicht-YAML. (4) Gewerberechtliche Adressmeldung
+  nach GewO § 14 läuft separat. (5) Bei Personalwechsel der PDL in der Praxis häufig vergessen — Risiko
+  für ungewollten Versorgungsvertragsbruch.'
 inferenz:
 - wenn:
     leistung:
@@ -91,15 +108,16 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Strukturmeldung nach § 72 SGB XI i.V.m. Landesrahmenverträgen ist anlassbezogen — wird ausgelöst durch konkretes
-      Ereignis (PDL-Wechsel, Adressänderung, Trägerwechsel, Rechtsformwechsel). Solange kein Ereignis eintritt, keine aktive
-      Pflicht; jedoch muss der Dienst die Pflicht kennen und Prozess vorhalten, da unverzügliche Meldung (§ 121 BGB) gefordert
-      ist und unterlassene Meldung zur Kündigung des Versorgungsvertrags (§ 74 SGB XI) und Vergütungsrückforderungen führen
-      kann.
+    begruendung: Strukturmeldung nach § 72 SGB XI i.V.m. Landesrahmenverträgen ist anlassbezogen — wird
+      ausgelöst durch konkretes Ereignis (PDL-Wechsel, Adressänderung, Trägerwechsel, Rechtsformwechsel).
+      Solange kein Ereignis eintritt, keine aktive Pflicht; jedoch muss der Dienst die Pflicht kennen
+      und Prozess vorhalten, da unverzügliche Meldung (§ 121 BGB) gefordert ist und unterlassene Meldung
+      zur Kündigung des Versorgungsvertrags (§ 74 SGB XI) und Vergütungsrückforderungen führen kann.
     next_steps:
     - SOP für Strukturmeldung definieren (wer meldet, an welchen Landesverband, in welcher Form)
     - Konkrete Frist und Formular aus Landesrahmenvertrag (§ 75 SGB XI) des jeweiligen Bundeslands einholen
-    - 'Bei jedem PDL-/Stellvertretungs-Wechsel, Adress-, Träger- oder Rechtsformwechsel: Meldung unverzüglich auslösen'
+    - 'Bei jedem PDL-/Stellvertretungs-Wechsel, Adress-, Träger- oder Rechtsformwechsel: Meldung unverzüglich
+      auslösen'
     review_in_monaten: 12
 - wenn:
     leistung:
@@ -107,8 +125,9 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht greift nur bei Versorgungsvertrag nach SGB XI. Wenn ausschließlich Privatzahler, SGB-V-Leistungen
-      ohne SGB-XI-Vertrag o.ä. abgerechnet werden, besteht keine Strukturmeldepflicht gegenüber Landesverbänden der Pflegekassen.
+    begruendung: Pflicht greift nur bei Versorgungsvertrag nach SGB XI. Wenn ausschließlich Privatzahler,
+      SGB-V-Leistungen ohne SGB-XI-Vertrag o.ä. abgerechnet werden, besteht keine Strukturmeldepflicht
+      gegenüber Landesverbänden der Pflegekassen.
     review_in_monaten: 24
 - wenn:
     leistung:
@@ -123,10 +142,32 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: SGB-XI-Leistung wird abgerechnet, aber Branche fällt nicht in den klassischen Geltungsbereich des Versorgungsvertrags
-      nach § 72 SGB XI (z.B. nur Hospiz, betreutes-wohnen, pflege-wg-§38a). Hier muss geprüft werden, ob ein eigener Versorgungsvertrag
-      besteht und entsprechende Strukturmeldepflichten greifen.
+    begruendung: SGB-XI-Leistung wird abgerechnet, aber Branche fällt nicht in den klassischen Geltungsbereich
+      des Versorgungsvertrags nach § 72 SGB XI (z.B. nur Hospiz, betreutes-wohnen, pflege-wg-§38a). Hier
+      muss geprüft werden, ob ein eigener Versorgungsvertrag besteht und entsprechende Strukturmeldepflichten
+      greifen.
     next_steps:
     - Vorliegen eines Versorgungsvertrags nach § 72 SGB XI prüfen
     - 'Falls ja: Strukturmeldepflicht als anlassbezogen behandeln'
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: Die Strukturmelde-/Anzeigepflicht ergibt sich NICHT unmittelbar aus dem Gesetzestext
+    des § 72 SGB XI. § 72 regelt den Versorgungsvertrag und seine Voraussetzungen; die EINZIGEN expli'
+  - 'quelle.paragraph / fundstelle_in_quelle: Verweis auf ''Landesrahmenverträge nach § 75 SGB XI'' als
+    Quelle der konkreten Anzeigeform/-frist ist UNZUTREFFEND. § 75 Abs. 2 SGB XI listet die Mindestinhalte '
+  - 'sanktion.rechtsgrundlage: ''§ 74 SGB XI'' ohne Absatz ist zu unscharf. Die Verletzung der vertraglichen
+    Anzeigepflicht ist ein wichtiger Grund für die KÜNDIGUNG nach § 74 Abs. 2 SGB XI (fristlose Kündig'
+  - 'pflicht.beschreibung/erste_faelligkeit: Die in den Musterversorgungsverträgen typische Frist für
+    den Wechsel der verantwortlichen Pflegefachkraft und ihrer Vertretung ist ''innerhalb von drei Werktagen'
+  - 'quelle.abgerufen: Datum auf 2026-06-03 aktualisieren (war 2026-05-31).'
+  - 'recherche_notiz Punkt (2): Bestätigt korrekt — § 121 SGB XI ist KEIN OWi-Tatbestand für unterlassene
+    Strukturmeldung; Führung der Sanktion über Vertragskündigung ist richtig, jedoch präzise § 74 Abs. '

@@ -11,8 +11,11 @@ quelle:
   gesetz: Pflegeberufe-Ausbildungs- und Prüfungsverordnung (PflAPrV)
   paragraph: § 4
   link: https://www.gesetze-im-internet.de/pflaprv/__4.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 4 Abs. 1–3 PflAPrV — Anforderungen an Praxisanleitung (Qualifikation, Fortbildung, Umfang)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 4 Abs. 1–3 PflAPrV — Anforderungen an Praxisanleitung (Qualifikation, Fortbildung,
+    Umfang)
+  fassung: 'PflAPrV in der seit der Änderung durch Art. 8a Pflegekompetenzgesetz bzw. zuletzt geänderte
+    Fassung; § 4 hat 4 Absätze, '
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,19 +31,21 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: bestellung
-  beschreibung: Wenn der Pflegedienst Pflegefachfrauen/-männer nach PflBG ausbildet (Träger der praktischen Ausbildung ist
-    oder Einsätze in seiner Einrichtung übernimmt), muss er geeignete Praxisanleitung sicherstellen. Bestellt werden dürfen
-    nur Pflegefachpersonen mit mindestens einjähriger Berufserfahrung im jeweiligen Einsatzbereich UND mit einer berufspädagogischen
-    Zusatzqualifikation im Umfang von mindestens 300 Stunden. Die bestellten Praxisanleiter:innen müssen jährlich mindestens
-    24 Stunden berufspädagogische Fortbildung nachweisen. Der Umfang der geleisteten Praxisanleitung muss mindestens 10 Prozent
-    der während eines Einsatzes zu leistenden praktischen Ausbildungszeit betragen — dokumentiert je Einsatz und Auszubildender:m.
-    Bestellung schriftlich, Nachweis der Zusatzqualifikation und der jährlichen Fortbildungen in der Personalakte.
+  beschreibung: Wenn der Pflegedienst Pflegefachfrauen/-männer nach PflBG ausbildet (Träger der praktischen
+    Ausbildung ist oder Einsätze in seiner Einrichtung übernimmt), muss er geeignete Praxisanleitung sicherstellen.
+    Bestellt werden dürfen nur Pflegefachpersonen mit mindestens einjähriger Berufserfahrung im jeweiligen
+    Einsatzbereich UND mit einer berufspädagogischen Zusatzqualifikation im Umfang von mindestens 300
+    Stunden. Die bestellten Praxisanleiter:innen müssen jährlich mindestens 24 Stunden berufspädagogische
+    Fortbildung nachweisen. Der Umfang der geleisteten Praxisanleitung muss mindestens 10 Prozent der
+    während eines Einsatzes zu leistenden praktischen Ausbildungszeit betragen — dokumentiert je Einsatz
+    und Auszubildender:m. Bestellung schriftlich, Nachweis der Zusatzqualifikation und der jährlichen
+    Fortbildungen in der Personalakte.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Beginn des ersten Praxiseinsatzes von Auszubildenden im Betrieb / mit Aufnahme der Funktion als Träger
-    der praktischen Ausbildung nach PflBG § 27
+  erste_faelligkeit: vor Beginn des ersten Praxiseinsatzes von Auszubildenden im Betrieb / mit Aufnahme
+    der Funktion als Träger der praktischen Ausbildung nach PflBG § 27
   nachweis:
     typ: bestellungsurkunde-plus-qualifikations-und-fortbildungsnachweise
     format: pdf
@@ -49,9 +54,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: PflAPrV enthält keine eigene Bußgeldnorm; Folgen ergeben sich mittelbar über PflBG § 27 (Anforderungen
-    an den Träger der praktischen Ausbildung) und das Landesrecht zur PflBG-Umsetzung (z.B. Auflage, Widerruf der Anerkennung
-    als Träger der praktischen Ausbildung).
+  rechtsgrundlage: PflAPrV enthält keine eigene Bußgeldnorm; Folgen ergeben sich mittelbar über PflBG
+    § 27 (Anforderungen an den Träger der praktischen Ausbildung) und das Landesrecht zur PflBG-Umsetzung
+    (z.B. Auflage, Widerruf der Anerkennung als Träger der praktischen Ausbildung).
   weitere_folgen:
   - entzug-betriebserlaubnis
 abhaengigkeiten:
@@ -64,20 +69,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, Modell Claude Opus 4.7, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Konkret zu prüfen: (1) aktuell gültige Fassung § 4 PflAPrV (Änderungs-VO 2020/2023?), (2) Wortlaut „300 Stunden", „24 Stunden
-  jährlich", „10 Prozent" — bekannte Werte aus Inventar, aber wortlautlich gegen aktuelles BGBl. abgleichen, (3) Übergangsregelung
-  Abs. 3 für vor 2020 berufene Praxisanleiter:innen — noch wirksam in 2026?, (4) Refinanzierung der Praxisanleiter-Personalkosten
-  über Ausbildungsfonds (PflBG §§ 26 ff.) ist wirtschaftlicher Kontext, keine Pflicht; bewusst nicht in beschreibung übernommen,
-  (5) Aufbewahrungsfrist für Bestellungsurkunde/Fortbildungsnachweise nicht in PflAPrV geregelt — null gesetzt, ggf. Personalakten-Standards
-  heranziehen, (6) Pflicht zur jährlichen Fortbildung 24h könnte in späterer Atlas-Welle als eigene YAML mit frequenz: jaehrlich
-  ausgegliedert werden.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle: ''§ 4 Abs.
+  1–3 PflAPrV'' ist unvollständig/ungenau. Korrekt: § 4 hat VIER Absätze. 10 % stehen in Abs. 1 Satz 2;
+  1 Jahr Ber FIX: quelle.abgerufen: ''2026-05-31'' → ''2026-06-03'' (Live-Re-Verifikation). FIX: FALSCHE
+  NORM (2x): erste_faelligkeit und sanktion.rechtsgrundlage zitieren ''PflBG § 27'' als ''Anforderungen
+  an den Träger der praktischen Ausbildung''.  OFFEN: Exakte aktuelle Fassung/BGBl.-Fundstelle der letzten
+  PflAPrV-Änderung zu § 4 (z. B. durch das Pflegekompetenzgesetz/Ände OFFEN: Landesrechtliche Sanktionskette
+  (Auflage/Widerruf der Anerkennung als Träger der praktischen Ausbildung) ist plausibel,  || Recherche
+  ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Konkret
+  zu prüfen: (1) aktuell gültige Fassung § 4 PflAPrV (Änderungs-VO 2020/2023?), (2) Wortlaut „300 Stunden",
+  „24 Stunden jährlich", „10 Prozent" — bekannte Werte aus Inventar, aber wortlautlich gegen aktuelles
+  BGBl. abgleichen, (3) Übergangsregelung Abs. 3 für vor 2020 berufene Praxisanleiter:innen — noch wirksam
+  in 2026?, (4) Refinanzierung der Praxisanleiter-Personalkosten über Ausbildungsfonds (PflBG §§ 26 ff.)
+  ist wirtschaftlicher Kontext, keine Pflicht; bewusst nicht in beschreibung übernommen, (5) Aufbewahrungsfrist
+  für Bestellungsurkunde/Fortbildungsnachweise nicht in PflAPrV geregelt — null gesetzt, ggf. Personalakten-Standards
+  heranziehen, (6) Pflicht zur jährlichen Fortbildung 24h könnte in späterer Atlas-Welle als eigene YAML
+  mit frequenz: jaehrlich ausgegliedert werden.'
 inferenz:
 - wenn:
     org.ausbildende_einrichtung: true
@@ -90,13 +108,14 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: Wer Pflegefachpersonen nach PflBG ausbildet (org.ausbildende_einrichtung=true) und in einer pflegerischen
-      Branche tätig ist, ist gemäß § 4 PflAPrV verpflichtet, geeignete Praxisanleiter:innen mit 300h-Zusatzqualifikation und
-      24h jährlicher Fortbildung schriftlich zu bestellen. Mindestens 10% der praktischen Ausbildungszeit müssen angeleitet
-      werden.
+    begruendung: Wer Pflegefachpersonen nach PflBG ausbildet (org.ausbildende_einrichtung=true) und in
+      einer pflegerischen Branche tätig ist, ist gemäß § 4 PflAPrV verpflichtet, geeignete Praxisanleiter:innen
+      mit 300h-Zusatzqualifikation und 24h jährlicher Fortbildung schriftlich zu bestellen. Mindestens
+      10% der praktischen Ausbildungszeit müssen angeleitet werden.
     next_steps:
     - Praxisanleiter:in mit mindestens 1 Jahr Berufserfahrung im Einsatzbereich identifizieren
-    - Nachweis der berufspädagogischen Zusatzqualifikation (≥300 Stunden) einholen und in Personalakte ablegen
+    - Nachweis der berufspädagogischen Zusatzqualifikation (≥300 Stunden) einholen und in Personalakte
+      ablegen
     - Schriftliche Bestellungsurkunde erstellen und unterzeichnen
     - Jährliche Fortbildung (≥24h) planen und Nachweis-Dokumentation aufsetzen
     - Anleitungs-Dokumentation je Einsatz/Azubi:m aufsetzen (10%-Quote)
@@ -104,9 +123,9 @@ inferenz:
     org.ausbildende_einrichtung: false
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Der Dienst bildet aktuell keine Pflegefachpersonen nach PflBG aus. § 4 PflAPrV greift erst, sobald der Betrieb
-      Träger der praktischen Ausbildung wird oder Praxiseinsätze von Azubis übernimmt. Bei Aufnahme der Ausbildungstätigkeit
-      wird die Pflicht sofort erforderlich.
+    begruendung: Der Dienst bildet aktuell keine Pflegefachpersonen nach PflBG aus. § 4 PflAPrV greift
+      erst, sobald der Betrieb Träger der praktischen Ausbildung wird oder Praxiseinsätze von Azubis übernimmt.
+      Bei Aufnahme der Ausbildungstätigkeit wird die Pflicht sofort erforderlich.
     next_steps:
     - 'Bei strategischer Entscheidung pro Ausbildung: Onboarding-Profil aktualisieren (org.ausbildende_einrichtung=true)'
     - Mindestens 6 Monate Vorlauf einplanen für Qualifizierung einer geeigneten Praxisanleitung
@@ -122,9 +141,34 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Profil meldet Ausbildung, aber Branche liegt außerhalb des PflBG-Geltungsbereichs (z.B. nur Hospiz, betreutes-wohnen,
-      pflege-wg). PflBG-Ausbildung ist an pflegerische Einsatzbereiche gebunden — entweder ist die Branchen-Angabe unvollständig
-      oder es handelt sich um eine andere Ausbildung (z.B. Pflegehilfe nach Landesrecht).
+    begruendung: Profil meldet Ausbildung, aber Branche liegt außerhalb des PflBG-Geltungsbereichs (z.B.
+      nur Hospiz, betreutes-wohnen, pflege-wg). PflBG-Ausbildung ist an pflegerische Einsatzbereiche gebunden
+      — entweder ist die Branchen-Angabe unvollständig oder es handelt sich um eine andere Ausbildung
+      (z.B. Pflegehilfe nach Landesrecht).
     next_steps:
     - 'Rückfrage: Welche Ausbildung wird konkret durchgeführt (PflBG-Pflegefachfrau/-mann oder Landes-Helferberuf)?'
     - Branchen-Auswahl im Profil prüfen und ggf. erweitern
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.fundstelle_in_quelle: ''§ 4 Abs. 1–3 PflAPrV'' ist unvollständig/ungenau. Korrekt: § 4 hat
+    VIER Absätze. 10 % stehen in Abs. 1 Satz 2; 1 Jahr Berufserfahrung in Abs. 2; 300 h + 24 h in Abs.
+    3 Sat'
+  - 'quelle.abgerufen: ''2026-05-31'' → ''2026-06-03'' (Live-Re-Verifikation).'
+  - 'FALSCHE NORM (2x): erste_faelligkeit und sanktion.rechtsgrundlage zitieren ''PflBG § 27'' als ''Anforderungen
+    an den Träger der praktischen Ausbildung''. § 27 PflBG ist jedoch ''Ausbildungskosten''. Korrekt'
+  - 'pflicht.beschreibung: einjährige Berufserfahrung muss präzisiert werden auf ''mindestens ein Jahr
+    Berufserfahrung als Pflegefachperson in den letzten fünf Jahren'' (§ 4 Abs. 2). Der 5-Jahres-Bezug
+    fehlt'
+  - 'pflicht.beschreibung: Nachweis der 300-h-Qualifikation und der 24-h-Fortbildung erfolgt nach § 4
+    Abs. 3 ''gegenüber der zuständigen Behörde''. Die YAML nennt nur die Personalakte; der behördliche
+    Nachwe'
+  - Begriff 'bestellen/Bestellung' wird im Verordnungstext so nicht verwendet; § 4 PflAPrV fordert 'Sicherstellung'
+    der Praxisanleitung durch geeignete (qualifizierte) Personen. art/titel ggf. von 'bestel

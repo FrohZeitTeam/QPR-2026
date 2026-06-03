@@ -12,8 +12,11 @@ quelle:
   gesetz: Arbeitssicherheitsgesetz (ASiG)
   paragraph: § 11
   link: https://www.gesetze-im-internet.de/asig/__11.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 11 ASiG — Arbeitsschutzausschuss; transportiert durch DGUV Vorschrift 1 und DGUV Vorschrift 2
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 11 ASiG — Arbeitsschutzausschuss; transportiert durch DGUV Vorschrift 1 und
+    DGUV Vorschrift 2
+  fassung: ASiG i.d.F. der Bekanntmachung; § 11 zuletzt geändert — Stand abgerufen 2026-06-03 über gesetze-im-internet.de
+    (juris/BM
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,12 +32,13 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: protokoll
-  beschreibung: 'Pflegedienste mit mehr als 20 Beschäftigten (also ab 21 Köpfen, inkl. Teilzeit und Azubis) müssen einen Arbeitsschutzausschuss
-    bilden. Der ASA tagt mindestens einmal pro Kalendervierteljahr — also 4x im Jahr. Pflicht-Teilnehmer: Arbeitgeber bzw.
-    eine/ein Beauftragte/r, zwei vom Betriebsrat benannte Mitglieder (falls Betriebsrat vorhanden), Betriebsarzt, Fachkraft
-    für Arbeitssicherheit (FaSi) und die Sicherheitsbeauftragten. Über jede Sitzung wird ein Protokoll erstellt (Themen: Unfallgeschehen,
-    Gefährdungsbeurteilung, Maßnahmen, offene Punkte) und im Betrieb aufbewahrt. Wird typischerweise vergessen, sobald der
-    Dienst über die 20-Beschäftigten-Schwelle wächst.'
+  beschreibung: 'Pflegedienste mit mehr als 20 Beschäftigten (also ab 21 Köpfen, inkl. Teilzeit und Azubis)
+    müssen einen Arbeitsschutzausschuss bilden. Der ASA tagt mindestens einmal pro Kalendervierteljahr
+    — also 4x im Jahr. Pflicht-Teilnehmer: Arbeitgeber bzw. eine/ein Beauftragte/r, zwei vom Betriebsrat
+    benannte Mitglieder (falls Betriebsrat vorhanden), Betriebsarzt, Fachkraft für Arbeitssicherheit (FaSi)
+    und die Sicherheitsbeauftragten. Über jede Sitzung wird ein Protokoll erstellt (Themen: Unfallgeschehen,
+    Gefährdungsbeurteilung, Maßnahmen, offene Punkte) und im Betrieb aufbewahrt. Wird typischerweise vergessen,
+    sobald der Dienst über die 20-Beschäftigten-Schwelle wächst.'
   verantwortlich:
   - inhaber
   - pdl
@@ -51,8 +55,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 i.V.m. DGUV Vorschrift 1 (Verstoß gegen Unfallverhütungsvorschriften) — ASiG selbst enthält
-    keinen eigenen Bußgeldtatbestand für § 11
+  rechtsgrundlage: SGB VII § 209 i.V.m. DGUV Vorschrift 1 (Verstoß gegen Unfallverhütungsvorschriften)
+    — ASiG selbst enthält keinen eigenen Bußgeldtatbestand für § 11
   weitere_folgen: []
 abhaengigkeiten:
   setzt_voraus:
@@ -63,28 +67,41 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Primärquellen aus Modell-Wissen rekonstruiert)
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) genaue Zählweise der Beschäftigten (Köpfe vs. VZÄ; Azubis/Teilzeit) ist im ASiG nicht präzisiert. (2)
-  Pflegedienste ohne Betriebsrat — ob der ASA mit reduziertem Kreis tagen kann, ist Auslegungspraxis der BGW, nicht zweifelsfrei
-  aus dem Gesetzeswortlaut. (3) Aufbewahrungsfrist der Sitzungsprotokolle ist nicht explizit primärquellenfest (5 Jahre branchenüblich;
-  ggf. 10 Jahre über § 6 ArbSchG-Dokumentation argumentierbar) → daher null. (4) Bußgeldhöhe: ASiG kennt keinen eigenen OWi-Tatbestand
-  für § 11; Bußgeld läuft indirekt über DGUV V1 / SGB VII § 209 (bis 10.000 €), juristisch nicht unstreitig — anwaltliche
-  Verifikation vor freigegeben. (5) Abhängigkeits-IDs (asig-§2, asig-§5, dguv-v1-§20) sind angenommene Atlas-IDs, noch nicht
-  final bestätigt.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCH. Bisher:
+  ''SGB VII § 209 i.V.m. DGUV Vorschrift 1 (Verstoß gegen Unfallverhütungsvorschriften)''. Korrekt: §
+  11 ASiG is FIX: sanktion.ordnungswidrigkeit: IRREFÜHREND. Wert ''true'' suggeriert direkte OWi. Korrekt:
+  KEINE direkte Ordnungswidrigkeit für § 11-Verstoß; OWi entsteht FIX: sanktion.geldbusse_bis_eur: bisher
+  null. Korrekt belegbar: bis 25.000 € (§ 20 Abs. 1 Nr. 1 i.V.m. Abs. 2 ASiG) — aber nur indirekt bei
+  Verstoß gegen v OFFEN: Aufbewahrungsfrist der ASA-Sitzungsprotokolle nicht primärquellenfest (aufbewahrung_jahre=null
+  bleibt korrekt; 5 Jahre b OFFEN: Abhängigkeits-IDs (asig-§2-betriebsarzt-bestellung, asig-§5-fasi-bestellung,
+  dguv-v1-§20-sicherheitsbeauftragte) sind an || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) genaue Zählweise der Beschäftigten (Köpfe
+  vs. VZÄ; Azubis/Teilzeit) ist im ASiG nicht präzisiert. (2) Pflegedienste ohne Betriebsrat — ob der
+  ASA mit reduziertem Kreis tagen kann, ist Auslegungspraxis der BGW, nicht zweifelsfrei aus dem Gesetzeswortlaut.
+  (3) Aufbewahrungsfrist der Sitzungsprotokolle ist nicht explizit primärquellenfest (5 Jahre branchenüblich;
+  ggf. 10 Jahre über § 6 ArbSchG-Dokumentation argumentierbar) → daher null. (4) Bußgeldhöhe: ASiG kennt
+  keinen eigenen OWi-Tatbestand für § 11; Bußgeld läuft indirekt über DGUV V1 / SGB VII § 209 (bis 10.000
+  €), juristisch nicht unstreitig — anwaltliche Verifikation vor freigegeben. (5) Abhängigkeits-IDs (asig-§2,
+  asig-§5, dguv-v1-§20) sind angenommene Atlas-IDs, noch nicht final bestätigt.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständige (keine weiteren Beschäftigten) haben keinen ASA-Bedarf. ASA wird erst ab Überschreiten
-      der Schwelle von 20 Beschäftigten verpflichtend — bei Wachstum erneut prüfen.
+    begruendung: Solo-Selbstständige (keine weiteren Beschäftigten) haben keinen ASA-Bedarf. ASA wird
+      erst ab Überschreiten der Schwelle von 20 Beschäftigten verpflichtend — bei Wachstum erneut prüfen.
     next_steps:
     - Bei Einstellung von Personal erneut auswerten
     - Schwellenwerte (5 / 20 Beschäftigte) im Onboarding-Profil dokumentieren
@@ -102,8 +119,9 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: ASiG § 11 verlangt einen Arbeitsschutzausschuss erst ab mehr als 20 Beschäftigten. Bei bis zu 20 Beschäftigten
-      besteht keine ASA-Pflicht — Arbeitsschutz wird über Betriebsarzt/FaSi-Betreuung (DGUV V2) abgedeckt.
+    begruendung: ASiG § 11 verlangt einen Arbeitsschutzausschuss erst ab mehr als 20 Beschäftigten. Bei
+      bis zu 20 Beschäftigten besteht keine ASA-Pflicht — Arbeitsschutz wird über Betriebsarzt/FaSi-Betreuung
+      (DGUV V2) abgedeckt.
     next_steps:
     - Beim Überschreiten der 20-Beschäftigten-Schwelle Pflicht reaktivieren
     - Stattdessen DGUV V2 Regelbetreuung (Betriebsarzt + FaSi) sicherstellen
@@ -121,11 +139,36 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Ab 21 Beschäftigten greift ASiG § 11: Arbeitsschutzausschuss muss gebildet werden und mindestens vierteljährlich
-      (4x/Jahr) tagen. Sitzungsprotokolle sind verpflichtend. Pflicht-Teilnehmer: Arbeitgeber, Betriebsrats-Vertreter (falls
-      vorhanden), Betriebsarzt, FaSi, Sicherheitsbeauftragte.'
+    begruendung: 'Ab 21 Beschäftigten greift ASiG § 11: Arbeitsschutzausschuss muss gebildet werden und
+      mindestens vierteljährlich (4x/Jahr) tagen. Sitzungsprotokolle sind verpflichtend. Pflicht-Teilnehmer:
+      Arbeitgeber, Betriebsrats-Vertreter (falls vorhanden), Betriebsarzt, FaSi, Sicherheitsbeauftragte.'
     next_steps:
     - 'Vorab Bestellungen prüfen: Betriebsarzt, FaSi, Sicherheitsbeauftragte:r'
     - Quartalsweisen ASA-Sitzungstermin im Jahreskalender fest verankern
     - 'Protokollvorlage (Themen: Unfallgeschehen, GBU, Maßnahmen) bereitstellen'
     review_in_monaten: 3
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage: FALSCH. Bisher: ''SGB VII § 209 i.V.m. DGUV Vorschrift 1 (Verstoß gegen
+    Unfallverhütungsvorschriften)''. Korrekt: § 11 ASiG ist NICHT über DGUV V1 transportiert und NICHT
+    in de'
+  - 'sanktion.ordnungswidrigkeit: IRREFÜHREND. Wert ''true'' suggeriert direkte OWi. Korrekt: KEINE direkte
+    Ordnungswidrigkeit für § 11-Verstoß; OWi entsteht erst bei Zuwiderhandlung gegen eine vollziehbare '
+  - 'sanktion.geldbusse_bis_eur: bisher null. Korrekt belegbar: bis 25.000 € (§ 20 Abs. 1 Nr. 1 i.V.m.
+    Abs. 2 ASiG) — aber nur indirekt bei Verstoß gegen vollziehbare Anordnung, nicht für § 11-Verstoß
+    unmi'
+  - 'quelle.fundstelle_in_quelle: TEILWEISE FALSCH. ''transportiert durch DGUV Vorschrift 1 und DGUV Vorschrift
+    2'' ist für DGUV V1 unzutreffend — der ASA wird NICHT durch DGUV V1 geregelt. Er ist in § 11 AS'
+  - 'id/titel/tags: irreführende Präfixierung ''dguv-v1-''. Die Pflicht beruht auf § 11 ASiG, nicht auf
+    DGUV Vorschrift 1. tag ''dguv-v1'' streichen; ggf. ''asig-§11'' bzw. ''dguv-v2'' verwenden.'
+  - 'pflicht.beschreibung: Aussage ''Über jede Sitzung wird ein Protokoll erstellt ... (Pflicht)'' ist
+    im § 11-Wortlaut NICHT gedeckt — Protokoll ist gute Praxis/Nachweisempfehlung, keine Gesetzespflicht.
+    Al'

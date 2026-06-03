@@ -12,9 +12,11 @@ quelle:
   gesetz: Mindestlohngesetz (MiLoG)
   paragraph: § 17
   link: https://www.gesetze-im-internet.de/milog/__17.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 17 Abs. 1 (Aufzeichnungspflicht), Abs. 2 (Aufbewahrung 2 Jahre); i.V.m. § 2a SchwarzArbG (Pflegebranche
-    namentlich)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 17 Abs. 1 (Aufzeichnungspflicht), Abs. 2 (Aufbewahrung 2 Jahre); i.V.m. § 2a
+    SchwarzArbG (Pflegebranche namentlich)
+  fassung: MiLoG in der zum 2026-06-03 auf gesetze-im-internet.de veröffentlichten geltenden Fassung;
+    § 2a SchwarzArbG geltende Fas
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,10 +30,11 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: Der Pflegedienst muss für jeden Beschäftigten Beginn, Ende und Dauer der täglichen Arbeitszeit aufzeichnen
-    — spätestens bis zum Ablauf des siebten auf den Tag der Arbeitsleistung folgenden Kalendertages. Die Pflege ist in § 2a
-    SchwarzArbG namentlich genannt, deshalb gilt diese verschärfte Pflicht für ALLE Mitarbeitenden (nicht nur Minijobber).
-    Die Aufzeichnungen sind 2 Jahre aufzubewahren und der Finanzkontrolle Schwarzarbeit (FKS) des Zolls bei Prüfungen vorzulegen.
+  beschreibung: Der Pflegedienst muss für jeden Beschäftigten Beginn, Ende und Dauer der täglichen Arbeitszeit
+    aufzeichnen — spätestens bis zum Ablauf des siebten auf den Tag der Arbeitsleistung folgenden Kalendertages.
+    Die Pflege ist in § 2a SchwarzArbG namentlich genannt, deshalb gilt diese verschärfte Pflicht für
+    ALLE Mitarbeitenden (nicht nur Minijobber). Die Aufzeichnungen sind 2 Jahre aufzubewahren und der
+    Finanzkontrolle Schwarzarbeit (FKS) des Zolls bei Prüfungen vorzulegen.
   verantwortlich:
   - inhaber
   - pdl
@@ -45,33 +48,47 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 21 Abs. 1 Nr. 7 und 9 i.V.m. Abs. 3 MiLoG (Bußgeldrahmen bis 30.000 € für Verstoß gegen Aufzeichnungs-/Aufbewahrungspflicht
-    — Höhe vor Atlas-Reife review verifizieren)
+  rechtsgrundlage: § 21 Abs. 1 Nr. 7 und 9 i.V.m. Abs. 3 MiLoG (Bußgeldrahmen bis 30.000 € für Verstoß
+    gegen Aufzeichnungs-/Aufbewahrungspflicht — Höhe vor Atlas-Reife review verifizieren)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Spezifisch zu prüfen: (a) Wortlaut "binnen 7 Tagen" in § 17 Abs. 1 MiLoG aktueller Stand; (b) Bußgeldhöhe 30.000 € speziell
-  für Aufzeichnungsverstoß (§ 21 MiLoG mehrfach novelliert); (c) MiLoDokV-Schwellenwerte als ggf. eigene Pflicht-YAML; (d)
-  Abgrenzung zu § 16 ArbZG; (e) Pflegebranche explizit in § 2a Abs. 1 Nr. 5/6 SchwarzArbG (Nummerierung prüfen). Prüfbehörde:
-  FKS Zoll, NICHT MD/Heimaufsicht.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KERNFEHLER (geltungsbereich/beschreibung):
+  Die Aussage ''Die Pflege ist in § 2a SchwarzArbG namentlich genannt, deshalb gilt diese verschärfte
+  Pflicht  FIX: FOLGE-KORREKTUR: Nach § 17 Abs. 1 Satz 1 MiLoG trifft die tagesgenaue Aufzeichnungspflicht
+  im Pflegedienst daher NUR Arbeitnehmer/innen, die geringfüg FIX: fundstelle_in_quelle korrigieren: ''§
+  2a SchwarzArbG (Pflegebranche namentlich)'' streichen/umkehren — § 2a nennt die Pflege gerade NICHT;
+  korrekt: ''§ 1 OFFEN: MiLoDokV (Mindestlohndokumentationspflichten-Verordnung): Schwellenwert verstetigtes
+  Bruttomonatsentgelt (Befreiung von  OFFEN: Genaue Geltung von § 2a Nr. 4 (plattformbasierte Lieferdienste)
+  für etwaige ausgelagerte Fahr-/Lieferleistungen eines Pf || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Spezifisch zu prüfen: (a) Wortlaut
+  "binnen 7 Tagen" in § 17 Abs. 1 MiLoG aktueller Stand; (b) Bußgeldhöhe 30.000 € speziell für Aufzeichnungsverstoß
+  (§ 21 MiLoG mehrfach novelliert); (c) MiLoDokV-Schwellenwerte als ggf. eigene Pflicht-YAML; (d) Abgrenzung
+  zu § 16 ArbZG; (e) Pflegebranche explizit in § 2a Abs. 1 Nr. 5/6 SchwarzArbG (Nummerierung prüfen).
+  Prüfbehörde: FKS Zoll, NICHT MD/Heimaufsicht.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine MiLoG-Aufzeichnungspflicht. Sobald die erste Person eingestellt
-      wird (auch Minijob/Aushilfe), greift die tagesgenaue Aufzeichnungspflicht nach § 17 MiLoG i.V.m. § 2a SchwarzArbG sofort.
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine MiLoG-Aufzeichnungspflicht. Sobald
+      die erste Person eingestellt wird (auch Minijob/Aushilfe), greift die tagesgenaue Aufzeichnungspflicht
+      nach § 17 MiLoG i.V.m. § 2a SchwarzArbG sofort.
     next_steps:
     - 'Bei Einstellung der ersten Beschäftigten: Arbeitszeit-Aufzeichnungssystem aktivieren (digital signiert)'
     - Pflegesoftware-Zeiterfassungsmodul konfigurieren
@@ -89,12 +106,36 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegebranche ist in § 2a SchwarzArbG namentlich genannt, daher gilt die verschärfte MiLoG-Aufzeichnungspflicht
-      für ALLE Beschäftigten (nicht nur Minijobber). Beginn, Ende und Dauer der täglichen Arbeitszeit müssen binnen 7 Kalendertagen
-      aufgezeichnet und 2 Jahre aufbewahrt werden. Bußgeld bis 30.000 € bei Verstoß, FKS Zoll prüft.
+    begruendung: Pflegebranche ist in § 2a SchwarzArbG namentlich genannt, daher gilt die verschärfte
+      MiLoG-Aufzeichnungspflicht für ALLE Beschäftigten (nicht nur Minijobber). Beginn, Ende und Dauer
+      der täglichen Arbeitszeit müssen binnen 7 Kalendertagen aufgezeichnet und 2 Jahre aufbewahrt werden.
+      Bußgeld bis 30.000 € bei Verstoß, FKS Zoll prüft.
     next_steps:
     - Tagesgenaue Arbeitszeiterfassung pro Mitarbeiter:in einführen (digital signiert)
     - Aufbewahrung 2 Jahre sicherstellen (auch nach Austritt)
     - 'FKS-Prüfprozess vorbereiten: Aufzeichnungen müssen vor Ort vorlegbar sein'
     - Abgrenzung zu § 16 ArbZG-Aufzeichnung dokumentieren
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'KERNFEHLER (geltungsbereich/beschreibung): Die Aussage ''Die Pflege ist in § 2a SchwarzArbG namentlich
+    genannt, deshalb gilt diese verschärfte Pflicht für ALLE Mitarbeitenden (nicht nur Minijobber)'' is'
+  - 'FOLGE-KORREKTUR: Nach § 17 Abs. 1 Satz 1 MiLoG trifft die tagesgenaue Aufzeichnungspflicht im Pflegedienst
+    daher NUR Arbeitnehmer/innen, die geringfügig nach § 8 Abs. 1 SGB IV beschäftigt sind (Minijo'
+  - 'fundstelle_in_quelle korrigieren: ''§ 2a SchwarzArbG (Pflegebranche namentlich)'' streichen/umkehren
+    — § 2a nennt die Pflege gerade NICHT; korrekt: ''§ 17 Abs. 1 i.V.m. § 8 Abs. 1 SGB IV (geringfügig
+    Bes'
+  - 'SANKTIONSNORM falsch: YAML nennt ''§ 21 Abs. 1 Nr. 7 und 9 i.V.m. Abs. 3 MiLoG''. Korrekt ist § 21
+    Abs. 1 Nr. 8 MiLoG (eine kombinierte OWi für nicht/nicht richtig/nicht vollständig/nicht rechtzeitig
+    er'
+  - 'BUSSGELDHÖHE falsch: geldbusse_bis_eur 30000 -> 50000. § 21 Abs. 3 MiLoG ordnet für den Fall Abs.
+    1 Nr. 8 ausdrücklich eine Geldbuße bis zu 50.000 € an (nicht 30.000 €; 30.000 € ist nur der Auffang-Ra'
+  - quelle.abgerufen 2026-05-31 -> 2026-06-03 (Re-Verifizierung).

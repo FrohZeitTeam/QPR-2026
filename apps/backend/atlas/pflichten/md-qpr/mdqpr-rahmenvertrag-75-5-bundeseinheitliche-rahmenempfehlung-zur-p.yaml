@@ -1,0 +1,72 @@
+id: mdqpr-rahmenvertrag-75-5-bundeseinheitliche-rahmenempfehlung-zur-p
+titel: Bundeseinheitliche Rahmenempfehlung zur pHKP-Versorgung (Vertragsvoraussetzung, Fallbesprechung,
+  Verbund-Zusammenarbeit)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Rahmenempfehlungen nach § 132a Abs. 1 SGB V zur Versorgung mit häuslicher Krankenpflege (GKV-Spitzenverband
+    / Pflegedienst-Verbände), § 5 Psychiatrische häusliche Krankenpflege
+  paragraph: § 5 Abs. 1–2 (Vertrag nach § 132a Abs. 4 + Ergänzungsvereinbarung als Voraussetzung; Personenkreis),
+    § 5 Abs. 13 (Fallbesprechungen mit anderen an der Versorgung Beteiligten), § 5 Abs. 14 ((gemeinde-)psychiatrische
+    Verbünde) der Rahmenempfehlungen; allgemeine Arzt-Berichtspflicht zusätzlich in § 2 Abs. 2 Satz 4
+  link: https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/ambulante_leistungen/haeusliche_krankenpflege/20231218_Rahmenempfehlungen_132a_Abs.1_SGB_V_zur_Versorgung_mit_haeuslicher_Krankenpflege.pdf
+  abgerufen: '2026-06-02'
+  fassung: 'Fassung vom 10.12.2013 i.d.F. vom 18.12.2023 (verbatim aus dem PDF-Deckblatt; jüngste Änderungen
+    laut Änderungshistorie '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'PINPOINT KORRIGIERT (Vorab-Fassung zitierte fälschlich ''i.V.m. § 2 Abs. 2; pHKP-Strukturanforderungen''
+    — § 2 der Rahmenempfehlungen ist jedoch ''Verordnungs- und Genehmigungsverfahren'', nicht pHKP-Struktur).
+    Verbatim verifiziert: § 5 Abs. 1 setzt für pHKP einen bestehenden Vertrag nach § 132a Abs. 4 SGB V
+    plus Ergänzungsvereinbarung voraus; Abs. 2 definiert den Personenkreis (Bezug § 4 HKP-RL / Nr. 27a).
+    Die personellen/fachlichen Strukturanforderungen stehen in § 5 Abs. 3–8 (Anker § 1 ''Verantwortliche
+    Pflegefachkraft''). § 5 Abs. 13: ''Bestandteile der Leistungserbringung sind auch: … Fallbesprechungen
+    mit anderen an der Versorgung Beteiligten.'' § 5 Abs. 14: ''Der Pflegedienst soll mit (gemeinde-)psychiatrischen
+    Verbünden oder anderen vernetzten Behandlungsstrukturen zusammenarbeiten.'' Die allgemeine Arzt-Berichtspflicht
+    der Rahmenempfehlungen steht in § 2 Abs. 2 Satz 4 (Spiegel zu § 7 Abs. 2 HKP-RL). Genau diese Quellen
+    nennt die QPR-Richtlinie (S.208): ''Die HKP-Richtlinie und die vorliegenden Rahmenempfehlungen sehen
+    für die psychiatrische häusliche Krankenpflege eine gute Zusammenarbeit mit und Information der verordnenden
+    Ärztin bzw. des verordnenden Arztes vor.'''
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.6
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Wirksam für den einzelnen Dienst
+  erst über den Vertrag/Ergänzungsvereinbarung nach § 132a Abs. 4 SGB V auf Landesebene (§ 5 Abs. 1);
+  konkrete Qualifikations-/Kooperationsvorgaben können je Bundesland im Landesvertrag variieren — Detailprüfung
+  erst in der 16-Länder-Phase. | Erfüllung: Nachweis der vertraglich geforderten Strukturen (§ 5 Abs.
+  3–8) und der Kooperation/Fallbesprechungen (§ 5 Abs. 13) sowie Anbindung an (gemeinde-)psychiatrische
+  Verbünde (§ 5 Abs. 14); Abgleich mit dem konkreten Landesvertrag/Ergänzungsvereinbarung nach § 132a
+  Abs. 4 SGB V.'

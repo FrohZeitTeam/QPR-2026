@@ -10,13 +10,16 @@ tags:
 - mug-ambulant
 - landesrahmenvertrag
 quelle:
-  gesetz: Maßstäbe und Grundsätze für die Qualität in der ambulanten Pflege (MuG ambulant) gem. § 113 SGB XI in Verbindung
-    mit § 71 Abs. 2 SGB XI (Vertretung der verantwortlichen Pflegefachkraft) und Landesrahmenverträgen nach § 75 SGB XI
+  gesetz: Maßstäbe und Grundsätze für die Qualität in der ambulanten Pflege (MuG ambulant) gem. § 113
+    SGB XI in Verbindung mit § 71 Abs. 2 SGB XI (Vertretung der verantwortlichen Pflegefachkraft) und
+    Landesrahmenverträgen nach § 75 SGB XI
   paragraph: § 113 SGB XI / § 71 Abs. 2 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: MuG ambulant, Abschnitt Organisationsverantwortung / Notfallorganisation (genaue Fundstelle vor Atlas-Reife
-    review verifizieren)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: MuG ambulant, Abschnitt Organisationsverantwortung / Notfallorganisation (genaue
+    Fundstelle vor Atlas-Reife review verifizieren)
+  fassung: MuG ambulant i.d.F. vom 24.10.2023; § 113 SGB XI in der ab 01.01.2026 geltenden Fassung (BEEP-Gesetz
+    v. 22.12.2025, BGBl
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,19 +31,21 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: konzept
-  beschreibung: 'Jeder ambulante Pflegedienst muss ein schriftliches Notfall- und Katastrophenschutz-Konzept vorhalten. Mindestinhalte:
-    (1) Stromausfall — Versorgung sauerstoff- oder beatmungsabhängiger Klienten (Akku-Laufzeiten, Ersatzgeräte, Notruf an
-    Energieversorger, Eskalation an Rettungsdienst), Erreichbarkeit der Tour-Mitarbeitenden ohne Mobilfunk/IT. (2) Pandemie/Infektionslage
-    — Schutzmaterial-Vorhaltung, Personalpriorisierung kritischer Klienten, Kohorten-Tourenplanung, Kommunikation mit Gesundheitsamt.
-    (3) Ausfall der verantwortlichen Pflegefachkraft (PDL) bei längerer Erkrankung — namentlich benannte ständige Stellvertretung
-    mit gleichwertiger Qualifikation, Übergaberegelung, Meldung an Pflegekassen/Heimaufsicht. Das Konzept ist allen Mitarbeitenden
-    bekanntzumachen und bei MD-Qualitätsprüfungen vorzulegen.'
+  beschreibung: 'Jeder ambulante Pflegedienst muss ein schriftliches Notfall- und Katastrophenschutz-Konzept
+    vorhalten. Mindestinhalte: (1) Stromausfall — Versorgung sauerstoff- oder beatmungsabhängiger Klienten
+    (Akku-Laufzeiten, Ersatzgeräte, Notruf an Energieversorger, Eskalation an Rettungsdienst), Erreichbarkeit
+    der Tour-Mitarbeitenden ohne Mobilfunk/IT. (2) Pandemie/Infektionslage — Schutzmaterial-Vorhaltung,
+    Personalpriorisierung kritischer Klienten, Kohorten-Tourenplanung, Kommunikation mit Gesundheitsamt.
+    (3) Ausfall der verantwortlichen Pflegefachkraft (PDL) bei längerer Erkrankung — namentlich benannte
+    ständige Stellvertretung mit gleichwertiger Qualifikation, Übergaberegelung, Meldung an Pflegekassen/Heimaufsicht.
+    Das Konzept ist allen Mitarbeitenden bekanntzumachen und bei MD-Qualitätsprüfungen vorzulegen.'
   verantwortlich:
   - pdl
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme des Betriebs (Voraussetzung Versorgungsvertrag nach § 72 SGB XI); Überprüfung anlassbezogen
-    bei Änderung des Klientel (z.B. neuer Beatmungsklient), nach realen Notfällen sowie bei Wechsel der PDL
+  erste_faelligkeit: vor Aufnahme des Betriebs (Voraussetzung Versorgungsvertrag nach § 72 SGB XI); Überprüfung
+    anlassbezogen bei Änderung des Klientel (z.B. neuer Beatmungsklient), nach realen Notfällen sowie
+    bei Wechsel der PDL
   nachweis:
     typ: notfall-und-katastrophenschutz-konzept (Dokument + Schulungsnachweise der Mitarbeitenden)
     format: pdf
@@ -49,9 +54,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte Bußgeldnorm im SGB XI. Konsequenzen vertragsrechtlich nach § 74 SGB XI (Kündigung Versorgungsvertrag
-    bei gröblicher Pflichtverletzung) sowie Qualitätsabwertung im MD-Prüfbericht; ggf. zivilrechtliche Haftung bei nachweisbarer
-    Schädigung eines Klienten infolge fehlender Notfallvorsorge.
+  rechtsgrundlage: Keine direkte Bußgeldnorm im SGB XI. Konsequenzen vertragsrechtlich nach § 74 SGB XI
+    (Kündigung Versorgungsvertrag bei gröblicher Pflichtverletzung) sowie Qualitätsabwertung im MD-Prüfbericht;
+    ggf. zivilrechtliche Haftung bei nachweisbarer Schädigung eines Klienten infolge fehlender Notfallvorsorge.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -65,21 +70,35 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, mehrere offene Fragen zur Frequenz, MD-QPR-Aspekt-Code und genauer
-    MuG-Fundstelle
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, mehrere offene Fragen zur Frequenz, MD-QPR-Aspekt-Code
+    und genauer MuG-Fundstelle
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Pflicht ergibt sich nicht aus einem einzelnen wortlautlichen §, sondern aus dem Zusammenspiel MuG ambulant (§ 113 SGB XI),
-  Vertretungspflicht § 71 Abs. 2 SGB XI, Landesrahmenvertrag (§ 75 SGB XI) und MD-QPR-Organisationsverantwortung. Post-Corona
-  laut Beraterliteratur deutlich verschärfte Prüfpraxis — Atlas-Reife review sollte aktuellen MD-QPR-Prüfkatalog auf expliziten
-  Notfall-Aspekt sichten und ggf. md_qpr_aspekt.betrifft ergänzen. Für außerklinische Intensivpflege (§ 37c SGB V, AKI-RL)
-  gelten zusätzlich verschärfte Anforderungen — separate Pflicht in Kategorie intensivpflege empfohlen. Frequenz bewusst anlassbezogen
-  statt jaehrlich gewählt, da kein wortlautlicher Beleg für jährliche Pflicht im Bundesrecht; viele Landesrahmenverträge /
-  QM-Systeme verlangen jährliche Überprüfung — pro Bundesland im Atlas-Reife review prüfen.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz/paragraph: § 71 Abs. 2
+  SGB XI ist FALSCH zitiert. § 71 Abs. 2 SGB XI definiert STATIONÄRE Pflegeeinrichtungen (Pflegeheime),
+  nicht die V FIX: quelle.fundstelle: Die offene Platzhalter-Fundstelle (''genaue Fundstelle vor Atlas-Reife
+  review verifizieren'') ist nun aufgelöst: Die Notfall-/Krisenk FIX: Verbindlichkeit: Die MuG ambulant
+  ist ''für alle Pflegekassen und deren Verbände sowie für die zugelassenen ambulanten Pflegedienste unmittelbar
+  verbin OFFEN: Satz-Nummer der Verbindlichkeit in der GENAU ab 01.07.2026 geltenden § 113-Fassung: Aufgabenkontext
+  nennt ''Abs. 1 Satz 1 OFFEN: Ob neben der bundesweiten MuG-Pflicht einzelne Landesrahmenverträge (§
+  75 SGB XI) oder Landes-Pflege-/Heimgesetze zusätz || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Pflicht ergibt sich nicht aus einem einzelnen
+  wortlautlichen §, sondern aus dem Zusammenspiel MuG ambulant (§ 113 SGB XI), Vertretungspflicht § 71
+  Abs. 2 SGB XI, Landesrahmenvertrag (§ 75 SGB XI) und MD-QPR-Organisationsverantwortung. Post-Corona
+  laut Beraterliteratur deutlich verschärfte Prüfpraxis — Atlas-Reife review sollte aktuellen MD-QPR-Prüfkatalog
+  auf expliziten Notfall-Aspekt sichten und ggf. md_qpr_aspekt.betrifft ergänzen. Für außerklinische Intensivpflege
+  (§ 37c SGB V, AKI-RL) gelten zusätzlich verschärfte Anforderungen — separate Pflicht in Kategorie intensivpflege
+  empfohlen. Frequenz bewusst anlassbezogen statt jaehrlich gewählt, da kein wortlautlicher Beleg für
+  jährliche Pflicht im Bundesrecht; viele Landesrahmenverträge / QM-Systeme verlangen jährliche Überprüfung
+  — pro Bundesland im Atlas-Reife review prüfen.'
 inferenz:
 - wenn:
     branche:
@@ -91,11 +110,13 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Für jeden ambulanten Pflegedienst mit SGB-XI- oder SGB-V-HKP-Versorgungsvertrag ist ein schriftliches Notfall-
-      und Katastrophenschutz-Konzept (Stromausfall, Pandemie, PDL-Ausfall) gemäß MuG ambulant (§ 113 SGB XI) i.V.m. § 71 Abs.
-      2 SGB XI und Landesrahmenverträgen verbindlich vorzuhalten und bei MD-Qualitätsprüfungen vorzulegen.
+    begruendung: Für jeden ambulanten Pflegedienst mit SGB-XI- oder SGB-V-HKP-Versorgungsvertrag ist ein
+      schriftliches Notfall- und Katastrophenschutz-Konzept (Stromausfall, Pandemie, PDL-Ausfall) gemäß
+      MuG ambulant (§ 113 SGB XI) i.V.m. § 71 Abs. 2 SGB XI und Landesrahmenverträgen verbindlich vorzuhalten
+      und bei MD-Qualitätsprüfungen vorzulegen.
     next_steps:
-    - 'Vorlage ''Notfall- und Katastrophenschutz-Konzept'' erstellen (Mindestkapitel: Stromausfall, Pandemie, PDL-Ausfall)'
+    - 'Vorlage ''Notfall- und Katastrophenschutz-Konzept'' erstellen (Mindestkapitel: Stromausfall, Pandemie,
+      PDL-Ausfall)'
     - Akku-Laufzeiten/Ersatzgeräte für sauerstoff-/beatmungsabhängige Klienten dokumentieren
     - Ständige Stellvertretung der PDL namentlich benennen und Pflegekasse/Heimaufsicht melden
     - Konzept allen Mitarbeitenden bekanntmachen und Schulungsnachweise ablegen
@@ -106,12 +127,12 @@ inferenz:
       - pflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Diese spezifische Pflicht ist auf ambulante Pflegedienste zugeschnitten (MuG ambulant). Für stationäre Einrichtungen,
-      Tagespflege, Hospiz etc. gelten eigenständige, abweichende Notfallkonzept-Pflichten und sind über separate Pflicht-IDs
-      abzubilden.
+    begruendung: Diese spezifische Pflicht ist auf ambulante Pflegedienste zugeschnitten (MuG ambulant).
+      Für stationäre Einrichtungen, Tagespflege, Hospiz etc. gelten eigenständige, abweichende Notfallkonzept-Pflichten
+      und sind über separate Pflicht-IDs abzubilden.
     next_steps:
-    - Prüfen, ob für das jeweilige Setting (z.B. stationär nach § 113 SGB XI MuG stationär oder Tagespflege) eine eigene Notfallkonzept-Pflicht
-      im Atlas existiert
+    - Prüfen, ob für das jeweilige Setting (z.B. stationär nach § 113 SGB XI MuG stationär oder Tagespflege)
+      eine eigene Notfallkonzept-Pflicht im Atlas existiert
 - wenn:
     branche:
       in:
@@ -123,10 +144,34 @@ inferenz:
   dann:
     status_vorschlag: vermutlich-erforderlich
     begruendung: Ambulanter Pflegedienst ohne SGB-XI-/SGB-V-HKP-Versorgungsvertrag (nur Privatzahler/Entlastungsleistungen).
-      MuG ambulant greift dann nicht zwingend, jedoch bleibt aus Organisationsverantwortung und Haftungsgründen ein Notfallkonzept
-      dringend empfohlen und kann landesrechtlich (Landesheim-/Pflegegesetze) gefordert sein.
+      MuG ambulant greift dann nicht zwingend, jedoch bleibt aus Organisationsverantwortung und Haftungsgründen
+      ein Notfallkonzept dringend empfohlen und kann landesrechtlich (Landesheim-/Pflegegesetze) gefordert
+      sein.
     next_steps:
     - Klären, ob landesrechtliche Vorgaben (Bundesland-spezifisch) ein Notfallkonzept fordern
-    - Auch ohne MuG-Pflicht aus Haftungsgründen ein schlankes Konzept (PDL-Ausfall, Stromausfall bei vulnerablen Klienten)
-      erstellen
+    - Auch ohne MuG-Pflicht aus Haftungsgründen ein schlankes Konzept (PDL-Ausfall, Stromausfall bei vulnerablen
+      Klienten) erstellen
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz/paragraph: § 71 Abs. 2 SGB XI ist FALSCH zitiert. § 71 Abs. 2 SGB XI definiert STATIONÄRE
+    Pflegeeinrichtungen (Pflegeheime), nicht die Vertretung der verantwortlichen Pflegefachkraft. Am'
+  - 'quelle.fundstelle: Die offene Platzhalter-Fundstelle (''genaue Fundstelle vor Atlas-Reife review
+    verifizieren'') ist nun aufgelöst: Die Notfall-/Krisenkonzept-Pflicht steht wörtlich in MuG ambulant
+    Ziff'
+  - 'Verbindlichkeit: Die MuG ambulant ist ''für alle Pflegekassen und deren Verbände sowie für die zugelassenen
+    ambulanten Pflegedienste unmittelbar verbindlich''. Das MuG-Dokument selbst zitiert hierfür § '
+  - 'sanktion.rechtsgrundlage: UNVOLLSTÄNDIG. § 115 SGB XI (Maßnahmenbescheid Abs. 2, Vergütungskürzung
+    Abs. 3, Kündigung über § 74) ist die zentrale Konsequenznorm bei Qualitätsmängeln aus MD-Prüfung und '
+  - sanktion.ordnungswidrigkeit=false ist korrekt — keine Bußgeldnorm im SGB XI für fehlendes Notfallkonzept;
+    Konsequenzen ausschließlich qualitätsprüfungs-/vertragsrechtlich (§ 115/§ 74) plus zivilrechtl
+  - pflicht.art='konzept' bestätigt; ergänze weitere_folgen ggf. um 'vverguetungskuerzung' (§ 115 Abs.
+    3).

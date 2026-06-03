@@ -1,0 +1,65 @@
+id: mdqpr-haeusliche-krankenpflege-4-einbeziehung-und-anleitung-releva
+titel: Einbeziehung und Anleitung relevanter Bezugspersonen in der psychiatrischen häuslichen Krankenpflege
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Häusliche Krankenpflege-Richtlinie (HKP-RL) des G-BA, § 4 (Besonderheiten der psychiatrischen
+    häuslichen Krankenpflege) i.V.m. Nummer 27a des Leistungsverzeichnisses (Anlage)
+  paragraph: § 4 Abs. 5 Satz 1 HKP-RL; i.V.m. Nummer 27a des Leistungsverzeichnisses (Anlage)
+  link: https://www.g-ba.de/downloads/62-492-3999/HKP-RL_2025-10-16_iK-2025-12-12.pdf
+  abgerufen: '2026-06-02'
+  fassung: 'Konsolidierte in-Kraft-Fassung: HKP-RL i.d.F. vom 17.09.2009, zuletzt geändert am 16.10.2025
+    (BAnz AT 11.12.2025 B2), in'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Wortlaut-Pflicht, verifiziert am konsolidierten in-Kraft-Text (§ 4 Abs. 5 Satz 1): "Im
+    Rahmen der psychiatrischen häuslichen Krankenpflege sind die relevanten Bezugspersonen der oder des
+    Versicherten einzubeziehen und im Umgang mit deren oder dessen Erkrankung anzuleiten, soweit dies
+    im Einzelfall notwendig und erwünscht ist." Satz 2: "Zudem soll die Pflege in den (gemeinde-)psychiatrischen
+    Verbund oder anderer vernetzter Behandlungsstrukturen eingebunden, das Umfeld beteiligt und die soziale
+    Integration gewährleistet werden." Die Anleitung/Beratung der An- und Zugehörigen ist damit immanenter,
+    normativ vorgegebener Leistungsbestandteil der pHKP nach Nr. 27a, kein freiwilliges Add-on. Bindungsstärke:
+    "sind ... einzubeziehen und ... anzuleiten" (Muss/Soll), einzelfallbezogen begrenzt durch "soweit
+    notwendig und erwünscht".'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.2
+  - qb3.3.5
+  - qb3.3.6
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 3 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Pflegedokumentation muss erkennen lassen: (a) Einschätzung der Ausgangslage
+  bei An-/Zugehörigen vor Beginn (QPR Teil 1a S.207: "Vor Beginn der Anleitung und Beratung sollte ...
+  eine Einschätzung der Ausgangslage bei den An- und Zugehörigen erfolgt sein"); (b) ob verfügbare, bereite
+  und geeignete Bezugspersonen im (Wohn-)Umfeld identifiziert wurden; (c) konkret durchgeführte Anleitungs-/Beratungsma'

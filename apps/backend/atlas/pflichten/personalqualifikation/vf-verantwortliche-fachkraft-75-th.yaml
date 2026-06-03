@@ -1,0 +1,109 @@
+id: vf-verantwortliche-fachkraft-75-th
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Thüringen
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: Rahmenvertrag gemäß § 75 SGB XI zur ambulanten pflegerischen Versorgung im Freistaat Thüringen
+    (zwischen den Landesverbänden der Pflegekassen und den Vereinigungen der Träger der ambulanten Pflegeeinrichtungen).
+    Die konkreten Personal-/VF-Regelungen stehen in Abschnitt IV, § 20 ("Sicherstellung der Leistungen,
+    Qualifikation des Personals") sowie § 8 (organisatorische Voraussetzungen). Die fachliche Qualifikation
+    der VF selbst wird in § 20 Abs. 3/4 ausdrücklich an die bundeseinheitliche Qualitätsvereinbarung nach
+    § 80 SGB XI (heute Maßstäbe und Grundsätze nach § 113 SGB XI i.V.m. § 71 SGB XI) delegiert und NICHT
+    landesspezifisch ausformuliert.
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.biva.de/dokumente/gesetze/Landesrahmenvertrag_AP_TH.pdf
+  abgerufen: '2026-06-03'
+  fassung: Ursprungsfassung 04.07.2005; letzte Änderung laut PDF-Metadaten 15.02.2016. Die bei vdek hinterlegte
+    Fassung weist diese
+  fundstelle_in_quelle: § 20 Abs. 1 und 4 (Personal/Qualifikation), § 20 Abs. 5 (Vertretung), § 20 Abs.
+    6 (Meldepflicht bei Wechsel/Unterschreitung), § 8 Buchst. d (Führungszeugnis VF), Abschnitt IV des
+    Rahmenvertrags. Quali
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - TH
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Thüringen nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Indirekt geregelt für die Mindestausstattung:
+    § 20 Abs. 1 RV: ''Zu einem Pflegedienst sollen mindestens 3 sozialversicherungspflichtige Mitarbeiter
+    im Umfang von drei Vollzeitstellen gehören.'' Eine ausdrückliche eigenständige Klausel ''die verantwortliche
+    Pflegefachkraft muss sozialversicherungspflichtig beschäftigt sein'' enthält der Rahmenvertrag nicht;
+    die VF/PDL ist jedoch über die Vollzeitbeschäftigungspflicht (§ 20 Abs. 1 S. 5) und die svp-Mindestausstattung
+    erfasst. | Mindestumfang: § 20 Abs. 1 S. 5 RV: ''Der/die Pflegedienstleiter/in muß vollzeitbeschäftigt
+    sein.'' Vollzeit-Anforderung (keine konkrete Wochenstundenzahl genannt). Ergänzend: ''Die Stellvertretung
+    muß eine Pflegefachkraft sein.'' Mindestausstattung: 3 sozialversicherungspflichtige Mitarbeiter im
+    Umfang von 3 Vollzeitstellen (Soll). | Stellensplitting: Im Rahmenvertrag nicht ausdrücklich geregelt/keine
+    Quote genannt. Die Vollzeitbeschäftigungspflicht der PDL (§ 20 Abs. 1) spricht gegen eine geteilte
+    VF-Funktion; eine ausdrückliche Zulassung oder Quote für Stellensplitting fehlt. (open question) |
+    Inhaber als VF: Im Rahmenvertrag nicht ausdrücklich geregelt. Es gibt keine Klausel, die den Inhaber
+    als VF ausschließt; Voraussetzung wäre, dass der Inhaber die Qualifikationsanforderungen nach § 80
+    SGB XI erfüllt und die Vollzeitbeschäftigungspflicht der PDL einhält ('
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Thüringen
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'DATIERUNG FALSCH (Kernfehler): Die Recherche gibt fassung_stand mit ''Ursprungsfassung 04.07.2005;
+    letzte Aenderung laut PDF-Metadaten 15.02.2016'' an. Das sind aber nur PDF-Datei-Timestamps, NICHT
+    die rechtliche Fassung. Der Vertragstext selbst sagt in §38 Abs.1 woertlich: ''Dieser Rahmenvertrag
+    tritt am 01.10.1995 in Kraft.'' und ist unterzeichnet ''Erfurt, den 26. September 1995.'' Der Vertrag
+    stammt also aus 1995, nicht 2005.'
+  - 'Die offizielle vdek-Thueringen-Fassung ist ein gescanntes PDF ''Stand 20.02.2008'' (Metadaten: FUJITSU-Scanner
+    + Adobe Paper Capture, modDate 2008-02-20) - bestaetigt ebenfalls NICHT 2005/2016. Die vdek-Seite
+    labelt das Dokument zwar als ''Rahmenvertrag ... §75 SGB XI - 2024'', das ist aber nur das Listing-/Pruefjahr;
+    der materielle Personaltext ist unveraendert die Fassung von 1995 (Stand-Scan 2008). Ein inhaltlich
+    neu gefasster ambulanter Rahmenvertrag TH 2024 existiert NICHT - die open_question zur Aktualitaet
+    ist also berechtigt, die Datierung aber dennoch falsch (1995, nicht 2005).'
+  - 'ALLE woertlichen §-Zitate verifiziert und korrekt: §20 Titel ''Sicherstellung der Leistungen, Qualifikation
+    des Personals''; §20 Abs.1 (''mindestens 3 sozialversicherungspflichtige Mitarbeiter im Umfang von
+    drei Vollzeitstellen'', ''Der/die Pflegedienstleiter/in muss vollzeitbeschaeftigt sein'', ''Die Stellvertretung
+    muss eine Pflegefachkraft sein''); §20 Abs.3 (Qualifikation -> Qualitaetsvereinbarung §80 SGB XI);
+    §20 Abs.4 (Nachweis VF+Stellvertretung); §20 Abs.5 (Vertretung + 6-Monats-Meldepflicht, woertlich
+    deckungsgleich); §20 Abs.6 Nr.2 (Meldepflicht bei Wechsel PDL); §8 Buchst.d (''Polizeiliches Fuehrungszeugnis
+    fuer die verantwortliche Pflegefachkraft''). Kein Zitat refutiert.'
+  - 'Bundes-MuG-Werte (auf die §20 Abs.3 verweist) gegen den GKV-SV-Vereinbarungstext (MuG ambulante Pflege,
+    Stand 24.10.2023) geprueft und BESTAETIGT: Nr.2.3.2.3 Weiterbildung ''Mindeststundenzahl, die 460
+    Stunden nicht unterschreiten soll''; Nr.2.3.2.2 Berufserfahrung ''innerhalb der letzten acht Jahre
+    mindestens zwei Jahre ... hauptberuflich''.'
+  - 'Praezisierung zur svp-Beschaeftigung der VF: Die Recherche sagt korrekt, dass der TH-Rahmenvertrag
+    (1995) KEINE eigenstaendige svp-Wortlaut-Klausel fuer die VF hat. ABER die referenzierte Bundes-MuG
+    hat sie sehr wohl explizit: Nr.2.3.2.5 ''Die verantwortliche Pflegefachkraft muss in dieser Funktion
+    in einem sozialversicherungspflichtigen Beschaeftigungsverhaeltnis taetig sein.'' Die Recherche behandelt
+    sv_pflichtig nur ''indirekt'' und uebersieht diese ausdrueckliche Bundesregelung, auf die der TH-Vertrag
+    verweist.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Aktualität: Die auffindbare
+  Fassung datiert auf 2005 mit Änderung 2016; ein neuerer/neu gefasster ambulanter Rahmenvertrag Thüringen
+  war öffentlich nicht eindeutig auffindbar. Es ist offen, ob zwische | OFFEN: Konkrete VF-Qualifikation
+  (460-Stunden-Weiterbildung, 2 Jahre Berufserfahrung) ergibt sich nicht aus dem TH-Rahmenvertrag selbst,
+  sondern aus dem dort referenzierten bundeseinheitlichen Standard (§ 80 | OFFEN: Stellensplitting der
+  VF-Funktion auf mehrere Personen: keine ausdrückliche Quote/Regelung im Rahmenvertrag gefunden.'

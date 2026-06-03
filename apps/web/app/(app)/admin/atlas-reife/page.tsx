@@ -55,6 +55,7 @@ interface ReifeStatsResponse {
   entwurf: number;
   review: number;
   freigegeben: number;
+  ueberarbeitung: number;
   gesamt: number;
   live_sichtbar: number;
 }
@@ -70,13 +71,14 @@ interface AtlasReifeAuditEntry {
   created_at: string;
 }
 
-type ReifeFilter = "all" | "entwurf" | "review" | "freigegeben";
+type ReifeFilter = "all" | "entwurf" | "review" | "freigegeben" | "ueberarbeitung";
 
 const FILTER_LABEL: Record<ReifeFilter, string> = {
   all: "Alle",
   entwurf: "Entwurf",
   review: "Review",
   freigegeben: "Freigegeben",
+  ueberarbeitung: "Überarbeitung",
 };
 
 function reifeBadgeTone(
@@ -84,6 +86,7 @@ function reifeBadgeTone(
 ): "gray" | "yellow" | "green" | "red" {
   if (reife === "freigegeben") return "green";
   if (reife === "review") return "yellow";
+  if (reife === "ueberarbeitung") return "red";
   return "gray";
 }
 
@@ -91,6 +94,7 @@ function reifeLabel(reife: string): string {
   if (reife === "freigegeben") return "Freigegeben";
   if (reife === "review") return "Review";
   if (reife === "entwurf") return "Entwurf";
+  if (reife === "ueberarbeitung") return "Überarbeitung";
   return reife;
 }
 
@@ -280,6 +284,7 @@ export default function AtlasReifeAdminPage() {
             <AtlasReifeStatTile
               freigegeben={stats.freigegeben}
               review={stats.review}
+              ueberarbeitung={stats.ueberarbeitung}
               entwurf={stats.entwurf}
             />
           </CardBody>
@@ -288,16 +293,12 @@ export default function AtlasReifeAdminPage() {
 
       {/* Filter-Chips + Suche */}
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        {(["all", "entwurf", "review", "freigegeben"] as ReifeFilter[]).map(
+        {(["all", "entwurf", "review", "ueberarbeitung", "freigegeben"] as ReifeFilter[]).map(
           (f) => {
             const count =
               f === "all"
                 ? stats?.gesamt ?? rows?.length ?? 0
-                : f === "entwurf"
-                  ? stats?.entwurf ?? 0
-                  : f === "review"
-                    ? stats?.review ?? 0
-                    : stats?.freigegeben ?? 0;
+                : stats?.[f as "entwurf" | "review" | "freigegeben" | "ueberarbeitung"] ?? 0;
             const active = filter === f;
             return (
               <button

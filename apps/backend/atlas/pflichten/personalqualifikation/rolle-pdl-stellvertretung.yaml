@@ -7,17 +7,16 @@ tags:
 - leitung
 - weiterbildung
 - dienstplan
-readiness_qb_refs:
-- 4.1.2
-- 5.5.2
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) — Anforderungen an die verantwortliche Pflegefachkraft, i. V. m. Rahmenvertrag nach
-    § 75 SGB XI NRW
+  gesetz: Sozialgesetzbuch XI (SGB XI) — Anforderungen an die verantwortliche Pflegefachkraft, i. V. m.
+    Rahmenvertrag nach § 75 SGB XI NRW
   paragraph: § 71 Abs. 3 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__71.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 71 Abs. 3 SGB XI (Grundanforderung verantwortliche Pflegefachkraft) — Stellvertretungs-Spezifizierung
     über Landes-Rahmenvertrag NRW; konkrete Klausel manuell nachtragen
+  fassung: SGB XI § 71 in der ab 2023 geltenden Fassung (Pflegefachperson-Begriff seit Pflegeberufereform/BEEP;
+    geprüft gesetze-im-
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,12 +30,13 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: 'Jeder ambulante Pflegedienst in NRW muss eine ständige Stellvertretung der verantwortlichen Pflegefachkraft
-    (PDL) benennen, die selbst alle Voraussetzungen einer PDL erfüllt: Pflegefachkraft-Examen, mindestens zwei Jahre hauptberufliche
-    Tätigkeit in der Pflege innerhalb der letzten fünf Jahre und eine abgeschlossene Weiterbildung zur Leitung einer pflegerischen
-    Einheit im Umfang von mindestens 460 Stunden. Eine normale Pflegefachkraft ohne PDL-Weiterbildung reicht für die Vertretung
-    im Urlaubs- oder Krankheitsfall nicht aus. Die Vertretungszeiten müssen im Dienstplan eindeutig dokumentiert sein (wer
-    vertritt wann); der MD prüft das im Rahmen der Qualitätsprüfung.'
+  beschreibung: 'Jeder ambulante Pflegedienst in NRW muss eine ständige Stellvertretung der verantwortlichen
+    Pflegefachkraft (PDL) benennen, die selbst alle Voraussetzungen einer PDL erfüllt: Pflegefachkraft-Examen,
+    mindestens zwei Jahre hauptberufliche Tätigkeit in der Pflege innerhalb der letzten fünf Jahre und
+    eine abgeschlossene Weiterbildung zur Leitung einer pflegerischen Einheit im Umfang von mindestens
+    460 Stunden. Eine normale Pflegefachkraft ohne PDL-Weiterbildung reicht für die Vertretung im Urlaubs-
+    oder Krankheitsfall nicht aus. Die Vertretungszeiten müssen im Dienstplan eindeutig dokumentiert sein
+    (wer vertritt wann); der MD prüft das im Rahmen der Qualitätsprüfung.'
   verantwortlich:
   - inhaber
   - pdl
@@ -50,8 +50,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen) — Sanktionsnorm
-    prüfungsbedürftig
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen)
+    — Sanktionsnorm prüfungsbedürftig
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -72,26 +72,37 @@ historie:
   aenderung: initial erfasst (memory-only-Recherche, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FEHLER (tragend): Beschreibung sagt ''mindestens
+  zwei Jahre hauptberufliche Tätigkeit in der Pflege innerhalb der letzten FÜNF Jahre'' — § 71 Abs. 3
+  SGB FIX: FEHLER (tragend): identischer 5-Jahre-Fehler in inferenz[0].dann.begruendung (''2 Jahre Berufserfahrung
+  in den letzten 5 Jahren'') und in inferenz[0].ne FIX: PRÄZISIERUNG: § 71 SGB XI enthält KEINE ausdrückliche
+  Regelung zur ständigen Stellvertretung. § 71 Abs. 1 = Definition ambulant, Abs. 2 = Definition s OFFEN:
+  Exakte Klausel/Ziffer im NRW-Landesrahmenvertrag nach § 75 Abs. 1 SGB XI (ambulant), die die volle PDL-Qualifikation
+  für OFFEN: Aktuelle gültige Fassung/Stand des NRW-Rahmenvertrags ambulant unsicher: verfügbare Quelle
+  datiert auf 2003/letzte Änder || Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell
+  verifizieren vor Atlas-Reife review/freigegeben.
 
-  Kernaussage „Stellvertretung mit voller PDL-Qualifikation" ist für NRW Praxisstandard und wird vom MD im Rahmen der Regelprüfung
-  kontrolliert; die explizite Quelle liegt im Landes-Rahmenvertrag nach § 75 SGB XI (NRW) bzw. in den Empfehlungen des GKV-Spitzenverbandes
-  nach § 132a Abs. 1 SGB V (mindestens 460 Std. Weiterbildung Leitung einer pflegerischen Einheit).
+  Kernaussage „Stellvertretung mit voller PDL-Qualifikation" ist für NRW Praxisstandard und wird vom MD
+  im Rahmen der Regelprüfung kontrolliert; die explizite Quelle liegt im Landes-Rahmenvertrag nach § 75
+  SGB XI (NRW) bzw. in den Empfehlungen des GKV-Spitzenverbandes nach § 132a Abs. 1 SGB V (mindestens
+  460 Std. Weiterbildung Leitung einer pflegerischen Einheit).
 
-  Andere Bundesländer haben teils geringere Anforderungen an die Vertretung — daher Geltungsbereich bewusst auf [NW] beschränkt;
-  für weitere Länder eigene Pflicht-IDs anlegen (z. B. rolle-pdl-stellvertretung-by, rolle-pdl-stellvertretung-bw …) sobald
-  Quellenlage je Land verifiziert ist.
+  Andere Bundesländer haben teils geringere Anforderungen an die Vertretung — daher Geltungsbereich bewusst
+  auf [NW] beschränkt; für weitere Länder eigene Pflicht-IDs anlegen (z. B. rolle-pdl-stellvertretung-by,
+  rolle-pdl-stellvertretung-bw …) sobald Quellenlage je Land verifiziert ist.
 
-  Abhängigkeit `rolle-pdl` ist als Stub gesetzt — die Basis-Pflicht (verantwortliche Pflegefachkraft nach § 71 SGB XI) ist
-  noch nicht im Atlas und muss separat erfasst werden.
+  Abhängigkeit `rolle-pdl` ist als Stub gesetzt — die Basis-Pflicht (verantwortliche Pflegefachkraft nach
+  § 71 SGB XI) ist noch nicht im Atlas und muss separat erfasst werden.
 
-  Frequenz `kontinuierlich`, weil die Anforderung strukturell durchgehend gilt (nicht periodisch nachzuweisen, sondern dauerhaft
-  sicherzustellen).
+  Frequenz `kontinuierlich`, weil die Anforderung strukturell durchgehend gilt (nicht periodisch nachzuweisen,
+  sondern dauerhaft sicherzustellen).
 
-  `sanktion.geldbusse_bis_eur` bewusst `null` — keine direkte Bußgeldnorm bekannt; primäres Risiko ist Kündigung des Versorgungsvertrags
-  nach § 74 SGB XI durch die Pflegekassen.
-
-  '
+  `sanktion.geldbusse_bis_eur` bewusst `null` — keine direkte Bußgeldnorm bekannt; primäres Risi'
 inferenz:
 - wenn:
     bundesland: NW
@@ -105,9 +116,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ambulante Pflegedienste in NRW mit SGB-XI- oder SGB-V-Versorgungsvertrag benoetigen zwingend eine staendige
-      Stellvertretung der PDL mit voller PDL-Qualifikation (Examen + 2 Jahre Berufserfahrung in den letzten 5 Jahren + 460-Std-Weiterbildung
-      Leitung pflegerischer Einheit). Pruefungsrelevant durch MD (QPR QB6).
+    begruendung: Ambulante Pflegedienste in NRW mit SGB-XI- oder SGB-V-Versorgungsvertrag benoetigen zwingend
+      eine staendige Stellvertretung der PDL mit voller PDL-Qualifikation (Examen + 2 Jahre Berufserfahrung
+      in den letzten 5 Jahren + 460-Std-Weiterbildung Leitung pflegerischer Einheit). Pruefungsrelevant
+      durch MD (QPR QB6).
     next_steps:
     - Qualifikationsnachweise der Stellvertretung pruefen (Examen, Berufserfahrung, 460-Std-Weiterbildungs-Zertifikat)
     - Schriftliche Benennung der Stellvertretung dokumentieren
@@ -118,9 +130,9 @@ inferenz:
       - NW
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Diese Pflicht-Variante ist bewusst auf NRW (Rahmenvertrag § 75 SGB XI NW) beschraenkt. Andere Bundeslaender
-      haben abweichende Stellvertretungs-Anforderungen — eigene laenderspezifische Pflicht-ID erforderlich. Vor Anwendung
-      Quellenlage im jeweiligen Landesrahmenvertrag pruefen.
+    begruendung: Diese Pflicht-Variante ist bewusst auf NRW (Rahmenvertrag § 75 SGB XI NW) beschraenkt.
+      Andere Bundeslaender haben abweichende Stellvertretungs-Anforderungen — eigene laenderspezifische
+      Pflicht-ID erforderlich. Vor Anwendung Quellenlage im jeweiligen Landesrahmenvertrag pruefen.
 - wenn:
     branche:
       not_in:
@@ -128,6 +140,31 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht gilt explizit nur fuer ambulante Pflege und ambulante Intensivpflege. Stationaere Einrichtungen,
-      Tagespflege etc. haben eigene Stellvertretungs-Regelungen (z.B. Landes-Heimgesetze).
+    begruendung: Pflicht gilt explizit nur fuer ambulante Pflege und ambulante Intensivpflege. Stationaere
+      Einrichtungen, Tagespflege etc. haben eigene Stellvertretungs-Regelungen (z.B. Landes-Heimgesetze).
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'FEHLER (tragend): Beschreibung sagt ''mindestens zwei Jahre hauptberufliche Tätigkeit in der Pflege
+    innerhalb der letzten FÜNF Jahre'' — § 71 Abs. 3 SGB XI verlangt ''eine praktische Berufserfahrung
+    in d'
+  - 'FEHLER (tragend): identischer 5-Jahre-Fehler in inferenz[0].dann.begruendung (''2 Jahre Berufserfahrung
+    in den letzten 5 Jahren'') und in inferenz[0].next_steps — überall auf ''acht Jahre'' (innerhalb der'
+  - 'PRÄZISIERUNG: § 71 SGB XI enthält KEINE ausdrückliche Regelung zur ständigen Stellvertretung. § 71
+    Abs. 1 = Definition ambulant, Abs. 2 = Definition stationär, Abs. 3 = Qualifikationsanforderungen
+    (gi'
+  - 'BESTÄTIGT: quelle.paragraph ''§ 71 Abs. 3 SGB XI'' ist für die Grundqualifikation (Examen + Berufserfahrung
+    + 460-Std-Weiterbildung Leitung pflegerischer Einheit) korrekt. Achtung: dies ist NICHT der ty'
+  - 'BESTÄTIGT durch Suche zum NRW-Rahmenvertrag § 75: für die ständige Stellvertretung gilt die GLEICHE
+    Qualifikationsanforderung wie für die PDL (2 Jahre in 8 Jahren, davon ein qualifizierender Anteil;
+    4'
+  - 'BESTÄTIGT/PRÄZISIERT Sanktion: § 74 SGB XI ist die korrekte Folgenorm (Kündigung Versorgungsvertrag).
+    Kündigung knüpft an § 72 Abs. 3 SGB XI an (Wegfall Zulassungsvoraussetzung), nicht generisch an ''W'

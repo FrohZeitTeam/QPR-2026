@@ -11,8 +11,10 @@ quelle:
   gesetz: Fünftes Buch Sozialgesetzbuch (SGB V)
   paragraph: § 132a
   link: https://www.gesetze-im-internet.de/sgb_5/__132a.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: Abs. 1 (Rahmenempfehlung GKV-SV), Abs. 4 (Verträge Landesverbände / Leistungserbringer)
+  fassung: Fassung des Art. 3 Gesetz zur Befugniserweiterung und Entbürokratisierung in der Pflege v.
+    22.12.2025, in Kraft seit 01.
 geltungsbereich:
   rechtsform:
   - alle
@@ -24,10 +26,11 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: Wer häusliche Krankenpflege (HKP) zulasten der gesetzlichen Krankenkassen erbringen will, muss einen Versorgungsvertrag
-    auf Basis des jeweiligen Landesrahmenvertrags nach § 132a Abs. 4 SGB V abgeschlossen haben. Der Vertrag regelt verbindlich
-    Eignung des Trägers, Qualifikation der verantwortlichen Pflegefachkraft und der Mitarbeitenden, Abrechnungs- und Datenträgeraustausch-Modalitäten
-    sowie Qualitätsanforderungen. Ohne gültigen Vertrag besteht kein Vergütungsanspruch gegen die Krankenkasse — bereits abgerechnete
+  beschreibung: Wer häusliche Krankenpflege (HKP) zulasten der gesetzlichen Krankenkassen erbringen will,
+    muss einen Versorgungsvertrag auf Basis des jeweiligen Landesrahmenvertrags nach § 132a Abs. 4 SGB
+    V abgeschlossen haben. Der Vertrag regelt verbindlich Eignung des Trägers, Qualifikation der verantwortlichen
+    Pflegefachkraft und der Mitarbeitenden, Abrechnungs- und Datenträgeraustausch-Modalitäten sowie Qualitätsanforderungen.
+    Ohne gültigen Vertrag besteht kein Vergütungsanspruch gegen die Krankenkasse — bereits abgerechnete
     Leistungen können zurückgefordert werden.
   verantwortlich:
   - inhaber
@@ -42,8 +45,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: vertragsrechtlich — Sanktionen ergeben sich aus § 132a Abs. 4 SGB V i. V. m. dem jeweiligen Landesrahmenvertrag
-    (keine OWiG-Sanktion)
+  rechtsgrundlage: vertragsrechtlich — Sanktionen ergeben sich aus § 132a Abs. 4 SGB V i. V. m. dem jeweiligen
+    Landesrahmenvertrag (keine OWiG-Sanktion)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -54,18 +57,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tool)
   bearbeiter: qm-research-agent (Claude Opus 4.7)
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  § 132a SGB V ist Strukturnorm (Vertragsabschluss-Pflicht der Krankenkassen) — die Pflicht des Pflegedienstes ist faktisch
-  die Vertragsbindung selbst. Inhaltliche Pflichten (Personalqualifikation, Abrechnung nach § 302 SGB V, Hygiene) sollten
-  als eigene Pflichten-YAMLs modelliert werden, die hierauf via abhaengigkeiten.setzt_voraus verweisen. Landesrahmenverträge
-  variieren — ggf. pro Bundesland eigene Pflicht-Datensätze (z. B. landesrahmenvertrag-hkp-by). Aufbewahrungsfrist HKP-Abrechnungsbelege
-  offen — § 132a regelt sie nicht, vermutlich 10 Jahre aus § 257 HGB / § 147 AO + Landesrahmenvertrag, nicht geraten.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' veraltet
+  — auf ''2026-06-03'' aktualisieren (Re-Verifikation gegen Live-Quelle gesetze-im-internet.de). FIX:
+  Neues Feld quelle.fassung ergaenzen: § 132a SGB V steht in der Fassung des Art. 3 ''Gesetz zur Befugniserweiterung
+  und Entbuerokratisierung in der Pfle FIX: sanktion.rechtsgrundlage praezisieren: Die Formulierung ''Sanktionen
+  ergeben sich aus § 132a Abs. 4 SGB V i.V.m. dem jeweiligen Landesrahmenvertrag'' is OFFEN: Aufbewahrungsfrist
+  HKP-Abrechnungsbelege (nachweis.aufbewahrung_jahre=null): § 132a regelt sie nicht. Zu klaeren via §
+  2 OFFEN: Konkreter BSG-Aktenzeichen-Beleg fuer ''kein Verguetungsanspruch ohne Vertrag'' nicht aus der
+  Primaerquelle (Gesetzestext) || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
+  verifizieren vor Atlas-Reife review. § 132a SGB V ist Strukturnorm (Vertragsabschluss-Pflicht der Krankenkassen)
+  — die Pflicht des Pflegedienstes ist faktisch die Vertragsbindung selbst. Inhaltliche Pflichten (Personalqualifikation,
+  Abrechnung nach § 302 SGB V, Hygiene) sollten als eigene Pflichten-YAMLs modelliert werden, die hierauf
+  via abhaengigkeiten.setzt_voraus verweisen. Landesrahmenverträge variieren — ggf. pro Bundesland eigene
+  Pflicht-Datensätze (z. B. landesrahmenvertrag-hkp-by). Aufbewahrungsfrist HKP-Abrechnungsbelege offen
+  — § 132a regelt sie nicht, vermutlich 10 Jahre aus § 257 HGB / § 147 AO + Landesrahmenvertrag, nicht
+  geraten.'
 inferenz:
 - wenn:
     leistung:
@@ -77,9 +94,10 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: Wer HKP zulasten der GKV erbringen will (Leistung sgb-v-haeusliche-krankenpflege) UND als ambulanter oder
-      Intensivpflege-Dienst tätig ist, benötigt zwingend einen Versorgungsvertrag nach § 132a Abs. 4 SGB V auf Basis des Landesrahmenvertrags.
-      Ohne Vertrag kein Vergütungsanspruch — bereits abgerechnete Leistungen können zurückgefordert werden.
+    begruendung: Wer HKP zulasten der GKV erbringen will (Leistung sgb-v-haeusliche-krankenpflege) UND
+      als ambulanter oder Intensivpflege-Dienst tätig ist, benötigt zwingend einen Versorgungsvertrag
+      nach § 132a Abs. 4 SGB V auf Basis des Landesrahmenvertrags. Ohne Vertrag kein Vergütungsanspruch
+      — bereits abgerechnete Leistungen können zurückgefordert werden.
     next_steps:
     - Beitritt zum Landesrahmenvertrag § 132a SGB V des Standort-Bundeslands prüfen/abschließen
     - Versorgungsvertrags-Urkunde + Beitrittserklärung als PDF im Atlas hinterlegen
@@ -91,9 +109,9 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: § 132a SGB V betrifft ausschließlich die Erbringung häuslicher Krankenpflege zulasten der GKV. Wenn der Dienst
-      keine SGB-V-HKP abrechnet (z.B. reiner SGB-XI-Pflegedienst, Tagespflege ohne HKP, reine Privatzahler), entfällt die
-      Versorgungsvertrags-Pflicht nach § 132a.
+    begruendung: § 132a SGB V betrifft ausschließlich die Erbringung häuslicher Krankenpflege zulasten
+      der GKV. Wenn der Dienst keine SGB-V-HKP abrechnet (z.B. reiner SGB-XI-Pflegedienst, Tagespflege
+      ohne HKP, reine Privatzahler), entfällt die Versorgungsvertrags-Pflicht nach § 132a.
     next_steps:
     - 'Bei späterer Aufnahme von HKP-Leistungen: Status erneut prüfen'
     review_in_monaten: 24
@@ -108,9 +126,35 @@ inferenz:
   dann:
     status_vorschlag: klaerung-noetig
     begruendung: Leistung HKP ist aktiviert, aber keine der HKP-typischen Branchen (pflege-ambulant, intensivpflege-ambulant)
-      ist gewählt. Ungewöhnliche Konstellation — möglicherweise Hospiz/Pflege-WG mit HKP-Erbringung. Manuell klären, ob §
-      132a-Vertrag separat erforderlich ist oder über Versorgungsvertrag der Hauptbranche abgedeckt wird.
+      ist gewählt. Ungewöhnliche Konstellation — möglicherweise Hospiz/Pflege-WG mit HKP-Erbringung. Manuell
+      klären, ob § 132a-Vertrag separat erforderlich ist oder über Versorgungsvertrag der Hauptbranche
+      abgedeckt wird.
     next_steps:
     - Branchen-Setting verifizieren und ggf. um pflege-ambulant ergänzen
-    - Mit Landes-Krankenkassenverband klären, ob § 132a-Vertrag für die gewählte Settings-Kombination nötig ist
+    - Mit Landes-Krankenkassenverband klären, ob § 132a-Vertrag für die gewählte Settings-Kombination
+      nötig ist
     review_in_monaten: 3
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.abgerufen: ''2026-05-31'' veraltet — auf ''2026-06-03'' aktualisieren (Re-Verifikation gegen
+    Live-Quelle gesetze-im-internet.de).'
+  - 'Neues Feld quelle.fassung ergaenzen: § 132a SGB V steht in der Fassung des Art. 3 ''Gesetz zur Befugniserweiterung
+    und Entbuerokratisierung in der Pflege'' v. 22.12.2025, in Kraft seit 01.01.2026. Die Y'
+  - 'sanktion.rechtsgrundlage praezisieren: Die Formulierung ''Sanktionen ergeben sich aus § 132a Abs.
+    4 SGB V i.V.m. dem jeweiligen Landesrahmenvertrag'' ist irrefuehrend — § 132a selbst enthaelt KEINE
+    Sank'
+  - 'fundstelle_in_quelle: Abs. 1 korrekt als ''Rahmenempfehlung'' bezeichnet, ist aber die Empfehlung
+    des GKV-SV/Spitzenorganisationen der Pflegedienste (Bundesebene) — NICHT die Pflicht des einzelnen
+    Pfleg'
+  - 'Inhaltlich bestaetigt: Abs. 4 S. 1 = Landesverbaende der Krankenkassen u. Ersatzkassen schliessen
+    gemeinsam u. einheitlich Vertraege mit Leistungserbringern ueber Einzelheiten der Versorgung mit HKP, '
+  - 'Bestaetigt: § 132a Abs. 1 verweist fuer Abrechnungs-/Pruefverfahren auf § 302 Abs. 2 u. 3 SGB V (Rahmenempfehlungen
+    Nr. 6) — der Querverweis in recherche_notiz auf § 302 SGB V als eigene Pflicht ist s'

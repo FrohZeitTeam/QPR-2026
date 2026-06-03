@@ -1,0 +1,99 @@
+id: mdqpr-1b-mug-mug-ambulant-teil-1b-betreuungsdienste-3-1-3-erfassen-vo
+titel: 'MuG ambulant Teil 1b (Betreuungsdienste) — 3.1.3 ''Erfassen von Informationen'' + 3.1.4 ''Maßnahmenplanung''
+  (ergänzend 3.1.2 ''Erstgespräch''): Einbezug von Bedürfnissen/Interessen/Sicht der versorgten Per'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Maßstäbe und Grundsätze (MuG) für die Qualität in der ambulanten Pflege nach § 113 SGB XI, Teil
+    1b – Ambulante Betreuungsdienste, Abschnitte 3.1.3 (Erfassen von Informationen) und 3.1.4 (Maßnahmenplanung);
+    ergänzend 3.1.2 (Erstgespräch)
+  paragraph: MuG ambulant Teil 1b Abschnitt 3.1.3 (Erfassen von Informationen) und 3.1.4 (Maßnahmenplanung);
+    ergänzend 3.1.2 (Erstgespräch). NICHT Teil 1a 3.1.3/3.1.3.1 — diese betreffen die Pflegedienste.
+  link: https://gs-qsa-pflege.de/wp-content/uploads/2025/11/MuG-ambulant-Teil-1a-und-1b-Vereinbarungstext.pdf
+  abgerufen: '2026-06-03'
+  fassung: MuG ambulant 'in der ambulanten Pflege vom 27. Mai 2011 — Vom 28. April 2025' (Bekanntmachung
+    der Geschäftsstelle Qualit
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Direkteste Pflichtquelle hinter QB1.1.2. Da das Item aus ''QPR ambulante Pflege Teil
+    1b – Ambulante Betreuungsdienste'' stammt (Leitfrage 2 zu QA 1.1 Aufnahmemanagement: ''Wurden die
+    versorgte Person bzw. ihre An- und Zugehörigen [inkl. Bevollmächtigte] zu ihrer Sichtweise bei der
+    Informationssammlung und der Planung und Vereinbarung von Maßnahmen befragt?''), ist die einschlägige
+    MuG-Norm der BETREUUNGSDIENST-Teil 1b, NICHT Teil 1a (Pflegedienste). MuG Teil 1b 3.1.3 ''Erfassen
+    von Informationen'' (wörtlich): ''Der ambulante Betreuungsdienst erfasst die Bedürfnisse und Interessen
+    des pflegebedürftigen Menschen und legt in Absprache mit dem pflegebedürftigen Menschen bzw. dessen
+    Bevollmächtigten/Betreuer und auf Wunsch des pflegebedürftigen Menschen mit den An- und Zugehörigen
+    fest, welche Aufgaben durch den ambulanten Betreuungsdienst übernommen werden.'' MuG Teil 1b 3.1.4
+    ''Maßnahmenplanung'' (wörtlich): ''Die pflegerische Betreuung sowie die Hilfen bei der Haushaltsführung
+    sind entsprechend den vertraglich vereinbarten Leistungen sowie individuellen Wünschen, Bedürfnissen
+    und Bedarfen der pflegebedürftigen Menschen zu planen und anlassbezogen zu aktualisieren.'' MuG Teil
+    1b 3.1.2 ''Erstgespräch'' (wörtlich): ''... die individuellen Gewohnheiten und Erwartungen des pflegebedürftigen
+    Menschen [sind] zu besprechen.'' Damit ist exakt das von der Leitfrage geprüfte Erheben/Befragen der
+    Sichtweise (in Absprache mit der versorgten Person bzw. Bevollmächtigten/Betreuer/An- und Zugehörigen)
+    sowie d'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.1
+  - qb1.1.2
+  - qb1.2.2
+  - qb1.2.3
+  - qb1.3.1
+  - qb1.4.1
+  - qb1.4.2
+  - qb2.1.1
+  - qb2.1.3
+  - qb2.2.2
+  - qb2.2.3
+  - qb3.1.1
+  - qb3.1.2
+  - qb3.1.3
+  - qb3.1.4
+  - qb3.2.1
+  - qb3.2.2
+  - qb3.3.1
+  - qb3.3.3
+  - qb3.3.4
+  - qb5.2.4
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 21 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb5.2.4] CODE-MAPPING WIDERLEGT (vom Dossier korrekt erkannt): Der Aufgaben-Header nennt das Item
+    ''QB3.2.4 (QB3 — Hygiene/Einrichtungsebene)''. Primaerquelle QP'
+  - '[qb5.2.4] ATLAS-INTERNE BESTAETIGUNG der Korrektur: Bereits vorhandene YAML pflichten/md-qpr/mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh.'
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.2.2, qb2.2.3, qb3.2.1, qb3.3.1,
+  qb3.3.4, qb5.2.4) | OFFENE PINPOINTS vor Freigabe prüfen (disputed QB-Items: qb5.2.4) | Erfüllung: Nachweisbar
+  über die Betreuungsdokumentation (MuG Teil 1b 3.1.7: u.a. ''Informationssammlung zur pflegerischen Betreuung
+  ... [Bedürfnisse, Wünsche, Probleme, Fähigkeiten]''), in der die geäußerten Wünsche/Bedürfnisse und
+  die Sichtweise der versorgten Person (bzw. Bevollmächtigter/Betreuer/An- und Zugehöriger) erkennbar
+  erfasst und in die Maßnahmen-/Betreuungsplanung sowie den Vertrag nach § 120 SGB '

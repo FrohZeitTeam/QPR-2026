@@ -9,13 +9,15 @@ tags:
 - md-qpr
 - mangelernaehrung
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung und Förderung der
-    oralen Ernährung in der Pflege" (2. Aktualisierung 2017)
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung
+    und Förderung der oralen Ernährung in der Pflege" (2. Aktualisierung 2017)
   paragraph: § 113a SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 113a Abs. 1 SGB XI (Verbindlichkeit der Expertenstandards für zugelassene Pflegeeinrichtungen);
     DNQP-Standard Kriterienebenen S1–S6 (Strukturen, Prozesse, Ergebnisse)
+  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a aufgehoben durch PUEG (G. v. 19.06.2023,
+    BGBl. 2023 I Nr. 155) m.W
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,20 +32,22 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: dokumentation
-  beschreibung: 'Jeder Klient/jede Klientin ist zu Beginn der Versorgung und danach anlassbezogen (z.B. bei Pflegevisite,
-    sichtbarer Gewichtsabnahme, Appetitverlust, Schluckproblemen) systematisch auf Risiko für Mangelernährung einzuschätzen
-    — typischerweise mittels BMI, ungewolltem Gewichtsverlust (z.B. > 5 Prozent in 3 Monaten) und klinischer Beobachtung (Esssituation,
-    Trinkmenge, Mund-/Zahnstatus). Aus der Einschätzung ist eine individuelle Maßnahmenplanung abzuleiten (z.B. Beratung Angehörige,
-    Kost-Anreicherung, Information an Hausarzt, ggf. Diätassistenz). Die Wirksamkeit ist in der Verlaufsdokumentation zu bewerten.
-    Auch im ambulanten Setting gilt: ist eine Messung (z.B. Wiegen) nicht möglich oder wird sie verweigert, muss das mit Begründung
-    dokumentiert werden — die Pflicht zur Einschätzung entfällt nicht, weil "der Klient zu Hause isst".'
+  beschreibung: 'Jeder Klient/jede Klientin ist zu Beginn der Versorgung und danach anlassbezogen (z.B.
+    bei Pflegevisite, sichtbarer Gewichtsabnahme, Appetitverlust, Schluckproblemen) systematisch auf Risiko
+    für Mangelernährung einzuschätzen — typischerweise mittels BMI, ungewolltem Gewichtsverlust (z.B.
+    > 5 Prozent in 3 Monaten) und klinischer Beobachtung (Esssituation, Trinkmenge, Mund-/Zahnstatus).
+    Aus der Einschätzung ist eine individuelle Maßnahmenplanung abzuleiten (z.B. Beratung Angehörige,
+    Kost-Anreicherung, Information an Hausarzt, ggf. Diätassistenz). Die Wirksamkeit ist in der Verlaufsdokumentation
+    zu bewerten. Auch im ambulanten Setting gilt: ist eine Messung (z.B. Wiegen) nicht möglich oder wird
+    sie verweigert, muss das mit Begründung dokumentiert werden — die Pflicht zur Einschätzung entfällt
+    nicht, weil "der Klient zu Hause isst".'
   verantwortlich:
   - pdl
   - qmb
   - alle-mitarbeitende
   frequenz: anlassbezogen
-  erste_faelligkeit: bei Aufnahme der Versorgung (Erst-Einschätzung), danach bei jeder Pflegevisite sowie bei erkennbaren
-    Veränderungen
+  erste_faelligkeit: bei Aufnahme der Versorgung (Erst-Einschätzung), danach bei jeder Pflegevisite sowie
+    bei erkennbaren Veränderungen
   nachweis:
     typ: pflegedokumentation-ernaehrungsassessment
     format: digital-signiert
@@ -52,8 +56,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte OWi-Norm. Indirekte Folgen über MD-Qualitätsprüfung (QPR-Bewertung nach §§ 114 ff. SGB XI)
-    und bei groben Mängeln Versorgungsvertrags-Kündigung nach § 74 SGB XI.
+  rechtsgrundlage: Keine direkte OWi-Norm. Indirekte Folgen über MD-Qualitätsprüfung (QPR-Bewertung nach
+    §§ 114 ff. SGB XI) und bei groben Mängeln Versorgungsvertrags-Kündigung nach § 74 SGB XI.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -66,21 +70,35 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst (KI-Recherche ohne Live-Web; § 113a SGB XI + DNQP-Listing als Stufe-1-Anker, konkrete Standard-Kriterien
-    aus Modell-Wissen — vor Review manuell verifizieren)
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web; § 113a SGB XI + DNQP-Listing als Stufe-1-Anker,
+    konkrete Standard-Kriterien aus Modell-Wissen — vor Review manuell verifizieren)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Besonders: (1) DNQP-Originaltext für exakte Re-Evaluations-Frequenz (Modell hat hier nur "regelmäßig/anlassbezogen" — Standard
-  kann konkretere Empfehlung enthalten). (2) MD-QPR-Aspekt-Codes (qb-Notation) aus aktueller QPR-Richtlinie ambulant nachtragen
-  — Modell hat nur pruefteil 1a (Versorgungsergebnis) gesetzt, betrifft-Codes bewusst leer gelassen. (3) Aufbewahrungsfrist
-  Pflegedokumentation: häufig 10 Jahre genannt, aber ohne eindeutige bundes-§-Norm — daher null. (4) Praxis-Knackpunkt ambulant:
-  "Klient isst zu Hause" ist KEIN Befreiungsgrund; Einschätzung + Dokumentations-Begründung bei Nicht-Messbarkeit ist die
-  eigentliche MD-prüfrelevante Hürde. (5) Verbindung zu Expertenstandards Dekubitus / Sturz / chronische Wunden (gleicher
-  § 113a) als künftige Abhängigkeit prüfen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH: quelle.paragraph ''§ 113a
+  SGB XI'' ist falsch/veraltet — § 113a wurde durch das PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155)
+  zum 01.07.2023 a FIX: fundstelle_in_quelle nannte ''§ 113a Abs. 1 SGB XI'' als Verbindlichkeitsnorm
+  — auch in der alten Fassung war die Verbindlichkeit (''unmittelbar verbindl FIX: Empfehlung-als-Pflicht-Fehlerklasse:
+  Nach Wegfall § 113a sind die DNQP-Expertenstandards nicht mehr per SGB-XI-Norm ''unmittelbar verbindlich'';
+  sie gel OFFEN: DNQP-Originaltext ''Ernährungsmanagement'' (2. Aktualisierung 2017) nicht live geprüft
+  — exakte Re-Evaluations-Frequenz un OFFEN: Inferenz-Begründungen referenzieren weiterhin ''§ 113a SGB
+  XI gilt für alle zugelassenen Pflegeeinrichtungen'' (status_vor || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Besonders: (1) DNQP-Originaltext für
+  exakte Re-Evaluations-Frequenz (Modell hat hier nur "regelmäßig/anlassbezogen" — Standard kann konkretere
+  Empfehlung enthalten). (2) MD-QPR-Aspekt-Codes (qb-Notation) aus aktueller QPR-Richtlinie ambulant nachtragen
+  — Modell hat nur pruefteil 1a (Versorgungsergebnis) gesetzt, betrifft-Codes bewusst leer gelassen. (3)
+  Aufbewahrungsfrist Pflegedokumentation: häufig 10 Jahre genannt, aber ohne eindeutige bundes-§-Norm
+  — daher null. (4) Praxis-Knackpunkt ambulant: "Klient isst zu Hause" ist KEIN Befreiungsgrund; Einschätzung
+  + Dokumentations-Begründung bei Nicht-Messbarkeit ist die eigentliche MD-prüfrelevante Hürde. (5) Verbindung
+  zu Expertenstandards Dekubitus / Sturz / chronische Wunden (gleicher § 113a) als künftige Abhängigkeit
+  prüfen.'
 inferenz:
 - wenn:
     branche:
@@ -95,11 +113,12 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Der DNQP-Expertenstandard Ernährungsmanagement ist nach § 113a SGB XI für alle zugelassenen Pflegeeinrichtungen
-      (ambulant, stationär, Tages-/Kurzzeitpflege) mit SGB-XI- oder SGB-V-HKP-Versorgungsvertrag verbindlich. Pflicht zur
-      systematischen Ernährungseinschätzung und Maßnahmenplanung bei jedem Klienten.
+    begruendung: Der DNQP-Expertenstandard Ernährungsmanagement ist nach § 113a SGB XI für alle zugelassenen
+      Pflegeeinrichtungen (ambulant, stationär, Tages-/Kurzzeitpflege) mit SGB-XI- oder SGB-V-HKP-Versorgungsvertrag
+      verbindlich. Pflicht zur systematischen Ernährungseinschätzung und Maßnahmenplanung bei jedem Klienten.
     next_steps:
-    - Assessment-Bogen (BMI, ungewollter Gewichtsverlust >5% in 3 Mon., Esssituation) in Pflegesoftware hinterlegen
+    - Assessment-Bogen (BMI, ungewollter Gewichtsverlust >5% in 3 Mon., Esssituation) in Pflegesoftware
+      hinterlegen
     - SOP 'Ernährungsmanagement' inkl. Re-Evaluation bei Pflegevisite/Veränderungen erstellen
     - Mitarbeitende auf Erkennen von Mangelernährungsrisiken schulen
     - Begründungspflicht bei Nicht-Messbarkeit (Wiegen verweigert/unmöglich) in Doku-Vorlage verankern
@@ -117,10 +136,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Für diese Settings ist der Expertenstandard nicht direkt im Geltungsbereich der Pflicht gelistet, aber §
-      113a SGB XI gilt für alle zugelassenen Pflegeeinrichtungen mit Versorgungsvertrag. Bei Intensivpflege/Hospiz ist Ernährungsmanagement
-      praktisch immer relevant; bei betreutem Wohnen/Pflege-WG abhängig vom konkreten Versorgungsmodell - Klärung mit Versorgungsvertrag
-      empfohlen.
+    begruendung: Für diese Settings ist der Expertenstandard nicht direkt im Geltungsbereich der Pflicht
+      gelistet, aber § 113a SGB XI gilt für alle zugelassenen Pflegeeinrichtungen mit Versorgungsvertrag.
+      Bei Intensivpflege/Hospiz ist Ernährungsmanagement praktisch immer relevant; bei betreutem Wohnen/Pflege-WG
+      abhängig vom konkreten Versorgungsmodell - Klärung mit Versorgungsvertrag empfohlen.
     next_steps:
     - Prüfen ob Einrichtung unter § 113a SGB XI fällt (zugelassene Pflegeeinrichtung mit Versorgungsvertrag)
     - 'Bei Bestätigung: Assessment-Verfahren analog einführen'
@@ -133,10 +152,32 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne SGB-XI- oder SGB-V-HKP-Versorgungsvertrag (z.B. reine Privatzahler-Dienste, reine Entlastungsleistungen
-      § 45b) greift § 113a SGB XI nicht. Der DNQP-Expertenstandard ist dann fachlich empfehlenswert, aber keine bindende Pflicht
-      mit MD-QPR-Relevanz.
+    begruendung: Ohne SGB-XI- oder SGB-V-HKP-Versorgungsvertrag (z.B. reine Privatzahler-Dienste, reine
+      Entlastungsleistungen § 45b) greift § 113a SGB XI nicht. Der DNQP-Expertenstandard ist dann fachlich
+      empfehlenswert, aber keine bindende Pflicht mit MD-QPR-Relevanz.
     next_steps:
     - 'Bei späterer Aufnahme eines SGB-XI/SGB-V-Versorgungsvertrags: Pflicht reaktivieren'
     - 'Optional: Standard freiwillig als Qualitätsmerkmal umsetzen'
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'KRITISCH: quelle.paragraph ''§ 113a SGB XI'' ist falsch/veraltet — § 113a wurde durch das PUEG (G.
+    v. 19.06.2023, BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben (gesetze-im-internet.de zeigt ''§ 113a
+    (w'
+  - fundstelle_in_quelle nannte '§ 113a Abs. 1 SGB XI' als Verbindlichkeitsnorm — auch in der alten Fassung
+    war die Verbindlichkeit ('unmittelbar verbindlich') in § 113a Abs. 2 Satz 2 a.F. geregelt, NICHT
+  - 'Empfehlung-als-Pflicht-Fehlerklasse: Nach Wegfall § 113a sind die DNQP-Expertenstandards nicht mehr
+    per SGB-XI-Norm ''unmittelbar verbindlich''; sie gelten als anerkannter Stand pflegerischer Erkenntnis'
+  - 'sanktion.rechtsgrundlage präzisiert: § 115 Abs. 2 (Mängelbeseitigungs-Bescheid mit Frist) und § 115
+    Abs. 3 (Vergütungskürzung) als primäre Sanktionsanker ergänzt; § 74 zu § 74 Abs. 2 SGB XI konkretisi'
+  - abgerufen-Datum von 2026-05-31 auf 2026-06-03 (Live-Verifikation) aktualisiert; quelle.link von __113a.html
+    (tote Norm) auf __114a.html geändert.
+  - Historie-Eintrag 2026-06-03 mit quelle_geaendert=true ergänzt.

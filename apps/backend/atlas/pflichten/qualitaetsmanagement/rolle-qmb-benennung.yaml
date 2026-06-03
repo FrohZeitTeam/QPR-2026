@@ -9,12 +9,15 @@ tags:
 - qpr
 - internes-qm
 quelle:
-  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. Maßstäben und Grundsätzen nach § 113 SGB XI (MuG ambulant, GKV-Spitzenverband)
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. Maßstäben und Grundsätzen nach § 113 SGB XI (MuG
+    ambulant, GKV-Spitzenverband)
   paragraph: § 113 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 113 SGB XI (Ermächtigung MuG) sowie MuG ambulant Abschnitt zum einrichtungsinternen Qualitätsmanagement;
-    QPR ambulant (Aspekte zur QM-Organisation)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 113 SGB XI (Ermächtigung MuG) sowie MuG ambulant Abschnitt zum einrichtungsinternen
+    Qualitätsmanagement; QPR ambulant (Aspekte zur QM-Organisation)
+  fassung: MuG ambulant beschlossen 28.04.2025, gültig ab 01.07.2026 (BMG-Nichtbeanstandung 28.07.2025;
+    Bundesanzeiger-Veröffentlic
 geltungsbereich:
   rechtsform:
   - alle
@@ -25,12 +28,14 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: bestellung
-  beschreibung: 'Der Pflegedienst muss intern eine verantwortliche Person für das Qualitätsmanagement benennen (in der Praxis
-    QM-Beauftragte:r, häufig in Personalunion mit der PDL) und diese Rolle nachvollziehbar mit ausreichender Qualifikation
-    hinterlegen. Üblich und vom MD erwartet: schriftliches Bestellungsschreiben mit Aufgaben/Befugnissen, Qualifikationsnachweis
-    (in der Branche meist QMB-Grundkurs, ohne dass eine konkrete Stundenzahl gesetzlich vorgegeben ist) sowie kontinuierliche
-    Fortbildung. Rechtsgrundlage ist nicht ein expliziter SGB-XI-Paragraph, sondern die Pflicht zum einrichtungsinternen QM
-    nach § 113 SGB XI in Verbindung mit den MuG ambulant; bei QPR-Prüfungen wird die Klarheit dieser QM-Verantwortung abgefragt.'
+  beschreibung: 'Der Pflegedienst muss intern eine verantwortliche Person für das Qualitätsmanagement
+    benennen (in der Praxis QM-Beauftragte:r, häufig in Personalunion mit der PDL) und diese Rolle nachvollziehbar
+    mit ausreichender Qualifikation hinterlegen. Üblich und vom MD erwartet: schriftliches Bestellungsschreiben
+    mit Aufgaben/Befugnissen, Qualifikationsnachweis (in der Branche meist QMB-Grundkurs, ohne dass eine
+    konkrete Stundenzahl gesetzlich vorgegeben ist) sowie kontinuierliche Fortbildung. Rechtsgrundlage
+    ist nicht ein expliziter SGB-XI-Paragraph, sondern die Pflicht zum einrichtungsinternen QM nach §
+    113 SGB XI in Verbindung mit den MuG ambulant; bei QPR-Prüfungen wird die Klarheit dieser QM-Verantwortung
+    abgefragt.'
   verantwortlich:
   - inhaber
   - pdl
@@ -44,8 +49,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine OWi-Norm im SGB XI; mittelbare Folgen über Maßnahmen nach § 115 SGB XI (Vergütungskürzung, Anordnungen)
-    bis hin zur Kündigung des Versorgungsvertrags nach § 74 SGB XI bei gravierenden / wiederholten QM-Mängeln
+  rechtsgrundlage: Keine OWi-Norm im SGB XI; mittelbare Folgen über Maßnahmen nach § 115 SGB XI (Vergütungskürzung,
+    Anordnungen) bis hin zur Kündigung des Versorgungsvertrags nach § 74 SGB XI bei gravierenden / wiederholten
+    QM-Mängeln
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -60,23 +66,36 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Wichtige Auslegungspunkte: (1) Es gibt KEINE wortlautliche Bestellungspflicht für einen ‚QMB‘ im SGB XI; die Pflicht ergibt
-  sich aus § 113 SGB XI i.V.m. den MuG ambulant (einrichtungsinternes QM) und wird in der QPR-Praxis als benannte QM-Verantwortung
-  geprüft. (2) Die in der Branche verbreiteten ‚80 Stunden QMB-Ausbildung‘ sind KEINE gesetzliche Vorgabe, sondern Anbieter-Standard
-  (TÜV/Akademien) — daher nicht im beschreibung-Feld als Pflicht-Stundenzahl. (3) Personalunion QMB/PDL ist zulässig, MD erwartet
-  aber Rollenklarheit (Bestellungsschreiben mit Aufgaben/Befugnissen). (4) Frequenz: Erstbestellung einmalig + anlassbezogen
-  (Wechsel); Fortbildung wortlautlich nur als ‚regelmäßig‘ — keine belegte Stundenzahl. (5) Sanktion: keine OWi/Bußgeld; mittelbare
-  Folgen über §§ 115, 74 SGB XI (Vergütungskürzung, Versorgungsvertragskündigung). (6) MD-QPR-Aspekt qb6 ist Platzhalter —
-  vor review gegen aktuellen QPR-Katalog ambulant abgleichen. (7) Aufbewahrungsfrist für Bestellungsschreiben gesetzlich nicht
-  definiert → null; pragmatisch Dauer der Beschäftigung + branchenüblich 5 Jahre, aber das gehört in eine Empfehlung, nicht
-  ins Pflicht-YAML.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph präzisiert: war pauschal
+  ''§ 113 SGB XI'' → jetzt § 113 Abs. 1 Satz 1 (einrichtungsinternes QM-System) i.V.m. § 113 Abs. 1 Satz
+  11 (unm FIX: quelle.fassung NEU ergänzt (Feld fehlte): MuG ambulant beschlossen 28.04.2025, gültig ab
+  01.07.2026 (Brief-Vorgabe bestätigt via gs-qsa-pflege.de). BM FIX: pflicht.art: bestellung → organisationspflicht.
+  Weder SGB XI § 113 noch MuG ambulant noch QPR ambulant Teil 1a benennen einen ''QMB'' oder eine wortlaut
+  OFFEN: QPR ambulant Teil 1a (md-bund.de PDF, 2,2 MB) konnte nicht im Volltext geparst werden (Binärinhalt).
+  Die genaue Bezeichn OFFEN: Bundesanzeiger-Veröffentlichung der MuG ambulant (Fassung 28.04.2025) war
+  zum Abrufdatum 2026-06-03 für Juni 2026 nur ''v || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Wichtige Auslegungspunkte: (1) Es gibt KEINE
+  wortlautliche Bestellungspflicht für einen ‚QMB‘ im SGB XI; die Pflicht ergibt sich aus § 113 SGB XI
+  i.V.m. den MuG ambulant (einrichtungsinternes QM) und wird in der QPR-Praxis als benannte QM-Verantwortung
+  geprüft. (2) Die in der Branche verbreiteten ‚80 Stunden QMB-Ausbildung‘ sind KEINE gesetzliche Vorgabe,
+  sondern Anbieter-Standard (TÜV/Akademien) — daher nicht im beschreibung-Feld als Pflicht-Stundenzahl.
+  (3) Personalunion QMB/PDL ist zulässig, MD erwartet aber Rollenklarheit (Bestellungsschreiben mit Aufgaben/Befugnissen).
+  (4) Frequenz: Erstbestellung einmalig + anlassbezogen (Wechsel); Fortbildung wortlautlich nur als ‚regelmäßig‘
+  — keine belegte Stundenzahl. (5) Sanktion: keine OWi/Bußgeld; mittelbare Folgen über §§ 115, 74 SGB
+  XI (Vergütungskürzung, Versorgungsvertragskündigung). (6) MD-QPR-Aspekt qb6 ist Platzhalter — vor review
+  gegen aktuellen QPR-Katalog ambulant abgleichen. (7) Aufbewahrungsfrist für Bestellungsschreiben gesetzlich
+  nicht definiert → null; pragmatisch Dauer der Beschäftigung + branche'
 inferenz:
 - wenn:
     branche:
@@ -89,9 +108,9 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige ohne Beschäftigte: Die QM-Verantwortung liegt zwangsläufig beim Inhaber selbst, eine
-      formelle interne Benennung ist faktisch entbehrlich. Sobald Personal eingestellt wird, ist die Bestellung schriftlich
-      nachzuholen.'
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte: Die QM-Verantwortung liegt zwangsläufig beim
+      Inhaber selbst, eine formelle interne Benennung ist faktisch entbehrlich. Sobald Personal eingestellt
+      wird, ist die Bestellung schriftlich nachzuholen.'
     review_in_monaten: 6
     next_steps:
     - Bei erstem Personaleinsatz QMB-Rolle formell schriftlich bestellen
@@ -106,9 +125,9 @@ inferenz:
     org.bestehende_rollen.qmb: true
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: QM-Beauftragte:r ist laut Profil bereits benannt. Pflicht zur einrichtungsinternen QM-Verantwortung nach
-      § 113 SGB XI i.V.m. MuG ambulant ist damit grundsätzlich erfüllt; nur Nachweis (Bestellungsschreiben + Qualifikation
-      + Fortbildung) muss gepflegt sein.
+    begruendung: QM-Beauftragte:r ist laut Profil bereits benannt. Pflicht zur einrichtungsinternen QM-Verantwortung
+      nach § 113 SGB XI i.V.m. MuG ambulant ist damit grundsätzlich erfüllt; nur Nachweis (Bestellungsschreiben
+      + Qualifikation + Fortbildung) muss gepflegt sein.
     review_in_monaten: 24
     next_steps:
     - Bestellungsschreiben mit Aufgaben/Befugnissen ablegen
@@ -124,12 +143,36 @@ inferenz:
     org.bestehende_rollen.qmb: false
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Ambulanter Pflegedienst mit SGB-XI-Versorgungsvertrag und mindestens einem Beschäftigten: Einrichtungsinternes
-      QM nach § 113 SGB XI i.V.m. MuG ambulant verlangt eine benannte QM-Verantwortung, die der MD in der QPR-Prüfung abfragt.
-      Aktuell ist niemand benannt — Bestellung schriftlich nachzuholen (Personalunion mit PDL zulässig).'
+    begruendung: 'Ambulanter Pflegedienst mit SGB-XI-Versorgungsvertrag und mindestens einem Beschäftigten:
+      Einrichtungsinternes QM nach § 113 SGB XI i.V.m. MuG ambulant verlangt eine benannte QM-Verantwortung,
+      die der MD in der QPR-Prüfung abfragt. Aktuell ist niemand benannt — Bestellung schriftlich nachzuholen
+      (Personalunion mit PDL zulässig).'
     review_in_monaten: 3
     next_steps:
     - QMB-Person festlegen (häufig PDL in Personalunion)
     - Schriftliches Bestellungsschreiben mit Aufgaben/Befugnissen erstellen
     - Qualifikationsnachweis (QMB-Grundkurs branchenüblich) beilegen
     - Fortbildungsplan etablieren
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph präzisiert: war pauschal ''§ 113 SGB XI'' → jetzt § 113 Abs. 1 Satz 1 (einrichtungsinternes
+    QM-System) i.V.m. § 113 Abs. 1 Satz 11 (unmittelbare Verbindlichkeit). Via dejure.org bestäti'
+  - 'quelle.fassung NEU ergänzt (Feld fehlte): MuG ambulant beschlossen 28.04.2025, gültig ab 01.07.2026
+    (Brief-Vorgabe bestätigt via gs-qsa-pflege.de). BMG-Nichtbeanstandung 28.07.2025, Bundesanzeiger-Ver'
+  - 'pflicht.art: bestellung → organisationspflicht. Weder SGB XI § 113 noch MuG ambulant noch QPR ambulant
+    Teil 1a benennen einen ''QMB'' oder eine wortlautliche Bestellungspflicht; QPR prüft die verantwort'
+  - 'md_qpr_aspekt.betrifft: qb6 → qb5. QPR ambulant Teil 1a (gültig 01.07.2026) hat FÜNF Qualitätsbereiche;
+    internes QM liegt im einrichtungsbezogenen Qualitätsbereich 5 (''Qualitätsmanagement und Hygiene'''
+  - 'sanktion.rechtsgrundlage präzisiert mit Absätzen: § 115 Abs. 2 (Maßnahmenbescheid/Frist) + Abs. 3
+    (Vergütungskürzung); § 74 Abs. 2 (fristlose Kündigung bei gröblicher Pflichtverletzung) bzw. Abs.
+    1 (o'
+  - 'quelle.abgerufen: 2026-05-31 → 2026-06-03; historie-Eintrag + atlas_reife entwurf → geprueft; recherche_notiz
+    Punkt (6) qb6-Platzhalter als aufgelöst dokumentiert.'

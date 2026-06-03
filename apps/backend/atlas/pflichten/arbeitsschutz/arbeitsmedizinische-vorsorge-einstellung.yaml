@@ -12,9 +12,11 @@ quelle:
   gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)
   paragraph: § 4 i. V. m. Anhang Teil 2 Abs. 1
   link: https://www.gesetze-im-internet.de/arbmedvv/__4.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 4 Pflichtvorsorge; Anhang Teil 2 (Biologische Arbeitsstoffe) Abs. 1 Nr. 2 — nicht gezielte Tätigkeiten
-    mit regelmäßigem Kontakt zu Körperflüssigkeiten, Ausscheidungen oder Geweben
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 4 Pflichtvorsorge; Anhang Teil 2 (Biologische Arbeitsstoffe) Abs. 1 Nr. 2 —
+    nicht gezielte Tätigkeiten mit regelmäßigem Kontakt zu Körperflüssigkeiten, Ausscheidungen oder Geweben
+  fassung: Neugefasst/zuletzt geändert mit Stand 16.05.2026 (BGBl. 2026 I Nr. 136); Anhang Teil 2 in Kraft
+    seit 31.10.2013
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,18 +30,19 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: 'Vor Aufnahme einer Tätigkeit mit regelmäßigem Kontakt zu Körperflüssigkeiten, Ausscheidungen oder Geweben
-    (z.B. Wundversorgung, Inkontinenzversorgung, Injektionen, Blutentnahme) muss der Pflegedienst arbeitsmedizinische Pflichtvorsorge
-    beim Betriebsarzt veranlassen — Termin organisieren, Mitarbeitende freistellen, Kosten tragen. Inhalt: Beratung zu biologischen
-    Arbeitsstoffen, Angebot der Hepatitis-B-Impfung, ggf. weitere Impfangebote. Mitarbeitende sind zur Teilnahme verpflichtet;
-    ohne nachweisliche Vorsorge darf die Tätigkeit nicht aufgenommen werden. Vorsorgebescheinigung in der Personalakte ablegen,
-    Eintrag in die Vorsorgekartei.'
+  beschreibung: 'Vor Aufnahme einer Tätigkeit mit regelmäßigem Kontakt zu Körperflüssigkeiten, Ausscheidungen
+    oder Geweben (z.B. Wundversorgung, Inkontinenzversorgung, Injektionen, Blutentnahme) muss der Pflegedienst
+    arbeitsmedizinische Pflichtvorsorge beim Betriebsarzt veranlassen — Termin organisieren, Mitarbeitende
+    freistellen, Kosten tragen. Inhalt: Beratung zu biologischen Arbeitsstoffen, Angebot der Hepatitis-B-Impfung,
+    ggf. weitere Impfangebote. Mitarbeitende sind zur Teilnahme verpflichtet; ohne nachweisliche Vorsorge
+    darf die Tätigkeit nicht aufgenommen werden. Vorsorgebescheinigung in der Personalakte ablegen, Eintrag
+    in die Vorsorgekartei.'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme der gefährdenden Tätigkeit (i. d. R. bei Einstellung); Nachfolgevorsorge nach betriebsärztlicher
-    Festlegung
+  erste_faelligkeit: vor Aufnahme der gefährdenden Tätigkeit (i. d. R. bei Einstellung); Nachfolgevorsorge
+    nach betriebsärztlicher Festlegung
   nachweis:
     typ: vorsorgebescheinigung-und-vorsorgekartei
     format: pdf
@@ -59,22 +62,36 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, claude-opus-4-7, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
 - datum: '2026-05-31'
-  aenderung: als Alias von 'arbmedvv-pflichtvorsorge-pflege' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  aenderung: als Alias von 'arbmedvv-pflichtvorsorge-pflege' markiert (Dedup-Pass nach ADR 0002/0003,
+    dedup-aktionsplan)
   bearbeiter: lucas+claude (dedup-auto-apply)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offen: konkrete Nachfolge-Frequenz (AMR, nicht ArbMedVV), Aufbewahrungsfrist Vorsorgekartei (vermutlich bis Ende Beschäftigungsverhältnis
-  bzw. 40 Jahre bei bestimmten Biostoffen — ArbMedVV § 3 Abs. 4 prüfen), exakte Bußgeldhöhe ArbSchG § 25 (vermutet 25.000
-  €, nicht verifiziert). Hepatitis-B-Impfangebot ist Teil der Pflichtvorsorge, separate Pflicht-YAML aus BioStoffV/TRBA 250
-  sinnvoll. Abgrenzung zur Angebotsvorsorge (§ 5 ArbMedVV) für Tätigkeiten ohne regelmäßigen Körperflüssigkeits-Kontakt: eigene
-  Pflicht-ID nötig. Achse: lebenszyklus (Einstellung).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Anhang-Fundstelle FALSCH: YAML zitiert
+  ''Anhang Teil 2 Abs. 1 Nr. 2 — nicht gezielte Tätigkeiten mit regelmäßigem Kontakt zu Körperflüssigkeiten''.
+  Korr FIX: Sanktions-Rechtsgrundlage FALSCH: YAML nennt ''ArbMedVV § 9 i.V.m. ArbSchG § 25''. § 9 ArbMedVV
+  regelt jedoch den Ausschuss für Arbeitsmedizin (AfAMed), FIX: Konkrete OWi-Verweisung präzisieren: §
+  10 Abs. 1 Nr. 1 ArbMedVV (''entgegen § 4 Abs. 1 eine Pflichtvorsorge nicht oder nicht rechtzeitig veranlasst'')
+  i OFFEN: Aufbewahrungsfrist Vorsorgekartei (§ 3 Abs. 4 ArbMedVV i.V.m. BioStoffV-Anhang): bis Ende der
+  Tätigkeit vs. 10/40 Jahre  OFFEN: Nachfolge-/Wiederholungsfristen der Pflichtvorsorge regelt die AMR
+  (Arbeitsmedizinische Regel), nicht die ArbMedVV selbs || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Offen: konkrete Nachfolge-Frequenz (AMR, nicht
+  ArbMedVV), Aufbewahrungsfrist Vorsorgekartei (vermutlich bis Ende Beschäftigungsverhältnis bzw. 40 Jahre
+  bei bestimmten Biostoffen — ArbMedVV § 3 Abs. 4 prüfen), exakte Bußgeldhöhe ArbSchG § 25 (vermutet 25.000
+  €, nicht verifiziert). Hepatitis-B-Impfangebot ist Teil der Pflichtvorsorge, separate Pflicht-YAML aus
+  BioStoffV/TRBA 250 sinnvoll. Abgrenzung zur Angebotsvorsorge (§ 5 ArbMedVV) für Tätigkeiten ohne regelmäßigen
+  Körperflüssigkeits-Kontakt: eigene Pflicht-ID nötig. Achse: lebenszyklus (Einstellung).'
 inferenz:
 - wenn:
     branche:
@@ -88,8 +105,8 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: In allen pflegerischen Branchen besteht regelmäßiger Kontakt zu Körperflüssigkeiten/Ausscheidungen/Geweben
-      (Wundversorgung, Inkontinenz, Injektionen). ArbMedVV § 4 i.V.m. Anhang Teil 2 Abs. 1 fordert Pflichtvorsorge vor Aufnahme
-      der Tätigkeit — d.h. bei jeder Einstellung.
+      (Wundversorgung, Inkontinenz, Injektionen). ArbMedVV § 4 i.V.m. Anhang Teil 2 Abs. 1 fordert Pflichtvorsorge
+      vor Aufnahme der Tätigkeit — d.h. bei jeder Einstellung.
     next_steps:
     - Betriebsarztvertrag prüfen / Betriebsarzt beauftragen
     - Prozess 'Pflichtvorsorge vor Einstellung' im Onboarding-SOP verankern (Termin, Freistellung, Kostenübernahme)
@@ -101,7 +118,32 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Bei betreutem Wohnen / Pflege-WG hängt es davon ab, ob das Personal selbst pflegerische Tätigkeiten mit Körperflüssigkeits-Kontakt
-      durchführt oder nur Betreuungs-/Hauswirtschaftsleistungen. Erst nach Klärung der Tätigkeitsprofile entscheidbar (ggf.
-      parallel Angebotsvorsorge nach § 5 ArbMedVV).
+    begruendung: Bei betreutem Wohnen / Pflege-WG hängt es davon ab, ob das Personal selbst pflegerische
+      Tätigkeiten mit Körperflüssigkeits-Kontakt durchführt oder nur Betreuungs-/Hauswirtschaftsleistungen.
+      Erst nach Klärung der Tätigkeitsprofile entscheidbar (ggf. parallel Angebotsvorsorge nach § 5 ArbMedVV).
 alias_of: arbmedvv-pflichtvorsorge-pflege
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'Anhang-Fundstelle FALSCH: YAML zitiert ''Anhang Teil 2 Abs. 1 Nr. 2 — nicht gezielte Tätigkeiten
+    mit regelmäßigem Kontakt zu Körperflüssigkeiten''. Korrekt ist ''Anhang Teil 2 Abs. 1 Nr. 3 Buchstabe
+    c Do'
+  - 'Sanktions-Rechtsgrundlage FALSCH: YAML nennt ''ArbMedVV § 9 i.V.m. ArbSchG § 25''. § 9 ArbMedVV regelt
+    jedoch den Ausschuss für Arbeitsmedizin (AfAMed), NICHT Ordnungswidrigkeiten. Korrekte OWi-/Straf-N'
+  - 'Konkrete OWi-Verweisung präzisieren: § 10 Abs. 1 Nr. 1 ArbMedVV (''entgegen § 4 Abs. 1 eine Pflichtvorsorge
+    nicht oder nicht rechtzeitig veranlasst'') ist ordnungswidrig i. S. d. § 25 Abs. 1 Nr. 1 ArbSc'
+  - 'Bußgeldhöhe FALSCH/geklärt: recherche_notiz vermutet 25.000 EUR. Tatsächlich verweist § 10 ArbMedVV
+    auf § 25 Abs. 1 NR. 1 ArbSchG; § 25 Abs. 2 ArbSchG ordnet Nr.-1-Verstößen eine Geldbuße bis 5.000
+    EU'
+  - 'Straftatbestand ergänzen: Bei vorsätzlicher Handlung mit Gefährdung von Leben/Gesundheit eines Beschäftigten
+    greift § 10 Abs. 2 ArbMedVV i. V. m. § 26 Nr. 2 ArbSchG (Straftat) — in sanktion.weitere_fo'
+  - 'Beschäftigungsverbot ohne Vorsorge: Die Aussage ''ohne nachweisliche Vorsorge darf die Tätigkeit
+    nicht aufgenommen werden'' beruht auf § 4 Abs. 2 ArbMedVV (''Der Arbeitgeber darf eine Tätigkeit nur
+    ausüb'

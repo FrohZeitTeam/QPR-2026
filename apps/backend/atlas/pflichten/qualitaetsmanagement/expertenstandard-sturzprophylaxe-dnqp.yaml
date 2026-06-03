@@ -8,15 +8,15 @@ tags:
 - md-pruefung
 - risikoeinschaetzung
 - pflegedokumentation
-readiness_qb_refs:
-- 6.2.3
 quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
   paragraph: § 113a
   link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: '§ 113a Abs. 1 SGB XI: Verbindlichkeit konsentierter Expertenstandards für zugelassene Pflegeeinrichtungen
-    — Wortlaut menschlich zu verifizieren.'
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: '§ 113a Abs. 1 SGB XI: Verbindlichkeit konsentierter Expertenstandards für zugelassene
+    Pflegeeinrichtungen — Wortlaut menschlich zu verifizieren.'
+  fassung: § 113 SGB XI i.d.F. des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege
+    (BEEP) v. 22.12.2025 (BGB
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,21 +27,23 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der ambulante Pflegedienst muss den Expertenstandard „Sturzprophylaxe in der Pflege" (DNQP) in der jeweils
-    geltenden Fassung umsetzen. Konkret heißt das: Bei jedem Klienten wird zu Beginn der Versorgung systematisch eingeschätzt,
-    ob ein Sturzrisiko vorliegt (z. B. mit standardisiertem Assessment wie Tinetti, DEGAM-Risikofragen oder gleichwertig —
-    Instrument wählt die Einrichtung). Liegt ein Risiko vor, werden Klient und Angehörige zu Sturzursachen informiert und
-    beraten, und es werden Maßnahmen geplant: Bewegungsförderung, Hilfsmittel-Check (Rollator, Schuhe, Brille), Anpassung
-    der Wohnumgebung (Stolperquellen, Beleuchtung, Haltegriffe), Medikamenten-Review im Zusammenspiel mit Hausarzt. Mitarbeitende
-    sind im Standard geschult; das interne Wissen wird aktuell gehalten. Bei jedem Sturzereignis wird ein Sturzprotokoll erstellt
-    und die Risikoeinschätzung neu vorgenommen. Die Einrichtung evaluiert ihre Sturzprophylaxe regelmäßig im internen Audit.
-    Bei MD-Qualitätsprüfungen (QPR ambulant) ist die Anwendung des Expertenstandards anhand der Pflegedokumentation belegbar.'
+  beschreibung: 'Der ambulante Pflegedienst muss den Expertenstandard „Sturzprophylaxe in der Pflege"
+    (DNQP) in der jeweils geltenden Fassung umsetzen. Konkret heißt das: Bei jedem Klienten wird zu Beginn
+    der Versorgung systematisch eingeschätzt, ob ein Sturzrisiko vorliegt (z. B. mit standardisiertem
+    Assessment wie Tinetti, DEGAM-Risikofragen oder gleichwertig — Instrument wählt die Einrichtung).
+    Liegt ein Risiko vor, werden Klient und Angehörige zu Sturzursachen informiert und beraten, und es
+    werden Maßnahmen geplant: Bewegungsförderung, Hilfsmittel-Check (Rollator, Schuhe, Brille), Anpassung
+    der Wohnumgebung (Stolperquellen, Beleuchtung, Haltegriffe), Medikamenten-Review im Zusammenspiel
+    mit Hausarzt. Mitarbeitende sind im Standard geschult; das interne Wissen wird aktuell gehalten. Bei
+    jedem Sturzereignis wird ein Sturzprotokoll erstellt und die Risikoeinschätzung neu vorgenommen. Die
+    Einrichtung evaluiert ihre Sturzprophylaxe regelmäßig im internen Audit. Bei MD-Qualitätsprüfungen
+    (QPR ambulant) ist die Anwendung des Expertenstandards anhand der Pflegedokumentation belegbar.'
   verantwortlich:
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: bei Aufnahme des Klienten in die Versorgung; Wiederholung bei jedem Sturzereignis und bei wesentlicher
-    Veränderung der Gesundheits- oder Wohnsituation
+  erste_faelligkeit: bei Aufnahme des Klienten in die Versorgung; Wiederholung bei jedem Sturzereignis
+    und bei wesentlicher Veränderung der Gesundheits- oder Wohnsituation
   nachweis:
     typ: assessment-im-pflegedoku-system-plus-massnahmenplan-plus-sturzprotokoll-bei-ereignis-plus-verfahrensanweisung-sturzprophylaxe
     format: digital-signiert
@@ -50,8 +52,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Kein bezifferter Bußgeldtatbestand in § 113a SGB XI. Operative Sanktion über MD-Qualitätsprüfung (§§ 114,
-    114a SGB XI), Qualitätsdarstellung und im Extremfall Versorgungsvertrags-Kündigung nach § 74 SGB XI.
+  rechtsgrundlage: Kein bezifferter Bußgeldtatbestand in § 113a SGB XI. Operative Sanktion über MD-Qualitätsprüfung
+    (§§ 114, 114a SGB XI), Qualitätsdarstellung und im Extremfall Versorgungsvertrags-Kündigung nach §
+    74 SGB XI.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -71,24 +74,39 @@ historie:
   aenderung: initial erfasst (memory-only-Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
-  review. Verbindlichkeit fließt aus § 113a SGB XI, nicht aus dem DNQP-Standard selbst (DNQP = Fachgesellschaft, nicht Normgeber).
-  Aktualität der DNQP-Fassung (1. Aktualisierung 2013 oder neuere?) muss gegen dnqp.de geprüft werden. Konkrete QB-Aspekt-Codierung
-  der QPR ambulant für Sturzprophylaxe ist offen — `md_qpr_aspekt.betrifft` leer gelassen statt zu raten. Tinetti ist Beispiel-Instrument,
-  nicht im Standard vorgeschrieben. Sturzprotokoll-Aufbewahrung folgt der allgemeinen Pflegedoku-Frist (typisch 10 Jahre über
-  § 630f BGB / Verjährung) — nicht im § 113a SGB XI selbst geregelt, daher null. Schulungs-Pflicht ist Bestandteil dieser
-  Pflicht; eine separate Pflicht-YAML kann später entstehen, wenn eine wortlautliche Schulungs-Frequenz belegbar wird. Sanktion:
-  kein OWi-Tatbestand belegt, daher `ordnungswidrigkeit: false`, Geldbuße null; die einzige belegbare Folge ist Qualitätsabwertung
-  in der MD-Prüfung und ggf. Versorgungsvertrags- Kündigung nach § 74 SGB XI (allgemeine Norm, nicht expertenstandard-spezifisch).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: KRITISCH: quelle.paragraph zitiert §
+  113a SGB XI — diese Norm ist durch das PUEG zum 01.07.2023 WEGGEFALLEN (live bestätigt: gesetze-im-internet
+  zeigt FIX: quelle.link auf .../__113a.html ist auf eine weggefallene Norm gerichtet -> ersetzen durch
+  https://www.gesetze-im-internet.de/sgb_11/__113.html FIX: Verbindlichkeitsanker korrigieren: Die unmittelbare
+  Verbindlichkeit für zugelassene Pflegeeinrichtungen folgt aus § 113 Abs. 1 Satz 11 SGB XI (Maßstäb OFFEN:
+  Amtliche gesetze-im-internet-Fassung von § 113 Abs. 1 zeigte zum Abruf teilweise nur 7 Sätze (ohne Expertenstandard/Satz
+  OFFEN: Task-Kontext nannte ''§ 113 MuG, Fassung 28.04.2025 gültig 01.07.2026''; die live aufgefundene
+  operative Änderungsnorm ist || Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen
+  manuell verifizieren vor Atlas-Reife review. Verbindlichkeit fließt aus § 113a SGB XI, nicht aus dem
+  DNQP-Standard selbst (DNQP = Fachgesellschaft, nicht Normgeber). Aktualität der DNQP-Fassung (1. Aktualisierung
+  2013 oder neuere?) muss gegen dnqp.de geprüft werden. Konkrete QB-Aspekt-Codierung der QPR ambulant
+  für Sturzprophylaxe ist offen — `md_qpr_aspekt.betrifft` leer gelassen statt zu raten. Tinetti ist Beispiel-Instrument,
+  nicht im Standard vorgeschrieben. Sturzprotokoll-Aufbewahrung folgt der allgemeinen Pflegedoku-Frist
+  (typisch 10 Jahre über § 630f BGB / Verjährung) — nicht im § 113a SGB XI selbst geregelt, daher null.
+  Schulungs-Pflicht ist Bestandteil dieser Pflicht; eine separate Pflicht-YAML kann später entstehen,
+  wenn eine wortlautliche Schulungs-Frequenz belegbar wird. Sanktion: kein OWi-Tatbestand belegt, daher
+  `ordnungswidrigkeit: false`, Geldbuße null; die einzige belegbare Folge ist Qualitätsabwertung in der
+  MD-Prüfung und ggf. Versorgungsvertrags- Kündigung nach § 74 SGB XI (allgemeine Norm, nicht expertenstandard-spezifisch).'
 inferenz:
 - wenn:
     leistung: sgb-xi
     branche: pflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: Nach § 113a SGB XI sind konsentierte DNQP-Expertenstandards für alle nach SGB XI zugelassenen Pflegeeinrichtungen
-      unmittelbar verbindlich. Der Expertenstandard Sturzprophylaxe gehört dazu und wird im Rahmen der MD-Qualitätspruefung
-      (QPR ambulant, Prueefteil 1a) regelhaft anhand der Pflegedokumentation geprueft.
+    begruendung: Nach § 113a SGB XI sind konsentierte DNQP-Expertenstandards für alle nach SGB XI zugelassenen
+      Pflegeeinrichtungen unmittelbar verbindlich. Der Expertenstandard Sturzprophylaxe gehört dazu und
+      wird im Rahmen der MD-Qualitätspruefung (QPR ambulant, Prueefteil 1a) regelhaft anhand der Pflegedokumentation
+      geprueft.
     next_steps:
     - Verfahrensanweisung Sturzprophylaxe (DNQP-konform, aktuelle Fassung) erstellen/aktualisieren
     - Standardisiertes Sturzrisiko-Assessment in Pflegesoftware/Doku verankern (Initial- und Folge-Assessment)
@@ -100,9 +118,31 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Reine SGB-V-haeusliche-Krankenpflege ohne SGB-XI-Zulassung faellt formal nicht unter § 113a SGB XI. Fachlich
-      gilt der DNQP-Standard dennoch als anerkannter Stand pflegerischen Wissens (Haftungs-/Sorgfaltsmassstab); ohne Anwendung
-      droht zivilrechtliches Haftungsrisiko bei Sturzereignissen. Klaerung mit Trager, ob SGB-XI-Zulassung geplant ist.
+    begruendung: Reine SGB-V-haeusliche-Krankenpflege ohne SGB-XI-Zulassung faellt formal nicht unter
+      § 113a SGB XI. Fachlich gilt der DNQP-Standard dennoch als anerkannter Stand pflegerischen Wissens
+      (Haftungs-/Sorgfaltsmassstab); ohne Anwendung droht zivilrechtliches Haftungsrisiko bei Sturzereignissen.
+      Klaerung mit Trager, ob SGB-XI-Zulassung geplant ist.
     next_steps:
     - Klaeren ob SGB-XI-Versorgungsvertrag besteht/geplant ist
     - Auch ohne SGB-XI-Zulassung Sturzprophylaxe als fachlichen Standard implementieren
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'KRITISCH: quelle.paragraph zitiert § 113a SGB XI — diese Norm ist durch das PUEG zum 01.07.2023 WEGGEFALLEN
+    (live bestätigt: gesetze-im-internet zeigt ''§ 113a (weggefallen)''). Die Pflicht/Verbindlichk'
+  - quelle.link auf .../__113a.html ist auf eine weggefallene Norm gerichtet -> ersetzen durch https://www.gesetze-im-internet.de/sgb_11/__113.html
+  - 'Verbindlichkeitsanker korrigieren: Die unmittelbare Verbindlichkeit für zugelassene Pflegeeinrichtungen
+    folgt aus § 113 Abs. 1 Satz 11 SGB XI (Maßstäbe und Grundsätze, MuG); der DNQP-Expertenstandard '
+  - fundstelle_in_quelle (§ 113a Abs. 1) ist sachlich falsch (Norm weggefallen) -> auf § 113 Abs. 1 Satz
+    11 SGB XI umstellen.
+  - 'DNQP-Fassung präzisieren: aktuelle/aktuell gültige Ausgabe ist die ''2. Aktualisierung 2022'' (Veröffentlichung
+    Okt./Dez. 2022; Simon/Zúñiga, Univ. Basel; ISBN 978-3-00-015082-1). Die recherche_notiz ne'
+  - 'inferenz-Begründungen verweisen durchgängig auf ''§ 113a SGB XI'' (unmittelbare Verbindlichkeit)
+    -> auf § 113 Abs. 1 Satz 11 SGB XI korrigieren (zwei Stellen: erste und implizit referenzierte Inferenz-R'

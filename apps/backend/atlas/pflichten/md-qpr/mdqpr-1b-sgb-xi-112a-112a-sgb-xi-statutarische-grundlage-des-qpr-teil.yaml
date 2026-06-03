@@ -1,0 +1,57 @@
+id: mdqpr-1b-sgb-xi-112a-112a-sgb-xi-statutarische-grundlage-des-qpr-teil
+titel: § 112a SGB XI — statutarische Grundlage des QPR-Teil-1b-Regimes für ambulante Betreuungsdienste
+  (Übergangsregime bis Einführung des neuen Qualitätssystems nach § 113b Abs. 4; ausdrücklich KEINE Qualit
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: § 112a SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__112a.html
+  abgerufen: '2026-06-03'
+  fassung: SGB XI geltende Fassung 2026 (gesetze-im-internet.de); § 112a als Übergangsnorm, verweist auf
+    § 113b Abs. 4; abgerufen 2
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Verbatim Satz 1: ''Bis zur Einführung des neuen Qualitätssystems nach § 113b Absatz 4
+    gelten für die Betreuungsdienste die Vorschriften des Elften Kapitels für ambulante Pflegedienste
+    nach Maßgabe der folgenden Absätze.'' Verbatim zur Berichterstattung: ''Eine Qualitätsberichterstattung
+    zu Betreuungsdiensten findet in der Übergangszeit bis zur Einführung des neuen Qualitätssystems nach
+    § 113b Absatz 4 Satz 2 Nummer 3 nicht statt.'' — strukturelle Bestätigung des Beratungs-/Nicht-Bewertungs-Charakters
+    von QB2.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.1.2
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Kontextnorm zur Einordnung; selbst nicht doku-''erfüllbar''.'

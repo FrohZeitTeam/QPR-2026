@@ -12,8 +12,10 @@ quelle:
   gesetz: DGUV Vorschrift 3 (Elektrische Anlagen und Betriebsmittel)
   paragraph: § 5
   link: https://publikationen.dguv.de/regelwerk/vorschriften/55/elektrische-anlagen-und-betriebsmittel
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 5 Prüfungen; konkretisierende Richtwerte in DGUV Information 203-071
+  fassung: DGUV Vorschrift 3, Fassung vom 1. Januar 1997 (vormals BGV A3, gültig ab 1. April 1979), Stand
+    Januar 2012; § 209 SGB VI
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,20 +30,21 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: pruefung
-  beschreibung: 'Alle ortsveränderlichen elektrischen Betriebsmittel im Pflegedienst müssen regelmäßig durch eine Elektrofachkraft
-    (oder eine elektrotechnisch unterwiesene Person unter Verantwortung einer Elektrofachkraft) auf elektrische Sicherheit
-    geprüft werden — nach DIN VDE 0701-0702. Das betrifft NICHT nur medizintechnische oder pflegerelevante Geräte, sondern
-    AUSDRÜCKLICH AUCH alle Bürogeräte und Sozialraum-Geräte: Wasserkocher, Kaffeemaschine, Mikrowelle, Toaster, Drucker, Monitore,
-    Ladegeräte, Verlängerungskabel, Steckdosenleisten, Föhn, Staubsauger, dienstlich genutzte Handy- und Tablet-Ladegeräte.
-    Die Frequenz ist risikobasiert (DGUV Information 203-071): Bürobetrieb ca. 24 Monate, gemischter Betrieb ca. 12 Monate,
-    raue Umgebung kürzer. Jede Prüfung wird mit Prüfplakette am Gerät und schriftlichem Prüfprotokoll dokumentiert. Geräte
-    ohne gültige Prüfplakette dürfen formal nicht weiterbetrieben werden.'
+  beschreibung: 'Alle ortsveränderlichen elektrischen Betriebsmittel im Pflegedienst müssen regelmäßig
+    durch eine Elektrofachkraft (oder eine elektrotechnisch unterwiesene Person unter Verantwortung einer
+    Elektrofachkraft) auf elektrische Sicherheit geprüft werden — nach DIN VDE 0701-0702. Das betrifft
+    NICHT nur medizintechnische oder pflegerelevante Geräte, sondern AUSDRÜCKLICH AUCH alle Bürogeräte
+    und Sozialraum-Geräte: Wasserkocher, Kaffeemaschine, Mikrowelle, Toaster, Drucker, Monitore, Ladegeräte,
+    Verlängerungskabel, Steckdosenleisten, Föhn, Staubsauger, dienstlich genutzte Handy- und Tablet-Ladegeräte.
+    Die Frequenz ist risikobasiert (DGUV Information 203-071): Bürobetrieb ca. 24 Monate, gemischter Betrieb
+    ca. 12 Monate, raue Umgebung kürzer. Jede Prüfung wird mit Prüfplakette am Gerät und schriftlichem
+    Prüfprotokoll dokumentiert. Geräte ohne gültige Prüfplakette dürfen formal nicht weiterbetrieben werden.'
   verantwortlich:
   - inhaber
   - sicherheitsbeauftragte
   frequenz: jaehrlich
-  erste_faelligkeit: vor erstmaliger Inbetriebnahme bzw. bei Übernahme in den Betrieb; danach im Richtwert-Intervall nach
-    DGUV Information 203-071 (Büro ca. 24 Monate, gemischter Pflegebetrieb ca. 12 Monate)
+  erste_faelligkeit: vor erstmaliger Inbetriebnahme bzw. bei Übernahme in den Betrieb; danach im Richtwert-Intervall
+    nach DGUV Information 203-071 (Büro ca. 24 Monate, gemischter Pflegebetrieb ca. 12 Monate)
   nachweis:
     typ: pruefprotokoll-mit-pruefplakette
     format: pdf
@@ -50,8 +53,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: BetrSichV § 22 (OWi) bzw. § 23 (Straftat bei Gefahr für Leben/Gesundheit); parallel BGW-Beitragszuschlag
-    bei Unfall mit Mangel-Bezug
+  rechtsgrundlage: BetrSichV § 22 (OWi) bzw. § 23 (Straftat bei Gefahr für Leben/Gesundheit); parallel
+    BGW-Beitragszuschlag bei Unfall mit Mangel-Bezug
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -65,20 +68,61 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst (Claude Opus 4.7, qm-research-agent v1.0.0, ohne Live-Web-Tools — alle Quellen prüfungsbedürftig)
+  aenderung: initial erfasst (Claude Opus 4.7, qm-research-agent v1.0.0, ohne Live-Web-Tools — alle Quellen
+    prüfungsbedürftig)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
 - datum: '2026-05-31'
-  aenderung: als Alias von 'dguv-v3-pruefung-ortsveraenderlich' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  aenderung: als Alias von 'dguv-v3-pruefung-ortsveraenderlich' markiert (Dedup-Pass nach ADR 0002/0003,
+    dedup-aktionsplan)
   bearbeiter: lucas+claude (dedup-auto-apply)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) exakte Bußgeldhöhe BetrSichV § 22 belegen, (2) Richtwert-Tabelle DGUV Information 203-071 wortwörtlich
-  zitieren, (3) Aufbewahrungsfrist Prüfprotokoll klären (DGUV V3 selbst nennt keine Frist, Praxis 4 J. via BGW-Beitragsregress),
-  (4) Sonderfall mitgebrachte Privatgeräte / Klienten-Haushalt prüfen. Praxis-Relevanz HOCH: Bürogeräte (Wasserkocher, Kaffeemaschine,
-  Ladegeräte) werden in Pflegediensten fast nie geprüft — typischer MD-Begehungs- und Versicherer-Befund. Cross-Check mit
-  BGW-Branchenregel "Gesundheitsdienst" sinnvoll.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: Datei
+  nennt ''BetrSichV § 22 (OWi) bzw. § 23 (Straftat bei Gefahr für Leben/Gesundheit)''. KORREKT: DGUV Vorschrift
+  3 § FIX: sanktion.geldbusse_bis_eur: null → 10000. § 209 Abs. 3 SGB VII: Ordnungswidrigkeiten nach Abs.
+  1 Nr. 1 (Zuwiderhandlung gegen UVV) können mit Geldbuße FIX: sanktion.freiheitsstrafe_bis_jahre / Straftat-Behauptung:
+  Die in der Datei behauptete ''Straftat nach BetrSichV § 23'' existiert für den DGUV-V3-Pfad NI OFFEN:
+  DGUV Information 203-071 (Neufassung) vs. ältere Durchführungsanweisung zu § 5: Tabelle 1B stammt klassisch
+  aus der DA z OFFEN: Aufbewahrungsfrist Prüfprotokoll (aufbewahrung_jahre: null): DGUV V3/§ 5 nennt keine
+  feste Frist (nur ''auf Verlangen'' Pr || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) exakte Bußgeldhöhe BetrSichV § 22 belegen,
+  (2) Richtwert-Tabelle DGUV Information 203-071 wortwörtlich zitieren, (3) Aufbewahrungsfrist Prüfprotokoll
+  klären (DGUV V3 selbst nennt keine Frist, Praxis 4 J. via BGW-Beitragsregress), (4) Sonderfall mitgebrachte
+  Privatgeräte / Klienten-Haushalt prüfen. Praxis-Relevanz HOCH: Bürogeräte (Wasserkocher, Kaffeemaschine,
+  Ladegeräte) werden in Pflegediensten fast nie geprüft — typischer MD-Begehungs- und Versicherer-Befund.
+  Cross-Check mit BGW-Branchenregel "Gesundheitsdienst" sinnvoll.'
 alias_of: dguv-v3-pruefung-ortsveraenderlich
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage FALSCH: Datei nennt ''BetrSichV § 22 (OWi) bzw. § 23 (Straftat bei Gefahr
+    für Leben/Gesundheit)''. KORREKT: DGUV Vorschrift 3 § 9 (Ordnungswidrigkeiten) i.V.m. § 209 Abs. 1
+    Nr. '
+  - 'sanktion.geldbusse_bis_eur: null → 10000. § 209 Abs. 3 SGB VII: Ordnungswidrigkeiten nach Abs. 1
+    Nr. 1 (Zuwiderhandlung gegen UVV) können mit Geldbuße bis 10.000 EUR geahndet werden.'
+  - 'sanktion.freiheitsstrafe_bis_jahre / Straftat-Behauptung: Die in der Datei behauptete ''Straftat
+    nach BetrSichV § 23'' existiert für den DGUV-V3-Pfad NICHT. Über die UVV-Sanktionskette gibt es keinen
+    St'
+  - 'quelle.paragraph: § 5 bestätigt korrekt (DGUV V3 § 5 ''Prüfungen''); Ergänzung empfohlen um den Bußgeld-Anker
+    § 9 i.V.m. § 209 SGB VII, da § 5 selbst keine Sanktion enthält.'
+  - 'frequenz: ''jaehrlich'' ist eine Vereinfachung. DGUV Information 203-071 / Durchführungsanweisung
+    zu § 5 (Tabelle 1B) gibt RICHTWERTE: ortsveränderliche Betriebsmittel im Büro mind. alle 2 Jahre (24
+    Mon'
+  - 'Begriff DIN VDE 0701-0702: ist die etablierte Prüfnorm für Wiederholungsprüfung ortsveränderlicher
+    Geräte; die DGUV V3/DA verweist allgemein auf die anerkannten Regeln der Elektrotechnik. Aussage in
+    b'

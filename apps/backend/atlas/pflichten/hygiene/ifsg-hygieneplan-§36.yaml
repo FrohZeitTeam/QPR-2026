@@ -6,9 +6,6 @@ tags:
 - infektionsschutz
 - krinko
 - gesundheitsamt
-readiness_qb_refs:
-- '5.1.1'
-- '5.1.2'
 quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
   paragraph: § 36 Abs. 1
@@ -51,7 +48,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: entwurf
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
