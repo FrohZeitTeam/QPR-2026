@@ -1,0 +1,124 @@
+id: mdqpr-mug-massstaebe-und-grundsaetze-mug-zur-qualitaet-nach-113-sg
+titel: Maßstäbe und Grundsätze (MuG) zur Qualität nach § 113 SGB XI — unmittelbar verbindlich
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI / MuG ambulant (Vereinbarung nach § 113 SGB XI)
+  paragraph: § 113 Abs. 1 Satz 11 SGB XI (unmittelbare Verbindlichkeit)
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-03'
+  fassung: § 113 SGB XI geltende Fassung 2026, gültig ab 01.01.2026 (BEEP-Gesetz, BGBl. 2025 I Nr. 371
+    v. 22.12.2025); Abs.-1-Satz-
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Die nach § 113 SGB XI vereinbarten Maßstäbe und Grundsätze für Qualität/Qualitätssicherung/Qualitätsdarstellung
+    sind unmittelbar verbindlich. Der Verbindlichkeits-Satz ist der letzte (11.) Satz des Abs. 1 (verbatim
+    verifiziert 2026-06-03 gegen gesetze-im-internet.de UND dejure.org; Abs. 1 hat genau 11 Sätze): ''Sie
+    sind für alle Pflegekassen und deren Verbände sowie für die zugelassenen Pflegeeinrichtungen unmittelbar
+    verbindlich.'' WICHTIG zur Currency: Das BEEP-Gesetz (BGBl. 2025 I Nr. 371 v. 22.12.2025) hat zum
+    01.01.2026 einen neuen Satz 9 in Abs. 1 eingefügt; dadurch ist der Verbindlichkeits-Satz von Satz
+    10 auf Satz 11 gerückt. Ältere Fundstellen/Kommentare, die Satz 7 oder Satz 10 nennen, sind veraltet.
+    (Nicht zu verwechseln mit den Doku-Anforderungs-Sätzen: Satz 4 = Pflegedokumentation soll vollständig
+    in elektronischer Form erfolgen können; Satz 5 = Anforderungen dürfen ein vertretbares/wirtschaftliches
+    Maß nicht überschreiten und sollen in angemessenem Verhältnis zur Versorgung stehen.) Über die MuG
+    ambulant (Vereinbarung nach § 113, Fassung 28.04.2025, gültig ab 01.07.2026) wird die Outcome-Qualität
+    im Mobilitäts-Qualitätsaspekt verbindlich; die MuG sind die eigentliche Pflicht-Brücke zwischen QPR-Prüfung
+    und Gesetz.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.1
+  - qb1.1.2
+  - qb1.1.3
+  - qb1.2.1
+  - qb1.2.2
+  - qb1.2.3
+  - qb1.2.4
+  - qb1.3.1
+  - qb1.3.2
+  - qb2.1.1
+  - qb2.1.2
+  - qb2.10.1
+  - qb2.10.2
+  - qb2.10.3
+  - qb2.10.4
+  - qb2.10.5
+  - qb2.2.2
+  - qb2.2.3
+  - qb2.3.1
+  - qb2.3.2
+  - qb2.3.3
+  - qb2.4.1
+  - qb2.4.2
+  - qb2.4.3
+  - qb2.4.4
+  - qb2.5.1
+  - qb2.5.2
+  - qb2.6.1
+  - qb2.6.2
+  - qb2.6.3
+  - qb2.7.1
+  - qb2.7.3
+  - qb2.8.1
+  - qb2.8.2
+  - qb2.8.3
+  - qb2.9.1
+  - qb2.9.4
+  - qb2.9.5
+  - qb3.1.2
+  - qb3.2.2
+  - qb3.3.2
+  - qb4.1.1
+  - qb4.1.2
+  - qb4.1.3
+  - qb5.1.2
+  - qb5.1.3
+  - qb5.1.4
+  - qb5.1.5
+  - qb5.2.1
+  - qb5.2.3
+  - qb5.2.4
+  - qb5.3.1
+  - qb5.3.2
+  - qb5.3.3
+  - qb5.3.4
+  - qb5.3.5
+  - qb5.3.6
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 57 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend:  | FREIGABE: externer Rechtsreview
+  empfohlen (QB-Items: qb2.8.3, qb2.9.4, qb2.9.5, qb3.2.2, qb5.2.3, qb5.2.4, qb5.3.3, qb5.3.6) | Erfüllung:
+  Versorgung am MuG-Qualitätsmaßstab Mobilität ausrichten (MuG ambulant i.d.F. v. 28.04.2025, gültig ab
+  01.07.2026); Bestandteile der QPR-Leitfragen 2 u. 3 (bedarfsgerechte Maßnahmenplanung passend zum Mobilitätsstatus
+  + durchgeführte, abgestimmte Erhaltungs-/Förderungsmaßnahmen) in der Pflegedokumentation belegen. Nicht
+  gegen ältere MuG-Fassungen (24.10.2023) binden.'

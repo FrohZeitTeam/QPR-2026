@@ -1,0 +1,63 @@
+id: mdqpr-sgb-xi-14-definitionsgrundlage-der-relevanten-verhaltensweis
+titel: 'Definitionsgrundlage der relevanten Verhaltensweisen: Begutachtungs-Richtlinie Modul/Bereich 3'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Begutachtungs-Richtlinien (BRi) zur Feststellung der Pflegebedürftigkeit, Bereich/Modul 3 'Verhaltensweisen
+    und psychische Problemlagen' — gesetzliche Wurzel § 14 Abs. 2 Nr. 3 SGB XI
+  paragraph: BRi Modul 3 (Verhaltensweisen und psychische Problemlagen); § 14 Abs. 2 Nr. 3 SGB XI (Bereich
+    3)
+  link: https://www.gesetze-im-internet.de/sgb_11/__14.html
+  abgerufen: '2026-06-02'
+  fassung: §14 Abs.2 Nr.3 SGB XI live verifiziert (gesetze-im-internet.de, 02.06.2026); BRi in der jeweils
+    aktuellen Fassung (vom Q
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: §14 Abs.2 Nr.3 SGB XI führt 'Verhaltensweisen und psychische Problemlagen' als Bereich
+    3 (von sechs Bereichen). Die QPR (S.72) verweist für die nähere Definition der relevanten Verhaltensweisen/psychischen
+    Problemlagen ausdrücklich auf die Begutachtungs-Richtlinie SGB XI (aktuelle Fassung). Modul 3 listet
+    u.a. motorisch geprägte Verhaltensauffälligkeiten, nächtliche Unruhe, selbstschädigendes/autoaggressives
+    Verhalten, Beschädigung von Gegenständen, physisch aggressives Verhalten, verbale Aggression, andere
+    vokale Auffälligkeiten, Abwehr pflegerischer Maßnahmen, Wahnvorstellungen, Ängste, Antriebslosigkeit
+    bei depressiver Stimmung, sozial inadäquate Verhaltensweisen. Maßgeblich ist die mit dem Verhalten
+    verbundene Problematik, nicht das Verhalten selbst.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.3.2
+  - qb2.4.4
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Bei der Erfassung/Beschreibung der Verhaltensweisen die Kategorien des BRi-Modul-3
+  nutzen, damit der dokumentierte Umgang im Rahmen anderer Pflegemaßnahmen an die fachlich anerkannte
+  Systematik anschlussfähig ist.'

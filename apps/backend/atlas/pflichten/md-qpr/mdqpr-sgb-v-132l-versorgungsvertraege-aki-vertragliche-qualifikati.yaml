@@ -1,0 +1,80 @@
+id: mdqpr-sgb-v-132l-versorgungsvertraege-aki-vertragliche-qualifikati
+titel: Versorgungsverträge AKI — vertragliche Qualifikations- und Qualitätsanforderungen + internes QM
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB V
+  paragraph: § 132l Abs. 5 (Landesverbände der Krankenkassen und Ersatzkassen gemeinsam und einheitlich
+    schließen Verträge mit zuverlässigen Leistungserbringern; Teilnahmepflicht an Qualitäts- und Abrechnungsprüfungen
+    nach § 275b) i.V.m. Abs. 1 (Rahmenempfehlungen), Abs. 2 Nr. 1 (personelle Anforderungen einschl. Grundsätze
+    zur Festlegung des Personalbedarfs) und Abs. 2 Nr. 4 (Qualitätssicherung einschl. einrichtungsinternem
+    QM und Fortbildung)
+  link: https://www.gesetze-im-internet.de/sgb_5/__132l.html
+  abgerufen: '2026-06-03'
+  fassung: '§ 132l SGB V eingeführt durch IPReG, in Kraft 29.10.2020; später u.a. durch GVWG und PflStudStG
+    geändert; Struktur Abs. '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: schulung
+  beschreibung: AKI-Leistungserbringer werden auf Basis von Verträgen nach § 132l Abs. 5 versorgt (Landesverbände
+    der Krankenkassen und die Ersatzkassen gemeinsam und einheitlich mit zuverlässigen Leistungserbringern).
+    Die personellen/qualifikatorischen Anforderungen ergeben sich aus den Rahmenempfehlungen (Abs. 1)
+    und deren Inhalten, namentlich den personellen Anforderungen an die pflegerische Versorgung einschließlich
+    der Grundsätze zur Festlegung des Personalbedarfs (Abs. 2 Nr. 1); das einrichtungsinterne QM und die
+    Fortbildung folgen aus Abs. 2 Nr. 4 (Maßnahmen zur Qualitätssicherung einschließlich Anforderungen
+    an ein einrichtungsinternes Qualitätsmanagement und Maßnahmen zur Fortbildung). Der Vertrag nach Abs.
+    5 verpflichtet die Leistungserbringer u.a. zur Teilnahme an Qualitäts- und Abrechnungsprüfungen nach
+    § 275b. Der C-Trigger 'fehlende Qualifikation' in QB3.2.6 misst sich an den so vereinbarten Qualifikationen.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.3
+  - qb3.2.5
+  - qb3.2.6
+  - qb3.2.7
+  - qb3.2.8
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 5 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
+    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
+    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Nicht 16-Länder-Landesrecht i.S.
+  § 75 SGB XI, aber bundesweit-vertraglich variabel: die konkreten Qualifikationsschwellen ergeben sich
+  aus den Rahmenempfehlungen nach § 132l Abs. 1 SGB V (GKV-SV) — inhaltlich konkretisiert über Abs. 2
+  Nr. 1 (personelle Anforderungen) — und den daran anknüpfenden Verträgen nach § 132l Abs. 5 SGB V (kassen-/regional-spezifisch
+  durch Landesverbände/Ersatzkassen). Für die spätere Länder-/Vertragsphase zu erheben. | FREIGABE: externer
+  Rechtsreview empfohlen (QB-Items: qb3.2.5, qb3.2.6) | OFFENE PINPOINTS vor Freigabe prüfen (disputed
+  QB-Items: qb3.2.6) | Erfüllung: Den für den Dienst geltenden § 132l-Abs.-5-Vertrag vorhalten und Qualifikationsnachweise
+  des eingesetzten Personals dem dort/über Abs. 2 Nr. 1 definierten Profil zuordnen können (Evidence:
+  Vertrag, Qualifikationsnachweise, Tourenplan).'

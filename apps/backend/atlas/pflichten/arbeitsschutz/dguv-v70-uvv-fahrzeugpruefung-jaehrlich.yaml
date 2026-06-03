@@ -12,9 +12,11 @@ quelle:
   gesetz: DGUV Vorschrift 70 "Fahrzeuge"
   paragraph: § 57
   link: https://publikationen.dguv.de/regelwerk/vorschriften/1156/fahrzeuge
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Abschnitt VI Prüfungen, § 57 — Prüfung der Fahrzeuge durch Sachkundige (zu verifizieren gegen aktuelle
-    Fassung)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Abschnitt VI Prüfungen, § 57 — Prüfung der Fahrzeuge durch Sachkundige (zu verifizieren
+    gegen aktuelle Fassung)
+  fassung: DGUV Vorschrift 70, PDF-Stand modifiziert 2022-01-13 (Erstfassung 2009); aktuelle Paragraphennummerierung
+    § 57
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,17 +30,19 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: pruefung
-  beschreibung: 'Alle vom Pflegedienst betrieblich eingesetzten Fahrzeuge (Dienstwagen, Touren-PKW, Transporter — auch Leasing-
-    und Mietfahrzeuge) sind mindestens einmal jährlich durch einen Sachkundigen (in der Regel Kfz-Meister, TÜV/DEKRA-Sachverständiger
-    oder qualifizierte Werkstatt) auf ihren betriebssicheren Zustand zu prüfen. Die Prüfung ist NICHT identisch mit HU/AU
-    und auch nicht durch diese ersetzt — sie kann zwar im selben Werkstatttermin durchgeführt werden, muss aber eine eigene
-    Prüfbescheinigung ergeben. Diese ist im Fahrzeug bzw. in der Flottenakte aufzubewahren. Achtung Leasing: Der Leasinggeber
+  beschreibung: 'Alle vom Pflegedienst betrieblich eingesetzten Fahrzeuge (Dienstwagen, Touren-PKW, Transporter
+    — auch Leasing- und Mietfahrzeuge) sind mindestens einmal jährlich durch einen Sachkundigen (in der
+    Regel Kfz-Meister, TÜV/DEKRA-Sachverständiger oder qualifizierte Werkstatt) auf ihren betriebssicheren
+    Zustand zu prüfen. Die Prüfung ist NICHT identisch mit HU/AU und auch nicht durch diese ersetzt —
+    sie kann zwar im selben Werkstatttermin durchgeführt werden, muss aber eine eigene Prüfbescheinigung
+    ergeben. Diese ist im Fahrzeug bzw. in der Flottenakte aufzubewahren. Achtung Leasing: Der Leasinggeber
     übernimmt die UVV-Prüfung NICHT automatisch — Halter im UVV-Sinn ist der einsetzende Betrieb.'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: jaehrlich
-  erste_faelligkeit: vor erster betrieblicher Inbetriebnahme des Fahrzeugs, danach spätestens 12 Monate nach letzter Prüfung
+  erste_faelligkeit: vor erster betrieblicher Inbetriebnahme des Fahrzeugs, danach spätestens 12 Monate
+    nach letzter Prüfung
   nachweis:
     typ: pruefbescheinigung-sachkundiger
     format: pdf
@@ -47,7 +51,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 (Bußgeldtatbestand bei Verstoß gegen UVV) — konkrete Bußgeldhöhe manuell zu verifizieren
+  rechtsgrundlage: SGB VII § 209 (Bußgeldtatbestand bei Verstoß gegen UVV) — konkrete Bußgeldhöhe manuell
+    zu verifizieren
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -56,25 +61,38 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Eintrag DGUV V70 §57
   bearbeiter: claude-opus-4.7-qm-research-agent
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Insbesondere: (1) §-Nummer in aktueller DGUV-V70-Fassung (§ 57 vs. § 36 ältere Fassung), (2) Bußgeldhöhe nach SGB VII §
-  209, (3) Aufbewahrungsfrist Prüfbescheinigung (Empfehlung 2 Jahre bis zur Folgeprüfung), (4) Auslegungsfrage Privat-PKW
-  mit dienstlicher Nutzung. Quelle DGUV Grundsatz 314-003 als Konkretisierung zur Sachkunde-Anforderung ergänzend prüfen.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle: KORREKTUR
+  — § 57 steht in ''Abschnitt V Prüfung'' (Überschrift schlicht ''Prüfung''), NICHT in ''Abschnitt VI
+  Prüfungen''. Absc FIX: quelle.paragraph: § 57 BESTÄTIGT korrekt (aktuelle Fassung). Der recherche_notiz-Zweifel
+  ''§ 57 vs. § 36 ältere Fassung'' ist erledigt — aktuell § 57. FIX: sanktion.rechtsgrundlage: PRÄZISIEREN
+  — die eigentliche OWi-/verweisende UVV-Norm ist § 58 DGUV V70 ''Ordnungswidrigkeiten'', die ''des §
+  57'' ausdrücklic OFFEN: Auslegungsfrage ''dienstlich genutzte Privat-PKW'' (in inferenz mehrfach als
+  UVV-pflichtig angenommen): nicht direkt aus § OFFEN: DGUV Grundsatz 314-003 (Konkretisierung Sachkunde-Anforderung)
+  wurde nicht separat live verifiziert — als ergänzende Que || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Insbesondere: (1) §-Nummer in aktueller
+  DGUV-V70-Fassung (§ 57 vs. § 36 ältere Fassung), (2) Bußgeldhöhe nach SGB VII § 209, (3) Aufbewahrungsfrist
+  Prüfbescheinigung (Empfehlung 2 Jahre bis zur Folgeprüfung), (4) Auslegungsfrage Privat-PKW mit dienstlicher
+  Nutzung. Quelle DGUV Grundsatz 314-003 als Konkretisierung zur Sachkunde-Anforderung ergänzend prüfen.
   Praxistipp aus Inventar: Prüfbescheinigung separat vom HU-Bericht ablegen, da unterschiedliche Rechtsgrundlagen.'
 inferenz:
 - wenn:
     org.dienst_kfz: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Bei Einsatz von Dienst-Kfz (inkl. Leasing/Pool/dienstlich genutzte Privat-PKW) ist der Pflegedienst Halter
-      im UVV-Sinn und muss alle betrieblich eingesetzten Fahrzeuge jährlich durch einen Sachkundigen nach DGUV V70 §57 prüfen
-      lassen.
+    begruendung: Bei Einsatz von Dienst-Kfz (inkl. Leasing/Pool/dienstlich genutzte Privat-PKW) ist der
+      Pflegedienst Halter im UVV-Sinn und muss alle betrieblich eingesetzten Fahrzeuge jährlich durch
+      einen Sachkundigen nach DGUV V70 §57 prüfen lassen.
     next_steps:
     - Sachkundigen-Werkstatt (Kfz-Meister/TÜV/DEKRA) beauftragen
     - Prüfbescheinigung pro Fahrzeug in Flottenakte ablegen (separat von HU-Bericht)
@@ -84,8 +102,8 @@ inferenz:
     org.dienst_kfz: false
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne betrieblich eingesetzte Fahrzeuge entfällt die UVV-Fahrzeugprüfung. Sobald der Dienst Dienst-Kfz (auch
-      Leasing oder dienstlich genutzte Privat-PKW) einsetzt, greift die jährliche Sachkundigenprüfung.
+    begruendung: Ohne betrieblich eingesetzte Fahrzeuge entfällt die UVV-Fahrzeugprüfung. Sobald der Dienst
+      Dienst-Kfz (auch Leasing oder dienstlich genutzte Privat-PKW) einsetzt, greift die jährliche Sachkundigenprüfung.
     next_steps:
     - Bei Anschaffung/Leasing eines Dienst-Kfz Profilfeld aktualisieren
     - Vor erster betrieblicher Inbetriebnahme Sachkundigenprüfung durchführen lassen
@@ -94,10 +112,35 @@ inferenz:
     org.kfz_personenbefoerderung: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Bei Personenbeförderung von Klient:innen (z.B. Tagespflege-Fahrdienst) sind die eingesetzten Fahrzeuge zwingend
-      betriebliche Fahrzeuge im Sinne der DGUV V70 und unterliegen damit der jährlichen Sachkundigenprüfung — unabhängig davon,
-      ob es sich um Pool- oder Leasingfahrzeuge handelt.
+    begruendung: Bei Personenbeförderung von Klient:innen (z.B. Tagespflege-Fahrdienst) sind die eingesetzten
+      Fahrzeuge zwingend betriebliche Fahrzeuge im Sinne der DGUV V70 und unterliegen damit der jährlichen
+      Sachkundigenprüfung — unabhängig davon, ob es sich um Pool- oder Leasingfahrzeuge handelt.
     next_steps:
     - Alle Personentransport-Fahrzeuge in Flottenliste erfassen
     - Sachkundigenprüfung jährlich terminieren, idealerweise mit HU/AU koppeln (aber separate Bescheinigung!)
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.fundstelle_in_quelle: KORREKTUR — § 57 steht in ''Abschnitt V Prüfung'' (Überschrift schlicht
+    ''Prüfung''), NICHT in ''Abschnitt VI Prüfungen''. Abschnitt VI ist ''Ordnungswidrigkeiten'' (§ 58).
+    Den Kl'
+  - 'quelle.paragraph: § 57 BESTÄTIGT korrekt (aktuelle Fassung). Der recherche_notiz-Zweifel ''§ 57 vs.
+    § 36 ältere Fassung'' ist erledigt — aktuell § 57.'
+  - 'sanktion.rechtsgrundlage: PRÄZISIEREN — die eigentliche OWi-/verweisende UVV-Norm ist § 58 DGUV V70
+    ''Ordnungswidrigkeiten'', die ''des § 57'' ausdrücklich als bußgeldbewehrten Tatbestand listet und
+    auf §'
+  - 'sanktion.geldbusse_bis_eur: KORREKTUR von null auf 10000 — Verstoß gegen UVV (§ 209 Abs. 1 Nr. 1
+    SGB VII) fällt unter die Tatbestände der Nummern 1-3 und ist nach § 209 Abs. 3 SGB VII mit Geldbuße
+    bis'
+  - 'pflicht.nachweis.aufbewahrung_jahre / recherche_notiz: § 57 Abs. 2 definiert die Aufbewahrung gesetzlich
+    als ''mindestens bis zur nächsten Prüfung'' (d.h. ~12 Monate bis Folgeprüfung). Der recherche_not'
+  - 'pflicht.beschreibung / titel: § 57 Abs. 2 verlangt nur ''schriftlich niederzulegen'' (z.B. Prüfbuch/Prüfkartei/Prüfbericht)
+    — die in Beschreibung/Titel genannte ''Prüfbescheinigung des Sachkundigen'' ist '

@@ -69,7 +69,12 @@ class TestAtlasFilterIntegration:
         relevante = self.filter.relevante_pflichten(profil)
         # 25-MA-Pflegedienst hat sehr breites Profil → Großteil der Pflichten greift.
         # Tieferes Filtern entsteht durch Inferenz-Engine (N2), nicht durch N1.
-        assert 100 <= len(relevante) <= 207, f"Erwartet 100-207 für 25-MA-Dienst, gefunden {len(relevante)}"
+        # Obergrenze = Anzahl Master-Pflichten (nach v0.3.0-Sync ~240, wächst);
+        # fremd-Bundesland-Pflichten (z.B. §75-VF anderer Länder) werden korrekt ausgefiltert.
+        gesamt_master = len(self.filter.repo.master_pflichten)
+        assert 100 <= len(relevante) <= gesamt_master, (
+            f"Erwartet 100..{gesamt_master} für 25-MA-Dienst, gefunden {len(relevante)}"
+        )
 
     def test_solo_selbststaendig_weniger_als_voll_besetzter_dienst(self):
         """Solo-Selbstständig hat WENIGER relevante Pflichten als 25-MA-Dienst —

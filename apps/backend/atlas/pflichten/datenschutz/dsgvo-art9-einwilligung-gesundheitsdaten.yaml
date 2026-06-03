@@ -1,5 +1,6 @@
 id: dsgvo-art9-einwilligung-gesundheitsdaten
-titel: Rechtsgrundlage für Verarbeitung von Gesundheitsdaten korrekt dokumentieren (Art. 9 lit. h, nicht Einwilligung)
+titel: Rechtsgrundlage für Verarbeitung von Gesundheitsdaten korrekt dokumentieren (Art. 9 lit. h, nicht
+  Einwilligung)
 kategorie: datenschutz
 tags:
 - dsgvo
@@ -11,9 +12,11 @@ quelle:
   gesetz: Datenschutz-Grundverordnung (DSGVO, Verordnung (EU) 2016/679)
   paragraph: Art. 9 Abs. 2 lit. h, Art. 9 Abs. 3
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Kapitel II, Art. 9 — Verarbeitung besonderer Kategorien personenbezogener Daten; flankierend § 22
-    BDSG und § 203 StGB
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Kapitel II, Art. 9 — Verarbeitung besonderer Kategorien personenbezogener Daten;
+    flankierend § 22 BDSG und § 203 StGB
+  fassung: DSGVO Verordnung (EU) 2016/679, konsolidierte Fassung, geltend seit 25.05.2018 (unveraendert
+    in den hier relevanten Art.
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,15 +34,17 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: dokumentation
-  beschreibung: Jeder ambulante Pflegedienst verarbeitet täglich Gesundheitsdaten (Diagnosen, Medikation, Pflegegrad, Wunden,
-    Ausscheidungen, psychische Verfassung). Das ist nach DSGVO grundsätzlich verboten — es braucht eine ausdrückliche Ausnahme.
-    Für die normale Leistungserbringung ist die richtige Rechtsgrundlage Art. 9 Abs. 2 lit. h DSGVO („Gesundheitsversorgung,
-    soziale Dienste") in Verbindung mit § 22 BDSG. Eine Einwilligung zu verlangen ist in der Regel falsch — sie ist widerrufbar,
-    und ohne sie wäre die Pflege nicht mehr durchführbar. Im Verzeichnis der Verarbeitungstätigkeiten und in den Patienten-Informationen
-    muss lit. h als Rechtsgrundlage stehen, nicht „Einwilligung". Zusätzlich muss durch arbeits- bzw. werkvertragliche Schweigepflichts-Verpflichtung
-    aller Pflegekräfte sichergestellt sein, dass die Voraussetzung des Art. 9 Abs. 3 DSGVO (Verarbeitung durch dem Berufsgeheimnis
-    unterliegende Personen) erfüllt ist. Einwilligung nur dort einholen, wo lit. h nicht greift (z.B. Marketing-Fotos, Weitergabe
-    an Angehörige außerhalb des Versorgungsteams, freiwillige Studienteilnahme).
+  beschreibung: Jeder ambulante Pflegedienst verarbeitet täglich Gesundheitsdaten (Diagnosen, Medikation,
+    Pflegegrad, Wunden, Ausscheidungen, psychische Verfassung). Das ist nach DSGVO grundsätzlich verboten
+    — es braucht eine ausdrückliche Ausnahme. Für die normale Leistungserbringung ist die richtige Rechtsgrundlage
+    Art. 9 Abs. 2 lit. h DSGVO („Gesundheitsversorgung, soziale Dienste") in Verbindung mit § 22 BDSG.
+    Eine Einwilligung zu verlangen ist in der Regel falsch — sie ist widerrufbar, und ohne sie wäre die
+    Pflege nicht mehr durchführbar. Im Verzeichnis der Verarbeitungstätigkeiten und in den Patienten-Informationen
+    muss lit. h als Rechtsgrundlage stehen, nicht „Einwilligung". Zusätzlich muss durch arbeits- bzw.
+    werkvertragliche Schweigepflichts-Verpflichtung aller Pflegekräfte sichergestellt sein, dass die Voraussetzung
+    des Art. 9 Abs. 3 DSGVO (Verarbeitung durch dem Berufsgeheimnis unterliegende Personen) erfüllt ist.
+    Einwilligung nur dort einholen, wo lit. h nicht greift (z.B. Marketing-Fotos, Weitergabe an Angehörige
+    außerhalb des Versorgungsteams, freiwillige Studienteilnahme).
   verantwortlich:
   - inhaber
   - datenschutzbeauftragte
@@ -54,8 +59,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 20000000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Art. 83 Abs. 5 lit. a DSGVO (bis 20 Mio. EUR oder 4 % des weltweiten Jahresumsatzes, je nachdem was höher
-    ist)
+  rechtsgrundlage: Art. 83 Abs. 5 lit. a DSGVO (bis 20 Mio. EUR oder 4 % des weltweiten Jahresumsatzes,
+    je nachdem was höher ist)
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -69,20 +74,35 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: 'initial erfasst — Inventar-Quelle: DSGVO Art. 9 Abs. 2 lit. h; Anti-Pattern Einwilligung adressiert'
+  aenderung: 'initial erfasst — Inventar-Quelle: DSGVO Art. 9 Abs. 2 lit. h; Anti-Pattern Einwilligung
+    adressiert'
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kern-Aussage: Art. 9 Abs. 2 lit. h DSGVO + § 22 BDSG ist die korrekte Rechtsgrundlage für die normale Pflegeleistung, NICHT
-  die Einwilligung (lit. a). Einwilligung ist widerrufbar und passt deshalb nicht zum geschuldeten Versorgungsauftrag. § 203
-  StGB greift bei Pflegekräften nur über die „berufsmäßig tätigen Gehilfen"-Konstruktion bzw. über vertragliche Verpflichtung
-  — direkten Wortlaut von § 203 StGB verifizieren. Höhe der Geldbuße 20 Mio. EUR ist gesetzlicher Höchstrahmen aus Art. 83
-  Abs. 5 DSGVO; Aufsichtspraxis bei kleinen Pflegediensten realistisch deutlich niedriger. Verzeichnis der Verarbeitungstätigkeiten
-  (Art. 30) und Patienteninformation (Art. 13) sind separate, eng verwandte Pflichten — eigene YAMLs sinnvoll. Schnittstelle
-  zu § 35 SGB I (Sozialgeheimnis) und §§ 67ff SGB X (für Abrechnung mit Pflegekasse) ebenfalls separat erfassen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' (Modell-Gedaechtnis-Datum)
+  -> ''2026-06-03'' (echtes Abrufdatum). Auch historie-Datum und recherche_notiz spiegeln das al FIX:
+  quelle.link zeigt auf eur-lex CELEX:32016R0679 (gueltig, aber Gesamtverordnung). Empfehlung: Deep-Link
+  auf die konkrete Norm fuer die Re-Verifikation, FIX: recherche_notiz enthaelt einen materiellen Rechtsfehler
+  zu § 203 StGB: Behauptung ''§ 203 StGB greift bei Pflegekraeften nur ueber die berufsmaessig ta OFFEN:
+  Aufsichts-/Bussgeldpraxis bei kleinen Pflegediensten: realistische Hoehe deutlich unter dem 20-Mio-Rahmen
+  — nicht quanti OFFEN: Genaues Zusammenspiel Art. 9 Abs. 3 DSGVO <-> § 22 BDSG <-> § 203 StGB bei rein
+  arbeitsvertraglich (nicht examiniert) ve || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Kern-Aussage: Art. 9 Abs. 2 lit. h DSGVO + § 22 BDSG ist
+  die korrekte Rechtsgrundlage für die normale Pflegeleistung, NICHT die Einwilligung (lit. a). Einwilligung
+  ist widerrufbar und passt deshalb nicht zum geschuldeten Versorgungsauftrag. § 203 StGB greift bei Pflegekräften
+  nur über die „berufsmäßig tätigen Gehilfen"-Konstruktion bzw. über vertragliche Verpflichtung — direkten
+  Wortlaut von § 203 StGB verifizieren. Höhe der Geldbuße 20 Mio. EUR ist gesetzlicher Höchstrahmen aus
+  Art. 83 Abs. 5 DSGVO; Aufsichtspraxis bei kleinen Pflegediensten realistisch deutlich niedriger. Verzeichnis
+  der Verarbeitungstätigkeiten (Art. 30) und Patienteninformation (Art. 13) sind separate, eng verwandte
+  Pflichten — eigene YAMLs sinnvoll. Schnittstelle zu § 35 SGB I (Sozialgeheimnis) und §§ 67ff SGB X (für
+  Abrechnung mit Pflegekasse) ebenfalls separat erfassen.'
 inferenz:
 - wenn:
     branche:
@@ -95,14 +115,17 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: Jeder Pflegedienst dieser Settings verarbeitet zwingend Gesundheitsdaten (Diagnosen, Medikation, Pflegegrad,
-      Wunden). DSGVO Art. 9 verbietet das grundsaetzlich — es braucht die korrekte Rechtsgrundlage (lit. h + § 22 BDSG) im
-      VVT und in der Patienteninformation. Anti-Pattern Einwilligung muss vermieden werden, da widerrufbar.
+    begruendung: Jeder Pflegedienst dieser Settings verarbeitet zwingend Gesundheitsdaten (Diagnosen,
+      Medikation, Pflegegrad, Wunden). DSGVO Art. 9 verbietet das grundsaetzlich — es braucht die korrekte
+      Rechtsgrundlage (lit. h + § 22 BDSG) im VVT und in der Patienteninformation. Anti-Pattern Einwilligung
+      muss vermieden werden, da widerrufbar.
     next_steps:
     - 'VVT-Eintrag pruefen: Rechtsgrundlage = Art. 9 Abs. 2 lit. h DSGVO + § 22 BDSG (NICHT Einwilligung)'
     - Patienteninformation nach Art. 13 DSGVO entsprechend anpassen
-    - Schweigepflichts-Verpflichtung aller Pflegekraefte arbeitsvertraglich sicherstellen (Art. 9 Abs. 3 DSGVO)
-    - Separate Einwilligungen nur fuer Marketing-Fotos, Angehoerigen-Weitergabe ausserhalb Versorgungsteam, Studienteilnahme
+    - Schweigepflichts-Verpflichtung aller Pflegekraefte arbeitsvertraglich sicherstellen (Art. 9 Abs.
+      3 DSGVO)
+    - Separate Einwilligungen nur fuer Marketing-Fotos, Angehoerigen-Weitergabe ausserhalb Versorgungsteam,
+      Studienteilnahme
 - wenn:
     branche:
       in:
@@ -110,9 +133,9 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Bei betreutem Wohnen / Pflege-WG haengt die Verarbeitung von Gesundheitsdaten vom konkreten Leistungsumfang
-      ab. Wenn parallel SGB-XI- oder SGB-V-Leistungen erbracht werden, greift lit. h ebenfalls; bei reiner Wohnraumvermietung
-      ggf. nicht. Profil muss um konkrete Leistungserbringung ergaenzt werden.
+    begruendung: Bei betreutem Wohnen / Pflege-WG haengt die Verarbeitung von Gesundheitsdaten vom konkreten
+      Leistungsumfang ab. Wenn parallel SGB-XI- oder SGB-V-Leistungen erbracht werden, greift lit. h ebenfalls;
+      bei reiner Wohnraumvermietung ggf. nicht. Profil muss um konkrete Leistungserbringung ergaenzt werden.
     next_steps:
     - Pruefen ob neben Wohnen auch pflegerische Leistungen (SGB XI/V) erbracht werden
     - 'Bei reiner Vermietung: keine Gesundheitsdaten-Verarbeitung — Pflicht entfaellt'
@@ -123,9 +146,33 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Werden Klient:innen-Informationen per Messenger/Mobiltelefon kommuniziert, ist die DSGVO-Rechtsgrundlagen-Dokumentation
-      besonders kritisch — private Messenger (WhatsApp) sind ohne korrekte VVT/TOM-Dokumentation hochproblematisch. Lit. h
-      muss als Rechtsgrundlage im VVT stehen und der Kommunikationskanal als Verarbeitungstaetigkeit erfasst sein.
+      besonders kritisch — private Messenger (WhatsApp) sind ohne korrekte VVT/TOM-Dokumentation hochproblematisch.
+      Lit. h muss als Rechtsgrundlage im VVT stehen und der Kommunikationskanal als Verarbeitungstaetigkeit
+      erfasst sein.
     next_steps:
     - VVT um Verarbeitungstaetigkeit 'mobile Kommunikation' erweitern
     - TOM zur sicheren Kommunikation dokumentieren (verschluesselter Messenger statt WhatsApp)
     - Rechtsgrundlage lit. h auch fuer mobile Verarbeitung dokumentieren
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.abgerufen: ''2026-05-31'' (Modell-Gedaechtnis-Datum) -> ''2026-06-03'' (echtes Abrufdatum).
+    Auch historie-Datum und recherche_notiz spiegeln das alte Datum.'
+  - 'quelle.link zeigt auf eur-lex CELEX:32016R0679 (gueltig, aber Gesamtverordnung). Empfehlung: Deep-Link
+    auf die konkrete Norm fuer die Re-Verifikation, z.B. https://dejure.org/gesetze/DSGVO/9.html (Art'
+  - 'recherche_notiz enthaelt einen materiellen Rechtsfehler zu § 203 StGB: Behauptung ''§ 203 StGB greift
+    bei Pflegekraeften nur ueber die berufsmaessig taetigen Gehilfen-Konstruktion''. Das ist falsch fuer'
+  - 'Praezisierung der BDSG-Fundstelle: statt generisch ''§ 22 BDSG'' exakt ''§ 22 Abs. 1 Nr. 1 lit. b
+    BDSG'' (Verarbeitung zu Zwecken der Gesundheitsvorsorge/Versorgung im Gesundheits- oder Sozialbereich)
+    ang'
+  - 'Praezisierung der § 203-Fundstelle: ''§ 203 Abs. 1 Nr. 1 StGB'' (Strafmass: Freiheitsstrafe bis zu
+    einem Jahr oder Geldstrafe) statt nur ''§ 203 StGB'' in fundstelle_in_quelle aufnehmen.'
+  - quelle.paragraph kann optional um den Verbots-Tatbestand 'Art. 9 Abs. 1' ergaenzt werden, da die Beschreibung
+    darauf aufbaut; aktuell genannt sind nur Abs. 2 lit. h und Abs. 3 (beide korrekt verifizie

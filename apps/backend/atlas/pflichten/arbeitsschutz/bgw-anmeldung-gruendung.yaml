@@ -6,15 +6,15 @@ tags:
 - gruendung
 - unfallversicherung
 - anmeldung
-readiness_qb_refs:
-- 3.4.1
 quelle:
   gesetz: Siebtes Buch Sozialgesetzbuch (SGB VII) - Gesetzliche Unfallversicherung
   paragraph: § 192
   link: https://www.gesetze-im-internet.de/sgb_7/__192.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 192 Abs. 1 SGB VII - Mitteilungspflicht binnen einer Woche nach Eröffnung/Übernahme des Unternehmens
-    (Absatz-Nummer vor Atlas-Reife verifizieren)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 192 Abs. 1 SGB VII - Mitteilungspflicht binnen einer Woche nach Eröffnung/Übernahme
+    des Unternehmens (Absatz-Nummer vor Atlas-Reife verifizieren)
+  fassung: SGB VII in der bei Abruf am 2026-06-03 auf gesetze-im-internet.de geltenden Fassung (Bundesministerium
+    der Justiz / juri
 geltungsbereich:
   rechtsform:
   - alle
@@ -24,12 +24,14 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: meldung
-  beschreibung: Wer ein ambulantes Pflegeunternehmen neu eröffnet oder übernimmt, muss das Unternehmen binnen einer Woche
-    schriftlich oder elektronisch bei der zuständigen Berufsgenossenschaft - das ist für die ambulante Pflege immer die BGW
-    (Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege) - anmelden. Praktisch geht das über das Online-Formular
-    der BGW (bgw-online.de). Mitzuteilen sind u.a. Art des Unternehmens, Eröffnungs-/Übernahmedatum, Zahl der Beschäftigten
-    und voraussichtliche Lohnsumme. Die Anmeldung löst die Pflichtmitgliedschaft, den Unfallversicherungsschutz aller Beschäftigten
-    und die spätere laufende Beitragspflicht aus. Die Pflicht trifft den Unternehmer (Inhaber/Geschäftsführer) persönlich.
+  beschreibung: Wer ein ambulantes Pflegeunternehmen neu eröffnet oder übernimmt, muss das Unternehmen
+    binnen einer Woche schriftlich oder elektronisch bei der zuständigen Berufsgenossenschaft - das ist
+    für die ambulante Pflege immer die BGW (Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege)
+    - anmelden. Praktisch geht das über das Online-Formular der BGW (bgw-online.de). Mitzuteilen sind
+    u.a. Art des Unternehmens, Eröffnungs-/Übernahmedatum, Zahl der Beschäftigten und voraussichtliche
+    Lohnsumme. Die Anmeldung löst die Pflichtmitgliedschaft, den Unfallversicherungsschutz aller Beschäftigten
+    und die spätere laufende Beitragspflicht aus. Die Pflicht trifft den Unternehmer (Inhaber/Geschäftsführer)
+    persönlich.
   verantwortlich:
   - inhaber
   frequenz: einmalig
@@ -42,7 +44,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 (Bußgeldvorschriften) - konkrete Obergrenze vor Atlas-Reife aus Gesetzestext verifizieren
+  rechtsgrundlage: SGB VII § 209 (Bußgeldvorschriften) - konkrete Obergrenze vor Atlas-Reife aus Gesetzestext
+    verifizieren
   weitere_folgen:
   - haftpflicht
 status:
@@ -55,17 +58,30 @@ historie:
   aenderung: initial erfasst (memory-only, ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools - Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
-  review. Offene Punkte: (1) Exakte Absatz-Nummer der Wochenfrist in § 192 SGB VII in aktueller Fassung. (2) Bußgeld-Obergrenze
-  nach § 209 SGB VII bei Verstoß gegen § 192. (3) Säumniszuschläge bei verspäteter Beitragszahlung gehören rechtlich zu §
-  24 SGB IV, nicht in dieses YAML - eigene Pflicht ''sgb-iv-§24-saeumniszuschlag'' anlegen. (4) Folgepflichten als eigene
-  YAMLs zu erfassen: laufende Beitragspflicht (SGB VII § 150), Stammdatenmeldung bei Änderungen (§ 192 weitere Absätze), Lohnnachweis-Pflicht
-  (§ 165 SGB VII). (5) Frage ''persönliche Haftung des Inhabers'' ergibt sich aus der Unternehmer-Adressierung in § 192, nicht
-  aus eigener Sanktionsnorm. (6) BGW-Unternehmermodell ist freiwillige Alternative zur Regelbetreuung nach DGUV V2 - eigene
-  Pflicht/Option, nicht hier. (7) Persönliche Pflichtversicherung des Unternehmers in der BGW (Pflegedienst-Branche) folgt
-  aus BGW-Satzung - vor Atlas-Reife dort verifizieren, ob auch Solo-Selbstständige ohne Beschäftigte anmeldepflichtig sind.
-  (8) Wortlaut Kontext ''nach Aufnahme der Beschäftigung'' vs. Gesetzeswortlaut ''nach Eröffnung/Übernahme des Unternehmens''
-  - im Beschreibungstext der Gesetzeswortlaut gewählt.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: praezisieren auf ''§
+  192 Abs. 1 Satz 1 SGB VII''. Die Wochenfrist steht verifiziert in § 192 Absatz 1 Satz 1 (''Die Unternehmer
+  haben b FIX: quelle.fundstelle_in_quelle: Gesetzeswortlaut ist ''binnen einer Woche nach Beginn des
+  Unternehmens'' - NICHT ''nach Eroeffnung/Uebernahme des Unternehme FIX: pflicht.beschreibung + pflicht.erste_faelligkeit
+  + inferenz: Fristausloeser durchgaengig von ''Eroeffnung oder Uebernahme'' auf den Gesetzeswortlaut
+  ''Be OFFEN: recherche_notiz Punkt 7: Ob Solo-Selbststaendige ohne Beschaeftigte / Unternehmer-Pflichtversicherung
+  in der BGW-Pflegeb OFFEN: Zustaendigkeit ''fuer ambulante Pflege immer die BGW'' ist sachlich plausibel
+  (Branchenzustaendigkeit Gesundheitsdienst/Wo || Recherche ohne Live-Web-Tools - Quellen-Links, §-Nummern
+  und Geldbußen manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Exakte Absatz-Nummer der
+  Wochenfrist in § 192 SGB VII in aktueller Fassung. (2) Bußgeld-Obergrenze nach § 209 SGB VII bei Verstoß
+  gegen § 192. (3) Säumniszuschläge bei verspäteter Beitragszahlung gehören rechtlich zu § 24 SGB IV,
+  nicht in dieses YAML - eigene Pflicht ''sgb-iv-§24-saeumniszuschlag'' anlegen. (4) Folgepflichten als
+  eigene YAMLs zu erfassen: laufende Beitragspflicht (SGB VII § 150), Stammdatenmeldung bei Änderungen
+  (§ 192 weitere Absätze), Lohnnachweis-Pflicht (§ 165 SGB VII). (5) Frage ''persönliche Haftung des Inhabers''
+  ergibt sich aus der Unternehmer-Adressierung in § 192, nicht aus eigener Sanktionsnorm. (6) BGW-Unternehmermodell
+  ist freiwillige Alternative zur Regelbetreuung nach DGUV V2 - eigene Pflicht/Option, nicht hier. (7)
+  Persönliche Pflichtversicherung des Unternehmers in der BGW (Pflegedienst-Branche) folgt aus BGW-Satzung
+  - vor Atlas-Reife dort verifizieren, ob auch Solo-Selbstständige ohne Beschäftigte anmeldepflichtig
+  sind. (8) Wortlaut Kontext ''nach Aufnahme der Beschäftigung'' vs. Gesetzeswortlaut ''nach'
 inferenz:
 - wenn:
     branche:
@@ -74,10 +90,38 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: Nach § 192 SGB VII muss jeder neu eröffnete/übernommene ambulante Pflegedienst binnen einer Woche bei der
-      BGW angemeldet werden — gilt unabhängig von Rechtsform, Größe oder Bundesland. Bei bereits laufendem Betrieb gilt die
-      Pflicht als nachzuholen, falls die Anmeldung nie erfolgt ist.
+    begruendung: Nach § 192 SGB VII muss jeder neu eröffnete/übernommene ambulante Pflegedienst binnen
+      einer Woche bei der BGW angemeldet werden — gilt unabhängig von Rechtsform, Größe oder Bundesland.
+      Bei bereits laufendem Betrieb gilt die Pflicht als nachzuholen, falls die Anmeldung nie erfolgt
+      ist.
     next_steps:
-    - Online-Anmeldung über bgw-online.de (Art des Unternehmens, Eröffnungsdatum, Beschäftigtenzahl, voraussichtliche Lohnsumme)
+    - Online-Anmeldung über bgw-online.de (Art des Unternehmens, Eröffnungsdatum, Beschäftigtenzahl, voraussichtliche
+      Lohnsumme)
     - BGW-Mitgliedsnummer + Anmeldebestätigung als Nachweis ablegen
-    - Prüfen ob persönliche Unternehmer-Pflichtversicherung (BGW-Satzung Pflegebranche) zusätzlich anzumelden ist
+    - Prüfen ob persönliche Unternehmer-Pflichtversicherung (BGW-Satzung Pflegebranche) zusätzlich anzumelden
+      ist
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: praezisieren auf ''§ 192 Abs. 1 Satz 1 SGB VII''. Die Wochenfrist steht verifiziert
+    in § 192 Absatz 1 Satz 1 (''Die Unternehmer haben binnen einer Woche nach Beginn des Unternehmens
+    dem'
+  - 'quelle.fundstelle_in_quelle: Gesetzeswortlaut ist ''binnen einer Woche nach Beginn des Unternehmens''
+    - NICHT ''nach Eroeffnung/Uebernahme des Unternehmens''. Formulierung anpassen an Originalwortlaut
+    ''§ '
+  - 'pflicht.beschreibung + pflicht.erste_faelligkeit + inferenz: Fristausloeser durchgaengig von ''Eroeffnung
+    oder Uebernahme'' auf den Gesetzeswortlaut ''Beginn des Unternehmens'' umstellen (so auch in reche'
+  - 'pflicht.beschreibung: Mitzuteilende Angaben praezisieren auf den Gesetzeswortlaut § 192 Abs. 1 Nr.
+    1-3: (1) Art und Gegenstand des Unternehmens, (2) Zahl der Versicherten, (3) Eroeffnungstag bzw. Tag '
+  - 'sanktion.geldbusse_bis_eur: von null auf 2500 setzen. Verstoss gegen § 192 faellt nach § 209 Abs.
+    3 SGB VII unter ''die uebrigen Faelle'' (bis zu 2.500 Euro); die hoeheren Stufen 10.000 EUR (Abs.
+    1 Nr. '
+  - 'sanktion.rechtsgrundlage: praezisieren auf ''§ 209 Abs. 1 Nr. 8 SGB VII (Tatbestand, Verweis auf
+    § 192 Abs. 1 Nr. 1-3) i.V.m. § 209 Abs. 3 SGB VII (Geldbuss-Obergrenze 2.500 Euro)''. Den Zusatz ''konkret'

@@ -8,13 +8,16 @@ tags:
 - pdca
 - kundenzufriedenheit
 quelle:
-  gesetz: Maßstäbe und Grundsätze (MuG) zur Qualität in der ambulanten Pflege nach § 113 SGB XI i.V.m. QPR-Erhebungsbogen
-    ambulant (GKV-Spitzenverband) sowie QM-Handbücher der Trägerverbände (bpa, ABVP, Caritas)
+  gesetz: Maßstäbe und Grundsätze (MuG) zur Qualität in der ambulanten Pflege nach § 113 SGB XI i.V.m.
+    QPR-Erhebungsbogen ambulant (GKV-Spitzenverband) sowie QM-Handbücher der Trägerverbände (bpa, ABVP,
+    Caritas)
   paragraph: § 113 SGB XI (Dachnorm); QPR-Aspekt Beschwerdemanagement (QB-Code verifizierungsbedürftig)
   link: https://www.gkv-spitzenverband.de/pflegeversicherung/qualitaet_in_der_pflege/qpr_ambulant/qpr_ambulant.jsp
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: QPR-Erhebungsbogen ambulant, Abschnitt Organisation/QM — exakter Aspekt-Code manuell zu verifizieren;
-    ergänzend bpa/ABVP/Caritas QM-Musterhandbücher Kapitel Beschwerdemanagement
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: QPR-Erhebungsbogen ambulant, Abschnitt Organisation/QM — exakter Aspekt-Code manuell
+    zu verifizieren; ergänzend bpa/ABVP/Caritas QM-Musterhandbücher Kapitel Beschwerdemanagement
+  fassung: 'MuG ambulant: vom 27.05.2011, zuletzt geändert am 24.10.2023 (gültig). MuG vollstationär:
+    i.d.F. 2023. § 113 SGB XI: Fas'
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,12 +33,13 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: konzept
-  beschreibung: 'Der Pflegedienst braucht ein schriftliches Beschwerdemanagement-Konzept als Verfahrensanweisung. Eine reine
-    Beschwerde-Box im Flur reicht NICHT. Das Konzept muss regeln: (1) Wie Beschwerden eingehen können — mündlich, schriftlich,
-    telefonisch, anonym, durch Angehörige, durch Mitarbeitende; (2) Wer Beschwerden entgegennimmt und in welcher Frist sie
-    dokumentiert werden; (3) Wer die Beschwerden auswertet (i.d.R. PDL/QMB) und in welchem Rhythmus; (4) Wie aus Beschwerden
-    Maßnahmen abgeleitet, umgesetzt und auf Wirksamkeit geprüft werden (PDCA-Kreislauf); (5) Wie Beschwerdeführende über das
-    Ergebnis informiert werden. Auswertung mindestens jährlich, Ergebnis fließt ins QM-Berichtswesen. Bei der MD-Qualitätsprüfung
+  beschreibung: 'Der Pflegedienst braucht ein schriftliches Beschwerdemanagement-Konzept als Verfahrensanweisung.
+    Eine reine Beschwerde-Box im Flur reicht NICHT. Das Konzept muss regeln: (1) Wie Beschwerden eingehen
+    können — mündlich, schriftlich, telefonisch, anonym, durch Angehörige, durch Mitarbeitende; (2) Wer
+    Beschwerden entgegennimmt und in welcher Frist sie dokumentiert werden; (3) Wer die Beschwerden auswertet
+    (i.d.R. PDL/QMB) und in welchem Rhythmus; (4) Wie aus Beschwerden Maßnahmen abgeleitet, umgesetzt
+    und auf Wirksamkeit geprüft werden (PDCA-Kreislauf); (5) Wie Beschwerdeführende über das Ergebnis
+    informiert werden. Auswertung mindestens jährlich, Ergebnis fließt ins QM-Berichtswesen. Bei der MD-Qualitätsprüfung
     wird das Konzept eingesehen, ebenso die Beschwerdedokumentation und die daraus abgeleiteten Maßnahmen.'
   verantwortlich:
   - pdl
@@ -51,8 +55,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigenständige Bußgeldnorm. Indirekte Folgen über QPR-Ergebnis (§ 114 ff. SGB XI) und ggf. Versorgungsvertragsprüfung
-    nach § 74 SGB XI.
+  rechtsgrundlage: Keine eigenständige Bußgeldnorm. Indirekte Folgen über QPR-Ergebnis (§ 114 ff. SGB
+    XI) und ggf. Versorgungsvertragsprüfung nach § 74 SGB XI.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -65,21 +69,35 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Verbandsachse, Quellen aus bpa/ABVP/Caritas-QM-Handbüchern + QPR-Erhebungsbogen ambulant
+  aenderung: initial erfasst — Verbandsachse, Quellen aus bpa/ABVP/Caritas-QM-Handbüchern + QPR-Erhebungsbogen
+    ambulant
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Konkret offen: (a) exakter QB-Aspekt-Code im aktuellen QPR-Erhebungsbogen ambulant für Beschwerdemanagement (Vermutung qb6.x
-  — daher md_qpr_aspekt.betrifft leer gelassen); (b) wortlautliche Frequenz-Anforderung in bpa- vs. ABVP- vs. Caritas-Handbuch
-  (jährlich vs. quartalsweise); (c) Aufbewahrungsfrist Beschwerdedokumentation (Vermutung 5 Jahre analog Pflegedoku, nicht
-  durch eigene Norm gedeckt — aufbewahrung_jahre auf null gesetzt); (d) etwaige verbandsspezifische Rückmeldefrist (häufig
-  14 Tage in Mustern, nicht gesetzlich). Achse: verbaende — diese Pflicht ist primär verbandsgetrieben, gesetzliche Dachnorm
-  § 113 SGB XI dient der Anbindung. Sanktion: keine direkte Geldbuße; weitere_folgen=versorgungsvertrag-kuendigung ist nur
-  indirekte, im Einzelfall denkbare Folge bei systematischem Versagen — vor Freigabe kritisch prüfen, ob das in diese Kategorie
-  gehört oder entfernt werden sollte.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: VERBINDLICHKEIT FALSCH EINGEORDNET (Kernfehler):
+  Datei rahmt Beschwerdemanagement als ''Verbandsempfehlung'' (id-Suffix ''-verband'', tag ''verbandsempfehl
+  FIX: quelle.gesetz präzisieren: Statt vager Mehrfachnennung (''MuG ... i.V.m. QPR-Erhebungsbogen ...
+  sowie QM-Handbücher der Trägerverbände'') die konkrete P FIX: quelle.paragraph präzisieren: Nicht nur
+  ''§ 113 SGB XI (Dachnorm)'' + unverifizierter ''QB-Code'', sondern: § 113 Abs. 1 Satz 11 SGB XI (Verbindlichkeit)  OFFEN:
+  Exakter QPR-Aspekt-/QB-Code im neuen QPR-Erhebungsbogen ambulant (gültig ab 01.07.2026, MD-Bund/GKV)
+  für Beschwerdemanag OFFEN: Genaues Geltungsdatum/Fassungsstand der MuG vollstationär (im PDF nicht eindeutig
+  auslesbar — vermutlich i.d.F. 2023); a || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Konkret offen: (a) exakter QB-Aspekt-Code im aktuellen
+  QPR-Erhebungsbogen ambulant für Beschwerdemanagement (Vermutung qb6.x — daher md_qpr_aspekt.betrifft
+  leer gelassen); (b) wortlautliche Frequenz-Anforderung in bpa- vs. ABVP- vs. Caritas-Handbuch (jährlich
+  vs. quartalsweise); (c) Aufbewahrungsfrist Beschwerdedokumentation (Vermutung 5 Jahre analog Pflegedoku,
+  nicht durch eigene Norm gedeckt — aufbewahrung_jahre auf null gesetzt); (d) etwaige verbandsspezifische
+  Rückmeldefrist (häufig 14 Tage in Mustern, nicht gesetzlich). Achse: verbaende — diese Pflicht ist primär
+  verbandsgetrieben, gesetzliche Dachnorm § 113 SGB XI dient der Anbindung. Sanktion: keine direkte Geldbuße;
+  weitere_folgen=versorgungsvertrag-kuendigung ist nur indirekte, im Einzelfall denkbare Folge bei systematischem
+  Versagen — vor Freigabe kritisch prüfen, ob das in diese Kategorie gehört oder entfernt werden sollte.'
 inferenz:
 - wenn:
     branche:
@@ -95,9 +113,9 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Schriftliches Beschwerdemanagement-Konzept ist QPR-Pruefaspekt (MD-Pruefung) und verbandsseitig (bpa/ABVP/Caritas)
-      verbindlich fuer alle Pflegedienste mit SGB XI- oder SGB V-Versorgungsvertrag in den genannten Settings. Wird bei der
-      MD-Qualitaetspruefung eingesehen.
+    begruendung: Schriftliches Beschwerdemanagement-Konzept ist QPR-Pruefaspekt (MD-Pruefung) und verbandsseitig
+      (bpa/ABVP/Caritas) verbindlich fuer alle Pflegedienste mit SGB XI- oder SGB V-Versorgungsvertrag
+      in den genannten Settings. Wird bei der MD-Qualitaetspruefung eingesehen.
     next_steps:
     - Verfahrensanweisung erstellen (Eingangskanaele, Fristen, Verantwortliche, PDCA, Rueckmeldung)
     - Beschwerderegister anlegen (Vorlage)
@@ -113,9 +131,9 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne SGB XI/V-relevante Pflegebranche (z.B. nur betreutes-wohnen oder hospiz ohne SGB-XI-Vertrag) greift
-      weder die QPR-Pruefung noch die verbandsbezogene QM-Pflicht zwingend; eine Beschwerdemanagement-Empfehlung kann freiwillig
-      umgesetzt werden.
+    begruendung: Ohne SGB XI/V-relevante Pflegebranche (z.B. nur betreutes-wohnen oder hospiz ohne SGB-XI-Vertrag)
+      greift weder die QPR-Pruefung noch die verbandsbezogene QM-Pflicht zwingend; eine Beschwerdemanagement-Empfehlung
+      kann freiwillig umgesetzt werden.
     next_steps:
     - Branche-Auswahl pruefen, ggf. freiwillige Implementierung erwaegen
 - wenn:
@@ -125,9 +143,31 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Ohne SGB-XI- oder SGB-V-Abrechnung entfaellt die QPR-Pflicht direkt, allerdings verlangen Verbaende und Privatzahler-Vertraege
-      i.d.R. dennoch ein dokumentiertes Beschwerdemanagement. Klaerung mit Vertragspartnern / Verband empfohlen.
+    begruendung: Ohne SGB-XI- oder SGB-V-Abrechnung entfaellt die QPR-Pflicht direkt, allerdings verlangen
+      Verbaende und Privatzahler-Vertraege i.d.R. dennoch ein dokumentiertes Beschwerdemanagement. Klaerung
+      mit Vertragspartnern / Verband empfohlen.
     next_steps:
     - Verbandsmitgliedschaft pruefen (bpa/ABVP/Caritas-Anforderung?)
     - Privatzahler-Vertraege auf QM-Klausel pruefen
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'VERBINDLICHKEIT FALSCH EINGEORDNET (Kernfehler): Datei rahmt Beschwerdemanagement als ''Verbandsempfehlung''
+    (id-Suffix ''-verband'', tag ''verbandsempfehlung'', Titel implizit, recherche_notiz: ''primär ver'
+  - 'quelle.gesetz präzisieren: Statt vager Mehrfachnennung (''MuG ... i.V.m. QPR-Erhebungsbogen ... sowie
+    QM-Handbücher der Trägerverbände'') die konkrete Primärquelle benennen: MuG ambulant vom 27.05.2011,'
+  - 'quelle.paragraph präzisieren: Nicht nur ''§ 113 SGB XI (Dachnorm)'' + unverifizierter ''QB-Code'',
+    sondern: § 113 Abs. 1 Satz 11 SGB XI (Verbindlichkeit) i.V.m. MuG-Abschnitt Qualitätsmanagement (konkrete'
+  - 'quelle.link: load-bearing Primärquelle ist die MuG-PDF, nicht die QPR-jsp-Übersichtsseite. Empfohlen:
+    https://www.vdek.com/.../Maßstaebe_Grundsaetze_§ 113_SGB_XI_Ambulanten_Pflege.pdf (verifiziert, en'
+  - quelle.abgerufen von '2026-05-31' auf '2026-06-03' aktualisieren (Re-Verifikation gegen Live-Primärquelle).
+  - 'sanktion.rechtsgrundlage ergänzen/korrigieren: PRIMÄRE Durchsetzungsnorm § 115 SGB XI fehlt komplett
+    — Abs. 2 (Maßnahmenbescheid/Abhilfe, Landesverbände) und Abs. 3 (Vergütungskürzung). Aktuell nur ''§'

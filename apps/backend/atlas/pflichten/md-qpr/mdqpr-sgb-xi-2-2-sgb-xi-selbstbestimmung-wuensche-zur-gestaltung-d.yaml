@@ -1,0 +1,64 @@
+id: mdqpr-sgb-xi-2-2-sgb-xi-selbstbestimmung-wuensche-zur-gestaltung-d
+titel: § 2 SGB XI — Selbstbestimmung (Wünsche zur Gestaltung der Hilfe; religiöse Bedürfnisse)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: § 2 Abs. 1 Satz 1, Abs. 2 Satz 2, Abs. 3 Satz 1 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__2.html
+  abgerufen: '2026-06-02'
+  fassung: 'SGB XI § 2, geltende Fassung. Letzte fachliche Änderung des § 2 durch Art. 2 Zweites Pflegestärkungsgesetz
+    (PSG II), in '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Abs.1 S.1 verbatim: ''Die Leistungen der Pflegeversicherung sollen den Pflegebedürftigen
+    helfen, trotz ihres Hilfebedarfs ein möglichst selbständiges und selbstbestimmtes Leben zu führen,
+    das der Würde des Menschen entspricht.'' Abs.2 S.2 verbatim: ''Ihren Wünschen zur Gestaltung der Hilfe
+    soll, soweit sie angemessen sind, im Rahmen des Leistungsrechts entsprochen werden.'' (Abs.2 S.3 ergänzt:
+    Wünsche nach gleichgeschlechtlicher Pflege haben nach Möglichkeit Berücksichtigung zu finden.) Abs.3
+    S.1 verbatim: ''Auf die religiösen Bedürfnisse der Pflegebedürftigen ist Rücksicht zu nehmen.'' —
+    Dies ist die unmittelbare gesetzliche Wurzel für die QB2.5.2-Prüfung ''Wünsche / auch religiöse Wünsche
+    berücksichtigen''. Alle drei Pinpoints (Abs.1, Abs.2 S.2, Abs.3 S.1) am 2026-06-02 live bestätigt.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.2
+  - qb2.3.2
+  - qb2.5.2
+  - qb2.6.2
+  - qb4.1.3
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 5 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Belegt, dass die Berücksichtigung von Wünschen (inkl. religiöser Bedürfnisse
+  und gleichgeschlechtlicher Pflege) kein ''nice-to-have'', sondern gesetzlicher Auftrag ist; Pflegedienst
+  sollte die Wunsch-Berücksichtigung als Ausdruck der Selbstbestimmung dokumentieren.'

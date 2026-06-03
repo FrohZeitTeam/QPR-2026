@@ -49,6 +49,7 @@ class ReifeStatsResponse(BaseModel):
     entwurf: int = Field(..., description="KI-recherchiert, juristisch UNGEPRUEFT — im Live-Cockpit ausgeblendet.")
     review: int = Field(..., description="In juristischer Pruefung — im Cockpit nur mit Disclaimer.")
     freigegeben: int = Field(..., description="Juristisch freigegeben — regulaer im Cockpit.")
+    ueberarbeitung: int = Field(0, description="Re-Verifikation fand einen Fehler — muss korrigiert werden, nicht live.")
     gesamt: int = Field(..., description="Summe der Master-Pflichten (ohne Aliase).")
     live_sichtbar: int = Field(..., description="Anzahl der im Live-Cockpit angezeigten Pflichten (review+freigegeben).")
 
@@ -90,7 +91,7 @@ def get_reife_stats(
     hier als ``freigegeben`` (nicht mehr als ``entwurf``)."""
     repo = _get_atlas_repo(request)
     override_map = override_repo.all_as_map(db)
-    out = {"entwurf": 0, "review": 0, "freigegeben": 0}
+    out = {"entwurf": 0, "review": 0, "freigegeben": 0, "ueberarbeitung": 0}
     masters = repo.get_all_including_entwurf()
     for p in masters:
         eff = repo.get_effective_reife(p.id, override_map=override_map)
@@ -101,6 +102,7 @@ def get_reife_stats(
         entwurf=out["entwurf"],
         review=out["review"],
         freigegeben=out["freigegeben"],
+        ueberarbeitung=out["ueberarbeitung"],
         gesamt=gesamt,
         live_sichtbar=out["review"] + out["freigegeben"],
     )

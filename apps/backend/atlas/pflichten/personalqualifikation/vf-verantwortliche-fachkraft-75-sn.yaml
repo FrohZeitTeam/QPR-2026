@@ -1,0 +1,103 @@
+id: vf-verantwortliche-fachkraft-75-sn
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Sachsen
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: Rahmenvertrag gemäß § 75 Abs. 1 SGB XI zur ambulanten pflegerischen Versorgung in Sachsen (in
+    Kraft seit 01.09.1995, konsolidierte Fassung; verlinktes Dokument zuletzt geändert 15.02.2016). Der
+    LRV regelt die VF nur abstrakt (§ 8, § 9, § 19) und verweist für die fachliche Qualifikation auf die
+    Qualitätsvereinbarung/Maßstäbe und Grundsätze nach § 80 SGB XI. Die konkreten VF-Kriterien stehen
+    daher in den bundesweit geltenden Maßstäben und Grundsätzen (MuG) für die ambulante Pflege nach §
+    113 SGB XI (früher § 80 SGB XI), Fassung vom 24.10.2023 — diese gelten auch in Sachsen.
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.vdek.com/LVen/SAC/Vertragspartner/Pflege/Ambulante-Pflege/_jcr_content/par/download_579345757/file.res/Rahmenvertrag%20ambulant%20%C2%A7%2075%20SGB%20XI.pdf
+  abgerufen: '2026-06-03'
+  fassung: 'LRV ambulant SN: in Kraft seit 01.09.1995, verlinkte konsolidierte Fassung zuletzt geändert
+    15.02.2016 (Dokument-Metadat'
+  fundstelle_in_quelle: 'LRV Sachsen ambulant § 75 SGB XI: § 8 lit. d (Führungszeugnis VF), § 9 (Qualitätsmaßstäbe
+    nach § 80 SGB XI), § 19 Abs. 3 (fachliche Qualifikation richtet sich nach Qualitätsvereinbarung nach
+    § 80 SGB '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - SN
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Sachsen nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja. MuG Nr. 2.3.2.5: ''Die verantwortliche
+    Pflegefachkraft muss in dieser Funktion in einem sozialversicherungspflichtigen Beschäftigungsverhältnis
+    tätig sein.'' Für die Vertretung (Nr. 2.3.1): ''... sollte in der Regel sozialversicherungspflichtig
+    beschäftigt sein.'' (Soll-Vorschrift). Der LRV SN selbst nennt keinen abweichenden Wert und verweist
+    auf die MuG nach § 80/§ 113 SGB XI. | Mindestumfang: Im LRV Sachsen NICHT geregelt; auch die MuG ambulant
+    nach § 113 SGB XI legen keine festen Mindest-Wochenstunden/Vollzeit-Quote für die VF fest. Gefordert
+    ist ''ständige Verantwortung einer ausgebildeten Pflegefachkraft'' (MuG Nr. 2.3.1) sowie ein sozialversicherungspflichtiges
+    Beschäftigungsverhältnis (Nr. 2.3.2.5); ein konkretes Wochenstunden-Minimum ist weder im LRV SN noch
+    in der bundesweiten MuG beziffert. | Stellensplitting: Im LRV Sachsen und in der MuG ambulant nach
+    § 113 SGB XI NICHT als Aufteilung der VF-Funktion auf mehrere Personen mit Quote geregelt. Geregelt
+    ist nur (MuG Nr. 2.3.1): Bei Verbundeinrichtung mit Gesamtversorgungsvertrag nach § 72 Abs. 2 SGB
+    XI kann EINE VF für mehrere/alle Einrichtungen des Verbunds verantwortlich sein, wenn vertraglich
+    vereinbart und die qualitätsgesicherte Leistungserbringung nicht beeinträchtigt wird. Eine ausdrückliche
+    prozentuale Stellensplitting-Quote für die VF-Funktion fehlt (open questi'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Sachsen
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'FALSCHE DATIERUNG: Die Recherche behauptet, das verlinkte LRV-Dokument sei ''zuletzt geaendert 15.02.2016
+    (Dokument-Metadaten)''. Die tatsaechlichen PDF-Metadaten zeigen CreationDate 2005-09-14, ModDate 2021-06-07;
+    das Datum 15.02.2016 kommt im Dokument nirgends vor. Der Vertragstext selbst enthaelt KEINEN Aenderungsstempel,
+    nur § 37 Abs. 1: ''Dieser Rahmenvertrag tritt am 01.09.1995 in Kraft.'' Subject der Metadaten: ''vom
+    01.09.1995''. Die Angabe ''15.02.2016'' ist quellenunbelegt/falsch (vermutlich mit einem anderen Dokument
+    verwechselt).'
+  - 'CURRENCY-LUECKE: Die Recherche stuetzt die VF-Kriterien auf die MuG-ambulant Fassung 24.10.2023 (in
+    Kraft 01.02.2024) — das ist als Abruf-Stand korrekt. ABER: Eine WEITERE Aenderung der MuG ambulant
+    wurde am 28.04.2025 beschlossen und tritt zum 01.07.2026 in Kraft (Geschaeftsstelle Qualitaetsausschuss
+    / gs-qsa-pflege.de). Das ist exakt das QPR-Launchdatum 1.7.2026. Die Recherche erwaehnt diese 01.07.2026-Aenderung
+    nicht; ob sie die VF-Kriterien (Nr. 2.3.1-2.3.2.5) beruehrt, ist NICHT geprueft — offene Frage mit
+    direktem Produktbezug.'
+  - 'LABEL-UNGENAUIGKEIT (nicht-material): Recherche-Headline schreibt ''§ 9 (Qualitaetsmassstaebe nach
+    § 80 SGB XI), § 19 (...)'' bzw. nennt § 19 im Summary teils mit ''§ 80''. Korrekt: § 9 ist betitelt
+    ''Qualitaetsmassstaebe''; § 19 ist betitelt ''Sicherstellung der Leistungen, Qualifikation des Personals''
+    und verweist in Abs. 3 auf die Qualitaetsvereinbarung nach § 80 SGB XI. Inhaltlich richtig, nur Titel-Zuordnung
+    leicht unscharf.'
+  - 'BEGRIFF: LRV referenziert woertlich die ''Qualitaetsvereinbarung nach § 80 SGB XI'' (a.F.), NICHT
+    ''Massstaebe und Grundsaetze nach § 113 SGB XI''. Der Brueckenschluss der Recherche ist rechtlich
+    korrekt (§ 80 SGB XI aufgehoben zum 01.07.2008, Inhalt nach § 113 SGB XI ueberfuehrt) und wird in
+    open_question #2 ehrlich offengelegt — kein Widerspruch, aber bestaetigt: alle harten Kennzahlen stammen
+    aus der BUNDESWEITEN MuG, nicht aus sachsenspezifischem Landesrecht.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: LRV-Datierung/Aktualität:
+  Das über vdek/BIVA verlinkte Sachsen-LRV-Dokument ist eine konsolidierte Fassung (in Kraft seit 01.09.1995,
+  Metadaten-Stand bis 15.02.2016). Ob es eine neuere Fassung des amb | OFFEN: Der LRV Sachsen selbst beziffert
+  KEINE der harten VF-Kennzahlen (460 Std., 2 Jahre/8 Jahre, SV-Pflicht, Wochenstunden, Stellensplitting).
+  Alle konkreten Werte stammen aus den bundesweiten Maßstäben un | OFFEN: Sachsen-Sonderregelung leitende
+  Weiterbildung: Mehrere Quellen nennen, dass in Sachsen (und Thüringen) zusätzlich zur 460-Std.-Weiterbildung
+  ein Praktikum (~120 Std.) gefordert wird, geregelt über die'

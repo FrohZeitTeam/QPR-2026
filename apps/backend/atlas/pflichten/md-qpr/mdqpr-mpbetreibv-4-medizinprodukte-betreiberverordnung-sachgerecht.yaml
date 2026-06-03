@@ -1,0 +1,68 @@
+id: mdqpr-mpbetreibv-4-medizinprodukte-betreiberverordnung-sachgerecht
+titel: Medizinprodukte-Betreiberverordnung — sachgerechtes Betreiben/Anwenden, Einweisung, Instandhaltung
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: MPBetreibV (Medizinprodukte-Betreiberverordnung)
+  paragraph: § 4 Abs. 1 (zweckbestimmt + allgemein anerkannte Regeln der Technik), Abs. 2 (nur durch Personen
+    mit erforderlicher Ausbildung oder Kenntnis und Erfahrung), Abs. 3 (Einweisung in die ordnungsgemäße
+    Handhabung; Dokumentation der Einweisung bei aktiven nicht implantierbaren Produkten — Abs. 3 Satz
+    4)
+  link: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
+  abgerufen: '2026-06-03'
+  fassung: MPBetreibV in der ab 2025 geltenden Fassung (Stammfassung BGBl. I 2017; Verweis mpbetreibv_2025);
+    § 4 Abs. 1–3 inkl. Dok
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: bestellung
+  beschreibung: Medizinprodukte (Beatmungsgerät, Absaug-/Inhalationsgeräte, Monitoring) dürfen nur zweckbestimmt
+    und nach den allgemein anerkannten Regeln der Technik (Abs. 1) sowie nur von Personen mit erforderlicher
+    Ausbildung oder Kenntnis und Erfahrung (Abs. 2) betrieben/angewendet werden; die Einweisung in die
+    ordnungsgemäße Handhabung aktiver nicht implantierbarer Produkte ist in geeigneter Form zu dokumentieren
+    (Abs. 3 Satz 4). Die QPR-RL benennt 'relevante Inhalte der MPBetreibV' ausdrücklich als einen der
+    10 'Stand des Wissens'-Bereiche; der D-Trigger 'vermeidbare Belastungen durch unsachgemäße Gerätenutzung'
+    knüpft hier an.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.6
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
+    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
+    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.6) | OFFENE PINPOINTS vor
+  Freigabe prüfen (disputed QB-Items: qb3.2.6) | Erfüllung: Einweisungsnachweise/Gerätedokumentation,
+  Bestandsverzeichnis und Instandhaltungs-/Funktionsprüfungs-Nachweise (insbes. Beatmung/Absaugung) vorhalten;
+  nur eingewiesene, qualifizierte Personen am Gerät — durch Beobachtung/Hausbesuch prüfbar.'

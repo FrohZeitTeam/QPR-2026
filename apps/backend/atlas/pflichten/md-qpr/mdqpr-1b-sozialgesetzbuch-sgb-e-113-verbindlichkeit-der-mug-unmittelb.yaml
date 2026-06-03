@@ -1,0 +1,59 @@
+id: mdqpr-1b-sozialgesetzbuch-sgb-e-113-verbindlichkeit-der-mug-unmittelb
+titel: Verbindlichkeit der MuG ('unmittelbar verbindlich') — verifizierter Satz-Pinpoint
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI)
+  paragraph: § 113 Abs. 1 Satz 11 SGB XI (Verbindlichkeitsklausel); Satz 10 (Bundesanzeiger-Veröffentlichung
+    / Geltungsbeginn ab erstem Tag des Folgemonats)
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-03'
+  fassung: Live-Stand gesetze-im-internet.de (HTTP 200) + dejure.org Satz-für-Satz-Volltext, BEEP-Fassung,
+    abgerufen 2026-06-03
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: '§113 Abs.1 hat (post-BEEP-Stand 01.01.2026) GENAU 11 Sätze — über die vollständige Satz-für-Satz-Wiedergabe
+    bei dejure.org gegengezählt (Satz 1 bis Satz 11 einzeln verifiziert). Satz 11 (verbatim): „Sie sind
+    für alle Pflegekassen und deren Verbände sowie für die zugelassenen Pflegeeinrichtungen unmittelbar
+    verbindlich.“ Satz 10 (verbatim): „Die Vereinbarungen sind im Bundesanzeiger zu veröffentlichen und
+    gelten vom ersten Tag des auf die Veröffentlichung folgenden Monats.“ Hinweis: eine summarische Wiedergabe
+    von gesetze-im-internet.de zählte fälschlich nur 10 Sätze (Satz 10/Satz 9) — das ist ein Zähl-Artefakt;
+    der dejure-Volltext bestätigt 11 Sätze und damit Satz 11/Satz 10. Ältere Quellen mit Satz 7/8 sind
+    veraltet (Vor-BEEP). Damit ist die in der MuG geregelte Evaluationspflicht rechtlich bindend.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.1.4
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Provenance-Anker für die Verbindlichkeit; nicht eigenständig zu erfüllen.'

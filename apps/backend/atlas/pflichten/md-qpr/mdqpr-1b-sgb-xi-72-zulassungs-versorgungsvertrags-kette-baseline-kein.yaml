@@ -1,0 +1,63 @@
+id: mdqpr-1b-sgb-xi-72-zulassungs-versorgungsvertrags-kette-baseline-kein
+titel: Zulassungs-/Versorgungsvertrags-Kette (Baseline, kein Extern-Trigger)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: §72 Abs.3 (Voraussetzungen Versorgungsvertrag, Verweis auf §71) i.V.m. §115 Abs.2 → §74 Abs.1/Abs.2
+    (Folgen Mängel/Kündigung)
+  link: https://www.gesetze-im-internet.de/sgb_11/__72.html
+  abgerufen: '2026-06-03'
+  fassung: §72 SGB XI aktuelle Fassung (Tariftreue-Absätze 3a-3f wirksam ab 01.09.2022, Verweis in Abs.3
+    auf §71 unverändert).
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: Der Versorgungsvertrag nach §72 Abs.3 darf nur mit Einrichtungen geschlossen werden, die
+    u.a. die Anforderungen des §71 erfüllen (ständige Verantwortung einer ausgebildeten Pflegefachperson)
+    sowie die Gewähr für leistungsfähige und wirtschaftliche Versorgung und die Lohn-/Tariftreue-Vorgaben
+    (§72 Abs.3a/3b, wirksam ab 01.09.2022) bieten. Über diese Kette wird die Rahmenvertragspflicht zur
+    sozialversicherungspflichtigen/vollzeitigen Beschäftigung der verantwortlichen Pflegefachperson durchsetzbar.
+    Die Durchsetzung läuft über §115 Abs.2 (Mängelbescheid) → §74 Abs.1, in schwerwiegenden Fällen §74
+    Abs.2 (Kündigung). Diese §72/§115 Abs.2/§74-Kette greift bei nahezu jeder QPR-Pflicht = Baseline,
+    KEIN externer Auslöser.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  - qb3.3.2
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Bundesrecht; Durchsetzung erfolgt
+  aber über den landesrechtlich geprägten Rahmenvertrag nach §75. | FREIGABE: externer Rechtsreview empfohlen
+  (QB-Items: qb3.3.1, qb3.3.2) | Erfüllung: Bestehender, ungekündigter Versorgungsvertrag nach §72 mit
+  erfüllten §71-Voraussetzungen.'

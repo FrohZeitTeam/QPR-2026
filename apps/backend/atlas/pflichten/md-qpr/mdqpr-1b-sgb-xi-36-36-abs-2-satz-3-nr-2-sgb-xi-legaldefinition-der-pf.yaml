@@ -1,0 +1,70 @@
+id: mdqpr-1b-sgb-xi-36-36-abs-2-satz-3-nr-2-sgb-xi-legaldefinition-der-pf
+titel: § 36 Abs. 2 Satz 3 Nr. 2 SGB XI — Legaldefinition der pflegerischen Betreuungsmaßnahmen (Aufrechterhaltung
+  sozialer Kontakte + bedürfnisgerechte Beschäftigungen im Alltag)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: § 36 Abs. 2 Satz 3 Nr. 2 (i.V.m. Abs. 1 Satz 1) SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__36.html
+  abgerufen: '2026-06-03'
+  fassung: gesetze-im-internet.de, geltende Fassung am 2026-06-03; Begriff der pflegerischen Betreuungsmaßnahmen
+    seit PSG II (01.01
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: '§ 36 Abs. 2 S. 3 Nr. 2 nennt als pflegerische Betreuungsmaßnahme Unterstützung ''bei
+    der Orientierung, bei der Tagesstrukturierung, bei der Kommunikation, bei der Aufrechterhaltung sozialer
+    Kontakte und bei bedürfnisgerechten Beschäftigungen im Alltag sowie'' (verbatim, am 2026-06-03 am
+    §-Volltext gegengezählt und bestätigt). Das ist die nahezu wortgleiche gesetzliche Wurzel des Items
+    QB1.4.3 — ''soziale Kontakte'' und ''bedürfnisgerechte Beschäftigung'' stehen so im Gesetz. Pinpoint
+    gegengezählt: Abs. 2 SATZ 3 (S.1 = Zweck der häuslichen Pflegehilfe, S.2 = pflegefachliche Anleitung,
+    S.3 = Einleitungssatz ''Pflegerische Betreuungsmaßnahmen umfassen Unterstützungsleistungen … insbesondere''
+    + Nummern-Liste), Nr. 2 (NICHT S.1/Nr.1; Nr.1 = psychosoziale Problemlagen/Gefährdungen, Nr.3 = kognitive
+    Aktivierung). Die QPR Teil 1b verankert dies über ''pflegerische Betreuungsmaßnahmen''.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.4.1
+  - qb1.4.3
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Konkreter Leistungsumfang/Vergütung
+  der pflegerischen Betreuungsmaßnahmen wird über Vergütungsvereinbarungen (§ 89 SGB XI) und Landesrahmenverträge
+  nach § 75 SGB XI konkretisiert — relevant für die spätere 16-Länder-Phase, hier nur geflaggt, nicht
+  recherchiert. KORRIGIERT: § 132a SGB V (HKP-Rahmenempfehlungen) im Vorgänger-Dossier zu Unrecht angeführt
+  — § 132a betrifft SGB-V-Häusliche-Krankenpflege, nicht SGB-XI-Betreuungsmaßnahmen; aus dem Landesrecht-Hinweis
+  entfernt. | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb1.4.3) | Erfüllung: Pflegedokumentation
+  muss zeigen, dass Interessen/Gewohnheiten und Möglichkeiten zur Förderung sozialer Kontakte erhoben
+  (Leitfrage 1) und — soweit beauftragt — konkret unterstützt wurden: Begleitung bei Alltagsaktivitäten,
+  Hilfe bei bedürfnisgerechter Beschäftigung, Förderung von Kommunikation/sozialer Interaktion (Leitfrage
+  3). Fachgespräch mit Mitarbeitenden + Befragung der versorgten Person bes'

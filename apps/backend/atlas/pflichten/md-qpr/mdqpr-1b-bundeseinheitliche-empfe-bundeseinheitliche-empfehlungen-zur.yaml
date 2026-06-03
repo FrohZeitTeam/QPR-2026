@@ -1,0 +1,61 @@
+id: mdqpr-1b-bundeseinheitliche-empfe-bundeseinheitliche-empfehlungen-zur
+titel: Bundeseinheitliche Empfehlungen zur Förderung des Gewaltschutzes (ergänzend)
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: Bundeseinheitliche Empfehlungen für die Gestaltung von Prozessen zur Förderung des Gewaltschutzes
+    in stationären Pflegeeinrichtungen (vollstationär, teilstationär, Kurzzeitpflege) und ambulanten Pflegediensten;
+    Qualitätsausschuss Pflege / Geschäftsstelle GS-QSA-Pflege
+  paragraph: — (statutarischer Hook unklar, siehe still_open)
+  link: https://gs-qsa-pflege.de/wp-content/uploads/2026/05/20260422-Empfehlungen-zum-Gewaltschutz-in-der-Pflege.pdf
+  abgerufen: '2026-06-03'
+  fassung: 'Vom Qualitätsausschuss Pflege beschlossen am 17.02.2026; BMG-Nichtbeanstandung am 01.04.2026;
+    PDF-Dateistand 22.04.2026 '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: Ergänzend zur QPR/MuG bestehen bundeseinheitliche EMPFEHLUNGEN zur Gestaltung von Prozessen
+    zur Förderung des Gewaltschutzes; sie gelten ausdrücklich für stationäre Pflegeeinrichtungen UND ambulante
+    Pflegedienste (Pflege- und Betreuungsdienste). Sie sind ein Informations-/Nachschlagewerk und konkretisieren,
+    wie Einrichtungen Anzeichen erkennen und reagieren sollten — Empfehlungen, keine unmittelbar verbindliche
+    Norm.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.2.2
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.2.2)
+  | Erfüllung: Als Best-Practice/Soll im Tool hinterlegen (Gewaltschutzkonzept, Prozessbeschreibung, Ansprechperson,
+  Verweis auf Hilfs-/Beratungsstellen), klar als Empfehlung markieren — nicht als Pflicht-Gate.'

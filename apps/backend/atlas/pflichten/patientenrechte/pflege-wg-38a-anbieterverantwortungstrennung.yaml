@@ -12,9 +12,11 @@ quelle:
   gesetz: Elftes Buch Sozialgesetzbuch (SGB XI)
   paragraph: § 38a
   link: https://www.gesetze-im-internet.de/sgb_11/__38a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 38a Abs. 1 Nr. 1–4 SGB XI (Voraussetzungen Wohngruppenzuschlag), i.V.m. § 71 Abs. 4 SGB XI (Abgrenzung
-    ambulant/stationär)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 38a Abs. 1 Nr. 1–4 SGB XI (Voraussetzungen Wohngruppenzuschlag), i.V.m. § 71
+    Abs. 4 SGB XI (Abgrenzung ambulant/stationär)
+  fassung: § 45f SGB XI in der Fassung des Gesetzes zur Befugniserweiterung und Entbürokratisierung in
+    der Pflege vom 22.12.2025 (B
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,22 +28,25 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: konzept
-  beschreibung: Der Pflegedienst muss die ambulant betreute Wohngruppe organisatorisch und vertraglich so aufstellen, dass
-    Bewohner:innen über Wohnen (Mietvertrag), allgemeine Betreuung (Betreuungsvertrag mit der WG/dem Träger) und pflegerische
-    Versorgung (Pflegevertrag) jeweils getrennt und unabhängig entscheiden können. Insbesondere darf der Pflegedienst nicht
-    zugleich Vermieter sein bzw. die Verträge dürfen nicht so gekoppelt sein, dass ein Wechsel oder eine Abwahl des Pflegedienstes
-    faktisch zum Verlust der Wohnung führt. Wird diese Trennung nicht eingehalten, droht die Umqualifikation der WG zur (teil-)stationären
-    Einrichtung mit Geltung des Landesheim-/Wohnteilhaberechts, Pflicht zum Versorgungsvertrag nach § 72 SGB XI und Wegfall
-    des Wohngruppenzuschlags nach § 38a SGB XI (historisch 214 EUR/Monat pro Bewohner:in — aktueller Betrag am Gesetzestext
-    verifizieren). Anbieter muss freie Anbieterwahl der Bewohner:innen dokumentieren und auf Anforderung gegenüber Pflegekasse
-    und Heimaufsicht belegen können.
+  beschreibung: Der Pflegedienst muss die ambulant betreute Wohngruppe organisatorisch und vertraglich
+    so aufstellen, dass Bewohner:innen über Wohnen (Mietvertrag), allgemeine Betreuung (Betreuungsvertrag
+    mit der WG/dem Träger) und pflegerische Versorgung (Pflegevertrag) jeweils getrennt und unabhängig
+    entscheiden können. Insbesondere darf der Pflegedienst nicht zugleich Vermieter sein bzw. die Verträge
+    dürfen nicht so gekoppelt sein, dass ein Wechsel oder eine Abwahl des Pflegedienstes faktisch zum
+    Verlust der Wohnung führt. Wird diese Trennung nicht eingehalten, droht die Umqualifikation der WG
+    zur (teil-)stationären Einrichtung mit Geltung des Landesheim-/Wohnteilhaberechts, Pflicht zum Versorgungsvertrag
+    nach § 72 SGB XI und Wegfall des Wohngruppenzuschlags nach § 38a SGB XI (historisch 214 EUR/Monat
+    pro Bewohner:in — aktueller Betrag am Gesetzestext verifizieren). Anbieter muss freie Anbieterwahl
+    der Bewohner:innen dokumentieren und auf Anforderung gegenüber Pflegekasse und Heimaufsicht belegen
+    können.
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme des Betriebs der WG bzw. vor Aufnahme des ersten Bewohners; erneute Prüfung bei jedem Bewohner-Eintritt/-Austritt,
-    bei Anbieterwechsel und bei Strukturänderungen der WG
+  erste_faelligkeit: vor Aufnahme des Betriebs der WG bzw. vor Aufnahme des ersten Bewohners; erneute
+    Prüfung bei jedem Bewohner-Eintritt/-Austritt, bei Anbieterwechsel und bei Strukturänderungen der
+    WG
   nachweis:
     typ: wg-konzept-dokument-plus-getrennte-vertragswerke-mietvertrag-betreuungsvertrag-pflegevertrag-plus-bewohner-erklaerung-freie-anbieterwahl
     format: pdf
@@ -50,10 +55,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB XI selbst sieht für diese Konstellation keine eigenständige Bußgeldnorm vor. Folgewirkungen ergeben
-    sich aus § 38a SGB XI (Wegfall Zuschlag, Rückforderung Pflegekasse), § 71 Abs. 4 i.V.m. § 72 SGB XI (Versorgungsvertrags-Erfordernis
-    bei stationärer Einrichtung) und den jeweiligen Landesheim-/Wohnteilhabegesetzen (eigene Bußgeld- und Untersagungstatbestände
-    — länderspezifisch zu prüfen).
+  rechtsgrundlage: SGB XI selbst sieht für diese Konstellation keine eigenständige Bußgeldnorm vor. Folgewirkungen
+    ergeben sich aus § 38a SGB XI (Wegfall Zuschlag, Rückforderung Pflegekasse), § 71 Abs. 4 i.V.m. §
+    72 SGB XI (Versorgungsvertrags-Erfordernis bei stationärer Einrichtung) und den jeweiligen Landesheim-/Wohnteilhabegesetzen
+    (eigene Bußgeld- und Untersagungstatbestände — länderspezifisch zu prüfen).
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - entzug-betriebserlaubnis
@@ -66,21 +71,35 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only Recherche, ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) aktueller Eurobetrag Wohngruppenzuschlag nach PUEG-Stand 2026 verifizieren — historisch 214 EUR/Monat;
-  (2) Pflicht ergibt sich kumulativ aus § 38a + § 71 Abs. 4 SGB XI + Landesheimrecht + BSG-Rechtsprechung (z.B. BSG B 3 P
-  6/16 R), keine einzelne explizite Pflicht-Norm — Quellenfeld zeigt nur § 38a, weitere Normen in fundstelle_in_quelle vermerkt;
-  (3) ggf. eigenständige Landes-Pflicht-YAMLs je Bundesland (16 verschiedene Wohn-/Teilhabegesetze, jeweils eigene Bewohner-Obergrenzen
-  und Bußgeldrahmen) ergänzen; (4) Bußgeldhöhe und Frequenz wortlautlich unbelegt — daher leer/anlassbezogen; (5) Aufbewahrungsfrist
-  null, da keine direkte Quelle — typischerweise greifen 5 Jahre nach allgemeinem QM-Aufbewahrungsstandard, aber nicht belegt;
-  (6) Anbieter-Identitätsverbot (Pflegedienst = Vermieter) ist in mehreren Landesheimgesetzen explizit, BSG-bestätigt — bundesrechtlich
-  nur über Auslegung von § 38a Abs. 1 Nr. 2 SGB XI („gemeinschaftliche Wohnform" + Selbstbestimmung).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH — Quelle veraltet/falsch: §
+  38a SGB XI wurde zum 01.01.2026 aufgehoben (Gesetz zur Befugniserweiterung und Entbürokratisierung in
+  der Pflege  FIX: quelle.link korrigieren: https://www.gesetze-im-internet.de/sgb_11/__45f.html (Seite
+  existiert; § 38a-URL ist tot). FIX: quelle.abgerufen auf 2026-06-03 setzen (im YAML steht 2026-05-31
+  aus der memory-only-Erstaufnahme). OFFEN: Landesheim-/Wohnteilhabegesetze (16 Bundesländer) mit Anbieter-Identitätsverbot,
+  Bewohner-Obergrenzen und eigenen Bußgel OFFEN: Exakter Wortlaut von § 45f Abs. 1 Nr. 1-4 und Abs. 2
+  SGB XI wurde aus Sekundärzusammenfassungen (dejure/sozialgesetzbuch || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) aktueller
+  Eurobetrag Wohngruppenzuschlag nach PUEG-Stand 2026 verifizieren — historisch 214 EUR/Monat; (2) Pflicht
+  ergibt sich kumulativ aus § 38a + § 71 Abs. 4 SGB XI + Landesheimrecht + BSG-Rechtsprechung (z.B. BSG
+  B 3 P 6/16 R), keine einzelne explizite Pflicht-Norm — Quellenfeld zeigt nur § 38a, weitere Normen in
+  fundstelle_in_quelle vermerkt; (3) ggf. eigenständige Landes-Pflicht-YAMLs je Bundesland (16 verschiedene
+  Wohn-/Teilhabegesetze, jeweils eigene Bewohner-Obergrenzen und Bußgeldrahmen) ergänzen; (4) Bußgeldhöhe
+  und Frequenz wortlautlich unbelegt — daher leer/anlassbezogen; (5) Aufbewahrungsfrist null, da keine
+  direkte Quelle — typischerweise greifen 5 Jahre nach allgemeinem QM-Aufbewahrungsstandard, aber nicht
+  belegt; (6) Anbieter-Identitätsverbot (Pflegedienst = Vermieter) ist in mehreren Landesheimgesetzen
+  explizit, BSG-bestätigt — bundesrechtlich nur über Auslegung von § 38a Abs. 1 Nr. 2 SGB XI („gemeinschaftliche
+  Wohnform" + Selbstbestimmung).'
 inferenz:
 - wenn:
     branche:
@@ -93,9 +112,9 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständig ohne Beschäftigte und ohne aktiven WG-Betrieb: WG-Konzept und getrennte Vertragswerke
-      sind erst vor Aufnahme des ersten Bewohners zu erstellen. Pflicht wird scharf, sobald tatsächlich eine pflege-wg-§38a
-      betrieben oder beschickt wird.'
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte und ohne aktiven WG-Betrieb: WG-Konzept und getrennte
+      Vertragswerke sind erst vor Aufnahme des ersten Bewohners zu erstellen. Pflicht wird scharf, sobald
+      tatsächlich eine pflege-wg-§38a betrieben oder beschickt wird.'
     next_steps:
     - WG-Konzept-Dokument vorbereiten, sobald Gründung der WG konkret wird
     - Muster für Mietvertrag (extern), Betreuungsvertrag und Pflegevertrag getrennt aufsetzen
@@ -110,15 +129,17 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: Dienst betreibt/versorgt eine ambulant betreute Pflege-WG nach § 38a SGB XI und rechnet SGB-XI-Leistungen
-      ab. Trennung Anbieterverantwortung (Wohnen / Betreuung / Pflege) ist konstitutive Voraussetzung für den Wohngruppenzuschlag
-      und zur Vermeidung der Umqualifikation als (teil-)stationäre Einrichtung mit Versorgungsvertrags-Pflicht nach § 72 SGB
-      XI und Landesheimrecht.
+    begruendung: Dienst betreibt/versorgt eine ambulant betreute Pflege-WG nach § 38a SGB XI und rechnet
+      SGB-XI-Leistungen ab. Trennung Anbieterverantwortung (Wohnen / Betreuung / Pflege) ist konstitutive
+      Voraussetzung für den Wohngruppenzuschlag und zur Vermeidung der Umqualifikation als (teil-)stationäre
+      Einrichtung mit Versorgungsvertrags-Pflicht nach § 72 SGB XI und Landesheimrecht.
     next_steps:
     - WG-Konzept-Dokument erstellen und mit Heimaufsicht/Pflegekasse abstimmen
-    - Mietvertrag, Betreuungsvertrag und Pflegevertrag strikt getrennt aufsetzen (Pflegedienst nicht zugleich Vermieter)
+    - Mietvertrag, Betreuungsvertrag und Pflegevertrag strikt getrennt aufsetzen (Pflegedienst nicht zugleich
+      Vermieter)
     - Bewohner-Erklärungen zur freien Anbieterwahl einholen und revisionssicher ablegen
-    - Landesheimrecht des betroffenen Bundeslandes auf Anbieter-Identitätsverbot und Bewohner-Obergrenze prüfen
+    - Landesheimrecht des betroffenen Bundeslandes auf Anbieter-Identitätsverbot und Bewohner-Obergrenze
+      prüfen
     - Prozess für erneute Prüfung bei Bewohner-Wechsel und Strukturänderungen definieren
     review_in_monaten: 12
 - wenn:
@@ -127,8 +148,30 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Dienst betreibt keine ambulant betreute Pflege-WG nach § 38a SGB XI. Die Pflicht zur Trennung der Anbieterverantwortung
-      und zum WG-Konzept entfällt mangels einschlägigem Setting. Bei künftiger Aufnahme einer pflege-wg-§38a-Branche neu bewerten.
+    begruendung: Dienst betreibt keine ambulant betreute Pflege-WG nach § 38a SGB XI. Die Pflicht zur
+      Trennung der Anbieterverantwortung und zum WG-Konzept entfällt mangels einschlägigem Setting. Bei
+      künftiger Aufnahme einer pflege-wg-§38a-Branche neu bewerten.
     next_steps:
     - Bei Geschäftsfeld-Erweiterung um Pflege-WG-Betrieb erneut prüfen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'KRITISCH — Quelle veraltet/falsch: § 38a SGB XI wurde zum 01.01.2026 aufgehoben (Gesetz zur Befugniserweiterung
+    und Entbürokratisierung in der Pflege v. 22.12.2025, BGBl. 2025 I Nr. 371). Der zitierte'
+  - 'quelle.link korrigieren: https://www.gesetze-im-internet.de/sgb_11/__45f.html (Seite existiert; §
+    38a-URL ist tot).'
+  - quelle.abgerufen auf 2026-06-03 setzen (im YAML steht 2026-05-31 aus der memory-only-Erstaufnahme).
+  - 'Eurobetrag korrigieren: aktueller Wohngruppenzuschlag = 224 EUR/Monat (seit 01.01.2025, PUEG-Anpassung
+    +4,5%). YAML nennt ''historisch 214 EUR/Monat'' — 214 EUR galt nur bis 31.12.2024.'
+  - 'fundstelle_in_quelle präzisieren: Die statutarische Abgrenzung gegen vollstationäre Versorgung steht
+    in § 45f Abs. 1 Nr. 4 SGB XI (i.V.m. § 75 Abs. 1 SGB XI Rahmenvertrag), NICHT in § 71 Abs. 4. § 71 '
+  - 'pflicht.art / Verbindlichkeit relativieren: § 38a/§ 45f SGB XI begründet eine Leistungs-Anspruchsvoraussetzung
+    des Pflegebedürftigen, keine eigenständige Anbieterpflicht. Die vertragliche Trennung und'

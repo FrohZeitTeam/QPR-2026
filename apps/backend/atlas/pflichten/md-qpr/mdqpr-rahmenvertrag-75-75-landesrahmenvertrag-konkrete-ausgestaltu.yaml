@@ -1,0 +1,69 @@
+id: mdqpr-rahmenvertrag-75-75-landesrahmenvertrag-konkrete-ausgestaltu
+titel: Landesrahmenvertrag – konkrete Ausgestaltung der Betreuungsleistungen als abrechenbare Leistungskomplexe/-module
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI (§ 75 Landesrahmenvertrag, Bundesland-Ebene)
+  paragraph: § 75 Abs. 2 Nr. 1 (Inhalt der Pflegeleistungen) i.V.m. § 75 Abs. 1 S. 4 (unmittelbare Verbindlichkeit)
+  link: https://www.gesetze-im-internet.de/sgb_11/__75.html
+  abgerufen: '2026-06-03'
+  fassung: § 75 SGB XI geltende Fassung am 2026-06-03; konkreter Leistungskatalog je Bundesland-Rahmenvertrag
+    (Stand variiert)
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Die Rahmenverträge nach § 75 SGB XI regeln nach § 75 Abs. 2 Nr. 1 ''den Inhalt der Pflegeleistungen
+    einschließlich der Sterbebegleitung …'' (sowie weitere allgemeine Bedingungen der Pflege) und sind
+    nach § 75 Abs. 1 SATZ 4 ''für die Pflegekassen und die zugelassenen Pflegeeinrichtungen im Inland
+    unmittelbar verbindlich''. WIE Beschäftigung/soziale-Kontakt-Unterstützung konkret als Leistungskomplex
+    bzw. Zeit-/Modulbaustein definiert, vergütet und abgegrenzt wird, ergibt sich erst aus dem jeweiligen
+    Landesrahmenvertrag des Bundeslandes. Der MD prüft die Erbringung gegen den dort vereinbarten Leistungsinhalt
+    und den individuellen Pflegevertrag. PINPOINT-KORREKTUR (load-bearing): Die ''unmittelbar verbindlich''-Klausel
+    steht in § 75 Abs. 1 SATZ 4, NICHT in Satz 5. Abs. 1 hat genau 5 Sätze; S. 4 = Verbindlichkeit, S.
+    5 = Veröffentlichungspflicht der Landesverbände. Live am 2026-06-03 gegen den §-Volltext gegengezählt.
+    (§ 75 Abs. 2 Nr. 1 ''Inhalt der Pflegeleistungen'' bleibt verifiziert korrekt.)'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.10.1
+  - qb2.8.3
+  - qb2.9.4
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 3 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: § 75 Landesrahmenvertrag des jeweiligen
+  Bundeslandes (Leistungskomplexe/Module für ''pflegerische Betreuungsmaßnahmen''); bei Spezialisierung
+  zusätzlich Rahmenempfehlungen nach § 132a Abs. 1 / § 132l SGB V. Für die 16-Länder-Phase getrennt zu
+  hinterlegen – hier NICHT recherchiert. | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.8.3,
+  qb2.9.4) | Erfüllung: Pflegevertrag/Leistungsvereinbarung muss zeigen, dass Betreuungs-/Beschäftigungsleistungen
+  beauftragt sind; Doku belegt Erbringung entsprechend dem Landes-Leistungskomplex. Wichtig: QB2.8.2/2.8.3
+  sind nur erwartbar, wenn ein entsprechendes Bedürfnis formuliert und Bestandteil des pflegerischen Auftrags
+  ist (sonst ''entfällt'').'

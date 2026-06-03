@@ -1,0 +1,77 @@
+id: mdqpr-sgb-xi-71-staendige-verantwortung-einer-ausgebildeten-pflege
+titel: Ständige Verantwortung einer ausgebildeten Pflegefachperson + Eignungs-/Qualifikationsvoraussetzungen
+  der verantwortlichen Pflegefachperson (Ausbildung + 2 Jahre Berufserfahrung in 8 Jahren = Abs. 3 S
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: '§ 71 Abs. 1 SGB XI (ambulante Pflegedienste — ständige Verantwortung einer ausgebildeten
+    Pflegefachperson); für Betreuungsdienste § 71 Abs. 1a SGB XI (entsprechende Anwendung der Pflegedienst-Vorschriften)
+    i. V. m. § 71 Abs. 3 Satz 3 SGB XI (anstelle der verantwortlichen Pflegefachperson kann eine qualifizierte
+    Fachkraft treten). Qualifikation: § 71 Abs. 3 Satz 1 SGB XI (Pflege-Ausbildung + 2 Jahre praktische
+    Berufserfahrung innerhalb der letzten 8 Jahre), § 71 Abs. 3 Satz 4 SGB XI (8-Jahres-Rahmenfrist),
+    § 71 Abs. 3 Satz 5 SGB XI (Weiterbildungsmaßnahme für leitende Funktionen, Mindeststundenzahl nicht
+    unter 460 Stunden). NICHT § 71 Abs. 2 — das ist die Norm für STATIONÄRE Pflegeeinrichtungen (Pflegeheime).'
+  link: https://www.gesetze-im-internet.de/sgb_11/__71.html
+  abgerufen: '2026-06-03'
+  fassung: SGB XI in der ab 01.01.2026 geltenden Fassung (zugleich die zum 1.7.2026 maßgebliche). § 71
+    zuletzt geändert durch das G
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: schulung
+  beschreibung: Ambulante Pflegedienste erbringen Pflege unter ständiger Verantwortung einer ausgebildeten
+    Pflegefachperson (§ 71 Abs. 1 SGB XI). Für Betreuungsdienste gelten diese Vorschriften nach § 71 Abs.
+    1a entsprechend, wobei nach § 71 Abs. 3 Satz 3 anstelle der verantwortlichen Pflegefachperson eine
+    entsprechend qualifizierte, fachlich geeignete Fachkraft treten kann. (§ 71 Abs. 2 betrifft demgegenüber
+    stationäre Pflegeeinrichtungen und ist hier NICHT einschlägig.) Für die Anerkennung als verantwortliche
+    Pflegefachperson ist nach Abs. 3 Satz 1 neben dem Abschluss einer Pflege-Ausbildung (Pflegefachfrau/Pflegefachmann
+    bzw. Pflegefachperson, Gesundheits- und Krankenpflege, Gesundheits- und Kinderkrankenpflege, Altenpflege)
+    eine praktische Berufserfahrung im erlernten Beruf von zwei Jahren innerhalb der letzten acht Jahre
+    erforderlich (Rahmenfrist Abs. 3 Satz 4); nach Abs. 3 Satz 5 ist ferner Voraussetzung, dass eine Weiterbildungsmaßnahme
+    für leitende Funktionen mit einer Mindeststundenzahl, die 460 Stunden nicht unterschreiten soll, erfolgreich
+    durchgeführt wurde.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.10.5
+  - qb2.9.5
+  - qb5.3.1
+  - qb5.3.2
+  - qb5.3.4
+  - qb5.3.6
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 6 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.9.5, qb5.3.6) | Erfüllung:
+  Für verantwortliche Pflegefachperson UND Stellvertretung je vorlegen: Berufsurkunde/Erlaubnisurkunde
+  (dreijährige Pflegeausbildung), lückenloser Nachweis von >=2 Jahren Berufstätigkeit im erlernten Beruf
+  innerhalb der letzten 8 Jahre (Rahmenfrist nach Abs. 3 Satz 4), Zertifikat der >=460-Std-Leitungsweiterbildung
+  (bzw. anerkanntes Studium). Bei Betreuungsdiensten (Teil 1b) kann nach Abs. 3 Satz 3 '

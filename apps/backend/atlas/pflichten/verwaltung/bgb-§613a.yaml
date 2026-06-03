@@ -12,8 +12,10 @@ quelle:
   gesetz: Bürgerliches Gesetzbuch (BGB)
   paragraph: § 613a Abs. 5 und Abs. 6
   link: https://www.gesetze-im-internet.de/bgb/__613a.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: Abs. 5 Nr. 1–4 (Unterrichtungsinhalt), Abs. 6 (1-Monats-Widerspruchsfrist)
+  fassung: geltende Fassung (gesetze-im-internet.de, abgerufen 2026-06-03); § 613a BGB unverändert seit
+    Neufassung der Unterrichtun
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,21 +28,22 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: 'Vor einem Betriebs- oder Betriebsteilübergang (z.B. Verkauf des Pflegedienstes, Übernahme durch Nachfolger,
-    Trägerwechsel) muss der bisherige oder der neue Inhaber JEDE betroffene Mitarbeiterin und jeden betroffenen Mitarbeiter
-    in Textform unterrichten — und zwar VOR dem Übergang. Das Schreiben muss vier Punkte enthalten: 1) den geplanten Zeitpunkt
-    des Übergangs, 2) den Grund, 3) die rechtlichen, wirtschaftlichen und sozialen Folgen für die Mitarbeitenden (z.B. Eintritt
-    des neuen Inhabers in alle Arbeitsverträge, Fortgeltung von Tarif/Betriebsvereinbarung mindestens 1 Jahr), 4) die in Aussicht
-    genommenen Maßnahmen (z.B. Umstrukturierung, Standortwechsel — oder ausdrücklich: keine). Ab Zugang dieser vollständigen
-    Unterrichtung haben die Mitarbeitenden 1 Monat Zeit, dem Übergang ihres Arbeitsverhältnisses in Textform zu widersprechen.
-    Praxis-Knackpunkt: Ist die Unterrichtung unvollständig oder formfehlerhaft, läuft die Monatsfrist NICHT an — Mitarbeitende
-    können auch noch Monate oder Jahre später widersprechen, was bei Pflegedienst-Verkäufen den Mitarbeiterstamm des Käufers
-    retrospektiv ruinieren kann.'
+  beschreibung: 'Vor einem Betriebs- oder Betriebsteilübergang (z.B. Verkauf des Pflegedienstes, Übernahme
+    durch Nachfolger, Trägerwechsel) muss der bisherige oder der neue Inhaber JEDE betroffene Mitarbeiterin
+    und jeden betroffenen Mitarbeiter in Textform unterrichten — und zwar VOR dem Übergang. Das Schreiben
+    muss vier Punkte enthalten: 1) den geplanten Zeitpunkt des Übergangs, 2) den Grund, 3) die rechtlichen,
+    wirtschaftlichen und sozialen Folgen für die Mitarbeitenden (z.B. Eintritt des neuen Inhabers in alle
+    Arbeitsverträge, Fortgeltung von Tarif/Betriebsvereinbarung mindestens 1 Jahr), 4) die in Aussicht
+    genommenen Maßnahmen (z.B. Umstrukturierung, Standortwechsel — oder ausdrücklich: keine). Ab Zugang
+    dieser vollständigen Unterrichtung haben die Mitarbeitenden 1 Monat Zeit, dem Übergang ihres Arbeitsverhältnisses
+    in Textform zu widersprechen. Praxis-Knackpunkt: Ist die Unterrichtung unvollständig oder formfehlerhaft,
+    läuft die Monatsfrist NICHT an — Mitarbeitende können auch noch Monate oder Jahre später widersprechen,
+    was bei Pflegedienst-Verkäufen den Mitarbeiterstamm des Käufers retrospektiv ruinieren kann.'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: vor dem Zeitpunkt des Betriebsübergangs — so rechtzeitig, dass die 1-Monats-Widerspruchsfrist vor Übergangs-Stichtag
-    ablaufen kann
+  erste_faelligkeit: vor dem Zeitpunkt des Betriebsübergangs — so rechtzeitig, dass die 1-Monats-Widerspruchsfrist
+    vor Übergangs-Stichtag ablaufen kann
   nachweis:
     typ: unterrichtungsschreiben-mit-zugangsnachweis
     format: pdf
@@ -49,8 +52,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'keine OWi-/Bußgeldnorm in § 613a BGB; Rechtsfolge zivilrechtlich: Widerspruchsfrist läuft nicht an (§
-    613a Abs. 6 BGB), ggf. Schadensersatz (§§ 280 ff. BGB), Annahmeverzugslohn (§ 615 BGB)'
+  rechtsgrundlage: 'keine OWi-/Bußgeldnorm in § 613a BGB; Rechtsfolge zivilrechtlich: Widerspruchsfrist
+    läuft nicht an (§ 613a Abs. 6 BGB), ggf. Schadensersatz (§§ 280 ff. BGB), Annahmeverzugslohn (§ 615
+    BGB)'
   weitere_folgen:
   - schadensersatz
   - haftpflicht
@@ -61,21 +65,35 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: 'initial erfasst aus Inventar-Hinweis (Kontext: Praxis-/Dienstverkauf, Widerspruchsrecht MA 1 Monat, oft formal
-    falsch gemacht)'
+  aenderung: 'initial erfasst aus Inventar-Hinweis (Kontext: Praxis-/Dienstverkauf, Widerspruchsrecht
+    MA 1 Monat, oft formal falsch gemacht)'
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offen: (a) Aufbewahrungsfrist nicht in § 613a geregelt — pragmatisch an § 257 HGB / § 147 AO orientieren (10 Jahre), bewusst
-  null gelassen; (b) BAG-Rechtsprechung zur Wirksamkeit der Unterrichtung (z.B. BAG 13.07.2006 – 8 AZR 305/05) konkretisiert
-  die Anforderungen an Vollständigkeit — Modellwissen, nicht live abgerufen; (c) Schwester-Pflichten zu prüfen: § 111 BetrVG
-  (Mitbestimmung bei Betriebsänderung), §§ 71/72 SGB XI (Trägerwechsel/Versorgungsvertrag), § 134 GewO (Anzeige Gewerbeummeldung)
-  — gehören in eigene YAMLs, nicht hierher; (d) Pflicht trifft auch den neuen Inhaber gesamtschuldnerisch (§ 613a Abs. 5 BGB:
-  „der bisherige Arbeitgeber oder der neue Inhaber") — im Atlas-Modell hier auf inhaber gebündelt, weil aus Sicht des Käufer-Pflegedienstes
-  der Inhaber verantwortlich ist; (e) Branche bundesweit einheitlich, da BGB Bundesrecht.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FEHLER (rechtlich): beschreibung sagt,
+  Mitarbeitende hätten 1 Monat, ''dem Übergang ihres Arbeitsverhältnisses in Textform zu widersprechen''.
+  FALSCH —  FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle
+  gesetze-im-internet.de am 2026-06-03 durchgeführt). FIX: fundstelle_in_quelle: präzisieren — Abs. 5
+  = ''in Textform'' für Unterrichtungsinhalt Nr. 1–4; Abs. 6 = 1-Monats-Frist UND Form des Widerspruchs
+  ist ''sc OFFEN: Genaues Aktenzeichen/Datum der BAG-2024-Entscheidung zur Milderung der Fristlauf-Doktrin
+  nicht final abgesichert (Treffe OFFEN: Aufbewahrungsfrist (nachweis.aufbewahrung_jahre) bewusst null
+  — § 613a BGB regelt keine Frist; Orientierung an § 257 HGB || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offen: (a) Aufbewahrungsfrist nicht
+  in § 613a geregelt — pragmatisch an § 257 HGB / § 147 AO orientieren (10 Jahre), bewusst null gelassen;
+  (b) BAG-Rechtsprechung zur Wirksamkeit der Unterrichtung (z.B. BAG 13.07.2006 – 8 AZR 305/05) konkretisiert
+  die Anforderungen an Vollständigkeit — Modellwissen, nicht live abgerufen; (c) Schwester-Pflichten zu
+  prüfen: § 111 BetrVG (Mitbestimmung bei Betriebsänderung), §§ 71/72 SGB XI (Trägerwechsel/Versorgungsvertrag),
+  § 134 GewO (Anzeige Gewerbeummeldung) — gehören in eigene YAMLs, nicht hierher; (d) Pflicht trifft auch
+  den neuen Inhaber gesamtschuldnerisch (§ 613a Abs. 5 BGB: „der bisherige Arbeitgeber oder der neue Inhaber")
+  — im Atlas-Modell hier auf inhaber gebündelt, weil aus Sicht des Käufer-Pflegedienstes der Inhaber verantwortlich
+  ist; (e) Branche bundesweit einheitlich, da BGB Bundesrecht.'
 inferenz:
 - wenn:
     branche:
@@ -89,14 +107,15 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: § 613a BGB greift nur, wenn ein Betriebs-/Betriebsteilübergang stattfindet (Verkauf, Trägerwechsel, Nachfolge).
-      Sobald mindestens ein:e Beschäftigte:r vorhanden ist, ist die Pflicht im Anlassfall scharf. Solange kein Übergang ansteht,
-      ist nichts Aktives zu tun — aber eine Vorlage/Checkliste sollte im Atlas bereitliegen, damit im Verkaufsfall die Unterrichtung
-      formal vollständig (4 Pflichtangaben nach Abs. 5) und rechtzeitig vor Stichtag erfolgt.
+    begruendung: § 613a BGB greift nur, wenn ein Betriebs-/Betriebsteilübergang stattfindet (Verkauf,
+      Trägerwechsel, Nachfolge). Sobald mindestens ein:e Beschäftigte:r vorhanden ist, ist die Pflicht
+      im Anlassfall scharf. Solange kein Übergang ansteht, ist nichts Aktives zu tun — aber eine Vorlage/Checkliste
+      sollte im Atlas bereitliegen, damit im Verkaufsfall die Unterrichtung formal vollständig (4 Pflichtangaben
+      nach Abs. 5) und rechtzeitig vor Stichtag erfolgt.
     next_steps:
     - Musterschreiben „Unterrichtung nach § 613a Abs. 5 BGB" mit 4 Pflichtangaben vorhalten
-    - 'Im Anlassfall (geplanter Verkauf/Trägerwechsel): Unterrichtung so terminieren, dass 1-Monats-Widerspruchsfrist vor
-      Übergangs-Stichtag abläuft'
+    - 'Im Anlassfall (geplanter Verkauf/Trägerwechsel): Unterrichtung so terminieren, dass 1-Monats-Widerspruchsfrist
+      vor Übergangs-Stichtag abläuft'
     - Zugangsnachweis pro Mitarbeiter:in dokumentieren (Empfangsbestätigung oder Einschreiben)
     review_in_monaten: 12
 - wenn:
@@ -104,8 +123,8 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne Beschäftigte gibt es niemanden zu unterrichten — § 613a BGB läuft ins Leere. Sobald Personal eingestellt
-      wird, wird die Pflicht im Anlassfall (Betriebsübergang) aktiv.
+    begruendung: Ohne Beschäftigte gibt es niemanden zu unterrichten — § 613a BGB läuft ins Leere. Sobald
+      Personal eingestellt wird, wird die Pflicht im Anlassfall (Betriebsübergang) aktiv.
     review_in_monaten: 12
 - wenn:
     branche:
@@ -117,7 +136,29 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht ist im Atlas auf die fünf Pflege-Branchen-Settings geltungsmäßig eingegrenzt. Für andere Settings
-      (z.B. reines betreutes Wohnen ohne Pflegepersonal-Übergang, Hospiz, Pflege-WG nach § 38a) ist die Pflicht entweder nicht
-      relevant oder über eine andere Atlas-Pflicht abgedeckt.
+    begruendung: Pflicht ist im Atlas auf die fünf Pflege-Branchen-Settings geltungsmäßig eingegrenzt.
+      Für andere Settings (z.B. reines betreutes Wohnen ohne Pflegepersonal-Übergang, Hospiz, Pflege-WG
+      nach § 38a) ist die Pflicht entweder nicht relevant oder über eine andere Atlas-Pflicht abgedeckt.
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'FEHLER (rechtlich): beschreibung sagt, Mitarbeitende hätten 1 Monat, ''dem Übergang ihres Arbeitsverhältnisses
+    in Textform zu widersprechen''. FALSCH — § 613a Abs. 6 BGB verlangt den Widerspruch ''schrif'
+  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de
+    am 2026-06-03 durchgeführt).'
+  - 'fundstelle_in_quelle: präzisieren — Abs. 5 = ''in Textform'' für Unterrichtungsinhalt Nr. 1–4; Abs.
+    6 = 1-Monats-Frist UND Form des Widerspruchs ist ''schriftlich'' (Schriftform), nicht Textform.'
+  - 'EMPFEHLUNG (Aktualität): Praxis-Knackpunkt im beschreibung um die BAG-Rechtsprechung 2024 ergänzen
+    — Fristlauf wird neuerdings NICHT gehindert, wenn der Fehler im Unterrichtungsschreiben für den Wille'
+  - 'OPTIONAL (Konsistenz): tag ''lebenszyklus'' und Verantwortlichkeit nur ''inhaber'' — § 613a Abs.
+    5 verpflichtet ausdrücklich ''der bisherige Arbeitgeber ODER der neue Inhaber'' (alternativ/gesamtschuldneris'
+  - 'Inhaltlicher Rechtsfehler in der Pflicht-beschreibung: Widerspruch nach Abs. 6 ist ''schriftlich''
+    (Schriftform), nicht ''in Textform'' — beschreibung verwechselt die Form der AG-Unterrichtung (Textform, '

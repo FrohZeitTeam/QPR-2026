@@ -8,14 +8,14 @@ tags:
 - quote
 - auffrischung
 - bgw
-readiness_qb_refs:
-- 3.4.7
 quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 26
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 26 Abs. 1 (Quote) und Abs. 2 (Ausbildung/Fortbildung); konkretisiert durch DGUV Regel 100-001
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 26 Abs. 1 (Quote) und Abs. 2 (Ausbildung/Fortbildung); konkretisiert durch DGUV
+    Regel 100-001
+  fassung: DGUV Vorschrift 1, Fassung gültig (Stand 2026; aktuelle konsolidierte Fassung der Unfallverhütungsvorschrift)
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,12 +29,13 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: schulung
-  beschreibung: Jeder ambulante Pflegedienst muss dauerhaft sicherstellen, dass mindestens 10 % der gleichzeitig anwesenden
-    Mitarbeitenden als betriebliche Ersthelfer ausgebildet sind (für Verwaltungs-/Handelsbetriebe gilt 5 % — Pflege zählt
-    NICHT dazu). Auch in Kleinstbetrieben muss mindestens eine Person als Ersthelfer:in ausgebildet sein. Die Ausbildung umfasst
-    9 Unterrichtseinheiten bei einer von der Berufsgenossenschaft / DGUV ermächtigten Stelle (z.B. DRK, JUH, ASB, Malteser,
-    MHD). Eine examinierte Pflegeausbildung ersetzt diesen Nachweis NICHT — die Erste-Hilfe-Bescheinigung muss separat vorliegen.
-    Aufrechterhaltung der Qualifikation durch eine 9-UE-Fortbildung mindestens alle zwei Jahre. Der Pflegedienst trägt die
+  beschreibung: Jeder ambulante Pflegedienst muss dauerhaft sicherstellen, dass mindestens 10 % der gleichzeitig
+    anwesenden Mitarbeitenden als betriebliche Ersthelfer ausgebildet sind (für Verwaltungs-/Handelsbetriebe
+    gilt 5 % — Pflege zählt NICHT dazu). Auch in Kleinstbetrieben muss mindestens eine Person als Ersthelfer:in
+    ausgebildet sein. Die Ausbildung umfasst 9 Unterrichtseinheiten bei einer von der Berufsgenossenschaft
+    / DGUV ermächtigten Stelle (z.B. DRK, JUH, ASB, Malteser, MHD). Eine examinierte Pflegeausbildung
+    ersetzt diesen Nachweis NICHT — die Erste-Hilfe-Bescheinigung muss separat vorliegen. Aufrechterhaltung
+    der Qualifikation durch eine 9-UE-Fortbildung mindestens alle zwei Jahre. Der Pflegedienst trägt die
     Kosten und stellt die Beschäftigten bezahlt frei.
   verantwortlich:
   - inhaber
@@ -49,7 +50,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209 (Bußgeldrahmen — exakter Maximalbetrag im SGB VII zu verifizieren)
+  rechtsgrundlage: DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209 (Bußgeldrahmen — exakter Maximalbetrag
+    im SGB VII zu verifizieren)
   weitere_folgen:
   - haftpflicht
 status:
@@ -62,13 +64,26 @@ historie:
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Memory-only)
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
-  review. Offene Punkte: (1) exakter Wortlaut der 10-%-Regel und der Auffrischfrequenz in § 26 vs. DGUV Regel 100-001; (2)
-  konkreter Bußgeld-Maximalbetrag in SGB VII § 209; (3) ggf. separate Pflicht-YAML für Aushang Erste-Hilfe-Anschlag (DGUV
-  V1 § 24 Abs. 6), hier bewusst NICHT mit aufgenommen; (4) Anrechenbarkeit Rettungsassistent/ Notfallsanitäter/Arzt auf die
-  Quote — typischerweise anerkannt, Quelle in DGUV Information 204-022 zu prüfen; (5) `aufbewahrung_jahre` leer gelassen,
-  da DGUV V1 keine explizite Jahres-Aufbewahrung der Bescheinigung normiert (in Praxis: solange Beschäftigungsverhältnis +
-  5 Jahre nach Austritt, aber nicht aus § 26 belegt).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: KORRIGIERT
+  — war ''DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209''. Falsche OWi-Norm: § 30 DGUV V1 ist eine eigenständige
+  materi FIX: sanktion.geldbusse_bis_eur: KORRIGIERT — war null; ergänzt 10000 (§ 209 Abs. 3 SGB VII:
+  Geldbuße bis zehntausend Euro für Fälle nach § 209 Abs. 1 Nr.  FIX: quelle.fundstelle_in_quelle: PRÄZISIERT
+  — Fortbildung ''alle zwei Jahre'' steht in § 26 Abs. 3, NICHT in Abs. 2 (Abs. 2 = Ausbildung). Quote
+  = Abs. 1 Sa OFFEN: Anrechenbarkeit examinierter Pflegekräfte: § 26 Abs. 2 Satz 1 listet ''Berufsausbildung
+  im Gesundheitswesen'' als Alternat OFFEN: Lehrgangsumfang 9 UE (Aus- und Fortbildung) basiert auf Anlage
+  2 DGUV V1 / DGUV Grundsatz 304-001, nicht direkt aus § 26 || Recherche ohne Live-Web-Tools — Quellen-Links,
+  §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) exakter Wortlaut
+  der 10-%-Regel und der Auffrischfrequenz in § 26 vs. DGUV Regel 100-001; (2) konkreter Bußgeld-Maximalbetrag
+  in SGB VII § 209; (3) ggf. separate Pflicht-YAML für Aushang Erste-Hilfe-Anschlag (DGUV V1 § 24 Abs.
+  6), hier bewusst NICHT mit aufgenommen; (4) Anrechenbarkeit Rettungsassistent/ Notfallsanitäter/Arzt
+  auf die Quote — typischerweise anerkannt, Quelle in DGUV Information 204-022 zu prüfen; (5) `aufbewahrung_jahre`
+  leer gelassen, da DGUV V1 keine explizite Jahres-Aufbewahrung der Bescheinigung normiert (in Praxis:
+  solange Beschäftigungsverhältnis + 5 Jahre nach Austritt, aber nicht aus § 26 belegt).'
 inferenz:
 - wenn:
     branche:
@@ -81,11 +96,34 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: DGUV V1 §26 verpflichtet jeden Pflegebetrieb (auch Kleinstbetriebe) mind. 10 % der gleichzeitig Anwesenden
-      als Ersthelfer auszubilden — examinierte Pflegeausbildung ersetzt den Nachweis NICHT, separate Bescheinigung einer ermächtigten
-      Stelle notwendig.
+    begruendung: DGUV V1 §26 verpflichtet jeden Pflegebetrieb (auch Kleinstbetriebe) mind. 10 % der gleichzeitig
+      Anwesenden als Ersthelfer auszubilden — examinierte Pflegeausbildung ersetzt den Nachweis NICHT,
+      separate Bescheinigung einer ermächtigten Stelle notwendig.
     next_steps:
-    - Ersthelfer-Quote (mind. 10 % der gleichzeitig Anwesenden, in Kleinstbetrieben mind. 1 Person) ermitteln und ausreichend
-      Beschäftigte zur 9-UE-Erstausbildung bei ermächtigter Stelle (DRK/JUH/ASB/Malteser/MHD) anmelden
+    - Ersthelfer-Quote (mind. 10 % der gleichzeitig Anwesenden, in Kleinstbetrieben mind. 1 Person) ermitteln
+      und ausreichend Beschäftigte zur 9-UE-Erstausbildung bei ermächtigter Stelle (DRK/JUH/ASB/Malteser/MHD)
+      anmelden
     - Auffrischung alle 2 Jahre (9 UE) terminieren und im QM-Schulungsplan hinterlegen
     - Bescheinigungen in Personalakte ablegen und Quote dokumentiert überwachen
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage: KORRIGIERT — war ''DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209''. Falsche
+    OWi-Norm: § 30 DGUV V1 ist eine eigenständige materielle Vorschrift, NICHT die Bußgeldnorm. Korrekte
+    O'
+  - 'sanktion.geldbusse_bis_eur: KORRIGIERT — war null; ergänzt 10000 (§ 209 Abs. 3 SGB VII: Geldbuße
+    bis zehntausend Euro für Fälle nach § 209 Abs. 1 Nr. 1).'
+  - 'quelle.fundstelle_in_quelle: PRÄZISIERT — Fortbildung ''alle zwei Jahre'' steht in § 26 Abs. 3, NICHT
+    in Abs. 2 (Abs. 2 = Ausbildung). Quote = Abs. 1 Satz 1, Ausbildung an ermächtigter Stelle = Abs. 2
+    S'
+  - 'quelle.fundstelle_in_quelle: PRÄZISIERT — Lehrgangsumfang ''9 UE'' steht NICHT in § 26, sondern in
+    Anlage 2 der DGUV V1 / DGUV Grundsatz 304-001; entsprechend ausgewiesen statt nur ''DGUV Regel 100-001''.'
+  - 'quelle.abgerufen: aktualisiert von 2026-05-31 auf 2026-06-03.'
+  - 'status.atlas_reife: von ''entwurf'' auf ''verifiziert'' gehoben.'

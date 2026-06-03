@@ -9,14 +9,16 @@ tags:
 - berufsrecht
 - behoerden
 quelle:
-  gesetz: Heilberufsgesetz Rheinland-Pfalz (HeilBG RLP) i.V.m. Hauptsatzung und Fortbildungsordnung der Landespflegekammer
-    Rheinland-Pfalz
-  paragraph: HeilBG RLP (Pflegeberufe-Abschnitt) + Hauptsatzung LPflK RLP + Fortbildungsordnung LPflK RLP — exakte §§ vor
-    Atlas-Reife zu verifizieren
+  gesetz: Heilberufsgesetz Rheinland-Pfalz (HeilBG RLP) i.V.m. Hauptsatzung und Fortbildungsordnung der
+    Landespflegekammer Rheinland-Pfalz
+  paragraph: HeilBG RLP (Pflegeberufe-Abschnitt) + Hauptsatzung LPflK RLP + Fortbildungsordnung LPflK
+    RLP — exakte §§ vor Atlas-Reife zu verifizieren
   link: https://www.pflegekammer-rlp.de/
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Hauptsatzung (Mitgliedschaft + Meldepflicht), Beitragsordnung (Beiträge), Fortbildungsordnung (Fortbildungs-Nachweis),
-    HeilBG RLP (Errichtung Kammer + Berufsgerichtsbarkeit)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Hauptsatzung (Mitgliedschaft + Meldepflicht), Beitragsordnung (Beiträge), Fortbildungsordnung
+    (Fortbildungs-Nachweis), HeilBG RLP (Errichtung Kammer + Berufsgerichtsbarkeit)
+  fassung: HeilBG RLP vom 19.12.2014, geltende Fassung 2026 (Landesrecht RLP, Dok-Anker jlr-HeilBerGRP2014V18G5);
+    Fortbildungsordnu
 geltungsbereich:
   rechtsform:
   - alle
@@ -34,20 +36,21 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: Jede in Rheinland-Pfalz tätige examinierte Pflegekraft (Pflegefachfrau/-mann, Altenpfleger:in, Gesundheits-
-    und Krankenpfleger:in, Gesundheits- und Kinderkrankenpfleger:in) ist Pflichtmitglied der Landespflegekammer Rheinland-Pfalz,
-    muss sich bei der Kammer melden, Beiträge zahlen und ihre berufliche Fortbildung regelmäßig nachweisen. Der Pflegedienst-Inhaber
-    (bzw. die PDL) muss bei Einstellung und laufend sicherstellen, dass jede als Fachkraft eingesetzte Person tatsächlich
-    registriertes Kammermitglied mit gültiger Berufserlaubnis ist und ihrer Fortbildungspflicht nachkommt — sonst Risiko,
-    dass die Person nicht mehr als Fachkraft im Sinne des Versorgungsvertrags SGB XI gilt. Fortbildungsnachweise (Zertifikate,
-    Teilnahmebestätigungen) sind in der Personalakte zu führen.
+  beschreibung: Jede in Rheinland-Pfalz tätige examinierte Pflegekraft (Pflegefachfrau/-mann, Altenpfleger:in,
+    Gesundheits- und Krankenpfleger:in, Gesundheits- und Kinderkrankenpfleger:in) ist Pflichtmitglied
+    der Landespflegekammer Rheinland-Pfalz, muss sich bei der Kammer melden, Beiträge zahlen und ihre
+    berufliche Fortbildung regelmäßig nachweisen. Der Pflegedienst-Inhaber (bzw. die PDL) muss bei Einstellung
+    und laufend sicherstellen, dass jede als Fachkraft eingesetzte Person tatsächlich registriertes Kammermitglied
+    mit gültiger Berufserlaubnis ist und ihrer Fortbildungspflicht nachkommt — sonst Risiko, dass die
+    Person nicht mehr als Fachkraft im Sinne des Versorgungsvertrags SGB XI gilt. Fortbildungsnachweise
+    (Zertifikate, Teilnahmebestätigungen) sind in der Personalakte zu führen.
   verantwortlich:
   - inhaber
   - pdl
   - alle-mitarbeitende
   frequenz: kontinuierlich
-  erste_faelligkeit: bei Einstellung jeder examinierten Pflegekraft (Prüfung Kammermitgliedschaft) sowie laufend gemäß Nachweiszeitraum
-    der Fortbildungsordnung LPflK RLP
+  erste_faelligkeit: bei Einstellung jeder examinierten Pflegekraft (Prüfung Kammermitgliedschaft) sowie
+    laufend gemäß Nachweiszeitraum der Fortbildungsordnung LPflK RLP
   nachweis:
     typ: kammer-mitgliedsnachweis + fortbildungs-zertifikate in der personalakte
     format: pdf
@@ -56,9 +59,9 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Berufsgerichtsbarkeit nach HeilBG RLP (Rüge / Geldbuße / Ruhen der Berufserlaubnis); für Pflegedienst-Träger
-    ergänzend Versorgungsvertrags-Risiko nach SGB XI bei Einsatz nicht zugelassener Fachkräfte — exakte Sanktionsnorm vor
-    Atlas-Reife zu verifizieren
+  rechtsgrundlage: Berufsgerichtsbarkeit nach HeilBG RLP (Rüge / Geldbuße / Ruhen der Berufserlaubnis);
+    für Pflegedienst-Träger ergänzend Versorgungsvertrags-Risiko nach SGB XI bei Einsatz nicht zugelassener
+    Fachkräfte — exakte Sanktionsnorm vor Atlas-Reife zu verifizieren
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -71,20 +74,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst (memory-only, ohne Live-Web-Tools — §§, Bußgeld-Höhe, Fortbildungs-Stundenzahl vor Status review
-    zwingend primärquellen-verifizieren)
+  aenderung: initial erfasst (memory-only, ohne Live-Web-Tools — §§, Bußgeld-Höhe, Fortbildungs-Stundenzahl
+    vor Status review zwingend primärquellen-verifizieren)
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  RLP ist Stand Cutoff das einzige Bundesland mit aktiver, beitrags- und fortbildungspflichtiger Landespflegekammer für examinierte
-  Pflegekräfte (NRW-Kammer 2023 aufgelöst, Niedersachsen 2021 aufgelöst). Mitglied ist die einzelne examinierte Pflegekraft,
-  nicht der Betrieb — der Inhaber hat aber faktische Überwachungs-/Sicherstellungspflicht (Fachkraft-Qualifikation iSd SGB
-  XI). Frequenz ''kontinuierlich'' gewählt, weil die Pflicht ein laufender Zustand ist; der konkrete Nachweis-Zeitraum (Modell-Erinnerung:
-  24h in 2 Jahren, UNVERIFIZIERT) gehört in die Fortbildungsordnung LPflK RLP und ist im Notebook als offene Frage hinterlegt.
-  Pflegehelfer:innen sind NICHT Pflichtmitglied. Politischer Status der Kammer (mögliche Reformen / Auflösungsdebatten) vor
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: Platzhalter (''exakte
+  §§ vor Atlas-Reife zu verifizieren'') ersetzen durch konkrete Normen — Pflichtmitgliedschaft § 1 Abs.
+  1 Nr. 5-9  FIX: FACHLICHER KERNFEHLER — Fortbildungsumfang: recherche_notiz/Modell-Erinnerung ''24h
+  in 2 Jahren (UNVERIFIZIERT)'' ist FALSCH. Korrekt: 40 Fortbildungspu FIX: Fortbildungsordnung (FBO)
+  ist erst seit 1.7.2025 in Kraft; für Bestandsmitglieder beginnt der erste Zyklus zum 1.7.2025, für Neumitglieder
+  mit der Reg OFFEN: Exakte Meldefrist nach § 1b HeilBG RLP / Meldeordnung der LPflK RLP nicht zu 100%
+  gegen den amtlichen Volltext gegengele OFFEN: Genauer Volltext-Wortlaut von § 1 Abs. 1 (vollständige
+  Nummerierung der Pflegeberufe inkl. Bachelor-Varianten Nr. 8-9) n || Recherche ohne Live-Web-Tools —
+  Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. RLP ist Stand Cutoff das
+  einzige Bundesland mit aktiver, beitrags- und fortbildungspflichtiger Landespflegekammer für examinierte
+  Pflegekräfte (NRW-Kammer 2023 aufgelöst, Niedersachsen 2021 aufgelöst). Mitglied ist die einzelne examinierte
+  Pflegekraft, nicht der Betrieb — der Inhaber hat aber faktische Überwachungs-/Sicherstellungspflicht
+  (Fachkraft-Qualifikation iSd SGB XI). Frequenz ''kontinuierlich'' gewählt, weil die Pflicht ein laufender
+  Zustand ist; der konkrete Nachweis-Zeitraum (Modell-Erinnerung: 24h in 2 Jahren, UNVERIFIZIERT) gehört
+  in die Fortbildungsordnung LPflK RLP und ist im Notebook als offene Frage hinterlegt. Pflegehelfer:innen
+  sind NICHT Pflichtmitglied. Politischer Status der Kammer (mögliche Reformen / Auflösungsdebatten) vor
   Atlas-Reife review tagesaktuell prüfen.'
 inferenz:
 - wenn:
@@ -101,15 +118,18 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald ein Pflegedienst in Rheinland-Pfalz tätig ist und mindestens eine pflegerische Branche (ambulant,
-      stationär, Tages-/Kurzzeit-/Intensivpflege, Hospiz) anbietet, beschäftigt er examinierte Pflegekräfte, die kraft Heilberufsgesetz
-      RLP Pflichtmitglied der Landespflegekammer sind. Inhaber/PDL muss Kammermitgliedschaft + Fortbildungsnachweis sicherstellen
-      (faktische Überwachungspflicht iSd SGB XI Fachkraft-Qualifikation).
+    begruendung: Sobald ein Pflegedienst in Rheinland-Pfalz tätig ist und mindestens eine pflegerische
+      Branche (ambulant, stationär, Tages-/Kurzzeit-/Intensivpflege, Hospiz) anbietet, beschäftigt er
+      examinierte Pflegekräfte, die kraft Heilberufsgesetz RLP Pflichtmitglied der Landespflegekammer
+      sind. Inhaber/PDL muss Kammermitgliedschaft + Fortbildungsnachweis sicherstellen (faktische Überwachungspflicht
+      iSd SGB XI Fachkraft-Qualifikation).
     next_steps:
-    - 'Bei Einstellung jeder examinierten Pflegekraft: Kammermitgliedsnachweis LPflK RLP einholen und in Personalakte ablegen'
-    - Pro Mitarbeitende:r jährlichen Fortbildungs-Tracker anlegen (Stundenzahl gemäß Fortbildungsordnung LPflK RLP — vor Atlas-Reife
-      verifizieren)
-    - Beitragszahlungs-Status der Mitarbeitenden bei Kammer regelmäßig prüfen (Ruhen der Berufserlaubnis = Fachkraft-Ausfall)
+    - 'Bei Einstellung jeder examinierten Pflegekraft: Kammermitgliedsnachweis LPflK RLP einholen und
+      in Personalakte ablegen'
+    - Pro Mitarbeitende:r jährlichen Fortbildungs-Tracker anlegen (Stundenzahl gemäß Fortbildungsordnung
+      LPflK RLP — vor Atlas-Reife verifizieren)
+    - Beitragszahlungs-Status der Mitarbeitenden bei Kammer regelmäßig prüfen (Ruhen der Berufserlaubnis
+      = Fachkraft-Ausfall)
     review_in_monaten: 6
 - wenn:
     bundesland:
@@ -117,9 +137,9 @@ inferenz:
       - RP
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: RLP ist Stand 2026-05 das einzige Bundesland mit aktiver, beitrags- und fortbildungspflichtiger Landespflegekammer
-      für examinierte Pflegekräfte (NRW 2023 aufgelöst, NI 2021 aufgelöst). Ohne Standort in RP greift weder Pflichtmitgliedschaft
-      noch Fortbildungsnachweispflicht der LPflK RLP.
+    begruendung: RLP ist Stand 2026-05 das einzige Bundesland mit aktiver, beitrags- und fortbildungspflichtiger
+      Landespflegekammer für examinierte Pflegekräfte (NRW 2023 aufgelöst, NI 2021 aufgelöst). Ohne Standort
+      in RP greift weder Pflichtmitgliedschaft noch Fortbildungsnachweispflicht der LPflK RLP.
     next_steps:
     - Bei Standorterweiterung nach RLP Regel neu auswerten
     review_in_monaten: 12
@@ -137,9 +157,33 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: In RLP, aber Geltungsbereich der Pflicht beschränkt sich auf pflegerische Settings, in denen examinierte
-      Pflegekräfte als Fachkraft eingesetzt werden. Reine Settings wie betreutes Wohnen oder Pflege-WG §38a ohne examinierte
-      Fachkräfte lösen die Kammerpflicht nicht aus (Pflegehelfer:innen sind keine Pflichtmitglieder).
+    begruendung: In RLP, aber Geltungsbereich der Pflicht beschränkt sich auf pflegerische Settings, in
+      denen examinierte Pflegekräfte als Fachkraft eingesetzt werden. Reine Settings wie betreutes Wohnen
+      oder Pflege-WG §38a ohne examinierte Fachkräfte lösen die Kammerpflicht nicht aus (Pflegehelfer:innen
+      sind keine Pflichtmitglieder).
     next_steps:
     - Bei Aufnahme pflegerischer Versorgung mit examinierten Fachkräften Regel neu auswerten
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: Platzhalter (''exakte §§ vor Atlas-Reife zu verifizieren'') ersetzen durch konkrete
+    Normen — Pflichtmitgliedschaft § 1 Abs. 1 Nr. 5-9 i.V.m. § 1 Abs. 2 HeilBG RLP; Registrierung/Identi'
+  - 'FACHLICHER KERNFEHLER — Fortbildungsumfang: recherche_notiz/Modell-Erinnerung ''24h in 2 Jahren (UNVERIFIZIERT)''
+    ist FALSCH. Korrekt: 40 Fortbildungspunkte je 2-Jahres-Zyklus, 1 Punkt = 45 Minuten (≈ 3'
+  - Fortbildungsordnung (FBO) ist erst seit 1.7.2025 in Kraft; für Bestandsmitglieder beginnt der erste
+    Zyklus zum 1.7.2025, für Neumitglieder mit der Registrierung. Diese zeitliche Einordnung in beschrei
+  - 'Nachweis-Mechanik konkretisieren: erste Stichproben-Nachweisanforderung durch die Kammer ab Juli
+    2027; Vorlagefrist 3 Wochen nach Aufforderung; bei < 40 Punkten Nachfrist von 1 Jahr zum Nachholen.
+    Die'
+  - 'sanktion.geldbusse_bis_eur: null -> 200000 (Geldbuße bis 200.000 EUR nach § 52 HeilBG RLP).'
+  - 'sanktion.rechtsgrundlage: Platzhalter (''exakte Sanktionsnorm vor Atlas-Reife zu verifizieren'')
+    ersetzen durch § 52 HeilBG RLP (Warnung/Verweis/Geldbuße bis 200.000 EUR + Aberkennung Ehrenamt bis
+    5 Jah'

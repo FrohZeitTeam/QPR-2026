@@ -1,0 +1,65 @@
+id: mdqpr-rahmenvertrag-75-132a-rahmenempfehlungen-nach-132a-abs-1-sgb
+titel: Rahmenempfehlungen nach § 132a Abs. 1 SGB V (häusliche Krankenpflege, inkl. psychiatrischer HKP)
+  — vertragliche Qualifikations-/Eignungsanforderungen bei Spezialisierung
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB V (Rahmenempfehlungen § 132a Abs. 1; Verträge § 132a Abs. 4)
+  paragraph: '§ 132a Abs. 1 SGB V (Rahmenempfehlungen; Abs. 1 Satz 4 Nr. 1: ''Eignung der Leistungserbringer
+    einschließlich Anforderungen an die Eignung zur Versorgung nach § 37 Absatz 7''); § 132a Abs. 4 SGB
+    V (Verträge auf Landes-/Kassenebene)'
+  link: https://www.gesetze-im-internet.de/sgb_5/__132a.html
+  abgerufen: '2026-06-03'
+  fassung: SGB V in der zum 1.7.2026 geltenden Fassung. Konkrete Qualifikationsanforderungen ergeben sich
+    aus den jeweils geltenden
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: schulung
+  beschreibung: Bei psychiatrischer häuslicher Krankenpflege (pHKP) sind zusätzlich die in den Rahmenempfehlungen
+    nach § 132a Abs. 1 (deren Mindestinhalte Abs. 1 Satz 4 ausdrücklich u. a. die 'Eignung der Leistungserbringer'
+    nennen, mit Verweis auf § 37 Abs. 7 SGB V) bzw. in den Verträgen nach § 132a Abs. 4 geregelten Eignungs-/Qualifikationsanforderungen
+    zu erfüllen — insb. an eine als Fachbereichsleitung benannte Pflegefachperson, soweit die verantwortliche
+    Pflegefachperson die fachlichen Voraussetzungen selbst nicht erfüllt. Der QPR-Prüfbogen (Teil 1a,
+    Erläuterung zur einschlägigen Prüffrage) verweist auf § 132a Abs. 1 SGB V.
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb5.3.1
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Konkretisierung über bundesweite
+  Rahmenempfehlungen § 132a Abs. 1 SGB V UND über die auf Landes-/Kassenebene geschlossenen Verträge nach
+  § 132a Abs. 4 SGB V. Die genauen Fachbereichsleitungs-Qualifikationen sind dort definiert und für die
+  spätere 16-Länder-/Vertragsphase je Bundesland zu erheben — hier nicht recherchiert. | Erfüllung: Nur
+  relevant, wenn pHKP angeboten wird. Dann den einschlägigen § 132a-Abs.4-Vertrag bzw. die Rahmenempfehlung
+  des betreffenden Bundeslandes/der Kassen heranziehen und die dort geforderte Zusatzqualifikation der
+  Fachbereichsleitung (z. B. psychiatrische Fachweiterbildung) nachweisen.'

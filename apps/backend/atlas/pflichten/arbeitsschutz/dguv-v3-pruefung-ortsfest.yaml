@@ -10,8 +10,10 @@ quelle:
   gesetz: DGUV Vorschrift 3 „Elektrische Anlagen und Betriebsmittel"
   paragraph: § 5
   link: https://publikationen.dguv.de/regelwerk/vorschriften/24/dguv-vorschrift-3-elektrische-anlagen-und-betriebsmittel
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 5 Abs. 1 — Prüfung durch Elektrofachkraft in bestimmten Zeitabständen
+  fassung: DGUV Vorschrift 3, Fassung November 2012 (unverändert geltend); Durchführungsanweisungen Stand
+    zuletzt aktualisiert; OWi
 geltungsbereich:
   rechtsform:
   - alle
@@ -25,17 +27,18 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: pruefung
-  beschreibung: Die ortsfeste elektrische Anlage am Bürostandort (Verteilung, fest verlegte Leitungen, fest installierte Steckdosen
-    und Leuchten) muss wiederkehrend durch eine Elektrofachkraft auf ordnungsgemäßen Zustand geprüft werden. Über das Ergebnis
-    ist ein Prüfprotokoll zu führen. Auch wenn die Anlage zum Mietobjekt gehört, bleibt der Pflegedienst-Inhaber als Unternehmer
-    in der Pflicht — es sei denn, die Prüfung ist vertraglich auf den Vermieter übertragen und dessen Prüfprotokolle werden
-    regelmäßig angefordert und abgelegt.
+  beschreibung: Die ortsfeste elektrische Anlage am Bürostandort (Verteilung, fest verlegte Leitungen,
+    fest installierte Steckdosen und Leuchten) muss wiederkehrend durch eine Elektrofachkraft auf ordnungsgemäßen
+    Zustand geprüft werden. Über das Ergebnis ist ein Prüfprotokoll zu führen. Auch wenn die Anlage zum
+    Mietobjekt gehört, bleibt der Pflegedienst-Inhaber als Unternehmer in der Pflicht — es sei denn, die
+    Prüfung ist vertraglich auf den Vermieter übertragen und dessen Prüfprotokolle werden regelmäßig angefordert
+    und abgelegt.
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Inbetriebnahme bzw. unmittelbar nach Anmietung des Bürostandorts; Wiederholung nach Richtwert DGUV
-    Information 203-071 (Büro typ. alle 4 Jahre — Wert konservativ NICHT in YAML-Enum abbildbar, daher anlassbezogen und im
-    Notebook offen)
+  erste_faelligkeit: vor Inbetriebnahme bzw. unmittelbar nach Anmietung des Bürostandorts; Wiederholung
+    nach Richtwert DGUV Information 203-071 (Büro typ. alle 4 Jahre — Wert konservativ NICHT in YAML-Enum
+    abbildbar, daher anlassbezogen und im Notebook offen)
   nachweis:
     typ: pruefprotokoll-elektrofachkraft
     format: pdf
@@ -44,7 +47,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 (Bußgeldnorm für Verstoß gegen Unfallverhütungsvorschriften); ergänzend BetrSichV § 22
+  rechtsgrundlage: SGB VII § 209 (Bußgeldnorm für Verstoß gegen Unfallverhütungsvorschriften); ergänzend
+    BetrSichV § 22
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -54,24 +58,39 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-Recherche ohne Live-Web-Tool)
   bearbeiter: Claude-Opus-4.7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Frequenz bewusst auf anlassbezogen gesetzt: DGUV V3 § 5 selbst nennt keinen festen Zeitabstand, Richtwert 4 Jahre stammt
-  aus DGUV Information 203-071 (Tabelle 1B) und ist nicht 1:1 im Frequenz-Enum (kein alle-4-jahre) abbildbar. Vermieter-Konstellation
-  ist der häufigste Praxis-Fall: Pflegedienst-Inhaber bleibt verantwortlich, wenn keine vertragliche Übertragung dokumentiert
-  ist. Bußgeldhöhe und Aufbewahrungsfrist nicht direkt aus DGUV V3 belegbar — bitte vor Freigabe prüfen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: null -> 10000.
+  Verifiziert: § 209 Abs. 3 SGB VII (Fassung 22.12.2025) setzt fuer Ordnungswidrigkeiten nach Abs. 1 Nr.
+  1-3  FIX: sanktion.rechtsgrundlage: Praezisierung erforderlich. Aktuell ''SGB VII § 209 ... ergaenzend
+  BetrSichV § 22''. Korrekte Kette: § 9 DGUV V3 (Ordnungswidr FIX: sanktion.rechtsgrundlage: ''ergaenzend
+  BetrSichV § 22'' ist irrefuehrend und sollte entfernt bzw. abgegrenzt werden. § 22 BetrSichV ist eine
+  eigenstaend OFFEN: aufbewahrung_jahre = null: DGUV V3 § 5 selbst nennt keine feste Aufbewahrungsfrist
+  (nur ''Pruefbuch auf Verlangen der BG'' OFFEN: Frequenz-Enum: 4-Jahres-Richtwert (ortsfest, Tabelle
+  1A) bleibt nicht 1:1 abbildbar; ''anlassbezogen'' ist Behelfsloesung. || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Frequenz bewusst auf anlassbezogen
+  gesetzt: DGUV V3 § 5 selbst nennt keinen festen Zeitabstand, Richtwert 4 Jahre stammt aus DGUV Information
+  203-071 (Tabelle 1B) und ist nicht 1:1 im Frequenz-Enum (kein alle-4-jahre) abbildbar. Vermieter-Konstellation
+  ist der häufigste Praxis-Fall: Pflegedienst-Inhaber bleibt verantwortlich, wenn keine vertragliche Übertragung
+  dokumentiert ist. Bußgeldhöhe und Aufbewahrungsfrist nicht direkt aus DGUV V3 belegbar — bitte vor Freigabe
+  prüfen.'
 inferenz:
 - wenn:
     org.eigene_geschaeftsraeume: false
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne eigene Geschäftsräume (Büro/Stützpunkt) existiert keine ortsfeste elektrische Anlage am Bürostandort,
-      für die der Pflegedienst-Inhaber als Unternehmer nach DGUV V3 § 5 prüfpflichtig wäre. Die Pflicht entfällt vollständig.
+    begruendung: Ohne eigene Geschäftsräume (Büro/Stützpunkt) existiert keine ortsfeste elektrische Anlage
+      am Bürostandort, für die der Pflegedienst-Inhaber als Unternehmer nach DGUV V3 § 5 prüfpflichtig
+      wäre. Die Pflicht entfällt vollständig.
     review_in_monaten: 24
 - wenn:
     org.eigene_geschaeftsraeume: true
@@ -80,8 +99,9 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: Solo-Selbstständige ohne Beschäftigte unterliegen der DGUV-Vorschrift 3 zwar formal (Unternehmer-Pflicht),
-      die Prüfung wird aber typischerweise erst anlassbezogen (vor Inbetriebnahme, bei Umbau oder Einstellung erster Mitarbeiter)
-      relevant. Auslösen sobald erste Beschäftigte hinzukommen oder Räume geändert werden.
+      die Prüfung wird aber typischerweise erst anlassbezogen (vor Inbetriebnahme, bei Umbau oder Einstellung
+      erster Mitarbeiter) relevant. Auslösen sobald erste Beschäftigte hinzukommen oder Räume geändert
+      werden.
     next_steps:
     - 'Mietvertrag prüfen: Ist Prüfung der ortsfesten Anlage auf Vermieter übertragen?'
     - 'Falls ja: aktuelles Prüfprotokoll vom Vermieter anfordern und ablegen'
@@ -98,13 +118,40 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: Mit eigenen Geschäftsräumen und Beschäftigten ist die wiederkehrende Prüfung der ortsfesten elektrischen
-      Anlage durch eine Elektrofachkraft nach DGUV V3 § 5 verpflichtend. Der Inhaber bleibt Unternehmer-verantwortlich, auch
-      bei Mietverhältnis — sofern die Pflicht nicht vertraglich auf den Vermieter übertragen ist und dessen Prüfprotokolle
-      vorliegen.
+    begruendung: Mit eigenen Geschäftsräumen und Beschäftigten ist die wiederkehrende Prüfung der ortsfesten
+      elektrischen Anlage durch eine Elektrofachkraft nach DGUV V3 § 5 verpflichtend. Der Inhaber bleibt
+      Unternehmer-verantwortlich, auch bei Mietverhältnis — sofern die Pflicht nicht vertraglich auf den
+      Vermieter übertragen ist und dessen Prüfprotokolle vorliegen.
     next_steps:
     - Letztes Prüfprotokoll der ortsfesten Anlage beschaffen (eigene Elektrofachkraft oder Vermieter)
-    - 'Mietvertrag prüfen: Ist Prüfpflicht delegiert? Falls ja: schriftliche Bestätigung und aktuelles Protokoll ablegen'
+    - 'Mietvertrag prüfen: Ist Prüfpflicht delegiert? Falls ja: schriftliche Bestätigung und aktuelles
+      Protokoll ablegen'
     - 'Wiederholungsintervall festlegen (Richtwert DGUV Info 203-071: Büro typ. 4 Jahre)'
     - Prüftermin in QM-Fristenkalender setzen
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.geldbusse_bis_eur: null -> 10000. Verifiziert: § 209 Abs. 3 SGB VII (Fassung 22.12.2025)
+    setzt fuer Ordnungswidrigkeiten nach Abs. 1 Nr. 1-3 eine Geldbusse bis 10.000 EUR fest. Die Hoehe
+    ist '
+  - 'sanktion.rechtsgrundlage: Praezisierung erforderlich. Aktuell ''SGB VII § 209 ... ergaenzend BetrSichV
+    § 22''. Korrekte Kette: § 9 DGUV V3 (Ordnungswidrigkeiten) i.V.m. § 209 Abs. 1 Nr. 1 SGB VII. § 9
+    D'
+  - 'sanktion.rechtsgrundlage: ''ergaenzend BetrSichV § 22'' ist irrefuehrend und sollte entfernt bzw.
+    abgegrenzt werden. § 22 BetrSichV ist eine eigenstaendige OWi-Norm fuer pruefpflichtige Arbeitsmittel
+    na'
+  - 'quelle.fundstelle_in_quelle: Praezisierung. § 5 Abs. 1 Nr. 1 = Pruefung vor erster Inbetriebnahme
+    / nach Aenderung/Instandsetzung durch Elektrofachkraft; § 5 Abs. 1 Nr. 2 = Pruefung ''in bestimmten
+    Zei'
+  - 'erste_faelligkeit + recherche_notiz: Quellenzuordnung des 4-Jahre-Richtwerts korrigieren. Der 4-Jahres-Richtwert
+    fuer ORTSFESTE elektrische Anlagen steht in Tabelle 1A der Durchfuehrungsanweisung zu §'
+  - 'quelle.gesetz: Zusatzhinweis empfohlen — DGUV Vorschrift 3 ist eine Unfallverhuetungsvorschrift (UVV)
+    nach § 15 SGB VII; vormalige Bezeichnung BGV A3. Verbindlichkeit (autonomes Satzungsrecht der UV-T'

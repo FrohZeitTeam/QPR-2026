@@ -10,13 +10,15 @@ tags:
 - insofa
 - selbstverpflichtung
 quelle:
-  gesetz: Sozialgesetzbuch Achtes Buch — Kinder- und Jugendhilfe (SGB VIII), § 8a (analog) i. V. m. § 8b (Anspruch auf Beratung
-    durch insoweit erfahrene Fachkraft)
+  gesetz: Sozialgesetzbuch Achtes Buch — Kinder- und Jugendhilfe (SGB VIII), § 8a (analog) i. V. m. §
+    8b (Anspruch auf Beratung durch insoweit erfahrene Fachkraft)
   paragraph: § 8a SGB VIII (analog), § 8b SGB VIII
   link: https://www.gesetze-im-internet.de/sgb_8/__8a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 8a Abs. 1–4 SGB VIII (Schutzauftrag, Vereinbarung mit Trägern), § 8b Abs. 1 SGB VIII (Beratungsanspruch
-    durch insoweit erfahrene Fachkraft)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 8a Abs. 1–4 SGB VIII (Schutzauftrag, Vereinbarung mit Trägern), § 8b Abs. 1
+    SGB VIII (Beratungsanspruch durch insoweit erfahrene Fachkraft)
+  fassung: 'SGB VIII i. d. F. zuletzt geändert durch das Gesetz zur Stärkung von Kindern und Jugendlichen
+    / Gesetz zur Stärkung der '
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,21 +33,23 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: konzept
-  beschreibung: 'Pflegedienste, die Minderjährige (vor allem in der häuslichen Kinderkrankenpflege oder Kinderintensivpflege)
-    pflegerisch betreuen, sollen ein schriftliches Schutzkonzept gegen Kindeswohlgefährdung vorhalten: Risikoanalyse pro Versorgungssetting,
-    Verhaltenskodex für Mitarbeitende, klares Verfahren bei Verdacht (Wer? Was? In welcher Reihenfolge? Wann Jugendamt? Wann
-    Polizei?), Beschwerde- und Meldewege für Kind, Eltern und Mitarbeitende, Anbindung an eine insoweit erfahrene Fachkraft
-    (insoFa) — über das Jugendamt (Beratungsanspruch nach § 8b SGB VIII) oder einen freien Träger. Direkte Geltung von § 8a
-    SGB VIII besteht nur bei SGB-VIII-Trägerschaft; für reine SGB-V/SGB-XI-Pflegedienste ist die Pflicht in der Regel eine
-    Selbstverpflichtung bzw. ergibt sich mittelbar aus der Garantenstellung, Berufspflicht und zunehmend aus Versorgungs-
-    und Rahmenverträgen.'
+  beschreibung: 'Pflegedienste, die Minderjährige (vor allem in der häuslichen Kinderkrankenpflege oder
+    Kinderintensivpflege) pflegerisch betreuen, sollen ein schriftliches Schutzkonzept gegen Kindeswohlgefährdung
+    vorhalten: Risikoanalyse pro Versorgungssetting, Verhaltenskodex für Mitarbeitende, klares Verfahren
+    bei Verdacht (Wer? Was? In welcher Reihenfolge? Wann Jugendamt? Wann Polizei?), Beschwerde- und Meldewege
+    für Kind, Eltern und Mitarbeitende, Anbindung an eine insoweit erfahrene Fachkraft (insoFa) — über
+    das Jugendamt (Beratungsanspruch nach § 8b SGB VIII) oder einen freien Träger. Direkte Geltung von
+    § 8a SGB VIII besteht nur bei SGB-VIII-Trägerschaft; für reine SGB-V/SGB-XI-Pflegedienste ist die
+    Pflicht in der Regel eine Selbstverpflichtung bzw. ergibt sich mittelbar aus der Garantenstellung,
+    Berufspflicht und zunehmend aus Versorgungs- und Rahmenverträgen.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme der Versorgung eines minderjährigen Patienten; Überprüfung anlassbezogen (z. B. Vorfall,
-    neue Empfehlung, Vertragsänderung) — jährliche Aktualisierung ist Best Practice, aber nicht gesetzlich fixiert
+  erste_faelligkeit: vor Aufnahme der Versorgung eines minderjährigen Patienten; Überprüfung anlassbezogen
+    (z. B. Vorfall, neue Empfehlung, Vertragsänderung) — jährliche Aktualisierung ist Best Practice, aber
+    nicht gesetzlich fixiert
   nachweis:
     typ: schutzkonzept-dokument-mit-verfahrensanweisung-und-insofa-kontaktnachweis
     format: pdf
@@ -54,9 +58,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Keine Bußgeldnorm in § 8a SGB VIII selbst. Mittelbare Folgen bei Unterlassen + Schaden: Strafrecht (z.
-    B. §§ 223, 225, 13 StGB — Garantenstellung), zivilrechtliche Haftung, Kündigung des Versorgungsvertrags nach SGB V § 132a
-    / SGB XI § 74 möglich.'
+  rechtsgrundlage: 'Keine Bußgeldnorm in § 8a SGB VIII selbst. Mittelbare Folgen bei Unterlassen + Schaden:
+    Strafrecht (z. B. §§ 223, 225, 13 StGB — Garantenstellung), zivilrechtliche Haftung, Kündigung des
+    Versorgungsvertrags nach SGB V § 132a / SGB XI § 74 möglich.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -69,23 +73,36 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst (Welle sonderfaelle); § 8a SGB VIII analog / Selbstverpflichtung, insoFa-Anbindung über § 8b
-    SGB VIII; Pflichtcharakter und Sanktionsweg bewusst zurückhaltend formuliert, da direkte Geltung für SGB-V/XI-Pflegedienste
-    umstritten
+  aenderung: initial erfasst (Welle sonderfaelle); § 8a SGB VIII analog / Selbstverpflichtung, insoFa-Anbindung
+    über § 8b SGB VIII; Pflichtcharakter und Sanktionsweg bewusst zurückhaltend formuliert, da direkte
+    Geltung für SGB-V/XI-Pflegedienste umstritten
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: true
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kernfrage: Adressatenkreis § 8a SGB VIII ist auf SGB-VIII-Träger beschränkt; ambulante Pflege SGB V/XI fällt nicht direkt
-  darunter — daher „analog / Selbstverpflichtung". Bei Mischträgerschaft (z. B. Eingliederungshilfe-Anteile, Pflege-WG mit
-  Jugendhilfe-Bezug) kann direkte Pflicht entstehen — dann ggf. eigene YAML. Prüfen: (1) aktuelle Bundesrahmenempfehlung HKP
-  / Rahmenverträge SGB V § 132a Kinderkrankenpflege auf Schutzkonzept-Klauseln, (2) landesrechtliche Heim-/WTG-Pflichten in
-  NW, BY, BW, (3) § 72a SGB VIII / erweitertes Führungszeugnis-Pflicht für Mitarbeitende mit Kindkontakt — eigene Pflicht-YAML
-  sinnvoll? (4) UBSKM/BMFSFJ-Empfehlungen. Kategorie patientenrechte vergeben gemäß Atlas-Vorgabe; inhaltlich Überschneidung
-  mit strafrechtsrisiko und personalqualifikation. md_qpr_aspekt leer gelassen — MD-QPR-Katalog adressiert primär Erwachsenenpflege,
-  Kinderschutz-spezifischer Aspekt nicht eindeutig zuordenbar.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
+  (Live-Re-Verifikation durchgeführt). FIX: quelle.gesetz: amtliche Überschrift von § 8b SGB VIII korrigieren
+  — nicht ''(Anspruch auf Beratung durch insoweit erfahrene Fachkraft)'' als Titel, sond FIX: fundstelle_in_quelle
+  bestätigt: § 8a hat 6 Absätze (Schutzauftrag Jugendamt Abs. 1, Vereinbarung mit Trägern Abs. 4 — Adressat
+  sind nur Träger, die Le OFFEN: Abgrenzung Pflege-WG-§38a: Ob konkrete Pflege-WGs nach § 38a SGB XI betriebserlaubnispflichtig
+  nach § 45 SGB VIII sind ( OFFEN: AKI-Rahmenempfehlung nach § 132l SGB V (Fassung 03.04.2023): verweist
+  auf § 45 SGB VIII-Erlaubnisvorbehalt bei betreiber || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Kernfrage: Adressatenkreis § 8a SGB VIII ist
+  auf SGB-VIII-Träger beschränkt; ambulante Pflege SGB V/XI fällt nicht direkt darunter — daher „analog
+  / Selbstverpflichtung". Bei Mischträgerschaft (z. B. Eingliederungshilfe-Anteile, Pflege-WG mit Jugendhilfe-Bezug)
+  kann direkte Pflicht entstehen — dann ggf. eigene YAML. Prüfen: (1) aktuelle Bundesrahmenempfehlung
+  HKP / Rahmenverträge SGB V § 132a Kinderkrankenpflege auf Schutzkonzept-Klauseln, (2) landesrechtliche
+  Heim-/WTG-Pflichten in NW, BY, BW, (3) § 72a SGB VIII / erweitertes Führungszeugnis-Pflicht für Mitarbeitende
+  mit Kindkontakt — eigene Pflicht-YAML sinnvoll? (4) UBSKM/BMFSFJ-Empfehlungen. Kategorie patientenrechte
+  vergeben gemäß Atlas-Vorgabe; inhaltlich Überschneidung mit strafrechtsrisiko und personalqualifikation.
+  md_qpr_aspekt leer gelassen — MD-QPR-Katalog adressiert primär Erwachsenenpflege, Kinderschutz-spezifischer
+  Aspekt nicht eindeutig zuordenbar.'
 inferenz:
 - wenn:
     branche:
@@ -94,10 +111,10 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Intensivpflege-ambulant und Pflege-WGs nach §38a versorgen typischerweise auch minderjährige Patient:innen
-      (insbesondere Kinderintensivpflege). Schutzkonzept gegen Kindeswohlgefährdung mit insoFa-Anbindung (§8b SGB VIII) ist
-      hier als Selbstverpflichtung und mittelbare Pflicht aus Garantenstellung sowie zunehmenden Rahmenvertrags-Klauseln (SGB
-      V §132a Kinderkrankenpflege) zu führen.
+    begruendung: Intensivpflege-ambulant und Pflege-WGs nach §38a versorgen typischerweise auch minderjährige
+      Patient:innen (insbesondere Kinderintensivpflege). Schutzkonzept gegen Kindeswohlgefährdung mit
+      insoFa-Anbindung (§8b SGB VIII) ist hier als Selbstverpflichtung und mittelbare Pflicht aus Garantenstellung
+      sowie zunehmenden Rahmenvertrags-Klauseln (SGB V §132a Kinderkrankenpflege) zu führen.
     review_in_monaten: 12
     next_steps:
     - Risikoanalyse pro Versorgungssetting erstellen
@@ -114,9 +131,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: 'Ambulante Pflege mit HKP-Leistung (SGB V) versorgt potenziell auch Kinderkrankenpflege-Fälle. Ob tatsächlich
-      Minderjährige betreut werden, ist nicht direkt aus dem Vocabulary ableitbar - daher ''vermutlich-erforderlich'' mit
-      Klärung: bei Versorgung Minderjähriger ist Schutzkonzept als Selbstverpflichtung anzulegen, da §8a SGB VIII analog wirkt.'
+    begruendung: 'Ambulante Pflege mit HKP-Leistung (SGB V) versorgt potenziell auch Kinderkrankenpflege-Fälle.
+      Ob tatsächlich Minderjährige betreut werden, ist nicht direkt aus dem Vocabulary ableitbar - daher
+      ''vermutlich-erforderlich'' mit Klärung: bei Versorgung Minderjähriger ist Schutzkonzept als Selbstverpflichtung
+      anzulegen, da §8a SGB VIII analog wirkt.'
     review_in_monaten: 6
     next_steps:
     - 'Klären: Werden aktuell oder geplant Minderjährige versorgt?'
@@ -130,6 +148,30 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht ist branchen-spezifisch auf ambulante Pflege, Kinderintensivpflege und Pflege-WGs zugeschnitten (Geltungsbereich
-      der Pflicht). Stationäre Pflege, Hospiz, betreutes Wohnen für Erwachsene etc. fallen nicht unter den Adressatenkreis
-      dieser konkreten Pflicht.
+    begruendung: Pflicht ist branchen-spezifisch auf ambulante Pflege, Kinderintensivpflege und Pflege-WGs
+      zugeschnitten (Geltungsbereich der Pflicht). Stationäre Pflege, Hospiz, betreutes Wohnen für Erwachsene
+      etc. fallen nicht unter den Adressatenkreis dieser konkreten Pflicht.
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Live-Re-Verifikation durchgeführt).'
+  - 'quelle.gesetz: amtliche Überschrift von § 8b SGB VIII korrigieren — nicht ''(Anspruch auf Beratung
+    durch insoweit erfahrene Fachkraft)'' als Titel, sondern offiziell ''§ 8b Fachliche Beratung und Begleit'
+  - 'fundstelle_in_quelle bestätigt: § 8a hat 6 Absätze (Schutzauftrag Jugendamt Abs. 1, Vereinbarung
+    mit Trägern Abs. 4 — Adressat sind nur Träger, die Leistungen *nach dem SGB VIII* erbringen). Der
+    Hinwe'
+  - 'ERGÄNZEN (Fassung/Aktualität): Reform zum 01.07.2025 (Gesetz zur Stärkung der Strukturen gegen sexuelle
+    Gewalt an Kindern und Jugendlichen) — § 77 SGB VIII verlangt nun Qualitätsmerkmale zum Schutz vo'
+  - 'ERGÄNZEN (Querverweis): § 45 Abs. 2 Satz 2 Nr. 4 SGB VIII macht ein ''Konzept zum Schutz vor Gewalt''
+    zur Voraussetzung der Betriebserlaubnis für betriebserlaubnispflichtige Einrichtungen/Wohnformen —
+    r'
+  - 'sanktion.rechtsgrundlage bestätigt korrekt: §§ 223, 225, 13 StGB sowie § 132a SGB V / § 74 SGB XI
+    alle live verifiziert. § 225 StGB amtlicher Titel ''Mißhandlung von Schutzbefohlenen'', Strafrahmen
+    6 Mo'

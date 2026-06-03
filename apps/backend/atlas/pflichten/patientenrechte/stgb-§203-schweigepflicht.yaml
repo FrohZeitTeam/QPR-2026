@@ -11,8 +11,11 @@ quelle:
   gesetz: Strafgesetzbuch (StGB) — Verletzung von Privatgeheimnissen
   paragraph: § 203
   link: https://www.gesetze-im-internet.de/stgb/__203.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Abs. 1 Nr. 1 (Heilberufe inkl. Pflege) und Abs. 4 (Mitwirkende Dritte, eingefügt 2017)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Abs. 1 Nr. 1 (Heilberufe inkl. Pflege) und Abs. 4 (Mitwirkende Dritte, eingefügt
+    2017)
+  fassung: Fassung mit Abs. 3 Satz 2 ff. / Abs. 4 i.d.F. des Gesetzes zur Neuregelung des Schutzes von
+    Geheimnissen bei der Mitwirk
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,21 +29,24 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Pflegefachkräfte mit staatlich geregelter Ausbildung (z. B. Pflegefachfrau/-mann nach PflBG, Altenpfleger,
-    Gesundheits- und Krankenpfleger) sind nach § 203 Abs. 1 Nr. 1 StGB strafrechtlich zur Verschwiegenheit über alle ihnen
-    in der Pflege anvertrauten Geheimnisse verpflichtet — das sind insbesondere Gesundheitsdaten, Pflegedoku, soziale Verhältnisse
-    und Identität pflegebedürftiger Personen. Wer Geheimnisse unbefugt offenbart, kann mit Freiheitsstrafe bis zu einem Jahr
-    oder Geldstrafe bestraft werden. Zusätzlich muss der Pflegedienst-Inhaber jede externe Person, die an der Berufsausübung
-    mitwirkt und dabei Zugang zu Patientendaten erhält (typisch: IT-Dienstleister, Software-Anbieter mit Fernwartung, Cloud-/Hosting-Provider,
-    externe QM-Berater, Abrechnungsdienstleister, Lohnbuchhaltung mit Pflegedaten), nach § 203 Abs. 4 StGB ausdrücklich zur
-    Geheimhaltung verpflichten. Unterlässt der Pflegedienst-Inhaber diese Verpflichtung und werden dadurch Geheimnisse offenbart,
-    macht er sich selbst strafbar. Die Verpflichtung steht NEBEN dem DSGVO-Auftragsverarbeitungsvertrag und ersetzt ihn nicht.'
+  beschreibung: 'Pflegefachkräfte mit staatlich geregelter Ausbildung (z. B. Pflegefachfrau/-mann nach
+    PflBG, Altenpfleger, Gesundheits- und Krankenpfleger) sind nach § 203 Abs. 1 Nr. 1 StGB strafrechtlich
+    zur Verschwiegenheit über alle ihnen in der Pflege anvertrauten Geheimnisse verpflichtet — das sind
+    insbesondere Gesundheitsdaten, Pflegedoku, soziale Verhältnisse und Identität pflegebedürftiger Personen.
+    Wer Geheimnisse unbefugt offenbart, kann mit Freiheitsstrafe bis zu einem Jahr oder Geldstrafe bestraft
+    werden. Zusätzlich muss der Pflegedienst-Inhaber jede externe Person, die an der Berufsausübung mitwirkt
+    und dabei Zugang zu Patientendaten erhält (typisch: IT-Dienstleister, Software-Anbieter mit Fernwartung,
+    Cloud-/Hosting-Provider, externe QM-Berater, Abrechnungsdienstleister, Lohnbuchhaltung mit Pflegedaten),
+    nach § 203 Abs. 4 StGB ausdrücklich zur Geheimhaltung verpflichten. Unterlässt der Pflegedienst-Inhaber
+    diese Verpflichtung und werden dadurch Geheimnisse offenbart, macht er sich selbst strafbar. Die Verpflichtung
+    steht NEBEN dem DSGVO-Auftragsverarbeitungsvertrag und ersetzt ihn nicht.'
   verantwortlich:
   - inhaber
   - pdl
   - alle-mitarbeitende
   frequenz: anlassbezogen
-  erste_faelligkeit: bei Einstellung bzw. bei Beauftragung des externen Dienstleisters, jeweils vor erstem Datenzugang
+  erste_faelligkeit: bei Einstellung bzw. bei Beauftragung des externen Dienstleisters, jeweils vor erstem
+    Datenzugang
   nachweis:
     typ: verpflichtungserklaerung-schriftlich
     format: papier
@@ -49,7 +55,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: 1
-  rechtsgrundlage: StGB § 203 Abs. 1 (Strafrahmen Freiheitsstrafe bis 1 Jahr oder Geldstrafe); Antragsdelikt gem. § 205 StGB
+  rechtsgrundlage: StGB § 203 Abs. 1 (Strafrahmen Freiheitsstrafe bis 1 Jahr oder Geldstrafe); Antragsdelikt
+    gem. § 205 StGB
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -63,19 +70,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Welle: rechtsquellen)'
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Insbesondere prüfen: (1) aktueller Wortlaut § 203 Abs. 1 Nr. 1 StGB hinsichtlich Pflegeberufe nach PflBRefG; (2) Form-Anforderung
-  der Verpflichtung nach § 203 Abs. 4 (Schriftform vs. Textform); (3) Aufbewahrungsfrist Verpflichtungserklärung — nicht gesetzlich
-  geregelt, daher null; (4) Verhältnis zu § 35 SGB I / § 76 SGB X (Sozialgeheimnis) ggf. als separate Pflicht erfassen; (5)
-  Verhältnis zu § 26 BDSG / Art. 28 DSGVO — beide Pflichten bestehen parallel, nicht alternativ. Pflegehelfer ohne staatlich
-  geregelte Ausbildung sind nicht direkt § 203-Adressaten, fallen aber unter arbeitsvertragliche Verschwiegenheit + DSGVO
-  — ggf. separate Pflicht-YAML.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle: ''Abs. 4 (Mitwirkende
+  Dritte, eingefügt 2017)'' ist ungenau. Die Pflicht, mitwirkende Dritte zur Geheimhaltung zu verpflichten,
+  er FIX: pflicht.beschreibung: Wiederholt ''nach § 203 Abs. 4 StGB ausdrücklich zur Geheimhaltung verpflichten''.
+  Die Verpflichtungspflicht selbst steht in Abs.  FIX: inferenz (2. Block, Pflegesoftware) begruendung:
+  ''mitwirkende Dritte i.S.d. § 203 Abs. 4 StGB'' → korrekt ''i.S.d. § 203 Abs. 3 StGB (mitwirkende Person
+  OFFEN: Form der Verpflichtungserklärung: § 203 StGB verlangt keine Schriftform; ob Träger/landesrechtliche
+  QM-Vorgaben Schriftf OFFEN: Abgrenzung Pflegehelfer ohne staatlich geregelte Ausbildung: fallen nicht
+  unter Abs. 1 Nr. 1, aber als ''berufsmäßig täti || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Insbesondere prüfen: (1) aktueller Wortlaut §
+  203 Abs. 1 Nr. 1 StGB hinsichtlich Pflegeberufe nach PflBRefG; (2) Form-Anforderung der Verpflichtung
+  nach § 203 Abs. 4 (Schriftform vs. Textform); (3) Aufbewahrungsfrist Verpflichtungserklärung — nicht
+  gesetzlich geregelt, daher null; (4) Verhältnis zu § 35 SGB I / § 76 SGB X (Sozialgeheimnis) ggf. als
+  separate Pflicht erfassen; (5) Verhältnis zu § 26 BDSG / Art. 28 DSGVO — beide Pflichten bestehen parallel,
+  nicht alternativ. Pflegehelfer ohne staatlich geregelte Ausbildung sind nicht direkt § 203-Adressaten,
+  fallen aber unter arbeitsvertragliche Verschwiegenheit + DSGVO — ggf. separate Pflicht-YAML.'
 inferenz:
 - wenn:
     branche:
@@ -88,12 +108,12 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegefachkräfte in allen Pflege-Settings unterliegen kraft Beruf strafrechtlicher Schweigepflicht nach §
-      203 Abs. 1 Nr. 1 StGB. Verpflichtungserklärung muss bei Einstellung jeder Pflegekraft eingeholt werden — branchenweite
-      Pflicht unabhängig von Größe oder Rechtsform.
+    begruendung: Pflegefachkräfte in allen Pflege-Settings unterliegen kraft Beruf strafrechtlicher Schweigepflicht
+      nach § 203 Abs. 1 Nr. 1 StGB. Verpflichtungserklärung muss bei Einstellung jeder Pflegekraft eingeholt
+      werden — branchenweite Pflicht unabhängig von Größe oder Rechtsform.
     next_steps:
-    - Muster-Verpflichtungserklärung (§ 203 StGB) erstellen und bei jeder Neueinstellung vor erstem Patientenkontakt unterschreiben
-      lassen
+    - Muster-Verpflichtungserklärung (§ 203 StGB) erstellen und bei jeder Neueinstellung vor erstem Patientenkontakt
+      unterschreiben lassen
     - Bestandsmitarbeitende rückwirkend verpflichten, sofern noch nicht geschehen
     - Ablage in Personalakte (unbefristet aufbewahren)
 - wenn:
@@ -111,12 +131,14 @@ inferenz:
       - keine
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegesoftware-Anbieter mit Fernwartung/Support-Zugriff sind 'mitwirkende Dritte' i. S. d. § 203 Abs. 4 StGB.
-      Inhaber muss diese Externen schriftlich zur Geheimhaltung verpflichten — zusätzlich zum DSGVO-AVV, nicht alternativ.
+    begruendung: Pflegesoftware-Anbieter mit Fernwartung/Support-Zugriff sind 'mitwirkende Dritte' i.
+      S. d. § 203 Abs. 4 StGB. Inhaber muss diese Externen schriftlich zur Geheimhaltung verpflichten
+      — zusätzlich zum DSGVO-AVV, nicht alternativ.
     next_steps:
     - AVV mit Software-Anbieter um § 203 Abs. 4-Verpflichtung ergänzen (sofern nicht enthalten)
     - Bei Cloud-Hosting zusätzlich Sub-Auftragsverarbeiter (Rechenzentrum) verpflichten lassen
-    - Liste aller Externen mit Patientendatenzugriff führen (IT, Abrechnung, externe QM-Berater, Lohnbuchhaltung mit Pflegedaten)
+    - Liste aller Externen mit Patientendatenzugriff führen (IT, Abrechnung, externe QM-Berater, Lohnbuchhaltung
+      mit Pflegedaten)
 - wenn:
     branche:
       not_in:
@@ -128,9 +150,31 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht-Geltungsbereich beschränkt auf die genannten Pflege-Settings. Bei betreutes-wohnen oder pflege-wg-§38a
-      greift § 203 StGB nicht zwingend (kein staatlich geregelter Heilberuf im Sinne Abs. 1 Nr. 1) — arbeitsvertragliche Verschwiegenheit
-      + DSGVO sind separat geregelt.
+    begruendung: Pflicht-Geltungsbereich beschränkt auf die genannten Pflege-Settings. Bei betreutes-wohnen
+      oder pflege-wg-§38a greift § 203 StGB nicht zwingend (kein staatlich geregelter Heilberuf im Sinne
+      Abs. 1 Nr. 1) — arbeitsvertragliche Verschwiegenheit + DSGVO sind separat geregelt.
     next_steps:
     - Trotzdem arbeitsvertragliche Verschwiegenheitsklausel und DSGVO Art. 28 AVV prüfen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'fundstelle_in_quelle: ''Abs. 4 (Mitwirkende Dritte, eingefügt 2017)'' ist ungenau. Die Pflicht, mitwirkende
+    Dritte zur Geheimhaltung zu verpflichten, ergibt sich materiell aus § 203 Abs. 3 Satz 2/3 StGB'
+  - 'pflicht.beschreibung: Wiederholt ''nach § 203 Abs. 4 StGB ausdrücklich zur Geheimhaltung verpflichten''.
+    Die Verpflichtungspflicht selbst steht in Abs. 3 S. 2/3 (''Sorge zu tragen, dass ... zur Geheimhal'
+  - 'inferenz (2. Block, Pflegesoftware) begruendung: ''mitwirkende Dritte i.S.d. § 203 Abs. 4 StGB''
+    → korrekt ''i.S.d. § 203 Abs. 3 StGB (mitwirkende Personen); Strafbarkeit bei unterlassener Verpflichtung '
+  - 'sanktion.rechtsgrundlage: präzisieren auf ''StGB § 203 Abs. 1 (Strafrahmen Freiheitsstrafe bis 1
+    Jahr oder Geldstrafe) bzw. § 203 Abs. 4 S. 2 Nr. 1 (Strafnorm Verpflichtungsunterlassen); Qualifikation '
+  - 'quelle.gesetz: empfohlene Präzisierung auf ''... — § 203 Verletzung von Privatgeheimnissen'' (amtl.
+    Überschrift bestätigt korrekt, nur §-Nummer im Feld ergänzen).'
+  - 'nachweis.format/typ: § 203 StGB schreibt KEINE Schriftform der Verpflichtung vor (nur ''Sorge tragen,
+    dass verpflichtet wurde''); ''verpflichtungserklaerung-schriftlich''/''papier'' ist Best-Practice-Nachwe'

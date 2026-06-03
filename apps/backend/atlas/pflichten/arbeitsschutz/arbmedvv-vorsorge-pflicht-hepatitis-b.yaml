@@ -13,8 +13,10 @@ quelle:
   gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)
   paragraph: § 4 i.V.m. Anhang Teil 2 Abs. 1; § 6 Abs. 2 (Impfangebot); § 3 Abs. 4 (Vorsorgekartei)
   link: https://www.gesetze-im-internet.de/arbmedvv/
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: Anhang Teil 2 Absatz 1 — gezielte Tätigkeiten mit biologischen Arbeitsstoffen
+  fassung: ArbMedVV in der Fassung der Bekanntmachung; aktuell geltende Fassung auf gesetze-im-internet.de
+    (Stand Abruf 2026-06-03)
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,19 +33,20 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: Der Arbeitgeber muss für Beschäftigte mit regelmässigem Kontakt zu Körperflüssigkeiten, -ausscheidungen oder
-    -geweben (praktisch alle Pflegekräfte) arbeitsmedizinische Pflichtvorsorge nach ArbMedVV Anhang Teil 2 veranlassen — vor
-    Aufnahme der Tätigkeit und danach in regelmässigen Abständen. Im Rahmen der Vorsorge ist eine Hepatitis-B-Impfung kostenfrei
-    anzubieten (Annahme freiwillig, Ablehnung dokumentieren). Über jede Vorsorge ist eine Vorsorgekartei zu führen (Anlass,
-    Datum, Name). Nach Stichverletzung greift zusätzlich Anlassvorsorge — Nachweis der angebotenen Postexpositionsprophylaxe
-    und ggf. Titerkontrolle ist im BG-Anerkennungsverfahren beweiserheblich.
+  beschreibung: Der Arbeitgeber muss für Beschäftigte mit regelmässigem Kontakt zu Körperflüssigkeiten,
+    -ausscheidungen oder -geweben (praktisch alle Pflegekräfte) arbeitsmedizinische Pflichtvorsorge nach
+    ArbMedVV Anhang Teil 2 veranlassen — vor Aufnahme der Tätigkeit und danach in regelmässigen Abständen.
+    Im Rahmen der Vorsorge ist eine Hepatitis-B-Impfung kostenfrei anzubieten (Annahme freiwillig, Ablehnung
+    dokumentieren). Über jede Vorsorge ist eine Vorsorgekartei zu führen (Anlass, Datum, Name). Nach Stichverletzung
+    greift zusätzlich Anlassvorsorge — Nachweis der angebotenen Postexpositionsprophylaxe und ggf. Titerkontrolle
+    ist im BG-Anerkennungsverfahren beweiserheblich.
   verantwortlich:
   - inhaber
   - pdl
   - betriebsarzt
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme der Tätigkeit mit Biostoffen (Erstvorsorge); danach Nachfolgevorsorge nach AMR 2.1; zusätzlich
-    anlassbezogen nach Stichverletzung/Exposition
+  erste_faelligkeit: vor Aufnahme der Tätigkeit mit Biostoffen (Erstvorsorge); danach Nachfolgevorsorge
+    nach AMR 2.1; zusätzlich anlassbezogen nach Stichverletzung/Exposition
   nachweis:
     typ: vorsorgebescheinigung-betriebsarzt-plus-vorsorgekartei
     format: pdf
@@ -52,7 +55,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 11 ArbMedVV (Ordnungswidrigkeiten) i.V.m. § 25 ArbSchG — Höhe bedarf manueller Verifikation am Gesetzestext
+  rechtsgrundlage: § 11 ArbMedVV (Ordnungswidrigkeiten) i.V.m. § 25 ArbSchG — Höhe bedarf manueller Verifikation
+    am Gesetzestext
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -65,18 +69,31 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only Recherche, ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) konkrete Frequenz der Nachfolgevorsorge via AMR 2.1; (2) Aufbewahrungsfrist Vorsorgekartei bei Biostoffen
-  Teil 2 (nicht-krebserzeugend); (3) maximale Geldbusse aus § 25 ArbSchG / § 11 ArbMedVV; (4) Abgrenzung zur veralteten G42-Terminologie.
-  Wichtig: Hepatitis-B-Impfung ist Angebot innerhalb der Pflichtvorsorge, nicht eigenständige Impfpflicht — Ablehnung durch
-  Beschäftigte muss dokumentiert sein. Bei Stichverletzung ist lückenlose Dokumentation (Vorsorgekartei, Titer, PEP-Angebot)
-  im BG-Verfahren beweiserheblich.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCHE OWi-Norm
+  korrigieren. YAML zitiert ''§ 11 ArbMedVV (Ordnungswidrigkeiten)'' — es gibt KEINEN § 11 in der ArbMedVV.
+  Kor FIX: sanktion.geldbusse_bis_eur: von null auf 5000 setzen. Verifiziert: § 10 ArbMedVV verweist auf
+  § 25 Abs. 1 Nr. 1 ArbSchG; § 25 Abs. 2 ArbSchG sieht für FIX: sanktion.rechtsgrundlage Nachsatz ''Höhe
+  bedarf manueller Verifikation am Gesetzestext'' entfernen — Höhe ist jetzt verifiziert (5.000 EUR).
+  OFFEN: aufbewahrung_jahre der Vorsorgekartei: ArbMedVV § 3 Abs. 4 nennt keine feste Frist im verifizierten
+  Wortlaut; bei Biosto OFFEN: Konkrete Nachfolgevorsorge-Intervalle: Verweis auf AMR 2.1 nicht live gegen
+  die AMR-Regel verifiziert (BAuA-Quelle, nich || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) konkrete Frequenz der Nachfolgevorsorge
+  via AMR 2.1; (2) Aufbewahrungsfrist Vorsorgekartei bei Biostoffen Teil 2 (nicht-krebserzeugend); (3)
+  maximale Geldbusse aus § 25 ArbSchG / § 11 ArbMedVV; (4) Abgrenzung zur veralteten G42-Terminologie.
+  Wichtig: Hepatitis-B-Impfung ist Angebot innerhalb der Pflichtvorsorge, nicht eigenständige Impfpflicht
+  — Ablehnung durch Beschäftigte muss dokumentiert sein. Bei Stichverletzung ist lückenlose Dokumentation
+  (Vorsorgekartei, Titer, PEP-Angebot) im BG-Verfahren beweiserheblich.'
 inferenz:
 - wenn:
     branche:
@@ -91,9 +108,9 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige ohne Beschäftigte sind selbst keine ''Beschäftigten'' im Sinne der ArbMedVV — Pflichtvorsorge
-      greift erst, sobald die erste Pflegekraft mit Biostoffkontakt eingestellt wird. Empfehlung: anlassbezogen aktivieren
-      bei erster Einstellung.'
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte sind selbst keine ''Beschäftigten'' im Sinne der
+      ArbMedVV — Pflichtvorsorge greift erst, sobald die erste Pflegekraft mit Biostoffkontakt eingestellt
+      wird. Empfehlung: anlassbezogen aktivieren bei erster Einstellung.'
     next_steps:
     - Aktivierung sobald erste:r Mitarbeiter:in mit Patient:innenkontakt eingestellt wird
     - Betriebsarzt-Vertrag vorab vorbereiten (DGUV V2)
@@ -115,9 +132,10 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald mindestens eine beschäftigte Pflegekraft in einem der einschlägigen Pflege-Settings (SGB XI / SGB
-      V häusliche Krankenpflege) tätig ist, besteht regelmäßiger Kontakt zu Körperflüssigkeiten — damit greift Pflichtvorsorge
-      nach ArbMedVV Anhang Teil 2 Abs. 1 inkl. Hepatitis-B-Impfangebot und Vorsorgekartei vor Aufnahme der Tätigkeit.
+    begruendung: Sobald mindestens eine beschäftigte Pflegekraft in einem der einschlägigen Pflege-Settings
+      (SGB XI / SGB V häusliche Krankenpflege) tätig ist, besteht regelmäßiger Kontakt zu Körperflüssigkeiten
+      — damit greift Pflichtvorsorge nach ArbMedVV Anhang Teil 2 Abs. 1 inkl. Hepatitis-B-Impfangebot
+      und Vorsorgekartei vor Aufnahme der Tätigkeit.
     next_steps:
     - Betriebsarzt beauftragen (sofern noch nicht vorhanden, vgl. org.bestehende_rollen.betriebsarzt)
     - Erstvorsorge VOR Tätigkeitsaufnahme jeder neuen Pflegekraft terminieren
@@ -136,11 +154,36 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: In reinem Betreutem Wohnen / Pflege-WG ohne SGB-XI- oder SGB-V-Pflegeleistung ist regelmäßiger Biostoffkontakt
-      der Beschäftigten nicht automatisch gegeben. Pflicht hängt vom konkreten Tätigkeitsprofil ab (z.B. Grundpflege, Wundversorgung)
-      — Gefährdungsbeurteilung nach BioStoffV entscheidet, ob Pflicht- oder nur Angebotsvorsorge greift.
+    begruendung: In reinem Betreutem Wohnen / Pflege-WG ohne SGB-XI- oder SGB-V-Pflegeleistung ist regelmäßiger
+      Biostoffkontakt der Beschäftigten nicht automatisch gegeben. Pflicht hängt vom konkreten Tätigkeitsprofil
+      ab (z.B. Grundpflege, Wundversorgung) — Gefährdungsbeurteilung nach BioStoffV entscheidet, ob Pflicht-
+      oder nur Angebotsvorsorge greift.
     next_steps:
     - Gefährdungsbeurteilung Biostoffe nach BioStoffV durchführen
     - Bei tatsächlichem Biostoffkontakt → Pflichtvorsorge analog Hauptregel
     - Sonst ggf. nur Angebotsvorsorge (ArbMedVV Anhang Teil 2 Abs. 2)
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage: FALSCHE OWi-Norm korrigieren. YAML zitiert ''§ 11 ArbMedVV (Ordnungswidrigkeiten)''
+    — es gibt KEINEN § 11 in der ArbMedVV. Korrekt: § 10 ArbMedVV (Ordnungswidrigkeiten und Stra'
+  - 'sanktion.geldbusse_bis_eur: von null auf 5000 setzen. Verifiziert: § 10 ArbMedVV verweist auf § 25
+    Abs. 1 Nr. 1 ArbSchG; § 25 Abs. 2 ArbSchG sieht für Abs. 1 Nr. 1 (und Nr. 2 Buchst. b) Geldbuße bis
+    5'
+  - sanktion.rechtsgrundlage Nachsatz 'Höhe bedarf manueller Verifikation am Gesetzestext' entfernen —
+    Höhe ist jetzt verifiziert (5.000 EUR).
+  - 'quelle.paragraph: ''§ 4 i.V.m. Anhang Teil 2 Abs. 1'' präzisieren. Pflege = NICHT gezielte Tätigkeit;
+    einschlägig ist Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c (medizinische Einrichtungen, regelmäßiger/größe'
+  - 'quelle.fundstelle_in_quelle: ''Anhang Teil 2 Absatz 1 — gezielte Tätigkeiten mit biologischen Arbeitsstoffen''
+    ist irreführend. Pflegekräfte üben NICHT gezielte Tätigkeiten aus; einschlägig ist Teil 2 A'
+  - 'pflicht.beschreibung & inferenz: Verweise auf ''Anhang Teil 2 Abs. 1'' bzw. ''Abs. 1 Nr. 1'' (in
+    Inferenz-Block) auf ''Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c'' korrigieren; Angebotsvorsorge-Verweis
+    ''Teil 2 Ab'

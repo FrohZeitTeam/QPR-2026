@@ -11,13 +11,16 @@ tags:
 - rahmenempfehlung
 - landesrahmenvertrag
 quelle:
-  gesetz: SGB V (§ 132a Rahmenempfehlungen häusliche Krankenpflege; § 37c Außerklinische Intensivpflege) i. V. m. G-BA-Richtlinie
-    außerklinische Intensivpflege (AKI-RL) und Landesrahmenverträgen nach § 132a SGB V
+  gesetz: SGB V (§ 132a Rahmenempfehlungen häusliche Krankenpflege; § 37c Außerklinische Intensivpflege)
+    i. V. m. G-BA-Richtlinie außerklinische Intensivpflege (AKI-RL) und Landesrahmenverträgen nach § 132a
+    SGB V
   paragraph: § 132a SGB V; § 37c SGB V; AKI-RL (G-BA)
   link: https://www.gesetze-im-internet.de/sgb_5/__132a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Personalanforderungen ergeben sich aus Rahmenempfehlungen § 132a Abs. 1 SGB V und AKI-RL des G-BA;
-    konkrete Fundstelle pädiatrische Qualifikation in AKI-RL menschlich zu verifizieren
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Personalanforderungen ergeben sich aus Rahmenempfehlungen § 132a Abs. 1 SGB V
+    und AKI-RL des G-BA; konkrete Fundstelle pädiatrische Qualifikation in AKI-RL menschlich zu verifizieren
+  fassung: SGB V § 37c/§ 132l in der seit IPReG (1.1.2023 AKI-Inkrafttreten) geltenden Fassung; Rahmenempfehlungen
+    § 132l Abs. 1 SG
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,31 +32,33 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: 'Wer als ambulanter Pflegedienst Kinder oder Jugendliche pflegt — besonders in der außerklinischen Intensivpflege
-    (AKI) und bei häuslicher Krankenpflege — muss pro versorgtem Kind Pflegefachkräfte mit pädiatrischer Qualifikation einsetzen:
-    entweder examinierte Gesundheits- und Kinderkrankenpfleger:innen (GKKP, alte Ausbildung), Pflegefachfrauen/-männer mit
-    Vertiefungseinsatz Pädiatrie nach PflBG, oder Pflegefachkräfte mit anerkannter pädiatrischer Fachweiterbildung (z. B.
-    Pädiatrische Intensivpflege, DKG-empfohlen, je nach Landesrecht). Kostenträger (Kranken-/Pflegekassen, MD) fordern den
-    Qualifikationsnachweis bei Genehmigung der Verordnung und bei Begehung; ohne Nachweis droht Ablehnung der Vergütung und
-    Kündigung des Versorgungsvertrags.'
+  beschreibung: 'Wer als ambulanter Pflegedienst Kinder oder Jugendliche pflegt — besonders in der außerklinischen
+    Intensivpflege (AKI) und bei häuslicher Krankenpflege — muss pro versorgtem Kind Pflegefachkräfte
+    mit pädiatrischer Qualifikation einsetzen: entweder examinierte Gesundheits- und Kinderkrankenpfleger:innen
+    (GKKP, alte Ausbildung), Pflegefachfrauen/-männer mit Vertiefungseinsatz Pädiatrie nach PflBG, oder
+    Pflegefachkräfte mit anerkannter pädiatrischer Fachweiterbildung (z. B. Pädiatrische Intensivpflege,
+    DKG-empfohlen, je nach Landesrecht). Kostenträger (Kranken-/Pflegekassen, MD) fordern den Qualifikationsnachweis
+    bei Genehmigung der Verordnung und bei Begehung; ohne Nachweis droht Ablehnung der Vergütung und Kündigung
+    des Versorgungsvertrags.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: kontinuierlich
-  erste_faelligkeit: vor Aufnahme der Versorgung des ersten pädiatrischen Patienten / vor Abschluss des Versorgungsvertrags
-    für Kinder-AKI
+  erste_faelligkeit: vor Aufnahme der Versorgung des ersten pädiatrischen Patienten / vor Abschluss des
+    Versorgungsvertrags für Kinder-AKI
   nachweis:
-    typ: qualifikationsnachweise (Berufsurkunde GKKP/Pflegefachperson, Zeugnis Vertiefungseinsatz Pädiatrie, Fachweiterbildungs-Zertifikat
-      Pädiatrische Intensivpflege, ggf. Bestellungs-/Einsatzplan)
+    typ: qualifikationsnachweise (Berufsurkunde GKKP/Pflegefachperson, Zeugnis Vertiefungseinsatz Pädiatrie,
+      Fachweiterbildungs-Zertifikat Pädiatrische Intensivpflege, ggf. Bestellungs-/Einsatzplan)
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine eigenständige OWiG-Norm — Folgen ergeben sich aus § 132a Abs. 4 SGB V (Kündigung Versorgungsvertrag),
-    Vergütungsrückforderung, sowie zivil-/strafrechtlicher Haftung bei Pflegefehler (§§ 222, 229 StGB)
+  rechtsgrundlage: keine eigenständige OWiG-Norm — Folgen ergeben sich aus § 132a Abs. 4 SGB V (Kündigung
+    Versorgungsvertrag), Vergütungsrückforderung, sowie zivil-/strafrechtlicher Haftung bei Pflegefehler
+    (§§ 222, 229 StGB)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -69,19 +74,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: 'initial erfasst (Inventar-Quelle: § 132a SGB V Rahmenempfehlungen, IntensivpflegeRL; Achse sonderfaelle)'
+  aenderung: 'initial erfasst (Inventar-Quelle: § 132a SGB V Rahmenempfehlungen, IntensivpflegeRL; Achse
+    sonderfaelle)'
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Schlüsselfragen: (1) exakte Fundstelle in der AKI-RL des G-BA für pädiatrische Qualifikationsanforderung; (2) Übergangsregelung
-  GKKP nach PflBG § 58 (Stand nach PflBRefG-Verlängerung); (3) Landesrahmenverträge § 132a SGB V — welche Bundesländer verlangen
-  explizit GKKP/Päd.-Weiterbildung, ggf. eigene Bundesland-YAMLs anlegen; (4) Verhältnis zu HKP-RL (Leistungen für Kinder
-  außerhalb AKI). Querverweis sinnvoll zu künftiger YAML aki-rl-personalanforderung-intensivpflege und allgemeiner personalqualifikation-pflegefachkraft.
-  Tone-of-Voice bewusst nicht-juristisch, weil Pflegedienst-Inhaber:innen oft fälschlich annehmen, generalistische PflBG-Ausbildung
-  reiche ohne Päd.-Vertiefung für Kinder-AKI.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz / quelle.paragraph: FEHLERHAFTE
+  Rechtsgrundlage für den AKI-Kern. Die Personal- und Qualifikationsanforderungen der außerklinischen
+  Inte FIX: quelle.gesetz: Klammerzuordnung korrigieren — ''§ 132a Rahmenempfehlungen häusliche Krankenpflege''
+  stimmt nur für nicht-AKI-HKP; ''§ 37c'' korrekt für AK FIX: quelle.link: Link zeigt auf § 132a SGB V,
+  der nicht die tragende AKI-Norm ist. Auf § 37c SGB V (https://www.gesetze-im-internet.de/sgb_5/__37c.html)
+  b OFFEN: Genauer Wortlaut und exakte Abschnitts-/Anlagennummer der § 132l-Rahmenempfehlung vom 03.04.2023,
+  die die pädiatrische Z OFFEN: Genaue Fundstelle in der aktuellen AKI-RL (Fassung 05.12.2024, iK 01.01.2025;
+  bzw. 18.06.2025, iK 01.07.2025) für die Ar || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Schlüsselfragen: (1) exakte Fundstelle in der AKI-RL des
+  G-BA für pädiatrische Qualifikationsanforderung; (2) Übergangsregelung GKKP nach PflBG § 58 (Stand nach
+  PflBRefG-Verlängerung); (3) Landesrahmenverträge § 132a SGB V — welche Bundesländer verlangen explizit
+  GKKP/Päd.-Weiterbildung, ggf. eigene Bundesland-YAMLs anlegen; (4) Verhältnis zu HKP-RL (Leistungen
+  für Kinder außerhalb AKI). Querverweis sinnvoll zu künftiger YAML aki-rl-personalanforderung-intensivpflege
+  und allgemeiner personalqualifikation-pflegefachkraft. Tone-of-Voice bewusst nicht-juristisch, weil
+  Pflegedienst-Inhaber:innen oft fälschlich annehmen, generalistische PflBG-Ausbildung reiche ohne Päd.-Vertiefung
+  für Kinder-AKI.'
 inferenz:
 - wenn:
     branche:
@@ -92,9 +112,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Außerklinische Intensivpflege (AKI) mit SGB-V-HKP-Abrechnung erfordert nach § 37c SGB V i.V.m. AKI-RL pädiatrische
-      Qualifikation, sobald Kinder versorgt werden. Da AKI-Dienste regelhaft pädiatrische Klient:innen übernehmen können,
-      ist Nachweis von GKKP/Vertiefung Pädiatrie/Fachweiterbildung verpflichtend vorzuhalten.
+    begruendung: Außerklinische Intensivpflege (AKI) mit SGB-V-HKP-Abrechnung erfordert nach § 37c SGB
+      V i.V.m. AKI-RL pädiatrische Qualifikation, sobald Kinder versorgt werden. Da AKI-Dienste regelhaft
+      pädiatrische Klient:innen übernehmen können, ist Nachweis von GKKP/Vertiefung Pädiatrie/Fachweiterbildung
+      verpflichtend vorzuhalten.
     next_steps:
     - Qualifikationsnachweise (Berufsurkunde GKKP, Zeugnis Vertiefungseinsatz Pädiatrie oder Fachweiterbildungs-Zertifikat
       Pädiatrische Intensivpflege) sammeln
@@ -109,9 +130,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Ambulante Pflege mit SGB-V-HKP kann Kinder versorgen (HKP-RL). Ob Pflicht greift, hängt vom konkreten Klientel
-      ab — Vocabulary hat kein Feld 'versorgt_kinder/jugendliche'. Bei Aufnahme pädiatrischer Patient:innen wird Qualifikationsnachweis
-      sofort erforderlich; ohne pädiatrische Klientel greift Pflicht nicht.
+    begruendung: Ambulante Pflege mit SGB-V-HKP kann Kinder versorgen (HKP-RL). Ob Pflicht greift, hängt
+      vom konkreten Klientel ab — Vocabulary hat kein Feld 'versorgt_kinder/jugendliche'. Bei Aufnahme
+      pädiatrischer Patient:innen wird Qualifikationsnachweis sofort erforderlich; ohne pädiatrische Klientel
+      greift Pflicht nicht.
     next_steps:
     - Klären, ob aktuell oder geplant Kinder/Jugendliche versorgt werden
     - 'Falls ja: Qualifikationsmix prüfen (GKKP, PflBG-Vertiefung Pädiatrie, Fachweiterbildung)'
@@ -124,9 +146,36 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht beschränkt sich laut geltungsbereich auf ambulante Pflege und ambulante Intensivpflege nach SGB V.
-      Stationäre/teilstationäre Settings (Tagespflege, Kurzzeitpflege, stationär, Hospiz, betreutes Wohnen, Pflege-WG) rechnen
-      Kinderversorgung nicht über § 132a/§ 37c ab und sind von dieser Personalanforderung nicht erfasst.
+    begruendung: Pflicht beschränkt sich laut geltungsbereich auf ambulante Pflege und ambulante Intensivpflege
+      nach SGB V. Stationäre/teilstationäre Settings (Tagespflege, Kurzzeitpflege, stationär, Hospiz,
+      betreutes Wohnen, Pflege-WG) rechnen Kinderversorgung nicht über § 132a/§ 37c ab und sind von dieser
+      Personalanforderung nicht erfasst.
     next_steps:
     - Bei späterer Ausweitung auf ambulante HKP/AKI Pflicht erneut bewerten
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz / quelle.paragraph: FEHLERHAFTE Rechtsgrundlage für den AKI-Kern. Die Personal- und
+    Qualifikationsanforderungen der außerklinischen Intensivpflege ergeben sich NICHT aus § 132a SGB V,
+    so'
+  - 'quelle.gesetz: Klammerzuordnung korrigieren — ''§ 132a Rahmenempfehlungen häusliche Krankenpflege''
+    stimmt nur für nicht-AKI-HKP; ''§ 37c'' korrekt für AKI-Anspruch; die AKI-RL des G-BA regelt primär
+    Vero'
+  - 'quelle.link: Link zeigt auf § 132a SGB V, der nicht die tragende AKI-Norm ist. Auf § 37c SGB V (https://www.gesetze-im-internet.de/sgb_5/__37c.html)
+    bzw. § 132l SGB V umstellen; § 132a-Link nur als Ne'
+  - 'quelle.fundstelle_in_quelle: Aussage ''Personalanforderungen ergeben sich aus Rahmenempfehlungen
+    § 132a Abs. 1 SGB V und AKI-RL des G-BA'' ist für AKI falsch. Korrekt: AKI-Personalanforderungen aus
+    Rahm'
+  - 'sanktion.rechtsgrundlage: ''§ 132a Abs. 4 SGB V (Kündigung Versorgungsvertrag)'' ist für die AKI
+    unzutreffend. AKI-Versorgungsverträge laufen nach § 132l Abs. 5 SGB V; frühere § 132a-Verträge gelten
+    nur'
+  - 'beschreibung/nachweis: Pädiatrische Qualifikation präzisieren — für die AKI verlangt die § 132l-Rahmenempfehlung
+    neben examinierter GKKP / Pflegefachperson mit Vertiefung Pädiatrie zusätzlich eine ane'

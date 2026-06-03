@@ -1,0 +1,89 @@
+id: vf-verantwortliche-fachkraft-75-sh
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Schleswig-Holstein
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: Rahmenvertrag über die ambulante pflegerische Versorgung gemäß § 75 Abs. 1 SGB XI für das Land
+    Schleswig-Holstein (Abschnitt IV "Maßstäbe und Grundsätze für eine ... personelle Ausstattung", insb.
+    § 22 Verantwortliche Pflegefachkraft, § 23 Stellvertretende verantwortliche Pflegefachkraft, § 24
+    Mindestpersonal)
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.vdek.com/LVen/SHS/Vertragspartner/download-center/Pflege/_jcr_content/par/download/file.res/Rahmenvertrag.pdf
+  abgerufen: '2026-06-03'
+  fassung: 'Fassung in Kraft getreten am 01.09.2019 (§ 39 Abs. 1: "Der Vertrag tritt am 01.09.2019 in
+    Kraft."); dynamischer Rahmenve'
+  fundstelle_in_quelle: § 22 Abs. 1-4 (Verantwortliche Pflegefachkraft), § 23 Abs. 1-2 (Stellvertretende
+    verantwortliche Pflegefachkraft), § 24 Abs. 1-3 (Mindestpersonal), § 21 Abs. 1-4 (Sicherstellung der
+    Leistungen, Qualif
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - SH
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Schleswig-Holstein nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja. VF muss in Vollzeit
+    beschäftigt sein (§ 22 Abs. 1). § 22 Abs. 4 verlangt bei Aufteilung ''höchstens zwei sozialversicherungspflichtige
+    Teilzeitkräfte''. Für die Stellvertretung ausdrücklich (§ 23 Abs. 2): ''Sie ist hauptberuflich im
+    Rahmen eines sozialversicherungspflichtigen Beschäftigungsverhältnisses für den Pflegedienst tätig.''
+    Mindestpersonal (§ 24 Abs. 1): ''sozialversicherungspflichtig beschäftigte'' Kraft in Vollzeit. |
+    Mindestumfang: Keine absolute Wochenstundenzahl genannt; gefordert ist ''in Vollzeit beschäftigt''
+    (§ 22 Abs. 1). Konkreter Stundenwert (z.B. 38,5/39/40 Std./Woche) ist im Rahmenvertrag nicht definiert.
+    | Stellensplitting: Ja, begrenzt zulässig. VF: § 22 Abs. 4 - die Vollzeit-Voraussetzung kann im Einvernehmen
+    mit der Pflegekasse/dem Pflegekassenverband durch Beschäftigung von höchstens zwei sozialversicherungspflichtigen
+    Teilzeitkräften erfüllt werden; der 460-Stunden-Nachweis ist in diesem Fall für beide Leitungskräfte
+    vorzulegen. Stellvertretung: § 23 Abs. 2 - ''Ein Stellensplitting von maximal zwei Pflegefachkräften
+    ist möglich.'' Mindestpersonal: § 24 Abs. 1 - ''Ein Stellensplitting von maximal zwei geeigneten Kräften
+    ist möglich.'' Quote: jeweils maximal zwei Personen. | Inhaber als VF: Ja, mit Vollzeit-Bedingung.
+    § 24 Abs. 3: ''Die Voraussetzung der sozialversicherungspflichtigen Beschäftigung '
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Schleswig-Holstein
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'Minor (open_question only, not a VF-claim): Die als veraltet markierte biva.de-Quelle (https://www.biva.de/dokumente/gesetze/Landesrahmenvertrag_AP_SH.pdf)
+    ist NICHT ''Stand 2016'', sondern die Fassung von 1995 (''Der Vertrag tritt am 01.08.1995 in Kraft'',
+    verifiziert aus dem extrahierten PDF-Text). Sie hat eine voellig andere Paragraphenstruktur (dort
+    ist § 22 = ''Pruefung durch den MDK'', kein § 22 ''Verantwortliche Pflegefachkraft'', kein 460-Stunden-Erfordernis).
+    Die Warnung ''nicht mehr verwenden'' bleibt korrekt, das Jahr ist nur falsch beziffert.'
+  - Der im 'link'-Feld genannte vdek.com-Primaerlink (https://www.vdek.com/.../Rahmenvertrag.pdf) loest
+    auf ein echtes 7-MB-Bild-PDF auf (erstellt 2019-11-05, Lexmark-Scan, keine Textebene) - bestaetigt
+    die vierte open_question; per WebFetch nicht OCR-lesbar. Der zitierte Wortlaut wurde daher (wie in
+    der Recherche angegeben) aus der textbasierten, signatar- und datumsgleichen Fassung von dbfk-unternehmer.de
+    verifiziert; dort stimmt jeder VF-Wortlaut woertlich ueberein.
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Der konkrete Wochenstundenwert,
+  der als ''Vollzeit'' i.S.v. § 22 Abs. 1 gilt, ist im Rahmenvertrag nicht beziffert (kein expliziter
+  Std./Woche-Wert). | OFFEN: § 23 (Stellvertretung) verweist ausdrücklich nur auf § 22 Abs. 1 (Berufserlaubnis),
+  nicht auf Abs. 3 (460h-Leitungsweiterbildung); ob die Stellvertretung dieselbe Leitungsweiterbildung
+  benötigt, ist i | OFFEN: Die Detailregelung verweist über § 21 Abs. 1/3 auf die bundesweiten ''Maßstäbe
+  und Grundsätze ... nach § 113 SGB XI'' (ambulant) für die fachliche Qualifikation des übrigen Personals;
+  diese ergänzenden '

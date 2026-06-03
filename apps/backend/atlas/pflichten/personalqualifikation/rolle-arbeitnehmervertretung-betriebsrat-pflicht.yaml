@@ -11,9 +11,11 @@ quelle:
   gesetz: Betriebsverfassungsgesetz (BetrVG)
   paragraph: § 1, § 17
   link: https://www.gesetze-im-internet.de/betrvg/__1.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 1 Abs. 1 BetrVG (Schwellwert 5 ständige wahlberechtigte AN), § 17 BetrVG (Wahl in betriebsratslosen
-    Betrieben)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 1 Abs. 1 BetrVG (Schwellwert 5 ständige wahlberechtigte AN), § 17 BetrVG (Wahl
+    in betriebsratslosen Betrieben)
+  fassung: BetrVG i.d.F. ab Betriebsrätemodernisierungsgesetz (2021); §§ 1, 17, 118, 119, 121 unverändert;
+    gesetze-im-internet.de (
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,17 +32,18 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: 'Sobald ein Pflegedienst in der Regel mindestens fünf ständige wahlberechtigte Arbeitnehmer beschäftigt (davon
-    drei wählbar), haben die Beschäftigten das Recht, einen Betriebsrat zu wählen. Der Arbeitgeber muss die Wahl dulden und
-    ermöglichen: er darf die Bildung eines Wahlvorstands nicht behindern, muss die Wahlkosten tragen, freigestellte Zeiten
-    gewähren und auf Anforderung Informationen (z.B. Wählerliste) bereitstellen. Eine aktive Initiative oder Bestellung durch
-    den Arbeitgeber ist NICHT vorgeschrieben — die Initiative liegt bei den Arbeitnehmern oder einer im Betrieb vertretenen
+  beschreibung: 'Sobald ein Pflegedienst in der Regel mindestens fünf ständige wahlberechtigte Arbeitnehmer
+    beschäftigt (davon drei wählbar), haben die Beschäftigten das Recht, einen Betriebsrat zu wählen.
+    Der Arbeitgeber muss die Wahl dulden und ermöglichen: er darf die Bildung eines Wahlvorstands nicht
+    behindern, muss die Wahlkosten tragen, freigestellte Zeiten gewähren und auf Anforderung Informationen
+    (z.B. Wählerliste) bereitstellen. Eine aktive Initiative oder Bestellung durch den Arbeitgeber ist
+    NICHT vorgeschrieben — die Initiative liegt bei den Arbeitnehmern oder einer im Betrieb vertretenen
     Gewerkschaft.'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: sobald der Betrieb in der Regel mindestens 5 ständige wahlberechtigte Arbeitnehmer beschäftigt und Arbeitnehmer
-    oder eine Gewerkschaft die Wahl betreiben
+  erste_faelligkeit: sobald der Betrieb in der Regel mindestens 5 ständige wahlberechtigte Arbeitnehmer
+    beschäftigt und Arbeitnehmer oder eine Gewerkschaft die Wahl betreiben
   nachweis:
     typ: wahlunterlagen-bei-erfolgter-wahl / interner-vermerk-zur-betriebsgroesse
     format: pdf
@@ -49,35 +52,50 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: 1
-  rechtsgrundlage: § 119 BetrVG (Strafbarkeit der Wahlbehinderung), § 121 BetrVG (Bußgeldvorschrift) — Bußgeldhöhe manuell
-    zu verifizieren
+  rechtsgrundlage: § 119 BetrVG (Strafbarkeit der Wahlbehinderung), § 121 BetrVG (Bußgeldvorschrift) —
+    Bußgeldhöhe manuell zu verifizieren
   weitere_folgen: []
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Wichtige Klarstellung: BetrVG begründet KEINE Errichtungs- oder Bestellungspflicht des Arbeitgebers — Betriebsratswahl ist
-  arbeitnehmerinitiiert (§ 17 Abs. 3 BetrVG). Die hier modellierte Pflicht ist eine Duldungs-/Ermöglichungs-/Nichtbehinderungs-Pflicht.
-  Behinderung der Wahl ist nach § 119 BetrVG Straftat (Freiheitsstrafe bis 1 Jahr oder Geldstrafe), Bußgeldrahmen nach § 121
-  BetrVG (typischerweise bis 10.000 EUR genannt, aber wortlautlich zu verifizieren — daher hier null). Kirchliche Träger (Caritas/Diakonie)
-  sind nach § 118 Abs. 2 BetrVG ausgenommen — eigene MAVO/MVG-Regelungen, im Geltungsbereich nicht explizit ausgeschlossen,
-  da hier nicht klar abgrenzbar. Für QM-Atlas eher Hinweis-Charakter: QMB/Inhaber soll bei Erreichen des Schwellwerts wissen,
-  dass eine Wahl möglich ist und nicht behindert werden darf.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle / pflicht.beschreibung:
+  Schwellwert in § 1 BetrVG ist Abs. 1 SATZ 1 (nicht nur ''Abs. 1''): ''In Betrieben mit in der Regel
+  m FIX: quelle.fundstelle_in_quelle: Amtliche Überschrift § 1 BetrVG ist ''Errichtung von Betriebsräten''
+  (im YAML nicht genannt) — ergänzen. FIX: quelle.fundstelle_in_quelle: Amtliche Überschrift § 17 BetrVG
+  lautet exakt ''Bestellung des Wahlvorstands in Betrieben ohne Betriebsrat'' — die YAML-Par OFFEN: Atlas-Schema
+  kennt keine eigene ''art''-Kategorie für Duldungs-/Nichtbehinderungspflichten; aktuell als ''dokumentation''
+  mo OFFEN: sanktion-Modellierung: Schema unterscheidet OWi (geldbusse) vs. Straftat (freiheitsstrafe)
+  nicht sauber für Fälle, in de || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
+  verifizieren vor Atlas-Reife review. Wichtige Klarstellung: BetrVG begründet KEINE Errichtungs- oder
+  Bestellungspflicht des Arbeitgebers — Betriebsratswahl ist arbeitnehmerinitiiert (§ 17 Abs. 3 BetrVG).
+  Die hier modellierte Pflicht ist eine Duldungs-/Ermöglichungs-/Nichtbehinderungs-Pflicht. Behinderung
+  der Wahl ist nach § 119 BetrVG Straftat (Freiheitsstrafe bis 1 Jahr oder Geldstrafe), Bußgeldrahmen
+  nach § 121 BetrVG (typischerweise bis 10.000 EUR genannt, aber wortlautlich zu verifizieren — daher
+  hier null). Kirchliche Träger (Caritas/Diakonie) sind nach § 118 Abs. 2 BetrVG ausgenommen — eigene
+  MAVO/MVG-Regelungen, im Geltungsbereich nicht explizit ausgeschlossen, da hier nicht klar abgrenzbar.
+  Für QM-Atlas eher Hinweis-Charakter: QMB/Inhaber soll bei Erreichen des Schwellwerts wissen, dass eine
+  Wahl möglich ist und nicht behindert werden darf.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Solo-Selbstständige ohne Arbeitnehmer fallen nicht unter das BetrVG — § 1 BetrVG setzt mindestens 5 staendige
-      wahlberechtigte Arbeitnehmer voraus. Ohne Beschaeftigte existiert kein Betrieb im Sinne des BetrVG.
+    begruendung: Solo-Selbstständige ohne Arbeitnehmer fallen nicht unter das BetrVG — § 1 BetrVG setzt
+      mindestens 5 staendige wahlberechtigte Arbeitnehmer voraus. Ohne Beschaeftigte existiert kein Betrieb
+      im Sinne des BetrVG.
     review_in_monaten: 12
     next_steps:
     - Bei Einstellung der ersten Beschaeftigten Pflicht erneut pruefen
@@ -86,8 +104,9 @@ inferenz:
       lte: 4
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Schwellwert § 1 Abs. 1 BetrVG (5 staendige wahlberechtigte Arbeitnehmer, davon 3 waehlbar) nicht erreicht.
-      Solange weniger als 5 AN beschaeftigt sind, besteht keine Duldungs-/Ermoeglichungspflicht fuer eine Betriebsratswahl.
+    begruendung: Schwellwert § 1 Abs. 1 BetrVG (5 staendige wahlberechtigte Arbeitnehmer, davon 3 waehlbar)
+      nicht erreicht. Solange weniger als 5 AN beschaeftigt sind, besteht keine Duldungs-/Ermoeglichungspflicht
+      fuer eine Betriebsratswahl.
     review_in_monaten: 12
     next_steps:
     - Bei Wachstum auf 5+ Beschaeftigte Pflicht reaktivieren
@@ -97,11 +116,36 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: Schwellwert nach § 1 BetrVG erreicht (>= 5 AN). Pflicht ist jedoch eine reine Duldungs-/Nichtbehinderungspflicht
-      — wird erst aktiv, wenn Arbeitnehmer oder eine Gewerkschaft die Wahl betreiben (§ 17 Abs. 3 BetrVG). Keine Initiativpflicht
-      des Arbeitgebers. Inhaber sollte aber informiert sein, dass bei Anlass Wahlvorstand zu dulden, Wahlkosten zu tragen
-      und Wahlbehinderung nach § 119 BetrVG strafbar ist.
+      — wird erst aktiv, wenn Arbeitnehmer oder eine Gewerkschaft die Wahl betreiben (§ 17 Abs. 3 BetrVG).
+      Keine Initiativpflicht des Arbeitgebers. Inhaber sollte aber informiert sein, dass bei Anlass Wahlvorstand
+      zu dulden, Wahlkosten zu tragen und Wahlbehinderung nach § 119 BetrVG strafbar ist.
     review_in_monaten: 12
     next_steps:
     - Inhaber/PDL ueber Duldungspflicht und § 119 BetrVG (Strafbarkeit der Wahlbehinderung) informieren
-    - 'Bei Initiative durch AN/Gewerkschaft: Wahlvorstand-Bildung dulden, Waehlerliste bereitstellen, Wahlkosten tragen'
+    - 'Bei Initiative durch AN/Gewerkschaft: Wahlvorstand-Bildung dulden, Waehlerliste bereitstellen,
+      Wahlkosten tragen'
     - Pruefen ob kirchlicher Traeger (Caritas/Diakonie) — dann § 118 Abs. 2 BetrVG, eigene MAVO/MVG-Regelungen
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.fundstelle_in_quelle / pflicht.beschreibung: Schwellwert in § 1 BetrVG ist Abs. 1 SATZ 1 (nicht
+    nur ''Abs. 1''): ''In Betrieben mit in der Regel mindestens fünf ständigen wahlberechtigten Arbeitne'
+  - 'quelle.fundstelle_in_quelle: Amtliche Überschrift § 1 BetrVG ist ''Errichtung von Betriebsräten''
+    (im YAML nicht genannt) — ergänzen.'
+  - 'quelle.fundstelle_in_quelle: Amtliche Überschrift § 17 BetrVG lautet exakt ''Bestellung des Wahlvorstands
+    in Betrieben ohne Betriebsrat'' — die YAML-Paraphrase ''(Wahl in betriebsratslosen Betrieben)'' is'
+  - 'sanktion.rechtsgrundlage: § 121 BetrVG (''Bußgeldvorschriften'') ist für die modellierte Pflicht
+    (Wahlbehinderung/Duldungspflicht) NICHT einschlägig. § 121 sanktioniert ausschließlich die Verletzung
+    von'
+  - 'sanktion.ordnungswidrigkeit: Auf ''false'' setzen bzw. präzisieren — die einschlägige Sanktion für
+    Wahlbehinderung ist eine STRAFTAT (§ 119, Freiheitsstrafe bis 1 Jahr oder Geldstrafe), keine Ordnungswi'
+  - 'sanktion.geldbusse_bis_eur: Sofern § 121 überhaupt referenziert bleibt, ist der Bußgeldrahmen jetzt
+    verifiziert: bis 10.000 EUR (§ 121 Abs. 2 BetrVG). recherche_notiz-Vorbehalt (''typischerweise bis
+    10'

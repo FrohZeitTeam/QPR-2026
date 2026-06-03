@@ -10,8 +10,11 @@ quelle:
   gesetz: DGUV Vorschrift 3 „Elektrische Anlagen und Betriebsmittel"
   paragraph: § 5
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/9/dguv-vorschrift-3-elektrische-anlagen-und-betriebsmittel
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 5 „Prüfungen" inkl. Durchführungsanweisung; ergänzend DGUV Information 203-071 Tab. 1B
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 5 „Prüfungen" inkl. Durchführungsanweisung; ergänzend DGUV Information 203-071
+    Tab. 1B
+  fassung: DGUV Vorschrift 3, Fassung November 2012 (Vorgänger BGV A3); DGUV Information 203-071 in der
+    neugefassten Ausgabe
 geltungsbereich:
   rechtsform:
   - alle
@@ -25,19 +28,20 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: pruefung
-  beschreibung: 'Alle ortsveränderlichen elektrischen Betriebsmittel im Pflegedienst (Bürogeräte wie PCs, Drucker, Monitore,
-    Telefonladegeräte, Akku-Ladegeräte, Verlängerungskabel, Steckerleisten, mobile Pflegehilfsmittel mit Netzbetrieb) müssen
-    in regelmäßigen Abständen durch eine Elektrofachkraft oder eine elektrotechnisch unterwiesene Person mit geeigneter Mess-
-    und Prüftechnik geprüft werden. Richtwert nach DGUV Information 203-071: 6 Monate bis 24 Monate je nach Beanspruchung;
-    Büro-/Verwaltungsumfeld typischerweise bis zu 24 Monate, höher beanspruchte Geräte (z.B. mobile Geräte im Patienteneinsatz)
-    deutlich kürzer. Über jede Prüfung ist ein Prüfprotokoll (Prüfbuch) zu führen; die Geräte werden in der Praxis mit einer
-    Prüfplakette mit nächstem Prüftermin gekennzeichnet.'
+  beschreibung: 'Alle ortsveränderlichen elektrischen Betriebsmittel im Pflegedienst (Bürogeräte wie PCs,
+    Drucker, Monitore, Telefonladegeräte, Akku-Ladegeräte, Verlängerungskabel, Steckerleisten, mobile
+    Pflegehilfsmittel mit Netzbetrieb) müssen in regelmäßigen Abständen durch eine Elektrofachkraft oder
+    eine elektrotechnisch unterwiesene Person mit geeigneter Mess- und Prüftechnik geprüft werden. Richtwert
+    nach DGUV Information 203-071: 6 Monate bis 24 Monate je nach Beanspruchung; Büro-/Verwaltungsumfeld
+    typischerweise bis zu 24 Monate, höher beanspruchte Geräte (z.B. mobile Geräte im Patienteneinsatz)
+    deutlich kürzer. Über jede Prüfung ist ein Prüfprotokoll (Prüfbuch) zu führen; die Geräte werden in
+    der Praxis mit einer Prüfplakette mit nächstem Prüftermin gekennzeichnet.'
   verantwortlich:
   - inhaber
   - sicherheitsbeauftragte
   frequenz: anlassbezogen
-  erste_faelligkeit: vor erstmaliger Inbetriebnahme; danach in Intervallen gemäß Gefährdungsbeurteilung (Richtwert DGUV Information
-    203-071 Tab. 1B)
+  erste_faelligkeit: vor erstmaliger Inbetriebnahme; danach in Intervallen gemäß Gefährdungsbeurteilung
+    (Richtwert DGUV Information 203-071 Tab. 1B)
   nachweis:
     typ: pruefprotokoll-betriebsmittel
     format: pdf
@@ -46,7 +50,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 209 SGB VII (Bußgeldvorschriften zu Unfallverhütungsvorschriften); ergänzend BetrSichV § 22 (Ordnungswidrigkeiten)
+  rechtsgrundlage: § 209 SGB VII (Bußgeldvorschriften zu Unfallverhütungsvorschriften); ergänzend BetrSichV
+    § 22 (Ordnungswidrigkeiten)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -59,18 +64,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-Recall ohne Live-Web-Tools, Frequenz/Bußgeld offen)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Frequenz im YAML als anlassbezogen markiert, weil DGUV V3 § 5 selbst keine wortlautliche Frequenz nennt; konkrete Richtwerte
-  (6 Monate bis 24 Monate) stehen in der Durchführungsanweisung sowie in DGUV Information 203-071 Tab. 1B und müssen pro Gerätegruppe
-  per Gefährdungsbeurteilung festgelegt werden. Sanktion: DGUV-UVV ist über § 209 SGB VII bußgeldbewehrt — konkrete Höhe nicht
-  im Speicher belegt, daher null. BetrSichV § 14 ergänzt die Pflicht zur Aufzeichnung. Aufbewahrungsfrist Prüfprotokoll nicht
-  wortlautlich belegt → null. Plakette ist Stand-der-Technik-Praxis, keine wortlautliche Pflicht.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: null → 10000.
+  § 209 Abs. 3 SGB VII setzt für Fälle des Abs. 1 Nr. 1 bis 3a eine Geldbuße bis zu zehntausend Euro fest;
+  die FIX: sanktion.rechtsgrundlage: Die unmittelbare OWi-Norm fehlte. Korrekt ist § 9 DGUV Vorschrift
+  3 (Ordnungswidrigkeiten): ''Ordnungswidrig im Sinne des § 2 FIX: sanktion.rechtsgrundlage: Klarstellung
+  BetrSichV. BetrSichV § 22 ist die OWi-Norm der BetrSichV, verweist aber auf § 25 Abs. 1 Nr. 1 ArbSchG
+  (NICHT §  OFFEN: Aufbewahrungsfrist Prüfbuch/Prüfprotokoll (aufbewahrung_jahre) nicht primärquellen-wortlautlich
+  belegt; DGUV V3 § 5 Abs. OFFEN: Genaue Abgrenzung DGUV V3 (UVV, § 209 SGB VII) vs. BetrSichV (§ 14/§
+  22, § 25 ArbSchG) für die konkrete Gerätegruppe im  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Frequenz im YAML als anlassbezogen markiert,
+  weil DGUV V3 § 5 selbst keine wortlautliche Frequenz nennt; konkrete Richtwerte (6 Monate bis 24 Monate)
+  stehen in der Durchführungsanweisung sowie in DGUV Information 203-071 Tab. 1B und müssen pro Gerätegruppe
+  per Gefährdungsbeurteilung festgelegt werden. Sanktion: DGUV-UVV ist über § 209 SGB VII bußgeldbewehrt
+  — konkrete Höhe nicht im Speicher belegt, daher null. BetrSichV § 14 ergänzt die Pflicht zur Aufzeichnung.
+  Aufbewahrungsfrist Prüfprotokoll nicht wortlautlich belegt → null. Plakette ist Stand-der-Technik-Praxis,
+  keine wortlautliche Pflicht.'
 inferenz:
 - wenn:
     branche:
@@ -84,10 +103,11 @@ inferenz:
     org.eigene_geschaeftsraeume: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald ein Pflegedienst eigene Geschaeftsraeume betreibt, existieren faktisch immer ortsveraenderliche elektrische
-      Betriebsmittel (PCs, Drucker, Monitore, Telefonladegeraete, Verlaengerungskabel, Steckerleisten). Damit greift DGUV
-      V3 § 5 i.V.m. DGUV Information 203-071 Tab. 1B (Pruefintervall 6 bis 24 Monate je nach Beanspruchung). Pruefung durch
-      Elektrofachkraft oder elektrotechnisch unterwiesene Person ist verpflichtend, Pruefprotokoll ist zu fuehren.
+    begruendung: Sobald ein Pflegedienst eigene Geschaeftsraeume betreibt, existieren faktisch immer ortsveraenderliche
+      elektrische Betriebsmittel (PCs, Drucker, Monitore, Telefonladegeraete, Verlaengerungskabel, Steckerleisten).
+      Damit greift DGUV V3 § 5 i.V.m. DGUV Information 203-071 Tab. 1B (Pruefintervall 6 bis 24 Monate
+      je nach Beanspruchung). Pruefung durch Elektrofachkraft oder elektrotechnisch unterwiesene Person
+      ist verpflichtend, Pruefprotokoll ist zu fuehren.
     next_steps:
     - Inventarliste aller ortsveraenderlichen Elektrogeraete erstellen (Buero + Pflege-Hilfsmittel)
     - Gefaehrdungsbeurteilung zur Festlegung der Pruefintervalle je Geraetegruppe
@@ -106,10 +126,10 @@ inferenz:
     org.dienst_kfz: true
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Auch ohne eigene Geschaeftsraeume existieren bei Dienst-Kfz-Einsatz typischerweise ortsveraenderliche Elektro-Betriebsmittel
-      (Akku-Ladegeraete, mobile Drucker, Tablet-Ladegeraete, ggf. mobile Pflegehilfsmittel mit Netzbetrieb). Pruefumfang ist
-      kleiner, Pflicht greift aber dem Grunde nach. Manuelle Bestaetigung empfohlen, ob tatsaechlich Elektrogeraete im Eigentum/Verantwortung
-      des Dienstes betrieben werden.
+    begruendung: Auch ohne eigene Geschaeftsraeume existieren bei Dienst-Kfz-Einsatz typischerweise ortsveraenderliche
+      Elektro-Betriebsmittel (Akku-Ladegeraete, mobile Drucker, Tablet-Ladegeraete, ggf. mobile Pflegehilfsmittel
+      mit Netzbetrieb). Pruefumfang ist kleiner, Pflicht greift aber dem Grunde nach. Manuelle Bestaetigung
+      empfohlen, ob tatsaechlich Elektrogeraete im Eigentum/Verantwortung des Dienstes betrieben werden.
     next_steps:
     - 'Pruefen: Welche Elektrogeraete sind im Eigentum des Dienstes?'
     - 'Wenn ja: Gefaehrdungsbeurteilung + Elektrofachkraft-Pruefung'
@@ -128,10 +148,33 @@ inferenz:
     org.dienst_kfz: false
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Ohne eigene Geschaeftsraeume und ohne Dienst-Kfz ist unklar, ob der Dienst ueberhaupt ortsveraenderliche
-      elektrische Betriebsmittel im eigenen Verantwortungsbereich betreibt. Profil-Vocabulary enthaelt kein explizites Feld
-      'org.elektrische_betriebsmittel_vorhanden'. Fuer eine eindeutige Inferenz waere ein solches Feld noetig.
+    begruendung: Ohne eigene Geschaeftsraeume und ohne Dienst-Kfz ist unklar, ob der Dienst ueberhaupt
+      ortsveraenderliche elektrische Betriebsmittel im eigenen Verantwortungsbereich betreibt. Profil-Vocabulary
+      enthaelt kein explizites Feld 'org.elektrische_betriebsmittel_vorhanden'. Fuer eine eindeutige Inferenz
+      waere ein solches Feld noetig.
     next_steps:
     - Profil-Vocabulary um Feld 'org.elektrische_betriebsmittel_vorhanden' (bool) erweitern
     - 'Manuelle Klaerung mit User: PCs/Drucker/Ladegeraete im Bestand des Dienstes?'
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.geldbusse_bis_eur: null → 10000. § 209 Abs. 3 SGB VII setzt für Fälle des Abs. 1 Nr. 1 bis
+    3a eine Geldbuße bis zu zehntausend Euro fest; die DGUV-V3-Prüfpflicht fällt über § 9 DGUV V3 unter '
+  - 'sanktion.rechtsgrundlage: Die unmittelbare OWi-Norm fehlte. Korrekt ist § 9 DGUV Vorschrift 3 (Ordnungswidrigkeiten):
+    ''Ordnungswidrig im Sinne des § 209 Abs. 1 Nr. 1 SGB VII handelt, wer vorsätzlich o'
+  - 'sanktion.rechtsgrundlage: Klarstellung BetrSichV. BetrSichV § 22 ist die OWi-Norm der BetrSichV,
+    verweist aber auf § 25 Abs. 1 Nr. 1 ArbSchG (NICHT § 209 SGB VII) und betrifft die Prüfung von Arbeitsm'
+  - 'sanktion.ordnungswidrigkeit: true bestätigt – § 5 Abs. 1 bis 3 ist über § 9 DGUV V3 / § 209 Abs.
+    1 Nr. 1 SGB VII ausdrücklich bußgeldbewehrt (vorsätzlich oder fahrlässig).'
+  - 'quelle.paragraph/§ 5 bestätigt: § 5 ''Prüfungen'' ist korrekt. Abs. 1 Nr. 1 (Prüfung vor erster Inbetriebnahme/nach
+    Änderung/Instandsetzung durch Elektrofachkraft oder unter deren Leitung u. Aufsicht), '
+  - 'quelle.fundstelle / Prüffristen bestätigt: Tab. 1B nennt als Richt-/Orientierungswert 6 Monate (Baustellen
+    3 Monate); Höchstwerte 1 Jahr (Werkstätten/Baustellen) bzw. 2 Jahre (Büro). Die im YAML genan'

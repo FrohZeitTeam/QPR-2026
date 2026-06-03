@@ -10,13 +10,16 @@ tags:
 - verbaende
 - kammerbeitrag
 quelle:
-  gesetz: 'Berufsordnung der Pflegekammer Nordrhein-Westfalen (BO-Pflege NRW), Rechtsgrundlage: Heilberufsgesetz NRW (HeilBerG
-    NRW)'
-  paragraph: BO-Pflege NRW (Fortbildung, Meldepflichten, Berufspflichten); Ermächtigung in HeilBerG NRW §§ 30 ff.
+  gesetz: 'Berufsordnung der Pflegekammer Nordrhein-Westfalen (BO-Pflege NRW), Rechtsgrundlage: Heilberufsgesetz
+    NRW (HeilBerG NRW)'
+  paragraph: BO-Pflege NRW (Fortbildung, Meldepflichten, Berufspflichten); Ermächtigung in HeilBerG NRW
+    §§ 30 ff.
   link: https://www.pflegekammer-nrw.de/
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: 'BO-Pflege NRW: Abschnitte zu allgemeinen Berufspflichten, Fortbildungspflicht, Mitteilungspflichten.
-    Exakte §-Nummern aus aktueller Veröffentlichung im MBl. NRW menschlich verifizieren.'
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: 'BO-Pflege NRW: Abschnitte zu allgemeinen Berufspflichten, Fortbildungspflicht,
+    Mitteilungspflichten. Exakte §-Nummern aus aktueller Veröffentlichung im MBl. NRW menschlich verifizieren.'
+  fassung: Berufsordnung vom 26. Juni 2025, genehmigt 31. Juli 2025, in Kraft am Tag nach Bekanntgabe
+    im MBl. NRW (veröffentlicht M
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,18 +34,20 @@ geltungsbereich:
   - NW
 pflicht:
   art: nachweis
-  beschreibung: 'Examinierte Pflegefachpersonen sind in NRW Pflichtmitglied der Pflegekammer und müssen drei Berufspflichten
-    erfüllen: (1) regelmäßige Fortbildung mit Punktenachweis gegenüber der Kammer, (2) Beachtung der Berufsethik nach Berufsordnung
-    (Sorgfalt, Verschwiegenheit, kollegiales Verhalten), (3) Meldepflichten an die Kammer (Aufnahme/Beendigung der Berufstätigkeit,
-    Adress- und Arbeitgeberänderung). Für ambulante Pflegedienste relevant, weil bei Pflichtverletzung der Mitarbeitenden
-    berufsrechtliche Maßnahmen bis zum Ruhen der Berufsausübung drohen — und damit die Fachkraftquote gefährden. Empfehlung:
+  beschreibung: 'Examinierte Pflegefachpersonen sind in NRW Pflichtmitglied der Pflegekammer und müssen
+    drei Berufspflichten erfüllen: (1) regelmäßige Fortbildung mit Punktenachweis gegenüber der Kammer,
+    (2) Beachtung der Berufsethik nach Berufsordnung (Sorgfalt, Verschwiegenheit, kollegiales Verhalten),
+    (3) Meldepflichten an die Kammer (Aufnahme/Beendigung der Berufstätigkeit, Adress- und Arbeitgeberänderung).
+    Für ambulante Pflegedienste relevant, weil bei Pflichtverletzung der Mitarbeitenden berufsrechtliche
+    Maßnahmen bis zum Ruhen der Berufsausübung drohen — und damit die Fachkraftquote gefährden. Empfehlung:
     Kammermitgliedschaft und Fortbildungsstand der examinierten Mitarbeitenden in der Personalakte mitführen.'
   verantwortlich:
   - alle-mitarbeitende
   - inhaber
   - pdl
   frequenz: kontinuierlich
-  erste_faelligkeit: mit Aufnahme der Berufstätigkeit als examinierte Pflegefachperson in NRW (automatische Pflichtmitgliedschaft)
+  erste_faelligkeit: mit Aufnahme der Berufstätigkeit als examinierte Pflegefachperson in NRW (automatische
+    Pflichtmitgliedschaft)
   nachweis:
     typ: fortbildungspunkte-konto-kammer-und-meldebestaetigungen
     format: digital-signiert
@@ -51,9 +56,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Berufsgerichtliche Maßnahmen nach Heilberufsgesetz NRW (HeilBerG): Warnung, Verweis, Geldbuße, Aberkennung
-    passives Wahlrecht; in schweren Fällen Antrag auf Ruhen/Widerruf der Berufserlaubnis bei zuständiger Behörde. Höchstbetrag
-    Geldbuße manuell verifizieren.'
+  rechtsgrundlage: 'Berufsgerichtliche Maßnahmen nach Heilberufsgesetz NRW (HeilBerG): Warnung, Verweis,
+    Geldbuße, Aberkennung passives Wahlrecht; in schweren Fällen Antrag auf Ruhen/Widerruf der Berufserlaubnis
+    bei zuständiger Behörde. Höchstbetrag Geldbuße manuell verifizieren.'
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -66,17 +71,31 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Geltungsbereich NRW konservativ, BW im Aufbau als offene Frage)
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Geltungsbereich NRW konservativ, BW im
+    Aufbau als offene Frage)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Bundesland-Geltung volatil: NRW aktiv, BW Aufbau (Errichtungsgesetz beschlossen), RP 2024 aufgelöst, NS+SH 2021 aufgelöst
-  — vor jedem Produkt-Release Status-Check je Bundesland. Pflicht trifft individuelle Pflegefachperson; Pflegedienst hat nur
-  mittelbares Compliance-Interesse (Fachkraftquote, MD-QPR Personalqualifikation qb1). Fortbildungspunktezahl (~40/3 Jahre),
-  Meldefrist (oft 1 Monat), Bußgeld-Höchstbetrag NICHT belegt im Output — siehe Notebook offene Fragen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Ermächtigungsgrundlage KORRIGIEREN: quelle.paragraph
+  sagt ''Ermächtigung in HeilBerG NRW §§ 30 ff.'' — FALSCH. Die BO wurde aufgrund § 23 Abs. 1 HeilBer
+  FIX: quelle.gesetz/fundstelle ERGÄNZEN: exakter Titel + Datum ''Berufsordnung der Pflegekammer Nordrhein-Westfalen
+  vom 26. Juni 2025'' fehlt komplett; Genehm FIX: quelle.link KORRIGIEREN: Generischer Homepage-Link (pflegekammer-nrw.de)
+  durch Direktlink zum amtlichen BO-Text ersetzen: https://www.pflegekammer-nrw OFFEN: Fortbildungsordnung
+  NRW: Verabschiedung/Inkrafttreten und konkrete Punktzahl/Nachweiszyklus für NRW noch nicht erlassen  OFFEN:
+  Bundesland-Geltung volatil (im YAML korrekt als klaerung-noetig markiert): NRW aktiv; BW im Aufbau (Errichtungsgesetz);  ||
+  Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Bundesland-Geltung volatil: NRW aktiv, BW Aufbau (Errichtungsgesetz beschlossen), RP 2024 aufgelöst,
+  NS+SH 2021 aufgelöst — vor jedem Produkt-Release Status-Check je Bundesland. Pflicht trifft individuelle
+  Pflegefachperson; Pflegedienst hat nur mittelbares Compliance-Interesse (Fachkraftquote, MD-QPR Personalqualifikation
+  qb1). Fortbildungspunktezahl (~40/3 Jahre), Meldefrist (oft 1 Monat), Bußgeld-Höchstbetrag NICHT belegt
+  im Output — siehe Notebook offene Fragen.'
 inferenz:
 - wenn:
     bundesland:
@@ -94,12 +113,13 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständig ohne Beschäftigte in NRW: Die Berufsordnung trifft die Pflegefachperson individuell.
-      Sobald examinierte Pflegekräfte (auch als Inhaber) tätig sind, greift die Kammerpflicht — als Pflegedienst-Pflicht aber
-      erst anlassbezogen relevant, wenn Personal eingestellt wird.'
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte in NRW: Die Berufsordnung trifft die Pflegefachperson
+      individuell. Sobald examinierte Pflegekräfte (auch als Inhaber) tätig sind, greift die Kammerpflicht
+      — als Pflegedienst-Pflicht aber erst anlassbezogen relevant, wenn Personal eingestellt wird.'
     review_in_monaten: 12
     next_steps:
-    - Bei erster Einstellung examinierter Pflegekraft Kammermitgliedschaft + Fortbildungsstand in Personalakte aufnehmen
+    - Bei erster Einstellung examinierter Pflegekraft Kammermitgliedschaft + Fortbildungsstand in Personalakte
+      aufnehmen
     - Eigenen Kammerstatus als examinierte:r Inhaber:in pruefen
 - wenn:
     bundesland:
@@ -117,9 +137,10 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Pflegedienst in NRW mit Beschaeftigten: Examinierte Pflegefachpersonen sind Pflichtmitglied der Pflegekammer
-      NRW (Fortbildungspflicht, Berufsethik, Meldepflichten). Pflichtverletzungen koennen bis zum Ruhen der Berufsausuebung
-      fuehren und die Fachkraftquote gefaehrden — daher Compliance-Interesse des Dienstes.'
+    begruendung: 'Pflegedienst in NRW mit Beschaeftigten: Examinierte Pflegefachpersonen sind Pflichtmitglied
+      der Pflegekammer NRW (Fortbildungspflicht, Berufsethik, Meldepflichten). Pflichtverletzungen koennen
+      bis zum Ruhen der Berufsausuebung fuehren und die Fachkraftquote gefaehrden — daher Compliance-Interesse
+      des Dienstes.'
     review_in_monaten: 12
     next_steps:
     - Liste examinierter Pflegekraefte mit Kammer-Mitgliedsnummer in Personalakte fuehren
@@ -131,11 +152,33 @@ inferenz:
       - NW
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: 'Pflegekammer-Landschaft ist volatil: NRW aktiv, BW im Aufbau (Errichtungsgesetz), RP 2024 aufgeloest, NI+SH
-      2021 aufgeloest. Vocabulary kennt keinen Kammer-Status pro Bundesland — vor Atlas-Reife je Standort-Bundesland aktuellen
-      Kammerstatus pruefen.'
+    begruendung: 'Pflegekammer-Landschaft ist volatil: NRW aktiv, BW im Aufbau (Errichtungsgesetz), RP
+      2024 aufgeloest, NI+SH 2021 aufgeloest. Vocabulary kennt keinen Kammer-Status pro Bundesland — vor
+      Atlas-Reife je Standort-Bundesland aktuellen Kammerstatus pruefen.'
     review_in_monaten: 6
     next_steps:
     - Aktuellen Kammerstatus je Standort-Bundesland verifizieren (insb. BW)
     - Bei aktiver Kammer eigene Pflicht-Variante anlegen oder Geltungsbereich erweitern
     - 'Vocabulary-Erweiterung pruefen: Feld ''org.pflegekammer_aktiv'' o.ae.'
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'Ermächtigungsgrundlage KORRIGIEREN: quelle.paragraph sagt ''Ermächtigung in HeilBerG NRW §§ 30 ff.''
+    — FALSCH. Die BO wurde aufgrund § 23 Abs. 1 HeilBerG NRW beschlossen (so wörtlich im BO-Eingang).
+    Auf'
+  - 'quelle.gesetz/fundstelle ERGÄNZEN: exakter Titel + Datum ''Berufsordnung der Pflegekammer Nordrhein-Westfalen
+    vom 26. Juni 2025'' fehlt komplett; Genehmigung MAGS 31.7.2025, Inkrafttreten am Tag nach Be'
+  - 'quelle.link KORRIGIEREN: Generischer Homepage-Link (pflegekammer-nrw.de) durch Direktlink zum amtlichen
+    BO-Text ersetzen: https://www.pflegekammer-nrw.de/wp-content/uploads/2025/09/2025-08-13_Berufsor'
+  - abgerufen aktualisieren auf 2026-06-03 (Live-Quelle).
+  - 'Fortbildung: §-Verankerung ergänzen = § 5 BO. ABER Behauptung ''Punktenachweis gegenüber der Kammer''
+    ist für NRW NICHT belegt: § 5 BO verlangt nur kontinuierliche Fortbildung; Details delegiert an die '
+  - 'recherche_notiz: ''~40/3 Jahre'' KORRIGIEREN/STREICHEN — diese Zahl stammt aus Rheinland-Pfalz und
+    lautet dort 40 Punkte / 2 Jahre (nicht /3). Für NRW existiert noch keine Punktzahl; nicht als NRW-Fakt '

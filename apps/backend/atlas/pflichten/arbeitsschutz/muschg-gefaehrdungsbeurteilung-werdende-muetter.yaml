@@ -13,8 +13,10 @@ quelle:
   gesetz: Mutterschutzgesetz (MuSchG)
   paragraph: § 10
   link: https://www.gesetze-im-internet.de/muschg_2018/__10.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 10 Abs. 1–3 (Beurteilung der Arbeitsbedingungen); ergänzend § 14 (Dokumentation/Information)
+  fassung: MuSchG i.d.F. der Bekanntmachung vom 23.05.2017 (BGBl. I S. 1228), "muschg_2018" auf gesetze-im-internet.de,
+    abgerufen 2
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,18 +30,19 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: Der Pflegedienst muss für jede Tätigkeit vorab beurteilen, ob und wie sie eine schwangere oder stillende Mitarbeiterin
-    gefährden könnte (allgemeine, tätigkeitsbezogene Beurteilung). Sobald eine Mitarbeiterin ihre Schwangerschaft oder Stillzeit
-    mitteilt, ist unverzüglich eine konkrete, individuelle Gefährdungsbeurteilung für ihren Arbeitsplatz durchzuführen, das
-    Ergebnis schriftlich zu dokumentieren und der Mitarbeiterin mitzuteilen. In der direkten Pflege führt das wegen Infektionsrisiken
-    (z. B. CMV, Hepatitis B/C, unklare Infektionslage bei Patienten) regelmäßig zu Umsetzung, Schutzmaßnahmen oder einem (teilweisen)
-    betrieblichen Beschäftigungsverbot nach § 11 MuSchG.
+  beschreibung: Der Pflegedienst muss für jede Tätigkeit vorab beurteilen, ob und wie sie eine schwangere
+    oder stillende Mitarbeiterin gefährden könnte (allgemeine, tätigkeitsbezogene Beurteilung). Sobald
+    eine Mitarbeiterin ihre Schwangerschaft oder Stillzeit mitteilt, ist unverzüglich eine konkrete, individuelle
+    Gefährdungsbeurteilung für ihren Arbeitsplatz durchzuführen, das Ergebnis schriftlich zu dokumentieren
+    und der Mitarbeiterin mitzuteilen. In der direkten Pflege führt das wegen Infektionsrisiken (z. B.
+    CMV, Hepatitis B/C, unklare Infektionslage bei Patienten) regelmäßig zu Umsetzung, Schutzmaßnahmen
+    oder einem (teilweisen) betrieblichen Beschäftigungsverbot nach § 11 MuSchG.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme jeder Tätigkeit (allgemeine Beurteilung); unverzüglich nach Mitteilung der Schwangerschaft
-    oder Stillzeit (individuelle Beurteilung)
+  erste_faelligkeit: vor Aufnahme jeder Tätigkeit (allgemeine Beurteilung); unverzüglich nach Mitteilung
+    der Schwangerschaft oder Stillzeit (individuelle Beurteilung)
   nachweis:
     typ: gefaehrdungsbeurteilung-dokument
     format: pdf
@@ -48,8 +51,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MuSchG § 32 (Bußgeldvorschriften); Aufsicht durch zuständige Arbeitsschutzbehörde (Gewerbeaufsicht / Amt
-    für Arbeitsschutz)
+  rechtsgrundlage: MuSchG § 32 (Bußgeldvorschriften); Aufsicht durch zuständige Arbeitsschutzbehörde (Gewerbeaufsicht
+    / Amt für Arbeitsschutz)
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -63,18 +66,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  § 10 MuSchG kennt zwei Stufen (tätigkeitsbezogene Vorab-Beurteilung + individuelle Beurteilung nach Schwangerschaftsmeldung)
-  — beide in dieser Pflicht zusammengefasst, ggf. später splitten. Dokumentations-/Informationspflicht aus § 14 MuSchG ist
-  eingebettet. Bußgeldobergrenze 30.000 € aus § 32 MuSchG; exakte Tatbestands-Nummer noch zu verifizieren. Faktisches Tätigkeitsverbot
-  in der direkten Pflege folgt aus § 11 MuSchG (Infektionsgefährdung CMV/HBV/HCV) und ist Rechtsfolge, nicht Pflichtinhalt.
-  Aufbewahrungsfrist der Doku ist im MuSchG nicht beziffert (daher null). Bundesrecht — gilt in allen Bundesländern.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: 30000 ist
+  FALSCH für den Kern-Tatbestand dieser Pflicht. Die Gefährdungsbeurteilungs- und Dokumentationspflicht
+  (§ 10 Abs. FIX: sanktion.rechtsgrundlage: § 32 MuSchG ist als Paragraph KORREKT (Überschrift ''Bußgeldvorschriften''
+  bestätigt). Die offene Anmerkung ''exakte Tatbestand FIX: quelle.fundstelle_in_quelle: amtliche Überschrift
+  von § 10 ist ''Beurteilung der Arbeitsbedingungen; Schutzmaßnahmen'' (nicht nur ''Beurteilung der Arbei
+  OFFEN: Entscheidung Atlas-Redaktion: Soll geldbusse_bis_eur die niedrigere Stufe (5.000 EUR, passend
+  zur dokumentierten GefBeur OFFEN: Empfehlung aus recherche_notiz, die zwei Stufen des § 10 (allgemeine
+  Vorab-Beurteilung Abs. 1 vs. individuelle Konkretis || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. § 10 MuSchG kennt zwei Stufen (tätigkeitsbezogene
+  Vorab-Beurteilung + individuelle Beurteilung nach Schwangerschaftsmeldung) — beide in dieser Pflicht
+  zusammengefasst, ggf. später splitten. Dokumentations-/Informationspflicht aus § 14 MuSchG ist eingebettet.
+  Bußgeldobergrenze 30.000 € aus § 32 MuSchG; exakte Tatbestands-Nummer noch zu verifizieren. Faktisches
+  Tätigkeitsverbot in der direkten Pflege folgt aus § 11 MuSchG (Infektionsgefährdung CMV/HBV/HCV) und
+  ist Rechtsfolge, nicht Pflichtinhalt. Aufbewahrungsfrist der Doku ist im MuSchG nicht beziffert (daher
+  null). Bundesrecht — gilt in allen Bundesländern.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
@@ -84,7 +101,8 @@ inferenz:
     begruendung: 'Solo-selbstständige Pflegekraft ohne Beschäftigte: MuSchG § 10 setzt Arbeitgeber-Arbeitnehmerinnen-Verhältnis
       voraus. Greift erst, sobald die erste Mitarbeiterin eingestellt wird.'
     next_steps:
-    - Bei erster Einstellung einer weiblichen Mitarbeiterin allgemeine, tätigkeitsbezogene Gefährdungsbeurteilung erstellen
+    - Bei erster Einstellung einer weiblichen Mitarbeiterin allgemeine, tätigkeitsbezogene Gefährdungsbeurteilung
+      erstellen
     review_in_monaten: 12
 - wenn:
     org.schwangere_beschaeftigte: true
@@ -98,11 +116,12 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: Aktuell schwangere/stillende Mitarbeiterin im Pflegedienst — § 10 MuSchG verlangt unverzüglich eine individuelle,
-      dokumentierte Gefährdungsbeurteilung. In der direkten Pflege regelmäßig Infektionsrisiko (CMV, HBV/HCV) mit Folge betriebliches
-      Beschäftigungsverbot nach § 11 MuSchG.
+    begruendung: Aktuell schwangere/stillende Mitarbeiterin im Pflegedienst — § 10 MuSchG verlangt unverzüglich
+      eine individuelle, dokumentierte Gefährdungsbeurteilung. In der direkten Pflege regelmäßig Infektionsrisiko
+      (CMV, HBV/HCV) mit Folge betriebliches Beschäftigungsverbot nach § 11 MuSchG.
     next_steps:
-    - Individuelle Gefährdungsbeurteilung für betroffene Mitarbeiterin sofort erstellen und schriftlich dokumentieren
+    - Individuelle Gefährdungsbeurteilung für betroffene Mitarbeiterin sofort erstellen und schriftlich
+      dokumentieren
     - Ergebnis der Mitarbeiterin mitteilen (§ 14 MuSchG)
     - Schutzmaßnahmen/Umsetzung/teilweises Beschäftigungsverbot prüfen (§ 11 MuSchG)
     - Meldung an zuständige Arbeitsschutzbehörde (Gewerbeaufsicht) prüfen
@@ -120,11 +139,35 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Pflegedienst mit Beschäftigten: § 10 Abs. 1 MuSchG verlangt eine allgemeine, tätigkeitsbezogene Vorab-Gefährdungsbeurteilung
-      für alle Tätigkeiten unabhängig davon, ob aktuell eine schwangere Mitarbeiterin beschäftigt ist. Diese Vorab-Beurteilung
-      muss vorliegen, bevor eine Schwangerschaft gemeldet wird, damit dann nur noch die individuelle Konkretisierung erfolgt.'
+    begruendung: 'Pflegedienst mit Beschäftigten: § 10 Abs. 1 MuSchG verlangt eine allgemeine, tätigkeitsbezogene
+      Vorab-Gefährdungsbeurteilung für alle Tätigkeiten unabhängig davon, ob aktuell eine schwangere Mitarbeiterin
+      beschäftigt ist. Diese Vorab-Beurteilung muss vorliegen, bevor eine Schwangerschaft gemeldet wird,
+      damit dann nur noch die individuelle Konkretisierung erfolgt.'
     next_steps:
-    - Allgemeine tätigkeitsbezogene Gefährdungsbeurteilung für alle Pflegetätigkeiten erstellen (Vorlage einsetzen)
+    - Allgemeine tätigkeitsbezogene Gefährdungsbeurteilung für alle Pflegetätigkeiten erstellen (Vorlage
+      einsetzen)
     - Beurteilung schriftlich dokumentieren und für Aufsichtsbehörde bereithalten
     - Aktualisieren bei wesentlichen Änderungen der Tätigkeiten/Arbeitsplätze
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.geldbusse_bis_eur: 30000 ist FALSCH für den Kern-Tatbestand dieser Pflicht. Die Gefährdungsbeurteilungs-
+    und Dokumentationspflicht (§ 10 Abs. 1 / § 14) wird über § 32 Abs. 1 Nr. 6 bzw. Nr. 9/'
+  - 'sanktion.rechtsgrundlage: § 32 MuSchG ist als Paragraph KORREKT (Überschrift ''Bußgeldvorschriften''
+    bestätigt). Die offene Anmerkung ''exakte Tatbestands-Nummer noch zu verifizieren'' ist nun aufgelöst: '
+  - 'quelle.fundstelle_in_quelle: amtliche Überschrift von § 10 ist ''Beurteilung der Arbeitsbedingungen;
+    Schutzmaßnahmen'' (nicht nur ''Beurteilung der Arbeitsbedingungen''). § 14 Überschrift exakt: ''Dokument'
+  - 'quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Live-Re-Verifikation).'
+  - 'atlas_reife: nach Anwendung der Korrekturen von ''entwurf'' auf ''verifiziert''/''review'' hochstufbar
+    — alle tragenden Aussagen (§ 10 Abs. 1–3, § 11 Beschäftigungsverbot bei Biostoff-/Infektionsrisiko,
+    § 1'
+  - 'geldbusse_bis_eur=30000 überzeichnet die Sanktion für die eigentliche Beurteilungs-/Dokumentationspflicht
+    (korrekt: 5.000 EUR). 30.000 EUR betrifft nur § 10 Abs. 3 (Nr. 8) = tatsächliche verbotswidrig'

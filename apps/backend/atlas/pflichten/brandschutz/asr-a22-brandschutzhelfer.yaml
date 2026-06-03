@@ -7,8 +7,6 @@ tags:
 - bestellung
 - asr-a22
 - notfallorganisation
-readiness_qb_refs:
-- '3.4.2'
 quelle:
   gesetz: Technische Regel für Arbeitsstätten ASR A2.2 (Maßnahmen gegen Brände) i. V. m. § 10 Abs. 2 Arbeitsschutzgesetz (ArbSchG)
     und § 4 Abs. 4 Arbeitsstättenverordnung (ArbStättV)

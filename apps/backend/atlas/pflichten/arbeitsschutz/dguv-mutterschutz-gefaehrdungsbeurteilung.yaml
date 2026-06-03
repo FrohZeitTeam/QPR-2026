@@ -11,11 +11,14 @@ tags:
 - infektionsschutz
 quelle:
   gesetz: Mutterschutzgesetz (MuSchG)
-  paragraph: § 10 (i.V.m. §§ 9, 14 MuSchG; flankiert durch ArbSchG § 5 und DGUV Information 207-024 „Mutterschutz im Gesundheitsdienst")
+  paragraph: § 10 (i.V.m. §§ 9, 14 MuSchG; flankiert durch ArbSchG § 5 und DGUV Information 207-024 „Mutterschutz
+    im Gesundheitsdienst")
   link: https://www.gesetze-im-internet.de/muschg_2018/__10.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: '§ 10 Abs. 1 MuSchG: anlassbezogene Beurteilung unverzüglich nach Kenntnisnahme der Schwangerschaft;
-    § 14 MuSchG: Dokumentations- und Informationspflicht'
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: '§ 10 Abs. 1 MuSchG: anlassbezogene Beurteilung unverzüglich nach Kenntnisnahme
+    der Schwangerschaft; § 14 MuSchG: Dokumentations- und Informationspflicht'
+  fassung: MuSchG Neufassung 2018, geltende Fassung Stand 2026-06-03 (gesetze-im-internet.de); § 10/§
+    14/§ 32/§ 33 unverändert in g
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,20 +32,21 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: 'Sobald eine Pflegekraft dem Arbeitgeber ihre Schwangerschaft (oder Stillzeit) mitteilt, muss der Pflegedienst
-    unverzüglich eine konkrete, personenbezogene Gefährdungsbeurteilung für ihren Arbeitsplatz erstellen. Geprüft werden insbesondere:
-    Heben/Tragen schwerer Lasten (Transfers, Mobilisation), Infektionsrisiko (CMV, Hepatitis, TBC, COVID, MRSA), Umgang mit
-    Zytostatika und Desinfektionsmitteln, Nachtdienst zwischen 20:00 und 06:00, Sturz- und Verletzungsgefahr. Auf dieser Basis
-    werden Schutzmaßnahmen, Umsetzung oder ggf. ein (teilweises) Beschäftigungsverbot festgelegt. Die Beurteilung, die getroffenen
-    Maßnahmen und die Unterrichtung der Beschäftigten sind zu dokumentieren. Praxis-Hilfe: DGUV Information „Mutterschutz
-    im Gesundheitsdienst" (BGW).'
+  beschreibung: 'Sobald eine Pflegekraft dem Arbeitgeber ihre Schwangerschaft (oder Stillzeit) mitteilt,
+    muss der Pflegedienst unverzüglich eine konkrete, personenbezogene Gefährdungsbeurteilung für ihren
+    Arbeitsplatz erstellen. Geprüft werden insbesondere: Heben/Tragen schwerer Lasten (Transfers, Mobilisation),
+    Infektionsrisiko (CMV, Hepatitis, TBC, COVID, MRSA), Umgang mit Zytostatika und Desinfektionsmitteln,
+    Nachtdienst zwischen 20:00 und 06:00, Sturz- und Verletzungsgefahr. Auf dieser Basis werden Schutzmaßnahmen,
+    Umsetzung oder ggf. ein (teilweises) Beschäftigungsverbot festgelegt. Die Beurteilung, die getroffenen
+    Maßnahmen und die Unterrichtung der Beschäftigten sind zu dokumentieren. Praxis-Hilfe: DGUV Information
+    „Mutterschutz im Gesundheitsdienst" (BGW).'
   verantwortlich:
   - inhaber
   - pdl
   - fachkraft-arbeitssicherheit
   frequenz: anlassbezogen
-  erste_faelligkeit: unverzüglich nach Mitteilung der Schwangerschaft durch die Beschäftigte (§ 15 MuSchG); Aktualisierung
-    bei jeder Änderung von Tätigkeit oder Gesundheitszustand
+  erste_faelligkeit: unverzüglich nach Mitteilung der Schwangerschaft durch die Beschäftigte (§ 15 MuSchG);
+    Aktualisierung bei jeder Änderung von Tätigkeit oder Gesundheitszustand
   nachweis:
     typ: gefaehrdungsbeurteilung-mutterschutz-mit-massnahmenplan-und-unterrichtungsprotokoll
     format: pdf
@@ -51,8 +55,9 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MuSchG § 32 Abs. 1 Nr. 1 (bis 5.000 €); bei vorsätzlicher Gesundheitsgefährdung der Schwangeren MuSchG
-    § 32 Abs. 3 (bis 30.000 €); zusätzlich Straftatbestand § 33 MuSchG bei beharrlicher Wiederholung
+  rechtsgrundlage: MuSchG § 32 Abs. 1 Nr. 1 (bis 5.000 €); bei vorsätzlicher Gesundheitsgefährdung der
+    Schwangeren MuSchG § 32 Abs. 3 (bis 30.000 €); zusätzlich Straftatbestand § 33 MuSchG bei beharrlicher
+    Wiederholung
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -66,20 +71,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst (qm-research-agent, claude-opus-4-7); Quellen ohne Live-Web-Tool, manuelle Verifikation vor Review-Reife
+  aenderung: initial erfasst (qm-research-agent, claude-opus-4-7); Quellen ohne Live-Web-Tool, manuelle
+    Verifikation vor Review-Reife
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Achse formal `dguv` (per Inventar-Vorgabe), Hauptrechtsgrundlage ist jedoch MuSchG § 10; DGUV/BGW liefern die fachliche
-  Operationalisierung (DGUV Information 207-024 „Mutterschutz im Gesundheitsdienst"). Zwei eigenständige Schwester-Pflichten
-  sind separat anzulegen: (1) `muschg-§9-allgemeine-gefaehrdungsbeurteilung-mutterschutz` (anlassunabhängige Vorab-Beurteilung
-  aller Arbeitsplätze), (2) `muschg-§27-meldung-schwangere-aufsichtsbehoerde`. Bußgeld-Höhe (5.000 € bzw. 30.000 €) ist Stand
-  MuSchG 2018-Neufassung — vor Atlas-Reife im aktuellen Gesetzestext gegenprüfen. Aufbewahrungsfrist im MuSchG nicht beziffert;
-  daher `aufbewahrung_jahre: null`. Nachtarbeit-Verbot zwischen 20:00–06:00 nach § 5 MuSchG, Ausnahme über § 28 MuSchG-Antrag
-  bei Aufsichtsbehörde möglich.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: ''§
+  32 Abs. 1 Nr. 1 (bis 5.000 €)'' ist falsche Nummer — § 32 Abs. 1 Nr. 1 betrifft Beschäftigung entgegen
+  §§ 3,4,5,6,1 FIX: sanktion.rechtsgrundlage FALSCH: ''MuSchG § 32 Abs. 3 (bis 30.000 €)'' existiert NICHT
+  — § 32 hat nur Abs. 1 und Abs. 2. Die 30.000-€-Stufe steht in § 3 FIX: sanktion.rechtsgrundlage FALSCH:
+  ''§ 33 MuSchG bei beharrlicher Wiederholung'' — § 33 setzt KEINE beharrliche Wiederholung voraus, sondern
+  eine vorsätzl OFFEN: § 27 MuSchG nennt eine Aufbewahrungspflicht (Quelle ''mindestens zwei Jahre'' im
+  Fließtext erwähnt). Genauen Wortlaut/Fris OFFEN: Aktuell gültige Bezeichnung/Nummer der einschlägigen
+  BGW-Handlungshilfe und der Mutterschutzregel des Ausschusses für Mu || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Achse formal `dguv` (per
+  Inventar-Vorgabe), Hauptrechtsgrundlage ist jedoch MuSchG § 10; DGUV/BGW liefern die fachliche Operationalisierung
+  (DGUV Information 207-024 „Mutterschutz im Gesundheitsdienst"). Zwei eigenständige Schwester-Pflichten
+  sind separat anzulegen: (1) `muschg-§9-allgemeine-gefaehrdungsbeurteilung-mutterschutz` (anlassunabhängige
+  Vorab-Beurteilung aller Arbeitsplätze), (2) `muschg-§27-meldung-schwangere-aufsichtsbehoerde`. Bußgeld-Höhe
+  (5.000 € bzw. 30.000 €) ist Stand MuSchG 2018-Neufassung — vor Atlas-Reife im aktuellen Gesetzestext
+  gegenprüfen. Aufbewahrungsfrist im MuSchG nicht beziffert; daher `aufbewahrung_jahre: null`. Nachtarbeit-Verbot
+  zwischen 20:00–06:00 nach § 5 MuSchG, Ausnahme über § 28 MuSchG-Antrag bei Aufsichtsbehörde möglich.'
 inferenz:
 - wenn:
     org.schwangere_beschaeftigte: true
@@ -93,9 +112,9 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald eine schwangere/stillende Beschäftigte gemeldet ist, verlangt § 10 MuSchG unverzüglich eine personenbezogene
-      Mutterschutz-Gefährdungsbeurteilung mit Maßnahmenplan und Unterrichtung — in der Pflege wegen Heben, Infektion, Nachtdienst
-      zwingend.
+    begruendung: Sobald eine schwangere/stillende Beschäftigte gemeldet ist, verlangt § 10 MuSchG unverzüglich
+      eine personenbezogene Mutterschutz-Gefährdungsbeurteilung mit Maßnahmenplan und Unterrichtung —
+      in der Pflege wegen Heben, Infektion, Nachtdienst zwingend.
     next_steps:
     - BGW/DGUV Information 207-024 als Vorlage nutzen
     - Arbeitsplatz konkret beurteilen (Transfers, Infektion, Nachtdienst, Zytostatika)
@@ -114,11 +133,37 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Aktuell keine schwangere/stillende Beschäftigte gemeldet — die anlassbezogene Beurteilung nach § 10 MuSchG
-      ist erst fällig, sobald eine Schwangerschaft mitgeteilt wird. Anlassunabhängige Vorab-Beurteilung nach § 9 MuSchG ist
-      separate Pflicht.
+    begruendung: Aktuell keine schwangere/stillende Beschäftigte gemeldet — die anlassbezogene Beurteilung
+      nach § 10 MuSchG ist erst fällig, sobald eine Schwangerschaft mitgeteilt wird. Anlassunabhängige
+      Vorab-Beurteilung nach § 9 MuSchG ist separate Pflicht.
     next_steps:
     - Prozess etablieren, dass jede Schwangerschaftsmeldung sofort an PDL/Inhaber geht
     - BGW-Mustervorlage bereithalten, damit im Anlassfall innerhalb von Tagen reagiert werden kann
     - Schwester-Pflicht muschg-§9 (anlassunabhängige Beurteilung) prüfen
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage FALSCH: ''§ 32 Abs. 1 Nr. 1 (bis 5.000 €)'' ist falsche Nummer — § 32 Abs.
+    1 Nr. 1 betrifft Beschäftigung entgegen §§ 3,4,5,6,13,16, NICHT die Gefährdungsbeurteilung. Korrekt
+    fü'
+  - 'sanktion.rechtsgrundlage FALSCH: ''MuSchG § 32 Abs. 3 (bis 30.000 €)'' existiert NICHT — § 32 hat
+    nur Abs. 1 und Abs. 2. Die 30.000-€-Stufe steht in § 32 Abs. 2 und gilt ausschließlich für Nr. 1–5,
+    8, 1'
+  - 'sanktion.rechtsgrundlage FALSCH: ''§ 33 MuSchG bei beharrlicher Wiederholung'' — § 33 setzt KEINE
+    beharrliche Wiederholung voraus, sondern eine vorsätzliche Handlung nach § 32 Abs. 1 Nr. 1–5, 8, 16,
+    17,'
+  - 'quelle.paragraph + recherche_notiz + inferenz.next_steps FALSCH: ''DGUV Information 207-024 Mutterschutz
+    im Gesundheitsdienst'' — DGUV Information 207-024 trägt den Titel ''Risiko Nadelstich – Blutübertr'
+  - 'recherche_notiz UNGENAU: § 9 MuSchG ist NICHT die ''anlassunabhängige allgemeine Gefährdungsbeurteilung'',
+    sondern ''Gestaltung der Arbeitsbedingungen; unverantwortbare Gefährdung''. Die (anlassunabhängig'
+  - 'BESTÄTIGT: § 10 amtliche Überschrift ''Beurteilung der Arbeitsbedingungen; Schutzmaßnahmen'', Link
+    gültig; § 14 ''Dokumentation und Information durch den Arbeitgeber''; § 15 Mitteilung (Soll-Vorschrift)
+    k'

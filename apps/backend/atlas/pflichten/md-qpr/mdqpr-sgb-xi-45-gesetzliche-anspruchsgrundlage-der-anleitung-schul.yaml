@@ -1,0 +1,63 @@
+id: mdqpr-sgb-xi-45-gesetzliche-anspruchsgrundlage-der-anleitung-schul
+titel: Gesetzliche Anspruchsgrundlage der Anleitung/Schulung pflegender Angehöriger (Hintergrundkontext)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: §45 Abs.1 Satz 2 u. Satz 3 SGB XI (Pflegekurse/Schulung in der Häuslichkeit); ergänzend §37
+    Abs.3 (Beratungsbesuch) u. Abs.3a Satz 1 (Zweck) SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__45.html
+  abgerufen: '2026-06-02'
+  fassung: SGB XI, Fassung gültig am 2026-06-02 (gesetze-im-internet.de)
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: schulung
+  beschreibung: '§45 (Überschrift: ''Pflegekurse für Angehörige und ehrenamtliche Pflegepersonen''), Abs.1
+    Satz 2: die Kurse ''sollen Fertigkeiten für eine eigenständige Durchführung der Pflege vermitteln'';
+    Abs.1 Satz 3: ''Auf Wunsch der Pflegeperson und der pflegebedürftigen Person findet die Schulung auch
+    in der häuslichen Umgebung des Pflegebedürftigen statt.'' §37 (Überschrift: ''Pflegegeld für selbst
+    beschaffte Pflegehilfen'') Abs.3 begründet den halbjährlichen Beratungsbesuch, Abs.3a Satz 1 bestimmt
+    dessen Zweck: die Beratung ''dient der Sicherung der Qualität der häuslichen Pflege sowie der regelmäßigen
+    Hilfestellung und der praktischen pflegefachlichen Unterstützung der häuslich Pflegenden.'' Diese
+    Normen begründen den Leistungs-/Versorgungskontext, in dem die in 2.9.3 geprüfte Anleitung stattfindet;
+    sie sind nicht selbst der QPR-Prüfmaßstab.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.9.1
+  - qb2.9.2
+  - qb2.9.3
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 3 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Wenn Anleitung als §45-Schulung oder §37-Beratungsbesuch erbracht wird, Leistungsabgrenzung
+  und Wissensvermittlung dokumentieren; bei reiner Anleitung ''nebenbei'' während Pflege ist 2.9 nicht
+  gesondert, sondern als Teilaspekt anderer Leistungen zu bewerten (MuG S.89, 1a_QB2b.md Z.230).'

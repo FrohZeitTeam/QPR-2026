@@ -10,13 +10,15 @@ tags:
 - sgb-xi-42
 - sgb-v-39c
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) — Kurzzeitpflege; i.V.m. SGB V § 39 Abs. 1a (Entlassmanagement), SGB V § 39c (Übergangspflege
-    im Krankenhaus), SGB XI § 7a (Pflegeberatung)
+  gesetz: Sozialgesetzbuch XI (SGB XI) — Kurzzeitpflege; i.V.m. SGB V § 39 Abs. 1a (Entlassmanagement),
+    SGB V § 39c (Übergangspflege im Krankenhaus), SGB XI § 7a (Pflegeberatung)
   paragraph: § 42 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__42.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 42 SGB XI (Kurzzeitpflege) i.V.m. Rahmenvertrag Entlassmanagement nach § 39 Abs. 1a Satz 9 SGB V
-    (DKG/GKV-SV/KBV)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 42 SGB XI (Kurzzeitpflege) i.V.m. Rahmenvertrag Entlassmanagement nach § 39
+    Abs. 1a Satz 9 SGB V (DKG/GKV-SV/KBV)
+  fassung: SGB XI § 42 in der am 2026-06-03 auf gesetze-im-internet.de abrufbaren Fassung; § 39 Abs. 1a
+    / § 39c / § 39e SGB V ebenf
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,22 +33,24 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Jeder Träger mit Kurzzeitpflege-Angebot muss ein schriftliches Verfahren für die Überleitung regeln: (1)
-    Aufnahme aus dem Krankenhaus — Übernahme der Entlassdokumentation (Medikation, Wundversorgung, Hilfsmittel, Pflegegrad/-antrag)
-    aus dem Entlassmanagement nach § 39 Abs. 1a SGB V, Aufnahme-Assessment binnen 24 h, Abgleich mit ärztlicher Verordnung.
-    (2) Verlauf in der KZP — Pflegeplanung, Hilfsmittelversorgung, ggf. Pflegegrad-Antragstellung/Höherstufung organisieren.
-    (3) Entlassung in die Häuslichkeit — strukturierte Überleitung an den nachsorgenden ambulanten Pflegedienst (Pflegeüberleitungsbogen),
-    Hinweis auf Pflegeberatungsanspruch nach § 7a SGB XI, Vermittlung an Pflegestützpunkt/Pflegekasse, Klärung Hilfsmittel/Häuslichkeit/Angehörigen-Einweisung.
-    Bei Trägeridentität (KZP + ambulanter Dienst gleicher Träger) ist die Wahlfreiheit der/des Versicherten schriftlich zu
-    dokumentieren (Vermeidung Interessenkonflikt). Abgrenzung zu § 39c SGB V (Übergangspflege im Krankenhaus, max. 10 Tage,
-    Krankenhausleistung) ist beschrieben — § 39c ist nicht Leistung der KZP.'
+  beschreibung: 'Jeder Träger mit Kurzzeitpflege-Angebot muss ein schriftliches Verfahren für die Überleitung
+    regeln: (1) Aufnahme aus dem Krankenhaus — Übernahme der Entlassdokumentation (Medikation, Wundversorgung,
+    Hilfsmittel, Pflegegrad/-antrag) aus dem Entlassmanagement nach § 39 Abs. 1a SGB V, Aufnahme-Assessment
+    binnen 24 h, Abgleich mit ärztlicher Verordnung. (2) Verlauf in der KZP — Pflegeplanung, Hilfsmittelversorgung,
+    ggf. Pflegegrad-Antragstellung/Höherstufung organisieren. (3) Entlassung in die Häuslichkeit — strukturierte
+    Überleitung an den nachsorgenden ambulanten Pflegedienst (Pflegeüberleitungsbogen), Hinweis auf Pflegeberatungsanspruch
+    nach § 7a SGB XI, Vermittlung an Pflegestützpunkt/Pflegekasse, Klärung Hilfsmittel/Häuslichkeit/Angehörigen-Einweisung.
+    Bei Trägeridentität (KZP + ambulanter Dienst gleicher Träger) ist die Wahlfreiheit der/des Versicherten
+    schriftlich zu dokumentieren (Vermeidung Interessenkonflikt). Abgrenzung zu § 39c SGB V (Übergangspflege
+    im Krankenhaus, max. 10 Tage, Krankenhausleistung) ist beschrieben — § 39c ist nicht Leistung der
+    KZP.'
   verantwortlich:
   - pdl
   - qmb
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: 'bei Aufnahme jedes/r KZP-Gastes/-Gästin aus dem Krankenhaus und bei jeder Entlassung in die Häuslichkeit;
-    Verfahrensanweisung selbst: vor Aufnahme des KZP-Betriebs vorhanden'
+  erste_faelligkeit: 'bei Aufnahme jedes/r KZP-Gastes/-Gästin aus dem Krankenhaus und bei jeder Entlassung
+    in die Häuslichkeit; Verfahrensanweisung selbst: vor Aufnahme des KZP-Betriebs vorhanden'
   nachweis:
     typ: ueberleitungsdokumentation-und-verfahrensanweisung
     format: pdf
@@ -55,8 +59,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigenständige OWiG-Sanktion in § 42 SGB XI; Konsequenzen über Vertragsrecht (Versorgungsvertrag §
-    72/§ 74 SGB XI) und ggf. Haftung. Sanktionsnorm manuell verifizieren.
+  rechtsgrundlage: Keine eigenständige OWiG-Sanktion in § 42 SGB XI; Konsequenzen über Vertragsrecht (Versorgungsvertrag
+    § 72/§ 74 SGB XI) und ggf. Haftung. Sanktionsnorm manuell verifizieren.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -72,19 +76,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7 / qm-research-agent v1.0.0
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Achse sonderfaelle. Trennung beachten: § 39c SGB V = Übergangspflege IM Krankenhaus (Krankenhausleistung, max. 10 Tage),
-  § 42 SGB XI = Kurzzeitpflege (Leistung der KZP-Einrichtung). § 7a SGB XI = Beratungsanspruch gegenüber der Pflegekasse,
-  KZP/ambulanter Dienst hat nur Hinweis-/Vermittlungspflicht. Bei Trägeridentität KZP + ambulanter Dienst Interessenkonflikt-Risiko
-  dokumentieren. Offene Punkte: konkrete MD-QPR-qb-Nummer (vermutlich QB 4 Versorgungsprozess), Aufbewahrungsfrist Überleitungsdoku
-  (default Pflegedoku 10 Jahre — manuell prüfen), Landesrecht (NRW WTG, BY PfleWoqG etc.), Existenz separater Bundes-/Landesrahmenvertrag
-  zur KZP-Überleitung. Sanktion: keine direkte OWiG, aber Versorgungsvertragsrisiko nach § 74 SGB XI.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: KERNFEHLER § 39c/§ 39e verwechselt: Die
+  Datei (recherche_notiz Z.82-83, Beschreibung Z.41, Tag ''sgb-v-39c'' Z.11, quelle.gesetz Z.13) bezeichnet
+  § 39c  FIX: Verbindlichkeitsverortung korrigieren: pflicht.beschreibung leitet die schriftliche Verfahrenspflicht
+  implizit aus dem KZP-Angebot (§ 42 SGB XI) ab. § FIX: § 39 Abs. 1a SGB V BESTÄTIGT: amtliche Überschrift
+  ''§ 39 Krankenhausbehandlung'', Entlassmanagement in Abs. 1a, Rahmenvertrag (GKV-SV/KBV/DKG) in Satz  OFFEN:
+  MD-QPR-Qualitätsbereich exakt: Datei nennt pruefteil ''1a''. Zuordnung Überleitung/Aufnahme zu QPR-QB
+  ist plausibel QB 1 ( OFFEN: Aufbewahrungsfrist der Überleitungsdokumentation (10 Jahre?) — Rechtsgrundlage
+  (Rahmenvertrag § 75 SGB XI bzw. Landesrec || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Achse sonderfaelle. Trennung beachten: § 39c SGB V = Übergangspflege
+  IM Krankenhaus (Krankenhausleistung, max. 10 Tage), § 42 SGB XI = Kurzzeitpflege (Leistung der KZP-Einrichtung).
+  § 7a SGB XI = Beratungsanspruch gegenüber der Pflegekasse, KZP/ambulanter Dienst hat nur Hinweis-/Vermittlungspflicht.
+  Bei Trägeridentität KZP + ambulanter Dienst Interessenkonflikt-Risiko dokumentieren. Offene Punkte:
+  konkrete MD-QPR-qb-Nummer (vermutlich QB 4 Versorgungsprozess), Aufbewahrungsfrist Überleitungsdoku
+  (default Pflegedoku 10 Jahre — manuell prüfen), Landesrecht (NRW WTG, BY PfleWoqG etc.), Existenz separater
+  Bundes-/Landesrahmenvertrag zur KZP-Überleitung. Sanktion: keine direkte OWiG, aber Versorgungsvertragsrisiko
+  nach § 74 SGB XI.'
 inferenz:
 - wenn:
     branche:
@@ -95,14 +113,15 @@ inferenz:
       - kurzzeitpflege-§42
   dann:
     status_vorschlag: erforderlich
-    begruendung: Träger bietet Kurzzeitpflege nach § 42 SGB XI an — Verfahrensanweisung zur Überleitung Krankenhaus → KZP
-      → Häuslichkeit ist Kernprozess (Aufnahme aus Entlassmanagement § 39 Abs. 1a SGB V, KZP-Verlauf, Entlassüberleitung mit
-      Hinweis auf Pflegeberatung § 7a SGB XI) und vor Aufnahme des KZP-Betriebs vorzuhalten.
+    begruendung: Träger bietet Kurzzeitpflege nach § 42 SGB XI an — Verfahrensanweisung zur Überleitung
+      Krankenhaus → KZP → Häuslichkeit ist Kernprozess (Aufnahme aus Entlassmanagement § 39 Abs. 1a SGB
+      V, KZP-Verlauf, Entlassüberleitung mit Hinweis auf Pflegeberatung § 7a SGB XI) und vor Aufnahme
+      des KZP-Betriebs vorzuhalten.
     next_steps:
     - 'Verfahrensanweisung Überleitungsmanagement KZP erstellen (3 Phasen: Aufnahme/Verlauf/Entlassung)'
     - Aufnahme-Assessment-Vorlage binnen 24 h + Pflegeüberleitungsbogen einführen
-    - 'Bei Trägeridentität (KZP + ambulanter Dienst): schriftliche Wahlfreiheits-Dokumentation einrichten (Interessenkonflikt
-      § 7a)'
+    - 'Bei Trägeridentität (KZP + ambulanter Dienst): schriftliche Wahlfreiheits-Dokumentation einrichten
+      (Interessenkonflikt § 7a)'
     - Abgrenzung zu § 39c SGB V (Übergangspflege im KH) in VA dokumentieren
     review_in_monaten: 12
 - wenn:
@@ -114,9 +133,9 @@ inferenz:
       - kurzzeitpflege-§42
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Träger bietet weder Kurzzeitpflege als Branche noch rechnet Leistungen nach § 42 SGB XI ab — Überleitungsmanagement
-      KZP greift mangels KZP-Betrieb nicht. Allgemeine Überleitungs-/Aufnahme-Prozesse werden über andere Pflichten (ambulante/stationäre
-      Pflegeplanung) abgedeckt.
+    begruendung: Träger bietet weder Kurzzeitpflege als Branche noch rechnet Leistungen nach § 42 SGB
+      XI ab — Überleitungsmanagement KZP greift mangels KZP-Betrieb nicht. Allgemeine Überleitungs-/Aufnahme-Prozesse
+      werden über andere Pflichten (ambulante/stationäre Pflegeplanung) abgedeckt.
     review_in_monaten: 24
 - wenn:
     branche:
@@ -128,10 +147,35 @@ inferenz:
       - kurzzeitpflege-§42
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Ambulanter/stationärer Dienst ohne aktuelle KZP-Leistung — Pflicht wird erst relevant, wenn das Leistungsspektrum
-      um Kurzzeitpflege § 42 SGB XI erweitert wird (z.B. eingestreute KZP-Plätze, KZP-Solitär). Bis dahin Pflegeüberleitungsbogen-Empfangsseite
-      als Schnittstellenprozess sinnvoll, aber keine eigenständige KZP-VA nötig.
+    begruendung: Ambulanter/stationärer Dienst ohne aktuelle KZP-Leistung — Pflicht wird erst relevant,
+      wenn das Leistungsspektrum um Kurzzeitpflege § 42 SGB XI erweitert wird (z.B. eingestreute KZP-Plätze,
+      KZP-Solitär). Bis dahin Pflegeüberleitungsbogen-Empfangsseite als Schnittstellenprozess sinnvoll,
+      aber keine eigenständige KZP-VA nötig.
     next_steps:
-    - 'Bei Aufnahme von KZP-Gästen / Versorgungsvertragserweiterung § 42 SGB XI: Pflicht reaktivieren und VA aufsetzen'
+    - 'Bei Aufnahme von KZP-Gästen / Versorgungsvertragserweiterung § 42 SGB XI: Pflicht reaktivieren
+      und VA aufsetzen'
     - Schnittstellenseite (Empfang Pflegeüberleitungsbogen aus KZP) im laufenden Aufnahmeprozess sicherstellen
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'KERNFEHLER § 39c/§ 39e verwechselt: Die Datei (recherche_notiz Z.82-83, Beschreibung Z.41, Tag ''sgb-v-39c''
+    Z.11, quelle.gesetz Z.13) bezeichnet § 39c SGB V als ''Übergangspflege IM Krankenhaus (Kranken'
+  - 'Verbindlichkeitsverortung korrigieren: pflicht.beschreibung leitet die schriftliche Verfahrenspflicht
+    implizit aus dem KZP-Angebot (§ 42 SGB XI) ab. § 42 SGB XI enthält bestätigt KEINE Verfahrens-, Do'
+  - '§ 39 Abs. 1a SGB V BESTÄTIGT: amtliche Überschrift ''§ 39 Krankenhausbehandlung'', Entlassmanagement
+    in Abs. 1a, Rahmenvertrag (GKV-SV/KBV/DKG) in Satz 9 — Angabe ''§ 39 Abs. 1a Satz 9 SGB V'' in Z.18
+    ist'
+  - '§ 7a SGB XI BESTÄTIGT: amtliche Überschrift ''Pflegeberatung'', individueller Anspruch des Versicherten
+    gegenüber der Pflegekasse — Hinweis-/Vermittlungspflicht der KZP-Einrichtung (Z.39, Z.83) ist sach'
+  - '§ 42 SGB XI BESTÄTIGT: amtliche Überschrift ''Kurzzeitpflege'', Pflegegrad 2-5, max. 8 Wochen/Kalenderjahr,
+    Leistungsbetrag i.V.m. § 42a SGB XI. Keine OWiG-/Bußgeldregelung enthalten — sanktion.ordnungs'
+  - 'sanktion.rechtsgrundlage präzisieren: § 121 SGB XI (Bußgeldvorschrift, bis 2.500 EUR) erfasst KZP-Überleitung
+    NICHT; das in der Datei genannte ''§ 72/§ 74 SGB XI'' ist als Konsequenznorm korrekt — § 74 '

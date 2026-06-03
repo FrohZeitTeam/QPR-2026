@@ -1,0 +1,63 @@
+id: mdqpr-sgb-v-3-aerztliche-verordnung-der-phkp-inkl-behandlungsplan
+titel: Ärztliche Verordnung der pHKP inkl. Behandlungsplan (HKP-RL Ziffer/Nr. 27a)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Häusliche Krankenpflege-Richtlinie (HKP-RL) des G-BA, Leistungsverzeichnis Nr. 27a — psychiatrische
+    häusliche Krankenpflege (Richtlinie nach § 92 Abs. 1 Satz 2 Nr. 6 SGB V)
+  paragraph: Leistungsverzeichnis Nr. 27a HKP-RL (i.V.m. § 3 / § 4 HKP-RL zur ärztlichen Verordnung und
+    zum Behandlungsplan)
+  link: https://www.g-ba.de/richtlinien/11/
+  abgerufen: '2026-06-02'
+  fassung: HKP-RL Stammfassung 17.09.2009 i.d.F. Änderungsbeschluss 16.10.2025, in Kraft seit 12.12.2025
+    — gilt fort am 1.7.2026 (G
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: pruefung
+  beschreibung: 'pHKP ist nur auf Basis einer ärztlichen Verordnung verordnungs- und leistungsfähig. Bestandteil
+    der Verordnung ist ein ärztlicher Behandlungsplan mit Indikation, Fähigkeitsstörungen, Behandlungsziel
+    und Behandlungsschritten; der GAF-Wert ist auf der Verordnung anzugeben (Regelindikationen GAF ≤ 50;
+    in begründeten Einzelfällen bei Diagnosen F00–F99 GAF ≤ 40). Genau diese An-/Verordnung inkl. Behandlungsplan
+    ist der Maßstab, gegen den der MD prüft, ob die durchgeführten Maßnahmen nach Inhalt und Umfang der
+    An-/Verordnung und dem Behandlungsplan entsprechen (QPR Teil 1a, QB3.3.3; D-Trigger laut Katalog:
+    ''pHKP nicht verordnungsgemäß'').'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.3
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.3.3) | Erfüllung: Die aktuelle
+  ärztliche Verordnung der pHKP inkl. Behandlungsplan muss in der Patientenakte prüffähig vorliegen; die
+  Pflegedokumentation (Maßnahmen-/Pflegeplanung, Durchführungsnachweise) muss belegen, dass die tatsächlich
+  erbrachten Maßnahmen nach Inhalt und Umfang der Verordnung und den im Behandlungsplan formulierten Therapiezielen
+  entsprechen. Therapieziel-bezogene Nicht-Durchführung / Abweichu'

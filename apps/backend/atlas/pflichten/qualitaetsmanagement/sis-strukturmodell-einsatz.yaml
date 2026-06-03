@@ -9,13 +9,15 @@ tags:
 - pflegeprozess
 - qpr
 quelle:
-  gesetz: Maßstäbe und Grundsätze (MuG ambulant) nach § 113 SGB XI iVm Qualitätsprüfungs-Richtlinien (QPR ambulant) nach §
-    114a SGB XI
+  gesetz: Maßstäbe und Grundsätze (MuG ambulant) nach § 113 SGB XI iVm Qualitätsprüfungs-Richtlinien (QPR
+    ambulant) nach § 114a SGB XI
   paragraph: § 113 SGB XI, § 114a SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: MuG ambulant — Abschnitt Pflegeprozess/Dokumentation (genauer Abschnitt zu verifizieren); QPR ambulant
-    — Qualitätsbereich Pflegeprozess / Erfassung pflegerelevanter Informationen
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: MuG ambulant — Abschnitt Pflegeprozess/Dokumentation (genauer Abschnitt zu verifizieren);
+    QPR ambulant — Qualitätsbereich Pflegeprozess / Erfassung pflegerelevanter Informationen
+  fassung: SGB XI § 113 Stand 01.01.2026 (BEEP, G. v. 22.12.2025 BGBl. I Nr. 371); MuG ambulant Fassung
+    28.04.2025, gültig ab 01.07
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,20 +28,21 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: dokumentation
-  beschreibung: Jeder ambulante Pflegedienst muss den Pflegeprozess für jede pflegebedürftige Person strukturiert dokumentieren
-    — Anamnese/Informationssammlung, Risikoeinschätzung, individueller Maßnahmenplan, Pflegebericht/Evaluation. Das von Verbänden
-    und GKV-Spitzenverband empfohlene Strukturmodell (SIS mit Themenfeldern, Risikomatrix, Maßnahmenplan, Pflegebericht) ist
-    faktischer Standard und wird von der MD-Qualitätsprüfung als Referenz herangezogen. Wer ein anderes Doku-System nutzt,
-    muss bei der Prüfung GLEICHWERTIGE inhaltliche Tiefe und Nachvollziehbarkeit belegen — die Beweislast liegt beim Pflegedienst.
-    Eine isolierte gesetzliche „SIS-Pflicht" existiert nicht; die Pflicht zur strukturierten Pflegeprozess-Doku ergibt sich
-    aus den MuG und wird über die QPR durchgesetzt.
+  beschreibung: Jeder ambulante Pflegedienst muss den Pflegeprozess für jede pflegebedürftige Person strukturiert
+    dokumentieren — Anamnese/Informationssammlung, Risikoeinschätzung, individueller Maßnahmenplan, Pflegebericht/Evaluation.
+    Das von Verbänden und GKV-Spitzenverband empfohlene Strukturmodell (SIS mit Themenfeldern, Risikomatrix,
+    Maßnahmenplan, Pflegebericht) ist faktischer Standard und wird von der MD-Qualitätsprüfung als Referenz
+    herangezogen. Wer ein anderes Doku-System nutzt, muss bei der Prüfung GLEICHWERTIGE inhaltliche Tiefe
+    und Nachvollziehbarkeit belegen — die Beweislast liegt beim Pflegedienst. Eine isolierte gesetzliche
+    „SIS-Pflicht" existiert nicht; die Pflicht zur strukturierten Pflegeprozess-Doku ergibt sich aus den
+    MuG und wird über die QPR durchgesetzt.
   verantwortlich:
   - pdl
   - qmb
   - alle-mitarbeitende
   frequenz: kontinuierlich
-  erste_faelligkeit: mit Aufnahme der Versorgung der pflegebedürftigen Person; Methoden-Entscheidung vor Betriebsaufnahme
-    bzw. vor erster MD-Prüfung
+  erste_faelligkeit: mit Aufnahme der Versorgung der pflegebedürftigen Person; Methoden-Entscheidung vor
+    Betriebsaufnahme bzw. vor erster MD-Prüfung
   nachweis:
     typ: pflegedokumentation-sis-oder-gleichwertig
     format: digital-signiert
@@ -48,9 +51,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine direkte OWi-Norm; mittelbare Folgen über § 115 SGB XI (Maßnahmenbescheid nach Qualitätsprüfung),
-    § 74 SGB XI (Kündigung Versorgungsvertrag bei gröblicher Pflichtverletzung), Vergütungskürzung über Landesrahmenverträge
-    nach § 75 SGB XI
+  rechtsgrundlage: keine direkte OWi-Norm; mittelbare Folgen über § 115 SGB XI (Maßnahmenbescheid nach
+    Qualitätsprüfung), § 74 SGB XI (Kündigung Versorgungsvertrag bei gröblicher Pflichtverletzung), Vergütungskürzung
+    über Landesrahmenverträge nach § 75 SGB XI
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -64,20 +67,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche, ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 (KI)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  WICHTIG: SIS/Strukturmodell ist KEINE harte Rechtspflicht mit eigener Norm — es ist faktischer Standard, abgeleitet aus
-  MuG (§ 113 SGB XI) und durchgesetzt via QPR (§ 114a SGB XI). Wer ohne SIS arbeitet, muss alternative Doku-Tiefe gleichwertig
-  belegen (Beweislast beim Dienst). Sanktion nur mittelbar (MD-Bewertung → Maßnahmenbescheid → ggf. Vertragsfolgen), keine
-  direkte OWi-/Bußgeldnorm. Vor Atlas-Reife review: (1) exakte Fundstelle in MuG ambulant ergänzen, (2) aktuelle QPR-Version
-  + QB-Aspekt-Codes (qb1.x Informationssammlung, qb2.x Maßnahmenplanung) verifizieren und in md_qpr_aspekt.betrifft eintragen,
-  (3) Aufbewahrungsfrist Pflegedoku aus Landesrahmenvertrag § 75 SGB XI ergänzen (i.d.R. 10 Jahre, aber landesabhängig), (4)
-  ggf. zweite Pflicht „Pflegebericht/Evaluation" als eigenes YAML ausgliedern.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: Vergütungskürzung
+  läuft NICHT über ''Landesrahmenverträge nach § 75 SGB XI''. § 75 SGB XI regelt ''Rahmenverträge, Bunde
+  FIX: sanktion.rechtsgrundlage präzisieren: Versorgungsvertrag-Kündigung erfolgt nach § 115 Abs. 2 SGB
+  XI iVm § 74 Abs. 1 SGB XI (schwerwiegende Fälle § 74  FIX: Verbindlichkeit bestätigt + Fundstelle ergänzen:
+  MuG sind nach § 113 Abs. 1 Satz 11 SGB XI ''für alle Pflegekassen und deren Verbände sowie für die zug
+  OFFEN: QPR ambulant Teil 1a (gültig 01.07.2026): exakte Qualitätsbereichs-/Aspekt-Codes für ''Erfassung
+  pflegerelevanter Informa OFFEN: Genaue Bezeichnung des Prüfteils: YAML setzt pruefteil ''1a'' — plausibel
+  (QPR ambulante Pflegedienste = Teil 1a), aber ge || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. WICHTIG: SIS/Strukturmodell ist KEINE harte Rechtspflicht
+  mit eigener Norm — es ist faktischer Standard, abgeleitet aus MuG (§ 113 SGB XI) und durchgesetzt via
+  QPR (§ 114a SGB XI). Wer ohne SIS arbeitet, muss alternative Doku-Tiefe gleichwertig belegen (Beweislast
+  beim Dienst). Sanktion nur mittelbar (MD-Bewertung → Maßnahmenbescheid → ggf. Vertragsfolgen), keine
+  direkte OWi-/Bußgeldnorm. Vor Atlas-Reife review: (1) exakte Fundstelle in MuG ambulant ergänzen, (2)
+  aktuelle QPR-Version + QB-Aspekt-Codes (qb1.x Informationssammlung, qb2.x Maßnahmenplanung) verifizieren
+  und in md_qpr_aspekt.betrifft eintragen, (3) Aufbewahrungsfrist Pflegedoku aus Landesrahmenvertrag §
+  75 SGB XI ergänzen (i.d.R. 10 Jahre, aber landesabhängig), (4) ggf. zweite Pflicht „Pflegebericht/Evaluation"
+  als eigenes YAML ausgliedern.'
 inferenz:
 - wenn:
     branche:
@@ -88,9 +105,9 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ambulante Pflegedienste mit SGB-XI-Versorgungsvertrag müssen den Pflegeprozess strukturiert dokumentieren
-      (MuG § 113 SGB XI); SIS/Strukturmodell ist faktischer Standard, alternative Doku muss gleichwertig sein — Beweislast
-      beim Dienst.
+    begruendung: Ambulante Pflegedienste mit SGB-XI-Versorgungsvertrag müssen den Pflegeprozess strukturiert
+      dokumentieren (MuG § 113 SGB XI); SIS/Strukturmodell ist faktischer Standard, alternative Doku muss
+      gleichwertig sein — Beweislast beim Dienst.
     next_steps:
     - 'Methoden-Entscheidung treffen: SIS/Strukturmodell ODER nachweislich gleichwertiges Doku-System'
     - Mitarbeitende schulen (SIS-Themenfelder, Risikomatrix, Maßnahmenplan, Pflegebericht)
@@ -101,8 +118,8 @@ inferenz:
       - pflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Diese Pflicht ist auf ambulante Pflege (MuG ambulant + QPR ambulant) zugeschnitten. Für stationäre/teilstationäre
-      Settings gelten eigene MuG/QPR-Regelwerke — separate Pflicht.
+    begruendung: Diese Pflicht ist auf ambulante Pflege (MuG ambulant + QPR ambulant) zugeschnitten. Für
+      stationäre/teilstationäre Settings gelten eigene MuG/QPR-Regelwerke — separate Pflicht.
     next_steps:
     - Bei späterem Aufbau eines ambulanten Standorts erneut prüfen
     review_in_monaten: 24
@@ -115,10 +132,35 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Ambulanter Dienst ohne SGB-XI-Leistungen (z.B. nur SGB V häusliche Krankenpflege oder private Zahler) unterliegt
-      nicht direkt MuG/QPR — strukturierte Pflegeprozess-Doku ist aber haftungs- und qualitätsrechtlich (§ 630f BGB Behandlungsdokumentation,
-      MDK-Prüfungen SGB V) faktisch trotzdem geboten.
+    begruendung: Ambulanter Dienst ohne SGB-XI-Leistungen (z.B. nur SGB V häusliche Krankenpflege oder
+      private Zahler) unterliegt nicht direkt MuG/QPR — strukturierte Pflegeprozess-Doku ist aber haftungs-
+      und qualitätsrechtlich (§ 630f BGB Behandlungsdokumentation, MDK-Prüfungen SGB V) faktisch trotzdem
+      geboten.
     next_steps:
     - Klären, welche Doku-Standards Kostenträger (Krankenkassen, Privatzahler) vertraglich verlangen
     - 'Empfehlung: SIS oder gleichwertiges System trotzdem einführen'
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage FALSCH: Vergütungskürzung läuft NICHT über ''Landesrahmenverträge nach §
+    75 SGB XI''. § 75 SGB XI regelt ''Rahmenverträge, Bundesempfehlungen und -vereinbarungen über die
+    pfleger'
+  - 'sanktion.rechtsgrundlage präzisieren: Versorgungsvertrag-Kündigung erfolgt nach § 115 Abs. 2 SGB
+    XI iVm § 74 Abs. 1 SGB XI (schwerwiegende Fälle § 74 Abs. 2). Der amtliche Titel ist § 74 ''Kündigung
+    vo'
+  - 'Verbindlichkeit bestätigt + Fundstelle ergänzen: MuG sind nach § 113 Abs. 1 Satz 11 SGB XI ''für
+    alle Pflegekassen und deren Verbände sowie für die zugelassenen Pflegeeinrichtungen unmittelbar verbindl'
+  - 'quelle.gesetz/Fundstelle präzisieren: Die SIS/Strukturmodell-Verankerung steht in MuG ambulant Kapitel
+    3.1.3 — EinSTEP-Erkenntnisse sind dort ''berücksichtigt'' (KEINE harte SIS-Pflicht). Das stützt die'
+  - 'quelle.gesetz Titel präzisieren: exakter amtlicher MuG-Titel = ''Maßstäbe und Grundsätze (MuG) für
+    die Qualität und Qualitätssicherung sowie für die Entwicklung eines einrichtungsinternen Qualitätsmana'
+  - 'quelle.paragraph QPR-Zuordnung präzisieren: QPR ambulant Teil 1a beruht prozedural auf § 114a Abs.
+    7 SGB XI (Durchführungs-Richtlinien, vom MD Bund im Benehmen mit GKV-SV/PKV-Prüfdienst beschlossen). '

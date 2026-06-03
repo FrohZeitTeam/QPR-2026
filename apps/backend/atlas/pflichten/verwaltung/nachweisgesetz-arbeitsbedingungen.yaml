@@ -11,8 +11,11 @@ quelle:
   gesetz: Nachweisgesetz (NachwG)
   paragraph: § 2
   link: https://www.gesetze-im-internet.de/nachwg/__2.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 2 Abs. 1 (Katalog wesentlicher Vertragsbedingungen), Fassung ab 01.08.2022 (Umsetzung EU-RL 2019/1152)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 2 Abs. 1 (Katalog wesentlicher Vertragsbedingungen), Fassung ab 01.08.2022 (Umsetzung
+    EU-RL 2019/1152)
+  fassung: Fassung ab 01.01.2025 (geändert durch das Vierte Bürokratieentlastungsgesetz — BEG IV v. 29.10.2024,
+    BGBl. 2024 I Nr. 32
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,20 +33,22 @@ geltungsbereich:
     min_beschaeftigte: 1
 pflicht:
   art: dokumentation
-  beschreibung: 'Der Arbeitgeber muss jedem Beschäftigten die wesentlichen Vertragsbedingungen schriftlich (Papier, eigenhändig
-    unterschrieben — elektronische Form ist ausgeschlossen) niederlegen und aushändigen. Seit 01.08.2022 ist der Pflicht-Katalog
-    stark erweitert (u.a. Probezeit, Vergütungs-Zusammensetzung inkl. Zuschläge/Überstunden, Ruhepausen/-zeiten, Fortbildungsanspruch,
-    Kündigungsverfahren inkl. Klagefrist, betriebliche Altersversorgung). Fristen gestaffelt: Kerninformationen am ersten
-    Arbeitstag, weitere binnen 7 Kalendertagen, restliche binnen einem Monat nach Beginn des Arbeitsverhältnisses. Bei Bestandsverträgen
-    (geschlossen vor 01.08.2022) besteht keine Bringschuld — aber auf Verlangen des Beschäftigten muss die Niederschrift binnen
-    7 Tagen (Kerninfos) bzw. einem Monat (Rest) nachgereicht werden. Bei Änderungen wesentlicher Vertragsbedingungen ist die
-    Niederschrift spätestens am Tag der Änderung zu aktualisieren (§ 3 NachwG).'
+  beschreibung: 'Der Arbeitgeber muss jedem Beschäftigten die wesentlichen Vertragsbedingungen schriftlich
+    (Papier, eigenhändig unterschrieben — elektronische Form ist ausgeschlossen) niederlegen und aushändigen.
+    Seit 01.08.2022 ist der Pflicht-Katalog stark erweitert (u.a. Probezeit, Vergütungs-Zusammensetzung
+    inkl. Zuschläge/Überstunden, Ruhepausen/-zeiten, Fortbildungsanspruch, Kündigungsverfahren inkl. Klagefrist,
+    betriebliche Altersversorgung). Fristen gestaffelt: Kerninformationen am ersten Arbeitstag, weitere
+    binnen 7 Kalendertagen, restliche binnen einem Monat nach Beginn des Arbeitsverhältnisses. Bei Bestandsverträgen
+    (geschlossen vor 01.08.2022) besteht keine Bringschuld — aber auf Verlangen des Beschäftigten muss
+    die Niederschrift binnen 7 Tagen (Kerninfos) bzw. einem Monat (Rest) nachgereicht werden. Bei Änderungen
+    wesentlicher Vertragsbedingungen ist die Niederschrift spätestens am Tag der Änderung zu aktualisieren
+    (§ 3 NachwG).'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: anlassbezogen
-  erste_faelligkeit: bei Einstellung — Kerninformationen am ersten Arbeitstag, weitere Angaben binnen 7 Tagen bzw. einem Monat
-    (§ 2 Abs. 1 NachwG)
+  erste_faelligkeit: bei Einstellung — Kerninformationen am ersten Arbeitstag, weitere Angaben binnen
+    7 Tagen bzw. einem Monat (§ 2 Abs. 1 NachwG)
   nachweis:
     typ: unterschriebene-niederschrift-arbeitsbedingungen
     format: papier
@@ -52,38 +57,52 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 2000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: NachwG § 4 (eingeführt durch Gesetz zur Umsetzung der EU-Arbeitsbedingungenrichtlinie, in Kraft seit 01.08.2022)
-    — Bußgeld bis 2.000 EUR je Verstoß; einzelne fehlende oder verspätet ausgehändigte Pflichtangaben können jeweils eigene
-    Ordnungswidrigkeit darstellen
+  rechtsgrundlage: NachwG § 4 (eingeführt durch Gesetz zur Umsetzung der EU-Arbeitsbedingungenrichtlinie,
+    in Kraft seit 01.08.2022) — Bußgeld bis 2.000 EUR je Verstoß; einzelne fehlende oder verspätet ausgehändigte
+    Pflichtangaben können jeweils eigene Ordnungswidrigkeit darstellen
   weitere_folgen: []
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (NachwG-Novelle 08/2022 berücksichtigt — erweiterter Katalog + Bußgeldbewehrung)
   bearbeiter: claude-opus-4-7-qm-research-agent
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) exakte Aufzählung der bußgeldbewehrten Tatbestände in § 4 NachwG (nicht alle § 2-Angaben sind sanktioniert),
-  (2) detaillierte Fristen-Staffelung pro Pflichtangabe nach § 2 Abs. 1 Satz 4, (3) Erfüllung durch Verweis auf Tarifvertrag/Betriebsvereinbarung
-  nach § 2 Abs. 4, (4) Aufbewahrungsfrist (NachwG selbst silent — Personalakte ~10 Jahre praxisüblich), (5) eigenständige
-  Pflicht zur Aktualisierung bei Vertragsänderung nach § 3 NachwG ggf. als separate Pflicht erfassen. Achtung Praxis-Falle:
-  viele Pflegedienst-Arbeitsverträge stammen aus Vor-08/2022-Zeit und sind formal weiter wirksam, lösen aber auf Mitarbeiter-Verlangen
-  sofortige Frist + Bußgeldrisiko aus. Elektronische Form (PDF/Signatur-Tool) ist nach § 2 Abs. 1 Satz 3 NachwG AUSGESCHLOSSEN
-  — Schriftform i.S.d. § 126 BGB zwingend.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH — quelle.fundstelle_in_quelle
+  veraltet: Es ist NICHT mehr die ''Fassung ab 01.08.2022'' maßgeblich. § 2 NachwG wurde durch das Vierte
+  Bürokrati FIX: KRITISCH — Form-Aussage falsch: pflicht.beschreibung behauptet ''schriftlich (Papier,
+  eigenhändig unterschrieben — elektronische Form ist ausgeschlosse FIX: KRITISCH — recherche_notiz letzter
+  Satz falsch/irreführend: ''Elektronische Form (PDF/Signatur-Tool) ist nach § 2 Abs. 1 Satz 3 NachwG
+  AUSGESCHLOSSEN — OFFEN: Genaue Reichweite der § 2a SchwarzArbG-Ausnahme für pflegenahe Tätigkeiten nicht
+  abschließend geprüft: Gebäudereinigung  OFFEN: Aufbewahrungsfrist im NachwG nicht geregelt (Gesetz silent);
+  praxisüblich Personalakte (Verjährungsfristen, ~3–10 J.). a || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) exakte Aufzählung
+  der bußgeldbewehrten Tatbestände in § 4 NachwG (nicht alle § 2-Angaben sind sanktioniert), (2) detaillierte
+  Fristen-Staffelung pro Pflichtangabe nach § 2 Abs. 1 Satz 4, (3) Erfüllung durch Verweis auf Tarifvertrag/Betriebsvereinbarung
+  nach § 2 Abs. 4, (4) Aufbewahrungsfrist (NachwG selbst silent — Personalakte ~10 Jahre praxisüblich),
+  (5) eigenständige Pflicht zur Aktualisierung bei Vertragsänderung nach § 3 NachwG ggf. als separate
+  Pflicht erfassen. Achtung Praxis-Falle: viele Pflegedienst-Arbeitsverträge stammen aus Vor-08/2022-Zeit
+  und sind formal weiter wirksam, lösen aber auf Mitarbeiter-Verlangen sofortige Frist + Bußgeldrisiko
+  aus. Elektronische Form (PDF/Signatur-Tool) ist nach § 2 Abs. 1 Satz 3 NachwG AUSGESCHLOSSEN — Schriftform
+  i.S.d. § 126 BGB zwingend.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: NachwG § 2 gilt fuer JEDES Arbeitsverhaeltnis — sobald mindestens 1 Beschaeftigte:r vorhanden ist, muss die
-      schriftliche Niederschrift der wesentlichen Arbeitsbedingungen (Papierform, eigenhaendig unterschrieben) ausgehaendigt
-      werden. Kerninfos am ersten Arbeitstag, weitere binnen 7 Tagen bzw. 1 Monat. Bussgeld bis 2.000 EUR je Verstoss (§ 4
-      NachwG).
+    begruendung: NachwG § 2 gilt fuer JEDES Arbeitsverhaeltnis — sobald mindestens 1 Beschaeftigte:r vorhanden
+      ist, muss die schriftliche Niederschrift der wesentlichen Arbeitsbedingungen (Papierform, eigenhaendig
+      unterschrieben) ausgehaendigt werden. Kerninfos am ersten Arbeitstag, weitere binnen 7 Tagen bzw.
+      1 Monat. Bussgeld bis 2.000 EUR je Verstoss (§ 4 NachwG).
     next_steps:
     - Vorlage 'Niederschrift wesentlicher Arbeitsbedingungen' (Stand 08/2022) bereitstellen
     - 'Pruefen: Bestandsvertraege vor 01.08.2022 — auf Verlangen binnen 7 Tagen/1 Monat nachreichen'
@@ -95,8 +114,35 @@ inferenz:
       eq: 0
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne Beschaeftigte (reiner Inhaber-Betrieb, keine Angestellten/Minijobber/Azubis) existiert kein Arbeitsverhaeltnis
-      i.S.d. NachwG. Pflicht greift erst ab erster Einstellung — dann jedoch sofort.
+    begruendung: Ohne Beschaeftigte (reiner Inhaber-Betrieb, keine Angestellten/Minijobber/Azubis) existiert
+      kein Arbeitsverhaeltnis i.S.d. NachwG. Pflicht greift erst ab erster Einstellung — dann jedoch sofort.
     next_steps:
-    - Bei geplanter Einstellung Vorlage rechtzeitig vor Arbeitsbeginn vorbereiten (Kerninfos sind am ERSTEN Arbeitstag faellig)
+    - Bei geplanter Einstellung Vorlage rechtzeitig vor Arbeitsbeginn vorbereiten (Kerninfos sind am ERSTEN
+      Arbeitstag faellig)
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'KRITISCH — quelle.fundstelle_in_quelle veraltet: Es ist NICHT mehr die ''Fassung ab 01.08.2022''
+    maßgeblich. § 2 NachwG wurde durch das Vierte Bürokratieentlastungsgesetz (BEG IV) mit Wirkung zum
+    01.01.'
+  - 'KRITISCH — Form-Aussage falsch: pflicht.beschreibung behauptet ''schriftlich (Papier, eigenhändig
+    unterschrieben — elektronische Form ist ausgeschlossen)''. Seit 01.01.2025 erlaubt § 2 Abs. 1 Satz
+    2 Nac'
+  - 'KRITISCH — recherche_notiz letzter Satz falsch/irreführend: ''Elektronische Form (PDF/Signatur-Tool)
+    ist nach § 2 Abs. 1 Satz 3 NachwG AUSGESCHLOSSEN — Schriftform i.S.d. § 126 BGB zwingend.'' Das ist
+    s'
+  - 'KRITISCH — inferenz[0].next_steps[3] (''Sicherstellen: KEINE elektronische Form — Schriftform i.S.d.
+    § 126 BGB zwingend'') ist sachlich falsch und muss gelöscht/ersetzt werden durch Hinweis, dass Textfo'
+  - 'inferenz[0].begruendung wiederholt implizit die Papierform-Annahme (''Papierform, eigenhaendig unterschrieben'')
+    — anpassen: Textform/elektronische Übermittlung nun Standardoption.'
+  - 'Frist-Verweis präzisieren: Die Fristen-Staffelung steht in der aktuellen Fassung in § 2 Abs. 1 Satz
+    9 (nicht mehr Satz 4). Auf Verlangen Papierform ''in der Form der Sätze 1 und 8'' (§ 2 Abs. 1 S. 3).
+    q'

@@ -1,0 +1,78 @@
+id: mdqpr-rahmenvertrag-75-10-schriftliche-regelungen-fuer-den-umgang
+titel: Schriftliche Regelungen für den Umgang mit medizinischen und nichtmedizinischen Notfällen (Notfallvorbereitung
+  des Leistungserbringers)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Rahmenempfehlungen nach § 132l Abs. 1 SGB V zur Versorgung mit außerklinischer Intensivpflege
+  paragraph: '§ 10 Abs. 5 Satz 2 (KORRIGIERT: zuvor fälschlich ''§ 9 Abs. 5 Satz 2''). Weitere Pinpoints:
+    24/7- und persönliche Erreichbarkeit = § 9 Abs. 1; Notfall-/Sicherheitskonzept für Wohneinheiten =
+    § 7 Abs. 10 Satz 4 lit. c; Stromausfall-Vorkehrungen bei technologieabhängigen Versorgungen = § 7
+    Abs. 10 Satz 4 lit. d; Fortbildung ''Einleitung, Durchführung von Notfallmaßnahmen'' = § 10 (Maßnahmen
+    zur Qualitätssicherung, Fortbildungskatalog); Sanktionen = § 20.'
+  link: https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/ambulante_leistungen/ausserklinische_intensivpflege/AKI-Rahmenempfehlung-2023-04-03.pdf
+  abgerufen: '2026-06-03'
+  fassung: Rahmenempfehlungen nach § 132l Abs. 1 SGB V vom 03.04.2023 (Kopfzeile 'Rahmenempfehlungen nach
+    § 132l Abs. 1 SGB V ... v
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: schulung
+  beschreibung: '§ 10 Abs. 5 Satz 2 (wortgenau am amtlichen GKV-SV-PDF per pypdf gegengelesen): ''Der
+    Leistungserbringer verfügt über geeignete schriftliche Regelungen für den Umgang mit medizinischen
+    Notfällen (vor allem zu Trachealkanülenzwischenfällen, Beatmungszwischenfällen) und zum Umgang mit
+    nichtmedizinischen Notfällen (vor allem Stromausfall, Brand, Wasserschäden, Gerätedefekte).'' Diese
+    Klausel sitzt in § 10 (''Maßnahmen zur Qualitätssicherung einschließlich Anforderungen an ein [Qualitätsmanagement]''),
+    Absatz (5) Satz 2 — NICHT in § 9. § 9 (''Einzelheiten zu Inhalt und Umfang der Zusammenarbeit des
+    Leistungserbringers mit der verordnenden Ärztin/dem verordnenden Arzt ...'') regelt in Abs. 1 separat
+    die Erreichbarkeit: Satz 1 ''an allen Tagen der Woche über 24 Stunden ... erreichbar'', Satz 2 ''Eine
+    persönliche Erreichbarkeit muss gewährleistet sein.'' Für Wohneinheiten verlangt § 7 Abs. 10 (''Notfallmanagement
+    und Hygiene'') Satz 4 lit. c ''Ein für die Wohneinheit entsprechendes Notfall- und Sicherheitskonzept
+    hat vorzuliegen und ist nachzuweisen'' und lit. d ''Vorkehrungen zum Umgang bei Stromausfall müssen
+    bei technologieabhängigen Versorgungen von Versicherten bestehen.'' Die Fortbildungsverpflichtung
+    u.a. zu ''Einleitung, Durchführung von Notfallmaßnahmen'' steht im Fortbildungskatalog des § 10. Alle
+    Pinpoints per pypdf-Extraktion am amtlichen PDF gegengelesen.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.2
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Bundeseinheitliche Rahmenempfehlung
+  (§ 132l Abs. 1 SGB V); die konkrete vertragliche Bindung erfolgt jedoch über den einzelnen Vertrag nach
+  § 132l Abs. 5 SGB V zwischen den Landesverbänden der Krankenkassen/Ersatzkassen und dem Leistungserbringer
+  (regional/kassenspezifisch ausgestaltet). Diese Vertragsebene (§ 132l Abs. 5) ist die landes-/kassenrechtsabhängige
+  Schicht für die spätere 16-Länder-Phase — hier nicht ausrecherchiert. | FREIGABE: externer Rechtsreview
+  empfohlen (QB-Items: qb3.2.2) | Erfüllung: Vorhalten und Anwenden eines schriftlichen Notfall-/Krisenkonzepts,
+  das medizinische Zwischenfälle (Trachealkanüle, Beatmung) UND nichtmedizinische Notfälle (Stromausfall,
+  Brand, Wasser, Gerätedefekt) abdeckt (§ 10 Abs. 5 Satz 2); Nachweis 24/7- und persönlicher Erreichbarkeit
+  (§ 9 Abs. 1); bei technologieabhängiger Versorgung dokumentierte Stromausfall-Vorkehrung (§ 7 Abs. 10
+  Satz 4 lit. d) und f'

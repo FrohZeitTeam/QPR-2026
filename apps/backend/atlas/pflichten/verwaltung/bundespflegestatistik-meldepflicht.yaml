@@ -10,9 +10,11 @@ quelle:
   gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. Pflegestatistik-Verordnung (PflegeStatV)
   paragraph: § 109 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__109.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 109 Abs. 1–3 SGB XI (Bundesstatistik, Auskunftspflicht) i.V.m. PflegeStatV (Erhebungsmerkmale, Periodizität,
-    Stichtag)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 109 Abs. 1–3 SGB XI (Bundesstatistik, Auskunftspflicht) i.V.m. PflegeStatV (Erhebungsmerkmale,
+    Periodizität, Stichtag)
+  fassung: SGB XI § 109 geltende Fassung 2026; PflegeStatV (BJNR228200999) geltende Fassung; BStatG §
+    23 zuletzt geändert durch G v
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,18 +29,19 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: meldung
-  beschreibung: Jeder zugelassene Pflegedienst muss zweijährlich an das Statistische Landesamt seines Bundeslandes Daten zur
-    Bundespflegestatistik melden — typischerweise zum Stichtag 15. Dezember des Berichtsjahres. Abgefragt werden u.a. Träger,
-    Personal (Anzahl, Qualifikation, Beschäftigungsumfang), versorgte Pflegebedürftige (Anzahl, Pflegegrade, Leistungsarten)
-    und angebotene Leistungen. Die Auskunftspflicht ist bundesgesetzlich vorgeschrieben — Verweigerung oder verspätete/unvollständige
-    Meldung ist eine Ordnungswidrigkeit. Wird in der Praxis oft als lästig abgetan und vergessen, das Bußgeld-Risiko ist aber
-    real.
+  beschreibung: Jeder zugelassene Pflegedienst muss zweijährlich an das Statistische Landesamt seines
+    Bundeslandes Daten zur Bundespflegestatistik melden — typischerweise zum Stichtag 15. Dezember des
+    Berichtsjahres. Abgefragt werden u.a. Träger, Personal (Anzahl, Qualifikation, Beschäftigungsumfang),
+    versorgte Pflegebedürftige (Anzahl, Pflegegrade, Leistungsarten) und angebotene Leistungen. Die Auskunftspflicht
+    ist bundesgesetzlich vorgeschrieben — Verweigerung oder verspätete/unvollständige Meldung ist eine
+    Ordnungswidrigkeit. Wird in der Praxis oft als lästig abgetan und vergessen, das Bußgeld-Risiko ist
+    aber real.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: alle-2-jahre
-  erste_faelligkeit: mit Aufnahme des Betriebs zum nächsten Erhebungsstichtag (typ. 15. Dezember des Berichtsjahres); konkrete
-    Anschreiben kommen vom Statistischen Landesamt
+  erste_faelligkeit: mit Aufnahme des Betriebs zum nächsten Erhebungsstichtag (typ. 15. Dezember des Berichtsjahres);
+    konkrete Anschreiben kommen vom Statistischen Landesamt
   nachweis:
     typ: meldebogen-bestaetigung
     format: digital-signiert
@@ -47,22 +50,36 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Sanktionsnorm vor Atlas-Reife verifizieren (Verweis aus § 109 SGB XI auf BStatG § 23 wahrscheinlich; Bußgeldhöhe
-    nicht im YAML behauptet)
+  rechtsgrundlage: Sanktionsnorm vor Atlas-Reife verifizieren (Verweis aus § 109 SGB XI auf BStatG § 23
+    wahrscheinlich; Bußgeldhöhe nicht im YAML behauptet)
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-basiert, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Insbesondere: (1) aktuelle Fassung PflegeStatV (Stichtag 15.12.? Berichtsjahr-Schema?), (2) exakte OWi-/Bußgeldnorm (eigene
-  Norm in SGB XI/PflegeStatV oder Verweis auf § 23 BStatG bis 5.000 €), (3) ob Betreuungsdienste nach § 71 Abs. 1a SGB XI
-  miterfasst sind. geldbusse_bis_eur bewusst null gelassen, weil ohne Quellen-Direktbeleg nicht behauptbar.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: Platzhalter
+  (''vor Atlas-Reife verifizieren ... wahrscheinlich'') ersetzen durch verifizierte Norm: ''§ 23 BStatG
+  (Bußgeldvorsc FIX: sanktion.geldbusse_bis_eur: von null auf 5000 setzen — § 23 Abs. 3 BStatG: Geldbuße
+  bis zu fünftausend Euro; nun quellenbelegt, daher nicht mehr null. FIX: quelle.fundstelle_in_quelle:
+  präzisieren — Periodizität (zweijährlich) und Stichtag (15.12.) stammen NICHT aus § 109 SGB XI selbst
+  (dieser ermächtigt  OFFEN: Genauer Geltungsbereich für Betreuungsdienste nach § 71 Abs. 1a SGB XI: §
+  2 PflegeStatV nicht im Volltext gegen ''ambulan OFFEN: Ob neben § 23 BStatG eine zusätzliche/spezielle
+  Bußgeldnorm in SGB XI oder PflegeStatV existiert: in § 109 SGB XI und Pf || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Insbesondere: (1) aktuelle
+  Fassung PflegeStatV (Stichtag 15.12.? Berichtsjahr-Schema?), (2) exakte OWi-/Bußgeldnorm (eigene Norm
+  in SGB XI/PflegeStatV oder Verweis auf § 23 BStatG bis 5.000 €), (3) ob Betreuungsdienste nach § 71
+  Abs. 1a SGB XI miterfasst sind. geldbusse_bis_eur bewusst null gelassen, weil ohne Quellen-Direktbeleg
+  nicht behauptbar.'
 inferenz:
 - wenn:
     leistung:
@@ -77,8 +94,9 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: Zugelassene Pflegedienste/-einrichtungen nach SGB XI in den von PflegeStatV erfassten Branchen unterliegen
-      der zweijährlichen Auskunftspflicht zur Bundespflegestatistik (§ 109 SGB XI i.V.m. PflegeStatV). Verweigerung ist Ordnungswidrigkeit.
+    begruendung: Zugelassene Pflegedienste/-einrichtungen nach SGB XI in den von PflegeStatV erfassten
+      Branchen unterliegen der zweijährlichen Auskunftspflicht zur Bundespflegestatistik (§ 109 SGB XI
+      i.V.m. PflegeStatV). Verweigerung ist Ordnungswidrigkeit.
     next_steps:
     - Zustaendiges Statistisches Landesamt identifizieren (richtet sich nach Standort-Bundesland)
     - Anschreiben/Erhebungsbogen abwarten oder proaktiv anfordern (Stichtag typ. 15.12. des Berichtsjahres)
@@ -92,9 +110,9 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Die Bundespflegestatistik nach § 109 SGB XI / PflegeStatV erfasst zugelassene Pflegeeinrichtungen mit SGB-XI-Versorgungsvertrag.
-      Ohne SGB-XI-Abrechnung (z.B. reine Privatzahler/SGB-V-Haeusliche-Krankenpflege) besteht keine Auskunftspflicht in dieser
-      Erhebung.
+    begruendung: Die Bundespflegestatistik nach § 109 SGB XI / PflegeStatV erfasst zugelassene Pflegeeinrichtungen
+      mit SGB-XI-Versorgungsvertrag. Ohne SGB-XI-Abrechnung (z.B. reine Privatzahler/SGB-V-Haeusliche-Krankenpflege)
+      besteht keine Auskunftspflicht in dieser Erhebung.
     next_steps:
     - Bei spaeterer SGB-XI-Zulassung Status erneut pruefen
     - Pruefen, ob andere Statistik-/Meldepflichten (z.B. SGB V, Landesstatistiken) greifen
@@ -111,12 +129,35 @@ inferenz:
   dann:
     status_vorschlag: klaerung-noetig
     begruendung: Branchen wie Hospiz, betreutes Wohnen und Pflege-WG nach §38a sind nicht im PflegeStatV-Standard-Geltungsbereich.
-      Ob im Einzelfall (z.B. Betreuungsdienste nach § 71 Abs. 1a SGB XI, gemischter Betrieb) eine Meldepflicht greift, muss
-      anhand der konkreten Zulassung/Vertragslage geprueft werden. Vocabulary bildet 'zugelassen-nach-SGB-XI' nicht eigenstaendig
-      ab — Klaerung anhand Versorgungsvertrag.
+      Ob im Einzelfall (z.B. Betreuungsdienste nach § 71 Abs. 1a SGB XI, gemischter Betrieb) eine Meldepflicht
+      greift, muss anhand der konkreten Zulassung/Vertragslage geprueft werden. Vocabulary bildet 'zugelassen-nach-SGB-XI'
+      nicht eigenstaendig ab — Klaerung anhand Versorgungsvertrag.
     next_steps:
-    - Pruefen, ob ein SGB-XI-Versorgungsvertrag (§ 72 SGB XI) oder Anerkennung als Betreuungsdienst (§ 71 Abs. 1a SGB XI)
-      besteht
+    - Pruefen, ob ein SGB-XI-Versorgungsvertrag (§ 72 SGB XI) oder Anerkennung als Betreuungsdienst (§
+      71 Abs. 1a SGB XI) besteht
     - Bei Statistischem Landesamt anfragen, ob Einrichtung in PflegeStatV-Erhebung gefuehrt wird
-    - 'Ergebnis im Profil ablegen, Regel ggf. praezisieren (Vorschlag: Vocabulary um Feld ''org.sgb_xi_zulassung'' ergaenzen)'
+    - 'Ergebnis im Profil ablegen, Regel ggf. praezisieren (Vorschlag: Vocabulary um Feld ''org.sgb_xi_zulassung''
+      ergaenzen)'
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage: Platzhalter (''vor Atlas-Reife verifizieren ... wahrscheinlich'') ersetzen
+    durch verifizierte Norm: ''§ 23 BStatG (Bußgeldvorschrift) i.V.m. § 15 BStatG'' — die Pflegestatistik
+    i'
+  - 'sanktion.geldbusse_bis_eur: von null auf 5000 setzen — § 23 Abs. 3 BStatG: Geldbuße bis zu fünftausend
+    Euro; nun quellenbelegt, daher nicht mehr null.'
+  - 'quelle.fundstelle_in_quelle: präzisieren — Periodizität (zweijährlich) und Stichtag (15.12.) stammen
+    NICHT aus § 109 SGB XI selbst (dieser ermächtigt zu ''jährlichen Erhebungen''), sondern aus § 4 Pfleg'
+  - 'quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikationsdatum).'
+  - 'beschreibung/Hinweis: Klarstellen, dass das Gesetz (§ 109 SGB XI) jährliche Erhebungen ermächtigt,
+    die tatsächliche zweijährliche Kadenz aber durch die PflegeStatV festgelegt ist (Erhebungen seit 1999'
+  - 'recherche_notiz/atlas_reife: offene Punkte (1)-(2) sind nun aufgelöst — PflegeStatV-Fassung mit Stichtag
+    15.12. und zweijährlichem Schema bestätigt; OWi-/Bußgeldnorm als § 23 BStatG (bis 5.000 EUR) ve'

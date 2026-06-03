@@ -9,12 +9,14 @@ tags:
 - pflegekasse-meldung
 quelle:
   gesetz: Sozialgesetzbuch XI (SGB XI) — Soziale Pflegeversicherung
-  paragraph: § 71 Abs. 2 i.V.m. § 72 Abs. 3 und § 74 SGB XI; Maßstäbe und Grundsätze (MuG) nach § 113 SGB XI ambulant; Landesrahmenverträge
-    nach § 75 SGB XI
+  paragraph: § 71 Abs. 2 i.V.m. § 72 Abs. 3 und § 74 SGB XI; Maßstäbe und Grundsätze (MuG) nach § 113
+    SGB XI ambulant; Landesrahmenverträge nach § 75 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__71.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 71 Abs. 2 SGB XI (Anforderungen an verantwortliche Pflegefachkraft); Strukturkriterien MuG ambulant
-    (Kapitel Strukturqualität, PDL und Stellvertretung jederzeit sichergestellt)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 71 Abs. 2 SGB XI (Anforderungen an verantwortliche Pflegefachkraft); Strukturkriterien
+    MuG ambulant (Kapitel Strukturqualität, PDL und Stellvertretung jederzeit sichergestellt)
+  fassung: SGB XI Fassung Stand 2026, zuletzt geändert durch Art. 8 des Gesetzes vom 16.04.2026; Begrifflichkeit
+    "Pflegefachperson"
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,29 +31,31 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: meldung
-  beschreibung: Der Pflegedienst muss dauerhaft eine verantwortliche Pflegefachkraft (PDL) nach § 71 Abs. 2 SGB XI sowie eine
-    gleich qualifizierte Stellvertretung vorhalten, die die PDL bei Urlaub, Krankheit oder Ausfall sofort vertreten kann.
-    Bei jedem Wechsel der PDL oder der Stellvertretung — sowie bei längerem Ausfall ohne unmittelbare Wiederbesetzung — muss
-    der Pflegedienst die Pflegekassen unverzüglich schriftlich informieren und Qualifikationsnachweise nachreichen. Wird die
-    PDL-Funktion länger als die im Landesrahmenvertrag vorgesehene Frist nicht (auch nicht vertretungsweise) wahrgenommen,
-    entfällt eine Zulassungsvoraussetzung — die Pflegekassen können den Versorgungsvertrag nach § 74 SGB XI kündigen.
+  beschreibung: Der Pflegedienst muss dauerhaft eine verantwortliche Pflegefachkraft (PDL) nach § 71 Abs.
+    2 SGB XI sowie eine gleich qualifizierte Stellvertretung vorhalten, die die PDL bei Urlaub, Krankheit
+    oder Ausfall sofort vertreten kann. Bei jedem Wechsel der PDL oder der Stellvertretung — sowie bei
+    längerem Ausfall ohne unmittelbare Wiederbesetzung — muss der Pflegedienst die Pflegekassen unverzüglich
+    schriftlich informieren und Qualifikationsnachweise nachreichen. Wird die PDL-Funktion länger als
+    die im Landesrahmenvertrag vorgesehene Frist nicht (auch nicht vertretungsweise) wahrgenommen, entfällt
+    eine Zulassungsvoraussetzung — die Pflegekassen können den Versorgungsvertrag nach § 74 SGB XI kündigen.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: anlassbezogen
-  erste_faelligkeit: bei Betriebsaufnahme (Benennung PDL + Stellvertretung); danach unverzüglich bei jedem Wechsel oder längerem
-    Ausfall — exakte Meldefrist landesabhängig laut Landesrahmenvertrag nach § 75 SGB XI
+  erste_faelligkeit: bei Betriebsaufnahme (Benennung PDL + Stellvertretung); danach unverzüglich bei jedem
+    Wechsel oder längerem Ausfall — exakte Meldefrist landesabhängig laut Landesrahmenvertrag nach § 75
+    SGB XI
   nachweis:
-    typ: Meldeschreiben an Pflegekassen + Qualifikationsnachweise (Weiterbildung 460 Std., Berufserlaubnis, Praxisnachweis)
-      + interner Vertretungsplan
+    typ: Meldeschreiben an Pflegekassen + Qualifikationsnachweise (Weiterbildung 460 Std., Berufserlaubnis,
+      Praxisnachweis) + interner Vertretungsplan
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 Abs. 2 SGB XI (Kündigung Versorgungsvertrag bei Wegfall der Zulassungsvoraussetzungen nach § 72 Abs.
-    3 SGB XI) — keine bußgeldbewehrte Ordnungswidrigkeit, sondern vertragsrechtliche Folge
+  rechtsgrundlage: § 74 Abs. 2 SGB XI (Kündigung Versorgungsvertrag bei Wegfall der Zulassungsvoraussetzungen
+    nach § 72 Abs. 3 SGB XI) — keine bußgeldbewehrte Ordnungswidrigkeit, sondern vertragsrechtliche Folge
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - entzug-betriebserlaubnis
@@ -67,20 +71,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Stand SGB XI + MuG ambulant
   bearbeiter: qm-research-agent (Claude Opus 4.7)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) Exakte Meldefrist pro Bundesland aus Landesrahmenvertrag nach § 75 SGB XI zitieren — Frist NICHT bundeseinheitlich,
-  teils „unverzüglich", teils konkret „binnen 4 Wochen". (2) Aktueller Wortlaut „Stellvertretung jederzeit sichergestellt"
-  aus MuG ambulant (GKV-Spitzenverband) wörtlich zitieren. (3) Qualifikation der Stellvertretung: in der Praxis gleiche Anforderungen
-  wie PDL (§ 71 Abs. 3 SGB XI), landesrechtlich teils explizit. (4) Übergangsfrist bei plötzlichem PDL-Ausfall (Tod, fristlose
-  Kündigung) ist nicht gesetzlich geregelt — Pflegekassen-Praxis: oft 3–6 Monate Schonfrist. (5) Sanktion bewusst ohne Geldbuße:
-  SGB XI enthält für diese Pflicht keine Bußgeldnorm; Folge ist Wegfall Versorgungsvertrag nach § 74 i.V.m. § 72 Abs. 3 SGB
-  XI. (6) Bei Hochreifung evtl. Aufsplittung in mehrere YAMLs je Bundesland.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH (Absatz-Fehler, Kernfehlerklasse):
+  § 71 Abs. 2 ist durchgehend FALSCH für den ambulanten Pflegedienst. Primärquelle: § 71 Abs. 1 = ambulante  FIX:
+  Da die YAML laut geltungsbereich AUCH stationär/teilstationär abdeckt: korrekt ist dann für ambulant
+  Abs. 1 UND für stationär Abs. 2 — die Pauschal-An FIX: SANKTIONSNORM-Fehler: sanktion.rechtsgrundlage
+  nennt ''§ 74 Abs. 2 SGB XI''. Korrekt ist § 74 Abs. 1 SGB XI (ordentliche Kündigung, Jahresfrist, bei
+  Weg OFFEN: Wörtliches MuG-Zitat (Maßstäbe und Grundsätze nach § 113 SGB XI, ambulant, GKV-Spitzenverband)
+  zur Aussage ''PDL/Stellver OFFEN: Konkrete Meldefrist je Bundesland aus dem jeweiligen Landesrahmenvertrag
+  nach § 75 SGB XI (i.d.R. § 9: Stellvertretung/M || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Exakte Meldefrist pro Bundesland
+  aus Landesrahmenvertrag nach § 75 SGB XI zitieren — Frist NICHT bundeseinheitlich, teils „unverzüglich",
+  teils konkret „binnen 4 Wochen". (2) Aktueller Wortlaut „Stellvertretung jederzeit sichergestellt" aus
+  MuG ambulant (GKV-Spitzenverband) wörtlich zitieren. (3) Qualifikation der Stellvertretung: in der Praxis
+  gleiche Anforderungen wie PDL (§ 71 Abs. 3 SGB XI), landesrechtlich teils explizit. (4) Übergangsfrist
+  bei plötzlichem PDL-Ausfall (Tod, fristlose Kündigung) ist nicht gesetzlich geregelt — Pflegekassen-Praxis:
+  oft 3–6 Monate Schonfrist. (5) Sanktion bewusst ohne Geldbuße: SGB XI enthält für diese Pflicht keine
+  Bußgeldnorm; Folge ist Wegfall Versorgungsvertrag nach § 74 i.V.m. § 72 Abs. 3 SGB XI. (6) Bei Hochreifung
+  evtl. Aufsplittung in mehrere YAMLs je Bundesland.'
 inferenz:
 - wenn:
     leistung:
@@ -97,9 +115,9 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständige ohne Beschäftigte haben (noch) keinen laufenden Pflegebetrieb mit PDL-Vertretungsbedarf.
-      Sobald operativ Personal beschäftigt und ein Versorgungsvertrag nach § 72 SGB XI angestrebt wird, greift die PDL- und
-      Stellvertretungs-Pflicht — daher anlassbezogen bei Betriebsaufnahme/Personalaufbau.
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben (noch) keinen laufenden Pflegebetrieb mit
+      PDL-Vertretungsbedarf. Sobald operativ Personal beschäftigt und ein Versorgungsvertrag nach § 72
+      SGB XI angestrebt wird, greift die PDL- und Stellvertretungs-Pflicht — daher anlassbezogen bei Betriebsaufnahme/Personalaufbau.
     next_steps:
     - Bei tatsächlichem Start des Pflegebetriebs PDL + gleich qualifizierte Stellvertretung benennen
     - Versorgungsvertrag-Antrag bei Pflegekassen vorbereiten
@@ -120,10 +138,10 @@ inferenz:
     org.bestehende_rollen.stellv_pdl: true
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: 'PDL und Stellvertretung sind bereits benannt — die Grundstruktur ist vermutlich erfüllt. Dennoch bleibt
-      die Pflicht laufend (anlassbezogen) bestehen: bei jedem Wechsel oder längerem Ausfall muss unverzüglich an die Pflegekassen
-      gemeldet werden. Qualifikationsnachweise (460-Std.-Weiterbildung, Berufserlaubnis, Praxisnachweis) und interner Vertretungsplan
-      müssen jederzeit vorzeigbar sein.'
+    begruendung: 'PDL und Stellvertretung sind bereits benannt — die Grundstruktur ist vermutlich erfüllt.
+      Dennoch bleibt die Pflicht laufend (anlassbezogen) bestehen: bei jedem Wechsel oder längerem Ausfall
+      muss unverzüglich an die Pflegekassen gemeldet werden. Qualifikationsnachweise (460-Std.-Weiterbildung,
+      Berufserlaubnis, Praxisnachweis) und interner Vertretungsplan müssen jederzeit vorzeigbar sein.'
     next_steps:
     - Aktualität der Qualifikationsnachweise PDL + Stellv prüfen (Weiterbildung, Berufserlaubnis)
     - Internen Vertretungsplan dokumentieren und im QM-Handbuch hinterlegen
@@ -145,14 +163,40 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: Bei jeder SGB-XI-Versorgung mit laufendem Personalbetrieb ist eine verantwortliche Pflegefachkraft (PDL)
-      nach § 71 Abs. 2 SGB XI plus gleich qualifizierte Stellvertretung Zulassungsvoraussetzung für den Versorgungsvertrag
-      nach § 72 SGB XI. Fehlt PDL oder Stellv. dauerhaft, kann der Versorgungsvertrag nach § 74 SGB XI gekündigt werden. Wechsel
-      müssen unverzüglich an die Pflegekassen gemeldet werden.
+    begruendung: Bei jeder SGB-XI-Versorgung mit laufendem Personalbetrieb ist eine verantwortliche Pflegefachkraft
+      (PDL) nach § 71 Abs. 2 SGB XI plus gleich qualifizierte Stellvertretung Zulassungsvoraussetzung
+      für den Versorgungsvertrag nach § 72 SGB XI. Fehlt PDL oder Stellv. dauerhaft, kann der Versorgungsvertrag
+      nach § 74 SGB XI gekündigt werden. Wechsel müssen unverzüglich an die Pflegekassen gemeldet werden.
     next_steps:
     - PDL mit 460-Std.-Weiterbildung + 2-Jahres-Praxis benennen
     - Gleich qualifizierte Stellvertretung benennen (jederzeit-Sicherstellung)
-    - Qualifikationsnachweise (Berufserlaubnis, Weiterbildungszertifikat, Praxisnachweis) sammeln und an Pflegekassen einreichen
+    - Qualifikationsnachweise (Berufserlaubnis, Weiterbildungszertifikat, Praxisnachweis) sammeln und
+      an Pflegekassen einreichen
     - Internen Vertretungsplan + Meldeprozess (an Pflegekassen bei Wechsel/Ausfall) etablieren
     - Landesrahmenvertrag nach § 75 SGB XI für konkrete Meldefrist im Bundesland prüfen
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'KRITISCH (Absatz-Fehler, Kernfehlerklasse): § 71 Abs. 2 ist durchgehend FALSCH für den ambulanten
+    Pflegedienst. Primärquelle: § 71 Abs. 1 = ambulante Pflegeeinrichtungen (Pflegedienste) ''unter ständig'
+  - 'Da die YAML laut geltungsbereich AUCH stationär/teilstationär abdeckt: korrekt ist dann für ambulant
+    Abs. 1 UND für stationär Abs. 2 — die Pauschal-Angabe ''Abs. 2'' für alles ist falsch. Empfehlung:
+    § '
+  - 'SANKTIONSNORM-Fehler: sanktion.rechtsgrundlage nennt ''§ 74 Abs. 2 SGB XI''. Korrekt ist § 74 Abs.
+    1 SGB XI (ordentliche Kündigung, Jahresfrist, bei Wegfall der Voraussetzungen des § 72 Abs. 3 Satz
+    1). '
+  - 'BEEP/Terminologie: Gesetzeswortlaut verwendet ''ausgebildete Pflegefachperson''/''Pflegefachperson''
+    (nicht ''Pflegefachkraft''). Felder, die statutarisch zitieren, sollten ''verantwortliche Pflegefachperson'
+  - 'recherche_notiz Punkt (3): ''gleiche Anforderungen wie PDL (§ 71 Abs. 3 SGB XI)'' — Abs. 3 ist die
+    Qualifikationsnorm der verantwortlichen Pflegefachperson; eine Stellvertretungs-/Qualifikationspflicht '
+  - 'quelle.paragraph i.V.m.-Kette: § 72 Abs. 3 ist korrekt, aber präzisieren auf § 72 Abs. 3 Satz 1 Nr.
+    1 (''den Anforderungen des § 71 genügen'') — das ist die exakte Zulassungsvoraussetzung, über die
+    § 71'

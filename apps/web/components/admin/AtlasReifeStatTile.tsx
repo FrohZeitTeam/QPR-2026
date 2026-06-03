@@ -12,16 +12,19 @@ interface Props {
   freigegeben: number;
   review: number;
   entwurf: number;
+  ueberarbeitung?: number;
 }
 
 const COLOR_FREIGEGEBEN = "#1E8449";
 const COLOR_REVIEW = "#F39C12";
+const COLOR_UEBERARBEITUNG = "#C0392B";
 const COLOR_ENTWURF = "#BDC3C7";
 
-export function AtlasReifeStatTile({ freigegeben, review, entwurf }: Props) {
-  const total = freigegeben + review + entwurf;
+export function AtlasReifeStatTile({ freigegeben, review, entwurf, ueberarbeitung = 0 }: Props) {
+  const total = freigegeben + review + ueberarbeitung + entwurf;
   const wFreigegeben = total > 0 ? freigegeben : 0;
   const wReview = total > 0 ? review : 0;
+  const wUeberarbeitung = total > 0 ? ueberarbeitung : 0;
   const wEntwurf = total > 0 ? entwurf : 1;
 
   return (
@@ -29,7 +32,7 @@ export function AtlasReifeStatTile({ freigegeben, review, entwurf }: Props) {
       <div
         className="flex h-1.5 w-full overflow-hidden rounded-full"
         role="img"
-        aria-label={`Atlas-Reifegrad: ${freigegeben} freigegeben, ${review} in Review, ${entwurf} Entwurf`}
+        aria-label={`Atlas-Reifegrad: ${freigegeben} freigegeben, ${review} in Review, ${ueberarbeitung} in Überarbeitung, ${entwurf} Entwurf`}
       >
         <span
           className="block h-full"
@@ -41,12 +44,19 @@ export function AtlasReifeStatTile({ freigegeben, review, entwurf }: Props) {
         />
         <span
           className="block h-full"
+          style={{ background: COLOR_UEBERARBEITUNG, flexGrow: wUeberarbeitung }}
+        />
+        <span
+          className="block h-full"
           style={{ background: COLOR_ENTWURF, flexGrow: wEntwurf }}
         />
       </div>
-      <div className="flex gap-3 text-[11px] text-gray-600">
+      <div className="flex flex-wrap gap-3 text-[11px] text-gray-600">
         <LegendDot color={COLOR_FREIGEGEBEN} label={`${freigegeben} freigegeben`} />
         <LegendDot color={COLOR_REVIEW} label={`${review} Review`} />
+        {ueberarbeitung > 0 && (
+          <LegendDot color={COLOR_UEBERARBEITUNG} label={`${ueberarbeitung} Überarbeitung`} />
+        )}
         <LegendDot color={COLOR_ENTWURF} label={`${entwurf} Entwurf`} />
       </div>
     </div>

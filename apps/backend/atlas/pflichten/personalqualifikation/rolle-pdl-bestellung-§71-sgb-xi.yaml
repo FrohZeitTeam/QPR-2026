@@ -8,15 +8,14 @@ tags:
 - versorgungsvertrag
 - qualifikation
 - weiterbildung
-readiness_qb_refs:
-- 4.1.1
-- 5.5.2
 quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
   paragraph: § 71
   link: https://www.gesetze-im-internet.de/sgb_11/__71.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 71 Abs. 1–3 SGB XI (verantwortliche Pflegefachkraft / Qualifikation)
+  fassung: 'Fassung in Kraft seit 01.01.2026 (zuletzt geändert durch BEEP / "Gesetz zur Befugniserweiterung
+    und Entbürokratisierung '
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,20 +29,22 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: bestellung
-  beschreibung: 'Jeder zugelassene Pflegedienst (ambulant wie stationär) muss eine verantwortliche Pflegefachkraft (Pflegedienstleitung,
-    PDL) schriftlich bestellen. Diese Person muss eine abgeschlossene Ausbildung als Pflegefachkraft (Altenpflege, Gesundheits-
-    und Krankenpflege, Pflegefachfrau/-mann), nachweisliche praktische Berufserfahrung als Pflegefachkraft (üblich: mindestens
-    zwei Jahre hauptberuflich innerhalb der letzten acht Jahre) sowie eine abgeschlossene Weiterbildung zur leitenden Pflegefachkraft
-    (in der Praxis: ca. 460 Stunden, je nach Landes-Weiterbildungsverordnung) vorweisen. Die Qualifikation ist gegenüber den
-    Pflegekassen im Rahmen des Versorgungsvertrags nach § 72 SGB XI nachzuweisen. Ohne fachlich geeignete PDL kein Versorgungsvertrag
-    — keine PDL = kein zugelassener Pflegedienst.'
+  beschreibung: 'Jeder zugelassene Pflegedienst (ambulant wie stationär) muss eine verantwortliche Pflegefachkraft
+    (Pflegedienstleitung, PDL) schriftlich bestellen. Diese Person muss eine abgeschlossene Ausbildung
+    als Pflegefachkraft (Altenpflege, Gesundheits- und Krankenpflege, Pflegefachfrau/-mann), nachweisliche
+    praktische Berufserfahrung als Pflegefachkraft (üblich: mindestens zwei Jahre hauptberuflich innerhalb
+    der letzten acht Jahre) sowie eine abgeschlossene Weiterbildung zur leitenden Pflegefachkraft (in
+    der Praxis: ca. 460 Stunden, je nach Landes-Weiterbildungsverordnung) vorweisen. Die Qualifikation
+    ist gegenüber den Pflegekassen im Rahmen des Versorgungsvertrags nach § 72 SGB XI nachzuweisen. Ohne
+    fachlich geeignete PDL kein Versorgungsvertrag — keine PDL = kein zugelassener Pflegedienst.'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme des Pflegebetriebs / vor Abschluss des Versorgungsvertrags; bei jedem Wechsel der PDL unverzüglich
-    neu
+  erste_faelligkeit: vor Aufnahme des Pflegebetriebs / vor Abschluss des Versorgungsvertrags; bei jedem
+    Wechsel der PDL unverzüglich neu
   nachweis:
-    typ: bestellungsurkunde-plus-qualifikationszertifikate (Berufsurkunde, Weiterbildungs-Zertifikat, Tätigkeitsnachweise)
+    typ: bestellungsurkunde-plus-qualifikationszertifikate (Berufsurkunde, Weiterbildungs-Zertifikat,
+      Tätigkeitsnachweise)
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
@@ -68,28 +69,43 @@ historie:
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
 - datum: '2026-05-31'
-  aenderung: als Alias von 'sgb-xi-§71-pdl-qualifikation-bestellung' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  aenderung: als Alias von 'sgb-xi-§71-pdl-qualifikation-bestellung' markiert (Dedup-Pass nach ADR 0002/0003,
+    dedup-aktionsplan)
   bearbeiter: lucas+claude (dedup-auto-apply)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Konkret zu klären: (1) Stundenzahl 460h Weiterbildung — § 71 SGB XI selbst nennt keine Stundenzahl, Wert stammt aus Landes-Weiterbildungsverordnungen,
-  ggf. landesspezifische Sub-Pflichten anlegen. (2) Wortlaut „zwei Jahre innerhalb der letzten fünf bzw. acht Jahre" — Gesetzesfassung
-  2026 prüfen. (3) Sanktion ist nicht bußgeldbewehrt, sondern vertragsrechtlich via §§ 72/74 SGB XI (Versagung/Kündigung Versorgungsvertrag)
-  — existenzbedrohend, aber kein OWiG-Tatbestand. (4) Stellvertretungsregelung für PDL ggf. als separate Pflicht-ID erfassen.
-  (5) Landesheimrechte (WTG NRW, BayPfleWoqG etc.) können Qualifikationsanforderungen ergänzen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Terminologie veraltet: ''Pflegefachkraft''
+  im titel und in beschreibung/inferenz durch ''verantwortliche Pflegefachperson'' bzw. ''ausgebildete
+  Pflegefachp FIX: fundstelle_in_quelle präzisieren: Qualifikationsanforderungen stehen NICHT ''Abs. 1–3''
+  verteilt, sondern speziell in § 71 Abs. 3. Abs. 1 = ambulante Pf FIX: recherche_notiz Punkt (1) FALSCH:
+  Die 460-Stunden-Weiterbildung steht direkt im Gesetz (§ 71 Abs. 3: ''Weiterbildungsmaßnahme für leitende
+  Funktionen m OFFEN: Genaue Satznummern innerhalb § 71 Abs. 3 (WebFetch lieferte ''Satz 1–4'' Ausbildung/Erfahrung,
+  ''Satz 5'' 460h, ''Satz 8'' Bet OFFEN: Ob die ''Schriftform'' der Bestellung anderweitig verbindlich
+  gefordert ist (z. B. über GKV-Spitzenverband-Maßstäbe/Versor || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Konkret zu klären: (1) Stundenzahl
+  460h Weiterbildung — § 71 SGB XI selbst nennt keine Stundenzahl, Wert stammt aus Landes-Weiterbildungsverordnungen,
+  ggf. landesspezifische Sub-Pflichten anlegen. (2) Wortlaut „zwei Jahre innerhalb der letzten fünf bzw.
+  acht Jahre" — Gesetzesfassung 2026 prüfen. (3) Sanktion ist nicht bußgeldbewehrt, sondern vertragsrechtlich
+  via §§ 72/74 SGB XI (Versagung/Kündigung Versorgungsvertrag) — existenzbedrohend, aber kein OWiG-Tatbestand.
+  (4) Stellvertretungsregelung für PDL ggf. als separate Pflicht-ID erfassen. (5) Landesheimrechte (WTG
+  NRW, BayPfleWoqG etc.) können Qualifikationsanforderungen ergänzen.'
 inferenz:
 - wenn:
     leistung: sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: Jeder nach SGB XI zugelassene Pflegedienst (ambulant/stationaer/Tages-/Kurzzeitpflege) muss gemaess § 71
-      SGB XI eine verantwortliche Pflegefachkraft (PDL) schriftlich bestellen und deren Qualifikation (Pflegefachkraft-Ausbildung
-      + ca. 2 Jahre Berufserfahrung + Weiterbildung leitende Pflegefachkraft, i.d.R. ~460h) nachweisen — ohne PDL kein Versorgungsvertrag
-      nach § 72 SGB XI.
+    begruendung: Jeder nach SGB XI zugelassene Pflegedienst (ambulant/stationaer/Tages-/Kurzzeitpflege)
+      muss gemaess § 71 SGB XI eine verantwortliche Pflegefachkraft (PDL) schriftlich bestellen und deren
+      Qualifikation (Pflegefachkraft-Ausbildung + ca. 2 Jahre Berufserfahrung + Weiterbildung leitende
+      Pflegefachkraft, i.d.R. ~460h) nachweisen — ohne PDL kein Versorgungsvertrag nach § 72 SGB XI.
     next_steps:
     - PDL schriftlich bestellen (Bestellungsurkunde)
-    - Qualifikationsnachweise zusammenstellen (Berufsurkunde, Weiterbildungs-Zertifikat, Taetigkeitsnachweise) und Pflegekassen
-      im Rahmen Versorgungsvertrag vorlegen
+    - Qualifikationsnachweise zusammenstellen (Berufsurkunde, Weiterbildungs-Zertifikat, Taetigkeitsnachweise)
+      und Pflegekassen im Rahmen Versorgungsvertrag vorlegen
     - Stellvertretungsregelung dokumentieren
 - wenn:
     leistung:
@@ -97,10 +113,37 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Ohne SGB-XI-Zulassung (z.B. reine Betreuungs-/Haushaltshilfe oder Privatzahler-Modell) entfaellt § 71 SGB
-      XI formal. In der Praxis greifen aber haeufig landesrechtliche Heimgesetze (WTG NRW, BayPfleWoqG etc.) oder SGB-V-Anforderungen
-      mit eigenen Leitungsqualifikationen — Betriebsmodell und Landesrecht muessen geklaert werden.
+    begruendung: Ohne SGB-XI-Zulassung (z.B. reine Betreuungs-/Haushaltshilfe oder Privatzahler-Modell)
+      entfaellt § 71 SGB XI formal. In der Praxis greifen aber haeufig landesrechtliche Heimgesetze (WTG
+      NRW, BayPfleWoqG etc.) oder SGB-V-Anforderungen mit eigenen Leitungsqualifikationen — Betriebsmodell
+      und Landesrecht muessen geklaert werden.
     next_steps:
     - 'Klaeren: Liegt Versorgungsvertrag nach § 72 SGB XI vor oder ist er geplant?'
     - Landesheimrecht / SGB-V-Rahmenvertraege auf parallele PDL-Anforderungen pruefen
 alias_of: sgb-xi-§71-pdl-qualifikation-bestellung
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'Terminologie veraltet: ''Pflegefachkraft'' im titel und in beschreibung/inferenz durch ''verantwortliche
+    Pflegefachperson'' bzw. ''ausgebildete Pflegefachperson'' ersetzen — geändert durch BEEP/Pflegekompet'
+  - 'fundstelle_in_quelle präzisieren: Qualifikationsanforderungen stehen NICHT ''Abs. 1–3'' verteilt,
+    sondern speziell in § 71 Abs. 3. Abs. 1 = ambulante Pflegedienste, Abs. 2 = stationäre Pflegeheime,
+    Abs.'
+  - 'recherche_notiz Punkt (1) FALSCH: Die 460-Stunden-Weiterbildung steht direkt im Gesetz (§ 71 Abs.
+    3: ''Weiterbildungsmaßnahme für leitende Funktionen mit einer Mindeststundenzahl, die 460 Stunden
+    nicht'
+  - 'recherche_notiz Punkt (2) auflösen: ''zwei Jahre innerhalb der letzten acht Jahre'' ist die korrekte
+    gesetzliche Formulierung (§ 71 Abs. 3). Die Unsicherheit ''fünf bzw. acht Jahre'' streichen — es sind
+    a'
+  - 'beschreibung: ''...muss eine verantwortliche Pflegefachkraft schriftlich bestellen'' überprüfen —
+    § 71 verlangt keine ausdrückliche Schriftform (''soll bestellt werden''); Schriftform leitet sich
+    aus Vers'
+  - 'Ergänzen (neu durch BEEP, § 71 Abs. 3): Bei Betreuungsdiensten darf statt einer verantwortlichen
+    Pflegefachperson auch eine andere geeignete ''verantwortliche Fachkraft'' (mit 2 Jahren Berufserfahrung) '

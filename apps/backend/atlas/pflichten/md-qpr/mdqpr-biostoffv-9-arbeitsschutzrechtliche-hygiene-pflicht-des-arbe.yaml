@@ -1,0 +1,62 @@
+id: mdqpr-biostoffv-9-arbeitsschutzrechtliche-hygiene-pflicht-des-arbe
+titel: Arbeitsschutzrechtliche Hygiene-Pflicht des Arbeitgebers in der ambulanten Pflege (BioStoffV)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Biostoffverordnung (BioStoffV 2013)
+  paragraph: § 9 Abs. 5 Satz 2 (Arbeitsanweisungen Hygiene/Desinfektion/PSA); ergänzend § 9 Abs. 3 (weitergehende
+    Schutzmaßnahmen)
+  link: https://www.gesetze-im-internet.de/biostoffv_2013/__9.html
+  abgerufen: '2026-06-02'
+  fassung: BioStoffV 2013, geltende Fassung; die Verordnung hat insgesamt 22 §§ (Inhaltsübersicht gegen
+    gesetze-im-internet verifiz
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Verbatim bestätigt: § 9 Abs. 5 BioStoffV hat zwei Sätze. Satz 1: ''Bei der medizinischen
+    Untersuchung, Behandlung und Pflege von Patienten außerhalb von Einrichtungen des Gesundheitsdienstes
+    findet § 11 Absatz 2 bis 5 Anwendung.'' Satz 2 (= die eigentliche Pflicht, korrekt zugeordnet): ''Bei
+    diesen Tätigkeiten hat der Arbeitgeber in Arbeitsanweisungen den Umgang mit persönlicher Schutzausrüstung
+    und Arbeitskleidung sowie die erforderlichen Maßnahmen zur Hygiene und zur Desinfektion festzulegen.''
+    Ambulante Pflege im Haushalt = ''außerhalb von Einrichtungen des Gesundheitsdienstes'', daher einschlägig.
+    Zweite, eigenständige bindende Quelle für die ''gesetzlichen Anforderungen'' an den Hygieneplan (arbeitsschutzrechtlich,
+    neben dem patientenschutzrechtlichen IfSG/KRINKO-Strang).'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb5.2.2
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb5.2.2) | Erfüllung: Hygieneplan/Arbeitsanweisungen
+  müssen PSA-Umgang, Arbeitskleidung, Hygiene- und Desinfektionsmaßnahmen schriftlich regeln und auf einer
+  Gefährdungsbeurteilung beruhen; idealerweise Patientenschutz (IfSG/KRINKO-Linie) und Arbeitsschutz (BioStoffV/TRBA
+  250) in einem Dokument gebündelt.'

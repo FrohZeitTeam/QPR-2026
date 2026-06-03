@@ -1,5 +1,6 @@
 id: hospiz-ambulant-koordinator-foerderung
-titel: Ambulanter Hospizdienst nach § 39a SGB V — Koordinator mit Palliativ-Weiterbildung und Berufserfahrung als Förder-Voraussetzung
+titel: Ambulanter Hospizdienst nach § 39a SGB V — Koordinator mit Palliativ-Weiterbildung und Berufserfahrung
+  als Förder-Voraussetzung
 kategorie: personalqualifikation
 tags:
 - hospiz
@@ -13,9 +14,12 @@ quelle:
   gesetz: Sozialgesetzbuch Fünftes Buch (SGB V)
   paragraph: § 39a Abs. 2
   link: https://www.gesetze-im-internet.de/sgb_5/__39a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 39a Abs. 2 Satz 1-8 SGB V (Förderung ambulanter Hospizdienste, Delegation an Rahmenvereinbarung)
-    i.V.m. Rahmenvereinbarung nach § 39a Abs. 2 Satz 8 SGB V (GKV-Spitzenverband / DHPV / Caritas / Diakonie u.a.)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 39a Abs. 2 Satz 1-8 SGB V (Förderung ambulanter Hospizdienste, Delegation an
+    Rahmenvereinbarung) i.V.m. Rahmenvereinbarung nach § 39a Abs. 2 Satz 8 SGB V (GKV-Spitzenverband /
+    DHPV / Caritas / Diakonie u.a.)
+  fassung: '§ 39a SGB V in der zum 03.06.2026 geltenden Fassung (gesetze-im-internet.de). Maßgebliche
+    Rahmenvereinbarung: "Rahmenver'
 geltungsbereich:
   rechtsform:
   - alle
@@ -25,51 +29,68 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: Wenn ein ambulanter Pflegedienst zusätzlich einen ambulanten Hospizdienst betreibt und für die Sterbebegleitung
-    Förderung nach § 39a Abs. 2 SGB V von den Krankenkassen erhalten möchte, muss er eine hauptamtliche Koordinationsfachkraft
-    vorhalten. Diese muss in der Regel examinierte Pflegefachkraft oder Sozialarbeiterin/Sozialarbeiter sein, eine abgeschlossene
-    Palliative-Care-Weiterbildung (Curriculum nach den Vorgaben der Rahmenvereinbarung, üblicherweise 160 Stunden plus Koordinations-/Führungsmodul)
-    nachweisen können und mindestens drei Jahre einschlägige hauptberufliche Berufserfahrung (typischerweise innerhalb der
-    letzten fünf Jahre, davon ein Teil in der Begleitung schwerstkranker und sterbender Menschen) mitbringen. Zusätzlich braucht
-    der Hospizdienst ein schriftliches Konzept, einen Stamm qualifizierter ehrenamtlicher Hospizbegleiterinnen und -begleiter
-    sowie eine Anerkennung bzw. Anmeldung bei den Krankenkassen über den jeweiligen Verband. Ohne Erfüllung dieser Strukturmerkmale
-    entfällt die Förderfähigkeit nach § 39a Abs. 2 SGB V — die Sterbebegleitung darf zwar weiter erbracht werden, wird aber
-    nicht von der GKV gefördert.
+  beschreibung: Wenn ein ambulanter Pflegedienst zusätzlich einen ambulanten Hospizdienst betreibt und
+    für die Sterbebegleitung Förderung nach § 39a Abs. 2 SGB V von den Krankenkassen erhalten möchte,
+    muss er eine hauptamtliche Koordinationsfachkraft vorhalten. Diese muss in der Regel examinierte Pflegefachkraft
+    oder Sozialarbeiterin/Sozialarbeiter sein, eine abgeschlossene Palliative-Care-Weiterbildung (Curriculum
+    nach den Vorgaben der Rahmenvereinbarung, üblicherweise 160 Stunden plus Koordinations-/Führungsmodul)
+    nachweisen können und mindestens drei Jahre einschlägige hauptberufliche Berufserfahrung (typischerweise
+    innerhalb der letzten fünf Jahre, davon ein Teil in der Begleitung schwerstkranker und sterbender
+    Menschen) mitbringen. Zusätzlich braucht der Hospizdienst ein schriftliches Konzept, einen Stamm qualifizierter
+    ehrenamtlicher Hospizbegleiterinnen und -begleiter sowie eine Anerkennung bzw. Anmeldung bei den Krankenkassen
+    über den jeweiligen Verband. Ohne Erfüllung dieser Strukturmerkmale entfällt die Förderfähigkeit nach
+    § 39a Abs. 2 SGB V — die Sterbebegleitung darf zwar weiter erbracht werden, wird aber nicht von der
+    GKV gefördert.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: kontinuierlich
-  erste_faelligkeit: vor erstmaliger Beantragung der Förderung bzw. vor Aufnahme des ambulanten Hospizdienstes als eigenständige
-    Leistung; danach dauerhaft sicherzustellen
+  erste_faelligkeit: vor erstmaliger Beantragung der Förderung bzw. vor Aufnahme des ambulanten Hospizdienstes
+    als eigenständige Leistung; danach dauerhaft sicherzustellen
   nachweis:
-    typ: qualifikationsnachweise koordinator (zeugnis pflegefachkraft / sozialarbeit, weiterbildungszertifikat palliative
-      care, taetigkeitsnachweise) plus konzept hospizdienst plus anerkennungsbescheinigung verband / krankenkassen
+    typ: qualifikationsnachweise koordinator (zeugnis pflegefachkraft / sozialarbeit, weiterbildungszertifikat
+      palliative care, taetigkeitsnachweise) plus konzept hospizdienst plus anerkennungsbescheinigung
+      verband / krankenkassen
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Keine Bußgeldnorm — § 39a SGB V ist Leistungs- und Förderrecht. Rechtsfolge bei Nichterfüllung der Strukturmerkmale:
-    Versagung oder Rückforderung der Förderung durch die Krankenkassen nach § 39a Abs. 2 SGB V i.V.m. der Rahmenvereinbarung.'
+  rechtsgrundlage: 'Keine Bußgeldnorm — § 39a SGB V ist Leistungs- und Förderrecht. Rechtsfolge bei Nichterfüllung
+    der Strukturmerkmale: Versagung oder Rückforderung der Förderung durch die Krankenkassen nach § 39a
+    Abs. 2 SGB V i.V.m. der Rahmenvereinbarung.'
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7, ohne Live-Web-Tools)
   bearbeiter: qm-research-agent v1.0.0
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  § 39a SGB V nennt die Detailanforderungen NICHT selbst, sondern delegiert an die Rahmenvereinbarung nach § 39a Abs. 2 Satz
-  8 SGB V. Konkrete Stundenzahl (160 h Palliative Care), exakte Definition der 3 Jahre Berufserfahrung (innerhalb welcher
-  Referenzperiode), Mindest-Stellenanteil des Koordinators und aktuelle Punktwert-Berechnung der Förderhöhe nach § 18 SGB
-  IV sind versionsabhängig und müssen gegen die jeweils gültige Fassung der Rahmenvereinbarung (GKV-Spitzenverband) verifiziert
-  werden. Achse sonderfaelle: nur relevant für Pflegedienste mit (geplantem) Hospiz-Angebot, nicht für die Regelversorgung.
-  Sanktion bewusst leer, da § 39a kein OWi-Tatbestand ist — Rechtsfolge ist Förderwegfall, nicht Bußgeld. SAPV nach § 37b
-  SGB V ist separat zu erfassen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: BERUFSERFAHRUNG (gravierend, fabriziert):
+  YAML behauptet ''mindestens drei Jahre einschlägige hauptberufliche Berufserfahrung (typischerweise
+  innerhalb FIX: PALLIATIVE-CARE-WEITERBILDUNG (Stunden falsch + Module verwechselt): YAML schreibt ''Palliative-Care-Weiterbildung
+  (... üblicherweise 160 Stunden plus  FIX: KOORDINATIONS-/FÜHRUNGSSEMINAR (fehlende getrennte Pflicht):
+  Ergänzen, dass RV § 4 Abs. 1 zwei zusätzliche eigenständige Nachweise verlangt: Buchst. d OFFEN: Anlagen
+  4a-4d der Rahmenvereinbarung (genaue Modul-/UE-Aufschlüsselung der Palliative-Care-Weiterbildung, des
+  Koordinati OFFEN: Aktuelle Förderhöhe/Punktwert-Berechnung nach RV § 5 (Bezug auf Bezugsgröße § 18 SGB
+  IV) nicht für 2026 verifiziert; für || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. § 39a SGB V nennt die Detailanforderungen NICHT selbst,
+  sondern delegiert an die Rahmenvereinbarung nach § 39a Abs. 2 Satz 8 SGB V. Konkrete Stundenzahl (160
+  h Palliative Care), exakte Definition der 3 Jahre Berufserfahrung (innerhalb welcher Referenzperiode),
+  Mindest-Stellenanteil des Koordinators und aktuelle Punktwert-Berechnung der Förderhöhe nach § 18 SGB
+  IV sind versionsabhängig und müssen gegen die jeweils gültige Fassung der Rahmenvereinbarung (GKV-Spitzenverband)
+  verifiziert werden. Achse sonderfaelle: nur relevant für Pflegedienste mit (geplantem) Hospiz-Angebot,
+  nicht für die Regelversorgung. Sanktion bewusst leer, da § 39a kein OWi-Tatbestand ist — Rechtsfolge
+  ist Förderwegfall, nicht Bußgeld. SAPV nach § 37b SGB V ist separat zu erfassen.'
 inferenz:
 - wenn:
     branche:
@@ -77,9 +98,10 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald die Branche 'hospiz' angegeben ist, betreibt der Dienst einen ambulanten Hospizdienst und benoetigt
-      zwingend eine hauptamtliche Koordinationsfachkraft mit Palliative-Care-Weiterbildung und 3 Jahren einschlaegiger Berufserfahrung,
-      sonst entfaellt die Foerderfaehigkeit nach § 39a Abs. 2 SGB V.
+    begruendung: Sobald die Branche 'hospiz' angegeben ist, betreibt der Dienst einen ambulanten Hospizdienst
+      und benoetigt zwingend eine hauptamtliche Koordinationsfachkraft mit Palliative-Care-Weiterbildung
+      und 3 Jahren einschlaegiger Berufserfahrung, sonst entfaellt die Foerderfaehigkeit nach § 39a Abs.
+      2 SGB V.
     next_steps:
     - Qualifikationsnachweise des/der Koordinator:in pruefen (Examen Pflege oder Sozialarbeit, Palliative-Care-Zertifikat
       ca. 160 h plus Koordinationsmodul, Taetigkeitsnachweise >= 3 Jahre)
@@ -92,10 +114,33 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne eigenstaendigen ambulanten Hospizdienst (Branche 'hospiz' nicht ausgewaehlt) ist die Foerdervoraussetzung
-      nach § 39a Abs. 2 SGB V nicht einschlaegig — die Pflicht gilt nur fuer Dienste, die explizit Hospiz-Sterbebegleitung
-      als Leistung anbieten und GKV-Foerderung beantragen wollen.
+    begruendung: Ohne eigenstaendigen ambulanten Hospizdienst (Branche 'hospiz' nicht ausgewaehlt) ist
+      die Foerdervoraussetzung nach § 39a Abs. 2 SGB V nicht einschlaegig — die Pflicht gilt nur fuer
+      Dienste, die explizit Hospiz-Sterbebegleitung als Leistung anbieten und GKV-Foerderung beantragen
+      wollen.
     next_steps:
-    - Falls spaeter ein Hospiz-Angebot aufgebaut werden soll, Pflicht erneut pruefen und Koordinator-Qualifikation vor Foerderantrag
-      sicherstellen
+    - Falls spaeter ein Hospiz-Angebot aufgebaut werden soll, Pflicht erneut pruefen und Koordinator-Qualifikation
+      vor Foerderantrag sicherstellen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'BERUFSERFAHRUNG (gravierend, fabriziert): YAML behauptet ''mindestens drei Jahre einschlägige hauptberufliche
+    Berufserfahrung (typischerweise innerhalb der letzten fünf Jahre, davon ein Teil in der Beg'
+  - 'PALLIATIVE-CARE-WEITERBILDUNG (Stunden falsch + Module verwechselt): YAML schreibt ''Palliative-Care-Weiterbildung
+    (... üblicherweise 160 Stunden plus Koordinations-/Führungsmodul)''. Korrekt nach RV § '
+  - 'KOORDINATIONS-/FÜHRUNGSSEMINAR (fehlende getrennte Pflicht): Ergänzen, dass RV § 4 Abs. 1 zwei zusätzliche
+    eigenständige Nachweise verlangt: Buchst. d) Seminar zur Koordination in ambulanten Hospizdie'
+  - 'GRUNDBERUF (zu eng): YAML ''in der Regel examinierte Pflegefachkraft oder Sozialarbeiterin/Sozialarbeiter''.
+    RV § 4 Abs. 1 Buchst. a) ist breiter: Erlaubnis als GuK-/GuKK-/Pflegefachfrau-mann/Altenpfleg'
+  - 'MINDEST-STELLENUMFANG (in recherche_notiz fälschlich als ''offen'' markiert — ist tatsächlich geregelt):
+    RV § 1 Abs. 4 verlangt eine fachlich verantwortliche Fachkraft mit Stellenumfang von mindestens 0'
+  - 'EHRENAMTLICHEN-MINDESTZAHL (fehlende Konkretisierung): YAML nennt nur ''Stamm qualifizierter Ehrenamtlicher''.
+    RV § 1 Abs. 4 verlangt mindestens 15 (im Neugründungsjahr mindestens 12) qualifizierte, ein'

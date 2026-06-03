@@ -12,8 +12,10 @@ quelle:
   gesetz: DGUV Vorschrift 1 (Grundsätze der Prävention)
   paragraph: § 20
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 20 „Sicherheitsbeauftragte" (Konkretisierung zu SGB VII § 22)
+  fassung: 'SGB VII § 22 in der ab 29.05.2026 geltenden Fassung (Reform vom Bundestag beschlossen 26.03.2026,
+    in Kraft 29.05.2026); '
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,17 +32,19 @@ geltungsbereich:
 pflicht:
   art: bestellung
   beschreibung: 'Ab mehr als 20 Beschäftigten (also ab 21) muss der Pflegedienst eine:n oder mehrere Sicherheitsbeauftragte
-    aus den eigenen Reihen bestellen. Sicherheitsbeauftragte sind ehrenamtlich tätige Beschäftigte (kein extra Job, keine
-    Weisungsbefugnis), die die Geschäftsführung und Kolleg:innen in allen Fragen der Arbeitssicherheit und Unfallverhütung
-    unterstützen — z.B. auf Tour-Risiken, Hebe-/Trage-Situationen, Stichverletzungen, Hygiene-Lücken hinweisen. WICHTIG: Sicherheitsbeauftragte
-    sind NICHT die Fachkraft für Arbeitssicherheit (FaSi) nach ASiG — beide Rollen müssen unabhängig voneinander besetzt werden.
-    Anzahl richtet sich nach Betriebsgröße, Risiken, räumlicher Verteilung (mehrere Standorte / Touren). Bestellung sollte
-    schriftlich erfolgen (Praxis-Standard). Geeignete Aus- und Fortbildung (z.B. BGW-Grundseminar) muss der Unternehmer ermöglichen.'
+    aus den eigenen Reihen bestellen. Sicherheitsbeauftragte sind ehrenamtlich tätige Beschäftigte (kein
+    extra Job, keine Weisungsbefugnis), die die Geschäftsführung und Kolleg:innen in allen Fragen der
+    Arbeitssicherheit und Unfallverhütung unterstützen — z.B. auf Tour-Risiken, Hebe-/Trage-Situationen,
+    Stichverletzungen, Hygiene-Lücken hinweisen. WICHTIG: Sicherheitsbeauftragte sind NICHT die Fachkraft
+    für Arbeitssicherheit (FaSi) nach ASiG — beide Rollen müssen unabhängig voneinander besetzt werden.
+    Anzahl richtet sich nach Betriebsgröße, Risiken, räumlicher Verteilung (mehrere Standorte / Touren).
+    Bestellung sollte schriftlich erfolgen (Praxis-Standard). Geeignete Aus- und Fortbildung (z.B. BGW-Grundseminar)
+    muss der Unternehmer ermöglichen.'
   verantwortlich:
   - inhaber
   frequenz: einmalig
-  erste_faelligkeit: sobald der Betrieb regelmäßig mehr als 20 Beschäftigte hat; bei Ausscheiden der/des Bestellten anlassbezogen
-    neu bestellen
+  erste_faelligkeit: sobald der Betrieb regelmäßig mehr als 20 Beschäftigte hat; bei Ausscheiden der/des
+    Bestellten anlassbezogen neu bestellen
   nachweis:
     typ: bestellungsurkunde-sicherheitsbeauftragte
     format: pdf
@@ -57,22 +61,61 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst via qm-research-agent v1.0.0 (claude-opus-4-7), Welle rollen, ohne Live-Web-Tools
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
 - datum: '2026-05-31'
-  aenderung: als Alias von 'dguv-v1-sicherheitsbeauftragter-bestellung' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
+  aenderung: als Alias von 'dguv-v1-sicherheitsbeauftragter-bestellung' markiert (Dedup-Pass nach ADR
+    0002/0003, dedup-aktionsplan)
   bearbeiter: lucas+claude (dedup-auto-apply)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Schwellenwert wörtlich „mehr als 20 Beschäftigte" (DGUV V1 § 20 Abs. 1 i.V.m. SGB VII § 22), daher min_beschaeftigte=21
-  (nicht 20). Geldbuße offen gelassen: § 209 SGB VII (bis 10.000 € möglich) ist die abstrakte Rechtsgrundlage, konkrete Subsumtion
-  für „unterlassene Bestellung Sicherheitsbeauftragte:r" muss aus BGW-Bußgeldkatalog verifiziert werden. Aufbewahrungsfrist
-  der Bestellungsurkunde: keine wortlautliche Belegstelle in DGUV V1 § 20 — Praxis-Empfehlung: für Dauer der Bestellung +
-  ggf. arbeitsrechtliche Aufbewahrungsfristen. Abgrenzung FaSi (ASiG §§ 5–7) ausdrücklich beachten — separate Pflicht. Folge-Pflicht
-  „Schulung Sicherheitsbeauftragte (BGW)" sollte in separater YAML erfasst werden, hier mangels belegbarer Frequenz nicht
-  erzeugt. Offene Fragen siehe Notebook.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph / titel: §-Verweis
+  bestätigt (DGUV V1 § 20 = ''Bestellung und Aufgaben von Sicherheitsbeauftragten''), aber YAML-Titel
+  ''Sicherheitsbeau FIX: KRITISCH / VERALTET: geltungsbereich.groesse.min_beschaeftigte=21 ist seit 29.05.2026
+  falsch. Durch die Reform des § 22 SGB VII (in Kraft 29.05.2026)  FIX: KRITISCH: Neuer Schwellenwert
+  (§ 22 Abs. 1 SGB VII n.F.): (a) 50 oder mehr Beschäftigte = Bestellpflicht (Satz 1); (b) >20 und <50
+  Beschäftigte = Best OFFEN: Ob DGUV Vorschrift 1 § 20 (bzw. eine andere DGUV-V1-Bestimmung) ausdrücklich
+  auf § 209 SGB VII als Bußgeldtatbestand ver OFFEN: Genauer Volltext-Stand des DGUV V1 § 20 nach dem
+  29.05.2026: Hat die DGUV den §-20-Wortlaut bereits redaktionell an die  || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Schwellenwert wörtlich
+  „mehr als 20 Beschäftigte" (DGUV V1 § 20 Abs. 1 i.V.m. SGB VII § 22), daher min_beschaeftigte=21 (nicht
+  20). Geldbuße offen gelassen: § 209 SGB VII (bis 10.000 € möglich) ist die abstrakte Rechtsgrundlage,
+  konkrete Subsumtion für „unterlassene Bestellung Sicherheitsbeauftragte:r" muss aus BGW-Bußgeldkatalog
+  verifiziert werden. Aufbewahrungsfrist der Bestellungsurkunde: keine wortlautliche Belegstelle in DGUV
+  V1 § 20 — Praxis-Empfehlung: für Dauer der Bestellung + ggf. arbeitsrechtliche Aufbewahrungsfristen.
+  Abgrenzung FaSi (ASiG §§ 5–7) ausdrücklich beachten — separate Pflicht. Folge-Pflicht „Schulung Sicherheitsbeauftragte
+  (BGW)" sollte in separater YAML erfasst werden, hier mangels belegbarer Frequenz nicht erzeugt. Offene
+  Fragen siehe Notebook.'
 alias_of: dguv-v1-sicherheitsbeauftragter-bestellung
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph / titel: §-Verweis bestätigt (DGUV V1 § 20 = ''Bestellung und Aufgaben von Sicherheitsbeauftragten''),
+    aber YAML-Titel ''Sicherheitsbeauftragte:n bestellen'' und fundstelle ''Konkretisieru'
+  - 'KRITISCH / VERALTET: geltungsbereich.groesse.min_beschaeftigte=21 ist seit 29.05.2026 falsch. Durch
+    die Reform des § 22 SGB VII (in Kraft 29.05.2026) gilt KEIN pauschaler 20+-Auslöser mehr. Die alte
+    '''
+  - 'KRITISCH: Neuer Schwellenwert (§ 22 Abs. 1 SGB VII n.F.): (a) 50 oder mehr Beschäftigte = Bestellpflicht
+    (Satz 1); (b) >20 und <50 Beschäftigte = Bestellpflicht NUR bei besonderer Gefährdung für Leben'
+  - 'geltungsbereich.groesse: min_beschaeftigte muss auf 50 (pauschale Pflicht) korrigiert werden; der
+    Bereich 21-49 ist eine bedingte Pflicht (nur bei besonderer Gefährdung lt. GBU §5 ArbSchG) und sollte '
+  - 'pflicht.beschreibung: muss neu formuliert werden — ''ab mehr als 20 Beschäftigten (also ab 21)''
+    ist überholt; ersetzen durch risikobasierte Logik (50+ pflichtig; 21-49 nur bei besonderer Gefährdung;
+    <2'
+  - 'recherche_notiz / erste_faelligkeit: Formulierung ''sobald der Betrieb regelmäßig mehr als 20 Beschäftigte
+    hat'' ist veraltet — an neue Schwellen anpassen.'

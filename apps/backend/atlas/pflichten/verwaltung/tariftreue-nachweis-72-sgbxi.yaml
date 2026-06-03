@@ -7,15 +7,15 @@ tags:
 - versorgungsvertrag
 - personalentlohnung
 - zulassung
-readiness_qb_refs:
-- 1.1.2
 quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
   paragraph: § 72 Abs. 3a
   link: https://www.gesetze-im-internet.de/sgb_11/__72.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 72 Abs. 3a SGB XI in Verbindung mit Abs. 3b–3f sowie § 82c SGB XI; konkretisiert durch die Maßstäbe
-    des GKV-Spitzenverbandes nach § 72 Abs. 3c SGB XI
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 72 Abs. 3a SGB XI in Verbindung mit Abs. 3b–3f sowie § 82c SGB XI; konkretisiert
+    durch die Maßstäbe des GKV-Spitzenverbandes nach § 72 Abs. 3c SGB XI
+  fassung: Geltende Fassung 2026 (Tariftreue-Regelungen eingeführt durch GVWG 2021 / Pflegebonusgesetz,
+    wirksam ab 01.09.2022; konk
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,17 +30,19 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: nachweis
-  beschreibung: Jeder zugelassene Pflegedienst muss den Landesverbänden der Pflegekassen nachweisen, dass die Beschäftigten
-    in Pflege und Betreuung nach Tarif, nach einem kirchlichen Arbeitsrecht (AVR Caritas/Diakonie) oder mindestens auf dem
-    regional üblichen Tarif-Entlohnungsniveau bezahlt werden. Ohne diesen Nachweis ist keine Zulassung als Pflegeeinrichtung
-    möglich — bestehende Versorgungsverträge sind ohne Nachweis zu kündigen. Der Nachweis erfasst sämtliche Beschäftigte in
-    der Pflege und Betreuung, einschließlich Leiharbeitnehmer:innen.
+  beschreibung: Jeder zugelassene Pflegedienst muss den Landesverbänden der Pflegekassen nachweisen, dass
+    die Beschäftigten in Pflege und Betreuung nach Tarif, nach einem kirchlichen Arbeitsrecht (AVR Caritas/Diakonie)
+    oder mindestens auf dem regional üblichen Tarif-Entlohnungsniveau bezahlt werden. Ohne diesen Nachweis
+    ist keine Zulassung als Pflegeeinrichtung möglich — bestehende Versorgungsverträge sind ohne Nachweis
+    zu kündigen. Der Nachweis erfasst sämtliche Beschäftigte in der Pflege und Betreuung, einschließlich
+    Leiharbeitnehmer:innen.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: jaehrlich
-  erste_faelligkeit: Vor Abschluss bzw. Fortbestand des Versorgungsvertrags; für Bestandseinrichtungen seit 01.09.2022 wirksam.
-    Änderungen (Tarifwechsel, Lohnanpassungen) sind anlassbezogen unverzüglich nachzumelden.
+  erste_faelligkeit: Vor Abschluss bzw. Fortbestand des Versorgungsvertrags; für Bestandseinrichtungen
+    seit 01.09.2022 wirksam. Änderungen (Tarifwechsel, Lohnanpassungen) sind anlassbezogen unverzüglich
+    nachzumelden.
   nachweis:
     typ: tariftreue-erklaerung-mit-belegen-an-landesverband-pflegekassen
     format: pdf
@@ -49,7 +51,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags) in Verbindung mit § 72 Abs. 3a Satz 2 SGB XI (Zulassungsvoraussetzung)
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags) in Verbindung mit § 72 Abs. 3a Satz
+    2 SGB XI (Zulassungsvoraussetzung)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -68,25 +71,40 @@ historie:
   aenderung: initial erfasst — Erst-Recherche § 72 Abs. 3a SGB XI Tariftreue
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
-  Offene Punkte: (1) Aktueller Stand der GKV-Maßstäbe nach § 72 Abs. 3c SGB XI (Beschluss-Datum, Fundstelle, Stand 2026).
-  (2) Tatsächliche Wiederholungs-Frequenz — Gesetz nennt keine explizite Frequenz, `jaehrlich` ist Auslegung anhand der GKV-Praxis
-  und muss verifiziert werden; Alternative `anlassbezogen` ist verteidigbar. (3) Die umgangssprachliche ''80-%-Regel'' steht
-  so nicht im Gesetz — der Wortlaut spricht von ''mindestens dem regional üblichen Entlohnungsniveau'' nach § 82c SGB XI;
-  konkrete Schwellen aus den jährlichen Festlegungen des GKV-SV nach § 82c Abs. 5 SGB XI nachschlagen. (4) Sanktion: keine
-  OWi, sondern Versagung/Kündigung des Versorgungsvertrags nach § 74 SGB XI — wirtschaftlich existenzbedrohend. (5) Aufbewahrungsfrist
-  10 Jahre angesetzt analog Lohnunterlagen § 28f SGB IV / § 147 AO — keine spezifische Frist im § 72 SGB XI; bei Klärung anpassen.
-  (6) Rahmenverträge nach § 75 SGB XI können Verfahrensdetails landesspezifisch konkretisieren — Bundesland-Geltung trotzdem
-  ''alle'', weil die Pflicht selbst bundesgesetzlich ist. (7) Prüfen, ob PUEG 2023 oder spätere Novellen den Wortlaut verändert
-  haben.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle KORRIGIEREN:
+  Die im File behauptete Konstruktion ''§ 72 Abs. 3a in Verbindung mit Abs. 3b–3f sowie § 82c'' bildet
+  die Normst FIX: sanktion.rechtsgrundlage KORRIGIEREN: Aktuell ''§ 74 SGB XI ... in Verbindung mit §
+  72 Abs. 3a Satz 2 SGB XI''. § 72 Abs. 3a hat NUR EINEN SATZ — ''Satz  FIX: sanktion.rechtsgrundlage
+  ERGÄNZEN: Folgen bei Verletzung der reinen Mitteilungspflicht (Abs. 3d/3e) ergeben sich aus den GKV-SV-Richtlinien
+  nach § 72  OFFEN: aufbewahrung_jahre: 10 — KEINE spezifische Frist in § 72 SGB XI; angesetzt analog
+  § 28f SGB IV / § 147 AO. Bleibt Infere OFFEN: Konkrete in den GKV-SV-Richtlinien (Stand 30.01.2024)
+  festgelegten ''Folgen'' bei Verletzung der Mitteilungspflicht (Abs.  || Recherche ohne Live-Web-Tools
+  — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben. Offene Punkte:
+  (1) Aktueller Stand der GKV-Maßstäbe nach § 72 Abs. 3c SGB XI (Beschluss-Datum, Fundstelle, Stand 2026).
+  (2) Tatsächliche Wiederholungs-Frequenz — Gesetz nennt keine explizite Frequenz, `jaehrlich` ist Auslegung
+  anhand der GKV-Praxis und muss verifiziert werden; Alternative `anlassbezogen` ist verteidigbar. (3)
+  Die umgangssprachliche ''80-%-Regel'' steht so nicht im Gesetz — der Wortlaut spricht von ''mindestens
+  dem regional üblichen Entlohnungsniveau'' nach § 82c SGB XI; konkrete Schwellen aus den jährlichen Festlegungen
+  des GKV-SV nach § 82c Abs. 5 SGB XI nachschlagen. (4) Sanktion: keine OWi, sondern Versagung/Kündigung
+  des Versorgungsvertrags nach § 74 SGB XI — wirtschaftlich existenzbedrohend. (5) Aufbewahrungsfrist
+  10 Jahre angesetzt analog Lohnunterlagen § 28f SGB IV / § 147 AO — keine spezifische Frist im § 72 SGB
+  XI; bei Klärung anpassen. (6) Rahmenverträge nach § 75 SGB XI können Verfahrensdetails landesspezifisch
+  konkretisieren — Bundesland-Geltung trotzdem ''alle'', weil die Pflicht selbst bundesgesetzlich ist.
+  (7) Prüfen, ob P'
 inferenz:
 - wenn:
     leistung: sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: Jeder nach SGB XI zugelassene Pflegedienst muss gem. § 72 Abs. 3a SGB XI gegenüber den Landesverbänden der
-      Pflegekassen Tariftreue (Tarif, AVR oder mind. regional übliches Entlohnungsniveau nach § 82c SGB XI) nachweisen — ohne
-      Nachweis keine Zulassung bzw. Kündigung des Versorgungsvertrags nach § 74 SGB XI.
+    begruendung: Jeder nach SGB XI zugelassene Pflegedienst muss gem. § 72 Abs. 3a SGB XI gegenüber den
+      Landesverbänden der Pflegekassen Tariftreue (Tarif, AVR oder mind. regional übliches Entlohnungsniveau
+      nach § 82c SGB XI) nachweisen — ohne Nachweis keine Zulassung bzw. Kündigung des Versorgungsvertrags
+      nach § 74 SGB XI.
     next_steps:
     - Tariftreue-Erklärung mit Belegen (Tarifbindung/AVR oder Lohnvergleich nach § 82c SGB XI) erstellen
     - Nachweis an zuständigen Landesverband der Pflegekassen übermitteln
@@ -97,6 +115,29 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: § 72 Abs. 3a SGB XI betrifft ausschließlich nach SGB XI zugelassene Pflegeeinrichtungen. Reine SGB-V- oder
-      Privatzahler-Dienste ohne SGB-XI-Versorgungsvertrag sind nicht adressiert. Bei späterer SGB-XI-Zulassung erneut prüfen.
+    begruendung: § 72 Abs. 3a SGB XI betrifft ausschließlich nach SGB XI zugelassene Pflegeeinrichtungen.
+      Reine SGB-V- oder Privatzahler-Dienste ohne SGB-XI-Versorgungsvertrag sind nicht adressiert. Bei
+      späterer SGB-XI-Zulassung erneut prüfen.
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.fundstelle_in_quelle KORRIGIEREN: Die im File behauptete Konstruktion ''§ 72 Abs. 3a in Verbindung
+    mit Abs. 3b–3f sowie § 82c'' bildet die Normstruktur falsch ab. Korrekt: Tariftreue-Zulassungsvo'
+  - 'sanktion.rechtsgrundlage KORRIGIEREN: Aktuell ''§ 74 SGB XI ... in Verbindung mit § 72 Abs. 3a Satz
+    2 SGB XI''. § 72 Abs. 3a hat NUR EINEN SATZ — ''Satz 2'' existiert nicht und ist zu streichen. Korrekt: '
+  - 'sanktion.rechtsgrundlage ERGÄNZEN: Folgen bei Verletzung der reinen Mitteilungspflicht (Abs. 3d/3e)
+    ergeben sich aus den GKV-SV-Richtlinien nach § 72 Abs. 3c Satz 2 SGB XI, nicht unmittelbar aus § 74 '
+  - 'pflicht.beschreibung KORRIGIEREN: Der Satz ''Der Nachweis erfasst sämtliche Beschäftigte in der Pflege
+    und Betreuung, einschließlich Leiharbeitnehmer:innen'' suggeriert eine GESETZLICHE Erfassung von Le'
+  - 'pflicht.frequenz / pflicht.beschreibung PRÄZISIEREN: ''jaehrlich'' ist jetzt belegt — die jährliche
+    Mitteilung bis 31. Juli ergibt sich aus § 72 Abs. 3e Satz 1 SGB XI (offener Punkt 2 der recherche_noti'
+  - 'quelle.paragraph PRÄZISIEREN: ''§ 72 Abs. 3a'' allein ist unvollständig; ergänzen um Abs. 3b (nicht-tarifgebundene
+    Einrichtungen), Abs. 3d/3e (Mitteilungspflicht) und Abs. 3c (Richtlinienkompetenz).'

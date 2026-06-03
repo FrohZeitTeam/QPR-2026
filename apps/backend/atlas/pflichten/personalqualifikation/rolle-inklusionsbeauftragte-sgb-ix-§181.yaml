@@ -11,8 +11,11 @@ quelle:
   gesetz: Sozialgesetzbuch Neuntes Buch (SGB IX) — Rehabilitation und Teilhabe von Menschen mit Behinderungen
   paragraph: § 181
   link: https://www.gesetze-im-internet.de/sgb_9_2018/__181.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Teil 3, Kapitel 9 — Sonstige Pflichten der Arbeitgeber; Rechte der schwerbehinderten Menschen
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Teil 3, Kapitel 9 — Sonstige Pflichten der Arbeitgeber; Rechte der schwerbehinderten
+    Menschen
+  fassung: 'SGB IX i.d.F. ab 01.01.2018 (BTHG); § 181 seit Inkrafttreten unverändert. Amtl. Wortlaut:
+    "Der Arbeitgeber bestellt eine'
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,17 +31,19 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: bestellung
-  beschreibung: 'Arbeitgeber mit mindestens 20 Arbeitsplätzen (Schwellenwert nach § 154 SGB IX, Berechnung nach § 156 SGB
-    IX) müssen eine:n Inklusionsbeauftragte:n ausdrücklich — in der Praxis schriftlich — bestellen. Die Person vertritt den
-    Arbeitgeber in allen Angelegenheiten schwerbehinderter Menschen (Eingliederung, Beschäftigung, Zusammenarbeit mit Schwerbehindertenvertretung
-    und Integrationsamt). Soweit möglich soll die Person selbst schwerbehindert sein. Mehrere Inklusionsbeauftragte sind zulässig.
-    Bestellung sollte der Schwerbehindertenvertretung und dem Integrationsamt mitgeteilt werden. Achtung: separate Pflicht
-    zur Ausgleichsabgabe nach § 160 SGB IX, falls Beschäftigungsquote von 5 % schwerbehinderter Menschen nicht erfüllt wird.'
+  beschreibung: 'Arbeitgeber mit mindestens 20 Arbeitsplätzen (Schwellenwert nach § 154 SGB IX, Berechnung
+    nach § 156 SGB IX) müssen eine:n Inklusionsbeauftragte:n ausdrücklich — in der Praxis schriftlich
+    — bestellen. Die Person vertritt den Arbeitgeber in allen Angelegenheiten schwerbehinderter Menschen
+    (Eingliederung, Beschäftigung, Zusammenarbeit mit Schwerbehindertenvertretung und Integrationsamt).
+    Soweit möglich soll die Person selbst schwerbehindert sein. Mehrere Inklusionsbeauftragte sind zulässig.
+    Bestellung sollte der Schwerbehindertenvertretung und dem Integrationsamt mitgeteilt werden. Achtung:
+    separate Pflicht zur Ausgleichsabgabe nach § 160 SGB IX, falls Beschäftigungsquote von 5 % schwerbehinderter
+    Menschen nicht erfüllt wird.'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: sobald 20 Arbeitsplätze erreicht sind (vor Beginn der Beschäftigungspflicht); neu bei Wechsel der bestellten
-    Person
+  erste_faelligkeit: sobald 20 Arbeitsplätze erreicht sind (vor Beginn der Beschäftigungspflicht); neu
+    bei Wechsel der bestellten Person
   nachweis:
     typ: bestellungsurkunde
     format: pdf
@@ -47,33 +52,46 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB IX § 238 Abs. 1 Nr. 9 (Ordnungswidrigkeit bei Nicht-, nicht richtiger, nicht rechtzeitiger Bestellung)
-    — konkrete Bußgeldhöhe vor Atlas-Reife verifizieren
+  rechtsgrundlage: SGB IX § 238 Abs. 1 Nr. 9 (Ordnungswidrigkeit bei Nicht-, nicht richtiger, nicht rechtzeitiger
+    Bestellung) — konkrete Bußgeldhöhe vor Atlas-Reife verifizieren
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Wissens-Cutoff)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Bußgeldhöhe nach § 238 SGB IX bewusst leer (null) gelassen, da nicht eindeutig belegbar; Wissens-Cutoff erinnert 10.000
-  €-Rahmen, aber BTHG-Novellen haben Sanktionsrahmen mehrfach angepasst. Schwellenwert 20 Arbeitsplätze nach § 154 SGB IX,
-  Berechnung nach § 156 SGB IX (Teilzeit anteilig). Schriftform der Bestellung praktisch zwingend, im Gesetzeswortlaut „ausdrücklich"
-  — Wortlaut prüfen. Pflicht zur Ausgleichsabgabe (§ 160 SGB IX) ist separate Pflicht und gehört in eigenen Atlas-Eintrag.
-  MD-QPR-Aspekt-Code nicht eindeutig zuordenbar — bei Review klären.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: sanktion.ordnungswidrigkeit: true ->
+  false. KERNFEHLER: Die unterlassene Bestellung eines Inklusionsbeauftragten ist KEINE Ordnungswidrigkeit.
+  § 238 S FIX: sanktion.rechtsgrundlage ''SGB IX § 238 Abs. 1 Nr. 9'' ist FREI ERFUNDEN/falsch. § 238
+  Abs. 1 hat nur Nr. 1-8 (Nr. 1 weggefallen; Nr. 2-6 § 163, Nr. 7 § FIX: geltungsbereich.groesse.min_beschaeftigte:
+  20 -> entfernen bzw. neu definieren. KERNFEHLER: § 181 kennt KEINEN 20-Arbeitsplätze-Schwellenwert.
+  Die §§  OFFEN: Genaue dogmatische Reichweite der Bestellpflicht: ''unabhängig von der Betriebsgröße
+  / ab 1 schwerbehindertem Beschäftigt OFFEN: fundstelle_in_quelle (Teil 3, Kapitel 9) nicht direkt aus
+  gesetze-im-internet-Einzelnorm verifiziert — gegen amtliches I || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Bußgeldhöhe nach § 238 SGB IX bewusst
+  leer (null) gelassen, da nicht eindeutig belegbar; Wissens-Cutoff erinnert 10.000 €-Rahmen, aber BTHG-Novellen
+  haben Sanktionsrahmen mehrfach angepasst. Schwellenwert 20 Arbeitsplätze nach § 154 SGB IX, Berechnung
+  nach § 156 SGB IX (Teilzeit anteilig). Schriftform der Bestellung praktisch zwingend, im Gesetzeswortlaut
+  „ausdrücklich" — Wortlaut prüfen. Pflicht zur Ausgleichsabgabe (§ 160 SGB IX) ist separate Pflicht und
+  gehört in eigenen Atlas-Eintrag. MD-QPR-Aspekt-Code nicht eindeutig zuordenbar — bei Review klären.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
       gte: 20
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ab 20 Arbeitsplätzen (§ 154 SGB IX, Berechnung nach § 156 SGB IX) ist ein:e Inklusionsbeauftragte:r nach
-      § 181 SGB IX ausdrücklich (in der Praxis schriftlich) zu bestellen. Ordnungswidrigkeit nach § 238 Abs. 1 Nr. 9 SGB IX
-      bei Versäumnis.
+    begruendung: Ab 20 Arbeitsplätzen (§ 154 SGB IX, Berechnung nach § 156 SGB IX) ist ein:e Inklusionsbeauftragte:r
+      nach § 181 SGB IX ausdrücklich (in der Praxis schriftlich) zu bestellen. Ordnungswidrigkeit nach
+      § 238 Abs. 1 Nr. 9 SGB IX bei Versäumnis.
     next_steps:
     - Person identifizieren (möglichst selbst schwerbehindert)
     - Schriftliche Bestellungsurkunde erstellen
@@ -84,8 +102,32 @@ inferenz:
       lt: 20
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Bei weniger als 20 Arbeitsplätzen greift der Schwellenwert nach § 154 SGB IX nicht; eine Pflicht zur Bestellung
-      eines:r Inklusionsbeauftragten nach § 181 SGB IX besteht nicht.
+    begruendung: Bei weniger als 20 Arbeitsplätzen greift der Schwellenwert nach § 154 SGB IX nicht; eine
+      Pflicht zur Bestellung eines:r Inklusionsbeauftragten nach § 181 SGB IX besteht nicht.
     next_steps:
     - Bei Personalwachstum erneut prüfen, sobald 20 Arbeitsplätze erreicht werden
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.ordnungswidrigkeit: true -> false. KERNFEHLER: Die unterlassene Bestellung eines Inklusionsbeauftragten
+    ist KEINE Ordnungswidrigkeit. § 238 SGB IX (Bußgeldvorschriften) verweist nicht auf § 1'
+  - sanktion.rechtsgrundlage 'SGB IX § 238 Abs. 1 Nr. 9' ist FREI ERFUNDEN/falsch. § 238 Abs. 1 hat nur
+    Nr. 1-8 (Nr. 1 weggefallen; Nr. 2-6 § 163, Nr. 7 § 164 Abs.1 S.4/9, Nr. 8 § 178 Abs.2). Eine Nr. 9
+    u
+  - 'geltungsbereich.groesse.min_beschaeftigte: 20 -> entfernen bzw. neu definieren. KERNFEHLER: § 181
+    kennt KEINEN 20-Arbeitsplätze-Schwellenwert. Die §§ 154/156 SGB IX (Beschäftigungspflicht ab 20 Arbeit'
+  - titel '(ab 20 Arbeitsplätzen)' streichen — Schwellenwert sachlich falsch zugeordnet.
+  - 'pflicht.beschreibung: Bezug auf ''Schwellenwert nach § 154 SGB IX, Berechnung nach § 156 SGB IX''
+    streichen; auslösendes Kriterium ist die Beschäftigung mind. eines schwerbehinderten/gleichgestellten
+    Me'
+  - 'pflicht.art ''bestellung'' inhaltlich ok, aber ''schriftlich'' im Titel/Beschreibung als zwingend
+    ist überzogen: § 181 ist FORMFREI (Bestellung durch einseitige Willenserklärung/Auftrag i.S.d. BGB).
+    ''ausd'

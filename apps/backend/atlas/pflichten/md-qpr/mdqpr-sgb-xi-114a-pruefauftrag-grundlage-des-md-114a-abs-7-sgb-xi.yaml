@@ -1,0 +1,66 @@
+id: mdqpr-sgb-xi-114a-pruefauftrag-grundlage-des-md-114a-abs-7-sgb-xi
+titel: 'Prüfauftrag/-grundlage des MD: §114a Abs.7 SGB XI inkorporiert die MuG (§113) in die QPR-Richtlinie'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI §114a (Qualitätsprüfungen) i.V.m. §113
+  paragraph: SGB XI §114a Abs.7 Satz 2; §114a Abs.3 Satz 4 (Grenzen der Dokumentationsanforderungen)
+  link: https://www.gesetze-im-internet.de/sgb_11/__114a.html
+  abgerufen: '2026-06-03'
+  fassung: laufende Fassung 2026
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: '§114a Abs.7 Satz 2 SGB XI (verbatim, verifiziert): "In den Richtlinien sind die Maßstäbe
+    und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität nach § 113 zu berücksichtigen."
+    §114a Abs.3 Satz 4 (verbatim, verifiziert): "An die Pflegedokumentation dürfen nur die in den Maßstäben
+    und Grundsätzen nach § 113 Absatz 1 Satz 2 festgelegten Anforderungen gestellt werden." Hinweis (KORRIGIERT):
+    der gesetzliche Querverweis nennt "§113 Absatz 1 Satz 2"; §113 Abs.1 Satz 2 betrifft jedoch tatsächlich
+    die Ergänzung der Vereinbarungen um Regelungen für gemeinschaftliche Wohnformen nach §92c — die materiellen
+    Pflegedokumentations-Anforderungen stehen im aktuellen §113-Volltext in den Sätzen 3-5 (Satz 3: praxistaugliche,
+    den Pflegeprozess unterstützende Pflegedokumentation; Satz 4: in der Regel vollständig elektronisch;
+    Satz 5: vertretbares/wirtschaftliches Maß). Der Querverweis in §114a Abs.3 Satz 4 ist also nicht nachgeführt
+    (zeigt auf Satz 2 statt auf die heutigen Sätze 3-5). In der Sache prüft der MD QB2.7.1 damit gegen
+    die verbindlichen MuG/§11-Maßstäbe, nicht gegen den Expertenstandard als eigenständige Norm.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.2.2
+  - qb2.4.3
+  - qb2.4.4
+  - qb2.7.1
+  - qb4.1.1
+  - qb4.1.2
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 6 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Relevanz für die Verteidigung: Der Dienst muss nur die MuG-konformen Dokumentationsanforderungen
+  erfüllen; überschießende MD-Forderungen zur Kontinenzprofil-Tiefe sind über §114a Abs.3 Satz 4 begrenzt.'

@@ -1,0 +1,91 @@
+id: mdqpr-aki-rl-g-ba-ausserklinische-intensivpflege-richtlinie-aki-rl
+titel: G-BA Außerklinische Intensivpflege-Richtlinie (AKI-RL) — regelt Verordnung, Leistungsinhalte und
+  ärztliche Potenzialerhebung
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Richtlinie über die Verordnung von außerklinischer Intensivpflege (AKI-RL), G-BA, auf Grundlage
+    § 37c i.V.m. § 92 Abs. 1 Satz 2 Nr. 6 SGB V
+  paragraph: 'AKI-RL (Erstfassung Beschluss 19.11.2021, in Kraft mit Veröffentlichung BAnz AT 17.03.2022
+    B2). Maßgebliche Änderungen für die Potenzialerhebung: Beschluss 18.06.2025 (Beschluss-Nr. 7277),
+    in Kraft 01.07.2025 — Ausnahme-/Übergangsregelung zur Potenzialerhebung für Bestandsfälle (Versicherte,
+    die bis 30.06.2025 AKI-Leistungen erhalten haben). SEPARAT: Beschluss 22.01.2026 (Beschluss-Nr. 7665),
+    BAnz AT 31.03.2026 B4, in Kraft 01.04.2026 — Verordnung von Folgeverordnungen per Videosprechstunde/Fernbehandlung
+    (neuer § 6 Abs. 1a AKI-RL); diese Änderung betrifft NICHT die Potenzialerhebung. [KORRIGIERT: das
+    Dossier hatte die Bestandsfälle-Potenzialerhebungs-Ausnahme fälschlich der Änderung 22.01.2026/iK
+    01.04.2026 zugeordnet und die Änderung 18.06.2025/iK 01.07.2025 ausgelassen bzw. den Inhalt zweier
+    verschiedener Beschlüsse konflatiert.]'
+  link: https://www.g-ba.de/richtlinien/123/
+  abgerufen: '2026-06-03'
+  fassung: G-BA-Richtliniensammlung Nr. 123, Abruf 03.06.2026; aktuelle Fassung vom 22.01.2026, in Kraft
+    01.04.2026. Für die Potenz
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Die AKI-RL konkretisiert Leistungsinhalte und Voraussetzungen der Verordnung von AKI
+    sowie die Zusammenarbeit der beteiligten Berufsgruppen (Zweck: Erhalt/Förderung/Verbesserung der Versorgungssicherheit).
+    Grundsatz: vor jeder Verordnung ist durch besonders qualifizierte Ärztinnen/Ärzte das Entwöhnungs-/Dekanülierungspotenzial
+    zu erheben. Für Bestandsfälle gilt jedoch eine durch Beschluss 18.06.2025 (iK 01.07.2025) eingeführte
+    Ausnahme: Bei Versicherten, die bis einschließlich 30.06.2025 AKI-Leistungen erhalten haben, ist die
+    Potenzialerhebung keine zwingende Verordnungsvoraussetzung; Folgeverordnungen sind für bis zu 12 Monate
+    ohne erneute Erhebung möglich (eine Erhebung erfolgt nur bei Anhaltspunkten für Weaning-/Dekanülierungspotenzial
+    oder auf Wunsch). Für Versicherte, die erstmals ab 01.07.2025 AKI benötigen, gelten die Potenzialerhebungs-Anforderungen
+    uneingeschränkt. Die zusätzliche, ältere Übergangslinie (Beschlüsse zu §5a/§5b: einmalige Erhebung
+    für Versicherte mit AKI vor Oktober 2023 bis 31.10.2025) ist davon zu unterscheiden. Die QPR nennt
+    die AKI-RL ausdrücklich als Rechtsgrundlage für QB3.2 und verlangt, dass die Aufnahme-/Übernahmeinformationen
+    das Weaningpotenzial aufgreifen.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.1
+  - qb3.2.2
+  - qb3.2.3
+  - qb3.2.4
+  - qb3.2.6
+  - qb3.2.7
+  - qb3.2.8
+  - qb5.3.6
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 8 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
+    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
+    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Bundesweite G-BA-Richtlinie, verbindlich
+  nach § 91 Abs. 6 SGB V; keine Landesabhängigkeit. | FREIGABE: externer Rechtsreview empfohlen (QB-Items:
+  qb3.2.1, qb3.2.2, qb3.2.6, qb5.3.6) | OFFENE PINPOINTS vor Freigabe prüfen (disputed QB-Items: qb3.2.6)
+  | Erfüllung: Die Aufnahme-/Übernahme-Dokumentation muss die nach AKI-RL erhobenen ärztlichen Angaben
+  (insb. Beatmungsstatus und Weaning-/Dekanülierungspotenzial bzw. dessen Ausnahme bei Bestandsfällen
+  nach Beschluss 18.06.2025) widerspiegeln und in die individuelle Pflege-/Maßnahmenplanung überführen.
+  Bei Folgeverordnungen ist die seit 01.04.2026 mögliche Videosprechstunden-Verordnung (§ 6 Abs. 1a) zu
+  beachten'

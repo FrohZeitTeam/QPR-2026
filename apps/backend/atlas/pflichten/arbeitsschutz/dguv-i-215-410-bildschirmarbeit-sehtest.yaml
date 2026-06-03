@@ -9,13 +9,15 @@ tags:
 - verwaltung
 - buero
 quelle:
-  gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 4 — Tätigkeiten an Bildschirmgeräten; konkretisiert
-    durch DGUV Information 215-410
+  gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 4 — Tätigkeiten an Bildschirmgeräten;
+    konkretisiert durch DGUV Information 215-410
   paragraph: Anhang Teil 4 Abs. 1 i.V.m. § 5 ArbMedVV
   link: https://www.gesetze-im-internet.de/arbmedvv/anhang.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: ArbMedVV Anhang Teil 4 Abs. 1 (Angebotsvorsorge bei Tätigkeiten an Bildschirmgeräten); DGUV I 215-410
-    Kapitel zu Vorsorge / Augenuntersuchung
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: ArbMedVV Anhang Teil 4 Abs. 1 (Angebotsvorsorge bei Tätigkeiten an Bildschirmgeräten);
+    DGUV I 215-410 Kapitel zu Vorsorge / Augenuntersuchung
+  fassung: ArbMedVV vom 18.12.2008 (BGBl. I S. 2768), zuletzt geändert durch Art. 1 der Verordnung vom
+    11.05.2026 (BGBl. 2026 I Nr.
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,18 +31,20 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: 'Der Arbeitgeber muss Beschäftigten, die an Bildschirmgeräten arbeiten (typisch im Pflegedienst: Verwaltung,
-    Disposition, Buchhaltung, PDL/QMB-Büro, Tourenplanung), eine arbeitsmedizinische Angebotsvorsorge anbieten. Diese umfasst
-    eine angemessene Untersuchung der Augen und des Sehvermögens durch einen Betriebsarzt. Wird dabei eine weitergehende Untersuchung
-    erforderlich, ist eine augenärztliche Untersuchung zu ermöglichen; bei Bedarf sind spezielle Sehhilfen für die Bildschirmarbeit
-    bereitzustellen, soweit normale Sehhilfen nicht ausreichen. Pflicht des Arbeitgebers ist das Angebot — die Annahme ist
-    freiwillig. Das Angebot, die Wahrnehmung bzw. Ablehnung und das Vorsorgeergebnis (ohne Diagnose) sind zu dokumentieren.'
+  beschreibung: 'Der Arbeitgeber muss Beschäftigten, die an Bildschirmgeräten arbeiten (typisch im Pflegedienst:
+    Verwaltung, Disposition, Buchhaltung, PDL/QMB-Büro, Tourenplanung), eine arbeitsmedizinische Angebotsvorsorge
+    anbieten. Diese umfasst eine angemessene Untersuchung der Augen und des Sehvermögens durch einen Betriebsarzt.
+    Wird dabei eine weitergehende Untersuchung erforderlich, ist eine augenärztliche Untersuchung zu ermöglichen;
+    bei Bedarf sind spezielle Sehhilfen für die Bildschirmarbeit bereitzustellen, soweit normale Sehhilfen
+    nicht ausreichen. Pflicht des Arbeitgebers ist das Angebot — die Annahme ist freiwillig. Das Angebot,
+    die Wahrnehmung bzw. Ablehnung und das Vorsorgeergebnis (ohne Diagnose) sind zu dokumentieren.'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: anlassbezogen
-  erste_faelligkeit: 'vor Aufnahme einer Tätigkeit am Bildschirmarbeitsplatz; danach in regelmäßigen Abständen (Praxis: meist
-    alle 3 Jahre, ab 40 Jahren alle 5 Jahre — exakte Frequenz aus AMR 14.1 vor Atlas-Reife verifizieren)'
+  erste_faelligkeit: 'vor Aufnahme einer Tätigkeit am Bildschirmarbeitsplatz; danach in regelmäßigen Abständen
+    (Praxis: meist alle 3 Jahre, ab 40 Jahren alle 5 Jahre — exakte Frequenz aus AMR 14.1 vor Atlas-Reife
+    verifizieren)'
   nachweis:
     typ: vorsorgekartei-eintrag-angebot-bildschirmarbeit
     format: digital-signiert
@@ -60,23 +64,37 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst aus Inventar-Hinweis ArbMedVV Anhang Teil 4 / DGUV I 215-410; Sanktion und Frequenz mit Verifikations-Vorbehalt
+  aenderung: initial erfasst aus Inventar-Hinweis ArbMedVV Anhang Teil 4 / DGUV I 215-410; Sanktion und
+    Frequenz mit Verifikations-Vorbehalt
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kernpunkte: (1) ArbMedVV Anhang Teil 4 ist die rechtsverbindliche Grundlage, DGUV I 215-410 ist konkretisierende Empfehlung.
-  (2) Frequenz wurde konservativ auf anlassbezogen gesetzt, da ArbMedVV-Wortlaut „in regelmäßigen Abständen" keine harte Frist
-  nennt — die in der Praxis verwendete 3/5-Jahres-Regel stammt aus den Arbeitsmedizinischen Regeln (AMR 14.1) und sollte vor
-  Reife-Stufung verifiziert werden. (3) Aufbewahrungsfrist der Vorsorgekartei (§ 3 ArbMedVV) ist gesondert geregelt — Wert
-  bewusst null gelassen statt geraten. (4) Sanktion: ArbMedVV § 11 listet ordnungswidrige Verstöße, Bußgeldhöhe wird über
-  § 25 ArbSchG vermittelt — exakte Maximalbuße (verbreitet kursiert 25.000 €, aber NICHT belegt für genau diesen Tatbestand)
-  bewusst leer (null). (5) Querverweis: ArbStättV Anhang Nr. 6 regelt die Bildschirmarbeitsplatz-Gestaltung (Beleuchtung,
-  Reflexion etc.) — eigene Pflicht, hier nicht abgebildet. (6) Abgrenzung Verwaltungskräfte im Pflegedienst: typischerweise
-  Disposition/Tourenplanung, Buchhaltung, PDL/QMB-Büro, Empfang — operativ tätige Pflegekräfte am Tablet/Smartphone fallen
-  i.d.R. NICHT unter Bildschirmarbeitsplatz im Sinne ArbMedVV Anhang Teil 4, da kein stationärer Bildschirmarbeitsplatz.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FALSCHE OWi-NORM (KRITISCH): YAML nennt
+  2x ''§ 11 ArbMedVV'' (sanktion.rechtsgrundlage Z.52, recherche_notiz Z.74). Die geltende ArbMedVV (Stand
+  11.05.2 FIX: FALSCHER ABSATZ (paragraph, Z.14 + fundstelle_in_quelle Z.17): YAML verortet die Bildschirmvorsorge
+  in ''Anhang Teil 4 Abs. 1''. Abs. 1 ist jedoch Pflic FIX: BUSSGELDRAHMEN bestimmbar (geldbusse_bis_eur
+  Z.50 = null): Über § 25 Abs. 1 Nr. 1 i.V.m. § 25 Abs. 2 ArbSchG (Fassung seit 1.1.2021, Arbeitsschutzkont
+  OFFEN: aufbewahrung_jahre der Vorsorgekartei (§ 3 ArbMedVV) wurde nicht eigens verifiziert — YAML lässt
+  bewusst null; vor Atlas OFFEN: Der genaue Wortlaut von Anhang Teil 4 Abs. 2 Nr. 1 wurde über Sekundär-Wiedergaben
+  (gesetze-im-internet via WebFetch, sa || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Kernpunkte: (1) ArbMedVV Anhang Teil 4 ist die rechtsverbindliche
+  Grundlage, DGUV I 215-410 ist konkretisierende Empfehlung. (2) Frequenz wurde konservativ auf anlassbezogen
+  gesetzt, da ArbMedVV-Wortlaut „in regelmäßigen Abständen" keine harte Frist nennt — die in der Praxis
+  verwendete 3/5-Jahres-Regel stammt aus den Arbeitsmedizinischen Regeln (AMR 14.1) und sollte vor Reife-Stufung
+  verifiziert werden. (3) Aufbewahrungsfrist der Vorsorgekartei (§ 3 ArbMedVV) ist gesondert geregelt
+  — Wert bewusst null gelassen statt geraten. (4) Sanktion: ArbMedVV § 11 listet ordnungswidrige Verstöße,
+  Bußgeldhöhe wird über § 25 ArbSchG vermittelt — exakte Maximalbuße (verbreitet kursiert 25.000 €, aber
+  NICHT belegt für genau diesen Tatbestand) bewusst leer (null). (5) Querverweis: ArbStättV Anhang Nr.
+  6 regelt die Bildschirmarbeitsplatz-Gestaltung (Beleuchtung, Reflexion etc.) — eigene Pflicht, hier
+  nicht abgebildet. (6) Abgrenzung Verwaltungskräfte im Pflegedienst: typischerweise Disposition/Tourenplanung,
+  Buchhaltung, PDL/QMB-Büro, Empfang — operativ tätige Pflegekräfte am'
 inferenz:
 - wenn:
     branche:
@@ -92,11 +110,12 @@ inferenz:
       gte: 2
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: 'Bei eigenen Geschaeftsraeumen und mind. 2 Beschaeftigten ist in einem Pflegedienst praktisch immer mindestens
-      eine Verwaltungs-/Dispositions-/PDL-Position am stationaeren Bildschirmarbeitsplatz taetig. Damit greift ArbMedVV Anhang
-      Teil 4: Angebotsvorsorge Augenuntersuchung muss angeboten und dokumentiert werden. ''Vermutlich'' statt ''erforderlich'',
-      weil im Profil nicht zweifelsfrei erkennbar ist, ob tatsaechlich an stationaeren Bildschirmarbeitsplaetzen >= 1h/Tag
-      gearbeitet wird (Abgrenzung Tablet/mobile Doku).'
+    begruendung: 'Bei eigenen Geschaeftsraeumen und mind. 2 Beschaeftigten ist in einem Pflegedienst praktisch
+      immer mindestens eine Verwaltungs-/Dispositions-/PDL-Position am stationaeren Bildschirmarbeitsplatz
+      taetig. Damit greift ArbMedVV Anhang Teil 4: Angebotsvorsorge Augenuntersuchung muss angeboten und
+      dokumentiert werden. ''Vermutlich'' statt ''erforderlich'', weil im Profil nicht zweifelsfrei erkennbar
+      ist, ob tatsaechlich an stationaeren Bildschirmarbeitsplaetzen >= 1h/Tag gearbeitet wird (Abgrenzung
+      Tablet/mobile Doku).'
     next_steps:
     - Bildschirmarbeitsplaetze (Verwaltung, Disposition, Buchhaltung, PDL/QMB-Buero) inventarisieren
     - 'Mit Betriebsarzt Angebotsvorsorge-Turnus vereinbaren (Praxis: 3 Jahre, ab 40 J. 5 Jahre)'
@@ -115,9 +134,10 @@ inferenz:
       lte: 1
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Ohne eigene Geschaeftsraeume und bei Solo-Selbstaendigkeit existiert i.d.R. kein klassischer stationaerer
-      Bildschirmarbeitsplatz im Sinne ArbMedVV Anhang Teil 4 — Inhaber:innen selbst sind ohnehin nicht 'Beschaeftigte'. Pflicht
-      greift erst bei Einstellung von Verwaltungs-/Dispositionspersonal mit Bildschirm-Arbeitsplatz.
+    begruendung: Ohne eigene Geschaeftsraeume und bei Solo-Selbstaendigkeit existiert i.d.R. kein klassischer
+      stationaerer Bildschirmarbeitsplatz im Sinne ArbMedVV Anhang Teil 4 — Inhaber:innen selbst sind
+      ohnehin nicht 'Beschaeftigte'. Pflicht greift erst bei Einstellung von Verwaltungs-/Dispositionspersonal
+      mit Bildschirm-Arbeitsplatz.
     next_steps:
     - Re-Evaluation bei Einstellung von Verwaltungs- oder Buero-Personal
     - Re-Evaluation bei Anmietung eigener Geschaeftsraeume mit Buero-Arbeitsplatz
@@ -133,9 +153,32 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht-Geltungsbereich ist explizit auf die genannten Pflege-Settings beschraenkt. Andere Branchen (z.B.
-      betreutes-wohnen, pflege-wg-§38a ohne Verwaltungsbetrieb im Sinne dieser Pflicht-YAML) fallen aus dem Scope dieser konkreten
-      Pflicht-Erfassung — bitte separat pruefen.
+    begruendung: Pflicht-Geltungsbereich ist explizit auf die genannten Pflege-Settings beschraenkt. Andere
+      Branchen (z.B. betreutes-wohnen, pflege-wg-§38a ohne Verwaltungsbetrieb im Sinne dieser Pflicht-YAML)
+      fallen aus dem Scope dieser konkreten Pflicht-Erfassung — bitte separat pruefen.
     next_steps:
     - 'Bei Branchenwechsel oder -erweiterung in Pflege-Setting: erneut pruefen'
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'FALSCHE OWi-NORM (KRITISCH): YAML nennt 2x ''§ 11 ArbMedVV'' (sanktion.rechtsgrundlage Z.52, recherche_notiz
+    Z.74). Die geltende ArbMedVV (Stand 11.05.2026) endet mit § 10 ''Ordnungswidrigkeiten und Stra'
+  - 'FALSCHER ABSATZ (paragraph, Z.14 + fundstelle_in_quelle Z.17): YAML verortet die Bildschirmvorsorge
+    in ''Anhang Teil 4 Abs. 1''. Abs. 1 ist jedoch Pflichtvorsorge. Bildschirm-Angebotsvorsorge steht
+    in '''
+  - 'BUSSGELDRAHMEN bestimmbar (geldbusse_bis_eur Z.50 = null): Über § 25 Abs. 1 Nr. 1 i.V.m. § 25 Abs.
+    2 ArbSchG (Fassung seit 1.1.2021, Arbeitsschutzkontrollgesetz) beträgt der Höchstbetrag für Nr.-1-Tat'
+  - 'FREQUENZ INVERTIERT + VERALTET (erste_faelligkeit Z.42-43, next_steps Z.102, inferenz Z.102): YAML
+    sagt ''meist alle 3 Jahre, ab 40 Jahren alle 5 Jahre''. Das ist (a) gegenüber der historischen G-37-Alt'
+  - quelle.abgerufen Z.16 = '2026-05-31' auf '2026-06-03' aktualisieren (Re-Verifikationsdatum).
+  - 'Fassungsangabe ergänzen: quelle/historie sollten die geltende Fassung ''zuletzt geändert 11.05.2026
+    (BGBl. 2026 I Nr. 136)'' nennen; entwarnen, dass diese Änderung (EU-RL 2024/869, CMR) Anhang Teil
+    4 Bi'

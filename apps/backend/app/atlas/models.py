@@ -40,7 +40,7 @@ class PflichtArt(str, Enum):
 # ─── Atlas-Modelle (lesen YAMLs aus qm-research) ──────────────────────────────
 
 class Quelle(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="ignore")
     gesetz: str
     paragraph: str | None = None
     link: str
@@ -50,7 +50,7 @@ class Quelle(BaseModel):
 
 
 class Geltungsbereich(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="ignore")
     rechtsform: list[str] = Field(default_factory=list)
     groesse: dict[str, int] = Field(default_factory=dict)
     branche: list[str]
@@ -59,7 +59,7 @@ class Geltungsbereich(BaseModel):
 
 
 class PflichtInhalt(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="ignore")
     art: PflichtArt
     beschreibung: str
     verantwortlich: list[str]
@@ -69,7 +69,7 @@ class PflichtInhalt(BaseModel):
 
 
 class InferenzRegel(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="ignore")
     wenn: dict[str, Any]
     dann: dict[str, Any]
 

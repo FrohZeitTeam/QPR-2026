@@ -1,0 +1,97 @@
+id: vf-verantwortliche-fachkraft-75-hh
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Hamburg
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: 'Rahmenvertrag gemäß § 75 SGB XI zur ambulanten pflegerischen Versorgung in der Freien und Hansestadt
+    Hamburg (in Kraft seit 01.01.2017, ersetzt den Rahmenvertrag vom 01.06.1995). Die konkreten Qualifikationsanforderungen
+    an die verantwortliche Pflegefachkraft regelt der HH-Rahmenvertrag NICHT selbst, sondern verweist
+    (§ 21 Abs. 1 und 3) auf die bundesweiten ''Maßstäbe und Grundsätze für die Qualität ... nach § 113
+    SGB XI in der ambulanten Pflege'' (MuG ambulant, vom 27.05.2011, zuletzt geändert 09.11.2022, dort
+    Nr. 3.1.5). Maßgeblich ergänzend: § 71 SGB XI.'
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.hamburg.de/resource/blob/85792/eeb4b857dd777a1836fe9115dc9c53b3/rv-ambulant-pflegerische-versorgung-data.pdf
+  abgerufen: '2026-06-03'
+  fassung: 'HH-Rahmenvertrag: in Kraft seit 01.01.2017 (§ 39). Maßgebliche Qualifikationsregelung MuG
+    ambulant § 113 SGB XI: vom 27.'
+  fundstelle_in_quelle: 'HH-Rahmenvertrag: § 10 Buchst. d (Führungszeugnis VF), § 21 Abs. 4 (Nachweis
+    fachliche Qualifikation der VF UND ihrer Stellvertretung gegenüber den Landesverbänden der Pflegekassen),
+    § 21 Abs. 1 und 3'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - HH
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Hamburg nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja. MuG ambulant Nr. 3.1.5.5 (wörtlich):
+    ''Die verantwortliche Pflegefachkraft muss in dieser Funktion in einem sozialversicherungspflichtigen
+    Beschäftigungsverhältnis tätig sein.'' Ausgenommen: Mitglieder geistlicher Genossenschaften, Diakonissen
+    sowie Kirchenbeamte. | Mindestumfang: Keine festen Mindest-Wochenstunden / keine ausdrückliche Vollzeit-Pflicht
+    im HH-Rahmenvertrag oder in der bundesweiten MuG ambulant geregelt. Gefordert ist nach Nr. 3.1.5.5,
+    dass der Tätigkeitsschwerpunkt der Pflegedienstleitung sich auf den jeweiligen ambulanten Pflegedienst
+    bezieht (qualitatives, kein Stundenkriterium). | Stellensplitting: Im HH-Rahmenvertrag und in der
+    bundesweiten MuG ambulant nach § 113 SGB XI ist eine Aufteilung der VF-Funktion auf mehrere Personen
+    mit fester Quote (z. B. 1,5 VK / 50%-Regel) NICHT geregelt. Eine solche Quote findet sich in einzelnen
+    anderen Landes-Strukturerhebungen, nicht jedoch in der für Hamburg maßgeblichen Quelle. Geregelt ist
+    nur: ständige Verantwortung der VF (Nr. 3.1.2) plus benannte Stellvertretung (HH § 21 Abs. 4); bei
+    Verbundeinrichtungen mit Gesamtversorgungsvertrag nach § 72 Abs. 2 SGB XI kann eine VF für mehrere/alle
+    Einrichtungen verantwortlich sein, wenn vertraglich vereinbart und die qualitätsgesicherte Leistungserbringung
+    nicht beeinträchtigt wird (Nr. 3.1.2). | Inhaber als VF: Ja, ausdrückli'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Hamburg
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'KLEINE UNGENAUIGKEIT (mindeststunden_woche): Die Recherche schreibt ''Gefordert ist nach Nr. 3.1.5.5,
+    dass der Tätigkeitsschwerpunkt der Pflegedienstleitung sich auf den jeweiligen ambulanten Pflegedienst
+    bezieht.'' Im verbatim-Text der MuG (3.1.5.5) ist dieses Tätigkeitsschwerpunkt-Kriterium aber NUR
+    an die Eigentümer/Gesellschafter-Alternative geknüpft (''...sind auch erfüllt, sofern die verantwortliche
+    Pflegefachkraft Eigentümer oder Gesellschafter ... ist UND der Tätigkeitsschwerpunkt ... sich auf
+    den jeweiligen ambulanten Pflegedienst bezieht''), nicht als allgemeine Anforderung an jede VF. Die
+    Kernaussage (keine festen Mindest-Wochenstunden/keine Vollzeitpflicht) bleibt korrekt; bestätigt durch
+    0 Treffer für ''Vollzeit/Wochenstunden/Stellenanteil/Vollkraft'' in der MuG.'
+  - 'CURRENCY-HINWEIS NICHT GEFLAGGT: Am 28.04.2025 wurde eine neue Fassung der MuG ambulant beschlossen,
+    die zum 01.07.2026 in Kraft tritt (Bundesanzeiger-Veröffentlichung für Juni 2026 vorgesehen; neue
+    Gliederung Teil 1a Pflegedienste / Teil 1b Betreuungsdienste, Quelle gs-qsa-pflege.de). Zum Abrufdatum
+    2026-06-03 ist die zitierte Fassung (09.11.2022) noch die geltende, daher currency_ok=true; die Recherche
+    hätte die unmittelbar bevorstehende Ablösung aber als open_question vermerken sollen.'
+  - 'WIDERSPRUCH IN WEB-SNIPPET GEPRÜFT UND ENTKRÄFTET: Ein vdek/Such-Snippet behauptete, die VF arbeite
+    ''full-time in einem sozialversicherungspflichtigen Verhältnis''. Im verbatim-Primärtext (MuG 3.1.5.5)
+    steht KEINE Vollzeitpflicht — der Snippet ist eine ungenaue Zusammenfassung; die Recherche liegt richtig.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Der Hamburger Rahmenvertrag
+  § 75 SGB XI ambulant (Stand 2017) enthält selbst KEINE eigenständigen VF-Detailkriterien (Qualifikation,
+  460 Std., Beschäftigung, Inhaber, Vertretung), sondern verweist in  | OFFEN: Eine feste Vollzeit-/Mindest-Wochenstundenpflicht
+  oder eine konkrete Stellensplitting-Quote (z. B. 1,5 VK bzw. 50%-Regel) ist weder im HH-Rahmenvertrag
+  noch in der bundesweiten MuG ambulant verankert; | OFFEN: Es konnte nicht abschließend geprüft werden,
+  ob es zum HH-Rahmenvertrag eine separate, später aktualisierte Anlage/Strukturvereinbarung speziell
+  zur VF gibt (eine vdek-Suchtreffer-Zusammenfassung nann'

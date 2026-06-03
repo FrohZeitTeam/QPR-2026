@@ -1,0 +1,70 @@
+id: mdqpr-1b-qualitaetspruefungs-rich-qpr-ambulante-pflege-teil-1a-anlage
+titel: 'QPR ambulante Pflege Teil 1a — Anlage 2 (Pruefbogen B), Qualitaetsbereich 5, Qualitaetsaspekt
+  5.1, Prueffrage 3: geeignete Massnahmen zur Behebung identifizierter Qualitaetsprobleme'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Qualitaetspruefungs-Richtlinien (QPR) ambulante Pflege Teil 1a — Ambulante Pflegedienste (Medizinischer
+    Dienst Bund), Anlage 2 Pruefbogen B 'Beurteilung auf Einrichtungsebene', Qualitaetsbereich 5 'Qualitaetsmanagement
+    und Hygiene', Qualitaetsaspekt 5.1 'Internes Qualitaetsmanagement und Behebung von Qualitaetsdefiziten'
+  paragraph: Anlage 2, Pruefbogen B, Qualitaetsaspekt 5.1, Prueffrage 3 (Prueffragen-Tabelle S. 265, Erlaeuterung
+    zu Frage 3 S. 266)
+  link: https://md-bund.de/fileadmin/dokumente/Publikationen/SPV/PV_Qualitaetspruefung/QPR_Teil_1a_ambulante_Pflegedienste_2025_05_19_20260120.pdf.pdf
+  abgerufen: '2026-06-03'
+  fassung: Erlassen 19.05.2025, BMG-Genehmigung 07.08.2025, redaktionell bearbeitete Fassung Januar 2026
+    (Begriff 'Pflegefachkraft'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: schulung
+  beschreibung: 'Direkte Quelle der Pruef-Frage; live im 304-seitigen QPR-Teil-1a-Volltext verifiziert.
+    Woertlich (S. 265): ''Werden geeignete Massnahmen eingeleitet, um identifizierte Qualitaetsprobleme
+    zu beheben?'' Erlaeuterung (S. 266, woertlich): ''Im Fall vorhandener Qualitaetsprobleme ist zu beurteilen,
+    ob Massnahmen im Rahmen des internen Qualitaetsmanagements, wie zum Beispiel Fortbildungen, Fallbesprechungen,
+    interne Audits, Qualitaetszirkel durchgefuehrt wurden, um die Qualitaetsprobleme zu beheben.'' Es
+    ist Prueffrage 3 der fuenfteiligen KVP-Kette des Aspekts 5.1. Qualitaetsaussage (woertlich, S. 264):
+    ''Der ambulante Pflegedienst verfuegt ueber ein systematisches Qualitaetsmanagement und arbeitet eigenverantwortlich
+    an der Behebung von Qualitaetsdefiziten, die im Rahmen der internen Qualitaetssicherung oder einer
+    externen Qualitaetspruefung identifiziert worden sind. Er wendet im Rahmen seines internen Qualitaetsmanagements
+    geeignete Methoden und Verfahren an.'' WICHTIG (live bestaetigt): Pruefbogen B bewertet mit ''ja /
+    nein / t. n. z.'' — NICHT mit dem A-B-C-D-Auffaelligkeitsmodell. Das A-D-Modell gilt nur fuer Pruefbogen
+    A (personenbezogene Versorgung, Qualitaetsbereiche 1-4).'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.1.2
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Nachweis: dokumentierte Korrektur-/Verbesserungsmassnahmen mit Bezug auf
+  konkret identifizierte Qualitaetsdefizite (Pflegevisiten, interne Audits, Beschwerden, vorherige externe
+  Pruefung). Belegbare Beispiele laut QPR: Fortbildungen, Fallbesprechungen, interne Audits, Qualitaetszirkel
+  — jeweils mit erkennbarem Bezug zum behobenen Problem. Kette des Aspekts 5.1: Fr.1 (Defizite identifizieren)
+  -> Fr'

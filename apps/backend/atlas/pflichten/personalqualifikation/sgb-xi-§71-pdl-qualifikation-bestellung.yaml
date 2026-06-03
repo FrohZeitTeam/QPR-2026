@@ -1,5 +1,6 @@
 id: sgb-xi-§71-pdl-qualifikation-bestellung
-titel: Verantwortliche Pflegefachkraft (PDL) — Qualifikation und schriftliche Bestellung nach § 71 SGB XI
+titel: Verantwortliche Pflegefachkraft (PDL) — Qualifikation und schriftliche Bestellung nach § 71 SGB
+  XI
 kategorie: personalqualifikation
 tags:
 - pdl
@@ -11,8 +12,11 @@ quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
   paragraph: § 71
   link: https://www.gesetze-im-internet.de/sgb_11/__71.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 71 Abs. 1–3 SGB XI (Anforderungen an Pflegeeinrichtungen und an die verantwortliche Pflegefachkraft)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 71 Abs. 1–3 SGB XI (Anforderungen an Pflegeeinrichtungen und an die verantwortliche
+    Pflegefachkraft)
+  fassung: Fassung idF des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege (BEEP)
+    vom 22.12.2025 (BGBl. 2025
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,18 +33,20 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: bestellung
-  beschreibung: Jeder zugelassene Pflegedienst muss eine verantwortliche Pflegefachkraft (umgangssprachlich Pflegedienstleitung
-    / PDL) schriftlich bestellen, bevor er Pflegeleistungen nach SGB XI abrechnet. Die Person braucht (1) eine Berufserlaubnis
-    als Pflegefachkraft (Pflegeberufegesetz bzw. nach altem Recht Alten- oder Gesundheits- und Krankenpflege), (2) mindestens
-    zwei Jahre hauptberufliche Praxiserfahrung als Pflegefachkraft innerhalb der letzten Jahre vor Bestellung und (3) eine
-    Weiterbildung zur leitenden Pflegefachkraft. Bestellungsurkunde, Berufsurkunde, Lebenslauf und Weiterbildungs-Zertifikat
-    sind beim Abschluss des Versorgungsvertrags den Pflegekassen vorzulegen und bei der MD-Erstprüfung griffbereit zu halten.
-    Die Person muss die Versorgung tatsächlich verantwortlich leiten — eine reine Pro-forma-Bestellung trägt nicht.
+  beschreibung: Jeder zugelassene Pflegedienst muss eine verantwortliche Pflegefachkraft (umgangssprachlich
+    Pflegedienstleitung / PDL) schriftlich bestellen, bevor er Pflegeleistungen nach SGB XI abrechnet.
+    Die Person braucht (1) eine Berufserlaubnis als Pflegefachkraft (Pflegeberufegesetz bzw. nach altem
+    Recht Alten- oder Gesundheits- und Krankenpflege), (2) mindestens zwei Jahre hauptberufliche Praxiserfahrung
+    als Pflegefachkraft innerhalb der letzten Jahre vor Bestellung und (3) eine Weiterbildung zur leitenden
+    Pflegefachkraft. Bestellungsurkunde, Berufsurkunde, Lebenslauf und Weiterbildungs-Zertifikat sind
+    beim Abschluss des Versorgungsvertrags den Pflegekassen vorzulegen und bei der MD-Erstprüfung griffbereit
+    zu halten. Die Person muss die Versorgung tatsächlich verantwortlich leiten — eine reine Pro-forma-Bestellung
+    trägt nicht.
   verantwortlich:
   - inhaber
   frequenz: einmalig
-  erste_faelligkeit: vor Aufnahme des Betriebs / vor Abschluss des Versorgungsvertrags nach § 72 SGB XI; Nachbestellung bei
-    Ausscheiden der PDL anlassbezogen
+  erste_faelligkeit: vor Aufnahme des Betriebs / vor Abschluss des Versorgungsvertrags nach § 72 SGB XI;
+    Nachbestellung bei Ausscheiden der PDL anlassbezogen
   nachweis:
     typ: bestellungsurkunde-mit-qualifikationsnachweisen-(berufsurkunde,-lebenslauf,-weiterbildungszertifikat)
     format: pdf
@@ -49,8 +55,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 71 SGB XI selbst enthält keine OWiG-Sanktion; Konsequenz ist Versagung bzw. Kündigung des Versorgungsvertrags
-    nach §§ 72, 74 SGB XI
+  rechtsgrundlage: § 71 SGB XI selbst enthält keine OWiG-Sanktion; Konsequenz ist Versagung bzw. Kündigung
+    des Versorgungsvertrags nach §§ 72, 74 SGB XI
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - entzug-betriebserlaubnis
@@ -65,19 +71,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche, memory-only, ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
-  Offene Punkte: (a) exakter Praxis-Zeitraum in § 71 Abs. 3 SGB XI (2 Jahre innerhalb 5 oder 8 Jahre — Fassung 2026 prüfen);
-  (b) ob die Mindest-Stundenzahl 460h der Weiterbildung im Bundesgesetz oder nur in GKV-Maßstäben/Landesrahmenverträgen festgelegt
-  ist — daher nicht in der beschreibung als Zahl behauptet; (c) NRW-Variante 720h soll als eigene Pflicht-YAML ''landesrahmenvertrag-nw-pdl-weiterbildung-720h''
-  angelegt werden, sobald Landesrahmenvertrag NRW zitierbar ist; (d) Stellvertreter-PDL-Pflicht in § 71 SGB XI nicht explizit,
-  MD-Auslegung — separate ADR empfohlen; (e) aufbewahrung_jahre der Bestellungsurkunde nicht im Wortlaut von § 71 SGB XI geregelt
-  → null gelassen, faktisch dauerhaft im Personalakt empfohlen; (f) md_qpr_aspekt.betrifft leer gelassen, weil exakte QB-Codes
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: TERMINOLOGIE (BEEP): Titel und pflicht.beschreibung
+  verwenden ''Pflegefachkraft''. Seit BEEP (in Kraft 01.01.2026) verwendet § 71 SGB XI den Begriff ''ve
+  FIX: FUNDSTELLE PRÄZISIEREN: fundstelle_in_quelle ''Abs. 1–3'' ist korrekt, aber die Qualifikations-Trias
+  sitzt konkret in § 71 Abs. 3: Satz 1 = Ausbildungsa FIX: OFFENER PUNKT (a) AUFGELÖST: Praxis-Zeitraum
+  ist ''2 Jahre innerhalb der letzten 8 Jahre'' (§ 71 Abs. 3 Satz 1), NICHT 5 Jahre. Die Rahmenfrist beginnt  OFFEN:
+  NRW-720h-Variante: Vom Modell als offener Punkt (c) markiert; im Bundes-§-71 nur 460h-Mindeststd. Ob
+  NRW-Landesrahmenver OFFEN: Stellvertreter-/Abwesenheits-Regelung der verantwortlichen Pflegefachperson
+  ist in § 71 SGB XI nicht ausdrücklich gerege || Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern
+  manuell verifizieren vor Atlas-Reife review/freigegeben. Offene Punkte: (a) exakter Praxis-Zeitraum
+  in § 71 Abs. 3 SGB XI (2 Jahre innerhalb 5 oder 8 Jahre — Fassung 2026 prüfen); (b) ob die Mindest-Stundenzahl
+  460h der Weiterbildung im Bundesgesetz oder nur in GKV-Maßstäben/Landesrahmenverträgen festgelegt ist
+  — daher nicht in der beschreibung als Zahl behauptet; (c) NRW-Variante 720h soll als eigene Pflicht-YAML
+  ''landesrahmenvertrag-nw-pdl-weiterbildung-720h'' angelegt werden, sobald Landesrahmenvertrag NRW zitierbar
+  ist; (d) Stellvertreter-PDL-Pflicht in § 71 SGB XI nicht explizit, MD-Auslegung — separate ADR empfohlen;
+  (e) aufbewahrung_jahre der Bestellungsurkunde nicht im Wortlaut von § 71 SGB XI geregelt → null gelassen,
+  faktisch dauerhaft im Personalakt empfohlen; (f) md_qpr_aspekt.betrifft leer gelassen, weil exakte QB-Codes
   (z.B. qb1.x zu Personal/Leitung) nicht ohne MD-QPR-Katalog-Abgleich behauptet werden dürfen.'
 inferenz:
 - wenn:
@@ -86,9 +106,9 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne Abrechnung nach SGB XI (kein Versorgungsvertrag nach § 72 SGB XI angestrebt) entfaellt die zwingende
-      PDL-Bestellungs-Pflicht nach § 71 SGB XI. Reine Privatzahler- oder SGB-V-Haushaltshilfe-Dienste sind hier nicht erfasst
-      (eigene Pflichten ggf. separat).
+    begruendung: Ohne Abrechnung nach SGB XI (kein Versorgungsvertrag nach § 72 SGB XI angestrebt) entfaellt
+      die zwingende PDL-Bestellungs-Pflicht nach § 71 SGB XI. Reine Privatzahler- oder SGB-V-Haushaltshilfe-Dienste
+      sind hier nicht erfasst (eigene Pflichten ggf. separat).
     review_in_monaten: 12
 - wenn:
     leistung:
@@ -103,10 +123,10 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: SGB-XI-Abrechnung angegeben, aber Branche ausserhalb des klassischen Geltungsbereichs (z.B. nur betreutes-wohnen,
-      hospiz, pflege-wg-§38a). § 71 SGB XI greift nur fuer zugelassene Pflegeeinrichtungen mit Versorgungsvertrag — bei reinen
-      Wohnformen/Hospiz greifen abweichende Leitungs-Regelungen (Landesheimrecht/SGB V). Manuelle Klaerung der konkreten Versorgungsstruktur
-      noetig.
+    begruendung: SGB-XI-Abrechnung angegeben, aber Branche ausserhalb des klassischen Geltungsbereichs
+      (z.B. nur betreutes-wohnen, hospiz, pflege-wg-§38a). § 71 SGB XI greift nur fuer zugelassene Pflegeeinrichtungen
+      mit Versorgungsvertrag — bei reinen Wohnformen/Hospiz greifen abweichende Leitungs-Regelungen (Landesheimrecht/SGB
+      V). Manuelle Klaerung der konkreten Versorgungsstruktur noetig.
     next_steps:
     - Pruefen ob ein Versorgungsvertrag nach § 72 SGB XI besteht oder angestrebt wird
     - 'Bei Pflege-WG nach § 38a: praesenzkraft-Modell statt PDL pruefen'
@@ -125,10 +145,11 @@ inferenz:
     org.bestehende_rollen.pdl: true
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: PDL ist bereits bestellt (Stammdaten). § 71 SGB XI ist eine einmalige Bestellungs-Pflicht — sie ist erfuellt.
-      Nachbestellung wird anlassbezogen faellig (Ausscheiden der PDL, Wechsel), das laeuft ueber eigene Trigger. Qualifikationsnachweise
-      (Berufsurkunde, 2J Praxis, leitende Weiterbildung) sollten im Personalakt griffbereit gehalten werden — das ist separater
-      Dokumentations-Check, keine Bestellungs-Pflicht.
+    begruendung: PDL ist bereits bestellt (Stammdaten). § 71 SGB XI ist eine einmalige Bestellungs-Pflicht
+      — sie ist erfuellt. Nachbestellung wird anlassbezogen faellig (Ausscheiden der PDL, Wechsel), das
+      laeuft ueber eigene Trigger. Qualifikationsnachweise (Berufsurkunde, 2J Praxis, leitende Weiterbildung)
+      sollten im Personalakt griffbereit gehalten werden — das ist separater Dokumentations-Check, keine
+      Bestellungs-Pflicht.
     review_in_monaten: 24
 - wenn:
     leistung:
@@ -146,13 +167,15 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: Solo-Selbststaendig (0 Beschaeftigte) im SGB-XI-Pflegekontext ist faktisch ein Konzeptions-/Gruendungs-Stadium
-      ohne aktiven Versorgungsvertrag. Die PDL-Bestellung wird zwingend faellig spaetestens beim Antrag auf Versorgungsvertrag
-      nach § 72 SGB XI (vor Betriebsaufnahme). Solange noch keine SGB-XI-Patient:innen versorgt werden, kann die Bestellung
-      vorbereitet, aber noch nicht zwingend vorgenommen werden — bei Solo-Gruendung ist die PDL haeufig die Inhaberin selbst.
+      ohne aktiven Versorgungsvertrag. Die PDL-Bestellung wird zwingend faellig spaetestens beim Antrag
+      auf Versorgungsvertrag nach § 72 SGB XI (vor Betriebsaufnahme). Solange noch keine SGB-XI-Patient:innen
+      versorgt werden, kann die Bestellung vorbereitet, aber noch nicht zwingend vorgenommen werden —
+      bei Solo-Gruendung ist die PDL haeufig die Inhaberin selbst.
     next_steps:
-    - 'Vor Antrag auf Versorgungsvertrag nach § 72 SGB XI: PDL bestellen (Inhaberin selbst oder externe Person)'
-    - 'Qualifikationsnachweise zusammenstellen: Berufsurkunde Pflegefachkraft, 2J hauptberufliche Praxis-Nachweise, Zertifikat
-      leitende Weiterbildung'
+    - 'Vor Antrag auf Versorgungsvertrag nach § 72 SGB XI: PDL bestellen (Inhaberin selbst oder externe
+      Person)'
+    - 'Qualifikationsnachweise zusammenstellen: Berufsurkunde Pflegefachkraft, 2J hauptberufliche Praxis-Nachweise,
+      Zertifikat leitende Weiterbildung'
     - 'Bei Bundesland NRW: 720h-Weiterbildung statt 460h pruefen (Landesrahmenvertrag)'
     review_in_monaten: 6
 - wenn:
@@ -171,17 +194,43 @@ inferenz:
     org.bestehende_rollen.pdl: false
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Aktiver SGB-XI-Pflegedienst mit mindestens 1 Beschaeftigtem, aber laut Stammdaten ist KEINE PDL bestellt.
-      Damit ist eine konstitutive Zulassungs-Voraussetzung nach § 71 SGB XI verletzt. Folge: Pflegekassen koennen Versorgungsvertrag
-      versagen/kuendigen (§§ 72, 74 SGB XI), Abrechnungen koennen rueckabgewickelt werden. Schriftliche Bestellung einer qualifizierten
-      PDL (Berufsurkunde + 2J Praxis + leitende Weiterbildung) ist umgehend nachzuholen und Pflegekassen/MD vorzulegen.'
+    begruendung: 'Aktiver SGB-XI-Pflegedienst mit mindestens 1 Beschaeftigtem, aber laut Stammdaten ist
+      KEINE PDL bestellt. Damit ist eine konstitutive Zulassungs-Voraussetzung nach § 71 SGB XI verletzt.
+      Folge: Pflegekassen koennen Versorgungsvertrag versagen/kuendigen (§§ 72, 74 SGB XI), Abrechnungen
+      koennen rueckabgewickelt werden. Schriftliche Bestellung einer qualifizierten PDL (Berufsurkunde
+      + 2J Praxis + leitende Weiterbildung) ist umgehend nachzuholen und Pflegekassen/MD vorzulegen.'
     next_steps:
     - Qualifizierte Pflegefachkraft identifizieren (Berufsurkunde nach PflBG oder altem AltPflG/KrPflG)
-    - 'Pruefen: 2 Jahre hauptberufliche Praxiserfahrung als Pflegefachkraft innerhalb der letzten Jahre (genauer Zeitraum
-      nach aktueller Fassung § 71 Abs. 3 SGB XI)'
+    - 'Pruefen: 2 Jahre hauptberufliche Praxiserfahrung als Pflegefachkraft innerhalb der letzten Jahre
+      (genauer Zeitraum nach aktueller Fassung § 71 Abs. 3 SGB XI)'
     - 'Weiterbildung zur leitenden Pflegefachkraft sicherstellen (Bund: i.d.R. 460h via GKV-Maßstaebe/Landesrahmenvertrag;
       NRW: 720h)'
     - Schriftliche Bestellungsurkunde ausstellen, im Personalakt ablegen
-    - Bestellungsurkunde + Berufsurkunde + Lebenslauf + Weiterbildungszertifikat den Pflegekassen vorlegen (Versorgungsvertrag)
-      und MD-Erstpruefung griffbereit halten
+    - Bestellungsurkunde + Berufsurkunde + Lebenslauf + Weiterbildungszertifikat den Pflegekassen vorlegen
+      (Versorgungsvertrag) und MD-Erstpruefung griffbereit halten
     review_in_monaten: 1
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'TERMINOLOGIE (BEEP): Titel und pflicht.beschreibung verwenden ''Pflegefachkraft''. Seit BEEP (in
+    Kraft 01.01.2026) verwendet § 71 SGB XI den Begriff ''verantwortliche Pflegefachperson''. Titel ''Verantwort'
+  - 'FUNDSTELLE PRÄZISIEREN: fundstelle_in_quelle ''Abs. 1–3'' ist korrekt, aber die Qualifikations-Trias
+    sitzt konkret in § 71 Abs. 3: Satz 1 = Ausbildungsabschluss + praktische Berufserfahrung ''zwei Jahre '
+  - 'OFFENER PUNKT (a) AUFGELÖST: Praxis-Zeitraum ist ''2 Jahre innerhalb der letzten 8 Jahre'' (§ 71
+    Abs. 3 Satz 1), NICHT 5 Jahre. Die Rahmenfrist beginnt 8 Jahre vor dem Bestellungstag (Satz 4). recherche'
+  - 'OFFENER PUNKT (b) AUFGELÖST: Die 460-Stunden-Weiterbildung ist DIREKT im Bundesgesetz geregelt (§
+    71 Abs. 3 Satz 5 SGB XI), nicht nur in GKV-Maßstäben/Landesrahmenverträgen. Die ''460h'' dürfen daher
+    in'
+  - 'SCHRIFTFORM-KENNZEICHNUNG: In pflicht.beschreibung den Hinweis ergänzen, dass die Schriftform der
+    Bestellung/Bestellungsurkunde nicht Wortlaut des § 71 SGB XI ist, sondern Nachweis-/Prüf-Erwartung
+    (Ve'
+  - 'SANKTION/Folgen-Tag: weitere_folgen ''entzug-betriebserlaubnis'' ist ungenau für das SGB-XI-Regime
+    — § 71/72/74 betreffen den Versorgungsvertrag, nicht die landesrechtliche Betriebserlaubnis. Entweder
+    T'

@@ -1,0 +1,108 @@
+id: vf-verantwortliche-fachkraft-75-by
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Bayern
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: 'Mehrstufig: (1) Rahmenvertrag gemäß § 75 Abs. 1 SGB XI für die ambulante Pflege in Bayern (zwischen
+    den Landesverbänden der Pflegekassen, Bayer. Landkreis-/Städtetag und den Vereinigungen der Leistungserbringer;
+    AOK-Muster „Anlage A.1.8", in Kraft ab 01.04.1995). Dieser regelt die verantwortliche Pflegefachkraft
+    (VF) nur prozedural (§ 8 Abs. 5, § 9 Abs. 2 — Prüfung in Gegenwart der VF) und delegiert die fachlichen
+    Anforderungen an die Qualitäts-Anlage. (2) Maßgeblich für die VF-Kriterien sind daher die bundeseinheitlichen
+    „Maßstäbe und Grundsätze (MuG) für die Qualität ... nach § 113 SGB XI in der ambulanten Pflege" vom
+    27.05.2011, zuletzt geändert 09.11.2022, Abschnitt 3.1.5 + 3.1.2 — in Bayern über den Versorgungsvertrag
+    § 2 Abs. 4 unmittelbar verbindlich. (3) Bayern-spezifische operative Konkretisierung: „Zulassungsvoraussetzungen
+    im ambulanten Bereich gem. SGB V und SGB XI" der ARGE der bayerischen Pflegekassen (Zulassung durch
+    AOK Coburg), Stand 01.08.2024, sowie Muster-Versorgungsvertrag § 72 SGB XI Bayern (Stand 01.08.2024,
+    § 2 Abs. 3 Vertretung/Meldung).'
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: 'https://www.vdek.com/content/vdeksite/LVen/BAY/Vertragspartner/pflege-2/pflege/_jcr_content/par/download_1622459026/file.res/Zulassungsvoraussetzungen%20Pflegedienst.pdf
+    (Bayern-Zulassungsvoraussetzungen, Stand 01.08.2024) | https://www.aok.de/gp/fileadmin/user_upload/Pflege/Qualitaet_in_der_Pflege/MuG/221109_Massstaebe_und_Grundsaetze_ambulante.pdf
+    (Bundes-MuG § 113 SGB XI ambulant, geänd. 09.11.2022) | https://www.vdek.com/LVen/BAY/Vertragspartner/pflege-2/pflege/_jcr_content/par/download_1605213434/file.res/Muster-Versorgungsvertrag.pdf
+    (Muster-Versorgungsvertrag § 72 SGB XI Bayern) | https://www.aok.de/gp/fileadmin/user_upload/Pflege/Ambulante_Pflege/by_pflege_pv_rahmenvertrag_75.pdf
+    (Rahmenvertrag § 75 SGB XI Bayern, AOK-Muster Anlage A.1.8) | Übersicht: https://www.vdek.com/LVen/BAY/Vertragspartner/pflege-2/pflege.html'
+  abgerufen: '2026-06-03'
+  fassung: 'Bayern-Zulassungsvoraussetzungen: Stand 01.08.2024 (Dok. zuletzt geändert 13.02.2025). Muster-Versorgungsvertrag
+    Bayern:'
+  fundstelle_in_quelle: 'Bayern: VF-Nachweise in „Zulassungsvoraussetzungen im ambulanten Bereich" (ARGE
+    bayer. Pflegekassen / AOK Coburg, Stand 01.08.2024). MuG § 113 SGB XI ambulant: Nr. 3.1.2 (Personelle
+    Ausstattung / stän'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - BY
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Bayern nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja. Bundes-MuG § 113 SGB XI ambulant
+    Nr. 3.1.5.5 (in Bayern verbindlich): ''Die verantwortliche Pflegefachkraft muss in dieser Funktion
+    in einem sozialversicherungspflichtigen Beschäftigungsverhältnis tätig sein.'' Ausgenommen sind Mitglieder
+    geistlicher Genossenschaften, Diakonissen sowie Kirchenbeamte. | Mindestumfang: Bayern-spezifisch
+    (Zulassungsvoraussetzungen ARGE bayer. Pflegekassen, Stand 01.08.2024, Nr. 3): VF mindestens 50% einer
+    Vollzeitkraft (''Tätigkeitsumfang mindestens 50 % einer Vollzeitkraft''; Angabe der Stunden/Woche
+    erforderlich). Das Bundes-MuG selbst nennt keine feste Stundenquote (nur ''ständige Verantwortung'',
+    Nr. 3.1.2). Konkrete Wochenstundenzahl hängt vom örtlichen Vollzeitäquivalent ab; in BY also ≥ ~50%
+    VZ. | Stellensplitting: Nicht ausdrücklich geregelt / im ambulanten Bereich nicht vorgesehen. Weder
+    der Bayern-Rahmenvertrag § 75 noch der Muster-Versorgungsvertrag § 72 noch die Bayern-Zulassungsvoraussetzungen
+    noch das Bundes-MuG (§ 113 SGB XI ambulant) erlauben ausdrücklich die Aufteilung der VF-Funktion auf
+    mehrere Personen oder nennen eine Quote. Das MuG Nr. 3.1.2 regelt nur den umgekehrten Fall: EINE VF
+    kann bei Verbundeinrichtungen mit Gesamtversorgungsvertrag (§ 72 Abs. 2 SGB XI) für MEHRERE Einrichtungen
+    verantwortlich sein. Eine Aufteilung der VF-Stelle auf zwei Personen (anders als in manchen st'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Bayern
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'MINOR CURRENCY CAVEAT (nicht widerlegend): Die Bayern-Uebersichtsseite des vdek (https://www.vdek.com/LVen/BAY/Vertragspartner/pflege-2/pflege.html,
+    abgerufen 2026-06-03) listet die Massstaebe und Grundsaetze § 113 SGB XI ambulant aktuell mit ''Stand
+    24.10.2023''. Die Recherche verlinkt und zitiert dagegen die AOK-Fassung ''vom 27.05.2011, zuletzt
+    geaendert am 09.11.2022''. Die zitierte AOK-PDF bestaetigt diese Datumsangabe in ihrer eigenen Praeambel
+    woertlich, ist aber eine Revisionsstufe aelter als die von Bayern aktuell referenzierte 24.10.2023-Fassung.
+    Die materiell zitierten VF-Klauseln (3.1.5.x, 3.1.2) sind dadurch nicht entwertet, aber die Fassungsangabe
+    sollte auf 24.10.2023 aktualisiert werden.'
+  - Rahmenvertrag § 75 SGB XI Bayern (BIVA-Link Landesrahmenvertrag_AP_BY.pdf) ist nur als reiner Scan
+    ohne Textebene/OCR verfuegbar (45 S., 'PFU ScanSnap', Metadaten erstellt 24.08.2004, modifiziert 15.02.2016).
+    Die behaupteten prozeduralen Verweise § 8 Abs. 5 / § 9 Abs. 2 (Pruefung in Gegenwart der VF) konnten
+    NICHT unabhaengig aus dem Vertragstext verifiziert werden. Dies deckt sich mit der ehrlich gesetzten
+    open_question der Recherche; es ist keine Erfindung, aber eine unverifizierte Einzelangabe.
+  - 'Wording-Nuance (nicht widerlegend): Recherche sagt Meldung ''ueber die ARGE''; der Vertragstext sagt
+    woertlich ''ueber deren Arbeitsgemeinschaft'' (= die ARGE der bayer. Pflegekassen). Synonym, korrekt.'
+  - 'Berufserfahrungs-Divergenz bestaetigt sich als real und ist korrekt als open_question markiert: Bundes-MuG
+    3.1.5.2 i.V.m. § 71 SGB XI = 2 Jahre / letzte 5 Jahre; Bayern-Zulassungsvoraussetzungen (Stand 01.08.2024)
+    = 2 Jahre / letzte 8 Jahre, davon mind. 9 Monate ambulant. Beide Quellen woertlich verifiziert; welche
+    Frist im Pruef-/Anerkennungsfall lex specialis ist, bleibt offen.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Stellensplitting: Keine
+  Quelle (Bayern-Rahmenvertrag § 75, Versorgungsvertrag § 72, Bayern-Zulassungsvoraussetzungen, Bundes-MuG
+  § 113) erlaubt ausdrücklich die Aufteilung der VF-Funktion auf zwei/meh | OFFEN: Mindeststunden: Die
+  50%-VZ-Grenze für die VF stammt aus dem operativen Bayern-Zulassungsdokument (ARGE der Pflegekassen,
+  Stand 01.08.2024), nicht aus dem Vertragstext des Rahmenvertrags § 75 selbst. B | OFFEN: Der originale
+  Bayern-Rahmenvertrag § 75 SGB XI ist nur als AOK-Muster (Anlage A.1.8, Fassung ab 01.04.1995, alte Terminologie
+  MDK/§14 SGB XI) sowie als reiner Scan (BIVA, ohne Textebene/OCR) auffindba'

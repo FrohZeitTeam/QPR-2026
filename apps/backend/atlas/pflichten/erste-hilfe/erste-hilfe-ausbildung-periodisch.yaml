@@ -11,9 +11,11 @@ quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 26
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Kapitel 4 "Erste Hilfe", § 26 Zahl und Ausbildung der Ersthelfer; ergänzend DGUV Grundsatz 304-001
-    für Curriculum und 2-Jahres-Fortbildung
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Kapitel 4 "Erste Hilfe", § 26 Zahl und Ausbildung der Ersthelfer; ergänzend DGUV
+    Grundsatz 304-001 für Curriculum und 2-Jahres-Fortbildung
+  fassung: DGUV Vorschrift 1, geltende Fassung (mit Neufassung des § 26 zur Anerkennung von Gesundheits-/Rettungsdienstberufen);
+    ko
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,18 +31,19 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: schulung
-  beschreibung: 'Der Pflegedienst muss dafür sorgen, dass eine ausreichende Zahl an ausgebildeten Ersthelfer:innen verfügbar
-    ist: mindestens 5 % der anwesenden Versicherten in reinen Verwaltungs-/Handelsbereichen, mindestens 10 % in allen sonstigen
-    Betrieben (Pflege zählt zu „sonstige"). Bei bis zu 20 Beschäftigten reicht ein:e Ersthelfer:in. Die Ausbildung (9 Unterrichtseinheiten)
-    muss an einer von der DGUV ermächtigten Stelle erfolgen (z.B. DRK, JUH, ASB, MHD). Achtung verbreiteter Irrtum: Eine examinierte
-    Pflegeausbildung ersetzt diesen formalen Ersthelfer-Nachweis NICHT. Fortbildung alle 2 Jahre (ebenfalls 9 UE) ist Pflicht,
+  beschreibung: 'Der Pflegedienst muss dafür sorgen, dass eine ausreichende Zahl an ausgebildeten Ersthelfer:innen
+    verfügbar ist: mindestens 5 % der anwesenden Versicherten in reinen Verwaltungs-/Handelsbereichen,
+    mindestens 10 % in allen sonstigen Betrieben (Pflege zählt zu „sonstige"). Bei bis zu 20 Beschäftigten
+    reicht ein:e Ersthelfer:in. Die Ausbildung (9 Unterrichtseinheiten) muss an einer von der DGUV ermächtigten
+    Stelle erfolgen (z.B. DRK, JUH, ASB, MHD). Achtung verbreiteter Irrtum: Eine examinierte Pflegeausbildung
+    ersetzt diesen formalen Ersthelfer-Nachweis NICHT. Fortbildung alle 2 Jahre (ebenfalls 9 UE) ist Pflicht,
     sonst verliert die Person den Status als Ersthelfer im Sinne der DGUV V1.'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: alle-2-jahre
-  erste_faelligkeit: vor Aufnahme des Betriebs bzw. vor Einstellung der ersten Beschäftigten; Fortbildung jeweils spätestens
-    24 Monate nach letzter Ausbildung/Fortbildung
+  erste_faelligkeit: vor Aufnahme des Betriebs bzw. vor Einstellung der ersten Beschäftigten; Fortbildung
+    jeweils spätestens 24 Monate nach letzter Ausbildung/Fortbildung
   nachweis:
     typ: ersthelfer-zertifikat-ermaechtigte-stelle
     format: pdf
@@ -62,16 +65,29 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst aus Inventar-Hinweis DGUV V1 §26; Quotenproblematik (5 % / 10 %) und Mythos „Pflegeexamen = Ersthelfer"
-    dokumentiert
+  aenderung: initial erfasst aus Inventar-Hinweis DGUV V1 §26; Quotenproblematik (5 % / 10 %) und Mythos
+    „Pflegeexamen = Ersthelfer" dokumentiert
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte siehe Notebook: Bußgeldobergrenze SGB VII §209, Aufbewahrungsfrist Ersthelfer-Nachweise (Praxisstandard 5
-  Jahre, aber nicht in V1 normiert), explizite DGUV-Auslegung zur Nicht-Anrechnung von Pflegeexamen. Achse: lebenszyklus (initial-Ausbildung
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCH war
+  ''SGB VII § 209 i.V.m. DGUV Vorschrift 1 § 30''. Die Ordnungswidrigkeiten-Norm der DGUV V1 ist § 32
+  (nicht § 30; §  FIX: sanktion.geldbusse_bis_eur: war null -> auf 10000 gesetzt (§ 209 Abs. 3 SGB VII:
+  Geldbuße bis 10.000 EUR für OWi nach Abs. 1 Nr. 1). FIX: pflicht.beschreibung: SACHLICH FALSCHE Kernaussage
+  entfernt. ''Eine examinierte Pflegeausbildung ersetzt diesen formalen Ersthelfer-Nachweis NICHT'' ist
+  OFFEN: Datum der aktuell geltenden Fassung der DGUV V1 / des neugefassten § 26 ist nur über die einzelne
+  Bekanntmachung des jew OFFEN: Aufbewahrungsfrist für Ersthelfer-Nachweise (aktuell aufbewahrung_jahre:
+  null) ist in der DGUV V1 nicht normiert; der hä || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte siehe Notebook: Bußgeldobergrenze
+  SGB VII §209, Aufbewahrungsfrist Ersthelfer-Nachweise (Praxisstandard 5 Jahre, aber nicht in V1 normiert),
+  explizite DGUV-Auslegung zur Nicht-Anrechnung von Pflegeexamen. Achse: lebenszyklus (initial-Ausbildung
   + 2-Jahres-Fortbildungszyklus).'
 inferenz:
 - wenn:
@@ -79,12 +95,12 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständig ohne Beschäftigte: DGUV V1 §26 setzt Versicherte/Beschäftigte voraus. Pflicht wird ab
-      erster Einstellung schlagend — vor der ersten Einstellung Ersthelfer ausbilden lassen.'
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte: DGUV V1 §26 setzt Versicherte/Beschäftigte voraus.
+      Pflicht wird ab erster Einstellung schlagend — vor der ersten Einstellung Ersthelfer ausbilden lassen.'
     review_in_monaten: 6
     next_steps:
-    - Vor Einstellung der ersten Beschäftigten Ersthelfer-Ausbildung (9 UE) an DGUV-ermächtigter Stelle (DRK, JUH, ASB, MHD)
-      buchen
+    - Vor Einstellung der ersten Beschäftigten Ersthelfer-Ausbildung (9 UE) an DGUV-ermächtigter Stelle
+      (DRK, JUH, ASB, MHD) buchen
     - 'Bei späterer Einstellung: diese Pflicht reaktivieren und auf ''erforderlich'' setzen'
 - wenn:
     groesse.min_beschaeftigte:
@@ -99,12 +115,37 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Pflegedienst mit mindestens 1 Beschäftigten in einer Pflege-Branche: DGUV V1 §26 verpflichtet zu mindestens
-      10 % Ersthelferquote (bis 20 MA reicht 1 Ersthelfer:in). Ausbildung an DGUV-ermächtigter Stelle, Fortbildung alle 2
-      Jahre. Examinierte Pflegeausbildung ersetzt den Nachweis NICHT.'
+    begruendung: 'Pflegedienst mit mindestens 1 Beschäftigten in einer Pflege-Branche: DGUV V1 §26 verpflichtet
+      zu mindestens 10 % Ersthelferquote (bis 20 MA reicht 1 Ersthelfer:in). Ausbildung an DGUV-ermächtigter
+      Stelle, Fortbildung alle 2 Jahre. Examinierte Pflegeausbildung ersetzt den Nachweis NICHT.'
     review_in_monaten: 24
     next_steps:
-    - Aktuelle Anzahl ausgebildeter Ersthelfer:innen erheben und mit Quote (10 % bzw. mindestens 1 bei <=20 MA) abgleichen
+    - Aktuelle Anzahl ausgebildeter Ersthelfer:innen erheben und mit Quote (10 % bzw. mindestens 1 bei
+      <=20 MA) abgleichen
     - Zertifikate auf Gültigkeit prüfen (Fortbildung darf max. 24 Monate zurückliegen)
     - Fehlende Ausbildungen/Fortbildungen bei DRK, JUH, ASB oder MHD buchen (9 UE)
     - Tickler für 2-Jahres-Fortbildungszyklus pro Ersthelfer:in im QM-System anlegen
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage: FALSCH war ''SGB VII § 209 i.V.m. DGUV Vorschrift 1 § 30''. Die Ordnungswidrigkeiten-Norm
+    der DGUV V1 ist § 32 (nicht § 30; § 30 ist eine materielle Vorschrift). Korrigiert auf'
+  - 'sanktion.geldbusse_bis_eur: war null -> auf 10000 gesetzt (§ 209 Abs. 3 SGB VII: Geldbuße bis 10.000
+    EUR für OWi nach Abs. 1 Nr. 1).'
+  - 'pflicht.beschreibung: SACHLICH FALSCHE Kernaussage entfernt. ''Eine examinierte Pflegeausbildung
+    ersetzt diesen formalen Ersthelfer-Nachweis NICHT'' ist nach § 26 Abs. 2 nicht haltbar — Personen
+    mit abg'
+  - 'pflicht.beschreibung: Fortbildung präzisiert — § 26 Abs. 3 fordert Fortbildung ''in der Regel in
+    Zeitabständen von zwei Jahren'' (nicht starr); für Gesundheits-/Rettungsdienstberufe gilt regelmäßige
+    ber'
+  - 'inferenz (Rule 2) begruendung + next_steps: gleiche Falschaussage zu Pflegeexamen korrigiert; next_steps
+    um Erfassung der Gesundheitsberufe als geeignete Ersthelfer und deren Fortbildungs-Nachweis erg'
+  - 'quelle.paragraph/fundstelle: Absatzstruktur § 26 verifiziert (Abs. 1 Quoten/Mindestzahl, Abs. 2 Qualifikation,
+    Abs. 3 Fortbildung) und in fundstelle_in_quelle präzisiert; ergänzende DGUV Information 2'

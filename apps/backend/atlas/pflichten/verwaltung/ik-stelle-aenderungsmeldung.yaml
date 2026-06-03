@@ -12,9 +12,10 @@ quelle:
   gesetz: ARGE-IK Vergaberichtlinien (Vergaberichtlinien für die Vergabe und Verwaltung von Institutionskennzeichen)
   paragraph: ''
   link: https://www.dguv.de/arge-ik/index.jsp
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Abschnitt zur Pflicht der IK-Inhaber zur Mitteilung von Änderungen — exakter Abschnitt manuell zu
-    verifizieren
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Abschnitt zur Pflicht der IK-Inhaber zur Mitteilung von Änderungen — exakter Abschnitt
+    manuell zu verifizieren
+  fassung: Stand 01.02.2026 (GR-IK-2026-02)
 geltungsbereich:
   rechtsform:
   - alle
@@ -36,10 +37,11 @@ geltungsbereich:
   - kurzzeitpflege-§42
 pflicht:
   art: meldung
-  beschreibung: Jede Änderung der Stammdaten der IK-Stelle (z.B. Rechtsformwechsel, Inhaberwechsel/Träger­wechsel, Adressänderung,
-    Namensänderung, Bankverbindung, Leistungsangebot) muss der ARGE-IK unverzüglich mitgeteilt werden, damit das Institutionskennzeichen
-    aktuell bleibt. Wird das versäumt, sperren Kranken- und Pflegekassen die Abrechnung (Abrechnungsstop) — fällt häufig erst
-    beim Sammelabschluss auf und führt zu erheblichen Liquiditätslücken.
+  beschreibung: Jede Änderung der Stammdaten der IK-Stelle (z.B. Rechtsformwechsel, Inhaberwechsel/Träger­wechsel,
+    Adressänderung, Namensänderung, Bankverbindung, Leistungsangebot) muss der ARGE-IK unverzüglich mitgeteilt
+    werden, damit das Institutionskennzeichen aktuell bleibt. Wird das versäumt, sperren Kranken- und
+    Pflegekassen die Abrechnung (Abrechnungsstop) — fällt häufig erst beim Sammelabschluss auf und führt
+    zu erheblichen Liquiditätslücken.
   verantwortlich:
   - inhaber
   - pdl
@@ -53,8 +55,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Keine OWiG-Sanktion; faktische Folge: Sperrung des IK, Abrechnungsstop nach § 293 SGB V i.V.m. den Rahmenverträgen
-    § 132a SGB V / § 89 SGB XI'
+  rechtsgrundlage: 'Keine OWiG-Sanktion; faktische Folge: Sperrung des IK, Abrechnungsstop nach § 293
+    SGB V i.V.m. den Rahmenverträgen § 132a SGB V / § 89 SGB XI'
   weitere_folgen:
   - schadensersatz
 abhaengigkeiten:
@@ -64,18 +66,30 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Volltext der ARGE-IK-Vergaberichtlinie (aktuelle Fassung) prüfen für: (1) exakte Frist der Meldung, (2) abschließende Liste
-  meldepflichtiger Änderungen, (3) Form (Online-Portal vs. Formblatt). Sanktion bewusst leer/false: kein OWiG-Bußgeld bekannt,
-  wirtschaftliche Folge ist Abrechnungsstop — das ist keine ''Sanktion'' im Schema-Sinn, sondern Vertrags-/Verwaltungsfolge.
-  Inventarhinweis: ''fällt erst beim Sammelabschluss auf'' — daher in Atlas-UI als hohes Wirtschaftsrisiko trotz fehlender
-  Bußgeldsumme darstellen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Dokumenttitel korrigieren
+  - es existiert KEIN Dokument ''ARGE-IK Vergaberichtlinien / Vergaberichtlinien fuer die Vergabe und
+  Verwaltung FIX: quelle.link: auf die belastbare Primaerquelle aendern: https://www.gkv-datenaustausch.de/media/dokumente/leistungserbringer_1/GR-IK-2026-02.pdf
+  (statt FIX: quelle.paragraph: ergaenzen mit § 293 SGB V (gesetzlicher Anker, Merkblatt Abschnitt A)
+  sowie Fundstellen Nr. 2.1.2 / 2.2 des Rundschreibens; Feld war OFFEN: Praezise Praktiken zum ''gueltig
+  ab''-Datum bei Adress-/Bankaenderung waehrend laufender Abrechnung (Rueckdatierung bei Ae OFFEN: Ob/welcher
+  Rahmenvertrag (§ 132a SGB V haeusliche Krankenpflege / § 89 SGB XI Verguetungsvereinbarung) tatsaechlich
+  eine || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. Volltext der ARGE-IK-Vergaberichtlinie (aktuelle Fassung) prüfen für: (1) exakte Frist der Meldung,
+  (2) abschließende Liste meldepflichtiger Änderungen, (3) Form (Online-Portal vs. Formblatt). Sanktion
+  bewusst leer/false: kein OWiG-Bußgeld bekannt, wirtschaftliche Folge ist Abrechnungsstop — das ist keine
+  ''Sanktion'' im Schema-Sinn, sondern Vertrags-/Verwaltungsfolge. Inventarhinweis: ''fällt erst beim
+  Sammelabschluss auf'' — daher in Atlas-UI als hohes Wirtschaftsrisiko trotz fehlender Bußgeldsumme darstellen.'
 inferenz:
 - wenn:
     leistung:
@@ -97,10 +111,10 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Sobald der Dienst mit Kranken-/Pflegekassen über IK abrechnet (jede der genannten Leistungen setzt eine IK-Stelle
-      voraus), greift die ARGE-IK-Meldepflicht — aber nur anlassbezogen, d.h. bei Adress-, Inhaber-, Bank-, Rechtsform- oder
-      Leistungs-Änderungen. Kein laufender Prozess nötig, aber Awareness und Trigger-Checkliste vorhalten, weil versäumte
-      Meldung Abrechnungsstop verursacht.
+    begruendung: Sobald der Dienst mit Kranken-/Pflegekassen über IK abrechnet (jede der genannten Leistungen
+      setzt eine IK-Stelle voraus), greift die ARGE-IK-Meldepflicht — aber nur anlassbezogen, d.h. bei
+      Adress-, Inhaber-, Bank-, Rechtsform- oder Leistungs-Änderungen. Kein laufender Prozess nötig, aber
+      Awareness und Trigger-Checkliste vorhalten, weil versäumte Meldung Abrechnungsstop verursacht.
     next_steps:
     - Inhaber/PDL für Meldepflicht sensibilisieren (z.B. bei Adressänderung, Bankwechsel, Rechtsformwechsel)
     - Checkliste 'meldepflichtige Änderungen' in Onboarding-Doku ablegen
@@ -119,11 +133,32 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: 'Wenn ausschließlich Privatzahler abgerechnet wird (kein SGB-V/XI), besteht keine IK-Pflicht und damit auch
-      keine Änderungsmeldepflicht. Allerdings ist das Vocabulary ''leistung'' multivalent — geklärt werden muss, ob wirklich
-      KEINE Kassenleistung abgerechnet wird. Hinweis: ein dediziertes Feld ''org.hat_ik_nummer'' wäre präziser und sollte
-      im Vocabulary ergänzt werden.'
+    begruendung: 'Wenn ausschließlich Privatzahler abgerechnet wird (kein SGB-V/XI), besteht keine IK-Pflicht
+      und damit auch keine Änderungsmeldepflicht. Allerdings ist das Vocabulary ''leistung'' multivalent
+      — geklärt werden muss, ob wirklich KEINE Kassenleistung abgerechnet wird. Hinweis: ein dediziertes
+      Feld ''org.hat_ik_nummer'' wäre präziser und sollte im Vocabulary ergänzt werden.'
     next_steps:
     - 'User fragen: ''Rechnen Sie tatsächlich nur mit Privatzahlern ab (keine Kasse)?'''
     - 'Vocabulary-Vorschlag: ''org.hat_ik_nummer: bool'' ergänzen für saubere Inferenz'
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: Dokumenttitel korrigieren - es existiert KEIN Dokument ''ARGE-IK Vergaberichtlinien
+    / Vergaberichtlinien fuer die Vergabe und Verwaltung von Institutionskennzeichen''. Korrekte Primaerque'
+  - 'quelle.link: auf die belastbare Primaerquelle aendern: https://www.gkv-datenaustausch.de/media/dokumente/leistungserbringer_1/GR-IK-2026-02.pdf
+    (statt allgemeine DGUV-Landingpage).'
+  - 'quelle.paragraph: ergaenzen mit § 293 SGB V (gesetzlicher Anker, Merkblatt Abschnitt A) sowie Fundstellen
+    Nr. 2.1.2 / 2.2 des Rundschreibens; Feld war leer.'
+  - 'quelle.abgerufen: von 2026-05-31 auf 2026-06-03 setzen (Re-Verifikation).'
+  - 'pflicht.beschreibung: Aenderungs-Tatbestand zu weit gefasst. Laut Nr. 2.1.2 loesen NUR Aenderung
+    von Name, Anschrift oder Geldadresse (Bankverbindung) des Inhabers eine ''Aenderung'' aus. ''Rechtsformwec'
+  - 'pflicht.beschreibung / Inhaberwechsel: FALSCH als ''Aenderung'' eingeordnet. Ein Inhaber-/Traegerwechsel
+    ist nach Nr. 2.1.3 eine STILLLEGUNG des alten IK (Ende der Beteiligung/Geschaeftsaufgabe) mit Neu'

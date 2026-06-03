@@ -1,0 +1,65 @@
+id: mdqpr-sgb-xi-36-pflegerische-betreuungsmassnahmen-als-inhalt-der-p
+titel: Pflegerische Betreuungsmaßnahmen als Inhalt der Pflegesachleistung – Legaldefinition (soziale Kontakte
+  + bedürfnisgerechte Beschäftigung)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: § 36 Abs. 1 S. 1 und Abs. 2 S. 3 Nr. 2
+  link: https://www.gesetze-im-internet.de/sgb_11/__36.html
+  abgerufen: '2026-06-03'
+  fassung: gesetze-im-internet.de, geltende Fassung am 2026-06-03 (Begriff der pflegerischen Betreuungsmaßnahmen;
+    in der 2026-Fassu
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Pflegebedürftige der Pflegegrade 2-5 haben bei häuslicher Pflege Anspruch auf körperbezogene
+    Pflegemaßnahmen UND pflegerische Betreuungsmaßnahmen sowie auf Hilfen bei der Haushaltsführung als
+    Sachleistung (häusliche Pflegehilfe, § 36 Abs. 1 S. 1). Die Legaldefinition steht in § 36 Abs. 2 SATZ
+    3 (Abs. 2 S. 1 = Zweck der häuslichen Pflegehilfe, S. 2 = pflegefachliche Anleitung, S. 3 = ''Pflegerische
+    Betreuungsmaßnahmen umfassen Unterstützungsleistungen zur Bewältigung und Gestaltung des alltäglichen
+    Lebens im häuslichen Umfeld, insbesondere …'' mit Nummern-Liste). § 36 Abs. 2 S. 3 Nr. 2 nennt wörtlich
+    Unterstützung ''bei der Aufrechterhaltung sozialer Kontakte und bei bedürfnisgerechten Beschäftigungen
+    im Alltag''. Das ist die wörtliche gesetzliche Grundlage des QPR-Items: ''soziale Kontakte'' und ''bedürfnisgerechte
+    Beschäftigung'' stehen nahezu wortgleich im Gesetz. Pinpoint live am 2026-06-03 gegen den §-Volltext
+    gegengezählt und bestätigt: Abs. 2 S. 3 Nr. 2 (NICHT Abs. 2 S. 1).'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.8.3
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.8.3) | Erfüllung: Pflegedokumentation
+  muss zeigen, dass Beschäftigung/soziale Kontakte bedürfnisgerecht ermittelt und – soweit beauftragt/vereinbart
+  – konkret unterstützt wurden (Begleitung bei Alltagsaktivitäten, Hilfe bei bedürfnisgerechter Beschäftigung,
+  Förderung der Kommunikation/sozialen Interaktion). Befragung der versorgten Person bestätigt die tatsächliche
+  Erbringung.'

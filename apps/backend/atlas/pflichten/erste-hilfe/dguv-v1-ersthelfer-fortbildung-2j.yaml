@@ -10,8 +10,10 @@ quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 26 Abs. 3
   link: https://publikationen.dguv.de/widgets/pdf/download/article/674
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: Kapitel 3 — Erste Hilfe, § 26 Abs. 3 i.V.m. DGUV-Grundsatz 304-001
+  fassung: DGUV Vorschrift 1, laufende Fassung der Unfallversicherungsträger (Fassung der BG-Branchenwissen-Wiedergabe,
+    Stand 2026-
 geltungsbereich:
   rechtsform:
   - alle
@@ -25,11 +27,12 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: schulung
-  beschreibung: Jeder bestellte betriebliche Ersthelfer muss spätestens alle zwei Jahre an einer Fortbildung Erste Hilfe (9
-    Unterrichtseinheiten) bei einer von den Unfallversicherungsträgern ermächtigten Schulungsstelle teilnehmen. Wird die Frist
-    überschritten, verliert die Person ihren Ersthelfer-Status und muss die Grundausbildung (9 UE Erste-Hilfe-Kurs) komplett
-    neu absolvieren — eine reine Fortbildung reicht dann nicht mehr aus. Kosten trägt auf Antrag der zuständige Unfallversicherungsträger
-    (BGW). Innerbetriebliche Auffrischungen durch eigene Ausbilder ersetzen die ermächtigte Schulung NICHT.
+  beschreibung: Jeder bestellte betriebliche Ersthelfer muss spätestens alle zwei Jahre an einer Fortbildung
+    Erste Hilfe (9 Unterrichtseinheiten) bei einer von den Unfallversicherungsträgern ermächtigten Schulungsstelle
+    teilnehmen. Wird die Frist überschritten, verliert die Person ihren Ersthelfer-Status und muss die
+    Grundausbildung (9 UE Erste-Hilfe-Kurs) komplett neu absolvieren — eine reine Fortbildung reicht dann
+    nicht mehr aus. Kosten trägt auf Antrag der zuständige Unfallversicherungsträger (BGW). Innerbetriebliche
+    Auffrischungen durch eigene Ausbilder ersetzen die ermächtigte Schulung NICHT.
   verantwortlich:
   - inhaber
   - pdl
@@ -53,16 +56,30 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst aus Inventar-Hinweis: ohne Auffrischung kippt die Ersthelfer-Quote unbemerkt'
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: konkrete Bußgeldhöhe bei isoliertem Verstoß gegen Fortbildungspflicht (vs. Bestellpflicht) praktisch unklar;
-  Aufbewahrungsfrist der Teilnahmebescheinigung nicht wortlautlich in DGUV V1 — analoge 5 Jahre prüfen. Bestellpflicht (Anzahl
-  Ersthelfer, DGUV V1 § 26 Abs. 1) ist SEPARATE Pflicht und gehört in eine eigene YAML (dguv-v1-ersthelfer-bestellung).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 26 Abs. 3'' ->
+  ''§ 26 Abs. 3 Satz 1'' (Satz präzisiert; Wortlaut bestätigt: ''Der Unternehmer hat dafür zu sorgen,
+  dass die Ersthelfe FIX: quelle.link: ''https://publikationen.dguv.de/widgets/pdf/download/article/674''
+  -> belastbarer Volltext von § 26 unter ''https://vorschriften.bgn-branche FIX: sanktion.ordnungswidrigkeit:
+  true -> false. § 32 DGUV V1 nennt abschließend ''§ 26 Abs. 1 Satz 1 oder Abs. 2 Satz 1'', NICHT Abs.
+  3 — Verstoß gegen die  OFFEN: Genaues Datum der letzten amtlichen Änderung / verbindlichen Fassung der
+  DGUV V1 nicht im Klartext bestätigt; Wiedergabe OFFEN: Aufbewahrungsfrist der Teilnahmebescheinigung
+  (nachweis.aufbewahrung_jahre: null) nicht wortlautlich in DGUV V1 geregelt || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: konkrete
+  Bußgeldhöhe bei isoliertem Verstoß gegen Fortbildungspflicht (vs. Bestellpflicht) praktisch unklar;
+  Aufbewahrungsfrist der Teilnahmebescheinigung nicht wortlautlich in DGUV V1 — analoge 5 Jahre prüfen.
+  Bestellpflicht (Anzahl Ersthelfer, DGUV V1 § 26 Abs. 1) ist SEPARATE Pflicht und gehört in eine eigene
+  YAML (dguv-v1-ersthelfer-bestellung).'
 inferenz:
 - wenn:
     branche:
@@ -77,9 +94,9 @@ inferenz:
       gte: 2
   dann:
     status_vorschlag: erforderlich
-    begruendung: DGUV V1 §26 Abs. 3 verpflichtet jeden Pflegedienst mit bestellten Ersthelfern (ab 2 anwesenden Versicherten
-      ist mind. 1 Ersthelfer Pflicht) zur 2-jährlichen Fortbildung. Branche durchgängig betroffen, Schwelle praktisch ab 2
-      Beschäftigten erreicht.
+    begruendung: DGUV V1 §26 Abs. 3 verpflichtet jeden Pflegedienst mit bestellten Ersthelfern (ab 2 anwesenden
+      Versicherten ist mind. 1 Ersthelfer Pflicht) zur 2-jährlichen Fortbildung. Branche durchgängig betroffen,
+      Schwelle praktisch ab 2 Beschäftigten erreicht.
     next_steps:
     - Aktuelle Ersthelferliste anlegen (Namen + Datum letzter Kurs)
     - Erinnerungstermin 22 Monate nach jedem Kurs setzen
@@ -98,9 +115,9 @@ inferenz:
       lte: 1
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Bei nur 1 Beschäftigtem (z.B. Soloselbstständige PDL ohne weitere Versicherte) entfällt nach DGUV V1 §26
-      Abs. 1 die Ersthelfer-Bestellpflicht; folglich auch keine Fortbildungspflicht. Sobald 2. Beschäftigte/r dazukommt, greift
-      die Pflicht.
+    begruendung: Bei nur 1 Beschäftigtem (z.B. Soloselbstständige PDL ohne weitere Versicherte) entfällt
+      nach DGUV V1 §26 Abs. 1 die Ersthelfer-Bestellpflicht; folglich auch keine Fortbildungspflicht.
+      Sobald 2. Beschäftigte/r dazukommt, greift die Pflicht.
     next_steps:
     - Bei Personaleinstellung Pflicht neu prüfen
     review_in_monaten: 12
@@ -115,9 +132,34 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Geltungsbereich der Pflicht-YAML umfasst nur die genannten Pflege-Settings. Andere Branchen (z.B. betreutes-wohnen,
-      pflege-wg-§38a ohne eigene Beschäftigte) fallen nicht unter diese spezifische Erfassung — eigene DGUV-Vorgaben können
-      dort aber dennoch gelten.
+    begruendung: Geltungsbereich der Pflicht-YAML umfasst nur die genannten Pflege-Settings. Andere Branchen
+      (z.B. betreutes-wohnen, pflege-wg-§38a ohne eigene Beschäftigte) fallen nicht unter diese spezifische
+      Erfassung — eigene DGUV-Vorgaben können dort aber dennoch gelten.
     next_steps:
     - Bei Branchenwechsel/-erweiterung neu prüfen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: ''§ 26 Abs. 3'' -> ''§ 26 Abs. 3 Satz 1'' (Satz präzisiert; Wortlaut bestätigt:
+    ''Der Unternehmer hat dafür zu sorgen, dass die Ersthelfer in der Regel in Zeitabständen von zwei
+    Jahren fo'
+  - 'quelle.link: ''https://publikationen.dguv.de/widgets/pdf/download/article/674'' -> belastbarer Volltext
+    von § 26 unter ''https://vorschriften.bgn-branchenwissen.de/daten/dguv/1/26.htm'' (alt. amtliches
+    PD'
+  - 'sanktion.ordnungswidrigkeit: true -> false. § 32 DGUV V1 nennt abschließend ''§ 26 Abs. 1 Satz 1
+    oder Abs. 2 Satz 1'', NICHT Abs. 3 — Verstoß gegen die Fortbildungspflicht ist KEINE Ordnungswidrigkeit. '
+  - 'sanktion.geldbusse_bis_eur: 10000 -> null. Kein Bußgeld für isolierten Verstoß gegen die 2-jährliche
+    Fortbildungspflicht. Der 10.000-EUR-Rahmen folgt aus § 209 Abs. 3 SGB VII und gilt nur für die in
+    §'
+  - 'sanktion.rechtsgrundlage: ''SGB VII § 209 Abs. 1 Nr. 1 (Verstoß gegen Unfallverhütungsvorschriften)''
+    -> präzisieren: § 209 Abs. 1 Nr. 1 SGB VII ist die OWi-Generalnorm, der konkrete Bußgeldrahmen steht'
+  - 'quelle.fundstelle_in_quelle: Sanktions-/§-209-Verweis für Abs. 3 streichen; ''§ 26 Abs. 3 i.V.m.
+    DGUV-Grundsatz 304-001'' für die Pflicht selbst bestätigt.'

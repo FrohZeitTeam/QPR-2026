@@ -1,0 +1,70 @@
+id: mdqpr-sgb-xi-17-begutachtungs-richtlinie-bri-sgb-xi-modul-3-verhal
+titel: Begutachtungs-Richtlinie (BRi) SGB XI — Modul 3 'Verhaltensweisen und psychische Problemlagen'
+  als definitorische Referenz (13 Kriterien)
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: Richtlinien des Medizinischen Dienstes Bund zur Feststellung der Pflegebedürftigkeit nach dem
+    SGB XI (Begutachtungs-Richtlinien / BRi), erlassen nach §17 Abs.1 SGB XI (Konkretisierung des Begutachtungsinstruments
+    nach §15, Verfahren nach §§18–18c SGB XI)
+  paragraph: BRi, Begutachtungsinstrument Modul 3 (Kriterien 3.1–3.13); Rechtsgrundlage §17 Abs.1 SGB
+    XI
+  link: https://www.aok.de/gp/pflegebeduerftigkeit/begutachtungsinstrument/modul-3
+  abgerufen: '2026-06-02'
+  fassung: 'Aktuelle BRi: ''Richtlinien des Medizinischen Dienstes Bund zur Feststellung der Pflegebedürftigkeit
+    nach dem SGB XI vom '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Die QPR (S.71–74, Modul-3-Bezug zu QB2.4.1) verweist ausdrücklich auf die BRi/Begutachtungs-Richtlinie
+    SGB XI ''in der aktuellen Fassung'' als Definition dessen, was eine pflegerelevante Verhaltensweise/psychische
+    Problemlage ist. Live bestätigt (AOK-Gesundheitspartner, 2026-06-02): Modul 3 listet exakt die 13
+    Kriterien (3.1–3.13), die der QPR-Katalog übernimmt: motorisch geprägte Verhaltensauffälligkeiten;
+    nächtliche Unruhe; selbstschädigendes/autoaggressives Verhalten; Beschädigung von Gegenständen; physisch
+    aggressives Verhalten gegenüber anderen; verbale Aggression; andere vokale Auffälligkeiten; Abwehr
+    pflegerischer/unterstützender Maßnahmen; Wahnvorstellungen; Ängste; Antriebslosigkeit bei depressiver
+    Stimmungslage; sozial inadäquate Verhaltensweisen; sonstige pflegerelevante inadäquate Handlungen.
+    Maßgeblich ist die mit dem Verhalten verbundene Problematik, nicht das Verhalten selbst. WICHTIG:
+    Seit dem PUEG (01.07.2023, Begutachtungsverfahren zum 01.10.2023 neu geordnet) erlässt der MEDIZINISCHE
+    DIENST BUND die BRi nach §17 SGB XI — nicht mehr der GKV-Spitzenverband.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.2.1
+  - qb2.4.1
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | Erfüllung: Erfassung an den 13 BRi-Modul-3-Kategorien orientieren,
+  damit die Einschätzung als ''zutreffend'' gilt; eine begutachtungs-/leistungsrechtliche Modul-3-Bewertung
+  des MD kann als Plausibilitätsabgleich herangezogen werden (QPR-Hinweis).'

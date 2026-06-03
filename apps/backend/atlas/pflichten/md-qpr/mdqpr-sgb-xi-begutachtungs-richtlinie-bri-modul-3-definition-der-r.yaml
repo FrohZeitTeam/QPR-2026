@@ -1,0 +1,67 @@
+id: mdqpr-sgb-xi-begutachtungs-richtlinie-bri-modul-3-definition-der-r
+titel: Begutachtungs-Richtlinie (BRi) Modul 3 — Definition der relevanten Verhaltensweisen und psychischen
+  Problemlagen
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: Richtlinien des Medizinischen Dienstes Bund zur Feststellung der Pflegebedürftigkeit (Begutachtungs-Richtlinie,
+    BRi) nach § 17 Abs. 1 i. V. m. § 53d Abs. 3 Satz 1 Nr. 1 SGB XI
+  paragraph: Modul 3 'Verhaltensweisen und psychische Problemlagen'
+  link: https://md-bund.de/fileadmin/dokumente/Publikationen/SPV/Begutachtungsgrundlagen/BRi_Pflege_21_08_2024.pdf
+  abgerufen: '2026-06-02'
+  fassung: 'BRi Pflege, erlassen 21.08.2024 (vom BMG genehmigt 18.09.2024, Inkrafttreten 26.09.2024);
+    aktuelle Fassung, Titel/Datum '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Die QPR-Richtlinie verweist für die näheren Definitionen der relevanten Verhaltensweisen
+    ausdrücklich auf die Begutachtungs-Richtlinie SGB XI ''in der aktuellen Fassung'' (im lokalen QPR-Quelltext
+    QB2a wörtlich belegt). Modul 3 definiert die 13 maßgeblichen Kategorien (motorisch geprägte Verhaltensauffälligkeiten,
+    nächtliche Unruhe, selbstschädigendes/autoaggressives Verhalten, Beschädigen von Gegenständen, physisch
+    aggressives Verhalten, verbale Aggression, andere vokale Auffälligkeiten, Abwehr pflegerischer Maßnahmen,
+    Wahnvorstellungen, Ängste, Antriebslosigkeit bei depressiver Stimmungslage, sozial inadäquate Verhaltensweisen,
+    sonstige inadäquate Handlungen). Maßgeblich ist die mit dem Verhalten verbundene Problematik, nicht
+    das Verhalten selbst. Die BRi liefert die Definition/Erfassungsraster — sie ist NICHT die sanktionsbewehrte
+    Versorgungspflicht selbst. HINWEIS: Herausgeber ist der Medizinische Dienst Bund (nicht der GKV-Spitzenverband);
+    Rechtsgrundlage ist § 17 Abs. 1 i. V. m. § 53d SGB XI.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.4.2
+  - qb2.4.3
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | Erfüllung: Erfasste Verhaltensweisen sollten an den Modul-3-Kategorien
+  der BRi anknüpfen und das daraus folgende Gefährdungs-/Bedarfspotenzial benennen; nur so sind die in
+  QB2.4.2 verlangten ''verhaltenswirksamen Faktoren'' nachvollziehbar identifiziert.'

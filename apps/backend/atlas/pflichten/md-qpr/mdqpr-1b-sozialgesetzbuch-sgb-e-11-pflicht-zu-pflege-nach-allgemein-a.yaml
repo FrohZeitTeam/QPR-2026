@@ -1,0 +1,62 @@
+id: mdqpr-1b-sozialgesetzbuch-sgb-e-11-pflicht-zu-pflege-nach-allgemein-a
+titel: Pflicht zu Pflege nach allgemein anerkanntem Stand medizinisch-pflegerischer Erkenntnisse (materielle
+  Auffangpflicht; Expertenstandards als Empfehlung)
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI)
+  paragraph: § 11 Abs. 1 Satz 1 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__11.html
+  abgerufen: '2026-06-03'
+  fassung: Live-Stand gesetze-im-internet.de (HTTP 200), Satz 1 verbatim verifiziert; §113a-Aufhebung
+    über gesetze-im-internet.de +
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: '§11 Abs.1 Satz 1 (verbatim live verifiziert): „Die Pflegeeinrichtungen pflegen, versorgen
+    und betreuen die Pflegebedürftigen, die ihre Leistungen in Anspruch nehmen, entsprechend dem allgemein
+    anerkannten Stand medizinisch-pflegerischer Erkenntnisse.“ Dieser Maßstab speist auch die Bewertung
+    der QS-Maßnahmen und ihrer Wirksamkeit. WICHTIG (verifiziert): §113a SGB XI (frühere Verbindlichkeit
+    der Expertenstandards) wurde durch das PUEG zum 01.07.2023 aufgehoben — gesetze-im-internet.de zeigt
+    „§ 113a (weggefallen)“, buzer.de „§ 113a SGB XI (aufgehoben)“. DNQP-Expertenstandards sind daher EMPFEHLUNG
+    / Maßstab des fachlichen Standes, nicht selbst unmittelbare Einzelpflicht; die Pflicht läuft über
+    §11 Abs.1 i.V.m. §113/MuG.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.1.4
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | Erfüllung: Kontextpflicht: liefert den fachlichen Maßstab, an
+  dem die Wirksamkeit der QS-Maßnahmen zu messen ist (z.B. ob DNQP-orientierte Maßnahmen ihr Ziel erreichen).'

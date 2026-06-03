@@ -9,14 +9,16 @@ tags:
 - hepatitis-b
 - vorsorge
 quelle:
-  gesetz: Verordnung ueber Sicherheit und Gesundheitsschutz bei Taetigkeiten mit Biologischen Arbeitsstoffen (BioStoffV) i.V.m.
-    Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 2
+  gesetz: Verordnung ueber Sicherheit und Gesundheitsschutz bei Taetigkeiten mit Biologischen Arbeitsstoffen
+    (BioStoffV) i.V.m. Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 2
   paragraph: BioStoffV § 10 Abs. 2; ArbMedVV § 5a, Anhang Teil 2 Abs. 1
   link: https://www.gesetze-im-internet.de/biostoffv_2013/__10.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: BioStoffV § 10 Abs. 2 (Impfangebot bei Gefaehrdung durch impfpraeventable biologische Arbeitsstoffe);
-    ArbMedVV Anhang Teil 2 Abs. 1 (Pflichtvorsorge bei Taetigkeiten mit Hepatitis-B-Virus-Exposition). DGUV Information 250-014
-    konkretisiert Umsetzung. TRBA 250 ordnet ambulante Pflege Schutzstufe 2 zu.
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: BioStoffV § 10 Abs. 2 (Impfangebot bei Gefaehrdung durch impfpraeventable biologische
+    Arbeitsstoffe); ArbMedVV Anhang Teil 2 Abs. 1 (Pflichtvorsorge bei Taetigkeiten mit Hepatitis-B-Virus-Exposition).
+    DGUV Information 250-014 konkretisiert Umsetzung. TRBA 250 ordnet ambulante Pflege Schutzstufe 2 zu.
+  fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (juris/gesetze-im-internet.de, geltende Fassung
+    2026); BioStoffV vom 1
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,19 +32,20 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: 'Der Pflegedienst muss allen Beschaeftigten mit Patientenkontakt - typischerweise Schutzstufe 2 nach TRBA
-    250 - eine Hepatitis-B-Impfung kostenfrei und in Arbeitszeit anbieten. Grundlage ist die Gefaehrdungsbeurteilung; bei
-    moeglicher Exposition gegenueber Blut, Sekreten oder Verletzungsrisiko (Nadelstich, Wundversorgung) loest die Pflicht
-    aus. Der Beschaeftigte darf das Angebot ablehnen - diese Ablehnung ist schriftlich zu dokumentieren und in der Vorsorgekartei
-    abzulegen. Bei Annahme: Standard-Impfschema (Grundimmunisierung 3 Dosen) und Titer-Kontrolle nach Abschluss; weitere Massnahmen
+  beschreibung: 'Der Pflegedienst muss allen Beschaeftigten mit Patientenkontakt - typischerweise Schutzstufe
+    2 nach TRBA 250 - eine Hepatitis-B-Impfung kostenfrei und in Arbeitszeit anbieten. Grundlage ist die
+    Gefaehrdungsbeurteilung; bei moeglicher Exposition gegenueber Blut, Sekreten oder Verletzungsrisiko
+    (Nadelstich, Wundversorgung) loest die Pflicht aus. Der Beschaeftigte darf das Angebot ablehnen -
+    diese Ablehnung ist schriftlich zu dokumentieren und in der Vorsorgekartei abzulegen. Bei Annahme:
+    Standard-Impfschema (Grundimmunisierung 3 Dosen) und Titer-Kontrolle nach Abschluss; weitere Massnahmen
     anlassbezogen nach STIKO-Empfehlung. KEINE Impfpflicht fuer Beschaeftigte.'
   verantwortlich:
   - inhaber
   - pdl
   - betriebsarzt
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme der Taetigkeit (bei Einstellung) - Angebot durch Arbeitgeber, Durchfuehrung durch Betriebsarzt
-    im Rahmen der arbeitsmedizinischen Vorsorge
+  erste_faelligkeit: vor Aufnahme der Taetigkeit (bei Einstellung) - Angebot durch Arbeitgeber, Durchfuehrung
+    durch Betriebsarzt im Rahmen der arbeitsmedizinischen Vorsorge
   nachweis:
     typ: vorsorgekartei-eintrag-plus-impfangebot-bzw-ablehnungsdokumentation
     format: digital-signiert
@@ -51,7 +54,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: BioStoffV § 22 (Ordnungswidrigkeiten) i.V.m. ArbSchG § 25; konkrete Bussgeldhoehe vor Atlas-Reife pruefen
+  rechtsgrundlage: BioStoffV § 22 (Ordnungswidrigkeiten) i.V.m. ArbSchG § 25; konkrete Bussgeldhoehe vor
+    Atlas-Reife pruefen
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -65,20 +69,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche claude-opus-4-7, Memory-only ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7 via qm-research-agent v1.0.0
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools - Quellen-Links, Paragraphen-Nummern, exakte Bussgeldhoehen und genaue Fundstelle
-  in DGUV Information 250-014 vor Hebung auf atlas_reife: review manuell verifizieren. Abgrenzung Pflichtvorsorge vs. Angebotsvorsorge
-  nach ArbMedVV Anhang Teil 2 ist auslegungsbeduerftig - in ambulanter Pflege ueberwiegend Pflichtvorsorge (Abs. 1) wegen
-  regelmaessigem Kontakt zu Koerperfluessigkeiten; reine Hauswirtschaftshilfen ggf. Angebotsvorsorge (Abs. 2). Frequenz ''anlassbezogen''
-  gewaehlt, weil weder BioStoffV noch ArbMedVV eine starre Wiederholungsfrequenz vorgeben - Auffrischung nach STIKO-Titerabfall-Logik.
-  Aufbewahrungsfrist Vorsorgekartei laut § 3 Abs. 4 ArbMedVV ''bis zur Beendigung des Beschaeftigungsverhaeltnisses'' - konkretes
-  Jahres-Mapping unklar, daher null. KEINE Impfpflicht (Abgrenzung zu § 20a IfSG Masern). md_qpr_aspekt offen - Querverweis
-  auf MD-QPR-Personalqualifikationsbereich bei Reviewer pruefen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph FALSCH: ''BioStoffV
+  § 10 Abs. 2'' ist NICHT die Impfangebot-Norm. § 10 BioStoffV = ''Zusaetzliche Schutzmassnahmen ... Schutzstufe
+  2/3/4 FIX: quelle.paragraph FALSCH: ''ArbMedVV § 5a'' ist NICHT einschlaegig — § 5a ArbMedVV = ''Wunschvorsorge''.
+  Korrekte Impfangebot-Norm = ArbMedVV § 6 Abs. 2 Sa FIX: quelle.paragraph PRAEZISIERT: Pflichtvorsorge
+  HBV steht in ArbMedVV Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb (Taetigkeiten mit regelmaess
+  OFFEN: Exakte DGUV-Information-Nummer/Titel klaeren: Ist ''250-014'' wirklich das Hep-B-Impfangebot-Dokument?
+  Live-Suche fand nur OFFEN: Konkrete Bussgeldhoehe: ArbSchG § 25 Abs. 2 nennt bis 25.000 EUR — vor Atlas-Reife
+  gegen aktuelle ArbSchG-Fassung gegenp || Recherche ohne Live-Web-Tools - Quellen-Links, Paragraphen-Nummern,
+  exakte Bussgeldhoehen und genaue Fundstelle in DGUV Information 250-014 vor Hebung auf atlas_reife:
+  review manuell verifizieren. Abgrenzung Pflichtvorsorge vs. Angebotsvorsorge nach ArbMedVV Anhang Teil
+  2 ist auslegungsbeduerftig - in ambulanter Pflege ueberwiegend Pflichtvorsorge (Abs. 1) wegen regelmaessigem
+  Kontakt zu Koerperfluessigkeiten; reine Hauswirtschaftshilfen ggf. Angebotsvorsorge (Abs. 2). Frequenz
+  ''anlassbezogen'' gewaehlt, weil weder BioStoffV noch ArbMedVV eine starre Wiederholungsfrequenz vorgeben
+  - Auffrischung nach STIKO-Titerabfall-Logik. Aufbewahrungsfrist Vorsorgekartei laut § 3 Abs. 4 ArbMedVV
+  ''bis zur Beendigung des Beschaeftigungsverhaeltnisses'' - konkretes Jahres-Mapping unklar, daher null.
+  KEINE Impfpflicht (Abgrenzung zu § 20a IfSG Masern). md_qpr_aspekt offen - Querverweis auf MD-QPR-Personalqualifikationsbereich
+  bei Reviewer pruefen.'
 inferenz:
 - wenn:
     branche:
@@ -93,9 +111,10 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbststaendige ohne Beschaeftigte haben aktuell niemanden, dem ein Impfangebot zu machen waere. BioStoffV
-      § 10 Abs. 2 / ArbMedVV Anhang Teil 2 richten sich an den Arbeitgeber gegenueber Beschaeftigten. Pflicht wird relevant,
-      sobald die erste Pflegekraft mit Patientenkontakt eingestellt wird (anlassbezogen vor Aufnahme der Taetigkeit).
+    begruendung: Solo-Selbststaendige ohne Beschaeftigte haben aktuell niemanden, dem ein Impfangebot
+      zu machen waere. BioStoffV § 10 Abs. 2 / ArbMedVV Anhang Teil 2 richten sich an den Arbeitgeber
+      gegenueber Beschaeftigten. Pflicht wird relevant, sobald die erste Pflegekraft mit Patientenkontakt
+      eingestellt wird (anlassbezogen vor Aufnahme der Taetigkeit).
     next_steps:
     - 'Bei erster Einstellung: Betriebsarzt einbinden und Impfangebot vor Taetigkeitsaufnahme dokumentieren'
     - Gefaehrdungsbeurteilung Biostoffe vorbereiten
@@ -114,10 +133,11 @@ inferenz:
     org.bestehende_rollen.betriebsarzt: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienst mit mindestens einer beschaeftigten Person und Patientenkontakt (Schutzstufe 2 nach TRBA 250)
-      muss nach BioStoffV § 10 Abs. 2 i.V.m. ArbMedVV Anhang Teil 2 allen exponierten Beschaeftigten kostenfrei und in Arbeitszeit
-      eine Hepatitis-B-Impfung anbieten. Betriebsarzt ist bereits bestellt - operative Umsetzung (Vorsorgekartei, Impfangebot
-      bzw. Ablehnungsdokumentation) ist sofort moeglich.
+    begruendung: Pflegedienst mit mindestens einer beschaeftigten Person und Patientenkontakt (Schutzstufe
+      2 nach TRBA 250) muss nach BioStoffV § 10 Abs. 2 i.V.m. ArbMedVV Anhang Teil 2 allen exponierten
+      Beschaeftigten kostenfrei und in Arbeitszeit eine Hepatitis-B-Impfung anbieten. Betriebsarzt ist
+      bereits bestellt - operative Umsetzung (Vorsorgekartei, Impfangebot bzw. Ablehnungsdokumentation)
+      ist sofort moeglich.
     next_steps:
     - Mit Betriebsarzt Impfangebot fuer alle Beschaeftigten mit Patientenkontakt terminieren
     - Vorsorgekartei-Eintraege und schriftliche Ablehnungsdokumentationen pruefen/anlegen
@@ -137,11 +157,35 @@ inferenz:
     org.bestehende_rollen.betriebsarzt: false
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflicht zum kostenfreien Hep-B-Impfangebot besteht unabhaengig vom Vorhandensein eines Betriebsarztes (BioStoffV
-      § 10 Abs. 2; ArbMedVV Anhang Teil 2). Da noch kein Betriebsarzt bestellt ist, ist die Pflicht aktuell nicht operativ
-      umsetzbar - vorgelagerte Pflicht (Betriebsarzt/BGW-Unternehmermodell) muss zuerst erfuellt werden, damit Impfangebot
-      und Vorsorgekartei sauber dokumentiert werden koennen.
+    begruendung: Pflicht zum kostenfreien Hep-B-Impfangebot besteht unabhaengig vom Vorhandensein eines
+      Betriebsarztes (BioStoffV § 10 Abs. 2; ArbMedVV Anhang Teil 2). Da noch kein Betriebsarzt bestellt
+      ist, ist die Pflicht aktuell nicht operativ umsetzbar - vorgelagerte Pflicht (Betriebsarzt/BGW-Unternehmermodell)
+      muss zuerst erfuellt werden, damit Impfangebot und Vorsorgekartei sauber dokumentiert werden koennen.
     next_steps:
     - Betriebsarzt bestellen oder BGW-Unternehmermodell beitreten (vorgelagerte Pflicht)
     - Danach Impfangebot fuer alle exponierten Beschaeftigten organisieren und Vorsorgekartei fuehren
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph FALSCH: ''BioStoffV § 10 Abs. 2'' ist NICHT die Impfangebot-Norm. § 10 BioStoffV
+    = ''Zusaetzliche Schutzmassnahmen ... Schutzstufe 2/3/4 in Laboratorien, Versuchstierhaltung, Biotechnolo'
+  - 'quelle.paragraph FALSCH: ''ArbMedVV § 5a'' ist NICHT einschlaegig — § 5a ArbMedVV = ''Wunschvorsorge''.
+    Korrekte Impfangebot-Norm = ArbMedVV § 6 Abs. 2 Satz 3 (woertlich: ''Impfungen sind Bestandteil der
+    a'
+  - 'quelle.paragraph PRAEZISIERT: Pflichtvorsorge HBV steht in ArbMedVV Anhang Teil 2 Abs. 1 Nr. 3 Buchst.
+    c Doppelbuchst. bb (Taetigkeiten mit regelmaessigem/groesserem Kontakt zu Koerperfluessigkeiten, '
+  - 'quelle.link FALSCH/irrefuehrend: Link zeigte auf biostoffv_2013/__10.html (falsche Norm). Tragender
+    Link sollte ArbMedVV § 6 sein: https://www.gesetze-im-internet.de/arbmedvv/__6.html (plus Anhang:
+    ht'
+  - 'sanktion.rechtsgrundlage FALSCH (Kern-Fehlerklasse OWi-Norm): ''BioStoffV § 22'' ist KEINE Sanktionsnorm
+    — § 22 BioStoffV = ''Uebergangsvorschriften''. OWi-Norm der BioStoffV ist § 20 (Ordnungswidrigkeite'
+  - 'quelle.fundstelle_in_quelle: Begruendung ''BioStoffV § 10 Abs. 2 (Impfangebot ...)'' ist sachlich
+    falsch (s.o.) und ist auf ArbMedVV § 6 Abs. 2 S. 3 + Anhang Teil 2 Abs. 1 Nr. 3 c) bb) umzuschreiben.'

@@ -1,0 +1,64 @@
+id: mdqpr-sgb-xi-113a-gotcha-negativ-befund-113a-sgb-xi-expertenstanda
+titel: 'GOTCHA / Negativ-Befund: § 113a SGB XI (Expertenstandards) ist WEGGEFALLEN — keine eigenstaendige
+  bindende Pflicht zu DNQP-Standards mehr'
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI (a.F.) — aufgehoben durch PUEG
+  paragraph: § 113a SGB XI — '(weggefallen)'; aufgehoben durch Art. 1 Pflegeunterstuetzungs- und -entlastungsgesetz
+    (PUEG) v. 19.06.2023, BGBl. 2023 I Nr. 155, mWv 01.07.2023
+  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  abgerufen: '2026-06-02'
+  fassung: Wegfall wirksam 01.07.2023; Status und Novelle/Datum deterministisch verifiziert (gesetze-im-internet
+    zeigt '§ 113a (weg
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: '§ 113a a.F. (Auftrag zur Entwicklung/Aktualisierung wissenschaftlich fundierter Expertenstandards
+    mit unmittelbarer Verbindlichkeit fuer zugelassene Einrichtungen) ist seit 01.07.2023 weggefallen.
+    Folge: DNQP-Expertenstandards sind seither fachliche Referenz / Empfehlung (Konkretisierung des Standes
+    der Erkenntnisse), NICHT mehr eine eigenstaendige gesetzliche ''muss''-Pflicht. Die reale Pflicht
+    laeuft ueber § 11 Abs. 1 + § 113 SGB XI. Die interne QPR-Doc-Behauptung ''§ 113 Abs. 1a SGB XI (Expertenstandards
+    als verbindliche Standards)'' ist FALSCH: § 113 Abs. 1a regelt das indikatorengestuetzte Verfahren
+    (stationaer), nicht Expertenstandards.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb5.1.2
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | Erfüllung: Fuer QB5.1.2 NICHT behaupten, DNQP-Standards seien
+  gesetzlich verbindlich umzusetzen. Korrekt: ihre NUTZUNG als Qualitaetsinstrument im QM nachweisen (Fachgespraech
+  + QM-Dokumente). Der MD prueft das ''ob und in welcher Form'', nicht eine lueckenlose Umsetzungspflicht
+  jedes Standards.'

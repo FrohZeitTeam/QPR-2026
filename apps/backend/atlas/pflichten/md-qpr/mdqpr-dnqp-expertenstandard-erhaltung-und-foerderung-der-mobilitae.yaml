@@ -1,0 +1,93 @@
+id: mdqpr-dnqp-expertenstandard-erhaltung-und-foerderung-der-mobilitae
+titel: Expertenstandard 'Erhaltung und Förderung der Mobilität in der Pflege' (DNQP) — fachliche Referenz,
+  NICHT bindende Pflicht
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: Expertenstandard (DNQP / Geschäftsstelle Qualitätsausschuss Pflege)
+  paragraph: —; früher § 113a SGB XI (weggefallen zum 01.07.2023 durch Art. 1 PUEG v. 19.06.2023, BGBl.
+    2023 I Nr. 155). § 113a zeigt auf gesetze-im-internet.de '(weggefallen)'.
+  link: https://www.gs-qsa-pflege.de/wp-content/uploads/2020/12/Expertenstandard-%E2%80%9EErhaltung-und-Fo%CC%88rderung-der-Mobilita%CC%88t-in-der-Pflege%E2%80%9C-Aktualisierung-2020.pdf
+  abgerufen: '2026-06-03'
+  fassung: 'Maßgebliche/empfohlene Fassung: DNQP ''Aktualisierung 2020'', Fassung vom 19.11.2020 (PDF
+    auf gs-qsa-pflege.de; übergeben '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Die QPR-Richtlinie Teil 1a (Revision 20260120, gültig ab 1.7.2026) nennt als Bewertungshilfe
+    für den Mobilitäts-Aspekt ausdrücklich die Expertenstandards ''Erhaltung und Förderung der Mobilität
+    in der Pflege'', ''Sturzprophylaxe'' und ''Dekubitusprophylaxe'' ''in der jeweils aktuellen Fassung''
+    (Prüfbogen A). Rechtlich sind diese Standards seit Aufhebung des § 113a SGB XI (Art. 1 PUEG, wirksam
+    01.07.2023) KEINE verbindliche Rechtsgrundlage mehr, sondern fachliche Referenz/Empfehlung; der Qualitätsausschuss
+    Pflege empfiehlt (verbatim bestätigt) bis zum Abschluss der Begleitforschung die freiwillige Einführung
+    des ''Expertenstandard ... Erhaltung und Förderung der Mobilität in der Pflege – Aktualisierung 2020''
+    in der Fassung vom 19.11.2020 (konsentiert/übergeben 31.10.2020). Eine aktualisierte Fassung ist (Stand
+    06/2026) noch nicht final veröffentlicht: seit Mai 2025 läuft ein Praxisprojekt (27 Einrichtungen/Krankenhäuser/Wundzentren);
+    Zwischenergebnisse beim 28. Netzwerk-Workshop am 27.02.2026, Vorstellung der Ergebnisse beim 29. Netzwerk-Workshop
+    am 25.09.2026, Veröffentlichung im Lauf 2026 erwartet. Bis dahin bleibt die Fassung 19.11.2020 die
+    geltende/empfohlene.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.2.1
+  - qb1.2.2
+  - qb1.2.4
+  - qb2.1.1
+  - qb2.1.2
+  - qb2.1.3
+  - qb2.10.3
+  - qb2.10.4
+  - qb2.2.2
+  - qb2.2.3
+  - qb2.4.1
+  - qb2.4.2
+  - qb2.5.1
+  - qb2.5.3
+  - qb2.6.1
+  - qb2.6.2
+  - qb2.6.3
+  - qb2.7.1
+  - qb2.7.2
+  - qb2.7.3
+  - qb2.9.3
+  - qb3.1.4
+  - qb5.1.5
+  - qb5.3.5
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 24 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.1.4)
+  | Erfüllung: Mobilitätsstatus systematisch erfassen (frühere Erfassungen berücksichtigen), individuelle
+  Förderungsmaßnahmen ableiten und mit der versorgten Person durchführen, Wirksamkeit evaluieren — ''im
+  Sinne des Expertenstandards''. WICHTIG fürs Mapping: nicht als ''Muss-Pflicht'' auslabeln; als fachliche
+  Referenz/Empfehlung darstellen, die die Pflicht aus § 11/§ 113 + Pflegevertrag inhaltlich füllt.'

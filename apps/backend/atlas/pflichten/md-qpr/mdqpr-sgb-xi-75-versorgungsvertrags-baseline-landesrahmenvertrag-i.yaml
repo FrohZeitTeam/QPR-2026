@@ -1,0 +1,65 @@
+id: mdqpr-sgb-xi-75-versorgungsvertrags-baseline-landesrahmenvertrag-i
+titel: Versorgungsvertrags-Baseline (Landesrahmenvertrag) — Inhalt der Pflegeleistungen Mobilität, landesrechtlich
+  konkretisiert
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: '§75 SGB XI: Bindungswirkung der Rahmenverträge = Abs.1 Satz 4; Regelung des "Inhalts der
+    Pflegeleistungen" = Abs.2 Satz 1 Nr.1. I.V.m. §72/§74 SGB XI (Versorgungsvertrag); QPR-Baseline §115
+    Abs.2 -> §74'
+  link: https://www.gesetze-im-internet.de/sgb_11/__75.html
+  abgerufen: '2026-06-03'
+  fassung: §75 SGB XI geltende Fassung (Bindungswirkung Abs.1 Satz 4, Inhalt der Pflegeleistungen Abs.2
+    Satz 1 Nr.1); Landesrahmenv
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: '§75 SGB XI Landesrahmenverträge regeln den "Inhalt der Pflegeleistungen" (Abs.2 Satz
+    1 Nr.1) und sind nach Abs.1 Satz 4 für Pflegekassen und zugelassene Pflegeeinrichtungen im Inland
+    "unmittelbar verbindlich". Welche Mobilitäts-Leistungen wie geschuldet sind (Leistungskomplexe, Vergütung),
+    wird dadurch je Bundesland konkretisiert. Hinweis: Die §115 Abs.2 -> §74-Kette ist die allgemeine
+    QPR-Baseline und gilt für nahezu jede QPR-Pflicht — kein Sondersignal hoher Schwere für gerade dieses
+    Item.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.1.1
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: §75 SGB XI Landesrahmenvertrag (16
+  Länder) — Leistungskomplexe/Inhalt der Mobilitätsleistungen länderspezifisch (§75 Abs.2 Satz 1 Nr.1);
+  vertiefte 16-Länder-Recherche der späteren Phase vorbehalten. Auch §132a/§132l SGB V (Rahmenempfehlungen)
+  nur bei pHKP-Mobilitätsbezug relevant, hier nachrangig; §-/Satz-Pinpoints zu §132a/§132l Abs.5 wären
+  am Volltext gegenzuzählen, falls je load-bearing. | Erfüllung: Die erfasste/geplante Mobilitätsunterstützung
+  muss zu den im (landesspezifischen) Versorgungsauftrag/Leistungskomplex vereinbarten Leistungen passen;
+  QB2.1.1 prüft jedoch primär die Erfassung/Bewertung, nicht die vertragliche Leistungsabgrenzung.'

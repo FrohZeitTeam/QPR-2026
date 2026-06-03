@@ -1,0 +1,62 @@
+id: mdqpr-haeusliche-krankenpflege-5a-persoenlicher-arzt-patienten-kon
+titel: Persönlicher Arzt-Patienten-Kontakt vor Folgeverordnung (erweiterte Versorgungsverantwortung)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Häusliche Krankenpflege-Richtlinie (HKP-RL) des G-BA
+  paragraph: § 5a Abs. 3 und Abs. 4 (i. V. m. § 7 Abs. 4a)
+  link: https://www.g-ba.de/downloads/62-492-3999/HKP-RL_2025-10-16_iK-2025-12-12.pdf
+  abgerufen: '2026-06-02'
+  fassung: HKP-RL Stand 16.10.2025, iK 12.12.2025; § 5a eingefügt durch G-BA-Beschluss zu § 37 Abs. 8
+    SGB V, gestaffeltes Inkrafttr
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: '§ 5a Abs. 4 (wörtlich): „Zwischen der vorausgegangenen Verordnung und der Folgeverordnung
+    soll spätestens nach drei Monaten ein persönlicher Arzt-Patienten-Kontakt stattfinden.“ § 5a Abs.
+    3 Satz 1: die gemäß Abs. 1 qualifizierte Pflegefachkraft nimmt die nähere Ausgestaltung hinsichtlich
+    Häufigkeit/Dauer in eigener Verantwortung vor, hat sich hierzu aber nach Maßgabe des § 7 Abs. 4a regelmäßig
+    mit dem Verordner abzustimmen; Satz 2/3: Voraussetzung ist persönliche Überzeugung vom Zustand der
+    versicherten Person bzw. Bekanntheit aus laufender Versorgung, was in der Pflegedokumentation zu dokumentieren
+    ist. Trägt die QPR-Teilfrage „vor Ablauf der Verordnung“ — gilt aber nur bei den im Leistungsverzeichnis
+    gekennzeichneten Leistungen mit erweiterter Versorgungsverantwortung.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.1.2
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Bei Leistungen mit erweiterter Versorgungsverantwortung: dokumentierte regelmäßige
+  Abstimmung mit dem Verordner über Festlegungen zu Häufigkeit/Dauer sowie über die Wirkung der Maßnahmen;
+  Beachtung des spätestens 3-monatigen persönlichen Arzt-Patienten-Kontakts vor Folgeverordnung. Bei Maßnahmen
+  OHNE erweiterte Versorgungsverantwortung greift dieser konkrete 3-Monats-Kontakt nicht — dann genügt
+  fü'

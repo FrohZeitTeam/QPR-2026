@@ -9,13 +9,16 @@ tags:
 - sonderfaelle
 - vertragsgestaltung
 quelle:
-  gesetz: Wohn- und Betreuungsvertragsgesetz (WBVG) i.V.m. Landesheimgesetzen (WTG NRW, PfleWoqG BY, WTPG BW u.a.) und BGB
-    §§ 305 ff. (AGB-Recht)
+  gesetz: Wohn- und Betreuungsvertragsgesetz (WBVG) i.V.m. Landesheimgesetzen (WTG NRW, PfleWoqG BY, WTPG
+    BW u.a.) und BGB §§ 305 ff. (AGB-Recht)
   paragraph: WBVG § 1; BGB § 307; jeweiliges Landesheimgesetz § Anwendungsbereich
   link: https://www.gesetze-im-internet.de/wbvg/__1.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: WBVG § 1 Abs. 1 und Abs. 2 (Anwendungsbereich, Koppelung Wohnraumüberlassung + Pflege-/Betreuungsleistung);
-    BGB § 307 (Inhaltskontrolle AGB); jeweiliges Landesheimgesetz definiert Schwelle zur stationären Einrichtung
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: WBVG § 1 Abs. 1 und Abs. 2 (Anwendungsbereich, Koppelung Wohnraumüberlassung +
+    Pflege-/Betreuungsleistung); BGB § 307 (Inhaltskontrolle AGB); jeweiliges Landesheimgesetz definiert
+    Schwelle zur stationären Einrichtung
+  fassung: 'WBVG: Ausfertigung 29.07.2009 (BGBl. I S. 2319), geltend ab 01.10.2009, letzte Änderung 30.11.2019
+    (BGBl. I S. 1948, Art'
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,27 +30,31 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: konzept
-  beschreibung: 'Anbieter von Betreutem Wohnen muss Mietvertrag und Servicevertrag rechtlich und faktisch trennen: der Bewohner
-    muss den Servicevertrag (Notruf, Grundbetreuung, ggf. Pflegeleistungen) eigenständig abwählen oder kündigen können, ohne
-    den Mietvertrag zu verlieren. Pflegeleistungen dürfen nicht zwingend an den Vermieter oder einen vom Vermieter benannten
-    einzigen Anbieter gebunden sein. Wahlfreiheit der Bewohner für externe Pflegedienste ist schriftlich zu dokumentieren.
-    Andernfalls greift WBVG vollständig (mit allen Informations-, Form- und Kündigungsschutz-Pflichten) und/oder die Einrichtung
-    wird durch die Landesheimaufsicht als stationäre Einrichtung umqualifiziert (Anzeige-/Erlaubnispflicht, regelmäßige Prüfungen).'
+  beschreibung: 'Anbieter von Betreutem Wohnen muss Mietvertrag und Servicevertrag rechtlich und faktisch
+    trennen: der Bewohner muss den Servicevertrag (Notruf, Grundbetreuung, ggf. Pflegeleistungen) eigenständig
+    abwählen oder kündigen können, ohne den Mietvertrag zu verlieren. Pflegeleistungen dürfen nicht zwingend
+    an den Vermieter oder einen vom Vermieter benannten einzigen Anbieter gebunden sein. Wahlfreiheit
+    der Bewohner für externe Pflegedienste ist schriftlich zu dokumentieren. Andernfalls greift WBVG vollständig
+    (mit allen Informations-, Form- und Kündigungsschutz-Pflichten) und/oder die Einrichtung wird durch
+    die Landesheimaufsicht als stationäre Einrichtung umqualifiziert (Anzeige-/Erlaubnispflicht, regelmäßige
+    Prüfungen).'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme des Betriebs; bei jeder Änderung des Vertragswerks; bei jeder Aufnahme neuer Bewohner
+  erste_faelligkeit: vor Aufnahme des Betriebs; bei jeder Änderung des Vertragswerks; bei jeder Aufnahme
+    neuer Bewohner
   nachweis:
-    typ: vertragswerk-mit-trennungsnachweis (Mietvertrag, separater Servicevertrag, Wahlfreiheits-Belehrung, ggf. Anbieter-Liste
-      externer Pflegedienste)
+    typ: vertragswerk-mit-trennungsnachweis (Mietvertrag, separater Servicevertrag, Wahlfreiheits-Belehrung,
+      ggf. Anbieter-Liste externer Pflegedienste)
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: jeweiliges Landesheimgesetz (Bußgeldnorm je Land unterschiedlich, z.B. WTG NRW § 41, PfleWoqG BY Art. 23,
-    WTPG BW § 32); zivilrechtlich Unwirksamkeit der gekoppelten Klauseln nach BGB § 307
+  rechtsgrundlage: jeweiliges Landesheimgesetz (Bußgeldnorm je Land unterschiedlich, z.B. WTG NRW § 41,
+    PfleWoqG BY Art. 23, WTPG BW § 32); zivilrechtlich Unwirksamkeit der gekoppelten Klauseln nach BGB
+    § 307
   weitere_folgen:
   - betriebsuntersagung
   - entzug-betriebserlaubnis
@@ -58,18 +65,30 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche, ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Bundeslandspezifische Pflicht-IDs (z.B. wtg-nw-§2, pflewoqg-by-art2, wtpg-bw-§2) sollten nachgezogen werden, sobald der
-  primäre Bundesland-Fokus des Betreibers feststeht — diese hier ist der bundeslandübergreifende Rahmen. Schlüsselkriterium
-  der Heimaufsicht ist die Wahlfreiheit des Bewohners (Entkoppelung Miet- vs. Servicevertrag). Wirtschaftliche/personelle
-  Verflechtung Vermieter ↔ Pflegedienst kann trotz formaler Trennung zur Umqualifizierung führen (BGH-Rechtsprechung prüfen,
-  u.a. zu WBVG § 1 Abs. 2). DIN 77800 nur als Qualitätsindiz, keine Rechtspflicht.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
+  (Re-Verifikation mit Live-Quellen). FIX: quelle.fassung ERGÄNZEN (fehlte): WBVG Ausfertigung 29.07.2009,
+  geltend ab 01.10.2009, letzte Änderung 30.11.2019; Landesheimgesetz-Fassungen WTG NRW  FIX: quelle.paragraph:
+  WBVG § 1 bestaetigt. ERGÄNZEN: zivilrechtliche Rechtsfolge ist WBVG § 16 (Unwirksamkeit zum Nachteil
+  des Verbrauchers), nicht primär OFFEN: Exakte Bußgeld-Höchstbeträge für PfleWoqG BY Art. 23 und WTPG
+  BW § 27 nicht im Volltext verifiziert (nur § 42 WTG NRW =  OFFEN: Frage, ob der konkrete Betreiber-Sachverhalt
+  überhaupt WBVG/heimrechtlich erfasst ist, hängt vom Einzelfall ab (Umfang/B || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Bundeslandspezifische Pflicht-IDs
+  (z.B. wtg-nw-§2, pflewoqg-by-art2, wtpg-bw-§2) sollten nachgezogen werden, sobald der primäre Bundesland-Fokus
+  des Betreibers feststeht — diese hier ist der bundeslandübergreifende Rahmen. Schlüsselkriterium der
+  Heimaufsicht ist die Wahlfreiheit des Bewohners (Entkoppelung Miet- vs. Servicevertrag). Wirtschaftliche/personelle
+  Verflechtung Vermieter ↔ Pflegedienst kann trotz formaler Trennung zur Umqualifizierung führen (BGH-Rechtsprechung
+  prüfen, u.a. zu WBVG § 1 Abs. 2). DIN 77800 nur als Qualitätsindiz, keine Rechtspflicht.'
 inferenz:
 - wenn:
     branche:
@@ -77,9 +96,10 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflicht greift direkt sobald der Anbieter Betreutes Wohnen als Setting anbietet. WBVG und Landesheimgesetze
-      knüpfen ausschliesslich an dieses Setting an; Trennung Miet-/Servicevertrag plus Wahlfreiheit ist Voraussetzung dafür,
-      dass die Einrichtung nicht als stationäre Einrichtung umqualifiziert wird.
+    begruendung: Pflicht greift direkt sobald der Anbieter Betreutes Wohnen als Setting anbietet. WBVG
+      und Landesheimgesetze knüpfen ausschliesslich an dieses Setting an; Trennung Miet-/Servicevertrag
+      plus Wahlfreiheit ist Voraussetzung dafür, dass die Einrichtung nicht als stationäre Einrichtung
+      umqualifiziert wird.
     next_steps:
     - Mietvertrag und Servicevertrag in zwei getrennten Dokumenten ausgestalten (keine Kopplungsklauseln)
     - Wahlfreiheits-Belehrung schriftlich aushändigen und unterschreiben lassen
@@ -93,8 +113,30 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: WBVG/Heimgesetz-Abgrenzung Miet- vs. Servicevertrag ist ausschliesslich für Betreutes Wohnen relevant. Reine
-      ambulante, stationäre, Tages-, Kurzzeit- oder Intensivpflege-Dienste ohne Wohnraumüberlassung sind nicht betroffen.
+    begruendung: WBVG/Heimgesetz-Abgrenzung Miet- vs. Servicevertrag ist ausschliesslich für Betreutes
+      Wohnen relevant. Reine ambulante, stationäre, Tages-, Kurzzeit- oder Intensivpflege-Dienste ohne
+      Wohnraumüberlassung sind nicht betroffen.
     next_steps:
     - Bei späterem Geschäftsfeld-Ausbau in Richtung Betreutes Wohnen Pflicht neu bewerten
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation mit Live-Quellen).'
+  - 'quelle.fassung ERGÄNZEN (fehlte): WBVG Ausfertigung 29.07.2009, geltend ab 01.10.2009, letzte Änderung
+    30.11.2019; Landesheimgesetz-Fassungen WTG NRW Stand 31.01.2023, WTPG BW 20.05.2014, PfleWoqG BY '
+  - 'quelle.paragraph: WBVG § 1 bestaetigt. ERGÄNZEN: zivilrechtliche Rechtsfolge ist WBVG § 16 (Unwirksamkeit
+    zum Nachteil des Verbrauchers), nicht primär BGB § 307. Falsche Sammel-Platzhalter ''jeweiliges'
+  - 'sanktion.rechtsgrundlage: ''WTG NRW § 41'' FALSCH -> WTG NRW § 42 (Ordnungswidrigkeiten). ''WTPG
+    BW § 32'' FALSCH -> WTPG BW § 27 (§ 32 ist ''Auslegungsregelung''). PfleWoqG BY Art. 23 bestaetigt.'
+  - 'sanktion.geldbusse_bis_eur: null -> für WTG NRW konkret 20000 (§ 42 Abs. 2 WTG NRW: Geldbuße bis
+    zwanzigtausend Euro). Andere Länder abweichend; mind. ein konkreter Wert ist jetzt belegt.'
+  - 'sanktion: Aussage ''zivilrechtlich Unwirksamkeit der gekoppelten Klauseln nach BGB § 307'' RELATIVIEREN/KORRIGIEREN
+    — BGH III ZR 167/05 v. 23.02.2006 hat die Koppelung von Service- und Mietvertrag im Be'

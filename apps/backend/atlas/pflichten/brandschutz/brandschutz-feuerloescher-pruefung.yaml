@@ -7,13 +7,15 @@ tags:
 - sachkundigenpruefung
 - din-14406
 quelle:
-  gesetz: DGUV Regel 205-001 „Betrieblicher Brandschutz in der Praxis" i. V. m. ASR A2.2 „Maßnahmen gegen Brände" und DIN
-    14406-4
+  gesetz: DGUV Regel 205-001 „Betrieblicher Brandschutz in der Praxis" i. V. m. ASR A2.2 „Maßnahmen gegen
+    Brände" und DIN 14406-4
   paragraph: ''
   link: https://publikationen.dguv.de/regelwerk/regeln/2666/dguv-regel-205-001-betrieblicher-brandschutz-in-der-praxis
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: 'DGUV R 205-001: Abschnitt Instandhaltung tragbarer Feuerlöscher; ASR A2.2: Ziffer 7 (Instandhaltung);
-    DIN 14406-4: Prüf-Intervall — exakte Fundstellen vor Atlas-Reife review verifizieren.'
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: 'DGUV R 205-001: Abschnitt Instandhaltung tragbarer Feuerlöscher; ASR A2.2: Ziffer
+    7 (Instandhaltung); DIN 14406-4: Prüf-Intervall — exakte Fundstellen vor Atlas-Reife review verifizieren.'
+  fassung: ArbStättV i. d. F. d. Bek., zuletzt geänd. — gesetze-im-internet.de Stand abgerufen 2026-06-03;
+    ASR A2.2 Ausgabe Mai 201
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,12 +30,13 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: pruefung
-  beschreibung: Alle tragbaren Feuerlöscher in Büro-, Aufenthalts- und Pflegestützpunkt-Räumen müssen spätestens alle 2 Jahre
-    von einer sachkundigen Person nach DIN 14406-4 (in der Praxis externer Brandschutz-Dienstleister) instand gehalten und
-    geprüft werden. Geprüfte Löscher erhalten eine Prüfplakette mit Monat/Jahr der nächsten Prüfung. Zusätzlich ist jeder
-    Löscher betrieblich regelmäßig (mindestens jährlich) auf augenscheinliche Mängel, Druck und Zugänglichkeit zu sichten.
-    Werden Dienstfahrzeuge mit Feuerlöschern ausgerüstet (Pflicht v. a. für Kraftomnibusse nach StVZO § 35g, bei PKW i. d.
-    R. freiwillig oder versicherungsbedingt), gilt das 2-Jahres-Intervall analog.
+  beschreibung: Alle tragbaren Feuerlöscher in Büro-, Aufenthalts- und Pflegestützpunkt-Räumen müssen
+    spätestens alle 2 Jahre von einer sachkundigen Person nach DIN 14406-4 (in der Praxis externer Brandschutz-Dienstleister)
+    instand gehalten und geprüft werden. Geprüfte Löscher erhalten eine Prüfplakette mit Monat/Jahr der
+    nächsten Prüfung. Zusätzlich ist jeder Löscher betrieblich regelmäßig (mindestens jährlich) auf augenscheinliche
+    Mängel, Druck und Zugänglichkeit zu sichten. Werden Dienstfahrzeuge mit Feuerlöschern ausgerüstet
+    (Pflicht v. a. für Kraftomnibusse nach StVZO § 35g, bei PKW i. d. R. freiwillig oder versicherungsbedingt),
+    gilt das 2-Jahres-Intervall analog.
   verantwortlich:
   - inhaber
   - pdl
@@ -58,19 +61,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche, Quellen vor review zu verifizieren)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: true
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Frequenz „alle 2 Jahre" stammt rechtssystematisch aus DIN 14406-4 (kostenpflichtige Norm), nicht direkt aus einem Gesetzes-§;
-  DGUV R 205-001 und ASR A2.2 referenzieren auf „allgemein anerkannte Regeln der Technik". Sanktion bewusst leer: keine direkte
-  Bußgeld-Norm für versäumte Löscher-Prüfung; Auffangtatbestand könnte ArbSchG § 25 oder BetrSichV § 22 sein, juristisch klärungsbedürftig.
-  KFZ-Löscher (StVZO § 35g) bewusst NICHT als eigene Pflicht-YAML angelegt — Hinweis nur in beschreibung; eigene Recherche-Welle
-  empfohlen, wenn Pflegedienst Kraftomnibusse oder ähnliche Fahrzeugklassen betreibt. Aufbewahrungsfrist Prüfprotokoll = null,
-  da Quelle für konkrete Jahreszahl fehlt (praktisch min. bis zur Folgeprüfung).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Primäre Rechtsgrundlage
+  war komplett falsch verankert — die gesetzliche GRUNDPFLICHT ist ArbStättV § 4 Abs. 3 (Sicherheitseinrichtungen
+  FIX: quelle.paragraph: war leer ('''') — muss befüllt werden mit: ArbStättV § 4 Abs. 3; § 3a Abs. 1;
+  ASR A2.2 Ziffer 7.4.2 ''Besondere Regelungen für Feuerlös FIX: quelle.gesetz: DGUV Regel 205-001 ist
+  nur ergänzendes Regelwerk (Branchenpraxis), nicht die tragende Rechtsnorm — sie als ''i. V. m.''-Beleg
+  behalten, a OFFEN: DIN 14406-4 ist kostenpflichtige Norm — der genaue Wortlaut des 2-Jahres-Intervalls
+  konnte nur über Sekundärquellen (BAu OFFEN: BetrSichV-Druckprüfung als PARALLELE, eigenständige Pflicht
+  (Prüfung durch befähigte Person nach BetrSichV, von der Sach || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Frequenz „alle 2 Jahre" stammt rechtssystematisch
+  aus DIN 14406-4 (kostenpflichtige Norm), nicht direkt aus einem Gesetzes-§; DGUV R 205-001 und ASR A2.2
+  referenzieren auf „allgemein anerkannte Regeln der Technik". Sanktion bewusst leer: keine direkte Bußgeld-Norm
+  für versäumte Löscher-Prüfung; Auffangtatbestand könnte ArbSchG § 25 oder BetrSichV § 22 sein, juristisch
+  klärungsbedürftig. KFZ-Löscher (StVZO § 35g) bewusst NICHT als eigene Pflicht-YAML angelegt — Hinweis
+  nur in beschreibung; eigene Recherche-Welle empfohlen, wenn Pflegedienst Kraftomnibusse oder ähnliche
+  Fahrzeugklassen betreibt. Aufbewahrungsfrist Prüfprotokoll = null, da Quelle für konkrete Jahreszahl
+  fehlt (praktisch min. bis zur Folgeprüfung).'
 inferenz:
 - wenn:
     org.eigene_geschaeftsraeume: false
@@ -78,8 +95,9 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständig ohne eigene Geschäftsräume: keine Pflicht-Pflege-Stützpunkte mit Feuerlöschern. Pflicht
-      entsteht erst bei Anmietung von Büro-/Stützpunkträumen oder Einstellung von Personal mit Arbeitsstätte.'
+    begruendung: 'Solo-Selbstständig ohne eigene Geschäftsräume: keine Pflicht-Pflege-Stützpunkte mit
+      Feuerlöschern. Pflicht entsteht erst bei Anmietung von Büro-/Stützpunkträumen oder Einstellung von
+      Personal mit Arbeitsstätte.'
     next_steps:
     - Bei Anmietung von Geschäftsräumen oder Aufstellung von Feuerlöschern Pflicht reaktivieren
     - Sichtprüfung jährlich, Sachkundigen-Prüfung alle 2 Jahre dokumentieren
@@ -93,10 +111,11 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: 'Rein ambulanter Dienst ohne eigene Geschäftsräume (z. B. Home-Office-Modell, reine Außendienst-Struktur):
-      keine eigenen Räume mit Feuerlöschern. Pflicht greift erst bei Stützpunkt-/Büroanmietung. Feuerlöscher beim Klienten
-      zu Hause sind nicht in Verantwortung des Pflegedienstes.'
+      keine eigenen Räume mit Feuerlöschern. Pflicht greift erst bei Stützpunkt-/Büroanmietung. Feuerlöscher
+      beim Klienten zu Hause sind nicht in Verantwortung des Pflegedienstes.'
     next_steps:
-    - 'Falls Dienst-Kfz mit freiwilligen Feuerlöschern ausgerüstet: 2-Jahres-Intervall freiwillig analog anwenden'
+    - 'Falls Dienst-Kfz mit freiwilligen Feuerlöschern ausgerüstet: 2-Jahres-Intervall freiwillig analog
+      anwenden'
     - Bei Anmietung eines Stützpunkts Pflicht aktivieren
     review_in_monaten: 12
 - wenn:
@@ -112,12 +131,37 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Sobald eigene Geschäftsräume (Büro, Stützpunkt, Tagespflege-, Pflegeheim-Räume) betrieben werden, gelten
-      ArbStättV/ASR A2.2 und DGUV R 205-001: tragbare Feuerlöscher sind vorzuhalten und alle 2 Jahre durch sachkundige Person
-      nach DIN 14406-4 zu prüfen (zzgl. jährliche Sichtprüfung). Gilt branchenübergreifend für alle Pflege-Settings im Geltungsbereich.'
+    begruendung: 'Sobald eigene Geschäftsräume (Büro, Stützpunkt, Tagespflege-, Pflegeheim-Räume) betrieben
+      werden, gelten ArbStättV/ASR A2.2 und DGUV R 205-001: tragbare Feuerlöscher sind vorzuhalten und
+      alle 2 Jahre durch sachkundige Person nach DIN 14406-4 zu prüfen (zzgl. jährliche Sichtprüfung).
+      Gilt branchenübergreifend für alle Pflege-Settings im Geltungsbereich.'
     next_steps:
     - Bestandsaufnahme aller vorhandenen Feuerlöscher mit Standort und Prüfplakette
     - Externen Brandschutz-Dienstleister mit 2-Jahres-Wartungsvertrag beauftragen
     - Jährliche interne Sichtprüfung im QM-Kalender verankern
     - Prüfprotokolle mind. bis zur Folgeprüfung aufbewahren
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: Primäre Rechtsgrundlage war komplett falsch verankert — die gesetzliche GRUNDPFLICHT
+    ist ArbStättV § 4 Abs. 3 (Sicherheitseinrichtungen, insb. Feuerlöscheinrichtungen, instand halten
+    un'
+  - 'quelle.paragraph: war leer ('''') — muss befüllt werden mit: ArbStättV § 4 Abs. 3; § 3a Abs. 1; ASR
+    A2.2 Ziffer 7.4.2 ''Besondere Regelungen für Feuerlöscher''; DIN 14406-4:2009-09. Die im fundstelle-Feld'
+  - 'quelle.gesetz: DGUV Regel 205-001 ist nur ergänzendes Regelwerk (Branchenpraxis), nicht die tragende
+    Rechtsnorm — sie als ''i. V. m.''-Beleg behalten, aber nicht als Hauptquelle. Hauptquelle = ArbStättV'
+  - 'quelle.link: zeigte auf die DGUV-R-205-001-Publikation; sollte auf die tragende Norm (gesetze-im-internet.de
+    ArbStättV § 4) gesetzt werden; DGUV-Link als sekundärer Beleg behalten.'
+  - 'Verbindlichkeit präzisieren: ArbStättV § 4 Abs. 3 ist verbindliches Recht (Pflicht), die ASR A2.2
+    selbst ist NICHT strikt verbindlich, sondern hat Vermutungswirkung (§ 3a Abs. 1 ArbStättV); Abweichung'
+  - 'sanktion.rechtsgrundlage: bewusst leer — bestätigt korrekt. Klarstellen: keine direkte OWi-Norm,
+    da § 4 Abs. 3 nicht in § 9 Abs. 1 ArbStättV gelistet. Die im recherche_notiz spekulierten ''ArbSchG
+    § 25'

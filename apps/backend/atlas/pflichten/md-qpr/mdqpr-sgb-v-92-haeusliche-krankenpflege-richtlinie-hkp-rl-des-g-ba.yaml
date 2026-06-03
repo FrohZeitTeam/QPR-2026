@@ -1,0 +1,62 @@
+id: mdqpr-sgb-v-92-haeusliche-krankenpflege-richtlinie-hkp-rl-des-g-ba
+titel: 'Häusliche Krankenpflege-Richtlinie (HKP-RL) des G-BA — Leistungsverzeichnis Ziffer 27a: Psychiatrische
+  häusliche Krankenpflege inkl. ärztlichem Behandlungsplan als Bestandteil der Verordnung'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Häusliche Krankenpflege-Richtlinie des Gemeinsamen Bundesausschusses (G-BA), Verzeichnis verordnungsfähiger
+    Maßnahmen Nr. 27a (Rechtsgrundlage § 92 Abs. 1 Satz 2 Nr. 6 SGB V; § 37 Abs. 6 SGB V)
+  paragraph: Leistungsverzeichnis Nr. 27a; Rechtsgrundlage § 92 Abs. 1 Satz 2 Nr. 6 SGB V i.V.m. § 37
+    Abs. 6 SGB V
+  link: https://www.g-ba.de/richtlinien/11/
+  abgerufen: '2026-06-02'
+  fassung: HKP-RL Urfassung 17.09.2009; geltende konsolidierte Fassung in Kraft getreten 12.12.2025, zuletzt
+    geändert durch Beschlu
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: dokumentation
+  beschreibung: 'Die möglichen Leistungsbestandteile der pHKP sind unter Nr. 27a des Leistungsverzeichnisses
+    der HKP-RL geregelt. Wörtlich bestätigt (G-BA, live abgerufen): ''Bestandteil der Verordnung von psychiatrischer
+    häuslicher Krankenpflege ist der von der Ärztin oder dem Arzt erstellte Behandlungsplan. Dieser umfasst
+    die Indikation, die Beeinträchtigungen der Aktivitäten (Fähigkeitsstörungen), die Zielsetzung der
+    Behandlung sowie die Behandlungsfrequenz und -dauer.'' Damit ist der ärztliche Behandlungsplan — den
+    QB3.3.1 bei Aufnahme zwingend erfassen lässt — normativ als Verordnungsbestandteil verankert.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  - qb3.3.4
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Der ärztliche Behandlungsplan (Indikation, Fähigkeitsstörungen, Behandlungsziele,
+  Frequenz/Dauer) muss bei Aufnahme vorliegen, dokumentiert erfasst und in die Maßnahmenplanung übersetzt
+  sein. Fehlt/unklar: dokumentierte Arzt-Kommunikation zur Klärung.'

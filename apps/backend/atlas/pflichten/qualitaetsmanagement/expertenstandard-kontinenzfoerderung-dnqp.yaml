@@ -10,12 +10,15 @@ tags:
 - pflegeprozess
 - assessment
 quelle:
-  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard "Förderung der Harnkontinenz in der Pflege" (1.
-    Aktualisierung 2014)
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard "Förderung der Harnkontinenz
+    in der Pflege" (1. Aktualisierung 2014)
   paragraph: § 113a SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 113a Abs. 1 SGB XI (Verbindlichkeit der Expertenstandards) i.V.m. DNQP-Standard Kriterien S1–S6
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 113a Abs. 1 SGB XI (Verbindlichkeit der Expertenstandards) i.V.m. DNQP-Standard
+    Kriterien S1–S6
+  fassung: 'SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a weggefallen durch PUEG, Art. 1 G. v.
+    19.06.2023, BGBl. 2023 I Nr. '
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,13 +32,14 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: dokumentation
-  beschreibung: 'Jeder SGB-XI-zugelassene Pflegedienst muss den DNQP-Expertenstandard "Förderung der Harnkontinenz" in seinen
-    Pflegeprozess integrieren. Konkret heißt das: Bei jedem Klienten zu Beginn des pflegerischen Auftrags und bei Veränderungen
-    die Kontinenzsituation systematisch einschätzen (Assessment), eines der sechs Kontinenzprofile zuordnen (von Kontinenz
-    bis nicht kompensierte Inkontinenz), bei Auffälligkeiten ein Miktionsprotokoll (üblich 2–3 Tage) führen, einen individuellen
-    Maßnahmenplan erstellen (Toilettentraining, Beckenbodentraining, Beratung, Hilfsmittel, Trinkverhalten), Klient und Angehörige
-    beraten/schulen, mit Arzt und ggf. Hilfsmittelversorgung koordinieren und das Ergebnis evaluieren. Alles muss in der Pflegedokumentation
-    nachvollziehbar sein — der MD prüft das in der Qualitätsprüfung.'
+  beschreibung: 'Jeder SGB-XI-zugelassene Pflegedienst muss den DNQP-Expertenstandard "Förderung der Harnkontinenz"
+    in seinen Pflegeprozess integrieren. Konkret heißt das: Bei jedem Klienten zu Beginn des pflegerischen
+    Auftrags und bei Veränderungen die Kontinenzsituation systematisch einschätzen (Assessment), eines
+    der sechs Kontinenzprofile zuordnen (von Kontinenz bis nicht kompensierte Inkontinenz), bei Auffälligkeiten
+    ein Miktionsprotokoll (üblich 2–3 Tage) führen, einen individuellen Maßnahmenplan erstellen (Toilettentraining,
+    Beckenbodentraining, Beratung, Hilfsmittel, Trinkverhalten), Klient und Angehörige beraten/schulen,
+    mit Arzt und ggf. Hilfsmittelversorgung koordinieren und das Ergebnis evaluieren. Alles muss in der
+    Pflegedokumentation nachvollziehbar sein — der MD prüft das in der Qualitätsprüfung.'
   verantwortlich:
   - pdl
   - qmb
@@ -49,8 +53,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine OWiG-Norm in § 113a SGB XI; Folgen ergeben sich aus Qualitätsprüfung MD (§ 114 SGB XI), Maßnahmenbescheid
-    (§ 115 SGB XI) und ggf. Kündigung Versorgungsvertrag (§ 74 SGB XI)
+  rechtsgrundlage: keine OWiG-Norm in § 113a SGB XI; Folgen ergeben sich aus Qualitätsprüfung MD (§ 114
+    SGB XI), Maßnahmenbescheid (§ 115 SGB XI) und ggf. Kündigung Versorgungsvertrag (§ 74 SGB XI)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -63,17 +67,30 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (claude-opus-4-7, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) aktuelle Auflage des DNQP-Standards 2026 prüfen (1. Aktualisierung 2014 oder neuere?), (2) konkreten
-  QPR-Indikator/QB-Code aus aktuellem ambulanten Indikatorenkatalog ergänzen, (3) Aufbewahrungsfrist Pflegedokumentation aus
-  Landes-Rahmenvertrag SGB XI ergänzen (i.d.R. 5 Jahre), (4) Abgrenzung zur Inkontinenzversorgung nach § 33 SGB V / § 40 SGB
-  XI ist BEWUSST eigene Pflicht — hier nicht modelliert. Miktionsprotokoll ist Assessment-Instrument bei Verdacht, nicht generelle
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 113a SGB XI''
+  ist FALSCH — § 113a SGB XI ist seit 01.07.2023 weggefallen (aufgehoben durch PUEG, Art. 1 G. v. 19.06.2023,
+  BGBl. 20 FIX: quelle.link: von .../__113a.html (weggefallen) auf .../__11.html ändern, damit der Link
+  die tragende Norm zeigt. FIX: quelle.fundstelle_in_quelle: ''§ 113a Abs. 1 SGB XI (Verbindlichkeit der
+  Expertenstandards)'' ist sachlich falsch — § 113a regelte nie unmittelbar die V OFFEN: Atlas-Schema
+  prüfen: ist für pflicht.art ein Wert wie ''verfahren''/''fachstandard'' zulässig (statt ''dokumentation'')?
+  Nicht OFFEN: Exakter QPR-Qualitätsaspekt-Code/Indikator-Nummer für Kontinenz im ambulanten Indikatorenkatalog
+  (gültig ab 01.07.2026)  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. Offene Punkte: (1) aktuelle Auflage des DNQP-Standards 2026 prüfen (1. Aktualisierung
+  2014 oder neuere?), (2) konkreten QPR-Indikator/QB-Code aus aktuellem ambulanten Indikatorenkatalog
+  ergänzen, (3) Aufbewahrungsfrist Pflegedokumentation aus Landes-Rahmenvertrag SGB XI ergänzen (i.d.R.
+  5 Jahre), (4) Abgrenzung zur Inkontinenzversorgung nach § 33 SGB V / § 40 SGB XI ist BEWUSST eigene
+  Pflicht — hier nicht modelliert. Miktionsprotokoll ist Assessment-Instrument bei Verdacht, nicht generelle
   Pflicht bei allen Klienten.'
 inferenz:
 - wenn:
@@ -88,9 +105,9 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: SGB-XI-zugelassene Pflegedienste in ambulanter/stationärer Pflege, Tages- oder Kurzzeitpflege müssen den
-      DNQP-Expertenstandard Förderung der Harnkontinenz nach § 113a SGB XI verbindlich umsetzen (Assessment, Kontinenzprofil,
-      Maßnahmenplan, Doku) — wird vom MD in QPR-Prüfteil 1a geprüft.
+    begruendung: SGB-XI-zugelassene Pflegedienste in ambulanter/stationärer Pflege, Tages- oder Kurzzeitpflege
+      müssen den DNQP-Expertenstandard Förderung der Harnkontinenz nach § 113a SGB XI verbindlich umsetzen
+      (Assessment, Kontinenzprofil, Maßnahmenplan, Doku) — wird vom MD in QPR-Prüfteil 1a geprüft.
     next_steps:
     - DNQP-Standard (aktuelle Auflage) als PDF/Leitfaden ablegen
     - Assessment-Bogen + Kontinenzprofil-Zuordnung in Pflegesoftware integrieren
@@ -106,9 +123,9 @@ inferenz:
       - kurzzeitpflege
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: DNQP-Expertenstandard Förderung der Harnkontinenz nach § 113a SGB XI gilt nur für SGB-XI-Pflegedienste in
-      ambulanter/stationärer Pflege, Tages- oder Kurzzeitpflege. Reine Intensivpflege, Hospiz, betreutes Wohnen oder Pflege-WG
-      §38a sind nicht im Geltungsbereich.
+    begruendung: DNQP-Expertenstandard Förderung der Harnkontinenz nach § 113a SGB XI gilt nur für SGB-XI-Pflegedienste
+      in ambulanter/stationärer Pflege, Tages- oder Kurzzeitpflege. Reine Intensivpflege, Hospiz, betreutes
+      Wohnen oder Pflege-WG §38a sind nicht im Geltungsbereich.
     review_in_monaten: 24
 - wenn:
     leistung:
@@ -116,6 +133,31 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne SGB-XI-Versorgungsvertrag entfällt die Bindung an § 113a SGB XI und damit die verbindliche Umsetzung
-      des DNQP-Expertenstandards. Reine Privatzahler-/SGB-V-Dienste sind nicht erfasst (good-practice-Empfehlung bleibt unbenommen).
+    begruendung: Ohne SGB-XI-Versorgungsvertrag entfällt die Bindung an § 113a SGB XI und damit die verbindliche
+      Umsetzung des DNQP-Expertenstandards. Reine Privatzahler-/SGB-V-Dienste sind nicht erfasst (good-practice-Empfehlung
+      bleibt unbenommen).
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: ''§ 113a SGB XI'' ist FALSCH — § 113a SGB XI ist seit 01.07.2023 weggefallen (aufgehoben
+    durch PUEG, Art. 1 G. v. 19.06.2023, BGBl. 2023 I Nr. 155). Verifiziert: gesetze-im-internet.de'
+  - 'quelle.link: von .../__113a.html (weggefallen) auf .../__11.html ändern, damit der Link die tragende
+    Norm zeigt.'
+  - 'quelle.fundstelle_in_quelle: ''§ 113a Abs. 1 SGB XI (Verbindlichkeit der Expertenstandards)'' ist
+    sachlich falsch — § 113a regelte nie unmittelbar die Verbindlichkeit DIESES Standards; der DNQP-Kontinen'
+  - 'quelle.gesetz / Standard-Auflage VERALTET: ''1. Aktualisierung 2014'' / Titel ''Förderung der Harnkontinenz''
+    überholt. Aktuell: DNQP ''Kontinenzförderung in der Pflege'', 2. Aktualisierung 2024 (veröffentl'
+  - 'titel-/tag-Anpassung: Titel ''Förderung der Harnkontinenz (DNQP) umsetzen'' -> ''Kontinenzförderung
+    (Harn- und Stuhlkontinenz) (DNQP) umsetzen''; tag ''kontinenz'' beibehalten, ggf. ''stuhlkontinenz''
+    ergänze'
+  - 'sanktion.rechtsgrundlage: Verweis auf § 113a entfernen; Kette an § 11 Abs. 1 SGB XI anknüpfen und
+    § 115 Abs. 2 (Maßnahmenbescheid) / § 115 Abs. 3 (Vergütungskürzung) präzisieren — verifiziert gegen
+    § '

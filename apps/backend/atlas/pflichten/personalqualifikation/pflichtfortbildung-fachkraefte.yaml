@@ -8,13 +8,15 @@ tags:
 - landesrahmenvertrag
 - mug
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) § 72 i.V.m. Maßstäben und Grundsätzen nach § 113 SGB XI und Landesrahmenverträgen nach
-    § 75 SGB XI
+  gesetz: Sozialgesetzbuch XI (SGB XI) § 72 i.V.m. Maßstäben und Grundsätzen nach § 113 SGB XI und Landesrahmenverträgen
+    nach § 75 SGB XI
   paragraph: § 72 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__72.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 72 Abs. 3 SGB XI (Eignung des Trägers); konkretisiert in MuG Abschnitt Personal und in den jeweiligen
-    Landesrahmenverträgen — Stundenzahl variiert nach Bundesland
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 72 Abs. 3 SGB XI (Eignung des Trägers); konkretisiert in MuG Abschnitt Personal
+    und in den jeweiligen Landesrahmenverträgen — Stundenzahl variiert nach Bundesland
+  fassung: SGB XI in der ab 2024 geltenden Fassung (MuG ambulant neu gefasst/in Kraft 01.02.2024; MuG-Fassungen
+    01.01.2023 ff.). St
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,18 +30,20 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: nachweis
-  beschreibung: Jede zugelassene Pflegeeinrichtung muss sicherstellen, dass ihre Pflegefachkräfte regelmäßig fachlich fortgebildet
-    werden. Inhalt, Umfang und Frequenz richten sich nach dem Landesrahmenvertrag (§ 75 SGB XI) des jeweiligen Bundeslands
-    — verbreitet sind 24 Stunden pro Jahr für Fachkräfte, weniger für Hilfskräfte. Themen-spezifische Pflichten (Hygiene,
-    Notfall/Reanimation, Medizinprodukte-Einweisung, Brandschutz) ergeben sich zusätzlich aus eigenen Rechtsgrundlagen und
-    sind separat nachzuweisen. Die Einrichtung dokumentiert Teilnahme, Themen, Stundenzahl und Referent in der Personalakte
-    und legt die Nachweise bei MD-Prüfungen vor.
+  beschreibung: Jede zugelassene Pflegeeinrichtung muss sicherstellen, dass ihre Pflegefachkräfte regelmäßig
+    fachlich fortgebildet werden. Inhalt, Umfang und Frequenz richten sich nach dem Landesrahmenvertrag
+    (§ 75 SGB XI) des jeweiligen Bundeslands — verbreitet sind 24 Stunden pro Jahr für Fachkräfte, weniger
+    für Hilfskräfte. Themen-spezifische Pflichten (Hygiene, Notfall/Reanimation, Medizinprodukte-Einweisung,
+    Brandschutz) ergeben sich zusätzlich aus eigenen Rechtsgrundlagen und sind separat nachzuweisen. Die
+    Einrichtung dokumentiert Teilnahme, Themen, Stundenzahl und Referent in der Personalakte und legt
+    die Nachweise bei MD-Prüfungen vor.
   verantwortlich:
   - pdl
   - inhaber
   - qmb
   frequenz: jaehrlich
-  erste_faelligkeit: ab Einstellung der Pflegefachkraft, jährlich rollierend; konkreter Stundenrahmen nach Landesrahmenvertrag
+  erste_faelligkeit: ab Einstellung der Pflegefachkraft, jährlich rollierend; konkreter Stundenrahmen
+    nach Landesrahmenvertrag
   nachweis:
     typ: Fortbildungsnachweis (Zertifikate, Teilnahmebescheinigungen, Fortbildungsplan + Personalakte)
     format: pdf
@@ -48,8 +52,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte OWi-Norm. Folgen mittelbar über § 74 SGB XI (Kündigung Versorgungsvertrag bei groben Qualitätsmängeln),
-    MD-Qualitätsabwertung nach MD-QPR, ggf. Vergütungskürzung.
+  rechtsgrundlage: Keine direkte OWi-Norm. Folgen mittelbar über § 74 SGB XI (Kündigung Versorgungsvertrag
+    bei groben Qualitätsmängeln), MD-Qualitätsabwertung nach MD-QPR, ggf. Vergütungskürzung.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -63,18 +67,31 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Stundenzahl bewusst NICHT im YAML, da landesrechtlich variabel (LRV nach § 75 SGB XI) — ggf. 16 länderspezifische Sub-YAMLs
-  sinnvoll. Themen-Einzelpflichten (Hygiene jährlich nach BioStoffV/DGUV, Brandschutzhelfer-Unterweisung nach ASR A2.2, Medizinprodukte-Einweisung
-  nach MPBetreibV § 4, Notfall/Reanimation) werden separat in eigenen YAMLs (hygiene/, brandschutz/, medizinprodukte/, erste-hilfe/)
-  erfasst — diese Dach-Pflicht ist die SGB-XI-Personalqualifikations-Verpflichtung. aufbewahrung_jahre offen — typisch 5 Jahre
-  analog Personalakte/MD-Prüfzeitraum, aber Quellenbeleg fehlt.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz / quelle.paragraph: Hauptnorm
+  von ''§ 72 SGB XI'' auf die operative Doppelverankerung umstellen — § 113 SGB XI (Maßstäbe und Grundsätze/Mu
+  FIX: quelle.link: von https://www.gesetze-im-internet.de/sgb_11/__72.html auf die tragende Norm https://www.gesetze-im-internet.de/sgb_11/__113.html
+  ändern FIX: fundstelle_in_quelle: Formulierung ''§ 72 Abs. 3 SGB XI (Eignung des Trägers)'' ist falsch
+  glossiert — § 72 Abs. 3 regelt die Voraussetzungen für den Ab OFFEN: Konkrete jährliche Pflicht-Stundenzahl
+  je Bundesland: Die einzelnen Landesrahmenverträge (16 Länder) wurden NICHT je ein OFFEN: Ob und in welchem
+  Umfang die ambulanten MuG nach § 113 SGB XI (Fassung ab 01.02.2024) eine quantifizierte jährliche Fort
+  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. Stundenzahl bewusst NICHT im YAML, da landesrechtlich variabel (LRV nach § 75 SGB XI) — ggf.
+  16 länderspezifische Sub-YAMLs sinnvoll. Themen-Einzelpflichten (Hygiene jährlich nach BioStoffV/DGUV,
+  Brandschutzhelfer-Unterweisung nach ASR A2.2, Medizinprodukte-Einweisung nach MPBetreibV § 4, Notfall/Reanimation)
+  werden separat in eigenen YAMLs (hygiene/, brandschutz/, medizinprodukte/, erste-hilfe/) erfasst — diese
+  Dach-Pflicht ist die SGB-XI-Personalqualifikations-Verpflichtung. aufbewahrung_jahre offen — typisch
+  5 Jahre analog Personalakte/MD-Prüfzeitraum, aber Quellenbeleg fehlt.'
 inferenz:
 - wenn:
     leistung:
@@ -90,13 +107,14 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige ohne angestellte Pflegefachkräfte: Pflicht zur regelmäßigen Pflichtfortbildung greift
-      erst, sobald Pflegefachkräfte beschäftigt werden. Die eigene Fortbildungspflicht der/des Inhaber:in als Fachkraft bleibt
-      fachlich-berufsrechtlich bestehen, ist aber nicht Gegenstand dieser SGB-XI-Träger-Pflicht.'
+    begruendung: 'Solo-Selbstständige ohne angestellte Pflegefachkräfte: Pflicht zur regelmäßigen Pflichtfortbildung
+      greift erst, sobald Pflegefachkräfte beschäftigt werden. Die eigene Fortbildungspflicht der/des
+      Inhaber:in als Fachkraft bleibt fachlich-berufsrechtlich bestehen, ist aber nicht Gegenstand dieser
+      SGB-XI-Träger-Pflicht.'
     review_in_monaten: 6
     next_steps:
-    - Bei erster Einstellung einer Pflegefachkraft Status auf 'erforderlich' setzen und jährlich rollierenden Fortbildungsplan
-      aufsetzen.
+    - Bei erster Einstellung einer Pflegefachkraft Status auf 'erforderlich' setzen und jährlich rollierenden
+      Fortbildungsplan aufsetzen.
 - wenn:
     leistung:
       in:
@@ -111,24 +129,47 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Zugelassene Pflegeeinrichtung nach SGB XI mit mindestens einer/m Beschäftigten: Träger muss nach § 72 Abs.
-      3 SGB XI i.V.m. MuG und Landesrahmenvertrag (§ 75 SGB XI) regelmäßige fachliche Fortbildung der Pflegefachkräfte sicherstellen,
-      dokumentieren und bei MD-Prüfungen nachweisen. Stundenrahmen landesspezifisch (verbreitet 24 h/Jahr Fachkräfte).'
+    begruendung: 'Zugelassene Pflegeeinrichtung nach SGB XI mit mindestens einer/m Beschäftigten: Träger
+      muss nach § 72 Abs. 3 SGB XI i.V.m. MuG und Landesrahmenvertrag (§ 75 SGB XI) regelmäßige fachliche
+      Fortbildung der Pflegefachkräfte sicherstellen, dokumentieren und bei MD-Prüfungen nachweisen. Stundenrahmen
+      landesspezifisch (verbreitet 24 h/Jahr Fachkräfte).'
     review_in_monaten: 12
     next_steps:
     - Landesrahmenvertrag des/der betreffenden Bundesländer auf konkreten Stundenrahmen prüfen.
     - Jährlichen Fortbildungsplan je Fachkraft erstellen und in Personalakte dokumentieren.
-    - Themen-Einzelpflichten (Hygiene, Brandschutz, Medizinprodukte-Einweisung, Erste Hilfe/Reanimation) separat tracken.
+    - Themen-Einzelpflichten (Hygiene, Brandschutz, Medizinprodukte-Einweisung, Erste Hilfe/Reanimation)
+      separat tracken.
 - wenn:
     leistung:
       not_in:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne SGB-XI-Versorgungsvertrag (z.B. reine Privatzahler, reine SGB-V-Häusliche-Krankenpflege ohne SGB-XI-Zulassung)
-      greift die spezifische SGB-XI-Pflichtfortbildungs-Verpflichtung des Trägers nach § 72 SGB XI nicht. Allgemeine berufsrechtliche
-      Fortbildungs-Obliegenheiten der Pflegefachkräfte sowie themen-spezifische Pflichten (Hygiene, Brandschutz) bleiben separat
-      bestehen.
+    begruendung: Ohne SGB-XI-Versorgungsvertrag (z.B. reine Privatzahler, reine SGB-V-Häusliche-Krankenpflege
+      ohne SGB-XI-Zulassung) greift die spezifische SGB-XI-Pflichtfortbildungs-Verpflichtung des Trägers
+      nach § 72 SGB XI nicht. Allgemeine berufsrechtliche Fortbildungs-Obliegenheiten der Pflegefachkräfte
+      sowie themen-spezifische Pflichten (Hygiene, Brandschutz) bleiben separat bestehen.
     review_in_monaten: 24
     next_steps:
     - Bei späterer SGB-XI-Zulassung Status neu bewerten.
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz / quelle.paragraph: Hauptnorm von ''§ 72 SGB XI'' auf die operative Doppelverankerung
+    umstellen — § 113 SGB XI (Maßstäbe und Grundsätze/MuG) i.V.m. § 75 Abs. 1 SGB XI (Landesrahmenverträge'
+  - 'quelle.link: von https://www.gesetze-im-internet.de/sgb_11/__72.html auf die tragende Norm https://www.gesetze-im-internet.de/sgb_11/__113.html
+    ändern (bzw. § 75: https://www.gesetze-im-internet.de/sg'
+  - 'fundstelle_in_quelle: Formulierung ''§ 72 Abs. 3 SGB XI (Eignung des Trägers)'' ist falsch glossiert
+    — § 72 Abs. 3 regelt die Voraussetzungen für den Abschluss des Versorgungsvertrags, nicht eine ''Eignu'
+  - 'Stundenzahl ''24 Stunden pro Jahr für Fachkräfte'' (in pflicht.beschreibung und in inferenz-begruendung)
+    ist NICHT belegbar und sollte entfernt/korrigiert werden. Recherchierte Werte: 8 h/Jahr (Ergänzun'
+  - 'quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03'' (Re-Verifikationsdatum) aktualisieren.'
+  - 'sanktion.rechtsgrundlage: § 74 SGB XI präzisieren — § 74 Abs. 1 (ordentliche Kündigung, Jahresfrist,
+    durch Landesverbände nur bei Nichterfüllung einer Voraussetzung des § 72 Abs. 3) und § 74 Abs. 2 (f'

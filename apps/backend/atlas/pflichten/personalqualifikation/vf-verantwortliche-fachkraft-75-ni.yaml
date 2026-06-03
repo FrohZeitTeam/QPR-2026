@@ -1,0 +1,93 @@
+id: vf-verantwortliche-fachkraft-75-ni
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Niedersachsen
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: 'Rahmenvertrag gemäß § 75 Abs. 1 SGB XI zur ambulanten pflegerischen Versorgung in Niedersachsen
+    (Stand 01.09.2015). Wichtig: Der Landesrahmenvertrag selbst enthält die konkreten VF-Qualifikationskriterien
+    NICHT, sondern verweist sie ausdrücklich (§ 7, § 8, § 19) auf die bundesweiten "Maßstäbe und Grundsätze
+    (MuG) nach § 113 SGB XI in der ambulanten Pflege", dort Abschnitt zur Eignung der verantwortlichen
+    Pflegefachkraft. Die operativen Kriterien stammen daher aus der MuG ambulant (vom 27.05.2011, zuletzt
+    geändert 24.10.2023), Nr. 2.3.'
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: 'https://www.biva.de/dokumente/gesetze/Landesrahmenvertrag_AP_NI.pdf | MuG ambulant (Vereinbarungstext
+    24.10.2023): https://www.gkv-spitzenverband.de/media/dokumente/pflegeversicherung/richtlinien__vereinbarungen__formulare/richtlinien_und_grundsaetze_zur_qualitaetssicherung/20231024_MuG-ambulante-Pflege_Vereinbarungstext.pdf'
+  abgerufen: '2026-06-03'
+  fassung: 'Landesrahmenvertrag NI ambulant: Stand 01.09.2015 (Erstellung), zuletzt geändert 15.02.2016.
+    Maßgebliche VF-Kriterien au'
+  fundstelle_in_quelle: 'Landesrahmenvertrag NI ambulant: § 7 (Organisatorische Voraussetzungen — Mindestpersonal
+    3 VZK mit Qualifikation entspr. Abschnitt 3.1.6 der MuG; Führungszeugnis für die verantwortliche Pflegefachkraf'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - NI
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Niedersachsen nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja. Wortlaut MuG 2.3.2.5: ''Die
+    verantwortliche Pflegefachkraft muss in dieser Funktion in einem sozialversicherungspflichtigen Beschäftigungsverhältnis
+    tätig sein.'' | Mindestumfang: Keine ausdrückliche Mindest-Wochenstundenzahl/Vollzeitpflicht für die
+    VF im Landesrahmenvertrag NI oder in der MuG ambulant geregelt. Indirekt: § 7 LRV NI fordert ein Mindestpersonal
+    von rechnerisch drei Vollzeitkräften (Einrichtungsebene, nicht VF-spezifisch). MuG 2.3.1 verlangt
+    ''ständige Verantwortung'' einer ausgebildeten Pflegefachkraft. | Stellensplitting: Im Landesrahmenvertrag
+    NI und in der MuG ambulant nicht ausdrücklich als zulässiges ''Stellensplitting'' mit Quote geregelt.
+    MuG 2.3.1 fordert ''ständige Verantwortung einer ausgebildeten Pflegefachkraft'' (Singular). Geregelt
+    ist nur der Verbundfall: Bei einer Verbundeinrichtung mit Gesamtversorgungsvertrag nach § 72 Abs.
+    2 SGB XI kann EINE VF für mehrere/alle Verbund-Pflegeeinrichtungen verantwortlich sein, wenn vertraglich
+    vereinbart und die qualitätsgesicherte Leistungserbringung nicht beeinträchtigt wird (MuG 2.3.1).
+    Eine prozentuale Aufteilung der VF-Funktion auf mehrere Personen ist nicht beziffert. | Inhaber als
+    VF: Ja. MuG 2.3.2.5 Satz 2: Das SV-pflichtige Beschäftigungsverhältnis gilt auch als erfüllt, wenn
+    die VF Eigentümer:in bzw. Gesellschafter:in des ambulanten Pflegedienstes i'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Niedersachsen
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'Methodische Ungenauigkeit (nicht inhaltlich): Die open_question behauptet, die LRV-NI-Fassung sei
+    ''offenbar ein Scan (kein Volltext extrahierbar)''. Das ist falsch — die BIVA-PDF (Landesrahmenvertrag_AP_NI.pdf,
+    69 Seiten) ist vollständig als Text extrahierbar (99.811 Zeichen, lokal via pypdf verifiziert). Der
+    WebFetch-Reader scheiterte nur an der Kompression; der Inhalt ist textlich gegengeprüft worden.'
+  - 'Datum-Praezisierung: Die zum 01.07.2026 in Kraft tretende novellierte MuG ambulant wurde laut Geschaeftsstelle
+    Qualitaetsausschuss Pflege am 28.04.2025 beschlossen (nicht im Text genannt). Die research nennt nur
+    das Inkrafttreten 01.07.2026 — korrekt, aber das Beschlussdatum fehlt.'
+  - 'Klarstellung zur Fundstelle §7: Der im LRV NI §7 statisch zitierte ''Abschnitt 3.1.6 der MuG'' bezieht
+    sich auf die ALLGEMEINE Personalqualifikation (heute MuG 2.4.1), nicht auf die VF-spezifischen Kriterien.
+    Die research-Fundstelle setzt §7 korrekt in Bezug zum Mindestpersonal, aber die operativen VF-Kriterien
+    stammen ausschliesslich aus MuG 2.3.x — die research stellt das im open_question richtig dar (veraltete
+    Abschnittsnummerierung im LRV).'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Der Landesrahmenvertrag
+  NI ambulant (Stand 01.09.2015) verweist auf ''Abschnitt 3.1.6'' einer ÄLTEREN MuG-Fassung; die hier
+  zitierten konkreten Kriterien stammen aus der aktuell verbindlichen MuG ambula | OFFEN: Zum 01.07.2026
+  tritt eine novellierte MuG ambulant in Kraft (zeitgleich QPR Teil 1b / dieses Projekt); finaler Wortlaut
+  war zum Abrufzeitpunkt noch nicht im Bundesanzeiger veröffentlicht (geplant Juni | OFFEN: Ob Niedersachsen
+  über den Rahmenvertrag hinaus ergänzende landesrechtliche VF-Anforderungen (z.B. im NPflegeG / Heimrecht)
+  für ambulante Dienste vorsieht, wurde nicht abschließend geprüft — für die MD'

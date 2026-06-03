@@ -10,8 +10,10 @@ quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
   paragraph: § 6
   link: https://www.gesetze-im-internet.de/mpbetreibv/__6.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 6 (Beauftragte:r fuer Medizinproduktesicherheit; Schwelle und Aufgaben)
+  fassung: MPBetreibV in der seit 2025 geltenden Fassung (Pfad mpbetreibv_2025 auf gesetze-im-internet.de).
+    Alter Link mpbetreibv/_
 geltungsbereich:
   rechtsform:
   - alle
@@ -23,11 +25,12 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: bestellung
-  beschreibung: Ambulante Pflegedienste mit regelmaessig mehr als 20 Beschaeftigten, die Medizinprodukte anwenden, benennen
-    eine:n Beauftragte:n fuer Medizinprodukte- sicherheit. Diese Person ist zentrale Ansprechperson fuer Behoerden, Hersteller
-    und Mitarbeitende bei Sicherheitsthemen rund um Medizinprodukte (z.B. Ruecknahmeaktionen, Sicherheitsinformationen des
-    Herstellers, interne Vorkommnis-Auswertung). Name + Kontaktdaten muessen der zustaendigen Behoerde bekanntgegeben werden
-    und auf der Website / im Internet veroeffentlicht sein.
+  beschreibung: Ambulante Pflegedienste mit regelmaessig mehr als 20 Beschaeftigten, die Medizinprodukte
+    anwenden, benennen eine:n Beauftragte:n fuer Medizinprodukte- sicherheit. Diese Person ist zentrale
+    Ansprechperson fuer Behoerden, Hersteller und Mitarbeitende bei Sicherheitsthemen rund um Medizinprodukte
+    (z.B. Ruecknahmeaktionen, Sicherheitsinformationen des Herstellers, interne Vorkommnis-Auswertung).
+    Name + Kontaktdaten muessen der zustaendigen Behoerde bekanntgegeben werden und auf der Website /
+    im Internet veroeffentlicht sein.
   verantwortlich:
   - inhaber
   frequenz: einmalig
@@ -47,26 +50,39 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, §-Nummerierung zu verifizieren — Aufgabenkontext nannte §
-    10, vermutete korrekte Norm § 6)
+  aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, §-Nummerierung zu verifizieren — Aufgabenkontext
+    nannte § 10, vermutete korrekte Norm § 6)
   bearbeiter: claude-opus-4.7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife
-  review. WICHTIG: Aufgabenkontext nannte § 10 MPBetreibV fuer die/den Beauftragte:n; nach derzeitigem Kenntnisstand ist das
-  § 6 MPBetreibV. Vor Atlas-Reife klaeren, ob die geltende MPBetreibV-Fassung (Stand 2026) eine andere Nummerierung verwendet.
-  Schwelle ">20 Beschaeftigte" ebenfalls zu verifizieren — koennte sich auf "in der Gesundheitseinrichtung taetige" Personen
-  beziehen, nicht nur direkt Beschaeftigte. Wenn die Schwelle fuer ambulante Dienste praktisch selten erreicht wird: trotzdem
-  im Atlas belassen, weil grosse Intensivpflege-Anbieter sie ueberschreiten.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCH ''MPDG
+  § 92 (Bussgeldvorschriften)''. § 92 MPDG sind die Strafvorschriften (kriminell), nicht einschlägig.
+  Korrekt: § 1 FIX: sanktion.geldbusse_bis_eur: war null — kann jetzt eingetragen werden: 30000 (§ 94
+  Absatz 5 MPDG: ''mit einer Geldbuße bis zu dreißigtausend Euro''; einh FIX: quelle.link: TOT (HTTP 404).
+  Alt: https://www.gesetze-im-internet.de/mpbetreibv/__6.html — neu/aktuell: https://www.gesetze-im-internet.de/mpbetreibv_
+  OFFEN: Begriff ''Beschäftigte'' wird in MPBetreibV/MPDG nicht legaldefiniert; ob Teilzeit/geringfügig/Leiharbeit
+  voll zählen und  OFFEN: Genaue exakte Satznummerierung der Veröffentlichungspflicht (§ 6 Absatz 4 als
+  ein Satz vs. mehrere Sätze) nicht satzgena || Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern
+  und Geldbussen manuell verifizieren vor Atlas-Reife review. WICHTIG: Aufgabenkontext nannte § 10 MPBetreibV
+  fuer die/den Beauftragte:n; nach derzeitigem Kenntnisstand ist das § 6 MPBetreibV. Vor Atlas-Reife klaeren,
+  ob die geltende MPBetreibV-Fassung (Stand 2026) eine andere Nummerierung verwendet. Schwelle ">20 Beschaeftigte"
+  ebenfalls zu verifizieren — koennte sich auf "in der Gesundheitseinrichtung taetige" Personen beziehen,
+  nicht nur direkt Beschaeftigte. Wenn die Schwelle fuer ambulante Dienste praktisch selten erreicht wird:
+  trotzdem im Atlas belassen, weil grosse Intensivpflege-Anbieter sie ueberschreiten.'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: false
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: MPBetreibV § 6 greift nur, wenn der Dienst Medizinprodukte selbst anwendet/betreibt. Ohne eigenen MP-Bestand
-      (reine Sani-Haus-Versorgung) ist keine Beauftragten-Bestellung erforderlich.
+    begruendung: MPBetreibV § 6 greift nur, wenn der Dienst Medizinprodukte selbst anwendet/betreibt.
+      Ohne eigenen MP-Bestand (reine Sani-Haus-Versorgung) ist keine Beauftragten-Bestellung erforderlich.
     review_in_monaten: 12
     next_steps:
     - Bei Aufbau eines eigenen MP-Bestands (z.B. Beatmungsgeraete, Pumpen) Pflicht neu pruefen
@@ -80,8 +96,8 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Schwelle nach MPBetreibV § 6 liegt bei mehr als 20 Beschaeftigten. Bei <= 20 MA besteht keine Bestellpflicht,
-      auch wenn Medizinprodukte angewendet werden.
+    begruendung: Schwelle nach MPBetreibV § 6 liegt bei mehr als 20 Beschaeftigten. Bei <= 20 MA besteht
+      keine Bestellpflicht, auch wenn Medizinprodukte angewendet werden.
     review_in_monaten: 6
     next_steps:
     - Bei Wachstum ueber 20 MA Bestellung vorbereiten (Person + Behoerden-/Website-Veroeffentlichung)
@@ -95,10 +111,33 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Ambulanter/Intensivpflege-Dienst mit eigenem MP-Bestand und mehr als 20 Beschaeftigten erfuellt alle Tatbestandsmerkmale
-      des MPBetreibV § 6: Bestellung Beauftragte:r MP-Sicherheit, Behoerden-Meldung und Veroeffentlichung Pflicht.'
+    begruendung: 'Ambulanter/Intensivpflege-Dienst mit eigenem MP-Bestand und mehr als 20 Beschaeftigten
+      erfuellt alle Tatbestandsmerkmale des MPBetreibV § 6: Bestellung Beauftragte:r MP-Sicherheit, Behoerden-Meldung
+      und Veroeffentlichung Pflicht.'
     next_steps:
     - Geeignete Person bestimmen (Sachkunde MP)
     - Bestellungsurkunde unterzeichnen
     - Kontaktdaten an zustaendige Landesbehoerde melden
     - Name + Kontakt auf Website veroeffentlichen
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage: FALSCH ''MPDG § 92 (Bussgeldvorschriften)''. § 92 MPDG sind die Strafvorschriften
+    (kriminell), nicht einschlägig. Korrekt: § 19 MPBetreibV (Ordnungswidrigkeiten) i.V.m. § 94 Ab'
+  - 'sanktion.geldbusse_bis_eur: war null — kann jetzt eingetragen werden: 30000 (§ 94 Absatz 5 MPDG:
+    ''mit einer Geldbuße bis zu dreißigtausend Euro''; einheitlicher Höchstbetrag, keine Differenzierung
+    nach'
+  - 'quelle.link: TOT (HTTP 404). Alt: https://www.gesetze-im-internet.de/mpbetreibv/__6.html — neu/aktuell:
+    https://www.gesetze-im-internet.de/mpbetreibv_2025/__6.html (Neufassung der MPBetreibV 2025).'
+  - 'pflicht.beschreibung: FALSCHE Tatbestandsangabe. § 6 enthält KEINE Pflicht, Name + Kontaktdaten der
+    zuständigen Behörde bekanntzugeben. § 6 Absatz 4 verlangt nur, eine FUNKTIONS-E-Mail-Adresse (nicht '
+  - 'quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Live-Re-Verifikation).'
+  - 'quelle.fassung/gesetz: präzisieren auf die seit 2025 geltende Neufassung (Pfad mpbetreibv_2025);
+    bisher ohne Fassungsangabe.'

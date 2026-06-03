@@ -1,0 +1,79 @@
+id: mdqpr-1b-sgb-xi-11-wertgrundlage-humane-aktivierende-pflege-selbstbes
+titel: 'Wertgrundlage: humane/aktivierende Pflege, Selbstbestimmung (gesetzliche Basis)'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: § 11 Abs. 1 SGB XI (Rechte und Pflichten der Pflegeeinrichtungen) i.V.m. § 2 Abs. 1 und Abs.
+    2 SGB XI (Selbstbestimmung)
+  paragraph: § 11 Abs. 1 Satz 1 u. Satz 4 SGB XI; § 2 Abs. 1, Abs. 2 Satz 2 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__11.html
+  abgerufen: '2026-06-03'
+  fassung: '§ 11 SGB XI: Fassung gültig ab 01.01.2026 (zuletzt geändert durch BEEP v. 22.12.2025, BGBl.
+    2025 I Nr. 371; eingefügt: P'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: '§ 11 Abs. 1 SGB XI (verifiziert am Volltext, Fassung ab 01.01.2026): Satz 1: ''Die Pflegeeinrichtungen
+    pflegen, versorgen und betreuen die Pflegebedürftigen, die ihre Leistungen in Anspruch nehmen, entsprechend
+    dem allgemein anerkannten Stand medizinisch-pflegerischer Erkenntnisse.'' (Sätze 2-3 = durch BEEP
+    eingefügte Pflegeprozessverantwortung von Pflegefachpersonen) Satz 4: ''Inhalt und Organisation der
+    Leistungen haben eine humane und aktivierende Pflege unter Achtung der Menschenwürde zu gewährleisten.''
+    § 2 Abs. 2 Satz 2 SGB XI (verifiziert): ''Ihren Wünschen zur Gestaltung der Hilfe soll, soweit sie
+    angemessen sind, im Rahmen des Leistungsrechts entsprochen werden.'' Diese Normen liefern die gesetzliche
+    Wert-Basis, an die die MuG-Pflicht zur Abstimmung mit (auf Wunsch) An-/Zugehörigen anknüpft. WICHTIG:
+    § 2 Abs. 2 SGB XI bezieht sich verifiziert auf die Wünsche der pflegebedürftigen Person selbst (nicht
+    der An-/Zugehörigen); An-/Zugehörige werden erst auf MuG-Ebene und nur ''auf Wunsch''/''gegebenenfalls''
+    adressiert (Selbstbestimmungsvorrang).'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.2
+  - qb1.2.1
+  - qb1.2.2
+  - qb1.2.3
+  - qb1.3.1
+  - qb1.3.2
+  - qb1.4.1
+  - qb1.4.3
+  - qb2.1.1
+  - qb2.1.2
+  - qb2.1.3
+  - qb2.2.2
+  - qb2.2.3
+  - qb3.1.2
+  - qb3.1.3
+  - qb3.2.2
+  - qb3.2.3
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 17 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb1.2.1, qb1.4.3, qb2.2.2, qb2.2.3,
+  qb3.2.3) | Erfüllung: Kein eigenes Prüfmerkmal — gesetzliche Auslegungs-/Wertgrundlage des Items.'

@@ -8,15 +8,15 @@ tags:
 - sis
 - erstbesuch
 - vorbehaltene-taetigkeiten
-readiness_qb_refs:
-- 4.1.3
 quelle:
   gesetz: Pflegeberufegesetz (PflBG)
   paragraph: § 4
   link: https://www.gesetze-im-internet.de/pflbg/__4.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 4 PflBG „Vorbehaltene Tätigkeiten" — Aufzählung Erhebung Pflegebedarf, Organisation/Gestaltung/Steuerung
     des Pflegeprozesses, Analyse und Evaluation
+  fassung: Aktuelle Fassung Stand 2026 (geändert durch das sog. BEEP-/Pflegekompetenzgesetz, "Gesetz zur
+    Befugniserweiterung und En
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,13 +29,15 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: verfahrensanweisung
-  beschreibung: Die Erhebung des Pflegebedarfs (insbesondere die Strukturierte Informationssammlung SIS und der Erstbesuch),
-    die Organisation, Gestaltung und Steuerung des Pflegeprozesses sowie die Analyse und Evaluation der Pflege dürfen ausschließlich
-    von Pflegefachpersonen mit gültiger Berufserlaubnis (Pflegefachfrau/Pflegefachmann, Gesundheits- und Krankenpflegerin/-pfleger,
-    Altenpflegerin/-pfleger nach altem Recht) durchgeführt werden. Pflegehilfskräfte und Personen mit Anerkennungsbescheid
-    bzw. Defizitbescheid (z. B. aus dem Ausland) dürfen diese Tätigkeiten nicht eigenverantwortlich, sondern nur unter Anleitung
-    und Verantwortung einer Pflegefachperson ausführen. Der Pflegedienst muss organisatorisch sicherstellen, dass bei jedem
-    Klienten Pflegeprozess, SIS und Evaluation namentlich einer Pflegefachperson zugeordnet sind.
+  beschreibung: Die Erhebung des Pflegebedarfs (insbesondere die Strukturierte Informationssammlung SIS
+    und der Erstbesuch), die Organisation, Gestaltung und Steuerung des Pflegeprozesses sowie die Analyse
+    und Evaluation der Pflege dürfen ausschließlich von Pflegefachpersonen mit gültiger Berufserlaubnis
+    (Pflegefachfrau/Pflegefachmann, Gesundheits- und Krankenpflegerin/-pfleger, Altenpflegerin/-pfleger
+    nach altem Recht) durchgeführt werden. Pflegehilfskräfte und Personen mit Anerkennungsbescheid bzw.
+    Defizitbescheid (z. B. aus dem Ausland) dürfen diese Tätigkeiten nicht eigenverantwortlich, sondern
+    nur unter Anleitung und Verantwortung einer Pflegefachperson ausführen. Der Pflegedienst muss organisatorisch
+    sicherstellen, dass bei jedem Klienten Pflegeprozess, SIS und Evaluation namentlich einer Pflegefachperson
+    zugeordnet sind.
   verantwortlich:
   - inhaber
   - pdl
@@ -68,16 +70,30 @@ historie:
   aenderung: initial erfasst (KI-Recherche memory-only, ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
-  review. Die Zuordnung „SIS und Erstbesuch = vorbehaltene Tätigkeit" ist herrschende Auslegung (MD-QPR, MuG ambulant nach
-  § 113 SGB XI, Strukturmodell), aber nicht wortlautlich in § 4 PflBG. Sanktionsfeld bewusst leer: § 4 PflBG hat keine eigene
-  Sanktionsnorm — § 58 PflBG sanktioniert Berufsbezeichnungsmissbrauch, nicht die Übertragung vorbehaltener Tätigkeiten. Faktische
-  Folgen ergeben sich aus Versorgungsvertragsrecht (SGB XI § 71/§ 74, Eignungs­anforderung an PDL und Personalstruktur) und
-  zivilrechtlicher Haftung der Geschäftsführung. Geldbuße bis €-Betrag bewusst null — keine Stufe-1-Quelle. Aufbewahrungsfrist
-  null, da keine quellen- belegte feste Frist; in der Praxis 5 Jahre über Pflegedokumentations- Pflichten abgedeckt, das ist
-  aber eine andere Pflicht. md_qpr_aspekt betrifft ohne konkrete QB-Codes (pattern `qb[1-9]…` würde Pseudo- Belege erzeugen);
-  nur `pruefteil` 1a (personenbezogene Versorgung) und 2 (Einrichtungsstruktur) gesetzt, weil dort Personalqualifikation geprüft
-  wird. Vor Atlas-Reife: konkrete QB-Codes aus MD-QPR-Katalog nachtragen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: TITEL/FUNDSTELLE: Amtliche Überschrift
+  von § 4 PflBG lautet ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung'' (seit BEEP-/Pflegekompetenzgesetz,
+  in  FIX: PARAGRAPH/PRÄZISION: quelle.paragraph nur ''§ 4'' ist zu grob. Korrekt: vorbehaltene Aufgaben
+  stehen in § 4 Abs. 2 Nr. 1–3 (1. Erhebung/Feststellung Pfl FIX: ARBEITGEBERPFLICHT: Die YAML-Kernaussage
+  ''Pflegedienst muss organisatorisch sicherstellen … Zuordnung zu Pflegefachperson'' ist jetzt WORTLAUTLICH
+  gede OFFEN: Inkrafttreten-Datum uneinheitlich in Sekundärquellen: buzer datiert die § 57-Fassung auf
+  16.12.2023 (PflStudStG), andere OFFEN: Genauer Verweistext in § 4 Abs. 2 auf § 5 Abs. 3 Nr. 1 Buchst.
+  a/b/d aus Sekundärquelle übernommen; Buchstaben-Zuordnung || Recherche ohne Live-Web-Tools — Quellen-Links,
+  §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife review. Die Zuordnung „SIS und Erstbesuch
+  = vorbehaltene Tätigkeit" ist herrschende Auslegung (MD-QPR, MuG ambulant nach § 113 SGB XI, Strukturmodell),
+  aber nicht wortlautlich in § 4 PflBG. Sanktionsfeld bewusst leer: § 4 PflBG hat keine eigene Sanktionsnorm
+  — § 58 PflBG sanktioniert Berufsbezeichnungsmissbrauch, nicht die Übertragung vorbehaltener Tätigkeiten.
+  Faktische Folgen ergeben sich aus Versorgungsvertragsrecht (SGB XI § 71/§ 74, Eignungs­anforderung an
+  PDL und Personalstruktur) und zivilrechtlicher Haftung der Geschäftsführung. Geldbuße bis €-Betrag bewusst
+  null — keine Stufe-1-Quelle. Aufbewahrungsfrist null, da keine quellen- belegte feste Frist; in der
+  Praxis 5 Jahre über Pflegedokumentations- Pflichten abgedeckt, das ist aber eine andere Pflicht. md_qpr_aspekt
+  betrifft ohne konkrete QB-Codes (pattern `qb[1-9]…` würde Pseudo- Belege erzeugen); nur `pruefteil`
+  1a (personenbezogene Versorgung) und 2 (Einrichtungsstruktur) gesetzt, weil dort Personalqualifikation
+  geprüft wird. Vor Atlas-Reife: konkrete QB-Codes aus MD-QPR-Katalog nachtragen.'
 inferenz:
 - wenn:
     branche:
@@ -90,13 +106,14 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: '§ 4 PflBG gilt für jeden ambulanten Pflegedienst mit SGB-XI- oder SGB-V-HKP-Versorgung: SIS, Erstbesuch,
-      Pflegeprozesssteuerung und Evaluation sind vorbehaltene Tätigkeiten und dürfen ausschließlich von examinierten Pflegefachpersonen
-      verantwortet werden. Organisatorische Zuordnung im Dienstplan/Skill-Mix ist verpflichtend.'
+    begruendung: '§ 4 PflBG gilt für jeden ambulanten Pflegedienst mit SGB-XI- oder SGB-V-HKP-Versorgung:
+      SIS, Erstbesuch, Pflegeprozesssteuerung und Evaluation sind vorbehaltene Tätigkeiten und dürfen
+      ausschließlich von examinierten Pflegefachpersonen verantwortet werden. Organisatorische Zuordnung
+      im Dienstplan/Skill-Mix ist verpflichtend.'
     next_steps:
     - Verfahrensanweisung 'Vorbehaltene Tätigkeiten / Pflegeprozess' erstellen und im QM-Handbuch hinterlegen
-    - Im Dienstplan/Tourenplan jedem Klienten eine namentlich benannte verantwortliche Pflegefachperson für SIS und Evaluation
-      zuordnen
+    - Im Dienstplan/Tourenplan jedem Klienten eine namentlich benannte verantwortliche Pflegefachperson
+      für SIS und Evaluation zuordnen
     - Berufsurkunden aller Mitarbeitenden prüfen und Skill-Mix-Liste (Fachkraft vs. Hilfskraft vs. Anerkennungsverfahren)
       führen
 - wenn:
@@ -111,10 +128,34 @@ inferenz:
     org.auslandskraefte: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Bei Beschäftigung von Pflegekräften im Anerkennungsverfahren (Defizit-/Anerkennungsbescheid) ist zusätzlich
-      schriftlich zu regeln, dass diese vorbehaltene Tätigkeiten nur unter Anleitung und Verantwortung einer Pflegefachperson
-      ausführen dürfen — sonst droht faktische Verletzung von § 4 PflBG mit versorgungsvertragsrechtlichen Folgen.
+    begruendung: Bei Beschäftigung von Pflegekräften im Anerkennungsverfahren (Defizit-/Anerkennungsbescheid)
+      ist zusätzlich schriftlich zu regeln, dass diese vorbehaltene Tätigkeiten nur unter Anleitung und
+      Verantwortung einer Pflegefachperson ausführen dürfen — sonst droht faktische Verletzung von § 4
+      PflBG mit versorgungsvertragsrechtlichen Folgen.
     next_steps:
     - Anleitungs- und Delegationskonzept für Anerkennungskandidat:innen schriftlich fixieren
     - Verantwortliche anleitende Pflegefachperson je Anerkennungskandidat:in benennen
     - Tätigkeitskatalog (was darf eigenverantwortlich / was nur unter Anleitung) je Kandidat:in dokumentieren
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'TITEL/FUNDSTELLE: Amtliche Überschrift von § 4 PflBG lautet ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung''
+    (seit BEEP-/Pflegekompetenzgesetz, in Kraft 1.1.2026), NICHT nur ''Vorbehaltene Tätigkeit'
+  - 'PARAGRAPH/PRÄZISION: quelle.paragraph nur ''§ 4'' ist zu grob. Korrekt: vorbehaltene Aufgaben stehen
+    in § 4 Abs. 2 Nr. 1–3 (1. Erhebung/Feststellung Pflegebedarf + Planung; 2. Organisation/Gestaltung/St'
+  - 'ARBEITGEBERPFLICHT: Die YAML-Kernaussage ''Pflegedienst muss organisatorisch sicherstellen … Zuordnung
+    zu Pflegefachperson'' ist jetzt WORTLAUTLICH gedeckt durch § 4 Abs. 3 PflBG (Arbeitgeber darf nicht'
+  - 'SANKTION FALSCH (gravierend): sanktion.ordnungswidrigkeit=false und recherche_notiz (''§ 4 PflBG
+    hat keine eigene Sanktionsnorm'') sind UNRICHTIG. § 57 PflBG (Bußgeldvorschriften) sanktioniert Verstoß
+    g'
+  - 'SANKTIONS-NOTIZ VERWECHSELT §§: recherche_notiz verwechselt § 57 (Bußgeld) mit § 58. § 58 PflBG regelt
+    Berufsbezeichnung/Erlaubnis, NICHT die Bußgeldfolge. Bußgeldnorm ist § 57 PflBG. Notiz entspreche'
+  - 'FASSUNG/AKTUALITÄT: YAML wurde 2026-05-31 ohne Live-Quelle erfasst und spiegelt die VOR-2026-Auslegung
+    wider. Die durch BEEP-/Pflegekompetenzgesetz neu strukturierte Fassung (Abs.-Gliederung + Abs. 3 '

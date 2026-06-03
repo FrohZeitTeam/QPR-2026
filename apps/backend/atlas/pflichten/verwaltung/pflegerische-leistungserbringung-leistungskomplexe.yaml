@@ -10,12 +10,16 @@ tags:
 - abrechnungsbetrug
 - landesrecht
 quelle:
-  gesetz: SGB XI § 89 (Grundsaetze der Verguetungsregelung) i.V.m. Landes-Rahmenvertraegen nach § 89 SGB XI (Anlage Leistungskomplex-Katalog)
+  gesetz: SGB XI § 89 (Grundsaetze der Verguetungsregelung) i.V.m. Landes-Rahmenvertraegen nach § 89 SGB
+    XI (Anlage Leistungskomplex-Katalog)
   paragraph: § 89
   link: https://www.gesetze-im-internet.de/sgb_11/__89.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: '§ 89 Abs. 1-3 SGB XI: Verguetung wird in Rahmenvertraegen zwischen Pflegekassen und Leistungserbringern
-    auf Landesebene vereinbart; Anlagen enthalten Leistungskomplex-Katalog mit Punktzahlen, Punktwert wird separat verhandelt.'
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: '§ 89 Abs. 1-3 SGB XI: Verguetung wird in Rahmenvertraegen zwischen Pflegekassen
+    und Leistungserbringern auf Landesebene vereinbart; Anlagen enthalten Leistungskomplex-Katalog mit
+    Punktzahlen, Punktwert wird separat verhandelt.'
+  fassung: 'SGB XI in der bei Abruf am 2026-06-03 geltenden Fassung (gesetze-im-internet.de, juris/BMJ);
+    § 263 StGB ebenso geltende '
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,20 +32,21 @@ geltungsbereich:
   - kurzzeitpflege-§42
 pflicht:
   art: dokumentation
-  beschreibung: Jede gegenueber der Pflegekasse abgerechnete Leistung muss vollstaendig nach dem im jeweiligen Landes-Rahmenvertrag
-    (§ 89 SGB XI) definierten Leistungskomplex (LK) tatsaechlich erbracht und einzelfallbezogen dokumentiert werden. Abgerechnet
-    wird nach Punktzahl x Landes-Punktwert. Wer einen LK abrechnet, ohne ihn (vollstaendig) erbracht zu haben — oder wer den
-    falschen LK ansetzt, weil er hoeher verguetet wird — begeht keine bloße Vertragsverletzung, sondern Abrechnungsbetrug
-    (§ 263 StGB) mit Freiheitsstrafe bis 5 Jahre, in besonders schweren Faellen bis 10 Jahre. Leistungsnachweise (vom Patienten/Angehoerigen
-    gegengezeichnete Leistungsdokumentation pro Einsatz) sind die forensische Pflichtdokumentation gegenueber Pflegekasse,
-    MD und Staatsanwaltschaft.
+  beschreibung: Jede gegenueber der Pflegekasse abgerechnete Leistung muss vollstaendig nach dem im jeweiligen
+    Landes-Rahmenvertrag (§ 89 SGB XI) definierten Leistungskomplex (LK) tatsaechlich erbracht und einzelfallbezogen
+    dokumentiert werden. Abgerechnet wird nach Punktzahl x Landes-Punktwert. Wer einen LK abrechnet, ohne
+    ihn (vollstaendig) erbracht zu haben — oder wer den falschen LK ansetzt, weil er hoeher verguetet
+    wird — begeht keine bloße Vertragsverletzung, sondern Abrechnungsbetrug (§ 263 StGB) mit Freiheitsstrafe
+    bis 5 Jahre, in besonders schweren Faellen bis 10 Jahre. Leistungsnachweise (vom Patienten/Angehoerigen
+    gegengezeichnete Leistungsdokumentation pro Einsatz) sind die forensische Pflichtdokumentation gegenueber
+    Pflegekasse, MD und Staatsanwaltschaft.
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: kontinuierlich
-  erste_faelligkeit: mit jedem einzelnen Einsatz / jeder einzelnen Abrechnung ab Aufnahme des Versorgungsvertrags nach § 72
-    SGB XI
+  erste_faelligkeit: mit jedem einzelnen Einsatz / jeder einzelnen Abrechnung ab Aufnahme des Versorgungsvertrags
+    nach § 72 SGB XI
   nachweis:
     typ: leistungsnachweis-einzelfallbezogen-mit-unterschrift-leistungsempfaenger
     format: papier
@@ -50,8 +55,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: 5
-  rechtsgrundlage: 'StGB § 263 Abs. 1 (Betrug, Grundtatbestand) — in besonders schweren Faellen § 263 Abs. 3 StGB bis 10 Jahre;
-    zusaetzlich vertraglich: Rueckforderung und Kuendigung Versorgungsvertrag nach § 72 / § 74 SGB XI'
+  rechtsgrundlage: 'StGB § 263 Abs. 1 (Betrug, Grundtatbestand) — in besonders schweren Faellen § 263
+    Abs. 3 StGB bis 10 Jahre; zusaetzlich vertraglich: Rueckforderung und Kuendigung Versorgungsvertrag
+    nach § 72 / § 74 SGB XI'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -63,24 +69,37 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Meta-Pflicht LK-Abrechnungstreue; Landes-spezifische Punktwerte/Kataloge bewusst nicht im YAML,
-    da landesabhaengig
+  aenderung: initial erfasst — Meta-Pflicht LK-Abrechnungstreue; Landes-spezifische Punktwerte/Kataloge
+    bewusst nicht im YAML, da landesabhaengig
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Wichtige Hinweise: (1) Leistungskomplex-Systematik ist NICHT bundeseinheitlich — sie ergibt sich aus Landes-Rahmenvertraegen
-  nach § 89 SGB XI. Einige Bundeslaender (u.a. BE, HH, teilweise NW) bieten Wahl zwischen LK-Systematik und Zeitverguetung
-  (Leistungsmodule/Minutenwerte). Pro Land ggf. eigene Pflicht-YAML mit Punktwert + Katalog-Version. (2) § 263 StGB ist KEINE
-  Ordnungswidrigkeit sondern Straftat — daher ordnungswidrigkeit=false und freiheitsstrafe_bis_jahre=5 (Grundtatbestand).
-  In besonders schweren Faellen (§ 263 Abs. 3) bis 10 Jahre — konservativ 5 angesetzt. (3) Aufbewahrungsfrist Leistungsnachweise:
-  bundeseinheitliche feste Jahres-Zahl nicht in § 89 oder § 104 SGB XI — Markt zitiert "mind. 5 Jahre" aus Rahmenvertraegen,
-  muss pro Land verifiziert werden, daher null. (4) MD-QPR-Aspekt bewusst weggelassen: MD-Pruefungen bewerten Pflege-Qualitaet,
-  Abrechnungspruefungen laufen ueber Pflegekassen-Pruefdienst nach § 79 SGB XI bzw. Staatsanwaltschaft. (5) Diese Pflicht
-  ist Doppel-Kategorie-Kandidat: "verwaltung" (Hauptverortung Inventar) + Querverweis "strafrechtsrisiko" via Tags — bei kuenftiger
-  Re-Kategorisierung pruefen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz / fundstelle_in_quelle:
+  Präzisieren. § 89 SGB XI (''Grundsätze für die Vergütungsregelung'') regelt die Vergütungsvereinbarung
+  je Pflegedi FIX: quelle.gesetz Klammertext ''Landes-Rahmenvertraegen nach § 89 SGB XI'' ist falsch —
+  die Landes-Rahmenverträge sind nach § 75 SGB XI (nicht § 89). § 89 = FIX: fundstelle_in_quelle: Formulierung
+  ''Verguetung wird in Rahmenvertraegen … auf Landesebene vereinbart'' korrigieren — nach § 89 Abs. 2
+  SGB XI wird die V OFFEN: Landesabhängigkeit: Konkreter Leistungskomplex-Katalog + aktueller Punktwert
+  pro Bundesland nicht im YAML (bewusst); für OFFEN: Aufbewahrungsfrist Leistungsnachweise: keine bundeseinheitliche
+  Norm; Praxis abrechnungsrelevante Unterlagen ~5 Jahre (v || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Wichtige Hinweise: (1) Leistungskomplex-Systematik
+  ist NICHT bundeseinheitlich — sie ergibt sich aus Landes-Rahmenvertraegen nach § 89 SGB XI. Einige Bundeslaender
+  (u.a. BE, HH, teilweise NW) bieten Wahl zwischen LK-Systematik und Zeitverguetung (Leistungsmodule/Minutenwerte).
+  Pro Land ggf. eigene Pflicht-YAML mit Punktwert + Katalog-Version. (2) § 263 StGB ist KEINE Ordnungswidrigkeit
+  sondern Straftat — daher ordnungswidrigkeit=false und freiheitsstrafe_bis_jahre=5 (Grundtatbestand).
+  In besonders schweren Faellen (§ 263 Abs. 3) bis 10 Jahre — konservativ 5 angesetzt. (3) Aufbewahrungsfrist
+  Leistungsnachweise: bundeseinheitliche feste Jahres-Zahl nicht in § 89 oder § 104 SGB XI — Markt zitiert
+  "mind. 5 Jahre" aus Rahmenvertraegen, muss pro Land verifiziert werden, daher null. (4) MD-QPR-Aspekt
+  bewusst weggelassen: MD-Pruefungen bewerten Pflege-Qualitaet, Abrechnungspruefungen laufen ueber Pflegekassen-Pruefdienst
+  nach § 79 SGB XI bzw. Staatsanwaltschaft. (5) Diese Pflicht ist Doppel-Kategorie-Kandidat: "verwaltung"
+  (Hauptverortung Inventar) + Querverweis "st'
 inferenz:
 - wenn:
     branche:
@@ -91,13 +110,16 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ambulante Pflegedienste mit SGB-XI-Versorgungsvertrag rechnen Pflegesachleistungen nach § 36 SGB XI zwingend
-      nach der Leistungskomplex-Systematik (oder alternativ Zeitverguetung) des jeweiligen Landes-Rahmenvertrags (§ 89 SGB
-      XI) ab. Korrekte LK-Zuordnung und Einzelleistungsnachweis sind Pflicht — Falschabrechnung erfuellt § 263 StGB (Abrechnungsbetrug).
+    begruendung: Ambulante Pflegedienste mit SGB-XI-Versorgungsvertrag rechnen Pflegesachleistungen nach
+      § 36 SGB XI zwingend nach der Leistungskomplex-Systematik (oder alternativ Zeitverguetung) des jeweiligen
+      Landes-Rahmenvertrags (§ 89 SGB XI) ab. Korrekte LK-Zuordnung und Einzelleistungsnachweis sind Pflicht
+      — Falschabrechnung erfuellt § 263 StGB (Abrechnungsbetrug).
     next_steps:
-    - Landes-Rahmenvertrag nach § 89 SGB XI fuer das eigene Bundesland beschaffen (Leistungskomplex-Katalog + aktueller Punktwert)
+    - Landes-Rahmenvertrag nach § 89 SGB XI fuer das eigene Bundesland beschaffen (Leistungskomplex-Katalog
+      + aktueller Punktwert)
     - Leistungsnachweis-Formular einfuehren (einzelfallbezogen, vom Leistungsempfaenger unterschrieben)
-    - Pflegesoftware so konfigurieren, dass nur tatsaechlich erbrachte LK abrechenbar sind (4-Augen-Prinzip / PDL-Freigabe)
+    - Pflegesoftware so konfigurieren, dass nur tatsaechlich erbrachte LK abrechenbar sind (4-Augen-Prinzip
+      / PDL-Freigabe)
     - Mitarbeiterschulung Abrechnungsbetrug + Konsequenzen (mind. jaehrlich)
     review_in_monaten: 12
 - wenn:
@@ -106,9 +128,9 @@ inferenz:
       - pflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Die Leistungskomplex-Systematik nach Landes-Rahmenvertrag § 89 SGB XI gilt nur fuer die ambulante Pflege
-      (Pflegesachleistungen § 36 SGB XI). Stationaere Einrichtungen, Tagespflege, Kurzzeitpflege und betreutes Wohnen rechnen
-      ueber andere Verguetungssysteme ab (Pflegesatz, Tagessatz, Verpflegungs-/Investitionskosten).
+    begruendung: Die Leistungskomplex-Systematik nach Landes-Rahmenvertrag § 89 SGB XI gilt nur fuer die
+      ambulante Pflege (Pflegesachleistungen § 36 SGB XI). Stationaere Einrichtungen, Tagespflege, Kurzzeitpflege
+      und betreutes Wohnen rechnen ueber andere Verguetungssysteme ab (Pflegesatz, Tagessatz, Verpflegungs-/Investitionskosten).
     review_in_monaten: 24
 - wenn:
     branche:
@@ -121,7 +143,31 @@ inferenz:
       - kurzzeitpflege-§42
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ambulanter Dienst ohne SGB-XI-Leistungen (z.B. nur SGB-V-haeusliche-Krankenpflege oder reine Privatzahler)
-      rechnet nicht ueber Pflegekassen-Punktwertsystem ab. SGB-V-HKP laeuft ueber Vertraege nach § 132a SGB V, Privatzahler
-      nach individueller Stundenverguetung — die LK-Pflicht nach Landes-Rahmenvertrag § 89 SGB XI greift nicht.
+    begruendung: Ambulanter Dienst ohne SGB-XI-Leistungen (z.B. nur SGB-V-haeusliche-Krankenpflege oder
+      reine Privatzahler) rechnet nicht ueber Pflegekassen-Punktwertsystem ab. SGB-V-HKP laeuft ueber
+      Vertraege nach § 132a SGB V, Privatzahler nach individueller Stundenverguetung — die LK-Pflicht
+      nach Landes-Rahmenvertrag § 89 SGB XI greift nicht.
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz / fundstelle_in_quelle: Präzisieren. § 89 SGB XI (''Grundsätze für die Vergütungsregelung'')
+    regelt die Vergütungsvereinbarung je Pflegedienst GESONDERT (§ 89 Abs. 2), NICHT ''auf Landesebe'
+  - quelle.gesetz Klammertext 'Landes-Rahmenvertraegen nach § 89 SGB XI' ist falsch — die Landes-Rahmenverträge
+    sind nach § 75 SGB XI (nicht § 89). § 89 = Vergütung; § 75 = Rahmenvertrag/Leistungsinhalte.
+  - 'fundstelle_in_quelle: Formulierung ''Verguetung wird in Rahmenvertraegen … auf Landesebene vereinbart''
+    korrigieren — nach § 89 Abs. 2 SGB XI wird die Vergütung für JEDEN Pflegedienst gesondert vereinba'
+  - 'sanktion.rechtsgrundlage: ''Kuendigung Versorgungsvertrag nach § 72 / § 74 SGB XI'' präzisieren —
+    Kündigung des Versorgungsvertrags ist § 74 SGB XI (''Kündigung von Versorgungsverträgen''). § 72 SGB
+    XI ('''
+  - 'Optional ergänzen: BGH-Rechtsprechung als Beleg für Abrechnungsbetrugs-Strafbarkeit bei nicht/falsch
+    erbrachten Leistungen (4 StR 21/14 v. 16.06.2014; 6 StR 239/24 v. 07.08.2025) — bestätigt die straf'
+  - 'recherche_notiz Pkt. 3: § 104 SGB XI ist ''Pflichten der Leistungserbringer'' und regelt Datenübermittlung
+    an Pflegekassen, nicht Aufbewahrungsfristen — Querverweis sachlich ok, aber die fehlende bundes'

@@ -1,0 +1,64 @@
+id: mdqpr-1b-biostoffv-19-konkretisierung-bereitstellung-von-haendedesinf
+titel: 'Konkretisierung: Bereitstellung von Haendedesinfektionsmittel, Schutzhandschuhen und Schutzkleidung
+  im Gesundheitsdienst'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: TRBA 250 — Technische Regel fuer Biologische Arbeitsstoffe 'Biologische Arbeitsstoffe im Gesundheitsdienst
+    und in der Wohlfahrtspflege' (BAuA/ABAS), konkretisiert BioStoffV/ArbSchG (Vermutungswirkung)
+  paragraph: TRBA 250, Schutzmaßnahmen-Abschnitt (u.a. Haendehygiene/Haendedesinfektion, Schutzhandschuhe,
+    Schutzkleidung/PSA). Vermutungswirkung untergesetzlicher TR ueber § 19 BioStoffV (Ausschuss fuer Biologische
+    Arbeitsstoffe / ermittelte Regeln und Erkenntnisse).
+  link: https://www.baua.de/DE/Angebote/Regelwerk/TRBA/pdf/TRBA-250.pdf?__blob=publicationFile
+  abgerufen: '2026-06-03'
+  fassung: TRBA 250, Ausgabe November 2025 (GMBl Nr. 34-37 vom 10.11.2025, geaendert GMBl Nr. 38 vom 14.11.2025),
+    ersetzt Fassung 2
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Der Arbeitgeber muss leicht erreichbare Haendedesinfektionsmittel-Spender, hautschonende
+    Reinigungs-/Hautschutz-/Hautpflegemittel, fluessigkeitsdichte Einmalhandschuhe (bei Kontakt mit Koerperfluessigkeiten)
+    sowie geeignete Schutzkleidung/PSA bereitstellen und festlegen, welche PSA bei welcher Taetigkeit
+    zu tragen ist. CURRENCY-UPDATE: Die TRBA 250 wurde im November 2025 VOLLSTAENDIG NEU GEFASST (Ausgabe
+    November 2025, GMBl Nr. 34-37 vom 10.11.2025, erstmalig geaendert GMBl Nr. 38 vom 14.11.2025); sie
+    ersetzt die Fassung 2018. Die PSA-Anforderungen sind nun staerker an Taetigkeit, Arbeitsbereich und
+    Expositionsrisiko gekoppelt (also nicht bloss ''Aenderung 2025 zur Arbeitskleidung'', sondern Neufassung).'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.3
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.3) | Erfüllung: Vorhandensein
+  und Erreichbarkeit von Haendedesinfektion (auch fuer mobile Einsaetze/Kitteltaschenflaschen), Handschuhen
+  in Groessen, Schutzkitteln; Hautschutzplan; Unterweisungsnachweise. Pruefen, ob die interne Doku bereits
+  auf die TRBA-250-Fassung November 2025 verweist.'

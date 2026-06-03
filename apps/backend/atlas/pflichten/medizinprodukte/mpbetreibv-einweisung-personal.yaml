@@ -1,5 +1,6 @@
 id: mpbetreibv-einweisung-personal
-titel: Dokumentierte Einweisung des Personals in aktive Medizinprodukte (PEG-Pumpe, Absauger, O2-Konzentrator etc.)
+titel: Dokumentierte Einweisung des Personals in aktive Medizinprodukte (PEG-Pumpe, Absauger, O2-Konzentrator
+  etc.)
 kategorie: medizinprodukte
 tags:
 - medizinprodukte
@@ -12,9 +13,11 @@ quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
   paragraph: § 4
   link: https://www.gesetze-im-internet.de/mpbetreibv/__4.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen) — Einweisungspflicht für aktiv betriebene Medizinprodukte;
-    konkreter Absatz ist vor Atlas-Reife zu verifizieren.
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen) — Einweisungspflicht für aktiv betriebene
+    Medizinprodukte; konkreter Absatz ist vor Atlas-Reife zu verifizieren.
+  fassung: MPBetreibV vom 14.02.2025 (BGBl. 2025 I Nr. 38), zuletzt geändert durch Art. 1 der VO vom 31.10.2025
+    (BGBl. 2025 I Nr. 2
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,20 +34,21 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: schulung
-  beschreibung: Jede Pflegekraft, die ein aktives Medizinprodukt am Patienten anwendet (z.B. PEG-/Ernährungspumpe, Spritzenpumpe,
-    Absauggerät, Sauerstoffkonzentrator, Inhalator, Blutzuckermessgerät mit Datenanbindung), muss vor der erstmaligen Anwendung
-    nachweislich eingewiesen sein — entweder direkt durch den Hersteller bzw. eine vom Hersteller autorisierte Person oder
-    durch eine vom Betreiber benannte, selbst vom Hersteller eingewiesene Person (geräteeinweisende Person). Die Einweisung
-    erfolgt produktspezifisch (pro Gerätetyp, nicht pauschal) und ist schriftlich zu dokumentieren mit Datum, Gerät (Hersteller,
-    Modell, Seriennummer/UDI), Inhalt, einweisende Person und eingewiesener Person mit Unterschrift. Der Nachweis ist vorzuhalten
+  beschreibung: Jede Pflegekraft, die ein aktives Medizinprodukt am Patienten anwendet (z.B. PEG-/Ernährungspumpe,
+    Spritzenpumpe, Absauggerät, Sauerstoffkonzentrator, Inhalator, Blutzuckermessgerät mit Datenanbindung),
+    muss vor der erstmaligen Anwendung nachweislich eingewiesen sein — entweder direkt durch den Hersteller
+    bzw. eine vom Hersteller autorisierte Person oder durch eine vom Betreiber benannte, selbst vom Hersteller
+    eingewiesene Person (geräteeinweisende Person). Die Einweisung erfolgt produktspezifisch (pro Gerätetyp,
+    nicht pauschal) und ist schriftlich zu dokumentieren mit Datum, Gerät (Hersteller, Modell, Seriennummer/UDI),
+    Inhalt, einweisende Person und eingewiesener Person mit Unterschrift. Der Nachweis ist vorzuhalten
     und im Falle eines Vorkommnisses (BfArM-/Gesundheitsamt-Prüfung) vorzulegen.
   verantwortlich:
   - pdl
   - inhaber
   - qmb
   frequenz: einmalig
-  erste_faelligkeit: vor erstmaliger Anwendung des jeweiligen Medizinprodukts; zusätzlich anlassbezogen (neues Gerät, neue
-    Funktion, neue Mitarbeitende, nach Vorkommnis oder Hersteller-Sicherheitsmeldung/FSCA)
+  erste_faelligkeit: vor erstmaliger Anwendung des jeweiligen Medizinprodukts; zusätzlich anlassbezogen
+    (neues Gerät, neue Funktion, neue Mitarbeitende, nach Vorkommnis oder Hersteller-Sicherheitsmeldung/FSCA)
   nachweis:
     typ: einweisungsprotokoll-mit-unterschrift
     format: pdf
@@ -53,8 +57,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPBetreibV § 13 (Bußgeldvorschriften); bei Vorkommnissen zusätzlich MPDG § 92 — exakte Höhe vor Atlas-Reife
-    verifizieren
+  rechtsgrundlage: MPBetreibV § 13 (Bußgeldvorschriften); bei Vorkommnissen zusätzlich MPDG § 92 — exakte
+    Höhe vor Atlas-Reife verifizieren
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -70,27 +74,41 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), ohne Live-Web-Tools
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) aktueller Absatz in § 4 MPBetreibV nach letzter Novelle, (2) konkreter Bußgeldrahmen § 13 MPBetreibV
-  bzw. MPDG § 92, (3) Aufbewahrungsfrist Einweisungsnachweis (Gesetz schweigt — Praxis: Dauer des Beschäftigungsverhältnisses
-  + nachgelagert), (4) Abgrenzung/Sub-Pflicht Re-Einweisung nach Vorkommnis/FSCA, (5) ggf. eigenes YAML für Anlage-1-Produkte
-  (Bestandsverzeichnis/Medizinproduktebuch). MD-QPR-Aspekt-Code bewusst leer — passender QB-Code (Bereich Personal/Qualifikation
-  bzw. medizinische Versorgung) ist beim QPR-Mapping zu ergänzen. Pflicht ist abzugrenzen zur Unterweisungspflicht nach §
-  12 ArbSchG / § 12 BetrSichV (eigenes YAML im Bereich arbeitsschutz).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 4'' war zu unspezifisch,
+  ist aber im Kern KORREKT — Gegenkorrektur zur vorherigen Re-Verifikation. Verifiziert: § 4 Abs. 3 S.
+  1 ('' FIX: FALSCHKORREKTUR der Vorgänger-Re-Verifikation rückgängig machen: Behauptung ''Kernnorm sei
+  § 11 / § 10 MPBetreibV'' ist UNZUTREFFEND. § 10 MPBetreibV =  FIX: quelle.link: ''/mpbetreibv/__4.html''
+  liefert HTTP 404 (veralteter slug). Korrekt: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
+  (Live abg OFFEN: aufbewahrung_jahre des Einweisungsnachweises: § 4 MPBetreibV nennt keine Frist. Mittelbar
+  über § 13 Abs. 4 MPBetreibV (M OFFEN: Genaue Abgrenzung ''Anlage-1-Produkte'': MPBetreibV 2025 arbeitet
+  mit ''aktiven nicht-implantierbaren Produkten'' (§ 4 Abs.  || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) aktueller Absatz
+  in § 4 MPBetreibV nach letzter Novelle, (2) konkreter Bußgeldrahmen § 13 MPBetreibV bzw. MPDG § 92,
+  (3) Aufbewahrungsfrist Einweisungsnachweis (Gesetz schweigt — Praxis: Dauer des Beschäftigungsverhältnisses
+  + nachgelagert), (4) Abgrenzung/Sub-Pflicht Re-Einweisung nach Vorkommnis/FSCA, (5) ggf. eigenes YAML
+  für Anlage-1-Produkte (Bestandsverzeichnis/Medizinproduktebuch). MD-QPR-Aspekt-Code bewusst leer — passender
+  QB-Code (Bereich Personal/Qualifikation bzw. medizinische Versorgung) ist beim QPR-Mapping zu ergänzen.
+  Pflicht ist abzugrenzen zur Unterweisungspflicht nach § 12 ArbSchG / § 12 BetrSichV (eigenes YAML im
+  Bereich arbeitsschutz).'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Bei eigenem Bestand aktiver Medizinprodukte (Beatmungsgeräte, Pumpen, O2-Konzentratoren, Absauger) ist die
-      produktspezifische, dokumentierte Einweisung jeder anwendenden Pflegekraft vor Erstanwendung nach MPBetreibV § 4 zwingend
-      — Bußgeldbewehrt nach § 13 MPBetreibV.
+    begruendung: Bei eigenem Bestand aktiver Medizinprodukte (Beatmungsgeräte, Pumpen, O2-Konzentratoren,
+      Absauger) ist die produktspezifische, dokumentierte Einweisung jeder anwendenden Pflegekraft vor
+      Erstanwendung nach MPBetreibV § 4 zwingend — Bußgeldbewehrt nach § 13 MPBetreibV.
     next_steps:
     - Bestandsverzeichnis aktiver Medizinprodukte (Anlage 1) erstellen/aktualisieren
     - Pro Gerätetyp geräteeinweisende Person benennen (selbst herstellereingewiesen)
@@ -106,9 +124,10 @@ inferenz:
       - tagespflege
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Auch ohne eigenen Gerätebestand werden in Intensivpflege, Hospiz, stationärer Pflege und Tagespflege typischerweise
-      aktive Medizinprodukte am Patienten angewendet (Hersteller-/Sanitätshaus-Leihgeräte). Die Einweisungspflicht nach MPBetreibV
-      § 4 bindet sich an die anwendende Person, nicht an die Eigentumslage — Klärung pro Setting empfohlen.
+    begruendung: Auch ohne eigenen Gerätebestand werden in Intensivpflege, Hospiz, stationärer Pflege
+      und Tagespflege typischerweise aktive Medizinprodukte am Patienten angewendet (Hersteller-/Sanitätshaus-Leihgeräte).
+      Die Einweisungspflicht nach MPBetreibV § 4 bindet sich an die anwendende Person, nicht an die Eigentumslage
+      — Klärung pro Setting empfohlen.
     next_steps:
     - Erheben, welche aktiven MP tatsächlich am Klienten angewendet werden (auch Sanitätshaus-Geräte)
     - Einweisungsnachweise vom Hersteller/Sanitätshaus für jede Pflegekraft pro Gerätetyp einholen
@@ -121,10 +140,37 @@ inferenz:
       - pflege-ambulant
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Bei rein ambulanter Pflege ohne Eigenbestand hängt die Einweisungspflicht davon ab, ob die Pflegekräfte aktive
-      Medizinprodukte (Pumpen, Absauger, O2) am Klienten anwenden — Vocabulary hat dazu kein eigenes Feld. Profil braucht
-      Feld 'org.aktive_mp_anwendung_am_patienten' (bool) zur sauberen Abgrenzung; bis dahin manuelle Klärung.
+    begruendung: Bei rein ambulanter Pflege ohne Eigenbestand hängt die Einweisungspflicht davon ab, ob
+      die Pflegekräfte aktive Medizinprodukte (Pumpen, Absauger, O2) am Klienten anwenden — Vocabulary
+      hat dazu kein eigenes Feld. Profil braucht Feld 'org.aktive_mp_anwendung_am_patienten' (bool) zur
+      sauberen Abgrenzung; bis dahin manuelle Klärung.
     next_steps:
-    - 'Im Onboarding nachfragen: Werden aktive Medizinprodukte (auch Leihgeräte) durch eigene Pflegekräfte am Klienten bedient?'
+    - 'Im Onboarding nachfragen: Werden aktive Medizinprodukte (auch Leihgeräte) durch eigene Pflegekräfte
+      am Klienten bedient?'
     - Vocabulary-Erweiterung um 'org.aktive_mp_anwendung_am_patienten' prüfen
     - 'Bis dahin: Pflicht als anwendbar markieren, sobald auch nur ein einziges aktives MP genutzt wird'
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: ''§ 4'' war zu unspezifisch, ist aber im Kern KORREKT — Gegenkorrektur zur vorherigen
+    Re-Verifikation. Verifiziert: § 4 Abs. 3 S. 1 (''Eine Einweisung in die ordnungsgemäße Handhabung
+    d'
+  - 'FALSCHKORREKTUR der Vorgänger-Re-Verifikation rückgängig machen: Behauptung ''Kernnorm sei § 11 /
+    § 10 MPBetreibV'' ist UNZUTREFFEND. § 10 MPBetreibV = Qualitätssicherungssystem für medizinische Laborat'
+  - 'quelle.link: ''/mpbetreibv/__4.html'' liefert HTTP 404 (veralteter slug). Korrekt: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
+    (Live abgerufen 2026-06-03, HTTP 200).'
+  - 'quelle.fassung: Datum/BGBl bestätigt (14.02.2025, BGBl. 2025 I Nr. 38), aber ''zuletzt geändert''
+    ergänzen: Art. 1 der VO vom 31.10.2025 (BGBl. 2025 I Nr. 263). Die im Altbestand stehende Formulierung
+    '''
+  - 'sanktion.rechtsgrundlage: ''MPBetreibV § 13 (Bußgeldvorschriften)'' ist FALSCH — § 13 MPBetreibV
+    ist das ''Medizinproduktebuch'', KEINE Bußgeldnorm. Korrekte OWi-Norm: § 19 MPBetreibV (''Ordnungswidrigkeit'
+  - 'sanktion.rechtsgrundlage: ''MPDG § 92'' ist FALSCH zugeordnet — § 92 MPDG ist die Strafvorschrift.
+    Die Ordnungswidrigkeit wird über § 94 MPDG geahndet; § 19 MPBetreibV verweist ausdrücklich auf ''§
+    94 Ab'

@@ -14,9 +14,11 @@ quelle:
   gesetz: Sozialgesetzbuch V (SGB V) i.V.m. SAPV-Richtlinie des G-BA
   paragraph: § 37b SGB V; § 132d SGB V; SAPV-RL G-BA
   link: https://www.gesetze-im-internet.de/sgb_5/__37b.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 37b Abs. 1 SGB V (Anspruch); § 132d SGB V (Versorgungsverträge); SAPV-RL G-BA §§ zur Strukturqualität
-    (genauer § noch zu verifizieren)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 37b Abs. 1 SGB V (Anspruch); § 132d SGB V (Versorgungsverträge); SAPV-RL G-BA
+    §§ zur Strukturqualität (genauer § noch zu verifizieren)
+  fassung: § 37b/§ 132d SGB V aktuell geltende Fassung; SAPV-RL G-BA i.d.F. vom 15.09.2022, in Kraft 24.11.2022
+    (Erstfassung 20.12.
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,31 +28,32 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: 'Wer SAPV (Spezialisierte Ambulante Palliativversorgung) als Leistung erbringen will, muss als Team strenge
-    Strukturqualitäts-Vorgaben erfüllen: (1) Alle einbezogenen Pflegekräfte und Ärzte benötigen eine spezielle Palliative-Care-Weiterbildung
-    (für Pflegekräfte üblicherweise das 160-Stunden-Curriculum, für Ärzte die Zusatzbezeichnung Palliativmedizin/Basiscurriculum).
-    (2) Das Team ist multiprofessionell aufgestellt — mindestens palliativmedizinisch qualifizierter Arzt + qualifizierte
-    Pflegefachkraft, plus Anbindung psychosozialer Begleitung. (3) Eine 24/7-Rufbereitschaft (rund um die Uhr, sieben Tage
-    die Woche) für betreute Patient:innen ist sicherzustellen. Diese Strukturqualität ist Bedingung für den Versorgungsvertrag
-    mit den Krankenkassen nach § 132d SGB V — ohne sie wird keine SAPV abgerechnet.'
+  beschreibung: 'Wer SAPV (Spezialisierte Ambulante Palliativversorgung) als Leistung erbringen will,
+    muss als Team strenge Strukturqualitäts-Vorgaben erfüllen: (1) Alle einbezogenen Pflegekräfte und
+    Ärzte benötigen eine spezielle Palliative-Care-Weiterbildung (für Pflegekräfte üblicherweise das 160-Stunden-Curriculum,
+    für Ärzte die Zusatzbezeichnung Palliativmedizin/Basiscurriculum). (2) Das Team ist multiprofessionell
+    aufgestellt — mindestens palliativmedizinisch qualifizierter Arzt + qualifizierte Pflegefachkraft,
+    plus Anbindung psychosozialer Begleitung. (3) Eine 24/7-Rufbereitschaft (rund um die Uhr, sieben Tage
+    die Woche) für betreute Patient:innen ist sicherzustellen. Diese Strukturqualität ist Bedingung für
+    den Versorgungsvertrag mit den Krankenkassen nach § 132d SGB V — ohne sie wird keine SAPV abgerechnet.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: kontinuierlich
-  erste_faelligkeit: vor Abschluss des Versorgungsvertrags nach § 132d SGB V (Strukturqualität muss bei Vertragsbeginn vollständig
-    nachgewiesen sein)
+  erste_faelligkeit: vor Abschluss des Versorgungsvertrags nach § 132d SGB V (Strukturqualität muss bei
+    Vertragsbeginn vollständig nachgewiesen sein)
   nachweis:
-    typ: Qualifikationsnachweise (Weiterbildungszertifikate Palliative Care 160h / Zusatzbezeichnung Palliativmedizin), Dienstplan
-      mit 24/7-Rufbereitschaft, Teamstruktur-Beschreibung im Versorgungsvertrag
+    typ: Qualifikationsnachweise (Weiterbildungszertifikate Palliative Care 160h / Zusatzbezeichnung Palliativmedizin),
+      Dienstplan mit 24/7-Rufbereitschaft, Teamstruktur-Beschreibung im Versorgungsvertrag
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 132d SGB V (Kündigung / Nichtabschluss des Versorgungsvertrags bei fehlender Strukturqualität); keine
-    OWiG-Sanktion belegt
+  rechtsgrundlage: § 132d SGB V (Kündigung / Nichtabschluss des Versorgungsvertrags bei fehlender Strukturqualität);
+    keine OWiG-Sanktion belegt
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -61,19 +64,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
   bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Konkret zu verifizieren: (1) exakter § der SAPV-RL G-BA für die 160h-Weiterbildung und 24/7-Anforderung, (2) Mindestteamgröße
-  existiert nicht bundeseinheitlich, sondern regional in den § 132d-Verträgen — ggf. zusätzliche länderspezifische YAMLs nötig.
-  Leistungs-Enum hat keinen SAPV-Wert; SAPV ist SGB V § 37b, nicht SGB XI. Sanktion ist vertragsrechtlich (Versorgungsvertrag),
-  nicht OWiG — daher geldbusse_bis_eur=null. Aufbewahrungsfrist der Qualifikationsnachweise nicht explizit in SAPV-RL; analog
-  Personalakte 10 Jahre wäre Default, hier vorsichtshalber null. Pflicht gilt für federführende SAPV-Teams; Kooperationspartner
-  (klassische ambulante Pflegedienste) sind im Konsiliarmodell ggf. anders eingebunden — siehe offene Fragen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: fundstelle_in_quelle: Die 160-Stunden-Palliative-Care-Weiterbildung
+  ist NICHT in der G-BA-SAPV-RL geregelt (dort § 6: nur ''curriculare Weiterbildung z FIX: quelle.gesetz/paragraph/link:
+  Bundesrahmenvertrag nach § 132d Abs. 1 S. 1 SGB V (26.10.2022) als eigene, primäre Strukturqualitäts-Quelle
+  aufnehmen; d FIX: G-BA-RL-Verweis-Absatz präzisieren: Ermächtigung zur SAPV-RL steht in § 37b Abs. 3
+  SGB V (i.V.m. § 92 Abs. 1 S. 2 Nr. 14), nicht pauschal; § 37b hat 4 OFFEN: SAPV-KJ (Kinder/Jugendliche):
+  eigener Bundesrahmenvertrag vom 26.10.2022 mit abweichenden personellen Anforderungen — fa OFFEN: Verhältnis
+  Bundesrahmenvertrag vs. regionale Versorgungsverträge (§ 132d Abs. 1 S. 6): Versorgungsverträge konkretisiere
+  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. Konkret zu verifizieren: (1) exakter § der SAPV-RL G-BA für die 160h-Weiterbildung und 24/7-Anforderung,
+  (2) Mindestteamgröße existiert nicht bundeseinheitlich, sondern regional in den § 132d-Verträgen — ggf.
+  zusätzliche länderspezifische YAMLs nötig. Leistungs-Enum hat keinen SAPV-Wert; SAPV ist SGB V § 37b,
+  nicht SGB XI. Sanktion ist vertragsrechtlich (Versorgungsvertrag), nicht OWiG — daher geldbusse_bis_eur=null.
+  Aufbewahrungsfrist der Qualifikationsnachweise nicht explizit in SAPV-RL; analog Personalakte 10 Jahre
+  wäre Default, hier vorsichtshalber null. Pflicht gilt für federführende SAPV-Teams; Kooperationspartner
+  (klassische ambulante Pflegedienste) sind im Konsiliarmodell ggf. anders eingebunden — siehe offene
+  Fragen.'
 inferenz:
 - wenn:
     branche:
@@ -84,12 +101,14 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständige ohne Beschäftigte können die SAPV-Strukturqualität (multiprofessionelles Team mit Arzt
-      + Pflegefachkraft + psychosozialer Begleitung, 24/7-Rufbereitschaft) nicht alleine erfüllen. SAPV setzt zwingend Teamstruktur
-      voraus. Pflicht wird erst relevant, wenn ein SAPV-Versorgungsvertrag nach §132d SGB V tatsächlich angestrebt wird.
+    begruendung: Solo-Selbstständige ohne Beschäftigte können die SAPV-Strukturqualität (multiprofessionelles
+      Team mit Arzt + Pflegefachkraft + psychosozialer Begleitung, 24/7-Rufbereitschaft) nicht alleine
+      erfüllen. SAPV setzt zwingend Teamstruktur voraus. Pflicht wird erst relevant, wenn ein SAPV-Versorgungsvertrag
+      nach §132d SGB V tatsächlich angestrebt wird.
     next_steps:
     - Klären, ob SAPV-Versorgungsvertrag perspektivisch geplant ist
-    - 'Falls ja: Aufbau eines multiprofessionellen Teams mit qualifiziertem Arzt + Palliative-Care-Fachkraft prüfen'
+    - 'Falls ja: Aufbau eines multiprofessionellen Teams mit qualifiziertem Arzt + Palliative-Care-Fachkraft
+      prüfen'
     review_in_monaten: 12
 - wenn:
     branche:
@@ -98,15 +117,16 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Branche ambulante Pflege bzw. Hospiz schließt SAPV als Leistungserbringung grundsätzlich ein. Ob der Dienst
-      SAPV tatsächlich erbringen will, ist aus Vocabulary nicht direkt ableitbar (Leistungs-Enum hat keinen SAPV-Wert, SAPV
-      läuft über §37b/§132d SGB V, nicht SGB XI). Strukturqualitäts-Nachweis (Palliative-Care-160h, multiprofessionelles Team,
-      24/7-Rufbereitschaft) ist nur erforderlich, wenn SAPV-Versorgungsvertrag angestrebt/abgeschlossen wird — daher 'vermutlich'
-      und User-Bestätigung nötig.
+    begruendung: Branche ambulante Pflege bzw. Hospiz schließt SAPV als Leistungserbringung grundsätzlich
+      ein. Ob der Dienst SAPV tatsächlich erbringen will, ist aus Vocabulary nicht direkt ableitbar (Leistungs-Enum
+      hat keinen SAPV-Wert, SAPV läuft über §37b/§132d SGB V, nicht SGB XI). Strukturqualitäts-Nachweis
+      (Palliative-Care-160h, multiprofessionelles Team, 24/7-Rufbereitschaft) ist nur erforderlich, wenn
+      SAPV-Versorgungsvertrag angestrebt/abgeschlossen wird — daher 'vermutlich' und User-Bestätigung
+      nötig.
     next_steps:
     - Bestätigen, ob SAPV als Leistung erbracht wird oder geplant ist
-    - 'Falls ja: Qualifikationsnachweise (Weiterbildungszertifikate Palliative Care 160h, Zusatzbezeichnung Palliativmedizin)
-      sammeln'
+    - 'Falls ja: Qualifikationsnachweise (Weiterbildungszertifikate Palliative Care 160h, Zusatzbezeichnung
+      Palliativmedizin) sammeln'
     - 24/7-Rufbereitschafts-Dienstplan dokumentieren
     - Teamstruktur-Beschreibung für Versorgungsvertrag §132d SGB V vorbereiten
     review_in_monaten: 6
@@ -117,6 +137,32 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: SAPV (Spezialisierte Ambulante Palliativversorgung) wird ausschließlich von ambulanten Pflegediensten und
-      Hospiz-Einrichtungen mit entsprechendem Versorgungsvertrag nach §132d SGB V erbracht. Bei reiner stationärer Pflege,
-      Tagespflege, Betreutem Wohnen etc. ohne ambulanten/hospizlichen SAPV-Auftrag entfällt die Strukturqualitäts-Anforderung.
+    begruendung: SAPV (Spezialisierte Ambulante Palliativversorgung) wird ausschließlich von ambulanten
+      Pflegediensten und Hospiz-Einrichtungen mit entsprechendem Versorgungsvertrag nach §132d SGB V erbracht.
+      Bei reiner stationärer Pflege, Tagespflege, Betreutem Wohnen etc. ohne ambulanten/hospizlichen SAPV-Auftrag
+      entfällt die Strukturqualitäts-Anforderung.
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'fundstelle_in_quelle: Die 160-Stunden-Palliative-Care-Weiterbildung ist NICHT in der G-BA-SAPV-RL
+    geregelt (dort § 6: nur ''curriculare Weiterbildung zu Palliative Care'' ohne Stundenzahl), sondern
+    im B'
+  - 'quelle.gesetz/paragraph/link: Bundesrahmenvertrag nach § 132d Abs. 1 S. 1 SGB V (26.10.2022) als
+    eigene, primäre Strukturqualitäts-Quelle aufnehmen; das vage ''SAPV-RL G-BA §§ zur Strukturqualität
+    (gen'
+  - 'G-BA-RL-Verweis-Absatz präzisieren: Ermächtigung zur SAPV-RL steht in § 37b Abs. 3 SGB V (i.V.m.
+    § 92 Abs. 1 S. 2 Nr. 14), nicht pauschal; § 37b hat 4 Absätze, Anspruch in Abs. 1 (korrekt).'
+  - 'Ärztliche Qualifikation: Begriff korrigieren auf ''anerkannte Zusatzweiterbildung Palliativmedizin''
+    (Rahmenvertrag § 7 Abs. 3 / SAPV-RL § 6) PLUS Erfahrung aus mind. 75 versorgten Palliativpatient:inne'
+  - 'Pflegerische Qualifikation präzisieren: 160 Zeitstunden theoretische Palliative-Care-Weiterbildung
+    (bzw. 160 UE/120 Zeitstunden + 40h Praktikum gem. Rahmenvertrag § 7 Abs. 5) PLUS 75-Patienten-Erfahru'
+  - 'recherche_notiz veraltet/falsch: Die Aussage ''Mindestteamgröße existiert nicht bundeseinheitlich,
+    sondern nur regional in § 132d-Verträgen'' ist seit 26.10.2022 überholt — der Bundesrahmenvertrag
+    § 3 A'

@@ -1,0 +1,134 @@
+id: mdqpr-qpr-qpr-richtlinie-teil-1a-pruefbogen-a-qualitaetsaspekt-2-6
+titel: QPR-Richtlinie Teil 1a (Prüfbogen A), Qualitätsaspekt 2.6 (Nahrungs-/Flüssigkeitsaufnahme), Leitfrage
+  3 — Hilfsmitteleinsatz
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: Qualitätsprüfungs-Richtlinien ambulante Pflege Teil 1a – Ambulante Pflegedienste (QPR ambulant),
+    Anlage 1 (Prüfbogen A zur Beurteilung der personenbezogenen Versorgung). Beschlossen vom MD Bund nach
+    §114a Abs.7 SGB XI.
+  paragraph: Teil 1a, Anlage 1 (Prüfbogen A), Qualitätsaspekt 2.6, Leitfrage 3 (S.80), Bewertung i.V.m.
+    Anlage 3 (A–D); Rechtsgrundlage §114a Abs.7 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__114a.html
+  abgerufen: '2026-06-02'
+  fassung: QPR ambulante Pflege Teil 1a, beschlossen vom MD Bund am 19.05.2025, genehmigt vom BMG am 07.08.2025,
+    in Kraft ab 01.07.
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Die MD-Prüfung bindet personenbezogen gegen Leitfrage 3. Wortlaut der Leitfragen-Liste
+    (S.80): ''Werden erforderliche Hilfsmittel zur Unterstützung der Nahrungs- und Flüssigkeitsaufnahme
+    fachgerecht eingesetzt?'' Die Erläuterung-Überschrift (ebenfalls S.80) lautet ohne ''fachgerecht'':
+    ''...eingesetzt?''; zu beurteilen ist laut Erläuterung, ob die versorgte Person – soweit erforderlich
+    – Unterstützung bei der SACHGERECHTEN NUTZUNG von Hilfsmitteln erhält. Erfasst werden Ess-/Trink-Hilfsmittel
+    UND Geräte/Material der künstlichen Ernährung (Magen-/PEG-/PEJ-Sonde, Applikation per Pumpe/Schwerkraft/Bolus,
+    s.c./i.v.-Infusion; Freitextfeld ''Hilfsmittel'', S.79). Bewertung A–D (S.81): C = z.B. Nahrungs-/Flüssigkeitsform
+    nicht auf Beeinträchtigung abgestimmt, keine Reaktion auf verändertes Ernährungsverhalten; D = z.B.
+    keine ausreichende Unterstützung, unbeantwortete Dehydratationszeichen. §114a Abs.7 S.1 (live bestätigt)
+    verpflichtet den MD Bund, im Benehmen mit dem GKV-SV/PKV-Prüfdienst Richtlinien über die Durchführung
+    der Prüfung zu beschließen; §114a Abs.7 S.2 verlangt, dabei die Maßstäbe und Grundsätze nach §113
+    zu berücksichtigen. §114a Abs.3 begrenzt zugleich Dokumentationsanforderungen auf die in den MuG nach
+    §113 Abs.1 festgelegten Anforderungen (statutarische Verweisung dort: ''§113 Absatz 1 Satz 2'' — siehe
+    Korrektur-/Hinweis unten).'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.1
+  - qb1.1.2
+  - qb1.1.3
+  - qb1.2.1
+  - qb1.2.2
+  - qb1.2.3
+  - qb1.2.4
+  - qb1.3.1
+  - qb1.3.2
+  - qb2.1.1
+  - qb2.1.3
+  - qb2.10.1
+  - qb2.10.2
+  - qb2.10.4
+  - qb2.10.5
+  - qb2.2.1
+  - qb2.2.2
+  - qb2.2.3
+  - qb2.3.1
+  - qb2.3.3
+  - qb2.4.3
+  - qb2.4.4
+  - qb2.5.1
+  - qb2.5.2
+  - qb2.5.3
+  - qb2.6.1
+  - qb2.6.3
+  - qb2.7.1
+  - qb2.7.2
+  - qb2.7.3
+  - qb2.8.2
+  - qb2.9.1
+  - qb2.9.2
+  - qb2.9.3
+  - qb2.9.4
+  - qb2.9.5
+  - qb3.2.6
+  - qb3.2.7
+  - qb3.3.1
+  - qb3.3.4
+  - qb3.3.5
+  - qb3.3.7
+  - qb4.1.1
+  - qb4.1.2
+  - qb4.1.3
+  - qb4.2.1
+  - qb4.2.2
+  - qb4.2.3
+  - qb5.1.1
+  - qb5.1.2
+  - qb5.1.4
+  - qb5.2.2
+  - qb5.2.3
+  - qb5.3.3
+  - qb5.3.4
+  - qb5.3.5
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 56 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
+    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
+    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend:  | FREIGABE: externer Rechtsreview
+  empfohlen (QB-Items: qb2.9.4, qb2.9.5, qb3.2.6, qb3.3.7, qb4.2.2, qb5.2.2, qb5.2.3, qb5.3.3) | OFFENE
+  PINPOINTS vor Freigabe prüfen (disputed QB-Items: qb3.2.6) | Erfüllung: Dienst muss dokumentieren UND
+  in Augenschein nachweisbar machen: (1) welche Ess-/Trink-Hilfsmittel bzw. Ernährungs-Equipment erforderlich/vorhanden
+  sind (Freitextfeld ''Hilfsmittel''); (2) dass die versorgte Person sachgerechte Unterstützung bei deren
+  Nutzung erhält; (3) bei künstlicher Ernährung: korrekte Applikationsart, Flussrate/kcal/ml laut ärztlicher
+  Anordnung, Zustand der Sonde/Eintrittsstell'

@@ -1,0 +1,96 @@
+id: mdqpr-1b-qpr-qpr-teil-1b-verortung-des-items-qb2-1-zusammenarbeit-mit
+titel: 'QPR Teil 1b — Verortung des Items: QB2.1 ''Zusammenarbeit mit An- und Zugehörigen'', Leitfrage
+  1 (NICHT bewerteter Beratungsaspekt)'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: QPR-Richtlinie ambulante Pflege Teil 1b – Ambulante Betreuungsdienste (MD Bund), Anlage 1 Prüfbogen
+    A, Qualitätsbereich 2 'Sonstige Qualitätsaspekte in der personenbezogenen Prüfung', Qualitätsaspekt
+    2.1 'Zusammenarbeit mit An- und Zugehörigen', Leitfrage 1 (S. 49-51); Prüfbogen B 2.1 (S. 70); Beurteilungsregel
+    S. 18
+  paragraph: Anlage 1 (Prüfbogen A), Qualitätsbereich 2, Qualitätsaspekt 2.1, Leitfrage 1 (S. 50/51);
+    Beurteilungsregel S. 18; Prüfbogen B 2.1 S. 70
+  link: https://md-bund.de/fileadmin/dokumente/Publikationen/SPV/PV_Qualitaetspruefung/QPR_Teil_1b_Ambulante_Betreuungsdienste_05_12_2025.pdf
+  abgerufen: '2026-06-03'
+  fassung: QPR ambulante Pflege Teil 1b – Ambulante Betreuungsdienste, Stand Dezember 2025; erlassen am
+    4. September 2025 (§ 53d Ab
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'VERIFIZIERT am Volltext (PDF, 100 S., Stand Dezember 2025). S. 49 Überschrift: ''2.1
+    Zusammenarbeit mit An- und Zugehörigen''. Qualitätsaussage (S. 49): ''Die Arbeit ambulanter Betreuungsdienste
+    ist mit den in die Versorgung involvierten An- und Zugehörigen der versorgten Person abgestimmt und
+    koordiniert.'' Leitfrage 1 verbatim (S. 50 u. S. 51): ''Wurden Gespräche mit den An- und Zugehörigen
+    über die Versorgungssituation geführt?'' Erläuterung zu Leitfrage 1 (S. 51): ''Zu erfassen ist, ob
+    Gespräche über die Versorgungssituation und die damit verbundenen Aufgaben sowie die gewünschte Unterstützung
+    geführt wurden.'' WICHTIG — Bewertungscharakter (S. 18, Beurteilungsregel zu QB 1-2): ''In den beiden
+    Qualitätsaspekten des Qualitätsbereiches 2 werden gegebenenfalls Auffälligkeiten aufgegriffen. Eine
+    gesonderte Informationserfassung, eine Qualitätsbewertung oder -beurteilung erfolgt nicht.'' Ebenfalls
+    S. 50 (verbatim korrigiert): ''Die Intention der Aufnahme dieses Qualitätsaspekts besteht nicht darin,
+    nach Defiziten in der Zusammenarbeit zu suchen und diese kritisch zu bewerten.'' Auf S. 18 ist demgegenüber
+    ausdrücklich nur QB 1 A-D-bewertet (''Für alle Qualitätsaspekte im Qualitätsbereich 1 ... können mehrere
+    Bewertungen vergeben werden (A bis D)''). = QB2.1.1 gibt KEINE A-D-Bewertung; Auffälligkeiten sind
+    Anlass zur Beratung im Abschlussgespräch. Abgrenzung: Der inhaltlich verwandte Beratungsaspekt im
+    Teil 1a (ambulante Pflegedienste) ist ebenfalls ein nicht bewerteter Aspekt ''Zusammenarbeit'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.1
+  - qb1.2.1
+  - qb1.2.3
+  - qb1.3.1
+  - qb1.3.2
+  - qb1.4.1
+  - qb1.4.2
+  - qb1.4.3
+  - qb2.1.1
+  - qb2.1.2
+  - qb2.1.3
+  - qb2.2.2
+  - qb2.2.3
+  - qb3.1.1
+  - qb3.2.2
+  - qb3.3.3
+  - qb5.2.4
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 17 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb5.2.4] CODE-MAPPING WIDERLEGT (vom Dossier korrekt erkannt): Der Aufgaben-Header nennt das Item
+    ''QB3.2.4 (QB3 — Hygiene/Einrichtungsebene)''. Primaerquelle QP'
+  - '[qb5.2.4] ATLAS-INTERNE BESTAETIGUNG der Korrektur: Bereits vorhandene YAML pflichten/md-qpr/mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh.'
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend:  | FREIGABE: externer Rechtsreview
+  empfohlen (QB-Items: qb1.2.1, qb1.4.3, qb2.2.2, qb2.2.3, qb5.2.4) | OFFENE PINPOINTS vor Freigabe prüfen
+  (disputed QB-Items: qb5.2.4) | Erfüllung: Nachweisbar durch Dokumentation/Auskunft, dass mit den in
+  die Versorgung einbezogenen An-/Zugehörigen Gespräche über die Versorgungssituation, die damit verbundenen
+  Aufgaben und die gewünschte Unterstützung geführt wurden (vgl. Leitfragen 2/3 S. 50/51: feste Vereinbarungen
+  zur gemeinsamen Gestaltung; Eingehen auf Wünsche der An-/Zugehörigen). Das Fachgespräch mit den Mitarbeitenden
+  ist gleichrangi'

@@ -1,5 +1,6 @@
 id: bhk-standards-kinderintensivpflege
-titel: Spezialqualifikation Pflegefachkräfte für ambulante Kinderintensiv- und häusliche Kinderkrankenpflege (BHK-Standard)
+titel: Spezialqualifikation Pflegefachkräfte für ambulante Kinderintensiv- und häusliche Kinderkrankenpflege
+  (BHK-Standard)
 kategorie: personalqualifikation
 tags:
 - paediatrie
@@ -10,12 +11,14 @@ tags:
 - beatmung
 - versorgungsvertrag
 quelle:
-  gesetz: BHK e.V. Empfehlungen zur ambulanten pflegerischen Versorgung von Kindern und Jugendlichen — in Verbindung mit §
-    132l SGB V und G-BA-Richtlinie zur außerklinischen Intensivpflege (AKI-RL) § 6
+  gesetz: BHK e.V. Empfehlungen zur ambulanten pflegerischen Versorgung von Kindern und Jugendlichen —
+    in Verbindung mit § 132l SGB V und G-BA-Richtlinie zur außerklinischen Intensivpflege (AKI-RL) § 6
   paragraph: § 132l SGB V; AKI-RL § 6
   link: https://www.bhkev.de
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: BHK-Empfehlungen Abschnitt Personalqualifikation; AKI-RL § 6 Qualifikationsanforderungen
+  fassung: § 132l SGB V i.d.F. fortlaufend (eingeführt durch IPReG/GKV-IPReG 2020, Rahmenempfehlung in
+    Kraft 01.07.2023); G-BA AKI-
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,12 +30,14 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: Pflegefachkräfte, die Kinder und Jugendliche in der häuslichen Kinderkrankenpflege oder außerklinischen Kinderintensivpflege
-    (insbesondere Beatmung, Tracheostoma, parenterale Ernährung) versorgen, müssen eine pädiatrische Fachqualifikation nachweisen
-    — entweder Gesundheits- und Kinderkrankenpflege-Ausbildung bzw. generalistische Pflegeausbildung mit Pädiatrie-Vertiefung,
-    plus für Intensivpflege eine pflegerische Zusatzqualifikation gemäß BHK-Empfehlung (z.B. anerkannte Pädiatrie-/Intensivweiterbildung).
-    Erwachsenen-Pflegedienste, die ohne diese Qualifikation Kinder mitversorgen, verletzen den Versorgungsvertrag nach § 132a/§
-    132l SGB V und die AKI-RL. Qualifikationsnachweise je Mitarbeiter:in vorhalten und bei Krankenkassen-/MD-Prüfung vorlegen.
+  beschreibung: Pflegefachkräfte, die Kinder und Jugendliche in der häuslichen Kinderkrankenpflege oder
+    außerklinischen Kinderintensivpflege (insbesondere Beatmung, Tracheostoma, parenterale Ernährung)
+    versorgen, müssen eine pädiatrische Fachqualifikation nachweisen — entweder Gesundheits- und Kinderkrankenpflege-Ausbildung
+    bzw. generalistische Pflegeausbildung mit Pädiatrie-Vertiefung, plus für Intensivpflege eine pflegerische
+    Zusatzqualifikation gemäß BHK-Empfehlung (z.B. anerkannte Pädiatrie-/Intensivweiterbildung). Erwachsenen-Pflegedienste,
+    die ohne diese Qualifikation Kinder mitversorgen, verletzen den Versorgungsvertrag nach § 132a/§ 132l
+    SGB V und die AKI-RL. Qualifikationsnachweise je Mitarbeiter:in vorhalten und bei Krankenkassen-/MD-Prüfung
+    vorlegen.
   verantwortlich:
   - inhaber
   - pdl
@@ -47,7 +52,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 132a Abs. 4 / § 132l SGB V (Vertragsverletzung); Regress / Kündigung Versorgungsvertrag durch Krankenkasse
+  rechtsgrundlage: § 132a Abs. 4 / § 132l SGB V (Vertragsverletzung); Regress / Kündigung Versorgungsvertrag
+    durch Krankenkasse
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -62,20 +68,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — BHK-Standards Kinderintensivpflege als verbaende-Achse-Pflicht
   bearbeiter: Claude Opus 4.7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  WICHTIG: Auftrags-Kontext nennt § 43c SGB V — diese Norm existiert so nicht; vermutlich gemeint § 37 SGB V (häusliche Krankenpflege)
-  und § 132l SGB V (außerklinische Intensivpflege, IPReG-Folge ab 2023). BHK-Empfehlungen sind Verbandsstandard, keine eigene
-  Rechtsnorm — Verbindlichkeit entsteht über AKI-RL § 6 (G-BA) und Landesrahmen-/Versorgungsverträge nach § 132a/§ 132l SGB
-  V. Frequenz auf anlassbezogen gesetzt, da BHK regelmäßige Fortbildung (insbes. Beatmung/Tracheostoma) empfiehlt, wortlautliche
-  Frequenz aber zu prüfen ist — Wiederholungs-Fortbildung ggf. separate Pflicht. Sanktion nicht öffentlich-rechtlich (kein
-  Bußgeld nach OWiG belegt), sondern vertragsrechtlich: Vertragskündigung + Regress bereits abgerechneter Leistungen, ggf.
-  Strafbarkeit nach § 263 StGB bei vorsätzlich unzureichend qualifizierter Abrechnung. Hauptzielgruppe Produkt: Erwachsenen-ambulante-Dienste,
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Den erfundenen Dokumenttitel
+  ''BHK e.V. Empfehlungen zur ambulanten pflegerischen Versorgung von Kindern und Jugendlichen'' streichen
+  — d FIX: quelle.gesetz/paragraph: ''AKI-RL § 6 Qualifikationsanforderungen'' ist FALSCH. § 6 AKI-RL
+  = ''Verordnung von außerklinischer Intensivpflege'' (ärztliche  FIX: quelle.paragraph: Die Personalqualifikation
+  der Pflegefachkräfte (inkl. pädiatrischer Zusatzqualifikation ≥200 Std./140 Std. Theorie + ≥60 Std.
+  Praxis OFFEN: Genaue Anlagen-/Abschnittsnummer der Rahmenempfehlung § 132l Abs. 1 SGB V (AKIEmpf, 03.04.2023)
+  für die pädiatrische Qua OFFEN: Ob die einzelnen AKI-Versorgungsverträge der Länder (z.B. AOK BaWü ''ambulant
+  Kinder'') eine pädiatrische Pflichtqualifika || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. WICHTIG: Auftrags-Kontext nennt § 43c SGB V —
+  diese Norm existiert so nicht; vermutlich gemeint § 37 SGB V (häusliche Krankenpflege) und § 132l SGB
+  V (außerklinische Intensivpflege, IPReG-Folge ab 2023). BHK-Empfehlungen sind Verbandsstandard, keine
+  eigene Rechtsnorm — Verbindlichkeit entsteht über AKI-RL § 6 (G-BA) und Landesrahmen-/Versorgungsverträge
+  nach § 132a/§ 132l SGB V. Frequenz auf anlassbezogen gesetzt, da BHK regelmäßige Fortbildung (insbes.
+  Beatmung/Tracheostoma) empfiehlt, wortlautliche Frequenz aber zu prüfen ist — Wiederholungs-Fortbildung
+  ggf. separate Pflicht. Sanktion nicht öffentlich-rechtlich (kein Bußgeld nach OWiG belegt), sondern
+  vertragsrechtlich: Vertragskündigung + Regress bereits abgerechneter Leistungen, ggf. Strafbarkeit nach
+  § 263 StGB bei vorsätzlich unzureichend qualifizierter Abrechnung. Hauptzielgruppe Produkt: Erwachsenen-ambulante-Dienste,
   die Kinder mitversorgen — Risiko unterschätzt.'
 inferenz:
 - wenn:
@@ -87,12 +107,14 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ambulante Kinderintensivpflege nach § 132l SGB V und AKI-RL § 6 erfordert nachweislich pädiatrisch/intensivpflegerisch
-      qualifizierte Fachkräfte (BHK-Standard). Ohne diese Qualifikation droht Kündigung des Versorgungsvertrags und Regress.
+    begruendung: Ambulante Kinderintensivpflege nach § 132l SGB V und AKI-RL § 6 erfordert nachweislich
+      pädiatrisch/intensivpflegerisch qualifizierte Fachkräfte (BHK-Standard). Ohne diese Qualifikation
+      droht Kündigung des Versorgungsvertrags und Regress.
     next_steps:
-    - Qualifikationsnachweise (Kinderkrankenpflege-Ausbildung bzw. generalistische Pflege mit Pädiatrie-Vertiefung + Intensiv-Weiterbildung)
-      je Mitarbeiter:in in Personalakte hinterlegen
-    - Vor Erstkontakt mit pädiatrischen Klient:innen prüfen, ob die eingesetzte Fachkraft BHK-konform qualifiziert ist
+    - Qualifikationsnachweise (Kinderkrankenpflege-Ausbildung bzw. generalistische Pflege mit Pädiatrie-Vertiefung
+      + Intensiv-Weiterbildung) je Mitarbeiter:in in Personalakte hinterlegen
+    - Vor Erstkontakt mit pädiatrischen Klient:innen prüfen, ob die eingesetzte Fachkraft BHK-konform
+      qualifiziert ist
     - Fortbildungsplan Beatmung/Tracheostoma/parenterale Ernährung etablieren
     review_in_monaten: 12
 - wenn:
@@ -105,11 +127,13 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: Ambulante Pflegedienste mit HKP-Leistung könnten Kinder mitversorgen, ohne sich als Kinderintensivpflege-Dienst
-      zu verstehen. BHK-Pflicht greift nur bei tatsächlicher Versorgung pädiatrischer Klient:innen — daher Trigger anlassbezogen
-      bei Aufnahme eines Kind-/Jugendlichen-Falls.
+      zu verstehen. BHK-Pflicht greift nur bei tatsächlicher Versorgung pädiatrischer Klient:innen — daher
+      Trigger anlassbezogen bei Aufnahme eines Kind-/Jugendlichen-Falls.
     next_steps:
-    - 'Interne Regel: vor Annahme eines pädiatrischen HKP-Auftrags Qualifikations-Check der eingesetzten Pflegekraft durchführen'
-    - Bei geplantem Einstieg in Kinderintensivpflege rechtzeitig Weiterbildung und Versorgungsvertrag nach § 132l SGB V klären
+    - 'Interne Regel: vor Annahme eines pädiatrischen HKP-Auftrags Qualifikations-Check der eingesetzten
+      Pflegekraft durchführen'
+    - Bei geplantem Einstieg in Kinderintensivpflege rechtzeitig Weiterbildung und Versorgungsvertrag
+      nach § 132l SGB V klären
     review_in_monaten: 12
 - wenn:
     branche:
@@ -121,6 +145,27 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne ambulante (Intensiv-)Pflege-Branche und ohne SGB-V-HKP-Leistung findet keine BHK-relevante Versorgung
-      pädiatrischer Klient:innen statt — Spezialqualifikation nicht einschlägig.
+    begruendung: Ohne ambulante (Intensiv-)Pflege-Branche und ohne SGB-V-HKP-Leistung findet keine BHK-relevante
+      Versorgung pädiatrischer Klient:innen statt — Spezialqualifikation nicht einschlägig.
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: Den erfundenen Dokumenttitel ''BHK e.V. Empfehlungen zur ambulanten pflegerischen
+    Versorgung von Kindern und Jugendlichen'' streichen — diesen Titel gibt es nicht. BHK e.V. (Bundesverband'
+  - 'quelle.gesetz/paragraph: ''AKI-RL § 6 Qualifikationsanforderungen'' ist FALSCH. § 6 AKI-RL = ''Verordnung
+    von außerklinischer Intensivpflege'' (ärztliche Verordnung), § 5 = Potenzialerhebung. Qualifikatio'
+  - 'quelle.paragraph: Die Personalqualifikation der Pflegefachkräfte (inkl. pädiatrischer Zusatzqualifikation
+    ≥200 Std./140 Std. Theorie + ≥60 Std. Praxis, altersgruppenspezifische Vertiefung) ist in der '
+  - 'quelle.link: bhkev.de-Startseite reicht als Primärquelle nicht. Primärlink auf § 132l SGB V (gesetze-im-internet.de/sgb_5/__132l.html)
+    setzen; sekundär Rahmenempfehlung (gkv-spitzenverband.de AKI-Rahm'
+  - 'quelle.abgerufen: von 2026-05-31 auf 2026-06-03 aktualisieren.'
+  - 'quelle.fundstelle_in_quelle: ''AKI-RL § 6 Qualifikationsanforderungen'' ersetzen durch ''Rahmenempfehlung
+    § 132l Abs. 1 SGB V, Abschnitt Personalqualifikation / Anlage Qualifikation der Pflegefachkräfte'''

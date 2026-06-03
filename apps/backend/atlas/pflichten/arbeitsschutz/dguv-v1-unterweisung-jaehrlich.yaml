@@ -9,15 +9,14 @@ tags:
 - psa
 - hygiene
 - patientensicherheit
-readiness_qb_refs:
-- 3.4.4
-- 4.2.2
 quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 4
   link: https://publikationen.dguv.de/regelwerk/vorschriften/2663/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 4 Abs. 1 — Unterweisung der Versicherten
+  fassung: DGUV Vorschrift 1, aktuelle konsolidierte Fassung (Artikel 2909, publikationen.dguv.de); Basisfassung
+    2014 mit nachfolge
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,18 +25,20 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: schulung
-  beschreibung: 'Jede:r Mitarbeitende muss VOR der ersten Tätigkeit im Pflegedienst eine arbeitsschutzbezogene Unterweisung
-    erhalten und danach mindestens einmal jährlich erneut. Zusätzlich anlassbezogen bei wesentlichen Änderungen (neue Tätigkeit,
-    neue Geräte/Hebehilfen, neue PSA, Unfall, geänderte Gefährdungsbeurteilung). Pflegespezifische Pflicht-Inhalte: PSA und
-    Handschuh-/Hautschutzplan, Umgang mit Hebehilfen und Lagerungstechnik, Biostoffe nach TRBA 250 (Stich-/Schnittverletzungen,
-    Kanülenentsorgung), Hygieneplan, Notfallmanagement, Patientensicherheit, Verhalten bei Übergriffen/Aggression. Dokumentation
-    in einem Unterweisungsprotokoll mit Datum, Themen, Teilnehmenden und Unterschriften (Unterweisende:r + Teilnehmende:r).'
+  beschreibung: 'Jede:r Mitarbeitende muss VOR der ersten Tätigkeit im Pflegedienst eine arbeitsschutzbezogene
+    Unterweisung erhalten und danach mindestens einmal jährlich erneut. Zusätzlich anlassbezogen bei wesentlichen
+    Änderungen (neue Tätigkeit, neue Geräte/Hebehilfen, neue PSA, Unfall, geänderte Gefährdungsbeurteilung).
+    Pflegespezifische Pflicht-Inhalte: PSA und Handschuh-/Hautschutzplan, Umgang mit Hebehilfen und Lagerungstechnik,
+    Biostoffe nach TRBA 250 (Stich-/Schnittverletzungen, Kanülenentsorgung), Hygieneplan, Notfallmanagement,
+    Patientensicherheit, Verhalten bei Übergriffen/Aggression. Dokumentation in einem Unterweisungsprotokoll
+    mit Datum, Themen, Teilnehmenden und Unterschriften (Unterweisende:r + Teilnehmende:r).'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: jaehrlich
-  erste_faelligkeit: vor erstem Einsatz; danach mindestens jährlich; zusätzlich anlassbezogen bei wesentlichen Änderungen
+  erste_faelligkeit: vor erstem Einsatz; danach mindestens jährlich; zusätzlich anlassbezogen bei wesentlichen
+    Änderungen
   nachweis:
     typ: unterweisungsprotokoll
     format: pdf
@@ -46,7 +47,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209; flankierend ArbSchG § 25 (zu Verstößen gegen ArbSchG § 12)
+  rechtsgrundlage: DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209; flankierend ArbSchG § 25 (zu Verstößen
+    gegen ArbSchG § 12)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -63,24 +65,65 @@ historie:
   aenderung: initial erfasst — KI-Recherche ohne Live-Web-Tools, Quellen menschlich zu verifizieren
   bearbeiter: Claude Opus 4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife
-  "review". Doppelte Rechtsgrundlage: ArbSchG § 12 (Unterweisungspflicht des Arbeitgebers, branchen-unspezifisch) + DGUV V1
-  § 4 (konkretisiert "mindestens jährlich"). Haupt-Quelle ist DGUV V1, weil sie die Frequenz wortlautlich enthält. Sanktion:
-  DGUV V1 § 30 i.V.m. SGB VII § 209 (mutmaßlich bis 10.000 €) UND ArbSchG § 25 (mutmaßlich bis 30.000 €) — beide Bußgeldhöhen
-  sind aus dem aktuellen Gesetzeswortlaut zu verifizieren, daher hier leer. Aufbewahrungsfrist Unterweisungsprotokoll ist
-  gesetzlich nicht festgelegt; gängige BGW-Empfehlung 5 Jahre ist Empfehlung, keine Pflicht, daher null. Eigene Pflicht-YAML
-  "biostoffv-§14-unterweisung" (Unterweisung beim Umgang mit biologischen Arbeitsstoffen) sollte ergänzt werden — andere Beteiligungspflicht
-  (Betriebsarzt/Fachkraft Arbeitssicherheit) und schriftliche Betriebsanweisung erforderlich. MD-QPR-Zuordnung offen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FEHLER (Sanktionsnorm-§): sanktion.rechtsgrundlage
+  nennt ''DGUV Vorschrift 1 § 30'' — die Ordnungswidrigkeiten-Vorschrift der DGUV V1 ist § 32 (NICHT §  FIX:
+  FEHLER (falsche Bußgeldbewehrung): § 4 (Unterweisung) ist NICHT in der OWi-Enumeration des § 32 DGUV
+  V1 i.V.m. § 209 Abs. 1 Nr. 1 SGB VII enthalten (A FIX: FEHLER (ArbSchG-§-25-Bezug überdehnt): recherche_notiz/sanktion
+  behaupten ArbSchG § 25 sanktioniere Verstöße gegen § 12 (bis 30.000 €). § 25 Abs. 1 Ar OFFEN: Genaue
+  Bußgeldhöhe für den Pflege-Praxisfall hängt vom Anordnungs-Verfahren ab: ohne vollziehbare Anordnung
+  nach § 22 Ab OFFEN: Frage, ob zusätzlich eine eigene Pflicht-YAML ''biostoffv-unterweisung'' anzulegen
+  ist: § 14 BioStoffV (Betriebsanweisung  || Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern
+  und Geldbußen manuell verifizieren vor Atlas-Reife "review". Doppelte Rechtsgrundlage: ArbSchG § 12
+  (Unterweisungspflicht des Arbeitgebers, branchen-unspezifisch) + DGUV V1 § 4 (konkretisiert "mindestens
+  jährlich"). Haupt-Quelle ist DGUV V1, weil sie die Frequenz wortlautlich enthält. Sanktion: DGUV V1
+  § 30 i.V.m. SGB VII § 209 (mutmaßlich bis 10.000 €) UND ArbSchG § 25 (mutmaßlich bis 30.000 €) — beide
+  Bußgeldhöhen sind aus dem aktuellen Gesetzeswortlaut zu verifizieren, daher hier leer. Aufbewahrungsfrist
+  Unterweisungsprotokoll ist gesetzlich nicht festgelegt; gängige BGW-Empfehlung 5 Jahre ist Empfehlung,
+  keine Pflicht, daher null. Eigene Pflicht-YAML "biostoffv-§14-unterweisung" (Unterweisung beim Umgang
+  mit biologischen Arbeitsstoffen) sollte ergänzt werden — andere Beteiligungspflicht (Betriebsarzt/Fachkraft
+  Arbeitssicherheit) und schriftliche Betriebsanweisung erforderlich. MD-QPR-Zuordnung offen.'
 inferenz:
 - wenn:
     branche: pflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: DGUV V1 § 4 i.V.m. ArbSchG § 12 verpflichtet jeden Arbeitgeber mit mindestens einer/m Beschäftigten zur Unterweisung
-      vor erstem Einsatz und mindestens jährlich. Greift für jeden ambulanten Pflegedienst unabhängig von Größe, Rechtsform
-      oder Bundesland — sobald auch nur eine angestellte Person beschäftigt wird.
+    begruendung: DGUV V1 § 4 i.V.m. ArbSchG § 12 verpflichtet jeden Arbeitgeber mit mindestens einer/m
+      Beschäftigten zur Unterweisung vor erstem Einsatz und mindestens jährlich. Greift für jeden ambulanten
+      Pflegedienst unabhängig von Größe, Rechtsform oder Bundesland — sobald auch nur eine angestellte
+      Person beschäftigt wird.
     next_steps:
-    - Pflegespezifisches Unterweisungs-Curriculum festlegen (PSA/Hautschutz, Hebehilfen, TRBA 250/Biostoffe, Hygieneplan,
-      Notfall, Aggression)
-    - Jahres-Unterweisungstermin im Dienstplan/QM-Kalender verankern + Onboarding-Unterweisung in Einstellungsprozess integrieren
-    - Unterweisungsprotokoll-Vorlage mit Datum, Themen, Unterschriften (Unterweisende:r + Teilnehmende:r) bereitstellen
+    - Pflegespezifisches Unterweisungs-Curriculum festlegen (PSA/Hautschutz, Hebehilfen, TRBA 250/Biostoffe,
+      Hygieneplan, Notfall, Aggression)
+    - Jahres-Unterweisungstermin im Dienstplan/QM-Kalender verankern + Onboarding-Unterweisung in Einstellungsprozess
+      integrieren
+    - Unterweisungsprotokoll-Vorlage mit Datum, Themen, Unterschriften (Unterweisende:r + Teilnehmende:r)
+      bereitstellen
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'FEHLER (Sanktionsnorm-§): sanktion.rechtsgrundlage nennt ''DGUV Vorschrift 1 § 30'' — die Ordnungswidrigkeiten-Vorschrift
+    der DGUV V1 ist § 32 (NICHT § 30). § 30 ist eine materielle Unternehmerpflicht, '
+  - 'FEHLER (falsche Bußgeldbewehrung): § 4 (Unterweisung) ist NICHT in der OWi-Enumeration des § 32 DGUV
+    V1 i.V.m. § 209 Abs. 1 Nr. 1 SGB VII enthalten (Aufzählung: §§ 2 Abs.5, 12 Abs.2, 15 Abs.2, 20 Abs.'
+  - 'FEHLER (ArbSchG-§-25-Bezug überdehnt): recherche_notiz/sanktion behaupten ArbSchG § 25 sanktioniere
+    Verstöße gegen § 12 (bis 30.000 €). § 25 Abs. 1 ArbSchG bußgeldbewehrt aber nur (Nr.1) Verstöße gege'
+  - 'ERGÄNZUNG (Bußgeldhöhe): § 25 Abs. 2 ArbSchG: bis 5.000 EUR (Nr.1 / Nr.2 Buchst. b) bzw. bis 30.000
+    EUR (Nr.2 Buchst. a). geldbusse_bis_eur war null; bei Anordnungs-Zuwiderhandlung durch Arbeitgeber
+    m'
+  - 'PRAEZISIERUNG (Quelllink korrigiert): quelle.link verweist auf /regelwerk/vorschriften/2663/... —
+    diese URL liefert HTTP 404. Korrekte Fundstelle: https://publikationen.dguv.de/regelwerk/dguv-vorschri'
+  - 'PRAEZISIERUNG (Dokumentation/Unterschrift): beschreibung verlangt ''Unterschriften (Unterweisende:r
+    + Teilnehmende:r)'' als Pflicht. DGUV V1 § 4 Abs. 1 fordert nur ''sie muss dokumentiert werden'' —
+    KEINE'

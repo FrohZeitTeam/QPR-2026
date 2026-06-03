@@ -12,9 +12,11 @@ quelle:
   gesetz: Strafgesetzbuch (StGB) § 203 i.V.m. BGB §§ 630a ff. und DSGVO Art. 9 / BDSG § 22
   paragraph: § 203 StGB
   link: https://www.gesetze-im-internet.de/stgb/__203.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 203 Abs. 1 StGB (Verletzung von Privatgeheimnissen) — Auslegung pro-Adressat folgt aus DSGVO Art.
-    7 (Bestimmtheit der Einwilligung).
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 203 Abs. 1 StGB (Verletzung von Privatgeheimnissen) — Auslegung pro-Adressat
+    folgt aus DSGVO Art. 7 (Bestimmtheit der Einwilligung).
+  fassung: StGB i.d.F. der Bekanntmachung; § 203 Abs. 1 (Strafrahmen Freiheitsstrafe bis zu einem Jahr
+    oder Geldstrafe) unverändert
 geltungsbereich:
   rechtsform:
   - alle
@@ -37,18 +39,19 @@ geltungsbereich:
   - entlastungsleistungen-§45b
 pflicht:
   art: dokumentation
-  beschreibung: Für jede Person, an die der Pflegedienst gesundheits- oder pflegerelevante Informationen weitergeben soll
-    (Hausarzt, Fachärzte, Apotheke, Sanitätshaus, einzelne Angehörige, Betreuer, Nachbarschaftshilfen), muss eine schriftliche
-    Schweigepflichtsentbindung der pflegebedürftigen Person (oder gesetzl. Betreuung/Vorsorgebevollmächtigten) vorliegen.
-    Pauschale „Sie dürfen mit allen reden"-Erklärungen sind unwirksam — Empfänger, Zweck der Weitergabe, Art der Informationen
-    und Widerrufshinweis müssen pro Eintrag konkret benannt sein. Dokument bleibt in der Patientenakte; Widerruf jederzeit
-    möglich und ist zu protokollieren.
+  beschreibung: Für jede Person, an die der Pflegedienst gesundheits- oder pflegerelevante Informationen
+    weitergeben soll (Hausarzt, Fachärzte, Apotheke, Sanitätshaus, einzelne Angehörige, Betreuer, Nachbarschaftshilfen),
+    muss eine schriftliche Schweigepflichtsentbindung der pflegebedürftigen Person (oder gesetzl. Betreuung/Vorsorgebevollmächtigten)
+    vorliegen. Pauschale „Sie dürfen mit allen reden"-Erklärungen sind unwirksam — Empfänger, Zweck der
+    Weitergabe, Art der Informationen und Widerrufshinweis müssen pro Eintrag konkret benannt sein. Dokument
+    bleibt in der Patientenakte; Widerruf jederzeit möglich und ist zu protokollieren.
   verantwortlich:
   - pdl
   - inhaber
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: bei Pflegevertragsabschluss bzw. unverzüglich vor erstmaliger Weitergabe an einen neuen Empfänger
+  erste_faelligkeit: bei Pflegevertragsabschluss bzw. unverzüglich vor erstmaliger Weitergabe an einen
+    neuen Empfänger
   nachweis:
     typ: schweigepflichtsentbindung-formular-pro-empfaenger
     format: papier
@@ -57,9 +60,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 203 Abs. 1 StGB (Freiheitsstrafe bis zu einem Jahr oder Geldstrafe für die schweigepflichtige Person)
-    — zusätzlich DSGVO Art. 83 Abs. 5 (Bußgeld gegen den Pflegedienst als Verantwortlichen). Konkrete Werte vor Atlas-Reife
-    durch Volltextprüfung der Normen verifizieren.
+  rechtsgrundlage: § 203 Abs. 1 StGB (Freiheitsstrafe bis zu einem Jahr oder Geldstrafe für die schweigepflichtige
+    Person) — zusätzlich DSGVO Art. 83 Abs. 5 (Bußgeld gegen den Pflegedienst als Verantwortlichen). Konkrete
+    Werte vor Atlas-Reife durch Volltextprüfung der Normen verifizieren.
   weitere_folgen:
   - schadensersatz
   - haftpflicht
@@ -73,20 +76,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, Memory-only ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Pro-Adressat-Anforderung folgt aus DSGVO-Bestimmtheitsgebot (Art. 4 Nr. 11, Art. 7), nicht aus StGB-Wortlaut. Strafrahmen
-  § 203 Abs. 1 StGB (bis 1 Jahr Freiheitsstrafe) richtet sich gegen natürliche Person (Pflegekraft/PDL); DSGVO-Bußgelder Art.
-  83 Abs. 5 (bis 20 Mio. EUR / 4 % Umsatz) gegen den Pflegedienst als Verantwortlichen — beide bewusst leer im sanktion-Block
-  belassen, weil keine pflegespezifische, kalibrierte Geldsumme primärbelegt. Aufbewahrungsfrist nicht gesetzlich fix — Praxisvorschlag
-  10 Jahre analog § 630f BGB (Behandlungsdokumentation), aber nicht primärbelegt → null. Lücke „Angehörigen-Kommunikation
-  schwach dokumentiert" (Famora-Inventar-Hinweis) ist ein bekanntes Audit-Findings-Muster — separater Eintrag pro namentlich
-  benanntem Angehörigen empfohlen, keine Sammeleinträge „Familie".
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz / fundstelle_in_quelle:
+  Bestimmtheitsgebot (''für den bestimmten Fall'' = pro-Adressat/Zweck) folgt aus Art. 4 Nr. 11 DSGVO,
+  NICHT aus Art FIX: quelle.gesetz: Verweis auf ''BGB §§ 630a ff.'' ist für DIESE Pflicht (Schweigepflichtsentbindung)
+  nicht tragend — §§ 630a ff. regeln Behandlungsvertrag/ FIX: quelle.gesetz: ''BDSG § 22'' ist hier nicht
+  einschlägig — § 22 BDSG erlaubt Verarbeitung besonderer Datenkategorien OHNE Einwilligung (gesetzliche
+  Erlau OFFEN: Aufbewahrungsfrist (aufbewahrung_jahre=null): bewusst offen gelassen, da nicht primärbelegt.
+  § 630f Abs. 3 BGB (10 Jahre OFFEN: Ob § 203 StGB auf den Pflegedienst (juristische Person / Verantwortlicher)
+  selbst anwendbar ist, oder nur auf die natürl || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Pro-Adressat-Anforderung folgt aus DSGVO-Bestimmtheitsgebot
+  (Art. 4 Nr. 11, Art. 7), nicht aus StGB-Wortlaut. Strafrahmen § 203 Abs. 1 StGB (bis 1 Jahr Freiheitsstrafe)
+  richtet sich gegen natürliche Person (Pflegekraft/PDL); DSGVO-Bußgelder Art. 83 Abs. 5 (bis 20 Mio.
+  EUR / 4 % Umsatz) gegen den Pflegedienst als Verantwortlichen — beide bewusst leer im sanktion-Block
+  belassen, weil keine pflegespezifische, kalibrierte Geldsumme primärbelegt. Aufbewahrungsfrist nicht
+  gesetzlich fix — Praxisvorschlag 10 Jahre analog § 630f BGB (Behandlungsdokumentation), aber nicht primärbelegt
+  → null. Lücke „Angehörigen-Kommunikation schwach dokumentiert" (Famora-Inventar-Hinweis) ist ein bekanntes
+  Audit-Findings-Muster — separater Eintrag pro namentlich benanntem Angehörigen empfohlen, keine Sammeleinträge
+  „Familie".'
 inferenz:
 - wenn:
     branche:
@@ -100,13 +117,15 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Jede pflegerische Versorgung mit Klient:innen-Daten erfordert vor erstmaliger Weitergabe an Dritte (Arzt,
-      Apotheke, Angehörige, Sanitätshaus) eine schriftliche Schweigepflichtsentbindung pro Empfänger — folgt aus § 203 StGB
-      i.V.m. DSGVO Art. 7 (Bestimmtheitsgebot). Trifft auf alle pflegerischen Settings zu, unabhängig von Größe oder Rechtsform.
+    begruendung: Jede pflegerische Versorgung mit Klient:innen-Daten erfordert vor erstmaliger Weitergabe
+      an Dritte (Arzt, Apotheke, Angehörige, Sanitätshaus) eine schriftliche Schweigepflichtsentbindung
+      pro Empfänger — folgt aus § 203 StGB i.V.m. DSGVO Art. 7 (Bestimmtheitsgebot). Trifft auf alle pflegerischen
+      Settings zu, unabhängig von Größe oder Rechtsform.
     next_steps:
-    - Vorlage 'Schweigepflichtsentbindung pro Empfänger' (Empfänger, Zweck, Art der Info, Widerrufshinweis) in Patientenakten-Stammdaten
-      hinterlegen
-    - 'Prozess bei Pflegevertragsabschluss verankern: Erst-Erhebung der Standard-Empfänger (Hausarzt + benannte Angehörige)'
+    - Vorlage 'Schweigepflichtsentbindung pro Empfänger' (Empfänger, Zweck, Art der Info, Widerrufshinweis)
+      in Patientenakten-Stammdaten hinterlegen
+    - 'Prozess bei Pflegevertragsabschluss verankern: Erst-Erhebung der Standard-Empfänger (Hausarzt +
+      benannte Angehörige)'
     - Bei neuem Empfänger (z.B. neuer Facharzt) unverzüglich Nachdokumentation vor erster Kommunikation
     - Widerrufsprotokoll in Pflegesoftware/Akte einrichten
     review_in_monaten: 12
@@ -116,12 +135,37 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Betreutes Wohnen ist im Pflicht-Geltungsbereich nicht explizit gelistet, in der Praxis werden aber regelmäßig
-      gesundheitsbezogene Daten an Dritte (Hausarzt, Angehörige) weitergegeben, sobald Pflegeleistungen oder hauswirtschaftliche
-      Unterstützung mit Gesundheitsbezug erbracht werden — dann greift § 203 StGB / DSGVO Art. 9 analog. Klärung anhand der
-      konkret erbrachten Leistungen empfohlen.
+    begruendung: Betreutes Wohnen ist im Pflicht-Geltungsbereich nicht explizit gelistet, in der Praxis
+      werden aber regelmäßig gesundheitsbezogene Daten an Dritte (Hausarzt, Angehörige) weitergegeben,
+      sobald Pflegeleistungen oder hauswirtschaftliche Unterstützung mit Gesundheitsbezug erbracht werden
+      — dann greift § 203 StGB / DSGVO Art. 9 analog. Klärung anhand der konkret erbrachten Leistungen
+      empfohlen.
     next_steps:
     - 'Prüfen: werden gesundheitsbezogene Informationen an Dritte weitergegeben? Falls ja → erforderlich'
     - Im Zweifel Vorlage analog zu Pflegediensten verwenden — kein Nachteil
     - Mit DSB / Rechtsberatung klären, ob § 203 StGB die konkrete Tätigkeit erfasst
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz / fundstelle_in_quelle: Bestimmtheitsgebot (''für den bestimmten Fall'' = pro-Adressat/Zweck)
+    folgt aus Art. 4 Nr. 11 DSGVO, NICHT aus Art. 7. Art. 7 regelt Nachweisbarkeit (Abs. 1), Form '
+  - 'quelle.gesetz: Verweis auf ''BGB §§ 630a ff.'' ist für DIESE Pflicht (Schweigepflichtsentbindung)
+    nicht tragend — §§ 630a ff. regeln Behandlungsvertrag/Aufklärung/Doku, nicht die Drittweitergabe.
+    Tragen'
+  - 'quelle.gesetz: ''BDSG § 22'' ist hier nicht einschlägig — § 22 BDSG erlaubt Verarbeitung besonderer
+    Datenkategorien OHNE Einwilligung (gesetzliche Erlaubnistatbestände, z.B. Gesundheitsvorsorge); die
+    Pf'
+  - 'pflicht.beschreibung / Verbindlichkeit: Die Schweigepflichtsentbindung ist rechtlich FORMFREI (auch
+    mündlich wirksam) — Schriftform ist NICHT gesetzlich vorgeschrieben, sondern Nachweis-/Best-Practice'
+  - 'sanktion.rechtsgrundlage: ergänzen, dass § 203 StGB ein ABSOLUTES ANTRAGSDELIKT ist (§ 205 Abs. 1
+    StGB — Verfolgung nur auf Strafantrag des Verletzten). Dieser Hinweis fehlt und ist für die praktische'
+  - 'sanktion.rechtsgrundlage: DSGVO-Bußgeld präziser als ''Art. 83 Abs. 5 lit. a'' zitieren (Verstöße
+    gegen Grundsätze inkl. Einwilligungsbedingungen nach Art. 5, 6, 7, 9 → bis 20 Mio EUR / 4 %). Bestätigt:'

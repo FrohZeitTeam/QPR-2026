@@ -1,0 +1,86 @@
+id: mdqpr-sgb-v-132a-132a-abs-4-sgb-v-versorgungsvertraege-ueber-haeus
+titel: § 132a Abs. 4 SGB V — Versorgungsverträge über häusliche Krankenpflege (verbindliche Vertragsgrundlage;
+  legt mittelbar die Qualifikations-/Eignungsanforderungen der Pflegekräfte fest)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB V
+  paragraph: '§ 132a Abs. 4 Satz 1 (Vertragsschluss) i.V.m. Satz 6 (nur zuverlässige Leistungserbringer);
+    Sanktionskette: § 132a Abs. 4 Satz 17 (Teilnahmepflicht § 275b) und Satz 18 (Maßnahmen-/Bescheid-Entscheidung)
+    i.V.m. § 275b SGB V'
+  link: https://www.gesetze-im-internet.de/sgb_5/__132a.html
+  abgerufen: '2026-06-03'
+  fassung: SGB V § 132a, konsolidierte Fassung Stand 01.01.2026 (am amtlichen Volltext gesetze-im-internet.de
+    verifiziert; QPR-Rich
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: schulung
+  beschreibung: 'Satz 1 (verbatim am amtlichen Volltext gesetze-im-internet.de bestätigt): ''Über die
+    Einzelheiten der Versorgung mit häuslicher Krankenpflege, über die Preise und deren Abrechnung und
+    die Verpflichtung der Leistungserbringer zur Fortbildung schließen die Landesverbände der Krankenkassen
+    und die Ersatzkassen gemeinsam und einheitlich Verträge mit den Leistungserbringern.'' Satz 6 (verbatim
+    bestätigt): ''Verträge dürfen nur mit zuverlässigen Leistungserbringern abgeschlossen werden, die
+    die Gewähr für eine leistungsgerechte und wirtschaftliche Versorgung bieten.'' Über diese Verträge
+    werden — gestützt auf die Bundes-Rahmenempfehlungen nach Abs. 1 — die Qualifikationsanforderungen
+    für die einzelnen verordneten HKP-Maßnahmen festgelegt. QB3.1.3 prüft genau, ob die tatsächlich einsetzende
+    Person die im einschlägigen Vertrag nach § 132a Abs. 4 SGB V geforderte Qualifikation besitzt. Lokal
+    verifizierter QPR-Prüfbogen-Wortlaut (Roh-Extraktion 1a_pbA_QB3_intro_schema.txt Z.76–79; identisch
+    im YAML-Katalog QB3.1.3 Z.275): ''...ob die verordneten Maßnahmen von Personen durchgeführt werden,
+    die über eine dem jeweils für den ambulanten Pflegedienst geltenden Vertrag nach § 132a Absatz 4 SGB
+    V entsprechende Qualifikation verfügen.'''
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.1.1
+  - qb3.1.2
+  - qb3.1.3
+  - qb3.1.4
+  - qb3.3.1
+  - qb3.3.2
+  - qb3.3.3
+  - qb3.3.4
+  - qb3.3.5
+  - qb3.3.6
+  - qb3.3.7
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 11 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Die KONKRETEN Qualifikationsanforderungen
+  stehen nicht im Gesetz, sondern im jeweiligen landesweiten Rahmenvertrag nach § 132a Abs. 4 SGB V (je
+  Bundesland zwischen Landesverbänden der Krankenkassen/Ersatzkassen und Leistungserbringer-Verbänden
+  geschlossen; die Bundes-Rahmenempfehlung nach § 132a Abs. 1 ist zugrunde zu legen — Abs. 1 Satz 6, am
+  Volltext bestätigt). Maßstab je Land verschieden; für die 16-Länder-Phase je Bundesland den einschlägigen
+  § 132a-Abs.4-Rahmenvertrag heranziehen. | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.1.3,
+  qb3.1.4, qb3.3.3, qb3.3.7) | Erfüllung: Dienst muss für jede einbezogene Person/Maßnahme nachweisen,
+  dass die durchführende Pflegekraft die im einschlägigen § 132a-Abs.4-Rahmenvertrag geforderte Qualifikation
+  besitzt: Qualifikationsnachweise (Examen/Weiterbildungen/maßnahmenspezifische Schulungen, z.B. Wundexperte,
+  Tracheostoma/Absaugen) vorhalten und der Tourenplanung/dem Dienstplan eindeutig zuordnen (Handzeichenliste
+  ↔ Touren ↔ Quali'

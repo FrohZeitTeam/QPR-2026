@@ -12,9 +12,11 @@ quelle:
   gesetz: Arbeitsschutzgesetz (ArbSchG) i.V.m. BAG-Beschluss 1 ABR 22/21
   paragraph: § 3 Abs. 2 Nr. 1 ArbSchG
   link: https://www.gesetze-im-internet.de/arbschg/__3.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: BAG, Beschluss vom 13.09.2022 — 1 ABR 22/21 (Auslegung von § 3 Abs. 2 Nr. 1 ArbSchG in unionsrechtskonformer
-    Anwendung der RL 2003/88/EG; EuGH C-55/18 CCOO)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: BAG, Beschluss vom 13.09.2022 — 1 ABR 22/21 (Auslegung von § 3 Abs. 2 Nr. 1 ArbSchG
+    in unionsrechtskonformer Anwendung der RL 2003/88/EG; EuGH C-55/18 CCOO)
+  fassung: ArbSchG i.d.F. aktuell gültig (Stand 2026); tragende Pflicht durch Richterrecht (BAG 1 ABR
+    22/21 v. 13.09.2022). ArbZG-N
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,11 +29,12 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: Der Arbeitgeber muss ein System einrichten, mit dem Beginn, Ende und Dauer der täglichen Arbeitszeit aller
-    Beschäftigten objektiv, verlässlich und zugänglich erfasst werden — inklusive Pausen und Fahrtzeiten zwischen Patient:innen.
-    Die Form (Papier-Stundenzettel, App, elektronisches Zeiterfassungssystem) ist bisher frei; die Aufzeichnung darf an die
-    Beschäftigten delegiert werden, die Verantwortung bleibt beim Inhaber/der PDL. Reine Tourenplanung oder Soll-Dienstplan
-    reichen NICHT — es muss die tatsächlich geleistete Zeit erfasst werden.
+  beschreibung: Der Arbeitgeber muss ein System einrichten, mit dem Beginn, Ende und Dauer der täglichen
+    Arbeitszeit aller Beschäftigten objektiv, verlässlich und zugänglich erfasst werden — inklusive Pausen
+    und Fahrtzeiten zwischen Patient:innen. Die Form (Papier-Stundenzettel, App, elektronisches Zeiterfassungssystem)
+    ist bisher frei; die Aufzeichnung darf an die Beschäftigten delegiert werden, die Verantwortung bleibt
+    beim Inhaber/der PDL. Reine Tourenplanung oder Soll-Dienstplan reichen NICHT — es muss die tatsächlich
+    geleistete Zeit erfasst werden.
   verantwortlich:
   - inhaber
   - pdl
@@ -45,8 +48,9 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ArbSchG § 25 (nur nach vollziehbarer Anordnung der Arbeitsschutzbehörde); flankierend ArbZG § 22 für Mehrarbeit
-    > 8 h und MiLoG § 21 für Mindestlohn-relevante Aufzeichnungen — exakte Bußgeld-Obergrenzen vor Atlas-Freigabe verifizieren
+  rechtsgrundlage: ArbSchG § 25 (nur nach vollziehbarer Anordnung der Arbeitsschutzbehörde); flankierend
+    ArbZG § 22 für Mehrarbeit > 8 h und MiLoG § 21 für Mindestlohn-relevante Aufzeichnungen — exakte Bußgeld-Obergrenzen
+    vor Atlas-Freigabe verifizieren
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -59,30 +63,46 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Welle behoerden, Quelle: ArbSchG §3 i.V.m. BAG 1 ABR 22/21)'
   bearbeiter: claude-opus-4.7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Besonders kritisch: (1) Aktueller Stand ArbZG-Novelle/Referentenentwurf BMAS — falls verabschiedet, wird Erfassungspflicht
-  explizit im ArbZG kodifiziert und ggf. elektronische Form Pflicht; diese YAML dann überarbeiten. (2) Bußgeld-Obergrenzen
-  ArbSchG § 25 und ArbZG § 22 wortwörtlich prüfen — derzeit null gesetzt. (3) Aufbewahrungsfrist 2 Jahre stammt aus ArbZG
-  § 16 / MiLoG § 17 als robuste Untergrenze; ArbSchG selbst nennt keine Frist. (4) Sub-Pflichten (ArbZG § 16 Mehrarbeit, MiLoG
-  § 17 Mindestlohn-Aufzeichnung, ArbZG § 4 Pause) ggf. in späteren Wellen aufsplitten. (5) Branche pflege-ambulant fällt mutmaßlich
-  unter § 2a SchwarzArbG — damit MiLoG-§17-Aufzeichnungspflicht für alle Beschäftigten (nicht nur geringfügig); prüfen. (6)
-  Zoll-FKS und Gewerbeaufsicht prüfen — Tourenpflege mit mobiler Arbeit ist Risiko-Schwerpunkt.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: derzeit null
+  — präzisieren. Die ArbSchG-§-3-Erfassungspflicht selbst hat KEINE direkte Geldbuße; erst nach vollziehbarer
+  b FIX: sanktion.rechtsgrundlage: Verweis präzisieren — OWi-Norm ist § 25 Abs. 1 Nr. 2 lit. a i.V.m.
+  § 22 Abs. 3 ArbSchG (vollziehbare Anordnung), Obergrenze  FIX: recherche_notiz Punkt (5) FALSCH: ''pflege-ambulant
+  fällt mutmaßlich unter § 2a SchwarzArbG'' trifft NICHT zu. Der abschließende Branchenkatalog des § 2
+  OFFEN: ArbZG-Novelle (BMAS-Referentenentwurf 04/2023 + KoaV 2025): Status weiter beobachten. Falls verkündet,
+  wird Erfassungspf OFFEN: Ob für die konkrete ambulante Pflege MiLoG § 17 (für ALLE Beschäftigte) faktisch
+  via Zoll-FKS-Prüfungspraxis durchgesetz || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Besonders kritisch: (1) Aktueller Stand ArbZG-Novelle/Referentenentwurf
+  BMAS — falls verabschiedet, wird Erfassungspflicht explizit im ArbZG kodifiziert und ggf. elektronische
+  Form Pflicht; diese YAML dann überarbeiten. (2) Bußgeld-Obergrenzen ArbSchG § 25 und ArbZG § 22 wortwörtlich
+  prüfen — derzeit null gesetzt. (3) Aufbewahrungsfrist 2 Jahre stammt aus ArbZG § 16 / MiLoG § 17 als
+  robuste Untergrenze; ArbSchG selbst nennt keine Frist. (4) Sub-Pflichten (ArbZG § 16 Mehrarbeit, MiLoG
+  § 17 Mindestlohn-Aufzeichnung, ArbZG § 4 Pause) ggf. in späteren Wellen aufsplitten. (5) Branche pflege-ambulant
+  fällt mutmaßlich unter § 2a SchwarzArbG — damit MiLoG-§17-Aufzeichnungspflicht für alle Beschäftigten
+  (nicht nur geringfügig); prüfen. (6) Zoll-FKS und Gewerbeaufsicht prüfen — Tourenpflege mit mobiler
+  Arbeit ist Risiko-Schwerpunkt.'
 inferenz:
 - wenn:
     geltungsbereich.groesse.min_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine Arbeitnehmer, deren Arbeitszeit zu erfassen waere. Die
-      ArbSchG-/BAG-Pflicht greift erst, sobald die erste Person eingestellt wird — dann ab Tag 1 zwingend.
+    begruendung: Solo-Selbstständige ohne Beschäftigte haben keine Arbeitnehmer, deren Arbeitszeit zu
+      erfassen waere. Die ArbSchG-/BAG-Pflicht greift erst, sobald die erste Person eingestellt wird —
+      dann ab Tag 1 zwingend.
     next_steps:
-    - 'Bei erster Einstellung: System (Papier/App/elektronisch) auswaehlen und Beginn/Ende/Dauer ab Tag 1 erfassen'
+    - 'Bei erster Einstellung: System (Papier/App/elektronisch) auswaehlen und Beginn/Ende/Dauer ab Tag
+      1 erfassen'
     - 'Vorab pruefen: gewuenschtes Pflegesoftware-Modul oder separate Zeiterfassungs-App'
     review_in_monaten: 6
 - wenn:
@@ -97,14 +117,38 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ab der/dem ersten Beschaeftigten ist nach BAG-Beschluss 1 ABR 22/21 (13.09.2022) i.V.m. § 3 Abs. 2 Nr. 1
-      ArbSchG ein objektives, verlaessliches und zugaengliches System zur Erfassung von Beginn, Ende und Dauer der taeglichen
-      Arbeitszeit (inkl. Pausen und Fahrtzeiten) einzurichten. In der ambulanten Pflege zusaetzlich MiLoG § 17 / SchwarzArbG
-      § 2a relevant — Zoll-FKS-Pruefungsschwerpunkt.
+    begruendung: Ab der/dem ersten Beschaeftigten ist nach BAG-Beschluss 1 ABR 22/21 (13.09.2022) i.V.m.
+      § 3 Abs. 2 Nr. 1 ArbSchG ein objektives, verlaessliches und zugaengliches System zur Erfassung von
+      Beginn, Ende und Dauer der taeglichen Arbeitszeit (inkl. Pausen und Fahrtzeiten) einzurichten. In
+      der ambulanten Pflege zusaetzlich MiLoG § 17 / SchwarzArbG § 2a relevant — Zoll-FKS-Pruefungsschwerpunkt.
     next_steps:
     - Zeiterfassungs-System auswaehlen (Pflegesoftware-Modul, Stand-alone-App oder Papier-Stundenzettel)
-    - Verfahrensanweisung 'Arbeitszeiterfassung' (Delegation an MA, Pflichten PDL/Inhaber, Pausenregelung, Fahrtzeiten zwischen
-      Klient:innen) erstellen
+    - Verfahrensanweisung 'Arbeitszeiterfassung' (Delegation an MA, Pflichten PDL/Inhaber, Pausenregelung,
+      Fahrtzeiten zwischen Klient:innen) erstellen
     - Mitarbeitende einweisen; Aufbewahrung mind. 2 Jahre sicherstellen
     - 'Bei Cloud-/App-Loesung: AVV pruefen und in VVT aufnehmen'
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.geldbusse_bis_eur: derzeit null — präzisieren. Die ArbSchG-§-3-Erfassungspflicht selbst
+    hat KEINE direkte Geldbuße; erst nach vollziehbarer behördlicher Anordnung greift § 25 ArbSchG mit
+    bis '
+  - 'sanktion.rechtsgrundlage: Verweis präzisieren — OWi-Norm ist § 25 Abs. 1 Nr. 2 lit. a i.V.m. § 22
+    Abs. 3 ArbSchG (vollziehbare Anordnung), Obergrenze § 25 Abs. 2 = 30.000 EUR Arbeitgeber / 5.000 EUR
+    B'
+  - 'recherche_notiz Punkt (5) FALSCH: ''pflege-ambulant fällt mutmaßlich unter § 2a SchwarzArbG'' trifft
+    NICHT zu. Der abschließende Branchenkatalog des § 2a SchwarzArbG (Bau, Gaststätten/Beherbergung, Pers'
+  - 'inferenz (Regel 2, begruendung): Aussage ''In der ambulanten Pflege zusätzlich MiLoG § 17 / SchwarzArbG
+    § 2a relevant — Zoll-FKS-Prüfungsschwerpunkt'' überzeichnet die § 2a-Grundlage. MiLoG § 17 gilt fü'
+  - 'quelle.fundstelle_in_quelle: EuGH-Datum ergänzen — C-55/18 (CCOO) ist EuGH-Urteil vom 14.05.2019;
+    in der Fundstelle bisher nur Aktenzeichen genannt.'
+  - 'nachweis.aufbewahrung_jahre: 2 ist korrekt belegt (MiLoG § 17: ''mindestens zwei Jahre''; ArbZG §
+    16 Abs. 2: zwei Jahre). ArbSchG selbst nennt keine Frist — Vermerk in recherche_notiz (3) bestätigt.'

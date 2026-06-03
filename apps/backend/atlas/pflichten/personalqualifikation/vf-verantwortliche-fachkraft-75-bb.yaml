@@ -1,0 +1,94 @@
+id: vf-verantwortliche-fachkraft-75-bb
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Brandenburg
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: 'Rahmenvertrag gemäß § 75 SGB XI zur ambulanten pflegerischen Versorgung im Land Brandenburg
+    (Vertragsparteien: AOK Brandenburg, VdAK/AEV, BKK-LV Ost, IKK-LV Brandenburg/Berlin u. a. Pflegekassen
+    mit den Verbänden der ambulanten Pflegeeinrichtungen). Maßgebliche Regelung: § 18 (Sicherstellung
+    der Leistungen, Qualifikation des Personals). Materielle Qualifikationsanforderung über Verweis auf
+    § 71 SGB XI.'
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.aok.de/gp/fileadmin/user_upload/Pflege/Ambulante_Pflege/brb_pflege_ambulant_pv_rv.pdf
+  abgerufen: '2026-06-03'
+  fassung: In Kraft getreten 01.01.1999 (§ 36 Abs. 1); gilt nach § 36 Abs. 3 bis zum Inkrafttreten eines
+    neuen Vertrages fort. Kein
+  fundstelle_in_quelle: § 18 Abs. 4-6 des Rahmenvertrags (Abschnitt VI, "Grundsätze ... personelle Ausstattung"
+    gem. § 75 Abs. 2 Nr. 3 SGB XI); Qualifikationsmaßstab über Verweis auf § 71 SGB XI (i.V.m. § 71 Abs.
+    3 SGB XI bu
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - BB
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Brandenburg nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Ja, grundsätzlich gefordert. §
+    18 Abs. 5: ''Die Ausübung der Tätigkeit als verantwortliche Pflegefachkraft setzt voraus, daß diese
+    mindestens ¾ der wöchentlichen Arbeitszeit im sozialversicherungspflichtigen Beschäftigungsverhältnis
+    mit dem Träger/Pflegedienst steht, sofern sie nicht InhaberIn oder GesellschafterIn des Pflegedienstes
+    ist.'' Für die Stellvertretung § 18 Abs. 6: ''Die stellvertretende Pflegefachkraft ist in einem sozialversicherungspflichtigen
+    Beschäftigungsverhältnis bei dem Träger/Pflegedienst angestellt ...'' | Mindestumfang: Keine absolute
+    Wochenstundenzahl, sondern ein relativer Maßstab: mindestens ¾ der wöchentlichen Arbeitszeit muss
+    im sozialversicherungspflichtigen Beschäftigungsverhältnis mit dem Träger stehen (§ 18 Abs. 5). Begrenzung
+    externer Nebentätigkeiten: ''Nebentätigkeiten von mehr als 10 Stunden/Woche über die Vollzeit hinaus
+    stehen diesen Voraussetzungen entgegen.'' (§ 18 Abs. 5). Eine feste Vollzeit-Stundenzahl ist nicht
+    geregelt. | Stellensplitting: Im Rahmenvertrag nicht ausdrücklich geregelt. § 18 spricht durchgehend
+    von ''der verantwortlichen Pflegefachkraft'' (Singular) und einer ''stellvertretenden Pflegefachkraft'';
+    eine Aufteilung der VF-Funktion auf mehrere Personen (Quote/Tandem) ist weder ausdrücklich erlaubt
+    noch verboten. Faktische Hürde: die ¾-Arbeitszeit-Bindung je VF (§ 18 Abs. 5) lä'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Brandenburg
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'fundstelle-Label falsch: § 18 (personelle Ausstattung) liegt in Abschnitt III (''Maßstäbe und Grundsätze
+    ... personelle Ausstattung'', § 75 Abs. 2 Nr. 3 SGB XI), NICHT in Abschnitt VI. Abschnitt VI ist ''Verfahrens-
+    und Prüfungsgrundsätze für Wirtschaftlichkeitsprüfungen''. § 18 Abs. 4-6 als Fundstelle ist aber korrekt.'
+  - PDF-Dateistand '15.02.2016' nicht im AOK-PDF eingebettet (keine CreationDate/ModDate im PDF). HTTP
+    last-modified der AOK-Datei = 2020-06-10. Die '15.02.2016'-Angabe stammt vermutlich aus BIVA-Metadaten;
+    nicht material für die Substanz.
+  - 'Aktualitäts-Caveat bestätigt: Vertrag ist real von 1999 (Belege: VdAK/AEV, Bundesknappschaft, IKK-LV
+    als Vertragsparteien = Vor-Fusions-Stand). Gilt aber nach § 36 Abs. 3 fort. open_questions des Research
+    adressieren dies bereits ehrlich.'
+  - 460h/PDL-Weiterbildung/2-Jahre-Berufserfahrung stehen NICHT im BB-Vertrag (0 Treffer für '460', 'Weiterbildung',
+    'PDL'); ergeben sich nur über Verweis auf § 71 SGB XI — vom Research korrekt so dargestellt.
+  - 'vdek-Dokument ''RV_amb-Pfl_Vers_010315.pdf'' (Stand 01.03.2015) ist der BERLIN-Rahmenvertrag (Vertragspartei:
+    Land Berlin/Senatsverwaltung, Landesverband-Berlin-Träger), NICHT eine neuere Brandenburg-Fassung.
+    Es supersediert den BB-Vertrag nicht.'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Die konkrete Stundenzahl
+  (460h) und die 2-Jahre-Berufserfahrung stehen NICHT im Brandenburg-Rahmenvertrag selbst, sondern ergeben
+  sich aus dem Verweis auf § 71 SGB XI (bundesrechtlich, § 71 Abs. 3). E | OFFEN: Der gefundene Rahmenvertrag
+  datiert vom 01.01.1999 (Inkrafttreten) und gilt nach § 36 Abs. 3 fort; ob zwischenzeitlich eine aktualisierte
+  ambulante Fassung oder eine ergänzende Landes-/Verbändevereinb | OFFEN: Zulässigkeit eines Stellensplittings
+  der VF-Funktion auf mehrere Personen (Job-Sharing/Tandem) ist im Rahmenvertrag nicht ausdrücklich geregelt;
+  die ¾-Arbeitszeit-Bindung je VF spricht praktisch dageg'

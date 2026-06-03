@@ -13,9 +13,11 @@ quelle:
   gesetz: Medizinprodukterecht-Durchführungsgesetz (MPDG) i.V.m. Medizinprodukte-Betreiberverordnung (MPBetreibV)
   paragraph: MPDG § 83; MPBetreibV § 3
   link: https://www.gesetze-im-internet.de/mpdg/__83.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: MPDG § 83 Abs. 1 (Meldepflicht professioneller Anwender); MPBetreibV § 3 Abs. 1/2 (Allgemeine Anforderungen
-    Betreiber, Dokumentationspflicht); MDR (EU) 2017/745 Art. 87 als Rahmen
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: MPDG § 83 Abs. 1 (Meldepflicht professioneller Anwender); MPBetreibV § 3 Abs.
+    1/2 (Allgemeine Anforderungen Betreiber, Dokumentationspflicht); MDR (EU) 2017/745 Art. 87 als Rahmen
+  fassung: 'MPAMIV vom 21.04.2021 (BGBl. I S. 833), zuletzt geändert (§ 7) mWv 26.05.2022; in der zum
+    Abrufdatum geltenden Fassung. '
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,11 +31,12 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: meldung
-  beschreibung: Wenn bei einem Medizinprodukt (z.B. Insulinpumpe, Heimbeatmungsgerät, Infusionspumpe, Lifter, Wechseldruckmatratze,
-    Blutzuckermessgerät) ein schwerwiegendes Vorkommnis auftritt — also eine Fehlfunktion oder ein Mangel, der zum Tod, zu
-    einer schwerwiegenden Verschlechterung des Gesundheitszustands oder zu einer ernsten Gefahr für die öffentliche Gesundheit
-    geführt hat oder hätte führen können — muss der Pflegedienst als Betreiber das unverzüglich an das BfArM melden (Online-Formular
-    auf bfarm.de oder PDF-Meldebogen) und gleichzeitig den Hersteller informieren. Reine Bedienungsfehler ohne Produktdefekt
+  beschreibung: Wenn bei einem Medizinprodukt (z.B. Insulinpumpe, Heimbeatmungsgerät, Infusionspumpe,
+    Lifter, Wechseldruckmatratze, Blutzuckermessgerät) ein schwerwiegendes Vorkommnis auftritt — also
+    eine Fehlfunktion oder ein Mangel, der zum Tod, zu einer schwerwiegenden Verschlechterung des Gesundheitszustands
+    oder zu einer ernsten Gefahr für die öffentliche Gesundheit geführt hat oder hätte führen können —
+    muss der Pflegedienst als Betreiber das unverzüglich an das BfArM melden (Online-Formular auf bfarm.de
+    oder PDF-Meldebogen) und gleichzeitig den Hersteller informieren. Reine Bedienungsfehler ohne Produktdefekt
     sind nicht meldepflichtig — im Zweifel jedoch melden. Vorkommnis intern dokumentieren (Patientenakte/Vorkommnisbuch).
   verantwortlich:
   - inhaber
@@ -49,7 +52,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkrete Tatbestandsalternative und Bußgeldrahmen menschlich verifizieren
+  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkrete Tatbestandsalternative und Bußgeldrahmen
+    menschlich verifizieren
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -63,25 +67,39 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Quelle: MPBetreibV §3, MPDG §83; Recherche ohne Live-Web-Tools)'
   bearbeiter: claude-opus-4.7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offen: exakter Bußgeldrahmen MPDG § 92 für Anwender-Meldepflicht-Verletzung; MPAMIV-Durchführungs-VO als Zusatzquelle prüfen;
-  Aufbewahrungsfrist der internen Vorkommnisakte (vermutlich an Patientendokumentation 10 J. gekoppelt — nicht behauptet).
-  Praxis-Hinweis: im Pflegedienst-Alltag kaum bekannte Pflicht, hoher Schulungsbedarf für PDL/QMB. Abgrenzung zu Anwendungsfehler
-  ohne Produktdefekt im Notebook erklärt.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz KORRIGIERT: Tragende Norm
+  ist die MPAMIV (Medizinprodukte-Anwendermelde- und Informationsverordnung), nicht ''MPDG i.V.m. MPBetreibV''.
+  Ve FIX: quelle.paragraph KORRIGIERT: ''§ 3 MPAMIV (Meldepflicht)'' statt ''MPDG § 83; MPBetreibV § 3''.
+  § 3 MPAMIV: ''Wer Produkte beruflich oder gewerblich betrei FIX: FEHLER MPDG § 83 ENTFERNT: § 83 MPDG
+  regelt ''Medizinprodukteberater'' (Sachkenntnis/Aufzeichnung von Anwendermeldungen ggü. Hersteller),
+  NICHT die behö OFFEN: Genaue Subsumtion ''beruflich oder gewerblich anwendend'' für Pflegekräfte, die
+  ausschließlich Medizinprodukte im Eigentum OFFEN: Aufbewahrungsfrist der internen Vorkommnisakte: weder
+  in MPAMIV noch MPBetreibV ausdrücklich an 30.000-EUR-Bußgeld gekop || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offen: exakter Bußgeldrahmen
+  MPDG § 92 für Anwender-Meldepflicht-Verletzung; MPAMIV-Durchführungs-VO als Zusatzquelle prüfen; Aufbewahrungsfrist
+  der internen Vorkommnisakte (vermutlich an Patientendokumentation 10 J. gekoppelt — nicht behauptet).
+  Praxis-Hinweis: im Pflegedienst-Alltag kaum bekannte Pflicht, hoher Schulungsbedarf für PDL/QMB. Abgrenzung
+  zu Anwendungsfehler ohne Produktdefekt im Notebook erklärt.'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: true
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Wer eigene Medizinprodukte (Beatmung, Pumpen, Lifter, Wechseldruckmatratzen etc.) im Eigenbestand betreibt,
-      ist als 'Betreiber' i.S.d. MPBetreibV §3 und 'professioneller Anwender' nach MPDG §83 meldepflichtig. Die Meldung wird
-      aber erst bei tatsächlichem schwerwiegendem Vorkommnis fällig — daher anlassbezogen mit Vorlauf/Schulung.
+    begruendung: Wer eigene Medizinprodukte (Beatmung, Pumpen, Lifter, Wechseldruckmatratzen etc.) im
+      Eigenbestand betreibt, ist als 'Betreiber' i.S.d. MPBetreibV §3 und 'professioneller Anwender' nach
+      MPDG §83 meldepflichtig. Die Meldung wird aber erst bei tatsächlichem schwerwiegendem Vorkommnis
+      fällig — daher anlassbezogen mit Vorlauf/Schulung.
     next_steps:
     - BfArM-Meldebogen-Link und internes Vorkommnisbuch im QM-Handbuch verankern
     - 'PDL/QMB einmalig schulen: was ist ''schwerwiegendes Vorkommnis'' vs. Anwendungsfehler'
@@ -99,10 +117,10 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Auch ohne Eigenbestand an Medizinprodukten gelten Pflegekräfte als 'professionelle Anwender' i.S.d. MPDG
-      §83, sobald sie Medizinprodukte des Klienten (Insulinpumpe, Blutzuckermessgerät, Heimbeatmung via Sanitätshaus) anwenden.
-      Ein schwerwiegendes Vorkommnis muss dann ebenfalls an BfArM gemeldet werden — Pflicht ist also latent vorhanden, aber
-      nur im Ereignisfall scharf.
+    begruendung: Auch ohne Eigenbestand an Medizinprodukten gelten Pflegekräfte als 'professionelle Anwender'
+      i.S.d. MPDG §83, sobald sie Medizinprodukte des Klienten (Insulinpumpe, Blutzuckermessgerät, Heimbeatmung
+      via Sanitätshaus) anwenden. Ein schwerwiegendes Vorkommnis muss dann ebenfalls an BfArM gemeldet
+      werden — Pflicht ist also latent vorhanden, aber nur im Ereignisfall scharf.
     next_steps:
     - Kurz-Merkblatt 'Vorkommnis erkennen + melden' für Touren-Mitarbeitende erstellen
     - Im Vorkommnis-/CIRS-Prozess BfArM-Meldepfad ergänzen
@@ -119,8 +137,31 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Branche liegt außerhalb des Geltungsbereichs der Pflicht (z.B. reines betreutes Wohnen ohne pflegerische
-      Versorgung / Pflege-WG §38a ohne eigene Medizinprodukte-Anwendung). Kein Betreiber-/Anwender-Status nach MPBetreibV/MPDG.
+    begruendung: Branche liegt außerhalb des Geltungsbereichs der Pflicht (z.B. reines betreutes Wohnen
+      ohne pflegerische Versorgung / Pflege-WG §38a ohne eigene Medizinprodukte-Anwendung). Kein Betreiber-/Anwender-Status
+      nach MPBetreibV/MPDG.
     next_steps:
     - Bei Erweiterung des Leistungsspektrums (z.B. Aufnahme häuslicher Krankenpflege) erneut prüfen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: durchgefallen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz KORRIGIERT: Tragende Norm ist die MPAMIV (Medizinprodukte-Anwendermelde- und Informationsverordnung),
+    nicht ''MPDG i.V.m. MPBetreibV''. Verifiziert via gesetze-im-internet.de/mpamiv/__3.ht'
+  - 'quelle.paragraph KORRIGIERT: ''§ 3 MPAMIV (Meldepflicht)'' statt ''MPDG § 83; MPBetreibV § 3''. §
+    3 MPAMIV: ''Wer Produkte beruflich oder gewerblich betreibt oder anwendet, hat dabei aufgetretene
+    mutmaßlic'
+  - 'FEHLER MPDG § 83 ENTFERNT: § 83 MPDG regelt ''Medizinprodukteberater'' (Sachkenntnis/Aufzeichnung
+    von Anwendermeldungen ggü. Hersteller), NICHT die behördliche Vorkommnis-Meldepflicht von Betreibern/Anw'
+  - 'FEHLER MPBetreibV § 3 ENTFERNT/herabgestuft: MPBetreibV ist NICHT die Quelle der Meldepflicht. MPBetreibV
+    regelt allgemeine Betreiberpflichten (Instandhaltung, Einweisung § 4, Bestandsverzeichnis § 13'
+  - 'quelle.link KORRIGIERT: gesetze-im-internet.de/mpamiv/__3.html (statt .../mpdg/__83.html).'
+  - 'SANKTION KORRIGIERT: § 92 MPDG ist FALSCH (das ist eine Strafvorschrift mit Freiheitsstrafe). Zutreffend
+    ist MPDG § 94 (Bußgeldvorschriften). Operativer Tatbestand: § 94 Abs. 2 Nr. 10 (Zuwiderhandlung'

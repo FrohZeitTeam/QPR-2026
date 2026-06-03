@@ -12,8 +12,11 @@ quelle:
   gesetz: Pflegeberufe-Ausbildungs- und -Prüfungsverordnung (PflAPrV)
   paragraph: § 4
   link: https://www.gesetze-im-internet.de/pflaprv/__4.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 4 Absatz 1 Satz 1 (10%-Quote) sowie § 4 Absatz 2 und 3 (Qualifikationsanforderungen Praxisanleitung)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 4 Absatz 1 Satz 1 (10%-Quote) sowie § 4 Absatz 2 und 3 (Qualifikationsanforderungen
+    Praxisanleitung)
+  fassung: 'PflAPrV vom 02.10.2018 (BGBl. I S. 1572), § 4 in der seit 01.01.2020 geltenden Fassung; Stand
+    zum Abrufdatum 2026-06-03 '
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,11 +29,12 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: Wenn der Pflegedienst Auszubildende der generalistischen Pflegeausbildung praktisch ausbildet (als Träger
-    oder kooperierender Einsatzort), muss mindestens 10% der im Einsatz geleisteten praktischen Ausbildungszeit durch eine
-    qualifizierte Praxisanleitung strukturiert begleitet werden. Praxisanleiter:innen brauchen eine berufspädagogische Zusatzqualifikation
-    (Basis 300 Stunden) plus jährliche berufspädagogische Fortbildung. Nachzuweisen über Ausbildungs-/Einsatzplan, Anleitungsprotokolle
-    und Qualifikationsnachweise der anleitenden Personen — die Pflegeschule prüft im Rahmen der Kooperation.
+  beschreibung: Wenn der Pflegedienst Auszubildende der generalistischen Pflegeausbildung praktisch ausbildet
+    (als Träger oder kooperierender Einsatzort), muss mindestens 10% der im Einsatz geleisteten praktischen
+    Ausbildungszeit durch eine qualifizierte Praxisanleitung strukturiert begleitet werden. Praxisanleiter:innen
+    brauchen eine berufspädagogische Zusatzqualifikation (Basis 300 Stunden) plus jährliche berufspädagogische
+    Fortbildung. Nachzuweisen über Ausbildungs-/Einsatzplan, Anleitungsprotokolle und Qualifikationsnachweise
+    der anleitenden Personen — die Pflegeschule prüft im Rahmen der Kooperation.
   verantwortlich:
   - inhaber
   - pdl
@@ -51,19 +55,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Hinweis PflAPrV §4
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offen: exakte Jahres-Fortbildungsstunden für Praxisanleitung (PflAPrV §4 Abs. 3, häufig 24 h/Jahr genannt), exakte Sanktionsnorm
-  (vermutlich kein OWi-Tatbestand sondern Verlust der Trägereignung nach PflBG §8 und Refinanzierungs-Rückforderung über Ausgleichsfonds).
-  Aufbewahrungsfrist für Ausbildungsnachweise wortlautlich klären — daher hier null. weitere_folgen: Verlust der Eignung als
-  Träger der praktischen Ausbildung kann faktisch zum Entzug der Ausbildungsberechtigung führen; entzug-betriebserlaubnis
-  ist nicht 1:1 zutreffend, aber semantisch nächste verfügbare Enum-Option — im Review prüfen, ob Enum erweitert werden sollte
-  (z.B. entzug-ausbildungsberechtigung).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle: ''§ 4 Absatz 1
+  Satz 1 (10%-Quote)'' ist FALSCH — die 10%-Quote (''mindestens 10 Prozent der während eines Einsatzes
+  zu leistenden p FIX: quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikation
+  gegen Live-Primärquelle gesetze-im-internet.de und buzer.de). FIX: recherche_notiz: Die als offen markierte
+  Jahres-Fortbildungsstundenzahl ist nun BESTÄTIGT — § 4 Absatz 3 PflAPrV verlangt wörtlich ''kontinuierliche,
+  i OFFEN: aufbewahrung_jahre ist null: Aufbewahrungsfrist für Anleitungsdokumentation/Ausbildungsnachweise
+  ist in PflAPrV/PflBG ni OFFEN: Genaue Refinanzierungs-/Rückforderungsmechanik bei Quotenverstoß (Ausgleichsfonds,
+  §§ 26 ff. PflBG, PflAFinV, Landesrech || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
+  manuell verifizieren vor Atlas-Reife review. Offen: exakte Jahres-Fortbildungsstunden für Praxisanleitung
+  (PflAPrV §4 Abs. 3, häufig 24 h/Jahr genannt), exakte Sanktionsnorm (vermutlich kein OWi-Tatbestand
+  sondern Verlust der Trägereignung nach PflBG §8 und Refinanzierungs-Rückforderung über Ausgleichsfonds).
+  Aufbewahrungsfrist für Ausbildungsnachweise wortlautlich klären — daher hier null. weitere_folgen: Verlust
+  der Eignung als Träger der praktischen Ausbildung kann faktisch zum Entzug der Ausbildungsberechtigung
+  führen; entzug-betriebserlaubnis ist nicht 1:1 zutreffend, aber semantisch nächste verfügbare Enum-Option
+  — im Review prüfen, ob Enum erweitert werden sollte (z.B. entzug-ausbildungsberechtigung).'
 inferenz:
 - wenn:
     org.ausbildende_einrichtung: true
@@ -76,9 +93,10 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: Wenn der Pflegedienst Auszubildende der generalistischen Pflegeausbildung praktisch ausbildet (org.ausbildende_einrichtung=true)
-      und im Geltungsbereich (Pflege-Settings) tätig ist, greift die 10%-Praxisanleitungspflicht nach PflAPrV §4 Abs. 1 zwingend.
-      Nachweis über Anleitungsprotokolle und Qualifikationsnachweise erforderlich.
+    begruendung: Wenn der Pflegedienst Auszubildende der generalistischen Pflegeausbildung praktisch ausbildet
+      (org.ausbildende_einrichtung=true) und im Geltungsbereich (Pflege-Settings) tätig ist, greift die
+      10%-Praxisanleitungspflicht nach PflAPrV §4 Abs. 1 zwingend. Nachweis über Anleitungsprotokolle
+      und Qualifikationsnachweise erforderlich.
     next_steps:
     - Qualifikationsnachweise der Praxisanleiter:innen (300h-Basis + jährliche Fortbildung) sammeln
     - Anleitungsplan/Einsatzplan mit 10%-Quote pro Einsatz dokumentieren
@@ -89,8 +107,8 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: Solange der Pflegedienst keine Pflegeauszubildenden praktisch ausbildet (org.ausbildende_einrichtung=false),
-      greift die 10%-Praxisanleitungspflicht nicht. Sobald jedoch eine Ausbildungstätigkeit aufgenommen wird (Trägerschaft
-      oder Kooperations-Einsatzort), wird die Pflicht sofort schlagend.
+      greift die 10%-Praxisanleitungspflicht nicht. Sobald jedoch eine Ausbildungstätigkeit aufgenommen
+      wird (Trägerschaft oder Kooperations-Einsatzort), wird die Pflicht sofort schlagend.
     next_steps:
     - Bei Aufnahme von Auszubildenden Profil aktualisieren (org.ausbildende_einrichtung=true)
     - Vorab Praxisanleiter:in qualifizieren (300h-Berufspädagogik) damit ab Tag 1 Anleitung möglich ist
@@ -106,10 +124,34 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Die PflAPrV §4 gilt nur für die generalistische Pflegeausbildung in den klassischen Pflege-Settings. Reine
-      Hospiz-, betreutes-Wohnen- oder Pflege-WG-Angebote ohne Ausbildungsträgerschaft in einem der genannten Pflege-Settings
-      fallen nicht unter diese 10%-Quote.
+    begruendung: Die PflAPrV §4 gilt nur für die generalistische Pflegeausbildung in den klassischen Pflege-Settings.
+      Reine Hospiz-, betreutes-Wohnen- oder Pflege-WG-Angebote ohne Ausbildungsträgerschaft in einem der
+      genannten Pflege-Settings fallen nicht unter diese 10%-Quote.
     next_steps:
-    - Falls doch Auszubildende eingesetzt werden, prüfen, ob sie als Kooperations-Einsatz einer anderen Trägereinrichtung
-      kommen — dann gilt die Pflicht für die kooperierende Einrichtung
+    - Falls doch Auszubildende eingesetzt werden, prüfen, ob sie als Kooperations-Einsatz einer anderen
+      Trägereinrichtung kommen — dann gilt die Pflicht für die kooperierende Einrichtung
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'fundstelle_in_quelle: ''§ 4 Absatz 1 Satz 1 (10%-Quote)'' ist FALSCH — die 10%-Quote (''mindestens
+    10 Prozent der während eines Einsatzes zu leistenden praktischen Ausbildungszeit'') steht in § 4 Absatz
+    1'
+  - 'quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikation gegen Live-Primärquelle
+    gesetze-im-internet.de und buzer.de).'
+  - 'recherche_notiz: Die als offen markierte Jahres-Fortbildungsstundenzahl ist nun BESTÄTIGT — § 4 Absatz
+    3 PflAPrV verlangt wörtlich ''kontinuierliche, insbesondere berufspädagogische Fortbildung im Umfa'
+  - 'pflicht.beschreibung: ''Basis 300 Stunden'' ist inhaltlich korrekt, sollte aber präzisiert werden
+    auf ''berufspädagogische Zusatzqualifikation von mindestens 300 Stunden (§ 4 Abs. 3 PflAPrV)''. Zusätzlich'
+  - 'sanktion.weitere_folgen / recherche_notiz: Die Selbsteinschätzung ist korrekt — kein OWi nach § 57
+    PflBG; faktische Sanktion = Verlust der Trägereignung (§ 8 i.V.m. § 7 PflBG) und Refinanzierungsrisik'
+  - 'tags: ''pflaprv'' korrekt; Tag ''pflbg'' irreführend, da die tragende Norm die PflAPrV (Verordnung)
+    ist, nicht das PflBG (Gesetz) — die id ''pflbg-praxisanleitung-10prozent'' und der pflbg-Tag suggerieren
+    P'

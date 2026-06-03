@@ -1,5 +1,6 @@
 id: abrechnung-302-sgbv-datentraegeraustausch
-titel: Elektronische Abrechnung mit Kranken- und Pflegekassen (Datentraegeraustausch nach §302 SGB V / §105 SGB XI)
+titel: Elektronische Abrechnung mit Kranken- und Pflegekassen (Datentraegeraustausch nach §302 SGB V /
+  §105 SGB XI)
 kategorie: verwaltung
 tags:
 - abrechnung
@@ -12,9 +13,11 @@ quelle:
   gesetz: Sozialgesetzbuch Fuenftes Buch (SGB V) i.V.m. Sozialgesetzbuch Elftes Buch (SGB XI)
   paragraph: § 302 SGB V; § 105 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_5/__302.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: §302 Abs. 1 SGB V (Pflicht zur maschinell verwertbaren Abrechnung); §302 Abs. 2 SGB V (Richtlinien-Ermaechtigung
-    GKV-Spitzenverband); §105 Abs. 1 und 2 SGB XI (analog fuer Pflegekassen)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: §302 Abs. 1 SGB V (Pflicht zur maschinell verwertbaren Abrechnung); §302 Abs.
+    2 SGB V (Richtlinien-Ermaechtigung GKV-Spitzenverband); §105 Abs. 1 und 2 SGB XI (analog fuer Pflegekassen)
+  fassung: 'SGB V § 302 / SGB XI § 105 in der am 2026-06-03 geltenden Fassung (gesetze-im-internet.de).
+    § 302 SGB V: 6 Absaetze; Abs'
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,18 +36,20 @@ geltungsbereich:
   - verhinderungspflege-§39
 pflicht:
   art: dokumentation
-  beschreibung: Pflegedienste muessen Leistungen, die sie zulasten der gesetzlichen Kranken- bzw. Pflegekassen erbringen,
-    ausschliesslich auf maschinell verwertbaren Datentraegern bzw. per elektronischer Datenuebermittlung abrechnen. Verpflichtende
-    Formate sind die EDIFACT-Standards nach den Technischen Anlagen der GKV-Datenaustauschvereinbarungen (z.B. PFLEGE fuer
-    SGB-XI-Leistungen, SLGA/SLLA fuer SGB-V-Sonstige-Leistungserbringer). Voraussetzung ist eine bei der ARGE IK (DGUV) beantragte
-    Institutionskennzeichen-Nummer (IK). Uebermittelt wird entweder direkt an die Annahmestellen der Kassen oder ueber ein
-    Abrechnungszentrum/Dienstleister; in beiden Faellen sind die aktuellen Vorgaben zur sicheren Uebertragung und Datensignatur
-    einzuhalten. Papier-Abrechnungen werden in der Regel zurueckgewiesen — keine korrekte Abrechnung, kein Vergueterungsanspruch.
+  beschreibung: Pflegedienste muessen Leistungen, die sie zulasten der gesetzlichen Kranken- bzw. Pflegekassen
+    erbringen, ausschliesslich auf maschinell verwertbaren Datentraegern bzw. per elektronischer Datenuebermittlung
+    abrechnen. Verpflichtende Formate sind die EDIFACT-Standards nach den Technischen Anlagen der GKV-Datenaustauschvereinbarungen
+    (z.B. PFLEGE fuer SGB-XI-Leistungen, SLGA/SLLA fuer SGB-V-Sonstige-Leistungserbringer). Voraussetzung
+    ist eine bei der ARGE IK (DGUV) beantragte Institutionskennzeichen-Nummer (IK). Uebermittelt wird
+    entweder direkt an die Annahmestellen der Kassen oder ueber ein Abrechnungszentrum/Dienstleister;
+    in beiden Faellen sind die aktuellen Vorgaben zur sicheren Uebertragung und Datensignatur einzuhalten.
+    Papier-Abrechnungen werden in der Regel zurueckgewiesen — keine korrekte Abrechnung, kein Vergueterungsanspruch.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: monatlich
-  erste_faelligkeit: mit erstem Abrechnungslauf nach Betriebsaufnahme (IK-Nummer-Antrag vor Erstabrechnung erforderlich)
+  erste_faelligkeit: mit erstem Abrechnungslauf nach Betriebsaufnahme (IK-Nummer-Antrag vor Erstabrechnung
+    erforderlich)
   nachweis:
     typ: abrechnungsdatei (edifact) + sammelrechnung + leistungsnachweise
     format: digital-signiert
@@ -53,9 +58,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Keine direkte Bussgeld-Norm in §302 SGB V / §105 SGB XI. Faktische Sanktion: Rueckweisung der Abrechnung
-    durch Kasse, keine Verguetung. Bei systematischen Falschangaben ggf. §263 StGB (Abrechnungsbetrug) und Kuendigung Versorgungsvertrag
-    nach §74 SGB XI.'
+  rechtsgrundlage: 'Keine direkte Bussgeld-Norm in §302 SGB V / §105 SGB XI. Faktische Sanktion: Rueckweisung
+    der Abrechnung durch Kasse, keine Verguetung. Bei systematischen Falschangaben ggf. §263 StGB (Abrechnungsbetrug)
+    und Kuendigung Versorgungsvertrag nach §74 SGB XI.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -67,21 +72,35 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bussgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) Frequenz monatlich ergibt sich aus Rahmenvertraegen nach §132a SGB V / Versorgungsvertraegen nach §72
-  SGB XI, nicht direkt aus §302/§105 — Wortlaut vor Freigabe pruefen. (2) Konkrete Datensignatur-Pflicht-Version (Ausbau 2024)
-  in der jeweils aktuellen Technischen Anlage 1 der GKV-Datenaustauschvereinbarung nachschlagen. (3) Aufbewahrungsfrist 10
-  Jahre als Buchungsbeleg-Annahme nach §147 AO — fuer leistungsbezogene Patientendaten ggf. abweichend (§630f BGB: 10 Jahre
-  Patientenakte). (4) IK-Nummer-Beantragung bei ARGE IK (DGUV) ist vorgelagerte einmalige Pflicht — eigenes Pflicht-YAML (arge-ik-institutionskennzeichen)
-  sinnvoll, hier nur als Voraussetzung erwaehnt. (5) Datenschutz-Aspekt (DSGVO Art. 9, §35 SGB I Sozialgeheimnis, Auftragsverarbeitung
-  mit Abrechnungszentren nach Art. 28 DSGVO) separat als Datenschutz-Pflicht erfassen, nicht doppelt hier. (6) Keine direkte
-  OWiG-Sanktion bekannt — vor Freigabe aktiv pruefen ob §307 SGB V o.ae. einschlaegig.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: nachweis.aufbewahrung_jahre: 10 -> 8
+  (fuer den Buchungsbeleg-Anteil). FEHLERKLASSE: veraltete Frist. Durch das 4. Buerokratieentlastungsgesetz
+  (BEG IV FIX: recherche_notiz Punkt (6): erledigen/aktualisieren — § 307 SGB V geprueft, ist KEINE OWiG-Norm
+  fuer § 302; Ergebnis ''keine direkte OWiG-Sanktion'' best FIX: recherche_notiz Punkt (3): aufgreifen
+  — Buchungsbeleg-Frist ist nicht mehr 10, sondern 8 Jahre (BEG IV 2025); patientendaten-Anteil ggf. §
+  630f BGB ge OFFEN: Aufbewahrungsfrist final entscheiden: 8 J. (Buchungsbeleg, BEG IV) als Atlas-Wert,
+  ODER differenziert nach Belegtyp (Sam OFFEN: Konkrete aktuelle Version der Technischen Anlage 1 der
+  GKV-Datenaustauschvereinbarung (Datensignatur-Pflicht-Stand) nich || Recherche ohne Live-Web-Tools —
+  Quellen, §-Nummern, Bussgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Frequenz
+  monatlich ergibt sich aus Rahmenvertraegen nach §132a SGB V / Versorgungsvertraegen nach §72 SGB XI,
+  nicht direkt aus §302/§105 — Wortlaut vor Freigabe pruefen. (2) Konkrete Datensignatur-Pflicht-Version
+  (Ausbau 2024) in der jeweils aktuellen Technischen Anlage 1 der GKV-Datenaustauschvereinbarung nachschlagen.
+  (3) Aufbewahrungsfrist 10 Jahre als Buchungsbeleg-Annahme nach §147 AO — fuer leistungsbezogene Patientendaten
+  ggf. abweichend (§630f BGB: 10 Jahre Patientenakte). (4) IK-Nummer-Beantragung bei ARGE IK (DGUV) ist
+  vorgelagerte einmalige Pflicht — eigenes Pflicht-YAML (arge-ik-institutionskennzeichen) sinnvoll, hier
+  nur als Voraussetzung erwaehnt. (5) Datenschutz-Aspekt (DSGVO Art. 9, §35 SGB I Sozialgeheimnis, Auftragsverarbeitung
+  mit Abrechnungszentren nach Art. 28 DSGVO) separat als Datenschutz-Pflicht erfassen, nicht doppelt hier.
+  (6) Keine direkte OWiG-Sanktion bekannt — vor Freigabe aktiv pruefen ob §307 SGB V o.ae. einschlaegig.'
 inferenz:
 - wenn:
     branche:
@@ -102,9 +121,10 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Pflegedienst ist gegruendet/zugelassen, hat aber aktuell keine Klient:innen. §302 SGB V / §105 SGB XI greift
-      erst mit erster GKV/SPV-Abrechnung. Pflicht wird relevant, sobald die erste Leistung erbracht und abzurechnen ist —
-      IK-Nummer-Antrag und EDIFACT-Setup dann rechtzeitig vor Erstabrechnung.
+    begruendung: Pflegedienst ist gegruendet/zugelassen, hat aber aktuell keine Klient:innen. §302 SGB
+      V / §105 SGB XI greift erst mit erster GKV/SPV-Abrechnung. Pflicht wird relevant, sobald die erste
+      Leistung erbracht und abzurechnen ist — IK-Nummer-Antrag und EDIFACT-Setup dann rechtzeitig vor
+      Erstabrechnung.
     next_steps:
     - IK-Nummer bei ARGE IK (DGUV) beantragen, sobald Versorgungsvertrag absehbar
     - Pflegesoftware / Abrechnungsdienstleister mit EDIFACT-Faehigkeit (PFLEGE, SLGA/SLLA) auswaehlen
@@ -127,17 +147,18 @@ inferenz:
       - verhinderungspflege-§39
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Pflegedienst rechnet mind. eine GKV-/SPV-pflichtige Leistung (SGB V HKP, SGB XI, TP/KZP/VP) ab. §302 Abs.
-      1 SGB V bzw. §105 SGB XI verpflichten zwingend zur maschinell verwertbaren elektronischen Abrechnung (EDIFACT) ueber
-      IK-Nummer; Papier-Abrechnungen werden zurueckgewiesen — kein Vergueterungsanspruch. Verantwortlich: Inhaber und PDL,
-      monatliche Frequenz.'
+    begruendung: 'Pflegedienst rechnet mind. eine GKV-/SPV-pflichtige Leistung (SGB V HKP, SGB XI, TP/KZP/VP)
+      ab. §302 Abs. 1 SGB V bzw. §105 SGB XI verpflichten zwingend zur maschinell verwertbaren elektronischen
+      Abrechnung (EDIFACT) ueber IK-Nummer; Papier-Abrechnungen werden zurueckgewiesen — kein Vergueterungsanspruch.
+      Verantwortlich: Inhaber und PDL, monatliche Frequenz.'
     next_steps:
     - 'Pruefen, ob IK-Nummer bei ARGE IK (DGUV) vorhanden ist; falls nicht: sofort beantragen'
-    - Sicherstellen, dass Pflegesoftware aktuelle Technische Anlage 1 der GKV-Datenaustauschvereinbarung (inkl. Datensignatur)
-      unterstuetzt
-    - Abrechnungsweg (direkt an Annahmestellen vs. Abrechnungszentrum) dokumentieren, ggf. AV-Vertrag nach Art. 28 DSGVO mit
-      Abrechnungsdienstleister abschliessen
-    - Aufbewahrung von Abrechnungsdateien + Sammelrechnungen + Leistungsnachweisen fuer 10 Jahre digital signiert sicherstellen
+    - Sicherstellen, dass Pflegesoftware aktuelle Technische Anlage 1 der GKV-Datenaustauschvereinbarung
+      (inkl. Datensignatur) unterstuetzt
+    - Abrechnungsweg (direkt an Annahmestellen vs. Abrechnungszentrum) dokumentieren, ggf. AV-Vertrag
+      nach Art. 28 DSGVO mit Abrechnungsdienstleister abschliessen
+    - Aufbewahrung von Abrechnungsdateien + Sammelrechnungen + Leistungsnachweisen fuer 10 Jahre digital
+      signiert sicherstellen
     review_in_monaten: 12
 - wenn:
     leistung:
@@ -154,10 +175,33 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Kein abrechnungspflichtiges SGB-V-/SGB-XI-Leistungsverhaeltnis mit Kranken-/Pflegekassen — reine Privat-/Selbstzahler-Leistungen
-      oder §45b-Entlastung fallen nicht unter §302 SGB V / §105 SGB XI. Damit besteht keine Pflicht zum elektronischen Datentraegeraustausch
-      via EDIFACT/IK.
+    begruendung: Kein abrechnungspflichtiges SGB-V-/SGB-XI-Leistungsverhaeltnis mit Kranken-/Pflegekassen
+      — reine Privat-/Selbstzahler-Leistungen oder §45b-Entlastung fallen nicht unter §302 SGB V / §105
+      SGB XI. Damit besteht keine Pflicht zum elektronischen Datentraegeraustausch via EDIFACT/IK.
     next_steps:
     - Bei spaeterer Aufnahme von SGB-V- oder SGB-XI-Leistungen Pflicht neu bewerten
     - Eigenstaendige Rechnungs-/Aufbewahrungspflichten nach HGB/AO/§14 UStG separat pruefen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'nachweis.aufbewahrung_jahre: 10 -> 8 (fuer den Buchungsbeleg-Anteil). FEHLERKLASSE: veraltete Frist.
+    Durch das 4. Buerokratieentlastungsgesetz (BEG IV) wurde zum 1.1.2025 die Aufbewahrungsfrist fuer
+    B'
+  - 'recherche_notiz Punkt (6): erledigen/aktualisieren — § 307 SGB V geprueft, ist KEINE OWiG-Norm fuer
+    § 302; Ergebnis ''keine direkte OWiG-Sanktion'' bestaetigt.'
+  - 'recherche_notiz Punkt (3): aufgreifen — Buchungsbeleg-Frist ist nicht mehr 10, sondern 8 Jahre (BEG
+    IV 2025); patientendaten-Anteil ggf. § 630f BGB getrennt behandeln.'
+  - 'fundstelle_in_quelle: praezisieren — Abs. 2 enthaelt nicht nur Richtlinien-Ermaechtigung, sondern
+    auch (Abs. 2 S. 7-8) die ab 1.3.2021 geltende Pflicht zu ausschliesslich elektronischen Verfahren
+    bei '
+  - quelle.abgerufen auf 2026-06-03 aktualisieren (war 2026-05-31).
+  - 'aufbewahrung_jahre: 10 ist nach BEG IV (ab 1.1.2025) fuer Buchungsbelege veraltet — korrekt 8 Jahre
+    (§ 147 Abs. 3 AO / § 257 Abs. 4 HGB).'

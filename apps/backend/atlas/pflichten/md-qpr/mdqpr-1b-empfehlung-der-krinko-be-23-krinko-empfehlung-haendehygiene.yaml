@@ -1,0 +1,64 @@
+id: mdqpr-1b-empfehlung-der-krinko-be-23-krinko-empfehlung-haendehygiene
+titel: KRINKO-Empfehlung 'Händehygiene in Einrichtungen des Gesundheitswesens' (2016) — der inhaltliche
+  Maßstab des Items
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: 'Empfehlung der KRINKO beim RKI: ''Händehygiene in Einrichtungen des Gesundheitswesens'', Bundesgesundheitsblatt
+    2016; 59: 1189-1220 (DOI 10.1007/s00103-016-2416-6; Publikationsdatum 24.08.2016); Erratum Bundesgesundheitsbl
+    2016; 59: 1503-1504'
+  paragraph: KRINKO-Empfehlung Händehygiene 2016 (Bundesgesundheitsbl. 59:1189-1220) auf Grundlage § 23
+    Abs. 1 IfSG
+  link: https://www.rki.de/DE/Themen/Infektionskrankheiten/Krankenhaushygiene/KRINKO/Empfehlungen-der-KRINKO/Basishygiene/Downloads/Haendehyg_Rili.html
+  abgerufen: '2026-06-03'
+  fassung: Fassung 2016 inkl. Erratum 11/2016; per 2026 weiterhin gültige KRINKO-Händehygiene-Empfehlung
+    (keine Neufassung in Kraft
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Definiert die fachlichen ''relevanten Aspekte der Basis- und Händehygiene'', auf die
+    das Item abstellt: hygienische Händedesinfektion, Händewaschen, Hautschutz/Hautpflege, Indikationen/''5
+    Momente'' der Händehygiene, Handschuhgebrauch, chirurgische Händedesinfektion sowie Bereitstellung/Compliance.
+    Aktuell gültige Fassung (Stand 24.08.2016, inkl. Erratum 11/2016); per 2026 weiterhin in Kraft, keine
+    Neufassung. RKI-Download-Seite am 03.06.2026 erreichbar/bestätigt.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.2
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | Erfüllung: Eigene Händehygiene-Standards inhaltlich an diese
+  Empfehlung angleichen (5 Indikationen, Einreibemethode, Hautschutzplan, Handschuh-/Schmuck-/Nagel-Regeln);
+  Schulungsnachweise und Spenderausstattung dokumentieren; stets auf die jeweils aktuelle RKI-Fassung
+  verweisen.'

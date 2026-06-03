@@ -12,8 +12,10 @@ quelle:
   gesetz: Bürgerliches Gesetzbuch (BGB), §§ 630d, 630e — Behandlungsvertrag
   paragraph: §§ 630d, 630e
   link: https://www.gesetze-im-internet.de/bgb/__630e.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 630d Abs. 1 (Einwilligung), § 630e Abs. 1 und 2 (Inhalt und Form der Aufklärung)
+  fassung: Fassung seit 01.01.2023 (zuletzt geändert durch Gesetz zur Reform des Vormundschafts- und Betreuungsrechts
+    v. 04.05.2021
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,20 +32,22 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: dokumentation
-  beschreibung: 'Vor jeder pflegerischen oder behandlungspflegerischen Maßnahme muss die zu pflegende Person (oder bei Einwilligungsunfähigkeit
-    der rechtlich befugte Vertreter — Betreuer mit Aufgabenkreis Gesundheitssorge oder Bevollmächtigter mit Vorsorgevollmacht)
-    verständlich aufgeklärt werden und einwilligen. Aufklärung erfolgt grundsätzlich mündlich (Gespräch), schriftliche Unterlagen
-    ergänzen, ersetzen das Gespräch aber nicht. Inhalt: Art, Umfang, Durchführung, zu erwartende Folgen und Risiken sowie
-    Notwendigkeit, Dringlichkeit, Eignung und Erfolgsaussichten — und mögliche Alternativen. Bei Demenz/Einwilligungsunfähigkeit
-    zusätzlich: prüfen, wer rechtlich befugt ist (Angehörige ohne Vollmacht/Betreuung sind NICHT automatisch berechtigt);
-    mutmaßlicher Wille beachten; Patient ist nach § 630e Abs. 5 entsprechend seinem Verständnis einzubeziehen. Aufklärung
-    und Einwilligung sind nachweisfähig zu dokumentieren (Pflegeakte / Pflegevertrag mit anlassbezogenen Ergänzungen).'
+  beschreibung: 'Vor jeder pflegerischen oder behandlungspflegerischen Maßnahme muss die zu pflegende
+    Person (oder bei Einwilligungsunfähigkeit der rechtlich befugte Vertreter — Betreuer mit Aufgabenkreis
+    Gesundheitssorge oder Bevollmächtigter mit Vorsorgevollmacht) verständlich aufgeklärt werden und einwilligen.
+    Aufklärung erfolgt grundsätzlich mündlich (Gespräch), schriftliche Unterlagen ergänzen, ersetzen das
+    Gespräch aber nicht. Inhalt: Art, Umfang, Durchführung, zu erwartende Folgen und Risiken sowie Notwendigkeit,
+    Dringlichkeit, Eignung und Erfolgsaussichten — und mögliche Alternativen. Bei Demenz/Einwilligungsunfähigkeit
+    zusätzlich: prüfen, wer rechtlich befugt ist (Angehörige ohne Vollmacht/Betreuung sind NICHT automatisch
+    berechtigt); mutmaßlicher Wille beachten; Patient ist nach § 630e Abs. 5 entsprechend seinem Verständnis
+    einzubeziehen. Aufklärung und Einwilligung sind nachweisfähig zu dokumentieren (Pflegeakte / Pflegevertrag
+    mit anlassbezogenen Ergänzungen).'
   verantwortlich:
   - pdl
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme der Pflege (Erst-Aufklärung im Rahmen des Pflegevertrags) und vor jeder neuen/veränderten
-    Maßnahme
+  erste_faelligkeit: vor Aufnahme der Pflege (Erst-Aufklärung im Rahmen des Pflegevertrags) und vor jeder
+    neuen/veränderten Maßnahme
   nachweis:
     typ: aufklaerungs-und-einwilligungsdokumentation
     format: pdf
@@ -52,9 +56,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine OWi-Norm in §§ 630d/e BGB selbst — Verstoß wirkt zivilrechtlich (Schadensersatz nach §§ 280, 823
-    BGB; fehlende Rechtfertigung bei körperlichem Eingriff kann Körperverletzung nach § 223 StGB sein) und kann zu Beanstandungen
-    in der MD-Qualitätsprüfung sowie zur Kündigung des Versorgungsvertrags nach SGB XI führen.
+  rechtsgrundlage: Keine OWi-Norm in §§ 630d/e BGB selbst — Verstoß wirkt zivilrechtlich (Schadensersatz
+    nach §§ 280, 823 BGB; fehlende Rechtfertigung bei körperlichem Eingriff kann Körperverletzung nach
+    § 223 StGB sein) und kann zu Beanstandungen in der MD-Qualitätsprüfung sowie zur Kündigung des Versorgungsvertrags
+    nach SGB XI führen.
   weitere_folgen:
   - schadensersatz
   - versorgungsvertrag-kuendigung
@@ -71,19 +76,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, §-Wortlaut und Aufbewahrungsfrist menschlich zu verifizieren
+  aenderung: initial erfasst — Recherche ohne Live-Web-Tools, §-Wortlaut und Aufbewahrungsfrist menschlich
+    zu verifizieren
   bearbeiter: claude-opus-4-7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Verwandte Pflichten in separaten YAMLs anlegen: (1) FeM/Fixierung mit richterlicher Genehmigung nach § 1831 BGB n.F. (Kategorie:
-  patientenrechte oder strafrechtsrisiko), (2) Datenschutz-Einwilligung nach DSGVO Art. 6/7/9 (Kategorie: datenschutz), (3)
-  Pflegevertrag-Schriftform nach § 120 SGB XI (Kategorie: verwaltung). Aufbewahrungsfrist 10 Jahre orientiert sich an § 630f
-  Abs. 3 BGB (Patientenakte) — Übertragbarkeit auf reine Pflegedokumentation strittig, menschlich klären. MD-QPR-Aspekt-Codes
-  (qb...) sind nicht eindeutig benannt — pruefteil 1a (Versorgungsergebnisse) und 1b (Versorgungsprozesse) sind plausibel,
-  qb-Codes bewusst leer gelassen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: amtliche Titel der Paragraphen
+  ergänzen — § 630d = ''Einwilligung'', § 630e = ''Aufklärungspflichten'' (verifiziert gesetze-im-internet.de)
+  FIX: fundstelle_in_quelle: § 630e Abs. 4 ergänzen. Die Aufklärung des einwilligungsberechtigten Vertreters
+  bei Einwilligungsunfähigkeit ist exakt in § 630e FIX: § 630e Abs. 5 ist KORREKT zitiert (Einbeziehung
+  des Patienten ''entsprechend seinem Verständnis'' im Fall des § 630d Abs. 1 Satz 2) — bestätigt, keine
+  K OFFEN: pflicht.art final entscheiden: reine ''dokumentation'' beibehalten (Atlas-Nachweis-Fokus) ODER
+  auf gemischte Handlungs-+Do OFFEN: md_qpr_aspekt: pruefteil 1a/1b und leere qb-Codes sind weiterhin
+  nur plausibilisiert, nicht gegen die aktuelle MD-QPR-Ri || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Verwandte Pflichten in separaten YAMLs
+  anlegen: (1) FeM/Fixierung mit richterlicher Genehmigung nach § 1831 BGB n.F. (Kategorie: patientenrechte
+  oder strafrechtsrisiko), (2) Datenschutz-Einwilligung nach DSGVO Art. 6/7/9 (Kategorie: datenschutz),
+  (3) Pflegevertrag-Schriftform nach § 120 SGB XI (Kategorie: verwaltung). Aufbewahrungsfrist 10 Jahre
+  orientiert sich an § 630f Abs. 3 BGB (Patientenakte) — Übertragbarkeit auf reine Pflegedokumentation
+  strittig, menschlich klären. MD-QPR-Aspekt-Codes (qb...) sind nicht eindeutig benannt — pruefteil 1a
+  (Versorgungsergebnisse) und 1b (Versorgungsprozesse) sind plausibel, qb-Codes bewusst leer gelassen.'
 inferenz:
 - wenn:
     branche:
@@ -95,16 +114,20 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: '§§ 630d/e BGB gelten für jeden Behandlungs-/Pflegevertrag. Sobald pflegerische Maßnahmen erbracht werden
-      (alle Pflege-Settings), ist Aufklärung und Einwilligung vor Maßnahmenbeginn zwingend und dokumentationspflichtig. Frequenz:
-      anlassbezogen (Erst-Aufklärung beim Pflegevertrag + bei jeder neuen/veränderten Maßnahme).'
+    begruendung: '§§ 630d/e BGB gelten für jeden Behandlungs-/Pflegevertrag. Sobald pflegerische Maßnahmen
+      erbracht werden (alle Pflege-Settings), ist Aufklärung und Einwilligung vor Maßnahmenbeginn zwingend
+      und dokumentationspflichtig. Frequenz: anlassbezogen (Erst-Aufklärung beim Pflegevertrag + bei jeder
+      neuen/veränderten Maßnahme).'
     next_steps:
     - Aufklärungs- und Einwilligungsformular im Pflegevertrag verankern (Erst-Aufklärung vor Pflegeaufnahme)
-    - Prozess für anlassbezogene Folge-Aufklärung definieren (neue/veränderte Maßnahme → mündliches Gespräch + Dokumentation)
-    - 'Sonderprozess Einwilligungsunfähigkeit: Prüfen wer rechtlich befugt ist (Betreuer mit Aufgabenkreis Gesundheitssorge
-      / Bevollmächtigter mit Vorsorgevollmacht — NICHT automatisch Angehörige)'
-    - Aufbewahrungsfrist 10 Jahre in Akten-/Archivkonzept sicherstellen (Orientierung an § 630f Abs. 3 BGB)
-    - PDL/Inhaber schulen zu Inhalt (Art, Umfang, Risiken, Alternativen) und Form (mündlich, schriftlich nur ergänzend)
+    - Prozess für anlassbezogene Folge-Aufklärung definieren (neue/veränderte Maßnahme → mündliches Gespräch
+      + Dokumentation)
+    - 'Sonderprozess Einwilligungsunfähigkeit: Prüfen wer rechtlich befugt ist (Betreuer mit Aufgabenkreis
+      Gesundheitssorge / Bevollmächtigter mit Vorsorgevollmacht — NICHT automatisch Angehörige)'
+    - Aufbewahrungsfrist 10 Jahre in Akten-/Archivkonzept sicherstellen (Orientierung an § 630f Abs. 3
+      BGB)
+    - PDL/Inhaber schulen zu Inhalt (Art, Umfang, Risiken, Alternativen) und Form (mündlich, schriftlich
+      nur ergänzend)
     review_in_monaten: 12
 - wenn:
     branche:
@@ -116,10 +139,34 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht greift nur, wenn pflegerische/behandlungspflegerische Maßnahmen am Menschen erbracht werden. Reine
-      Settings ohne pflegerische Maßnahme (z.B. nur betreutes-wohnen ohne Pflege, hospiz mit eigener Aufklärungsregelung,
-      pflege-wg-§38a als reine Wohnform) fallen nicht in den Geltungsbereich dieser Pflicht-Definition.
+    begruendung: Pflicht greift nur, wenn pflegerische/behandlungspflegerische Maßnahmen am Menschen erbracht
+      werden. Reine Settings ohne pflegerische Maßnahme (z.B. nur betreutes-wohnen ohne Pflege, hospiz
+      mit eigener Aufklärungsregelung, pflege-wg-§38a als reine Wohnform) fallen nicht in den Geltungsbereich
+      dieser Pflicht-Definition.
     next_steps:
-    - 'Wenn doch pflegerische Maßnahmen erbracht werden (z.B. Hospizpflege durch eigene Pflegekräfte): Pflicht manuell auf
-      ''erforderlich'' setzen'
+    - 'Wenn doch pflegerische Maßnahmen erbracht werden (z.B. Hospizpflege durch eigene Pflegekräfte):
+      Pflicht manuell auf ''erforderlich'' setzen'
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: amtliche Titel der Paragraphen ergänzen — § 630d = ''Einwilligung'', § 630e = ''Aufklärungspflichten''
+    (verifiziert gesetze-im-internet.de). ''Behandlungsvertrag'' ist nur der Untertitel-/Kap'
+  - 'fundstelle_in_quelle: § 630e Abs. 4 ergänzen. Die Aufklärung des einwilligungsberechtigten Vertreters
+    bei Einwilligungsunfähigkeit ist exakt in § 630e Abs. 4 geregelt (''Ist nach § 630d Absatz 1 Satz
+    2'
+  - § 630e Abs. 5 ist KORREKT zitiert (Einbeziehung des Patienten 'entsprechend seinem Verständnis' im
+    Fall des § 630d Abs. 1 Satz 2) — bestätigt, keine Korrektur nötig.
+  - 'Aufbewahrungsfrist 10 Jahre ist VERIFIZIERT und nicht mehr ''strittig'': § 630f Abs. 2 BGB nennt
+    ''Einwilligungen und Aufklärungen'' ausdrücklich als Pflichtinhalt der Behandlungsakte, § 630f Abs.
+    3 BGB o'
+  - quelle.abgerufen auf 2026-06-03 aktualisieren (war 2026-05-31, vor Live-Verifikation).
+  - 'atlas_reife: von ''entwurf'' auf ''verifiziert''/''review'' anheben — alle tragenden Aussagen gegen
+    Primärquelle bestätigt.'

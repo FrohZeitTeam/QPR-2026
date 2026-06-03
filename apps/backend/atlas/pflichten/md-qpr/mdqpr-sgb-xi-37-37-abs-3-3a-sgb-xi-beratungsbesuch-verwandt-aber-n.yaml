@@ -1,0 +1,61 @@
+id: mdqpr-sgb-xi-37-37-abs-3-3a-sgb-xi-beratungsbesuch-verwandt-aber-n
+titel: § 37 Abs. 3 / 3a SGB XI — Beratungsbesuch (verwandt, aber NICHT die Pflicht hinter diesem Item)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: '§ 37 Abs. 3 (Pflicht zum halbjährlichen Beratungsbesuch) u. Abs. 3a (Zweck: Sicherung der
+    Qualität der häuslichen Pflege)'
+  link: https://www.gesetze-im-internet.de/sgb_11/__37.html
+  abgerufen: '2026-06-02'
+  fassung: SGB XI § 37, geltende Fassung (gesetze-im-internet.de, abgerufen 2026-06-02).
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Bestätigt an gesetze-im-internet.de (Überschrift: ''Pflegegeld für selbst beschaffte
+    Pflegehilfen''): § 37 Abs. 3 begründet die Pflicht (''Pflegebedürftige der Pflegegrade 2 bis 5, die
+    Pflegegeld ... beziehen, haben halbjährlich einmal eine Beratung in der eigenen Häuslichkeit abzurufen'').
+    Der Zweck steht in Abs. 3a: ''Die Beratung nach Absatz 3 dient der Sicherung der Qualität der häuslichen
+    Pflege sowie der regelmäßigen Hilfestellung und der praktischen pflegefachlichen Unterstützung der
+    häuslich Pflegenden.'' Thematisch eng verwandt (Erkennen/Gegensteuern bei Überforderung pflegender
+    Angehöriger), ABER: das QPR-Item QB1.3.2 prüft die laufende Pflegeleistung, nicht den Beratungsbesuch.
+    Reine Beratungsbesuche nach § 37 Abs. 3 sind aus der QPR-Personenstichprobe ausgenommen. Daher hier
+    Kontext/verwandte Pflicht, nicht tragende Norm.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.3.2
+  - qb2.9.2
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'Erfüllung: Nicht für dieses Item maßgeblich; nur erwähnen, falls der Dienst Beratungsbesuche
+  durchführt und Destabilisierungs-Hinweise dort dokumentiert — diese Dokumentation kann als Beleg dienen.'

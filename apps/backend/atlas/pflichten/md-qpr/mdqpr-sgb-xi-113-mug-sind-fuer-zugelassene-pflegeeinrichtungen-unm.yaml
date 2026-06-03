@@ -1,0 +1,90 @@
+id: mdqpr-sgb-xi-113-mug-sind-fuer-zugelassene-pflegeeinrichtungen-unm
+titel: MuG sind für zugelassene Pflegeeinrichtungen unmittelbar verbindlich
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: § 113 Abs. 1 Satz 11 SGB XI — "Sie sind für alle Pflegekassen und deren Verbände sowie für
+    die zugelassenen Pflegeeinrichtungen unmittelbar verbindlich." (letzter Satz des Abs. 1, unmittelbar
+    nach dem Bundesanzeiger-/Geltungssatz)
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-03'
+  fassung: geltende Fassung ab 01.01.2026 (zuletzt geändert durch das BEEP-Gesetz — Gesetz zur Befugniserweiterung
+    und Entbürokrati
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: schulung
+  beschreibung: '§113 ist die Ermächtigungs- und Verbindlichkeitsnorm: Die MuG (Pflegeprozess, Pflegedokumentation,
+    Ergebnisqualität, einrichtungsinternes QM) sind kraft Gesetzes unmittelbar verbindlich. Die unmittelbare
+    Verbindlichkeit ist der letzte Satz des Abs. 1 — in der ab 01.01.2026 geltenden Fassung (BEEP-Gesetz,
+    BGBl 2025 I Nr.371 v. 22.12.2025) Satz 11. Pinpoint am Volltext durchgezählt: Satz 1 Vereinbarung
+    MuG, Satz 2 Wohnformen-Ergänzung (§92c), Satz 3 Pflegeprozess/Doku-Voraussetzungen, Satz 4 elektronische
+    Pflegedoku, Satz 5 Verhältnismäßigkeit, Satz 6 Fort-/Weiterbildungen, Satz 7 Qualifikation Betreuungsdienste-Mitarbeiter
+    (§112a), Satz 8 regelmäßige Anpassung an med.-pflegefachl. Fortschritt, Satz 9 zeitliche Einsparungen,
+    Satz 10 Bundesanzeiger-Veröffentlichung/Geltung, Satz 11 unmittelbare Verbindlichkeit. (KORREKTUR
+    ggü. Vorfassung: nicht Satz 7.) Die unmittelbare Verbindlichkeit der MuG ergibt sich überdies aus
+    der MuG selbst (Präambel/Eingangstext), unabhängig vom exakten Satz-Pinpoint. Dadurch wird die in
+    der MuG definierte Pflicht zur Kompetenz-/Ergebnisevaluation rechtlich bindend.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.1.1
+  - qb1.3.2
+  - qb2.1.3
+  - qb2.10.1
+  - qb2.10.3
+  - qb2.2.1
+  - qb2.3.1
+  - qb2.5.3
+  - qb2.7.2
+  - qb2.7.3
+  - qb2.8.2
+  - qb2.9.4
+  - qb2.9.5
+  - qb3.1.4
+  - qb3.3.4
+  - qb4.1.3
+  - qb4.2.1
+  - qb4.2.2
+  - qb5.1.1
+  - qb5.1.3
+  - qb5.1.4
+  - qb5.2.1
+  - qb5.2.3
+  - qb5.2.4
+  - qb5.3.2
+  - qb5.3.5
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 26 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.9.4, qb2.9.5, qb3.1.4, qb4.2.2,
+  qb5.2.3, qb5.2.4) | Erfüllung: Trägt die Verbindlichkeit; selbst nichts zusätzlich zu dokumentieren
+  — der konkrete Nachweis erfolgt über die MuG-Inhalte (s.o.).'

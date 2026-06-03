@@ -1,0 +1,70 @@
+id: mdqpr-sgb-xi-72-versorgungsvertrags-baseline-gewaehr-fuer-eine-lei
+titel: 'Versorgungsvertrags-Baseline: Gewähr für eine leistungsfähige und wirtschaftliche pflegerische
+  Versorgung'
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: § 72 Abs. 3 Satz 1 Nr. 2 SGB XI (Voraussetzung des Versorgungsvertrags) i.V.m. § 71 SGB XI
+    (Begriff Pflegeeinrichtung); Konkretisierung über § 75 SGB XI (Landesrahmenverträge)
+  link: https://www.gesetze-im-internet.de/sgb_11/__72.html
+  abgerufen: '2026-06-02'
+  fassung: SGB XI §§ 71, 72, 75; Stand 2026 (geprüft 02.06.2026)
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: 'Der Versorgungsvertrag setzt voraus, dass die Pflegeeinrichtung „die Gewähr für eine
+    leistungsfähige und wirtschaftliche pflegerische Versorgung bietet“ (§ 72 Abs. 3 Satz 1 Nr. 2). KORREKTUR
+    ggü. Entwurf: Diese Gewähr-Klausel steht in Abs. 3 Satz 1 NUMMER 2, nicht in „Satz 1“ pauschal (Satz
+    1 ist nur der Einleitungssatz „Versorgungsverträge dürfen nur mit Pflegeeinrichtungen abgeschlossen
+    werden, die …“); die Formulierung „dem allgemein anerkannten Stand medizinisch-pflegerischer Erkenntnisse“
+    steht NICHT in § 72 Abs. 3 (sie gehört zu § 11 Abs. 1 Satz 1 bzw. dem QM-Erfordernis § 72 Abs. 3a).
+    HINWEIS (bekannte Gotcha): Diese Versorgungsvertrags-Kette ist die Baseline nahezu JEDER QPR-Pflicht
+    — kein besonderes Hochrisiko-Signal speziell für QB2.6.2.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.3.2
+  - qb2.10.2
+  - qb2.10.5
+  - qb2.6.2
+  - qb2.6.3
+  - qb2.9.3
+  - qb5.1.3
+  - qb5.3.4
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 8 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Inhalt/Konkretisierung über die Landesrahmenverträge
+  nach § 75 SGB XI (16 Bundesländer) — z.B. konkrete Leistungsinhalte/Qualitätsanforderungen für die Nahrungs-/Flüssigkeitsversorgung.
+  Für die spätere 16-Länder-Phase zu prüfen, hier nicht recherchiert. | Erfüllung: Allgemeiner Rahmen
+  — für QB2.6.2 keine eigenständige zusätzliche Handlung; relevant nur, soweit der Landesrahmenvertrag
+  spezifische Ernährungs-/Flüssigkeits-Leistungsstandards definiert.'

@@ -1,0 +1,75 @@
+id: mdqpr-sgb-v-37c-statutarische-grundlage-des-aki-anspruchs-und-verw
+titel: Statutarische Grundlage des AKI-Anspruchs und Verweis auf Richtlinie/Vertrag
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB V
+  paragraph: § 37c SGB V (Anspruch auf außerklinische Intensivpflege; Verordnung durch besonders qualifizierte
+    Vertragsärztin/Vertragsarzt) i.V.m. § 132l SGB V (Rahmenempfehlung Abs. 1/Abs. 2; Versorgungsvertrag
+    Abs. 5; Maßnahmen bei Vertragsverstößen als Pflichtinhalt der Rahmenempfehlung in Abs. 2 Nr. 8)
+  link: https://www.gesetze-im-internet.de/sgb_5/__37c.html
+  abgerufen: '2026-06-03'
+  fassung: 'SGB V § 37c / § 132l, geltende Fassung 2026 (Basis: Intensivpflege- und Rehabilitationsstärkungsgesetz/GKV-IPReG,
+    BGBl. '
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-v-haeusliche-krankenpflege
+pflicht:
+  art: dokumentation
+  beschreibung: '§ 37c Abs. 1 Satz 1 SGB V (verifiziert): ''Versicherte mit einem besonders hohen Bedarf
+    an medizinischer Behandlungspflege haben Anspruch auf außerklinische Intensivpflege''; die Leistung
+    ''bedarf der Verordnung durch eine Vertragsärztin oder einen Vertragsarzt, die oder der für die Versorgung
+    dieser Versicherten besonders qualifiziert ist''. Die nähere Ausgestaltung ist an die AKI-RL (§ 92/§
+    37c) und an die Rahmenempfehlung/Verträge nach § 132l SGB V delegiert. § 132l Abs. 1 letzter Satz
+    (verbatim verifiziert): ''Die Inhalte der Rahmenempfehlungen sind den Verträgen nach Absatz 5 zugrunde
+    zu legen.'' § 132l Abs. 2 listet die Pflichtinhalte der Rahmenempfehlung (Nr. 1-8), darunter Nr. 8
+    ''Maßnahmen bei Vertragsverstößen''; § 132l Abs. 5 ist die Vertragsebene und nennt in Nr. 1-4 die
+    zugelassenen Leistungserbringer-Typen (Wohneinheiten, § 43 SGB XI, § 103 SGB IX, Orte nach § 37c Abs.
+    2). § 37c ist die Basisnorm, nicht das spezifische Schwere-Signal. Alle drei Pinpoints an gesetze-im-internet.de
+    bestätigt.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.2
+  - qb3.2.3
+  - qb3.2.6
+  - qb3.2.7
+  - qb3.2.8
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 5 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
+    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
+    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.2, qb3.2.6) | OFFENE PINPOINTS
+  vor Freigabe prüfen (disputed QB-Items: qb3.2.6) | Erfüllung: Rechtlicher Rahmen; in der Prüfung dient
+  er als Verortung. Der Dienst muss die AKI nur erbringen, soweit ärztliche An-/Verordnung + Kassengenehmigung
+  vorliegen — die Notfall-/Gefährdungspflicht greift dann zwingend.'

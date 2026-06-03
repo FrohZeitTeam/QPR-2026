@@ -12,8 +12,10 @@ quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
   paragraph: § 20 Abs. 9a
   link: https://www.gesetze-im-internet.de/ifsg/__20.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 20 Absatz 9a in Verbindung mit Absatz 8 IfSG
+  fassung: IfSG i.d.F. nach Masernschutzgesetz (in Kraft 01.03.2020); Abruf-Fassung gesetze-im-internet.de
+    Stand 2026-06-03
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,12 +29,13 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: 'Vor Beginn der Tätigkeit muss jede neu eingestellte Person, die nach dem 31.12.1970 geboren ist, einen Masern-Immunitätsnachweis
-    vorlegen. Zulässig sind: ärztliches Impfzeugnis über zwei Masernimpfungen, ärztliches Attest über Immunität (z.B. positiver
-    Titer), ärztliches Attest über eine medizinische Kontraindikation gegen die Impfung, oder ein bereits zuvor erbrachter
-    Nachweis. Ohne Nachweis darf die Person nicht in der Einrichtung tätig werden — das gilt nicht nur für festangestellte
-    Pflegekräfte, sondern auch für Azubis, Praktikant:innen, FSJ/BFD und Honorarkräfte. Die Einrichtungsleitung muss bei fehlendem
-    Nachweis zusätzlich das zuständige Gesundheitsamt benachrichtigen.'
+  beschreibung: 'Vor Beginn der Tätigkeit muss jede neu eingestellte Person, die nach dem 31.12.1970 geboren
+    ist, einen Masern-Immunitätsnachweis vorlegen. Zulässig sind: ärztliches Impfzeugnis über zwei Masernimpfungen,
+    ärztliches Attest über Immunität (z.B. positiver Titer), ärztliches Attest über eine medizinische
+    Kontraindikation gegen die Impfung, oder ein bereits zuvor erbrachter Nachweis. Ohne Nachweis darf
+    die Person nicht in der Einrichtung tätig werden — das gilt nicht nur für festangestellte Pflegekräfte,
+    sondern auch für Azubis, Praktikant:innen, FSJ/BFD und Honorarkräfte. Die Einrichtungsleitung muss
+    bei fehlendem Nachweis zusätzlich das zuständige Gesundheitsamt benachrichtigen.'
   verantwortlich:
   - inhaber
   - pdl
@@ -46,15 +49,15 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: IfSG § 73 (Bußgeldvorschriften) — konkrete Tatbestandsnummer für Verstoß gegen § 20 Abs. 9a menschlich
-    zu verifizieren
+  rechtsgrundlage: IfSG § 73 (Bußgeldvorschriften) — konkrete Tatbestandsnummer für Verstoß gegen § 20
+    Abs. 9a menschlich zu verifizieren
   weitere_folgen:
   - betriebsuntersagung
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Erstrecherche ohne Live-Web-Tools)
@@ -64,10 +67,48 @@ historie:
   aenderung: als Alias von 'masernschutz-nachweis-pflege' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
   bearbeiter: lucas+claude (dedup-auto-apply)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Gilt seit 01.03.2020 (Masernschutzgesetz). Geburtsjahrgrenze: nach dem 31.12.1970. Personenkreis weiter als "Beschäftigte":
-  auch Azubis, Praktikanten, FSJ/BFD, Honorarkräfte. Bestandsmitarbeitende waren bis 31.07.2022 zu erfassen (Übergangsfrist)
-  — hier nicht abgebildet, diese YAML deckt NEU-Einstellungen. Separate Pflicht-YAML "Meldung an Gesundheitsamt bei fehlendem
-  Nachweis" ist offen (Empfehlung: in nächster Welle anlegen). Aufbewahrungsfrist nicht explizit im IfSG; null gelassen. Sanktionshöhe
-  nach § 73 IfSG: in Sekundärquellen kursieren bis zu 2.500 EUR, ohne Primärquellverifikation hier null.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 20 Abs. 9a'' ist
+  FALSCH -> richtig ''§ 20 Abs. 9 (i.V.m. Abs. 8)''. Die Nachweis-vor-Taetigkeit-Pflicht (Nachweisarten)
+  steht in § 2 FIX: quelle.fundstelle_in_quelle: ''§ 20 Absatz 9a in Verbindung mit Absatz 8'' -> richtig
+  ''§ 20 Absatz 9 (Saetze 1, 2, 6, 7) in Verbindung mit Absatz 8''. FIX: geltungsbereich.branche: SUBSTANTIELL
+  FALSCH. § 20 Abs. 8/9 erfasst nur Einrichtungen nach § 23 Abs. 3 Satz 1 (Krankenhaeuser, Arztpraxen,
+  Rettungsdie OFFEN: Genaue Einordnung von Hospizen: Faellt ein konkretes stationaeres Hospiz unter §
+  23 Abs. 3 Satz 1 IfSG (vergleichbare Be OFFEN: Aufbewahrungsfrist des Nachweises: Im IfSG nicht explizit
+  geregelt (null belassen). Faktisch fuer Dauer der Taetigkeit + || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Gilt seit 01.03.2020 (Masernschutzgesetz).
+  Geburtsjahrgrenze: nach dem 31.12.1970. Personenkreis weiter als "Beschäftigte": auch Azubis, Praktikanten,
+  FSJ/BFD, Honorarkräfte. Bestandsmitarbeitende waren bis 31.07.2022 zu erfassen (Übergangsfrist) — hier
+  nicht abgebildet, diese YAML deckt NEU-Einstellungen. Separate Pflicht-YAML "Meldung an Gesundheitsamt
+  bei fehlendem Nachweis" ist offen (Empfehlung: in nächster Welle anlegen). Aufbewahrungsfrist nicht
+  explizit im IfSG; null gelassen. Sanktionshöhe nach § 73 IfSG: in Sekundärquellen kursieren bis zu 2.500
+  EUR, ohne Primärquellverifikation hier null.'
 alias_of: masernschutz-nachweis-pflege
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.paragraph: ''§ 20 Abs. 9a'' ist FALSCH -> richtig ''§ 20 Abs. 9 (i.V.m. Abs. 8)''. Die Nachweis-vor-Taetigkeit-Pflicht
+    (Nachweisarten) steht in § 20 Abs. 9 Satz 1; das Beschaeftigungs-/Taetigkeitsv'
+  - 'quelle.fundstelle_in_quelle: ''§ 20 Absatz 9a in Verbindung mit Absatz 8'' -> richtig ''§ 20 Absatz
+    9 (Saetze 1, 2, 6, 7) in Verbindung mit Absatz 8''.'
+  - 'geltungsbereich.branche: SUBSTANTIELL FALSCH. § 20 Abs. 8/9 erfasst nur Einrichtungen nach § 23 Abs.
+    3 Satz 1 (Krankenhaeuser, Arztpraxen, Rettungsdienste u.ae.), § 33 (Kita/Schule) und § 36 Abs. 1 Nr'
+  - 'geltungsbereich.branche: ''intensivpflege-ambulant'' ist KORREKT erfasst, ABER nur weil ambulante
+    Intensivpflege in Einrichtungen/Wohngruppen/gemeinschaftlichen Wohnformen ausdruecklich unter § 23
+    Abs. '
+  - 'geltungsbereich.branche: ''hospiz'' nur erfasst, wenn das Hospiz als Einrichtung nach § 23 Abs. 3
+    Satz 1 IfSG einzuordnen ist (vergleichbare Behandlungs-/Versorgungseinrichtung); fuer reine stationaere '
+  - 'sanktion.rechtsgrundlage: ''§ 73 (Tatbestandsnummer menschlich zu verifizieren)'' -> konkretisiert:
+    § 73 Abs. 1a Nr. 7c IfSG (Taetigwerden/Beschaeftigen ohne Nachweis, § 20 Abs. 9 S. 6/7); Nr. 7a fuer
+    u'

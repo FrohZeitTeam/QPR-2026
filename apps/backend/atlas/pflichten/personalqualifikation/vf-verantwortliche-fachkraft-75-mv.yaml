@@ -1,0 +1,99 @@
+id: vf-verantwortliche-fachkraft-75-mv
+titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Mecklenburg-Vorpommern
+kategorie: personalqualifikation
+tags:
+- verantwortliche-fachkraft
+- landesrahmenvertrag
+- md-qpr-teil-1b
+- laenderrecht
+quelle:
+  gesetz: Rahmenvertrag gemäß § 75 Abs. 1 SGB XI zur Sicherstellung einer wirksamen und wirtschaftlichen
+    pflegerischen Versorgung der Versicherten durch ambulante Pflegeeinrichtungen (Mecklenburg-Vorpommern).
+    ERGÄNZT durch den Muster-Versorgungsvertrag gemäß § 72 SGB XI (MV) sowie — maßgeblich für die konkreten
+    VF-Kriterien — die bundeseinheitlichen 'Gemeinsamen Grundsätze und Maßstäbe zur Qualität und Qualitätssicherung
+    ... in der ambulanten Pflege' der Spitzenverbände der Pflegekassen (§ 113 SGB XI), die in MV im Zulassungsverfahren
+    angewandt werden.
+  paragraph: § 75 SGB XI (Landesrahmenvertrag)
+  link: https://www.biva.de/dokumente/gesetze/Landesrahmenvertrag_AP_MV.pdf
+  abgerufen: '2026-06-03'
+  fassung: 'Der über BIVA verfügbare MV-§75-Rahmenvertrag ist eine ältere, undatierte Fassung (Hinweise:
+    VdAK/AEV statt vdek -> vor '
+  fundstelle_in_quelle: '§ 18 (Sicherstellung der Leistung, Qualifikation des Personals) des MV-Rahmenvertrags
+    nach § 75 Abs. 1 SGB XI, insb. Abs. 4: ''Der Träger des Pflegedienstes weist den Landesverbänden der
+    Pflegekassen d'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - MV
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Anforderungen an die verantwortliche Pflegefachkraft (VF) des ambulanten Pflegedienstes
+    in Mecklenburg-Vorpommern nach §75 SGB XI Landesrahmenvertrag. Beschäftigung: Nicht im MV-Rahmenvertrag/Versorgungsvertrag
+    ausdrücklich quantifiziert. Nach den bundesweiten ''Gemeinsamen Grundsätzen zur ambulanten Pflege''
+    soll die verantwortliche Pflegefachkraft in einem sozialversicherungspflichtigen Beschäftigungsverhältnis
+    und grundsätzlich in Vollzeit beschäftigt sein. MV-Rahmenvertrag verlangt unmittelbar nur die ''ständige
+    Verantwortung einer ausgebildeten Pflegefachkraft'' (Versorgungsvertrag § 3 Abs. 1) und einen Qualifikationsnachweis
+    (§ 18 Abs. 4). Konkreter SV-Wert nicht landesspezifisch geregelt -> open question. | Mindestumfang:
+    Keine ausdrücklichen Mindest-Wochenstunden im MV-Rahmenvertrag/Versorgungsvertrag und in den amtlichen
+    MV-Zulassungsleitfäden genannt. Nach den bundesweiten ''Gemeinsamen Grundsätzen'' Vollzeit als Regel;
+    Teilzeit ab mind. 50 % einer Vollzeitstelle möglich, sofern zusammen mit der ständigen Stellvertretung
+    insgesamt mind. 1,5 Vollzeitstellen je Pflegedienst erreicht werden. Keine MV-spezifische abweichende
+    Stundenregelung gefunden. | Stellensplitting: Eine Aufteilung der VF-Funktion auf mehrere Personen
+    ist in MV-Rahmenvertrag/Versorgungsvertrag nicht ausdrücklich landesspezifisch geregelt. Nach den
+    bundesweiten ''Gemeinsamen Grundsätzen zur ambulanten Pflege'' ist Teilzeit der VF (mind. 50 % einer
+    Vollzeitstelle) zulässig, sofern VF und ständige Stellvertret'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.3.1
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-03'
+  aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Mecklenburg-Vorpommern
+  bearbeiter: mdqpr-16laender-vf-workflow
+validierung:
+  modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - source
+  - currency
+  befunde:
+  - 'currency_ok=false: Der über BIVA verlinkte MV-§75-Rahmenvertrag ist nachweislich eine veraltete,
+    undatierte Fassung. Alle drei vom Research genannten Alters-Indizien sind im Volltext belegt: Vertragsparteien
+    VdAK + AEV-Arbeiter-Ersatzkassenverband (vor vdek-Fusion 2009), ''Diskontsatz der Deutschen Bundesbank''
+    (§14, Wortlaut vor 1999), und durchgehend §80 SGB XI alte Fassung (2008 in §§113ff überführt). Eine
+    offiziell datierte, konsolidierte aktuelle MV-§75-Fassung wurde NICHT gefunden.'
+  - 'Begriffs-Präzisierung (kein Widerspruch): Der Rahmenvertrag selbst verweist in §18 Abs.3 / §8 auf
+    die ''Qualitätsvereinbarung/Maßstäbe und Grundsätze nach §80 SGB XI''. Das Research nennt dies ''§113
+    SGB XI'' — dasselbe Instrument, nur in der seit 2008 gültigen Paragraphen-Nummerierung. Substantiell
+    korrekt.'
+  - 'Open Question #3 ist jetzt schließbar: Der Primärtext ''Maßstäbe und Grundsätze für die Qualität
+    und Qualitätssicherung ... §113 SGB XI in der ambulanten Pflege'' (GKV-Spitzenverband, Vereinbarungstext
+    24.10.2023) ist auffindbar (gkv-spitzenverband.de, aok.de). Er bestätigt die 460-Std.-Bewertung und
+    die Vertretungs-Qualifikationsregel (Nr.3.1.5.1). Die 1,5-VZ-Stellen-Regel sollte am dortigen Volltext
+    final verifiziert werden.'
+  - 'Detail-Abweichung: Die 460-Std.-Anforderung war auf den DIREKT abgerufenen Behördenseiten Schwerin/Greifswald
+    nicht explizit sichtbar (erschien nur in der Such-Aggregation). Die 460h stammen korrekt aus den bundesweiten
+    Maßstäben/Grundsätzen — Research-Zuordnung stimmt. SV-Pflicht/Mindestwochenstunden zu Recht als open
+    question belassen (keine MV-spezifische Regelung gefunden).'
+recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: Der über BIVA verfügbare
+  MV-§75-Rahmenvertrag ist eine ältere, undatierte Fassung (Indizien: VdAK/AEV vor 2009, Diskontsatz-Wortlaut
+  vor 1999). Eine offiziell datierte aktuelle/konsolidierte Fassung d | OFFEN: Die quantitativen VF-Kriterien
+  (460-Std.-Weiterbildung, 2-Jahre-Berufspraxis, SV-Pflicht/Vollzeit, 1,5-VZ-Stellen-Regel bei Teilzeit,
+  7-Jahre-Übergangsfrist, 4er-Mindestteam) stehen NICHT im MV-Rahmen | OFFEN: Der Originaltext der ''Gemeinsamen
+  Grundsätze zur ambulanten Pflege'' (jeweils gültige Fassung, Spitzenverbände der Pflegekassen) wurde
+  nicht im Volltext geöffnet, sondern über offizielle MV-Behördensei'

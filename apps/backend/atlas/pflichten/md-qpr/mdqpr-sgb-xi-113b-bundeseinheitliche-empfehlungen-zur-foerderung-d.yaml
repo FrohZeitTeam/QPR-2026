@@ -1,0 +1,71 @@
+id: mdqpr-sgb-xi-113b-bundeseinheitliche-empfehlungen-zur-foerderung-d
+titel: Bundeseinheitliche Empfehlungen zur Förderung des Gewaltschutzes (Sensibilisierung/Schulung, Erkennen
+  von Anzeichen) — NEU 2026, aber Empfehlung
+kategorie: md-qpr
+tags:
+- empfehlung
+- md-qpr-teil-1a
+quelle:
+  gesetz: Bundeseinheitliche Empfehlungen Gewaltschutz (Qualitätsausschuss Pflege), Beauftragungsgrundlage
+    § 113b Abs. 4 Satz 3 SGB XI
+  paragraph: § 113b Abs. 4 Satz 3 SGB XI (Beauftragungs-/Vorschlagsgrundlage des BMG); Empfehlungen beschlossen
+    17.02.2026, BMG-Nichtbeanstandung 01.04.2026, Veröffentlichung 19.05.2026
+  link: https://www.der-paritaetische.de/alle-meldungen/bundeseinheitliche-empfehlungen-fuer-die-gestaltung-von-prozessen-zur-foerderung-des-gewaltschutzes-in-stationaeren-pflegeeinrichtungen-und-ambulanten-pflegediensten
+  abgerufen: '2026-06-02'
+  fassung: Empfehlungen vom 17.02.2026; § 113b Abs. 4 Satz 3 SGB XI i.d.F. 2026 (Satz idF seit PUEG, Wirkung
+    01.07.2023)
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: schulung
+  beschreibung: 'Der Qualitätsausschuss Pflege hat am 17.02.2026 (BMG-Nichtbeanstandung 01.04.2026, Veröffentlichung
+    19.05.2026) bundeseinheitliche Empfehlungen zur Gestaltung von Prozessen zur Förderung des Gewaltschutzes
+    in stationären Einrichtungen UND ambulanten Diensten beschlossen. Inhalte u.a.: Klärung personeller
+    Zuständigkeit, Risiko-/Ressourcenanalyse, ''Aufklärung, Sensibilisierung und Schulung'' sowie ''Umgang
+    mit und Dokumentation bei Gewaltvorfällen'', Einbindung externer Stellen und Evaluation. Genau dieser
+    Sensibilisierungs-/Wahrnehmungsstrang ist die fachliche Referenz für QB4.2.1 (''mögliche Anzeichen
+    wahrgenommen?''). RECHTSGRUNDLAGE: Auftrag des BMG an den Qualitätsausschuss über § 113b Abs. 4 Satz
+    3 SGB XI (''das Bundesministerium für Gesundheit ... können den Vertragsparteien nach § 113 weitere
+    Themen zur wissenschaftlichen Bearbeitung vorschlagen'') — dieselbe Grundlage, die die Geschäftsstelle
+    des Qualitätsausschusses ausdrücklich für die parallele Hitzeschutz-Empfehlung nennt. WICHTIG: Es
+    handelt sich um Empfehlungen (''fachlich fundierte Orientierung''), NICHT um eine unmittelbar verbindliche
+    muss-Pflicht; sie ''sollen genutzt werden''.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb4.2.1
+  - qb4.2.3
+  pruefteil:
+  - 1a
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht — pflicht.art ist Typ-Platzhalter;
+  Empfehlungs-Track-Entscheidung offen. | Erfüllung: Stärkstes konkretes Mittel für QB4.2.1: ein internes
+  Gewaltschutzkonzept mit benannter Zuständigkeit, Risiko-/Ressourcenanalyse, dokumentierten Schulungen/Sensibilisierungen
+  der Mitarbeiter zum Erkennen von Anzeichen sowie ein dokumentierter Meldeweg bei Vorfällen. Im Fachgespräch
+  hierauf verweisen können — kein Score, aber überzeugende Beratungsbasis.'

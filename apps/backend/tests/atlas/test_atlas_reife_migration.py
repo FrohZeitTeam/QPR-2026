@@ -141,7 +141,7 @@ class TestRealAtlasHasReife:
             if not isinstance(data, dict):
                 continue
             r = data.get("status", {}).get("atlas_reife")
-            if r not in ("entwurf", "review", "freigegeben"):
+            if r not in ("entwurf", "review", "freigegeben", "ueberarbeitung"):
                 missing.append(f"{yf.name}: {r!r}")
         assert not missing, (
             f"{len(missing)} Pflicht-YAMLs ohne gueltiges atlas_reife:\n  "

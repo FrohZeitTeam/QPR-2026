@@ -9,15 +9,17 @@ tags:
 - bewohnerrechte
 - klientenrechte
 quelle:
-  gesetz: Charta der Rechte hilfe- und pflegebeduerftiger Menschen (Pflege-Charta), herausgegeben vom Bundesministerium fuer
-    Familie, Senioren, Frauen und Jugend (BMFSFJ)
-  paragraph: Artikel 1-8 der Charta (acht Artikel zu Selbstbestimmung, koerperlicher und seelischer Unversehrtheit, Privatheit,
-    Pflege/Betreuung/Behandlung, Information/Beratung/Aufklaerung, Kommunikation, Religion/Kultur/Weltanschauung, Sterben
-    und Tod)
+  gesetz: Charta der Rechte hilfe- und pflegebeduerftiger Menschen (Pflege-Charta), herausgegeben vom
+    Bundesministerium fuer Familie, Senioren, Frauen und Jugend (BMFSFJ)
+  paragraph: Artikel 1-8 der Charta (acht Artikel zu Selbstbestimmung, koerperlicher und seelischer Unversehrtheit,
+    Privatheit, Pflege/Betreuung/Behandlung, Information/Beratung/Aufklaerung, Kommunikation, Religion/Kultur/Weltanschauung,
+    Sterben und Tod)
   link: https://www.pflege-charta.de
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: BMFSFJ-Broschuere "Charta der Rechte hilfe- und pflegebeduerftiger Menschen"; Anwendungs-Module fuer
-    Einrichtungen
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: BMFSFJ-Broschuere "Charta der Rechte hilfe- und pflegebeduerftiger Menschen";
+    Anwendungs-Module fuer Einrichtungen
+  fassung: Charta urspruenglich 2005 (Runder Tisch Pflege 2003-2005); aktuelle vom BMFSFJ herausgegebene
+    Broschuere ueberarbeitet 2
 geltungsbereich:
   rechtsform:
   - alle
@@ -37,12 +39,13 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: konzept
-  beschreibung: 'Selbstverpflichtung (KEINE gesetzliche Pflicht): Im Aufnahmegespraech mit neuen Klient:innen bzw. deren Angehoerigen/Betreuer:innen
-    wird die Pflege-Charta des BMFSFJ ausgehaendigt und in ihren acht Artikeln kurz besprochen. Der Pflegedienst dokumentiert
-    die Aushaendigung mit Datum und Unterschrift der Klient:in oder einer vertretungsberechtigten Person. Zweck: bewusste
-    Auseinandersetzung mit den Rechten pflegebeduerftiger Menschen und Beleg fuer eine wuerde- und selbstbestimmungs-orientierte
-    Pflegekultur — wirkt unterstuetzend bei MD-Qualitaetspruefungen, ersetzt aber nicht Pflegevertrag, vorvertragliche Information
-    nach WBVG oder Aufklaerungspflichten nach BGB.'
+  beschreibung: 'Selbstverpflichtung (KEINE gesetzliche Pflicht): Im Aufnahmegespraech mit neuen Klient:innen
+    bzw. deren Angehoerigen/Betreuer:innen wird die Pflege-Charta des BMFSFJ ausgehaendigt und in ihren
+    acht Artikeln kurz besprochen. Der Pflegedienst dokumentiert die Aushaendigung mit Datum und Unterschrift
+    der Klient:in oder einer vertretungsberechtigten Person. Zweck: bewusste Auseinandersetzung mit den
+    Rechten pflegebeduerftiger Menschen und Beleg fuer eine wuerde- und selbstbestimmungs-orientierte
+    Pflegekultur — wirkt unterstuetzend bei MD-Qualitaetspruefungen, ersetzt aber nicht Pflegevertrag,
+    vorvertragliche Information nach WBVG oder Aufklaerungspflichten nach BGB.'
   verantwortlich:
   - pdl
   - qmb
@@ -58,36 +61,50 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Pflege-Charta als freiwillige Selbstverpflichtung im Aufnahmegespraech modelliert; Verbindlichkeit
-    explizit niedrig markiert, keine Sanktion
+  aenderung: initial erfasst — Pflege-Charta als freiwillige Selbstverpflichtung im Aufnahmegespraech
+    modelliert; Verbindlichkeit explizit niedrig markiert, keine Sanktion
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bussgelder manuell verifizieren vor Atlas-Reife review.
-  WICHTIG: Pflege-Charta ist KEINE gesetzliche Pflicht und KEINE Verbandsrichtlinie, sondern eine vom BMFSFJ herausgegebene
-  Selbstverpflichtungs-Charta (Achse: verbaende-aehnlich, faktisch ministerielle Empfehlung). Sanktion daher leer, kein Ordnungswidrigkeitstatbestand.
-  Modelliert als Pflicht-Art "konzept" mit anlassbezogener Frequenz beim Aufnahmegespraech, weil das die im Inventar genannte
-  konkrete Anwendungsform ist. Offene Punkte: (1) Existenz eines formalen Beitritts-/Botschafter-Programms zur Charta -> ggf.
-  zweite Pflicht; (2) konkreter QPR-Aspekt-Code (qb2.x?) muss gegen aktuelle QPR-Richtlinie ambulant 2025/2026 abgeglichen
-  werden; (3) Aufbewahrungsfrist des Aushaendigungs-Nachweises bewusst null gelassen — pragmatisch typischerweise mit Pflegevertrags-Akte
-  aufbewahren (~10 J. nach Vertragsende), aber nicht charta-spezifisch belegt; (4) Aktualitaet der Charta-Fassung (urspruenglich
-  2005/2006) bei BMFSFJ pruefen. Verbindlichkeit fuer den Pflegedienst entsteht erst, wenn die Einrichtung die Selbstverpflichtung
-  in ihr eigenes QM-Handbuch / Leitbild aufnimmt — dann wird sie ueber das einrichtungs-eigene QM-System pruefbar (interne
-  Audits, MD-Pruefung kann nach selbst gesetzten QM-Standards fragen).'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Herausgeber/Urheberschaft
+  ergaenzen — die Charta wurde vom ''Runden Tisch Pflege'' auf gemeinsame Initiative von BMFSFJ UND BMG
+  (Bundesmi FIX: quelle.paragraph: Artikel-Liste korrigieren. Korrekte amtliche Reihenfolge/Titel: Art.1
+  Selbstbestimmung und Hilfe zur Selbsthilfe; Art.2 Koerperliche FIX: quelle.fassung ergaenzen: offener
+  Punkt (4) aus recherche_notiz aufloesen — Charta urspruenglich 2005, aktuelle BMFSFJ-Broschuere ueberarbeitet
+  2018,  OFFEN: Eigenstaendiges ''Botschafter-Programm'' der Pflege-Charta in der Primaerrecherche nicht
+  abschliessend bestaetigt — nur da OFFEN: Aufbewahrungsfrist des Aushaendigungs-Nachweises (aufbewahrung_jahre)
+  bleibt charta-spezifisch unbelegt; pragmatisch an  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bussgelder manuell verifizieren vor Atlas-Reife review. WICHTIG: Pflege-Charta ist KEINE gesetzliche
+  Pflicht und KEINE Verbandsrichtlinie, sondern eine vom BMFSFJ herausgegebene Selbstverpflichtungs-Charta
+  (Achse: verbaende-aehnlich, faktisch ministerielle Empfehlung). Sanktion daher leer, kein Ordnungswidrigkeitstatbestand.
+  Modelliert als Pflicht-Art "konzept" mit anlassbezogener Frequenz beim Aufnahmegespraech, weil das die
+  im Inventar genannte konkrete Anwendungsform ist. Offene Punkte: (1) Existenz eines formalen Beitritts-/Botschafter-Programms
+  zur Charta -> ggf. zweite Pflicht; (2) konkreter QPR-Aspekt-Code (qb2.x?) muss gegen aktuelle QPR-Richtlinie
+  ambulant 2025/2026 abgeglichen werden; (3) Aufbewahrungsfrist des Aushaendigungs-Nachweises bewusst
+  null gelassen — pragmatisch typischerweise mit Pflegevertrags-Akte aufbewahren (~10 J. nach Vertragsende),
+  aber nicht charta-spezifisch belegt; (4) Aktualitaet der Charta-Fassung (urspruenglich 2005/2006) bei
+  BMFSFJ pruefen. Verbindlichkeit fuer den Pflegedienst entsteht erst, wenn die Einrichtung die Selbstverpflichtung
+  in ihr eigenes QM-Handbuch / Leitbild auf'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbststaendige ohne Beschaeftigte: Aufnahmegespraech-Routine und QM-Handbuch sind oft noch nicht formalisiert;
-      Pflege-Charta-Aushaendigung als Selbstverpflichtung kann spaeter im Zuge des QM-Aufbaus aufgenommen werden. Keine gesetzliche
-      Pflicht, daher nicht initial erforderlich.'
+    begruendung: 'Solo-Selbststaendige ohne Beschaeftigte: Aufnahmegespraech-Routine und QM-Handbuch sind
+      oft noch nicht formalisiert; Pflege-Charta-Aushaendigung als Selbstverpflichtung kann spaeter im
+      Zuge des QM-Aufbaus aufgenommen werden. Keine gesetzliche Pflicht, daher nicht initial erforderlich.'
     review_in_monaten: 12
     next_steps:
-    - Beim Aufbau des eigenen QM-Handbuchs Pflege-Charta-Aushaendigung als optionalen Baustein im Aufnahmeprozess pruefen
+    - Beim Aufbau des eigenen QM-Handbuchs Pflege-Charta-Aushaendigung als optionalen Baustein im Aufnahmeprozess
+      pruefen
 - wenn:
     branche:
       in:
@@ -96,9 +113,10 @@ inferenz:
       - kurzzeitpflege
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: In stationaerer Pflege, Hospiz und Kurzzeitpflege ist die Pflege-Charta im Aufnahmegespraech faktisch QM-Standard
-      und wird von MD-Pruefer:innen im Rahmen wuerde-/selbstbestimmungs-orientierter Pflegekultur regelmaessig erwartet. Zwar
-      keine Gesetzespflicht, aber im stationaeren Setting hoher Profilierungs- und Pruefungs-Nutzen.
+    begruendung: In stationaerer Pflege, Hospiz und Kurzzeitpflege ist die Pflege-Charta im Aufnahmegespraech
+      faktisch QM-Standard und wird von MD-Pruefer:innen im Rahmen wuerde-/selbstbestimmungs-orientierter
+      Pflegekultur regelmaessig erwartet. Zwar keine Gesetzespflicht, aber im stationaeren Setting hoher
+      Profilierungs- und Pruefungs-Nutzen.
     review_in_monaten: 12
     next_steps:
     - Pflege-Charta-Broschuere bei BMFSFJ beziehen
@@ -114,11 +132,35 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflege-Charta ist eine freiwillige BMFSFJ-Selbstverpflichtung ohne gesetzliche Grundlage und ohne Sanktion.
-      Im ambulanten/tagespflegerischen/betreuten Setting kein Pflichtbestandteil; vorvertragliche Information nach WBVG, Pflegevertrag
-      und BGB-Aufklaerung decken die rechtlich relevanten Aspekte ab. Aufnahme nur sinnvoll, wenn Dienst die Charta aktiv
-      in sein Leitbild/QM-Handbuch uebernehmen will.
+    begruendung: Pflege-Charta ist eine freiwillige BMFSFJ-Selbstverpflichtung ohne gesetzliche Grundlage
+      und ohne Sanktion. Im ambulanten/tagespflegerischen/betreuten Setting kein Pflichtbestandteil; vorvertragliche
+      Information nach WBVG, Pflegevertrag und BGB-Aufklaerung decken die rechtlich relevanten Aspekte
+      ab. Aufnahme nur sinnvoll, wenn Dienst die Charta aktiv in sein Leitbild/QM-Handbuch uebernehmen
+      will.
     review_in_monaten: 24
     next_steps:
-    - 'Optional: Pruefen, ob Aufnahme der Pflege-Charta ins eigene Leitbild zur QM-Profilierung gewuenscht ist — dann als
-      Selbstverpflichtung verbindlich machen'
+    - 'Optional: Pruefen, ob Aufnahme der Pflege-Charta ins eigene Leitbild zur QM-Profilierung gewuenscht
+      ist — dann als Selbstverpflichtung verbindlich machen'
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: Herausgeber/Urheberschaft ergaenzen — die Charta wurde vom ''Runden Tisch Pflege''
+    auf gemeinsame Initiative von BMFSFJ UND BMG (Bundesministerium fuer Gesundheit) erarbeitet; das File
+    ne'
+  - 'quelle.paragraph: Artikel-Liste korrigieren. Korrekte amtliche Reihenfolge/Titel: Art.1 Selbstbestimmung
+    und Hilfe zur Selbsthilfe; Art.2 Koerperliche und seelische Unversehrtheit, Freiheit und Sicher'
+  - 'quelle.fassung ergaenzen: offener Punkt (4) aus recherche_notiz aufloesen — Charta urspruenglich
+    2005, aktuelle BMFSFJ-Broschuere ueberarbeitet 2018, PDF-Impressum/Stand 17.01.2019. ''Urspruenglich
+    200'
+  - 'quelle.link: bevorzugt die offizielle BMFSFJ-Seite als Primaerquelle verlinken (bmbfsfj.bund.de/.../77426).
+    pflege-charta.de ist gueltig, wird aber von der Stiftung ZQP (Zentrum fuer Qualitaet in der '
+  - 'recherche_notiz offener Punkt (1) teilweise aufloesen: Ein formales freiwilliges Beitritts-/Selbstverpflichtungsverfahren
+    EXISTIERT — seit 2008 koennen Einrichtungen der Charta per unterschriebener Se'
+  - quelle.abgerufen auf 2026-06-03 setzen (war 2026-05-31; Re-Verifikation gegen Live-Primaerquelle erfolgt).

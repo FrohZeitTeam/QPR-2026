@@ -1,0 +1,85 @@
+id: mdqpr-1b-sgb-xi-71-staendige-verantwortung-einer-ausgebildeten-pflege
+titel: Ständige Verantwortung einer ausgebildeten Pflegefachperson / verantwortlichen Fachkraft (Betreuungsdienst)
+  — fachgerechte Steuerung der Betreuungsmaßnahmen
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: SGB XI
+  paragraph: § 71 Abs. 1 SGB XI (ständige Verantwortung) i. V. m. § 71 Abs. 1a SGB XI (Betreuungsdienste)
+    und § 71 Abs. 3 Satz 3 SGB XI (verantwortliche Fachkraft statt Pflegefachperson)
+  link: https://www.gesetze-im-internet.de/sgb_11/__71.html
+  abgerufen: '2026-06-03'
+  fassung: § 71 SGB XI in der ab 01.01.2026 geltenden Fassung (geändert durch das Gesetz zur Befugniserweiterung
+    und Entbürokratisi
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Ein zugelassener ambulanter Betreuungsdienst muss seine Leistungen ''unter ständiger
+    Verantwortung einer ausgebildeten Pflegefachperson'' (§ 71 Abs. 1) erbringen; auf Betreuungsdienste
+    sind die für Pflegedienste geltenden Vorschriften entsprechend anzuwenden, soweit keine abweichende
+    Regelung besteht (§ 71 Abs. 1a). Bei Betreuungsdiensten kann anstelle der verantwortlichen Pflegefachperson
+    eine ''entsprechend qualifizierte, fachlich geeignete und zuverlässige Fachkraft … (verantwortliche
+    Fachkraft)'' eingesetzt werden (§ 71 Abs. 3 Satz 3 — Satznummer live an gesetze-im-internet.de und
+    buzer.de durch sequentielles Durchzählen von Abs. 3 bestätigt: Satz 1 = Berufserfahrung/Anerkennung
+    Pflegefachperson, Satz 2 = Landesrecht-Heilerziehungspfleger, Satz 3 = verantwortliche Fachkraft Betreuungsdienst).
+    Diese ständige fachliche Verantwortung umfasst die fachgerechte Planung, Durchführung und Evaluation
+    der erbrachten (Betreuungs-)Maßnahmen; genau das prüft QB3.3.5. Wortlaut der Prüffrage im QPR-1b-PDF:
+    ''Sorgt die verantwortliche Fachkraft im Rahmen ihrer Möglichkeiten für eine fachgerechte Planung,
+    Durchführung und Evaluation von Betreuungsmaßnahmen?'' Ausfüllanleitung: ''Zu beurteilen ist, ob eine
+    systematische Herangehensweise an die Planung und Durchführung von Betreuungsmaßnahmen erkennbar ist.'''
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb1.2.2
+  - qb1.2.3
+  - qb1.4.1
+  - qb1.4.3
+  - qb2.1.2
+  - qb3.3.1
+  - qb3.3.2
+  - qb3.3.3
+  - qb3.3.4
+  - qb3.3.5
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 10 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Kern (§ 71 SGB XI ständige Verantwortung)
+  ist bundeseinheitlich. Flaggen für 16-Länder-Phase: (a) § 71 Abs. 3 Satz 2 enthält eine landesrechtliche
+  Sonderregel für überwiegend behinderte Menschen pflegende/betreuende ambulante Einrichtungen (nach Landesrecht
+  ausgebildete Heilerziehungspfleger/-innen und Heilerzieher/-innen gelten als ausgebildete Pflegefachperson);
+  (b) konkrete Qualifikations-/Weiterbildungsanforderungen der verantwortlichen Fachkraft (z. B. die 460-UE-Weiterbildung
+  nach § 71 Abs. 3 Satz 5) und Stundenumfänge werden über Rahmenverträge nach § 75 SGB XI und die landesspezifischen
+  Anforderungen der Pflegekassen ausgestaltet. | FREIGABE: externer Rechtsreview empfohlen (QB-Items:
+  qb1.4.3, qb3.3.1, qb3.3.2, qb3.3.4) | Erfüllung: Nachweis durch: dokumentierte systematische Betreuungs(maßnahmen)planung
+  je versorgter Person, erkennbarer Steuerungs-/Evaluationszyklus (z. B. regelmäßige Evaluation/Anpassung
+  der Betreuungsmaßnahmen, Fallbesprechungen), Stellenbeschreibung/Aufgabenregelung der verantwortlichen
+  Fachkraft und ihrer Stellvertretung, ausreichende Zeitressourcen. Der Prüfer zieht laut Ausfüllanleitung
+  Beobachtungen a'

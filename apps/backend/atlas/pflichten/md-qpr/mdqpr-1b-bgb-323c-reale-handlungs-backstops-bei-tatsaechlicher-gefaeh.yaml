@@ -1,0 +1,65 @@
+id: mdqpr-1b-bgb-323c-reale-handlungs-backstops-bei-tatsaechlicher-gefaeh
+titel: Reale Handlungs-Backstops bei tatsaechlicher Gefaehrdung (nicht QPR-Pruefgegenstand dieses Items,
+  aber Massstab fuer 'angemessene Reaktion')
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: StGB / BGB (allgemeine Rechtsordnung)
+  paragraph: § 323c Abs. 1 StGB (unterlassene Hilfeleistung; Freiheitsstrafe bis zu einem Jahr oder Geldstrafe);
+    § 1831 BGB (freiheitsentziehende Unterbringung = Abs.2 inkl. Genehmigung des Betreuungsgerichts; freiheitsentziehende
+    Massnahmen durch mechanische Vorrichtungen/Medikamente/auf andere Weise = Abs.4, Absaetze 1-3 gelten
+    entsprechend; Nachfolgenorm des frueheren §1906 BGB seit 01.01.2023); ggf. §§ 223 ff. StGB
+  link: https://www.gesetze-im-internet.de/stgb/__323c.html
+  abgerufen: '2026-06-03'
+  fassung: §323c StGB / §1831 BGB geltende Fassung am 2026-06-03 (§1831 i.d.F. Betreuungsrechtsreform,
+    in Kraft seit 01.01.2023; Na
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: pruefung
+  beschreibung: 'Bei tatsaechlich erkannter erheblicher Gefaehrdung greifen allgemeine Rechtspflichten:
+    Hilfeleistungspflicht §323c Abs.1 StGB; bei freiheitsentziehenden Massnahmen die Genehmigungspflicht
+    §1831 BGB. LIVE VERIFIZIERT 2026-06-03: §323c Abs.1 StGB verbatim (''... wird mit Freiheitsstrafe
+    bis zu einem Jahr oder mit Geldstrafe bestraft.'', betrifft unterlassene Hilfeleistung) bestaetigt
+    (gesetze-im-internet.de). §1831 BGB Struktur bestaetigt: Abs.2 = freiheitsentziehende Unterbringung
+    + Genehmigung Betreuungsgericht; Abs.4 = freiheitsentziehende Massnahmen (mechanische Vorrichtungen/Medikamente/auf
+    andere Weise), Abs.1-3 gelten entsprechend; Nachfolge von §1906 BGB seit Betreuungsrechtsreform 01.01.2023
+    bestaetigt. Diese sind NICHT Pruefgegenstand des Gespraechsitems QB2.2.3 (reiner Beratungsanlass),
+    bilden aber den realen Handlungsrahmen fuer ''angemessene Reaktion/Massnahmen'' im konkreten Verdachtsfall.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb2.2.3
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.2.3) | Erfüllung: Im Produkt
+  nur als fachlicher Rahmen/Hinweis (''was im Ernstfall rechtlich gilt''), NICHT als QPR-Erfuellungs-Checkbox
+  fuer QB2.2.3 darstellen.'

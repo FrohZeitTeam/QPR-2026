@@ -11,13 +11,15 @@ tags:
 - entlohnung
 - arbeitsrecht
 quelle:
-  gesetz: Pflegearbeitsbedingungenverordnung (PflegeArbbV — jeweils aktuelle Fassung, derzeit 5. PflegeArbbV) iVm Arbeitnehmer-Entsendegesetz
-    (AEntG)
+  gesetz: Pflegearbeitsbedingungenverordnung (PflegeArbbV — jeweils aktuelle Fassung, derzeit 5. PflegeArbbV)
+    iVm Arbeitnehmer-Entsendegesetz (AEntG)
   paragraph: § 2 PflegeArbbV (Mindestentgelt) iVm §§ 11, 15, 16, 23 AEntG
   link: https://www.gesetze-im-internet.de/pflegearbbv_5/
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: '§ 2 PflegeArbbV (Mindestentgelt nach Qualifikationsstufen); zur Sanktion: § 23 AEntG; zur Prüfzuständigkeit:
-    §§ 14, 15 AEntG'
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: '§ 2 PflegeArbbV (Mindestentgelt nach Qualifikationsstufen); zur Sanktion: § 23
+    AEntG; zur Prüfzuständigkeit: §§ 14, 15 AEntG'
+  fassung: 6. PflegeArbbV, Fassung mit Mindestentgelt-Stufen ab 01.07.2025 (Hilfskraft 16,10 €, qualifizierte
+    Hilfskraft 17,35 €, F
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,19 +34,21 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: 'Der Pflegedienst muss allen Beschäftigten, die überwiegend pflegerische Tätigkeiten erbringen, mindestens
-    die durch die Pflegekommission festgesetzten und in der jeweils aktuellen PflegeArbbV verbindlich gemachten Mindeststundenentgelte
-    zahlen — gestaffelt nach drei Qualifikationsstufen: Pflegehilfskraft, qualifizierte Pflegehilfskraft (mind. 1-jährige
-    Ausbildung) und Pflegefachkraft. Die Sätze werden in der Regel jährlich (oft zum 01.05. oder 01.07.) angehoben. Zusätzlich
-    besteht Anspruch auf bezahlten Mehrurlaub gegenüber dem gesetzlichen Mindesturlaub. Eingruppierung jeder Beschäftigten
-    muss nachvollziehbar dokumentiert sein; Lohnabrechnungen und Arbeitszeitaufzeichnungen müssen die korrekte Anwendung des
-    Mindestentgelts belegen. Die Einhaltung wird durch die Finanzkontrolle Schwarzarbeit (FKS) des Zolls geprüft.'
+  beschreibung: 'Der Pflegedienst muss allen Beschäftigten, die überwiegend pflegerische Tätigkeiten erbringen,
+    mindestens die durch die Pflegekommission festgesetzten und in der jeweils aktuellen PflegeArbbV verbindlich
+    gemachten Mindeststundenentgelte zahlen — gestaffelt nach drei Qualifikationsstufen: Pflegehilfskraft,
+    qualifizierte Pflegehilfskraft (mind. 1-jährige Ausbildung) und Pflegefachkraft. Die Sätze werden
+    in der Regel jährlich (oft zum 01.05. oder 01.07.) angehoben. Zusätzlich besteht Anspruch auf bezahlten
+    Mehrurlaub gegenüber dem gesetzlichen Mindesturlaub. Eingruppierung jeder Beschäftigten muss nachvollziehbar
+    dokumentiert sein; Lohnabrechnungen und Arbeitszeitaufzeichnungen müssen die korrekte Anwendung des
+    Mindestentgelts belegen. Die Einhaltung wird durch die Finanzkontrolle Schwarzarbeit (FKS) des Zolls
+    geprüft.'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: kontinuierlich
-  erste_faelligkeit: ab Beschäftigungsbeginn jeder pflegerisch tätigen Arbeitnehmerin / jedes Arbeitnehmers; bei jeder Anpassung
-    der PflegeArbbV (i.d.R. jährlich) sofortige Übernahme der neuen Sätze
+  erste_faelligkeit: ab Beschäftigungsbeginn jeder pflegerisch tätigen Arbeitnehmerin / jedes Arbeitnehmers;
+    bei jeder Anpassung der PflegeArbbV (i.d.R. jährlich) sofortige Übernahme der neuen Sätze
   nachweis:
     typ: lohnabrechnungen-arbeitsvertraege-eingruppierungsnachweis
     format: digital-signiert
@@ -53,8 +57,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 500000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 23 AEntG (Bußgeldvorschriften — Unterschreitung des Mindestentgelts bis 500.000 EUR; Verstöße gegen Mitwirkungs-
-    und Aufzeichnungspflichten geringere Rahmen)
+  rechtsgrundlage: § 23 AEntG (Bußgeldvorschriften — Unterschreitung des Mindestentgelts bis 500.000 EUR;
+    Verstöße gegen Mitwirkungs- und Aufzeichnungspflichten geringere Rahmen)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -64,20 +68,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle qm-research, Achse behoerden)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Konkrete Eurobeträge pro Qualifikationsstufe bewusst nicht im YAML, da sie sich jährlich ändern; Pflicht verweist auf jeweils
-  aktuelle PflegeArbbV als Single Source. Beim Review klären: (a) Ist 5. PflegeArbbV am Stichtag noch in Kraft oder bereits
-  6. PflegeArbbV? (b) Aufbewahrungsfrist für Lohnunterlagen — hier null, weil §19 AEntG/§17 MiLoG nur Arbeitszeitaufzeichnungen
-  mit 2 Jahren regelt; Lohnunterlagen folgen handels-/steuerrechtlichen Fristen (6/10 Jahre) — eigene Pflicht-ID erfassen.
-  (c) Separate Pflicht-ID für Arbeitszeitaufzeichnung nach §19 AEntG anlegen und hier unter setzt_voraus verlinken. (d) Verhältnis
-  zu Tarifverträgen (AVR/TV-L): höherer Lohn gilt. (e) Strafrechtsrisiko §266a StGB bei systematischer Unterschreitung separat
-  in Kategorie strafrechtsrisiko prüfen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: ''derzeit 5. PflegeArbbV''
+  ist VERALTET. Am Stichtag 2026-06-03 gilt die 6. PflegeArbbV (in Kraft bis 30.06.2026). Ab 01.07.2026
+  gilt die FIX: quelle.link: ''https://www.gesetze-im-internet.de/pflegearbbv_5/'' liefert HTTP 404 (Verordnung
+  außer Kraft/ersetzt). Korrekter Link: https://www.gesetz FIX: fundstelle_in_quelle / Prüfzuständigkeit:
+  Zitat ''zur Prüfzuständigkeit: §§ 14, 15 AEntG'' ist FALSCH. § 14 AEntG = Haftung des Auftraggebers,
+  § 15 AEnt OFFEN: 7. PflegeArbbV (ab 01.07.2026) wurde nur über Sekundärquellen/BGBl-Suchtreffer (recht.bund.de
+  BGBl. I 2026 Nr. 58 v. 06. OFFEN: Genaue Bußgeldstaffelung (§ 23 AEntG: 500.000 / 50.000 / 30.000 EUR)
+  wurde über WebFetch des amtlichen § 23 bestätigt; e || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Konkrete Eurobeträge pro Qualifikationsstufe
+  bewusst nicht im YAML, da sie sich jährlich ändern; Pflicht verweist auf jeweils aktuelle PflegeArbbV
+  als Single Source. Beim Review klären: (a) Ist 5. PflegeArbbV am Stichtag noch in Kraft oder bereits
+  6. PflegeArbbV? (b) Aufbewahrungsfrist für Lohnunterlagen — hier null, weil §19 AEntG/§17 MiLoG nur
+  Arbeitszeitaufzeichnungen mit 2 Jahren regelt; Lohnunterlagen folgen handels-/steuerrechtlichen Fristen
+  (6/10 Jahre) — eigene Pflicht-ID erfassen. (c) Separate Pflicht-ID für Arbeitszeitaufzeichnung nach
+  §19 AEntG anlegen und hier unter setzt_voraus verlinken. (d) Verhältnis zu Tarifverträgen (AVR/TV-L):
+  höherer Lohn gilt. (e) Strafrechtsrisiko §266a StGB bei systematischer Unterschreitung separat in Kategorie
+  strafrechtsrisiko prüfen.'
 inferenz:
 - wenn:
     branche:
@@ -93,9 +111,9 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbstständige ohne Beschäftigte zahlen niemandem Lohn — Pflegemindestlohn nach PflegeArbbV greift erst
-      bei Einstellung der ersten pflegerisch tätigen Arbeitnehmer:in. Pflicht wird sofort relevant, sobald jemand eingestellt
-      wird.
+    begruendung: Solo-Selbstständige ohne Beschäftigte zahlen niemandem Lohn — Pflegemindestlohn nach
+      PflegeArbbV greift erst bei Einstellung der ersten pflegerisch tätigen Arbeitnehmer:in. Pflicht
+      wird sofort relevant, sobald jemand eingestellt wird.
     next_steps:
     - Vor erster Einstellung aktuelle PflegeArbbV-Sätze (alle 3 Qualifikationsstufen) prüfen
     - Eingruppierungs-Logik und Lohnabrechnungs-Template vorbereiten
@@ -114,12 +132,37 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald ein Pflegedienst (egal welche Rechtsform, egal welches Bundesland) mindestens eine pflegerisch tätige
-      Person beschäftigt, ist die Einhaltung der jeweils aktuellen PflegeArbbV-Mindestentgelte zwingend. Verstöße werden von
-      der FKS/Zoll kontrolliert und mit Bußgeldern bis 500.000 EUR sowie Versorgungsvertrags-Kündigung sanktioniert.
+    begruendung: Sobald ein Pflegedienst (egal welche Rechtsform, egal welches Bundesland) mindestens
+      eine pflegerisch tätige Person beschäftigt, ist die Einhaltung der jeweils aktuellen PflegeArbbV-Mindestentgelte
+      zwingend. Verstöße werden von der FKS/Zoll kontrolliert und mit Bußgeldern bis 500.000 EUR sowie
+      Versorgungsvertrags-Kündigung sanktioniert.
     next_steps:
-    - Aktuelle PflegeArbbV-Sätze pro Qualifikationsstufe dokumentieren und jährlich (i.d.R. zum 01.05./01.07.) aktualisieren
+    - Aktuelle PflegeArbbV-Sätze pro Qualifikationsstufe dokumentieren und jährlich (i.d.R. zum 01.05./01.07.)
+      aktualisieren
     - Eingruppierungsnachweis je Mitarbeiter:in im Personalakt führen
-    - Lohnabrechnungen und Arbeitszeitaufzeichnungen (§19 AEntG) so aufsetzen, dass FKS-Prüfung jederzeit bestanden wird
+    - Lohnabrechnungen und Arbeitszeitaufzeichnungen (§19 AEntG) so aufsetzen, dass FKS-Prüfung jederzeit
+      bestanden wird
     - Bei Tarifbindung (org.tarifgebunden=true) Günstigkeitsvergleich dokumentieren — höherer Lohn gilt
     review_in_monaten: 6
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz: ''derzeit 5. PflegeArbbV'' ist VERALTET. Am Stichtag 2026-06-03 gilt die 6. PflegeArbbV
+    (in Kraft bis 30.06.2026). Ab 01.07.2026 gilt die 7. PflegeArbbV (BGBl. I 2026 Nr. 58 v. 06.03.2026'
+  - 'quelle.link: ''https://www.gesetze-im-internet.de/pflegearbbv_5/'' liefert HTTP 404 (Verordnung außer
+    Kraft/ersetzt). Korrekter Link: https://www.gesetze-im-internet.de/pflegearbbv_6/'
+  - 'fundstelle_in_quelle / Prüfzuständigkeit: Zitat ''zur Prüfzuständigkeit: §§ 14, 15 AEntG'' ist FALSCH.
+    § 14 AEntG = Haftung des Auftraggebers, § 15 AEntG = Gerichtsstand. Die Prüfzuständigkeit der Behör'
+  - 'quelle.paragraph: Liste ''§§ 11, 15, 16, 23 AEntG'' — § 15 (Gerichtsstand) ist für diese Pflicht
+    nicht tragend und neben ''Prüfzuständigkeit'' irreführend; entfernen oder durch § 19 AEntG (Aufzeichnungspf'
+  - 'quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikationsdatum).'
+  - 'Optional/Substanz korrekt, aber Fundstelle ergänzen: Mehrurlaub (9 Tage bei 5-Tage-Woche) steht in
+    § 4 6. PflegeArbbV; Fälligkeit in § 3. Beschreibung nennt Mehrurlaub korrekt, könnte § 4 als Beleg
+    er'

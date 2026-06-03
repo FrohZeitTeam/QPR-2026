@@ -8,12 +8,15 @@ tags:
 - sgb-xi
 - mug
 quelle:
-  gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i. V. m. Maßstäben und Grundsätzen (MuG) nach § 113 SGB XI
+  gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i. V. m. Maßstäben und Grundsätzen (MuG) nach § 113 SGB
+    XI
   paragraph: § 113
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: SGB XI § 113 Abs. 1 (Maßstäbe und Grundsätze für ein einrichtungsinternes QM-System); konkrete Frequenz
-    aus MuG / QPR-Praxis abzuleiten — Fundstelle offen
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: SGB XI § 113 Abs. 1 (Maßstäbe und Grundsätze für ein einrichtungsinternes QM-System);
+    konkrete Frequenz aus MuG / QPR-Praxis abzuleiten — Fundstelle offen
+  fassung: 'SGB XI § 113 in der bei Abruf geltenden Fassung. Maßgebliche MuG ambulant: Beschluss Qualitätsausschuss
+    Pflege v. 28.04.'
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,11 +30,12 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: protokoll
-  beschreibung: Der Pflegedienst muss sein einrichtungsinternes Qualitätsmanagement regelmäßig (in der Regel mindestens jährlich)
-    selbst überprüfen und bewerten — typischerweise als internes Audit plus Management-Review. Geprüft wird, ob die QM-Prozesse
-    (Pflegeplanung, Hygiene, Beschwerden, Schulungen, Risikomanagement etc.) gelebt werden, ob Ziele erreicht wurden und welche
-    Verbesserungsmaßnahmen nötig sind. Form ist gesetzlich nicht vorgegeben, aber die Durchführung und das Ergebnis müssen
-    dokumentiert sein — bei der MD-Qualitätsprüfung wird genau das verlangt.
+  beschreibung: Der Pflegedienst muss sein einrichtungsinternes Qualitätsmanagement regelmäßig (in der
+    Regel mindestens jährlich) selbst überprüfen und bewerten — typischerweise als internes Audit plus
+    Management-Review. Geprüft wird, ob die QM-Prozesse (Pflegeplanung, Hygiene, Beschwerden, Schulungen,
+    Risikomanagement etc.) gelebt werden, ob Ziele erreicht wurden und welche Verbesserungsmaßnahmen nötig
+    sind. Form ist gesetzlich nicht vorgegeben, aber die Durchführung und das Ergebnis müssen dokumentiert
+    sein — bei der MD-Qualitätsprüfung wird genau das verlangt.
   verantwortlich:
   - inhaber
   - qmb
@@ -46,8 +50,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine OWiG-Sanktion; mittelbare Folgen über Qualitätsabschläge und Versorgungsvertragsrecht (§ 115, §§
-    72-74 SGB XI) — Rechtsgrundlage prüfungsbedürftig
+  rechtsgrundlage: Keine OWiG-Sanktion; mittelbare Folgen über Qualitätsabschläge und Versorgungsvertragsrecht
+    (§ 115, §§ 72-74 SGB XI) — Rechtsgrundlage prüfungsbedürftig
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -61,7 +65,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only Recherche, ohne Live-Web-Tools)
@@ -71,10 +75,45 @@ historie:
   aenderung: als Alias von 'internes-qm-system-113-sgbxi' markiert (Dedup-Pass nach ADR 0002/0003, dedup-aktionsplan)
   bearbeiter: lucas+claude (dedup-auto-apply)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Frequenz "jaehrlich" basiert auf etablierter QPR-Prüfpraxis + MuG-Systematik, nicht auf wortlautlichem § 113 SGB XI — konkrete
-  Fundstelle in der aktuellen MuG-Fassung (GKV-SV) muss vor Freigabe nachgetragen werden. Form ist frei: weder Methodik noch
-  Mindestinhalt sind normiert. Sanktion: keine direkte Geldbuße in SGB XI — wirkt über Versorgungsvertrags-Kündigung (§ 74)
-  und Qualitätsabschläge (§ 115). md_qpr_aspekt.betrifft offen, weil QB-Mapping im Repo noch nicht fixiert — typischerweise
-  QM-Bereich der QPR ambulant.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz präzisiert: exakter §-113-Titel
+  ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität'' ergänzt; klargestellt,  FIX:
+  quelle.paragraph: Verbindlichkeitsnorm konkretisiert auf § 113 Abs. 1 Satz 11 SGB XI (''... für die
+  zugelassenen Pflegeeinrichtungen unmittelbar verbin FIX: quelle.abgerufen von 2026-05-31 auf 2026-06-03
+  aktualisiert (Live-Re-Verifikation gegen gesetze-im-internet.de und dejure.org) OFFEN: Konkrete MuG-Fundstelle
+  (Kapitel/Anlage + Wortlaut) für eine verpflichtende interne Bewertung/Audit muss aus der finalen OFFEN:
+  Normative Basis für Frequenz ''jaehrlich'' offen: ob die MuG eine Mindestfrequenz (z. B. jährlich) ausdrücklich
+  vorgibt od || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor
+  Atlas-Reife review. Frequenz "jaehrlich" basiert auf etablierter QPR-Prüfpraxis + MuG-Systematik, nicht
+  auf wortlautlichem § 113 SGB XI — konkrete Fundstelle in der aktuellen MuG-Fassung (GKV-SV) muss vor
+  Freigabe nachgetragen werden. Form ist frei: weder Methodik noch Mindestinhalt sind normiert. Sanktion:
+  keine direkte Geldbuße in SGB XI — wirkt über Versorgungsvertrags-Kündigung (§ 74) und Qualitätsabschläge
+  (§ 115). md_qpr_aspekt.betrifft offen, weil QB-Mapping im Repo noch nicht fixiert — typischerweise QM-Bereich
+  der QPR ambulant.'
 alias_of: internes-qm-system-113-sgbxi
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.gesetz präzisiert: exakter §-113-Titel ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung
+    der Pflegequalität'' ergänzt; klargestellt, dass nicht § 113 selbst die Einrichtung verpflicht'
+  - 'quelle.paragraph: Verbindlichkeitsnorm konkretisiert auf § 113 Abs. 1 Satz 11 SGB XI (''... für die
+    zugelassenen Pflegeeinrichtungen unmittelbar verbindlich'') — fehlte bisher'
+  - quelle.abgerufen von 2026-05-31 auf 2026-06-03 aktualisiert (Live-Re-Verifikation gegen gesetze-im-internet.de
+    und dejure.org)
+  - 'quelle.fassung neu: MuG ambulant Beschluss 28.04.2025, Verbindlichkeit 01.07.2026 mit BAnz-Veröffentlichung
+    (geplant Juni 2026); neuer Teil 1b ersetzt § 112a-Richtlinie'
+  - 'sanktion.rechtsgrundlage geschärft: vage Angabe ''§ 115, §§ 72-74'' ersetzt durch exakte Normen §
+    115 Abs. 3 (Vergütungskürzung) und § 115 Abs. 2 i. V. m. § 74 Abs. 1/2 (Versorgungsvertrags-Kündigung); '
+  - atlas_reife sollte von 'entwurf' auf 'verifiziert' angehoben werden (Verbindlichkeit, Sanktionsnorm
+    und Verbindlichkeits-Satz live bestätigt)

@@ -9,13 +9,15 @@ tags:
 - private-pflege
 - kleinbetrieb
 quelle:
-  gesetz: 'ABVP — Arbeitgeber- und BerufsVerband Privater Pflege e.V., QM-Handbuch-Muster (Mitgliederbereich); Bezugsnorm:
-    Sozialgesetzbuch Elftes Buch (SGB XI)'
+  gesetz: 'ABVP — Arbeitgeber- und BerufsVerband Privater Pflege e.V., QM-Handbuch-Muster (Mitgliederbereich);
+    Bezugsnorm: Sozialgesetzbuch Elftes Buch (SGB XI)'
   paragraph: § 113 SGB XI (Bezugsnorm); Verbandsmuster ohne eigene Norm-§
   link: https://www.abvp.de/
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: ABVP-Mitgliederbereich, Rubrik Qualitaetsmanagement / QM-Handbuch-Muster ambulant (Versionsstand manuell
-    zu verifizieren)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: ABVP-Mitgliederbereich, Rubrik Qualitaetsmanagement / QM-Handbuch-Muster ambulant
+    (Versionsstand manuell zu verifizieren)
+  fassung: § 113 SGB XI i.d.F. des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege
+    (BEEP) v. 22.12.2025 (BGB
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,12 +32,13 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: konzept
-  beschreibung: 'Das ABVP stellt seinen Mitgliedern ein QM-Handbuch-Muster fuer ambulante Pflegedienste bereit, das in der
-    Praxis vor allem von kleinen privaten Diensten ohne eigene QM-Stabsstelle als Grundgeruest uebernommen und an die eigene
-    Einrichtung angepasst wird. Es ist KEINE eigenstaendige gesetzliche Pflicht, sondern ein Hilfsmittel zur Erfuellung der
-    QM-Pflicht aus § 113 SGB XI in Verbindung mit den Massstaeben und Grundsaetzen (MuG) des Qualitaetsausschusses nach §
-    113b SGB XI. Praxis-Hinweis: 1:1-Uebernahme ohne hausspezifische Anpassung wird in MD-Pruefungen nach QPR auffaellig —
-    das Muster ersetzt nicht die eigene Prozessbeschreibung.'
+  beschreibung: 'Das ABVP stellt seinen Mitgliedern ein QM-Handbuch-Muster fuer ambulante Pflegedienste
+    bereit, das in der Praxis vor allem von kleinen privaten Diensten ohne eigene QM-Stabsstelle als Grundgeruest
+    uebernommen und an die eigene Einrichtung angepasst wird. Es ist KEINE eigenstaendige gesetzliche
+    Pflicht, sondern ein Hilfsmittel zur Erfuellung der QM-Pflicht aus § 113 SGB XI in Verbindung mit
+    den Massstaeben und Grundsaetzen (MuG) des Qualitaetsausschusses nach § 113b SGB XI. Praxis-Hinweis:
+    1:1-Uebernahme ohne hausspezifische Anpassung wird in MD-Pruefungen nach QPR auffaellig — das Muster
+    ersetzt nicht die eigene Prozessbeschreibung.'
   verantwortlich:
   - inhaber
   - qmb
@@ -50,21 +53,35 @@ status:
   vorlage_vorhanden: true
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — ABVP-Verbandsmuster als faktischer Standard fuer kleine private ambulante Pflegedienste; KEINE
-    eigene Rechtspflicht, Bezugsnorm § 113 SGB XI
+  aenderung: initial erfasst — ABVP-Verbandsmuster als faktischer Standard fuer kleine private ambulante
+    Pflegedienste; KEINE eigene Rechtspflicht, Bezugsnorm § 113 SGB XI
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Wichtig: Diese YAML dokumentiert ein VERBANDLICHES HILFSMITTEL, keine eigenstaendige Rechtspflicht. Die eigentliche QM-Pflicht
-  ist in einer separaten Atlas-Entry (z.B. sgb-xi-§113-qm-system-ambulant) zu fuehren; diese Entry verweist auf das ABVP-Muster
-  als eine moegliche Erfuellungsvariante neben bpa/DBfK/BAH-Mustern und kommerziellen QM-Suiten. Empirie zum "faktischen Standard"-Status
-  (Marktanteil unter privaten Kleinbetrieben) ist nicht durch Primaerquelle belegt — Aussage steht unter Vorbehalt. Sanktionen
-  treffen die Mutter-Pflicht (§ 113 SGB XI / QPR-Auffaelligkeit -> § 115 SGB XI Massnahmen / § 74 SGB XI Versorgungsvertragsfolgen),
-  nicht das Verbandsmuster selbst — daher sanktion-Block bewusst leer. Lizenz-/Urheberrechts-Status des ABVP-Musters fuer
-  Re-Use im QM-Cockpit ungeklaert; vor vorlage_vorhanden-Aktivierung im Produkt klaeren. Achse: verbaende.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: abgerufen: ''2026-05-31'' -> ''2026-06-03''
+  (quelle.abgerufen UND fundstelle-Datum/historie konsistent halten) FIX: quelle.paragraph präzisieren:
+  statt nur ''§ 113 SGB XI (Bezugsnorm)'' -> ''§ 113 Abs. 1 Satz 1 SGB XI (Pflicht zum einrichtungsinternen
+  Qualitätsmanageme FIX: quelle.fassung ergänzen (bislang fehlt jede Fassungsangabe): § 113 SGB XI i.d.F.
+  BEEP v. 22.12.2025, in Kraft 01.01.2026; maßgebliche MuG ambulant = B OFFEN: ABVP-Mustertext + aktueller
+  Versionsstand nicht aus öffentlicher Primärquelle abrufbar (Mitgliederbereich/kostenpflichti OFFEN:
+  Empirischer ''faktischer Standard''-Status (Marktanteil unter privaten Kleinbetrieben) bleibt unbelegt
+  — keine Primärquell || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. Wichtig: Diese YAML dokumentiert ein VERBANDLICHES HILFSMITTEL, keine eigenstaendige
+  Rechtspflicht. Die eigentliche QM-Pflicht ist in einer separaten Atlas-Entry (z.B. sgb-xi-§113-qm-system-ambulant)
+  zu fuehren; diese Entry verweist auf das ABVP-Muster als eine moegliche Erfuellungsvariante neben bpa/DBfK/BAH-Mustern
+  und kommerziellen QM-Suiten. Empirie zum "faktischen Standard"-Status (Marktanteil unter privaten Kleinbetrieben)
+  ist nicht durch Primaerquelle belegt — Aussage steht unter Vorbehalt. Sanktionen treffen die Mutter-Pflicht
+  (§ 113 SGB XI / QPR-Auffaelligkeit -> § 115 SGB XI Massnahmen / § 74 SGB XI Versorgungsvertragsfolgen),
+  nicht das Verbandsmuster selbst — daher sanktion-Block bewusst leer. Lizenz-/Urheberrechts-Status des
+  ABVP-Musters fuer Re-Use im QM-Cockpit ungeklaert; vor vorlage_vorhanden-Aktivierung im Produkt klaeren.
+  Achse: verbaende.'
 inferenz:
 - wenn:
     branche:
@@ -77,9 +94,10 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständig ohne weitere Beschäftigte: ein QM-Handbuch nach ABVP-Muster ist faktisch erst mit Personalaufbau
-      bzw. spätestens vor MD-Erstprüfung erforderlich. Die zugrundeliegende QM-Pflicht nach § 113 SGB XI besteht zwar, das
-      spezifische Verbandsmuster ist aber Hilfsmittel und kann zum Anlass (Personaleinstellung, MD-Anmeldung) eingeführt werden.'
+    begruendung: 'Solo-Selbstständig ohne weitere Beschäftigte: ein QM-Handbuch nach ABVP-Muster ist faktisch
+      erst mit Personalaufbau bzw. spätestens vor MD-Erstprüfung erforderlich. Die zugrundeliegende QM-Pflicht
+      nach § 113 SGB XI besteht zwar, das spezifische Verbandsmuster ist aber Hilfsmittel und kann zum
+      Anlass (Personaleinstellung, MD-Anmeldung) eingeführt werden.'
     next_steps:
     - Vor erster MD-Prüfung ABVP-Muster oder Alternative (bpa/DBfK) auswählen
     - Hausspezifische Anpassung einplanen — 1:1-Übernahme führt zu MD-Auffälligkeiten
@@ -95,9 +113,10 @@ inferenz:
       lte: 20
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Kleiner privater ambulanter Pflegedienst mit SGB-XI-Versorgungsvertrag und ≤20 Beschäftigten — exakte Zielgruppe
-      des ABVP-QM-Handbuch-Musters. Die QM-Pflicht nach § 113 SGB XI besteht ohnehin; das ABVP-Muster ist faktischer Standard
-      zur Erfüllung. Alternativen (bpa/DBfK/BAH-Muster, kommerzielle QM-Suiten) gleichwertig, daher 'vermutlich' statt 'erforderlich'.
+    begruendung: Kleiner privater ambulanter Pflegedienst mit SGB-XI-Versorgungsvertrag und ≤20 Beschäftigten
+      — exakte Zielgruppe des ABVP-QM-Handbuch-Musters. Die QM-Pflicht nach § 113 SGB XI besteht ohnehin;
+      das ABVP-Muster ist faktischer Standard zur Erfüllung. Alternativen (bpa/DBfK/BAH-Muster, kommerzielle
+      QM-Suiten) gleichwertig, daher 'vermutlich' statt 'erforderlich'.
     next_steps:
     - ABVP-Mitgliedschaft prüfen (Voraussetzung für Musterbezug)
     - 'Bei Nicht-Mitgliedschaft: Alternative QM-Vorlage wählen'
@@ -114,11 +133,36 @@ inferenz:
       gte: 21
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Mit >20 Beschäftigten liegt der Dienst außerhalb des typischen ABVP-Musterzielbereichs (Kleinbetrieb). Größere
-      Dienste haben i.d.R. eigene QMB-Stabsstelle bzw. nutzen umfassendere QM-Systeme (DIN EN 15224, kommerzielle Suiten).
-      Die zugrundeliegende QM-Pflicht aus § 113 SGB XI bleibt selbstverständlich bestehen — sie ist über eine eigene Atlas-Entry
-      abgebildet, nicht über dieses Verbandsmuster.
+    begruendung: Mit >20 Beschäftigten liegt der Dienst außerhalb des typischen ABVP-Musterzielbereichs
+      (Kleinbetrieb). Größere Dienste haben i.d.R. eigene QMB-Stabsstelle bzw. nutzen umfassendere QM-Systeme
+      (DIN EN 15224, kommerzielle Suiten). Die zugrundeliegende QM-Pflicht aus § 113 SGB XI bleibt selbstverständlich
+      bestehen — sie ist über eine eigene Atlas-Entry abgebildet, nicht über dieses Verbandsmuster.
     next_steps:
     - QM-Erfüllung über separate Pflicht-Entry § 113 SGB XI nachweisen
     - Alternative QM-Systeme (z.B. zertifizierte QM-Suite) prüfen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'abgerufen: ''2026-05-31'' -> ''2026-06-03'' (quelle.abgerufen UND fundstelle-Datum/historie konsistent
+    halten)'
+  - 'quelle.paragraph präzisieren: statt nur ''§ 113 SGB XI (Bezugsnorm)'' -> ''§ 113 Abs. 1 Satz 1 SGB
+    XI (Pflicht zum einrichtungsinternen Qualitätsmanagement) i.V.m. Satz 11 (unmittelbare Verbindlichkeit
+    d'
+  - 'quelle.fassung ergänzen (bislang fehlt jede Fassungsangabe): § 113 SGB XI i.d.F. BEEP v. 22.12.2025,
+    in Kraft 01.01.2026; maßgebliche MuG ambulant = Beschluss Qualitätsausschuss v. 28.04.2025, Inkraft'
+  - 'recherche_notiz Sanktions-Kette schärfen: ''§ 115 SGB XI Massnahmen'' -> Maßnahmen/Bescheid+Frist
+    = § 115 Abs. 2 SGB XI; Vergütungskürzung = § 115 Abs. 3 SGB XI. Rechtsgrundlage der QPR/MD-Prüfung
+    ergän'
+  - 'quelle.gesetz: amtliche/verlegerische Fundstelle des Musters ergänzen — der ABVP-Praxisleitfaden
+    ''Qualitätsmanagement ambulante Pflege'' ist als Loseblattwerk publiziert (ISBN 978-3-89947-602-6);
+    der M'
+  - 'historie/recherche_notiz: § 113a SGB XI ist ''weggefallen'' (aufgehoben durch PUEG zum 01.07.2023);
+    Expertenstandards laufen nun über § 113b SGB XI. Nur relevant, falls die Entry an anderer Stelle Exper'

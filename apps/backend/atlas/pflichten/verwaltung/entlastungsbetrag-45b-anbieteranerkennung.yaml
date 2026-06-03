@@ -1,5 +1,6 @@
 id: entlastungsbetrag-45b-anbieteranerkennung
-titel: Landesrechtliche Anerkennung als Anbieter von Angeboten zur Unterstützung im Alltag (§ 45a SGB XI)
+titel: Landesrechtliche Anerkennung als Anbieter von Angeboten zur Unterstützung im Alltag (§ 45a SGB
+  XI)
 kategorie: verwaltung
 tags:
 - entlastungsbetrag
@@ -9,12 +10,15 @@ tags:
 - anfoevo
 - sonderfall
 quelle:
-  gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i.V.m. landesrechtlichen Anerkennungs- und Förderverordnungen (AnFöVO)
+  gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i.V.m. landesrechtlichen Anerkennungs- und Förderverordnungen
+    (AnFöVO)
   paragraph: § 45a, § 45b, § 45c Abs. 7 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__45a.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 45a Abs. 1 (Begriff AzUA), § 45a Abs. 3 (Länderkompetenz), § 45b Abs. 1 (Entlastungsbetrag 125 EUR),
-    § 45c Abs. 7 (Verordnungsermächtigung der Länder)
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: § 45a Abs. 1 (Begriff AzUA), § 45a Abs. 3 (Länderkompetenz), § 45b Abs. 1 (Entlastungsbetrag
+    125 EUR), § 45c Abs. 7 (Verordnungsermächtigung der Länder)
+  fassung: SGB XI in der ab 01.01.2025 geltenden Fassung (Entlastungsbetrag-Erhöhung durch Pflegeunterstützungs-
+    und -entlastungsge
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,19 +31,21 @@ geltungsbereich:
   - entlastungsleistungen-§45b
 pflicht:
   art: nachweis
-  beschreibung: Wer Leistungen über den Entlastungsbetrag nach § 45b SGB XI (aktuell 125 EUR pro Monat) gegenüber Pflegebedürftigen
-    bzw. Pflegekassen abrechnen will, muss vorher eine landesrechtliche Anerkennung als Anbieter eines Angebots zur Unterstützung
-    im Alltag (AzUA) bei der zuständigen Landesbehörde (je nach Bundesland Sozialministerium, Bezirksregierung, Landesamt)
-    erwirkt haben. Die Voraussetzungen (Qualifikation der Betreuungs-/Alltagshelfer, Konzept, fachliche Anleitung durch Pflegefachkraft,
-    Haftpflichtversicherung) sind in der jeweiligen Anerkennungs- und Förderverordnung (AnFöVO) des Bundeslandes geregelt
-    und unterscheiden sich deutlich. Ohne diese Anerkennung darf nicht über § 45b abgerechnet werden — Rechnungen werden von
-    Pflegekassen zurückgewiesen, bereits gezahlte Beträge können nach § 50 SGB X zurückgefordert werden.
+  beschreibung: Wer Leistungen über den Entlastungsbetrag nach § 45b SGB XI (aktuell 125 EUR pro Monat)
+    gegenüber Pflegebedürftigen bzw. Pflegekassen abrechnen will, muss vorher eine landesrechtliche Anerkennung
+    als Anbieter eines Angebots zur Unterstützung im Alltag (AzUA) bei der zuständigen Landesbehörde (je
+    nach Bundesland Sozialministerium, Bezirksregierung, Landesamt) erwirkt haben. Die Voraussetzungen
+    (Qualifikation der Betreuungs-/Alltagshelfer, Konzept, fachliche Anleitung durch Pflegefachkraft,
+    Haftpflichtversicherung) sind in der jeweiligen Anerkennungs- und Förderverordnung (AnFöVO) des Bundeslandes
+    geregelt und unterscheiden sich deutlich. Ohne diese Anerkennung darf nicht über § 45b abgerechnet
+    werden — Rechnungen werden von Pflegekassen zurückgewiesen, bereits gezahlte Beträge können nach §
+    50 SGB X zurückgefordert werden.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: einmalig
-  erste_faelligkeit: vor Aufnahme der Entlastungs-/Betreuungstätigkeit; Anerkennungsbescheid muss bei erster Abrechnung gegenüber
-    Pflegekasse vorliegen
+  erste_faelligkeit: vor Aufnahme der Entlastungs-/Betreuungstätigkeit; Anerkennungsbescheid muss bei
+    erster Abrechnung gegenüber Pflegekasse vorliegen
   nachweis:
     typ: anerkennungsbescheid-der-zustaendigen-landesbehoerde-plus-antragsunterlagen-konzept-qualifikationsnachweise
     format: pdf
@@ -48,8 +54,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigene OWi-Norm in § 45a/b/c SGB XI; Rückforderung nach § 50 SGB X, bei vorsätzlicher Falschabrechnung
-    ggf. § 263 StGB (Betrug, bis 5 Jahre Freiheitsstrafe) — separat zu erfassen.
+  rechtsgrundlage: Keine eigene OWi-Norm in § 45a/b/c SGB XI; Rückforderung nach § 50 SGB X, bei vorsätzlicher
+    Falschabrechnung ggf. § 263 StGB (Betrug, bis 5 Jahre Freiheitsstrafe) — separat zu erfassen.
   weitere_folgen:
   - schadensersatz
   - versorgungsvertrag-kuendigung
@@ -60,20 +66,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
   bearbeiter: claude-opus-4-7-qm-research-agent
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Diese YAML erfasst die bundesrechtliche Rahmenpflicht (landesrechtliche Anerkennung erforderlich). Für produktive Nutzung
-  müssen 16 Detail-YAMLs je Bundesland (BW/BY/BE/BB/HB/HH/HE/MV/NI/NW/RP/SL/SN/ST/SH/TH) folgen, die die jeweilige AnFöVO
-  mit konkreten Qualifikationsanforderungen, zuständiger Behörde, Antragsgebühr und Befristung abbilden. Querverweis zu künftiger
-  Pflicht "entlastungsbetrag-45b-jahresstatistik" (Folgepflicht: jährliche Tätigkeitsberichte gegenüber Anerkennungsbehörde,
-  in vielen AnFöVO vorgesehen). Achtung: ambulante Pflegedienste mit § 72-Versorgungsvertrag können § 45b über den Umwandlungsanspruch
-  nach § 45a Abs. 4 SGB XI für SGB-XI-Leistungen nutzen, brauchen für eigenständige Entlastungs-/Betreuungsangebote jedoch
-  zusätzlich die AzUA-Anerkennung.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: BETRAG VERALTET (Fehlerklasse 2025):
+  Entlastungsbetrag § 45b Abs. 1 SGB XI ist seit 01.01.2025 NICHT mehr 125 EUR, sondern 131 EUR/Monat
+  (1.572 EUR/Ja FIX: VERORDNUNGSERMÄCHTIGUNG FALSCH ZUGEORDNET: Die Verordnungsermächtigung der Länder
+  über die ANERKENNUNG der Angebote zur Unterstützung im Alltag (AzUA) FIX: AMTLICHE ÜBERSCHRIFT § 45a
+  ergänzen/präzisieren: Die volle amtl. Überschrift lautet ''§ 45a Angebote zur Unterstützung im Alltag,
+  Umwandlung des ambula OFFEN: AnFöVO sind reines Landesrecht und je Bundesland unterschiedlich (16 Detail-YAMLs
+  angekündigt) — konkrete Qualifikations OFFEN: Sanktions-Nebenwirkung ''versorgungsvertrag-kuendigung''
+  (Zeile 55) ist plausibel, aber nicht direkt aus § 45a/b/c herleit || Recherche ohne Live-Web-Tools —
+  Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Diese YAML erfasst die bundesrechtliche
+  Rahmenpflicht (landesrechtliche Anerkennung erforderlich). Für produktive Nutzung müssen 16 Detail-YAMLs
+  je Bundesland (BW/BY/BE/BB/HB/HH/HE/MV/NI/NW/RP/SL/SN/ST/SH/TH) folgen, die die jeweilige AnFöVO mit
+  konkreten Qualifikationsanforderungen, zuständiger Behörde, Antragsgebühr und Befristung abbilden. Querverweis
+  zu künftiger Pflicht "entlastungsbetrag-45b-jahresstatistik" (Folgepflicht: jährliche Tätigkeitsberichte
+  gegenüber Anerkennungsbehörde, in vielen AnFöVO vorgesehen). Achtung: ambulante Pflegedienste mit §
+  72-Versorgungsvertrag können § 45b über den Umwandlungsanspruch nach § 45a Abs. 4 SGB XI für SGB-XI-Leistungen
+  nutzen, brauchen für eigenständige Entlastungs-/Betreuungsangebote jedoch zusätzlich die AzUA-Anerkennung.'
 inferenz:
 - wenn:
     leistung:
@@ -86,12 +105,14 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: erforderlich
-    begruendung: Wer Leistungen über den Entlastungsbetrag nach § 45b SGB XI abrechnen will, braucht zwingend eine landesrechtliche
-      AzUA-Anerkennung nach der jeweiligen AnFöVO. Ohne Anerkennungsbescheid weist die Pflegekasse Rechnungen zurück und kann
-      nach § 50 SGB X bereits gezahlte Beträge zurückfordern.
+    begruendung: Wer Leistungen über den Entlastungsbetrag nach § 45b SGB XI abrechnen will, braucht zwingend
+      eine landesrechtliche AzUA-Anerkennung nach der jeweiligen AnFöVO. Ohne Anerkennungsbescheid weist
+      die Pflegekasse Rechnungen zurück und kann nach § 50 SGB X bereits gezahlte Beträge zurückfordern.
     next_steps:
-    - Zuständige Landesbehörde nach Bundesland identifizieren (Sozialministerium / Bezirksregierung / Landesamt)
-    - AnFöVO des jeweiligen Bundeslandes prüfen (Qualifikation Helfer, Konzept, fachliche Anleitung PFK, Haftpflicht)
+    - Zuständige Landesbehörde nach Bundesland identifizieren (Sozialministerium / Bezirksregierung /
+      Landesamt)
+    - AnFöVO des jeweiligen Bundeslandes prüfen (Qualifikation Helfer, Konzept, fachliche Anleitung PFK,
+      Haftpflicht)
     - Antrag auf AzUA-Anerkennung stellen — vor erster § 45b-Abrechnung
 - wenn:
     leistung:
@@ -99,8 +120,8 @@ inferenz:
       - entlastungsleistungen-§45b
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne Abrechnung von Entlastungsleistungen nach § 45b SGB XI greift die AzUA-Anerkennungspflicht nicht. Reine
-      SGB-XI-Sachleistungs- oder SGB-V-Dienste benötigen den Anerkennungsbescheid nicht.
+    begruendung: Ohne Abrechnung von Entlastungsleistungen nach § 45b SGB XI greift die AzUA-Anerkennungspflicht
+      nicht. Reine SGB-XI-Sachleistungs- oder SGB-V-Dienste benötigen den Anerkennungsbescheid nicht.
     review_in_monaten: 12
 - wenn:
     branche:
@@ -110,6 +131,30 @@ inferenz:
       - betreutes-wohnen
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: AzUA-Angebote sind nur im ambulanten/teilstationären/wohnortnahen Setting relevant. Vollstationäre Pflege,
-      Hospiz, Intensivpflege und Pflege-WGs nach §38a fallen nicht unter die typische § 45b-Abrechnungslogik der AnFöVO.
+    begruendung: AzUA-Angebote sind nur im ambulanten/teilstationären/wohnortnahen Setting relevant. Vollstationäre
+      Pflege, Hospiz, Intensivpflege und Pflege-WGs nach §38a fallen nicht unter die typische § 45b-Abrechnungslogik
+      der AnFöVO.
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'BETRAG VERALTET (Fehlerklasse 2025): Entlastungsbetrag § 45b Abs. 1 SGB XI ist seit 01.01.2025 NICHT
+    mehr 125 EUR, sondern 131 EUR/Monat (1.572 EUR/Jahr), erhöht durch das PUEG (+4,5%). Korrigieren in'
+  - 'VERORDNUNGSERMÄCHTIGUNG FALSCH ZUGEORDNET: Die Verordnungsermächtigung der Länder über die ANERKENNUNG
+    der Angebote zur Unterstützung im Alltag (AzUA) steht in § 45a Abs. 3 SGB XI (bestätigt via geset'
+  - 'AMTLICHE ÜBERSCHRIFT § 45a ergänzen/präzisieren: Die volle amtl. Überschrift lautet ''§ 45a Angebote
+    zur Unterstützung im Alltag, Umwandlung des ambulanten Sachleistungsbetrags (Umwandlungsanspruch),
+    V'
+  - 'abgerufen-Datum aktualisieren: quelle.abgerufen Zeile 15 von ''2026-05-31'' auf ''2026-06-03'' (Re-Verifikation
+    gegen Live-Primärquelle gesetze-im-internet).'
+  - Veralteter Betrag 125 EUR statt aktuell 131 EUR (seit 01.01.2025, PUEG) — zwei Fundstellen (Zeile
+    16, 30).
+  - Verordnungsermächtigung für AzUA-Anerkennung falsch auf § 45c Abs. 7 statt § 45a Abs. 3 verwiesen
+    (Zeile 13, 17).

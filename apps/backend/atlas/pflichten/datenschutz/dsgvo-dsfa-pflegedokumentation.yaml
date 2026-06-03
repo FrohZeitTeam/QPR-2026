@@ -12,9 +12,11 @@ quelle:
   gesetz: Datenschutz-Grundverordnung (DSGVO)
   paragraph: Art. 35
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Art. 35 Abs. 1, 3 lit. b, 7 DSGVO; ergänzend DSK-Muss-Liste (Liste der Verarbeitungstätigkeiten, für
-    die eine DSFA durchzuführen ist) — Punkt zu umfangreicher Verarbeitung von Gesundheitsdaten
+  abgerufen: '2026-06-03'
+  fundstelle_in_quelle: Art. 35 Abs. 1, 3 lit. b, 7 DSGVO; ergänzend DSK-Muss-Liste (Liste der Verarbeitungstätigkeiten,
+    für die eine DSFA durchzuführen ist) — Punkt zu umfangreicher Verarbeitung von Gesundheitsdaten
+  fassung: DSGVO konsolidierte Fassung (Stand unverändert seit 2018, keine Änderung an Art. 35/83); DSK-Muss-Liste
+    „Liste der Verar
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,20 +35,22 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: konzept
-  beschreibung: 'Vor Einführung eines elektronischen Pflegedokumentations-Systems (z.B. MediFox, Vivendi, Snap, DAN, Connext)
-    muss der Pflegedienst eine schriftliche Datenschutz-Folgenabschätzung (DSFA) durchführen und dokumentieren. Die DSFA beschreibt:
-    was wird verarbeitet (Gesundheitsdaten, Pflegegrade, Medikation, Wundbilder), warum, wer hat Zugriff (Pflegekräfte, PDL,
-    Abrechnung), welche Risiken bestehen fuer die Klient:innen (unbefugter Zugriff, Verlust mobiler Geraete, Datenpannen)
-    und welche Massnahmen werden getroffen (Verschluesselung, Rollen-/Rechte-Konzept, Auftragsverarbeitungs-Vertrag mit dem
-    Software-Anbieter, Notfall-Plan). Der Datenschutzbeauftragte ist beratend einzubinden. Bei wesentlicher Aenderung (Anbieter-Wechsel,
-    neue Module wie GPS-Tourentracking, KI-Module) ist die DSFA zu aktualisieren. Wird in der Praxis quasi nie gemacht — bei
-    jeder Aufsichtsbehoerden-Pruefung oder nach einer Datenpanne ist die fehlende DSFA jedoch eine eigenstaendige Ordnungswidrigkeit.'
+  beschreibung: 'Vor Einführung eines elektronischen Pflegedokumentations-Systems (z.B. MediFox, Vivendi,
+    Snap, DAN, Connext) muss der Pflegedienst eine schriftliche Datenschutz-Folgenabschätzung (DSFA) durchführen
+    und dokumentieren. Die DSFA beschreibt: was wird verarbeitet (Gesundheitsdaten, Pflegegrade, Medikation,
+    Wundbilder), warum, wer hat Zugriff (Pflegekräfte, PDL, Abrechnung), welche Risiken bestehen fuer
+    die Klient:innen (unbefugter Zugriff, Verlust mobiler Geraete, Datenpannen) und welche Massnahmen
+    werden getroffen (Verschluesselung, Rollen-/Rechte-Konzept, Auftragsverarbeitungs-Vertrag mit dem
+    Software-Anbieter, Notfall-Plan). Der Datenschutzbeauftragte ist beratend einzubinden. Bei wesentlicher
+    Aenderung (Anbieter-Wechsel, neue Module wie GPS-Tourentracking, KI-Module) ist die DSFA zu aktualisieren.
+    Wird in der Praxis quasi nie gemacht — bei jeder Aufsichtsbehoerden-Pruefung oder nach einer Datenpanne
+    ist die fehlende DSFA jedoch eine eigenstaendige Ordnungswidrigkeit.'
   verantwortlich:
   - inhaber
   - datenschutzbeauftragte
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Inbetriebnahme des Pflegedokumentations-Systems; bei Bestands-Systemen unverzueglich nachzuholen;
-    Aktualisierung bei wesentlicher Aenderung der Verarbeitung
+  erste_faelligkeit: vor Inbetriebnahme des Pflegedokumentations-Systems; bei Bestands-Systemen unverzueglich
+    nachzuholen; Aktualisierung bei wesentlicher Aenderung der Verarbeitung
   nachweis:
     typ: dsfa-bericht
     format: pdf
@@ -55,8 +59,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 10000000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a (bis 10 Mio. EUR oder 2 % des weltweiten Jahresumsatzes, je nachdem welcher
-    Betrag hoeher ist)
+  rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a (bis 10 Mio. EUR oder 2 % des weltweiten Jahresumsatzes,
+    je nachdem welcher Betrag hoeher ist)
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -70,20 +74,34 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — DSFA-Pflicht fuer Pflegedokumentations-Systeme aus Art. 35 DSGVO i.V.m. DSK-Muss-Liste; ohne
-    Live-Web-Tool recherchiert, Fundstellen menschlich zu verifizieren
+  aenderung: initial erfasst — DSFA-Pflicht fuer Pflegedokumentations-Systeme aus Art. 35 DSGVO i.V.m.
+    DSK-Muss-Liste; ohne Live-Web-Tool recherchiert, Fundstellen menschlich zu verifizieren
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kern-Streitpunkt: Schwelle "umfangreiche Verarbeitung" (Art. 35 Abs. 3 lit. b DSGVO) — herrschende Auslegung der deutschen
-  Aufsichtsbehoerden (DSK-Muss-Liste): bei Pflegediensten als Kerngeschaeft erfuellt, unabhaengig von Klient:innen-Zahl. Exakte
-  Punkt-Nummer in DSK-Muss-Liste pruefen. Aufbewahrungsfrist gesetzlich nicht festgelegt — Rechenschaftspflicht Art. 5 Abs.
-  2 impliziert Aufbewahrung mindestens fuer Dauer der Verarbeitung; konservativ 10 Jahre empfohlen, aber nicht belegt → null.
-  Branchenrealitaet: wird quasi nie gemacht — Aufsichtsbehoerden-Killer-Frage, hoher Wert fuer QM-Cockpit-Produkt. Konkrete
-  Bußgeld-Beispiele aus Pflege-Sektor nicht direkt belegt; Maximalrahmen aus Art. 83 Abs. 4 lit. a uebernommen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle: DSK-Listen-Rechtsgrundlage
+  ergaenzen — Art. 35 Abs. 4 DSGVO (nicht nur Abs. 1/3). Die Liste selbst beruht auf Abs. 4. FIX: DSK-Muss-Liste
+  (v1.1, 17.10.2018): KEIN Punkt schreibt ''umfangreiche Verarbeitung von Gesundheitsdaten'' generisch
+  als DSFA-Pflicht fuer Pflegedienste  FIX: recherche_notiz / inferenz-Begruendungen: Aussage ''DSK-Muss-Liste
+  schreibt DSFA bei Pflegediensten als Kerngeschaeft zwingend vor, unabhaengig von Kli OFFEN: Exakte Punkt-Nummer
+  in landesspezifischen Muss-Listen (z.B. LfDI BW, LDI NRW): einige Laender haben eigene/ergaenzte Lis
+  OFFEN: Ob fuer einen konkreten Pflegedienst eine DSFA-Pflicht besteht, bleibt eine Einzelfallpruefung
+  (Anzahl Betroffene ''umfan || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
+  verifizieren vor Atlas-Reife review. Kern-Streitpunkt: Schwelle "umfangreiche Verarbeitung" (Art. 35
+  Abs. 3 lit. b DSGVO) — herrschende Auslegung der deutschen Aufsichtsbehoerden (DSK-Muss-Liste): bei
+  Pflegediensten als Kerngeschaeft erfuellt, unabhaengig von Klient:innen-Zahl. Exakte Punkt-Nummer in
+  DSK-Muss-Liste pruefen. Aufbewahrungsfrist gesetzlich nicht festgelegt — Rechenschaftspflicht Art. 5
+  Abs. 2 impliziert Aufbewahrung mindestens fuer Dauer der Verarbeitung; konservativ 10 Jahre empfohlen,
+  aber nicht belegt → null. Branchenrealitaet: wird quasi nie gemacht — Aufsichtsbehoerden-Killer-Frage,
+  hoher Wert fuer QM-Cockpit-Produkt. Konkrete Bußgeld-Beispiele aus Pflege-Sektor nicht direkt belegt;
+  Maximalrahmen aus Art. 83 Abs. 4 lit. a uebernommen.'
 inferenz:
 - wenn:
     branche:
@@ -105,8 +123,9 @@ inferenz:
       - andere
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienst mit elektronischer Pflegesoftware verarbeitet umfangreich Gesundheitsdaten (Pflegegrade, Medikation,
-      Wundbilder) — DSK-Muss-Liste schreibt DSFA nach Art. 35 DSGVO zwingend vor. In Praxis quasi nie gemacht, aber Aufsichtsbehörden-Killer-Frage.
+    begruendung: Pflegedienst mit elektronischer Pflegesoftware verarbeitet umfangreich Gesundheitsdaten
+      (Pflegegrade, Medikation, Wundbilder) — DSK-Muss-Liste schreibt DSFA nach Art. 35 DSGVO zwingend
+      vor. In Praxis quasi nie gemacht, aber Aufsichtsbehörden-Killer-Frage.
     review_in_monaten: 24
     next_steps:
     - DSFA-Vorlage befüllen (Verarbeitungsbeschreibung, Risiken, TOMs)
@@ -126,12 +145,13 @@ inferenz:
     org.cloud_pflegesoftware: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Cloud-Verarbeitung von Pflege-/Gesundheitsdaten erhöht die TOM-Anforderungen (Art. 32 DSGVO) und erfüllt
-      eindeutig die DSK-Muss-Liste — DSFA ist auch unabhängig vom konkreten Software-Namen zwingend, da Cloud-Setup zusätzliche
-      Risiken (Drittland-Transfer, Provider-Zugriff) auslöst.
+    begruendung: Cloud-Verarbeitung von Pflege-/Gesundheitsdaten erhöht die TOM-Anforderungen (Art. 32
+      DSGVO) und erfüllt eindeutig die DSK-Muss-Liste — DSFA ist auch unabhängig vom konkreten Software-Namen
+      zwingend, da Cloud-Setup zusätzliche Risiken (Drittland-Transfer, Provider-Zugriff) auslöst.
     review_in_monaten: 24
     next_steps:
-    - DSFA mit Fokus auf Cloud-spezifische Risiken (Datenübermittlung, Standort der Server, Drittlandsbezug) erstellen
+    - DSFA mit Fokus auf Cloud-spezifische Risiken (Datenübermittlung, Standort der Server, Drittlandsbezug)
+      erstellen
     - AVV inkl. SCC/TIA mit Cloud-Anbieter prüfen
     - Verschlüsselungs- und Zugriffskonzept dokumentieren
 - wenn:
@@ -148,11 +168,35 @@ inferenz:
     org.cloud_pflegesoftware: false
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Auch bei rein papierbasierter Dokumentation verarbeitet ein Pflegedienst als Kerngeschäft umfangreich Gesundheitsdaten
-      — die herrschende Auslegung der deutschen Aufsichtsbehörden (DSK-Muss-Liste) bejaht DSFA-Pflicht unabhängig vom Medium.
-      Praxisrelevanz aber geringer, daher 'vermutlich-erforderlich' bis individuelle Risikoanalyse erfolgt.
+    begruendung: Auch bei rein papierbasierter Dokumentation verarbeitet ein Pflegedienst als Kerngeschäft
+      umfangreich Gesundheitsdaten — die herrschende Auslegung der deutschen Aufsichtsbehörden (DSK-Muss-Liste)
+      bejaht DSFA-Pflicht unabhängig vom Medium. Praxisrelevanz aber geringer, daher 'vermutlich-erforderlich'
+      bis individuelle Risikoanalyse erfolgt.
     review_in_monaten: 12
     next_steps:
     - Schwellwertanalyse nach Art. 35 DSGVO durchführen und dokumentieren
     - Bei Einführung jedes digitalen Tools (auch nur Abrechnung/Tourenplanung) DSFA-Pflicht neu prüfen
     - Datenschutzbeauftragten zur Einordnung konsultieren
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'quelle.fundstelle_in_quelle: DSK-Listen-Rechtsgrundlage ergaenzen — Art. 35 Abs. 4 DSGVO (nicht nur
+    Abs. 1/3). Die Liste selbst beruht auf Abs. 4.'
+  - 'DSK-Muss-Liste (v1.1, 17.10.2018): KEIN Punkt schreibt ''umfangreiche Verarbeitung von Gesundheitsdaten''
+    generisch als DSFA-Pflicht fuer Pflegedienste fest. Die Art.-9-Punkte sind eng technologie-/kont'
+  - 'recherche_notiz / inferenz-Begruendungen: Aussage ''DSK-Muss-Liste schreibt DSFA bei Pflegediensten
+    als Kerngeschaeft zwingend vor, unabhaengig von Klient:innen-Zahl'' ist durch die Primaerquelle NICHT '
+  - 'inferenz Zweig 3 (papierbasiert): status_vorschlag ''vermutlich-erforderlich'' fuer rein analoge
+    Doku ist zu hoch gegriffen — Art. 35 Abs. 1 knuepft an ''hohes Risiko'' an, das bei reiner Papierdoku
+    ohne '
+  - 'sanktion.ordnungswidrigkeit: Terminologie praezisieren — DSGVO verhaengt ''Geldbussen'' (Art. 83),
+    nationale OWiG-Verfahrensregeln ueber § 41 BDSG; ''ordnungswidrigkeit: true'' ist untechnisch.'
+  - 'quelle.link: Primaerquelle Art. 35/83 sollte auf eine para-genaue Fundstelle (dejure.org/gesetze/DSGVO/35.html
+    bzw. /83.html) statt nur den EUR-Lex-CELEX-Gesamttext zeigen; abgerufen-Datum auf 2026-06'

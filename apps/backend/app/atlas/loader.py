@@ -145,11 +145,11 @@ class AtlasRepository:
     def reife_stats(self) -> dict[str, int]:
         """Liefert Verteilung der Reifegrade ueber alle Master-Pflichten.
 
-        Keys: 'entwurf', 'review', 'freigegeben', 'gesamt'. Genutzt vom
-        R&D-Dashboard und vom /api/admin/atlas/reife-stats-Endpoint, um
-        sichtbar zu machen, wie viel des Atlas noch ungepruefter Entwurf
-        ist."""
-        out = {"entwurf": 0, "review": 0, "freigegeben": 0}
+        Keys: 'entwurf', 'review', 'freigegeben', 'ueberarbeitung', 'gesamt'.
+        Genutzt vom R&D-Dashboard und vom /api/admin/atlas/reife-stats-Endpoint,
+        um sichtbar zu machen, wie viel des Atlas noch ungepruefter Entwurf ist.
+        'ueberarbeitung' = Re-Verifikation fand einen Fehler (v0.3.0)."""
+        out = {"entwurf": 0, "review": 0, "freigegeben": 0, "ueberarbeitung": 0}
         masters = self.get_all_including_entwurf()
         for p in masters:
             r = _reife_of(p)

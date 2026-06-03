@@ -1,0 +1,76 @@
+id: mdqpr-1b-ifsg-35-hygieneplan-pflicht-fuer-ambulante-pflege-und-vergle
+titel: Hygieneplan-Pflicht fuer ambulante Pflege- und vergleichbare Betreuungsdienste (innerbetriebliche
+  Verfahrensweisen zur Infektionshygiene)
+kategorie: md-qpr
+tags:
+- md-qpr-teil-1a
+quelle:
+  gesetz: IfSG §35 Abs.1 Satz 3 (i.V.m. Satz 1 Nr.3)
+  paragraph: §35 Abs.1 Satz 3 IfSG
+  link: https://www.gesetze-im-internet.de/ifsg/__35.html
+  abgerufen: '2026-06-03'
+  fassung: '§35 IfSG: substanzielle Hygieneplan-Regelung (Satz 3) sowie die benannte-Person-/COVID-Saetze
+    6–11 stammen aus der Neufa'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: dokumentation
+  beschreibung: '§35 Abs.1 Satz 3 IfSG (verbatim, Volltext gegengezaehlt 03.06.2026): ''Die in Satz 1
+    genannten Einrichtungen und Unternehmen muessen in Hygieneplaenen innerbetriebliche Verfahrensweisen
+    zur Infektionshygiene festlegen und unterliegen der infektionshygienischen Ueberwachung durch das
+    Gesundheitsamt.'' Satz 1 Nr.3 (verbatim) erfasst ''ambulante Pflegedienste und Unternehmen, die den
+    Einrichtungen nach Nummer 1 oder Nummer 2 vergleichbare Dienstleistungen anbieten; Angebote zur Unterstuetzung
+    im Alltag im Sinne von §45a Absatz 1 Satz 2 des Elften Buches Sozialgesetzbuch zaehlen nicht zu den
+    Dienstleistungen, die mit Angeboten in Einrichtungen nach Nummer 1 oder Nummer 2 vergleichbar sind.''
+    Damit besteht eine wortlautlich verankerte gesetzliche PFLICHT zur Erstellung eines (dienstspezifischen)
+    Hygieneplans fuer ambulante Pflegedienste und vergleichbare Betreuungsdienste; reine Angebote zur
+    Unterstuetzung im Alltag (§45a SGB XI) sind ausgenommen.'
+  verantwortlich:
+  - pdl
+  - qmb
+  - inhaber
+  frequenz: kontinuierlich
+md_qpr_aspekt:
+  betrifft:
+  - qb3.2.1
+  - qb5.2.4
+  pruefteil:
+  - 1b
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+historie:
+- datum: '2026-06-02'
+  aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
+  bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+validierung:
+  modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
+    claude-opus-4-x
+  datum: '2026-06-02'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - pflicht-vs-empfehlung
+  - sanktion
+  befunde:
+  - '[qb5.2.4] CODE-MAPPING WIDERLEGT (vom Dossier korrekt erkannt): Der Aufgaben-Header nennt das Item
+    ''QB3.2.4 (QB3 — Hygiene/Einrichtungsebene)''. Primaerquelle QP'
+  - '[qb5.2.4] ATLAS-INTERNE BESTAETIGUNG der Korrektur: Bereits vorhandene YAML pflichten/md-qpr/mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh.'
+recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Bundesrechtliche Grundpflicht aus
+  §35 IfSG ist laenderunabhaengig. Konkretisierungen (Begehungsfrequenz, Inhaltsdetails, Hygienebeauftragten-Vorgaben,
+  ggf. zusaetzliche Pflichten ambulant) ergeben sich teils aus Landes-Medizinhygiene-/Hygiene-Verordnungen
+  (z.B. BW MedHygVO, NRW HygVO, Bayern), die ambulant unterschiedlich streng ausgestaltet sind — fuer
+  die 16-Laender-Phase zu flaggen. §75/§132a Abs.4 SGB XI nicht einschlaegig fuer die Hygieneplan-Pflicht
+  selbst. | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.1, qb5.2.4) | OFFENE PINPOINTS
+  vor Freigabe prüfen (disputed QB-Items: qb5.2.4) | Erfüllung: Nachweis erfuellt, wenn ein schriftlicher,
+  dienst-/betriebsspezifischer Hygieneplan vorliegt, der (a) Basis-/Standardhygiene (Haendehygiene, PSA,
+  Flaechen- und Instrumentenaufbereitung, Waesche, Abfall) und (b) risikobewertungsbasierte/risikoadaptierte
+  Massnahmen (z.B. multiresistente Erreger, uebertragbare Infektionen, invasive Versorgung) abbildet,
+  namentlich auf den Betreuungsdienst zugeschnitt'
