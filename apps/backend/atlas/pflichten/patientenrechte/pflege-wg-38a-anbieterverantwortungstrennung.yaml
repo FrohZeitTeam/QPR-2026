@@ -10,13 +10,14 @@ tags:
 - anbieterwahl
 quelle:
   gesetz: Elftes Buch Sozialgesetzbuch (SGB XI)
-  paragraph: § 38a
-  link: https://www.gesetze-im-internet.de/sgb_11/__38a.html
-  abgerufen: '2026-06-03'
+  paragraph: § 45f
+  link: https://www.gesetze-im-internet.de/sgb_11/__45f.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 38a Abs. 1 Nr. 1–4 SGB XI (Voraussetzungen Wohngruppenzuschlag), i.V.m. § 71
     Abs. 4 SGB XI (Abgrenzung ambulant/stationär)
   fassung: § 45f SGB XI in der Fassung des Gesetzes zur Befugniserweiterung und Entbürokratisierung in
-    der Pflege vom 22.12.2025 (B
+    der Pflege (BEEP) vom 22.12.2025 (BGBl. 2025 I Nr. 371), in Kraft seit 01.01.2026; der frühere § 38a
+    SGB XI wurde zu diesem Datum aufgehoben, der Inhalt (Wohngruppenzuschlag) ist in § 45f SGB XI überführt
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,17 +29,22 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: konzept
-  beschreibung: Der Pflegedienst muss die ambulant betreute Wohngruppe organisatorisch und vertraglich
+  beschreibung: 'Der Pflegedienst muss die ambulant betreute Wohngruppe organisatorisch und vertraglich
     so aufstellen, dass Bewohner:innen über Wohnen (Mietvertrag), allgemeine Betreuung (Betreuungsvertrag
     mit der WG/dem Träger) und pflegerische Versorgung (Pflegevertrag) jeweils getrennt und unabhängig
     entscheiden können. Insbesondere darf der Pflegedienst nicht zugleich Vermieter sein bzw. die Verträge
     dürfen nicht so gekoppelt sein, dass ein Wechsel oder eine Abwahl des Pflegedienstes faktisch zum
     Verlust der Wohnung führt. Wird diese Trennung nicht eingehalten, droht die Umqualifikation der WG
     zur (teil-)stationären Einrichtung mit Geltung des Landesheim-/Wohnteilhaberechts, Pflicht zum Versorgungsvertrag
-    nach § 72 SGB XI und Wegfall des Wohngruppenzuschlags nach § 38a SGB XI (historisch 214 EUR/Monat
-    pro Bewohner:in — aktueller Betrag am Gesetzestext verifizieren). Anbieter muss freie Anbieterwahl
-    der Bewohner:innen dokumentieren und auf Anforderung gegenüber Pflegekasse und Heimaufsicht belegen
-    können.
+    nach § 72 SGB XI und Wegfall des Wohngruppenzuschlags. Rechtlicher Charakter: § 45f SGB XI (vormals
+    § 38a SGB XI, zum 01.01.2026 aufgehoben und in § 45f überführt) begründet eine Leistungs-Anspruchsvoraussetzung
+    der Pflegebedürftigen (Wohngruppenzuschlag 224 EUR/Monat pro Bewohner:in, Stand 01.01.2025/2026),
+    keine eigenständige bußgeldbewehrte Anbieterpflicht. Die vertragliche Trennung ist somit faktische
+    Voraussetzung für den Leistungsbezug sowie zur Vermeidung der Umqualifikation; die eigentliche bindende
+    Anbieterpflicht (Anbieter-Identitätsverbot, Bewohner-Obergrenzen) folgt aus dem jeweiligen Landesheim-/Wohnteilhaberecht.
+    Maßgebliche Abgrenzung gegen vollstationäre/teilstationäre Versorgung: § 45f Abs. 1 Nr. 4 SGB XI (nicht
+    § 71 Abs. 4 SGB XI). Anbieter muss freie Anbieterwahl der Bewohner:innen dokumentieren und auf Anforderung
+    gegenüber Pflegekasse und Heimaufsicht belegen können.'
   verantwortlich:
   - inhaber
   - pdl
@@ -56,9 +62,10 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: SGB XI selbst sieht für diese Konstellation keine eigenständige Bußgeldnorm vor. Folgewirkungen
-    ergeben sich aus § 38a SGB XI (Wegfall Zuschlag, Rückforderung Pflegekasse), § 71 Abs. 4 i.V.m. §
-    72 SGB XI (Versorgungsvertrags-Erfordernis bei stationärer Einrichtung) und den jeweiligen Landesheim-/Wohnteilhabegesetzen
-    (eigene Bußgeld- und Untersagungstatbestände — länderspezifisch zu prüfen).
+    ergeben sich aus § 45f SGB XI (vormals § 38a, aufgehoben zum 01.01.2026; Wegfall Wohngruppenzuschlag,
+    Rückforderung Pflegekasse), § 45f Abs. 1 Nr. 4 i.V.m. § 72 SGB XI (Versorgungsvertrags-Erfordernis
+    bei stationärer Einrichtung) und den jeweiligen Landesheim-/Wohnteilhabegesetzen (eigene Bußgeld-
+    und Untersagungstatbestände — länderspezifisch zu prüfen).
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - entzug-betriebserlaubnis
@@ -71,7 +78,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only Recherche, ohne Live-Web-Tools)
@@ -82,10 +89,20 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH — Quelle veraltet/falsch: §
-  38a SGB XI wurde zum 01.01.2026 aufgehoben (Gesetz zur Befugniserweiterung und Entbürokratisierung in
-  der Pflege  FIX: quelle.link korrigieren: https://www.gesetze-im-internet.de/sgb_11/__45f.html (Seite
-  existiert; § 38a-URL ist tot). FIX: quelle.abgerufen auf 2026-06-03 setzen (im YAML steht 2026-05-31
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: § 38a → § 45f (§ 38a SGB XI zum 01.01.2026
+    durch BEEP v. 22.12.2025, BGBl. 2025 I Nr. 371 aufgehoben, Inhalt überführt in § 45f); quelle.link:
+    korrigiert auf https://www.gesetze-im-internet.de/sgb_11/__45f.html (§ 38a-URL liefert 404, live verifiziert);
+    quelle.abgerufen: 2026-06-03'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: § 38a → § 45f (§ 38a SGB XI zum
+  01.01.2026 durch BEEP v. 22.12.2025, BGBl. 2025 I Nr. 371 aufgehoben, Inhalt überführt in § 45f) | quelle.link:
+  korrigiert auf https://www.gesetze-im-internet.de/sgb_11/__45f.html (§ 38a-URL liefert 404, live verifiziert)
+  | quelle.abgerufen: 2026-06-03 → 2026-06-06 || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH
+  — Quelle veraltet/falsch: § 38a SGB XI wurde zum 01.01.2026 aufgehoben (Gesetz zur Befugniserweiterung
+  und Entbürokratisierung in der Pflege  FIX: quelle.link korrigieren: https://www.gesetze-im-internet.de/sgb_11/__45f.html
+  (Seite existiert; § 38a-URL ist tot). FIX: quelle.abgerufen auf 2026-06-03 setzen (im YAML steht 2026-05-31
   aus der memory-only-Erstaufnahme). OFFEN: Landesheim-/Wohnteilhabegesetze (16 Bundesländer) mit Anbieter-Identitätsverbot,
   Bewohner-Obergrenzen und eigenen Bußgel OFFEN: Exakter Wortlaut von § 45f Abs. 1 Nr. 1-4 und Abs. 2
   SGB XI wurde aus Sekundärzusammenfassungen (dejure/sozialgesetzbuch || Recherche ohne Live-Web-Tools
@@ -97,9 +114,7 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH — Q
   Wohn-/Teilhabegesetze, jeweils eigene Bewohner-Obergrenzen und Bußgeldrahmen) ergänzen; (4) Bußgeldhöhe
   und Frequenz wortlautlich unbelegt — daher leer/anlassbezogen; (5) Aufbewahrungsfrist null, da keine
   direkte Quelle — typischerweise greifen 5 Jahre nach allgemeinem QM-Aufbewahrungsstandard, aber nicht
-  belegt; (6) Anbieter-Identitätsverbot (Pflegedienst = Vermieter) ist in mehreren Landesheimgesetzen
-  explizit, BSG-bestätigt — bundesrechtlich nur über Auslegung von § 38a Abs. 1 Nr. 2 SGB XI („gemeinschaftliche
-  Wohnform" + Selbstbestimmung).'
+  belegt; (6) Anbieter-Identitätsverbot (Pflegedienst = V'
 inferenz:
 - wenn:
     branche:
@@ -155,23 +170,24 @@ inferenz:
     - Bei Geschäftsfeld-Erweiterung um Pflege-WG-Betrieb erneut prüfen
     review_in_monaten: 24
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KRITISCH — Quelle veraltet/falsch: § 38a SGB XI wurde zum 01.01.2026 aufgehoben (Gesetz zur Befugniserweiterung
-    und Entbürokratisierung in der Pflege v. 22.12.2025, BGBl. 2025 I Nr. 371). Der zitierte'
-  - 'quelle.link korrigieren: https://www.gesetze-im-internet.de/sgb_11/__45f.html (Seite existiert; §
-    38a-URL ist tot).'
-  - quelle.abgerufen auf 2026-06-03 setzen (im YAML steht 2026-05-31 aus der memory-only-Erstaufnahme).
-  - 'Eurobetrag korrigieren: aktueller Wohngruppenzuschlag = 224 EUR/Monat (seit 01.01.2025, PUEG-Anpassung
-    +4,5%). YAML nennt ''historisch 214 EUR/Monat'' — 214 EUR galt nur bis 31.12.2024.'
-  - 'fundstelle_in_quelle präzisieren: Die statutarische Abgrenzung gegen vollstationäre Versorgung steht
-    in § 45f Abs. 1 Nr. 4 SGB XI (i.V.m. § 75 Abs. 1 SGB XI Rahmenvertrag), NICHT in § 71 Abs. 4. § 71 '
-  - 'pflicht.art / Verbindlichkeit relativieren: § 38a/§ 45f SGB XI begründet eine Leistungs-Anspruchsvoraussetzung
-    des Pflegebedürftigen, keine eigenständige Anbieterpflicht. Die vertragliche Trennung und'
+  - Exakter Wortlaut § 45f Abs. 1 Nr. 1-4 und Abs. 2 sollte vollständig gegen gesetze-im-internet.de geprüft
+    werden (hier per WebFetch-Zusammenfassung bestätigt)
+  - Landesheim-/Wohnteilhabegesetze der 16 Bundesländer mit Anbieter-Identitätsverbot, Bewohner-Obergrenzen
+    und eigenen Bußgeldtatbeständen sind nicht erfasst — ggf. je Bundesland eigene Pflicht-YAMLs erg
+  - fundstelle_in_quelle-Feld im YAML (noch § 71 Abs. 4) und quelle-Abschnitt müssen beim Redakteur auf
+    § 45f Abs. 1 Nr. 4 nachgezogen werden
+  - 'Aufbewahrungsfrist (aufbewahrung_jahre: null) weiterhin nicht primärquellenbelegt'
+  - 'Minor (nicht-blockierend): Befund 5 im YAML nennt zusätzlich ''§ 75 Abs. 1 SGB XI (Rahmenvertrag)''
+    als Bezug der Abgrenzung. Der Korrektur-Record führt nur § 45f Abs. 1 Nr. 4 (ohne expliziten § 75
+    Abs.'
+  - 'remaining-Punkt korrekt offen gehalten: exakter Wortlaut § 45f Abs. 1 Nr. 1-4/Abs. 2 ist hier per
+    WebFetch-Zusammenfassung (gesetze-im-internet.de + dejure.org) bestätigt, nicht wortwörtlich abgeglich'

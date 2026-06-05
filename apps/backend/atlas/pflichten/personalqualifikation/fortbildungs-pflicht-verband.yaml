@@ -8,16 +8,19 @@ tags:
 - pflegekammer
 - md-pruefung
 quelle:
-  gesetz: Verbandsempfehlung bpa/ABVP (De-facto-Branchenstandard); ergänzend Berufsordnungen der Landespflegekammern
-    (z.B. HeilBG RP / Berufsordnung LPflK RP); MD-QPR-Prüfsystematik nach § 114 ff. SGB XI
-  paragraph: kein bundeseinheitlicher §; siehe SGB XI § 112a / § 113 (Qualitätsmaßstäbe) und kammerrechtliche
-    Berufsordnungen in RP/SH/NRW
-  link: https://www.bpa.de/
-  abgerufen: '2026-06-03'
+  gesetz: 'Praxisanleiter-Fortbildung: § 4 Abs. 3 Satz 1 PflAPrV (mind. 24 h/Jahr berufspaedagogisch);
+    ergaenzend § 132a Abs. 1 SGB V (Rahmenempfehlungen haeusliche Krankenpflege, Qualitaetssicherung/Fortbildung)
+    sowie Berufs-/Fortbildungsordnungen der Landespflegekammern (z.B. Fortbildungsordnung LPflK RP). KEINE
+    bundeseinheitliche gesetzliche Stundenzahl fuer alle Pflegefachkraefte; allgemeine Fortbildung ist
+    faktischer MD-Pruefmassstab.'
+  paragraph: '§ 4 Abs. 3 Satz 1 PflAPrV (Praxisanleiter, 24 h/Jahr); § 132a Abs. 1 SGB V; Fortbildungsordnung/Berufsordnung
+    Landespflegekammer (RLP: 40 Fortbildungspunkte/2 Jahre); §§ 112a, 113 SGB XI nur als genereller QM-Rahmen'
+  link: https://www.gesetze-im-internet.de/pflaprv/__4.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: bpa- und ABVP-Arbeitshilfen zur Personalqualifikation; exakte Fundstelle (Ausgabe/Seite)
     vor Atlas-Reife verifizieren
-  fassung: 'PflAPrV i.d.F. der Bek. (geltende Fassung Stand 2026); Fortbildungsordnung LPflK RP in Kraft
-    seit 01.07.2025; §132a SGB '
+  fassung: PflAPrV geltende Fassung (Stand 2026), § 4 Abs. 3; Fortbildungsordnung der Landespflegekammer
+    Rheinland-Pfalz in Kraft seit 01.07.2025; § 132a SGB V geltende Fassung
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,15 +36,21 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: Jeder ambulante Pflegedienst sollte sicherstellen, dass jede examinierte Pflegefachkraft
-    pro Kalenderjahr mindestens 24 Stunden fachliche Fortbildung absolviert (interne Schulungen, externe
-    Seminare, Fachkongresse, E-Learning). Die Fortbildungen sind individuell pro Mitarbeiterin/Mitarbeiter
-    zu dokumentieren (Teilnahmebescheinigungen, Fortbildungsplan, Personalakte). Rechtsgrundlage ist KEINE
-    bundeseinheitliche Stundenzahl im Gesetz, sondern eine Verbandsempfehlung von bpa und ABVP, die sich
-    als faktischer MD-Prüfmaßstab durchgesetzt hat. In Bundesländern mit Pflegekammer (z.B. Rheinland-Pfalz)
-    gilt für Kammermitglieder zusätzlich die kammerrechtliche Fortbildungspflicht aus der jeweiligen Berufsordnung.
-    Bei MD-Qualitätsprüfungen werden Fortbildungsnachweise regelmäßig abgefragt; fehlende oder lückenhafte
-    Nachweise führen zu Qualitätsabwertungen und Mängelbescheiden.
+  beschreibung: 'Es gibt KEINE bundeseinheitliche gesetzliche Stundenzahl-Fortbildungspflicht (z.B. 24
+    h/Jahr) fuer jede examinierte Pflegefachkraft. Verbindlich sind nur: (1) Fuer Praxisanleiterinnen/Praxisanleiter
+    verlangt §4 Abs. 3 Satz 1 PflAPrV eine kontinuierliche, insbesondere berufspaedagogische Fortbildung
+    im Umfang von mindestens 24 Stunden jaehrlich (gegenueber der zustaendigen Behoerde nachzuweisen).
+    (2) In Bundeslaendern mit Pflegekammer gilt fuer Kammermitglieder eine kammerrechtliche Fortbildungspflicht
+    aus der jeweiligen Berufsordnung/Fortbildungsordnung; in Rheinland-Pfalz sind dies 40 Fortbildungspunkte
+    innerhalb von zwei Jahren (1 Punkt = ca. 45 Minuten), Fortbildungsordnung der LPflK RP, in Kraft seit
+    01.07.2025 (erster Zweijahres-Zyklus laeuft seit 01.07.2025; Nachfrist 1 Jahr). (3) §132a Abs. 1 SGB
+    V verpflichtet die Vertragspartner der haeuslichen Krankenpflege zu Rahmenempfehlungen mit Massnahmen
+    zur Qualitaetssicherung und Fortbildung. Unabhaengig davon werden bei MD-Qualitaetspruefungen Fortbildungsnachweise
+    des Personals regelmaessig abgefragt; eine kontinuierliche Fortbildung ist faktischer Pruefmassstab.
+    Empfohlen wird, dass jede Pflegefachkraft regelmaessig fachlich fortgebildet wird und dies individuell
+    dokumentiert wird (Teilnahmebescheinigungen, Fortbildungsplan, Personalakte). Eine pauschale Verbandsempfehlung
+    von bpa/ABVP mit einer konkreten allgemeinen Jahres-Stundenzahl liess sich gegen Primaer-/Verbandsquellen
+    NICHT belegen.'
   verantwortlich:
   - inhaber
   - pdl
@@ -56,9 +65,12 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine direkte Sanktionsnorm — mittelbare Folgen über MD-Qualitätsprüfung (§ 114 ff.
-    SGB XI), Transparenzberichterstattung (§ 115 SGB XI) und Versorgungsvertrag (§ 73 SGB XI); in Kammer-Ländern
-    berufsrechtliche Konsequenzen über jeweiliges Heilberufs-/Pflegekammergesetz
+  rechtsgrundlage: 'Keine direkte Bussgeld-/Sanktionsnorm. Mittelbare Folgen ueber MD-Qualitaetspruefung
+    (§ 114 ff. SGB XI), Transparenzberichterstattung (§ 115 SGB XI) und Versorgungsvertrag (§§ 71, 72
+    SGB XI). Fuer Praxisanleiter: Nachweispflicht der jaehrlichen Fortbildung gegenueber der zustaendigen
+    Behoerde nach § 4 Abs. 3 PflAPrV (Eignung als Praxisanleiter). In Kammer-Laendern berufsrechtliche
+    Konsequenzen ueber das jeweilige Heilberufs-/Pflegekammergesetz und die Fortbildungsordnung (z.B.
+    LPflK RP).'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 md_qpr_aspekt:
@@ -68,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Welle Verbandsempfehlungen)
@@ -83,41 +95,53 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: TITEL/KERNAUSSAGE FALSCH (konfundiert):
-  Der Titel ''Fortbildung Pflegefachkräfte: 24 h/Jahr'' suggeriert eine allgemeine 24h-Pflicht für jede
-  examiniert FIX: beschreibung Satz 1 (''jede examinierte Pflegefachkraft ... mindestens 24 Stunden'')
-  ist unbelegt und falsch verallgemeinert — entweder auf Praxisanleit FIX: quelle.gesetz: Die behauptete
-  einheitliche ''Verbandsempfehlung bpa/ABVP (24h De-facto-Branchenstandard)'' ließ sich gegen Primär-/Verbandsquellen
-  NICHT OFFEN: Existiert eine offiziell publizierte bpa- oder ABVP-Arbeitshilfe mit einer KONKRETEN allgemeinen
-  Jahres-Stundenzahl (z.B OFFEN: Exakter Wortlaut/Stundenzahl der Fortbildungspflicht im konkreten landesspezifischen
-  Rahmenvertrag nach §132a SGB V (Wer || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
-  manuell verifizieren vor Atlas-Reife review. Kernbefund: KEINE bundeseinheitliche gesetzliche 24h-Pflicht.
-  Die Zahl ist Verbandsempfehlung (bpa/ABVP), wird aber von MD-Prüfdiensten als faktischer Maßstab herangezogen.
-  Vor Freigabe klären: (1) exakte bpa/ABVP-Fundstelle, (2) wortlautliche Stundenzahl in Berufsordnung
-  LPflK RP (separat als landesrechtliche Pflicht erfassen, z.B. bo-lpflk-rp-fortbildung), (3) Status Pflegekammern
-  SH/NRW, (4) Wechselwirkung mit § 132a SGB V Rahmenverträgen. Bewusste Entscheidung: bundesland=alle
-  UND eine eigene Landes-YAML später ergänzen (Kammer-Pflicht ist strenger als Verbandsempfehlung). aufbewahrung_jahre=null,
-  da keine Quelle eine konkrete Frist nennt (Vermutung: analog § 257 HGB / Personalakte, aber nicht belegt).'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): TITEL korrigiert: ''24 h/Jahr'' war als allgemeine Pflicht
+    jeder examinierten Pflegefachkraft falsch verallgemeinert. Der einzige belegbare 24h/Jahr-Anker ist
+    §4 Abs.3 Satz 1 PflAPrV und gilt NUR fuer Praxisanleiter (berufspaedagogische Fortbildung). Titel
+    auf den belegten Kern eingegrenzt.; beschreib'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): TITEL korrigiert: ''24 h/Jahr'' war als allgemeine
+  Pflicht jeder examinierten Pflegefachkraft falsch verallgemeinert. Der einzige belegbare 24h/Jahr-Anker
+  ist §4 Abs.3 Satz 1 PflAPrV und gilt NUR fuer Praxisanleiter (berufspaedagogische Fortbildung). Titel
+  auf den belegten Kern eingegrenzt. | beschreibung Satz 1 korrigiert: Keine bundeseinheitliche 24h-Pflicht
+  fuer jede Pflegefachkraft. Verbindlich sind: (a) §4 Abs.3 S.1 PflAPrV = mind. 24h/Jahr berufspaedagogische
+  Fortbildung NUR fuer Praxisanleiter; (b) in Kammer-Laendern Berufsordnung (RLP: 40 Fortbildungspunkte/2
+  Jahre, 1 Punkt = 45 Min, ab 01.07.2025). Allgemeine Fortbildung als faktischer MD-Pruefmassstab beschrieben,
+  nicht als gesetzliche Stundenzahl. | quelle.gesetz korrigiert: Die nicht belegbare ''Verbandsempfehlung
+  bpa/ABVP (24h De-facto-Branchenstandard)'' als Primaeranker entfernt. Stattdessen: §4 Abs.3 S.1 PflAPrV
+  (Praxisanleiter-Fortbildung 24h/Jahr) als normativer Kern; §132a Abs.1 SGB V (Rahmenempfehlungen HKP,
+  Qualitaetssicherung/Fortbildung) und Berufsordnungen der Landespflegekammern ergaenzend. || RE-VERIFIZIERT
+  2026-06-03 (durchgefallen). FIX: TITEL/KERNAUSSAGE FALSCH (konfundiert): Der Titel ''Fortbildung Pflegefachkräfte:
+  24 h/Jahr'' suggeriert eine allgemeine 24h-Pflicht für jede examiniert FIX: beschreibung Satz 1 (''jede
+  examinierte Pflegefachkraft ... mindestens 24 Stunden'') ist unbelegt und falsch verallgemeinert — entweder
+  auf Praxisanleit FIX: quelle.gesetz: Die behauptete einheitliche ''Verbandsempfehlung bpa/ABVP (24h
+  De-facto-Branchenstandard)'' ließ sich gegen Primär-/Verbandsquellen NICHT OFFEN: Existiert eine offiziell
+  publizierte bpa- oder ABVP-Arbeitshilfe mit einer KONKRETEN allgemeinen Jahres-Stundenzahl (z.B OFFEN:
+  Exakter Wortlaut/Stundenzahl der Fortbildungspflicht im konkreten landesspezifischen Rahmenvertrag nach
+  §132a SGB V (Wer || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder man'
 alias_of: pflichtfortbildung-fachkraefte
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'TITEL/KERNAUSSAGE FALSCH (konfundiert): Der Titel ''Fortbildung Pflegefachkräfte: 24 h/Jahr'' suggeriert
-    eine allgemeine 24h-Pflicht für jede examinierte Pflegefachkraft. Die belegbaren 24 Std./Jahr sta'
-  - beschreibung Satz 1 ('jede examinierte Pflegefachkraft ... mindestens 24 Stunden') ist unbelegt und
-    falsch verallgemeinert — entweder auf Praxisanleiter eingrenzen (§4 Abs.3 S.1 PflAPrV) oder die allg
-  - 'quelle.gesetz: Die behauptete einheitliche ''Verbandsempfehlung bpa/ABVP (24h De-facto-Branchenstandard)''
-    ließ sich gegen Primär-/Verbandsquellen NICHT bestätigen. Belegt ist nur, dass bpa interne Fort'
-  - 'quelle.paragraph: Der eigentliche normative Anker fehlt. §4 Abs.3 Satz 1 PflAPrV (Praxisanleiter-24h)
-    und §132a Abs.1 SGB V (Rahmenempfehlung HKP, Fortbildung) ergänzen; §112a/§113 SGB XI sind nur gen'
-  - 'Kammer-Pflicht RLP korrigieren: NICHT 24h/Jahr, sondern 40 Fortbildungspunkte in 2 Jahren (1 Punkt
-    = 45 Min), Fortbildungsordnung der LPflK RP, in Kraft seit 01.07.2025; erste Stichprobenprüfung ab
-    Ju'
-  - quelle.abgerufen von '2026-05-31' auf '2026-06-03' aktualisieren (Live-Re-Verifikation).
+  - 'OFFEN (vorbestehend, nicht durch Befund gefordert): Eigene Landes-YAML fuer die strengere Kammer-Fortbildungspflicht
+    erfassen (z.B. bo-lpflk-rp-fortbildung: 40 Punkte/2 Jahre) sowie Status weiterer Pf'
+  - 'OFFEN: aufbewahrung_jahre bleibt null — keine Primaerquelle nennt eine konkrete Aufbewahrungsfrist
+    fuer Fortbildungsnachweise (Vermutung analog Personalakte/§ 257 HGB, nicht belegt).'
+  - 'HINWEIS: alias_of=pflichtfortbildung-fachkraefte besteht weiter; nach inhaltlicher Praezisierung
+    sollte die Dedup-Beziehung im Review geprueft werden, da diese YAML nun primaer den Praxisanleiter-/Kam'
+  - KEINER der Befunde widerlegt die Korrektur. Alle Anker live bestaetigt.
+  - '§4 Abs.3 Satz 1 PflAPrV: ''kontinuierliche, insbesondere berufspaedagogische Fortbildung im Umfang
+    von mindestens 24 Stunden jaehrlich'' fuer Praxisanleiter, Nachweis gegenueber zustaendiger Behoerde
+    — '
+  - 'Fortbildungsordnung LPflK RP: 40 Fortbildungspunkte in 2 Jahren, 1 Punkt = 45 Min, in Kraft seit
+    01.07.2025, erste Stichprobenpruefung ab Juli 2027 — bestaetigt via pflegekammer-rlp.de + mehrere
+    Sekun'

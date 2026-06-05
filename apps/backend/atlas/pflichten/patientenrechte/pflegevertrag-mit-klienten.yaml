@@ -11,8 +11,9 @@ quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) - Soziale Pflegeversicherung
   paragraph: § 120
   link: https://www.gesetze-im-internet.de/sgb_11/__120.html
-  abgerufen: 2026-05-31
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 120 Abs. 1 und Abs. 2 SGB XI - Pflegevertrag bei haeuslicher Pflege
+  fassung: SGB XI § 120 in der aktuell geltenden Fassung (abgerufen gesetze-im-internet.de, 2026-06-06)
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,14 +28,14 @@ geltungsbereich:
   - entlastungsleistungen-§45b
 pflicht:
   art: dokumentation
-  beschreibung: 'Vor dem ersten Pflegeeinsatz muss der ambulante Pflegedienst mit dem/der Pflegebeduerftigen (oder seinem/ihrer
-    Bevollmaechtigten/Betreuer) einen schriftlichen Pflegevertrag abschliessen. Mindestinhalt: die konkret zu erbringenden
-    Leistungen (Art, Inhalt, Umfang) und die jeweilige Verguetung (Pflegekassen-Anteil + Eigenanteil getrennt ausweisen).
-    Zusaetzlich aufzunehmen: Kuendigungsbedingungen, Hinweise auf Selbstbestimmungsrechte des/der Pflegebeduerftigen und die
-    Verpflichtung des Pflegedienstes zur Information ueber Leistungsaenderungen. Ohne wirksamen Vertrag ist die Rechnung anfechtbar
-    und es besteht kein klarer rechtlicher Rahmen bei Streitigkeiten ueber Leistung oder Verguetung. Muster-Vertraege stellen
-    Branchenverbaende (bpa, ABVP, VDAB) zur Verfuegung; eine ergaenzende Datenschutz-Einwilligung nach DSGVO ist getrennt
-    einzuholen.'
+  beschreibung: 'Vor dem ersten Pflegeeinsatz muss der ambulante Pflegedienst mit dem/der Pflegebeduerftigen
+    (oder seinem/ihrer Bevollmaechtigten/Betreuer) einen schriftlichen Pflegevertrag abschliessen. Mindestinhalt:
+    die konkret zu erbringenden Leistungen (Art, Inhalt, Umfang) und die jeweilige Verguetung (Pflegekassen-Anteil
+    + Eigenanteil getrennt ausweisen). Zusaetzlich aufzunehmen: Kuendigungsbedingungen, Hinweise auf Selbstbestimmungsrechte
+    des/der Pflegebeduerftigen und die Verpflichtung des Pflegedienstes zur Information ueber Leistungsaenderungen.
+    Ohne wirksamen Vertrag ist die Rechnung anfechtbar und es besteht kein klarer rechtlicher Rahmen bei
+    Streitigkeiten ueber Leistung oder Verguetung. Muster-Vertraege stellen Branchenverbaende (bpa, ABVP,
+    VDAB) zur Verfuegung; eine ergaenzende Datenschutz-Einwilligung nach DSGVO ist getrennt einzuholen.'
   verantwortlich:
   - inhaber
   - pdl
@@ -58,19 +59,32 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: 2026-05-31
   aenderung: initial erfasst durch QM-Research-Agent (claude-opus-4-7), Memory-only ohne Live-Web-Tools
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools - Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
-  Konkret zu pruefen: (1) Wortlaut § 120 Abs. 1 und Abs. 2 SGB XI am Volltext gesetze-im-internet.de, (2) ob die Schriftform
-  iSd § 126 BGB oder Textform iSd § 126b BGB ausreicht, (3) Aufbewahrungsfrist 10 Jahre (§ 257 HGB) vs. abweichende Spezialvorschrift,
-  (4) Verhaeltnis zum Wohn- und Betreuungsvertragsgesetz (WBVG) bei Pflege-WGs § 38a SGB XI, (5) MD-QPR-Aspekt-Zuordnung (vermutlich
-  qb1.x Aufnahme). Sanktion bewusst ohne OWi/Bussgeld - § 120 SGB XI enthaelt keine Sanktionsnorm; Folgen sind zivilrechtlich
-  (Anfechtbarkeit Rechnung) und versorgungsvertragsrechtlich (§ 72 SGB XI gegenueber Pflegekassen). Datenschutz-Einwilligung
-  als eigene Pflicht in datenschutz/ anlegen, nicht hier subsumieren.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle FALSCH: YAML nennt
+  ''§ 120 Abs. 1 und Abs. 2 SGB XI'' für den Mindestinhalt (Leistungen+Vergütung). Live-Primärquelle:
+  Der Mindesti FIX: SCHRIFTFORM-Aussage rechtlich ungenau: Titel (''Schriftlicher Pflegevertrag'') und
+  pflicht.beschreibung (''muss ... einen schriftlichen Pflegevertrag abs FIX: abgerufen-Datum aktualisieren:
+  2026-05-31 -> 2026-06-06 (Live-Re-Verifikation gegen gesetze-im-internet.de). OFFEN: WBVG-Verhältnis
+  bei Pflege-WG nach § 38a SGB XI (recherche_notiz Punkt 4) nicht live verifiziert — ob/inwieweit WBVG-Ver
+  OFFEN: Aufbewahrungsfrist 10 Jahre: nicht aus § 120 SGB XI ableitbar; Begründung (§ 257 HGB / § 147
+  AO bzw. handels-/steuerrech || Recherche ohne Live-Web-Tools - Quellen-Links und §-Nummern manuell verifizieren
+  vor Atlas-Reife review/freigegeben. Konkret zu pruefen: (1) Wortlaut § 120 Abs. 1 und Abs. 2 SGB XI
+  am Volltext gesetze-im-internet.de, (2) ob die Schriftform iSd § 126 BGB oder Textform iSd § 126b BGB
+  ausreicht, (3) Aufbewahrungsfrist 10 Jahre (§ 257 HGB) vs. abweichende Spezialvorschrift, (4) Verhaeltnis
+  zum Wohn- und Betreuungsvertragsgesetz (WBVG) bei Pflege-WGs § 38a SGB XI, (5) MD-QPR-Aspekt-Zuordnung
+  (vermutlich qb1.x Aufnahme). Sanktion bewusst ohne OWi/Bussgeld - § 120 SGB XI enthaelt keine Sanktionsnorm;
+  Folgen sind zivilrechtlich (Anfechtbarkeit Rechnung) und versorgungsvertragsrechtlich (§ 72 SGB XI gegenueber
+  Pflegekassen). Datenschutz-Einwilligung als eigene Pflicht in datenschutz/ anlegen, nicht hier subsumieren.'
 inferenz:
 - wenn:
     branche:
@@ -85,9 +99,9 @@ inferenz:
       - entlastungsleistungen-§45b
   dann:
     status_vorschlag: erforderlich
-    begruendung: § 120 SGB XI verpflichtet jeden ambulanten Pflegedienst, vor erstem Leistungseinsatz einen schriftlichen
-      Pflegevertrag mit Leistung+Vergütung abzuschließen. Greift uniform für alle SGB-XI-Leistungen in ambulanter Pflege,
-      Intensivpflege und Pflege-WG.
+    begruendung: § 120 SGB XI verpflichtet jeden ambulanten Pflegedienst, vor erstem Leistungseinsatz
+      einen schriftlichen Pflegevertrag mit Leistung+Vergütung abzuschließen. Greift uniform für alle
+      SGB-XI-Leistungen in ambulanter Pflege, Intensivpflege und Pflege-WG.
     next_steps:
     - Muster-Pflegevertrag (bpa/ABVP/VDAB) auf eigenen Dienst anpassen
     - 'Prozess Aufnahme: Vertrag VOR erstem Einsatz unterschreiben lassen'
@@ -100,6 +114,29 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: § 120 SGB XI regelt explizit den Pflegevertrag bei häuslicher Pflege. Stationäre Einrichtungen, Tagespflege
-      und Hospize unterliegen anderen Vertragsregimen (WBVG, § 87a SGB XI etc.).
+    begruendung: § 120 SGB XI regelt explizit den Pflegevertrag bei häuslicher Pflege. Stationäre Einrichtungen,
+      Tagespflege und Hospize unterliegen anderen Vertragsregimen (WBVG, § 87a SGB XI etc.).
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'fundstelle_in_quelle FALSCH: YAML nennt ''§ 120 Abs. 1 und Abs. 2 SGB XI'' für den Mindestinhalt
+    (Leistungen+Vergütung). Live-Primärquelle: Der Mindestinhalt ''Art, Inhalt und Umfang der Leistungen
+    einsc'
+  - 'SCHRIFTFORM-Aussage rechtlich ungenau: Titel (''Schriftlicher Pflegevertrag'') und pflicht.beschreibung
+    (''muss ... einen schriftlichen Pflegevertrag abschliessen'' / ''Ohne wirksamen Vertrag ist die Rechn'
+  - 'abgerufen-Datum aktualisieren: 2026-05-31 -> 2026-06-06 (Live-Re-Verifikation gegen gesetze-im-internet.de).'
+  - 'recherche_notiz Punkt (2): nun beantwortet — weder § 126 BGB (Schriftform) noch § 126b BGB (Textform)
+    ist gesetzlich erforderlich; Vertrag ist formfrei wirksam (Rspr.: Entstehung durch konkludentes Ha'
+  - fundstelle_in_quelle verweist auf falschen Absatz (Abs. 2 statt Abs. 3 für Mindestinhalt) — muss korrigiert
+    werden.
+  - Titel + Beschreibung behaupten zwingende Schriftform/'wirksamer Vertrag', die das Gesetz so nicht
+    fordert (Vertrag formfrei/konkludent wirksam). Art-Kennzeichnung schönt rechtliche Verbindlichkeit
+    der

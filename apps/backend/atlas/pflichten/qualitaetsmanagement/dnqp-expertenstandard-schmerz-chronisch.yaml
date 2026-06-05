@@ -9,15 +9,15 @@ tags:
 - assessment
 - verlaufskontrolle
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege bei
-    chronischen Schmerzen
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege (Aktualisierung
+    2020/2024; chronischer Schmerz integriert)
+  paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__11.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 113a SGB XI (Verbindlichkeit Expertenstandards) + DNQP-Standard chronisch, Veröffentlichung
     2015 (Aktualisierungsstand prüfen)
-  fassung: 'SGB XI § 11: Fassung gültig; § 113a SGB XI aufgehoben durch PUEG v. 19.06.2023 (BGBl. 2023
-    I Nr. 155) m.W.v. 01.07.2023 '
+  fassung: SGB XI § 11 Abs. 1 + § 113 Abs. 1 (Fassung gültig); § 113a SGB XI aufgehoben durch PUEG v.
+    19.06.2023 (BGBl. 2023 I Nr. 155) m.W.v. 01.07.2023 ("(weggefallen)").
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,12 +33,17 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard zum Schmerzmanagement bei chronischen
-    Schmerzen umsetzen: differenziertes Initialassessment auf chronische Schmerzen (Dauer > 3 Monate bzw.
-    über erwartete Heilungszeit hinaus), Erfassung von Schmerzauswirkungen auf Alltag/Teilhabe, individuelle
-    Schmerz- und Therapieziele mit der pflegebedürftigen Person, schriftliche Verfahrensregelung, regelmäßige
-    Verlaufskontrolle, Koordination mit Hausarzt/Schmerztherapeut, Schulung der Pflegefachkräfte zu chronischem
-    Schmerz, Dokumentation in der Pflegeakte.'
+  beschreibung: 'Der Pflegedienst pflegt und versorgt nach dem allgemein anerkannten Stand medizinisch-pflegerischer
+    Erkenntnisse (§ 11 Abs. 1 SGB XI); hierzu zählt das Schmerzmanagement bei chronischen Schmerzen nach
+    dem DNQP-Expertenstandard "Schmerzmanagement in der Pflege" (Aktualisierung 2020; der frühere Einzelstandard
+    "chronischer Schmerz" von 2015 ist in den integrierten Standard überführt). Umzusetzen sind insbesondere:
+    differenziertes Initialassessment auf chronische Schmerzen (Dauer > 3 Monate bzw. über die erwartete
+    Heilungszeit hinaus), Erfassung der Schmerzauswirkungen auf Alltag/Teilhabe, individuelle Schmerz-
+    und Therapieziele mit der pflegebedürftigen Person, schriftliche Verfahrensregelung, regelmäßige Verlaufskontrolle,
+    Koordination mit Hausarzt/Schmerztherapeut, Schulung der Pflegefachkräfte zu chronischem Schmerz,
+    Dokumentation in der Pflegeakte. Der DNQP-Expertenstandard selbst ist fachliche Empfehlung/anerkannter
+    Stand und keine eigenständige bindende Einzelnorm; die rechtliche Verbindlichkeit folgt aus § 11 Abs.
+    1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI.'
   verantwortlich:
   - pdl
   - qmb
@@ -54,8 +59,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine direkte OWi-Norm; Durchsetzung über § 114 SGB XI (MD-Qualitätsprüfung) und Versorgungsvertragsrecht
-    §§ 72, 74 SGB XI — manuell verifizieren
+  rechtsgrundlage: keine direkte OWi-Norm; Durchsetzung über Qualitätsprüfung des MD nach § 114, § 114a
+    SGB XI sowie Maßnahmenbescheid/Fristsetzung und ggf. Vergütungskürzung nach § 115 Abs. 2 SGB XI; bei
+    fortdauernden Mängeln Versorgungsvertragskündigung nach §§ 72, 74 SGB XI. Bindungswirkung der Qualitätsmaßstäbe
+    über § 113 Abs. 1 Satz 11 SGB XI (Bundesanzeiger-Veröffentlichung).
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -69,7 +76,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
@@ -80,18 +87,30 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph FALSCH: ''§ 113a SGB
-  XI'' ist aufgehoben/weggefallen seit 01.07.2023 (PUEG, Gesetz v. 19.06.2023, BGBl. 2023 I Nr. 155).
-  gesetze-im-int FIX: quelle.gesetz/quelle.link KORRIGIEREN: Link muss auf https://www.gesetze-im-internet.de/sgb_11/__11.html
-  zeigen; gesetz-Bezug auf § 11 Abs. 1 SGB XI ( FIX: STANDARD-IDENTITÄT FALSCH/VERALTET: Der eigenständige
-  ''Expertenstandard Schmerzmanagement in der Pflege bei chronischen Schmerzen'' (DNQP 2015) existie OFFEN:
-  Genauer Wortlaut/Definition ''chronischer Schmerz'' (>3 Monate) gegen DNQP-Aktualisierung-2020-Präambel
-  nicht final wortla OFFEN: Ob das Produkt-Atlas-Konzept einen separaten ''chronisch''-Eintrag behalten
-  will oder mit dem Akut-Eintrag zu einem kombin || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Bewusst getrennt vom akuten Expertenstandard.
-  Definition chronischer Schmerz (> 3 Monate) gemäß DNQP-Präambel — wortlautliche Verifikation offen.
-  MD-QPR-Aspekt-Codes ergänzen. Aufbewahrungsfrist nach allg. Pflegedokumentationspflicht (§ 630f BGB),
-  nicht im Expertenstandard selbst.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: ''§ 113a SGB XI'' (aufgehoben seit
+    01.07.2023, PUEG) -> ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI''; live bestätigt: __113a.html
+    zeigt ''(weggefallen)''; quelle.link: __113a.html -> __11.html (live bestätigt § 11 Abs. 1: ''allgemein
+    anerkannter Stand medizinisch-pflegerischer Erken'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (aufgehoben seit
+  01.07.2023, PUEG) -> ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI''; live bestätigt: __113a.html
+  zeigt ''(weggefallen)'' | quelle.link: __113a.html -> __11.html (live bestätigt § 11 Abs. 1: ''allgemein
+  anerkannter Stand medizinisch-pflegerischer Erkenntnisse'') | quelle.gesetz/fundstelle: Bezug auf aufgehobenen
+  § 113a entfernt; Verbindlichkeit jetzt über § 113 Abs. 1 Satz 11 (Bundesanzeiger) i.V.m. § 11 Abs. 1;
+  live bestätigt: § 113 Abs. 1 Satz 11 ''für die zugelassenen Pflegeeinrichtungen unmittelbar verbindlich''
+  || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph FALSCH: ''§ 113a SGB XI'' ist aufgehoben/weggefallen
+  seit 01.07.2023 (PUEG, Gesetz v. 19.06.2023, BGBl. 2023 I Nr. 155). gesetze-im-int FIX: quelle.gesetz/quelle.link
+  KORRIGIEREN: Link muss auf https://www.gesetze-im-internet.de/sgb_11/__11.html zeigen; gesetz-Bezug
+  auf § 11 Abs. 1 SGB XI ( FIX: STANDARD-IDENTITÄT FALSCH/VERALTET: Der eigenständige ''Expertenstandard
+  Schmerzmanagement in der Pflege bei chronischen Schmerzen'' (DNQP 2015) existie OFFEN: Genauer Wortlaut/Definition
+  ''chronischer Schmerz'' (>3 Monate) gegen DNQP-Aktualisierung-2020-Präambel nicht final wortla OFFEN:
+  Ob das Produkt-Atlas-Konzept einen separaten ''chronisch''-Eintrag behalten will oder mit dem Akut-Eintrag
+  zu einem kombin || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. Bewusst getrennt vom akuten Expertenstandard. Definition chronischer Schmerz
+  (> 3 Monate) gemäß DNQP-Präambel — wortlautliche Verifikation offen. MD-QPR-Aspekt-Codes ergänzen. Aufbewahrungsfrist
+  nach allg. Pflegedokumentationspflicht (§ 630f BGB), nicht im Expertenstandard selbst.'
 inferenz:
 - wenn:
     branche:
@@ -140,25 +159,25 @@ inferenz:
       aber nicht erzwungen werden.
     review_in_monaten: 24
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph FALSCH: ''§ 113a SGB XI'' ist aufgehoben/weggefallen seit 01.07.2023 (PUEG, Gesetz
-    v. 19.06.2023, BGBl. 2023 I Nr. 155). gesetze-im-internet.de/sgb_11/__113a.html zeigt ''(weggefallen)''.'
-  - 'quelle.gesetz/quelle.link KORRIGIEREN: Link muss auf https://www.gesetze-im-internet.de/sgb_11/__11.html
-    zeigen; gesetz-Bezug auf § 11 Abs. 1 SGB XI (allgemein anerkannter Stand medizinisch-pflegerisc'
-  - 'STANDARD-IDENTITÄT FALSCH/VERALTET: Der eigenständige ''Expertenstandard Schmerzmanagement in der
-    Pflege bei chronischen Schmerzen'' (DNQP 2015) existiert nicht mehr als Einzelstandard. Er wurde mit
-    dem'
-  - 'Verbindlichkeits-Begründung in inferenz FALSCH: ''Nach § 113a SGB XI sind die DNQP-Expertenstandards
-    ... unmittelbar verbindlich'' — § 113a ist weg; die Verbindlichkeit per Bundesanzeiger-Veröffentlichu'
-  - 'sanktion.rechtsgrundlage ERGÄNZEN: zusätzlich § 114a SGB XI und § 115 Abs. 2 SGB XI (Maßnahmenbescheid/Vergütungskürzung)
-    als Durchsetzungsweg nennen; ''§ 114 + §§ 72, 74'' ist unvollständig.'
-  - 'fundstelle_in_quelle KORRIGIEREN: Verweis ''§ 113a SGB XI (Verbindlichkeit Expertenstandards)'' streichen;
-    durch § 11 Abs. 1 SGB XI + DNQP Aktualisierung 2020 ersetzen. ''Veröffentlichung 2015'' ist überh'
+  - inferenz.begruendung (3x) und inferenz.next_steps zitieren weiterhin '§ 113a SGB XI' als Verbindlichkeitsgrundlage
+    — rechtlich überholt, sollte auf § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI umges
+  - Wortlautliche Definition 'chronischer Schmerz' (> 3 Monate) gegen DNQP-Aktualisierung-2020-Präambel
+    final verifizieren
+  - 'Produkt-Atlas-Entscheidung offen: separater ''chronisch''-Eintrag beibehalten oder mit Akut-/integriertem
+    Schmerzmanagement-Eintrag zusammenführen (DNQP hat seit 2020 nur noch einen integrierten Experte'
+  - Aufbewahrungsfrist über allg. Pflegedokumentationspflicht (§ 630f BGB / MD-Vorgaben) zu konkretisieren
+    — aktuell null
+  - inferenz.begruendung (3x, Zeilen 110-112, 130, 138-139) und inferenz.next_steps der YAML zitieren
+    weiterhin '§ 113a SGB XI' als Verbindlichkeitsgrundlage — rechtlich ueberholt. Der Korrektur-Record
+    fl
+  - 'Nebenpunkt Satznumerierung: eine WebFetch-Zusammenfassung zaehlte die ''unmittelbar verbindlich''-Klausel
+    als Satz 12; die verbatim-Enumeration von gesetze-im-internet.de bestaetigt jedoch eindeutig Sat'

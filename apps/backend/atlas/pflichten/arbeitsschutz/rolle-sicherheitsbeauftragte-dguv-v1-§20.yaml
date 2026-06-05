@@ -12,10 +12,11 @@ quelle:
   gesetz: DGUV Vorschrift 1 (Grundsätze der Prävention)
   paragraph: § 20
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-06-03'
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 20 „Sicherheitsbeauftragte" (Konkretisierung zu SGB VII § 22)
-  fassung: 'SGB VII § 22 in der ab 29.05.2026 geltenden Fassung (Reform vom Bundestag beschlossen 26.03.2026,
-    in Kraft 29.05.2026); '
+  fassung: '§ 22 Abs. 1 SGB VII in der ab 29.05.2026 geltenden Fassung (Reform vom Bundestag beschlossen
+    26.03.2026, BGBl. I Nr. 140 vom 12.05.2026); DGUV Vorschrift 1 § 20 (Stand: konkretisiert § 22 SGB
+    VII)'
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,15 +32,20 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: bestellung
-  beschreibung: 'Ab mehr als 20 Beschäftigten (also ab 21) muss der Pflegedienst eine:n oder mehrere Sicherheitsbeauftragte
-    aus den eigenen Reihen bestellen. Sicherheitsbeauftragte sind ehrenamtlich tätige Beschäftigte (kein
-    extra Job, keine Weisungsbefugnis), die die Geschäftsführung und Kolleg:innen in allen Fragen der
-    Arbeitssicherheit und Unfallverhütung unterstützen — z.B. auf Tour-Risiken, Hebe-/Trage-Situationen,
-    Stichverletzungen, Hygiene-Lücken hinweisen. WICHTIG: Sicherheitsbeauftragte sind NICHT die Fachkraft
-    für Arbeitssicherheit (FaSi) nach ASiG — beide Rollen müssen unabhängig voneinander besetzt werden.
-    Anzahl richtet sich nach Betriebsgröße, Risiken, räumlicher Verteilung (mehrere Standorte / Touren).
-    Bestellung sollte schriftlich erfolgen (Praxis-Standard). Geeignete Aus- und Fortbildung (z.B. BGW-Grundseminar)
-    muss der Unternehmer ermöglichen.'
+  beschreibung: 'Die Pflicht zur Bestellung von Sicherheitsbeauftragten ist seit der Reform des § 22 SGB
+    VII (in Kraft 29.05.2026) risikobasiert gestaffelt: (a) Ab regelmäßig 50 oder mehr Beschäftigten muss
+    der Pflegedienst eine:n oder mehrere Sicherheitsbeauftragte bestellen (pauschale Pflicht, § 22 Abs.
+    1 Satz 1 SGB VII). (b) Bei regelmäßig mehr als 20 und weniger als 50 Beschäftigten besteht die Bestellpflicht
+    nur, wenn nach der Gefährdungsbeurteilung (§ 5 ArbSchG) eine besondere Gefährdung für Leben und Gesundheit
+    vorliegt — was in der Pflege (Tour-Risiken, Hebe-/Trage-Situationen, Stich-/Infektionsgefahr) regelmäßig
+    zu bejahen ist. (c) Unter 20 Beschäftigten besteht keine pauschale Bestellpflicht; der Unfallversicherungsträger
+    kann jedoch größenunabhängig die Bestellung anordnen, wenn eine besondere Gefährdungslage besteht.
+    Sicherheitsbeauftragte sind ehrenamtlich tätige Beschäftigte (kein extra Job, keine Weisungsbefugnis),
+    die Geschäftsführung und Kolleg:innen in allen Fragen der Arbeitssicherheit und Unfallverhütung unterstützen.
+    WICHTIG: Sicherheitsbeauftragte sind NICHT die Fachkraft für Arbeitssicherheit (FaSi) nach ASiG —
+    beide Rollen müssen unabhängig voneinander besetzt werden. Anzahl richtet sich nach Betriebsgröße,
+    Risiken und räumlicher Verteilung (mehrere Standorte/Touren). Bestellung sollte schriftlich erfolgen
+    (Praxis-Standard). Geeignete Aus- und Fortbildung (z.B. BGW-Grundseminar) muss der Unternehmer ermöglichen.'
   verantwortlich:
   - inhaber
   frequenz: einmalig
@@ -51,9 +57,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 (Bußgeldvorschriften für Verstöße gegen Unfallverhütungsvorschriften)
+  rechtsgrundlage: § 209 Abs. 1 Nr. 3a i.V.m. Abs. 3 SGB VII (Geldbuße bis 10.000 EUR; Nr. 3a verweist
+    ausdrücklich auf § 22 Abs. 1 SGB VII — unterlassene Bestellung Sicherheitsbeauftragte:r)
 abhaengigkeiten:
   setzt_voraus: []
   ersetzt: []
@@ -61,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst via qm-research-agent v1.0.0 (claude-opus-4-7), Welle rollen, ohne Live-Web-Tools
@@ -77,45 +84,53 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph / titel: §-Verweis
-  bestätigt (DGUV V1 § 20 = ''Bestellung und Aufgaben von Sicherheitsbeauftragten''), aber YAML-Titel
-  ''Sicherheitsbeau FIX: KRITISCH / VERALTET: geltungsbereich.groesse.min_beschaeftigte=21 ist seit 29.05.2026
-  falsch. Durch die Reform des § 22 SGB VII (in Kraft 29.05.2026)  FIX: KRITISCH: Neuer Schwellenwert
-  (§ 22 Abs. 1 SGB VII n.F.): (a) 50 oder mehr Beschäftigte = Bestellpflicht (Satz 1); (b) >20 und <50
-  Beschäftigte = Best OFFEN: Ob DGUV Vorschrift 1 § 20 (bzw. eine andere DGUV-V1-Bestimmung) ausdrücklich
-  auf § 209 SGB VII als Bußgeldtatbestand ver OFFEN: Genauer Volltext-Stand des DGUV V1 § 20 nach dem
-  29.05.2026: Hat die DGUV den §-20-Wortlaut bereits redaktionell an die  || Recherche ohne Live-Web-Tools
-  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Schwellenwert wörtlich
-  „mehr als 20 Beschäftigte" (DGUV V1 § 20 Abs. 1 i.V.m. SGB VII § 22), daher min_beschaeftigte=21 (nicht
-  20). Geldbuße offen gelassen: § 209 SGB VII (bis 10.000 € möglich) ist die abstrakte Rechtsgrundlage,
-  konkrete Subsumtion für „unterlassene Bestellung Sicherheitsbeauftragte:r" muss aus BGW-Bußgeldkatalog
-  verifiziert werden. Aufbewahrungsfrist der Bestellungsurkunde: keine wortlautliche Belegstelle in DGUV
-  V1 § 20 — Praxis-Empfehlung: für Dauer der Bestellung + ggf. arbeitsrechtliche Aufbewahrungsfristen.
-  Abgrenzung FaSi (ASiG §§ 5–7) ausdrücklich beachten — separate Pflicht. Folge-Pflicht „Schulung Sicherheitsbeauftragte
-  (BGW)" sollte in separater YAML erfasst werden, hier mangels belegbarer Frequenz nicht erzeugt. Offene
-  Fragen siehe Notebook.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): geltungsbereich.groesse.min_beschaeftigte: 21 -> 50 (pauschale
+    Bestellpflicht ab 50 Beschäftigten nach § 22 Abs. 1 Satz 1 SGB VII n.F., in Kraft 29.05.2026; verifiziert
+    gesetze-im-internet.de + dejure.org); pflicht.beschreibung: veraltete 20+-Schwelle (''ab mehr als
+    20 Beschäftigten, also ab 21'') dur'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): geltungsbereich.groesse.min_beschaeftigte: 21 -> 50
+  (pauschale Bestellpflicht ab 50 Beschäftigten nach § 22 Abs. 1 Satz 1 SGB VII n.F., in Kraft 29.05.2026;
+  verifiziert gesetze-im-internet.de + dejure.org) | pflicht.beschreibung: veraltete 20+-Schwelle (''ab
+  mehr als 20 Beschäftigten, also ab 21'') durch risikobasierte Staffelung der § 22 SGB VII-Reform ersetzt:
+  50+ pauschal pflichtig, 20-49 nur bei besonderer Gefährdung für Leben/Gesundheit (GBU § 5 ArbSchG),
+  <20 keine pauschale Pflicht | sanktion.geldbusse_bis_eur: null -> 10000 (§ 209 Abs. 1 Nr. 3a i.V.m.
+  Abs. 3 SGB VII: Geldbuße bis 10.000 EUR; Nr. 3a verweist seit 29.05.2026 ausdrücklich auf § 22 Abs.
+  1 SGB VII; verifiziert gesetze-im-internet.de/sgb_7/__209.html) || RE-VERIFIZIERT 2026-06-03 (durchgefallen).
+  FIX: quelle.paragraph / titel: §-Verweis bestätigt (DGUV V1 § 20 = ''Bestellung und Aufgaben von Sicherheitsbeauftragten''),
+  aber YAML-Titel ''Sicherheitsbeau FIX: KRITISCH / VERALTET: geltungsbereich.groesse.min_beschaeftigte=21
+  ist seit 29.05.2026 falsch. Durch die Reform des § 22 SGB VII (in Kraft 29.05.2026)  FIX: KRITISCH:
+  Neuer Schwellenwert (§ 22 Abs. 1 SGB VII n.F.): (a) 50 oder mehr Beschäftigte = Bestellpflicht (Satz
+  1); (b) >20 und <50 Beschäftigte = Best OFFEN: Ob DGUV Vorschrift 1 § 20 (bzw. eine andere DGUV-V1-Bestimmung)
+  ausdrücklich auf § 209 SGB VII als Bußgeldtatbestand ver OFFEN: Genauer Volltext-Stand des DGUV V1 §
+  20 nach dem 29.05.2026: Hat die DGUV den §-20-Wortlaut bereits redaktionell an die  || Recherche ohne
+  Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Schwellenwert
+  wörtlich „mehr als 20 Beschäftigte" (DGUV V1 § 20 Abs. 1 i.V.m. SGB VII § 22), daher min_beschaeftigte=21
+  (nicht 20). Geldbuße offen gelassen: § 209 SGB VII (bis 10.000 € möglich) ist die abstrakte Rechtsgrundlage,
+  konkrete Subsumtion für „unterlassene Bestellung Sicherheitsbeauftragte:r" muss '
 alias_of: dguv-v1-sicherheitsbeauftragter-bestellung
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph / titel: §-Verweis bestätigt (DGUV V1 § 20 = ''Bestellung und Aufgaben von Sicherheitsbeauftragten''),
-    aber YAML-Titel ''Sicherheitsbeauftragte:n bestellen'' und fundstelle ''Konkretisieru'
-  - 'KRITISCH / VERALTET: geltungsbereich.groesse.min_beschaeftigte=21 ist seit 29.05.2026 falsch. Durch
-    die Reform des § 22 SGB VII (in Kraft 29.05.2026) gilt KEIN pauschaler 20+-Auslöser mehr. Die alte
-    '''
-  - 'KRITISCH: Neuer Schwellenwert (§ 22 Abs. 1 SGB VII n.F.): (a) 50 oder mehr Beschäftigte = Bestellpflicht
-    (Satz 1); (b) >20 und <50 Beschäftigte = Bestellpflicht NUR bei besonderer Gefährdung für Leben'
-  - 'geltungsbereich.groesse: min_beschaeftigte muss auf 50 (pauschale Pflicht) korrigiert werden; der
-    Bereich 21-49 ist eine bedingte Pflicht (nur bei besonderer Gefährdung lt. GBU §5 ArbSchG) und sollte '
-  - 'pflicht.beschreibung: muss neu formuliert werden — ''ab mehr als 20 Beschäftigten (also ab 21)''
-    ist überholt; ersetzen durch risikobasierte Logik (50+ pflichtig; 21-49 nur bei besonderer Gefährdung;
-    <2'
-  - 'recherche_notiz / erste_faelligkeit: Formulierung ''sobald der Betrieb regelmäßig mehr als 20 Beschäftigte
-    hat'' ist veraltet — an neue Schwellen anpassen.'
+  - 'geltungsbereich.groesse: Schema erlaubt nur min_beschaeftigte (auf 50 korrigiert = pauschale Pflicht).
+    Die bedingte Pflicht 20-49 bei besonderer Gefährdung lässt sich im aktuellen Feld nicht abbilden '
+  - 'erste_faelligkeit / recherche_notiz: Formulierung ''sobald der Betrieb regelmäßig mehr als 20 Beschäftigte
+    hat'' ist veraltet und sollte redaktionell an die neue Staffelung (50+ bzw. 20-49 bei Gefährdun'
+  - alias_of verweist auf dguv-v1-sicherheitsbeauftragter-bestellung — Alias-Ziel sollte konsistent dieselbe
+    Reform-Schwelle tragen (separat prüfen).
+  - 'Minor (nicht blockierend): Der korrigierte Sanktions-Rechtsgrundlagen-Text zitiert nur ''§ 22 Abs.
+    1 SGB VII'' allgemein. Praeziser waere der live verifizierte Wortlaut von § 209 Abs. 1 Nr. 3a SGB
+    VII: '
+  - 'Minor: ''fassung''-Feld nennt ''BGBl. I Nr. 140 vom 12.05.2026'' und Bundestag-Beschluss ''26.03.2026''.
+    Live bestaetigt: BGBl. 2026 I Nr. 140, Art. 3 des EU-2024/2748-Durchfuehrungsgesetzes, in Kraft 29.05'
+  - remaining-Hinweise (Schema bildet bedingte Pflicht 20-49 nicht ab; alias_of-Ziel separat pruefen)
+    sind berechtigte, nicht-blockierende Folgeaufgaben, keine Fehler der Korrektur.

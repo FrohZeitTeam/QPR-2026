@@ -9,14 +9,18 @@ tags:
 - pflegekasse-meldung
 quelle:
   gesetz: Sozialgesetzbuch XI (SGB XI) — Soziale Pflegeversicherung
-  paragraph: § 71 Abs. 2 i.V.m. § 72 Abs. 3 und § 74 SGB XI; Maßstäbe und Grundsätze (MuG) nach § 113
-    SGB XI ambulant; Landesrahmenverträge nach § 75 SGB XI
+  paragraph: § 71 Abs. 1 SGB XI (ambulante Pflegeeinrichtungen/Pflegedienste — Versorgung unter ständiger
+    Verantwortung einer ausgebildeten Pflegefachperson) bzw. § 71 Abs. 2 SGB XI (stationäre/teilstationäre
+    Pflegeeinrichtungen); Qualifikationsanforderungen der verantwortlichen Pflegefachperson in § 71 Abs.
+    3 SGB XI; Zulassungsvoraussetzung über § 72 Abs. 3 Satz 1 Nr. 1 SGB XI (Einrichtung muss den Anforderungen
+    des § 71 genügen); Maßstäbe und Grundsätze (MuG) nach § 113 SGB XI ambulant; Landesrahmenverträge
+    nach § 75 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__71.html
-  abgerufen: '2026-06-03'
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 71 Abs. 2 SGB XI (Anforderungen an verantwortliche Pflegefachkraft); Strukturkriterien
     MuG ambulant (Kapitel Strukturqualität, PDL und Stellvertretung jederzeit sichergestellt)
-  fassung: SGB XI Fassung Stand 2026, zuletzt geändert durch Art. 8 des Gesetzes vom 16.04.2026; Begrifflichkeit
-    "Pflegefachperson"
+  fassung: SGB XI, Stand zuletzt geändert 2026; § 71 verwendet den Begriff "ausgebildete Pflegefachperson"
+    (BEEP/PflBG-Terminologie), Qualifikation der verantwortlichen Pflegefachperson in § 71 Abs. 3
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,13 +35,17 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: meldung
-  beschreibung: Der Pflegedienst muss dauerhaft eine verantwortliche Pflegefachkraft (PDL) nach § 71 Abs.
-    2 SGB XI sowie eine gleich qualifizierte Stellvertretung vorhalten, die die PDL bei Urlaub, Krankheit
-    oder Ausfall sofort vertreten kann. Bei jedem Wechsel der PDL oder der Stellvertretung — sowie bei
-    längerem Ausfall ohne unmittelbare Wiederbesetzung — muss der Pflegedienst die Pflegekassen unverzüglich
-    schriftlich informieren und Qualifikationsnachweise nachreichen. Wird die PDL-Funktion länger als
-    die im Landesrahmenvertrag vorgesehene Frist nicht (auch nicht vertretungsweise) wahrgenommen, entfällt
-    eine Zulassungsvoraussetzung — die Pflegekassen können den Versorgungsvertrag nach § 74 SGB XI kündigen.
+  beschreibung: 'Der Pflegedienst muss dauerhaft eine verantwortliche Pflegefachperson (PDL) — für ambulante
+    Pflegedienste nach § 71 Abs. 1 i.V.m. Abs. 3 SGB XI, für stationäre/teilstationäre Einrichtungen nach
+    § 71 Abs. 2 i.V.m. Abs. 3 SGB XI — sowie eine gleich qualifizierte Stellvertretung vorhalten, die
+    die PDL bei Urlaub, Krankheit oder Ausfall sofort vertreten kann (Qualifikation: anerkannter Pflegeausbildungsabschluss,
+    2 Jahre praktische Berufserfahrung in den letzten 8 Jahren, Weiterbildung für leitende Funktionen
+    mit mind. 460 Std. nach § 71 Abs. 3 SGB XI). Bei jedem Wechsel der PDL oder der Stellvertretung —
+    sowie bei längerem Ausfall ohne unmittelbare Wiederbesetzung — muss der Pflegedienst die Pflegekassen
+    unverzüglich schriftlich informieren und Qualifikationsnachweise nachreichen. Wird die PDL-Funktion
+    länger als die im Landesrahmenvertrag vorgesehene Frist nicht (auch nicht vertretungsweise) wahrgenommen,
+    entfällt eine Zulassungsvoraussetzung nach § 72 Abs. 3 Satz 1 Nr. 1 SGB XI — die Landesverbände der
+    Pflegekassen können den Versorgungsvertrag nach § 74 Abs. 1 SGB XI ordentlich (mit Jahresfrist) kündigen.'
   verantwortlich:
   - inhaber
   - pdl
@@ -54,8 +62,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 Abs. 2 SGB XI (Kündigung Versorgungsvertrag bei Wegfall der Zulassungsvoraussetzungen
-    nach § 72 Abs. 3 SGB XI) — keine bußgeldbewehrte Ordnungswidrigkeit, sondern vertragsrechtliche Folge
+  rechtsgrundlage: § 74 Abs. 1 SGB XI (ordentliche Kündigung des Versorgungsvertrags mit einjähriger Frist,
+    wenn die Einrichtung nicht nur vorübergehend eine der Voraussetzungen des § 72 Abs. 3 — hier Satz
+    1 Nr. 1 i.V.m. § 71 — nicht erfüllt); ggf. § 74 Abs. 2 SGB XI (außerordentliche/fristlose Kündigung
+    bei grober Pflichtverletzung). Keine bußgeldbewehrte Ordnungswidrigkeit, sondern vertragsrechtliche
+    Folge (Wegfall der Zulassungsvoraussetzungen).
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - entzug-betriebserlaubnis
@@ -71,7 +82,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Stand SGB XI + MuG ambulant
@@ -82,23 +93,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH (Absatz-Fehler, Kernfehlerklasse):
-  § 71 Abs. 2 ist durchgehend FALSCH für den ambulanten Pflegedienst. Primärquelle: § 71 Abs. 1 = ambulante  FIX:
-  Da die YAML laut geltungsbereich AUCH stationär/teilstationär abdeckt: korrekt ist dann für ambulant
-  Abs. 1 UND für stationär Abs. 2 — die Pauschal-An FIX: SANKTIONSNORM-Fehler: sanktion.rechtsgrundlage
-  nennt ''§ 74 Abs. 2 SGB XI''. Korrekt ist § 74 Abs. 1 SGB XI (ordentliche Kündigung, Jahresfrist, bei
-  Weg OFFEN: Wörtliches MuG-Zitat (Maßstäbe und Grundsätze nach § 113 SGB XI, ambulant, GKV-Spitzenverband)
-  zur Aussage ''PDL/Stellver OFFEN: Konkrete Meldefrist je Bundesland aus dem jeweiligen Landesrahmenvertrag
-  nach § 75 SGB XI (i.d.R. § 9: Stellvertretung/M || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Exakte Meldefrist pro Bundesland
-  aus Landesrahmenvertrag nach § 75 SGB XI zitieren — Frist NICHT bundeseinheitlich, teils „unverzüglich",
-  teils konkret „binnen 4 Wochen". (2) Aktueller Wortlaut „Stellvertretung jederzeit sichergestellt" aus
-  MuG ambulant (GKV-Spitzenverband) wörtlich zitieren. (3) Qualifikation der Stellvertretung: in der Praxis
-  gleiche Anforderungen wie PDL (§ 71 Abs. 3 SGB XI), landesrechtlich teils explizit. (4) Übergangsfrist
-  bei plötzlichem PDL-Ausfall (Tod, fristlose Kündigung) ist nicht gesetzlich geregelt — Pflegekassen-Praxis:
-  oft 3–6 Monate Schonfrist. (5) Sanktion bewusst ohne Geldbuße: SGB XI enthält für diese Pflicht keine
-  Bußgeldnorm; Folge ist Wegfall Versorgungsvertrag nach § 74 i.V.m. § 72 Abs. 3 SGB XI. (6) Bei Hochreifung
-  evtl. Aufsplittung in mehrere YAMLs je Bundesland.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): § 71 Abs. 2 (pauschal) korrigiert: ambulant = § 71 Abs.
+    1, stationär/teilstationär = § 71 Abs. 2; Qualifikation der verantwortlichen Pflegefachperson in §
+    71 Abs. 3 — bestätigt gegen gesetze-im-internet.de; Sanktionsnorm § 74 Abs. 2 → § 74 Abs. 1 SGB XI
+    (ordentliche Kündigung, Jahresfrist, bei Wegfa'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): § 71 Abs. 2 (pauschal) korrigiert: ambulant = § 71
+  Abs. 1, stationär/teilstationär = § 71 Abs. 2; Qualifikation der verantwortlichen Pflegefachperson in
+  § 71 Abs. 3 — bestätigt gegen gesetze-im-internet.de | Sanktionsnorm § 74 Abs. 2 → § 74 Abs. 1 SGB XI
+  (ordentliche Kündigung, Jahresfrist, bei Wegfall Voraussetzung § 72 Abs. 3); § 74 Abs. 2 ist die fristlose
+  Kündigung — bestätigt gegen gesetze-im-internet.de | Terminologie ''Pflegefachkraft'' → ''ausgebildete/verantwortliche
+  Pflegefachperson'' (statutarischer Gesetzeswortlaut, BEEP/PflBG) || RE-VERIFIZIERT 2026-06-03 (durchgefallen).
+  FIX: KRITISCH (Absatz-Fehler, Kernfehlerklasse): § 71 Abs. 2 ist durchgehend FALSCH für den ambulanten
+  Pflegedienst. Primärquelle: § 71 Abs. 1 = ambulante  FIX: Da die YAML laut geltungsbereich AUCH stationär/teilstationär
+  abdeckt: korrekt ist dann für ambulant Abs. 1 UND für stationär Abs. 2 — die Pauschal-An FIX: SANKTIONSNORM-Fehler:
+  sanktion.rechtsgrundlage nennt ''§ 74 Abs. 2 SGB XI''. Korrekt ist § 74 Abs. 1 SGB XI (ordentliche Kündigung,
+  Jahresfrist, bei Weg OFFEN: Wörtliches MuG-Zitat (Maßstäbe und Grundsätze nach § 113 SGB XI, ambulant,
+  GKV-Spitzenverband) zur Aussage ''PDL/Stellver OFFEN: Konkrete Meldefrist je Bundesland aus dem jeweiligen
+  Landesrahmenvertrag nach § 75 SGB XI (i.d.R. § 9: Stellvertretung/M || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Exakte
+  Meldefrist pro Bundesland aus Landesrahmenvertrag nach § 75 SGB XI zitieren — Frist NICHT bundeseinheitlich,
+  teils „unverzüglich", teils konkret „binnen 4 Wochen". (2) Aktueller Wortlaut „Stellvertretung jederzeit
+  sichergestellt" aus MuG ambulant (GKV-Spitzenverband) wörtlich zitieren. (3) Qualifikation der Stellvertretung:
+  in der Praxis gleiche Anforderungen wie PDL (§ 71 Abs. 3 SGB XI), landesrechtlich teils explizit. (4)
+  Übergangsfrist bei plötzlichem PDL-Ausfa'
 inferenz:
 - wenn:
     leistung:
@@ -176,27 +196,26 @@ inferenz:
     - Landesrahmenvertrag nach § 75 SGB XI für konkrete Meldefrist im Bundesland prüfen
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KRITISCH (Absatz-Fehler, Kernfehlerklasse): § 71 Abs. 2 ist durchgehend FALSCH für den ambulanten
-    Pflegedienst. Primärquelle: § 71 Abs. 1 = ambulante Pflegeeinrichtungen (Pflegedienste) ''unter ständig'
-  - 'Da die YAML laut geltungsbereich AUCH stationär/teilstationär abdeckt: korrekt ist dann für ambulant
-    Abs. 1 UND für stationär Abs. 2 — die Pauschal-Angabe ''Abs. 2'' für alles ist falsch. Empfehlung:
-    § '
-  - 'SANKTIONSNORM-Fehler: sanktion.rechtsgrundlage nennt ''§ 74 Abs. 2 SGB XI''. Korrekt ist § 74 Abs.
-    1 SGB XI (ordentliche Kündigung, Jahresfrist, bei Wegfall der Voraussetzungen des § 72 Abs. 3 Satz
-    1). '
-  - 'BEEP/Terminologie: Gesetzeswortlaut verwendet ''ausgebildete Pflegefachperson''/''Pflegefachperson''
-    (nicht ''Pflegefachkraft''). Felder, die statutarisch zitieren, sollten ''verantwortliche Pflegefachperson'
-  - 'recherche_notiz Punkt (3): ''gleiche Anforderungen wie PDL (§ 71 Abs. 3 SGB XI)'' — Abs. 3 ist die
-    Qualifikationsnorm der verantwortlichen Pflegefachperson; eine Stellvertretungs-/Qualifikationspflicht '
-  - 'quelle.paragraph i.V.m.-Kette: § 72 Abs. 3 ist korrekt, aber präzisieren auf § 72 Abs. 3 Satz 1 Nr.
-    1 (''den Anforderungen des § 71 genügen'') — das ist die exakte Zulassungsvoraussetzung, über die
-    § 71'
+  - 'OFFEN (nicht-blockierend): Wörtliches MuG-Zitat (Maßstäbe und Grundsätze nach § 113 SGB XI ambulant,
+    GKV-Spitzenverband) zur Aussage ''PDL/Stellvertretung jederzeit sichergestellt'' steht aus'
+  - 'OFFEN (nicht-blockierend): Konkrete Meldefrist je Bundesland aus dem jeweiligen Landesrahmenvertrag
+    nach § 75 SGB XI (teils ''unverzüglich'', teils konkret z.B. binnen 4 Wochen) nicht bundeseinheitlich '
+  - 'HINWEIS: recherche_notiz Punkt (3) zitiert die Stellvertreter-Qualifikation als ''§ 71 Abs. 3'' —
+    korrekt, da Abs. 3 die Qualifikationsnorm der verantwortlichen Pflegefachperson ist; eine explizite
+    Stel'
+  - 'Korrektur lässt Felder art/gesetz/link/ordnungswidrigkeit/geldbusse_bis_eur leer (= behalten) — bestehende
+    Werte sind korrekt (art=meldung diskutabel, da Kernpflicht eher Vorhalten/Sicherstellung als '
+  - 'Nicht-blockierend (vom Record selbst als ''remaining'' deklariert): woertliches MuG-Zitat nach §
+    113 SGB XI ambulant und bundeslandspezifische Meldefrist aus Landesrahmenvertrag § 75 SGB XI weiterhin
+    of'
+  - 'Hinweis: § 71 Abs. 3 normiert die Qualifikation der verantwortlichen Pflegefachperson; die explizite
+    Gleichqualifikation der Stellvertretung folgt primaer aus Landesrecht/MuG, nicht direkt aus § 71 Ab'

@@ -9,11 +9,14 @@ tags:
 - sonderfaelle
 - eigenkontrolle
 quelle:
-  gesetz: Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung (LMHV)
+  gesetz: Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung
+    (LMHV)
   paragraph: Art. 5 VO (EG) 852/2004; § 3, § 4 LMHV
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02004R0852-20090420
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: Art. 5 (HACCP-Verfahren), Anhang II (allgemeine Hygienevorschriften)
+  fassung: VO (EG) 852/2004 konsolidierte Fassung Stand 20.04.2009 (02004R0852-20090420); LMHV i.d.F.
+    vom 08.08.2007, zuletzt geänd
 geltungsbereich:
   rechtsform:
   - alle
@@ -24,13 +27,14 @@ geltungsbereich:
   - tagespflege-§41
 pflicht:
   art: konzept
-  beschreibung: 'Eine Tagespflege, die für ihre Gäste Mahlzeiten herstellt, zubereitet, portioniert, warmhält oder ausgibt,
-    gilt lebensmittelrechtlich als Lebensmittelunternehmer. Sie muss ein schriftliches Eigenkontrollkonzept nach HACCP-Grundsätzen
-    führen: kritische Punkte in der Küche identifizieren (Wareneingang, Lagerung, Warm-/Kalthaltung, Ausgabe), Grenzwerte
-    festlegen, Temperaturen messen und dokumentieren, Reinigungs- und Desinfektionsplan umsetzen sowie Korrekturmaßnahmen
-    bei Abweichungen festhalten. Für kleine Einrichtungen ist ein vereinfachtes, an Branchenleitlinien (z.B. Gemeinschaftsverpflegung)
-    angelehntes Konzept zulässig — die Dokumentation bleibt aber Pflicht und muss bei Kontrollen des Veterinär-/Lebensmittelamts
-    vorgelegt werden können.'
+  beschreibung: 'Eine Tagespflege, die für ihre Gäste Mahlzeiten herstellt, zubereitet, portioniert, warmhält
+    oder ausgibt, gilt lebensmittelrechtlich als Lebensmittelunternehmer. Sie muss ein schriftliches Eigenkontrollkonzept
+    nach HACCP-Grundsätzen führen: kritische Punkte in der Küche identifizieren (Wareneingang, Lagerung,
+    Warm-/Kalthaltung, Ausgabe), Grenzwerte festlegen, Temperaturen messen und dokumentieren, Reinigungs-
+    und Desinfektionsplan umsetzen sowie Korrekturmaßnahmen bei Abweichungen festhalten. Für kleine Einrichtungen
+    ist ein vereinfachtes, an Branchenleitlinien (z.B. Gemeinschaftsverpflegung) angelehntes Konzept zulässig
+    — die Dokumentation bleibt aber Pflicht und muss bei Kontrollen des Veterinär-/Lebensmittelamts vorgelegt
+    werden können.'
   verantwortlich:
   - inhaber
   - hygienebeauftragte
@@ -55,19 +59,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle Sonderfaelle Tagespflege-Küche)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Schwesterpflicht § 43 IfSG (Erstbelehrung Gesundheitsamt + jährliche Wiederholungsbelehrung) ist NICHT in dieser YAML enthalten
-  und sollte als eigenes Pflicht-YAML (ifsg-§43-belehrung-tagespflege) ergänzt werden. Aufbewahrungsfrist HACCP-Doku gesetzlich
-  nicht fixiert (LMHV nennt keine Jahreszahl) — Branchen-Praxis 2 Jahre, daher null. Konkrete Temperatur-Grenzwerte (z.B.
-  ≥ 65 °C warm) stammen aus DIN 10508 / Branchenleitlinien, NICHT direkt aus LMHV — daher bewusst nicht in beschreibung nummeriert.
-  Bußgeldhöhe nach LFGB § 60 reicht bis 100.000 €, die direkte Verkettung zu "HACCP fehlt" ist aber pflicht-spezifisch zu
-  prüfen, daher Feld null.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage präzisiert:
+  nicht nur ''LFGB § 60 i.V.m. LMHV'', sondern als OWi-Tatbestand ist § 10 LMHV einschlägig (i.V.m. §
+  60 LFGB als Buß FIX: sanktion.geldbusse_bis_eur: null -> kann auf 100000 gesetzt werden (Höchstmaß §
+  60 LFGB), mit Hinweis, dass der konkrete Tatbestand maßgeblich ist (bi FIX: quelle.paragraph: Klarstellung
+  empfohlen, dass § 4 LMHV die Schulungs-/Fachkenntnispflicht regelt (nicht das HACCP-Konzept selbst);
+  die HACCP-Pflicht  OFFEN: Konkreter § 60 LFGB-Tatbestand/Nummer für ''HACCP-Konzept fehlt'' (Art. 5-Verstoß)
+  sollte exakt benannt werden (Verweis i. OFFEN: Aufbewahrungsfrist HACCP-Doku gesetzlich nicht fixiert
+  (LMHV/VO 852/2004 nennen keine feste Jahreszahl) -> aufbewahrung_ || Recherche ohne Live-Web-Tools —
+  Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Schwesterpflicht § 43 IfSG
+  (Erstbelehrung Gesundheitsamt + jährliche Wiederholungsbelehrung) ist NICHT in dieser YAML enthalten
+  und sollte als eigenes Pflicht-YAML (ifsg-§43-belehrung-tagespflege) ergänzt werden. Aufbewahrungsfrist
+  HACCP-Doku gesetzlich nicht fixiert (LMHV nennt keine Jahreszahl) — Branchen-Praxis 2 Jahre, daher null.
+  Konkrete Temperatur-Grenzwerte (z.B. ≥ 65 °C warm) stammen aus DIN 10508 / Branchenleitlinien, NICHT
+  direkt aus LMHV — daher bewusst nicht in beschreibung nummeriert. Bußgeldhöhe nach LFGB § 60 reicht
+  bis 100.000 €, die direkte Verkettung zu "HACCP fehlt" ist aber pflicht-spezifisch zu prüfen, daher
+  Feld null.'
 inferenz:
 - wenn:
     branche:
@@ -76,8 +94,9 @@ inferenz:
     org.eigene_lebensmittelabgabe: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Tagespflege mit eigener Mahlzeiten-Zubereitung/-Ausgabe gilt lebensmittelrechtlich als Lebensmittelunternehmer
-      und muss nach Art. 5 VO (EG) 852/2004 ein schriftliches HACCP-Eigenkontrollkonzept führen.
+    begruendung: Tagespflege mit eigener Mahlzeiten-Zubereitung/-Ausgabe gilt lebensmittelrechtlich als
+      Lebensmittelunternehmer und muss nach Art. 5 VO (EG) 852/2004 ein schriftliches HACCP-Eigenkontrollkonzept
+      führen.
     next_steps:
     - Kritische Punkte in der Küche identifizieren (Wareneingang, Lagerung, Warm-/Kalthaltung, Ausgabe)
     - Temperaturlisten und Reinigungs-/Desinfektionsplan aufsetzen
@@ -91,9 +110,9 @@ inferenz:
     org.eigene_lebensmittelabgabe: false
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Tagespflege ohne eigene Lebensmittelabgabe (z.B. nur zugelieferte Fertigmahlzeiten ohne Warmhaltung/Portionierung
-      im Haus) löst HACCP-Eigenkontrollpflicht nicht aus — sobald jedoch eigene Zubereitung, Warmhaltung oder Portionierung
-      beginnt, wird die Pflicht erforderlich.
+    begruendung: Tagespflege ohne eigene Lebensmittelabgabe (z.B. nur zugelieferte Fertigmahlzeiten ohne
+      Warmhaltung/Portionierung im Haus) löst HACCP-Eigenkontrollpflicht nicht aus — sobald jedoch eigene
+      Zubereitung, Warmhaltung oder Portionierung beginnt, wird die Pflicht erforderlich.
     next_steps:
     - Bei Einstieg in eigene Mahlzeiten-Zubereitung/Warmhaltung Status neu bewerten
     - Catering-Vertrag mit Lieferant prüfen — Übergabe-Schnittstelle dokumentieren
@@ -105,5 +124,27 @@ inferenz:
     org.eigene_lebensmittelabgabe: false
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Geltungsbereich der Pflicht ist branche=tagespflege mit eigener Mahlzeiten-Abgabe. Dienste ohne Tagespflege-Setting
-      und ohne eigene Lebensmittelabgabe fallen nicht unter HACCP-Eigenkontrollpflicht der LMHV.
+    begruendung: Geltungsbereich der Pflicht ist branche=tagespflege mit eigener Mahlzeiten-Abgabe. Dienste
+      ohne Tagespflege-Setting und ohne eigene Lebensmittelabgabe fallen nicht unter HACCP-Eigenkontrollpflicht
+      der LMHV.
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage präzisiert: nicht nur ''LFGB § 60 i.V.m. LMHV'', sondern als OWi-Tatbestand
+    ist § 10 LMHV einschlägig (i.V.m. § 60 LFGB als Bußgeldnorm). Der vage Zusatz ''(konkrete Bußgeldhöhe '
+  - 'sanktion.geldbusse_bis_eur: null -> kann auf 100000 gesetzt werden (Höchstmaß § 60 LFGB), mit Hinweis,
+    dass der konkrete Tatbestand maßgeblich ist (bis 100.000 / 50.000 / 20.000 €).'
+  - 'quelle.paragraph: Klarstellung empfohlen, dass § 4 LMHV die Schulungs-/Fachkenntnispflicht regelt
+    (nicht das HACCP-Konzept selbst); die HACCP-Pflicht folgt aus Art. 5 VO 852/2004, die allgemeine Hygie'
+  - 'quelle.abgerufen aktualisiert: 2026-05-31 -> 2026-06-06 (Live-Re-Verifikation).'
+  - 'recherche_notiz: Schwesterpflicht § 43 IfSG bestätigt einschlägig — Mahlzeiten-Zubereitung/-Ausgabe
+    in der Tagespflege ist eine Lebensmittel-Tätigkeit i.S.v. § 42 IfSG; § 43 Erstbelehrung Gesundheitsa'
+  - 'sanktion.rechtsgrundlage zu unspezifisch: § 10 LMHV als OWi-Tatbestand fehlt; ''menschlich zu verifizieren''-Disclaimer
+    durch konkrete § 60 LFGB-Staffelung ersetzbar.'

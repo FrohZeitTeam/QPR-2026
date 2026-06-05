@@ -11,12 +11,16 @@ tags:
 - schaedlingsmonitoring
 - tagespflege
 quelle:
-  gesetz: Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung (LMHV)
+  gesetz: Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung
+    (LMHV)
   paragraph: Art. 5 VO (EG) 852/2004; § 3 LMHV
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A02004R0852-20210324
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Art. 5 Abs. 1 + 2 lit. g (HACCP-Grundsätze und Aufzeichnungspflicht); Anhang II Kap. IX (Lebensmittel-Anforderungen,
-    Temperaturkette); ergänzend § 3 LMHV (allgemeine Hygiene) und § 4 LMHV (Schulung Lebensmittelpersonal)
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: Art. 5 Abs. 1 + 2 lit. g (HACCP-Grundsätze und Aufzeichnungspflicht); Anhang II
+    Kap. IX (Lebensmittel-Anforderungen, Temperaturkette); ergänzend § 3 LMHV (allgemeine Hygiene) und
+    § 4 LMHV (Schulung Lebensmittelpersonal)
+  fassung: 'VO (EG) 852/2004 konsolidiert i.d.F. vom 24.03.2021 (02004R0852-20210324); LMHV i.d.F. der
+    Bekanntmachung 2007, zuletzt '
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,11 +31,12 @@ geltungsbereich:
   - tagespflege-§41
 pflicht:
   art: dokumentation
-  beschreibung: 'Die Tagespflege ist als Endabgabestelle von Speisen Lebensmittelunternehmer und muss ein HACCP-basiertes
-    Eigenkontrollsystem führen — auch wenn Essen extern (Cook&Chill, Catering) geliefert wird. Pflicht-Aufzeichnungen sind:
-    tägliche Temperaturmessung bei Wareneingang (Kühlware ≤ 7°C, Tiefkühl ≤ -18°C), Heißausgabetemperatur (≥ 65°C in der Speise),
-    Kühlraum-/Kühlschrank-Temperaturen, Reinigungs- und Desinfektionsprotokolle (Küchenflächen, Geräte, Geschirrspüler-Endtemperatur
-    ≥ 65°C) sowie regelmäßige Schädlingsmonitoring-Befunde. Aufzeichnungen sind bei jeder Begehung durch die kommunale Lebensmittelüberwachung
+  beschreibung: 'Die Tagespflege ist als Endabgabestelle von Speisen Lebensmittelunternehmer und muss
+    ein HACCP-basiertes Eigenkontrollsystem führen — auch wenn Essen extern (Cook&Chill, Catering) geliefert
+    wird. Pflicht-Aufzeichnungen sind: tägliche Temperaturmessung bei Wareneingang (Kühlware ≤ 7°C, Tiefkühl
+    ≤ -18°C), Heißausgabetemperatur (≥ 65°C in der Speise), Kühlraum-/Kühlschrank-Temperaturen, Reinigungs-
+    und Desinfektionsprotokolle (Küchenflächen, Geräte, Geschirrspüler-Endtemperatur ≥ 65°C) sowie regelmäßige
+    Schädlingsmonitoring-Befunde. Aufzeichnungen sind bei jeder Begehung durch die kommunale Lebensmittelüberwachung
     vorzulegen.'
   verantwortlich:
   - inhaber
@@ -60,19 +65,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
   bearbeiter: claude-opus-4-7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Sonderfall: Tagespflege wird in der Praxis häufig fälschlich als „nur Sozialraum, keine Küche" eingestuft — sobald aber
-  Speisen ausgegeben werden (auch nur Aufwärmen externer Cook&Chill-Ware), gilt sie als Lebensmittelunternehmer i.S.d. Art.
-  3 Nr. 2 VO 178/2002. Frequenz „taeglich" ist Auslegung der Primärquelle (VO 852/2004 sagt nur „angemessen/regelmäßig") in
-  Verbindung mit DIN 10508 (Sekundärquelle) und Behördenpraxis. Aufbewahrungsfrist nicht primärquellenbelegt — Branchenpraxis:
-  2 Jahre, bundeslandabhängig. Bußgeldhöhe: § 60 LFGB sieht Rahmen bis 100.000 € vor; konkrete Tarife für Dokumentationsversäumnisse
-  sind landes-/kommunalbehördlich. Schulung Lebensmittelpersonal nach § 4 LMHV (jährlich) ist als separate Pflicht zu führen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: SANKTION FALSCH (geldbusse_bis_eur=100000):
+  Der einschlägige OWi-Tatbestand § 10 LMHV verweist auf § 60 Abs. 2 Nr. 26 lit. a LFGB; dieser fällt
+  nach § FIX: SANKTION rechtsgrundlage UNGENAU/teilweise falsch: ''§ 60 Abs. 2 i.V.m. § 59 LFGB'' ist
+  falsch — § 59 LFGB sind STRAFvorschriften (Vorsatz/Gesundheitssc FIX: ANHANG-II-Temperaturen nicht primärquellenbelegt:
+  Anhang II Kap. IX VO 852/2004 verlangt nur Aufrechterhaltung der Kühlkette (''Die Kühlkette darf nich
+  OFFEN: Aufbewahrungsfrist (aufbewahrung_jahre=null): keine Frist im Primärrecht; Branchenpraxis/Länder
+  oft 1-2 Jahre, nicht bun OFFEN: Konkrete behördliche Bußgeld-Tarife für reine Dokumentationsversäumnisse
+  sind landes-/kommunalbehördlich (Bußgeldkatalog || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Sonderfall: Tagespflege wird in der Praxis häufig
+  fälschlich als „nur Sozialraum, keine Küche" eingestuft — sobald aber Speisen ausgegeben werden (auch
+  nur Aufwärmen externer Cook&Chill-Ware), gilt sie als Lebensmittelunternehmer i.S.d. Art. 3 Nr. 2 VO
+  178/2002. Frequenz „taeglich" ist Auslegung der Primärquelle (VO 852/2004 sagt nur „angemessen/regelmäßig")
+  in Verbindung mit DIN 10508 (Sekundärquelle) und Behördenpraxis. Aufbewahrungsfrist nicht primärquellenbelegt
+  — Branchenpraxis: 2 Jahre, bundeslandabhängig. Bußgeldhöhe: § 60 LFGB sieht Rahmen bis 100.000 € vor;
+  konkrete Tarife für Dokumentationsversäumnisse sind landes-/kommunalbehördlich. Schulung Lebensmittelpersonal
+  nach § 4 LMHV (jährlich) ist als separate Pflicht zu führen.'
 inferenz:
 - wenn:
     branche:
@@ -81,9 +100,10 @@ inferenz:
     org.eigene_lebensmittelabgabe: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Tagespflege mit eigener Speisenausgabe gilt als Lebensmittelunternehmer i.S.d. Art. 3 Nr. 2 VO 178/2002.
-      Damit greift die HACCP-Eigenkontroll- und Dokumentationspflicht nach Art. 5 VO (EG) 852/2004 und § 3 LMHV — auch bei
-      reinem Aufwärmen externer Cook&Chill-Ware. Bußgeld bis 100.000 EUR möglich.
+    begruendung: Tagespflege mit eigener Speisenausgabe gilt als Lebensmittelunternehmer i.S.d. Art. 3
+      Nr. 2 VO 178/2002. Damit greift die HACCP-Eigenkontroll- und Dokumentationspflicht nach Art. 5 VO
+      (EG) 852/2004 und § 3 LMHV — auch bei reinem Aufwärmen externer Cook&Chill-Ware. Bußgeld bis 100.000
+      EUR möglich.
     next_steps:
     - Hygienebeauftragte:r benennen (falls nicht vorhanden)
     - Temperaturjournal (Wareneingang, Heißausgabe, Kühlung) einrichten
@@ -98,13 +118,13 @@ inferenz:
     org.eigene_lebensmittelabgabe: false
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: 'Tagespflege ohne deklarierte eigene Speisenausgabe — häufiger Fehler in der Praxis: sobald auch nur Kaffee/Kuchen
-      serviert, Cook&Chill aufgewärmt oder Frühstück gerichtet wird, gilt der Dienst als Endabgabestelle und damit als Lebensmittelunternehmer.
-      Vor Status ''nicht-erforderlich'' muss aktiv bestätigt werden, dass tatsächlich keinerlei Speisen/Getränke abgegeben
-      werden.'
+    begruendung: 'Tagespflege ohne deklarierte eigene Speisenausgabe — häufiger Fehler in der Praxis:
+      sobald auch nur Kaffee/Kuchen serviert, Cook&Chill aufgewärmt oder Frühstück gerichtet wird, gilt
+      der Dienst als Endabgabestelle und damit als Lebensmittelunternehmer. Vor Status ''nicht-erforderlich''
+      muss aktiv bestätigt werden, dass tatsächlich keinerlei Speisen/Getränke abgegeben werden.'
     next_steps:
-    - 'Rückfrage an Inhaber:in: Werden Gästen tatsächlich keine Speisen/Getränke gereicht (auch nicht Kaffee, Kuchen, aufgewärmte
-      Catering-Mahlzeiten)?'
+    - 'Rückfrage an Inhaber:in: Werden Gästen tatsächlich keine Speisen/Getränke gereicht (auch nicht
+      Kaffee, Kuchen, aufgewärmte Catering-Mahlzeiten)?'
     - 'Bei Bestätigung: Feld org.eigene_lebensmittelabgabe auf false belassen, Pflicht entfällt'
     - 'Bei Korrektur: Feld auf true setzen, Pflicht wird automatisch ''erforderlich'''
     review_in_monaten: 6
@@ -115,9 +135,35 @@ inferenz:
     org.eigene_lebensmittelabgabe: false
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: 'Geltungsbereich der Pflicht ist auf branche=tagespflege beschränkt UND es findet keine eigene Lebensmittelabgabe
-      statt. HACCP-Eigenkontrollpflicht nach Art. 5 VO 852/2004 greift hier nicht. Hinweis: Bei späterem Ausbau (z.B. mobile
-      Mahlzeitendienste, Aufbau einer Tagespflege) muss Status neu bewertet werden.'
+    begruendung: 'Geltungsbereich der Pflicht ist auf branche=tagespflege beschränkt UND es findet keine
+      eigene Lebensmittelabgabe statt. HACCP-Eigenkontrollpflicht nach Art. 5 VO 852/2004 greift hier
+      nicht. Hinweis: Bei späterem Ausbau (z.B. mobile Mahlzeitendienste, Aufbau einer Tagespflege) muss
+      Status neu bewertet werden.'
     next_steps:
     - Bei Geschäftsfelderweiterung um Tagespflege oder Essensauslieferung Pflicht erneut prüfen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'SANKTION FALSCH (geldbusse_bis_eur=100000): Der einschlägige OWi-Tatbestand § 10 LMHV verweist auf
+    § 60 Abs. 2 Nr. 26 lit. a LFGB; dieser fällt nach § 60 Abs. 5 Nr. 2 LFGB in den Bußgeldrahmen bis
+    50.'
+  - 'SANKTION rechtsgrundlage UNGENAU/teilweise falsch: ''§ 60 Abs. 2 i.V.m. § 59 LFGB'' ist falsch —
+    § 59 LFGB sind STRAFvorschriften (Vorsatz/Gesundheitsschädigung), nicht einschlägig für Dokumentations-/H'
+  - 'ANHANG-II-Temperaturen nicht primärquellenbelegt: Anhang II Kap. IX VO 852/2004 verlangt nur Aufrechterhaltung
+    der Kühlkette (''Die Kühlkette darf nicht unterbrochen werden''), nennt KEINE festen Schwel'
+  - 'FREQUENZ ''taeglich'' ist Auslegung (DIN 10508 + Behördenpraxis), nicht VO-Wortlaut (Art. 5: ''angemessen'').
+    In recherche_notiz bereits korrekt vermerkt — beibehalten/als Auslegung kennzeichnen.'
+  - 'SCHULUNG-FREQUENZ ''jährlich'' (recherche_notiz, § 4 LMHV) ist NICHT primärquellenbelegt: § 4 LMHV
+    verweist auf Anhang II Kap. XII VO 852/2004 (''regelmäßig'', tätigkeitsangemessen) — keine gesetzlich
+    fix'
+  - 'fundstelle_in_quelle: Bezeichnung ''Art. 5 Abs. 1 + 2 lit. g'' bestätigt (Wortlaut: Abs. 2 lit. g
+    = ''Erstellung von Dokumenten und Aufzeichnungen, die der Art und Größe des Lebensmittelunternehmens
+    ange'

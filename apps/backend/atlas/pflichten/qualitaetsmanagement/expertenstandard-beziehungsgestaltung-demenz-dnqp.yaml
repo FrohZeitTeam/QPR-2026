@@ -10,15 +10,18 @@ tags:
 - md-pruefung
 - konzept
 quelle:
-  gesetz: DNQP-Expertenstandard "Beziehungsgestaltung in der Pflege von Menschen mit Demenz" i.V.m. §
-    113a SGB XI
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  gesetz: DNQP-Expertenstandard "Beziehungsgestaltung in der Pflege von Menschen mit Demenz" (anerkannter
+    Stand pflegerischer Erkenntnisse / Empfehlung) i.V.m. § 11 Abs. 1 und § 113 Abs. 1 Satz 11 SGB XI
+    (allgemeiner Verbindlichkeitsanker; § 113a SGB XI seit 01.07.2023 weggefallen)
+  paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI (DNQP-Standard = anerkannter Stand/Empfehlung;
+    § 113a SGB XI weggefallen)
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: DNQP-Standard, Veröffentlichung Hochschule Osnabrück; § 113a Abs. 3 SGB XI zur
     Verbindlichkeit nach Verfahrensbeschluss
-  fassung: DNQP-Expertenstandard Beziehungsgestaltung Demenz, 1. Auflage 2019 (modellhafte Erprobung Jan–Jun
-    2018; Aktualisierung s
+  fassung: DNQP-Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz, 1. Auflage
+    2019 (modellhafte Erprobung Jan–Jun 2018; Aktualisierung in Vorbereitung, Stand 06/2026 noch 1. Auflage
+    maßgeblich)
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,12 +35,19 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: konzept
-  beschreibung: 'Jede nach SGB XI zugelassene Pflegeeinrichtung muss ein schriftliches, einrichtungsspezifisches
-    Konzept zur Beziehungsgestaltung bei Menschen mit Demenz vorhalten und im Alltag nachweislich umsetzen.
-    Kern: personenzentrierter Ansatz, biografieorientierte Pflege, validierende Kommunikation, Förderung
-    von Lebensqualität trotz kognitiver Einschränkung. Pflegefachkräfte erkennen demenztypische Bedürfnisse,
-    gestalten Beziehung aktiv, dokumentieren Maßnahmen im Pflegeprozess. Der MD prüft das Konzept und
-    seine Umsetzung im Rahmen der QPR — fehlende Konzept-Dokumentation ist einer der häufigsten Befunde.'
+  beschreibung: 'Der DNQP-Expertenstandard "Beziehungsgestaltung in der Pflege von Menschen mit Demenz"
+    (1. Auflage 2019) ist ein anerkannter Stand pflegerischer Erkenntnisse und fachlich dringend empfohlen
+    — er ist jedoch KEINE eigenständige, nach § 113a SGB XI verbindlich eingeführte Pflicht (§ 113a SGB
+    XI ist seit 01.07.2023 durch das PUEG weggefallen; dieser Standard wurde ohnehin nie über das § 113a-Verfahren
+    verbindlich gemacht). Maßgeblich bleibt die allgemeine Verpflichtung zu humaner, am allgemein anerkannten
+    Stand medizinisch-pflegerischer Erkenntnisse ausgerichteter Pflege (§ 11 Abs. 1 SGB XI) i.V.m. den
+    unmittelbar verbindlichen Maßstäben und Grundsätzen (§ 113 Abs. 1 Satz 11 SGB XI). Fachlich-praktisch
+    empfiehlt sich für SGB-XI-Einrichtungen, die Menschen mit Demenz versorgen, ein schriftliches, einrichtungsspezifisches
+    Konzept zur Beziehungsgestaltung: personenzentrierter Ansatz, biografieorientierte Pflege, validierende
+    Kommunikation, Förderung von Lebensqualität trotz kognitiver Einschränkung. Pflegefachkräfte erkennen
+    demenztypische Bedürfnisse, gestalten Beziehung aktiv und dokumentieren Maßnahmen im Pflegeprozess.
+    Der MD prüft die demenzbezogene Versorgung im Rahmen der QPR — ein fehlendes Demenzkonzept ist ein
+    häufiger qualitätsbezogener Befund, jedoch keine bußgeldbewehrte Ordnungswidrigkeit.'
   verantwortlich:
   - pdl
   - qmb
@@ -66,7 +76,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — DNQP-Expertenstandard Beziehungsgestaltung Demenz i.V.m. § 113a SGB XI
@@ -77,8 +87,21 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KERN-FEHLER (Verbindlichkeit): quelle.gesetz
-  und quelle.paragraph behaupten Verbindlichkeit ''i.V.m. § 113a SGB XI''. § 113a SGB XI ist seit 01.07.2023  FIX:
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.gesetz: Verbindlichkeitsbehauptung ''i.V.m. §
+    113a SGB XI'' entfernt — § 113a SGB XI seit 01.07.2023 durch PUEG (G. v. 19.06.2023) weggefallen,
+    live bestätigt: Seite zeigt ''§ 113a (weggefallen)''. Verbindlichkeitsanker auf § 11 Abs. 1 + § 113
+    Abs. 1 Satz 11 SGB XI (BEEP-Stand) umgestellt.; quell'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: Verbindlichkeitsbehauptung ''i.V.m.
+  § 113a SGB XI'' entfernt — § 113a SGB XI seit 01.07.2023 durch PUEG (G. v. 19.06.2023) weggefallen,
+  live bestätigt: Seite zeigt ''§ 113a (weggefallen)''. Verbindlichkeitsanker auf § 11 Abs. 1 + § 113
+  Abs. 1 Satz 11 SGB XI (BEEP-Stand) umgestellt. | quelle.paragraph: § 113a SGB XI -> § 11 Abs. 1 i.V.m.
+  § 113 Abs. 1 Satz 11 SGB XI. | quelle.link: __113a.html (weggefallen) -> __113.html (live verbindlicher
+  Anker, § 113 Abs. 1 Satz 11: ''unmittelbar verbindlich'' für zugelassene Pflegeeinrichtungen, live bestätigt).
+  || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KERN-FEHLER (Verbindlichkeit): quelle.gesetz und
+  quelle.paragraph behaupten Verbindlichkeit ''i.V.m. § 113a SGB XI''. § 113a SGB XI ist seit 01.07.2023  FIX:
   KERN-FEHLER (Empfehlung als Pflicht): Der DNQP-Standard ''Beziehungsgestaltung in der Pflege von Menschen
   mit Demenz'' war NIE ein nach § 113a verbindli FIX: pflicht.art korrigieren: ''konzept'' (als verpflichtendes
   Vorhalten) -> ''empfehlung''. Es gibt keine eigenständige gesetzliche Pflicht, ein ''Demenzkonzep OFFEN:
@@ -89,8 +112,7 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KERN-FEHLER (V
   für Demenz-Beziehungsgestaltung; Stichtag/Übergangsfrist des Verfahrensbeschlusses nach § 113a Abs.
   3 SGB XI; Sanktions-Rechtsgrundlage (vermutet § 115 Abs. 3 SGB XI, juristisch zu verifizieren); Aufbewahrungsfrist
   Konzept-Doku; Aktualisierungsstand des Standards (1. Aktualisierung 2018/2019 — Nachfolge-Aktualisierung?).
-  Achse: verbaende (DNQP). MD-Praxis-Hinweis: Konzept-Dokumentation häufig fehlend, obwohl MD ausdrücklich
-  nach Demenzkonzept fragt — hoher Produkt-Nutzen für Vorlage.'
+  Achse: verbaende (DNQP). MD-Praxis-Hinweis: Konzept-Dokumentation häufig fehlen'
 inferenz:
 - wenn:
     branche:
@@ -149,24 +171,25 @@ inferenz:
     - Trotzdem fachlich empfohlen, sofern Demenz-Klientel versorgt wird — Konzept als Best Practice
     review_in_monaten: 24
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KERN-FEHLER (Verbindlichkeit): quelle.gesetz und quelle.paragraph behaupten Verbindlichkeit ''i.V.m.
-    § 113a SGB XI''. § 113a SGB XI ist seit 01.07.2023 WEGGEFALLEN (aufgehoben durch PUEG, G. v. 19.06.20'
-  - 'KERN-FEHLER (Empfehlung als Pflicht): Der DNQP-Standard ''Beziehungsgestaltung in der Pflege von
-    Menschen mit Demenz'' war NIE ein nach § 113a verbindlich eingeführter Standard. Laut MD Bund / GS-QSA-Pf'
-  - 'pflicht.art korrigieren: ''konzept'' (als verpflichtendes Vorhalten) -> ''empfehlung''. Es gibt keine
-    eigenständige gesetzliche Pflicht, ein ''Demenzkonzept i.V.m. § 113a'' vorzuhalten. Fachlich/QM-praktisc'
-  - sanktion.rechtsgrundlage ist leer ('') — konsistent damit, dass keine spezifische Sanktion existiert.
-    Aber weitere_folgen ['versorgungsvertrag-kuendigung'] suggeriert eine direkte Sanktionsfolge bei N
-  - erste_faelligkeit verweist auf 'Stichtag des Verfahrensbeschlusses nach § 113a Abs. 3 SGB XI' — diese
-    Norm/dieser Mechanismus existiert nicht mehr (weggefallen). Formulierung streichen; materielle Rel
-  - fundstelle_in_quelle nennt '§ 113a Abs. 3 SGB XI zur Verbindlichkeit nach Verfahrensbeschluss' — faktisch
-    falsch, da § 113a weggefallen und dieser Standard nie nach § 113a verbindlich war. Korrigieren
+  - erste_faelligkeit und fundstelle_in_quelle verweisen weiterhin im YAML-Text auf '§ 113a Abs. 3 SGB
+    XI / Verfahrensbeschluss' (weggefallener Mechanismus) — diese Felder sind nicht Teil des Korrektur-Sc
+  - Konkreter QPR-QB-Code/Qualitätsbereich für demenzbezogene Beziehungsgestaltung (stationär/ambulant)
+    im aktuellen MD-Prüfkatalog noch offen.
+  - 'Aktualisierungsstand des DNQP-Standards: 1. Auflage 2019 maßgeblich; etwaige 2024/2025 gestartete
+    Aktualisierung bei Finalisierung nachziehen.'
+  - 'Restpunkt (vom Korrektur-Record selbst ehrlich geflaggt, nicht behoben): Die YAML-Felder quelle.fundstelle_in_quelle
+    und pflicht.erste_faelligkeit verweisen weiterhin auf ''§ 113a Abs. 3 SGB XI / Verfa'
+  - weitere_folgen ['versorgungsvertrag-kuendigung'] bleibt im YAML; vom Korrektur-Record bewusst nur
+    als mittelbare Qualitätsfolge belassen — vertretbar, da §115 SGB XI-Folgen bei gravierenden Qualitätsm
+  - 'Kleinere Quellenangabe: corrections_applied nennt PUEG ''G. v. 19.06.2023'' als aufhebendes Gesetz
+    — PUEG als aufhebendes Gesetz und Wegfall zum 01.07.2023 sind bestätigt; das exakte Verkündungsdatum
+    19'

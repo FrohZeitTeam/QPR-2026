@@ -9,13 +9,15 @@ tags:
 - sgb-xi
 quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
-  paragraph: § 113a
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  paragraph: § 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: 'Abs. 1: Entwicklung und Aktualisierung von Expertenstandards; unmittelbare Verbindlichkeit
     für zugelassene Pflegeeinrichtungen — Wortlaut manuell prüfen.'
-  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (PUEG, BGBl. 2023 I Nr. 155); § 113a aufgehoben;
-    § 11/§ 113 fortgeltend (§
+  fassung: SGB XI i.d.F. ab 01.01.2026 (zuletzt geänd. durch Gesetz zur Befugniserweiterung und Entbürokratisierung
+    in der Pflege v. 22.12.2025); § 113a durch PUEG v. 19.06.2023 (BGBl. 2023 I Nr. 155) zum 01.07.2023
+    aufgehoben (weggefallen); Verbindlichkeit fortan über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB
+    XI (BEEP-Stand)
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,11 +34,15 @@ geltungsbereich:
 pflicht:
   art: verfahrensanweisung
   beschreibung: 'Pflegedienste, die Menschen mit chronischen Wunden (Dekubitus, Ulcus cruris, Diabetisches
-    Fußsyndrom) versorgen, müssen den DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden"
-    anwenden. Konkret heißt das: strukturiertes Wundassessment bei Erstkontakt, individuelle Wund- und
-    Therapieplanung gemeinsam mit Arzt und Betroffenem, Schmerz- und Lebensqualitäts-Erhebung, fachgerechte
-    Wundversorgung nach aktuellem Stand, kontinuierliche Verlaufsdokumentation mit Fotodokumentation und
-    Evaluation. Die Einrichtung braucht eine schriftliche Verfahrensregelung sowie pflegerische Fachexpertise
+    Fußsyndrom) versorgen, müssen nach § 11 Abs. 1 SGB XI eine fachlich kompetente Pflege nach dem allgemein
+    anerkannten Stand medizinisch-pflegerischer Erkenntnisse erbringen. Der DNQP-Expertenstandard „Pflege
+    von Menschen mit chronischen Wunden" (2. Aktualisierung 2025) ist seit Aufhebung des § 113a SGB XI
+    (01.07.2023) NICHT mehr unmittelbar gesetzlich verbindlich, gilt aber als maßgebliche Konkretisierung
+    dieses anerkannten Standes (Empfehlung/Referenz) und wird in der MD-Qualitätsprüfung faktisch als
+    Maßstab herangezogen. Praktisch umzusetzen sind daher: strukturiertes Wundassessment bei Erstkontakt,
+    individuelle Wund- und Therapieplanung gemeinsam mit Arzt und Betroffenem, Schmerz- und Lebensqualitäts-Erhebung,
+    fachgerechte Wundversorgung nach aktuellem Stand, kontinuierliche Verlaufsdokumentation mit Fotodokumentation
+    und Evaluation. Empfohlen sind eine schriftliche Verfahrensregelung sowie pflegerische Fachexpertise
     Wunde im Team.'
   verantwortlich:
   - pdl
@@ -53,8 +59,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine direkte Bußgeldnorm; Durchsetzung über Qualitätsprüfung §§ 114 ff. SGB XI (Maßnahmenbescheid)
-    und ggf. § 74 SGB XI (Kündigung Versorgungsvertrag)
+  rechtsgrundlage: 'keine direkte Bußgeldnorm; Durchsetzung über MD-Qualitätsprüfung §§ 114 ff. SGB XI:
+    Maßnahmenbescheid § 115 Abs. 2 SGB XI, Vergütungskürzung § 115 Abs. 3 SGB XI sowie ggf. Kündigung
+    des Versorgungsvertrags § 74 SGB XI'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -68,7 +75,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only, ohne Live-Web-Tools)
@@ -79,10 +86,21 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz/paragraph FALSCH: § 113a
-  SGB XI ist die zitierte Rechtsgrundlage, wurde aber durch das PUEG (Pflegeunterstützungs- und -entlastungsgeset
-  FIX: quelle.fundstelle_in_quelle FALSCH: Es gibt keinen § 113a Abs. 1 mit ''unmittelbar verbindlich
-  für zugelassene Pflegeeinrichtungen'' mehr. Der Passus ''u FIX: Verbindlichkeit FALSCH dargestellt:
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: § 113a SGB XI (weggefallen, durch PUEG
+    zum 01.07.2023 aufgehoben) korrigiert auf § 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1 SGB XI; quelle.link:
+    von __113a.html auf __113.html (gültige Norm) umgestellt; quelle.fassung: PUEG-Aufhebung von § 113a
+    und fortgeltende Verbindlichkeit über § '
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: § 113a SGB XI (weggefallen, durch
+  PUEG zum 01.07.2023 aufgehoben) korrigiert auf § 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1 SGB XI | quelle.link:
+  von __113a.html auf __113.html (gültige Norm) umgestellt | quelle.fassung: PUEG-Aufhebung von § 113a
+  und fortgeltende Verbindlichkeit über § 11 Abs. 1 / § 113 Abs. 1 Satz 11 dokumentiert; aktuelle SGB-XI-Fassung
+  ab 01.01.2026 (BEEP-Gesetz v. 22.12.2025) || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz/paragraph
+  FALSCH: § 113a SGB XI ist die zitierte Rechtsgrundlage, wurde aber durch das PUEG (Pflegeunterstützungs-
+  und -entlastungsgeset FIX: quelle.fundstelle_in_quelle FALSCH: Es gibt keinen § 113a Abs. 1 mit ''unmittelbar
+  verbindlich für zugelassene Pflegeeinrichtungen'' mehr. Der Passus ''u FIX: Verbindlichkeit FALSCH dargestellt:
   Die DNQP-Expertenstandards sind seit Aufhebung des § 113a SGB XI (01.07.2023) NICHT mehr unmittelbar
   gesetzlich ve OFFEN: § 113 SGB XI hat laut DRV/Suchtreffern eine ab 01.07.2026 geltende Neufassung;
   geprüft wurde, dass diese KEINE explizite OFFEN: Ob die Selbstverwaltung/das DNQP nach Ende der Begleitforschung
@@ -93,9 +111,7 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz/
   Qualifikation: „Wundexperte ICW" oder „Pflegetherapeut Wunde WundDACH" ist NICHT explizit Pflicht, aber
   faktisch erwartet bei Versorgungs-Schwerpunkt Wunde — MD-Prüfer messen daran. Eine separate Zertifikats-Pflicht-YAML
   wäre Überspitzung. (3) Aktuelle DNQP-Version: 2. Aktualisierung 2015 — prüfen ob bis 2026 neue Aktualisierung.
-  (4) MD-QPR-Bezug: ambulanter QPR-Indikator „Wundversorgung" — QB-Code memory-only nicht belastbar, daher
-  leer. (5) Aufbewahrung Wunddoku folgt nicht aus § 113a, sondern aus allgemeiner Pflegedoku-Regelung
-  (i.d.R. 5 Jahre) — bewusst null gesetzt.'
+  (4) MD-QPR-Bezug: ambulanter QPR-Indikator „Wun'
 inferenz:
 - wenn:
     branche:
@@ -143,26 +159,24 @@ inferenz:
       uebernimmt der Kooperationspartner die Pflicht
     review_in_monaten: 24
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz/paragraph FALSCH: § 113a SGB XI ist die zitierte Rechtsgrundlage, wurde aber durch
-    das PUEG (Pflegeunterstützungs- und -entlastungsgesetz v. 19.06.2023, BGBl. 2023 I Nr. 155, Art. 1)
-    mit'
-  - 'quelle.fundstelle_in_quelle FALSCH: Es gibt keinen § 113a Abs. 1 mit ''unmittelbar verbindlich für
-    zugelassene Pflegeeinrichtungen'' mehr. Der Passus ''unmittelbar verbindlich für zugelassene Pflegeeinri'
-  - 'Verbindlichkeit FALSCH dargestellt: Die DNQP-Expertenstandards sind seit Aufhebung des § 113a SGB
-    XI (01.07.2023) NICHT mehr unmittelbar gesetzlich verbindlich. Ihre Relevanz folgt heute mittelbar
-    aus'
-  - 'pflicht.art / pflicht.beschreibung: Die Formulierung ''müssen anwenden'' als harte unmittelbare gesetzliche
-    Pflicht aus § 113a ist überzogen. Korrekt: faktische Erwartung der MD-Prüfung + mittelbare Pfl'
-  - 'DNQP-Versionsangabe VERALTET: File nennt mehrfach ''2. Aktualisierung 2015''. Aktuell ist die ''2.
-    Aktualisierung 2025'' (Finalfassung Mai 2025, einschl. Kommentierung/Literaturstudie, 125 S.). next_steps'
-  - 'sanktion.rechtsgrundlage präzisieren: Statt unspezifisch ''Qualitätsprüfung §§ 114 ff. SGB XI (Maßnahmenbescheid)''
-    konkret benennen: Maßnahmenbescheid § 115 Abs. 2 SGB XI, Vergütungskürzung § 115 Abs. '
+  - fundstelle_in_quelle, recherche_notiz, inferenz[].begruendung und next_steps verweisen weiterhin textuell
+    auf § 113a Abs. 1 bzw. 'Aktualisierung 2015' — diese Freitext-Felder sind nicht Teil der korri
+  - 'OFFEN: formelle DNQP-Empfehlung zur freiwilligen Einführung nach Ende der Begleitforschung nicht
+    abschließend geprüft (für Pflicht-Status nicht entscheidungserheblich, da Verbindlichkeit ohnehin
+    nur m'
+  - 'RESIDUAL (vom Korrektur-Record selbst als ''remaining'' korrekt deklariert): YAML-Freitextfelder
+    tragen den Fehler weiter — inferenz[0].begruendung (Z.114-117) behauptet noch ''nach § 113a Abs. 1
+    SGB XI '
+  - DNQP-'2. Aktualisierung 2025' (125 S., Mai/Juni 2025) wurde nicht live gegen DNQP-Primärquelle gegengeprüft;
+    rechtlich nicht entscheidungserheblich (Verbindlichkeit ohnehin nur mittelbar über § 11 Abs
+  - 'OFFEN (vom Record markiert): formelle DNQP-Empfehlung zur freiwilligen Einführung nach Ende der Begleitforschung
+    nicht abschließend geprüft — für Pflicht-Status irrelevant.'

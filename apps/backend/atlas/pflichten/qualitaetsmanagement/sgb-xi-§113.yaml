@@ -11,10 +11,12 @@ quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
   paragraph: § 113
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
-  abgerufen: 2026-05-30
-  fundstelle_in_quelle: § 113 Abs. 1 SGB XI sowie Maßstäbe und Grundsätze (MuG) nach § 113 Abs. 1 Satz 1, beschlossen vom
-    Qualitätsausschuss Pflege nach § 113b SGB XI; Versorgungsvertrags-Voraussetzung zusätzlich § 72 Abs. 3 Satz 1 Nr. 3 SGB
-    XI
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: § 113 Abs. 1 SGB XI sowie Maßstäbe und Grundsätze (MuG) nach § 113 Abs. 1 Satz
+    1, beschlossen vom Qualitätsausschuss Pflege nach § 113b SGB XI; Versorgungsvertrags-Voraussetzung
+    zusätzlich § 72 Abs. 3 Satz 1 Nr. 3 SGB XI
+  fassung: SGB XI in der ab 2026-01-01 geltenden Fassung (gesetze-im-internet.de); MuG-ambulant zuletzt
+    geändert 24.10.2023, in Kra
 geltungsbereich:
   rechtsform:
   - alle
@@ -25,19 +27,20 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: konzept
-  beschreibung: 'Jeder nach § 72 SGB XI zugelassene ambulante Pflegedienst muss ein einrichtungsinternes Qualitätsmanagement-System
-    einführen, anwenden und kontinuierlich weiterentwickeln. Das umfasst mindestens: schriftliches QM-Handbuch mit Aufbau-
-    und Ablauforganisation, Verfahrensanweisungen für die Kernprozesse (Pflegeprozess, Personal, Hygiene, Beschwerden), regelmäßige
-    interne Audits/Bewertungen sowie eine systematische Beschwerde- und Fehlermeldekultur. Eine externe Zertifizierung (z.B.
-    ISO 9001) ist NICHT vorgeschrieben — Pflicht ist die Existenz und Wirksamkeit des Systems, nicht ein Zertifikat. Inhalte
+  beschreibung: 'Jeder nach § 72 SGB XI zugelassene ambulante Pflegedienst muss ein einrichtungsinternes
+    Qualitätsmanagement-System einführen, anwenden und kontinuierlich weiterentwickeln. Das umfasst mindestens:
+    schriftliches QM-Handbuch mit Aufbau- und Ablauforganisation, Verfahrensanweisungen für die Kernprozesse
+    (Pflegeprozess, Personal, Hygiene, Beschwerden), regelmäßige interne Audits/Bewertungen sowie eine
+    systematische Beschwerde- und Fehlermeldekultur. Eine externe Zertifizierung (z.B. ISO 9001) ist NICHT
+    vorgeschrieben — Pflicht ist die Existenz und Wirksamkeit des Systems, nicht ein Zertifikat. Inhalte
     und Mindestanforderungen sind in den Maßstäben und Grundsätzen (MuG) nach § 113 SGB XI konkretisiert.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: kontinuierlich
-  erste_faelligkeit: vor Abschluss des Versorgungsvertrags nach § 72 SGB XI (QM-Einführung ist Zulassungsvoraussetzung); Weiterentwicklung
-    danach laufend
+  erste_faelligkeit: vor Abschluss des Versorgungsvertrags nach § 72 SGB XI (QM-Einführung ist Zulassungsvoraussetzung);
+    Weiterentwicklung danach laufend
   nachweis:
     typ: qm-handbuch-und-bewertungsprotokolle
     format: digital-signiert
@@ -46,9 +49,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags durch die Landesverbände der Pflegekassen bei nicht nur
-    vorübergehender Nichteinhaltung der Voraussetzungen des § 72); zusätzlich Auswirkung auf die Qualitätsdarstellung nach
-    § 115 Abs. 1a SGB XI
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags durch die Landesverbände der Pflegekassen
+    bei nicht nur vorübergehender Nichteinhaltung der Voraussetzungen des § 72); zusätzlich Auswirkung
+    auf die Qualitätsdarstellung nach § 115 Abs. 1a SGB XI
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -61,22 +64,36 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: 2026-05-30
   aenderung: initial erfasst durch KI-Recherche (Claude Opus 4.7, memory-only)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools, alle Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review.
-  Abgrenzung zur MD-QPR ist wichtig: § 113 ist die materielle QM-Pflicht (Adressat = Pflegedienst), §§ 114 ff. ist die externe
-  Prüfung dieser Pflicht durch den MD — beides separate Pflichten im Atlas. md_qpr_aspekt.betrifft bewusst leer gelassen —
-  wahrscheinlich QB6 ‚Organisation und Qualitätsmanagement'' im aktuellen Aspektkatalog ambulant, exakte Sub-Codes (z.B. qb6.1,
-  qb6.2) müssen gegen die geltende QPR-ambulant verifiziert werden, bevor Atlas-Reife auf review gesetzt wird. Pruefteil 2
-  (einrichtungsbezogene Aspekte) ist plausibel, aber ebenfalls vor Freigabe gegen aktuelle QPR prüfen. Aufbewahrung_jahre
-  bewusst null — SGB XI / MuG geben keine generelle Frist für QM-Aufzeichnungen vor (Pflegedokumentation ist separat zu regeln).
-  Verbreiteter Irrtum ‚ISO 9001 ist Pflicht'' aktiv verworfen, siehe Notebook. Sanktionsweg ist nicht OWi, sondern Vertragskündigung
-  nach § 74 — daher ordnungswidrigkeit:false und geldbusse_bis_eur:null; trotzdem wirtschaftlich existenzbedrohend für den
-  Pflegedienst.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Bestätigt: amtliche Überschrift § 113
+  = ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität'' (im YAML nicht
+  explizit, aber FIX: Präzisierung Verbindlichkeits-Anker: Die unmittelbare Verbindlichkeit der MuG steht
+  in § 113 Abs. 1 SATZ 11 (''Sie sind für alle Pflegekassen und deren FIX: Bestätigt: Die eigentliche
+  QM-Pflicht des Pflegedienstes ergibt sich dogmatisch aus § 72 Abs. 3 Satz 1 NR. 3 SGB XI (''sich verpflichten,
+  nach Maßgabe  OFFEN: QPR-ambulant Aspekt-/Sub-Codes (vermutl. QB6 ''Organisation und Qualitätsmanagement'',
+  Sub-Codes qb6.x) und Zuordnung md_q OFFEN: Genaues Datum/Bundesanzeiger-Fundstelle der aktuell geltenden
+  MuG-ambulant (24.10.2023 / iK 01.02.2024) abschließend geg || Recherche ohne Live-Web-Tools, alle Quellen-Links
+  und §-Nummern manuell verifizieren vor Atlas-Reife review. Abgrenzung zur MD-QPR ist wichtig: § 113
+  ist die materielle QM-Pflicht (Adressat = Pflegedienst), §§ 114 ff. ist die externe Prüfung dieser Pflicht
+  durch den MD — beides separate Pflichten im Atlas. md_qpr_aspekt.betrifft bewusst leer gelassen — wahrscheinlich
+  QB6 ‚Organisation und Qualitätsmanagement'' im aktuellen Aspektkatalog ambulant, exakte Sub-Codes (z.B.
+  qb6.1, qb6.2) müssen gegen die geltende QPR-ambulant verifiziert werden, bevor Atlas-Reife auf review
+  gesetzt wird. Pruefteil 2 (einrichtungsbezogene Aspekte) ist plausibel, aber ebenfalls vor Freigabe
+  gegen aktuelle QPR prüfen. Aufbewahrung_jahre bewusst null — SGB XI / MuG geben keine generelle Frist
+  für QM-Aufzeichnungen vor (Pflegedokumentation ist separat zu regeln). Verbreiteter Irrtum ‚ISO 9001
+  ist Pflicht'' aktiv verworfen, siehe Notebook. Sanktionsweg ist nicht OWi, sondern Vertragskündigung
+  nach § 74 — daher ordnungswidrigkeit:false und geldbusse_bis_eur:null; trotzdem wirtschaftlich existenzbedrohend
+  für den Pflegedienst.'
 inferenz:
 - wenn:
     branche:
@@ -89,9 +106,10 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständig ohne Beschäftigte und noch keine Versorgungsvertrags-Zulassung nach § 72 SGB XI: ein
-      vollständiges QM-System ist erst Pflicht ab Aufnahme der Tätigkeit als zugelassener Pflegedienst. Konzept sollte vor
-      Versorgungsvertragsabschluss vorbereitet werden, aber laufende Anwendung ist erst nach Zulassung relevant.'
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte und noch keine Versorgungsvertrags-Zulassung nach
+      § 72 SGB XI: ein vollständiges QM-System ist erst Pflicht ab Aufnahme der Tätigkeit als zugelassener
+      Pflegedienst. Konzept sollte vor Versorgungsvertragsabschluss vorbereitet werden, aber laufende
+      Anwendung ist erst nach Zulassung relevant.'
     next_steps:
     - QM-Handbuch-Entwurf parallel zur Versorgungsvertrags-Vorbereitung anlegen
     - Bei tatsächlicher Aufnahme der ambulanten SGB-XI-Tätigkeit Status auf erforderlich heben
@@ -107,9 +125,10 @@ inferenz:
     org.bestehende_rollen.pdl: true
   dann:
     status_vorschlag: vermutlich-erforderlich
-    begruendung: Ambulanter SGB-XI-Pflegedienst mit benannter PDL und QMB hat die personellen Voraussetzungen für ein funktionierendes
-      QM-System nach § 113 SGB XI typischerweise bereits umgesetzt; zu prüfen bleibt die inhaltliche Vollständigkeit (QM-Handbuch,
-      Verfahrensanweisungen, interne Audits, Beschwerdemanagement) und die kontinuierliche Weiterentwicklung gemäß MuG.
+    begruendung: Ambulanter SGB-XI-Pflegedienst mit benannter PDL und QMB hat die personellen Voraussetzungen
+      für ein funktionierendes QM-System nach § 113 SGB XI typischerweise bereits umgesetzt; zu prüfen
+      bleibt die inhaltliche Vollständigkeit (QM-Handbuch, Verfahrensanweisungen, interne Audits, Beschwerdemanagement)
+      und die kontinuierliche Weiterentwicklung gemäß MuG.
     next_steps:
     - QM-Handbuch auf Vollständigkeit prüfen (Aufbau-/Ablauforganisation, Kernprozesse)
     - Letzte interne Bewertung/Audit dokumentieren
@@ -124,12 +143,36 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: Jeder nach § 72 SGB XI zugelassene ambulante Pflegedienst mit SGB-XI-Abrechnung muss zwingend ein einrichtungsinternes
-      QM-System einführen, anwenden und weiterentwickeln (§ 113 SGB XI i.V.m. den MuG). Fehlendes QM ist Kündigungsgrund des
-      Versorgungsvertrags nach § 74 SGB XI — wirtschaftlich existenzbedrohend.
+    begruendung: Jeder nach § 72 SGB XI zugelassene ambulante Pflegedienst mit SGB-XI-Abrechnung muss
+      zwingend ein einrichtungsinternes QM-System einführen, anwenden und weiterentwickeln (§ 113 SGB
+      XI i.V.m. den MuG). Fehlendes QM ist Kündigungsgrund des Versorgungsvertrags nach § 74 SGB XI —
+      wirtschaftlich existenzbedrohend.
     next_steps:
     - QM-Handbuch erstellen (Aufbau-/Ablauforganisation, Verfahrensanweisungen Kernprozesse)
     - Beschwerde- und Fehlermeldesystem implementieren
     - Erste interne Bewertung/Audit-Zyklus planen
     - QM-Beauftragte:n benennen, falls noch nicht vorhanden
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'Bestätigt: amtliche Überschrift § 113 = ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung
+    der Pflegequalität'' (im YAML nicht explizit, aber inhaltlich korrekt referenziert).'
+  - 'Präzisierung Verbindlichkeits-Anker: Die unmittelbare Verbindlichkeit der MuG steht in § 113 Abs.
+    1 SATZ 11 (''Sie sind für alle Pflegekassen und deren Verbände sowie für die zugelassenen Pflegeeinrich'
+  - 'Bestätigt: Die eigentliche QM-Pflicht des Pflegedienstes ergibt sich dogmatisch aus § 72 Abs. 3 Satz
+    1 NR. 3 SGB XI (''sich verpflichten, nach Maßgabe der Vereinbarungen nach § 113 einrichtungsintern
+    e'
+  - 'Bestätigt: § 74 SGB XI ist die korrekte Kündigungsnorm; Voraussetzung = nicht nur vorübergehende
+    Nichterfüllung der Voraussetzungen des § 72 Abs. 3 Satz 1. Sanktions-Rechtsgrundlage im YAML korrekt.'
+  - 'Bestätigt: ISO-9001-Zertifizierung ist NICHT vorgeschrieben — Pflicht ist Existenz/Wirksamkeit des
+    Systems, nicht ein Zertifikat. Korrekt im YAML verworfen.'
+  - 'Bestätigt: MuG-ambulant Fassung zuletzt geändert 24.10.2023, in Kraft 01.02.2024 — als quelle_fassung
+    der MuG ergänzt; im YAML fehlt das konkrete MuG-Datum (recherche-würdig, aber Pflicht selbst unver'

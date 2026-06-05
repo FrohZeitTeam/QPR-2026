@@ -9,15 +9,17 @@ tags:
 - pflegedokumentation
 - sgb-xi
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Sturzprophylaxe in der Pflege
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  gesetz: Sozialgesetzbuch XI (SGB XI) — § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; inhaltlich konkretisiert
+    durch DNQP-Expertenstandard Sturzprophylaxe in der Pflege (2. Aktualisierung 2022)
+  paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__11.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: '§ 113a Abs. 1 SGB XI: unmittelbare Verbindlichkeit der Expertenstandards für
     zugelassene Pflegeeinrichtungen; inhaltlich konkretisiert durch DNQP-Expertenstandard Sturzprophylaxe
     in der Pflege (2. Aktualisierung 2022)'
-  fassung: SGB XI in der Fassung gültig 2026-06-03. § 113a SGB XI weggefallen durch PUEG (Pflegeunterstützungs-
-    und -entlastungsges
+  fassung: SGB XI in der Fassung gültig 2026-06-06; § 113a SGB XI weggefallen durch PUEG (Pflegeunterstützungs-
+    und -entlastungsgesetz, Art. 1 G. v. 19.06.2023, BGBl. 2023 I Nr. 155) mit Wirkung zum 01.07.2023
+    — Verbindlichkeit nunmehr über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,14 +35,18 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard Sturzprophylaxe systematisch umsetzen:
-    (1) bei jedem Pflegebedürftigen zu Beginn des pflegerischen Auftrags und anlassbezogen bei Veränderungen
-    eine Sturzrisikoeinschätzung durchführen und dokumentieren, (2) bei erkanntem Risiko individuelle
-    Maßnahmen planen und durchführen (Information/Beratung, Umgebungsanpassung, Bewegungsförderung, Hilfsmittel),
-    (3) jedes Sturzereignis lückenlos in einem Sturzprotokoll dokumentieren (Hergang, Verletzungen, Maßnahmen,
-    Re-Assessment) und (4) Wirksamkeit der Maßnahmen evaluieren. Eine schriftliche Verfahrensanweisung
-    im QM-Handbuch ist Voraussetzung. Bei MD-Qualitätsprüfung wird Umsetzung anhand der Pflegedokumentation
-    geprüft.'
+  beschreibung: 'Der Pflegedienst hat die Pflege nach dem allgemein anerkannten Stand medizinisch-pflegerischer
+    Erkenntnisse zu erbringen (§ 11 Abs. 1 SGB XI); der DNQP-Expertenstandard Sturzprophylaxe in der Pflege
+    (2. Aktualisierung 2022) gilt insoweit als anerkannter Stand der pflegerischen Erkenntnisse und ist
+    über § 113 Abs. 1 Satz 11 SGB XI (BEEP / Maßstäbe und Grundsätze) Bezugsrahmen — die frühere unmittelbare
+    Verbindlichkeit nach § 113a SGB XI ist mit Aufhebung dieser Norm durch das PUEG (Art. 1 G. v. 19.06.2023,
+    BGBl. 2023 I Nr. 155) zum 01.07.2023 entfallen. Praktisch ist umzusetzen: (1) bei jedem Pflegebedürftigen
+    zu Beginn des pflegerischen Auftrags und anlassbezogen bei Veränderungen eine Sturzrisikoeinschätzung
+    durchführen und dokumentieren, (2) bei erkanntem Risiko individuelle Maßnahmen planen und durchführen
+    (Information/Beratung, Umgebungsanpassung, Bewegungsförderung, Hilfsmittel), (3) jedes Sturzereignis
+    lückenlos in einem Sturzprotokoll dokumentieren (Hergang, Verletzungen, Maßnahmen, Re-Assessment)
+    und (4) Wirksamkeit der Maßnahmen evaluieren. Eine schriftliche Verfahrensanweisung im QM-Handbuch
+    ist Voraussetzung. Bei MD-Qualitätsprüfung wird die Umsetzung anhand der Pflegedokumentation geprüft.'
   verantwortlich:
   - pdl
   - qmb
@@ -74,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig
@@ -90,9 +96,20 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 113a SGB XI''
-  ist FALSCH — § 113a SGB XI ist weggefallen (aufgehoben durch PUEG, Art. 1 G. v. 19.06.2023, BGBl. 2023
-  I Nr. 155, mi FIX: quelle.link: von https://www.gesetze-im-internet.de/sgb_11/__113a.html auf https://www.gesetze-im-internet.de/sgb_11/__11.html
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: ''§ 113a SGB XI'' (weggefallen) → ''§
+    11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI'', live verifiziert: gesetze-im-internet.de/__113a.html
+    zeigt nur ''(weggefallen)''; quelle.link: __113a.html → __11.html; quelle.gesetz: primäres Gesetz
+    von § 113a auf § 11 Abs. 1 i.V.m. § 113 Abs. 1 S. 1'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (weggefallen)
+  → ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI'', live verifiziert: gesetze-im-internet.de/__113a.html
+  zeigt nur ''(weggefallen)'' | quelle.link: __113a.html → __11.html | quelle.gesetz: primäres Gesetz
+  von § 113a auf § 11 Abs. 1 i.V.m. § 113 Abs. 1 S. 11 umgestellt; DNQP-Edition (2. Akt. 2022) beibehalten/präzisiert
+  || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 113a SGB XI'' ist FALSCH —
+  § 113a SGB XI ist weggefallen (aufgehoben durch PUEG, Art. 1 G. v. 19.06.2023, BGBl. 2023 I Nr. 155,
+  mi FIX: quelle.link: von https://www.gesetze-im-internet.de/sgb_11/__113a.html auf https://www.gesetze-im-internet.de/sgb_11/__11.html
   ändern (113a-Seite enth FIX: fundstelle_in_quelle: Aussage ''§ 113a Abs. 1 SGB XI: unmittelbare Verbindlichkeit
   der Expertenstandards'' streichen — doppelt falsch: (1) Norm aufgehob OFFEN: aufbewahrung_jahre weiterhin
   null — kein direkter §-Beleg für Aufbewahrungsfrist von Sturzprotokoll/Risikoeinschätzung;  OFFEN: md_qpr_aspekt.betrifft
@@ -104,30 +121,26 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragra
   Haftung. Frequenz bewusst anlassbezogen statt jaehrlich — Expertenstandard fordert Assessment "zu Beginn
   und bei Veränderungen", kein fixes Intervall. Sturzprotokoll-Pflicht ergibt sich aus Stufe S5 (Evaluation)
   des Expertenstandards + allgemeiner Pflegedokumentationspflicht. Aufbewahrungsjahre null gelassen, da
-  kein direkter §-Beleg — übliche Praxis 10 Jahre über Pflegedokumentation/Haftungsfristen, vor Atlas-Reife
-  konkretisieren. md_qpr_aspekt.betrifft leer, weil konkreter qb-Code aus aktuellem QPR-Katalog manuell
-  zu verifizieren (Sturz ist Bestandteil der Qualitätsindikatorik nach QPR-Reform 2019/2023). Pruefteil
-  1a (Indikator) + 2 (Pflegefachgespräch/Doku) konservativ angenommen.'
+  kein direkter §-Beleg — übliche Praxis'
 alias_of: expertenstandard-sturzprophylaxe-dnqp
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 113a SGB XI'' ist FALSCH — § 113a SGB XI ist weggefallen (aufgehoben durch
-    PUEG, Art. 1 G. v. 19.06.2023, BGBl. 2023 I Nr. 155, mit Wirkung 01.07.2023). gesetze-im-internet
-    zeigt n'
-  - 'quelle.link: von https://www.gesetze-im-internet.de/sgb_11/__113a.html auf https://www.gesetze-im-internet.de/sgb_11/__11.html
-    ändern (113a-Seite enthält nur ''(weggefallen)'').'
-  - 'fundstelle_in_quelle: Aussage ''§ 113a Abs. 1 SGB XI: unmittelbare Verbindlichkeit der Expertenstandards''
-    streichen — doppelt falsch: (1) Norm aufgehoben, (2) die ehemalige direkte Verbindlichkeit setz'
-  - 'quelle.gesetz: ''...i.V.m. DNQP-Expertenstandard Sturzprophylaxe...(2. Aktualisierung 2022)'' beibehalten,
-    aber das primäre Gesetz von § 113a auf § 11 Abs. 1 SGB XI umstellen; DNQP-Edition präzisieren: '
-  - 'quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikation).'
-  - 'recherche_notiz: Kernaussage ''§ 113a SGB XI macht die DNQP-Expertenstandards unmittelbar verbindlich''
-    korrigieren — § 113a weggefallen seit 01.07.2023; Verbindlichkeit läuft jetzt über § 11 Abs. 1 SGB'
+  - 'fundstelle_in_quelle (kein Schema-Feld): Aussage ''§ 113a Abs. 1 SGB XI: unmittelbare Verbindlichkeit''
+    muss in der YAML gestrichen/umformuliert werden — über beschreibung_neu inhaltlich adressiert, exa'
+  - 'recherche_notiz (kein Schema-Feld): Kernaussage ''§ 113a macht DNQP unmittelbar verbindlich'' weiterhin
+    falsch im Text — Editor muss notiz an § 11/§ 113-Stand anpassen'
+  - 'OFFEN (nicht im Validierungs-Befund-Scope): aufbewahrung_jahre null — kein direkter §-Beleg, Praxis
+    10 J. über Pflegedoku/Haftung'
+  - 'OFFEN: md_qpr_aspekt.betrifft leer, pruefteil [1a,2] nur angenommen — exakter QPR-Indikator (Sturz
+    als Qualitätsindikator) zu verifizieren'
+  - 'alias_of: expertenstandard-sturzprophylaxe-dnqp — Dublette, id-Pflege ggf. konsolidieren'
+  - 'KEIN REFUTE-GRUND, aber Hinweis: Die korrigierte Norm-Kette ist live korrekt. § 113a SGB XI ist ''(weggefallen)''
+    (gesetze-im-internet __113a.html) — aufgehoben durch PUEG Art. 1, BGBl. 2023 I Nr. 155, '

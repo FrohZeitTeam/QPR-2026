@@ -11,8 +11,11 @@ quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
   paragraph: § 6 i.V.m. § 8 und § 9
   link: https://www.gesetze-im-internet.de/ifsg/__6.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: §6 Abs. 1 (Krankheitsverdacht/Erkrankung/Tod), §8 (meldepflichtige Person), §9 (Form/Frist/Adressat)
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: §6 Abs. 1 (Krankheitsverdacht/Erkrankung/Tod), §8 (meldepflichtige Person), §9
+    (Form/Frist/Adressat)
+  fassung: gesetze-im-internet.de, abgerufen 2026-06-06 (aktuelle konsolidierte Fassung); §6 Meldepflichten
+    für Krankheiten, §8 mel
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,19 +33,21 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: meldung
-  beschreibung: 'Bei Verdacht auf, Erkrankung an oder Tod durch eine der in §6 IfSG genannten Infektionskrankheiten (u.a.
-    Tuberkulose, Masern, Norovirus-Häufung, bedrohliche übertragbare Krankheiten) muss unverzüglich — spätestens innerhalb
-    von 24 Stunden nach erlangter Kenntnis — namentlich an das zuständige Gesundheitsamt gemeldet werden. Primär meldepflichtig
-    ist der feststellende Arzt; soweit die Pflegedienst-Leitung als meldepflichtige Person nach §8 IfSG einzuordnen ist (insbesondere
-    bei Einrichtungen i.S.d. §36 IfSG), trifft sie eine eigene subsidiäre Meldepflicht. Praxisrelevant für Pflegedienste:
-    jeder Verdachtsfall bei Klient:innen ist intern zu dokumentieren und der ärztliche Status der Meldung aktiv zu klären
+  beschreibung: 'Bei Verdacht auf, Erkrankung an oder Tod durch eine der in §6 IfSG genannten Infektionskrankheiten
+    (u.a. Tuberkulose, Masern, Norovirus-Häufung, bedrohliche übertragbare Krankheiten) muss unverzüglich
+    — spätestens innerhalb von 24 Stunden nach erlangter Kenntnis — namentlich an das zuständige Gesundheitsamt
+    gemeldet werden. Primär meldepflichtig ist der feststellende Arzt; soweit die Pflegedienst-Leitung
+    als meldepflichtige Person nach §8 IfSG einzuordnen ist (insbesondere bei Einrichtungen i.S.d. §36
+    IfSG), trifft sie eine eigene subsidiäre Meldepflicht. Praxisrelevant für Pflegedienste: jeder Verdachtsfall
+    bei Klient:innen ist intern zu dokumentieren und der ärztliche Status der Meldung aktiv zu klären
     — sich allein auf den Hausarzt zu verlassen entlastet nicht von eigener Mitwirkungspflicht.'
   verantwortlich:
   - pdl
   - inhaber
   - hygienebeauftragte
   frequenz: anlassbezogen
-  erste_faelligkeit: unverzüglich, spätestens 24 Stunden nach Kenntnis vom Verdachts-, Erkrankungs- oder Todesfall
+  erste_faelligkeit: unverzüglich, spätestens 24 Stunden nach Kenntnis vom Verdachts-, Erkrankungs- oder
+    Todesfall
   nachweis:
     typ: meldebogen-gesundheitsamt
     format: digital-signiert
@@ -64,17 +69,31 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — IfSG §6 Meldepflicht, Recherche ohne Live-Web-Tools
   bearbeiter: claude-opus-4.7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) Ist PDL ambulanter Dienste nach §8 Abs. 1 Nr. 7 IfSG eigenständig meldepflichtig, oder nur über §36-Einrichtungen?
-  (2) Höchstsumme §73 IfSG (vermutlich 25.000 €, unverifiziert). (3) MRSA/§23 IfSG separat erfassen. (4) Norovirus-Häufung
-  — Schwellenwert §6 Abs. 3 prüfen. (5) Aufbewahrungsdauer der intern dokumentierten Meldung im Pflegedienst nicht explizit
-  in §6/§8/§9 geregelt — Dokumentationspflicht ergibt sich indirekt aus QM (§113 SGB XI) und Hygieneplan §36 IfSG.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: recherche_notiz Offener Punkt (1) ist
+  FALSCH gelöst: Pflegekräfte/Heil-/Pflegeberufe fallen unter §8 Abs.1 Nr.5 (nicht Nr.7). Nr.7 betrifft
+  NUR die Le FIX: KANONISCHES FAKTUM 2: §6-Meldung ist primär Arzt-Meldung (§8 Abs.1 Nr.1). Pflegedienst
+  nur SUBSIDIÄR nach §8 Abs.2 (''nur, wenn ein Arzt nicht hinzugez FIX: §36-Bezug ist für AMBULANTE Pflegedienste
+  FALSCH: §36 IfSG erfasst ambulante Pflegedienste NICHT. §8 Abs.1 Nr.7 verweist auf §35 Abs.1 S.1 UND
+  §36 Abs OFFEN: §6 Abs.1 Nr.2 (infektiöse Gastroenteritis/Norovirus) Schwellen-/Tätigkeitsbedingungen
+  exakt gegen Volltext §6 Abs.1 Nr.2 OFFEN: Aufbewahrungsdauer der intern dokumentierten Verdachts-/Meldekenntnis:
+  ergibt sich NICHT aus §6/§8/§9 IfSG; Herleitung ü || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Ist PDL ambulanter Dienste
+  nach §8 Abs. 1 Nr. 7 IfSG eigenständig meldepflichtig, oder nur über §36-Einrichtungen? (2) Höchstsumme
+  §73 IfSG (vermutlich 25.000 €, unverifiziert). (3) MRSA/§23 IfSG separat erfassen. (4) Norovirus-Häufung
+  — Schwellenwert §6 Abs. 3 prüfen. (5) Aufbewahrungsdauer der intern dokumentierten Meldung im Pflegedienst
+  nicht explizit in §6/§8/§9 geregelt — Dokumentationspflicht ergibt sich indirekt aus QM (§113 SGB XI)
+  und Hygieneplan §36 IfSG.'
 inferenz:
 - wenn:
     branche:
@@ -88,10 +107,10 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Die IfSG-Meldepflicht nach §6 ist ereignisbasiert: sie greift erst bei Verdacht/Erkrankung/Tod durch eine
-      meldepflichtige Infektion. Für alle Pflege-Settings (ambulant, stationaer, Tages-/Kurzzeitpflege, Intensiv, Hospiz,
-      Pflege-WG) ist die Pflicht latent immer relevant — Prozess (Meldekette, Zuständigkeit, Doku) muss vorab eingerichtet
-      sein, scharf geschaltet wird sie aber nur anlassbezogen.'
+    begruendung: 'Die IfSG-Meldepflicht nach §6 ist ereignisbasiert: sie greift erst bei Verdacht/Erkrankung/Tod
+      durch eine meldepflichtige Infektion. Für alle Pflege-Settings (ambulant, stationaer, Tages-/Kurzzeitpflege,
+      Intensiv, Hospiz, Pflege-WG) ist die Pflicht latent immer relevant — Prozess (Meldekette, Zuständigkeit,
+      Doku) muss vorab eingerichtet sein, scharf geschaltet wird sie aber nur anlassbezogen.'
     next_steps:
     - Internen Meldeprozess (Wer informiert wen innerhalb 24h?) im Hygieneplan verankern
     - Hygienebeauftragte:r und PDL als Eskalations-Stelle benennen
@@ -109,9 +128,9 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Geltungsbereich der Pflicht-YAML schliesst betreutes-wohnen ohne Pflege-Leistung aus. Ohne Versorgung von
-      Klient:innen mit Pflege-/Krankenpflegeleistungen besteht keine eigenstaendige Meldepflicht der Einrichtungsleitung nach
-      §8 IfSG.
+    begruendung: Geltungsbereich der Pflicht-YAML schliesst betreutes-wohnen ohne Pflege-Leistung aus.
+      Ohne Versorgung von Klient:innen mit Pflege-/Krankenpflegeleistungen besteht keine eigenstaendige
+      Meldepflicht der Einrichtungsleitung nach §8 IfSG.
     review_in_monaten: 24
 - wenn:
     org.bestehende_rollen.hygienebeauftragte: false
@@ -126,11 +145,33 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Pflegedienst im Geltungsbereich hat noch keine:n Hygienebeauftragte:n benannt. Da die IfSG-Meldekette zwingend
-      eine verantwortliche Person braucht (Verantwortliche laut YAML: pdl, inhaber, hygienebeauftragte), muss der Meldeprozess
-      inkl. Zustaendigkeit jetzt etabliert werden — nicht erst beim ersten Infektionsfall.'
+    begruendung: 'Pflegedienst im Geltungsbereich hat noch keine:n Hygienebeauftragte:n benannt. Da die
+      IfSG-Meldekette zwingend eine verantwortliche Person braucht (Verantwortliche laut YAML: pdl, inhaber,
+      hygienebeauftragte), muss der Meldeprozess inkl. Zustaendigkeit jetzt etabliert werden — nicht erst
+      beim ersten Infektionsfall.'
     next_steps:
     - Hygienebeauftragte:n benennen oder PDL formal als Meldeverantwortliche:n bestellen
     - Schulung zu §6/§8/§9 IfSG durchfuehren
     - Kontakt zustaendiges Gesundheitsamt im Hygieneplan hinterlegen
     review_in_monaten: 3
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'recherche_notiz Offener Punkt (1) ist FALSCH gelöst: Pflegekräfte/Heil-/Pflegeberufe fallen unter
+    §8 Abs.1 Nr.5 (nicht Nr.7). Nr.7 betrifft NUR die Leiter von §35 Abs.1 S.1 / §36 Abs.1 Einrichtungen. '
+  - 'KANONISCHES FAKTUM 2: §6-Meldung ist primär Arzt-Meldung (§8 Abs.1 Nr.1). Pflegedienst nur SUBSIDIÄR
+    nach §8 Abs.2 (''nur, wenn ein Arzt nicht hinzugezogen wurde''). beschreibung formuliert die subsidiä'
+  - '§36-Bezug ist für AMBULANTE Pflegedienste FALSCH: §36 IfSG erfasst ambulante Pflegedienste NICHT.
+    §8 Abs.1 Nr.7 verweist auf §35 Abs.1 S.1 UND §36 Abs.1; für ambulante Dienste ist allenfalls §35 einsc'
+  - 'sanktion.geldbusse_bis_eur: null → 25000 setzen; rechtsgrundlage präzisieren auf §73 Abs.1a Nr.2
+    i.V.m. §73 Abs.2 IfSG (verifiziert).'
+  - quelle.abgerufen 2026-05-31 → 2026-06-06 aktualisieren (Live-Reverifikation).
+  - 'fundstelle_in_quelle: §8 als ''meldepflichtige Person'' korrekt, aber Subsidiaritätsregel §8 Abs.2
+    ergänzen; §9 Frist (unverzüglich, spätestens 24h, zuständiges Gesundheitsamt) ist korrekt verifiziert.'

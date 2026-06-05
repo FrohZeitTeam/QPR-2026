@@ -20,9 +20,9 @@ statistik:
     verwaltung: 27
     wohngemeinschaft: 1
   pro_atlas_reife:
-    entwurf: 27
-    review: 251
-    ueberarbeitung: 38
+    entwurf: 7
+    review: 300
+    ueberarbeitung: 9
   freigegeben: 0
   in_produkt: 0
   mit_vorlage: 1
@@ -176,14 +176,14 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: BtMVV 1998 i.d.g.F. (gesetze-im-internet.de, Stand 2026-06-03); BtMG 1981 i.d.g.F.
   - id: btmvv-§14-nachweisfuehrung-ambulant
-    paragraph: § 14
-    abgerufen: '2026-06-03'
-    fassung: BtMVV i.d.F. der Bekanntmachung vom 1998 mit späteren Änderungen (Stand abgerufen 2026-06-03 über gesetze-im-internet.de
+    paragraph: § 13 i.V.m. § 14
+    abgerufen: '2026-06-06'
+    fassung: BtMVV i.d.F. der Bekanntmachung vom 1998, zuletzt geänd.; Stand abgerufen 2026-06-06 über gesetze-im-internet.de
   - id: btmvv-§5c-sapv-notfallvorrat
-    paragraph: § 5c
-    abgerufen: '2026-06-03'
-    fassung: BtMVV i.d.F. der Bekanntmachung v. 19.12.1998, zuletzt geändert durch Art. ... (Notfallvorrat-Regelung §§ 5c/5d
-      eingefüh
+    paragraph: § 5d
+    abgerufen: '2026-06-06'
+    fassung: BtMVV i.d.F. der Bekanntmachung v. 19.12.1998 (BGBl. I S. 74, ber. S. 80), zuletzt geändert durch Art. 2 der
+      VO v. 22.06.2021 (BGBl. I S. 2298); §§ 5c/5d (Palliativ-Notfallvorrat) eingefügt durch das Dritte BtMÄndG-Gesetz
   Betäubungsmittel-Verschreibungsverordnung (BtMVV) i.V.m. Betäubungsmittelgesetz (BtMG):
   - id: btm-dokumentation-haeuslich
     paragraph: § 13 BtMVV (Verschreibung); § 12 BtMVV (Nachweispflicht analog); § 29, § 32 BtMG (Strafnormen/OWi)
@@ -245,12 +245,6 @@ quellen_index:
       abgerufen: '2026-06-03'
       fassung: 'Vom Qualitätsausschuss Pflege beschlossen am 17.02.2026; BMG-Nichtbeanstandung am 01.04.2026; PDF-Dateistand
         22.04.2026 '
-  Bundeszentralregistergesetz (BZRG) i.V.m. SGB XI § 75 Landesrahmenverträge:
-  - id: erweitertes-fuehrungszeugnis-§72a
-    paragraph: § 30a BZRG; § 75 SGB XI
-    abgerufen: '2026-06-03'
-    fassung: SGB XII § 75 i.d.F. seit BTHG-Umstellung (eFZ-Regelung in Kraft seit 1.1.2017); aktuell geltende Fassung 2026
-      abgerufen
   Bürgerliches Gesetzbuch (BGB):
   - id: bgb-§613a
     paragraph: § 613a Abs. 5 und Abs. 6
@@ -306,13 +300,15 @@ quellen_index:
     (Unterweisung)
   : - id: asr-a22-brandschutzhelfer-ausbildung
       paragraph: DGUV Information 205-023 Abschnitt 3 (Ausbildung) und Abschnitt 4 (Fortbildung)
-      abgerufen: '2026-05-30'
-      fassung: ''
+      abgerufen: '2026-06-06'
+      fassung: DGUV Information 205-023, Ausgabe/Stand November 2019 (Erstausgabe Februar 2014); ASR A2.2 Ausgabe Mai 2018
+        (zul. geänd.
   DGUV Information 207-006 „Hautschutz und Händehygiene in Pflegeberufen" i.V.m. TRGS 401 „Gefährdung durch Hautkontakt":
   - id: dguv-i-207-006-hautschutzplan
     paragraph: TRGS 401 Nr. 5 (Maßnahmen) i.V.m. GefStoffV § 8 / § 14
-    abgerufen: '2026-05-31'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: TRGS 401 Fassung vom 19.09.2024 (GMBl); GefStoffV i.d.F. 2010/aktuell; ChemG aktuell. DGUV Information 207-006
+      (Fehlzita
   DGUV Information 250-010 'Eignungsuntersuchungen in der betrieblichen Praxis':
   - id: dguv-i-250-010-eignungsuntersuchung-fahren
     paragraph: ''
@@ -366,8 +362,9 @@ quellen_index:
       209 SGB VII '
   - id: rolle-sicherheitsbeauftragte-dguv-v1-§20
     paragraph: § 20
-    abgerufen: '2026-06-03'
-    fassung: 'SGB VII § 22 in der ab 29.05.2026 geltenden Fassung (Reform vom Bundestag beschlossen 26.03.2026, in Kraft 29.05.2026); '
+    abgerufen: '2026-06-06'
+    fassung: '§ 22 Abs. 1 SGB VII in der ab 29.05.2026 geltenden Fassung (Reform vom Bundestag beschlossen 26.03.2026, BGBl.
+      I Nr. 140 vom 12.05.2026); DGUV Vorschrift 1 § 20 (Stand: konkretisiert § 22 SGB VII)'
   DGUV Vorschrift 1 — Grundsätze der Prävention:
   - id: dguv-v1-verbandmaterial-vorhalten
     paragraph: § 25 Abs. 2
@@ -384,12 +381,6 @@ quellen_index:
     paragraph: § 26
     abgerufen: '2026-06-03'
     fassung: DGUV Vorschrift 1 i.d.F. ab 01.10.2014 (gültige Fassung 2026); § 209 SGB VII in aktueller Fassung
-  DGUV Vorschrift 1 „Grundsätze der Prävention" (i.V.m. SGB VII § 22):
-  - id: dguv-v1-sicherheitsbeauftragter-bestellung
-    paragraph: § 20 DGUV V1 (i.V.m. § 22 SGB VII)
-    abgerufen: '2026-06-03'
-    fassung: § 22 SGB VII in der ab 29.05.2026 geltenden Fassung (geändert durch Art. 3 Gesetz zur Durchführung der VO (EU)
-      2024/2748
   DGUV Vorschrift 1 „Grundsätze der Prävention" i.V.m. Arbeitsschutzgesetz (ArbSchG):
   - id: dguv-v1-pflichtenuebertragung-schriftlich
     paragraph: § 13 DGUV V1 i.V.m. § 13 Abs. 2 ArbSchG
@@ -434,12 +425,15 @@ quellen_index:
       paragraph: DIGAB-Empfehlung Abschnitt Personal/Qualifikation; AKI-RL §§ 6, 9 (prüfungsbedürftig)
       abgerufen: '2026-06-03'
       fassung: 'Rahmenempfehlungen nach § 132l Abs. 1 SGB V: vom 03.04.2023 i.d.F. vom 13.04.2026 (50 Seiten; live über GKV-Spitzenverba'
-  DNQP-Expertenstandard "Beziehungsgestaltung in der Pflege von Menschen mit Demenz" i.V.m. § 113a SGB XI:
-  - id: expertenstandard-beziehungsgestaltung-demenz-dnqp
-    paragraph: § 113a SGB XI
-    abgerufen: '2026-06-03'
-    fassung: DNQP-Expertenstandard Beziehungsgestaltung Demenz, 1. Auflage 2019 (modellhafte Erprobung Jan–Jun 2018; Aktualisierung
-      s
+  ? DNQP-Expertenstandard "Beziehungsgestaltung in der Pflege von Menschen mit Demenz" (anerkannter Stand pflegerischer Erkenntnisse
+    / Empfehlung) i.V.m. § 11 Abs. 1 und § 113 Abs. 1 Satz 11 SGB XI (allgemeiner Verbindlichkeitsanker; § 113a SGB XI seit
+    01.07.2023 weggefallen)
+  : - id: expertenstandard-beziehungsgestaltung-demenz-dnqp
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI (DNQP-Standard = anerkannter Stand/Empfehlung; § 113a SGB
+        XI weggefallen)
+      abgerufen: '2026-06-06'
+      fassung: DNQP-Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz, 1. Auflage 2019 (modellhafte
+        Erprobung Jan–Jun 2018; Aktualisierung in Vorbereitung, Stand 06/2026 noch 1. Auflage maßgeblich)
   Datenschutz-Grundverordnung (DSGVO / EU 2016/679):
   - id: dsgvo-art-33
     paragraph: Art. 33
@@ -487,23 +481,26 @@ quellen_index:
     fassung: 'DSGVO: konsolidierte Fassung seit 24.05.2016 / Geltung ab 25.05.2018, unverändert für Art. 37 u. 83. BDSG: Bundesdatensc'
   Elftes Buch Sozialgesetzbuch (SGB XI):
   - id: pflege-wg-38a-anbieterverantwortungstrennung
-    paragraph: § 38a
-    abgerufen: '2026-06-03'
-    fassung: § 45f SGB XI in der Fassung des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege vom 22.12.2025
-      (B
+    paragraph: § 45f
+    abgerufen: '2026-06-06'
+    fassung: § 45f SGB XI in der Fassung des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege (BEEP)
+      vom 22.12.2025 (BGBl. 2025 I Nr. 371), in Kraft seit 01.01.2026; der frühere § 38a SGB XI wurde zu diesem Datum aufgehoben,
+      der Inhalt (Wohngruppenzuschlag) ist in § 45f SGB XI überführt
   Elftes Buch Sozialgesetzbuch (SGB XI) i. V. m. Maßstäben und Grundsätzen (MuG) nach § 113 SGB XI:
   - id: sgb-xi-§113-internes-qm-audit
     paragraph: § 113
     abgerufen: '2026-06-03'
     fassung: 'SGB XI § 113 in der bei Abruf geltenden Fassung. Maßgebliche MuG ambulant: Beschluss Qualitätsausschuss Pflege
       v. 28.04.'
-  ? Elftes Buch Sozialgesetzbuch (SGB XI) i.V.m. DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden" (2. Aktualisierung
-    2015)
+  ? Elftes Buch Sozialgesetzbuch (SGB XI) i.V.m. DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden" (1. Aktualisierung
+    September 2015; 2. Aktualisierung Juni 2025)
   : - id: expertenstandard-chronische-wunden-dnqp
-      paragraph: § 113a SGB XI
-      abgerufen: '2026-06-03'
-      fassung: 'SGB XI in der Fassung mit § 113a weggefallen seit 01.07.2023 (Aufhebung durch Art. 1 PUEG, G. v. 19.06.2023,
-        BGBl. 2023 '
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+      abgerufen: '2026-06-06'
+      fassung: 'DNQP-Expertenstandard chronische Wunden: 1. Aktualisierung September 2015, 2. Aktualisierung Juni 2025. Verbindlichkeit
+        über § 11 Abs. 1 SGB XI (allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse) i.V.m. § 113 Abs. 1 Satz
+        11 SGB XI (MuG unmittelbar verbindlich). § 113a SGB XI aufgehoben durch Art. 1 PUEG (G. v. 19.06.2023, BGBl. 2023
+        I Nr. 155) mit Wirkung zum 01.07.2023.'
   Elftes Buch Sozialgesetzbuch (SGB XI) i.V.m. landesrechtlichen Anerkennungs- und Förderverordnungen (AnFöVO):
   - id: entlastungsbetrag-45b-anbieteranerkennung
     paragraph: § 45a, § 45b, § 45c Abs. 7 SGB XI
@@ -586,7 +583,7 @@ quellen_index:
     2024) der Landesverbände der Pflegekassen in Hessen, das die fachlichen VF-Voraussetzungen ausbuchstabiert.'
   : - id: vf-verantwortliche-fachkraft-75-he
       paragraph: § 75 SGB XI (Landesrahmenvertrag)
-      abgerufen: '2026-06-03'
+      abgerufen: '2026-06-06'
       fassung: 'Versorgungsvertrag §72 SGB XI: Fassung gültig ab 01.09.2022. Zulassungs-Merkblatt: Stand September 2024.'
   Häusliche Krankenpflege-Richtlinie (HKP-RL) des G-BA:
   - id: mdqpr-haeusliche-krankenpflege-5a-persoenlicher-arzt-patienten-kon
@@ -652,32 +649,33 @@ quellen_index:
   Infektionsschutzgesetz (IfSG):
   - id: ifsg-belehrung-§43
     paragraph: § 43
-    abgerufen: '2026-05-31'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: IfSG i.d.F. der Bekanntmachung, abgerufen über gesetze-im-internet.de (Bundesfassung, gültig 2026-06-06)
   - id: ifsg-hygieneplan-§36
-    paragraph: § 36 Abs. 1
-    abgerufen: '2026-05-31'
-    fassung: ''
+    paragraph: § 35 Abs. 1 Satz 3
+    abgerufen: '2026-06-06'
+    fassung: Aktuelle geltende Fassung (abgerufen 2026-06-06, gesetze-im-internet.de / dejure.org)
   - id: ifsg-masern-§20
     paragraph: § 20 Abs. 9 und 10
     abgerufen: '2026-06-03'
     fassung: geltende Fassung Stand 2026-06-03 (Masernschutzgesetz, in Kraft seit 1.3.2020)
   - id: ifsg-meldepflicht-§6
     paragraph: § 6 i.V.m. § 8 und § 9
-    abgerufen: '2026-05-31'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: gesetze-im-internet.de, abgerufen 2026-06-06 (aktuelle konsolidierte Fassung); §6 Meldepflichten für Krankheiten,
+      §8 mel
   - id: ifsg-meldepflicht-§§6-8
     paragraph: §§ 6, 7, 8 (i. V. m. § 9)
-    abgerufen: '2026-05-31'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: IfSG, geltende Fassung (gesetze-im-internet.de, abgerufen 2026-06-06)
   - id: ifsg-meldepflichten-pflege
-    paragraph: § 6 Abs. 3 i.V.m. § 8 Abs. 1 Nr. 7 und § 9 Abs. 3
-    abgerufen: '2026-05-31'
-    fassung: ''
+    paragraph: § 6 Abs. 1 Satz 1 Nr. 2 i.V.m. § 8 Abs. 1 Nr. 7 und § 9 Abs. 3
+    abgerufen: '2026-06-06'
+    fassung: IfSG i.d.F. gesetze-im-internet.de (DEMIS-/§ 14-Stand), abgerufen 2026-06-06
   - id: ifsg-meldung-vorfall
     paragraph: §§ 6, 8, 9
-    abgerufen: '2026-05-31'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: IfSG i.d.F. der Bekanntmachung, geltende Fassung Stand 2026-06-06 (gesetze-im-internet.de / juris)
   - id: ifsg-§20-9a-masern-nachweis-einstellung
     paragraph: § 20 Abs. 9a (i.V.m. Abs. 8 und 9)
     abgerufen: '2026-06-03'
@@ -702,24 +700,28 @@ quellen_index:
     48:1061-1080)
   : - id: hygiene-empfehlungen-rki-fachverband
       paragraph: § 23 Abs. 3 IfSG i.V.m. § 36 IfSG
-      abgerufen: '2026-05-31'
-      fassung: ''
+      abgerufen: '2026-06-06'
+      fassung: IfSG i.d.F. ab Inkrafttreten § 35 (eingeführt durch Gesetz zur Stärkung des Gesundheitsschutzes; aktueller
+        Gesetzesstand
   Infektionsschutzgesetz (IfSG) i.V.m. KRINKO-Empfehlungen und Medizinhygiene-Verordnungen der Laender:
   - id: rolle-hygienebeauftragte-pflegefachkraft
     paragraph: § 23 IfSG (Verordnungsermaechtigung Abs. 8) i.V.m. § 36 IfSG; KRINKO-Empfehlung "Infektionspraevention in Heimen"
       2005
-    abgerufen: '2026-05-31'
-    fassung: ''
-  Infektionsschutzgesetz (IfSG) — §§ 23, 36 i.V.m. Länder-Hygieneverordnungen (z.B. MedHygVO BW, HygVO NRW):
-  - id: hygiene-begehung-intern
-    paragraph: § 36 Abs. 1 i.V.m. § 23 IfSG
-    abgerufen: '2026-05-31'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: IfSG i.d.F. der Bekanntmachung, abgerufen 2026-06-06; BayMedHygV § 9 (gesetze-bayern.de); SGB XI § 113 (dejure.org);
+      TRB
+  ? Infektionsschutzgesetz (IfSG) — § 35 Abs. 1 (infektionshygienische Anforderungen, Hygieneplan und Überwachung für stationäre/teilstationäre
+    Einrichtungen und ambulante Pflegedienste)
+  : - id: hygiene-begehung-intern
+      paragraph: § 35 Abs. 1 Satz 1 und Satz 3 IfSG
+      abgerufen: '2026-06-06'
+      fassung: IfSG geltende Fassung, abgerufen 2026-06-06 (gesetze-im-internet.de)
   KRINKO-Empfehlung „Händehygiene in Einrichtungen des Gesundheitswesens" (RKI/KRINKO 2016):
   - id: rki-haendehygiene-empfehlung
     paragraph: Bundesgesundheitsblatt 59 (2016) 1189–1220
-    abgerufen: '2026-05-31'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: KRINKO-Empfehlung 2016 (Bundesgesundheitsblatt 59:1189–1220), inkl. Erratum 2016 (59:1503); RKI-PDF Stand v=6.
+      § 35 IfSG
   ? Landes-Wohn- und Teilhabegesetze (WTPG BW, PfleWoqG BY, WTG NRW, HGBP HE, NuWG NI, LWTG RP u. a. — bundesweit 16 Landesgesetze
     nach Föderalismusreform 2006)
   : - id: heimaufsicht-bei-pflege-wg
@@ -801,22 +803,34 @@ quellen_index:
         BGBl
   ? Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung und -darstellung in der ambulanten Pflege (MuG ambulant)
     nach § 113 SGB XI; ergänzend QPR ambulant nach § 114a SGB XI
-  : - id: mug-ambulant-bargeldverwaltung-klient
-      paragraph: § 113 SGB XI (MuG); § 114a SGB XI (QPR)
-      abgerufen: '2026-06-03'
-      fassung: 'MuG ambulant: i.d.F. vom 27.05.2011, zuletzt geändert 24.10.2023, in Kraft seit 01.02.2024 (geprüfter PDF-Stand
-        selbst t'
-    - id: mug-ambulant-schluesselverwaltung-klient
+  : - id: mug-ambulant-schluesselverwaltung-klient
       paragraph: § 113 SGB XI (MuG); § 114a SGB XI (QPR)
       abgerufen: '2026-06-03'
       fassung: 'MuG ambulant: vom 27.05.2011, zuletzt geändert 24.10.2023 (Bundesanzeiger 17.01.2024, in Kraft seit 01.02.2024).
         QPR Tei'
+  ? Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität für die ambulante Pflege (MuG ambulant,
+    Teil 1a) nach § 113 SGB XI; verbindlich über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; ergänzend QPR ambulante Pflege
+    Teil 1a nach § 114a SGB XI
+  : - id: mug-ambulant-bargeldverwaltung-klient
+      paragraph: § 113 SGB XI ("Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität"), Verbindlichkeit
+        aus § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; QPR aus § 114a SGB XI ("Durchführung der Qualitätsprüfungen")
+      abgerufen: '2026-06-06'
+      fassung: MuG ambulant Teil 1a i.d.F. vom 28.04.2025, gültig ab 01.07.2026 (ersetzt Fassung 24.10.2023); QPR ambulante
+        Pflege Teil 1a Stand 2026, gültig ab 01.07.2026
   Medizinprodukte-Anwendermelde- und Informationsverordnung (MPAMIV) i.V.m. Medizinprodukte-Betreiberverordnung (MPBetreibV):
   - id: medizinprodukt-vorkommnis
     paragraph: § 3 MPAMIV (Meldepflicht), § 3 MPBetreibV (allgemeine Betreiberpflichten)
     abgerufen: '2026-06-03'
     fassung: MPAMIV Fassung gültig 2026; MPBetreibV i.d.F. der Neufassung v. 14.02.2025 (BGBl. 2025 I Nr. 38), in Kraft seit
       20.02.20
+  ? Medizinprodukte-Anwendermelde- und Informationsverordnung (MPAMIV) — Verordnung über die Meldung von mutmaßlichen schwerwiegenden
+    Vorkommnissen bei Medizinprodukten sowie zum Informationsaustausch der zuständigen Behörden; Sanktion über Medizinprodukterecht-Durchführungsgesetz
+    (MPDG)
+  : - id: mpbetreibv-vorkommnis-meldung-bfarm
+      paragraph: MPAMIV § 3 (Meldepflicht)
+      abgerufen: '2026-06-06'
+      fassung: MPAMIV vom 21.04.2021 (BGBl. I S. 833), geändert durch Art. 2 der Verordnung vom 21.04.2021 (BGBl. I S. 833);
+        in der zum Abrufdatum geltenden Fassung.
   Medizinprodukte-Betreiberverordnung (MPBetreibV):
   - id: beatmung-mpbetreibv-einweisung
     paragraph: § 4
@@ -856,8 +870,10 @@ quellen_index:
       (BGBl
   - id: mpbetreibv-§4-einweisung-beatmung
     paragraph: § 4
-    abgerufen: '2026-06-03'
+    abgerufen: '2026-06-06'
     fassung: MPBetreibV neu gefasst durch Bekanntmachung vom 14.02.2025; § 4 amtliche Überschrift "Allgemeine Anforderungen"
+      (Einweisung in ordnungsgemäße Handhabung in Abs. 3 Satz 1; Betreiberpflicht nur eingewiesene Personen zu beauftragen
+      in Abs. 5 Satz 1)
   - id: mpbetreibv-§6-beauftragte-mp-sicherheit
     paragraph: § 6
     abgerufen: '2026-06-03'
@@ -873,14 +889,9 @@ quellen_index:
   Medizinprodukte-Betreiberverordnung (MPBetreibV) i.V.m. KRINKO/BfArM-Empfehlung 2012:
   - id: medizinprodukte-aufbereitung-empfehlung
     paragraph: § 8 MPBetreibV
-    abgerufen: '2026-05-31'
-    fassung: ''
-  Medizinprodukterecht-Durchführungsgesetz (MPDG) i.V.m. Medizinprodukte-Betreiberverordnung (MPBetreibV):
-  - id: mpbetreibv-vorkommnis-meldung-bfarm
-    paragraph: MPDG § 83; MPBetreibV § 3
-    abgerufen: '2026-06-03'
-    fassung: 'MPAMIV vom 21.04.2021 (BGBl. I S. 833), zuletzt geändert (§ 7) mWv 26.05.2022; in der zum Abrufdatum geltenden
-      Fassung. '
+    abgerufen: '2026-06-06'
+    fassung: MPBetreibV in der ab 2025 geltenden Fassung (Stammfassung BGBl. I 2017 Nr. 49 S. 3146, zuletzt geändert; konsolidiert
+      au
   ? 'Mehrstufig: (1) Rahmenvertrag gemäß § 75 Abs. 1 SGB XI für die ambulante Pflege in Bayern (zwischen den Landesverbänden
     der Pflegekassen, Bayer. Landkreis-/Städtetag und den Vereinigungen der Leistungserbringer; AOK-Muster „Anlage A.1.8",
     in Kraft ab 01.04.1995). Dieser regelt die verantwortliche Pflegefachkraft (VF) nur prozedural (§ 8 Abs. 5, § 9 Abs. 2
@@ -898,9 +909,8 @@ quellen_index:
   Mindestlohngesetz (MiLoG):
   - id: mindestlohn-zoll-aufzeichnungspflicht
     paragraph: § 17
-    abgerufen: '2026-06-03'
-    fassung: MiLoG in der zum 2026-06-03 auf gesetze-im-internet.de veröffentlichten geltenden Fassung; § 2a SchwarzArbG geltende
-      Fas
+    abgerufen: '2026-06-06'
+    fassung: MiLoG in der zum 2026-06-06 auf gesetze-im-internet.de geltenden Fassung; § 2a SchwarzArbG geltende Fassung (gesetze-im-internet.de/buzer.de)
   Mutterschutzgesetz (MuSchG):
   - id: dguv-mutterschutz-gefaehrdungsbeurteilung
     paragraph: § 10 (i.V.m. §§ 9, 14 MuSchG; flankiert durch ArbSchG § 5 und DGUV Information 207-024 „Mutterschutz im Gesundheitsdienst")
@@ -929,9 +939,13 @@ quellen_index:
   Nachweisgesetz (NachwG):
   - id: nachweisgesetz-arbeitsbedingungen
     paragraph: § 2
-    abgerufen: '2026-06-03'
-    fassung: Fassung ab 01.01.2025 (geändert durch das Vierte Bürokratieentlastungsgesetz — BEG IV v. 29.10.2024, BGBl. 2024
-      I Nr. 32
+    abgerufen: '2026-06-06'
+    fassung: 'Fassung ab 01.01.2025 (geändert durch das Vierte Bürokratieentlastungsgesetz — BEG IV v. 29.10.2024, BGBl. 2024
+      I Nr. 323). Maßgeblich: § 2 Abs. 1 NachwG i.d.F. ab 01.01.2025 — Satz 1 Schriftform als Regelform, Satz 2 NEU: Textform
+      (§ 126b BGB) mit elektronischer Übermittlung als gleichwertige Alternative zulässig (Dokument für AN zugänglich, speicher-
+      und ausdruckbar; Empfangsbestätigung anzufordern); Satz 7 Katalog der 15 wesentlichen Vertragsbedingungen; Satz 8 reine
+      elektronische Form (§ 126a BGB / qualifizierte Signatur) ausgeschlossen; Satz 9 Fristen-Staffelung (1. Arbeitstag /
+      7. Kalendertag / 1 Monat). Umsetzung EU-RL 2019/1152.'
   ? Pflegearbeitsbedingungenverordnung (PflegeArbbV — jeweils aktuelle Fassung, derzeit 5. PflegeArbbV) iVm Arbeitnehmer-Entsendegesetz
     (AEntG)
   : - id: pflegemindestlohn-pflegekommission
@@ -984,6 +998,16 @@ quellen_index:
       abgerufen: '2026-06-03'
       fassung: PflBG i.d.F. ab 2025; SGB V § 64d i.d.F. ab 2025 (Pflegekompetenzgesetz-Kontext); SGB V § 63 in der ab 30.12.2025
         gelten
+  ? 'Praxisanleiter-Fortbildung: § 4 Abs. 3 Satz 1 PflAPrV (mind. 24 h/Jahr berufspaedagogisch); ergaenzend § 132a Abs. 1
+    SGB V (Rahmenempfehlungen haeusliche Krankenpflege, Qualitaetssicherung/Fortbildung) sowie Berufs-/Fortbildungsordnungen
+    der Landespflegekammern (z.B. Fortbildungsordnung LPflK RP). KEINE bundeseinheitliche gesetzliche Stundenzahl fuer alle
+    Pflegefachkraefte; allgemeine Fortbildung ist faktischer MD-Pruefmassstab.'
+  : - id: fortbildungs-pflicht-verband
+      paragraph: '§ 4 Abs. 3 Satz 1 PflAPrV (Praxisanleiter, 24 h/Jahr); § 132a Abs. 1 SGB V; Fortbildungsordnung/Berufsordnung
+        Landespflegekammer (RLP: 40 Fortbildungspunkte/2 Jahre); §§ 112a, 113 SGB XI nur als genereller QM-Rahmen'
+      abgerufen: '2026-06-06'
+      fassung: PflAPrV geltende Fassung (Stand 2026), § 4 Abs. 3; Fortbildungsordnung der Landespflegekammer Rheinland-Pfalz
+        in Kraft seit 01.07.2025; § 132a SGB V geltende Fassung
   ? QPR Teil 1b, S. 15 Nr. 4 ('der aktuelle Stand des Wissens'); fachlich DNQP-Expertenstandards; gesetzlich KEIN § 113a SGB
     XI mehr
   : - id: mdqpr-1b-dnqp-aktueller-stand-des-wissens-expertenstandards-empfehlun
@@ -1022,6 +1046,14 @@ quellen_index:
       abgerufen: '2026-06-03'
       fassung: Fassung vom 03.04.2023, in Kraft getreten 01.07.2023 (DIGAB-gehostetes Volltext-PDF der GKV-Rahmenempfehlung;
         der GKV-Sp
+  ? Rahmenempfehlung nach § 132l Abs. 1 SGB V zur außerklinischen Intensivpflege (AKIEmpf, GKV-Spitzenverband) i.V.m. Richtlinie
+    des G-BA über die Verordnung von außerklinischer Intensivpflege (AKI-RL); ergänzend § 4 MPBetreibV (betriebssichere Anwendung)
+  : - id: beatmung-notfallplan-stromausfall
+      paragraph: § 132l Abs. 1 SGB V (AKIEmpf — Qualitätsanforderungen an die Leistungserbringung, individuelles Notfallmanagement)
+        i.V.m. AKI-RL (Anforderungen an die Leistungserbringung / Versorgungskonzept) und § 4 MPBetreibV
+      abgerufen: '2026-06-06'
+      fassung: 'AKI-RL (G-BA): aktuelle Fassung, zuletzt geändert 22.01.2026 (BAnz AT 31.03.2026 B4), in Kraft 01.04.2026;
+        AKIEmpf (§ 132l Abs. 1 SGB V) vom 03.04.2023, in Kraft 01.07.2023'
   ? Rahmenempfehlungen nach § 132a Abs. 1 SGB V zur Versorgung mit häuslicher Krankenpflege (GKV-Spitzenverband / Pflegedienst-Verbände),
     § 5 Psychiatrische häusliche Krankenpflege
   : - id: mdqpr-rahmenvertrag-75-5-bundeseinheitliche-rahmenempfehlung-zur-p
@@ -1146,7 +1178,7 @@ quellen_index:
     / Anlage 1 "Qualitätsrichtlinien nach § 80 SGB XI") sowie bundesrechtlich § 71 SGB XI delegiert.'
   : - id: vf-verantwortliche-fachkraft-75-st
       paragraph: § 75 SGB XI (Landesrahmenvertrag)
-      abgerufen: '2026-06-03'
+      abgerufen: '2026-06-06'
       fassung: Unterzeichnet Magdeburg, 21.04.1995; spätere Protokollnotiz/Anlage 3 mit Wirkung vom 01.08.1999. Einzige öffentlich
         im V
   ? 'Rahmenvertrag über ambulante pflegerische Versorgung gem. § 75 Abs. 1 SGB XI für das Land Baden-Württemberg vom 12.12.2025
@@ -1177,20 +1209,14 @@ quellen_index:
       abgerufen: '2026-06-03'
       fassung: 'Fassung in Kraft getreten am 01.09.2019 (§ 39 Abs. 1: "Der Vertrag tritt am 01.09.2019 in Kraft."); dynamischer
         Rahmenve'
-  ? Richtlinie des G-BA zur Verordnung von außerklinischer Intensivpflege (AKI-RL) i.V.m. Medizinprodukte-Betreiberverordnung
-    (MPBetreibV)
-  : - id: beatmung-notfallplan-stromausfall
-      paragraph: AKI-RL (Anforderungen an Leistungserbringer / Versorgungskonzept) i.V.m. § 4 MPBetreibV
-      abgerufen: '2026-06-03'
-      fassung: 'AKIEmpf: beschlossen 03.04.2023, in Kraft 01.07.2023 (aktuell gültig). AKI-RL (G-BA): Fassung 2025-06-18,
-        in Kraft 01.07'
-  ? Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege (AKI-RL) i.V.m. §
-    37c SGB V und Rahmenempfehlung nach § 132l Abs. 1 SGB V (GKV-Spitzenverband)
+  ? Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege (AKI-RL) auf Grundlage
+    von § 37c SGB V; ergänzend Versorgung/Vergütung nach § 132l SGB V und Rahmenempfehlung nach § 132l Abs. 1 SGB V (GKV-Spitzenverband)
   : - id: aki-uebergangsfrist-rezertifizierung-2026
-      paragraph: AKI-RL Übergangsbestimmung (Schlussvorschrift) i.V.m. § 132l SGB V
-      abgerufen: '2026-06-03'
-      fassung: AKI-RL aktuelle Fassung in Kraft seit 01.04.2026 (zuletzt geändert durch Beschluss vom 22.01.2026, BAnz AT
-        31.03.2026 B4
+      paragraph: § 37c Abs. 1 SGB V (Verordnungsanspruch + G-BA-Auftrag zur AKI-RL) i.V.m. AKI-RL § 5 (Übergangs-/Ausnahmeregelung
+        Potenzialerhebung) und § 5b (Ausnahmeregelung Bestandsfälle); Vergütungsgrundlage § 132l SGB V
+      abgerufen: '2026-06-06'
+      fassung: AKI-RL i.d.F. des Beschlusses vom 18.06.2025, in Kraft seit 01.07.2025 (dauerhafte Ausnahmeregelung Bestandsfälle);
+        vorangegangener Beschluss vom 05.12.2024 (iK 01.01.2025, Verlängerung Übergangsregelung Potenzialerhebung bis 30.06.2025)
   ? Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege (AKI-RL) i.V.m. §
     37c SGB V und Rahmenempfehlungen nach § 132l Abs. 1 SGB V
   : - id: aki-24-7-pflegefachkraft-praesenz
@@ -1301,6 +1327,12 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: gesetze-im-internet.de Abruf 03.06.2026; geltende Fassung. § 132l eingeführt durch GKV-IPReG (in Kraft 29.10.2020);
       jüng
+  ? SGB VII § 22 (Sicherheitsbeauftragte) i.V.m. DGUV Vorschrift 1 „Grundsätze der Prävention" § 20 (nachrangig/konkretisierend)
+  : - id: dguv-v1-sicherheitsbeauftragter-bestellung
+      paragraph: § 22 Abs. 1 SGB VII (i.V.m. § 20 DGUV V1)
+      abgerufen: '2026-06-06'
+      fassung: § 22 SGB VII in der ab 29.05.2026 geltenden Fassung (geändert durch Gesetz zur Durchführung der VO (EU) 2024/2748,
+        BGBl. 2026 I Nr. 140)
   SGB XI:
   - id: mdqpr-1b-sgb-xi-112a-112a-sgb-xi-statutarische-grundlage-des-qpr-teil
     paragraph: § 112a SGB XI
@@ -1444,6 +1476,12 @@ quellen_index:
     paragraph: SGB XI §114a Abs.7 Satz 2; §114a Abs.3 Satz 4 (Grenzen der Dokumentationsanforderungen)
     abgerufen: '2026-06-03'
     fassung: laufende Fassung 2026
+  SGB XII § 75 Abs. 2 i.V.m. Bundeszentralregistergesetz (BZRG) § 30a Abs. 1:
+  - id: erweitertes-fuehrungszeugnis-§72a
+    paragraph: § 75 Abs. 2 Satz 3 und 4 SGB XII; § 30a Abs. 1 BZRG
+    abgerufen: '2026-06-06'
+    fassung: § 75 Abs. 2 SGB XII i.d.F. seit BTHG/Bundesteilhabegesetz (Führungszeugnis-Regelung in Kraft seit 1.1.2017);
+      Live-Stand 2026-06-06 abgerufen
   Siebtes Buch Sozialgesetzbuch (SGB VII) - Gesetzliche Unfallversicherung:
   - id: bgw-anmeldung-gruendung
     paragraph: § 192
@@ -1490,20 +1528,26 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: Geltende Fassung 2026 (Tariftreue-Regelungen eingeführt durch GVWG 2021 / Pflegebonusgesetz, wirksam ab 01.09.2022;
       konk
-  ? Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, i.V.m. DNQP-Expertenstandard Entlassungsmanagement
-    in der Pflege (2. Aktualisierung 2019)
-  : - id: expertenstandard-entlassungsmanagement-dnqp
-      paragraph: § 113a SGB XI
-      abgerufen: '2026-06-03'
-      fassung: '§ 113a SGB XI: weggefallen seit 01.07.2023 (aufgehoben durch PUEG, Art. 1 Nr. ..., G. v. 19.06.2023 BGBl.
-        I Nr. 155). Er'
-  ? Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 113a (Expertenstandards) i.V.m. DNQP-Expertenstandard
-    "Erhaltung und Foerderung der Mobilitaet in der Pflege"
+  ? Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 11 Abs. 1 (Rechte und Pflichten der Pflegeeinrichtungen,
+    allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse) i.V.m. § 113 Abs. 1 Satz 11 (Maßstäbe und Grundsätze,
+    unmittelbar verbindlich). Der DNQP-Expertenstandard "Erhaltung und Förderung der Mobilität in der Pflege" konkretisiert
+    den anerkannten Stand (Empfehlung). § 113a SGB XI aufgehoben.
   : - id: expertenstandard-erhaltung-mobilitaet-dnqp
-      paragraph: § 113a SGB XI
-      abgerufen: '2026-06-03'
-      fassung: '§ 113a SGB XI: "(weggefallen)" — aufgehoben durch PUEG v. 19.06.2023 (BGBl. I), wirksam 01.07.2023. DNQP-Standard
-        Mobili'
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+      abgerufen: '2026-06-06'
+      fassung: § 11 Abs. 1 SGB XI (Neugefasst durch Bek. v. 26.5.2017) i.V.m. § 113 Abs. 1 Satz 11 SGB XI (Maßstäbe und Grundsätze
+        unmittelbar verbindlich); § 113a SGB XI aufgehoben durch PUEG v. 19.06.2023 (BGBl. 2023 I Nr. 155) m.W.v. 01.07.2023
+        — gesetze-im-internet.de zeigt "§ 113a (weggefallen)". DNQP-Expertenstandard Mobilität, 1. Aktualisierung 2020, ist
+        fachlich anerkannter Stand / Empfehlung, keine eigenständige statutarische Pflicht.
+  ? Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI (Verbindlichkeit
+    des anerkannten Stands), i.V.m. DNQP-Expertenstandard Entlassungsmanagement in der Pflege (2. Aktualisierung 2019, Hochschule
+    Osnabrück) — als anerkannter Stand der pflegerischen Erkenntnisse, nicht als § 113a-beschlossener Standard
+  : - id: expertenstandard-entlassungsmanagement-dnqp
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+      abgerufen: '2026-06-06'
+      fassung: § 113a SGB XI weggefallen seit 01.07.2023 (aufgehoben durch PUEG, G. v. 19.06.2023, BGBl. I Nr. 155). Verbindlichkeitsanker
+        stattdessen § 11 Abs. 1 SGB XI i.V.m. § 113 Abs. 1 Satz 11 SGB XI. DNQP-ES Entlassungsmanagement 2. Aktualisierung
+        2019 = anerkannter Stand/Empfehlung, kein nach § 113a beschlossener Expertenstandard.
   ? Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 113a (Expertenstandards) i.V.m. DNQP-Expertenstandard
     "Erhaltung und Förderung der Mobilität in der Pflege" (1. Aktualisierung 2020)
   : - id: expertenstandard-mobilitaet
@@ -1537,11 +1581,17 @@ quellen_index:
       fassung: 'SGB VIII i. d. F. zuletzt geändert durch das Gesetz zur Stärkung von Kindern und Jugendlichen / Gesetz zur
         Stärkung der '
   Sozialgesetzbuch Elftes Buch (SGB XI):
+  - id: expertenstandard-beziehungsgestaltung-demenz
+    paragraph: § 11 Abs. 1 Satz 1 SGB XI
+    abgerufen: '2026-06-06'
+    fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a SGB XI aufgehoben durch Pflegeunterstuetzungs- und -entlastungsgesetz
+      (PUEG) vom 19.06.2023, BGBl. 2023 I Nr. 155
   - id: expertenstandard-wunde
-    paragraph: § 113a
-    abgerufen: '2026-06-03'
-    fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (PUEG, BGBl. 2023 I Nr. 155); § 113a aufgehoben; § 11/§ 113 fortgeltend
-      (§
+    paragraph: § 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1
+    abgerufen: '2026-06-06'
+    fassung: SGB XI i.d.F. ab 01.01.2026 (zuletzt geänd. durch Gesetz zur Befugniserweiterung und Entbürokratisierung in der
+      Pflege v. 22.12.2025); § 113a durch PUEG v. 19.06.2023 (BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben (weggefallen);
+      Verbindlichkeit fortan über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI (BEEP-Stand)
   - id: pflegeberatung-37-3-sgbxi
     paragraph: § 37 Abs. 3
     abgerufen: '2026-06-03'
@@ -1553,12 +1603,16 @@ quellen_index:
     fassung: ''
   - id: sgb-xi-§113
     paragraph: § 113
-    abgerufen: '2026-05-30'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: SGB XI in der ab 2026-01-01 geltenden Fassung (gesetze-im-internet.de); MuG-ambulant zuletzt geändert 24.10.2023,
+      in Kra
   - id: sgb-xi-§113a
-    paragraph: § 113a
-    abgerufen: '2026-05-30'
-    fassung: ''
+    paragraph: § 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1
+    abgerufen: '2026-06-06'
+    fassung: 'SGB XI i.d.F. nach PUEG v. 19.06.2023 (BGBl. I Nr. 155); § 113a mWv 01.07.2023 weggefallen. Verbindlichkeit
+      der Maßstäbe/Grundsätze nun über § 113 Abs. 1 (insb. Satz 11) i.V.m. der materiellen Qualitätspflicht aus § 11 Abs.
+      1 SGB XI. DNQP-Expertenstandards = anerkannter Stand/Empfehlung (z.B. Mobilität: zur freiwilligen Umsetzung empfohlen),
+      keine eigenständig bindende Norm.'
   - id: tagespflege-bewegungs-und-beschaeftigungsangebot
     paragraph: § 43b (i.V.m. § 41)
     abgerufen: '2026-06-03'
@@ -1572,21 +1626,16 @@ quellen_index:
   Sozialgesetzbuch Elftes Buch (SGB XI) - Soziale Pflegeversicherung:
   - id: pflegevertrag-mit-klienten
     paragraph: § 120
-    abgerufen: '2026-05-31'
-    fassung: ''
-  ? Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard "Förderung der Harnkontinenz in der Pflege" (1. Aktualisierung
-    2014)
+    abgerufen: '2026-06-06'
+    fassung: SGB XI § 120 in der aktuell geltenden Fassung (abgerufen gesetze-im-internet.de, 2026-06-06)
+  ? Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard "Kontinenzförderung in der Pflege" (2. Aktualisierung
+    2024)
   : - id: expertenstandard-kontinenzfoerderung-dnqp
-      paragraph: § 113a SGB XI
-      abgerufen: '2026-06-03'
-      fassung: 'SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a weggefallen durch PUEG, Art. 1 G. v. 19.06.2023, BGBl.
-        2023 I Nr. '
-  ? Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit
-    Demenz
-  : - id: expertenstandard-beziehungsgestaltung-demenz
-      paragraph: § 113a SGB XI
-      abgerufen: '2026-06-03'
-      fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a SGB XI aufgehoben durch Pflegeunterstützungs- und -entlastungsgese
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 SGB XI
+      abgerufen: '2026-06-06'
+      fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a weggefallen durch PUEG, Art. 1 G. v. 19.06.2023, BGBl.
+        2023 I Nr. 155); Verbindlichkeit der DNQP-Expertenstandards über § 11 Abs. 1 SGB XI (allgemein anerkannter Stand medizinisch-pflegerischer
+        Erkenntnisse) i.V.m. § 113 Abs. 1 SGB XI
   ? Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. Maßstäben und Grundsätzen nach § 113 SGB XI (MuG ambulant, GKV-Spitzenverband)
   : - id: rolle-qmb-benennung
       paragraph: § 113 SGB XI
@@ -1614,12 +1663,13 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: SGB XI in der ab 2022/2023 geltenden Fassung (§ 72 inkl. Abs. 3a/3b Tarifvorgaben); PfleWoqG BY i.d.F. der Änderung
       v. 2
-  ? Sozialgesetzbuch Elftes Buch (SGB XI) — § 39 Häusliche Pflege bei Verhinderung der Pflegeperson, i.V.m. § 42 Kurzzeitpflege
+  ? Sozialgesetzbuch Elftes Buch (SGB XI) — § 39 Verhinderungspflege, i.V.m. § 42 Kurzzeitpflege und § 42a Gemeinsamer Jahresbetrag
   : - id: verhinderungspflege-abrechnung-39
-      paragraph: § 39, § 42
-      abgerufen: '2026-06-03'
-      fassung: Fassung gültig seit 01.07.2025 (geändert durch PUEG); Leistungsbeträge ab 01.01.2025 (Bek. v. 14.11.2024);
-        Gemeinsamer J
+      paragraph: § 39, § 42, § 42a
+      abgerufen: '2026-06-06'
+      fassung: Fassung gültig seit 01.07.2025 (geändert durch PUEG, BGBl. 2023 I Nr. 155); amtliche Überschrift '§ 39 Verhinderungspflege';
+        Vorpflegezeit (6 Monate) abgeschafft, Höchstdauer 8 Wochen je Kalenderjahr; Gemeinsamer Jahresbetrag § 42a (3.539
+        EUR/Jahr) ab 01.07.2025
   Sozialgesetzbuch Fuenftes Buch (SGB V) i.V.m. Sozialgesetzbuch Elftes Buch (SGB XI):
   - id: abrechnung-302-sgbv-datentraegeraustausch
     paragraph: § 302 SGB V; § 105 SGB XI
@@ -1634,8 +1684,8 @@ quellen_index:
       "Rahmenver'
   - id: ik-nummer-beantragen
     paragraph: § 293
-    abgerufen: '2026-05-31'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: SGB V § 293, geltende Fassung (zuletzt geändert u.a. durch DVPMG/GVWG; Stand der Abrufseite gesetze-im-internet.de)
   ? Sozialgesetzbuch Fünftes Buch (SGB V) i.V.m. Richtlinie des G-BA über die Verordnung von außerklinischer Intensivpflege
     (AKI-RL / IntensivpflegeRL)
   : - id: aki-beatmungsentwoehnung-potenzialerhebung
@@ -1653,31 +1703,38 @@ quellen_index:
   Sozialgesetzbuch Neuntes Buch (SGB IX) — Rehabilitation und Teilhabe von Menschen mit Behinderungen:
   - id: rolle-inklusionsbeauftragte-sgb-ix-§181
     paragraph: § 181
-    abgerufen: '2026-06-03'
-    fassung: 'SGB IX i.d.F. ab 01.01.2018 (BTHG); § 181 seit Inkrafttreten unverändert. Amtl. Wortlaut: "Der Arbeitgeber bestellt
-      eine'
+    abgerufen: '2026-06-06'
+    fassung: 'SGB IX i.d.F. ab 01.01.2018 (BTHG); § 181 seit Inkrafttreten unverändert. Amtl. Wortlaut Satz 1: "Der Arbeitgeber
+      bestellt einen Inklusionsbeauftragten, der ihn in Angelegenheiten schwerbehinderter Menschen verantwortlich vertritt;
+      falls erforderlich, können mehrere Inklusionsbeauftragte bestellt werden." (verifiziert 2026-06-06)'
   - id: sgbix-bem-§167
     paragraph: § 167 Abs. 2
     abgerufen: '2026-06-03'
     fassung: SGB IX in der ab 01.01.2018 geltenden Fassung (BTHG-Neunummerierung; vormals § 84 Abs. 2 SGB IX a.F.)
+  ? Sozialgesetzbuch V (SGB V) i.V.m. Bundesrahmenvertrag SAPV nach § 132d Abs. 1 Satz 1 SGB V (26.10.2022) und SAPV-Richtlinie
+    des G-BA
+  : - id: sapv-team-strukturqualitaet
+      paragraph: § 37b Abs. 1 SGB V (Anspruch); § 37b Abs. 3 SGB V i.V.m. § 92 Abs. 1 Satz 2 Nr. 14 SGB V (Ermächtigung G-BA-RL);
+        § 132d Abs. 1 Satz 1 SGB V (Bundesrahmenvertrag) und Satz 6 (regionale Versorgungsverträge); Bundesrahmenvertrag SAPV
+        Erwachsene § 3 (Organisation/Mindestpersonal/24-Std-Rufbereitschaft), § 7 (Personelle Anforderungen/Qualifikation);
+        SAPV-RL G-BA § 5 Abs. 1 (curriculare Weiterbildung Palliative Care)
+      abgerufen: '2026-06-06'
+      fassung: § 37b/§ 132d SGB V aktuell geltende Fassung; Bundesrahmenvertrag SAPV (Erwachsene) nach § 132d Abs. 1 Satz
+        1 SGB V vom 26.10.2022; SAPV-RL G-BA i.d.F. vom 15.09.2022, in Kraft 24.11.2022 (Erstfassung 11.03.2008)
   Sozialgesetzbuch V (SGB V) i.V.m. Rahmen- und Landesverträgen nach § 132a SGB V:
   - id: icw-wundexperten-zertifikat
     paragraph: § 132a SGB V
     abgerufen: '2026-06-03'
     fassung: '§ 37 Abs. 7 SGB V eingefügt durch HHVG (Heil- und Hilfsmittelversorgungsgesetz); HKP-RL Nr. 31a in Kraft ab
       01.01.2022; '
-  Sozialgesetzbuch V (SGB V) i.V.m. SAPV-Richtlinie des G-BA:
-  - id: sapv-team-strukturqualitaet
-    paragraph: § 37b SGB V; § 132d SGB V; SAPV-RL G-BA
-    abgerufen: '2026-06-03'
-    fassung: § 37b/§ 132d SGB V aktuell geltende Fassung; SAPV-RL G-BA i.d.F. vom 15.09.2022, in Kraft 24.11.2022 (Erstfassung
-      20.12.
-  ? Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; G-BA SAPV-Richtlinie; GKV-Empfehlungen nach
-    § 132d Abs. 2 SGB V; DGP-Curriculum Palliative Care für Pflegende (160h)
+  ? Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; Rahmenvertrag nach § 132d Abs. 1 Satz 1 SGB
+    V (SAPV-Erwachsene, i.K. 01.01.2023); G-BA SAPV-Richtlinie; DGP-Curriculum Palliative Care für Pflegende (160h)
   : - id: palliativ-versorgung-aapv-sapv-dgp
       paragraph: § 37b SGB V, § 132d SGB V
-      abgerufen: '2026-06-03'
-      fassung: SGB V § 132d aktuelle Fassung (HPG-Struktur seit 2015, Frist 30.09.2019 für Rahmenvertrag); Rahmenvertrag SAPV-Erwachsen
+      abgerufen: '2026-06-06'
+      fassung: SGB V § 132d aktuelle Fassung (HPG-Struktur seit 2015, Rahmenvertrag erstmals bis 30.09.2019 nach Abs. 1 Satz
+        1); maßgeblicher Rahmenvertrag SAPV-Erwachsene i.K. 01.01.2023 (§ 3 Abs. 4 Qualifikation Pflegefachpersonen, § 24
+        Abs. 1 Inkrafttreten)
   Sozialgesetzbuch VII (SGB VII):
   - id: dguv-arbeitsunfall-anzeige-3tage
     paragraph: § 193
@@ -1685,9 +1742,9 @@ quellen_index:
     fassung: SGB VII i.d.F. gültig 2026 (gesetze-im-internet.de, Stand 2026-06-03)
   Sozialgesetzbuch VII (SGB VII) — Gesetzliche Unfallversicherung:
   - id: dguv-bk-verdachtsanzeige
-    paragraph: § 202
-    abgerufen: '2026-06-03'
-    fassung: SGB VII in der Fassung der Bekanntmachung, fortgeführter Stand auf gesetze-im-internet.de (abgerufen 2026-06-03)
+    paragraph: § 193
+    abgerufen: '2026-06-06'
+    fassung: SGB VII in der Fassung der Bekanntmachung, fortgeführter Stand auf gesetze-im-internet.de (abgerufen 2026-06-06)
   Sozialgesetzbuch XI (SGB XI):
   - id: tagespflege-mug-eigenstaendig
     paragraph: § 113
@@ -1695,49 +1752,36 @@ quellen_index:
     fassung: MuG-Tagespflege vom 18.02.2020, geändert durch Vereinbarung vom 13.12.2023, gültig ab 01.02.2024 (Veröffentlichung
       Bunde
   ? Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung und Förderung der oralen
-    Ernährung in der Pflege"
+    Ernährung in der Pflege" (1. Aktualisierung 2017, Hochschule Osnabrück)
   : - id: expertenstandard-ernaehrungsmanagement-dnqp
-      paragraph: § 113a SGB XI
-      abgerufen: '2026-06-03'
-      fassung: SGB XI Stand der Onlinefassung gesetze-im-internet.de (abgerufen 03.06.2026); § 113a SGB XI aufgehoben durch
-        PUEG v. 19.
-  ? Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung und Förderung der oralen
-    Ernährung in der Pflege" (2. Aktualisierung 2017)
-  : - id: expertenstandard-ernaehrung
-      paragraph: § 113a SGB XI
-      abgerufen: '2026-06-03'
-      fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a aufgehoben durch PUEG (G. v. 19.06.2023, BGBl. 2023 I
-        Nr. 155) m.W
-  Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Förderung der Harnkontinenz in der Pflege":
+      paragraph: § 11 Abs. 1 SGB XI i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+      abgerufen: '2026-06-06'
+      fassung: SGB XI Onlinefassung gesetze-im-internet.de (abgerufen 06.06.2026). § 113a SGB XI durch PUEG v. 19.06.2023
+        (BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben ("§ 113a (weggefallen)"); Verbindlichkeit für SGB-XI-Versorger nunmehr
+        über § 11 Abs. 1 (allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse) i.V.m. den nach § 113 Abs. 1
+        vereinbarten Maßstäben und Grundsätzen (BEEP-Stand), die nach § 113 Abs. 1 Satz 11 SGB XI unmittelbar verbindlich
+        sind.
+  Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Kontinenzförderung in der Pflege" (2. Aktualisierung 2024):
   - id: expertenstandard-kontinenz
-    paragraph: § 113a SGB XI
-    abgerufen: '2026-06-03'
-    fassung: SGB XI § 113 in der aktuell geltenden Fassung (zuletzt geändert u.a. durch PUEG v. 19.06.2023 — Wegfall § 113a
-      zum 01.07
-  Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege bei akuten Schmerzen:
-  - id: dnqp-expertenstandard-schmerz-akut
-    paragraph: § 113a SGB XI
-    abgerufen: '2026-06-03'
-    fassung: 'SGB XI in der Fassung nach PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155); § 113a aufgehoben/weggefallen mit
-      Wirkung zum '
-  Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege bei chronischen Schmerzen:
-  - id: dnqp-expertenstandard-schmerz-chronisch
-    paragraph: § 113a SGB XI
-    abgerufen: '2026-06-03'
-    fassung: 'SGB XI § 11: Fassung gültig; § 113a SGB XI aufgehoben durch PUEG v. 19.06.2023 (BGBl. 2023 I Nr. 155) m.W.v.
-      01.07.2023 '
-  Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Sturzprophylaxe in der Pflege:
-  - id: sgb-xi-§113a-sturzprophylaxe
-    paragraph: § 113a SGB XI
-    abgerufen: '2026-06-03'
-    fassung: SGB XI in der Fassung gültig 2026-06-03. § 113a SGB XI weggefallen durch PUEG (Pflegeunterstützungs- und -entlastungsges
-  ? Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandards Schmerzmanagement in der Pflege (akute Schmerzen, 1. Aktualisierung
-    2011; chronische Schmerzen, 1. Aktualisierung 2020)
-  : - id: expertenstandard-schmerzmanagement-dnqp
-      paragraph: § 113a SGB XI
-      abgerufen: '2026-06-03'
-      fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (nach PUEG vom 19.06.2023, BGBl. I Nr. 155); DNQP-Expertenstandard
-        Schmerz
+    paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+    abgerufen: '2026-06-06'
+    fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a aufgehoben durch PUEG v. 19.06.2023, BGBl. 2023 I Nr. 155);
+      DNQP-Expertenstandard Kontinenzförderung 2. Aktualisierung 2024
+  ? Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege (Aktualisierung 2020/2024; chronischer
+    Schmerz integriert)
+  : - id: dnqp-expertenstandard-schmerz-chronisch
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+      abgerufen: '2026-06-06'
+      fassung: SGB XI § 11 Abs. 1 + § 113 Abs. 1 (Fassung gültig); § 113a SGB XI aufgehoben durch PUEG v. 19.06.2023 (BGBl.
+        2023 I Nr. 155) m.W.v. 01.07.2023 ("(weggefallen)").
+  ? Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege, Aktualisierung 2020 (kombiniert
+    akute + chronische Schmerzen)
+  : - id: dnqp-expertenstandard-schmerz-akut
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI (zuvor § 113a SGB XI, zum 01.07.2023 aufgehoben)
+      abgerufen: '2026-06-06'
+      fassung: SGB XI nach PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155); § 113a SGB XI mit Wirkung zum 01.07.2023 aufgehoben
+        (weggefallen). Verbindlichkeitsanker nunmehr § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI. DNQP-Expertenstandard
+        Schmerzmanagement in der Pflege, Aktualisierung 2020 (kombiniert akut + chronisch), anwendbar seit August 2020.
   ? Sozialgesetzbuch XI (SGB XI) i.V.m. Landesrahmenverträgen nach § 75 SGB XI und Maßstäben und Grundsätzen (MuG) nach §
     113 SGB XI
   : - id: rolle-pdl-fortbildung
@@ -1751,6 +1795,15 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: SGB XI § 109 geltende Fassung 2026; PflegeStatV (BJNR228200999) geltende Fassung; BStatG § 23 zuletzt geändert
       durch G v
+  ? Sozialgesetzbuch XI (SGB XI) i.V.m. den nach § 113b SGB XI entwickelten bundeseinheitlichen Expertenstandards (BEEP);
+    fachlich gestützt auf den DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung und Förderung der oralen Ernährung
+    in der Pflege" (2. Aktualisierung 2017) als anerkannter Stand pflegerischer Erkenntnisse
+  : - id: expertenstandard-ernaehrung
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+      abgerufen: '2026-06-06'
+      fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a a.F. (Verbindlichkeit der Expertenstandards) aufgehoben
+        durch PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) m.W. 01.07.2023 — Verbindlichkeit der Maßstäbe/Grundsätze nun
+        über § 113 Abs. 1 Satz 11 SGB XI ("unmittelbar verbindlich" für zugelassene Pflegeeinrichtungen)
   Sozialgesetzbuch XI (SGB XI) iVm Landes-Rahmenverträgen nach § 75 SGB XI:
   - id: haftungsversicherung-betriebshaftpflicht-pflege
     paragraph: § 75 SGB XI (iVm § 72 SGB XI)
@@ -1787,10 +1840,14 @@ quellen_index:
         gültig. '
   Sozialgesetzbuch XI (SGB XI) — Soziale Pflegeversicherung:
   - id: sgb-xi-§71-pdl-vertretung
-    paragraph: § 71 Abs. 2 i.V.m. § 72 Abs. 3 und § 74 SGB XI; Maßstäbe und Grundsätze (MuG) nach § 113 SGB XI ambulant; Landesrahmenverträge
-      nach § 75 SGB XI
-    abgerufen: '2026-06-03'
-    fassung: SGB XI Fassung Stand 2026, zuletzt geändert durch Art. 8 des Gesetzes vom 16.04.2026; Begrifflichkeit "Pflegefachperson"
+    paragraph: § 71 Abs. 1 SGB XI (ambulante Pflegeeinrichtungen/Pflegedienste — Versorgung unter ständiger Verantwortung
+      einer ausgebildeten Pflegefachperson) bzw. § 71 Abs. 2 SGB XI (stationäre/teilstationäre Pflegeeinrichtungen); Qualifikationsanforderungen
+      der verantwortlichen Pflegefachperson in § 71 Abs. 3 SGB XI; Zulassungsvoraussetzung über § 72 Abs. 3 Satz 1 Nr. 1 SGB
+      XI (Einrichtung muss den Anforderungen des § 71 genügen); Maßstäbe und Grundsätze (MuG) nach § 113 SGB XI ambulant;
+      Landesrahmenverträge nach § 75 SGB XI
+    abgerufen: '2026-06-06'
+    fassung: SGB XI, Stand zuletzt geändert 2026; § 71 verwendet den Begriff "ausgebildete Pflegefachperson" (BEEP/PflBG-Terminologie),
+      Qualifikation der verantwortlichen Pflegefachperson in § 71 Abs. 3
   - id: tagespflege-befoerderung-fahrdienst
     paragraph: § 41 Abs. 1
     abgerufen: '2026-06-03'
@@ -1801,6 +1858,14 @@ quellen_index:
     paragraph: § 113
     abgerufen: '2026-06-03'
     fassung: SGB XI § 113 geltende Fassung 2026; MuG ambulant Fassung 28.04.2025, gültig ab 01.07.2026 (Bundesanzeiger-Veröffentlichu
+  ? Sozialgesetzbuch XI (SGB XI) — § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; inhaltlich konkretisiert durch DNQP-Expertenstandard
+    Sturzprophylaxe in der Pflege (2. Aktualisierung 2022)
+  : - id: sgb-xi-§113a-sturzprophylaxe
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+      abgerufen: '2026-06-06'
+      fassung: SGB XI in der Fassung gültig 2026-06-06; § 113a SGB XI weggefallen durch PUEG (Pflegeunterstützungs- und -entlastungsgesetz,
+        Art. 1 G. v. 19.06.2023, BGBl. 2023 I Nr. 155) mit Wirkung zum 01.07.2023 — Verbindlichkeit nunmehr über § 11 Abs.
+        1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
   Sozialgesetzbuch XI (SGB XI) — § 113a Expertenstandards zur Sicherung und Weiterentwicklung der Qualität in der Pflege:
   - id: expertenstandard-dekubitusprophylaxe-dnqp
     paragraph: § 113a
@@ -1812,6 +1877,15 @@ quellen_index:
     paragraph: § 113b SGB XI
     abgerufen: '2026-05-31'
     fassung: ''
+  ? Sozialgesetzbuch XI (SGB XI), § 11 Abs. 1 (allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse) i.V.m.
+    § 113 Abs. 1 Satz 11 (unmittelbare Verbindlichkeit der Maßstäbe und Grundsätze); DNQP-Expertenstandard Schmerzmanagement
+    in der Pflege (1. Aktualisierung 2020, akute und chronische Schmerzen zusammengeführt) als anerkannter Stand des pflegerischen
+    Wissens / Empfehlung
+  : - id: expertenstandard-schmerzmanagement-dnqp
+      paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+      abgerufen: '2026-06-06'
+      fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (nach PUEG vom 19.06.2023, BGBl. I Nr. 155 — § 113a aufgehoben);
+        DNQP-Expertenstandard Schmerzmanagement in der Pflege, 1. Aktualisierung 2020
   StGB / BGB (allgemeine Rechtsordnung):
   - id: mdqpr-1b-bgb-323c-reale-handlungs-backstops-bei-tatsaechlicher-gefaeh
     paragraph: § 323c Abs. 1 StGB (unterlassene Hilfeleistung; Freiheitsstrafe bis zu einem Jahr oder Geldstrafe); § 1831
@@ -1866,37 +1940,25 @@ quellen_index:
     und § 4 Abs. 4 Arbeitsstättenverordnung (ArbStättV)
   : - id: asr-a22-brandschutzhelfer
       paragraph: ASR A2.2 Punkt 7.3 i. V. m. § 10 Abs. 2 ArbSchG
-      abgerufen: '2026-05-30'
-      fassung: ''
-  Technische Regel für Arbeitsstätten ASR A2.2 „Maßnahmen gegen Brände":
+      abgerufen: '2026-06-06'
+      fassung: ASR A2.2, Ausgabe Mai 2018 (zuletzt geänderte Fassung GMBl); ArbSchG / ArbStättV jeweils geltende Fassung Stand
+        2026
+  Technische Regel für Arbeitsstätten ASR A2.2 „Maßnahmen gegen Brände" (i.V.m. § 10 Abs. 2 ArbSchG):
   - id: rolle-brandschutzhelfer-asr-a2-2
-    paragraph: Pkt. 6.2 und Pkt. 7.3
-    abgerufen: '2026-06-03'
-    fassung: 'ASR A2.2 Ausgabe Mai 2018 (GMBl 2018, S. 446); zuletzt geändert GMBl 2025, S. 365 (Mai-2025-Änderung: Begriffsbestimmung'
-  ? Verbandsempfehlung bpa/ABVP (De-facto-Branchenstandard); ergänzend Berufsordnungen der Landespflegekammern (z.B. HeilBG
-    RP / Berufsordnung LPflK RP); MD-QPR-Prüfsystematik nach § 114 ff. SGB XI
-  : - id: fortbildungs-pflicht-verband
-      paragraph: kein bundeseinheitlicher §; siehe SGB XI § 112a / § 113 (Qualitätsmaßstäbe) und kammerrechtliche Berufsordnungen
-        in RP/SH/NRW
-      abgerufen: '2026-06-03'
-      fassung: 'PflAPrV i.d.F. der Bek. (geltende Fassung Stand 2026); Fortbildungsordnung LPflK RP in Kraft seit 01.07.2025;
-        §132a SGB '
+    paragraph: Pkt. 7.3 (Brandschutzhelfer)
+    abgerufen: '2026-06-06'
+    fassung: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018, S. 446), zuletzt geändert GMBl 2025, S. 365
   Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung (LMHV):
   - id: kuechenpflege-haccp-tagespflege
     paragraph: Art. 5 VO (EG) 852/2004; § 3 LMHV
-    abgerufen: '2026-05-31'
-    fassung: ''
+    abgerufen: '2026-06-06'
+    fassung: 'VO (EG) 852/2004 konsolidiert i.d.F. vom 24.03.2021 (02004R0852-20210324); LMHV i.d.F. der Bekanntmachung 2007,
+      zuletzt '
   - id: tagespflege-lebensmittelhygiene-haccp
     paragraph: Art. 5 VO (EG) 852/2004; § 3, § 4 LMHV
-    abgerufen: '2026-05-31'
-    fassung: ''
-  ? Verordnung ueber Sicherheit und Gesundheitsschutz bei Taetigkeiten mit Biologischen Arbeitsstoffen (BioStoffV) i.V.m.
-    Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 2
-  : - id: dguv-i-250-014-hep-b-impfangebot
-      paragraph: BioStoffV § 10 Abs. 2; ArbMedVV § 5a, Anhang Teil 2 Abs. 1
-      abgerufen: '2026-06-03'
-      fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (juris/gesetze-im-internet.de, geltende Fassung 2026); BioStoffV
-        vom 1
+    abgerufen: '2026-06-06'
+    fassung: VO (EG) 852/2004 konsolidierte Fassung Stand 20.04.2009 (02004R0852-20090420); LMHV i.d.F. vom 08.08.2007, zuletzt
+      geänd
   Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV):
   - id: arbeitsmedizinische-vorsorge-einstellung
     paragraph: § 4 i. V. m. Anhang Teil 2 Abs. 1
@@ -1912,6 +1974,14 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: ArbMedVV in der Fassung der Bekanntmachung; aktuell geltende Fassung auf gesetze-im-internet.de (Stand Abruf
       2026-06-03)
+  ? Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV) i.V.m. Verordnung ueber Sicherheit und Gesundheitsschutz bei Taetigkeiten
+    mit Biologischen Arbeitsstoffen (BioStoffV)
+  : - id: dguv-i-250-014-hep-b-impfangebot
+      paragraph: ArbMedVV § 6 Abs. 2 Satz 3 i.V.m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb; BioStoffV § 15 Abs.
+        3 (arbeitsmedizinische Vorsorge)
+      abgerufen: '2026-06-06'
+      fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (gesetze-im-internet.de, geltende Fassung 2026); BioStoffV
+        vom 15.07.2013, zuletzt geaendert
   ? Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 4 — Tätigkeiten an Bildschirmgeräten; konkretisiert
     durch DGUV Information 215-410
   : - id: dguv-i-215-410-bildschirmarbeit-sehtest
@@ -2123,27 +2193,28 @@ pflichten:
   titel: Verdachtsanzeige Berufskrankheit an die BGW
   kategorie: arbeitsschutz
   pfad: pflichten/arbeitsschutz/dguv-bk-verdachtsanzeige.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Sozialgesetzbuch VII (SGB VII) — Gesetzliche Unfallversicherung
-  quelle_paragraph: § 202
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB VII in der Fassung der Bekanntmachung, fortgeführter Stand auf gesetze-im-internet.de (abgerufen 2026-06-03)
+  quelle_paragraph: § 193
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB VII in der Fassung der Bekanntmachung, fortgeführter Stand auf gesetze-im-internet.de (abgerufen 2026-06-06)
 - id: dguv-i-207-006-hautschutzplan
   titel: Hautschutzplan für Feuchtarbeit (Händedesinfektion) erstellen und aushängen
   kategorie: arbeitsschutz
   pfad: pflichten/arbeitsschutz/dguv-i-207-006-hautschutzplan.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: DGUV Information 207-006 „Hautschutz und Händehygiene in Pflegeberufen" i.V.m. TRGS 401 „Gefährdung durch
     Hautkontakt"
   quelle_paragraph: TRGS 401 Nr. 5 (Maßnahmen) i.V.m. GefStoffV § 8 / § 14
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: TRGS 401 Fassung vom 19.09.2024 (GMBl); GefStoffV i.d.F. 2010/aktuell; ChemG aktuell. DGUV Information 207-006
+    (Fehlzita
 - id: dguv-i-215-410-bildschirmarbeit-sehtest
   titel: Angebot Augenuntersuchung für Beschäftigte am Bildschirmarbeitsplatz (Verwaltung/PDL)
   kategorie: arbeitsschutz
@@ -2178,12 +2249,13 @@ pflichten:
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Verordnung ueber Sicherheit und Gesundheitsschutz bei Taetigkeiten mit Biologischen Arbeitsstoffen (BioStoffV)
-    i.V.m. Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 2
-  quelle_paragraph: BioStoffV § 10 Abs. 2; ArbMedVV § 5a, Anhang Teil 2 Abs. 1
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (juris/gesetze-im-internet.de, geltende Fassung 2026);
-    BioStoffV vom 1
+  quelle_gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV) i.V.m. Verordnung ueber Sicherheit und Gesundheitsschutz
+    bei Taetigkeiten mit Biologischen Arbeitsstoffen (BioStoffV)
+  quelle_paragraph: ArbMedVV § 6 Abs. 2 Satz 3 i.V.m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb; BioStoffV § 15
+    Abs. 3 (arbeitsmedizinische Vorsorge)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (gesetze-im-internet.de, geltende Fassung 2026); BioStoffV
+    vom 15.07.2013, zuletzt geaendert
 - id: dguv-mutterschutz-gefaehrdungsbeurteilung
   titel: Mutterschutz-Gefährdungsbeurteilung für schwangere Pflegekräfte
   kategorie: arbeitsschutz
@@ -2266,15 +2338,15 @@ pflichten:
   titel: Sicherheitsbeauftragte:r bestellen (ab mehr als 20 Beschäftigten)
   kategorie: arbeitsschutz
   pfad: pflichten/arbeitsschutz/dguv-v1-sicherheitsbeauftragter-bestellung.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: DGUV Vorschrift 1 „Grundsätze der Prävention" (i.V.m. SGB VII § 22)
-  quelle_paragraph: § 20 DGUV V1 (i.V.m. § 22 SGB VII)
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: § 22 SGB VII in der ab 29.05.2026 geltenden Fassung (geändert durch Art. 3 Gesetz zur Durchführung der VO
-    (EU) 2024/2748
+  quelle_gesetz: SGB VII § 22 (Sicherheitsbeauftragte) i.V.m. DGUV Vorschrift 1 „Grundsätze der Prävention" § 20 (nachrangig/konkretisierend)
+  quelle_paragraph: § 22 Abs. 1 SGB VII (i.V.m. § 20 DGUV V1)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: § 22 SGB VII in der ab 29.05.2026 geltenden Fassung (geändert durch Gesetz zur Durchführung der VO (EU)
+    2024/2748, BGBl. 2026 I Nr. 140)
 - id: dguv-v1-unterweisung-jaehrlich
   titel: Mitarbeiter-Unterweisung Arbeitsschutz — vor erstem Einsatz und mindestens jährlich
   kategorie: arbeitsschutz
@@ -2474,15 +2546,15 @@ pflichten:
   titel: Sicherheitsbeauftragte:n bestellen (ab mehr als 20 Beschäftigten)
   kategorie: arbeitsschutz
   pfad: pflichten/arbeitsschutz/rolle-sicherheitsbeauftragte-dguv-v1-§20.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: DGUV Vorschrift 1 (Grundsätze der Prävention)
   quelle_paragraph: § 20
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'SGB VII § 22 in der ab 29.05.2026 geltenden Fassung (Reform vom Bundestag beschlossen 26.03.2026, in Kraft
-    29.05.2026); '
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: '§ 22 Abs. 1 SGB VII in der ab 29.05.2026 geltenden Fassung (Reform vom Bundestag beschlossen 26.03.2026,
+    BGBl. I Nr. 140 vom 12.05.2026); DGUV Vorschrift 1 § 20 (Stand: konkretisiert § 22 SGB VII)'
 - id: sgbix-bem-§167
   titel: Betriebliches Eingliederungsmanagement (BEM) ab 6 Wochen AU
   kategorie: arbeitsschutz
@@ -2564,27 +2636,27 @@ pflichten:
   titel: BtM-Nachweisführung pro Klient (Bestand, Anwendung, Verbleib)
   kategorie: arzneimittel
   pfad: pflichten/arzneimittel/btmvv-§14-nachweisfuehrung-ambulant.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV)
-  quelle_paragraph: § 14
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: BtMVV i.d.F. der Bekanntmachung vom 1998 mit späteren Änderungen (Stand abgerufen 2026-06-03 über gesetze-im-internet.de
+  quelle_paragraph: § 13 i.V.m. § 14
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: BtMVV i.d.F. der Bekanntmachung vom 1998, zuletzt geänd.; Stand abgerufen 2026-06-06 über gesetze-im-internet.de
 - id: btmvv-§5c-sapv-notfallvorrat
   titel: BtM-Notfallvorrat und Restbestand-Rückführung bei SAPV-Patienten dokumentieren
   kategorie: arzneimittel
   pfad: pflichten/arzneimittel/btmvv-§5c-sapv-notfallvorrat.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV)
-  quelle_paragraph: § 5c
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: BtMVV i.d.F. der Bekanntmachung v. 19.12.1998, zuletzt geändert durch Art. ... (Notfallvorrat-Regelung §§
-    5c/5d eingefüh
+  quelle_paragraph: § 5d
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: BtMVV i.d.F. der Bekanntmachung v. 19.12.1998 (BGBl. I S. 74, ber. S. 80), zuletzt geändert durch Art. 2
+    der VO v. 22.06.2021 (BGBl. I S. 2298); §§ 5c/5d (Palliativ-Notfallvorrat) eingefügt durch das Dritte BtMÄndG-Gesetz
 - id: mpbetreibv-§13-bestandsverzeichnis
   titel: Bestandsverzeichnis aller aktiven nicht-implantierbaren Medizinprodukte
   kategorie: arzneimittel
@@ -2602,14 +2674,16 @@ pflichten:
   titel: Einweisung in aktive Medizinprodukte (Beatmung, Absaugung) vor Erstanwendung
   kategorie: arzneimittel
   pfad: pflichten/arzneimittel/mpbetreibv-§4-einweisung-beatmung.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
   quelle_paragraph: § 4
-  quelle_abgerufen: '2026-06-03'
+  quelle_abgerufen: '2026-06-06'
   quelle_fassung: MPBetreibV neu gefasst durch Bekanntmachung vom 14.02.2025; § 4 amtliche Überschrift "Allgemeine Anforderungen"
+    (Einweisung in ordnungsgemäße Handhabung in Abs. 3 Satz 1; Betreiberpflicht nur eingewiesene Personen zu beauftragen in
+    Abs. 5 Satz 1)
 - id: mpbetreibv-§6-beauftragte-mp-sicherheit
   titel: Beauftragte:r fuer Medizinproduktesicherheit (ab > 20 Beschaeftigten)
   kategorie: arzneimittel
@@ -2653,28 +2727,30 @@ pflichten:
   titel: Brandschutzhelfer ausbilden (Theorie + Praxis, Auffrischung alle 3-5 Jahre)
   kategorie: brandschutz
   pfad: pflichten/brandschutz/asr-a22-brandschutzhelfer-ausbildung.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: DGUV Information 205-023 (Brandschutzhelfer — Ausbildung und Befähigung) i. V. m. ASR A2.2 Punkt 7.3 und
     § 12 Arbeitsschutzgesetz (Unterweisung)
   quelle_paragraph: DGUV Information 205-023 Abschnitt 3 (Ausbildung) und Abschnitt 4 (Fortbildung)
-  quelle_abgerufen: '2026-05-30'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: DGUV Information 205-023, Ausgabe/Stand November 2019 (Erstausgabe Februar 2014); ASR A2.2 Ausgabe Mai 2018
+    (zul. geänd.
 - id: asr-a22-brandschutzhelfer
   titel: Brandschutzhelfer bestellen (mindestens 5 % der Beschäftigten)
   kategorie: brandschutz
   pfad: pflichten/brandschutz/asr-a22-brandschutzhelfer.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Technische Regel für Arbeitsstätten ASR A2.2 (Maßnahmen gegen Brände) i. V. m. § 10 Abs. 2 Arbeitsschutzgesetz
     (ArbSchG) und § 4 Abs. 4 Arbeitsstättenverordnung (ArbStättV)
   quelle_paragraph: ASR A2.2 Punkt 7.3 i. V. m. § 10 Abs. 2 ArbSchG
-  quelle_abgerufen: '2026-05-30'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: ASR A2.2, Ausgabe Mai 2018 (zuletzt geänderte Fassung GMBl); ArbSchG / ArbStättV jeweils geltende Fassung
+    Stand 2026
 - id: brandschutz-feuerloescher-pruefung
   titel: Feuerlöscher alle 2 Jahre prüfen lassen (Sachkundigen-Prüfung)
   kategorie: brandschutz
@@ -2725,10 +2801,10 @@ pflichten:
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Technische Regel für Arbeitsstätten ASR A2.2 „Maßnahmen gegen Brände"
-  quelle_paragraph: Pkt. 6.2 und Pkt. 7.3
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'ASR A2.2 Ausgabe Mai 2018 (GMBl 2018, S. 446); zuletzt geändert GMBl 2025, S. 365 (Mai-2025-Änderung: Begriffsbestimmung'
+  quelle_gesetz: Technische Regel für Arbeitsstätten ASR A2.2 „Maßnahmen gegen Brände" (i.V.m. § 10 Abs. 2 ArbSchG)
+  quelle_paragraph: Pkt. 7.3 (Brandschutzhelfer)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018, S. 446), zuletzt geändert GMBl 2025, S. 365
 - id: aufbewahrung-personalakte
   titel: Aufbewahrungsfristen Personalakten nach Ausscheiden (3 / 6 / 10 Jahre + DSGVO-Löschung)
   kategorie: datenschutz
@@ -2965,111 +3041,115 @@ pflichten:
   titel: Interne Hygiene-Begehung zur Überprüfung des Hygieneplans
   kategorie: hygiene
   pfad: pflichten/hygiene/hygiene-begehung-intern.yaml
-  atlas_reife: entwurf
+  atlas_reife: ueberarbeitung
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
-  quelle_gesetz: Infektionsschutzgesetz (IfSG) — §§ 23, 36 i.V.m. Länder-Hygieneverordnungen (z.B. MedHygVO BW, HygVO NRW)
-  quelle_paragraph: § 36 Abs. 1 i.V.m. § 23 IfSG
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_gesetz: Infektionsschutzgesetz (IfSG) — § 35 Abs. 1 (infektionshygienische Anforderungen, Hygieneplan und Überwachung
+    für stationäre/teilstationäre Einrichtungen und ambulante Pflegedienste)
+  quelle_paragraph: § 35 Abs. 1 Satz 1 und Satz 3 IfSG
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: IfSG geltende Fassung, abgerufen 2026-06-06 (gesetze-im-internet.de)
 - id: hygiene-empfehlungen-rki-fachverband
   titel: Hygienemaßnahmen am Stand der KRINKO-Empfehlungen ausrichten
   kategorie: hygiene
   pfad: pflichten/hygiene/hygiene-empfehlungen-rki-fachverband.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
   quelle_gesetz: Infektionsschutzgesetz (IfSG) i.V.m. KRINKO-Empfehlung "Infektionsprävention in Heimen" (Bundesgesundheitsblatt
     2005, 48:1061-1080)
   quelle_paragraph: § 23 Abs. 3 IfSG i.V.m. § 36 IfSG
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: IfSG i.d.F. ab Inkrafttreten § 35 (eingeführt durch Gesetz zur Stärkung des Gesundheitsschutzes; aktueller
+    Gesetzesstand
 - id: ifsg-belehrung-§43
   titel: Belehrung nach §43 IfSG für Mitarbeitende mit Lebensmittelkontakt (Hauswirtschaft, Essen zubereiten/anreichen)
   kategorie: hygiene
   pfad: pflichten/hygiene/ifsg-belehrung-§43.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Infektionsschutzgesetz (IfSG)
   quelle_paragraph: § 43
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: IfSG i.d.F. der Bekanntmachung, abgerufen über gesetze-im-internet.de (Bundesfassung, gültig 2026-06-06)
 - id: ifsg-hygieneplan-§36
   titel: Schriftlicher Hygieneplan vor Aufnahme des Betriebs (IfSG §36)
   kategorie: hygiene
   pfad: pflichten/hygiene/ifsg-hygieneplan-§36.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Infektionsschutzgesetz (IfSG)
-  quelle_paragraph: § 36 Abs. 1
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_paragraph: § 35 Abs. 1 Satz 3
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: Aktuelle geltende Fassung (abgerufen 2026-06-06, gesetze-im-internet.de / dejure.org)
 - id: ifsg-meldepflicht-§6
   titel: Meldepflicht für Infektionskrankheiten nach §6 IfSG an das Gesundheitsamt
   kategorie: hygiene
   pfad: pflichten/hygiene/ifsg-meldepflicht-§6.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Infektionsschutzgesetz (IfSG)
   quelle_paragraph: § 6 i.V.m. § 8 und § 9
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: gesetze-im-internet.de, abgerufen 2026-06-06 (aktuelle konsolidierte Fassung); §6 Meldepflichten für Krankheiten,
+    §8 mel
 - id: ifsg-meldepflicht-§§6-8
   titel: Meldung meldepflichtiger Erkrankungen an das Gesundheitsamt
   kategorie: hygiene
   pfad: pflichten/hygiene/ifsg-meldepflicht-§§6-8.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Infektionsschutzgesetz (IfSG)
   quelle_paragraph: §§ 6, 7, 8 (i. V. m. § 9)
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: IfSG, geltende Fassung (gesetze-im-internet.de, abgerufen 2026-06-06)
 - id: ifsg-meldepflichten-pflege
   titel: Meldung von Häufungen meldepflichtiger Infektionen an das Gesundheitsamt
   kategorie: hygiene
   pfad: pflichten/hygiene/ifsg-meldepflichten-pflege.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
   quelle_gesetz: Infektionsschutzgesetz (IfSG)
-  quelle_paragraph: § 6 Abs. 3 i.V.m. § 8 Abs. 1 Nr. 7 und § 9 Abs. 3
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_paragraph: § 6 Abs. 1 Satz 1 Nr. 2 i.V.m. § 8 Abs. 1 Nr. 7 und § 9 Abs. 3
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: IfSG i.d.F. gesetze-im-internet.de (DEMIS-/§ 14-Stand), abgerufen 2026-06-06
 - id: ifsg-meldung-vorfall
   titel: Meldung an Gesundheitsamt bei meldepflichtigem Infektionsverdacht oder -fall
   kategorie: hygiene
   pfad: pflichten/hygiene/ifsg-meldung-vorfall.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Infektionsschutzgesetz (IfSG)
   quelle_paragraph: §§ 6, 8, 9
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: IfSG i.d.F. der Bekanntmachung, geltende Fassung Stand 2026-06-06 (gesetze-im-internet.de / juris)
 - id: kuechenpflege-haccp-tagespflege
   titel: HACCP-Eigenkontrolle und Temperaturdokumentation bei Speisenausgabe in der Tagespflege
   kategorie: hygiene
   pfad: pflichten/hygiene/kuechenpflege-haccp-tagespflege.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung (LMHV)
   quelle_paragraph: Art. 5 VO (EG) 852/2004; § 3 LMHV
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'VO (EG) 852/2004 konsolidiert i.d.F. vom 24.03.2021 (02004R0852-20210324); LMHV i.d.F. der Bekanntmachung
+    2007, zuletzt '
 - id: mdqpr-hygiene-grundlage-ambulant
   titel: Hygiene- und Infektionsschutz im ambulanten Pflegedienst — Grundlage MuG/§113 SGB XI (nicht Landes-MedHygVO)
   kategorie: hygiene
@@ -3088,51 +3168,55 @@ pflichten:
   titel: Aufbereitung von Medizinprodukten nach KRINKO/BfArM-Empfehlung
   kategorie: hygiene
   pfad: pflichten/hygiene/medizinprodukte-aufbereitung-empfehlung.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
   quelle_gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV) i.V.m. KRINKO/BfArM-Empfehlung 2012
   quelle_paragraph: § 8 MPBetreibV
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: MPBetreibV in der ab 2025 geltenden Fassung (Stammfassung BGBl. I 2017 Nr. 49 S. 3146, zuletzt geändert;
+    konsolidiert au
 - id: rki-haendehygiene-empfehlung
   titel: KRINKO-Empfehlung Händehygiene im Pflegedienst umsetzen
   kategorie: hygiene
   pfad: pflichten/hygiene/rki-haendehygiene-empfehlung.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: KRINKO-Empfehlung „Händehygiene in Einrichtungen des Gesundheitswesens" (RKI/KRINKO 2016)
   quelle_paragraph: Bundesgesundheitsblatt 59 (2016) 1189–1220
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: KRINKO-Empfehlung 2016 (Bundesgesundheitsblatt 59:1189–1220), inkl. Erratum 2016 (59:1503); RKI-PDF Stand
+    v=6. § 35 IfSG
 - id: rolle-hygienebeauftragte-pflegefachkraft
   titel: Hygienebeauftragte Pflegefachkraft (HBPK) benennen und qualifizieren
   kategorie: hygiene
   pfad: pflichten/hygiene/rolle-hygienebeauftragte-pflegefachkraft.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Infektionsschutzgesetz (IfSG) i.V.m. KRINKO-Empfehlungen und Medizinhygiene-Verordnungen der Laender
   quelle_paragraph: § 23 IfSG (Verordnungsermaechtigung Abs. 8) i.V.m. § 36 IfSG; KRINKO-Empfehlung "Infektionspraevention
     in Heimen" 2005
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: IfSG i.d.F. der Bekanntmachung, abgerufen 2026-06-06; BayMedHygV § 9 (gesetze-bayern.de); SGB XI § 113 (dejure.org);
+    TRB
 - id: tagespflege-lebensmittelhygiene-haccp
   titel: HACCP-Eigenkontrollkonzept und Lebensmittelhygiene in der Tagespflege-Küche
   kategorie: hygiene
   pfad: pflichten/hygiene/tagespflege-lebensmittelhygiene-haccp.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung (LMHV)
   quelle_paragraph: Art. 5 VO (EG) 852/2004; § 3, § 4 LMHV
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: VO (EG) 852/2004 konsolidierte Fassung Stand 20.04.2009 (02004R0852-20090420); LMHV i.d.F. vom 08.08.2007,
+    zuletzt geänd
 - id: digab-empfehlung-1-zu-1-aki
   titel: 1:1-Versorgung mit beatmungsqualifizierter Pflegefachkraft bei invasiver außerklinischer Intensivpflege (DIGAB-Standard)
   kategorie: intensivpflege
@@ -4422,15 +4506,17 @@ pflichten:
   titel: Schwerwiegende Vorkommnisse mit Medizinprodukten an BfArM melden
   kategorie: medizinprodukte
   pfad: pflichten/medizinprodukte/mpbetreibv-vorkommnis-meldung-bfarm.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Medizinprodukterecht-Durchführungsgesetz (MPDG) i.V.m. Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  quelle_paragraph: MPDG § 83; MPBetreibV § 3
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'MPAMIV vom 21.04.2021 (BGBl. I S. 833), zuletzt geändert (§ 7) mWv 26.05.2022; in der zum Abrufdatum geltenden
-    Fassung. '
+  quelle_gesetz: Medizinprodukte-Anwendermelde- und Informationsverordnung (MPAMIV) — Verordnung über die Meldung von mutmaßlichen
+    schwerwiegenden Vorkommnissen bei Medizinprodukten sowie zum Informationsaustausch der zuständigen Behörden; Sanktion
+    über Medizinprodukterecht-Durchführungsgesetz (MPDG)
+  quelle_paragraph: MPAMIV § 3 (Meldepflicht)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: MPAMIV vom 21.04.2021 (BGBl. I S. 833), geändert durch Art. 2 der Verordnung vom 21.04.2021 (BGBl. I S.
+    833); in der zum Abrufdatum geltenden Fassung.
 - id: abrechnungsbetrug-strafrecht
   titel: Compliance-Konzept gegen Abrechnungsbetrug (§§ 263, 263a StGB)
   kategorie: patientenrechte
@@ -4547,12 +4633,14 @@ pflichten:
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung und -darstellung in der ambulanten Pflege
-    (MuG ambulant) nach § 113 SGB XI; ergänzend QPR ambulant nach § 114a SGB XI
-  quelle_paragraph: § 113 SGB XI (MuG); § 114a SGB XI (QPR)
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'MuG ambulant: i.d.F. vom 27.05.2011, zuletzt geändert 24.10.2023, in Kraft seit 01.02.2024 (geprüfter PDF-Stand
-    selbst t'
+  quelle_gesetz: Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität für die ambulante Pflege (MuG
+    ambulant, Teil 1a) nach § 113 SGB XI; verbindlich über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; ergänzend QPR ambulante
+    Pflege Teil 1a nach § 114a SGB XI
+  quelle_paragraph: § 113 SGB XI ("Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität"), Verbindlichkeit
+    aus § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; QPR aus § 114a SGB XI ("Durchführung der Qualitätsprüfungen")
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: MuG ambulant Teil 1a i.d.F. vom 28.04.2025, gültig ab 01.07.2026 (ersetzt Fassung 24.10.2023); QPR ambulante
+    Pflege Teil 1a Stand 2026, gültig ab 01.07.2026
 - id: mug-ambulant-schluesselverwaltung-klient
   titel: Schlüssel-Verwaltungsregelung für Klienten-Schlüssel (Schlüsselbuch + Quittung)
   kategorie: patientenrechte
@@ -4571,15 +4659,16 @@ pflichten:
   titel: Trennung Anbieterverantwortung in ambulant betreuter Pflege-WG (keine heimähnliche Struktur)
   kategorie: patientenrechte
   pfad: pflichten/patientenrechte/pflege-wg-38a-anbieterverantwortungstrennung.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Elftes Buch Sozialgesetzbuch (SGB XI)
-  quelle_paragraph: § 38a
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: § 45f SGB XI in der Fassung des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege vom
-    22.12.2025 (B
+  quelle_paragraph: § 45f
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: § 45f SGB XI in der Fassung des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege (BEEP)
+    vom 22.12.2025 (BGBl. 2025 I Nr. 371), in Kraft seit 01.01.2026; der frühere § 38a SGB XI wurde zu diesem Datum aufgehoben,
+    der Inhalt (Wohngruppenzuschlag) ist in § 45f SGB XI überführt
 - id: pflegeberatung-37-3-sgbxi
   titel: Beratungseinsatz bei Pflegegeld-Empfängern nach § 37 Abs. 3 SGB XI
   kategorie: patientenrechte
@@ -4623,14 +4712,14 @@ pflichten:
   titel: Schriftlicher Pflegevertrag mit Klient:in nach § 120 SGB XI
   kategorie: patientenrechte
   pfad: pflichten/patientenrechte/pflegevertrag-mit-klienten.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) - Soziale Pflegeversicherung
   quelle_paragraph: § 120
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI § 120 in der aktuell geltenden Fassung (abgerufen gesetze-im-internet.de, 2026-06-06)
 - id: pflichten-pflege-charta-aufnahme
   titel: Pflege-Charta im Aufnahmegespraech aushaendigen und besprechen (Selbstverpflichtung)
   kategorie: patientenrechte
@@ -4798,15 +4887,15 @@ pflichten:
   titel: Erweitertes Führungszeugnis für alle Mitarbeitenden mit Patientenkontakt
   kategorie: personalqualifikation
   pfad: pflichten/personalqualifikation/erweitertes-fuehrungszeugnis-§72a.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Bundeszentralregistergesetz (BZRG) i.V.m. SGB XI § 75 Landesrahmenverträge
-  quelle_paragraph: § 30a BZRG; § 75 SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB XII § 75 i.d.F. seit BTHG-Umstellung (eFZ-Regelung in Kraft seit 1.1.2017); aktuell geltende Fassung
-    2026 abgerufen
+  quelle_gesetz: SGB XII § 75 Abs. 2 i.V.m. Bundeszentralregistergesetz (BZRG) § 30a Abs. 1
+  quelle_paragraph: § 75 Abs. 2 Satz 3 und 4 SGB XII; § 30a Abs. 1 BZRG
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: § 75 Abs. 2 SGB XII i.d.F. seit BTHG/Bundesteilhabegesetz (Führungszeugnis-Regelung in Kraft seit 1.1.2017);
+    Live-Stand 2026-06-06 abgerufen
 - id: ethik-kodex-icn-dbfk
   titel: ICN-Ethikkodex / DBfK-Ethikrichtlinien als fachlicher Referenzrahmen
   kategorie: personalqualifikation
@@ -4823,17 +4912,19 @@ pflichten:
   titel: 'Fortbildung Pflegefachkräfte: 24 h/Jahr (Verbandsempfehlung / Kammer-Pflicht)'
   kategorie: personalqualifikation
   pfad: pflichten/personalqualifikation/fortbildungs-pflicht-verband.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Verbandsempfehlung bpa/ABVP (De-facto-Branchenstandard); ergänzend Berufsordnungen der Landespflegekammern
-    (z.B. HeilBG RP / Berufsordnung LPflK RP); MD-QPR-Prüfsystematik nach § 114 ff. SGB XI
-  quelle_paragraph: kein bundeseinheitlicher §; siehe SGB XI § 112a / § 113 (Qualitätsmaßstäbe) und kammerrechtliche Berufsordnungen
-    in RP/SH/NRW
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'PflAPrV i.d.F. der Bek. (geltende Fassung Stand 2026); Fortbildungsordnung LPflK RP in Kraft seit 01.07.2025;
-    §132a SGB '
+  quelle_gesetz: 'Praxisanleiter-Fortbildung: § 4 Abs. 3 Satz 1 PflAPrV (mind. 24 h/Jahr berufspaedagogisch); ergaenzend §
+    132a Abs. 1 SGB V (Rahmenempfehlungen haeusliche Krankenpflege, Qualitaetssicherung/Fortbildung) sowie Berufs-/Fortbildungsordnungen
+    der Landespflegekammern (z.B. Fortbildungsordnung LPflK RP). KEINE bundeseinheitliche gesetzliche Stundenzahl fuer alle
+    Pflegefachkraefte; allgemeine Fortbildung ist faktischer MD-Pruefmassstab.'
+  quelle_paragraph: '§ 4 Abs. 3 Satz 1 PflAPrV (Praxisanleiter, 24 h/Jahr); § 132a Abs. 1 SGB V; Fortbildungsordnung/Berufsordnung
+    Landespflegekammer (RLP: 40 Fortbildungspunkte/2 Jahre); §§ 112a, 113 SGB XI nur als genereller QM-Rahmen'
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: PflAPrV geltende Fassung (Stand 2026), § 4 Abs. 3; Fortbildungsordnung der Landespflegekammer Rheinland-Pfalz
+    in Kraft seit 01.07.2025; § 132a SGB V geltende Fassung
 - id: fuehrungszeugnis-einsicht
   titel: Einsicht in erweitertes Führungszeugnis bei Personal mit Kontakt zu Minderjährigen
   kategorie: personalqualifikation
@@ -5059,15 +5150,16 @@ pflichten:
   titel: Inklusionsbeauftragte:n schriftlich bestellen (ab 20 Arbeitsplätzen)
   kategorie: personalqualifikation
   pfad: pflichten/personalqualifikation/rolle-inklusionsbeauftragte-sgb-ix-§181.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Sozialgesetzbuch Neuntes Buch (SGB IX) — Rehabilitation und Teilhabe von Menschen mit Behinderungen
   quelle_paragraph: § 181
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'SGB IX i.d.F. ab 01.01.2018 (BTHG); § 181 seit Inkrafttreten unverändert. Amtl. Wortlaut: "Der Arbeitgeber
-    bestellt eine'
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'SGB IX i.d.F. ab 01.01.2018 (BTHG); § 181 seit Inkrafttreten unverändert. Amtl. Wortlaut Satz 1: "Der Arbeitgeber
+    bestellt einen Inklusionsbeauftragten, der ihn in Angelegenheiten schwerbehinderter Menschen verantwortlich vertritt;
+    falls erforderlich, können mehrere Inklusionsbeauftragte bestellt werden." (verifiziert 2026-06-06)'
 - id: rolle-pdl-anwesenheit
   titel: Mindestpräsenz der verantwortlichen Pflegedienstleitung (PDL) im Dienst
   kategorie: personalqualifikation
@@ -5151,15 +5243,19 @@ pflichten:
   titel: SAPV-Team — Strukturqualität (Palliative-Care-Weiterbildung, multiprofessionelles Team, 24/7-Rufbereitschaft)
   kategorie: personalqualifikation
   pfad: pflichten/personalqualifikation/sapv-team-strukturqualitaet.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch V (SGB V) i.V.m. SAPV-Richtlinie des G-BA
-  quelle_paragraph: § 37b SGB V; § 132d SGB V; SAPV-RL G-BA
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: § 37b/§ 132d SGB V aktuell geltende Fassung; SAPV-RL G-BA i.d.F. vom 15.09.2022, in Kraft 24.11.2022 (Erstfassung
-    20.12.
+  quelle_gesetz: Sozialgesetzbuch V (SGB V) i.V.m. Bundesrahmenvertrag SAPV nach § 132d Abs. 1 Satz 1 SGB V (26.10.2022) und
+    SAPV-Richtlinie des G-BA
+  quelle_paragraph: § 37b Abs. 1 SGB V (Anspruch); § 37b Abs. 3 SGB V i.V.m. § 92 Abs. 1 Satz 2 Nr. 14 SGB V (Ermächtigung
+    G-BA-RL); § 132d Abs. 1 Satz 1 SGB V (Bundesrahmenvertrag) und Satz 6 (regionale Versorgungsverträge); Bundesrahmenvertrag
+    SAPV Erwachsene § 3 (Organisation/Mindestpersonal/24-Std-Rufbereitschaft), § 7 (Personelle Anforderungen/Qualifikation);
+    SAPV-RL G-BA § 5 Abs. 1 (curriculare Weiterbildung Palliative Care)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: § 37b/§ 132d SGB V aktuell geltende Fassung; Bundesrahmenvertrag SAPV (Erwachsene) nach § 132d Abs. 1 Satz
+    1 SGB V vom 26.10.2022; SAPV-RL G-BA i.d.F. vom 15.09.2022, in Kraft 24.11.2022 (Erstfassung 11.03.2008)
 - id: sgb-xi-§71-pdl-qualifikation-bestellung
   titel: Verantwortliche Pflegefachkraft (PDL) — Qualifikation und schriftliche Bestellung nach § 71 SGB XI
   kategorie: personalqualifikation
@@ -5177,15 +5273,19 @@ pflichten:
   titel: PDL-Vertretungsregelung — dauerhafte Sicherstellung von PDL und Stellvertretung, Meldung bei Wechsel
   kategorie: personalqualifikation
   pfad: pflichten/personalqualifikation/sgb-xi-§71-pdl-vertretung.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
   quelle_gesetz: Sozialgesetzbuch XI (SGB XI) — Soziale Pflegeversicherung
-  quelle_paragraph: § 71 Abs. 2 i.V.m. § 72 Abs. 3 und § 74 SGB XI; Maßstäbe und Grundsätze (MuG) nach § 113 SGB XI ambulant;
-    Landesrahmenverträge nach § 75 SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB XI Fassung Stand 2026, zuletzt geändert durch Art. 8 des Gesetzes vom 16.04.2026; Begrifflichkeit "Pflegefachperson"
+  quelle_paragraph: § 71 Abs. 1 SGB XI (ambulante Pflegeeinrichtungen/Pflegedienste — Versorgung unter ständiger Verantwortung
+    einer ausgebildeten Pflegefachperson) bzw. § 71 Abs. 2 SGB XI (stationäre/teilstationäre Pflegeeinrichtungen); Qualifikationsanforderungen
+    der verantwortlichen Pflegefachperson in § 71 Abs. 3 SGB XI; Zulassungsvoraussetzung über § 72 Abs. 3 Satz 1 Nr. 1 SGB
+    XI (Einrichtung muss den Anforderungen des § 71 genügen); Maßstäbe und Grundsätze (MuG) nach § 113 SGB XI ambulant; Landesrahmenverträge
+    nach § 75 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI, Stand zuletzt geändert 2026; § 71 verwendet den Begriff "ausgebildete Pflegefachperson" (BEEP/PflBG-Terminologie),
+    Qualifikation der verantwortlichen Pflegefachperson in § 71 Abs. 3
 - id: vf-verantwortliche-fachkraft-75-bb
   titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Brandenburg
   kategorie: personalqualifikation
@@ -5289,7 +5389,7 @@ pflichten:
     konkretisierende vdek-Hessen-Merkblatt "Erläuterungen zum Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen"
     (Stand September 2024) der Landesverbände der Pflegekassen in Hessen, das die fachlichen VF-Voraussetzungen ausbuchstabiert.'
   quelle_paragraph: § 75 SGB XI (Landesrahmenvertrag)
-  quelle_abgerufen: '2026-06-03'
+  quelle_abgerufen: '2026-06-06'
   quelle_fassung: 'Versorgungsvertrag §72 SGB XI: Fassung gültig ab 01.09.2022. Zulassungs-Merkblatt: Stand September 2024.'
 - id: vf-verantwortliche-fachkraft-75-hh
   titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Hamburg
@@ -5439,7 +5539,7 @@ pflichten:
     Die konkreten VF-Kriterien sind im Rahmenvertrag NICHT ausnormiert, sondern per § 17 Abs. 4 i.V.m. § 80 SGB XI (Qualitätsvereinbarung
     / Anlage 1 "Qualitätsrichtlinien nach § 80 SGB XI") sowie bundesrechtlich § 71 SGB XI delegiert.'
   quelle_paragraph: § 75 SGB XI (Landesrahmenvertrag)
-  quelle_abgerufen: '2026-06-03'
+  quelle_abgerufen: '2026-06-06'
   quelle_fassung: Unterzeichnet Magdeburg, 21.04.1995; spätere Protokollnotiz/Anlage 3 mit Wirkung vom 01.08.1999. Einzige
     öffentlich im V
 - id: vf-verantwortliche-fachkraft-75-th
@@ -5493,16 +5593,18 @@ pflichten:
   titel: Individueller Notfall- und Eskalationsplan bei außerklinischer Beatmung (Strom-/Geräteausfall, Trachealkanülen-Notfall)
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/beatmung-notfallplan-stromausfall.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Richtlinie des G-BA zur Verordnung von außerklinischer Intensivpflege (AKI-RL) i.V.m. Medizinprodukte-Betreiberverordnung
-    (MPBetreibV)
-  quelle_paragraph: AKI-RL (Anforderungen an Leistungserbringer / Versorgungskonzept) i.V.m. § 4 MPBetreibV
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'AKIEmpf: beschlossen 03.04.2023, in Kraft 01.07.2023 (aktuell gültig). AKI-RL (G-BA): Fassung 2025-06-18,
-    in Kraft 01.07'
+  quelle_gesetz: Rahmenempfehlung nach § 132l Abs. 1 SGB V zur außerklinischen Intensivpflege (AKIEmpf, GKV-Spitzenverband)
+    i.V.m. Richtlinie des G-BA über die Verordnung von außerklinischer Intensivpflege (AKI-RL); ergänzend § 4 MPBetreibV (betriebssichere
+    Anwendung)
+  quelle_paragraph: § 132l Abs. 1 SGB V (AKIEmpf — Qualitätsanforderungen an die Leistungserbringung, individuelles Notfallmanagement)
+    i.V.m. AKI-RL (Anforderungen an die Leistungserbringung / Versorgungskonzept) und § 4 MPBetreibV
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'AKI-RL (G-BA): aktuelle Fassung, zuletzt geändert 22.01.2026 (BAnz AT 31.03.2026 B4), in Kraft 01.04.2026;
+    AKIEmpf (§ 132l Abs. 1 SGB V) vom 03.04.2023, in Kraft 01.07.2023'
 - id: beschwerdemanagement-konzept-verband
   titel: Schriftliches Beschwerdemanagement-Konzept (Verfahrensanweisung, Auswertung, Maßnahmen-Tracking)
   kategorie: qualitaetsmanagement
@@ -5533,29 +5635,31 @@ pflichten:
   titel: Expertenstandard Schmerzmanagement bei akuten Schmerzen anwenden
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/dnqp-expertenstandard-schmerz-akut.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege bei akuten Schmerzen
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'SGB XI in der Fassung nach PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155); § 113a aufgehoben/weggefallen
-    mit Wirkung zum '
+  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege, Aktualisierung
+    2020 (kombiniert akute + chronische Schmerzen)
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI (zuvor § 113a SGB XI, zum 01.07.2023 aufgehoben)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI nach PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155); § 113a SGB XI mit Wirkung zum 01.07.2023 aufgehoben
+    (weggefallen). Verbindlichkeitsanker nunmehr § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI. DNQP-Expertenstandard Schmerzmanagement
+    in der Pflege, Aktualisierung 2020 (kombiniert akut + chronisch), anwendbar seit August 2020.
 - id: dnqp-expertenstandard-schmerz-chronisch
   titel: Expertenstandard Schmerzmanagement bei chronischen Schmerzen anwenden
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/dnqp-expertenstandard-schmerz-chronisch.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege bei chronischen
-    Schmerzen
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'SGB XI § 11: Fassung gültig; § 113a SGB XI aufgehoben durch PUEG v. 19.06.2023 (BGBl. 2023 I Nr. 155) m.W.v.
-    01.07.2023 '
+  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Schmerzmanagement in der Pflege (Aktualisierung
+    2020/2024; chronischer Schmerz integriert)
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI § 11 Abs. 1 + § 113 Abs. 1 (Fassung gültig); § 113a SGB XI aufgehoben durch PUEG v. 19.06.2023 (BGBl.
+    2023 I Nr. 155) m.W.v. 01.07.2023 ("(weggefallen)").
 - id: erreichbarkeit-24-7
   titel: Ständige Erreichbarkeit (24/7) für Klient:innen sicherstellen
   kategorie: qualitaetsmanagement
@@ -5573,43 +5677,47 @@ pflichten:
   titel: Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-beziehungsgestaltung-demenz-dnqp.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: DNQP-Expertenstandard "Beziehungsgestaltung in der Pflege von Menschen mit Demenz" i.V.m. § 113a SGB XI
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: DNQP-Expertenstandard Beziehungsgestaltung Demenz, 1. Auflage 2019 (modellhafte Erprobung Jan–Jun 2018;
-    Aktualisierung s
+  quelle_gesetz: DNQP-Expertenstandard "Beziehungsgestaltung in der Pflege von Menschen mit Demenz" (anerkannter Stand pflegerischer
+    Erkenntnisse / Empfehlung) i.V.m. § 11 Abs. 1 und § 113 Abs. 1 Satz 11 SGB XI (allgemeiner Verbindlichkeitsanker; § 113a
+    SGB XI seit 01.07.2023 weggefallen)
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI (DNQP-Standard = anerkannter Stand/Empfehlung; § 113a SGB
+    XI weggefallen)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: DNQP-Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz, 1. Auflage 2019 (modellhafte
+    Erprobung Jan–Jun 2018; Aktualisierung in Vorbereitung, Stand 06/2026 noch 1. Auflage maßgeblich)
 - id: expertenstandard-beziehungsgestaltung-demenz
   titel: Expertenstandard Beziehungsgestaltung in der Pflege von Menschen mit Demenz implementieren
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-beziehungsgestaltung-demenz.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard Beziehungsgestaltung in der Pflege von
-    Menschen mit Demenz
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a SGB XI aufgehoben durch Pflegeunterstützungs- und
-    -entlastungsgese
+  quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
+  quelle_paragraph: § 11 Abs. 1 Satz 1 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a SGB XI aufgehoben durch Pflegeunterstuetzungs- und
+    -entlastungsgesetz (PUEG) vom 19.06.2023, BGBl. 2023 I Nr. 155
 - id: expertenstandard-chronische-wunden-dnqp
   titel: Expertenstandard Pflege von Menschen mit chronischen Wunden (DNQP) anwenden
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-chronische-wunden-dnqp.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i.V.m. DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden"
-    (2. Aktualisierung 2015)
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'SGB XI in der Fassung mit § 113a weggefallen seit 01.07.2023 (Aufhebung durch Art. 1 PUEG, G. v. 19.06.2023,
-    BGBl. 2023 '
+    (1. Aktualisierung September 2015; 2. Aktualisierung Juni 2025)
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'DNQP-Expertenstandard chronische Wunden: 1. Aktualisierung September 2015, 2. Aktualisierung Juni 2025.
+    Verbindlichkeit über § 11 Abs. 1 SGB XI (allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse) i.V.m. §
+    113 Abs. 1 Satz 11 SGB XI (MuG unmittelbar verbindlich). § 113a SGB XI aufgehoben durch Art. 1 PUEG (G. v. 19.06.2023,
+    BGBl. 2023 I Nr. 155) mit Wirkung zum 01.07.2023.'
 - id: expertenstandard-dekubitusprophylaxe-dnqp
   titel: Expertenstandard Dekubitusprophylaxe (DNQP) umsetzen
   kategorie: qualitaetsmanagement
@@ -5628,85 +5736,98 @@ pflichten:
   titel: DNQP-Expertenstandard Entlassungsmanagement / Schnittstellenmanagement bei Übernahme aus Klinik
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-entlassungsmanagement-dnqp.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, i.V.m. DNQP-Expertenstandard Entlassungsmanagement
-    in der Pflege (2. Aktualisierung 2019)
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: '§ 113a SGB XI: weggefallen seit 01.07.2023 (aufgehoben durch PUEG, Art. 1 Nr. ..., G. v. 19.06.2023 BGBl.
-    I Nr. 155). Er'
+  quelle_gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz
+    11 SGB XI (Verbindlichkeit des anerkannten Stands), i.V.m. DNQP-Expertenstandard Entlassungsmanagement in der Pflege (2.
+    Aktualisierung 2019, Hochschule Osnabrück) — als anerkannter Stand der pflegerischen Erkenntnisse, nicht als § 113a-beschlossener
+    Standard
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: § 113a SGB XI weggefallen seit 01.07.2023 (aufgehoben durch PUEG, G. v. 19.06.2023, BGBl. I Nr. 155). Verbindlichkeitsanker
+    stattdessen § 11 Abs. 1 SGB XI i.V.m. § 113 Abs. 1 Satz 11 SGB XI. DNQP-ES Entlassungsmanagement 2. Aktualisierung 2019
+    = anerkannter Stand/Empfehlung, kein nach § 113a beschlossener Expertenstandard.
 - id: expertenstandard-erhaltung-mobilitaet-dnqp
   titel: Expertenstandard Erhaltung und Foerderung der Mobilitaet (DNQP) anwenden
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-erhaltung-mobilitaet-dnqp.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
-  quelle_gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 113a (Expertenstandards) i.V.m. DNQP-Expertenstandard
-    "Erhaltung und Foerderung der Mobilitaet in der Pflege"
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: '§ 113a SGB XI: "(weggefallen)" — aufgehoben durch PUEG v. 19.06.2023 (BGBl. I), wirksam 01.07.2023. DNQP-Standard
-    Mobili'
+  quelle_gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 11 Abs. 1 (Rechte und Pflichten der
+    Pflegeeinrichtungen, allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse) i.V.m. § 113 Abs. 1 Satz 11 (Maßstäbe
+    und Grundsätze, unmittelbar verbindlich). Der DNQP-Expertenstandard "Erhaltung und Förderung der Mobilität in der Pflege"
+    konkretisiert den anerkannten Stand (Empfehlung). § 113a SGB XI aufgehoben.
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: § 11 Abs. 1 SGB XI (Neugefasst durch Bek. v. 26.5.2017) i.V.m. § 113 Abs. 1 Satz 11 SGB XI (Maßstäbe und
+    Grundsätze unmittelbar verbindlich); § 113a SGB XI aufgehoben durch PUEG v. 19.06.2023 (BGBl. 2023 I Nr. 155) m.W.v. 01.07.2023
+    — gesetze-im-internet.de zeigt "§ 113a (weggefallen)". DNQP-Expertenstandard Mobilität, 1. Aktualisierung 2020, ist fachlich
+    anerkannter Stand / Empfehlung, keine eigenständige statutarische Pflicht.
 - id: expertenstandard-ernaehrung
   titel: Expertenstandard Ernährungsmanagement (orale Ernährung) umsetzen und dokumentieren
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-ernaehrung.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung und Förderung
-    der oralen Ernährung in der Pflege" (2. Aktualisierung 2017)
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a aufgehoben durch PUEG (G. v. 19.06.2023, BGBl. 2023
-    I Nr. 155) m.W
+  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. den nach § 113b SGB XI entwickelten bundeseinheitlichen Expertenstandards
+    (BEEP); fachlich gestützt auf den DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung und Förderung der oralen Ernährung
+    in der Pflege" (2. Aktualisierung 2017) als anerkannter Stand pflegerischer Erkenntnisse
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a a.F. (Verbindlichkeit der Expertenstandards) aufgehoben
+    durch PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) m.W. 01.07.2023 — Verbindlichkeit der Maßstäbe/Grundsätze nun über
+    § 113 Abs. 1 Satz 11 SGB XI ("unmittelbar verbindlich" für zugelassene Pflegeeinrichtungen)
 - id: expertenstandard-ernaehrungsmanagement-dnqp
   titel: Mangelernährungs-Screening und Ernährungsmanagement nach DNQP-Expertenstandard
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-ernaehrungsmanagement-dnqp.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung und Förderung
-    der oralen Ernährung in der Pflege"
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB XI Stand der Onlinefassung gesetze-im-internet.de (abgerufen 03.06.2026); § 113a SGB XI aufgehoben durch
-    PUEG v. 19.
+    der oralen Ernährung in der Pflege" (1. Aktualisierung 2017, Hochschule Osnabrück)
+  quelle_paragraph: § 11 Abs. 1 SGB XI i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI Onlinefassung gesetze-im-internet.de (abgerufen 06.06.2026). § 113a SGB XI durch PUEG v. 19.06.2023
+    (BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben ("§ 113a (weggefallen)"); Verbindlichkeit für SGB-XI-Versorger nunmehr
+    über § 11 Abs. 1 (allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse) i.V.m. den nach § 113 Abs. 1 vereinbarten
+    Maßstäben und Grundsätzen (BEEP-Stand), die nach § 113 Abs. 1 Satz 11 SGB XI unmittelbar verbindlich sind.
 - id: expertenstandard-kontinenz
   titel: Expertenstandard Förderung der Harnkontinenz umsetzen
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-kontinenz.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Förderung der Harnkontinenz in der Pflege"
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB XI § 113 in der aktuell geltenden Fassung (zuletzt geändert u.a. durch PUEG v. 19.06.2023 — Wegfall
-    § 113a zum 01.07
+  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Kontinenzförderung in der Pflege" (2. Aktualisierung
+    2024)
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a aufgehoben durch PUEG v. 19.06.2023, BGBl. 2023 I
+    Nr. 155); DNQP-Expertenstandard Kontinenzförderung 2. Aktualisierung 2024
 - id: expertenstandard-kontinenzfoerderung-dnqp
   titel: Expertenstandard Förderung der Harnkontinenz (DNQP) umsetzen
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-kontinenzfoerderung-dnqp.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard "Förderung der Harnkontinenz in der Pflege"
-    (1. Aktualisierung 2014)
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: 'SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a weggefallen durch PUEG, Art. 1 G. v. 19.06.2023,
-    BGBl. 2023 I Nr. '
+  quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard "Kontinenzförderung in der Pflege" (2.
+    Aktualisierung 2024)
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a weggefallen durch PUEG, Art. 1 G. v. 19.06.2023, BGBl.
+    2023 I Nr. 155); Verbindlichkeit der DNQP-Expertenstandards über § 11 Abs. 1 SGB XI (allgemein anerkannter Stand medizinisch-pflegerischer
+    Erkenntnisse) i.V.m. § 113 Abs. 1 SGB XI
 - id: expertenstandard-mobilitaet
   titel: Expertenstandard Erhaltung und Förderung der Mobilität in der Pflege
   kategorie: qualitaetsmanagement
@@ -5725,16 +5846,18 @@ pflichten:
   titel: Expertenstandard Schmerzmanagement (akut und chronisch) umsetzen
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-schmerzmanagement-dnqp.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandards Schmerzmanagement in der Pflege (akute Schmerzen,
-    1. Aktualisierung 2011; chronische Schmerzen, 1. Aktualisierung 2020)
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (nach PUEG vom 19.06.2023, BGBl. I Nr. 155); DNQP-Expertenstandard
-    Schmerz
+  quelle_gesetz: Sozialgesetzbuch XI (SGB XI), § 11 Abs. 1 (allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse)
+    i.V.m. § 113 Abs. 1 Satz 11 (unmittelbare Verbindlichkeit der Maßstäbe und Grundsätze); DNQP-Expertenstandard Schmerzmanagement
+    in der Pflege (1. Aktualisierung 2020, akute und chronische Schmerzen zusammengeführt) als anerkannter Stand des pflegerischen
+    Wissens / Empfehlung
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (nach PUEG vom 19.06.2023, BGBl. I Nr. 155 — § 113a aufgehoben);
+    DNQP-Expertenstandard Schmerzmanagement in der Pflege, 1. Aktualisierung 2020
 - id: expertenstandard-sturzprophylaxe-dnqp
   titel: Expertenstandard Sturzprophylaxe (DNQP) verbindlich anwenden
   kategorie: qualitaetsmanagement
@@ -5752,15 +5875,16 @@ pflichten:
   titel: Anwendung DNQP-Expertenstandard „Pflege von Menschen mit chronischen Wunden"
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/expertenstandard-wunde.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
-  quelle_paragraph: § 113a
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (PUEG, BGBl. 2023 I Nr. 155); § 113a aufgehoben; § 11/§ 113
-    fortgeltend (§
+  quelle_paragraph: § 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI i.d.F. ab 01.01.2026 (zuletzt geänd. durch Gesetz zur Befugniserweiterung und Entbürokratisierung
+    in der Pflege v. 22.12.2025); § 113a durch PUEG v. 19.06.2023 (BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben (weggefallen);
+    Verbindlichkeit fortan über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI (BEEP-Stand)
 - id: gewaltschutzkonzept-pflege
   titel: Schriftliches Gewaltschutzkonzept (Klient:innen und Mitarbeitende)
   kategorie: qualitaetsmanagement
@@ -5824,12 +5948,14 @@ pflichten:
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; G-BA SAPV-Richtlinie; GKV-Empfehlungen
-    nach § 132d Abs. 2 SGB V; DGP-Curriculum Palliative Care für Pflegende (160h)
+  quelle_gesetz: Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; Rahmenvertrag nach § 132d Abs.
+    1 Satz 1 SGB V (SAPV-Erwachsene, i.K. 01.01.2023); G-BA SAPV-Richtlinie; DGP-Curriculum Palliative Care für Pflegende
+    (160h)
   quelle_paragraph: § 37b SGB V, § 132d SGB V
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB V § 132d aktuelle Fassung (HPG-Struktur seit 2015, Frist 30.09.2019 für Rahmenvertrag); Rahmenvertrag
-    SAPV-Erwachsen
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB V § 132d aktuelle Fassung (HPG-Struktur seit 2015, Rahmenvertrag erstmals bis 30.09.2019 nach Abs. 1
+    Satz 1); maßgeblicher Rahmenvertrag SAPV-Erwachsene i.K. 01.01.2023 (§ 3 Abs. 4 Qualifikation Pflegefachpersonen, § 24
+    Abs. 1 Inkrafttreten)
 - id: rolle-qmb-benennung
   titel: QM-Beauftragte:n schriftlich benennen und qualifizieren
   kategorie: qualitaetsmanagement
@@ -5859,39 +5985,45 @@ pflichten:
   titel: Einrichtungsinternes Qualitätsmanagement einführen und weiterentwickeln
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/sgb-xi-§113.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
   quelle_paragraph: § 113
-  quelle_abgerufen: '2026-05-30'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI in der ab 2026-01-01 geltenden Fassung (gesetze-im-internet.de); MuG-ambulant zuletzt geändert 24.10.2023,
+    in Kra
 - id: sgb-xi-§113a-sturzprophylaxe
   titel: Expertenstandard Sturzprophylaxe anwenden (Risikoeinschätzung + Maßnahmen + Sturzprotokoll)
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/sgb-xi-§113a-sturzprophylaxe.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard Sturzprophylaxe in der Pflege
-  quelle_paragraph: § 113a SGB XI
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: SGB XI in der Fassung gültig 2026-06-03. § 113a SGB XI weggefallen durch PUEG (Pflegeunterstützungs- und
-    -entlastungsges
+  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) — § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; inhaltlich konkretisiert durch
+    DNQP-Expertenstandard Sturzprophylaxe in der Pflege (2. Aktualisierung 2022)
+  quelle_paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI in der Fassung gültig 2026-06-06; § 113a SGB XI weggefallen durch PUEG (Pflegeunterstützungs- und
+    -entlastungsgesetz, Art. 1 G. v. 19.06.2023, BGBl. 2023 I Nr. 155) mit Wirkung zum 01.07.2023 — Verbindlichkeit nunmehr
+    über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
 - id: sgb-xi-§113a
   titel: Verbindliche Expertenstandards in der Pflege anwenden
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/sgb-xi-§113a.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
-  quelle_paragraph: § 113a
-  quelle_abgerufen: '2026-05-30'
-  quelle_fassung: ''
+  quelle_paragraph: § 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'SGB XI i.d.F. nach PUEG v. 19.06.2023 (BGBl. I Nr. 155); § 113a mWv 01.07.2023 weggefallen. Verbindlichkeit
+    der Maßstäbe/Grundsätze nun über § 113 Abs. 1 (insb. Satz 11) i.V.m. der materiellen Qualitätspflicht aus § 11 Abs. 1
+    SGB XI. DNQP-Expertenstandards = anerkannter Stand/Empfehlung (z.B. Mobilität: zur freiwilligen Umsetzung empfohlen),
+    keine eigenständig bindende Norm.'
 - id: sis-strukturmodell-einsatz
   titel: Strukturierte Pflegeprozess-Dokumentation (SIS / Strukturmodell oder gleichwertig)
   kategorie: qualitaetsmanagement
@@ -5967,11 +6099,13 @@ pflichten:
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege (AKI-RL)
-    i.V.m. § 37c SGB V und Rahmenempfehlung nach § 132l Abs. 1 SGB V (GKV-Spitzenverband)
-  quelle_paragraph: AKI-RL Übergangsbestimmung (Schlussvorschrift) i.V.m. § 132l SGB V
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: AKI-RL aktuelle Fassung in Kraft seit 01.04.2026 (zuletzt geändert durch Beschluss vom 22.01.2026, BAnz
-    AT 31.03.2026 B4
+    auf Grundlage von § 37c SGB V; ergänzend Versorgung/Vergütung nach § 132l SGB V und Rahmenempfehlung nach § 132l Abs.
+    1 SGB V (GKV-Spitzenverband)
+  quelle_paragraph: § 37c Abs. 1 SGB V (Verordnungsanspruch + G-BA-Auftrag zur AKI-RL) i.V.m. AKI-RL § 5 (Übergangs-/Ausnahmeregelung
+    Potenzialerhebung) und § 5b (Ausnahmeregelung Bestandsfälle); Vergütungsgrundlage § 132l SGB V
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: AKI-RL i.d.F. des Beschlusses vom 18.06.2025, in Kraft seit 01.07.2025 (dauerhafte Ausnahmeregelung Bestandsfälle);
+    vorangegangener Beschluss vom 05.12.2024 (iK 01.01.2025, Verlängerung Übergangsregelung Potenzialerhebung bis 30.06.2025)
 - id: aki-versorgungsvertrag-132l
   titel: Eigener Versorgungsvertrag nach § 132l SGB V für außerklinische Intensivpflege
   kategorie: verwaltung
@@ -6096,14 +6230,14 @@ pflichten:
   titel: Institutionskennzeichen (IK) bei ARGE IK beantragen
   kategorie: verwaltung
   pfad: pflichten/verwaltung/ik-nummer-beantragen.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Sozialgesetzbuch Fünftes Buch (SGB V)
   quelle_paragraph: § 293
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB V § 293, geltende Fassung (zuletzt geändert u.a. durch DVPMG/GVWG; Stand der Abrufseite gesetze-im-internet.de)
 - id: ik-stelle-aenderungsmeldung
   titel: Änderungen am Betrieb der IK-Stelle melden (ARGE-IK)
   kategorie: verwaltung
@@ -6120,15 +6254,15 @@ pflichten:
   titel: Tagesgenaue Arbeitszeit-Aufzeichnung nach Mindestlohngesetz (Zoll-/FKS-Prüfung)
   kategorie: verwaltung
   pfad: pflichten/verwaltung/mindestlohn-zoll-aufzeichnungspflicht.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Mindestlohngesetz (MiLoG)
   quelle_paragraph: § 17
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: MiLoG in der zum 2026-06-03 auf gesetze-im-internet.de veröffentlichten geltenden Fassung; § 2a SchwarzArbG
-    geltende Fas
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: MiLoG in der zum 2026-06-06 auf gesetze-im-internet.de geltenden Fassung; § 2a SchwarzArbG geltende Fassung
+    (gesetze-im-internet.de/buzer.de)
 - id: muschg-mitteilung-aufsicht-§27
   titel: Mitteilung einer Schwangerschaft an die Aufsichtsbehörde
   kategorie: verwaltung
@@ -6152,9 +6286,13 @@ pflichten:
   md_qpr_aspekte: 0
   quelle_gesetz: Nachweisgesetz (NachwG)
   quelle_paragraph: § 2
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: Fassung ab 01.01.2025 (geändert durch das Vierte Bürokratieentlastungsgesetz — BEG IV v. 29.10.2024, BGBl.
-    2024 I Nr. 32
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'Fassung ab 01.01.2025 (geändert durch das Vierte Bürokratieentlastungsgesetz — BEG IV v. 29.10.2024, BGBl.
+    2024 I Nr. 323). Maßgeblich: § 2 Abs. 1 NachwG i.d.F. ab 01.01.2025 — Satz 1 Schriftform als Regelform, Satz 2 NEU: Textform
+    (§ 126b BGB) mit elektronischer Übermittlung als gleichwertige Alternative zulässig (Dokument für AN zugänglich, speicher-
+    und ausdruckbar; Empfangsbestätigung anzufordern); Satz 7 Katalog der 15 wesentlichen Vertragsbedingungen; Satz 8 reine
+    elektronische Form (§ 126a BGB / qualifizierte Signatur) ausgeschlossen; Satz 9 Fristen-Staffelung (1. Arbeitstag / 7.
+    Kalendertag / 1 Monat). Umsetzung EU-RL 2019/1152.'
 - id: pflege-wg-landesheimrecht-wtg
   titel: 'Pflege-WG: Anzeige- und Prüfpflichten nach Landesheimrecht (WTG, HmbWBG, PfleWoqG, WTPG u.a.)'
   kategorie: verwaltung
@@ -6266,16 +6404,17 @@ pflichten:
   titel: Korrekte Abrechnung Verhinderungspflege — Vorpflege-Nachweis, Stundenabgrenzung, KZP-Budget-Übertragung
   kategorie: verwaltung
   pfad: pflichten/verwaltung/verhinderungspflege-abrechnung-39.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — § 39 Häusliche Pflege bei Verhinderung der Pflegeperson, i.V.m. §
-    42 Kurzzeitpflege
-  quelle_paragraph: § 39, § 42
-  quelle_abgerufen: '2026-06-03'
-  quelle_fassung: Fassung gültig seit 01.07.2025 (geändert durch PUEG); Leistungsbeträge ab 01.01.2025 (Bek. v. 14.11.2024);
-    Gemeinsamer J
+  quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — § 39 Verhinderungspflege, i.V.m. § 42 Kurzzeitpflege und § 42a Gemeinsamer
+    Jahresbetrag
+  quelle_paragraph: § 39, § 42, § 42a
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: Fassung gültig seit 01.07.2025 (geändert durch PUEG, BGBl. 2023 I Nr. 155); amtliche Überschrift '§ 39 Verhinderungspflege';
+    Vorpflegezeit (6 Monate) abgeschafft, Höchstdauer 8 Wochen je Kalenderjahr; Gemeinsamer Jahresbetrag § 42a (3.539 EUR/Jahr)
+    ab 01.07.2025
 - id: versorgungsvertrag-72-sgbxi
   titel: Versorgungsvertrag nach SGB XI dauerhaft erfüllen (Personal, Sachausstattung, QM, Wirtschaftlichkeit)
   kategorie: verwaltung

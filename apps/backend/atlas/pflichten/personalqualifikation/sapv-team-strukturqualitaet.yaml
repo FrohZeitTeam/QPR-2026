@@ -11,14 +11,20 @@ tags:
 - multiprofessionell
 - sonderfaelle
 quelle:
-  gesetz: Sozialgesetzbuch V (SGB V) i.V.m. SAPV-Richtlinie des G-BA
-  paragraph: § 37b SGB V; § 132d SGB V; SAPV-RL G-BA
-  link: https://www.gesetze-im-internet.de/sgb_5/__37b.html
-  abgerufen: '2026-06-03'
+  gesetz: Sozialgesetzbuch V (SGB V) i.V.m. Bundesrahmenvertrag SAPV nach § 132d Abs. 1 Satz 1 SGB V (26.10.2022)
+    und SAPV-Richtlinie des G-BA
+  paragraph: § 37b Abs. 1 SGB V (Anspruch); § 37b Abs. 3 SGB V i.V.m. § 92 Abs. 1 Satz 2 Nr. 14 SGB V
+    (Ermächtigung G-BA-RL); § 132d Abs. 1 Satz 1 SGB V (Bundesrahmenvertrag) und Satz 6 (regionale Versorgungsverträge);
+    Bundesrahmenvertrag SAPV Erwachsene § 3 (Organisation/Mindestpersonal/24-Std-Rufbereitschaft), § 7
+    (Personelle Anforderungen/Qualifikation); SAPV-RL G-BA § 5 Abs. 1 (curriculare Weiterbildung Palliative
+    Care)
+  link: https://www.gesetze-im-internet.de/sgb_5/__132d.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 37b Abs. 1 SGB V (Anspruch); § 132d SGB V (Versorgungsverträge); SAPV-RL G-BA
     §§ zur Strukturqualität (genauer § noch zu verifizieren)
-  fassung: § 37b/§ 132d SGB V aktuell geltende Fassung; SAPV-RL G-BA i.d.F. vom 15.09.2022, in Kraft 24.11.2022
-    (Erstfassung 20.12.
+  fassung: § 37b/§ 132d SGB V aktuell geltende Fassung; Bundesrahmenvertrag SAPV (Erwachsene) nach § 132d
+    Abs. 1 Satz 1 SGB V vom 26.10.2022; SAPV-RL G-BA i.d.F. vom 15.09.2022, in Kraft 24.11.2022 (Erstfassung
+    11.03.2008)
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,14 +34,21 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: 'Wer SAPV (Spezialisierte Ambulante Palliativversorgung) als Leistung erbringen will,
-    muss als Team strenge Strukturqualitäts-Vorgaben erfüllen: (1) Alle einbezogenen Pflegekräfte und
-    Ärzte benötigen eine spezielle Palliative-Care-Weiterbildung (für Pflegekräfte üblicherweise das 160-Stunden-Curriculum,
-    für Ärzte die Zusatzbezeichnung Palliativmedizin/Basiscurriculum). (2) Das Team ist multiprofessionell
-    aufgestellt — mindestens palliativmedizinisch qualifizierter Arzt + qualifizierte Pflegefachkraft,
-    plus Anbindung psychosozialer Begleitung. (3) Eine 24/7-Rufbereitschaft (rund um die Uhr, sieben Tage
-    die Woche) für betreute Patient:innen ist sicherzustellen. Diese Strukturqualität ist Bedingung für
-    den Versorgungsvertrag mit den Krankenkassen nach § 132d SGB V — ohne sie wird keine SAPV abgerechnet.'
+  beschreibung: 'Wer SAPV (Spezialisierte Ambulante Palliativversorgung) als SAPV-Team erbringen will,
+    muss strenge Strukturqualitäts-Vorgaben erfüllen, die seit 26.10.2022 bundeseinheitlich im Bundesrahmenvertrag
+    nach § 132d Abs. 1 Satz 1 SGB V geregelt sind: (1) Qualifikation des Personals (Bundesrahmenvertrag
+    § 7): Ärztinnen/Ärzte benötigen eine anerkannte Zusatzweiterbildung Palliativmedizin nach der Weiterbildungsordnung
+    der Landesärztekammer (i.d.R. mindestens 160 Stunden) PLUS Erfahrung aus der Versorgung von mindestens
+    75 Palliativpatient:innen; Pflegefachpersonen benötigen den Abschluss einer Palliative-Care-Weiterbildung
+    von mindestens 160 Zeitstunden (bzw. 160 Unterrichtseinheiten/120 Zeitstunden Theorie + 40 Stunden
+    Praktikum, § 7 Abs. 5) PLUS 75-Patienten-Erfahrung. (2) Multiprofessionelles Team mit bundeseinheitlicher
+    Mindestpersonalausstattung des SAPV-Kernteams (§ 3 Abs. 2): mindestens zwei qualifizierte Ärzt:innen
+    und vier qualifizierte Pflegefachkräfte (in VZÄ), davon mindestens 50 % angestellt; je Berufsgruppe
+    eine fachliche Leitung mit mindestens 75 % VZÄ. (3) 24-Stunden-Rufbereitschaft an jedem Tag der Woche
+    für die aktuell versorgten Versicherten (§ 3 Abs. 9). Diese Strukturqualität ist Voraussetzung für
+    den Versorgungsvertrag mit den Krankenkassen nach § 132d Abs. 1 Satz 6 SGB V; ohne sie wird keine
+    SAPV abgerechnet. Die in der SAPV-RL des G-BA (§ 5 Abs. 1) nur allgemein genannte "curriculare Weiterbildung
+    zu Palliative Care" wird durch den Bundesrahmenvertrag § 7 konkretisiert.'
   verantwortlich:
   - inhaber
   - pdl
@@ -52,8 +65,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 132d SGB V (Kündigung / Nichtabschluss des Versorgungsvertrags bei fehlender Strukturqualität);
-    keine OWiG-Sanktion belegt
+  rechtsgrundlage: Kein OWiG-Tatbestand. Strukturqualität ist Voraussetzung des Versorgungsvertrags nach
+    § 132d Abs. 1 Satz 6 SGB V; bei Nichterfüllung Nichtabschluss/keine Abrechnung sowie Maßnahmen bei
+    Vertragsverstößen (Bundesrahmenvertrag § 20) bis zur ordentlichen Kündigung des Versorgungsvertrags
+    (Bundesrahmenvertrag § 21).
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -64,7 +79,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -75,22 +90,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: fundstelle_in_quelle: Die 160-Stunden-Palliative-Care-Weiterbildung
-  ist NICHT in der G-BA-SAPV-RL geregelt (dort § 6: nur ''curriculare Weiterbildung z FIX: quelle.gesetz/paragraph/link:
-  Bundesrahmenvertrag nach § 132d Abs. 1 S. 1 SGB V (26.10.2022) als eigene, primäre Strukturqualitäts-Quelle
-  aufnehmen; d FIX: G-BA-RL-Verweis-Absatz präzisieren: Ermächtigung zur SAPV-RL steht in § 37b Abs. 3
-  SGB V (i.V.m. § 92 Abs. 1 S. 2 Nr. 14), nicht pauschal; § 37b hat 4 OFFEN: SAPV-KJ (Kinder/Jugendliche):
-  eigener Bundesrahmenvertrag vom 26.10.2022 mit abweichenden personellen Anforderungen — fa OFFEN: Verhältnis
-  Bundesrahmenvertrag vs. regionale Versorgungsverträge (§ 132d Abs. 1 S. 6): Versorgungsverträge konkretisiere
-  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
-  review. Konkret zu verifizieren: (1) exakter § der SAPV-RL G-BA für die 160h-Weiterbildung und 24/7-Anforderung,
-  (2) Mindestteamgröße existiert nicht bundeseinheitlich, sondern regional in den § 132d-Verträgen — ggf.
-  zusätzliche länderspezifische YAMLs nötig. Leistungs-Enum hat keinen SAPV-Wert; SAPV ist SGB V § 37b,
-  nicht SGB XI. Sanktion ist vertragsrechtlich (Versorgungsvertrag), nicht OWiG — daher geldbusse_bis_eur=null.
-  Aufbewahrungsfrist der Qualifikationsnachweise nicht explizit in SAPV-RL; analog Personalakte 10 Jahre
-  wäre Default, hier vorsichtshalber null. Pflicht gilt für federführende SAPV-Teams; Kooperationspartner
-  (klassische ambulante Pflegedienste) sind im Konsiliarmodell ggf. anders eingebunden — siehe offene
-  Fragen.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.gesetz: Bundesrahmenvertrag SAPV nach § 132d Abs.1
+    S.1 SGB V (26.10.2022) als primäre Strukturqualitäts-Quelle ergänzt; quelle.paragraph: vage ''SAPV-RL
+    §§ zur Strukturqualität (zu verifizieren)'' ersetzt durch exakte Fundstellen — § 37b Abs.1 (Anspruch)
+    + Abs.3 i.V.m. § 92 Abs.1 S.2 Nr.14 (Erm'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: Bundesrahmenvertrag SAPV nach § 132d
+  Abs.1 S.1 SGB V (26.10.2022) als primäre Strukturqualitäts-Quelle ergänzt | quelle.paragraph: vage ''SAPV-RL
+  §§ zur Strukturqualität (zu verifizieren)'' ersetzt durch exakte Fundstellen — § 37b Abs.1 (Anspruch)
+  + Abs.3 i.V.m. § 92 Abs.1 S.2 Nr.14 (Ermächtigung); § 132d Abs.1 S.1 (Bundesrahmenvertrag) / S.6 (Versorgungsverträge);
+  Rahmenvertrag § 3 (Team/24h) + § 7 (Qualifikation); SAPV-RL § 5 Abs.1 (curriculare Weiterbildung) |
+  Befund fundstelle_in_quelle: 160h-Weiterbildung steht NICHT in der SAPV-RL (dort § 5 Abs.1 nur ''curriculare
+  Weiterbildung zu Palliative Care'' ohne Stundenzahl), sondern im Bundesrahmenvertrag § 7 — korrigiert;
+  befund-Verweis ''§ 6 SAPV-RL'' war zudem falsch, die curriculare Weiterbildung steht in § 5 Abs.1 (§
+  6 = Zusammenarbeit der Leistungserbringer) || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: fundstelle_in_quelle:
+  Die 160-Stunden-Palliative-Care-Weiterbildung ist NICHT in der G-BA-SAPV-RL geregelt (dort § 6: nur
+  ''curriculare Weiterbildung z FIX: quelle.gesetz/paragraph/link: Bundesrahmenvertrag nach § 132d Abs.
+  1 S. 1 SGB V (26.10.2022) als eigene, primäre Strukturqualitäts-Quelle aufnehmen; d FIX: G-BA-RL-Verweis-Absatz
+  präzisieren: Ermächtigung zur SAPV-RL steht in § 37b Abs. 3 SGB V (i.V.m. § 92 Abs. 1 S. 2 Nr. 14),
+  nicht pauschal; § 37b hat 4 OFFEN: SAPV-KJ (Kinder/Jugendliche): eigener Bundesrahmenvertrag vom 26.10.2022
+  mit abweichenden personellen Anforderungen — fa OFFEN: Verhältnis Bundesrahmenvertrag vs. regionale
+  Versorgungsverträge (§ 132d Abs. 1 S. 6): Versorgungsverträge konkretisiere || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Konkret zu verifizieren:
+  (1) exakter § der SAPV-RL G-BA für die 160h-Weiterbildung und 24/7-Anforderung, (2) Mindestteamgröße
+  existiert nicht bundeseinheitlich, sondern regional in den § 132d-Verträgen —'
 inferenz:
 - wenn:
     branche:
@@ -142,27 +167,23 @@ inferenz:
       Bei reiner stationärer Pflege, Tagespflege, Betreutem Wohnen etc. ohne ambulanten/hospizlichen SAPV-Auftrag
       entfällt die Strukturqualitäts-Anforderung.
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'fundstelle_in_quelle: Die 160-Stunden-Palliative-Care-Weiterbildung ist NICHT in der G-BA-SAPV-RL
-    geregelt (dort § 6: nur ''curriculare Weiterbildung zu Palliative Care'' ohne Stundenzahl), sondern
-    im B'
-  - 'quelle.gesetz/paragraph/link: Bundesrahmenvertrag nach § 132d Abs. 1 S. 1 SGB V (26.10.2022) als
-    eigene, primäre Strukturqualitäts-Quelle aufnehmen; das vage ''SAPV-RL G-BA §§ zur Strukturqualität
-    (gen'
-  - 'G-BA-RL-Verweis-Absatz präzisieren: Ermächtigung zur SAPV-RL steht in § 37b Abs. 3 SGB V (i.V.m.
-    § 92 Abs. 1 S. 2 Nr. 14), nicht pauschal; § 37b hat 4 Absätze, Anspruch in Abs. 1 (korrekt).'
-  - 'Ärztliche Qualifikation: Begriff korrigieren auf ''anerkannte Zusatzweiterbildung Palliativmedizin''
-    (Rahmenvertrag § 7 Abs. 3 / SAPV-RL § 6) PLUS Erfahrung aus mind. 75 versorgten Palliativpatient:inne'
-  - 'Pflegerische Qualifikation präzisieren: 160 Zeitstunden theoretische Palliative-Care-Weiterbildung
-    (bzw. 160 UE/120 Zeitstunden + 40h Praktikum gem. Rahmenvertrag § 7 Abs. 5) PLUS 75-Patienten-Erfahru'
-  - 'recherche_notiz veraltet/falsch: Die Aussage ''Mindestteamgröße existiert nicht bundeseinheitlich,
-    sondern nur regional in § 132d-Verträgen'' ist seit 26.10.2022 überholt — der Bundesrahmenvertrag
-    § 3 A'
+  - 'SAPV-KJ (Kinder/Jugendliche): eigener Bundesrahmenvertrag vom 26.10.2022 mit abweichenden personellen
+    Anforderungen — als separates YAML erfassen (in dieser Pflicht nicht abgedeckt)'
+  - 'Verhältnis Bundesrahmenvertrag vs. regionale Versorgungsverträge (§ 132d Abs.1 S.6): regionale Verträge
+    können Personalausstattung nach § 3 Abs.5/Abs.7 konkretisieren — ggf. länderspezifische Detail-Y'
+  - aufbewahrung_jahre der Qualifikationsnachweise nicht explizit im Rahmenvertrag/RL geregelt (bleibt
+    null; analog Personalakte 10 J. nur als Default denkbar)
+  - 'SAPV-RL Absatz-Fehlzuordnung: Die Korrektur lokalisiert die ''curriculare Weiterbildung zu Palliative
+    Care'' wiederholt in ''§ 5 Abs. 1'' der SAPV-RL (15.09.2022). Live verifiziert (g-ba.de/downloads/62-4'
+  - 'Kleinere Praezisierung Aerztequalifikation: Die ''160 Stunden'' fuer Aerzt:innen stehen NICHT im
+    normativen Text von § 7 Abs. 3, sondern in Fussnote 7 des Rahmenvertrags (''Die aktuell gueltigen
+    Weiterbi'

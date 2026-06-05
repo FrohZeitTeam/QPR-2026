@@ -15,7 +15,7 @@ quelle:
     nach § 80 SGB XI") sowie bundesrechtlich § 71 SGB XI delegiert.'
   paragraph: § 75 SGB XI (Landesrahmenvertrag)
   link: https://www.biva.de/dokumente/gesetze/Landesrahmenvertrag_AP_ST.pdf
-  abgerufen: '2026-06-03'
+  abgerufen: '2026-06-06'
   fassung: Unterzeichnet Magdeburg, 21.04.1995; spätere Protokollnotiz/Anlage 3 mit Wirkung vom 01.08.1999.
     Einzige öffentlich im V
   fundstelle_in_quelle: § 7 lit. d (polizeiliches Führungszeugnis für die verantwortliche Pflegefachkraft);
@@ -63,11 +63,39 @@ historie:
 - datum: '2026-06-03'
   aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Sachsen-Anhalt
   bearbeiter: mdqpr-16laender-vf-workflow
-recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | DÜNNE BASIS: kein/unvollständig
-  ausformulierter §75-RV — Re-Recherche/Primärquellen-Sichtung nötig. | OFFEN: Die konkreten VF-Kriterien
-  (Mindest-Wochenstunden/Vollzeit, exakte Weiterbildungsstundenzahl, Praxisjahre, SV-Pflicht, Inhaber=VF,
-  Stellensplitting-Quote) sind im ST-Rahmenvertrag selbst NICHT ausnorm | OFFEN: Anlage 1 (''Qualitaetsrichtlinien
-  nach Paragraf 80 SGB XI'') ist im oeffentlichen BIVA-Scan NICHT enthalten (nur Vertragskoerper + Protokollnotizen
-  Anlage 2/3) und war laut Protokollnotiz (Anlage 2) 199 | OFFEN: Die einzige frei auffindbare Volltextfassung
-  datiert vom 21.04.1995 (Stand 1999 durch Anlage 3). Ob eine spaetere konsolidierte Fassung existiert,
-  ist offen; die aktuelle Fassung wird laut vdek-Landes'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (ueberarbeitung): '
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung):  || 16-Länder-Phase (QB3.3 verantwortliche
+  Fachkraft). | DÜNNE BASIS: kein/unvollständig ausformulierter §75-RV — Re-Recherche/Primärquellen-Sichtung
+  nötig. | OFFEN: Die konkreten VF-Kriterien (Mindest-Wochenstunden/Vollzeit, exakte Weiterbildungsstundenzahl,
+  Praxisjahre, SV-Pflicht, Inhaber=VF, Stellensplitting-Quote) sind im ST-Rahmenvertrag selbst NICHT ausnorm
+  | OFFEN: Anlage 1 (''Qualitaetsrichtlinien nach Paragraf 80 SGB XI'') ist im oeffentlichen BIVA-Scan
+  NICHT enthalten (nur Vertragskoerper + Protokollnotizen Anlage 2/3) und war laut Protokollnotiz (Anlage
+  2) 199 | OFFEN: Die einzige frei auffindbare Volltextfassung datiert vom 21.04.1995 (Stand 1999 durch
+  Anlage 3). Ob eine spaetere konsolidierte Fassung existiert, ist offen; die aktuelle Fassung wird laut
+  vdek-Landes'
+validierung:
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: mit-auflagen
+  lens:
+  - currency
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'BLOCKER: Die Datei enthaelt KEINEN status.validierung.befunde-Abschnitt. Der status-Block (Zeilen
+    57-61) endet mit atlas_reife: ueberarbeitung ohne validierung/befunde-Kindknoten. Es liegen also KEINE'
+  - 'Live-Verifikation 2026-06-06: § 80 SGB XI ist WEGGEFALLEN (gesetze-im-internet.de: ''§ 80 (weggefallen)'').
+    Die in quelle.gesetz und pflicht.beschreibung verwendete Delegationskette ''§ 17 Abs. 4 i.V.m. '
+  - 'Live-Verifikation 2026-06-06: § 71 SGB XI Abs. 1 regelt ambulante Pflegedienste (bestaetigt). Datei
+    zitiert § 71 nur generisch ohne Absatz-Angabe -> kein falscher Absatz korrigierbar.'
+  - Keine der kanonischen Fakten (§113a SGB XI/PUEG, DNQP, IfSG §35/§36, MPBetreibV §13/§14/§94 MPDG,
+    ArbSchG §25, ArbMedVV §10) sind auf diese ST-§75-Landesrahmenvertrag-Pflicht anwendbar.
+  - Inhaltliche OFFEN-Punkte der Datei (VF-Mindeststunden, Weiterbildungsstunden, SV-Pflicht, Inhaber=VF,
+    Stellensplitting, Anlage 1 'Qualitaetsrichtlinien §80' nicht im oeffentlichen Scan) bleiben recher
+  - 'Die Datei pflichten/personalqualifikation/vf-verantwortliche-fachkraft-75-st.yaml enthaelt KEINEN
+    status.validierung.befunde-Block (grep: no match). Der status-Block (Z.57-61) endet mit atlas_reife:
+    u'

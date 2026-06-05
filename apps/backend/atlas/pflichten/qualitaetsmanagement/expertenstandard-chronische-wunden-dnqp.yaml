@@ -14,15 +14,17 @@ tags:
 - md-qpr
 quelle:
   gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i.V.m. DNQP-Expertenstandard „Pflege von Menschen mit
-    chronischen Wunden" (2. Aktualisierung 2015)
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+    chronischen Wunden" (1. Aktualisierung September 2015; 2. Aktualisierung Juni 2025)
+  paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 113a Abs. 1 SGB XI (Entwicklung und Einführung von Expertenstandards) i.V.m.
     unmittelbarer Verbindlichkeit nach Einführung; DNQP-Standard Abschnitte zu Assessment, Maßnahmen,
     Dokumentation, Qualifikation
-  fassung: 'SGB XI in der Fassung mit § 113a weggefallen seit 01.07.2023 (Aufhebung durch Art. 1 PUEG,
-    G. v. 19.06.2023, BGBl. 2023 '
+  fassung: 'DNQP-Expertenstandard chronische Wunden: 1. Aktualisierung September 2015, 2. Aktualisierung
+    Juni 2025. Verbindlichkeit über § 11 Abs. 1 SGB XI (allgemein anerkannter Stand medizinisch-pflegerischer
+    Erkenntnisse) i.V.m. § 113 Abs. 1 Satz 11 SGB XI (MuG unmittelbar verbindlich). § 113a SGB XI aufgehoben
+    durch Art. 1 PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) mit Wirkung zum 01.07.2023.'
 geltungsbereich:
   rechtsform:
   - alle
@@ -66,8 +68,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 113a SGB XI selbst nicht bußgeldbewehrt; Folgen mittelbar über §§ 72, 74 SGB XI (Versorgungsvertrag/Kündigung),
-    MD-QPR-Qualitätsbewertung, § 280 BGB / § 823 BGB (zivilrechtliche Haftung bei Behandlungsfehler)
+  rechtsgrundlage: DNQP-Expertenstandard ist als anerkannter Stand der Erkenntnisse über § 11 Abs. 1 i.V.m.
+    § 113 Abs. 1 Satz 11 SGB XI verbindlich, aber nicht eigenständig bußgeldbewehrt. Sanktionierung bei
+    Qualitätsmängeln über § 115 SGB XI (Bescheid mit Fristsetzung, Vergütungskürzung, ggf. Versorgungsvertrag-Kündigung
+    nach §§ 74, 115 SGB XI) sowie MD-QPR-Qualitätsbewertung; zivilrechtliche Haftung über §§ 280, 823
+    BGB bei Behandlungsfehler. (§ 113a SGB XI weggefallen zum 01.07.2023, daher kein Bezug mehr.)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -83,7 +88,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), Recherche ohne Live-Web-Tools
@@ -94,22 +99,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH: quelle.paragraph „§ 113a SGB
-  XI“ ist FALSCH/veraltet — § 113a SGB XI ist weggefallen (aufgehoben durch Art. 1 PUEG, G. v. 19.06.2023,
-  BGBl.  FIX: KRITISCH: fundstelle_in_quelle „§ 113a Abs. 1 SGB XI (Entwicklung und Einführung von Expertenstandards)
-  i.V.m. unmittelbarer Verbindlichkeit nach Einf FIX: DNQP-VERSION FALSCH: quelle.gesetz und next_steps
-  zitieren „2. Aktualisierung 2015“. Korrekt: 2015 = 1. Aktualisierung (September 2015); die 2. Aktual
-  OFFEN: Genaue Verortung der heutigen Verbindlichkeit eines bereits eingeführten Expertenstandards im
-  SGB XI nach § 113a-Wegfall OFFEN: Konkrete QPR-qb-Codes (ambulant/stationär) für Wundversorgung wurden
-  in dieser Verifikation NICHT geprüft — md_qpr_aspek || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Insbesondere: (a) aktuellster DNQP-Stand (ggf.
-  3. Aktualisierung nach 2015?) auf dnqp.de prüfen; (b) Wortlaut § 113a SGB XI zur „unmittelbaren Verbindlichkeit"
-  exakt zitieren; (c) qb-Codes der MD-QPR (ambulant/stationär) für Wundversorgung präzise zuordnen und
-  in md_qpr_aspekt.betrifft eintragen; (d) Aufbewahrungsfrist Pflegedokumentation (§ 630f BGB = 10 Jahre
-  vs. ggf. längere Fristen) klären und aufbewahrung_jahre setzen; (e) ICW/DGfW-Wundexperten-Zertifikat
-  ist FAKTISCHER Standard, nicht Rechtspflicht — ggf. separate Empfehlungs-Pflicht in Kategorie personalqualifikation
-  anlegen; (f) Verbandwechsel-Frequenz richtet sich nach ärztlicher Verordnung, daher hier kontinuierlich
-  gewählt.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: ''§ 113a SGB XI'' (weggefallen 01.07.2023
+    durch PUEG) ersetzt durch ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI'' — live verifiziert: §
+    11 Abs.1 = allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse; § 113 Abs.1 Satz 11
+    = MuG ''für die zugelassenen Pflegeeinrichtunge'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (weggefallen 01.07.2023
+  durch PUEG) ersetzt durch ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI'' — live verifiziert: § 11
+  Abs.1 = allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse; § 113 Abs.1 Satz 11 = MuG
+  ''für die zugelassenen Pflegeeinrichtungen unmittelbar verbindlich'' | quelle.gesetz: DNQP-Versionsangabe
+  korrigiert — ''2. Aktualisierung 2015'' war falsch; 2015 = 1. Aktualisierung (September 2015), 2. Aktualisierung
+  = Juni 2025 (live über dnqp.de bestätigt) | quelle.link: toter Verweis __113a.html (''weggefallen'')
+  ersetzt durch __113.html (aktive Rechtsgrundlage) || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX:
+  KRITISCH: quelle.paragraph „§ 113a SGB XI“ ist FALSCH/veraltet — § 113a SGB XI ist weggefallen (aufgehoben
+  durch Art. 1 PUEG, G. v. 19.06.2023, BGBl.  FIX: KRITISCH: fundstelle_in_quelle „§ 113a Abs. 1 SGB XI
+  (Entwicklung und Einführung von Expertenstandards) i.V.m. unmittelbarer Verbindlichkeit nach Einf FIX:
+  DNQP-VERSION FALSCH: quelle.gesetz und next_steps zitieren „2. Aktualisierung 2015“. Korrekt: 2015 =
+  1. Aktualisierung (September 2015); die 2. Aktual OFFEN: Genaue Verortung der heutigen Verbindlichkeit
+  eines bereits eingeführten Expertenstandards im SGB XI nach § 113a-Wegfall OFFEN: Konkrete QPR-qb-Codes
+  (ambulant/stationär) für Wundversorgung wurden in dieser Verifikation NICHT geprüft — md_qpr_aspek ||
+  Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
+  Insbesondere: (a) aktuellster DNQP-Stand (ggf. 3. Aktualisierung nach 2015?) auf dnqp.de prüfen; (b)
+  Wortlaut § 113a SGB XI zur „unmittelbaren Verbindlichkeit" exakt zitieren; (c) qb-Codes der MD-QPR (ambulant/stationär)
+  für Wundversorgung präzise zuordnen und in md_qpr_aspekt.betrifft eintragen; (d) Aufbewahrungsfrist
+  Pflegedokumentation (§ 630f BGB = 10 Jahre vs. ggf. längere Fristen) klären und aufbewahrun'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -167,24 +182,24 @@ inferenz:
     - Bei Aufnahme einer pflegerischen Leistung mit SGB-XI/SGB-V-Zulassung neu bewerten
     - 'Auch ohne formale Pflicht: DNQP-Standard als Best-Practice für Versorgungsqualität nutzen'
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KRITISCH: quelle.paragraph „§ 113a SGB XI“ ist FALSCH/veraltet — § 113a SGB XI ist weggefallen (aufgehoben
-    durch Art. 1 PUEG, G. v. 19.06.2023, BGBl. 2023 I Nr. 155, mit Wirkung zum 01.07.2023). Verif'
-  - 'KRITISCH: fundstelle_in_quelle „§ 113a Abs. 1 SGB XI (Entwicklung und Einführung von Expertenstandards)
-    i.V.m. unmittelbarer Verbindlichkeit nach Einführung“ ist obsolet — diese Verbindlichkeitskonstr'
-  - 'DNQP-VERSION FALSCH: quelle.gesetz und next_steps zitieren „2. Aktualisierung 2015“. Korrekt: 2015
-    = 1. Aktualisierung (September 2015); die 2. Aktualisierung ist 2025 (Finalfassung Mai 2025, veröffen'
-  - 'sanktion.rechtsgrundlage: Bezug auf „§ 113a SGB XI selbst nicht bußgeldbewehrt“ streichen (Norm weggefallen).
-    § 115 SGB XI (Maßnahmen bei Qualitätsmängeln, inkl. Vergütungskürzung) als zentrale mittel'
-  - 'pflicht.art: Einordnung als gesetzlich erzwungene Pflicht „nach § 113a SGB XI“ entfernen. Verbindlichkeit
-    folgt faktisch aus MD-QPR-Prüfungsrelevanz und Haftungsrecht, nicht aus einer eigenen Norm; di'
-  - 'quelle.link: https://www.gesetze-im-internet.de/sgb_11/__113a.html führt nur auf „§ 113a (weggefallen)“
-    und taugt nicht als aktive Rechtsgrundlage — durch §§ 114/114a-Links bzw. DNQP-Standard-Link ers'
+  - fundstelle_in_quelle und recherche_notiz/next_steps enthalten weiterhin '§ 113a'- bzw. '2. Aktualisierung
+    2015'-Formulierungen (nicht über das Schema dieses Records änderbar; sollten im File nachgezog
+  - 'OFFEN: konkrete QPR-qb-Codes (ambulant/stationär) für Wundversorgung in md_qpr_aspekt.betrifft nicht
+    geprüft'
+  - 'OFFEN: aufbewahrung_jahre (Pflegedokumentation § 630f BGB = 10 Jahre) weiterhin null'
+  - 'OFFEN: ICW/DGfW-Wundexperten-Zertifikat als faktischer Standard ggf. separate Empfehlungs-Pflicht
+    in personalqualifikation'
+  - fundstelle_in_quelle und recherche_notiz/historie/validierung.befunde im File enthalten weiterhin
+    '§ 113a'- und '2. Aktualisierung 2015'-Formulierungen; vom Korrektur-Record korrekt als 'remaining'
+    (n
+  - aufbewahrung_jahre bleibt null (§ 630f BGB = 10 Jahre Pflegedokumentation nicht gesetzt) — offen,
+    vom Record transparent gemeldet.

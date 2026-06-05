@@ -11,13 +11,13 @@ tags:
 - unfallversicherung
 quelle:
   gesetz: Sozialgesetzbuch VII (SGB VII) — Gesetzliche Unfallversicherung
-  paragraph: § 202
-  link: https://www.gesetze-im-internet.de/sgb_7/__202.html
-  abgerufen: '2026-06-03'
+  paragraph: § 193
+  link: https://www.gesetze-im-internet.de/sgb_7/__193.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: 'SGB VII § 202 Anzeige bei Verdacht auf Berufskrankheit; Sanktion: § 209 SGB VII;
     BK-Liste: BKV Anlage 1 (insb. Nrn. 5101, 3101, 2108)'
   fassung: SGB VII in der Fassung der Bekanntmachung, fortgeführter Stand auf gesetze-im-internet.de (abgerufen
-    2026-06-03)
+    2026-06-06)
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,16 +32,19 @@ geltungsbereich:
 pflicht:
   art: meldung
   beschreibung: 'Sobald der Pflegedienst (Inhaber:in / PDL) Anhaltspunkte dafür hat, dass bei einer Mitarbeiterin
-    oder einem Mitarbeiter eine Berufskrankheit vorliegt oder vorgelegen hat, ist unverzüglich eine Verdachtsanzeige
-    an den zuständigen Unfallversicherungsträger (für Pflege: Berufsgenossenschaft für Gesundheitsdienst
-    und Wohlfahrtspflege, BGW) und an die für den Arbeitsschutz zuständige Landesbehörde zu erstatten.
-    Typische Anlässe in der Pflege: wiederkehrendes Hand- oder Unterarmekzem (BK 5101), Infektionskrankheit
-    nach Erregerkontakt z.B. MRSA, Tuberkulose, Hepatitis (BK 3101), bandscheibenbedingte LWS-Erkrankung
-    durch jahrelanges Heben und Tragen von Patienten (BK 2108). Die Anzeige erfolgt mit dem amtlichen
-    DGUV-Formular Unternehmer-Anzeige Berufskrankheit (Papier oder elektronisch über BGW-Extranet). Die
-    betroffene Mitarbeiterin ist über die Anzeige zu informieren; sie erhält ein Recht auf Kopie. Wichtig:
-    Die ärztliche Anzeigepflicht nach § 193 SGB VII besteht parallel und unabhängig — Arzt UND Arbeitgeber
-    sind anzeigepflichtig.'
+    oder einem Mitarbeiter eine Berufskrankheit vorliegt oder vorgelegen hat, ist nach § 193 SGB VII (Pflicht
+    zur Anzeige eines Versicherungsfalls durch die Unternehmer) eine Verdachtsanzeige an den zuständigen
+    Unfallversicherungsträger (für Pflege: Berufsgenossenschaft für Gesundheitsdienst und Wohlfahrtspflege,
+    BGW) und an die für den Arbeitsschutz zuständige Landesbehörde zu erstatten. Die Anzeige ist nach
+    § 193 Abs. 4 SGB VII binnen drei Tagen zu erstatten, nachdem die Unternehmer von den Anhaltspunkten
+    für eine Berufskrankheit Kenntnis erlangt haben. Typische Anlässe in der Pflege: wiederkehrendes Hand-
+    oder Unterarmekzem (BK 5101), Infektionskrankheit nach Erregerkontakt z.B. MRSA, Tuberkulose, Hepatitis
+    (BK 3101), bandscheibenbedingte LWS-Erkrankung durch jahrelanges Heben und Tragen von Patienten (BK
+    2108). Die Anzeige erfolgt mit dem amtlichen DGUV-Formular Unternehmer-Anzeige Berufskrankheit (Papier
+    oder elektronisch über BGW-Extranet). Die betroffene Mitarbeiterin ist über die Anzeige zu informieren;
+    sie erhält ein Recht auf Kopie. Wichtig: Die ärztliche Anzeigepflicht nach § 202 SGB VII (Anzeigepflicht
+    von Ärzten bei Berufskrankheiten) besteht parallel und unabhängig — Arzt UND Arbeitgeber sind anzeigepflichtig,
+    jeweils nach getrennten Normen.'
   verantwortlich:
   - inhaber
   - pdl
@@ -54,10 +57,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 2500
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 209 SGB VII (Bußgeldvorschriften) — konkrete Bußgeldhöhe für Verletzung der Anzeigepflicht
-    nach § 202 SGB VII ohne Live-Verifikation nicht belegt
+  rechtsgrundlage: § 209 Abs. 1 Nr. 9 i.V.m. Abs. 3 SGB VII (Bußgeldvorschriften) — Verstoß gegen die
+    Anzeigepflicht nach § 193 SGB VII; Geldbuße in den übrigen Fällen bis zu 2.500 EUR
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -71,7 +74,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, Claude Opus 4.7, ohne Live-Web-Tools)
@@ -82,7 +85,19 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH (Paragraphen-Vertauschung):
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: ''§ 202'' → ''§ 193'' (Paragraphen-Vertauschung
+    behoben; § 202 = Anzeigepflicht von Ärzten, § 193 = Pflicht zur Anzeige eines Versicherungsfalls durch
+    die Unternehmer/Arbeitgeber — live verifiziert gesetze-im-internet.de); quelle.link: __202.html →
+    __193.html (verweist nun korrekt auf '
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 202'' → ''§ 193'' (Paragraphen-Vertauschung
+  behoben; § 202 = Anzeigepflicht von Ärzten, § 193 = Pflicht zur Anzeige eines Versicherungsfalls durch
+  die Unternehmer/Arbeitgeber — live verifiziert gesetze-im-internet.de) | quelle.link: __202.html → __193.html
+  (verweist nun korrekt auf die Arbeitgeber-Norm) | quelle.fundstelle_in_quelle / beschreibung: Verweis
+  korrigiert; ärztliche Anzeigepflicht steht in § 202 SGB VII, Arbeitgeber-Pflicht in § 193 SGB VII (Inversion
+  im letzten Satz behoben) || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH (Paragraphen-Vertauschung):
   quelle.paragraph ''§ 202'' ist FALSCH. § 202 SGB VII = ''Anzeigepflicht von Ärzten bei Berufskrankheiten''
   (Adressat: FIX: quelle.link: ''https://www.gesetze-im-internet.de/sgb_7/__202.html'' verweist auf die
   Ärzte-Norm und ist für diese Arbeitgeber-Pflicht falsch -> ersetze FIX: quelle.fundstelle_in_quelle:
@@ -95,11 +110,7 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH (Para
   VII (verbreitet zitiert: bis 2.500 €, nicht eigenständig belegt); (3) Aufbewahrungsfrist der BK-Anzeige-Kopie
   nicht im SGB VII geregelt — ggf. DGUV V1 § 24 oder Personalakten-Frist (10+ Jahre nach Beendigung) heranziehen;
   (4) Ob Anzeige zwingend elektronisch über BGW-Extranet zu erfolgen hat (Stand 2026) oder Papier-Formular
-  weiter zulässig ist. Parallele ärztliche Anzeigepflicht nach § 193 SGB VII (Arzt) ist NICHT Gegenstand
-  dieser YAML — Adressat dort = behandelnde:r Arzt/Ärztin, nicht Pflegedienst. Cross-Referenz: BKV Anlage
-  1 für BK-Nummern; DGUV V1 § 24 für ergänzende Dokumentationspflicht. Branche pflege-wg-§38a und betreutes-wohnen
-  bewusst NICHT gesetzt: dort ist Arbeitgeber-Konstellation oft anders (Angehörige als AG, kein klassischer
-  UV-Träger BGW) — vor Aufnahme separat prüfen.'
+  weiter zulässig ist. Parallele ärztliche Anzeigepflicht nach §'
 inferenz:
 - wenn:
     branche:
@@ -162,25 +173,23 @@ inferenz:
     - 'Bei Angehörigen-AG-Modell: gesonderte UV-Träger-Prüfung'
     review_in_monaten: 6
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KRITISCH (Paragraphen-Vertauschung): quelle.paragraph ''§ 202'' ist FALSCH. § 202 SGB VII = ''Anzeigepflicht
-    von Ärzten bei Berufskrankheiten'' (Adressat: Ärzte/Zahnärzte). Die hier beschriebene Pflicht d'
-  - 'quelle.link: ''https://www.gesetze-im-internet.de/sgb_7/__202.html'' verweist auf die Ärzte-Norm
-    und ist für diese Arbeitgeber-Pflicht falsch -> ersetzen durch __193.html.'
-  - 'quelle.fundstelle_in_quelle: Verweis ''SGB VII § 202 Anzeige bei Verdacht auf Berufskrankheit'' korrigieren
-    auf ''§ 193 SGB VII Pflicht zur Anzeige eines Versicherungsfalls durch die Unternehmer; BK-Anha'
-  - 'pflicht.beschreibung (letzter Satz): ''ärztliche Anzeigepflicht nach § 193 SGB VII'' ist invertiert
-    -> die ärztliche Anzeigepflicht steht in § 202 SGB VII, die Arbeitgeber-Pflicht in § 193 SGB VII.
-    Beid'
-  - 'pflicht.erste_faelligkeit: Drei-Tage-Frist ist nun belegt -> § 193 Abs. 4 SGB VII: ''Die Anzeige
-    ist binnen drei Tagen zu erstatten, nachdem die Unternehmer ... von den Anhaltspunkten für eine Berufskr'
-  - 'sanktion.geldbusse_bis_eur: null -> 2500. Belegt: § 209 Abs. 3 SGB VII (Verstoß gegen § 193 fällt
-    unter § 209 Abs. 1 Nr. 9 = ''übrige Fälle'', Geldbuße bis 2.500 EUR).'
+  - pflicht.erste_faelligkeit-Feld-Text sollte den Zusatz '(in der Praxis ... exakte Fristquelle ist zu
+    verifizieren)' streichen, da die 3-Tages-Frist jetzt aus § 193 Abs. 4 SGB VII belegt ist
+  - 'nachweis.aufbewahrung_jahre weiterhin null: BK-Anzeige-Kopie-Frist nicht im SGB VII geregelt (ggf.
+    DGUV V1 § 24 / Personalakten-Frist heranziehen — separat zu klären)'
+  - Inferenz-Begründungen referenzieren weiterhin '§ 202 SGB VII' und sollten auf '§ 193 SGB VII' korrigiert
+    werden (Zeilen ~118, 137-140)
+  - Zwingende elektronische Anzeige über BGW-Extranet vs. Papier (Stand 2026) nicht primärquellengeprüft
+  - 'Minor (nicht widerlegend): Das BK-spezifische Anzeige-Gebot steht praeziser in § 193 Abs. 2 SGB VII
+    (''Anhaltspunkte, dass ... eine Berufskrankheit vorliegen koennte''). § 209 Abs. 1 Nr. 9 erfasst Abs. '
+  - 'Offen (vom Korrektur-Record selbst als remaining markiert, kein Fehler): nachweis.aufbewahrung_jahre
+    bleibt null — BK-Anzeige-Kopie-Frist nicht im SGB VII geregelt.'

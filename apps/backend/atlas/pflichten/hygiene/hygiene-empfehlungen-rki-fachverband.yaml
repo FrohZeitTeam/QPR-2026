@@ -14,9 +14,11 @@ quelle:
     2005, 48:1061-1080)
   paragraph: § 23 Abs. 3 IfSG i.V.m. § 36 IfSG
   link: https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionsschutz/Kommissionen/KRINKO/Empfehlungen/Empfehlungen_node.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: KRINKO-Empfehlung "Infektionsprävention in Heimen", Kap. 2-5 (Hygieneplan, Schulung, Reinigung/Desinfektion);
-    IfSG § 23 Abs. 3 Vermutungswirkung
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: KRINKO-Empfehlung "Infektionsprävention in Heimen", Kap. 2-5 (Hygieneplan, Schulung,
+    Reinigung/Desinfektion); IfSG § 23 Abs. 3 Vermutungswirkung
+  fassung: IfSG i.d.F. ab Inkrafttreten § 35 (eingeführt durch Gesetz zur Stärkung des Gesundheitsschutzes;
+    aktueller Gesetzesstand
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,19 +32,20 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: konzept
-  beschreibung: Der einrichtungsindividuelle Hygieneplan und die gelebten Hygienemaßnahmen müssen sich am aktuellen Stand
-    der KRINKO-Empfehlungen orientieren (insbesondere "Infektionsprävention in Heimen"). Wer die KRINKO-Empfehlungen beachtet,
-    kann sich gem. § 23 Abs. 3 IfSG auf die Vermutung berufen, den Stand der medizinischen Wissenschaft einzuhalten. In der
-    Praxis prüft das Gesundheitsamt bei Begehungen die KRINKO-Konformität des Hygieneplans — Abweichungen müssen fachlich
-    begründet sein. Muster-Hygienepläne von Pflegeverbänden (bpa, ABVP) sind als Arbeitshilfe zulässig, müssen aber auf die
-    eigene Einrichtung angepasst werden (keine 1:1-Übernahme).
+  beschreibung: Der einrichtungsindividuelle Hygieneplan und die gelebten Hygienemaßnahmen müssen sich
+    am aktuellen Stand der KRINKO-Empfehlungen orientieren (insbesondere "Infektionsprävention in Heimen").
+    Wer die KRINKO-Empfehlungen beachtet, kann sich gem. § 23 Abs. 3 IfSG auf die Vermutung berufen, den
+    Stand der medizinischen Wissenschaft einzuhalten. In der Praxis prüft das Gesundheitsamt bei Begehungen
+    die KRINKO-Konformität des Hygieneplans — Abweichungen müssen fachlich begründet sein. Muster-Hygienepläne
+    von Pflegeverbänden (bpa, ABVP) sind als Arbeitshilfe zulässig, müssen aber auf die eigene Einrichtung
+    angepasst werden (keine 1:1-Übernahme).
   verantwortlich:
   - inhaber
   - pdl
   - hygienebeauftragte
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme des Betriebs; Überprüfung bei jeder relevanten Änderung (z.B. neue KRINKO-Empfehlung, neues
-    Leistungsspektrum, Ausbruch)
+  erste_faelligkeit: vor Aufnahme des Betriebs; Überprüfung bei jeder relevanten Änderung (z.B. neue KRINKO-Empfehlung,
+    neues Leistungsspektrum, Ausbruch)
   nachweis:
     typ: hygieneplan-mit-krinko-referenz
     format: pdf
@@ -51,8 +54,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: KRINKO-Empfehlungen selbst sind nicht bußgeldbewehrt. Sanktion entsteht mittelbar über § 36 IfSG (mangelhafter
-    Hygieneplan) und § 73 IfSG (Bußgeldtatbestände) — Verknüpfung in separater Pflicht ifsg-§36 abbilden.
+  rechtsgrundlage: KRINKO-Empfehlungen selbst sind nicht bußgeldbewehrt. Sanktion entsteht mittelbar über
+    § 36 IfSG (mangelhafter Hygieneplan) und § 73 IfSG (Bußgeldtatbestände) — Verknüpfung in separater
+    Pflicht ifsg-§36 abbilden.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -68,20 +72,33 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle Verbände/RKI-KRINKO)
   bearbeiter: claude-opus-4.7 (qm-research-agent)
   quelle_geaendert: false
-recherche_notiz: Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  KRINKO-Empfehlungen sind keine Rechtsnorm, aber über § 23 Abs. 3 IfSG (Vermutungswirkung) und faktische Gesundheitsamt-Praxis
-  de facto verbindlich. Spiegelpflicht zu ifsg-§36 (Hygieneplan-Pflicht) — diese YAML konkretisiert das inhaltliche Niveau,
-  nicht die Existenz des Plans. Verbands-Muster (bpa, ABVP) sind Arbeitshilfen, keine Primärquelle. Aktualität der KRINKO-Empfehlung
-  "Infektionsprävention in Heimen" (2005) und mögliche themenspezifische Updates (Händehygiene, MRSA, MRGN, COVID-Nachläufer)
-  menschlich prüfen. Frequenz bewusst "anlassbezogen" (KRINKO sagt "regelmäßig" und "bei Änderung der Verhältnisse" — keine
-  wortlautliche Jahresfrequenz). md_qpr_aspekt qb5 ist Platzhalter (Hygiene/Infektionsschutz-Bereich) — exakter QPR-Aspekt-Code
-  beim QPR-Mapping-Schritt feinkalibrieren.
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FALSCHER §-Anker: quelle.paragraph ''§
+  23 Abs. 3 IfSG i.V.m. § 36 IfSG'' ist für ambulante Pflegedienste UNZUTREFFEND. § 23 Abs. 3 IfSG zählt
+  abschließe FIX: FALSCHER §-Anker: § 36 Abs. 1 IfSG nennt nur § 33-Gemeinschaftseinrichtungen, Obdachlosen-/Asyl-/Massenunterkünfte
+  und JVA — ambulante Pflegedienste s FIX: KORREKTER Anker ist § 35 IfSG (''Infektionsschutz in Einrichtungen
+  und Unternehmen der Pflege und Eingliederungshilfe''); § 35 Abs. 1 nennt ausdrücklich OFFEN: Aktualität/Fortgeltung
+  der KRINKO-Empfehlung ''Infektionsprävention in Heimen'' (2005): wird auf RKI unter ''Frühere Empfeh
+  OFFEN: Exakter Bußgeld-Tatbestand: Ob/wie Verstöße gegen § 35 IfSG bzw. die nach § 35 Abs. 3 erlassene
+  Landes-Hygiene-Rechtsver || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. KRINKO-Empfehlungen sind keine Rechtsnorm, aber über § 23 Abs. 3 IfSG (Vermutungswirkung)
+  und faktische Gesundheitsamt-Praxis de facto verbindlich. Spiegelpflicht zu ifsg-§36 (Hygieneplan-Pflicht)
+  — diese YAML konkretisiert das inhaltliche Niveau, nicht die Existenz des Plans. Verbands-Muster (bpa,
+  ABVP) sind Arbeitshilfen, keine Primärquelle. Aktualität der KRINKO-Empfehlung "Infektionsprävention
+  in Heimen" (2005) und mögliche themenspezifische Updates (Händehygiene, MRSA, MRGN, COVID-Nachläufer)
+  menschlich prüfen. Frequenz bewusst "anlassbezogen" (KRINKO sagt "regelmäßig" und "bei Änderung der
+  Verhältnisse" — keine wortlautliche Jahresfrequenz). md_qpr_aspekt qb5 ist Platzhalter (Hygiene/Infektionsschutz-Bereich)
+  — exakter QPR-Aspekt-Code beim QPR-Mapping-Schritt feinkalibrieren.'
 inferenz:
 - wenn:
     branche:
@@ -97,10 +114,12 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige ohne Beschäftigte: KRINKO-Ausrichtung des Hygieneplans wird erst mit tatsächlicher Patientenversorgung
-      und Mitarbeitenden operativ relevant. Fachlich empfohlen, aber Pflicht greift praktisch erst bei Betriebsaufnahme/Wachstum.'
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte: KRINKO-Ausrichtung des Hygieneplans wird erst
+      mit tatsächlicher Patientenversorgung und Mitarbeitenden operativ relevant. Fachlich empfohlen,
+      aber Pflicht greift praktisch erst bei Betriebsaufnahme/Wachstum.'
     next_steps:
-    - 'Bei Aufnahme der ersten Patient:innen oder Einstellung von Personal: KRINKO-konformen Hygieneplan erstellen'
+    - 'Bei Aufnahme der ersten Patient:innen oder Einstellung von Personal: KRINKO-konformen Hygieneplan
+      erstellen'
     - Muster-Hygieneplan von bpa oder ABVP als Arbeitshilfe nutzen und auf eigene Einrichtung anpassen
     review_in_monaten: 6
 - wenn:
@@ -115,13 +134,35 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ambulante/Intensiv-/§38a-Pflege mit SGB-XI- oder SGB-V-HKP-Abrechnung muss Hygieneplan am KRINKO-Standard
-      ausrichten. § 23 Abs. 3 IfSG Vermutungswirkung und Gesundheitsamt-Begehungs-Praxis machen KRINKO-Konformität de facto
-      verbindlich; Abweichungen müssen fachlich begründet sein.
+    begruendung: Ambulante/Intensiv-/§38a-Pflege mit SGB-XI- oder SGB-V-HKP-Abrechnung muss Hygieneplan
+      am KRINKO-Standard ausrichten. § 23 Abs. 3 IfSG Vermutungswirkung und Gesundheitsamt-Begehungs-Praxis
+      machen KRINKO-Konformität de facto verbindlich; Abweichungen müssen fachlich begründet sein.
     next_steps:
-    - Aktuelle KRINKO-Empfehlung 'Infektionsprävention in Heimen' und themenspezifische Updates (Händehygiene, MRSA, MRGN)
-      abgleichen
+    - Aktuelle KRINKO-Empfehlung 'Infektionsprävention in Heimen' und themenspezifische Updates (Händehygiene,
+      MRSA, MRGN) abgleichen
     - Muster-Hygieneplan bpa/ABVP einrichtungsindividuell anpassen (keine 1:1-Übernahme)
     - Hygienebeauftragte:n benennen und in Plan-Pflege einbinden
     - Spiegelpflicht ifsg-§36 (Hygieneplan-Existenz) gemeinsam pflegen
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'FALSCHER §-Anker: quelle.paragraph ''§ 23 Abs. 3 IfSG i.V.m. § 36 IfSG'' ist für ambulante Pflegedienste
+    UNZUTREFFEND. § 23 Abs. 3 IfSG zählt abschließend Krankenhäuser, Einrichtungen für ambulantes Ope'
+  - 'FALSCHER §-Anker: § 36 Abs. 1 IfSG nennt nur § 33-Gemeinschaftseinrichtungen, Obdachlosen-/Asyl-/Massenunterkünfte
+    und JVA — ambulante Pflegedienste sind dort NICHT genannt (verifiziert gesetze-im-int'
+  - KORREKTER Anker ist § 35 IfSG ('Infektionsschutz in Einrichtungen und Unternehmen der Pflege und Eingliederungshilfe');
+    § 35 Abs. 1 nennt ausdrücklich 'Ambulante Pflegedienste und Unternehmen, die ...
+  - 'Die inhaltliche Kern-Aussage (Hygieneplan/Maßnahmen am KRINKO-Standard ausrichten; Vermutungswirkung;
+    Abweichungen fachlich begründen) ist im Ergebnis KORREKT — aber über § 35 IfSG, nicht über § 23/§ '
+  - 'Verbindlichkeits-Kennzeichnung schärfen: KRINKO-Empfehlungen sind anerkannter Stand der Wissenschaft,
+    aber KEINE bindende Rechtsnorm; rechtliche Wirkung nur als widerlegliche Vermutung über § 35 Abs. '
+  - abhaengigkeiten.setzt_voraus verweist auf 'ifsg-§36' (Hygieneplan-Existenz) — für ambulante Pflege
+    ist die Spiegelpflicht NICHT § 36, sondern die § 35-Pflicht bzw. die nach § 35 Abs. 3 erlassene Lande

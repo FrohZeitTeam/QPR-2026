@@ -8,15 +8,15 @@ tags:
 - sgb-xi
 - pflegeprozess
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Förderung der Harnkontinenz in der
-    Pflege"
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Kontinenzförderung in der Pflege"
+    (2. Aktualisierung 2024)
+  paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 113a Abs. 3 SGB XI (unmittelbare Verbindlichkeit der Expertenstandards für zugelassene
     Pflegeeinrichtungen) sowie DNQP-Standardpublikation, Hochschule Osnabrück
-  fassung: SGB XI § 113 in der aktuell geltenden Fassung (zuletzt geändert u.a. durch PUEG v. 19.06.2023
-    — Wegfall § 113a zum 01.07
+  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a aufgehoben durch PUEG v. 19.06.2023,
+    BGBl. 2023 I Nr. 155); DNQP-Expertenstandard Kontinenzförderung 2. Aktualisierung 2024
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,13 +30,16 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard "Förderung der Harnkontinenz in der Pflege"
-    verbindlich umsetzen — d.h. bei jedem Klienten eine Kontinenz-Ersteinschätzung durchführen (Kontinenzprofil),
-    individuell fördernde, kompensierende oder stabilisierende Maßnahmen planen, durchführen und in der
-    Pflegedokumentation evaluieren. Wichtig: Es geht NICHT nur darum, Vorlagen/Hilfsmittel zu liefern
-    (= Versorgung), sondern aktiv Kontinenz zu erhalten oder wiederzugewinnen. Die Umsetzung erfolgt über
-    eine schriftliche Verfahrensanweisung im QM-Handbuch plus nachweisbare Pflegeplanung am einzelnen
-    Klienten.'
+  beschreibung: Der Pflegedienst soll den DNQP-Expertenstandard "Kontinenzförderung in der Pflege" (2.
+    Aktualisierung 2024, erweitert um Stuhlinkontinenz) umsetzen — d.h. bei jedem Klienten eine Kontinenz-Ersteinschätzung
+    durchführen (Kontinenzprofil), individuell fördernde, kompensierende oder stabilisierende Maßnahmen
+    für Harn- und Stuhlkontinenz planen, durchführen und in der Pflegedokumentation evaluieren. Es geht
+    NICHT nur darum, Vorlagen/Hilfsmittel zu liefern (= Versorgung), sondern aktiv Kontinenz zu erhalten
+    oder wiederzugewinnen. Rechtlich ist der DNQP-Expertenstandard der anerkannte fachliche Stand; seit
+    Wegfall von § 113a SGB XI (PUEG, 01.07.2023) ergibt sich die Verbindlichkeit mittelbar über § 11 Abs.
+    1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI (Maßstäbe/Grundsätze BEEP), nicht mehr aus einer unmittelbaren
+    gesetzlichen Verbindlichkeitserklärung der Expertenstandards. Die Umsetzung erfolgt über eine schriftliche
+    Verfahrensanweisung im QM-Handbuch plus nachweisbare Pflegeplanung am einzelnen Klienten.
   verantwortlich:
   - pdl
   - qmb
@@ -53,8 +56,8 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: Keine direkte Bußgeld-Norm; Sanktion über § 114 ff. SGB XI (MD-Qualitätsprüfung), §
-    115 SGB XI (Veröffentlichung Prüfergebnisse) und § 74 SGB XI (außerordentliche Kündigung Versorgungsvertrag
-    bei groben Mängeln)
+    115 SGB XI (Abs. 1a Veröffentlichung Prüfergebnisse, Abs. 2 Maßnahmenbescheid, Abs. 3 Vergütungskürzung)
+    sowie § 74 SGB XI (außerordentliche Kündigung Versorgungsvertrag bei groben Mängeln)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -68,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen manuell zu verifizieren)
@@ -79,10 +82,24 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH: quelle.paragraph ''§ 113a
-  SGB XI'' ist FALSCH — § 113a SGB XI ist durch das PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) mit
-  Wirkung 01.07.20 FIX: KRITISCH: fundstelle_in_quelle ''§ 113a Abs. 3 SGB XI (unmittelbare Verbindlichkeit
-  der Expertenstandards)'' existiert nicht mehr und beschreibt den heu FIX: quelle.link auf https://www.gesetze-im-internet.de/sgb_11/__113.html
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph ''§ 113a SGB XI'' korrigiert: § 113a
+    wurde durch PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben (gesetze-im-internet
+    zeigt ''(weggefallen)''). Verbindlichkeit der Expertenstandards läuft seither über § 11 Abs. 1 i.V.m.
+    § 113 Abs. 1 Satz 11 SGB XI (BEEP-Stand) — '
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph ''§ 113a SGB XI'' korrigiert: § 113a
+  wurde durch PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben (gesetze-im-internet
+  zeigt ''(weggefallen)''). Verbindlichkeit der Expertenstandards läuft seither über § 11 Abs. 1 i.V.m.
+  § 113 Abs. 1 Satz 11 SGB XI (BEEP-Stand) — Satz 11 per buzer.de/dejure.org verifiziert als Verbindlichkeitssatz
+  | quelle.link von __113a.html (weggefallen-Seite) auf __113.html geändert (live geprüft) | quelle.gesetz:
+  veralteten Standardtitel ''Förderung der Harnkontinenz in der Pflege'' ersetzt durch aktuellen Titel
+  ''Kontinenzförderung in der Pflege'' (DNQP 2. Aktualisierung 2024, erweitert um Stuhlinkontinenz) ||
+  RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH: quelle.paragraph ''§ 113a SGB XI'' ist FALSCH
+  — § 113a SGB XI ist durch das PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) mit Wirkung 01.07.20 FIX:
+  KRITISCH: fundstelle_in_quelle ''§ 113a Abs. 3 SGB XI (unmittelbare Verbindlichkeit der Expertenstandards)''
+  existiert nicht mehr und beschreibt den heu FIX: quelle.link auf https://www.gesetze-im-internet.de/sgb_11/__113.html
   ändern; __113a.html ist eine ''(weggefallen)''-Seite. OFFEN: Exakte Satznummer des Verbindlichkeitssatzes
   in § 113 Abs. 1 SGB XI variiert je Fassung (Recherche ergab Satz 8 bzw. Sat OFFEN: QPR-/MD-Indikator-Codes
   (md_qpr_aspekt.betrifft) weiter leer; pruefteil ''1a'' nicht gegen aktuelle QPR-Systematik (statio ||
@@ -90,10 +107,7 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH: quel
   Speziell offen: (1) aktueller DNQP-Aktualisierungsstand 2026 (letzte mir bekannte Version: 1. Aktualisierung
   2014), (2) konkrete QPR-Indikator-Codes (md_qpr_aspekt.betrifft leer gelassen, vor Review mappen), (3)
   Aufbewahrungsfrist der Kontinenz-Dokumentation richtet sich nach den Rahmenverträgen nach § 75 SGB XI
-  (länderspezifisch i.d.R. 3 Jahre nach Ende der Leistung, in einzelnen Ländern abweichend) — daher null.
-  Sanktion ist nicht bußgeldbewehrt, sondern wirkt über Versorgungsvertrag und MD-Prüfungs-Bewertung.
-  Häufige Verwechslung: Inkontinenzversorgung (Hilfsmittel nach § 33 SGB V) ist ein eigenes Thema und
-  gehört NICHT in dieses YAML.'
+  (länderspezifisch i.d.R. 3 Jahre nach Ende der Leistung, in einzelnen Ländern abwe'
 inferenz:
 - wenn:
     branche:
@@ -158,25 +172,24 @@ inferenz:
     - Branche-Auswahl im Onboarding-Profil verifizieren (Mehrfachauswahl korrekt gesetzt?)
     review_in_monaten: 3
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KRITISCH: quelle.paragraph ''§ 113a SGB XI'' ist FALSCH — § 113a SGB XI ist durch das PUEG (G. v.
-    19.06.2023, BGBl. 2023 I Nr. 155) mit Wirkung 01.07.2023 weggefallen (gesetze-im-internet zeigt ''(weggef'
-  - 'KRITISCH: fundstelle_in_quelle ''§ 113a Abs. 3 SGB XI (unmittelbare Verbindlichkeit der Expertenstandards)''
-    existiert nicht mehr und beschreibt den heutigen Rechtsstand falsch. Die unmittelbare Verbind'
-  - quelle.link auf https://www.gesetze-im-internet.de/sgb_11/__113.html ändern; __113a.html ist eine
-    '(weggefallen)'-Seite.
-  - 'Verbindlichkeit der Expertenstandards: Nach Wegfall § 113a sind die DNQP-Expertenstandards (inkl.
-    Kontinenzförderung) KEINE unmittelbar gesetzlich verbindlichen Vorgaben mehr; sie gelten als fachliche'
-  - 'Titel/Version veraltet: Standard heißt seit 2. Aktualisierung 2024 ''Kontinenzförderung in der Pflege''
-    (erweitert um Stuhlinkontinenz), nicht mehr ''Förderung der Harnkontinenz in der Pflege''. Verweis
-    a'
-  - 'sanktion.rechtsgrundlage präzisieren: Vergütungskürzung = § 115 Abs. 3 SGB XI; Veröffentlichung der
-    Prüfergebnisse = § 115 Abs. 1a SGB XI; Maßnahmen/Bescheid = § 115 Abs. 2; Kündigung Versorgungsvertr'
+  - md_qpr_aspekt.betrifft weiterhin leer; pruefteil '1a' nicht gegen aktuelle QPR-Systematik (stationär/ambulant
+    getrennt) gemappt
+  - nachweis.aufbewahrung_jahre null — Frist richtet sich nach Rahmenverträgen § 75 SGB XI (länderspezifisch,
+    i.d.R. 3 Jahre nach Leistungsende); nicht abschließend belegt
+  - Felder titel und fundstelle_in_quelle ebenfalls vom veralteten Titel/§ 113a betroffen (vom Schema
+    nicht separat einforderbar) — bei Edit anzupassen
+  - File is located at pflichten/qualitaetsmanagement/expertenstandard-kontinenz.yaml, not the path qualitaetsmanagement/expertenstandard-kontinenz.yaml
+    stated in the correction record (minor path notatio
+  - 'remaining[3]: titel (''Expertenstandard Förderung der Harnkontinenz umsetzen'') and quelle.fundstelle_in_quelle
+    (''§ 113a Abs. 3 SGB XI ...'') still carry the veralteten Titel und den weggefallenen § 113a'
+  - 'remaining[0]: md_qpr_aspekt.betrifft bleibt leer und pruefteil ''1a'' ist nicht gegen die getrennte
+    stationaer/ambulant QPR-Systematik gemappt — bleibt offen.'

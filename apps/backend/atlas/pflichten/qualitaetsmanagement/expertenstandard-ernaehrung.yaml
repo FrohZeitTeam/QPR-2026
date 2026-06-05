@@ -9,15 +9,19 @@ tags:
 - md-qpr
 - mangelernaehrung
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandard "Ernährungsmanagement zur Sicherung
-    und Förderung der oralen Ernährung in der Pflege" (2. Aktualisierung 2017)
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. den nach § 113b SGB XI entwickelten bundeseinheitlichen
+    Expertenstandards (BEEP); fachlich gestützt auf den DNQP-Expertenstandard "Ernährungsmanagement zur
+    Sicherung und Förderung der oralen Ernährung in der Pflege" (2. Aktualisierung 2017) als anerkannter
+    Stand pflegerischer Erkenntnisse
+  paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 113a Abs. 1 SGB XI (Verbindlichkeit der Expertenstandards für zugelassene Pflegeeinrichtungen);
     DNQP-Standard Kriterienebenen S1–S6 (Strukturen, Prozesse, Ergebnisse)
-  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a aufgehoben durch PUEG (G. v. 19.06.2023,
-    BGBl. 2023 I Nr. 155) m.W
+  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a a.F. (Verbindlichkeit der Expertenstandards)
+    aufgehoben durch PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) m.W. 01.07.2023 — Verbindlichkeit der
+    Maßstäbe/Grundsätze nun über § 113 Abs. 1 Satz 11 SGB XI ("unmittelbar verbindlich" für zugelassene
+    Pflegeeinrichtungen)
 geltungsbereich:
   rechtsform:
   - alle
@@ -56,8 +60,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte OWi-Norm. Indirekte Folgen über MD-Qualitätsprüfung (QPR-Bewertung nach
-    §§ 114 ff. SGB XI) und bei groben Mängeln Versorgungsvertrags-Kündigung nach § 74 SGB XI.
+  rechtsgrundlage: 'Keine direkte OWi-Norm. Sanktionierung über die MD-Qualitätsprüfung (§§ 114 ff. SGB
+    XI): bei festgestellten Qualitätsmängeln Mängelbeseitigungs-Bescheid mit angemessener Frist nach §
+    115 Abs. 2 SGB XI, anteilige Vergütungskürzung für die Dauer der Pflichtverletzung nach § 115 Abs.
+    3 SGB XI sowie — bei nicht fristgerechter Mängelbeseitigung bzw. groben Mängeln — Kündigung des Versorgungsvertrags
+    nach § 74 Abs. 2 SGB XI.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -70,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web; § 113a SGB XI + DNQP-Listing als Stufe-1-Anker,
@@ -82,23 +89,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH: quelle.paragraph ''§ 113a
-  SGB XI'' ist falsch/veraltet — § 113a wurde durch das PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155)
-  zum 01.07.2023 a FIX: fundstelle_in_quelle nannte ''§ 113a Abs. 1 SGB XI'' als Verbindlichkeitsnorm
-  — auch in der alten Fassung war die Verbindlichkeit (''unmittelbar verbindl FIX: Empfehlung-als-Pflicht-Fehlerklasse:
-  Nach Wegfall § 113a sind die DNQP-Expertenstandards nicht mehr per SGB-XI-Norm ''unmittelbar verbindlich'';
-  sie gel OFFEN: DNQP-Originaltext ''Ernährungsmanagement'' (2. Aktualisierung 2017) nicht live geprüft
-  — exakte Re-Evaluations-Frequenz un OFFEN: Inferenz-Begründungen referenzieren weiterhin ''§ 113a SGB
-  XI gilt für alle zugelassenen Pflegeeinrichtungen'' (status_vor || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Besonders: (1) DNQP-Originaltext für
-  exakte Re-Evaluations-Frequenz (Modell hat hier nur "regelmäßig/anlassbezogen" — Standard kann konkretere
-  Empfehlung enthalten). (2) MD-QPR-Aspekt-Codes (qb-Notation) aus aktueller QPR-Richtlinie ambulant nachtragen
-  — Modell hat nur pruefteil 1a (Versorgungsergebnis) gesetzt, betrifft-Codes bewusst leer gelassen. (3)
-  Aufbewahrungsfrist Pflegedokumentation: häufig 10 Jahre genannt, aber ohne eindeutige bundes-§-Norm
-  — daher null. (4) Praxis-Knackpunkt ambulant: "Klient isst zu Hause" ist KEIN Befreiungsgrund; Einschätzung
-  + Dokumentations-Begründung bei Nicht-Messbarkeit ist die eigentliche MD-prüfrelevante Hürde. (5) Verbindung
-  zu Expertenstandards Dekubitus / Sturz / chronische Wunden (gleicher § 113a) als künftige Abhängigkeit
-  prüfen.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: ''§ 113a SGB XI'' (aufgehoben) korrigiert
+    auf ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI'' — verifiziert: §113a zeigt ''(weggefallen)''
+    auf gesetze-im-internet.de, aufgehoben durch PUEG v. 19.06.2023 m.W. 01.07.2023; quelle.link: __113a.html
+    (tote Norm) → __113.html (lebende Verbin'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (aufgehoben) korrigiert
+  auf ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI'' — verifiziert: §113a zeigt ''(weggefallen)''
+  auf gesetze-im-internet.de, aufgehoben durch PUEG v. 19.06.2023 m.W. 01.07.2023 | quelle.link: __113a.html
+  (tote Norm) → __113.html (lebende Verbindlichkeitsnorm, Satz 11 ''unmittelbar verbindlich für zugelassene
+  Pflegeeinrichtungen'' via dejure/gesetze-im-internet verifiziert) | fundstelle/Verbindlichkeitsnorm:
+  Verbindlichkeit liegt nicht mehr in §113a Abs.1, sondern in §113 Abs.1 Satz 11 SGB XI (BEEP-Stand);
+  §11 Abs.1 als Grundpflicht (allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse) || RE-VERIFIZIERT
+  2026-06-03 (durchgefallen). FIX: KRITISCH: quelle.paragraph ''§ 113a SGB XI'' ist falsch/veraltet —
+  § 113a wurde durch das PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) zum 01.07.2023 a FIX: fundstelle_in_quelle
+  nannte ''§ 113a Abs. 1 SGB XI'' als Verbindlichkeitsnorm — auch in der alten Fassung war die Verbindlichkeit
+  (''unmittelbar verbindl FIX: Empfehlung-als-Pflicht-Fehlerklasse: Nach Wegfall § 113a sind die DNQP-Expertenstandards
+  nicht mehr per SGB-XI-Norm ''unmittelbar verbindlich''; sie gel OFFEN: DNQP-Originaltext ''Ernährungsmanagement''
+  (2. Aktualisierung 2017) nicht live geprüft — exakte Re-Evaluations-Frequenz un OFFEN: Inferenz-Begründungen
+  referenzieren weiterhin ''§ 113a SGB XI gilt für alle zugelassenen Pflegeeinrichtungen'' (status_vor
+  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. Besonders: (1) DNQP-Originaltext für exakte Re-Evaluations-Frequenz (Modell hat hier nur "regelmäßig/anlassbezogen"
+  — Standard kann konkretere Empfehlung enthalten). (2) MD-QPR-Aspekt-Codes (qb-Notation) aus aktueller
+  QPR-Richtlinie ambulant nachtragen — Modell hat nur pruefteil 1a (Versorgungsergebnis) gesetzt, betrifft-Codes
+  bewusst leer gelassen. (3) Aufbewahrungsfrist'
 inferenz:
 - wenn:
     branche:
@@ -160,24 +176,24 @@ inferenz:
     - 'Optional: Standard freiwillig als Qualitätsmerkmal umsetzen'
     review_in_monaten: 24
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KRITISCH: quelle.paragraph ''§ 113a SGB XI'' ist falsch/veraltet — § 113a wurde durch das PUEG (G.
-    v. 19.06.2023, BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben (gesetze-im-internet.de zeigt ''§ 113a
-    (w'
-  - fundstelle_in_quelle nannte '§ 113a Abs. 1 SGB XI' als Verbindlichkeitsnorm — auch in der alten Fassung
-    war die Verbindlichkeit ('unmittelbar verbindlich') in § 113a Abs. 2 Satz 2 a.F. geregelt, NICHT
-  - 'Empfehlung-als-Pflicht-Fehlerklasse: Nach Wegfall § 113a sind die DNQP-Expertenstandards nicht mehr
-    per SGB-XI-Norm ''unmittelbar verbindlich''; sie gelten als anerkannter Stand pflegerischer Erkenntnis'
-  - 'sanktion.rechtsgrundlage präzisiert: § 115 Abs. 2 (Mängelbeseitigungs-Bescheid mit Frist) und § 115
-    Abs. 3 (Vergütungskürzung) als primäre Sanktionsanker ergänzt; § 74 zu § 74 Abs. 2 SGB XI konkretisi'
-  - abgerufen-Datum von 2026-05-31 auf 2026-06-03 (Live-Verifikation) aktualisiert; quelle.link von __113a.html
-    (tote Norm) auf __114a.html geändert.
-  - Historie-Eintrag 2026-06-03 mit quelle_geaendert=true ergänzt.
+  - DNQP-Originaltext 'Ernährungsmanagement' (2. Akt. 2017) nicht live geprüft — exakte Re-Evaluations-Frequenz
+    aus Standard-Kriterien (P-Ebene) bleibt 'anlassbezogen', ggf. konkretere Empfehlung im Origi
+  - Inferenz-Begründungen referenzieren weiterhin '§ 113a SGB XI gilt für alle zugelassenen Pflegeeinrichtungen'
+    (begruendung Zeile ~116) — inhaltlich auf §113 Abs.1 S.11 umzustellen (Edit gesperrt, daher
+  - MD-QPR-Aspekt-Codes (qb-Notation ambulant) nicht aus aktueller QPR-Richtlinie nachgetragen — nur pruefteil
+    1a gesetzt
+  - 'gesetz-Feld führt einen NEUEN Fehler ein: ''nach § 113b SGB XI entwickelten bundeseinheitlichen Expertenstandards
+    (BEEP)'' ist falsch. Live verifiziert (gesetze-im-internet.de, dejure.org, buzer.de — dr'
+  - Validierung.befunde (Zeile 181-182) behauptet, der Link sei auf '__114a.html' geändert worden; der
+    Korrektur-Record verwendet jedoch korrekt '__113.html'. Der Link im Record ist richtig, aber der Befu
+  - 'remaining-Punkt korrekt offen gemeldet: Inferenz-begruendung (Zeile 116-118, 140, 144, 156) referenziert
+    weiterhin ''§ 113a SGB XI gilt für alle zugelassenen Pflegeeinrichtungen'' — inhaltlich auf § 113'

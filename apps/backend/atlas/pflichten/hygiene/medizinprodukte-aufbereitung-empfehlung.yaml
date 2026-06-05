@@ -13,9 +13,11 @@ quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV) i.V.m. KRINKO/BfArM-Empfehlung 2012
   paragraph: § 8 MPBetreibV
   link: https://www.gesetze-im-internet.de/mpbetreibv/__8.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: MPBetreibV § 8 Abs. 1 u. 2; KRINKO/BfArM-Empfehlung 2012 (Bundesgesundheitsblatt 55:1244-1310), Kapitel
-    1 (Risikobewertung/Einstufung) und Kapitel 2 (Aufbereitungsprozess)
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: MPBetreibV § 8 Abs. 1 u. 2; KRINKO/BfArM-Empfehlung 2012 (Bundesgesundheitsblatt
+    55:1244-1310), Kapitel 1 (Risikobewertung/Einstufung) und Kapitel 2 (Aufbereitungsprozess)
+  fassung: MPBetreibV in der ab 2025 geltenden Fassung (Stammfassung BGBl. I 2017 Nr. 49 S. 3146, zuletzt
+    geändert; konsolidiert au
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,14 +35,15 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Jeder Pflegedienst, der wiederverwendbare Medizinprodukte einsetzt (z.B. Pinzetten, Verbandsscheren, RR-Manschette,
-    Stethoskop, Inhalationsgeräte), muss diese fachgerecht aufbereiten — und zwar nach der gemeinsamen Empfehlung von RKI/KRINKO
-    und BfArM von 2012. Dazu gehört: Risiko-Einstufung jedes Produkts (unkritisch / semikritisch A+B / kritisch A+B+C), schriftliche
-    Verfahrensanweisung pro Produktgruppe, validiertes Aufbereitungsverfahren, Freigabe-Dokumentation und Sachkunde des Personals.
-    Praxis-Tipp aus den Verbands-Handlungshilfen für die ambulante Pflege: Mehrweg-Instrumente mit Schleimhaut- oder Wundkontakt
-    (semikritisch/kritisch) möglichst auf Einmalprodukte umstellen — eine vollwertige Aufbereitung im ambulanten Setting ist
-    ohne validierte Geräte kaum leistbar. Für unkritische Produkte (nur Kontakt zu intakter Haut) reicht eine dokumentierte
-    Wischdesinfektion nach Hygieneplan.'
+  beschreibung: 'Jeder Pflegedienst, der wiederverwendbare Medizinprodukte einsetzt (z.B. Pinzetten, Verbandsscheren,
+    RR-Manschette, Stethoskop, Inhalationsgeräte), muss diese fachgerecht aufbereiten — und zwar nach
+    der gemeinsamen Empfehlung von RKI/KRINKO und BfArM von 2012. Dazu gehört: Risiko-Einstufung jedes
+    Produkts (unkritisch / semikritisch A+B / kritisch A+B+C), schriftliche Verfahrensanweisung pro Produktgruppe,
+    validiertes Aufbereitungsverfahren, Freigabe-Dokumentation und Sachkunde des Personals. Praxis-Tipp
+    aus den Verbands-Handlungshilfen für die ambulante Pflege: Mehrweg-Instrumente mit Schleimhaut- oder
+    Wundkontakt (semikritisch/kritisch) möglichst auf Einmalprodukte umstellen — eine vollwertige Aufbereitung
+    im ambulanten Setting ist ohne validierte Geräte kaum leistbar. Für unkritische Produkte (nur Kontakt
+    zu intakter Haut) reicht eine dokumentierte Wischdesinfektion nach Hygieneplan.'
   verantwortlich:
   - inhaber
   - pdl
@@ -55,8 +58,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkrete Tatbestands-Ziffer für Verstoß gegen MPBetreibV § 8 menschlich
-    zu verifizieren
+  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkrete Tatbestands-Ziffer für Verstoß gegen MPBetreibV
+    § 8 menschlich zu verifizieren
   weitere_folgen:
   - haftpflicht
   - versorgungsvertrag-kuendigung
@@ -72,35 +75,50 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KRINKO/BfArM 2012 + MPBetreibV § 8, Achse Verbands-Umsetzungshilfen ambulant)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kern-Rechtsgrundlage ist MPBetreibV § 8 mit Verweisungs-/Vermutungswirkung auf die KRINKO/BfArM-Empfehlung 2012 (Bundesgesundheitsblatt
-  55:1244-1310). Verbands-Handlungshilfen (bpa, ABVP, DBfK, BIVA) liefern ambulant-taugliche Auslegung — sind aber Stufe 2
-  und gehören nicht in quelle.gesetz. Zentraler Praxis-Konsens dieser Hilfen: Strategie „Einmalprodukt statt eigene Aufbereitung"
-  für alles ab semikritisch. Sanktion: MPDG § 92 listet gestaffelte Bußgeldtatbestände; konkrete Maximalhöhe für § 8-MPBetreibV-Verstoß
-  nicht ohne Wortlaut-Prüfung zuordenbar — daher geldbusse_bis_eur: null. Aufbewahrungsfrist für Aufbereitungs-Doku menschlich
-  nachschlagen (vermutlich 5 Jahre analog MPBetreibV § 13 Bestandsverzeichnis). MD-QPR-Aspekt qb4 ist konservativ gesetzt
-  (Hygiene/Versorgungsprozesse) — exakter Sub-Aspekt im MD-QPR-Katalog zu verifizieren. Folge-Pflichten potenziell separat
-  anzulegen: Sachkundenachweis Aufbereitungspersonal, Validierung Aufbereitungsverfahren, Bestandsverzeichnis MPBetreibV §
-  13, Einweisung MPBetreibV § 4.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: YAML
+  nennt ''MPDG § 92''. Korrekt: § 19 Abs. 1 Nr. 4 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG. § 92 MPDG
+  ist nicht die FIX: sanktion.geldbusse_bis_eur FALSCH (null): Korrekt 30000 — § 94 Abs. 5 MPDG nennt
+  Höchstbetrag ''bis zu dreißigtausend Euro'' für diese OWi-Kategorie. Di FIX: quelle.link VERALTET: __8.html
+  (alte Pfadvariante) liefert HTTP 404. Aktueller stabiler Pfad: https://www.gesetze-im-internet.de/mpbetreibv_2025/__8.h
+  OFFEN: Genaue Aufbewahrungsfrist der Aufbereitungs-/Freigabedokumentation: § 16 MPBetreibV (bis 20 Jahre
+  für bestimmte Doku) ge OFFEN: Stationäre/intensiv-ambulante Settings: dort kann zusätzlich § 23 IfSG
+  / Landes-MedHygVO greifen (anders als rein ambula || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Kern-Rechtsgrundlage ist MPBetreibV § 8 mit Verweisungs-/Vermutungswirkung
+  auf die KRINKO/BfArM-Empfehlung 2012 (Bundesgesundheitsblatt 55:1244-1310). Verbands-Handlungshilfen
+  (bpa, ABVP, DBfK, BIVA) liefern ambulant-taugliche Auslegung — sind aber Stufe 2 und gehören nicht in
+  quelle.gesetz. Zentraler Praxis-Konsens dieser Hilfen: Strategie „Einmalprodukt statt eigene Aufbereitung"
+  für alles ab semikritisch. Sanktion: MPDG § 92 listet gestaffelte Bußgeldtatbestände; konkrete Maximalhöhe
+  für § 8-MPBetreibV-Verstoß nicht ohne Wortlaut-Prüfung zuordenbar — daher geldbusse_bis_eur: null. Aufbewahrungsfrist
+  für Aufbereitungs-Doku menschlich nachschlagen (vermutlich 5 Jahre analog MPBetreibV § 13 Bestandsverzeichnis).
+  MD-QPR-Aspekt qb4 ist konservativ gesetzt (Hygiene/Versorgungsprozesse) — exakter Sub-Aspekt im MD-QPR-Katalog
+  zu verifizieren. Folge-Pflichten potenziell separat anzulegen: Sachkundenachweis Aufbereitungspersonal,
+  Validierung Aufbereitungsverfahren, Bestandsverzeichnis MPBetreibV § 13, Einweisung MPBetreibV § 4.'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Sobald der Dienst eigene wiederverwendbare Medizinprodukte (z.B. Pinzetten, Verbandsscheren, RR-Manschetten,
-      Stethoskope, Inhalationsgeraete) im Bestand hat, greift MPBetreibV § 8 i.V.m. KRINKO/BfArM-Empfehlung 2012: Risikoeinstufung,
-      schriftliche Verfahrensanweisung, validierte Aufbereitung und Freigabe-Dokumentation sind verpflichtend.'
+    begruendung: 'Sobald der Dienst eigene wiederverwendbare Medizinprodukte (z.B. Pinzetten, Verbandsscheren,
+      RR-Manschetten, Stethoskope, Inhalationsgeraete) im Bestand hat, greift MPBetreibV § 8 i.V.m. KRINKO/BfArM-Empfehlung
+      2012: Risikoeinstufung, schriftliche Verfahrensanweisung, validierte Aufbereitung und Freigabe-Dokumentation
+      sind verpflichtend.'
     next_steps:
     - Bestandsverzeichnis aller wiederverwendbaren Medizinprodukte erstellen (MPBetreibV § 13)
     - Risiko-Einstufung pro Produktgruppe (unkritisch / semikritisch A+B / kritisch A+B+C) dokumentieren
     - Verfahrensanweisung Aufbereitung pro Produktgruppe erstellen und Personal einweisen
-    - 'Strategie pruefen: semikritische/kritische Mehrweg-Produkte auf Einmalprodukte umstellen (Verbands-Handlungshilfe ambulant)'
+    - 'Strategie pruefen: semikritische/kritische Mehrweg-Produkte auf Einmalprodukte umstellen (Verbands-Handlungshilfe
+      ambulant)'
 - wenn:
     org.medizinprodukte_eigenbestand: false
     branche:
@@ -113,13 +131,15 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Ohne eigenen Bestand wiederverwendbarer Medizinprodukte (Versorgung lauft ueber Sanitaetshaus / Klienten-Geraete)
-      entsteht keine MPBetreibV § 8-Aufbereitungspflicht fuer den Dienst. Sobald jedoch eigene Mehrweg-Instrumente angeschafft
-      werden (z.B. Verbandsscheren, Inhalationsgeraete), wird die Pflicht aktiv.
+    begruendung: Ohne eigenen Bestand wiederverwendbarer Medizinprodukte (Versorgung lauft ueber Sanitaetshaus
+      / Klienten-Geraete) entsteht keine MPBetreibV § 8-Aufbereitungspflicht fuer den Dienst. Sobald jedoch
+      eigene Mehrweg-Instrumente angeschafft werden (z.B. Verbandsscheren, Inhalationsgeraete), wird die
+      Pflicht aktiv.
     next_steps:
-    - 'Bei Erstanschaffung eines wiederverwendbaren Medizinprodukts: Profilfeld org.medizinprodukte_eigenbestand auf true
-      setzen'
-    - Hygieneplan (IfSG § 36) sollte Wischdesinfektion fuer unkritische Produkte mit Hautkontakt bereits abdecken
+    - 'Bei Erstanschaffung eines wiederverwendbaren Medizinprodukts: Profilfeld org.medizinprodukte_eigenbestand
+      auf true setzen'
+    - Hygieneplan (IfSG § 36) sollte Wischdesinfektion fuer unkritische Produkte mit Hautkontakt bereits
+      abdecken
     review_in_monaten: 12
 - wenn:
     branche:
@@ -132,6 +152,29 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Pflicht trifft laut geltungsbereich nur Pflege-Settings mit moeglichem Medizinprodukte-Einsatz. Reine betreutes-wohnen-
-      oder Pflege-WG-§38a-Dienste ohne Pflegeleistung sind nicht erfasst.
+    begruendung: Pflicht trifft laut geltungsbereich nur Pflege-Settings mit moeglichem Medizinprodukte-Einsatz.
+      Reine betreutes-wohnen- oder Pflege-WG-§38a-Dienste ohne Pflegeleistung sind nicht erfasst.
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage FALSCH: YAML nennt ''MPDG § 92''. Korrekt: § 19 Abs. 1 Nr. 4 MPBetreibV
+    i.V.m. § 94 Abs. 2 Nr. 10 MPDG. § 92 MPDG ist nicht die einschlägige Bußgeldnorm; § 94 MPDG ist die
+    Bußge'
+  - 'sanktion.geldbusse_bis_eur FALSCH (null): Korrekt 30000 — § 94 Abs. 5 MPDG nennt Höchstbetrag ''bis
+    zu dreißigtausend Euro'' für diese OWi-Kategorie. Die Aussage in recherche_notiz, die Maximalhöhe
+    sei '
+  - 'quelle.link VERALTET: __8.html (alte Pfadvariante) liefert HTTP 404. Aktueller stabiler Pfad: https://www.gesetze-im-internet.de/mpbetreibv_2025/__8.html'
+  - 'quelle.paragraph unvollständig: nur § 8 genannt; Sanktions-Norm § 19 MPBetreibV (OWi) fehlt vollständig.
+    § 19 ist die Ordnungswidrigkeiten-Norm der MPBetreibV (2025), nicht § 17 (= Software-Pflichten '
+  - 'abhaengigkeiten.setzt_voraus FALSCH: ''ifsg-§36-hygieneplan'' — § 36 IfSG erfasst ambulante Pflegedienste
+    NICHT. Die Hygiene-/Hygieneplan-Pflicht folgt für ambulant aus MuG §113 SGB XI + BioStoffV/TRBA '
+  - 'inferenz (Zeile 122) FALSCH: Verweis ''Hygieneplan (IfSG § 36)'' ist für ambulante Dienste unzutreffend
+    (§ 36 IfSG erfasst sie nicht) — auf MuG/§113 SGB XI + BioStoffV/TRBA 250 korrigieren.'

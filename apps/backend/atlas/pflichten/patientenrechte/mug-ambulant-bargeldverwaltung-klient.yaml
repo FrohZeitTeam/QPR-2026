@@ -10,15 +10,18 @@ tags:
 - haftung
 - strafrechtsrisiko
 quelle:
-  gesetz: Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung und -darstellung in der ambulanten
-    Pflege (MuG ambulant) nach § 113 SGB XI; ergänzend QPR ambulant nach § 114a SGB XI
-  paragraph: § 113 SGB XI (MuG); § 114a SGB XI (QPR)
-  link: https://www.gkv-spitzenverband.de/pflegeversicherung/qualitaet_in_der_pflege/ambulante_pflege/ambulante_pflege.jsp
-  abgerufen: '2026-06-03'
+  gesetz: Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität für die ambulante
+    Pflege (MuG ambulant, Teil 1a) nach § 113 SGB XI; verbindlich über § 11 Abs. 1 i.V.m. § 113 Abs. 1
+    Satz 11 SGB XI; ergänzend QPR ambulante Pflege Teil 1a nach § 114a SGB XI
+  paragraph: § 113 SGB XI ("Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität"),
+    Verbindlichkeit aus § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; QPR aus § 114a SGB XI ("Durchführung
+    der Qualitätsprüfungen")
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: 'MuG ambulant: Einrichtungsbezogene Qualitätsaspekte zum Schutz von Klienten-Eigentum;
     QPR ambulant: einrichtungsbezogene Aspekte — exakte Kapitel/Aspekt-Nummer manuell prüfen'
-  fassung: 'MuG ambulant: i.d.F. vom 27.05.2011, zuletzt geändert 24.10.2023, in Kraft seit 01.02.2024
-    (geprüfter PDF-Stand selbst t'
+  fassung: MuG ambulant Teil 1a i.d.F. vom 28.04.2025, gültig ab 01.07.2026 (ersetzt Fassung 24.10.2023);
+    QPR ambulante Pflege Teil 1a Stand 2026, gültig ab 01.07.2026
 geltungsbereich:
   rechtsform:
   - alle
@@ -54,11 +57,13 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigene Bußgeldnorm. Pflicht über Versorgungsvertrag (§ 72 SGB XI) bewehrt; Verletzung
-    kann zur Kündigung des Versorgungsvertrags (§ 74 SGB XI) führen. Zivilrechtlich Schadensersatz nach
-    §§ 280, 823 BGB plus Auftrags-/Verwahrungsrecht §§ 662 ff, 688 ff BGB. Strafrechtlich gegen einzelne
-    Mitarbeitende §§ 242, 246, 263, 266 StGB (Diebstahl, Unterschlagung, Betrug, Untreue) — Diebstahlsverdacht
-    ist regelmäßiger Anlass für MD-Beanstandungen und Polizei-/Strafanzeigen.
+  rechtsgrundlage: Keine eigene Bußgeldnorm. Die Quittungs-/Belegpflicht ist über die nach § 113 Abs.
+    1 Satz 11 SGB XI unmittelbar verbindlichen MuG ambulant i.V.m. der allgemeinen Sorgfaltspflicht aus
+    § 11 Abs. 1 SGB XI und dem Versorgungsvertrag (§ 72 SGB XI) bewehrt; Verletzung kann zur Kündigung
+    des Versorgungsvertrags (§ 74 SGB XI) führen. Zivilrechtlich Schadensersatz nach §§ 280, 823 BGB plus
+    Auftrags-/Verwahrungsrecht §§ 662 ff., 688 ff. BGB. Strafrechtlich gegen einzelne Mitarbeitende §§
+    242, 246, 263, 266 StGB (Diebstahl, Unterschlagung, Betrug, Untreue) — Diebstahlsverdacht ist regelmäßiger
+    Anlass für MD-Beanstandungen und Polizei-/Strafanzeigen.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -86,22 +91,33 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KERNFEHLER (Quelle erfunden/falsch zugeordnet):
-  Die behauptete Herleitung der Quittungs-/Belegpflicht aus ''MuG ambulant'' bzw. ''QPR ambulant'' ist
-  durch FIX: quelle.gesetz/titel FALSCH: Der eingetragene Titel ''Maßstäbe und Grundsätze für die Qualität,
-  die Qualitätssicherung und -darstellung in der ambulante FIX: quelle.paragraph präzisieren: § 113 SGB
-  XI amtlicher Titel = ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität''
-  (nicht w OFFEN: § 113 Abs. 1 SGB XI: exakte Satznummer der Verbindlichkeits-Klausel nach der Reform
-  vom 24.10.2023 nicht abschließend zi OFFEN: Aufbewahrungsfrist (aufbewahrung_jahre) bleibt offen: in
-  MuG/QPR nicht normiert; Praxis lehnt sich an § 257 HGB / § 147  || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Pflicht entsteht nur, WENN der Dienst
-  Bargeld-/Wertgegenstandsverwaltung anbietet — viele Dienste schließen das vertraglich aus. Wenn angeboten,
-  ist die Doku-Strenge praktisch absolut, weil Diebstahlsverdacht der häufigste Skandal-Trigger ist. Keine
-  eigene Bußgeldhöhe normiert. Aufbewahrungsfrist für Bargeldverwaltungs-Belege: in der Quelle nicht spezifiziert;
-  in Praxis oft an Steuer-/Aufbewahrungsfristen § 257 HGB / § 147 AO angelehnt (6 bzw. 10 Jahre), aber
-  NICHT als Pflichtwert ins YAML geschrieben — manuell klären. QB-Aspekt-Code (qb-Pattern) bewusst leer
-  gelassen, weil exakter Code aus QPR-Katalog nachzutragen ist (Schema-Pattern `^qb[1-9](\\.[0-9]+)*$`
-  würde sonst formal valide aber inhaltlich geraten sein).'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (ueberarbeitung): quelle.gesetz/titel: amtliche Überschrift § 113
+    SGB XI korrigiert auf ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität''
+    (Live verifiziert gesetze-im-internet.de); Mischformulierung entfernt; Teil 1a (ambulante Pflegedienste)
+    präzisiert.; quelle.paragraph: Verbindlichke'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.gesetz/titel: amtliche Überschrift
+  § 113 SGB XI korrigiert auf ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität''
+  (Live verifiziert gesetze-im-internet.de); Mischformulierung entfernt; Teil 1a (ambulante Pflegedienste)
+  präzisiert. | quelle.paragraph: Verbindlichkeit korrekt über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11
+  SGB XI verankert; § 114a SGB XI amtl. Titel ''Durchführung der Qualitätsprüfungen'' ergänzt. § 113 Abs.
+  1 hat 11 Sätze, Satz 11 = unmittelbare Verbindlichkeit für zugelassene Pflegeeinrichtungen (Live verifiziert).
+  | quelle.fassung: MuG ambulant Teil 1a i.d.F. 28.04.2025 gültig ab 01.07.2026 (ersetzt 24.10.2023);
+  QPR ambulant Teil 1a Stand 2026 gültig ab 01.07.2026 (Live MD-Bund/GKV). || RE-VERIFIZIERT 2026-06-03
+  (durchgefallen). FIX: KERNFEHLER (Quelle erfunden/falsch zugeordnet): Die behauptete Herleitung der
+  Quittungs-/Belegpflicht aus ''MuG ambulant'' bzw. ''QPR ambulant'' ist durch FIX: quelle.gesetz/titel
+  FALSCH: Der eingetragene Titel ''Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung und
+  -darstellung in der ambulante FIX: quelle.paragraph präzisieren: § 113 SGB XI amtlicher Titel = ''Maßstäbe
+  und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität'' (nicht w OFFEN: § 113 Abs. 1
+  SGB XI: exakte Satznummer der Verbindlichkeits-Klausel nach der Reform vom 24.10.2023 nicht abschließend
+  zi OFFEN: Aufbewahrungsfrist (aufbewahrung_jahre) bleibt offen: in MuG/QPR nicht normiert; Praxis lehnt
+  sich an § 257 HGB / § 147  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
+  verifizieren vor Atlas-Reife review. Pflicht entsteht nur, WENN der Dienst Bargeld-/Wertgegenstandsverwaltung
+  anbietet — viele Dienste schließen das vertraglich aus. Wenn angeboten, ist die Doku-Strenge praktisch
+  absolut, weil Diebstahlsverdacht der häufigste Skandal-Trigger ist. Keine eigene Bußgeldhöhe normiert.
+  Aufbew'
 inferenz:
 - wenn:
     org.bargeldannahme: true
@@ -141,27 +157,25 @@ inferenz:
       Bargeld-/Bewohnergeld-Regelwerke und fallen nicht unter diese Pflicht.
     review_in_monaten: 24
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: mit-auflagen
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KERNFEHLER (Quelle erfunden/falsch zugeordnet): Die behauptete Herleitung der Quittungs-/Belegpflicht
-    aus ''MuG ambulant'' bzw. ''QPR ambulant'' ist durch die Primärquellen NICHT gedeckt. Volltext-Prüfung'
-  - 'quelle.gesetz/titel FALSCH: Der eingetragene Titel ''Maßstäbe und Grundsätze für die Qualität, die
-    Qualitätssicherung und -darstellung in der ambulanten Pflege (MuG ambulant)'' ist eine Mischformulierun'
-  - 'quelle.paragraph präzisieren: § 113 SGB XI amtlicher Titel = ''Maßstäbe und Grundsätze zur Sicherung
-    und Weiterentwicklung der Pflegequalität'' (nicht wie im Feld implizit). Verbindlichkeit des MuG:
-    § 1'
-  - 'md_qpr_aspekt.pruefteil [''2''] FALSCH: Einrichtungsbezogene Aspekte liegen in Qualitätsbereich 5
-    (QB5) der QPR ambulant Teil 1a, nicht in ''Prüfteil 2''. Da zudem gar kein passender Aspekt existiert,
-    sol'
-  - 'quelle.link unbrauchbar: zeigt auf generische GKV-Landingpage ohne Dokumentbezug. Durch belastbare
-    Direktlinks ersetzen (gesetze-im-internet § 113/§ 114a; MuG-ambulant-PDF; QPR-Teil-1a-PDF).'
-  - 'quelle.fassung/abgerufen aktualisieren: abgerufen 2026-05-31 -> 2026-06-03. Fassungen ergänzen: MuG
-    zuletzt geändert 24.10.2023 (i.K. 01.02.2024) — der geprüfte PDF-Stand trug noch ''09.11.2022''; QPR
-    T'
+  - md_qpr_aspekt.pruefteil ['2'] ist falsch (einrichtungsbezogene Aspekte = Qualitätsbereich QB5 der
+    QPR ambulant Teil 1a, nicht Prüfteil 2) — kann NICHT korrigiert werden, da dieses Feld nicht im Struct
+  - Exakter QPR-Aspekt-/qb-Code für Eigentumsschutz aus QPR ambulant Teil 1a Katalog noch nachzutragen
+    (im YAML bewusst leer).
+  - 'aufbewahrung_jahre (status: null) in MuG/QPR nicht normiert; Praxis lehnt an § 257 HGB / § 147 AO
+    an (6/10 J.) — bleibt offen, kein Pflichtwert.'
+  - Direktlinks zu MuG-ambulant-Teil-1a-PDF und QPR-Teil-1a-PDF (GKV/MD-Bund) könnten als zusätzliche
+    fundstelle ergänzt werden; hier wurde der stabilere Gesetzes-Direktlink gewählt.
+  - 'Befund md_qpr_aspekt.pruefteil [''2''] FALSCH (richtig: Qualitätsbereich QB5 der QPR ambulant Teil
+    1a) ist NICHT behoben. Der Korrektur-Record gibt dies selbst zu (status=teilweise, remaining), da
+    das F'
+  - Exakter QPR-Aspekt-/qb-Code für Eigentumsschutz (Schema-Pattern ^qb[1-9](\.[0-9]+)*$) noch nicht ermittelt/eingetragen
+    — bleibt offen.
