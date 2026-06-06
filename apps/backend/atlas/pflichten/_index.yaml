@@ -20,8 +20,7 @@ statistik:
     verwaltung: 32
     wohngemeinschaft: 18
   pro_atlas_reife:
-    review: 329
-    ueberarbeitung: 6
+    review: 335
   freigegeben: 0
   in_produkt: 0
   mit_vorlage: 1
@@ -882,13 +881,13 @@ quellen_index:
   ? Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität für die ambulante Pflege (MuG ambulant,
     Teil 1a) nach § 113 SGB XI (sorgfältiger Umgang mit dem Eigentum der Klient:innen); strafrechtliche Bewehrung nicht aus
     MuG/QPR, sondern aus dem StGB. Bargeld-/Wertgegenstandsverwaltung der Klient:innen ist KEIN eigenständiger QPR-Aspekt/Prüfteil
-    — re-verankert auf §§ 246, 266 StGB (Unterschlagung/Untreue) i.V.m. der MuG-ambulant-Sorgfaltspflicht und ggf. § 1833
-    BGB (Betreuerhaftung).
+    — re-verankert auf §§ 246, 266 StGB (Unterschlagung/Untreue) i.V.m. der MuG-ambulant-Sorgfaltspflicht und ggf. § 1826
+    BGB (Betreuerhaftung, seit Betreuungsrechtsreform 01.01.2023; zuvor § 1833 BGB a.F.).
   : - id: mug-ambulant-bargeldverwaltung-klient
       paragraph: § 113 SGB XI ("Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität"), Verbindlichkeit
         der MuG aus § 113 Abs. 1 Satz 11 SGB XI (unmittelbar verbindlich für zugelassene Pflegeeinrichtungen, Live verifiziert);
-        strafrechtliche Bewehrung §§ 246, 266 StGB; zivilrechtlich §§ 280, 823, 662 ff., 688 ff. BGB sowie § 1833 BGB bei
-        Betreuung. Kein eigener QPR-Prüfteil/-Aspekt für Klientengeld.
+        strafrechtliche Bewehrung §§ 246, 266 StGB; zivilrechtlich §§ 280, 823, 662 ff., 688 ff. BGB sowie § 1826 BGB (Betreuerhaftung,
+        seit 01.01.2023; zuvor § 1833 BGB a.F.) bei Betreuung. Kein eigener QPR-Prüfteil/-Aspekt für Klientengeld.
       abgerufen: '2026-06-06'
       fassung: MuG ambulant Teil 1a i.d.F. vom 28.04.2025, gültig ab 01.07.2026 (ersetzt Fassung 24.10.2023); QPR ambulante
         Pflege Teil 1a Stand 2026, gültig ab 01.07.2026
@@ -1257,7 +1256,8 @@ quellen_index:
       paragraph: § 75 SGB XI (Landesrahmenvertrag) i.V.m. § 71 Abs. 3 SGB XI (VF-Qualifikation)
       abgerufen: '2026-06-06'
       fassung: Unterzeichnet Magdeburg, 21.04.1995; spätere Protokollnotiz/Anlage 3 mit Wirkung vom 01.08.1999. Einzige öffentlich
-        im V
+        im Volltext auffindbare Fassung (BIVA-Dokumentenscan); ob eine spätere konsolidierte Fassung der vdek-Landesvertretung
+        existiert, ist offen.
   ? 'Rahmenvertrag über ambulante pflegerische Versorgung gem. § 75 Abs. 1 SGB XI für das Land Baden-Württemberg vom 12.12.2025
     (zwischen den Landesverbänden der Pflegekassen / vdek, AOK BW u.a. und den Trägerverbänden). Maßgeblicher Abschnitt: §
     16 Personelle Mindestvoraussetzungen, Abs. 2 Nr. 1-4; ergänzend § 7 (organisatorische Voraussetzungen, Führungszeugnis)
@@ -2386,7 +2386,7 @@ pflichten:
   titel: Hepatitis-B-Impfung muss Pflegepersonal mit Patientenkontakt angeboten werden
   kategorie: arbeitsschutz
   pfad: pflichten/arbeitsschutz/dguv-i-250-014-hep-b-impfangebot.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
@@ -4741,19 +4741,19 @@ pflichten:
   titel: Quittungs- und Belegpflicht bei Bargeld- und Wertgegenstandsverwaltung für Klienten
   kategorie: patientenrechte
   pfad: pflichten/patientenrechte/mug-ambulant-bargeldverwaltung-klient.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität für die ambulante Pflege (MuG
     ambulant, Teil 1a) nach § 113 SGB XI (sorgfältiger Umgang mit dem Eigentum der Klient:innen); strafrechtliche Bewehrung
     nicht aus MuG/QPR, sondern aus dem StGB. Bargeld-/Wertgegenstandsverwaltung der Klient:innen ist KEIN eigenständiger QPR-Aspekt/Prüfteil
-    — re-verankert auf §§ 246, 266 StGB (Unterschlagung/Untreue) i.V.m. der MuG-ambulant-Sorgfaltspflicht und ggf. § 1833
-    BGB (Betreuerhaftung).
+    — re-verankert auf §§ 246, 266 StGB (Unterschlagung/Untreue) i.V.m. der MuG-ambulant-Sorgfaltspflicht und ggf. § 1826
+    BGB (Betreuerhaftung, seit Betreuungsrechtsreform 01.01.2023; zuvor § 1833 BGB a.F.).
   quelle_paragraph: § 113 SGB XI ("Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität"), Verbindlichkeit
     der MuG aus § 113 Abs. 1 Satz 11 SGB XI (unmittelbar verbindlich für zugelassene Pflegeeinrichtungen, Live verifiziert);
-    strafrechtliche Bewehrung §§ 246, 266 StGB; zivilrechtlich §§ 280, 823, 662 ff., 688 ff. BGB sowie § 1833 BGB bei Betreuung.
-    Kein eigener QPR-Prüfteil/-Aspekt für Klientengeld.
+    strafrechtliche Bewehrung §§ 246, 266 StGB; zivilrechtlich §§ 280, 823, 662 ff., 688 ff. BGB sowie § 1826 BGB (Betreuerhaftung,
+    seit 01.01.2023; zuvor § 1833 BGB a.F.) bei Betreuung. Kein eigener QPR-Prüfteil/-Aspekt für Klientengeld.
   quelle_abgerufen: '2026-06-06'
   quelle_fassung: MuG ambulant Teil 1a i.d.F. vom 28.04.2025, gültig ab 01.07.2026 (ersetzt Fassung 24.10.2023); QPR ambulante
     Pflege Teil 1a Stand 2026, gültig ab 01.07.2026
@@ -5495,7 +5495,7 @@ pflichten:
   titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Hessen
   kategorie: personalqualifikation
   pfad: pflichten/personalqualifikation/vf-verantwortliche-fachkraft-75-he.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
@@ -5642,7 +5642,7 @@ pflichten:
   titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Sachsen-Anhalt
   kategorie: personalqualifikation
   pfad: pflichten/personalqualifikation/vf-verantwortliche-fachkraft-75-st.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
@@ -5658,7 +5658,8 @@ pflichten:
   quelle_paragraph: § 75 SGB XI (Landesrahmenvertrag) i.V.m. § 71 Abs. 3 SGB XI (VF-Qualifikation)
   quelle_abgerufen: '2026-06-06'
   quelle_fassung: Unterzeichnet Magdeburg, 21.04.1995; spätere Protokollnotiz/Anlage 3 mit Wirkung vom 01.08.1999. Einzige
-    öffentlich im V
+    öffentlich im Volltext auffindbare Fassung (BIVA-Dokumentenscan); ob eine spätere konsolidierte Fassung der vdek-Landesvertretung
+    existiert, ist offen.
 - id: vf-verantwortliche-fachkraft-75-th
   titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Thüringen
   kategorie: personalqualifikation
@@ -6061,7 +6062,7 @@ pflichten:
   titel: 'Palliative Versorgung (AAPV/SAPV): Qualifikation & DGP-Standards'
   kategorie: qualitaetsmanagement
   pfad: pflichten/qualitaetsmanagement/palliativ-versorgung-aapv-sapv-dgp.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
@@ -6452,7 +6453,7 @@ pflichten:
   titel: Schriftliche Niederlegung wesentlicher Arbeitsbedingungen (NachwG)
   kategorie: verwaltung
   pfad: pflichten/verwaltung/nachweisgesetz-arbeitsbedingungen.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0

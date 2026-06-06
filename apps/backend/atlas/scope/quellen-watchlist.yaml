@@ -39,15 +39,15 @@ quellen:
   - id: rki-krinko
     name: RKI / KRINKO — Hygiene-Empfehlungen
     typ: scrape
-    url: https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionsschutz/KRINKO/krinko_node.html
+    url: https://www.rki.de/DE/Themen/Infektionskrankheiten/Krankenhaushygiene/KRINKO/Empfehlungen-der-KRINKO/Aktuelle-KRINKO-Empfehlungen/Tabelle_gesamt.html
     gesetz_keywords: [KRINKO, RKI, Händehygiene, Infektionsprävention]
-    hinweis: Anerkannter Stand der Wissenschaft (Hygiene QB5). URL-Endpoint zu verfeinern (RKI-Seite umstrukturiert, 404).
+    hinweis: Anerkannter Stand der Wissenschaft (Hygiene QB5). Kanonische Liste ALLER aktuell gültigen KRINKO-Empfehlungen — Hash ändert sich bei neuer/revidierter Empfehlung (verifiziert 200, 2026-06-06).
   - id: baua-trba
-    name: BAuA — TRBA (Technische Regeln Biologische Arbeitsstoffe)
+    name: TRBA 250 — Biologische Arbeitsstoffe im Gesundheitsdienst (BGW-Volltext-Spiegel)
     typ: scrape
-    url: https://www.baua.de/DE/Angebote/Regelwerk/TRBA/TRBA.html
+    url: https://www.bgw-online.de/resource/blob/13696/f7d59061152e53c1b6a32ab254f6acd5/trba250-biologische-arbeitsstoffe-im-gesundheitswesen-und-in-der-wohlfahrtspflege-data.pdf
     gesetz_keywords: [TRBA 250, TRBA 252, BioStoffV]
-    hinweis: TRBA 250 Neufassung 11/2025 (TRBA 252 ausgegliedert). BAuA blockt Bot-Fetch (403) — alternativen Endpoint/Feed prüfen.
+    hinweis: TRBA 250 Neufassung 11/2025 (GMBl 34-37; TRBA 252 ausgegliedert). baua.de blockt automatisierten Fetch (403, auch mit Browser-UA) — daher BGW-Volltext-PDF als sektor-autoritativer Spiegel; PDF-Hash ändert sich nur bei echter Revision (verifiziert 200, 2026-06-06).
   - id: dguv-publikationen
     name: DGUV Publikationen (Vorschriften/Regeln/Informationen)
     typ: scrape

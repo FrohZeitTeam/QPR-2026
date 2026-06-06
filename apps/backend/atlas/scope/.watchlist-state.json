@@ -1,6 +1,6 @@
 {
   "bgbl-verkuendung": {
-    "hash": "382977dfb007205f544fb1bfa2c0e78f3c625297a29d2413cbf553b2aa676604",
+    "hash": "51c927028bb8cf298a2637510e96b614791ff9810ad7ab620d1fb289fcc21427",
     "geprüft": "2026-06-06"
   },
   "gii-aktualitaetendienst": {
@@ -12,7 +12,7 @@
     "geprüft": "2026-06-06"
   },
   "gs-qsa-mug": {
-    "hash": "ee3164729ed253aa0999fc0e1d96af902e2f37559e3f78b0a15bf7bb2b13d960",
+    "hash": "36c1d1cbe653a0b386ea5d61ee644a5e0b190965d819e6fb7bd0ec8f8db6934e",
     "geprüft": "2026-06-06"
   },
   "md-bund-qpr": {
@@ -20,7 +20,7 @@
     "geprüft": "2026-06-06"
   },
   "dguv-publikationen": {
-    "hash": "e614f0afa897a8e8466e0c2e829023844d1586a1a9be256603be176abd3e1cb2",
+    "hash": "ba53f881bca0064ac6ee77c38cd0abf08f04d2fb5f94782bc9f34d4bdfe81666",
     "geprüft": "2026-06-06"
   },
   "dsk-bfdi": {
@@ -29,6 +29,14 @@
   },
   "dnqp": {
     "hash": "9622e5f68bce0306b4ab7cf1c87267148ea17eaba06431d96f338abc2baaec62",
+    "geprüft": "2026-06-06"
+  },
+  "baua-trba": {
+    "hash": "350652a2b1fdcb0ac46fb9a61f7e4fe17d98073ab39b801318d7e3351ddf9741",
+    "geprüft": "2026-06-06"
+  },
+  "rki-krinko": {
+    "hash": "4aec425226c08f2d794343850b6a582264cc94b3965a6a779904f306af081a28",
     "geprüft": "2026-06-06"
   }
 }

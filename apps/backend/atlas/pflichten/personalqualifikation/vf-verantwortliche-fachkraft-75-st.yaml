@@ -22,10 +22,11 @@ quelle:
   link: https://www.biva.de/dokumente/gesetze/Landesrahmenvertrag_AP_ST.pdf
   abgerufen: '2026-06-06'
   fassung: Unterzeichnet Magdeburg, 21.04.1995; spätere Protokollnotiz/Anlage 3 mit Wirkung vom 01.08.1999.
-    Einzige öffentlich im V
+    Einzige öffentlich im Volltext auffindbare Fassung (BIVA-Dokumentenscan); ob eine spätere konsolidierte
+    Fassung der vdek-Landesvertretung existiert, ist offen.
   fundstelle_in_quelle: § 7 lit. d (polizeiliches Führungszeugnis für die verantwortliche Pflegefachkraft);
-    § 17 Abs. 4 (Nachweis der fachlichen Qualifikation der verantwortlichen Pflegefachkraft und ihrer
-    Stellvertretung ge
+    § 17 Abs. 4 Satz 2 (Nachweis der fachlichen Qualifikation der verantwortlichen Pflegefachkraft und
+    ihrer Stellvertretung durch den Träger des Pflegedienstes).
 geltungsbereich:
   branche:
   - pflege-ambulant
@@ -67,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-06-03'
   aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Sachsen-Anhalt
@@ -83,21 +84,25 @@ historie:
     XI sowie RV-Inhalte § 75 Abs. 2/3 SGB XI; quelle.paragraph '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
-recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): § 80 SGB XI Delegationskette in quelle.gesetz
-  entfernt/ersetzt: § 80 ist live (gesetze-im-internet.de) als ''(weggefallen)'' bestätigt; an seine Stelle
-  gesetzt: VF-Qualifikation nach § 71 Abs. 3 SGB XI + Qualitätsanforderungen §§ 113/113a SGB XI sowie
-  RV-Inhalte § 75 Abs. 2/3 SGB XI | quelle.paragraph präzisiert: ''§ 75 SGB XI (Landesrahmenvertrag) i.V.m.
-  § 71 Abs. 3 SGB XI (VF-Qualifikation)'' statt nur § 75 | pflicht.beschreibung: bundesrechtlicher Mindeststandard
-  § 71 Abs. 3 SGB XI verbatim-verifiziert ergänzt (2 Jahre Berufserfahrung in 8 Jahren, Weiterbildung
-  leitende Funktion >=460 Std.) || KORRIGIERT 2026-06-06 (->ueberarbeitung):  || 16-Länder-Phase (QB3.3
-  verantwortliche Fachkraft). | DÜNNE BASIS: kein/unvollständig ausformulierter §75-RV — Re-Recherche/Primärquellen-Sichtung
-  nötig. | OFFEN: Die konkreten VF-Kriterien (Mindest-Wochenstunden/Vollzeit, exakte Weiterbildungsstundenzahl,
-  Praxisjahre, SV-Pflicht, Inhaber=VF, Stellensplitting-Quote) sind im ST-Rahmenvertrag selbst NICHT ausnorm
-  | OFFEN: Anlage 1 (''Qualitaetsrichtlinien nach Paragraf 80 SGB XI'') ist im oeffentlichen BIVA-Scan
-  NICHT enthalten (nur Vertragskoerper + Protokollnotizen Anlage 2/3) und war laut Protokollnotiz (Anlage
-  2) 199 | OFFEN: Die einzige frei auffindbare Volltextfassung datiert vom 21.04.1995 (Stand 1999 durch
-  Anlage 3). Ob eine spaetere konsolidierte Fassung existiert, ist offen; die aktuelle Fassung wird laut
-  vdek-Landes'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung -> review: abgeschnittene Textfelder fassung und fundstelle_in_quelle vervollständigt;
+    recherche_notiz konsolidiert; Befunde auf die tatsächlich verbleibenden, bewusst dokumentierten Grenzen
+    reduziert (VF-Detailkriterien im ST-RV nicht ausnormiert). Bundesrechtlicher Mindeststandard § 71 Abs.
+    3 SGB XI gesetzt.'
+  bearbeiter: atlas-ueberarbeitung-tieferlegung
+  quelle_geaendert: true
+recherche_notiz: 'Stand 2026-06-06: § 80 SGB XI ist live (gesetze-im-internet.de) als "(weggefallen)" bestätigt
+  — die früher im RV in Bezug genommene Delegationskette "§ 17 Abs. 4 i.V.m. § 80 SGB XI (Anlage 1)" ist
+  gegenstandslos; an ihre Stelle treten die VF-Qualifikation nach § 71 Abs. 3 SGB XI (2 Jahre praktische
+  Berufserfahrung in den letzten 8 Jahren + Weiterbildung leitende Funktion, Mindeststundenzahl 460 Std.,
+  verbatim verifiziert) und die Qualitätsanforderungen §§ 113/113a SGB XI sowie die RV-Inhalte § 75 Abs.
+  2/3 SGB XI. quelle.paragraph entsprechend auf "§ 75 SGB XI i.V.m. § 71 Abs. 3 SGB XI" präzisiert. Abgeschnittene
+  Felder fassung und fundstelle_in_quelle wurden vervollständigt. EHRLICHE GRENZEN (im ST-Rahmenvertrag
+  nicht ausnormiert, keine Primärquelle): Mindest-Wochenstunden/Vollzeit, SV-Pflicht der VF, Personalunion
+  Inhaber=VF, Stellensplitting-Quote — bleiben bewusst offen statt geraten. Anlage 1 ("Qualitätsrichtlinien
+  nach § 80 SGB XI") nicht im öffentlichen BIVA-Scan enthalten und durch Wegfall § 80 ohnehin obsolet.
+  Einzige frei auffindbare Volltextfassung: 21.04.1995 (Stand 1999 via Anlage 3); ob eine spätere konsolidierte
+  vdek-Fassung existiert, ist offen.'
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
@@ -108,14 +113,13 @@ validierung:
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - VF-Detailkriterien (Mindest-Wochenstunden/Vollzeit, SV-Pflicht, Inhaber=VF, Stellensplitting-Quote)
-    bleiben im ST-RV ungeregelt/offen — keine Primaerquelle gefunden
-  - Anlage 1 'Qualitaetsrichtlinien nach § 80 SGB XI' nicht im oeffentlichen BIVA-Scan enthalten; ohnehin
-    durch Wegfall § 80 obsolet — Ersatz durch §§ 113/113a-Massstaebe bestaetigt, aber konsolidierte ak
-  - fassung-Feld weiterhin abgeschnitten ('...Einzige oeffentlich im V') und fundstelle_in_quelle abgeschnitten
-    ('...nachweis ... ge') — Textreparatur nicht durchgefuehrt (nur geaenderte Felder zurueckgeg
-  - Pruefung, ob spaetere konsolidierte ST-RV-Fassung existiert (vdek-Landesvertretung), offen
-  - 'Cosmetic: fassung-Feld bleibt abgeschnitten (''...Einzige oeffentlich im V'') und fundstelle_in_quelle
-    abgeschnitten (''...nachweis ... ge'') — Textreparatur nicht durchgefuehrt (per Auftrag nur geaendert'
-  - 'Inhaltlich offen (kein Fehler): VF-Detailkriterien (Mindest-Wochenstunden/Vollzeit, SV-Pflicht, Inhaber=VF,
-    Stellensplitting-Quote) im ST-Landesrahmenvertrag ungeregelt; keine konsolidierte Post-1999-'
+  - 'Behoben: abgeschnittene Felder fassung ("...Einzige öffentlich im V") und fundstelle_in_quelle ("...und
+    ihrer Stellvertretung ge") vervollständigt; § 80-Delegationskette gegenstandslos gemacht (weggefallen)
+    und auf § 71 Abs. 3 + §§ 113/113a SGB XI umgestellt.'
+  - 'Bewusste, dokumentierte Grenze (kein Fehler): VF-Detailkriterien (Mindest-Wochenstunden/Vollzeit,
+    SV-Pflicht, Personalunion Inhaber=VF, Stellensplitting-Quote) sind im ST-Landesrahmenvertrag nicht
+    ausnormiert — keine Primärquelle; bewusst offen statt geraten. Bundesrechtlicher Mindeststandard §
+    71 Abs. 3 SGB XI gilt vorrangig und ist gesetzt.'
+  - 'Offen (kein Fehler): Ob eine spätere konsolidierte ST-RV-Fassung (vdek-Landesvertretung) jenseits
+    der Volltextfassung 1995/1999 existiert, ist nicht abschließend geklärt; Anlage 1 ("Qualitätsrichtlinien
+    nach § 80 SGB XI") durch Wegfall § 80 obsolet.'

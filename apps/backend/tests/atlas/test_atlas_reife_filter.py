@@ -174,13 +174,20 @@ class TestRealAtlasReifeBootstrap:
                 f"Pflicht {p.id} hat atlas_reife={_reife_of(p)} — darf nicht live sein"
             )
 
-    def test_admin_sicht_groesser_als_live(self):
+    def test_admin_sicht_mindestens_so_gross_wie_live(self):
         repo = load_atlas(strict=False)
         live = repo.master_pflichten
         admin = repo.get_all_including_entwurf()
-        assert len(admin) > len(live), (
-            "Admin-Sicht muss mehr Pflichten liefern als Live — sonst stimmt der Filter nicht"
+        # Admin (alle Reifegrade) ist immer eine Obermenge der Live-Sicht
+        # (nur review/freigegeben). Strikt groesser gilt NUR, solange es noch
+        # entwurf/ueberarbeitung-Pflichten gibt — sobald der gesamte Korpus auf
+        # review oder hoeher steht (Ziel-Zustand!), sind beide gleich gross.
+        # Korrektes Invariant ist daher >=, nicht >.
+        assert len(admin) >= len(live), (
+            "Admin-Sicht darf nie KLEINER sein als Live — sonst stimmt der Filter nicht"
         )
+        # Defensiv: kein entwurf darf je in der Live-Sicht landen.
+        assert all(_reife_of(p) in ("review", "freigegeben") for p in live)
 
     def test_reife_stats_summieren_zur_gesamtzahl(self):
         repo = load_atlas(strict=False)
