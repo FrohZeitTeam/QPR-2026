@@ -1,9 +1,9 @@
 _meta:
   generiert_von: scripts/build_index.py
-  anzahl: 338
+  anzahl: 335
   hinweis: 'AUTO-GENERIERT — nicht von Hand bearbeiten. Quelle: pflichten/**/*.yaml'
 statistik:
-  anzahl_gesamt: 338
+  anzahl_gesamt: 335
   pro_kategorie:
     arbeitsschutz: 41
     arzneimittel: 10
@@ -12,7 +12,7 @@ statistik:
     erste-hilfe: 8
     hygiene: 14
     intensivpflege: 1
-    md-qpr: 85
+    md-qpr: 82
     medizinprodukte: 4
     patientenrechte: 19
     personalqualifikation: 54
@@ -20,14 +20,13 @@ statistik:
     verwaltung: 32
     wohngemeinschaft: 18
   pro_atlas_reife:
-    entwurf: 7
-    review: 321
-    ueberarbeitung: 10
+    review: 329
+    ueberarbeitung: 6
   freigegeben: 0
   in_produkt: 0
   mit_vorlage: 1
-  mit_md_qpr_verknuepfung: 108
-  anzahl_quellen: 241
+  mit_md_qpr_verknuepfung: 107
+  anzahl_quellen: 242
 quellen_index:
   ? 'ABVP — Arbeitgeber- und BerufsVerband Privater Pflege e.V., QM-Handbuch-Muster (Mitgliederbereich); Bezugsnorm: Sozialgesetzbuch
     Elftes Buch (SGB XI)'
@@ -58,6 +57,11 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: AGG i.d.F. zuletzt geändert durch Art. 15 G. v. 22.12.2023 (BGBl. 2023 I Nr. 414), § 13 in Kraft (Änderung in
       Kraft ab 1
+  ArbSchG (Arbeitsschutzgesetz) i.V.m. ASR A2.2 (Technische Regel für Arbeitsstätten):
+  - id: rolle-brandschutzhelfer-asr-a2-2
+    paragraph: § 10 Abs. 2 ArbSchG (Benennungspflicht); ASR A2.2 Pkt. 7.3 (Anzahl/Ausbildung Brandschutzhelfer)
+    abgerufen: '2026-06-06'
+    fassung: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018, S. 446), zuletzt geändert GMBl 2025, S. 365
   ArbSchG (Arbeitsschutzgesetz) § 3 — Grundpflichten des Arbeitgebers:
   - id: mdqpr-1b-arbschg-3-kostentragung-arbeitsschutzmassnahmen-psa-desinfek
     paragraph: § 3 Abs. 3 ArbSchG (Kostentragung), i.V.m. Abs. 1 (erforderliche Maßnahmen) und Abs. 2 (geeignete Organisation,
@@ -634,15 +638,6 @@ quellen_index:
         vor Atlas-Reife zu verifizieren
       abgerufen: '2026-06-03'
       fassung: HeilBG RLP vom 19.12.2014, geltende Fassung 2026 (Landesrecht RLP, Dok-Anker jlr-HeilBerGRP2014V18G5); Fortbildungsordnu
-  ? 'Hessen hat KEINEN ambulanten Landesrahmenvertrag nach §75 Abs. 1 SGB XI (bestätigt durch BAGFW-Übersicht: ambulant "fehlt").
-    Maßgebliche Landesregelung ist (1) der Musterversorgungsvertrag nach §72 SGB XI für ambulante Pflegedienste (Fassung gültig
-    ab 01.09.2022) — §12 "Leitende Pflegefachkraft" verweist nur auf §71 Abs. 1 und 3 SGB XI — sowie (2) das konkretisierende
-    vdek-Hessen-Merkblatt "Erläuterungen zum Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen" (Stand September
-    2024) der Landesverbände der Pflegekassen in Hessen, das die fachlichen VF-Voraussetzungen ausbuchstabiert.'
-  : - id: vf-verantwortliche-fachkraft-75-he
-      paragraph: § 75 SGB XI (Landesrahmenvertrag)
-      abgerufen: '2026-06-06'
-      fassung: 'Versorgungsvertrag §72 SGB XI: Fassung gültig ab 01.09.2022. Zulassungs-Merkblatt: Stand September 2024.'
   Hinweisgeberschutzgesetz (HinSchG):
   - id: hinschg-interne-meldestelle
     paragraph: '§ 12 Abs. 1, § 13 HinSchG (Sanktion: § 40 Abs. 2 Nr. 2 i.V.m. Abs. 6)'
@@ -779,7 +774,9 @@ quellen_index:
   : - id: hygiene-begehung-intern
       paragraph: § 35 Abs. 1 Satz 1 und Satz 3 IfSG
       abgerufen: '2026-06-06'
-      fassung: IfSG geltende Fassung, abgerufen 2026-06-06 (gesetze-im-internet.de)
+      fassung: 'IfSG geltende Fassung, abgerufen 2026-06-06 (gesetze-im-internet.de); fundstelle: § 35 Abs. 1 Satz 3 IfSG
+        (Hygieneplan-Pflicht und infektionshygienische Überwachung), Satz 1 (Sicherstellung erforderlicher Maßnahmen). Frequenz
+        ist Hygieneplan-Selbstbindung/Branchenpraxis, kein Gesetzeswortlaut.'
   KRINKO-Empfehlung „Händehygiene in Einrichtungen des Gesundheitswesens" (RKI/KRINKO 2016):
   - id: rki-haendehygiene-empfehlung
     paragraph: Bundesgesundheitsblatt 59 (2016) 1189–1220
@@ -796,10 +793,9 @@ quellen_index:
         S. 431; A
   Landesgesetz über Wohnformen und Teilhabe (LWTG) Rheinland-Pfalz:
   - id: wtg-wg-anbieterverantwortet-rp
-    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    paragraph: § 18 Abs. 2 LWTG (Anzeigepflicht); § 3, § 4, § 5, § 7, § 20 Abs. 6 LWTG
     abgerufen: '2026-06-06'
-    fassung: LWTG i.d.F. seit 1.3.2016 (Landesgesetz zur Weiterentwicklung der Wohnformen und Stärkung der Teilhabe); ursprünglich
-      in
+    fassung: LWTG i.d.F. des Landesgesetzes vom 16.2.2016 (GVBl. Nr. 3 v. 23.2.2016 S. 25), in Kraft seit 1.3.2016
   Landesheimgesetze der Bundesländer (z.B. WTG NRW, HmbWBG, BayPfleWoqG, WTPG BW); flankierend § 38a SGB XI und WBVG:
   - id: pflege-wg-landesheimrecht-wtg
     paragraph: je Bundesland unterschiedlich — siehe recherche_notiz; in YAML bewusst leer, weil nicht wortlautlich verifiziert
@@ -884,11 +880,15 @@ quellen_index:
       fassung: 'MuG ambulant: vom 27.05.2011, zuletzt geändert 24.10.2023 (Bundesanzeiger 17.01.2024, in Kraft seit 01.02.2024).
         QPR Tei'
   ? Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität für die ambulante Pflege (MuG ambulant,
-    Teil 1a) nach § 113 SGB XI; verbindlich über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; ergänzend QPR ambulante Pflege
-    Teil 1a nach § 114a SGB XI
+    Teil 1a) nach § 113 SGB XI (sorgfältiger Umgang mit dem Eigentum der Klient:innen); strafrechtliche Bewehrung nicht aus
+    MuG/QPR, sondern aus dem StGB. Bargeld-/Wertgegenstandsverwaltung der Klient:innen ist KEIN eigenständiger QPR-Aspekt/Prüfteil
+    — re-verankert auf §§ 246, 266 StGB (Unterschlagung/Untreue) i.V.m. der MuG-ambulant-Sorgfaltspflicht und ggf. § 1833
+    BGB (Betreuerhaftung).
   : - id: mug-ambulant-bargeldverwaltung-klient
       paragraph: § 113 SGB XI ("Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität"), Verbindlichkeit
-        aus § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; QPR aus § 114a SGB XI ("Durchführung der Qualitätsprüfungen")
+        der MuG aus § 113 Abs. 1 Satz 11 SGB XI (unmittelbar verbindlich für zugelassene Pflegeeinrichtungen, Live verifiziert);
+        strafrechtliche Bewehrung §§ 246, 266 StGB; zivilrechtlich §§ 280, 823, 662 ff., 688 ff. BGB sowie § 1833 BGB bei
+        Betreuung. Kein eigener QPR-Prüfteil/-Aspekt für Klientengeld.
       abgerufen: '2026-06-06'
       fassung: MuG ambulant Teil 1a i.d.F. vom 28.04.2025, gültig ab 01.07.2026 (ersetzt Fassung 24.10.2023); QPR ambulante
         Pflege Teil 1a Stand 2026, gültig ab 01.07.2026
@@ -916,28 +916,16 @@ quellen_index:
     paragraph: § 13
     abgerufen: '2026-06-03'
     fassung: MPBetreibV in der seit 20.02.2025 geltenden Fassung (Neufassung 2025, gesetze-im-internet.de Ausfertigung "mpbetreibv_20
-  - id: mpbetreibv-bestandsverzeichnis-§13
-    paragraph: § 13
-    abgerufen: '2026-05-31'
-    fassung: ''
   - id: mpbetreibv-einweisung-personal
     paragraph: § 4
     abgerufen: '2026-06-03'
     fassung: MPBetreibV vom 14.02.2025 (BGBl. 2025 I Nr. 38), zuletzt geändert durch Art. 1 der VO vom 31.10.2025 (BGBl. 2025
       I Nr. 2
-  - id: mpbetreibv-einweisung-§4
-    paragraph: § 4
-    abgerufen: '2026-05-31'
-    fassung: ''
   - id: mpbetreibv-medizinprodukte-buch
     paragraph: § 13 und § 14
     abgerufen: '2026-06-03'
     fassung: MPBetreibV in der ab 2025 geltenden Fassung (gesetze-im-internet.de, Pfad mpbetreibv_2025); Sanktionsnorm MPDG
       (mpdg), S
-  - id: mpbetreibv-stk-mtk-§11
-    paragraph: §§ 11, 14 sowie Anlagen 1 und 2
-    abgerufen: '2026-05-31'
-    fassung: ''
   - id: mpbetreibv-§13-bestandsverzeichnis
     paragraph: § 13
     abgerufen: '2026-06-03'
@@ -953,20 +941,24 @@ quellen_index:
     paragraph: § 6
     abgerufen: '2026-06-03'
     fassung: MPBetreibV in der seit 2025 geltenden Fassung (Pfad mpbetreibv_2025 auf gesetze-im-internet.de). Alter Link mpbetreibv/_
-  - id: rolle-mp-beauftragte-mpbetreibv
-    paragraph: § 6
-    abgerufen: '2026-05-31'
-    fassung: ''
-  - id: rolle-mp-einweisung-§4-mpbetreibv
-    paragraph: § 4
-    abgerufen: '2026-05-31'
-    fassung: ''
   Medizinprodukte-Betreiberverordnung (MPBetreibV) i.V.m. KRINKO/BfArM-Empfehlung 2012:
   - id: medizinprodukte-aufbereitung-empfehlung
     paragraph: § 8 MPBetreibV
     abgerufen: '2026-06-06'
     fassung: MPBetreibV in der ab 2025 geltenden Fassung (Stammfassung BGBl. I 2017 Nr. 49 S. 3146, zuletzt geändert; konsolidiert
       au
+  Medizinprodukte-Betreiberverordnung (MPBetreibV), Neufassung 2025:
+  - id: rolle-mp-beauftragte-mpbetreibv
+    paragraph: § 6 (Abs. 1–4)
+    abgerufen: '2026-06-06'
+    fassung: MPBetreibV Neufassung 2025
+  Medizinprodukte-Betreiberverordnung (MPBetreibV), Neufassung/Stand 2025:
+  - id: mpbetreibv-stk-mtk-§11
+    paragraph: 'Korrekt: § 12 (Sicherheitstechnische Kontrollen, Anlage 1) und § 15 (Messtechnische Kontrollen, Anlage 2)
+      MPBetreibV. NICHT § 11 (= Betreiben/Benutzen ausgewählter aktiver Produkte / Einweisung) und NICHT § 14 (= Bestandsverzeichnis).'
+    abgerufen: '2026-06-06'
+    fassung: MPBetreibV in der ab 2025 geltenden Fassung (Online-Pfad gesetze-im-internet.de/mpbetreibv_2025/); Inhaltsübersicht
+      live
   ? 'Mehrstufig: (1) Rahmenvertrag gemäß § 75 Abs. 1 SGB XI für die ambulante Pflege in Bayern (zwischen den Landesverbänden
     der Pflegekassen, Bayer. Landkreis-/Städtetag und den Vereinigungen der Leistungserbringer; AOK-Muster „Anlage A.1.8",
     in Kraft ab 01.04.1995). Dieser regelt die verantwortliche Pflegefachkraft (VF) nur prozedural (§ 8 Abs. 5, § 9 Abs. 2
@@ -1253,12 +1245,16 @@ quellen_index:
       fassung: Fassung vom 28.11.2024, in Kraft seit 01.01.2025 (ersetzt den bisherigen ambulanten Rahmenvertrag gem. § 75
         SGB XI in RP
   ? 'Rahmenvertrag nach § 75 SGB XI zur ambulanten pflegerischen Versorgung im Land Sachsen-Anhalt (zwischen den Landesverbänden
-    der Pflegekassen, MDK, örtlichen Trägern der Sozialhilfe und den Vereinigungen der Träger der Pflegedienste). Maßgebliche
+    der Pflegekassen, MD, örtlichen Trägern der Sozialhilfe und den Vereinigungen der Träger der Pflegedienste). Maßgebliche
     personelle Regelung: Abschnitt III, § 17 ("Sicherstellung der Leistungen, Qualifikation des Personals"). Hinweis: Die
-    konkreten VF-Kriterien sind im Rahmenvertrag NICHT ausnormiert, sondern per § 17 Abs. 4 i.V.m. § 80 SGB XI (Qualitätsvereinbarung
-    / Anlage 1 "Qualitätsrichtlinien nach § 80 SGB XI") sowie bundesrechtlich § 71 SGB XI delegiert.'
+    konkreten VF-Kriterien sind im Landesrahmenvertrag selbst NICHT ausnormiert; die bundesrechtliche VF-Qualifikation ergibt
+    sich abschließend aus § 71 Abs. 3 SGB XI (zweijährige praktische Berufserfahrung im erlernten Pflegeberuf innerhalb der
+    letzten acht Jahre + erfolgreiche Weiterbildungsmaßnahme für leitende Funktionen, Mindeststundenzahl 460 Std.). Die früher
+    im RV in Bezug genommene Delegationskette "§ 17 Abs. 4 i.V.m. § 80 SGB XI (Qualitätsvereinbarung / Anlage 1)" ist GEGENSTANDSLOS:
+    § 80 SGB XI ist weggefallen; an seine Stelle treten die Qualitätsanforderungen nach §§ 112 ff., 113, 113a SGB XI (bundesweite
+    Maßstäbe/Expertenstandards) sowie die Rahmenvertrags-Inhalte nach § 75 Abs. 2/3 SGB XI.'
   : - id: vf-verantwortliche-fachkraft-75-st
-      paragraph: § 75 SGB XI (Landesrahmenvertrag)
+      paragraph: § 75 SGB XI (Landesrahmenvertrag) i.V.m. § 71 Abs. 3 SGB XI (VF-Qualifikation)
       abgerufen: '2026-06-06'
       fassung: Unterzeichnet Magdeburg, 21.04.1995; spätere Protokollnotiz/Anlage 3 mit Wirkung vom 01.08.1999. Einzige öffentlich
         im V
@@ -1293,11 +1289,16 @@ quellen_index:
   ? Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege (AKI-RL) auf Grundlage
     von § 37c SGB V; ergänzend Versorgung/Vergütung nach § 132l SGB V und Rahmenempfehlung nach § 132l Abs. 1 SGB V (GKV-Spitzenverband)
   : - id: aki-uebergangsfrist-rezertifizierung-2026
-      paragraph: § 37c Abs. 1 SGB V (Verordnungsanspruch + G-BA-Auftrag zur AKI-RL) i.V.m. AKI-RL § 5 (Übergangs-/Ausnahmeregelung
-        Potenzialerhebung) und § 5b (Ausnahmeregelung Bestandsfälle); Vergütungsgrundlage § 132l SGB V
+      paragraph: § 37c Abs. 1 SGB V (Verordnungsanspruch + G-BA-Auftrag zur AKI-RL) i.V.m. AKI-RL § 5a (Potenzialerhebung,
+        angepasst durch Beschluss 05.12.2024) und § 5b (Ausnahmeregelung Bestandsfälle, neu eingefügt durch Beschluss 05.12.2024);
+        befristete Übergangs-/Ausnahmeregelung zur Potenzialerhebung verlängert durch Beschluss 18.06.2025; Vergütungsgrundlage
+        § 132l SGB V
       abgerufen: '2026-06-06'
-      fassung: AKI-RL i.d.F. des Beschlusses vom 18.06.2025, in Kraft seit 01.07.2025 (dauerhafte Ausnahmeregelung Bestandsfälle);
-        vorangegangener Beschluss vom 05.12.2024 (iK 01.01.2025, Verlängerung Übergangsregelung Potenzialerhebung bis 30.06.2025)
+      fassung: 'AKI-RL i.d.F. des Beschlusses vom 22.01.2026 (Fernbehandlung/Verordnung per Videosprechstunde + Änderungen
+        aufgrund von Versorgungshinweisen), veröffentlicht BAnz AT 31.03.2026 B4, in Kraft seit 01.04.2026 — aktuell in Kraft
+        befindliche Gesamtfassung. Substantiell für Bestandsfälle einschlägig: Beschluss vom 18.06.2025 (iK 01.07.2025, Verlängerung/Ausgestaltung
+        Ausnahmeregelung Potenzialerhebung) sowie Beschluss vom 05.12.2024 (iK 01.01.2025, § 5b neu / § 5a angepasst, Ausnahmeregelung
+        Bestandsfälle vor 31.10.2023; Verlängerung Übergangsregelung Potenzialerhebung bis 30.06.2025)'
   ? Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege (AKI-RL) i.V.m. §
     37c SGB V und Rahmenempfehlungen nach § 132l Abs. 1 SGB V
   : - id: aki-24-7-pflegefachkraft-praesenz
@@ -1701,9 +1702,10 @@ quellen_index:
     fassung: Aktuelle Fassung gesetze-im-internet.de; Frequenz-Vereinheitlichung wirksam seit 1.1.2026 (PG2-5 verpflichtend
       halbjährl
   - id: qpr-mdk-pruefung-anlasslos
-    paragraph: § 114
-    abgerufen: '2026-05-31'
-    fassung: ''
+    paragraph: § 114 (i.V.m. § 114a, § 114c, § 115, § 74)
+    abgerufen: '2026-06-06'
+    fassung: SGB XI, geltende Fassung Stand 2026-06-06 (gesetze-im-internet.de / dejure.org); QPR ambulante Pflege Teil 1a
+      v. 19.05.2
   - id: sgb-xi-§113
     paragraph: § 113
     abgerufen: '2026-06-06'
@@ -1830,14 +1832,15 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: '§ 37 Abs. 7 SGB V eingefügt durch HHVG (Heil- und Hilfsmittelversorgungsgesetz); HKP-RL Nr. 31a in Kraft ab
       01.01.2022; '
-  ? Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; Rahmenvertrag nach § 132d Abs. 1 Satz 1 SGB
-    V (SAPV-Erwachsene, i.K. 01.01.2023); G-BA SAPV-Richtlinie; DGP-Curriculum Palliative Care für Pflegende (160h)
+  ? Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; einheitlicher Rahmenvertrag nach § 132d Abs.
+    1 Satz 1 SGB V (SAPV-Erwachsene, i.K. 01.01.2023; sächliche/personelle Anforderungen nach § 132d Abs. 1 Satz 3 SGB V);
+    G-BA SAPV-Richtlinie; DGP-Curriculum Palliative Care für Pflegende (160h)
   : - id: palliativ-versorgung-aapv-sapv-dgp
       paragraph: § 37b SGB V, § 132d SGB V
       abgerufen: '2026-06-06'
       fassung: SGB V § 132d aktuelle Fassung (HPG-Struktur seit 2015, Rahmenvertrag erstmals bis 30.09.2019 nach Abs. 1 Satz
-        1); maßgeblicher Rahmenvertrag SAPV-Erwachsene i.K. 01.01.2023 (§ 3 Abs. 4 Qualifikation Pflegefachpersonen, § 24
-        Abs. 1 Inkrafttreten)
+        1, sächliche/personelle Anforderungen nach Abs. 1 Satz 3); maßgeblicher Rahmenvertrag SAPV-Erwachsene i.K. 01.01.2023
+        (§ 7 Abs. 4 Qualifikation Pflegefachpersonen, § 7 Abs. 3 Qualifikation Ärztinnen/Ärzte; § 24 Abs. 1 Inkrafttreten)
   Sozialgesetzbuch VII (SGB VII):
   - id: dguv-arbeitsunfall-anzeige-3tage
     paragraph: § 193
@@ -1849,6 +1852,11 @@ quellen_index:
     abgerufen: '2026-06-06'
     fassung: SGB VII in der Fassung der Bekanntmachung, fortgeführter Stand auf gesetze-im-internet.de (abgerufen 2026-06-06)
   Sozialgesetzbuch XI (SGB XI):
+  - id: indikatorenerhebung-stationaer-nicht
+    paragraph: § 114b SGB XI (Erhebung/Übermittlung indikatorenbezogener Daten, vollstationär); Veröffentlichung über § 115
+      Abs. 1a SGB XI (QDVS)
+    abgerufen: '2026-06-06'
+    fassung: SGB XI, geltende Fassung 2026 (Indikatorenerhebung halbjährlich seit 1.1.2022)
   - id: tagespflege-mug-eigenstaendig
     paragraph: § 113
     abgerufen: '2026-06-03'
@@ -1975,11 +1983,6 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a durch PUEG vom 19.06.2023 m.W.v. 01.07.2023 aufgehoben).
       DNQP-Expe
-  Sozialgesetzbuch XI (SGB XI) — § 113b i. V. m. § 114 Abs. 2 sowie MuG stationär (GKV-SV):
-  - id: indikatorenerhebung-stationaer-nicht
-    paragraph: § 113b SGB XI
-    abgerufen: '2026-05-31'
-    fassung: ''
   ? Sozialgesetzbuch XI (SGB XI), § 11 Abs. 1 (allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse) i.V.m.
     § 113 Abs. 1 Satz 11 (unmittelbare Verbindlichkeit der Maßstäbe und Grundsätze); DNQP-Expertenstandard Schmerzmanagement
     in der Pflege (1. Aktualisierung 2020, akute und chronische Schmerzen zusammengeführt) als anerkannter Stand des pflegerischen
@@ -2052,11 +2055,6 @@ quellen_index:
       abgerufen: '2026-06-06'
       fassung: ASR A2.2, Ausgabe Mai 2018 (zuletzt geänderte Fassung GMBl); ArbSchG / ArbStättV jeweils geltende Fassung Stand
         2026
-  Technische Regel für Arbeitsstätten ASR A2.2 „Maßnahmen gegen Brände" (i.V.m. § 10 Abs. 2 ArbSchG):
-  - id: rolle-brandschutzhelfer-asr-a2-2
-    paragraph: Pkt. 7.3 (Brandschutzhelfer)
-    abgerufen: '2026-06-06'
-    fassung: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018, S. 446), zuletzt geändert GMBl 2025, S. 365
   Thüringer Gesetz über betreute Wohnformen und Teilhabe (Thüringer Wohn- und Teilhabegesetz – ThürWTG):
   - id: wtg-wg-anbieterverantwortet-th
     paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
@@ -2092,8 +2090,9 @@ quellen_index:
   ? Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV) i.V.m. Verordnung ueber Sicherheit und Gesundheitsschutz bei Taetigkeiten
     mit Biologischen Arbeitsstoffen (BioStoffV)
   : - id: dguv-i-250-014-hep-b-impfangebot
-      paragraph: ArbMedVV § 6 Abs. 2 Satz 3 i.V.m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb; BioStoffV § 15 Abs.
-        3 (arbeitsmedizinische Vorsorge)
+      paragraph: ArbMedVV § 6 Abs. 2 Satz 3 (Impfangebot als Bestandteil der arbeitsmedizinischen Vorsorge) i.V.m. Anhang
+        Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb (Pflichtvorsorge bei HBV/HCV-Exposition); BioStoffV § 7 (Gefaehrdungsbeurteilung)
+        und § 8 (Grundpflichten) als auslesoende Schutzpflicht
       abgerufen: '2026-06-06'
       fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (gesetze-im-internet.de, geltende Fassung 2026); BioStoffV
         vom 15.07.2013, zuletzt geaendert
@@ -2176,6 +2175,12 @@ quellen_index:
       abgerufen: '2026-06-03'
       fassung: 'SGB XI Stand 2026; § 115 Abs. 2 am Volltext bestätigt (3 Sätze: S.1 Maßnahmenbescheid+Frist, S.2 Kündigung
         § 74 Abs. 1/A'
+  § 72 SGB XI (Zulassung) i.V.m. §71 Abs. 1 und 3 SGB XI; Hessen ohne ambulanten §75-RV:
+  - id: vf-verantwortliche-fachkraft-75-he
+    paragraph: § 75 SGB XI (Landesrahmenvertrag)
+    abgerufen: '2026-06-06'
+    fassung: 'vdek-HE-Merkblatt "Erläuterungen zum Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen": Stand September
+      2024. Musterversorgungsvertrag §72 SGB XI: Fassung gültig ab 01.09.2022.'
   §§ 114, 114a, 115 Abs. 2 SGB XI:
   - id: mdqpr-1b-sgb-xi-114-pruef-und-sanktionsnorm-qualitaetspruefung-durch
     paragraph: § 114 Abs. 1 SGB XI (Prüfauftrag); § 115 Abs. 2 Satz 1 SGB XI (Bescheid/Frist); § 115 Abs. 2 Satz 2 SGB XI
@@ -2387,8 +2392,9 @@ pflichten:
   md_qpr_aspekte: 0
   quelle_gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV) i.V.m. Verordnung ueber Sicherheit und Gesundheitsschutz
     bei Taetigkeiten mit Biologischen Arbeitsstoffen (BioStoffV)
-  quelle_paragraph: ArbMedVV § 6 Abs. 2 Satz 3 i.V.m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb; BioStoffV § 15
-    Abs. 3 (arbeitsmedizinische Vorsorge)
+  quelle_paragraph: ArbMedVV § 6 Abs. 2 Satz 3 (Impfangebot als Bestandteil der arbeitsmedizinischen Vorsorge) i.V.m. Anhang
+    Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb (Pflichtvorsorge bei HBV/HCV-Exposition); BioStoffV § 7 (Gefaehrdungsbeurteilung)
+    und § 8 (Grundpflichten) als auslesoende Schutzpflicht
   quelle_abgerufen: '2026-06-06'
   quelle_fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (gesetze-im-internet.de, geltende Fassung 2026); BioStoffV
     vom 15.07.2013, zuletzt geaendert
@@ -2933,12 +2939,12 @@ pflichten:
   titel: Brandschutzhelfer ausbilden (mind. 5 % der Beschäftigten)
   kategorie: brandschutz
   pfad: pflichten/brandschutz/rolle-brandschutzhelfer-asr-a2-2.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Technische Regel für Arbeitsstätten ASR A2.2 „Maßnahmen gegen Brände" (i.V.m. § 10 Abs. 2 ArbSchG)
-  quelle_paragraph: Pkt. 7.3 (Brandschutzhelfer)
+  quelle_gesetz: ArbSchG (Arbeitsschutzgesetz) i.V.m. ASR A2.2 (Technische Regel für Arbeitsstätten)
+  quelle_paragraph: § 10 Abs. 2 ArbSchG (Benennungspflicht); ASR A2.2 Pkt. 7.3 (Anzahl/Ausbildung Brandschutzhelfer)
   quelle_abgerufen: '2026-06-06'
   quelle_fassung: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018, S. 446), zuletzt geändert GMBl 2025, S. 365
 - id: aufbewahrung-personalakte
@@ -3177,7 +3183,7 @@ pflichten:
   titel: Interne Hygiene-Begehung zur Überprüfung des Hygieneplans
   kategorie: hygiene
   pfad: pflichten/hygiene/hygiene-begehung-intern.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
@@ -3185,7 +3191,9 @@ pflichten:
     für stationäre/teilstationäre Einrichtungen und ambulante Pflegedienste)
   quelle_paragraph: § 35 Abs. 1 Satz 1 und Satz 3 IfSG
   quelle_abgerufen: '2026-06-06'
-  quelle_fassung: IfSG geltende Fassung, abgerufen 2026-06-06 (gesetze-im-internet.de)
+  quelle_fassung: 'IfSG geltende Fassung, abgerufen 2026-06-06 (gesetze-im-internet.de); fundstelle: § 35 Abs. 1 Satz 3 IfSG
+    (Hygieneplan-Pflicht und infektionshygienische Überwachung), Satz 1 (Sicherstellung erforderlicher Maßnahmen). Frequenz
+    ist Hygieneplan-Selbstbindung/Branchenpraxis, kein Gesetzeswortlaut.'
 - id: hygiene-empfehlungen-rki-fachverband
   titel: Hygienemaßnahmen am Stand der KRINKO-Empfehlungen ausrichten
   kategorie: hygiene
@@ -3372,14 +3380,15 @@ pflichten:
   titel: 'Hinweis: Indikatorenerhebung gilt nur stationär — ambulant gilt die QPR'
   kategorie: md-qpr
   pfad: pflichten/md-qpr/indikatorenerhebung-stationaer-nicht.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch XI (SGB XI) — § 113b i. V. m. § 114 Abs. 2 sowie MuG stationär (GKV-SV)
-  quelle_paragraph: § 113b SGB XI
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_gesetz: Sozialgesetzbuch XI (SGB XI)
+  quelle_paragraph: § 114b SGB XI (Erhebung/Übermittlung indikatorenbezogener Daten, vollstationär); Veröffentlichung über
+    § 115 Abs. 1a SGB XI (QDVS)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI, geltende Fassung 2026 (Indikatorenerhebung halbjährlich seit 1.1.2022)
 - id: mdqpr-1b-arbschg-3-kostentragung-arbeitsschutzmassnahmen-psa-desinfek
   titel: 'Kostentragung: Arbeitsschutzmaßnahmen (PSA, Desinfektionsmittel) duerfen nicht den Beschaeftigten auferlegt werden'
   kategorie: md-qpr
@@ -4527,78 +4536,45 @@ pflichten:
   quelle_abgerufen: '2026-06-02'
   quelle_fassung: 'BRi Pflege, erlassen 21.08.2024 (vom BMG genehmigt 18.09.2024, Inkrafttreten 26.09.2024); aktuelle Fassung,
     Titel/Datum '
-- id: mpbetreibv-bestandsverzeichnis-§13
-  titel: Bestandsverzeichnis aktiver Medizinprodukte führen (MPBetreibV §13)
-  kategorie: md-qpr
-  pfad: pflichten/md-qpr/mpbetreibv-bestandsverzeichnis-§13.yaml
-  atlas_reife: entwurf
-  in_produkt: false
-  vorlage_vorhanden: false
-  md_qpr_aspekte: 0
-  quelle_gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  quelle_paragraph: § 13
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
-- id: mpbetreibv-einweisung-§4
-  titel: Einweisung in Medizinprodukte vor erster Anwendung
-  kategorie: md-qpr
-  pfad: pflichten/md-qpr/mpbetreibv-einweisung-§4.yaml
-  atlas_reife: entwurf
-  in_produkt: false
-  vorlage_vorhanden: false
-  md_qpr_aspekte: 1
-  quelle_gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  quelle_paragraph: § 4
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
 - id: mpbetreibv-stk-mtk-§11
   titel: Sicherheits- und messtechnische Kontrollen (STK/MTK) an Medizinprodukten
   kategorie: md-qpr
   pfad: pflichten/md-qpr/mpbetreibv-stk-mtk-§11.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  quelle_paragraph: §§ 11, 14 sowie Anlagen 1 und 2
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV), Neufassung/Stand 2025
+  quelle_paragraph: 'Korrekt: § 12 (Sicherheitstechnische Kontrollen, Anlage 1) und § 15 (Messtechnische Kontrollen, Anlage
+    2) MPBetreibV. NICHT § 11 (= Betreiben/Benutzen ausgewählter aktiver Produkte / Einweisung) und NICHT § 14 (= Bestandsverzeichnis).'
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: MPBetreibV in der ab 2025 geltenden Fassung (Online-Pfad gesetze-im-internet.de/mpbetreibv_2025/); Inhaltsübersicht
+    live
 - id: qpr-mdk-pruefung-anlasslos
   titel: Duldung und Mitwirkung an der MD-Qualitätsprüfung (Regel- und Anlassprüfung)
   kategorie: md-qpr
   pfad: pflichten/md-qpr/qpr-mdk-pruefung-anlasslos.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
-  quelle_paragraph: § 114
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_paragraph: § 114 (i.V.m. § 114a, § 114c, § 115, § 74)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB XI, geltende Fassung Stand 2026-06-06 (gesetze-im-internet.de / dejure.org); QPR ambulante Pflege Teil
+    1a v. 19.05.2
 - id: rolle-mp-beauftragte-mpbetreibv
   titel: Beauftragte:r für Medizinproduktesicherheit (BfMS) bestellen
   kategorie: md-qpr
   pfad: pflichten/md-qpr/rolle-mp-beauftragte-mpbetreibv.yaml
-  atlas_reife: entwurf
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  quelle_paragraph: § 6
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
-- id: rolle-mp-einweisung-§4-mpbetreibv
-  titel: Einweisung in aktive Medizinprodukte durchführen und dokumentieren
-  kategorie: md-qpr
-  pfad: pflichten/md-qpr/rolle-mp-einweisung-§4-mpbetreibv.yaml
-  atlas_reife: entwurf
-  in_produkt: false
-  vorlage_vorhanden: false
-  md_qpr_aspekte: 0
-  quelle_gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  quelle_paragraph: § 4
-  quelle_abgerufen: '2026-05-31'
-  quelle_fassung: ''
+  quelle_gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV), Neufassung 2025
+  quelle_paragraph: § 6 (Abs. 1–4)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: MPBetreibV Neufassung 2025
 - id: mpbetreibv-bestandsverzeichnis-medproducte
   titel: Bestandsverzeichnis aktiver Medizinprodukte führen
   kategorie: medizinprodukte
@@ -4770,10 +4746,14 @@ pflichten:
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität für die ambulante Pflege (MuG
-    ambulant, Teil 1a) nach § 113 SGB XI; verbindlich über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; ergänzend QPR ambulante
-    Pflege Teil 1a nach § 114a SGB XI
+    ambulant, Teil 1a) nach § 113 SGB XI (sorgfältiger Umgang mit dem Eigentum der Klient:innen); strafrechtliche Bewehrung
+    nicht aus MuG/QPR, sondern aus dem StGB. Bargeld-/Wertgegenstandsverwaltung der Klient:innen ist KEIN eigenständiger QPR-Aspekt/Prüfteil
+    — re-verankert auf §§ 246, 266 StGB (Unterschlagung/Untreue) i.V.m. der MuG-ambulant-Sorgfaltspflicht und ggf. § 1833
+    BGB (Betreuerhaftung).
   quelle_paragraph: § 113 SGB XI ("Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität"), Verbindlichkeit
-    aus § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; QPR aus § 114a SGB XI ("Durchführung der Qualitätsprüfungen")
+    der MuG aus § 113 Abs. 1 Satz 11 SGB XI (unmittelbar verbindlich für zugelassene Pflegeeinrichtungen, Live verifiziert);
+    strafrechtliche Bewehrung §§ 246, 266 StGB; zivilrechtlich §§ 280, 823, 662 ff., 688 ff. BGB sowie § 1833 BGB bei Betreuung.
+    Kein eigener QPR-Prüfteil/-Aspekt für Klientengeld.
   quelle_abgerufen: '2026-06-06'
   quelle_fassung: MuG ambulant Teil 1a i.d.F. vom 28.04.2025, gültig ab 01.07.2026 (ersetzt Fassung 24.10.2023); QPR ambulante
     Pflege Teil 1a Stand 2026, gültig ab 01.07.2026
@@ -5519,14 +5499,11 @@ pflichten:
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
-  quelle_gesetz: 'Hessen hat KEINEN ambulanten Landesrahmenvertrag nach §75 Abs. 1 SGB XI (bestätigt durch BAGFW-Übersicht:
-    ambulant "fehlt"). Maßgebliche Landesregelung ist (1) der Musterversorgungsvertrag nach §72 SGB XI für ambulante Pflegedienste
-    (Fassung gültig ab 01.09.2022) — §12 "Leitende Pflegefachkraft" verweist nur auf §71 Abs. 1 und 3 SGB XI — sowie (2) das
-    konkretisierende vdek-Hessen-Merkblatt "Erläuterungen zum Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen"
-    (Stand September 2024) der Landesverbände der Pflegekassen in Hessen, das die fachlichen VF-Voraussetzungen ausbuchstabiert.'
+  quelle_gesetz: § 72 SGB XI (Zulassung) i.V.m. §71 Abs. 1 und 3 SGB XI; Hessen ohne ambulanten §75-RV
   quelle_paragraph: § 75 SGB XI (Landesrahmenvertrag)
   quelle_abgerufen: '2026-06-06'
-  quelle_fassung: 'Versorgungsvertrag §72 SGB XI: Fassung gültig ab 01.09.2022. Zulassungs-Merkblatt: Stand September 2024.'
+  quelle_fassung: 'vdek-HE-Merkblatt "Erläuterungen zum Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen": Stand
+    September 2024. Musterversorgungsvertrag §72 SGB XI: Fassung gültig ab 01.09.2022.'
 - id: vf-verantwortliche-fachkraft-75-hh
   titel: Verantwortliche Pflegefachkraft (§75 SGB XI Landesrahmenvertrag) — Hamburg
   kategorie: personalqualifikation
@@ -5670,11 +5647,15 @@ pflichten:
   vorlage_vorhanden: false
   md_qpr_aspekte: 1
   quelle_gesetz: 'Rahmenvertrag nach § 75 SGB XI zur ambulanten pflegerischen Versorgung im Land Sachsen-Anhalt (zwischen
-    den Landesverbänden der Pflegekassen, MDK, örtlichen Trägern der Sozialhilfe und den Vereinigungen der Träger der Pflegedienste).
+    den Landesverbänden der Pflegekassen, MD, örtlichen Trägern der Sozialhilfe und den Vereinigungen der Träger der Pflegedienste).
     Maßgebliche personelle Regelung: Abschnitt III, § 17 ("Sicherstellung der Leistungen, Qualifikation des Personals"). Hinweis:
-    Die konkreten VF-Kriterien sind im Rahmenvertrag NICHT ausnormiert, sondern per § 17 Abs. 4 i.V.m. § 80 SGB XI (Qualitätsvereinbarung
-    / Anlage 1 "Qualitätsrichtlinien nach § 80 SGB XI") sowie bundesrechtlich § 71 SGB XI delegiert.'
-  quelle_paragraph: § 75 SGB XI (Landesrahmenvertrag)
+    Die konkreten VF-Kriterien sind im Landesrahmenvertrag selbst NICHT ausnormiert; die bundesrechtliche VF-Qualifikation
+    ergibt sich abschließend aus § 71 Abs. 3 SGB XI (zweijährige praktische Berufserfahrung im erlernten Pflegeberuf innerhalb
+    der letzten acht Jahre + erfolgreiche Weiterbildungsmaßnahme für leitende Funktionen, Mindeststundenzahl 460 Std.). Die
+    früher im RV in Bezug genommene Delegationskette "§ 17 Abs. 4 i.V.m. § 80 SGB XI (Qualitätsvereinbarung / Anlage 1)" ist
+    GEGENSTANDSLOS: § 80 SGB XI ist weggefallen; an seine Stelle treten die Qualitätsanforderungen nach §§ 112 ff., 113, 113a
+    SGB XI (bundesweite Maßstäbe/Expertenstandards) sowie die Rahmenvertrags-Inhalte nach § 75 Abs. 2/3 SGB XI.'
+  quelle_paragraph: § 75 SGB XI (Landesrahmenvertrag) i.V.m. § 71 Abs. 3 SGB XI (VF-Qualifikation)
   quelle_abgerufen: '2026-06-06'
   quelle_fassung: Unterzeichnet Magdeburg, 21.04.1995; spätere Protokollnotiz/Anlage 3 mit Wirkung vom 01.08.1999. Einzige
     öffentlich im V
@@ -6084,14 +6065,14 @@ pflichten:
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
-  quelle_gesetz: Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; Rahmenvertrag nach § 132d Abs.
-    1 Satz 1 SGB V (SAPV-Erwachsene, i.K. 01.01.2023); G-BA SAPV-Richtlinie; DGP-Curriculum Palliative Care für Pflegende
-    (160h)
+  quelle_gesetz: Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; einheitlicher Rahmenvertrag nach
+    § 132d Abs. 1 Satz 1 SGB V (SAPV-Erwachsene, i.K. 01.01.2023; sächliche/personelle Anforderungen nach § 132d Abs. 1 Satz
+    3 SGB V); G-BA SAPV-Richtlinie; DGP-Curriculum Palliative Care für Pflegende (160h)
   quelle_paragraph: § 37b SGB V, § 132d SGB V
   quelle_abgerufen: '2026-06-06'
   quelle_fassung: SGB V § 132d aktuelle Fassung (HPG-Struktur seit 2015, Rahmenvertrag erstmals bis 30.09.2019 nach Abs. 1
-    Satz 1); maßgeblicher Rahmenvertrag SAPV-Erwachsene i.K. 01.01.2023 (§ 3 Abs. 4 Qualifikation Pflegefachpersonen, § 24
-    Abs. 1 Inkrafttreten)
+    Satz 1, sächliche/personelle Anforderungen nach Abs. 1 Satz 3); maßgeblicher Rahmenvertrag SAPV-Erwachsene i.K. 01.01.2023
+    (§ 7 Abs. 4 Qualifikation Pflegefachpersonen, § 7 Abs. 3 Qualifikation Ärztinnen/Ärzte; § 24 Abs. 1 Inkrafttreten)
 - id: rolle-qmb-benennung
   titel: QM-Beauftragte:n schriftlich benennen und qualifizieren
   kategorie: qualitaetsmanagement
@@ -6230,18 +6211,23 @@ pflichten:
   titel: 'Übergangsfrist AKI-Bestandsfälle: Rezertifizierung/Neuverordnung bis Stichtag (30.10.2024 bzw. Ende 2026)'
   kategorie: verwaltung
   pfad: pflichten/verwaltung/aki-uebergangsfrist-rezertifizierung-2026.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege (AKI-RL)
     auf Grundlage von § 37c SGB V; ergänzend Versorgung/Vergütung nach § 132l SGB V und Rahmenempfehlung nach § 132l Abs.
     1 SGB V (GKV-Spitzenverband)
-  quelle_paragraph: § 37c Abs. 1 SGB V (Verordnungsanspruch + G-BA-Auftrag zur AKI-RL) i.V.m. AKI-RL § 5 (Übergangs-/Ausnahmeregelung
-    Potenzialerhebung) und § 5b (Ausnahmeregelung Bestandsfälle); Vergütungsgrundlage § 132l SGB V
+  quelle_paragraph: § 37c Abs. 1 SGB V (Verordnungsanspruch + G-BA-Auftrag zur AKI-RL) i.V.m. AKI-RL § 5a (Potenzialerhebung,
+    angepasst durch Beschluss 05.12.2024) und § 5b (Ausnahmeregelung Bestandsfälle, neu eingefügt durch Beschluss 05.12.2024);
+    befristete Übergangs-/Ausnahmeregelung zur Potenzialerhebung verlängert durch Beschluss 18.06.2025; Vergütungsgrundlage
+    § 132l SGB V
   quelle_abgerufen: '2026-06-06'
-  quelle_fassung: AKI-RL i.d.F. des Beschlusses vom 18.06.2025, in Kraft seit 01.07.2025 (dauerhafte Ausnahmeregelung Bestandsfälle);
-    vorangegangener Beschluss vom 05.12.2024 (iK 01.01.2025, Verlängerung Übergangsregelung Potenzialerhebung bis 30.06.2025)
+  quelle_fassung: 'AKI-RL i.d.F. des Beschlusses vom 22.01.2026 (Fernbehandlung/Verordnung per Videosprechstunde + Änderungen
+    aufgrund von Versorgungshinweisen), veröffentlicht BAnz AT 31.03.2026 B4, in Kraft seit 01.04.2026 — aktuell in Kraft
+    befindliche Gesamtfassung. Substantiell für Bestandsfälle einschlägig: Beschluss vom 18.06.2025 (iK 01.07.2025, Verlängerung/Ausgestaltung
+    Ausnahmeregelung Potenzialerhebung) sowie Beschluss vom 05.12.2024 (iK 01.01.2025, § 5b neu / § 5a angepasst, Ausnahmeregelung
+    Bestandsfälle vor 31.10.2023; Verlängerung Übergangsregelung Potenzialerhebung bis 30.06.2025)'
 - id: aki-versorgungsvertrag-132l
   titel: Eigener Versorgungsvertrag nach § 132l SGB V für außerklinische Intensivpflege
   kategorie: verwaltung
@@ -6779,15 +6765,14 @@ pflichten:
   titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Rheinland-Pfalz)
   kategorie: wohngemeinschaft
   pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-rp.yaml
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
   in_produkt: false
   vorlage_vorhanden: false
   md_qpr_aspekte: 0
   quelle_gesetz: Landesgesetz über Wohnformen und Teilhabe (LWTG) Rheinland-Pfalz
-  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_paragraph: § 18 Abs. 2 LWTG (Anzeigepflicht); § 3, § 4, § 5, § 7, § 20 Abs. 6 LWTG
   quelle_abgerufen: '2026-06-06'
-  quelle_fassung: LWTG i.d.F. seit 1.3.2016 (Landesgesetz zur Weiterentwicklung der Wohnformen und Stärkung der Teilhabe);
-    ursprünglich in
+  quelle_fassung: LWTG i.d.F. des Landesgesetzes vom 16.2.2016 (GVBl. Nr. 3 v. 23.2.2016 S. 25), in Kraft seit 1.3.2016
 - id: wtg-wg-anbieterverantwortet-sh
   titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Schleswig-Holstein)
   kategorie: wohngemeinschaft

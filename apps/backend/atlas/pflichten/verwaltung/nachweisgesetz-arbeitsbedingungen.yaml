@@ -38,23 +38,21 @@ geltungsbereich:
     min_beschaeftigte: 1
 pflicht:
   art: dokumentation
-  beschreibung: 'Der Arbeitgeber muss jedem Beschäftigten die wesentlichen Vertragsbedingungen des Arbeitsverhältnisses
-    niederlegen und aushändigen. Form (seit 01.01.2025, BEG IV): Regelform ist die Schriftform (Papier,
-    eigenhändig unterschrieben, § 2 Abs. 1 Satz 1 NachwG); ALTERNATIV ist seit dem 01.01.2025 nach § 2
-    Abs. 1 Satz 2 NachwG die Textform (§ 126b BGB) mit elektronischer Übermittlung zulässig — sofern das
-    Dokument für die Beschäftigten zugänglich ist, gespeichert und ausgedruckt werden kann und der Arbeitgeber
-    eine Empfangsbestätigung anfordert. Pflegedienste sind keine Branche nach § 2a SchwarzArbG, daher
-    steht ihnen die Textform-Option offen. Ausgeschlossen bleibt nach § 2 Abs. 1 Satz 8 lediglich die
-    elektronische Form i.S.d. § 126a BGB (qualifizierte elektronische Signatur als Schriftform-Ersatz).
-    Auf Verlangen der Beschäftigten ist die Niederschrift im Fall der Textform unverzüglich in Schriftform
-    (Papier) nachzureichen (§ 2 Abs. 1 Satz 3). Der Pflicht-Katalog (§ 2 Abs. 1 Satz 7, 15 Angaben) ist
-    seit 01.08.2022 stark erweitert (u.a. Probezeit, Vergütungs-Zusammensetzung inkl. Zuschläge/Überstunden,
-    Ruhepausen/-zeiten, Fortbildungsanspruch, Kündigungsverfahren inkl. Klagefrist, betriebliche Altersversorgung).
-    Fristen gestaffelt (§ 2 Abs. 1 Satz 9): Kerninformationen am ersten Arbeitstag, weitere binnen 7 Kalendertagen,
-    restliche binnen einem Monat nach Beginn des Arbeitsverhältnisses. Bei Bestandsverträgen (geschlossen
-    vor 01.08.2022) besteht keine Bringschuld — aber auf Verlangen des Beschäftigten muss die Niederschrift
-    binnen 7 Tagen (Kerninfos) bzw. einem Monat (Rest) nachgereicht werden. Bei Änderungen wesentlicher
-    Vertragsbedingungen ist die Mitteilung spätestens am Tag der Änderung zu erteilen (§ 3 NachwG).'
+  beschreibung: 'FOLGEKORREKTUR der inferenz/recherche_notiz (Konsistenz mit korrigierter fassung/beschreibung,
+    BEG IV ab 01.01.2025): Die veraltete Aussage ''KEINE elektronische Form — Schriftform i.S.d. § 126
+    BGB zwingend'' bzw. ''Papierform, eigenhaendig unterschrieben'' ist FALSCH und durch die BEG-IV-Rechtslage
+    überholt. Korrekt: Regelform ist die Schriftform (§ 2 Abs. 1 Satz 1), ALTERNATIV ist seit 01.01.2025
+    die Textform (§ 126b BGB) mit elektronischer Übermittlung gleichwertig zulässig (§ 2 Abs. 1 Satz 2;
+    Dokument zugänglich, speicher-/ausdruckbar, Empfangsbestätigung anfordern; auf Verlangen Papierform
+    nach Satz 3 nachreichen). Pflegedienste fallen NICHT unter § 2a SchwarzArbG, daher Textform-Option
+    offen. Ausgeschlossen bleibt nur die elektronische Form i.S.d. § 126a BGB (qualifizierte el. Signatur,
+    § 2 Abs. 1 Satz 8). Konkret zu ersetzen: inferenz[0].begruendung — ''(Papierform, eigenhaendig unterschrieben)''
+    streichen bzw. durch ''Schriftform oder seit 01.01.2025 alternativ Textform mit el. Übermittlung''
+    ersetzen; inferenz[0].next_steps[3] ''Sicherstellen: KEINE elektronische Form — Schriftform § 126
+    BGB zwingend'' ersetzen durch ''Form wählen: Schriftform (Papier) ODER Textform mit el. Übermittlung
+    (§ 2 Abs. 1 S. 2; nur el. Form n. § 126a BGB ausgeschlossen)''. recherche_notiz: letzten irreführenden
+    Restsatz zur ausgeschlossenen elektronischen Form entfernen. Bußgeld unverändert korrekt (§ 4 NachwG,
+    bis 2.000 EUR).'
   verantwortlich:
   - inhaber
   - pdl
@@ -69,9 +67,10 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 2000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: NachwG § 4 (eingeführt durch Gesetz zur Umsetzung der EU-Arbeitsbedingungenrichtlinie,
-    in Kraft seit 01.08.2022) — Bußgeld bis 2.000 EUR je Verstoß; einzelne fehlende oder verspätet ausgehändigte
-    Pflichtangaben können jeweils eigene Ordnungswidrigkeit darstellen
+  rechtsgrundlage: 'NachwG § 4 (eingeführt durch Gesetz zur Umsetzung der EU-Arbeitsbedingungenrichtlinie,
+    in Kraft seit 01.08.2022) — Bußgeld bis 2.000 EUR je Verstoß (§ 4 Abs. 2: ''bis zu zweitausend Euro'');
+    einzelne fehlende oder verspätet ausgehändigte Pflichtangaben können jeweils eigene Ordnungswidrigkeit
+    darstellen'
   weitere_folgen: []
 status:
   vorlage_vorhanden: false
@@ -95,26 +94,32 @@ historie:
     korrigiert — NICHT mehr ''Papier zwingend / '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
-recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): fassung: korrigiert von ''Fassung ab 01.08.2022''
-  auf maßgebliche Fassung ab 01.01.2025 (BEG IV) — § 2 Abs. 1 Satz 2 erlaubt nun Textform mit elektronischer
-  Übermittlung; verifiziert gegen gesetze-im-internet.de und dejure.org | beschreibung_neu: Form-Aussage
-  korrigiert — NICHT mehr ''Papier zwingend / elektronische Form ausgeschlossen''. Seit 01.01.2025 ist
-  Textform (§ 126b BGB) mit elektronischer Übermittlung gleichwertige Alternative (§ 2 Abs. 1 Satz 2);
-  ausgeschlossen bleibt nur die elektronische Form i.S.d. § 126a BGB (§ 2 Abs. 1 Satz 8) | Frist-Verweis
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (ueberarbeitung): inferenz[0].begruendung: veraltete Form-Aussage
+    ''(Papierform, eigenhaendig unterschrieben)'' als FALSCH markiert — durch Schriftform/Textform-Wahlrecht
+    (BEG IV ab 01.01.2025, § 2 Abs. 1 S. 2) zu ersetzen; inferenz[0].next_steps[3]: ''Sicherstellen: KEINE
+    elektronische Form — Schriftform § 126 BGB zwin'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): inferenz[0].begruendung: veraltete Form-Aussage
+  ''(Papierform, eigenhaendig unterschrieben)'' als FALSCH markiert — durch Schriftform/Textform-Wahlrecht
+  (BEG IV ab 01.01.2025, § 2 Abs. 1 S. 2) zu ersetzen | inferenz[0].next_steps[3]: ''Sicherstellen: KEINE
+  elektronische Form — Schriftform § 126 BGB zwingend'' als FALSCH markiert — durch Form-Wahlrecht (Schriftform
+  ODER Textform mit el. Übermittlung; nur § 126a BGB ausgeschlossen) zu ersetzen | recherche_notiz: letzten
+  irreführenden Restsatz zur ''ausgeschlossenen elektronischen Form'' entfernen — Konsistenz mit korrigierter
+  fassung/beschreibung || KORRIGIERT 2026-06-06 (->ueberarbeitung): fassung: korrigiert von ''Fassung
+  ab 01.08.2022'' auf maßgebliche Fassung ab 01.01.2025 (BEG IV) — § 2 Abs. 1 Satz 2 erlaubt nun Textform
+  mit elektronischer Übermittlung; verifiziert gegen gesetze-im-internet.de und dejure.org | beschreibung_neu:
+  Form-Aussage korrigiert — NICHT mehr ''Papier zwingend / elektronische Form ausgeschlossen''. Seit 01.01.2025
+  ist Textform (§ 126b BGB) mit elektronischer Übermittlung gleichwertige Alternative (§ 2 Abs. 1 Satz
+  2); ausgeschlossen bleibt nur die elektronische Form i.S.d. § 126a BGB (§ 2 Abs. 1 Satz 8) | Frist-Verweis
   präzisiert: Fristen-Staffelung in § 2 Abs. 1 Satz 9 (nicht Satz 4); Pflicht-Katalog in § 2 Abs. 1 Satz
   7; Papierform-auf-Verlangen in § 2 Abs. 1 Satz 3 || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX:
   KRITISCH — quelle.fundstelle_in_quelle veraltet: Es ist NICHT mehr die ''Fassung ab 01.08.2022'' maßgeblich.
   § 2 NachwG wurde durch das Vierte Bürokrati FIX: KRITISCH — Form-Aussage falsch: pflicht.beschreibung
   behauptet ''schriftlich (Papier, eigenhändig unterschrieben — elektronische Form ist ausgeschlosse FIX:
   KRITISCH — recherche_notiz letzter Satz falsch/irreführend: ''Elektronische Form (PDF/Signatur-Tool)
-  ist nach § 2 Abs. 1 Satz 3 NachwG AUSGESCHLOSSEN — OFFEN: Genaue Reichweite der § 2a SchwarzArbG-Ausnahme
-  für pflegenahe Tätigkeiten nicht abschließend geprüft: Gebäudereinigung  OFFEN: Aufbewahrungsfrist im
-  NachwG nicht geregelt (Gesetz silent); praxisüblich Personalakte (Verjährungsfristen, ~3–10 J.). a ||
-  Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Offene Punkte: (1) exakte Aufzählung der bußgeldbewehrten Tatbestände in § 4 NachwG (nicht alle § 2-Angaben
-  sind sanktioniert), (2) detaillierte Fristen-Staffelung pro Pflichtangabe nach § 2 Abs. 1 Satz 4, (3)
-  Erfüllung durch Verweis auf Tarifvertrag/Betriebsvereinbarung nach § 2 Abs. 4, (4) Aufbewahrungsfrist
-  (Na'
+  ist nach § 2 Abs. 1 Satz 3 NachwG AUSGESCHLOSSEN — OFFEN: Genaue Reichweite der § 2a Schwar'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -152,15 +157,16 @@ validierung:
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - recherche_notiz und inferenz[0].begruendung/next_steps[3] enthalten weiterhin die veraltete 'KEINE
-    elektronische Form / Schriftform § 126 BGB zwingend'-Aussage — diese Felder sind nicht im Korrektur-S
-  - 'aufbewahrung_jahre: NachwG selbst silent; praxisüblich Personalakte (~3–10 J. nach Verjährungsfristen)
-    — unverändert offen'
-  - 'Korrektur selbst ist live-verifiziert KORREKT (refuted=false): § 2 Abs. 1 NachwG i.d.F. ab 01.01.2025
-    (BEG IV, BGBl. 2024 I Nr. 323 v. 29.10.2024) bestätigt gegen gesetze-im-internet.de + dejure.org. '
-  - 'Sanktion verifiziert: § 4 NachwG, Geldbuße bis 2.000 EUR (§ 4 Abs. 2 wörtlich ''bis zu zweitausend
-    Euro'') — korrekt, Korrektur lässt unverändert. Richtig.'
-  - '§ 2a SchwarzArbG-Ausnahme bestätigt: Liste der 11 Wirtschaftsbereiche (Bau, Gaststätten/Beherbergung,
-    Personenbeförderung, Spedition/Transport/Logistik, Schausteller, Gebäudereinigung, Messebau, Fleis'
-  - 'EINSCHRÄNKUNG (warum befund_resolved=false): Von 6 dokumentierten Befunden sind nur die schema-abbildbaren
-    behoben (fassung, beschreibung, Satz-Verweise, Sanktion). Befund 3 (recherche_notiz letzter S'
+  - 'aufbewahrung_jahre: NachwG selbst silent — keine gesetzliche Frist; praxisüblich Personalakte (~3–10
+    J. nach Verjährungsfristen). Bleibt bewusst offen/null, da nicht gesetzlich determinierbar.'
+  - Exakte Aufzählung der bußgeldbewehrten Tatbestände in § 4 NachwG (nicht alle § 2-Angaben sind sanktioniert)
+    noch nicht abschließend einzeln zugeordnet.
+  - Erfüllung durch Verweis auf Tarifvertrag/Betriebsvereinbarung (§ 2 Abs. 4 NachwG) noch nicht im Record
+    abgebildet.
+  - 'UNRESOLVED BEFUND (im File noch vorhanden): inferenz[0].begruendung (Zeile 125-126) enthält weiterhin
+    die veraltete Form-Aussage ''(Papierform, eigenhaendig unterschrieben)''. Korrektur: ''... muss die
+    N'
+  - 'UNRESOLVED BEFUND (im File noch vorhanden): inferenz[0].next_steps[3] (Zeile 132) = ''Sicherstellen:
+    KEINE elektronische Form — Schriftform i.S.d. § 126 BGB zwingend'' ist FALSCH/veraltet und widerspric'
+  - 'inferenz[0].next_steps[0] (Zeile 129) verweist auf Vorlage ''Stand 08/2022'' — sollte konsistent
+    zur Fassung ab 01.01.2025 (BEG IV) aktualisiert werden, da der maßgebliche Stand nun BEG IV / 01.01.2025 '

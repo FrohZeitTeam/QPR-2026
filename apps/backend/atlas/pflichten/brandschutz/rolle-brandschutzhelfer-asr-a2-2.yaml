@@ -8,8 +8,8 @@ tags:
 - arbeitsstaettenverordnung
 - dguv-205-023
 quelle:
-  gesetz: Technische Regel für Arbeitsstätten ASR A2.2 „Maßnahmen gegen Brände" (i.V.m. § 10 Abs. 2 ArbSchG)
-  paragraph: Pkt. 7.3 (Brandschutzhelfer)
+  gesetz: ArbSchG (Arbeitsschutzgesetz) i.V.m. ASR A2.2 (Technische Regel für Arbeitsstätten)
+  paragraph: § 10 Abs. 2 ArbSchG (Benennungspflicht); ASR A2.2 Pkt. 7.3 (Anzahl/Ausbildung Brandschutzhelfer)
   link: https://www.baua.de/DE/Angebote/Regelwerk/ASR/ASR-A2-2.html
   abgerufen: '2026-06-06'
   fundstelle_in_quelle: Pkt. 6.2 Anzahl Brandschutzhelfer (5 %-Regelvermutung normale Brandgefährdung);
@@ -52,16 +52,24 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: 5000
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Statutarische Wurzel: § 10 Abs. 2 ArbSchG (Pflicht des Arbeitgebers, Beschäftigte
-    für Brandbekämpfung/Evakuierung zu benennen; Anzahl, Ausbildung und Ausrüstung angemessen). Konkretisiert
-    durch ASR A2.2 Pkt. 7.3 (Vermutungswirkung). Sanktion: Verstoß gegen § 10 ArbSchG als Ordnungswidrigkeit
-    nach § 25 Abs. 1 Nr. 2 ArbSchG, Bußgeldrahmen bis 5.000 € (§ 25 Abs. 2 ArbSchG); bis 30.000 € nur
-    bei Verstoß gegen eine vollziehbare behördliche Anordnung (§ 22 Abs. 3 ArbSchG i.V.m. § 25 Abs. 1
-    Nr. 2 Buchst. a). Der bisher genannte § 4 Abs. 4 ArbStättV / § 9 ArbStättV ist NICHT einschlägig —
-    § 9 ArbStättV erfasst über § 25 Abs. 1 Nr. 1 ArbSchG nur Verkehrs-, Flucht- und Rettungswege/Notausgänge
-    (§ 4 Abs. 4), nicht die Brandschutzorganisation/Brandschutzhelfer.'
+  rechtsgrundlage: 'Statutarische Wurzel: § 10 Abs. 2 ArbSchG (Arbeitgeber muss Beschäftigte für Brandbekämpfung/Evakuierung
+    benennen; Anzahl, Ausbildung und Ausrüstung angemessen zur Beschäftigtenzahl und zu den besonderen
+    Gefahren), konkretisiert durch ASR A2.2 Pkt. 7.3 (Vermutungswirkung 5 % bei normaler Brandgefährdung).
+    WICHTIG: Ein direkter Verstoß gegen § 10 Abs. 2 ArbSchG ist FÜR SICH GENOMMEN KEINE Ordnungswidrigkeit.
+    § 25 Abs. 1 ArbSchG sanktioniert nur (Nr. 1) Zuwiderhandlungen gegen eine Rechtsverordnung nach §
+    18 Abs. 1 oder § 19, die für den Tatbestand auf die Bußgeldvorschrift verweist (ASR A2.2 ist nur eine
+    Technische Regel, keine Rechtsverordnung; § 10 ArbSchG ist Gesetz, keine RV) — sowie (Nr. 2) die Zuwiderhandlung
+    gegen eine vollziehbare Anordnung nach § 22 Abs. 3. Sanktionierbar wird die fehlende Benennung von
+    Brandschutzhelfern daher erst, wenn die zuständige Arbeitsschutzbehörde nach § 22 Abs. 3 Nr. 1 ArbSchG
+    die Erfüllung der § 10-Pflicht anordnet und der Arbeitgeber dieser vollziehbaren Anordnung zuwiderhandelt:
+    dann Ordnungswidrigkeit nach § 25 Abs. 1 Nr. 2 Buchst. a ArbSchG, Bußgeldrahmen bis 30.000 € (§ 25
+    Abs. 2 ArbSchG). Der 5.000-€-Rahmen (§ 25 Abs. 2 für Fälle nach Abs. 1 Nr. 1 bzw. Nr. 2 Buchst. b)
+    greift hier für den Arbeitgeber NICHT. Klarstellung gegenüber Vorfassung: § 4 Abs. 4 / § 9 ArbStättV
+    bleiben nicht einschlägig (§ 9 ArbStättV erfasst über § 25 Abs. 1 Nr. 1 ArbSchG nur Verkehrs-/Flucht-/Rettungswege,
+    nicht die Brandschutzorganisation). Live verifiziert gesetze-im-internet.de §§ 10, 22, 25 ArbSchG
+    (Stand 2026-06-06).'
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -71,7 +79,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle qm-research, ohne Live-Web-Tools — Quellen manuell verifizieren)
@@ -89,25 +97,32 @@ historie:
     aus Pkt. 7.3 formuliert ('''
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
-recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.paragraph: Pkt. 6.2 → Pkt. 7.3 korrigiert
-  (5-%-Regelvermutung und Ausbildung stehen in Pkt. 7.3; Pkt. 6 = Ausstattung/Feuerlöscher) — live verifiziert
-  via BAuA/Haufe/BGHM | fundstelle_in_quelle/beschreibung: 5-%-Regel nun korrekt als Gefährdungsbeurteilungs-Vermutung
-  aus Pkt. 7.3 formuliert (''Anteil von 5 % der Beschäftigten ist in der Regel ausreichend''); Schichtbetrieb/Abwesenheit
-  ergänzt | sanktion.rechtsgrundlage: § 4 Abs. 4 ArbStättV / § 9 ArbStättV gestrichen — § 9 ArbStättV
-  erfasst über § 25 Abs. 1 Nr. 1 ArbSchG nur Flucht-/Rettungswege (§ 4 Abs. 4), NICHT Brandschutzhelfer;
-  live verifiziert gesetze-im-internet.de § 9 ArbStättV || RE-VERIFIZIERT 2026-06-03 (durchgefallen).
-  FIX: quelle.paragraph: 5-%-Regel und Ausbildung stehen in ASR A2.2 Pkt. 7.3 (Abs. 2 = 5-%-Regelvermutung;
-  Abs. 4 = Theorie-Unterweisung; Abs. 5 = praktisch FIX: fundstelle_in_quelle: anpassen — 5-%-Regel =
-  Pkt. 7.3(2) verbatim ''Die Anzahl von Brandschutzhelfern ergibt sich aus der Gefährdungsbeurteilung.
-  Ein A FIX: sanktion.rechtsgrundlage: § 4 Abs. 4 ArbStättV streichen — regelt Verkehrs-/Flucht-/Rettungswege
-  + Flucht- u. Rettungsplan, nicht Brandschutzorganisat OFFEN: Konkrete Bußgeld-Subsumtion in der Praxis:
-  Ob die Aufsichtsbehörde ''fehlender Brandschutzhelfer'' direkt als OWi nach § 2 OFFEN: Aufbewahrungsdauer
-  des Schulungs-/Teilnahmenachweises: weder ASR A2.2 noch ArbSchG nennen eine konkrete Frist (YAML: nul
-  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
-  review. Offene Punkte: konkrete Bußgeldsubsumtion durch Landesarbeitsschutz, Aufbewahrungsjahre Schulungsnachweis,
-  „pro Standort vs. pro Schicht"-Auslegung der 5 %-Quote, Anerkennung Trainings-Feuerlöscher als praktische
-  Übung. Auffrischungsfrequenz im YAML konservativ auf alle-3-jahre gesetzt (frühestes Intervall der DGUV
-  205-023-Empfehlung 3–5 Jahre).'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): sanktion.geldbusse_bis_eur: 5000 → 30000 — interner Widerspruch
+    behoben; der einzige für den Arbeitgeber einschlägige OWi-Rahmen ist § 25 Abs. 2 i.V.m. Abs. 1 Nr.
+    2 Buchst. a ArbSchG (bis 30.000 €), nicht 5.000 €; sanktion.rechtsgrundlage: Kernfehler der Subsumtion
+    korrigiert — direkter § 10-Abs.-2-'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): sanktion.geldbusse_bis_eur: 5000 → 30000 — interner
+  Widerspruch behoben; der einzige für den Arbeitgeber einschlägige OWi-Rahmen ist § 25 Abs. 2 i.V.m.
+  Abs. 1 Nr. 2 Buchst. a ArbSchG (bis 30.000 €), nicht 5.000 € | sanktion.rechtsgrundlage: Kernfehler
+  der Subsumtion korrigiert — direkter § 10-Abs.-2-Verstoß ist KEINE Ordnungswidrigkeit; § 25 Abs. 1 ArbSchG
+  erfasst weder § 10 ArbSchG direkt (Nr. 1 nur RV nach §18/§19 mit Verweis) noch ohne behördliche Anordnung
+  (Nr. 2 nur vollziehbare Anordnung nach § 22 Abs. 3). OWi entsteht erst nach Zuwiderhandlung gegen Anordnung
+  nach § 22 Abs. 3 Nr. 1 → § 25 Abs. 1 Nr. 2 Buchst. a → bis 30.000 € | Live verifiziert gegen Primärquelle
+  gesetze-im-internet.de: § 25 Abs. 1 Nr. 1/Nr. 2, § 25 Abs. 2 (5.000 € vs. 30.000 €), § 22 Abs. 3, §
+  10 Abs. 2 ArbSchG || KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.paragraph: Pkt. 6.2 → Pkt. 7.3
+  korrigiert (5-%-Regelvermutung und Ausbildung stehen in Pkt. 7.3; Pkt. 6 = Ausstattung/Feuerlöscher)
+  — live verifiziert via BAuA/Haufe/BGHM | fundstelle_in_quelle/beschreibung: 5-%-Regel nun korrekt als
+  Gefährdungsbeurteilungs-Vermutung aus Pkt. 7.3 formuliert (''Anteil von 5 % der Beschäftigten ist in
+  der Regel ausreichend''); Schichtbetrieb/Abwesenheit ergänzt | sanktion.rechtsgrundlage: § 4 Abs. 4
+  ArbStättV / § 9 ArbStättV gestrichen — § 9 ArbStättV erfasst über § 25 Abs. 1 Nr. 1 ArbSchG nur Flucht-/Rettungswege
+  (§ 4 Abs. 4), NICHT Brandschutzhelfer; live verifiziert gesetze-im-internet.de § 9 ArbStättV || RE-VERIFIZIERT
+  2026-06-03 (durchgefallen). FIX: quelle.paragraph: 5-%-Regel und Ausbildung stehen in ASR A2.2 Pkt.
+  7.3 (Abs. 2 = 5-%-Regelvermutung; Abs. 4 = Theorie-Unterweisung; Abs. 5 = praktisch FIX: fundstelle_in_quelle:
+  anpassen — 5-%-Regel = Pkt. 7.3(2) verbatim ''Die Anzahl von Brandschutzhelfern ergibt sich aus der
+  Gefährdungsbeurteilung. Ein A FIX: sanktion.rechtsgrundlage: § 4 Abs. 4 ArbStättV streichen — re'
 inferenz:
 - wenn:
     org.bestehende_rollen.brandschutzhelfer_anzahl:
@@ -181,22 +196,22 @@ inferenz:
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: durchgefallen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - frequenz-Feld steht weiterhin auf alle-3-jahre (konservativ); ASR A2.2 erlaubt 2–5 Jahre — bewusst
-    beibehalten, nicht als Fehler korrigiert
-  - nachweis.aufbewahrung_jahre bleibt null — weder ASR A2.2 noch ArbSchG nennen konkrete Frist (offener
-    Punkt, kein Befund)
-  - Praktische Bußgeld-Subsumtion durch Landesarbeitsschutz im Einzelfall (offen, behördliches Ermessen)
-  - 'SANKTION FALSCH SUBSUMIERT (Kernfehler): Der Korrektur-Record setzt geldbusse_bis_eur=5000 und begruendet
-    ''Verstoss gegen § 10 ArbSchG als Ordnungswidrigkeit nach § 25 Abs. 1 Nr. 2 ArbSchG, Bussgeldra'
-  - 'DIREKTER § 10-VERSTOSS IST KEINE OWi: Verbatim § 25 Abs. 1 ArbSchG: OWi nur (Nr. 1) bei Zuwiderhandlung
-    gegen eine Rechtsverordnung nach § 18/§ 19, die auf die Bussgeldvorschrift verweist, oder (Nr. 2'
-  - 'INTERNER WIDERSPRUCH im Record: Die Begruendungsprosa sagt korrekt ''bis 30.000 € nur bei Verstoss
-    gegen eine vollziehbare behoerdliche Anordnung (§ 22 Abs. 3 i.V.m. § 25 Abs. 1 Nr. 2 Buchst. a)'',
-    setz'
+  - frequenz=alle-3-jahre konservativ beibehalten — ASR A2.2 / DGUV 205-023 nennen 3–5 Jahre als Empfehlung,
+    keine harte Frist (kein Fehler, bewusst)
+  - nachweis.aufbewahrung_jahre bleibt null — weder ASR A2.2 noch ArbSchG nennen konkrete Aufbewahrungsfrist
+    (offener Punkt)
+  - inferenz-Blöcke verweisen teils noch auf 'Pkt. 6.2' statt 'Pkt. 7.3' (kosmetisch; korrekt ist Pkt.
+    7.3) und 'DGUV 205-023' (Auffrischung) — kann bei nächstem Durchlauf angeglichen werden
+  - Praktische Bußgeld-Subsumtion/Anordnungspraxis durch die jeweilige Landes-Arbeitsschutzbehörde im
+    Einzelfall (behördliches Ermessen)
+  - 'Residual (cosmetic, non-load-bearing): inferenz-Blöcke verweisen weiterhin auf ''Pkt. 6.2'' (YAML-Zeilen
+    159, 173) statt ''Pkt. 7.3'' und auf ''DGUV 205-023'' — vom Record selbst als offen markiert, betriff'
+  - nachweis.aufbewahrung_jahre=null bleibt offen — korrekt, da weder ASR A2.2 noch ArbSchG eine Frist
+    nennen (kein Fehler).

@@ -11,11 +11,14 @@ tags:
 - strafrechtsrisiko
 quelle:
   gesetz: Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität für die ambulante
-    Pflege (MuG ambulant, Teil 1a) nach § 113 SGB XI; verbindlich über § 11 Abs. 1 i.V.m. § 113 Abs. 1
-    Satz 11 SGB XI; ergänzend QPR ambulante Pflege Teil 1a nach § 114a SGB XI
+    Pflege (MuG ambulant, Teil 1a) nach § 113 SGB XI (sorgfältiger Umgang mit dem Eigentum der Klient:innen);
+    strafrechtliche Bewehrung nicht aus MuG/QPR, sondern aus dem StGB. Bargeld-/Wertgegenstandsverwaltung
+    der Klient:innen ist KEIN eigenständiger QPR-Aspekt/Prüfteil — re-verankert auf §§ 246, 266 StGB (Unterschlagung/Untreue)
+    i.V.m. der MuG-ambulant-Sorgfaltspflicht und ggf. § 1833 BGB (Betreuerhaftung).
   paragraph: § 113 SGB XI ("Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität"),
-    Verbindlichkeit aus § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; QPR aus § 114a SGB XI ("Durchführung
-    der Qualitätsprüfungen")
+    Verbindlichkeit der MuG aus § 113 Abs. 1 Satz 11 SGB XI (unmittelbar verbindlich für zugelassene Pflegeeinrichtungen,
+    Live verifiziert); strafrechtliche Bewehrung §§ 246, 266 StGB; zivilrechtlich §§ 280, 823, 662 ff.,
+    688 ff. BGB sowie § 1833 BGB bei Betreuung. Kein eigener QPR-Prüfteil/-Aspekt für Klientengeld.
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-06'
   fundstelle_in_quelle: 'MuG ambulant: Einrichtungsbezogene Qualitätsaspekte zum Schutz von Klienten-Eigentum;
@@ -57,13 +60,14 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigene Bußgeldnorm. Die Quittungs-/Belegpflicht ist über die nach § 113 Abs.
-    1 Satz 11 SGB XI unmittelbar verbindlichen MuG ambulant i.V.m. der allgemeinen Sorgfaltspflicht aus
-    § 11 Abs. 1 SGB XI und dem Versorgungsvertrag (§ 72 SGB XI) bewehrt; Verletzung kann zur Kündigung
-    des Versorgungsvertrags (§ 74 SGB XI) führen. Zivilrechtlich Schadensersatz nach §§ 280, 823 BGB plus
-    Auftrags-/Verwahrungsrecht §§ 662 ff., 688 ff. BGB. Strafrechtlich gegen einzelne Mitarbeitende §§
-    242, 246, 263, 266 StGB (Diebstahl, Unterschlagung, Betrug, Untreue) — Diebstahlsverdacht ist regelmäßiger
-    Anlass für MD-Beanstandungen und Polizei-/Strafanzeigen.
+  rechtsgrundlage: 'Keine eigene Bußgeldnorm und KEIN eigenständiger QPR-Aspekt. Re-verankert: Strafrechtlich
+    gegen einzelne Mitarbeitende vorrangig §§ 246, 266 StGB (Unterschlagung, Untreue), daneben §§ 242,
+    263 StGB (Diebstahl, Betrug); bei rechtlicher Betreuung Haftung nach § 1833 BGB. Pflichtgrundlage
+    ist die über § 113 Abs. 1 Satz 11 SGB XI unmittelbar verbindliche MuG ambulant (sorgfältiger Umgang
+    mit dem Eigentum der Klient:innen) i.V.m. der Sorgfaltspflicht aus § 11 Abs. 1 SGB XI und dem Versorgungsvertrag
+    (§ 72 SGB XI). Verletzung kann zur Kündigung des Versorgungsvertrags (§ 74 SGB XI) führen; zivilrechtlich
+    Schadensersatz §§ 280, 823 BGB plus Auftrags-/Verwahrungsrecht §§ 662 ff., 688 ff. BGB. Diebstahlsverdacht
+    ist regelmäßiger Anlass für MD-Beanstandungen und Polizei-/Strafanzeigen.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -98,7 +102,22 @@ historie:
     präzisiert.; quelle.paragraph: Verbindlichke'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
-recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.gesetz/titel: amtliche Überschrift
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (ueberarbeitung): sanktion.rechtsgrundlage: re-verankert auf §§
+    246/266 StGB (Unterschlagung/Untreue) als primäre Bewehrung + MuG-Sorgfaltspflicht (sorgfältiger Umgang
+    mit Eigentum) + § 1833 BGB (Betreuerhaftung) ergänzt; klargestellt, dass kein eigener QPR-Bußgeld-/Aspektrahmen
+    existiert (kanonische Faktenlage).; qu'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): sanktion.rechtsgrundlage: re-verankert auf
+  §§ 246/266 StGB (Unterschlagung/Untreue) als primäre Bewehrung + MuG-Sorgfaltspflicht (sorgfältiger
+  Umgang mit Eigentum) + § 1833 BGB (Betreuerhaftung) ergänzt; klargestellt, dass kein eigener QPR-Bußgeld-/Aspektrahmen
+  existiert (kanonische Faktenlage). | quelle.gesetz/paragraph: Bargeld-/Wertgegenstandsverwaltung der
+  Klient:innen ist KEIN eigenständiger QPR-Aspekt/Prüfteil — Befund md_qpr_aspekt.pruefteil [''2''] bestätigt
+  falsch; Topic re-verankert auf StGB §§246/266 + MuG §113 + §1833 BGB statt QPR-Prüfteil-2. | § 113 SGB
+  XI Live-verifiziert: amtl. Titel ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität'',
+  Abs. 1 hat 11 Sätze, Satz 11 = unmittelbare Verbindlichkeit für zugelassene Pflegeeinrichtungen (gesetze-im-internet.de,
+  abgerufen 2026-06-06). || KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.gesetz/titel: amtliche Überschrift
   § 113 SGB XI korrigiert auf ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität''
   (Live verifiziert gesetze-im-internet.de); Mischformulierung entfernt; Teil 1a (ambulante Pflegedienste)
   präzisiert. | quelle.paragraph: Verbindlichkeit korrekt über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11
@@ -108,16 +127,7 @@ recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.gesetz/titel:
   QPR ambulant Teil 1a Stand 2026 gültig ab 01.07.2026 (Live MD-Bund/GKV). || RE-VERIFIZIERT 2026-06-03
   (durchgefallen). FIX: KERNFEHLER (Quelle erfunden/falsch zugeordnet): Die behauptete Herleitung der
   Quittungs-/Belegpflicht aus ''MuG ambulant'' bzw. ''QPR ambulant'' ist durch FIX: quelle.gesetz/titel
-  FALSCH: Der eingetragene Titel ''Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung und
-  -darstellung in der ambulante FIX: quelle.paragraph präzisieren: § 113 SGB XI amtlicher Titel = ''Maßstäbe
-  und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität'' (nicht w OFFEN: § 113 Abs. 1
-  SGB XI: exakte Satznummer der Verbindlichkeits-Klausel nach der Reform vom 24.10.2023 nicht abschließend
-  zi OFFEN: Aufbewahrungsfrist (aufbewahrung_jahre) bleibt offen: in MuG/QPR nicht normiert; Praxis lehnt
-  sich an § 257 HGB / § 147  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
-  verifizieren vor Atlas-Reife review. Pflicht entsteht nur, WENN der Dienst Bargeld-/Wertgegenstandsverwaltung
-  anbietet — viele Dienste schließen das vertraglich aus. Wenn angeboten, ist die Doku-Strenge praktisch
-  absolut, weil Diebstahlsverdacht der häufigste Skandal-Trigger ist. Keine eigene Bußgeldhöhe normiert.
-  Aufbew'
+  FALSCH: Der eingetragene Titel ''Maßstäbe und Grundsätze für di'
 inferenz:
 - wenn:
     org.bargeldannahme: true
@@ -159,23 +169,22 @@ inferenz:
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: mit-auflagen
+  verdikt: durchgefallen
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - md_qpr_aspekt.pruefteil ['2'] ist falsch (einrichtungsbezogene Aspekte = Qualitätsbereich QB5 der
-    QPR ambulant Teil 1a, nicht Prüfteil 2) — kann NICHT korrigiert werden, da dieses Feld nicht im Struct
-  - Exakter QPR-Aspekt-/qb-Code für Eigentumsschutz aus QPR ambulant Teil 1a Katalog noch nachzutragen
-    (im YAML bewusst leer).
-  - 'aufbewahrung_jahre (status: null) in MuG/QPR nicht normiert; Praxis lehnt an § 257 HGB / § 147 AO
-    an (6/10 J.) — bleibt offen, kein Pflichtwert.'
-  - Direktlinks zu MuG-ambulant-Teil-1a-PDF und QPR-Teil-1a-PDF (GKV/MD-Bund) könnten als zusätzliche
-    fundstelle ergänzt werden; hier wurde der stabilere Gesetzes-Direktlink gewählt.
-  - 'Befund md_qpr_aspekt.pruefteil [''2''] FALSCH (richtig: Qualitätsbereich QB5 der QPR ambulant Teil
-    1a) ist NICHT behoben. Der Korrektur-Record gibt dies selbst zu (status=teilweise, remaining), da
-    das F'
-  - Exakter QPR-Aspekt-/qb-Code für Eigentumsschutz (Schema-Pattern ^qb[1-9](\.[0-9]+)*$) noch nicht ermittelt/eingetragen
-    — bleibt offen.
+  - md_qpr_aspekt.pruefteil ['2'] ist und bleibt im YAML-Struct falsch — Klientengeld ist kein QPR-Prüfteil-2-Aspekt;
+    das pruefteil-Feld wird vom StructuredOutput-Schema nicht abgedeckt und konnte daher n
+  - Exakter QPR-Aspekt-/qb-Code (Pattern ^qb[1-9](\.[0-9]+)*$) für Eigentumsschutz aus QPR ambulant Teil
+    1a Katalog ist bewusst leer — sofern überhaupt ein einrichtungsbezogener QB-Aspekt existiert, manue
+  - 'aufbewahrung_jahre (null): in MuG/QPR nicht normiert, Praxis lehnt an § 257 HGB / § 147 AO an (6/10
+    J.) — bleibt offen, kein Pflichtwert.'
+  - Direktlinks zu MuG-ambulant-Teil-1a-PDF und QPR-Teil-1a-PDF (GKV/MD-Bund) als zusätzliche fundstelle
+    optional ergänzbar.
+  - '§ 1833 BGB (Betreuerhaftung) im Korrektur-Record ist VERALTET/FALSCH: Seit der Betreuungsrechtsreform
+    01.01.2023 ist die Betreuerhaftung in § 1826 BGB geregelt (Beweislastumkehr zulasten des Betreuers'
+  - 'Hauptbefund md_qpr_aspekt.pruefteil [''2''] ist NICHT behoben: Das Feld steht weiterhin im File (Zeilen
+    72-74). Der Record gibt selbst zu (status=teilweise, remaining), dass das pruefteil-Feld nicht im '

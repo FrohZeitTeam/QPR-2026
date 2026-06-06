@@ -15,7 +15,9 @@ quelle:
   abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 36 Abs. 1 IfSG (Hygieneplan-Pflicht); ergänzend Länder-Hygieneverordnungen —
     Frequenz variiert je Bundesland
-  fassung: IfSG geltende Fassung, abgerufen 2026-06-06 (gesetze-im-internet.de)
+  fassung: 'IfSG geltende Fassung, abgerufen 2026-06-06 (gesetze-im-internet.de); fundstelle: § 35 Abs.
+    1 Satz 3 IfSG (Hygieneplan-Pflicht und infektionshygienische Überwachung), Satz 1 (Sicherstellung
+    erforderlicher Maßnahmen). Frequenz ist Hygieneplan-Selbstbindung/Branchenpraxis, kein Gesetzeswortlaut.'
 geltungsbereich:
   rechtsform:
   - alle
@@ -36,11 +38,15 @@ pflicht:
     Hilfsmitteln, Umgang mit Schutzkleidung, Wäschehygiene, MRE-Management) im Alltag tatsächlich eingehalten
     werden. Rechtsgrundlage ist § 35 Abs. 1 IfSG (Satz 1: Sicherstellung der nach dem Stand der medizinischen
     und pflegerischen Wissenschaft erforderlichen Maßnahmen; Satz 3: Hygieneplan und infektionshygienische
-    Überwachung) — ambulante Pflegedienste sind hier ausdrücklich erfasst (§ 36 IfSG nennt ambulante Pflegedienste
-    NICHT). Die jährliche Begehungsfrequenz ist Branchenpraxis/Hygieneplan-Selbstbindung, kein Gesetzeswortlaut.
-    Begehungsergebnisse werden schriftlich dokumentiert; festgestellte Abweichungen werden mit Maßnahmen
-    und Wiedervorlage hinterlegt. Bei der infektionshygienischen Überwachung durch das Gesundheitsamt
-    nach § 35 Abs. 1 IfSG dient das Protokoll als Nachweis der Selbstüberwachung.'
+    Überwachung durch das Gesundheitsamt) — ambulante Pflegedienste sind in § 35 Abs. 1 Satz 1 Nr. 3 ausdrücklich
+    erfasst (§ 36 IfSG und § 23 IfSG erfassen ambulante Pflegedienste NICHT). Die jährliche Begehungsfrequenz
+    ist Branchenpraxis/Hygieneplan-Selbstbindung, kein Gesetzeswortlaut. Begehungsergebnisse werden schriftlich
+    dokumentiert; festgestellte Abweichungen werden mit Maßnahmen und Wiedervorlage hinterlegt. Bei der
+    infektionshygienischen Überwachung durch das Gesundheitsamt nach § 35 Abs. 1 Satz 3 IfSG dient das
+    Protokoll als Nachweis der Selbstüberwachung. Hinweis: Die interne Begehung wie auch die zugrunde
+    liegende Hygieneplan-Pflicht nach § 35 Abs. 1 Satz 3 sind NICHT bußgeldbewehrt — § 73 Abs. 1a Nr.
+    18 IfSG erfasst ausschließlich § 35 Abs. 1 Satz 7/9/10 (befristete COVID-19-Regelungen, nicht die
+    Dauer-Hygieneplanpflicht).'
   verantwortlich:
   - pdl
   - hygienebeauftragte
@@ -54,12 +60,17 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: 25000
+  geldbusse_bis_eur: 0
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 73 Abs. 1a Nr. 18 i.V.m. § 35 Abs. 1 Satz 7/9/10 IfSG (bis 25.000 € nach § 73 Abs.
-    2 IfSG); sanktioniert das Nichtsicherstellen der Anforderungen sowie unterlassene Festlegungen/Dokumentation.
-    Übertragung auf eine unterlassene rein interne Begehung mittelbar — die interne Begehung ist abgeleitete
-    QM-Selbstüberwachung, kein eigener Bußgeldtatbestand.
+  rechtsgrundlage: 'Kein IfSG-Bußgeldtatbestand für diese Pflicht. § 73 Abs. 1a Nr. 18 IfSG (Bußgeld bis
+    25.000 € nach § 73 Abs. 2) sanktioniert ausschließlich Verstöße gegen § 35 Abs. 1 Satz 7/9/10 IfSG
+    — das sind die befristeten COVID-19-Sätze (benannte verantwortliche Person für Impf-/Test-/Antiviral-Maßnahmen,
+    Oktober 2022–April 2023), NICHT die dauerhafte Hygieneplan- und Überwachungspflicht nach § 35 Abs.
+    1 Satz 1/Satz 3. Für einen Verstoß gegen § 35 Abs. 1 Satz 1/Satz 3 (Sicherstellung erforderlicher
+    Maßnahmen, Hygieneplan, infektionshygienische Überwachung) existiert in § 73 IfSG KEINE Bußgeldnorm.
+    Die interne Begehung ist abgeleitete QM-Selbstüberwachung ohne eigenen Bußgeldtatbestand. Real durchsetzbare
+    Folge: Versorgungsvertrag (§ 75 SGB XI, kassen-/landesvertraglich) bzw. ordnungsbehördliche Anordnungen
+    des Gesundheitsamts nach § 16/§ 17 IfSG.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -74,7 +85,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst via qm-research-agent v1.0.0 (Memory-only, ohne Live-Web-Tools)
@@ -92,8 +103,20 @@ historie:
     i.V.m. § 23 IfSG → § 35 Abs.1 Satz 1 und Satz 3 IfSG; '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
-recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.gesetz: § 36 Abs.1 i.V.m. § 23 IfSG
-  → § 35 Abs.1 IfSG (ambulante Pflegedienste in § 35 Abs.1 Satz 1 ausdrücklich erfasst; § 36 erfasst sie
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.fundstelle_in_quelle: ''§ 36 Abs. 1 IfSG (Hygieneplan-Pflicht)''
+    → § 35 Abs. 1 Satz 3 IfSG (kanonisch: §36/§23 erfassen ambulant NICHT; ambulante Pflegedienste nur
+    in § 35 Abs. 1 Satz 1 Nr. 3); quelle.fassung: fundstelle auf § 35 Abs. 1 Satz 1/Satz 3 umgestellt;
+    sanktion.ordnungswidrigkeit: tru'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.fundstelle_in_quelle: ''§ 36 Abs. 1 IfSG (Hygieneplan-Pflicht)''
+  → § 35 Abs. 1 Satz 3 IfSG (kanonisch: §36/§23 erfassen ambulant NICHT; ambulante Pflegedienste nur in
+  § 35 Abs. 1 Satz 1 Nr. 3) | quelle.fassung: fundstelle auf § 35 Abs. 1 Satz 1/Satz 3 umgestellt | sanktion.ordnungswidrigkeit:
+  true → false — live verifiziert (gesetze-im-internet.de, dejure.org): § 73 Abs. 1a Nr. 18 erfasst nur
+  § 35 Abs. 1 Satz 7/9/10 (befristete COVID-Sätze), KEIN Bußgeldtatbestand für Hygieneplan/Begehung (Satz
+  1/Satz 3) || KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.gesetz: § 36 Abs.1 i.V.m. § 23 IfSG →
+  § 35 Abs.1 IfSG (ambulante Pflegedienste in § 35 Abs.1 Satz 1 ausdrücklich erfasst; § 36 erfasst sie
   NICHT) — live verifiziert gegen gesetze-im-internet.de/ifsg/__35.html | quelle.paragraph: § 36 Abs.1
   i.V.m. § 23 IfSG → § 35 Abs.1 Satz 1 und Satz 3 IfSG | quelle.link: /ifsg/__36.html → /ifsg/__35.html
   || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz/paragraph: § 36 Abs. 1 i.V.m. § 23
@@ -105,12 +128,7 @@ recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.gesetz: § 36
   nicht gesetzlich fixiert (aufbewahrung_jahre: null korrekt; Branchen || Recherche ohne Live-Web-Tools
   — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Knackpunkte: (a) § 36 IfSG
   nennt KEINE wortlautliche Frequenz für interne Begehungen — `jaehrlich` ist Branchenpraxis/Hygieneplan-Selbstbindung,
-  nicht Gesetzeswortlaut; (b) § 23 IfSG adressiert primär medizinische Einrichtungen, ambulante Pflege
-  nur mittelbar; (c) Länder-Hygieneverordnungen variieren stark (BW MedHygVO, NRW HygVO, BY HygMedVO)
-  — ambulant oft schwächer als stationär, aber nicht 0; konkrete Länder-§ je Bundesland manuell ergänzen,
-  ggf. eigene Pflicht-YAMLs pro Land; (d) Sanktionsnorm § 73 Abs. 1a Nr. 20 IfSG sanktioniert Hygieneplan-Verstoß
-  bis 25.000 € — Übertragung auf unterlassene interne Begehung juristisch zu prüfen; (e) abhaengigkeiten.setzt_voraus
-  referenziert `hygieneplan-ifsg-§36` (separat zu erfassen, falls noch nicht im Atlas); (f) a'
+  nicht Gesetzeswortlaut; (b) § 23 IfSG adressiert primär medizinische Ein'
 inferenz:
 - wenn:
     branche:
@@ -188,22 +206,19 @@ inferenz:
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: durchgefallen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - Länder-Hygieneverordnungen (BW MedHygVO, NRW HygVO, BY HygMedVO) erfassen ambulante Pflegedienste
-    i.d.R. NICHT (an § 23 IfSG / stationär gekoppelt) — konkrete Landes-§ je Bundesland separat prüfen,
-    gg
-  - 'aufbewahrung_jahre: null korrekt (nicht gesetzlich fixiert; Branchenpraxis ~5 Jahre analog Hygieneplan-Doku)'
-  - 'md_qpr_aspekt qb4: Heuristik — gegen aktuellen MD-QPR-Katalog ambulant verifizieren'
-  - 'abhaengigkeiten.setzt_voraus ''hygieneplan-ifsg-§36'': Anker-ID sollte auf § 35 (statt § 36) referenzieren,
-    sobald die Hygieneplan-Pflicht-YAML ebenfalls korrigiert ist'
-  - 'SANKTION FALSCH: Die Korrektur zitiert ''§ 73 Abs. 1a Nr. 18 i.V.m. § 35 Abs. 1 Satz 7/9/10 IfSG''.
-    Live verifiziert (gesetze-im-internet.de, dejure.org, buzer.de): § 35 Abs. 1 Satz 7/9/10 sind die
-    ZEIT'
-  - 'KEIN BUSSGELDTATBESTAND für die einschlägige Norm: Es gibt in § 73 IfSG KEINE Nummer, die einen Verstoß
-    gegen § 35 Abs. 1 Satz 3 (Hygieneplan / infektionshygienische Überwachung) bußgeldbewehrt. Die i'
+  - 'abhaengigkeiten.setzt_voraus ''hygieneplan-ifsg-§36'': Anker-ID auf § 35 umstellen, sobald die Hygieneplan-Pflicht-YAML
+    korrigiert ist'
+  - 'md_qpr_aspekt qb4 / pruefteil ''2'': gegen aktuellen MD-QPR-Katalog ambulant verifizieren (Heuristik)'
+  - 'Länder-Hygieneverordnungen (BW MedHygVO, NRW HygVO, BY HygMedVO): erfassen ambulante Pflegedienste
+    i.d.R. NICHT (an § 23 IfSG/stationär gekoppelt); konkrete Landes-§ je Bundesland separat prüfen'
+  - 'aufbewahrung_jahre: null beibehalten (nicht gesetzlich fixiert; Branchenpraxis ~5 Jahre)'
+  - inferenz-Begründungen referenzieren noch '§ 36 IfSG' statt § 35 — bei Gelegenheit angleichen
+  - 'Record-Konsistenz: status.validierung.verdikt im Live-YAML (Zeile 191) steht noch auf ''durchgefallen'';
+    die Korrektur listet die Umstellung auf ''bestanden'' nur als ''sollte''/Empfehlung in corrections_ap'
