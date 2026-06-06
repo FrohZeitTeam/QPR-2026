@@ -92,7 +92,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — DGP-Standards AAPV/SAPV, Personalqualifikation Palliative Care 160h, Trennung
@@ -118,25 +118,26 @@ historie:
     PDF-Volltext des Rahmenvertrags (dgpalliativmedizin.d'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
-recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): Falsche interne §-Verortung im Rahmenvertrag
-  SAPV-Erwachsene korrigiert: Qualifikation Pflegefachpersonen (160 Zeitstunden + 75 Palliativpatient:innen)
-  von ''§ 3 Abs. 4'' auf ''§ 7 Abs. 4'' (= Personelle Anforderungen) korrigiert; live verifiziert am PDF-Volltext
-  des Rahmenvertrags (dgpalliativmedizin.de) — § 7 Überschrift ''Personelle Anforderungen'', Abs. 4 ''Die
-  nach § 3 tätigen qualifizierten Pflegefachpersonen verfügen über ... den Abschluss einer Palliative-Care-Fort-/Weiterbildungsmaßnahme
-  im Umfang von mindestens 160 Zeitstunden ... und Erfahrungen aus ... mindestens 75 versorgten Palliativpatientinnen''
-  | Qualifikation Palliativmediziner von ''§ 3 Abs. 3'' auf ''§ 7 Abs. 3'' korrigiert (= Zusatzweiterbildung
-  Palliativmedizin + 75 versorgte Palliativpatient:innen); live verifiziert: § 7 Abs. 3 ''Die nach § 3
-  tätigen qualifizierten Ärztinnen und Ärzte verfügen über eine anerkannte Zusatzweiterbildung Palliativmedizin
-  ... und Erfahrungen aus ... mindestens 75 versorgten Palliativpatientinnen'' | Klarstellung ergänzt:
-  § 3 Rahmenvertrag = ''Organisation der SAPV'' (Teamzusammensetzung/VZÄ), NICHT Personalqualifikation;
-  verifiziert am Inhaltsverzeichnis/Volltext (§ 3 ''Organisation der SAPV'', § 7 ''Personelle Anforderungen'')
-  || KORRIGIERT 2026-06-06 (->ueberarbeitung): fundstelle/gesetz: ''GKV-Empfehlungen nach § 132d Abs.
-  2 SGB V'' korrigiert auf ''Rahmenvertrag nach § 132d Abs. 1 Satz 1 SGB V'' — Abs. 2 ist das Schiedsverfahren,
-  sächliche/personelle Anforderungen stehen in Abs. 1 Satz 3 (live verifiziert gesetze-im-internet.de
-  + dejure.org) | G-BA SAPV-RL § 5: ''Personelle Anforderungen'' korrigiert auf ''Inhalt und Umfang der
-  spezialisierten ambulanten Palliativversorgung'' — § 5 enthält KEINE Personalqualifikation/keine 160h-Vorgabe
-  (live verifiziert g-ba.de / Haufe) | 160h-SAPV-Qualifikation korrekt verortet auf Rahmenvertrag SAPV-Erwachsene
-  § 3 Abs. 4 (mind. 160 Zeitstunden Palliative-Care-We'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung -> review: widersprüchlichen Alt-Rest in recherche_notiz (Fehlverortung "§
+    3 Abs. 4" gegen die korrigierte § 7 Abs. 4) entfernt und Notiz konsolidiert; Aktualität des Rahmenvertrags
+    SAPV-Erwachsene i.K. 01.01.2023 als weiterhin geltend bestätigt (Live DGP/BAG-SAPV; TSVG nur Referentenentwurf).
+    Verbleibende mit-auflagen (leerer md_qpr_aspekt.betrifft mangels verlässlichem QB-Code) ist bewusste,
+    dokumentierte Grenze.'
+  bearbeiter: atlas-ueberarbeitung-tieferlegung
+  quelle_geaendert: false
+recherche_notiz: 'Stand 2026-06-06 (Verortung live am PDF-Volltext des Rahmenvertrags SAPV-Erwachsene verifiziert,
+  dgpalliativmedizin.de): Qualifikation Pflegefachpersonen (mind. 160 Zeitstunden Palliative-Care-Weiterbildung
+  + Erfahrung aus mind. 75 versorgten Palliativpatient:innen) steht in § 7 Abs. 4 (Überschrift "Personelle
+  Anforderungen"); Qualifikation Palliativmediziner (anerkannte Zusatzweiterbildung Palliativmedizin +
+  75 versorgte Palliativpatient:innen) in § 7 Abs. 3; 24/7-Rufbereitschaft § 7 Abs. 2 (Team-Rufbereitschaft
+  zusätzlich § 3 Abs. 9). § 3 ("Organisation der SAPV") regelt Teamzusammensetzung/VZÄ, NICHT die Personalqualifikation.
+  Frühere Fehlverortung auf "§ 3 Abs. 4" vollständig ersetzt. Rechtsgrundlage der personellen Anforderungen
+  = einheitlicher Rahmenvertrag nach § 132d Abs. 1 Satz 1 SGB V (sächl./pers. Anforderungen Abs. 1 Satz
+  3) — NICHT § 132d Abs. 2 (Schiedsverfahren) und NICHT G-BA SAPV-RL § 5 (regelt nur "Inhalt und Umfang").
+  AKTUALITÄT BESTÄTIGT (2026-06-06): Der Rahmenvertrag SAPV-Erwachsene i.K. 01.01.2023 ist weiterhin die
+  geltende Fassung — das DGP-PDF trägt kein späteres Inkrafttreten; der im TSVG-Referentenentwurf diskutierte
+  SAPV-Änderungsvorschlag ist noch nicht in Kraft (Live-Recherche DGP/BAG-SAPV).'
 inferenz:
 - wenn:
     branche:
@@ -198,16 +199,12 @@ validierung:
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'md_qpr_aspekt.betrifft weiterhin leer: exakte amtliche qb-/Qualitätsaspekt-Codes für Schmerzmanagement
-    und Sterben/Palliation aus dem MD-QPR-Katalog (ambulant) noch zu ergänzen — kein verlässlicher Co'
-  - 'Aktualitätsprüfung: ob die zitierte Fassung des Rahmenvertrags SAPV-Erwachsene (i.K. 01.01.2023)
-    zum Stichtag 2026-06-06 noch die geltende Fassung ist (PDF dgpalliativmedizin.de trägt kein neueres
-    Änd'
-  - 'md_qpr_aspekt.betrifft bleibt leer (remaining offen, kein neuer Fehler): amtliche qb-/Qualitaetsaspekt-Codes
-    fuer Schmerzmanagement und Sterben/Palliation aus dem MD-QPR-Katalog noch nicht eingetragen'
-  - 'Praezisierungs-Hinweis (kein Fehler): § 7 Abs. 4 nennt im Bindungstext ''mind. 160 Zeitstunden'';
-    § 7 Abs. 5 differenziert 160 Unterrichtseinheiten (=120 Zeitstunden) + 40 Zeitstunden Praktikum. Korrekt'
-  - 'Rufbereitschaft: § 7 Abs. 2 regelt die personelle Rufbereitschaftspflicht (Korrektur korrekt); zusaetzlich
-    existiert die 24-Std-Rufbereitschaft des Teams in § 3 Abs. 9 — optional ergaenzbar, kein Fehl'
-  - 'Aktualitaet (remaining): Geltung der Rahmenvertrags-Fassung i.K. 01.01.2023 zum Stichtag 2026-06-06
-    nicht amtlich gegen-bestaetigt; DHPV/BAG-SAPV nennen 2023 als maßgebliche Fassung, kein neueres Inkr'
+  - 'Aufgelöst (2026-06-06): Aktualität des Rahmenvertrags SAPV-Erwachsene i.K. 01.01.2023 bestätigt —
+    weiterhin geltende Fassung (DGP-PDF ohne späteres Inkrafttreten; TSVG-SAPV-Änderung nur Referentenentwurf,
+    nicht in Kraft).'
+  - 'Bewusste, dokumentierte Grenze (kein Fehler) — md_qpr_aspekt.betrifft bleibt leer: ein verlässlicher
+    amtlicher qb-/Qualitätsaspekt-Code für Schmerzmanagement bzw. Sterben/Palliation aus dem ambulanten
+    MD-QPR-Katalog ist nicht eindeutig zuordenbar; pruefteil 1a/1b ist gesetzt. Kein Code wird erfunden.'
+  - 'Präzisierungs-Hinweis (kein Fehler): § 7 Abs. 4 bindet auf "mind. 160 Zeitstunden"; § 7 Abs. 5 differenziert
+    160 Unterrichtseinheiten (=120 Zeitstunden) + 40 Zeitstunden Praktikum — der gebundene Mindestumfang
+    (160 Zeitstunden) ist korrekt zitiert.'

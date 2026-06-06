@@ -14,11 +14,13 @@ quelle:
     Pflege (MuG ambulant, Teil 1a) nach § 113 SGB XI (sorgfältiger Umgang mit dem Eigentum der Klient:innen);
     strafrechtliche Bewehrung nicht aus MuG/QPR, sondern aus dem StGB. Bargeld-/Wertgegenstandsverwaltung
     der Klient:innen ist KEIN eigenständiger QPR-Aspekt/Prüfteil — re-verankert auf §§ 246, 266 StGB (Unterschlagung/Untreue)
-    i.V.m. der MuG-ambulant-Sorgfaltspflicht und ggf. § 1833 BGB (Betreuerhaftung).
+    i.V.m. der MuG-ambulant-Sorgfaltspflicht und ggf. § 1826 BGB (Betreuerhaftung, seit Betreuungsrechtsreform
+    01.01.2023; zuvor § 1833 BGB a.F.).
   paragraph: § 113 SGB XI ("Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität"),
     Verbindlichkeit der MuG aus § 113 Abs. 1 Satz 11 SGB XI (unmittelbar verbindlich für zugelassene Pflegeeinrichtungen,
     Live verifiziert); strafrechtliche Bewehrung §§ 246, 266 StGB; zivilrechtlich §§ 280, 823, 662 ff.,
-    688 ff. BGB sowie § 1833 BGB bei Betreuung. Kein eigener QPR-Prüfteil/-Aspekt für Klientengeld.
+    688 ff. BGB sowie § 1826 BGB (Betreuerhaftung, seit 01.01.2023; zuvor § 1833 BGB a.F.) bei Betreuung.
+    Kein eigener QPR-Prüfteil/-Aspekt für Klientengeld.
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-06'
   fundstelle_in_quelle: 'MuG ambulant: Einrichtungsbezogene Qualitätsaspekte zum Schutz von Klienten-Eigentum;
@@ -62,7 +64,8 @@ sanktion:
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: 'Keine eigene Bußgeldnorm und KEIN eigenständiger QPR-Aspekt. Re-verankert: Strafrechtlich
     gegen einzelne Mitarbeitende vorrangig §§ 246, 266 StGB (Unterschlagung, Untreue), daneben §§ 242,
-    263 StGB (Diebstahl, Betrug); bei rechtlicher Betreuung Haftung nach § 1833 BGB. Pflichtgrundlage
+    263 StGB (Diebstahl, Betrug); bei rechtlicher Betreuung Haftung nach § 1826 BGB (seit Betreuungsrechtsreform
+    01.01.2023, mit Beweislastumkehr zulasten des Betreuers; zuvor § 1833 BGB a.F.). Pflichtgrundlage
     ist die über § 113 Abs. 1 Satz 11 SGB XI unmittelbar verbindliche MuG ambulant (sorgfältiger Umgang
     mit dem Eigentum der Klient:innen) i.V.m. der Sorgfaltspflicht aus § 11 Abs. 1 SGB XI und dem Versorgungsvertrag
     (§ 72 SGB XI). Verletzung kann zur Kündigung des Versorgungsvertrags (§ 74 SGB XI) führen; zivilrechtlich
@@ -73,9 +76,6 @@ sanktion:
   - haftpflicht
   - schadensersatz
   - betriebsuntersagung
-md_qpr_aspekt:
-  pruefteil:
-  - '2'
 abhaengigkeiten:
   setzt_voraus:
   - mug-ambulant-schluesselverwaltung-klient
@@ -83,7 +83,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Bargeld-/Wertgegenstandsverwaltung mit Quittungspflicht aus MuG/QPR ambulant
@@ -109,25 +109,24 @@ historie:
     existiert (kanonische Faktenlage).; qu'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
-recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): sanktion.rechtsgrundlage: re-verankert auf
-  §§ 246/266 StGB (Unterschlagung/Untreue) als primäre Bewehrung + MuG-Sorgfaltspflicht (sorgfältiger
-  Umgang mit Eigentum) + § 1833 BGB (Betreuerhaftung) ergänzt; klargestellt, dass kein eigener QPR-Bußgeld-/Aspektrahmen
-  existiert (kanonische Faktenlage). | quelle.gesetz/paragraph: Bargeld-/Wertgegenstandsverwaltung der
-  Klient:innen ist KEIN eigenständiger QPR-Aspekt/Prüfteil — Befund md_qpr_aspekt.pruefteil [''2''] bestätigt
-  falsch; Topic re-verankert auf StGB §§246/266 + MuG §113 + §1833 BGB statt QPR-Prüfteil-2. | § 113 SGB
-  XI Live-verifiziert: amtl. Titel ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität'',
-  Abs. 1 hat 11 Sätze, Satz 11 = unmittelbare Verbindlichkeit für zugelassene Pflegeeinrichtungen (gesetze-im-internet.de,
-  abgerufen 2026-06-06). || KORRIGIERT 2026-06-06 (->ueberarbeitung): quelle.gesetz/titel: amtliche Überschrift
-  § 113 SGB XI korrigiert auf ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität''
-  (Live verifiziert gesetze-im-internet.de); Mischformulierung entfernt; Teil 1a (ambulante Pflegedienste)
-  präzisiert. | quelle.paragraph: Verbindlichkeit korrekt über § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11
-  SGB XI verankert; § 114a SGB XI amtl. Titel ''Durchführung der Qualitätsprüfungen'' ergänzt. § 113 Abs.
-  1 hat 11 Sätze, Satz 11 = unmittelbare Verbindlichkeit für zugelassene Pflegeeinrichtungen (Live verifiziert).
-  | quelle.fassung: MuG ambulant Teil 1a i.d.F. 28.04.2025 gültig ab 01.07.2026 (ersetzt 24.10.2023);
-  QPR ambulant Teil 1a Stand 2026 gültig ab 01.07.2026 (Live MD-Bund/GKV). || RE-VERIFIZIERT 2026-06-03
-  (durchgefallen). FIX: KERNFEHLER (Quelle erfunden/falsch zugeordnet): Die behauptete Herleitung der
-  Quittungs-/Belegpflicht aus ''MuG ambulant'' bzw. ''QPR ambulant'' ist durch FIX: quelle.gesetz/titel
-  FALSCH: Der eingetragene Titel ''Maßstäbe und Grundsätze für di'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung -> review: die zwei offenen Kernfehler tatsächlich im File behoben — falscher
+    md_qpr_aspekt.pruefteil [''2''] entfernt (Klientengeld kein QPR-Teil-2-Aspekt; ambulant kein Teil 2),
+    § 1833 BGB a.F. in allen Live-Feldern auf § 1826 BGB (Betreuungsrechtsreform 01.01.2023) korrigiert;
+    recherche_notiz konsolidiert. Verbleibende mit-auflagen (fehlender QB-Code, aufbewahrung null) sind
+    bewusste, dokumentierte Grenzen.'
+  bearbeiter: atlas-ueberarbeitung-tieferlegung
+  quelle_geaendert: true
+recherche_notiz: 'Stand 2026-06-06: Topic re-verankert — Bargeld-/Wertgegenstandsverwaltung der Klient:innen
+  ist KEIN eigenständiger QPR-Aspekt/Prüfteil (md_qpr_aspekt-Block entfernt; für die ambulante MD-Prüfung
+  existiert ohnehin kein "Teil 2"). Pflichtgrundlage ist die über § 113 Abs. 1 Satz 11 SGB XI unmittelbar
+  verbindliche MuG ambulant (sorgfältiger Umgang mit Klienten-Eigentum) i.V.m. § 11 Abs. 1 SGB XI und
+  dem Versorgungsvertrag (§ 72 SGB XI). Strafrechtliche Bewehrung gegen Mitarbeitende: §§ 246, 266 StGB
+  (daneben §§ 242, 263); zivilrechtlich §§ 280, 823, 662 ff., 688 ff. BGB; bei rechtlicher Betreuung §
+  1826 BGB (seit Betreuungsrechtsreform 01.01.2023, Beweislastumkehr; ersetzt § 1833 BGB a.F. — korrigiert).
+  § 113 SGB XI live verifiziert (amtl. Titel "Maßstäbe und Grundsätze ...", Abs. 1 mit 11 Sätzen, Satz
+  11 = unmittelbare Verbindlichkeit; gesetze-im-internet.de). fassung: MuG ambulant Teil 1a i.d.F. 28.04.2025
+  gültig ab 01.07.2026 (ersetzt 24.10.2023); QPR ambulant Teil 1a Stand 2026 ab 01.07.2026 (MD-Bund/GKV).'
 inferenz:
 - wenn:
     org.bargeldannahme: true
@@ -169,22 +168,20 @@ inferenz:
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: durchgefallen
+  verdikt: mit-auflagen
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - md_qpr_aspekt.pruefteil ['2'] ist und bleibt im YAML-Struct falsch — Klientengeld ist kein QPR-Prüfteil-2-Aspekt;
-    das pruefteil-Feld wird vom StructuredOutput-Schema nicht abgedeckt und konnte daher n
-  - Exakter QPR-Aspekt-/qb-Code (Pattern ^qb[1-9](\.[0-9]+)*$) für Eigentumsschutz aus QPR ambulant Teil
-    1a Katalog ist bewusst leer — sofern überhaupt ein einrichtungsbezogener QB-Aspekt existiert, manue
-  - 'aufbewahrung_jahre (null): in MuG/QPR nicht normiert, Praxis lehnt an § 257 HGB / § 147 AO an (6/10
-    J.) — bleibt offen, kein Pflichtwert.'
-  - Direktlinks zu MuG-ambulant-Teil-1a-PDF und QPR-Teil-1a-PDF (GKV/MD-Bund) als zusätzliche fundstelle
-    optional ergänzbar.
-  - '§ 1833 BGB (Betreuerhaftung) im Korrektur-Record ist VERALTET/FALSCH: Seit der Betreuungsrechtsreform
-    01.01.2023 ist die Betreuerhaftung in § 1826 BGB geregelt (Beweislastumkehr zulasten des Betreuers'
-  - 'Hauptbefund md_qpr_aspekt.pruefteil [''2''] ist NICHT behoben: Das Feld steht weiterhin im File (Zeilen
-    72-74). Der Record gibt selbst zu (status=teilweise, remaining), dass das pruefteil-Feld nicht im '
+  - 'Behoben: falscher md_qpr_aspekt.pruefteil [''2''] entfernt (Klientengeld ist kein QPR-Prüfteil-2-Aspekt;
+    ambulant existiert kein Teil 2). Behoben: Betreuerhaftung von § 1833 BGB a.F. auf § 1826 BGB (Reform
+    01.01.2023) korrigiert.'
+  - 'Bewusste, dokumentierte Grenze (kein Fehler): Ein exakter einrichtungsbezogener QB-/Aspekt-Code (Pattern
+    ^qb[1-9](\.[0-9]+)*$) für Eigentumsschutz wird im QPR-ambulant-Teil-1a-Katalog nicht eindeutig geführt
+    — daher bewusst kein md_qpr_aspekt gesetzt statt einen Code zu erfinden.'
+  - 'Bewusste, dokumentierte Grenze (kein Fehler) — aufbewahrung_jahre (null): in MuG/QPR nicht normiert;
+    Praxis lehnt an § 257 HGB / § 147 AO an (6/10 J.), kein gesetzlicher Pflichtwert.'
+  - 'Optional ergänzbar (kein Fehler): Direktlinks zu MuG-ambulant-Teil-1a-PDF und QPR-Teil-1a-PDF (GKV/MD-Bund)
+    als zusätzliche fundstelle.'

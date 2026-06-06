@@ -19,9 +19,44 @@ Die Tests prüfen drei Fälle:
 from __future__ import annotations
 
 import logging
+from contextlib import contextmanager
 
 from app.core.settings import settings
 from app.services import billing_service
+
+
+@contextmanager
+def _capture_app_billing(caplog):
+    """Fängt ERROR-Logs des ``app.billing``-Loggers robust ab.
+
+    ``caplog`` baut normalerweise darauf, dass der Record bis zum Root-Logger
+    propagiert, wo der pytest-Capture-Handler sitzt. Die pytest-Collection-
+    Reihenfolge ist aber verzeichnisbasiert und unterscheidet sich zwischen
+    Linux-CI und macOS — ein in CI *früher* laufender Test kann globalen
+    Logging-State (Propagation, Handler, ``logging.disable``) verstellen,
+    sodass der ``billing_price_tier_mismatch``-Record den caplog-Handler nicht
+    erreicht (genau das ließ den Deploy in CI rot werden, lokal aber grün).
+
+    Wir hängen den caplog-Handler deshalb *direkt* an den ``app.billing``-
+    Logger und schalten dessen Propagation für die Dauer ab (verhindert
+    Doppel-Capture über einen evtl. ebenfalls am Root hängenden caplog-
+    Handler). Ein etwaiges globales ``logging.disable`` wird neutralisiert und
+    danach exakt wiederhergestellt — keine Abhängigkeit mehr von der
+    Test-Reihenfolge."""
+    logger = logging.getLogger("app.billing")
+    prev_level, prev_propagate = logger.level, logger.propagate
+    prev_disable = logging.root.manager.disable
+    logging.disable(logging.NOTSET)
+    logger.setLevel(logging.ERROR)
+    logger.propagate = False
+    logger.addHandler(caplog.handler)
+    try:
+        yield
+    finally:
+        logger.removeHandler(caplog.handler)
+        logger.setLevel(prev_level)
+        logger.propagate = prev_propagate
+        logging.disable(prev_disable)
 
 
 def _sub(price_id: str | None, *, sub_id: str = "sub_test") -> dict:
@@ -57,7 +92,7 @@ def test_tier_unknown_price_logs_error_and_falls_back(monkeypatch, caplog):
 
     # Sentry-Capture darf nicht raisen, aber soll aufgerufen werden, wenn
     # sentry_sdk verfügbar ist. Hier reicht: kein Crash, log.error muss da sein.
-    with caplog.at_level(logging.ERROR, logger="app.billing"):
+    with _capture_app_billing(caplog):
         tier = billing_service._tier_for_subscription(_sub("price_unknown_drift"))
 
     assert tier == "pro"  # Fallback bleibt erhalten — der User wird nicht blockiert.
@@ -80,7 +115,7 @@ def test_tier_no_items_does_not_alert(monkeypatch, caplog):
     monkeypatch.setattr(settings, "stripe_price_id", "price_single_x", raising=False)
     monkeypatch.setattr(settings, "stripe_plan_tier", "pro", raising=False)
 
-    with caplog.at_level(logging.ERROR, logger="app.billing"):
+    with _capture_app_billing(caplog):
         tier = billing_service._tier_for_subscription(_sub(None))
 
     assert tier == "pro"

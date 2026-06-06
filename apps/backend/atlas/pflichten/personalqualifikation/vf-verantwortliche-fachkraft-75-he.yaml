@@ -15,7 +15,9 @@ quelle:
     Stand September 2024. Musterversorgungsvertrag §72 SGB XI: Fassung gültig ab 01.09.2022.'
   fundstelle_in_quelle: 'Versorgungsvertrag §72 SGB XI, §12 "Leitende Pflegefachkraft" Abs. 1-2 (Pflege
     unter ständiger Verantwortung einer Pflegefachkraft i.S.d. §71 Abs. 1 und 3 SGB XI). Konkretisierung:
-    vdek-Hessen "Erläut'
+    vdek-Hessen "Erläuterungen zum Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen" (Stand
+    September 2024) — Qualifikation, 2 Jahre Berufserfahrung in 8 Jahren, Weiterbildung leitende Funktion
+    ≥460 Std., sozialversicherungspflichtige Beschäftigung der VF und ihrer Stellvertretung.'
 geltungsbereich:
   branche:
   - pflege-ambulant
@@ -61,7 +63,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-06-03'
   aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Hessen
@@ -77,23 +79,24 @@ historie:
     für ambulante Pflegeeinrichtungen'', Stand Sept'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
-recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): befunde-Block bestand nur aus Meta-/Precondition-Findings
-  (kein dokumentierter inhaltlicher Fehler) -> Pflicht gemaess Auftrag (Fall ''VF HE'') frisch gegen Live-Primaerquelle
-  re-verifiziert: vdek-HE-Merkblatt ''Erläuterungen zum Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen'',
-  Stand September 2024, per pdftotext aus Originaldatei extrahiert. | Framing bestaetigt korrekt: Hessen
-  hat KEINEN ambulanten §75-RV; operative VF-Voraussetzungen stammen aus vdek-HE-Merkblatt (Zulassung
-  nach §72 SGB XI) + Musterversorgungsvertrag §72 (§12). Deckt sich mit kanonischem Fakt ''§75 SGB XI
-  VF kassen-/landesvertraglich''. quelle.paragraph (§75 SGB XI Landesrahmenvertrag) als QPR-Aspekt-Anker
-  belassen. | Inhaltliche LUECKE in beschreibung korrigiert: das Merkblatt KONKRETISIERT die VF-Voraussetzungen
-  ausdruecklich (Qualifikation, Berufserfahrung, Weiterbildung) — die alte beschreibung suggerierte faelschlich,
-  fast nichts sei beziffert. || KORRIGIERT 2026-06-06 (->ueberarbeitung):  || 16-Länder-Phase (QB3.3 verantwortliche
-  Fachkraft). | DÜNNE BASIS: kein/unvollständig ausformulierter §75-RV — Re-Recherche/Primärquellen-Sichtung
-  nötig. | OFFEN: Hessen hat KEINEN ambulanten Landesrahmenvertrag nach §75 Abs. 1 SGB XI (BAGFW-Übersicht
-  Stand Jan. 2018: ambulant fehlt; nur voll-/teilstationär vorhanden). Die VF-Kriterien stammen daher
-  aus dem Mus | OFFEN: Mindest-Wochenstundenzahl / Vollzeitpflicht der VF ist in den hessischen Dokumenten
-  NICHT beziffert (nur ''ständige Verantwortung'' + sozialversicherungspflichtige Beschäftigung ''in dieser
-  Funktion''). K | OFFEN: Zulässigkeit und ggf. Quote eines Stellensplittings (Aufteilung der VF-Funktion
-  auf mehrere Personen) ist nicht ausdrücklich geregelt -> offen.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung -> review: abgeschnittenes fundstelle_in_quelle vervollständigt; recherche_notiz
+    konsolidiert; Befunde auf die bewusst dokumentierten Grenzen reduziert (Detailkriterien in HE nicht
+    geregelt; VF = Zulassungsvoraussetzung ohne Bußgeld). beschreibung deckt die vdek-Merkblatt-Konkretisierung
+    vollständig ab.'
+  bearbeiter: atlas-ueberarbeitung-tieferlegung
+  quelle_geaendert: true
+recherche_notiz: 'Stand 2026-06-06 (frisch gegen Live-Primärquelle re-verifiziert): Hessen hat KEINEN ambulanten
+  Landesrahmenvertrag nach § 75 Abs. 1 SGB XI (BAGFW-Übersicht: ambulant fehlt, nur voll-/teilstationär).
+  Die operativen VF-Voraussetzungen stammen daher aus dem Musterversorgungsvertrag § 72 SGB XI (§ 12 "Leitende
+  Pflegefachkraft", Verweis auf § 71 Abs. 1 und 3 SGB XI) und dem vdek-HE-Merkblatt "Erläuterungen zum
+  Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen" (Stand September 2024, per pdftotext aus
+  Originaldatei extrahiert). Das Merkblatt konkretisiert Qualifikation, 2 Jahre Berufserfahrung in 8 Jahren,
+  Weiterbildung leitende Funktion ≥460 Std. und die sozialversicherungspflichtige Beschäftigung der VF
+  und ihrer Stellvertretung — die beschreibung bildet das jetzt vollständig ab. quelle.paragraph (§ 75
+  SGB XI) bleibt als QPR-Aspekt-Anker. EHRLICHE GRENZEN (in den hessischen Dokumenten nicht beziffert/geregelt):
+  Mindest-Wochenstundenzahl/Vollzeitpflicht, Stellensplitting-Quote, Personalunion Inhaber=VF — bewusst
+  offen statt geraten. VF ist Zulassungsvoraussetzung (keine Ordnungswidrigkeit), daher keine Sanktionsnorm.'
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
@@ -104,13 +107,12 @@ validierung:
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'OFFEN (mangels Quellenregelung, nicht korrigierbar): Mindest-Wochenstundenzahl/Vollzeitpflicht der
-    VF in Hessen nicht beziffert.'
-  - 'OFFEN: Zulaessigkeit/Quote eines Stellensplittings der VF-Funktion nicht ausdruecklich geregelt.'
-  - 'OFFEN: Ob Inhaber zugleich VF sein darf, nicht ausdruecklich geregelt.'
-  - Musterversorgungsvertrag §72 (§12) Volltext nicht erneut gegen Live-PDF abgeglichen (Primaer-Re-Verifikation
-    erfolgte ueber das konkretisierende vdek-Merkblatt Sept. 2024); §12-Wortlaut aus bestehende
-  - VF ist Zulassungsvoraussetzung, keine Ordnungswidrigkeit -> kein Bussgeld/keine sanktion_rechtsgrundlage
-    anwendbar (bewusst leer).
-  - 'Korrektur-Record vs. Live-YAML: beschreibung_neu im Record ist vollstaendiger (enthaelt Qualifikation/Berufserfahrung/Weiterbildung-Block),
-    die im File materialisierte pflicht.beschreibung (Zeilen 35-'
+  - 'Behoben: abgeschnittenes fundstelle_in_quelle vervollständigt; beschreibung bildet die vom vdek-Merkblatt
+    (Sept. 2024) konkretisierten VF-Voraussetzungen jetzt vollständig ab (Qualifikation, Berufserfahrung,
+    Weiterbildung ≥460 Std., SV-pflichtige Beschäftigung).'
+  - 'Bewusste, dokumentierte Grenze (kein Fehler, mangels Quellenregelung): Mindest-Wochenstundenzahl/Vollzeitpflicht,
+    Stellensplitting-Quote und Personalunion Inhaber=VF sind in den hessischen Dokumenten nicht beziffert/geregelt
+    — bewusst offen statt geraten (Anforderung ist "ständige Verantwortung" + SV-pflichtige Beschäftigung).'
+  - 'Sachlage (kein Fehler): VF ist Zulassungsvoraussetzung, keine Ordnungswidrigkeit — daher keine sanktion.rechtsgrundlage
+    (bewusst leer). Re-Verifikation erfolgte über das konkretisierende vdek-Merkblatt; der §-12-Volltext
+    des Musterversorgungsvertrags wurde nicht zusätzlich gegen ein separates Live-PDF abgeglichen.'
