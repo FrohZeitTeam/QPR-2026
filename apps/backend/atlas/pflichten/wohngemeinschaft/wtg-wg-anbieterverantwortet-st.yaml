@@ -1,0 +1,84 @@
+id: wtg-wg-anbieterverantwortet-st
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Sachsen-Anhalt)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Gesetz über Wohnformen und Teilhabe des Landes Sachsen-Anhalt (Wohn- und Teilhabegesetz – WTG
+    LSA)
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://pflege.sachsen-anhalt.de/wohnen-und-teilhabe/wohn-und-teilhabegesetz
+  abgerufen: '2026-06-06'
+  fassung: Ursprungsfassung vom 17.02.2011, in Kraft seit 26.02.2011 (GVBl. LSA 2011, S. 136); aktuelle
+    konsolidierte Fassung (Stan
+  fundstelle_in_quelle: GVBl. LSA 2011, S. 136; Anwendungsbereich § 2; anbieterverantwortete ambulant
+    betreute WGs § 16; betreute Wohngruppen Menschen mit Behinderungen § 17
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - ST
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Sachsen-Anhalt: ja (anbieterverantwortet/nicht selbstorganisiert) — Anbieterverantwortete ("nicht
+    selbstorganisierte") ambulant betreute Wohngemeinschaften (Pflege-, Demenz-, Behinderten-WGs) fallen
+    unter das WTG LSA, allerdings mit abgestuften, reduzierten Anforderungen gegenüber stationären Einrichtungen
+    (Qualitätsanforderungen § 16; betreute Wohngruppen für Menschen mit Behinderungen § 17). Abgrenzungskriterium
+    ist die strukturelle Abhängigkeit von einem Initiator/Anbieter. SELBSTORGANISIERTE WGs (durch Bewohner/Angehörige
+    organisiert, Pflegedienst frei wählbar / nur Gaststatus) sind NICHT erfasst. WGs, in denen nur allgemeine
+    Unterstützungsleistungen (kein Pflege-/Betreuungs-Angebot) erbracht werden und die frei wählbar sind,
+    sind ebenfalls nicht erfasst. Pflichten: Anzeigepflicht gegenüber der zuständigen Behörde (Heimaufsicht)
+    vor Aufnahme des Betriebs für anbieterverantwortete ambulant betreute WGs und betreute Wohngruppen
+    | Abgestufte Qualitätsanforderungen für anbieterverantwortete ambulant betreute WGs (§ 16) bzw. betreute
+    Wohngruppen für Menschen mit Behinderungen (§ 17) — reduziertes Anforderungsniveau gegenüber stationären
+    Einrichtungen | Überwachung/Prüfung (angemeldete und unangemeldete Prüfungen) durch die zuständige
+    Behörde (Heimaufsicht) für erfasste Wohnformen | Trennungsgebot: Trennung von Wohnraumüberlassung
+    und Pflege-/Betreuungsleistung; Bewohner '
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - '§-Nummern teils FALSCH (nicht nur näherungsweise): Überwachung/Prüfung durch Heimaufsicht steht in
+    §§19-20 (Abschnitt 5 ''Aufgaben der zuständigen Behörde'', §§19-30), NICHT in ''§§8-10'' wie im open_ques'
+  - 'Anzeigepflicht: für ''andere nicht selbstorganisierte Wohnformen'' (inkl. anbieterverantwortete ambulant
+    betreute WGs) ist §18 die korrekte Norm (bestätigt via Inhaltsverzeichnis fokus-sozialrecht); §12'
+  - 'Trennungsgebot: taucht im Paragraphen-Verzeichnis NICHT als eigenständige Norm ''§4'' auf (§4 gehört
+    zu den Begriffsbestimmungen §§3-6). Die Record-Vermutung ''§4'' ist unbestätigt; das Trennungsprinzip
+    e'
+  - 'Fassungs-Stand: Inkrafttreten ist korrekt (GVBl. LSA 2011, S. 136; in Kraft 26.02.2011); das Gesetz
+    wurde laut Wikipedia am 09.12.2010 beschlossen/verkündet. Aktueller Konsolidierungsstand/Novellierun'
+  - §2 ist korrekt als 'Anwendungsbereich, Begriffsbestimmungen' bestätigt — der Record nennt nur 'Anwendungsbereich
+    §2', der amtliche Titel umfasst zusätzlich Begriffsbestimmungen.
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Sachsen-Anhalt
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein — Der reguläre ambulante Pflegedienst (SGB
+  XI, Pflege in der eigenen Häuslichkeit / individuell beauftragte Versorgung) wird vom WTG LSA NICHT
+  erfasst. Das Gesetz zielt auf "Wohnformen", bei denen Wohnraumüberlassung und Pflege-/Betreuungsleistungen
+  strukturell verknüpft sind. Wohnen in der eig | OFFEN: Genaue § -Nummern für Anzeigepflicht, Prüfungen/Überwachung
+  und Trennungsgebot wurden aus dem Volltext nur näherungsweise (durch KI-Extraktion) entnom | OFFEN:
+  Aktueller Konsolidierungsstand / etwaige Novellierungen des WTG LSA seit 2011 bis 2026 (z.B. Anpassungen
+  zu außerklinischer Intensivpflege nach GKV-IP'

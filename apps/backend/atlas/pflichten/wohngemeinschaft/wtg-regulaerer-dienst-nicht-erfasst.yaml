@@ -1,0 +1,61 @@
+id: wtg-regulaerer-dienst-nicht-erfasst
+titel: Landesheimrecht (WTG) — regulärer ambulanter Pflegedienst grundsätzlich NICHT erfasst (mit 4 Länder-Ausnahmen)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- anwendungsbereich
+- bundesweit
+- 16-laender
+quelle:
+  gesetz: Landesheimrechte (WTPG/WTG/HGBP/WoTG u.a. der 16 Länder; Heimrecht ist seit Föderalismusreform 2006 Ländersache)
+  paragraph: jeweiliger Anwendungsbereich (Anknüpfung an die Wohnform, nicht an den Dienst)
+  link: https://www.gesetze-im-internet.de/sgb_11/__71.html
+  abgerufen: '2026-06-06'
+  fassung: 16-Länder-Erhebung Stand 2026-06-06 (MV WoTG i.K. 01.01.2026)
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: >-
+    Der REGULÄRE ambulante Pflegedienst (SGB-XI-Pflege in der eigenen Häuslichkeit, ohne Wohngemeinschaft) unterliegt in
+    12 von 16 Bundesländern NICHT dem Landesheimrecht/WTG — Anknüpfungspunkt des Heimrechts ist die Wohnform (Einrichtung
+    bzw. anbieterverantwortete WG), nicht der Dienst. Die Qualitätssicherung des regulären Dienstes läuft über die
+    MD-Qualitätsprüfung nach SGB XI (§§ 114/114a) und die verantwortliche Pflegefachkraft (§ 71 Abs. 1 SGB XI). VIER
+    Länder-Ausnahmen (additiv beachten): NW — Anzeigepflicht für ALLE ambulanten Dienste (§ 9 WTG NRW / PfAD.wtg); HH —
+    anlassbezogene/stichprobenhafte Aufsicht möglich; HE — Grundanforderungen § 9 Abs. 1/3 HGBP, anlassbezogene Prüfung;
+    SL — Strukturqualitätsprüfung der Heimaufsicht, anlassbezogen. Für ambulant betreute WGs/Intensivpflege-Wohnformen
+    gelten dagegen in ALLEN 16 Ländern eigene (anbieterverantwortete) Pflichten — siehe wtg-wg-anbieterverantwortet-<land>.
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+md_qpr_aspekt:
+  betrifft:
+  - qb5
+  pruefteil:
+  - '1b'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenprüfung (Anwendungsbereich, 16/16 konvergent)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche — bundesweite Nicht-Geltungs-Regel + 4 Länder-Overrides
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: >-
+  Geltungs-Matrix: regulärer Dienst NICHT erfasst in BW/BY/BE/BB/HB/MV/NI/RP/SN/ST/SH/TH (12); teilweise HH/NW (2);
+  eigener Geltungstatbestand HE/SL (2). Abgrenzung WG: anbieterverantwortet (erfasst) vs. selbstorganisiert (ausgenommen),
+  Größenschwelle meist max. 12 Bewohner (Sonderschwellen BW 9-12, SN/TH 24, RP 8 bei Behinderung).

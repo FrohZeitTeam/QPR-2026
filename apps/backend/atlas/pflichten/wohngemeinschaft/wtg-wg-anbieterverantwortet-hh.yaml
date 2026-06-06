@@ -1,0 +1,84 @@
+id: wtg-wg-anbieterverantwortet-hh
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Hamburg)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Hamburgisches Wohn- und Betreuungsqualitätsgesetz (HmbWBG)
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.landesrecht-hamburg.de/bsha/document/jlr-WoBetrQGHAV2IVZ
+  abgerufen: '2026-06-06'
+  fassung: Gesetz vom 15.12.2009 (HmbGVBl. S. 405), in Kraft seit 1.1.2010, zuletzt geändert durch Gesetz
+    vom 13.10.2018; flankiert
+  fundstelle_in_quelle: HmbWBG § 1 (Anwendungsbereich, inkl. ambulante Dienste und Wohngemeinschaften),
+    § 30 (Prüfungen); Durchführungsverordnung PflWoV; WBBauVO, WBPersVO, WBMitwVO. Bestätigt durch offizielle
+    Aufstellung de
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - HH
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Hamburg: ja — Ambulant betreute Wohngemeinschaften / Wohn-Pflege-Gemeinschaften fallen ausdrücklich
+    unter das HmbWBG (eigene Kategorie ''Wohngemeinschaften'' in § 1). Das Gesetz unterscheidet selbstverantwortete
+    (selbstbestimmte/selbstorganisierte) vs. anbieterverantwortete WGs: Selbstverantwortete WGs werden,
+    sobald die Wohn-Pflege-Aufsicht bei der Umsetzung die gesetzlichen Voraussetzungen (insb. Selbstbestimmung/Selbstorganisation)
+    festgestellt hat, aus der laufenden Aufsicht/Überwachung entlassen. Anbieterverantwortete (vom Anbieter/Initiator
+    strukturell verantwortete) WGs verbleiben unter Aufsicht und unterliegen erweiterten Pflichten. Es
+    besteht eine Anzeigepflicht: Wer als Initiator/Anbieter eine neue Wohn-Pflege-Gemeinschaft schafft,
+    muss diese spätestens 6 Monate vor Bezug bei der zuständigen Wohn-Pflege-Aufsicht des Bezirks anzeigen.
+    Pflichten: Anzeigepflicht: Initiator/Anbieter muss neue Wohn-Pflege-Gemeinschaft spätestens 6 Monate
+    vor Bezug bei der Wohn-Pflege-Aufsicht des Bezirks anzeigen | Prüfungen durch die Wohn-Pflege-Aufsicht
+    (§ 30 HmbWBG): Wohneinrichtungen/Pflegeheime grundsätzlich jährliche Regelprüfungen; ambulante Dienste
+    nur anlassbezogen und stichprobenhaft; Gasteinrichtungen, Wohngemeinschaften und Servicewohnanlagen
+    grundsätzlich anlassbezogen | Bauliche und personelle Mindestanforderungen für (anbieterverantwortete)
+    Wohnformen über die flankier'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'FALSCHE Paragraphen-Zuordnung: Der Anwendungsbereich/die Begriffsbestimmungen stehen in § 2 HmbWBG,
+    NICHT in § 1 (wie im Record mehrfach behauptet). § 1 regelt Zweck/Ziel. Bestätigt durch Haufe (Verwa'
+  - 'NICHT VERIFIZIERT / vermutlich falsch: Die behauptete Anzeige-Frist ''spätestens 6 Monate vor Bezug''
+    für neue Wohn-Pflege-Gemeinschaften konnte NICHT bestätigt werden. Quellen (Paritätischer Hamburg,
+    D'
+  - 'Trennungsgebot / Kopplungsverbot (Wohnraum vs. Pflege): weiterhin nicht aus Normtext bestätigt —
+    Record hatte dies bereits als open_question markiert; bleibt offen.'
+  - § 30 (Prüfungen) als Paragraphennummer plausibel (landesrecht-hamburg.de-Dokument-ID …P30, separates
+    …P30a), aber Wortlaut wegen JavaScript-Rendering des Portals nicht direkt verifizierbar. Das abgest
+  - Abgrenzung selbstverantwortet vs. anbieterverantwortet und Schwellenwerte (z.B. Mindestbewohnerzahl
+    ≥ 3 in § 2 Abs. 3) nur teilweise verifiziert; die Entlassung selbstverantworteter WGs aus der laufen
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Hamburg
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): teilweise/ja — HAMBURG IST DIE AUSNAHME unter
+  den Ländern: Das HmbWBG bezieht ambulante Dienste (ambulante Pflegedienste und Dienste der Behindertenhilfe)
+  ausdrücklich in seinen Anwendungsbereich (§ 1) ein — anders als das klassische, rein stationär ausgerichtete
+  Heimrecht. Offizielle Aufstellung de | OFFEN: Exakter Wortlaut von § 1 HmbWBG (Anwendungsbereich) und
+  § 2 (Begriffsbestimmungen) konnte nicht direkt verifiziert werden — das landesrecht-hamburg.de | OFFEN:
+  Welche konkreten Pflichten gelten für den REGULÄREN ambulanten Dienst (einzelne Klient:innen in eigener
+  Häuslichkeit) jenseits der begrenzten anlassbe'

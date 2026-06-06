@@ -1,0 +1,85 @@
+id: wtg-wg-anbieterverantwortet-mv
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Mecklenburg-Vorpommern)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: 'Wohnformen- und Teilhabegesetz Mecklenburg-Vorpommern (WoTG M-V) — vollständig: "Gesetz zur
+    Förderung der Qualität in pflegerischen und Betreuungswohnformen für Pflegebedürftige und Menschen
+    mit Behinderung sowie zur Stärkung ihrer Teilhabe (Wohnformen- und Teilhabegesetz – WoTG M-V)", in
+    Kraft seit 01.01.2026. Vorgängergesetz: Einrichtungenqualitätsgesetz (EQG M-V).'
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.regierung-mv.de/Landesregierung/sm/Soziales/Pflege/Einrichtungenqualitaetsgesetz/
+    ; https://www.landesrecht-mv.de/bsmv/document/jlr-WohnteilhGMVpP3 ; https://www.paritaet-mv.de/fachinformationen/details/wotg-in-kraft-getreten
+  abgerufen: '2026-06-06'
+  fassung: In Kraft seit 01.01.2026 (Neufassung; ersetzt EQG M-V). Geprüfter Stand abgerufen 06.06.2026.
+  fundstelle_in_quelle: WoTG M-V, insb. § 3 (Anwendungsbereich, inkl. § 3 Abs. 5 zu anbieterverantworteten
+    ambulant betreuten Wohnformen) und § 25 Abs. 1 (Anzeigepflicht/Übergang). Landtag Drs. 8/5696 (27.11.2025);
+    Vorgänger
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - MV
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Mecklenburg-Vorpommern: JA — teilweise/erfasst, sofern ANBIETERVERANTWORTET. Das neue WoTG M-V
+    erweitert den Anwendungsbereich ausdrücklich auf anbieterverantwortete ambulant betreute Wohnformen,
+    namentlich: (anbieterverantwortete) (Intensiv-)Pflege-Wohngemeinschaften, Wohnformen mit Assistenzleistungen
+    nach Teil 2 SGB IX, und anbieterverantwortetes alternatives Wohnen — jeweils bei struktureller Verknüpfung
+    von überlassenem Wohnraum und Pflege-/Betreuungsleistungen (sog. Anbieterverantwortung). Selbstbestimmte/selbstorganisierte
+    (nicht anbieterverantwortete) WGs bleiben grundsätzlich frei bzw. unterliegen nur reduzierten Regelungen
+    (unter EQG galten für ambulant betreute WGs nur §13 Abs.2 und §16). Abgrenzungskriterien: i.d.R. max.
+    ~12 Personen, getrennte Miet- und Pflegeverträge, freie Wahl des Dienstes, Gaststatus des Dienstes
+    ohne eigene Büroräume, bauliche/organisatorische/wirtschaftliche Unabhängigkeit — fehlt diese Unabhängigkeit
+    (Anbieterverantwortung), greift das WoTG. Pflichten: Anzeigepflicht: Anbieterverantwortete ambulant
+    betreute Wohnformen (Intensiv-/Pflege-WGs, Wohnformen mit Assistenzleistungen Teil 2 SGB IX, alternatives
+    Wohnen) müssen gegenüber der zuständigen Behörde angezeigt werden (§ 25 Abs. 1 i.V.m. § 3 Abs. 5 WoTG
+    M-V) | Übergangs-Anzeigefrist: Beim Inkrafttreten (01.01.2026) bereits betriebene anbieterverantwortete
+    Wohnformen waren bis 31.03.20'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - § 3 WoTG M-V Volltext nicht aus amtlicher Quelle (landesrecht-mv.de) verifizierbar — die URL https://www.landesrecht-mv.de/bsmv/document/jlr-WohnteilhGMVpP3
+    liefert beim Abruf nur die Seitenüberschrif
+  - 'Anzeige-/Meldefrist: Record nennt ''31.03.2026''. Bestätigt wird über Paritätischer-Quelle nur eine
+    ''Meldepflicht im ersten Quartal des neuen Jahres'' für bestehende anbieterverantwortete Wohnformen
+    — da'
+  - 'Bauliche/personelle Mindestanforderungen: Record sagt korrekt, dass diese per noch zu erlassender
+    Verordnung geregelt werden (''künftige Verordnung zu baulichen Standards Anwendung''). Stand 06.06.2026 '
+  - 'Detail-Behauptung, dass unter dem Vorgänger-EQG für ambulant betreute WGs nur §13 Abs.2 und §16 galten,
+    sowie die analoge Teil-Anwendung einzelner Paragraphen unter dem WoTG, konnte nicht im Volltext '
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Mecklenburg-Vorpommern
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): NEIN. Das WoTG M-V (wie schon das EQG M-V) erfasst
+  NICHT den regulären ambulanten Pflegedienst, der Pflege in der eigenen Häuslichkeit erbringt. Der Anwendungsbereich
+  (§ 3 WoTG M-V) zielt auf Einrichtungen/Wohnformen mit Strukturverantwortung (vollstationäre Pflegeeinrichtungen,
+  Hospize, Räumlichkei | OFFEN: Genauer Wortlaut von § 3 WoTG M-V (Anwendungsbereich) und § 25 (Anzeige/Übergang)
+  konnte nicht direkt aus dem amtlichen Volltext (landesrecht-mv.de) v | OFFEN: Konkrete bauliche und
+  personelle Mindestanforderungen für anbieterverantwortete WGs stehen unter Vorbehalt noch zu erlassender
+  Durchführungsverordnung'

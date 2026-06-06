@@ -1,0 +1,68 @@
+# Quellen-Watchlist für die Aktualitäts-Engine (Detect-Stufe).
+# scripts/detect_changes.py --monitor hasht jede url, vergleicht gegen scope/.watchlist-state.json
+# und mappt geänderte Quellen über gesetz_keywords auf betroffene Pflichten (Reverse-Index aus
+# pflichten/_index.yaml: quellen_index). gesetz_keywords matchen gegen quelle.gesetz der Pflichten.
+#
+# typ: rss = strukturierter Feed (hohe Konfidenz, täglich); scrape = HTML/PDF-Hash (mittel, wöchentlich).
+version: "0.1.0"
+quellen:
+  - id: bgbl-verkuendung
+    name: Bundesgesetzblatt (Verkündungsplattform recht.bund.de)
+    typ: scrape
+    url: https://www.recht.bund.de/de/bgbl/aktuell
+    gesetz_keywords: [SGB, BGB, IfSG, ArbSchG, BtMG, BtMVV, MPDG, HinSchG, BFSG, PflBG, EFZG]
+    hinweis: Verkündung aller Bundesgesetze/Verordnungen — Wurzel jeder Rechtsänderung.
+  - id: gii-aktualitaetendienst
+    name: gesetze-im-internet.de Aktualitätendienst
+    typ: rss
+    url: https://www.gesetze-im-internet.de/aktuell.html
+    gesetz_keywords: [SGB, BGB, IfSG, ArbSchG, GefStoffV, BioStoffV, ArbMedVV, MuSchG, BtMVV, MPBetreibV, HinSchG]
+    hinweis: Änderungen an Bundesrecht-Volltexten.
+  - id: gba-aki-richtlinie
+    name: G-BA AKI-Richtlinie (außerklinische Intensivpflege)
+    typ: scrape
+    url: https://www.g-ba.de/richtlinien/123/
+    gesetz_keywords: [AKI-RL, "Richtlinie über die Verordnung von außerklinischer Intensivpflege", "37c SGB V"]
+    hinweis: Hochvolatil — AKI-RL ändert sich regelmäßig.
+  - id: gs-qsa-mug
+    name: gs-qsa-pflege.de — Maßstäbe und Grundsätze (MuG)
+    typ: scrape
+    url: https://gs-qsa-pflege.de/
+    gesetz_keywords: [MuG, "Maßstäbe und Grundsätze", "113 SGB XI"]
+    hinweis: MuG ambulant Neufassung 28.04.2025 i.K. 01.07.2026 — Kern der QM-Prüfung.
+  - id: md-bund-qpr
+    name: MD Bund — Qualitätsprüfungs-Richtlinien (QPR)
+    typ: scrape
+    url: https://md-bund.de/themen/qualitaetspruefung/
+    gesetz_keywords: [QPR, "QPR-Richtlinie", "Qualitätsprüfungs-Richtlinie", "114a"]
+    hinweis: QPR Teil 1a/1b/2 — Revisionen (z.B. 20260120).
+  - id: rki-krinko
+    name: RKI / KRINKO — Hygiene-Empfehlungen
+    typ: scrape
+    url: https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionsschutz/KRINKO/krinko_node.html
+    gesetz_keywords: [KRINKO, RKI, Händehygiene, Infektionsprävention]
+    hinweis: Anerkannter Stand der Wissenschaft (Hygiene QB5).
+  - id: baua-trba
+    name: BAuA — TRBA (Technische Regeln Biologische Arbeitsstoffe)
+    typ: scrape
+    url: https://www.baua.de/DE/Angebote/Regelwerk/TRBA/TRBA.html
+    gesetz_keywords: [TRBA 250, TRBA 252, BioStoffV]
+    hinweis: TRBA 250 Neufassung 11/2025 (TRBA 252 ausgegliedert).
+  - id: dguv-publikationen
+    name: DGUV Publikationen (Vorschriften/Regeln/Informationen)
+    typ: scrape
+    url: https://publikationen.dguv.de/
+    gesetz_keywords: [DGUV, "DGUV Vorschrift", "DGUV Information", ASR]
+    hinweis: UVV/DGUV-Vorschriften + Informationen (Arbeitsschutz).
+  - id: dsk-bfdi
+    name: Datenschutzkonferenz (DSK) / BfDI
+    typ: scrape
+    url: https://www.datenschutzkonferenz-online.de/
+    gesetz_keywords: [DSGVO, BDSG, Datenschutz]
+    hinweis: Auslegung DSGVO/BDSG (Datenschutz-Domäne).
+  - id: dnqp
+    name: DNQP — Expertenstandards
+    typ: scrape
+    url: https://www.dnqp.de/expertenstandards-und-auditinstrumente/
+    gesetz_keywords: [DNQP, Expertenstandard]
+    hinweis: Expertenstandards (Empfehlung; §113a aufgehoben — nur mittelbar verbindlich).

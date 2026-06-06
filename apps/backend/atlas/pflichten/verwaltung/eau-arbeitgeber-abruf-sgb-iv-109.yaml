@@ -1,0 +1,68 @@
+id: eau-arbeitgeber-abruf-sgb-iv-109
+titel: eAU-Abruf des Arbeitgebers bei der Krankenkasse (elektronische Arbeitsunfähigkeitsbescheinigung)
+kategorie: verwaltung
+tags:
+- lueckenschluss-2026-06
+quelle:
+  gesetz: SGB IV (i.V.m. EFZG, SGB V)
+  paragraph: § 109 SGB IV (i.V.m. § 5 Abs. 1a EFZG, § 295 Abs. 1 SGB V)
+  link: https://www.gesetze-im-internet.de/sgb_4/__109.html
+  abgerufen: '2026-06-06'
+  fassung: SGB IV § 109 i.d.F. ab 01.01.2023 (eAU-Abrufverfahren); § 5 Abs. 1a EFZG
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Seit dem 01.01.2023 entfällt für gesetzlich krankenversicherte Beschäftigte die Pflicht,
+    eine ärztliche Arbeitsunfähigkeitsbescheinigung in Papierform beim Arbeitgeber vorzulegen (§ 5 Abs.
+    1a EFZG). Der/die Beschäftigte muss die AU weiterhin ärztlich feststellen lassen und dem Arbeitgeber
+    das Bestehen und die voraussichtliche Dauer melden (Anzeigepflicht). Den Nachweis (Beginn/Ende der
+    AU, Tag der ärztlichen Feststellung, Erst-/Folgemeldung, Unfall-Kennzeichnung) ruft der ambulante
+    Pflegedienst als Arbeitgeber selbst elektronisch bei der zuständigen Krankenkasse ab – über ein nach
+    § 95b SGB IV systemgeprüftes Entgeltabrechnungsprogramm (z. B. Lohnsoftware) oder eine maschinelle
+    Ausfüllhilfe (SV-Meldeportal). Die Krankenkasse erstellt die Meldung nach Eingang der Arztdaten gem.
+    § 295 SGB V zum Abruf bereit. Der Pflegedienst muss daher ein geeignetes, zertifiziertes Verfahren
+    vorhalten und den Abruf organisatorisch sicherstellen; ein manueller Papier-Workflow genügt nicht
+    mehr. Ausnahmen: privat krankenversicherte Beschäftigte, geringfügig Beschäftigte in Privathaushalten
+    sowie AU-Feststellungen durch Nicht-Vertragsärzte/im Ausland – hier bleibt es bei der Papierbescheinigung.'
+  verantwortlich:
+  - inhaber
+  frequenz: anlassbezogen
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: Lücken-Recherche-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - anwendbarkeit
+  - paragraph
+  - sanktion
+  befunde:
+  - 'Norm-Disambiguierung korrekt: Die einschlägige Abruf-Rechtsgrundlage ist § 109 SGB IV (''Meldung
+    der Arbeitsunfähigkeitszeiten an den Arbeitgeber''), NICHT § 109 SGB V (Krankenhaus-Versorgungsverträge).'
+  - '§ 109 SGB IV verifiziert: Krankenkasse stellt Meldung zum Abruf bereit (Name, Beginn/Ende der AU
+    u.a.); Arbeitgeber ruft über ein nach § 95b systemgeprüftes Programm oder eine Ausfüllhilfe ab, Beauftr'
+  - '§ 5 Abs. 1a EFZG verifiziert: Vorlagepflicht der AU in Papierform entfällt für gesetzlich Versicherte
+    seit 01.01.2023; Anzeigepflicht (Bestehen + voraussichtliche Dauer) und ärztliche Feststellung ble'
+  - 'Anwendbarkeit ambulant bestätigt: Die eAU-Arbeitgeberpflichten knüpfen am Arbeitgeber-Status an (kein
+    leistungs-/branchenspezifischer Anwendungsbereich). Ein ambulanter Pflegedienst mit gesetzlich ver'
+  - 'Sanktion korrekt zurückhaltend: Dossier behauptet keinen OWi-Tatbestand (sanktion_owi=false, geldbusse_bis_eur=-1).
+    § 109 SGB IV enthält keine eigene Bußgeldnorm; somit nichts zu widerlegen. Die in op'
+historie:
+- datum: '2026-06-06'
+  aenderung: 'neu erschlossen (Lücken-Schließung): Elektronische Arbeitsunfähigkeitsbescheinigung (eAU)
+    – Arbeitgeberpflichten'
+  bearbeiter: atlas-gaps-research-workflow
+sanktion:
+  ordnungswidrigkeit: false
+recherche_notiz: 'OFFEN: Norm-Hinweis der Aufgabe (''SGB V §109'') ist unpräzise: Die einschlägige Abruf-Rechtsgrundlage
+  ist § 109 SGB IV, nicht § 109 SGB V (= Krankenhaus-Verso | § 109 SGB IV enthält keine eigene Bußgeldvorschrift;
+  ein direkter OWi-Tatbestand für unterlassenen/fehlerhaften eAU-Abruf wurde im Volltext nicht gefu |
+  Exakter Volltext der einzelnen Absätze von § 109 SGB IV und § 5 Abs. 1a EFZG wurde nur zusammengefasst,
+  nicht wörtlich vollständig verifiziert.'

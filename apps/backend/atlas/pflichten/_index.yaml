@@ -1,9 +1,9 @@
 _meta:
   generiert_von: scripts/build_index.py
-  anzahl: 316
+  anzahl: 338
   hinweis: 'AUTO-GENERIERT — nicht von Hand bearbeiten. Quelle: pflichten/**/*.yaml'
 statistik:
-  anzahl_gesamt: 316
+  anzahl_gesamt: 338
   pro_kategorie:
     arbeitsschutz: 41
     arzneimittel: 10
@@ -17,17 +17,17 @@ statistik:
     patientenrechte: 19
     personalqualifikation: 54
     qualitaetsmanagement: 35
-    verwaltung: 27
-    wohngemeinschaft: 1
+    verwaltung: 32
+    wohngemeinschaft: 18
   pro_atlas_reife:
     entwurf: 7
-    review: 300
-    ueberarbeitung: 9
+    review: 321
+    ueberarbeitung: 10
   freigegeben: 0
   in_produkt: 0
   mit_vorlage: 1
-  mit_md_qpr_verknuepfung: 107
-  anzahl_quellen: 220
+  mit_md_qpr_verknuepfung: 108
+  anzahl_quellen: 241
 quellen_index:
   ? 'ABVP — Arbeitgeber- und BerufsVerband Privater Pflege e.V., QM-Handbuch-Muster (Mitgliederbereich); Bezugsnorm: Sozialgesetzbuch
     Elftes Buch (SGB XI)'
@@ -145,6 +145,12 @@ quellen_index:
       abgerufen: '2026-06-03'
       fassung: § 132l SGB V i.d.F. fortlaufend (eingeführt durch IPReG/GKV-IPReG 2020, Rahmenempfehlung in Kraft 01.07.2023);
         G-BA AKI-
+  Barrierefreiheitsstärkungsgesetz (BFSG):
+  - id: bfsg-barrierefreiheit-digitale-dienste
+    paragraph: § 1 Abs. 3 i.V.m. § 2 (Begriff "Dienstleistungen des elektronischen Geschäftsverkehrs"), §§ 14 ff. (Pflichten
+      Dienstleistungserbringer), § 37 (Bußgeld)
+    abgerufen: '2026-06-06'
+    fassung: BFSG vom 16.07.2021 (BGBl. I S. 2970), in der ab 28.06.2025 geltenden Fassung
   ? Begutachtungs-Richtlinien (BRi) zur Feststellung der Pflegebedürftigkeit, Bereich/Modul 3 'Verhaltensweisen und psychische
     Problemlagen' — gesetzliche Wurzel § 14 Abs. 2 Nr. 3 SGB XI
   : - id: mdqpr-sgb-xi-14-definitionsgrundlage-der-relevanten-verhaltensweis
@@ -224,6 +230,20 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: BioStoffV vom 15.07.2013 (BGBl. I S. 2514), zuletzt geändert durch Art. 2 der Verordnung vom 11.05.2026 (BGBl.
       2026 I Nr
+  ? Brandenburgisches Pflege- und Betreuungswohngesetz (BbgPBWoG) – Gesetz über das Wohnen mit Pflege und Betreuung des Landes
+    Brandenburg
+  : - id: wtg-wg-anbieterverantwortet-bb
+      paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+      abgerufen: '2026-06-06'
+      fassung: 'Gesetz vom 08.07.2009 (in Kraft 01.01.2010), zuletzt geändert durch Artikel 21 des Gesetzes vom 05.03.2024
+        (GVBl. I/24, '
+  ? Bremisches Wohn- und Betreuungsgesetz (BremWoBeG) — Gesetz zur Sicherstellung der Rechte von Menschen mit Unterstützungs-,
+    Pflege- und Betreuungsbedarf in unterstützenden Wohnformen
+  : - id: wtg-wg-anbieterverantwortet-hb
+      paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+      abgerufen: '2026-06-06'
+      fassung: 'Neufassung vom 13. Dezember 2022, in Kraft seit 01.01.2023 (Vorläuferfassung 05.10.2010, novelliert 2017).
+        Flankierende '
   Bundesdatenschutzgesetz (BDSG):
   - id: bdsg-bestellung-dsb-§38
     paragraph: § 38
@@ -557,6 +577,26 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: GefStoffV i.d.F. der Novelle vom 2.12.2024 (BGBl. 2024 I Nr. 384); konsolidierte Fassung gesetze-im-internet.de
       (gefstof
+  Gesetz für unterstützende Wohnformen, Teilhabe und Pflege (Wohn-, Teilhabe- und Pflegegesetz – WTPG) vom 20. Mai 2014:
+  - id: wtg-wg-anbieterverantwortet-bw
+    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    abgerufen: '2026-06-06'
+    fassung: WTPG vom 20.05.2014, gültig ab 31.05.2014 (mit späteren Änderungen; Geltungsstand des konsolidierten Landesrechts
+      BW)
+  ? Gesetz zur Regelung der Pflege-, Betreuungs- und Wohnqualität im Alter und bei Behinderung (Pflege- und Wohnqualitätsgesetz
+    – PfleWoqG), vom 8. Juli 2008, flankiert durch die Ausführungsverordnung (AVPfleWoqG)
+  : - id: wtg-wg-anbieterverantwortet-by
+      paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+      abgerufen: '2026-06-06'
+      fassung: PfleWoqG i.d.F. der Änderung vom 24.07.2023 (GVBl. S. 431); AVPfleWoqG zuletzt geändert durch VO vom 03.12.2024
+        (GVBl. S
+  ? Gesetz zur Stärkung von Selbstbestimmung und Schutz von Menschen mit Pflegebedarf oder Behinderung (Selbstbestimmungsstärkungsgesetz
+    - SbStG); Pflegegesetzbuch Schleswig-Holstein - Zweites Buch
+  : - id: wtg-wg-anbieterverantwortet-sh
+      paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+      abgerufen: '2026-06-06'
+      fassung: 'Vom 17. Juli 2009, gültig ab 01.08.2009; in der zum Abrufdatum geltenden Fassung. (Hinweis: aktuelle konsolidierte
+        Fassu'
   ? Gesetz über Betriebsärzte, Sicherheitsingenieure und andere Fachkräfte für Arbeitssicherheit (ASiG) i.V.m. DGUV Vorschrift
     2 (BGW)
   : - id: dguv-v2-betriebsaerztliche-betreuung
@@ -564,12 +604,30 @@ quellen_index:
       abgerufen: '2026-06-03'
       fassung: 'ASiG i.d.F. gültig 2026; DGUV V2: Neufassung tritt für BGW-Betriebe am 1.6.2026 in Kraft (Übergangsfrist bis
         31.5.2027) '
+  Gesetz über Wohnformen und Teilhabe des Landes Sachsen-Anhalt (Wohn- und Teilhabegesetz – WTG LSA):
+  - id: wtg-wg-anbieterverantwortet-st
+    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    abgerufen: '2026-06-06'
+    fassung: Ursprungsfassung vom 17.02.2011, in Kraft seit 26.02.2011 (GVBl. LSA 2011, S. 136); aktuelle konsolidierte Fassung
+      (Stan
+  HGBP — Hessisches Gesetz über Betreuungs- und Pflegeleistungen (vom 7. März 2012):
+  - id: wtg-wg-anbieterverantwortet-he
+    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    abgerufen: '2026-06-06'
+    fassung: 'Gesamtausgabe gültig 23.12.2025 bis 31.12.2026; letzte berücksichtigte Änderung: zuletzt geändert durch Artikel
+      3 des Ge'
   ? HKP-RL, Anlage — Verzeichnis verordnungsfähiger Leistungen (nach § 92 Abs. 1 Satz 2 Nr. 6 u. Abs. 7 SGB V), Nr. 27a (psychiatrische
     häusliche Krankenpflege)
   : - id: mdqpr-sgb-v-zusammenarbeit-kontaktaufnahme-mit-weiteren-an-der-ver
       paragraph: Nr. 27a des Leistungsverzeichnisses (Leistungsbeschreibung + Bemerkungsspalte)
       abgerufen: '2026-06-02'
       fassung: konsolidierte Fassung, zuletzt geändert 16.10.2025, in Kraft getreten 12.12.2025
+  Hamburgisches Wohn- und Betreuungsqualitätsgesetz (HmbWBG):
+  - id: wtg-wg-anbieterverantwortet-hh
+    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    abgerufen: '2026-06-06'
+    fassung: Gesetz vom 15.12.2009 (HmbGVBl. S. 405), in Kraft seit 1.1.2010, zuletzt geändert durch Gesetz vom 13.10.2018;
+      flankiert
   ? Heilberufsgesetz Rheinland-Pfalz (HeilBG RLP) i.V.m. Hauptsatzung und Fortbildungsordnung der Landespflegekammer Rheinland-Pfalz
   : - id: pflegekammer-mitgliedschaft-fortbildung-rlp
       paragraph: HeilBG RLP (Pflegeberufe-Abschnitt) + Hauptsatzung LPflK RLP + Fortbildungsordnung LPflK RLP — exakte §§
@@ -585,6 +643,12 @@ quellen_index:
       paragraph: § 75 SGB XI (Landesrahmenvertrag)
       abgerufen: '2026-06-06'
       fassung: 'Versorgungsvertrag §72 SGB XI: Fassung gültig ab 01.09.2022. Zulassungs-Merkblatt: Stand September 2024.'
+  Hinweisgeberschutzgesetz (HinSchG):
+  - id: hinschg-interne-meldestelle
+    paragraph: '§ 12 Abs. 1, § 13 HinSchG (Sanktion: § 40 Abs. 2 Nr. 2 i.V.m. Abs. 6)'
+    abgerufen: '2026-06-06'
+    fassung: HinSchG vom 31.05.2023 (BGBl. I Nr. 140), in Kraft seit 02.07.2023; Schwellenwert 50 Beschäftigte verpflichtend
+      seit 17.
   Häusliche Krankenpflege-Richtlinie (HKP-RL) des G-BA:
   - id: mdqpr-haeusliche-krankenpflege-5a-persoenlicher-arzt-patienten-kon
     paragraph: § 5a Abs. 3 und Abs. 4 (i. V. m. § 7 Abs. 4a)
@@ -730,12 +794,23 @@ quellen_index:
       abgerufen: '2026-06-03'
       fassung: WTPG BW i.d.F. gültig ab 29.07.2023 (Ausfertigung 20.05.2014); PfleWoqG BY i.d.F. der Novelle 2023 (GVBl. 2023
         S. 431; A
+  Landesgesetz über Wohnformen und Teilhabe (LWTG) Rheinland-Pfalz:
+  - id: wtg-wg-anbieterverantwortet-rp
+    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    abgerufen: '2026-06-06'
+    fassung: LWTG i.d.F. seit 1.3.2016 (Landesgesetz zur Weiterentwicklung der Wohnformen und Stärkung der Teilhabe); ursprünglich
+      in
   Landesheimgesetze der Bundesländer (z.B. WTG NRW, HmbWBG, BayPfleWoqG, WTPG BW); flankierend § 38a SGB XI und WBVG:
   - id: pflege-wg-landesheimrecht-wtg
     paragraph: je Bundesland unterschiedlich — siehe recherche_notiz; in YAML bewusst leer, weil nicht wortlautlich verifiziert
     abgerufen: '2026-06-03'
     fassung: 'BIVA-Übersicht „Heimgesetze der Bundesländer" (laufend aktualisierte Sekundärquelle als Einstieg); Primärnormen
       je Land '
+  Landesheimrechte (WTPG/WTG/HGBP/WoTG u.a. der 16 Länder; Heimrecht ist seit Föderalismusreform 2006 Ländersache):
+  - id: wtg-regulaerer-dienst-nicht-erfasst
+    paragraph: jeweiliger Anwendungsbereich (Anknüpfung an die Wohnform, nicht an den Dienst)
+    abgerufen: '2026-06-06'
+    fassung: 16-Länder-Erhebung Stand 2026-06-06 (MV WoTG i.K. 01.01.2026)
   Landesrahmenvertrag nach §75 Abs.1 SGB XI (ambulant), gestützt auf §75 Abs.2 Nr.3 SGB XI:
   - id: mdqpr-1b-rahmenvertrag-75-75-sozialversicherungspflichtiges-in-der-re
     paragraph: §75 Abs.1 (Rahmenverträge der Landesverbände der Pflegekassen) u. Abs.2 Nr.3 (Maßstäbe/Grundsätze personelle
@@ -946,6 +1021,12 @@ quellen_index:
       und ausdruckbar; Empfangsbestätigung anzufordern); Satz 7 Katalog der 15 wesentlichen Vertragsbedingungen; Satz 8 reine
       elektronische Form (§ 126a BGB / qualifizierte Signatur) ausgeschlossen; Satz 9 Fristen-Staffelung (1. Arbeitstag /
       7. Kalendertag / 1 Monat). Umsetzung EU-RL 2019/1152.'
+  Niedersächsisches Gesetz über unterstützende Wohnformen (NuWG) vom 29.06.2011, zuletzt geändert:
+  - id: wtg-wg-anbieterverantwortet-ni
+    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    abgerufen: '2026-06-06'
+    fassung: 'NuWG i.d.F. der Bekanntmachung vom 29.06.2011 (Nds. GVBl.), mit Folgeänderungen; aktuelle konsolidierte Fassung
+      (Reform '
   ? Pflegearbeitsbedingungenverordnung (PflegeArbbV — jeweils aktuelle Fassung, derzeit 5. PflegeArbbV) iVm Arbeitnehmer-Entsendegesetz
     (AEntG)
   : - id: pflegemindestlohn-pflegekommission
@@ -1260,7 +1341,16 @@ quellen_index:
       abgerufen: '2026-06-02'
       fassung: 'Aktuelle BRi: ''Richtlinien des Medizinischen Dienstes Bund zur Feststellung der Pflegebedürftigkeit nach
         dem SGB XI vom '
+  SGB IV (i.V.m. EFZG, SGB V):
+  - id: eau-arbeitgeber-abruf-sgb-iv-109
+    paragraph: § 109 SGB IV (i.V.m. § 5 Abs. 1a EFZG, § 295 Abs. 1 SGB V)
+    abgerufen: '2026-06-06'
+    fassung: SGB IV § 109 i.d.F. ab 01.01.2023 (eAU-Abrufverfahren); § 5 Abs. 1a EFZG
   SGB V:
+  - id: epa-ti-anbindung-zugriff-ambulante-pflege
+    paragraph: § 312 Abs. 2/3, § 341 Abs. 8, § 352 SGB V (i.V.m. § 72 SGB XI)
+    abgerufen: '2026-06-06'
+    fassung: SGB V i.d.F. nach DigiG (BGBl. 2024 I Nr. 101) / GDNG; Anbindungsfrist 01.07.2025
   - id: mdqpr-sgb-v-132a-132a-abs-4-sgb-v-versorgungsvertraege-ueber-haeus
     paragraph: '§ 132a Abs. 4 Satz 1 (Vertragsschluss) i.V.m. Satz 6 (nur zuverlässige Leistungserbringer); Sanktionskette:
       § 132a Abs. 4 Satz 17 (Teilnahmepflicht § 275b) und Satz 18 (Maßnahmen-/Bescheid-Entscheidung) i.V.m. § 275b SGB V'
@@ -1306,6 +1396,11 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: SGB V in der zum 1.7.2026 geltenden Fassung. Konkrete Qualifikationsanforderungen ergeben sich aus den jeweils
       geltenden
+  SGB V (i.V.m. SGB XI):
+  - id: ti-anbindung-ambulanter-pflegedienst
+    paragraph: § 341 Abs. 8 SGB V (Anbindungspflicht, Frist 1.7.2025) i.V.m. § 306 SGB V (TI/ePA); § 106b SGB XI (Finanzierung/TI-Pauschale)
+    abgerufen: '2026-06-06'
+    fassung: 'SGB V § 341 i.d.F. ab Inkrafttreten Digital-Gesetz (DigiG, 2024); Frist Abs. 8: 1.7.2025'
   ? SGB V (§ 132a Rahmenempfehlungen häusliche Krankenpflege; § 37c Außerklinische Intensivpflege) i. V. m. G-BA-Richtlinie
     außerklinische Intensivpflege (AKI-RL) und Landesrahmenverträgen nach § 132a SGB V
   : - id: kinderkrankenpflege-fachweiterbildung-paediatrie
@@ -1482,6 +1577,14 @@ quellen_index:
     abgerufen: '2026-06-06'
     fassung: § 75 Abs. 2 SGB XII i.d.F. seit BTHG/Bundesteilhabegesetz (Führungszeugnis-Regelung in Kraft seit 1.1.2017);
       Live-Stand 2026-06-06 abgerufen
+  ? Saarländisches Gesetz zur Sicherung der Wohn-, Betreuungs- und Pflegequalität volljähriger Menschen mit Pflege- und Unterstützungsbedarf
+    und volljähriger Menschen mit Behinderung (Saarländisches Wohn-, Betreuungs- und Pflegequalitätsgesetz) — Kurzform weiterhin
+    oft "Landesheimgesetz Saarland (HeimG SL / LHeimGS)". Aktuelle Fassung in Kraft seit 5.5.2017 (Änderungsgesetz Nr. 1921
+    vom 15.3.2017).
+  : - id: wtg-wg-anbieterverantwortet-sl
+      paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+      abgerufen: '2026-06-06'
+      fassung: Aktuelle Fassung in Kraft seit 5.5.2017; geändert durch Gesetz Nr. 1921 vom 15.3.2017 (Titel- und Geltungsbereichsänderu
   Siebtes Buch Sozialgesetzbuch (SGB VII) - Gesetzliche Unfallversicherung:
   - id: bgw-anmeldung-gruendung
     paragraph: § 192
@@ -1922,6 +2025,12 @@ quellen_index:
     abgerufen: '2026-06-03'
     fassung: Fassung mit Abs. 3 Satz 2 ff. / Abs. 4 i.d.F. des Gesetzes zur Neuregelung des Schutzes von Geheimnissen bei
       der Mitwirk
+  Sächsisches Wohnteilhabegesetz (SächsWTG):
+  - id: wtg-wg-anbieterverantwortet-sn
+    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    abgerufen: '2026-06-06'
+    fassung: Fassung vom 13.04.2024 (Gesetz vom 27.03.2024, SächsGVBl. S. 188; löste das vorherige Sächsische Betreuungs-
+      und Wohnqua
   TRBA 250 (Biologische Arbeitsstoffe im Gesundheitswesen und in der Wohlfahrtspflege) i.V.m. ArbMedVV § 5a und SGB VII § 34:
   - id: trba-250-nsv-protokoll
     paragraph: TRBA 250 Pkt. 4.2.5 / 6; ArbMedVV § 5a; SGB VII § 34
@@ -1948,6 +2057,12 @@ quellen_index:
     paragraph: Pkt. 7.3 (Brandschutzhelfer)
     abgerufen: '2026-06-06'
     fassung: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018, S. 446), zuletzt geändert GMBl 2025, S. 365
+  Thüringer Gesetz über betreute Wohnformen und Teilhabe (Thüringer Wohn- und Teilhabegesetz – ThürWTG):
+  - id: wtg-wg-anbieterverantwortet-th
+    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    abgerufen: '2026-06-06'
+    fassung: Gesetz vom 10. Juni 2014 (GVBl. 2014 S. 161), in Kraft getreten 2014; nach offizieller Landesrechtsdatenbank
+      (landesrech
   Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung (LMHV):
   - id: kuechenpflege-haccp-tagespflege
     paragraph: Art. 5 VO (EG) 852/2004; § 3 LMHV
@@ -2018,6 +2133,27 @@ quellen_index:
       abgerufen: '2026-06-03'
       fassung: 'WBVG: Ausfertigung 29.07.2009 (BGBl. I S. 2319), geltend ab 01.10.2009, letzte Änderung 30.11.2019 (BGBl.
         I S. 1948, Art'
+  Wohn- und Teilhabegesetz (WTG NRW):
+  - id: wtg-wg-anbieterverantwortet-nw
+    paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+    abgerufen: '2026-06-06'
+    fassung: Gesetz vom 02.10.2014 (GV. NRW. S. 625), in Kraft seit 16.10.2014; zuletzt geändert u.a. mit Wirkung 01.01.2023
+      (Ausweit
+  ? 'Wohnformen- und Teilhabegesetz Mecklenburg-Vorpommern (WoTG M-V) — vollständig: "Gesetz zur Förderung der Qualität in
+    pflegerischen und Betreuungswohnformen für Pflegebedürftige und Menschen mit Behinderung sowie zur Stärkung ihrer Teilhabe
+    (Wohnformen- und Teilhabegesetz – WoTG M-V)", in Kraft seit 01.01.2026. Vorgängergesetz: Einrichtungenqualitätsgesetz
+    (EQG M-V).'
+  : - id: wtg-wg-anbieterverantwortet-mv
+      paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+      abgerufen: '2026-06-06'
+      fassung: In Kraft seit 01.01.2026 (Neufassung; ersetzt EQG M-V). Geprüfter Stand abgerufen 06.06.2026.
+  ? Wohnteilhabegesetz (WTG) Berlin – Gesetz über Selbstbestimmung und Teilhabe in betreuten gemeinschaftlichen Wohnformen
+    (Wohnteilhabegesetz)
+  : - id: wtg-wg-anbieterverantwortet-be
+      paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+      abgerufen: '2026-06-06'
+      fassung: Neufassung in Kraft seit 01.12.2021; geänderte Fassung mit Wirkung 01.06.2023; auf gesetze.berlin.de / biva.de
+        als aktue
   § 11 Abs. 1 SGB XI (Rechte und Pflichten der Pflegeeinrichtungen) i.V.m. § 2 Abs. 1 und Abs. 2 SGB XI (Selbstbestimmung):
   - id: mdqpr-1b-sgb-xi-11-wertgrundlage-humane-aktivierende-pflege-selbstbes
     paragraph: § 11 Abs. 1 Satz 1 u. Satz 4 SGB XI; § 2 Abs. 1, Abs. 2 Satz 2 SGB XI
@@ -6146,6 +6282,19 @@ pflichten:
   quelle_abgerufen: '2026-06-03'
   quelle_fassung: 'WBVG: Ausfertigung 29.07.2009 (BGBl. I S. 2319), geltend ab 01.10.2009, letzte Änderung 30.11.2019 (BGBl.
     I S. 1948, Art'
+- id: bfsg-barrierefreiheit-digitale-dienste
+  titel: Barrierefreiheit digitaler Dienste (Website/App mit Online-Buchung/Vertragsschluss) nach BFSG
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/bfsg-barrierefreiheit-digitale-dienste.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Barrierefreiheitsstärkungsgesetz (BFSG)
+  quelle_paragraph: § 1 Abs. 3 i.V.m. § 2 (Begriff "Dienstleistungen des elektronischen Geschäftsverkehrs"), §§ 14 ff. (Pflichten
+    Dienstleistungserbringer), § 37 (Bußgeld)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: BFSG vom 16.07.2021 (BGBl. I S. 2970), in der ab 28.06.2025 geltenden Fassung
 - id: bgb-§613a
   titel: Unterrichtung der Mitarbeitenden in Textform vor Betriebsübergang
   kategorie: verwaltung
@@ -6172,6 +6321,18 @@ pflichten:
   quelle_abgerufen: '2026-06-03'
   quelle_fassung: SGB XI § 109 geltende Fassung 2026; PflegeStatV (BJNR228200999) geltende Fassung; BStatG § 23 zuletzt geändert
     durch G v
+- id: eau-arbeitgeber-abruf-sgb-iv-109
+  titel: eAU-Abruf des Arbeitgebers bei der Krankenkasse (elektronische Arbeitsunfähigkeitsbescheinigung)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/eau-arbeitgeber-abruf-sgb-iv-109.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: SGB IV (i.V.m. EFZG, SGB V)
+  quelle_paragraph: § 109 SGB IV (i.V.m. § 5 Abs. 1a EFZG, § 295 Abs. 1 SGB V)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB IV § 109 i.d.F. ab 01.01.2023 (eAU-Abrufverfahren); § 5 Abs. 1a EFZG
 - id: entlastungsbetrag-45b-anbieteranerkennung
   titel: Landesrechtliche Anerkennung als Anbieter von Angeboten zur Unterstützung im Alltag (§ 45a SGB XI)
   kategorie: verwaltung
@@ -6185,6 +6346,18 @@ pflichten:
   quelle_abgerufen: '2026-06-03'
   quelle_fassung: SGB XI in der ab 01.01.2025 geltenden Fassung (Entlastungsbetrag-Erhöhung durch Pflegeunterstützungs- und
     -entlastungsge
+- id: epa-ti-anbindung-zugriff-ambulante-pflege
+  titel: 'ePA-Zugriff: Anbindung an die Telematikinfrastruktur (TI) als Voraussetzung der ePA-Nutzung'
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/epa-ti-anbindung-zugriff-ambulante-pflege.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: SGB V
+  quelle_paragraph: § 312 Abs. 2/3, § 341 Abs. 8, § 352 SGB V (i.V.m. § 72 SGB XI)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: SGB V i.d.F. nach DigiG (BGBl. 2024 I Nr. 101) / GDNG; Anbindungsfrist 01.07.2025
 - id: gobd-aufbewahrung-pflegedoku
   titel: Aufbewahrung steuerlich relevanter Pflegedoku und Tourenbelege (GoBD/AO)
   kategorie: verwaltung
@@ -6226,6 +6399,19 @@ pflichten:
   quelle_abgerufen: '2026-06-03'
   quelle_fassung: WTPG BW i.d.F. gültig ab 29.07.2023 (Ausfertigung 20.05.2014); PfleWoqG BY i.d.F. der Novelle 2023 (GVBl.
     2023 S. 431; A
+- id: hinschg-interne-meldestelle
+  titel: Interne Meldestelle nach dem Hinweisgeberschutzgesetz (ab 50 Beschäftigten)
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/hinschg-interne-meldestelle.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Hinweisgeberschutzgesetz (HinSchG)
+  quelle_paragraph: '§ 12 Abs. 1, § 13 HinSchG (Sanktion: § 40 Abs. 2 Nr. 2 i.V.m. Abs. 6)'
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: HinSchG vom 31.05.2023 (BGBl. I Nr. 140), in Kraft seit 02.07.2023; Schwellenwert 50 Beschäftigte verpflichtend
+    seit 17.
 - id: ik-nummer-beantragen
   titel: Institutionskennzeichen (IK) bei ARGE IK beantragen
   kategorie: verwaltung
@@ -6400,6 +6586,18 @@ pflichten:
   quelle_abgerufen: '2026-06-03'
   quelle_fassung: Geltende Fassung 2026 (Tariftreue-Regelungen eingeführt durch GVWG 2021 / Pflegebonusgesetz, wirksam ab
     01.09.2022; konk
+- id: ti-anbindung-ambulanter-pflegedienst
+  titel: Anbindung an die Telematikinfrastruktur (TI) inkl. ePA-Zugriff
+  kategorie: verwaltung
+  pfad: pflichten/verwaltung/ti-anbindung-ambulanter-pflegedienst.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: SGB V (i.V.m. SGB XI)
+  quelle_paragraph: § 341 Abs. 8 SGB V (Anbindungspflicht, Frist 1.7.2025) i.V.m. § 306 SGB V (TI/ePA); § 106b SGB XI (Finanzierung/TI-Pauschale)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'SGB V § 341 i.d.F. ab Inkrafttreten Digital-Gesetz (DigiG, 2024); Frist Abs. 8: 1.7.2025'
 - id: verhinderungspflege-abrechnung-39
   titel: Korrekte Abrechnung Verhinderungspflege — Vorpflege-Nachweis, Stundenabgrenzung, KZP-Budget-Übertragung
   kategorie: verwaltung
@@ -6428,6 +6626,236 @@ pflichten:
   quelle_abgerufen: '2026-06-03'
   quelle_fassung: Aktuelle Fassung, abgerufen 2026-06-03 (gesetze-im-internet.de). § 72 Abs. 3a (Tariftreue, in Kraft seit
     01.09.2022 durc
+- id: wtg-regulaerer-dienst-nicht-erfasst
+  titel: Landesheimrecht (WTG) — regulärer ambulanter Pflegedienst grundsätzlich NICHT erfasst (mit 4 Länder-Ausnahmen)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-regulaerer-dienst-nicht-erfasst.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 1
+  quelle_gesetz: Landesheimrechte (WTPG/WTG/HGBP/WoTG u.a. der 16 Länder; Heimrecht ist seit Föderalismusreform 2006 Ländersache)
+  quelle_paragraph: jeweiliger Anwendungsbereich (Anknüpfung an die Wohnform, nicht an den Dienst)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 16-Länder-Erhebung Stand 2026-06-06 (MV WoTG i.K. 01.01.2026)
+- id: wtg-wg-anbieterverantwortet-bb
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Brandenburg)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-bb.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Brandenburgisches Pflege- und Betreuungswohngesetz (BbgPBWoG) – Gesetz über das Wohnen mit Pflege und Betreuung
+    des Landes Brandenburg
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'Gesetz vom 08.07.2009 (in Kraft 01.01.2010), zuletzt geändert durch Artikel 21 des Gesetzes vom 05.03.2024
+    (GVBl. I/24, '
+- id: wtg-wg-anbieterverantwortet-be
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Berlin)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-be.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Wohnteilhabegesetz (WTG) Berlin – Gesetz über Selbstbestimmung und Teilhabe in betreuten gemeinschaftlichen
+    Wohnformen (Wohnteilhabegesetz)
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: Neufassung in Kraft seit 01.12.2021; geänderte Fassung mit Wirkung 01.06.2023; auf gesetze.berlin.de / biva.de
+    als aktue
+- id: wtg-wg-anbieterverantwortet-bw
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Baden-Württemberg)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-bw.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Gesetz für unterstützende Wohnformen, Teilhabe und Pflege (Wohn-, Teilhabe- und Pflegegesetz – WTPG) vom
+    20. Mai 2014
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: WTPG vom 20.05.2014, gültig ab 31.05.2014 (mit späteren Änderungen; Geltungsstand des konsolidierten Landesrechts
+    BW)
+- id: wtg-wg-anbieterverantwortet-by
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Bayern)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-by.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Gesetz zur Regelung der Pflege-, Betreuungs- und Wohnqualität im Alter und bei Behinderung (Pflege- und Wohnqualitätsgesetz
+    – PfleWoqG), vom 8. Juli 2008, flankiert durch die Ausführungsverordnung (AVPfleWoqG)
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: PfleWoqG i.d.F. der Änderung vom 24.07.2023 (GVBl. S. 431); AVPfleWoqG zuletzt geändert durch VO vom 03.12.2024
+    (GVBl. S
+- id: wtg-wg-anbieterverantwortet-hb
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Bremen)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-hb.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Bremisches Wohn- und Betreuungsgesetz (BremWoBeG) — Gesetz zur Sicherstellung der Rechte von Menschen mit
+    Unterstützungs-, Pflege- und Betreuungsbedarf in unterstützenden Wohnformen
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'Neufassung vom 13. Dezember 2022, in Kraft seit 01.01.2023 (Vorläuferfassung 05.10.2010, novelliert 2017).
+    Flankierende '
+- id: wtg-wg-anbieterverantwortet-he
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Hessen)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-he.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: HGBP — Hessisches Gesetz über Betreuungs- und Pflegeleistungen (vom 7. März 2012)
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'Gesamtausgabe gültig 23.12.2025 bis 31.12.2026; letzte berücksichtigte Änderung: zuletzt geändert durch
+    Artikel 3 des Ge'
+- id: wtg-wg-anbieterverantwortet-hh
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Hamburg)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-hh.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Hamburgisches Wohn- und Betreuungsqualitätsgesetz (HmbWBG)
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: Gesetz vom 15.12.2009 (HmbGVBl. S. 405), in Kraft seit 1.1.2010, zuletzt geändert durch Gesetz vom 13.10.2018;
+    flankiert
+- id: wtg-wg-anbieterverantwortet-mv
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Mecklenburg-Vorpommern)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-mv.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: 'Wohnformen- und Teilhabegesetz Mecklenburg-Vorpommern (WoTG M-V) — vollständig: "Gesetz zur Förderung der
+    Qualität in pflegerischen und Betreuungswohnformen für Pflegebedürftige und Menschen mit Behinderung sowie zur Stärkung
+    ihrer Teilhabe (Wohnformen- und Teilhabegesetz – WoTG M-V)", in Kraft seit 01.01.2026. Vorgängergesetz: Einrichtungenqualitätsgesetz
+    (EQG M-V).'
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: In Kraft seit 01.01.2026 (Neufassung; ersetzt EQG M-V). Geprüfter Stand abgerufen 06.06.2026.
+- id: wtg-wg-anbieterverantwortet-ni
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Niedersachsen)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-ni.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Niedersächsisches Gesetz über unterstützende Wohnformen (NuWG) vom 29.06.2011, zuletzt geändert
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'NuWG i.d.F. der Bekanntmachung vom 29.06.2011 (Nds. GVBl.), mit Folgeänderungen; aktuelle konsolidierte
+    Fassung (Reform '
+- id: wtg-wg-anbieterverantwortet-nw
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Nordrhein-Westfalen)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-nw.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Wohn- und Teilhabegesetz (WTG NRW)
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: Gesetz vom 02.10.2014 (GV. NRW. S. 625), in Kraft seit 16.10.2014; zuletzt geändert u.a. mit Wirkung 01.01.2023
+    (Ausweit
+- id: wtg-wg-anbieterverantwortet-rp
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Rheinland-Pfalz)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-rp.yaml
+  atlas_reife: ueberarbeitung
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Landesgesetz über Wohnformen und Teilhabe (LWTG) Rheinland-Pfalz
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: LWTG i.d.F. seit 1.3.2016 (Landesgesetz zur Weiterentwicklung der Wohnformen und Stärkung der Teilhabe);
+    ursprünglich in
+- id: wtg-wg-anbieterverantwortet-sh
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Schleswig-Holstein)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-sh.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Gesetz zur Stärkung von Selbstbestimmung und Schutz von Menschen mit Pflegebedarf oder Behinderung (Selbstbestimmungsstärkungsgesetz
+    - SbStG); Pflegegesetzbuch Schleswig-Holstein - Zweites Buch
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: 'Vom 17. Juli 2009, gültig ab 01.08.2009; in der zum Abrufdatum geltenden Fassung. (Hinweis: aktuelle konsolidierte
+    Fassu'
+- id: wtg-wg-anbieterverantwortet-sl
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Saarland)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-sl.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Saarländisches Gesetz zur Sicherung der Wohn-, Betreuungs- und Pflegequalität volljähriger Menschen mit Pflege-
+    und Unterstützungsbedarf und volljähriger Menschen mit Behinderung (Saarländisches Wohn-, Betreuungs- und Pflegequalitätsgesetz)
+    — Kurzform weiterhin oft "Landesheimgesetz Saarland (HeimG SL / LHeimGS)". Aktuelle Fassung in Kraft seit 5.5.2017 (Änderungsgesetz
+    Nr. 1921 vom 15.3.2017).
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: Aktuelle Fassung in Kraft seit 5.5.2017; geändert durch Gesetz Nr. 1921 vom 15.3.2017 (Titel- und Geltungsbereichsänderu
+- id: wtg-wg-anbieterverantwortet-sn
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Sachsen)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-sn.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Sächsisches Wohnteilhabegesetz (SächsWTG)
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: Fassung vom 13.04.2024 (Gesetz vom 27.03.2024, SächsGVBl. S. 188; löste das vorherige Sächsische Betreuungs-
+    und Wohnqua
+- id: wtg-wg-anbieterverantwortet-st
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Sachsen-Anhalt)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-st.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Gesetz über Wohnformen und Teilhabe des Landes Sachsen-Anhalt (Wohn- und Teilhabegesetz – WTG LSA)
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: Ursprungsfassung vom 17.02.2011, in Kraft seit 26.02.2011 (GVBl. LSA 2011, S. 136); aktuelle konsolidierte
+    Fassung (Stan
+- id: wtg-wg-anbieterverantwortet-th
+  titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Thüringen)
+  kategorie: wohngemeinschaft
+  pfad: pflichten/wohngemeinschaft/wtg-wg-anbieterverantwortet-th.yaml
+  atlas_reife: review
+  in_produkt: false
+  vorlage_vorhanden: false
+  md_qpr_aspekte: 0
+  quelle_gesetz: Thüringer Gesetz über betreute Wohnformen und Teilhabe (Thüringer Wohn- und Teilhabegesetz – ThürWTG)
+  quelle_paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  quelle_abgerufen: '2026-06-06'
+  quelle_fassung: Gesetz vom 10. Juni 2014 (GVBl. 2014 S. 161), in Kraft getreten 2014; nach offizieller Landesrechtsdatenbank
+    (landesrech
 - id: wtg-wg-anzeigepflicht
   titel: Anzeige ambulant betreuter Wohngemeinschaft bei der Heimaufsicht (WTG-Landesrecht)
   kategorie: wohngemeinschaft

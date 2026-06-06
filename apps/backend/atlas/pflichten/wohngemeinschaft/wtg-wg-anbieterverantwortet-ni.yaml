@@ -1,0 +1,79 @@
+id: wtg-wg-anbieterverantwortet-ni
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Niedersachsen)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Niedersächsisches Gesetz über unterstützende Wohnformen (NuWG) vom 29.06.2011, zuletzt geändert
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://voris.wolterskluwer-online.de/browse/document/982a4ced-be97-3ab4-8c21-015577e77937
+  abgerufen: '2026-06-06'
+  fassung: 'NuWG i.d.F. der Bekanntmachung vom 29.06.2011 (Nds. GVBl.), mit Folgeänderungen; aktuelle
+    konsolidierte Fassung (Reform '
+  fundstelle_in_quelle: '§ 1 (Zweck), § 2 (Geltungsbereich: Heim-Definition, ambulant betreute WG, 12-Personen-/Wahlfreiheits-Schwelle,
+    Ausnahmen Krankenhäuser/Hospize/Nachtpflege), § 3 (Aufgaben/WG-Definition), § 7 Abs. 6 u.'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - NI
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Niedersachsen: Ja, teilweise — abgestuft nach Größe und Wahlfreiheit. Ambulant betreute Wohngemeinschaften
+    (§ 2 Abs. 3 NuWG: Haushaltsgemeinschaft, in der Bewohner aufgrund einer mit dem Mietverhältnis verbundenen
+    vertraglichen Verpflichtung entgeltliche ambulante Pflege-/Betreuungsleistungen erhalten): (1) Bis
+    max. 12 Personen MIT freier Wählbarkeit der Dienstleister sowie Art/Umfang der Leistungen spätestens
+    1 Jahr nach Gründung (selbstverantwortet) = gelten NICHT als Heim, unterliegen aber den reduzierten
+    Anzeige-/Beratungspflichten des § 7 (Anzeige durch den ambulanten Dienst bei der Heimaufsicht). (2)
+    Mehr als 12 Personen ODER keine Wahlfreiheit / Bündelung von Wohnen und Pflege als anbieterverantwortete
+    Leistung (Trennungsgebot verletzt) = gelten als Heim mit voller Anwendung des NuWG (Heimaufsichtsprüfung,
+    personelle/bauliche Mindestanforderungen). Außerklinische Intensivpflege-Wohnformen fallen je nach
+    Ausgestaltung unter diese Tatbestände (anbieterverantwortet -> tendenziell Heim). Pflichten: Anzeigepflicht
+    (§ 7 Abs. 6 NuWG): Wer als ambulanter Dienst entgeltliche Pflege- oder Betreuungsleistungen in einer
+    nicht als Heim geltenden Wohngemeinschaft von mehr als zwei volljährigen Personen erbringt, muss dies
+    der Heimaufsichtsbehörde anzeigen. | Inhalt der Anzeige: Adresse und Gründungsdatum der WG, Anzahl
+    der Bewohner und Anzahl der Pflegebedürftigen nach Pflegeg'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'Minor Fundstellen-Ungenauigkeit: Die 12-Personen-/Wahlfreiheits-Schwelle (''gelten nicht als Heim'')
+    steht in § 2 Abs. 5 NuWG (Satz 1), nicht pauschal in § 2 Abs. 3. § 2 Abs. 3 enthält die Definition
+    de'
+  - 'Fassungsstand exakter beziffern: aktuelle konsolidierte Fassung gilt ab 18.07.2020; letzte Änderung
+    durch Art. 3 des Gesetzes vom 15.7.2020 (Nds. GVBl. Nr. 27/2020). Die Forschung nennt nur die Erstfa'
+  - open_question zur Erst-Anzeige-Frist bleibt offen (Merkblatt PDF maschinell nicht lesbar — auch in
+    dieser Gegenprüfung nicht extrahierbar); berechtigt als offene Frage geführt.
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Niedersachsen
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): Nein. Das NuWG erfasst "unterstützende Einrichtungen"
+  — Heime, ambulant betreute Wohngemeinschaften, Formen des betreuten Wohnens und Tagespflege (§ 1, §
+  2). Die reguläre ambulante Pflege in der eigenen/privaten Häuslichkeit eines Klienten (Pflege nach SGB
+  XI ohne anbieterverantwortete Wohnform) ist | OFFEN: Exakte Meldefrist für die Erst-Anzeige nach § 7
+  Abs. 6 (Tage/Wochen vor bzw. nach Aufnahme der Tätigkeit) ist im VORIS-Auszug nicht explizit beziffert
+  | OFFEN: Genaue bauliche/personelle Mindestanforderungen für als Heim eingestufte WGs/Intensivpflege-Wohnformen
+  ergeben sich aus der zugehörigen Durchführungsv'

@@ -1,0 +1,85 @@
+id: wtg-wg-anbieterverantwortet-rp
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Rheinland-Pfalz)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Landesgesetz über Wohnformen und Teilhabe (LWTG) Rheinland-Pfalz
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.biva.de/dokumente/gesetze/RP-Landesgesetz-%C3%BCber-Wohnformen-und-Teilhabe-LWTG.pdf
+  abgerufen: '2026-06-06'
+  fassung: LWTG i.d.F. seit 1.3.2016 (Landesgesetz zur Weiterentwicklung der Wohnformen und Stärkung der
+    Teilhabe); ursprünglich in
+  fundstelle_in_quelle: § 3 (Geltungsbereich), § 4 (Einrichtungen mit umfassendem Leistungsangebot), §
+    5 (Einrichtungen mit besonderer konzeptioneller Ausrichtung — insb. Satz 1 Nr. 1/Nr. 2 betreute Wohngruppen),
+    § 7 (Träger
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - RP
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Rheinland-Pfalz: teilweise — entscheidend ist die Strukturverantwortung. ANBIETERVERANTWORTET/trägergesteuert:
+    betreute Wohngruppen "in der Verantwortung eines Trägers" für bis zu 12 pflegebedürftige Volljährige
+    bzw. bis zu 8 Volljährige mit Behinderungen (§ 5 Satz 1 Nr. 1) sowie Intensivpflege-/schwer-kognitiv-Wohngruppen
+    bis 12 Bewohner unter Trägerverantwortung (§ 5 Satz 1 Nr. 2) fallen UNTER das LWTG als "Einrichtungen
+    mit besonderer konzeptioneller Ausrichtung". SELBSTORGANISIERT: WGs, die von den Bewohnern (oder Angehörigen)
+    selbst organisiert sind, sind nach § 3 Abs. 2 KEINE Einrichtungen und unterliegen NICHT dem LWTG (entsprechen
+    privater Häuslichkeit); bei Anhaltspunkten für "Steuerung durch Dritte" greift jedoch § 20 Abs. 6
+    Satz 1 (Prüfrecht der Behörde). Wird in einer eigentlich anbieter-/trägerverantworteten Wohngruppe
+    die geforderte Wahlfreiheit nicht gewährleistet, gilt sie nach § 5 Satz 2 als (voll regulierte) Einrichtung
+    i.S.d. § 4. Schwelle: bis 12 (Pflege) / 8 (Behinderung) pro Wohngruppe; mehr = Einrichtung § 4. Pflichten:
+    Trägerverantwortung erforderlich: § 5-Einrichtungen müssen in der Verantwortung eines Trägers stehen
+    (§ 7 Satz 1). | Anbieterliste: Träger einer betreuten Wohngruppe (§ 5 Satz 1 Nr. 1/2) muss eine aktuelle
+    Liste aller in der WG tätigen Pflege-/Teilhabe-/Verpflegungsanbieter mit Adresse und Ansprechperson
+    vorhalten und der Behörde a'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: ueberarbeitung
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: mit-auflagen
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'FEHLER (materiell): Die pflichten-Kernaussage zur Anzeigepflicht ist falsch. Der Record behauptet,
+    betreute Wohngruppen nach § 5 Satz 1 Nr. 1/2 seien ''in § 18 Abs. 1 NICHT genannt, d.h. fuer diese
+    gil'
+  - 'BELEG: Zwei amtliche LSJV-Anzeigeformulare bestaetigen die Zweiteilung: ''Anzeige nach § 18 Abs.
+    1 LWTG'' (Anzeigeformular_5_Nr_3_bis_7_LWTG.pdf) fuer § 4/§ 5 Nr. 3-7 vs. ''Anzeige nach § 18 Abs.
+    2 LWTG'''
+  - 'RICHTIG (bestaetigt): Gesetz existiert und ist aktuell — Landesgesetz ueber Wohnformen und Teilhabe
+    (LWTG), Fassung des Landesgesetzes vom 16.2.2016 (GVBl. Nr. 3 v. 23.2.2016 S. 25), in Kraft seit 1.3'
+  - 'RICHTIG (bestaetigt): Regulaerer ambulanter Pflegedienst in der Privatwohnung faellt NICHT unter
+    das LWTG (regelt nur ''Einrichtungen'' i.S.d. §§ 4/5); Heimaufsicht (LWTG) und ambulante SGB-XI-MD-Pruefu'
+  - 'RICHTIG (bestaetigt): § 3 — selbstorganisierte WGs (von Bewohnern/Angehoerigen) sind keine Einrichtungen
+    und unterliegen nicht dem LWTG; anbieter-/traegerverantwortete betreute Wohngruppen sind als § '
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Rheinland-Pfalz
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Das LWTG gilt nach § 3 Abs. 1 nur für Menschen,
+  die in "Einrichtungen im Sinne der §§ 4 und 5" leben, sowie für deren Träger, Leitungen, Beschäftigte,
+  Vermieter und für die "Anbieter von Pflege-, Teilhabe- und anderen Unterstützungsleistungen ... in diesen
+  Einrichtungen". Der reguläre ambulant | OFFEN: LWTG-Durchführungsverordnung (LWTGDVO) nicht im Volltext
+  geprüft: konkrete personelle und bauliche Mindestanforderungen für betreute Wohngruppen (§ 5  | OFFEN:
+  Genauer Konsolidierungsstand/letzte Änderung des abgerufenen LWTG-Volltextes (BIVA-PDF) nicht datiert;
+  ob seit 2016 weitere Änderungen erfolgten, wurd'

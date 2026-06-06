@@ -1,0 +1,82 @@
+id: wtg-wg-anbieterverantwortet-bw
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Baden-Württemberg)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Gesetz für unterstützende Wohnformen, Teilhabe und Pflege (Wohn-, Teilhabe- und Pflegegesetz
+    – WTPG) vom 20. Mai 2014
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.landesrecht-bw.de/jportal/?quelle=jlink&query=WohnteilhG+BW&psml=bsbawueprod.psml&max=true&aiz=true
+  abgerufen: '2026-06-06'
+  fassung: WTPG vom 20.05.2014, gültig ab 31.05.2014 (mit späteren Änderungen; Geltungsstand des konsolidierten
+    Landesrechts BW)
+  fundstelle_in_quelle: § 1 (Zweck), § 2 (Anwendungsbereich), § 4/§ 5 (anbieterverantwortete ambulant
+    betreute WG), § 14 (Anzeigepflicht der ambulant betreuten WG und der vollständig selbstverantworteten
+    WG) WTPG; GBl. BW 20
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - BW
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Baden-Württemberg: teilweise / ja je nach Ausgestaltung. ANBIETERVERANTWORTETE ambulant betreute
+    Wohngemeinschaften (§ 4/§ 5 WTPG) sind erfasst und lösen WTPG-Pflichten aus (Anzeigepflicht, Heimaufsicht
+    in den ersten 3 Jahren regelmäßig, danach anlassbezogen; Mindestanforderungen). Schwelle: bis 8 Bewohner
+    geringe Anforderungen; 9–12 Bewohner höhere (heimähnliche) Anforderungen. VOLLSTÄNDIG SELBSTVERANTWORTETE
+    WGs (max. 12 Personen, strukturell vom Anbieter unabhängig, Bewohnerautonomie) sind weitgehend aus
+    dem Heimaufsichtsrecht herausgenommen – nur reduzierte Anzeigepflicht, keine reguläre Heimaufsichtsprüfung.
+    Eine außerklinische Intensivpflege-Wohnform fällt unter die anbieterverantwortete WG, wenn ein Anbieter
+    die WG verantwortet/organisiert. Pflichten: Anzeigepflicht anbieterverantwortete WG (§ 14 WTPG): Anbieter
+    zeigt spätestens 3 Monate vor Leistungsaufnahme den Beginn an; Angaben u.a. Anbieter (Name/Adresse/Rechtsform),
+    Standort der WG, Präsenzkräfte, Bewohnerzahl/Verträge, Leistungsangebot/Konzept, Muster Bewohnervertrag
+    | Laufende Meldepflichten: Änderungen unverzüglich, Personalwechsel halbjährlich, Zahlungsunfähigkeit/Insolvenz
+    unverzüglich | Anzeigepflicht selbstverantwortete WG: durch Bewohner/Initiatoren spätestens 4 Wochen
+    nach Aufnahme der gemeinschaftlichen Lebens-/Haushaltsführung, nur Konzeptionsbeschreibung (deutlich
+    reduziert) | Heimaufsichts-Prüf'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'Minor: The ''fundstelle'' references § 4/§ 5 for the anbieterverantwortete WG distinction. Per dejure.org,
+    the substantive WG definitions and the anbieterverantwortet/selbstverantwortet split sit in §§ '
+  - 'Open question correctly retained: exact bauliche/personelle Mindestanforderungen for 9-12-Personen-WGs
+    sit on the Verordnungsebene (LPersonalVO / WTPG-Verordnungen, e.g. LPersonalVO Dez. 2015) and wer'
+  - 'Open question correctly retained: the außerklinische-Intensivpflege/Beatmungs-WG (§ 37c SGB V / GKV-IPReG)
+    classification under the WTPG anbieterverantwortete-WG concept is a matter of KVJS/Verwaltung'
+  - Aktueller Änderungsstand of the consolidated WTPG (post-2014 Novellen) was not read verbatim from
+    landesrecht-bw.de (that page did not render the section text); confirmed existence/currency via dejure
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Baden-Württemberg
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre ambulante Pflegedienst (SGB-XI-Pflege
+  in der privaten/eigenen Häuslichkeit der Klient:innen) ist NICHT vom WTPG erfasst. Der Anwendungsbereich
+  (§ 2 WTPG) erfasst nur bestimmte Wohnformen mit gemeinschaftlichem/organisiertem Charakter: stationäre
+  Einrichtungen sowie ambulant betreu | OFFEN: Genauer aktueller Änderungsstand des WTPG (Novellen nach
+  2014) wurde nicht im konsolidierten Volltext gegenprüft – einzelne Schwellen/Fristen ggf. ang | OFFEN:
+  Exakte Abgrenzung außerklinischer Intensivpflege-WGs (Beatmungs-WGs, § 37c SGB V / GKV-IPReG) zum WTPG-Begriff
+  der anbieterverantworteten WG nicht dir'

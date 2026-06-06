@@ -1,0 +1,68 @@
+id: ti-anbindung-ambulanter-pflegedienst
+titel: Anbindung an die Telematikinfrastruktur (TI) inkl. ePA-Zugriff
+kategorie: verwaltung
+tags:
+- lueckenschluss-2026-06
+quelle:
+  gesetz: SGB V (i.V.m. SGB XI)
+  paragraph: § 341 Abs. 8 SGB V (Anbindungspflicht, Frist 1.7.2025) i.V.m. § 306 SGB V (TI/ePA); § 106b
+    SGB XI (Finanzierung/TI-Pauschale)
+  link: https://www.gesetze-im-internet.de/sgb_5/__341.html
+  abgerufen: '2026-06-06'
+  fassung: 'SGB V § 341 i.d.F. ab Inkrafttreten Digital-Gesetz (DigiG, 2024); Frist Abs. 8: 1.7.2025'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: Ambulante Pflegeeinrichtungen nach SGB XI müssen seit dem 1.7.2025 (§ 341 Abs. 8 SGB V)
+    alle Voraussetzungen erfüllen, um an die Telematikinfrastruktur (TI) angeschlossen zu sein und auf
+    die elektronische Patientenakte (ePA) nach § 306 SGB V zugreifen zu können. Erforderlich sind insbesondere
+    ein TI-Zugang (Konnektor bzw. TI-Gateway/„TI as a Service"), eine Institutionskarte SMC-B, ein eHealth-Kartenterminal
+    sowie für qualifizierte ePA-/KIM-Nutzung ein elektronischer Heilberufsausweis (eHBA) der Pflegefachkraft/PDL.
+    Die TI-Pauschale nach § 106b SGB XI erstattet die Kosten; ihre Auszahlung setzt eine funktionierende
+    SMC-B voraus. Vorzuhalten ist der Nachweis der hergestellten und betriebsbereiten TI-Anbindung (SMC-B-Freischaltung,
+    Komponenten, Dienstleistervertrag).
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: kontinuierlich
+  erste_faelligkeit: '2025-07-01'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: Lücken-Recherche-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - anwendbarkeit
+  - paragraph
+  - sanktion
+  befunde:
+  - 'Minor: § 106b SGB XI selbst nennt keine SMC-B-Voraussetzung für die TI-Pauschalen-Auszahlung — diese
+    Bedingung stammt aus der Finanzierungsvereinbarung nach § 106b Abs. 2 SGB XI (GKV-SV/PKV/Pflege-Trä'
+  - 'Minor/unbestätigt: Das genannte Startdatum 1.12.2026 für die verpflichtende vollelektronische TI-/KIM-Abrechnung
+    in der Pflege ist Sekundärquellen-basiert und NICHT aus § 341/§ 306 SGB V oder § 106b S'
+  - 'Hinweis (kein Fehler): § 306 SGB V nennt die ePA nicht namentlich; § 341 Abs. 8 verweist für den
+    TI-Anschluss korrekt auf § 306 und für den ePA-Zugriff auf den ePA-Rahmen des § 341 selbst. Die Paragra'
+historie:
+- datum: '2026-06-06'
+  aenderung: 'neu erschlossen (Lücken-Schließung): Telematikinfrastruktur-Anbindung Pflegedienst'
+  bearbeiter: atlas-gaps-research-workflow
+sanktion:
+  ordnungswidrigkeit: false
+  rechtsgrundlage: 'Keine eigene Ordnungswidrigkeit/Bußgeld in § 341 SGB V oder § 106b SGB XI. Faktische
+    Sanktion: ohne TI-Anbindung keine TI-Pauschale (§ 106b SGB XI) und Ausschluss von der elektronischen
+    Abrechnung über die TI/KIM, deren verpflichtende Nutzung in der Pflege schrittweise (geplant ab 1.12.2026)
+    eingeführt wird.'
+recherche_notiz: 'OFFEN: § 341 Abs. 8 SGB V nennt ausdrücklich nur ''ambulante und stationäre Pflegeeinrichtungen
+  nach dem Elften Buch''; reine SGB-V-Leistungserbringer häuslich | Das genaue Startdatum der verpflichtenden
+  vollelektronischen Abrechnung über die TI in der Pflege (vielfach genannt 1.12.2026) und dessen exakte
+  Recht | Konkrete Erstattungs-/Vorhalte-Details (eHBA-Pflicht je Einrichtung, TI-Pauschalenhöhe) ergeben
+  sich aus der Finanzierungsvereinbarung nach § 106b Abs'

@@ -1,0 +1,81 @@
+id: wtg-wg-anbieterverantwortet-th
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Thüringen)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Thüringer Gesetz über betreute Wohnformen und Teilhabe (Thüringer Wohn- und Teilhabegesetz –
+    ThürWTG)
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://landesrecht.thueringen.de/bsth/document/jlr-WohnteilhGTHrahmen
+  abgerufen: '2026-06-06'
+  fassung: Gesetz vom 10. Juni 2014 (GVBl. 2014 S. 161), in Kraft getreten 2014; nach offizieller Landesrechtsdatenbank
+    (landesrech
+  fundstelle_in_quelle: § 1 (Zweck und Anwendungsbereich), § 2 (Stationäre Einrichtungen), § 3 (Ambulant
+    betreute Wohnformen; Abs. 1 Definition 3–12, Abs. 2 nicht selbstorganisiert/strukturelle Abhängigkeit
+    inkl. 24/7-Präsen
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - TH
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Thüringen: teilweise / ja bei Anbieterverantwortung. Ambulant betreute Wohngemeinschaften und außerklinische
+    Intensivpflege-Wohnformen fallen unter das ThürWTG, wenn sie NICHT selbstorganisiert (= anbieterverantwortet
+    / strukturell abhängig) sind. Schwellen/Kriterien: (a) WGs mit MEHR ALS ZWÖLF pflege-/betreuungsbedürftigen
+    Personen werden stets erfasst und wie stationäre Einrichtungen behandelt (§ 1 Abs. 2 Nr. 2, § 3 Abs.
+    5 S. 2) – ebenso wenn von denselben Initiatoren in einem Gebäude/unmittelbarer Nähe insgesamt mehr
+    als 24 Plätze betrieben werden (§ 3 Abs. 5 S. 3); (b) WGs mit MINDESTENS DREI bis ZWÖLF Personen werden
+    erfasst, sofern sie nicht selbstorganisiert sind (§ 1 Abs. 2 Nr. 3, § 3 Abs. 1 Nr. 1). Nicht selbstorganisiert
+    ist eine WG nach § 3 Abs. 2, wenn sie unter Trägerverantwortung steht oder strukturell abhängig ist
+    – insbesondere bei eingeschränkter freier Wählbarkeit des Pflegedienstes, bei rechtlicher/tatsächlicher
+    Verbindung von Wohnraum- und Dienstanbieter (vermutet bei Personenidentität, gesellschafts-/handelsrechtlicher
+    Verbindung, Angehörigenverhältnis), ODER wenn eine professionelle Pflege-/Betreuungsperson regelmäßig
+    jeden Tag rund um die Uhr anwesend ist (24/7-Präsenz – einschlägig u.a. für viele beatmungs-/Intensivpflege-WGs).
+    Selbstorganisierte/selbstbestimmte WGs (freie Wahl des Dienstes, eigene Haushaltsführung, uneingeschränktes
+    Hausrecht, E'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'Minor: ''fassung_stand'' verifiziert nur die Stammfassung (Gesetz v. 10.06.2014, GVBl. 2014 Nr. 5,
+    S. 161; Tag der Ausgabe Erfurt 23.06.2014). Das extrahierte amtliche Volltext-PDF enthielt vorne Änderu'
+  - 'Sehr kleinteilig: Record schreibt ''§ 3 Abs. 2 S. 6'' für die 24/7-Präsenz; im Volltext steht die
+    24/7-Regel als vorletzter/letzter Satz des § 3 Abs. 2 (''... regelmäßig jeden Tag rund um die Uhr
+    anwesen'
+  - 'Record-Datum-Detail: GVBl-Fundstelle als ''S. 161'' angegeben; sichtbare Volltext-Seite trägt ''S.
+    163'' (Tag der Ausgabe 23.06.2014). 161 ist plausibel die Anfangsseite des Gesetzes, 163 eine Folgeseite '
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Thüringen
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre ambulante Pflegedienst (SGB-XI-Pflege
+  in der eigenen/privaten Häuslichkeit) ist NICHT erfasst. Der Anwendungsbereich (§ 1 Abs. 2 ThürWTG)
+  knüpft ausschließlich an bestimmte Wohnformen an: (1) stationäre Einrichtungen i.S.d. § 2, (2) ambulant
+  betreute Wohngemeinschaften für mehr al | OFFEN: Genauer Änderungs-/Konsolidierungsstand zum Abrufdatum
+  2026-06-06 nicht abschließend verifiziert: Volltext wurde aus dem amtlichen GVBl.-PDF (Fassung  | OFFEN:
+  Konkrete Verwaltungspraxis der Thüringer Heimaufsicht zur Einordnung außerklinischer Intensivpflege-/Beatmungs-WGs
+  (24/7-Präsenz nach § 3 Abs. 2 S. 6)'

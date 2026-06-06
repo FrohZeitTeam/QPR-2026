@@ -1,0 +1,72 @@
+id: hinschg-interne-meldestelle
+titel: Interne Meldestelle nach dem Hinweisgeberschutzgesetz (ab 50 Beschäftigten)
+kategorie: verwaltung
+tags:
+- lueckenschluss-2026-06
+quelle:
+  gesetz: Hinweisgeberschutzgesetz (HinSchG)
+  paragraph: '§ 12 Abs. 1, § 13 HinSchG (Sanktion: § 40 Abs. 2 Nr. 2 i.V.m. Abs. 6)'
+  link: https://www.gesetze-im-internet.de/hinschg/__12.html
+  abgerufen: '2026-06-06'
+  fassung: HinSchG vom 31.05.2023 (BGBl. I Nr. 140), in Kraft seit 02.07.2023; Schwellenwert 50 Beschäftigte
+    verpflichtend seit 17.
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  groesse:
+    min_beschaeftigte: 50
+pflicht:
+  art: verfahrensanweisung
+  beschreibung: 'Beschäftigungsgeber mit in der Regel mindestens 50 Beschäftigten müssen mindestens eine
+    interne Meldestelle einrichten und betreiben (§ 12 Abs. 1 HinSchG). Ambulante Pflegedienste sind als
+    private Arbeitgeber nicht vom Anwendungsbereich ausgenommen — entscheidend ist allein die 50-Beschäftigten-Schwelle
+    (Köpfe, nicht VZÄ, „in der Regel"). Die Meldestelle nimmt Hinweise zu Verstößen mündlich, in Textform
+    und auf Wunsch persönlich entgegen, wahrt die Vertraulichkeit der hinweisgebenden Person (§ 8) und
+    ergreift Folgemaßnahmen (§ 13). Erforderlich sind: Benennung/Beauftragung der Meldestelle (intern
+    oder per Dritten zulässig, § 14), Bereitstellung der Meldekanäle, Verfahrensregeln (Eingangsbestätigung
+    binnen 7 Tagen, Rückmeldung binnen 3 Monaten, § 17) sowie Information der Beschäftigten über die Erreichbarkeit.
+    Mehrere rechtlich selbstständige Unternehmen bis 249 Beschäftigte dürfen eine gemeinsame Meldestelle
+    betreiben.'
+  verantwortlich:
+  - inhaber
+  - qmb
+  frequenz: kontinuierlich
+  erste_faelligkeit: bei Erreichen von in der Regel 50 Beschäftigten (Schwelle bundesweit verpflichtend
+    seit 17.12.2023)
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: Lücken-Recherche-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - anwendbarkeit
+  - paragraph
+  - sanktion
+  befunde:
+  - 'Minor: ''paragraph'' field cites ''§ 12 Abs. 1'' as the threshold basis, but the 50-Beschäftigten-Schwelle
+    is precisely in § 12 Abs. 2 (''Die Pflicht nach Absatz 1 Satz 1 gilt nur fuer Beschaeftigungsgeber'
+  - 'Minor: ''beschreibung'' attributes the joint-Meldestelle (50-249) to § 14, which is correct (Abs.
+    2), and outsourcing to a Dritter to § 14 Abs. 1, also correct. No error, just confirming.'
+  - 'Minor: groesse_min_beschaeftigte=50 is correct, but note § 12 Abs. 3 lists financial-sector entities
+    obligated regardless of headcount; irrelevant to ambulante Pflegedienste, so the 50-threshold frami'
+historie:
+- datum: '2026-06-06'
+  aenderung: 'neu erschlossen (Lücken-Schließung): Interne Meldestelle Hinweisgeberschutz (HinSchG)'
+  bearbeiter: atlas-gaps-research-workflow
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 20000
+  rechtsgrundlage: '§ 40 Abs. 2 Nr. 2 i.V.m. Abs. 6 HinSchG (Ordnungswidrigkeit: Nichteinrichtung/Nichtbetrieb
+    einer internen Meldestelle entgegen § 12 Abs. 1 Satz 1)'
+recherche_notiz: 'OFFEN: Schwellenwert 50 zählt Beschäftigte ''in der Regel'' nach Köpfen inkl. Teilzeit/Azubi
+  — kleine ambulante Dienste (<50) sind nicht verpflichtet; ob ein k | Träger mit mehreren rechtlich unselbstständigen
+  Standorten: Beschäftigte werden je Beschäftigungsgeber (juristische Person) summiert — relevant für
+  QP | Gemeinsame Meldestelle mehrerer Konzern-/Verbundunternehmen bis 249 Beschäftigte nach § 14 Abs.
+  2 zulässig; Auslagerung an Dritten (z.B. externer Ombu | § 40 Abs. 6: Bußgeldobergrenze 20.000 EUR;
+  die frühere Übergangsfrist (§ 42) für die Bußgeldbewehrung bei 50-249 Beschäftigten ist seit 01.12.2023
+  abg'
