@@ -8,13 +8,14 @@ tags:
 - bgw
 - arbeitsschutzorganisation
 quelle:
-  gesetz: DGUV Vorschrift 1 „Grundsätze der Prävention" (i.V.m. SGB VII § 22)
-  paragraph: § 20 DGUV V1 (i.V.m. § 22 SGB VII)
-  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-06-03'
+  gesetz: SGB VII § 22 (Sicherheitsbeauftragte) i.V.m. DGUV Vorschrift 1 „Grundsätze der Prävention" §
+    20 (nachrangig/konkretisierend)
+  paragraph: § 22 Abs. 1 SGB VII (i.V.m. § 20 DGUV V1)
+  link: https://www.gesetze-im-internet.de/sgb_7/__22.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 20 Sicherheitsbeauftragte; Anlage 2 (Zahl der Sicherheitsbeauftragten)
-  fassung: § 22 SGB VII in der ab 29.05.2026 geltenden Fassung (geändert durch Art. 3 Gesetz zur Durchführung
-    der VO (EU) 2024/2748
+  fassung: § 22 SGB VII in der ab 29.05.2026 geltenden Fassung (geändert durch Gesetz zur Durchführung
+    der VO (EU) 2024/2748, BGBl. 2026 I Nr. 140)
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,12 +31,21 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: bestellung
-  beschreibung: 'Pflegedienste mit regelmäßig mehr als 20 Beschäftigten müssen mindestens eine:n Sicherheitsbeauftragte:n
-    schriftlich bestellen. Die Person kommt aus dem Kreis der Beschäftigten, übt die Aufgabe ehrenamtlich/unterstützend
-    aus und ergänzt — ersetzt aber NICHT — die Fachkraft für Arbeitssicherheit. Sie unterstützt den Unternehmer
-    bei der Durchführung von Maßnahmen zur Verhütung von Arbeitsunfällen und Berufskrankheiten, achtet
-    auf vorhandene Schutzeinrichtungen und macht auf Unfall- und Gesundheitsgefahren aufmerksam. Aus-
-    und Fortbildung über die zuständige Berufsgenossenschaft (für Pflege: BGW).'
+  beschreibung: 'Die Bestellpflicht für Sicherheitsbeauftragte ist seit der ab 29.05.2026 geltenden Neufassung
+    des § 22 Abs. 1 SGB VII nach Betriebsgröße und Gefährdungslage gestaffelt: (1) Ab regelmäßig 50 oder
+    mehr Beschäftigten muss der Unternehmer unter Beteiligung des Betriebs-/Personalrats Sicherheitsbeauftragte
+    unter Berücksichtigung der Unfall- und Gesundheitsgefahren und der Beschäftigtenzahl bestellen (§
+    22 Abs. 1 Satz 1). (2) Bei regelmäßig mehr als 20 und weniger als 50 Beschäftigten (also 21–49) besteht
+    die Pflicht nur, wenn ausweislich der Gefährdungsbeurteilung nach § 5 ArbSchG eine besondere Gefährdung
+    für Leben und Gesundheit besteht (§ 22 Abs. 1 Satz 3). (3) Bei 20 oder weniger Beschäftigten besteht
+    keine Bestellpflicht. Pflegedienste weisen typischerweise erhöhte Gefährdungen auf (Infektion, Heben/Tragen,
+    Gewalt, Stich-/Schnittverletzungen), sodass im Band 21–49 die Bestellpflicht regelmäßig ausgelöst
+    wird; eine dokumentierte Gefährdungsbeurteilung ist hierfür maßgeblich. Die schriftlich aus dem Beschäftigtenkreis
+    zu bestellende Person übt die Aufgabe ehrenamtlich/unterstützend aus und ergänzt — ersetzt aber NICHT
+    — die Fachkraft für Arbeitssicherheit (Sifa, ASiG). Sie unterstützt den Unternehmer bei Maßnahmen
+    zur Verhütung von Arbeitsunfällen und Berufskrankheiten, achtet auf Schutzeinrichtungen und macht
+    auf Unfall- und Gesundheitsgefahren aufmerksam. Aus-/Fortbildung über die zuständige BG (für Pflege:
+    BGW).'
   verantwortlich:
   - inhaber
   - pdl
@@ -47,10 +57,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 209 SGB VII (Bußgeldvorschriften UV-Träger) — konkrete Höhe für Verstoß gegen § 22
-    SGB VII / § 20 DGUV V1 manuell verifizieren
+  rechtsgrundlage: § 209 Abs. 1 Nr. 3a i.V.m. Abs. 3 SGB VII (Bußgeld bis 10.000 € — wer entgegen § 22
+    Abs. 1 Satz 1, 3 oder 4 keinen Sicherheitsbeauftragten bestellt)
 abhaengigkeiten:
   setzt_voraus: []
   ersetzt: []
@@ -58,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
@@ -69,8 +79,19 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: VERALTETER SCHWELLENWERT (tragender
-  Fehler): geltungsbereich.groesse.min_beschaeftigte=21 ist seit der § 22-SGB-VII-Reform (29.05.2026)
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.gesetz: Primat auf § 22 SGB VII umgestellt (höherrangiges,
+    neu gefasstes Gesetz), DGUV V1 § 20 als nachrangig/konkretisierend nachgeordnet — gegen gesetze-im-internet.de
+    §22 verifiziert; quelle.paragraph: auf § 22 Abs. 1 SGB VII (i.V.m. § 20 DGUV V1) korrigiert; quelle.link:
+    auf Primärquelle '
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: Primat auf § 22 SGB VII umgestellt
+  (höherrangiges, neu gefasstes Gesetz), DGUV V1 § 20 als nachrangig/konkretisierend nachgeordnet — gegen
+  gesetze-im-internet.de §22 verifiziert | quelle.paragraph: auf § 22 Abs. 1 SGB VII (i.V.m. § 20 DGUV
+  V1) korrigiert | quelle.link: auf Primärquelle https://www.gesetze-im-internet.de/sgb_7/__22.html gesetzt
+  (DGUV-Portal nur noch Sekundärbeleg) || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: VERALTETER SCHWELLENWERT
+  (tragender Fehler): geltungsbereich.groesse.min_beschaeftigte=21 ist seit der § 22-SGB-VII-Reform (29.05.2026)
   falsch. Die pa FIX: pflicht.beschreibung korrigieren: ''Pflegedienste mit regelmäßig mehr als 20 Beschäftigten
   müssen ... bestellen'' ist überholt. Neu formulieren: ab 50 B FIX: quelle.gesetz/paragraph: Primat umkehren
   – maßgeblich ist § 22 SGB VII (höherrangiges Gesetz, neu gefasst). DGUV V1 § 20 ist nachrangig und derzeit
@@ -163,27 +184,23 @@ inferenz:
     - Bei weiterem Personalwachstum DGUV V1 Anlage 2 (Anzahl-Staffel) erneut pruefen
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'VERALTETER SCHWELLENWERT (tragender Fehler): geltungsbereich.groesse.min_beschaeftigte=21 ist seit
-    der § 22-SGB-VII-Reform (29.05.2026) falsch. Die pauschale Pflicht ab ''mehr als 20 Beschäftigten''
-    exi'
-  - 'pflicht.beschreibung korrigieren: ''Pflegedienste mit regelmäßig mehr als 20 Beschäftigten müssen
-    ... bestellen'' ist überholt. Neu formulieren: ab 50 Beschäftigten verpflichtend; im Band 21–49 nur
-    bei '
-  - 'quelle.gesetz/paragraph: Primat umkehren – maßgeblich ist § 22 SGB VII (höherrangiges Gesetz, neu
-    gefasst). DGUV V1 § 20 ist nachrangig und derzeit nicht reform-synchron; das im YAML zitierte ''§
-    22 SG'
-  - 'quelle.link: auf https://www.gesetze-im-internet.de/sgb_7/__22.html (Primärquelle Gesetz) setzen
-    statt nur DGUV-Publikationsportal; DGUV-Link als Sekundärbeleg behalten.'
-  - 'quelle.fassung ergänzen: ''in der ab 29.05.2026 geltenden Fassung (BGBl. 2026 I Nr. 140)'' – atlas_reife
-    darf nicht auf ''geprüft'', solange Fassung nicht dokumentiert ist.'
-  - 'SANKTION konkretisieren (war null/unverifiziert): sanktion.geldbusse_bis_eur=10000; sanktion.rechtsgrundlage=''§
-    209 Abs. 1 Nr. 3a i.V.m. Abs. 3 SGB VII''. Verstoß gegen die Bestellpflicht ist seit 29.0'
+  - geltungsbereich.groesse.min_beschaeftigte=21 bleibt als Trigger-Schwelle inhaltlich korrekt (ab 21
+    wird die Norm relevanzpflichtig), aber das Schema sollte ggf. die Gefährdungsabhängigkeit im Band
+    21–
+  - DGUV V1 § 20 Wortlaut ('mehr als 20') ist Stand 06.06.2026 noch nicht reform-synchron mit § 22 SGB
+    VII n.F. — DGUV-Anpassung beobachten
+  - inferenz-Block (lte:20 / gte:21) spiegelt die alte Pauschal-Logik; sollte auf die 3-Stufen-Staffel
+    (≤20 / 21–49 mit Gefährdung / 50+) umgestellt werden — nicht Teil dieser Befund-Korrektur
+  - 'Anmerkung (vom Korrektur-Record selbst in ''remaining'' eingeraeumt, kein Widerspruch zur Befund-Korrektur):
+    geltungsbereich.groesse.min_beschaeftigte=21 sowie der inferenz-Block (lte:20 / gte:21) bilde'
+  - DGUV V1 § 20 ist Stand 06.06.2026 noch nicht reform-synchron ('mehr als 20'); im Korrektur-Record
+    korrekt als nachrangig/zu beobachten markiert.

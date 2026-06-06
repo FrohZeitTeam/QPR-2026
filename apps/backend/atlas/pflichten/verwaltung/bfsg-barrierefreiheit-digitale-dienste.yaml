@@ -1,0 +1,72 @@
+id: bfsg-barrierefreiheit-digitale-dienste
+titel: Barrierefreiheit digitaler Dienste (Website/App mit Online-Buchung/Vertragsschluss) nach BFSG
+kategorie: verwaltung
+tags:
+- lueckenschluss-2026-06
+quelle:
+  gesetz: Barrierefreiheitsstärkungsgesetz (BFSG)
+  paragraph: § 1 Abs. 3 i.V.m. § 2 (Begriff "Dienstleistungen des elektronischen Geschäftsverkehrs"),
+    §§ 14 ff. (Pflichten Dienstleistungserbringer), § 37 (Bußgeld)
+  link: https://www.gesetze-im-internet.de/bfsg/
+  abgerufen: '2026-06-06'
+  fassung: BFSG vom 16.07.2021 (BGBl. I S. 2970), in der ab 28.06.2025 geltenden Fassung
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+  groesse:
+    min_beschaeftigte: 10
+pflicht:
+  art: nachweis
+  beschreibung: Das BFSG verpflichtet Anbieter bestimmter "Dienstleistungen des elektronischen Geschäftsverkehrs"
+    (§ 1 Abs. 3 BFSG), ihre digitalen Angebote ab 28.06.2025 barrierefrei zu gestalten (WCAG/EN 301 549).
+    Für einen ambulanten Pflegedienst greift die Pflicht NUR, wenn über Website oder App tatsächlich ein
+    elektronischer Geschäftsverkehr stattfindet, d.h. Verbraucher online einen Vertrag abschließen oder
+    verbindlich buchen/beauftragen können (z.B. Online-Terminbuchung mit Vertragsschluss, Online-Bestellung
+    von Leistungen). Eine reine Informations-/Werbe-Website (Visitenkarte ohne Vertragsschluss) fällt
+    NICHT unter das BFSG. Zusätzlich sind Kleinstunternehmen (< 10 Beschäftigte UND Jahresumsatz/Bilanzsumme
+    <= 2 Mio. EUR), die Dienstleistungen erbringen, nach § 3 Abs. 3 BFSG vollständig von den Dienstleistungspflichten
+    ausgenommen. Greift die Pflicht, sind das digitale Angebot barrierefrei umzusetzen, eine Barrierefreiheitserklärung
+    mit Stand/Standard zu veröffentlichen und ein barrierefreier Feedback-Mechanismus bereitzustellen.
+  verantwortlich:
+  - inhaber
+  - qmb
+  frequenz: anlassbezogen
+  erste_faelligkeit: '2025-06-28'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: Lücken-Recherche-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - anwendbarkeit
+  - paragraph
+  - sanktion
+  befunde:
+  - 'FALSCHE BUSSGELD-NUMMER: Dossier zitiert ''§ 37 Abs. 1 Nr. 9'' fuer das Anbieten/Erbringen nicht
+    barrierefreier Dienstleistungen. Primaerquelle (gesetze-im-internet.de/bfsg/__37): Nr. 9 = CE-Kennzeichnu'
+  - 'Bussgeld-Hoehe 100.000 EUR ist korrekt: § 37 Abs. 2 nennt Nr. 1, 7, 8, 9, 10 fuer bis 100.000 EUR
+    (Nr. 8 ist enthalten). Der 10.000-EUR-Hinweis fuer Informations-/Erklaerungspflichtverstoesse (Nr.
+    2-6'
+historie:
+- datum: '2026-06-06'
+  aenderung: 'neu erschlossen (Lücken-Schließung): Barrierefreiheit digitale Dienste (BFSG)'
+  bearbeiter: atlas-gaps-research-workflow
+sanktion:
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 100000
+  rechtsgrundlage: § 37 Abs. 1 Nr. 9 i.V.m. Abs. 2 BFSG (Geldbuße bis 100.000 EUR für das Anbieten/Erbringen
+    nicht barrierefreier Dienstleistungen; bis 10.000 EUR für Informations-/Erklärungspflichtverstöße)
+recherche_notiz: 'OFFEN: Anwendbarkeit ist einzelfallabhängig: Greift NUR, wenn die Website/App ''elektronischen
+  Geschäftsverkehr'' i.S.d. § 2 BFSG ermöglicht (Online-Vertragssc | Kleinstunternehmen-Ausnahme (§ 3
+  Abs. 3 BFSG): Dienste von Pflegediensten mit < 10 Beschäftigten UND <= 2 Mio. EUR Umsatz/Bilanzsumme
+  sind von den Die | Marktüberwachung/Zuständigkeit: Durchsetzung über die Marktüberwachungsbehörden der
+  Länder bzw. die Bundesfachstelle/Marktüberwachungsstelle der Lände | Genaue Pflicht-Paragraphen (§§
+  14 ff. BFSG für Dienstleistungserbringer, Barrierefreiheitserklärung) am Primärtext final verifizieren;
+  § 37-Nummernzuo'

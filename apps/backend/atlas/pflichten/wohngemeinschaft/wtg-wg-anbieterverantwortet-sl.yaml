@@ -1,0 +1,88 @@
+id: wtg-wg-anbieterverantwortet-sl
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Saarland)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Saarländisches Gesetz zur Sicherung der Wohn-, Betreuungs- und Pflegequalität volljähriger Menschen
+    mit Pflege- und Unterstützungsbedarf und volljähriger Menschen mit Behinderung (Saarländisches Wohn-,
+    Betreuungs- und Pflegequalitätsgesetz) — Kurzform weiterhin oft "Landesheimgesetz Saarland (HeimG
+    SL / LHeimGS)". Aktuelle Fassung in Kraft seit 5.5.2017 (Änderungsgesetz Nr. 1921 vom 15.3.2017).
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: 'https://www.haufe.de/id/norm/landesheimgesetz-saarland-1-anwendungsbereich-HI2186934_p1.html
+    ; offizielle Heimaufsicht: https://www.saarland.de/masfg/DE/portale/sozialesleben/leistungensoziales/heimaufsicht/heimaufsicht.html
+    ; Gesetzes-PDF (Ministerium): https://www.saarland.de/SharedDocs/Downloads/DE/msgff/tp_soziales/downloads_heimaufsicht/download_heimgesetz.pdf
+    ; BIVA-Volltext-PDF: https://www.biva.de/dokumente/gesetze/SL-Landesheimgesetz-Saarland-LHeimGS.pdf'
+  abgerufen: '2026-06-06'
+  fassung: Aktuelle Fassung in Kraft seit 5.5.2017; geändert durch Gesetz Nr. 1921 vom 15.3.2017 (Titel-
+    und Geltungsbereichsänderu
+  fundstelle_in_quelle: § 1 (Anwendungsbereich — nennt stationäre Einrichtungen, Einrichtungen des ambulant
+    betreuten Wohnens [= nicht selbstorganisierte ambulant betreute WGs, andere gemeinschaftliche Wohnformen,
+    Servicewoh
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - SL
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Saarland: JA, teilweise — erfasst sind "Einrichtungen des ambulant betreuten Wohnens", gesetzlich
+    definiert als NICHT selbstorganisierte ambulant betreute Wohngemeinschaften, andere gemeinschaftliche
+    Wohnformen und Servicewohnanlagen (§ 1). Damit gilt: anbieterverantwortete / nicht-selbstorganisierte
+    ambulant betreute WGs und Intensivpflege-Wohnformen sind erfasst; SELBSTORGANISIERTE (selbstbestimmte)
+    ambulant betreute WGs sind vom Anwendungsbereich AUSGENOMMEN. Anders als bei stationären Einrichtungen
+    erfolgt die Heimaufsichtsprüfung dieser ambulant betreuten Wohnformen nur ANLASSBEZOGEN, nicht jährlich/regelmäßig.
+    Pflichten: Anzeigepflicht gegenüber der Heimaufsicht für ALLE erfassten Wohn-/Pflegeformen — inkl.
+    ambulanter Pflegedienste und nicht-selbstorganisierter ambulant betreuter WGs; Ziel: keine gewerbliche
+    Pflegeform bleibt der staatlichen Aufsicht unbekannt. | Ambulante Pflegedienste: anlassbezogene Strukturprüfung
+    durch die Heimaufsicht (unangemeldet), keine regelmäßige/jährliche Prüfung; Pflege-/Ergebnisqualität
+    bleibt beim Medizinischen Dienst der Pflegekassen. | Ambulante Pflegedienste: Befugnis der Heimaufsicht
+    zu anlassbezogenen Abrechnungsprüfungen bei Hinweisen/Beschwerden. | Erweitertes Führungszeugnis für
+    Mitarbeitende (innerhalb gesetzter Fristen vorzulegen). | Nicht-selbstorganisierte ambulant betreute
+    WGs / gemeinschaftliche Wohnformen / Servicewoh'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - Record bezeichnet das Gesetz primär als 'Landesheimgesetz Saarland (HeimG SL / LHeimGS)'. Der amtliche
+    Titel ist 'Saarländisches Gesetz zur Sicherung der Wohn-, Betreuungs- und Pflegequalität ... (Saa
+  - Die offiziellen Quellen nennen über die drei §1-Kategorien hinaus weitere stationäre/teilstationäre
+    Formen (stationäre Hospize, Kurzzeitpflege, Tages- und Nachtpflege). Tages-/Nachtpflege wurde mit
+    de
+  - 'Die im Record selbst gelisteten open_questions bleiben bestehen: genaue Paragraphennummern für Anzeigepflicht/Prüfumfang/Definition
+    ''selbstorganisiert'', konkrete personelle/bauliche Mindestanforderung'
+  - 'Saarländische Heimaufsicht-Hauptseite (saarland.de/masfg/...heimaufsicht.html) liefert HTTP 403;
+    Verifikation erfolgte stattdessen über pflege-portal-saar.de (Saarländische Pflegegesellschaft), Haufe '
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Saarland
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): JA — und das ist der entscheidende SL-Sonderfall:
+  Anders als die meisten Bundesländer (und anders als die §36-IfSG-Erwartung, dass der reguläre ambulante
+  Dienst NICHT vom Heimrecht erfasst ist) hat das Saarland mit der Novelle 2017 die Heimaufsicht ERSTMALS
+  ausdrücklich auf reguläre ambulante Pflege | OFFEN: Genaue Paragraphennummern für Anzeigepflicht, Prüfumfang
+  und Definition ''selbstorganisiert'' konnten nicht final verifiziert werden — die offizielle Ge | OFFEN:
+  Konkrete Kriterien, ab wann eine ambulant betreute WG als ''selbstorganisiert'' (= ausgenommen) vs.
+  ''nicht selbstorganisiert/anbieterverantwortet'' (= er'

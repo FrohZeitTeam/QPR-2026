@@ -1,0 +1,79 @@
+id: wtg-wg-anbieterverantwortet-he
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Hessen)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: HGBP — Hessisches Gesetz über Betreuungs- und Pflegeleistungen (vom 7. März 2012)
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.biva.de/dokumente/gesetze/HE-Hessisches-Betreuungs-und-Pflegegesetz-HBPG.pdf
+  abgerufen: '2026-06-06'
+  fassung: 'Gesamtausgabe gültig 23.12.2025 bis 31.12.2026; letzte berücksichtigte Änderung: zuletzt geändert
+    durch Artikel 3 des Ge'
+  fundstelle_in_quelle: § 2 (Geltungsbereich), § 9 (Anforderungen), § 11 (Betriebsaufnahme, Anzeigen),
+    § 14 (Prüfung), § 12 (Befreiungen), § 1 (Aufgabe und Ziel); GVBl. 2012, 34; Gliederungs-Nr. 34-69
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - HE
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Hessen: JA, anbieterverantwortet — traegerorganisierte/anbieterverantwortete ambulant betreute
+    Wohngemeinschaften werden heimrechtlich als "Einrichtungen auf Dauer" nach § 2 Abs. 1 Satz 1 Nr. 1
+    Buchst. d HGBP eingeordnet (so ausdruecklich die offizielle "Handlungsempfehlung Traegergestuetzte
+    ambulante Wohngemeinschaften" der hessischen Betreuungs- und Pflegeaufsicht/HLfGP). Folge: zunaechst
+    gelten saemtliche Anforderungen des HGBP und der HGBPAV wie fuer ein Heim (Konzeption, Einrichtungsleitung,
+    bauliche/personelle Mindeststandards, regelmaessige Pruefung, Mitwirkungsrecht/Einrichtungsbeirat),
+    mit der Moeglichkeit, sich von einzelnen Anforderungen nach § 12 HGBP / § 1 HGBPAV befreien zu lassen,
+    um den WG-Besonderheiten Rechnung zu tragen (Einzelfallentscheidung). Abgrenzungs-Kriterien: Strukturverantwortung
+    des Traegers, Initiative vom Traeger, 24-h-Gesamtverantwortung, Traeger zugleich Vermieter; Betreuungspauschale
+    darf nicht erheblich ueber 20% der Miete inkl. Betriebskosten liegen. NEIN fuer selbstbestimmte/selbstverantwortete
+    WGs: diese fallen aus dem Anwendungsbereich des HGBP heraus, wenn Eigenverantwortung/Selbstbestimmung
+    und Unabhaengigkeit der Bewohner von Dritten (Vermieter, Pflegedienst, Initiator) gewaehrleistet sind
+    und sonstige Betreuungsleistungen nur untergeordnet sind (§ 2 Abs. 4 Nr. 1 — Ausnahme fuer betreute
+    Wohnformen mit nur allgemeinen, frei wae'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'Detailpunkt: Die ''20%-Grenze'' (Betreuungspauschale max. ~20% der Miete inkl. Betriebskosten) und
+    der ''24-h-Gesamtverantwortung''-Test stammen aus der Handlungsempfehlung der hessischen Aufsicht,
+    nicht '
+  - 'Detailpunkt: Die konkreten baulichen/personellen Mindestwerte und die Befreiungsmoeglichkeit nach
+    § 12 HGBP / § 1 HGBPAV (max. 5 Jahre befristet) wurden nicht im Volltext der HGBPAV verifiziert; Recor'
+  - 'Hinweis (kein Fehler): § 24 wurde zuletzt von ''2025'' auf ''2026'' verlaengert (Gesetzentwurf der
+    Landesregierung, Drs. 21/2382); die Befristung bis 31.12.2026 ist damit aktuell bestaetigt. Eine Nachfolg'
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Hessen
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): JA — anders als die meisten Länder-Heimgesetze
+  erfasst das HGBP regulaere ambulante Dienste ausdruecklich. § 2 Abs. 1 Satz 1 Nr. 2 unterstellt dem
+  Gesetz die "Betreuung oder Pflege von Betreuungs- und Pflegebeduerftigen in ambulanter Form (ambulante
+  Betreuungs- und Pflegedienste)" — d.h. Pflege in d | OFFEN: Es gibt in Hessen KEIN explizites Trennungsgebot
+  ''anbieterverantwortet'' im Gesetzeswortlaut (wie z.B. in WTG-Laendern formuliert); die Trennung von
+  Mi | OFFEN: Konkrete bauliche und personelle Mindestwerte (Fachkraftquote, Raumgroessen) stehen nicht
+  im HGBP selbst, sondern in der HGBPAV bzw. Heimmindestbauver'

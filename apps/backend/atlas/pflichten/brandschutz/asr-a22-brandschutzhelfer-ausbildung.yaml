@@ -7,12 +7,14 @@ tags:
 - fortbildung
 - dguv-information-205-023
 quelle:
-  gesetz: DGUV Information 205-023 (Brandschutzhelfer — Ausbildung und Befähigung) i. V. m. ASR A2.2 Punkt 7.3 und § 12 Arbeitsschutzgesetz
-    (Unterweisung)
+  gesetz: DGUV Information 205-023 (Brandschutzhelfer — Ausbildung und Befähigung) i. V. m. ASR A2.2 Punkt
+    7.3 und § 12 Arbeitsschutzgesetz (Unterweisung)
   paragraph: DGUV Information 205-023 Abschnitt 3 (Ausbildung) und Abschnitt 4 (Fortbildung)
   link: https://publikationen.dguv.de/regelwerk/dguv-informationen/1011/brandschutzhelfer-ausbildung-und-befaehigung
-  abgerufen: 2026-05-30
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: Abschnitte 3-4, insbesondere Empfehlung „Fortbildung in Abständen von 3-5 Jahren"
+  fassung: DGUV Information 205-023, Ausgabe/Stand November 2019 (Erstausgabe Februar 2014); ASR A2.2
+    Ausgabe Mai 2018 (zul. geänd.
 geltungsbereich:
   rechtsform:
   - alle
@@ -28,12 +30,12 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: schulung
-  beschreibung: Bestellte Brandschutzhelfer müssen vor Aufnahme ihrer Aufgabe theoretisch und praktisch ausgebildet werden.
-    Die Theorie umfasst Grundzüge des Brandschutzes, betriebliche Brandschutzorganisation, Verhalten im Brandfall. Die Praxis
-    umfasst insbesondere die Handhabung von Feuerlöscheinrichtungen (Löschübung mit Feuerlöscher). Ausbildungsdauer laut DGUV
-    Information 205-023 in der Regel 2-4 Stunden inkl. praktischer Übung. Eine Auffrischung wird in Abständen von 3-5 Jahren
-    empfohlen sowie anlassbezogen (z. B. nach Brandfall, bei wesentlichen Änderungen in der Brandschutzorganisation oder bei
-    neuen Brandgefahren).
+  beschreibung: Bestellte Brandschutzhelfer müssen vor Aufnahme ihrer Aufgabe theoretisch und praktisch
+    ausgebildet werden. Die Theorie umfasst Grundzüge des Brandschutzes, betriebliche Brandschutzorganisation,
+    Verhalten im Brandfall. Die Praxis umfasst insbesondere die Handhabung von Feuerlöscheinrichtungen
+    (Löschübung mit Feuerlöscher). Ausbildungsdauer laut DGUV Information 205-023 in der Regel 2-4 Stunden
+    inkl. praktischer Übung. Eine Auffrischung wird in Abständen von 3-5 Jahren empfohlen sowie anlassbezogen
+    (z. B. nach Brandfall, bei wesentlichen Änderungen in der Brandschutzorganisation oder bei neuen Brandgefahren).
   verantwortlich:
   - inhaber
   - pdl
@@ -46,8 +48,8 @@ pflicht:
 sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 30000
-  rechtsgrundlage: § 25 Abs. 1 Nr. 1 i. V. m. § 22 Abs. 3 ArbSchG (Mittelbar — eine Bestellung ohne befähigende Ausbildung
-    erfüllt § 10 Abs. 2 ArbSchG nicht)
+  rechtsgrundlage: § 25 Abs. 1 Nr. 1 i. V. m. § 22 Abs. 3 ArbSchG (Mittelbar — eine Bestellung ohne befähigende
+    Ausbildung erfüllt § 10 Abs. 2 ArbSchG nicht)
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -62,30 +64,45 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: 2026-05-30
   aenderung: initial erfasst (KI-Recherche memory-only, Quellen noch menschlich zu verifizieren)
   bearbeiter: claude-opus-4.7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools, alle Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review.
-  ACHTUNG TRENNUNG PFLICHT/EMPFEHLUNG: Die Ausbildung als solche ist Pflicht (ohne befähigende Ausbildung ist die Bestellung
-  nach § 10 Abs. 2 ArbSchG / ASR A2.2 leer). Die konkrete Auffrischungs-Frequenz „alle 3-5 Jahre" ist jedoch eine DGUV-EMPFEHLUNG
-  aus DGUV Information 205-023, keine verbindliche Frist aus ArbSchG/ArbStättV/ASR. Konservativ als `alle-3-jahre` im Schema
-  eingetragen — Validator und Reviewer sollten bewerten, ob `alle-3-jahre` zu streng oder ob das wegen der Schema-Enums (kein
-  „alle-3-bis-5-jahre") so die ehrlichste Annäherung ist. Alternativ ist `anlassbezogen` zu erwägen, dann aber im Produkt
-  zusätzlich als Soll-Erinnerung. Die Sanktions-Rechtsgrundlage ist nur mittelbar (keine eigene Sanktionsnorm für die DGUV
-  Information selbst), Bußgeld bis 30.000 EUR setzt voraus dass die Aufsicht die unzureichende Ausbildung als Verstoß gegen
-  die Bestellungspflicht ArbSchG wertet — vor Atlas-Reife juristisch prüfen lassen. Siehe Hauptpflicht asr-a22-brandschutzhelfer.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage KORRIGIEREN:
+  YAML zitiert ''§ 25 Abs. 1 Nr. 1 i. V. m. § 22 Abs. 3 ArbSchG'' — das ist falsch verknüpft. Die 30.000-EUR-Geldbuß
+  FIX: quelle.fundstelle_in_quelle KORRIGIEREN: ''Abschnitte 3-4'' ist falsch. Korrekte Gliederung der
+  DGUV Information 205-023: 1 Vorbemerkung, 2 Inhalte der  FIX: quelle.paragraph KORRIGIEREN: ''Abschnitt
+  3 (Ausbildung) und Abschnitt 4 (Fortbildung)'' → ''Abschnitt 2 (Inhalte) + Abschnitt 3 (Dauer); Wiederholung
+  Ab OFFEN: Genaue Höhe einer realistisch verhängten Geldbuße: 30.000 EUR ist nur das gesetzliche Maximum
+  nach § 25 Abs. 2 ArbSchG u OFFEN: Ob die Ausgabe der DGUV Information 205-023 zwischen 11/2019 und 2026
+  neu aufgelegt wurde (aktuellste Fassung am Stichta || Recherche ohne Live-Web-Tools, alle Quellen-Links
+  und §-Nummern manuell verifizieren vor Atlas-Reife review. ACHTUNG TRENNUNG PFLICHT/EMPFEHLUNG: Die
+  Ausbildung als solche ist Pflicht (ohne befähigende Ausbildung ist die Bestellung nach § 10 Abs. 2 ArbSchG
+  / ASR A2.2 leer). Die konkrete Auffrischungs-Frequenz „alle 3-5 Jahre" ist jedoch eine DGUV-EMPFEHLUNG
+  aus DGUV Information 205-023, keine verbindliche Frist aus ArbSchG/ArbStättV/ASR. Konservativ als `alle-3-jahre`
+  im Schema eingetragen — Validator und Reviewer sollten bewerten, ob `alle-3-jahre` zu streng oder ob
+  das wegen der Schema-Enums (kein „alle-3-bis-5-jahre") so die ehrlichste Annäherung ist. Alternativ
+  ist `anlassbezogen` zu erwägen, dann aber im Produkt zusätzlich als Soll-Erinnerung. Die Sanktions-Rechtsgrundlage
+  ist nur mittelbar (keine eigene Sanktionsnorm für die DGUV Information selbst), Bußgeld bis 30.000 EUR
+  setzt voraus dass die Aufsicht die unzureichende Ausbildung als Verstoß gegen die Bestellungspflicht
+  ArbSchG wertet — vor Atlas-Reife juristisch prüfen lassen. Siehe Hauptpflicht asr-a22-brandschutzhelfer.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solo-Selbststaendige ohne weitere Beschaeftigte muessen keine Brandschutzhelfer bestellen (ArbSchG/ASR A2.2
-      setzen Beschaeftigte voraus) — Ausbildungspflicht entfaellt entsprechend. Bei Einstellung der ersten Mitarbeitenden
-      wird die Hauptpflicht (Bestellung Brandschutzhelfer) und damit auch deren Ausbildung relevant.
+    begruendung: Solo-Selbststaendige ohne weitere Beschaeftigte muessen keine Brandschutzhelfer bestellen
+      (ArbSchG/ASR A2.2 setzen Beschaeftigte voraus) — Ausbildungspflicht entfaellt entsprechend. Bei
+      Einstellung der ersten Mitarbeitenden wird die Hauptpflicht (Bestellung Brandschutzhelfer) und damit
+      auch deren Ausbildung relevant.
     next_steps:
     - Bei erster Einstellung Brandschutzhelfer bestellen und ausbilden lassen
     review_in_monaten: 12
@@ -94,9 +111,9 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Mindestens ein Brandschutzhelfer ist bestellt — Ausbildungsnachweis (Theorie + Praxis inkl. Loeschuebung
-      gem. DGUV Information 205-023, Abschnitt 3) ist Pflicht vor Aufnahme der Taetigkeit. DGUV-Empfehlung: Auffrischung alle
-      3-5 Jahre, daher Schulungszertifikat aktuell halten.'
+    begruendung: 'Mindestens ein Brandschutzhelfer ist bestellt — Ausbildungsnachweis (Theorie + Praxis
+      inkl. Loeschuebung gem. DGUV Information 205-023, Abschnitt 3) ist Pflicht vor Aufnahme der Taetigkeit.
+      DGUV-Empfehlung: Auffrischung alle 3-5 Jahre, daher Schulungszertifikat aktuell halten.'
     next_steps:
     - Schulungszertifikate aller bestellten Brandschutzhelfer pruefen
     - 'Bei aelter als 3-5 Jahre: Auffrischungsschulung beauftragen'
@@ -109,11 +126,37 @@ inferenz:
       eq: 0
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald Beschaeftigte vorhanden sind, verlangt ASR A2.2 Punkt 7.3 die Bestellung ausreichender Brandschutzhelfer
-      (Hauptpflicht asr-a22-brandschutzhelfer) — und deren befaehigende Ausbildung (Theorie + Praxis) ist gem. DGUV Information
-      205-023 vor Aufnahme der Taetigkeit Pflicht. Ohne Ausbildung erfuellt die Bestellung § 10 Abs. 2 ArbSchG nicht.
+    begruendung: Sobald Beschaeftigte vorhanden sind, verlangt ASR A2.2 Punkt 7.3 die Bestellung ausreichender
+      Brandschutzhelfer (Hauptpflicht asr-a22-brandschutzhelfer) — und deren befaehigende Ausbildung (Theorie
+      + Praxis) ist gem. DGUV Information 205-023 vor Aufnahme der Taetigkeit Pflicht. Ohne Ausbildung
+      erfuellt die Bestellung § 10 Abs. 2 ArbSchG nicht.
     next_steps:
     - Zunaechst Brandschutzhelfer bestellen (Hauptpflicht)
     - Ausbildung 2-4h Theorie + Praxis bei zertifiziertem Anbieter buchen
     - Schulungszertifikat als Nachweis aufbewahren
     review_in_monaten: 3
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'sanktion.rechtsgrundlage KORRIGIEREN: YAML zitiert ''§ 25 Abs. 1 Nr. 1 i. V. m. § 22 Abs. 3 ArbSchG''
+    — das ist falsch verknüpft. Die 30.000-EUR-Geldbuße folgt aus § 25 Abs. 1 Nr. 2 Buchst. a i. V. m.
+    §'
+  - 'quelle.fundstelle_in_quelle KORRIGIEREN: ''Abschnitte 3-4'' ist falsch. Korrekte Gliederung der DGUV
+    Information 205-023: 1 Vorbemerkung, 2 Inhalte der Ausbildung (2.1 Theorie, 2.2 Praxis), 3 Dauer der '
+  - 'quelle.paragraph KORRIGIEREN: ''Abschnitt 3 (Ausbildung) und Abschnitt 4 (Fortbildung)'' → ''Abschnitt
+    2 (Inhalte) + Abschnitt 3 (Dauer); Wiederholung Abschnitt 5''.'
+  - 'pflicht.beschreibung PRÄZISIEREN: ''Ausbildungsdauer ... in der Regel 2-4 Stunden inkl. praktischer
+    Übung'' ist ungenau. DGUV 205-023 Abschnitt 3 nennt für die Theorie mindestens 2 Unterrichtseinheiten '
+  - 'quelle.gesetz: kanonischer DGUV-Titel ist nur ''Brandschutzhelfer'' (der Zusatz ''Ausbildung und
+    Befähigung'' ist eine BG-Varianten-Bezeichnung, z. B. BG Verkehr/BG ETEM). Ggf. Klammerzusatz als
+    alternati'
+  - 'Rechtsgrundlage der eigentlichen PFLICHT schärfen: Statt nur ''§ 10 Abs. 2 ArbSchG'' belastbar =
+    § 10 Abs. 1 (Maßnahmen für Brandbekämpfung/Evakuierung) + Abs. 2 (Benennung u. angemessene Ausbildung
+    der'

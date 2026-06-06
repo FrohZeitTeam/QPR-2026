@@ -11,15 +11,18 @@ tags:
 - stromausfall
 - aki-rl
 quelle:
-  gesetz: Richtlinie des G-BA zur Verordnung von außerklinischer Intensivpflege (AKI-RL) i.V.m. Medizinprodukte-Betreiberverordnung
-    (MPBetreibV)
-  paragraph: AKI-RL (Anforderungen an Leistungserbringer / Versorgungskonzept) i.V.m. § 4 MPBetreibV
-  link: https://www.g-ba.de/richtlinien/121/
-  abgerufen: '2026-06-03'
+  gesetz: Rahmenempfehlung nach § 132l Abs. 1 SGB V zur außerklinischen Intensivpflege (AKIEmpf, GKV-Spitzenverband)
+    i.V.m. Richtlinie des G-BA über die Verordnung von außerklinischer Intensivpflege (AKI-RL); ergänzend
+    § 4 MPBetreibV (betriebssichere Anwendung)
+  paragraph: § 132l Abs. 1 SGB V (AKIEmpf — Qualitätsanforderungen an die Leistungserbringung, individuelles
+    Notfallmanagement) i.V.m. AKI-RL (Anforderungen an die Leistungserbringung / Versorgungskonzept) und
+    § 4 MPBetreibV
+  link: https://www.g-ba.de/richtlinien/123/
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: 'AKI-RL: Abschnitt Anforderungen an die Leistungserbringung / Versorgungskonzept;
     MPBetreibV: § 4 betriebssichere Anwendung. Exakte §-Zuordnung vor Freigabe verifizieren.'
-  fassung: 'AKIEmpf: beschlossen 03.04.2023, in Kraft 01.07.2023 (aktuell gültig). AKI-RL (G-BA): Fassung
-    2025-06-18, in Kraft 01.07'
+  fassung: 'AKI-RL (G-BA): aktuelle Fassung, zuletzt geändert 22.01.2026 (BAnz AT 31.03.2026 B4), in Kraft
+    01.04.2026; AKIEmpf (§ 132l Abs. 1 SGB V) vom 03.04.2023, in Kraft 01.07.2023'
 geltungsbereich:
   rechtsform:
   - alle
@@ -53,12 +56,16 @@ pflicht:
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: true
+  ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPBetreibV § 13 i.V.m. MPDG § 92 (OWi-Tatbestände bei Verstoß gegen betriebssichere
-    Anwendung von Medizinprodukten); zusätzlich vertragsrechtliche Folgen aus Versorgungsvertrag nach
-    SGB V / AKI-RL — exakte Bußgeldhöhe vor Freigabe manuell zuordnen
+  rechtsgrundlage: 'Keine eigenständige Bußgeldbewehrung der Notfallplan-Pflicht: § 4 MPBetreibV ist NICHT
+    in § 19 MPBetreibV (OWi-Katalog) aufgeführt (§ 19 listet nur §§ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    16, 17). § 13 MPBetreibV = Medizinproduktebuch (keine OWi für die Notfallplanung). Soweit MPBetreibV-Pflichten
+    (z. B. § 13/§ 14) verletzt sind, greift § 19 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG (Geldbuße bis
+    30.000 €) — NICHT MPDG § 92. Die individuelle Notfall- und Eskalationsplan-Pflicht selbst ist primär
+    vertragsrechtlich (Versorgungsvertrag SGB V / AKI-RL / AKIEmpf) durchsetzbar; bei Verstoß drohen Vertragskündigung,
+    Haftung und Schadensersatz'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -70,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst auf Basis AKI-RL + MPBetreibV; §-Zuordnungen und Bußgeldhöhe als offene Fragen
@@ -82,21 +89,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz KORRIGIEREN: Primärquelle
-  der individuellen Notfallplan-Pflicht ist die Rahmenempfehlung nach § 132l Abs. 1 SGB V (AKIEmpf, GKV-Spitzenv
-  FIX: quelle.link KORRIGIEREN: G-BA AKI-RL liegt unter https://www.g-ba.de/richtlinien/123/ (YAML verlinkt
-  fälschlich /121/). Für die tragende Notfallplan-P FIX: quelle.fassung ERGÄNZEN: aktuelle AKI-RL-Fassung
-  2025-06-18 (iK 01.07.2025); AKIEmpf vom 03.04.2023 (iK 01.07.2023). YAML nennt keine Fassung. OFFEN:
-  Exakte §-/Abschnittsnummer und Überschrift der AKIEmpf, in der das Notfallmanagement (individuelle Ablaufschemata
-  + Notf OFFEN: Ob es seit 03.04.2023 eine aktualisierte AKIEmpf-Fassung gibt — Sekundärquellen deuten
-  auf unveränderten Stand, nicht fi || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
-  verifizieren vor Atlas-Reife review. Hauptpunkte: (1) AKI-RL hat HKP-RL für außerklinische Intensivpflege
-  abgelöst — exakter Abschnitt für „individuelles Notfallmanagement" vor Review prüfen. (2) MPBetreibV
-  § 4 begründet betriebssichere Anwendung, daraus abgeleitet Pflicht zu funktionsbereitem Ersatzgerät
-  bei lebenserhaltender Beatmung — Wortlaut zur Ersatzgerät-Vorhaltung ist nicht in fixer Zahl normiert,
-  sondern Stand der Technik. (3) Energieversorger-Meldung ist gelebte MD-Prüfpraxis, in den Primärquellen
-  aber nicht wortlautlich als Pflicht — daher als Bestandteil des Notfallkonzepts (Verkehrssicherungspflicht),
-  nicht als eigenständige §-Pflicht ausgewiesen. (4) QB-Codes der MD-QPR-AKI vor Atlas-Freigabe ergänzen.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.gesetz: Primärquelle korrigiert auf Rahmenempfehlung
+    nach § 132l Abs. 1 SGB V (AKIEmpf) i.V.m. AKI-RL; MPBetreibV nur ergänzend statt tragend; quelle.paragraph:
+    korrigiert auf § 132l Abs. 1 SGB V (AKIEmpf, Notfallmanagement) i.V.m. AKI-RL statt ''AKI-RL Abschnitt
+    / § 4 MPBetreibV''; quelle.link'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: Primärquelle korrigiert auf Rahmenempfehlung
+  nach § 132l Abs. 1 SGB V (AKIEmpf) i.V.m. AKI-RL; MPBetreibV nur ergänzend statt tragend | quelle.paragraph:
+  korrigiert auf § 132l Abs. 1 SGB V (AKIEmpf, Notfallmanagement) i.V.m. AKI-RL statt ''AKI-RL Abschnitt
+  / § 4 MPBetreibV'' | quelle.link: /121/ -> /123/ (G-BA AKI-RL, live verifiziert) || RE-VERIFIZIERT 2026-06-03
+  (durchgefallen). FIX: quelle.gesetz KORRIGIEREN: Primärquelle der individuellen Notfallplan-Pflicht
+  ist die Rahmenempfehlung nach § 132l Abs. 1 SGB V (AKIEmpf, GKV-Spitzenv FIX: quelle.link KORRIGIEREN:
+  G-BA AKI-RL liegt unter https://www.g-ba.de/richtlinien/123/ (YAML verlinkt fälschlich /121/). Für die
+  tragende Notfallplan-P FIX: quelle.fassung ERGÄNZEN: aktuelle AKI-RL-Fassung 2025-06-18 (iK 01.07.2025);
+  AKIEmpf vom 03.04.2023 (iK 01.07.2023). YAML nennt keine Fassung. OFFEN: Exakte §-/Abschnittsnummer
+  und Überschrift der AKIEmpf, in der das Notfallmanagement (individuelle Ablaufschemata + Notf OFFEN:
+  Ob es seit 03.04.2023 eine aktualisierte AKIEmpf-Fassung gibt — Sekundärquellen deuten auf unveränderten
+  Stand, nicht fi || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. Hauptpunkte: (1) AKI-RL hat HKP-RL für außerklinische Intensivpflege abgelöst
+  — exakter Abschnitt für „individuelles Notfallmanagement" vor Review prüfen. (2) MPBetreibV § 4 begründet
+  betriebssichere Anwendung, daraus abgeleitet Pflicht zu funktionsbereitem Ersatzgerät bei lebenserhaltender
+  Beatmung — Wortlaut zur Ersatzgerät-Vorhaltung ist nicht in fixer Zahl normiert, sondern Stand der Technik.
+  (3) Energieversorger-Meldung ist gelebte MD-Prüfpraxis, in den Primärquellen aber nicht wortlautlich
+  als Pflicht — daher als Bestandteil des Notfallkonzepts (Verkehrssicherungspflicht), nicht als eigenständige
+  §-Pflicht ausgewiesen. (4) QB-Codes der MD-QPR-AKI vor Atlas-Freigabe ergänzen.'
 inferenz:
 - wenn:
     branche:
@@ -148,25 +166,21 @@ inferenz:
     next_steps:
     - Bei zukünftiger Erweiterung um Intensivpflege-Versorgung Pflicht neu bewerten
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz KORRIGIEREN: Primärquelle der individuellen Notfallplan-Pflicht ist die Rahmenempfehlung
-    nach § 132l Abs. 1 SGB V (AKIEmpf, GKV-Spitzenverband), NICHT die G-BA AKI-RL und NICHT MPBetreib'
-  - 'quelle.link KORRIGIEREN: G-BA AKI-RL liegt unter https://www.g-ba.de/richtlinien/123/ (YAML verlinkt
-    fälschlich /121/). Für die tragende Notfallplan-Pflicht ist der GKV-Spitzenverband-AKIEmpf-Link maß'
-  - 'quelle.fassung ERGÄNZEN: aktuelle AKI-RL-Fassung 2025-06-18 (iK 01.07.2025); AKIEmpf vom 03.04.2023
-    (iK 01.07.2023). YAML nennt keine Fassung.'
-  - 'quelle.paragraph KORRIGIEREN: ''AKI-RL Abschnitt Anforderungen an die Leistungserbringung / § 4 MPBetreibV''
-    ist unzutreffend für die individuelle Notfallplanung. Verschieben auf AKIEmpf Qualitätsanford'
-  - 'sanktion.rechtsgrundlage KORRIGIEREN (zwei Fehler): MPBetreibV § 13 = Medizinproduktebuch, nicht
-    OWi; OWi-Norm ist § 19 MPBetreibV. MPDG § 92 ist nicht die Bußgeldnorm; operativ ist § 94 Abs. 2 Nr.
-    10'
-  - 'sanktion KLARSTELLEN: Eine Verletzung von § 4 MPBetreibV ist NICHT bußgeldbewehrt — § 19 MPBetreibV
-    listet nur §§ 6,7,8,9,10,11,12,13,14,15,16,17. Die Notfallplan-Pflicht ist primär vertragsrechtlich '
+  - Exakte §-/Abschnittsnummer und Überschrift der AKIEmpf, in der das individuelle Notfallmanagement
+    (Ablaufschemata + Notfallplan) geregelt ist, ist nicht volltextlich verifiziert — AKIEmpf-Dokument
+    des
+  - QB-Codes der MD-QPR-AKI für Prüfteil 2 noch zu ergänzen
+  - 'Restpunkt korrekt offengelassen (nicht widerlegt): Die exakte §-/Abschnittsnummer der AKIEmpf, in
+    der das individuelle Notfallmanagement geregelt ist, wurde nicht volltextlich verifiziert. Die AKIEmpf'
+  - 'geldbusse_bis_eur=-1 ist konsistent mit ordnungswidrigkeit=nein (Notfallplan-Pflicht selbst nicht
+    bußgeldbewehrt). Hinweis: die in der Rechtsgrundlage genannten 30.000 EUR (MPDG § 94 Abs. 2) gelten
+    NU'

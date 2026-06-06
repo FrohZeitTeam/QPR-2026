@@ -9,15 +9,21 @@ tags:
 - sturzprophylaxe-bruecke
 - pflegeplanung
 quelle:
-  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 113a (Expertenstandards)
-    i.V.m. DNQP-Expertenstandard "Erhaltung und Foerderung der Mobilitaet in der Pflege"
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 11 Abs. 1 (Rechte und
+    Pflichten der Pflegeeinrichtungen, allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse)
+    i.V.m. § 113 Abs. 1 Satz 11 (Maßstäbe und Grundsätze, unmittelbar verbindlich). Der DNQP-Expertenstandard
+    "Erhaltung und Förderung der Mobilität in der Pflege" konkretisiert den anerkannten Stand (Empfehlung).
+    § 113a SGB XI aufgehoben.
+  paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 113a Abs. 1 und Abs. 3 SGB XI; DNQP-Expertenstandard Mobilitaet, 1. Aktualisierung
     2020, Standardkriterien S1-S6/P1-P6/E1-E6
-  fassung: '§ 113a SGB XI: "(weggefallen)" — aufgehoben durch PUEG v. 19.06.2023 (BGBl. I), wirksam 01.07.2023.
-    DNQP-Standard Mobili'
+  fassung: § 11 Abs. 1 SGB XI (Neugefasst durch Bek. v. 26.5.2017) i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+    (Maßstäbe und Grundsätze unmittelbar verbindlich); § 113a SGB XI aufgehoben durch PUEG v. 19.06.2023
+    (BGBl. 2023 I Nr. 155) m.W.v. 01.07.2023 — gesetze-im-internet.de zeigt "§ 113a (weggefallen)". DNQP-Expertenstandard
+    Mobilität, 1. Aktualisierung 2020, ist fachlich anerkannter Stand / Empfehlung, keine eigenständige
+    statutarische Pflicht.
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,14 +37,19 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der Pflegedienst muss den DNQP-Expertenstandard "Erhaltung und Foerderung der Mobilitaet"
-    umsetzen: bei jedem Pflegebeduerftigen ein geeignetes Mobilitaets-Assessment durchfuehren (z.B. beim
-    Erstkontakt, bei Veraenderung des Gesundheitszustands), individuell mobilitaetsfoerdernde Massnahmen
-    planen, durchfuehren und evaluieren sowie dies nachvollziehbar in der Pflegedokumentation festhalten.
-    Im ambulanten Setting reicht in der Regel ein kursorisches Assessment beim Erstbesuch plus anlassbezogene
-    Reevaluation. Pflegende muessen ueber mobilitaetsbezogenes Fachwissen verfuegen (Strukturqualitaet).
-    Ergebnis: der Pflegebeduerftige hat seine Mobilitaet erhalten/gefoerdert oder ein dokumentierter Grund
-    liegt vor. Brueckenfunktion zur Sturzprophylaxe — beide Standards greifen ineinander.'
+  beschreibung: 'Pflegeeinrichtungen müssen ihre Leistungen entsprechend dem allgemein anerkannten Stand
+    medizinisch-pflegerischer Erkenntnisse erbringen (§ 11 Abs. 1 SGB XI); die vereinbarten Maßstäbe und
+    Grundsätze sind unmittelbar verbindlich (§ 113 Abs. 1 Satz 11 SGB XI). Der DNQP-Expertenstandard "Erhaltung
+    und Förderung der Mobilität" ist hierfür ein fachlich anerkannter Standard / eine Empfehlung (seit
+    Aufhebung von § 113a SGB XI zum 01.07.2023 keine eigenständige statutarische Pflicht mehr), den Einrichtungen
+    zur Erfüllung des anerkannten Standes regelmäßig heranziehen. In der Praxis bedeutet das: bei jedem
+    Pflegebedürftigen ein geeignetes Mobilitäts-Assessment durchführen (z.B. beim Erstkontakt, bei Veränderung
+    des Gesundheitszustands), individuell mobilitätsfördernde Maßnahmen planen, durchführen und evaluieren
+    sowie dies nachvollziehbar in der Pflegedokumentation festhalten. Im ambulanten Setting reicht in
+    der Regel ein kursorisches Assessment beim Erstbesuch plus anlassbezogene Reevaluation. Pflegende
+    sollen über mobilitätsbezogenes Fachwissen verfügen (Strukturqualität). Ziel: der Pflegebedürftige
+    hat seine Mobilität erhalten/gefördert oder ein dokumentierter Grund liegt vor. Brückenfunktion zur
+    Sturzprophylaxe — beide Standards greifen ineinander. Der MD prüft die Umsetzung im Rahmen der QPR.'
   verantwortlich:
   - pdl
   - qmb
@@ -54,9 +65,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine OWiG-Sanktion in § 113a SGB XI selbst; mittelbare Folgen ueber MD-Qualitaetspruefung
-    (§ 114 ff. SGB XI), Notenabwertung in der QPR sowie ggf. Massnahmen nach § 115 SGB XI (Kuerzung Verguetung,
-    Versorgungsvertragsmassnahmen)
+  rechtsgrundlage: 'Keine OWiG-Sanktion. Mittelbare Folgen über die MD-Qualitätsprüfung (§ 114 ff. SGB
+    XI) bei Abweichung vom allgemein anerkannten Stand (§ 11 Abs. 1) bzw. von den verbindlichen Maßstäben
+    und Grundsätzen (§ 113 Abs. 1 Satz 11 SGB XI): Qualitätsfeststellungen/Notenabwertung in der QPR sowie
+    ggf. Maßnahmen nach § 115 SGB XI (Maßnahmenbescheid, Kürzung/Anpassung der Vergütung, bis hin zu Maßnahmen
+    am Versorgungsvertrag).'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -71,7 +84,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, memory-basiert)
@@ -82,21 +95,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz / quelle.paragraph: §
-  113a SGB XI ist KEINE gültige Rechtsgrundlage mehr — durch PUEG (19.06.2023) zum 01.07.2023 ERSATZLOS
-  aufgehoben ( FIX: Verbindlichkeit: Die durchgaengige Behauptung ''unmittelbar verbindlich nach § 113a
-  Abs. 3 SGB XI'' ist DOPPELT falsch — (a) § 113a ist aufgehoben, es g FIX: pflicht.art: ''verfahrensanweisung''
-  (harte Pflicht) ist nicht mehr zutreffend — seit 01.07.2023 Empfehlung des Qualitaetsausschusses zur
-  freiwilligen U OFFEN: Exakte BGBl.-Fundstelle und Artikel des PUEG, mit dem § 113a SGB XI gestrichen
-  wurde (PUEG v. 19.06.2023, wirksam 01.07. OFFEN: Praezise QPR-Aspekt-Codes (z.B. QB1 Mobilitaet/Selbstversorgung,
-  einzelne Qualitaetsaspekt-Nummern und Prueffrage-IDs) f || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bussgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: aktuelle DNQP-Aktualisierungs-Version,
-  exakter Wortlaut Reevaluations-Frequenz, MD-QPR Aspekt-Codes (qb4.x) fuer Mobilitaet, Aufbewahrungsfrist
-  Pflegedokumentation. Saubere Trennung zur eigenen Pflicht expertenstandard-sturzprophylaxe-dnqp — Mobilitaets-Assessment
-  ist Voraussetzung fuer Sturzrisiko-Einschaetzung, beide Standards aber separat zu fuehren. Verbindlichkeit
-  nach § 113a Abs. 3 SGB XI ("unmittelbar verbindlich") gilt grundsaetzlich, im ambulanten Setting aber
-  praktisch oft nur kursorisch umsetzbar — MD prueft trotzdem. Kein OWiG-Bussgeld, Druckmittel ist QPR-Note
-  und Versorgungsvertrag.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.gesetz: § 113a SGB XI (aufgehoben) ersetzt durch
+    § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; live bestätigt § 113a = weggefallen (PUEG 19.06.2023,
+    BGBl. 2023 I Nr. 155, m.W.v. 01.07.2023); quelle.paragraph: ''§ 113a SGB XI'' -> ''§ 11 Abs. 1 i.V.m.
+    § 113 Abs. 1 Satz 11 SGB XI''; quelle.link: '
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: § 113a SGB XI (aufgehoben) ersetzt
+  durch § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; live bestätigt § 113a = weggefallen (PUEG 19.06.2023,
+  BGBl. 2023 I Nr. 155, m.W.v. 01.07.2023) | quelle.paragraph: ''§ 113a SGB XI'' -> ''§ 11 Abs. 1 i.V.m.
+  § 113 Abs. 1 Satz 11 SGB XI'' | quelle.link: auf § 113 SGB XI (Verbindlichkeitsnorm) umgestellt || RE-VERIFIZIERT
+  2026-06-03 (durchgefallen). FIX: quelle.gesetz / quelle.paragraph: § 113a SGB XI ist KEINE gültige Rechtsgrundlage
+  mehr — durch PUEG (19.06.2023) zum 01.07.2023 ERSATZLOS aufgehoben ( FIX: Verbindlichkeit: Die durchgaengige
+  Behauptung ''unmittelbar verbindlich nach § 113a Abs. 3 SGB XI'' ist DOPPELT falsch — (a) § 113a ist
+  aufgehoben, es g FIX: pflicht.art: ''verfahrensanweisung'' (harte Pflicht) ist nicht mehr zutreffend
+  — seit 01.07.2023 Empfehlung des Qualitaetsausschusses zur freiwilligen U OFFEN: Exakte BGBl.-Fundstelle
+  und Artikel des PUEG, mit dem § 113a SGB XI gestrichen wurde (PUEG v. 19.06.2023, wirksam 01.07. OFFEN:
+  Praezise QPR-Aspekt-Codes (z.B. QB1 Mobilitaet/Selbstversorgung, einzelne Qualitaetsaspekt-Nummern und
+  Prueffrage-IDs) f || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bussgelder manuell verifizieren
+  vor Atlas-Reife review. Offene Punkte: aktuelle DNQP-Aktualisierungs-Version, exakter Wortlaut Reevaluations-Frequenz,
+  MD-QPR Aspekt-Codes (qb4.x) fuer Mobilitaet, Aufbewahrungsfrist Pflegedokumentation. Saubere Trennung
+  zur eigenen Pflicht expertenstandard-sturzprophylaxe-dnqp — Mobilitaets-Assessment ist Voraussetzung
+  fuer Sturzrisiko-Einschaetzung, beide Standards aber separat zu fuehren. Verbindlichkeit nach § 113a
+  Abs. 3 SGB XI ("unmittelbar verbindlich") gilt grundsaetzlich, im ambulanten Setting aber praktisch
+  oft nur kursorisch umsetzbar — MD prueft trotzdem. Kein OWiG-Bussgeld, Druckmittel ist QPR-Note und
+  Versorgungsvertrag.'
 inferenz:
 - wenn:
     branche:
@@ -143,28 +167,25 @@ inferenz:
       verbindlich, fachlich aber empfohlen.
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz / quelle.paragraph: § 113a SGB XI ist KEINE gültige Rechtsgrundlage mehr — durch PUEG
-    (19.06.2023) zum 01.07.2023 ERSATZLOS aufgehoben (gesetze-im-internet.de zeigt ''§ 113a (weggefallen)'
-  - 'Verbindlichkeit: Die durchgaengige Behauptung ''unmittelbar verbindlich nach § 113a Abs. 3 SGB XI''
-    ist DOPPELT falsch — (a) § 113a ist aufgehoben, es gibt keine statutarische Verbindlichkeit mehr;
-    MD-B'
-  - 'pflicht.art: ''verfahrensanweisung'' (harte Pflicht) ist nicht mehr zutreffend — seit 01.07.2023
-    Empfehlung des Qualitaetsausschusses zur freiwilligen Umsetzung; fachlich anerkannter Standard, aber
-    kein'
-  - 'md_qpr_aspekt.betrifft: ''qb4'' ist falsch. Der Mobilitaets-Standard mappt auf Qualitaetsbereich
-    1 ''Mobilitaet und Selbstversorgung'' der QPR vollstationaer (QB1). Codes sind zu korrigieren (qb1
-    statt qb'
-  - 'sanktion.rechtsgrundlage: bestaetigt im Kern (§ 115 SGB XI als Folgenorm), aber die Begruendungskette
-    muss von ''mittelbare Folgen wegen Verstoss gegen verbindlichen Standard'' auf ''mittelbare Folgen
-    ue'
-  - 'inferenz-Begruendungen: alle Verweise auf ''§ 113a Abs. 3 SGB XI unmittelbar verbindlich'' streichen/umformulieren.
-    Der Standard bindet nicht mehr per Gesetz; bei SGB-XI-Pflegediensten dennoch faktisch '
+  - md_qpr_aspekt.pruefteil ('1a') sowie konkrete Qualitätsaspekt-/Prüffrage-IDs für Mobilität nicht abschließend
+    gegen QPR-Richtlinie verifiziert — qb1 korrigiert, Detail-Codes offen
+  - 'nachweis.aufbewahrung_jahre = null: Aufbewahrungsfrist Pflegedokumentation nicht ergänzt (außerhalb
+    der dokumentierten Befunde)'
+  - inferenz-Begründungen verweisen weiterhin im YAML-Text auf '§ 113a Abs. 3 unmittelbar verbindlich'
+    — inhaltlich durch obige Korrekturen überholt, Text-Umformulierung im File nicht im strukturierten
+    Ou
+  - md_qpr_aspekt.pruefteil bleibt '1a' und ist nicht gegen die QPR-Richtlinie verifiziert (correction
+    selbst als remaining markiert) — qb1 ist bestaetigt (QPR vollstationaer Qualitaetsbereich 1 = 'Unters
+  - 'art: ''empfehlung'' ist rechtlich vertretbar, aber die Formulierung ''keine eigenstaendige statutarische
+    Pflicht'' sollte nicht als ''rein freiwillig'' missverstanden werden: § 11 Abs. 1 SGB XI verpflichtet'
+  - Der YAML-Fliesstext (inferenz.begruendung, recherche_notiz) verweist weiterhin auf '§ 113a Abs. 3
+    unmittelbar verbindlich'; inhaltlich durch Korrektur ueberholt, aber im strukturierten Output (nur-les

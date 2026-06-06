@@ -11,15 +11,17 @@ tags:
 - sgb-xi
 - md-qpr
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. DNQP-Expertenstandards Schmerzmanagement in der Pflege (akute
-    Schmerzen, 1. Aktualisierung 2011; chronische Schmerzen, 1. Aktualisierung 2020)
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  gesetz: Sozialgesetzbuch XI (SGB XI), § 11 Abs. 1 (allgemein anerkannter Stand medizinisch-pflegerischer
+    Erkenntnisse) i.V.m. § 113 Abs. 1 Satz 11 (unmittelbare Verbindlichkeit der Maßstäbe und Grundsätze);
+    DNQP-Expertenstandard Schmerzmanagement in der Pflege (1. Aktualisierung 2020, akute und chronische
+    Schmerzen zusammengeführt) als anerkannter Stand des pflegerischen Wissens / Empfehlung
+  paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 113a Abs. 1 und Abs. 2 SGB XI (Verbindlichkeit der Expertenstandards); DNQP-Veröffentlichungen
     über www.dnqp.de
-  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (nach PUEG vom 19.06.2023, BGBl. I Nr. 155);
-    DNQP-Expertenstandard Schmerz
+  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (nach PUEG vom 19.06.2023, BGBl. I Nr. 155 —
+    § 113a aufgehoben); DNQP-Expertenstandard Schmerzmanagement in der Pflege, 1. Aktualisierung 2020
 geltungsbereich:
   rechtsform:
   - alle
@@ -35,14 +37,18 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der Pflegedienst muss die DNQP-Expertenstandards zum Schmerzmanagement bei akuten und
-    chronischen Schmerzen umsetzen. Konkret heißt das: bei jedem Patienten/jeder Patientin systematisches
-    Schmerz-Erstassessment mit einem validierten Instrument (z.B. NRS für kommunikationsfähige, BESD für
-    Menschen mit fortgeschrittener Demenz), schriftliche Festlegung individueller Schmerzziele, regelmaessige
-    Verlaufskontrolle (Reassessment), Reaktion auf Schmerzereignisse, Information/Schulung von Patient
-    und Angehörigen sowie multiprofessionelle Abstimmung mit Hausarzt. Grundlage ist eine schriftliche
-    Verfahrensanweisung plus Mitarbeiter-Schulung; Nachweis erfolgt über die Pflegedokumentation (Assessment,
-    Schmerzverlaufsprotokoll, Reassessment).'
+  beschreibung: 'Der Pflegedienst muss Menschen mit akuten oder chronischen Schmerzen nach dem allgemein
+    anerkannten Stand medizinisch-pflegerischer Erkenntnisse (§ 11 Abs. 1 SGB XI) versorgen; der DNQP-Expertenstandard
+    "Schmerzmanagement in der Pflege" (1. Aktualisierung 2020, akute und chronische Schmerzen in einem
+    Standard zusammengeführt) gilt insoweit als maßgeblicher anerkannter Wissensstand bzw. Empfehlung
+    — er ist seit Aufhebung des § 113a SGB XI zum 01.07.2023 jedoch keine kraft Gesetzes "unmittelbar
+    verbindliche" Norm mehr; verbindlich sind die nach § 113 Abs. 1 Satz 11 SGB XI vereinbarten Maßstäbe
+    und Grundsätze. Konkret heißt das: bei jedem Patienten/jeder Patientin systematisches Schmerz-Erstassessment
+    mit einem validierten Instrument (z.B. NRS für kommunikationsfähige, BESD für Menschen mit fortgeschrittener
+    Demenz), schriftliche Festlegung individueller Schmerzziele, regelmäßige Verlaufskontrolle (Reassessment),
+    Reaktion auf Schmerzereignisse, Information/Schulung von Patient und Angehörigen sowie multiprofessionelle
+    Abstimmung mit Hausarzt. Grundlage ist eine schriftliche Verfahrensanweisung plus Mitarbeiter-Schulung;
+    Nachweis erfolgt über die Pflegedokumentation (Assessment, Schmerzverlaufsprotokoll, Reassessment).'
   verantwortlich:
   - pdl
   - qmb
@@ -59,8 +65,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine eigene Bußgeld-Norm in § 113a SGB XI; mittelbare Folgen über § 115 SGB XI (Maßnahmen
-    bei Qualitätsmängeln nach MD-Prüfung) und ggf. Kürzung der Pflegevergütung sowie Bewertung im Pflege-Transparenzbericht
+  rechtsgrundlage: 'Keine eigene Bußgeld-Norm; § 113a SGB XI (frühere Verbindlichkeitsanordnung) wurde
+    durch das PUEG zum 01.07.2023 aufgehoben. Mittelbare Folgen bei festgestellten Qualitätsmängeln nach
+    MD-Prüfung über § 115 SGB XI: Maßnahmenbescheid (§ 115 Abs. 2), Kürzung der Pflegevergütung (§ 115
+    Abs. 3) sowie Bewertung in der Qualitätsdarstellung; bei gravierenden/wiederholten Mängeln Kündigung
+    des Versorgungsvertrags nach § 74 SGB XI.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -71,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -82,21 +91,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 113a SGB XI''
-  ist FALSCH/VERALTET — § 113a wurde durch das PUEG vom 19.06.2023 (BGBl. I Nr. 155) mit Wirkung 01.07.2023
-  aufgehoben FIX: quelle.link: ''https://www.gesetze-im-internet.de/sgb_11/__113a.html'' verweist auf
-  eine weggefallene Norm — auf https://www.gesetze-im-internet.de/sgb_ FIX: quelle.fundstelle_in_quelle:
-  ''§ 113a Abs. 1 und Abs. 2 SGB XI (Verbindlichkeit der Expertenstandards)'' ist gegenstandslos — diese
-  Absätze existieren n OFFEN: DNQP-Originaltitel/Auflagenjahr nur aus Sekundärquellen + Suchtreffern bestätigt;
-  DNQP-PDF (Schmerz-Akt2020_Auszug.pdf)  OFFEN: Exakte Satznummer der Verbindlichkeitsklausel in § 113
-  Abs. 1 (hier als Satz 5 angenommen) am Volltext gesetze-im-intern || Recherche ohne Live-Web-Tools —
-  Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Zwei DNQP-Standards (akut
-  2011 1. Akt., chronisch 2020 1. Akt.) in einer Pflicht zusammengeführt, da organisatorisch identische
-  Umsetzung. NRS/BESD sind etablierte, aber nicht namentlich in § 113a SGB XI vorgeschriebene Instrumente.
-  Reassessment-Frequenz im Standard nicht hart beziffert — daher kontinuierlich. Sanktion: keine direkte
-  Geldbuße, nur mittelbare Folgen über MD-Prüfung/§ 115 SGB XI. md_qpr_aspekt-Mapping (vermutlich QB4/QB6)
-  offen — manuell aus QPR-Ambulant-Katalog nachtragen. Im ambulanten Setting laut MD-Berichten häufig
-  lückenhaft (kein systematisches Reassessment, fehlende validierte Skalen).'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: ''§ 113a SGB XI'' (durch PUEG vom 19.06.2023,
+    BGBl. I Nr. 155 zum 01.07.2023 aufgehoben) korrigiert zu ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11
+    SGB XI'' (live verifiziert: § 113a = weggefallen; § 113 Abs. 1 letzter Satz = ''unmittelbar verbindlich'');
+    quelle.link: __113a.html (weggefall'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (durch PUEG vom
+  19.06.2023, BGBl. I Nr. 155 zum 01.07.2023 aufgehoben) korrigiert zu ''§ 11 Abs. 1 i.V.m. § 113 Abs.
+  1 Satz 11 SGB XI'' (live verifiziert: § 113a = weggefallen; § 113 Abs. 1 letzter Satz = ''unmittelbar
+  verbindlich'') | quelle.link: __113a.html (weggefallene Norm) umgestellt auf __113.html | quelle.gesetz/fundstelle:
+  Verbindlichkeitsgrundlage von § 113a Abs. 1/2 (gegenstandslos) auf § 11 Abs. 1 (anerkannter Stand) +
+  § 113 Abs. 1 Satz 11 (unmittelbare Verbindlichkeit der vereinbarten Maßstäbe) gestellt || RE-VERIFIZIERT
+  2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 113a SGB XI'' ist FALSCH/VERALTET — § 113a wurde
+  durch das PUEG vom 19.06.2023 (BGBl. I Nr. 155) mit Wirkung 01.07.2023 aufgehoben FIX: quelle.link:
+  ''https://www.gesetze-im-internet.de/sgb_11/__113a.html'' verweist auf eine weggefallene Norm — auf
+  https://www.gesetze-im-internet.de/sgb_ FIX: quelle.fundstelle_in_quelle: ''§ 113a Abs. 1 und Abs. 2
+  SGB XI (Verbindlichkeit der Expertenstandards)'' ist gegenstandslos — diese Absätze existieren n OFFEN:
+  DNQP-Originaltitel/Auflagenjahr nur aus Sekundärquellen + Suchtreffern bestätigt; DNQP-PDF (Schmerz-Akt2020_Auszug.pdf)  OFFEN:
+  Exakte Satznummer der Verbindlichkeitsklausel in § 113 Abs. 1 (hier als Satz 5 angenommen) am Volltext
+  gesetze-im-intern || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
+  vor Atlas-Reife review. Zwei DNQP-Standards (akut 2011 1. Akt., chronisch 2020 1. Akt.) in einer Pflicht
+  zusammengeführt, da organisatorisch identische Umsetzung. NRS/BESD sind etablierte, aber nicht namentlich
+  in § 113a SGB XI vorgeschriebene Instrumente. Reassessment-Frequenz im Standard nicht hart beziffert
+  — daher kontinuierlich. Sanktion: keine direkte Geldbuße, nur mittelbare Folgen über MD-Prüfung/§ 115
+  SGB XI. md_qpr_aspekt-Mapping (vermutlich QB4/QB6) offen — manuell aus QPR-Ambulant-Katalog n'
 inferenz:
 - wenn:
     branche:
@@ -142,26 +162,20 @@ inferenz:
     - Pflicht ggf. als 'good practice' freiwillig adaptieren
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 113a SGB XI'' ist FALSCH/VERALTET — § 113a wurde durch das PUEG vom 19.06.2023
-    (BGBl. I Nr. 155) mit Wirkung 01.07.2023 aufgehoben (gesetze-im-internet.de zeigt ''§ 113a (weggefalle'
-  - 'quelle.link: ''https://www.gesetze-im-internet.de/sgb_11/__113a.html'' verweist auf eine weggefallene
-    Norm — auf https://www.gesetze-im-internet.de/sgb_11/__113.html umstellen.'
-  - 'quelle.fundstelle_in_quelle: ''§ 113a Abs. 1 und Abs. 2 SGB XI (Verbindlichkeit der Expertenstandards)''
-    ist gegenstandslos — diese Absätze existieren nicht mehr. Die Verbindlichkeitsklausel ''unmittelba'
-  - 'Verbindlichkeit FALSCH dargestellt: Seit Aufhebung des § 113a sind die DNQP-Expertenstandards keine
-    ''verbindlichen'' Standards kraft Gesetzes mehr — der Qualitätsausschuss Pflege ''empfiehlt'' deren
-    Einf'
-  - 'Faktischer Fehler im Standard-Titel: akute und chronische Schmerzen wurden 2020 zu EINEM vereinheitlichten
-    DNQP-Standard ''Schmerzmanagement in der Pflege'' (Aktualisierung 2020) zusammengeführt. quelle'
-  - 'sanktion.rechtsgrundlage präzisieren: § 115 SGB XI mit Absätzen benennen — Maßnahmenbescheid § 115
-    Abs. 2, Vergütungskürzung § 115 Abs. 3, Kündigung über § 74. Aussage ''keine eigene Bußgeld-Norm in
-    § '
+  - DNQP-Originaltitel/Auflagenjahr nur über Sekundärquellen/Suchtreffer bestätigt — DNQP-PDF nicht direkt
+    gegen Volltext geprüft (DNQP-Veröffentlichungen sind nicht frei einsehbar)
+  - md_qpr_aspekt-Mapping (vermutlich QB4/QB6) weiterhin offen — manuell aus QPR-Ambulant-Katalog nachtragen
+  - 'Nicht-blockierend: corrections_applied beschreibt § 113 Abs. 1 ''Satz 11'' an einer Stelle als ''letzter
+    Satz'' — das ist konsistent (Abs. 1 hat genau 11 Sätze, Satz 11 ist der letzte), aber die ursprüngl'
+  - 'Offen (im remaining korrekt deklariert): md_qpr_aspekt-Mapping (vermutlich QB4/QB6) weiterhin nachzutragen.'
+  - DNQP-Standardtitel/Jahr live nur über Sekundärquellen (bibliomed, DNQP-Produktseite ES03) bestaetigt;
+    chronischer Vorgaengerstandard war urspruenglich 2015 (nicht 2020), 2020 = Zusammenfuehrung akut 2

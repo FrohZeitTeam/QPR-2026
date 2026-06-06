@@ -11,11 +11,12 @@ tags:
 quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
   paragraph: § 4
-  link: https://www.gesetze-im-internet.de/mpbetreibv/__4.html
-  abgerufen: '2026-06-03'
+  link: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 4 Abs. 2 und 3 (Einweisung durch Hersteller bzw. eingewiesene Person)
   fassung: MPBetreibV neu gefasst durch Bekanntmachung vom 14.02.2025; § 4 amtliche Überschrift "Allgemeine
-    Anforderungen"
+    Anforderungen" (Einweisung in ordnungsgemäße Handhabung in Abs. 3 Satz 1; Betreiberpflicht nur eingewiesene
+    Personen zu beauftragen in Abs. 5 Satz 1)
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,13 +30,14 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: schulung
-  beschreibung: 'Wer aktive Medizinprodukte wie Heim-Beatmungsgeraete, Absauggeraete oder Sauerstoffkonzentratoren
-    bei Patient:innen anwendet, muss vor der ersten Anwendung in das konkrete Geraet eingewiesen worden
-    sein — und zwar geraetespezifisch (nicht "Beatmungsgeraete allgemein", sondern Marke + Modell). Die
-    Erst-Einweisung erfolgt durch eine vom Hersteller beauftragte Person; diese darf intern weitere Mitarbeitende
-    einweisen. Jede Einweisung wird schriftlich dokumentiert: Datum, Geraet (mit Seriennummer), eingewiesene
-    Person, einweisende Person, Unterschriften. Ohne dokumentierte Einweisung darf das Geraet nicht angewendet
-    werden — auch nicht vertretungsweise.'
+  beschreibung: Wer aktive Medizinprodukte wie Heim-Beatmungsgeraete, Absauggeraete oder Sauerstoffkonzentratoren
+    bei Patient:innen anwendet, muss zuvor in die ordnungsgemaesse Handhabung des konkreten Geraets eingewiesen
+    worden sein (§ 4 Abs. 3 Satz 1 MPBetreibV) — geraetespezifisch (Marke + Modell, ggf. nach Herstellervorgaben).
+    Der Betreiber darf nur eingewiesene Personen mit dem Benutzen beauftragen (§ 4 Abs. 5 Satz 1). Die
+    Einweisung ist in geeigneter Form zu dokumentieren (Datum, Geraet inkl. Seriennummer, eingewiesene
+    und einweisende Person, Unterschriften). Ausnahmen (Abs. 3 Satz 3) bestehen u.a., wenn eine Einweisung
+    nicht erforderlich ist oder bereits in ein baugleiches Produkt eingewiesen wurde. Ohne erfolgte Einweisung
+    darf das Geraet nicht angewendet werden — auch nicht vertretungsweise.
   verantwortlich:
   - pdl
   - inhaber
@@ -47,11 +49,13 @@ pflicht:
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: true
+  ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG § 92 (Bussgeldvorschriften) — konkrete Hoechstbetraege ohne Live-Verifikation
-    nicht eingetragen
+  rechtsgrundlage: § 4 MPBetreibV (Einweisungs-/Betreiberpflicht) ist selbst NICHT bußgeldbewehrt — §
+    19 MPBetreibV listet nur §§ 6–17 als Ordnungswidrigkeiten i.S.d. § 94 Abs. 2 Nr. 10 MPDG (Bußgeld
+    bis 30.000 €, § 94 Abs. 5 MPDG). § 92 MPDG ist eine Strafvorschrift, nicht einschlägig. Folgen eines
+    Verstoßes daher v.a. haftungs-/zivilrechtlich (Haftpflicht, Schadensersatz) sowie aufsichtsrechtlich.
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -63,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen menschlich zu verifizieren)
@@ -74,7 +78,20 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.link: ''/mpbetreibv/__4.html''
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.link: ''/mpbetreibv/__4.html'' (HTTP 404) → ''/mpbetreibv_2025/__4.html''
+    (aktuelle Fassung, neu gefasst 14.02.2025) live verifiziert; quelle.fundstelle_in_quelle: korrigiert
+    auf § 4 Abs. 3 Satz 1 (Einweisungspflicht) bzw. Abs. 5 (Betreiberpflicht, nur eingewiesene Personen).
+    Die Beschränkung auf'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.link: ''/mpbetreibv/__4.html'' (HTTP 404) →
+  ''/mpbetreibv_2025/__4.html'' (aktuelle Fassung, neu gefasst 14.02.2025) live verifiziert | quelle.fundstelle_in_quelle:
+  korrigiert auf § 4 Abs. 3 Satz 1 (Einweisungspflicht) bzw. Abs. 5 (Betreiberpflicht, nur eingewiesene
+  Personen). Die Beschränkung auf ''Abs. 2 und 3'' bzw. ''durch Hersteller beauftragte Person'' war nicht
+  vom Wortlaut gedeckt | quelle.fassung: abgebrochener Eintrag ersetzt; amtliche Überschrift § 4 = ''Allgemeine
+  Anforderungen'' (Einweisung ist Teilaspekt Abs. 3), MPBetreibV neu gefasst durch Bekanntmachung vom
+  14.02.2025 || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.link: ''/mpbetreibv/__4.html''
   liefert HTTP 404 (bestätigt). Korrekt ist die aktuelle Fassung ''/mpbetreibv_2025/__4.html'' (MPBetreibV
   neu gefasst FIX: quelle.fundstelle_in_quelle: ''§ 4 Abs. 2 und 3 (Einweisung durch Hersteller bzw. eingewiesene
   Person)'' ist falsch. Korrekt: Einweisungspflicht in § 4  FIX: quelle.fassung: Eintrag bricht ab (''Verordnung
@@ -138,26 +155,25 @@ inferenz:
     - In Aufnahme-Checkliste fuer Neuklient:innen Frage nach aktiven Medizinprodukten aufnehmen
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.link: ''/mpbetreibv/__4.html'' liefert HTTP 404 (bestätigt). Korrekt ist die aktuelle Fassung
-    ''/mpbetreibv_2025/__4.html'' (MPBetreibV neu gefasst 14.02.2025).'
-  - 'quelle.fundstelle_in_quelle: ''§ 4 Abs. 2 und 3 (Einweisung durch Hersteller bzw. eingewiesene Person)''
-    ist falsch. Korrekt: Einweisungspflicht in § 4 Abs. 3 Satz 1; Dokumentationspflicht für ''aktive n'
-  - 'quelle.fassung: Eintrag bricht ab (''Verordnung vom 31. Oktober 2''). Korrekte amtliche Überschrift
-    des § 4 ist ''Allgemeine Anforderungen'' (nicht einweisungs-spezifisch); Einweisung ist nur Teilaspekt
-    ('
-  - 'pflicht.beschreibung: Aussage ''Die Erst-Einweisung erfolgt durch eine vom Hersteller beauftragte
-    Person'' ist vom Wortlaut der MPBetreibV NICHT gedeckt. § 4 Abs. 3 verlangt nur, DASS eine Einweisung
-    in'
-  - 'sanktion.ordnungswidrigkeit: true ist FALSCH für § 4. § 19 MPBetreibV listet nur §§ 6–17, NICHT §
-    4 — ein Verstoß gegen die Einweisungspflicht ist nicht unmittelbar bußgeldbewehrt. Auf false setzen.'
-  - 'sanktion.rechtsgrundlage: ''MPDG § 92'' ist falsch — § 92 MPDG ist eine STRAFvorschrift (Freiheits-/Geldstrafe),
-    keine Bußgeldnorm. Korrekte Bußgeld-Kette (für die bußgeldbewehrten §§ 6–17) wäre § 19 MP'
+  - 'Aufbewahrungsfrist des Einweisungsprotokolls: § 4 Abs. 3 MPBetreibV verlangt Dokumentation ''in geeigneter
+    Form'', nennt aber KEINE konkrete Frist — bleibt offen (aufbewahrung_jahre: null). Orientierung'
+  - Geräte-/herstellerspezifische Erst-Einweisung bei Heim-Beatmungs-/Absauggeräten ergibt sich nicht
+    direkt aus § 4, sondern faktisch aus Herstellervorgaben/Anlage-Anforderungen — Verweis-Genauigkeit
+    (An
+  - 'Hinweis (kein Fehler der Korrektur): Der Korrektur-Record beschreibt die Befundbehebung korrekt,
+    aber die zugrundeliegende YAML-Datei /private/tmp/qm-research-atlas/pflichten/arzneimittel/mpbetreibv-§'
+  - 'geldbusse_bis_eur: -1 ist eine Sentinel-Konvention fuer ''nicht anwendbar'' — semantisch korrekt
+    fuer § 4 (keine direkte Geldbusse), aber falls das Schema null erwartet, sollte null statt -1 verwendet
+    w'
+  - 'Verbleibend offen (von Korrektur korrekt als ''remaining'' markiert): konkrete Aufbewahrungsfrist
+    des Einweisungsprotokolls ist in § 4 Abs. 3 MPBetreibV nicht genannt; geraete-/herstellerspezifische
+    Ers'

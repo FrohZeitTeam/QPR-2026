@@ -1,0 +1,82 @@
+id: wtg-wg-anbieterverantwortet-hb
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Bremen)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Bremisches Wohn- und Betreuungsgesetz (BremWoBeG) — Gesetz zur Sicherstellung der Rechte von
+    Menschen mit Unterstützungs-, Pflege- und Betreuungsbedarf in unterstützenden Wohnformen
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.gesundheit.bremen.de/gesundheit/pflege-heimrecht-wohn-und-betreuungsaufsicht/bremisches-wohn-und-betreuungsgesetz-bremwobeg-54087
+  abgerufen: '2026-06-06'
+  fassung: 'Neufassung vom 13. Dezember 2022, in Kraft seit 01.01.2023 (Vorläuferfassung 05.10.2010, novelliert
+    2017). Flankierende '
+  fundstelle_in_quelle: § 2 Anwendungsbereich; § 5 Gasteinrichtungen; § 6 Mobile Unterstützungsdienste;
+    § 7 Servicewohnen; § 8 Wohngemeinschaften mit Unterstützungsleistungen; § 9 Pflege- und Betreuungseinrichtungen;
+    §§ 19–2
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - HB
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Bremen: teilweise/ja — Wohngemeinschaften mit Unterstützungsleistungen sind eigens in § 8 erfasst.
+    Entscheidend ist die Abgrenzung: ANBIETERVERANTWORTETE WGs (eine/mehrere Unterstützungs-/Serviceleistungen
+    sind vertraglich mit der Wohnraumüberlassung verbunden, oder die ständige Verfügbarkeit von Pflege-/Fach-/Sozial-/pädagogischen
+    Kräften ist vertraglich mit der Wohnraumüberlassung verbunden) unterliegen dem vollen Heimaufsichtsregime
+    inkl. Überwachung nach § 27 und Anzeigepflichten (§§ 19–21). SELBSTORGANISIERTE/SELBSTVERANTWORTETE
+    WGs (Bewohner:innen als Auftraggebergemeinschaft mit freier Wahl aller Leistungen, keine vertragliche
+    Kopplung von Wohnraum und Betreuung) sind weitgehend privilegiert, unterliegen aber einer eigenen,
+    leichteren Überwachung nach § 26. Die Wohn- und Betreuungsaufsicht prüft insbesondere, ob die Umwandlung
+    stationärer Einrichtungen in „ambulant betreute WGs" nicht faktisch eine stationäre Wohnform (Scheinambulantisierung)
+    bleibt. Außerklinische Intensivpflege-Wohnformen sind je nach vertraglicher Kopplung als anbieterverantwortete
+    WG erfasst. Pflichten: Anzeigepflicht (§§ 19–21): Anbieter muss die beabsichtigte Betriebsaufnahme
+    der Wohn- und Betreuungsaufsicht (WBA Bremen) i.d.R. mindestens 3 Monate vorher anzeigen; offizielle
+    Anzeigeformulare existieren | Unverzügliche Anzeige beabsichtigter/umgesetzter Änderungen (insb. Personal-
+    und Leitun'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'MATERIELLER FEHLER in pflichten/gilt_ambulante_wg: Der Record ordnet WGs mit vertraglich an die Wohnraumueberlassung
+    gekoppelter ''staendiger Verfuegbarkeit von Pflege-/Fach-/Sozial-/paedagogischen Kra'
+  - 'PRAEZISIERUNG offene Frage zu Bewohner-Schwellenwert nun beantwortbar: § 8 Abs. 1 fordert ''mindestens
+    zwei aeltere oder pflegebeduerftige Menschen oder volljaehrige Menschen mit Behinderungen in einer'
+  - 'PRAEZISIERUNG § 8 Abs. 3: anbieterverantwortet ist nicht nur bei vertraglicher Kopplung, sondern
+    AUCH wenn die Selbstverantwortungs-Kriterien nach Abs. 2 Nr. 2 (freie Anbieterwahl, Hausrecht, Gestaltu'
+  - 'GERINGFUEGIG Anzeige-Fristzuordnung: Die ''3 Monate vorher''-Frist steht in § 19 Abs. 1 (allgemeine
+    Anzeigepflicht: ''spaetestens drei Monate vor der Betriebsaufnahme''), bestaetigt; § 20 (Gast-/Pflege-/B'
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Bremen
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein — Das BremWoBeG ist Heimrecht und erfasst
+  nach § 2 nur entgeltlich betriebene (gemeinschaftliche/strukturverantwortete) Wohnformen für volljährige
+  Nutzer:innen: Gasteinrichtungen (§5), mobile Unterstützungsdienste (§6), Servicewohnen (§7), Wohngemeinschaften
+  mit Unterstützung (§8), Pflege-/Betr | OFFEN: Exakter Wortlaut des § 2 Abs. 1–3 (genaue Ausnahmekatalog-Formulierung)
+  und der § 8-Legaldefinition ''anbieterverantwortet'' konnte nicht 1:1 wörtlich a | OFFEN: Konkrete Bewohner-Schwellenwerte:
+  ob das BremWoBeG für die Erfassung einer anbieterverantworteten WG eine Mindestzahl an Bewohner:innen
+  fordert oder r'

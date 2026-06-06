@@ -12,11 +12,11 @@ quelle:
   gesetz: Mindestlohngesetz (MiLoG)
   paragraph: § 17
   link: https://www.gesetze-im-internet.de/milog/__17.html
-  abgerufen: '2026-06-03'
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 17 Abs. 1 (Aufzeichnungspflicht), Abs. 2 (Aufbewahrung 2 Jahre); i.V.m. § 2a
     SchwarzArbG (Pflegebranche namentlich)
-  fassung: MiLoG in der zum 2026-06-03 auf gesetze-im-internet.de veröffentlichten geltenden Fassung;
-    § 2a SchwarzArbG geltende Fas
+  fassung: MiLoG in der zum 2026-06-06 auf gesetze-im-internet.de geltenden Fassung; § 2a SchwarzArbG
+    geltende Fassung (gesetze-im-internet.de/buzer.de)
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,11 +30,15 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: Der Pflegedienst muss für jeden Beschäftigten Beginn, Ende und Dauer der täglichen Arbeitszeit
-    aufzeichnen — spätestens bis zum Ablauf des siebten auf den Tag der Arbeitsleistung folgenden Kalendertages.
-    Die Pflege ist in § 2a SchwarzArbG namentlich genannt, deshalb gilt diese verschärfte Pflicht für
-    ALLE Mitarbeitenden (nicht nur Minijobber). Die Aufzeichnungen sind 2 Jahre aufzubewahren und der
-    Finanzkontrolle Schwarzarbeit (FKS) des Zolls bei Prüfungen vorzulegen.
+  beschreibung: 'Der Arbeitgeber muss für geringfügig Beschäftigte (§ 8 Abs. 1 SGB IV; ausgenommen § 8a
+    SGB IV) sowie für Arbeitnehmer in den Wirtschaftsbereichen des § 2a SchwarzArbG Beginn, Ende und Dauer
+    der täglichen Arbeitszeit aufzeichnen — spätestens bis zum Ablauf des siebten auf den Tag der Arbeitsleistung
+    folgenden Kalendertages (§ 17 Abs. 1 Satz 1 MiLoG). Die Pflegebranche ist in § 2a SchwarzArbG NICHT
+    namentlich genannt. Im Pflegedienst trifft die tagesgenaue MiLoG-Aufzeichnungspflicht daher NUR die
+    geringfügig Beschäftigten (Minijobber), nicht das übrige Personal. Die Aufzeichnungen sind mindestens
+    2 Jahre aufzubewahren (§ 17 Abs. 2) und der Finanzkontrolle Schwarzarbeit (FKS) des Zolls bei Prüfungen
+    vorzulegen. (Hinweis: Eine arbeitszeitrechtliche Aufzeichnungspflicht für alle Beschäftigten ergibt
+    sich gesondert aus § 16 ArbZG, nicht aus dem MiLoG.)'
   verantwortlich:
   - inhaber
   - pdl
@@ -46,17 +50,18 @@ pflicht:
     aufbewahrung_jahre: 2
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: 30000
+  geldbusse_bis_eur: 50000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 21 Abs. 1 Nr. 7 und 9 i.V.m. Abs. 3 MiLoG (Bußgeldrahmen bis 30.000 € für Verstoß
-    gegen Aufzeichnungs-/Aufbewahrungspflicht — Höhe vor Atlas-Reife review verifizieren)
+  rechtsgrundlage: § 21 Abs. 1 Nr. 8 i.V.m. Abs. 3 MiLoG (Geldbuße bis 50.000 € für nicht/nicht richtig/nicht
+    vollständig/nicht rechtzeitig erstellte oder nicht mindestens 2 Jahre aufbewahrte Aufzeichnung nach
+    § 17 Abs. 1)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, ohne Live-Web-Tools)
@@ -67,19 +72,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KERNFEHLER (geltungsbereich/beschreibung):
-  Die Aussage ''Die Pflege ist in § 2a SchwarzArbG namentlich genannt, deshalb gilt diese verschärfte
-  Pflicht  FIX: FOLGE-KORREKTUR: Nach § 17 Abs. 1 Satz 1 MiLoG trifft die tagesgenaue Aufzeichnungspflicht
-  im Pflegedienst daher NUR Arbeitnehmer/innen, die geringfüg FIX: fundstelle_in_quelle korrigieren: ''§
-  2a SchwarzArbG (Pflegebranche namentlich)'' streichen/umkehren — § 2a nennt die Pflege gerade NICHT;
-  korrekt: ''§ 1 OFFEN: MiLoDokV (Mindestlohndokumentationspflichten-Verordnung): Schwellenwert verstetigtes
-  Bruttomonatsentgelt (Befreiung von  OFFEN: Genaue Geltung von § 2a Nr. 4 (plattformbasierte Lieferdienste)
-  für etwaige ausgelagerte Fahr-/Lieferleistungen eines Pf || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Spezifisch zu prüfen: (a) Wortlaut
-  "binnen 7 Tagen" in § 17 Abs. 1 MiLoG aktueller Stand; (b) Bußgeldhöhe 30.000 € speziell für Aufzeichnungsverstoß
-  (§ 21 MiLoG mehrfach novelliert); (c) MiLoDokV-Schwellenwerte als ggf. eigene Pflicht-YAML; (d) Abgrenzung
-  zu § 16 ArbZG; (e) Pflegebranche explizit in § 2a Abs. 1 Nr. 5/6 SchwarzArbG (Nummerierung prüfen).
-  Prüfbehörde: FKS Zoll, NICHT MD/Heimaufsicht.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): KERNFEHLER behoben: § 2a SchwarzArbG nennt die Pflegebranche
+    NICHT (verifiziert gesetze-im-internet.de + buzer.de: 11 Wirtschaftsbereiche — Bau, Gaststätten, Personenbeförderung,
+    Spedition/Logistik, Schausteller, Gebäudereinigung, Messen, Fleischwirtschaft, Prostitution, Wach-/Sicherheit,
+    Friseur/Ko'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): KERNFEHLER behoben: § 2a SchwarzArbG nennt die Pflegebranche
+  NICHT (verifiziert gesetze-im-internet.de + buzer.de: 11 Wirtschaftsbereiche — Bau, Gaststätten, Personenbeförderung,
+  Spedition/Logistik, Schausteller, Gebäudereinigung, Messen, Fleischwirtschaft, Prostitution, Wach-/Sicherheit,
+  Friseur/Kosmetik; Pflege fehlt). Behauptung ''Pflege namentlich genannt → Pflicht für ALLE Mitarbeitenden''
+  ist falsch. | FOLGE-KORREKTUR (beschreibung): § 17 Abs. 1 MiLoG erfasst nur geringfügig Beschäftigte
+  (§ 8 Abs. 1 SGB IV, ohne § 8a SGB IV) UND Arbeitnehmer in § 2a-SchwarzArbG-Branchen. Da Pflege keine
+  § 2a-Branche ist, trifft die tagesgenaue Aufzeichnungspflicht im Pflegedienst NUR Minijobber (§ 8 Abs.
+  1 SGB IV), nicht alle Beschäftigten. | fundstelle_in_quelle korrigiert: § 2a SchwarzArbG als Geltungsgrund
+  gestrichen; korrekt § 17 Abs. 1 i.V.m. § 8 Abs. 1 SGB IV (geringfügig Beschäftigte). || RE-VERIFIZIERT
+  2026-06-03 (durchgefallen). FIX: KERNFEHLER (geltungsbereich/beschreibung): Die Aussage ''Die Pflege
+  ist in § 2a SchwarzArbG namentlich genannt, deshalb gilt diese verschärfte Pflicht  FIX: FOLGE-KORREKTUR:
+  Nach § 17 Abs. 1 Satz 1 MiLoG trifft die tagesgenaue Aufzeichnungspflicht im Pflegedienst daher NUR
+  Arbeitnehmer/innen, die geringfüg FIX: fundstelle_in_quelle korrigieren: ''§ 2a SchwarzArbG (Pflegebranche
+  namentlich)'' streichen/umkehren — § 2a nennt die Pflege gerade NICHT; korrekt: ''§ 1 OFFEN: MiLoDokV
+  (Mindestlohndokumentationspflichten-Verordnung): Schwellenwert verstetigtes Bruttomonatsentgelt (Befreiung
+  von  OFFEN: Genaue Geltung von § 2a Nr. 4 (plattformbasierte Lieferdienste) für etwaige ausgelagerte
+  Fahr-/Lieferleistungen eines Pf || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
+  verifizieren vor Atlas-Reife review. Spezifisch zu prüfen: (a) Wortlaut "binnen 7 Tagen" in § 17 Abs.
+  1 MiLoG aktueller Stand; (b) Bußgeldhöhe 30.000 € speziell für Aufzeichnungsve'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -117,25 +135,24 @@ inferenz:
     - Abgrenzung zu § 16 ArbZG-Aufzeichnung dokumentieren
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KERNFEHLER (geltungsbereich/beschreibung): Die Aussage ''Die Pflege ist in § 2a SchwarzArbG namentlich
-    genannt, deshalb gilt diese verschärfte Pflicht für ALLE Mitarbeitenden (nicht nur Minijobber)'' is'
-  - 'FOLGE-KORREKTUR: Nach § 17 Abs. 1 Satz 1 MiLoG trifft die tagesgenaue Aufzeichnungspflicht im Pflegedienst
-    daher NUR Arbeitnehmer/innen, die geringfügig nach § 8 Abs. 1 SGB IV beschäftigt sind (Minijo'
-  - 'fundstelle_in_quelle korrigieren: ''§ 2a SchwarzArbG (Pflegebranche namentlich)'' streichen/umkehren
-    — § 2a nennt die Pflege gerade NICHT; korrekt: ''§ 17 Abs. 1 i.V.m. § 8 Abs. 1 SGB IV (geringfügig
-    Bes'
-  - 'SANKTIONSNORM falsch: YAML nennt ''§ 21 Abs. 1 Nr. 7 und 9 i.V.m. Abs. 3 MiLoG''. Korrekt ist § 21
-    Abs. 1 Nr. 8 MiLoG (eine kombinierte OWi für nicht/nicht richtig/nicht vollständig/nicht rechtzeitig
-    er'
-  - 'BUSSGELDHÖHE falsch: geldbusse_bis_eur 30000 -> 50000. § 21 Abs. 3 MiLoG ordnet für den Fall Abs.
-    1 Nr. 8 ausdrücklich eine Geldbuße bis zu 50.000 € an (nicht 30.000 €; 30.000 € ist nur der Auffang-Ra'
-  - quelle.abgerufen 2026-05-31 -> 2026-06-03 (Re-Verifizierung).
+  - 'OFFEN (separate YAML): MiLoDokV — Schwellenwert verstetigtes Bruttomonatsentgelt (Befreiung von Aufzeichnungspflicht)
+    als eigene Pflicht prüfen.'
+  - 'OFFEN: § 2a Nr. 4 (plattformbasierte Lieferdienste) nur relevant, falls ein Pflegedienst ausgelagerte
+    Fahr-/Lieferleistungen erbringt — i.d.R. nicht einschlägig.'
+  - 'Hinweis: Allgemeine Arbeitszeit-Aufzeichnung für ALLE Beschäftigten folgt nicht aus MiLoG, sondern
+    aus § 16 Abs. 2 ArbZG / BAG-Pflicht — ggf. eigene Pflicht-YAML.'
+  - 'Korrektur-Record nur als Vorschlag: Die On-Disk-Datei /private/tmp/qm-research-atlas/pflichten/verwaltung/mindestlohn-zoll-aufzeichnungspflicht.yaml
+    traegt weiterhin die ALTEN falschen Werte (§ 2a als'
+  - 'Folgekorrektur unvollstaendig im Record: Die Bloecke inferenz[] (Zeilen 90-91, 109-112) und pflicht.beschreibung
+    (Zeilen 33-37) im File enthalten weiterhin die widerlegte Aussage ''Pflege ist in § 2a S'
+  - 'Pfad-Diskrepanz: Korrektur-Record ''file'' = ''verwaltung/mindestlohn-zoll-aufzeichnungspflicht.yaml'',
+    tatsaechlicher Pfad = ''pflichten/verwaltung/...''.'

@@ -1,0 +1,73 @@
+id: epa-ti-anbindung-zugriff-ambulante-pflege
+titel: 'ePA-Zugriff: Anbindung an die Telematikinfrastruktur (TI) als Voraussetzung der ePA-Nutzung'
+kategorie: verwaltung
+tags:
+- lueckenschluss-2026-06
+quelle:
+  gesetz: SGB V
+  paragraph: § 312 Abs. 2/3, § 341 Abs. 8, § 352 SGB V (i.V.m. § 72 SGB XI)
+  link: https://www.gesetze-im-internet.de/sgb_5/__352.html
+  abgerufen: '2026-06-06'
+  fassung: SGB V i.d.F. nach DigiG (BGBl. 2024 I Nr. 101) / GDNG; Anbindungsfrist 01.07.2025
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland: alle
+  leistung:
+  - sgb-xi
+pflicht:
+  art: nachweis
+  beschreibung: 'Ambulante Pflegedienste (zugelassen nach § 72 SGB XI) müssen die Voraussetzungen für
+    den Zugriff auf die elektronische Patientenakte (ePA für alle) schaffen, indem sie an die Telematikinfrastruktur
+    (TI) angebunden werden (SMC-B-Institutionskarte, eHBA, Konnektor/TI-Gateway, KIM-Adresse). Frist:
+    01.07.2025. Pflegefachkräfte sind nach § 352 SGB V zugriffsberechtigt, soweit für die Versorgung erforderlich.
+    WICHTIG: Eine aktive Pflicht zur BEFÜLLUNG der ePA durch Pflegedienste besteht NICHT — die Übermittlungspflichten
+    der §§ 347 (Vertragsärzte) und 348 (Krankenhäuser) SGB V gelten nicht für ambulante Pflege; die ePA-Befüllung
+    durch die Pflege ist freiwillig. Verpflichtend ist nur die TI-Anbindung, die den lesenden/schreibenden
+    Zugriff technisch ermöglicht.'
+  verantwortlich:
+  - inhaber
+  - pdl
+  - qmb
+  frequenz: einmalig
+  erste_faelligkeit: '2025-07-01'
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: Lücken-Recherche-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - anwendbarkeit
+  - paragraph
+  - sanktion
+  befunde:
+  - 'paragraph-Feld teilweise irrefuehrend: ''§ 312 Abs. 2/3 SGB V'' traegt die behauptete Einrichtungs-Anbindungspflicht
+    NICHT. § 312 regelt Auftraege an die Gesellschaft fuer Telematik (gematik) und nennt '
+  - 'Korrekte Hauptnorm verifiziert: § 341 Abs. 8 SGB V (wortgleich am Primaertext gesetze-im-internet.de):
+    ''Ambulante und stationaere Pflegeeinrichtungen nach dem Elften Buch haben bis zum 1. Juli 2025 al'
+  - 'Fehlende Norm: § 306 SGB V (Anschluss an die Telematikinfrastruktur) ist die durch § 341 Abs. 8 in
+    Bezug genommene Anbindungsnorm und sollte im paragraph-Feld ergaenzt werden.'
+  - '§ 352 SGB V bestaetigt: Pflegefachfrauen/-maenner sind nach Nr. 11 zugriffsberechtigt (''soweit dies
+    fuer die Versorgung der Versicherten erforderlich ist''); Gesundheits-/Krankenpfleger nach Nr. 9,
+    Ass'
+  - 'Verwandte, im Dossier nicht genannte Parallelnorm: § 360 Abs. 8 SGB V verpflichtet Erbringer haeuslicher
+    Krankenpflege (§ 37) und ausserklinischer Intensivpflege (§ 37c) bis 01.07.2025 zum TI-Anschlus'
+historie:
+- datum: '2026-06-06'
+  aenderung: 'neu erschlossen (Lücken-Schließung): ePA-Nutzung/Befüllung durch Pflege'
+  bearbeiter: atlas-gaps-research-workflow
+sanktion:
+  ordnungswidrigkeit: false
+  rechtsgrundlage: Keine eigenständige Bußgeldnorm; Durchsetzung erfolgt mittelbar (verspätete TI-Anbindung
+    führt zu Refinanzierungs-/Vergütungsnachteilen und kann zum Streitpunkt in der Pflegesatz-/Versorgungsvertragsbeziehung
+    werden). Kein OWi-Tatbestand für unterlassene ePA-Befüllung.
+recherche_notiz: 'OFFEN: Die genaue Verortung der verbindlichen 01.07.2025-Anbindungsfrist (Häufig zitiert:
+  § 341 Abs. 8 bzw. § 393/§ 380 SGB V nach DigiG) sollte am exakten N | Pruefen, ob die Pflege-Selbstverwaltung/Verbaende
+  verbindliche TI-Anbindungs- oder ePA-Nutzungsvorgaben (z.B. ueber den Rahmenvertrag nach §132 SGB V  |
+  Klaeren, ob mit der Pflegereform 2026 / GVSG eine kuenftige (aktive) ePA-Befuellungs- oder Eintragspflicht
+  fuer Pflegeeintraege eingefuehrt wird — der | ePA-Nutzung loest datenschutzrechtliche Folgepflichten
+  aus (Verarbeitungsverzeichnis, TOMs, Zugriffsberechtigungskonzept Pflegefachkraefte) — diese al'

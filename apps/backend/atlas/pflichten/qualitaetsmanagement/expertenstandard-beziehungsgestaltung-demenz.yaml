@@ -9,14 +9,13 @@ tags:
 - beziehungsgestaltung
 - sgb-xi
 quelle:
-  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. DNQP-Expertenstandard Beziehungsgestaltung in der
-    Pflege von Menschen mit Demenz
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
+  paragraph: § 11 Abs. 1 Satz 1 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__11.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 113a Abs. 3 SGB XI (Verbindlichkeit) + DNQP-Veröffentlichung Hochschule Osnabrück
-  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a SGB XI aufgehoben durch Pflegeunterstützungs-
-    und -entlastungsgese
+  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung; § 113a SGB XI aufgehoben durch Pflegeunterstuetzungs-
+    und -entlastungsgesetz (PUEG) vom 19.06.2023, BGBl. 2023 I Nr. 155
 geltungsbereich:
   rechtsform:
   - alle
@@ -52,8 +51,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine Bußgeldnorm; versorgungsvertragliche Sanktionen über § 115 Abs. 2 SGB XI (Maßnahmenbescheid
-    MD) und § 74 SGB XI (Kündigung Versorgungsvertrag) bei schwerwiegender/wiederholter Nichterfüllung
+  rechtsgrundlage: keine Bussgeldnorm; versorgungsvertragliche Folgen ueber § 115 Abs. 2 SGB XI (Massnahmenbescheid
+    MD) und § 74 SGB XI (Kuendigung Versorgungsvertrag) bei schwerwiegender/wiederholter Nichterfuellung
+    der allgemeinen Qualitaetspflicht nach § 11 Abs. 1 SGB XI
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -67,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only-Recherche ohne Live-Web-Tools)
@@ -78,22 +78,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz: ENTFERNEN der Konstruktion
-  ''SGB XI i.V.m. DNQP-Expertenstandard'' als Pflichtbasis — Pflicht-Anker ist § 11 Abs. 1 SGB XI; DNQP-Standard
-  FIX: quelle.paragraph: ''§ 113a SGB XI'' FALSCH → § 113a SGB XI ist seit 01.07.2023 WEGGEFALLEN (aufgehoben
-  durch PUEG, BGBl. 2023 I Nr. 155). Korrekt: § 11  FIX: quelle.link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  zeigt nur ''(weggefallen)'' → ersetzen durch https://www.gesetze-im-internet.de/sgb_1 OFFEN: Aktualisierung
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.gesetz: ''SGB XI i.V.m. DNQP-Expertenstandard''
+    (als Pflichtbasis) -> ''Sozialgesetzbuch Elftes Buch (SGB XI)''. Pflicht-Anker ist die allgemeine
+    Qualitaetspflicht aus § 11 Abs. 1 SGB XI; der DNQP-Expertenstandard Beziehungsgestaltung ist ein privatrechtliches
+    Empfehlungswerk (Hochschule Osnabrue'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: ''SGB XI i.V.m. DNQP-Expertenstandard''
+  (als Pflichtbasis) -> ''Sozialgesetzbuch Elftes Buch (SGB XI)''. Pflicht-Anker ist die allgemeine Qualitaetspflicht
+  aus § 11 Abs. 1 SGB XI; der DNQP-Expertenstandard Beziehungsgestaltung ist ein privatrechtliches Empfehlungswerk
+  (Hochschule Osnabrueck) ohne formale Verbindlich-Erklaerung. | quelle.paragraph: ''§ 113a SGB XI'' (seit
+  01.07.2023 durch PUEG aufgehoben, gesetze-im-internet zeigt ''§ 113a (weggefallen)'') -> ''§ 11 Abs.
+  1 Satz 1 SGB XI''. | quelle.link: https://www.gesetze-im-internet.de/sgb_11/__113a.html (zeigt nur ''(weggefallen)'')
+  -> https://www.gesetze-im-internet.de/sgb_11/__11.html (Live verifiziert). || RE-VERIFIZIERT 2026-06-03
+  (durchgefallen). FIX: quelle.gesetz: ENTFERNEN der Konstruktion ''SGB XI i.V.m. DNQP-Expertenstandard''
+  als Pflichtbasis — Pflicht-Anker ist § 11 Abs. 1 SGB XI; DNQP-Standard FIX: quelle.paragraph: ''§ 113a
+  SGB XI'' FALSCH → § 113a SGB XI ist seit 01.07.2023 WEGGEFALLEN (aufgehoben durch PUEG, BGBl. 2023 I
+  Nr. 155). Korrekt: § 11  FIX: quelle.link: https://www.gesetze-im-internet.de/sgb_11/__113a.html zeigt
+  nur ''(weggefallen)'' → ersetzen durch https://www.gesetze-im-internet.de/sgb_1 OFFEN: Aktualisierung
   des DNQP-Standards: Erste Überarbeitung läuft, finale Veröffentlichung für Herbst 2026 angekündigt (Komme
   OFFEN: Konkrete QPR-Prüfteil-/QB-Code-Zuordnung (md_qpr_aspekt) am aktuellen QPR-Volltext (ambulant/stationär,
   Fassung gültig 0 || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
   vor Atlas-Reife review. Jüngster der DNQP-Expertenstandards (Veröffentlichung 2018/2019), oft noch nicht
   in QM-Handbüchern implementiert. Formale Verbindlich-Erklärung nach § 113a Abs. 3 SGB XI durch die Vertragsparteien
   muss am GKV-Spitzenverband-Bekanntmachungsverzeichnis verifiziert werden — falls noch nicht erfolgt,
-  gilt der Standard als wissenschaftliche Empfehlung mit Indizwirkung (Stand des aktuellen pflegerischen
-  Wissens, § 11 Abs. 1 SGB XI). Implementierungsschritte nach DNQP-Methodik: Fortbildung, Anpassung Pflegestandards,
-  modellhafte Implementierung, Audit. md_qpr_aspekt.betrifft bewusst leer gelassen, da konkrete QB-Codes
-  erst am aktuellen QPR-Volltext (ambulant/stationär) verifiziert werden müssen. Schulungs-Teilpflicht
-  wurde nicht als separate YAML angelegt, da sie integraler Bestandteil der Standard-Implementierung ist.'
+  gilt der Standard als wissenschaftliche Empfehlung mit Indizwirkung'
 inferenz:
 - wenn:
     branche:
@@ -141,23 +151,25 @@ inferenz:
       Intensivpflege außerhalb SGB XI) gilt der Expertenstandard nach § 113a SGB XI nicht unmittelbar.
     review_in_monaten: 24
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: ENTFERNEN der Konstruktion ''SGB XI i.V.m. DNQP-Expertenstandard'' als Pflichtbasis
-    — Pflicht-Anker ist § 11 Abs. 1 SGB XI; DNQP-Standard ist privatrechtliches Empfehlungswerk (Hochschule'
-  - 'quelle.paragraph: ''§ 113a SGB XI'' FALSCH → § 113a SGB XI ist seit 01.07.2023 WEGGEFALLEN (aufgehoben
-    durch PUEG, BGBl. 2023 I Nr. 155). Korrekt: § 11 Abs. 1 Satz 1 SGB XI.'
-  - 'quelle.link: https://www.gesetze-im-internet.de/sgb_11/__113a.html zeigt nur ''(weggefallen)'' →
-    ersetzen durch https://www.gesetze-im-internet.de/sgb_11/__11.html'
-  - 'quelle.fundstelle_in_quelle: ''§ 113a Abs. 3 SGB XI (Verbindlichkeit)'' FALSCH — diese Vorschrift
-    existiert nicht mehr; eine Verbindlich-Erklärung dieses Standards hat es ZUDEM nie gegeben.'
-  - 'quelle.abgerufen: ''2026-05-31'' → ''2026-06-03'' (Re-Verifikation).'
-  - 'pflicht.art: ''konzept'' → ''empfehlung''. Es besteht keine spezifische gesetzliche Implementierungspflicht
-    für genau diesen Standard; nur die allgemeine Pflicht zu fachgerechter Versorgung (§ 11 Abs. 1) '
+  - 'OFFEN (vorbestehend, kein Befund): Konkrete QPR-Pruefteil-/QB-Code-Zuordnung (md_qpr_aspekt) am aktuellen
+    QPR-Volltext (ambulant/stationaer) verifizieren.'
+  - 'OFFEN (vorbestehend): Aktualisierung des DNQP-Standards Beziehungsgestaltung (Ueberarbeitung laeuft,
+    finale Veroeffentlichung angekuendigt) bei Erscheinen nachziehen.'
+  - 'HINWEIS: inferenz-Begruendungen referenzieren weiterhin ''§ 113a SGB XI'' als verbindlich — sollten
+    bei naechster Ueberarbeitung auf ''§ 11 Abs. 1 SGB XI (anerkannter Stand, Empfehlung)'' angepasst
+    werden'
+  - geldbusse_bis_eur wird im Korrektur-Record auf -1 (Sentinel) gesetzt, waehrend die Datei aktuell null
+    hat; nicht als expliziter Befund gelistet, aber inhaltlich konsistent (keine Bussgeldnorm). Nur Hi
+  - 'Vorbestehend offen (kein Befund-Scope, korrekt als remaining markiert): inferenz-Begruendungen referenzieren
+    weiterhin ''§ 113a SGB XI ist verbindlich'' und muessen bei naechster Ueberarbeitung auf § 11'
+  - 'Vorbestehend offen: md_qpr_aspekt-Zuordnung (1a/1b) am aktuellen QPR-Volltext noch nicht gegen Primaerquelle
+    verifiziert.'

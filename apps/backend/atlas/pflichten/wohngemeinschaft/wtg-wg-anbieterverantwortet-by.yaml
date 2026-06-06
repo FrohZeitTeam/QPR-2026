@@ -1,0 +1,78 @@
+id: wtg-wg-anbieterverantwortet-by
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Bayern)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Gesetz zur Regelung der Pflege-, Betreuungs- und Wohnqualität im Alter und bei Behinderung (Pflege-
+    und Wohnqualitätsgesetz – PfleWoqG), vom 8. Juli 2008, flankiert durch die Ausführungsverordnung (AVPfleWoqG)
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.gesetze-bayern.de/Content/Document/BayPfleWoqG-2
+  abgerufen: '2026-06-06'
+  fassung: PfleWoqG i.d.F. der Änderung vom 24.07.2023 (GVBl. S. 431); AVPfleWoqG zuletzt geändert durch
+    VO vom 03.12.2024 (GVBl. S
+  fundstelle_in_quelle: Art. 2 PfleWoqG
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - BY
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Bayern: teilweise/ja — abhängig vom Typ und Bewohnerzahl. ABER WGs (Art. 2 Abs. 3 PfleWoqG) fallen
+    grundsätzlich in den Anwendungsbereich. Differenzierung: (1) SELBSTVERANTWORTETE (selbstgesteuerte)
+    abWG bis max. 12 Bewohner mit gewährleisteter Selbstbestimmung (freie Wahl von Pflege-/Betreuungsdienst
+    und Leistungsumfang, Gremium der Selbstbestimmung) unterliegt nur reduzierten Anforderungen (Dritter
+    Teil PfleWoqG) — primär Anzeige + anlassbezogene/eingeschränkte Aufsicht, lockerere Bauanforderungen,
+    Trennungsgebot (kein Büro des Dienstes vor Ort). (2) ANBIETERVERANTWORTETE (trägergesteuerte) WG —
+    bei >12 Bewohnern ODER wenn Selbstbestimmungs-Voraussetzungen fehlen — wird wie eine stationäre Einrichtung
+    behandelt (Zweiter Teil PfleWoqG) mit vollem Pflichtenkatalog. Außerklinische Intensivpflege-Wohnformen
+    fallen ebenfalls darunter (verschärfte Anforderungen). Pflichten: Anzeigepflicht: Gründung/Aufnahme
+    des Betriebs einer (ambulant betreuten) Wohngemeinschaft ist der FQA spätestens 3 Monate vorher anzuzeigen,
+    inkl. Angaben zu Pflege- und Betreuungsleistungen | Heimaufsicht durch die FQA (Fachstelle für Pflege-
+    und Behinderteneinrichtungen – Qualitätsentwicklung und Aufsicht): Beratung und regelmäßige (i.d.R.
+    jährliche) Prüfung; bei selbstverantworteten WGs Prüfung eingeschränkter/anlassbezogen, bei trägergesteuerten
+    WGs Vollprüfung wie stationär | Personelle Mindestanfo'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - §-Zuordnung im AVPfleWoqG (z.B. § 47 personelle Anforderung) ist nach der Neufassung vom 03.12.2024
+    unsicher — die VO wurde restrukturiert (Teile 1-4 zu zwei neuen Teilen konsolidiert), daher kann die
+  - fassung_stand nennt AVPfleWoqG 'zuletzt geändert durch VO vom 03.12.2024' korrekt, erwähnt aber nicht
+    das Inkrafttreten 1.1.2025; die Änderungs-VO galt am abgerufen-Datum (2026-06-06) bereits in Kraft
+  - Konkrete bauliche Maße (Gemeinschaftsraum ~20 m² etc.) und § 47-Verweis aus Sekundärquellen/Merkblättern,
+    nicht am Primärtext der ab 1.1.2025 geltenden AVPfleWoqG Wort-für-Wort verifiziert — bereits a
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Bayern
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre ambulante Pflegedienst (SGB-XI-Pflege
+  in der eigenen Häuslichkeit, ohne gemeinschaftliche Wohnform) ist vom PfleWoqG NICHT erfasst. Anwendungsbereich
+  (Art. 2 PfleWoqG) zielt auf stationäre Einrichtungen, besondere Wohnformen der Eingliederungshilfe,
+  ambulant betreute Wohngemeinsch | OFFEN: Die genaue Bewohner-Schwelle (max. 12 Personen für selbstgesteuerte
+  WG) sowie die §§-Zuordnung im AVPfleWoqG (z.B. § 47 personelle Anforderung) stamme | OFFEN: Frist 3
+  Monate für Anzeige bei abWG aus Behörden-Information (Koordinationsstelle/FQA) bestätigt; ob abweichende/zusätzliche
+  Anzeigefristen für Intens'

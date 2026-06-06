@@ -1,0 +1,82 @@
+id: wtg-wg-anbieterverantwortet-sh
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Schleswig-Holstein)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Gesetz zur Stärkung von Selbstbestimmung und Schutz von Menschen mit Pflegebedarf oder Behinderung
+    (Selbstbestimmungsstärkungsgesetz - SbStG); Pflegegesetzbuch Schleswig-Holstein - Zweites Buch
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.gesetze-rechtsprechung.sh.juris.de/jportal/?quelle=jlink&query=SbStG+SH&psml=bsshoprod.psml&max=true
+  abgerufen: '2026-06-06'
+  fassung: 'Vom 17. Juli 2009, gültig ab 01.08.2009; in der zum Abrufdatum geltenden Fassung. (Hinweis:
+    aktuelle konsolidierte Fassu'
+  fundstelle_in_quelle: 'GVOBl. Schl.-H. 2009, S. 374 (verkündet 17.07.2009); juris-Gliederungs-/Landesnorm
+    SbStG SH. Heimaufsicht: § 19 SbStG (zuständige Behörde / Kreise und kreisfreie Städte).'
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - SH
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Schleswig-Holstein: teilweise/ja - aber nur die ANBIETERVERANTWORTETEN Wohnformen. § 8 SbStG erfasst
+    anbieterverantwortete Wohn-, Pflege- und Betreuungsformen: durch Dritte (Anbieter) organisierte Formen
+    gemeinschaftlichen Wohnens, in denen mehrere Menschen mit Pflegebedarf/Behinderung neben der Wohnraumüberlassung
+    ambulante Pflege-/Betreuungs-/Assistenzleistungen in Anspruch nehmen MÜSSEN, bei (formaler) Wahlfreiheit
+    des Leistungsanbieters und der Möglichkeit, den Alltag wesentlich mitzugestalten. Diese unterliegen
+    den §§ 12-15 SbStG. SELBSTVERANTWORTETE/selbstorganisierte WGs (Bewohner organisieren sich selbst,
+    kein strukturverantwortlicher Anbieter) sind grundsätzlich NICHT erfasst bzw. nur sehr eingeschränkt.
+    Außerklinische Intensivpflege-Wohnformen: in der SH-Systematik je nach Träger-/Strukturverantwortung
+    als anbieterverantwortete Wohnform einzuordnen - in dieser Recherche nicht eigenständig im SbStG ausdrücklich
+    verankert (siehe open_questions; SH-spezifische Behandlung anders als im neuen BW-TPQG, der hier nicht
+    einschlägig ist). Pflichten: Anzeigepflicht: Anbieterverantwortete Wohn-, Pflege- und Betreuungsformen
+    (§ 8) müssen der zuständigen Behörde/Heimaufsicht angezeigt werden (§§ 12-15 SbStG; Heimaufsicht nach
+    § 19 = Kreise/kreisfreie Städte). | Behördliche Prüfungen: KEINE turnusmäßige Regelprüfung in anbieterverantworteten
+    Wohnformen. Zulässig sind Zuordnu'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'FASSUNGSSTAND praeziser als im Record: Das SbStG SH ist aktuell. Juris-Inhaltsverzeichnis weist ''gueltig
+    ab: 20.05.2022'' aus (Novelle infolge Bundesteilhabegesetz/Eingliederungshilfe), fokus-betreuung'
+  - 'TERMINOLOGIE-PRAEZISIERUNG: Der Record nennt § 8 ''anbieterverantwortete Wohn-, Pflege- und Betreuungsformen''.
+    Die juris-Ueberschrift von § 8 lautet ''- Besondere Wohn-, Pflege- und Betreuungsformen'' (O'
+  - 'META-FEHLER im Record-open_question: Behauptung, eine ''als SH-SbStG bezeichnete BIVA-PDF'' habe
+    in Wahrheit das BW-TPQG enthalten, ist nicht bestaetigt. Die BIVA-PDF (biva.de/.../SH-Selbstbestimmungsst'
+  - 'BELEG-NACHTRAG zu zwei open_questions: § 6-Geltungsbereich (regulaer ambulant NICHT erfasst) ist
+    jetzt durch Haufe-Volltext und Kreis Rendsburg-Eckernfoerde verifiziert; die Pruef-Systematik (KEINE
+    tu'
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Schleswig-Holstein
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre ambulante Pflegedienst (SGB-XI-Pflege
+  in der eigenen, selbst gewählten Häuslichkeit) ist NICHT vom SbStG erfasst. Anwendungsbereich (§ 6 Geltungsbereich
+  i.V.m. § 7) zielt auf stationäre Einrichtungen und ihnen gleichgestellte Wohnformen sowie - als gesonderte
+  Kategorie - anbieterv | OFFEN: Wortlautgenaue Verifizierung von § 6 (Geltungsbereich), § 7 (stationäre/gleichgestellte
+  Wohnformen) und § 8 (anbieterverantwortete Wohnformen) sowie d | OFFEN: Aktuellster Änderungsstand/Fassung
+  des SbStG SH (insb. die Novelle 2022 zur Anpassung an das Bundesteilhabegesetz/Eingliederungshilfe)
+  - genaues Datum'

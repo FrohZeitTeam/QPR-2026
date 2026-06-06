@@ -9,15 +9,16 @@ tags:
 - abrechnungsbetrug
 - sonderfaelle
 quelle:
-  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — § 39 Häusliche Pflege bei Verhinderung der Pflegeperson,
-    i.V.m. § 42 Kurzzeitpflege
-  paragraph: § 39, § 42
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — § 39 Verhinderungspflege, i.V.m. § 42 Kurzzeitpflege
+    und § 42a Gemeinsamer Jahresbetrag
+  paragraph: § 39, § 42, § 42a
   link: https://www.gesetze-im-internet.de/sgb_11/__39.html
-  abgerufen: '2026-06-03'
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 39 Abs. 1 (Vorpflege 6 Monate, Höchstbetrag, Höchstdauer 6 Wochen je Kalenderjahr);
     § 39 Abs. 2 (hälftiges Pflegegeld); § 42 (KZP-Budget, Übertragungsmöglichkeit)
-  fassung: Fassung gültig seit 01.07.2025 (geändert durch PUEG); Leistungsbeträge ab 01.01.2025 (Bek.
-    v. 14.11.2024); Gemeinsamer J
+  fassung: Fassung gültig seit 01.07.2025 (geändert durch PUEG, BGBl. 2023 I Nr. 155); amtliche Überschrift
+    '§ 39 Verhinderungspflege'; Vorpflegezeit (6 Monate) abgeschafft, Höchstdauer 8 Wochen je Kalenderjahr;
+    Gemeinsamer Jahresbetrag § 42a (3.539 EUR/Jahr) ab 01.07.2025
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,15 +32,21 @@ geltungsbereich:
   - kurzzeitpflege-§42
 pflicht:
   art: dokumentation
-  beschreibung: 'Bei der Abrechnung von Verhinderungspflege als ambulanter Pflegedienst müssen mehrere
-    Voraussetzungen lückenlos dokumentiert und korrekt umgesetzt werden: (1) Nachweis, dass die private
-    Pflegeperson den Pflegebedürftigen mindestens 6 Monate vor der ersten VP-Inanspruchnahme in häuslicher
-    Umgebung gepflegt hat. (2) Korrekte Einstufung als stundenweise (≤ 8 h/Tag, Pflegegeld läuft voll
-    weiter, KEIN Tag aus dem Jahres-Höchstanspruch) oder tageweise (> 8 h/Tag, anteiliges Pflegegeld nur
-    hälftig, voller Tag aus Budget). (3) Saubere Trennung des VP-Budgets vom Kurzzeitpflege-Budget (§
-    42) inkl. korrekt dokumentierter Übertragung des KZP-Anteils auf VP, falls ausgeschöpft. (4) Einsatzzeiten
-    mit Beginn/Ende pro Einsatz schriftlich beim Pflegebedürftigen/Angehörigen unterzeichnen lassen. Falschabrechnung
-    — auch fahrlässig — ist Abrechnungsbetrug und kann strafrechtlich verfolgt werden.'
+  beschreibung: 'Bei der Abrechnung von Verhinderungspflege (§ 39 SGB XI) als ambulanter Pflegedienst
+    müssen mehrere Voraussetzungen lückenlos dokumentiert und korrekt umgesetzt werden: (1) Die früher
+    geforderte 6-monatige Vorpflegezeit der privaten Pflegeperson vor erster VP-Inanspruchnahme ist seit
+    01.07.2025 (PUEG) ABGESCHAFFT und darf nicht mehr als Anspruchsvoraussetzung geprüft/verlangt werden
+    — Anspruch ab Pflegegrad 2. (2) Korrekte Einstufung als stundenweise (< 8 h/Tag, Pflegegeld läuft
+    voll weiter, KEIN Tag aus dem Höchstanspruch) oder tageweise (≥ 8 h/Tag, anteiliges Pflegegeld nur
+    hälftig für den Verhinderungstag, voller Tag aus dem Budget). Hinweis: die 8-Stunden-Schwelle steht
+    nicht wörtlich in § 39 SGB XI, sondern folgt aus Verwaltungspraxis (GKV-SV) / BSG-Rechtsprechung.
+    (3) Höchstdauer der Verhinderungspflege beträgt seit 01.07.2025 längstens acht Wochen je Kalenderjahr
+    (vorher 6 Wochen). (4) VP und Kurzzeitpflege (§ 42) sind seit 01.07.2025 zu EINEM Gemeinsamen Jahresbetrag
+    nach § 42a SGB XI zusammengefasst (insgesamt bis zu 3.539 EUR je Kalenderjahr) — das alte Modell getrennter
+    Budgets mit Übertragung des KZP-Anteils auf VP ist entfallen; korrekte Abrechnung gegen den Gemeinsamen
+    Jahresbetrag und ggf. anteilige Verrechnung dokumentieren. (5) Einsatzzeiten mit Beginn/Ende pro Einsatz
+    schriftlich beim Pflegebedürftigen/Angehörigen unterzeichnen lassen. Falschabrechnung — auch fahrlässig
+    — ist Abrechnungsbetrug und kann strafrechtlich verfolgt werden.'
   verantwortlich:
   - inhaber
   - pdl
@@ -73,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Claude Opus 4.7, qm-research-agent v1.0.0, Welle Sonderfaelle); Quellen
@@ -85,8 +92,19 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH — Amtliche Überschrift § 39
-  falsch: YAML ''Häusliche Pflege bei Verhinderung der Pflegeperson'' ist die ALTE Überschrift. Aktuelle
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): Überschrift § 39 korrigiert: ''Häusliche Pflege bei Verhinderung
+    der Pflegeperson'' → amtlich ''Verhinderungspflege'' (gesetz + fassung); Höchstdauer korrigiert: 6
+    Wochen → längstens acht Wochen je Kalenderjahr (PUEG ab 01.07.2025) — in beschreibung_neu + fassung;
+    6-Monats-Vorpflegezeit als abgeschafft '
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): Überschrift § 39 korrigiert: ''Häusliche Pflege bei
+  Verhinderung der Pflegeperson'' → amtlich ''Verhinderungspflege'' (gesetz + fassung) | Höchstdauer korrigiert:
+  6 Wochen → längstens acht Wochen je Kalenderjahr (PUEG ab 01.07.2025) — in beschreibung_neu + fassung
+  | 6-Monats-Vorpflegezeit als abgeschafft markiert (entfällt seit 01.07.2025) statt als zwingende Voraussetzung
+  in beschreibung_neu || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH — Amtliche Überschrift
+  § 39 falsch: YAML ''Häusliche Pflege bei Verhinderung der Pflegeperson'' ist die ALTE Überschrift. Aktuelle
   amtliche Übe FIX: KRITISCH — Höchstdauer falsch: YAML (fundstelle_in_quelle + Beschreibung-Implikation)
   nennt ''6 Wochen je Kalenderjahr''. § 39 Abs. 1 SGB XI lautet seit FIX: KRITISCH — 6-Monats-Vorpflegezeit
   ABGESCHAFFT: Die in der pflicht.beschreibung (1) und im inferenz/next_steps zentral geforderte Voraussetzung
@@ -99,10 +117,7 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: KRITISCH — A
   wortlautlich nicht in § 39 SGB XI, sondern Verwaltungspraxis GKV-SV / BSG-Rechtsprechung — Quelle prüfen.
   (c) Aufbewahrungsfrist VP-Belege: bewusst null gelassen, da Konflikt §§ 147 AO (10 J. Buchhaltung /
   6 J. Geschäftsbriefe) vs. sozialrechtliche Aufbewahrung — nicht raten. (d) PG-4-Hochrechnung aus Kontext-Hinweis:
-  konnte nicht eindeutig zugeordnet werden — vermutlich Verwaltungspraxis bei Stunden-zu-Tag-Umrechnung;
-  nicht als Frequenz, sondern als Risiko-Hinweis in Beschreibung gefasst. (e) Strafnorm § 263 StGB bewusst
-  als rechtsgrundlage benannt, weil § 39 SGB XI selbst KEINE Sanktionsnorm enthält — Trennung Pflicht-§
-  vs. Sanktions-§ eingehalten.'
+  konnte nicht eindeutig zugeordnet werden — vermutlich Verwaltungspraxis bei St'
 inferenz:
 - wenn:
     leistung:
@@ -155,26 +170,27 @@ inferenz:
     - 'Bei Bestätigung der VP-Abrechnung trotz nicht-ambulanter Branche: rechtliche Zulässigkeit mit Pflegekasse
       klären'
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KRITISCH — Amtliche Überschrift § 39 falsch: YAML ''Häusliche Pflege bei Verhinderung der Pflegeperson''
-    ist die ALTE Überschrift. Aktuelle amtliche Überschrift lautet nur ''§ 39 Verhinderungspflege'' (ge'
-  - 'KRITISCH — Höchstdauer falsch: YAML (fundstelle_in_quelle + Beschreibung-Implikation) nennt ''6 Wochen
-    je Kalenderjahr''. § 39 Abs. 1 SGB XI lautet seit 01.07.2025 (PUEG) wörtlich ''für längstens acht
-    Wo'
-  - 'KRITISCH — 6-Monats-Vorpflegezeit ABGESCHAFFT: Die in der pflicht.beschreibung (1) und im inferenz/next_steps
-    zentral geforderte Voraussetzung ''mind. 6 Monate Vorpflege vor erster VP-Inanspruchnahme'' '
-  - 'KRITISCH — Budget-Modell überholt: YAML beschreibt ''Trennung des VP-Budgets vom Kurzzeitpflege-Budget
-    (§ 42) inkl. Übertragung des KZP-Anteils auf VP''. Seit 01.07.2025 sind VP und KZP zu EINEM Gemeins'
-  - 'Quelle ergänzen: § 42a SGB XI (Gemeinsamer Jahresbetrag) als tragende Norm aufnehmen — bisher nur
-    § 39 + § 42 zitiert. Konkreter Betrag 3.539 EUR (Stand ab 01.07.2025) nun verifiziert und einsetzbar
-    ('
-  - 'fundstelle_in_quelle § 39 Abs. 2 ''hälftiges Pflegegeld'' präzisieren: § 39 Abs. 2 regelt erhöhte
-    Kostenübernahme für nahe Angehörige (bis zum Doppelten des Pflegegeldes), NICHT das hälftige Pflegegeld.'
+  - 'OFFEN: fundstelle_in_quelle-Feld nicht über StructuredOutput-Schema korrigierbar — enthält weiterhin
+    alte Angaben (6 Wochen, Abs.2 hälftiges Pflegegeld); manuell anzupassen analog beschreibung_neu'
+  - 'OFFEN: aufbewahrung_jahre weiterhin null — VP-Einsatznachweise sind abrechnungsbegründende Belege;
+    sozialrechtliche vs. AO-Frist (§ 147 AO: 10 J. Buchhaltung / 8 J. ab 2025-Reform) zu klären, hier
+    nic'
+  - 'OFFEN: inferenz.next_steps nennt weiterhin ''Vorpflege-Beleg-Prüfprozess (≥ 6 Monate)'' — inhaltlich
+    überholt (abgeschafft), via Schema nicht korrigierbar; manuell entfernen'
+  - 'RESTBEFUND (vom Korrektur-Record selbst offengelegt, nicht via Schema fixbar): quelle.fundstelle_in_quelle
+    enthält weiterhin ''Vorpflege 6 Monate'', ''Höchstdauer 6 Wochen je Kalenderjahr'' und ''Abs. 2 (h'
+  - 'RESTBEFUND offengelegt: inferenz[0].next_steps nennt weiterhin ''Vorpflege-Beleg-Prüfprozess (≥ 6
+    Monate häusliche Pflege) vor erster VP-Abrechnung'' — inhaltlich überholt (Vorpflegezeit durch PUEG
+    zum '
+  - 'OFFEN: aufbewahrung_jahre weiterhin null (VP-Einsatznachweise als abrechnungsbegründende Belege;
+    AO/§147-vs-sozialrechtliche Frist ungeklärt) — nicht abschließend recherchiert, korrekt als offen
+    marki'

@@ -9,12 +9,11 @@ tags:
 - opiate
 quelle:
   gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV)
-  paragraph: § 14
-  link: https://www.gesetze-im-internet.de/btmvv_1998/__14.html
-  abgerufen: '2026-06-03'
+  paragraph: § 13 i.V.m. § 14
+  link: https://www.gesetze-im-internet.de/btmvv_1998/__13.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 14 BtMVV (Nachweisführung), Wortlaut bei manueller Verifikation prüfen
-  fassung: BtMVV i.d.F. der Bekanntmachung vom 1998 mit späteren Änderungen (Stand abgerufen 2026-06-03
-    über gesetze-im-internet.de
+  fassung: BtMVV i.d.F. der Bekanntmachung vom 1998, zuletzt geänd.; Stand abgerufen 2026-06-06 über gesetze-im-internet.de
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,14 +26,20 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: dokumentation
-  beschreibung: 'Wenn der ambulante Pflegedienst Betäubungsmittel (BtM) eines Klienten in eigener Verfügungsgewalt
-    hat oder verabreicht (Schmerzpflaster, Opiat- Tropfen, Morphin-Spritzen, PCA-Pumpen etc.), muss jede
-    einzelne BtM- Bewegung lückenlos pro Klient:in dokumentiert werden: Anfangs-/ Restbestand, jede Zuführung
-    aus der Apotheke (mit Datum und Menge), jede Verabreichung (Datum, Uhrzeit, Menge, Pflegekraft mit
-    Handzeichen), sowie der Verbleib bei Tod, Krankenhaus-Verlegung oder Entlassung (Rückgabe Apotheke
-    mit Quittung oder Vernichtung mit Zeuge). Die Dokumentation muss jederzeit nachvollziehbar machen,
-    wo welches BtM in welcher Menge geblieben ist. Form (BtM-Buch, Karteikarten oder elektronisch) frei
-    wählbar, solange manipulationssicher und vollständig.'
+  beschreibung: 'Hinweis zur Verbindlichkeit: Die lückenlose Nachweisführung von Verbleib und Bestand
+    der Betäubungsmittel ist in § 13 BtMVV ("Nachweisführung", Pflichtnorm) geregelt; § 14 BtMVV ("Angaben
+    zur Nachweisführung") bestimmt nur, WELCHE Angaben (Bezeichnung, zu-/abgegangene Menge + resultierender
+    Bestand, Datum, Lieferer/Empfänger) zu dokumentieren sind. Normadressaten der §§ 13, 14 BtMVV sind
+    nach § 1 Abs. 3 BtMVV abschließend aufgezählt (u.a. Apotheken, Arztpraxen, Krankenhausstationen, Alten-
+    und Pflegeheime, Hospize, Rettungsdienste) — AMBULANTE Pflegedienste sind dort NICHT genannt. Für
+    den ambulanten Pflegedienst besteht daher KEINE unmittelbare BtMVV-Nachweisführungspflicht; verschreibungs-
+    und nachweispflichtig bleibt der behandelnde Arzt bzw. die abgebende Apotheke. Hat der Dienst dennoch
+    Klienten-BtM in eigener Verfügungsgewalt oder verabreicht er diese (Schmerzpflaster, Opiat-Tropfen,
+    Morphin, PCA-Pumpen), ist eine patientenbezogene BtM-Dokumentation (Anfangs-/Restbestand, Zuführung
+    mit Datum/Menge, jede Verabreichung mit Datum/Uhrzeit/Menge/Handzeichen, Verbleib bei Tod/Klinikverlegung/Entlassung
+    mit Rückgabe-Quittung oder Vernichtung mit Zeuge) dringende Best Practice und Ausdruck der Sorgfalts-/Dokumentationspflicht
+    aus SGB V/SGB XI bzw. MD-QPR — nicht jedoch eine eigenständige BtMVV-Pflicht. Form (Buch/Karteikarte/elektronisch)
+    frei wählbar, solange manipulationssicher und vollständig.'
   verantwortlich:
   - pdl
   - inhaber
@@ -47,10 +52,11 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: BtMG § 32 (Bußgeldvorschriften) bzw. bei vorsätzlich unerlaubtem Umgang § 29 BtMG (Strafvorschriften)
-    — konkrete Sanktions-Obergrenze für Dokumentationsmängel bei manueller Verifikation einzutragen
+  rechtsgrundlage: § 17 Nr. 9 BtMVV i.V.m. § 32 Abs. 1 Nr. 6, Abs. 2 BtMG (Geldbuße bis 25.000 €) — gilt
+    für die Normadressaten des § 1 Abs. 3 BtMVV (ambulante Pflegedienste nicht erfasst). § 29 BtMG (Strafvorschrift)
+    ist für Dokumentationsmängel nicht einschlägig.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -65,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — memory-only-Recherche durch Claude Opus 4.7 ohne Live-Web-Tools; §14-Wortlaut,
@@ -77,24 +83,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 14'' ist als ALLEINIGE
-  Anknüpfung falsch. § 14 BtMVV (''Angaben zur Nachweisführung'') regelt nur, WELCHE Angaben zu dokumentieren
-  s FIX: quelle.link: sollte auf § 13 (Pflicht) verweisen oder zusätzlich § 13 nennen; aktueller Link
-  nur auf __14.html greift zu kurz: https://www.gesetze-im- FIX: fundstelle_in_quelle/Überschrift: amtliche
-  Überschrift § 14 ist ''Angaben zur Nachweisführung'' (nicht ''Nachweisführung''); ''Nachweisführung''
-  ist die Übe OFFEN: Reichweite der SAPV-/Intensivpflege-Konstellation: Greift § 1 Abs. 3 Nr. 6 BtMVV
-  (§ 5 Abs. 9/§ 5a) für die konkret vom A OFFEN: Ob für SAPV-/Hospiz-nahe Settings eine zweite, korrekt
-  verankerte Pflicht-YAML (Anknüpfung § 13 Abs. 1 BtMVV, Adressat b || Recherche ohne Live-Web-Tools —
-  Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife review. Offene Punkte (vgl.
-  Notebook): (1) Greift §14 BtMVV ambulante Pflegedienste direkt oder nur über SGB-XI-/MD-QPR-Sorgfaltsmaßstab?
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): paragraph: ''§ 14'' korrigiert zu ''§ 13 i.V.m. § 14''
+    — § 14 (Angaben zur Nachweisführung) ist nicht die Pflichtnorm; die eigentliche Nachweisführungspflicht
+    steht in § 13 BtMVV (Live verifiziert gegen gesetze-im-internet.de); link: von __14.html auf __13.html
+    (Pflichtnorm) umgestellt; Überschrift/fund'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): paragraph: ''§ 14'' korrigiert zu ''§ 13 i.V.m. §
+  14'' — § 14 (Angaben zur Nachweisführung) ist nicht die Pflichtnorm; die eigentliche Nachweisführungspflicht
+  steht in § 13 BtMVV (Live verifiziert gegen gesetze-im-internet.de) | link: von __14.html auf __13.html
+  (Pflichtnorm) umgestellt | Überschrift/fundstelle: amtliche Überschrift § 14 = ''Angaben zur Nachweisführung'';
+  ''Nachweisführung'' ist Überschrift § 13 — bestätigt || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX:
+  quelle.paragraph: ''§ 14'' ist als ALLEINIGE Anknüpfung falsch. § 14 BtMVV (''Angaben zur Nachweisführung'')
+  regelt nur, WELCHE Angaben zu dokumentieren s FIX: quelle.link: sollte auf § 13 (Pflicht) verweisen
+  oder zusätzlich § 13 nennen; aktueller Link nur auf __14.html greift zu kurz: https://www.gesetze-im-
+  FIX: fundstelle_in_quelle/Überschrift: amtliche Überschrift § 14 ist ''Angaben zur Nachweisführung''
+  (nicht ''Nachweisführung''); ''Nachweisführung'' ist die Übe OFFEN: Reichweite der SAPV-/Intensivpflege-Konstellation:
+  Greift § 1 Abs. 3 Nr. 6 BtMVV (§ 5 Abs. 9/§ 5a) für die konkret vom A OFFEN: Ob für SAPV-/Hospiz-nahe
+  Settings eine zweite, korrekt verankerte Pflicht-YAML (Anknüpfung § 13 Abs. 1 BtMVV, Adressat b || Recherche
+  ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife review.
+  Offene Punkte (vgl. Notebook): (1) Greift §14 BtMVV ambulante Pflegedienste direkt oder nur über SGB-XI-/MD-QPR-Sorgfaltsmaßstab?
   (2) Aufbewahrungsdauer der Nachweise (vermutet 3 Jahre nach letzter Eintragung, nicht verifiziert) →
   Feld `aufbewahrung_jahre` aktuell `null`. (3) Konkrete Bußgeld-Obergrenze BtMG §32 für Dokumentationsmängel
   nicht verifiziert → Feld `geldbusse_bis_eur` `null`. (4) Branchen-Best-Practices wie Vier-Augen-Prinzip
   bei Bestandsprüfung, monatliche oder quartalsweise Bestandskontrolle, Vernichtung mit Zeuge sind NICHT
-  als Pflicht-Wortlaut in §14 BtMVV belegt und deshalb nicht im Pflicht-Body kodiert — können aber als
-  Vorlagen-Inhalt (`status.vorlage_vorhanden`) später ergänzt werden. (5) §13 BtMVV (Stations-/Praxisbedarf,
-  Anwendung in Einrichtungen) adressiert primär stationäre Settings — Prüfung nötig, ob für SAPV-/ Intensivpflege-Konstellationen
-  eine zweite Pflicht-YAML `btmvv-§13-anwendungsdokumentation` nötig wird.'
+  als Pflicht-Wortlaut in §14 BtMVV belegt und deshalb nicht im'
 inferenz:
 - wenn:
     org.btm_behandlung: true
@@ -133,24 +147,26 @@ inferenz:
       stationäre Pflege/Tagespflege/Hospiz gilt ggf. § 13 BtMVV mit eigener Pflicht-Erfassung.
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 14'' ist als ALLEINIGE Anknüpfung falsch. § 14 BtMVV (''Angaben zur Nachweisführung'')
-    regelt nur, WELCHE Angaben zu dokumentieren sind (Bezeichnung, zu-/abgegangene Menge + Bestand,'
-  - 'quelle.link: sollte auf § 13 (Pflicht) verweisen oder zusätzlich § 13 nennen; aktueller Link nur
-    auf __14.html greift zu kurz: https://www.gesetze-im-internet.de/btmvv_1998/__13.html'
-  - 'fundstelle_in_quelle/Überschrift: amtliche Überschrift § 14 ist ''Angaben zur Nachweisführung'' (nicht
-    ''Nachweisführung''); ''Nachweisführung'' ist die Überschrift von § 13.'
-  - 'geltungsbereich/Normadressat: Ambulante Pflegedienste sind in § 1 Abs. 3 BtMVV NICHT genannt (gelistet:
-    Apotheken/tierärztl. Hausapotheken, Praxen, Krankenhausstationen/Tierkliniken, Alten- u. Pflegeh'
-  - 'pflicht.beschreibung: Verbindlichkeit überzeichnet. Korrekt: Für den ambulanten Pflegedienst ist
-    die patientenbezogene BtM-Doku rechtlich KEINE BtMVV-Pflicht, sondern dringende Best Practice/Eigeninte'
-  - 'sanktion.rechtsgrundlage: ''BtMG § 32 ... bzw. § 29 BtMG'' korrigieren zu: § 17 Nr. 9 BtMVV i.V.m.
-    § 32 Abs. 1 Nr. 6 BtMG. § 29 BtMG (Strafvorschrift) ist für Dokumentationsmängel nicht einschlägig.'
+  - 'aufbewahrung_jahre: § 13 Abs. 3 BtMVV nennt 3 Jahre Aufbewahrung für die Normadressaten; Feld steht
+    weiter auf null, da für den ambulanten Dienst keine BtMVV-Pflicht greift — als Best-Practice-Wert
+    (3'
+  - 'OFFEN: Reichweite SAPV-/Intensivpflege über § 1 Abs. 3 Nr. 6 BtMVV (§ 5/§ 5a) für die konkret betreuten
+    Klienten prüfen'
+  - 'OFFEN: ob eine zweite Pflicht-YAML mit korrekter Anknüpfung (§ 13 Abs. 1 BtMVV) für SAPV-/Hospiz-nahe
+    Settings nötig ist'
+  - 'MINOR (kein Refute): geldbusse_bis_eur=25000 stimmt, ist aber die generelle OWi-Obergrenze des §
+    32 Abs. 2 BtMG, nicht ein dokumentationsspezifischer Sonderwert; korrekt, aber gilt ohnehin nur fuer
+    di'
+  - 'OFFEN/konsistent mit remaining: § 1 Abs. 3 Nr. 6 BtMVV verweist live auf ''§ 5 Absatz 9 ... und §
+    5a Absatz 2'' (SAPV-/Substitutions-naehe). Fuer SAPV-/Intensivpflege-Settings kann die Normadressaten-Ei'
+  - 'aufbewahrung_jahre bleibt null: § 13 Abs. 3 BtMVV nennt live 3 Jahre ab letzter Eintragung (verifiziert).
+    Fuer den ambulanten Dienst greift keine BtMVV-Pflicht, daher null vertretbar; als Best-Practic'

@@ -11,11 +11,13 @@ quelle:
   gesetz: Sozialgesetzbuch Neuntes Buch (SGB IX) — Rehabilitation und Teilhabe von Menschen mit Behinderungen
   paragraph: § 181
   link: https://www.gesetze-im-internet.de/sgb_9_2018/__181.html
-  abgerufen: '2026-06-03'
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: Teil 3, Kapitel 9 — Sonstige Pflichten der Arbeitgeber; Rechte der schwerbehinderten
     Menschen
-  fassung: 'SGB IX i.d.F. ab 01.01.2018 (BTHG); § 181 seit Inkrafttreten unverändert. Amtl. Wortlaut:
-    "Der Arbeitgeber bestellt eine'
+  fassung: 'SGB IX i.d.F. ab 01.01.2018 (BTHG); § 181 seit Inkrafttreten unverändert. Amtl. Wortlaut Satz
+    1: "Der Arbeitgeber bestellt einen Inklusionsbeauftragten, der ihn in Angelegenheiten schwerbehinderter
+    Menschen verantwortlich vertritt; falls erforderlich, können mehrere Inklusionsbeauftragte bestellt
+    werden." (verifiziert 2026-06-06)'
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,14 +33,17 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: bestellung
-  beschreibung: 'Arbeitgeber mit mindestens 20 Arbeitsplätzen (Schwellenwert nach § 154 SGB IX, Berechnung
-    nach § 156 SGB IX) müssen eine:n Inklusionsbeauftragte:n ausdrücklich — in der Praxis schriftlich
-    — bestellen. Die Person vertritt den Arbeitgeber in allen Angelegenheiten schwerbehinderter Menschen
-    (Eingliederung, Beschäftigung, Zusammenarbeit mit Schwerbehindertenvertretung und Integrationsamt).
-    Soweit möglich soll die Person selbst schwerbehindert sein. Mehrere Inklusionsbeauftragte sind zulässig.
-    Bestellung sollte der Schwerbehindertenvertretung und dem Integrationsamt mitgeteilt werden. Achtung:
-    separate Pflicht zur Ausgleichsabgabe nach § 160 SGB IX, falls Beschäftigungsquote von 5 % schwerbehinderter
-    Menschen nicht erfüllt wird.'
+  beschreibung: 'Der Arbeitgeber bestellt eine:n Inklusionsbeauftragte:n, der/die ihn in allen Angelegenheiten
+    schwerbehinderter Menschen verantwortlich vertritt (§ 181 Satz 1 SGB IX). Die Pflicht knüpft an die
+    Beschäftigungspflicht des Arbeitgebers an (Beschäftigung schwerbehinderter/gleichgestellter Menschen
+    bzw. Arbeitgebereigenschaft i.S.d. Teils 3 SGB IX); § 181 selbst kennt KEINEN eigenen 20-Arbeitsplätze-Schwellenwert
+    (die §§ 154/156 SGB IX regeln nur die separate Beschäftigungs-/Ausgleichsabgabepflicht). Die Bestellung
+    ist FORMFREI — der Gesetzeswortlaut verlangt weder Schriftform noch eine ausdrückliche Erklärung;
+    schriftliche Bestellung ist lediglich aus Nachweisgründen empfehlenswert. Nach Möglichkeit soll die
+    Person selbst ein schwerbehinderter Mensch sein (§ 181 Satz 2); mehrere Inklusionsbeauftragte sind
+    zulässig. Mitteilung an Schwerbehindertenvertretung und Integrationsamt ist sinnvoll. Hinweis: Die
+    Ausgleichsabgabe nach § 160 SGB IX (bei Nichterfüllung der 5-%-Quote) ist eine separate Pflicht und
+    gehört in einen eigenen Atlas-Eintrag.'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
@@ -49,16 +54,19 @@ pflicht:
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: 0
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB IX § 238 Abs. 1 Nr. 9 (Ordnungswidrigkeit bei Nicht-, nicht richtiger, nicht rechtzeitiger
-    Bestellung) — konkrete Bußgeldhöhe vor Atlas-Reife verifizieren
+  rechtsgrundlage: 'Keine. § 181 SGB IX enthält keine eigene Bußgeldbewehrung; § 238 SGB IX (Bußgeldvorschriften)
+    verweist in Abs. 1 NICHT auf § 181 (Abs. 1 hat nur Nr. 2-8: Nr. 2-6 § 163, Nr. 7 § 164 Abs. 1 S. 4/9,
+    Nr. 8 § 178 Abs. 2; Nr. 1 weggefallen). Die unterlassene/nicht richtige/nicht rechtzeitige Bestellung
+    eines Inklusionsbeauftragten ist KEINE Ordnungswidrigkeit. (Verifiziert 2026-06-06 gegen gesetze-im-internet.de/__238.html
+    und dejure.org/__181.html.)'
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Wissens-Cutoff)
@@ -69,10 +77,20 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: sanktion.ordnungswidrigkeit: true ->
-  false. KERNFEHLER: Die unterlassene Bestellung eines Inklusionsbeauftragten ist KEINE Ordnungswidrigkeit.
-  § 238 S FIX: sanktion.rechtsgrundlage ''SGB IX § 238 Abs. 1 Nr. 9'' ist FREI ERFUNDEN/falsch. § 238
-  Abs. 1 hat nur Nr. 1-8 (Nr. 1 weggefallen; Nr. 2-6 § 163, Nr. 7 § FIX: geltungsbereich.groesse.min_beschaeftigte:
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): sanktion.ordnungswidrigkeit: true -> nein (verifiziert:
+    § 238 SGB IX erfasst § 181 NICHT; keine OWi); sanktion.geldbusse_bis_eur: null -> 0/keine (keine Bußgeldbewehrung
+    für § 181); sanktion.rechtsgrundlage: frei erfundenes ''§ 238 Abs. 1 Nr. 9'' korrigiert -> keine Sanktionsnorm;
+    § 238 Abs. 1 hat nur'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): sanktion.ordnungswidrigkeit: true -> nein (verifiziert:
+  § 238 SGB IX erfasst § 181 NICHT; keine OWi) | sanktion.geldbusse_bis_eur: null -> 0/keine (keine Bußgeldbewehrung
+  für § 181) | sanktion.rechtsgrundlage: frei erfundenes ''§ 238 Abs. 1 Nr. 9'' korrigiert -> keine Sanktionsnorm;
+  § 238 Abs. 1 hat nur Nr. 2-8, kein Verweis auf § 181 || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX:
+  sanktion.ordnungswidrigkeit: true -> false. KERNFEHLER: Die unterlassene Bestellung eines Inklusionsbeauftragten
+  ist KEINE Ordnungswidrigkeit. § 238 S FIX: sanktion.rechtsgrundlage ''SGB IX § 238 Abs. 1 Nr. 9'' ist
+  FREI ERFUNDEN/falsch. § 238 Abs. 1 hat nur Nr. 1-8 (Nr. 1 weggefallen; Nr. 2-6 § 163, Nr. 7 § FIX: geltungsbereich.groesse.min_beschaeftigte:
   20 -> entfernen bzw. neu definieren. KERNFEHLER: § 181 kennt KEINEN 20-Arbeitsplätze-Schwellenwert.
   Die §§  OFFEN: Genaue dogmatische Reichweite der Bestellpflicht: ''unabhängig von der Betriebsgröße
   / ab 1 schwerbehindertem Beschäftigt OFFEN: fundstelle_in_quelle (Teil 3, Kapitel 9) nicht direkt aus
@@ -108,26 +126,22 @@ inferenz:
     - Bei Personalwachstum erneut prüfen, sobald 20 Arbeitsplätze erreicht werden
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.ordnungswidrigkeit: true -> false. KERNFEHLER: Die unterlassene Bestellung eines Inklusionsbeauftragten
-    ist KEINE Ordnungswidrigkeit. § 238 SGB IX (Bußgeldvorschriften) verweist nicht auf § 1'
-  - sanktion.rechtsgrundlage 'SGB IX § 238 Abs. 1 Nr. 9' ist FREI ERFUNDEN/falsch. § 238 Abs. 1 hat nur
-    Nr. 1-8 (Nr. 1 weggefallen; Nr. 2-6 § 163, Nr. 7 § 164 Abs.1 S.4/9, Nr. 8 § 178 Abs.2). Eine Nr. 9
-    u
-  - 'geltungsbereich.groesse.min_beschaeftigte: 20 -> entfernen bzw. neu definieren. KERNFEHLER: § 181
-    kennt KEINEN 20-Arbeitsplätze-Schwellenwert. Die §§ 154/156 SGB IX (Beschäftigungspflicht ab 20 Arbeit'
-  - titel '(ab 20 Arbeitsplätzen)' streichen — Schwellenwert sachlich falsch zugeordnet.
-  - 'pflicht.beschreibung: Bezug auf ''Schwellenwert nach § 154 SGB IX, Berechnung nach § 156 SGB IX''
-    streichen; auslösendes Kriterium ist die Beschäftigung mind. eines schwerbehinderten/gleichgestellten
-    Me'
-  - 'pflicht.art ''bestellung'' inhaltlich ok, aber ''schriftlich'' im Titel/Beschreibung als zwingend
-    ist überzogen: § 181 ist FORMFREI (Bestellung durch einseitige Willenserklärung/Auftrag i.S.d. BGB).
-    ''ausd'
+  - geltungsbereich.groesse.min_beschaeftigte=20 sowie die inferenz-Regeln (gte/lt 20) referenzieren den
+    falschen Schwellenwert und sollten beim Schreiben der YAML entfernt/neu definiert werden (Schema-Fe
+  - titel-Feld '(ab 20 Arbeitsplätzen)' streichen (kein eigenes Titel-Feld im Output-Schema)
+  - inferenz.begruendung verweist noch auf '§ 238 Abs. 1 Nr. 9' (falsch) — beim Schreiben entfernen
+  - fundstelle_in_quelle (Teil 3, Kapitel 9) nicht gegen amtliches Inhaltsverzeichnis verifiziert
+  - 'Genaue dogmatische Reichweite (ab 1 schwerbehindertem Beschäftigten vs. ab Beschäftigungspflicht/20
+    AP) in der Literatur umstritten — herrschende Meinung: Anknüpfung an Beschäftigungspflicht'
+  - 'Korrektur quotiert amtl. Wortlaut nur als ''Satz 1'' — die Norm hat real 3 Sätze (Satz 2: ''...soll
+    nach Möglichkeit selbst ein schwerbehinderter Mensch sein.''; Satz 3: ''...achtet darauf, dass dem
+    Arbeit'

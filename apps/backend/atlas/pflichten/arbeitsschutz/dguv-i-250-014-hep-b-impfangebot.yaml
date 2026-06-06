@@ -9,16 +9,18 @@ tags:
 - hepatitis-b
 - vorsorge
 quelle:
-  gesetz: Verordnung ueber Sicherheit und Gesundheitsschutz bei Taetigkeiten mit Biologischen Arbeitsstoffen
-    (BioStoffV) i.V.m. Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 2
-  paragraph: BioStoffV § 10 Abs. 2; ArbMedVV § 5a, Anhang Teil 2 Abs. 1
-  link: https://www.gesetze-im-internet.de/biostoffv_2013/__10.html
-  abgerufen: '2026-06-03'
+  gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV) i.V.m. Verordnung ueber Sicherheit und
+    Gesundheitsschutz bei Taetigkeiten mit Biologischen Arbeitsstoffen (BioStoffV)
+  paragraph: ArbMedVV § 6 Abs. 2 Satz 3 (Impfangebot als Bestandteil der arbeitsmedizinischen Vorsorge)
+    i.V.m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb (Pflichtvorsorge bei HBV/HCV-Exposition);
+    BioStoffV § 7 (Gefaehrdungsbeurteilung) und § 8 (Grundpflichten) als auslesoende Schutzpflicht
+  link: https://www.gesetze-im-internet.de/arbmedvv/__6.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: BioStoffV § 10 Abs. 2 (Impfangebot bei Gefaehrdung durch impfpraeventable biologische
     Arbeitsstoffe); ArbMedVV Anhang Teil 2 Abs. 1 (Pflichtvorsorge bei Taetigkeiten mit Hepatitis-B-Virus-Exposition).
     DGUV Information 250-014 konkretisiert Umsetzung. TRBA 250 ordnet ambulante Pflege Schutzstufe 2 zu.
-  fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (juris/gesetze-im-internet.de, geltende Fassung
-    2026); BioStoffV vom 1
+  fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (gesetze-im-internet.de, geltende Fassung
+    2026); BioStoffV vom 15.07.2013, zuletzt geaendert
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,12 +35,17 @@ geltungsbereich:
 pflicht:
   art: nachweis
   beschreibung: 'Der Pflegedienst muss allen Beschaeftigten mit Patientenkontakt - typischerweise Schutzstufe
-    2 nach TRBA 250 - eine Hepatitis-B-Impfung kostenfrei und in Arbeitszeit anbieten. Grundlage ist die
-    Gefaehrdungsbeurteilung; bei moeglicher Exposition gegenueber Blut, Sekreten oder Verletzungsrisiko
-    (Nadelstich, Wundversorgung) loest die Pflicht aus. Der Beschaeftigte darf das Angebot ablehnen -
-    diese Ablehnung ist schriftlich zu dokumentieren und in der Vorsorgekartei abzulegen. Bei Annahme:
-    Standard-Impfschema (Grundimmunisierung 3 Dosen) und Titer-Kontrolle nach Abschluss; weitere Massnahmen
-    anlassbezogen nach STIKO-Empfehlung. KEINE Impfpflicht fuer Beschaeftigte.'
+    2 nach TRBA 250 - eine Hepatitis-B-Impfung kostenfrei und in Arbeitszeit anbieten. Rechtsgrundlage
+    ist ArbMedVV § 6 Abs. 2 Satz 3 ("Impfungen sind Bestandteil der arbeitsmedizinischen Vorsorge und
+    den Beschaeftigten anzubieten, soweit das Risiko einer Infektion taetigkeitsbedingt und im Vergleich
+    zur Allgemeinbevoelkerung erhoeht ist") i.V.m. Anhang Teil 2 Abs. 1 (Pflichtvorsorge bei regelmaessigem
+    Kontakt zu Koerperfluessigkeiten); Ausloeser ist die Gefaehrdungsbeurteilung Biostoffe nach BioStoffV
+    § 7. Der Beschaeftigte darf das Angebot ablehnen - die Ablehnung ist zu dokumentieren und in der Vorsorgekartei
+    abzulegen. Bei Annahme: Standard-Impfschema (Grundimmunisierung 3 Dosen, Schema 0-1-6 Monate) und
+    Titer-Kontrolle (anti-HBs >= 100 IE/l) nach Abschluss; weitere Massnahmen anlassbezogen nach STIKO-Empfehlung.
+    KEINE Impfpflicht fuer Beschaeftigte. Hinweis: Das reine Impfangebot nach ArbMedVV § 6 Abs. 2 S. 3
+    ist selbst NICHT bussgeldbewehrt (in § 10 ArbMedVV nicht als Ordnungswidrigkeit aufgefuehrt); bussgeldbewehrt
+    ist die vorgelagerte BioStoffV-Schutz- und Gefaehrdungsbeurteilungspflicht.'
   verantwortlich:
   - inhaber
   - pdl
@@ -52,10 +59,13 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: BioStoffV § 22 (Ordnungswidrigkeiten) i.V.m. ArbSchG § 25; konkrete Bussgeldhoehe vor
-    Atlas-Reife pruefen
+  rechtsgrundlage: Das reine Hep-B-Impfangebot nach ArbMedVV § 6 Abs. 2 S. 3 ist NICHT unmittelbar bussgeldbewehrt
+    (§ 10 ArbMedVV listet nur § 4 Abs. 1/2, § 3 Abs. 4 S. 1, § 5 Abs. 1 S. 1 - nicht § 6; live verifiziert).
+    Sanktioniert ist nur die vorgelagerte BioStoffV-Pflicht (Gefaehrdungsbeurteilung/Schutzmassnahmen,
+    z.B. § 7, § 8) ueber BioStoffV § 20 i.V.m. ArbSchG § 25 Abs. 1 Nr. 1 = Geldbusse bis 5.000 EUR (§
+    25 Abs. 2 ArbSchG, live verifiziert).
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -80,23 +90,39 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph FALSCH: ''BioStoffV
-  § 10 Abs. 2'' ist NICHT die Impfangebot-Norm. § 10 BioStoffV = ''Zusaetzliche Schutzmassnahmen ... Schutzstufe
-  2/3/4 FIX: quelle.paragraph FALSCH: ''ArbMedVV § 5a'' ist NICHT einschlaegig — § 5a ArbMedVV = ''Wunschvorsorge''.
-  Korrekte Impfangebot-Norm = ArbMedVV § 6 Abs. 2 Sa FIX: quelle.paragraph PRAEZISIERT: Pflichtvorsorge
-  HBV steht in ArbMedVV Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb (Taetigkeiten mit regelmaess
-  OFFEN: Exakte DGUV-Information-Nummer/Titel klaeren: Ist ''250-014'' wirklich das Hep-B-Impfangebot-Dokument?
-  Live-Suche fand nur OFFEN: Konkrete Bussgeldhoehe: ArbSchG § 25 Abs. 2 nennt bis 25.000 EUR — vor Atlas-Reife
-  gegen aktuelle ArbSchG-Fassung gegenp || Recherche ohne Live-Web-Tools - Quellen-Links, Paragraphen-Nummern,
-  exakte Bussgeldhoehen und genaue Fundstelle in DGUV Information 250-014 vor Hebung auf atlas_reife:
-  review manuell verifizieren. Abgrenzung Pflichtvorsorge vs. Angebotsvorsorge nach ArbMedVV Anhang Teil
-  2 ist auslegungsbeduerftig - in ambulanter Pflege ueberwiegend Pflichtvorsorge (Abs. 1) wegen regelmaessigem
-  Kontakt zu Koerperfluessigkeiten; reine Hauswirtschaftshilfen ggf. Angebotsvorsorge (Abs. 2). Frequenz
-  ''anlassbezogen'' gewaehlt, weil weder BioStoffV noch ArbMedVV eine starre Wiederholungsfrequenz vorgeben
-  - Auffrischung nach STIKO-Titerabfall-Logik. Aufbewahrungsfrist Vorsorgekartei laut § 3 Abs. 4 ArbMedVV
-  ''bis zur Beendigung des Beschaeftigungsverhaeltnisses'' - konkretes Jahres-Mapping unklar, daher null.
-  KEINE Impfpflicht (Abgrenzung zu § 20a IfSG Masern). md_qpr_aspekt offen - Querverweis auf MD-QPR-Personalqualifikationsbereich
-  bei Reviewer pruefen.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (ueberarbeitung): quelle.paragraph korrigiert: ''BioStoffV § 10
+    Abs. 2; ArbMedVV § 5a'' war falsch (§ 10 BioStoffV = Zusatz-Schutzmassnahmen Labor/Versuchstier; §
+    5a ArbMedVV = Wunschvorsorge). Korrekte Impfangebot-Norm = ArbMedVV § 6 Abs. 2 Satz 3 (live verifiziert:
+    ''Impfungen sind Bestandteil der arbeitsmedizinischen'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (ueberarbeitung): sanktion.rechtsgrundlage korrigiert: ArbMedVV
+    § 6 Abs. 2 S. 3 (Impfangebot) ist NICHT bussgeldbewehrt - § 10 ArbMedVV listet § 6 nicht als Ordnungswidrigkeit
+    (live verifiziert: nur § 4 Abs. 1/2, § 3 Abs. 4 S. 1, § 5 Abs. 1 S. 1). BioStoffV § 20 sanktioniert
+    nur BioStoffV-Pflichten, nicht das ArbMedV'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): sanktion.rechtsgrundlage korrigiert: ArbMedVV
+  § 6 Abs. 2 S. 3 (Impfangebot) ist NICHT bussgeldbewehrt - § 10 ArbMedVV listet § 6 nicht als Ordnungswidrigkeit
+  (live verifiziert: nur § 4 Abs. 1/2, § 3 Abs. 4 S. 1, § 5 Abs. 1 S. 1). BioStoffV § 20 sanktioniert
+  nur BioStoffV-Pflichten, nicht das ArbMedVV-Impfangebot. Re-ankern auf vorgelagerte BioStoffV-Schutzpflicht
+  (Gefaehrdungsbeurteilung/Schutzmassnahmen) i.V.m. ArbSchG § 25 Abs. 1 Nr. 1. | quelle.paragraph: falsche
+  Norm ''BioStoffV § 15 Abs. 3 (arbeitsmedizinische Vorsorge)'' entfernt - § 15 Abs. 3 BioStoffV regelt
+  den Erlaubnis-Antrag fuer Schutzstufe 3/4 (live verifiziert), NICHT arbeitsmedizinische Vorsorge/Impfangebot.
+  Tragende Norm = ArbMedVV § 6 Abs. 2 S. 3 + Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb, ausgeloest
+  durch BioStoffV § 7/§ 8. | geldbusse_bis_eur=5000 als Betrag bestaetigt (ArbSchG § 25 Abs. 2 fuer Abs.
+  1 Nr. 1 = bis 5.000 EUR, live verifiziert), nun an die korrekte Sanktionsnorm geknuepft. || KORRIGIERT
+  2026-06-06 (->ueberarbeitung): quelle.paragraph korrigiert: ''BioStoffV § 10 Abs. 2; ArbMedVV § 5a''
+  war falsch (§ 10 BioStoffV = Zusatz-Schutzmassnahmen Labor/Versuchstier; § 5a ArbMedVV = Wunschvorsorge).
+  Korrekte Impfangebot-Norm = ArbMedVV § 6 Abs. 2 Satz 3 (live verifiziert: ''Impfungen sind Bestandteil
+  der arbeitsmedizinischen Vorsorge und den Beschaeftigten anzubieten, soweit das Risiko einer Infektion
+  taetigkeitsbedingt und im Vergleich zur Allgemeinbevoelkerung erhoeht ist'') | quelle.paragraph praezisiert:
+  Pflichtvorsorge HBV = ArbMedVV Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb (live verifiziert)
+  | quelle.link korrigiert: von biostoffv_2013/__10.html (falsche Norm) auf arbmedvv/__6.html (tragende
+  Norm) || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph FALSCH: ''BioStoffV § 10 Abs.
+  2'' ist NICHT die Impfangebot-Norm. § 10 BioStoffV = ''Zusaetzliche Schutzmassnahmen ..'
 inferenz:
 - wenn:
     branche:
@@ -166,26 +192,26 @@ inferenz:
     - Danach Impfangebot fuer alle exponierten Beschaeftigten organisieren und Vorsorgekartei fuehren
     review_in_monaten: 6
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
   verdikt: durchgefallen
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph FALSCH: ''BioStoffV § 10 Abs. 2'' ist NICHT die Impfangebot-Norm. § 10 BioStoffV
-    = ''Zusaetzliche Schutzmassnahmen ... Schutzstufe 2/3/4 in Laboratorien, Versuchstierhaltung, Biotechnolo'
-  - 'quelle.paragraph FALSCH: ''ArbMedVV § 5a'' ist NICHT einschlaegig — § 5a ArbMedVV = ''Wunschvorsorge''.
-    Korrekte Impfangebot-Norm = ArbMedVV § 6 Abs. 2 Satz 3 (woertlich: ''Impfungen sind Bestandteil der
-    a'
-  - 'quelle.paragraph PRAEZISIERT: Pflichtvorsorge HBV steht in ArbMedVV Anhang Teil 2 Abs. 1 Nr. 3 Buchst.
-    c Doppelbuchst. bb (Taetigkeiten mit regelmaessigem/groesserem Kontakt zu Koerperfluessigkeiten, '
-  - 'quelle.link FALSCH/irrefuehrend: Link zeigte auf biostoffv_2013/__10.html (falsche Norm). Tragender
-    Link sollte ArbMedVV § 6 sein: https://www.gesetze-im-internet.de/arbmedvv/__6.html (plus Anhang:
-    ht'
-  - 'sanktion.rechtsgrundlage FALSCH (Kern-Fehlerklasse OWi-Norm): ''BioStoffV § 22'' ist KEINE Sanktionsnorm
-    — § 22 BioStoffV = ''Uebergangsvorschriften''. OWi-Norm der BioStoffV ist § 20 (Ordnungswidrigkeite'
-  - 'quelle.fundstelle_in_quelle: Begruendung ''BioStoffV § 10 Abs. 2 (Impfangebot ...)'' ist sachlich
-    falsch (s.o.) und ist auf ArbMedVV § 6 Abs. 2 S. 3 + Anhang Teil 2 Abs. 1 Nr. 3 c) bb) umzuschreiben.'
+  - quelle.fundstelle_in_quelle und die drei inferenz-Begruendungen verweisen weiterhin auf 'BioStoffV
+    § 10 Abs. 2' als Impfangebot-Norm - sollten beim naechsten Edit auf ArbMedVV § 6 Abs. 2 S. 3 + Anhang
+  - DGUV-Information-Nummer '250-014' NICHT als das einschlaegige Hep-B-Impfangebot-Dokument bestaetigt.
+    Live-Recherche fand nur DGUV 207-024 (Risiko Nadelstich), DGUV 209-054 (Taetigkeiten mit biologisch
+  - Abgrenzung Pflichtvorsorge (Anhang Teil 2 Abs. 1) vs. Angebotsvorsorge (Abs. 2) je nach Expositionsgrad
+    bleibt auslegungsbeduerftig - in ambulanter Pflege ueberwiegend Pflichtvorsorge wegen regelmaess
+  - 'sanktion.rechtsgrundlage MISMATCH ungeloest: Datei (Zeile 58-59) traegt weiterhin ''BioStoffV § 20
+    i.V.m. ArbSchG § 25 Abs. 1 Nr. 1'' OHNE den Hinweis, dass das Hep-B-Impfangebot nach ArbMedVV § 6
+    Abs. '
+  - 'quelle.paragraph NEUE SACHLICHE FALSCHHEIT ungeloest: Datei (Zeile 14-15) enthaelt weiterhin ''BioStoffV
+    § 15 Abs. 3 (arbeitsmedizinische Vorsorge)''. Live verifiziert: § 15 Abs. 3 BioStoffV regelt den '
+  - 'Diskrepanz record vs. Datei: Der record meldet status=''teilweise'' mit corrections_applied fuer
+    sanktion.rechtsgrundlage und quelle.paragraph, aber das Dateifeld validierung.verdikt=''durchgefallen''
+    und'

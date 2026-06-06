@@ -10,8 +10,9 @@ quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
   paragraph: §§ 6, 7, 8 (i. V. m. § 9)
   link: https://www.gesetze-im-internet.de/ifsg/__8.html
-  abgerufen: '2026-05-31'
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 8 Abs. 1 Nr. 7 IfSG — Leiter von Einrichtungen nach § 23 Abs. 5 / § 36 IfSG
+  fassung: IfSG, geltende Fassung (gesetze-im-internet.de, abgerufen 2026-06-06)
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,20 +27,22 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: meldung
-  beschreibung: Bei Verdacht, Erkrankung oder Tod an einer in § 6 IfSG genannten meldepflichtigen Krankheit (z. B. Masern,
-    Norovirus-Gastroenteritis im Häufungsfall, Tuberkulose, COVID-19-Verdacht in Verbindung mit § 6 Abs. 1 Nr. 1 t, Mpox u.
-    a.) bei einem betreuten Pflegebedürftigen muss die Leitung des Pflegedienstes (PDL oder Inhaber) unverzüglich, spätestens
-    binnen 24 Stunden nach Kenntnisnahme, eine namentliche Meldung an das für den Aufenthaltsort des Betroffenen zuständige
-    Gesundheitsamt absetzen — sofern nicht bereits durch den behandelnden Arzt gemeldet wurde. Die Meldung erfolgt schriftlich/elektronisch
-    (zunehmend über DEMIS) und enthält die in § 9 IfSG geforderten Angaben (Name, Geburtsdatum, Anschrift, Diagnose/Verdacht,
-    Datum, meldende Person). Die Meldepflicht der Leitung gilt subsidiär zur ärztlichen Meldung, ist aber nicht ersetzt —
-    im Zweifel selbst melden.
+  beschreibung: Bei Verdacht, Erkrankung oder Tod an einer in § 6 IfSG genannten meldepflichtigen Krankheit
+    (z. B. Masern, Norovirus-Gastroenteritis im Häufungsfall, Tuberkulose, COVID-19-Verdacht in Verbindung
+    mit § 6 Abs. 1 Nr. 1 t, Mpox u. a.) bei einem betreuten Pflegebedürftigen muss die Leitung des Pflegedienstes
+    (PDL oder Inhaber) unverzüglich, spätestens binnen 24 Stunden nach Kenntnisnahme, eine namentliche
+    Meldung an das für den Aufenthaltsort des Betroffenen zuständige Gesundheitsamt absetzen — sofern
+    nicht bereits durch den behandelnden Arzt gemeldet wurde. Die Meldung erfolgt schriftlich/elektronisch
+    (zunehmend über DEMIS) und enthält die in § 9 IfSG geforderten Angaben (Name, Geburtsdatum, Anschrift,
+    Diagnose/Verdacht, Datum, meldende Person). Die Meldepflicht der Leitung gilt subsidiär zur ärztlichen
+    Meldung, ist aber nicht ersetzt — im Zweifel selbst melden.
   verantwortlich:
   - pdl
   - inhaber
   - hygienebeauftragte
   frequenz: anlassbezogen
-  erste_faelligkeit: unverzüglich bei Kenntnisnahme, spätestens 24 Stunden nach Erlangung der Kenntnis (§ 9 Abs. 3 IfSG)
+  erste_faelligkeit: unverzüglich bei Kenntnisnahme, spätestens 24 Stunden nach Erlangung der Kenntnis
+    (§ 9 Abs. 3 IfSG)
   nachweis:
     typ: meldebogen-an-gesundheitsamt-kopie
     format: pdf
@@ -59,25 +62,40 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, §-Nummern und Bußgeldrahmen prüfungsbedürftig)
   bearbeiter: claude-opus-4.7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Kernpunkt für die Praxis: viele Pflegedienste sehen die Meldepflicht als reine Arzt-Aufgabe — falsch. § 8 Abs. 1 Nr. 7 IfSG
-  verpflichtet die Einrichtungsleitung subsidiär (und im ambulanten Hausbesuch häufig primär, weil die PDL die Symptome zuerst
-  sieht). Aufbewahrungsfrist bewusst null gelassen — IfSG nennt keine explizite Frist, vor Produkt-Release klären (Empfehlung
-  10 J analog Pflegedoku). DEMIS-Pflicht für Pflegeeinrichtungen (§ 14 IfSG / DEMIS-AnpV) gesondert prüfen — kann eigene Pflicht-YAML
-  rechtfertigen. Separate Pflicht „Belehrung der Mitarbeitenden nach § 35 IfSG" nicht hier, eigenes Thema.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FALSCHE FUNDSTELLE: YAML Zeile 14 nennt
+  ''Leiter von Einrichtungen nach § 23 Abs. 5 / § 36 IfSG''. VERIFIZIERT FALSCH — § 8 Abs. 1 Nr. 7 verweist
+  auf ''d FIX: SCOPE-EINSCHRÄNKUNG fehlt: Die Leiter-Meldepflicht nach § 8 Abs. 1 Nr. 7 gilt NUR ''im
+  Fall des § 6 Absatz 1 Satz 1 Nummer 1, 2 und 5'' — also (Nr.1) na FIX: SUBSIDIARITÄTS-NORM präzisieren:
+  YAML formuliert Subsidiarität korrekt in der Sache, nennt aber keine Norm. Verifiziert: § 8 Abs. 2 IfSG
+  — ''Die Meldep OFFEN: DIVERGENZ zur Orchestrator-Vorgabe (kanonischer Fakt #2): Die Vorgabe sagt ''ambulanter
+  Dienst ist i.d.R. NICHT meldepfli OFFEN: Welche konkrete Untergrenze von § 6 Abs. 1 S. 1 Nr. 2 (mikrobielle
+  Lebensmittelvergiftung / akute infektiöse Gastroenter || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Kernpunkt für die Praxis: viele Pflegedienste
+  sehen die Meldepflicht als reine Arzt-Aufgabe — falsch. § 8 Abs. 1 Nr. 7 IfSG verpflichtet die Einrichtungsleitung
+  subsidiär (und im ambulanten Hausbesuch häufig primär, weil die PDL die Symptome zuerst sieht). Aufbewahrungsfrist
+  bewusst null gelassen — IfSG nennt keine explizite Frist, vor Produkt-Release klären (Empfehlung 10
+  J analog Pflegedoku). DEMIS-Pflicht für Pflegeeinrichtungen (§ 14 IfSG / DEMIS-AnpV) gesondert prüfen
+  — kann eigene Pflicht-YAML rechtfertigen. Separate Pflicht „Belehrung der Mitarbeitenden nach § 35 IfSG"
+  nicht hier, eigenes Thema.'
 inferenz:
 - wenn:
     org.biostoffe_schutzstufe_3_4: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: Aktive Versorgung von Patient:innen mit Schutzstufe-3/4-Erregern (z.B. offene Tuberkulose) bedeutet konkreten
-      Meldetatbestand nach § 7 IfSG. Meldeprozess muss sofort etabliert sein, nicht erst im Akutfall.
+    begruendung: Aktive Versorgung von Patient:innen mit Schutzstufe-3/4-Erregern (z.B. offene Tuberkulose)
+      bedeutet konkreten Meldetatbestand nach § 7 IfSG. Meldeprozess muss sofort etabliert sein, nicht
+      erst im Akutfall.
     next_steps:
     - DEMIS-Zugang prüfen/einrichten
     - Meldebogen-Vorlage erstellen
@@ -94,9 +112,9 @@ inferenz:
       - kurzzeitpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Geschlossene/teilstationäre Settings (stationär, Tages-/Kurzzeitpflege, Hospiz, Intensiv, Pflege-WG) haben
-      strukturell erhöhtes Risiko für Häufungsfälle (Norovirus, Influenza, Masern, COVID-19). Meldekompetenz/-prozess muss
-      vorgehalten werden — anlassbezogene Improvisation ist hier nicht praxistauglich.
+    begruendung: Geschlossene/teilstationäre Settings (stationär, Tages-/Kurzzeitpflege, Hospiz, Intensiv,
+      Pflege-WG) haben strukturell erhöhtes Risiko für Häufungsfälle (Norovirus, Influenza, Masern, COVID-19).
+      Meldekompetenz/-prozess muss vorgehalten werden — anlassbezogene Improvisation ist hier nicht praxistauglich.
     next_steps:
     - Meldebogen-Vorlage hinterlegen
     - DEMIS-Anbindung klären (§ 14 IfSG)
@@ -107,8 +125,9 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige:r ohne Beschäftigte: Meldepflicht besteht rechtlich gleichermaßen, aber Vorhalte-Aufwand
-      (Vorlage, DEMIS-Setup) lohnt erst bei Eintreten eines Falls. Bewusstsein wichtiger als Prozess-Aufbau.'
+    begruendung: 'Solo-Selbstständige:r ohne Beschäftigte: Meldepflicht besteht rechtlich gleichermaßen,
+      aber Vorhalte-Aufwand (Vorlage, DEMIS-Setup) lohnt erst bei Eintreten eines Falls. Bewusstsein wichtiger
+      als Prozess-Aufbau.'
     next_steps:
     - Merkblatt § 6/8 IfSG zur Hand haben
     - Kontaktdaten lokales Gesundheitsamt notieren
@@ -118,9 +137,33 @@ inferenz:
       - pflege-ambulant
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Rein ambulanter Dienst ohne Einrichtungs-Charakter: Meldepflicht der Leitung ist subsidiär zur ärztlichen
-      Meldung, tritt selten ein. Prozess sollte bekannt sein, aber Vorlage/DEMIS-Anbindung erst bei erstem Anlassfall aufbauen.'
+    begruendung: 'Rein ambulanter Dienst ohne Einrichtungs-Charakter: Meldepflicht der Leitung ist subsidiär
+      zur ärztlichen Meldung, tritt selten ein. Prozess sollte bekannt sein, aber Vorlage/DEMIS-Anbindung
+      erst bei erstem Anlassfall aufbauen.'
     next_steps:
     - PDL über § 8 Abs. 1 Nr. 7 IfSG informieren
     - Gesundheitsamt-Kontakt im Hygieneplan hinterlegen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'FALSCHE FUNDSTELLE: YAML Zeile 14 nennt ''Leiter von Einrichtungen nach § 23 Abs. 5 / § 36 IfSG''.
+    VERIFIZIERT FALSCH — § 8 Abs. 1 Nr. 7 verweist auf ''die Leiter von den in § 35 Absatz 1 Satz 1 und
+    § 36'
+  - 'SCOPE-EINSCHRÄNKUNG fehlt: Die Leiter-Meldepflicht nach § 8 Abs. 1 Nr. 7 gilt NUR ''im Fall des §
+    6 Absatz 1 Satz 1 Nummer 1, 2 und 5'' — also (Nr.1) namentlich gelistete Krankheiten inkl. Masern/COVID-'
+  - 'SUBSIDIARITÄTS-NORM präzisieren: YAML formuliert Subsidiarität korrekt in der Sache, nennt aber keine
+    Norm. Verifiziert: § 8 Abs. 2 IfSG — ''Die Meldepflicht besteht für die in Absatz 1 Nr. 5 bis 7 bez'
+  - 'TIMING bestätigt: ''unverzüglich, spätestens 24 Stunden'' folgt aus § 9 Abs. 3 IfSG (nicht § 9 generisch)
+    — YAML-Angabe in erste_faelligkeit korrekt.'
+  - 'SANKTION bestätigt/präzisiert: § 73 Abs. 2 IfSG nennt 25.000 EUR; einschlägiger OWi-Tatbestand für
+    unterlassene/nicht-rechtzeitige Meldung ist § 73 Abs. 1a Nr. 2 (Verstoß gegen § 6 oder § 7). Bußgeldr'
+  - 'ärztliche Primär-Meldung präzisieren: § 8 Abs. 1 Nr. 1 (feststellender Arzt) ist die primäre ärztliche
+    Meldepflicht; YAML nennt im paragraph-Feld nur ''i.V.m. § 9'' — § 8 Abs. 1 Nr. 1 ausdrücklich aufne'

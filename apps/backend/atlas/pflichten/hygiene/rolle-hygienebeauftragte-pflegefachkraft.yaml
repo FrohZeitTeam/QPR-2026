@@ -9,13 +9,16 @@ tags:
 - landesrecht
 - infektionsschutz
 quelle:
-  gesetz: Infektionsschutzgesetz (IfSG) i.V.m. KRINKO-Empfehlungen und Medizinhygiene-Verordnungen der Laender
-  paragraph: § 23 IfSG (Verordnungsermaechtigung Abs. 8) i.V.m. § 36 IfSG; KRINKO-Empfehlung "Infektionspraevention in Heimen"
-    2005
+  gesetz: Infektionsschutzgesetz (IfSG) i.V.m. KRINKO-Empfehlungen und Medizinhygiene-Verordnungen der
+    Laender
+  paragraph: § 23 IfSG (Verordnungsermaechtigung Abs. 8) i.V.m. § 36 IfSG; KRINKO-Empfehlung "Infektionspraevention
+    in Heimen" 2005
   link: https://www.gesetze-im-internet.de/ifsg/__23.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 23 Abs. 3 (Adressatenkreis) und Abs. 8 (Landes-Verordnungsermaechtigung); KRINKO-Empfehlung BGBl
-    2005, 48:1061-1080, Abschnitt zur Hygieneorganisation
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: § 23 Abs. 3 (Adressatenkreis) und Abs. 8 (Landes-Verordnungsermaechtigung); KRINKO-Empfehlung
+    BGBl 2005, 48:1061-1080, Abschnitt zur Hygieneorganisation
+  fassung: IfSG i.d.F. der Bekanntmachung, abgerufen 2026-06-06; BayMedHygV § 9 (gesetze-bayern.de); SGB
+    XI § 113 (dejure.org); TRB
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,10 +34,11 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: bestellung
-  beschreibung: Der Pflegedienst benennt schriftlich eine Hygienebeauftragte Pflegefachkraft (HBPK) mit nachgewiesener Zusatzqualifikation
-    (marktueblich 40-Stunden-Lehrgang nach RKI/DGKH-Curriculum). Die HBPK ist verantwortlich fuer den Hygieneplan, Schulung
-    der Mitarbeitenden, Begehungen, Ausbruchs-Management und Schnittstelle zum Gesundheitsamt. In kleinen ambulanten Diensten
-    haeufig in Personalunion mit PDL — Auslegung nach Bundesland pruefen.
+  beschreibung: Der Pflegedienst benennt schriftlich eine Hygienebeauftragte Pflegefachkraft (HBPK) mit
+    nachgewiesener Zusatzqualifikation (marktueblich 40-Stunden-Lehrgang nach RKI/DGKH-Curriculum). Die
+    HBPK ist verantwortlich fuer den Hygieneplan, Schulung der Mitarbeitenden, Begehungen, Ausbruchs-Management
+    und Schnittstelle zum Gesundheitsamt. In kleinen ambulanten Diensten haeufig in Personalunion mit
+    PDL — Auslegung nach Bundesland pruefen.
   verantwortlich:
   - inhaber
   - pdl
@@ -48,20 +52,35 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
-  aenderung: initial erfasst — Rechtsgrundlage in ambulanter Pflege unklar, Quellen und §-Nummern menschlich zu verifizieren
+  aenderung: initial erfasst — Rechtsgrundlage in ambulanter Pflege unklar, Quellen und §-Nummern menschlich
+    zu verifizieren
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bussgelder manuell verifizieren vor Atlas-Reife review.
-  KRITISCH: Bundesrechtliche Pflicht zur Benennung einer HBPK in der AMBULANTEN Pflege ist NICHT eindeutig belegt. § 23 IfSG
-  listet ambulante Pflegedienste nicht im Adressatenkreis; Pflicht ergibt sich ggf. erst ueber Landes-Medizinhygiene-VOs (sehr
-  uneinheitlich) und KRINKO-Empfehlungen (Stand der Wissenschaft via § 23 Abs. 3 IfSG, aber keine direkte Bussgeldnorm). Vor
-  Freigabe: (a) Bundeslaender-Matrix erstellen, (b) bei reiner KRINKO-Empfehlung statt Landes-Pflicht ggf. als Empfehlung
-  kennzeichnen oder pro Bundesland aufsplitten, (c) Sanktion vollstaendig leer gelassen weil keine direkte Bussgeldnorm in
-  § 73 IfSG fuer "keine HBPK benannt" gefunden; mittelbare Folgen (Versorgungsvertrags-Pruefung MD) sind moeglich aber pruefungsbedürftig,
-  (d) 40h-Schulung ist Marktkonvention, keine bundesgesetzliche Stundenzahl fuer Pflege.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Primärquelle korrigiert: § 36 IfSG ist
+  FALSCH — erfasst ambulante Pflegedienste nicht; für ambulant ist § 35 IfSG (nicht § 23 Abs. 3) die IfSG-Grundpf
+  FIX: Landesrechtliche Basis präzisiert: Exemplarisch § 9 BayMedHygV erfasst ausdrücklich nur stationäre
+  Einrichtungen und Einrichtungen für ambulantes Oper FIX: Tatsächliche verbindliche Rechtsgrundlage für
+  ambulante Hygieneorganisation ergänzt: BioStoffV § 4 i.V.m. TRBA 250 (verbindlicher schriftlicher Hygien
+  OFFEN: Vollständige Bundesländer-Matrix der MedHygV: Welche Länder (außer Bayern) fassen ggf. ambulante
+  Pflegedienste in ihre M OFFEN: Exakte TRBA-250-Fundstelle für die HBPK-/Hygieneorganisations-Empfehlung
+  (vs. bloßer Hygieneplan) in ambulanter Pflege — || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bussgelder manuell verifizieren vor Atlas-Reife review. KRITISCH: Bundesrechtliche Pflicht zur Benennung
+  einer HBPK in der AMBULANTEN Pflege ist NICHT eindeutig belegt. § 23 IfSG listet ambulante Pflegedienste
+  nicht im Adressatenkreis; Pflicht ergibt sich ggf. erst ueber Landes-Medizinhygiene-VOs (sehr uneinheitlich)
+  und KRINKO-Empfehlungen (Stand der Wissenschaft via § 23 Abs. 3 IfSG, aber keine direkte Bussgeldnorm).
+  Vor Freigabe: (a) Bundeslaender-Matrix erstellen, (b) bei reiner KRINKO-Empfehlung statt Landes-Pflicht
+  ggf. als Empfehlung kennzeichnen oder pro Bundesland aufsplitten, (c) Sanktion vollstaendig leer gelassen
+  weil keine direkte Bussgeldnorm in § 73 IfSG fuer "keine HBPK benannt" gefunden; mittelbare Folgen (Versorgungsvertrags-Pruefung
+  MD) sind moeglich aber pruefungsbedürftig, (d) 40h-Schulung ist Marktkonvention, keine bundesgesetzliche
+  Stundenzahl fuer Pflege.'
 inferenz:
 - wenn:
     branche:
@@ -71,9 +90,9 @@ inferenz:
       - kurzzeitpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: In stationaeren Settings, Tages- und Kurzzeitpflege ergibt sich die Pflicht zur Benennung einer Hygienebeauftragten
-      Pflegefachkraft regelmaessig aus den Medizinhygiene-Verordnungen der Laender i.V.m. § 23 IfSG und KRINKO-Empfehlung
-      2005 zur Infektionspraevention in Heimen.
+    begruendung: In stationaeren Settings, Tages- und Kurzzeitpflege ergibt sich die Pflicht zur Benennung
+      einer Hygienebeauftragten Pflegefachkraft regelmaessig aus den Medizinhygiene-Verordnungen der Laender
+      i.V.m. § 23 IfSG und KRINKO-Empfehlung 2005 zur Infektionspraevention in Heimen.
     next_steps:
     - HBPK schriftlich bestellen
     - 40h-Lehrgang nach RKI/DGKH-Curriculum nachweisen
@@ -86,10 +105,10 @@ inferenz:
     org.bestehende_rollen.hygienebeauftragte: false
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Fuer ambulante Pflegedienste (inkl. Intensivpflege ambulant) ist die bundesrechtliche Pflicht zur Benennung
-      einer HBPK nicht eindeutig — sie ergibt sich nur ueber landesrechtliche Medizinhygiene-Verordnungen, die stark variieren.
-      Ohne Bundesland-Auswertung pro Standort und Pruefung der jeweiligen Landes-VO kann der Status nicht abschliessend bestimmt
-      werden.
+    begruendung: Fuer ambulante Pflegedienste (inkl. Intensivpflege ambulant) ist die bundesrechtliche
+      Pflicht zur Benennung einer HBPK nicht eindeutig — sie ergibt sich nur ueber landesrechtliche Medizinhygiene-Verordnungen,
+      die stark variieren. Ohne Bundesland-Auswertung pro Standort und Pruefung der jeweiligen Landes-VO
+      kann der Status nicht abschliessend bestimmt werden.
     next_steps:
     - Landes-Medizinhygiene-Verordnung pro Standort pruefen
     - Bundeslaender-Matrix der HBPK-Pflicht in ambulanter Pflege ergaenzen
@@ -103,10 +122,34 @@ inferenz:
     org.bestehende_rollen.hygienebeauftragte: true
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Eine Hygienebeauftragte ist bereits benannt — die Bestellungs-Pflicht (einmalige Handlung) ist damit erfuellt.
-      Periodische Folge-Pflichten (Fortbildung, Re-Bestellung bei Personalwechsel) sind separate Pflichten und nicht von dieser
-      Bestellungs-Pflicht abgedeckt.
+    begruendung: Eine Hygienebeauftragte ist bereits benannt — die Bestellungs-Pflicht (einmalige Handlung)
+      ist damit erfuellt. Periodische Folge-Pflichten (Fortbildung, Re-Bestellung bei Personalwechsel)
+      sind separate Pflichten und nicht von dieser Bestellungs-Pflicht abgedeckt.
     next_steps:
     - Bestellungsurkunde und Qualifikationsnachweis (40h-Lehrgang) im Atlas hinterlegen
     - Bei Ausscheiden der HBPK unverzueglich neu bestellen
     review_in_monaten: 24
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'Primärquelle korrigiert: § 36 IfSG ist FALSCH — erfasst ambulante Pflegedienste nicht; für ambulant
+    ist § 35 IfSG (nicht § 23 Abs. 3) die IfSG-Grundpflicht. § 23 Abs. 3/Abs. 8 IfSG listet ambulante
+    Pf'
+  - 'Landesrechtliche Basis präzisiert: Exemplarisch § 9 BayMedHygV erfasst ausdrücklich nur stationäre
+    Einrichtungen und Einrichtungen für ambulantes Operieren — NICHT ambulante Pflegedienste (verifiziert'
+  - 'Tatsächliche verbindliche Rechtsgrundlage für ambulante Hygieneorganisation ergänzt: BioStoffV §
+    4 i.V.m. TRBA 250 (verbindlicher schriftlicher Hygieneplan) und § 113 SGB XI (MuG, ambulant erfasst)
+    — '
+  - 'art korrigiert: Für ambulante Dienste ist die HBPK-Benennung KEINE verbindliche Bestellungspflicht,
+    sondern RKI/KRINKO-Empfehlung (anerkannter Stand, nicht bindend). ''art: bestellung'' als feste Pflich'
+  - 'KRINKO-Charakter klargestellt: KRINKO/RKI = Empfehlung (Stand der Wissenschaft), keine bindende Rechtspflicht
+    — die KRINKO-Seite selbst spricht von ''Empfehlungen''. recherche_notiz erkennt dies, der pf'
+  - '40-Stunden-Lehrgang: bestätigt als reine Marktkonvention; keine gesetzliche Stundenzahl. DGKH/AWMF-Leitlinie
+    nennt 60 Unterrichtseinheiten — der genannte Wert (40h) ist nicht normativ und sollte als '''

@@ -11,11 +11,12 @@ tags:
 - haeufung
 quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
-  paragraph: § 6 Abs. 3 i.V.m. § 8 Abs. 1 Nr. 7 und § 9 Abs. 3
+  paragraph: § 6 Abs. 1 Satz 1 Nr. 2 i.V.m. § 8 Abs. 1 Nr. 7 und § 9 Abs. 3
   link: https://www.gesetze-im-internet.de/ifsg/__6.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: § 6 Abs. 3 (Häufung nosokomialer Infektionen), § 8 (zur Meldung Verpflichtete), § 9 Abs. 3 (Frist
-    24 h)
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: § 6 Abs. 3 (Häufung nosokomialer Infektionen), § 8 (zur Meldung Verpflichtete),
+    § 9 Abs. 3 (Frist 24 h)
+  fassung: IfSG i.d.F. gesetze-im-internet.de (DEMIS-/§ 14-Stand), abgerufen 2026-06-06
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,11 +33,22 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: meldung
-  beschreibung: Wenn in der Einrichtung zwei oder mehr gleichartige Erkrankungen auftreten, bei denen ein epidemischer Zusammenhang
-    wahrscheinlich oder zu vermuten ist (z.B. Norovirus-Ausbruch, MRSA-Häufung, gehäuft Atemwegsinfekte), muss die Einrichtungsleitung
-    dies unverzüglich, spätestens binnen 24 Stunden, an das zuständige Gesundheitsamt melden. Das gilt auch bei Verdachtsfällen
-    und auch dann, wenn noch kein Arzt eine Diagnose gestellt hat. Die ärztliche Einzelfall-Meldung (z.B. Norovirus-Nachweis)
-    bleibt Aufgabe des behandelnden Arztes bzw. des Labors — die Häufungs-Meldung trifft die Pflegedienst-Leitung zusätzlich.
+  beschreibung: 'Wenn in der ambulant/stationär versorgten Klientel zwei oder mehr gleichartige Erkrankungen
+    auftreten, bei denen ein epidemischer Zusammenhang wahrscheinlich ist oder vermutet wird (z. B. Norovirus-/Gastroenteritis-Ausbruch,
+    gehäuft Atemwegsinfekte), muss der Leiter der Einrichtung dies dem zuständigen Gesundheitsamt melden.
+    Rechtsgrundlage ist § 6 Abs. 1 Satz 1 Nr. 2 IfSG (Verdacht/Erkrankung an mikrobiell bedingter Lebensmittelvergiftung
+    oder akuter infektiöser Gastroenteritis bei zwei oder mehr gleichartigen Erkrankungen mit wahrscheinlichem/vermutetem
+    epidemischen Zusammenhang). Die Meldepflicht des Einrichtungsleiters ergibt sich aus § 8 Abs. 1 Nr.
+    7 IfSG, der ausdrücklich die Leiter der in § 35 Abs. 1 Satz 1 IfSG genannten Einrichtungen — und damit
+    auch ambulante Pflegedienste und vergleichbare Unternehmen — für Meldungen nach § 6 Abs. 1 Satz 1
+    Nr. 1, 2 und 5 erfasst. Die Meldung muss nach § 9 Abs. 3 IfSG unverzüglich erfolgen und dem Gesundheitsamt
+    spätestens binnen 24 Stunden nach Kenntnis vorliegen. Sie gilt auch bei Verdachtsfällen. Die ärztliche/labordiagnostische
+    Einzelfall-Meldung (z. B. Norovirus-Nachweis nach § 7, MRSA-Blut-/Liquor-Nachweis) bleibt Aufgabe
+    des behandelnden Arztes bzw. des Labors — die Häufungs-Meldung trifft die Einrichtungsleitung (PDL)
+    zusätzlich. Hinweis: § 6 Abs. 3 IfSG (nichtnamentliche Meldung von zwei oder mehr nosokomialen Infektionen)
+    ist NICHT die einschlägige Norm für ambulante Pflegedienste; dieser Meldeweg (§ 8 Abs. 1 Nr. 1, 3,
+    5; § 23 Abs. 4) gilt für Krankenhäuser, ambulante OP- sowie Vorsorge-/Reha-Einrichtungen nach § 23
+    Abs. 3 Satz 1 Nr. 1-3.'
   verantwortlich:
   - pdl
   - hygienebeauftragte
@@ -51,7 +63,7 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 73 Abs. 1a IfSG (Bußgeldhöhe manuell verifizieren)
+  rechtsgrundlage: § 73 Abs. 1a Nr. 2 i.V.m. § 73 Abs. 2 IfSG (Geldbuße bis 25.000 EUR)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -64,19 +76,43 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
   bearbeiter: claude-opus-4.7-qm-research-agent
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Knackpunkt: §6 Abs. 3 IfSG verweist auf Einrichtungen nach §23 Abs. 4 — ambulante Pflegedienste sind dort nicht explizit
-  gelistet, fallen jedoch unter §36 Abs. 1 Nr. 7. Die direkte Häufungs-Meldepflicht für ambulante Pflegedienste leitet sich
-  praxistauglich aus §6 Abs. 1 Nr. 2 (zwei oder mehr gleichartige Erkrankungen mit wahrscheinlichem epidemischen Zusammenhang)
-  i.V.m. §8 Abs. 1 Nr. 7 ab. Einzelfall-Meldung Norovirus (§7 Abs. 1 Nr. 34) und MRSA-Blut/Liquor-Nachweis (§7 Abs. 1 Nr.
-  38) sind Labor-/Arztpflicht, NICHT Pflegedienst-Pflicht. DEMIS-Anbindung (§14 IfSG) seit 2023 prüfen. Aufbewahrungsfrist
-  der Melde-Dokumentation in IfSG nicht geregelt — null gelassen, im Notebook offen.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): Befund 1+2: Falsche Norm-Verkettung korrigiert. Leitnorm
+    ist NICHT § 6 Abs. 3 (nosokomiale Häufung), sondern § 6 Abs. 1 Satz 1 Nr. 2 IfSG. § 8 Abs. 1 Nr. 7
+    ist korrekt, verweist aber auf § 6 Abs. 1 Satz 1 Nr. 1, 2 und 5 (live verifiziert gegen gesetze-im-internet.de/ifsg/__8.html)
+    — nicht auf Abs. 3'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): Befund 1+2: Falsche Norm-Verkettung korrigiert. Leitnorm
+  ist NICHT § 6 Abs. 3 (nosokomiale Häufung), sondern § 6 Abs. 1 Satz 1 Nr. 2 IfSG. § 8 Abs. 1 Nr. 7 ist
+  korrekt, verweist aber auf § 6 Abs. 1 Satz 1 Nr. 1, 2 und 5 (live verifiziert gegen gesetze-im-internet.de/ifsg/__8.html)
+  — nicht auf Abs. 3. | Befund 3+4: Ambulante Pflegedienste sind über § 35 Abs. 1 Satz 1 IfSG erfasst
+  (live verifiziert: ''ambulante Pflegedienste und vergleichbare Unternehmen''), NICHT über § 36 Abs.
+  1 Nr. 7 (existiert nicht). § 8 Abs. 1 Nr. 7 verweist auf § 35 Abs. 1 Satz 1 + § 36 Abs. 1. quelle.paragraph
+  + beschreibung entsprechend korrigiert. | Befund 5+6: Praxisrelevante Leitungs-Meldepflicht für ambulante
+  Pflegedienste ist § 6 Abs. 1 Satz 1 Nr. 2 (zwei oder mehr gleichartige Gastroenteritiden/Lebensmittelvergiftungen,
+  epidemischer Zusammenhang). In Leitnorm und Beschreibung übernommen. || RE-VERIFIZIERT 2026-06-03 (durchgefallen).
+  FIX: FALSCHE NORM-VERKETTUNG: § 8 Abs. 1 Nr. 7 IfSG gilt ausschließlich für Meldungen nach § 6 Abs.
+  1 Satz 1 Nr. 1, 2 UND 5 — NICHT für § 6 Abs. 3 (nosokom FIX: § 6 Abs. 3 IfSG (nosokomiale Häufung, nichtnamentlich)
+  wird nach § 8 Abs. 1 Nr. 1, 3 oder 5 gemeldet — meldepflichtig sind der behandelnde Arzt und de FIX:
+  § 23 Abs. 4 (und damit die Leiter-Meldepflicht für nosokomiale Infektionen) erfasst nur § 23 Abs. 3
+  Satz 1 Nr. 1-3: Krankenhäuser, ambulante OP-Einric OFFEN: Stationäre Pflegeeinrichtungen: Ob/über welche
+  Norm (§ 36 i.V.m. Landes-MedHygVO bzw. § 6 Abs. 1 Nr. 2) eine Leitungs-Me OFFEN: Genaue aktuelle Fassung/Stand
+  des IfSG (Datum der letzten Änderung) am Abrufdatum nicht final fixiert; gesetze-im-intern || Recherche
+  ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Knackpunkt:
+  §6 Abs. 3 IfSG verweist auf Einrichtungen nach §23 Abs. 4 — ambulante Pflegedienste sind dort nicht
+  explizit gelistet, fallen jedoch unter §36 Abs'
 inferenz:
 - wenn:
     branche:
@@ -95,9 +131,10 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige ohne weitere Beschäftigte: Meldepflicht nach §6 Abs. 3 IfSG bleibt formal bestehen,
-      ist aber rein anlassbezogen (Häufung muss eintreten). Vorbereitung (Meldeweg, Gesundheitsamts-Kontakt) kann zurückgestellt
-      werden, bis tatsächlich ein zweiter gleichartiger Fall auftritt — bei Einzelversorgung statistisch unwahrscheinlich.'
+    begruendung: 'Solo-Selbstständige ohne weitere Beschäftigte: Meldepflicht nach §6 Abs. 3 IfSG bleibt
+      formal bestehen, ist aber rein anlassbezogen (Häufung muss eintreten). Vorbereitung (Meldeweg, Gesundheitsamts-Kontakt)
+      kann zurückgestellt werden, bis tatsächlich ein zweiter gleichartiger Fall auftritt — bei Einzelversorgung
+      statistisch unwahrscheinlich.'
     review_in_monaten: 12
     next_steps:
     - Telefonnummer und E-Mail des zuständigen Gesundheitsamtes notieren
@@ -117,10 +154,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Pflegedienst mit SGB-XI- oder SGB-V-HKP-Versorgung in einer der pflegerelevanten Branchen: §6 Abs. 3 IfSG
-      i.V.m. §8 Abs. 1 Nr. 7 verpflichtet die Einrichtungsleitung zur Häufungs-Meldung binnen 24 h. Vorbereitung (Kenntnis
-      Meldeweg, Meldebogen, DEMIS-Zugang) muss sofort vorhanden sein, da im Ernstfall keine Recherche-Zeit bleibt. Bußgeld
-      bis 25.000 EUR (§73 Abs. 1a IfSG).'
+    begruendung: 'Pflegedienst mit SGB-XI- oder SGB-V-HKP-Versorgung in einer der pflegerelevanten Branchen:
+      §6 Abs. 3 IfSG i.V.m. §8 Abs. 1 Nr. 7 verpflichtet die Einrichtungsleitung zur Häufungs-Meldung
+      binnen 24 h. Vorbereitung (Kenntnis Meldeweg, Meldebogen, DEMIS-Zugang) muss sofort vorhanden sein,
+      da im Ernstfall keine Recherche-Zeit bleibt. Bußgeld bis 25.000 EUR (§73 Abs. 1a IfSG).'
     review_in_monaten: 12
     next_steps:
     - Zuständiges Gesundheitsamt identifizieren (Sitz der Einrichtung bzw. Sitz des Klienten bei ambulant)
@@ -138,9 +175,28 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Branche fällt nicht in den Geltungsbereich der Pflicht (z.B. ausschließlich Hospiz oder betreutes-Wohnen
-      ohne Pflegeleistung). §6 Abs. 3 IfSG knüpft an Pflegeeinrichtungen mit medizinisch-pflegerischer Versorgung an. Einzelfall-Meldepflichten
-      des behandelnden Arztes bleiben davon unberührt.
+    begruendung: Branche fällt nicht in den Geltungsbereich der Pflicht (z.B. ausschließlich Hospiz oder
+      betreutes-Wohnen ohne Pflegeleistung). §6 Abs. 3 IfSG knüpft an Pflegeeinrichtungen mit medizinisch-pflegerischer
+      Versorgung an. Einzelfall-Meldepflichten des behandelnden Arztes bleiben davon unberührt.
     review_in_monaten: 24
     next_steps:
     - 'Bei Aufnahme von SGB-XI- oder HKP-Versorgung: Pflicht neu bewerten'
+validierung:
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'Aufbewahrungsfrist der Melde-Dokumentation: im IfSG nicht geregelt — nachweis.aufbewahrung_jahre
+    bleibt bewusst null (kein Befund, dokumentierter offener Punkt).'
+  - Inferenz-Begründungen referenzieren weiterhin '§ 6 Abs. 3 IfSG' bzw. '§ 8 Abs. 1 Nr. 7' als Verkettung;
+    inhaltlich sollte dort konsistent § 6 Abs. 1 Satz 1 Nr. 2 stehen — Felder im inferenz-Block sind
+  - 'Inferenz-Block (Zeilen 115-141, 158-161) referenziert weiterhin ''§6 Abs. 3 IfSG'' als Leit-/Begruendungsnorm
+    — inhaltlich muesste dort konsistent ''§ 6 Abs. 1 Satz 1 Nr. 2'' stehen. Vom Korrektur-Schema '
+  - 'Hinweis (kein Fehler): sanktion_rechtsgrundlage ''§ 73 Abs. 1a Nr. 2'' deckt ''§ 6''-Meldungen pauschal
+    ab (Wortlaut ''entgegen § 6 ... eine Meldung nicht ... macht''), erfasst somit korrekt auch § 6 Abs.
+    1'

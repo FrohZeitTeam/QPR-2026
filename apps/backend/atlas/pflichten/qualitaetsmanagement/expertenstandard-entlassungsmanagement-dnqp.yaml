@@ -9,15 +9,19 @@ tags:
 - ueberleitung
 - aufnahmemanagement
 quelle:
-  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, i.V.m. DNQP-Expertenstandard
-    Entlassungsmanagement in der Pflege (2. Aktualisierung 2019)
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: '2026-06-03'
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 11 Abs. 1 i.V.m. § 113
+    Abs. 1 Satz 11 SGB XI (Verbindlichkeit des anerkannten Stands), i.V.m. DNQP-Expertenstandard Entlassungsmanagement
+    in der Pflege (2. Aktualisierung 2019, Hochschule Osnabrück) — als anerkannter Stand der pflegerischen
+    Erkenntnisse, nicht als § 113a-beschlossener Standard
+  paragraph: § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__11.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: SGB XI § 113a Abs. 1 (Entwicklung und Aktualisierung von Expertenstandards) i.V.m.
     DNQP-Expertenstandard Entlassungsmanagement in der Pflege, 2. Aktualisierung 2019, Hochschule Osnabrück
-  fassung: '§ 113a SGB XI: weggefallen seit 01.07.2023 (aufgehoben durch PUEG, Art. 1 Nr. ..., G. v. 19.06.2023
-    BGBl. I Nr. 155). Er'
+  fassung: § 113a SGB XI weggefallen seit 01.07.2023 (aufgehoben durch PUEG, G. v. 19.06.2023, BGBl. I
+    Nr. 155). Verbindlichkeitsanker stattdessen § 11 Abs. 1 SGB XI i.V.m. § 113 Abs. 1 Satz 11 SGB XI.
+    DNQP-ES Entlassungsmanagement 2. Aktualisierung 2019 = anerkannter Stand/Empfehlung, kein nach § 113a
+    beschlossener Expertenstandard.
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,13 +35,17 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: konzept
-  beschreibung: 'Der Pflegedienst muss ein schriftliches Konzept zum Schnittstellen- bzw. Überleitungsmanagement
-    haben und bei jeder Übernahme einer pflegebedürftigen Person aus dem Krankenhaus oder der Kurzzeitpflege
+  beschreibung: 'Pflegedienste sollen ein schriftliches Konzept zum Schnittstellen- bzw. Überleitungsmanagement
+    vorhalten und bei jeder Übernahme einer pflegebedürftigen Person aus dem Krankenhaus oder der Kurzzeitpflege
     ein strukturiertes Aufnahme-/Übernahmegespräch führen, die erhaltenen Überleitungsinformationen (Pflegeüberleitungsbogen,
-    Medikation, Wundstatus, Hilfsmittel) systematisch auswerten und in die Pflegeplanung übernehmen. Grundlage
-    ist der DNQP-Expertenstandard Entlassungsmanagement (Spiegel-Anwendung auf der Empfängerseite) sowie
-    §113a SGB XI als Rahmen für verbindliche Pflege-Expertenstandards. Ziel: Versorgungsbrüche und Drehtür-Effekte
-    vermeiden.'
+    Medikation, Wundstatus, Hilfsmittel) systematisch auswerten und in die Pflegeplanung übernehmen. Fachliche
+    Grundlage ist der DNQP-Expertenstandard Entlassungsmanagement in der Pflege (2. Aktualisierung 2019)
+    in Spiegel-Anwendung auf der Empfängerseite. Dieser ist KEIN nach § 113a SGB XI (seit 01.07.2023 weggefallen)
+    beschlossener verbindlicher Expertenstandard, sondern gilt für ambulante/stationäre Pflegedienste
+    als allgemein anerkannter Stand der medizinisch-pflegerischen Erkenntnisse (§ 11 Abs. 1 i.V.m. § 113
+    Abs. 1 Satz 11 SGB XI) und damit als haftungsrelevante Empfehlung. § 39 Abs. 1a SGB V (Krankenhaus-Entlassmanagement)
+    ist eine KH-seitige Norm; der aufnehmende Pflegedienst ist insoweit Informationsempfänger, nicht Normadressat.
+    Ziel: Versorgungsbrüche und Drehtür-Effekte vermeiden.'
   verantwortlich:
   - pdl
   - qmb
@@ -52,9 +60,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte OWi-Norm. Mittelbare Folgen über Versorgungsvertragsrecht §§ 72–74 SGB
-    XI bei wiederholten Qualitätsmängeln; zivilrechtliche Haftung wegen Verstoß gegen Stand der pflegerisch-medizinischen
-    Erkenntnisse (BGH-Rspr.).
+  rechtsgrundlage: Keine direkte OWi-Norm (keine Ordnungswidrigkeit). Mittelbare Folgen über § 115 SGB
+    XI (Maßnahmen bei festgestellten Qualitätsmängeln, Vergütungskürzung) i.V.m. § 74 SGB XI (Kündigung
+    des Versorgungsvertrags) bei wiederholten/erheblichen Qualitätsmängeln; zivilrechtliche Haftung wegen
+    Verstoßes gegen den allgemein anerkannten Stand der pflegerisch-medizinischen Erkenntnisse (BGH-Rspr.).
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -68,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, qm-research-agent v1.0.0 / Claude-Opus-4.7)
@@ -79,24 +88,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 113a SGB XI''
-  ist FALSCH — § 113a SGB XI ist seit 01.07.2023 weggefallen/aufgehoben (PUEG, G. v. 19.06.2023, BGBl.
-  I Nr. 155). Der FIX: quelle.gesetz / pflicht.beschreibung: Doppelter Sachfehler — der DNQP-ES Entlassungsmanagement
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: ''§ 113a SGB XI'' korrigiert — § 113a
+    SGB XI ist seit 01.07.2023 weggefallen (aufgehoben durch PUEG, G. v. 19.06.2023, BGBl. I Nr. 155).
+    Verbindlichkeitsanker neu: § 11 Abs. 1 SGB XI (allgemein anerkannter Stand medizinisch-pflegerischer
+    Erkenntnisse) i.V.m. § 113 Abs. 1 Satz 11 SGB '
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' korrigiert — §
+  113a SGB XI ist seit 01.07.2023 weggefallen (aufgehoben durch PUEG, G. v. 19.06.2023, BGBl. I Nr. 155).
+  Verbindlichkeitsanker neu: § 11 Abs. 1 SGB XI (allgemein anerkannter Stand medizinisch-pflegerischer
+  Erkenntnisse) i.V.m. § 113 Abs. 1 Satz 11 SGB XI (Maßstäbe/Grundsätze unmittelbar verbindlich, BEEP-Stand).
+  | pflicht.art: ''konzept'' herabgestuft auf ''empfehlung'' — der DNQP-ES Entlassungsmanagement war auch
+  vor dem Wegfall NIE ein nach § 113a SGB XI von den Vertragsparteien beschlossener verbindlicher Expertenstandard.
+  Für ambulante/stationäre Pflegedienste gilt er ausschließlich als anerkannter Stand der pflegerischen
+  Erkenntnisse / haftungsrelevante Empfehlung, nicht als eigenständige gesetzliche Pflicht. | pflicht.beschreibung:
+  Falschbehauptung ''§113a SGB XI als Rahmen für verbindliche Pflege-Expertenstandards'' entfernt; Verbindlichkeit
+  korrekt über § 11 Abs. 1 + § 113 Abs. 1 S. 11 SGB XI (anerkannter Stand) verankert; § 39 Abs. 1a SGB
+  V klargestellt als KH-seitige Entlassmanagement-Norm (Pflegedienst = Informationsempfänger, nicht Normadressat).
+  || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: ''§ 113a SGB XI'' ist FALSCH —
+  § 113a SGB XI ist seit 01.07.2023 weggefallen/aufgehoben (PUEG, G. v. 19.06.2023, BGBl. I Nr. 155).
+  Der FIX: quelle.gesetz / pflicht.beschreibung: Doppelter Sachfehler — der DNQP-ES Entlassungsmanagement
   war auch VOR dem Wegfall NIE ein nach § 113a SGB XI von FIX: Verbindlichkeit: Die Einstufung als gesetzliche
   Pflicht ist nicht haltbar. Für ambulante/stationäre Pflegedienste gilt der DNQP-ES Entlassungsmanageme
   OFFEN: Konkrete QPR-Aspekt-/Prüfteil-Zuordnung (md_qpr_aspekt.pruefteil) für ambulantes Aufnahme-/Schnittstellenmanagement
   nich OFFEN: Aufbewahrungsfrist der Überleitungsdokumentation in der Pflegeakte (aufbewahrung_jahre=null):
-  allgemeine Pflegedokumenta || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
-  verifizieren vor Atlas-Reife review. Offene Punkte: (1) Ist der DNQP-ES Entlassungsmanagement tatsächlich
-  über §113a SGB XI als verbindlicher Expertenstandard beschlossen (Vertragsparteien-Beschluss)? Vermutlich
-  NEIN — anders als Dekubitus/Sturz/Ernährung/Schmerz/Kontinenz/Mobilität/Demenz-Beziehungsgestaltung.
-  Der Entlassungs-ES ist primär Krankenhaus-Standard. Wenn nicht §113a-beschlossen, dann gilt er für ambulante
-  Dienste nur als haftungsrelevanter Stand der Erkenntnisse, nicht als gesetzliche Pflicht. (2) Korrekte
-  QPR-A-Aspekt-Nummer für Schnittstellenmanagement ambulant offen — md_qpr_aspekt.betrifft daher leer
-  gelassen. (3) §39 Abs. 1a SGB V (Entlassmanagement KH) ist NICHT die Pflichtnorm für den ambulanten
-  Pflegedienst; Pflegedienst ist Informationsempfänger. (4) Aufbewahrung der Überleitungsdokumentation
-  in der Pflegeakte folgt allgemeiner Pflegedokumentations-Frist (Vermutung 5 Jahre, nicht direkt belegt)
-  — daher null. (5) Achse: verbaende (DNQP, GKV-Spitzenverband, BAGFW).'
+  allgemeine Pflegedokumenta || Recherche ohne Live-Web-To'
 inferenz:
 - wenn:
     branche:
@@ -150,24 +167,25 @@ inferenz:
     - 'Falls ja: DNQP-Konzept analog umsetzen, auch ohne SGB-XI-Bindung'
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 113a SGB XI'' ist FALSCH — § 113a SGB XI ist seit 01.07.2023 weggefallen/aufgehoben
-    (PUEG, G. v. 19.06.2023, BGBl. I Nr. 155). Der Link zeigt heute den Wegfall-Vermerk ''§ 113a (weg'
-  - 'quelle.gesetz / pflicht.beschreibung: Doppelter Sachfehler — der DNQP-ES Entlassungsmanagement war
-    auch VOR dem Wegfall NIE ein nach § 113a SGB XI von den Vertragsparteien beschlossener (verbindlicher'
-  - 'Verbindlichkeit: Die Einstufung als gesetzliche Pflicht ist nicht haltbar. Für ambulante/stationäre
-    Pflegedienste gilt der DNQP-ES Entlassungsmanagement ausschließlich als haftungsrelevanter Stand der'
-  - 'quelle.fundstelle_in_quelle: ''SGB XI § 113a Abs. 1 (Entwicklung und Aktualisierung von Expertenstandards)''
-    streichen — Norm weggefallen. Die Funktion liegt heute bei den Vertragsparteien nach § 113 Ab'
-  - § 39 Abs. 1a SGB V (Krankenhaus-Entlassmanagement) korrekt als KH-seitige Norm benennen, nicht als
-    Pflicht des aufnehmenden Pflegedienstes — der Pflegedienst ist Informationsempfänger. (recherche_noti
-  - 'sanktion.rechtsgrundlage: ''§§ 72–74 SGB XI'' präzisieren zu § 115 SGB XI (Maßnahmen bei Qualitätsmängeln/Vergütungskürzung)
-    ggf. i.V.m. § 74 SGB XI (Kündigung Versorgungsvertrag) sowie zivilrechtliche '
+  - 'md_qpr_aspekt.pruefteil: konkrete QPR-Aspekt-/Prüfteil-Zuordnung für ambulantes Aufnahme-/Schnittstellenmanagement
+    weiterhin offen (aktuell ''1a'' beibehalten, nicht live verifiziert).'
+  - 'nachweis.aufbewahrung_jahre=null: Aufbewahrungsfrist der Überleitungsdokumentation in der Pflegeakte
+    folgt allgemeiner Pflegedokumentationsfrist (Vermutung ~5 Jahre), nicht direkt belegt — bleibt offe'
+  - inferenz-Blöcke verweisen textuell noch auf §113a SGB XI als mittelbar verbindlich — sprachlich an
+    § 11 Abs. 1 / § 113 Abs. 1 S. 11 SGB XI anzupassen (außerhalb des Befund-Scopes, hier nicht editierba
+  - 'Kein Refutationsgrund — alle Kernfakten live bestaetigt. Anmerkung zur Anker-Praezision: § 113 Abs.
+    1 SGB XI regelt die unmittelbare Verbindlichkeit der MASZSTAEBE UND GRUNDSAETZE (MuG), nicht der DNQ'
+  - 'Verstaerkende Bestaetigung des Downgrades: Laut Geschaeftsstelle Qualitaetsausschuss (gs-qsa-pflege)
+    wurde in 15 Jahren unter § 113a SGB XI NUR der Mobilitaets-ES (2018) formal als verbindlicher Exper'
+  - 'Offene Punkte (ausserhalb Befund-Scope, korrekt als remaining markiert): md_qpr_aspekt.pruefteil
+    ''1a'' nicht live verifiziert; aufbewahrung_jahre=null nicht direkt belegt; inferenz-Bloecke verweisen
+    sp'

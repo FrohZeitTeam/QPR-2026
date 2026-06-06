@@ -11,9 +11,11 @@ quelle:
   gesetz: Sozialgesetzbuch Fünftes Buch (SGB V)
   paragraph: § 293
   link: https://www.gesetze-im-internet.de/sgb_5/__293.html
-  abgerufen: 2026-05-31
-  fundstelle_in_quelle: § 293 SGB V — Kennzeichen für Leistungserbringer und Krankenkassen; Vergabe durch ARGE IK als gemeinsame
-    Einrichtung der Sozialversicherungsträger
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: § 293 SGB V — Kennzeichen für Leistungserbringer und Krankenkassen; Vergabe durch
+    ARGE IK als gemeinsame Einrichtung der Sozialversicherungsträger
+  fassung: SGB V § 293, geltende Fassung (zuletzt geändert u.a. durch DVPMG/GVWG; Stand der Abrufseite
+    gesetze-im-internet.de)
 geltungsbereich:
   rechtsform:
   - alle
@@ -26,16 +28,17 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: bestellung
-  beschreibung: Vor Aufnahme des Betriebs muss der ambulante Pflegedienst bei der ARGE IK (Arbeitsgemeinschaft Institutionskennzeichen)
-    ein Institutionskennzeichen beantragen. Ohne IK ist keine elektronische Abrechnung mit Pflege- und Krankenkassen nach
-    § 105 SGB XI bzw. § 302 SGB V moeglich — faktisch kein Umsatz aus Kassenleistungen. Beantragung erfolgt einmalig schriftlich/online
-    ueber das Formular der ARGE IK; Bearbeitungsdauer erfahrungsgemaess rund zwei Wochen. Bei Rechtsformwechsel oder zusaetzlicher
-    Betriebsstaette ist ein neues IK erforderlich.
+  beschreibung: Vor Aufnahme des Betriebs muss der ambulante Pflegedienst bei der ARGE IK (Arbeitsgemeinschaft
+    Institutionskennzeichen) ein Institutionskennzeichen beantragen. Ohne IK ist keine elektronische Abrechnung
+    mit Pflege- und Krankenkassen nach § 105 SGB XI bzw. § 302 SGB V moeglich — faktisch kein Umsatz aus
+    Kassenleistungen. Beantragung erfolgt einmalig schriftlich/online ueber das Formular der ARGE IK;
+    Bearbeitungsdauer erfahrungsgemaess rund zwei Wochen. Bei Rechtsformwechsel oder zusaetzlicher Betriebsstaette
+    ist ein neues IK erforderlich.
   verantwortlich:
   - inhaber
   frequenz: einmalig
-  erste_faelligkeit: vor Aufnahme der Abrechnung mit Pflege-/Krankenkassen, idealerweise mindestens 4 Wochen vor geplantem
-    Versorgungsbeginn
+  erste_faelligkeit: vor Aufnahme der Abrechnung mit Pflege-/Krankenkassen, idealerweise mindestens 4
+    Wochen vor geplantem Versorgungsbeginn
   nachweis:
     typ: ik-vergabe-bescheinigung
     format: pdf
@@ -47,17 +50,31 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: 2026-05-31
   aenderung: initial erfasst
   bearbeiter: claude-opus-4-7 (memory-only, ohne Web-Tools)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
-  Sanktion bewusst leer: § 293 SGB V kennt keine OWi-Norm; faktische Folge (keine Abrechnung moeglich) ist keine Sanktion
-  im Schema-Sinn. Aufbewahrungsfrist der IK-Vergabe-Bescheinigung gesetzlich nicht explizit; pragmatisch 10 Jahre analog §
-  257 HGB — vor Freigabe klaeren. Vergaberichtlinie der ARGE IK ergaenzend pruefen (https://www.arge-ik.de/). Fuer reine SGB-XI-Anbieter
-  Pflicht-Anker zusaetzlich ueber § 105 SGB XI i.V.m. Rahmenvertraegen § 89 SGB XI absichern.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
+    dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: BESTÄTIGT: Rechtsgrundlage § 293 SGB
+  V (Kennzeichen für Leistungsträger und Leistungserbringer) ist die korrekte Primärquelle für das Institutionskenn
+  FIX: BESTÄTIGT: Vergabe durch ARGE IK (Arbeitsgemeinschaft Institutionskennzeichen) als gemeinsame Einrichtung
+  der Sozialversicherungsträger. Hinweis/Präzi FIX: BESTÄTIGT: Pflegedienste/ambulante Dienste benötigen
+  ein IK (ARGE-IK-Seite listet ''Ambulante Dienste / Privater mobiler Pflegedienst'' ausdrücklich). B
+  OFFEN: Aufbewahrungsfrist der IK-Vergabe-Bescheinigung: keine explizite gesetzliche Norm gefunden; null
+  vs. 10 J. (analog § 257 OFFEN: Genauer aktueller Fassungs-/Änderungsstand von § 293 SGB V (Datum der
+  letzten Änderung) nicht punktgenau abgerufen — ges || Recherche ohne Live-Web-Tools — Quellen-Links
+  und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben. Sanktion bewusst leer: § 293
+  SGB V kennt keine OWi-Norm; faktische Folge (keine Abrechnung moeglich) ist keine Sanktion im Schema-Sinn.
+  Aufbewahrungsfrist der IK-Vergabe-Bescheinigung gesetzlich nicht explizit; pragmatisch 10 Jahre analog
+  § 257 HGB — vor Freigabe klaeren. Vergaberichtlinie der ARGE IK ergaenzend pruefen (https://www.arge-ik.de/).
+  Fuer reine SGB-XI-Anbieter Pflicht-Anker zusaetzlich ueber § 105 SGB XI i.V.m. Rahmenvertraegen § 89
+  SGB XI absichern.'
 inferenz:
 - wenn:
     branche:
@@ -70,8 +87,9 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ohne IK keine elektronische Abrechnung mit Pflege-/Krankenkassen nach § 302 SGB V bzw. § 105 SGB XI moeglich
-      — faktisch kein Umsatz aus Kassenleistungen. Einmalige Beantragung bei ARGE IK vor Versorgungsbeginn.
+    begruendung: Ohne IK keine elektronische Abrechnung mit Pflege-/Krankenkassen nach § 302 SGB V bzw.
+      § 105 SGB XI moeglich — faktisch kein Umsatz aus Kassenleistungen. Einmalige Beantragung bei ARGE
+      IK vor Versorgungsbeginn.
     next_steps:
     - IK-Antrag online bei ARGE IK (arge-ik.de) ausfuellen
     - Mindestens 4 Wochen vor geplantem Versorgungsbeginn beantragen
@@ -87,5 +105,28 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne SGB-V-/SGB-XI-Kassenabrechnung wird kein IK benoetigt. Bei spaeterer Kassenzulassung erneut pruefen.
+    begruendung: Ohne SGB-V-/SGB-XI-Kassenabrechnung wird kein IK benoetigt. Bei spaeterer Kassenzulassung
+      erneut pruefen.
     review_in_monaten: 12
+validierung:
+  modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
+  datum: '2026-06-03'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - 'BESTÄTIGT: Rechtsgrundlage § 293 SGB V (Kennzeichen für Leistungsträger und Leistungserbringer) ist
+    die korrekte Primärquelle für das Institutionskennzeichen (IK). Link gesetze-im-internet.de/sgb_5/__'
+  - 'BESTÄTIGT: Vergabe durch ARGE IK (Arbeitsgemeinschaft Institutionskennzeichen) als gemeinsame Einrichtung
+    der Sozialversicherungsträger. Hinweis/Präzisierung: § 293 SGB V benennt ''ARGE IK'' nicht wörtl'
+  - 'BESTÄTIGT: Pflegedienste/ambulante Dienste benötigen ein IK (ARGE-IK-Seite listet ''Ambulante Dienste
+    / Privater mobiler Pflegedienst'' ausdrücklich). Beantragung kostenlos, schriftlich/Erfassungsbeleg '
+  - 'BESTÄTIGT: SGB-XI-Abrechnung erfordert das Kennzeichen — Anker ist § 105 SGB XI (elektronische Abrechnung,
+    Kennzeichen). PRÄZISIERUNG: § 105 SGB XI verweist auf das Kennzeichen via § 103 SGB XI (Pfleg'
+  - 'BESTÄTIGT: HKP-Abrechnung nach § 302 SGB V — IK-Verwendung folgt aus der Datenübermittlungsregelung.
+    § 302 SGB V verweist seit 2023 zusätzlich auf Beschäftigtennummer nach § 293 Abs. 8 SGB V; institut'
+  - 'BESTÄTIGT: Sanktionsfeld bewusst leer korrekt — § 293 SGB V hat keine OWi-Norm; nur faktische Folge.
+    recherche_notiz beschreibt dies zutreffend.'

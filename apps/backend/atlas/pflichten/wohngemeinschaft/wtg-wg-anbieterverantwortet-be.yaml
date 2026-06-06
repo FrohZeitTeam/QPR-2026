@@ -1,0 +1,81 @@
+id: wtg-wg-anbieterverantwortet-be
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Berlin)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Wohnteilhabegesetz (WTG) Berlin – Gesetz über Selbstbestimmung und Teilhabe in betreuten gemeinschaftlichen
+    Wohnformen (Wohnteilhabegesetz)
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.berlin.de/sen/pflege/grundlagen/rechtliche-grundlagen/landesrecht/artikel.1402653.php
+  abgerufen: '2026-06-06'
+  fassung: Neufassung in Kraft seit 01.12.2021; geänderte Fassung mit Wirkung 01.06.2023; auf gesetze.berlin.de
+    / biva.de als aktue
+  fundstelle_in_quelle: WTG Berlin, insb. § 4 (Anwendungsbereich), § 5 (Pflege-Wohngemeinschaften), flankierende
+    Verordnungen WTG-PersV, WTG-BauV, WTG-MitwirkV; Aufsichtsbehörde Heimaufsicht beim LAGeSo
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - BE
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Berlin: teilweise/ja — abhängig von der Ausgestaltung. Pflege-Wohngemeinschaft i.S.d. § 5 WTG =
+    mindestens drei Nutzer:innen leben zur gemeinschaftlichen Haushaltsführung in einer gemeinsamen Wohnung
+    zusammen und ein oder mehrere Leistungsanbieter halten/erbringen Pflege- und Betreuungsleistungen
+    (max. zusammen mit bis zu 11 weiteren Personen, also bis 12 gesamt). (1) ANBIETERVERANTWORTETE Pflege-WG
+    und INTENSIVPFLEGE-WG: voll erfasst — Mindestanforderungen des WTG gelten, Unterstellung unter die
+    Heimaufsicht mit regelmäßigen anlasslosen Prüfungen. (2) SELBSTVERANTWORTETE Pflege-WG (Wohn- und
+    Pflegevertrag rechtlich/tatsächlich unabhängig, Nutzer:innen bestimmen Anbieterwahl/-wechsel vollständig
+    selbst und tragen Strukturverantwortung): nur abgeschwächt erfasst — anlassbezogene Prüfungen der
+    Heimaufsicht, keine vollen Mindestanforderungen. Pflichten: Anbieterverantwortete Pflege-WG: Anzeigepflicht
+    gegenüber der Heimaufsicht (LAGeSo) vor Inbetriebnahme/Aufnahme des Betriebs | Unterstellung unter
+    die Heimaufsicht: regelmäßige, anlasslose Prüfungen in bestimmten zeitlichen Abständen (anbieterverantwortete
+    Pflege-WG, Intensivpflege-WG, Pflegeeinrichtungen, besondere Wohnformen) | Einhaltung der WTG-Mindestanforderungen:
+    personelle (WTG-Personalverordnung WTG-PersV) und bauliche (WTG-Bauverordnung WTG-BauV) Vorgaben |
+    Mitwirkungs-/Teilhaberechte der Nutzer:innen (WTG-Mitwirk'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - '§-Nummerierung im Record teilweise falsch: Der Anwendungsbereich/Ausschluss steht nicht in §4, sondern
+    der Ausschluss vom Anwendungsbereich in §8 (Ausschluss vom Anwendungsbereich). §5 (Pflege-Wohngem'
+  - 'Prüfintervall jetzt belegt: regelmäßige (anlasslose) Prüfungen anbieterverantworteter Pflege-WG laut
+    sozialrecht.berlin.de alle vier Jahre (§26) — der Record führte das Intervall noch als open_questio'
+  - 'Meldepflicht-Frist konkretisiert: Anzeige/Meldung drei Monate vor Inbetriebnahme (§20), im Record
+    nur generisch als ''vor Inbetriebnahme'' genannt.'
+  - Im Record bestätigte open_questions (exakte §§ jenseits §4/§5, PersV/BauV-Detailanforderungen, Sonderregeln
+    Intensivpflege-WG) bleiben weiterhin offen — Geltungs-/Anwendungsbereichs-Aussagen sind davo
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Berlin
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein — Das WTG ist ein Schutzgesetz ausschließlich
+  für "betreute gemeinschaftliche Wohnformen" (stationäre Pflegeeinrichtungen, Pflege-Wohngemeinschaften,
+  Intensivpflege-WG, besondere Wohnformen/WG der Eingliederungshilfe). Der reguläre ambulante Pflegedienst,
+  der pflegebedürftige Menschen in deren  | OFFEN: Exakte §-Nummerierung im aktuellen WTG (§ 4 Anwendungsbereich,
+  § 5 Pflege-WG) konnte aus Berlin.de-Texten plausibel abgeleitet, aber nicht aus dem Ges | OFFEN: Konkrete
+  personelle Mindestanforderungen (WTG-PersV) und bauliche Anforderungen (WTG-BauV) für anbieterverantwortete
+  Pflege-WG / Intensivpflege-WG im '

@@ -1,0 +1,78 @@
+id: wtg-wg-anbieterverantwortet-bb
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Brandenburg)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Brandenburgisches Pflege- und Betreuungswohngesetz (BbgPBWoG) – Gesetz über das Wohnen mit Pflege
+    und Betreuung des Landes Brandenburg
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://bravors.brandenburg.de/gesetze/bbgpbwog
+  abgerufen: '2026-06-06'
+  fassung: 'Gesetz vom 08.07.2009 (in Kraft 01.01.2010), zuletzt geändert durch Artikel 21 des Gesetzes
+    vom 05.03.2024 (GVBl. I/24, '
+  fundstelle_in_quelle: § 1 (Zweck), § 2 (Begriffsbestimmungen, Abs. 2 selbstverantwortlich geführte Wohnformen
+    ausgenommen), § 4 (Einrichtungen u. gleichgestellte Wohnformen), § 5 (Wohnformen mit eingeschränkter
+    Selbstveran
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - BB
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Brandenburg: teilweise — abhängig von der Strukturverantwortung. ERFASST sind anbieterverantwortete
+    WGs: kleine als WG gestaltete Pflegeeinrichtungen, bei denen Wohnraumvermietung und Pflege "aus einer
+    Hand" erbracht oder untrennbar verknüpft sind (hohe strukturelle Abhängigkeit, einrichtungsähnlich
+    → § 4 Einrichtungen/gleichgestellte Wohnformen), sowie Intensivpflege-/Beatmungs-WGs (außerklinische
+    Intensivpflege, oft 1:1-Versorgung). Hier greift volle bzw. eingeschränkte Aufsicht (§ 5 Wohnformen
+    mit eingeschränkter Selbstverantwortung als Mischform). NICHT erfasst: selbstverantwortlich/selbstorganisiert
+    geführte WGs (§ 2 Abs. 2), in denen die Nutzer sich selbst organisieren und den Pflegedienst frei
+    und eigenständig beauftragen (geringe strukturelle Abhängigkeit) — diese werden von der Aufsicht (LASV)
+    nicht geprüft, nur beraten und bei Beschwerden überprüft. Schwelle: nicht primär Bewohnerzahl, sondern
+    Grad der Anbieter-/Strukturverantwortung ("aus einer Hand", untrennbare Kopplung Wohnen+Pflege). Pflichten:
+    Anzeigepflicht: Betrieb einer Einrichtung/gleichgestellten Wohnform ist der Aufsichtsbehörde anzuzeigen
+    (§ 7 BbgPBWoG), grundsätzlich rd. 3 Monate vor Aufnahme des Betriebs | Überwachung/Heimaufsichts-Prüfung
+    durch die Aufsichtsbehörde (LASV – Landesamt für Soziales und Versorgung): regelmäßige (i.d.R. jährliche)
+    Prüfungen für pflegebezogene Wohnformen (§ 19), mit '
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'Paragraphen-Fehletikettierung: Der Record nennt mehrfach ''§ 2 (Begriffsbestimmungen)''. Laut amtlichem/sekundärem
+    Inhaltsverzeichnis (lexaris, bravors) ist § 2 = ''Ausschluss vom Anwendungsbereich'' und '
+  - Die Ausnahme selbstorganisierter WGs ist nicht an '§ 2 Abs. 2' verifizierbar; sie ergibt sich aus
+    § 2 (Ausschluss vom Anwendungsbereich) i.V.m. §§ 5/11 (eingeschränkte Selbstverantwortung / Verantwort
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Brandenburg
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Das BbgPBWoG erfasst nur gemeinschaftliche,
+  "unterstützende Wohnformen" mit räumlicher Nähe und Strukturverantwortung des Anbieters, bei denen Wohnen
+  und Pflege/Betreuung vertraglich oder faktisch verknüpft sind (§ 1 Zweck, § 2 Begriffsbestimmungen,
+  § 4 Einrichtungen u. gleichgestellte Wohnfor | OFFEN: Genaue Bewohner-/Schwellenwerte für die Einordnung
+  als ''Einrichtung'' vs. ''gleichgestellte Wohnform'' vs. ''Wohnform mit eingeschränkter Selbstverantwort
+  | OFFEN: Genauer Wortlaut und Frist der Anzeigepflicht (§ 7) und exakte Prüfintervalle (§ 19) wurden
+  aus Sekundärquelle/WebFetch übernommen — direkte Verifikat'

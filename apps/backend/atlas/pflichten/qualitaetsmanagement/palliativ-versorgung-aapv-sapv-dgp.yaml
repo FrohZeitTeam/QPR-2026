@@ -11,15 +11,19 @@ tags:
 - palliative-care-weiterbildung
 - sterbebegleitung
 quelle:
-  gesetz: Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; G-BA SAPV-Richtlinie;
-    GKV-Empfehlungen nach § 132d Abs. 2 SGB V; DGP-Curriculum Palliative Care für Pflegende (160h)
+  gesetz: Sozialgesetzbuch V (SGB V) — Spezialisierte ambulante Palliativversorgung; einheitlicher Rahmenvertrag
+    nach § 132d Abs. 1 Satz 1 SGB V (SAPV-Erwachsene, i.K. 01.01.2023; sächliche/personelle Anforderungen
+    nach § 132d Abs. 1 Satz 3 SGB V); G-BA SAPV-Richtlinie; DGP-Curriculum Palliative Care für Pflegende
+    (160h)
   paragraph: § 37b SGB V, § 132d SGB V
   link: https://www.gesetze-im-internet.de/sgb_5/__132d.html
-  abgerufen: '2026-06-03'
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 132d Abs. 2 SGB V (GKV-Empfehlungen zu sächlichen/personellen Anforderungen);
     G-BA SAPV-RL § 5 (Personelle Anforderungen)
-  fassung: SGB V § 132d aktuelle Fassung (HPG-Struktur seit 2015, Frist 30.09.2019 für Rahmenvertrag);
-    Rahmenvertrag SAPV-Erwachsen
+  fassung: SGB V § 132d aktuelle Fassung (HPG-Struktur seit 2015, Rahmenvertrag erstmals bis 30.09.2019
+    nach Abs. 1 Satz 1, sächliche/personelle Anforderungen nach Abs. 1 Satz 3); maßgeblicher Rahmenvertrag
+    SAPV-Erwachsene i.K. 01.01.2023 (§ 7 Abs. 4 Qualifikation Pflegefachpersonen, § 7 Abs. 3 Qualifikation
+    Ärztinnen/Ärzte; § 24 Abs. 1 Inkrafttreten)
 geltungsbereich:
   rechtsform:
   - alle
@@ -37,12 +41,21 @@ pflicht:
     (1) AAPV (Allgemeine Ambulante Palliativversorgung) als Regelleistung im Rahmen SGB V/XI — hier empfiehlt
     die DGP nachdrücklich, dass mindestens eine Pflegefachkraft pro Team die anerkannte Palliative-Care-Weiterbildung
     (160 Stunden, Basiscurriculum nach DGP/DHPV) absolviert hat; das ist haftungs- und MD-prüfungsrelevant
-    (Schmerzmanagement, Sterbebegleitung). (2) SAPV (Spezialisierte Ambulante Palliativversorgung) nach
-    §§ 37b, 132d SGB V darf nur erbracht werden, wenn ein separater Versorgungsvertrag mit den Krankenkassen
-    besteht UND ein multiprofessionelles Palliative-Care-Team (PCT) mit qualifizierten Pflegefachkräften
-    (Palliative-Care-Weiterbildung 160h) sowie Palliativmedizinern, 24/7-Rufbereitschaft und Kooperationspartnern
-    (Hospiz, Apotheke, Seelsorge) vorgehalten wird. Dokumentationspflichten: schriftliches Palliativ-Versorgungskonzept,
-    Qualifikationsnachweise der Mitarbeitenden, Kooperationsverträge.'
+    (Schmerzmanagement, Sterbebegleitung), aber NICHT gesetzlich/vertraglich verbindlich kodifiziert.
+    (2) SAPV (Spezialisierte Ambulante Palliativversorgung) nach §§ 37b, 132d SGB V darf nur erbracht
+    werden, wenn ein separater Versorgungsvertrag mit den Krankenkassen besteht UND ein multiprofessionelles
+    Palliative-Care-Team (PCT) vorgehalten wird. Die verbindlichen Qualifikationsanforderungen ergeben
+    sich nicht aus § 132d Abs. 2 SGB V (das ist das Schiedsverfahren) und nicht aus der G-BA SAPV-RL §
+    5 (das regelt nur "Inhalt und Umfang"), sondern aus dem einheitlichen Rahmenvertrag nach § 132d Abs.
+    1 Satz 1 SGB V (sächliche/personelle Anforderungen nach Abs. 1 Satz 3; SAPV-Erwachsene, i.K. 01.01.2023).
+    Dessen § 7 (Personelle Anforderungen), Abs. 4, verlangt für qualifizierte Pflegefachpersonen den Abschluss
+    einer Palliative-Care-Fort-/Weiterbildung im Umfang von mindestens 160 Zeitstunden (oder vergleichbares
+    Studium) sowie Erfahrung aus der ambulanten palliativen Pflege von mindestens 75 versorgten Palliativpatient:innen;
+    hinzu kommen qualifizierte Palliativmediziner (§ 7 Abs. 3: anerkannte Zusatzweiterbildung Palliativmedizin
+    + 75 versorgte Palliativpatient:innen), 24/7-Rufbereitschaft (§ 7 Abs. 2) und Kooperationspartner
+    (Hospiz, Apotheke, Seelsorge). § 3 des Rahmenvertrags ("Organisation der SAPV") regelt demgegenüber
+    Teamzusammensetzung/VZÄ, nicht die Personalqualifikation. Dokumentationspflichten: schriftliches Palliativ-Versorgungskonzept
+    (§ 5), Qualifikationsnachweise der Mitarbeitenden, Kooperationsverträge.'
   verantwortlich:
   - inhaber
   - pdl
@@ -60,8 +73,9 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: 'Keine direkte OWiG-Bewehrung. Folgen primär vertragsrechtlich: bei SAPV-Vertragsverletzung
-    Kündigung des Versorgungsvertrags durch Krankenkassen (§ 132d SGB V); bei AAPV haftungsrechtliche
-    Folgen und MD-Abwertung im QPR'
+    Maßnahmen bei Vertragsverstößen (§ 20 Rahmenvertrag) bzw. Kündigung des Versorgungsvertrags (§ 21
+    Rahmenvertrag, § 132d Abs. 1 Satz 6 SGB V); § 132d SGB V selbst enthält keinen Kündigungstatbestand;
+    bei AAPV haftungsrechtliche Folgen und MD-Abwertung im QPR'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -90,24 +104,39 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: fundstelle_in_quelle: ''§ 132d Abs.
-  2 SGB V (GKV-Empfehlungen)'' → KORREKT: § 132d Abs. 1 Satz 3 SGB V (Rahmenvertrag legt sächliche/personelle
-  Anforder FIX: fundstelle_in_quelle: ''G-BA SAPV-RL § 5 (Personelle Anforderungen)'' → KORREKT: SAPV-RL
-  § 5 = ''Inhalt und Umfang'' (keine Personalqualifikation); G-BA-R FIX: 160h-SAPV-Qualifikation korrekt
-  verorten auf Rahmenvertrag § 132d Abs. 1 Satz 1 SGB V, dort § 3 Abs. 4 (160 Zeitstunden Palliative Care
-  + 75 Palliativ OFFEN: MD-QPR Teil 1a/1b: exakte qb-/Qualitätsaspekt-Codes für Schmerzmanagement und
-  Sterben/Palliation aus dem amtlichen QPR-a OFFEN: Rahmenvertrag SAPV-Erwachsene: ob die hier zitierte
-  Fassung (i.K. 01.01.2023) zum Stichtag 2026-06-03 noch die aktuell g || Recherche ohne Live-Web-Tools
-  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Kernpunkt: AAPV vs. SAPV
-  strikt trennen. AAPV = Regelleistung jedes ambulanten Pflegedienstes ohne kodifizierte Qualifikationspflicht,
-  DGP empfiehlt Palliative-Care-Weiterbildung 160h. SAPV = nur mit separatem Versorgungsvertrag nach §
-  132d SGB V; verbindliche Qualifikationsanforderungen aus GKV-Empfehlungen § 132d Abs. 2 und G-BA SAPV-RL
-  § 5. MD-QPR-Aspekte: Schmerzmanagement und Sterbebegleitung sind in Prüfteil 1a/1b relevant — exakte
-  qb-Codes (Schmerz/Palliation) bei nächster Iteration aus MD-QPR-Katalog ergänzen. Offene Verifikationen:
-  G-BA SAPV-RL Wortlaut § 5, GKV-Empfehlung Stand, DGP-S3-Leitlinie aktuelle Version (AWMF 128/001OL).
-  Verbände-Achse: DGP (Fachgesellschaft) und DHPV (Dachverband Hospiz) sind keine Gesetzgeber, ihre Curricula
-  werden aber vertraglich von Kassen referenziert. Sanktion bewusst leer gehalten — keine OWiG-Bewehrung
-  gefunden; Folge ist Vertragskündigung durch Kassen bei SAPV-Verletzung.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (ueberarbeitung): fundstelle/gesetz: ''GKV-Empfehlungen nach §
+    132d Abs. 2 SGB V'' korrigiert auf ''Rahmenvertrag nach § 132d Abs. 1 Satz 1 SGB V'' — Abs. 2 ist
+    das Schiedsverfahren, sächliche/personelle Anforderungen stehen in Abs. 1 Satz 3 (live verifiziert
+    gesetze-im-internet.de + dejure.org); G-BA SAPV-RL § 5: ''Perso'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (ueberarbeitung): Falsche interne §-Verortung im Rahmenvertrag
+    SAPV-Erwachsene korrigiert: Qualifikation Pflegefachpersonen (160 Zeitstunden + 75 Palliativpatient:innen)
+    von ''§ 3 Abs. 4'' auf ''§ 7 Abs. 4'' (= Personelle Anforderungen) korrigiert; live verifiziert am
+    PDF-Volltext des Rahmenvertrags (dgpalliativmedizin.d'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->ueberarbeitung): Falsche interne §-Verortung im Rahmenvertrag
+  SAPV-Erwachsene korrigiert: Qualifikation Pflegefachpersonen (160 Zeitstunden + 75 Palliativpatient:innen)
+  von ''§ 3 Abs. 4'' auf ''§ 7 Abs. 4'' (= Personelle Anforderungen) korrigiert; live verifiziert am PDF-Volltext
+  des Rahmenvertrags (dgpalliativmedizin.de) — § 7 Überschrift ''Personelle Anforderungen'', Abs. 4 ''Die
+  nach § 3 tätigen qualifizierten Pflegefachpersonen verfügen über ... den Abschluss einer Palliative-Care-Fort-/Weiterbildungsmaßnahme
+  im Umfang von mindestens 160 Zeitstunden ... und Erfahrungen aus ... mindestens 75 versorgten Palliativpatientinnen''
+  | Qualifikation Palliativmediziner von ''§ 3 Abs. 3'' auf ''§ 7 Abs. 3'' korrigiert (= Zusatzweiterbildung
+  Palliativmedizin + 75 versorgte Palliativpatient:innen); live verifiziert: § 7 Abs. 3 ''Die nach § 3
+  tätigen qualifizierten Ärztinnen und Ärzte verfügen über eine anerkannte Zusatzweiterbildung Palliativmedizin
+  ... und Erfahrungen aus ... mindestens 75 versorgten Palliativpatientinnen'' | Klarstellung ergänzt:
+  § 3 Rahmenvertrag = ''Organisation der SAPV'' (Teamzusammensetzung/VZÄ), NICHT Personalqualifikation;
+  verifiziert am Inhaltsverzeichnis/Volltext (§ 3 ''Organisation der SAPV'', § 7 ''Personelle Anforderungen'')
+  || KORRIGIERT 2026-06-06 (->ueberarbeitung): fundstelle/gesetz: ''GKV-Empfehlungen nach § 132d Abs.
+  2 SGB V'' korrigiert auf ''Rahmenvertrag nach § 132d Abs. 1 Satz 1 SGB V'' — Abs. 2 ist das Schiedsverfahren,
+  sächliche/personelle Anforderungen stehen in Abs. 1 Satz 3 (live verifiziert gesetze-im-internet.de
+  + dejure.org) | G-BA SAPV-RL § 5: ''Personelle Anforderungen'' korrigiert auf ''Inhalt und Umfang der
+  spezialisierten ambulanten Palliativversorgung'' — § 5 enthält KEINE Personalqualifikation/keine 160h-Vorgabe
+  (live verifiziert g-ba.de / Haufe) | 160h-SAPV-Qualifikation korrekt verortet auf Rahmenvertrag SAPV-Erwachsene
+  § 3 Abs. 4 (mind. 160 Zeitstunden Palliative-Care-We'
 inferenz:
 - wenn:
     branche:
@@ -160,24 +189,25 @@ inferenz:
     - 'Vocabulary-Lücke: Feld org.palliativ_versorgung_aktiv (bool) ergänzen für präzisere Inferenz'
     review_in_monaten: 12
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: mit-auflagen
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'fundstelle_in_quelle: ''§ 132d Abs. 2 SGB V (GKV-Empfehlungen)'' → KORREKT: § 132d Abs. 1 Satz 3
-    SGB V (Rahmenvertrag legt sächliche/personelle Anforderungen fest); Abs. 2 ist Schiedsverfahren, eine
-    ''Em'
-  - 'fundstelle_in_quelle: ''G-BA SAPV-RL § 5 (Personelle Anforderungen)'' → KORREKT: SAPV-RL § 5 = ''Inhalt
-    und Umfang'' (keine Personalqualifikation); G-BA-RL enthält keine 160h-Vorgabe.'
-  - 160h-SAPV-Qualifikation korrekt verorten auf Rahmenvertrag § 132d Abs. 1 Satz 1 SGB V, dort § 3 Abs.
-    4 (160 Zeitstunden Palliative Care + 75 Palliativpatient:innen).
-  - 'sanktion.rechtsgrundlage: Verweis auf ''§ 132d SGB V'' für Vertragskündigung präzisieren — kein Kündigungstatbestand
-    in § 132d; Folge aus dem konkreten Versorgungs-/Rahmenvertrag. Grundaussage ''keine OW'
-  - 'quelle.gesetz-Feld: ''GKV-Empfehlungen nach § 132d Abs. 2'' → ''Rahmenvertrag nach § 132d Abs. 1
-    Satz 1 SGB V''.'
-  - abgerufen 2026-05-31 → 2026-06-03.
+  - 'md_qpr_aspekt.betrifft weiterhin leer: exakte amtliche qb-/Qualitätsaspekt-Codes für Schmerzmanagement
+    und Sterben/Palliation aus dem MD-QPR-Katalog (ambulant) noch zu ergänzen — kein verlässlicher Co'
+  - 'Aktualitätsprüfung: ob die zitierte Fassung des Rahmenvertrags SAPV-Erwachsene (i.K. 01.01.2023)
+    zum Stichtag 2026-06-06 noch die geltende Fassung ist (PDF dgpalliativmedizin.de trägt kein neueres
+    Änd'
+  - 'md_qpr_aspekt.betrifft bleibt leer (remaining offen, kein neuer Fehler): amtliche qb-/Qualitaetsaspekt-Codes
+    fuer Schmerzmanagement und Sterben/Palliation aus dem MD-QPR-Katalog noch nicht eingetragen'
+  - 'Praezisierungs-Hinweis (kein Fehler): § 7 Abs. 4 nennt im Bindungstext ''mind. 160 Zeitstunden'';
+    § 7 Abs. 5 differenziert 160 Unterrichtseinheiten (=120 Zeitstunden) + 40 Zeitstunden Praktikum. Korrekt'
+  - 'Rufbereitschaft: § 7 Abs. 2 regelt die personelle Rufbereitschaftspflicht (Korrektur korrekt); zusaetzlich
+    existiert die 24-Std-Rufbereitschaft des Teams in § 3 Abs. 9 — optional ergaenzbar, kein Fehl'
+  - 'Aktualitaet (remaining): Geltung der Rahmenvertrags-Fassung i.K. 01.01.2023 zum Stichtag 2026-06-06
+    nicht amtlich gegen-bestaetigt; DHPV/BAG-SAPV nennen 2023 als maßgebliche Fassung, kein neueres Inkr'

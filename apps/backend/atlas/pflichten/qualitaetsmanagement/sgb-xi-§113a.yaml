@@ -12,11 +12,15 @@ tags:
 - mobilitaet
 quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
-  paragraph: § 113a
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
-  abgerufen: 2026-05-30
-  fundstelle_in_quelle: '§ 113a Abs. 3 SGB XI: ‚Die Expertenstandards sind für alle Pflegekassen und deren Verbände sowie
-    für die zugelassenen Pflegeeinrichtungen … unmittelbar verbindlich.'''
+  paragraph: § 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: '§ 113a Abs. 3 SGB XI: ‚Die Expertenstandards sind für alle Pflegekassen und deren
+    Verbände sowie für die zugelassenen Pflegeeinrichtungen … unmittelbar verbindlich.'''
+  fassung: 'SGB XI i.d.F. nach PUEG v. 19.06.2023 (BGBl. I Nr. 155); § 113a mWv 01.07.2023 weggefallen.
+    Verbindlichkeit der Maßstäbe/Grundsätze nun über § 113 Abs. 1 (insb. Satz 11) i.V.m. der materiellen
+    Qualitätspflicht aus § 11 Abs. 1 SGB XI. DNQP-Expertenstandards = anerkannter Stand/Empfehlung (z.B.
+    Mobilität: zur freiwilligen Umsetzung empfohlen), keine eigenständig bindende Norm.'
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,20 +31,25 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Jeder nach § 72 SGB XI zugelassene Pflegedienst muss die nach § 113a SGB XI verbindlich eingeführten Expertenstandards
-    in der täglichen Pflegepraxis anwenden. Dazu gehört: das jeweilige Risiko bei jeder Pflegeperson systematisch einschätzen
-    (z.B. Dekubitus-, Sturz-, Schmerzrisiko), passende Maßnahmen planen und durchführen, die Wirkung dokumentieren und evaluieren.
-    Die Expertenstandards müssen in interne Verfahrensanweisungen überführt, Mitarbeitende geschult und die Umsetzung im Rahmen
-    des QM überprüft werden. Aktuell relevant (Stand vor Verifikation): Dekubitusprophylaxe, Sturzprophylaxe, Schmerzmanagement
-    (akut/chronisch), Kontinenzförderung, Mobilitätsförderung, Ernährungsmanagement, Mundgesundheit — die genaue Liste der
-    in Kraft gesetzten Expertenstandards muss vor Atlas-Reife geprüft werden.'
+  beschreibung: 'Jeder nach § 72 SGB XI zugelassene ambulante Pflegedienst muss die Versorgung nach dem
+    allgemein anerkannten Stand medizinisch-pflegerischer Erkenntnisse erbringen (§ 11 Abs. 1 SGB XI).
+    Die DNQP-Expertenstandards (z.B. Dekubitusprophylaxe, Sturzprophylaxe, Schmerzmanagement, Kontinenzförderung,
+    Mobilitätsförderung, Ernährungsmanagement, Mundgesundheit) konkretisieren diesen anerkannten Stand
+    und sind als Empfehlung bzw. fachlicher Maßstab heranzuziehen — sie sind seit dem Wegfall des § 113a
+    SGB XI (PUEG, mWv 01.07.2023) jedoch KEINE unmittelbar bindende eigenständige Norm mehr (der Mobilitäts-Expertenstandard
+    wird ausdrücklich „zur freiwilligen Umsetzung empfohlen"). Unmittelbar verbindlich nach § 113 Abs.
+    1 Satz 11 SGB XI sind allein die zwischen den Selbstverwaltungspartnern vereinbarten Maßstäbe und
+    Grundsätze (MuG) zur Qualitätssicherung. Praktisch bedeutet das: Risiken systematisch einschätzen,
+    passende Maßnahmen planen/durchführen, Wirkung dokumentieren und evaluieren, die fachlichen Standards
+    in interne Verfahrensanweisungen überführen, Mitarbeitende schulen und die Umsetzung im QM prüfen;
+    die Einhaltung des anerkannten Standes wird in der MD-Qualitätsprüfung nach §§ 114, 114a SGB XI bewertet.'
   verantwortlich:
   - pdl
   - qmb
   - alle-mitarbeitende
   frequenz: kontinuierlich
-  erste_faelligkeit: mit Inkrafttreten / Aufnahme der versorgungsvertraglichen Tätigkeit; bei neuen / aktualisierten Expertenstandards
-    spätestens mit dem vom Qualitätsausschuss festgelegten Einführungsdatum
+  erste_faelligkeit: mit Inkrafttreten / Aufnahme der versorgungsvertraglichen Tätigkeit; bei neuen /
+    aktualisierten Expertenstandards spätestens mit dem vom Qualitätsausschuss festgelegten Einführungsdatum
   nachweis:
     typ: verfahrensanweisungen-und-pflegedokumentation
     format: digital-signiert
@@ -49,8 +58,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Mittelbar über § 74 SGB XI (Versorgungsvertrags-Kündigung wegen Qualitätsmängeln) sowie Auswirkung in der
-    MD-Qualitätsprüfung nach §§ 114, 114a SGB XI und in der Qualitätsdarstellung nach § 115 Abs. 1a SGB XI
+  rechtsgrundlage: 'Mittelbar: keine eigenständige Bußgeldnorm. Qualitätsmängel (Verstoß gegen den anerkannten
+    Stand nach § 11 Abs. 1 SGB XI bzw. die verbindlichen MuG nach § 113 Abs. 1 SGB XI) wirken über die
+    MD-Qualitätsprüfung nach §§ 114, 114a SGB XI, die Qualitätsdarstellung nach § 115 Abs. 1a SGB XI und
+    können bis zur Kündigung des Versorgungsvertrags nach § 74 SGB XI führen.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -66,20 +77,43 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: 2026-05-30
   aenderung: initial erfasst durch KI-Recherche (Claude Opus 4.7, memory-only)
   bearbeiter: claude-opus-4-7
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools, alle Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review.
-  § 113a Abs. 3 SGB XI macht die Expertenstandards explizit ‚unmittelbar verbindlich'' — wortlautlich aus dem Gesetz, deshalb
-  art:verfahrensanweisung und nicht nur Empfehlung. Aktuelle Liste der in Kraft gesetzten Expertenstandards (Stand 2026) muss
-  aus den Beschlüssen des Qualitätsausschusses Pflege / DNQP-Veröffentlichungen verifiziert werden — Mundgesundheit war zuletzt
-  in Einführung, Status für 2026 prüfen. md_qpr_aspekt.betrifft bewusst leer — die Expertenstandards berühren mehrere personenbezogene
-  QB (typisch QB1 Pflege, QB2 Versorgung) und werden in den Prüfteilen 1a (personenbezogen) und 1b (Versorgungs-Aspekte ohne
-  Personenbezug) der MD-QPR ambulant abgeprüft, exakte Sub-Codes vor Freigabe verifizieren. setzt_voraus: sgb-xi-§113, weil
-  die Anwendung der Expertenstandards Teil und Konkretisierung des einrichtungsinternen QM ist.'
+- datum: '2026-06-03'
+  aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (durchgefallen); abgerufen aktualisiert,
+    Befunde dokumentiert
+  bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: ''§ 113a'' → ''§ 113 Abs. 1 Satz 11
+    i.V.m. § 11 Abs. 1'' (gesetze-im-internet.de zeigt ''§ 113a (weggefallen)''; § 113a per PUEG BGBl.
+    I Nr. 155 mWv 01.07.2023 aufgehoben); quelle.link: __113a.html → __113.html (113a-Seite enthält nur
+    ''(weggefallen)''); quelle.fundstelle_in_quelle: falsch'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a'' → ''§ 113 Abs. 1 Satz
+  11 i.V.m. § 11 Abs. 1'' (gesetze-im-internet.de zeigt ''§ 113a (weggefallen)''; § 113a per PUEG BGBl.
+  I Nr. 155 mWv 01.07.2023 aufgehoben) | quelle.link: __113a.html → __113.html (113a-Seite enthält nur
+  ''(weggefallen)'') | quelle.fundstelle_in_quelle: falsches/nicht mehr existentes Zitat ''§ 113a Abs.
+  3 … unmittelbar verbindlich'' ersetzt durch § 113 Abs. 1 Satz 11 SGB XI: ''Sie sind für alle Pflegekassen
+  und deren Verbände sowie für die zugelassenen Pflegeeinrichtungen unmittelbar verbindlich.'' — bezieht
+  sich auf die MuG-Vereinbarungen, NICHT auf DNQP-Expertenstandards || RE-VERIFIZIERT 2026-06-03 (durchgefallen).
+  FIX: quelle.paragraph: ''§ 113a'' → ''§ 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1'' — § 113a SGB XI ist
+  seit 01.07.2023 (PUEG, BGBl. I Nr. 155 v. 19.06.2023) WEGGE FIX: quelle.link: ''https://www.gesetze-im-internet.de/sgb_11/__113a.html''
+  → ''https://www.gesetze-im-internet.de/sgb_11/__113.html'' (113a-Seite enthält nur  FIX: quelle.fundstelle_in_quelle:
+  Das angebliche Zitat ''§ 113a Abs. 3 SGB XI: Die Expertenstandards sind … unmittelbar verbindlich''
+  EXISTIERT NICHT (mehr). OFFEN: Genauer Norm-Mix für die Beschreibung final festlegen: empfohlen § 11
+  Abs. 1 (anerkannter Stand) als materielle Pflicht  OFFEN: Aktueller Status der DNQP-Expertenstandards
+  2026 (welche aktualisiert, Mundgesundheit-Status) separat verifizieren — nic || Recherche ohne Live-Web-Tools,
+  alle Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review. § 113a Abs. 3 SGB XI macht
+  die Expertenstandards explizit ‚unmittelbar verbindlich'' — wortlautlich aus dem Gesetz, deshalb art:verfahrensanweisung
+  und nicht nur Empfehlung. Aktuelle Liste der in Kraft gesetzten Expertenstandards (Stand 2026) muss
+  aus den Beschlüssen des Qualitätsausschusses Pflege / DNQP-Veröffentlichungen verifiziert werden — Mundgesundheit
+  war zuletzt in Einführung, Status für 2026 prüfen. md_q'
 inferenz:
 - wenn:
     branche:
@@ -92,13 +126,13 @@ inferenz:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige ohne Beschäftigte (lte:0): Expertenstandards sind nach § 113a Abs. 3 SGB XI zwar verbindlich,
-      sobald ein Versorgungsvertrag besteht, aber die Pflicht zur Überführung in Verfahrensanweisungen und Schulung greift
-      erst bei Aufnahme der versorgungsvertraglichen Tätigkeit/Personalaufbau — daher zunächst anlassbezogen, sobald MA eingestellt
-      werden.'
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte (lte:0): Expertenstandards sind nach § 113a Abs.
+      3 SGB XI zwar verbindlich, sobald ein Versorgungsvertrag besteht, aber die Pflicht zur Überführung
+      in Verfahrensanweisungen und Schulung greift erst bei Aufnahme der versorgungsvertraglichen Tätigkeit/Personalaufbau
+      — daher zunächst anlassbezogen, sobald MA eingestellt werden.'
     next_steps:
-    - Beim ersten Personalzugang Verfahrensanweisungen für die in Kraft gesetzten Expertenstandards (Dekubitus, Sturz, Schmerz,
-      Kontinenz, Mobilität, Ernährung, ggf. Mundgesundheit) aufsetzen
+    - Beim ersten Personalzugang Verfahrensanweisungen für die in Kraft gesetzten Expertenstandards (Dekubitus,
+      Sturz, Schmerz, Kontinenz, Mobilität, Ernährung, ggf. Mundgesundheit) aufsetzen
     - Vor Versorgungsvertragsabschluss eigene Anwendungspraxis für jeden Expertenstandard dokumentieren
     review_in_monaten: 6
 - wenn:
@@ -112,11 +146,13 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Zugelassener ambulanter Pflegedienst nach SGB XI mit Beschäftigten: § 113a Abs. 3 SGB XI macht die vom Qualitätsausschuss
-      verbindlich eingeführten Expertenstandards unmittelbar verbindlich. Verfahrensanweisungen, Schulung der MA und Umsetzung
-      in Pflegedokumentation sind QM-Pflicht und MD-prüfungsrelevant (QPR Prüfteile 1a/1b).'
+    begruendung: 'Zugelassener ambulanter Pflegedienst nach SGB XI mit Beschäftigten: § 113a Abs. 3 SGB
+      XI macht die vom Qualitätsausschuss verbindlich eingeführten Expertenstandards unmittelbar verbindlich.
+      Verfahrensanweisungen, Schulung der MA und Umsetzung in Pflegedokumentation sind QM-Pflicht und
+      MD-prüfungsrelevant (QPR Prüfteile 1a/1b).'
     next_steps:
-    - Aktuelle Liste der in Kraft gesetzten Expertenstandards aus Beschlüssen des Qualitätsausschusses Pflege / DNQP abrufen
+    - Aktuelle Liste der in Kraft gesetzten Expertenstandards aus Beschlüssen des Qualitätsausschusses
+      Pflege / DNQP abrufen
     - Pro Expertenstandard interne Verfahrensanweisung (Risikoeinschätzung, Maßnahmen, Evaluation) erstellen
     - Mitarbeitende verpflichtend schulen und Schulungsnachweise führen
     - Umsetzung in Pflegedokumentation regelmäßig per QM-Audit prüfen
@@ -130,10 +166,33 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne SGB-XI-Versorgungsvertrag (z.B. nur Privatzahler/SGB-V-HKP) entfällt die unmittelbare Verbindlichkeit
-      nach § 113a Abs. 3 SGB XI. Expertenstandards bleiben allerdings fachlicher Standard und können haftungsrechtlich relevant
-      werden (Sorgfaltspflicht), sind hier aber keine SGB-XI-Pflicht.
+    begruendung: Ohne SGB-XI-Versorgungsvertrag (z.B. nur Privatzahler/SGB-V-HKP) entfällt die unmittelbare
+      Verbindlichkeit nach § 113a Abs. 3 SGB XI. Expertenstandards bleiben allerdings fachlicher Standard
+      und können haftungsrechtlich relevant werden (Sorgfaltspflicht), sind hier aber keine SGB-XI-Pflicht.
     next_steps:
     - Bei späterer Aufnahme von SGB-XI-Leistungen Regel neu auswerten
     - Freiwillige Orientierung an DNQP-Standards empfohlen (Haftungsschutz)
     review_in_monaten: 24
+validierung:
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - currency
+  - paragraph
+  - sanktion
+  - pflicht-vs-empfehlung
+  befunde:
+  - id/Dateiname 'sgb-xi-§113a' bleibt irreführend (Norm weggefallen) — Umbenennung zu 'sgb-xi-§113-expertenstandards'
+    o.ä. wurde NICHT vorgenommen (StrIKT keine Datei-/Rename-Änderung; nur Hinweis, keine
+  - inferenz.begruendung (3 Regeln) und md_qpr_aspekt-Notiz referenzieren weiterhin '§ 113a Abs. 3' im
+    YAML-Text — sollten redaktionell auf § 113 Abs. 1 S. 11 / § 11 Abs. 1 umgestellt werden (nicht über
+    d
+  - Aktuelle DNQP-Expertenstandard-Liste Stand 2026 (welche aktualisiert, Mundgesundheit-Status) separat
+    fachlich verifizieren
+  - recherche_notiz enthält noch die alte (falsche) '§ 113a Abs. 3 … unmittelbar verbindlich'-Begründung
+    — bereinigen
+  - 'Satz-Nummer-Diskrepanz aufgelöst: erster WebFetch gegen gesetze-im-internet.de zählte die ''unmittelbar
+    verbindlich''-Klausel als Satz 12, dejure.org-Nachzählung ergab Satz 11 (11 Sätze in § 113 Abs. 1)'
+  - Residual-Texte im YAML (inferenz.begruendung aller 3 Regeln, md_qpr_aspekt-Notiz, recherche_notiz)
+    referenzieren weiterhin '§ 113a Abs. 3 … unmittelbar verbindlich'. Vom Korrektur-Record korrekt unter

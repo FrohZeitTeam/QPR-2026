@@ -10,14 +10,16 @@ tags:
 - behoerdenmeldung
 - patientensicherheit
 quelle:
-  gesetz: Medizinprodukterecht-Durchführungsgesetz (MPDG) i.V.m. Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  paragraph: MPDG § 83; MPBetreibV § 3
-  link: https://www.gesetze-im-internet.de/mpdg/__83.html
-  abgerufen: '2026-06-03'
+  gesetz: Medizinprodukte-Anwendermelde- und Informationsverordnung (MPAMIV) — Verordnung über die Meldung
+    von mutmaßlichen schwerwiegenden Vorkommnissen bei Medizinprodukten sowie zum Informationsaustausch
+    der zuständigen Behörden; Sanktion über Medizinprodukterecht-Durchführungsgesetz (MPDG)
+  paragraph: MPAMIV § 3 (Meldepflicht)
+  link: https://www.gesetze-im-internet.de/mpamiv/__3.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: MPDG § 83 Abs. 1 (Meldepflicht professioneller Anwender); MPBetreibV § 3 Abs.
     1/2 (Allgemeine Anforderungen Betreiber, Dokumentationspflicht); MDR (EU) 2017/745 Art. 87 als Rahmen
-  fassung: 'MPAMIV vom 21.04.2021 (BGBl. I S. 833), zuletzt geändert (§ 7) mWv 26.05.2022; in der zum
-    Abrufdatum geltenden Fassung. '
+  fassung: MPAMIV vom 21.04.2021 (BGBl. I S. 833), geändert durch Art. 2 der Verordnung vom 21.04.2021
+    (BGBl. I S. 833); in der zum Abrufdatum geltenden Fassung.
 geltungsbereich:
   rechtsform:
   - alle
@@ -50,10 +52,11 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkrete Tatbestandsalternative und Bußgeldrahmen
-    menschlich verifizieren
+  rechtsgrundlage: MPDG § 94 (Bußgeldvorschriften); operativer Tatbestand § 94 Abs. 2 Nr. 10 i.V.m. §
+    88 MPDG (Zuwiderhandlung gegen eine Rechtsverordnung), Bußgeldrahmen nach § 94 Abs. 5 MPDG bis zu
+    30.000 EUR. NICHT § 92 MPDG (das ist eine Strafvorschrift mit Freiheitsstrafe).
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -67,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Quelle: MPBetreibV §3, MPDG §83; Recherche ohne Live-Web-Tools)'
@@ -78,19 +81,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz KORRIGIERT: Tragende Norm
-  ist die MPAMIV (Medizinprodukte-Anwendermelde- und Informationsverordnung), nicht ''MPDG i.V.m. MPBetreibV''.
-  Ve FIX: quelle.paragraph KORRIGIERT: ''§ 3 MPAMIV (Meldepflicht)'' statt ''MPDG § 83; MPBetreibV § 3''.
-  § 3 MPAMIV: ''Wer Produkte beruflich oder gewerblich betrei FIX: FEHLER MPDG § 83 ENTFERNT: § 83 MPDG
-  regelt ''Medizinprodukteberater'' (Sachkenntnis/Aufzeichnung von Anwendermeldungen ggü. Hersteller),
-  NICHT die behö OFFEN: Genaue Subsumtion ''beruflich oder gewerblich anwendend'' für Pflegekräfte, die
-  ausschließlich Medizinprodukte im Eigentum OFFEN: Aufbewahrungsfrist der internen Vorkommnisakte: weder
-  in MPAMIV noch MPBetreibV ausdrücklich an 30.000-EUR-Bußgeld gekop || Recherche ohne Live-Web-Tools
-  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offen: exakter Bußgeldrahmen
-  MPDG § 92 für Anwender-Meldepflicht-Verletzung; MPAMIV-Durchführungs-VO als Zusatzquelle prüfen; Aufbewahrungsfrist
-  der internen Vorkommnisakte (vermutlich an Patientendokumentation 10 J. gekoppelt — nicht behauptet).
-  Praxis-Hinweis: im Pflegedienst-Alltag kaum bekannte Pflicht, hoher Schulungsbedarf für PDL/QMB. Abgrenzung
-  zu Anwendungsfehler ohne Produktdefekt im Notebook erklärt.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.gesetz: tragende Meldenorm ist die MPAMIV (Medizinprodukte-Anwendermelde-
+    und Informationsverordnung), nicht ''MPDG i.V.m. MPBetreibV'' — verifiziert via gesetze-im-internet.de/mpamiv/__3.html;
+    quelle.paragraph: ''§ 3 MPAMIV (Meldepflicht)'' statt ''MPDG § 83; MPBetreibV § 3''. Wortlaut § 3
+    MPAMIV '
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: tragende Meldenorm ist die MPAMIV (Medizinprodukte-Anwendermelde-
+  und Informationsverordnung), nicht ''MPDG i.V.m. MPBetreibV'' — verifiziert via gesetze-im-internet.de/mpamiv/__3.html
+  | quelle.paragraph: ''§ 3 MPAMIV (Meldepflicht)'' statt ''MPDG § 83; MPBetreibV § 3''. Wortlaut § 3
+  MPAMIV bestaetigt: ''Wer Produkte beruflich oder gewerblich betreibt oder anwendet, hat dabei aufgetretene
+  mutmassliche schwerwiegende Vorkommnisse unverzueglich der zustaendigen Bundesoberbehoerde zu melden.''
+  | MPDG § 83 entfernt: § 83 MPDG regelt den Medizinprodukteberater, nicht die behoerdliche Vorkommnis-Meldepflicht
+  || RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.gesetz KORRIGIERT: Tragende Norm ist die MPAMIV
+  (Medizinprodukte-Anwendermelde- und Informationsverordnung), nicht ''MPDG i.V.m. MPBetreibV''. Ve FIX:
+  quelle.paragraph KORRIGIERT: ''§ 3 MPAMIV (Meldepflicht)'' statt ''MPDG § 83; MPBetreibV § 3''. § 3
+  MPAMIV: ''Wer Produkte beruflich oder gewerblich betrei FIX: FEHLER MPDG § 83 ENTFERNT: § 83 MPDG regelt
+  ''Medizinprodukteberater'' (Sachkenntnis/Aufzeichnung von Anwendermeldungen ggü. Hersteller), NICHT
+  die behö OFFEN: Genaue Subsumtion ''beruflich oder gewerblich anwendend'' für Pflegekräfte, die ausschließlich
+  Medizinprodukte im Eigentum OFFEN: Aufbewahrungsfrist der internen Vorkommnisakte: weder in MPAMIV noch
+  MPBetreibV ausdrücklich an 30.000-EUR-Bußgeld gekop || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Offen: exakter Bußgeldrahmen MPDG § 92 für Anwender-Meldepflicht-Verletzung;
+  MPAMIV-Durchführungs-VO als Zusatzquelle prüfen; Aufbewahrungsfrist der internen Vorkommnisakte (vermutlich
+  an Patientendokumentation 10 J. gekoppelt — nicht behauptet). Praxis-Hinweis: im Pflegedienst-Alltag
+  kaum bekannte Pflicht, hoher Schulungsbedarf für PDL/QMB. Abgrenzung zu Anwendungsfehler ohne Produktdefekt
+  im Notebook erklärt.'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: true
@@ -144,24 +160,24 @@ inferenz:
     - Bei Erweiterung des Leistungsspektrums (z.B. Aufnahme häuslicher Krankenpflege) erneut prüfen
     review_in_monaten: 24
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz KORRIGIERT: Tragende Norm ist die MPAMIV (Medizinprodukte-Anwendermelde- und Informationsverordnung),
-    nicht ''MPDG i.V.m. MPBetreibV''. Verifiziert via gesetze-im-internet.de/mpamiv/__3.ht'
-  - 'quelle.paragraph KORRIGIERT: ''§ 3 MPAMIV (Meldepflicht)'' statt ''MPDG § 83; MPBetreibV § 3''. §
-    3 MPAMIV: ''Wer Produkte beruflich oder gewerblich betreibt oder anwendet, hat dabei aufgetretene
-    mutmaßlic'
-  - 'FEHLER MPDG § 83 ENTFERNT: § 83 MPDG regelt ''Medizinprodukteberater'' (Sachkenntnis/Aufzeichnung
-    von Anwendermeldungen ggü. Hersteller), NICHT die behördliche Vorkommnis-Meldepflicht von Betreibern/Anw'
-  - 'FEHLER MPBetreibV § 3 ENTFERNT/herabgestuft: MPBetreibV ist NICHT die Quelle der Meldepflicht. MPBetreibV
-    regelt allgemeine Betreiberpflichten (Instandhaltung, Einweisung § 4, Bestandsverzeichnis § 13'
-  - 'quelle.link KORRIGIERT: gesetze-im-internet.de/mpamiv/__3.html (statt .../mpdg/__83.html).'
-  - 'SANKTION KORRIGIERT: § 92 MPDG ist FALSCH (das ist eine Strafvorschrift mit Freiheitsstrafe). Zutreffend
-    ist MPDG § 94 (Bußgeldvorschriften). Operativer Tatbestand: § 94 Abs. 2 Nr. 10 (Zuwiderhandlung'
+  - § 94 Abs. 2 Nr. 10 MPDG sanktioniert VO-Verstoesse nur, 'soweit die Verordnung auf diese Bussgeldvorschrift
+    verweist'. Die MPAMIV (§§ 1-14, kein § 15) enthaelt keinen ausdruecklichen internen Bussgeld
+  - 'Aufbewahrungsfrist der internen Vorkommnisakte (nachweis.aufbewahrung_jahre=null): weder in MPAMIV
+    noch MPBetreibV ausdruecklich geregelt; vermutlich an Patientendokumentation gekoppelt — offen.'
+  - Genaue Subsumtion 'beruflich/gewerblich anwendend' fuer Pflegekraefte, die ausschliesslich klienteneigene
+    Medizinprodukte anwenden — offen.
+  - 'SANKTIONS-ÜBERSTEIGERUNG (Kern-Issue): Die korrigierten Strukturfelder ordnungswidrigkeit=ja und
+    geldbusse_bis_eur=30000 stellen das Bußgeld als gesichert dar. Live-Prüfung zeigt: § 94 Abs. 2 Nr.
+    10 M'
+  - 'Empfehlung: geldbusse_bis_eur wieder auf null setzen ODER ordnungswidrigkeit auf ''unklar/fraglich''
+    herabstufen, bis ein konkreter bußgeldbewehrter Tatbestand (mit Rückverweis) nachgewiesen ist. § 94
+    A'

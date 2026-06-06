@@ -1,0 +1,86 @@
+id: wtg-wg-anbieterverantwortet-nw
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Nordrhein-Westfalen)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Wohn- und Teilhabegesetz (WTG NRW)
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://recht.nrw.de/lmi/owa/br_show_historie?p_id=21851
+  abgerufen: '2026-06-06'
+  fassung: Gesetz vom 02.10.2014 (GV. NRW. S. 625), in Kraft seit 16.10.2014; zuletzt geändert u.a. mit
+    Wirkung 01.01.2023 (Ausweit
+  fundstelle_in_quelle: § 1 (Zielsetzung), § 2 (Anwendungsbereich), § 9 (Anzeigepflicht), § 24 ff. (besonderer
+    Teil), §§ 26 ff. WTG zu anbieterverantworteten Wohngemeinschaften; WTG-Durchführungsverordnung (WTG
+    DVO) §§ 25 ff
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - NW
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Nordrhein-Westfalen: JA für anbieterverantwortete Wohngemeinschaften (§§ 24, 26 ff. WTG): volle
+    Geltung mit Regel- und Anlassprüfungen. Maximalgröße 12 Nutzer:innen (darüber Behandlung als Einrichtung
+    mit umfassendem Leistungsangebot). Abgrenzungskriterium ist die Anbieterverantwortung/Strukturverantwortung
+    (anbieterverantwortet = bestimmender Einfluss des Anbieters auf Aufnahme/Gemeinschaft, gekoppelte
+    Wohn-/Betreuungsverträge). SELBSTVERANTWORTETE WGs (rechtlich getrennte Wohn- und Pflegeleistungen,
+    kein bestimmender Anbietereinfluss) fallen weitgehend aus dem materiellen Anwendungsbereich, die WTG-Behörde
+    ist dort aber zu ANLASSBEZOGENEN Prüfungen befugt. Außerklinische Intensivpflege-Wohnformen werden
+    je nach konkreter Ausgestaltung als anbieterverantwortete WG bzw. Einrichtung eingeordnet. Pflichten:
+    Anzeigepflicht nach § 9 WTG fuer ALLE ambulanten Dienste (Erfassung in Datenbank PfAD.wtg) — Melde-/Dokumentationspflicht
+    | Anbieterverantwortete WG: mindestens eine Regelpruefung pro Jahr durch die zustaendige WTG-Behoerde,
+    zusaetzlich anlassbezogene Pruefungen | Anbieterverantwortete WG: Maximalgroesse 12 Nutzer:innen;
+    darueber Einstufung als Einrichtung mit umfassendem Leistungsangebot (volles Einrichtungsrecht) |
+    Bauliche Mindestanforderungen (WTG DVO §§ 25 ff.): u.a. Einzelzimmer-Standard, Integration in den
+    Sozialraum | Personelle Mindestanforderungen / benannte '
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'FALSCHE PARAGRAPHEN-ZUORDNUNG: Der Record schreibt im Fliesstext ''Paragraph 2 WTG: Die Regelungen
+    des Kapitels 2 des Allgemeinen Teils gelten fuer ambulante Dienste NUR, soweit sie ihre Leistungen
+    in '
+  - fundstelle-Feld nennt 'Paragraph 2 (Zielsetzung), Paragraph 9 (Anzeigepflicht)' — Paragraph 2 ist
+    'Geltungsbereich' (nicht 'Zielsetzung'; Zielsetzung ist Paragraph 1). Paragraph 9 ('Anzeigepflichten')
+  - 'INHALTLICH KORREKT BESTAETIGT trotz Zitatfehler: Anzeigepflicht ''fuer ALLE ambulanten Dienste''
+    ist woertlich durch Paragraph 34 WTG belegt (''die Anzeigepflicht nach Paragraph 9 gilt fuer alle
+    ambulant'
+  - 'Anbieterverantwortete WG: Record nennt ''Paragraph 24, Paragraph 26 ff.'' — bestaetigt. Paragraph
+    24 definiert/grenzt ab (selbstverantwortet vs. anbieterverantwortet), Paragraph 26 ''Grundsaetzliche
+    Anfo'
+  - 'Open question zu ausserklinischen Intensivpflege-Wohnformen ist berechtigt und aktuell brisant: Die
+    in Vorbereitung befindliche WTG-Novelle (Kabinettsbeschluss, Stand 2025) will ''Intensiv-Wohngemeinsc'
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Nordrhein-Westfalen
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): Teilweise / im Grundsatz NEIN für die Aufsichts-/Strukturpflichten.
+  § 2 WTG: Die Regelungen des Kapitels 2 des Allgemeinen Teils gelten für ambulante Dienste NUR, soweit
+  sie ihre Leistungen in Angeboten nach § 24 Abs. 1 (Wohngemeinschaften/Wohnformen) erbringen. Der reguläre
+  ambulante Pflegedienst i | OFFEN: Paragraphengenaue, amtliche Verifikation der aktuell gueltigen Fassung
+  (geplante Novelle 2024/2025) am Volltext recht.nrw.de wurde nicht vollstaendig  | OFFEN: Genaue Schwellenwerte/Kriterien
+  der WTG DVO fuer bauliche und personelle Mindestanforderungen anbieterverantworteter WGs nicht im Detail
+  aus dem Veror'

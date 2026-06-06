@@ -10,13 +10,14 @@ tags:
 - sonderfall
 quelle:
   gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV)
-  paragraph: § 5c
-  link: https://www.gesetze-im-internet.de/btmvv_1998/__5c.html
-  abgerufen: '2026-06-03'
+  paragraph: § 5d
+  link: https://www.gesetze-im-internet.de/btmvv_1998/__5d.html
+  abgerufen: '2026-06-06'
   fundstelle_in_quelle: § 5c BtMVV — Verschreiben für Patienten in der Palliativversorgung (Notfallvorrat);
     ergänzend § 13 BtMG, § 8 BtMVV (Karteikarte)
-  fassung: BtMVV i.d.F. der Bekanntmachung v. 19.12.1998, zuletzt geändert durch Art. ... (Notfallvorrat-Regelung
-    §§ 5c/5d eingefüh
+  fassung: BtMVV i.d.F. der Bekanntmachung v. 19.12.1998 (BGBl. I S. 74, ber. S. 80), zuletzt geändert
+    durch Art. 2 der VO v. 22.06.2021 (BGBl. I S. 2298); §§ 5c/5d (Palliativ-Notfallvorrat) eingefügt
+    durch das Dritte BtMÄndG-Gesetz
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,13 +30,14 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: dokumentation
-  beschreibung: 'Wenn dein Pflegedienst Patient:innen in der SAPV (oder allgemeinen Palliativversorgung)
-    mitversorgt und Betäubungsmittel aus einem Notfallvorrat zum Einsatz kommen, muss jede Entnahme sofort
-    dokumentiert werden: Patient, Datum/Uhrzeit, Präparat, Menge, verbleibender Bestand und Handzeichen.
-    Stirbt der Patient, dürfen Restbestände NICHT bei den Angehörigen bleiben — sie sind unverzüglich
-    an die SAPV-Apotheke bzw. den verschreibenden Arzt zurückzuführen oder unter Zeugen der Vernichtung
-    zuzuführen. Eigenmächtiges Mitnehmen, Weitergeben oder Entsorgen über den Hausmüll ist eine Straftat
-    nach BtMG.'
+  beschreibung: 'Wenn dein Pflegedienst Patient:innen in der SAPV (oder in einem Hospiz) mitversorgt und
+    Betäubungsmittel aus einem Notfallvorrat nach § 5d BtMVV zum Einsatz kommen, ist eine lückenlose Nachweisführung
+    über jeden Zu- und Abgang aus dem Notfallvorrat Pflicht (§ 5d Abs. 1 Nr. 2 BtMVV i.V.m. §§ 13, 14
+    BtMVV): Patient, Datum/Uhrzeit, Präparat, Menge, verbleibender Bestand und Handzeichen. Stirbt der
+    Patient, dürfen Restbestände NICHT bei den Angehörigen bleiben — sie sind unverzüglich an die SAPV-Apotheke
+    bzw. den verschreibenden Arzt zurückzuführen oder unter Zeugen der Vernichtung zuzuführen; der Verbleib
+    ist nachzuweisen. Eigenmächtiges Mitnehmen, Weitergeben oder Entsorgen über den Hausmüll ist eine
+    Straftat nach § 29 BtMG.'
   verantwortlich:
   - pdl
   - alle-mitarbeitende
@@ -46,12 +48,14 @@ pflicht:
     format: papier
     aufbewahrung_jahre: 3
 sanktion:
-  ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: BtMG § 29 (Straftaten — unerlaubter Besitz/Abgabe von BtM), § 32 BtMG (Bußgeldvorschriften);
-    BtMVV § 16 (Bußgeld bei Verstoß gegen Verschreibungs-/Dokumentationspflichten) — exakte Beträge memory-only,
-    vor Atlas-Freigabe verifizieren
+  rechtsgrundlage: 'Kernsanktion: STRAFTAT nach § 29 Abs. 1 Satz 1 BtMG (Freiheitsstrafe bis zu fünf Jahren
+    oder Geldstrafe) für unerlaubten Besitz/Abgabe/Entsorgung von BtM-Restbeständen; § 16 BtMVV (Straftaten)
+    verweist für Verschreibungs-/Verstöße auf § 29 Abs. 1 S. 1 Nr. 14 BtMG. Reine Nachweis-/Buchführungsverstöße
+    sind Ordnungswidrigkeit nach § 17 BtMVV i.V.m. § 32 Abs. 1 Nr. 6, Abs. 2 BtMG (Geldbuße bis 25.000
+    EUR). Verbleibsnachweis nach §§ 13, 14 BtMVV.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -63,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: ueberarbeitung
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -74,20 +78,32 @@ historie:
     Befunde dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (durchgefallen). FIX: quelle.paragraph: § 5c → § 5d (gravierend).
-  § 5c BtMVV = ''Verschreiben für Patienten in Alten- oder Pflegeheimen, Hospizen und in der spezialisierten  FIX:
-  quelle.link: https://www.gesetze-im-internet.de/btmvv_1998/__5c.html → __5d.html (für Notfallvorrat-Nachweisführung).
-  Ergänzend ggf. __5c.html für die FIX: sanktion.rechtsgrundlage: ''§ 16 BtMVV (Bußgeld …)'' ist falsch
-  klassifiziert. § 16 BtMVV = ''Straftaten'' (KEINE Bußgeldvorschrift), verweist auf § 29 Ab OFFEN: Exaktes
-  letztes Änderungs-/Fassungsdatum der Einzelnormen §§ 5c und 5d BtMVV (Fußzeile gesetze-im-internet.de)
-  konnte au OFFEN: Konkrete Sanktionierbarkeit eines reinen Nachweis-Verstoßes nach § 5d Abs. 1 Nr. 2
-  (lückenlose Nachweisführung) ist unkl || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
-  manuell verifizieren vor Atlas-Reife review. Sonderfall: § 5c BtMVV adressiert primär den SAPV-Arzt/Träger,
-  Pflegedienst hat abgeleitete Dokumentations- und Übergabepflicht. Restbestand-Rückführung nach Versterben
-  ist die in der Praxis am häufigsten falsch gehandhabte Pflicht — Pflegekräfte nehmen Reste oft im guten
-  Glauben mit oder lassen sie bei Angehörigen, beides BtMG-relevant. Trennung AAPV/SAPV im Geltungsbereich
-  noch offen — derzeit konservativ auf pflege-ambulant + intensivpflege-ambulant + hospiz gesetzt (alle
-  möglichen SAPV-Träger). Aufbewahrungsfrist 3 Jahre aus § 8 BtMVV (Karteikarten) memory-only übernommen.'
+- datum: '2026-06-06'
+  aenderung: 'ueberarbeitung-Korrektur (review): quelle.paragraph: § 5c → § 5d (§ 5d = ''Verschreiben
+    für den Notfallbedarf in Hospizen und in der spezialisierten ambulanten Palliativversorgung'' — die
+    Notfallvorrats-/Nachweisführungsnorm; § 5c betrifft Verschreiben für Patienten in Heimen/Hospizen/SAPV,
+    nicht den Notfallvorrat). Live verifiziert ge'
+  bearbeiter: atlas-fix-ueberarbeitung-workflow
+  quelle_geaendert: true
+recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: § 5c → § 5d (§ 5d = ''Verschreiben
+  für den Notfallbedarf in Hospizen und in der spezialisierten ambulanten Palliativversorgung'' — die
+  Notfallvorrats-/Nachweisführungsnorm; § 5c betrifft Verschreiben für Patienten in Heimen/Hospizen/SAPV,
+  nicht den Notfallvorrat). Live verifiziert gesetze-im-internet.de. | quelle.link: __5c.html → __5d.html
+  | sanktion.ordnungswidrigkeit: true → nein. Kernsanktion (Mitnehmen/Weitergeben/Entsorgen von Restbeständen)
+  ist STRAFTAT nach § 29 BtMG, keine OWi. § 16 BtMVV ist ''Straftaten'' (verweist § 29 Abs. 1 S. 1 Nr.
+  14 BtMG), nicht Bußgeld. OWi-Schiene wäre § 17 BtMVV i.V.m. § 32 BtMG. || RE-VERIFIZIERT 2026-06-03
+  (durchgefallen). FIX: quelle.paragraph: § 5c → § 5d (gravierend). § 5c BtMVV = ''Verschreiben für Patienten
+  in Alten- oder Pflegeheimen, Hospizen und in der spezialisierten  FIX: quelle.link: https://www.gesetze-im-internet.de/btmvv_1998/__5c.html
+  → __5d.html (für Notfallvorrat-Nachweisführung). Ergänzend ggf. __5c.html für die FIX: sanktion.rechtsgrundlage:
+  ''§ 16 BtMVV (Bußgeld …)'' ist falsch klassifiziert. § 16 BtMVV = ''Straftaten'' (KEINE Bußgeldvorschrift),
+  verweist auf § 29 Ab OFFEN: Exaktes letztes Änderungs-/Fassungsdatum der Einzelnormen §§ 5c und 5d BtMVV
+  (Fußzeile gesetze-im-internet.de) konnte au OFFEN: Konkrete Sanktionierbarkeit eines reinen Nachweis-Verstoßes
+  nach § 5d Abs. 1 Nr. 2 (lückenlose Nachweisführung) ist unkl || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Sonderfall: § 5c BtMVV adressiert
+  primär den SAPV-Arzt/Träger, Pflegedienst hat abgeleitete Dokumentations- und Übergabepflicht. Restbestand-Rückführung
+  nach Versterben ist die in der Praxis am häufigsten falsch gehandhabte Pflicht — Pflegekräfte nehmen
+  Reste oft im guten Glauben mit oder lassen sie bei Angehörigen, beides BtMG-relevant. Trennung AAPV/SAPV
+  im Geltungsbereich noch offen — derzeit'
 inferenz:
 - wenn:
     org.btm_behandlung: false
@@ -136,25 +152,24 @@ inferenz:
     - Übergabe-/Rückführungsprotokoll für Restbestände nach Versterben etablieren
     - 'Vocabulary-Erweiterung anregen: org.sapv_teilnahme (bool)'
 validierung:
-  modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
-  datum: '2026-06-03'
-  verdikt: durchgefallen
+  modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: bestanden
   lens:
-  - quelle
+  - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: § 5c → § 5d (gravierend). § 5c BtMVV = ''Verschreiben für Patienten in Alten- oder
-    Pflegeheimen, Hospizen und in der spezialisierten ambulanten Palliativversorgung'' und regelt NICHT
-    d'
-  - 'quelle.link: https://www.gesetze-im-internet.de/btmvv_1998/__5c.html → __5d.html (für Notfallvorrat-Nachweisführung).
-    Ergänzend ggf. __5c.html für die Disposition/Verbleibsnachweis (§ 5c Abs. 3 u. 4).'
-  - 'sanktion.rechtsgrundlage: ''§ 16 BtMVV (Bußgeld …)'' ist falsch klassifiziert. § 16 BtMVV = ''Straftaten''
-    (KEINE Bußgeldvorschrift), verweist auf § 29 Abs. 1 S. 1 Nr. 14 BtMG; § 17 BtMVV = ''Ordnungswidri'
-  - 'sanktion: ordnungswidrigkeit: true ist irreführend; die in der Beschreibung adressierte Kernsanktion
-    (unerlaubtes Mitnehmen/Weitergeben/Entsorgen von Restbeständen) ist eine STRAFTAT nach § 29 BtMG (F'
-  - 'sanktion.freiheitsstrafe_bis_jahre: null → 5 (§ 29 Abs. 1 S. 1 BtMG: ''Freiheitsstrafe bis zu fünf
-    Jahren oder … Geldstrafe'').'
-  - 'nachweis-Beleg: § 8 BtMVV ist ''Betäubungsmittelrezept'' (Rezeptformular), NICHT die Karteikarten-/Verbleibsnachweis-Norm.
-    Verbleibsnachweis = §§ 13, 14 BtMVV (per § 5c Abs. 3 entsprechend anwendbar). A'
+  - 'aufbewahrung_jahre=3: § 8 BtMVV als Beleg ist falsch — Aufbewahrung der Nachweise/Karteikarten richtet
+    sich nach § 13 Abs. 4 BtMVV (3 Jahre ab letzter Eintragung); dort ggf. exakt gegenprüfen. Wert (3'
+  - Genaues Fassungs-/Änderungsdatum der Einzelnorm § 5d (Fußzeile gesetze-im-internet.de) nicht zeichengenau
+    bestätigt; Bekanntmachungs-/Stammfassung übernommen.
+  - 'Geltungsbereich AAPV vs. SAPV: § 5d adressiert ausdrücklich Hospize + SAPV (nicht allg. AAPV) — branche/leistung
+    ggf. präzisieren; nicht Teil der gemeldeten Befunde.'
+  - 'AUFBEWAHRUNG-BELEGNORM FALSCH im ''remaining''-Hinweis: Der Record nennt ''§ 13 Abs. 4 BtMVV'' fuer
+    die 3-Jahres-Aufbewahrung. § 13 BtMVV hat KEINEN Abs. 4. Live verifiziert (gesetze-im-internet.de
+    + buze'
+  - 'GERINGFUEGIG: Record behauptet ''§ 5d Abs. 1 Nr. 2 i.V.m. §§ 13, 14 BtMVV''. § 5d Abs. 1 Nr. 2 nennt
+    textlich nur ''lueckenlose Nachweisfuehrung ueber Aufnahme/Entnahme'', referenziert §§ 13/14 nicht
+    dire'

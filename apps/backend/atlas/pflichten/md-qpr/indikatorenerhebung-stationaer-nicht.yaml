@@ -7,12 +7,14 @@ tags:
 - abgrenzung
 - lebenszyklus
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) — § 113b i. V. m. § 114 Abs. 2 sowie MuG stationär (GKV-SV)
-  paragraph: § 113b SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113b.html
-  abgerufen: '2026-05-31'
-  fundstelle_in_quelle: Beauftragung indikatorengestützte Qualitätsdarstellung — stationär eingeführt; ambulante Variante
-    nicht im Regelbetrieb.
+  gesetz: Sozialgesetzbuch XI (SGB XI)
+  paragraph: § 114b SGB XI (Erhebung/Übermittlung indikatorenbezogener Daten, vollstationär); Veröffentlichung
+    über § 115 Abs. 1a SGB XI (QDVS)
+  link: https://www.gesetze-im-internet.de/sgb_11/__114b.html
+  abgerufen: '2026-06-06'
+  fundstelle_in_quelle: Beauftragung indikatorengestützte Qualitätsdarstellung — stationär eingeführt;
+    ambulante Variante nicht im Regelbetrieb.
+  fassung: SGB XI, geltende Fassung 2026 (Indikatorenerhebung halbjährlich seit 1.1.2022)
 geltungsbereich:
   rechtsform:
   - alle
@@ -23,11 +25,12 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: dokumentation
-  beschreibung: 'Klarstellung für ambulante Pflegedienste: Die indikatorengestützte Ergebniserhebung nach § 113b SGB XI gilt
-    ausschließlich für vollstationäre Pflegeeinrichtungen (Datenauswertungsstelle DAS). Ambulant gibt es keine analoge Pflicht
-    zur halbjährlichen Indikatorenerhebung. Qualität wird ambulant über die Qualitätsprüfungs-Richtlinien (QPR ambulant) im
-    Rahmen der MD-Prüfung bewertet — nicht über interne Indikatoren-Datenerhebung. Dieser Eintrag dient als Routing-Hinweis
-    im Atlas, damit ambulante Anwender nicht versehentlich stationäre Pflichten zugewiesen bekommen.'
+  beschreibung: 'Klarstellung für ambulante Pflegedienste: Die indikatorengestützte Ergebniserhebung nach
+    § 113b SGB XI gilt ausschließlich für vollstationäre Pflegeeinrichtungen (Datenauswertungsstelle DAS).
+    Ambulant gibt es keine analoge Pflicht zur halbjährlichen Indikatorenerhebung. Qualität wird ambulant
+    über die Qualitätsprüfungs-Richtlinien (QPR ambulant) im Rahmen der MD-Prüfung bewertet — nicht über
+    interne Indikatoren-Datenerhebung. Dieser Eintrag dient als Routing-Hinweis im Atlas, damit ambulante
+    Anwender nicht versehentlich stationäre Pflichten zugewiesen bekommen.'
   verantwortlich:
   - qmb
   - pdl
@@ -37,6 +40,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: keine — Negativ-/Abgrenzungseintrag (ambulant existiert keine Indikatorenerhebungs-Pflicht).
+    ordnungswidrigkeit=false ist korrekt. (Die separate stationäre Positiv-Pflicht §114b wäre über die
+    Bußgeldvorschrift §121 SGB XI bewehrt — gehört aber NICHT in diesen Negativeintrag.)
 abhaengigkeiten:
   setzt_voraus: []
   ersetzt: []
@@ -47,16 +53,25 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: entwurf
+  atlas_reife: review
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Abgrenzungs-Hinweis ambulant vs. stationär (Indikatorenerhebung)
   bearbeiter: claude-opus-4-7 (qm-research-agent v1.0.0)
   quelle_geaendert: false
-recherche_notiz: 'Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review.
-  Dieser Eintrag ist eine Negativ-/Abgrenzungspflicht (keine Handlungspflicht im engeren Sinne) und dient als Routing-/Filter-Hinweis.
-  Vor Freigabe: Aktuellen Stand der ambulanten Indikatoren-Modellprojekte prüfen, da sich der Status künftig ändern kann (siehe
-  offene Fragen im Notebook).'
+- datum: '2026-06-06'
+  aenderung: re-verifiziert (Unikat, §/Link korrigiert) -> review
+  bearbeiter: atlas-reverify-mdqpr-alt-workflow
+  quelle_geaendert: true
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-06: FALSCHE §-ZITIERUNG: quelle.paragraph / quelle.gesetz nennen
+  ''§ 113b SGB XI'' als Norm der Indikatorenerhebung. § 113b regelt jedoch NUR den Qualitätsausschuss
+  (Organisationsnorm). Die Erhebung/Übermittlung der indikatorenbezogenen Daten zur Ergebnisqualität ist
+  in § 114b SGB XI geregelt (Titel: ''... in vollstationären Pflegeeinrichtungen'' — bestätigt stationär-only,
+  halbjährlich seit 1.1.2022). Korrigieren auf § 114b SGB XI. | quelle.link auf https://www.gesetze-im-internet.de/sgb_11/__114b.html
+  ändern (statt __113b.html). || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
+  verifizieren vor Atlas-Reife review. Dieser Eintrag ist eine Negativ-/Abgrenzungspflicht (keine Handlungspflicht
+  im engeren Sinne) und dient als Routing-/Filter-Hinweis. Vor Freigabe: Aktuellen Stand der ambulanten
+  Indikatoren-Modellprojekte prüfen, da sich der Status künftig ändern kann (siehe offene Fragen im Notebook).'
 inferenz:
 - wenn:
     branche:
@@ -64,27 +79,46 @@ inferenz:
       - pflege-ambulant
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Die indikatorengestützte Ergebniserhebung nach § 113b SGB XI gilt ausschließlich für vollstationäre Pflegeeinrichtungen.
-      Ambulante Dienste haben keine analoge Pflicht — Qualität wird ambulant über die QPR im MD-Prüfverfahren bewertet. Dieser
-      Eintrag ist ein reiner Abgrenzungs-/Routing-Hinweis im Atlas.
+    begruendung: Die indikatorengestützte Ergebniserhebung nach § 113b SGB XI gilt ausschließlich für
+      vollstationäre Pflegeeinrichtungen. Ambulante Dienste haben keine analoge Pflicht — Qualität wird
+      ambulant über die QPR im MD-Prüfverfahren bewertet. Dieser Eintrag ist ein reiner Abgrenzungs-/Routing-Hinweis
+      im Atlas.
     review_in_monaten: 12
     next_steps:
-    - Eintrag im Atlas als Negativ-/Abgrenzungsregel ablegen, damit ambulante Mandanten nicht versehentlich stationäre Indikatoren-Pflichten
-      zugewiesen bekommen.
-    - Status der ambulanten Indikatoren-Modellprojekte (DAS, GKV-SV) jährlich prüfen — bei Einführung eines ambulanten Pendants
-      Regel updaten.
+    - Eintrag im Atlas als Negativ-/Abgrenzungsregel ablegen, damit ambulante Mandanten nicht versehentlich
+      stationäre Indikatoren-Pflichten zugewiesen bekommen.
+    - Status der ambulanten Indikatoren-Modellprojekte (DAS, GKV-SV) jährlich prüfen — bei Einführung
+      eines ambulanten Pendants Regel updaten.
 - wenn:
     branche:
       not_in:
       - pflege-ambulant
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: Dieser Atlas-Eintrag ist als reine Abgrenzungs-Information für ambulante Dienste konzipiert (Routing-Hinweis).
-      Für stationäre, teilstationäre oder andere Settings ist dieser Eintrag nicht einschlägig — die eigentliche stationäre
-      Indikatorenerhebungs-Pflicht ist ein separater Atlas-Eintrag. Bitte korrekten Pflicht-Eintrag für das tatsächliche Setting
-      auswählen.
+    begruendung: Dieser Atlas-Eintrag ist als reine Abgrenzungs-Information für ambulante Dienste konzipiert
+      (Routing-Hinweis). Für stationäre, teilstationäre oder andere Settings ist dieser Eintrag nicht
+      einschlägig — die eigentliche stationäre Indikatorenerhebungs-Pflicht ist ein separater Atlas-Eintrag.
+      Bitte korrekten Pflicht-Eintrag für das tatsächliche Setting auswählen.
     next_steps:
-    - Pflicht-Eintrag 'indikatorenerhebung-stationaer' (Positiv-Pflicht für stationäre Einrichtungen) im Atlas suchen und
-      stattdessen verwenden.
-    - Geltungsbereich dieses Eintrags ggf. enger auf branche=pflege-ambulant fassen, damit andere Settings ihn gar nicht erst
-      evaluieren.
+    - Pflicht-Eintrag 'indikatorenerhebung-stationaer' (Positiv-Pflicht für stationäre Einrichtungen)
+      im Atlas suchen und stattdessen verwenden.
+    - Geltungsbereich dieses Eintrags ggf. enger auf branche=pflege-ambulant fassen, damit andere Settings
+      ihn gar nicht erst evaluieren.
+validierung:
+  modell: Re-Verifikation alte md-qpr + Live-Primärquellen, claude-opus-4-x
+  datum: '2026-06-06'
+  verdikt: mit-auflagen
+  lens:
+  - quelle
+  - paragraph
+  - sanktion
+  befunde:
+  - 'FALSCHE §-ZITIERUNG: quelle.paragraph / quelle.gesetz nennen ''§ 113b SGB XI'' als Norm der Indikatorenerhebung.
+    § 113b regelt jedoch NUR den Qualitätsausschuss (Organisationsnorm). Die Erhebung/Übermit'
+  - quelle.link auf https://www.gesetze-im-internet.de/sgb_11/__114b.html ändern (statt __113b.html).
+  - 'Optional/Präzisierung: Die Veröffentlichung/Darstellung der Indikatoren läuft über § 115 Abs. 1a
+    SGB XI (Qualitätsdarstellungsvereinbarung QDVS, DAS-Pflege als Datenauswertungsstelle). In beschreibung'
+  - beschreibung & inferenz-begruendung wiederholen die falsche Norm '§ 113b SGB XI' — beide Stellen auf
+    § 114b SGB XI korrigieren.
+  - abgerufen-Datum (2026-05-31) bei Korrektur auf 2026-06-06 aktualisieren; quelle_geaendert in Historie
+    auf true setzen.

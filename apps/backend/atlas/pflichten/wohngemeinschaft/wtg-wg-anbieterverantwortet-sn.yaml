@@ -1,0 +1,77 @@
+id: wtg-wg-anbieterverantwortet-sn
+titel: Landesheimrecht/WTG — anbieterverantwortete ambulant betreute WG (Sachsen)
+kategorie: wohngemeinschaft
+tags:
+- landesheimrecht
+- wtg
+- ambulant-betreute-wg
+- laenderrecht
+- 16-laender
+quelle:
+  gesetz: Sächsisches Wohnteilhabegesetz (SächsWTG)
+  paragraph: Landesheimrecht (Anwendungsbereich + WG-Vorschriften)
+  link: https://www.revosax.sachsen.de/vorschrift/20766-SaechsWTG
+  abgerufen: '2026-06-06'
+  fassung: Fassung vom 13.04.2024 (Gesetz vom 27.03.2024, SächsGVBl. S. 188; löste das vorherige Sächsische
+    Betreuungs- und Wohnqua
+  fundstelle_in_quelle: § 1 (Zweck/Anwendungsbereich auf Bewohner in Einrichtungen und ambulant betreuten
+    WGs); § 2 Abs. 3 (keine Anwendung auf Tages-/Nachtpflege); § 3 (ambulant betreute WG, selbst- vs.
+    anbieterverantwortet
+geltungsbereich:
+  branche:
+  - pflege-ambulant
+  bundesland:
+  - SN
+  leistung:
+  - sgb-xi
+pflicht:
+  art: meldung
+  beschreibung: 'Landesheimrecht für anbieterverantwortete ambulant betreute Wohngemeinschaften/Intensivpflege-Wohnformen
+    in Sachsen: ja. Ambulant betreute Wohngemeinschaften (§ 3) und Intensivpflege-Wohngemeinschaften (§
+    4, mind. 2 außerklinisch Intensivpflegebedürftige) fallen unter das SächsWTG. WG = 3–12 volljährige
+    pflegebedürftige Personen bzw. Volljährige mit psychischen Erkrankungen/Behinderungen in einem gemeinsamen
+    Haushalt. Differenzierung: (a) selbstverantwortet (§ 18) = von Leistungsanbietern unabhängig (getrennte
+    Verträge Pflege/Wohnen, freie Anbieterwahl, keine Anbieter-Büroräume in der WG, baulich/organisatorisch/wirtschaftlich
+    selbstständig, Bewohner-Selbstbestimmung über Selbstbestimmungsgremium) → nur reduzierte Aufsicht;
+    (b) anbieterverantwortet (§ 19–21) = Leistungsanbieter trägt bauliche/organisatorische/wirtschaftliche
+    Verantwortung, max. 24 Bewohner in unmittelbarer räumlicher Nähe (darüber: Einrichtung nach § 2) →
+    volle Anforderungen und jährliche Prüfung. Intensivpflege-WGs unterliegen je nach Konstellation den
+    selbst- oder anbieterverantworteten Regelungen (§ 4 Abs. 3). Reine Ehe-/Verwandten-/Partnerschaftshaushalte
+    sind keine WG (§ 3 Abs. 4). Pflichten: Anzeigepflicht WG-Gruendung (§ 7 Abs. 2): mind. 1 Monat vor
+    Gruendung schriftlich/elektronisch an die zustaendige Behoerde; Anzeige durch den Leistungsanbieter
+    (anbieterverantwortet) bzw. das Selbstbestimmungsgremium (selbstverantwortet); Angaben u.a. Anschrift,
+    tatsaechliche/hoechstmoegliche Bewohnerzahl, Dienstlei'
+  verantwortlich:
+  - inhaber
+  - pdl
+  frequenz: anlassbezogen
+  erste_faelligkeit: vor Aufnahme der WG-Versorgung (Anzeigepflicht); danach laufende Melde-/Aufsichtspflichten
+status:
+  vorlage_vorhanden: false
+  in_produkt: false
+  ki_pruefung_implementiert: false
+  atlas_reife: review
+validierung:
+  modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
+  datum: '2026-06-06'
+  verdikt: bestanden
+  lens:
+  - landesrecht
+  - geltungsbereich
+  - currency
+  befunde:
+  - 'Fassung/Stand falsch bzw. veraltet: Der Record nennt ''Fassung vom 13.04.2024''. Die amtliche revosax-Quelle
+    (https://www.revosax.sachsen.de/vorschrift/20766-SaechsWTG) weist eine spätere konsolidierte '
+  - 'Reform-Detail nicht im Record: In anbieterverantworteten WGs ist nach der Reform KEINE ständig präsente
+    Pflegefachkraft mehr zwingend erforderlich; es genügt Rufbereitschaft, sofern der konkrete Pfleg'
+historie:
+- datum: '2026-06-06'
+  aenderung: materialisiert aus 16-Länder-WTG-Recherche, Sachsen
+  bearbeiter: atlas-16laender-wtg-workflow
+recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre ambulante Pflegedienst (SGB-XI-Pflege
+  in der eigenen Häuslichkeit ohne anbietergebundene Wohnform) ist NICHT erfasst. Anwendungsbereich (§
+  1) zielt ausschließlich auf Bewohnerinnen/Bewohner "in Einrichtungen und in ambulant betreuten Wohngemeinschaften".
+  Die Pflege durch einen amb | OFFEN: Die genaue aktuell geltende Fassung ist zu verifizieren: revosax-Volltext
+  nennt ''Fassung vom 13.04.2024''; Sekundaerquellen (KMR, soleo, altenheim.net) | OFFEN: Konkrete personelle
+  und bauliche Detailanforderungen (z.B. Fachkraftvorgaben fuer Intensivpflege-WGs, staendige Anwesenheit
+  einer Pflegefachkraft) erg'
