@@ -25,37 +25,46 @@ from app.core.settings import settings
 from app.services import billing_service
 
 
+class _RecordCollector(logging.Handler):
+    """Minimaler Handler, der Records einfach in eine Liste sammelt."""
+
+    def __init__(self) -> None:
+        super().__init__(level=logging.DEBUG)
+        self.records: list[logging.LogRecord] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.records.append(record)
+
+
 @contextmanager
-def _capture_app_billing(caplog):
-    """Fängt ERROR-Logs des ``app.billing``-Loggers robust ab.
+def _capture_app_billing():
+    """Sammelt ``app.billing``-Logs über einen *eigenen* Handler.
 
-    ``caplog`` baut normalerweise darauf, dass der Record bis zum Root-Logger
-    propagiert, wo der pytest-Capture-Handler sitzt. Die pytest-Collection-
-    Reihenfolge ist aber verzeichnisbasiert und unterscheidet sich zwischen
-    Linux-CI und macOS — ein in CI *früher* laufender Test kann globalen
-    Logging-State (Propagation, Handler, ``logging.disable``) verstellen,
-    sodass der ``billing_price_tier_mismatch``-Record den caplog-Handler nicht
-    erreicht (genau das ließ den Deploy in CI rot werden, lokal aber grün).
+    Bewusst KEINE Nutzung von ``caplog``: dessen Capture hängt an der
+    Root-Propagation und an pytest-internem Handler-State. Die pytest-
+    Collection-Reihenfolge ist verzeichnisbasiert und unterscheidet sich
+    zwischen Linux-CI und macOS — ein in CI *früher* laufender Test kann
+    globalen Logging-State (Propagation, ``logging.disable``, Root-Handler)
+    so verstellen, dass ``caplog`` den ``billing_price_tier_mismatch``-Record
+    nicht sieht (genau das ließ den Deploy in CI wiederholt rot werden, lokal
+    aber grün — die Reihenfolge ließ sich auf macOS nicht reproduzieren).
 
-    Wir hängen den caplog-Handler deshalb *direkt* an den ``app.billing``-
-    Logger und schalten dessen Propagation für die Dauer ab (verhindert
-    Doppel-Capture über einen evtl. ebenfalls am Root hängenden caplog-
-    Handler). Ein etwaiges globales ``logging.disable`` wird neutralisiert und
-    danach exakt wiederhergestellt — keine Abhängigkeit mehr von der
-    Test-Reihenfolge."""
+    Ein eigener Handler direkt am ``app.billing``-Logger umgeht das komplett:
+    Logger-Level auf DEBUG, ein etwaiges globales ``logging.disable`` wird
+    neutralisiert (und exakt wiederhergestellt). Damit ist das Capture
+    unabhängig von Propagation und Test-Reihenfolge."""
     logger = logging.getLogger("app.billing")
-    prev_level, prev_propagate = logger.level, logger.propagate
+    collector = _RecordCollector()
+    prev_level = logger.level
     prev_disable = logging.root.manager.disable
     logging.disable(logging.NOTSET)
-    logger.setLevel(logging.ERROR)
-    logger.propagate = False
-    logger.addHandler(caplog.handler)
+    logger.setLevel(logging.DEBUG)
+    logger.addHandler(collector)
     try:
-        yield
+        yield collector
     finally:
-        logger.removeHandler(caplog.handler)
+        logger.removeHandler(collector)
         logger.setLevel(prev_level)
-        logger.propagate = prev_propagate
         logging.disable(prev_disable)
 
 
@@ -92,14 +101,14 @@ def test_tier_unknown_price_logs_error_and_falls_back(monkeypatch, caplog):
 
     # Sentry-Capture darf nicht raisen, aber soll aufgerufen werden, wenn
     # sentry_sdk verfügbar ist. Hier reicht: kein Crash, log.error muss da sein.
-    with _capture_app_billing(caplog):
+    with _capture_app_billing() as cap:
         tier = billing_service._tier_for_subscription(_sub("price_unknown_drift"))
 
     assert tier == "pro"  # Fallback bleibt erhalten — der User wird nicht blockiert.
 
     # Genau eine Mismatch-Log-Zeile mit der unbekannten Preis-ID im extra.
-    errors = [r for r in caplog.records if r.message == "billing_price_tier_mismatch"]
-    assert len(errors) == 1, [r.message for r in caplog.records]
+    errors = [r for r in cap.records if r.getMessage() == "billing_price_tier_mismatch"]
+    assert len(errors) == 1, [r.getMessage() for r in cap.records]
     record = errors[0]
     assert record.levelname == "ERROR"
     assert getattr(record, "price_id", None) == "price_unknown_drift"
@@ -115,9 +124,9 @@ def test_tier_no_items_does_not_alert(monkeypatch, caplog):
     monkeypatch.setattr(settings, "stripe_price_id", "price_single_x", raising=False)
     monkeypatch.setattr(settings, "stripe_plan_tier", "pro", raising=False)
 
-    with _capture_app_billing(caplog):
+    with _capture_app_billing() as cap:
         tier = billing_service._tier_for_subscription(_sub(None))
 
     assert tier == "pro"
-    errors = [r for r in caplog.records if r.message == "billing_price_tier_mismatch"]
+    errors = [r for r in cap.records if r.getMessage() == "billing_price_tier_mismatch"]
     assert errors == []
