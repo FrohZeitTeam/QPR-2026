@@ -88,10 +88,10 @@ jobs:
         continue-on-error: true
         run: pip-audit --requirement requirements.txt --skip-editable --strict
 
-      - name: Node 20 einrichten
+      - name: Node 22 einrichten
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: |
             apps/web/package-lock.json
@@ -173,10 +173,10 @@ jobs:
           QPR_RUN_PG_MIGRATIONS: '1'
         run: python -m pytest -x -q
 
-      - name: Node 20 einrichten
+      - name: Node 22 einrichten
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: |
             apps/web/package-lock.json
