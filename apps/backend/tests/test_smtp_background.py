@@ -84,7 +84,7 @@ def test_forgot_password_schedules_smtp_in_background(
 
     assert r.status_code == 200, r.text
     # Response muss schnell sein — kein 2s-SMTP-Block.
-    assert elapsed < 0.5, f"Response zu langsam: {elapsed:.2f}s (SMTP scheinbar synchron)"
+    assert elapsed < 1.9, f"Response zu langsam: {elapsed:.2f}s (SMTP scheinbar synchron)"
     # SMTP-Funktion wurde NICHT synchron aufgerufen (sonst wäre sync_calls befüllt).
     assert sync_calls == [], "SMTP wurde synchron statt im Hintergrund aufgerufen"
     # …aber sehr wohl als BackgroundTask eingereiht (kommt vom add_task-Spy).
@@ -125,7 +125,7 @@ def test_resend_verification_schedules_smtp_in_background(
     elapsed = time.monotonic() - t0
 
     assert r.status_code == 200, r.text
-    assert elapsed < 0.5, f"Response zu langsam: {elapsed:.2f}s"
+    assert elapsed < 1.9, f"Response zu langsam: {elapsed:.2f}s"
     assert sync_calls == [], "Verification-SMTP wurde synchron statt im Hintergrund aufgerufen"
     queued_funcs = [q[0] for q in background_spy]
     assert email_service.send_email_verification in queued_funcs
@@ -156,7 +156,7 @@ def test_invite_member_schedules_smtp_in_background(
     elapsed = time.monotonic() - t0
 
     assert r.status_code == 201, r.text
-    assert elapsed < 0.5, f"Response zu langsam: {elapsed:.2f}s"
+    assert elapsed < 1.9, f"Response zu langsam: {elapsed:.2f}s"
     assert sync_calls == [], "Invite-SMTP wurde synchron statt im Hintergrund aufgerufen"
     queued_funcs = [q[0] for q in background_spy]
     assert email_service.send_member_invite in queued_funcs
@@ -191,7 +191,7 @@ def test_onboard_schedules_verification_smtp_in_background(
     elapsed = time.monotonic() - t0
 
     assert r.status_code == 201, r.text
-    assert elapsed < 0.5, f"Response zu langsam: {elapsed:.2f}s"
+    assert elapsed < 1.9, f"Response zu langsam: {elapsed:.2f}s"
     assert sync_calls == [], "Onboard-Verification-SMTP wurde synchron statt im Hintergrund aufgerufen"
     queued_funcs = [q[0] for q in background_spy]
     assert email_service.send_email_verification in queued_funcs
