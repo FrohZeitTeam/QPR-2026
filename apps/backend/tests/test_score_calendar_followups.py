@@ -30,6 +30,12 @@ def _make_pflicht(pid: str, frequenz: str = "jaehrlich") -> Pflicht:
             art=PflichtArt.NACHWEIS, beschreibung="Test-Beschreibung lang genug",
             verantwortlich=["inhaber"], frequenz=frequenz,
         ),
+        # ADR-0005: ohne status-Block faellt _reife_of auf 'entwurf' zurueck und
+        # repo.master_pflichten (= Basis von AtlasFilter.relevante_pflichten,
+        # Score und Kalender) filtert die Pflicht heraus. Diese Test-Pflichten
+        # sollen LIVE/relevant sein → explizit review setzen (Pflicht hat
+        # extra="allow", der status-Block landet im pydantic-extra).
+        status={"atlas_reife": "review"},
     )
 
 
@@ -153,22 +159,28 @@ class TestCalendarFrequenzAliase:
         result = _estimate_faelligkeit(freq, date(2026, 6, 1))
         assert result is None
 
-    def test_unbekannte_frequenz_loggt_warning(self, db_session, onboarded_org, caplog):
+    def test_unbekannte_frequenz_loggt_warning(self, db_session, onboarded_org):
         """Drift-Schutz: neue Atlas-Frequenz wird gelogged, nicht silent geskippt."""
-        from app.models.organization import Organization
         import logging
+        from unittest.mock import patch
+        from app.models.organization import Organization
 
         org = db_session.query(Organization).first()
         # Pflicht mit unbekannter Frequenz
         repo = _fake_repo([_make_pflicht("drift-test", frequenz="alle-7-jahre")])
 
-        with caplog.at_level(logging.WARNING, logger="app.services.calendar_generator"):
+        # Robust gegen caplog/isEnabledFor-Fragilitaet (vgl. test_billing_mismatch_log):
+        # in der vollen CI-Suite kann globaler Logging-State so verstellt sein, dass
+        # logger.warning() intern short-circuited und caplog leer bleibt. Wir spitzeln
+        # daher die Logger-Methode direkt. generate_calendar_for_org holt intern
+        # logging.getLogger(__name__) == genau dieses Singleton.
+        cal_logger = logging.getLogger("app.services.calendar_generator")
+        with patch.object(cal_logger, "warning") as mock_warn:
             entries = generate_calendar_for_org(repo, db_session, org.id, horizon_days=180,
                                                  today=date(2026, 6, 1))
 
         # Pflicht ist im Kalender NICHT enthalten (Vokabular-Drift)
         assert all(e.pflicht_id != "drift-test" for e in entries)
-        # Warning wurde geloggt
-        warnings = [r for r in caplog.records if r.levelname == "WARNING"
-                    and "alle-7-jahre" in r.getMessage()]
-        assert warnings, "Vokabular-Drift sollte WARNING erzeugen"
+        # Mindestens ein warning(), dessen Argumente die unbekannte Frequenz nennen.
+        drift_warnings = [c for c in mock_warn.call_args_list if "alle-7-jahre" in str(c.args)]
+        assert drift_warnings, f"Vokabular-Drift sollte WARNING erzeugen: {mock_warn.call_args_list}"

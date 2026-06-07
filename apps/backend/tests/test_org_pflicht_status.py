@@ -149,6 +149,14 @@ class TestQuery:
         db_session.commit()
 
         all_status = repo.get_by_org(db_session, org_id)
-        assert len(all_status) == 3
-        ids = {s.pflicht_id for s in all_status}
-        assert ids == {"p1", "p2", "p3"}
+        # Onboarding bootstrappt via Initial-Inferenz (org.py onboard ->
+        # run_inference_safe) bereits Status-Zeilen fuer alle anwendbaren
+        # Pflichten — daher KEIN assert auf eine exakte Gesamtzahl. Geprueft
+        # wird der Filter-Kontrakt von get_by_org: (1) es kommen ausschliesslich
+        # Zeilen DIESER Org zurueck, (2) die drei oben gesetzten Pflichten sind
+        # mit korrektem Status enthalten.
+        assert all(s.org_id == org_id for s in all_status)
+        by_pflicht = {s.pflicht_id: s.status for s in all_status}
+        assert by_pflicht.get("p1") == "erforderlich"
+        assert by_pflicht.get("p2") == "erfuellt"
+        assert by_pflicht.get("p3") == "nicht-erforderlich"
