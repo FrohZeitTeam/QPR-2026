@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.models.staff_member import STAFF_FUNCTIONS
 
@@ -52,14 +52,38 @@ class CertificateCreateRequest(BaseModel):
 
     Entweder ``training_index`` (Verweis auf einen Eintrag in
     ``training_history``) ODER ``theme``/``date``/``hours`` direkt übergeben.
+
+    A6-Härtung (Schein-Compliance-Schutz): ``referent``, ``inhalte`` und die
+    aktive Durchführungs-``bestaetigung`` sind Pflicht — eine Bescheinigung
+    ohne benannte Durchführende und Inhalte entsteht nicht mehr per Ein-Klick
+    (422 statt Auto-Nachweis).
     """
 
     training_index: int | None = Field(default=None, ge=0)
     theme: str | None = Field(default=None, max_length=300)
     training_date: date | None = Field(default=None, alias="date")
     hours: float | None = Field(default=None, ge=0, le=10000)
+    referent: str = Field(min_length=2, max_length=200)
+    inhalte: str = Field(min_length=10, max_length=2000)
+    bestaetigung: bool
 
     model_config = ConfigDict(populate_by_name=True)
+
+    @field_validator("referent", "inhalte")
+    @classmethod
+    def _not_blank(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("darf nicht leer sein")
+        return v.strip()
+
+    @field_validator("bestaetigung")
+    @classmethod
+    def _must_confirm(cls, v: bool) -> bool:
+        if v is not True:
+            raise ValueError(
+                "Die Durchführung muss aktiv bestätigt werden (bestaetigung=true)"
+            )
+        return v
 
 
 class CertificateResponse(BaseModel):

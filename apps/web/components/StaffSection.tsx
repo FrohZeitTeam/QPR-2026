@@ -307,52 +307,84 @@ export function StaffSection({ canManage }: { canManage: boolean }) {
  */
 function TrainingCertificates({ staff }: { staff: StaffMember }) {
   const trainings = (staff.training_history ?? []) as Training[];
-  const [busyIdx, setBusyIdx] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+
+  // Auswahl: Historie-Eintrag (Index) ODER Ad-hoc (null = Ad-hoc-Felder nutzen)
+  const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
 
   // Ad-hoc-Fortbildung (ohne dauerhafte Speicherung in der Historie)
   const [theme, setTheme] = useState("");
   const [date, setDate] = useState("");
   const [hours, setHours] = useState("");
-  const [adHocBusy, setAdHocBusy] = useState(false);
 
-  async function createCert(
-    body: { training_index: number } | { theme: string; date: string | null; hours: number | null },
-    busyKey: number,
-  ) {
-    setBusyIdx(busyKey);
+  // A6-Härtung: Bescheinigung nur mit Referent:in, Inhalten und aktiver
+  // Durchführungs-Bestätigung (Backend antwortet sonst 422).
+  const [referent, setReferent] = useState("");
+  const [inhalte, setInhalte] = useState("");
+  const [bestaetigt, setBestaetigt] = useState(false);
+
+  function openFor(idx: number | null) {
+    setSelectedIdx(idx);
+    setFormOpen(true);
+    setDone(null);
     setErr(null);
+  }
+
+  async function submitCert(e: React.FormEvent) {
+    e.preventDefault();
+    setErr(null);
+    if (selectedIdx === null && !theme.trim()) {
+      setErr("Bitte ein Thema angeben.");
+      return;
+    }
+    if (referent.trim().length < 2) {
+      setErr("Bitte Referent:in / durchführende Person angeben.");
+      return;
+    }
+    if (inhalte.trim().length < 10) {
+      setErr("Bitte die vermittelten Inhalte kurz beschreiben (mind. 10 Zeichen).");
+      return;
+    }
+    if (!bestaetigt) {
+      setErr("Bitte die Durchführung der Fortbildung aktiv bestätigen.");
+      return;
+    }
+    const base =
+      selectedIdx !== null
+        ? { training_index: selectedIdx }
+        : { theme: theme.trim(), date: date || null, hours: hours ? Number(hours) : null };
+    setBusy(true);
     setDone(null);
     try {
       const doc = await apiFetch<{ title: string }>(`/api/staff/${staff.id}/certificate`, {
         method: "POST",
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          ...base,
+          referent: referent.trim(),
+          inhalte: inhalte.trim(),
+          bestaetigung: true,
+        }),
       });
       setDone(doc.title);
+      setFormOpen(false);
+      setSelectedIdx(null);
+      setTheme("");
+      setDate("");
+      setHours("");
+      setReferent("");
+      setInhalte("");
+      setBestaetigt(false);
     } catch (e) {
       setErr(e instanceof ApiRequestError ? e.detail : "Zertifikat konnte nicht erstellt werden.");
     } finally {
-      setBusyIdx(null);
-      setAdHocBusy(false);
+      setBusy(false);
     }
   }
 
-  async function createAdHoc(e: React.FormEvent) {
-    e.preventDefault();
-    if (!theme.trim()) {
-      setErr("Bitte ein Thema angeben.");
-      return;
-    }
-    setAdHocBusy(true);
-    await createCert(
-      { theme: theme.trim(), date: date || null, hours: hours ? Number(hours) : null },
-      -1,
-    );
-    setTheme("");
-    setDate("");
-    setHours("");
-  }
+  const selectedTraining = selectedIdx !== null ? trainings[selectedIdx] : null;
 
   return (
     <div className="space-y-3">
@@ -378,28 +410,68 @@ function TrainingCertificates({ staff }: { staff: StaffMember }) {
                 {t.date && <span className="text-gray-500"> · {t.date}</span>}
                 {t.hours != null && <span className="text-gray-500"> · {t.hours} UE</span>}
               </span>
-              <Button
-                size="sm"
-                variant="secondary"
-                loading={busyIdx === i}
-                onClick={() => createCert({ training_index: i }, i)}
-              >
-                Zertifikat erstellen
+              <Button size="sm" variant="secondary" onClick={() => openFor(i)}>
+                Bescheinigen …
               </Button>
             </li>
           ))}
         </ul>
       )}
 
-      <form onSubmit={createAdHoc} className="rounded border border-gray-200 bg-white p-3 space-y-2">
-        <p className="text-xs text-gray-600">Weitere Fortbildung bescheinigen:</p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <Input label="Thema" value={theme} onChange={(e) => setTheme(e.target.value)} />
-          <Input label="Datum" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-          <Input label="Umfang (UE)" hint="optional" type="number" min={0} value={hours} onChange={(e) => setHours(e.target.value)} />
-        </div>
-        <Button type="submit" size="sm" loading={adHocBusy}>Zertifikat erstellen</Button>
-      </form>
+      {!formOpen && (
+        <Button size="sm" variant="secondary" onClick={() => openFor(null)}>
+          Weitere Fortbildung bescheinigen …
+        </Button>
+      )}
+
+      {formOpen && (
+        <form onSubmit={submitCert} className="rounded border border-gray-200 bg-white p-3 space-y-2">
+          <p className="text-xs text-gray-600">
+            {selectedTraining
+              ? <>Bescheinigung für: <span className="font-medium">{selectedTraining.theme ?? "—"}</span></>
+              : "Weitere Fortbildung bescheinigen:"}
+          </p>
+          {selectedIdx === null && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <Input label="Thema" value={theme} onChange={(e) => setTheme(e.target.value)} />
+              <Input label="Datum" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+              <Input label="Umfang (UE)" hint="optional" type="number" min={0} value={hours} onChange={(e) => setHours(e.target.value)} />
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <Input
+              label="Referent:in / durchgeführt von"
+              value={referent}
+              onChange={(e) => setReferent(e.target.value)}
+              placeholder="z. B. PDL M. Muster"
+            />
+            <Input
+              label="Vermittelte Inhalte"
+              value={inhalte}
+              onChange={(e) => setInhalte(e.target.value)}
+              placeholder="Stichpunkte, z. B. Händehygiene, PSA, Dokumentation"
+            />
+          </div>
+          <label className="flex items-start gap-2 text-xs text-gray-700">
+            <input
+              type="checkbox"
+              checked={bestaetigt}
+              onChange={(e) => setBestaetigt(e.target.checked)}
+              className="mt-0.5"
+            />
+            <span>
+              Ich bestätige, dass diese Fortbildung/Unterweisung wie angegeben durchgeführt
+              wurde. Die Bestätigung wird im Audit-Protokoll festgehalten.
+            </span>
+          </label>
+          <div className="flex items-center gap-2">
+            <Button type="submit" size="sm" loading={busy}>Bescheinigung erstellen</Button>
+            <Button type="button" size="sm" variant="secondary" onClick={() => setFormOpen(false)}>
+              Abbrechen
+            </Button>
+          </div>
+        </form>
+      )}
     </div>
   );
 }

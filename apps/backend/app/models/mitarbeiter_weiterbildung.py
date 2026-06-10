@@ -44,6 +44,15 @@ WEITERBILDUNGS_TYPEN = (
     "sonstige",
 )
 
+# Extern auszustellende Nachweise (A6-Härtung): Ersthelfer- und Brandschutzhelfer-
+# Ausbildungen dürfen nur durch ermächtigte externe Stellen bescheinigt werden
+# (DGUV V1 § 26 / ASR A2.2). Für diese Typen verlangt die API einen hinterlegten
+# externen Nachweis (Upload/Link) — eine interne Selbstbescheinigung genügt nicht.
+EXTERN_WEITERBILDUNGS_TYPEN = (
+    "erste-hilfe",
+    "brandschutz",
+)
+
 
 class MitarbeiterWeiterbildung(Base):
     __tablename__ = "mitarbeiter_weiterbildungen"

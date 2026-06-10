@@ -20,6 +20,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch, apiBlob, ApiRequestError } from "@/lib/api";
 import { Alert, Button, Card, EmptyState, Spinner } from "@/components/ui";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
+import { detectFachbegriffe } from "@/lib/glossary";
 
 interface PflichtListItem {
   id: string;
@@ -172,7 +174,7 @@ export function AtlasTemplatesPanel({ filter, onCountChange }: AtlasTemplatesPan
     return (
       <EmptyState
         title="Noch keine Atlas-Vorlagen verfügbar"
-        description="Atlas-Templates werden aktiv gepflegt. Heute 3/221, weitere Sprints bringen mehr."
+        description="Atlas-Vorlagen werden laufend ergänzt — Pflichten ohne eigene Vorlage bieten den Generator oder einen Upload an."
       />
     );
   }
@@ -207,6 +209,24 @@ export function AtlasTemplatesPanel({ filter, onCountChange }: AtlasTemplatesPan
                 {p.templates.length} Vorlage{p.templates.length !== 1 ? "n" : ""}
               </span>
             </div>
+
+            {(() => {
+              const terms = detectFachbegriffe(p.titel, ...p.templates.map((t) => t.titel));
+              if (terms.length === 0) return null;
+              return (
+                <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                  {terms.map((t) => (
+                    <span
+                      key={t.label}
+                      className="inline-flex items-center gap-0.5 rounded bg-gray-100 px-1.5 py-0.5 text-[11px] text-gray-600"
+                    >
+                      {t.label}
+                      <InfoTooltip text={t.text} />
+                    </span>
+                  ))}
+                </div>
+              );
+            })()}
 
             <ul className="space-y-2">
               {p.templates.map((t) => {

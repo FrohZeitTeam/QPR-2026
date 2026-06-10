@@ -62,7 +62,12 @@ def test_endpoint_creates_document_in_mappe_slot(client, onboarded_org, db_sessi
     sid = r.json()["id"]
 
     # Zertifikat aus dem ersten Historie-Eintrag erzeugen
-    resp = client.post(f"/api/staff/{sid}/certificate", json={"training_index": 0})
+    resp = client.post(f"/api/staff/{sid}/certificate", json={
+        "training_index": 0,
+        "referent": "PDL M. Muster",
+        "inhalte": "Sturzrisiken erkennen, Umgebungsanpassung, Dokumentation im Sturzprotokoll",
+        "bestaetigung": True,
+    })
     assert resp.status_code == 201, resp.text
     body = resp.json()
     assert body["doc_type"] == "fortbildungsnachweis"
@@ -95,6 +100,9 @@ def test_endpoint_with_explicit_body(client, onboarded_org):
     sid = r.json()["id"]
     resp = client.post(f"/api/staff/{sid}/certificate", json={
         "theme": "Notfallmanagement", "date": "2026-01-10", "hours": 6,
+        "referent": "QMB T. Test",
+        "inhalte": "Notfallkette, Erreichbarkeiten, Verhalten bei Zwischenfaellen",
+        "bestaetigung": True,
     })
     assert resp.status_code == 201, resp.text
     assert "Notfallmanagement" in resp.json()["title"]
@@ -103,8 +111,12 @@ def test_endpoint_with_explicit_body(client, onboarded_org):
 def test_endpoint_requires_theme(client, onboarded_org):
     r = client.post("/api/staff", json={"first_name": "Leer", "last_name": "Test"})
     sid = r.json()["id"]
-    # Kein Thema und kein Index → 422
-    resp = client.post(f"/api/staff/{sid}/certificate", json={})
+    # Kein Thema und kein Index → 422 (Pflichtfelder vorhanden, Thema fehlt)
+    resp = client.post(f"/api/staff/{sid}/certificate", json={
+        "referent": "QMB T. Test",
+        "inhalte": "Inhalte der dienstinternen Unterweisung",
+        "bestaetigung": True,
+    })
     assert resp.status_code == 422
 
 
@@ -114,7 +126,12 @@ def test_endpoint_invalid_training_index(client, onboarded_org):
         "training_history": [{"theme": "A", "date": "2026-01-01"}],
     })
     sid = r.json()["id"]
-    resp = client.post(f"/api/staff/{sid}/certificate", json={"training_index": 5})
+    resp = client.post(f"/api/staff/{sid}/certificate", json={
+        "training_index": 5,
+        "referent": "QMB T. Test",
+        "inhalte": "Inhalte der dienstinternen Unterweisung",
+        "bestaetigung": True,
+    })
     assert resp.status_code == 404
 
 
@@ -129,6 +146,72 @@ def test_tenant_isolation_foreign_staff_404(client, onboarded_org, second_org_cl
 
     # Org 1 versucht, Zertifikat für fremden Mitarbeiter zu erzeugen → 404
     resp = client.post(
-        f"/api/staff/{foreign_sid}/certificate", json={"training_index": 0}
+        f"/api/staff/{foreign_sid}/certificate", json={
+            "training_index": 0,
+            "referent": "QMB T. Test",
+            "inhalte": "Inhalte der dienstinternen Unterweisung",
+            "bestaetigung": True,
+        }
     )
     assert resp.status_code == 404
+
+
+# ── A6-Härtung: Pflichtfelder gegen Ein-Klick-Schein-Compliance ────────────────
+
+_VALID_BASE = {
+    "theme": "Hygiene-Unterweisung",
+    "date": "2026-05-02",
+    "inhalte": "Haendehygiene nach WHO-5, PSA-Nutzung, Flaechendesinfektion",
+    "referent": "Hygienebeauftragte H. Beispiel",
+    "bestaetigung": True,
+}
+
+
+def _staff_id(client) -> int:
+    r = client.post("/api/staff", json={"first_name": "Haert", "last_name": "Ung"})
+    return r.json()["id"]
+
+
+def test_endpoint_requires_referent(client, onboarded_org):
+    sid = _staff_id(client)
+    payload = {k: v for k, v in _VALID_BASE.items() if k != "referent"}
+    resp = client.post(f"/api/staff/{sid}/certificate", json=payload)
+    assert resp.status_code == 422
+
+
+def test_endpoint_requires_inhalte(client, onboarded_org):
+    sid = _staff_id(client)
+    payload = {k: v for k, v in _VALID_BASE.items() if k != "inhalte"}
+    resp = client.post(f"/api/staff/{sid}/certificate", json=payload)
+    assert resp.status_code == 422
+
+
+def test_endpoint_requires_aktive_bestaetigung(client, onboarded_org):
+    sid = _staff_id(client)
+    payload = dict(_VALID_BASE, bestaetigung=False)
+    resp = client.post(f"/api/staff/{sid}/certificate", json=payload)
+    assert resp.status_code == 422
+
+
+def test_endpoint_blank_referent_rejected(client, onboarded_org):
+    sid = _staff_id(client)
+    payload = dict(_VALID_BASE, referent="   ")
+    resp = client.post(f"/api/staff/{sid}/certificate", json=payload)
+    assert resp.status_code == 422
+
+
+def test_audit_log_traegt_referent_und_bestaetigung(client, onboarded_org, db_session):
+    from app.models.audit_log import AuditLog
+
+    sid = _staff_id(client)
+    resp = client.post(f"/api/staff/{sid}/certificate", json=dict(_VALID_BASE))
+    assert resp.status_code == 201, resp.text
+    log = (
+        db_session.query(AuditLog)
+        .filter(AuditLog.action == "staff.certificate.create")
+        .order_by(AuditLog.id.desc())
+        .first()
+    )
+    assert log is not None
+    assert log.payload_json.get("referent") == "Hygienebeauftragte H. Beispiel"
+    assert log.payload_json.get("durchfuehrung_bestaetigt") is True

@@ -120,6 +120,20 @@ Stunde nachgeholt wird.
     >> /var/log/qpr-cron.log 2>&1
 ```
 
+## Auto-Pilot-Scheduler (DGUV-Aushänge + Weiterbildungs-Tracker, A6)
+
+Täglicher Lauf um 07:30 — seedet fehlende Weiterbildungs-Tracker-Jobs
+(jede Org mit Weiterbildungs-Einträgen) und arbeitet alle fälligen
+`auto_pilot_jobs` ab. Beide Job-Services sind idempotent (DGUV: Jahres-Dedupe;
+Tracker: Audit-Log-Dedupe pro Tag) — ein doppelter Lauf verschickt nichts doppelt.
+
+```cron
+30 7 * * *  cd /opt/qpr/infra/prod && \
+  ./cron_wrap.sh auto_pilot \
+    docker exec qpr_backend_prod python -m app.services.auto_pilot.scheduler \
+    >> /var/log/qpr-cron.log 2>&1
+```
+
 Der `cron_wrap.sh`-Wrapper schreibt eine `[cron_wrap] FAIL …`-Zeile, die das
 Monitoring (Promtail/Loki) zum Alert nimmt — bitte den Marker NICHT umbenennen.
 

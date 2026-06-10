@@ -20,7 +20,7 @@ from app.core.auth import CurrentContext, require_role
 from app.db.session import get_db
 from app.models.auto_pilot_job import JOB_TYPEN, AutoPilotJob
 from app.services import audit_service
-from app.services.auto_pilot import dguv_aushaenge
+from app.services.auto_pilot import dguv_aushaenge, weiterbildungs_tracker
 
 router = APIRouter(prefix="/api/auto-pilot", tags=["auto-pilot"])
 
@@ -127,8 +127,10 @@ def list_jobs(
     Weitere Typen erscheinen erst, wenn sie aktiv konfiguriert wurden — sonst
     leuchtet die UI mit Platzhaltern, die nichts tun.
     """
-    # Default-Sichtbarkeit: dguv-aushaenge wird immer angelegt.
+    # Default-Sichtbarkeit: dguv-aushaenge + weiterbildungs-tracker werden
+    # immer angelegt (A6: der Tracker ist produktiv und soll auftauchen).
     _ensure_job(db, ctx.org_id, "dguv-aushaenge")
+    _ensure_job(db, ctx.org_id, "weiterbildungs-tracker")
     jobs = (
         db.query(AutoPilotJob)
         .filter(AutoPilotJob.org_id == ctx.org_id)
@@ -208,7 +210,36 @@ def run_now(
     """
     job = _ensure_job(db, ctx.org_id, job_typ)
 
-    if job.job_typ != "dguv-aushaenge":
+    if job.job_typ == "dguv-aushaenge":
+        atlas_repo = getattr(request.app.state, "atlas_repo", None)
+        result = dguv_aushaenge.run_for_org(
+            db,
+            org_id=ctx.org_id,
+            atlas_repo=atlas_repo,
+            actor_user_id=ctx.user.id,
+        )
+        generated_documents = result.generated_documents
+        skipped = result.skipped
+        qmb_recipients = len(result.qmb_recipients)
+        email_sent = result.email_sent
+        audit_payload = {
+            "job_typ": job.job_typ,
+            "generated_count": result.count,
+            "skipped": result.skipped,
+        }
+    elif job.job_typ == "weiterbildungs-tracker":
+        tracker_result = weiterbildungs_tracker.run_for_org(db, ctx.org_id)
+        generated_documents = []
+        skipped = []
+        qmb_recipients = 0
+        email_sent = bool(tracker_result.get("delivered"))
+        audit_payload = {
+            "job_typ": job.job_typ,
+            "due_count": tracker_result.get("count", 0),
+            "delivered": email_sent,
+            "skipped": bool(tracker_result.get("skipped")),
+        }
+    else:
         raise HTTPException(
             status_code=status.HTTP_501_NOT_IMPLEMENTED,
             detail=(
@@ -216,14 +247,6 @@ def run_now(
                 "und kann nicht manuell ausgefuehrt werden."
             ),
         )
-
-    atlas_repo = getattr(request.app.state, "atlas_repo", None)
-    result = dguv_aushaenge.run_for_org(
-        db,
-        org_id=ctx.org_id,
-        atlas_repo=atlas_repo,
-        actor_user_id=ctx.user.id,
-    )
 
     ip, ua = _client_meta(request)
     audit_service.log(
@@ -235,17 +258,13 @@ def run_now(
         entity_id=job.id,
         ip_address=ip,
         user_agent=ua,
-        payload={
-            "job_typ": job.job_typ,
-            "generated_count": result.count,
-            "skipped": result.skipped,
-        },
+        payload=audit_payload,
     )
 
     return RunNowResponse(
         job_typ=job.job_typ,
-        generated_documents=result.generated_documents,
-        skipped=result.skipped,
-        qmb_recipients=len(result.qmb_recipients),
-        email_sent=result.email_sent,
+        generated_documents=generated_documents,
+        skipped=skipped,
+        qmb_recipients=qmb_recipients,
+        email_sent=email_sent,
     )

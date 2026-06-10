@@ -13,6 +13,8 @@ import textwrap
 from datetime import date, datetime
 
 from reportlab.lib import colors
+
+from app.services import pdf_design_tokens as design
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import cm
 from reportlab.pdfgen import canvas
@@ -29,18 +31,18 @@ CONTENT_WIDTH = PAGE_W - MARGIN_LEFT - MARGIN_RIGHT
 BOTTOM_LIMIT = 2.5 * cm
 
 _AMPEL_COLORS = {
-    "gruen": colors.HexColor("#2E7D32"),
-    "gelb": colors.HexColor("#F9A825"),
-    "rot": colors.HexColor("#C62828"),
-    "grau": colors.HexColor("#9E9E9E"),
+    "gruen": design.AMPEL_GRUEN,
+    "gelb": design.AMPEL_GELB,
+    "rot": design.AMPEL_ROT,
+    "grau": design.AMPEL_GRAU,
 }
 _AMPEL_LABELS = {"gruen": "bereit", "gelb": "in Arbeit", "rot": "Handlungsbedarf", "grau": "offen"}
 
 # Priorität (engine): 0 = eingetretene Gefährdung (D/severe), 1 = offene Lücke, 2 = im Aufbau.
 _PRIO_META = {
-    0: ("Dringend – eingetretene Gefährdung", colors.HexColor("#C62828")),
-    1: ("Offene Lücke", colors.HexColor("#EF6C00")),
-    2: ("Im Aufbau", colors.HexColor("#F9A825")),
+    0: ("Dringend – eingetretene Gefährdung", design.AMPEL_ROT),
+    1: ("Offene Lücke", design.AMPEL_ORANGE),
+    2: ("Im Aufbau", design.AMPEL_GELB),
 }
 
 _ACTION_LABELS = {
@@ -98,7 +100,7 @@ def build_plan_pdf(db: Session, org_id: int, assessment_id: int) -> bytes:
 
     # ── Kopf ───────────────────────────────────────────────────────────────────
     c.setFont("Helvetica-Bold", 20)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "QPR-2026")
     c.setFont("Helvetica-Bold", 14)
     c.setFillColor(colors.black)
@@ -130,7 +132,7 @@ def build_plan_pdf(db: Session, org_id: int, assessment_id: int) -> bytes:
     # Disclaimer-Box
     box_y = PAGE_H - 9.1 * cm
     c.setFillColor(colors.HexColor("#FFF8E1"))
-    c.setStrokeColor(colors.HexColor("#F9A825"))
+    c.setStrokeColor(design.AMPEL_GELB)
     c.setLineWidth(0.8)
     c.roundRect(MARGIN_LEFT, box_y, CONTENT_WIDTH, 1.9 * cm, 4, stroke=1, fill=1)
     c.setFillColor(colors.HexColor("#8D6E00"))
@@ -150,7 +152,7 @@ def build_plan_pdf(db: Session, org_id: int, assessment_id: int) -> bytes:
     if staerken:
         y = ensure(y, 1.2 * cm)
         c.setFont("Helvetica-Bold", 12)
-        c.setFillColor(colors.HexColor("#2E7D32"))
+        c.setFillColor(design.AMPEL_GRUEN)
         c.drawString(MARGIN_LEFT, y, "Ihre Stärken")
         y -= 0.6 * cm
         for s in staerken:
@@ -167,7 +169,7 @@ def build_plan_pdf(db: Session, org_id: int, assessment_id: int) -> bytes:
             head = f"{qb_key} · {item_code}" if qb_key else item_code
             y = ensure(y, 0.9 * cm)
             c.setFont("Helvetica-Bold", 9.5)
-            c.setFillColor(colors.HexColor("#2E7D32"))
+            c.setFillColor(design.AMPEL_GRUEN)
             c.drawString(MARGIN_LEFT + 0.2 * cm, y, head)
             y -= 0.42 * cm
             c.setFont("Helvetica", 9)
@@ -183,17 +185,17 @@ def build_plan_pdf(db: Session, org_id: int, assessment_id: int) -> bytes:
     massnahmen = plan.get("massnahmen") or []
     y = ensure(y, 1.2 * cm)
     c.setFont("Helvetica-Bold", 12)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, y, "Empfohlene Maßnahmen")
     y -= 0.2 * cm
-    c.setStrokeColor(colors.HexColor("#1A3A5C"))
+    c.setStrokeColor(design.PRIMARY)
     c.setLineWidth(1.0)
     c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
     y -= 0.7 * cm
 
     if not massnahmen:
         c.setFont("Helvetica", 10)
-        c.setFillColor(colors.HexColor("#2E7D32"))
+        c.setFillColor(design.AMPEL_GRUEN)
         c.drawString(MARGIN_LEFT, y, "Keine offenen Maßnahmen – alle beantworteten Punkte sind bereit. ✓")
         y -= 0.6 * cm
 

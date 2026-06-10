@@ -240,7 +240,11 @@ export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
               required
             />
             <Input
-              label="Nachweis (URL/Pfad, optional)"
+              label={
+                form.weiterbildungs_typ === "erste-hilfe" || form.weiterbildungs_typ === "brandschutz"
+                  ? "Nachweis (URL/Pfad) — erforderlich"
+                  : "Nachweis (URL/Pfad, optional)"
+              }
               value={form.nachweis_datei_url}
               onChange={(e) =>
                 setForm({ ...form, nachweis_datei_url: e.target.value })
@@ -252,6 +256,15 @@ export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
               onChange={(e) => setForm({ ...form, notiz: e.target.value })}
             />
           </div>
+
+          {(form.weiterbildungs_typ === "erste-hilfe" || form.weiterbildungs_typ === "brandschutz") && (
+            <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded px-3 py-2">
+              Ersthelfer- und Brandschutzhelfer-Ausbildungen werden von ermächtigten
+              externen Stellen bescheinigt (DGUV V1 § 26 / ASR A2.2). Bitte den
+              Original-Nachweis hochladen bzw. verlinken — eine interne
+              Selbstbescheinigung genügt dem MD nicht.
+            </p>
+          )}
 
           {formError && <Alert tone="error">{formError}</Alert>}
 

@@ -82,6 +82,7 @@ def test_weiterbildung_crud_happy_path(client, onboarded_org):
             "absolviert_am": "2026-01-15",
             "gueltig_bis": "2028-01-15",
             "notiz": "Kurs beim DRK",
+            "nachweis_datei_url": "https://example.test/drk-bescheinigung.pdf",
         },
     )
     assert r.status_code == 201, r.text
@@ -152,7 +153,7 @@ def test_nachweis_url_javascript_scheme_rejected(client, onboarded_org):
             "/api/weiterbildungen",
             json={
                 "mitarbeiter_id": sid,
-                "weiterbildungs_typ": "erste-hilfe",
+                "weiterbildungs_typ": "hygiene",
                 "absolviert_am": "2026-01-15",
                 "gueltig_bis": "2028-01-15",
                 "nachweis_datei_url": url,
@@ -170,7 +171,7 @@ def test_nachweis_url_javascript_scheme_rejected(client, onboarded_org):
     ]:
         body = {
             "mitarbeiter_id": sid,
-            "weiterbildungs_typ": "erste-hilfe",
+            "weiterbildungs_typ": "hygiene",
             "absolviert_am": "2026-01-15",
             "gueltig_bis": "2028-01-15",
         }
@@ -189,7 +190,7 @@ def test_nachweis_url_javascript_scheme_rejected_on_update(client, onboarded_org
         "/api/weiterbildungen",
         json={
             "mitarbeiter_id": sid,
-            "weiterbildungs_typ": "erste-hilfe",
+            "weiterbildungs_typ": "hygiene",
             "absolviert_am": "2026-01-15",
             "gueltig_bis": "2028-01-15",
         },
@@ -268,6 +269,7 @@ def test_tenant_isolation_list_and_mutate(
             "weiterbildungs_typ": "brandschutz",
             "absolviert_am": "2026-01-01",
             "gueltig_bis": "2027-01-01",
+            "nachweis_datei_url": "https://example.test/bs-nachweis.pdf",
         },
     ).json()["id"]
 
@@ -328,6 +330,7 @@ def test_alerts_only_due_entries(client, onboarded_org):
         "weiterbildungs_typ": "erste-hilfe",
         "absolviert_am": (today - timedelta(days=400)).isoformat(),
         "gueltig_bis": (today - timedelta(days=1)).isoformat(),
+        "nachweis_datei_url": "https://example.test/eh-nachweis.pdf",
     })
     # 2) in 5 Tagen faellig — soll im Alert
     client.post("/api/weiterbildungen", json={
@@ -342,6 +345,7 @@ def test_alerts_only_due_entries(client, onboarded_org):
         "weiterbildungs_typ": "brandschutz",
         "absolviert_am": today.isoformat(),
         "gueltig_bis": (today + timedelta(days=90)).isoformat(),
+        "nachweis_datei_url": "https://example.test/bs-nachweis.pdf",
     })
 
     alerts = client.get("/api/weiterbildungen/alerts").json()
@@ -362,6 +366,7 @@ def test_alerts_custom_window(client, onboarded_org):
         "weiterbildungs_typ": "brandschutz",
         "absolviert_am": today.isoformat(),
         "gueltig_bis": (today + timedelta(days=60)).isoformat(),
+        "nachweis_datei_url": "https://example.test/bs-nachweis.pdf",
     })
     # mit 90-Tage-Fenster jetzt sichtbar
     assert len(client.get("/api/weiterbildungen/alerts?days=90").json()) == 1
@@ -445,3 +450,69 @@ def test_auto_pilot_skips_org_without_due_entries(db_session):
     res = weiterbildungs_tracker.run_for_org(db_session, org.id)
     assert res["count"] == 0
     assert res["skipped"] is True
+
+
+# ── A6-Härtung: Extern-Nachweis-Sperre (erste-hilfe / brandschutz) ─────────────
+
+
+def test_extern_typ_ohne_nachweis_422(client, onboarded_org):
+    sid = _create_staff(client)
+    for typ in ("erste-hilfe", "brandschutz"):
+        r = client.post("/api/weiterbildungen", json={
+            "mitarbeiter_id": sid,
+            "weiterbildungs_typ": typ,
+            "absolviert_am": "2026-01-15",
+            "gueltig_bis": "2028-01-15",
+        })
+        assert r.status_code == 422, f"{typ}: {r.text}"
+        assert "extern" in r.json()["detail"].lower()
+
+
+def test_extern_typ_mit_nachweis_201(client, onboarded_org):
+    sid = _create_staff(client)
+    r = client.post("/api/weiterbildungen", json={
+        "mitarbeiter_id": sid,
+        "weiterbildungs_typ": "erste-hilfe",
+        "absolviert_am": "2026-01-15",
+        "gueltig_bis": "2028-01-15",
+        "nachweis_datei_url": "/storage/nachweise/eh.pdf",
+    })
+    assert r.status_code == 201, r.text
+
+
+def test_extern_nachweis_darf_nicht_per_update_entfernt_werden(client, onboarded_org):
+    sid = _create_staff(client)
+    wb_id = client.post("/api/weiterbildungen", json={
+        "mitarbeiter_id": sid,
+        "weiterbildungs_typ": "brandschutz",
+        "absolviert_am": "2026-01-15",
+        "gueltig_bis": "2029-01-15",
+        "nachweis_datei_url": "https://example.test/bs.pdf",
+    }).json()["id"]
+    u = client.put(f"/api/weiterbildungen/{wb_id}", json={"nachweis_datei_url": ""})
+    assert u.status_code == 422
+
+
+def test_interner_typ_ohne_nachweis_weiterhin_ok(client, onboarded_org):
+    sid = _create_staff(client)
+    r = client.post("/api/weiterbildungen", json={
+        "mitarbeiter_id": sid,
+        "weiterbildungs_typ": "hygiene",
+        "absolviert_am": "2026-01-15",
+        "gueltig_bis": "2027-01-15",
+    })
+    assert r.status_code == 201, r.text
+
+
+def test_cert_endpoint_blockt_extern_themen(client, onboarded_org):
+    r = client.post("/api/staff", json={"first_name": "Ext", "last_name": "Ern"})
+    sid = r.json()["id"]
+    for theme in ("Ersthelfer-Auffrischung", "Erste Hilfe Grundkurs", "Brandschutzhelfer-Ausbildung"):
+        resp = client.post(f"/api/staff/{sid}/certificate", json={
+            "theme": theme,
+            "referent": "QMB T. Test",
+            "inhalte": "Inhalte der Schulung laut Curriculum der Stelle",
+            "bestaetigung": True,
+        })
+        assert resp.status_code == 422, f"{theme}: {resp.text}"
+        assert "extern" in resp.json()["detail"].lower()

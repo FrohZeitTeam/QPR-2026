@@ -15,6 +15,8 @@ import zipfile
 from datetime import date, datetime
 
 from reportlab.lib import colors
+
+from app.services import pdf_design_tokens as design
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import cm
 from reportlab.pdfgen import canvas
@@ -92,10 +94,12 @@ _DOC_TYPE_LABELS: dict[str, str] = {
 
 # Prüfteil-Vollbezeichnung
 _PRUEFTEIL_LABEL: dict[str, str] = {
-    # §71 = Zulassung/Legaldefinition des Dienstes (nicht die Prüfgrundlage); die
-    # Prüf-Verfahrensgrundlage (§§ 114 ff. SGB XI) steht separat auf dem Deckblatt (#42).
-    "1a": "Teil 1a — Ambulanter Pflegedienst (Zulassung § 71 Abs. 1 SGB XI)",
-    "1b": "Teil 1b — Ambulanter Betreuungsdienst (Zulassung § 71 Abs. 1a SGB XI)",
+    # Persona-Befund ×6 (R4/R6–R12): die §71-Zulassungsnorm neben der Dienst-Art liest
+    # sich für MD-Gutachter/QMB als falsche Prüfgrundlage. 1a führt daher die
+    # MD-relevante Norm (§ 114 SGB XI), 1b die Leistungsnorm für Betreuungsdienste
+    # (§ 36 SGB XI; § 71 Abs. 1a ist nur die Legaldefinition, nicht die Prüfgrundlage).
+    "1a": "Teil 1a — Ambulanter Pflegedienst (Qualitätsprüfung § 114 SGB XI)",
+    "1b": "Teil 1b — Ambulanter Betreuungsdienst (Leistungen § 36 SGB XI)",
 }
 
 # Erwartete (Anzeige-)Qualitätsbereiche je Prüfteil (Feinschliff):
@@ -277,7 +281,7 @@ def _build_cover_pdf(
 
     # ── Titelbereich ────────────────────────────────────────────────────
     c.setFont("Helvetica-Bold", 20)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "QPR-2026")
 
     c.setFont("Helvetica-Bold", 14)
@@ -334,7 +338,7 @@ def _build_cover_pdf(
 
     # Trennlinie
     y = yy - 1.4 * cm
-    c.setStrokeColor(colors.HexColor("#1A3A5C"))
+    c.setStrokeColor(design.PRIMARY)
     c.setLineWidth(1.5)
     c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
 
@@ -342,11 +346,11 @@ def _build_cover_pdf(
     # Gate: Selbstvorbereitung — NICHT amtliche Vollständigkeit (Falsch-grün-Schutz)
     y -= 0.5 * cm
     c.setFont("Helvetica-Bold", 12)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, y, "Vollständigkeit — Stand der Selbstvorbereitung")
     y -= 0.35 * cm
     c.setFont("Helvetica-Oblique", 7.5)
-    c.setFillColor(colors.HexColor("#555555"))
+    c.setFillColor(design.TEXT_MUTED)
     c.drawString(
         MARGIN_LEFT, y,
         "Selbstvorbereitung gegen Katalog QPR 2026 — KEINE amtliche Vollständigkeitserklärung des MD.",
@@ -363,11 +367,11 @@ def _build_cover_pdf(
 
     # Ampelfarbe für Gesamt-% (nur für freigegebene Slots)
     if pct >= 80:
-        _cov_color = colors.HexColor("#1A7A1A")   # grün (Kontrast D9 ≥4.5:1 auf weiß)
+        _cov_color = design.AMPEL_GRUEN   # grün (Kontrast D9 ≥4.5:1 auf weiß)
     elif pct >= 50:
-        _cov_color = colors.HexColor("#996600")   # gelb/amber (D9-konform auf weiß)
+        _cov_color = design.AMPEL_GELB   # gelb/amber (D9-konform auf weiß)
     else:
-        _cov_color = colors.HexColor("#CC2200")   # rot (D9-konform auf weiß)
+        _cov_color = design.AMPEL_ROT   # rot (D9-konform auf weiß)
 
     c.setFont("Helvetica-Bold", 11)
     c.setFillColor(_cov_color)
@@ -384,7 +388,7 @@ def _build_cover_pdf(
 
     # QB-Tabelle: Spalten QB | Coverage-% | Erfüllt/Erford.
     c.setFont("Helvetica-Bold", 9)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     col_qb = MARGIN_LEFT
     col_pct = MARGIN_LEFT + 5.8 * cm
     col_ist = MARGIN_LEFT + 9.0 * cm
@@ -409,11 +413,11 @@ def _build_cover_pdf(
         b_req = b["slots_required"]
         # Ampel je QB
         if b_pct >= 80:
-            _b_col = colors.HexColor("#1A7A1A")
+            _b_col = design.AMPEL_GRUEN
         elif b_pct >= 50:
-            _b_col = colors.HexColor("#996600")
+            _b_col = design.AMPEL_GELB
         else:
-            _b_col = colors.HexColor("#CC2200")
+            _b_col = design.AMPEL_ROT
 
         c.setFont("Helvetica", 9)
         c.setFillColor(colors.black)
@@ -437,11 +441,11 @@ def _build_cover_pdf(
             c.showPage()
             y = PAGE_H - 2.5 * cm
         c.setFont("Helvetica-Bold", 10)
-        c.setFillColor(colors.HexColor("#1A3A5C"))
+        c.setFillColor(design.PRIMARY)
         c.drawString(MARGIN_LEFT, y, "Prüfungskritische Lücken / Offene Punkte")
         y -= 0.1 * cm
         c.setFont("Helvetica-Oblique", 7.5)
-        c.setFillColor(colors.HexColor("#555555"))
+        c.setFillColor(design.TEXT_MUTED)
         c.drawString(MARGIN_LEFT, y,
                      "Rot = fehlt/abgelaufen  |  Orange = Entwurf/nicht freigegeben  |  Gelb = läuft demnächst ab")
         y -= 0.42 * cm
@@ -479,7 +483,7 @@ def _build_cover_pdf(
         y -= 0.2 * cm
 
     # Trennlinie vor TOC
-    c.setStrokeColor(colors.HexColor("#1A3A5C"))
+    c.setStrokeColor(design.PRIMARY)
     c.setLineWidth(1.0)
     c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
     y -= 0.4 * cm
@@ -517,14 +521,14 @@ def _build_cover_pdf(
         else:
             heading = f"{qb} — {_qb_title_for(qb, pruefteil)}"
         c.setFont("Helvetica-Bold", 11)
-        c.setFillColor(colors.HexColor("#1A3A5C"))
+        c.setFillColor(design.PRIMARY)
         c.drawString(MARGIN_LEFT, y, heading)
         y -= 0.5 * cm
 
         qb_docs = sorted(groups.get(qb, []), key=lambda d: d.created_at or datetime.min)
         if not qb_docs:
             c.setFont("Helvetica-Oblique", 9)
-            c.setFillColor(colors.HexColor("#CC3300"))
+            c.setFillColor(design.ENTWURF)
             c.drawString(MARGIN_LEFT, y, "  • Noch keine Dokumente vorhanden — bitte ergänzen")
             c.setFillColor(colors.black)
             y -= 0.4 * cm
@@ -559,13 +563,13 @@ def _build_cover_pdf(
             first_line_y = y
             for line in wrapped:
                 if warning and line == wrapped[-1]:
-                    c.setFillColor(colors.HexColor("#CC3300"))
+                    c.setFillColor(design.ENTWURF)
                 c.drawString(MARGIN_LEFT, y, line)
                 c.setFillColor(colors.black)
                 y -= 0.4 * cm
             if start_page is not None:
                 c.setFont("Helvetica", 9)
-                c.setFillColor(colors.HexColor("#1A3A5C"))
+                c.setFillColor(design.PRIMARY)
                 c.drawRightString(PAGE_W - MARGIN_RIGHT, first_line_y, f"S. {start_page}")
                 c.setFillColor(colors.black)
 
@@ -689,10 +693,10 @@ def _build_item_index_pdf(
 
     # ── Titel ───────────────────────────────────────────────────────────
     c.setFont("Helvetica-Bold", 14)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "Prüfer-Index — Nach Prüf-Item")
     c.setFont("Helvetica", 9)
-    c.setFillColor(colors.HexColor("#555555"))
+    c.setFillColor(design.TEXT_MUTED)
     c.drawString(
         MARGIN_LEFT, PAGE_H - 3.1 * cm,
         "Alle QPR-Prüfpunkte des Prüfteils mit zugeordnetem Beleg (Startseite im Gesamt-PDF). "
@@ -701,7 +705,7 @@ def _build_item_index_pdf(
     y = PAGE_H - 3.8 * cm
 
     # Trennlinie
-    c.setStrokeColor(colors.HexColor("#1A3A5C"))
+    c.setStrokeColor(design.PRIMARY)
     c.setLineWidth(1.0)
     c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
     y -= 0.45 * cm
@@ -713,7 +717,7 @@ def _build_item_index_pdf(
     col_page = PAGE_W - MARGIN_RIGHT - 1.5 * cm
 
     c.setFont("Helvetica-Bold", 8.5)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(col_code, y, "Item-Code")
     c.drawString(col_slot, y, "Slot / Prüfbereich")
     c.drawString(col_doc, y, "Beleg (Dokument)")
@@ -738,7 +742,7 @@ def _build_item_index_pdf(
                 c.showPage()
                 y = PAGE_H - 2.5 * cm
             c.setFont("Helvetica-Bold", 9)
-            c.setFillColor(colors.HexColor("#1A3A5C"))
+            c.setFillColor(design.PRIMARY)
             c.drawString(MARGIN_LEFT, y, f"{this_qb} — {_qb_title_for(this_qb, pruefteil)}")
             y -= 0.38 * cm
             _last_qb = this_qb
@@ -753,9 +757,9 @@ def _build_item_index_pdf(
         if not entry["documents"]:
             # Kein Beleg — prüfungsrelevante Information
             c.setFont("Helvetica", 8.5)
-            c.setFillColor(colors.HexColor("#CC2200"))
+            c.setFillColor(design.AMPEL_ROT)
             c.drawString(col_code, y, ic)
-            c.setFillColor(colors.HexColor("#555555"))
+            c.setFillColor(design.TEXT_MUTED)
             c.drawString(col_slot, y, slot_title_short)
             c.drawString(col_doc, y, "— kein Beleg hinterlegt")
             c.drawString(col_page, y, "—")
@@ -776,7 +780,7 @@ def _build_item_index_pdf(
                     c.drawString(col_code, y, ic)
                     c.drawString(col_slot, y, slot_title_short)
                 c.drawString(col_doc, y, doc_title_short)
-                c.setFillColor(colors.HexColor("#1A3A5C"))
+                c.setFillColor(design.PRIMARY)
                 c.drawString(col_page, y, sp_str)
                 c.setFillColor(colors.black)
                 y -= 0.36 * cm
@@ -794,7 +798,7 @@ def _build_checklist_pdf(pruefteil: str, docs: list[Document]) -> bytes:
     c = canvas.Canvas(buf, pagesize=A4)
 
     c.setFont("Helvetica-Bold", 16)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "Checkliste — Offene Punkte")
     c.setFont("Helvetica", 10)
     c.setFillColor(colors.black)
@@ -815,7 +819,7 @@ def _build_checklist_pdf(pruefteil: str, docs: list[Document]) -> bytes:
             c.showPage()
             y = PAGE_H - 2.5 * cm
         c.setFont("Helvetica-Bold", 11)
-        c.setFillColor(colors.HexColor("#1A3A5C"))
+        c.setFillColor(design.PRIMARY)
         c.drawString(MARGIN_LEFT, y, f"{qb} — {_qb_title_for(qb, pruefteil)}")
         y -= 0.55 * cm
         c.setFont("Helvetica", 9)

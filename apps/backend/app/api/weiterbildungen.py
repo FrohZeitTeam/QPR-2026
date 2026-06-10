@@ -28,6 +28,7 @@ from sqlalchemy.orm import Session
 from app.core.auth import CurrentContext, get_current_context, require_role
 from app.db.session import get_db
 from app.models.mitarbeiter_weiterbildung import (
+    EXTERN_WEITERBILDUNGS_TYPEN,
     MitarbeiterWeiterbildung,
     WEITERBILDUNGS_TYPEN,
 )
@@ -155,6 +156,22 @@ def list_alerts(
     return result
 
 
+
+
+_EXTERN_SPERRE_DETAIL = (
+    "Für diesen Typ ist ein extern ausgestellter Nachweis erforderlich "
+    "(z. B. Bescheinigung der ermächtigten Ausbildungsstelle, DGUV V1 § 26 / "
+    "ASR A2.2). Bitte den Nachweis als Datei/Link in nachweis_datei_url "
+    "hinterlegen — eine interne Selbstbescheinigung genügt nicht."
+)
+
+
+def _enforce_extern_nachweis(typ: str, nachweis_datei_url: str | None) -> None:
+    """A6-Härtung: extern auszustellende Nachweise nicht ohne Beleg erfassen."""
+    if typ in EXTERN_WEITERBILDUNGS_TYPEN and not (nachweis_datei_url or "").strip():
+        raise HTTPException(status_code=422, detail=_EXTERN_SPERRE_DETAIL)
+
+
 @router.post("", response_model=WeiterbildungResponse, status_code=status.HTTP_201_CREATED)
 def create_weiterbildung(
     payload: WeiterbildungCreateRequest,
@@ -169,6 +186,8 @@ def create_weiterbildung(
             status_code=422,
             detail="gueltig_bis darf nicht vor absolviert_am liegen",
         )
+
+    _enforce_extern_nachweis(payload.weiterbildungs_typ, payload.nachweis_datei_url)
 
     wb = MitarbeiterWeiterbildung(
         org_id=ctx.org_id,
@@ -212,6 +231,8 @@ def update_weiterbildung(
             status_code=422,
             detail="gueltig_bis darf nicht vor absolviert_am liegen",
         )
+
+    _enforce_extern_nachweis(wb.weiterbildungs_typ, wb.nachweis_datei_url)
 
     db.commit()
     db.refresh(wb)

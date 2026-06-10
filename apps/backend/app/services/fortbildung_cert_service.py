@@ -20,6 +20,8 @@ import re
 from datetime import date, datetime
 
 from reportlab.lib import colors
+
+from app.services import pdf_design_tokens as design
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import cm
 from reportlab.lib.utils import ImageReader
@@ -41,7 +43,7 @@ MARGIN_LEFT = 2.5 * cm
 MARGIN_RIGHT = 2.5 * cm
 CONTENT_WIDTH = PAGE_W - MARGIN_LEFT - MARGIN_RIGHT
 
-_NAVY = colors.HexColor("#1A3A5C")
+_NAVY = design.PRIMARY
 
 
 def _fmt_date(d: date | None) -> str:
@@ -91,6 +93,8 @@ def build_certificate_pdf(
     theme: str,
     training_date: date | None,
     hours: float | int | None = None,
+    referent: str | None = None,
+    inhalte: str | None = None,
 ) -> bytes:
     """Erzeugt das Teilnahmebescheinigungs-PDF als Bytes."""
     buf = io.BytesIO()
@@ -122,7 +126,7 @@ def build_certificate_pdf(
     c.setFillColor(_NAVY)
     c.drawString(text_x, top - 0.2 * cm, org_name or "Pflegedienst")
     c.setFont("Helvetica", 8)
-    c.setFillColor(colors.HexColor("#555555"))
+    c.setFillColor(design.TEXT_MUTED)
     addr_parts = []
     if getattr(org, "street", None):
         addr_parts.append(org.street)
@@ -145,7 +149,7 @@ def build_certificate_pdf(
     c.drawCentredString(PAGE_W / 2, y, "Teilnahmebescheinigung")
     y -= 0.8 * cm
     c.setFont("Helvetica", 12)
-    c.setFillColor(colors.HexColor("#555555"))
+    c.setFillColor(design.TEXT_MUTED)
     c.drawCentredString(PAGE_W / 2, y, "Fortbildungsnachweis")
 
     # ── Fließtext ────────────────────────────────────────────────────────
@@ -185,7 +189,26 @@ def build_certificate_pdf(
         # ganzzahlig ohne Nachkommastelle anzeigen
         h_val = int(hours) if float(hours).is_integer() else hours
         _row("Umfang:", f"{h_val} Unterrichtseinheiten / Stunden")
+    if referent and referent.strip():
+        _row("Referent:in:", referent.strip())
     _row("Ausstellende Stelle:", _issuer_name(org) or "—")
+
+    # Inhalte (A6-Härtung): stichpunktartige Wiedergabe der vermittelten
+    # Inhalte — macht die Bescheinigung prüffest statt Ein-Klick-Behauptung.
+    if inhalte and inhalte.strip():
+        c.setFont("Helvetica-Bold", 11)
+        c.setFillColor(colors.HexColor("#444444"))
+        c.drawString(label_x, y, "Inhalte:")
+        c.setFont("Helvetica", 10)
+        c.setFillColor(colors.black)
+        inhalt_lines = _wrap(inhalte.strip(), 70)
+        if len(inhalt_lines) > 8:
+            inhalt_lines = inhalt_lines[:8]
+            inhalt_lines[-1] = inhalt_lines[-1].rstrip(".") + " …"
+        for line in inhalt_lines:
+            c.drawString(val_x, y, line)
+            y -= 0.55 * cm
+        y -= 0.25 * cm
 
     # ── Konservativer Hinweis ────────────────────────────────────────────
     y -= 0.4 * cm
@@ -216,7 +239,7 @@ def build_certificate_pdf(
     c.setLineWidth(0.75)
     c.line(line_x0, sign_y, PAGE_W - MARGIN_RIGHT, sign_y)
     c.setFont("Helvetica", 9)
-    c.setFillColor(colors.HexColor("#555555"))
+    c.setFillColor(design.TEXT_MUTED)
     c.drawString(line_x0, sign_y - 0.45 * cm, "Unterschrift / Stempel der Einrichtung")
 
     # ── Footer ───────────────────────────────────────────────────────────
@@ -261,12 +284,15 @@ def create_and_store_certificate(
     training_date: date | None,
     hours: float | int | None,
     user_id: int | None,
+    referent: str | None = None,
+    inhalte: str | None = None,
 ):
     """Erzeugt das Zertifikat-PDF, legt es als Document ab (org-scoped,
     freigegeben → zählt sofort in der Prüfungsmappe) und gibt das Document zurück.
     """
     pdf_bytes = build_certificate_pdf(
         org, staff, theme=theme, training_date=training_date, hours=hours,
+        referent=referent, inhalte=inhalte,
     )
 
     title = (
@@ -304,6 +330,11 @@ def create_and_store_certificate(
         action="staff.certificate.create",
         entity_type="document",
         entity_id=doc.id,
-        payload={"staff_id": staff.id, "theme": _safe_title_part(theme, 120)},
+        payload={
+            "staff_id": staff.id,
+            "theme": _safe_title_part(theme, 120),
+            "referent": _safe_title_part(referent or "", 120),
+            "durchfuehrung_bestaetigt": True,
+        },
     )
     return doc

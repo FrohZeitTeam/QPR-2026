@@ -37,6 +37,7 @@ import { MappeShareCard } from "@/components/documents/MappeShareCard";
 import { PageHeader, Button, Alert, Spinner, Card, Toast } from "@/components/ui";
 import type { ToastState } from "@/components/ui";
 import { EmailVerifyBanner } from "@/components/ui/EmailVerifyBanner";
+import { StammdatenBanner } from "@/components/ui/StammdatenBanner";
 import { useAuth } from "@/lib/auth-context";
 import {
   DokumenteTabBar,
@@ -337,6 +338,8 @@ export default function DokumentePage() {
       {user && user.verified_email === false && (
         <EmailVerifyBanner verified={false} email={user.email} />
       )}
+
+      {!orgLoading && <StammdatenBanner org={org} />}
 
       {!orgLoading && isDemo && (
         <Alert tone="warning" title="Testphase">

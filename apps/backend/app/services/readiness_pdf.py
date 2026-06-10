@@ -15,6 +15,8 @@ import textwrap
 from datetime import date, datetime
 
 from reportlab.lib import colors
+
+from app.services import pdf_design_tokens as design
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import cm
 from reportlab.pdfgen import canvas
@@ -31,14 +33,14 @@ CONTENT_WIDTH = PAGE_W - MARGIN_LEFT - MARGIN_RIGHT
 
 # Farb-/Label-Zuordnung je (typ-normalisiertem) Item-Status.
 _STATUS_COLORS = {
-    "A": colors.HexColor("#2E7D32"),
-    "B": colors.HexColor("#F9A825"),
-    "C": colors.HexColor("#EF6C00"),
-    "D": colors.HexColor("#C62828"),
-    "ja": colors.HexColor("#2E7D32"),
-    "nein": colors.HexColor("#C62828"),
-    "bearbeitet": colors.HexColor("#2E7D32"),
-    "offen": colors.HexColor("#9E9E9E"),
+    "A": design.AMPEL_GRUEN,
+    "B": design.AMPEL_GELB,
+    "C": design.AMPEL_ORANGE,
+    "D": design.AMPEL_ROT,
+    "ja": design.AMPEL_GRUEN,
+    "nein": design.AMPEL_ROT,
+    "bearbeitet": design.AMPEL_GRUEN,
+    "offen": design.AMPEL_GRAU,
     "entfaellt": colors.grey,
     "tnz": colors.grey,
 }
@@ -162,7 +164,7 @@ def build_report_pdf(
 
     # ── Deckblatt ────────────────────────────────────────────────────────────
     c.setFont("Helvetica-Bold", 20)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "QPR-2026")
 
     c.setFont("Helvetica-Bold", 14)
@@ -191,7 +193,7 @@ def build_report_pdf(
     c.setFillColor(colors.black)
     c.drawString(MARGIN_LEFT, label_y, label)
     label_w = c.stringWidth(label, "Helvetica-Bold", 13)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT + label_w + 0.4 * cm, label_y, pct)
     # Klarstellung: Bearbeitungsstand ist keine Qualitätsnote
     c.setFont("Helvetica", 8.5)
@@ -201,7 +203,7 @@ def build_report_pdf(
     # Disclaimer-Box (prominent, da Self-Assessment ≠ amtliche Prüfung)
     box_y = PAGE_H - 9.6 * cm
     c.setFillColor(colors.HexColor("#FFF8E1"))
-    c.setStrokeColor(colors.HexColor("#F9A825"))
+    c.setStrokeColor(design.AMPEL_GELB)
     c.setLineWidth(0.8)
     c.roundRect(MARGIN_LEFT, box_y, CONTENT_WIDTH, 1.9 * cm, 4, stroke=1, fill=1)
     c.setFillColor(colors.HexColor("#8D6E00"))
@@ -216,7 +218,7 @@ def build_report_pdf(
 
     # Trennlinie
     y = PAGE_H - 10.4 * cm
-    c.setStrokeColor(colors.HexColor("#1A3A5C"))
+    c.setStrokeColor(design.PRIMARY)
     c.setLineWidth(1.5)
     c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
 
@@ -236,15 +238,15 @@ def build_report_pdf(
     for _asp in catalog_tree:
         _qb_titles.setdefault(_asp.qb_key, _asp.qb_title)
     _ampel_colors = {
-        "gruen": colors.HexColor("#2E7D32"),
-        "gelb": colors.HexColor("#F9A825"),
-        "rot": colors.HexColor("#C62828"),
+        "gruen": design.AMPEL_GRUEN,
+        "gelb": design.AMPEL_GELB,
+        "rot": design.AMPEL_ROT,
     }
     _ampel_labels = {"gruen": "bereit", "gelb": "in Arbeit", "rot": "Handlungsbedarf"}
 
     y -= 1.0 * cm
     c.setFont("Helvetica-Bold", 12)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, y, "Überblick je Qualitätsbereich")
     y -= 0.65 * cm
     for qb_key in sorted(scores["qb_scores"].keys()):
@@ -281,7 +283,7 @@ def build_report_pdf(
 
     y -= 0.45 * cm
     c.setFont("Helvetica-Bold", 12)
-    c.setFillColor(colors.HexColor("#1A3A5C"))
+    c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, y, "Wichtigste offene Punkte")
     y -= 0.6 * cm
     if not crit:
@@ -324,7 +326,7 @@ def build_report_pdf(
 
         # QB-Header
         c.setFont("Helvetica-Bold", 13)
-        c.setFillColor(colors.HexColor("#1A3A5C"))
+        c.setFillColor(design.PRIMARY)
         c.drawString(MARGIN_LEFT, y, f"{qb_key}: {_truncate(qb_title, 70)}")
         y -= 0.6 * cm
 
@@ -348,7 +350,7 @@ def build_report_pdf(
         y -= 0.4 * cm
 
         # Trennlinie
-        c.setStrokeColor(colors.HexColor("#1A3A5C"))
+        c.setStrokeColor(design.PRIMARY)
         c.setLineWidth(0.8)
         c.line(MARGIN_LEFT, y, PAGE_W - MARGIN_RIGHT, y)
         y -= 0.5 * cm
@@ -377,7 +379,7 @@ def build_report_pdf(
                 raw_status = answers_by_item_id.get(item.id)
                 disp = _normalize_for_display(raw_status, aspect_typ)
                 status_label = _STATUS_LABELS.get(disp, disp)
-                st_color = _STATUS_COLORS.get(disp, colors.HexColor("#9E9E9E"))
+                st_color = _STATUS_COLORS.get(disp, design.AMPEL_GRAU)
 
                 c.setFont("Helvetica", 8)
                 c.setFillColor(colors.black)
@@ -400,7 +402,7 @@ def build_report_pdf(
                             y = PAGE_H - 2.5 * cm
                         c.setFont("Helvetica-Oblique", 7.5)
                         # #44: einheitliche Navy-Akzentfarbe (kein Teal-Split)
-                        c.setFillColor(colors.HexColor("#1A3A5C"))
+                        c.setFillColor(design.PRIMARY)
                         c.drawString(MARGIN_LEFT + 2.2 * cm, y, _truncate(f"Ihr Vorgehen: {note}", 90))
                         y -= 0.34 * cm
 
@@ -414,7 +416,7 @@ def build_report_pdf(
         y = PAGE_H - 2.5 * cm
 
         c.setFont("Helvetica-Bold", 14)
-        c.setFillColor(colors.HexColor("#1A3A5C"))
+        c.setFillColor(design.PRIMARY)
         c.drawString(MARGIN_LEFT, y, "Lückenliste — Handlungsbedarf")
         y -= 0.5 * cm
         c.setFont("Helvetica", 10)
@@ -434,7 +436,7 @@ def build_report_pdf(
                 y = PAGE_H - 2.5 * cm
 
             c.setFont("Helvetica-Bold", 11)
-            c.setFillColor(colors.HexColor("#1A3A5C"))
+            c.setFillColor(design.PRIMARY)
             c.drawString(MARGIN_LEFT, y, f"{qb_key} ({len(gaps)} Lücken)")
             y -= 0.5 * cm
 
@@ -456,7 +458,7 @@ def build_report_pdf(
                 if gap.get("negative_folgen"):
                     tag += " · neg. Folgen"
                 c.setFont("Helvetica-Bold", 7)
-                c.setFillColor(_STATUS_COLORS.get(gst, colors.HexColor("#9E9E9E")))
+                c.setFillColor(_STATUS_COLORS.get(gst, design.AMPEL_GRAU))
                 c.drawRightString(PAGE_W - MARGIN_RIGHT, y, tag)
                 y -= 0.35 * cm
 

@@ -179,6 +179,23 @@ def create_certificate(
             status_code=422, detail="Thema der Fortbildung ist erforderlich"
         )
 
+    # A6-Härtung: extern auszustellende Qualifikationen (Ersthelfer- /
+    # Brandschutzhelfer-Ausbildung) dürfen nicht als interne
+    # Teilnahmebescheinigung erzeugt werden — der MD erwartet den Nachweis
+    # der ermächtigten Stelle. Stattdessen: Original-Nachweis hochladen
+    # bzw. im Weiterbildungs-Tracker verlinken.
+    _extern_theme = theme.lower()
+    if any(k in _extern_theme for k in ("ersthelfer", "erste-hilfe", "erste hilfe", "brandschutzhelfer")):
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "Dieses Thema erfordert einen extern ausgestellten Nachweis "
+                "(ermächtigte Ausbildungsstelle, DGUV V1 § 26 / ASR A2.2). "
+                "Bitte den Original-Nachweis hochladen statt eine interne "
+                "Teilnahmebescheinigung zu erzeugen."
+            ),
+        )
+
     org = get_organization_by_id(db, ctx.org_id)
     if org is None:
         raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
@@ -191,6 +208,8 @@ def create_certificate(
         training_date=training_date,
         hours=hours,
         user_id=ctx.user.id,
+        referent=payload.referent,
+        inhalte=payload.inhalte,
     )
     return doc
 
