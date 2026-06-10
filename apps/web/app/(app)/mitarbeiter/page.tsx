@@ -66,14 +66,14 @@ export default function MitarbeiterPage() {
           <CardBody className="px-6 py-5">
             {staffList.length === 0 ? (
               <p className="text-sm text-gray-500">
-                Bitte zuerst Mitarbeiter:innen anlegen — dann koennen Sie
+                Bitte zuerst Mitarbeiter:innen anlegen — dann können Sie
                 jaehrliche Pflicht-Schulungen (Erste-Hilfe, Hygiene,
                 Brandschutz, Datenschutz) hier tracken.
               </p>
             ) : (
               <div className="space-y-3">
                 <label className="block text-sm font-medium text-gray-700">
-                  Mitarbeiter:in waehlen
+                  Mitarbeiter:in wählen
                   <select
                     value={selectedStaffId ?? ""}
                     onChange={(e) =>

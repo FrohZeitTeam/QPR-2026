@@ -164,7 +164,7 @@ export function MappenSnapshotsPanel() {
               value={label}
               onChange={(e) => setLabel(e.target.value)}
               maxLength={120}
-              placeholder="z.B. Vor Pruefung Mai 2026"
+              placeholder="z. B. Vor Prüfung Mai 2026"
               disabled={creating}
               autoFocus
             />

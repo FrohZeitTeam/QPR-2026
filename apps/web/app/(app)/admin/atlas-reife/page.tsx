@@ -252,7 +252,7 @@ export default function AtlasReifeAdminPage() {
       <div className="max-w-2xl">
         <PageHeader
           title="Atlas-Reife"
-          description="Interner Bereich — nur fuer das R&D-Team."
+          description="Interner Bereich — nur für das R&D-Team."
         />
         <Card>
           <CardBody>
@@ -272,7 +272,7 @@ export default function AtlasReifeAdminPage() {
       </div>
       <PageHeader
         title="Atlas-Reifegrad-Workspace"
-        description="Setze pro Pflicht den Reifegrad (entwurf → review → freigegeben). Default-Filter zeigt offene Review-Kandidaten. Aenderungen werden mit Begruendung im Audit-Trail protokolliert."
+        description="Setze pro Pflicht den Reifegrad (entwurf → review → freigegeben). Default-Filter zeigt offene Review-Kandidaten. Änderungen werden mit Begründung im Audit-Trail protokolliert."
       />
 
       {stats && (

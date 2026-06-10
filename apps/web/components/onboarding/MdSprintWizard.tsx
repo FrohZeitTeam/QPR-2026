@@ -106,7 +106,7 @@ export function MdSprintWizard() {
         <CardBody className="space-y-4">
           <header className="border-b border-gray-100 pb-3">
             <h2 className="text-lg font-semibold text-petrol-800">
-              MD-Sprint: Inferenz laeuft
+              MD-Sprint: Inferenz läuft
             </h2>
             <p className="mt-1 text-xs text-gray-500">
               Wir leiten gerade die MD-relevanten Pflichten ab. Das dauert
@@ -117,7 +117,7 @@ export function MdSprintWizard() {
           {inferenzRunning && (
             <div className="flex items-center gap-3 rounded-md border border-petrol-200 bg-petrol-50 px-4 py-3 text-sm text-petrol-800">
               <Spinner size={18} />
-              Atlas-Inferenz laeuft — MD-Pruefset wird gewichtet …
+              Atlas-Inferenz läuft — MD-Prüfset wird gewichtet …
             </div>
           )}
 
@@ -130,7 +130,7 @@ export function MdSprintWizard() {
                   type="button"
                   onClick={() => setPhase("stammdaten")}
                 >
-                  Zurueck zu Stammdaten
+                  Zurück zu Stammdaten
                 </Button>
               </div>
             </Alert>

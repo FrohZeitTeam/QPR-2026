@@ -104,7 +104,7 @@ function ReifegradBadge({ reifegrad }: { reifegrad: Reifegrad }) {
 function DisclaimerPill() {
   return (
     <Badge tone="orange" className="border-amber-400">
-      <span title="Entwurfsstatus — bitte zusaetzlich pruefen">! Entwurf-Hinweis</span>
+      <span title="Entwurfsstatus — bitte zusätzlich prüfen">! Entwurf-Hinweis</span>
     </Badge>
   );
 }

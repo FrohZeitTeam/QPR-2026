@@ -70,8 +70,8 @@ export function QuickActions({
         variant="snapshot"
         href="/cockpit/mappe"
         icon="📸"
-        title="Snapshot fuer MD-Pruefung"
-        sub="Pruefungsmappe sichern"
+        title="Snapshot für MD-Prüfung"
+        sub="Prüfungsmappe sichern"
       />
     </div>
   );

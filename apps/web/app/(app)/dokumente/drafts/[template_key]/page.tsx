@@ -281,7 +281,7 @@ export default function DocumentDraftEditorPage() {
             value={html}
             onChange={setHtml}
             ctx={ctx}
-            placeholder="Text eingeben — '/' fuer Variablen, [[slot:key]] fuer eigene Absaetze"
+            placeholder="Text eingeben — '/' für Variablen, [[slot:key]] für eigene Absätze"
           />
           <p className="mt-3 text-xs text-slate-500">
             Tipp: <code>/</code> oeffnet den Variablen-Selector.

@@ -119,7 +119,7 @@ export function MappeItemRow({
           </span>
           {reifegrad === "review" && (
             <span
-              title="In Review — noch nicht juristisch geprueft"
+              title="In Review — noch nicht juristisch geprüft"
               className="inline-flex items-center gap-1 rounded-full border border-orange-300 bg-orange-50 px-2 py-0.5 text-[11px] text-orange-700"
             >
               ! pruefen

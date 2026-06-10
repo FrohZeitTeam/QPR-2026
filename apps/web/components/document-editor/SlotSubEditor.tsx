@@ -135,7 +135,7 @@ export function SlotSubEditor({
         value={value}
         onChange={(e) => setValue(e.target.value)}
         disabled={loading || !keyOk}
-        placeholder="Inhalt fuer diesen Absatz eingeben"
+        placeholder="Inhalt für diesen Absatz eingeben"
         className="min-h-[8rem] w-full rounded-md border border-slate-200 p-3 font-mono text-sm"
       />
       <div className="mt-2 flex justify-end gap-2">

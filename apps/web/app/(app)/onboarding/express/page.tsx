@@ -23,15 +23,15 @@ export default function OnboardingExpressPage() {
   return (
     <div className="max-w-4xl mx-auto">
       <PageHeader
-        title="Express: Morgen-Pruefung"
-        description="In 15-20 Minuten zum Tier-A-bestaetigten Stand — ohne den vollen Profil-Wizard."
+        title="Express: Morgen ist Prüfung"
+        description="In 15-20 Minuten zum Tier-A-bestätigten Stand — ohne den vollen Profil-Wizard."
       />
       {/* Issue #279: Cross-Link zum MD-Sprint — fuer User die nicht eine
           beliebige Pruefung morgen haben, sondern gezielt den MD-Pruefset
           vorbereiten wollen. Bewusst dezent unter dem Header. */}
       <div className="mb-4 flex items-center gap-2 rounded-md border border-petrol-200 bg-petrol-50 px-3 py-2 text-sm text-petrol-800">
         <span aria-hidden>🩺</span>
-        <span>Nur die MD-Pruefung vorbereiten?</span>
+        <span>Nur die MD-Prüfung vorbereiten?</span>
         <Link
           href="/onboarding/md-sprint"
           className="font-semibold underline underline-offset-2 text-petrol-700 hover:text-petrol-900"

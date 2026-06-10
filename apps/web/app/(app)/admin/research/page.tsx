@@ -396,7 +396,7 @@ export default function ResearchAdminPage() {
       <div className="max-w-2xl">
         <PageHeader
           title="R&D Research"
-          description="Interner Bereich — nur fuer das R&D-Team."
+          description="Interner Bereich — nur für das R&D-Team."
         />
         <Card>
           <CardBody>
@@ -422,7 +422,7 @@ export default function ResearchAdminPage() {
       </div>
       <PageHeader
         title="R&D Research — Atlas-Anreicherung"
-        description="Pro Frage: ausfuehrliche Recherche-Antwort hochladen, juristisches Review triggern, ins Pflicht-YAML uebersetzen. Vom Wissen zur freigegebenen Atlas-Pflicht in drei Schritten."
+        description="Pro Frage: ausführliche Recherche-Antwort hochladen, juristisches Review anstoßen, ins Pflicht-YAML übersetzen. Vom Wissen zur freigegebenen Atlas-Pflicht in drei Schritten."
       />
 
       <StatusTileGrid tiles={tiles} />

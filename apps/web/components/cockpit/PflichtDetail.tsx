@@ -382,7 +382,7 @@ export function PflichtDetail({
                   </h3>
                   <p className="mb-2 text-xs text-gray-500">
                     Kurz aufnehmen, transkribieren lassen und als datierte
-                    Protokoll-Notiz an diese Pflicht anhaengen.
+                    Protokoll-Notiz an diese Pflicht anhängen.
                   </p>
                   <VoiceRecorder
                     pflichtId={pflicht.id}

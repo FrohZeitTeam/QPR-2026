@@ -57,7 +57,7 @@ export function TrialBanner({ org }: TrialBannerProps) {
           Testphase{daysText ? ` · ${daysText}` : ""}
         </span>
         <span className="text-petrol-800">
-          Voller Funktionsumfang aktiv. Fuer dauerhaften Zugriff:
+          Voller Funktionsumfang aktiv. Für dauerhaften Zugriff:
         </span>
         {isInhaberRole ? (
           <CheckoutButton

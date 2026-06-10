@@ -86,7 +86,7 @@ function vergleichLine(score: ComplianceScore | null): {
   delta: string | null;
   tone: "ok" | "warn" | "neutral";
 } {
-  if (!score) return { label: "Score wird geladen", delta: null, tone: "neutral" };
+  if (!score) return { label: "Wird berechnet …", delta: null, tone: "neutral" };
   if (score.score_prozent === null) {
     return { label: "Noch nicht bewertbar", delta: null, tone: "neutral" };
   }

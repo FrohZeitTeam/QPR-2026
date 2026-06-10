@@ -164,8 +164,8 @@ export default function CockpitMappePage() {
     <div className="mx-auto max-w-7xl space-y-4">
       {/* Top-Bar mit Fortschrittsring + Action-Buttons */}
       <MappeTopBar
-        title="Pruefungsmappe"
-        subtitle="Reihenfolge per Drag&Drop aendern · Live-PDF aktualisiert sich automatisch"
+        title="Prüfungsmappe"
+        subtitle="Reihenfolge per Drag&Drop ändern · Live-PDF aktualisiert sich automatisch"
         progress={0.87}
         itemsTotal={6}
         itemsDone={5}
@@ -208,7 +208,7 @@ export default function CockpitMappePage() {
               className="!text-white hover:!bg-white/15"
               aria-label="Vorschau aktualisieren"
             >
-              {loading ? "Laedt…" : "Aktualisieren"}
+              {loading ? "Lädt …" : "Aktualisieren"}
             </Button>
           </div>
 
@@ -229,7 +229,7 @@ export default function CockpitMappePage() {
             )}
             {pdfUrl && (
               <iframe
-                title="Pruefungsmappe — Vorschau"
+                title="Prüfungsmappe — Vorschau"
                 src={pdfUrl}
                 className="h-full w-full"
               />

@@ -594,7 +594,7 @@ export function ChatWindow() {
         if (err instanceof StreamHttpError) {
           if (err.status === 503) {
             setSendError(
-              "Der QM-Chat ist gerade nicht verfuegbar (KI-Service nicht konfiguriert). "
+              "Der QM-Chat ist gerade nicht verfügbar (KI-Service nicht konfiguriert). "
               + "Bitte spaeter erneut versuchen.",
             );
           } else if (err.status === 429) {
@@ -603,7 +603,7 @@ export function ChatWindow() {
               + "Bitte versuche es in einer Stunde erneut.",
             );
           } else if (err.status === 403) {
-            setSendError("Diese Funktion ist nur fuer Inhaber/QMB verfuegbar.");
+            setSendError("Diese Funktion ist nur für Inhaber:innen und QMB verfügbar.");
           } else {
             setSendError(err.detail);
           }

@@ -25,9 +25,9 @@ import type { Metadata } from "next";
 import { DashboardClient } from "@/components/dashboard/DashboardClient";
 
 export const metadata: Metadata = {
-  title: "Dashboard – Readiness-Check",
+  title: "Start – QM-Cockpit",
   description:
-    "Überblick über Ihren Vorbereitungsstand auf die MD-Qualitätsprüfung: Bearbeitungsstand, Qualitätsbereiche und dringendste Lücken auf einen Blick.",
+    "Ihre Lage auf einen Blick: Pflichtenstatus, Prüfungsmappe, anstehende Fälligkeiten und was der Auto-Pilot erledigt hat.",
 };
 
 export default function DashboardPage() {

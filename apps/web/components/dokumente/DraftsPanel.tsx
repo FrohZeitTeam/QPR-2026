@@ -173,7 +173,7 @@ export function DraftsPanel({ filter, onCountChange }: DraftsPanelProps) {
       {!loading && !error && drafts.length > 0 && visible.length === 0 && (
         <EmptyState
           title="Keine Drafts passen zum Filter"
-          description="Passen Sie den Filter an oder loeschen Sie ihn."
+          description="Passen Sie den Filter an oder löschen Sie ihn."
         />
       )}
 

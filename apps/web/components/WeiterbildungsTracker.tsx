@@ -73,9 +73,9 @@ function statusTone(days: number): {
   label: string;
 } {
   if (days < 0) return { tone: "red", label: `${Math.abs(days)} Tage abgelaufen` };
-  if (days <= 30) return { tone: "orange", label: `in ${days} Tagen faellig` };
-  if (days <= 90) return { tone: "petrol", label: `in ${days} Tagen faellig` };
-  return { tone: "gray", label: `gueltig bis ${days} Tage` };
+  if (days <= 30) return { tone: "orange", label: `in ${days} Tagen fällig` };
+  if (days <= 90) return { tone: "petrol", label: `in ${days} Tagen fällig` };
+  return { tone: "gray", label: `noch ${days} Tage gültig` };
 }
 
 export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
@@ -161,7 +161,7 @@ export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
   async function remove(w: Weiterbildung) {
     if (
       !window.confirm(
-        `Weiterbildung „${WEITERBILDUNGS_TYP_LABELS[w.weiterbildungs_typ]}" wirklich loeschen?`,
+        `Weiterbildung „${WEITERBILDUNGS_TYP_LABELS[w.weiterbildungs_typ]}" wirklich löschen?`,
       )
     )
       return;
@@ -169,14 +169,14 @@ export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
       await apiFetch(`/api/weiterbildungen/${w.id}`, { method: "DELETE" });
       load();
     } catch {
-      setError("Loeschen fehlgeschlagen.");
+      setError("Löschen fehlgeschlagen.");
     }
   }
 
   if (loading) {
     return (
       <div className="flex items-center gap-2 text-gray-500 text-sm">
-        <Spinner size={16} /> Laedt …
+        <Spinner size={16} /> Lädt …
       </div>
     );
   }
@@ -185,8 +185,8 @@ export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-gray-600">
-          Jaehrliche Pflicht-Weiterbildungen (Erste-Hilfe, Hygiene, Brandschutz,
-          Datenschutz) — Cockpit alarmiert ab 30 Tagen vor Ablauf.
+          Jährliche Pflicht-Weiterbildungen (Erste-Hilfe, Hygiene, Brandschutz,
+          Datenschutz) — das Cockpit erinnert ab 30 Tagen vor Ablauf.
         </p>
         {canManage && (
           <Button size="sm" onClick={openCreate} className="shrink-0">
@@ -231,7 +231,7 @@ export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
               required
             />
             <Input
-              label="Gueltig bis"
+              label="Gültig bis"
               type="date"
               value={form.gueltig_bis}
               onChange={(e) =>
@@ -307,7 +307,7 @@ export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
                     <Badge tone={st.tone}>{st.label}</Badge>
                   </div>
                   <div className="text-xs text-gray-500 mt-1">
-                    Absolviert am {w.absolviert_am} · gueltig bis {w.gueltig_bis}
+                    Absolviert am {w.absolviert_am} · gültig bis {w.gueltig_bis}
                   </div>
                   {w.notiz && (
                     <div className="text-xs text-gray-600 mt-1">{w.notiz}</div>
@@ -346,7 +346,7 @@ export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
                     <button
                       type="button"
                       onClick={() => remove(w)}
-                      title="Loeschen"
+                      title="Löschen"
                       className="h-8 w-8 grid place-items-center rounded-md border border-gray-200 bg-white text-gray-500 hover:text-ampel-rot"
                     >
                       <svg

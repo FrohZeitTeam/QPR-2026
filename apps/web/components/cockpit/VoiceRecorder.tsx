@@ -273,7 +273,7 @@ export function VoiceRecorder({ pflichtId, onAttached }: VoiceRecorderProps) {
             aria-hidden
             className="inline-block h-3 w-3 animate-pulse rounded-full bg-red-500"
           />
-          <span className="text-sm text-gray-700">Aufnahme laeuft …</span>
+          <span className="text-sm text-gray-700">Aufnahme läuft …</span>
           <Button size="sm" variant="secondary" onClick={stopRecording} type="button">
             Stoppen
           </Button>

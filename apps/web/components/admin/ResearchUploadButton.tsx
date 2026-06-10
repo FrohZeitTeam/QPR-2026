@@ -136,7 +136,7 @@ export function ResearchUploadButton({ questionId, onUploaded }: Props) {
           onChange={handleFileChange}
           disabled={busy}
           className="block text-sm text-gray-700 file:mr-3 file:rounded-md file:border file:border-petrol-300 file:bg-white file:px-3 file:py-2 file:text-sm file:font-medium file:text-petrol-700 hover:file:bg-petrol-50 hover:file:border-petrol-400 file:cursor-pointer"
-          aria-label="PDF oder DOCX auswaehlen"
+          aria-label="PDF oder DOCX auswählen"
         />
         {file && (
           <span className="text-xs text-gray-600 font-medium">

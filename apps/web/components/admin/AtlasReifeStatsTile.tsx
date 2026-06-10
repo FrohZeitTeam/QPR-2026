@@ -98,7 +98,7 @@ export function AtlasReifeStatsTile({ showOpenLink = true }: Props) {
             </>
           )}
           {!loading && !error && !stats && (
-            <span className="text-gray-500">Keine Stats verfuegbar.</span>
+            <span className="text-gray-500">Keine Statistik verfügbar.</span>
           )}
         </div>
         {stats && (

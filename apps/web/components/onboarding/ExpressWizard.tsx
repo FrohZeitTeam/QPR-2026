@@ -104,7 +104,7 @@ export function ExpressWizard() {
         <CardBody className="space-y-4">
           <header className="border-b border-gray-100 pb-3">
             <h2 className="text-lg font-semibold text-petrol-800">
-              Express: Inferenz laeuft
+              Express: Inferenz läuft
             </h2>
             <p className="mt-1 text-xs text-gray-500">
               Wir leiten gerade die fuer Sie relevanten Pflichten ab. Das dauert
@@ -115,7 +115,7 @@ export function ExpressWizard() {
           {inferenzRunning && (
             <div className="flex items-center gap-3 rounded-md border border-petrol-200 bg-petrol-50 px-4 py-3 text-sm text-petrol-800">
               <Spinner size={18} />
-              Atlas-Inferenz laeuft — Sanktionen werden gewichtet …
+              Atlas-Inferenz läuft — Sanktionen werden gewichtet …
             </div>
           )}
 
@@ -128,7 +128,7 @@ export function ExpressWizard() {
                   type="button"
                   onClick={() => setPhase("stammdaten")}
                 >
-                  Zurueck zu Stammdaten
+                  Zurück zu Stammdaten
                 </Button>
               </div>
             </Alert>

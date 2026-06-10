@@ -34,7 +34,7 @@ const POLL_INTERVAL_MS = 2000;
 function statusBadge(status: BatchData["status"]) {
   if (status === "fertig") return <Badge tone="green">Fertig</Badge>;
   if (status === "fehler") return <Badge tone="red">Fehler</Badge>;
-  return <Badge tone="petrol">Laeuft</Badge>;
+  return <Badge tone="petrol">Läuft</Badge>;
 }
 
 export function BatchProgress({ batchId }: Props) {

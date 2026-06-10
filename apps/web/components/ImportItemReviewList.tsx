@@ -62,7 +62,7 @@ function friendly(err: unknown, fallback: string): string {
 }
 
 function statusBadge(status: Item["status"]) {
-  if (status === "bestaetigt") return <Badge tone="green">Bestaetigt</Badge>;
+  if (status === "bestaetigt") return <Badge tone="green">Bestätigt</Badge>;
   if (status === "abgelehnt") return <Badge tone="gray">Abgelehnt</Badge>;
   return <Badge tone="petrol">Vorschlag</Badge>;
 }
@@ -255,7 +255,7 @@ export function ItemReviewList({ batchId }: Props) {
                       }
                       data-testid={`pflicht-select-${item.id}`}
                     >
-                      <option value="">— bitte waehlen —</option>
+                      <option value="">— bitte wählen —</option>
                       {atlas.map((p) => (
                         <option key={p.id} value={p.id}>
                           {p.id} — {p.titel}

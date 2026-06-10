@@ -92,10 +92,10 @@ export function MappeTopBar({
           size="sm"
           onClick={onFreeze}
           disabled={busy}
-          aria-label="Vor MD-Pruefung einfrieren"
+          aria-label="Vor MD-Prüfung einfrieren"
           className="border-orange-300 bg-orange-50 text-orange-800 hover:bg-orange-100"
         >
-          Vor MD-Pruefung einfrieren
+          Vor MD-Prüfung einfrieren
         </Button>
         <Button
           variant="ghost"

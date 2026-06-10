@@ -26,7 +26,7 @@ export default function ImportPage() {
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       <PageHeader
         title="Dokument-Import"
         description="Bestehende QM-Dokumente per ZIP/PDF/DOCX hochladen — die KI ordnet sie automatisch den Atlas-Pflichten zu."
@@ -62,7 +62,7 @@ export default function ImportPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>KI-Vorschlaege pruefen</CardTitle>
+              <CardTitle>KI-Vorschläge prüfen</CardTitle>
             </CardHeader>
             <CardBody>
               <ItemReviewList batchId={batchId} />

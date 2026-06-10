@@ -22,7 +22,7 @@ export default function OnboardingMdSprintPage() {
     <div className="max-w-4xl mx-auto">
       <PageHeader
         title="MD-Pruefungs-Sprint - die Pflichten die der MD wahrscheinlich sehen will"
-        description="30-Tage-Sprint zur MD-Qualitaetspruefung. Fokus auf md_qpr_aspekt-Pflichten — die Teilmenge der QPR-2026, die der Medizinische Dienst aktiv prueft."
+        description="30-Tage-Sprint zur MD-Qualitätsprüfung — fokussiert auf genau die Pflichten, die der Medizinische Dienst aktiv prüft."
       />
       <MdSprintWizard />
     </div>

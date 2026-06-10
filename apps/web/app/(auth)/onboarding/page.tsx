@@ -188,9 +188,9 @@ export default function OnboardingPage() {
       <div>
           {/* Marke */}
           <div className="mb-6 flex flex-col items-center text-center">
-            <BrandMark size={44} title="QPR-2026" className="mb-2" />
+            <BrandMark size={44} title="QM-Cockpit" className="mb-2" />
             <h1 className="text-2xl font-bold text-petrol-700">
-              QPR<span className="text-cta">-2026</span>
+              QM-<span className="text-cta">Cockpit</span>
             </h1>
             <p className="text-gray-500 text-sm mt-1">Pflege- oder Betreuungsdienst registrieren</p>
             <p className="text-gray-400 text-xs mt-1">von Fröhlich Dienste</p>

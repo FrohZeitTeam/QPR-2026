@@ -142,7 +142,7 @@ export default function FachgespraechPage() {
     <div className="max-w-3xl mx-auto space-y-5">
       <PageHeader
         title="Fachgespräch üben"
-        description="Trainieren Sie das mündliche Fachgespräch der QPR-2026 mit einem KI-Prüfer."
+        description="Trainieren Sie das mündliche Fachgespräch der neuen MD-Prüfung mit einem KI-Prüfer."
       />
 
       <DisclaimerBanner text={options?.disclaimer} />

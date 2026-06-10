@@ -70,7 +70,7 @@ function ReifegradBadge({ grad }: { grad: Reifegrad }) {
     return (
       <span
         className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-amber-500 bg-amber-50 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-amber-700"
-        title="Atlas-Eintrag in R&D-Review — Inhalte koennen sich noch aendern."
+        title="Atlas-Eintrag in R&D-Review — Inhalte können sich noch ändern."
       >
         <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" aria-hidden />
         In Review

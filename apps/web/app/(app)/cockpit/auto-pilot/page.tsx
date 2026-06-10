@@ -16,7 +16,7 @@ export default function AutoPilotPage() {
     <div className="mx-auto max-w-4xl space-y-4">
       <PageHeader
         title="Auto-Pilot"
-        description="Wiederkehrende QM-Routinen, die das System fuer Sie automatisch erledigt — z.B. DGUV-Pflicht-Aushaenge jaehrlich generieren und an Ihre QMB schicken."
+        description="Wiederkehrende QM-Routinen, die das System für Sie automatisch erledigt — z. B. DGUV-Pflicht-Aushänge jährlich erneuern und an Ihre QMB schicken."
       />
       <AutoPilotJobsList />
     </div>

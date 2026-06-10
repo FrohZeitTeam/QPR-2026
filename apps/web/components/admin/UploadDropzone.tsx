@@ -104,7 +104,7 @@ export function UploadDropzone({
         role="button"
         tabIndex={disabled ? -1 : 0}
         aria-disabled={disabled}
-        aria-label="Datei per Drag-and-Drop ablegen oder zum Auswaehlen klicken"
+        aria-label="Datei per Drag-and-Drop ablegen oder zum Auswählen klicken"
         onClick={openFileDialog}
         onKeyDown={handleKeyDown}
         onDrop={handleDrop}

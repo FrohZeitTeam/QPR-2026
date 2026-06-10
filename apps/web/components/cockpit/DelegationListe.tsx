@@ -128,7 +128,7 @@ export function DelegationListe() {
             <option value="alle">Alle</option>
             <option value="offen">Offen</option>
             <option value="hochgeladen">Hochgeladen</option>
-            <option value="bestaetigt">Bestaetigt</option>
+            <option value="bestaetigt">Bestätigt</option>
           </Select>
         </div>
       </header>

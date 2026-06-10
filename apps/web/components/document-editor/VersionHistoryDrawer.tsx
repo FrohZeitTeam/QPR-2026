@@ -300,7 +300,7 @@ export function VersionHistoryDrawer({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Rollback bestaetigen"
+          aria-label="Rollback bestätigen"
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50"
         >
           <div className="w-full max-w-md rounded bg-white p-6 shadow-xl">

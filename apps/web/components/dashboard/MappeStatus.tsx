@@ -27,7 +27,7 @@ export function MappeStatus({ pct, erfuellt, total, snapshots = 0 }: Props) {
   return (
     <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 flex flex-col">
       <div className="flex items-center justify-between mb-3.5">
-        <h3 className="text-base font-bold text-petrol-900 m-0">Pruefungsmappe</h3>
+        <h3 className="text-base font-bold text-petrol-900 m-0">Prüfungsmappe</h3>
         <Link href="/cockpit/mappe" className="text-sm text-cta hover:underline">
           Bearbeiten →
         </Link>
@@ -53,9 +53,9 @@ export function MappeStatus({ pct, erfuellt, total, snapshots = 0 }: Props) {
           </text>
         </svg>
         <div className="min-w-0">
-          <div className="text-sm font-bold text-petrol-900">Pruefungsmappe</div>
+          <div className="text-sm font-bold text-petrol-900">Prüfungsmappe</div>
           <div className="text-xs text-gray-600">
-            {erfuellt} von {total} Pflichten erfuellt
+            {erfuellt} von {total} Slots belegt
           </div>
           <div className="text-xs text-gray-600">
             {snapshots} Snapshot{snapshots === 1 ? "" : "s"} gespeichert

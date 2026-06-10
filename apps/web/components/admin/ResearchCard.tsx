@@ -451,7 +451,7 @@ export function ResearchCard({
                     <div className="mt-3">
                       <Textarea
                         label="Optionale Notiz zum Upload"
-                        placeholder="z. B. 'DNQP 2020 + AWMF konsolidiert, MD-Pruefblick ergaenzt'"
+                        placeholder="z. B. 'DNQP 2020 + AWMF konsolidiert, MD-Prüfblick ergänzt'"
                         value={uploadNotiz}
                         onChange={(e) => setUploadNotiz(e.target.value)}
                         rows={2}

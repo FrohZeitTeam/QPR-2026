@@ -203,7 +203,7 @@ export function AutoPilotJobsList() {
                       {label.description}
                     </p>
                     <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm mb-4">
-                      <dt className="text-gray-500">Naechste Ausfuehrung</dt>
+                      <dt className="text-gray-500">Nächste Ausführung</dt>
                       <dd>{formatDate(job.naechste_ausfuehrung)}</dd>
                       <dt className="text-gray-500">Letzte Ausfuehrung</dt>
                       <dd>{formatDate(job.letzte_ausfuehrung)}</dd>

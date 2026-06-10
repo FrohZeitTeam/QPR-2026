@@ -24,7 +24,7 @@ export default function ProfilWizardPage() {
       <div className="mb-4 space-y-2">
         <div className="flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-petrol-800">
           <span aria-hidden>⚡</span>
-          <span>Morgen Pruefung?</span>
+          <span>Morgen Prüfung?</span>
           <Link
             href="/onboarding/express"
             className="font-semibold underline underline-offset-2 text-petrol-700 hover:text-petrol-900"
@@ -34,7 +34,7 @@ export default function ProfilWizardPage() {
         </div>
         <div className="flex items-center gap-2 rounded-md border border-petrol-200 bg-petrol-50 px-3 py-2 text-sm text-petrol-800">
           <span aria-hidden>🩺</span>
-          <span>Nur die MD-Pruefung vorbereiten?</span>
+          <span>Nur die MD-Prüfung vorbereiten?</span>
           <Link
             href="/onboarding/md-sprint"
             className="font-semibold underline underline-offset-2 text-petrol-700 hover:text-petrol-900"
