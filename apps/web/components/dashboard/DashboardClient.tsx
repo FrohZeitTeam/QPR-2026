@@ -23,6 +23,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { apiFetch, ApiRequestError } from "@/lib/api";
+import type { MappeCoverage } from "@/lib/types";
 import { useAuth } from "@/lib/auth-context";
 import { useAtlasPflichten } from "@/hooks/useAtlasPflichten";
 import { Alert, Spinner } from "@/components/ui";
@@ -35,6 +36,9 @@ import { ActivityFeed } from "./ActivityFeed";
 import { AtlasUpdatesCard } from "./AtlasUpdatesCard";
 import { AutoPilotStrip } from "./AutoPilotStrip";
 import { RndWidget } from "./RndWidget";
+import { ReadinessCard } from "./ReadinessCard";
+import { FirstRunCard } from "./FirstRunCard";
+import { CountdownPill } from "./CountdownPill";
 
 // ─── Lokale Typen ────────────────────────────────────────────────────────────
 
@@ -80,6 +84,13 @@ export function DashboardClient() {
   const { pflichten, score, scoreError, isLoading: pflichtenLoading, loadError } = useAtlasPflichten();
   const [delegationenOffen, setDelegationenOffen] = useState<Delegation[]>([]);
   const [delegationenLoaded, setDelegationenLoaded] = useState(false);
+  const [coverage, setCoverage] = useState<MappeCoverage | null>(null);
+  const [faelligkeiten, setFaelligkeiten] = useState<
+    { pflicht_id: string; titel: string; faellig_am: string; mahn_typ: string }[]
+  >([]);
+  const [wbAlerts, setWbAlerts] = useState<
+    { mitarbeiter_name: string; weiterbildungs_typ: string; gueltig_bis: string; tage_verbleibend: number }[]
+  >([]);
 
   // Delegationen separat laden (kein eigener Hook im Repo).
   useEffect(() => {
@@ -95,6 +106,25 @@ export function DashboardClient() {
           setDelegationenLoaded(true);
         }
       });
+  }, [authLoading, user]);
+
+  // Mappen-Coverage + Fälligkeiten + Weiterbildungs-Abläufe — alle
+  // nicht-blockierend: ein 404/Fehler lässt nur den jeweiligen Block leer.
+  useEffect(() => {
+    if (authLoading || !user) return;
+    apiFetch<MappeCoverage>("/api/mappe/coverage")
+      .then(setCoverage)
+      .catch(() => setCoverage(null));
+    apiFetch<{ pflicht_id: string; titel: string; faellig_am: string; mahn_typ: string }[]>(
+      "/api/cockpit/atlas/calendar?horizon_days=30",
+    )
+      .then((rows) => setFaelligkeiten(Array.isArray(rows) ? rows : []))
+      .catch(() => setFaelligkeiten([]));
+    apiFetch<
+      { mitarbeiter_name: string; weiterbildungs_typ: string; gueltig_bis: string; tage_verbleibend: number }[]
+    >("/api/weiterbildungen/alerts")
+      .then((rows) => setWbAlerts(Array.isArray(rows) ? rows : []))
+      .catch(() => setWbAlerts([]));
   }, [authLoading, user]);
 
   // ─── Inferenz-Stats aus pflichten ableiten ─────────────────────────────
@@ -162,8 +192,36 @@ export function DashboardClient() {
       });
     }
 
-    return items;
-  }, [stats, delegationenOffen, score]);
+    // Nächste Pflicht-Fälligkeiten (Kalender, 30-Tage-Horizont) — max. 2.
+    for (const f of faelligkeiten.slice(0, 2)) {
+      items.push({
+        id: `faellig-${f.pflicht_id}`,
+        icon: "📅",
+        title: f.titel,
+        subtitle: `Fällig am ${new Date(f.faellig_am).toLocaleDateString("de-DE")}`,
+        cta: "Ansehen",
+        href: `/cockpit/atlas?pflicht=${encodeURIComponent(f.pflicht_id)}`,
+        tone: f.mahn_typ === "faellig" ? "amber" : "petrol",
+      });
+    }
+
+    // Ablaufende Weiterbildungs-Nachweise — max. 2.
+    for (const w of wbAlerts.slice(0, 2)) {
+      items.push({
+        id: `wb-${w.mitarbeiter_name}-${w.gueltig_bis}`,
+        icon: "🎓",
+        title: `${w.mitarbeiter_name}: ${w.weiterbildungs_typ}-Nachweis ${
+          w.tage_verbleibend < 0 ? "abgelaufen" : `läuft in ${w.tage_verbleibend} Tagen ab`
+        }`,
+        subtitle: `Gültig bis ${new Date(w.gueltig_bis).toLocaleDateString("de-DE")}`,
+        cta: "Auffrischen",
+        href: "/mitarbeiter",
+        tone: w.tage_verbleibend < 7 ? "amber" : "petrol",
+      });
+    }
+
+    return items.slice(0, 5);
+  }, [stats, delegationenOffen, score, faelligkeiten, wbAlerts]);
 
   // ─── Loading-Gate ──────────────────────────────────────────────────────
   if (authLoading || pflichtenLoading) {
@@ -204,7 +262,8 @@ export function DashboardClient() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="bg-petrol-50 border border-petrol-200 text-petrol-700 px-3 py-1.5 rounded-full text-xs font-semibold">
+          <CountdownPill />
+          <span className="hidden sm:inline-flex bg-petrol-50 border border-petrol-200 text-petrol-700 px-3 py-1.5 rounded-full text-xs font-semibold">
             Org #{user?.org_id ?? "—"}
           </span>
           <span className="w-10 h-10 rounded-full bg-petrol-700 text-white grid place-items-center font-bold">
@@ -232,23 +291,29 @@ export function DashboardClient() {
         />
       </section>
 
+      {/* ── Erste Schritte (nur solange Profil leer) ────────────────── */}
+      <FirstRunCard matched={stats.matched} />
+
       {/* ── Quick-Actions ───────────────────────────────────────────── */}
       <QuickActions />
 
       {/* ── Heute ───────────────────────────────────────────────────── */}
       <HeuteActions items={heuteItems} />
 
-      {/* ── 3-Spalten ───────────────────────────────────────────────── */}
+      {/* ── 3-Spalten: Mappe / Readiness / Updates ──────────────────── */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <MappeStatus
-          pct={Math.round(mappePct)}
-          erfuellt={score?.erfuellte_pflichten ?? 0}
-          total={score?.bewertbare_pflichten ?? 0}
+          pct={Math.round(coverage?.overall.coverage_percent ?? mappePct)}
+          erfuellt={coverage?.overall.slots_fulfilled ?? score?.erfuellte_pflichten ?? 0}
+          total={coverage?.overall.slots_required ?? score?.bewertbare_pflichten ?? 0}
           snapshots={0}
         />
-        <ActivityFeed />
+        <ReadinessCard />
         <AtlasUpdatesCard />
       </section>
+
+      {/* ── Aktivität in voller Breite ───────────────────────────────── */}
+      <ActivityFeed />
 
       {/* ── Score-Compare ───────────────────────────────────────────── */}
       {score && score.score_prozent != null && (

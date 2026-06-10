@@ -15,7 +15,7 @@
  */
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch, ApiRequestError } from "@/lib/api";
 import { Alert, Button, Card, CardBody, Spinner } from "@/components/ui";
@@ -27,9 +27,13 @@ import {
 } from "@/lib/profil-fields";
 import { useAtlasProfil } from "@/hooks/useAtlasProfil";
 import { ProfilFeld } from "./ProfilFeld";
+import { StammdatenStep } from "./StammdatenStep";
 
-type Schritt = 1 | 2 | 3 | 4 | 5 | 6;
-const ALL_SCHRITTE: Schritt[] = [1, 2, 3, 4, 5, 6];
+type Schritt = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+const ALL_SCHRITTE: Schritt[] = [0, 1, 2, 3, 4, 5, 6];
+
+// Schritt 0 (Stammdaten) lebt außerhalb des Atlas-Vokabulars — eigener Titel.
+const SCHRITT0_TITEL = "Stammdaten";
 
 export function ProfilWizard() {
   const router = useRouter();
@@ -43,13 +47,22 @@ export function ProfilWizard() {
     saveImmediate,
   } = useAtlasProfil();
 
-  const [schritt, setSchritt] = useState<Schritt>(1);
+  const [schritt, setSchritt] = useState<Schritt>(0);
+  // Save-Funktion des Stammdaten-Schritts (von StammdatenStep registriert).
+  const stammdatenSave = useRef<(() => Promise<boolean>) | null>(null);
+  const registerStammdatenSave = useCallback(
+    (fn: () => Promise<boolean>) => {
+      stammdatenSave.current = fn;
+    },
+    [],
+  );
   const [inferenzRunning, setInferenzRunning] = useState(false);
   const [inferenzError, setInferenzError] = useState<string | null>(null);
 
   // Wieviele Felder pro Schritt beantwortet?
   const fortschritt = useMemo(() => {
     const out: Record<Schritt, { gesamt: number; beantwortet: number }> = {
+      0: { gesamt: 0, beantwortet: 0 },
       1: { gesamt: 0, beantwortet: 0 },
       2: { gesamt: 0, beantwortet: 0 },
       3: { gesamt: 0, beantwortet: 0 },
@@ -89,11 +102,18 @@ export function ProfilWizard() {
     );
   }
 
-  const aktuelleFelder: ProfilFeldDef[] = fieldsForSchritt(schritt);
+  const aktuelleFelder: ProfilFeldDef[] =
+    schritt === 0 ? [] : fieldsForSchritt(schritt);
   const beantwortetSet = new Set(profil.geantwortete_felder);
 
   async function handleNext() {
     setInferenzError(null);
+    if (schritt === 0) {
+      const ok = (await stammdatenSave.current?.()) ?? true;
+      if (!ok) return; // Fehler wird im Schritt angezeigt
+      setSchritt(1);
+      return;
+    }
     if (schritt === 6) {
       await handleInferenzStart();
       return;
@@ -109,7 +129,7 @@ export function ProfilWizard() {
   }
 
   function handleBack() {
-    setSchritt((s) => (Math.max(1, s - 1) as Schritt));
+    setSchritt((s) => (Math.max(0, s - 1) as Schritt));
   }
 
   async function handleInferenzStart() {
@@ -168,13 +188,13 @@ export function ProfilWizard() {
                               : "bg-gray-200 text-gray-700"
                         }`}
                       >
-                        {fertig ? "✓" : n}
+                        {fertig ? "✓" : n === 0 ? "•" : n}
                       </span>
                       <span className="text-xs sm:text-sm font-medium truncate">
-                        {SCHRITT_TITEL[n]}
+                        {n === 0 ? SCHRITT0_TITEL : SCHRITT_TITEL[n]}
                       </span>
                     </div>
-                    {n !== 6 && (
+                    {n !== 6 && n !== 0 && (
                       <div className="mt-1 text-[10px] text-gray-500">
                         {fortschritt[n].beantwortet} / {fortschritt[n].gesamt}
                       </div>
@@ -193,11 +213,18 @@ export function ProfilWizard() {
           <header className="flex items-center justify-between gap-3 border-b border-gray-100 pb-3">
             <div>
               <h2 className="text-lg font-semibold text-petrol-800">
-                Schritt {schritt}: {SCHRITT_TITEL[schritt]}
+                {schritt === 0
+                  ? SCHRITT0_TITEL
+                  : `Schritt ${schritt}: ${SCHRITT_TITEL[schritt]}`}
               </h2>
-              {schritt !== 6 && (
+              {schritt !== 6 && schritt !== 0 && (
                 <p className="mt-0.5 text-xs text-gray-500">
                   Eingaben werden automatisch gespeichert.
+                </p>
+              )}
+              {schritt === 0 && (
+                <p className="mt-0.5 text-xs text-gray-500">
+                  Wird beim Klick auf „Weiter" gespeichert.
                 </p>
               )}
             </div>
@@ -212,7 +239,9 @@ export function ProfilWizard() {
             <Alert tone="error">{saveError}</Alert>
           )}
 
-          {schritt < 6 ? (
+          {schritt === 0 ? (
+            <StammdatenStep onReady={registerStammdatenSave} />
+          ) : schritt < 6 ? (
             <div className="grid grid-cols-1 gap-3">
               {aktuelleFelder.map((f) => (
                 <ProfilFeld
@@ -237,7 +266,7 @@ export function ProfilWizard() {
               type="button"
               variant="secondary"
               onClick={handleBack}
-              disabled={schritt === 1 || inferenzRunning}
+              disabled={schritt === 0 || inferenzRunning}
             >
               Zurück
             </Button>
