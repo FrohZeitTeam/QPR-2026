@@ -30,6 +30,7 @@ from app.api.email_prefs import (
     me_router as me_email_prefs_router,
 )
 from app.api.bestellungen import router as bestellungen_router
+from app.api.protokolle import router as protokolle_router
 from app.api.staff import router as staff_router
 from app.api.stripe_webhook import router as stripe_webhook_router
 from app.api.weiterbildungen import router as weiterbildungen_router
@@ -206,6 +207,7 @@ app.include_router(email_prefs_router)
 app.include_router(me_email_prefs_router)
 app.include_router(staff_router)
 app.include_router(bestellungen_router)
+app.include_router(protokolle_router)
 app.include_router(stripe_webhook_router)
 app.include_router(weiterbildungen_router)
 app.include_router(events_router)

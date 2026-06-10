@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth-context";
 import { apiFetch } from "@/lib/api";
 import type { Org } from "@/lib/types";
 import { StaffSection } from "@/components/StaffSection";
+import { ProtokollSection } from "@/components/ProtokollSection";
 import { QualificationRequirements } from "@/components/QualificationRequirements";
 import { WeiterbildungsTracker } from "@/components/WeiterbildungsTracker";
 import { PageHeader, Card, CardHeader, CardTitle, CardBody } from "@/components/ui";
@@ -44,6 +45,18 @@ export default function MitarbeiterPage() {
             <StaffSection canManage={canManage} />
           </CardBody>
         </Card>
+
+        {/* ── Protokolle: Teambesprechungen + interne Schulungen ─────────── */}
+        {canManage && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Protokolle &amp; interne Schulungen</CardTitle>
+            </CardHeader>
+            <CardBody className="px-6 py-5">
+              <ProtokollSection staff={staffList} />
+            </CardBody>
+          </Card>
+        )}
 
         {/* ── Weiterbildungs-Tracker (Issue #275) ───────────────────────── */}
         <Card>
