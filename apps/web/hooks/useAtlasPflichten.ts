@@ -73,6 +73,7 @@ interface QuelleRead {
   abgerufen: string; // ISO date
   lokal_kopie: string | null;
   fundstelle_in_quelle: string | null;
+  fassung: string | null;
 }
 
 interface NachweisRead {
@@ -164,6 +165,8 @@ export interface PflichtDetail {
    * gepflegt — UI rendert dann den dezenten "Vorlagen werden gepflegt …"-
    * Hinweis statt die Sektion zu verstecken.
    */
+  /** Radar Stufe 1: Datum der letzten Verifikation gegen die Primärquelle. */
+  verifiziert_am: string | null;
   templates: TemplateRead[];
   /**
    * A7 (atlas_template_map): kuratierte Generator-Vorlagen, die diese Pflicht

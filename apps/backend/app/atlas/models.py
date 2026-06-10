@@ -47,6 +47,9 @@ class Quelle(BaseModel):
     abgerufen: date
     lokal_kopie: str | None = None
     fundstelle_in_quelle: str | None = None
+    # Radar Stufe 1 (Plan §3.5): zitierfaehige Fassungs-Angabe in Prosa —
+    # im Atlas fuer alle Pflichten gepflegt, kundensichtbar im Quelle-&-Stand-Block.
+    fassung: str | None = None
 
 
 class Geltungsbereich(BaseModel):

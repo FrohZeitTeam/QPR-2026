@@ -338,13 +338,23 @@ def build_gaps(
     answers_map = {a.item_id: a for a in answers}
 
     gaps_by_qb: dict[str, list[dict[str, Any]]] = {}
+    # F2 (UI/UX-Plan): unbeantwortete Punkte auftragsabhängiger Leistungen
+    # sind keine Lücke — der Dienst hat die Leistung evtl. gar nicht im
+    # Auftrag. Sie werden gezählt und der UI als "wartet auf Zuordnung"
+    # gemeldet statt die Lückenliste aufzublähen (vorher ~25 Schein-Lücken).
+    # Aktiv bewertete C/D/nein-Punkte zählen weiterhin voll.
+    auftragsabhaengig_offen = 0
 
     for aspect in catalog_tree:
         qb_key = aspect.qb_key
         typ = getattr(aspect, "bewertungstyp", "ABCD") or "ABCD"
+        aspect_auftrag = getattr(aspect, "auftragsabhaengig", False)
         for item in aspect._items:
             raw = answers_by_item_id.get(item.id)
             st = _normalize_status(raw, typ)
+            if aspect_auftrag and st == "offen":
+                auftragsabhaengig_offen += 1
+                continue
             # Lücke je Bewertungstyp:
             #   ABCD    → C/D/offen (B = Hinweis, kein Blocker; A/entfaellt nie)
             #   binaer  → nein/offen (ja/tnz nie)
@@ -379,6 +389,7 @@ def build_gaps(
         "assessment_id": assessment_id,
         "gaps_by_qb": gaps_by_qb,
         "total_gaps": sum(len(v) for v in gaps_by_qb.values()),
+        "auftragsabhaengig_offen": auftragsabhaengig_offen,
     }
 
 

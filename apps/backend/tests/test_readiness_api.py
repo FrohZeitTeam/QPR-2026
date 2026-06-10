@@ -258,6 +258,56 @@ class TestGaps:
         ).json()
         assert "QB4" not in gaps["gaps_by_qb"], "QB4 (freitext) fälschlich als Lücke gelistet"
 
+    def test_gaps_auftragsabhaengig_unbeantwortet_keine_luecke(
+        self, seeded_client, db_session
+    ):
+        """F2 (UI/UX-Plan): unbeantwortete Punkte auftragsabhängiger Aspekte
+        zählen nicht als Lücke — sie warten auf die Zuordnung (anbieten ja/nein)
+        und werden separat als auftragsabhaengig_offen gemeldet. Eine aktive
+        C-Bewertung zählt dagegen voll."""
+        from app.models.checklist import ChecklistAspect
+
+        resp = seeded_client.post("/api/readiness/assessments", json={})
+        assessment_id = resp.json()["id"]
+
+        # Einen ABCD-Aspekt des AKTIVEN Katalogs (Version des Assessments!)
+        # als auftragsabhängig markieren — nicht irgendeinen aus einer
+        # anderen Seed-Version.
+        catalog = seeded_client.get("/api/catalog/active").json()
+        ziel = next(
+            a for a in catalog["aspects"]
+            if a.get("bewertungstyp", "ABCD") == "ABCD" and a["items"]
+        )
+        aspect = db_session.get(ChecklistAspect, ziel["id"])
+        assert aspect is not None
+        aspect.auftragsabhaengig = True
+        db_session.commit()
+
+        gaps = seeded_client.get(
+            f"/api/readiness/assessments/{assessment_id}/gaps"
+        ).json()
+        offene_ids = [
+            g["item_id"] for lst in gaps["gaps_by_qb"].values() for g in lst
+        ]
+        item_ids = [i.id for i in aspect.items]
+        assert not set(item_ids) & set(offene_ids), (
+            "Unbeantwortete auftragsabhängige Punkte dürfen keine Lücke sein"
+        )
+        assert gaps["auftragsabhaengig_offen"] >= len(item_ids)
+
+        # Aktive C-Bewertung macht den Punkt wieder zur echten Lücke.
+        seeded_client.put(
+            f"/api/readiness/assessments/{assessment_id}/answers/{item_ids[0]}",
+            json={"status": "C"},
+        )
+        gaps2 = seeded_client.get(
+            f"/api/readiness/assessments/{assessment_id}/gaps"
+        ).json()
+        offene_ids2 = [
+            g["item_id"] for lst in gaps2["gaps_by_qb"].values() for g in lst
+        ]
+        assert item_ids[0] in offene_ids2
+
     def test_gaps_no_erfuellt_in_gaps(self, seeded_client):
         """Erfüllte Items tauchen NICHT in der Lückenliste auf."""
         resp = seeded_client.post("/api/readiness/assessments", json={})

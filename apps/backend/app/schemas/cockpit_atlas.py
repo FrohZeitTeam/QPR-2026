@@ -126,6 +126,7 @@ class QuelleRead(BaseModel):
     abgerufen: date
     lokal_kopie: str | None = None
     fundstelle_in_quelle: str | None = None
+    fassung: str | None = None
 
 
 class NachweisRead(BaseModel):
@@ -275,6 +276,10 @@ class PflichtDetailRead(BaseModel):
     # Atlas-Template-File-Infrastructure: leere Liste wenn keine Vorlage
     # gepflegt — UI zeigt dann "Vorlagen werden gepflegt …".
     templates: list[TemplateRead] = Field(default_factory=list)
+
+    # Radar Stufe 1: Datum der letzten Verifikation gegen die Primärquelle
+    # (validierung.datum aus dem Atlas) — das Roh-Verdikt bleibt bewusst intern.
+    verifiziert_am: str | None = None
 
     # A7 (atlas_template_map): kuratierte Generator-Vorlagen, deren Erzeugnis
     # diese Pflicht (mit) belegt — UI rendert "Im Generator erstellen"-CTAs.

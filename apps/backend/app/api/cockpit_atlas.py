@@ -474,6 +474,12 @@ def get_pflicht_detail(
         )
     vorlagen_hinweis = atlas_template_map.beschaffung_for(pflicht.id)
 
+    # Radar Stufe 1: Verifikations-Datum (kein Verdikt) aus dem Atlas-Extra.
+    _validierung = extras.get("validierung") or {}
+    verifiziert_am = _validierung.get("datum")
+    if verifiziert_am is not None and not isinstance(verifiziert_am, str):
+        verifiziert_am = str(verifiziert_am)
+
     return PflichtDetailRead(
         id=pflicht.id,
         titel=pflicht.titel,
@@ -506,6 +512,7 @@ def get_pflicht_detail(
         ueberschrieben_durch_email=ueberschrieben_email,
         inferenz_begruendung=begruendung,
         templates=template_reads,
+        verifiziert_am=verifiziert_am,
         generator_vorlagen=generator_vorlagen,
         vorlagen_hinweis=vorlagen_hinweis,
     )

@@ -334,6 +334,8 @@ export function PflichtDetail({
               abgerufen={detail.quelle.abgerufen}
               lokalKopie={detail.quelle.lokal_kopie}
               fundstelle={detail.quelle.fundstelle_in_quelle}
+              fassung={detail.quelle.fassung}
+              verifiziertAm={detail.verifiziert_am}
             />
           )}
 

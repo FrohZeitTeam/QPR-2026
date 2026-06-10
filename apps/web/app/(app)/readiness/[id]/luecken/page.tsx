@@ -84,7 +84,7 @@ export default function LueckenPage() {
       <PageHeader
         eyebrow={backLink}
         title="Lückenliste"
-        description="Prüfpunkte mit Handlungsbedarf, gruppiert nach Qualitätsbereich."
+        description="Prüfpunkte mit Handlungsbedarf, gruppiert nach Qualitätsbereich. Unbeantwortete Punkte auftragsabhängiger Leistungen zählen nicht mit — erst Ihre aktive Bewertung macht daraus eine Lücke."
         actions={
           gaps ? (
             <div className="flex items-center gap-3">
@@ -113,7 +113,17 @@ export default function LueckenPage() {
 
       <div className="space-y-5">
         {/* Error */}
-        {error && <Alert tone="error">{error}</Alert>}
+        {gaps && (gaps.auftragsabhaengig_offen ?? 0) > 0 && (
+        <Alert tone="info">
+          {gaps.auftragsabhaengig_offen} Prüfpunkt
+          {gaps.auftragsabhaengig_offen === 1 ? "" : "e"} zu auftragsabhängigen
+          Leistungen {gaps.auftragsabhaengig_offen === 1 ? "wartet" : "warten"} noch auf Ihre
+          Zuordnung: Bietet Ihr Dienst die Leistung an? Falls nicht, im Check als
+          „entfällt“ markieren — falls ja, bewerten. Erst dann fließen sie hier ein.
+        </Alert>
+      )}
+
+      {error && <Alert tone="error">{error}</Alert>}
 
         {/* Loading */}
         {loading && (

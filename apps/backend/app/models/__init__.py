@@ -111,3 +111,4 @@ __all__ = [
     "AtlasReifeOverride",
     "AtlasReifeAudit",
 ]
+from app.models.pruefung_termin import PruefungTermin  # noqa: F401

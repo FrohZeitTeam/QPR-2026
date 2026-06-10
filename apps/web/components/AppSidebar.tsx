@@ -149,6 +149,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: "Prüfung",
     items: [
       { label: "MD-Readiness-Check", href: "/readiness", icon: ICONS.readiness },
+      { label: "Prüfungstermin", href: "/cockpit/pruefung", icon: ICONS.updates },
       { label: "Fachgespräch üben", href: "/fachgespraech", icon: ICONS.fachgespraech },
     ],
   },

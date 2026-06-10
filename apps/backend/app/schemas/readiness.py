@@ -171,6 +171,9 @@ class GapsResponse(BaseModel):
     assessment_id: int
     gaps_by_qb: dict[str, list[GapItem]]
     total_gaps: int
+    # F2: unbeantwortete Punkte auftragsabhängiger Leistungen — keine Lücke,
+    # aber sichtbar gemacht (UI-Hinweis statt stilles Verschwinden).
+    auftragsabhaengig_offen: int = 0
 
 
 class EvidenceResponse(BaseModel):

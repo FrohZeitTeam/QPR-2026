@@ -369,6 +369,11 @@ export interface GapsResponse {
   assessment_id: number;
   gaps_by_qb: Record<string, GapItem[]>;
   total_gaps: number;
+  /**
+   * Unbeantwortete Punkte auftragsabhängiger Leistungen (F2): zählen nicht
+   * als Lücke, warten aber auf die Zuordnung „bieten wir an / entfällt".
+   */
+  auftragsabhaengig_offen?: number;
 }
 
 /** KI-Maßnahme zu einer Readiness-Lücke (Issue #228). */
