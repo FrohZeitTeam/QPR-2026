@@ -165,7 +165,7 @@ export async function generateMetadata({
   const title = parts.join(" — ");
 
   const description =
-    "Pflegedienste und stationäre Einrichtungen, die sich mit QPR-2026 auf die" +
+    "Pflegedienste und stationäre Einrichtungen, die sich mit QM-Cockpit auf die" +
     " MD-Qualitätsprüfung 2026 vorbereitet haben. Verifizierbares" +
     " Selbst-Vorbereitungs-Siegel, freiwillige öffentliche Listung.";
 
@@ -180,7 +180,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: "QPR-2026",
+      siteName: "QM-Cockpit",
       type: "website",
       locale: "de_DE",
     },
@@ -303,17 +303,17 @@ export default async function SiegelDirectoryPage({
       <div className="mx-auto max-w-5xl px-4 py-10">
         <header className="mb-8 text-center">
           <div className="mb-3 flex justify-center">
-            <BrandMark size={48} title="QPR-2026" />
+            <BrandMark size={48} title="QM-Cockpit" />
           </div>
           <h1 className="text-3xl font-bold text-gray-900">
             QM-Prüfsiegel-Verzeichnis
           </h1>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-gray-600">
-            Pflegedienste und stationäre Einrichtungen, die sich mit QPR-2026 auf die
+            Pflegedienste und stationäre Einrichtungen, die sich mit QM-Cockpit auf die
             MD-Qualitätsprüfung 2026 vorbereitet haben und ihr Siegel hier freiwillig zeigen.
           </p>
           <p className="mx-auto mt-1 max-w-2xl text-xs text-gray-400">
-            Selbst-Vorbereitung mit QPR-2026 — keine amtliche MD-Bewertung. Jeder Eintrag ist
+            Selbst-Vorbereitung mit QM-Cockpit — keine amtliche MD-Bewertung. Jeder Eintrag ist
             verifizierbar (Link zum Siegel-Code).
           </p>
         </header>
@@ -392,10 +392,10 @@ export default async function SiegelDirectoryPage({
               href="https://qpr.froehlichdienste.de/?ref=siegel-directory"
               className="text-petrol-700 underline underline-offset-2 hover:text-petrol-800"
             >
-              Jetzt mit QPR-2026 starten →
+              Jetzt mit QM-Cockpit starten →
             </a>
           </p>
-          <p className="mt-2">QPR-2026 · von Fröhlich Dienste</p>
+          <p className="mt-2">QM-Cockpit · von Fröhlich Dienste</p>
         </footer>
 
         <script

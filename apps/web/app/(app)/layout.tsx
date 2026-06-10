@@ -9,6 +9,7 @@ import { AppTopbar } from "@/components/AppTopbar";
 import { TrialBanner } from "@/components/ui/TrialBanner";
 import { Spinner } from "@/components/ui";
 import { OnboardingCoach } from "@/components/onboarding/OnboardingCoach";
+import { ChatFab } from "@/components/ChatFab";
 import { TutorialProvider } from "@/components/tutorial/TutorialWizard";
 import type { Org } from "@/lib/types";
 
@@ -87,6 +88,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           void refresh();
         }}
       />
+
+      {/* QM-Chat als schwebender Begleiter (UI/UX-Plan §2) */}
+      <ChatFab />
     </div>
     </TutorialProvider>
   );

@@ -245,7 +245,7 @@ def build_certificate_pdf(
     # ── Footer ───────────────────────────────────────────────────────────
     c.setFont("Helvetica", 7)
     c.setFillColor(colors.grey)
-    c.drawString(MARGIN_LEFT, 1.5 * cm, "Erstellt mit QPR-2026 — vertraulich")
+    c.drawString(MARGIN_LEFT, 1.5 * cm, "Erstellt mit QM-Cockpit — vertraulich")
     c.drawRightString(
         PAGE_W - MARGIN_RIGHT, 1.5 * cm,
         f"Ausgestellt am: {date.today().strftime('%d.%m.%Y')}",

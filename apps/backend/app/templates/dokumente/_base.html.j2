@@ -37,10 +37,10 @@
   <div class="entwurf-badge">
     <span class="entwurf-icon">⚠</span>
     <p class="entwurf-text">
-      ENTWURF — automatisch erstellt mit QPR-2026.
+      ENTWURF — automatisch erstellt mit QM-Cockpit.
       <span>Vor Verwendung, Freigabe oder Vorlage beim Medizinischen Dienst vollständig
       fachlich und rechtlich zu prüfen, zu ergänzen und durch die {{ org.leitung_label }}
-      freizugeben. QPR-2026 übernimmt keine Haftung für Inhalt und Vollständigkeit.</span>
+      freizugeben. QM-Cockpit übernimmt keine Haftung für Inhalt und Vollständigkeit.</span>
     </p>
   </div>
   {% endif %}
@@ -54,7 +54,7 @@
           <tr><td>Dokument-ID</td><td><strong>{{ doc.id }}</strong></td></tr>
           <tr><td>Version</td><td><strong>{{ doc.version }}</strong></td></tr>
           <tr><td>Erstellt am</td><td>{{ doc.erstellt_am }}</td></tr>
-          <tr><td>Erstellt von</td><td>QPR-2026 (Entwurf)</td></tr>
+          <tr><td>Erstellt von</td><td>QM-Cockpit (Entwurf)</td></tr>
           <tr><td>Status</td><td>{% if doc.status %}<strong>{{ doc.status|capitalize }}</strong>{% else %}<span class="doc-meta__placeholder">Entwurf</span>{% endif %}</td></tr>
           <tr><td>Gültig ab</td><td>{% if doc.gueltig_ab %}{{ doc.gueltig_ab }}{% else %}<span class="doc-meta__placeholder">— (nach Freigabe einzutragen)</span>{% endif %}</td></tr>
           <tr><td>Gültig bis</td><td>{% if doc.gueltig_bis %}{{ doc.gueltig_bis }}{% else %}<span class="doc-meta__placeholder">—</span>{% endif %}</td></tr>
@@ -93,7 +93,7 @@
       <table class="qpr-table history-table">
         <thead><tr><th>Version</th><th>Datum</th><th>Autor</th><th>Änderung</th></tr></thead>
         <tbody>
-          <tr><td>{{ doc.version }}</td><td>{{ doc.erstellt_am }}</td><td>QPR-2026</td><td>Erstversion (Entwurf) — vor Verwendung zu prüfen und freizugeben</td></tr>
+          <tr><td>{{ doc.version }}</td><td>{{ doc.erstellt_am }}</td><td>QM-Cockpit</td><td>Erstversion (Entwurf) — vor Verwendung zu prüfen und freizugeben</td></tr>
           <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">(Nächste Revision durch die Leitung einzutragen)</td></tr>
         </tbody>
       </table>

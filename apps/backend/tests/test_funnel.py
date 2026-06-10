@@ -44,12 +44,12 @@ def test_welcome_sent_once(db_session, monkeypatch):
     org = _org(db_session, created_at=datetime.utcnow())
 
     res = fs.run_funnel(db_session)
-    assert "Willkommen bei QPR-2026" in calls
+    assert "Willkommen bei QM-Cockpit" in calls
     assert res["sent"] >= 1
     # Idempotent: zweiter Lauf schickt 'welcome' nicht erneut
     calls.clear()
     fs.run_funnel(db_session)
-    assert "Willkommen bei QPR-2026" not in calls
+    assert "Willkommen bei QM-Cockpit" not in calls
 
 
 def test_activate_step_due_day2_without_assessment(db_session, monkeypatch):
@@ -83,7 +83,7 @@ def test_paid_org_gets_no_trial_steps(db_session, monkeypatch):
 
     fs.run_funnel(db_session)
     # Paid: nur welcome, keine Trial-/Aktivierungs-Stufen
-    assert subjects == ["Willkommen bei QPR-2026"]
+    assert subjects == ["Willkommen bei QM-Cockpit"]
 
 
 def test_opt_out_skips_org(db_session, monkeypatch):

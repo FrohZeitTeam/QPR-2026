@@ -69,14 +69,14 @@ def _strip_html(html: str) -> str:
 _WRAP = """\
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#111">
   <div style="background:#1a5276;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0">
-    <strong style="font-size:18px">QPR-2026</strong>
+    <strong style="font-size:18px">QM-Cockpit</strong>
     <div style="font-size:12px;color:#a1c3df">Qualitätsprüfungs-Tool</div>
   </div>
   <div style="border:1px solid #e5e7eb;border-top:none;border-radius:0 0 8px 8px;padding:20px;font-size:14px;line-height:1.6">
     {body}
   </div>
   <p style="font-size:11px;color:#888;margin-top:12px">
-    Diese E-Mail wurde automatisch von QPR-2026 versendet. Bei Fragen wenden Sie
+    Diese E-Mail wurde automatisch von QM-Cockpit versendet. Bei Fragen wenden Sie
     sich an Ihre Administration.
   </p>
 </div>"""
@@ -92,7 +92,7 @@ def _button(href: str, label: str) -> str:
 def send_password_reset(*, to: str, name: str, reset_url: str, expires_minutes: int) -> bool:
     body = (
         f"<p>Hallo {name},</p>"
-        f"<p>für Ihr QPR-2026-Konto wurde ein Passwort-Reset angefordert. "
+        f"<p>für Ihr QM-Cockpit-Konto wurde ein Passwort-Reset angefordert. "
         f"Klicken Sie auf den Button, um ein neues Passwort zu vergeben:</p>"
         f"<p style='margin:18px 0'>{_button(reset_url, 'Neues Passwort setzen')}</p>"
         f"<p style='font-size:12px;color:#666'>Der Link ist {expires_minutes} Minuten gültig. "
@@ -103,7 +103,7 @@ def send_password_reset(*, to: str, name: str, reset_url: str, expires_minutes: 
     )
     return send_email(
         to=to,
-        subject="QPR-2026 — Passwort zurücksetzen",
+        subject="QM-Cockpit — Passwort zurücksetzen",
         html=_WRAP.format(body=body),
     )
 
@@ -111,7 +111,7 @@ def send_password_reset(*, to: str, name: str, reset_url: str, expires_minutes: 
 def send_email_verification(*, to: str, name: str, verify_url: str, expires_hours: int) -> bool:
     body = (
         f"<p>Hallo {name},</p>"
-        f"<p>willkommen bei QPR-2026. Bitte bestätigen Sie Ihre E-Mail-Adresse, "
+        f"<p>willkommen bei QM-Cockpit. Bitte bestätigen Sie Ihre E-Mail-Adresse, "
         f"damit Sie echte Daten von Pflegebedürftigen hochladen können:</p>"
         f"<p style='margin:18px 0'>{_button(verify_url, 'E-Mail-Adresse bestätigen')}</p>"
         f"<p style='font-size:12px;color:#666'>Der Link ist {expires_hours} Stunden gültig. "
@@ -122,7 +122,7 @@ def send_email_verification(*, to: str, name: str, verify_url: str, expires_hour
     )
     return send_email(
         to=to,
-        subject="QPR-2026 — E-Mail-Adresse bestätigen",
+        subject="QM-Cockpit — E-Mail-Adresse bestätigen",
         html=_WRAP.format(body=body),
     )
 
@@ -131,7 +131,7 @@ def send_lifecycle(*, to: str, subject: str, body_html: str, unsubscribe_url: st
     """Lifecycle-/Funnel-Mail mit Abmelde-Fuß + List-Unsubscribe-Header (DSGVO)."""
     footer = (
         f"<p style='font-size:11px;color:#999;margin-top:14px'>"
-        f"Sie erhalten diese Hinweise zu Ihrem QPR-2026-Konto. "
+        f"Sie erhalten diese Hinweise zu Ihrem QM-Cockpit-Konto. "
         f"<a href='{unsubscribe_url}' style='color:#999'>Keine solchen E-Mails mehr erhalten</a>."
         f"</p>"
     )
@@ -175,7 +175,7 @@ def send_expiry_digest(*, to: list[str], org_name: str, items: list[dict], docs_
     n = len(items)
     return send_email(
         to=", ".join(to),
-        subject=f"QPR-2026 — {n} Dokument{'e' if n != 1 else ''} zur Wiedervorlage ({org_name})",
+        subject=f"QM-Cockpit — {n} Dokument{'e' if n != 1 else ''} zur Wiedervorlage ({org_name})",
         html=_WRAP.format(body=body),
     )
 
@@ -306,7 +306,7 @@ def send_weekly_digest(
 
     return send_email(
         to=", ".join(to),
-        subject=f"QPR-2026 — QM-Überblick {period_key} ({org_name})",
+        subject=f"QM-Cockpit — QM-Überblick {period_key} ({org_name})",
         html=_WRAP.format(body=body),
         extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
     )
@@ -337,7 +337,7 @@ def send_training_guard(
 
     return send_email(
         to=", ".join(to),
-        subject=f"QPR-2026 — Fortbildungs-Wächter {period_key} ({org_name})",
+        subject=f"QM-Cockpit — Fortbildungs-Wächter {period_key} ({org_name})",
         html=_WRAP.format(body=body),
         extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
     )
@@ -368,7 +368,7 @@ def send_event_routine_weekly(
 
     return send_email(
         to=", ".join(to),
-        subject=f"QPR-2026 — Maßnahmen-Reminder {period_key} ({org_name})",
+        subject=f"QM-Cockpit — Maßnahmen-Reminder {period_key} ({org_name})",
         html=_WRAP.format(body=body),
         extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
     )
@@ -404,7 +404,7 @@ def send_event_routine_monthly(
 
     return send_email(
         to=", ".join(to),
-        subject=f"QPR-2026 — Ereignis-Auswertung {period_key} ({org_name})",
+        subject=f"QM-Cockpit — Ereignis-Auswertung {period_key} ({org_name})",
         html=_WRAP.format(body=body),
         extra_headers={"List-Unsubscribe": f"<{unsubscribe_url}>"},
     )
@@ -431,7 +431,7 @@ def send_mappe_share_confirm(
     body = (
         f"<p>Guten Tag,</p>"
         f"<p>die Einrichtung <strong>{org_name}</strong>{sender_line} möchte Ihnen "
-        f"die aktuelle Prüfungsmappe (QPR 2026) über QPR-2026 zukommen lassen.</p>"
+        f"die aktuelle Prüfungsmappe (QPR 2026) über QM-Cockpit zukommen lassen.</p>"
         f"<p>Damit wir Patientendaten ausschließlich an den vorgesehenen Empfänger "
         f"weiterreichen, bestätigen Sie bitte zuerst, dass Sie der berechtigte "
         f"MD-Prüfer/die berechtigte MD-Prüferin sind. Erst nach Ihrer Bestätigung "
@@ -447,7 +447,7 @@ def send_mappe_share_confirm(
     )
     return send_email(
         to=to,
-        subject=f"QPR-2026 — Empfangsbestätigung für Prüfungsmappe von {org_name}",
+        subject=f"QM-Cockpit — Empfangsbestätigung für Prüfungsmappe von {org_name}",
         html=_WRAP.format(body=body),
     )
 
@@ -478,12 +478,12 @@ def send_mappe_share(
         f"Falls der Button nicht funktioniert, kopieren Sie diese Adresse:<br>"
         f"<span style='word-break:break-all'>{download_url}</span></p>"
         f"<p style='font-size:12px;color:#666'>Bei Fragen zur Mappe wenden Sie sich bitte direkt "
-        f"an die Einrichtung. Diese Nachricht wurde automatisch durch QPR-2026 "
+        f"an die Einrichtung. Diese Nachricht wurde automatisch durch QM-Cockpit "
         f"versendet (Sozialdatenschutz: nur autorisierte Empfänger).</p>"
     )
     return send_email(
         to=to,
-        subject=f"QPR-2026 — Prüfungsmappe von {org_name}",
+        subject=f"QM-Cockpit — Prüfungsmappe von {org_name}",
         html=_WRAP.format(body=body),
     )
 
@@ -492,7 +492,7 @@ def send_member_invite(*, to: str, name: str, org_name: str, inviter_name: str,
                        login_url: str, reset_url: str) -> bool:
     body = (
         f"<p>Hallo {name},</p>"
-        f"<p>{inviter_name} hat Sie zu <strong>{org_name}</strong> bei QPR-2026 hinzugefügt.</p>"
+        f"<p>{inviter_name} hat Sie zu <strong>{org_name}</strong> bei QM-Cockpit hinzugefügt.</p>"
         f"<p>Ihr Zugang lautet auf diese E-Mail-Adresse. Vergeben Sie zunächst Ihr "
         f"persönliches Passwort:</p>"
         f"<p style='margin:18px 0'>{_button(reset_url, 'Passwort festlegen')}</p>"
@@ -501,6 +501,6 @@ def send_member_invite(*, to: str, name: str, org_name: str, inviter_name: str,
     )
     return send_email(
         to=to,
-        subject=f"QPR-2026 — Einladung zu {org_name}",
+        subject=f"QM-Cockpit — Einladung zu {org_name}",
         html=_WRAP.format(body=body),
     )

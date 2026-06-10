@@ -16,7 +16,22 @@
  * eine grosse "0%"-Zahl anzeigen.
  */
 
+import { useEffect, useState } from "react";
+import { apiFetch } from "@/lib/api";
 import type { ComplianceScore } from "@/hooks/useAtlasPflichten";
+
+interface AtlasStand {
+  snapshot_date: string | null;
+  pflichten_gesamt: number;
+  freigegeben: number;
+  juristisch_geprueft: boolean;
+}
+
+function formatStandDatum(iso: string | null): string | null {
+  if (!iso) return null;
+  const [y, m, d] = iso.split("-");
+  return y && m && d ? `${d}.${m}.${y}` : iso;
+}
 
 interface AtlasTopBarProps {
   score: ComplianceScore | null;
@@ -102,19 +117,34 @@ export function AtlasTopBar({
 }: AtlasTopBarProps) {
   const v = vergleichLine(score);
 
+  const [stand, setStand] = useState<AtlasStand | null>(null);
+  useEffect(() => {
+    apiFetch<AtlasStand>("/api/cockpit/atlas/stand")
+      .then(setStand)
+      .catch(() => setStand(null));
+  }, []);
+
   return (
     <header className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
         <p className="text-xs uppercase tracking-widest text-gray-500">
-          QPR · 2026 / Cockpit
+          Pflichten
         </p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight text-petrol-800 sm:text-4xl">
-          Compliance-Cockpit
+          Pflichten-Cockpit
         </h1>
         <p className="mt-2 max-w-xl text-base leading-relaxed text-gray-600">
-          Ihre Pflichten-Übersicht — gefiltert nach Branche, Rolle &amp;
+          Was für Ihren Dienst gilt — gefiltert nach Leistungen, Rollen und
           Betriebsgröße.
         </p>
+        {stand && stand.juristisch_geprueft && (
+          <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-gray-500">
+            <svg className="h-3.5 w-3.5 text-ampel-gruen" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Atlas-Stand {formatStandDatum(stand.snapshot_date) ?? "—"} · {stand.pflichten_gesamt} Pflichten, juristisch geprüft
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col gap-3 md:flex-row md:items-stretch">

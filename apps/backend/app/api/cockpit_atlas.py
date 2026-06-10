@@ -10,6 +10,7 @@ CurrentContext (Cookie-Session), NIE aus Body/Query. Damit kein Cross-Tenant-Lea
 """
 from __future__ import annotations
 
+from pydantic import BaseModel
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
@@ -60,6 +61,41 @@ def _get_atlas_repo(request: Request):
             detail="Atlas wird noch geladen oder ist nicht konfiguriert",
         )
     return repo
+
+
+class AtlasStandRead(BaseModel):
+    """Vertrauenssignal (UI/UX-Plan F10): Stand + Freigabe-Status des Atlas.
+
+    Seit der Sammelfreigabe 06/2026 ersetzt diese Zeile den fruehren
+    Review-Disclaimer: kundensichtbar ist nur Datum, Umfang und dass der
+    Kanon juristisch geprueft ist.
+    """
+
+    snapshot_date: str | None = None
+    pflichten_gesamt: int
+    freigegeben: int
+    juristisch_geprueft: bool
+
+
+@router.get("/stand", response_model=AtlasStandRead)
+def get_atlas_stand(
+    request: Request,
+    ctx: CurrentContext = Depends(require_role("inhaber", "qmb")),
+):
+    repo = _get_atlas_repo(request)
+    meta = getattr(repo, "version_meta", {}) or {}
+    stats = repo.reife_stats() if hasattr(repo, "reife_stats") else {}
+    gesamt = int(stats.get("gesamt") or 0) or int(meta.get("master_pflichten") or 0)
+    freigegeben = int(stats.get("freigegeben") or 0)
+    return AtlasStandRead(
+        snapshot_date=meta.get("date"),
+        pflichten_gesamt=gesamt,
+        freigegeben=freigegeben,
+        # "juristisch geprueft" nur behaupten, wenn der Kanon vollstaendig
+        # freigegeben ist — sonst waere die Zeile selbst Schein-Compliance.
+        juristisch_geprueft=gesamt > 0 and freigegeben == gesamt,
+    )
+
 
 
 @router.get("/relevante-pflichten", response_model=list[PflichtMitStatus])

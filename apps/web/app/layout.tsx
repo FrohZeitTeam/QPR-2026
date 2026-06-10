@@ -11,7 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "QPR-2026 — Qualitätsprüfungs-Vorbereitung",
+  title: "QM-Cockpit — dauerhaft prüfungsfähig",
   description:
     "Vorbereitung ambulanter Pflege- und Betreuungsdienste auf die MD-Qualitätsprüfung ab 1.7.2026",
 };

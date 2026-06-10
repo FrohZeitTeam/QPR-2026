@@ -6,7 +6,7 @@
  * dies die einzige öffentlich SEO-relevante Next-Seite mit echten Meta-Daten
  * und einem dynamischen Social-Embed-Bild (siehe /api/og/seal/[code]).
  *
- * Bewusst konservativ: bestätigt nur Selbst-Vorbereitung mit QPR-2026 + Stand,
+ * Bewusst konservativ: bestätigt nur Selbst-Vorbereitung mit QM-Cockpit + Stand,
  * keine amtliche MD-Bewertung, keine Patienten-/Detaildaten.
  *
  * Liegt außerhalb der (app)/(auth)-Gruppen, damit das App-Layout/Auth-Provider
@@ -78,7 +78,7 @@ export async function generateMetadata({
     : "QM-Prüfsiegel — Verifikation";
 
   const description = data.valid
-    ? `${data.org_name} hat sich mit QPR-2026 auf die MD-Qualitätsprüfung 2026${
+    ? `${data.org_name} hat sich mit QM-Cockpit auf die MD-Qualitätsprüfung 2026${
         data.pruefteil ? ` (Teil ${data.pruefteil})` : ""
       } vorbereitet. Stand: ${fmt(data.stand)}. Selbst-Vorbereitung, keine amtliche MD-Bewertung.`
     : "Zu diesem Code liegt kein aktuell gültiges QM-Prüfsiegel vor.";
@@ -103,7 +103,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: "QPR-2026",
+      siteName: "QM-Cockpit",
       type: "website",
       locale: "de_DE",
       images: [
@@ -138,7 +138,7 @@ export default async function SiegelVerifyPage({
     <div className="min-h-screen bg-gradient-to-br from-petrol-50 via-white to-petrol-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 p-8 text-center">
         <div className="flex justify-center mb-4">
-          <BrandMark size={56} title="QPR-2026" />
+          <BrandMark size={56} title="QM-Cockpit" />
         </div>
 
         {data.valid ? (
@@ -157,7 +157,7 @@ export default async function SiegelVerifyPage({
             <h1 className="text-xl font-bold text-gray-900">Gültiges QM-Prüfsiegel</h1>
             <p className="text-base font-semibold text-petrol-800 mt-2">{data.org_name}</p>
             <p className="text-sm text-gray-700 mt-1">
-              hat sich mit QPR-2026 auf die MD-Qualitätsprüfung 2026
+              hat sich mit QM-Cockpit auf die MD-Qualitätsprüfung 2026
               {data.pruefteil ? ` (Teil ${data.pruefteil})` : ""} vorbereitet.
             </p>
             <p className="text-xs text-gray-500 mt-2">Stand: {fmt(data.stand)}</p>
@@ -178,7 +178,7 @@ export default async function SiegelVerifyPage({
         )}
 
         <p className="text-[11px] text-gray-400 leading-relaxed mt-6 border-t border-gray-100 pt-4">
-          Dieses Siegel bestätigt die <strong>Selbst-Vorbereitung</strong> mit QPR-2026 zum
+          Dieses Siegel bestätigt die <strong>Selbst-Vorbereitung</strong> mit QM-Cockpit zum
           angegebenen Stand. Es ist <strong>keine amtliche Bewertung</strong> des Medizinischen
           Dienstes und trifft keine Aussage über das Ergebnis einer tatsächlichen Prüfung.
         </p>
@@ -189,7 +189,7 @@ export default async function SiegelVerifyPage({
         >
           Auch Ihren Dienst auf die MD-Prüfung 2026 vorbereiten →
         </a>
-        <p className="text-[11px] text-gray-400 mt-3">QPR-2026 · von Fröhlich Dienste</p>
+        <p className="text-[11px] text-gray-400 mt-3">QM-Cockpit · von Fröhlich Dienste</p>
 
         {/* Maschinenlesbares JSON-LD für Suchmaschinen (Organization + WebPage). */}
         {data.valid && (
@@ -201,14 +201,14 @@ export default async function SiegelVerifyPage({
                 "@context": "https://schema.org",
                 "@type": "WebPage",
                 name: `QM-Prüfsiegel — ${data.org_name}`,
-                description: `${data.org_name} ist mit QPR-2026 auf die MD-Qualitätsprüfung 2026 vorbereitet.`,
+                description: `${data.org_name} ist mit QM-Cockpit auf die MD-Qualitätsprüfung 2026 vorbereitet.`,
                 about: {
                   "@type": "Organization",
                   name: data.org_name,
                 },
                 isPartOf: {
                   "@type": "WebSite",
-                  name: "QPR-2026",
+                  name: "QM-Cockpit",
                   url: PUBLIC_URL,
                 },
               }),

@@ -167,6 +167,7 @@ export default function ReadinessPage() {
   const [assessments, setAssessments] = useState<AssessmentListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
+  const [checkTitle, setCheckTitle] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [year, setYear] = useState<number>(CURRENT_YEAR);
   const [activeDetail, setActiveDetail] = useState<AssessmentDetail | null>(null);
@@ -225,7 +226,10 @@ export default function ReadinessPage() {
     try {
       const created = await apiFetch<AssessmentListItem>("/api/readiness/assessments", {
         method: "POST",
-        body: JSON.stringify({ title: `Readiness-Check ${year}`, pruefjahr: year }),
+        body: JSON.stringify({
+          title: checkTitle.trim() || `MD-Vorbereitung ${year}`,
+          pruefjahr: year,
+        }),
       });
       router.push(`/readiness/${created.public_token}`);
     } catch (e) {
@@ -267,7 +271,16 @@ export default function ReadinessPage() {
             </div>
           ) : (
             <div className="flex flex-col items-start sm:items-end gap-1.5">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="text"
+                  value={checkTitle}
+                  onChange={(e) => setCheckTitle(e.target.value)}
+                  placeholder={`Bezeichnung, z. B. MD-Vorbereitung ${year}`}
+                  maxLength={200}
+                  aria-label="Bezeichnung des Checks"
+                  className="w-56 rounded-md border border-gray-300 px-2.5 py-1.5 text-sm focus:border-cta focus:outline-none"
+                />
                 <label htmlFor="pruefjahr" className="text-xs font-medium text-gray-500">
                   Prüfjahr
                 </label>

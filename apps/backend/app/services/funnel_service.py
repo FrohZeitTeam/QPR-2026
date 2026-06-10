@@ -121,7 +121,7 @@ def _btn(href: str, label: str) -> str:
 
 def _b_welcome(org, l):
     return (
-        "Willkommen bei QPR-2026",
+        "Willkommen bei QM-Cockpit",
         f"<p>Herzlich willkommen!</p>"
         f"<p>Sie bereiten <strong>{org.name}</strong> jetzt strukturiert auf die "
         f"MD-Qualitätsprüfung vor. Der beste erste Schritt: Ihr <strong>Readiness-Check</strong> — "
@@ -144,7 +144,7 @@ def _b_activate(org, l):
 def _b_tip_mappe(org, l):
     return (
         "Tipp: Ihre Prüfungsmappe & Dokumente",
-        f"<p>Wussten Sie schon? QPR-2026 bündelt Ihre Nachweise zu einer prüffertigen "
+        f"<p>Wussten Sie schon? QM-Cockpit bündelt Ihre Nachweise zu einer prüffertigen "
         f"<strong>Prüfungsmappe</strong> und erstellt fehlende Dokumente (Hygieneplan, "
         f"Konzepte u.v.m.) als saubere Vorlage.</p>"
         f"<p style='margin:18px 0'>{_btn(l['dokumente'], 'Dokumente & Mappe ansehen')}</p>",
@@ -157,7 +157,7 @@ def _b_trial_ending(org, l):
         f"<p>Ihr kostenloser Testzeitraum für <strong>{org.name}</strong> läuft in Kürze aus.</p>"
         f"<p>Möchten Sie ohne Unterbrechung weiterarbeiten? Wir richten Sie gern persönlich ein "
         f"— oder Sie schließen direkt ab.</p>"
-        f"<p style='margin:18px 0'>{_btn(l['abo'], 'Weiter mit QPR-2026')}</p>"
+        f"<p style='margin:18px 0'>{_btn(l['abo'], 'Weiter mit QM-Cockpit')}</p>"
         f"<p style='font-size:13px;color:#666'>Lieber telefonisch? Schreiben Sie uns an "
         f"info@froehlichdienste.de.</p>",
     )
@@ -178,8 +178,8 @@ def _b_winback(org, l):
         "Sollen wir Ihnen den Einstieg abnehmen?",
         f"<p>Wir würden <strong>{org.name}</strong> gern bei der Prüfungsvorbereitung unterstützen.</p>"
         f"<p>Auf Wunsch übernehmen wir das Onboarding telefonisch und zeigen Ihnen in 20 Minuten, "
-        f"wie Sie mit QPR-2026 prüfungssicher werden.</p>"
-        f"<p style='margin:18px 0'>{_btn('mailto:info@froehlichdienste.de?subject=QPR-2026%20Beratung', 'Beratungstermin anfragen')}</p>",
+        f"wie Sie mit QM-Cockpit prüfungssicher werden.</p>"
+        f"<p style='margin:18px 0'>{_btn('mailto:info@froehlichdienste.de?subject=QM-Cockpit%20Beratung', 'Beratungstermin anfragen')}</p>",
     )
 
 

@@ -50,7 +50,7 @@ export default function RouteError({
           <>
             <h1 className="mt-4 text-xl font-bold text-petrol-800">Neue Version verfügbar</h1>
             <p className="mt-2 text-sm text-gray-600">
-              QPR-2026 wurde gerade aktualisiert. Wir laden die Seite einmal neu — einen Moment …
+              QM-Cockpit wurde gerade aktualisiert. Wir laden die Seite einmal neu — einen Moment …
             </p>
           </>
         ) : (

@@ -142,7 +142,7 @@ export function TrialBanner({ org }: TrialBannerProps) {
             </span>
           )}
           <a
-            href="mailto:info@froehlichdienste.de?subject=QPR-2026%20Vollzugang%20freischalten"
+            href="mailto:info@froehlichdienste.de?subject=QM-Cockpit%20Vollzugang%20freischalten"
             className="text-xs font-medium underline underline-offset-2 hover:opacity-80"
           >
             Fragen?

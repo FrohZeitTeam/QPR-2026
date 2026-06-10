@@ -71,8 +71,8 @@ export default function LaufendPage() {
   return (
     <div className="max-w-4xl mx-auto">
       <PageHeader
-        title="Laufend aktuell halten"
-        description="Diese Dokumente und Nachweise leben vom Tagesgeschäft. Werden sie nicht laufend gepflegt, fällt das in der MD-Prüfung sofort auf — unabhängig davon, wie gut die Konzepte sind."
+        title="Updates & Fristen"
+        description="Was abläuft, was zur Prüfung ansteht und was sich im Pflichten-Kanon geändert hat — Ihre laufende Wiedervorlage."
       />
 
       <div className="space-y-6">
