@@ -20,7 +20,7 @@ _QB_KEYS = "('QB1','QB2','QB3','QB4','QB5')"
 _DOC_TYPES = (
     "('qm_handbuch','hygieneplan','dienstplan','fortbildungsnachweis',"
     "'pflegevertrag','pflegekonzept','beschwerdemanagement',"
-    "'risikomanagement','sonstiges')"
+    "'risikomanagement','bestellungsurkunde','sonstiges')"
 )
 
 

@@ -283,8 +283,15 @@ export function StaffSection({ canManage }: { canManage: boolean }) {
                         : `Fortbildungen${trainings.length ? ` (${trainings.length})` : ""} ▾`}
                     </button>
                     {expanded && (
-                      <div className="mt-3 rounded-lg bg-petrol-50/40 p-3">
-                        <TrainingCertificates staff={m} />
+                      <div className="mt-3 space-y-3">
+                        <div className="rounded-lg bg-petrol-50/40 p-3">
+                          <TrainingCertificates staff={m} />
+                        </div>
+                        {canManage && (
+                          <div className="rounded-lg bg-amber-50/40 p-3">
+                            <BestellungSection staff={m} onBestellt={load} />
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -467,6 +474,152 @@ function TrainingCertificates({ staff }: { staff: StaffMember }) {
           <div className="flex items-center gap-2">
             <Button type="submit" size="sm" loading={busy}>Bescheinigung erstellen</Button>
             <Button type="button" size="sm" variant="secondary" onClick={() => setFormOpen(false)}>
+              Abbrechen
+            </Button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}
+
+
+interface BestellungsRolle {
+  key: string;
+  titel: string;
+  rechtsgrundlage: string;
+  aufgaben: string[];
+  quali_hinweis: string;
+}
+
+/**
+ * Bestellungsurkunden-Generator (B5): "Funktion bestellen" je Mitarbeiter:in.
+ *
+ * 8-Rollen-Allowlist vom Backend (/api/bestellungen/rollen); die Urkunde wird
+ * serverseitig erzeugt, landet gelenkt im Mappen-Slot qb5.bestellungen_beauftragte
+ * und synct staff.functions + Profil-Fact. Quali-Check ist eine Warnung mit
+ * Bestätigungspflicht — keine harte Sperre, aber kein Ein-Klick.
+ * Nur Inhaber:innen (Backend erzwingt das; QMB sehen 403).
+ */
+function BestellungSection({ staff, onBestellt }: { staff: StaffMember; onBestellt: () => void }) {
+  const [rollen, setRollen] = useState<BestellungsRolle[]>([]);
+  const [open, setOpen] = useState(false);
+  const [rolle, setRolle] = useState<string>("");
+  const [qualiOk, setQualiOk] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open || rollen.length > 0) return;
+    apiFetch<BestellungsRolle[]>("/api/bestellungen/rollen")
+      .then(setRollen)
+      .catch(() => setErr("Rollenliste konnte nicht geladen werden."));
+  }, [open, rollen.length]);
+
+  const aktiveRolle = rollen.find((r) => r.key === rolle) ?? null;
+
+  async function bestellen(e: React.FormEvent) {
+    e.preventDefault();
+    setErr(null);
+    if (!rolle) {
+      setErr("Bitte eine Rolle wählen.");
+      return;
+    }
+    if (!qualiOk) {
+      setErr("Bitte die Eignungs-/Qualifikationsprüfung bestätigen.");
+      return;
+    }
+    setBusy(true);
+    setDone(null);
+    try {
+      const doc = await apiFetch<{ title: string }>("/api/bestellungen", {
+        method: "POST",
+        body: JSON.stringify({ staff_id: staff.id, rolle, quali_bestaetigt: true }),
+      });
+      setDone(doc.title);
+      setOpen(false);
+      setRolle("");
+      setQualiOk(false);
+      onBestellt();
+    } catch (e) {
+      setErr(
+        e instanceof ApiRequestError
+          ? e.status === 403
+            ? "Bestellungen sind der Inhaberin / dem Inhaber vorbehalten."
+            : e.detail
+          : "Bestellung konnte nicht erstellt werden.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="space-y-2">
+      <p className="text-xs font-medium text-gray-700">Funktion bestellen (Urkunde)</p>
+
+      {done && (
+        <Alert tone="success">
+          „{done}" wurde erstellt und in der{" "}
+          <Link href="/dokumente" className="underline font-medium">Prüfungsmappe</Link>{" "}
+          (QB5 · Bestellungen der Beauftragten) hinterlegt.
+        </Alert>
+      )}
+      {err && <Alert tone="error">{err}</Alert>}
+
+      {!open ? (
+        <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
+          Funktion bestellen …
+        </Button>
+      ) : (
+        <form onSubmit={bestellen} className="rounded border border-gray-200 bg-white p-3 space-y-2">
+          <label className="block text-xs font-medium text-gray-700">
+            Rolle
+            <select
+              value={rolle}
+              onChange={(e) => {
+                setRolle(e.target.value);
+                setQualiOk(false);
+              }}
+              className="mt-1 block w-full rounded border border-gray-300 px-2 py-1.5 text-sm"
+            >
+              <option value="">— Rolle wählen —</option>
+              {rollen.map((r) => (
+                <option key={r.key} value={r.key}>
+                  {r.titel}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {aktiveRolle && (
+            <div className="rounded bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900 space-y-1">
+              <p>
+                <span className="font-semibold">Rechtsgrundlage:</span> {aktiveRolle.rechtsgrundlage}
+              </p>
+              <p>
+                <span className="font-semibold">Qualifikations-Hinweis:</span> {aktiveRolle.quali_hinweis}
+              </p>
+            </div>
+          )}
+
+          <label className="flex items-start gap-2 text-xs text-gray-700">
+            <input
+              type="checkbox"
+              checked={qualiOk}
+              onChange={(e) => setQualiOk(e.target.checked)}
+              className="mt-0.5"
+            />
+            <span>
+              Ich habe die Eignung und Qualifikation für diese Rolle geprüft. Die
+              Bestätigung wird im Audit-Protokoll festgehalten.
+            </span>
+          </label>
+
+          <div className="flex items-center gap-2">
+            <Button type="submit" size="sm" loading={busy}>Urkunde erstellen</Button>
+            <Button type="button" size="sm" variant="secondary" onClick={() => setOpen(false)}>
               Abbrechen
             </Button>
           </div>

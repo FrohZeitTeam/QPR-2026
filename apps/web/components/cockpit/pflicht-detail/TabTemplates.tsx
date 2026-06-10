@@ -16,8 +16,17 @@ interface TemplateShape {
   last_review: string | null;
 }
 
+interface GeneratorVorlageShape {
+  template_key: string;
+  titel: string;
+}
+
 interface TabTemplatesProps {
   templates: TemplateShape[];
+  /** A7: kuratierte Generator-Vorlagen, die diese Pflicht (mit) belegen. */
+  generatorVorlagen?: GeneratorVorlageShape[];
+  /** "extern" → Upload-CTA, "nicht-sinnvoll" → kein Dokument noetig. */
+  vorlagenHinweis?: "extern" | "nicht-sinnvoll" | null;
 }
 
 function PreviewThumbnail() {
@@ -36,7 +45,12 @@ function PreviewThumbnail() {
   );
 }
 
-export function TabTemplates({ templates }: TabTemplatesProps) {
+export function TabTemplates({
+  templates,
+  generatorVorlagen = [],
+  vorlagenHinweis = null,
+}: TabTemplatesProps) {
+  const gesamt = templates.length + generatorVorlagen.length;
   return (
     <section>
       <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-petrol-800">
@@ -44,19 +58,61 @@ export function TabTemplates({ templates }: TabTemplatesProps) {
           ●
         </span>
         Templates
-        {templates.length > 0 && (
+        {gesamt > 0 && (
           <span className="ml-1 inline-flex items-center rounded-full bg-petrol-50 px-2 py-0.5 text-[11px] font-semibold text-petrol-700">
-            {templates.length} verfuegbar
+            {gesamt} verfuegbar
           </span>
         )}
       </h3>
 
-      {templates.length === 0 ? (
+      {generatorVorlagen.length > 0 && (
+        <ul className="mb-3 space-y-2">
+          {generatorVorlagen.map((gv) => (
+            <li
+              key={gv.template_key}
+              className="flex items-center justify-between gap-3 rounded-md border border-petrol-200 bg-petrol-50/40 px-4 py-3"
+            >
+              <div className="min-w-0">
+                <p className="text-[0.9375rem] font-semibold text-petrol-800">{gv.titel}</p>
+                <p className="text-[0.8125rem] text-gray-600">
+                  Dokument-Generator · wird mit Ihren Stammdaten befuellt
+                </p>
+              </div>
+              <a
+                href="/dokumente?tab=generated"
+                className="shrink-0 rounded-md bg-petrol-700 px-3.5 py-2 text-[0.8125rem] font-medium text-white hover:bg-petrol-800"
+              >
+                Im Generator erstellen
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {vorlagenHinweis === "extern" && (
+        <p className="mb-3 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          Dieser Nachweis wird von einer externen Stelle ausgestellt (z.&nbsp;B.
+          ermaechtigte Ausbildungsstelle, Behoerde, Pruefdienst oder
+          Vertragspartner). Laden Sie das Original unter{" "}
+          <a href="/dokumente?tab=uploads" className="font-semibold underline underline-offset-2">
+            Dokumente → Uploads
+          </a>{" "}
+          hoch — eine interne Vorlage waere hier Schein-Compliance.
+        </p>
+      )}
+      {vorlagenHinweis === "nicht-sinnvoll" && (
+        <p className="mb-3 rounded-md border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+          Fuer diese Pflicht ist kein eigenes Dokument vorzuhalten — sie
+          beschreibt Rechtsgrundlagen bzw. das Pruefverfahren selbst.
+        </p>
+      )}
+
+      {gesamt === 0 && vorlagenHinweis === null ? (
         <p className="text-sm italic text-gray-500">
           Vorlagen werden gepflegt — derzeit keine spezifische Vorlage
           verfuegbar.
         </p>
-      ) : (
+      ) : templates.length === 0 ? null : (
         <ul className="space-y-3">
           {templates.map((tpl) => (
             <li

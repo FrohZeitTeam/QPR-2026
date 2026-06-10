@@ -51,6 +51,7 @@ _SLOT_UPLOAD_HINTS: dict[str, str] = {
     "qb5.audit_protokolle": "Protokolle interner Audits oder Qualitätszirkel hochladen.",
     "qb5.personalakten_quali": "Qualifikationsnachweise (Zeugnisse/Urkunden) aus den Personalakten hochladen.",
     "qb5.bestellung_leitung": "Bestellungsurkunde bzw. Arbeitsvertrag der verantwortlichen Leitung hochladen.",
+    "qb5.bestellungen_beauftragte": "Bestellungsurkunden der Beauftragten hochladen — oder direkt im Team-Bereich über 'Funktion bestellen' erzeugen.",
     "qb5.vertretungsregelung": "Schriftliche Vertretungsregelung für Abwesenheiten der Leitung hochladen.",
     "qb3.aerztl_verordnungen": "Aktuelle ärztliche Verordnungen (extern, vom verordnenden Arzt) hochladen.",
     "qb5.fortbildungsnachweise": "Teilnehmerlisten/Zertifikate durchgeführter Fortbildungen hochladen.",
@@ -149,6 +150,12 @@ MAPPE_SLOTS: list[SlotDef] = [
             "organigramm", ("sonstiges",), ("QB5.3.1",)),
     SlotDef("qb5.bestellung_leitung", "QB5", "Bestellungsurkunde verantwortliche Leitung", "praxisnachweis", _ALL,
             None, ("sonstiges",), ("QB5.3.1",)),
+    # B5: Urkunden der weiteren Beauftragten (QMB, Hygiene, DSB, MP, BtM,
+    # Gefahrstoffe, stellv. PDL) — bewusste Coverage-Nenner-Erweiterung.
+    # Befuellt durch den Bestellungsurkunden-Generator (bestellung_cert_service)
+    # oder per Upload bestehender Urkunden.
+    SlotDef("qb5.bestellungen_beauftragte", "QB5", "Bestellungen/Benennungen der Beauftragten", "dokument", _ALL,
+            None, ("bestellungsurkunde", "sonstiges"), ("QB5.3.1",)),
     SlotDef("qb5.vertretungsregelung", "QB5", "Vertretungsregelung", "praxisnachweis", _ALL,
             None, ("sonstiges",), ("QB5.3.3", "QB5.5.2")),
     SlotDef("qb5.hygieneplan", "QB5", "Hygieneplan", "dokument", _ALL,

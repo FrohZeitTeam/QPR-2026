@@ -84,6 +84,16 @@ function deriveInProgress(slots: MappeSlot[]) {
 export default function DokumentePage() {
   const { user } = useAuth();
   const [tab, setTab] = useState<DokumenteTabKey>("generated");
+
+  // Deep-Link-Support (?tab=atlas|generated|uploads|drafts) — genutzt von den
+  // Templates-Tab-CTAs der Pflicht-Detail-View (A7). Bewusst ohne
+  // useSearchParams (Suspense-Pflicht im App-Router); Effect laeuft nur clientseitig.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tab");
+    if (t === "atlas" || t === "generated" || t === "uploads" || t === "drafts") {
+      setTab(t);
+    }
+  }, []);
   const [filter, setFilter] = useState("");
 
   // Org (für Demo-Erkennung)

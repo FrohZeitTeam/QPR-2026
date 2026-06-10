@@ -22,6 +22,7 @@ from app.db.session import get_db
 from app.models.user import User
 from app.repositories import org_pflicht_status_repository as status_repo
 from app.schemas.cockpit_atlas import (
+    GeneratorVorlageRead,
     AbhaengigkeitenRead, CalendarEntryOut, ComplianceScore, CrossRefRead,
     GeltungsbereichRead, InferenzRunResult, InferenzTraceRead,
     InferenzTraceWennFeld, MdQprAspektRead, NachweisRead,
@@ -414,6 +415,29 @@ def get_pflicht_detail(
         for t in raw_templates
     ]
 
+    # A7 (atlas_template_map): kuratierte Generator-Vorlagen + Beschaffungs-
+    # Hinweis. Nur Vorlagen anbieten, die fuer den Pruefteil der Org existieren
+    # (1b-Orgs sehen 1b-Vorlagen, keine rein klinischen 1a-Blanko-Bogen).
+    from app.models.organization import Organization
+    from app.services import atlas_template_map
+    from app.services.document_generator import get_template as dg_get_template
+    from app.services.document_generator import list_templates as dg_list_templates
+
+    org_row = db.get(Organization, ctx.org_id)
+    org_pruefteil = getattr(org_row, "pruefteil", None) or "1a"
+    verfuegbare_keys = {t.id for t in dg_list_templates(org_pruefteil)}
+    generator_vorlagen = []
+    for key in atlas_template_map.generator_template_ids_for(pflicht.id):
+        if key not in verfuegbare_keys:
+            continue
+        tdef = dg_get_template(key)
+        if tdef is None:
+            continue
+        generator_vorlagen.append(
+            GeneratorVorlageRead(template_key=key, titel=tdef.title)
+        )
+    vorlagen_hinweis = atlas_template_map.beschaffung_for(pflicht.id)
+
     return PflichtDetailRead(
         id=pflicht.id,
         titel=pflicht.titel,
@@ -446,6 +470,8 @@ def get_pflicht_detail(
         ueberschrieben_durch_email=ueberschrieben_email,
         inferenz_begruendung=begruendung,
         templates=template_reads,
+        generator_vorlagen=generator_vorlagen,
+        vorlagen_hinweis=vorlagen_hinweis,
     )
 
 

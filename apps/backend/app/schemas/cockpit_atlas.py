@@ -222,6 +222,17 @@ class TemplateRead(BaseModel):
     last_review: str | None = None
 
 
+class GeneratorVorlageRead(BaseModel):
+    """Generator-Vorlage aus der kuratierten Pflicht-Map (A7).
+
+    template_key referenziert app.services.document_generator; das Frontend
+    verlinkt damit in den Generator auf /dokumente.
+    """
+
+    template_key: str
+    titel: str
+
+
 class PflichtDetailRead(BaseModel):
     """Volle Atlas-Sicht einer Pflicht + Org-Status (Issue #258).
 
@@ -264,6 +275,14 @@ class PflichtDetailRead(BaseModel):
     # Atlas-Template-File-Infrastructure: leere Liste wenn keine Vorlage
     # gepflegt — UI zeigt dann "Vorlagen werden gepflegt …".
     templates: list[TemplateRead] = Field(default_factory=list)
+
+    # A7 (atlas_template_map): kuratierte Generator-Vorlagen, deren Erzeugnis
+    # diese Pflicht (mit) belegt — UI rendert "Im Generator erstellen"-CTAs.
+    generator_vorlagen: list[GeneratorVorlageRead] = Field(default_factory=list)
+    # "extern" = Nachweis stammt zwingend von Dritten (Upload-CTA statt Stub),
+    # "nicht-sinnvoll" = Rechtsgrundlagen-Wissen ohne eigenes Dokument,
+    # None = Vorlage(n) vorhanden oder ehrliche Luecke.
+    vorlagen_hinweis: Literal["extern", "nicht-sinnvoll"] | None = None
 
 
 # ─── Sprint 3: Inferenz-Trace (Admin-Debug-Modus) ────────────────────────────

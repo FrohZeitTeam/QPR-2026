@@ -78,6 +78,7 @@ _DOC_TYPE_LABELS: dict[str, str] = {
     "hygieneplan": "Hygiene / Plan",
     "dienstplan": "Dienst-/Tourenplan",
     "fortbildungsnachweis": "Fortbildung / Nachweis",
+    "bestellungsurkunde": "Bestellung / Urkunde",
     "pflegevertrag": "Vertrag",
     "pflegekonzept": "Konzept",
     "beschwerdemanagement": "Beschwerdemanagement",

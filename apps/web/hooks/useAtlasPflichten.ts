@@ -165,6 +165,23 @@ export interface PflichtDetail {
    * Hinweis statt die Sektion zu verstecken.
    */
   templates: TemplateRead[];
+  /**
+   * A7 (atlas_template_map): kuratierte Generator-Vorlagen, die diese Pflicht
+   * (mit) belegen — UI rendert "Im Generator erstellen"-CTAs auf /dokumente.
+   */
+  generator_vorlagen: GeneratorVorlage[];
+  /**
+   * "extern" = Nachweis stammt zwingend von Dritten (Upload statt Vorlage),
+   * "nicht-sinnvoll" = Rechtsgrundlagen-Wissen ohne eigenes Dokument,
+   * null = Vorlage(n) vorhanden oder ehrliche Luecke.
+   */
+  vorlagen_hinweis: "extern" | "nicht-sinnvoll" | null;
+}
+
+/** Spiegelt GeneratorVorlageRead aus apps/backend/app/schemas/cockpit_atlas.py. */
+export interface GeneratorVorlage {
+  template_key: string;
+  titel: string;
 }
 
 // ─── Issue #262: ComplianceScore ───────────────────────────────────────────

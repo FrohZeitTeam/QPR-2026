@@ -285,7 +285,8 @@ export function PflichtDetail({
   // sonst die UI-Heuristik aus Detail.
   const reifegrad: Reifegrad =
     mapBackendReifeToUi(adminReife) ?? deriveReifegrad(detail);
-  const templatesCount = detail?.templates?.length ?? 0;
+  const templatesCount =
+    (detail?.templates?.length ?? 0) + (detail?.generator_vorlagen?.length ?? 0);
   const auditCount = history?.length ?? 0;
 
   return (
@@ -427,7 +428,11 @@ export function PflichtDetail({
             )}
 
             {activeTab === "templates" && (
-              <TabTemplates templates={detail?.templates ?? []} />
+              <TabTemplates
+                templates={detail?.templates ?? []}
+                generatorVorlagen={detail?.generator_vorlagen ?? []}
+                vorlagenHinweis={detail?.vorlagen_hinweis ?? null}
+              />
             )}
 
             {activeTab === "crossrefs" && (
