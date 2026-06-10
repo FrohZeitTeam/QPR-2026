@@ -231,6 +231,14 @@ REQUIREMENTS: dict[str, list[dict]] = {
         _c("Schriftliche Bestellung der verantwortlichen Pflegefachkraft", pn=True, norm="§ 71 SGB XI"),
         _c("Qualifikationsnachweis beigefügt", pn=True),
     ],
+    "qb5.bestellungen_beauftragte": [
+        _c("Schriftliche Bestellung/Benennung der Beauftragten-Rollen "
+           "(z. B. QMB, Hygienebeauftragte, DSB, MP-Sicherheit, BtM, Gefahrstoffe)",
+           norm="§ 113 SGB XI / § 35 IfSG / Art. 37 DSGVO / § 6 MPBetreibV"),
+        _c("Rolle, übertragene Aufgaben und Rechtsgrundlage in der Urkunde benannt", norm="QB5.3"),
+        _c("Unterschriften von Leitung und bestellter Person", pn=True),
+        _c("Qualifikationsnachweis der bestellten Person in der Personalakte", pn=True),
+    ],
     "qb5.vertretungsregelung": [
         _c("Geregelte Vertretung der Leitung bei Abwesenheit", pn=True, norm="QB5.3"),
     ],
