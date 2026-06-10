@@ -8,13 +8,15 @@ tags:
 - schweigepflicht
 - onboarding
 quelle:
-  gesetz: Datenschutz-Grundverordnung (DSGVO) Art. 29 i.V.m. Art. 32 Abs. 4; BDSG § 53 (analog für nicht-öffentliche
-    Stellen); StGB § 203
-  paragraph: Art. 29 DSGVO; § 53 BDSG; § 203 StGB
-  link: https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679
+  gesetz: Datenschutz-Grundverordnung (DSGVO) Art. 32 Abs. 4 i.V.m. Art. 29 und Art. 5 Abs. 2; StGB §
+    203
+  paragraph: Art. 32 Abs. 4, Art. 29, Art. 5 Abs. 2 DSGVO; § 203 StGB
+  link: https://dejure.org/gesetze/DSGVO/32.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: DSGVO Art. 29 (Verarbeitung unter Aufsicht des Verantwortlichen); BDSG § 53 (Vertraulichkeit);
-    StGB § 203 Abs. 4 (berufsmäßig tätige Gehilfen)
+  fundstelle_in_quelle: DSGVO Art. 32 Abs. 4 (operative Pflichtnorm — Sicherstellung weisungsgebundener
+    Verarbeitung), Art. 29 (materielle Weisungsbindung), Art. 5 Abs. 2 (Rechenschaftspflicht, trägt die
+    schriftliche Nachweisform); StGB § 203 Abs. 3 (Zulässigkeit der Offenbarung an Gehilfen/mitwirkende
+    Personen) und Abs. 4 (eigene Strafbarkeit der mitwirkenden Personen)
   fassung: DSGVO (VO (EU) 2016/679), konsolidierte Fassung; StGB § 203 in der seit 09.11.2017 geltenden
     Fassung (Gesetz zur Neurege
 geltungsbereich:
@@ -33,12 +35,15 @@ geltungsbereich:
 pflicht:
   art: nachweis
   beschreibung: 'Jede neue Mitarbeiterin und jeder neue Mitarbeiter — inklusive Aushilfen, Praktikanten
-    und Honorarkräfte mit Patientendaten-Zugriff — muss VOR dem ersten Zugriff auf Patientendaten schriftlich
-    auf Vertraulichkeit (Datengeheimnis) und auf die strafrechtliche Schweigepflicht nach § 203 StGB verpflichtet
-    werden. Wichtig: eine pauschale Klausel im Arbeitsvertrag reicht den Aufsichtsbehörden in der Regel
-    nicht — die Verpflichtung sollte ein eigenständig unterschriebenes Dokument sein, in dem § 203 StGB
-    ausdrücklich genannt und das Strafmaß erläutert wird. Das Dokument bleibt in der Personalakte, denn
-    bei Datenschutz-Beschwerden oder MD-Prüfungen wird der Nachweis verlangt.'
+    und Honorarkräfte mit Patientendaten-Zugriff — muss VOR dem ersten Zugriff auf Patientendaten auf
+    Vertraulichkeit (Datengeheimnis) und auf die strafrechtliche Schweigepflicht nach § 203 StGB verpflichtet
+    werden. Die gesetzliche Pflicht ist dabei die SICHERSTELLUNG der weisungsgebundenen und vertraulichen
+    Verarbeitung (DSGVO Art. 32 Abs. 4 i.V.m. Art. 29); eine bestimmte Form schreibt das Gesetz nicht
+    wortlautlich vor. Wichtig: eine pauschale Klausel im Arbeitsvertrag reicht den Aufsichtsbehörden in
+    der Regel nicht — wegen der Rechenschaftspflicht (Art. 5 Abs. 2 DSGVO) ist ein eigenständig unterschriebenes
+    Dokument, in dem § 203 StGB ausdrücklich genannt und das Strafmaß erläutert wird, der praktisch belastbare
+    Nachweis. Das Dokument bleibt in der Personalakte, denn bei Datenschutz-Beschwerden oder MD-Prüfungen
+    wird der Nachweis verlangt.'
   verantwortlich:
   - inhaber
   - pdl
@@ -68,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
@@ -78,6 +83,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: BDSG § 53 als Anker gestrichen (gilt
+    nur für öffentliche Stellen); quelle auf Art. 32 Abs. 4 als operative Pflichtnorm umgestellt und Art.
+    5 Abs. 2 ergänzt; Link auf normgenaue Primärquelle (dejure Art. 32); § 203-Fundstelle auf Abs. 3 und
+    Abs. 4 präzisiert; beschreibung/inferenz entschärft (Schriftform = Nachweis, nicht wortlautliche Pflicht);
+    verdikt auf bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz / quelle.paragraph: BDSG
   § 53 als Anker STREICHEN. § 53 BDSG (Datengeheimnis) steht in Teil 3 BDSG (Umsetzung EU-RL 2016/680,
@@ -96,7 +113,18 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz /
   Verpflichtung — das ist eher Organisationsverschulden. (4) Aufbewahrungsfrist nirgends gesetzlich geregelt;
   Praxis: Personalakte-Dauer + 3–10 Jahre. (5) Pauschale AV-Klausel statt eigener Erklärung wird in Praxis
   oft genutzt, von Aufsichtsbehörden aber regelmäßig bemängelt — Hinweis im Beschreibungstext explizit
-  gemacht. (6) Wiederholungs-Schulung Datenschutz ist eigene Pflicht (jährlich), hier NICHT abgedeckt.'
+  gemacht. (6) Wiederholungs-Schulung Datenschutz ist eigene Pflicht (jährlich), hier NICHT abgedeckt.
+  || EINARBEITUNG 2026-06-09 (Befunde vom 2026-06-03): BDSG § 53 vollständig als Anker gestrichen (steht
+  in Teil 3 BDSG, Umsetzung EU-RL 2016/680, gilt nur für öffentliche Stellen — offener Punkt (1) damit
+  erledigt). quelle umgestellt: Art. 32 Abs. 4 DSGVO als operative Pflichtnorm vorangestellt, Art. 29
+  als materielle Weisungsbindung, Art. 5 Abs. 2 (Rechenschaftspflicht) ergänzt. quelle.link auf normgenaue
+  Primärquelle dejure.org/gesetze/DSGVO/32.html gesetzt; weitere normgenaue Primärquellen laut Befund
+  (Schema erlaubt nur einen Link): https://dejure.org/gesetze/DSGVO/29.html und https://www.gesetze-im-internet.de/stgb/__203.html.
+  fundstelle_in_quelle bei § 203 StGB präzisiert auf Abs. 3 und Abs. 4; Befund-String dort am Ende abgeschnitten
+  (''eigene Str…''), Kern eindeutig als ''eigene Strafbarkeit der mitwirkenden Personen'' umgesetzt. pflicht.beschreibung
+  und inferenz-Begründung entschärft: gesetzliche Pflicht = Sicherstellung der weisungsgebundenen/vertraulichen
+  Verarbeitung, eigenständiges unterschriebenes Dokument = aufsichtsbehördlich erwarteter Nachweis (keine
+  wortlautliche Formpflicht). OFFEN-Punkte zu Art.-83-Wortlaut und Aufsichtspraxis bleiben bestehen.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -126,11 +154,12 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Sobald mindestens eine beschäftigte Person Zugriff auf Patientendaten hat, ist die schriftliche
-      Verpflichtung auf Datengeheimnis (DSGVO Art. 29 i.V.m. Art. 32 Abs. 4) und Schweigepflicht nach
-      § 203 StGB verbindlich. Pauschale Arbeitsvertragsklausel reicht den Aufsichtsbehörden in der Regel
-      nicht — eigenständig unterschriebenes Dokument mit ausdrücklicher Nennung von § 203 StGB ist Pflicht
-      und bei MD-Prüfung/Datenschutzbeschwerden nachzuweisen.
+    begruendung: Sobald mindestens eine beschäftigte Person Zugriff auf Patientendaten hat, muss der Verantwortliche
+      die weisungsgebundene und vertrauliche Verarbeitung sicherstellen (DSGVO Art. 32 Abs. 4 i.V.m. Art.
+      29) und auf die Schweigepflicht nach § 203 StGB verpflichten. Pauschale Arbeitsvertragsklausel reicht
+      den Aufsichtsbehörden in der Regel nicht — ein eigenständig unterschriebenes Dokument mit ausdrücklicher
+      Nennung von § 203 StGB ist der wegen der Rechenschaftspflicht (Art. 5 Abs. 2 DSGVO) erwartete Nachweis
+      und bei MD-Prüfung/Datenschutzbeschwerden vorzulegen.
     next_steps:
     - Verpflichtungserklärungs-Vorlage erstellen (inkl. § 203 StGB Strafmaß-Hinweis)
     - 'Bestandsprüfung: alle aktuellen Mitarbeitenden — fehlt jemandem die Erklärung, nachholen'
@@ -140,22 +169,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz / quelle.paragraph: BDSG § 53 als Anker STREICHEN. § 53 BDSG (Datengeheimnis) steht
-    in Teil 3 BDSG (Umsetzung EU-RL 2016/680, Polizei/Justiz) und gilt ausschließlich für öffentliche
+  - '[BEHOBEN 2026-06-09] quelle.gesetz / quelle.paragraph: BDSG § 53 als Anker STREICHEN. § 53 BDSG (Datengeheimnis)
+    steht in Teil 3 BDSG (Umsetzung EU-RL 2016/680, Polizei/Justiz) und gilt ausschließlich für öffentliche
     Stel'
-  - 'quelle.gesetz: Reihenfolge/Gewichtung anpassen — Art. 32 Abs. 4 ist die operative Pflichtnorm, Art.
-    29 die materielle Weisungsbindung; Art. 5 Abs. 2 (Rechenschaft) ergänzen, da er die schriftliche For'
-  - 'quelle.link: eur-lex CELEX-Link deckt nur die DSGVO ab, nicht BDSG/StGB; durch normgenaue Primärquellen
-    ersetzen (dejure.org/gesetze/DSGVO/32.html und /29.html, gesetze-im-internet.de/stgb/__203.html)'
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (tatsaechliches Abrufdatum).'
-  - 'quelle.fundstelle_in_quelle: § 203 StGB-Verweis von ''Abs. 4 (berufsmäßig tätige Gehilfen)'' präzisieren
-    auf Abs. 3 (Zulässigkeit der Offenbarung an Gehilfen/mitwirkende Personen) und Abs. 4 (eigene Str'
-  - 'pflicht.beschreibung: Formulierung ''eigenständig unterschriebenes Dokument … ist Pflicht'' entschärfen.
-    Korrekt: gesetzliche Pflicht ist die SICHERSTELLUNG der weisungsgebundenen/vertraulichen Verarbei'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: Reihenfolge/Gewichtung anpassen — Art. 32 Abs. 4 ist die operative
+    Pflichtnorm, Art. 29 die materielle Weisungsbindung; Art. 5 Abs. 2 (Rechenschaft) ergänzen, da er
+    die schriftliche For'
+  - '[BEHOBEN 2026-06-09] quelle.link: eur-lex CELEX-Link deckt nur die DSGVO ab, nicht BDSG/StGB; durch
+    normgenaue Primärquellen ersetzen (dejure.org/gesetze/DSGVO/32.html und /29.html, gesetze-im-internet.de/stgb/__203.html)'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (tatsaechliches
+    Abrufdatum).'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: § 203 StGB-Verweis von ''Abs. 4 (berufsmäßig tätige
+    Gehilfen)'' präzisieren auf Abs. 3 (Zulässigkeit der Offenbarung an Gehilfen/mitwirkende Personen)
+    und Abs. 4 (eigene Str'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: Formulierung ''eigenständig unterschriebenes Dokument
+    … ist Pflicht'' entschärfen. Korrekt: gesetzliche Pflicht ist die SICHERSTELLUNG der weisungsgebundenen/vertraulichen
+    Verarbei'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

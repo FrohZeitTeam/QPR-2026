@@ -12,11 +12,13 @@ tags:
 quelle:
   gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i.V.m. landesrechtlichen Anerkennungs- und Förderverordnungen
     (AnFöVO)
-  paragraph: § 45a, § 45b, § 45c Abs. 7 SGB XI
+  paragraph: § 45a (insb. Abs. 3), § 45b SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__45a.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 45a Abs. 1 (Begriff AzUA), § 45a Abs. 3 (Länderkompetenz), § 45b Abs. 1 (Entlastungsbetrag
-    125 EUR), § 45c Abs. 7 (Verordnungsermächtigung der Länder)
+  fundstelle_in_quelle: § 45a Abs. 1 (Begriff AzUA), § 45a Abs. 3 (Verordnungsermächtigung der Länder
+    für die Anerkennung der AzUA), § 45b Abs. 1 (Entlastungsbetrag 131 EUR/Monat seit 01.01.2025); amtliche
+    Überschrift § 45a lautet vollständig „Angebote zur Unterstützung im Alltag, Umwandlung des ambulanten
+    Sachleistungsbetrags (Umwandlungsanspruch), Verordnungsermächtigung"
   fassung: SGB XI in der ab 01.01.2025 geltenden Fassung (Entlastungsbetrag-Erhöhung durch Pflegeunterstützungs-
     und -entlastungsge
 geltungsbereich:
@@ -31,15 +33,15 @@ geltungsbereich:
   - entlastungsleistungen-§45b
 pflicht:
   art: nachweis
-  beschreibung: Wer Leistungen über den Entlastungsbetrag nach § 45b SGB XI (aktuell 125 EUR pro Monat)
-    gegenüber Pflegebedürftigen bzw. Pflegekassen abrechnen will, muss vorher eine landesrechtliche Anerkennung
-    als Anbieter eines Angebots zur Unterstützung im Alltag (AzUA) bei der zuständigen Landesbehörde (je
-    nach Bundesland Sozialministerium, Bezirksregierung, Landesamt) erwirkt haben. Die Voraussetzungen
-    (Qualifikation der Betreuungs-/Alltagshelfer, Konzept, fachliche Anleitung durch Pflegefachkraft,
-    Haftpflichtversicherung) sind in der jeweiligen Anerkennungs- und Förderverordnung (AnFöVO) des Bundeslandes
-    geregelt und unterscheiden sich deutlich. Ohne diese Anerkennung darf nicht über § 45b abgerechnet
-    werden — Rechnungen werden von Pflegekassen zurückgewiesen, bereits gezahlte Beträge können nach §
-    50 SGB X zurückgefordert werden.
+  beschreibung: Wer Leistungen über den Entlastungsbetrag nach § 45b SGB XI (seit 01.01.2025 131 EUR pro
+    Monat bzw. 1.572 EUR/Jahr, erhöht durch das PUEG) gegenüber Pflegebedürftigen bzw. Pflegekassen abrechnen
+    will, muss vorher eine landesrechtliche Anerkennung als Anbieter eines Angebots zur Unterstützung
+    im Alltag (AzUA) bei der zuständigen Landesbehörde (je nach Bundesland Sozialministerium, Bezirksregierung,
+    Landesamt) erwirkt haben. Die Voraussetzungen (Qualifikation der Betreuungs-/Alltagshelfer, Konzept,
+    fachliche Anleitung durch Pflegefachkraft, Haftpflichtversicherung) sind in der jeweiligen Anerkennungs-
+    und Förderverordnung (AnFöVO) des Bundeslandes geregelt und unterscheiden sich deutlich. Ohne diese
+    Anerkennung darf nicht über § 45b abgerechnet werden — Rechnungen werden von Pflegekassen zurückgewiesen,
+    bereits gezahlte Beträge können nach § 50 SGB X zurückgefordert werden.
   verantwortlich:
   - inhaber
   - pdl
@@ -66,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
@@ -77,7 +79,24 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: BETRAG VERALTET (Fehlerklasse 2025):
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Entlastungsbetrag auf 131 EUR/Monat (PUEG,
+    seit 01.01.2025) in beschreibung und fundstelle_in_quelle korrigiert, Verordnungsermächtigung der
+    Länder korrekt § 45a Abs. 3 SGB XI zugeordnet (§ 45c Abs. 7 entfernt), amtliche Überschrift § 45a
+    ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Entlastungsbetrag in beschreibung und fundstelle_in_quelle
+  von 125 EUR auf 131 EUR/Monat (1.572 EUR/Jahr) korrigiert — erhöht durch das PUEG zum 01.01.2025; Verordnungsermächtigung
+  der Länder für die AzUA-Anerkennung korrekt § 45a Abs. 3 SGB XI zugeordnet, der falsche Verweis auf
+  § 45c Abs. 7 aus quelle.paragraph und fundstelle_in_quelle entfernt; amtliche Überschrift des § 45a
+  in fundstelle_in_quelle ergänzt (Befund-Text war am Ende abgeschnitten, Überschrift gemäß Befund-Wortlaut
+  bis „Umwandlung des ambulanten Sachleistungsbetrags (Umwandlungsanspruch)" plus Schlusswort „Verordnungsermächtigung"
+  vervollständigt). || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: BETRAG VERALTET (Fehlerklasse 2025):
   Entlastungsbetrag § 45b Abs. 1 SGB XI ist seit 01.01.2025 NICHT mehr 125 EUR, sondern 131 EUR/Monat
   (1.572 EUR/Ja FIX: VERORDNUNGSERMÄCHTIGUNG FALSCH ZUGEORDNET: Die Verordnungsermächtigung der Länder
   über die ANERKENNUNG der Angebote zur Unterstützung im Alltag (AzUA) FIX: AMTLICHE ÜBERSCHRIFT § 45a
@@ -138,23 +157,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'BETRAG VERALTET (Fehlerklasse 2025): Entlastungsbetrag § 45b Abs. 1 SGB XI ist seit 01.01.2025 NICHT
-    mehr 125 EUR, sondern 131 EUR/Monat (1.572 EUR/Jahr), erhöht durch das PUEG (+4,5%). Korrigieren in'
-  - 'VERORDNUNGSERMÄCHTIGUNG FALSCH ZUGEORDNET: Die Verordnungsermächtigung der Länder über die ANERKENNUNG
-    der Angebote zur Unterstützung im Alltag (AzUA) steht in § 45a Abs. 3 SGB XI (bestätigt via geset'
-  - 'AMTLICHE ÜBERSCHRIFT § 45a ergänzen/präzisieren: Die volle amtl. Überschrift lautet ''§ 45a Angebote
-    zur Unterstützung im Alltag, Umwandlung des ambulanten Sachleistungsbetrags (Umwandlungsanspruch),
-    V'
-  - 'abgerufen-Datum aktualisieren: quelle.abgerufen Zeile 15 von ''2026-05-31'' auf ''2026-06-03'' (Re-Verifikation
-    gegen Live-Primärquelle gesetze-im-internet).'
-  - Veralteter Betrag 125 EUR statt aktuell 131 EUR (seit 01.01.2025, PUEG) — zwei Fundstellen (Zeile
-    16, 30).
-  - Verordnungsermächtigung für AzUA-Anerkennung falsch auf § 45c Abs. 7 statt § 45a Abs. 3 verwiesen
-    (Zeile 13, 17).
+  - '[BEHOBEN 2026-06-09] BETRAG VERALTET (Fehlerklasse 2025): Entlastungsbetrag § 45b Abs. 1 SGB XI ist
+    seit 01.01.2025 NICHT mehr 125 EUR, sondern 131 EUR/Monat (1.572 EUR/Jahr), erhöht durch das PUEG
+    (+4,5%). Korrigieren in'
+  - '[BEHOBEN 2026-06-09] VERORDNUNGSERMÄCHTIGUNG FALSCH ZUGEORDNET: Die Verordnungsermächtigung der Länder
+    über die ANERKENNUNG der Angebote zur Unterstützung im Alltag (AzUA) steht in § 45a Abs. 3 SGB XI
+    (bestätigt via geset'
+  - '[BEHOBEN 2026-06-09] AMTLICHE ÜBERSCHRIFT § 45a ergänzen/präzisieren: Die volle amtl. Überschrift
+    lautet ''§ 45a Angebote zur Unterstützung im Alltag, Umwandlung des ambulanten Sachleistungsbetrags
+    (Umwandlungsanspruch), V'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] abgerufen-Datum aktualisieren: quelle.abgerufen Zeile
+    15 von ''2026-05-31'' auf ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet).'
+  - '[BEHOBEN 2026-06-09] Veralteter Betrag 125 EUR statt aktuell 131 EUR (seit 01.01.2025, PUEG) — zwei
+    Fundstellen (Zeile 16, 30).'
+  - '[BEHOBEN 2026-06-09] Verordnungsermächtigung für AzUA-Anerkennung falsch auf § 45c Abs. 7 statt §
+    45a Abs. 3 verwiesen (Zeile 13, 17).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

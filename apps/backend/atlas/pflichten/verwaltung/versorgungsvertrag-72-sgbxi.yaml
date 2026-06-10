@@ -12,8 +12,9 @@ quelle:
   paragraph: § 72
   link: https://www.gesetze-im-internet.de/sgb_11/__72.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 72 Abs. 1–3 SGB XI (Zulassung durch Versorgungsvertrag) i. V. m. § 75 SGB XI
-    (Rahmenverträge der Landesverbände) und § 113 SGB XI (QM)
+  fundstelle_in_quelle: § 72 Abs. 1 SGB XI (Zulassung durch Versorgungsvertrag); Voraussetzungen und Anspruch
+    auf Abschluss in § 72 Abs. 3 SGB XI; i. V. m. § 75 SGB XI (Rahmenverträge der Landesverbände) und
+    § 113 SGB XI (QM)
   fassung: Aktuelle Fassung, abgerufen 2026-06-03 (gesetze-im-internet.de). § 72 Abs. 3a (Tariftreue,
     in Kraft seit 01.09.2022 durc
 geltungsbereich:
@@ -30,8 +31,9 @@ pflicht:
     Pflegekassen abrechnen, wenn ein Versorgungsvertrag mit den Landesverbänden der Pflegekassen geschlossen
     wurde (Zulassung). Die Voraussetzungen des Versorgungsvertrags müssen NICHT nur beim Abschluss, sondern
     DAUERHAFT erfüllt sein: ausreichend qualifiziertes Personal unter ständiger Verantwortung einer ausgebildeten
-    Pflegefachkraft (PDL), geeignete Sachausstattung (Räume, Hilfsmittel, EDV), funktionierendes Qualitätsmanagement-System
-    sowie wirtschaftliche Leistungsfähigkeit. Fällt eine dieser Voraussetzungen weg, können die Landesverbände
+    Pflegefachperson (PDL; gesetzliche Terminologie der aktuellen Fassung des § 71 SGB XI, früher "Pflegefachkraft"),
+    geeignete Sachausstattung (Räume, Hilfsmittel, EDV), funktionierendes Qualitätsmanagement-System sowie
+    wirtschaftliche Leistungsfähigkeit. Fällt eine dieser Voraussetzungen weg, können die Landesverbände
     den Versorgungsvertrag kündigen — der Pflegedienst verliert dann seine Zulassung und damit die Abrechnungsgrundlage
     gegenüber den Pflegekassen. Die Anforderungen werden über den Rahmenvertrag der Landesverbände (§
     75 SGB XI) bundesland-spezifisch konkretisiert.'
@@ -49,19 +51,20 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags) — Paragraphennummer vor Atlas-Reife
-    review menschlich verifizieren
+  rechtsgrundlage: § 74 SGB XI (Kündigung von Versorgungsverträgen)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - entzug-betriebserlaubnis
 abhaengigkeiten:
-  setzt_voraus: []
+  setzt_voraus:
+  - sgb-xi-§71-pdl-qualifikation-bestellung
+  - internes-qm-system-113-sgbxi
   ersetzt: []
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche memory-only, Quellen prüfungsbedürftig)
@@ -72,24 +75,46 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
-  (Re-Verifikation am Volltext durchgefuehrt). FIX: quelle.gesetz/paragraph/link verifiziert: § 72 SGB
-  XI offizielle Ueberschrift ''Zulassung zur Pflege durch Versorgungsvertrag'' — bestaetigt, keine Aend
-  FIX: fundstelle_in_quelle bestaetigt und praezisiert: Zulassung in § 72 Abs. 1; Voraussetzungen/Rechtsanspruch
-  in § 72 Abs. 3 (''Anspruch auf Abschluss ...  OFFEN: atlas_reife steht weiterhin auf ''entwurf'' — Hochstufung
-  erfordert menschliche Freigabe (ausserhalb meines Auftrags; ich  OFFEN: abhaengigkeiten.setzt_voraus
-  ist leer; sobald IDs fuer ''verantwortliche-pflegefachkraft-71-sgbxi'', ''qm-system-113-sgbxi'' || Recherche
-  ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben.
-  Insbesondere: (1) Kündigungs-Paragraph — Aufgabenstellung nennt § 73 SGB XI, vermutlich aber § 74 SGB
-  XI (Umnummerierung im Zuge mehrerer Pflegestärkungsgesetze); im Volltext auf gesetze-im-internet.de
-  gegenprüfen. (2) Die Tariftreue-Pflicht aus § 72 Abs. 3a SGB XI (eingeführt ab 01.09.2022) wird gemäß
-  Vorgabe SEPARAT als eigene Pflicht modelliert (vorgeschlagene ID `tariftreue-72-3a-sgbxi`) und ist NICHT
-  Gegenstand dieses YAMLs. (3) Die Einzel-Voraussetzungen (verantwortliche Pflegefachkraft nach § 71 SGB
-  XI, QM nach § 113 SGB XI, Hygiene, Datenschutz, Brandschutz, Arbeitsschutz) sind bzw. werden als eigenständige
-  Pflichten im Atlas erfasst und gehören in `abhaengigkeiten.setzt_voraus`, sobald deren IDs angelegt
-  sind (Kandidaten: `verantwortliche-pflegefachkraft-71-sgbxi`, `qm-system-113-sgbxi`, `md-qpr-114-sgbxi`).
-  (4) Konkretisierung der Anforderungen erfolgt über die Rahmenverträge der Landesverbände nach § 75 SGB
-  XI — bundesland-spezifische Ergänzungspflichten ggf. separat erfassen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: fundstelle_in_quelle präzisiert (§ 72
+    Abs. 1 Zulassung / Abs. 3 Voraussetzungen), Verifizierungs-Hinweis in sanktion.rechtsgrundlage entfernt
+    (§ 74 SGB XI bestätigt), Terminologie in pflicht.beschreibung an § 71 SGB XI angepasst (Pflegefachperson),
+    recherche_notiz Punkt (1) als verifiziert aufgelöst, abhaengigkeiten.setzt_voraus mit existierenden
+    Atlas-IDs befüllt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUND-EINARBEITUNG 2026-06-09: Punkt (1) der untenstehenden Notiz VERIFIZIERT und aufgelöst
+  — Kündigungsnorm ist § 74 SGB XI (''Kündigung von Versorgungsverträgen''), nicht § 73; der Verifizierungs-Hinweis
+  in sanktion.rechtsgrundlage wurde entfernt. Terminologie-Befund: § 71 Abs. 1 SGB XI verwendet in der
+  aktuellen Fassung ''ausgebildete Pflegefachperson'' (früher ''Pflegefachkraft'') — pflicht.beschreibung
+  entsprechend angepasst; der Befund-String war am Ende abgeschnitten, daher konservativ nur der Begriff
+  mit Klammerhinweis ergänzt. OFFEN-Punkt abhaengigkeiten.setzt_voraus aufgelöst: die ursprünglich vorgeschlagenen
+  IDs ''verantwortliche-pflegefachkraft-71-sgbxi'' und ''qm-system-113-sgbxi'' existieren nicht im Atlas;
+  stattdessen die fachlich entsprechenden existierenden IDs ''sgb-xi-§71-pdl-qualifikation-bestellung''
+  (verantwortliche Pflegefachkraft/PDL nach § 71 SGB XI) und ''internes-qm-system-113-sgbxi'' (QM nach
+  § 113 SGB XI) eingetragen; ''md-qpr-114-sgbxi'' existiert ebenfalls nicht und ist als Prüf-/Folgenorm
+  keine Voraussetzung des Versorgungsvertrags, daher nicht aufgenommen. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen).
+  FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation am Volltext durchgefuehrt).
+  FIX: quelle.gesetz/paragraph/link verifiziert: § 72 SGB XI offizielle Ueberschrift ''Zulassung zur Pflege
+  durch Versorgungsvertrag'' — bestaetigt, keine Aend FIX: fundstelle_in_quelle bestaetigt und praezisiert:
+  Zulassung in § 72 Abs. 1; Voraussetzungen/Rechtsanspruch in § 72 Abs. 3 (''Anspruch auf Abschluss ...  OFFEN:
+  atlas_reife steht weiterhin auf ''entwurf'' — Hochstufung erfordert menschliche Freigabe (ausserhalb
+  meines Auftrags; ich  OFFEN: abhaengigkeiten.setzt_voraus ist leer; sobald IDs fuer ''verantwortliche-pflegefachkraft-71-sgbxi'',
+  ''qm-system-113-sgbxi'' || Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern manuell verifizieren
+  vor Atlas-Reife review/freigegeben. Insbesondere: (1) Kündigungs-Paragraph — Aufgabenstellung nennt
+  § 73 SGB XI, vermutlich aber § 74 SGB XI (Umnummerierung im Zuge mehrerer Pflegestärkungsgesetze); im
+  Volltext auf gesetze-im-internet.de gegenprüfen. (2) Die Tariftreue-Pflicht aus § 72 Abs. 3a SGB XI
+  (eingeführt ab 01.09.2022) wird gemäß Vorgabe SEPARAT als eigene Pflicht modelliert (vorgeschlagene
+  ID `tariftreue-72-3a-sgbxi`) und ist NICHT Gegenstand dieses YAMLs. (3) Die Einzel-Voraussetzungen (verantwortliche
+  Pflegefachkraft nach § 71 SGB XI, QM nach § 113 SGB XI, Hygiene, Datenschutz, Brandschutz, Arbeitsschutz)
+  sind bzw. werden als eigenständige Pflichten im Atlas erfasst und gehören in `abhaengigkeiten.setzt_voraus`,
+  sobald deren IDs angelegt sind (Kandidaten: `verantwortliche-pflegefachkraft-71-sgbxi`, `qm-system-113-sgbxi`,
+  `md-qpr-114-sgbxi`). (4) Konkretisierung der Anforderungen erfolgt über die Rahmenverträge der Landesverbände
+  nach § 75 SGB XI — bundesland-spezifische Ergänzungspflichten ggf. separat erfassen.'
 inferenz:
 - wenn:
     leistung: sgb-xi
@@ -117,21 +142,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation am Volltext durchgefuehrt).'
-  - 'quelle.gesetz/paragraph/link verifiziert: § 72 SGB XI offizielle Ueberschrift ''Zulassung zur Pflege
-    durch Versorgungsvertrag'' — bestaetigt, keine Aenderung noetig.'
-  - 'fundstelle_in_quelle bestaetigt und praezisiert: Zulassung in § 72 Abs. 1; Voraussetzungen/Rechtsanspruch
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation
+    am Volltext durchgefuehrt).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.gesetz/paragraph/link verifiziert: § 72 SGB XI
+    offizielle Ueberschrift ''Zulassung zur Pflege durch Versorgungsvertrag'' — bestaetigt, keine Aenderung
+    noetig.'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle bestaetigt und praezisiert: Zulassung in § 72 Abs. 1; Voraussetzungen/Rechtsanspruch
     in § 72 Abs. 3 (''Anspruch auf Abschluss ... soweit und solange die Pflegeeinrichtung diese Vor'
-  - 'sanktion.rechtsgrundlage: Note ''Paragraphennummer vor Atlas-Reife review menschlich verifizieren''
-    kann ENTFERNT werden — § 74 SGB XI (''Kuendigung von Versorgungsvertraegen'') als korrekte Kuendigungsno'
-  - 'Terminologie-Drift: § 72 Abs. 3 verweist auf § 71; § 71 Abs. 1 verwendet in der AKTUELLEN Fassung
-    ''ausgebildete Pflegefachperson'' (frueher ''Pflegefachkraft''). YAML pflicht.beschreibung sagt ''ausgebild'
-  - 'recherche_notiz Punkt (1): Vermutung bestaetigt — Kuendigung ist § 74, nicht § 73. Notiz kann als
-    ''verifiziert'' markiert/aufgeloest werden.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Note ''Paragraphennummer vor Atlas-Reife review menschlich
+    verifizieren'' kann ENTFERNT werden — § 74 SGB XI (''Kuendigung von Versorgungsvertraegen'') als korrekte
+    Kuendigungsno'
+  - '[BEHOBEN 2026-06-09] Terminologie-Drift: § 72 Abs. 3 verweist auf § 71; § 71 Abs. 1 verwendet in
+    der AKTUELLEN Fassung ''ausgebildete Pflegefachperson'' (frueher ''Pflegefachkraft''). YAML pflicht.beschreibung
+    sagt ''ausgebild'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Punkt (1): Vermutung bestaetigt — Kuendigung ist § 74, nicht
+    § 73. Notiz kann als ''verifiziert'' markiert/aufgeloest werden.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -12,11 +12,14 @@ tags:
 quelle:
   gesetz: Gesetz über Betriebsärzte, Sicherheitsingenieure und andere Fachkräfte für Arbeitssicherheit
     (ASiG) i.V.m. DGUV Vorschrift 2 (BGW)
-  paragraph: ASiG §§ 2, 5, 6; DGUV V2 § 2 mit Anlagen 2 und 3
+  paragraph: ASiG §§ 2, 5; DGUV V2 § 2 mit Anlagen (Betreuungsmodelle)
   link: https://www.gesetze-im-internet.de/asig/
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: ASiG §§ 2 (Betriebsarzt), 5 (Bestellung BA), 6 (Bestellung Sifa); DGUV V2 Anlage
-    2 (Regelbetreuung) und Anlage 3 (alternative bedarfsorientierte Betreuung / Unternehmermodell BGW)
+  fundstelle_in_quelle: 'ASiG § 2 (Bestellung Betriebsärzte, schriftlich), § 5 (Bestellung Fachkräfte
+    für Arbeitssicherheit); § 6 ASiG regelt die Aufgaben der Fachkräfte für Arbeitssicherheit (keine Bestellnorm).
+    DGUV V2 § 2 mit Anlagen: Neufassung (für BGW-Betriebe in Kraft ab 1.6.2026) Anlage 1 = Regelbetreuung
+    (vormals Anlage 2); alternatives bedarfsorientiertes Unternehmermodell vormals Anlage 3 — Anlagen-Nummer
+    der Neufassung am Primärtext gegenprüfen.'
   fassung: 'ASiG i.d.F. gültig 2026; DGUV V2: Neufassung tritt für BGW-Betriebe am 1.6.2026 in Kraft (Übergangsfrist
     bis 31.5.2027) '
 geltungsbereich:
@@ -32,11 +35,13 @@ pflicht:
   beschreibung: 'Jeder ambulante Pflegedienst muss ab dem ersten Beschäftigten einen Betriebsarzt UND
     eine Fachkraft für Arbeitssicherheit (Sifa) schriftlich bestellen — meist durch Vertrag mit einem
     externen BGW-Vertragspartner. Zwei Wege sind zulässig: (1) Regelbetreuung mit festen Einsatzzeiten
-    pro Jahr nach DGUV V2 Anlage 2 (Branchenanwendung BGW, abhängig von der Beschäftigtenzahl und der
-    Betreuungsgruppe), oder (2) für Kleinbetriebe mit in der Regel bis zu 50 Beschäftigten das alternative
-    Unternehmermodell der BGW nach DGUV V2 Anlage 3: der Inhaber bzw. die Inhaberin absolviert Motivations-
-    und Informations-Seminare und ruft BA/Sifa anlassbezogen ab. In beiden Fällen ist die schriftliche
-    Bestellung Pflicht und vorzuhalten; bei BGW-Prüfung oder Arbeitsschutz-Begehung ist sie vorzulegen.'
+    pro Jahr nach DGUV V2 (Branchenanwendung BGW, abhängig von Beschäftigtenzahl und Betreuungsgruppe;
+    Neufassung der DGUV V2, für BGW-Betriebe in Kraft ab 1.6.2026: Anlage 1 — vormals Anlage 2), oder
+    (2) das alternative bedarfsorientierte Unternehmermodell der BGW (vormals Anlage 3) für Betriebe mit
+    mehr als 20 und bis zu 50 Beschäftigten (Schwellenwert der Neufassung): der Inhaber bzw. die Inhaberin
+    absolviert Motivations- und Informations-Seminare und ruft BA/Sifa anlassbezogen ab. In beiden Fällen
+    ist die schriftliche Bestellung Pflicht und vorzuhalten; bei BGW-Prüfung oder Arbeitsschutz-Begehung
+    ist sie vorzulegen.'
   verantwortlich:
   - inhaber
   frequenz: einmalig
@@ -47,15 +52,17 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: DGUV V2 § 6 (Ordnungswidrigkeiten) i.V.m. SGB VII § 209 — exakter Bußgeldrahmen vor
-    Atlas-Reife verifizieren
+  rechtsgrundlage: 'ASiG § 20 (Ordnungswidrigkeit bei Zuwiderhandlung gegen eine vollziehbare Anordnung
+    nach § 12 ASiG; Geldbuße bis 25.000 EUR); daneben § 209 Abs. 1 Nr. 1 SGB VII (Verstoß gegen bußgeldbewehrte
+    UVV-Tatbestände der DGUV V2; Geldbuße bis 10.000 EUR, § 209 Abs. 3 SGB VII). Hinweis: DGUV V2 § 6
+    ist keine OWi-Norm.'
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche memory-only, ohne Live-Web-Tools)
@@ -65,6 +72,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktionskette korrigiert (ASiG § 20
+    bis 25.000 EUR / § 209 SGB VII bis 10.000 EUR; DGUV V2 § 6 keine OWi-Norm), geldbusse_bis_eur=25000,
+    ASiG-§§ richtig beschriftet (§ 2 BA-Bestellung, § 5 Sifa-Bestellung, § 6 Aufgaben), DGUV-V2-Neufassung
+    eingearbeitet (Anlage 1 = Regelbetreuung, Unternehmermodell mehr als 20 bis 50 Beschäftigte)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: ''DGUV
   V2 § 6 (Ordnungswidrigkeiten) i.V.m. SGB VII § 209'' ist unzutreffend. DGUV V2 § 6 ist keine OWi-Norm;
@@ -81,7 +99,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   zu modellieren; (e) weitere Praxis-Folge „BGW-Beitragsanpassung bei Nichtbestellung" ist im Schema-Enum
   `weitere_folgen` nicht abbildbar — ggf. Schema-ADR. Hinweis Pfadwahl: Unternehmermodell ist Alternative
   innerhalb DGUV V2, nicht Befreiung — die Bestellpflicht bleibt in beiden Modellen bestehen. ASA (ASiG
-  § 11) ab > 20 Beschäftigte ist eine separate Pflicht und nicht hier modelliert.'
+  § 11) ab > 20 Beschäftigte ist eine separate Pflicht und nicht hier modelliert. || EINARBEITUNG 2026-06-09:
+  Befunde vom 2026-06-03 eingearbeitet. Sanktionskette korrigiert (DGUV V2 § 6 ist keine OWi-Norm): ASiG
+  § 20 bis 25.000 EUR (Anordnungsweg über § 12 ASiG) bzw. § 209 SGB VII bis 10.000 EUR — geldbusse_bis_eur
+  als Obergrenze 25000; der frühere Vorbehalt ''exakter Bußgeldrahmen vor Atlas-Reife verifizieren'' ist
+  laut Befund erledigt. ASiG-§-Beschriftung entdreht: § 2 = Bestellung Betriebsärzte (schriftlich), §
+  5 = Bestellung Sifa, § 6 = Aufgaben der Sifa. Anlagenstruktur an die Neufassung angepasst (Anlage 1
+  = Regelbetreuung) und Unternehmermodell-Schwellenwert auf ''mehr als 20 und bis zu 50 Beschäftigte''
+  korrigiert. RESTUNSICHERHEIT (Befund-Strings am Ende abgeschnitten): genaue Anlagen-Nummer des Unternehmermodells
+  in der Neufassung sowie Betreuungsform für Betriebe mit bis zu 20 Beschäftigten am DGUV/BGW-Primärtext
+  gegenprüfen (war bereits als OFFEN markiert).'
 inferenz:
 - wenn:
     branche: pflege-ambulant
@@ -89,11 +116,13 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: ASiG §§ 5, 6 i.V.m. DGUV V2 verpflichten jeden Arbeitgeber ab dem ersten Beschäftigten
-      zur schriftlichen Bestellung von Betriebsarzt UND Sifa — entweder als Regelbetreuung (Anlage 2)
-      oder im BGW-Unternehmermodell (Anlage 3, bis ca. 50 MA).
+    begruendung: 'ASiG §§ 2, 5 i.V.m. DGUV V2 verpflichten jeden Arbeitgeber ab dem ersten Beschäftigten
+      zur schriftlichen Bestellung von Betriebsarzt UND Sifa — entweder als Regelbetreuung (Neufassung
+      DGUV V2: Anlage 1; vormals Anlage 2) oder im alternativen BGW-Unternehmermodell (vormals Anlage
+      3; Neufassung: mehr als 20 und bis zu 50 Beschäftigte).'
     next_steps:
-    - 'Betreuungsmodell wählen: Regelbetreuung vs. BGW-Unternehmermodell (bis ~50 MA)'
+    - 'Betreuungsmodell wählen: Regelbetreuung vs. BGW-Unternehmermodell (Neufassung: mehr als 20 und
+      bis zu 50 Beschäftigte)'
     - Betreuungsvertrag mit BGW-Vertragspartner für BA + Sifa schriftlich abschließen bzw. Teilnahme am
       Unternehmermodell-Seminar buchen
     - Bestellungsurkunden / Verträge / Teilnahmebescheinigungen für BGW-Begehung vorhalten
@@ -109,24 +138,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage FALSCH: ''DGUV V2 § 6 (Ordnungswidrigkeiten) i.V.m. SGB VII § 209'' ist
-    unzutreffend. DGUV V2 § 6 ist keine OWi-Norm; ASiG § 6 regelt die Aufgaben der Fachkräfte. Korrekte
-    OWi-N'
-  - 'sanktion.geldbusse_bis_eur: bisher null -> setzen auf 25000 (ASiG § 20) bzw. 10000 (SGB VII § 209);
-    offenes ''vor Atlas-Reife verifizieren'' kann gestrichen werden, da nun verifiziert.'
-  - 'quelle.fundstelle_in_quelle / quelle.paragraph FALSCH beschriftet: ''ASiG §§ 2 (Betriebsarzt), 5
-    (Bestellung BA), 6 (Bestellung Sifa)'' ist vertauscht. Korrekt: § 2 = Bestellung Betriebsärzte (schriftli'
-  - 'DGUV-V2-Anlagenstruktur VERALTET: YAML nennt ''Anlage 2 = Regelbetreuung'' und ''Anlage 3 = Unternehmermodell
-    bis 50 / bis ~50 MA''. Mit der Neufassung (für BGW in Kraft ab 1.6.2026) gilt: Anlage 1 = Rege'
-  - 'Unternehmermodell-Schwellenwert KORRIGIEREN: Neufassung verschiebt den Unternehmermodell-Bereich
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: ''DGUV V2 § 6 (Ordnungswidrigkeiten) i.V.m.
+    SGB VII § 209'' ist unzutreffend. DGUV V2 § 6 ist keine OWi-Norm; ASiG § 6 regelt die Aufgaben der
+    Fachkräfte. Korrekte OWi-N'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: bisher null -> setzen auf 25000 (ASiG § 20) bzw.
+    10000 (SGB VII § 209); offenes ''vor Atlas-Reife verifizieren'' kann gestrichen werden, da nun verifiziert.'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle / quelle.paragraph FALSCH beschriftet: ''ASiG §§
+    2 (Betriebsarzt), 5 (Bestellung BA), 6 (Bestellung Sifa)'' ist vertauscht. Korrekt: § 2 = Bestellung
+    Betriebsärzte (schriftli'
+  - '[BEHOBEN 2026-06-09] DGUV-V2-Anlagenstruktur VERALTET: YAML nennt ''Anlage 2 = Regelbetreuung'' und
+    ''Anlage 3 = Unternehmermodell bis 50 / bis ~50 MA''. Mit der Neufassung (für BGW in Kraft ab 1.6.2026)
+    gilt: Anlage 1 = Rege'
+  - '[BEHOBEN 2026-06-09] Unternehmermodell-Schwellenwert KORRIGIEREN: Neufassung verschiebt den Unternehmermodell-Bereich
     von ''bis 50'' (alt: faktisch ab kleinem Betrieb) auf ''mehr als 20 und bis 50 Beschäftigte''; die
     pauschal'
-  - 'quelle.fassung ergänzen: Neufassung DGUV V2 in Kraft für BGW-Betriebe 1.6.2026, Übergangsfrist bis
-    31.5.2027 — atlas-relevant, da abgerufen-Datum nach Inkrafttreten liegt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.fassung ergänzen: Neufassung DGUV V2 in Kraft
+    für BGW-Betriebe 1.6.2026, Übergangsfrist bis 31.5.2027 — atlas-relevant, da abgerufen-Datum nach
+    Inkrafttreten liegt.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

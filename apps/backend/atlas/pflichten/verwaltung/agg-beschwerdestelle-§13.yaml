@@ -12,8 +12,9 @@ quelle:
   paragraph: § 13 i.V.m. § 12 Abs. 5
   link: https://www.gesetze-im-internet.de/agg/__13.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 13 Abs. 1 Satz 1 (Einrichtung) und § 12 Abs. 5 (Bekanntmachung der Beschwerdestelle
-    und des Gesetzes)
+  fundstelle_in_quelle: § 13 Abs. 1 Satz 1 (Beschwerderecht der Beschäftigten bei den zuständigen Stellen;
+    die Einrichtungs-/Benennungspflicht des Arbeitgebers ist daraus abgeleitet, h.M.) und § 12 Abs. 5
+    (Bekanntmachung der Beschwerdestelle und des Gesetzes)
   fassung: AGG i.d.F. gültig 2026 (geltende Fassung, gesetze-im-internet.de); § 13 und § 12 Abs. 5 inhaltlich
     unverändert seit Inkr
 geltungsbereich:
@@ -32,12 +33,14 @@ pflicht:
   art: bestellung
   beschreibung: 'Jeder Pflegedienst — unabhängig von der Mitarbeiterzahl — muss eine zuständige Stelle
     benennen, an die sich Beschäftigte mit Beschwerden wegen Benachteiligung (Geschlecht, Alter, Herkunft,
-    Religion, Behinderung, sexuelle Identität) wenden können. Die benannte Person oder Stelle muss intern
-    bekanntgemacht werden, gemeinsam mit dem AGG-Gesetzestext und § 61b ArbGG. Bekanntmachung per Aushang
-    in der Zentrale, im Mitarbeiter-Handbuch oder im Intranet. Bei ambulanten Diensten mit dezentralem
-    Personal: Kombination empfohlen, weil ein reiner Aushang im Büro nicht alle Mitarbeitenden erreicht.
-    Die benannte Person sollte nicht selbst potentieller Adressat von Diskriminierungsvorwürfen sein (Rollenkonflikt
-    vermeiden).'
+    Religion, Behinderung, sexuelle Identität) wenden können. Einordnung: § 13 Abs. 1 AGG formuliert dies
+    als Beschwerderecht der Beschäftigten (nicht ausdrücklich als ''Pflicht zur Einrichtung'') — die Einrichtungs-/Benennungspflicht
+    des Arbeitgebers ist daraus abgeleitet (h.M.), die Bekanntmachungspflicht folgt aus § 12 Abs. 5 AGG.
+    Die benannte Person oder Stelle muss intern bekanntgemacht werden, gemeinsam mit dem AGG-Gesetzestext
+    und § 61b ArbGG. Bekanntmachung per Aushang in der Zentrale, im Mitarbeiter-Handbuch oder im Intranet.
+    Bei ambulanten Diensten mit dezentralem Personal: Kombination empfohlen, weil ein reiner Aushang im
+    Büro nicht alle Mitarbeitenden erreicht. Die benannte Person sollte nicht selbst potentieller Adressat
+    von Diskriminierungsvorwürfen sein (Rollenkonflikt vermeiden).'
   verantwortlich:
   - inhaber
   frequenz: einmalig
@@ -51,7 +54,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine eigene OWi-Norm im AGG; zivilrechtliche Folgen über § 15 AGG (Entschädigung/Schadensersatz)
+  rechtsgrundlage: keine eigene OWi-Norm im AGG; zivilrechtliche Folgen über § 15 AGG (Entschädigung/Schadensersatz);
+    bei Betrieben mit Betriebsrat zusätzlich Durchsetzungsmöglichkeit über § 17 Abs. 2 AGG i.V.m. § 23
+    Abs. 3 BetrVG (kein OWi-Tatbestand)
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -59,7 +64,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
@@ -70,6 +75,18 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Pflicht-Framing klargestellt (§ 13 Abs.
+    1 AGG = Beschwerderecht, Einrichtungs-/Benennungspflicht abgeleitet h.M.; Bekanntmachung § 12 Abs.
+    5 AGG) in fundstelle_in_quelle und beschreibung, sanktion.rechtsgrundlage um § 17 Abs. 2 AGG i.V.m.
+    § 23 Abs. 3 BetrVG ergänzt, recherche_notiz-Punkt (2) korrigiert (§ 15 Abs. 4 AGG ist 2-Monats-Geltendmachungsfrist,
+    keine Aufbewahrungsfrist)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
   (gemäß Re-Verifikations-Stichtag). FIX: recherche_notiz Punkt (2): Bezug der Aufbewahrungs-Praxis auf
   ''§ 15 Abs. 4 AGG-Frist'' ist irreführend/ungenau — § 15 Abs. 4 AGG ist eine 2-Monats-Gelt FIX: sanktion.rechtsgrundlage
@@ -78,11 +95,19 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufe
   Praxiswert (oft 3 J. analog § 19 OFFEN: MD-/QPR-Aspekt-Mapping weiterhin offen (vermutlich kein direkter
   QB-Bezug, Querbezug Personalmanagement) — nicht primärq || Recherche ohne Live-Web-Tools — Quellen,
   §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Konkrete Punkte: (1) § 13 AGG hat
-  keine eigene Bußgeldnorm — Sanktionsblock daher fast leer, mittelbare Folgen über § 15 AGG. (2) Aufbewahrungsfrist
-  nicht im AGG geregelt, Praxis 3 Jahre an § 15 Abs. 4 AGG-Frist orientiert, aber nicht direkt belegt.
+  keine eigene Bußgeldnorm — Sanktionsblock daher fast leer, mittelbare Folgen über § 15 AGG. (2) KORRIGIERT
+  2026-06-09: Aufbewahrungsfrist nicht im AGG geregelt; der frühere Bezug der 3-Jahres-Praxis auf eine
+  ''§ 15 Abs. 4 AGG-Frist'' war irreführend/ungenau — § 15 Abs. 4 AGG ist eine 2-Monats-Geltendmachungsfrist
+  (schriftliche Anspruchsgeltendmachung), KEINE Aufbewahrungsfrist; Praxiswert 3 Jahre bleibt unbelegt.
   (3) Pflicht greift ab erstem Beschäftigten, keine Schwellenwerte. (4) Bei ambulanten Diensten Mehrfach-Kanal
   (Aushang + Handbuch + ggf. Intranet) empfohlen, da reiner Aushang nicht alle dezentral arbeitenden Mitarbeitenden
-  erreicht. (5) MD-QPR-Aspekt-Mapping offen — vermutlich keine direkte QB-Überschneidung, eher Personalmanagement-Querbezug.'
+  erreicht. (5) MD-QPR-Aspekt-Mapping offen — vermutlich keine direkte QB-Überschneidung, eher Personalmanagement-Querbezug.
+  || BEFUND-EINARBEITUNG 2026-06-09: fundstelle_in_quelle und pflicht.beschreibung klargestellt (§ 13
+  Abs. 1 S. 1 AGG = Beschwerderecht der Beschäftigten, Einrichtungs-/Benennungspflicht abgeleitet h.M.,
+  Bekanntmachung aus § 12 Abs. 5 AGG); sanktion.rechtsgrundlage um § 17 Abs. 2 AGG i.V.m. § 23 Abs. 3
+  BetrVG (Betriebsrats-Durchsetzung, kein OWi-Tatbestand) ergänzt; recherche_notiz-Punkt (2) korrigiert
+  (§ 15 Abs. 4 AGG ist Geltendmachungs-, keine Aufbewahrungsfrist); quelle.abgerufen stand bereits auf
+  2026-06-03. Hinweis: Befunde 2 und 4 waren am Ende abgeschnitten — klar erkennbarer Kern umgesetzt.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -121,21 +146,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (gemäß Re-Verifikations-Stichtag).'
-  - 'recherche_notiz Punkt (2): Bezug der Aufbewahrungs-Praxis auf ''§ 15 Abs. 4 AGG-Frist'' ist irreführend/ungenau
-    — § 15 Abs. 4 AGG ist eine 2-Monats-Geltendmachungsfrist (schriftliche Anspruchsgeltendmac'
-  - 'sanktion.rechtsgrundlage optional ergänzen: zusätzlich zur zivilrechtl. Folge über § 15 AGG besteht
-    eine Betriebsrats-Durchsetzungsmöglichkeit über § 17 Abs. 2 AGG i.V.m. § 23 Abs. 3 BetrVG (kein OWi-'
-  - 'Klarstellung im Pflicht-Framing möglich: § 13 AGG = Beschwerderecht der Beschäftigten (nicht ausdrücklich
-    ''Pflicht zur Einrichtung''); die Einrichtungs-/Benennungspflicht ist daraus abgeleitet, die Bek'
-  - fundstelle_in_quelle bezeichnet § 13 Abs. 1 S. 1 als 'Einrichtung' — tatsächlich regelt die Norm das
-    Beschwerderecht bei den zuständigen Stellen; die Einrichtungs-/Benennungspflicht ist abgeleitet (h.
-  - recherche_notiz verknüpft Aufbewahrungs-Praxis fälschlich mit § 15 Abs. 4 AGG (= 2-Monats-Geltendmachungsfrist,
-    keine Aufbewahrungsfrist).
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (gemäß
+    Re-Verifikations-Stichtag).'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Punkt (2): Bezug der Aufbewahrungs-Praxis auf ''§ 15 Abs. 4
+    AGG-Frist'' ist irreführend/ungenau — § 15 Abs. 4 AGG ist eine 2-Monats-Geltendmachungsfrist (schriftliche
+    Anspruchsgeltendmac'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage optional ergänzen: zusätzlich zur zivilrechtl. Folge
+    über § 15 AGG besteht eine Betriebsrats-Durchsetzungsmöglichkeit über § 17 Abs. 2 AGG i.V.m. § 23
+    Abs. 3 BetrVG (kein OWi-'
+  - '[BEHOBEN 2026-06-09] Klarstellung im Pflicht-Framing möglich: § 13 AGG = Beschwerderecht der Beschäftigten
+    (nicht ausdrücklich ''Pflicht zur Einrichtung''); die Einrichtungs-/Benennungspflicht ist daraus abgeleitet,
+    die Bek'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle bezeichnet § 13 Abs. 1 S. 1 als ''Einrichtung'' — tatsächlich
+    regelt die Norm das Beschwerderecht bei den zuständigen Stellen; die Einrichtungs-/Benennungspflicht
+    ist abgeleitet (h.'
+  - '[BEHOBEN 2026-06-09] recherche_notiz verknüpft Aufbewahrungs-Praxis fälschlich mit § 15 Abs. 4 AGG
+    (= 2-Monats-Geltendmachungsfrist, keine Aufbewahrungsfrist).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

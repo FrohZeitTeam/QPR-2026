@@ -1,7 +1,7 @@
 {
   "bgbl-verkuendung": {
-    "hash": "51c927028bb8cf298a2637510e96b614791ff9810ad7ab620d1fb289fcc21427",
-    "geprüft": "2026-06-06"
+    "hash": "d5420658bb1e5125b90f7603cd9af10bf3c4d7867b1919ebd06299464dff38d0",
+    "geprüft": "2026-06-08"
   },
   "gii-aktualitaetendienst": {
     "hash": "b28409365645f205cfe999e0dd44ccc5e708c744365dc15f4f4c14b5886d6673",
@@ -9,34 +9,34 @@
   },
   "gba-aki-richtlinie": {
     "hash": "c6ec0f18dd800cf6ab6d94d04fecbb502f4b592858c30a1d643510b8a8caaefa",
-    "geprüft": "2026-06-06"
+    "geprüft": "2026-06-08"
   },
   "gs-qsa-mug": {
-    "hash": "36c1d1cbe653a0b386ea5d61ee644a5e0b190965d819e6fb7bd0ec8f8db6934e",
-    "geprüft": "2026-06-06"
+    "hash": "ba72df04a9fdefcacb4bcba5630c95165e2afcf26500fb0d509fb735a3fc340c",
+    "geprüft": "2026-06-08"
   },
   "md-bund-qpr": {
     "hash": "02a48291593e6201a013bf9f27ae5864a48b6cc4b41363b69ab0b71624ccc5d6",
-    "geprüft": "2026-06-06"
+    "geprüft": "2026-06-08"
   },
   "dguv-publikationen": {
-    "hash": "ba53f881bca0064ac6ee77c38cd0abf08f04d2fb5f94782bc9f34d4bdfe81666",
-    "geprüft": "2026-06-06"
+    "hash": "957fd54d4aa835d8c94323f13ce51f7218a24ef4c1feee582a239cd7b346b013",
+    "geprüft": "2026-06-08"
   },
   "dsk-bfdi": {
     "hash": "821176c570067fa605ae7eefafe2ff9a30ac9688707c867f7ef854a3ab805651",
-    "geprüft": "2026-06-06"
+    "geprüft": "2026-06-08"
   },
   "dnqp": {
     "hash": "9622e5f68bce0306b4ab7cf1c87267148ea17eaba06431d96f338abc2baaec62",
-    "geprüft": "2026-06-06"
+    "geprüft": "2026-06-08"
   },
   "baua-trba": {
     "hash": "350652a2b1fdcb0ac46fb9a61f7e4fe17d98073ab39b801318d7e3351ddf9741",
-    "geprüft": "2026-06-06"
+    "geprüft": "2026-06-08"
   },
   "rki-krinko": {
-    "hash": "4aec425226c08f2d794343850b6a582264cc94b3965a6a779904f306af081a28",
-    "geprüft": "2026-06-06"
+    "hash": "96a4a6d0ed84bf040e40b129a863181ca65274b5bd211a6617b856f9312afe58",
+    "geprüft": "2026-06-08"
   }
 }

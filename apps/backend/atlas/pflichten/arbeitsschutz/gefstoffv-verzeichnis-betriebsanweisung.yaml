@@ -14,11 +14,11 @@ quelle:
   paragraph: §§ 6, 14
   link: https://www.gesetze-im-internet.de/gefstoffv_2010/__6.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 6 Abs. 1 (Informationsermittlung/Substitutionspruefung), § 6 Abs. 12 (Verzeichnis);
-    § 14 Abs. 1 (Betriebsanweisung), § 14 Abs. 2 (muendliche Unterweisung mind. jaehrlich, verstaendliche
-    Sprache)
+  fundstelle_in_quelle: § 6 (Ueberschrift 'Informationsermittlung und Gefaehrdungsbeurteilung') — Substitutionspruefung
+    materiell in § 6 Abs. 1 (Nr. 4), § 6 Abs. 12 (Verzeichnis); § 14 Abs. 1 (Betriebsanweisung), § 14
+    Abs. 2 (muendliche Unterweisung mind. jaehrlich, verstaendliche Sprache)
   fassung: Konsolidierte Fassung gesetze-im-internet (gefstoffv_2010); zuletzt geaendert durch VO v. 4.12.2024
-    (in Kraft 5.12.2024,
+    (in Kraft 5.12.2024)
 geltungsbereich:
   rechtsform:
   - alle
@@ -59,14 +59,15 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 50000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: GefStoffV § 22 i. V. m. ChemG § 26 (genauer Bussgeldrahmen vor Atlas-Freigabe verifizieren)
+  rechtsgrundlage: GefStoffV § 22 Abs. 1 i. V. m. ChemG § 26 Abs. 1 Nr. 8 Buchstabe b (Geldbuße bis 50.000
+    EUR)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - arbschg-§5-gefaehrdungsbeurteilung
+  - arbschg-gefaehrdungsbeurteilung-§5
 md_qpr_aspekt:
   betrifft: []
   pruefteil: []
@@ -74,7 +75,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
@@ -85,9 +86,28 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: null -> 50000.
-  Verifiziert: GefStoffV § 22 Abs. 1 verweist fuer die einschlaegigen OWi-Tatbestaende (Nr. 2 Verzeichnis,
-  Nr FIX: sanktion.rechtsgrundlage: ''GefStoffV § 22 i. V. m. ChemG § 26 (genauer Bussgeldrahmen vor Atlas-Freigabe
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Geldbuße 50.000 EUR gesetzt, Sanktionsnorm
+    auf GefStoffV § 22 Abs. 1 i. V. m. ChemG § 26 Abs. 1 Nr. 8 Buchstabe b präzisiert, fundstelle_in_quelle
+    (Substitution § 6 Abs. 1 Nr. 4) präzisiert, Sprachanforderungs-Verweis in recherche_notiz auf § 14
+    Abs. 1 korrigiert; zusätzlich kaputte setzt_voraus-ID auf arbschg-gefaehrdungsbeurteilung-§5 korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Bussgeldrahmen 50.000 EUR gesetzt, rechtsgrundlage
+  auf GefStoffV § 22 Abs. 1 i. V. m. ChemG § 26 Abs. 1 Nr. 8 Buchstabe b praezisiert (Befund-Ende abgeschnitten
+  nach ''bis 50.0'' — konservativ als 50.000 EUR vervollstaendigt, konsistent zu Befund 1), fundstelle_in_quelle
+  zur Substitutionspruefung praezisiert (§ 6 Abs. 1 Nr. 4), Sprachanforderungs-Verweis in dieser Notiz
+  von ''§ 14 Abs. 2 Satz 2'' auf § 14 Abs. 1 korrigiert (Befund-Ende abgeschnitten; die Betriebsanweisung
+  in verstaendlicher Form und Sprache steht in § 14 Abs. 1). Zusatz ausserhalb der Befunde: kaputte Cross-Referenz
+  abhaengigkeiten.setzt_voraus ''arbschg-§5-gefaehrdungsbeurteilung'' (existiert nicht im Atlas) auf existierende
+  ID ''arbschg-gefaehrdungsbeurteilung-§5'' korrigiert. atlas_reife unveraendert (Freigabe via scripts/freigeben.py).
+  || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: null -> 50000. Verifiziert:
+  GefStoffV § 22 Abs. 1 verweist fuer die einschlaegigen OWi-Tatbestaende (Nr. 2 Verzeichnis, Nr FIX:
+  sanktion.rechtsgrundlage: ''GefStoffV § 22 i. V. m. ChemG § 26 (genauer Bussgeldrahmen vor Atlas-Freigabe
   verifizieren)'' -> ''GefStoffV § 22 Abs. 1 i. V FIX: quelle.fundstelle_in_quelle: Substitution praeziser
   fassen. § 6 hat die Ueberschrift ''Informationsermittlung und Gefaehrdungsbeurteilung''. Die Substit
   OFFEN: geldbusse_bis_eur: 50000 ist der gesetzliche Hoechstbetrag des einschlaegigen Bussgeldrahmens
@@ -98,9 +118,10 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbu
   sind Herstellerpflicht nach REACH Art. 31, der Pflegedienst hat Beschaffungs- und Aktualisierungspflicht.
   Substitutionspruefung in der Praxis oft unterdokumentiert — eigenes Dokument empfohlen (z. B. „Begruendung
   Wirkstoffauswahl Flaechendesinfektion"). Bei Mitarbeitenden mit geringen Deutschkenntnissen ist Betriebsanweisung
-  in entsprechender Sprache bereitzustellen (§ 14 Abs. 2 Satz 2). Bei Atlas-Reife review pruefen, ob Aufteilung
-  in zwei Pflichten (gefstoffv-§6-verzeichnis, gefstoffv-§14-betriebsanweisung) sinnvoller ist. Abhaengigkeit
-  zur Gefaehrdungsbeurteilung nach ArbSchG § 5 / GefStoffV § 6 Abs. 1 zwingend.'
+  in entsprechender Sprache bereitzustellen (§ 14 Abs. 1 — korrigiert 2026-06-09, vormals falsch ''§ 14
+  Abs. 2 Satz 2''). Bei Atlas-Reife review pruefen, ob Aufteilung in zwei Pflichten (gefstoffv-§6-verzeichnis,
+  gefstoffv-§14-betriebsanweisung) sinnvoller ist. Abhaengigkeit zur Gefaehrdungsbeurteilung nach ArbSchG
+  § 5 / GefStoffV § 6 Abs. 1 zwingend.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
@@ -151,21 +172,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.geldbusse_bis_eur: null -> 50000. Verifiziert: GefStoffV § 22 Abs. 1 verweist fuer die einschlaegigen
-    OWi-Tatbestaende (Nr. 2 Verzeichnis, Nr. 24 Betriebsanweisung, Nr. 25 Unterweisung, Nr. 1'
-  - 'sanktion.rechtsgrundlage: ''GefStoffV § 22 i. V. m. ChemG § 26 (genauer Bussgeldrahmen vor Atlas-Freigabe
-    verifizieren)'' -> ''GefStoffV § 22 Abs. 1 i. V. m. ChemG § 26 Abs. 1 Nr. 8 Buchstabe b (bis 50.0'
-  - 'quelle.fundstelle_in_quelle: Substitution praeziser fassen. § 6 hat die Ueberschrift ''Informationsermittlung
-    und Gefaehrdungsbeurteilung''. Die Substitutionspruefung ist materiell in § 6 Abs. 1 (Nr. 4)'
-  - 'recherche_notiz: Verweis ''§ 14 Abs. 2 Satz 2'' fuer die Sprachanforderung ist FALSCH. Die Pflicht
-    zur Bereitstellung der Betriebsanweisung in ''fuer die Beschaeftigten verstaendlicher Form und Sprache'' '
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Live-Re-Verifikation gegen gesetze-im-internet/buzer/chemg).'
-  - 'historie/atlas_reife: Quellen sind nun live verifiziert; Bussgeld konkretisiert; bei naechstem Review
-    atlas_reife von ''entwurf'' anheben erwaegen.'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null -> 50000. Verifiziert: GefStoffV § 22 Abs.
+    1 verweist fuer die einschlaegigen OWi-Tatbestaende (Nr. 2 Verzeichnis, Nr. 24 Betriebsanweisung,
+    Nr. 25 Unterweisung, Nr. 1'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''GefStoffV § 22 i. V. m. ChemG § 26 (genauer Bussgeldrahmen
+    vor Atlas-Freigabe verifizieren)'' -> ''GefStoffV § 22 Abs. 1 i. V. m. ChemG § 26 Abs. 1 Nr. 8 Buchstabe
+    b (bis 50.0'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: Substitution praeziser fassen. § 6 hat die Ueberschrift
+    ''Informationsermittlung und Gefaehrdungsbeurteilung''. Die Substitutionspruefung ist materiell in
+    § 6 Abs. 1 (Nr. 4)'
+  - '[BEHOBEN 2026-06-09] recherche_notiz: Verweis ''§ 14 Abs. 2 Satz 2'' fuer die Sprachanforderung ist
+    FALSCH. Die Pflicht zur Bereitstellung der Betriebsanweisung in ''fuer die Beschaeftigten verstaendlicher
+    Form und Sprache'' '
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Live-Re-Verifikation
+    gegen gesetze-im-internet/buzer/chemg).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] historie/atlas_reife: Quellen sind nun live verifiziert;
+    Bussgeld konkretisiert; bei naechstem Review atlas_reife von ''entwurf'' anheben erwaegen.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

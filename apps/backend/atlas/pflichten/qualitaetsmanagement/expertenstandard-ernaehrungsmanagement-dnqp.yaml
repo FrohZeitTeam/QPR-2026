@@ -73,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
@@ -91,6 +91,10 @@ historie:
     https://www.gesetze-im-internet.de/sgb_11/'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (durch PUEG zum
   01.07.2023 aufgehoben, via gesetze-im-internet.de bestätigt ''§ 113a (weggefallen)'') ersetzt durch
   ''§ 11 Abs. 1 SGB XI i.V.m. § 113 Abs. 1 Satz 11 SGB XI'' | quelle.link: irreführenden __113a.html ersetzt
@@ -194,3 +198,8 @@ validierung:
     (§ 113a existiert nicht mehr) und sollte gestrichen/neu formuliert werden.'
   - 'remaining: inferenz-Begründungen beider Zweige (Zeilen ~134 ''erforderlich'' und ~151 ''nicht-erforderlich'')
     verweisen weiter auf ''§ 113a SGB XI macht ... verbindlich'' bzw. ''greift über § 113a''; korrekte'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

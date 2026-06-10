@@ -57,11 +57,15 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-03'
   aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Brandenburg
   bearbeiter: mdqpr-16laender-vf-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
   datum: '2026-06-03'
@@ -92,3 +96,8 @@ recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: D
   ambulante Fassung oder eine ergänzende Landes-/Verbändevereinb | OFFEN: Zulässigkeit eines Stellensplittings
   der VF-Funktion auf mehrere Personen (Job-Sharing/Tandem) ist im Rahmenvertrag nicht ausdrücklich geregelt;
   die ¾-Arbeitszeit-Bindung je VF spricht praktisch dageg'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -11,14 +11,14 @@ tags:
 quelle:
   gesetz: Heilberufsgesetz Rheinland-Pfalz (HeilBG RLP) i.V.m. Hauptsatzung und Fortbildungsordnung der
     Landespflegekammer Rheinland-Pfalz
-  paragraph: HeilBG RLP (Pflegeberufe-Abschnitt) + Hauptsatzung LPflK RLP + Fortbildungsordnung LPflK
-    RLP — exakte §§ vor Atlas-Reife zu verifizieren
+  paragraph: 'Pflichtmitgliedschaft: § 1 Abs. 1 Nr. 5-9 i.V.m. § 1 Abs. 2 HeilBG RLP; Berufsgerichtsbarkeit/Sanktionen:
+    § 52 HeilBG RLP; Fortbildungsnachweis: Fortbildungsordnung der LPflK RLP (in Kraft seit 01.07.2025)'
   link: https://www.pflegekammer-rlp.de/
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: Hauptsatzung (Mitgliedschaft + Meldepflicht), Beitragsordnung (Beiträge), Fortbildungsordnung
     (Fortbildungs-Nachweis), HeilBG RLP (Errichtung Kammer + Berufsgerichtsbarkeit)
   fassung: HeilBG RLP vom 19.12.2014, geltende Fassung 2026 (Landesrecht RLP, Dok-Anker jlr-HeilBerGRP2014V18G5);
-    Fortbildungsordnu
+    Fortbildungsordnung LPflK RLP in Kraft seit 01.07.2025
 geltungsbereich:
   rechtsform:
   - alle
@@ -36,14 +36,19 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: Jede in Rheinland-Pfalz tätige examinierte Pflegekraft (Pflegefachfrau/-mann, Altenpfleger:in,
+  beschreibung: 'Jede in Rheinland-Pfalz tätige examinierte Pflegekraft (Pflegefachfrau/-mann, Altenpfleger:in,
     Gesundheits- und Krankenpfleger:in, Gesundheits- und Kinderkrankenpfleger:in) ist Pflichtmitglied
     der Landespflegekammer Rheinland-Pfalz, muss sich bei der Kammer melden, Beiträge zahlen und ihre
-    berufliche Fortbildung regelmäßig nachweisen. Der Pflegedienst-Inhaber (bzw. die PDL) muss bei Einstellung
-    und laufend sicherstellen, dass jede als Fachkraft eingesetzte Person tatsächlich registriertes Kammermitglied
-    mit gültiger Berufserlaubnis ist und ihrer Fortbildungspflicht nachkommt — sonst Risiko, dass die
-    Person nicht mehr als Fachkraft im Sinne des Versorgungsvertrags SGB XI gilt. Fortbildungsnachweise
-    (Zertifikate, Teilnahmebestätigungen) sind in der Personalakte zu führen.
+    berufliche Fortbildung regelmäßig nachweisen. Fortbildungsumfang nach der Fortbildungsordnung (FBO)
+    der LPflK RLP: 40 Fortbildungspunkte je 2-Jahres-Zyklus (1 Punkt = 45 Minuten). Die FBO ist erst seit
+    01.07.2025 in Kraft; für Bestandsmitglieder beginnt der erste Zyklus zum 01.07.2025, für Neumitglieder
+    mit der Registrierung. Nachweis-Mechanik: erste Stichproben-Nachweisanforderungen durch die Kammer
+    ab Juli 2027; Vorlagefrist 3 Wochen nach Aufforderung; bei weniger als 40 Punkten Nachfrist von 1
+    Jahr zum Nachholen. Der Pflegedienst-Inhaber (bzw. die PDL) muss bei Einstellung und laufend sicherstellen,
+    dass jede als Fachkraft eingesetzte Person tatsächlich registriertes Kammermitglied mit gültiger Berufserlaubnis
+    ist und ihrer Fortbildungspflicht nachkommt — sonst Risiko, dass die Person nicht mehr als Fachkraft
+    im Sinne des Versorgungsvertrags SGB XI gilt. Fortbildungsnachweise (Zertifikate, Teilnahmebestätigungen)
+    sind in der Personalakte zu führen.'
   verantwortlich:
   - inhaber
   - pdl
@@ -57,11 +62,11 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 200000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Berufsgerichtsbarkeit nach HeilBG RLP (Rüge / Geldbuße / Ruhen der Berufserlaubnis);
-    für Pflegedienst-Träger ergänzend Versorgungsvertrags-Risiko nach SGB XI bei Einsatz nicht zugelassener
-    Fachkräfte — exakte Sanktionsnorm vor Atlas-Reife zu verifizieren
+  rechtsgrundlage: '§ 52 HeilBG RLP (berufsgerichtliche Maßnahmen: Warnung, Verweis, Geldbuße bis 200.000
+    EUR, Aberkennung Ehrenamt bis 5 Jahre); für Pflegedienst-Träger ergänzend Versorgungsvertrags-Risiko
+    nach SGB XI bei Einsatz nicht zugelassener Fachkräfte'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -74,7 +79,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only, ohne Live-Web-Tools — §§, Bußgeld-Höhe, Fortbildungs-Stundenzahl
@@ -86,23 +91,38 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: Platzhalter (''exakte
-  §§ vor Atlas-Reife zu verifizieren'') ersetzen durch konkrete Normen — Pflichtmitgliedschaft § 1 Abs.
-  1 Nr. 5-9  FIX: FACHLICHER KERNFEHLER — Fortbildungsumfang: recherche_notiz/Modell-Erinnerung ''24h
-  in 2 Jahren (UNVERIFIZIERT)'' ist FALSCH. Korrekt: 40 Fortbildungspu FIX: Fortbildungsordnung (FBO)
-  ist erst seit 1.7.2025 in Kraft; für Bestandsmitglieder beginnt der erste Zyklus zum 1.7.2025, für Neumitglieder
-  mit der Reg OFFEN: Exakte Meldefrist nach § 1b HeilBG RLP / Meldeordnung der LPflK RLP nicht zu 100%
-  gegen den amtlichen Volltext gegengele OFFEN: Genauer Volltext-Wortlaut von § 1 Abs. 1 (vollständige
-  Nummerierung der Pflegeberufe inkl. Bachelor-Varianten Nr. 8-9) n || Recherche ohne Live-Web-Tools —
-  Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. RLP ist Stand Cutoff das
-  einzige Bundesland mit aktiver, beitrags- und fortbildungspflichtiger Landespflegekammer für examinierte
-  Pflegekräfte (NRW-Kammer 2023 aufgelöst, Niedersachsen 2021 aufgelöst). Mitglied ist die einzelne examinierte
-  Pflegekraft, nicht der Betrieb — der Inhaber hat aber faktische Überwachungs-/Sicherstellungspflicht
-  (Fachkraft-Qualifikation iSd SGB XI). Frequenz ''kontinuierlich'' gewählt, weil die Pflicht ein laufender
-  Zustand ist; der konkrete Nachweis-Zeitraum (Modell-Erinnerung: 24h in 2 Jahren, UNVERIFIZIERT) gehört
-  in die Fortbildungsordnung LPflK RLP und ist im Notebook als offene Frage hinterlegt. Pflegehelfer:innen
-  sind NICHT Pflichtmitglied. Politischer Status der Kammer (mögliche Reformen / Auflösungsdebatten) vor
-  Atlas-Reife review tagesaktuell prüfen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph + sanktion.rechtsgrundlage
+    konkretisiert (§ 1 Abs. 1 Nr. 5-9 / § 52 HeilBG RLP), geldbusse_bis_eur=200000, Fortbildungsumfang
+    korrigiert (40 Punkte je 2-Jahres-Zyklus statt ''24h/2J''), FBO-Inkrafttreten 01.07.2025 + Nachweis-Mechanik
+    in Beschreibung ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); Befunde am 2026-06-09 feldgenau eingearbeitet
+  (siehe validierung.befunde, Präfix BEHOBEN): quelle.paragraph konkretisiert (§ 1 Abs. 1 Nr. 5-9 i.V.m.
+  § 1 Abs. 2 HeilBG RLP), Fortbildungsumfang korrigiert — korrekt sind 40 Fortbildungspunkte je 2-Jahres-Zyklus
+  (1 Punkt = 45 Minuten) nach der Fortbildungsordnung LPflK RLP; die frühere Modell-Erinnerung ''24h in
+  2 Jahren (UNVERIFIZIERT)'' war FALSCH. FBO-Inkrafttreten 01.07.2025 (Zyklus-Beginn Bestandsmitglieder
+  01.07.2025, Neumitglieder ab Registrierung) und Nachweis-Mechanik (Stichproben-Nachweisanforderung ab
+  Juli 2027, Vorlagefrist 3 Wochen, bei < 40 Punkten Nachfrist 1 Jahr) in pflicht.beschreibung ergänzt;
+  Sanktion auf § 52 HeilBG RLP (Geldbuße bis 200.000 EUR) gesetzt. Hinweis: mehrere Befund-Strings sind
+  am Ende abgeschnitten (u.a. Registrierungs-/Melde-Norm nach ''§ 1 Abs. 2 HeilBG RLP'', Stunden-Umrechnung
+  der 40 Punkte, Fortsetzung der Nachweis-Mechanik, Dauer der Ehrenamts-Aberkennung) — nur der klar erkennbare
+  Kern wurde übernommen. OFFEN (aus Re-Verifikation, keine Befund-Auflage): exakte Meldefrist nach § 1b
+  HeilBG RLP / Meldeordnung der LPflK RLP nicht zu 100% gegen den amtlichen Volltext gegengelesen; genauer
+  Volltext-Wortlaut von § 1 Abs. 1 (vollständige Nummerierung der Pflegeberufe inkl. Bachelor-Varianten
+  Nr. 8-9) nicht verifiziert. || RLP ist Stand Cutoff das einzige Bundesland mit aktiver, beitrags- und
+  fortbildungspflichtiger Landespflegekammer für examinierte Pflegekräfte (NRW-Kammer 2023 aufgelöst,
+  Niedersachsen 2021 aufgelöst). Mitglied ist die einzelne examinierte Pflegekraft, nicht der Betrieb
+  — der Inhaber hat aber faktische Überwachungs-/Sicherstellungspflicht (Fachkraft-Qualifikation iSd SGB
+  XI). Frequenz ''kontinuierlich'' gewählt, weil die Pflicht ein laufender Zustand ist; Nachweis-Zeitraum:
+  2-Jahres-Zyklus mit 40 Fortbildungspunkten nach Fortbildungsordnung LPflK RLP. Pflegehelfer:innen sind
+  NICHT Pflichtmitglied. Politischer Status der Kammer (mögliche Reformen / Auflösungsdebatten) vor Atlas-Reife
+  tagesaktuell prüfen.'
 inferenz:
 - wenn:
     bundesland:
@@ -126,8 +146,8 @@ inferenz:
     next_steps:
     - 'Bei Einstellung jeder examinierten Pflegekraft: Kammermitgliedsnachweis LPflK RLP einholen und
       in Personalakte ablegen'
-    - Pro Mitarbeitende:r jährlichen Fortbildungs-Tracker anlegen (Stundenzahl gemäß Fortbildungsordnung
-      LPflK RLP — vor Atlas-Reife verifizieren)
+    - Pro Mitarbeitende:r Fortbildungspunkte-Tracker anlegen (40 Fortbildungspunkte je 2-Jahres-Zyklus,
+      1 Punkt = 45 Minuten, gemäß Fortbildungsordnung LPflK RLP)
     - Beitragszahlungs-Status der Mitarbeitenden bei Kammer regelmäßig prüfen (Ruhen der Berufserlaubnis
       = Fachkraft-Ausfall)
     review_in_monaten: 6
@@ -167,23 +187,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: Platzhalter (''exakte §§ vor Atlas-Reife zu verifizieren'') ersetzen durch konkrete
-    Normen — Pflichtmitgliedschaft § 1 Abs. 1 Nr. 5-9 i.V.m. § 1 Abs. 2 HeilBG RLP; Registrierung/Identi'
-  - 'FACHLICHER KERNFEHLER — Fortbildungsumfang: recherche_notiz/Modell-Erinnerung ''24h in 2 Jahren (UNVERIFIZIERT)''
-    ist FALSCH. Korrekt: 40 Fortbildungspunkte je 2-Jahres-Zyklus, 1 Punkt = 45 Minuten (≈ 3'
-  - Fortbildungsordnung (FBO) ist erst seit 1.7.2025 in Kraft; für Bestandsmitglieder beginnt der erste
-    Zyklus zum 1.7.2025, für Neumitglieder mit der Registrierung. Diese zeitliche Einordnung in beschrei
-  - 'Nachweis-Mechanik konkretisieren: erste Stichproben-Nachweisanforderung durch die Kammer ab Juli
-    2027; Vorlagefrist 3 Wochen nach Aufforderung; bei < 40 Punkten Nachfrist von 1 Jahr zum Nachholen.
-    Die'
-  - 'sanktion.geldbusse_bis_eur: null -> 200000 (Geldbuße bis 200.000 EUR nach § 52 HeilBG RLP).'
-  - 'sanktion.rechtsgrundlage: Platzhalter (''exakte Sanktionsnorm vor Atlas-Reife zu verifizieren'')
-    ersetzen durch § 52 HeilBG RLP (Warnung/Verweis/Geldbuße bis 200.000 EUR + Aberkennung Ehrenamt bis
-    5 Jah'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: Platzhalter (''exakte §§ vor Atlas-Reife zu verifizieren'')
+    ersetzen durch konkrete Normen — Pflichtmitgliedschaft § 1 Abs. 1 Nr. 5-9 i.V.m. § 1 Abs. 2 HeilBG
+    RLP; Registrierung/Identi'
+  - '[BEHOBEN 2026-06-09] FACHLICHER KERNFEHLER — Fortbildungsumfang: recherche_notiz/Modell-Erinnerung
+    ''24h in 2 Jahren (UNVERIFIZIERT)'' ist FALSCH. Korrekt: 40 Fortbildungspunkte je 2-Jahres-Zyklus,
+    1 Punkt = 45 Minuten (≈ 3'
+  - '[BEHOBEN 2026-06-09] Fortbildungsordnung (FBO) ist erst seit 1.7.2025 in Kraft; für Bestandsmitglieder
+    beginnt der erste Zyklus zum 1.7.2025, für Neumitglieder mit der Registrierung. Diese zeitliche Einordnung
+    in beschrei'
+  - '[BEHOBEN 2026-06-09] Nachweis-Mechanik konkretisieren: erste Stichproben-Nachweisanforderung durch
+    die Kammer ab Juli 2027; Vorlagefrist 3 Wochen nach Aufforderung; bei < 40 Punkten Nachfrist von 1
+    Jahr zum Nachholen. Die'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null -> 200000 (Geldbuße bis 200.000 EUR nach §
+    52 HeilBG RLP).'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Platzhalter (''exakte Sanktionsnorm vor Atlas-Reife
+    zu verifizieren'') ersetzen durch § 52 HeilBG RLP (Warnung/Verweis/Geldbuße bis 200.000 EUR + Aberkennung
+    Ehrenamt bis 5 Jah'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

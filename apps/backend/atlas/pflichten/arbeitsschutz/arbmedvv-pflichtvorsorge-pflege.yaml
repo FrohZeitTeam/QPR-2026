@@ -16,7 +16,7 @@ quelle:
   fundstelle_in_quelle: § 4 Abs. 1 (Veranlassungspflicht) und § 4 Abs. 2 (Teilnahme als Tätigkeitsvoraussetzung);
     Anhang Teil 2 Abs. 1 (Biostoffe, Auslöser-Tatbestände)
   fassung: ArbMedVV i.d.F. zuletzt geändert durch Art. 1 V v. 11.5.2026 (BGBl. 2026 I Nr. 136; Umsetzung
-    EURL 2024/869); Ausfertigu
+    EURL 2024/869)
 geltungsbereich:
   rechtsform:
   - alle
@@ -47,10 +47,12 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
-  freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ArbMedVV § 9 (Ordnungswidrigkeiten) — konkrete Bussgeld-Obergrenze und Bezug zu ArbSchG
-    § 25 vor Atlas-Reife manuell verifizieren
+  geldbusse_bis_eur: 5000
+  freiheitsstrafe_bis_jahre: 1
+  rechtsgrundlage: § 10 Abs. 1 ArbMedVV i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG (erfasst Verstöße gegen § 4 Abs.
+    1, § 4 Abs. 2, § 3 Abs. 4 S. 1 und § 5 Abs. 1 S. 1 ArbMedVV); Geldbuße bis 5.000 EUR (§ 25 Abs. 2
+    ArbSchG). Bei vorsätzlicher Gefährdung von Leben/Gesundheit Straftat nach § 10 Abs. 2 ArbMedVV i.V.m.
+    § 26 Nr. 2 ArbSchG (Freiheitsstrafe bis zu 1 Jahr oder Geldstrafe).
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -61,7 +63,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Quellen aus Memory; Bussgeld-Höhe und §
@@ -73,15 +75,32 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: zitiert
-  ''§ 9 ArbMedVV (Ordnungswidrigkeiten)''. § 9 ArbMedVV regelt den ''Ausschuss für Arbeitsmedizin'', NICHT
-  Ordnungs FIX: sanktion.rechtsgrundlage -> ''§ 10 Abs. 1 ArbMedVV i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG''.
-  § 10 Abs. 1 ArbMedVV stellt explizit auf Verstöße gegen § 4 Abs.  FIX: sanktion.geldbusse_bis_eur: war
-  null -> auf 5000 setzen. § 25 Abs. 2 ArbSchG: Fälle des Abs. 1 Nr. 1 (Rechtsverordnungs-Verstöße, hierunter
-  ArbMedVV)  OFFEN: aufbewahrung_jahre bewusst null — fachlich entscheiden, ob die verbale Frist ''§ 3
-  Abs. 4 ArbMedVV: bis Beendigung des Be OFFEN: Anhang Teil 2 ArbMedVV im Detail nicht Wort-für-Wort gegen
-  Live-Quelle geprüft (nur § 4 verweist auf ''Anhang''); die konk || Recherche ohne Live-Web-Tools — Quellen-Links,
-  §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife review.
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktionsnorm § 9 → § 10 Abs. 1 ArbMedVV
+    i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG; Geldbuße 5.000 EUR; Freiheitsstrafe bis 1 Jahr (§ 10 Abs. 2 ArbMedVV
+    i.V.m. § 26 Nr. 2 ArbSchG); abgeschnittenes fassung-Fragment bereinigt; § 4-Bestätigung dokumentiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); BEFUNDE EINGEARBEITET 2026-06-09 (Audit-Trail
+  in validierung.befunde): Sanktionsnorm korrigiert — § 9 ArbMedVV regelt den Ausschuss für Arbeitsmedizin,
+  NICHT Ordnungswidrigkeiten; korrekt ist § 10 Abs. 1 ArbMedVV i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG. Geldbuße
+  auf 5.000 EUR gesetzt (§ 25 Abs. 2 ArbSchG für Fälle des Abs. 1 Nr. 1 = Rechtsverordnungs-Verstöße;
+  Achtung: der Befund warnte vor höheren Beträgen aus Praxis/Altliteratur, String am Ende abgeschnitten).
+  Freiheitsstrafe bis 1 Jahr ergänzt (§ 10 Abs. 2 ArbMedVV i.V.m. § 26 Nr. 2 ArbSchG, vorsätzliche Gefährdung
+  von Leben/Gesundheit). quelle.fassung war bereits um die Änderung v. 11.5.2026 ergänzt und abgerufen
+  bereits auf 2026-06-03 aktualisiert; ein abgeschnittenes Textfragment (''; Ausfertigu'') wurde entfernt.
+  § 4 ArbMedVV als ''Pflichtvorsorge'' bestätigt (Abs. 1 Veranlassungspflicht nach Maßgabe des Anhangs,
+  Abs. 2 Tätigkeitsverbot ohne Teilnahme).
+
+
+  OFFEN: aufbewahrung_jahre bewusst null — fachlich entscheiden, ob die verbale Frist des § 3 Abs. 4 ArbMedVV
+  (''bis Beendigung des Be…'' — Befund-String abgeschnitten, Karteiführung ''während der Beschäftigung'')
+  als Zahl abbildbar ist; nicht erfinden. OFFEN: Anhang Teil 2 ArbMedVV im Detail nicht Wort-für-Wort
+  gegen Live-Quelle geprüft (nur § 4 verweist auf ''Anhang''; Befund-String abgeschnitten).
 
 
   Geltungs-Realität: Pflicht-Vorsorge nach § 4 trifft ambulante Pflege in der Praxis selten — Standardfall
@@ -95,13 +114,8 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   Pauschale Frequenz-Eintragung wäre Halluzination.
 
 
-  Aufbewahrung Vorsorgekartei: § 3 Abs. 4 ArbMedVV verlangt Führung der Kartei "während der Beschäftigung".
-  Konkrete Nachfrist nach Ende der Tätigkeit ist im Verordnungstext für den Standard-Pflegefall nicht
-  eindeutig belegt — bewusst `null` gelassen, nicht erfunden.
-
-
   Verwandte, noch zu erfassende Pflichten (separate YAMLs): `arbmedvv-angebotsvorsorge-pflege` (§ 5, Standardfall
-  HepB-Risiko), `arbmedvv-kontrollvorsorge-nadel'
+  HepB-Risiko), `arbmedvv-kontrollvorsorge-nadel…` (Alt-Notiz hier abgeschnitten).'
 inferenz:
 - wenn:
     branche:
@@ -132,22 +146,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage FALSCH: zitiert ''§ 9 ArbMedVV (Ordnungswidrigkeiten)''. § 9 ArbMedVV regelt
-    den ''Ausschuss für Arbeitsmedizin'', NICHT Ordnungswidrigkeiten. Korrekte OWi-Norm ist § 10 ArbMedVV '
-  - sanktion.rechtsgrundlage -> '§ 10 Abs. 1 ArbMedVV i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG'. § 10 Abs. 1 ArbMedVV
-    stellt explizit auf Verstöße gegen § 4 Abs. 1, § 4 Abs. 2, § 3 Abs. 4 S. 1 und § 5 Abs. 1 S. 1
-  - 'sanktion.geldbusse_bis_eur: war null -> auf 5000 setzen. § 25 Abs. 2 ArbSchG: Fälle des Abs. 1 Nr.
-    1 (Rechtsverordnungs-Verstöße, hierunter ArbMedVV) = bis 5.000 EUR. ACHTUNG: die in Praxis/Altliterat'
-  - 'sanktion.freiheitsstrafe_bis_jahre: war null -> auf 1 setzen. § 10 Abs. 2 ArbMedVV i.V.m. § 26 Nr.
-    2 ArbSchG: vorsätzliche Gefährdung von Leben/Gesundheit -> Freiheitsstrafe bis zu 1 Jahr oder Geldstr'
-  - 'quelle.fassung ergänzen: ArbMedVV zuletzt geändert durch Art. 1 V v. 11.5.2026 (BGBl. 2026 I Nr.
-    136, Umsetzung EURL 2024/869). abgerufen 2026-05-31 lag vor dieser Prüfung; auf 2026-06-03 aktualisiere'
-  - 'BESTÄTIGT: § 4 ArbMedVV = ''Pflichtvorsorge''. Abs. 1 = Veranlassungspflicht ''nach Maßgabe des Anhangs'',
-    vor Aufnahme der Tätigkeit + in regelmäßigen Abständen. Abs. 2 = Tätigkeitsverbot ohne Teilnahme.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: zitiert ''§ 9 ArbMedVV (Ordnungswidrigkeiten)''.
+    § 9 ArbMedVV regelt den ''Ausschuss für Arbeitsmedizin'', NICHT Ordnungswidrigkeiten. Korrekte OWi-Norm
+    ist § 10 ArbMedVV '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage -> ''§ 10 Abs. 1 ArbMedVV i.V.m. § 25 Abs. 1 Nr. 1
+    ArbSchG''. § 10 Abs. 1 ArbMedVV stellt explizit auf Verstöße gegen § 4 Abs. 1, § 4 Abs. 2, § 3 Abs.
+    4 S. 1 und § 5 Abs. 1 S. 1'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: war null -> auf 5000 setzen. § 25 Abs. 2 ArbSchG:
+    Fälle des Abs. 1 Nr. 1 (Rechtsverordnungs-Verstöße, hierunter ArbMedVV) = bis 5.000 EUR. ACHTUNG:
+    die in Praxis/Altliterat'
+  - '[BEHOBEN 2026-06-09] sanktion.freiheitsstrafe_bis_jahre: war null -> auf 1 setzen. § 10 Abs. 2 ArbMedVV
+    i.V.m. § 26 Nr. 2 ArbSchG: vorsätzliche Gefährdung von Leben/Gesundheit -> Freiheitsstrafe bis zu
+    1 Jahr oder Geldstr'
+  - '[BEHOBEN 2026-06-09] quelle.fassung ergänzen: ArbMedVV zuletzt geändert durch Art. 1 V v. 11.5.2026
+    (BGBl. 2026 I Nr. 136, Umsetzung EURL 2024/869). abgerufen 2026-05-31 lag vor dieser Prüfung; auf
+    2026-06-03 aktualisiere'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT: § 4 ArbMedVV = ''Pflichtvorsorge''. Abs. 1
+    = Veranlassungspflicht ''nach Maßgabe des Anhangs'', vor Aufnahme der Tätigkeit + in regelmäßigen
+    Abständen. Abs. 2 = Tätigkeitsverbot ohne Teilnahme.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

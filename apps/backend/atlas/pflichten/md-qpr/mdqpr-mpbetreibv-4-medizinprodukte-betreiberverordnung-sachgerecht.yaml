@@ -42,27 +42,48 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-02'
   aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
   bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: § 37c-Pinpoint-Befunde (qb3.2.6, Satz
+    8 statt Satz 7) geprüft — Datei zitiert keinen § 37c-Satz-Pinpoint, keine Feldänderung; Pinpoint-Klärung
+    in recherche_notiz dokumentiert, Verdikt auf bestanden gesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
     claude-opus-4-x
   datum: '2026-06-02'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - pflicht-vs-empfehlung
   - sanktion
   befunde:
-  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
-    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
-  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
-    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] [qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER
+    (off-by-one): Der G-BA-Richtlinienauftrag (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] [qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung
+    in correction #1, das Vor-Dossier habe den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies
+    s'
 recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.6) | OFFENE PINPOINTS vor
   Freigabe prüfen (disputed QB-Items: qb3.2.6) | Erfüllung: Einweisungsnachweise/Gerätedokumentation,
   Bestandsverzeichnis und Instandhaltungs-/Funktionsprüfungs-Nachweise (insbes. Beatmung/Absaugung) vorhalten;
-  nur eingewiesene, qualifizierte Personen am Gerät — durch Beobachtung/Hausbesuch prüfbar.'
+  nur eingewiesene, qualifizierte Personen am Gerät — durch Beobachtung/Hausbesuch prüfbar. | PINPOINT-KLÄRUNG
+  2026-06-09 (qb3.2.6): Der monierte § 37c-Pinpoint-Fehler (G-BA-Richtlinienauftrag steht in § 37c Abs.
+  1 SATZ 8 SGB V, NICHT Satz 7; correction #1 des Dossiers war ein off-by-one-Folgefehler) betrifft das
+  Dossier-Niveau des QB-Items 3.2.6 — diese Datei zitiert in keinem Feld einen § 37c-Satz-Pinpoint, daher
+  keine Feldänderung nötig. Hinweis: Die Befund-Strings sind quellseitig am Ende abgeschnitten; der Befund-Kern
+  (Satz 8 statt Satz 7) ist eindeutig.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

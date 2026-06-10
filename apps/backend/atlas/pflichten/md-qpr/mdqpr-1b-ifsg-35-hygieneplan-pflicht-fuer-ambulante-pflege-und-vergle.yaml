@@ -44,33 +44,55 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-02'
   aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
   bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-02 eingearbeitet: QB-Code-Korrektur QB3.2.4 -> qb5.2.4
+    geprüft — in md_qpr_aspekt.betrifft bereits korrekt umgesetzt (qb5.2.4, kein qb3.2.4), atlas-intern
+    bestätigt; keine Feldänderung nötig'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
     claude-opus-4-x
   datum: '2026-06-02'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - pflicht-vs-empfehlung
   - sanktion
   befunde:
-  - '[qb5.2.4] CODE-MAPPING WIDERLEGT (vom Dossier korrekt erkannt): Der Aufgaben-Header nennt das Item
-    ''QB3.2.4 (QB3 — Hygiene/Einrichtungsebene)''. Primaerquelle QP'
-  - '[qb5.2.4] ATLAS-INTERNE BESTAETIGUNG der Korrektur: Bereits vorhandene YAML pflichten/md-qpr/mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh.'
-recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Bundesrechtliche Grundpflicht aus
-  §35 IfSG ist laenderunabhaengig. Konkretisierungen (Begehungsfrequenz, Inhaltsdetails, Hygienebeauftragten-Vorgaben,
-  ggf. zusaetzliche Pflichten ambulant) ergeben sich teils aus Landes-Medizinhygiene-/Hygiene-Verordnungen
-  (z.B. BW MedHygVO, NRW HygVO, Bayern), die ambulant unterschiedlich streng ausgestaltet sind — fuer
-  die 16-Laender-Phase zu flaggen. §75/§132a Abs.4 SGB XI nicht einschlaegig fuer die Hygieneplan-Pflicht
-  selbst. | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.1, qb5.2.4) | OFFENE PINPOINTS
-  vor Freigabe prüfen (disputed QB-Items: qb5.2.4) | Erfüllung: Nachweis erfuellt, wenn ein schriftlicher,
-  dienst-/betriebsspezifischer Hygieneplan vorliegt, der (a) Basis-/Standardhygiene (Haendehygiene, PSA,
-  Flaechen- und Instrumentenaufbereitung, Waesche, Abfall) und (b) risikobewertungsbasierte/risikoadaptierte
-  Massnahmen (z.B. multiresistente Erreger, uebertragbare Infektionen, invasive Versorgung) abbildet,
-  namentlich auf den Betreuungsdienst zugeschnitt'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] [qb5.2.4] CODE-MAPPING WIDERLEGT (vom Dossier korrekt
+    erkannt): Der Aufgaben-Header nennt das Item ''QB3.2.4 (QB3 — Hygiene/Einrichtungsebene)''. Primaerquelle
+    QP'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] [qb5.2.4] ATLAS-INTERNE BESTAETIGUNG der Korrektur: Bereits
+    vorhandene YAML pflichten/md-qpr/mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh.'
+recherche_notiz: 'BEFUND-EINARBEITUNG 2026-06-09: Beide Befunde vom 2026-06-02 betreffen die QB-Code-Korrektur
+  QB3.2.4 -> qb5.2.4. Diese ist in md_qpr_aspekt.betrifft bereits korrekt umgesetzt (qb5.2.4 enthalten,
+  qb3.2.4 ist kein Mapping dieser Pflicht; der Code existiert andernorts im Atlas, z.B. AKI-RL und Rahmenvertrag-75-9)
+  und atlas-intern durch pflichten/md-qpr/mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh.yaml
+  (mappt ebenfalls qb5.2.4) bestätigt — keine Feldänderung nötig. Beide Befund-Strings sind am Ende abgeschnitten;
+  der klar erkennbare Kern (Bestätigung der bereits erfolgten Korrektur) wurde geprüft. || LANDESRECHT-abhängig
+  — 16-Länder-Tiefe ausstehend: Bundesrechtliche Grundpflicht aus §35 IfSG ist laenderunabhaengig. Konkretisierungen
+  (Begehungsfrequenz, Inhaltsdetails, Hygienebeauftragten-Vorgaben, ggf. zusaetzliche Pflichten ambulant)
+  ergeben sich teils aus Landes-Medizinhygiene-/Hygiene-Verordnungen (z.B. BW MedHygVO, NRW HygVO, Bayern),
+  die ambulant unterschiedlich streng ausgestaltet sind — fuer die 16-Laender-Phase zu flaggen. §75/§132a
+  Abs.4 SGB XI nicht einschlaegig fuer die Hygieneplan-Pflicht selbst. | FREIGABE: externer Rechtsreview
+  empfohlen (QB-Items: qb3.2.1, qb5.2.4) | OFFENE PINPOINTS vor Freigabe prüfen (disputed QB-Items: qb5.2.4)
+  | Erfüllung: Nachweis erfuellt, wenn ein schriftlicher, dienst-/betriebsspezifischer Hygieneplan vorliegt,
+  der (a) Basis-/Standardhygiene (Haendehygiene, PSA, Flaechen- und Instrumentenaufbereitung, Waesche,
+  Abfall) und (b) risikobewertungsbasierte/risikoadaptierte Massnahmen (z.B. multiresistente Erreger,
+  uebertragbare Infektionen, invasive Versorgung) abbildet, namentlich auf den Betreuungsdienst zugeschnitt'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

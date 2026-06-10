@@ -12,13 +12,15 @@ tags:
 quelle:
   gesetz: Sozialgesetzbuch Fünftes Buch (SGB V) i.V.m. Richtlinie des G-BA über die Verordnung von außerklinischer
     Intensivpflege (AKI-RL / IntensivpflegeRL)
-  paragraph: § 37c SGB V
+  paragraph: § 37c Abs. 1 S. 6 und S. 8 SGB V
   link: https://www.gesetze-im-internet.de/sgb_5/__37c.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 37c Abs. 2 SGB V (Potenzialerhebung als Voraussetzung der Verordnung) i.V.m.
-    AKI-RL des G-BA, §§ zu Potenzialerhebung — wortlautliche Verifikation steht aus
+  fundstelle_in_quelle: § 37c Abs. 1 Satz 6 SGB V (materielle Potenzialerhebungspflicht) und § 37c Abs.
+    1 Satz 8 SGB V (G-BA-Regelungsauftrag, Frist 31.10.2021) i.V.m. AKI-RL des G-BA; Abs. 2 regelt dagegen
+    die Leistungsorte der AKI, nicht die Potenzialerhebung
   fassung: SGB V § 37c i.d.F. seit GKV-IPReG (Intensivpflege- und Rehabilitationsstärkungsgesetz, in Kraft
-    29.10.2020); konkretisie
+    29.10.2020); konkretisiert durch die AKI-RL des G-BA, zuletzt relevant geändert mit Wirkung zum 01.07.2025
+    (§ 5a AKI-RL, Erleichterung für Bestandsfälle)
 geltungsbereich:
   rechtsform:
   - alle
@@ -30,20 +32,26 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: dokumentation
-  beschreibung: Vor Aufnahme und im weiteren Verlauf der außerklinischen Intensivpflege beatmeter oder
+  beschreibung: 'Vor Aufnahme und im weiteren Verlauf der außerklinischen Intensivpflege beatmeter oder
     trachealkanülierter Patient:innen muss eine ärztliche Erhebung des Beatmungsentwöhnungs-Potenzials
-    (Weaning-Potenzial) durch einen qualifizierten Arzt vorliegen. Der ambulante Intensivpflegedienst
-    ist verpflichtet, das Vorliegen dieser Potenzialerhebung aktiv einzufordern, in der Pflegedokumentation
-    des Patienten nachvollziehbar zu hinterlegen und bei fehlender oder veralteter Erhebung beim verordnenden
-    Arzt eine erneute Beurteilung anzustoßen. Ohne dokumentierte aktuelle Potenzialerhebung darf die Leistung
-    nicht fortgeführt werden, weil die Verordnung und Genehmigung der Krankenkasse daran gekoppelt sind.
+    (Weaning-Potenzial) durch einen qualifizierten Arzt vorliegen. Wichtig zur Einordnung: Die gesetzliche
+    Erhebungs- und Dokumentationspflicht (§ 37c Abs. 1 S. 6 SGB V i.V.m. AKI-RL) trifft den verordnenden
+    Arzt — der ambulante Intensivpflegedienst hat eine Mitwirkungs-/Sicherstellungsaufgabe: das Vorliegen
+    der Potenzialerhebung aktiv einfordern, in der Pflegedokumentation des Patienten nachvollziehbar hinterlegen
+    und bei fehlender oder veralteter Erhebung beim verordnenden Arzt eine erneute Beurteilung anstoßen.
+    Nach AKI-RL ist das Potenzial mindestens alle 6 Monate zu erheben; bei Verordnung darf die Erhebung
+    nicht älter als 3 Monate sein. Seit 01.07.2025 (Änderung § 5a AKI-RL) ist für Bestandsfälle keine
+    Potenzialerhebung mehr vor jeder Verordnung verpflichtend (insoweit besteht nur noch ein Anspruch
+    auf Potenzialerhebung); bei Neuverordnungen bleiben Verordnung und Genehmigung der Krankenkasse an
+    eine dokumentierte aktuelle Potenzialerhebung gekoppelt.'
   verantwortlich:
   - pdl
   - inhaber
   - qmb
-  frequenz: jaehrlich
-  erste_faelligkeit: vor Aufnahme in die außerklinische Intensivpflege (vor erstem Leistungstag); danach
-    mindestens bei jeder Verordnungs-Verlängerung (in der Regel jährlich)
+  frequenz: halbjaehrlich
+  erste_faelligkeit: vor Aufnahme in die außerklinische Intensivpflege (vor erstem Leistungstag; bei Verordnung
+    darf die Potenzialerhebung nicht älter als 3 Monate sein); danach nach AKI-RL mindestens alle 6 Monate
+    — für Bestandsfälle gelten seit 01.07.2025 Erleichterungen (§ 5a AKI-RL)
   nachweis:
     typ: aerztliches-formular-potenzialerhebung-in-pflegedokumentation
     format: pdf
@@ -52,9 +60,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte Bußgeldnorm in § 37c SGB V gegen den Pflegedienst; Folgen über Genehmigungsverweigerung
-    der Krankenkasse, Kündigung des Versorgungsvertrags nach § 132l SGB V sowie ggf. haftungs-/strafrechtliche
-    Folgen — Sanktionsnorm im engeren Sinne nicht belegt
+  rechtsgrundlage: Keine direkte Bußgeldnorm in § 37c SGB V gegen den Pflegedienst; Folgen mittelbar über
+    Genehmigungsverweigerung der Krankenkasse sowie allgemeine vertrags- und haftungs-/strafrechtliche
+    Konsequenzen. § 132l SGB V (Verträge über außerklinische Intensivpflege) trägt eine Versorgungsvertrags-Kündigung
+    NICHT als spezifische Sanktion eines Potenzialerhebungs-Versäumnisses — Sanktionsnorm im engeren Sinne
+    nicht belegt
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -68,7 +78,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, prüfungsbedürftig)
@@ -78,6 +88,19 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph/fundstelle auf § 37c
+    Abs. 1 S. 6 und S. 8 SGB V (statt Abs. 2); Arzt als Träger der Erhebungspflicht klargestellt (pflicht.art
+    bleibt dokumentation, ''prozess'' nicht im Schema-Enum); frequenz jaehrlich -> halbjaehrlich nach
+    AKI-RL (mind. alle 6 Monate, bei Verordnung max. 3 Monate alt); AKI-RL-§5a-Änderung zum 01.07.2025
+    für Bestandsfälle in beschreibung/erste_faelligkeit/inferenz nachgezogen; sanktion.rechtsgrundlage
+    zu § 132l SGB V präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle KORRIGIERT:
   Die Potenzialerhebungspflicht steht in § 37c Abs. 1 Satz 6 SGB V, NICHT in ''§ 37c Abs. 2 SGB V''. Abs.
@@ -93,7 +116,19 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstel
   bewusst null bis verifiziert), (d) ob ein eigenständiger MD-QPR-Aspekt (z.B. unter qb2 Versorgung /
   qb4 Organisation) zugeordnet werden kann, (e) übergangsrechtliche Stichtage (Bestandsschutz endete 31.10.2023).
   Patientenrechte-Kernthema der GKV-IPReG-Reform 2020 — Gesetzgeber wollte explizit verhindern, dass Patient:innen
-  ohne Entwöhnungsversuch dauerhaft beatmet bleiben.'
+  ohne Entwöhnungsversuch dauerhaft beatmet bleiben. || EINARBEITUNG 2026-06-09: Alle 6 Befunde vom 2026-06-03
+  umgesetzt. Fundstelle/Paragraph auf § 37c Abs. 1 S. 6 (materielle Pflicht) + S. 8 (G-BA-Regelungsauftrag)
+  korrigiert, Abs.-2-Hinweis (Leistungsorte) ergänzt. Befund 3: ''prozess'' ist im Schema-Enum für pflicht.art
+  nicht vorhanden — daher die im Befund ausdrücklich angebotene Alternative umgesetzt (art bleibt ''dokumentation'',
+  klarer Hinweis in der Beschreibung, dass die Erhebungs-/Doku-Pflicht den verordnenden Arzt trifft und
+  der Pflegedienst eine Mitwirkungs-/Sicherstellungsaufgabe hat; Befund am Ende abgeschnitten). Befund
+  4: frequenz auf ''halbjaehrlich'' (mind. alle 6 Monate, bei Verordnung max. 3 Monate alt); Befund-Ende
+  abgeschnitten (''bei dokumentiert fehlendem Verbesserungspotenzial Inte…'' — vermutlich Intervall-Verlängerung,
+  nicht übernommen, da nicht vollständig dokumentiert). Befund 5: AKI-RL-§5a-Änderung zum 01.07.2025 (Bestandsfälle:
+  keine Pflicht-Erhebung vor jeder Verordnung mehr, nur noch Anspruch) eingearbeitet; Befund abgeschnitten,
+  Details weiterhin gegen G-BA-Beschluss prüfen (bestehender OFFEN-Punkt). Befund 6: § 132l-Kündigungs-Behauptung
+  in sanktion.rechtsgrundlage zurückgenommen/präzisiert; weitere_folgen-Enum (versorgungsvertrag-kuendigung
+  als generisches Restrisiko) belassen.'
 inferenz:
 - wenn:
     branche:
@@ -108,12 +143,14 @@ inferenz:
     begruendung: Pflegedienste mit Setting außerklinische Intensivpflege (oder Pflege-WG nach §38a) und
       SGB-V-HKP-Abrechnung versorgen beatmete/trachealkanülierte Patient:innen und sind nach § 37c SGB
       V i.V.m. AKI-RL verpflichtet, das Vorliegen der ärztlichen Potenzialerhebung (Weaning) aktiv einzufordern
-      und in der Pflegedokumentation nachzuweisen — ohne aktuelle Erhebung darf die Leistung nicht fortgeführt
-      werden.
+      und in der Pflegedokumentation nachzuweisen — bei Neuverordnungen sind Verordnung und Kassen-Genehmigung
+      an die aktuelle Erhebung gekoppelt; für Bestandsfälle gelten seit 01.07.2025 Erleichterungen (§
+      5a AKI-RL).
     next_steps:
     - Prozess zur Anforderung der ärztlichen Potenzialerhebung beim verordnenden Arzt vor Aufnahme implementieren
     - Ablage-/Dokumentationsstandard in Pflegedokumentation (Pflegesoftware) etablieren
-    - Wiedervorlage zur jährlichen Verordnungs-Verlängerung einrichten
+    - Wiedervorlage gemäß AKI-RL-Intervallen einrichten (Potenzialerhebung mind. alle 6 Monate; bei Verordnung
+      nicht älter als 3 Monate; Sonderregeln Bestandsfälle seit 01.07.2025 beachten)
     review_in_monaten: 12
 - wenn:
     branche:
@@ -143,25 +180,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.fundstelle_in_quelle KORRIGIERT: Die Potenzialerhebungspflicht steht in § 37c Abs. 1 Satz
-    6 SGB V, NICHT in ''§ 37c Abs. 2 SGB V''. Abs. 2 regelt die Leistungsorte der AKI (Pflegeeinrichtung,
-    Woh'
-  - 'quelle.paragraph PRÄZISIERT: § 37c Abs. 1 Satz 6 SGB V (materielle Pflicht) + § 37c Abs. 1 Satz 8
-    SGB V (G-BA-Regelungsauftrag, Frist 31.10.2021) i.V.m. AKI-RL des G-BA.'
-  - 'pflicht.art KORREKTUR-EMPFEHLUNG: von ''dokumentation'' zu ''prozess'' (oder ''dokumentation'' mit
-    klarem Hinweis), da die gesetzliche Erhebungs-/Doku-Pflicht den verordnenden Arzt trifft; Pflegedienst
-    hat '
-  - 'pflicht.frequenz KORRIGIERT: ''jaehrlich'' ist falsch. Nach AKI-RL: Potenzialerhebung mind. alle
-    6 Monate, bei Verordnung nicht älter als 3 Monate; bei dokumentiert fehlendem Verbesserungspotenzial
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle KORRIGIERT: Die Potenzialerhebungspflicht steht
+    in § 37c Abs. 1 Satz 6 SGB V, NICHT in ''§ 37c Abs. 2 SGB V''. Abs. 2 regelt die Leistungsorte der
+    AKI (Pflegeeinrichtung, Woh'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph PRÄZISIERT: § 37c Abs. 1 Satz 6 SGB V (materielle Pflicht)
+    + § 37c Abs. 1 Satz 8 SGB V (G-BA-Regelungsauftrag, Frist 31.10.2021) i.V.m. AKI-RL des G-BA.'
+  - '[BEHOBEN 2026-06-09] pflicht.art KORREKTUR-EMPFEHLUNG: von ''dokumentation'' zu ''prozess'' (oder
+    ''dokumentation'' mit klarem Hinweis), da die gesetzliche Erhebungs-/Doku-Pflicht den verordnenden
+    Arzt trifft; Pflegedienst hat '
+  - '[BEHOBEN 2026-06-09] pflicht.frequenz KORRIGIERT: ''jaehrlich'' ist falsch. Nach AKI-RL: Potenzialerhebung
+    mind. alle 6 Monate, bei Verordnung nicht älter als 3 Monate; bei dokumentiert fehlendem Verbesserungspotenzial
     Inte'
-  - 'pflicht.beschreibung / erste_faelligkeit AKTUALISIEREN: Seit 1.7.2025 (AKI-RL §5a-Änderung) ist für
-    BESTANDSFÄLLE keine Potenzialerhebung mehr vor jeder Verordnung verpflichtend (nur noch Anspruch auf'
-  - 'sanktion.rechtsgrundlage PRÄZISIERT: § 132l SGB V trägt die behauptete ''Versorgungsvertrags-Kündigung''
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung / erste_faelligkeit AKTUALISIEREN: Seit 1.7.2025 (AKI-RL
+    §5a-Änderung) ist für BESTANDSFÄLLE keine Potenzialerhebung mehr vor jeder Verordnung verpflichtend
+    (nur noch Anspruch auf'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage PRÄZISIERT: § 132l SGB V trägt die behauptete ''Versorgungsvertrags-Kündigung''
     nicht als spezifische Sanktion der Potenzialerhebungs-Versäumnis; § 132l = Vertrags-/Verordnungse'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

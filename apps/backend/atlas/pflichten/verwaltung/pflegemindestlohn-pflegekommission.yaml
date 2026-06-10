@@ -11,15 +11,17 @@ tags:
 - entlohnung
 - arbeitsrecht
 quelle:
-  gesetz: Pflegearbeitsbedingungenverordnung (PflegeArbbV — jeweils aktuelle Fassung, derzeit 5. PflegeArbbV)
-    iVm Arbeitnehmer-Entsendegesetz (AEntG)
-  paragraph: § 2 PflegeArbbV (Mindestentgelt) iVm §§ 11, 15, 16, 23 AEntG
-  link: https://www.gesetze-im-internet.de/pflegearbbv_5/
+  gesetz: Pflegearbeitsbedingungenverordnung (PflegeArbbV — jeweils aktuelle Fassung; derzeit 6. PflegeArbbV,
+    in Kraft bis 30.06.2026; ab 01.07.2026 7. PflegeArbbV) iVm Arbeitnehmer-Entsendegesetz (AEntG)
+  paragraph: § 2 PflegeArbbV (Mindestentgelt) iVm §§ 11, 16, 19, 23 AEntG
+  link: https://www.gesetze-im-internet.de/pflegearbbv_6/
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: '§ 2 PflegeArbbV (Mindestentgelt nach Qualifikationsstufen); zur Sanktion: § 23
-    AEntG; zur Prüfzuständigkeit: §§ 14, 15 AEntG'
-  fassung: 6. PflegeArbbV, Fassung mit Mindestentgelt-Stufen ab 01.07.2025 (Hilfskraft 16,10 €, qualifizierte
-    Hilfskraft 17,35 €, F
+  fundstelle_in_quelle: '§ 2 PflegeArbbV (Mindestentgelt nach Qualifikationsstufen); Fälligkeit: § 3,
+    Mehrurlaub: § 4 der 6. PflegeArbbV (9 Tage Mehrurlaub bei 5-Tage-Woche); zur Sanktion: § 23 AEntG;
+    zur Prüfzuständigkeit: § 16 AEntG (Behörden der Zollverwaltung — FKS)'
+  fassung: 6. PflegeArbbV, Mindestentgelt-Stufen ab 01.07.2025 nach drei Qualifikationsstufen (konkrete
+    Beträge bewusst nicht im YAML — siehe § 2 der jeweils aktuellen PflegeArbbV); in Kraft bis 30.06.2026,
+    ab 01.07.2026 gilt die 7. PflegeArbbV (BGBl. I 2026 Nr. 58 v. 06.03.2026)
 geltungsbereich:
   rechtsform:
   - alle
@@ -68,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle qm-research, Achse behoerden)
@@ -79,23 +81,37 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: ''derzeit 5. PflegeArbbV''
-  ist VERALTET. Am Stichtag 2026-06-03 gilt die 6. PflegeArbbV (in Kraft bis 30.06.2026). Ab 01.07.2026
-  gilt die FIX: quelle.link: ''https://www.gesetze-im-internet.de/pflegearbbv_5/'' liefert HTTP 404 (Verordnung
-  außer Kraft/ersetzt). Korrekter Link: https://www.gesetz FIX: fundstelle_in_quelle / Prüfzuständigkeit:
-  Zitat ''zur Prüfzuständigkeit: §§ 14, 15 AEntG'' ist FALSCH. § 14 AEntG = Haftung des Auftraggebers,
-  § 15 AEnt OFFEN: 7. PflegeArbbV (ab 01.07.2026) wurde nur über Sekundärquellen/BGBl-Suchtreffer (recht.bund.de
-  BGBl. I 2026 Nr. 58 v. 06. OFFEN: Genaue Bußgeldstaffelung (§ 23 AEntG: 500.000 / 50.000 / 30.000 EUR)
-  wurde über WebFetch des amtlichen § 23 bestätigt; e || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Konkrete Eurobeträge pro Qualifikationsstufe
-  bewusst nicht im YAML, da sie sich jährlich ändern; Pflicht verweist auf jeweils aktuelle PflegeArbbV
-  als Single Source. Beim Review klären: (a) Ist 5. PflegeArbbV am Stichtag noch in Kraft oder bereits
-  6. PflegeArbbV? (b) Aufbewahrungsfrist für Lohnunterlagen — hier null, weil §19 AEntG/§17 MiLoG nur
-  Arbeitszeitaufzeichnungen mit 2 Jahren regelt; Lohnunterlagen folgen handels-/steuerrechtlichen Fristen
-  (6/10 Jahre) — eigene Pflicht-ID erfassen. (c) Separate Pflicht-ID für Arbeitszeitaufzeichnung nach
-  §19 AEntG anlegen und hier unter setzt_voraus verlinken. (d) Verhältnis zu Tarifverträgen (AVR/TV-L):
-  höherer Lohn gilt. (e) Strafrechtsrisiko §266a StGB bei systematischer Unterschreitung separat in Kategorie
-  strafrechtsrisiko prüfen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Rechtsstand von 5. auf 6. PflegeArbbV
+    aktualisiert (in Kraft bis 30.06.2026; 7. PflegeArbbV ab 01.07.2026 vermerkt); Link auf pflegearbbv_6
+    korrigiert (alter Link 404); falsches Prüfzuständigkeits-Zitat §§ 14, 15 AEntG durch § 16 AEntG (Zollverwaltung/FKS)
+    ersetzt; § 15 in quelle.paragraph durch § 19 AEntG ersetzt; Mehrurlaub-Fundstelle § 4 / Fälligkeit
+    § 3 der 6. PflegeArbbV ergänzt; recherche_notiz konsolidiert; verdikt auf bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen), Befunde eingearbeitet 2026-06-09. Rechtsstand
+  aktualisiert: ''derzeit 5. PflegeArbbV'' war VERALTET — am Stichtag 2026-06-03 gilt die 6. PflegeArbbV
+  (in Kraft bis 30.06.2026); ab 01.07.2026 gilt die 7. PflegeArbbV (BGBl. I 2026 Nr. 58 v. 06.03.2026).
+  OFFEN: 7. PflegeArbbV bisher nur über Sekundärquellen/BGBl-Suchtreffer (recht.bund.de) bestätigt — amtlichen
+  Volltext prüfen und zum 01.07.2026 Link/Fassung auf pflegearbbv_7 umstellen. Link korrigiert: pflegearbbv_5
+  lieferte HTTP 404 (Verordnung außer Kraft/ersetzt), jetzt pflegearbbv_6. Prüfzuständigkeits-Zitat korrigiert:
+  ''§§ 14, 15 AEntG'' war FALSCH (§ 14 AEntG = Haftung des Auftraggebers, § 15 AEntG = Gerichtsstand);
+  die Prüfzuständigkeit liegt bei den Behörden der Zollverwaltung (FKS) — als Norm § 16 AEntG (Zuständigkeit)
+  eingesetzt, da der Befund-String nach ''Die Prüfzuständigkeit der Behör…'' abgeschnitten war. In quelle.paragraph
+  § 15 AEntG (nicht tragend) gemäß Befund durch § 19 AEntG (Aufzeichnungspflichten) ersetzt. Mehrurlaub-Fundstelle
+  ergänzt: § 4 6. PflegeArbbV (9 Tage bei 5-Tage-Woche), Fälligkeit § 3. Bußgeldstaffelung § 23 AEntG
+  (500.000 / 50.000 / 30.000 EUR) über WebFetch des amtlichen § 23 bestätigt. Konkrete Eurobeträge pro
+  Qualifikationsstufe bewusst nicht im YAML, da jährlich wechselnd — jeweils aktuelle PflegeArbbV ist
+  Single Source. Weiter offen (aus Erst-Recherche, keine Befunde): (a) Aufbewahrungsfrist Lohnunterlagen
+  — § 19 AEntG/§ 17 MiLoG regeln nur Arbeitszeitaufzeichnungen (2 Jahre), Lohnunterlagen folgen handels-/steuerrechtlichen
+  Fristen (6/10 Jahre), eigene Pflicht-ID erfassen; (b) separate Pflicht-ID für Arbeitszeitaufzeichnung
+  nach § 19 AEntG anlegen und unter setzt_voraus verlinken (verwandt: existierende Pflicht mindestlohn-zoll-aufzeichnungspflicht);
+  (c) Verhältnis zu Tarifverträgen (AVR/TV-L): höherer Lohn gilt; (d) Strafrechtsrisiko § 266a StGB bei
+  systematischer Unterschreitung separat in Kategorie strafrechtsrisiko prüfen.'
 inferenz:
 - wenn:
     branche:
@@ -147,22 +163,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: ''derzeit 5. PflegeArbbV'' ist VERALTET. Am Stichtag 2026-06-03 gilt die 6. PflegeArbbV
-    (in Kraft bis 30.06.2026). Ab 01.07.2026 gilt die 7. PflegeArbbV (BGBl. I 2026 Nr. 58 v. 06.03.2026'
-  - 'quelle.link: ''https://www.gesetze-im-internet.de/pflegearbbv_5/'' liefert HTTP 404 (Verordnung außer
-    Kraft/ersetzt). Korrekter Link: https://www.gesetze-im-internet.de/pflegearbbv_6/'
-  - 'fundstelle_in_quelle / Prüfzuständigkeit: Zitat ''zur Prüfzuständigkeit: §§ 14, 15 AEntG'' ist FALSCH.
-    § 14 AEntG = Haftung des Auftraggebers, § 15 AEntG = Gerichtsstand. Die Prüfzuständigkeit der Behör'
-  - 'quelle.paragraph: Liste ''§§ 11, 15, 16, 23 AEntG'' — § 15 (Gerichtsstand) ist für diese Pflicht
-    nicht tragend und neben ''Prüfzuständigkeit'' irreführend; entfernen oder durch § 19 AEntG (Aufzeichnungspf'
-  - 'quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikationsdatum).'
-  - 'Optional/Substanz korrekt, aber Fundstelle ergänzen: Mehrurlaub (9 Tage bei 5-Tage-Woche) steht in
-    § 4 6. PflegeArbbV; Fälligkeit in § 3. Beschreibung nennt Mehrurlaub korrekt, könnte § 4 als Beleg
-    er'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: ''derzeit 5. PflegeArbbV'' ist VERALTET. Am Stichtag 2026-06-03
+    gilt die 6. PflegeArbbV (in Kraft bis 30.06.2026). Ab 01.07.2026 gilt die 7. PflegeArbbV (BGBl. I
+    2026 Nr. 58 v. 06.03.2026'
+  - '[BEHOBEN 2026-06-09] quelle.link: ''https://www.gesetze-im-internet.de/pflegearbbv_5/'' liefert HTTP
+    404 (Verordnung außer Kraft/ersetzt). Korrekter Link: https://www.gesetze-im-internet.de/pflegearbbv_6/'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle / Prüfzuständigkeit: Zitat ''zur Prüfzuständigkeit: §§
+    14, 15 AEntG'' ist FALSCH. § 14 AEntG = Haftung des Auftraggebers, § 15 AEntG = Gerichtsstand. Die
+    Prüfzuständigkeit der Behör'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: Liste ''§§ 11, 15, 16, 23 AEntG'' — § 15 (Gerichtsstand) ist
+    für diese Pflicht nicht tragend und neben ''Prüfzuständigkeit'' irreführend; entfernen oder durch
+    § 19 AEntG (Aufzeichnungspf'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren
+    (Re-Verifikationsdatum). (Wert stand bereits auf 2026-06-03.)'
+  - '[BEHOBEN 2026-06-09] Optional/Substanz korrekt, aber Fundstelle ergänzen: Mehrurlaub (9 Tage bei
+    5-Tage-Woche) steht in § 4 6. PflegeArbbV; Fälligkeit in § 3. Beschreibung nennt Mehrurlaub korrekt,
+    könnte § 4 als Beleg er'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

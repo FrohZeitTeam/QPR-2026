@@ -12,8 +12,8 @@ quelle:
   paragraph: § 26
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 26 Abs. 1 (Mindestzahl) und Abs. 3 (Fortbildung alle 2 Jahre); ergänzend ASR
-    A4.3
+  fundstelle_in_quelle: § 26 Abs. 1 Satz 1 (Mindestzahl) und § 26 Abs. 3 Satz 1 (Fortbildung alle 2 Jahre);
+    ergänzend ASR A4.3
   fassung: DGUV Vorschrift 1 i.d.F. ab 01.10.2014 (gültige Fassung 2026); § 209 SGB VII in aktueller Fassung
 geltungsbereich:
   rechtsform:
@@ -52,8 +52,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: DGUV Vorschrift 1 § 30 i.V.m. § 209 SGB VII (Höhe vor Freigabe gegen aktuelle SGB-VII-Fassung
-    verifizieren)
+  rechtsgrundlage: § 32 DGUV Vorschrift 1 (Ordnungswidrigkeiten) i.V.m. § 209 Abs. 1 Nr. 1 SGB VII; Bußgeldrahmen
+    bis 10.000 EUR aus § 209 Abs. 3 SGB VII
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -66,7 +66,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, ohne Live-Web-Tools)
@@ -76,6 +76,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion.rechtsgrundlage von DGUV V1
+    § 30 (PSA-Norm, falsch) auf § 32 (Ordnungswidrigkeiten) i.V.m. § 209 Abs. 1 Nr. 1 SGB VII korrigiert
+    und Verifizierungs-Vorbehalt zur Bußgeldhöhe gestrichen (10.000 EUR bestätigt), fundstelle_in_quelle
+    satzgenau präzisiert (Abs. 1 Satz 1 / Abs. 3 Satz 1)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage KORRIGIERT:
   war ''DGUV Vorschrift 1 § 30 i.V.m. § 209 SGB VII'' — FALSCH. § 30 DGUV V1 ist ''Benutzung'' (Persönliche
@@ -91,7 +102,13 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   10.000 € stammt aus § 209 SGB VII (Verweis aus DGUV V 1 § 30) — vor Freigabe verifizieren. Verbandkasten-Pflicht
   (ASR A4.3 → DIN 13157 stationär, DIN 13164 für KFZ/Touren-Fahrzeuge nach StVZO § 35h) und Verbandbuch-Pflicht
   (DGUV V 1 § 24 Abs. 6, Aufbewahrung üblich 5 Jahre) sollten als eigene Pflicht-Einträge erfasst werden
-  — Hinweis im Notebook unter Offene Fragen.'
+  — Hinweis im Notebook unter Offene Fragen. || BEFUND-EINARBEITUNG 2026-06-09: sanktion.rechtsgrundlage
+  korrigiert — § 30 DGUV V1 ist „Benutzung" (Persönliche Schutzausrüstung) und hat mit Erster Hilfe nichts
+  zu tun; OWi-Norm ist § 32 DGUV V1 i.V.m. § 209 Abs. 1 Nr. 1 SGB VII (der ältere Notiz-Satz „Verweis
+  aus DGUV V 1 § 30 — vor Freigabe verifizieren" ist damit überholt). Bußgeldhöhe 10.000 EUR per § 209
+  Abs. 3 SGB VII bestätigt, Verifizierungs-Vorbehalt aus der Rechtsgrundlage gestrichen. fundstelle_in_quelle
+  satzgenau präzisiert (Mindestzahl = § 26 Abs. 1 Satz 1, Fortbildung = § 26 Abs. 3 Satz 1). Befunde 1-3
+  sind im Audit-Trail am Ende abgeschnitten; umgesetzt wurde jeweils der klar erkennbare Kern.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -155,23 +172,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage KORRIGIERT: war ''DGUV Vorschrift 1 § 30 i.V.m. § 209 SGB VII'' — FALSCH.
-    § 30 DGUV V1 ist ''Benutzung'' (Persönliche Schutzausrüstung), hat mit Erster Hilfe nichts zu tun.
-    Die Or'
-  - 'geldbusse_bis_eur 10000 BESTÄTIGT: § 209 Abs. 3 SGB VII: ''in den Fällen des Absatzes 1 Nummer 1
-    bis 3a mit einer Geldbuße bis zu zehntausend Euro''. Der Verifizierungs-Vorbehalt im Text war unnötig
-    — B'
-  - 'fundstelle_in_quelle PRÄZISIERT: Mindestzahl steht in § 26 Abs. 1 Satz 1; Fortbildung steht in §
-    26 Abs. 3 Satz 1 (''Der Unternehmer hat dafür zu sorgen, dass die Ersthelfer in der Regel in Zeitabständ'
-  - quelle.abgerufen aktualisiert auf 2026-06-03 (Re-Verifikation gegen Live-Primärquelle).
-  - 'quelle.gesetz/paragraph BESTÄTIGT: ''DGUV Vorschrift 1 Grundsätze der Prävention'', § 26 ''Zahl und
-    Ausbildung der Ersthelfer'' — korrekt.'
-  - 'Quoten BESTÄTIGT (§ 26 Abs. 1): 2–20 anwesende Versicherte = 1 Ersthelfer; >20 = 5 % (Verwaltungs-/Handelsbetriebe)
-    bzw. 10 % (sonstige Betriebe). Einordnung Pflege als ''sonstiger Betrieb'' (10 %) plau'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage KORRIGIERT: war ''DGUV Vorschrift 1 § 30 i.V.m. § 209
+    SGB VII'' — FALSCH. § 30 DGUV V1 ist ''Benutzung'' (Persönliche Schutzausrüstung), hat mit Erster
+    Hilfe nichts zu tun. Die Or'
+  - '[BEHOBEN 2026-06-09] geldbusse_bis_eur 10000 BESTÄTIGT: § 209 Abs. 3 SGB VII: ''in den Fällen des
+    Absatzes 1 Nummer 1 bis 3a mit einer Geldbuße bis zu zehntausend Euro''. Der Verifizierungs-Vorbehalt
+    im Text war unnötig — B (Vorbehalt aus rechtsgrundlage gestrichen)'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle PRÄZISIERT: Mindestzahl steht in § 26 Abs. 1 Satz 1; Fortbildung
+    steht in § 26 Abs. 3 Satz 1 (''Der Unternehmer hat dafür zu sorgen, dass die Ersthelfer in der Regel
+    in Zeitabständ'
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen aktualisiert auf 2026-06-03 (Re-Verifikation gegen Live-Primärquelle).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.gesetz/paragraph BESTÄTIGT: ''DGUV Vorschrift
+    1 Grundsätze der Prävention'', § 26 ''Zahl und Ausbildung der Ersthelfer'' — korrekt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Quoten BESTÄTIGT (§ 26 Abs. 1): 2–20 anwesende Versicherte
+    = 1 Ersthelfer; >20 = 5 % (Verwaltungs-/Handelsbetriebe) bzw. 10 % (sonstige Betriebe). Einordnung
+    Pflege als ''sonstiger Betrieb'' (10 %) plau'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

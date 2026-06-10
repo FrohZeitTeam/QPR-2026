@@ -9,12 +9,14 @@ tags:
 - apothekenaufsicht
 - behoerden
 quelle:
-  gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV) i.V.m. Betäubungsmittelgesetz (BtMG)
-  paragraph: BtMVV §§ 5, 13; BtMG § 15
+  gesetz: Verordnung über das Verschreiben, die Abgabe und den Nachweis des Verbleibs von Betäubungsmitteln
+    (Betäubungsmittel-Verschreibungsverordnung — BtMVV) i.V.m. Betäubungsmittelgesetz (BtMG)
+  paragraph: BtMVV §§ 13, 14; BtMG § 15
   link: https://www.gesetze-im-internet.de/btmvv_1998/
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: BtMVV § 13 (Verschreiben in Einrichtungen) — analog für ambulante Versorgung über
-    Patientenverordnung; BtMG § 15 (Sicherungspflicht gegen unbefugte Entnahme)
+  fundstelle_in_quelle: BtMVV § 13 (Nachweisführung) — analog für ambulante Versorgung über Patientenverordnung;
+    ergänzend BtMVV § 14 (Angaben zur Nachweisführung) und BtMVV § 1 Abs. 3 (Einrichtungskatalog); BtMG
+    § 15 (Sicherungspflicht gegen unbefugte Entnahme)
   fassung: BtMVV i.d.F. der Bekanntmachung vom 1998 (BJNR008000998), zuletzt geändert; abgerufen über
     gesetze-im-internet.de am 202
 geltungsbereich:
@@ -47,10 +49,12 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: 5
-  rechtsgrundlage: BtMG § 29 (Strafvorschriften bei unerlaubtem Umgang/Veruntreuung); BtMG § 32 / BtMVV
-    § 16 (Ordnungswidrigkeiten — Bußgeldrahmen ohne Live-Verifikation nicht belastbar)
+  rechtsgrundlage: BtMG § 29 Abs. 1 (Strafvorschriften — nur vorsätzliche unerlaubte Handlungen/Veruntreuung,
+    bis 5 Jahre; fahrlässig BtMG § 29 Abs. 4, bis 1 Jahr); § 17 Nr. 9 BtMVV i.V.m. § 32 Abs. 1 Nr. 6,
+    Abs. 2 BtMG (Ordnungswidrigkeit bei Verstößen gegen die Nachweisführung, Geldbuße bis 25.000 EUR —
+    reine Dokumentationsmängel sind OWi, keine Straftat)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -62,7 +66,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tools)
@@ -73,8 +77,28 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 5'' streichen —
-  § 5 BtMVV regelt Substitution/Verschreiben von Substitutionsmitteln und ist themenfremd; falsche Quellenangabe.
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: § 5 BtMVV aus quelle.paragraph gestrichen;
+    § 13 BtMVV korrekt als Nachweisführung gelabelt und § 14 BtMVV (Angaben) sowie § 1 Abs. 3 BtMVV ergänzt;
+    sanktion.rechtsgrundlage von BtMVV § 16 (Straftaten) auf § 17 Nr. 9 BtMVV i.V.m. § 32 Abs. 1 Nr. 6,
+    Abs. 2 BtMG korrigiert; geldbusse_bis_eur 25000 eingetragen; Vorsatz/Fahrlässigkeits-Klarstellung
+    zu § 29 BtMG ergänzt; amtlicher Volltitel der BtMVV in quelle.gesetz ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Alle sechs Befunde umgesetzt. Zwei Befunde waren am
+  Ende abgeschnitten: (a) ''ergänzend § 14 BtMVV ... und § 1 '' — als § 1 Abs. 3 BtMVV (Einrichtungskatalog)
+  umgesetzt, konsistent mit dem Schwester-Befund in btm-dokumentation-laufend; (b) ''reine Dokumentation''
+  — als ''reine Dokumentationsmängel sind OWi, keine Straftat'' umgesetzt. §§ gegen Live-Primärquelle
+  (gesetze-im-internet.de, §§ 13, 14, 16, 17 BtMVV, §§ 15, 29, 32 BtMG, Abruf 2026-06-09) verifiziert:
+  § 16 BtMVV = Straftaten, § 17 BtMVV = Ordnungswidrigkeiten i.S.d. § 32 Abs. 1 Nr. 6 BtMG, dort Nr. 9
+  = Verstöße gegen §§ 13/14 (Nachweisführung). OFFEN bleibt (kein Befund): Aufbewahrungsfrist aufbewahrung_jahre=null
+  (plausibel 3 Jahre nach § 13 Abs. 3 BtMVV) und exakte rechtliche Konstruktion der Doku-Pflicht im rein
+  ambulanten Setting. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 5'' streichen
+  — § 5 BtMVV regelt Substitution/Verschreiben von Substitutionsmitteln und ist themenfremd; falsche Quellenangabe.
   FIX: quelle.paragraph / fundstelle_in_quelle: § 13 BtMVV ist NICHT ''Verschreiben in Einrichtungen'',
   sondern ''Nachweisführung''. Label korrigieren; ergänzend FIX: sanktion.rechtsgrundlage: ''BtMVV § 16''
   als Ordnungswidrigkeit ist FALSCH. § 16 BtMVV = Straftaten (Verschreibungsdelikte → § 29 Abs. 1 S. 1
@@ -130,24 +154,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 5'' streichen — § 5 BtMVV regelt Substitution/Verschreiben von Substitutionsmitteln
-    und ist themenfremd; falsche Quellenangabe.'
-  - 'quelle.paragraph / fundstelle_in_quelle: § 13 BtMVV ist NICHT ''Verschreiben in Einrichtungen'',
-    sondern ''Nachweisführung''. Label korrigieren; ergänzend § 14 BtMVV (Angaben zur Nachweisführung)
-    und § 1 '
-  - 'sanktion.rechtsgrundlage: ''BtMVV § 16'' als Ordnungswidrigkeit ist FALSCH. § 16 BtMVV = Straftaten
-    (Verschreibungsdelikte → § 29 Abs. 1 S. 1 Nr. 14 BtMG). Die OWi-Norm ist § 17 BtMVV (hier Nr. 9 für
-    Ve'
-  - 'sanktion.geldbusse_bis_eur: von null auf 25000 setzen — § 32 Abs. 2 BtMG: Geldbuße bis 25.000 EUR
-    (jetzt live verifiziert).'
-  - 'sanktion: klarstellen, dass Freiheitsstrafe bis 5 J. (BtMG § 29 Abs. 1) nur vorsätzliche unerlaubte
-    Handlungen/Veruntreuung betrifft; fahrlässige Fälle § 29 Abs. 4 BtMG (bis 1 J.); reine Dokumentation'
-  - 'quelle.gesetz: amtlichen Volltitel der BtMVV ergänzen (''Verordnung über das Verschreiben, die Abgabe
-    und den Nachweis des Verbleibs von Betäubungsmitteln'').'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 5'' streichen — § 5 BtMVV regelt Substitution/Verschreiben
+    von Substitutionsmitteln und ist themenfremd; falsche Quellenangabe.'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph / fundstelle_in_quelle: § 13 BtMVV ist NICHT ''Verschreiben
+    in Einrichtungen'', sondern ''Nachweisführung''. Label korrigieren; ergänzend § 14 BtMVV (Angaben
+    zur Nachweisführung) und § 1 '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''BtMVV § 16'' als Ordnungswidrigkeit ist FALSCH.
+    § 16 BtMVV = Straftaten (Verschreibungsdelikte → § 29 Abs. 1 S. 1 Nr. 14 BtMG). Die OWi-Norm ist §
+    17 BtMVV (hier Nr. 9 für Ve'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: von null auf 25000 setzen — § 32 Abs. 2 BtMG: Geldbuße
+    bis 25.000 EUR (jetzt live verifiziert).'
+  - '[BEHOBEN 2026-06-09] sanktion: klarstellen, dass Freiheitsstrafe bis 5 J. (BtMG § 29 Abs. 1) nur
+    vorsätzliche unerlaubte Handlungen/Veruntreuung betrifft; fahrlässige Fälle § 29 Abs. 4 BtMG (bis
+    1 J.); reine Dokumentation'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: amtlichen Volltitel der BtMVV ergänzen (''Verordnung über das
+    Verschreiben, die Abgabe und den Nachweis des Verbleibs von Betäubungsmitteln'').'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

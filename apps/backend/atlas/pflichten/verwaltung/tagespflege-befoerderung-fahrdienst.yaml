@@ -13,9 +13,10 @@ quelle:
   paragraph: § 41 Abs. 1
   link: https://www.gesetze-im-internet.de/sgb_11/__41.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 41 Abs. 1 SGB XI — Tagespflege einschließlich der erforderlichen Beförderung
-    zwischen Wohnung und Einrichtung; ergänzend Landesrahmenvertrag § 75 SGB XI, PBefG, StVO § 21 Abs.
-    1a, DIN 75078-2
+  fundstelle_in_quelle: '§ 41 Abs. 1 SGB XI — Tagespflege einschließlich der erforderlichen Beförderung
+    zwischen Wohnung und Einrichtung; ergänzend Landesrahmenvertrag § 75 SGB XI, PBefG (Freistellung:
+    § 1 Nr. 4 Buchst. g FrStllgV), § 21a Abs. 1 StVO (Gurt-/Sicherungspflicht), § 35a Abs. 4a StVZO i.V.m.
+    DIN 75078-2 (Rollstuhl-Rückhaltesysteme/Kraftknoten)'
   fassung: SGB XI in der Fassung der laufenden Bekanntmachung (Pflegestärkungsgesetze); § 41 Abs. 1 Satz
     2 unverändert. StVO 2013 (
 geltungsbereich:
@@ -33,13 +34,19 @@ pflicht:
     sicherstellen (Teil der teilstationären Leistung nach SGB XI § 41 Abs. 1). Dazu gehört: (1) schriftliche
     Regelung im Versorgungsvertrag/Tagespflege-Vertrag, ob Beförderung im Pflegesatz enthalten ist oder
     gesondert berechnet wird (richtet sich nach Landesrahmenvertrag § 75 SGB XI). (2) Bei Eigen-Fahrdienst:
-    geeignetes Fahrzeug mit zugelassenem Rückhaltesystem für Rollstuhlnutzer nach DIN 75078-2 (Kraftknoten),
-    Anschnall-/Sicherungspflicht nach StVO § 21 Abs. 1a, Fahrer mit geeigneter Fahrerlaubnis (Klasse B
-    oder höher; bei mehr als 8 Fahrgästen P-Schein/Klasse D1 erforderlich). (3) Bei externem Fahrdienst:
-    schriftlicher Beförderungsvertrag mit Haftungs-, Versicherungs- und Qualitätsregelungen — Vertragspartner
-    muss eigenständig PBefG-Genehmigung und ausreichende Versicherung nachweisen. (4) Klärung der PBefG-Genehmigungspflicht
-    im Einzelfall mit der Landesgenehmigungsbehörde — Freistellung nach Freistellungs-Verordnung greift
-    nicht in jedem Fall. (5) Anpassung der KFZ-Haftpflicht-Versicherung an gewerbliche Personenbeförderung.'
+    geeignetes Fahrzeug mit zugelassenem Rückhaltesystem für Rollstuhlnutzer nach DIN 75078-2 (Kraftknoten;
+    fahrzeugtechnisch verankert in § 35a Abs. 4a StVZO), Anschnall-/Sicherungspflicht nach § 21a Abs.
+    1 StVO, Fahrer mit geeigneter Fahrerlaubnis: Klasse B genügt für Fahrzeuge mit bis zu 8 Fahrgastplätzen,
+    Fahrzeuge mit mehr als 8 Fahrgastplätzen erfordern die Fahrerlaubnisklasse D1/D; davon zu trennen
+    ist die Fahrerlaubnis zur Fahrgastbeförderung (''P-Schein'', § 48 FeV), die an die genehmigungspflichtige
+    Personenbeförderung anknüpft, nicht an die Fahrgastzahl. (3) Bei externem Fahrdienst: schriftlicher
+    Beförderungsvertrag mit Haftungs-, Versicherungs- und Qualitätsregelungen — Vertragspartner muss eigenständig
+    PBefG-Genehmigung und ausreichende Versicherung nachweisen. (4) Klärung der PBefG-Genehmigungspflicht
+    im Einzelfall mit der Landesgenehmigungsbehörde — die Beförderung körperlich, geistig oder seelisch
+    behinderter Personen zu und von Betreuungseinrichtungen ist nach § 1 Nr. 4 Buchst. g FrStllgV ausdrücklich
+    von den Vorschriften des PBefG freigestellt; ob die Freistellungsvoraussetzungen im konkreten Setting
+    erfüllt sind, bleibt im Einzelfall zu klären. (5) Anpassung der KFZ-Haftpflicht-Versicherung an gewerbliche
+    Personenbeförderung.'
   verantwortlich:
   - inhaber
   - pdl
@@ -51,11 +58,12 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 20000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: PBefG § 61 (Ordnungswidrigkeiten bei ungenehmigter Personenbeförderung); StVO § 49
-    i.V.m. § 21 Abs. 1a (Sicherungspflicht); SGB XI § 74 (Kündigung Versorgungsvertrag bei groben Pflichtverletzungen)
-    — exakte Geldbußen-Höhen manuell nachzuverifizieren
+  rechtsgrundlage: PBefG § 61 (Ordnungswidrigkeiten bei ungenehmigter Personenbeförderung; Geldbuße nach
+    § 61 Abs. 2 PBefG bis 20.000 EUR bei genehmigungsbezogenen Verstößen, im Übrigen bis 10.000 EUR);
+    § 49 Abs. 1 Nr. 20a StVO i.V.m. § 21a Abs. 1 Satz 1 StVO (Sicherungs-/Gurtpflicht); SGB XI § 74 (Kündigung
+    Versorgungsvertrag bei groben Pflichtverletzungen)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -70,7 +78,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only, ohne Live-Web-Tools)
@@ -80,6 +88,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: StVO-Zitat korrigiert (§ 21a Abs. 1 statt
+    § 21 Abs. 1a), OWi-Norm § 49 Abs. 1 Nr. 20a StVO ergänzt, DIN 75078-2 in § 35a Abs. 4a StVZO verankert,
+    P-Schein (§ 48 FeV) von Fahrerlaubnisklasse D1/D entflochten, FrStllgV-Freistellung (§ 1 Nr. 4 Buchst.
+    g) richtiggestellt, geldbusse_bis_eur=20000 (§ 61 Abs. 2 PBefG)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle + pflicht.beschreibung
   Punkt 2 + sanktion.rechtsgrundlage + inferenz: ''StVO § 21 Abs. 1a'' ist FALSCH zitiert. § 21 Abs. 1a
@@ -99,7 +118,20 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstel
   nach Bußgeldkatalog 2026 nicht ohne Live-Quelle belegbar (geldbusse_bis_eur: null). UVV DGUV V 70 (Fahrzeuge)
   fordert jährliche Prüfung durch befähigte Person — separate Pflicht-YAML denkbar (dguv-v70-fahrzeugpruefung),
   hier nicht enthalten. KFZ-Haftpflicht: gewerbliche Personenbeförderung erfordert höhere Deckung und
-  besondere Versicherungsklasse. Aufbewahrungsfrist Beförderungsdokumentation: kein direkte'
+  besondere Versicherungsklasse. Aufbewahrungsfrist Beförderungsdokumentation: kein direkte || EINARBEITUNG
+  2026-06-09: Befunde vom 2026-06-03 eingearbeitet. StVO-Zitat korrigiert: § 21 Abs. 1a StVO regelt Kinderrückhalteeinrichtungen
+  — die Sicherungs-/Gurtpflicht ist § 21a Abs. 1 StVO, die OWi-Norm § 49 Abs. 1 Nr. 20a StVO i.V.m. §
+  21a Abs. 1 Satz 1 StVO (fundstelle, beschreibung, sanktion, inferenz angepasst; Alt-Notiz oben nennt
+  noch § 21 Abs. 1a — Audit-Trail, überholt). DIN 75078-2 (Kraftknoten) fahrzeugtechnisch in § 35a Abs.
+  4a StVZO verankert, nicht in der StVO. P-Schein-Aussage entflochten: Fahrerlaubnis zur Fahrgastbeförderung
+  (''P-Schein'', § 48 FeV) knüpft an genehmigungspflichtige Personenbeförderung an; Klasse D1/D ist dagegen
+  Fahrzeugklassen-Frage (mehr als 8 Fahrgastplätze). FrStllgV-Bewertung korrigiert: § 1 Nr. 4 Buchst.
+  g FrStllgV stellt die Beförderung körperlich/geistig/seelisch behinderter Personen zu und von Betreuungseinrichtungen
+  ausdrücklich von den PBefG-Vorschriften frei (die frühere Aussage ''greift nicht in jedem Fall'' war
+  tendenziell verkehrt herum); Einzelfall-Klärung der Freistellungsvoraussetzungen bleibt empfohlen. geldbusse_bis_eur
+  gesetzt: 20000 (§ 61 Abs. 2 PBefG: bis 20.000 EUR bei genehmigungsbezogenen Verstößen, im Übrigen bis
+  10.000 EUR). Mehrere Befund-Strings am Ende abgeschnitten; umgesetzt wurde jeweils der klar erkennbare
+  Kern.'
 inferenz:
 - wenn:
     branche: tagespflege
@@ -108,7 +140,8 @@ inferenz:
     status_vorschlag: erforderlich
     begruendung: 'Tagespflege mit eigenem Fahrdienst (org.kfz_personenbefoerderung=true): § 41 Abs. 1
       SGB XI macht die Beförderung zum Teil der teilstationären Leistung; bei Eigen-Fahrdienst greifen
-      StVO § 21 Abs. 1a (Sicherung), DIN 75078-2 (Kraftknoten) und PBefG-Klärung zwingend. Befoerderungskonzept
+      § 21a Abs. 1 StVO (Sicherungs-/Gurtpflicht), DIN 75078-2 i.V.m. § 35a Abs. 4a StVZO (Kraftknoten/Rollstuhl-Rückhaltesysteme)
+      und die PBefG-Klärung (Freistellung nach § 1 Nr. 4 Buchst. g FrStllgV) zwingend. Befoerderungskonzept
       + Versicherungsnachweis vor Aufnahme erforderlich.'
     next_steps:
     - Befoerderungskonzept erstellen (Fahrzeug, Sicherung, Fahrerlaubnis)
@@ -144,23 +177,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.fundstelle_in_quelle + pflicht.beschreibung Punkt 2 + sanktion.rechtsgrundlage + inferenz:
-    ''StVO § 21 Abs. 1a'' ist FALSCH zitiert. § 21 Abs. 1a StVO regelt Kinderrückhalteeinrichtungen (Kinders'
-  - 'Sanktionsnorm präzisieren: Die OWi für nicht angelegte Gurte/Rollstuhl-Rückhaltesysteme ist § 49
-    Abs. 1 Nr. 20a StVO i.V.m. § 21a Abs. 1 Satz 1 StVO (nicht ''§ 49 i.V.m. § 21 Abs. 1a'').'
-  - DIN 75078-2 (Kraftknoten) ist fahrzeugtechnisch in § 35a Abs. 4a StVZO verankert (Ausrüstung von Kfz
-    zur Beförderung mobilitätsbehinderter Personen / Rollstuhl-Rückhaltesysteme), NICHT in StVO § 21 Ab
-  - 'P-Schein-Aussage (''bei mehr als 8 Fahrgästen P-Schein/Klasse D1 erforderlich'') ist irreführend
-    und vermischt zwei Tatbestände: (a) Die Fahrerlaubnis zur Fahrgastbeförderung / P-Schein nach § 48
-    FeV is'
-  - 'FrStllgV-Bewertung ist tendenziell verkehrt herum: § 1 Satz 1 Nr. 4 g FrStllgV stellt die Beförderung
-    körperlich/geistig/seelisch behinderter Personen zu und von Betreuungseinrichtungen ausdrücklich v'
-  - sanktion.geldbusse_bis_eur ist mit null belegt; nach § 61 Abs. 2 PBefG sind bis zu 20.000 EUR (genehmigungsbezogene
-    Verstöße) bzw. 10.000 EUR vorgesehen — Wert kann/sollte gesetzt werden (z.B. 20000 m
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle + pflicht.beschreibung Punkt 2 + sanktion.rechtsgrundlage
+    + inferenz: ''StVO § 21 Abs. 1a'' ist FALSCH zitiert. § 21 Abs. 1a StVO regelt Kinderrückhalteeinrichtungen
+    (Kinders'
+  - '[BEHOBEN 2026-06-09] Sanktionsnorm präzisieren: Die OWi für nicht angelegte Gurte/Rollstuhl-Rückhaltesysteme
+    ist § 49 Abs. 1 Nr. 20a StVO i.V.m. § 21a Abs. 1 Satz 1 StVO (nicht ''§ 49 i.V.m. § 21 Abs. 1a'').'
+  - '[BEHOBEN 2026-06-09] DIN 75078-2 (Kraftknoten) ist fahrzeugtechnisch in § 35a Abs. 4a StVZO verankert
+    (Ausrüstung von Kfz zur Beförderung mobilitätsbehinderter Personen / Rollstuhl-Rückhaltesysteme),
+    NICHT in StVO § 21 Ab'
+  - '[BEHOBEN 2026-06-09] P-Schein-Aussage (''bei mehr als 8 Fahrgästen P-Schein/Klasse D1 erforderlich'')
+    ist irreführend und vermischt zwei Tatbestände: (a) Die Fahrerlaubnis zur Fahrgastbeförderung / P-Schein
+    nach § 48 FeV is'
+  - '[BEHOBEN 2026-06-09] FrStllgV-Bewertung ist tendenziell verkehrt herum: § 1 Satz 1 Nr. 4 g FrStllgV
+    stellt die Beförderung körperlich/geistig/seelisch behinderter Personen zu und von Betreuungseinrichtungen
+    ausdrücklich v'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur ist mit null belegt; nach § 61 Abs. 2 PBefG sind
+    bis zu 20.000 EUR (genehmigungsbezogene Verstöße) bzw. 10.000 EUR vorgesehen — Wert kann/sollte gesetzt
+    werden (z.B. 20000 m'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -1,5 +1,5 @@
 id: rolle-pflegefachkraft-vorbehaltene-taetigkeiten-§4-pflbg
-titel: Vorbehaltene Tätigkeiten — Pflegeprozess nur durch Pflegefachpersonen
+titel: Vorbehaltene Aufgaben, Pflegeprozessverantwortung (§ 4 PflBG) — Pflegeprozess nur durch Pflegefachpersonen
 kategorie: personalqualifikation
 tags:
 - pflbg
@@ -10,13 +10,16 @@ tags:
 - vorbehaltene-taetigkeiten
 quelle:
   gesetz: Pflegeberufegesetz (PflBG)
-  paragraph: § 4
+  paragraph: § 4 Abs. 2 Nr. 1–3, Abs. 3
   link: https://www.gesetze-im-internet.de/pflbg/__4.html
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 4 PflBG „Vorbehaltene Tätigkeiten" — Aufzählung Erhebung Pflegebedarf, Organisation/Gestaltung/Steuerung
-    des Pflegeprozesses, Analyse und Evaluation
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: § 4 PflBG, amtliche Überschrift „Vorbehaltene Aufgaben, Pflegeprozessverantwortung"
+    — vorbehaltene Aufgaben in Abs. 2 Nr. 1–3 (1. Erhebung/Feststellung des Pflegebedarfs und Planung;
+    2. Organisation/Gestaltung/Steuerung des Pflegeprozesses; 3. Analyse und Evaluation); Abs. 3 = Arbeitgeberpflicht
+    (keine Übertragung vorbehaltener Aufgaben an Personen ohne Erlaubnis, keine Duldung)
   fassung: Aktuelle Fassung Stand 2026 (geändert durch das sog. BEEP-/Pflegekompetenzgesetz, "Gesetz zur
-    Befugniserweiterung und En
+    Befugniserweiterung und Entbürokratisierung in der Pflege", in Kraft 01.01.2026; neue Abs.-Gliederung
+    inkl. Arbeitgeberpflicht in Abs. 3; live geprüft gesetze-im-internet.de 2026-06-09)
 geltungsbereich:
   rechtsform:
   - alle
@@ -37,7 +40,9 @@ pflicht:
     Defizitbescheid (z. B. aus dem Ausland) dürfen diese Tätigkeiten nicht eigenverantwortlich, sondern
     nur unter Anleitung und Verantwortung einer Pflegefachperson ausführen. Der Pflegedienst muss organisatorisch
     sicherstellen, dass bei jedem Klienten Pflegeprozess, SIS und Evaluation namentlich einer Pflegefachperson
-    zugeordnet sind.
+    zugeordnet sind. Diese Arbeitgeberpflicht ist seit 01.01.2026 ausdrücklich in § 4 Abs. 3 PflBG geregelt
+    (der Arbeitgeber darf vorbehaltene Aufgaben nicht Personen ohne entsprechende Erlaubnis übertragen
+    und deren Durchführung durch solche Personen nicht dulden).
   verantwortlich:
   - inhaber
   - pdl
@@ -48,9 +53,11 @@ pflicht:
     format: digital-signiert
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: false
-  geldbusse_bis_eur: null
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: § 57 PflBG (Bußgeldvorschriften) — sanktioniert u. a. Verstöße gegen § 4 Abs. 1 und
+    Abs. 3 PflBG; Geldbuße bis 10.000 EUR (Betrag live verifiziert gesetze-im-internet.de 2026-06-09)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -64,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche memory-only, ohne Live-Web-Tools)
@@ -75,25 +82,41 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: TITEL/FUNDSTELLE: Amtliche Überschrift
-  von § 4 PflBG lautet ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung'' (seit BEEP-/Pflegekompetenzgesetz,
-  in  FIX: PARAGRAPH/PRÄZISION: quelle.paragraph nur ''§ 4'' ist zu grob. Korrekt: vorbehaltene Aufgaben
-  stehen in § 4 Abs. 2 Nr. 1–3 (1. Erhebung/Feststellung Pfl FIX: ARBEITGEBERPFLICHT: Die YAML-Kernaussage
-  ''Pflegedienst muss organisatorisch sicherstellen … Zuordnung zu Pflegefachperson'' ist jetzt WORTLAUTLICH
-  gede OFFEN: Inkrafttreten-Datum uneinheitlich in Sekundärquellen: buzer datiert die § 57-Fassung auf
-  16.12.2023 (PflStudStG), andere OFFEN: Genauer Verweistext in § 4 Abs. 2 auf § 5 Abs. 3 Nr. 1 Buchst.
-  a/b/d aus Sekundärquelle übernommen; Buchstaben-Zuordnung || Recherche ohne Live-Web-Tools — Quellen-Links,
-  §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife review. Die Zuordnung „SIS und Erstbesuch
-  = vorbehaltene Tätigkeit" ist herrschende Auslegung (MD-QPR, MuG ambulant nach § 113 SGB XI, Strukturmodell),
-  aber nicht wortlautlich in § 4 PflBG. Sanktionsfeld bewusst leer: § 4 PflBG hat keine eigene Sanktionsnorm
-  — § 58 PflBG sanktioniert Berufsbezeichnungsmissbrauch, nicht die Übertragung vorbehaltener Tätigkeiten.
-  Faktische Folgen ergeben sich aus Versorgungsvertragsrecht (SGB XI § 71/§ 74, Eignungs­anforderung an
-  PDL und Personalstruktur) und zivilrechtlicher Haftung der Geschäftsführung. Geldbuße bis €-Betrag bewusst
-  null — keine Stufe-1-Quelle. Aufbewahrungsfrist null, da keine quellen- belegte feste Frist; in der
-  Praxis 5 Jahre über Pflegedokumentations- Pflichten abgedeckt, das ist aber eine andere Pflicht. md_qpr_aspekt
-  betrifft ohne konkrete QB-Codes (pattern `qb[1-9]…` würde Pseudo- Belege erzeugen); nur `pruefteil`
-  1a (personenbezogene Versorgung) und 2 (Einrichtungsstruktur) gesetzt, weil dort Personalqualifikation
-  geprüft wird. Vor Atlas-Reife: konkrete QB-Codes aus MD-QPR-Katalog nachtragen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Titel/Fundstelle auf amtliche Überschrift
+    (BEEP-Fassung, in Kraft 01.01.2026) umgestellt, quelle.paragraph auf § 4 Abs. 2 Nr. 1–3 und Abs. 3
+    präzisiert, Arbeitgeberpflicht (§ 4 Abs. 3) in beschreibung ergänzt, Sanktion korrigiert (OWi nach
+    § 57 PflBG, Geldbuße bis 10.000 EUR, live verifiziert), §-57/§-58-Verwechslung in recherche_notiz
+    bereinigt, fassung vervollständigt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09 (Validierung 2026-06-03, vormals mit-auflagen; Kernpunkte
+  am 2026-06-09 live gegen gesetze-im-internet.de verifiziert): (1) Titel/Fundstelle auf amtliche Überschrift
+  ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung'' umgestellt (BEEP-/Pflegekompetenzgesetz, in Kraft
+  01.01.2026). (2) quelle.paragraph präzisiert auf § 4 Abs. 2 Nr. 1–3 (vorbehaltene Aufgaben) und Abs.
+  3 (Arbeitgeberpflicht). (3) Arbeitgeberpflicht (organisatorische Sicherstellung/Zuordnung zu Pflegefachperson)
+  ist wortlautlich durch § 4 Abs. 3 PflBG gedeckt — in beschreibung ergänzt. (4) SANKTION KORRIGIERT:
+  die frühere Notiz-Aussage ''§ 4 PflBG hat keine eigene Sanktionsnorm'' war unrichtig und verwechselte
+  § 57 mit § 58 — Bußgeldnorm ist § 57 PflBG (Bußgeldvorschriften), sanktioniert Verstöße gegen § 4 Abs.
+  1 und Abs. 3 mit Geldbuße bis 10.000 EUR (Betrag nicht im abgeschnittenen Befund, am 2026-06-09 direkt
+  aus § 57 PflBG live verifiziert); § 58 PflBG betrifft Berufsbezeichnung/Erlaubnis, nicht die Bußgeldfolge.
+  (5) quelle.fassung von der abgeschnittenen Vor-2026-Formulierung auf die BEEP-Fassung (Abs.-Gliederung
+  inkl. Abs. 3) vervollständigt. OFFEN (kein Befund, dokumentierte Grenze): historische Datierung der
+  §-57-Fassung in Sekundärquellen uneinheitlich (buzer: 16.12.2023, PflStudStG); genauer Verweistext in
+  § 4 Abs. 2 auf § 5 Abs. 3 Nr. 1 Buchst. a/b/d aus Sekundärquelle übernommen, Buchstaben-Zuordnung nicht
+  abschließend abgeglichen. Die Zuordnung „SIS und Erstbesuch = vorbehaltene Aufgabe" ist herrschende
+  Auslegung (MD-QPR, MuG ambulant nach § 113 SGB XI, Strukturmodell), aber nicht wortlautlich in § 4 PflBG.
+  Faktische Folgen neben § 57 PflBG: Versorgungsvertragsrecht (SGB XI § 71/§ 74, Eignungsanforderung an
+  PDL und Personalstruktur) und zivilrechtliche Haftung der Geschäftsführung. Aufbewahrungsfrist null,
+  da keine quellenbelegte feste Frist; in der Praxis 5 Jahre über Pflegedokumentations-Pflichten abgedeckt,
+  das ist aber eine andere Pflicht. md_qpr_aspekt betrifft ohne konkrete QB-Codes (pattern `qb[1-9]…`
+  würde Pseudo-Belege erzeugen); nur `pruefteil` 1a (personenbezogene Versorgung) und 2 (Einrichtungsstruktur)
+  gesetzt, weil dort Personalqualifikation geprüft wird. Vor Atlas-Reife freigegeben: konkrete QB-Codes
+  aus MD-QPR-Katalog nachtragen.'
 inferenz:
 - wenn:
     branche:
@@ -139,23 +162,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'TITEL/FUNDSTELLE: Amtliche Überschrift von § 4 PflBG lautet ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung''
-    (seit BEEP-/Pflegekompetenzgesetz, in Kraft 1.1.2026), NICHT nur ''Vorbehaltene Tätigkeit'
-  - 'PARAGRAPH/PRÄZISION: quelle.paragraph nur ''§ 4'' ist zu grob. Korrekt: vorbehaltene Aufgaben stehen
-    in § 4 Abs. 2 Nr. 1–3 (1. Erhebung/Feststellung Pflegebedarf + Planung; 2. Organisation/Gestaltung/St'
-  - 'ARBEITGEBERPFLICHT: Die YAML-Kernaussage ''Pflegedienst muss organisatorisch sicherstellen … Zuordnung
-    zu Pflegefachperson'' ist jetzt WORTLAUTLICH gedeckt durch § 4 Abs. 3 PflBG (Arbeitgeber darf nicht'
-  - 'SANKTION FALSCH (gravierend): sanktion.ordnungswidrigkeit=false und recherche_notiz (''§ 4 PflBG
-    hat keine eigene Sanktionsnorm'') sind UNRICHTIG. § 57 PflBG (Bußgeldvorschriften) sanktioniert Verstoß
-    g'
-  - 'SANKTIONS-NOTIZ VERWECHSELT §§: recherche_notiz verwechselt § 57 (Bußgeld) mit § 58. § 58 PflBG regelt
-    Berufsbezeichnung/Erlaubnis, NICHT die Bußgeldfolge. Bußgeldnorm ist § 57 PflBG. Notiz entspreche'
-  - 'FASSUNG/AKTUALITÄT: YAML wurde 2026-05-31 ohne Live-Quelle erfasst und spiegelt die VOR-2026-Auslegung
-    wider. Die durch BEEP-/Pflegekompetenzgesetz neu strukturierte Fassung (Abs.-Gliederung + Abs. 3 '
+  - '[BEHOBEN 2026-06-09] TITEL/FUNDSTELLE: Amtliche Überschrift von § 4 PflBG lautet ''Vorbehaltene Aufgaben,
+    Pflegeprozessverantwortung'' (seit BEEP-/Pflegekompetenzgesetz, in Kraft 1.1.2026), NICHT nur ''Vorbehaltene
+    Tätigkeit'
+  - '[BEHOBEN 2026-06-09] PARAGRAPH/PRÄZISION: quelle.paragraph nur ''§ 4'' ist zu grob. Korrekt: vorbehaltene
+    Aufgaben stehen in § 4 Abs. 2 Nr. 1–3 (1. Erhebung/Feststellung Pflegebedarf + Planung; 2. Organisation/Gestaltung/St'
+  - '[BEHOBEN 2026-06-09] ARBEITGEBERPFLICHT: Die YAML-Kernaussage ''Pflegedienst muss organisatorisch
+    sicherstellen … Zuordnung zu Pflegefachperson'' ist jetzt WORTLAUTLICH gedeckt durch § 4 Abs. 3 PflBG
+    (Arbeitgeber darf nicht'
+  - '[BEHOBEN 2026-06-09] SANKTION FALSCH (gravierend): sanktion.ordnungswidrigkeit=false und recherche_notiz
+    (''§ 4 PflBG hat keine eigene Sanktionsnorm'') sind UNRICHTIG. § 57 PflBG (Bußgeldvorschriften) sanktioniert
+    Verstoß g'
+  - '[BEHOBEN 2026-06-09] SANKTIONS-NOTIZ VERWECHSELT §§: recherche_notiz verwechselt § 57 (Bußgeld) mit
+    § 58. § 58 PflBG regelt Berufsbezeichnung/Erlaubnis, NICHT die Bußgeldfolge. Bußgeldnorm ist § 57
+    PflBG. Notiz entspreche'
+  - '[BEHOBEN 2026-06-09] FASSUNG/AKTUALITÄT: YAML wurde 2026-05-31 ohne Live-Quelle erfasst und spiegelt
+    die VOR-2026-Auslegung wider. Die durch BEEP-/Pflegekompetenzgesetz neu strukturierte Fassung (Abs.-Gliederung
+    + Abs. 3 '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

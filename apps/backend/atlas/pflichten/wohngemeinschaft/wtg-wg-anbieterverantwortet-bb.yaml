@@ -51,7 +51,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -69,6 +69,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Brandenburg
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Das BbgPBWoG erfasst nur gemeinschaftliche,
   "unterstützende Wohnformen" mit räumlicher Nähe und Strukturverantwortung des Anbieters, bei denen Wohnen
   und Pflege/Betreuung vertraglich oder faktisch verknüpft sind (§ 1 Zweck, § 2 Begriffsbestimmungen,
@@ -76,3 +80,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Das BbgPBWoG erf
   als ''Einrichtung'' vs. ''gleichgestellte Wohnform'' vs. ''Wohnform mit eingeschränkter Selbstverantwort
   | OFFEN: Genauer Wortlaut und Frist der Anzeigepflicht (§ 7) und exakte Prüfintervalle (§ 19) wurden
   aus Sekundärquelle/WebFetch übernommen — direkte Verifikat'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

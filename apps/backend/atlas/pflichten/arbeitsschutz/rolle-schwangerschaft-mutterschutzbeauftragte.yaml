@@ -13,7 +13,8 @@ quelle:
   paragraph: § 10
   link: https://www.gesetze-im-internet.de/muschg_2018/__10.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 10 Abs. 1 und Abs. 2 — Beurteilung der Arbeitsbedingungen
+  fundstelle_in_quelle: '§ 10 Abs. 1 und Abs. 2 — amtliche Überschrift: ''Beurteilung der Arbeitsbedingungen;
+    Schutzmaßnahmen'''
   fassung: MuSchG i.d.F. der Bekanntmachung, geltende Fassung gesetze-im-internet.de (muschg_2018), Stand
     2026-06-03
 geltungsbereich:
@@ -39,7 +40,7 @@ pflicht:
   verantwortlich:
   - inhaber
   - pdl
-  frequenz: anlassbezogen
+  frequenz: einmalig
   erste_faelligkeit: vor Aufnahme der jeweiligen Tätigkeit im Betrieb — anlassunabhängig, also unabhängig
     davon ob aktuell eine schwangere Mitarbeiterin beschäftigt ist; zusätzlich bei jeder Änderung der
     Arbeitsbedingungen erneut
@@ -49,10 +50,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MuSchG § 32 (Bußgeldvorschriften, Verweis auf § 10) — konkrete Bußgeld-Obergrenze menschlich
-    zu verifizieren
+  rechtsgrundlage: § 32 Abs. 1 Nr. 6 i.V.m. § 10 Abs. 1 Satz 1 MuSchG — Geldbuße bis 5.000 EUR nach §
+    32 Abs. 2 MuSchG
 abhaengigkeiten:
   setzt_voraus: []
 md_qpr_aspekt:
@@ -61,7 +62,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools
@@ -71,6 +72,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Bußgeld 5.000 EUR gesetzt, Sanktions-Rechtsgrundlage
+    auf § 32 Abs. 1 Nr. 6 i.V.m. § 10 Abs. 1 Satz 1 MuSchG präzisiert, fundstelle_in_quelle um amtliche
+    Überschrift ''; Schutzmaßnahmen'' ergänzt, frequenz auf einmalig korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Bußgeld-Obergrenze KORRIGIERT: sanktion.geldbusse_bis_eur
   = 5000 (nicht 30000 und nicht null). § 32 Abs. 2 MuSchG (verbatim): ''Die Ordnungswidrigkeit  FIX: sanktion.rechtsgrundlage
@@ -86,7 +97,11 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Bußgeld-Obergr
   Bestellungspflicht für eine "Mutterschutzbeauftragte" existiert nach jetzigem Stand NICHT (im Gegensatz
   zu Hygiene-/Brandschutz-/Datenschutzbeauftragten). ID-Slug stammt aus dem Atlas-Inventar und wurde übernommen,
   der Pflicht-Inhalt ist die Gefährdungsbeurteilung selbst. Verzahnung mit § 5 ArbSchG (allgemeine GB)
-  beachten.'
+  beachten. || BEFUND-EINARBEITUNG 2026-06-09: Bußgeld-Frage geklärt — 5.000 EUR nach § 32 Abs. 2 MuSchG
+  (nicht 30.000, nicht null); frequenz auf ''einmalig'' korrigiert (GB einmalig vorab und anlassunabhängig,
+  bei Änderung der Arbeitsbedingungen erneut — siehe erste_faelligkeit); der Befund zu fundstelle_in_quelle
+  war am Stringende abgeschnitten (''Zudem präzisieren: Ab…'') — nur die klar dokumentierte Überschrift-Korrektur
+  ''; Schutzmaßnahmen'' wurde umgesetzt.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
@@ -140,24 +155,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Bußgeld-Obergrenze KORRIGIERT: sanktion.geldbusse_bis_eur = 5000 (nicht 30000 und nicht null). §
-    32 Abs. 2 MuSchG (verbatim): ''Die Ordnungswidrigkeit kann in den Fällen des Absatzes 1 Nummer 1 bis
-    5, '
-  - 'sanktion.rechtsgrundlage PRÄZISIERT: korrekt ist ''§ 32 Abs. 1 Nr. 6 i.V.m. § 10 Abs. 1 Satz 1 MuSchG''
-    (Gefährdungsbeurteilung), nicht der pauschale ''Verweis auf § 10''. § 32 ist als Bußgeldvorschrift/O'
-  - 'quelle.fundstelle_in_quelle KORRIGIERT: amtliche Überschrift von § 10 lautet ''§ 10 Beurteilung der
-    Arbeitsbedingungen; Schutzmaßnahmen'' (der Halbsatz ''; Schutzmaßnahmen'' fehlte). Zudem präzisieren:
-    Ab'
-  - 'pflicht.frequenz KORRIGIERT: ''anlassbezogen'' ist falsch und widerspricht der eigenen beschreibung/erste_faelligkeit
-    (die korrekt ''anlassunabhängig'' sagen). § 10 Abs. 1 verlangt die GB einmalig vorab f'
-  - quelle.abgerufen aktualisieren auf 2026-05-31 -> 2026-06-03 (Re-Verifikation gegen Live-Primärquelle
-    gesetze-im-internet.de durchgeführt).
-  - 'titel/ID-Hinweis BESTÄTIGT: Es existiert KEINE gesetzliche Bestellungspflicht für eine ''Mutterschutzbeauftragte''
-    (anders als Hygiene-/Brandschutz-/Datenschutzbeauftragte). Der ID-Slug ''rolle-schwanger'
+  - '[BEHOBEN 2026-06-09] Bußgeld-Obergrenze KORRIGIERT: sanktion.geldbusse_bis_eur = 5000 (nicht 30000
+    und nicht null). § 32 Abs. 2 MuSchG (verbatim): ''Die Ordnungswidrigkeit kann in den Fällen des Absatzes
+    1 Nummer 1 bis 5, '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage PRÄZISIERT: korrekt ist ''§ 32 Abs. 1 Nr. 6 i.V.m.
+    § 10 Abs. 1 Satz 1 MuSchG'' (Gefährdungsbeurteilung), nicht der pauschale ''Verweis auf § 10''. §
+    32 ist als Bußgeldvorschrift/O'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle KORRIGIERT: amtliche Überschrift von § 10 lautet
+    ''§ 10 Beurteilung der Arbeitsbedingungen; Schutzmaßnahmen'' (der Halbsatz ''; Schutzmaßnahmen'' fehlte).
+    Zudem präzisieren: Ab'
+  - '[BEHOBEN 2026-06-09] pflicht.frequenz KORRIGIERT: ''anlassbezogen'' ist falsch und widerspricht der
+    eigenen beschreibung/erste_faelligkeit (die korrekt ''anlassunabhängig'' sagen). § 10 Abs. 1 verlangt
+    die GB einmalig vorab f'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen aktualisieren auf 2026-05-31 -> 2026-06-03
+    (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de durchgeführt).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] titel/ID-Hinweis BESTÄTIGT: Es existiert KEINE gesetzliche
+    Bestellungspflicht für eine ''Mutterschutzbeauftragte'' (anders als Hygiene-/Brandschutz-/Datenschutzbeauftragte).
+    Der ID-Slug ''rolle-schwanger'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

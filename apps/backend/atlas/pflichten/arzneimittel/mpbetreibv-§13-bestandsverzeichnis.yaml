@@ -7,13 +7,14 @@ tags:
 - mpbetreibv
 - inventar
 quelle:
-  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  paragraph: § 13
-  link: https://www.gesetze-im-internet.de/mpbetreibv/__13.html
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV) vom 14. Februar 2025
+  paragraph: § 14
+  link: https://www.gesetze-im-internet.de/mpbetreibv_2025/__14.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 13 (Bestandsverzeichnis fuer aktive nicht-implantierbare Medizinprodukte)
+  fundstelle_in_quelle: § 14 (Bestandsverzeichnis fuer aktive nichtimplantierbare Medizinprodukte); §
+    13 ist in der Neufassung 2025 das Medizinproduktebuch
   fassung: Neufassung/konsolidierte Fassung MPBetreibV vom 14.02.2025, in Kraft seit 20.02.2025, zuletzt
-    geaendert 31.10.2025 (BGBl
+    geaendert 31.10.2025; Pfad mpbetreibv_2025 auf gesetze-im-internet.de
 geltungsbereich:
   rechtsform:
   - alle
@@ -25,10 +26,11 @@ pflicht:
   art: dokumentation
   beschreibung: 'Der Pflegedienst fuehrt ein vollstaendiges Bestandsverzeichnis aller aktiven nicht-implantierbaren
     Medizinprodukte, die er betreibt — vom Heim-Beatmungs- geraet ueber Absaugpumpe und Inhalator bis
-    zum elektrischen Pflegebett und Lifter. Pro Geraet sind mindestens zu erfassen: Bezeichnung, Typ,
-    Hersteller, Seriennummer, Standort/zugeordnete:r Patient:in, Anschaffungsdatum, CE-Kennung bzw. Konformitaetserklaerung.
-    Das Verzeichnis muss bei Behoerdenpruefungen (z.B. durch das zustaendige Regierungspraesidium / die
-    zustaendige Aufsichts- behoerde) jederzeit vorlegbar sein.'
+    zum elektrischen Pflegebett und Lifter. Pro Geraet sind nach § 14 Abs. 2 MPBetreibV einzutragen: Bezeichnung,
+    Art und Typ, Loscode oder Seriennummer, Anschaffungsjahr, Name/Firma und Anschrift des Herstellers
+    bzw. des Bevollmaechtigten oder des Importeurs, soweit vorhanden die betriebliche Identifikationsnummer
+    sowie Standort und betriebliche Zuordnung. Das Verzeichnis muss bei Behoerdenpruefungen (z.B. durch
+    das zustaendige Regierungspraesidium / die zustaendige Aufsichts- behoerde) jederzeit vorlegbar sein.'
   verantwortlich:
   - pdl
   - inhaber
@@ -41,16 +43,17 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG § 92 (Bussgeldvorschriften) — Hoechstbetrag ohne Live-Verifikation nicht eingetragen
+  rechtsgrundlage: § 19 Nr. 9 MPBetreibV (Ordnungswidrigkeit — Bestandsverzeichnis nicht oder nicht richtig
+    gefuehrt) i.V.m. § 94 Abs. 2 Nr. 10 MPDG; Geldbusse bis 30.000 EUR nach § 94 Abs. 5 MPDG
 abhaengigkeiten: {}
 md_qpr_aspekt: {}
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen menschlich zu verifizieren)
@@ -61,18 +64,36 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: PARAGRAPH FALSCH: Datei zitierte § 13.
-  In der seit 20.02.2025 geltenden konsolidierten Fassung (MPBetreibV vom 14.02.2025) ist das Bestandsverzeichnis
-  FIX: LINK TOT (404): https://www.gesetze-im-internet.de/mpbetreibv/__13.html liefert HTTP 404 — die
-  alte MPBetreibV-Stammseite wurde durch mpbetreibv_2025  FIX: GESETZ/FASSUNG aktualisiert: ''Medizinprodukte-Betreiberverordnung
-  (MPBetreibV)'' -> ''... vom 14. Februar 2025'' (geltende Neufassung, zuletzt geaendert  OFFEN: Genaue
-  Auspraegung der Ausnahme nach § 14 Abs. 1 Satz 3 i.V.m. § 3 Abs. 4 MPBetreibV fuer ambulante Pflege-/Intensivpfle
-  OFFEN: Aufbewahrungsfrist des Bestandsverzeichnisses bleibt rechtlich offen (§ 14 schweigt); ggf. landesrechtliche/aufsichtsbeh
-  || Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern und Geldbussen manuell verifizieren vor
-  Atlas-Reife review. Frequenz `kontinuierlich`, weil das Verzeichnis bei jeder Beschaffung/Aussonderung
-  zu aktualisieren ist — MPBetreibV nennt keine Pflege-Frequenz, aber die Pflicht zur Aktualitaet ergibt
-  sich aus dem Sinn der Norm (jederzeitige Vorlage). Aufbewahrungsfrist nicht aus MPBetreibV § 13 wortwoertlich
-  entnehmbar — offen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph § 13 -> § 14 (Neufassung
+    MPBetreibV 2025), toter Link durch mpbetreibv_2025/__14.html ersetzt, gesetz/fassung auf Neufassung
+    vom 14.02.2025 praezisiert, sanktion auf § 19 Nr. 9 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG korrigiert
+    und geldbusse_bis_eur 30000 eingetragen, Pflichtfeld-Liste nach § 14 Abs. 2 MPBetreibV korrigiert
+    (u.a. Anschaffungsjahr statt -datum)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Alle Befunde umgesetzt; abgeschnittene Befund-Strings
+  (Pflichtfelder ''betriebl...'', Link, ''Medizinproduk...'') gegen die Live-Primärquelle vervollständigt
+  (gesetze-im-internet.de/mpbetreibv_2025/__14.html, Abruf 2026-06-09: § 14 = Bestandsverzeichnis, § 13
+  = Medizinproduktebuch, § 19 Nr. 9 = OWi i.S.d. § 94 Abs. 2 Nr. 10 MPDG, § 94 Abs. 5 MPDG = bis 30.000
+  EUR). HINWEIS: Die Datei-/Atlas-ID ''mpbetreibv-§13-bestandsverzeichnis'' behält den historischen §-13-Slug
+  bei — eine ID-Umbenennung war nicht Teil der Befunde und würde Cross-Referenzen (u.a. _index.yaml) brechen;
+  bei nächster Index-Pflege ggf. sauber umziehen. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: PARAGRAPH
+  FALSCH: Datei zitierte § 13. In der seit 20.02.2025 geltenden konsolidierten Fassung (MPBetreibV vom
+  14.02.2025) ist das Bestandsverzeichnis FIX: LINK TOT (404): https://www.gesetze-im-internet.de/mpbetreibv/__13.html
+  liefert HTTP 404 — die alte MPBetreibV-Stammseite wurde durch mpbetreibv_2025  FIX: GESETZ/FASSUNG aktualisiert:
+  ''Medizinprodukte-Betreiberverordnung (MPBetreibV)'' -> ''... vom 14. Februar 2025'' (geltende Neufassung,
+  zuletzt geaendert  OFFEN: Genaue Auspraegung der Ausnahme nach § 14 Abs. 1 Satz 3 i.V.m. § 3 Abs. 4
+  MPBetreibV fuer ambulante Pflege-/Intensivpfle OFFEN: Aufbewahrungsfrist des Bestandsverzeichnisses
+  bleibt rechtlich offen (§ 14 schweigt); ggf. landesrechtliche/aufsichtsbeh || Recherche ohne Live-Web-Tools
+  — Quellen-Links, §-Nummern und Geldbussen manuell verifizieren vor Atlas-Reife review. Frequenz `kontinuierlich`,
+  weil das Verzeichnis bei jeder Beschaffung/Aussonderung zu aktualisieren ist — MPBetreibV nennt keine
+  Pflege-Frequenz, aber die Pflicht zur Aktualitaet ergibt sich aus dem Sinn der Norm (jederzeitige Vorlage).
+  Aufbewahrungsfrist nicht aus MPBetreibV § 13 wortwoertlich entnehmbar — offen.'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: true
@@ -80,11 +101,13 @@ inferenz:
     status_vorschlag: erforderlich
     begruendung: Sobald der Pflegedienst eigene aktive nicht-implantierbare Medizinprodukte betreibt (Beatmungsgeräte,
       Absaugpumpen, Inhalatoren, elektrische Pflegebetten, Lifter), greift die Bestandsverzeichnis-Pflicht
-      nach MPBetreibV §13 zwingend. Das Verzeichnis muss laufend gepflegt und jederzeit gegenüber der
-      Aufsichtsbehörde vorlegbar sein.
+      nach § 14 MPBetreibV (Neufassung 2025) zwingend. Das Verzeichnis muss laufend gepflegt und jederzeit
+      gegenüber der Aufsichtsbehörde vorlegbar sein.
     next_steps:
-    - 'Bestandsverzeichnis-Vorlage (digital signiert) anlegen mit Pflichtfeldern: Bezeichnung, Typ, Hersteller,
-      Seriennummer, Standort/Patient:in, Anschaffungsdatum, CE-Kennung/Konformitätserklärung'
+    - 'Bestandsverzeichnis-Vorlage (digital signiert) anlegen mit Pflichtfeldern nach § 14 Abs. 2 MPBetreibV:
+      Bezeichnung, Art und Typ, Loscode oder Seriennummer, Anschaffungsjahr, Hersteller-/Bevollmächtigten-
+      bzw. Importeur-Name und -Anschrift, betriebliche Identifikationsnummer (soweit vorhanden), Standort
+      und betriebliche Zuordnung'
     - Verantwortlichkeit (PDL/QMB/Inhaber) eindeutig zuweisen und Prozess für Zu-/Abgänge definieren
     - Bestand erstmalig erfassen, danach kontinuierlich bei jeder Beschaffung/Aussonderung aktualisieren
     review_in_monaten: 12
@@ -97,7 +120,7 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: Ohne eigenen Medizinprodukte-Bestand (nur Sani-Haus-Versorgung beim Klienten) besteht
-      aktuell keine Verzeichnispflicht nach MPBetreibV §13. Sobald der Dienst jedoch eigene aktive nicht-implantierbare
+      aktuell keine Verzeichnispflicht nach § 14 MPBetreibV. Sobald der Dienst jedoch eigene aktive nicht-implantierbare
       Medizinprodukte anschafft (z.B. eigenes Beatmungsgerät, Pflegebett im Lager), wird die Pflicht sofort
       schlagend — gerade in der ambulanten Intensivpflege ein realistisches Szenario.
     next_steps:
@@ -115,7 +138,7 @@ inferenz:
     status_vorschlag: nicht-erforderlich
     begruendung: Geltungsbereich der Pflicht umfasst pflege-ambulant und intensivpflege-ambulant; ohne
       diese Settings und ohne eigenen Medizinprodukte-Bestand entfällt die Bestandsverzeichnis-Pflicht
-      nach MPBetreibV §13 für den Dienst.
+      nach § 14 MPBetreibV für den Dienst.
     next_steps:
     - Bei späterer Aufnahme ambulanter/intensivpflegerischer Leistungen oder Anschaffung eigener Medizinprodukte
       erneut prüfen
@@ -123,21 +146,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'PARAGRAPH FALSCH: Datei zitierte § 13. In der seit 20.02.2025 geltenden konsolidierten Fassung (MPBetreibV
-    vom 14.02.2025) ist das Bestandsverzeichnis in § 14 geregelt; § 13 ist nun das ''Medizinproduk'
-  - 'LINK TOT (404): https://www.gesetze-im-internet.de/mpbetreibv/__13.html liefert HTTP 404 — die alte
-    MPBetreibV-Stammseite wurde durch mpbetreibv_2025 ersetzt. Link auf https://www.gesetze-im-internet.'
-  - 'GESETZ/FASSUNG aktualisiert: ''Medizinprodukte-Betreiberverordnung (MPBetreibV)'' -> ''... vom 14.
-    Februar 2025'' (geltende Neufassung, zuletzt geaendert 31.10.2025).'
-  - 'SANKTION FALSCH: Datei nannte ''MPDG § 92''. Korrekte Verkettung: § 19 Nr. 9 MPBetreibV (Ordnungswidrigkeit)
-    i.V.m. § 94 Abs. 2 Nr. 10 MPDG; Hoechstbetrag bis 30.000 EUR nach § 94 Abs. 5 MPDG. geldbusse'
-  - 'PFLICHTFELDER ungenau: § 14 Abs. 2 MPBetreibV verlangt Bezeichnung/Art/Typ, Loscode oder Seriennummer,
-    Anschaffungs-JAHR (nicht -Datum), Hersteller-/Bevollmaechtigten-/Importeur-Kontaktdaten, betriebl'
-  - abgerufen-Datum von 2026-05-31 auf 2026-06-03 aktualisiert (Live-Reverifikation).
+  - '[BEHOBEN 2026-06-09] PARAGRAPH FALSCH: Datei zitierte § 13. In der seit 20.02.2025 geltenden konsolidierten
+    Fassung (MPBetreibV vom 14.02.2025) ist das Bestandsverzeichnis in § 14 geregelt; § 13 ist nun das
+    ''Medizinproduk'
+  - '[BEHOBEN 2026-06-09] LINK TOT (404): https://www.gesetze-im-internet.de/mpbetreibv/__13.html liefert
+    HTTP 404 — die alte MPBetreibV-Stammseite wurde durch mpbetreibv_2025 ersetzt. Link auf https://www.gesetze-im-internet.'
+  - '[BEHOBEN 2026-06-09] GESETZ/FASSUNG aktualisiert: ''Medizinprodukte-Betreiberverordnung (MPBetreibV)''
+    -> ''... vom 14. Februar 2025'' (geltende Neufassung, zuletzt geaendert 31.10.2025).'
+  - '[BEHOBEN 2026-06-09] SANKTION FALSCH: Datei nannte ''MPDG § 92''. Korrekte Verkettung: § 19 Nr. 9
+    MPBetreibV (Ordnungswidrigkeit) i.V.m. § 94 Abs. 2 Nr. 10 MPDG; Hoechstbetrag bis 30.000 EUR nach
+    § 94 Abs. 5 MPDG. geldbusse'
+  - '[BEHOBEN 2026-06-09] PFLICHTFELDER ungenau: § 14 Abs. 2 MPBetreibV verlangt Bezeichnung/Art/Typ,
+    Loscode oder Seriennummer, Anschaffungs-JAHR (nicht -Datum), Hersteller-/Bevollmaechtigten-/Importeur-Kontaktdaten,
+    betriebl'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] abgerufen-Datum von 2026-05-31 auf 2026-06-03 aktualisiert
+    (Live-Reverifikation).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

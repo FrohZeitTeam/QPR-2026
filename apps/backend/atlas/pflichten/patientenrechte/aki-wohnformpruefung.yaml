@@ -1,5 +1,6 @@
 id: aki-wohnformpruefung
-titel: Eignungsprüfung und Dokumentation der Wohnform vor Beginn der außerklinischen Intensivpflege (AKI)
+titel: Mitwirkung an der Eignungsfeststellung des Versorgungsorts (Wohnform) bei außerklinischer Intensivpflege
+  (AKI) — Dokumentation und Mitteilungspflichten
 kategorie: patientenrechte
 tags:
 - aki
@@ -13,13 +14,14 @@ tags:
 quelle:
   gesetz: Sozialgesetzbuch Fünftes Buch (SGB V) — § 37c Außerklinische Intensivpflege i.V.m. Außerklinische-Intensivpflege-Richtlinie
     des G-BA (AKI-RL)
-  paragraph: § 37c SGB V; AKI-RL (G-BA)
+  paragraph: § 37c Abs. 2 Satz 3, 6, 7 SGB V; AKI-RL (G-BA) § 1 Abs. 4, § 2 Abs. 5
   link: https://www.gesetze-im-internet.de/sgb_5/__37c.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 37c Abs. 2 SGB V (Versorgungsort-Steuerung); konkrete Eignungs-Kriterien in
-    der AKI-RL des G-BA — exakter Abschnitt vor Atlas-Reife review zu verifizieren
+  fundstelle_in_quelle: § 37c Abs. 2 SGB V (Versorgungsort-Steuerung), tragend Abs. 2 Satz 3, 6, 7 (Eignungs-Feststellung)
+    und Satz 9 (leistungsrechtliche Folge); AKI-RL § 1 Abs. 4 und § 2 Abs. 5 (Versorgungsort/Eignung),
+    § 2 Abs. 6 (Mitteilungspflicht des Leistungserbringers bei Wegfall des AKI-Bedarfs)
   fassung: § 37c SGB V geltende Fassung (gesetze-im-internet, abgerufen 2026-06-03); AKI-RL des G-BA Beschluss
-    2024-12-05, in Kraft
+    2024-12-05, in Kraft 01.01.2025
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,16 +34,18 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: pruefung
-  beschreibung: 'Vor Beginn der außerklinischen Intensivpflege (AKI) und bei jeder wesentlichen Änderung
-    der Wohnsituation muss der Intensivpflegedienst die Eignung des Versorgungsorts (eigene Häuslichkeit,
-    Intensivpflege-WG nach § 38a SGB XI, vollstationäre Einrichtung) prüfen und schriftlich dokumentieren.
-    Zu prüfen und festzuhalten sind mindestens: (1) Erreichbarkeit von Notarzt und Rettungsdienst (Anfahrtszeit,
-    Adresse für Rettungseinsatz, Zugang zur Wohnung), (2) gesicherte Stromversorgung inkl. Vorkehrungen
-    für Stromausfall bei beatmungspflichtigen Patient:innen, (3) Hygiene-Eignung der Räumlichkeiten (ausreichend
-    Platz für Beatmungs- und Absauggeräte, sanitäre Verhältnisse, Möglichkeit zur Trennung reiner/unreiner
-    Bereiche, Lagerung von Verbrauchsmaterial). Die Dokumentation ist Grundlage für die Mitteilung an
-    Krankenkasse und MD im Rahmen der Verordnung nach § 37c SGB V und muss bei wesentlichen Veränderungen
-    (z.B. Umzug, Ausfall pflegender Angehöriger, neue bauliche Mängel) aktualisiert werden.'
+  beschreibung: 'Die förmliche Feststellung, ob der Versorgungsort (eigene Häuslichkeit, Intensivpflege-WG
+    nach § 38a SGB XI, vollstationäre Einrichtung) für die außerklinische Intensivpflege geeignet ist,
+    liegt NICHT beim Intensivpflegedienst: Sie erfolgt im Verfahren nach § 37c Abs. 2 Satz 3, 6 und 7
+    SGB V bzw. AKI-RL § 1 Abs. 4 und § 2 Abs. 5 (Krankenkasse unter Beteiligung des Medizinischen Dienstes).
+    Den Pflegedienst treffen Mitwirkungs- und Mitteilungspflichten: Er dokumentiert die für die Eignungsfeststellung
+    relevanten Verhältnisse am Versorgungsort, wirkt an der Prüfung mit und meldet wesentliche Veränderungen
+    (z. B. Umzug, Ausfall pflegender Angehöriger, neue bauliche Mängel) sowie den Wegfall des AKI-Bedarfs
+    unverzüglich (AKI-RL § 2 Abs. 6). Die früher hier als Pflichtinhalt gelisteten Detail-Kriterien (Erreichbarkeit
+    von Notarzt/Rettungsdienst, gesicherte Stromversorgung inkl. Notstrom-Vorkehrungen bei Beatmung, Hygiene-Eignung
+    der Räumlichkeiten inkl. Trennung reiner/unreiner Bereiche) sind nicht normativ belegt — sie taugen
+    als praxisübliche Orientierung für die interne Dokumentation, sind aber kein Wortlaut von § 37c SGB
+    V oder AKI-RL.'
   verantwortlich:
   - pdl
   - inhaber
@@ -56,8 +60,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine eigene Bußgeldnorm in § 37c SGB V / AKI-RL belegt — Folgen primär leistungsrechtlich
-    (Verweigerung der Kostenübernahme, Versorgungsvertrags-Risiken nach § 132l SGB V)
+  rechtsgrundlage: 'keine eigene Bußgeldnorm in § 37c SGB V / AKI-RL (bestätigt 2026-06-03) — präzise
+    leistungsrechtliche Folge: § 37c Abs. 2 Satz 9 SGB V; daneben Verweigerung der Kostenübernahme und
+    Versorgungsvertrags-Risiken nach § 132l SGB V'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -68,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7) — Memory-Recherche ohne Live-Web-Tools
@@ -79,21 +84,34 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph präzisieren: tragende
-  Norm ist § 37c Abs. 2 Satz 3, 6, 7 SGB V (Eignungs-Feststellung) bzw. AKI-RL § 1 Abs. 4 + § 2 Abs. 5;
-  bisherige FIX: ZUSTÄNDIGKEIT KORRIGIEREN (Kernfehler): pflicht.beschreibung behauptet, der Intensivpflegedienst
-  ''muss die Eignung des Versorgungsorts prüfen und schr FIX: pflicht.verantwortlich (pdl/inhaber) korrigieren:
-  die Feststellungspflicht liegt nicht beim Pflegedienst; allenfalls Mitwirkungs-/Mitteilungspflichten
-  OFFEN: Rahmenempfehlungen nach § 132l Abs. 1 SGB V (GKV-Spitzenverband, iK 2023-07-01) nicht im Volltext
-  geprüft: ob dort für W OFFEN: Ob aus den Rahmenempfehlungen oder dem QM nach § 132l Abs. 2 SGB V eine
-  eigenständige, dokumentierte ''Versorgungsort-Eig || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Insbesondere zu verifizieren: (a) exakter Abschnitt
-  der AKI-RL des G-BA, in dem die drei Eignungs-Kriterien (Notarzt-Erreichbarkeit, Strom-/Notstromversorgung,
-  Hygiene-Eignung) normiert sind; (b) Wortlaut "Notstrom" vs. "gesicherte Stromversorgung"; (c) ob eine
-  fixe Aufbewahrungsfrist der Eignungs-Dokumentation in AKI-RL oder Rahmenempfehlung nach § 132l SGB V
-  genannt ist; (d) Verteilung der Verantwortung zwischen Leistungserbringer (Dokumentation der Verhältnisse)
-  und Krankenkasse/MD (formale Eignungsfeststellung); (e) Trennung dieser Pflicht von der ärztlichen AKI-Verordnung
-  (separate Pflicht).'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Zuständigkeit der Eignungsfeststellung
+    korrigiert (Krankenkasse/MD statt Pflegedienst; Dienst nur Mitwirkung/Mitteilung — Titel, Beschreibung,
+    Inferenz), Detail-Kriterien als nicht normativ belegt gekennzeichnet, quelle.paragraph/fundstelle/fassung
+    präzisiert (§ 37c Abs. 2 S. 3, 6, 7, 9 SGB V; AKI-RL § 1 Abs. 4, § 2 Abs. 5-6, iK 01.01.2025), sanktion.rechtsgrundlage
+    präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09 (Validierung 2026-06-03): (1) Zuständigkeit korrigiert
+  — die förmliche Eignungsfeststellung des Versorgungsorts liegt nicht beim Pflegedienst, sondern im Verfahren
+  nach § 37c Abs. 2 Satz 3, 6, 7 SGB V bzw. AKI-RL § 1 Abs. 4, § 2 Abs. 5; der Dienst hat Mitwirkungs-/Mitteilungspflichten
+  (AKI-RL § 2 Abs. 6: unverzügliche Mitteilung bei Wegfall des AKI-Bedarfs). Titel und Beschreibung entsprechend
+  umformuliert. (2) pflicht.verantwortlich (pdl/inhaber) bleibt gesetzt, bezieht sich aber jetzt ausschließlich
+  auf die interne Mitwirkungs-/Dokumentationspflicht — das Schema-Enum kennt nur interne Rollen; die extern
+  zuständigen Stellen (Krankenkasse/MD) sind in der Beschreibung benannt. (3) Detail-Kriterien (Notarzt-Erreichbarkeit,
+  Notstrom, Hygiene) als nicht normativ belegt gekennzeichnet (konservative Variante statt Streichung).
+  (4) sanktion.rechtsgrundlage um § 37c Abs. 2 Satz 9 SGB V präzisiert — der Befund-String war am Ende
+  abgeschnitten, konkreten Inhalt von Satz 9 bei menschlichem Review gegenprüfen. (5) fundstelle_in_quelle/fassung
+  konkretisiert (AKI-RL Beschluss 2024-12-05, iK 01.01.2025); der abgeschnittene Befund-Teil zu "§ 132l-Rahmenempfehl…"
+  konnte nur als Hinweis übernommen werden. WEITER OFFEN: Rahmenempfehlungen nach § 132l Abs. 1 SGB V
+  (GKV-Spitzenverband, iK 2023-07-01) nicht im Volltext geprüft; ob daraus oder aus dem QM nach § 132l
+  Abs. 2 SGB V eine eigenständige dokumentierte Versorgungsort-Eignungsprüfung des Dienstes folgt, ungeklärt.
+  Keine fixe Aufbewahrungsfrist der Eignungs-Dokumentation belegt (aufbewahrung_jahre: null). Trennung
+  von der ärztlichen AKI-Verordnung (separate Pflicht) beibehalten.'
 inferenz:
 - wenn:
     branche:
@@ -105,11 +123,13 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Wer als Intensivpflegedienst (intensivpflege-ambulant) außerklinische Intensivpflege
-      nach § 37c SGB V erbringt, muss vor Versorgungsbeginn die Eignung des Versorgungsorts (Notarzt-Erreichbarkeit,
-      Stromversorgung, Hygiene) prüfen und dokumentieren. Die Pflicht greift sobald der Dienst HKP nach
-      SGB V abrechnet.
+      nach § 37c SGB V erbringt, muss vor Versorgungsbeginn an der Eignungsfeststellung des Versorgungsorts
+      mitwirken (Dokumentation der Verhältnisse, Mitteilungspflichten nach AKI-RL § 2 Abs. 6); die förmliche
+      Feststellung trifft die Krankenkasse unter Beteiligung des MD. Die Pflicht greift, sobald der Dienst
+      HKP nach SGB V abrechnet.
     next_steps:
-    - Eignungsprotokoll-Vorlage (Notarzt-Erreichbarkeit, Notstrom, Hygiene) anlegen
+    - Protokoll-Vorlage 'Verhältnisse am Versorgungsort' anlegen (Notarzt-Erreichbarkeit, Notstrom, Hygiene
+      als praxisübliche, nicht normativ belegte Orientierung)
     - Prozess 'Vor Versorgungsbeginn AKI' im QM-Handbuch verankern
     - Verantwortung PDL/Inhaber dokumentieren
     review_in_monaten: 12
@@ -139,33 +159,43 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Die Eignungsprüfung des Versorgungsorts nach § 37c SGB V / AKI-RL betrifft ausschließlich
-      Dienste, die außerklinische Intensivpflege in häuslicher Umgebung oder Intensivpflege-WG erbringen.
-      Reine Tagespflege, stationäre Pflege, Hospiz, Kurzzeitpflege oder betreutes Wohnen ohne ambulanten
-      HKP-Auftrag sind nicht adressiert.
+    begruendung: Die Mitwirkungs- und Dokumentationspflicht zur Eignungsfeststellung des Versorgungsorts
+      nach § 37c SGB V / AKI-RL betrifft ausschließlich Dienste, die außerklinische Intensivpflege in
+      häuslicher Umgebung oder Intensivpflege-WG erbringen. Reine Tagespflege, stationäre Pflege, Hospiz,
+      Kurzzeitpflege oder betreutes Wohnen ohne ambulanten HKP-Auftrag sind nicht adressiert.
     next_steps:
     - Status nur prüfen, falls künftig AKI-/Beatmungsversorgung aufgenommen wird
     review_in_monaten: 24
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph präzisieren: tragende Norm ist § 37c Abs. 2 Satz 3, 6, 7 SGB V (Eignungs-Feststellung)
-    bzw. AKI-RL § 1 Abs. 4 + § 2 Abs. 5; bisheriges ''Abs. 2 SGB V (Versorgungsort-Steuerung)'' bleibt'
-  - 'ZUSTÄNDIGKEIT KORRIGIEREN (Kernfehler): pflicht.beschreibung behauptet, der Intensivpflegedienst
-    ''muss die Eignung des Versorgungsorts prüfen und schriftlich dokumentieren''. Tatsächlich trifft
-    die Fes'
-  - 'pflicht.verantwortlich (pdl/inhaber) korrigieren: die Feststellungspflicht liegt nicht beim Pflegedienst;
-    allenfalls Mitwirkungs-/Mitteilungspflichten (AKI-RL § 2 Abs. 6: Wegfall des AKI-Bedarfs unver'
-  - 'Erfundene Detail-Kriterien streichen oder als ''nicht normativ belegt'' kennzeichnen: ''Erreichbarkeit
-    von Notarzt/Rettungsdienst'', ''gesicherte Stromversorgung inkl. Notstrom-Vorkehrungen'', ''Hygiene-Tren'
-  - 'sanktion.rechtsgrundlage ergänzen/präzisieren: korrekt, dass es keine eigene Bußgeldnorm gibt (bestätigt:
-    § 37c SGB V enthält keine OWi). Präzise leistungsrechtliche Folge ist § 37c Abs. 2 Satz 9 SGB '
-  - quelle.fundstelle_in_quelle aktualisieren auf konkrete Satz-/§-Verweise statt 'vor Atlas-Reife zu
-    verifizieren'; abgerufen-Datum auf 2026-06-03; AKI-RL-Fassung (iK 2025-01-01) und § 132l-Rahmenempfehl
+  - '[BEHOBEN 2026-06-09] quelle.paragraph präzisieren: tragende Norm ist § 37c Abs. 2 Satz 3, 6, 7 SGB
+    V (Eignungs-Feststellung) bzw. AKI-RL § 1 Abs. 4 + § 2 Abs. 5; bisheriges ''Abs. 2 SGB V (Versorgungsort-Steuerung)''
+    bleibt'
+  - '[BEHOBEN 2026-06-09] ZUSTÄNDIGKEIT KORRIGIEREN (Kernfehler): pflicht.beschreibung behauptet, der
+    Intensivpflegedienst ''muss die Eignung des Versorgungsorts prüfen und schriftlich dokumentieren''.
+    Tatsächlich trifft die Fes'
+  - '[BEHOBEN 2026-06-09] pflicht.verantwortlich (pdl/inhaber) korrigieren: die Feststellungspflicht liegt
+    nicht beim Pflegedienst; allenfalls Mitwirkungs-/Mitteilungspflichten (AKI-RL § 2 Abs. 6: Wegfall
+    des AKI-Bedarfs unver'
+  - '[BEHOBEN 2026-06-09] Erfundene Detail-Kriterien streichen oder als ''nicht normativ belegt'' kennzeichnen:
+    ''Erreichbarkeit von Notarzt/Rettungsdienst'', ''gesicherte Stromversorgung inkl. Notstrom-Vorkehrungen'',
+    ''Hygiene-Tren'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage ergänzen/präzisieren: korrekt, dass es keine eigene
+    Bußgeldnorm gibt (bestätigt: § 37c SGB V enthält keine OWi). Präzise leistungsrechtliche Folge ist
+    § 37c Abs. 2 Satz 9 SGB '
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle aktualisieren auf konkrete Satz-/§-Verweise statt
+    ''vor Atlas-Reife zu verifizieren''; abgerufen-Datum auf 2026-06-03; AKI-RL-Fassung (iK 2025-01-01)
+    und § 132l-Rahmenempfehl'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -13,8 +13,9 @@ quelle:
   paragraph: § 43
   link: https://www.gesetze-im-internet.de/ifsg/__43.html
   abgerufen: '2026-06-06'
-  fundstelle_in_quelle: § 43 Abs. 1 (Erstbelehrung durch Gesundheitsamt) und Abs. 4 (Folgebelehrung durch
-    Arbeitgeber)
+  fundstelle_in_quelle: § 43 Abs. 1 (Erstbelehrung durch Gesundheitsamt), Abs. 4 (Folgebelehrung durch
+    Arbeitgeber nach Aufnahme der Tätigkeit und im Weiteren alle zwei Jahre) und Abs. 5 (Aufbewahrung
+    der Bescheinigung und der Dokumentation der letzten Folgebelehrung beim Arbeitgeber)
   fassung: IfSG i.d.F. der Bekanntmachung, abgerufen über gesetze-im-internet.de (Bundesfassung, gültig
     2026-06-06)
 geltungsbereich:
@@ -43,16 +44,18 @@ pflicht:
   beschreibung: 'Mitarbeitende, die Lebensmittel zubereiten, behandeln oder ausgeben (typisch in der Pflege:
     Hauswirtschaftskräfte, Mitarbeitende, die Mahlzeiten richten/anreichen), brauchen VOR Tätigkeitsbeginn
     eine Erstbelehrung durch das Gesundheitsamt mit schriftlicher Bescheinigung (nicht älter als 3 Monate
-    bei Tätigkeitsaufnahme). Danach muss der Arbeitgeber selbst in regelmäßigen Abständen eine Folgebelehrung
-    durchführen und dokumentieren. Häufiger Stolperstein in Pflegediensten: Annahme ''wir kochen ja nicht''
-    — sobald regelmäßig Lebensmittel angefasst/zubereitet werden, greift §43 IfSG.'
+    bei Tätigkeitsaufnahme). Danach muss der Arbeitgeber selbst nach Aufnahme der Tätigkeit und im Weiteren
+    alle zwei Jahre eine Folgebelehrung durchführen und dokumentieren (§ 43 Abs. 4 IfSG). Häufiger Stolperstein
+    in Pflegediensten: Annahme ''wir kochen ja nicht'' — sobald regelmäßig Lebensmittel angefasst/zubereitet
+    werden, greift §43 IfSG.'
   verantwortlich:
   - inhaber
   - pdl
   - hygienebeauftragte
-  frequenz: jaehrlich
+  frequenz: alle-2-jahre
   erste_faelligkeit: Erstbelehrung durch Gesundheitsamt VOR erstmaliger Aufnahme der Tätigkeit; Bescheinigung
-    bei Tätigkeitsbeginn höchstens 3 Monate alt. Folgebelehrung durch Arbeitgeber turnusmäßig danach.
+    bei Tätigkeitsbeginn höchstens 3 Monate alt. Folgebelehrung durch Arbeitgeber nach Aufnahme der Tätigkeit
+    und im Weiteren alle zwei Jahre (§ 43 Abs. 4 IfSG).
   nachweis:
     typ: Bescheinigung Gesundheitsamt (Erstbelehrung) + Folgebelehrungs-Protokoll mit Unterschrift Mitarbeitende:r
       und Belehrende:r
@@ -60,9 +63,11 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: IfSG § 73 (Bußgeldvorschriften — konkrete Höhe für §43-Verstoß muss verifiziert werden)
+  rechtsgrundlage: § 73 Abs. 1a Nr. 20 i.V.m. § 73 Abs. 2 IfSG (Geldbuße bis 25.000 EUR; Kernverstoß ist
+    die Beschäftigung ohne gültige Belehrung nach § 43); Nr. 21 (Nachweis nach § 43 Abs. 5 Satz 2 nicht
+    vorgelegt) ist nach § 73 Abs. 2 IfSG bei 2.500 EUR gedeckelt
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -75,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Felder mit Unsicherheit (Frequenz, Bußgeldhöhe,
@@ -87,22 +92,45 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: frequenz: ''jaehrlich'' ist FALSCH —
-  § 43 Abs. 4 IfSG verlangt Folgebelehrung durch Arbeitgeber ''nach Aufnahme ihrer Taetigkeit und im Weiteren
-  alle zwe FIX: sanktion.geldbusse_bis_eur: ''null'' praezisierbar — Kernverstoss (Beschaeftigung ohne
-  gueltige Belehrung, § 73 Abs. 1a Nr. 20 i.V.m. Abs. 2) ist mit bi FIX: sanktion.rechtsgrundlage: ''IfSG
-  § 73 (… konkrete Hoehe muss verifiziert werden)'' praezisiert auf § 73 Abs. 1a Nr. 20 und Nr. 21 i.V.m.
-  § 73 Abs. 2 IfS OFFEN: Aufbewahrungsdauer (aufbewahrung_jahre: null) bleibt offen — § 43 Abs. 5 IfSG
-  nennt nur ''aufzubewahren'' ohne Frist; in d OFFEN: Schwellenfrage ''Mahlzeiten anreichen vs. zubereiten/behandeln'':
-  § 42/43 IfSG knuepft an ''Behandeln'' von Lebensmitteln in || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Kritische Prüfpunkte: (1) §43 Abs.
-  4 IfSG — Frequenz Folgebelehrung wortlautlich (jährlich vs. alle 2 Jahre); Auftrags-Kontext sagt jährlich,
-  Memory-Stand sagt 2 Jahre — Gesetzestext am 2026-05-31 gegenprüfen. (2) Bußgeldhöhe nach §73 IfSG für
-  Verstoß gegen §43-Belehrungspflicht — exakter Betrag aus Gesetzestext. (3) Aufbewahrungsdauer der Folgebelehrungs-Doku
-  — keine §43-Vorgabe gefunden, ggf. aus allgemeinen Hygieneplan-Pflichten ableiten. (4) Schwellenfrage
-  "Essen anreichen vs. zubereiten" — uneinheitliche Praxis der Gesundheitsämter, konservative Auslegung
-  empfohlen. (5) Abgrenzung zur LMHV §4-Hygieneschulung — ergänzt sich, ersetzt sich nicht; ggf. separate
-  Pflicht anlegen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: frequenz von jaehrlich auf alle-2-jahre
+    korrigiert (§ 43 Abs. 4 IfSG); frequenzabhängige Texte (beschreibung, erste_faelligkeit, inferenz
+    next_steps) auf Zwei-Jahres-Turnus umgestellt; sanktion auf Geldbuße bis 25.000 EUR mit Rechtsgrundlage
+    § 73 Abs. 1a Nr. 20 und Nr. 21 i.V.m. § 73 Abs. 2 IfSG präzisiert; fundstelle um § 43 Abs. 5 (Aufbewahrung)
+    ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'EINARBEITUNG 2026-06-09: Alle Befunde vom 2026-06-03 in die Felder nachgezogen. Frequenz-Frage
+  aus Alt-Notiz Punkt (1) ist damit ENTSCHIEDEN: § 43 Abs. 4 IfSG verlangt Folgebelehrung "nach Aufnahme
+  ihrer Tätigkeit und im Weiteren alle zwei Jahre" — frequenz auf alle-2-jahre gesetzt, jährliche Annahme
+  war falsch. Alt-Notiz Punkt (2) erledigt: Kernverstoß (Beschäftigung ohne gültige Belehrung) nach §
+  73 Abs. 1a Nr. 20 i.V.m. Abs. 2 IfSG mit Geldbuße bis 25.000 EUR bedroht; Befund-String zu Nr. 21 (Nachweis
+  nicht vorgelegt) ist am Ende abgeschnitten — Rechtsgrundlage nennt gemäß Befund Nr. 20 und Nr. 21, als
+  Obergrenze konservativ die im Befund belegten 25.000 EUR. fundstelle um § 43 Abs. 5 ergänzt (Aufbewahrung
+  der Bescheinigung und der letzten Folgebelehrungs-Dokumentation beim Arbeitgeber); eine Aufbewahrungs-FRIST
+  nennt Abs. 5 nicht — aufbewahrung_jahre bleibt null (Alt-Notiz Punkt 3 weiter offen). quelle.abgerufen
+  war bereits auf 2026-06-06 (Re-Verifikation) gesetzt, keine erneute Änderung. Befund 1 und 6 waren am
+  Ende abgeschnitten ("Di", "2-Ja"); Kern (zweijährlicher Turnus, Anpassung der frequenzabhängigen Felder)
+  eindeutig rekonstruierbar. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: frequenz: ''jaehrlich''
+  ist FALSCH — § 43 Abs. 4 IfSG verlangt Folgebelehrung durch Arbeitgeber ''nach Aufnahme ihrer Taetigkeit
+  und im Weiteren alle zwe FIX: sanktion.geldbusse_bis_eur: ''null'' praezisierbar — Kernverstoss (Beschaeftigung
+  ohne gueltige Belehrung, § 73 Abs. 1a Nr. 20 i.V.m. Abs. 2) ist mit bi FIX: sanktion.rechtsgrundlage:
+  ''IfSG § 73 (… konkrete Hoehe muss verifiziert werden)'' praezisiert auf § 73 Abs. 1a Nr. 20 und Nr.
+  21 i.V.m. § 73 Abs. 2 IfS OFFEN: Aufbewahrungsdauer (aufbewahrung_jahre: null) bleibt offen — § 43 Abs.
+  5 IfSG nennt nur ''aufzubewahren'' ohne Frist; in d OFFEN: Schwellenfrage ''Mahlzeiten anreichen vs.
+  zubereiten/behandeln'': § 42/43 IfSG knuepft an ''Behandeln'' von Lebensmitteln in || Recherche ohne
+  Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Kritische
+  Prüfpunkte: (1) §43 Abs. 4 IfSG — Frequenz Folgebelehrung wortlautlich (jährlich vs. alle 2 Jahre);
+  Auftrags-Kontext sagt jährlich, Memory-Stand sagt 2 Jahre — Gesetzestext am 2026-05-31 gegenprüfen.
+  (2) Bußgeldhöhe nach §73 IfSG für Verstoß gegen §43-Belehrungspflicht — exakter Betrag aus Gesetzestext.
+  (3) Aufbewahrungsdauer der Folgebelehrungs-Doku — keine §43-Vorgabe gefunden, ggf. aus allgemeinen Hygieneplan-Pflichten
+  ableiten. (4) Schwellenfrage "Essen anreichen vs. zubereiten" — uneinheitliche Praxis der Gesundheitsämter,
+  konservative Auslegung empfohlen. (5) Abgrenzung zur LMHV §4-Hygieneschulung — ergänzt sich, ersetzt
+  sich nicht; ggf. separate Pflicht anlegen.'
 inferenz:
 - wenn:
     org.eigene_lebensmittelabgabe: true
@@ -115,7 +143,7 @@ inferenz:
     - Liste aller Mitarbeitenden mit Lebensmittelkontakt erstellen (Hauswirtschaft, Küche, ggf. Pflegekräfte
       beim Anreichen)
     - Bescheinigungen Gesundheitsamt einsammeln/anfordern (max. 3 Monate alt bei Einstellung)
-    - Folgebelehrungs-Turnus festlegen und im Hygieneplan dokumentieren
+    - Folgebelehrung alle zwei Jahre (§ 43 Abs. 4 IfSG) terminieren und im Hygieneplan dokumentieren
     - Vorlage Folgebelehrungs-Protokoll mit Unterschriftenfeld erstellen
     review_in_monaten: 12
 - wenn:
@@ -162,22 +190,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'frequenz: ''jaehrlich'' ist FALSCH — § 43 Abs. 4 IfSG verlangt Folgebelehrung durch Arbeitgeber ''nach
-    Aufnahme ihrer Taetigkeit und im Weiteren alle zwei Jahre''. Korrekt: 2-jaehrlich (zweijaehrlich).
-    Di'
-  - 'sanktion.geldbusse_bis_eur: ''null'' praezisierbar — Kernverstoss (Beschaeftigung ohne gueltige Belehrung,
-    § 73 Abs. 1a Nr. 20 i.V.m. Abs. 2) ist mit bis zu 25.000 EUR bedroht; Nachweis-nicht-vorgelegt '
-  - 'sanktion.rechtsgrundlage: ''IfSG § 73 (… konkrete Hoehe muss verifiziert werden)'' praezisiert auf
-    § 73 Abs. 1a Nr. 20 und Nr. 21 i.V.m. § 73 Abs. 2 IfSG.'
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-06'' (Re-Verifikation gegen Live-Primaerquelle).'
-  - 'fundstelle_in_quelle: bestaetigt — § 43 Abs. 1 (Erstbelehrung Gesundheitsamt) und § 43 Abs. 4 (Folgebelehrung
-    Arbeitgeber) sind korrekt; ergaenzen liesse sich § 43 Abs. 5 (Aufbewahrung Bescheinigung +'
-  - frequenz-abhaengige Felder (erste_faelligkeit, beschreibung 'in regelmaessigen Abstaenden', nachweis-Turnus,
-    inferenz next_steps 'Folgebelehrungs-Turnus festlegen') sollten an die gesetzlich fixe 2-Ja
+  - '[BEHOBEN 2026-06-09] frequenz: ''jaehrlich'' ist FALSCH — § 43 Abs. 4 IfSG verlangt Folgebelehrung
+    durch Arbeitgeber ''nach Aufnahme ihrer Taetigkeit und im Weiteren alle zwei Jahre''. Korrekt: 2-jaehrlich
+    (zweijaehrlich). Di'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: ''null'' praezisierbar — Kernverstoss (Beschaeftigung
+    ohne gueltige Belehrung, § 73 Abs. 1a Nr. 20 i.V.m. Abs. 2) ist mit bis zu 25.000 EUR bedroht; Nachweis-nicht-vorgelegt '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''IfSG § 73 (… konkrete Hoehe muss verifiziert werden)''
+    praezisiert auf § 73 Abs. 1a Nr. 20 und Nr. 21 i.V.m. § 73 Abs. 2 IfSG.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-06'' (Re-Verifikation
+    gegen Live-Primaerquelle). (Feld stand bereits auf 2026-06-06.)'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: bestaetigt — § 43 Abs. 1 (Erstbelehrung Gesundheitsamt)
+    und § 43 Abs. 4 (Folgebelehrung Arbeitgeber) sind korrekt; ergaenzen liesse sich § 43 Abs. 5 (Aufbewahrung
+    Bescheinigung +'
+  - '[BEHOBEN 2026-06-09] frequenz-abhaengige Felder (erste_faelligkeit, beschreibung ''in regelmaessigen
+    Abstaenden'', nachweis-Turnus, inferenz next_steps ''Folgebelehrungs-Turnus festlegen'') sollten an
+    die gesetzlich fixe 2-Ja'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -71,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — memory-only-Recherche durch Claude Opus 4.7 ohne Live-Web-Tools; §14-Wortlaut,
@@ -90,6 +90,10 @@ historie:
     (Pflichtnorm) umgestellt; Überschrift/fund'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): paragraph: ''§ 14'' korrigiert zu ''§ 13 i.V.m. §
   14'' — § 14 (Angaben zur Nachweisführung) ist nicht die Pflichtnorm; die eigentliche Nachweisführungspflicht
   steht in § 13 BtMVV (Live verifiziert gegen gesetze-im-internet.de) | link: von __14.html auf __13.html
@@ -170,3 +174,8 @@ validierung:
     5a Absatz 2'' (SAPV-/Substitutions-naehe). Fuer SAPV-/Intensivpflege-Settings kann die Normadressaten-Ei'
   - 'aufbewahrung_jahre bleibt null: § 13 Abs. 3 BtMVV nennt live 3 Jahre ab letzter Eintragung (verifiziert).
     Fuer den ambulanten Dienst greift keine BtMVV-Pflicht, daher null vertretbar; als Best-Practic'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

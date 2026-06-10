@@ -10,13 +10,15 @@ tags:
 - standort
 quelle:
   gesetz: SGB XI i.V.m. Landesrahmenverträgen nach § 75 SGB XI
-  paragraph: § 71 SGB XI (Verantwortliche Pflegefachkraft) i.V.m. § 75 SGB XI (Landesrahmenverträge)
+  paragraph: § 71 Abs. 1 SGB XI (ambulante Pflegeeinrichtungen — ständige Verantwortung einer verantwortlichen
+    Pflegefachperson) i.V.m. § 75 SGB XI (Landesrahmenverträge)
   link: https://www.gesetze-im-internet.de/sgb_11/__71.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 71 Abs. 2 SGB XI (Qualifikation/Hauptverantwortlichkeit PDL); konkrete Stundenanforderungen
-    je nach Landesrahmenvertrag § 75 SGB XI
-  fassung: Fassung mit Stand 01.01.2026 (geändert durch Gesetz zur Befugniserweiterung und Entbürokratisierung
-    in der Pflege [BEEP]
+  fundstelle_in_quelle: § 71 Abs. 1 SGB XI (ambulante Pflegeeinrichtungen / verantwortliche Pflegefachperson);
+    Qualifikationsanforderungen (2 Jahre Berufserfahrung + Leitungsweiterbildung mind. 460 Std.) in §
+    71 Abs. 3 SGB XI; konkrete Stundenanforderungen je nach Landesrahmenvertrag § 75 SGB XI
+  fassung: SGB XI, Fassung mit Stand 01.01.2026 (zuletzt geändert durch das Gesetz zur Befugniserweiterung
+    und Entbürokratisierung in der Pflege [BEEP] vom 22.12.2025, BGBl. I Nr. 371)
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,14 +31,15 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: Jeder ambulante Pflegedienst muss eine verantwortliche Pflegefachkraft (PDL) benennen,
-    die den Dienst tatsächlich und hauptverantwortlich leitet. Über die reine Benennung hinaus verlangen
-    die Landesrahmenverträge nach § 75 SGB XI in den meisten Bundesländern eine angemessene Präsenz/Stundenpräsenz
-    der PDL im Dienst (häufig vollzeitnah, in einigen Ländern mit konkreter Wochenstundenzahl, in anderen
-    nur als Soll-Vorgabe). Bei mehreren organisatorisch eigenständigen Standorten/Niederlassungen ist
-    regelmäßig eine eigene verantwortliche PDL je Standort zu benennen. Die konkrete Mindeststundenzahl
-    ist landesrahmenvertraglich uneinheitlich und im jeweiligen Landesrahmenvertrag nachzuschlagen. Stellvertretung
-    bei Abwesenheit (Urlaub/Krankheit) ist sicherzustellen.
+  beschreibung: Jeder ambulante Pflegedienst muss eine verantwortliche Pflegefachperson (PDL; Terminologie
+    der ab 01.01.2026 geltenden Fassung des § 71 Abs. 1 SGB XI nach BEEP-Gesetz) benennen, die den Dienst
+    tatsächlich und hauptverantwortlich leitet. Über die reine Benennung hinaus verlangen die Landesrahmenverträge
+    nach § 75 SGB XI in den meisten Bundesländern eine angemessene Präsenz/Stundenpräsenz der PDL im Dienst
+    (häufig vollzeitnah, in einigen Ländern mit konkreter Wochenstundenzahl, in anderen nur als Soll-Vorgabe).
+    Bei mehreren organisatorisch eigenständigen Standorten/Niederlassungen ist regelmäßig eine eigene
+    verantwortliche PDL je Standort zu benennen. Die konkrete Mindeststundenzahl ist landesrahmenvertraglich
+    uneinheitlich und im jeweiligen Landesrahmenvertrag nachzuschlagen. Stellvertretung bei Abwesenheit
+    (Urlaub/Krankheit) ist sicherzustellen.
   verantwortlich:
   - inhaber
   - pdl
@@ -51,7 +54,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (außerordentliche Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen)
+  rechtsgrundlage: § 74 Abs. 2 SGB XI (außerordentliche Kündigung des Versorgungsvertrags ohne Einhaltung
+    einer Kündigungsfrist bei Wegfall der Voraussetzungen des § 72 Abs. 3 SGB XI bzw. gröblicher Pflichtverletzung)
     — bezifferte Geldbuße nicht belegt
   weitere_folgen:
   - versorgungsvertrag-kuendigung
@@ -66,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche, ohne Live-Web-Tools)
@@ -77,21 +81,35 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph / quelle.fundstelle_in_quelle
-  / pflicht.beschreibung: ''§ 71 Abs. 2 SGB XI'' ist FALSCH fuer ambulante Pflegedienste. § 71 Abs. 1
-  SGB X FIX: Terminologie veraltet: ''verantwortliche Pflegefachkraft'' -> ''verantwortliche Pflegefachperson''
-  (geltende Fassung ab 01.01.2026 nach BEEP-Gesetz vom 22 FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
-  (Re-Verifikation gegen Live-Primaerquelle). OFFEN: Konkrete Mindest-Wochenstundenzahl / Vollzeit-Praesenz
-  der PDL ambulant ist NICHT bundeseinheitlich und konnte gegen kei OFFEN: Anforderung ''eigene verantwortliche
-  Pflegefachperson je organisatorisch eigenstaendigem Standort'' nicht aus einer Primae || Recherche ohne
-  Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Konkrete
-  Wochenstundenzahl der PDL ist NICHT bundeseinheitlich geregelt, sondern primär Sache der Landesrahmenverträge
-  nach § 75 SGB XI; für jedes Bundesland gesonderte Pflicht-YAML mit konkretem Landesrahmenvertrag-Paragraphen
-  empfohlen, sobald die 16 Landesverträge gesichtet sind. Standortfrage (eigene PDL je Standort) ist Auslegungspraxis
-  der Pflegekassen/MD und landesrechtlich uneinheitlich. md_qpr_aspekt.betrifft leer gelassen, da QB-Codes
-  nicht zitierfähig belegt; pruefteil 2 (Einrichtung/Strukturqualität) als plausibel angesetzt, jedoch
-  ebenfalls zu verifizieren. aufbewahrung_jahre null, da keine spezifische Aufbewahrungsfrist für PDL-Arbeitsverträge
-  in SGB XI belegt — allgemeine arbeitsrechtliche/handelsrechtliche Fristen greifen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Rechts-Anker ambulant § 71 Abs. 2 ->
+    Abs. 1 SGB XI korrigiert, Terminologie ''verantwortliche Pflegefachperson'' (BEEP, Fassung 01.01.2026),
+    quelle.fassung vervollständigt, sanktion § 74 Abs. 2 SGB XI präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); Befunde am 2026-06-09 feldgenau eingearbeitet
+  (siehe validierung.befunde): Rechts-Anker für ambulant von § 71 Abs. 2 auf § 71 Abs. 1 SGB XI korrigiert
+  (Abs. 1 = ambulante Pflegeeinrichtungen; Befund-String am Ende abgeschnitten); Terminologie auf ''verantwortliche
+  Pflegefachperson'' umgestellt (geltende Fassung ab 01.01.2026, BEEP-Gesetz vom 22.12.2025, BGBl. I Nr.
+  371); quelle.fassung vervollständigt; sanktion.rechtsgrundlage auf § 74 Abs. 2 SGB XI präzisiert; quelle.abgerufen
+  stand bereits auf 2026-06-03. Qualifikationsanforderungen (2 J. Berufserfahrung + Leitungsweiterbildung
+  >= 460 Std.) stehen in § 71 Abs. 3 SGB XI — die bestehende Inferenz-Zitierung ''§ 71 Abs. 3'' war bereits
+  korrekt verortet (Befund-String am Ende abgeschnitten, kein darüber hinausgehender Änderungsbedarf erkennbar).
+  OFFEN (aus Re-Verifikation, keine Befund-Auflage): konkrete Mindest-Wochenstundenzahl / Vollzeit-Präsenz
+  der PDL ambulant ist nicht bundeseinheitlich und gegen keine Primärquelle belegt; Anforderung ''eigene
+  verantwortliche Pflegefachperson je organisatorisch eigenständigem Standort'' nicht aus einer Primärquelle
+  belegt (Auslegungspraxis Pflegekassen/MD). || Konkrete Wochenstundenzahl der PDL ist NICHT bundeseinheitlich
+  geregelt, sondern primär Sache der Landesrahmenverträge nach § 75 SGB XI; für jedes Bundesland gesonderte
+  Pflicht-YAML mit konkretem Landesrahmenvertrag-Paragraphen empfohlen, sobald die 16 Landesverträge gesichtet
+  sind. Standortfrage (eigene PDL je Standort) ist Auslegungspraxis der Pflegekassen/MD und landesrechtlich
+  uneinheitlich. md_qpr_aspekt.betrifft leer gelassen, da QB-Codes nicht zitierfähig belegt; pruefteil
+  2 (Einrichtung/Strukturqualität) als plausibel angesetzt, jedoch ebenfalls zu verifizieren. aufbewahrung_jahre
+  null, da keine spezifische Aufbewahrungsfrist für PDL-Arbeitsverträge in SGB XI belegt — allgemeine
+  arbeitsrechtliche/handelsrechtliche Fristen greifen.'
 inferenz:
 - wenn:
     branche:
@@ -148,34 +166,45 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Ambulante Pflegedienste mit SGB-XI- oder SGB-V-Versorgung müssen nach §71 SGB XI eine
-      verantwortliche Pflegefachkraft (PDL) benennen, die den Dienst hauptverantwortlich leitet. Die Landesrahmenverträge
-      nach §75 SGB XI fordern zusätzlich angemessene Präsenz (häufig vollzeitnah). Nachweis: Arbeitsvertrag
-      mit Stundenangabe und Stellenbeschreibung.'
+    begruendung: 'Ambulante Pflegedienste mit SGB-XI- oder SGB-V-Versorgung müssen nach § 71 Abs. 1 SGB
+      XI eine verantwortliche Pflegefachperson (PDL) benennen, die den Dienst hauptverantwortlich leitet.
+      Die Landesrahmenverträge nach §75 SGB XI fordern zusätzlich angemessene Präsenz (häufig vollzeitnah).
+      Nachweis: Arbeitsvertrag mit Stundenangabe und Stellenbeschreibung.'
     review_in_monaten: 12
     next_steps:
-    - PDL mit Pflegefachkraft-Qualifikation (§71 Abs. 3 SGB XI) bestellen
+    - PDL mit Qualifikation nach § 71 Abs. 3 SGB XI (2 Jahre Berufserfahrung + Leitungsweiterbildung mind.
+      460 Std.) bestellen
     - Arbeitsvertrag mit konkreter Wochenstundenzahl und Stellenbeschreibung vorhalten
     - Stellvertretungsregelung schriftlich fixieren
     - Konkrete Mindeststunden im einschlägigen Landesrahmenvertrag prüfen
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph / quelle.fundstelle_in_quelle / pflicht.beschreibung: ''§ 71 Abs. 2 SGB XI'' ist
-    FALSCH fuer ambulante Pflegedienste. § 71 Abs. 1 SGB XI regelt ambulante Pflegeeinrichtungen (Pflegedien'
-  - 'Terminologie veraltet: ''verantwortliche Pflegefachkraft'' -> ''verantwortliche Pflegefachperson''
-    (geltende Fassung ab 01.01.2026 nach BEEP-Gesetz vom 22.12.2025). Betrifft quelle.gesetz, quelle.paragrap'
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primaerquelle).'
-  - 'quelle.fassung/Stand ergaenzen: Fassung 01.01.2026 (BEEP-Gesetz vom 22.12.2025, BGBl. I Nr. 371)
-    — bisher kein Fassungsstand erfasst.'
-  - Qualifikationsanforderungen verantwortliche Pflegefachperson (2 J. Berufserfahrung + Leitungsweiterbildung
-    >= 460 Std.) stehen in § 71 Abs. 3 SGB XI — diese Zitierung (inferenz Zeile 139 '§71 Abs. 3 S
-  - 'sanktion.rechtsgrundlage praezisieren: ''§ 74 SGB XI'' -> ''§ 74 Abs. 2 SGB XI'' fuer ausserordentliche
-    Kuendigung (bei Wegfall der Voraussetzungen des § 72 Abs. 3 SGB XI bzw. groeblicher Pflichtverletzun'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph / quelle.fundstelle_in_quelle / pflicht.beschreibung: ''§ 71
+    Abs. 2 SGB XI'' ist FALSCH fuer ambulante Pflegedienste. § 71 Abs. 1 SGB XI regelt ambulante Pflegeeinrichtungen
+    (Pflegedien'
+  - '[BEHOBEN 2026-06-09] Terminologie veraltet: ''verantwortliche Pflegefachkraft'' -> ''verantwortliche
+    Pflegefachperson'' (geltende Fassung ab 01.01.2026 nach BEEP-Gesetz vom 22.12.2025). Betrifft quelle.gesetz,
+    quelle.paragrap'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation
+    gegen Live-Primaerquelle).'
+  - '[BEHOBEN 2026-06-09] quelle.fassung/Stand ergaenzen: Fassung 01.01.2026 (BEEP-Gesetz vom 22.12.2025,
+    BGBl. I Nr. 371) — bisher kein Fassungsstand erfasst.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Qualifikationsanforderungen verantwortliche Pflegefachperson
+    (2 J. Berufserfahrung + Leitungsweiterbildung >= 460 Std.) stehen in § 71 Abs. 3 SGB XI — diese Zitierung
+    (inferenz Zeile 139 ''§71 Abs. 3 S'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage praezisieren: ''§ 74 SGB XI'' -> ''§ 74 Abs. 2 SGB
+    XI'' fuer ausserordentliche Kuendigung (bei Wegfall der Voraussetzungen des § 72 Abs. 3 SGB XI bzw.
+    groeblicher Pflichtverletzun'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

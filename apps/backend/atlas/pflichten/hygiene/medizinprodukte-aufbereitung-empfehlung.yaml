@@ -11,8 +11,8 @@ tags:
 - einmalprodukt-strategie
 quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV) i.V.m. KRINKO/BfArM-Empfehlung 2012
-  paragraph: § 8 MPBetreibV
-  link: https://www.gesetze-im-internet.de/mpbetreibv/__8.html
+  paragraph: § 8 MPBetreibV (Aufbereitung) i.V.m. § 19 Abs. 1 Nr. 4 MPBetreibV (Ordnungswidrigkeit)
+  link: https://www.gesetze-im-internet.de/mpbetreibv_2025/__8.html
   abgerufen: '2026-06-06'
   fundstelle_in_quelle: MPBetreibV § 8 Abs. 1 u. 2; KRINKO/BfArM-Empfehlung 2012 (Bundesgesundheitsblatt
     55:1244-1310), Kapitel 1 (Risikobewertung/Einstufung) und Kapitel 2 (Aufbereitungsprozess)
@@ -56,16 +56,15 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkrete Tatbestands-Ziffer für Verstoß gegen MPBetreibV
-    § 8 menschlich zu verifizieren
+  rechtsgrundlage: § 19 Abs. 1 Nr. 4 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG (Bußgeldnorm; Höchstbetrag
+    § 94 Abs. 5 MPDG = 30.000 EUR; § 92 MPDG nicht einschlägig)
   weitere_folgen:
   - haftpflicht
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
-  setzt_voraus:
-  - ifsg-§36-hygieneplan
+  setzt_voraus: []
 md_qpr_aspekt:
   betrifft:
   - qb4
@@ -75,7 +74,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KRINKO/BfArM 2012 + MPBetreibV § 8, Achse Verbands-Umsetzungshilfen ambulant)
@@ -85,6 +84,19 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion korrigiert (rechtsgrundlage
+    § 19 Abs. 1 Nr. 4 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG, geldbusse 30.000 EUR statt null; § 92
+    MPDG verworfen); quelle.link auf mpbetreibv_2025/__8.html aktualisiert (alter Pfad 404); quelle.paragraph
+    um § 19 MPBetreibV (OWi) ergänzt; abhaengigkeiten.setzt_voraus ''ifsg-§36-hygieneplan'' entfernt (ID
+    existiert nicht; § 36 IfSG erfasst ambulante Dienste nicht); inferenz-Hinweis ''Hygieneplan IfSG §
+    36'' auf § 113 SGB XI MuG + BioStoffV/TRBA 250 korrigiert.'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: YAML
   nennt ''MPDG § 92''. Korrekt: § 19 Abs. 1 Nr. 4 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG. § 92 MPDG
@@ -98,12 +110,15 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   auf die KRINKO/BfArM-Empfehlung 2012 (Bundesgesundheitsblatt 55:1244-1310). Verbands-Handlungshilfen
   (bpa, ABVP, DBfK, BIVA) liefern ambulant-taugliche Auslegung — sind aber Stufe 2 und gehören nicht in
   quelle.gesetz. Zentraler Praxis-Konsens dieser Hilfen: Strategie „Einmalprodukt statt eigene Aufbereitung"
-  für alles ab semikritisch. Sanktion: MPDG § 92 listet gestaffelte Bußgeldtatbestände; konkrete Maximalhöhe
-  für § 8-MPBetreibV-Verstoß nicht ohne Wortlaut-Prüfung zuordenbar — daher geldbusse_bis_eur: null. Aufbewahrungsfrist
-  für Aufbereitungs-Doku menschlich nachschlagen (vermutlich 5 Jahre analog MPBetreibV § 13 Bestandsverzeichnis).
-  MD-QPR-Aspekt qb4 ist konservativ gesetzt (Hygiene/Versorgungsprozesse) — exakter Sub-Aspekt im MD-QPR-Katalog
-  zu verifizieren. Folge-Pflichten potenziell separat anzulegen: Sachkundenachweis Aufbereitungspersonal,
-  Validierung Aufbereitungsverfahren, Bestandsverzeichnis MPBetreibV § 13, Einweisung MPBetreibV § 4.'
+  für alles ab semikritisch. Sanktion (verifiziert 2026-06-09): einschlägige Bußgeldnorm ist § 19 Abs.
+  1 Nr. 4 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG; Höchstbetrag § 94 Abs. 5 MPDG = 30.000 EUR (NICHT
+  § 92 MPDG). Hinweis: abhaengigkeiten.setzt_voraus ''ifsg-§36-hygieneplan'' wurde entfernt (ID existiert
+  nicht im Atlas; § 36 IfSG erfasst ambulante Dienste nicht — deren Hygieneplan-Pflicht folgt aus § 113
+  SGB XI MuG + BioStoffV/TRBA 250). Aufbewahrungsfrist für Aufbereitungs-Doku menschlich nachschlagen
+  (vermutlich 5 Jahre analog MPBetreibV § 13 Bestandsverzeichnis). MD-QPR-Aspekt qb4 ist konservativ gesetzt
+  (Hygiene/Versorgungsprozesse) — exakter Sub-Aspekt im MD-QPR-Katalog zu verifizieren. Folge-Pflichten
+  potenziell separat anzulegen: Sachkundenachweis Aufbereitungspersonal, Validierung Aufbereitungsverfahren,
+  Bestandsverzeichnis MPBetreibV § 13, Einweisung MPBetreibV § 4.'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: true
@@ -138,8 +153,9 @@ inferenz:
     next_steps:
     - 'Bei Erstanschaffung eines wiederverwendbaren Medizinprodukts: Profilfeld org.medizinprodukte_eigenbestand
       auf true setzen'
-    - Hygieneplan (IfSG § 36) sollte Wischdesinfektion fuer unkritische Produkte mit Hautkontakt bereits
-      abdecken
+    - 'Hygieneplan sollte Wischdesinfektion fuer unkritische Produkte mit Hautkontakt bereits abdecken
+      (Grundlage ambulant: § 113 SGB XI MuG + BioStoffV/TRBA 250; § 36 IfSG erfasst ambulante Dienste
+      nicht)'
     review_in_monaten: 12
 - wenn:
     branche:
@@ -158,23 +174,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage FALSCH: YAML nennt ''MPDG § 92''. Korrekt: § 19 Abs. 1 Nr. 4 MPBetreibV
-    i.V.m. § 94 Abs. 2 Nr. 10 MPDG. § 92 MPDG ist nicht die einschlägige Bußgeldnorm; § 94 MPDG ist die
-    Bußge'
-  - 'sanktion.geldbusse_bis_eur FALSCH (null): Korrekt 30000 — § 94 Abs. 5 MPDG nennt Höchstbetrag ''bis
-    zu dreißigtausend Euro'' für diese OWi-Kategorie. Die Aussage in recherche_notiz, die Maximalhöhe
-    sei '
-  - 'quelle.link VERALTET: __8.html (alte Pfadvariante) liefert HTTP 404. Aktueller stabiler Pfad: https://www.gesetze-im-internet.de/mpbetreibv_2025/__8.html'
-  - 'quelle.paragraph unvollständig: nur § 8 genannt; Sanktions-Norm § 19 MPBetreibV (OWi) fehlt vollständig.
-    § 19 ist die Ordnungswidrigkeiten-Norm der MPBetreibV (2025), nicht § 17 (= Software-Pflichten '
-  - 'abhaengigkeiten.setzt_voraus FALSCH: ''ifsg-§36-hygieneplan'' — § 36 IfSG erfasst ambulante Pflegedienste
-    NICHT. Die Hygiene-/Hygieneplan-Pflicht folgt für ambulant aus MuG §113 SGB XI + BioStoffV/TRBA '
-  - 'inferenz (Zeile 122) FALSCH: Verweis ''Hygieneplan (IfSG § 36)'' ist für ambulante Dienste unzutreffend
-    (§ 36 IfSG erfasst sie nicht) — auf MuG/§113 SGB XI + BioStoffV/TRBA 250 korrigieren.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: YAML nennt ''MPDG § 92''. Korrekt: § 19 Abs.
+    1 Nr. 4 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG. § 92 MPDG ist nicht die einschlägige Bußgeldnorm;
+    § 94 MPDG ist die Bußge'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur FALSCH (null): Korrekt 30000 — § 94 Abs. 5 MPDG nennt
+    Höchstbetrag ''bis zu dreißigtausend Euro'' für diese OWi-Kategorie. Die Aussage in recherche_notiz,
+    die Maximalhöhe sei '
+  - '[BEHOBEN 2026-06-09] quelle.link VERALTET: __8.html (alte Pfadvariante) liefert HTTP 404. Aktueller
+    stabiler Pfad: https://www.gesetze-im-internet.de/mpbetreibv_2025/__8.html'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph unvollständig: nur § 8 genannt; Sanktions-Norm § 19 MPBetreibV
+    (OWi) fehlt vollständig. § 19 ist die Ordnungswidrigkeiten-Norm der MPBetreibV (2025), nicht § 17
+    (= Software-Pflichten '
+  - '[BEHOBEN 2026-06-09] abhaengigkeiten.setzt_voraus FALSCH: ''ifsg-§36-hygieneplan'' — § 36 IfSG erfasst
+    ambulante Pflegedienste NICHT. Die Hygiene-/Hygieneplan-Pflicht folgt für ambulant aus MuG §113 SGB
+    XI + BioStoffV/TRBA '
+  - '[BEHOBEN 2026-06-09] inferenz (Zeile 122) FALSCH: Verweis ''Hygieneplan (IfSG § 36)'' ist für ambulante
+    Dienste unzutreffend (§ 36 IfSG erfasst sie nicht) — auf MuG/§113 SGB XI + BioStoffV/TRBA 250 korrigieren.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

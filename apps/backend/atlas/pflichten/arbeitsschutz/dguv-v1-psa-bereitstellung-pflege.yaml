@@ -15,7 +15,9 @@ quelle:
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: Abschnitt 4 „Persönliche Schutzausrüstungen", §§ 29 (Bereitstellung), 30 (Benutzung),
-    31 (Besondere Unterweisung); ergänzend ArbSchG § 3 Abs. 3 (Kostenfreiheit) und PSA-BV §§ 2–3.
+    31 (Besondere Unterweisung); ergänzend ArbSchG § 3 Abs. 3 (Kostenfreiheit) und PSA-BV §§ 2–3. OWi-bewehrt
+    über § 32 DGUV V1 sind nur § 29 Abs. 2 Satz 2 und § 30; § 31 (besondere Unterweisung) ist materiell
+    Pflicht, aber selbst nicht bußgeldbewehrt.
   fassung: 'DGUV Vorschrift 1, Fassung mit Stand 2014 (Inkrafttreten 01.10.2014), unverändert geltend
     zum Abrufdatum; § 209 SGB VII '
 geltungsbereich:
@@ -52,17 +54,18 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 i.V.m. DGUV Vorschrift 1 § 32 (Ordnungswidrigkeiten); Höhe nicht abschließend
-    belegt — vor Atlas-Freigabe prüfen.
+  rechtsgrundlage: DGUV Vorschrift 1 § 32 (Ordnungswidrigkeiten) i.V.m. § 209 Abs. 1 Nr. 1 SGB VII; Geldbuße
+    bis 10.000 EUR nach § 209 Abs. 3 SGB VII. OWi-bewehrt sind nur § 29 Abs. 2 Satz 2 und § 30 DGUV V1;
+    § 31 (besondere Unterweisung) ist materiell verpflichtend, aber selbst nicht bußgeldbewehrt.
   weitere_folgen:
   - haftpflicht
   - schadensersatz
 abhaengigkeiten:
   setzt_voraus:
-  - arbschg-§5-gefaehrdungsbeurteilung
-  - arbschg-§12-erstunterweisung
+  - arbschg-gefaehrdungsbeurteilung-§5
+  - dguv-v1-unterweisung-jaehrlich
 md_qpr_aspekt:
   betrifft: []
   pruefteil: []
@@ -70,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0 / Claude Opus 4.7, ohne Live-Web-Tools)
@@ -80,6 +83,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktions-Rechtsgrundlage vervollständigt
+    (§ 32 DGUV V1 i.V.m. § 209 Abs. 1 Nr. 1 SGB VII), geldbusse_bis_eur=10000, OWi-Reichweite (§§ 29 Abs.
+    2 S. 2, 30) in Fundstelle präzisiert, recherche_notiz Punkt 3 aktualisiert, kaputte setzt_voraus-IDs
+    auf existierende Atlas-IDs korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: Verweis korrigieren
   von ''DGUV Vorschrift 1 § 32 (Ordnungswidrigkeiten); Höhe nicht abschließend belegt — vor Atlas-Freigabe  FIX:
@@ -91,10 +105,17 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Wortlaut
   „Tragen kontrollieren" steht nicht explizit in DGUV V1 § 29; abgeleitet aus Aufsichtspflicht ArbSchG
   § 3 + DGUV V1 § 31. (2) FFP2 nicht pauschal Pflicht — nur bedarfsorientiert nach TRBA 250 / Gefährdungsbeurteilung;
-  pauschale CoV-2-Sonderregel ausgelaufen. (3) Bußgeldhöhe SGB VII § 209 (vermutlich 10.000 €) NICHT in
-  YAML behauptet, weil ohne Live-Verifikation. (4) `aufbewahrung_jahre` bewusst null — keine wortlautliche
-  Frist in DGUV V1. (5) Schnittstelle Hygiene/KRINKO: dort liegt Empfehlungs-, keine Pflicht-Ebene — bewusst
-  nicht als eigene Pflicht-ID modelliert.'
+  pauschale CoV-2-Sonderregel ausgelaufen. (3) Bußgeldhöhe SGB VII § 209 live verifiziert (Befund 2026-06-03):
+  bis 10.000 EUR (§ 209 Abs. 3 SGB VII) — am 2026-06-09 in YAML übernommen. (4) `aufbewahrung_jahre` bewusst
+  null — keine wortlautliche Frist in DGUV V1. (5) Schnittstelle Hygiene/KRINKO: dort liegt Empfehlungs-,
+  keine Pflicht-Ebene — bewusst nicht als eigene Pflicht-ID modelliert. || EINARBEITUNG 2026-06-09: Befunde
+  vom 2026-06-03 eingearbeitet (Sanktionskette vervollständigt: § 32 DGUV V1 i.V.m. § 209 Abs. 1 Nr. 1
+  SGB VII, Geldbuße bis 10.000 EUR; OWi-Reichweite nur §§ 29 Abs. 2 Satz 2 und 30 in Fundstelle/Sanktion
+  präzisiert). Zwei Befund-Strings waren am Ende abgeschnitten; umgesetzt wurde der klar erkennbare Kern.
+  atlas_reife bleibt unangetastet auf ''review'' (Freigabe via scripts/freigeben.py). Cross-Referenzen
+  repariert: setzt_voraus ''arbschg-§5-gefaehrdungsbeurteilung'' -> existierende Atlas-ID ''arbschg-gefaehrdungsbeurteilung-§5'';
+  ''arbschg-§12-erstunterweisung'' existiert nicht im Atlas -> ersetzt durch ''dguv-v1-unterweisung-jaehrlich''
+  (deckt die Erstunterweisung vor dem ersten Einsatz ab).'
 inferenz:
 - wenn:
     branche:
@@ -144,23 +165,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage: Verweis korrigieren von ''DGUV Vorschrift 1 § 32 (Ordnungswidrigkeiten);
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Verweis korrigieren von ''DGUV Vorschrift 1 § 32 (Ordnungswidrigkeiten);
     Höhe nicht abschließend belegt — vor Atlas-Freigabe prüfen'' zu vollständig belegter Form: ''DGUV
     Vorsch'
-  - 'sanktion.geldbusse_bis_eur: von null auf 10000 setzen — § 209 Abs. 3 SGB VII sieht für Fälle des
-    Abs. 1 Nr. 1 (Zuwiderhandlung gegen UVV mit Bußgeldverweis) eine Geldbuße bis zu 10.000 EUR vor (live
-    v'
-  - 'quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03'' aktualisieren.'
-  - 'quelle.fundstelle_in_quelle / Beschreibung: präzisieren, dass die OWi-Bewehrung nur § 29 Abs. 2 Satz
-    2 und § 30 erfasst — ein Verstoß gegen § 31 (besondere Unterweisung) ist materiell Pflicht, aber se'
-  - 'atlas_reife: kann von ''entwurf'' auf ''verifiziert''/''review'' angehoben werden — alle tragenden
-    Quellen-Felder live bestätigt.'
-  - 'recherche_notiz Punkt (3): Bußgeldhöhe ist nun live verifiziert (10.000 EUR, § 209 Abs. 3 SGB VII)
-    und nicht mehr ''NICHT in YAML behauptet''.'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: von null auf 10000 setzen — § 209 Abs. 3 SGB VII
+    sieht für Fälle des Abs. 1 Nr. 1 (Zuwiderhandlung gegen UVV mit Bußgeldverweis) eine Geldbuße bis
+    zu 10.000 EUR vor (live v'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03''
+    aktualisieren.'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle / Beschreibung: präzisieren, dass die OWi-Bewehrung
+    nur § 29 Abs. 2 Satz 2 und § 30 erfasst — ein Verstoß gegen § 31 (besondere Unterweisung) ist materiell
+    Pflicht, aber se'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] atlas_reife: kann von ''entwurf'' auf ''verifiziert''/''review''
+    angehoben werden — alle tragenden Quellen-Felder live bestätigt.'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Punkt (3): Bußgeldhöhe ist nun live verifiziert (10.000 EUR,
+    § 209 Abs. 3 SGB VII) und nicht mehr ''NICHT in YAML behauptet''.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

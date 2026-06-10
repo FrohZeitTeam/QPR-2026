@@ -11,10 +11,10 @@ tags:
 quelle:
   gesetz: DGUV Vorschrift 3 "Elektrische Anlagen und Betriebsmittel"
   paragraph: § 3 i.V.m. § 2 Abs. 3
-  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/51/dguv-vorschrift-3-elektrische-anlagen-und-betriebsmittel
+  link: https://publikationen.dguv.de/widgets/pdf/download/article/1052
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 2 Abs. 3 (Definition Elektrofachkraft), § 3 (Verantwortung Unternehmer), § 5
-    (Prüfungen)
+    (Prüfungen), § 9 (Ordnungswidrigkeiten – Verweis auf § 209 Abs. 1 Nr. 1 SGB VII)
   fassung: 'Fassung November 2012 (Inhalts-/Paragraphenstruktur unverändert: § 1 Geltungsbereich, § 2
     Begriffe, § 3 Grundsätze, § 4,'
 geltungsbereich:
@@ -51,10 +51,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 Abs. 1 Nr. 1 (Bußgeld bei Verstoß gegen Unfallverhütungsvorschriften)
-    — Höhe vor Atlas-Reife verifizieren
+  rechtsgrundlage: § 9 DGUV Vorschrift 3 (Ordnungswidrigkeiten) i.V.m. § 209 Abs. 1 Nr. 1 SGB VII — Geldbuße
+    bis 10.000 EUR nach § 209 Abs. 3 SGB VII
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -67,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -77,6 +77,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktions-Rechtsgrundlage auf § 9 DGUV
+    V3 i.V.m. § 209 Abs. 1 Nr. 1 SGB VII präzisiert, Bußgeld 10.000 EUR gesetzt, quelle.link auf amtliche
+    DGUV-V3-PDF ersetzt, fundstelle_in_quelle um § 9 ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: praeziser fassen.
   Bisher ''SGB VII § 209 Abs. 1 Nr. 1 ... — Hoehe vor Atlas-Reife verifizieren''. Korrekt: ''§ 9 DGUV
@@ -91,7 +101,10 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   Betriebsmittel (Richtwert 24 Monate Büro nach DGUV Info 203-070, Tabelle 1B) sind als separate Pflicht
   zu erfassen und sollten über setzt_voraus verlinkt werden (z.B. dguv-v3-§5-pruefung-ortsveraenderlich).
   Abgrenzung zu MPBetreibV/MPDG (STK/MTK medizinisch-elektrischer Geräte) ebenfalls separat. Externe Beauftragung
-  ist nach DGUV V3 zulässig — keine Pflicht zur internen EFK-Anstellung.'
+  ist nach DGUV V3 zulässig — keine Pflicht zur internen EFK-Anstellung. || BEFUND-EINARBEITUNG 2026-06-09:
+  quelle.link auf die amtliche DGUV-V3-PDF (publikationen.dguv.de/widgets/pdf/download/article/1052) gesetzt;
+  die im Befund empfohlene Ersatz-URL war am Stringende abgeschnitten, daher aus dem parallelen Befund
+  derselben Validierungswelle zu dguv-v3-pruefung-elektrische-geraete übernommen.'
 inferenz:
 - wenn:
     branche:
@@ -164,24 +177,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage: praeziser fassen. Bisher ''SGB VII § 209 Abs. 1 Nr. 1 ... — Hoehe vor Atlas-Reife
-    verifizieren''. Korrekt: ''§ 9 DGUV Vorschrift 3 (Ordnungswidrigkeiten) i.V.m. § 209 Abs. 1 Nr.'
-  - 'sanktion.geldbusse_bis_eur: von null auf 10000 setzen. Verifiziert: § 209 Abs. 3 SGB VII, Faelle
-    des Abs. 1 Nr. 1–3 (worunter Nr. 1 = UVV-Verstoss faellt) ''mit einer Geldbusse bis zu zehntausend
-    Euro'''
-  - 'quelle.link: ersetzen. Bisheriger Link (publikationen.dguv.de .../51/...) ist eine PDF-Download-Landingpage,
-    deren Inhalt nicht als Text auslesbar war. Empfohlen als zitierfaehige Primaerquelle der Pa'
-  - 'quelle.fundstelle_in_quelle: ergaenzen um ''§ 9 (Ordnungswidrigkeiten – Verweis auf § 209 Abs. 1
-    Nr. 1 SGB VII)''. Bisher nur § 2 Abs. 3, § 3, § 5 genannt — die OWi-Norm § 9 fehlte und ist fuer das
-    sank'
-  - 'quelle.abgerufen: auf 2026-06-03 aktualisieren (war 2026-05-31, Re-Verifikation gegen Live-Primaerquellen
-    erfolgt).'
-  - '§-Numerierung der EFK-Definition (§ 2 Abs. 3) bestaetigt: § 2 ''Begriffe'' gliedert sich Abs. 1 elektr.
-    Betriebsmittel, Abs. 2 elektrotechnische Regeln, Abs. 3 Elektrofachkraft. YAML war korrekt.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: praeziser fassen. Bisher ''SGB VII § 209 Abs. 1 Nr.
+    1 ... — Hoehe vor Atlas-Reife verifizieren''. Korrekt: ''§ 9 DGUV Vorschrift 3 (Ordnungswidrigkeiten)
+    i.V.m. § 209 Abs. 1 Nr.'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: von null auf 10000 setzen. Verifiziert: § 209 Abs.
+    3 SGB VII, Faelle des Abs. 1 Nr. 1–3 (worunter Nr. 1 = UVV-Verstoss faellt) ''mit einer Geldbusse
+    bis zu zehntausend Euro'''
+  - '[BEHOBEN 2026-06-09] quelle.link: ersetzen. Bisheriger Link (publikationen.dguv.de .../51/...) ist
+    eine PDF-Download-Landingpage, deren Inhalt nicht als Text auslesbar war. Empfohlen als zitierfaehige
+    Primaerquelle der Pa'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ergaenzen um ''§ 9 (Ordnungswidrigkeiten – Verweis
+    auf § 209 Abs. 1 Nr. 1 SGB VII)''. Bisher nur § 2 Abs. 3, § 3, § 5 genannt — die OWi-Norm § 9 fehlte
+    und ist fuer das sank'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: auf 2026-06-03 aktualisieren (war 2026-05-31,
+    Re-Verifikation gegen Live-Primaerquellen erfolgt).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] §-Numerierung der EFK-Definition (§ 2 Abs. 3) bestaetigt:
+    § 2 ''Begriffe'' gliedert sich Abs. 1 elektr. Betriebsmittel, Abs. 2 elektrotechnische Regeln, Abs.
+    3 Elektrofachkraft. YAML war korrekt.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

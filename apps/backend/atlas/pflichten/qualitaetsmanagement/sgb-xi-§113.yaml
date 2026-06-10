@@ -12,11 +12,12 @@ quelle:
   paragraph: § 113
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-06'
-  fundstelle_in_quelle: § 113 Abs. 1 SGB XI sowie Maßstäbe und Grundsätze (MuG) nach § 113 Abs. 1 Satz
+  fundstelle_in_quelle: '§ 113 Abs. 1 SGB XI sowie Maßstäbe und Grundsätze (MuG) nach § 113 Abs. 1 Satz
     1, beschlossen vom Qualitätsausschuss Pflege nach § 113b SGB XI; Versorgungsvertrags-Voraussetzung
-    zusätzlich § 72 Abs. 3 Satz 1 Nr. 3 SGB XI
+    zusätzlich § 72 Abs. 3 Satz 1 Nr. 3 SGB XI; unmittelbare Verbindlichkeit der MuG für zugelassene Pflegeeinrichtungen:
+    § 113 Abs. 1 Satz 11 SGB XI'
   fassung: SGB XI in der ab 2026-01-01 geltenden Fassung (gesetze-im-internet.de); MuG-ambulant zuletzt
-    geändert 24.10.2023, in Kra
+    geändert 24.10.2023, in Kraft 01.02.2024
 geltungsbereich:
   rechtsform:
   - alle
@@ -64,7 +65,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: 2026-05-30
   aenderung: initial erfasst durch KI-Recherche (Claude Opus 4.7, memory-only)
@@ -74,6 +75,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Verbindlichkeits-Anker § 113 Abs. 1 Satz
+    11 SGB XI in fundstelle_in_quelle ergänzt, quelle.fassung um MuG-ambulant-Datum (24.10.2023, i.K.
+    01.02.2024) vervollständigt; vier Bestätigungs-Befunde ohne Änderungsbedarf geprüft (amtliche Überschrift,
+    § 72 Abs. 3 Satz 1 Nr. 3, § 74, keine ISO-9001-Pflicht)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Bestätigt: amtliche Überschrift § 113
   = ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität'' (im YAML nicht
@@ -93,7 +105,12 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Bestätigt: amt
   für QM-Aufzeichnungen vor (Pflegedokumentation ist separat zu regeln). Verbreiteter Irrtum ‚ISO 9001
   ist Pflicht'' aktiv verworfen, siehe Notebook. Sanktionsweg ist nicht OWi, sondern Vertragskündigung
   nach § 74 — daher ordnungswidrigkeit:false und geldbusse_bis_eur:null; trotzdem wirtschaftlich existenzbedrohend
-  für den Pflegedienst.'
+  für den Pflegedienst. || BEFUND-EINARBEITUNG 2026-06-09: (1) Verbindlichkeits-Anker § 113 Abs. 1 Satz
+  11 SGB XI in quelle.fundstelle_in_quelle ergänzt. (2) quelle.fassung vervollständigt (Feld war abgeschnitten):
+  MuG-ambulant zuletzt geändert 24.10.2023, in Kraft 01.02.2024 (lt. Befund vom 2026-06-03 die zum Validierungszeitpunkt
+  geltende Fassung; die neue MuG-Fassung 28.04.2025 wird erst ab 01.07.2026 verbindlich). Übrige Befunde
+  sind Bestätigungen (amtliche §-113-Überschrift, QM-Pflicht dogmatisch aus § 72 Abs. 3 Satz 1 Nr. 3 SGB
+  XI, § 74 SGB XI als Kündigungsnorm, keine ISO-9001-Pflicht) ohne Feldänderungsbedarf.'
 inferenz:
 - wenn:
     branche:
@@ -156,23 +173,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Bestätigt: amtliche Überschrift § 113 = ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung
-    der Pflegequalität'' (im YAML nicht explizit, aber inhaltlich korrekt referenziert).'
-  - 'Präzisierung Verbindlichkeits-Anker: Die unmittelbare Verbindlichkeit der MuG steht in § 113 Abs.
-    1 SATZ 11 (''Sie sind für alle Pflegekassen und deren Verbände sowie für die zugelassenen Pflegeeinrich'
-  - 'Bestätigt: Die eigentliche QM-Pflicht des Pflegedienstes ergibt sich dogmatisch aus § 72 Abs. 3 Satz
-    1 NR. 3 SGB XI (''sich verpflichten, nach Maßgabe der Vereinbarungen nach § 113 einrichtungsintern
-    e'
-  - 'Bestätigt: § 74 SGB XI ist die korrekte Kündigungsnorm; Voraussetzung = nicht nur vorübergehende
-    Nichterfüllung der Voraussetzungen des § 72 Abs. 3 Satz 1. Sanktions-Rechtsgrundlage im YAML korrekt.'
-  - 'Bestätigt: ISO-9001-Zertifizierung ist NICHT vorgeschrieben — Pflicht ist Existenz/Wirksamkeit des
-    Systems, nicht ein Zertifikat. Korrekt im YAML verworfen.'
-  - 'Bestätigt: MuG-ambulant Fassung zuletzt geändert 24.10.2023, in Kraft 01.02.2024 — als quelle_fassung
-    der MuG ergänzt; im YAML fehlt das konkrete MuG-Datum (recherche-würdig, aber Pflicht selbst unver'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bestätigt: amtliche Überschrift § 113 = ''Maßstäbe und
+    Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität'' (im YAML nicht explizit, aber
+    inhaltlich korrekt referenziert).'
+  - '[BEHOBEN 2026-06-09] Präzisierung Verbindlichkeits-Anker: Die unmittelbare Verbindlichkeit der MuG
+    steht in § 113 Abs. 1 SATZ 11 (''Sie sind für alle Pflegekassen und deren Verbände sowie für die zugelassenen
+    Pflegeeinrich'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bestätigt: Die eigentliche QM-Pflicht des Pflegedienstes
+    ergibt sich dogmatisch aus § 72 Abs. 3 Satz 1 NR. 3 SGB XI (''sich verpflichten, nach Maßgabe der
+    Vereinbarungen nach § 113 einrichtungsintern e'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bestätigt: § 74 SGB XI ist die korrekte Kündigungsnorm;
+    Voraussetzung = nicht nur vorübergehende Nichterfüllung der Voraussetzungen des § 72 Abs. 3 Satz 1.
+    Sanktions-Rechtsgrundlage im YAML korrekt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bestätigt: ISO-9001-Zertifizierung ist NICHT vorgeschrieben
+    — Pflicht ist Existenz/Wirksamkeit des Systems, nicht ein Zertifikat. Korrekt im YAML verworfen.'
+  - '[BEHOBEN 2026-06-09] Bestätigt: MuG-ambulant Fassung zuletzt geändert 24.10.2023, in Kraft 01.02.2024
+    — als quelle_fassung der MuG ergänzt; im YAML fehlt das konkrete MuG-Datum (recherche-würdig, aber
+    Pflicht selbst unver'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

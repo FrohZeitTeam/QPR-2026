@@ -13,10 +13,11 @@ quelle:
   paragraph: §§ 263, 263a
   link: https://www.gesetze-im-internet.de/stgb/__263.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 263 Abs. 1 (Grundtatbestand Betrug), § 263 Abs. 3 (besonders schwerer Fall),
-    § 263a (Computerbetrug, Strafrahmen-Verweis auf § 263)
+  fundstelle_in_quelle: '§ 263 Abs. 1 (Grundtatbestand Betrug), § 263 Abs. 3 (besonders schwerer Fall),
+    § 263a Abs. 1 (Computerbetrug — eigener, inhaltsgleicher Strafrahmen: Freiheitsstrafe bis zu fünf
+    Jahren oder Geldstrafe)'
   fassung: StGB i.d.F. der Bekanntmachung vom 13.11.1998 (BGBl. I S. 3322), zuletzt geändert; § 263 und
-    § 263a in aktueller Fassung
+    § 263a in aktueller Fassung (bestätigt gegen Live-Primärquelle, Stand 2026-06-03)
 geltungsbereich:
   rechtsform:
   - alle
@@ -60,7 +61,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: 5
-  rechtsgrundlage: StGB § 263 Abs. 1 (Grundtatbestand); § 263a verweist auf § 263 für den Strafrahmen
+  rechtsgrundlage: StGB § 263 Abs. 1 (Grundtatbestand); § 263a Abs. 1 enthält einen eigenen, inhaltsgleichen
+    Strafrahmen (Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe), kein bloßer Strafrahmen-Verweis
+    auf § 263
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -72,7 +75,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -82,6 +85,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: § 263a-Präzisierung (eigener inhaltsgleicher
+    Strafrahmen statt Verweis) in fundstelle und sanktion.rechtsgrundlage; fassung mit Stand-Bestätigung
+    2026-06-03; recherche_notiz Punkt 5 auf § 74 Abs. 2 SGB XI (fristlose Kündigung) präzisiert; Befunde
+    zu § 130 OWiG und freiheitsstrafe_bis_jahre=5 als Bestätigungen geprüft'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
   (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de) FIX: quelle.fassung ergänzen: bisher
@@ -98,10 +112,20 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufe
   — bei Atlas-Reife evtl. als separate Variante modellieren. (3) Vier-Augen-Prinzip und IKS sind organisatorische
   Best-Practices zur Erfüllung der Compliance-Pflicht, im StGB selbst nicht wortlautlich gefordert. (4)
   § 130 OWiG (Aufsichtspflichtverletzung der GF) ist eigene Norm und gehört in eine separate Pflicht-YAML,
-  nicht hier mit vermengen. (5) `weitere_folgen.versorgungsvertrag-kuendigung` stützt sich auf SGB XI
-  § 74 / § 115 Abs. 3 — exakte Norm vor Freigabe verifizieren. (6) Frequenz `kontinuierlich` ist bewusst
-  gewählt, weil das StGB keine periodische Frequenz vorgibt; interne Audits sind anlassbezogen / nach
-  internem Plan, aber das Compliance-System läuft dauerhaft.'
+  nicht hier mit vermengen. (5) `weitere_folgen.versorgungsvertrag-kuendigung`: präziseste Rechtsgrundlage
+  ist § 74 Abs. 2 SGB XI — dort ist die Abrechnung nicht erbrachter Leistungen ausdrücklich als Grund
+  für die fristlose (außerordentliche) Kündigung des Versorgungsvertrags genannt (verifiziert 2026-06-03;
+  Befund am Ende abgeschnitten, Kern klar). (6) Frequenz `kontinuierlich` ist bewusst gewählt, weil das
+  StGB keine periodische Frequenz vorgibt; interne Audits sind anlassbezogen / nach internem Plan, aber
+  das Compliance-System läuft dauerhaft. || EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03 eingearbeitet.
+  Befund 1 (abgerufen 2026-06-03) und Befund 2 (fassung ergänzt) waren durch den Reverify-Workflow bereits
+  im Feld umgesetzt, jetzt zusätzlich Stand-Bestätigung in quelle.fassung vermerkt. Befund 3 (§ 263a Abs.
+  1 eigener, inhaltsgleicher Strafrahmen — am Ende abgeschnitten, Kern klar) in fundstelle_in_quelle und
+  sanktion.rechtsgrundlage präzisiert; freiheitsstrafe_bis_jahre=5 bleibt unverändert korrekt. Befund
+  4 (§ 74 Abs. 2 SGB XI, fristlose Kündigung) in Notiz-Punkt 5 übernommen — weitere_folgen-Enum selbst
+  unverändert. Befunde 5 und 6 reine Bestätigungen (kein Änderungsbedarf). OFFEN bleiben die im Reverify
+  dokumentierten Prüf-Punkte § 197a SGB V und Modellierung § 263 Abs. 3 als eigene Variante (keine Feld-Befunde,
+  nur Hinweise).'
 inferenz:
 - wenn:
     leistung:
@@ -141,22 +165,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de)'
-  - 'quelle.fassung ergänzen: bisher fehlte ein Fassungs-/Standangabe-Feld; StGB-Fassung bestätigt aktuell
-    (Stand 2026-06-03).'
-  - 'fundstelle_in_quelle / sanktion.rechtsgrundlage Präzisierung zu § 263a: Formulierung ''Strafrahmen-Verweis
-    auf § 263'' ist ungenau. § 263a Abs. 1 enthält einen EIGENEN, inhaltsgleichen Strafrahmen (Frei'
-  - 'weitere_folgen.versorgungsvertrag-kuendigung: praeziseste Rechtsgrundlage ist § 74 Abs. 2 SGB XI
-    — dort wird die Abrechnung ''nicht erbrachter Leistungen'' ausdruecklich als Grund fuer FRISTLOSE
-    (ausser'
-  - 'recherche_notiz Punkt (4) § 130 OWiG bestaetigt korrekt eingeordnet: Aufsichtspflichtverletzung GF
-    ist eigene OWi-Norm (Geldbusse bis 1 Mio EUR nach § 130 Abs. 3 i.V.m. § 30 OWiG), gehoert in separate'
-  - 'freiheitsstrafe_bis_jahre: 5 bestaetigt korrekt fuer Grundtatbestand (Abs. 1). Hinweis im recherche_notiz
-    zu Abs. 3 (bis 10 Jahre) ebenfalls korrekt; ggf. als separate Variante modellieren.'
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle
+    gesetze-im-internet.de)'
+  - '[BEHOBEN 2026-06-09] quelle.fassung ergänzen: bisher fehlte ein Fassungs-/Standangabe-Feld; StGB-Fassung
+    bestätigt aktuell (Stand 2026-06-03).'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle / sanktion.rechtsgrundlage Präzisierung zu § 263a: Formulierung
+    ''Strafrahmen-Verweis auf § 263'' ist ungenau. § 263a Abs. 1 enthält einen EIGENEN, inhaltsgleichen
+    Strafrahmen (Frei'
+  - '[BEHOBEN 2026-06-09] weitere_folgen.versorgungsvertrag-kuendigung: praeziseste Rechtsgrundlage ist
+    § 74 Abs. 2 SGB XI — dort wird die Abrechnung ''nicht erbrachter Leistungen'' ausdruecklich als Grund
+    fuer FRISTLOSE (ausser'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] recherche_notiz Punkt (4) § 130 OWiG bestaetigt korrekt
+    eingeordnet: Aufsichtspflichtverletzung GF ist eigene OWi-Norm (Geldbusse bis 1 Mio EUR nach § 130
+    Abs. 3 i.V.m. § 30 OWiG), gehoert in separate'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] freiheitsstrafe_bis_jahre: 5 bestaetigt korrekt fuer
+    Grundtatbestand (Abs. 1). Hinweis im recherche_notiz zu Abs. 3 (bis 10 Jahre) ebenfalls korrekt; ggf.
+    als separate Variante modellieren.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

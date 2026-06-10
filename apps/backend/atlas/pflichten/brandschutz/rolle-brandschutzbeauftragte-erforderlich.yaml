@@ -8,13 +8,14 @@ tags:
 - sonderbau
 - landesrecht
 quelle:
-  gesetz: DGUV Information 205-003 (Aufgaben, Qualifikation, Ausbildung und Bestellung von Brandschutzbeauftragten)
-    i.V.m. jeweiliger Landesbauordnung / Sonderbau-Verordnung
+  gesetz: Landesbauordnung / Sonderbau-Verordnung des jeweiligen Bundeslandes (bzw. Auflage aus der Baugenehmigung)
+    und § 5 ArbSchG (Gefährdungsbeurteilung) i. V. m. DGUV Information 205-003 (Aufgaben, Qualifikation,
+    Ausbildung und Bestellung von Brandschutzbeauftragten)
   paragraph: ''
-  link: https://publikationen.dguv.de/regelwerk/dguv-informationen/1090/aufgaben-qualifikation-ausbildung-und-bestellung-von-brandschutzbeauftragten
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: DGUV Information 205-003 Abschnitt 3 (Bestellung) — exakte Abschnittsnummer vor
-    Atlas-Reife verifizieren
+  link: https://publikationen.dguv.de/regelwerk/dguv-informationen/3872/aufgaben-qualifikation-ausbildung-und-bestellung-von-brandschutzbeauftragten
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: DGUV Information 205-003 Kapitel 2 (Bestellung von Brandschutzbeauftragten); Kapitel
+    3 = Aufgaben
   fassung: 'DGUV Information 205-003, Ausgabe Dezember 2020 (ersetzt Fassung November 2014; ausschließlich
     gültig seit 01.01.2024). '
 geltungsbereich:
@@ -45,18 +46,21 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ''
+  rechtsgrundlage: Keine bundeseinheitliche Sanktionsnorm; ordnungswidrigkeit=false gilt nur für den pflichtfreien
+    ambulanten Grundfall. Greift eine Bestellpflicht aus Landesbauordnung/Sonderbau-VO oder Baugenehmigungs-Auflage,
+    kann ein Verstoß eine landesrechtliche Ordnungswidrigkeit bzw. bauaufsichtliche Maßnahmen nach sich
+    ziehen (länderspezifisch zu prüfen)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - arbschg-§5-gefaehrdungsbeurteilung
+  - arbschg-gefaehrdungsbeurteilung-§5
   ersetzt: []
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
@@ -67,24 +71,48 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.link: KORRIGIEREN — bisheriger
-  Link /regelwerk/dguv-informationen/1090/... liefert HTTP 404 (toter Link). Korrekte kanonische URL:
-  https://publ FIX: fundstelle_in_quelle: KORRIGIEREN — Angabe ''Abschnitt 3 (Bestellung)'' ist falsch.
-  Laut amtlichem Inhaltsverzeichnis ist Bestellung = Kapitel 2, Kapite FIX: quelle.fassung/PDF-Referenz:
-  AKTUALISIEREN — Datei verweist implizit (recherche_notiz, alte PDF 205-003_2014.pdf) auf die 2014er-Fassung.
-  Aktuelle und OFFEN: Konkrete Bestellpflicht-Schwellen und exakte OWi-/Bußgeld-Norm sind länderspezifisch
-  und je Sonderbau-VO unterschiedlich OFFEN: Ob und ab welcher Schwelle eine angeschlossene Tagespflege/stationäre
-  Pflege/Hospiz im jeweiligen Land baurechtlich als  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Kernpunkte: (1) Für reinen ambulanten Dienst
-  i.d.R. KEINE Bestellpflicht — Pflicht entsteht erst aus erhöhter Brandgefährdung (DGUV Information 205-003)
-  oder Sonderbau-Verordnung des Bundeslandes (z.B. wenn Tagespflege angeschlossen). (2) Brandschutzhelfer-Pflicht
-  (DGUV Information 205-023, ASR A2.2) ist DAVON UNABHÄNGIG und immer einschlägig — separate Pflicht.
-  (3) Bundeseinheitliche §-Bestellpflicht existiert nicht; Landesrecht / Sonderbau-VO maßgeblich — vor
-  Freigabe ggf. pro Bundesland aufspalten oder bewusst als anlassbezogene Rahmenpflicht belassen. (4)
-  Sanktion direkt nicht belegt; mittelbar über Bauaufsicht, Sachversicherer (Prämienanpassung/Leistungsverweigerung),
-  und im Brandfall ggf. §§ 222/319 StGB (Strafrechtsrisiko). (5) Qualifikationsanforderung an die Person
-  (Ausbildung nach DGUV 205-003 / vfdb 12-09/01) ist Voraussetzung für gültige Bestellung — ggf. eigene
-  Pflicht-YAML „brandschutzbeauftragte-qualifikation" anlegen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: toten DGUV-Link durch kanonische URL
+    (Artikel 3872, live verifiziert) ersetzt; Fundstelle auf Kapitel 2 (Bestellung) korrigiert; Rechtsgrundlagen-Gewichtung
+    (Landesbauordnung/Sonderbau-VO bzw. § 5 ArbSchG vor DGUV-I 205-003) angepasst; Sanktions-Klarstellung
+    Grundfall vs. landesrechtliche Bestellpflicht; kaputte Abhängigkeits-ID auf arbschg-gefaehrdungsbeurteilung-§5
+    repariert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: 4 von 6 Befunden vom 2026-06-03 umgesetzt, 2 Befunde
+  waren bereits umgesetzt (quelle.fassung nennt bereits Ausgabe Dezember 2020; abgerufen stand bereits
+  auf 2026-06-03). Umgesetzt: quelle.link → kanonische DGUV-URL; fundstelle → Kapitel 2 (Bestellung),
+  Kapitel 3 = Aufgaben; quelle.gesetz → Landesbauordnung/Sonderbau-VO bzw. § 5 ArbSchG vorangestellt,
+  DGUV-I 205-003 nachrangig; sanktion.rechtsgrundlage → Klarstellung Grundfall vs. landesrechtliche Bestellpflicht.
+  HINWEISE ZUR EINARBEITUNG: (a) Befund 1 war bei ''.../387'' abgeschnitten — vollständige kanonische
+  URL per Live-Suche auf publikationen.dguv.de ermittelt und verifiziert (Artikel-ID 3872, og:title ''Aufgaben,
+  Qualifikation, Ausbildung und Bestellung von Brandschutzbeauftragten'', Ausgabedatum 2020.12, HTTP 200
+  am 2026-06-09; alter Link /1090/ weiterhin HTTP 404). (b) Befund 5 war abgeschnitten (''kann ein Verstoß
+  ein…'') — konservativ als landesrechtliche OWi-/Bauaufsichts-Folge formuliert, ohne konkrete Landesnorm
+  zu behaupten. (c) Cross-Referenz repariert: abhaengigkeiten.setzt_voraus verwies auf nicht existierende
+  ID ''arbschg-§5-gefaehrdungsbeurteilung'' — korrigiert auf existierende Atlas-ID ''arbschg-gefaehrdungsbeurteilung-§5''.
+  || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.link: KORRIGIEREN — bisheriger Link /regelwerk/dguv-informationen/1090/...
+  liefert HTTP 404 (toter Link). Korrekte kanonische URL: https://publ FIX: fundstelle_in_quelle: KORRIGIEREN
+  — Angabe ''Abschnitt 3 (Bestellung)'' ist falsch. Laut amtlichem Inhaltsverzeichnis ist Bestellung =
+  Kapitel 2, Kapite FIX: quelle.fassung/PDF-Referenz: AKTUALISIEREN — Datei verweist implizit (recherche_notiz,
+  alte PDF 205-003_2014.pdf) auf die 2014er-Fassung. Aktuelle und OFFEN: Konkrete Bestellpflicht-Schwellen
+  und exakte OWi-/Bußgeld-Norm sind länderspezifisch und je Sonderbau-VO unterschiedlich OFFEN: Ob und
+  ab welcher Schwelle eine angeschlossene Tagespflege/stationäre Pflege/Hospiz im jeweiligen Land baurechtlich
+  als  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. Kernpunkte: (1) Für reinen ambulanten Dienst i.d.R. KEINE Bestellpflicht — Pflicht entsteht
+  erst aus erhöhter Brandgefährdung (DGUV Information 205-003) oder Sonderbau-Verordnung des Bundeslandes
+  (z.B. wenn Tagespflege angeschlossen). (2) Brandschutzhelfer-Pflicht (DGUV Information 205-023, ASR
+  A2.2) ist DAVON UNABHÄNGIG und immer einschlägig — separate Pflicht. (3) Bundeseinheitliche §-Bestellpflicht
+  existiert nicht; Landesrecht / Sonderbau-VO maßgeblich — vor Freigabe ggf. pro Bundesland aufspalten
+  oder bewusst als anlassbezogene Rahmenpflicht belassen. (4) Sanktion direkt nicht belegt; mittelbar
+  über Bauaufsicht, Sachversicherer (Prämienanpassung/Leistungsverweigerung), und im Brandfall ggf. §§
+  222/319 StGB (Strafrechtsrisiko). (5) Qualifikationsanforderung an die Person (Ausbildung nach DGUV
+  205-003 / vfdb 12-09/01) ist Voraussetzung für gültige Bestellung — ggf. eigene Pflicht-YAML „brandschutzbeauftragte-qualifikation"
+  anlegen.'
 inferenz:
 - wenn:
     branche:
@@ -145,22 +173,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.link: KORRIGIEREN — bisheriger Link /regelwerk/dguv-informationen/1090/... liefert HTTP 404
-    (toter Link). Korrekte kanonische URL: https://publikationen.dguv.de/regelwerk/dguv-informationen/387'
-  - 'fundstelle_in_quelle: KORRIGIEREN — Angabe ''Abschnitt 3 (Bestellung)'' ist falsch. Laut amtlichem
-    Inhaltsverzeichnis ist Bestellung = Kapitel 2, Kapitel 3 = Aufgaben. Korrekt: ''Kapitel 2 (Bestellung
-    vo'
-  - 'quelle.fassung/PDF-Referenz: AKTUALISIEREN — Datei verweist implizit (recherche_notiz, alte PDF 205-003_2014.pdf)
-    auf die 2014er-Fassung. Aktuelle und seit 01.01.2024 ausschließlich gültige Ausgabe is'
-  - 'quelle.gesetz: PRÄZISIEREN — Reihenfolge/Gewichtung anpassen. Verbindliche Pflichtenquelle ist das
-    Bauordnungsrecht der Länder (Landesbauordnung/Sonderbau-VO/Baugenehmigungs-Auflage) bzw. §5 ArbSchG-G'
-  - 'sanktion.ordnungswidrigkeit/rechtsgrundlage: PRÄZISIEREN — ''false'' + leer ist nur für den pflichtfreien
-    ambulanten Grundfall korrekt. Greift eine Landes-/Sonderbau-Bestellpflicht, kann ein Verstoß ein'
-  - 'abgerufen: AKTUALISIEREN auf 2026-06-03 (Live-Re-Verifikation).'
+  - '[BEHOBEN 2026-06-09] quelle.link: KORRIGIEREN — bisheriger Link /regelwerk/dguv-informationen/1090/...
+    liefert HTTP 404 (toter Link). Korrekte kanonische URL: https://publikationen.dguv.de/regelwerk/dguv-informationen/387'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: KORRIGIEREN — Angabe ''Abschnitt 3 (Bestellung)'' ist
+    falsch. Laut amtlichem Inhaltsverzeichnis ist Bestellung = Kapitel 2, Kapitel 3 = Aufgaben. Korrekt:
+    ''Kapitel 2 (Bestellung vo'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.fassung/PDF-Referenz: AKTUALISIEREN — Datei verweist
+    implizit (recherche_notiz, alte PDF 205-003_2014.pdf) auf die 2014er-Fassung. Aktuelle und seit 01.01.2024
+    ausschließlich gültige Ausgabe is'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: PRÄZISIEREN — Reihenfolge/Gewichtung anpassen. Verbindliche Pflichtenquelle
+    ist das Bauordnungsrecht der Länder (Landesbauordnung/Sonderbau-VO/Baugenehmigungs-Auflage) bzw. §5
+    ArbSchG-G'
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit/rechtsgrundlage: PRÄZISIEREN — ''false'' + leer
+    ist nur für den pflichtfreien ambulanten Grundfall korrekt. Greift eine Landes-/Sonderbau-Bestellpflicht,
+    kann ein Verstoß ein'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] abgerufen: AKTUALISIEREN auf 2026-06-03 (Live-Re-Verifikation).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

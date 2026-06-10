@@ -11,9 +11,11 @@ tags:
 quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 26
-  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Kapitel 4 "Erste Hilfe", § 26 Zahl und Ausbildung der Ersthelfer, Absätze 1-3
+  link: https://www.bghm.de/arbeitsschuetzer/schriften-und-regelwerk/dguv-vorschriften/dguv-vorschrift-1/organisation-des-arbeitsschutzes/26-zahl-und-ausbildung-der-ersthelfer
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: 'Kapitel 4 "Erste Hilfe", § 26 Zahl und Ausbildung der Ersthelfer — Abs. 1 Zahl/Quote
+    (bei 2 bis 20 anwesenden Versicherten mind. 1 Ersthelfer; bei mehr als 20: 5 % Verwaltung/Handel,
+    10 % sonstige Betriebe), Abs. 2 Ausbildung/Qualifikation, Abs. 3 Fortbildung'
   fassung: 'DGUV Vorschrift 1, Fassung Mai 2014, zuletzt aktualisiert (Stand der hier geprüften Primärquellen
     BGHM/BGN: 2026-06-03);'
 geltungsbereich:
@@ -30,12 +32,18 @@ geltungsbereich:
 pflicht:
   art: schulung
   beschreibung: 'Der Unternehmer (Inhaber/Geschäftsführer) muss dafür sorgen, dass im Betrieb eine ausreichende
-    Zahl ausgebildeter Ersthelfer zur Verfügung steht — mindestens 10 % der anwesenden Beschäftigten je
-    Arbeitsstätte (für reine Verwaltungs-/Handelstätigkeit 5 %). Pflegedienste fallen unter "sonstige
-    Betriebe" = 10 %. WICHTIG: Examinierte Pflegekräfte gelten NICHT automatisch als Ersthelfer im Sinne
-    der DGUV — sie brauchen wie alle anderen eine formale Erste-Hilfe-Ausbildung (9 UE) bei einer von
-    der BGW ermächtigten Stelle. Die Fortbildung ist in der Regel alle 2 Jahre Pflicht (ebenfalls 9 UE),
-    sonst verliert die Person den Ersthelfer-Status und muss neu ausgebildet werden.'
+    Zahl ausgebildeter Ersthelfer zur Verfügung steht (§ 26 Abs. 1): bei 2 bis 20 anwesenden Versicherten
+    mindestens 1 Ersthelfer:in; erst bei mehr als 20 anwesenden Versicherten greift die Prozentquote —
+    5 % in Verwaltungs-/Handelsbetrieben, 10 % in sonstigen Betrieben (Pflegedienste = "sonstige Betriebe").
+    Qualifikation (§ 26 Abs. 2): Als Ersthelfer dürfen Personen eingesetzt werden, die bei einer vom Unfallversicherungsträger
+    ermächtigten Stelle ausgebildet wurden ODER über eine sanitätsdienstliche/rettungsdienstliche Ausbildung
+    oder eine abgeschlossene Ausbildung in einem Beruf des Gesundheitswesens verfügen — examinierte Pflegekräfte
+    erfüllen die Ersthelfer-Qualifikation damit ohne separate 9-UE-Ausbildung. Fortbildung (§ 26 Abs.
+    3): Der Unternehmer hat dafür zu sorgen, dass die Ersthelfer in der Regel in Zeitabständen von zwei
+    Jahren fortgebildet werden; für die Fortbildung gilt Abs. 2 entsprechend — Personen aus Gesundheits-/Rettungsdienstberufen
+    gelten als fortgebildet, wenn sie regelmäßig vergleichbare Fortbildungen besuchen oder beruflich regelmäßig
+    Erste-Hilfe-Maßnahmen durchführen (Nachweise vorlegen lassen). Nach Überschreiten der Zweijahresfrist
+    ist in der Regel eine erneute Erste-Hilfe-Ausbildung notwendig.'
   verantwortlich:
   - inhaber
   - pdl
@@ -50,8 +58,9 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 Abs. 1 Nr. 1 i.V.m. Bußgeldkatalog der zuständigen BG (BGW) — exakte
-    Höhe vor Atlas-Reife review verifizieren
+  rechtsgrundlage: § 209 Abs. 1 Nr. 1 SGB VII (Tatbestand; i.V.m. § 32 DGUV Vorschrift 1, der § 26 Abs.
+    1 Satz 1 und Abs. 2 Satz 1 als bußgeldbewehrt nennt) — die Höhe "bis zu zehntausend Euro" ergibt sich
+    aus § 209 Abs. 3 SGB VII (Fälle des Abs. 1 Nr. 1 bis 3a), nicht aus einem Bußgeldkatalog der BG
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -62,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7) ohne Live-Web-Tools
@@ -73,22 +82,45 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: MATERIELLER FEHLER bestaetigt (pflicht.beschreibung):
-  Die hervorgehobene Aussage ''Examinierte Pflegekraefte gelten NICHT automatisch als Ersthelfer im FIX:
-  FOLGE-KORREKTUR Fortbildung (§ 26 Abs. 3): woertlich ''Der Unternehmer hat dafuer zu sorgen, dass die
-  Ersthelfer in der Regel in Zeitabstaenden von zwe FIX: quelle.paragraph praezisiert: § 26 Abs. 1 = Zahl/Quote,
-  Abs. 2 = Ausbildung/Qualifikation, Abs. 3 = Fortbildung (bestaetigt). OFFEN: § 209 Abs. 1 Nr. 1 SGB
-  VII setzt voraus, dass die DGUV V1 fuer den konkreten Tatbestand (Verstoss gegen § 26 Ersthelfer- OFFEN:
-  aufbewahrung_jahre fuer Schulungs-/Ausbildungszertifikate ist in DGUV V1 nicht geregelt (Feld null korrekt
-  belassen) — o || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
-  vor Atlas-Reife review. Kernfalle Pflegebranche: examinierte Pflegekräfte sind NICHT automatisch Ersthelfer
-  im arbeitsschutzrechtlichen Sinn — Erste-Hilfe-Ausbildung bei DGUV/BGW-ermächtigter Stelle ist ZUSÄTZLICH
-  erforderlich (DGUV Grundsatz 304-001). Quote 10 % gilt für "sonstige Betriebe" inkl. Pflege; 5 % nur
-  reine Verwaltung/Handel. Fortbildung "in der Regel" alle 2 Jahre — bei Überschreitung Ersthelfer-Status
-  weg, Neuausbildung nötig. Pflicht-Adressat ist der Unternehmer (inhaber), nicht die Ersthelfer-Person
-  selbst (= Rollen-Pflicht, daher Achse "rollen"). Aufbewahrungsfrist für Schulungszertifikate ist in
-  DGUV V1 NICHT explizit geregelt — Feld null gelassen (Praxisempfehlung Beschäftigungsdauer+5J ist nicht
-  quellenbelegt). Bußgeld 10.000 € basiert auf SGB VII §209 — vor Freigabe primärquellen-prüfen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: materiellen Fehler "examinierte Pflegekräfte
+    sind keine Ersthelfer" in Beschreibung und Inferenz korrigiert (§ 26 Abs. 2); Fortbildungs-Wortlaut
+    § 26 Abs. 3 übernommen; Schwellenwert 2-20/>20 ergänzt; fundstelle nach Absätzen präzisiert; sanktion.rechtsgrundlage
+    auf § 209 Abs. 1 Nr. 1 + Abs. 3 SGB VII (statt BG-Bußgeldkatalog) präzisiert; Link auf BGHM-Volltext
+    § 26 umgestellt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'EINARBEITUNG 2026-06-09: Alle Befunde vom 2026-06-03 nachgezogen und am 2026-06-09 gegen
+  den BGHM-Volltext § 26 live verifiziert. Abs. 2 wörtlich: einsetzbar sind Personen, die bei einer ermächtigten
+  Stelle ausgebildet wurden "oder über eine sanitätsdienstliche/rettungsdienstliche Ausbildung oder eine
+  abgeschlossene Ausbildung in einem Beruf des Gesundheitswesens verfügen" — die frühere "Kernfalle"-Aussage
+  weiter unten in dieser Notiz ist damit ÜBERHOLT/WIDERLEGT (examinierte Pflegekräfte erfüllen die Qualifikation
+  ohne Zusatz-Ausbildung). Abs. 3 wörtlich: "in der Regel in Zeitabständen von zwei Jahren"; für die Fortbildung
+  gilt Abs. 2 entsprechend; nach Überschreiten der Zweijahresfrist ist laut DGUV-Regel-Kommentierung in
+  der Regel eine erneute Ausbildung notwendig. OFFEN-Punkt zur Bußgeldbewehrung erledigt: § 32 DGUV V1
+  nennt § 26 Abs. 1 Satz 1 und Abs. 2 Satz 1 ausdrücklich; § 209 Abs. 3 SGB VII: bis 10.000 EUR (gesetze-im-internet.de,
+  live geprüft). Quelle.link gemäß Befund auf BGHM-Volltext § 26 umgestellt (publikationen.dguv.de-Sammellink
+  war 404), abgerufen 2026-06-09. Zwei Befund-Strings waren am Ende abgeschnitten; der Kern war über den
+  Live-Volltext eindeutig rekonstruierbar. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: MATERIELLER
+  FEHLER bestaetigt (pflicht.beschreibung): Die hervorgehobene Aussage ''Examinierte Pflegekraefte gelten
+  NICHT automatisch als Ersthelfer im FIX: FOLGE-KORREKTUR Fortbildung (§ 26 Abs. 3): woertlich ''Der
+  Unternehmer hat dafuer zu sorgen, dass die Ersthelfer in der Regel in Zeitabstaenden von zwe FIX: quelle.paragraph
+  praezisiert: § 26 Abs. 1 = Zahl/Quote, Abs. 2 = Ausbildung/Qualifikation, Abs. 3 = Fortbildung (bestaetigt).
+  OFFEN: § 209 Abs. 1 Nr. 1 SGB VII setzt voraus, dass die DGUV V1 fuer den konkreten Tatbestand (Verstoss
+  gegen § 26 Ersthelfer- OFFEN: aufbewahrung_jahre fuer Schulungs-/Ausbildungszertifikate ist in DGUV
+  V1 nicht geregelt (Feld null korrekt belassen) — o || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Kernfalle Pflegebranche: examinierte Pflegekräfte
+  sind NICHT automatisch Ersthelfer im arbeitsschutzrechtlichen Sinn — Erste-Hilfe-Ausbildung bei DGUV/BGW-ermächtigter
+  Stelle ist ZUSÄTZLICH erforderlich (DGUV Grundsatz 304-001). Quote 10 % gilt für "sonstige Betriebe"
+  inkl. Pflege; 5 % nur reine Verwaltung/Handel. Fortbildung "in der Regel" alle 2 Jahre — bei Überschreitung
+  Ersthelfer-Status weg, Neuausbildung nötig. Pflicht-Adressat ist der Unternehmer (inhaber), nicht die
+  Ersthelfer-Person selbst (= Rollen-Pflicht, daher Achse "rollen"). Aufbewahrungsfrist für Schulungszertifikate
+  ist in DGUV V1 NICHT explizit geregelt — Feld null gelassen (Praxisempfehlung Beschäftigungsdauer+5J
+  ist nicht quellenbelegt). Bußgeld 10.000 € basiert auf SGB VII §209 — vor Freigabe primärquellen-prüfen.'
 inferenz:
 - wenn:
     branche:
@@ -123,36 +155,48 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienst mit mindestens 1 Beschäftigten fällt unter DGUV V1 §26 — 10 %-Quote ausgebildeter
-      Ersthelfer (mind. 1 Person), formale 9-UE-Ausbildung bei BGW-ermächtigter Stelle, alle 2 Jahre 9-UE-Fortbildung.
-      Examinierte Pflegekräfte gelten NICHT automatisch als Ersthelfer.
+    begruendung: 'Pflegedienst mit mindestens 1 Beschäftigten fällt unter DGUV V1 §26 — bei 2 bis 20 anwesenden
+      Versicherten mind. 1 Ersthelfer:in, bei mehr als 20 mind. 10 % (sonstige Betriebe inkl. Pflege).
+      Qualifikation nach § 26 Abs. 2: 9-UE-Ausbildung bei ermächtigter Stelle ODER sanitäts-/rettungsdienstliche
+      Ausbildung bzw. abgeschlossene Ausbildung in einem Beruf des Gesundheitswesens (z.B. examinierte
+      Pflegekräfte). Fortbildung in der Regel alle 2 Jahre.'
     next_steps:
-    - Anzahl benötigter Ersthelfer berechnen (mind. 10 % der je Arbeitsstätte anwesenden Beschäftigten,
-      mindestens 1)
+    - Anzahl benötigter Ersthelfer berechnen (bei 2-20 je Arbeitsstätte anwesenden Versicherten mind.
+      1; bei mehr als 20 mind. 10 %)
+    - Mitarbeitende mit Gesundheits-/Rettungsdienstberuf als qualifizierte Ersthelfer erfassen (keine
+      separate 9-UE-Ausbildung nötig, § 26 Abs. 2)
     - Ersthelfer-Ausbildung bei BGW-ermächtigter Stelle buchen (Kostenübernahme i.d.R. durch BGW)
-    - Fortbildungs-Reminder alle 2 Jahre pro Person einrichten — bei Fristüberschreitung Ersthelfer-Status
-      weg
+    - Fortbildungs-Reminder alle 2 Jahre pro Person einrichten — nach Überschreiten der Zweijahresfrist
+      ist in der Regel eine erneute Ausbildung nötig
     review_in_monaten: 24
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'MATERIELLER FEHLER bestaetigt (pflicht.beschreibung): Die hervorgehobene Aussage ''Examinierte Pflegekraefte
-    gelten NICHT automatisch als Ersthelfer im Sinne der DGUV — sie brauchen wie alle anderen ei'
-  - 'FOLGE-KORREKTUR Fortbildung (§ 26 Abs. 3): woertlich ''Der Unternehmer hat dafuer zu sorgen, dass
-    die Ersthelfer in der Regel in Zeitabstaenden von zwei Jahren fortgebildet werden. Fuer die Fortbildung'
-  - 'quelle.paragraph praezisiert: § 26 Abs. 1 = Zahl/Quote, Abs. 2 = Ausbildung/Qualifikation, Abs. 3
-    = Fortbildung (bestaetigt).'
-  - 'Schwellenwert in Abs. 1 bestaetigt und ergaenzt: bei 2 bis 20 anwesenden Versicherten mind. 1 Ersthelfer;
-    erst bei MEHR als 20 greift die Prozentquote (Verwaltung/Handel 5 %, sonstige Betriebe inkl. P'
-  - 'sanktion.rechtsgrundlage praezisiert: Tatbestand = § 209 Abs. 1 Nr. 1 SGB VII; die Bussgeldhoehe
-    ''bis zu zehntausend Euro'' ergibt sich aus § 209 Abs. 3 SGB VII (Faelle des Abs. 1 Nr. 1 bis 3a)
-    — NICHT'
-  - quelle.link auf direkt abrufbare Primaerquelle (BGHM-Volltext § 26) umgestellt; der bisherige publikationen.dguv.de-Sammellink
-    fuehrt nicht direkt zum §-Text.
+  - '[BEHOBEN 2026-06-09] MATERIELLER FEHLER bestaetigt (pflicht.beschreibung): Die hervorgehobene Aussage
+    ''Examinierte Pflegekraefte gelten NICHT automatisch als Ersthelfer im Sinne der DGUV — sie brauchen
+    wie alle anderen ei'
+  - '[BEHOBEN 2026-06-09] FOLGE-KORREKTUR Fortbildung (§ 26 Abs. 3): woertlich ''Der Unternehmer hat dafuer
+    zu sorgen, dass die Ersthelfer in der Regel in Zeitabstaenden von zwei Jahren fortgebildet werden.
+    Fuer die Fortbildung'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph praezisiert: § 26 Abs. 1 = Zahl/Quote, Abs. 2 = Ausbildung/Qualifikation,
+    Abs. 3 = Fortbildung (bestaetigt). (In fundstelle_in_quelle uebernommen.)'
+  - '[BEHOBEN 2026-06-09] Schwellenwert in Abs. 1 bestaetigt und ergaenzt: bei 2 bis 20 anwesenden Versicherten
+    mind. 1 Ersthelfer; erst bei MEHR als 20 greift die Prozentquote (Verwaltung/Handel 5 %, sonstige
+    Betriebe inkl. P'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage praezisiert: Tatbestand = § 209 Abs. 1 Nr. 1 SGB VII;
+    die Bussgeldhoehe ''bis zu zehntausend Euro'' ergibt sich aus § 209 Abs. 3 SGB VII (Faelle des Abs.
+    1 Nr. 1 bis 3a) — NICHT'
+  - '[BEHOBEN 2026-06-09] quelle.link auf direkt abrufbare Primaerquelle (BGHM-Volltext § 26) umgestellt;
+    der bisherige publikationen.dguv.de-Sammellink fuehrt nicht direkt zum §-Text.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

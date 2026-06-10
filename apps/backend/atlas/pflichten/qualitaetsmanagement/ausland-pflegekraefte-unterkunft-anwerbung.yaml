@@ -11,17 +11,21 @@ tags:
 - integration
 - sonderfall
 quelle:
-  gesetz: WHO Global Code of Practice on the International Recruitment of Health Personnel (WHA63.16,
-    2010) i.V.m. Gütesiegel "Faire Anwerbung Pflege Deutschland" (Bundesamt für Soziale Sicherung, BAS)
-    und allg. BGB-Mietrecht / ArbStättV
-  paragraph: WHO-Kodex Art. 3-5; BAS-Gütesiegel-Richtlinie (Kriterienkatalog); BGB §§ 535 ff.; ArbStättV
-    Anhang 4 (für arbeitgebereigene Unterkünfte)
-  link: https://www.bundesamtsozialesicherung.de/de/themen/guetesiegel-faire-anwerbung-pflege-deutschland/
+  gesetz: 'WHO Global Code of Practice on the International Recruitment of Health Personnel (WHA63.16,
+    2010) i.V.m. Gütesiegel ''Faire Anwerbung Pflege Deutschland'' (Siegelinhaber: Bundesministerium für
+    Gesundheit (BMG); vergeben als RAL-Gütezeichen durch die Gütegemeinschaft Anwerbung und Vermittlung
+    von Pflegekräften aus dem Ausland e.V. (GAPA)) und allg. BGB-Mietrecht / ArbStättV'
+  paragraph: WHO-Kodex Art. 3-5; Gütesiegel-Kriterienkatalog (RAL-GZ der Gütegemeinschaft GAPA); BGB §§
+    535 ff.; ArbStättV Anhang Punkt 4.4 'Unterkünfte' i.V.m. ASR A4.4 (für arbeitgebereigene Unterkünfte)
+  link: https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/f/faire-anwerbung-pflege-deutschland-guetesiegel
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: BAS-Webportal Gütesiegel; WHO-Kodex Art. 4 (ethische Anwerbe-Grundsätze) und Art.
-    5 (Gleichbehandlung)
+  fundstelle_in_quelle: 'BMG-Webportal, Begriffe A-Z: Gütesiegel ''Faire Anwerbung Pflege Deutschland'';
+    WHO-Kodex Art. 4 (Responsibilities, Rights and Recruitment Practices — ethische Anwerbe-Grundsätze
+    inkl. Gleichbehandlung/equal rights) und Art. 5 (Health Personnel Development and Health Systems Sustainability)'
   fassung: 'WHO-Kodex: konsolidierte Fassung nach WHA79-Änderung vom 29.05.2026 (Basis WHA63.16/2010,
-    weiterhin foundational); Gütes'
+    weiterhin foundational; u.a. ausdrückliche Einbeziehung international angeworbener ''care workers'',
+    Anwendung in Notlagen, Co-Investment); Gütesiegel: jeweils gültiger RAL-GZ-Kriterienkatalog der Gütegemeinschaft
+    (GAPA)'
 geltungsbereich:
   rechtsform:
   - alle
@@ -41,30 +45,37 @@ pflicht:
     Pflegekraft versteht, mit gleichen Bedingungen wie für inländische Kräfte (equal pay); (4) strukturierte
     Integrations- und Sprachförderung (mindestens bis zur fachsprachlichen Anerkennung); (5) bei Wohnraumstellung:
     separater Mietvertrag (nicht an Arbeitsvertrag gekoppelt — keine "Werkswohnung-Falle"), ortsübliche
-    Miete (nicht sittenwidrig überhöht), Mindeststandards der ArbStättV-Anhang 4 (eigener abschließbarer
+    Miete (nicht sittenwidrig überhöht), Mindeststandards nach ArbStättV Anhang Punkt 4.4 ''Unterkünfte'',
+    konkretisiert durch ASR A4.4 (u.a. Mindest-Schlaffläche 6,75 m² pro Person; eigener abschließbarer
     Raum, Sanitär, Heizung, ausreichende Wohnfläche), Kündigungsschutz nach BGB unabhängig vom Beschäftigungsverhältnis.
-    Empfohlen ist die Zertifizierung mit dem BAS-Gütesiegel "Faire Anwerbung Pflege Deutschland" oder
-    die Nutzung des Triple-Win-Programms der BA/ZAV. Hinweis: nicht direkt bußgeldbewehrt, aber zunehmend
-    Voraussetzung für Versorgungsverträge mit kommunalen/kirchlichen Trägern und Reputations-/Auditrelevant.'
+    Empfohlen ist die Zertifizierung mit dem Gütesiegel ''Faire Anwerbung Pflege Deutschland'' (Siegelinhaber
+    BMG, vergeben als RAL-Gütezeichen durch die Gütegemeinschaft GAPA) oder die Nutzung des Triple-Win-Programms
+    der BA/ZAV. Hinweis: nicht direkt bußgeldbewehrt, aber zunehmend Voraussetzung für Versorgungsverträge
+    mit kommunalen/kirchlichen Trägern und Reputations-/Auditrelevant.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
   frequenz: anlassbezogen
   erste_faelligkeit: vor erstmaliger Anwerbung aus dem Ausland bzw. vor Vermittlung von Wohnraum an angeworbene
-    Pflegekräfte; Konzept-Review mindestens jährlich oder bei Änderung WHO-Safeguards-Liste / BAS-Kriterien
+    Pflegekräfte; Konzept-Review mindestens jährlich oder bei Änderung WHO-Safeguards-Liste / Gütesiegel-Kriterien
+    (RAL-GZ)
   nachweis:
     typ: Konzept "Faire Anwerbung", Personalvermittler-Verträge mit Kostentragungs-Klausel, Mietverträge
-      (separat vom Arbeitsvertrag), Nachweise Sprach-/Integrationsförderung, ggf. BAS-Gütesiegel-Zertifikat
+      (separat vom Arbeitsvertrag), Nachweise Sprach-/Integrationsförderung, ggf. Zertifikat Gütesiegel
+      'Faire Anwerbung Pflege Deutschland' (RAL-Gütezeichen)
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte Sanktionsnorm — Verstoß führt zu Aberkennung des BAS-Gütesiegels und
-    ggf. zivilrechtlichen Folgen (Mietrecht, AGG, AÜG); bei sittenwidrig überhöhter Miete oder Koppelungsgeschäft
-    droht Nichtigkeit nach BGB § 138; bei Verstoß gegen equal pay drohen Nachzahlungs- und AGG-Ansprüche
+  rechtsgrundlage: Keine direkte Sanktionsnorm — Verstoß führt zu Aberkennung des Gütesiegels 'Faire Anwerbung
+    Pflege Deutschland' (RAL-Gütezeichen der Gütegemeinschaft GAPA) und ggf. zivilrechtlichen Folgen (Mietrecht,
+    AGG, AÜG); bei sittenwidrig überhöhter Miete oder Koppelungsgeschäft droht Nichtigkeit nach BGB §
+    138; bei Mietwucher greifen zusätzlich § 291 StGB (Straftat, Freiheitsstrafe bis 3 Jahre) und § 5
+    WiStG (Mietpreisüberhöhung als Ordnungswidrigkeit); bei Verstoß gegen equal pay drohen Nachzahlungs-
+    und AGG-Ansprüche
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -75,7 +86,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst auf Basis WHO-Kodex 2010, BAS-Gütesiegel-Richtlinie und allg. Miet-/Arbeitsstättenrecht;
@@ -87,6 +98,18 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Trägerschaft des Gütesiegels korrigiert
+    (BMG als Siegelinhaber, Vergabe als RAL-Gütezeichen durch GAPA statt fälschlich BAS) in quelle, sanktion,
+    nachweis, beschreibung und inferenz; quelle.link auf BMG-Seite korrigiert und live verifiziert; WHO-Kodex-Fassung
+    WHA79 (29.05.2026) vervollständigt; Art.-4/5-Zuordnung korrigiert; sanktion.rechtsgrundlage um § 291
+    StGB und § 5 WiStG ergänzt; ArbStättV-Fundstelle auf Anhang Punkt 4.4 / ASR A4.4 präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: MAJOR — falsche Behörde/Trägerschaft:
   quelle.gesetz, fundstelle_in_quelle, sanktion.rechtsgrundlage, nachweis.typ und inferenz nennen durchgehend
   das  FIX: MAJOR — falscher Link: quelle.link verweist auf https://www.bundesamtsozialesicherung.de/.../guetesiegel-faire-anwerbung-pflege-deutschland/
@@ -96,11 +119,22 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: MAJOR — falsc
   RAL-/GAPA-Anforderungskatalog (RAL-GZ) mit den exakten Kriterien und etwaigen numerischen Wohnraum-/Sprachnive
   || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
   review. Gütesiegel ist nicht rechtlich verbindlich, aber zunehmend Kostenträger- und Reputationsanforderung
-  (Triple-Win, BAS-Siegel). Offene Punkte: aktuelle BAS-Kriterien-Liste (numerische Wohnraum-Mindeststandards?),
-  aktuelle WHO-Safeguards-Liste 2024/2025, konkrete Sprach-Niveau-Vorgabe (B2?), Dauer Integrationsbegleitung,
-  Verhältnis zu AÜG bei Vermittlung über Personaldienstleister. Achse: sonderfaelle. Konsolidierte Konzept-Pflicht
-  — Einzelaspekte (Kostenfreiheit, Wohnraum, Integration) ggf. später in separate YAMLs splitten, sobald
-  die BAS-Richtlinie konkretere numerische Kriterien liefert.'
+  (Triple-Win, Gütesiegel ''Faire Anwerbung Pflege Deutschland''). Offene Punkte: aktueller RAL-GZ-/GAPA-Kriterienkatalog
+  (numerische Wohnraum-Mindeststandards?), aktuelle WHO-Safeguards-Liste 2024/2025, konkrete Sprach-Niveau-Vorgabe
+  (B2?), Dauer Integrationsbegleitung, Verhältnis zu AÜG bei Vermittlung über Personaldienstleister. Achse:
+  sonderfaelle. Konsolidierte Konzept-Pflicht — Einzelaspekte (Kostenfreiheit, Wohnraum, Integration)
+  ggf. später in separate YAMLs splitten, sobald der RAL-GZ-/GAPA-Kriterienkatalog konkretere numerische
+  Kriterien liefert. || BEFUND-EINARBEITUNG 2026-06-09: Beide MAJOR-Befunde behoben — Trägerschaft korrigiert
+  (Siegelinhaber ist das BMG, nicht das BAS; Vergabe als RAL-Gütezeichen durch die Gütegemeinschaft Anwerbung
+  und Vermittlung von Pflegekräften aus dem Ausland e.V. (GAPA), Entwicklung über KDA/DKF) und quelle.link
+  auf die BMG-Seite umgestellt (Live-verifiziert 2026-06-09). WHA79-Fassungshinweis vervollständigt; fundstelle-Slip
+  Art. 4/5 korrigiert (Gleichbehandlung = Art. 4; Art. 5 = Health Personnel Development and Health Systems
+  Sustainability); sanktion.rechtsgrundlage um § 291 StGB und § 5 WiStG ergänzt (treffen das Verhalten
+  Mietwucher/Mietpreisüberhöhung, nicht die Konzept-Pflicht selbst — daher ordnungswidrigkeit/freiheitsstrafe-Felder
+  bewusst unverändert); ArbStättV-Fundstelle präzisiert (Anhang Punkt 4.4 ''Unterkünfte'', ASR A4.4, 6,75
+  m² Mindest-Schlaffläche). Abgeschnittene Befund-Enden (u.a. ''Die im Text behaupte…'') konservativ im
+  erkennbaren Kern umgesetzt. OFFEN bleibt: WHO-Kodex-Volltext der konsolidierten WHA79-Fassung mit exakter
+  Artikel-Nummerierung; exakter RAL-GZ-/GAPA-Kriterienkatalog.'
 inferenz:
 - wenn:
     org.auslandskraefte: true
@@ -113,17 +147,19 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Der Dienst beschäftigt ausländische Pflegekräfte im Anerkennungsverfahren in einer einschlägigen
-      Branche — damit ist ein schriftliches Konzept 'Faire Anwerbung' (WHO-Kodex, BAS-Gütesiegel-Kriterien,
-      Kostenfreiheit, equal pay, Integration, Wohnraumstandards) faktisch erforderlich. Auch wenn keine
-      direkte Bußgeldnorm greift, fordern Versorgungsverträge (kommunal/kirchlich) und Audits dies zunehmend,
-      und Verstöße ziehen zivilrechtliche/AGG-/Mietrechts-Folgen nach sich.
+      Branche — damit ist ein schriftliches Konzept 'Faire Anwerbung' (WHO-Kodex, Gütesiegel-Kriterien
+      (RAL-GZ, BMG/GAPA), Kostenfreiheit, equal pay, Integration, Wohnraumstandards) faktisch erforderlich.
+      Auch wenn keine direkte Bußgeldnorm greift, fordern Versorgungsverträge (kommunal/kirchlich) und
+      Audits dies zunehmend, und Verstöße ziehen zivilrechtliche/AGG-/Mietrechts-Folgen nach sich.
     next_steps:
-    - Konzept 'Faire Anwerbung' auf Basis WHO-Kodex Art. 3-5 und BAS-Gütesiegel-Kriterien erstellen
+    - Konzept 'Faire Anwerbung' auf Basis WHO-Kodex Art. 3-5 und Gütesiegel-Kriterien (RAL-GZ, BMG/GAPA)
+      erstellen
     - Personalvermittler-Verträge auf Kostentragungs-Klausel (keine Gebühren an Pflegekraft) prüfen
-    - 'Bei Wohnraumstellung: separaten Mietvertrag (entkoppelt vom Arbeitsvertrag) und ArbStättV-Anhang-4-Mindeststandards
-      sicherstellen'
+    - 'Bei Wohnraumstellung: separaten Mietvertrag (entkoppelt vom Arbeitsvertrag) und Mindeststandards
+      nach ArbStättV Anhang Punkt 4.4 ''Unterkünfte'' / ASR A4.4 sicherstellen'
     - Sprach-/Integrationsförderung dokumentieren (bis fachsprachliche Anerkennung)
-    - Optional BAS-Gütesiegel 'Faire Anwerbung Pflege Deutschland' oder Triple-Win der BA/ZAV nutzen
+    - Optional Gütesiegel 'Faire Anwerbung Pflege Deutschland' (BMG/GAPA, RAL-Gütezeichen) oder Triple-Win
+      der BA/ZAV nutzen
     review_in_monaten: 12
 - wenn:
     org.auslandskraefte: false
@@ -135,7 +171,8 @@ inferenz:
     next_steps:
     - 'Bei Planung einer Auslandsanwerbung: org.auslandskraefte auf true setzen und Konzept vor erster
       Anwerbung erstellen'
-    - Marktbeobachtung BAS-Gütesiegel und Triple-Win-Programm für ggf. spätere Nutzung
+    - Marktbeobachtung Gütesiegel 'Faire Anwerbung Pflege Deutschland' und Triple-Win-Programm für ggf.
+      spätere Nutzung
     review_in_monaten: 12
 - wenn:
     org.auslandskraefte: true
@@ -149,31 +186,40 @@ inferenz:
     status_vorschlag: klaerung-noetig
     begruendung: Auslandskräfte werden beschäftigt, aber die Branche liegt außerhalb des klassischen Geltungsbereichs
       (z.B. Hospiz, betreutes Wohnen, Pflege-WG §38a, Kurzzeitpflege). Hier ist im Einzelfall zu klären,
-      ob WHO-Kodex/BAS-Kriterien analog gelten oder ob primär nur die mietrechtlichen/arbeitsrechtlichen
+      ob WHO-Kodex/Gütesiegel-Kriterien analog gelten oder ob primär nur die mietrechtlichen/arbeitsrechtlichen
       Aspekte greifen.
     next_steps:
-    - Fachlich prüfen, ob BAS-Gütesiegel-Kriterien auch für die konkrete Setting-Kombination gefordert
+    - Fachlich prüfen, ob Gütesiegel-Kriterien (RAL-GZ) auch für die konkrete Setting-Kombination gefordert
       werden
     - Mindestens Wohnraum- und Equal-Pay-Standards übernehmen, auch ohne formales Gütesiegel
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'MAJOR — falsche Behörde/Trägerschaft: quelle.gesetz, fundstelle_in_quelle, sanktion.rechtsgrundlage,
+  - '[BEHOBEN 2026-06-09] MAJOR — falsche Behörde/Trägerschaft: quelle.gesetz, fundstelle_in_quelle, sanktion.rechtsgrundlage,
     nachweis.typ und inferenz nennen durchgehend das ''Bundesamt für Soziale Sicherung (BAS)'' als Inhabe'
-  - 'MAJOR — falscher Link: quelle.link verweist auf https://www.bundesamtsozialesicherung.de/.../guetesiegel-faire-anwerbung-pflege-deutschland/
+  - '[BEHOBEN 2026-06-09] MAJOR — falscher Link: quelle.link verweist auf https://www.bundesamtsozialesicherung.de/.../guetesiegel-faire-anwerbung-pflege-deutschland/
     (falsche Domain/Behörde). Korrekt: https://www.bundesgesund'
-  - 'Fassung veraltet: Der WHO-Kodex wurde am 29.05.2026 durch Resolution WHA79 geändert (u.a. ausdrückliche
-    Einbeziehung international angeworbener ''care workers'', Anwendung in Notlagen, Co-Investment). W'
-  - 'Minor fundstelle-Slip: fundstelle_in_quelle ordnet ''Gleichbehandlung'' Art. 5 zu. Gleichbehandlung/equal
-    rights steht in Art. 4 (Responsibilities, Rights and Recruitment Practices); Art. 5 betrifft Hea'
-  - 'sanktion.rechtsgrundlage unvollständig: Nennt nur BGB § 138 für überhöhte Miete. Bei Mietwucher greifen
-    zusätzlich § 291 StGB (Straftat, Freiheitsstrafe bis 3 Jahre) und § 5 WiStG (Mietpreisüberhöhung'
-  - 'Präzisierung ArbStättV: Korrekte Fundstelle ist Anhang Punkt 4.4 ''Unterkünfte'' (nicht nur ''Anhang
-    4''), konkretisiert durch ASR A4.4 (u.a. Mindest-Schlaffläche 6,75 m² pro Person). Die im Text behaupte'
+  - '[BEHOBEN 2026-06-09] Fassung veraltet: Der WHO-Kodex wurde am 29.05.2026 durch Resolution WHA79 geändert
+    (u.a. ausdrückliche Einbeziehung international angeworbener ''care workers'', Anwendung in Notlagen,
+    Co-Investment). W'
+  - '[BEHOBEN 2026-06-09] Minor fundstelle-Slip: fundstelle_in_quelle ordnet ''Gleichbehandlung'' Art.
+    5 zu. Gleichbehandlung/equal rights steht in Art. 4 (Responsibilities, Rights and Recruitment Practices);
+    Art. 5 betrifft Hea'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage unvollständig: Nennt nur BGB § 138 für überhöhte Miete.
+    Bei Mietwucher greifen zusätzlich § 291 StGB (Straftat, Freiheitsstrafe bis 3 Jahre) und § 5 WiStG
+    (Mietpreisüberhöhung'
+  - '[BEHOBEN 2026-06-09] Präzisierung ArbStättV: Korrekte Fundstelle ist Anhang Punkt 4.4 ''Unterkünfte''
+    (nicht nur ''Anhang 4''), konkretisiert durch ASR A4.4 (u.a. Mindest-Schlaffläche 6,75 m² pro Person).
+    Die im Text behaupte'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

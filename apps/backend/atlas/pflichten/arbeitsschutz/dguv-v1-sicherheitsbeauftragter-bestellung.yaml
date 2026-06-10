@@ -68,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
@@ -86,6 +86,10 @@ historie:
     auf Primärquelle '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: Primat auf § 22 SGB VII umgestellt
   (höherrangiges, neu gefasstes Gesetz), DGUV V1 § 20 als nachrangig/konkretisierend nachgeordnet — gegen
   gesetze-im-internet.de §22 verifiziert | quelle.paragraph: auf § 22 Abs. 1 SGB VII (i.V.m. § 20 DGUV
@@ -204,3 +208,8 @@ validierung:
     geltungsbereich.groesse.min_beschaeftigte=21 sowie der inferenz-Block (lte:20 / gte:21) bilde'
   - DGUV V1 § 20 ist Stand 06.06.2026 noch nicht reform-synchron ('mehr als 20'); im Korrektur-Record
     korrekt als nachrangig/zu beobachten markiert.
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

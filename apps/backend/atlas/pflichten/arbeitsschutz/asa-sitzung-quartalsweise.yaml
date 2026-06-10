@@ -9,11 +9,13 @@ tags:
 - protokoll
 - lebenszyklus
 quelle:
-  gesetz: Arbeitssicherheitsgesetz (ASiG)
+  gesetz: Gesetz über Betriebsärzte, Sicherheitsingenieure und andere Fachkräfte für Arbeitssicherheit
+    (Arbeitssicherheitsgesetz - ASiG)
   paragraph: § 11
   link: https://www.gesetze-im-internet.de/asig/__11.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 11 ASiG — Arbeitsschutzausschuss
+  fundstelle_in_quelle: '§ 11 ASiG — amtliche Überschrift: „Arbeitsschutzausschuß“ (mit ß); anteilige
+    Teilzeitzählung im zweiten Halbsatz von Satz 1'
   fassung: Aktuelle konsolidierte Fassung gesetze-im-internet.de (Stand 2026-06-03); § 11 ASiG inhaltlich
     seit Jahren unverändert
 geltungsbereich:
@@ -31,11 +33,13 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: protokoll
-  beschreibung: 'Pflegedienste mit mehr als 20 Beschäftigten (inkl. Teilzeit, i.d.R. Kopfzahl) müssen
-    einen Arbeitsschutzausschuss (ASA) bilden und mindestens einmal pro Quartal tagen lassen. Teilnehmende:
-    Arbeitgeber oder Beauftragte:r, zwei Betriebsratsmitglieder (sofern vorhanden), Betriebsarzt, Fachkraft
-    für Arbeitssicherheit, Sicherheitsbeauftragte. Über jede Sitzung ist ein Protokoll zu führen (Branchenpraxis),
-    das bei Begehungen durch Berufsgenossenschaft oder Gewerbeaufsicht vorzuzeigen ist.'
+  beschreibung: 'Pflegedienste mit mehr als 20 Beschäftigten müssen einen Arbeitsschutzausschuss (ASA)
+    bilden und mindestens einmal pro Quartal tagen lassen. Zählweise nach § 11 ASiG: anteilig, NICHT reine
+    Kopfzahl — Teilzeitbeschäftigte mit einer regelmäßigen wöchentlichen Arbeitszeit von nicht mehr als
+    20 Stunden zählen mit 0,5, von nicht mehr als 30 Stunden mit 0,75. Teilnehmende: Arbeitgeber oder
+    Beauftragte:r, zwei Betriebsratsmitglieder (sofern vorhanden), Betriebsarzt, Fachkraft für Arbeitssicherheit,
+    Sicherheitsbeauftragte. Über jede Sitzung ist ein Protokoll zu führen (Branchenpraxis), das bei Begehungen
+    durch Berufsgenossenschaft oder Gewerbeaufsicht vorzuzeigen ist.'
   verantwortlich:
   - inhaber
   - pdl
@@ -43,8 +47,9 @@ pflicht:
   - betriebsarzt
   - sicherheitsbeauftragte
   frequenz: quartal
-  erste_faelligkeit: sobald Schwelle von mehr als 20 Beschäftigten dauerhaft überschritten ist (erste
-    ASA-Sitzung binnen 3 Monaten nach Überschreiten)
+  erste_faelligkeit: sobald die Schwelle von mehr als 20 Beschäftigten (gewichtete Beschäftigtenzahl nach
+    § 11 ASiG, anteilige Teilzeitzählung) dauerhaft überschritten ist (erste ASA-Sitzung binnen 3 Monaten
+    nach Überschreiten)
   nachweis:
     typ: sitzungsprotokoll
     format: pdf
@@ -63,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, memory-only-Modus, Recherche ohne Live-Web-Tools)
@@ -79,38 +84,55 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: pflicht.beschreibung: Zählweise ''(inkl.
-  Teilzeit, i.d.R. Kopfzahl)'' ist FALSCH. § 11 Satz 2 ASiG ordnet anteilige Zählung an: Teilzeitbeschäftigte
-  mit FIX: recherche_notiz Punkt (1): Zählweise ist jetzt geklärt — anteilig nach § 11 S. 2 ASiG, NICHT
-  Kopfzahl. Offenen Punkt schließen. FIX: recherche_notiz Punkt (4): Schwelle ''mehr als zwanzig'' → ab
-  21 ist bestätigt, aber unter Berücksichtigung der anteiligen Teilzeitzählung (gewichtete K OFFEN: recherche_notiz
-  Punkt (2): Direkte Bußgeldnorm für Nichtbildung des ASA bestätigt NICHT vorhanden (§ 20 ASiG nennt §
-  11  OFFEN: recherche_notiz Punkt (3): Aufbewahrungsfrist ASA-Protokoll (aufbewahrung_jahre: null) ist
-  gesetzlich nicht geregelt; Br || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
-  verifizieren vor Atlas-Reife review. Offene Punkte: (1) Zählweise ''mehr als 20 Beschäftigte'' (Teilzeit/Azubi/Leiharbeit)
-  BG-Praxis prüfen. (2) Direkte Bußgeldnorm für Nichtbildung ASA? § 209 SGB VII / Landesrecht prüfen.
-  (3) Aufbewahrungsfrist ASA-Protokoll gesetzlich nicht geregelt, Branchenpraxis 5 Jahre. (4) Wortlaut
-  ''mehr als zwanzig'' → Schwelle ab 21 Beschäftigten. (5) Protokollpflicht herrschende Auslegung, nicht
-  explizit in § 11 ASiG wortlautlich.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: amtlicher ASiG-Langtitel ergänzt, amtliche
+    Überschrift ''Arbeitsschutzausschuß'' (ß) übernommen, Zählweise auf anteilige Teilzeitzählung nach
+    § 11 ASiG korrigiert (statt Kopfzahl), recherche_notiz-Punkte (1) und (4) geschlossen; § 11 ASiG live
+    verifiziert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09; § 11 ASiG am 2026-06-09 live gegen gesetze-im-internet.de
+  geprüft. Geschlossen: (1) Zählweise ist anteilig nach § 11 ASiG (Teilzeit bis 20 Wochenstunden = 0,5;
+  bis 30 Wochenstunden = 0,75), NICHT Kopfzahl — der Befund-String war am Ende abgeschnitten, die Faktoren
+  wurden aus dem Live-Gesetzeswortlaut ergänzt. Hinweis: Der Befund verortete die Zählregel in ''§ 11
+  Satz 2''; im Live-Wortlaut steht sie im zweiten Halbsatz von § 11 Satz 1 (nach dem Semikolon). (4) Schwelle
+  ''mehr als zwanzig'' = ab 21 bestätigt, maßgeblich ist die gewichtete Beschäftigtenzahl > 20 (anteilige
+  Teilzeitzählung); geltungsbereich.groesse.min_beschaeftigte: 21 bleibt als Näherung stehen. Weiterhin
+  offen: (2) Direkte Bußgeldnorm für Nichtbildung des ASA bestätigt NICHT vorhanden (§ 20 ASiG nennt §
+  11 laut Befund nicht — Befund-String abgeschnitten); nur indirekte Folgen über Anordnungen des UV-Trägers/der
+  Aufsichtsbehörde. (3) Aufbewahrungsfrist ASA-Protokoll gesetzlich nicht geregelt, Branchenpraxis 5 Jahre
+  (aufbewahrung_jahre bewusst null; Befund-String abgeschnitten). (5) Protokollpflicht ist herrschende
+  Auslegung/Branchenpraxis, nicht wortlautlich in § 11 ASiG.'
 alias_of: dguv-v1-asa-sitzung-vierteljaehrlich
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'pflicht.beschreibung: Zählweise ''(inkl. Teilzeit, i.d.R. Kopfzahl)'' ist FALSCH. § 11 Satz 2 ASiG
-    ordnet anteilige Zählung an: Teilzeitbeschäftigte mit regelmäßiger wöchentlicher Arbeitszeit von nicht '
-  - 'recherche_notiz Punkt (1): Zählweise ist jetzt geklärt — anteilig nach § 11 S. 2 ASiG, NICHT Kopfzahl.
-    Offenen Punkt schließen.'
-  - 'recherche_notiz Punkt (4): Schwelle ''mehr als zwanzig'' → ab 21 ist bestätigt, aber unter Berücksichtigung
-    der anteiligen Teilzeitzählung (gewichtete Kopfzahl > 20).'
-  - 'quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03'' aktualisieren.'
-  - 'quelle.gesetz: amtlichen Langtitel ergänzen (''Gesetz über Betriebsärzte, Sicherheitsingenieure und
-    andere Fachkräfte für Arbeitssicherheit'').'
-  - 'quelle.paragraph / fundstelle_in_quelle: amtliche Überschrift lautet ''Arbeitsschutzausschuß'' (mit
-    ß), nicht ''Arbeitsschutzausschuss''.'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: Zählweise ''(inkl. Teilzeit, i.d.R. Kopfzahl)'' ist FALSCH.
+    § 11 Satz 2 ASiG ordnet anteilige Zählung an: Teilzeitbeschäftigte mit regelmäßiger wöchentlicher
+    Arbeitszeit von nicht '
+  - '[BEHOBEN 2026-06-09] recherche_notiz Punkt (1): Zählweise ist jetzt geklärt — anteilig nach § 11
+    S. 2 ASiG, NICHT Kopfzahl. Offenen Punkt schließen.'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Punkt (4): Schwelle ''mehr als zwanzig'' → ab 21 ist bestätigt,
+    aber unter Berücksichtigung der anteiligen Teilzeitzählung (gewichtete Kopfzahl > 20).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03''
+    aktualisieren.'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: amtlichen Langtitel ergänzen (''Gesetz über Betriebsärzte, Sicherheitsingenieure
+    und andere Fachkräfte für Arbeitssicherheit'').'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph / fundstelle_in_quelle: amtliche Überschrift lautet ''Arbeitsschutzausschuß''
+    (mit ß), nicht ''Arbeitsschutzausschuss''.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

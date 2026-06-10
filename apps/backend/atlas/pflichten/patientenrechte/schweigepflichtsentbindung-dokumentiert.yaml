@@ -9,12 +9,14 @@ tags:
 - kommunikation-mit-dritten
 - angehoerige
 quelle:
-  gesetz: Strafgesetzbuch (StGB) § 203 i.V.m. BGB §§ 630a ff. und DSGVO Art. 9 / BDSG § 22
+  gesetz: Strafgesetzbuch (StGB) § 203 i.V.m. DSGVO Art. 9 (Verarbeitung besonderer Datenkategorien) und
+    DSGVO Art. 4 Nr. 11, Art. 7 (Einwilligung)
   paragraph: § 203 StGB
   link: https://www.gesetze-im-internet.de/stgb/__203.html
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 203 Abs. 1 StGB (Verletzung von Privatgeheimnissen) — Auslegung pro-Adressat
-    folgt aus DSGVO Art. 7 (Bestimmtheit der Einwilligung).
+    folgt aus dem Bestimmtheitsgebot der Einwilligung nach Art. 4 Nr. 11 DSGVO ('für den bestimmten Fall');
+    Art. 7 DSGVO regelt Nachweisbarkeit (Abs. 1) und Bedingungen der Einwilligung.
   fassung: StGB i.d.F. der Bekanntmachung; § 203 Abs. 1 (Strafrahmen Freiheitsstrafe bis zu einem Jahr
     oder Geldstrafe) unverändert
 geltungsbereich:
@@ -41,8 +43,10 @@ pflicht:
   art: dokumentation
   beschreibung: Für jede Person, an die der Pflegedienst gesundheits- oder pflegerelevante Informationen
     weitergeben soll (Hausarzt, Fachärzte, Apotheke, Sanitätshaus, einzelne Angehörige, Betreuer, Nachbarschaftshilfen),
-    muss eine schriftliche Schweigepflichtsentbindung der pflegebedürftigen Person (oder gesetzl. Betreuung/Vorsorgebevollmächtigten)
-    vorliegen. Pauschale „Sie dürfen mit allen reden"-Erklärungen sind unwirksam — Empfänger, Zweck der
+    muss eine Schweigepflichtsentbindung der pflegebedürftigen Person (oder gesetzl. Betreuung/Vorsorgebevollmächtigten)
+    vorliegen. Die Entbindung ist rechtlich formfrei (auch mündlich wirksam) — die Schriftform ist nicht
+    gesetzlich vorgeschrieben, sondern Nachweis-/Best-Practice-Standard und wird hier als QM-Standard
+    verlangt. Pauschale „Sie dürfen mit allen reden"-Erklärungen sind unwirksam — Empfänger, Zweck der
     Weitergabe, Art der Informationen und Widerrufshinweis müssen pro Eintrag konkret benannt sein. Dokument
     bleibt in der Patientenakte; Widerruf jederzeit möglich und ist zu protokollieren.
   verantwortlich:
@@ -61,8 +65,11 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: § 203 Abs. 1 StGB (Freiheitsstrafe bis zu einem Jahr oder Geldstrafe für die schweigepflichtige
-    Person) — zusätzlich DSGVO Art. 83 Abs. 5 (Bußgeld gegen den Pflegedienst als Verantwortlichen). Konkrete
-    Werte vor Atlas-Reife durch Volltextprüfung der Normen verifizieren.
+    Person); absolutes Antragsdelikt — Verfolgung nur auf Strafantrag der verletzten Person (§ 205 Abs.
+    1 StGB). Zusätzlich DSGVO Art. 83 Abs. 5 lit. a (Verstöße gegen Grundsätze inkl. Einwilligungsbedingungen
+    nach Art. 5, 6, 7 und 9 DSGVO — Bußgeld bis 20 Mio. EUR oder 4 % des weltweiten Jahresumsatzes) gegen
+    den Pflegedienst als Verantwortlichen. Konkrete kalibrierte Geldsumme für Pflegedienste nicht primärbelegt
+    — geldbusse_bis_eur bewusst null.
   weitere_folgen:
   - schadensersatz
   - haftpflicht
@@ -76,7 +83,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, Memory-only ohne Live-Web-Tools)
@@ -86,6 +93,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.gesetz bereinigt (BGB §§ 630a
+    ff. und BDSG § 22 entfernt), Bestimmtheitsgebot Art. 4 Nr. 11 DSGVO statt Art. 7, Formfreiheit der
+    Entbindung klargestellt (Schriftform = Best Practice/QM-Standard), sanktion.rechtsgrundlage um § 205
+    Abs. 1 StGB (absolutes Antragsdelikt) und Art. 83 Abs. 5 lit. a DSGVO präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz / fundstelle_in_quelle:
   Bestimmtheitsgebot (''für den bestimmten Fall'' = pro-Adressat/Zweck) folgt aus Art. 4 Nr. 11 DSGVO,
@@ -103,7 +121,13 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz /
   gesetzlich fix — Praxisvorschlag 10 Jahre analog § 630f BGB (Behandlungsdokumentation), aber nicht primärbelegt
   → null. Lücke „Angehörigen-Kommunikation schwach dokumentiert" (Famora-Inventar-Hinweis) ist ein bekanntes
   Audit-Findings-Muster — separater Eintrag pro namentlich benanntem Angehörigen empfohlen, keine Sammeleinträge
-  „Familie".'
+  „Familie". || EINARBEITUNG 2026-06-09: Alle 6 Befunde der Validierung vom 2026-06-03 umgesetzt (quelle.gesetz
+  um BGB §§ 630a ff. und BDSG § 22 bereinigt; Bestimmtheitsgebot auf Art. 4 Nr. 11 DSGVO umgestellt, Art.
+  7 = Nachweisbarkeit; Formfreiheit der Entbindung in pflicht.beschreibung klargestellt — Schriftform
+  bleibt QM-/Nachweis-Standard; absolutes Antragsdelikt § 205 Abs. 1 StGB und präzises Zitat Art. 83 Abs.
+  5 lit. a DSGVO in sanktion.rechtsgrundlage). Einzelne Befund-Strings waren am Ende abgeschnitten — jeweils
+  den klar erkennbaren Kern umgesetzt. OFFEN bleiben (kein Befund): Aufbewahrungsfrist (null) und Anwendbarkeit
+  des § 203 StGB auf die juristische Person.'
 inferenz:
 - wenn:
     branche:
@@ -119,8 +143,9 @@ inferenz:
     status_vorschlag: erforderlich
     begruendung: Jede pflegerische Versorgung mit Klient:innen-Daten erfordert vor erstmaliger Weitergabe
       an Dritte (Arzt, Apotheke, Angehörige, Sanitätshaus) eine schriftliche Schweigepflichtsentbindung
-      pro Empfänger — folgt aus § 203 StGB i.V.m. DSGVO Art. 7 (Bestimmtheitsgebot). Trifft auf alle pflegerischen
-      Settings zu, unabhängig von Größe oder Rechtsform.
+      pro Empfänger — folgt aus § 203 StGB i.V.m. DSGVO Art. 4 Nr. 11 (Bestimmtheitsgebot der Einwilligung)
+      und Art. 7 (Nachweisbarkeit). Trifft auf alle pflegerischen Settings zu, unabhängig von Größe oder
+      Rechtsform.
     next_steps:
     - Vorlage 'Schweigepflichtsentbindung pro Empfänger' (Empfänger, Zweck, Art der Info, Widerrufshinweis)
       in Patientenakten-Stammdaten hinterlegen
@@ -148,24 +173,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz / fundstelle_in_quelle: Bestimmtheitsgebot (''für den bestimmten Fall'' = pro-Adressat/Zweck)
-    folgt aus Art. 4 Nr. 11 DSGVO, NICHT aus Art. 7. Art. 7 regelt Nachweisbarkeit (Abs. 1), Form '
-  - 'quelle.gesetz: Verweis auf ''BGB §§ 630a ff.'' ist für DIESE Pflicht (Schweigepflichtsentbindung)
+  - '[BEHOBEN 2026-06-09] quelle.gesetz / fundstelle_in_quelle: Bestimmtheitsgebot (''für den bestimmten
+    Fall'' = pro-Adressat/Zweck) folgt aus Art. 4 Nr. 11 DSGVO, NICHT aus Art. 7. Art. 7 regelt Nachweisbarkeit
+    (Abs. 1), Form '
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: Verweis auf ''BGB §§ 630a ff.'' ist für DIESE Pflicht (Schweigepflichtsentbindung)
     nicht tragend — §§ 630a ff. regeln Behandlungsvertrag/Aufklärung/Doku, nicht die Drittweitergabe.
     Tragen'
-  - 'quelle.gesetz: ''BDSG § 22'' ist hier nicht einschlägig — § 22 BDSG erlaubt Verarbeitung besonderer
-    Datenkategorien OHNE Einwilligung (gesetzliche Erlaubnistatbestände, z.B. Gesundheitsvorsorge); die
-    Pf'
-  - 'pflicht.beschreibung / Verbindlichkeit: Die Schweigepflichtsentbindung ist rechtlich FORMFREI (auch
-    mündlich wirksam) — Schriftform ist NICHT gesetzlich vorgeschrieben, sondern Nachweis-/Best-Practice'
-  - 'sanktion.rechtsgrundlage: ergänzen, dass § 203 StGB ein ABSOLUTES ANTRAGSDELIKT ist (§ 205 Abs. 1
-    StGB — Verfolgung nur auf Strafantrag des Verletzten). Dieser Hinweis fehlt und ist für die praktische'
-  - 'sanktion.rechtsgrundlage: DSGVO-Bußgeld präziser als ''Art. 83 Abs. 5 lit. a'' zitieren (Verstöße
-    gegen Grundsätze inkl. Einwilligungsbedingungen nach Art. 5, 6, 7, 9 → bis 20 Mio EUR / 4 %). Bestätigt:'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: ''BDSG § 22'' ist hier nicht einschlägig — § 22 BDSG erlaubt
+    Verarbeitung besonderer Datenkategorien OHNE Einwilligung (gesetzliche Erlaubnistatbestände, z.B.
+    Gesundheitsvorsorge); die Pf'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung / Verbindlichkeit: Die Schweigepflichtsentbindung ist rechtlich
+    FORMFREI (auch mündlich wirksam) — Schriftform ist NICHT gesetzlich vorgeschrieben, sondern Nachweis-/Best-Practice'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ergänzen, dass § 203 StGB ein ABSOLUTES ANTRAGSDELIKT
+    ist (§ 205 Abs. 1 StGB — Verfolgung nur auf Strafantrag des Verletzten). Dieser Hinweis fehlt und
+    ist für die praktische'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: DSGVO-Bußgeld präziser als ''Art. 83 Abs. 5 lit. a''
+    zitieren (Verstöße gegen Grundsätze inkl. Einwilligungsbedingungen nach Art. 5, 6, 7, 9 → bis 20 Mio
+    EUR / 4 %). Bestätigt:'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

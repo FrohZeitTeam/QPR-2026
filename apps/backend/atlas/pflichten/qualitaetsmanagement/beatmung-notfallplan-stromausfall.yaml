@@ -77,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst auf Basis AKI-RL + MPBetreibV; §-Zuordnungen und Bußgeldhöhe als offene Fragen
@@ -96,6 +96,10 @@ historie:
     / § 4 MPBetreibV''; quelle.link'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: Primärquelle korrigiert auf Rahmenempfehlung
   nach § 132l Abs. 1 SGB V (AKIEmpf) i.V.m. AKI-RL; MPBetreibV nur ergänzend statt tragend | quelle.paragraph:
   korrigiert auf § 132l Abs. 1 SGB V (AKIEmpf, Notfallmanagement) i.V.m. AKI-RL statt ''AKI-RL Abschnitt
@@ -184,3 +188,8 @@ validierung:
   - 'geldbusse_bis_eur=-1 ist konsistent mit ordnungswidrigkeit=nein (Notfallplan-Pflicht selbst nicht
     bußgeldbewehrt). Hinweis: die in der Rechtsgrundlage genannten 30.000 EUR (MPDG § 94 Abs. 2) gelten
     NU'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

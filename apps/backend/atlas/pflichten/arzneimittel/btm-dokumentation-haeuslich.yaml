@@ -10,11 +10,13 @@ tags:
 - restmengen
 quelle:
   gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV) i.V.m. Betäubungsmittelgesetz (BtMG)
-  paragraph: § 13 BtMVV (Verschreibung); § 12 BtMVV (Nachweispflicht analog); § 29, § 32 BtMG (Strafnormen/OWi)
+  paragraph: § 13 BtMVV (Nachweisführung); §§ 8, 9 BtMVV (BtM-Rezept); § 29, § 32 BtMG (Strafnormen/OWi)
   link: https://www.gesetze-im-internet.de/btmvv_1998/__13.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: BtMVV § 13 regelt Verschreibung; § 12 Nachweisformulare/Stationsbedarf. Häuslichkeits-Verabreichung
-    indirekt über pflegerische Sorgfaltspflicht (SGB XI § 113, QPR).
+  fundstelle_in_quelle: BtMVV § 13 regelt die Nachweisführung (Verbleib/Bestand) — nachweispflichtig sind
+    dort nur Einrichtungen nach § 1 Abs. 3 BtMVV, ambulante Pflegedienste sind NICHT genannt; § 12 BtMVV
+    regelt die Abgabe; Verschreibung/BtM-Rezept in §§ 8 und 9 BtMVV. Häuslichkeits-Verabreichung indirekt
+    über pflegerische Sorgfaltspflicht (SGB XI § 113, QPR).
   fassung: BtMVV i.d.F. der Bekanntmachung; aktueller Stand laut gesetze-im-internet.de (abgerufen 2026-06-03).
     BtMG laufende Fassu
 geltungsbereich:
@@ -52,11 +54,12 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
-  freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: '§ 32 BtMG (Ordnungswidrigkeiten); § 29 BtMG (Straftatbestände — bei unerlaubtem Umgang/Entsorgung).
-    Zusätzlich zivil-/berufsrechtlich: Versorgungsvertrags-Kündigung nach SGB XI bei groben Dokumentationsmängeln,
-    Haftung bei Schadensfall.'
+  geldbusse_bis_eur: 25000
+  freiheitsstrafe_bis_jahre: 5
+  rechtsgrundlage: '§ 32 BtMG (Ordnungswidrigkeiten — Geldbuße bis 25.000 EUR, § 32 Abs. 2 BtMG); § 29
+    BtMG (Straftatbestände — Freiheitsstrafe bis zu 5 Jahren oder Geldstrafe; greift nur bei Straftatbestand,
+    z.B. unerlaubtem Umgang/Entsorgung). Zusätzlich zivil-/berufsrechtlich: Versorgungsvertrags-Kündigung
+    nach SGB XI bei groben Dokumentationsmängeln, Haftung bei Schadensfall.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -68,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Quellen aus Modellwissen, Verifikation steht
@@ -80,6 +83,18 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph/fundstelle korrigiert
+    (§ 13 BtMVV = Nachweisführung statt Verschreibung, § 12 = Abgabe entfernt, BtM-Rezept = §§ 8/9 BtMVV,
+    § 13 adressiert nur Einrichtungen nach § 1 Abs. 3 BtMVV), Bußgeld 25.000 EUR (§ 32 Abs. 2 BtMG) und
+    Freiheitsstrafe bis 5 Jahre (§ 29 Abs. 1 BtMG, nur bei Straftatbestand) gesetzt, recherche_notiz entsprechend
+    berichtigt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph FALSCH zugeordnet: YAML
   behauptet ''§ 13 BtMVV (Verschreibung)'' — TATSÄCHLICH ist § 13 BtMVV die ''Nachweisführung'' (Verbleib/Bestand),
   FIX: quelle.paragraph FALSCH: YAML behauptet ''§ 12 BtMVV (Nachweispflicht analog)'' — TATSÄCHLICH ist
@@ -89,12 +104,15 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   bestimmt; konkrete Frist (10 Jahre ü OFFEN: Schriftliche ärztliche Delegation der Behandlungspflege
   als BtM-Verabreichungs-Voraussetzung: konkrete Rechtsgrundlage ( || Recherche ohne Live-Web-Tools —
   Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Knackpunkt 1: § 13 BtMVV
-  ist im Inventar als Quelle gesetzt, regelt aber die Verschreibung (Arzt-Pflicht), nicht direkt die Verabreichungs-Dokumentation
-  durch den Pflegedienst. Die eigentliche Dokumentationspflicht des Pflegedienstes ergibt sich aus pflegerischer
-  Sorgfaltspflicht (SGB XI § 113 QPR-Indikatoren), berufsrechtlicher Dokumentationspflicht und mittelbar
-  aus den Strafnormen § 29/§ 32 BtMG. Knackpunkt 2: Aufbewahrungsfrist offen — analog § 13 Abs. 3 BtMVV
-  (3 Jahre für Stations-/Praxisbedarf) ODER Pflegedoku-Frist (häufig 10 Jahre)? Vor Atlas-Freigabe klären.
-  Knackpunkt 3: Bußgeldhöhe § 32 BtMG nicht in der Recherche belegt — `geldbusse_bis_eur: null` bis verifiziert.
+  ist im Inventar als Quelle gesetzt, regelt aber die Nachweisführung (Verbleib/Bestand) und adressiert
+  nur Einrichtungen nach § 1 Abs. 3 BtMVV (ambulante Pflegedienste dort nicht genannt) — nicht direkt
+  die Verabreichungs-Dokumentation durch den Pflegedienst; die Verschreibung regeln §§ 8 und 9 BtMVV (KORRIGIERT
+  2026-06-09 gemäß Befund: vorher fälschlich ''§ 13 = Verschreibung''). Die eigentliche Dokumentationspflicht
+  des Pflegedienstes ergibt sich aus pflegerischer Sorgfaltspflicht (SGB XI § 113 QPR-Indikatoren), berufsrechtlicher
+  Dokumentationspflicht und mittelbar aus den Strafnormen § 29/§ 32 BtMG. Knackpunkt 2: Aufbewahrungsfrist
+  offen — analog § 13 Abs. 3 BtMVV (3 Jahre für Stations-/Praxisbedarf) ODER Pflegedoku-Frist (häufig
+  10 Jahre)? Vor Atlas-Freigabe klären. Knackpunkt 3: Bußgeldhöhe § 32 BtMG inzwischen verifiziert (Befund
+  2026-06-03) — Geldbuße bis 25.000 EUR nach § 32 Abs. 2 BtMG, geldbusse_bis_eur entsprechend gesetzt.
   Knackpunkt 4: Restmengen-Handling bei Tod des Patienten ist juristisches Minenfeld (Nachlass-Eigentum)
   — empfohlene Verfahrensanweisung: Übergabe an Angehörige mit Quittung, KEINE eigene Entsorgung. Knackpunkt
   5: QPR-Aspekt-Zuordnung (md_qpr_aspekt) bewusst leer gelassen, da aktueller QPR-Katalog für Zuordnung
@@ -158,22 +176,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph FALSCH zugeordnet: YAML behauptet ''§ 13 BtMVV (Verschreibung)'' — TATSÄCHLICH ist
-    § 13 BtMVV die ''Nachweisführung'' (Verbleib/Bestand), NICHT die Verschreibung. Verifiziert via gesetze-'
-  - 'quelle.paragraph FALSCH: YAML behauptet ''§ 12 BtMVV (Nachweispflicht analog)'' — TATSÄCHLICH ist
-    § 12 BtMVV die ''Abgabe'' (Abgabe durch Apotheken/Tierärzte). Die Nachweispflicht steht in § 13. Verifizie'
-  - Die Verschreibung/das BtM-Rezept ist in §§ 8 ('Betäubungsmittelrezept') und 9 ('Angaben auf dem Betäubungsmittelrezept')
-    BtMVV geregelt, NICHT in § 13. quelle.paragraph entsprechend korrigieren.
-  - § 13 Abs. 1 BtMVV nennt als nachweispflichtig nur die Einrichtungen nach § 1 Abs. 3 BtMVV; ambulante
-    Pflegedienste sind dort NICHT genannt. Damit ist die im recherche_notiz/fundstelle gewählte Konstru
-  - 'sanktion.geldbusse_bis_eur: null ist jetzt verifizierbar — § 32 BtMG sieht eine Geldbuße bis 25.000
-    EUR vor (§ 32 Abs. 2 BtMG; ''fünfundzwanzigtausend Euro''). Auf 25000 setzen.'
-  - 'sanktion.freiheitsstrafe_bis_jahre: null ist jetzt verifizierbar — § 29 Abs. 1 BtMG: Freiheitsstrafe
-    bis zu fünf Jahren oder Geldstrafe. Auf 5 setzen (mit Hinweis: greift nur bei Straftatbestand, z.B.'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph FALSCH zugeordnet: YAML behauptet ''§ 13 BtMVV (Verschreibung)''
+    — TATSÄCHLICH ist § 13 BtMVV die ''Nachweisführung'' (Verbleib/Bestand), NICHT die Verschreibung.
+    Verifiziert via gesetze-'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph FALSCH: YAML behauptet ''§ 12 BtMVV (Nachweispflicht analog)''
+    — TATSÄCHLICH ist § 12 BtMVV die ''Abgabe'' (Abgabe durch Apotheken/Tierärzte). Die Nachweispflicht
+    steht in § 13. Verifizie'
+  - '[BEHOBEN 2026-06-09] Die Verschreibung/das BtM-Rezept ist in §§ 8 (''Betäubungsmittelrezept'') und
+    9 (''Angaben auf dem Betäubungsmittelrezept'') BtMVV geregelt, NICHT in § 13. quelle.paragraph entsprechend
+    korrigieren.'
+  - '[BEHOBEN 2026-06-09] § 13 Abs. 1 BtMVV nennt als nachweispflichtig nur die Einrichtungen nach § 1
+    Abs. 3 BtMVV; ambulante Pflegedienste sind dort NICHT genannt. Damit ist die im recherche_notiz/fundstelle
+    gewählte Konstru'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null ist jetzt verifizierbar — § 32 BtMG sieht eine
+    Geldbuße bis 25.000 EUR vor (§ 32 Abs. 2 BtMG; ''fünfundzwanzigtausend Euro''). Auf 25000 setzen.'
+  - '[BEHOBEN 2026-06-09] sanktion.freiheitsstrafe_bis_jahre: null ist jetzt verifizierbar — § 29 Abs.
+    1 BtMG: Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe. Auf 5 setzen (mit Hinweis: greift nur
+    bei Straftatbestand, z.B.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

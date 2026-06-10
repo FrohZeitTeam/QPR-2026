@@ -17,7 +17,7 @@ quelle:
   fundstelle_in_quelle: '§ 113c SGB XI Abs. 1–5 (vollstationär); ambulante Adaption: Stellungnahmen bpa/DBfK/Caritas/Diakonie/AWO
     sowie Diskussionen DGSMP'
   fassung: Fassung gültig ab 01.01.2026, zuletzt geändert durch Gesetz zur Befugniserweiterung und Entbürokratisierung
-    in der Pfleg
+    in der Pflege (BEEP), BGBl. 2025 I Nr. 371 vom 22.12.2025
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,11 +31,12 @@ pflicht:
   beschreibung: 'Ambulanter Pflegedienst sollte ein nachvollziehbares Personalbemessungs-Konzept vorhalten,
     das sich an den methodischen Grundsätzen des PeBeM-Algorithmus nach Rothgang (Bewohner-/Klient-Kategorisierung,
     qualifikationsbezogene Zeitwerte, Fachkraft-/Hilfskraft-Mix) orientiert — als Grundlage für interne
-    Personalplanung, Vergütungsverhandlungen nach § 89 SGB XI und Verbandsanforderungen. Achtung: § 113c
-    SGB XI ist wortlautlich nur für vollstationäre Einrichtungen verbindlich; für ambulante Dienste gibt
-    es derzeit KEINE gesetzlich bindende PeBeM-Pflicht. Trotzdem fordern Kostenträger und Verbände zunehmend
-    eine systematische Personalbedarfsbegründung. Inhaltlich: Klient-Strukturanalyse nach Pflegegraden,
-    abgeleiteter Personalbedarf nach Qualifikation, Soll-Ist-Abgleich, Fortschreibung mindestens jährlich.'
+    Personalplanung, Vergütungsverhandlungen nach § 89 SGB XI (Grundsätze für die Vergütungsregelung)
+    und Verbandsanforderungen. Achtung: § 113c SGB XI ist wortlautlich nur für vollstationäre Einrichtungen
+    verbindlich; für ambulante Dienste gibt es derzeit KEINE gesetzlich bindende PeBeM-Pflicht. Trotzdem
+    fordern Kostenträger und Verbände zunehmend eine systematische Personalbedarfsbegründung. Inhaltlich:
+    Klient-Strukturanalyse nach Pflegegraden, abgeleiteter Personalbedarf nach Qualifikation, Soll-Ist-Abgleich,
+    Fortschreibung mindestens jährlich.'
   verantwortlich:
   - inhaber
   - pdl
@@ -51,7 +52,7 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: Keine direkte Sanktionsnorm — mittelbare Folgen über Vergütungsverhandlungen nach §
-    89 SGB XI und Versorgungsvertrag nach § 72 SGB XI möglich
+    89 SGB XI (Grundsätze für die Vergütungsregelung) und Versorgungsvertrag nach § 72 SGB XI möglich
   weitere_folgen: []
 abhaengigkeiten:
   setzt_voraus: []
@@ -60,7 +61,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Verbands-/Empfehlungs-Pflicht, keine bindende gesetzliche Grundlage ambulant;
@@ -71,6 +72,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.fassung um BEEP-Zitat (BGBl. 2025
+    I Nr. 371 v. 22.12.2025, gültig ab 01.01.2026) vervollständigt; § 89 SGB XI mit amtlicher Überschrift
+    ''Grundsätze für die Vergütungsregelung'' in Beschreibung und Sanktions-Rechtsgrundlage präzisiert;
+    offene Punkte (1)/(4) in recherche_notiz geklärt (PKG nicht beschlossen, BEEP ohne ambulante PeBeM-Pflicht)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
   (Live-Reverifikation am 03.06.2026) FIX: quelle.fassung ergänzen: aktuelle Fassung gültig ab 01.01.2026,
@@ -88,7 +100,10 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufe
   § 75 SGB XI auf PeBeM-Bezüge prüfen, (4) Rothgang-Folgeprojekt zur ambulanten Übertragung (falls beauftragt)
   recherchieren, (5) Originaldokumente Verbands-Stellungnahmen (bpa.de, dbfk.de, caritas.de, diakonie.de)
   verlinken. Frequenz „jaehrlich" ist eine produktseitige Empfehlung (Fortschreibung), KEIN gesetzlicher
-  Wortlaut — vor Freigabe entweder durch Verbandsquelle belegen oder auf „anlassbezogen" ändern.'
+  Wortlaut — vor Freigabe entweder durch Verbandsquelle belegen oder auf „anlassbezogen" ändern. GEKLÄRT
+  2026-06-09 (Befund 2026-06-03) zu offenen Punkten (1)/(4): Das Pflegekompetenzgesetz (PKG) wurde nicht
+  vom Bundestag beschlossen; das BEEP (BGBl. 2025 I Nr. 371 v. 22.12.2025) hat keine ambulante PeBeM-Pflicht
+  eingeführt — es bleibt bei: keine bindende ambulante PeBeM-Pflicht.'
 inferenz:
 - wenn:
     branche:
@@ -142,21 +157,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Live-Reverifikation am 03.06.2026)'
-  - 'quelle.fassung ergänzen: aktuelle Fassung gültig ab 01.01.2026, zuletzt geändert durch BEEP (BGBl.
-    2025 I Nr. 371 v. 22.12.2025). Bisher kein Fassungs-/Stand-Feld vorhanden.'
-  - 'Überschrift § 113c SGB XI exakt bestätigt: ''Personalbemessung in vollstationären Pflegeeinrichtungen''
-    (8 Absätze, ausschließlich vollstationär) — Kerntatsache der YAML BESTÄTIGT.'
-  - '§ 89 SGB XI: in sanktion.rechtsgrundlage und Beschreibung präzise Überschrift verwenden = ''Grundsätze
-    für die Vergütungsregelung'' (regelt u.a. Vergütung ambulanter häuslicher Pflegehilfe). Substanz ko'
-  - 'recherche_notiz offene Punkte (1) und (4) sind nun KLÄRBAR: Das Pflegekompetenzgesetz (PKG) wurde
-    NICHT vom Bundestag beschlossen; BEEP hat KEINE ambulante PeBeM-Pflicht eingeführt. -> keine ambulante'
-  - 'historie/recherche_notiz Bearbeiter-Versionierung: ursprünglich ''claude-opus-4-7''; Reverifikation
-    2026-06-03 dokumentieren.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Live-Reverifikation
+    am 03.06.2026)'
+  - '[BEHOBEN 2026-06-09] quelle.fassung ergänzen: aktuelle Fassung gültig ab 01.01.2026, zuletzt geändert
+    durch BEEP (BGBl. 2025 I Nr. 371 v. 22.12.2025). Bisher kein Fassungs-/Stand-Feld vorhanden.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Überschrift § 113c SGB XI exakt bestätigt: ''Personalbemessung
+    in vollstationären Pflegeeinrichtungen'' (8 Absätze, ausschließlich vollstationär) — Kerntatsache
+    der YAML BESTÄTIGT.'
+  - '[BEHOBEN 2026-06-09] § 89 SGB XI: in sanktion.rechtsgrundlage und Beschreibung präzise Überschrift
+    verwenden = ''Grundsätze für die Vergütungsregelung'' (regelt u.a. Vergütung ambulanter häuslicher
+    Pflegehilfe). Substanz ko'
+  - '[BEHOBEN 2026-06-09] recherche_notiz offene Punkte (1) und (4) sind nun KLÄRBAR: Das Pflegekompetenzgesetz
+    (PKG) wurde NICHT vom Bundestag beschlossen; BEEP hat KEINE ambulante PeBeM-Pflicht eingeführt. ->
+    keine ambulante'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] historie/recherche_notiz Bearbeiter-Versionierung: ursprünglich
+    ''claude-opus-4-7''; Reverifikation 2026-06-03 dokumentieren.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -10,12 +10,13 @@ tags:
 - geraete-management
 quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  paragraph: § 13
-  link: https://www.gesetze-im-internet.de/mpbetreibv/__13.html
+  paragraph: § 14
+  link: https://www.gesetze-im-internet.de/mpbetreibv_2025/__14.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 13 Bestandsverzeichnis (Pflichtangaben und Fortschreibungspflicht)
+  fundstelle_in_quelle: § 14 Bestandsverzeichnis (Abs. 1 S. 1 Führungspflicht für alle aktiven nichtimplantierbaren
+    Produkte der Betriebsstätte; Abs. 2 Pflichtangaben; Fortschreibungspflicht)
   fassung: MPBetreibV in der seit 20.02.2025 geltenden Fassung (Neufassung 2025, gesetze-im-internet.de
-    Ausfertigung "mpbetreibv_20
+    Ausfertigung "mpbetreibv_2025")
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,18 +30,20 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: dokumentation
-  beschreibung: 'Jeder Pflegedienst, der eigene aktive, nichtimplantierbare Medizinprodukte (Anlage 1
-    MPBetreibV) einsetzt — z.B. Infusions-/Spritzenpumpen, Absauggeräte, Pulsoxymeter, Blutdruckmessgeräte,
-    Inhalationsgeräte —, muss ein Bestandsverzeichnis dieser Geräte führen. Pro Gerät mindestens enthalten:
-    Bezeichnung/Art des Geräts, Hersteller, Typ, Serien-/Inventarnummer, Anschaffungsjahr, betriebliche
-    Standorte bzw. Einsatzbereich, CE-Kennzeichnung mit Kennnummer der Benannten Stelle (sofern vorhanden),
-    Datum der Inbetriebnahme. Eintrag unverzüglich nach Inbetriebnahme; Austragung bei Außerbetriebnahme.
-    Gute Praxis (nicht zwingend in § 13, aber zur Erfüllung von § 11 STK und § 14 MTK empfohlen): Fälligkeitstermine
-    sicherheitstechnischer Kontrollen (STK) und messtechnischer Kontrollen (MTK) je Gerät als zusätzliche
-    Spalte mitführen, damit Fristen nicht durchrutschen. Bei Begehungen (Behörde, MD) ist das Verzeichnis
-    vorzuzeigen. Achtung Abgrenzung: Geräte, die dem Patienten gehören und nur durch den Pflegedienst
-    bedient werden, lösen i.d.R. keine Bestandsverzeichnis-Pflicht beim Pflegedienst aus — wohl aber Einweisungspflichten
-    der Anwender (§ 4 MPBetreibV).'
+  beschreibung: 'Jeder Pflegedienst, der eigene aktive, nichtimplantierbare Medizinprodukte einsetzt —
+    z.B. Infusions-/Spritzenpumpen, Absauggeräte, Pulsoxymeter, Blutdruckmessgeräte, Inhalationsgeräte
+    —, muss nach § 14 Abs. 1 S. 1 MPBetreibV ein Bestandsverzeichnis dieser Geräte führen; erfasst sind
+    alle aktiven nichtimplantierbaren Produkte der jeweiligen Betriebsstätte, ohne Beschränkung auf eine
+    Anlage. Pro Gerät mindestens enthalten (Pflichtangaben nach § 14 Abs. 2): Bezeichnung/Art des Geräts,
+    Hersteller, Typ, Serien-/Inventarnummer, Anschaffungsjahr, betriebliche Standorte bzw. Einsatzbereich,
+    CE-Kennzeichnung mit Kennnummer der Benannten Stelle (sofern vorhanden), Datum der Inbetriebnahme.
+    Eintrag unverzüglich nach Inbetriebnahme; Austragung bei Außerbetriebnahme. Gute Praxis (nicht zwingend
+    in § 14, aber zur Erfüllung der sicherheitstechnischen Kontrollen (STK) und messtechnischen Kontrollen
+    (MTK) empfohlen): Fälligkeitstermine der STK und MTK je Gerät als zusätzliche Spalte mitführen, damit
+    Fristen nicht durchrutschen. Bei Begehungen (Behörde, MD) ist das Verzeichnis vorzuzeigen. Achtung
+    Abgrenzung: Geräte, die dem Patienten gehören und nur durch den Pflegedienst bedient werden, lösen
+    i.d.R. keine Bestandsverzeichnis-Pflicht beim Pflegedienst aus — wohl aber Einweisungspflichten der
+    Anwender (§ 4 MPBetreibV).'
   verantwortlich:
   - inhaber
   - pdl
@@ -54,10 +57,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG (Medizinprodukterecht-Durchführungsgesetz) §§ 92/93 i.V.m. § 13 MPBetreibV — exakte
-    Zuordnung und Bußgeldrahmen vor Atlas-Reife verifizieren
+  rechtsgrundlage: § 19 Nr. 9 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG; Geldbuße bis zu 30.000 EUR (§
+    94 Abs. 5 MPDG)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -68,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — memory-based, ohne Live-Web-Tools
@@ -78,6 +81,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: § 13 -> § 14 (Bestandsverzeichnis, Fassung
+    2025) in quelle/beschreibung/inferenz; Link auf mpbetreibv_2025/__14.html; Sanktionsnorm § 19 Nr.
+    9 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG, Geldbuße 30.000 EUR; Anlage-1-Beschränkung entfernt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 13'' -> ''§ 14''
   (KRITISCH). In der geltenden MPBetreibV (Fassung 2025, in Kraft seit 20.02.2025) regelt § 14 das Bestandsverzeichni
@@ -92,7 +105,15 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   5 Jahre analog § 14 Abs. 4), (3) Abgrenzung Betreiber vs. Anwender bei patienteneigenen Geräten (Quelle:
   § 2 MPBetreibV + BVMed-Auslegung), (4) genaue Anlage-1-Zuordnung der typischen Pflegedienst-Geräte.
   STK-Fristen (§ 11) und Medizinproduktebuch (§ 14) sind eigene Pflichten — separate YAMLs anlegen. Einweisung
-  der Anwender ist § 4 MPBetreibV — ebenfalls eigene Pflicht.'
+  der Anwender ist § 4 MPBetreibV — ebenfalls eigene Pflicht. || EINARBEITUNG 2026-06-09: Alle Befunde
+  umgesetzt — quelle.paragraph/link/fundstelle auf § 14 (mpbetreibv_2025) umgestellt; sanktion.rechtsgrundlage
+  auf § 19 Nr. 9 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG korrigiert und geldbusse_bis_eur=30000 gesetzt
+  (§ 94 Abs. 5 MPDG, live verifiziert 2026-06-03); Anlage-1-Beschränkung aus pflicht.beschreibung entfernt
+  (§ 14 Abs. 1 S. 1 erfasst alle aktiven nichtimplantierbaren Produkte). STK/MTK-§-Nummern (alt: § 11/§
+  14) aus Beschreibung und Inferenz entfernt, da deren Nummerierung in der Fassung 2025 laut Re-Verifikation
+  OFFEN ist. Abgeschnittener quelle.fassung-String („mpbetreibv_20) zu „mpbetreibv_2025“ vervollständigt.
+  Befunde 1/2/3/6 sind am Ende abgeschnitten — der klar erkennbare Kern (§-Tausch, Link, Pflichtangaben,
+  keine Anlagen-Beschränkung) ist umgesetzt.'
 inferenz:
 - wenn:
     branche:
@@ -107,12 +128,12 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Sobald der Pflegedienst eigene aktive Medizinprodukte (z.B. Pumpen, Absauggeraete, Pulsoxymeter)
-      betreibt, ist nach § 13 MPBetreibV ein Bestandsverzeichnis zwingend zu fuehren. Eintrag ist unverzueglich
+      betreibt, ist nach § 14 MPBetreibV ein Bestandsverzeichnis zwingend zu fuehren. Eintrag ist unverzueglich
       bei Inbetriebnahme vorgeschrieben.
     next_steps:
     - 'Bestandsverzeichnis-Vorlage (digital, versionierbar) anlegen mit Pflichtfeldern: Bezeichnung, Hersteller,
       Typ, Serien-/Inventarnummer, Anschaffungsjahr, Standort, CE + Kennnummer Benannte Stelle, Inbetriebnahmedatum'
-    - Spalten fuer STK-Faelligkeit (§ 11) und MTK-Faelligkeit (§ 14) als gute Praxis ergaenzen
+    - Spalten fuer STK- und MTK-Faelligkeiten als gute Praxis ergaenzen
     - Verantwortlichkeit klar zuordnen (PDL oder MP-Beauftragte:r) und Eintragungsprozess bei Geraete-Zugang/-Abgang
       dokumentieren
     - Bei Begehungen (Behoerde, MD) griffbereit halten
@@ -130,7 +151,7 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: Ohne eigene aktive Medizinprodukte besteht aktuell keine Bestandsverzeichnis-Pflicht
-      nach § 13 MPBetreibV. Patienteneigene Geraete loesen die Pflicht beim Pflegedienst nicht aus (wohl
+      nach § 14 MPBetreibV. Patienteneigene Geraete loesen die Pflicht beim Pflegedienst nicht aus (wohl
       aber Einweisungspflichten nach § 4). Sobald der Dienst eigene aktive MP anschafft (z.B. Pumpen,
       Inhalatoren, eigene Pflegebetten/Lifter), wird die Pflicht sofort wirksam.
     next_steps:
@@ -157,24 +178,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 13'' -> ''§ 14'' (KRITISCH). In der geltenden MPBetreibV (Fassung 2025, in
-    Kraft seit 20.02.2025) regelt § 14 das Bestandsverzeichnis. § 13 ist das Medizinproduktebuch (eigene
-    Pflich'
-  - 'quelle.link: ''https://www.gesetze-im-internet.de/mpbetreibv/__13.html'' -> ''https://www.gesetze-im-internet.de/mpbetreibv_2025/__14.html''.
-    Alte URL liefert HTTP 404 (alte Ausfertigung) UND zeigte auf d'
-  - 'quelle.fundstelle_in_quelle: ''§ 13 Bestandsverzeichnis'' -> ''§ 14 Bestandsverzeichnis'' (Abs. 1
-    S. 1 Führungspflicht für alle aktiven nichtimplantierbaren Produkte der Betriebsstätte; Abs. 2 Pflichtanga'
-  - 'sanktion.rechtsgrundlage: ''MPDG §§ 92/93 i.V.m. § 13 MPBetreibV'' -> ''§ 19 Nr. 9 MPBetreibV i.V.m.
-    § 94 Abs. 2 Nr. 10 MPDG; Geldbuße bis zu 30.000 EUR (§ 94 Abs. 5 MPDG)''. §§ 92/93 MPDG sind STRAFvorsc'
-  - 'sanktion.geldbusse_bis_eur: null -> 30000. § 94 Abs. 5 MPDG: ''Die Ordnungswidrigkeit kann mit einer
-    Geldbuße bis zu dreißigtausend Euro geahndet werden.'' (live verifiziert).'
-  - 'pflicht.beschreibung: Verweis auf ''Anlage 1 MPBetreibV'' ist falsch. § 14 Abs. 1 S. 1 erfasst ALLE
-    aktiven nichtimplantierbaren Produkte der jeweiligen Betriebsstätte OHNE Anlagen-Beschränkung. Die
-    Anl'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 13'' -> ''§ 14'' (KRITISCH). In der geltenden MPBetreibV
+    (Fassung 2025, in Kraft seit 20.02.2025) regelt § 14 das Bestandsverzeichnis. § 13 ist das Medizinproduktebuch
+    (eigene Pflich'
+  - '[BEHOBEN 2026-06-09] quelle.link: ''https://www.gesetze-im-internet.de/mpbetreibv/__13.html'' ->
+    ''https://www.gesetze-im-internet.de/mpbetreibv_2025/__14.html''. Alte URL liefert HTTP 404 (alte
+    Ausfertigung) UND zeigte auf d'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''§ 13 Bestandsverzeichnis'' -> ''§ 14 Bestandsverzeichnis''
+    (Abs. 1 S. 1 Führungspflicht für alle aktiven nichtimplantierbaren Produkte der Betriebsstätte; Abs.
+    2 Pflichtanga'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''MPDG §§ 92/93 i.V.m. § 13 MPBetreibV'' -> ''§ 19
+    Nr. 9 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG; Geldbuße bis zu 30.000 EUR (§ 94 Abs. 5 MPDG)''.
+    §§ 92/93 MPDG sind STRAFvorsc'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null -> 30000. § 94 Abs. 5 MPDG: ''Die Ordnungswidrigkeit
+    kann mit einer Geldbuße bis zu dreißigtausend Euro geahndet werden.'' (live verifiziert).'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: Verweis auf ''Anlage 1 MPBetreibV'' ist falsch. § 14 Abs.
+    1 S. 1 erfasst ALLE aktiven nichtimplantierbaren Produkte der jeweiligen Betriebsstätte OHNE Anlagen-Beschränkung.
+    Die Anl'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

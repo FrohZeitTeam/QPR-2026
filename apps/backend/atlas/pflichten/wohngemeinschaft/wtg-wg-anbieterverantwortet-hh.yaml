@@ -50,7 +50,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -75,6 +75,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Hamburg
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): teilweise/ja — HAMBURG IST DIE AUSNAHME unter
   den Ländern: Das HmbWBG bezieht ambulante Dienste (ambulante Pflegedienste und Dienste der Behindertenhilfe)
   ausdrücklich in seinen Anwendungsbereich (§ 1) ein — anders als das klassische, rein stationär ausgerichtete
@@ -82,3 +86,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): teilweise/ja — HAMBU
   § 2 (Begriffsbestimmungen) konnte nicht direkt verifiziert werden — das landesrecht-hamburg.de | OFFEN:
   Welche konkreten Pflichten gelten für den REGULÄREN ambulanten Dienst (einzelne Klient:innen in eigener
   Häuslichkeit) jenseits der begrenzten anlassbe'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

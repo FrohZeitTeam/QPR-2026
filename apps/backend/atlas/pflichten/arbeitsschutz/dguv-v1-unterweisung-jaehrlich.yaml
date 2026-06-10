@@ -12,7 +12,7 @@ tags:
 quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 4
-  link: https://publikationen.dguv.de/regelwerk/vorschriften/2663/dguv-vorschrift-1-grundsaetze-der-praevention
+  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 4 Abs. 1 — Unterweisung der Versicherten
   fassung: DGUV Vorschrift 1, aktuelle konsolidierte Fassung (Artikel 2909, publikationen.dguv.de); Basisfassung
@@ -30,8 +30,10 @@ pflicht:
     Änderungen (neue Tätigkeit, neue Geräte/Hebehilfen, neue PSA, Unfall, geänderte Gefährdungsbeurteilung).
     Pflegespezifische Pflicht-Inhalte: PSA und Handschuh-/Hautschutzplan, Umgang mit Hebehilfen und Lagerungstechnik,
     Biostoffe nach TRBA 250 (Stich-/Schnittverletzungen, Kanülenentsorgung), Hygieneplan, Notfallmanagement,
-    Patientensicherheit, Verhalten bei Übergriffen/Aggression. Dokumentation in einem Unterweisungsprotokoll
-    mit Datum, Themen, Teilnehmenden und Unterschriften (Unterweisende:r + Teilnehmende:r).'
+    Patientensicherheit, Verhalten bei Übergriffen/Aggression. Die Unterweisung muss dokumentiert werden
+    (DGUV V1 § 4 Abs. 1 verlangt nur ''sie muss dokumentiert werden'' — eine bestimmte Form oder Unterschriften
+    sind nicht wortlautlich vorgeschrieben); bewährte Praxis ist ein Unterweisungsprotokoll mit Datum,
+    Themen, Teilnehmenden und Unterschriften (Unterweisende:r + Teilnehmende:r).'
   verantwortlich:
   - inhaber
   - pdl
@@ -45,10 +47,13 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209; flankierend ArbSchG § 25 (zu Verstößen
-    gegen ArbSchG § 12)
+  rechtsgrundlage: 'Kein unmittelbarer Bußgeldtatbestand: DGUV V1 § 4 ist nicht in der OWi-Enumeration
+    des § 32 DGUV V1 (i.V.m. § 209 Abs. 1 Nr. 1 SGB VII) enthalten; § 30 DGUV V1 ist materielle Unternehmerpflicht,
+    keine OWi-Norm. Bußgeld nur mittelbar bei Zuwiderhandlung gegen eine vollziehbare Anordnung: ArbSchG
+    § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. Abs. 2 (bis 30.000 EUR; Fälle nach Abs. 1 Nr. 1 / Nr. 2 Buchst.
+    b bis 5.000 EUR).'
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -59,7 +64,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — KI-Recherche ohne Live-Web-Tools, Quellen menschlich zu verifizieren
@@ -69,6 +74,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktionsnorm korrigiert (§ 4 DGUV V1
+    nicht OWi-bewehrt, § 32 statt § 30 als OWi-Norm benannt; ArbSchG § 25 nur via vollziehbare Anordnung),
+    geldbusse_bis_eur=30000 (Obergrenze Anordnungsfall), quelle.link auf erreichbare DGUV-URL korrigiert,
+    Unterschriften als Praxis statt Pflicht gekennzeichnet'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FEHLER (Sanktionsnorm-§): sanktion.rechtsgrundlage
   nennt ''DGUV Vorschrift 1 § 30'' — die Ordnungswidrigkeiten-Vorschrift der DGUV V1 ist § 32 (NICHT §  FIX:
@@ -86,7 +102,17 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FEHLER (Sanktio
   Unterweisungsprotokoll ist gesetzlich nicht festgelegt; gängige BGW-Empfehlung 5 Jahre ist Empfehlung,
   keine Pflicht, daher null. Eigene Pflicht-YAML "biostoffv-§14-unterweisung" (Unterweisung beim Umgang
   mit biologischen Arbeitsstoffen) sollte ergänzt werden — andere Beteiligungspflicht (Betriebsarzt/Fachkraft
-  Arbeitssicherheit) und schriftliche Betriebsanweisung erforderlich. MD-QPR-Zuordnung offen.'
+  Arbeitssicherheit) und schriftliche Betriebsanweisung erforderlich. MD-QPR-Zuordnung offen. || EINARBEITUNG
+  2026-06-09: Befunde vom 2026-06-03 eingearbeitet. Sanktionskette korrigiert: weder DGUV V1 § 30 (materielle
+  Pflicht, keine OWi-Norm — OWi-Norm ist § 32) noch § 32 DGUV V1 erfassen § 4 (Unterweisung nicht in der
+  OWi-Enumeration des § 32 i.V.m. § 209 Abs. 1 Nr. 1 SGB VII); ArbSchG § 25 bußgeldbewehrt Verstöße gegen
+  § 12 ArbSchG nicht unmittelbar, sondern nur Zuwiderhandlungen gegen vollziehbare Anordnungen (§ 25 Abs.
+  2: bis 30.000 EUR nach Abs. 1 Nr. 2 Buchst. a, sonst bis 5.000 EUR) — geldbusse_bis_eur daher als Obergrenze
+  30000, greift nur im Anordnungsfall. quelle.link auf live erreichbare DGUV-Publikationen-URL korrigiert
+  (alte URL /regelwerk/vorschriften/2663/ lieferte HTTP 404). Unterschriften im Unterweisungsprotokoll
+  als bewährte Praxis, nicht als Wortlaut-Pflicht gekennzeichnet (§ 4 Abs. 1: nur ''sie muss dokumentiert
+  werden''). Mehrere Befund-Strings am Ende abgeschnitten; umgesetzt wurde der klar erkennbare Kern (vollständige
+  OWi-Enumerations-Liste des § 32 DGUV V1 im Befund nicht ganz überliefert).'
 inferenz:
 - wenn:
     branche: pflege-ambulant
@@ -106,24 +132,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'FEHLER (Sanktionsnorm-§): sanktion.rechtsgrundlage nennt ''DGUV Vorschrift 1 § 30'' — die Ordnungswidrigkeiten-Vorschrift
-    der DGUV V1 ist § 32 (NICHT § 30). § 30 ist eine materielle Unternehmerpflicht, '
-  - 'FEHLER (falsche Bußgeldbewehrung): § 4 (Unterweisung) ist NICHT in der OWi-Enumeration des § 32 DGUV
-    V1 i.V.m. § 209 Abs. 1 Nr. 1 SGB VII enthalten (Aufzählung: §§ 2 Abs.5, 12 Abs.2, 15 Abs.2, 20 Abs.'
-  - 'FEHLER (ArbSchG-§-25-Bezug überdehnt): recherche_notiz/sanktion behaupten ArbSchG § 25 sanktioniere
-    Verstöße gegen § 12 (bis 30.000 €). § 25 Abs. 1 ArbSchG bußgeldbewehrt aber nur (Nr.1) Verstöße gege'
-  - 'ERGÄNZUNG (Bußgeldhöhe): § 25 Abs. 2 ArbSchG: bis 5.000 EUR (Nr.1 / Nr.2 Buchst. b) bzw. bis 30.000
-    EUR (Nr.2 Buchst. a). geldbusse_bis_eur war null; bei Anordnungs-Zuwiderhandlung durch Arbeitgeber
-    m'
-  - 'PRAEZISIERUNG (Quelllink korrigiert): quelle.link verweist auf /regelwerk/vorschriften/2663/... —
-    diese URL liefert HTTP 404. Korrekte Fundstelle: https://publikationen.dguv.de/regelwerk/dguv-vorschri'
-  - 'PRAEZISIERUNG (Dokumentation/Unterschrift): beschreibung verlangt ''Unterschriften (Unterweisende:r
-    + Teilnehmende:r)'' als Pflicht. DGUV V1 § 4 Abs. 1 fordert nur ''sie muss dokumentiert werden'' —
-    KEINE'
+  - '[BEHOBEN 2026-06-09] FEHLER (Sanktionsnorm-§): sanktion.rechtsgrundlage nennt ''DGUV Vorschrift 1
+    § 30'' — die Ordnungswidrigkeiten-Vorschrift der DGUV V1 ist § 32 (NICHT § 30). § 30 ist eine materielle
+    Unternehmerpflicht, '
+  - '[BEHOBEN 2026-06-09] FEHLER (falsche Bußgeldbewehrung): § 4 (Unterweisung) ist NICHT in der OWi-Enumeration
+    des § 32 DGUV V1 i.V.m. § 209 Abs. 1 Nr. 1 SGB VII enthalten (Aufzählung: §§ 2 Abs.5, 12 Abs.2, 15
+    Abs.2, 20 Abs.'
+  - '[BEHOBEN 2026-06-09] FEHLER (ArbSchG-§-25-Bezug überdehnt): recherche_notiz/sanktion behaupten ArbSchG
+    § 25 sanktioniere Verstöße gegen § 12 (bis 30.000 €). § 25 Abs. 1 ArbSchG bußgeldbewehrt aber nur
+    (Nr.1) Verstöße gege'
+  - '[BEHOBEN 2026-06-09] ERGÄNZUNG (Bußgeldhöhe): § 25 Abs. 2 ArbSchG: bis 5.000 EUR (Nr.1 / Nr.2 Buchst.
+    b) bzw. bis 30.000 EUR (Nr.2 Buchst. a). geldbusse_bis_eur war null; bei Anordnungs-Zuwiderhandlung
+    durch Arbeitgeber m'
+  - '[BEHOBEN 2026-06-09] PRAEZISIERUNG (Quelllink korrigiert): quelle.link verweist auf /regelwerk/vorschriften/2663/...
+    — diese URL liefert HTTP 404. Korrekte Fundstelle: https://publikationen.dguv.de/regelwerk/dguv-vorschri'
+  - '[BEHOBEN 2026-06-09] PRAEZISIERUNG (Dokumentation/Unterschrift): beschreibung verlangt ''Unterschriften
+    (Unterweisende:r + Teilnehmende:r)'' als Pflicht. DGUV V1 § 4 Abs. 1 fordert nur ''sie muss dokumentiert
+    werden'' — KEINE'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -80,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Claude Opus 4.7, qm-research-agent v1.0.0, Welle Sonderfaelle); Quellen
@@ -99,6 +99,10 @@ historie:
     6-Monats-Vorpflegezeit als abgeschafft '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): Überschrift § 39 korrigiert: ''Häusliche Pflege bei
   Verhinderung der Pflegeperson'' → amtlich ''Verhinderungspflege'' (gesetz + fassung) | Höchstdauer korrigiert:
   6 Wochen → längstens acht Wochen je Kalenderjahr (PUEG ab 01.07.2025) — in beschreibung_neu + fassung
@@ -194,3 +198,8 @@ validierung:
   - 'OFFEN: aufbewahrung_jahre weiterhin null (VP-Einsatznachweise als abrechnungsbegründende Belege;
     AO/§147-vs-sozialrechtliche Frist ungeklärt) — nicht abschließend recherchiert, korrekt als offen
     marki'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

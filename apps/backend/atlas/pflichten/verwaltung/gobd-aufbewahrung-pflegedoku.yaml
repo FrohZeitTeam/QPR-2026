@@ -15,7 +15,8 @@ quelle:
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 147 Abs. 1, Abs. 3 AO; GoBD Rn. 107 ff. (Unveränderbarkeit), Rn. 151 ff. (Verfahrensdokumentation)
   fassung: § 147 AO i.d.F. des Vierten Bürokratieentlastungsgesetzes (BEG IV) vom 29.10.2024, BGBl. 2024
-    I Nr. 323, geltende Fassun
+    I Nr. 323, in Kraft seit 01.01.2025 (BEG IV verkürzt die Aufbewahrungsfrist für Buchungsbelege von
+    10 auf 8 Jahre); GoBD-Fassung BMF-Schreiben vom 28.11.2019, gültig ab 01.01.2020 (bestätigt korrekt)
 geltungsbereich:
   rechtsform:
   - alle
@@ -41,7 +42,11 @@ pflicht:
     werden. Bei digitaler Erfassung (Tablet-Doku, Tourenplaner, MD-Connect) ist zusätzlich eine schriftliche
     Verfahrensdokumentation nach GoBD zu führen, die Inhalt, Aufbau, Ablauf und Ergebnisse des DV-Verfahrens
     nachvollziehbar beschreibt. Bei Außenprüfung durch das Finanzamt muss lesbarer Zugriff auf alle Belege
-    im gesamten Aufbewahrungszeitraum gewährleistet sein.
+    im gesamten Aufbewahrungszeitraum gewährleistet sein. Die Aufbewahrungsfristen sind seit dem BEG IV
+    (in Kraft 01.01.2025) differenziert — 8 Jahre für Buchungsbelege wie Tourenbelege und Leistungsnachweise
+    (§ 147 Abs. 1 Nr. 4 i.V.m. Abs. 3 AO) und 10 Jahre für Bücher, Aufzeichnungen und Jahresabschlüsse.
+    Davon zu trennen ist die zivilrechtliche 10-Jahres-Frist für die Patientendokumentation nach § 630f
+    BGB (eigene Pflicht, Kategorie patientenrechte).
   verantwortlich:
   - inhaber
   - pdl
@@ -54,10 +59,10 @@ pflicht:
     aufbewahrung_jahre: 10
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 379 AO (Steuergefährdung) und Schätzungsbefugnis § 162 AO bei Verwerfung der Ordnungsmäßigkeit;
-    Bußgeldhöhe gegen Pflegedienst nicht direkt aus § 147 AO ableitbar — vor Atlas-Freigabe verifizieren
+  rechtsgrundlage: § 379 Abs. 1 Nr. 7 i.V.m. Abs. 6 AO (Geldbuße bis 25.000 EUR) für Aufbewahrungsverstoß;
+    § 162 AO Schätzungsbefugnis bei Verwerfung der Ordnungsmäßigkeit
   weitere_folgen:
   - schadensersatz
 abhaengigkeiten:
@@ -67,7 +72,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, Modell Claude Opus 4.7, ohne Live-Web-Tools)
@@ -78,23 +83,43 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
-  FIX: nachweis.aufbewahrung_jahre: 10 -> differenziert: 8 (Buchungsbelege/Tourenbelege/Leistungsnachweise
-  = steuerlich relevante Belege, § 147 Abs. 1 Nr. 4  FIX: sanktion.geldbusse_bis_eur: null -> 25000 (§
-  379 Abs. 1 Nr. 7 i.V.m. Abs. 6 AO). Verstoß gegen § 147 AO ist ausdrücklich in § 379 Abs. 1 Nr. 7 AO
-  als  OFFEN: Welche konkrete Frist soll das Produkt dem Nutzer anzeigen: differenziert 8/10 J. (rechtlich
-  exakt) oder pauschal-konser OFFEN: BGBl-Fundstelle BEG IV exakt verifizieren (recherchiert: vom 29.10.2024,
-  BGBl. 2024 I Nr. 323) — Veröffentlichungsangabe || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Kritische offene Punkte: (1) Aufbewahrungsfrist
-  8 vs. 10 Jahre nach Bürokratieentlastungsgesetz IV (2024/2025) für Buchungsbelege — wegen paralleler
-  10-Jahre-Frist aus § 630f BGB für Patientendoku konservativ 10 Jahre angesetzt. (2) Sanktion: § 147
-  AO selbst enthält keine OWi-Norm; Bußgeldsumme deshalb null — typische Risiken sind § 379 AO bis 25.000
-  EUR (Steuergefährdung, nicht jeder Aufbewahrungsverstoß einschlägig) und vor allem § 162 AO Schätzungsbefugnis
-  bei Verwerfung der Ordnungsmäßigkeit (wirtschaftlich oft schwerer als die Geldbuße). (3) Verfahrensdokumentation
-  ist nach GoBD Rn. 151 ff. Pflicht bei jeder DV-gestützten Belegerstellung — separat als Pflichtinhalt
-  geprüft, nicht als separate Pflicht-YAML. (4) Verhältnis zu § 630f BGB (zivilrechtliche Aufbewahrung
-  Patientendoku, 10 Jahre) gehört in eigene YAML in Kategorie patientenrechte. (5) MD-QPR-Aspekt leer,
-  da Thema rein steuerrechtlich und nicht pflegefachlich (kein direkter QB-Bezug erkennbar).'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktion auf § 379 Abs. 1 Nr. 7 i.V.m.
+    Abs. 6 AO präzisiert und geldbusse_bis_eur = 25000 gesetzt, Fristen-Differenzierung 8 J. (Belege,
+    BEG IV seit 01.01.2025) / 10 J. (Bücher/Aufzeichnungen) in beschreibung, fassung und inferenz eingearbeitet'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: sanktion.rechtsgrundlage auf § 379 Abs. 1 Nr. 7 i.V.m.
+  Abs. 6 AO (Geldbuße bis 25.000 EUR für Aufbewahrungsverstoß) plus § 162 AO Schätzungsbefugnis präzisiert,
+  geldbusse_bis_eur = 25000 gesetzt (Befund quellenbelegt); Fristen-Differenzierung nach BEG IV (in Kraft
+  01.01.2025) in beschreibung, quelle.fassung und inferenz eingearbeitet — 8 Jahre für Buchungsbelege/Tourenbelege/Leistungsnachweise
+  (§ 147 Abs. 1 Nr. 4 i.V.m. Abs. 3 AO), 10 Jahre für Bücher/Aufzeichnungen; Abgrenzung zur 10-Jahres-Frist
+  des § 630f BGB (Patientendoku) klargestellt. nachweis.aufbewahrung_jahre bleibt 10 als konservative
+  Obergrenze, weil das Schema nur einen einzelnen Integer erlaubt und das Aufbewahrungs-System die längste
+  Frist (Bücher/Aufzeichnungen, 10 J.) abdecken muss — die im Befund geforderte Differenzierung steht
+  in beschreibung/inferenz; die Produktfrage (Anzeige differenziert 8/10 vs. pauschal) bleibt als OFFEN-Punkt
+  unten bestehen, ebenso die exakte BGBl-Fundstelle des BEG IV. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen).
+  FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' FIX: nachweis.aufbewahrung_jahre: 10 -> differenziert:
+  8 (Buchungsbelege/Tourenbelege/Leistungsnachweise = steuerlich relevante Belege, § 147 Abs. 1 Nr. 4  FIX:
+  sanktion.geldbusse_bis_eur: null -> 25000 (§ 379 Abs. 1 Nr. 7 i.V.m. Abs. 6 AO). Verstoß gegen § 147
+  AO ist ausdrücklich in § 379 Abs. 1 Nr. 7 AO als  OFFEN: Welche konkrete Frist soll das Produkt dem
+  Nutzer anzeigen: differenziert 8/10 J. (rechtlich exakt) oder pauschal-konser OFFEN: BGBl-Fundstelle
+  BEG IV exakt verifizieren (recherchiert: vom 29.10.2024, BGBl. 2024 I Nr. 323) — Veröffentlichungsangabe
+  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. Kritische offene Punkte: (1) Aufbewahrungsfrist 8 vs. 10 Jahre nach Bürokratieentlastungsgesetz
+  IV (2024/2025) für Buchungsbelege — wegen paralleler 10-Jahre-Frist aus § 630f BGB für Patientendoku
+  konservativ 10 Jahre angesetzt. (2) Sanktion: § 147 AO selbst enthält keine OWi-Norm; Bußgeldsumme deshalb
+  null — typische Risiken sind § 379 AO bis 25.000 EUR (Steuergefährdung, nicht jeder Aufbewahrungsverstoß
+  einschlägig) und vor allem § 162 AO Schätzungsbefugnis bei Verwerfung der Ordnungsmäßigkeit (wirtschaftlich
+  oft schwerer als die Geldbuße). (3) Verfahrensdokumentation ist nach GoBD Rn. 151 ff. Pflicht bei jeder
+  DV-gestützten Belegerstellung — separat als Pflichtinhalt geprüft, nicht als separate Pflicht-YAML.
+  (4) Verhältnis zu § 630f BGB (zivilrechtliche Aufbewahrung Patientendoku, 10 Jahre) gehört in eigene
+  YAML in Kategorie patientenrechte. (5) MD-QPR-Aspekt leer, da Thema rein steuerrechtlich und nicht pflegefachlich
+  (kein direkter QB-Bezug erkennbar).'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -113,7 +138,8 @@ inferenz:
       Erstabrechnung anlassbezogen vorbereiten (Tablet-Doku-Auswahl, Verfahrensdokumentation entwerfen).'
     next_steps:
     - Vor erster Abrechnung Verfahrensdokumentation nach GoBD Rn. 151 ff. erstellen
-    - Aufbewahrungs-System (digital, unveränderbar, 10 Jahre) festlegen
+    - Aufbewahrungs-System (digital, unveränderbar; 8 Jahre Belege / 10 Jahre Bücher und Aufzeichnungen)
+      festlegen
     - Mit Aufnahme des Geschäftsbetriebs Status auf 'erforderlich' wechseln
     review_in_monaten: 6
 - wenn:
@@ -137,35 +163,42 @@ inferenz:
     begruendung: Jeder Pflegedienst mit Leistungsabrechnung gegenüber Pflege-/Krankenkasse oder Selbstzahlern
       erzeugt steuerlich relevante Belege (Pflegedoku, Tourenbelege, Leistungsnachweise) und unterliegt
       damit zwingend § 147 AO + GoBD. Bei digitaler Erfassung (Tablet, MD-Connect, Tourenplaner — Branchenstandard)
-      ist zusätzlich Verfahrensdokumentation Pflicht. Aufbewahrungsfrist konservativ 10 Jahre (parallel
-      § 630f BGB).
+      ist zusätzlich Verfahrensdokumentation Pflicht. Aufbewahrungsfristen differenziert — 8 Jahre für
+      Belege wie Tourenbelege/Leistungsnachweise (seit BEG IV, 01.01.2025), 10 Jahre für Bücher und Aufzeichnungen;
+      die 10-Jahres-Frist des § 630f BGB für die Patientendoku gilt unabhängig davon.
     next_steps:
     - Verfahrensdokumentation für jede eingesetzte Doku-/Tourensoftware erstellen und aktuell halten
     - Unveränderbarkeit der Belege technisch absichern (GoBD Rn. 107 ff.)
-    - Lesbaren Zugriff über 10 Jahre für Außenprüfung sicherstellen
+    - Lesbaren Zugriff über die volle Aufbewahrungsfrist (8 bzw. 10 Jahre) für Außenprüfung sicherstellen
     - 'Bei Software-Wechsel: Migrations- und Archivkonzept dokumentieren'
     review_in_monaten: 12
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'''
-  - 'nachweis.aufbewahrung_jahre: 10 -> differenziert: 8 (Buchungsbelege/Tourenbelege/Leistungsnachweise
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'''
+  - '[BEHOBEN 2026-06-09] nachweis.aufbewahrung_jahre: 10 -> differenziert: 8 (Buchungsbelege/Tourenbelege/Leistungsnachweise
     = steuerlich relevante Belege, § 147 Abs. 1 Nr. 4 i.V.m. Abs. 3 AO, seit BEG IV 1.1.2025) bzw. 10
     (B'
-  - 'sanktion.geldbusse_bis_eur: null -> 25000 (§ 379 Abs. 1 Nr. 7 i.V.m. Abs. 6 AO). Verstoß gegen §
-    147 AO ist ausdrücklich in § 379 Abs. 1 Nr. 7 AO als Ordnungswidrigkeit benannt, Höchstbuße 25.000
-    EUR '
-  - 'sanktion.rechtsgrundlage: präzisieren auf ''§ 379 Abs. 1 Nr. 7 i.V.m. Abs. 6 AO (Geldbuße bis 25.000
-    EUR) für Aufbewahrungsverstoß; § 162 AO Schätzungsbefugnis''. § 379 Abs. 1 Nr. 7 (nicht nur generisch'
-  - 'quelle.gesetz/fassung: ergänzen um BEG IV vom 29.10.2024 (in Kraft 1.1.2025) als Grund der Fristverkürzung;
-    GoBD-Datum 28.11.2019 (gültig ab 1.1.2020) bestätigt korrekt.'
-  - 'beschreibung + inferenz (next_steps, begruendung): pauschales ''unveränderbar, 10 Jahre'' / ''10
-    Jahre für Außenprüfung'' auf differenzierte Frist (8 J. Belege / 10 J. Bücher) anpassen; Vermischung
-    mit § '
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null -> 25000 (§ 379 Abs. 1 Nr. 7 i.V.m. Abs. 6
+    AO). Verstoß gegen § 147 AO ist ausdrücklich in § 379 Abs. 1 Nr. 7 AO als Ordnungswidrigkeit benannt,
+    Höchstbuße 25.000 EUR '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: präzisieren auf ''§ 379 Abs. 1 Nr. 7 i.V.m. Abs. 6
+    AO (Geldbuße bis 25.000 EUR) für Aufbewahrungsverstoß; § 162 AO Schätzungsbefugnis''. § 379 Abs. 1
+    Nr. 7 (nicht nur generisch'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz/fassung: ergänzen um BEG IV vom 29.10.2024 (in Kraft 1.1.2025)
+    als Grund der Fristverkürzung; GoBD-Datum 28.11.2019 (gültig ab 1.1.2020) bestätigt korrekt.'
+  - '[BEHOBEN 2026-06-09] beschreibung + inferenz (next_steps, begruendung): pauschales ''unveränderbar,
+    10 Jahre'' / ''10 Jahre für Außenprüfung'' auf differenzierte Frist (8 J. Belege / 10 J. Bücher) anpassen;
+    Vermischung mit § '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

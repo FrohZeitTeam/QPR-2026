@@ -11,10 +11,12 @@ tags:
 - nadelstich
 quelle:
   gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)
-  paragraph: § 4 i.V.m. Anhang Teil 2 Abs. 1; § 6 Abs. 2 (Impfangebot); § 3 Abs. 4 (Vorsorgekartei)
+  paragraph: § 4 i.V.m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c; § 6 Abs. 2 (Impfangebot); § 3 Abs. 4 (Vorsorgekartei)
   link: https://www.gesetze-im-internet.de/arbmedvv/
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Anhang Teil 2 Absatz 1 — gezielte Tätigkeiten mit biologischen Arbeitsstoffen
+  fundstelle_in_quelle: Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c — NICHT gezielte Tätigkeiten in Einrichtungen
+    zur medizinischen Untersuchung, Behandlung und Pflege mit regelmäßigem Kontakt zu Körperflüssigkeiten,
+    -ausscheidungen oder -geweben
   fassung: ArbMedVV in der Fassung der Bekanntmachung; aktuell geltende Fassung auf gesetze-im-internet.de
     (Stand Abruf 2026-06-03)
 geltungsbereich:
@@ -35,11 +37,11 @@ pflicht:
   art: nachweis
   beschreibung: Der Arbeitgeber muss für Beschäftigte mit regelmässigem Kontakt zu Körperflüssigkeiten,
     -ausscheidungen oder -geweben (praktisch alle Pflegekräfte) arbeitsmedizinische Pflichtvorsorge nach
-    ArbMedVV Anhang Teil 2 veranlassen — vor Aufnahme der Tätigkeit und danach in regelmässigen Abständen.
-    Im Rahmen der Vorsorge ist eine Hepatitis-B-Impfung kostenfrei anzubieten (Annahme freiwillig, Ablehnung
-    dokumentieren). Über jede Vorsorge ist eine Vorsorgekartei zu führen (Anlass, Datum, Name). Nach Stichverletzung
-    greift zusätzlich Anlassvorsorge — Nachweis der angebotenen Postexpositionsprophylaxe und ggf. Titerkontrolle
-    ist im BG-Anerkennungsverfahren beweiserheblich.
+    ArbMedVV Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c veranlassen — vor Aufnahme der Tätigkeit und danach
+    in regelmässigen Abständen. Im Rahmen der Vorsorge ist eine Hepatitis-B-Impfung kostenfrei anzubieten
+    (Annahme freiwillig, Ablehnung dokumentieren). Über jede Vorsorge ist eine Vorsorgekartei zu führen
+    (Anlass, Datum, Name). Nach Stichverletzung greift zusätzlich Anlassvorsorge — Nachweis der angebotenen
+    Postexpositionsprophylaxe und ggf. Titerkontrolle ist im BG-Anerkennungsverfahren beweiserheblich.
   verantwortlich:
   - inhaber
   - pdl
@@ -53,10 +55,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 11 ArbMedVV (Ordnungswidrigkeiten) i.V.m. § 25 ArbSchG — Höhe bedarf manueller Verifikation
-    am Gesetzestext
+  rechtsgrundlage: § 10 ArbMedVV (Ordnungswidrigkeiten und Straftaten) i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG;
+    Geldbuße bis 5.000 EUR (§ 25 Abs. 2 ArbSchG)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -69,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only Recherche, ohne Live-Web-Tools)
@@ -80,20 +82,32 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCHE OWi-Norm
-  korrigieren. YAML zitiert ''§ 11 ArbMedVV (Ordnungswidrigkeiten)'' — es gibt KEINEN § 11 in der ArbMedVV.
-  Kor FIX: sanktion.geldbusse_bis_eur: von null auf 5000 setzen. Verifiziert: § 10 ArbMedVV verweist auf
-  § 25 Abs. 1 Nr. 1 ArbSchG; § 25 Abs. 2 ArbSchG sieht für FIX: sanktion.rechtsgrundlage Nachsatz ''Höhe
-  bedarf manueller Verifikation am Gesetzestext'' entfernen — Höhe ist jetzt verifiziert (5.000 EUR).
-  OFFEN: aufbewahrung_jahre der Vorsorgekartei: ArbMedVV § 3 Abs. 4 nennt keine feste Frist im verifizierten
-  Wortlaut; bei Biosto OFFEN: Konkrete Nachfolgevorsorge-Intervalle: Verweis auf AMR 2.1 nicht live gegen
-  die AMR-Regel verifiziert (BAuA-Quelle, nich || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) konkrete Frequenz der Nachfolgevorsorge
-  via AMR 2.1; (2) Aufbewahrungsfrist Vorsorgekartei bei Biostoffen Teil 2 (nicht-krebserzeugend); (3)
-  maximale Geldbusse aus § 25 ArbSchG / § 11 ArbMedVV; (4) Abgrenzung zur veralteten G42-Terminologie.
-  Wichtig: Hepatitis-B-Impfung ist Angebot innerhalb der Pflichtvorsorge, nicht eigenständige Impfpflicht
-  — Ablehnung durch Beschäftigte muss dokumentiert sein. Bei Stichverletzung ist lückenlose Dokumentation
-  (Vorsorgekartei, Titer, PEP-Angebot) im BG-Verfahren beweiserheblich.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: OWi-Norm § 11 ArbMedVV (existiert nicht)
+    → § 10 ArbMedVV i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG; Geldbuße 5.000 EUR gesetzt, Verifikations-Nachsatz
+    entfernt; Paragraph/Fundstelle/Beschreibung/Inferenz auf Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c (nicht
+    gezielte Tätigkeiten) präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); BEFUNDE EINGEARBEITET 2026-06-09 (Audit-Trail
+  in validierung.befunde): OWi-Norm korrigiert — einen § 11 ArbMedVV gibt es nicht, korrekt ist § 10 ArbMedVV
+  (Ordnungswidrigkeiten und Straftaten) i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG; Geldbuße bis 5.000 EUR verifiziert
+  (§ 25 Abs. 2 ArbSchG), der Vorbehalts-Nachsatz ''Höhe bedarf manueller Verifikation'' wurde entfernt.
+  Fundstelle präzisiert: Pflegekräfte üben NICHT gezielte Tätigkeiten aus — einschlägig ist Anhang Teil
+  2 Abs. 1 Nr. 3 Buchst. c (medizinische Einrichtungen, regelmäßiger Kontakt zu Körperflüssigkeiten);
+  quelle.paragraph, pflicht.beschreibung und Inferenz-Block entsprechend korrigiert. Der Befund-Teil zum
+  Angebotsvorsorge-Verweis (''Teil 2 Ab…'') war abgeschnitten — der bestehende Verweis auf Anhang Teil
+  2 Abs. 2 in der Inferenz blieb unverändert. OFFEN: aufbewahrung_jahre der Vorsorgekartei: ArbMedVV §
+  3 Abs. 4 nennt keine feste Frist im verifizierten Wortlaut (Befund-String abgeschnitten; Sonderfristen
+  bei Biostoffen prüfen). OFFEN: konkrete Nachfolgevorsorge-Intervalle: Verweis auf AMR 2.1 nicht live
+  gegen die AMR-Regel verifiziert (BAuA-Quelle). OFFEN: Abgrenzung zur veralteten G42-Terminologie. Wichtig:
+  Hepatitis-B-Impfung ist Angebot innerhalb der Pflichtvorsorge, nicht eigenständige Impfpflicht — Ablehnung
+  durch Beschäftigte muss dokumentiert sein. Bei Stichverletzung ist lückenlose Dokumentation (Vorsorgekartei,
+  Titer, PEP-Angebot) im BG-Verfahren beweiserheblich.'
 inferenz:
 - wenn:
     branche:
@@ -134,7 +148,7 @@ inferenz:
     status_vorschlag: erforderlich
     begruendung: Sobald mindestens eine beschäftigte Pflegekraft in einem der einschlägigen Pflege-Settings
       (SGB XI / SGB V häusliche Krankenpflege) tätig ist, besteht regelmäßiger Kontakt zu Körperflüssigkeiten
-      — damit greift Pflichtvorsorge nach ArbMedVV Anhang Teil 2 Abs. 1 inkl. Hepatitis-B-Impfangebot
+      — damit greift Pflichtvorsorge nach ArbMedVV Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c inkl. Hepatitis-B-Impfangebot
       und Vorsorgekartei vor Aufnahme der Tätigkeit.
     next_steps:
     - Betriebsarzt beauftragen (sofern noch nicht vorhanden, vgl. org.bestehende_rollen.betriebsarzt)
@@ -166,24 +180,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage: FALSCHE OWi-Norm korrigieren. YAML zitiert ''§ 11 ArbMedVV (Ordnungswidrigkeiten)''
-    — es gibt KEINEN § 11 in der ArbMedVV. Korrekt: § 10 ArbMedVV (Ordnungswidrigkeiten und Stra'
-  - 'sanktion.geldbusse_bis_eur: von null auf 5000 setzen. Verifiziert: § 10 ArbMedVV verweist auf § 25
-    Abs. 1 Nr. 1 ArbSchG; § 25 Abs. 2 ArbSchG sieht für Abs. 1 Nr. 1 (und Nr. 2 Buchst. b) Geldbuße bis
-    5'
-  - sanktion.rechtsgrundlage Nachsatz 'Höhe bedarf manueller Verifikation am Gesetzestext' entfernen —
-    Höhe ist jetzt verifiziert (5.000 EUR).
-  - 'quelle.paragraph: ''§ 4 i.V.m. Anhang Teil 2 Abs. 1'' präzisieren. Pflege = NICHT gezielte Tätigkeit;
-    einschlägig ist Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c (medizinische Einrichtungen, regelmäßiger/größe'
-  - 'quelle.fundstelle_in_quelle: ''Anhang Teil 2 Absatz 1 — gezielte Tätigkeiten mit biologischen Arbeitsstoffen''
-    ist irreführend. Pflegekräfte üben NICHT gezielte Tätigkeiten aus; einschlägig ist Teil 2 A'
-  - 'pflicht.beschreibung & inferenz: Verweise auf ''Anhang Teil 2 Abs. 1'' bzw. ''Abs. 1 Nr. 1'' (in
-    Inferenz-Block) auf ''Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c'' korrigieren; Angebotsvorsorge-Verweis
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: FALSCHE OWi-Norm korrigieren. YAML zitiert ''§ 11
+    ArbMedVV (Ordnungswidrigkeiten)'' — es gibt KEINEN § 11 in der ArbMedVV. Korrekt: § 10 ArbMedVV (Ordnungswidrigkeiten
+    und Stra'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: von null auf 5000 setzen. Verifiziert: § 10 ArbMedVV
+    verweist auf § 25 Abs. 1 Nr. 1 ArbSchG; § 25 Abs. 2 ArbSchG sieht für Abs. 1 Nr. 1 (und Nr. 2 Buchst.
+    b) Geldbuße bis 5'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage Nachsatz ''Höhe bedarf manueller Verifikation am Gesetzestext''
+    entfernen — Höhe ist jetzt verifiziert (5.000 EUR).'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 4 i.V.m. Anhang Teil 2 Abs. 1'' präzisieren. Pflege =
+    NICHT gezielte Tätigkeit; einschlägig ist Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c (medizinische Einrichtungen,
+    regelmäßiger/größe'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''Anhang Teil 2 Absatz 1 — gezielte Tätigkeiten
+    mit biologischen Arbeitsstoffen'' ist irreführend. Pflegekräfte üben NICHT gezielte Tätigkeiten aus;
+    einschlägig ist Teil 2 A'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung & inferenz: Verweise auf ''Anhang Teil 2 Abs. 1'' bzw.
+    ''Abs. 1 Nr. 1'' (in Inferenz-Block) auf ''Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c'' korrigieren; Angebotsvorsorge-Verweis
     ''Teil 2 Ab'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

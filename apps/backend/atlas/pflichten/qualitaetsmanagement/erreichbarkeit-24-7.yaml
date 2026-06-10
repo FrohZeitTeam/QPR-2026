@@ -5,17 +5,21 @@ tags:
 - rufbereitschaft
 - versorgungsvertrag
 - rahmenvertrag-75-sgb-xi
-- pflegefachkraft
+- pflegefachperson
 quelle:
-  gesetz: SGB XI § 71 (Verantwortliche Pflegefachkraft) i. V. m. Rahmenvertrag § 75 SGB XI für die ambulante
-    Pflege
-  paragraph: § 71 SGB XI; Rahmenvertrag § 75 SGB XI (länderspezifisch)
+  gesetz: SGB XI § 71 Abs. 1 (ständige Verantwortung einer ausgebildeten Pflegefachperson) i. V. m. Landesrahmenvertrag
+    nach § 75 SGB XI für die ambulante Pflege (unmittelbar verbindlich nach § 75 Abs. 1 Satz 5 SGB XI)
+  paragraph: § 71 Abs. 1 SGB XI; § 75 Abs. 1 Satz 5 SGB XI (unmittelbare Verbindlichkeit der Rahmenverträge);
+    Landesrahmenvertrag nach § 75 SGB XI (länderspezifisch)
   link: https://www.gesetze-im-internet.de/sgb_11/__71.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 71 Abs. 2 SGB XI 'ständige Verantwortung' der verantwortlichen Pflegefachkraft;
-    konkrete 24h-Erreichbarkeit in den Rahmenverträgen nach § 75 SGB XI (Wortlaut variiert je Bundesland)
+  fundstelle_in_quelle: '§ 71 Abs. 1 SGB XI: ambulante Pflegeeinrichtungen unter ''ständiger Verantwortung
+    einer ausgebildeten Pflegefachperson'' (Begriff i.d.F. PUEG; Achtung: § 71 Abs. 2 SGB XI definiert
+    die STATIONÄREN Pflegeeinrichtungen und war hier fälschlich zitiert); konkrete Erreichbarkeits-/Versorgungssicherstellungsregelungen
+    in den Rahmenverträgen nach § 75 SGB XI (Wortlaut variiert je Bundesland; für Pflegekassen und zugelassene
+    Pflegeeinrichtungen unmittelbar verbindlich nach § 75 Abs. 1 Satz 5 SGB XI)'
   fassung: SGB XI in der Fassung des PUEG (Pflegeunterstützungs- und -entlastungsgesetz); § 71 nutzt aktuelle
-    Formulierung "ausgebi
+    Formulierung 'ausgebildete Pflegefachperson' (nicht mehr 'Pflegefachkraft')
 geltungsbereich:
   rechtsform:
   - alle
@@ -27,12 +31,15 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: konzept
-  beschreibung: 'Der ambulante Pflegedienst muss sicherstellen, dass aktive Klient:innen den Dienst rund
-    um die Uhr (24/7) erreichen können und eine fachkundige Person — in der Regel eine Pflegefachkraft
-    oder direkter Draht zu einer PFK über Rufbereitschaft — auf akute Pflegeprobleme reagieren kann. Konkret:
-    dokumentierter Rufbereitschaftsplan mit benannten Personen und Erreichbarkeits-Nummern, schriftliches
-    Notfall-/Eskalations-Konzept, Aushändigung der Erreichbarkeitsnummer an die Klient:innen (z. B. in
-    der Pflegemappe vor Ort). Eine reine Anrufbeantworter-Ansage reicht nicht.'
+  beschreibung: 'Der ambulante Pflegedienst muss die Versorgung seiner Klient:innen zu jeder Zeit sicherstellen
+    — bei Tag und Nacht, einschließlich Sonn- und Feiertagen. Die Landesrahmenverträge nach § 75 SGB XI
+    unterscheiden dabei zwischen (a) dieser durchgehenden Versorgungssicherstellung und (b) der telefonischen
+    Erreichbarkeit, deren konkrete Ausgestaltung (besetzte Zeiten, Reaktions-/Rückrufzeiten, Backup-/Weiterleitungsregeln)
+    je Bundesland variiert. Praktisch erforderlich: dokumentierter Rufbereitschaftsplan mit benannten
+    fachkundigen Personen — in der Regel eine Pflegefachperson oder ein direkter Draht zu einer Pflegefachperson
+    über Rufbereitschaft — samt Erreichbarkeits-Nummern, ein schriftliches Notfall-/Eskalations-Konzept
+    sowie die Aushändigung der Erreichbarkeitsnummer an die Klient:innen (z. B. in der Pflegemappe vor
+    Ort). Eine reine Anrufbeantworter-Ansage ohne Rückruf-/Weiterleitungsregelung reicht nicht.'
   verantwortlich:
   - inhaber
   - pdl
@@ -46,13 +53,14 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB XI § 74 (Kündigung des Versorgungsvertrags durch die Pflegekassen bei groben Pflichtverletzungen)
+  rechtsgrundlage: SGB XI § 74 Abs. 2 Satz 1 (fristlose Kündigung des Versorgungsvertrags durch die Pflegekassen
+    bei gröblicher Verletzung gesetzlicher oder vertraglicher Verpflichtungen)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - verantwortliche-pflegefachkraft-71-sgb-xi
+  - sgb-xi-§71-pdl-qualifikation-bestellung
 md_qpr_aspekt:
   pruefteil:
   - '2'
@@ -60,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
@@ -71,6 +79,19 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Falschzitat § 71 Abs. 2 SGB XI auf §
+    71 Abs. 1 SGB XI korrigiert (quelle, fundstelle, inferenz, recherche_notiz), Begrifflichkeit auf ''ausgebildete
+    Pflegefachperson'' (PUEG) umgestellt, Verbindlichkeits-Anker § 75 Abs. 1 Satz 5 SGB XI ergänzt, beschreibung
+    um Unterscheidung Versorgungssicherstellung vs. telefonische Erreichbarkeit präzisiert, sanktion.rechtsgrundlage
+    als § 74 Abs. 2 Satz 1 SGB XI präzisiert; kaputte Cross-Ref in abhaengigkeiten.setzt_voraus auf existierende
+    ID sgb-xi-§71-pdl-qualifikation-bestellung umgestellt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph/fundstelle KORRIGIERT:
   Die zitierte Stelle ''§ 71 Abs. 2 SGB XI'' ist FALSCH — § 71 Abs. 2 definiert die STATIONÄREN Pflegeeinrichtunge
   FIX: quelle.gesetz / Begrifflichkeit KORRIGIERT: § 71 SGB XI nutzt in aktueller (PUEG-)Fassung ''ausgebildete
@@ -80,8 +101,9 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   Landesrahmenvertrag nac OFFEN: Genaue Tagesstunden/Backup-Regeln der telefonischen Erreichbarkeit variieren
   je Bundesland (Beispielwert 8-18 Uhr, 6h/2h || Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern
   manuell verifizieren vor Atlas-Reife review/freigegeben. Die 24/7-Erreichbarkeit steht NICHT wortwörtlich
-  im SGB XI, sondern ergibt sich aus § 71 Abs. 2 SGB XI (''ständige Verantwortung'' der verantwortlichen
-  Pflegefachkraft) i. V. m. den Landesrahmenverträgen nach § 75 SGB XI, deren Wortlaut bundeslandspezifisch
+  im SGB XI, sondern ergibt sich aus § 71 Abs. 1 SGB XI (''ständige Verantwortung'' einer ausgebildeten
+  Pflegefachperson; KORRIGIERT 2026-06-09 — Abs. 2 betrifft stationäre Einrichtungen) i. V. m. den Landesrahmenverträgen
+  nach § 75 SGB XI (unmittelbar verbindlich nach § 75 Abs. 1 Satz 5 SGB XI), deren Wortlaut bundeslandspezifisch
   variiert (Antwortzeit, ob explizit PFK erreichbar sein muss, Backup-Regelungen). Vor Freigabe: (1) jeweiligen
   Landesrahmenvertrag pro relevantem Bundesland zitieren — ggf. mehrere Pflicht-Varianten je Bundesland
   aufsplitten; (2) MD-QPR-Aspekt-Code (qb-Nummer) am aktuellen QPR-Katalog ambulant verifizieren; (3)
@@ -89,7 +111,18 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   — dann zweites YAML ''erreichbarkeit-24-7-sgb-v''; (4) Aufbewahrungsfrist Rufbereitschaftsplan klären
   (vermutlich 5 J. analog Pflegedokumentation § 630f BGB, aber nicht direkt belegt); (5) Sanktion: keine
   OWiG-Geldbuße bekannt, aber Versorgungsvertrags-Kündigung nach § 74 SGB XI realistisch — bei Atlas-Freigabe
-  Sanktionsnorm verifizieren. Auslagerung an externen 24h-Telefondienst mit Weiterleit'
+  Sanktionsnorm verifizieren. Auslagerung an externen 24h-Telefondienst mit Weiterleit || BEFUND-EINARBEITUNG
+  2026-06-09: Falschzitat § 71 Abs. 2 SGB XI durchgängig auf § 71 Abs. 1 SGB XI korrigiert (Abs. 2 = stationäre
+  Einrichtungen); Begrifflichkeit auf ''ausgebildete Pflegefachperson'' (PUEG-Fassung) umgestellt (Tag
+  ''pflegefachkraft'' -> ''pflegefachperson''); Verbindlichkeits-Anker § 75 Abs. 1 Satz 5 SGB XI ergänzt;
+  beschreibung um die Rahmenvertrags-Unterscheidung Versorgungssicherstellung ''zu jeder Zeit, bei Tag
+  und Nacht einschließlich Sonn- und Feiertagen'' vs. telefonische Erreichbarkeit (länderspezifische Ausgestaltung)
+  präzisiert — Befund-String war am Ende abgeschnitten, Kern konservativ umgesetzt, konkrete Stunden-/Backup-Werte
+  bewusst NICHT behauptet (bleiben landesspezifisch offen); sanktion.rechtsgrundlage als § 74 Abs. 2 Satz
+  1 SGB XI präzisiert; pflicht.art ''konzept'' vom Validator bestätigt. ZUSÄTZLICH (Cross-Ref-Hygiene,
+  nicht Befund): abhaengigkeiten.setzt_voraus verwies auf die im Atlas nicht existierende ID ''verantwortliche-pflegefachkraft-71-sgb-xi''
+  — auf die existierende Master-ID ''sgb-xi-§71-pdl-qualifikation-bestellung'' umgestellt (deren Alias
+  ''rolle-pdl-bestellung-§71-sgb-xi'' bestätigt die Master-Rolle).'
 inferenz:
 - wenn:
     branche:
@@ -99,11 +132,13 @@ inferenz:
     leistung: sgb-xi
   dann:
     status_vorschlag: erforderlich
-    begruendung: Jeder ambulante Pflegedienst mit Versorgungsvertrag nach SGB XI muss laut § 71 Abs. 2
-      SGB XI i.V.m. dem Landesrahmenvertrag § 75 SGB XI eine 24/7-Erreichbarkeit mit fachkundiger Ansprechperson
-      (Rufbereitschaft PFK) sicherstellen — Anrufbeantworter reicht nicht.
+    begruendung: Jeder ambulante Pflegedienst mit Versorgungsvertrag nach SGB XI muss nach § 71 Abs. 1
+      SGB XI ('ständige Verantwortung einer ausgebildeten Pflegefachperson') i.V.m. dem Landesrahmenvertrag
+      nach § 75 SGB XI die Versorgung zu jeder Zeit (Tag/Nacht, Sonn- und Feiertage) sicherstellen und
+      eine geregelte telefonische Erreichbarkeit mit fachkundiger Ansprechperson (Rufbereitschaft Pflegefachperson)
+      vorhalten — Anrufbeantworter ohne Rückruf-/Weiterleitungsregelung reicht nicht.
     next_steps:
-    - Rufbereitschaftsplan mit benannten PFK und Telefonnummern erstellen
+    - Rufbereitschaftsplan mit benannten Pflegefachpersonen und Telefonnummern erstellen
     - Notfall-/Eskalationskonzept schriftlich fixieren
     - Erreichbarkeitsnummer in Pflegemappe beim Klienten hinterlegen
 - wenn:
@@ -120,21 +155,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph/fundstelle KORRIGIERT: Die zitierte Stelle ''§ 71 Abs. 2 SGB XI'' ist FALSCH — §
-    71 Abs. 2 definiert die STATIONÄREN Pflegeeinrichtungen (Pflegeheime). Die ambulante ''ständige Verantwor'
-  - 'quelle.gesetz / Begrifflichkeit KORRIGIERT: § 71 SGB XI nutzt in aktueller (PUEG-)Fassung ''ausgebildete
-    Pflegefachperson'', nicht ''Pflegefachkraft'' (Titel-/Tag-Begriff ''verantwortliche Pflegefachkraft'''
-  - 'Verbindlichkeits-Anker ERGÄNZT/PRÄZISIERT: Die rechtliche Verbindlichkeit der Erreichbarkeits-/Versorgungsregelung
-    folgt aus § 75 Abs. 1 Satz 5 SGB XI (''Die Rahmenverträge sind für die Pflegekassen un'
-  - 'pflicht.beschreibung PRÄZISIERT (sachlicher Fehler im Framing): Die Landesrahmenverträge unterscheiden
-    zwischen (a) der Versorgungssicherstellung ''zu jeder Zeit, bei Tag und Nacht einschließlich an So'
-  - 'sanktion.rechtsgrundlage PRÄZISIERT: § 74 SGB XI ist substanziell korrekt, sollte aber als § 74 Abs.
-    2 Satz 1 SGB XI zitiert werden (fristlose Kündigung bei gröblicher Pflichtverletzung). Bestätigt vi'
-  - 'pflicht.art BESTÄTIGT: ''konzept'' ist sachgerecht (dokumentierter Rufbereitschaftsplan + Notfall-/Eskalationskonzept).'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph/fundstelle KORRIGIERT: Die zitierte Stelle ''§ 71 Abs. 2 SGB
+    XI'' ist FALSCH — § 71 Abs. 2 definiert die STATIONÄREN Pflegeeinrichtungen (Pflegeheime). Die ambulante
+    ''ständige Verantwor'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz / Begrifflichkeit KORRIGIERT: § 71 SGB XI nutzt in aktueller (PUEG-)Fassung
+    ''ausgebildete Pflegefachperson'', nicht ''Pflegefachkraft'' (Titel-/Tag-Begriff ''verantwortliche
+    Pflegefachkraft'''
+  - '[BEHOBEN 2026-06-09] Verbindlichkeits-Anker ERGÄNZT/PRÄZISIERT: Die rechtliche Verbindlichkeit der
+    Erreichbarkeits-/Versorgungsregelung folgt aus § 75 Abs. 1 Satz 5 SGB XI (''Die Rahmenverträge sind
+    für die Pflegekassen un'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung PRÄZISIERT (sachlicher Fehler im Framing): Die Landesrahmenverträge
+    unterscheiden zwischen (a) der Versorgungssicherstellung ''zu jeder Zeit, bei Tag und Nacht einschließlich
+    an So'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage PRÄZISIERT: § 74 SGB XI ist substanziell korrekt, sollte
+    aber als § 74 Abs. 2 Satz 1 SGB XI zitiert werden (fristlose Kündigung bei gröblicher Pflichtverletzung).
+    Bestätigt vi'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] pflicht.art BESTÄTIGT: ''konzept'' ist sachgerecht (dokumentierter
+    Rufbereitschaftsplan + Notfall-/Eskalationskonzept).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

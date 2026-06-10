@@ -87,7 +87,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — AKI-Übergangsfrist Bestandsfälle, Recherche ohne Live-Web-Tools
@@ -112,6 +112,10 @@ historie:
     hatte diesen Beschluss faelschlich '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): FASSUNG-REGRESSION behoben: fassung auf aktuell in
   Kraft befindliche Gesamtfassung gesetzt = Beschluss 22.01.2026 (iK 01.04.2026, Fernbehandlung/Videosprechstunde),
   live gegen g-ba.de/richtlinien/123/ + letzte-aenderungen bestaetigt; der vorherige Korrektur-Record
@@ -208,3 +212,8 @@ validierung:
     nicht — der Korrektur-Record setzt dies korrekt auf die aktuelle Gesamtfassung 22.01.2026 (iK '
   - beschreibung/erste_faelligkeit/inferenz im YAML enthalten noch die erfundenen Stichtage 'bis 30.10.2024
     AKI-konforme Erstverordnung' und 'längstens bis Ende 2026 Auslauf' (Z.60-62, 134-135, 142) — die
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

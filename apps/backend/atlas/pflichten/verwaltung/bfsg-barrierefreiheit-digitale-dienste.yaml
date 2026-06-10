@@ -39,7 +39,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: Lücken-Recherche-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
@@ -58,6 +58,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: 'neu erschlossen (Lücken-Schließung): Barrierefreiheit digitale Dienste (BFSG)'
   bearbeiter: atlas-gaps-research-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 100000
@@ -70,3 +74,8 @@ recherche_notiz: 'OFFEN: Anwendbarkeit ist einzelfallabhängig: Greift NUR, wenn
   Länder bzw. die Bundesfachstelle/Marktüberwachungsstelle der Lände | Genaue Pflicht-Paragraphen (§§
   14 ff. BFSG für Dienstleistungserbringer, Barrierefreiheitserklärung) am Primärtext final verifizieren;
   § 37-Nummernzuo'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -84,7 +84,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, memory-basiert)
@@ -102,6 +102,10 @@ historie:
     § 113 Abs. 1 Satz 11 SGB XI''; quelle.link: '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: § 113a SGB XI (aufgehoben) ersetzt
   durch § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI; live bestätigt § 113a = weggefallen (PUEG 19.06.2023,
   BGBl. 2023 I Nr. 155, m.W.v. 01.07.2023) | quelle.paragraph: ''§ 113a SGB XI'' -> ''§ 11 Abs. 1 i.V.m.
@@ -189,3 +193,8 @@ validierung:
     Pflicht'' sollte nicht als ''rein freiwillig'' missverstanden werden: § 11 Abs. 1 SGB XI verpflichtet'
   - Der YAML-Fliesstext (inferenz.begruendung, recherche_notiz) verweist weiterhin auf '§ 113a Abs. 3
     unmittelbar verbindlich'; inhaltlich durch Korrektur ueberholt, aber im strukturierten Output (nur-les
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

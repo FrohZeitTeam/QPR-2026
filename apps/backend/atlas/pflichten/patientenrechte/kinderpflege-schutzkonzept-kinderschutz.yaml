@@ -10,15 +10,19 @@ tags:
 - insofa
 - selbstverpflichtung
 quelle:
-  gesetz: Sozialgesetzbuch Achtes Buch — Kinder- und Jugendhilfe (SGB VIII), § 8a (analog) i. V. m. §
-    8b (Anspruch auf Beratung durch insoweit erfahrene Fachkraft)
+  gesetz: Sozialgesetzbuch Achtes Buch — Kinder- und Jugendhilfe (SGB VIII), § 8a „Schutzauftrag bei Kindeswohlgefährdung"
+    (analog) i. V. m. § 8b „Fachliche Beratung und Begleitung zum Schutz von Kindern und Jugendlichen"
+    (amtliche Überschriften; inhaltlich Anspruch auf Beratung durch insoweit erfahrene Fachkraft)
   paragraph: § 8a SGB VIII (analog), § 8b SGB VIII
   link: https://www.gesetze-im-internet.de/sgb_8/__8a.html
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 8a Abs. 1–4 SGB VIII (Schutzauftrag, Vereinbarung mit Trägern), § 8b Abs. 1
-    SGB VIII (Beratungsanspruch durch insoweit erfahrene Fachkraft)
-  fassung: 'SGB VIII i. d. F. zuletzt geändert durch das Gesetz zur Stärkung von Kindern und Jugendlichen
-    / Gesetz zur Stärkung der '
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: § 8a Abs. 1 SGB VIII (Schutzauftrag des Jugendamts), § 8a Abs. 4 SGB VIII (Vereinbarungen
+    mit Trägern von Einrichtungen und Diensten, die Leistungen nach dem SGB VIII erbringen — nur diese
+    sind direkte Adressaten; § 8a hat insgesamt 6 Absätze), § 8b Abs. 1 SGB VIII (Beratungsanspruch durch
+    insoweit erfahrene Fachkraft)
+  fassung: SGB VIII i. d. F. der Reform zum 01.07.2025 (Gesetz zur Stärkung der Strukturen gegen sexuelle
+    Gewalt an Kindern und Jugendlichen); davor zuletzt Gesetz zur Stärkung von Kindern und Jugendlichen
+    (KJSG)
 geltungsbereich:
   rechtsform:
   - alle
@@ -73,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle sonderfaelle); § 8a SGB VIII analog / Selbstverpflichtung, insoFa-Anbindung
@@ -86,23 +90,45 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
-  (Live-Re-Verifikation durchgeführt). FIX: quelle.gesetz: amtliche Überschrift von § 8b SGB VIII korrigieren
-  — nicht ''(Anspruch auf Beratung durch insoweit erfahrene Fachkraft)'' als Titel, sond FIX: fundstelle_in_quelle
-  bestätigt: § 8a hat 6 Absätze (Schutzauftrag Jugendamt Abs. 1, Vereinbarung mit Trägern Abs. 4 — Adressat
-  sind nur Träger, die Le OFFEN: Abgrenzung Pflege-WG-§38a: Ob konkrete Pflege-WGs nach § 38a SGB XI betriebserlaubnispflichtig
-  nach § 45 SGB VIII sind ( OFFEN: AKI-Rahmenempfehlung nach § 132l SGB V (Fassung 03.04.2023): verweist
-  auf § 45 SGB VIII-Erlaubnisvorbehalt bei betreiber || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Kernfrage: Adressatenkreis § 8a SGB VIII ist
-  auf SGB-VIII-Träger beschränkt; ambulante Pflege SGB V/XI fällt nicht direkt darunter — daher „analog
-  / Selbstverpflichtung". Bei Mischträgerschaft (z. B. Eingliederungshilfe-Anteile, Pflege-WG mit Jugendhilfe-Bezug)
-  kann direkte Pflicht entstehen — dann ggf. eigene YAML. Prüfen: (1) aktuelle Bundesrahmenempfehlung
-  HKP / Rahmenverträge SGB V § 132a Kinderkrankenpflege auf Schutzkonzept-Klauseln, (2) landesrechtliche
-  Heim-/WTG-Pflichten in NW, BY, BW, (3) § 72a SGB VIII / erweitertes Führungszeugnis-Pflicht für Mitarbeitende
-  mit Kindkontakt — eigene Pflicht-YAML sinnvoll? (4) UBSKM/BMFSFJ-Empfehlungen. Kategorie patientenrechte
-  vergeben gemäß Atlas-Vorgabe; inhaltlich Überschneidung mit strafrechtsrisiko und personalqualifikation.
-  md_qpr_aspekt leer gelassen — MD-QPR-Katalog adressiert primär Erwachsenenpflege, Kinderschutz-spezifischer
-  Aspekt nicht eindeutig zuordenbar.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: amtliche Überschriften § 8a/§ 8b SGB
+    VIII in quelle.gesetz korrigiert, fundstelle_in_quelle präzisiert (§ 8a Abs. 1/Abs. 4, 6 Absätze,
+    Adressaten nur SGB-VIII-Träger), fassung um Reform 01.07.2025 ergänzt (§ 77 SGB VIII Qualitätsmerkmale
+    Gewaltschutz), Querverweis § 45 Abs. 2 Satz 2 Nr. 4 SGB VIII (Gewaltschutzkonzept als Betriebserlaubnis-Voraussetzung)
+    in recherche_notiz ergänzt; sanktion.rechtsgrundlage und abgerufen-Datum als korrekt geprüft, abgerufen
+    nach erneuter Live-Prüfung auf 2026-06-09'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09 (Validierung 2026-06-03): (1) quelle.abgerufen aktualisiert
+  (stand bereits auf 2026-06-03; am 2026-06-09 erneut live gegen gesetze-im-internet.de verifiziert).
+  (2) quelle.gesetz: amtliche Überschriften ergänzt — § 8b SGB VIII heißt offiziell „Fachliche Beratung
+  und Begleitung zum Schutz von Kindern und Jugendlichen" (Befund-String war abgeschnitten, Titel live
+  bestätigt 2026-06-09); § 8a heißt „Schutzauftrag bei Kindeswohlgefährdung". (3) fundstelle_in_quelle
+  präzisiert: § 8a hat 6 Absätze — Schutzauftrag des Jugendamts in Abs. 1, Vereinbarungen mit Trägern
+  in Abs. 4; direkte Adressaten sind nur Träger, die Leistungen nach dem SGB VIII erbringen (live bestätigt).
+  (4) fassung ergänzt: Reform zum 01.07.2025 (Gesetz zur Stärkung der Strukturen gegen sexuelle Gewalt
+  an Kindern und Jugendlichen) — § 77 SGB VIII (jetzt „Vereinbarungen über Kostenübernahme und Qualitätsentwicklung
+  bei ambulanten Leistungen") verlangt in Abs. 1 Satz 2 Qualitätsmerkmale für den Schutz von Kindern und
+  Jugendlichen vor Gewalt und Ausbeutung (live bestätigt 2026-06-09; betrifft Vereinbarungen der freien
+  Jugendhilfe, nicht direkt SGB-V/XI-Pflegedienste). (5) Querverweis ergänzt: § 45 Abs. 2 Satz 2 Nr. 4
+  SGB VIII macht die Entwicklung, Anwendung und Überprüfung eines „Konzepts zum Schutz vor Gewalt" zur
+  Voraussetzung der Betriebserlaubnis betriebserlaubnispflichtiger Einrichtungen/Wohnformen (live bestätigt)
+  — relevant, falls eine Pflege-WG/Wohnform betriebserlaubnispflichtig ist. (6) sanktion.rechtsgrundlage
+  bestätigt (§§ 223, 225, 13 StGB; § 132a SGB V / § 74 SGB XI; § 225 StGB amtlich „Mißhandlung von Schutzbefohlenen").
+  WEITER OFFEN: Abgrenzung Pflege-WG-§38a — ob konkrete Pflege-WGs nach § 45 SGB VIII betriebserlaubnispflichtig
+  sind; AKI-Rahmenempfehlung nach § 132l SGB V (Fassung 03.04.2023) verweist auf den § 45-Erlaubnisvorbehalt
+  (Befund-/Notiz-Strings hierzu abgeschnitten, menschlich klären). Kernfrage unverändert: Adressatenkreis
+  § 8a SGB VIII ist auf SGB-VIII-Träger beschränkt; ambulante Pflege SGB V/XI fällt nicht direkt darunter
+  — daher „analog / Selbstverpflichtung"; bei Mischträgerschaft kann direkte Pflicht entstehen (ggf. eigene
+  YAML). Prüfen: (1) Bundesrahmenempfehlung HKP / Rahmenverträge SGB V § 132a Kinderkrankenpflege auf
+  Schutzkonzept-Klauseln, (2) landesrechtliche Heim-/WTG-Pflichten in NW, BY, BW, (3) § 72a SGB VIII erweitertes
+  Führungszeugnis — eigene Pflicht-YAML sinnvoll? (4) UBSKM/BMFSFJ-Empfehlungen. Kategorie patientenrechte
+  gemäß Atlas-Vorgabe; Überschneidung mit strafrechtsrisiko und personalqualifikation. md_qpr_aspekt leer
+  gelassen — Kinderschutz-spezifischer Aspekt im MD-QPR-Katalog nicht eindeutig zuordenbar.'
 inferenz:
 - wenn:
     branche:
@@ -154,24 +180,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Live-Re-Verifikation durchgeführt).'
-  - 'quelle.gesetz: amtliche Überschrift von § 8b SGB VIII korrigieren — nicht ''(Anspruch auf Beratung
-    durch insoweit erfahrene Fachkraft)'' als Titel, sondern offiziell ''§ 8b Fachliche Beratung und Begleit'
-  - 'fundstelle_in_quelle bestätigt: § 8a hat 6 Absätze (Schutzauftrag Jugendamt Abs. 1, Vereinbarung
-    mit Trägern Abs. 4 — Adressat sind nur Träger, die Leistungen *nach dem SGB VIII* erbringen). Der
-    Hinwe'
-  - 'ERGÄNZEN (Fassung/Aktualität): Reform zum 01.07.2025 (Gesetz zur Stärkung der Strukturen gegen sexuelle
-    Gewalt an Kindern und Jugendlichen) — § 77 SGB VIII verlangt nun Qualitätsmerkmale zum Schutz vo'
-  - 'ERGÄNZEN (Querverweis): § 45 Abs. 2 Satz 2 Nr. 4 SGB VIII macht ein ''Konzept zum Schutz vor Gewalt''
-    zur Voraussetzung der Betriebserlaubnis für betriebserlaubnispflichtige Einrichtungen/Wohnformen —
-    r'
-  - 'sanktion.rechtsgrundlage bestätigt korrekt: §§ 223, 225, 13 StGB sowie § 132a SGB V / § 74 SGB XI
-    alle live verifiziert. § 225 StGB amtlicher Titel ''Mißhandlung von Schutzbefohlenen'', Strafrahmen
-    6 Mo'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Live-Re-Verifikation
+    durchgeführt).'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: amtliche Überschrift von § 8b SGB VIII korrigieren — nicht ''(Anspruch
+    auf Beratung durch insoweit erfahrene Fachkraft)'' als Titel, sondern offiziell ''§ 8b Fachliche Beratung
+    und Begleit'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle bestätigt: § 8a hat 6 Absätze (Schutzauftrag Jugendamt
+    Abs. 1, Vereinbarung mit Trägern Abs. 4 — Adressat sind nur Träger, die Leistungen *nach dem SGB VIII*
+    erbringen). Der Hinwe'
+  - '[BEHOBEN 2026-06-09] ERGÄNZEN (Fassung/Aktualität): Reform zum 01.07.2025 (Gesetz zur Stärkung der
+    Strukturen gegen sexuelle Gewalt an Kindern und Jugendlichen) — § 77 SGB VIII verlangt nun Qualitätsmerkmale
+    zum Schutz vo'
+  - '[BEHOBEN 2026-06-09] ERGÄNZEN (Querverweis): § 45 Abs. 2 Satz 2 Nr. 4 SGB VIII macht ein ''Konzept
+    zum Schutz vor Gewalt'' zur Voraussetzung der Betriebserlaubnis für betriebserlaubnispflichtige Einrichtungen/Wohnformen
+    — r'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] sanktion.rechtsgrundlage bestätigt korrekt: §§ 223, 225,
+    13 StGB sowie § 132a SGB V / § 74 SGB XI alle live verifiziert. § 225 StGB amtlicher Titel ''Mißhandlung
+    von Schutzbefohlenen'', Strafrahmen 6 Mo'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

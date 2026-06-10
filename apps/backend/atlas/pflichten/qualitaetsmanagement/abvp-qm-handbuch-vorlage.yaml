@@ -10,14 +10,17 @@ tags:
 - kleinbetrieb
 quelle:
   gesetz: 'ABVP — Arbeitgeber- und BerufsVerband Privater Pflege e.V., QM-Handbuch-Muster (Mitgliederbereich);
-    Bezugsnorm: Sozialgesetzbuch Elftes Buch (SGB XI)'
-  paragraph: § 113 SGB XI (Bezugsnorm); Verbandsmuster ohne eigene Norm-§
+    verlegerische Fundstelle: ABVP-Praxisleitfaden ''Qualitätsmanagement ambulante Pflege'', Loseblattwerk,
+    ISBN 978-3-89947-602-6; Bezugsnorm: Sozialgesetzbuch Elftes Buch (SGB XI)'
+  paragraph: § 113 Abs. 1 Satz 1 SGB XI (Pflicht zum einrichtungsinternen Qualitätsmanagement) i.V.m.
+    Satz 11 (unmittelbare Verbindlichkeit der Maßstäbe und Grundsätze); Verbandsmuster ohne eigene Norm-§
   link: https://www.abvp.de/
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: ABVP-Mitgliederbereich, Rubrik Qualitaetsmanagement / QM-Handbuch-Muster ambulant
     (Versionsstand manuell zu verifizieren)
-  fassung: § 113 SGB XI i.d.F. des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege
-    (BEEP) v. 22.12.2025 (BGB
+  fassung: '§ 113 SGB XI i.d.F. des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege
+    (BEEP) v. 22.12.2025, in Kraft seit 01.01.2026; maßgebliche MuG ambulant: Beschluss des Qualitätsausschusses
+    Pflege v. 28.04.2025, in Kraft ab 01.07.2026'
 geltungsbereich:
   rechtsform:
   - alle
@@ -53,7 +56,7 @@ status:
   vorlage_vorhanden: true
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — ABVP-Verbandsmuster als faktischer Standard fuer kleine private ambulante
@@ -64,6 +67,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph präzisiert (§ 113 Abs.
+    1 Satz 1 i.V.m. Satz 11 SGB XI), quelle.fassung vervollständigt (BEEP 22.12.2025, MuG ambulant 28.04.2025
+    in Kraft 01.07.2026), verlegerische Fundstelle des ABVP-Musters ergänzt (ISBN 978-3-89947-602-6),
+    Sanktionskette in recherche_notiz geschärft (§§ 114/114a, § 115 Abs. 2+3, § 74 SGB XI), § 113a-Wegfall-Hinweis
+    dokumentiert; abgerufen-Befund bereits zuvor umgesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: abgerufen: ''2026-05-31'' -> ''2026-06-03''
   (quelle.abgerufen UND fundstelle-Datum/historie konsistent halten) FIX: quelle.paragraph präzisieren:
@@ -78,10 +93,19 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: abgerufen: ''20
   zu fuehren; diese Entry verweist auf das ABVP-Muster als eine moegliche Erfuellungsvariante neben bpa/DBfK/BAH-Mustern
   und kommerziellen QM-Suiten. Empirie zum "faktischen Standard"-Status (Marktanteil unter privaten Kleinbetrieben)
   ist nicht durch Primaerquelle belegt — Aussage steht unter Vorbehalt. Sanktionen treffen die Mutter-Pflicht
-  (§ 113 SGB XI / QPR-Auffaelligkeit -> § 115 SGB XI Massnahmen / § 74 SGB XI Versorgungsvertragsfolgen),
-  nicht das Verbandsmuster selbst — daher sanktion-Block bewusst leer. Lizenz-/Urheberrechts-Status des
-  ABVP-Musters fuer Re-Use im QM-Cockpit ungeklaert; vor vorlage_vorhanden-Aktivierung im Produkt klaeren.
-  Achse: verbaende.'
+  (§ 113 SGB XI; Rechtsgrundlage der QPR/MD-Prüfung: §§ 114, 114a SGB XI; Maßnahmen/Bescheid mit Fristsetzung
+  = § 115 Abs. 2 SGB XI; Vergütungskürzung = § 115 Abs. 3 SGB XI; Versorgungsvertragsfolgen = § 74 SGB
+  XI), nicht das Verbandsmuster selbst — daher sanktion-Block bewusst leer. Lizenz-/Urheberrechts-Status
+  des ABVP-Musters fuer Re-Use im QM-Cockpit ungeklaert; vor vorlage_vorhanden-Aktivierung im Produkt
+  klaeren. Achse: verbaende. || BEFUND-EINARBEITUNG 2026-06-09: Befunde der Re-Verifikation vom 2026-06-03
+  eingearbeitet (paragraph: Satz 1 + Satz 11; fassung: BEEP 22.12.2025 / MuG ambulant 28.04.2025 in Kraft
+  01.07.2026; gesetz: ISBN-Fundstelle Loseblattwerk; Sanktionskette §§ 114/114a, § 115 Abs. 2 und 3, §
+  74 SGB XI). Hinweis aus Befund: § 113a SGB XI ist ''weggefallen'' (aufgehoben durch PUEG zum 01.07.2023);
+  Expertenstandards laufen seither über § 113b SGB XI — diese Entry referenziert § 113a an keiner Stelle,
+  daher keine weitere Änderung nötig. Mehrere Befund-Strings waren am Ende abgeschnitten (Satz-11-Zusatz,
+  MuG-Inkrafttreten, QPR-Norm-Ergänzung, Muster-Fundstelle) — jeweils konservativ im klar erkennbaren
+  Kern umgesetzt. OFFEN bleibt (nicht befund-blockierend, bereits dokumentiert): ABVP-Mustertext/Versionsstand
+  nur im Mitgliederbereich; Empirie zum ''faktischen Standard''-Status unbelegt.'
 inferenz:
 - wenn:
     branche:
@@ -144,25 +168,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'abgerufen: ''2026-05-31'' -> ''2026-06-03'' (quelle.abgerufen UND fundstelle-Datum/historie konsistent
-    halten)'
-  - 'quelle.paragraph präzisieren: statt nur ''§ 113 SGB XI (Bezugsnorm)'' -> ''§ 113 Abs. 1 Satz 1 SGB
-    XI (Pflicht zum einrichtungsinternen Qualitätsmanagement) i.V.m. Satz 11 (unmittelbare Verbindlichkeit
-    d'
-  - 'quelle.fassung ergänzen (bislang fehlt jede Fassungsangabe): § 113 SGB XI i.d.F. BEEP v. 22.12.2025,
-    in Kraft 01.01.2026; maßgebliche MuG ambulant = Beschluss Qualitätsausschuss v. 28.04.2025, Inkraft'
-  - 'recherche_notiz Sanktions-Kette schärfen: ''§ 115 SGB XI Massnahmen'' -> Maßnahmen/Bescheid+Frist
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] abgerufen: ''2026-05-31'' -> ''2026-06-03'' (quelle.abgerufen
+    UND fundstelle-Datum/historie konsistent halten)'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph präzisieren: statt nur ''§ 113 SGB XI (Bezugsnorm)'' -> ''§
+    113 Abs. 1 Satz 1 SGB XI (Pflicht zum einrichtungsinternen Qualitätsmanagement) i.V.m. Satz 11 (unmittelbare
+    Verbindlichkeit d'
+  - '[BEHOBEN 2026-06-09] quelle.fassung ergänzen (bislang fehlt jede Fassungsangabe): § 113 SGB XI i.d.F.
+    BEEP v. 22.12.2025, in Kraft 01.01.2026; maßgebliche MuG ambulant = Beschluss Qualitätsausschuss v.
+    28.04.2025, Inkraft'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Sanktions-Kette schärfen: ''§ 115 SGB XI Massnahmen'' -> Maßnahmen/Bescheid+Frist
     = § 115 Abs. 2 SGB XI; Vergütungskürzung = § 115 Abs. 3 SGB XI. Rechtsgrundlage der QPR/MD-Prüfung
     ergän'
-  - 'quelle.gesetz: amtliche/verlegerische Fundstelle des Musters ergänzen — der ABVP-Praxisleitfaden
-    ''Qualitätsmanagement ambulante Pflege'' ist als Loseblattwerk publiziert (ISBN 978-3-89947-602-6);
-    der M'
-  - 'historie/recherche_notiz: § 113a SGB XI ist ''weggefallen'' (aufgehoben durch PUEG zum 01.07.2023);
-    Expertenstandards laufen nun über § 113b SGB XI. Nur relevant, falls die Entry an anderer Stelle Exper'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: amtliche/verlegerische Fundstelle des Musters ergänzen — der
+    ABVP-Praxisleitfaden ''Qualitätsmanagement ambulante Pflege'' ist als Loseblattwerk publiziert (ISBN
+    978-3-89947-602-6); der M'
+  - '[BEHOBEN 2026-06-09] historie/recherche_notiz: § 113a SGB XI ist ''weggefallen'' (aufgehoben durch
+    PUEG zum 01.07.2023); Expertenstandards laufen nun über § 113b SGB XI. Nur relevant, falls die Entry
+    an anderer Stelle Exper'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

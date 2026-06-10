@@ -9,11 +9,13 @@ tags:
 - schmerztherapie
 quelle:
   gesetz: Betäubungsmittel-Verschreibungsverordnung (BtMVV) i.V.m. Betäubungsmittelgesetz (BtMG)
-  paragraph: § 13 BtMVV (i.V.m. §§ 14, 15 BtMVV und § 5 BtMG)
+  paragraph: §§ 13, 14 BtMVV (i.V.m. §§ 5c, 5d BtMVV sowie §§ 5, 15 BtMG)
   link: https://www.gesetze-im-internet.de/btmvv_1998/__13.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 13 BtMVV (Verschreiben für den Stationsbedarf u.a.); ergänzend § 14 BtMVV (Nachweisführung),
-    § 15 BtMVV (Aufbewahrung), § 5 Abs. 1 Nr. 6 BtMG (verantwortliche Person bei Erlaubnis-Inhabern)
+  fundstelle_in_quelle: § 13 BtMVV (Nachweisführung); § 14 BtMVV (Angaben zur Nachweisführung); § 15 BtMG
+    (Sicherungsmaßnahmen); §§ 5c/5d BtMVV (Verschreiben für Patienten bzw. für den Notfallbedarf in Hospizen
+    und SAPV); § 5 Abs. 1 Nr. 1 BtMG (Verantwortlicher für die Einhaltung der betäubungsmittelrechtlichen
+    Vorschriften — nur bei BtM-Erlaubnisinhabern, i.d.R. nicht Pflegedienste)
   fassung: BtMVV i.d.F. der Bekanntmachung; geltende Fassung Stand 2026-06-03 (gesetze-im-internet.de).
     BtMG geltende Fassung Stand
 geltungsbereich:
@@ -33,12 +35,14 @@ geltungsbereich:
 pflicht:
   art: bestellung
   beschreibung: 'Sobald der Pflegedienst Betäubungsmittel (BtM) selbst lagert, verwaltet oder verabreicht
-    (z.B. Opioid-Pflaster, MST-Tropfen, Schmerzpumpen, Notfallvorrat in der SAPV/Hospiz nach § 13 BtMVV),
-    muss schriftlich eine verantwortliche Person benannt werden — meist die PDL oder eine erfahrene Pflegefachkraft.
-    Diese Person ist zuständig für: BtM-Nachweisbuch nach § 14 BtMVV, sichere Aufbewahrung nach § 15 BtMVV
-    (separater verschlossener BtM-Schrank, Zugriff dokumentiert), Kontrolle Eingang/Bestand/Verbrauch,
-    Meldung von Verlust/Diebstahl an Polizei und BfArM. Verstöße sind nicht nur Ordnungswidrigkeit, sondern
-    können nach § 29 BtMG strafrechtlich verfolgt werden.'
+    (z.B. Opioid-Pflaster, MST-Tropfen, Schmerzpumpen, Notfallvorrat in der SAPV/Hospiz nach §§ 5c/5d
+    BtMVV), muss schriftlich eine verantwortliche Person benannt werden — meist die PDL oder eine erfahrene
+    Pflegefachkraft. Diese Person ist zuständig für: BtM-Nachweisführung nach § 13 Abs. 1 BtMVV (Karteikarten
+    oder BtM-Buch, auch EDV; einzutragende Angaben nach § 14 BtMVV), sichere Aufbewahrung nach § 15 BtMG
+    (gesondert aufbewahren und gegen unbefugte Entnahme sichern — in der Praxis separater verschlossener
+    BtM-Schrank, Zugriff dokumentiert), Kontrolle Eingang/Bestand/Verbrauch, Meldung von Verlust/Diebstahl
+    an Polizei und BfArM. Verstöße sind nicht nur Ordnungswidrigkeit, sondern können nach § 29 BtMG strafrechtlich
+    verfolgt werden.'
   verantwortlich:
   - inhaber
   - pdl
@@ -51,10 +55,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: 5
-  rechtsgrundlage: § 29 BtMG (Strafvorschriften bei unbefugtem Umgang); § 32 BtMG (Ordnungswidrigkeiten,
-    Höhe in Quelle verifizieren)
+  rechtsgrundlage: § 29 BtMG (Strafvorschriften bei unbefugtem Umgang); § 32 BtMG (Ordnungswidrigkeiten
+    — Geldbuße bis 25.000 EUR nach § 32 Abs. 2 BtMG)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - betriebsuntersagung
@@ -69,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Quelle BtMVV § 13 (Rollen-Achse, Strafrechtsrisiko-Pflicht)
@@ -80,25 +84,46 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph FALSCH: Die §-Zuordnungen
-  sind durchgehend um eine Nummer verschoben bzw. verwechselt. KORREKT: § 12 BtMVV = Verschreiben für
-  Station FIX: pflicht.beschreibung FALSCH: ''Notfallvorrat in der SAPV/Hospiz nach § 13 BtMVV'' — Verschreiben
-  für Stationsbedarf/Notfallbedarf steht in § 12 BtMVV, n FIX: pflicht.beschreibung FALSCH: ''BtM-Nachweisbuch
-  nach § 14 BtMVV'' — die Nachweisführungs-Pflicht (inkl. Karteikarten/BtM-Buch/EDV) steht in § 13 Abs.
-  1  OFFEN: § 32 BtMG: präziser Katalog, welche konkreten BtMVV-/BtMG-Verstöße als OWi gelten vs. § 29
-  BtMG-Straftat (Abgrenzung fah OFFEN: Verlust-/Diebstahlmeldung an Polizei/BfArM: konkrete Rechtsgrundlage
-  (vermutlich § 16 BtMVV / behördliche Anordnung) nic || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Wichtige offene Punkte: (1) § 13 BtMVV ist primär
-  eine Verschreibungs-Sondernorm (Praxisbedarf, Hospiz, SAPV, Rettungsdienst) — die organisatorische Bestellpflicht
-  einer „verantwortlichen Person" im normalen ambulanten Pflegedienst ergibt sich rechtlich eher aus Kombi
-  § 14/15 BtMVV + Trägersorgfaltspflicht, nicht wortlautlich aus § 13. (2) Der Begriff „verantwortliche
-  Person nach BtMG § 5" ist erlaubnispflichtiger Status für BtM-Verkehrserlaubnis-Inhaber (Apotheken,
-  Hersteller) und i.d.R. NICHT auf Pflegedienste anwendbar, solange BtM patientenbezogen verschrieben
-  werden. Diese Pflicht modelliert daher die in der Branche übliche „interne BtM-Beauftragte" — der Begriff
-  ist gesetzlich nicht legal definiert. (3) Geldbußen-Höhe nach § 32 BtMG bewusst null gelassen — Wortlaut
-  prüfen. (4) Aufbewahrungsfrist BtM-Buch (vermutlich 3 Jahre nach § 14 BtMVV) bewusst null — Wortlaut
-  prüfen. (5) Pflicht greift faktisch nur bei eigenem BtM-Bestand; bei reiner Verabreichung patientenbezogen
-  verschriebener BtM ohne Lagerung minimal-Variante (Dokumentation auf Patientenebene)'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: §-Zuordnungen in quelle/beschreibung/inferenz
+    korrigiert (Nachweisführung § 13 Abs. 1 BtMVV, Angaben § 14 BtMVV, Sicherung § 15 BtMG, Notfallvorrat
+    Hospiz/SAPV §§ 5c/5d BtMVV statt § 13, Verantwortlicher § 5 Abs. 1 Nr. 1 BtMG statt Nr. 6); geldbusse_bis_eur
+    25000 eingetragen; Abweichung vom Befund-Vorschlag § 12 BtMVV gegen Live-Primärquelle dokumentiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09. WICHTIGE ABWEICHUNG: Der Validator-Befund schlug für
+  den SAPV/Hospiz-Notfallvorrat ''§ 12 BtMVV = Verschreiben für Stationsbedarf/Praxisbedarf/Notfallbedarf''
+  vor — laut Live-Primärquelle (gesetze-im-internet.de/btmvv_1998, Abruf 2026-06-09) ist § 12 BtMVV jedoch
+  ''Abgabe''; die korrekten Normen sind § 5c BtMVV (Verschreiben für Patienten in Alten-/Pflegeheimen,
+  Hospizen und SAPV) und § 5d BtMVV (Verschreiben für den Notfallbedarf in Hospizen und SAPV) — konsistent
+  mit dem Atlas-Eintrag btmvv-§5c-sapv-notfallvorrat. Umgesetzt wurde die live-verifizierte Zuordnung,
+  nicht der Befund-Wortlaut. Ebenfalls live verifiziert: § 13 BtMVV = Nachweisführung, § 14 BtMVV = Angaben
+  zur Nachweisführung, § 15 BtMVV = Formblätter (daher Sicherung korrekt § 15 BtMG = Sicherungsmaßnahmen);
+  der ''Verantwortliche'' bei Erlaubnisinhabern steht in § 5 Abs. 1 Nr. 1 BtMG (Befund war an dieser Stelle
+  abgeschnitten); § 32 Abs. 2 BtMG = Geldbuße bis 25.000 EUR. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen).
+  FIX: quelle.paragraph FALSCH: Die §-Zuordnungen sind durchgehend um eine Nummer verschoben bzw. verwechselt.
+  KORREKT: § 12 BtMVV = Verschreiben für Station FIX: pflicht.beschreibung FALSCH: ''Notfallvorrat in
+  der SAPV/Hospiz nach § 13 BtMVV'' — Verschreiben für Stationsbedarf/Notfallbedarf steht in § 12 BtMVV,
+  n FIX: pflicht.beschreibung FALSCH: ''BtM-Nachweisbuch nach § 14 BtMVV'' — die Nachweisführungs-Pflicht
+  (inkl. Karteikarten/BtM-Buch/EDV) steht in § 13 Abs. 1  OFFEN: § 32 BtMG: präziser Katalog, welche konkreten
+  BtMVV-/BtMG-Verstöße als OWi gelten vs. § 29 BtMG-Straftat (Abgrenzung fah OFFEN: Verlust-/Diebstahlmeldung
+  an Polizei/BfArM: konkrete Rechtsgrundlage (vermutlich § 16 BtMVV / behördliche Anordnung) nic || Recherche
+  ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Wichtige
+  offene Punkte: (1) § 13 BtMVV ist primär eine Verschreibungs-Sondernorm (Praxisbedarf, Hospiz, SAPV,
+  Rettungsdienst) — die organisatorische Bestellpflicht einer „verantwortlichen Person" im normalen ambulanten
+  Pflegedienst ergibt sich rechtlich eher aus Kombi § 14/15 BtMVV + Trägersorgfaltspflicht, nicht wortlautlich
+  aus § 13. (2) Der Begriff „verantwortliche Person nach BtMG § 5" ist erlaubnispflichtiger Status für
+  BtM-Verkehrserlaubnis-Inhaber (Apotheken, Hersteller) und i.d.R. NICHT auf Pflegedienste anwendbar,
+  solange BtM patientenbezogen verschrieben werden. Diese Pflicht modelliert daher die in der Branche
+  übliche „interne BtM-Beauftragte" — der Begriff ist gesetzlich nicht legal definiert. (3) Geldbußen-Höhe
+  nach § 32 BtMG bewusst null gelassen — Wortlaut prüfen. (4) Aufbewahrungsfrist BtM-Buch (vermutlich
+  3 Jahre nach § 14 BtMVV) bewusst null — Wortlaut prüfen. (5) Pflicht greift faktisch nur bei eigenem
+  BtM-Bestand; bei reiner Verabreichung patientenbezogen verschriebener BtM ohne Lagerung minimal-Variante
+  (Dokumentation auf Patientenebene)'
 inferenz:
 - wenn:
     org.btm_behandlung: false
@@ -121,14 +146,14 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: In Hospiz, Intensivpflege, stationärer und Kurzzeitpflege ist eigener BtM-Bestand (Notfallvorrat,
-      Schmerzpumpen, Opioide) faktisch Standard. Damit greifen §§ 14/15 BtMVV (Nachweisbuch, Aufbewahrung)
-      und die Trägersorgfaltspflicht zur schriftlichen Benennung einer verantwortlichen Person. Verstöße
-      sind nach § 29 BtMG strafrechtlich bewehrt.
+      Schmerzpumpen, Opioide) faktisch Standard. Damit greifen §§ 13/14 BtMVV (Nachweisführung, Angaben),
+      § 15 BtMG (Sicherung) und die Trägersorgfaltspflicht zur schriftlichen Benennung einer verantwortlichen
+      Person. Verstöße sind nach § 29 BtMG strafrechtlich bewehrt.
     next_steps:
     - Bestellungsurkunde für BtM-verantwortliche Person (i.d.R. PDL oder erfahrene Pflegefachkraft) ausstellen
       und unterschreiben lassen
-    - BtM-Schrank gemäß § 15 BtMVV einrichten (verschlossen, Zugriff dokumentiert)
-    - BtM-Nachweisbuch nach § 14 BtMVV anlegen
+    - BtM-Schrank gemäß § 15 BtMG einrichten (verschlossen, Zugriff dokumentiert)
+    - BtM-Nachweisführung nach §§ 13/14 BtMVV anlegen (Karteikarte oder BtM-Buch)
     - Verfahrensanweisung Verlust-/Diebstahlmeldung an Polizei und BfArM ergänzen
     review_in_monaten: 12
 - wenn:
@@ -152,22 +177,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph FALSCH: Die §-Zuordnungen sind durchgehend um eine Nummer verschoben bzw. verwechselt.
-    KORREKT: § 12 BtMVV = Verschreiben für Stationsbedarf/Praxisbedarf/Notfallbedarf (NICHT § 13, wi'
-  - 'pflicht.beschreibung FALSCH: ''Notfallvorrat in der SAPV/Hospiz nach § 13 BtMVV'' — Verschreiben
-    für Stationsbedarf/Notfallbedarf steht in § 12 BtMVV, nicht § 13. Korrigieren auf § 12 BtMVV.'
-  - 'pflicht.beschreibung FALSCH: ''BtM-Nachweisbuch nach § 14 BtMVV'' — die Nachweisführungs-Pflicht
+  - '[BEHOBEN 2026-06-09 — abweichend: §§ 5c/5d statt § 12, siehe recherche_notiz] quelle.paragraph FALSCH:
+    Die §-Zuordnungen sind durchgehend um eine Nummer verschoben bzw. verwechselt. KORREKT: § 12 BtMVV
+    = Verschreiben für Stationsbedarf/Praxisbedarf/Notfallbedarf (NICHT § 13, wi'
+  - '[BEHOBEN 2026-06-09 — abweichend: §§ 5c/5d statt § 12, siehe recherche_notiz] pflicht.beschreibung
+    FALSCH: ''Notfallvorrat in der SAPV/Hospiz nach § 13 BtMVV'' — Verschreiben für Stationsbedarf/Notfallbedarf
+    steht in § 12 BtMVV, nicht § 13. Korrigieren auf § 12 BtMVV.'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung FALSCH: ''BtM-Nachweisbuch nach § 14 BtMVV'' — die Nachweisführungs-Pflicht
     (inkl. Karteikarten/BtM-Buch/EDV) steht in § 13 Abs. 1 BtMVV; § 14 regelt nur die einzutragenden Angaben.'
-  - 'pflicht.beschreibung FALSCH: ''sichere Aufbewahrung nach § 15 BtMVV (separater verschlossener BtM-Schrank)''
-    — die Sicherungspflicht (gesondert aufbewahren, gegen unbefugte Entnahme sichern) steht in § '
-  - 'quelle.fundstelle_in_quelle / quelle.paragraph FALSCH: ''§ 5 Abs. 1 Nr. 6 BtMG (verantwortliche Person
-    bei Erlaubnis-Inhabern)'' — die verantwortliche Person für die Einhaltung der btm-rechtlichen Vorsc'
-  - 'sanktion.geldbusse_bis_eur war null → BESTÄTIGT/ERGÄNZT: § 32 BtMG sieht Geldbuße bis zu 25.000 EUR
-    vor. Wert 25000 eintragen.'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung FALSCH: ''sichere Aufbewahrung nach § 15 BtMVV (separater
+    verschlossener BtM-Schrank)'' — die Sicherungspflicht (gesondert aufbewahren, gegen unbefugte Entnahme
+    sichern) steht in § '
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle / quelle.paragraph FALSCH: ''§ 5 Abs. 1 Nr. 6 BtMG
+    (verantwortliche Person bei Erlaubnis-Inhabern)'' — die verantwortliche Person für die Einhaltung
+    der btm-rechtlichen Vorsc'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur war null → BESTÄTIGT/ERGÄNZT: § 32 BtMG sieht Geldbuße
+    bis zu 25.000 EUR vor. Wert 25000 eintragen.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

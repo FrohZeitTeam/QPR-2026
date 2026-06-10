@@ -10,10 +10,11 @@ tags:
 quelle:
   gesetz: Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, DSGVO)
   paragraph: Art. 30
-  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
+  link: https://dejure.org/gesetze/DSGVO/30.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Art. 30 Abs. 1 (Inhalt) und Abs. 5 (Ausnahme, die für Pflege NICHT greift, da
-    Art. 9-Verarbeitung)
+  fundstelle_in_quelle: Art. 30 Abs. 1 (Pflichtinhalte des Verzeichnisses), Abs. 3 (Form — schriftlich
+    oder elektronisch), Abs. 4 (Vorlage an die Aufsichtsbehörde auf Anfrage), Abs. 5 (Größen-Ausnahme
+    <250 Beschäftigte mit Rückausnahme bei Art.-9-Daten — greift für Pflege NICHT)
   fassung: DSGVO in Kraft seit 25.05.2018, konsolidierte Fassung (Verordnung (EU) 2016/679); seither unveraendert
     in Art. 30 und Ar
 geltungsbereich:
@@ -51,7 +52,7 @@ pflicht:
     Löschfristen je Datenkategorie und eine allgemeine Beschreibung der technischen und organisatorischen
     Maßnahmen (TOM). Die Größen-Ausnahme „< 250 Beschäftigte" greift in der Pflege NICHT, weil regelmäßig
     Gesundheitsdaten (besondere Kategorien nach Art. 9 DSGVO) verarbeitet werden. Das VVT ist der Aufsichtsbehörde
-    auf Anfrage unverzüglich vorzulegen.'
+    auf Anfrage zur Verfügung zu stellen (Art. 30 Abs. 4).'
   verantwortlich:
   - inhaber
   - datenschutzbeauftragte
@@ -72,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -82,6 +83,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.link auf dejure.org (Art. 30)
+    umgestellt, fundstelle_in_quelle nach Absätzen präzisiert, „unverzüglich" aus pflicht.beschreibung
+    entfernt (nicht im Wortlaut von Art. 30 Abs. 4)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
   (echtes Re-Verifizierungsdatum) FIX: quelle.link: EUR-Lex-CELEX-Link lieferte beim Abruf nur trunkierten
@@ -99,7 +110,13 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufe
   (§ 38 BDSG / Art. 37 DSGVO), Informationspflichten Art. 13/14, TOM-Dokumentation Art. 32, AV-Verträge
   Art. 28 — jeweils eigene YAMLs anzulegen. Sanktions-Festbetrag 10 Mio. EUR aus Art. 83 Abs. 4 lit. a
   wortwörtlich; der prozentuale Alternativwert (2 % Umsatz) ist für Einzel-Pflegedienste in der Regel
-  niedriger.'
+  niedriger. || BEFUND-EINARBEITUNG 2026-06-09: quelle.link auf https://dejure.org/gesetze/DSGVO/30.html
+  umgestellt (EUR-Lex-CELEX-Abruf lieferte nur trunkierten Text, nicht selbsttragend); Sanktionsnorm Art.
+  83 belastbar unter https://dejure.org/gesetze/DSGVO/83.html. „Unverzüglich" aus der Beschreibung entfernt
+  — Art. 30 Abs. 4 verlangt nur Zurverfügungstellung „auf Anfrage". fundstelle_in_quelle nach Absätzen
+  präzisiert (Abs. 1 Inhalt, Abs. 3 Form, Abs. 4 Vorlage, Abs. 5 Ausnahme + Rückausnahme). Re-Verifizierungs-Eintrag
+  in historie war bereits vorhanden; status.atlas_reife steht auf ''review'' und bleibt unangetastet —
+  Hochstufung erfolgt ausschließlich über scripts/freigeben.py.'
 inferenz:
 - wenn:
     branche:
@@ -125,21 +142,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (echtes Re-Verifizierungsdatum)'
-  - 'quelle.link: EUR-Lex-CELEX-Link lieferte beim Abruf nur trunkierten Inhalt (Art. 30/83 nicht enthalten);
-    als belastbare Primaerquelle dejure.org/gesetze/DSGVO/30.html (bzw. fuer Sanktion .../83.html) '
-  - 'pflicht.beschreibung: ''... der Aufsichtsbehoerde auf Anfrage unverzueglich vorzulegen'' -> Wort
-    ''unverzueglich'' ist NICHT im Wortlaut von Art. 30 Abs. 4; dort heisst es nur ''stellen ... der Aufsichtsbe'
-  - 'fundstelle_in_quelle: praeziser fassen — Inhalt Verantwortlicher = Abs. 1, Form (schriftlich/elektronisch)
-    = Abs. 3, Vorlage Aufsichtsbehoerde = Abs. 4, Groessen-Ausnahme + Rueckausnahme Art. 9 = Abs.'
-  - 'historie/recherche_notiz: Re-Verifizierungs-Eintrag fuer 2026-06-03 ergaenzen und atlas_reife von
-    ''entwurf'' hochstufen, da tragende Aussagen gegen Primaerquelle bestaetigt.'
-  - quelle.link verweist auf einen EUR-Lex-Abruf, der nur trunkierten Verordnungstext lieferte; nicht
-    selbsttragend als Primaerbeleg.
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (echtes Re-Verifizierungsdatum)'
+  - '[BEHOBEN 2026-06-09] quelle.link: EUR-Lex-CELEX-Link lieferte beim Abruf nur trunkierten Inhalt (Art.
+    30/83 nicht enthalten); als belastbare Primaerquelle dejure.org/gesetze/DSGVO/30.html (bzw. fuer Sanktion
+    .../83.html) '
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: ''... der Aufsichtsbehoerde auf Anfrage unverzueglich
+    vorzulegen'' -> Wort ''unverzueglich'' ist NICHT im Wortlaut von Art. 30 Abs. 4; dort heisst es nur
+    ''stellen ... der Aufsichtsbe'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: praeziser fassen — Inhalt Verantwortlicher = Abs. 1, Form
+    (schriftlich/elektronisch) = Abs. 3, Vorlage Aufsichtsbehoerde = Abs. 4, Groessen-Ausnahme + Rueckausnahme
+    Art. 9 = Abs.'
+  - '[BEHOBEN 2026-06-09] historie/recherche_notiz: Re-Verifizierungs-Eintrag fuer 2026-06-03 ergaenzen
+    und atlas_reife von ''entwurf'' hochstufen, da tragende Aussagen gegen Primaerquelle bestaetigt. (Eintrag
+    war vorhanden; atlas_reife steht auf ''review'' — weitere Hochstufung nur via scripts/freigeben.py.)'
+  - '[BEHOBEN 2026-06-09] quelle.link verweist auf einen EUR-Lex-Abruf, der nur trunkierten Verordnungstext
+    lieferte; nicht selbsttragend als Primaerbeleg.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

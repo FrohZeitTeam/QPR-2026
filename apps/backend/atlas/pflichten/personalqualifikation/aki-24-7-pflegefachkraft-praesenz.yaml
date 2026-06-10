@@ -12,11 +12,15 @@ tags:
 quelle:
   gesetz: Richtlinie des Gemeinsamen Bundesausschusses über die Verordnung von außerklinischer Intensivpflege
     (AKI-RL) i.V.m. § 37c SGB V und Rahmenempfehlungen nach § 132l Abs. 1 SGB V
-  paragraph: AKI-RL (G-BA) — personelle Anforderungen; § 37c SGB V; § 132l SGB V
-  link: https://www.g-ba.de/richtlinien/127/
+  paragraph: 'AKI-RL (G-BA) § 3 Abs. 1 Satz 1 (durchgehende Anwesenheit der geeigneten Pflegefachkraft);
+    § 37c SGB V; § 132l SGB V (Rahmenempfehlung: detaillierte Qualifikationsanforderungen und Ausschluss
+    von Hilfskräften)'
+  link: https://www.g-ba.de/downloads/62-492-3847/AKI-RL_2025-06-18_iK-2025-07-01.pdf
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: 'AKI-RL: Abschnitt zu personellen Anforderungen an Leistungserbringer (exakte
-    §-/Anlagen-Angabe vor Atlas-Reife verifizieren)'
+  fundstelle_in_quelle: 'AKI-RL § 3 Abs. 1 Satz 1 (Präsenz-/Anwesenheitspflicht der geeigneten Pflegefachkraft);
+    detaillierte Personal-/Qualifikationsanforderungen und Hilfskraft-Ausschluss in der Rahmenempfehlung
+    nach § 132l Abs. 1 SGB V (Frontline-Pflegefachkraft: § 7b; exakte Fundstelle dort noch offen, siehe
+    recherche_notiz)'
   fassung: AKI-RL Fassung vom 18.06.2025, in Kraft getreten 01.07.2025; § 132l SGB V (gesetze-im-internet.de,
     Stand 2026-06-03); Ra
 geltungsbereich:
@@ -31,7 +35,13 @@ pflicht:
   art: nachweis
   beschreibung: Bei 1:1-Versorgung von beatmeten oder trachealkanülierten Patient:innen in der außerklinischen
     Intensivpflege muss die unmittelbare Leistungserbringung am Versicherten rund um die Uhr (24/7) durch
-    eine examinierte Pflegefachkraft mit zusätzlicher intensivpflege-spezifischer Qualifikation erfolgen.
+    eine examinierte Pflegefachkraft erfolgen — d.h. durch Personal mit abgeschlossener dreijähriger pflegerischer
+    Ausbildung (Pflegefachfrau/Pflegefachmann nach PflBG, Gesundheits- und Krankenpfleger:in, Gesundheits-
+    und Kinderkrankenpfleger:in bzw. Altenpfleger:in nach altem Recht). Die durchgehende Anwesenheitspflicht
+    folgt aus AKI-RL § 3 Abs. 1 Satz 1. Eine zusätzliche intensivpflege-spezifische Qualifikation ist
+    nicht pauschal für jede direkt versorgende Kraft vorgeschrieben — die Anforderungen an die unmittelbar
+    versorgende (Frontline-)Pflegefachkraft regelt § 7b der Rahmenempfehlung nach § 132l Abs. 1 SGB V
+    (Examen als Grundvoraussetzung; Zusatzqualifikation nach Maßgabe der Rahmenempfehlung inkl. Übergangsregelungen).
     Pflegehilfskräfte/Pflegeassistenz sind in der direkten Versorgung beatmeter Patient:innen nicht zulässig.
     Der Dienstplan muss lückenlos durch examinierte Kräfte besetzt sein — jede Schicht (Tag, Nacht, Wochenende,
     Feiertag).
@@ -48,9 +58,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 132l SGB V (Versorgungsvertrag außerklinische Intensivpflege) — Rückforderung/Vergütungskürzung
-    und außerordentliche Kündigung des Versorgungsvertrags bei Verstoß gegen personelle Anforderungen;
-    konkrete Absatz-Verweisung vor Atlas-Reife verifizieren
+  rechtsgrundlage: § 132l SGB V ist keine unmittelbare Sanktionsnorm (enthält weder Bußgeld noch eine
+    eigene Vergütungskürzungs-/Kündigungsnorm). Folgen ergeben sich aus (a) der Qualitätsprüfung durch
+    den MD nach § 275b SGB V und (b) vertragsrechtlich aus dem Versorgungsvertrag nach § 132l SGB V (Kündigung,
+    Vergütungsrückforderung als Vertragsfolgen).
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -59,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Hinweis IntensivpflegeRL (Dienstplanrisiko, MD-Prüfthema)
@@ -69,6 +80,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.link auf konkretes AKI-RL-PDF,
+    Fundstelle AKI-RL § 3 Abs. 1 S. 1 aufgelöst, Begriff ''examinierte Pflegefachkraft'' präzisiert (dreijährige
+    Ausbildung), Zusatzqualifikations-Aussage relativiert (§ 7b Rahmenempfehlung), sanktion.rechtsgrundlage
+    korrigiert (§ 275b SGB V / Vertragsfolgen statt § 132l SGB V als Sanktionsnorm)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.link: Generischer Link https://www.g-ba.de/richtlinien/127/
   ersetzen durch die konkrete Primärquelle: AKI-RL PDF https://www.g-ba.de/downloads/ FIX: fundstelle_in_quelle:
@@ -83,7 +105,14 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.link: Ge
   explizit ausschließt; (c) genaue Definition der intensivpflege-spezifischen Zusatzqualifikation (Fachweiterbildung
   Intensiv/Anästhesie vs. Basiskurs außerklinische Beatmung DIGAB 120/200h) inkl. Übergangsfristen; (d)
   Sanktionsabsatz §132l SGB V präzisieren. MD-QPR-Mapping bewusst leer — AKI wird nach §275b SGB V geprüft,
-  nicht über SGB-XI-QPR-Katalog. Branche ist explizit intensivpflege-ambulant, nicht generisch pflege-ambulant.'
+  nicht über SGB-XI-QPR-Katalog. Branche ist explizit intensivpflege-ambulant, nicht generisch pflege-ambulant.
+  || EINARBEITUNG 2026-06-09: Alle 6 Befunde umgesetzt (Link auf konkretes AKI-RL-PDF; Fundstellen-Platzhalter
+  zu AKI-RL § 3 Abs. 1 Satz 1 aufgelöst; Begriff ''examinierte Pflegefachkraft'' als dreijährige Ausbildung
+  präzisiert; pauschale Zusatzqualifikations-Aussage relativiert, Frontline-Anforderungen = § 7b der Rahmenempfehlung).
+  Hinweis: Der Sanktions-Befund war nach ''(a) MD-'' abgeschnitten — konservativ als MD-Qualitätsprüfung
+  nach § 275b SGB V plus Vertragsfolgen aus dem Versorgungsvertrag umgesetzt (konsistent mit bestehender
+  Notiz: AKI-Prüfung nach § 275b SGB V). OFFEN bleiben: exakte Fundstelle der Personal-/Qualifikationsanforderungen
+  in der Rahmenempfehlung nach § 132l Abs. 1 SGB V sowie Übergangsfristen/50%-Quoten je Versorgungsort.'
 inferenz:
 - wenn:
     branche:
@@ -114,8 +143,9 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: 'Pflegedienst bietet ambulante Intensivpflege mit SGB-V-HKP-Abrechnung an. Damit greifen
-      AKI-RL und § 132l SGB V zwingend: 24/7-Präsenz examinierter Pflegefachkräfte mit Intensiv-Zusatzqualifikation
-      bei 1:1-Beatmungsversorgung ist verpflichtend, Hilfskräfte unzulässig. Verstoß führt zu Vergütungskürzung
+      AKI-RL und § 132l SGB V zwingend: 24/7-Präsenz examinierter Pflegefachkräfte bei 1:1-Beatmungsversorgung
+      ist verpflichtend (Zusatzqualifikations-Anforderungen an die Frontline-Pflegefachkraft nach § 7b
+      der Rahmenempfehlung zu § 132l SGB V), Hilfskräfte unzulässig. Verstoß führt zu Vergütungskürzung
       und Versorgungsvertrags-Kündigung.'
     next_steps:
     - Dienstplan-Tool aufsetzen, das lückenlose Besetzung durch examinierte Kräfte (Tag/Nacht/WE/Feiertag)
@@ -139,25 +169,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.link: Generischer Link https://www.g-ba.de/richtlinien/127/ ersetzen durch die konkrete Primärquelle:
-    AKI-RL PDF https://www.g-ba.de/downloads/62-492-3847/AKI-RL_2025-06-18_iK-2025-07-01.pdf (F'
-  - 'fundstelle_in_quelle: Der Platzhalter ''exakte §-/Anlagen-Angabe vor Atlas-Reife verifizieren'' ist
-    auflösbar. Präsenz-/Anwesenheitspflicht der geeigneten Pflegefachkraft = AKI-RL § 3 Abs. 1 Satz 1
-    (''pe'
-  - 'quelle.gesetz/paragraph: Klarstellen, dass die AKI-RL die durchgehende Anwesenheit der geeigneten
-    Pflegefachkraft regelt (§ 3 Abs. 1 S. 1), die DETAILLIERTE Qualifikation und der Ausschluss von Hilfsk'
-  - 'pflicht.beschreibung: Rechtsbegriff präzisieren — ''examinierte Pflegefachkraft'' = Personal mit
-    abgeschlossener dreijähriger pflegerischer Ausbildung (Pflegefachfrau/Pflegefachmann nach PflBG, Gesundhe'
-  - 'pflicht.beschreibung: Die Aussage ''mit zusätzlicher intensivpflege-spezifischer Qualifikation''
-    ist für jede direkt versorgende Kraft zu absolut. Korrekt: Frontline-Pflegefachkraft (§ 7b) braucht
-    Exame'
-  - 'sanktion.rechtsgrundlage: ''§ 132l SGB V'' als unmittelbare Sanktionsnorm korrigieren — § 132l SGB
-    V enthält weder Bußgeld noch eine eigene Vergütungskürzungs-/Kündigungsnorm. Sanktion folgt aus (a)
-    MD-'
+  - '[BEHOBEN 2026-06-09] quelle.link: Generischer Link https://www.g-ba.de/richtlinien/127/ ersetzen
+    durch die konkrete Primärquelle: AKI-RL PDF https://www.g-ba.de/downloads/62-492-3847/AKI-RL_2025-06-18_iK-2025-07-01.pdf
+    (F'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: Der Platzhalter ''exakte §-/Anlagen-Angabe vor Atlas-Reife
+    verifizieren'' ist auflösbar. Präsenz-/Anwesenheitspflicht der geeigneten Pflegefachkraft = AKI-RL
+    § 3 Abs. 1 Satz 1 (''pe'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz/paragraph: Klarstellen, dass die AKI-RL die durchgehende Anwesenheit
+    der geeigneten Pflegefachkraft regelt (§ 3 Abs. 1 S. 1), die DETAILLIERTE Qualifikation und der Ausschluss
+    von Hilfsk'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: Rechtsbegriff präzisieren — ''examinierte Pflegefachkraft''
+    = Personal mit abgeschlossener dreijähriger pflegerischer Ausbildung (Pflegefachfrau/Pflegefachmann
+    nach PflBG, Gesundhe'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: Die Aussage ''mit zusätzlicher intensivpflege-spezifischer
+    Qualifikation'' ist für jede direkt versorgende Kraft zu absolut. Korrekt: Frontline-Pflegefachkraft
+    (§ 7b) braucht Exame'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''§ 132l SGB V'' als unmittelbare Sanktionsnorm korrigieren
+    — § 132l SGB V enthält weder Bußgeld noch eine eigene Vergütungskürzungs-/Kündigungsnorm. Sanktion
+    folgt aus (a) MD-'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

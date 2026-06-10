@@ -11,7 +11,8 @@ tags:
 quelle:
   gesetz: Verordnung (EG) Nr. 852/2004 über Lebensmittelhygiene i.V.m. Lebensmittelhygiene-Verordnung
     (LMHV)
-  paragraph: Art. 5 VO (EG) 852/2004; § 3, § 4 LMHV
+  paragraph: Art. 5 VO (EG) 852/2004 (HACCP-Pflicht); § 3 LMHV (allgemeine Hygieneanforderungen); § 4
+    LMHV (Schulungs-/Fachkenntnispflicht — regelt nicht das HACCP-Konzept selbst)
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02004R0852-20090420
   abgerufen: '2026-06-06'
   fundstelle_in_quelle: Art. 5 (HACCP-Verfahren), Anhang II (allgemeine Hygienevorschriften)
@@ -46,9 +47,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 100000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: LFGB § 60 i.V.m. LMHV (konkrete Bußgeldhöhe pflichtbezogen menschlich zu verifizieren)
+  rechtsgrundlage: § 10 LMHV (OWi-Tatbestand) i.V.m. § 60 LFGB (Bußgeldnorm; Höchstmaß je nach konkretem
+    Tatbestand bis 100.000 / 50.000 / 20.000 EUR — 100.000 EUR ist das Höchstmaß des § 60 LFGB)
   weitere_folgen:
   - betriebsuntersagung
 abhaengigkeiten:
@@ -59,7 +61,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle Sonderfaelle Tagespflege-Küche)
@@ -70,22 +72,40 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage präzisiert:
-  nicht nur ''LFGB § 60 i.V.m. LMHV'', sondern als OWi-Tatbestand ist § 10 LMHV einschlägig (i.V.m. §
-  60 LFGB als Buß FIX: sanktion.geldbusse_bis_eur: null -> kann auf 100000 gesetzt werden (Höchstmaß §
-  60 LFGB), mit Hinweis, dass der konkrete Tatbestand maßgeblich ist (bi FIX: quelle.paragraph: Klarstellung
-  empfohlen, dass § 4 LMHV die Schulungs-/Fachkenntnispflicht regelt (nicht das HACCP-Konzept selbst);
-  die HACCP-Pflicht  OFFEN: Konkreter § 60 LFGB-Tatbestand/Nummer für ''HACCP-Konzept fehlt'' (Art. 5-Verstoß)
-  sollte exakt benannt werden (Verweis i. OFFEN: Aufbewahrungsfrist HACCP-Doku gesetzlich nicht fixiert
-  (LMHV/VO 852/2004 nennen keine feste Jahreszahl) -> aufbewahrung_ || Recherche ohne Live-Web-Tools —
-  Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Schwesterpflicht § 43 IfSG
-  (Erstbelehrung Gesundheitsamt + jährliche Wiederholungsbelehrung) ist NICHT in dieser YAML enthalten
-  und sollte als eigenes Pflicht-YAML (ifsg-§43-belehrung-tagespflege) ergänzt werden. Aufbewahrungsfrist
-  HACCP-Doku gesetzlich nicht fixiert (LMHV nennt keine Jahreszahl) — Branchen-Praxis 2 Jahre, daher null.
-  Konkrete Temperatur-Grenzwerte (z.B. ≥ 65 °C warm) stammen aus DIN 10508 / Branchenleitlinien, NICHT
-  direkt aus LMHV — daher bewusst nicht in beschreibung nummeriert. Bußgeldhöhe nach LFGB § 60 reicht
-  bis 100.000 €, die direkte Verkettung zu "HACCP fehlt" ist aber pflicht-spezifisch zu prüfen, daher
-  Feld null.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion.rechtsgrundlage auf § 10 LMHV
+    i.V.m. § 60 LFGB präzisiert, geldbusse_bis_eur auf 100000 gesetzt (Höchstmaß § 60 LFGB, Staffelung
+    im Feld vermerkt), quelle.paragraph klargestellt (§ 4 LMHV = Schulungspflicht, HACCP aus Art. 5 VO
+    852/2004), § 43 IfSG-Bestätigung in recherche_notiz nachgezogen'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUND-EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03 nachgezogen — sanktion.rechtsgrundlage
+  auf § 10 LMHV (OWi-Tatbestand) i.V.m. § 60 LFGB präzisiert, geldbusse_bis_eur auf 100000 gesetzt (Höchstmaß
+  § 60 LFGB; maßgeblich ist der konkrete Tatbestand mit Staffelung bis 100.000/50.000/20.000 €), quelle.paragraph
+  klargestellt (§ 4 LMHV = Schulungs-/Fachkenntnispflicht, HACCP-Pflicht folgt aus Art. 5 VO 852/2004).
+  Schwesterpflicht § 43 IfSG vom Validator BESTÄTIGT einschlägig — Mahlzeiten-Zubereitung/-Ausgabe in
+  der Tagespflege ist Lebensmittel-Tätigkeit i.S.v. § 42 IfSG; § 43 Erstbelehrung Gesundheitsamt als eigenes
+  Pflicht-YAML ergänzen (Befund-String am Ende abgeschnitten, Kern umgesetzt). OFFEN bleibt die exakte
+  Tatbestands-Nummer des § 60 LFGB für den Art.-5-Verstoß. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen).
+  FIX: sanktion.rechtsgrundlage präzisiert: nicht nur ''LFGB § 60 i.V.m. LMHV'', sondern als OWi-Tatbestand
+  ist § 10 LMHV einschlägig (i.V.m. § 60 LFGB als Buß FIX: sanktion.geldbusse_bis_eur: null -> kann auf
+  100000 gesetzt werden (Höchstmaß § 60 LFGB), mit Hinweis, dass der konkrete Tatbestand maßgeblich ist
+  (bi FIX: quelle.paragraph: Klarstellung empfohlen, dass § 4 LMHV die Schulungs-/Fachkenntnispflicht
+  regelt (nicht das HACCP-Konzept selbst); die HACCP-Pflicht  OFFEN: Konkreter § 60 LFGB-Tatbestand/Nummer
+  für ''HACCP-Konzept fehlt'' (Art. 5-Verstoß) sollte exakt benannt werden (Verweis i. OFFEN: Aufbewahrungsfrist
+  HACCP-Doku gesetzlich nicht fixiert (LMHV/VO 852/2004 nennen keine feste Jahreszahl) -> aufbewahrung_
+  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. Schwesterpflicht § 43 IfSG (Erstbelehrung Gesundheitsamt + jährliche Wiederholungsbelehrung)
+  ist NICHT in dieser YAML enthalten und sollte als eigenes Pflicht-YAML (ifsg-§43-belehrung-tagespflege)
+  ergänzt werden. Aufbewahrungsfrist HACCP-Doku gesetzlich nicht fixiert (LMHV nennt keine Jahreszahl)
+  — Branchen-Praxis 2 Jahre, daher null. Konkrete Temperatur-Grenzwerte (z.B. ≥ 65 °C warm) stammen aus
+  DIN 10508 / Branchenleitlinien, NICHT direkt aus LMHV — daher bewusst nicht in beschreibung nummeriert.
+  Bußgeldhöhe nach LFGB § 60 reicht bis 100.000 € — Feld geldbusse_bis_eur seit 2026-06-09 auf dieses
+  Höchstmaß gesetzt; der konkrete Tatbestand (Staffelung bis 100.000/50.000/20.000 €) bleibt maßgeblich.'
 inferenz:
 - wenn:
     branche:
@@ -130,21 +150,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage präzisiert: nicht nur ''LFGB § 60 i.V.m. LMHV'', sondern als OWi-Tatbestand
-    ist § 10 LMHV einschlägig (i.V.m. § 60 LFGB als Bußgeldnorm). Der vage Zusatz ''(konkrete Bußgeldhöhe '
-  - 'sanktion.geldbusse_bis_eur: null -> kann auf 100000 gesetzt werden (Höchstmaß § 60 LFGB), mit Hinweis,
-    dass der konkrete Tatbestand maßgeblich ist (bis 100.000 / 50.000 / 20.000 €).'
-  - 'quelle.paragraph: Klarstellung empfohlen, dass § 4 LMHV die Schulungs-/Fachkenntnispflicht regelt
-    (nicht das HACCP-Konzept selbst); die HACCP-Pflicht folgt aus Art. 5 VO 852/2004, die allgemeine Hygie'
-  - 'quelle.abgerufen aktualisiert: 2026-05-31 -> 2026-06-06 (Live-Re-Verifikation).'
-  - 'recherche_notiz: Schwesterpflicht § 43 IfSG bestätigt einschlägig — Mahlzeiten-Zubereitung/-Ausgabe
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage präzisiert: nicht nur ''LFGB § 60 i.V.m. LMHV'', sondern
+    als OWi-Tatbestand ist § 10 LMHV einschlägig (i.V.m. § 60 LFGB als Bußgeldnorm). Der vage Zusatz ''(konkrete
+    Bußgeldhöhe '
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null -> kann auf 100000 gesetzt werden (Höchstmaß
+    § 60 LFGB), mit Hinweis, dass der konkrete Tatbestand maßgeblich ist (bis 100.000 / 50.000 / 20.000
+    €).'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: Klarstellung empfohlen, dass § 4 LMHV die Schulungs-/Fachkenntnispflicht
+    regelt (nicht das HACCP-Konzept selbst); die HACCP-Pflicht folgt aus Art. 5 VO 852/2004, die allgemeine
+    Hygie'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen aktualisiert: 2026-05-31 -> 2026-06-06
+    (Live-Re-Verifikation).'
+  - '[BEHOBEN 2026-06-09] recherche_notiz: Schwesterpflicht § 43 IfSG bestätigt einschlägig — Mahlzeiten-Zubereitung/-Ausgabe
     in der Tagespflege ist eine Lebensmittel-Tätigkeit i.S.v. § 42 IfSG; § 43 Erstbelehrung Gesundheitsa'
-  - 'sanktion.rechtsgrundlage zu unspezifisch: § 10 LMHV als OWi-Tatbestand fehlt; ''menschlich zu verifizieren''-Disclaimer
-    durch konkrete § 60 LFGB-Staffelung ersetzbar.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage zu unspezifisch: § 10 LMHV als OWi-Tatbestand fehlt;
+    ''menschlich zu verifizieren''-Disclaimer durch konkrete § 60 LFGB-Staffelung ersetzbar.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

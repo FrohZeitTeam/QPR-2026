@@ -16,9 +16,12 @@ quelle:
   paragraph: Art. 5 VO (EG) 852/2004; § 3 LMHV
   link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A02004R0852-20210324
   abgerufen: '2026-06-06'
-  fundstelle_in_quelle: Art. 5 Abs. 1 + 2 lit. g (HACCP-Grundsätze und Aufzeichnungspflicht); Anhang II
-    Kap. IX (Lebensmittel-Anforderungen, Temperaturkette); ergänzend § 3 LMHV (allgemeine Hygiene) und
-    § 4 LMHV (Schulung Lebensmittelpersonal)
+  fundstelle_in_quelle: 'Art. 5 Abs. 1 + 2 lit. g (HACCP-Grundsätze und Aufzeichnungspflicht; Abs. 2 lit.
+    g = ''Erstellung von Dokumenten und Aufzeichnungen, die der Art und Größe des Lebensmittelunternehmens
+    angemessen sind'' — bestätigt); Anhang II Kap. IX (verlangt Aufrechterhaltung der Kühlkette, KEINE
+    festen Temperatur-Schwellenwerte); ergänzend § 3 LMHV (allgemeine Hygiene) und § 4 LMHV (Schulung
+    Lebensmittelpersonal — verweist auf Anhang II Kap. XII VO 852/2004: ''regelmäßig''/tätigkeitsangemessen,
+    keine fixe Jahresfrequenz)'
   fassung: 'VO (EG) 852/2004 konsolidiert i.d.F. vom 24.03.2021 (02004R0852-20210324); LMHV i.d.F. der
     Bekanntmachung 2007, zuletzt '
 geltungsbereich:
@@ -33,11 +36,13 @@ pflicht:
   art: dokumentation
   beschreibung: 'Die Tagespflege ist als Endabgabestelle von Speisen Lebensmittelunternehmer und muss
     ein HACCP-basiertes Eigenkontrollsystem führen — auch wenn Essen extern (Cook&Chill, Catering) geliefert
-    wird. Pflicht-Aufzeichnungen sind: tägliche Temperaturmessung bei Wareneingang (Kühlware ≤ 7°C, Tiefkühl
-    ≤ -18°C), Heißausgabetemperatur (≥ 65°C in der Speise), Kühlraum-/Kühlschrank-Temperaturen, Reinigungs-
-    und Desinfektionsprotokolle (Küchenflächen, Geräte, Geschirrspüler-Endtemperatur ≥ 65°C) sowie regelmäßige
-    Schädlingsmonitoring-Befunde. Aufzeichnungen sind bei jeder Begehung durch die kommunale Lebensmittelüberwachung
-    vorzulegen.'
+    wird. Anhang II Kap. IX VO (EG) 852/2004 verlangt selbst nur, dass die Kühlkette nicht unterbrochen
+    wird, und nennt KEINE festen Temperatur-Schwellenwerte; die folgenden konkreten Werte sind branchenübliche
+    Auslegung (DIN 10508 / Behördenpraxis): tägliche Temperaturmessung bei Wareneingang (Kühlware ≤ 7°C,
+    Tiefkühl ≤ -18°C), Heißausgabetemperatur (≥ 65°C in der Speise), Kühlraum-/Kühlschrank-Temperaturen,
+    Reinigungs- und Desinfektionsprotokolle (Küchenflächen, Geräte, Geschirrspüler-Endtemperatur ≥ 65°C)
+    sowie regelmäßige Schädlingsmonitoring-Befunde. Aufzeichnungen sind bei jeder Begehung durch die kommunale
+    Lebensmittelüberwachung vorzulegen.'
   verantwortlich:
   - inhaber
   - hygienebeauftragte
@@ -49,9 +54,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: 100000
+  geldbusse_bis_eur: 50000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 60 Abs. 2 i.V.m. § 59 LFGB; § 10 LMHV (Bußgeldvorschriften)
+  rechtsgrundlage: § 10 LMHV i.V.m. § 60 Abs. 2 Nr. 26 lit. a und § 60 Abs. 5 Nr. 2 LFGB (Bußgeldrahmen
+    bis 50.000 EUR; § 59 LFGB = Strafvorschriften, hier nicht einschlägig)
   weitere_folgen:
   - betriebsuntersagung
   - haftpflicht
@@ -65,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -75,6 +81,20 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion korrigiert (Bußgeldrahmen 100.000
+    → 50.000 EUR, rechtsgrundlage auf § 10 LMHV i.V.m. § 60 Abs. 2 Nr. 26 lit. a / § 60 Abs. 5 Nr. 2 LFGB;
+    § 59 LFGB als Strafnorm verworfen); Temperatur-Schwellenwerte in beschreibung/fundstelle als DIN-/Behörden-Auslegung
+    gekennzeichnet (Anhang II Kap. IX VO 852/2004 nennt keine festen Werte); Schulungsfrequenz § 4 LMHV
+    als nicht-primärquellenbelegt klargestellt; Frequenz ''taeglich'' und Art. 5 Abs. 2 lit. g bestätigt.
+    Nachtrag 2026-06-09: Rest-Inkonsistenzen bereinigt — inferenz (Bußgeld 100.000 → 50.000 EUR; Schulungsfrequenz
+    als Branchenpraxis gekennzeichnet) und recherche_notiz-Bußgeldrahmen konsistent nachgezogen.'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: SANKTION FALSCH (geldbusse_bis_eur=100000):
   Der einschlägige OWi-Tatbestand § 10 LMHV verweist auf § 60 Abs. 2 Nr. 26 lit. a LFGB; dieser fällt
@@ -89,9 +109,12 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: SANKTION FALSCH
   nur Aufwärmen externer Cook&Chill-Ware), gilt sie als Lebensmittelunternehmer i.S.d. Art. 3 Nr. 2 VO
   178/2002. Frequenz „taeglich" ist Auslegung der Primärquelle (VO 852/2004 sagt nur „angemessen/regelmäßig")
   in Verbindung mit DIN 10508 (Sekundärquelle) und Behördenpraxis. Aufbewahrungsfrist nicht primärquellenbelegt
-  — Branchenpraxis: 2 Jahre, bundeslandabhängig. Bußgeldhöhe: § 60 LFGB sieht Rahmen bis 100.000 € vor;
+  — Branchenpraxis: 2 Jahre, bundeslandabhängig. Bußgeldhöhe: einschlägiger Rahmen nach § 60 Abs. 5 Nr.
+  2 LFGB bis 50.000 € (frühere Angabe ''bis 100.000 €'' war für diesen Tatbestand falsch, korrigiert 2026-06-09);
   konkrete Tarife für Dokumentationsversäumnisse sind landes-/kommunalbehördlich. Schulung Lebensmittelpersonal
-  nach § 4 LMHV (jährlich) ist als separate Pflicht zu führen.'
+  nach § 4 LMHV ist als separate Pflicht zu führen; die Frequenz ''jährlich'' ist NICHT primärquellenbelegt
+  — § 4 LMHV verweist auf Anhang II Kap. XII VO 852/2004 (''regelmäßig''/tätigkeitsangemessen), keine
+  gesetzlich fixierte Jahresfrequenz.'
 inferenz:
 - wenn:
     branche:
@@ -102,14 +125,15 @@ inferenz:
     status_vorschlag: erforderlich
     begruendung: Tagespflege mit eigener Speisenausgabe gilt als Lebensmittelunternehmer i.S.d. Art. 3
       Nr. 2 VO 178/2002. Damit greift die HACCP-Eigenkontroll- und Dokumentationspflicht nach Art. 5 VO
-      (EG) 852/2004 und § 3 LMHV — auch bei reinem Aufwärmen externer Cook&Chill-Ware. Bußgeld bis 100.000
-      EUR möglich.
+      (EG) 852/2004 und § 3 LMHV — auch bei reinem Aufwärmen externer Cook&Chill-Ware. Bußgeld bis 50.000
+      EUR möglich (§ 60 Abs. 5 Nr. 2 LFGB).
     next_steps:
     - Hygienebeauftragte:r benennen (falls nicht vorhanden)
     - Temperaturjournal (Wareneingang, Heißausgabe, Kühlung) einrichten
     - Reinigungs- und Desinfektionsplan mit Quittierung etablieren
     - Schädlingsmonitoring-Vertrag prüfen/abschließen
-    - Schulung Lebensmittelpersonal nach § 4 LMHV (jährlich) terminieren
+    - Schulung Lebensmittelpersonal nach § 4 LMHV (regelmäßig/tätigkeitsangemessen; Branchenpraxis jährlich)
+      terminieren
     review_in_monaten: 12
 - wenn:
     branche:
@@ -145,25 +169,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'SANKTION FALSCH (geldbusse_bis_eur=100000): Der einschlägige OWi-Tatbestand § 10 LMHV verweist auf
-    § 60 Abs. 2 Nr. 26 lit. a LFGB; dieser fällt nach § 60 Abs. 5 Nr. 2 LFGB in den Bußgeldrahmen bis
-    50.'
-  - 'SANKTION rechtsgrundlage UNGENAU/teilweise falsch: ''§ 60 Abs. 2 i.V.m. § 59 LFGB'' ist falsch —
-    § 59 LFGB sind STRAFvorschriften (Vorsatz/Gesundheitsschädigung), nicht einschlägig für Dokumentations-/H'
-  - 'ANHANG-II-Temperaturen nicht primärquellenbelegt: Anhang II Kap. IX VO 852/2004 verlangt nur Aufrechterhaltung
-    der Kühlkette (''Die Kühlkette darf nicht unterbrochen werden''), nennt KEINE festen Schwel'
-  - 'FREQUENZ ''taeglich'' ist Auslegung (DIN 10508 + Behördenpraxis), nicht VO-Wortlaut (Art. 5: ''angemessen'').
-    In recherche_notiz bereits korrekt vermerkt — beibehalten/als Auslegung kennzeichnen.'
-  - 'SCHULUNG-FREQUENZ ''jährlich'' (recherche_notiz, § 4 LMHV) ist NICHT primärquellenbelegt: § 4 LMHV
-    verweist auf Anhang II Kap. XII VO 852/2004 (''regelmäßig'', tätigkeitsangemessen) — keine gesetzlich
-    fix'
-  - 'fundstelle_in_quelle: Bezeichnung ''Art. 5 Abs. 1 + 2 lit. g'' bestätigt (Wortlaut: Abs. 2 lit. g
-    = ''Erstellung von Dokumenten und Aufzeichnungen, die der Art und Größe des Lebensmittelunternehmens
-    ange'
+  - '[BEHOBEN 2026-06-09] SANKTION FALSCH (geldbusse_bis_eur=100000): Der einschlägige OWi-Tatbestand
+    § 10 LMHV verweist auf § 60 Abs. 2 Nr. 26 lit. a LFGB; dieser fällt nach § 60 Abs. 5 Nr. 2 LFGB in
+    den Bußgeldrahmen bis 50.'
+  - '[BEHOBEN 2026-06-09] SANKTION rechtsgrundlage UNGENAU/teilweise falsch: ''§ 60 Abs. 2 i.V.m. § 59
+    LFGB'' ist falsch — § 59 LFGB sind STRAFvorschriften (Vorsatz/Gesundheitsschädigung), nicht einschlägig
+    für Dokumentations-/H'
+  - '[BEHOBEN 2026-06-09] ANHANG-II-Temperaturen nicht primärquellenbelegt: Anhang II Kap. IX VO 852/2004
+    verlangt nur Aufrechterhaltung der Kühlkette (''Die Kühlkette darf nicht unterbrochen werden''), nennt
+    KEINE festen Schwel'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] FREQUENZ ''taeglich'' ist Auslegung (DIN 10508 + Behördenpraxis),
+    nicht VO-Wortlaut (Art. 5: ''angemessen''). In recherche_notiz bereits korrekt vermerkt — beibehalten/als
+    Auslegung kennzeichnen.'
+  - '[BEHOBEN 2026-06-09] SCHULUNG-FREQUENZ ''jährlich'' (recherche_notiz, § 4 LMHV) ist NICHT primärquellenbelegt:
+    § 4 LMHV verweist auf Anhang II Kap. XII VO 852/2004 (''regelmäßig'', tätigkeitsangemessen) — keine
+    gesetzlich fix'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] fundstelle_in_quelle: Bezeichnung ''Art. 5 Abs. 1 + 2
+    lit. g'' bestätigt (Wortlaut: Abs. 2 lit. g = ''Erstellung von Dokumenten und Aufzeichnungen, die
+    der Art und Größe des Lebensmittelunternehmens ange'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

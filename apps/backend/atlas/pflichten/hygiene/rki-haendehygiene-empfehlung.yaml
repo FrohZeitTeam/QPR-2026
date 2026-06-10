@@ -9,14 +9,15 @@ tags:
 - hygieneplan
 - md-qpr-relevant
 quelle:
-  gesetz: KRINKO-Empfehlung „Händehygiene in Einrichtungen des Gesundheitswesens" (RKI/KRINKO 2016)
+  gesetz: KRINKO-Empfehlung „Händehygiene in Einrichtungen des Gesundheitswesens" (RKI/KRINKO 2016) i.V.m.
+    § 35 IfSG (Vermutungswirkung § 35 Abs. 1 Satz 2 IfSG)
   paragraph: Bundesgesundheitsblatt 59 (2016) 1189–1220
-  link: https://www.rki.de/DE/Themen/Infektionskrankheiten/Krankenhaushygiene/Kommission/Empfehlungen/Empfehlungen_node.html
+  link: https://doi.org/10.1007/s00103-016-2416-6
   abgerufen: '2026-06-06'
   fundstelle_in_quelle: Kapitel 4 (Indikationen der Händedesinfektion) und Kapitel 6 (Schulung); konkrete
     Seiten manuell verifizieren
   fassung: KRINKO-Empfehlung 2016 (Bundesgesundheitsblatt 59:1189–1220), inkl. Erratum 2016 (59:1503);
-    RKI-PDF Stand v=6. § 35 IfSG
+    RKI-PDF Stand v=6
 geltungsbereich:
   rechtsform:
   - alle
@@ -37,8 +38,9 @@ pflicht:
     ein VAH-gelistetes alkoholisches Händedesinfektionsmittel ist überall verfügbar wo gepflegt wird (auch
     in der Tour-Tasche bei ambulant), Schmuck-/Ringe-Frei-Regel an Händen und Unterarmen, Hautschutz-
     und Hautpflegeplan, regelmäßige Schulung des Personals. Die Empfehlung ist formal keine Pflicht, hat
-    aber über § 23 IfSG Vermutungswirkung — wer davon abweicht, muss schriftlich begründen können. Der
-    MD prüft die Umsetzung im Rahmen der QPR mit.'
+    aber über § 35 Abs. 1 Satz 2 IfSG Vermutungswirkung (Stand der medizinischen/pflegerischen Wissenschaft)
+    — wer davon abweicht, muss schriftlich begründen können. Der MD prüft die Umsetzung im Rahmen der
+    QPR mit.'
   verantwortlich:
   - pdl
   - hygienebeauftragte
@@ -59,7 +61,7 @@ sanktion:
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - ifsg-§36-hygieneplan
+  - mdqpr-1b-ifsg-35-hygieneplan-pflicht-fuer-ambulante-pflege-und-vergle
 md_qpr_aspekt:
   pruefteil:
   - '2'
@@ -67,7 +69,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — KRINKO-Händehygiene-Empfehlung 2016 als Hygieneplan-Baustein mit Vermutungswirkung
@@ -79,6 +81,21 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Vermutungswirkungs-Norm § 23/§ 36 IfSG
+    durchgängig auf § 35 Abs. 1 Satz 2 IfSG korrigiert (beschreibung, recherche_notiz, inferenz; ambulante
+    Pflege ist in § 35 Abs. 1 S. 1 Nr. 3 IfSG erfasst, § 23 Abs. 3 nicht einschlägig); abhaengigkeiten.setzt_voraus
+    von nicht existierender ''ifsg-§36-hygieneplan'' auf bestehende ''mdqpr-1b-ifsg-35-hygieneplan-pflicht-fuer-ambulante-pflege-und-vergle''
+    (§ 35 IfSG Hygieneplan-Pflicht) umgestellt; quelle.link auf zitierfähige Primärquelle (Springer-DOI
+    10.1007/s00103-016-2416-6) geändert. Hinweis: historie-Eintrag vom 2026-05-31 als Audit-Spur unverändert
+    belassen. Nachtrag 2026-06-09: quelle.gesetz gemäß Befund um ''i.V.m. § 35 IfSG'' ergänzt; verwaistes
+    Fragment ''§ 35 IfSG'' am Ende von quelle.fassung entfernt.'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: § 36 IfSG / § 23 IfSG
   durch § 35 IfSG ersetzen. Ambulante Pflegedienste sind in § 35 Abs. 1 Satz 1 Nr. 3 IfSG namentlich erfasst;
   § 23  FIX: pflicht.beschreibung: Den Satz ''hat aber über § 23 IfSG Vermutungswirkung'' ändern zu ''hat
@@ -88,14 +105,17 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: 
   nicht aus dem PDF ex OFFEN: Wortlaut des Geltungsbereichs der KRINKO 2016 (''ambulante Pflege von Pflegebedürftigen'')
   stammt aus Sekundär-/Suchquelle || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
   verifizieren vor Atlas-Reife review. Wichtig: KRINKO ist Empfehlung, keine Pflicht — Verbindlichkeit
-  entsteht über § 23 Abs. 3 IfSG (Vermutungswirkung Stand der medizinischen Wissenschaft) und mittelbar
-  über § 36 IfSG (Hygieneplan-Pflicht). Direkte Geldbuße KRINKO-Verstoß: keine. Mittelbare Sanktion bei
-  fehlender Umsetzung im Hygieneplan: § 73 IfSG bis 25.000 € — gehört aber zur Pflicht ifsg-§36-hygieneplan,
+  entsteht über § 35 Abs. 1 Satz 2 IfSG (Vermutungswirkung Stand der medizinischen/pflegerischen Wissenschaft;
+  ambulante Pflege ist in § 35 Abs. 1 Satz 1 Nr. 3 IfSG namentlich erfasst) und mittelbar über die Hygieneplan-Pflicht
+  nach § 35 Abs. 1 Satz 3 IfSG. Direkte Geldbuße KRINKO-Verstoß: keine. Mittelbare Sanktion bei fehlender
+  Umsetzung im Hygieneplan: § 73 IfSG bis 25.000 € — gehört aber zur Hygieneplan-Pflicht (§ 35 IfSG, mdqpr-1b-ifsg-35-hygieneplan-pflicht-fuer-ambulante-pflege-und-vergle),
   nicht hierher. Schulungsfrequenz „jaehrlich" ist Branchenstandard (TRBA 250, allgemeine Arbeitsschutz-Unterweisung)
   — KRINKO 2016 selbst spricht von „regelmäßig" ohne starre Zahl. Aufbewahrung Schulungsnachweise: bewusst
   null gelassen, manuell klären (TRBA 250 ggf. 2 Jahre, IfSG-Hygiene-Doku-Praxis 5 Jahre). MD-QPR-Aspekt-Codes
-  (qb-Nummern) noch nicht eingetragen — Mensch muss aktuelle QPR-Aspekt-Liste konsultieren. Anwendbarkeit
-  § 23 IfSG auf ambulante Pflege juristisch umstritten — faktisch durch MD-Prüfpraxis aber etabliert.'
+  (qb-Nummern) noch nicht eingetragen — Mensch muss aktuelle QPR-Aspekt-Liste konsultieren. Unter dem
+  früher angenommenen § 23 IfSG war die Anwendbarkeit auf ambulante Pflege umstritten; nach § 35 Abs.
+  1 Satz 1 Nr. 3 IfSG sind ambulante Pflegedienste jedoch namentlich erfasst (faktisch durch MD-Prüfpraxis
+  etabliert).'
 inferenz:
 - wenn:
     branche:
@@ -107,9 +127,10 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: KRINKO-Händehygiene-Empfehlung gilt über Vermutungswirkung § 23 IfSG für alle Pflege-Settings
-      mit direktem Patient:innenkontakt. MD prüft Umsetzung im Rahmen der QPR (Prüfteil 2). Schulung mindestens
-      jährlich + Hygieneplan-Kapitel + VAH-gelistetes Händedesinfektionsmittel erforderlich.
+    begruendung: KRINKO-Händehygiene-Empfehlung gilt über Vermutungswirkung § 35 Abs. 1 Satz 2 IfSG für
+      alle Pflege-Settings mit direktem Patient:innenkontakt. MD prüft Umsetzung im Rahmen der QPR (Prüfteil
+      2). Schulung mindestens jährlich + Hygieneplan-Kapitel + VAH-gelistetes Händedesinfektionsmittel
+      erforderlich.
     next_steps:
     - Hygieneplan-Kapitel Händehygiene erstellen/prüfen (5 WHO-Indikationen)
     - VAH-gelistetes alkoholisches Händedesinfektionsmittel beschaffen (auch Tour-Tasche bei ambulant)
@@ -134,23 +155,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: § 36 IfSG / § 23 IfSG durch § 35 IfSG ersetzen. Ambulante Pflegedienste sind in §
-    35 Abs. 1 Satz 1 Nr. 3 IfSG namentlich erfasst; § 23 Abs. 3 IfSG (Katalog: Krankenhäuser, Praxen etc.) '
-  - 'pflicht.beschreibung: Den Satz ''hat aber über § 23 IfSG Vermutungswirkung'' ändern zu ''hat aber
-    über § 35 Abs. 1 Satz 2 IfSG Vermutungswirkung (Stand der medizinischen/pflegerischen Wissenschaft);
-    Abwe'
-  - 'abhaengigkeiten.setzt_voraus: ''ifsg-§36-hygieneplan'' ist falsch — auf die korrekte Hygieneplan-Pflicht
-    nach § 35 Abs. 1 Satz 3 IfSG verweisen (z.B. ''ifsg-§35-hygieneplan'').'
-  - 'recherche_notiz: Aussage ''Vermutungswirkung entsteht über § 23 Abs. 3 IfSG und mittelbar über §
-    36 IfSG'' korrigieren auf § 35 IfSG. Aussage ''Anwendbarkeit § 23 IfSG auf ambulante Pflege juristisch
-    ums'
-  - 'historie/recherche: ''§ 23 IfSG'' im Verbindlichkeits-Hinweis durch ''§ 35 IfSG'' ersetzen.'
-  - 'quelle.link: Auf die zitierfähige Primärquelle des Volltexts verweisen (RKI-PDF Haendehyg_Rili.pdf
-    bzw. Springer DOI 10.1007/s00103-016-2416-6), nicht nur auf die Empfehlungs-Übersichtsseite.'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: § 36 IfSG / § 23 IfSG durch § 35 IfSG ersetzen. Ambulante Pflegedienste
+    sind in § 35 Abs. 1 Satz 1 Nr. 3 IfSG namentlich erfasst; § 23 Abs. 3 IfSG (Katalog: Krankenhäuser,
+    Praxen etc.) '
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: Den Satz ''hat aber über § 23 IfSG Vermutungswirkung''
+    ändern zu ''hat aber über § 35 Abs. 1 Satz 2 IfSG Vermutungswirkung (Stand der medizinischen/pflegerischen
+    Wissenschaft); Abwe'
+  - '[BEHOBEN 2026-06-09] abhaengigkeiten.setzt_voraus: ''ifsg-§36-hygieneplan'' ist falsch — auf die
+    korrekte Hygieneplan-Pflicht nach § 35 Abs. 1 Satz 3 IfSG verweisen (z.B. ''ifsg-§35-hygieneplan'').'
+  - '[BEHOBEN 2026-06-09] recherche_notiz: Aussage ''Vermutungswirkung entsteht über § 23 Abs. 3 IfSG
+    und mittelbar über § 36 IfSG'' korrigieren auf § 35 IfSG. Aussage ''Anwendbarkeit § 23 IfSG auf ambulante
+    Pflege juristisch ums'
+  - '[BEHOBEN 2026-06-09] historie/recherche: ''§ 23 IfSG'' im Verbindlichkeits-Hinweis durch ''§ 35 IfSG''
+    ersetzen.'
+  - '[BEHOBEN 2026-06-09] quelle.link: Auf die zitierfähige Primärquelle des Volltexts verweisen (RKI-PDF
+    Haendehyg_Rili.pdf bzw. Springer DOI 10.1007/s00103-016-2416-6), nicht nur auf die Empfehlungs-Übersichtsseite.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -73,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (NachwG-Novelle 08/2022 berücksichtigt — erweiterter Katalog + Bußgeldbewehrung)
@@ -106,6 +106,17 @@ historie:
     Verbleibende mit-auflagen sind bewusste, dokumentierte Grenzen (keine Fehler).'
   bearbeiter: atlas-ueberarbeitung-tieferlegung
   quelle_geaendert: true
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-06 eingearbeitet: alle drei Befunde sind ausdrücklich als
+    bewusste, dokumentierte Grenzen bzw. offene Detaillierungen ohne Fehler markiert (aufbewahrung_jahre
+    gesetzlich nicht determinierbar; § 4-Tatbestands-Tabelle und § 2 Abs. 4 NachwG-Verweisfall als spätere
+    Detaillierung) — keine Feldänderung nötig; verdikt auf bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Stand 2026-06-06: Alle Form-Aussagen auf BEG IV (Viertes Bürokratieentlastungsgesetz
   v. 29.10.2024, BGBl. 2024 I Nr. 323, i.K. 01.01.2025) konsolidiert — beschreibung, fundstelle, fassung
   und inferenz tragen jetzt einheitlich das Schriftform-/Textform-Wahlrecht (§ 2 Abs. 1 S. 2 NachwG);
@@ -118,16 +129,18 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'NachwG § 2 gilt fuer JEDES Arbeitsverhaeltnis — sobald mindestens 1 Beschaeftigte:r vorhanden
-      ist, muss die Niederschrift der wesentlichen Arbeitsbedingungen ausgehaendigt werden. Form seit 01.01.2025
-      (BEG IV): Schriftform (Regelform) ODER Textform mit elektronischer Uebermittlung gleichwertig (§ 2
-      Abs. 1 Satz 2); nur die elektronische Form i.S.d. § 126a BGB ist ausgeschlossen. Kerninfos am ersten
-      Arbeitstag, weitere binnen 7 Tagen bzw. 1 Monat. Bussgeld bis 2.000 EUR je Verstoss (§ 4 NachwG).'
+    begruendung: 'NachwG § 2 gilt fuer JEDES Arbeitsverhaeltnis — sobald mindestens 1 Beschaeftigte:r
+      vorhanden ist, muss die Niederschrift der wesentlichen Arbeitsbedingungen ausgehaendigt werden.
+      Form seit 01.01.2025 (BEG IV): Schriftform (Regelform) ODER Textform mit elektronischer Uebermittlung
+      gleichwertig (§ 2 Abs. 1 Satz 2); nur die elektronische Form i.S.d. § 126a BGB ist ausgeschlossen.
+      Kerninfos am ersten Arbeitstag, weitere binnen 7 Tagen bzw. 1 Monat. Bussgeld bis 2.000 EUR je Verstoss
+      (§ 4 NachwG).'
     next_steps:
     - Vorlage 'Niederschrift wesentlicher Arbeitsbedingungen' (Stand ab 01.01.2025 / BEG IV) bereitstellen
     - 'Pruefen: Bestandsvertraege — auf Verlangen binnen 7 Tagen/1 Monat nachreichen'
     - 'Prozess fuer Vertragsaenderungen aufsetzen (§ 3 NachwG: Aktualisierung spaetestens am Tag der Aenderung)'
-    - 'Form waehlen: Schriftform (Papier) ODER Textform mit el. Uebermittlung (§ 2 Abs. 1 S. 2; nur el. Form n. § 126a BGB ausgeschlossen)'
+    - 'Form waehlen: Schriftform (Papier) ODER Textform mit el. Uebermittlung (§ 2 Abs. 1 S. 2; nur el.
+      Form n. § 126a BGB ausgeschlossen)'
     review_in_monaten: 12
 - wenn:
     groesse.max_beschaeftigte:
@@ -143,18 +156,23 @@ inferenz:
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Bewusste, dokumentierte Grenze (kein Fehler) — aufbewahrung_jahre: NachwG selbst silent, keine gesetzliche
-    Frist; praxisüblich Personalakte (~3–10 J. nach Verjährungsfristen). Bleibt offen/null, da nicht gesetzlich
-    determinierbar.'
-  - 'Offene Detaillierung (kein Fehler): Exakte Einzel-Zuordnung der bußgeldbewehrten Tatbestände in §
-    4 NachwG (nicht jede § 2-Angabe ist sanktioniert) noch nicht tabellarisch ausgeführt; Bußgeldrahmen
-    (bis 2.000 EUR) korrekt.'
-  - 'Offene Detaillierung (kein Fehler): Erfüllung durch Verweis auf Tarifvertrag/Betriebsvereinbarung
-    (§ 2 Abs. 4 NachwG) noch nicht als eigener Fall abgebildet.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bewusste, dokumentierte Grenze (kein Fehler) — aufbewahrung_jahre:
+    NachwG selbst silent, keine gesetzliche Frist; praxisüblich Personalakte (~3–10 J. nach Verjährungsfristen).
+    Bleibt offen/null, da nicht gesetzlich determinierbar.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Offene Detaillierung (kein Fehler): Exakte Einzel-Zuordnung
+    der bußgeldbewehrten Tatbestände in § 4 NachwG (nicht jede § 2-Angabe ist sanktioniert) noch nicht
+    tabellarisch ausgeführt; Bußgeldrahmen (bis 2.000 EUR) korrekt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Offene Detaillierung (kein Fehler): Erfüllung durch Verweis
+    auf Tarifvertrag/Betriebsvereinbarung (§ 2 Abs. 4 NachwG) noch nicht als eigener Fall abgebildet.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

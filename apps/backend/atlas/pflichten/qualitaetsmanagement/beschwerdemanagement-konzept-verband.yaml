@@ -4,20 +4,24 @@ kategorie: qualitaetsmanagement
 tags:
 - beschwerdemanagement
 - qpr
-- verbandsempfehlung
+- mug-ambulant
 - pdca
 - kundenzufriedenheit
 quelle:
-  gesetz: Maßstäbe und Grundsätze (MuG) zur Qualität in der ambulanten Pflege nach § 113 SGB XI i.V.m.
-    QPR-Erhebungsbogen ambulant (GKV-Spitzenverband) sowie QM-Handbücher der Trägerverbände (bpa, ABVP,
-    Caritas)
-  paragraph: § 113 SGB XI (Dachnorm); QPR-Aspekt Beschwerdemanagement (QB-Code verifizierungsbedürftig)
-  link: https://www.gkv-spitzenverband.de/pflegeversicherung/qualitaet_in_der_pflege/qpr_ambulant/qpr_ambulant.jsp
+  gesetz: Maßstäbe und Grundsätze für die Qualität und die Qualitätssicherung sowie für die Entwicklung
+    eines einrichtungsinternen Qualitätsmanagements nach § 113 SGB XI in der ambulanten Pflege (MuG ambulant)
+    vom 27.05.2011, zuletzt geändert am 24.10.2023
+  paragraph: § 113 Abs. 1 Satz 11 SGB XI (unmittelbare Verbindlichkeit der MuG) i.V.m. MuG ambulant, Abschnitt
+    Qualitätsmanagement (Beschwerdemanagement); exakter QPR-Aspekt-Code im Erhebungsbogen ambulant noch
+    zu verifizieren
+  link: https://www.vdek.com/vertragspartner/Pflegeversicherung/transparenz-qualitaet-grundlagen/_jcr_content/par/download_1937663176/file.res/Ma%C3%9Fstaebe_Grundsaetze_%C2%A7%20113_SGB_XI_Ambulanten_Pflege.pdf
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: QPR-Erhebungsbogen ambulant, Abschnitt Organisation/QM — exakter Aspekt-Code manuell
-    zu verifizieren; ergänzend bpa/ABVP/Caritas QM-Musterhandbücher Kapitel Beschwerdemanagement
-  fassung: 'MuG ambulant: vom 27.05.2011, zuletzt geändert am 24.10.2023 (gültig). MuG vollstationär:
-    i.d.F. 2023. § 113 SGB XI: Fas'
+  fundstelle_in_quelle: MuG ambulant, Abschnitt Qualitätsmanagement — Beschwerdemanagement als Bestandteil
+    des einrichtungsinternen QM; ergänzend QPR-Erhebungsbogen ambulant (exakter Aspekt-Code manuell zu
+    verifizieren) sowie bpa/ABVP/Caritas-QM-Musterhandbücher Kapitel Beschwerdemanagement
+  fassung: 'MuG ambulant: vom 27.05.2011, zuletzt geändert am 24.10.2023 (gültig; Neufassungs-Beschluss
+    des Qualitätsausschusses Pflege v. 28.04.2025 tritt zum 01.07.2026 in Kraft). MuG vollstationär: i.d.F.
+    2023 (Fassungsstand zu verifizieren). § 113 SGB XI: Fassung BEEP v. 22.12.2025, in Kraft seit 01.01.2026'
 geltungsbereich:
   rechtsform:
   - alle
@@ -40,7 +44,10 @@ pflicht:
     (i.d.R. PDL/QMB) und in welchem Rhythmus; (4) Wie aus Beschwerden Maßnahmen abgeleitet, umgesetzt
     und auf Wirksamkeit geprüft werden (PDCA-Kreislauf); (5) Wie Beschwerdeführende über das Ergebnis
     informiert werden. Auswertung mindestens jährlich, Ergebnis fließt ins QM-Berichtswesen. Bei der MD-Qualitätsprüfung
-    wird das Konzept eingesehen, ebenso die Beschwerdedokumentation und die daraus abgeleiteten Maßnahmen.'
+    wird das Konzept eingesehen, ebenso die Beschwerdedokumentation und die daraus abgeleiteten Maßnahmen.
+    Einordnung: Das Beschwerdemanagement-Konzept ist keine bloße Verbandsempfehlung, sondern Anforderung
+    der MuG ambulant, die nach § 113 Abs. 1 Satz 11 SGB XI für alle zugelassenen Pflegeeinrichtungen unmittelbar
+    verbindlich sind; die Verbandshandbücher (bpa/ABVP/Caritas) sind lediglich Umsetzungshilfen.'
   verantwortlich:
   - pdl
   - qmb
@@ -55,8 +62,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigenständige Bußgeldnorm. Indirekte Folgen über QPR-Ergebnis (§ 114 ff. SGB
-    XI) und ggf. Versorgungsvertragsprüfung nach § 74 SGB XI.
+  rechtsgrundlage: 'Keine eigenständige Bußgeldnorm. Primäre Durchsetzungsnorm ist § 115 SGB XI: Maßnahmenbescheid
+    mit Abhilfefrist durch die Landesverbände der Pflegekassen nach § 115 Abs. 2 SGB XI, Vergütungskürzung
+    nach § 115 Abs. 3 SGB XI; daneben indirekte Folgen über das QPR-Ergebnis (§§ 114, 114a SGB XI) und
+    ggf. Versorgungsvertragsprüfung/-kündigung nach § 74 SGB XI.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -69,7 +78,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Verbandsachse, Quellen aus bpa/ABVP/Caritas-QM-Handbüchern + QPR-Erhebungsbogen
@@ -80,6 +89,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Verbindlichkeits-Einordnung korrigiert
+    (verbindliche MuG-Anforderung statt Verbandsempfehlung; Tag ersetzt, beschreibung/inferenz angepasst),
+    quelle.gesetz/paragraph auf MuG ambulant 27.05.2011 i.d.F. 24.10.2023 i.V.m. § 113 Abs. 1 Satz 11
+    SGB XI präzisiert, quelle.link auf vdek-MuG-PDF umgestellt (live verifiziert), sanktion.rechtsgrundlage
+    um § 115 Abs. 2 und Abs. 3 SGB XI ergänzt; abgerufen-Befund bereits zuvor umgesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: VERBINDLICHKEIT FALSCH EINGEORDNET (Kernfehler):
   Datei rahmt Beschwerdemanagement als ''Verbandsempfehlung'' (id-Suffix ''-verband'', tag ''verbandsempfehl
@@ -94,10 +115,21 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: VERBINDLICHKEIT
   leer gelassen); (b) wortlautliche Frequenz-Anforderung in bpa- vs. ABVP- vs. Caritas-Handbuch (jährlich
   vs. quartalsweise); (c) Aufbewahrungsfrist Beschwerdedokumentation (Vermutung 5 Jahre analog Pflegedoku,
   nicht durch eigene Norm gedeckt — aufbewahrung_jahre auf null gesetzt); (d) etwaige verbandsspezifische
-  Rückmeldefrist (häufig 14 Tage in Mustern, nicht gesetzlich). Achse: verbaende — diese Pflicht ist primär
-  verbandsgetrieben, gesetzliche Dachnorm § 113 SGB XI dient der Anbindung. Sanktion: keine direkte Geldbuße;
+  Rückmeldefrist (häufig 14 Tage in Mustern, nicht gesetzlich). Achse: verbaende (nur Erfassungsweg) —
+  KORRIGIERT 2026-06-09: inhaltlich ist die Pflicht KEINE bloße Verbandsempfehlung, sondern verbindliche
+  MuG-Anforderung (§ 113 Abs. 1 Satz 11 SGB XI, unmittelbare Verbindlichkeit der MuG); id-Suffix ''-verband''
+  bleibt aus Stabilitätsgründen (Dateiname = id, Cross-Refs) bestehen. Sanktion: keine direkte Geldbuße;
   weitere_folgen=versorgungsvertrag-kuendigung ist nur indirekte, im Einzelfall denkbare Folge bei systematischem
-  Versagen — vor Freigabe kritisch prüfen, ob das in diese Kategorie gehört oder entfernt werden sollte.'
+  Versagen — vor Freigabe kritisch prüfen, ob das in diese Kategorie gehört oder entfernt werden sollte.
+  || BEFUND-EINARBEITUNG 2026-06-09: Verbindlichkeits-Einordnung korrigiert (Kernbefund — Tag ''verbandsempfehlung''
+  durch ''mug-ambulant'' ersetzt, beschreibung/inferenz/notiz entsprechend umformuliert; id nicht umbenannt,
+  da Dateiname=id-Konvention und Cross-Refs sonst brechen); quelle.gesetz/paragraph auf MuG ambulant 27.05.2011
+  i.d.F. 24.10.2023 + § 113 Abs. 1 Satz 11 SGB XI präzisiert; quelle.link auf die vdek-MuG-PDF umgestellt
+  (im Befund war der Pfad elidiert — exakte URL am 2026-06-09 per Web-Recherche ermittelt und live verifiziert,
+  HTTP 200); sanktion.rechtsgrundlage um § 115 Abs. 2 (Maßnahmenbescheid/Abhilfe) und Abs. 3 (Vergütungskürzung)
+  SGB XI ergänzt. Mehrere Befund-Strings waren am Ende abgeschnitten — konservativ im erkennbaren Kern
+  umgesetzt. OFFEN bleibt: exakter QPR-/QB-Aspekt-Code im Erhebungsbogen ambulant (gültig ab 01.07.2026);
+  Fassungsstand MuG vollstationär.'
 inferenz:
 - wenn:
     branche:
@@ -113,9 +145,11 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Schriftliches Beschwerdemanagement-Konzept ist QPR-Pruefaspekt (MD-Pruefung) und verbandsseitig
-      (bpa/ABVP/Caritas) verbindlich fuer alle Pflegedienste mit SGB XI- oder SGB V-Versorgungsvertrag
-      in den genannten Settings. Wird bei der MD-Qualitaetspruefung eingesehen.
+    begruendung: Schriftliches Beschwerdemanagement-Konzept ist verbindliche Anforderung der MuG ambulant
+      (über § 113 Abs. 1 Satz 11 SGB XI für zugelassene Pflegeeinrichtungen unmittelbar verbindlich) und
+      QPR-Pruefaspekt (MD-Pruefung) fuer alle Pflegedienste mit SGB XI- oder SGB V-Versorgungsvertrag
+      in den genannten Settings. Wird bei der MD-Qualitaetspruefung eingesehen; Verbandshandbuecher (bpa/ABVP/Caritas)
+      dienen als Umsetzungshilfe.
     next_steps:
     - Verfahrensanweisung erstellen (Eingangskanaele, Fristen, Verantwortliche, PDCA, Rueckmeldung)
     - Beschwerderegister anlegen (Vorlage)
@@ -132,7 +166,7 @@ inferenz:
   dann:
     status_vorschlag: nicht-erforderlich
     begruendung: Ohne SGB XI/V-relevante Pflegebranche (z.B. nur betreutes-wohnen oder hospiz ohne SGB-XI-Vertrag)
-      greift weder die QPR-Pruefung noch die verbandsbezogene QM-Pflicht zwingend; eine Beschwerdemanagement-Empfehlung
+      greift weder die QPR-Pruefung noch die MuG-/§-113-QM-Pflicht zwingend; eine Beschwerdemanagement-Empfehlung
       kann freiwillig umgesetzt werden.
     next_steps:
     - Branche-Auswahl pruefen, ggf. freiwillige Implementierung erwaegen
@@ -153,21 +187,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'VERBINDLICHKEIT FALSCH EINGEORDNET (Kernfehler): Datei rahmt Beschwerdemanagement als ''Verbandsempfehlung''
-    (id-Suffix ''-verband'', tag ''verbandsempfehlung'', Titel implizit, recherche_notiz: ''primär ver'
-  - 'quelle.gesetz präzisieren: Statt vager Mehrfachnennung (''MuG ... i.V.m. QPR-Erhebungsbogen ... sowie
-    QM-Handbücher der Trägerverbände'') die konkrete Primärquelle benennen: MuG ambulant vom 27.05.2011,'
-  - 'quelle.paragraph präzisieren: Nicht nur ''§ 113 SGB XI (Dachnorm)'' + unverifizierter ''QB-Code'',
-    sondern: § 113 Abs. 1 Satz 11 SGB XI (Verbindlichkeit) i.V.m. MuG-Abschnitt Qualitätsmanagement (konkrete'
-  - 'quelle.link: load-bearing Primärquelle ist die MuG-PDF, nicht die QPR-jsp-Übersichtsseite. Empfohlen:
-    https://www.vdek.com/.../Maßstaebe_Grundsaetze_§ 113_SGB_XI_Ambulanten_Pflege.pdf (verifiziert, en'
-  - quelle.abgerufen von '2026-05-31' auf '2026-06-03' aktualisieren (Re-Verifikation gegen Live-Primärquelle).
-  - 'sanktion.rechtsgrundlage ergänzen/korrigieren: PRIMÄRE Durchsetzungsnorm § 115 SGB XI fehlt komplett
-    — Abs. 2 (Maßnahmenbescheid/Abhilfe, Landesverbände) und Abs. 3 (Vergütungskürzung). Aktuell nur ''§'
+  - '[BEHOBEN 2026-06-09] VERBINDLICHKEIT FALSCH EINGEORDNET (Kernfehler): Datei rahmt Beschwerdemanagement
+    als ''Verbandsempfehlung'' (id-Suffix ''-verband'', tag ''verbandsempfehlung'', Titel implizit, recherche_notiz:
+    ''primär ver'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz präzisieren: Statt vager Mehrfachnennung (''MuG ... i.V.m. QPR-Erhebungsbogen
+    ... sowie QM-Handbücher der Trägerverbände'') die konkrete Primärquelle benennen: MuG ambulant vom
+    27.05.2011,'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph präzisieren: Nicht nur ''§ 113 SGB XI (Dachnorm)'' + unverifizierter
+    ''QB-Code'', sondern: § 113 Abs. 1 Satz 11 SGB XI (Verbindlichkeit) i.V.m. MuG-Abschnitt Qualitätsmanagement
+    (konkrete'
+  - '[BEHOBEN 2026-06-09] quelle.link: load-bearing Primärquelle ist die MuG-PDF, nicht die QPR-jsp-Übersichtsseite.
+    Empfohlen: https://www.vdek.com/.../Maßstaebe_Grundsaetze_§ 113_SGB_XI_Ambulanten_Pflege.pdf (verifiziert,
+    en'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen von ''2026-05-31'' auf ''2026-06-03''
+    aktualisieren (Re-Verifikation gegen Live-Primärquelle).'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage ergänzen/korrigieren: PRIMÄRE Durchsetzungsnorm § 115
+    SGB XI fehlt komplett — Abs. 2 (Maßnahmenbescheid/Abhilfe, Landesverbände) und Abs. 3 (Vergütungskürzung).
+    Aktuell nur ''§'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

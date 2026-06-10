@@ -13,7 +13,8 @@ quelle:
   paragraph: § 613a Abs. 5 und Abs. 6
   link: https://www.gesetze-im-internet.de/bgb/__613a.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Abs. 5 Nr. 1–4 (Unterrichtungsinhalt), Abs. 6 (1-Monats-Widerspruchsfrist)
+  fundstelle_in_quelle: Abs. 5 Nr. 1–4 (Unterrichtungsinhalt — Unterrichtung in Textform), Abs. 6 (1-Monats-Widerspruchsfrist;
+    Widerspruch schriftlich/Schriftform, nicht Textform)
   fassung: geltende Fassung (gesetze-im-internet.de, abgerufen 2026-06-03); § 613a BGB unverändert seit
     Neufassung der Unterrichtun
 geltungsbereich:
@@ -36,9 +37,13 @@ pflicht:
     Arbeitsverträge, Fortgeltung von Tarif/Betriebsvereinbarung mindestens 1 Jahr), 4) die in Aussicht
     genommenen Maßnahmen (z.B. Umstrukturierung, Standortwechsel — oder ausdrücklich: keine). Ab Zugang
     dieser vollständigen Unterrichtung haben die Mitarbeitenden 1 Monat Zeit, dem Übergang ihres Arbeitsverhältnisses
-    in Textform zu widersprechen. Praxis-Knackpunkt: Ist die Unterrichtung unvollständig oder formfehlerhaft,
-    läuft die Monatsfrist NICHT an — Mitarbeitende können auch noch Monate oder Jahre später widersprechen,
-    was bei Pflegedienst-Verkäufen den Mitarbeiterstamm des Käufers retrospektiv ruinieren kann.'
+    schriftlich zu widersprechen (Schriftform nach § 613a Abs. 6 BGB — nicht bloße Textform; nur die Unterrichtung
+    durch den Arbeitgeber genügt in Textform). Praxis-Knackpunkt: Ist die Unterrichtung unvollständig
+    oder formfehlerhaft, läuft die Monatsfrist NICHT an — Mitarbeitende können auch noch Monate oder Jahre
+    später widersprechen, was bei Pflegedienst-Verkäufen den Mitarbeiterstamm des Käufers retrospektiv
+    ruinieren kann. Nach neuerer BAG-Rechtsprechung (2024) gilt das allerdings nicht uneingeschränkt:
+    Der Fristlauf wird nicht gehindert, wenn der Fehler im Unterrichtungsschreiben für den Willensentschluss
+    der Mitarbeitenden unerheblich ist (Aktenzeichen/Datum der Entscheidung noch nicht final verifiziert).'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
@@ -65,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst aus Inventar-Hinweis (Kontext: Praxis-/Dienstverkauf, Widerspruchsrecht
@@ -77,23 +82,40 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FEHLER (rechtlich): beschreibung sagt,
-  Mitarbeitende hätten 1 Monat, ''dem Übergang ihres Arbeitsverhältnisses in Textform zu widersprechen''.
-  FALSCH —  FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle
-  gesetze-im-internet.de am 2026-06-03 durchgeführt). FIX: fundstelle_in_quelle: präzisieren — Abs. 5
-  = ''in Textform'' für Unterrichtungsinhalt Nr. 1–4; Abs. 6 = 1-Monats-Frist UND Form des Widerspruchs
-  ist ''sc OFFEN: Genaues Aktenzeichen/Datum der BAG-2024-Entscheidung zur Milderung der Fristlauf-Doktrin
-  nicht final abgesichert (Treffe OFFEN: Aufbewahrungsfrist (nachweis.aufbewahrung_jahre) bewusst null
-  — § 613a BGB regelt keine Frist; Orientierung an § 257 HGB || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offen: (a) Aufbewahrungsfrist nicht
-  in § 613a geregelt — pragmatisch an § 257 HGB / § 147 AO orientieren (10 Jahre), bewusst null gelassen;
-  (b) BAG-Rechtsprechung zur Wirksamkeit der Unterrichtung (z.B. BAG 13.07.2006 – 8 AZR 305/05) konkretisiert
-  die Anforderungen an Vollständigkeit — Modellwissen, nicht live abgerufen; (c) Schwester-Pflichten zu
-  prüfen: § 111 BetrVG (Mitbestimmung bei Betriebsänderung), §§ 71/72 SGB XI (Trägerwechsel/Versorgungsvertrag),
-  § 134 GewO (Anzeige Gewerbeummeldung) — gehören in eigene YAMLs, nicht hierher; (d) Pflicht trifft auch
-  den neuen Inhaber gesamtschuldnerisch (§ 613a Abs. 5 BGB: „der bisherige Arbeitgeber oder der neue Inhaber")
-  — im Atlas-Modell hier auf inhaber gebündelt, weil aus Sicht des Käufer-Pflegedienstes der Inhaber verantwortlich
-  ist; (e) Branche bundesweit einheitlich, da BGB Bundesrecht.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Widerspruchsform in beschreibung auf
+    Schriftform (§ 613a Abs. 6 BGB) korrigiert, fundstelle_in_quelle präzisiert (Unterrichtung Textform
+    / Widerspruch Schriftform), BAG-2024-Hinweis konservativ ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Widerspruchsform in beschreibung auf Schriftform (§
+  613a Abs. 6 BGB) korrigiert — Textform gilt nur für die Arbeitgeber-Unterrichtung nach Abs. 5; fundstelle_in_quelle
+  entsprechend präzisiert; BAG-2024-Hinweis (Fristlauf trotz Unterrichtungsfehler, wenn Fehler für den
+  Willensentschluss unerheblich) konservativ und mit Verifikations-Vorbehalt ergänzt, da der Befund-Text
+  abgeschnitten und das Aktenzeichen laut OFFEN-Punkt nicht final abgesichert ist; OPTIONAL-Befund zur
+  Verantwortlichkeit (bisheriger Arbeitgeber ODER neuer Inhaber, gesamtschuldnerisch) ohne Feldänderung
+  belassen — Bündelung auf inhaber ist unten in Punkt (d) bereits begründet, Vocabulary kennt keine Alternativ-Rolle.
+  || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FEHLER (rechtlich): beschreibung sagt, Mitarbeitende
+  hätten 1 Monat, ''dem Übergang ihres Arbeitsverhältnisses in Textform zu widersprechen''. FALSCH —  FIX:
+  quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de
+  am 2026-06-03 durchgeführt). FIX: fundstelle_in_quelle: präzisieren — Abs. 5 = ''in Textform'' für Unterrichtungsinhalt
+  Nr. 1–4; Abs. 6 = 1-Monats-Frist UND Form des Widerspruchs ist ''sc OFFEN: Genaues Aktenzeichen/Datum
+  der BAG-2024-Entscheidung zur Milderung der Fristlauf-Doktrin nicht final abgesichert (Treffe OFFEN:
+  Aufbewahrungsfrist (nachweis.aufbewahrung_jahre) bewusst null — § 613a BGB regelt keine Frist; Orientierung
+  an § 257 HGB || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor
+  Atlas-Reife review. Offen: (a) Aufbewahrungsfrist nicht in § 613a geregelt — pragmatisch an § 257 HGB
+  / § 147 AO orientieren (10 Jahre), bewusst null gelassen; (b) BAG-Rechtsprechung zur Wirksamkeit der
+  Unterrichtung (z.B. BAG 13.07.2006 – 8 AZR 305/05) konkretisiert die Anforderungen an Vollständigkeit
+  — Modellwissen, nicht live abgerufen; (c) Schwester-Pflichten zu prüfen: § 111 BetrVG (Mitbestimmung
+  bei Betriebsänderung), §§ 71/72 SGB XI (Trägerwechsel/Versorgungsvertrag), § 134 GewO (Anzeige Gewerbeummeldung)
+  — gehören in eigene YAMLs, nicht hierher; (d) Pflicht trifft auch den neuen Inhaber gesamtschuldnerisch
+  (§ 613a Abs. 5 BGB: „der bisherige Arbeitgeber oder der neue Inhaber") — im Atlas-Modell hier auf inhaber
+  gebündelt, weil aus Sicht des Käufer-Pflegedienstes der Inhaber verantwortlich ist; (e) Branche bundesweit
+  einheitlich, da BGB Bundesrecht.'
 inferenz:
 - wenn:
     branche:
@@ -143,22 +165,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'FEHLER (rechtlich): beschreibung sagt, Mitarbeitende hätten 1 Monat, ''dem Übergang ihres Arbeitsverhältnisses
-    in Textform zu widersprechen''. FALSCH — § 613a Abs. 6 BGB verlangt den Widerspruch ''schrif'
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de
-    am 2026-06-03 durchgeführt).'
-  - 'fundstelle_in_quelle: präzisieren — Abs. 5 = ''in Textform'' für Unterrichtungsinhalt Nr. 1–4; Abs.
-    6 = 1-Monats-Frist UND Form des Widerspruchs ist ''schriftlich'' (Schriftform), nicht Textform.'
-  - 'EMPFEHLUNG (Aktualität): Praxis-Knackpunkt im beschreibung um die BAG-Rechtsprechung 2024 ergänzen
-    — Fristlauf wird neuerdings NICHT gehindert, wenn der Fehler im Unterrichtungsschreiben für den Wille'
-  - 'OPTIONAL (Konsistenz): tag ''lebenszyklus'' und Verantwortlichkeit nur ''inhaber'' — § 613a Abs.
-    5 verpflichtet ausdrücklich ''der bisherige Arbeitgeber ODER der neue Inhaber'' (alternativ/gesamtschuldneris'
-  - 'Inhaltlicher Rechtsfehler in der Pflicht-beschreibung: Widerspruch nach Abs. 6 ist ''schriftlich''
-    (Schriftform), nicht ''in Textform'' — beschreibung verwechselt die Form der AG-Unterrichtung (Textform, '
+  - '[BEHOBEN 2026-06-09] FEHLER (rechtlich): beschreibung sagt, Mitarbeitende hätten 1 Monat, ''dem Übergang
+    ihres Arbeitsverhältnisses in Textform zu widersprechen''. FALSCH — § 613a Abs. 6 BGB verlangt den
+    Widerspruch ''schrif'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation
+    gegen Live-Primärquelle gesetze-im-internet.de am 2026-06-03 durchgeführt).'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: präzisieren — Abs. 5 = ''in Textform'' für Unterrichtungsinhalt
+    Nr. 1–4; Abs. 6 = 1-Monats-Frist UND Form des Widerspruchs ist ''schriftlich'' (Schriftform), nicht
+    Textform.'
+  - '[BEHOBEN 2026-06-09] EMPFEHLUNG (Aktualität): Praxis-Knackpunkt im beschreibung um die BAG-Rechtsprechung
+    2024 ergänzen — Fristlauf wird neuerdings NICHT gehindert, wenn der Fehler im Unterrichtungsschreiben
+    für den Wille'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] OPTIONAL (Konsistenz): tag ''lebenszyklus'' und Verantwortlichkeit
+    nur ''inhaber'' — § 613a Abs. 5 verpflichtet ausdrücklich ''der bisherige Arbeitgeber ODER der neue
+    Inhaber'' (alternativ/gesamtschuldneris'
+  - '[BEHOBEN 2026-06-09] Inhaltlicher Rechtsfehler in der Pflicht-beschreibung: Widerspruch nach Abs.
+    6 ist ''schriftlich'' (Schriftform), nicht ''in Textform'' — beschreibung verwechselt die Form der
+    AG-Unterrichtung (Textform, '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

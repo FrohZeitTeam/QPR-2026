@@ -66,7 +66,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Wissens-Cutoff)
@@ -84,6 +84,10 @@ historie:
     § 238 Abs. 1 hat nur'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): sanktion.ordnungswidrigkeit: true -> nein (verifiziert:
   § 238 SGB IX erfasst § 181 NICHT; keine OWi) | sanktion.geldbusse_bis_eur: null -> 0/keine (keine Bußgeldbewehrung
   für § 181) | sanktion.rechtsgrundlage: frei erfundenes ''§ 238 Abs. 1 Nr. 9'' korrigiert -> keine Sanktionsnorm;
@@ -145,3 +149,8 @@ validierung:
   - 'Korrektur quotiert amtl. Wortlaut nur als ''Satz 1'' — die Norm hat real 3 Sätze (Satz 2: ''...soll
     nach Möglichkeit selbst ein schwerbehinderter Mensch sein.''; Satz 3: ''...achtet darauf, dass dem
     Arbeit'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

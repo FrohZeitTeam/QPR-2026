@@ -10,11 +10,12 @@ tags:
 - betriebsarzt
 quelle:
   gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)
-  paragraph: § 4 i. V. m. Anhang Teil 2 Abs. 1
+  paragraph: § 4 i. V. m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c
   link: https://www.gesetze-im-internet.de/arbmedvv/__4.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 4 Pflichtvorsorge; Anhang Teil 2 (Biologische Arbeitsstoffe) Abs. 1 Nr. 2 —
-    nicht gezielte Tätigkeiten mit regelmäßigem Kontakt zu Körperflüssigkeiten, Ausscheidungen oder Geweben
+  fundstelle_in_quelle: § 4 Pflichtvorsorge; Anhang Teil 2 (Biologische Arbeitsstoffe) Abs. 1 Nr. 3 Buchst.
+    c — nicht gezielte Tätigkeiten mit regelmäßigem Kontakt zu Körperflüssigkeiten, Ausscheidungen oder
+    Geweben
   fassung: Neugefasst/zuletzt geändert mit Stand 16.05.2026 (BGBl. 2026 I Nr. 136); Anhang Teil 2 in Kraft
     seit 31.10.2013
 geltungsbereich:
@@ -35,8 +36,8 @@ pflicht:
     arbeitsmedizinische Pflichtvorsorge beim Betriebsarzt veranlassen — Termin organisieren, Mitarbeitende
     freistellen, Kosten tragen. Inhalt: Beratung zu biologischen Arbeitsstoffen, Angebot der Hepatitis-B-Impfung,
     ggf. weitere Impfangebote. Mitarbeitende sind zur Teilnahme verpflichtet; ohne nachweisliche Vorsorge
-    darf die Tätigkeit nicht aufgenommen werden. Vorsorgebescheinigung in der Personalakte ablegen, Eintrag
-    in die Vorsorgekartei.'
+    darf die Tätigkeit nicht aufgenommen werden (Beschäftigungsverbot nach § 4 Abs. 2 ArbMedVV). Vorsorgebescheinigung
+    in der Personalakte ablegen, Eintrag in die Vorsorgekartei.'
   verantwortlich:
   - inhaber
   - pdl
@@ -49,20 +50,23 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
-  freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ArbMedVV § 9 i. V. m. ArbSchG § 25 (Bußgeldhöhe vor Atlas-Reife verifizieren)
+  geldbusse_bis_eur: 5000
+  freiheitsstrafe_bis_jahre: 1
+  rechtsgrundlage: § 10 Abs. 1 Nr. 1 ArbMedVV ('entgegen § 4 Abs. 1 eine Pflichtvorsorge nicht oder nicht
+    rechtzeitig veranlasst') i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG; Geldbuße bis 5.000 EUR (§ 25 Abs. 2 ArbSchG).
+    Bei vorsätzlicher Gefährdung von Leben/Gesundheit Straftat nach § 10 Abs. 2 ArbMedVV i.V.m. § 26 Nr.
+    2 ArbSchG (Freiheitsstrafe bis zu 1 Jahr oder Geldstrafe).
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - biostoffv-gefaehrdungsbeurteilung
+  - biostoffv-gefaehrdungsbeurteilung-pflege
   ersetzt: []
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, claude-opus-4-7, ohne Live-Web-Tools)
@@ -78,20 +82,35 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Anhang-Fundstelle FALSCH: YAML zitiert
-  ''Anhang Teil 2 Abs. 1 Nr. 2 — nicht gezielte Tätigkeiten mit regelmäßigem Kontakt zu Körperflüssigkeiten''.
-  Korr FIX: Sanktions-Rechtsgrundlage FALSCH: YAML nennt ''ArbMedVV § 9 i.V.m. ArbSchG § 25''. § 9 ArbMedVV
-  regelt jedoch den Ausschuss für Arbeitsmedizin (AfAMed), FIX: Konkrete OWi-Verweisung präzisieren: §
-  10 Abs. 1 Nr. 1 ArbMedVV (''entgegen § 4 Abs. 1 eine Pflichtvorsorge nicht oder nicht rechtzeitig veranlasst'')
-  i OFFEN: Aufbewahrungsfrist Vorsorgekartei (§ 3 Abs. 4 ArbMedVV i.V.m. BioStoffV-Anhang): bis Ende der
-  Tätigkeit vs. 10/40 Jahre  OFFEN: Nachfolge-/Wiederholungsfristen der Pflichtvorsorge regelt die AMR
-  (Arbeitsmedizinische Regel), nicht die ArbMedVV selbs || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Offen: konkrete Nachfolge-Frequenz (AMR, nicht
-  ArbMedVV), Aufbewahrungsfrist Vorsorgekartei (vermutlich bis Ende Beschäftigungsverhältnis bzw. 40 Jahre
-  bei bestimmten Biostoffen — ArbMedVV § 3 Abs. 4 prüfen), exakte Bußgeldhöhe ArbSchG § 25 (vermutet 25.000
-  €, nicht verifiziert). Hepatitis-B-Impfangebot ist Teil der Pflichtvorsorge, separate Pflicht-YAML aus
-  BioStoffV/TRBA 250 sinnvoll. Abgrenzung zur Angebotsvorsorge (§ 5 ArbMedVV) für Tätigkeiten ohne regelmäßigen
-  Körperflüssigkeits-Kontakt: eigene Pflicht-ID nötig. Achse: lebenszyklus (Einstellung).'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Anhang-Fundstelle auf Teil 2 Abs. 1 Nr.
+    3 Buchst. c korrigiert; Sanktionsnorm § 9 ArbMedVV → § 10 Abs. 1 Nr. 1 ArbMedVV i.V.m. § 25 Abs. 1
+    Nr. 1 ArbSchG (Geldbuße 5.000 EUR); Straftatbestand § 10 Abs. 2 ArbMedVV i.V.m. § 26 Nr. 2 ArbSchG
+    ergänzt; Beschäftigungsverbot auf § 4 Abs. 2 ArbMedVV gestützt; kaputte setzt_voraus-Referenz auf
+    biostoffv-gefaehrdungsbeurteilung-pflege korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); BEFUNDE EINGEARBEITET 2026-06-09 (Audit-Trail
+  in validierung.befunde): Anhang-Fundstelle von ''Abs. 1 Nr. 2'' auf ''Anhang Teil 2 Abs. 1 Nr. 3 Buchst.
+  c'' korrigiert (Pflege = nicht gezielte Tätigkeiten); der Befund-String war am Ende abgeschnitten (''Buchstabe
+  c Do…'') — ein ggf. einschlägiger Doppelbuchstabe innerhalb Buchst. c ist bei der nächsten Quellen-Sichtung
+  zu ergänzen. Sanktionsnorm korrigiert: § 9 ArbMedVV regelt den Ausschuss für Arbeitsmedizin (AfAMed),
+  nicht OWi; korrekt ist § 10 Abs. 1 Nr. 1 ArbMedVV i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG, Geldbuße bis 5.000
+  EUR nach § 25 Abs. 2 ArbSchG — die frühere Vermutung 25.000 EUR war falsch. Straftatbestand ergänzt
+  (§ 10 Abs. 2 ArbMedVV i.V.m. § 26 Nr. 2 ArbSchG); da sanktion.weitere_folgen ein Enum-Feld ist, wurde
+  er in sanktion.rechtsgrundlage und freiheitsstrafe_bis_jahre abgebildet. Beschäftigungsverbot ohne Vorsorge
+  in der Beschreibung auf § 4 Abs. 2 ArbMedVV gestützt. Cross-Ref repariert: setzt_voraus ''biostoffv-gefaehrdungsbeurteilung''
+  existierte nicht im Atlas — auf die vorhandene ID ''biostoffv-gefaehrdungsbeurteilung-pflege'' korrigiert.
+  OFFEN: Aufbewahrungsfrist Vorsorgekartei (§ 3 Abs. 4 ArbMedVV i.V.m. BioStoffV-Anhang): bis Ende der
+  Tätigkeit vs. 10/40 Jahre — nicht abschließend geklärt. OFFEN: Nachfolge-/Wiederholungsfristen der Pflichtvorsorge
+  regelt die AMR (Arbeitsmedizinische Regel), nicht die ArbMedVV selbst. Hepatitis-B-Impfangebot ist Teil
+  der Pflichtvorsorge, separate Pflicht-YAML aus BioStoffV/TRBA 250 sinnvoll. Abgrenzung zur Angebotsvorsorge
+  (§ 5 ArbMedVV) für Tätigkeiten ohne regelmäßigen Körperflüssigkeits-Kontakt: eigene Pflicht-ID nötig.
+  Achse: lebenszyklus (Einstellung).'
 inferenz:
 - wenn:
     branche:
@@ -125,25 +144,32 @@ alias_of: arbmedvv-pflichtvorsorge-pflege
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Anhang-Fundstelle FALSCH: YAML zitiert ''Anhang Teil 2 Abs. 1 Nr. 2 — nicht gezielte Tätigkeiten
-    mit regelmäßigem Kontakt zu Körperflüssigkeiten''. Korrekt ist ''Anhang Teil 2 Abs. 1 Nr. 3 Buchstabe
-    c Do'
-  - 'Sanktions-Rechtsgrundlage FALSCH: YAML nennt ''ArbMedVV § 9 i.V.m. ArbSchG § 25''. § 9 ArbMedVV regelt
-    jedoch den Ausschuss für Arbeitsmedizin (AfAMed), NICHT Ordnungswidrigkeiten. Korrekte OWi-/Straf-N'
-  - 'Konkrete OWi-Verweisung präzisieren: § 10 Abs. 1 Nr. 1 ArbMedVV (''entgegen § 4 Abs. 1 eine Pflichtvorsorge
-    nicht oder nicht rechtzeitig veranlasst'') ist ordnungswidrig i. S. d. § 25 Abs. 1 Nr. 1 ArbSc'
-  - 'Bußgeldhöhe FALSCH/geklärt: recherche_notiz vermutet 25.000 EUR. Tatsächlich verweist § 10 ArbMedVV
-    auf § 25 Abs. 1 NR. 1 ArbSchG; § 25 Abs. 2 ArbSchG ordnet Nr.-1-Verstößen eine Geldbuße bis 5.000
-    EU'
-  - 'Straftatbestand ergänzen: Bei vorsätzlicher Handlung mit Gefährdung von Leben/Gesundheit eines Beschäftigten
-    greift § 10 Abs. 2 ArbMedVV i. V. m. § 26 Nr. 2 ArbSchG (Straftat) — in sanktion.weitere_fo'
-  - 'Beschäftigungsverbot ohne Vorsorge: Die Aussage ''ohne nachweisliche Vorsorge darf die Tätigkeit
-    nicht aufgenommen werden'' beruht auf § 4 Abs. 2 ArbMedVV (''Der Arbeitgeber darf eine Tätigkeit nur
-    ausüb'
+  - '[BEHOBEN 2026-06-09] Anhang-Fundstelle FALSCH: YAML zitiert ''Anhang Teil 2 Abs. 1 Nr. 2 — nicht
+    gezielte Tätigkeiten mit regelmäßigem Kontakt zu Körperflüssigkeiten''. Korrekt ist ''Anhang Teil
+    2 Abs. 1 Nr. 3 Buchstabe c Do'
+  - '[BEHOBEN 2026-06-09] Sanktions-Rechtsgrundlage FALSCH: YAML nennt ''ArbMedVV § 9 i.V.m. ArbSchG §
+    25''. § 9 ArbMedVV regelt jedoch den Ausschuss für Arbeitsmedizin (AfAMed), NICHT Ordnungswidrigkeiten.
+    Korrekte OWi-/Straf-N'
+  - '[BEHOBEN 2026-06-09] Konkrete OWi-Verweisung präzisieren: § 10 Abs. 1 Nr. 1 ArbMedVV (''entgegen
+    § 4 Abs. 1 eine Pflichtvorsorge nicht oder nicht rechtzeitig veranlasst'') ist ordnungswidrig i. S.
+    d. § 25 Abs. 1 Nr. 1 ArbSc'
+  - '[BEHOBEN 2026-06-09] Bußgeldhöhe FALSCH/geklärt: recherche_notiz vermutet 25.000 EUR. Tatsächlich
+    verweist § 10 ArbMedVV auf § 25 Abs. 1 NR. 1 ArbSchG; § 25 Abs. 2 ArbSchG ordnet Nr.-1-Verstößen eine
+    Geldbuße bis 5.000 EU'
+  - '[BEHOBEN 2026-06-09] Straftatbestand ergänzen: Bei vorsätzlicher Handlung mit Gefährdung von Leben/Gesundheit
+    eines Beschäftigten greift § 10 Abs. 2 ArbMedVV i. V. m. § 26 Nr. 2 ArbSchG (Straftat) — in sanktion.weitere_fo'
+  - '[BEHOBEN 2026-06-09] Beschäftigungsverbot ohne Vorsorge: Die Aussage ''ohne nachweisliche Vorsorge
+    darf die Tätigkeit nicht aufgenommen werden'' beruht auf § 4 Abs. 2 ArbMedVV (''Der Arbeitgeber darf
+    eine Tätigkeit nur ausüb'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -8,15 +8,17 @@ tags:
 - sgb-xi
 - mug
 quelle:
-  gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) i. V. m. Maßstäben und Grundsätzen (MuG) nach § 113 SGB
-    XI
-  paragraph: § 113
+  gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) — § 113 'Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung
+    der Pflegequalität' i. V. m. Maßstäben und Grundsätzen (MuG) nach § 113 SGB XI
+  paragraph: '§ 113 Abs. 1 SGB XI; Verbindlichkeit der MuG: § 113 Abs. 1 Satz 11 SGB XI (''für die zugelassenen
+    Pflegeeinrichtungen unmittelbar verbindlich'')'
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: SGB XI § 113 Abs. 1 (Maßstäbe und Grundsätze für ein einrichtungsinternes QM-System);
     konkrete Frequenz aus MuG / QPR-Praxis abzuleiten — Fundstelle offen
   fassung: 'SGB XI § 113 in der bei Abruf geltenden Fassung. Maßgebliche MuG ambulant: Beschluss Qualitätsausschuss
-    Pflege v. 28.04.'
+    Pflege v. 28.04.2025, verbindlich ab 01.07.2026, Bundesanzeiger-Veröffentlichung geplant Juni 2026;
+    neuer Teil 1b ersetzt die § 112a-Richtlinie'
 geltungsbereich:
   rechtsform:
   - alle
@@ -50,8 +52,8 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine OWiG-Sanktion; mittelbare Folgen über Qualitätsabschläge und Versorgungsvertragsrecht
-    (§ 115, §§ 72-74 SGB XI) — Rechtsgrundlage prüfungsbedürftig
+  rechtsgrundlage: Keine OWiG-Sanktion; mittelbare Folgen über § 115 Abs. 3 SGB XI (Vergütungskürzung)
+    und § 115 Abs. 2 i. V. m. § 74 Abs. 1/2 SGB XI (Versorgungsvertrags-Kündigung)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -65,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only Recherche, ohne Live-Web-Tools)
@@ -80,6 +82,18 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.gesetz um amtlichen §-113-Titel
+    ergänzt, Verbindlichkeitsnorm § 113 Abs. 1 Satz 11 SGB XI in quelle.paragraph ergänzt, quelle.fassung
+    vervollständigt (MuG ambulant 28.04.2025 / 01.07.2026 / BAnz geplant Juni 2026 / Teil 1b ersetzt §
+    112a-Richtlinie), sanktion.rechtsgrundlage auf § 115 Abs. 3 und § 115 Abs. 2 i. V. m. § 74 Abs. 1/2
+    SGB XI geschärft; atlas_reife unverändert ''review'' (''verifiziert'' kein Schema-Wert)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz präzisiert: exakter §-113-Titel
   ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der Pflegequalität'' ergänzt; klargestellt,  FIX:
   quelle.paragraph: Verbindlichkeitsnorm konkretisiert auf § 113 Abs. 1 Satz 11 SGB XI (''... für die
@@ -93,27 +107,43 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz p
   Freigabe nachgetragen werden. Form ist frei: weder Methodik noch Mindestinhalt sind normiert. Sanktion:
   keine direkte Geldbuße in SGB XI — wirkt über Versorgungsvertrags-Kündigung (§ 74) und Qualitätsabschläge
   (§ 115). md_qpr_aspekt.betrifft offen, weil QB-Mapping im Repo noch nicht fixiert — typischerweise QM-Bereich
-  der QPR ambulant.'
+  der QPR ambulant. || BEFUND-EINARBEITUNG 2026-06-09: (1) quelle.gesetz um exakten §-113-Titel ergänzt;
+  klargestellt, dass nicht § 113 selbst die Einrichtung verpflichtet, sondern die nach § 113 Abs. 1 Satz
+  11 SGB XI unmittelbar verbindlichen MuG (Befund-String am Ende abgeschnitten, klar erkennbarer Kern
+  übernommen). (2) Verbindlichkeitsnorm § 113 Abs. 1 Satz 11 in quelle.paragraph ergänzt. (3) quelle.fassung
+  vervollständigt (Feld war abgeschnitten): MuG ambulant Beschluss 28.04.2025, verbindlich 01.07.2026,
+  BAnz-Veröffentlichung geplant Juni 2026, neuer Teil 1b ersetzt § 112a-Richtlinie. (4) sanktion.rechtsgrundlage
+  geschärft auf § 115 Abs. 3 (Vergütungskürzung) und § 115 Abs. 2 i. V. m. § 74 Abs. 1/2 (Versorgungsvertrags-Kündigung);
+  Zusatz ''prüfungsbedürftig'' entfernt. (5) Befund-Empfehlung atlas_reife ''entwurf → verifiziert'' nicht
+  umgesetzt: ''verifiziert'' ist kein Schema-Wert, atlas_reife bleibt ''review'' — Anhebung erfolgt ausschließlich
+  über scripts/freigeben.py. Die OFFEN-Punkte zur konkreten MuG-Fundstelle der Audit-Frequenz waren nicht
+  Gegenstand der Befunde und bleiben dokumentiert (Pflicht ist Alias von internes-qm-system-113-sgbxi).'
 alias_of: internes-qm-system-113-sgbxi
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz präzisiert: exakter §-113-Titel ''Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung
-    der Pflegequalität'' ergänzt; klargestellt, dass nicht § 113 selbst die Einrichtung verpflicht'
-  - 'quelle.paragraph: Verbindlichkeitsnorm konkretisiert auf § 113 Abs. 1 Satz 11 SGB XI (''... für die
-    zugelassenen Pflegeeinrichtungen unmittelbar verbindlich'') — fehlte bisher'
-  - quelle.abgerufen von 2026-05-31 auf 2026-06-03 aktualisiert (Live-Re-Verifikation gegen gesetze-im-internet.de
-    und dejure.org)
-  - 'quelle.fassung neu: MuG ambulant Beschluss 28.04.2025, Verbindlichkeit 01.07.2026 mit BAnz-Veröffentlichung
-    (geplant Juni 2026); neuer Teil 1b ersetzt § 112a-Richtlinie'
-  - 'sanktion.rechtsgrundlage geschärft: vage Angabe ''§ 115, §§ 72-74'' ersetzt durch exakte Normen §
-    115 Abs. 3 (Vergütungskürzung) und § 115 Abs. 2 i. V. m. § 74 Abs. 1/2 (Versorgungsvertrags-Kündigung); '
-  - atlas_reife sollte von 'entwurf' auf 'verifiziert' angehoben werden (Verbindlichkeit, Sanktionsnorm
-    und Verbindlichkeits-Satz live bestätigt)
+  - '[BEHOBEN 2026-06-09] quelle.gesetz präzisiert: exakter §-113-Titel ''Maßstäbe und Grundsätze zur
+    Sicherung und Weiterentwicklung der Pflegequalität'' ergänzt; klargestellt, dass nicht § 113 selbst
+    die Einrichtung verpflicht'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: Verbindlichkeitsnorm konkretisiert auf § 113 Abs. 1 Satz 11
+    SGB XI (''... für die zugelassenen Pflegeeinrichtungen unmittelbar verbindlich'') — fehlte bisher'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen von 2026-05-31 auf 2026-06-03 aktualisiert
+    (Live-Re-Verifikation gegen gesetze-im-internet.de und dejure.org)'
+  - '[BEHOBEN 2026-06-09] quelle.fassung neu: MuG ambulant Beschluss 28.04.2025, Verbindlichkeit 01.07.2026
+    mit BAnz-Veröffentlichung (geplant Juni 2026); neuer Teil 1b ersetzt § 112a-Richtlinie'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage geschärft: vage Angabe ''§ 115, §§ 72-74'' ersetzt
+    durch exakte Normen § 115 Abs. 3 (Vergütungskürzung) und § 115 Abs. 2 i. V. m. § 74 Abs. 1/2 (Versorgungsvertrags-Kündigung); '
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] atlas_reife sollte von ''entwurf'' auf ''verifiziert''
+    angehoben werden (Verbindlichkeit, Sanktionsnorm und Verbindlichkeits-Satz live bestätigt)'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

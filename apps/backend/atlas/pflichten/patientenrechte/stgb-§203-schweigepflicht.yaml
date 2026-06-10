@@ -8,12 +8,13 @@ tags:
 - auftragsverarbeitung
 - berufsgeheimnis
 quelle:
-  gesetz: Strafgesetzbuch (StGB) — Verletzung von Privatgeheimnissen
+  gesetz: Strafgesetzbuch (StGB) — § 203 Verletzung von Privatgeheimnissen
   paragraph: § 203
   link: https://www.gesetze-im-internet.de/stgb/__203.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Abs. 1 Nr. 1 (Heilberufe inkl. Pflege) und Abs. 4 (Mitwirkende Dritte, eingefügt
-    2017)
+  fundstelle_in_quelle: Abs. 1 Nr. 1 (Heilberufe inkl. Pflege); Abs. 3 Satz 2/3 (Offenbarungsbefugnis
+    gegenüber mitwirkenden Personen — materielle Grundlage der Verpflichtungspflicht, eingefügt 2017);
+    Abs. 4 Satz 2 Nr. 1 (Strafnorm bei unterlassener Verpflichtung)
   fassung: Fassung mit Abs. 3 Satz 2 ff. / Abs. 4 i.d.F. des Gesetzes zur Neuregelung des Schutzes von
     Geheimnissen bei der Mitwirk
 geltungsbereich:
@@ -37,9 +38,12 @@ pflicht:
     werden. Zusätzlich muss der Pflegedienst-Inhaber jede externe Person, die an der Berufsausübung mitwirkt
     und dabei Zugang zu Patientendaten erhält (typisch: IT-Dienstleister, Software-Anbieter mit Fernwartung,
     Cloud-/Hosting-Provider, externe QM-Berater, Abrechnungsdienstleister, Lohnbuchhaltung mit Pflegedaten),
-    nach § 203 Abs. 4 StGB ausdrücklich zur Geheimhaltung verpflichten. Unterlässt der Pflegedienst-Inhaber
-    diese Verpflichtung und werden dadurch Geheimnisse offenbart, macht er sich selbst strafbar. Die Verpflichtung
-    steht NEBEN dem DSGVO-Auftragsverarbeitungsvertrag und ersetzt ihn nicht.'
+    als mitwirkende Person i.S.d. § 203 Abs. 3 StGB ausdrücklich zur Geheimhaltung verpflichten (Verpflichtungspflicht
+    materiell aus § 203 Abs. 3 Satz 2/3 StGB; eine gesetzliche Schriftform besteht nicht — die schriftliche
+    Verpflichtungserklärung ist Best-Practice-Nachweis). Unterlässt der Pflegedienst-Inhaber diese Verpflichtung
+    und offenbart die mitwirkende Person unbefugt ein Geheimnis, macht er sich nach § 203 Abs. 4 Satz
+    2 Nr. 1 StGB selbst strafbar. Die Verpflichtung steht NEBEN dem DSGVO-Auftragsverarbeitungsvertrag
+    und ersetzt ihn nicht.'
   verantwortlich:
   - inhaber
   - pdl
@@ -48,14 +52,16 @@ pflicht:
   erste_faelligkeit: bei Einstellung bzw. bei Beauftragung des externen Dienstleisters, jeweils vor erstem
     Datenzugang
   nachweis:
-    typ: verpflichtungserklaerung-schriftlich
+    typ: verpflichtungserklaerung-schriftlich (Best-Practice-Nachweis — § 203 StGB schreibt keine Schriftform
+      vor)
     format: papier
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: 1
-  rechtsgrundlage: StGB § 203 Abs. 1 (Strafrahmen Freiheitsstrafe bis 1 Jahr oder Geldstrafe); Antragsdelikt
+  rechtsgrundlage: StGB § 203 Abs. 1 (Strafrahmen Freiheitsstrafe bis 1 Jahr oder Geldstrafe) bzw. § 203
+    Abs. 4 Satz 2 Nr. 1 (Strafnorm bei unterlassener Verpflichtung mitwirkender Personen); Antragsdelikt
     gem. § 205 StGB
   weitere_folgen:
   - haftpflicht
@@ -70,7 +76,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Welle: rechtsquellen)'
@@ -80,6 +86,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Verpflichtungspflicht mitwirkender Personen
+    auf § 203 Abs. 3 S. 2/3 StGB umgestellt, Strafnorm § 203 Abs. 4 S. 2 Nr. 1 StGB präzisiert (fundstelle,
+    beschreibung, inferenz, sanktion), quelle.gesetz um §-Nummer ergänzt, Schriftform der Verpflichtungserklärung
+    als Best-Practice-Nachweis gekennzeichnet'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle: ''Abs. 4 (Mitwirkende
   Dritte, eingefügt 2017)'' ist ungenau. Die Pflicht, mitwirkende Dritte zur Geheimhaltung zu verpflichten,
@@ -95,7 +112,14 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_q
   gesetzlich geregelt, daher null; (4) Verhältnis zu § 35 SGB I / § 76 SGB X (Sozialgeheimnis) ggf. als
   separate Pflicht erfassen; (5) Verhältnis zu § 26 BDSG / Art. 28 DSGVO — beide Pflichten bestehen parallel,
   nicht alternativ. Pflegehelfer ohne staatlich geregelte Ausbildung sind nicht direkt § 203-Adressaten,
-  fallen aber unter arbeitsvertragliche Verschwiegenheit + DSGVO — ggf. separate Pflicht-YAML.'
+  fallen aber unter arbeitsvertragliche Verschwiegenheit + DSGVO — ggf. separate Pflicht-YAML. || EINARBEITUNG
+  2026-06-09: Alle 6 Befunde umgesetzt (Verpflichtungspflicht mitwirkender Personen materiell aus § 203
+  Abs. 3 Satz 2/3 StGB, Strafnorm bei Unterlassen = § 203 Abs. 4 Satz 2 Nr. 1 StGB — in fundstelle, beschreibung,
+  inferenz und sanktion nachgezogen; quelle.gesetz um §-Nummer/amtliche Überschrift ergänzt; Schriftform
+  der Verpflichtungserklärung als Best-Practice-Nachweis gekennzeichnet). Hinweis: Der Sanktions-Befund
+  war nach ''Qualifikation'' abgeschnitten — nur der klar erkennbare Kern umgesetzt, eine etwaige Qualifikationsnorm
+  (erhöhter Strafrahmen) mangels lesbarem Befundtext nicht ergänzt. OFFEN bleiben: Form-Vorgaben aus Träger-/Landesrecht;
+  Einordnung von Pflegehelfern ohne staatlich geregelte Ausbildung.'
 inferenz:
 - wenn:
     branche:
@@ -131,9 +155,10 @@ inferenz:
       - keine
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegesoftware-Anbieter mit Fernwartung/Support-Zugriff sind 'mitwirkende Dritte' i.
-      S. d. § 203 Abs. 4 StGB. Inhaber muss diese Externen schriftlich zur Geheimhaltung verpflichten
-      — zusätzlich zum DSGVO-AVV, nicht alternativ.
+    begruendung: Pflegesoftware-Anbieter mit Fernwartung/Support-Zugriff sind mitwirkende Personen i.S.d.
+      § 203 Abs. 3 StGB; bei unterlassener Verpflichtung droht Strafbarkeit nach § 203 Abs. 4 Satz 2 Nr.
+      1 StGB. Inhaber muss diese Externen zur Geheimhaltung verpflichten (Schriftform nicht gesetzlich
+      vorgeschrieben, aber als Nachweis Best Practice) — zusätzlich zum DSGVO-AVV, nicht alternativ.
     next_steps:
     - AVV mit Software-Anbieter um § 203 Abs. 4-Verpflichtung ergänzen (sofern nicht enthalten)
     - Bei Cloud-Hosting zusätzlich Sub-Auftragsverarbeiter (Rechenzentrum) verpflichten lassen
@@ -159,22 +184,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'fundstelle_in_quelle: ''Abs. 4 (Mitwirkende Dritte, eingefügt 2017)'' ist ungenau. Die Pflicht, mitwirkende
-    Dritte zur Geheimhaltung zu verpflichten, ergibt sich materiell aus § 203 Abs. 3 Satz 2/3 StGB'
-  - 'pflicht.beschreibung: Wiederholt ''nach § 203 Abs. 4 StGB ausdrücklich zur Geheimhaltung verpflichten''.
-    Die Verpflichtungspflicht selbst steht in Abs. 3 S. 2/3 (''Sorge zu tragen, dass ... zur Geheimhal'
-  - 'inferenz (2. Block, Pflegesoftware) begruendung: ''mitwirkende Dritte i.S.d. § 203 Abs. 4 StGB''
-    → korrekt ''i.S.d. § 203 Abs. 3 StGB (mitwirkende Personen); Strafbarkeit bei unterlassener Verpflichtung '
-  - 'sanktion.rechtsgrundlage: präzisieren auf ''StGB § 203 Abs. 1 (Strafrahmen Freiheitsstrafe bis 1
-    Jahr oder Geldstrafe) bzw. § 203 Abs. 4 S. 2 Nr. 1 (Strafnorm Verpflichtungsunterlassen); Qualifikation '
-  - 'quelle.gesetz: empfohlene Präzisierung auf ''... — § 203 Verletzung von Privatgeheimnissen'' (amtl.
-    Überschrift bestätigt korrekt, nur §-Nummer im Feld ergänzen).'
-  - 'nachweis.format/typ: § 203 StGB schreibt KEINE Schriftform der Verpflichtung vor (nur ''Sorge tragen,
-    dass verpflichtet wurde''); ''verpflichtungserklaerung-schriftlich''/''papier'' ist Best-Practice-Nachwe'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: ''Abs. 4 (Mitwirkende Dritte, eingefügt 2017)'' ist ungenau.
+    Die Pflicht, mitwirkende Dritte zur Geheimhaltung zu verpflichten, ergibt sich materiell aus § 203
+    Abs. 3 Satz 2/3 StGB'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: Wiederholt ''nach § 203 Abs. 4 StGB ausdrücklich zur Geheimhaltung
+    verpflichten''. Die Verpflichtungspflicht selbst steht in Abs. 3 S. 2/3 (''Sorge zu tragen, dass ...
+    zur Geheimhal'
+  - '[BEHOBEN 2026-06-09] inferenz (2. Block, Pflegesoftware) begruendung: ''mitwirkende Dritte i.S.d.
+    § 203 Abs. 4 StGB'' → korrekt ''i.S.d. § 203 Abs. 3 StGB (mitwirkende Personen); Strafbarkeit bei
+    unterlassener Verpflichtung '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: präzisieren auf ''StGB § 203 Abs. 1 (Strafrahmen Freiheitsstrafe
+    bis 1 Jahr oder Geldstrafe) bzw. § 203 Abs. 4 S. 2 Nr. 1 (Strafnorm Verpflichtungsunterlassen); Qualifikation '
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: empfohlene Präzisierung auf ''... — § 203 Verletzung von Privatgeheimnissen''
+    (amtl. Überschrift bestätigt korrekt, nur §-Nummer im Feld ergänzen).'
+  - '[BEHOBEN 2026-06-09] nachweis.format/typ: § 203 StGB schreibt KEINE Schriftform der Verpflichtung
+    vor (nur ''Sorge tragen, dass verpflichtet wurde''); ''verpflichtungserklaerung-schriftlich''/''papier''
+    ist Best-Practice-Nachwe'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

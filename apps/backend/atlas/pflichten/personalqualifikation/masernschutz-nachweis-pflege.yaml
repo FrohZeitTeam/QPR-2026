@@ -9,10 +9,12 @@ tags:
 - infektionsschutz
 quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
-  paragraph: § 20 Abs. 8
+  paragraph: § 20 Abs. 8 und 9
   link: https://www.gesetze-im-internet.de/ifsg/__20.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 20 Absatz 8 (Masernschutz, eingeführt durch Masernschutzgesetz 2020)
+  fundstelle_in_quelle: '§ 20 Abs. 8 IfSG (erfasster Personenkreis: nach dem 31.12.1970 Geborene in/für
+    die genannten Einrichtungen); § 20 Abs. 9 Satz 1 Nr. 1-3 (Nachweisarten); § 20 Abs. 9 Satz 6 (Beschäftigungs-/Tätigkeitsverbot
+    für neu tätig werdende Personen ohne Nachweis) und Satz 7; eingeführt durch Masernschutzgesetz 2020'
   fassung: geltende Fassung (Masernschutzgesetz 2020; Übergangsfristen für Bestandspersonal abgelaufen
     31.07.2022)
 geltungsbereich:
@@ -33,8 +35,9 @@ pflicht:
     Impfschutz (in der Regel zwei Masern-Impfungen), Nachweis über Immunität nach durchgemachter Erkrankung
     oder ein ärztliches Attest über eine medizinische Kontraindikation gegen die Impfung. Ohne Nachweis
     darf die Einrichtungsleitung die Person nicht beschäftigen oder mit Tätigkeiten in der Einrichtung
-    betrauen. Gilt auch für Auszubildende, Praktikanten und langfristig eingesetzte Dienstleister, soweit
-    sie Kontakt zu Pflegebedürftigen haben.
+    betrauen. Das Verbot wirkt unmittelbar kraft Gesetzes (§ 20 Abs. 9 Satz 6 und 7 IfSG), eine behördliche
+    Anordnung ist nicht erforderlich. Gilt auch für Auszubildende, Praktikanten und langfristig eingesetzte
+    Dienstleister, soweit sie Kontakt zu Pflegebedürftigen haben.
   verantwortlich:
   - inhaber
   - pdl
@@ -48,15 +51,15 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 2500
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: IfSG § 73 (Bußgeldvorschriften) — exakter Absatz/Nummer für § 20 Abs. 8 vor Atlas-Reife
-    verifizieren
+  rechtsgrundlage: § 73 Abs. 1a Nr. 7c IfSG (wer entgegen § 20 Abs. 9 Satz 6 oder 7 eine Person betreut
+    oder beschäftigt bzw. tätig wird) i.V.m. § 73 Abs. 2 IfSG (Geldbuße bis zu 2.500 EUR)
   weitere_folgen:
   - haftpflicht
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (QM-Research-Agent, Memory-only-Recherche)
@@ -67,21 +70,31 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 20 Abs. 8'' ist
-  zu eng/ungenau. § 20 Abs. 8 definiert nur den PERSONENKREIS (nach 31.12.1970 Geborene in/für die genannten
-  Einrich FIX: quelle.fundstelle_in_quelle: ergänzen — Nachweisarten = § 20 Abs. 9 Satz 1 Nr. 1-3; Beschäftigungs-/Tätigkeitsverbot
-  ohne Nachweis = § 20 Abs. 9 Satz  FIX: sanktion.rechtsgrundlage: Hedge entfernen — verifiziert. Korrekte
-  Norm: § 73 Abs. 1a Nr. 7c IfSG (Person entgegen § 20 Abs. 9 Satz 6 oder 7 betreut/be OFFEN: Aufbewahrungsfrist
-  (aufbewahrung_jahre: null) bleibt offen — IfSG regelt keine explizite Aufbewahrungsfrist des Masern-N
-  OFFEN: Geltungsbereich betreutes-wohnen / Pflege-WG § 38a SGB XI: Anwendbarkeit hängt von Einstufung
-  als Einrichtung i.S.d. § 2 || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
-  verifizieren vor Atlas-Reife review. Insbesondere: (1) exakte Bußgeld-Rechtsgrundlage in § 73 IfSG samt
-  Höhe für Beschäftigung ohne Nachweis (Memory: 2500 EUR — Rahmen § 73 Abs. 1a/Abs. 2 prüfen). (2) Aufbewahrungsfrist
-  des Nachweises ist gesetzlich nicht explizit geregelt — analog Personalakten-Frist setzen nach interner
-  Klärung. (3) Meldepflicht der Einrichtungsleitung ans Gesundheitsamt bei fehlendem Nachweis (§ 20 Abs.
-  9 IfSG) ist eigenständige Pflicht — separate YAML masernschutz-meldepflicht-leitung anlegen. (4) Übergangsfristen
-  für Bestandspersonal liefen am 31.07.2022 aus — aktuell sind alle Beschäftigten in Pflegeeinrichtungen
-  erfasst.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph auf § 20 Abs. 8 und
+    9 erweitert, fundstelle_in_quelle um Abs. 9 Satz 1 Nr. 1-3 sowie Satz 6/7 ergänzt, Bußgeld-Rechtsgrundlage
+    als § 73 Abs. 1a Nr. 7c i.V.m. Abs. 2 IfSG verifiziert (Hedge entfernt), Verbot kraft Gesetzes in
+    beschreibung präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); Befunde am 2026-06-09 feldgenau eingearbeitet.
+  Struktur § 20 IfSG: Abs. 8 definiert nur den Personenkreis (nach dem 31.12.1970 Geborene in/für die
+  genannten Einrichtungen); die Nachweis-Vorlagepflicht samt Nachweisarten steht in Abs. 9 Satz 1 Nr.
+  1-3, das unmittelbar kraft Gesetzes wirkende Beschäftigungs-/Tätigkeitsverbot ohne Nachweis in Abs.
+  9 Satz 6 (neu tätig werdende Personen) und Satz 7. Bußgeld-Rechtsgrundlage VERIFIZIERT (Hedge entfernt):
+  § 73 Abs. 1a Nr. 7c IfSG i.V.m. § 73 Abs. 2 IfSG — § 73 Abs. 2 ordnet die Nrn. 7a-7d, 8, 9b, 11a, 17a,
+  21 ausdrücklich der reduzierten Spanne ''bis zu zweitausendfünfhundert Euro'' zu; geldbusse_bis_eur
+  2500 damit bestätigt. OFFEN: Aufbewahrungsfrist (aufbewahrung_jahre: null) — IfSG regelt keine explizite
+  Aufbewahrungsfrist des Masern-Nachweises; analog Personalakten-Frist nach interner Klärung setzen. OFFEN:
+  Geltungsbereich betreutes-wohnen / Pflege-WG § 38a SGB XI — Anwendbarkeit hängt von der Einstufung als
+  von § 20 Abs. 8 IfSG erfasste Einrichtung ab (siehe Inferenz-Regel klaerung-noetig). Meldepflicht der
+  Einrichtungsleitung ans Gesundheitsamt bei fehlendem Nachweis (§ 20 Abs. 9 IfSG) ist eigenständige Pflicht
+  — separate YAML masernschutz-meldepflicht-leitung anlegen. Übergangsfristen für Bestandspersonal liefen
+  am 31.07.2022 aus — aktuell sind alle Beschäftigten in Pflegeeinrichtungen erfasst.'
 inferenz:
 - wenn:
     branche:
@@ -94,7 +107,7 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: IfSG § 20 Abs. 8 verpflichtet alle Pflegeeinrichtungen mit Kontakt zu Pflegebedürftigen
+    begruendung: IfSG § 20 Abs. 8 i.V.m. Abs. 9 verpflichtet alle Pflegeeinrichtungen mit Kontakt zu Pflegebedürftigen
       zum Masern-Immunitätsnachweis für nach 1970 geborene Beschäftigte vor Tätigkeitsaufnahme. Branche
       pflege-ambulant/stationaer/tagespflege/kurzzeitpflege/intensivpflege-ambulant/hospiz fällt vollständig
       unter den Anwendungsbereich.
@@ -111,9 +124,9 @@ inferenz:
   dann:
     status_vorschlag: klaerung-noetig
     begruendung: Für betreutes-wohnen und Pflege-WG nach §38a SGB XI ist die Anwendbarkeit von IfSG §
-      20 Abs. 8 nicht eindeutig — hängt davon ab, ob die Einrichtung als 'Gemeinschaftseinrichtung' im
-      Sinne des § 33 IfSG bzw. als Pflegeeinrichtung eingestuft wird und ob direkter pflegerischer Kontakt
-      zu Pflegebedürftigen besteht. Klärung mit Gesundheitsamt / juristisch nötig.
+      20 Abs. 8 und 9 nicht eindeutig — hängt davon ab, ob die Einrichtung als 'Gemeinschaftseinrichtung'
+      im Sinne des § 33 IfSG bzw. als Pflegeeinrichtung eingestuft wird und ob direkter pflegerischer
+      Kontakt zu Pflegebedürftigen besteht. Klärung mit Gesundheitsamt / juristisch nötig.
     next_steps:
     - Beim zuständigen Gesundheitsamt Einstufung der Einrichtung erfragen
     - Vertragsverhältnisse Pflege-Erbringung dokumentieren
@@ -122,24 +135,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 20 Abs. 8'' ist zu eng/ungenau. § 20 Abs. 8 definiert nur den PERSONENKREIS
-    (nach 31.12.1970 Geborene in/für die genannten Einrichtungen). Die eigentliche Nachweis-Vorlagepflicht, '
-  - 'quelle.fundstelle_in_quelle: ergänzen — Nachweisarten = § 20 Abs. 9 Satz 1 Nr. 1-3; Beschäftigungs-/Tätigkeitsverbot
-    ohne Nachweis = § 20 Abs. 9 Satz 6 (neu tätig werdende Personen) und Satz 7.'
-  - 'sanktion.rechtsgrundlage: Hedge entfernen — verifiziert. Korrekte Norm: § 73 Abs. 1a Nr. 7c IfSG
-    (Person entgegen § 20 Abs. 9 Satz 6 oder 7 betreut/beschäftigt oder tätig wird) i.V.m. § 73 Abs. 2
-    IfSG'
-  - 'sanktion.geldbusse_bis_eur = 2500 ist KORREKT (bestätigt): § 73 Abs. 2 ordnet die Nrn. 7a-7d, 8,
-    9b, 11a, 17a, 21 ausdrücklich der reduzierten Spanne ''bis zu zweitausendfünfhundert Euro'' zu; alle
-    übri'
-  - 'pflicht.beschreibung: ''Einrichtungsleitung darf die Person nicht beschäftigen'' — Verbot wirkt unmittelbar
-    kraft Gesetzes (§ 20 Abs. 9 Satz 6/7), keine behördliche Anordnung nötig. Optional präzisieren'
-  - 'recherche_notiz Punkt (1): erledigt — Bußgeld-Rechtsgrundlage ist § 73 Abs. 1a Nr. 7c i.V.m. Abs.
-    2 (2.500 EUR), nicht ''Abs. 1a/Abs. 2'' unspezifisch.'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 20 Abs. 8'' ist zu eng/ungenau. § 20 Abs. 8 definiert
+    nur den PERSONENKREIS (nach 31.12.1970 Geborene in/für die genannten Einrichtungen). Die eigentliche
+    Nachweis-Vorlagepflicht, '
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ergänzen — Nachweisarten = § 20 Abs. 9 Satz 1 Nr.
+    1-3; Beschäftigungs-/Tätigkeitsverbot ohne Nachweis = § 20 Abs. 9 Satz 6 (neu tätig werdende Personen)
+    und Satz 7.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Hedge entfernen — verifiziert. Korrekte Norm: § 73
+    Abs. 1a Nr. 7c IfSG (Person entgegen § 20 Abs. 9 Satz 6 oder 7 betreut/beschäftigt oder tätig wird)
+    i.V.m. § 73 Abs. 2 IfSG'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] sanktion.geldbusse_bis_eur = 2500 ist KORREKT (bestätigt):
+    § 73 Abs. 2 ordnet die Nrn. 7a-7d, 8, 9b, 11a, 17a, 21 ausdrücklich der reduzierten Spanne ''bis zu
+    zweitausendfünfhundert Euro'' zu; alle übri'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: ''Einrichtungsleitung darf die Person nicht beschäftigen''
+    — Verbot wirkt unmittelbar kraft Gesetzes (§ 20 Abs. 9 Satz 6/7), keine behördliche Anordnung nötig.
+    Optional präzisieren'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Punkt (1): erledigt — Bußgeld-Rechtsgrundlage ist § 73 Abs.
+    1a Nr. 7c i.V.m. Abs. 2 (2.500 EUR), nicht ''Abs. 1a/Abs. 2'' unspezifisch.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

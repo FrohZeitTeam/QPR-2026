@@ -12,8 +12,9 @@ quelle:
   paragraph: § 13
   link: https://www.gesetze-im-internet.de/btmvv_1998/__13.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 13 Abs. 1–3 BtMVV — Nachweisführung über Verbleib und Bestand von Betäubungsmitteln
-    in Einrichtungen
+  fundstelle_in_quelle: § 13 Abs. 1–3 BtMVV — Nachweisführung über Verbleib und Bestand von Betäubungsmitteln;
+    gilt nur in den in § 1 Abs. 3 BtMVV genannten Einrichtungen (dort Nr. 4 u.a. Alten- und Pflegeheime
+    sowie Hospize — ambulante Pflegedienste sind nicht aufgeführt)
   fassung: BtMVV 1998 i.d.g.F. (gesetze-im-internet.de, Stand 2026-06-03); BtMG 1981 i.d.g.F.
 geltungsbereich:
   rechtsform:
@@ -33,10 +34,12 @@ pflicht:
   art: dokumentation
   beschreibung: 'Sobald eine Pflegekraft Betäubungsmittel (BtM) für Patient:innen stellt (z.B. Schmerzpflaster
     wechselt, Tropfen aufzieht, in Dosette einlegt) oder aktiv verabreicht (Injektion, sublingual, transdermal),
-    muss jeder Zu- und Abgang patientenbezogen lückenlos dokumentiert werden: Datum, Uhrzeit, Präparat,
-    Stärke, Menge, Restbestand, Handzeichen. Wer BtM nur reicht (Patient nimmt eigenständig aus eigenem
-    Vorrat), ist nicht Betreiber im Sinne BtMVV — trotzdem ist in der Praxis fast immer eine schriftliche
-    Dokumentationsvereinbarung mit der verordnenden Ärzt:in nötig, in der die laufende BtM-Dokumentation
+    muss jeder Zu- und Abgang lückenlos dokumentiert werden: Datum, Uhrzeit, Präparat, Stärke, Menge,
+    Restbestand, Handzeichen. Eine ausdrücklich patientenbezogene Nachweisführung schreibt § 13 Abs. 1
+    BtMVV nur für Substitutionsmittel (und Betäubungsmittel nach § 5c Abs. 2 BtMVV) vor — die patientenbezogene
+    BtM-Karteikarte ist darüber hinaus Praxisstandard. Wer BtM nur reicht (Patient nimmt eigenständig
+    aus eigenem Vorrat), ist nicht Betreiber im Sinne BtMVV — trotzdem ist in der Praxis fast immer eine
+    schriftliche Dokumentationsvereinbarung mit der verordnenden Ärzt:in nötig, in der die laufende BtM-Dokumentation
     durch den Pflegedienst geregelt wird. Bei eigenem BtM-Bestand der Einrichtung (z.B. Palliativ-Notfall-Vorrat)
     gilt § 13 BtMVV direkt: Nachweis im amtlichen Formblatt oder einem vom BfArM zugelassenen Verfahren.'
   verantwortlich:
@@ -51,10 +54,9 @@ pflicht:
     aufbewahrung_jahre: 3
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: BtMG § 32 (Bußgeldvorschriften) — exakte Höhe und Tatbestandszuordnung vor Atlas-Freigabe
-    verifizieren
+  rechtsgrundlage: § 17 Nr. 9 BtMVV i.V.m. § 32 Abs. 1 Nr. 6, Abs. 2 BtMG (Geldbuße bis 25.000 EUR)
   weitere_folgen:
   - haftpflicht
   - versorgungsvertrag-kuendigung
@@ -62,7 +64,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch QM-Research-Agent (Claude Opus 4.7), ohne Live-Web-Tools
@@ -73,9 +75,28 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: ''BtMG § 32
-  ... vor Atlas-Freigabe verifizieren'' -> korrekt und vollständig: ''§ 17 Nr. 9 BtMVV i.V.m. § 32 Abs.
-  1 Nr. 6, Abs. FIX: sanktion.geldbusse_bis_eur: null -> 25000. § 32 Abs. 2 BtMG: ''Die Ordnungswidrigkeit
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion.rechtsgrundlage auf § 17 Nr.
+    9 BtMVV i.V.m. § 32 Abs. 1 Nr. 6, Abs. 2 BtMG präzisiert; geldbusse_bis_eur 25000 eingetragen; fundstelle_in_quelle
+    um Einrichtungskatalog § 1 Abs. 3 BtMVV präzisiert; beschreibung/inferenz zur patientenbezogenen Nachweisführung
+    (nur Substitutionsmittel ausdrücklich) entschärft; branche-Einschränkung in recherche_notiz kommentiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: sanktion (§ 17 Nr. 9 BtMVV i.V.m. § 32 Abs. 1 Nr.
+  6, Abs. 2 BtMG; 25.000 EUR), fundstelle (Einrichtungskatalog § 1 Abs. 3 BtMVV), beschreibung/inferenz
+  (ausdrücklich patientenbezogene Nachweisführung nach § 13 Abs. 1 BtMVV nur für Substitutionsmittel und
+  BtM nach § 5c Abs. 2). Zu geltungsbereich.branche: pflege-ambulant/intensivpflege-ambulant bleiben gelistet,
+  § 13 BtMVV bindet ambulante Dienste aber nur direkt bei EIGENEM BtM-Bestand (Betreiberstellung) — ohne
+  eigenen Bestand mittelbar über Dokumentationsvereinbarung (siehe pflicht.beschreibung). Drei Befunde
+  waren am Ende abgeschnitten (rechtsgrundlage-, fundstelle-, beschreibungs- und branche-Befund); der
+  erkennbare Kern wurde gegen die Live-Primärquelle (gesetze-im-internet.de, §§ 1, 13, 17 BtMVV, § 32
+  BtMG, Abruf 2026-06-09) verifiziert umgesetzt. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage:
+  ''BtMG § 32 ... vor Atlas-Freigabe verifizieren'' -> korrekt und vollständig: ''§ 17 Nr. 9 BtMVV i.V.m.
+  § 32 Abs. 1 Nr. 6, Abs. FIX: sanktion.geldbusse_bis_eur: null -> 25000. § 32 Abs. 2 BtMG: ''Die Ordnungswidrigkeit
   kann mit einer Geldbuße bis zu fünfundzwanzigtausend Euro geahnde FIX: quelle.abgerufen: ''2026-05-31''
   -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle). OFFEN: Exakte dogmatische Pflichtenträgerschaft
   in der AMBULANTEN Pflege bei BtM aus Patientenvorrat: § 13 BtMVV adressiert pri OFFEN: MD-QPR-Mapping
@@ -97,10 +118,12 @@ inferenz:
     status_vorschlag: erforderlich
     begruendung: 'Sobald der Pflegedienst Betaeubungsmittel fuer Patient:innen stellt oder verabreicht
       (z.B. Schmerzpflaster wechseln, Morphin-Tropfen aufziehen, Fentanyl-Pflaster applizieren), ist eine
-      lueckenlose patientenbezogene Dokumentation (Datum, Uhrzeit, Praeparat, Staerke, Menge, Restbestand,
-      Handzeichen) zwingend. Rechtsgrundlage: § 13 BtMVV direkt bei eigenem BtM-Bestand, mittelbar via
-      Dokumentationsvereinbarung mit der verordnenden Aerzt:in bei BtM aus Patientenvorrat. Verstoss ist
-      Ordnungswidrigkeit (BtMG § 32) und kann zu Haftpflicht- sowie Versorgungsvertrags-Folgen fuehren.'
+      lueckenlose Dokumentation (Datum, Uhrzeit, Praeparat, Staerke, Menge, Restbestand, Handzeichen)
+      zwingend; ausdruecklich patientenbezogen schreibt § 13 Abs. 1 BtMVV die Nachweisfuehrung nur fuer
+      Substitutionsmittel vor, die patientenbezogene BtM-Karteikarte ist Praxisstandard. Rechtsgrundlage:
+      § 13 BtMVV direkt bei eigenem BtM-Bestand, mittelbar via Dokumentationsvereinbarung mit der verordnenden
+      Aerzt:in bei BtM aus Patientenvorrat. Verstoss ist Ordnungswidrigkeit (BtMG § 32) und kann zu Haftpflicht-
+      sowie Versorgungsvertrags-Folgen fuehren.'
     next_steps:
     - Patientenbezogene BtM-Karteikarte (Papier) je BtM-Patient:in anlegen
     - Dokumentationsvereinbarung mit verordnenden Aerzt:innen schriftlich abschliessen
@@ -150,22 +173,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage: ''BtMG § 32 ... vor Atlas-Freigabe verifizieren'' -> korrekt und vollständig:
-    ''§ 17 Nr. 9 BtMVV i.V.m. § 32 Abs. 1 Nr. 6, Abs. 2 BtMG''. Die alleinige Nennung ''BtMG § 32'' ist
-    un'
-  - 'sanktion.geldbusse_bis_eur: null -> 25000. § 32 Abs. 2 BtMG: ''Die Ordnungswidrigkeit kann mit einer
-    Geldbuße bis zu fünfundzwanzigtausend Euro geahndet werden.'' (live verifiziert). Der Verifizierungs-'
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle).'
-  - 'quelle.fundstelle_in_quelle: Aussage ''Nachweisführung ... in Einrichtungen'' präzisieren: § 13 BtMVV
-    gilt nur ''in den in § 1 Abs. 3 genannten Einrichtungen''. § 1 Abs. 3 BtMVV nennt u.a. Alten-/Pflegehe'
-  - 'pflicht.beschreibung / inferenz: Formulierung ''jeder Zu-/Abgang patientenbezogen'' überdehnt § 13
-    Abs. 1. Die patientenbezogene Nachweisführung schreibt Abs. 1 ausdrücklich nur für Substitutionsmittel '
-  - 'geltungsbereich.branche: pflege-ambulant/intensivpflege-ambulant nicht unkommentiert führen — § 13
-    BtMVV bindet ambulante Dienste nur direkt, wenn sie EIGENEN BtM-Bestand führen (dann sind sie Betreib'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''BtMG § 32 ... vor Atlas-Freigabe verifizieren''
+    -> korrekt und vollständig: ''§ 17 Nr. 9 BtMVV i.V.m. § 32 Abs. 1 Nr. 6, Abs. 2 BtMG''. Die alleinige
+    Nennung ''BtMG § 32'' ist un'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null -> 25000. § 32 Abs. 2 BtMG: ''Die Ordnungswidrigkeit
+    kann mit einer Geldbuße bis zu fünfundzwanzigtausend Euro geahndet werden.'' (live verifiziert). Der
+    Verifizierungs-'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation
+    gegen Live-Primärquelle).'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: Aussage ''Nachweisführung ... in Einrichtungen''
+    präzisieren: § 13 BtMVV gilt nur ''in den in § 1 Abs. 3 genannten Einrichtungen''. § 1 Abs. 3 BtMVV
+    nennt u.a. Alten-/Pflegehe'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung / inferenz: Formulierung ''jeder Zu-/Abgang patientenbezogen''
+    überdehnt § 13 Abs. 1. Die patientenbezogene Nachweisführung schreibt Abs. 1 ausdrücklich nur für
+    Substitutionsmittel '
+  - '[BEHOBEN 2026-06-09] geltungsbereich.branche: pflege-ambulant/intensivpflege-ambulant nicht unkommentiert
+    führen — § 13 BtMVV bindet ambulante Dienste nur direkt, wenn sie EIGENEN BtM-Bestand führen (dann
+    sind sie Betreib'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

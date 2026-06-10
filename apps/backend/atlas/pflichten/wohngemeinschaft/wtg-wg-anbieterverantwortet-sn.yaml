@@ -50,7 +50,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -68,6 +68,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Sachsen
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre ambulante Pflegedienst (SGB-XI-Pflege
   in der eigenen Häuslichkeit ohne anbietergebundene Wohnform) ist NICHT erfasst. Anwendungsbereich (§
   1) zielt ausschließlich auf Bewohnerinnen/Bewohner "in Einrichtungen und in ambulant betreuten Wohngemeinschaften".
@@ -75,3 +79,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre am
   nennt ''Fassung vom 13.04.2024''; Sekundaerquellen (KMR, soleo, altenheim.net) | OFFEN: Konkrete personelle
   und bauliche Detailanforderungen (z.B. Fachkraftvorgaben fuer Intensivpflege-WGs, staendige Anwesenheit
   einer Pflegefachkraft) erg'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

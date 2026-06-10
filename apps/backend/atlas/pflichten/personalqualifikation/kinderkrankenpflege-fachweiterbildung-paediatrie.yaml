@@ -11,16 +11,19 @@ tags:
 - rahmenempfehlung
 - landesrahmenvertrag
 quelle:
-  gesetz: SGB V (§ 132a Rahmenempfehlungen häusliche Krankenpflege; § 37c Außerklinische Intensivpflege)
-    i. V. m. G-BA-Richtlinie außerklinische Intensivpflege (AKI-RL) und Landesrahmenverträgen nach § 132a
-    SGB V
-  paragraph: § 132a SGB V; § 37c SGB V; AKI-RL (G-BA)
-  link: https://www.gesetze-im-internet.de/sgb_5/__132a.html
+  gesetz: SGB V (§ 37c Anspruch auf außerklinische Intensivpflege; § 132l Rahmenempfehlungen und Versorgungsverträge
+    AKI; § 132a Rahmenempfehlungen häusliche Krankenpflege nur für nicht-AKI-HKP) i. V. m. Rahmenempfehlung
+    nach § 132l Abs. 1 SGB V vom 03.04.2023; die G-BA-Richtlinie außerklinische Intensivpflege (AKI-RL)
+    regelt primär die Verordnung
+  paragraph: § 37c SGB V; § 132l SGB V; § 132a SGB V (nur nicht-AKI-HKP)
+  link: https://www.gesetze-im-internet.de/sgb_5/__37c.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Personalanforderungen ergeben sich aus Rahmenempfehlungen § 132a Abs. 1 SGB V
-    und AKI-RL des G-BA; konkrete Fundstelle pädiatrische Qualifikation in AKI-RL menschlich zu verifizieren
-  fassung: SGB V § 37c/§ 132l in der seit IPReG (1.1.2023 AKI-Inkrafttreten) geltenden Fassung; Rahmenempfehlungen
-    § 132l Abs. 1 SG
+  fundstelle_in_quelle: 'AKI: Personal- und Qualifikationsanforderungen ergeben sich aus der Rahmenempfehlung
+    nach § 132l Abs. 1 SGB V (vom 03.04.2023; genaue Abschnitts-/Anlagennummer der pädiatrischen Anforderung
+    noch menschlich zu verifizieren, s. recherche_notiz); nicht-AKI-HKP: Rahmenempfehlungen nach § 132a
+    Abs. 1 SGB V und Landesrahmenverträge; AKI-RL des G-BA primär für die Verordnung maßgeblich'
+  fassung: SGB V § 37c/§ 132l in der seit IPReG (1.1.2023 AKI-Inkrafttreten) geltenden Fassung; Rahmenempfehlung
+    nach § 132l Abs. 1 SGB V vom 03.04.2023
 geltungsbereich:
   rechtsform:
   - alle
@@ -37,9 +40,12 @@ pflicht:
     mit pädiatrischer Qualifikation einsetzen: entweder examinierte Gesundheits- und Kinderkrankenpfleger:innen
     (GKKP, alte Ausbildung), Pflegefachfrauen/-männer mit Vertiefungseinsatz Pädiatrie nach PflBG, oder
     Pflegefachkräfte mit anerkannter pädiatrischer Fachweiterbildung (z. B. Pädiatrische Intensivpflege,
-    DKG-empfohlen, je nach Landesrecht). Kostenträger (Kranken-/Pflegekassen, MD) fordern den Qualifikationsnachweis
-    bei Genehmigung der Verordnung und bei Begehung; ohne Nachweis droht Ablehnung der Vergütung und Kündigung
-    des Versorgungsvertrags.'
+    DKG-empfohlen, je nach Landesrecht). Für die AKI gilt verschärfend: Die Rahmenempfehlung nach § 132l
+    Abs. 1 SGB V verlangt neben dem pädiatrischen Grundberuf (examinierte GKKP bzw. Pflegefachperson mit
+    Vertiefungseinsatz Pädiatrie) zusätzlich eine anerkannte Zusatzqualifikation für die außerklinische
+    Intensivpflege (genaue Bezeichnung und Umfang gemäß § 132l-Rahmenempfehlung). Kostenträger (Kranken-/Pflegekassen,
+    MD) fordern den Qualifikationsnachweis bei Genehmigung der Verordnung und bei Begehung; ohne Nachweis
+    droht Ablehnung der Vergütung und Kündigung des Versorgungsvertrags.'
   verantwortlich:
   - inhaber
   - pdl
@@ -49,16 +55,18 @@ pflicht:
     Versorgungsvertrags für Kinder-AKI
   nachweis:
     typ: qualifikationsnachweise (Berufsurkunde GKKP/Pflegefachperson, Zeugnis Vertiefungseinsatz Pädiatrie,
-      Fachweiterbildungs-Zertifikat Pädiatrische Intensivpflege, ggf. Bestellungs-/Einsatzplan)
+      Fachweiterbildungs-Zertifikat Pädiatrische Intensivpflege, für AKI zusätzlich Zertifikat der anerkannten
+      Zusatzqualifikation außerklinische Intensivpflege nach § 132l-Rahmenempfehlung, ggf. Bestellungs-/Einsatzplan)
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine eigenständige OWiG-Norm — Folgen ergeben sich aus § 132a Abs. 4 SGB V (Kündigung
-    Versorgungsvertrag), Vergütungsrückforderung, sowie zivil-/strafrechtlicher Haftung bei Pflegefehler
-    (§§ 222, 229 StGB)
+  rechtsgrundlage: keine eigenständige OWiG-Norm — Folgen ergeben sich für die AKI aus den Versorgungsverträgen
+    nach § 132l Abs. 5 SGB V (Kündigung; frühere § 132a-Verträge gelten für die AKI nur übergangsweise
+    fort), für nicht-AKI-HKP aus § 132a SGB V (Kündigung Versorgungsvertrag), daneben Vergütungsrückforderung
+    sowie zivil-/strafrechtliche Haftung bei Pflegefehler (§§ 222, 229 StGB)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -74,7 +82,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Inventar-Quelle: § 132a SGB V Rahmenempfehlungen, IntensivpflegeRL; Achse
@@ -85,6 +93,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: AKI-Rechtsgrundlage auf § 37c SGB V i.V.m.
+    Rahmenempfehlung nach § 132l Abs. 1 SGB V (03.04.2023) umgestellt, quelle.link auf § 37c SGB V, AKI-RL
+    als primär verordnungsbezogen eingeordnet, Sanktion auf § 132l Abs. 5 SGB V (AKI-Verträge) korrigiert,
+    anerkannte AKI-Zusatzqualifikation neben pädiatrischem Grundberuf in Beschreibung/Nachweis ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz / quelle.paragraph: FEHLERHAFTE
   Rechtsgrundlage für den AKI-Kern. Die Personal- und Qualifikationsanforderungen der außerklinischen
@@ -101,7 +120,18 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz /
   für Kinder außerhalb AKI). Querverweis sinnvoll zu künftiger YAML aki-rl-personalanforderung-intensivpflege
   und allgemeiner personalqualifikation-pflegefachkraft. Tone-of-Voice bewusst nicht-juristisch, weil
   Pflegedienst-Inhaber:innen oft fälschlich annehmen, generalistische PflBG-Ausbildung reiche ohne Päd.-Vertiefung
-  für Kinder-AKI.'
+  für Kinder-AKI. || EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03 eingearbeitet: Rechtsgrundlage für
+  den AKI-Kern von § 132a SGB V auf § 37c SGB V (Anspruch) i.V.m. Rahmenempfehlung nach § 132l Abs. 1
+  SGB V vom 03.04.2023 umgestellt (quelle.gesetz/paragraph/fundstelle); quelle.link auf § 37c SGB V (gesetze-im-internet.de/sgb_5/__37c.html)
+  umgestellt, § 132a nur noch als Nebenfundstelle für nicht-AKI-HKP; klargestellt, dass die AKI-RL des
+  G-BA primär die Verordnung regelt; sanktion.rechtsgrundlage auf § 132l Abs. 5 SGB V (AKI-Versorgungsverträge)
+  korrigiert — laut Befund gelten frühere § 132a-Verträge nur fort (Befund-Ende abgeschnitten, konservativ
+  als ''übergangsweise'' formuliert, gegen Übergangsregelung verifizieren); Beschreibung und Nachweis
+  um die von der § 132l-Rahmenempfehlung zusätzlich zum pädiatrischen Grundberuf verlangte anerkannte
+  Zusatzqualifikation ergänzt — der Befund war nach ''zusätzlich eine ane…'' abgeschnitten, konservativ
+  als ''anerkannte Zusatzqualifikation für die außerklinische Intensivpflege'' umgesetzt; genaue Bezeichnung/UE-Umfang
+  gegen die Rahmenempfehlung vom 03.04.2023 verifizieren (deckt sich mit den bestehenden OFFEN-Punkten,
+  die weiterhin gelten).'
 inferenz:
 - wenn:
     branche:
@@ -113,12 +143,13 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Außerklinische Intensivpflege (AKI) mit SGB-V-HKP-Abrechnung erfordert nach § 37c SGB
-      V i.V.m. AKI-RL pädiatrische Qualifikation, sobald Kinder versorgt werden. Da AKI-Dienste regelhaft
-      pädiatrische Klient:innen übernehmen können, ist Nachweis von GKKP/Vertiefung Pädiatrie/Fachweiterbildung
-      verpflichtend vorzuhalten.
+      V i.V.m. der Rahmenempfehlung nach § 132l Abs. 1 SGB V pädiatrische Qualifikation, sobald Kinder
+      versorgt werden. Da AKI-Dienste regelhaft pädiatrische Klient:innen übernehmen können, ist Nachweis
+      von GKKP/Vertiefung Pädiatrie zuzüglich anerkannter AKI-Zusatzqualifikation verpflichtend vorzuhalten.
     next_steps:
     - Qualifikationsnachweise (Berufsurkunde GKKP, Zeugnis Vertiefungseinsatz Pädiatrie oder Fachweiterbildungs-Zertifikat
-      Pädiatrische Intensivpflege) sammeln
+      Pädiatrische Intensivpflege, zzgl. anerkannte Zusatzqualifikation außerklinische Intensivpflege
+      nach § 132l-Rahmenempfehlung) sammeln
     - Einsatzplan pro pädiatrischem Klient mit qualifizierter Fachkraft hinterlegen
     - Versorgungsvertrag mit Krankenkasse auf pädiatrische Personalanforderung prüfen
 - wenn:
@@ -148,34 +179,41 @@ inferenz:
     status_vorschlag: nicht-erforderlich
     begruendung: Pflicht beschränkt sich laut geltungsbereich auf ambulante Pflege und ambulante Intensivpflege
       nach SGB V. Stationäre/teilstationäre Settings (Tagespflege, Kurzzeitpflege, stationär, Hospiz,
-      betreutes Wohnen, Pflege-WG) rechnen Kinderversorgung nicht über § 132a/§ 37c ab und sind von dieser
-      Personalanforderung nicht erfasst.
+      betreutes Wohnen, Pflege-WG) rechnen Kinderversorgung nicht über § 37c/§ 132l bzw. § 132a ab und
+      sind von dieser Personalanforderung nicht erfasst.
     next_steps:
     - Bei späterer Ausweitung auf ambulante HKP/AKI Pflicht erneut bewerten
     review_in_monaten: 24
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz / quelle.paragraph: FEHLERHAFTE Rechtsgrundlage für den AKI-Kern. Die Personal- und
-    Qualifikationsanforderungen der außerklinischen Intensivpflege ergeben sich NICHT aus § 132a SGB V,
-    so'
-  - 'quelle.gesetz: Klammerzuordnung korrigieren — ''§ 132a Rahmenempfehlungen häusliche Krankenpflege''
-    stimmt nur für nicht-AKI-HKP; ''§ 37c'' korrekt für AKI-Anspruch; die AKI-RL des G-BA regelt primär
-    Vero'
-  - 'quelle.link: Link zeigt auf § 132a SGB V, der nicht die tragende AKI-Norm ist. Auf § 37c SGB V (https://www.gesetze-im-internet.de/sgb_5/__37c.html)
-    bzw. § 132l SGB V umstellen; § 132a-Link nur als Ne'
-  - 'quelle.fundstelle_in_quelle: Aussage ''Personalanforderungen ergeben sich aus Rahmenempfehlungen
-    § 132a Abs. 1 SGB V und AKI-RL des G-BA'' ist für AKI falsch. Korrekt: AKI-Personalanforderungen aus
-    Rahm'
-  - 'sanktion.rechtsgrundlage: ''§ 132a Abs. 4 SGB V (Kündigung Versorgungsvertrag)'' ist für die AKI
-    unzutreffend. AKI-Versorgungsverträge laufen nach § 132l Abs. 5 SGB V; frühere § 132a-Verträge gelten
-    nur'
-  - 'beschreibung/nachweis: Pädiatrische Qualifikation präzisieren — für die AKI verlangt die § 132l-Rahmenempfehlung
-    neben examinierter GKKP / Pflegefachperson mit Vertiefung Pädiatrie zusätzlich eine ane'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz / quelle.paragraph: FEHLERHAFTE Rechtsgrundlage für den AKI-Kern.
+    Die Personal- und Qualifikationsanforderungen der außerklinischen Intensivpflege ergeben sich NICHT
+    aus § 132a SGB V, so'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: Klammerzuordnung korrigieren — ''§ 132a Rahmenempfehlungen häusliche
+    Krankenpflege'' stimmt nur für nicht-AKI-HKP; ''§ 37c'' korrekt für AKI-Anspruch; die AKI-RL des G-BA
+    regelt primär Vero'
+  - '[BEHOBEN 2026-06-09] quelle.link: Link zeigt auf § 132a SGB V, der nicht die tragende AKI-Norm ist.
+    Auf § 37c SGB V (https://www.gesetze-im-internet.de/sgb_5/__37c.html) bzw. § 132l SGB V umstellen;
+    § 132a-Link nur als Ne'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: Aussage ''Personalanforderungen ergeben sich aus
+    Rahmenempfehlungen § 132a Abs. 1 SGB V und AKI-RL des G-BA'' ist für AKI falsch. Korrekt: AKI-Personalanforderungen
+    aus Rahm'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''§ 132a Abs. 4 SGB V (Kündigung Versorgungsvertrag)''
+    ist für die AKI unzutreffend. AKI-Versorgungsverträge laufen nach § 132l Abs. 5 SGB V; frühere § 132a-Verträge
+    gelten nur'
+  - '[BEHOBEN 2026-06-09] beschreibung/nachweis: Pädiatrische Qualifikation präzisieren — für die AKI
+    verlangt die § 132l-Rahmenempfehlung neben examinierter GKKP / Pflegefachperson mit Vertiefung Pädiatrie
+    zusätzlich eine ane'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

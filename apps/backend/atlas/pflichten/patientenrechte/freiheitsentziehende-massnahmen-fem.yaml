@@ -80,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, §-Nummern post-Reform 2023 (§ 1906 → § 1831
@@ -91,6 +91,10 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (bestanden); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (bestanden). FIX: BESTAETIGT quelle.paragraph: § 1831 Abs.
   4 BGB ist die exakt einschlaegige Norm fuer unterbringungsaehnliche freiheitsentziehende Massnahmen
@@ -199,3 +203,8 @@ validierung:
     10 Jahre'' ist unpraezise. Korrekt: Abs. 3 = 1 bis 10 Jahre (Dauer > 1 Woche ODER schwere Gesundheitssch'
   - 'BESTAETIGT § 329 FamFG (recherche_notiz Punkt 6): Genehmigung der Unterbringung/unterbringungsaehnlichen
     Massnahme endet spaetestens nach 1 Jahr, bei offensichtlich langer Beduerftigkeit spaetestens n'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

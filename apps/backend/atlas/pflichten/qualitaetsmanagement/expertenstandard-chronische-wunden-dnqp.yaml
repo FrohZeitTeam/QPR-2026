@@ -88,7 +88,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), Recherche ohne Live-Web-Tools
@@ -106,6 +106,10 @@ historie:
     = MuG ''für die zugelassenen Pflegeeinrichtunge'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (weggefallen 01.07.2023
   durch PUEG) ersetzt durch ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI'' — live verifiziert: § 11
   Abs.1 = allgemein anerkannter Stand medizinisch-pflegerischer Erkenntnisse; § 113 Abs.1 Satz 11 = MuG
@@ -203,3 +207,8 @@ validierung:
     (n
   - aufbewahrung_jahre bleibt null (§ 630f BGB = 10 Jahre Pflegedokumentation nicht gesetzt) — offen,
     vom Record transparent gemeldet.
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

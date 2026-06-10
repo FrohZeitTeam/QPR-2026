@@ -63,7 +63,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Eintrag "AGG §13"
@@ -73,6 +73,10 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (bestanden); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (bestanden). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
   (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de am 2026-06-03) FIX: quelle.fassung ergänzen:
@@ -140,3 +144,8 @@ validierung:
     Auszubildende, arbeitnehmerähnliche Personen) — Pflicht greift ab erstem Beschäftigten korrekt.'
   - 'Bestätigt unverändert: § 15 AGG = ''Entschädigung und Schadensersatz''; § 22 AGG = ''Beweislast''
     — beide Überschriften und Inhalte verifiziert.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

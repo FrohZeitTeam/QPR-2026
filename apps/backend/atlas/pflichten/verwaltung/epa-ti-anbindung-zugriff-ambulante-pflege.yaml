@@ -35,7 +35,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: Lücken-Recherche-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
@@ -60,6 +60,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: 'neu erschlossen (Lücken-Schließung): ePA-Nutzung/Befüllung durch Pflege'
   bearbeiter: atlas-gaps-research-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 sanktion:
   ordnungswidrigkeit: false
   rechtsgrundlage: Keine eigenständige Bußgeldnorm; Durchsetzung erfolgt mittelbar (verspätete TI-Anbindung
@@ -71,3 +75,8 @@ recherche_notiz: 'OFFEN: Die genaue Verortung der verbindlichen 01.07.2025-Anbin
   Klaeren, ob mit der Pflegereform 2026 / GVSG eine kuenftige (aktive) ePA-Befuellungs- oder Eintragspflicht
   fuer Pflegeeintraege eingefuehrt wird — der | ePA-Nutzung loest datenschutzrechtliche Folgepflichten
   aus (Verarbeitungsverzeichnis, TOMs, Zugriffsberechtigungskonzept Pflegefachkraefte) — diese al'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

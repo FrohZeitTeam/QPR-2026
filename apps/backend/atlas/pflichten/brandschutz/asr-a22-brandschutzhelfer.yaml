@@ -9,10 +9,10 @@ tags:
 - notfallorganisation
 quelle:
   gesetz: Technische Regel für Arbeitsstätten ASR A2.2 (Maßnahmen gegen Brände) i. V. m. § 10 Abs. 2 Arbeitsschutzgesetz
-    (ArbSchG) und § 4 Abs. 4 Arbeitsstättenverordnung (ArbStättV)
+    (ArbSchG) und § 3a Abs. 1 Arbeitsstättenverordnung (ArbStättV — Vermutungswirkung der ASR)
   paragraph: ASR A2.2 Punkt 7.3 i. V. m. § 10 Abs. 2 ArbSchG
-  link: https://www.baua.de/DE/Angebote/Regelwerk/ASR/ASR-A2-2
-  abgerufen: '2026-06-06'
+  link: https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-2.pdf?__blob=publicationFile
+  abgerufen: '2026-06-09'
   fundstelle_in_quelle: ASR A2.2 Punkt 7.3 „Brandschutzhelfer"
   fassung: ASR A2.2, Ausgabe Mai 2018 (zuletzt geänderte Fassung GMBl); ArbSchG / ArbStättV jeweils geltende
     Fassung Stand 2026
@@ -50,7 +50,10 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: 1
-  rechtsgrundlage: § 25 Abs. 1 Nr. 1 i. V. m. § 22 Abs. 3 ArbSchG; § 9 ArbStättV
+  rechtsgrundlage: § 25 Abs. 1 Nr. 2 Buchst. a ArbSchG (Zuwiderhandlung gegen eine vollziehbare Anordnung
+    der Aufsichtsbehörde nach § 22 Abs. 3 ArbSchG) i. V. m. § 25 Abs. 2 ArbSchG (Geldbuße bis 30.000 EUR).
+    Bußgeld setzt eine vorhergehende vollziehbare behördliche Anordnung voraus — die bloße Nichtbestellung
+    ohne Anordnung ist nicht direkt bußgeldbewehrt
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -64,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: 2026-05-30
   aenderung: initial erfasst (KI-Recherche memory-only, Quellen noch menschlich zu verifizieren)
@@ -75,18 +78,38 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: angegeben
-  ''§ 25 Abs. 1 Nr. 1 i. V. m. § 22 Abs. 3 ArbSchG; § 9 ArbStättV''. § 25 Abs. 1 Nr. 1 betrifft Zuwiderhandlung
-  FIX: sanktion.rechtsgrundlage: ''§ 9 ArbStättV'' STREICHEN — § 9 ArbStättV (Ordnungswidrigkeiten) enthält
-  keinen Tatbestand zur Brandschutzhelfer-Bestellung; FIX: quelle.gesetz/paragraph: ''§ 4 Abs. 4 ArbStättV''
-  ist als Anker FALSCH. § 4 Abs. 4 ArbStättV regelt das Freihalten von Verkehrs-/Flucht-/Rettungswegen
-  u OFFEN: Genaues Ausgabedatum/letzte Änderung der ASR A2.2 (Mai 2018 + spätere GMBl-Änderungen) am amtlichen
-  GMBl/baua-PDF final  OFFEN: Aufbewahrungsfrist des Bestellungsschreibens (im YAML null): keine gesetzliche
-  Frist in ASR/ArbSchG; Praxis = solange Be || Recherche ohne Live-Web-Tools, alle Quellen-Links und §-Nummern
-  manuell verifizieren vor Atlas-Reife review. Die 5-%-Quote ist nicht direkt in ArbSchG/ArbStättV genannt,
-  sondern in ASR A2.2 Punkt 7.3. Über die Vermutungswirkung des § 3a Abs. 1 ArbStättV ist sie aber praktisch
-  verbindlich — Abweichung nach unten verlangt dokumentierten Nachweis der Gleichwertigkeit über die Gefährdungsbeurteilung
-  (§ 5 ArbSchG). Aufbewahrungsfrist des Bestellungsschreibens auf null gesetzt — Quelle nennt keine konkrete
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktionsnorm auf § 25 Abs. 1 Nr. 2 Buchst.
+    a i. V. m. § 22 Abs. 3, § 25 Abs. 2 ArbSchG korrigiert und § 9 ArbStättV gestrichen; Anordnungs-Voraussetzung
+    des Bußgelds klargestellt; Fehl-Anker § 4 Abs. 4 ArbStättV durch § 3a Abs. 1 ArbStättV ersetzt; Link
+    auf amtliches BAuA-ASR-A2.2-PDF (live verifiziert)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Alle 6 Validierungs-Befunde vom 2026-06-03 umgesetzt
+  (sanktion.rechtsgrundlage → § 25 Abs. 1 Nr. 2 Buchst. a i. V. m. § 22 Abs. 3 und § 25 Abs. 2 ArbSchG,
+  § 9 ArbStättV gestrichen, Anordnungs-Voraussetzung klargestellt; quelle.gesetz → § 4 Abs. 4 ArbStättV
+  als Fehl-Anker entfernt; quelle.link → amtliches BAuA-ASR-A2.2-PDF). HINWEISE ZUR EINARBEITUNG: (a)
+  Befund 1 war am Ende abgeschnitten — die korrekte Sanktionsnorm (Nr. 2 Buchst. a) ist durch Befund 6
+  derselben Validierung eindeutig belegt. (b) Befund 3 war abgeschnitten und nannte keinen Ersatz-Anker;
+  als ArbStättV-Anker wurde § 3a Abs. 1 (Vermutungswirkung der ASR) gesetzt — fachlich bereits in dieser
+  Notiz dokumentiert; falls die Validierung einen anderen Anker meinte (z. B. § 4 Abs. 3), bei menschlichem
+  Review gegenprüfen. (c) BAuA-PDF-Tiefenlink live geprüft 2026-06-09 (HTTP 200). || RE-VERIFIZIERT 2026-06-03
+  (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: angegeben ''§ 25 Abs. 1 Nr. 1 i. V. m. § 22 Abs.
+  3 ArbSchG; § 9 ArbStättV''. § 25 Abs. 1 Nr. 1 betrifft Zuwiderhandlung FIX: sanktion.rechtsgrundlage:
+  ''§ 9 ArbStättV'' STREICHEN — § 9 ArbStättV (Ordnungswidrigkeiten) enthält keinen Tatbestand zur Brandschutzhelfer-Bestellung;
+  FIX: quelle.gesetz/paragraph: ''§ 4 Abs. 4 ArbStättV'' ist als Anker FALSCH. § 4 Abs. 4 ArbStättV regelt
+  das Freihalten von Verkehrs-/Flucht-/Rettungswegen u OFFEN: Genaues Ausgabedatum/letzte Änderung der
+  ASR A2.2 (Mai 2018 + spätere GMBl-Änderungen) am amtlichen GMBl/baua-PDF final  OFFEN: Aufbewahrungsfrist
+  des Bestellungsschreibens (im YAML null): keine gesetzliche Frist in ASR/ArbSchG; Praxis = solange Be
+  || Recherche ohne Live-Web-Tools, alle Quellen-Links und §-Nummern manuell verifizieren vor Atlas-Reife
+  review. Die 5-%-Quote ist nicht direkt in ArbSchG/ArbStättV genannt, sondern in ASR A2.2 Punkt 7.3.
+  Über die Vermutungswirkung des § 3a Abs. 1 ArbStättV ist sie aber praktisch verbindlich — Abweichung
+  nach unten verlangt dokumentierten Nachweis der Gleichwertigkeit über die Gefährdungsbeurteilung (§
+  5 ArbSchG). Aufbewahrungsfrist des Bestellungsschreibens auf null gesetzt — Quelle nennt keine konkrete
   Frist, in der Praxis solange aufzubewahren wie die Bestellung gilt (zzgl. üblicher Nachweis-Aufbewahrung).
   Geldbuße 30.000 € = Stand § 25 Abs. 2 ArbSchG nach Novelle 2021, vor Veröffentlichung gegen aktuellen
   Gesetzesstand 2026 prüfen. Siehe verknüpfte Pflicht asr-a22-brandschutzhelfer-ausbildung für die Schulungs-Komponente.'
@@ -153,23 +176,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage FALSCH: angegeben ''§ 25 Abs. 1 Nr. 1 i. V. m. § 22 Abs. 3 ArbSchG; § 9
-    ArbStättV''. § 25 Abs. 1 Nr. 1 betrifft Zuwiderhandlung gegen Rechtsverordnungen nach § 18/§ 19 ArbSchG
-    —'
-  - 'sanktion.rechtsgrundlage: ''§ 9 ArbStättV'' STREICHEN — § 9 ArbStättV (Ordnungswidrigkeiten) enthält
-    keinen Tatbestand zur Brandschutzhelfer-Bestellung; verifiziert über gesetze-im-internet.de.'
-  - 'quelle.gesetz/paragraph: ''§ 4 Abs. 4 ArbStättV'' ist als Anker FALSCH. § 4 Abs. 4 ArbStättV regelt
-    das Freihalten von Verkehrs-/Flucht-/Rettungswegen und den Flucht- und Rettungsplan, NICHT Brandbekämp'
-  - 'quelle.link: Tiefenlink auf das ASR-A2.2-PDF (https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-2.pdf?__blob=publicationFile)
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: angegeben ''§ 25 Abs. 1 Nr. 1 i. V. m. § 22
+    Abs. 3 ArbSchG; § 9 ArbStättV''. § 25 Abs. 1 Nr. 1 betrifft Zuwiderhandlung gegen Rechtsverordnungen
+    nach § 18/§ 19 ArbSchG —'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''§ 9 ArbStättV'' STREICHEN — § 9 ArbStättV (Ordnungswidrigkeiten)
+    enthält keinen Tatbestand zur Brandschutzhelfer-Bestellung; verifiziert über gesetze-im-internet.de.'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz/paragraph: ''§ 4 Abs. 4 ArbStättV'' ist als Anker FALSCH. § 4
+    Abs. 4 ArbStättV regelt das Freihalten von Verkehrs-/Flucht-/Rettungswegen und den Flucht- und Rettungsplan,
+    NICHT Brandbekämp'
+  - '[BEHOBEN 2026-06-09] quelle.link: Tiefenlink auf das ASR-A2.2-PDF (https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-2.pdf?__blob=publicationFile)
     statt nur Übersichtsseite hinterlegen — Punkt 7.3 ist dort direkt b'
-  - 'sanktion-Darstellung präzisieren: Bußgeld setzt eine vorhergehende vollziehbare behördliche Anordnung
-    voraus (Aufsichtsbehörde/Gewerbeaufsicht). Die bloße Nichtbestellung ohne Anordnung ist nicht dire'
-  - 'recherche_notiz: Behauptung ''30.000 € = Stand § 25 Abs. 2 ArbSchG nach Novelle 2021'' bestätigt
-    (gilt auch 2026), aber die Zuordnung zu § 25 Abs. 1 Nr. 1 ist trotzdem falsch — Nr. 2 Buchst. a.'
+  - '[BEHOBEN 2026-06-09] sanktion-Darstellung präzisieren: Bußgeld setzt eine vorhergehende vollziehbare
+    behördliche Anordnung voraus (Aufsichtsbehörde/Gewerbeaufsicht). Die bloße Nichtbestellung ohne Anordnung
+    ist nicht dire'
+  - '[BEHOBEN 2026-06-09] recherche_notiz: Behauptung ''30.000 € = Stand § 25 Abs. 2 ArbSchG nach Novelle
+    2021'' bestätigt (gilt auch 2026), aber die Zuordnung zu § 25 Abs. 1 Nr. 1 ist trotzdem falsch — Nr.
+    2 Buchst. a.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

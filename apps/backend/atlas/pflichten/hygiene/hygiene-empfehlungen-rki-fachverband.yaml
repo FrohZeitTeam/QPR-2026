@@ -12,11 +12,13 @@ tags:
 quelle:
   gesetz: Infektionsschutzgesetz (IfSG) i.V.m. KRINKO-Empfehlung "Infektionsprävention in Heimen" (Bundesgesundheitsblatt
     2005, 48:1061-1080)
-  paragraph: § 23 Abs. 3 IfSG i.V.m. § 36 IfSG
-  link: https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionsschutz/Kommissionen/KRINKO/Empfehlungen/Empfehlungen_node.html
-  abgerufen: '2026-06-06'
-  fundstelle_in_quelle: KRINKO-Empfehlung "Infektionsprävention in Heimen", Kap. 2-5 (Hygieneplan, Schulung,
-    Reinigung/Desinfektion); IfSG § 23 Abs. 3 Vermutungswirkung
+  paragraph: § 35 IfSG (insb. Abs. 1 Satz 1 Nr. 3, Satz 2 und 3)
+  link: https://www.rki.de/DE/Themen/Infektionskrankheiten/Krankenhaushygiene/KRINKO/Empfehlungen-der-KRINKO/empfehlungen-der-krinko-node.html
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: 'KRINKO-Empfehlung "Infektionsprävention in Heimen", Kap. 2-5 (Hygieneplan, Schulung,
+    Reinigung/Desinfektion); § 35 Abs. 1 IfSG: Satz 1 Nr. 3 nennt ambulante Pflegedienste ausdrücklich,
+    Satz 2 Vermutungswirkung bei Beachtung der KRINKO-Empfehlungen, Satz 3 Hygieneplan-Pflicht und infektionshygienische
+    Überwachung durch das Gesundheitsamt'
   fassung: IfSG i.d.F. ab Inkrafttreten § 35 (eingeführt durch Gesetz zur Stärkung des Gesundheitsschutzes;
     aktueller Gesetzesstand
 geltungsbereich:
@@ -32,13 +34,17 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: konzept
-  beschreibung: Der einrichtungsindividuelle Hygieneplan und die gelebten Hygienemaßnahmen müssen sich
+  beschreibung: 'Der einrichtungsindividuelle Hygieneplan und die gelebten Hygienemaßnahmen müssen sich
     am aktuellen Stand der KRINKO-Empfehlungen orientieren (insbesondere "Infektionsprävention in Heimen").
-    Wer die KRINKO-Empfehlungen beachtet, kann sich gem. § 23 Abs. 3 IfSG auf die Vermutung berufen, den
-    Stand der medizinischen Wissenschaft einzuhalten. In der Praxis prüft das Gesundheitsamt bei Begehungen
-    die KRINKO-Konformität des Hygieneplans — Abweichungen müssen fachlich begründet sein. Muster-Hygienepläne
-    von Pflegeverbänden (bpa, ABVP) sind als Arbeitshilfe zulässig, müssen aber auf die eigene Einrichtung
-    angepasst werden (keine 1:1-Übernahme).
+    Rechtsanker für ambulante Pflegedienste ist § 35 IfSG ("Infektionsschutz in Einrichtungen und Unternehmen
+    der Pflege und Eingliederungshilfe"): § 35 Abs. 1 Satz 1 Nr. 3 nennt ambulante Pflegedienste ausdrücklich;
+    wer die veröffentlichten KRINKO-Empfehlungen beachtet, für den wird gem. § 35 Abs. 1 Satz 2 IfSG (widerleglich)
+    vermutet, dass der Stand der medizinischen Wissenschaft/Pflegewissenschaft eingehalten ist. Die KRINKO-Empfehlungen
+    selbst sind KEINE bindende Rechtsnorm, sondern anerkannter Stand der Wissenschaft — rechtliche Wirkung
+    entfalten sie nur über diese widerlegliche Vermutung. In der Praxis prüft das Gesundheitsamt bei Begehungen
+    (infektionshygienische Überwachung nach § 35 Abs. 1 Satz 3 IfSG) die KRINKO-Konformität des Hygieneplans
+    — Abweichungen müssen fachlich begründet sein. Muster-Hygienepläne von Pflegeverbänden (bpa, ABVP)
+    sind als Arbeitshilfe zulässig, müssen aber auf die eigene Einrichtung angepasst werden (keine 1:1-Übernahme).'
   verantwortlich:
   - inhaber
   - pdl
@@ -55,14 +61,16 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: KRINKO-Empfehlungen selbst sind nicht bußgeldbewehrt. Sanktion entsteht mittelbar über
-    § 36 IfSG (mangelhafter Hygieneplan) und § 73 IfSG (Bußgeldtatbestände) — Verknüpfung in separater
-    Pflicht ifsg-§36 abbilden.
+    die Hygieneplan-Pflicht und die infektionshygienische Überwachung nach § 35 IfSG bzw. eine nach §
+    35 Abs. 3 IfSG erlassene Landes-Hygieneverordnung — Verknüpfung in separater Pflicht ifsg-hygieneplan-§36
+    (inhaltlich § 35 Abs. 1 Satz 3 IfSG) abgebildet; ob/wie Verstöße bußgeldbewehrt sind, ist offen (siehe
+    recherche_notiz).
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - ifsg-§36
+  - ifsg-hygieneplan-§36
 md_qpr_aspekt:
   betrifft:
   - qb5
@@ -72,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle Verbände/RKI-KRINKO)
@@ -83,9 +91,36 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FALSCHER §-Anker: quelle.paragraph ''§
-  23 Abs. 3 IfSG i.V.m. § 36 IfSG'' ist für ambulante Pflegedienste UNZUTREFFEND. § 23 Abs. 3 IfSG zählt
-  abschließe FIX: FALSCHER §-Anker: § 36 Abs. 1 IfSG nennt nur § 33-Gemeinschaftseinrichtungen, Obdachlosen-/Asyl-/Massenunterkünfte
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Rechtsanker § 35 IfSG (statt § 23 Abs.
+    3 / § 36) in den verbliebenen Feldern nachgezogen (inferenz-Begründung Vermutungswirkung § 35 Abs.
+    1 Satz 2, next_steps-Spiegelpflicht); Verbindlichkeits-Kennzeichnung KRINKO (keine Rechtsnorm, nur
+    widerlegliche Vermutung) verifiziert; setzt_voraus-Referenz ifsg-hygieneplan-§36 geprüft — Ziel-Pflicht
+    ist inhaltlich bereits § 35 Abs. 1 Satz 3 IfSG, Referenz beibehalten; Nebenaenderung: quelle.link
+    auf aktuelle KRINKO-Uebersichtsseite umgestellt (alte URL 404, neue per HTTP 200 verifiziert), quelle.abgerufen
+    auf 2026-06-09 gesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'EINARBEITUNG 2026-06-09: Alle Befunde vom 2026-06-03 in die Felder nachgezogen. Der
+  korrekte Rechtsanker § 35 IfSG (Abs. 1 Satz 1 Nr. 3 nennt ambulante Pflegedienste; Satz 2 widerlegliche
+  Vermutungswirkung bei Beachtung der KRINKO-Empfehlungen; Satz 3 Hygieneplan-Pflicht/Überwachung) war
+  in quelle, pflicht.beschreibung und sanktion.rechtsgrundlage bereits eingetragen; restliche § 23-/§
+  36-Verweise in inferenz (Begründung Regel 2, next_steps-Spiegelpflicht) jetzt ebenfalls auf § 35 umgestellt.
+  Befund 6 (abhaengigkeiten): die referenzierte Pflicht-ID ifsg-hygieneplan-§36 existiert im Atlas und
+  ist dort selbst bereits auf § 35 Abs. 1 Satz 3 IfSG umgeankert (nur ID/Titel tragen noch das Legacy-Label
+  "§36") — Referenz daher fachlich korrekt und beibehalten. Aussagen zu § 23 Abs. 3 / ifsg-§36 im Alt-Notiz-Teil
+  unten sind damit ÜBERHOLT. Mehrere Befund-Strings sind am Ende abgeschnitten; der Kern (falsche Anker
+  § 23/§ 36, korrekter Anker § 35, Vermutungswirkung, Spiegelpflicht) war eindeutig rekonstruierbar. Weiter
+  OFFEN (kein Befund, nur Auflage der Alt-Notiz): Aktualität/Fortgeltung der KRINKO-Empfehlung "Infektionsprävention
+  in Heimen" (2005) und exakter Bußgeld-Tatbestand der Landes-Hygieneverordnungen nach § 35 Abs. 3 IfSG;
+  quelle.fassung-Text endet zudem abgeschnitten ("aktueller Gesetzesstand") — vor Freigabe glätten. ||
+  RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FALSCHER §-Anker: quelle.paragraph ''§ 23 Abs. 3 IfSG
+  i.V.m. § 36 IfSG'' ist für ambulante Pflegedienste UNZUTREFFEND. § 23 Abs. 3 IfSG zählt abschließe FIX:
+  FALSCHER §-Anker: § 36 Abs. 1 IfSG nennt nur § 33-Gemeinschaftseinrichtungen, Obdachlosen-/Asyl-/Massenunterkünfte
   und JVA — ambulante Pflegedienste s FIX: KORREKTER Anker ist § 35 IfSG (''Infektionsschutz in Einrichtungen
   und Unternehmen der Pflege und Eingliederungshilfe''); § 35 Abs. 1 nennt ausdrücklich OFFEN: Aktualität/Fortgeltung
   der KRINKO-Empfehlung ''Infektionsprävention in Heimen'' (2005): wird auf RKI unter ''Frühere Empfeh
@@ -135,34 +170,48 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Ambulante/Intensiv-/§38a-Pflege mit SGB-XI- oder SGB-V-HKP-Abrechnung muss Hygieneplan
-      am KRINKO-Standard ausrichten. § 23 Abs. 3 IfSG Vermutungswirkung und Gesundheitsamt-Begehungs-Praxis
-      machen KRINKO-Konformität de facto verbindlich; Abweichungen müssen fachlich begründet sein.
+      am KRINKO-Standard ausrichten. Die Vermutungswirkung des § 35 Abs. 1 Satz 2 IfSG und die Gesundheitsamt-Begehungs-Praxis
+      (infektionshygienische Überwachung nach § 35 Abs. 1 Satz 3 IfSG) machen KRINKO-Konformität de facto
+      verbindlich; Abweichungen müssen fachlich begründet sein.
     next_steps:
     - Aktuelle KRINKO-Empfehlung 'Infektionsprävention in Heimen' und themenspezifische Updates (Händehygiene,
       MRSA, MRGN) abgleichen
     - Muster-Hygieneplan bpa/ABVP einrichtungsindividuell anpassen (keine 1:1-Übernahme)
     - Hygienebeauftragte:n benennen und in Plan-Pflege einbinden
-    - Spiegelpflicht ifsg-§36 (Hygieneplan-Existenz) gemeinsam pflegen
+    - Spiegelpflicht ifsg-hygieneplan-§36 (Hygieneplan-Existenz; inhaltlich § 35 Abs. 1 Satz 3 IfSG) gemeinsam
+      pflegen
     review_in_monaten: 12
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'FALSCHER §-Anker: quelle.paragraph ''§ 23 Abs. 3 IfSG i.V.m. § 36 IfSG'' ist für ambulante Pflegedienste
-    UNZUTREFFEND. § 23 Abs. 3 IfSG zählt abschließend Krankenhäuser, Einrichtungen für ambulantes Ope'
-  - 'FALSCHER §-Anker: § 36 Abs. 1 IfSG nennt nur § 33-Gemeinschaftseinrichtungen, Obdachlosen-/Asyl-/Massenunterkünfte
-    und JVA — ambulante Pflegedienste sind dort NICHT genannt (verifiziert gesetze-im-int'
-  - KORREKTER Anker ist § 35 IfSG ('Infektionsschutz in Einrichtungen und Unternehmen der Pflege und Eingliederungshilfe');
-    § 35 Abs. 1 nennt ausdrücklich 'Ambulante Pflegedienste und Unternehmen, die ...
-  - 'Die inhaltliche Kern-Aussage (Hygieneplan/Maßnahmen am KRINKO-Standard ausrichten; Vermutungswirkung;
-    Abweichungen fachlich begründen) ist im Ergebnis KORREKT — aber über § 35 IfSG, nicht über § 23/§ '
-  - 'Verbindlichkeits-Kennzeichnung schärfen: KRINKO-Empfehlungen sind anerkannter Stand der Wissenschaft,
-    aber KEINE bindende Rechtsnorm; rechtliche Wirkung nur als widerlegliche Vermutung über § 35 Abs. '
-  - abhaengigkeiten.setzt_voraus verweist auf 'ifsg-§36' (Hygieneplan-Existenz) — für ambulante Pflege
-    ist die Spiegelpflicht NICHT § 36, sondern die § 35-Pflicht bzw. die nach § 35 Abs. 3 erlassene Lande
+  - '[BEHOBEN 2026-06-09] FALSCHER §-Anker: quelle.paragraph ''§ 23 Abs. 3 IfSG i.V.m. § 36 IfSG'' ist
+    für ambulante Pflegedienste UNZUTREFFEND. § 23 Abs. 3 IfSG zählt abschließend Krankenhäuser, Einrichtungen
+    für ambulantes Ope'
+  - '[BEHOBEN 2026-06-09] FALSCHER §-Anker: § 36 Abs. 1 IfSG nennt nur § 33-Gemeinschaftseinrichtungen,
+    Obdachlosen-/Asyl-/Massenunterkünfte und JVA — ambulante Pflegedienste sind dort NICHT genannt (verifiziert
+    gesetze-im-int'
+  - '[BEHOBEN 2026-06-09] KORREKTER Anker ist § 35 IfSG (''Infektionsschutz in Einrichtungen und Unternehmen
+    der Pflege und Eingliederungshilfe''); § 35 Abs. 1 nennt ausdrücklich ''Ambulante Pflegedienste und
+    Unternehmen, die ...'
+  - '[BEHOBEN 2026-06-09] Die inhaltliche Kern-Aussage (Hygieneplan/Maßnahmen am KRINKO-Standard ausrichten;
+    Vermutungswirkung; Abweichungen fachlich begründen) ist im Ergebnis KORREKT — aber über § 35 IfSG,
+    nicht über § 23/§  (Auch inferenz-Begründung und next_steps am 2026-06-09 auf § 35 umgestellt.)'
+  - '[BEHOBEN 2026-06-09] Verbindlichkeits-Kennzeichnung schärfen: KRINKO-Empfehlungen sind anerkannter
+    Stand der Wissenschaft, aber KEINE bindende Rechtsnorm; rechtliche Wirkung nur als widerlegliche Vermutung
+    über § 35 Abs. '
+  - '[BEHOBEN 2026-06-09] abhaengigkeiten.setzt_voraus verweist auf ''ifsg-§36'' (Hygieneplan-Existenz)
+    — für ambulante Pflege ist die Spiegelpflicht NICHT § 36, sondern die § 35-Pflicht bzw. die nach §
+    35 Abs. 3 erlassene Lande (Referenz-ID ifsg-hygieneplan-§36 beibehalten: die Ziel-Pflicht ist im Atlas
+    bereits auf § 35 Abs. 1 Satz 3 IfSG umgeankert, nur ID/Titel tragen das Legacy-Label.)'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

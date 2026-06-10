@@ -67,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only-Recherche ohne Live-Web-Tools)
@@ -85,6 +85,10 @@ historie:
     Empfehlungswerk (Hochschule Osnabrue'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.gesetz: ''SGB XI i.V.m. DNQP-Expertenstandard''
   (als Pflichtbasis) -> ''Sozialgesetzbuch Elftes Buch (SGB XI)''. Pflicht-Anker ist die allgemeine Qualitaetspflicht
   aus § 11 Abs. 1 SGB XI; der DNQP-Expertenstandard Beziehungsgestaltung ist ein privatrechtliches Empfehlungswerk
@@ -173,3 +177,8 @@ validierung:
     weiterhin ''§ 113a SGB XI ist verbindlich'' und muessen bei naechster Ueberarbeitung auf § 11'
   - 'Vorbestehend offen: md_qpr_aspekt-Zuordnung (1a/1b) am aktuellen QPR-Volltext noch nicht gegen Primaerquelle
     verifiziert.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -77,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web; § 113a SGB XI + DNQP-Listing als Stufe-1-Anker,
@@ -96,6 +96,10 @@ historie:
     (tote Norm) → __113.html (lebende Verbin'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (aufgehoben) korrigiert
   auf ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI'' — verifiziert: §113a zeigt ''(weggefallen)''
   auf gesetze-im-internet.de, aufgehoben durch PUEG v. 19.06.2023 m.W. 01.07.2023 | quelle.link: __113a.html
@@ -197,3 +201,8 @@ validierung:
     Korrektur-Record verwendet jedoch korrekt '__113.html'. Der Link im Record ist richtig, aber der Befu
   - 'remaining-Punkt korrekt offen gemeldet: Inferenz-begruendung (Zeile 116-118, 140, 144, 156) referenziert
     weiterhin ''§ 113a SGB XI gilt für alle zugelassenen Pflegeeinrichtungen'' — inhaltlich auf § 113'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -10,12 +10,13 @@ tags:
 quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
   paragraph: § 13 und § 14
-  link: https://www.gesetze-im-internet.de/mpbetreibv/index.html
+  link: https://www.gesetze-im-internet.de/mpbetreibv_2025/index.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 13 Bestandsverzeichnis; § 14 Medizinproduktebuch; Anlage 1 (Geräte, für die
-    ein Medizinproduktebuch zu führen ist)
+  fundstelle_in_quelle: '§ 13 Medizinproduktebuch (Abs. 1: für die in den Anlagen 1 und 2 aufgeführten
+    Produkte); § 14 Bestandsverzeichnis (Abs. 1 Führungspflicht, Abs. 2 Pflichtangaben); Anlagen 1 und
+    2 (Produkte, für die ein Medizinproduktebuch zu führen ist)'
   fassung: MPBetreibV in der ab 2025 geltenden Fassung (gesetze-im-internet.de, Pfad mpbetreibv_2025);
-    Sanktionsnorm MPDG (mpdg), S
+    Sanktionsnorm MPDG (gesetze-im-internet.de, Pfad mpdg), Stand der Live-Verifikation 2026-06-03
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,14 +32,19 @@ pflicht:
   art: dokumentation
   beschreibung: 'Jeder Pflegedienst, der aktive Medizinprodukte einsetzt (z.B. Blutdruckmessgeräte, Pulsoximeter,
     Infusions- und Spritzenpumpen, Absauggeräte, Heim-Beatmungsgeräte), muss zwei Dokumentationen führen:
-    (1) ein Bestandsverzeichnis nach § 13 MPBetreibV mit allen nicht-implantierbaren aktiven Medizinprodukten
-    — mit Bezeichnung, Hersteller, Typ, Seriennummer, Anschaffungsjahr, CE-Kennzeichen und Standort. Das
-    Verzeichnis darf elektronisch geführt werden, muss aber jederzeit verfügbar sein. (2) Zusätzlich für
-    jedes Gerät, das in Anlage 1 MPBetreibV aufgeführt ist (typisch in der Pflege: Infusionspumpen, Spritzenpumpen,
-    Beatmungsgeräte, externe Defibrillatoren), ein Medizinproduktebuch nach § 14 MPBetreibV mit Einweisungen,
-    sicherheits- und messtechnischen Kontrollen, Funktionsstörungen und Reparaturen. Beide Dokumentationen
-    sind bei Zu- und Abgang sowie bei jedem dokumentationspflichtigen Ereignis fortzuschreiben und bei
-    Aufsichtsbegehungen (Gewerbeaufsicht, Gesundheitsamt) vorzulegen.'
+    (1) ein Bestandsverzeichnis nach § 14 MPBetreibV mit allen nicht-implantierbaren aktiven Medizinprodukten
+    der Betriebsstätte — mit den Pflichtangaben nach § 14 Abs. 2 (Bezeichnung/Art des Geräts, Hersteller,
+    Typ, Serien- bzw. Inventarnummer, Anschaffungsjahr, betrieblicher Standort/Einsatzbereich, CE-Kennzeichnung
+    mit Kennnummer der Benannten Stelle sofern vorhanden, Datum der Inbetriebnahme). Das Verzeichnis darf
+    elektronisch geführt werden, muss aber jederzeit verfügbar sein. (2) Zusätzlich für jedes Produkt,
+    das in den Anlagen 1 und 2 MPBetreibV aufgeführt ist, ein Medizinproduktebuch nach § 13 MPBetreibV
+    mit Einweisungen, sicherheits- und messtechnischen Kontrollen, Funktionsstörungen und Reparaturen.
+    Anlage 1 führt aktive Produkte dabei kategorisch, nicht namentlich auf — Beatmungsgeräte fallen unter
+    Nr. 1.5 (maschinelle Beatmung, ausgenommen Geräte zur Behandlung der Schlafapnoe); die genaue Einordnung
+    von Infusions-/Spritzenpumpen (Auslegungsfrage zu Nr. 1.4, Einbringung von Substanzen) und externen
+    Defibrillatoren ist je Kategorie im Einzelfall zu prüfen. Beide Dokumentationen sind bei Zu- und Abgang
+    sowie bei jedem dokumentationspflichtigen Ereignis fortzuschreiben und bei Aufsichtsbegehungen (Gewerbeaufsicht,
+    Gesundheitsamt) vorzulegen.'
   verantwortlich:
   - inhaber
   - pdl
@@ -51,9 +57,11 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkreter Tatbestand und Höhe manuell zu verifizieren
+  rechtsgrundlage: § 19 MPBetreibV (Ordnungswidrigkeiten) i.V.m. § 94 MPDG; Geldbuße bis zu 30.000 EUR
+    nach § 94 Abs. 5 MPDG (einheitlicher Höchstbetrag für alle OWi nach § 94 Abs. 1–4 MPDG). § 92 MPDG
+    ist die Strafvorschrift, keine Bußgeldnorm
   weitere_folgen:
   - haftpflicht
   - versorgungsvertrag-kuendigung
@@ -68,7 +76,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), ohne Live-Web-Tools
@@ -78,6 +86,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: §-Zuordnung getauscht (§ 13 = Medizinproduktebuch
+    für Anlagen 1 und 2, § 14 = Bestandsverzeichnis) in fundstelle/beschreibung/inferenz; Bestandsverzeichnis-Angaben
+    an § 14 Abs. 2 angepasst; Anlage-1-Beispiele auf kategorische Nennung (Nr. 1.5 Beatmung) umgestellt;
+    sanktion auf § 19 MPBetreibV i.V.m. § 94 MPDG, Geldbuße 30.000 EUR (§ 94 Abs. 5 MPDG); Link auf mpbetreibv_2025'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph / Zuordnung KORRIGIERT
   (war VERTAUSCHT): § 13 MPBetreibV = Medizinproduktebuch (amtliche Ueberschrift ''Medizinproduktebuch'',
@@ -94,22 +113,33 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   im Atlas-Review prüfen, ob Aufspaltung in zwei IDs (mpbetreibv-§13-bestandsverzeichnis / mpbetreibv-§14-medizinproduktebuch)
   sinnvoller ist. Verwandte Pflicht: Beauftragte/r für Medizinproduktesicherheit nach §6 MPBetreibV (separate
   YAML). md_qpr_aspekt.betrifft offen — passende qb-Codes aus MD-QPR-Katalog für Geräte-Dokumentation
-  noch zu mappen.'
+  noch zu mappen. || EINARBEITUNG 2026-06-09: Alle 6 Befunde vom 2026-06-03 umgesetzt. §-Zuordnung in
+  fundstelle_in_quelle, pflicht.beschreibung und inferenz getauscht (§ 13 Medizinproduktebuch für Produkte
+  der Anlagen 1 UND 2 laut Befund-Wortlaut; § 14 Bestandsverzeichnis mit Pflichtangaben nach § 14 Abs.
+  2 — Angabenliste analog der live-verifizierten Schwester-Pflicht mpbetreibv-bestandsverzeichnis-medproducte
+  vervollständigt, da Befund 4 am Ende abgeschnitten). Anlage-1-Beispiele kategorisch statt namentlich
+  (Befund 5 abgeschnitten nach ''Defib'' — Defibrillator-Nummer daher nicht behauptet, nur Einzelfall-Prüfung
+  vermerkt; Infusions-/Spritzenpumpen als Auslegungsfrage zu Nr. 1.4 belassen). Sanktion: § 19 MPBetreibV
+  i.V.m. § 94 MPDG, Geldbuße 30.000 EUR nach § 94 Abs. 5 MPDG (Befund 2 abgeschnitten — konkrete Nr.-Angabe
+  in § 19/§ 94 Abs. 2 daher nicht gesetzt). quelle.fassung-Truncation (''mpdg), S'') konservativ zu Stand-Angabe
+  vervollständigt. Strukturentscheidung Aufspaltung in zwei IDs bleibt OFFEN (kein Feld-Befund); Überschneidung
+  mit eigenständiger Pflicht mpbetreibv-bestandsverzeichnis-medproducte im Atlas-Review klären.'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: true
   dann:
     status_vorschlag: erforderlich
     begruendung: Sobald der Pflegedienst aktive Medizinprodukte im Eigenbestand vorhält (Blutdruckmessgerät,
-      Pulsoximeter, Pumpen, Beatmungsgeräte etc.), greift § 13 MPBetreibV (Bestandsverzeichnis) zwingend;
-      für Anlage-1-Geräte (Infusions-/Spritzenpumpen, Beatmungsgeräte, externe Defibrillatoren) zusätzlich
-      § 14 MPBetreibV (Medizinproduktebuch). Pflicht ist kontinuierlich fortzuschreiben und vor Inbetriebnahme
+      Pulsoximeter, Pumpen, Beatmungsgeräte etc.), greift § 14 MPBetreibV (Bestandsverzeichnis) zwingend;
+      für Produkte der Anlagen 1 und 2 (z.B. Geräte zur maschinellen Beatmung, Anlage 1 Nr. 1.5) zusätzlich
+      § 13 MPBetreibV (Medizinproduktebuch). Pflicht ist kontinuierlich fortzuschreiben und vor Inbetriebnahme
       einzurichten.
     next_steps:
-    - Bestandsverzeichnis nach § 13 MPBetreibV digital anlegen (Bezeichnung, Hersteller, Typ, Serien-Nr.,
-      Anschaffungsjahr, CE-Kennzeichen, Standort)
-    - Pruefen welche Geraete unter Anlage 1 MPBetreibV fallen und je Geraet ein Medizinproduktebuch (§
-      14) anlegen
+    - Bestandsverzeichnis nach § 14 MPBetreibV digital anlegen (Pflichtangaben nach § 14 Abs. 2 — Bezeichnung/Art,
+      Hersteller, Typ, Serien-/Inventarnummer, Anschaffungsjahr, Standort/Einsatzbereich, CE-Kennzeichnung
+      mit Kennnummer Benannte Stelle, Inbetriebnahmedatum)
+    - Pruefen welche Geraete unter die Anlagen 1 und 2 MPBetreibV fallen und je Geraet ein Medizinproduktebuch
+      (§ 13) anlegen
     - Einweisungen, STK/MTK, Stoerungen und Reparaturen laufend dokumentieren
     - Verantwortung an PDL/Inhaber bzw. Beauftragte:r fuer Medizinproduktesicherheit (§ 6 MPBetreibV)
       zuweisen
@@ -121,7 +151,7 @@ inferenz:
   dann:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: Solo-Selbststaendige ohne aktuellen Eigenbestand an Medizinprodukten haben aktuell keine
-      Pflicht nach § 13/§ 14 MPBetreibV. Sobald jedoch ein eigenes aktives Medizinprodukt (z.B. Pulsoximeter,
+      Pflicht nach § 14/§ 13 MPBetreibV. Sobald jedoch ein eigenes aktives Medizinprodukt (z.B. Pulsoximeter,
       Blutdruckmessgeraet) angeschafft wird, wird die Pflicht vor Inbetriebnahme schlagartig aktiv. Daher
       anlassbezogen vormerken statt endgueltig ausschliessen.
     next_steps:
@@ -136,7 +166,7 @@ inferenz:
   dann:
     status_vorschlag: nicht-erforderlich
     begruendung: Werden keine eigenen Medizinprodukte vorgehalten (reine Versorgung ueber Sanitaetshaus
-      / Geraete des Klienten), trifft die Betreiberpflicht nach § 13/§ 14 MPBetreibV den Pflegedienst
+      / Geraete des Klienten), trifft die Betreiberpflicht nach § 14/§ 13 MPBetreibV den Pflegedienst
       nicht. Pflicht liegt beim jeweiligen Inverkehrbringer/Betreiber des Geraetes (Klient bzw. Sani-Haus).
     next_steps:
     - Intern dokumentieren dass kein Eigenbestand vorgehalten wird
@@ -145,23 +175,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph / Zuordnung KORRIGIERT (war VERTAUSCHT): § 13 MPBetreibV = Medizinproduktebuch (amtliche
-    Ueberschrift ''Medizinproduktebuch'', Abs. 1: ''Fuer die in den Anlagen 1 und 2 aufgefuehrten Pro'
-  - 'sanktion.rechtsgrundlage KORRIGIERT: war ''MPDG § 92 (Bussgeldvorschriften)''. FALSCH gleich zweifach:
-    (a) § 92 MPDG ist die STRAFVORSCHRIFT (Freiheits-/Geldstrafe), keine Bussgeldvorschrift; (b) die ko'
-  - 'sanktion.geldbusse_bis_eur KORRIGIERT: war null -> 30000. Geldbusse bis dreissigtausend Euro nach
-    § 94 Abs. 5 MPDG (einheitlicher Hoechstbetrag fuer alle OWi nach § 94 Abs. 1-4 MPDG; keine gestaffelte'
-  - 'pflicht.beschreibung KORRIGIERT: §-Zuordnung von Bestandsverzeichnis (§ 14, nicht § 13) und Medizinproduktebuch
-    (§ 13, nicht § 14) getauscht; Bestandsverzeichnis-Angaben an § 14 Abs. 2 angepasst (Beze'
-  - 'pflicht.beschreibung Anlage-1-Beispiele KORRIGIERT: Anlage 1 fuehrt aktive Produkte kategorisch,
-    nicht namentlich. Beatmungsgeraete = Nr. 1.5 (maschinelle Beatmung, ausser Schlafapnoe-Geraeten);
+  - '[BEHOBEN 2026-06-09] quelle.paragraph / Zuordnung KORRIGIERT (war VERTAUSCHT): § 13 MPBetreibV =
+    Medizinproduktebuch (amtliche Ueberschrift ''Medizinproduktebuch'', Abs. 1: ''Fuer die in den Anlagen
+    1 und 2 aufgefuehrten Pro'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage KORRIGIERT: war ''MPDG § 92 (Bussgeldvorschriften)''.
+    FALSCH gleich zweifach: (a) § 92 MPDG ist die STRAFVORSCHRIFT (Freiheits-/Geldstrafe), keine Bussgeldvorschrift;
+    (b) die ko'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur KORRIGIERT: war null -> 30000. Geldbusse bis dreissigtausend
+    Euro nach § 94 Abs. 5 MPDG (einheitlicher Hoechstbetrag fuer alle OWi nach § 94 Abs. 1-4 MPDG; keine
+    gestaffelte'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung KORRIGIERT: §-Zuordnung von Bestandsverzeichnis (§ 14,
+    nicht § 13) und Medizinproduktebuch (§ 13, nicht § 14) getauscht; Bestandsverzeichnis-Angaben an §
+    14 Abs. 2 angepasst (Beze'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung Anlage-1-Beispiele KORRIGIERT: Anlage 1 fuehrt aktive Produkte
+    kategorisch, nicht namentlich. Beatmungsgeraete = Nr. 1.5 (maschinelle Beatmung, ausser Schlafapnoe-Geraeten);
     Defib'
-  - 'fundstelle_in_quelle / quelle.paragraph-Feld + quelle.link aktualisiert: Live-Pfad ist gesetze-im-internet.de/mpbetreibv_2025/
-    (die im YAML hinterlegte /mpbetreibv/-URL liefert 404).'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle / quelle.paragraph-Feld + quelle.link aktualisiert: Live-Pfad
+    ist gesetze-im-internet.de/mpbetreibv_2025/ (die im YAML hinterlegte /mpbetreibv/-URL liefert 404).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

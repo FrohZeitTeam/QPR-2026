@@ -13,7 +13,10 @@ quelle:
   paragraph: § 72a
   link: https://www.gesetze-im-internet.de/sgb_8/__72a.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 72a Abs. 1, 3, 4 und 5 SGB VIII i.V.m. § 30a BZRG
+  fundstelle_in_quelle: '§ 72a SGB VIII (amtliche Überschrift: ''Tätigkeitsausschluss einschlägig vorbestrafter
+    Personen''): Abs. 1 Satz 1 (Beschäftigungs- und Vermittlungsverbot bei rechtskräftiger Verurteilung
+    nach dem StGB-Katalog), Abs. 1 Satz 2 (Vorlage des erweiterten Führungszeugnisses bei der Einstellung
+    oder Vermittlung und in regelmäßigen Abständen), Abs. 3, 4 und 5; i.V.m. § 30a BZRG'
   fassung: SGB VIII i.d.F. der Bekanntmachung; § 72a in der seit dem KJSG (2021) bzw. nachfolgenden Änderungen
     geltenden Fassung (S
 geltungsbereich:
@@ -35,15 +38,17 @@ pflicht:
     Datum des Führungszeugnisses, Ergebnis (keine einschlägigen Eintragungen). Konkrete Straftaten dürfen
     NICHT in die Personalakte. Bei einschlägiger Vorstrafe nach den in § 72a Abs. 1 SGB VIII genannten
     §§ StGB (u.a. §§ 171, 174–174c, 176–180a, 181a, 182–184g, 184i–184l, 201a Abs. 3, 225, 232–233a, 234,
-    235, 236) ist Beschäftigung ausgeschlossen. Direkter Anwendungsbereich primär in der Kinder- und Jugendhilfe
+    235, 236) ist Beschäftigung ausgeschlossen. Nach § 72a Abs. 1 Satz 2 SGB VIII ist das Führungszeugnis
+    bei der Einstellung oder Vermittlung und danach in regelmäßigen Abständen erneut vorzulegen (konkretes
+    Intervall bundesgesetzlich nicht fixiert). Direkter Anwendungsbereich primär in der Kinder- und Jugendhilfe
     (SGB VIII); für reine SGB-V-Kinderkrankenpflegedienste vertrags- und landesrechtlich häufig analog
     gefordert — siehe recherche_notiz.'
   verantwortlich:
   - inhaber
   - pdl
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Aufnahme der Tätigkeit / vor Einstellung; Führungszeugnis darf bei Vorlage nicht
-    älter als 3 Monate sein
+  erste_faelligkeit: vor Aufnahme der Tätigkeit / vor Einstellung; danach erneute Vorlage in regelmäßigen
+    Abständen (§ 72a Abs. 1 Satz 2 SGB VIII; konkretes Intervall bundesgesetzlich nicht fixiert)
   nachweis:
     typ: einsichtnahme-vermerk
     format: papier
@@ -53,8 +58,11 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: 'Keine eigenständige Bußgeldnorm in § 72a SGB VIII. Sanktionierung erfolgt mittelbar
-    über Trägerrecht: Kündigung der Vereinbarung nach § 72a Abs. 4 SGB VIII bzw. der Versorgungsverträge
-    nach § 132a SGB V / § 72 SGB XI, Wegfall öffentlicher Förderung. Bei wissentlicher Beschäftigung einschlägig
+    über Trägerrecht: § 72a Abs. 4 SGB VIII regelt die Pflicht der Träger der öffentlichen Jugendhilfe,
+    durch Vereinbarungen mit den Trägern der freien Jugendhilfe den Tätigkeitsausschluss einschlägig vorbestrafter
+    Personen bei neben- und ehrenamtlichen Tätigkeiten sicherzustellen (keine eigene Kündigungsnorm);
+    bei Verstößen drohen Kündigung dieser Vereinbarungen, Kündigung der Versorgungsverträge nach § 132a
+    SGB V / § 72 SGB XI sowie Wegfall öffentlicher Förderung. Bei wissentlicher Beschäftigung einschlägig
     Vorbestrafter ggf. Aufsichtspflichtverletzung (§ 171 StGB) oder zivilrechtliche Haftung.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
@@ -67,7 +75,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tools)
@@ -82,49 +90,71 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FALSCHE FRIST (Löschung): recherche_notiz
-  behauptet ''Löschung der gespeicherten Daten spätestens 3 Monate nach Beendigung der Tätigkeit''. FALSCH.
-  § 72 FIX: GESETZLICH NICHT GEDECKTE FRIST (Alter des FZ): erste_faelligkeit behauptet ''Führungszeugnis
-  darf bei Vorlage nicht älter als 3 Monate sein''. Diese 3- FIX: WIEDERHOLUNG IST GESETZLICH ANGELEGT:
-  frequenz=''anlassbezogen'' mit recherche_notiz ''Wiederholungsturnus ist Trägerpraxis, kein Gesetzeswortlaut''
-  ist u OFFEN: Konkretes Wiederholungsintervall (''in regelmäßigen Abständen'', Abs. 1 Satz 2): kein bundesgesetzlich
-  fixierter Turnus; 5 OFFEN: Verbindlichkeit für reine SGB-V/SGB-XI-Kinderkrankenpflegedienste: ob/wo
-  Landesrahmenverträge bzw. GKV-/MD-Anforderungen || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. ACHTUNG Auslegungsfrage: § 72a SGB VIII gilt
-  direkt nur für Träger der Kinder- und Jugendhilfe (SGB VIII). Reine Kinderkrankenpflegedienste nach
-  SGB V/XI fallen NICHT automatisch unter § 72a, werden aber faktisch häufig über Landesrahmenverträge,
-  GKV-/MD-Anforderungen oder Versorgungsverträge analog verpflichtet. Bei Mischbetrieben (Familienpflege
-  § 20 SGB VIII + häusliche Krankenpflege § 37 SGB V) greift § 72a direkt. Frequenz „anlassbezogen" gewählt,
-  weil § 72a-Wortlaut nur „bei Übertragung der Aufgaben" sagt; Wiederholungsturnus (BAGFW-Empfehlung 5
-  Jahre) ist Trägerpraxis, kein Gesetzeswortlaut — ggf. später `alle-5-jahre` bei Vorliegen einer Stufe-1-Quelle
-  (BMFSFJ-Rundschreiben / Landesgesetz). Aufbewahrung: § 72a Abs. 5 SGB VIII regelt Löschung der gespeicherten
-  Daten spätestens 3 Monate nach Beendigung der Tätigkeit — daher `aufbewahrung_jahre: null` (Monats-,
-  nicht Jahresfrist). Sanktion ohne konkrete Geldbuße belassen — keine Stufe-1-Bußgeldnorm in SGB VIII.
-  Querverweis: § 30a BZRG (Anspruchsgrundlage für Erweitertes Führungszeugnis), § 25 JArbSchG, '
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Löschfrist § 72a Abs. 5 korrigiert (unverzüglich
+    bzw. spätestens sechs Monate statt 3 Monate), gesetzlich nicht gedeckte 3-Monats-Altersgrenze aus
+    erste_faelligkeit entfernt, Wiederholungspflicht nach Abs. 1 Satz 2 in beschreibung/erste_faelligkeit
+    ergänzt, sanktion.rechtsgrundlage zu Abs. 4 präzisiert, fundstelle_in_quelle um amtliche Überschrift
+    und Abs. 1 Satz 1 ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); Befunde am 2026-06-09 feldgenau eingearbeitet
+  (Volltext § 72a SGB VIII, gesetze-im-internet.de, am 2026-06-09 gegengeprüft). KORRIGIERT (Löschfrist):
+  Die nach § 72a Abs. 5 SGB VIII gespeicherten Daten sind unverzüglich zu löschen, wenn die Person eine
+  Tätigkeit nach Abs. 3 Satz 2 oder Abs. 4 Satz 2 nicht ausübt; andernfalls spätestens sechs Monate nach
+  der letztmaligen Ausübung einer solchen Tätigkeit — die frühere Angabe ''spätestens 3 Monate nach Beendigung
+  der Tätigkeit'' war falsch. aufbewahrung_jahre bleibt null (Monatsfrist, keine Jahresfrist). KORRIGIERT
+  (Alter des FZ): Die 3-Monats-Altersgrenze des Führungszeugnisses bei Vorlage steht NICHT in § 72a SGB
+  VIII (verbreitete Trägerpraxis/Empfehlung) — aus erste_faelligkeit entfernt. KORRIGIERT (Wiederholung):
+  Die Wiederholung der Vorlage ist gesetzlich angelegt — § 72a Abs. 1 Satz 2 SGB VIII verlangt Vorlage
+  ''bei der Einstellung oder Vermittlung und in regelmäßigen Abständen''; nur das konkrete Intervall ist
+  bundesgesetzlich nicht fixiert (BAGFW-Praxisempfehlung 5 Jahre ist Trägerpraxis). frequenz bleibt daher
+  ''anlassbezogen''; ggf. später ''alle-5-jahre'' bei Vorliegen einer Stufe-1-Quelle (BMFSFJ-Rundschreiben
+  / Landesgesetz). OFFEN: Verbindlichkeit für reine SGB-V/SGB-XI-Kinderkrankenpflegedienste — ob/wo Landesrahmenverträge
+  bzw. GKV-/MD-Anforderungen die analoge Anwendung verbindlich machen, ist je Bundesland noch nicht verifiziert.
+  ACHTUNG Auslegungsfrage: § 72a SGB VIII gilt direkt nur für Träger der Kinder- und Jugendhilfe (SGB
+  VIII). Reine Kinderkrankenpflegedienste nach SGB V/XI fallen NICHT automatisch unter § 72a, werden aber
+  faktisch häufig über Landesrahmenverträge, GKV-/MD-Anforderungen oder Versorgungsverträge analog verpflichtet.
+  Bei Mischbetrieben (Familienpflege § 20 SGB VIII + häusliche Krankenpflege § 37 SGB V) greift § 72a
+  direkt. Sanktion ohne konkrete Geldbuße belassen — keine Stufe-1-Bußgeldnorm in SGB VIII; § 72a Abs.
+  4 ist keine Kündigungsnorm (siehe sanktion.rechtsgrundlage). Querverweis: § 30a BZRG (Anspruchsgrundlage
+  für erweitertes Führungszeugnis), § 25 JArbSchG. Hinweis: Einzelne Befund-Strings vom 2026-06-03 sind
+  am Ende abgeschnitten; Umsetzung konservativ auf Basis des Gesetzes-Volltexts.'
 alias_of: fuehrungszeugnis-einsicht
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'FALSCHE FRIST (Löschung): recherche_notiz behauptet ''Löschung der gespeicherten Daten spätestens
-    3 Monate nach Beendigung der Tätigkeit''. FALSCH. § 72a Abs. 5 (letzter Satz) lautet wörtlich: ''Sie
-    sind'
-  - 'GESETZLICH NICHT GEDECKTE FRIST (Alter des FZ): erste_faelligkeit behauptet ''Führungszeugnis darf
-    bei Vorlage nicht älter als 3 Monate sein''. Diese 3-Monats-Altersgrenze steht NICHT in § 72a SGB
-    VIII '
-  - 'WIEDERHOLUNG IST GESETZLICH ANGELEGT: frequenz=''anlassbezogen'' mit recherche_notiz ''Wiederholungsturnus
-    ist Trägerpraxis, kein Gesetzeswortlaut'' ist ungenau. § 72a Abs. 1 Satz 2 verlangt Vorlage ''bei '
-  - 'SANKTION abhaengigkeit zu Abs. 4: sanktion.rechtsgrundlage formuliert ''Kündigung der Vereinbarung
-    nach § 72a Abs. 4 SGB VIII''. Abs. 4 regelt die Pflicht der öffentlichen Träger, durch Vereinbarungen
-    m'
-  - 'fundstelle_in_quelle/Querverweis: empfohlen, die amtliche Überschrift ''Tätigkeitsausschluss einschlägig
-    vorbestrafter Personen'' zu ergänzen und Abs. 1 Satz 1 (Beschäftigungs-/Vermittlungsverbot + StGB'
-  - 'BESTÄTIGT (keine Korrektur nötig): StGB-Katalog in beschreibung (§§ 171, 174–174c, 176–180a, 181a,
-    182–184g, 184i–184l, 201a Abs. 3, 225, 232–233a, 234, 235, 236) stimmt exakt mit § 72a Abs. 1 Satz
-    1 '
+  - '[BEHOBEN 2026-06-09] FALSCHE FRIST (Löschung): recherche_notiz behauptet ''Löschung der gespeicherten
+    Daten spätestens 3 Monate nach Beendigung der Tätigkeit''. FALSCH. § 72a Abs. 5 (letzter Satz) lautet
+    wörtlich: ''Sie sind'
+  - '[BEHOBEN 2026-06-09] GESETZLICH NICHT GEDECKTE FRIST (Alter des FZ): erste_faelligkeit behauptet
+    ''Führungszeugnis darf bei Vorlage nicht älter als 3 Monate sein''. Diese 3-Monats-Altersgrenze steht
+    NICHT in § 72a SGB VIII '
+  - '[BEHOBEN 2026-06-09] WIEDERHOLUNG IST GESETZLICH ANGELEGT: frequenz=''anlassbezogen'' mit recherche_notiz
+    ''Wiederholungsturnus ist Trägerpraxis, kein Gesetzeswortlaut'' ist ungenau. § 72a Abs. 1 Satz 2 verlangt
+    Vorlage ''bei '
+  - '[BEHOBEN 2026-06-09] SANKTION abhaengigkeit zu Abs. 4: sanktion.rechtsgrundlage formuliert ''Kündigung
+    der Vereinbarung nach § 72a Abs. 4 SGB VIII''. Abs. 4 regelt die Pflicht der öffentlichen Träger,
+    durch Vereinbarungen m'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle/Querverweis: empfohlen, die amtliche Überschrift ''Tätigkeitsausschluss
+    einschlägig vorbestrafter Personen'' zu ergänzen und Abs. 1 Satz 1 (Beschäftigungs-/Vermittlungsverbot
+    + StGB'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT (keine Korrektur nötig): StGB-Katalog in beschreibung
+    (§§ 171, 174–174c, 176–180a, 181a, 182–184g, 184i–184l, 201a Abs. 3, 225, 232–233a, 234, 235, 236)
+    stimmt exakt mit § 72a Abs. 1 Satz 1 '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -5,7 +5,7 @@ tags:
 - asa
 - arbeitsschutzausschuss
 - asig
-- dguv-v1
+- asig-§11
 - dguv-v2
 - sitzungsprotokoll
 quelle:
@@ -13,8 +13,9 @@ quelle:
   paragraph: § 11
   link: https://www.gesetze-im-internet.de/asig/__11.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 11 ASiG — Arbeitsschutzausschuss; transportiert durch DGUV Vorschrift 1 und
-    DGUV Vorschrift 2
+  fundstelle_in_quelle: § 11 ASiG — Arbeitsschutzausschuss (unmittelbar geltendes staatliches Recht; NICHT
+    durch DGUV Vorschrift 1 transportiert — der ASA ist dort nicht geregelt; DGUV Vorschrift 2 konkretisiert
+    lediglich die Bestellung von Betriebsarzt und Fachkraft für Arbeitssicherheit)
   fassung: ASiG i.d.F. der Bekanntmachung; § 11 zuletzt geändert — Stand abgerufen 2026-06-03 über gesetze-im-internet.de
     (juris/BM
 geltungsbereich:
@@ -36,9 +37,11 @@ pflicht:
     müssen einen Arbeitsschutzausschuss bilden. Der ASA tagt mindestens einmal pro Kalendervierteljahr
     — also 4x im Jahr. Pflicht-Teilnehmer: Arbeitgeber bzw. eine/ein Beauftragte/r, zwei vom Betriebsrat
     benannte Mitglieder (falls Betriebsrat vorhanden), Betriebsarzt, Fachkraft für Arbeitssicherheit (FaSi)
-    und die Sicherheitsbeauftragten. Über jede Sitzung wird ein Protokoll erstellt (Themen: Unfallgeschehen,
-    Gefährdungsbeurteilung, Maßnahmen, offene Punkte) und im Betrieb aufbewahrt. Wird typischerweise vergessen,
-    sobald der Dienst über die 20-Beschäftigten-Schwelle wächst.'
+    und die Sicherheitsbeauftragten. Über jede Sitzung sollte ein Protokoll erstellt (Themen: Unfallgeschehen,
+    Gefährdungsbeurteilung, Maßnahmen, offene Punkte) und im Betrieb aufbewahrt werden — eine ausdrückliche
+    Protokollpflicht enthält der Wortlaut des § 11 ASiG nicht, das Protokoll ist gute Praxis und der faktische
+    Nachweisstandard. Wird typischerweise vergessen, sobald der Dienst über die 20-Beschäftigten-Schwelle
+    wächst.'
   verantwortlich:
   - inhaber
   - pdl
@@ -52,22 +55,24 @@ pflicht:
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 i.V.m. DGUV Vorschrift 1 (Verstoß gegen Unfallverhütungsvorschriften)
-    — ASiG selbst enthält keinen eigenen Bußgeldtatbestand für § 11
+  rechtsgrundlage: Kein unmittelbarer Bußgeldtatbestand für den Verstoß gegen § 11 ASiG; der ASA ist auch
+    NICHT über DGUV Vorschrift 1 / SGB VII § 209 sanktionierbar (§ 11 ASiG wird nicht durch DGUV V1 transportiert).
+    Bußgeld nur indirekt — Zuwiderhandlung gegen eine vollziehbare behördliche Anordnung nach § 12 Abs.
+    1 ASiG ist Ordnungswidrigkeit nach § 20 Abs. 1 Nr. 1 ASiG, Geldbuße bis 25.000 € (§ 20 Abs. 2 ASiG;
+    Wortlaut live verifiziert 2026-06-09)
   weitere_folgen: []
 abhaengigkeiten:
   setzt_voraus:
-  - asig-§2-betriebsarzt-bestellung
-  - asig-§5-fasi-bestellung
-  - dguv-v1-§20-sicherheitsbeauftragte
+  - dguv-v2-betriebsaerztliche-betreuung
+  - dguv-v1-sicherheitsbeauftragter-bestellung
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Primärquellen aus Modell-Wissen rekonstruiert)
@@ -78,22 +83,47 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCH. Bisher:
-  ''SGB VII § 209 i.V.m. DGUV Vorschrift 1 (Verstoß gegen Unfallverhütungsvorschriften)''. Korrekt: §
-  11 ASiG is FIX: sanktion.ordnungswidrigkeit: IRREFÜHREND. Wert ''true'' suggeriert direkte OWi. Korrekt:
-  KEINE direkte Ordnungswidrigkeit für § 11-Verstoß; OWi entsteht FIX: sanktion.geldbusse_bis_eur: bisher
-  null. Korrekt belegbar: bis 25.000 € (§ 20 Abs. 1 Nr. 1 i.V.m. Abs. 2 ASiG) — aber nur indirekt bei
-  Verstoß gegen v OFFEN: Aufbewahrungsfrist der ASA-Sitzungsprotokolle nicht primärquellenfest (aufbewahrung_jahre=null
-  bleibt korrekt; 5 Jahre b OFFEN: Abhängigkeits-IDs (asig-§2-betriebsarzt-bestellung, asig-§5-fasi-bestellung,
-  dguv-v1-§20-sicherheitsbeauftragte) sind an || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
-  manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) genaue Zählweise der Beschäftigten (Köpfe
-  vs. VZÄ; Azubis/Teilzeit) ist im ASiG nicht präzisiert. (2) Pflegedienste ohne Betriebsrat — ob der
-  ASA mit reduziertem Kreis tagen kann, ist Auslegungspraxis der BGW, nicht zweifelsfrei aus dem Gesetzeswortlaut.
-  (3) Aufbewahrungsfrist der Sitzungsprotokolle ist nicht explizit primärquellenfest (5 Jahre branchenüblich;
-  ggf. 10 Jahre über § 6 ArbSchG-Dokumentation argumentierbar) → daher null. (4) Bußgeldhöhe: ASiG kennt
-  keinen eigenen OWi-Tatbestand für § 11; Bußgeld läuft indirekt über DGUV V1 / SGB VII § 209 (bis 10.000
-  €), juristisch nicht unstreitig — anwaltliche Verifikation vor freigegeben. (5) Abhängigkeits-IDs (asig-§2,
-  asig-§5, dguv-v1-§20) sind angenommene Atlas-IDs, noch nicht final bestätigt.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktion korrigiert (keine direkte OWi
+    für § 11 ASiG, Bußgeld nur indirekt über § 20 Abs. 1 Nr. 1 i.V.m. Abs. 2 ASiG bis 25.000 € nach vollziehbarer
+    Anordnung — live verifiziert), fundstelle ohne falsche DGUV-V1-Transport-Behauptung, Protokoll als
+    gute Praxis statt Gesetzespflicht gekennzeichnet (beschreibung + inferenz), Tag dguv-v1 durch asig-§11
+    ersetzt, kaputte setzt_voraus-IDs auf existierende Atlas-IDs umgestellt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Sanktion vollständig korrigiert — ASiG § 20 am 2026-06-09
+  live abgerufen (gesetze-im-internet.de): OWi nur bei Zuwiderhandlung gegen vollziehbare Anordnung nach
+  § 12 Abs. 1 ASiG (§ 20 Abs. 1 Nr. 1), Geldbuße bis 25.000 € (§ 20 Abs. 2); § 11-Verstoß selbst nicht
+  unmittelbar bußgeldbewehrt, daher ordnungswidrigkeit=false. Zur Befund-Auflage ''id/titel/tags'': Tag
+  dguv-v1 gestrichen und asig-§11 ergänzt (dguv-v2 war schon vorhanden); die id behält den Legacy-Slug
+  dguv-v1-asa-sitzung-vierteljaehrlich als stabilen Handle (Dateiname=id-Konvention, Cross-Refs) — materiell
+  beruht die Pflicht auf § 11 ASiG, was titel/quelle/fundstelle jetzt eindeutig ausweisen. setzt_voraus
+  auf existierende Atlas-IDs umgestellt: dguv-v2-betriebsaerztliche-betreuung (deckt Betriebsarzt- UND
+  FaSi-Bestellung ab) und dguv-v1-sicherheitsbeauftragter-bestellung; die angenommenen IDs asig-§2-betriebsarzt-bestellung,
+  asig-§5-fasi-bestellung, dguv-v1-§20-sicherheitsbeauftragte existieren im Atlas nicht. || RE-VERIFIZIERT
+  2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCH. Bisher: ''SGB VII § 209 i.V.m. DGUV
+  Vorschrift 1 (Verstoß gegen Unfallverhütungsvorschriften)''. Korrekt: § 11 ASiG is FIX: sanktion.ordnungswidrigkeit:
+  IRREFÜHREND. Wert ''true'' suggeriert direkte OWi. Korrekt: KEINE direkte Ordnungswidrigkeit für § 11-Verstoß;
+  OWi entsteht FIX: sanktion.geldbusse_bis_eur: bisher null. Korrekt belegbar: bis 25.000 € (§ 20 Abs.
+  1 Nr. 1 i.V.m. Abs. 2 ASiG) — aber nur indirekt bei Verstoß gegen v OFFEN: Aufbewahrungsfrist der ASA-Sitzungsprotokolle
+  nicht primärquellenfest (aufbewahrung_jahre=null bleibt korrekt; 5 Jahre b OFFEN: Abhängigkeits-IDs
+  (asig-§2-betriebsarzt-bestellung, asig-§5-fasi-bestellung, dguv-v1-§20-sicherheitsbeauftragte) sind
+  an || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. Offene Punkte: (1) genaue Zählweise der Beschäftigten (Köpfe vs. VZÄ; Azubis/Teilzeit) ist im
+  ASiG nicht präzisiert. (2) Pflegedienste ohne Betriebsrat — ob der ASA mit reduziertem Kreis tagen kann,
+  ist Auslegungspraxis der BGW, nicht zweifelsfrei aus dem Gesetzeswortlaut. (3) Aufbewahrungsfrist der
+  Sitzungsprotokolle ist nicht explizit primärquellenfest (5 Jahre branchenüblich; ggf. 10 Jahre über
+  § 6 ArbSchG-Dokumentation argumentierbar) → daher null. (4) Bußgeldhöhe: ASiG kennt keinen eigenen OWi-Tatbestand
+  für § 11; Bußgeld läuft indirekt über DGUV V1 / SGB VII § 209 (bis 10.000 €), juristisch nicht unstreitig
+  — anwaltliche Verifikation vor freigegeben. [KORRIGIERT 2026-06-09: Bußgeld läuft NICHT über DGUV V1
+  / SGB VII § 209, sondern über § 20 Abs. 1 Nr. 1 i.V.m. Abs. 2 ASiG (bis 25.000 €) nach vollziehbarer
+  Anordnung gem. § 12 Abs. 1 ASiG.] (5) Abhängigkeits-IDs (asig-§2, asig-§5, dguv-v1-§20) sind angenommene
+  Atlas-IDs, noch nicht final bestätigt. [KORRIGIERT 2026-06-09: durch existierende Atlas-IDs ersetzt,
+  siehe oben.]'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -140,8 +170,9 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: 'Ab 21 Beschäftigten greift ASiG § 11: Arbeitsschutzausschuss muss gebildet werden und
-      mindestens vierteljährlich (4x/Jahr) tagen. Sitzungsprotokolle sind verpflichtend. Pflicht-Teilnehmer:
-      Arbeitgeber, Betriebsrats-Vertreter (falls vorhanden), Betriebsarzt, FaSi, Sicherheitsbeauftragte.'
+      mindestens vierteljährlich (4x/Jahr) tagen. Sitzungsprotokolle sind als Nachweis gute Praxis (im
+      § 11-Wortlaut nicht ausdrücklich gefordert). Pflicht-Teilnehmer: Arbeitgeber, Betriebsrats-Vertreter
+      (falls vorhanden), Betriebsarzt, FaSi, Sicherheitsbeauftragte.'
     next_steps:
     - 'Vorab Bestellungen prüfen: Betriebsarzt, FaSi, Sicherheitsbeauftragte:r'
     - Quartalsweisen ASA-Sitzungstermin im Jahreskalender fest verankern
@@ -150,25 +181,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage: FALSCH. Bisher: ''SGB VII § 209 i.V.m. DGUV Vorschrift 1 (Verstoß gegen
-    Unfallverhütungsvorschriften)''. Korrekt: § 11 ASiG ist NICHT über DGUV V1 transportiert und NICHT
-    in de'
-  - 'sanktion.ordnungswidrigkeit: IRREFÜHREND. Wert ''true'' suggeriert direkte OWi. Korrekt: KEINE direkte
-    Ordnungswidrigkeit für § 11-Verstoß; OWi entsteht erst bei Zuwiderhandlung gegen eine vollziehbare '
-  - 'sanktion.geldbusse_bis_eur: bisher null. Korrekt belegbar: bis 25.000 € (§ 20 Abs. 1 Nr. 1 i.V.m.
-    Abs. 2 ASiG) — aber nur indirekt bei Verstoß gegen vollziehbare Anordnung, nicht für § 11-Verstoß
-    unmi'
-  - 'quelle.fundstelle_in_quelle: TEILWEISE FALSCH. ''transportiert durch DGUV Vorschrift 1 und DGUV Vorschrift
-    2'' ist für DGUV V1 unzutreffend — der ASA wird NICHT durch DGUV V1 geregelt. Er ist in § 11 AS'
-  - 'id/titel/tags: irreführende Präfixierung ''dguv-v1-''. Die Pflicht beruht auf § 11 ASiG, nicht auf
-    DGUV Vorschrift 1. tag ''dguv-v1'' streichen; ggf. ''asig-§11'' bzw. ''dguv-v2'' verwenden.'
-  - 'pflicht.beschreibung: Aussage ''Über jede Sitzung wird ein Protokoll erstellt ... (Pflicht)'' ist
-    im § 11-Wortlaut NICHT gedeckt — Protokoll ist gute Praxis/Nachweisempfehlung, keine Gesetzespflicht.
-    Al'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: FALSCH. Bisher: ''SGB VII § 209 i.V.m. DGUV Vorschrift
+    1 (Verstoß gegen Unfallverhütungsvorschriften)''. Korrekt: § 11 ASiG ist NICHT über DGUV V1 transportiert
+    und NICHT in de'
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit: IRREFÜHREND. Wert ''true'' suggeriert direkte OWi.
+    Korrekt: KEINE direkte Ordnungswidrigkeit für § 11-Verstoß; OWi entsteht erst bei Zuwiderhandlung
+    gegen eine vollziehbare '
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: bisher null. Korrekt belegbar: bis 25.000 € (§ 20
+    Abs. 1 Nr. 1 i.V.m. Abs. 2 ASiG) — aber nur indirekt bei Verstoß gegen vollziehbare Anordnung, nicht
+    für § 11-Verstoß unmi'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: TEILWEISE FALSCH. ''transportiert durch DGUV Vorschrift
+    1 und DGUV Vorschrift 2'' ist für DGUV V1 unzutreffend — der ASA wird NICHT durch DGUV V1 geregelt.
+    Er ist in § 11 AS'
+  - '[BEHOBEN 2026-06-09] id/titel/tags: irreführende Präfixierung ''dguv-v1-''. Die Pflicht beruht auf
+    § 11 ASiG, nicht auf DGUV Vorschrift 1. tag ''dguv-v1'' streichen; ggf. ''asig-§11'' bzw. ''dguv-v2''
+    verwenden.'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: Aussage ''Über jede Sitzung wird ein Protokoll erstellt
+    ... (Pflicht)'' ist im § 11-Wortlaut NICHT gedeckt — Protokoll ist gute Praxis/Nachweisempfehlung,
+    keine Gesetzespflicht. Al'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

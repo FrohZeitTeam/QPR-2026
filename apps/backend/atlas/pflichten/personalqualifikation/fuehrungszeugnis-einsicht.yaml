@@ -12,10 +12,12 @@ quelle:
   paragraph: § 72a
   link: https://www.gesetze-im-internet.de/sgb_8/__72a.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Abs. 1 (Tätigkeitsausschluss), Abs. 3-4 (Einsichtnahme bei Trägern/Vereinbarungen),
-    Abs. 5 (Datenspeicherung)
+  fundstelle_in_quelle: Abs. 1 = Tätigkeitsausschluss einschlägig Vorbestrafter (öffentliche Träger);
+    Abs. 2 = Vereinbarungen mit Trägern der freien Jugendhilfe (hauptamtlich Beschäftigte); Abs. 3-4 =
+    Einsichtnahme/Vereinbarungen bei neben- und ehrenamtlichen Tätigkeiten; Abs. 5 = Datenerhebung, -speicherung
+    und Löschung
   fassung: SGB VIII i.d.F. zuletzt geändert; § 72a Abs. 5 in der seit der Reform des Vormundschafts-/Betreuungsrechts
-    (G. v. 04.05.
+    (G. v. 04.05.2021) geltenden Fassung
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,13 +31,19 @@ geltungsbereich:
 pflicht:
   art: nachweis
   beschreibung: 'Vor Einstellung von Mitarbeitenden, die in nicht nur gelegentlichem Kontakt mit minderjährigen
-    Klient:innen stehen (insbesondere Kinderintensivpflege, Familienpflege mit Kindern im Haushalt), muss
-    der Pflegedienst Einsicht in ein erweitertes Führungszeugnis nach § 30a BZRG nehmen. Geprüft wird,
-    ob einschlägige Verurteilungen nach den in § 72a Abs. 1 SGB VIII genannten Straftatbeständen (u.a.
-    Sexualdelikte, Misshandlung Schutzbefohlener) vorliegen — wer einschlägig vorbestraft ist, darf nicht
-    eingesetzt werden. Gespeichert werden dürfen nur: Datum der Einsicht, dass Einsicht erfolgte, und
-    ob einschlägige Verurteilungen vorliegen — NICHT das Führungszeugnis selbst. Die Daten sind spätestens
-    3 Monate nach Beendigung der Tätigkeit zu löschen.'
+    Klient:innen stehen (insbesondere Kinderintensivpflege, Familienpflege mit Kindern im Haushalt), ist
+    Einsicht in ein erweitertes Führungszeugnis nach § 30a BZRG zu nehmen. Verbindlichkeit: § 72a SGB
+    VIII adressiert direkt nur Träger der öffentlichen Jugendhilfe und — über Vereinbarungen nach § 72a
+    Abs. 2 und Abs. 4 SGB VIII — Träger der freien Jugendhilfe; eine unmittelbare gesetzliche Pflicht
+    trifft den ambulanten Pflegedienst nur, wenn er Leistungen der Jugendhilfe erbringt oder per Vereinbarung
+    eingebunden ist — ansonsten dringend empfohlene gute Praxis. Geprüft wird, ob einschlägige Verurteilungen
+    nach den in § 72a Abs. 1 SGB VIII genannten Straftatbeständen (§§ 171, 174 bis 174c, 176 bis 180a,
+    181a, 182 bis 184g, 184i bis 184l, 201a Abs. 3, 225, 232 bis 233a, 234, 235, 236 StGB; u.a. Sexualdelikte,
+    Misshandlung Schutzbefohlener) vorliegen — wer einschlägig vorbestraft ist, darf nicht eingesetzt
+    werden. Gespeichert werden dürfen nur: Datum der Einsicht, dass Einsicht erfolgte, und ob einschlägige
+    Verurteilungen vorliegen — NICHT das Führungszeugnis selbst. Die Daten sind unverzüglich zu löschen,
+    wenn im Anschluss an die Einsichtnahme keine Tätigkeit wahrgenommen wird; andernfalls spätestens sechs
+    Monate nach der letztmaligen Ausübung der Tätigkeit (§ 72a Abs. 5 SGB VIII).'
   verantwortlich:
   - inhaber
   - pdl
@@ -50,7 +58,8 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: keine direkte Bußgeldnorm in § 72a SGB VIII; faktische Folgen über Vereinbarungen nach
-    § 72a Abs. 4 SGB VIII und allg. zivil-/vertragsrechtliche Haftung
+    § 72a Abs. 2 SGB VIII (hauptamtlich Beschäftigte) und § 72a Abs. 4 SGB VIII (neben-/ehrenamtlich Tätige)
+    sowie allg. zivil-/vertragsrechtliche Haftung
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -64,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — § 72a SGB VIII situativ bei Kinderintensivpflege/Familienpflege; ohne Live-Web
@@ -76,6 +85,18 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Löschfrist auf aktuelle Fassung § 72a
+    Abs. 5 SGB VIII korrigiert (unverzüglich bzw. spätestens sechs Monate nach letztmaliger Ausübung statt
+    3 Monate, auch in recherche_notiz/Inferenz); Fundstelle nach Absätzen 1-5 präzisiert; Verbindlichkeit
+    in Beschreibung auf Adressatenkreis des § 72a SGB VIII entschärft; Sanktions-Rechtsgrundlage um §
+    72a Abs. 2 SGB VIII ergänzt; StGB-Straftatenkatalog des Abs. 1 ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: LÖSCHFRIST VERALTET: ''spätestens 3 Monate
   nach Beendigung der Tätigkeit'' (in pflicht.beschreibung und recherche_notiz) ist die ALTE Fassung.
   Aktuell § FIX: FUNDSTELLE_IN_QUELLE ungenau: ''Abs. 3-4 (Einsichtnahme bei Trägern/Vereinbarungen)''
@@ -86,12 +107,13 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: LÖSCHFRIST VER
   Frist; Abs. 1 verlangt Einsicht ''in regelmäßigen Abständen'' bei lauf || Recherche ohne Live-Web-Tools
   — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) konkrete
   Wiederholungs-Frequenz — § 72a SGB VIII fixiert keine Frist, 5-Jahres-Praxis ist verbreitet aber nicht
-  gesetzlich. Daher hier anlassbezogen. (2) Aufbewahrungsfrist 3 Monate nach Tätigkeitsende laut § 72a
-  Abs. 5 SGB VIII — daher aufbewahrung_jahre=null, da nicht in Jahren ausdrückbar; im Vorlagentext klären.
-  (3) Nicht einschlägig in reiner Erwachsenenpflege — Branchen-Filter eng halten. (4) Pflicht greift formal
-  nur bei Trägern, die Leistungen der Jugendhilfe erbringen oder per Vereinbarung nach § 72a Abs. 4 SGB
-  VIII eingebunden sind — bei reinen SGB-V-HKP-Leistungen für Kinder ist die direkte Anwendbarkeit umstritten,
-  gute Praxis aber dringend empfohlen.'
+  gesetzlich. Daher hier anlassbezogen. (2) Löschfrist nach § 72a Abs. 5 SGB VIII n.F.: unverzüglich,
+  wenn keine Tätigkeit folgt, andernfalls spätestens sechs Monate nach der letztmaligen Ausübung der Tätigkeit
+  (alte 3-Monats-Frist überholt) — daher aufbewahrung_jahre=null, da nicht in Jahren ausdrückbar; im Vorlagentext
+  klären. (3) Nicht einschlägig in reiner Erwachsenenpflege — Branchen-Filter eng halten. (4) Pflicht
+  greift formal nur bei Trägern, die Leistungen der Jugendhilfe erbringen oder per Vereinbarung nach §
+  72a Abs. 4 SGB VIII eingebunden sind — bei reinen SGB-V-HKP-Leistungen für Kinder ist die direkte Anwendbarkeit
+  umstritten, gute Praxis aber dringend empfohlen.'
 inferenz:
 - wenn:
     branche:
@@ -105,7 +127,8 @@ inferenz:
     next_steps:
     - Prozess 'Einsichtnahme erweitertes Führungszeugnis' in Personaleinstellungs-Workflow verankern
     - Vermerk-Vorlage für Personalakte erstellen (nur Datum/Einsicht erfolgt/keine einschlägigen Verurteilungen)
-    - Löschroutine 3 Monate nach Tätigkeitsende etablieren
+    - Löschroutine nach § 72a Abs. 5 SGB VIII etablieren (unverzüglich bzw. spätestens sechs Monate nach
+      letztmaliger Ausübung der Tätigkeit)
     review_in_monaten: 12
 - wenn:
     branche:
@@ -141,25 +164,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'LÖSCHFRIST VERALTET: ''spätestens 3 Monate nach Beendigung der Tätigkeit'' (in pflicht.beschreibung
-    und recherche_notiz) ist die ALTE Fassung. Aktuell § 72a Abs. 5 SGB VIII: ''Die Daten sind spätestens
-    S'
-  - 'FUNDSTELLE_IN_QUELLE ungenau: ''Abs. 3-4 (Einsichtnahme bei Trägern/Vereinbarungen)'' präzisieren
-    zu: Abs. 1 = Tätigkeitsausschluss öffentliche Träger; Abs. 2 = Vereinbarung mit Trägern der freien
-    Jugen'
-  - 'VERBINDLICHKEIT ÜBERZEICHNET: pflicht.beschreibung ''muss der Pflegedienst Einsicht ... nehmen''
-    suggeriert direkte gesetzliche Pflicht für jeden ambulanten Pflegedienst. § 72a SGB VIII adressiert
-    direk'
-  - 'abgerufen aktualisieren: quelle.abgerufen ''2026-05-31'' -> ''2026-06-03'' (sowie Historien-/recherche_notiz-Daten
-    konsistent halten).'
-  - 'SANKTION-Rechtsgrundlage ergänzen: neben Abs. 4 auch § 72a Abs. 2 SGB VIII (Vereinbarung für hauptamtlich
-    Beschäftigte) nennen — für Pflegedienst-Hauptpersonal der einschlägigere Vereinbarungs-Absatz.'
-  - 'STRAFTATBESTÄNDE optional präzisieren: Abs. 1 verweist auf §§ 171, 174 bis 174c, 176 bis 180a, 181a,
-    182 bis 184g, 184i bis 184l, 201a Abs. 3, 225, 232 bis 233a, 234, 235, 236 StGB (Sexualdelikte, Mis'
+  - '[BEHOBEN 2026-06-09] LÖSCHFRIST VERALTET: ''spätestens 3 Monate nach Beendigung der Tätigkeit'' (in
+    pflicht.beschreibung und recherche_notiz) ist die ALTE Fassung. Aktuell § 72a Abs. 5 SGB VIII: ''Die
+    Daten sind spätestens S'
+  - '[BEHOBEN 2026-06-09] FUNDSTELLE_IN_QUELLE ungenau: ''Abs. 3-4 (Einsichtnahme bei Trägern/Vereinbarungen)''
+    präzisieren zu: Abs. 1 = Tätigkeitsausschluss öffentliche Träger; Abs. 2 = Vereinbarung mit Trägern
+    der freien Jugen'
+  - '[BEHOBEN 2026-06-09] VERBINDLICHKEIT ÜBERZEICHNET: pflicht.beschreibung ''muss der Pflegedienst Einsicht
+    ... nehmen'' suggeriert direkte gesetzliche Pflicht für jeden ambulanten Pflegedienst. § 72a SGB VIII
+    adressiert direk'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] abgerufen aktualisieren: quelle.abgerufen ''2026-05-31''
+    -> ''2026-06-03'' (sowie Historien-/recherche_notiz-Daten konsistent halten).'
+  - '[BEHOBEN 2026-06-09] SANKTION-Rechtsgrundlage ergänzen: neben Abs. 4 auch § 72a Abs. 2 SGB VIII (Vereinbarung
+    für hauptamtlich Beschäftigte) nennen — für Pflegedienst-Hauptpersonal der einschlägigere Vereinbarungs-Absatz.'
+  - '[BEHOBEN 2026-06-09] STRAFTATBESTÄNDE optional präzisieren: Abs. 1 verweist auf §§ 171, 174 bis 174c,
+    176 bis 180a, 181a, 182 bis 184g, 184i bis 184l, 201a Abs. 3, 225, 232 bis 233a, 234, 235, 236 StGB
+    (Sexualdelikte, Mis'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

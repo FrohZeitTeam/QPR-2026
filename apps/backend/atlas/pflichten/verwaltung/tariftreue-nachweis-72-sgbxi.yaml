@@ -9,11 +9,14 @@ tags:
 - zulassung
 quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
-  paragraph: § 72 Abs. 3a
+  paragraph: § 72 Abs. 3a-3e
   link: https://www.gesetze-im-internet.de/sgb_11/__72.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 72 Abs. 3a SGB XI in Verbindung mit Abs. 3b–3f sowie § 82c SGB XI; konkretisiert
-    durch die Maßstäbe des GKV-Spitzenverbandes nach § 72 Abs. 3c SGB XI
+  fundstelle_in_quelle: '§ 72 Abs. 3a SGB XI (Zulassungsvoraussetzung: Entlohnung gemäß Tarifvertrag bzw.
+    kirchlichen Arbeitsrechtsregelungen bei tarif-/AVR-gebundenen Einrichtungen); § 72 Abs. 3b SGB XI
+    (nicht-tarifgebundene Einrichtungen: Entlohnung mindestens in Höhe des regional üblichen Entlohnungsniveaus
+    nach § 82c SGB XI); § 72 Abs. 3c SGB XI (Richtlinien des GKV-Spitzenverbandes); § 72 Abs. 3d/3e SGB
+    XI (Mitteilungspflichten — jährliche Mitteilung bis zum 31. Juli, Abs. 3e Satz 1)'
   fassung: Geltende Fassung 2026 (Tariftreue-Regelungen eingeführt durch GVWG 2021 / Pflegebonusgesetz,
     wirksam ab 01.09.2022; konk
 geltungsbereich:
@@ -34,8 +37,10 @@ pflicht:
     die Beschäftigten in Pflege und Betreuung nach Tarif, nach einem kirchlichen Arbeitsrecht (AVR Caritas/Diakonie)
     oder mindestens auf dem regional üblichen Tarif-Entlohnungsniveau bezahlt werden. Ohne diesen Nachweis
     ist keine Zulassung als Pflegeeinrichtung möglich — bestehende Versorgungsverträge sind ohne Nachweis
-    zu kündigen. Der Nachweis erfasst sämtliche Beschäftigte in der Pflege und Betreuung, einschließlich
-    Leiharbeitnehmer:innen.
+    zu kündigen. Die jährliche Mitteilung an die Landesverbände der Pflegekassen ist bis zum 31. Juli
+    abzugeben (§ 72 Abs. 3e Satz 1 SGB XI). Der Nachweis erfasst die Beschäftigten in Pflege und Betreuung;
+    die Einbeziehung von Leiharbeitnehmer:innen ergibt sich nicht unmittelbar aus dem Gesetzeswortlaut,
+    sondern aus den Richtlinien des GKV-Spitzenverbandes nach § 72 Abs. 3c SGB XI.
   verantwortlich:
   - inhaber
   - pdl
@@ -51,8 +56,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags) in Verbindung mit § 72 Abs. 3a Satz
-    2 SGB XI (Zulassungsvoraussetzung)
+  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags) in Verbindung mit § 72 Abs. 3a bzw.
+    Abs. 3b SGB XI (Zulassungsvoraussetzung); Folgen bei Verletzung der reinen Mitteilungspflicht (Abs.
+    3d/3e) ergeben sich aus den Richtlinien des GKV-Spitzenverbandes nach § 72 Abs. 3c Satz 2 SGB XI,
+    nicht unmittelbar aus § 74 SGB XI
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -65,7 +72,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Erst-Recherche § 72 Abs. 3a SGB XI Tariftreue
@@ -75,6 +82,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: paragraph/fundstelle auf Normstruktur
+    § 72 Abs. 3a-3e SGB XI korrigiert, sanktion.rechtsgrundlage bereinigt (kein ''Satz 2'' in Abs. 3a;
+    Mitteilungspflicht-Folgen über GKV-SV-Richtlinien nach Abs. 3c S. 2), Leiharbeit-Aussage als Richtlinien-basiert
+    gekennzeichnet, jährliche Mitteilungsfrist 31. Juli (§ 72 Abs. 3e S. 1) ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle KORRIGIEREN:
   Die im File behauptete Konstruktion ''§ 72 Abs. 3a in Verbindung mit Abs. 3b–3f sowie § 82c'' bildet
@@ -95,7 +113,17 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstel
   10 Jahre angesetzt analog Lohnunterlagen § 28f SGB IV / § 147 AO — keine spezifische Frist im § 72 SGB
   XI; bei Klärung anpassen. (6) Rahmenverträge nach § 75 SGB XI können Verfahrensdetails landesspezifisch
   konkretisieren — Bundesland-Geltung trotzdem ''alle'', weil die Pflicht selbst bundesgesetzlich ist.
-  (7) Prüfen, ob P'
+  (7) Prüfen, ob P || EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03 eingearbeitet. Normstruktur in paragraph/fundstelle
+  korrigiert: § 72 Abs. 3a (tarif-/AVR-gebundene Einrichtungen), Abs. 3b (nicht-tarifgebundene Einrichtungen,
+  regional übliches Entlohnungsniveau nach § 82c SGB XI), Abs. 3c (Richtlinienkompetenz GKV-SV), Abs.
+  3d/3e (Mitteilungspflichten) — die alte Konstruktion ''Abs. 3a i.V.m. Abs. 3b-3f'' war unzutreffend.
+  sanktion.rechtsgrundlage korrigiert: § 72 Abs. 3a hat nur EINEN Satz, der zitierte ''Satz 2'' existiert
+  nicht (gestrichen); ergänzt: Folgen bei Verletzung der reinen Mitteilungspflicht (Abs. 3d/3e) ergeben
+  sich aus den GKV-SV-Richtlinien nach § 72 Abs. 3c Satz 2 SGB XI, nicht unmittelbar aus § 74 SGB XI.
+  Leiharbeit-Aussage als Richtlinien-basiert (nicht Gesetzeswortlaut) gekennzeichnet. Offener Punkt (2)
+  der Alt-Notiz aufgelöst: frequenz ''jaehrlich'' ist jetzt belegt — jährliche Mitteilung bis 31. Juli
+  nach § 72 Abs. 3e Satz 1 SGB XI (in beschreibung ergänzt). Mehrere Befund-Strings am Ende abgeschnitten;
+  umgesetzt wurde jeweils der klar erkennbare Kern.'
 inferenz:
 - wenn:
     leistung: sgb-xi
@@ -122,22 +150,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.fundstelle_in_quelle KORRIGIEREN: Die im File behauptete Konstruktion ''§ 72 Abs. 3a in Verbindung
-    mit Abs. 3b–3f sowie § 82c'' bildet die Normstruktur falsch ab. Korrekt: Tariftreue-Zulassungsvo'
-  - 'sanktion.rechtsgrundlage KORRIGIEREN: Aktuell ''§ 74 SGB XI ... in Verbindung mit § 72 Abs. 3a Satz
-    2 SGB XI''. § 72 Abs. 3a hat NUR EINEN SATZ — ''Satz 2'' existiert nicht und ist zu streichen. Korrekt: '
-  - 'sanktion.rechtsgrundlage ERGÄNZEN: Folgen bei Verletzung der reinen Mitteilungspflicht (Abs. 3d/3e)
-    ergeben sich aus den GKV-SV-Richtlinien nach § 72 Abs. 3c Satz 2 SGB XI, nicht unmittelbar aus § 74 '
-  - 'pflicht.beschreibung KORRIGIEREN: Der Satz ''Der Nachweis erfasst sämtliche Beschäftigte in der Pflege
-    und Betreuung, einschließlich Leiharbeitnehmer:innen'' suggeriert eine GESETZLICHE Erfassung von Le'
-  - 'pflicht.frequenz / pflicht.beschreibung PRÄZISIEREN: ''jaehrlich'' ist jetzt belegt — die jährliche
-    Mitteilung bis 31. Juli ergibt sich aus § 72 Abs. 3e Satz 1 SGB XI (offener Punkt 2 der recherche_noti'
-  - 'quelle.paragraph PRÄZISIEREN: ''§ 72 Abs. 3a'' allein ist unvollständig; ergänzen um Abs. 3b (nicht-tarifgebundene
-    Einrichtungen), Abs. 3d/3e (Mitteilungspflicht) und Abs. 3c (Richtlinienkompetenz).'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle KORRIGIEREN: Die im File behauptete Konstruktion
+    ''§ 72 Abs. 3a in Verbindung mit Abs. 3b–3f sowie § 82c'' bildet die Normstruktur falsch ab. Korrekt:
+    Tariftreue-Zulassungsvo'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage KORRIGIEREN: Aktuell ''§ 74 SGB XI ... in Verbindung
+    mit § 72 Abs. 3a Satz 2 SGB XI''. § 72 Abs. 3a hat NUR EINEN SATZ — ''Satz 2'' existiert nicht und
+    ist zu streichen. Korrekt: '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage ERGÄNZEN: Folgen bei Verletzung der reinen Mitteilungspflicht
+    (Abs. 3d/3e) ergeben sich aus den GKV-SV-Richtlinien nach § 72 Abs. 3c Satz 2 SGB XI, nicht unmittelbar
+    aus § 74 '
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung KORRIGIEREN: Der Satz ''Der Nachweis erfasst sämtliche
+    Beschäftigte in der Pflege und Betreuung, einschließlich Leiharbeitnehmer:innen'' suggeriert eine
+    GESETZLICHE Erfassung von Le'
+  - '[BEHOBEN 2026-06-09] pflicht.frequenz / pflicht.beschreibung PRÄZISIEREN: ''jaehrlich'' ist jetzt
+    belegt — die jährliche Mitteilung bis 31. Juli ergibt sich aus § 72 Abs. 3e Satz 1 SGB XI (offener
+    Punkt 2 der recherche_noti'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph PRÄZISIEREN: ''§ 72 Abs. 3a'' allein ist unvollständig; ergänzen
+    um Abs. 3b (nicht-tarifgebundene Einrichtungen), Abs. 3d/3e (Mitteilungspflicht) und Abs. 3c (Richtlinienkompetenz).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

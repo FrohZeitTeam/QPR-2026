@@ -68,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst via qm-research-agent v1.0.0 (claude-opus-4-7), Welle rollen, ohne Live-Web-Tools
@@ -91,6 +91,10 @@ historie:
     20 Beschäftigten, also ab 21'') dur'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): geltungsbereich.groesse.min_beschaeftigte: 21 -> 50
   (pauschale Bestellpflicht ab 50 Beschäftigten nach § 22 Abs. 1 Satz 1 SGB VII n.F., in Kraft 29.05.2026;
   verifiziert gesetze-im-internet.de + dejure.org) | pflicht.beschreibung: veraltete 20+-Schwelle (''ab
@@ -134,3 +138,8 @@ validierung:
     Live bestaetigt: BGBl. 2026 I Nr. 140, Art. 3 des EU-2024/2748-Durchfuehrungsgesetzes, in Kraft 29.05'
   - remaining-Hinweise (Schema bildet bedingte Pflicht 20-49 nicht ab; alias_of-Ziel separat pruefen)
     sind berechtigte, nicht-blockierende Folgeaufgaben, keine Fehler der Korrektur.
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

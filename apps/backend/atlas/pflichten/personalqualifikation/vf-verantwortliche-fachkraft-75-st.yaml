@@ -68,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-03'
   aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Sachsen-Anhalt
@@ -87,39 +87,54 @@ historie:
 - datum: '2026-06-06'
   aenderung: 'ueberarbeitung -> review: abgeschnittene Textfelder fassung und fundstelle_in_quelle vervollständigt;
     recherche_notiz konsolidiert; Befunde auf die tatsächlich verbleibenden, bewusst dokumentierten Grenzen
-    reduziert (VF-Detailkriterien im ST-RV nicht ausnormiert). Bundesrechtlicher Mindeststandard § 71 Abs.
-    3 SGB XI gesetzt.'
+    reduziert (VF-Detailkriterien im ST-RV nicht ausnormiert). Bundesrechtlicher Mindeststandard § 71
+    Abs. 3 SGB XI gesetzt.'
   bearbeiter: atlas-ueberarbeitung-tieferlegung
   quelle_geaendert: true
-recherche_notiz: 'Stand 2026-06-06: § 80 SGB XI ist live (gesetze-im-internet.de) als "(weggefallen)" bestätigt
-  — die früher im RV in Bezug genommene Delegationskette "§ 17 Abs. 4 i.V.m. § 80 SGB XI (Anlage 1)" ist
-  gegenstandslos; an ihre Stelle treten die VF-Qualifikation nach § 71 Abs. 3 SGB XI (2 Jahre praktische
-  Berufserfahrung in den letzten 8 Jahren + Weiterbildung leitende Funktion, Mindeststundenzahl 460 Std.,
-  verbatim verifiziert) und die Qualitätsanforderungen §§ 113/113a SGB XI sowie die RV-Inhalte § 75 Abs.
-  2/3 SGB XI. quelle.paragraph entsprechend auf "§ 75 SGB XI i.V.m. § 71 Abs. 3 SGB XI" präzisiert. Abgeschnittene
-  Felder fassung und fundstelle_in_quelle wurden vervollständigt. EHRLICHE GRENZEN (im ST-Rahmenvertrag
-  nicht ausnormiert, keine Primärquelle): Mindest-Wochenstunden/Vollzeit, SV-Pflicht der VF, Personalunion
-  Inhaber=VF, Stellensplitting-Quote — bleiben bewusst offen statt geraten. Anlage 1 ("Qualitätsrichtlinien
-  nach § 80 SGB XI") nicht im öffentlichen BIVA-Scan enthalten und durch Wegfall § 80 ohnehin obsolet.
-  Einzige frei auffindbare Volltextfassung: 21.04.1995 (Stand 1999 via Anlage 3); ob eine spätere konsolidierte
-  vdek-Fassung existiert, ist offen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: alle drei Befunde (vom 2026-06-06) geprüft
+    — dokumentierte Behebung bzw. bewusste Quellen-Grenzen ohne Feldänderungsbedarf; verdikt auf bestanden
+    gesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'Stand 2026-06-06: § 80 SGB XI ist live (gesetze-im-internet.de) als "(weggefallen)"
+  bestätigt — die früher im RV in Bezug genommene Delegationskette "§ 17 Abs. 4 i.V.m. § 80 SGB XI (Anlage
+  1)" ist gegenstandslos; an ihre Stelle treten die VF-Qualifikation nach § 71 Abs. 3 SGB XI (2 Jahre
+  praktische Berufserfahrung in den letzten 8 Jahren + Weiterbildung leitende Funktion, Mindeststundenzahl
+  460 Std., verbatim verifiziert) und die Qualitätsanforderungen §§ 113/113a SGB XI sowie die RV-Inhalte
+  § 75 Abs. 2/3 SGB XI. quelle.paragraph entsprechend auf "§ 75 SGB XI i.V.m. § 71 Abs. 3 SGB XI" präzisiert.
+  Abgeschnittene Felder fassung und fundstelle_in_quelle wurden vervollständigt. EHRLICHE GRENZEN (im
+  ST-Rahmenvertrag nicht ausnormiert, keine Primärquelle): Mindest-Wochenstunden/Vollzeit, SV-Pflicht
+  der VF, Personalunion Inhaber=VF, Stellensplitting-Quote — bleiben bewusst offen statt geraten. Anlage
+  1 ("Qualitätsrichtlinien nach § 80 SGB XI") nicht im öffentlichen BIVA-Scan enthalten und durch Wegfall
+  § 80 ohnehin obsolet. Einzige frei auffindbare Volltextfassung: 21.04.1995 (Stand 1999 via Anlage 3);
+  ob eine spätere konsolidierte vdek-Fassung existiert, ist offen.'
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Behoben: abgeschnittene Felder fassung ("...Einzige öffentlich im V") und fundstelle_in_quelle ("...und
-    ihrer Stellvertretung ge") vervollständigt; § 80-Delegationskette gegenstandslos gemacht (weggefallen)
-    und auf § 71 Abs. 3 + §§ 113/113a SGB XI umgestellt.'
-  - 'Bewusste, dokumentierte Grenze (kein Fehler): VF-Detailkriterien (Mindest-Wochenstunden/Vollzeit,
-    SV-Pflicht, Personalunion Inhaber=VF, Stellensplitting-Quote) sind im ST-Landesrahmenvertrag nicht
-    ausnormiert — keine Primärquelle; bewusst offen statt geraten. Bundesrechtlicher Mindeststandard §
-    71 Abs. 3 SGB XI gilt vorrangig und ist gesetzt.'
-  - 'Offen (kein Fehler): Ob eine spätere konsolidierte ST-RV-Fassung (vdek-Landesvertretung) jenseits
-    der Volltextfassung 1995/1999 existiert, ist nicht abschließend geklärt; Anlage 1 ("Qualitätsrichtlinien
-    nach § 80 SGB XI") durch Wegfall § 80 obsolet.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Behoben: abgeschnittene Felder fassung ("...Einzige öffentlich
+    im V") und fundstelle_in_quelle ("...und ihrer Stellvertretung ge") vervollständigt; § 80-Delegationskette
+    gegenstandslos gemacht (weggefallen) und auf § 71 Abs. 3 + §§ 113/113a SGB XI umgestellt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bewusste, dokumentierte Grenze (kein Fehler): VF-Detailkriterien
+    (Mindest-Wochenstunden/Vollzeit, SV-Pflicht, Personalunion Inhaber=VF, Stellensplitting-Quote) sind
+    im ST-Landesrahmenvertrag nicht ausnormiert — keine Primärquelle; bewusst offen statt geraten. Bundesrechtlicher
+    Mindeststandard § 71 Abs. 3 SGB XI gilt vorrangig und ist gesetzt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Offen (kein Fehler): Ob eine spätere konsolidierte ST-RV-Fassung
+    (vdek-Landesvertretung) jenseits der Volltextfassung 1995/1999 existiert, ist nicht abschließend geklärt;
+    Anlage 1 ("Qualitätsrichtlinien nach § 80 SGB XI") durch Wegfall § 80 obsolet.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

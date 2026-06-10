@@ -17,11 +17,12 @@ quelle:
   link: https://www.gesetze-im-internet.de/arbmedvv/__6.html
   abgerufen: '2026-06-06'
   fundstelle_in_quelle: 'ArbMedVV § 6 Abs. 2 Satz 3 (Impfangebot als Bestandteil der arbeitsmedizinischen
-    Vorsorge) i.V.m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb (Pflicht-/Angebotsvorsorge bei
-    HBV-Exposition); ausgeloest durch die Gefaehrdungsbeurteilung Biostoffe nach BioStoffV § 7/§ 8. TRBA
-    250 ordnet die ambulante Pflege Schutzstufe 2 zu. Hinweis: Eine spezifische DGUV-Information mit der
-    Nummer 250-014 als einschlaegiges Hep-B-Impfangebot-Dokument ist NICHT bestaetigt (Live-Recherche fand
-    DGUV 207-024 ''Risiko Nadelstich'' und DGUV 209-054); tragend sind ArbMedVV/BioStoffV, nicht eine DGUV-Nummer.'
+    Vorsorge) i.V.m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. bb (Pflicht-/Angebotsvorsorge
+    bei HBV-Exposition); ausgeloest durch die Gefaehrdungsbeurteilung Biostoffe nach BioStoffV § 7/§ 8.
+    TRBA 250 ordnet die ambulante Pflege Schutzstufe 2 zu. Hinweis: Eine spezifische DGUV-Information
+    mit der Nummer 250-014 als einschlaegiges Hep-B-Impfangebot-Dokument ist NICHT bestaetigt (Live-Recherche
+    fand DGUV 207-024 ''Risiko Nadelstich'' und DGUV 209-054); tragend sind ArbMedVV/BioStoffV, nicht
+    eine DGUV-Nummer.'
   fassung: ArbMedVV i.d.F. der Bekanntmachung vom 18.06.2024 (gesetze-im-internet.de, geltende Fassung
     2026); BioStoffV vom 15.07.2013, zuletzt geaendert
 geltungsbereich:
@@ -82,7 +83,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche claude-opus-4-7, Memory-only ohne Live-Web-Tools)
@@ -108,13 +109,25 @@ historie:
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
 - datum: '2026-06-06'
-  aenderung: 'ueberarbeitung -> review: die noch offenen Norm-Verweise tatsächlich im File korrigiert —
-    fundstelle_in_quelle und alle drei inferenz-Begruendungen von "BioStoffV § 10 Abs. 2" auf ArbMedVV
+  aenderung: 'ueberarbeitung -> review: die noch offenen Norm-Verweise tatsächlich im File korrigiert
+    — fundstelle_in_quelle und alle drei inferenz-Begruendungen von "BioStoffV § 10 Abs. 2" auf ArbMedVV
     § 6 Abs. 2 S. 3 + Anhang Teil 2 umgestellt; DGUV-Nummer 250-014 als nicht bestaetigt kenntlich gemacht
     und Anker auf ArbMedVV/BioStoffV gelegt; recherche_notiz konsolidiert. quelle.paragraph + sanktion
-    waren bereits korrekt (Befunde dazu waren veraltet). Verbleibende mit-auflagen sind dokumentierte Grenzen.'
+    waren bereits korrekt (Befunde dazu waren veraltet). Verbleibende mit-auflagen sind dokumentierte
+    Grenzen.'
   bearbeiter: atlas-ueberarbeitung-tieferlegung
   quelle_geaendert: true
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: alle drei Befunde der Validierung vom
+    2026-06-06 gegengeprüft — zwei dokumentieren bereits umgesetzte Korrekturen (Norm-Anker ArbMedVV §
+    6 Abs. 2 S. 3, DGUV-Nummer 250-014 als nicht bestätigt gekennzeichnet), einer eine bewusst dokumentierte
+    Auslegungsgrenze (Pflicht- vs. Angebotsvorsorge); keine Feldänderung nötig'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Stand 2026-06-06 (alle Norm-Verweise konsolidiert auf die live verifizierte tragende
   Norm): Impfangebot-Norm = ArbMedVV § 6 Abs. 2 Satz 3 ("Impfungen sind Bestandteil der arbeitsmedizinischen
   Vorsorge ... den Beschaeftigten anzubieten") i.V.m. Anhang Teil 2 Abs. 1 Nr. 3 Buchst. c Doppelbuchst.
@@ -126,8 +139,8 @@ recherche_notiz: 'Stand 2026-06-06 (alle Norm-Verweise konsolidiert auf die live
   (§ 10 ArbMedVV listet nur § 4 Abs. 1/2, § 3 Abs. 4 S. 1, § 5 Abs. 1 S. 1); sanktioniert ist die vorgelagerte
   BioStoffV-Pflicht (Gefaehrdungsbeurteilung/Schutzmassnahmen) ueber BioStoffV § 20 i.V.m. ArbSchG § 25
   Abs. 1 Nr. 1 = bis 5.000 EUR (§ 25 Abs. 2 ArbSchG). DGUV-Information 250-014 NICHT als einschlaegiges
-  Hep-B-Dokument bestaetigt — Anker bewusst auf ArbMedVV/BioStoffV gelegt, nicht auf eine DGUV-Nummer (ID
-  behaelt den Legacy-Slug als stabilen Handle).'
+  Hep-B-Dokument bestaetigt — Anker bewusst auf ArbMedVV/BioStoffV gelegt, nicht auf eine DGUV-Nummer
+  (ID behaelt den Legacy-Slug als stabilen Handle).'
 inferenz:
 - wenn:
     branche:
@@ -189,8 +202,8 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Pflicht zum kostenfreien Hep-B-Impfangebot besteht unabhaengig vom Vorhandensein eines
-      Betriebsarztes (ArbMedVV § 6 Abs. 2 S. 3 i.V.m. Anhang Teil 2 Abs. 1). Da noch kein Betriebsarzt bestellt
-      ist, ist die Pflicht aktuell nicht operativ umsetzbar - vorgelagerte Pflicht (Betriebsarzt/BGW-Unternehmermodell)
+      Betriebsarztes (ArbMedVV § 6 Abs. 2 S. 3 i.V.m. Anhang Teil 2 Abs. 1). Da noch kein Betriebsarzt
+      bestellt ist, ist die Pflicht aktuell nicht operativ umsetzbar - vorgelagerte Pflicht (Betriebsarzt/BGW-Unternehmermodell)
       muss zuerst erfuellt werden, damit Impfangebot und Vorsorgekartei sauber dokumentiert werden koennen.
     next_steps:
     - Betriebsarzt bestellen oder BGW-Unternehmermodell beitreten (vorgelagerte Pflicht)
@@ -199,19 +212,25 @@ inferenz:
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Behoben: fundstelle_in_quelle und alle drei inferenz-Begruendungen von der falschen Norm "BioStoffV
-    § 10 Abs. 2" auf die tragende Norm ArbMedVV § 6 Abs. 2 S. 3 i.V.m. Anhang Teil 2 Abs. 1 korrigiert;
-    quelle.paragraph und sanktion.rechtsgrundlage waren bereits korrekt.'
-  - 'Behoben/dokumentiert: DGUV-Information 250-014 NICHT als einschlaegiges Hep-B-Impfangebot-Dokument
-    bestaetigt (Live nur DGUV 207-024, 209-054) — Anker auf ArbMedVV/BioStoffV gelegt, DGUV-Nummer nicht
-    mehr autoritativ behauptet; ID behaelt den Legacy-Slug als stabilen Handle.'
-  - 'Bewusste, dokumentierte Grenze (kein Fehler): Abgrenzung Pflichtvorsorge (Anhang Teil 2 Abs. 1) vs.
-    Angebotsvorsorge je nach Expositionsgrad bleibt auslegungsbeduerftig — in ambulanter Pflege wegen
-    regelmaessigen Patientenkontakts ueberwiegend Pflichtvorsorge.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Behoben: fundstelle_in_quelle und alle drei inferenz-Begruendungen
+    von der falschen Norm "BioStoffV § 10 Abs. 2" auf die tragende Norm ArbMedVV § 6 Abs. 2 S. 3 i.V.m.
+    Anhang Teil 2 Abs. 1 korrigiert; quelle.paragraph und sanktion.rechtsgrundlage waren bereits korrekt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Behoben/dokumentiert: DGUV-Information 250-014 NICHT
+    als einschlaegiges Hep-B-Impfangebot-Dokument bestaetigt (Live nur DGUV 207-024, 209-054) — Anker
+    auf ArbMedVV/BioStoffV gelegt, DGUV-Nummer nicht mehr autoritativ behauptet; ID behaelt den Legacy-Slug
+    als stabilen Handle.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bewusste, dokumentierte Grenze (kein Fehler): Abgrenzung
+    Pflichtvorsorge (Anhang Teil 2 Abs. 1) vs. Angebotsvorsorge je nach Expositionsgrad bleibt auslegungsbeduerftig
+    — in ambulanter Pflege wegen regelmaessigen Patientenkontakts ueberwiegend Pflichtvorsorge.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

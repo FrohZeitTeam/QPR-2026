@@ -74,7 +74,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, Claude Opus 4.7, ohne Live-Web-Tools)
@@ -92,6 +92,10 @@ historie:
     __193.html (verweist nun korrekt auf '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 202'' → ''§ 193'' (Paragraphen-Vertauschung
   behoben; § 202 = Anzeigepflicht von Ärzten, § 193 = Pflicht zur Anzeige eines Versicherungsfalls durch
   die Unternehmer/Arbeitgeber — live verifiziert gesetze-im-internet.de) | quelle.link: __202.html → __193.html
@@ -193,3 +197,8 @@ validierung:
     (''Anhaltspunkte, dass ... eine Berufskrankheit vorliegen koennte''). § 209 Abs. 1 Nr. 9 erfasst Abs. '
   - 'Offen (vom Korrektur-Record selbst als remaining markiert, kein Fehler): nachweis.aufbewahrung_jahre
     bleibt null — BK-Anzeige-Kopie-Frist nicht im SGB VII geregelt.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

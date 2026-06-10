@@ -42,11 +42,15 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-02'
   aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
   bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
     claude-opus-4-x
@@ -59,3 +63,8 @@ validierung:
   - sanktion
 recherche_notiz: 'Erfüllung: Nicht für dieses Item maßgeblich; nur erwähnen, falls der Dienst Beratungsbesuche
   durchführt und Destabilisierungs-Hinweise dort dokumentiert — diese Dokumentation kann als Beleg dienen.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

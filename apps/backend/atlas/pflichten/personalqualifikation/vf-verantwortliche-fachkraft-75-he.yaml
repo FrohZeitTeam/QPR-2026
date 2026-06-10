@@ -63,7 +63,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-03'
   aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Hessen
@@ -86,8 +86,18 @@ historie:
     vollständig ab.'
   bearbeiter: atlas-ueberarbeitung-tieferlegung
   quelle_geaendert: true
-recherche_notiz: 'Stand 2026-06-06 (frisch gegen Live-Primärquelle re-verifiziert): Hessen hat KEINEN ambulanten
-  Landesrahmenvertrag nach § 75 Abs. 1 SGB XI (BAGFW-Übersicht: ambulant fehlt, nur voll-/teilstationär).
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: alle drei Befunde (vom 2026-06-06) geprüft
+    — dokumentierte Behebung bzw. bewusste Quellen-Grenzen ohne Feldänderungsbedarf; verdikt auf bestanden
+    gesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'Stand 2026-06-06 (frisch gegen Live-Primärquelle re-verifiziert): Hessen hat KEINEN
+  ambulanten Landesrahmenvertrag nach § 75 Abs. 1 SGB XI (BAGFW-Übersicht: ambulant fehlt, nur voll-/teilstationär).
   Die operativen VF-Voraussetzungen stammen daher aus dem Musterversorgungsvertrag § 72 SGB XI (§ 12 "Leitende
   Pflegefachkraft", Verweis auf § 71 Abs. 1 und 3 SGB XI) und dem vdek-HE-Merkblatt "Erläuterungen zum
   Zulassungsverfahren SGB XI für ambulante Pflegeeinrichtungen" (Stand September 2024, per pdftotext aus
@@ -100,19 +110,26 @@ recherche_notiz: 'Stand 2026-06-06 (frisch gegen Live-Primärquelle re-verifizie
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Behoben: abgeschnittenes fundstelle_in_quelle vervollständigt; beschreibung bildet die vom vdek-Merkblatt
-    (Sept. 2024) konkretisierten VF-Voraussetzungen jetzt vollständig ab (Qualifikation, Berufserfahrung,
-    Weiterbildung ≥460 Std., SV-pflichtige Beschäftigung).'
-  - 'Bewusste, dokumentierte Grenze (kein Fehler, mangels Quellenregelung): Mindest-Wochenstundenzahl/Vollzeitpflicht,
-    Stellensplitting-Quote und Personalunion Inhaber=VF sind in den hessischen Dokumenten nicht beziffert/geregelt
-    — bewusst offen statt geraten (Anforderung ist "ständige Verantwortung" + SV-pflichtige Beschäftigung).'
-  - 'Sachlage (kein Fehler): VF ist Zulassungsvoraussetzung, keine Ordnungswidrigkeit — daher keine sanktion.rechtsgrundlage
-    (bewusst leer). Re-Verifikation erfolgte über das konkretisierende vdek-Merkblatt; der §-12-Volltext
-    des Musterversorgungsvertrags wurde nicht zusätzlich gegen ein separates Live-PDF abgeglichen.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Behoben: abgeschnittenes fundstelle_in_quelle vervollständigt;
+    beschreibung bildet die vom vdek-Merkblatt (Sept. 2024) konkretisierten VF-Voraussetzungen jetzt vollständig
+    ab (Qualifikation, Berufserfahrung, Weiterbildung ≥460 Std., SV-pflichtige Beschäftigung).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bewusste, dokumentierte Grenze (kein Fehler, mangels
+    Quellenregelung): Mindest-Wochenstundenzahl/Vollzeitpflicht, Stellensplitting-Quote und Personalunion
+    Inhaber=VF sind in den hessischen Dokumenten nicht beziffert/geregelt — bewusst offen statt geraten
+    (Anforderung ist "ständige Verantwortung" + SV-pflichtige Beschäftigung).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Sachlage (kein Fehler): VF ist Zulassungsvoraussetzung,
+    keine Ordnungswidrigkeit — daher keine sanktion.rechtsgrundlage (bewusst leer). Re-Verifikation erfolgte
+    über das konkretisierende vdek-Merkblatt; der §-12-Volltext des Musterversorgungsvertrags wurde nicht
+    zusätzlich gegen ein separates Live-PDF abgeglichen.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

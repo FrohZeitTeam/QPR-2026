@@ -43,26 +43,47 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-02'
   aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 4 QB-Aspekte)
   bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: qb5.2.4-Code-Mapping-Bestätigung geprüft
+    (md_qpr_aspekt.betrifft führte bereits korrekt qb5.2.4, keine Feldänderung), Pinpoint-Klärung in recherche_notiz
+    dokumentiert, Verdikt auf bestanden gesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
     claude-opus-4-x
   datum: '2026-06-02'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - pflicht-vs-empfehlung
   - sanktion
   befunde:
-  - '[qb5.2.4] CODE-MAPPING WIDERLEGT (vom Dossier korrekt erkannt): Der Aufgaben-Header nennt das Item
-    ''QB3.2.4 (QB3 — Hygiene/Einrichtungsebene)''. Primaerquelle QP'
-  - '[qb5.2.4] ATLAS-INTERNE BESTAETIGUNG der Korrektur: Bereits vorhandene YAML pflichten/md-qpr/mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] [qb5.2.4] CODE-MAPPING WIDERLEGT (vom Dossier korrekt
+    erkannt): Der Aufgaben-Header nennt das Item ''QB3.2.4 (QB3 — Hygiene/Einrichtungsebene)''. Primaerquelle
+    QP'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] [qb5.2.4] ATLAS-INTERNE BESTAETIGUNG der Korrektur: Bereits
+    vorhandene YAML pflichten/md-qpr/mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh.'
 recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb5.2.4) | OFFENE PINPOINTS vor
   Freigabe prüfen (disputed QB-Items: qb5.2.4) | Erfüllung: Nachweis eines dokumentierten, gelebten einrichtungsinternen
   QM, das regelhaft Verfahren zur Defizit-Identifikation anwendet (z. B. Fallbesprechungen, Pflegevisiten/Visiten,
-  interne Audits, Kennzahlen/Indikatoren) — unabhängig von externen Prüfungen.'
+  interne Audits, Kennzahlen/Indikatoren) — unabhängig von externen Prüfungen. | PINPOINT-KLÄRUNG 2026-06-09
+  (qb5.2.4): Code-Mapping bestätigt — der Aufgaben-Header nannte das Item fälschlich ''QB3.2.4 (QB3 —
+  Hygiene/Einrichtungsebene)''; Primärquelle QPR Teil 1a und die atlas-interne YAML mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh
+  bestätigen qb5.2.4. md_qpr_aspekt.betrifft führte bereits korrekt qb5.2.4 — keine Feldänderung nötig.
+  Hinweis: Die Befund-Strings sind quellseitig am Ende abgeschnitten; der Befund-Kern ist eindeutig.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

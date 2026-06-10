@@ -71,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen manuell zu verifizieren)
@@ -89,6 +89,10 @@ historie:
     § 113 Abs. 1 Satz 11 SGB XI (BEEP-Stand) — '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph ''§ 113a SGB XI'' korrigiert: § 113a
   wurde durch PUEG (G. v. 19.06.2023, BGBl. 2023 I Nr. 155) zum 01.07.2023 aufgehoben (gesetze-im-internet
   zeigt ''(weggefallen)''). Verbindlichkeit der Expertenstandards läuft seither über § 11 Abs. 1 i.V.m.
@@ -193,3 +197,8 @@ validierung:
     (''§ 113a Abs. 3 SGB XI ...'') still carry the veralteten Titel und den weggefallenen § 113a'
   - 'remaining[0]: md_qpr_aspekt.betrifft bleibt leer und pruefteil ''1a'' ist nicht gegen die getrennte
     stationaer/ambulant QPR-Systematik gemappt — bleibt offen.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

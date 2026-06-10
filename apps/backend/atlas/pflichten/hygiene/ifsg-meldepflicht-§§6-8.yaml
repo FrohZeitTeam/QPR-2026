@@ -8,10 +8,14 @@ tags:
 - ifsg
 quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
-  paragraph: §§ 6, 7, 8 (i. V. m. § 9)
+  paragraph: §§ 6, 7, 8 IfSG (insb. § 8 Abs. 1 Nr. 1 feststellender Arzt, § 8 Abs. 1 Nr. 7 Einrichtungsleiter,
+    § 8 Abs. 2 Subsidiarität) i. V. m. § 9 Abs. 3
   link: https://www.gesetze-im-internet.de/ifsg/__8.html
   abgerufen: '2026-06-06'
-  fundstelle_in_quelle: § 8 Abs. 1 Nr. 7 IfSG — Leiter von Einrichtungen nach § 23 Abs. 5 / § 36 IfSG
+  fundstelle_in_quelle: '§ 8 Abs. 1 Nr. 7 IfSG — die Leiter von den in § 35 Abs. 1 Satz 1 und § 36 Abs.
+    1 IfSG genannten Einrichtungen (NICHT § 23 Abs. 5); Leiter-Meldepflicht nur im Fall des § 6 Abs. 1
+    Satz 1 Nr. 1, 2 und 5; § 8 Abs. 1 Nr. 1 (feststellender Arzt, primär); § 8 Abs. 2 (Subsidiarität);
+    § 9 Abs. 3 (Frist: unverzüglich, spätestens 24 h, zuständiges Gesundheitsamt)'
   fassung: IfSG, geltende Fassung (gesetze-im-internet.de, abgerufen 2026-06-06)
 geltungsbereich:
   rechtsform:
@@ -32,10 +36,14 @@ pflicht:
     mit § 6 Abs. 1 Nr. 1 t, Mpox u. a.) bei einem betreuten Pflegebedürftigen muss die Leitung des Pflegedienstes
     (PDL oder Inhaber) unverzüglich, spätestens binnen 24 Stunden nach Kenntnisnahme, eine namentliche
     Meldung an das für den Aufenthaltsort des Betroffenen zuständige Gesundheitsamt absetzen — sofern
-    nicht bereits durch den behandelnden Arzt gemeldet wurde. Die Meldung erfolgt schriftlich/elektronisch
+    nicht bereits durch den behandelnden Arzt gemeldet wurde. Die Leiter-Meldepflicht nach § 8 Abs. 1
+    Nr. 7 IfSG greift dabei nur im Fall des § 6 Abs. 1 Satz 1 Nummer 1, 2 und 5 (namentlich gelistete
+    Krankheiten inkl. Masern/COVID-19, mikrobielle Lebensmittelvergiftung bzw. akute infektiöse Gastroenteritis
+    sowie bestimmte Krankheitserreger) — nicht für den gesamten § 6-Katalog. Die Meldung erfolgt schriftlich/elektronisch
     (zunehmend über DEMIS) und enthält die in § 9 IfSG geforderten Angaben (Name, Geburtsdatum, Anschrift,
-    Diagnose/Verdacht, Datum, meldende Person). Die Meldepflicht der Leitung gilt subsidiär zur ärztlichen
-    Meldung, ist aber nicht ersetzt — im Zweifel selbst melden.
+    Diagnose/Verdacht, Datum, meldende Person). Die Meldepflicht der Leitung gilt nach § 8 Abs. 2 IfSG
+    subsidiär zur ärztlichen Meldung (die in § 8 Abs. 1 Nr. 5 bis 7 bezeichneten Personen sind nur meldepflichtig,
+    wenn ein Arzt nicht hinzugezogen wurde), ist aber nicht ersetzt — im Zweifel selbst melden.
   verantwortlich:
   - pdl
   - inhaber
@@ -51,7 +59,7 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 73 Abs. 1a i. V. m. Abs. 2 IfSG (Höhe vor Atlas-Reife review verifizieren)
+  rechtsgrundlage: § 73 Abs. 1a Nr. 2 i. V. m. § 73 Abs. 2 IfSG (Höchstbuße 25.000 EUR, verifiziert 2026-06-06)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -62,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, §-Nummern und Bußgeldrahmen prüfungsbedürftig)
@@ -72,6 +80,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: fundstelle_in_quelle korrigiert (§ 8
+    Abs. 1 Nr. 7 → § 35 Abs. 1 S. 1 und § 36 Abs. 1, nicht § 23 Abs. 5); Scope-Einschränkung (§ 6 Abs.
+    1 S. 1 Nr. 1, 2, 5) und Subsidiaritätsnorm § 8 Abs. 2 in beschreibung ergänzt; § 8 Abs. 1 Nr. 1 in
+    quelle.paragraph aufgenommen; sanktion.rechtsgrundlage auf § 73 Abs. 1a Nr. 2 präzisiert; Timing (§
+    9 Abs. 3) und Bußgeld (25.000 EUR) bestätigt.'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FALSCHE FUNDSTELLE: YAML Zeile 14 nennt
   ''Leiter von Einrichtungen nach § 23 Abs. 5 / § 36 IfSG''. VERIFIZIERT FALSCH — § 8 Abs. 1 Nr. 7 verweist
@@ -147,23 +167,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'FALSCHE FUNDSTELLE: YAML Zeile 14 nennt ''Leiter von Einrichtungen nach § 23 Abs. 5 / § 36 IfSG''.
-    VERIFIZIERT FALSCH — § 8 Abs. 1 Nr. 7 verweist auf ''die Leiter von den in § 35 Absatz 1 Satz 1 und
-    § 36'
-  - 'SCOPE-EINSCHRÄNKUNG fehlt: Die Leiter-Meldepflicht nach § 8 Abs. 1 Nr. 7 gilt NUR ''im Fall des §
-    6 Absatz 1 Satz 1 Nummer 1, 2 und 5'' — also (Nr.1) namentlich gelistete Krankheiten inkl. Masern/COVID-'
-  - 'SUBSIDIARITÄTS-NORM präzisieren: YAML formuliert Subsidiarität korrekt in der Sache, nennt aber keine
-    Norm. Verifiziert: § 8 Abs. 2 IfSG — ''Die Meldepflicht besteht für die in Absatz 1 Nr. 5 bis 7 bez'
-  - 'TIMING bestätigt: ''unverzüglich, spätestens 24 Stunden'' folgt aus § 9 Abs. 3 IfSG (nicht § 9 generisch)
-    — YAML-Angabe in erste_faelligkeit korrekt.'
-  - 'SANKTION bestätigt/präzisiert: § 73 Abs. 2 IfSG nennt 25.000 EUR; einschlägiger OWi-Tatbestand für
-    unterlassene/nicht-rechtzeitige Meldung ist § 73 Abs. 1a Nr. 2 (Verstoß gegen § 6 oder § 7). Bußgeldr'
-  - 'ärztliche Primär-Meldung präzisieren: § 8 Abs. 1 Nr. 1 (feststellender Arzt) ist die primäre ärztliche
-    Meldepflicht; YAML nennt im paragraph-Feld nur ''i.V.m. § 9'' — § 8 Abs. 1 Nr. 1 ausdrücklich aufne'
+  - '[BEHOBEN 2026-06-09] FALSCHE FUNDSTELLE: YAML Zeile 14 nennt ''Leiter von Einrichtungen nach § 23
+    Abs. 5 / § 36 IfSG''. VERIFIZIERT FALSCH — § 8 Abs. 1 Nr. 7 verweist auf ''die Leiter von den in §
+    35 Absatz 1 Satz 1 und § 36'
+  - '[BEHOBEN 2026-06-09] SCOPE-EINSCHRÄNKUNG fehlt: Die Leiter-Meldepflicht nach § 8 Abs. 1 Nr. 7 gilt
+    NUR ''im Fall des § 6 Absatz 1 Satz 1 Nummer 1, 2 und 5'' — also (Nr.1) namentlich gelistete Krankheiten
+    inkl. Masern/COVID-'
+  - '[BEHOBEN 2026-06-09] SUBSIDIARITÄTS-NORM präzisieren: YAML formuliert Subsidiarität korrekt in der
+    Sache, nennt aber keine Norm. Verifiziert: § 8 Abs. 2 IfSG — ''Die Meldepflicht besteht für die in
+    Absatz 1 Nr. 5 bis 7 bez'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] TIMING bestätigt: ''unverzüglich, spätestens 24 Stunden''
+    folgt aus § 9 Abs. 3 IfSG (nicht § 9 generisch) — YAML-Angabe in erste_faelligkeit korrekt.'
+  - '[BEHOBEN 2026-06-09] SANKTION bestätigt/präzisiert: § 73 Abs. 2 IfSG nennt 25.000 EUR; einschlägiger
+    OWi-Tatbestand für unterlassene/nicht-rechtzeitige Meldung ist § 73 Abs. 1a Nr. 2 (Verstoß gegen §
+    6 oder § 7). Bußgeldr'
+  - '[BEHOBEN 2026-06-09] ärztliche Primär-Meldung präzisieren: § 8 Abs. 1 Nr. 1 (feststellender Arzt)
+    ist die primäre ärztliche Meldepflicht; YAML nennt im paragraph-Feld nur ''i.V.m. § 9'' — § 8 Abs.
+    1 Nr. 1 ausdrücklich aufne'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

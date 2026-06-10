@@ -85,7 +85,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst via qm-research-agent v1.0.0 (Memory-only, ohne Live-Web-Tools)
@@ -110,6 +110,10 @@ historie:
     sanktion.ordnungswidrigkeit: tru'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.fundstelle_in_quelle: ''§ 36 Abs. 1 IfSG (Hygieneplan-Pflicht)''
   → § 35 Abs. 1 Satz 3 IfSG (kanonisch: §36/§23 erfassen ambulant NICHT; ambulante Pflegedienste nur in
   § 35 Abs. 1 Satz 1 Nr. 3) | quelle.fassung: fundstelle auf § 35 Abs. 1 Satz 1/Satz 3 umgestellt | sanktion.ordnungswidrigkeit:
@@ -222,3 +226,8 @@ validierung:
   - inferenz-Begründungen referenzieren noch '§ 36 IfSG' statt § 35 — bei Gelegenheit angleichen
   - 'Record-Konsistenz: status.validierung.verdikt im Live-YAML (Zeile 191) steht noch auf ''durchgefallen'';
     die Korrektur listet die Umstellung auf ''bestanden'' nur als ''sollte''/Empfehlung in corrections_ap'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

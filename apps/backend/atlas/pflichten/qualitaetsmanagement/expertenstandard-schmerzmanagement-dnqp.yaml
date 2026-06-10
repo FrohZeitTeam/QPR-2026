@@ -80,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -98,6 +98,10 @@ historie:
     quelle.link: __113a.html (weggefall'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (durch PUEG vom
   19.06.2023, BGBl. I Nr. 155 zum 01.07.2023 aufgehoben) korrigiert zu ''§ 11 Abs. 1 i.V.m. § 113 Abs.
   1 Satz 11 SGB XI'' (live verifiziert: § 113a = weggefallen; § 113 Abs. 1 letzter Satz = ''unmittelbar
@@ -179,3 +183,8 @@ validierung:
   - 'Offen (im remaining korrekt deklariert): md_qpr_aspekt-Mapping (vermutlich QB4/QB6) weiterhin nachzutragen.'
   - DNQP-Standardtitel/Jahr live nur über Sekundärquellen (bibliomed, DNQP-Produktseite ES03) bestaetigt;
     chronischer Vorgaengerstandard war urspruenglich 2015 (nicht 2020), 2020 = Zusammenfuehrung akut 2
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

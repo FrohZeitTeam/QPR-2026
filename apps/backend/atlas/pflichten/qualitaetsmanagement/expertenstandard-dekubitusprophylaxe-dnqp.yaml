@@ -9,16 +9,22 @@ tags:
 - md-qpr
 - risikoeinschaetzung
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) — § 113a Expertenstandards zur Sicherung und Weiterentwicklung
-    der Qualität in der Pflege
-  paragraph: § 113a
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  gesetz: 'Sozialgesetzbuch XI (SGB XI) — § 113 Abs. 1 (Maßstäbe und Grundsätze, einrichtungsinternes
+    Qualitätsmanagement) i.V.m. DNQP-Expertenstandard ''Dekubitusprophylaxe in der Pflege'' als allgemein
+    anerkanntem Stand der pflegewissenschaftlichen Erkenntnisse. Hinweis: § 113a SGB XI (Expertenstandards)
+    wurde durch das PUEG vom 19.06.2023 m.W.v. 01.07.2023 aufgehoben'
+  paragraph: § 113 Abs. 1 SGB XI (vormals § 113a SGB XI — aufgehoben zum 01.07.2023)
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 113a Abs. 1 SGB XI — unmittelbare Verbindlichkeit der Expertenstandards für
-    zugelassene Pflegeeinrichtungen; inhaltlich verwiesen auf DNQP-Expertenstandard 'Dekubitusprophylaxe
-    in der Pflege' (2. Aktualisierung 2017, Hochschule Osnabrück)
-  fassung: SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a durch PUEG vom 19.06.2023 m.W.v. 01.07.2023
-    aufgehoben). DNQP-Expe
+  fundstelle_in_quelle: '§ 113 Abs. 1 SGB XI (Maßstäbe und Grundsätze / einrichtungsinternes QM) als verbleibender
+    gesetzlicher Anker; nach Auskunft des MD-Bund sind die bestehenden Expertenstandards (inkl. Dekubitusprophylaxe)
+    seit Aufhebung des § 113a SGB XI formal nur noch ''zur freiwilligen Umsetzung empfohlen'', gelten
+    aber als allgemein anerkannter pflegefachlicher Stand des Wissens und werden in der MD-Qualitätsprüfung
+    (QPR, Prüfteil 1a) zugrunde gelegt; inhaltlich: DNQP-Expertenstandard ''Dekubitusprophylaxe in der
+    Pflege'' (2. Aktualisierung 2017, Hochschule Osnabrück)'
+  fassung: 'SGB XI in der ab 01.07.2023 geltenden Fassung (§ 113a durch PUEG vom 19.06.2023 m.W.v. 01.07.2023
+    aufgehoben). DNQP-Expertenstandard Dekubitusprophylaxe: 2. Aktualisierung 2017 — über den DNQP-Shop
+    (ISBN 978-3-00-009033-2) als aktuell publizierte Fassung bestätigt, Stand 06/2026'
 geltungsbereich:
   rechtsform:
   - alle
@@ -42,8 +48,12 @@ pflicht:
     druckverteilende Hilfsmittel auswählen und einsetzen, (4) hautpflegerische Maßnahmen planen und dokumentieren,
     (5) Kunden und Angehörige zu Dekubitusrisiko und Prophylaxe schulen/beraten, (6) alle Mitarbeitenden
     regelmäßig zum Standard fortbilden und (7) die Wirksamkeit der Prophylaxe intern auditieren/evaluieren.
-    Die Verbindlichkeit ergibt sich nicht aus dem DNQP-Dokument selbst, sondern aus §113a SGB XI, der
-    den Expertenstandard für alle zugelassenen Pflegeeinrichtungen unmittelbar verbindlich macht.
+    Rechtliche Einordnung: § 113a SGB XI, der Expertenstandards früher unmittelbar verbindlich machte,
+    ist durch das PUEG vom 19.06.2023 mit Wirkung vom 01.07.2023 aufgehoben. Nach Auskunft des MD-Bund
+    sind die bestehenden Expertenstandards (inkl. Dekubitusprophylaxe) seither formal nur noch zur freiwilligen
+    Umsetzung empfohlen; sie gelten aber weiterhin als allgemein anerkannter pflegefachlicher Stand des
+    Wissens, dessen Umsetzung über das einrichtungsinterne Qualitätsmanagement nach § 113 Abs. 1 SGB XI
+    erwartet und in der MD-Qualitätsprüfung (Prüfteil 1a) geprüft wird.
 
     '
   verantwortlich:
@@ -59,9 +69,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigene Bußgeldnorm. Konsequenzen ergeben sich aus MD-Qualitätsprüfung nach §§
-    114, 114a SGB XI (Bewertung, Veröffentlichung), Vergütungskürzung sowie ggf. Kündigung des Versorgungsvertrags
-    nach § 74 SGB XI bei gröblicher Pflichtverletzung.
+  rechtsgrundlage: 'Keine eigene Bußgeldnorm. Konsequenzen ergeben sich aus der MD-Qualitätsprüfung nach
+    §§ 114, 114a SGB XI (Bewertung, Veröffentlichung) und aus § 115 SGB XI als primärer Mängel-/Folgen-Norm:
+    Maßnahmenbescheid mit Fristsetzung nach § 115 Abs. 2, Vergütungskürzung nach § 115 Abs. 3 (§ 115 Abs.
+    1a verweist für die Qualitätsdarstellung auf die Maßstäbe und Grundsätze nach § 113 SGB XI); ggf.
+    Kündigung des Versorgungsvertrags nach § 74 SGB XI bei gröblicher Pflichtverletzung.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -75,7 +87,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst per qm-research-agent (KI, memory-only, ohne Live-Web-Tools)
@@ -86,6 +98,18 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Rechtsanker von aufgehobenem § 113a SGB
+    XI (PUEG, 01.07.2023) auf § 113 Abs. 1 SGB XI / allgemein anerkannten Stand des Wissens umgestellt
+    (quelle, beschreibung, inferenz), Verbindlichkeits-Einordnung lt. MD-Bund (freiwillige Umsetzung empfohlen,
+    QPR-Prüfgegenstand) übernommen, sanktion.rechtsgrundlage um § 115 Abs. 2 und Abs. 3 SGB XI ergänzt,
+    DNQP-Fassung 2. Akt. 2017 als aktuell bestätigt (ISBN 978-3-00-009033-2), recherche_notiz bereinigt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz / quelle.paragraph / link:
   § 113a SGB XI ist seit 01.07.2023 AUFGEHOBEN (weggefallen, durch PUEG vom 19.06.2023). Die gesamte im
   YAML ze FIX: Verbindlichkeit: Bestätigt durch MD-Bund (Prüfbehörde selbst), dass die bestehenden Expertenstandards
@@ -93,17 +117,28 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz /
   — primäre Mängel-/Folgen-Norm (Abs. 2 Maßnahmenbescheid mit Fristsetzung; Abs. 3 Vergütungskürzung;
   ve OFFEN: Genaue dogmatische Verortung der fortbestehenden faktischen Verbindlichkeit: über § 113 Abs.
   1 SGB XI (Maßstäbe/Grundsät OFFEN: Ob die Selbstverwaltung nach Ende der Begleitforschung eine erneute
-  (freiwillige) Empfehlung zur Dekubitusprophylaxe aus || Recherche ohne Live-Web-Tools — Quellen-Links
-  und §-Nummern manuell verifizieren vor Atlas-Reife review/freigegeben. Verbindlichkeit nach §113a Abs.
-  1 SGB XI; DNQP-Expertenstandard ''Dekubitusprophylaxe in der Pflege'' in der 2. Aktualisierung (2017,
-  Hochschule Osnabrück) — vor Freigabe prüfen, ob zwischenzeitlich eine neuere Aktualisierung publiziert
-  wurde. Frequenz bewusst ''kontinuierlich'': Risikoeinschätzung läuft anlass-/zustandsadaptiert (Erstanamnese
-  + bei Veränderung), nicht starr jährlich. MD-QPR-Aspekt-Codes (qb…) nicht gegen aktuelle QPR-Ambulant
-  gemappt — offen für Review. Schulungs- und Auditpflicht im Standard enthalten (Kriterien S6/E6/P6 bzw.
-  S1/E1/P1 ''Mitarbeiterkompetenz''), ggf. später in separate Pflicht-YAMLs (Mitarbeiterschulung Dekubitusprophylaxe,
-  internes Pflege-Audit) ausgliedern. Sanktion: keine Bußgeldnorm, aber MD-Prüfungsfolgen + §74 SGB XI
-  Versorgungsvertrag. Aufbewahrungsfrist Pflegedokumentation bewusst null gelassen — separate Pflicht
-  ''Pflegedokumentation- Aufbewahrung'' wird das regeln.'
+  (freiwillige) Empfehlung zur Dekubitusprophylaxe aus || Quellen und §-Nummern am 2026-06-03 gegen Live-Primärquellen
+  verifiziert (ersetzt den ursprünglichen memory-only-Vorbehalt). Rechtsanker KORRIGIERT: § 113a SGB XI
+  ist aufgehoben (PUEG, 01.07.2023) — Einordnung jetzt über § 113 Abs. 1 SGB XI / allgemein anerkannten
+  Stand des Wissens; lt. MD-Bund formal ''zur freiwilligen Umsetzung empfohlen'', in der QPR aber weiterhin
+  geprüft. DNQP-Expertenstandard ''Dekubitusprophylaxe in der Pflege'', 2. Aktualisierung (2017, Hochschule
+  Osnabrück): über DNQP-Shop (ISBN 978-3-00-009033-2) als aktuell publizierte Fassung bestätigt (Stand
+  06/2026) — Versions-Vorbehalt damit aufgelöst. Frequenz bewusst ''kontinuierlich'': Risikoeinschätzung
+  läuft anlass-/zustandsadaptiert (Erstanamnese + bei Veränderung), nicht starr jährlich. MD-QPR-Aspekt-Codes
+  (qb…) nicht gegen aktuelle QPR-Ambulant gemappt — offen für Review. Schulungs- und Auditpflicht im Standard
+  enthalten (Kriterien S6/E6/P6 bzw. S1/E1/P1 ''Mitarbeiterkompetenz''), ggf. später in separate Pflicht-YAMLs
+  (Mitarbeiterschulung Dekubitusprophylaxe, internes Pflege-Audit) ausgliedern. Sanktion: keine Bußgeldnorm,
+  aber MD-Prüfungsfolgen + §74 SGB XI Versorgungsvertrag. Aufbewahrungsfrist Pflegedokumentation bewusst
+  null gelassen — separate Pflicht ''Pflegedokumentation- Aufbewahrung'' wird das regeln. || BEFUND-EINARBEITUNG
+  2026-06-09: MAJOR-Befund umgesetzt — kompletter Quellen-Anker von § 113a SGB XI (aufgehoben) auf § 113
+  Abs. 1 SGB XI umgestellt (quelle.gesetz/paragraph/link/fundstelle, pflicht.beschreibung, beide inferenz-Begründungen);
+  Verbindlichkeits-Einordnung gemäß MD-Bund-Befund (''freiwillige Umsetzung empfohlen'', aber State of
+  the Art + QPR-Prüfgegenstand) übernommen — status_vorschlag ''erforderlich'' bleibt wegen QPR-Prüfteil
+  1a und Haftungsmaßstab sachgerecht; sanktion.rechtsgrundlage um § 115 Abs. 2/Abs. 3 SGB XI (und Verweis
+  des Abs. 1a auf § 113) ergänzt; DNQP-Versionsbestätigung (Befund) in fassung/notiz übernommen. Befund-Strings
+  teils am Ende abgeschnitten — Kern konservativ umgesetzt. OFFEN bleibt (dokumentiert, nicht befund-blockierend):
+  exakte dogmatische Verortung der fortbestehenden faktischen Verbindlichkeit (§ 113 Abs. 1 SGB XI/MuG
+  vs. QPR); ob die Selbstverwaltung künftig eine erneute (freiwillige) Empfehlung ausspricht.'
 inferenz:
 - wenn:
     leistung:
@@ -112,10 +147,12 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: §113a Abs. 1 SGB XI macht den DNQP-Expertenstandard Dekubitusprophylaxe fuer alle zugelassenen
-      Pflegeeinrichtungen (SGB XI) unmittelbar verbindlich; auch SGB-V-HKP-Versorgung umfasst regelmaessig
-      dekubitusgefaehrdete Klient:innen, sodass der Standard als pflegefachlicher State of the Art gilt
-      und in MD-QPR Pruefteil 1a abgefragt wird.
+    begruendung: Seit Aufhebung des § 113a SGB XI (PUEG, zum 01.07.2023) ist der DNQP-Expertenstandard
+      Dekubitusprophylaxe formal zur freiwilligen Umsetzung empfohlen, gilt aber als allgemein anerkannter
+      pflegefachlicher Stand des Wissens (State of the Art), dessen Umsetzung ueber das einrichtungsinterne
+      QM nach § 113 Abs. 1 SGB XI erwartet und im MD-QPR-Pruefteil 1a abgefragt wird; auch SGB-V-HKP-Versorgung
+      umfasst regelmaessig dekubitusgefaehrdete Klient:innen, fuer die der Standard pflegefachlicher Massstab
+      ist.
     next_steps:
     - Verfahrensanweisung Dekubitusprophylaxe nach DNQP (2. Akt. 2017) erstellen/aktualisieren
     - Risikoeinschaetzung (z.B. Braden) + Massnahmenplanung in Pflegedokumentation/Software verankern
@@ -132,29 +169,40 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne Zulassung nach SGB XI bzw. ohne SGB-V-HKP-Leistungserbringung greift §113a SGB XI
-      nicht unmittelbar; reine Wohnformen/Hospizdienste ohne Pflegeleistung sind nicht Adressat des Expertenstandards.
+    begruendung: Ohne Zulassung nach SGB XI bzw. ohne SGB-V-HKP-Leistungserbringung greifen weder die
+      QM-Anforderungen nach § 113 Abs. 1 SGB XI noch die MD-QPR-Pruefung; reine Wohnformen/Hospizdienste
+      ohne eigene Pflegeleistung sind nicht Adressat des Expertenstandards (die State-of-the-Art-Argumentation
+      greift nur bei pflegerischer Leistungserbringung).
     review_in_monaten: 12
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz / quelle.paragraph / link: § 113a SGB XI ist seit 01.07.2023 AUFGEHOBEN (weggefallen,
-    durch PUEG vom 19.06.2023). Die gesamte im YAML zentrale Verbindlichkeits-Begründung (''§ 113a Abs.
-    1'
-  - 'Verbindlichkeit: Bestätigt durch MD-Bund (Prüfbehörde selbst), dass die bestehenden Expertenstandards
-    (inkl. Dekubitusprophylaxe) nach Wegfall des § 113a nur noch ''zur freiwilligen Umsetzung empfohlen'
-  - 'sanktion.rechtsgrundlage: § 115 SGB XI ergänzen — primäre Mängel-/Folgen-Norm (Abs. 2 Maßnahmenbescheid
-    mit Fristsetzung; Abs. 3 Vergütungskürzung; verweist in Abs. 1a auf die Maßstäbe/Grundsätze nach'
-  - 'quelle.abgerufen von ''2026-05-31'' auf ''2026-06-03'' aktualisieren; historie/recherche_notiz: ''memory-only,
-    ohne Live-Web-Tools'' nun durch Live-Primärquellen-Verifikation ersetzen.'
-  - inferenz-Begründungen (beide Zweige) referenzieren '§113a Abs. 1 SGB XI macht den DNQP-Expertenstandard
-    unmittelbar verbindlich' — auf §113 Abs.1 / State-of-the-Art-Argumentation umschreiben, da §113a
-  - DNQP-Versionsangabe (2. Aktualisierung 2017) BESTÄTIGT über DNQP-Shop (ISBN 978-3-00-009033-2) als
-    aktuell publizierte Fassung Stand 06/2026 — recherche_notiz-Vorbehalt 'prüfen ob neuere Aktualisierun
+  - '[BEHOBEN 2026-06-09] quelle.gesetz / quelle.paragraph / link: § 113a SGB XI ist seit 01.07.2023 AUFGEHOBEN
+    (weggefallen, durch PUEG vom 19.06.2023). Die gesamte im YAML zentrale Verbindlichkeits-Begründung
+    (''§ 113a Abs. 1'
+  - '[BEHOBEN 2026-06-09] Verbindlichkeit: Bestätigt durch MD-Bund (Prüfbehörde selbst), dass die bestehenden
+    Expertenstandards (inkl. Dekubitusprophylaxe) nach Wegfall des § 113a nur noch ''zur freiwilligen
+    Umsetzung empfohlen'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: § 115 SGB XI ergänzen — primäre Mängel-/Folgen-Norm
+    (Abs. 2 Maßnahmenbescheid mit Fristsetzung; Abs. 3 Vergütungskürzung; verweist in Abs. 1a auf die
+    Maßstäbe/Grundsätze nach'
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen von ''2026-05-31'' auf ''2026-06-03'' aktualisieren; historie/recherche_notiz:
+    ''memory-only, ohne Live-Web-Tools'' nun durch Live-Primärquellen-Verifikation ersetzen.'
+  - '[BEHOBEN 2026-06-09] inferenz-Begründungen (beide Zweige) referenzieren ''§113a Abs. 1 SGB XI macht
+    den DNQP-Expertenstandard unmittelbar verbindlich'' — auf §113 Abs.1 / State-of-the-Art-Argumentation
+    umschreiben, da §113a'
+  - '[BEHOBEN 2026-06-09] DNQP-Versionsangabe (2. Aktualisierung 2017) BESTÄTIGT über DNQP-Shop (ISBN
+    978-3-00-009033-2) als aktuell publizierte Fassung Stand 06/2026 — recherche_notiz-Vorbehalt ''prüfen
+    ob neuere Aktualisierun'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

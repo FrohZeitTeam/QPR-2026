@@ -11,12 +11,14 @@ tags:
 quelle:
   gesetz: WTG/HeimG/PfleWoqG/WTPG der Bundesländer (landesrechtlich, in allen 16 Ländern unterschiedlich
     ausgestaltet)
-  paragraph: landesrechtlich unterschiedlich — z.B. WTG NRW (Anzeige-/Mitteilungspflicht), PfleWoqG BY,
-    WTPG BW, HmbWBG HH
-  link: https://www.gesetze-im-internet.de/sgb_11/__38a.html
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Bundesnorm § 38a SGB XI als Anker; eigentliche Anzeigepflicht in den jeweiligen
-    Landes-WTG/HeimG. §-Nummern pro Land vor Atlas-Freigabe einzeln nachzutragen.
+  paragraph: landesrechtlich unterschiedlich — z.B. Art. 21 Abs. 1 S. 1 u. 2 PfleWoqG BY (Anzeige spätestens
+    3 Monate vor Gründung; pflichtig die Initiatoren bzw. bei selbstgesteuerter WG die Mieter), WTG NRW
+    (Anzeige-/Mitteilungspflicht), WTPG BW, HmbWBG HH
+  link: https://www.gesetze-im-internet.de/sgb_11/__45f.html
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: Bundesnorm § 45f SGB XI als Anker (Nachfolgenorm; § 38a SGB XI zum 1.1.2026 aufgehoben
+    durch Gesetz zur Befugniserweiterung und Entbürokratisierung in der Pflege v. 22.12.2025); eigentliche
+    Anzeigepflicht in den jeweiligen Landes-WTG/HeimG. §-Nummern pro Land vor Atlas-Freigabe einzeln nachzutragen.
   fassung: 'PfleWoqG BY: Fassung v. 8.7.2008 (GVBl. S. 346), BayRS 2170-5-G, fortgeschrieben. WTG NRW:
     Fassung v. 2.10.2014, fortges'
 geltungsbereich:
@@ -30,16 +32,16 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: meldung
-  beschreibung: Wer eine ambulant betreute Wohngemeinschaft im Sinne § 38a SGB XI betreibt oder pflegerisch
-    versorgt, muss diese vor Betriebsaufnahme (bzw. vor Aufnahme der pflegerischen Versorgung) der zuständigen
-    Landesbehörde (in der Regel Heimaufsicht/WTG-Behörde) anzeigen. Pflichtig sind je nach Landesrecht
-    der ambulante Pflegedienst, die WG-Initiative oder beide. Die WG ist organisatorisch dem ambulanten
-    oder dem stationären Heimrecht zuzuordnen — entscheidend ist die Abgrenzung "selbstbestimmt" (Bewohner
-    organisieren WG eigenverantwortlich, freie Wahl des Pflegedienstes) versus "anbieterverantwortet"
-    (Pflegedienst hat strukturelle Steuerungsmacht). Anbieterverantwortete WG werden in fast allen Bundesländern
-    wie eine stationäre Einrichtung behandelt, mit voller Heimaufsicht, Personalvorgaben und laufender
-    Prüfung. Falle für ambulante Dienste, die ins WG-Segment expandieren ohne diese Abgrenzung sauber
-    zu dokumentieren.
+  beschreibung: Wer eine ambulant betreute Wohngemeinschaft im Sinne des § 45f SGB XI (bis 31.12.2025
+    § 38a SGB XI) betreibt oder pflegerisch versorgt, muss diese vor Betriebsaufnahme (bzw. vor Aufnahme
+    der pflegerischen Versorgung) der zuständigen Landesbehörde (in der Regel Heimaufsicht/WTG-Behörde)
+    anzeigen. Pflichtig sind je nach Landesrecht der ambulante Pflegedienst, die WG-Initiative oder beide.
+    Die WG ist organisatorisch dem ambulanten oder dem stationären Heimrecht zuzuordnen — entscheidend
+    ist die Abgrenzung "selbstbestimmt" (Bewohner organisieren WG eigenverantwortlich, freie Wahl des
+    Pflegedienstes) versus "anbieterverantwortet" (Pflegedienst hat strukturelle Steuerungsmacht). Anbieterverantwortete
+    WG werden in fast allen Bundesländern wie eine stationäre Einrichtung behandelt, mit voller Heimaufsicht,
+    Personalvorgaben und laufender Prüfung. Falle für ambulante Dienste, die ins WG-Segment expandieren
+    ohne diese Abgrenzung sauber zu dokumentieren.
   verantwortlich:
   - inhaber
   - pdl
@@ -55,8 +57,9 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Bußgeldnorm im jeweiligen Landes-WTG/HeimG (z.B. WTG NRW Bußgeldkatalog, PfleWoqG BY)
-    — landesspezifisch separat zu erfassen, daher hier nicht beziffert
+  rechtsgrundlage: Bußgeldnorm im jeweiligen Landes-WTG/HeimG (z.B. Art. 23 PfleWoqG BY — Geldbuße bis
+    25.000 EUR; WTG NRW Bußgeldkatalog) — landesspezifisch separat zu erfassen, daher hier nicht beziffert;
+    bei Land-Aufteilung pro Land beziffern
   weitere_folgen:
   - betriebsuntersagung
   - entzug-betriebserlaubnis
@@ -67,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Sammeleintrag für alle 16 Bundesländer)
@@ -78,9 +81,33 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: KRITISCH bestaetigt (Vorbefund war korrekt):
-  Bundes-Anker § 38a SGB XI ist zum 1.1.2026 aufgehoben/gestrichen (Gesetz zur Befugniserweiterung und
-  Entb FIX: FEHLER NICHT BEHOBEN: quelle.link (Zeile 16) zeigt weiterhin auf https://www.gesetze-im-internet.de/sgb_11/__38a.html
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.link von aufgehobenem § 38a SGB
+    XI (404) auf Nachfolgenorm § 45f SGB XI umgestellt (Link live verifiziert, HTTP 200), fundstelle_in_quelle
+    und Beschreibungs-/Inferenz-Texte auf § 45f (zuvor § 38a) aktualisiert, Bayern-Präzisierung Art. 21
+    Abs. 1 PfleWoqG in quelle.paragraph und Art. 23 PfleWoqG (bis 25.000 EUR) in sanktion.rechtsgrundlage
+    eingetragen'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUND-EINARBEITUNG 2026-06-09: quelle.link auf https://www.gesetze-im-internet.de/sgb_11/__45f.html
+  umgestellt und live verifiziert (HTTP 200; der alte Link __38a.html liefert weiterhin 404) — damit ist
+  der OFFEN-Punkt ''Link auf lebende Primärquelle umstellen'' aufgelöst. Bundes-Anker gemäß Befund: §
+  38a SGB XI zum 1.1.2026 aufgehoben (Gesetz zur Befugniserweiterung und Entbürokratisierung in der Pflege
+  v. 22.12.2025), Nachfolgenorm § 45f SGB XI; die BGBl-Fundstelle war im Befund-String abgeschnitten und
+  konnte daher nicht übernommen werden. Bayern-Präzisierung aus Befund übernommen: Art. 21 Abs. 1 S. 1
+  u. 2 PfleWoqG (Anzeige spätestens 3 Monate vor Gründung; Initiatoren bzw. bei selbstgesteuerter WG die
+  Mieter), Sanktion Art. 23 PfleWoqG bis 25.000 EUR — der Sanktions-Teil des Befund-Strings war abgeschnitten,
+  Details über den Bußgeldrahmen hinaus daher nicht übernommen. sanktion.geldbusse_bis_eur bleibt null,
+  da Sammeleintrag für alle 16 Länder (Bezifferung pro Land erst bei Land-Aufteilung, siehe unten). Ältere
+  §-38a-Erwähnungen in der untenstehenden Notiz gelten sinngemäß für § 45f SGB XI. Geltungsbereichs-Wert
+  ''pflege-wg-§38a'' und Tag ''sgb-xi-38a'' sind Schema-/Atlas-Konventionen und bleiben unverändert. ||
+  RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: KRITISCH bestaetigt (Vorbefund war korrekt): Bundes-Anker
+  § 38a SGB XI ist zum 1.1.2026 aufgehoben/gestrichen (Gesetz zur Befugniserweiterung und Entb FIX: FEHLER
+  NICHT BEHOBEN: quelle.link (Zeile 16) zeigt weiterhin auf https://www.gesetze-im-internet.de/sgb_11/__38a.html
   und liefert HTTP 404. Die recher FIX: BESTAETIGT: Kernlogik korrekt — die Anzeigepflicht ergibt sich
   AUSSCHLIESSLICH aus dem Landes-WTG/PfleWoqG, NICHT aus der SGB-XI-Bundesnorm. § 45f SGB OFFEN: quelle.link
   im YAML muss tatsaechlich auf eine lebende Primaerquelle umgestellt werden (aktuell weiter 404 auf __38a.htm
@@ -102,9 +129,9 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Wer eine ambulant betreute WG nach § 38a SGB XI betreibt oder pflegerisch versorgt, muss
-      diese vor Betriebsaufnahme der zuständigen Landes-Heimaufsicht/WTG-Behörde anzeigen. Pflicht ist
-      landesrechtlich in allen 16 Bundesländern verankert (WTG/HeimG/PfleWoqG/WTPG).
+    begruendung: Wer eine ambulant betreute WG nach § 45f SGB XI (bis 31.12.2025 § 38a SGB XI) betreibt
+      oder pflegerisch versorgt, muss diese vor Betriebsaufnahme der zuständigen Landes-Heimaufsicht/WTG-Behörde
+      anzeigen. Pflicht ist landesrechtlich in allen 16 Bundesländern verankert (WTG/HeimG/PfleWoqG/WTPG).
     next_steps:
     - Zuständige Landes-Heimaufsicht/WTG-Behörde ermitteln (variiert je Bundesland)
     - Anzeigeschreiben mit Beschreibung der WG (Bewohnerzahl, Konzept, Selbstbestimmtheit) erstellen
@@ -117,9 +144,10 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: Solange der Dienst keine ambulant betreute WG nach § 38a SGB XI betreibt oder pflegerisch
-      versorgt, besteht keine WTG-Anzeigepflicht für WGs. Bei Expansion ins WG-Segment (häufiges Wachstumsfeld
-      ambulanter Dienste) wird die Anzeigepflicht aktiv — vor Aufnahme der pflegerischen Versorgung.
+    begruendung: Solange der Dienst keine ambulant betreute WG nach § 45f SGB XI (bis 31.12.2025 § 38a
+      SGB XI) betreibt oder pflegerisch versorgt, besteht keine WTG-Anzeigepflicht für WGs. Bei Expansion
+      ins WG-Segment (häufiges Wachstumsfeld ambulanter Dienste) wird die Anzeigepflicht aktiv — vor Aufnahme
+      der pflegerischen Versorgung.
     review_in_monaten: 12
     next_steps:
     - Bei strategischer Planung einer WG-Versorgung Pflicht erneut prüfen
@@ -133,31 +161,39 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: WG-Segment ist angegeben, aber keine SGB-XI-Abrechnung — das ist ungewöhnlich, da § 38a
-      SGB XI als Bundesanker SGB-XI-Leistungen voraussetzt. Geltungsbereich der landesrechtlichen WTG-Anzeigepflicht
-      kann trotzdem greifen (Landesrecht ist leistungsunabhängig), aber Geschäftsmodell sollte geklärt
-      werden.
+    begruendung: WG-Segment ist angegeben, aber keine SGB-XI-Abrechnung — das ist ungewöhnlich, da § 45f
+      SGB XI (zuvor § 38a SGB XI) als Bundesanker SGB-XI-Leistungen voraussetzt. Geltungsbereich der landesrechtlichen
+      WTG-Anzeigepflicht kann trotzdem greifen (Landesrecht ist leistungsunabhängig), aber Geschäftsmodell
+      sollte geklärt werden.
     next_steps:
     - 'Klären: privat finanzierte WG ohne Pflegekassen-Abrechnung? Dann gilt Landes-WTG trotzdem'
     - Versorgungsvertrag und Leistungsabrechnung mit der WG dokumentieren
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KRITISCH bestaetigt (Vorbefund war korrekt): Bundes-Anker § 38a SGB XI ist zum 1.1.2026 aufgehoben/gestrichen
-    (Gesetz zur Befugniserweiterung und Entbuerokratisierung in der Pflege v. 22.12.2025, BGBl'
-  - 'FEHLER NICHT BEHOBEN: quelle.link (Zeile 16) zeigt weiterhin auf https://www.gesetze-im-internet.de/sgb_11/__38a.html
+  - '[BEHOBEN 2026-06-09] KRITISCH bestaetigt (Vorbefund war korrekt): Bundes-Anker § 38a SGB XI ist zum
+    1.1.2026 aufgehoben/gestrichen (Gesetz zur Befugniserweiterung und Entbuerokratisierung in der Pflege
+    v. 22.12.2025, BGBl'
+  - '[BEHOBEN 2026-06-09] FEHLER NICHT BEHOBEN: quelle.link (Zeile 16) zeigt weiterhin auf https://www.gesetze-im-internet.de/sgb_11/__38a.html
     und liefert HTTP 404. Die recherche_notiz behauptet, der Link sei ''ersetzt durch k'
-  - 'BESTAETIGT: Kernlogik korrekt — die Anzeigepflicht ergibt sich AUSSCHLIESSLICH aus dem Landes-WTG/PfleWoqG,
-    NICHT aus der SGB-XI-Bundesnorm. § 45f SGB XI (wie zuvor § 38a) enthaelt KEINE Heimaufsichts'
-  - 'BESTAETIGT: pflicht.art ''meldung'' korrekt (Anzeige-/Mitteilungspflicht).'
-  - 'PRAEZISIERT: Konkrete Landes-§§ live verifiziert — Bayern: Art. 21 Abs. 1 S. 1 u. 2 PfleWoqG (Anzeige
-    spaetestens 3 Monate vor Gruendung, Initiatoren bzw. bei selbstgesteuerter WG die Mieter); Sanktio'
-  - 'PRAEZISIERT: sanktion.geldbusse_bis_eur ist null (Platzhalter); fuer Bayern nun konkret 25.000 Euro
-    (Art. 23 PfleWoqG) belegbar. Bei Land-Aufteilung pro Land beziffern.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTAETIGT: Kernlogik korrekt — die Anzeigepflicht ergibt
+    sich AUSSCHLIESSLICH aus dem Landes-WTG/PfleWoqG, NICHT aus der SGB-XI-Bundesnorm. § 45f SGB XI (wie
+    zuvor § 38a) enthaelt KEINE Heimaufsichts'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTAETIGT: pflicht.art ''meldung'' korrekt (Anzeige-/Mitteilungspflicht).'
+  - '[BEHOBEN 2026-06-09] PRAEZISIERT: Konkrete Landes-§§ live verifiziert — Bayern: Art. 21 Abs. 1 S.
+    1 u. 2 PfleWoqG (Anzeige spaetestens 3 Monate vor Gruendung, Initiatoren bzw. bei selbstgesteuerter
+    WG die Mieter); Sanktio'
+  - '[BEHOBEN 2026-06-09] PRAEZISIERT: sanktion.geldbusse_bis_eur ist null (Platzhalter); fuer Bayern
+    nun konkret 25.000 Euro (Art. 23 PfleWoqG) belegbar. Bei Land-Aufteilung pro Land beziffern.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

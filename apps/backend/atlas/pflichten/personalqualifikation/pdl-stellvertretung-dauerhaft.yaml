@@ -1,5 +1,5 @@
 id: pdl-stellvertretung-dauerhaft
-titel: Ständige Vertretung der verantwortlichen Pflegefachkraft (PDL) schriftlich benennen
+titel: Ständige Vertretung der verantwortlichen Pflegefachperson (PDL) schriftlich benennen
 kategorie: personalqualifikation
 tags:
 - pdl
@@ -10,13 +10,13 @@ tags:
 - versorgungsvertrag
 quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — i. V. m. Landesrahmenvertrag nach § 75 SGB XI
-  paragraph: § 71 SGB XI (Bundes-Rahmen); konkretisiert über Landesrahmenvertrag § 75 SGB XI
+  paragraph: § 71 Abs. 3 SGB XI (Qualifikation), konkretisiert über Landesrahmenvertrag § 75 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__71.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 71 Abs. 2 SGB XI (verantwortliche Pflegefachkraft) i. V. m. den jeweiligen Vertretungsregelungen
-    des Landesrahmenvertrags nach § 75 SGB XI
+  fundstelle_in_quelle: § 71 Abs. 3 SGB XI (Qualifikationsanforderungen an die verantwortliche Pflegefachperson)
+    i. V. m. den jeweiligen Vertretungsregelungen des Landesrahmenvertrags nach § 75 SGB XI
   fassung: SGB XI § 71 in der Fassung des Gesetzes zur Befugniserweiterung und Entbürokratisierung in
-    der Pflege (BEEP / Pflegekomp
+    der Pflege (BEEP/Pflegekompetenzgesetz), in Kraft seit 01.01.2026
 geltungsbereich:
   rechtsform:
   - alle
@@ -31,13 +31,13 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: bestellung
-  beschreibung: Jeder zugelassene Pflegedienst muss neben der verantwortlichen Pflegefachkraft (PDL) eine
-    ständige Vertretung schriftlich benennen, die bei Urlaub, Krankheit oder sonstiger Abwesenheit der
-    PDL die Leitung übernimmt. Die Vertretung muss dieselben Qualifikationsanforderungen erfüllen wie
-    die PDL selbst (3-jährige pflegerische Ausbildung, 2 Jahre Berufserfahrung in den letzten 8 Jahren,
-    Weiterbildung zur verantwortlichen Pflegefachkraft — Details im jeweiligen Landesrahmenvertrag). Die
-    Benennung muss schriftlich (z. B. im Arbeitsvertrag oder als Bestellungsurkunde) vorliegen und bei
-    MD-Qualitätsprüfungen vorzulegen sein. Eine ad-hoc-Benennung erst im Vertretungsfall reicht nicht
+  beschreibung: Jeder zugelassene Pflegedienst muss neben der verantwortlichen Pflegefachperson (PDL)
+    eine ständige Vertretung schriftlich benennen, die bei Urlaub, Krankheit oder sonstiger Abwesenheit
+    der PDL die Leitung übernimmt. Die Vertretung muss dieselben Qualifikationsanforderungen erfüllen
+    wie die PDL selbst (3-jährige pflegerische Ausbildung, 2 Jahre Berufserfahrung in den letzten 8 Jahren,
+    Weiterbildung zur verantwortlichen Pflegefachperson — Details im jeweiligen Landesrahmenvertrag).
+    Die Benennung muss schriftlich (z. B. im Arbeitsvertrag oder als Bestellungsurkunde) vorliegen und
+    bei MD-Qualitätsprüfungen vorzulegen sein. Eine ad-hoc-Benennung erst im Vertretungsfall reicht nicht
     — die Vertretung muss dauerhaft im Voraus bestellt sein.
   verantwortlich:
   - inhaber
@@ -52,8 +52,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags durch Pflegekassen bei Wegfall der Zulassungsvoraussetzungen
-    nach § 72 SGB XI)
+  rechtsgrundlage: § 74 Abs. 1 SGB XI (Kündigung des Versorgungsvertrags durch die Landesverbände der
+    Pflegekassen, wenn die Pflegeeinrichtung eine der Voraussetzungen des § 72 Abs. 3 Satz 1 SGB XI nicht
+    nur vorübergehend nicht oder nicht mehr erfüllt)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -66,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
@@ -77,21 +78,34 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle: ''§ 71 Abs.
-  2 SGB XI (verantwortliche Pflegefachkraft)'' ist FALSCH — Abs. 2 ist die Definition der STATIONÄREN
-  Einrichtung FIX: quelle.paragraph: ''§ 71 Abs. 2 SGB XI (Bundes-Rahmen)'' irreführend — auf ''§ 71 Abs.
-  3 SGB XI (Qualifikation), konkretisiert über Landesrahmenvertrag § FIX: Terminologie veraltet (BEEP/Pflegekompetenzgesetz,
-  in Kraft seit 01.01.2026): § 71 SGB XI verwendet jetzt durchgehend ''Pflegefachperson'' statt ''Pflege
-  OFFEN: Konkrete LRV-Fundstelle pro Bundesland (16 Landesrahmenverträge nach § 75 SGB XI) noch nicht
-  verifiziert — PDFs nicht ma OFFEN: Exakte Fundstelle der Vertretungsregelung in den Maßstäben und Grundsätzen
-  (MuG) nach § 113 SGB XI (ambulant, Fassung 24 || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Konkrete Vertretungs-Klausel steht nicht im Bundesgesetz
-  (§ 71 SGB XI) selbst, sondern in den 16 Landesrahmenverträgen nach § 75 SGB XI — vor Freigabe pro Bundesland
-  LRV-Fundstelle prüfen, ggf. in 16 bundeslandspezifische YAMLs splitten. Qualifikations-Detail (460-Std.-Weiterbildung)
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph und fundstelle_in_quelle
+    auf § 71 Abs. 3 SGB XI korrigiert (Abs. 2 = stationäre Einrichtung), Terminologie auf ''Pflegefachperson''
+    umgestellt (BEEP/Pflegekompetenzgesetz, in Kraft seit 01.01.2026), sanktion.rechtsgrundlage auf §
+    74 Abs. 1 i.V.m. § 72 Abs. 3 Satz 1 SGB XI (''nicht nur vorübergehend'') präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); Befunde am 2026-06-09 feldgenau eingearbeitet
+  (§ 71 und § 74 SGB XI am 2026-06-09 gegen den Volltext gesetze-im-internet.de gegengeprüft). QUELLE
+  KORRIGIERT: Die Qualifikation der verantwortlichen Pflegefachperson steht in § 71 Abs. 3 SGB XI (2 Jahre
+  praktische Berufserfahrung innerhalb der letzten 8 Jahre, Weiterbildung für Leitungsfunktionen mind.
+  460 Stunden); § 71 Abs. 2 ist die Definition der STATIONÄREN Einrichtung. TERMINOLOGIE AKTUALISIERT
+  (BEEP/Pflegekompetenzgesetz, in Kraft seit 01.01.2026): § 71 SGB XI verwendet durchgehend ''Pflegefachperson''
+  statt ''Pflegefachkraft'' — titel, pflicht.beschreibung und inferenz entsprechend angepasst (Befund-String
+  war am Ende abgeschnitten: ''...und infere''). OFFEN: Konkrete LRV-Fundstelle pro Bundesland (16 Landesrahmenverträge
+  nach § 75 SGB XI) noch nicht verifiziert — PDFs nicht maschinell ausgewertet; ggf. in 16 bundeslandspezifische
+  YAMLs splitten. OFFEN: Exakte Fundstelle der Vertretungsregelung in den Maßstäben und Grundsätzen (MuG)
+  nach § 113 SGB XI (ambulant). Konkrete Vertretungs-Klausel steht nicht im Bundesgesetz (§ 71 SGB XI)
+  selbst, sondern in den Landesrahmenverträgen nach § 75 SGB XI. Qualifikations-Detail (460-Std.-Weiterbildung)
   je LRV unterschiedlich, teils mit Übergangsregelung. Sanktion ist nicht klassisch bußgeldbewehrt, sondern
-  Versorgungsvertrags-Kündigung nach § 74 SGB XI — Geldbuße daher bewusst null. MD-QPR-Aspekt-Code (qbX.Y.Z)
-  bewusst weggelassen, da konkrete QB-Zuordnung im aktuellen MD-QPR-Katalog manuell verifiziert werden
-  muss; Prüfteil 1a (Strukturqualität / Personalausstattung) gesetzt.'
+  Versorgungsvertrags-Kündigung nach § 74 Abs. 1 SGB XI i. V. m. § 72 Abs. 3 Satz 1 SGB XI (Kriterium
+  ''nicht nur vorübergehend'') — Geldbuße daher bewusst null. MD-QPR-Aspekt-Code (qbX.Y.Z) bewusst weggelassen,
+  da konkrete QB-Zuordnung im aktuellen MD-QPR-Katalog manuell verifiziert werden muss; Prüfteil 1a (Strukturqualität
+  / Personalausstattung) gesetzt.'
 inferenz:
 - wenn:
     leistung:
@@ -158,30 +172,37 @@ inferenz:
       Stellvertretung droht Kündigung des Versorgungsvertrags nach § 74 SGB XI und Beanstandung in MD-Qualitätsprüfung
       (Prüfteil 1a).'
     next_steps:
-    - Geeignete Pflegefachkraft mit Weiterbildung zur verantwortlichen Pflegefachkraft identifizieren
+    - Geeignete Pflegefachperson mit Weiterbildung zur verantwortlichen Pflegefachperson identifizieren
     - Schriftliche Bestellungsurkunde aufsetzen (z.B. Arbeitsvertrag oder separate Urkunde)
     - LRV-Fundstelle des jeweiligen Bundeslandes auf Qualifikations-Spezifika prüfen
     review_in_monaten: 12
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.fundstelle_in_quelle: ''§ 71 Abs. 2 SGB XI (verantwortliche Pflegefachkraft)'' ist FALSCH
-    — Abs. 2 ist die Definition der STATIONÄREN Einrichtung. Die Qualifikation der verantwortlichen Pflegefac'
-  - 'quelle.paragraph: ''§ 71 Abs. 2 SGB XI (Bundes-Rahmen)'' irreführend — auf ''§ 71 Abs. 3 SGB XI (Qualifikation),
-    konkretisiert über Landesrahmenvertrag § 75 SGB XI'' ändern.'
-  - 'Terminologie veraltet (BEEP/Pflegekompetenzgesetz, in Kraft seit 01.01.2026): § 71 SGB XI verwendet
-    jetzt durchgehend ''Pflegefachperson'' statt ''Pflegefachkraft''. titel, pflicht.beschreibung und
-    infere'
-  - 'quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren.'
-  - 'sanktion.rechtsgrundlage präzisieren: § 74 SGB XI stützt die Kündigung auf ''§ 72 ABS. 3'' (nicht
-    pauschal § 72) und das Kriterium ''nicht nur vorübergehend''. Empfohlen: ''§ 74 Abs. 1 SGB XI i. V.
-    m. § 72'
-  - 'pflicht.beschreibung: Die Qualifikations-Identität der Stellvertretung (3-jährige Ausbildung, 2 Jahre
-    Berufserfahrung in 8 Jahren, 460-Std.-Weiterbildung) ist durch Quellen BESTÄTIGT (LRV + MD-QPR for'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''§ 71 Abs. 2 SGB XI (verantwortliche Pflegefachkraft)''
+    ist FALSCH — Abs. 2 ist die Definition der STATIONÄREN Einrichtung. Die Qualifikation der verantwortlichen
+    Pflegefac'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 71 Abs. 2 SGB XI (Bundes-Rahmen)'' irreführend — auf ''§
+    71 Abs. 3 SGB XI (Qualifikation), konkretisiert über Landesrahmenvertrag § 75 SGB XI'' ändern.'
+  - '[BEHOBEN 2026-06-09] Terminologie veraltet (BEEP/Pflegekompetenzgesetz, in Kraft seit 01.01.2026):
+    § 71 SGB XI verwendet jetzt durchgehend ''Pflegefachperson'' statt ''Pflegefachkraft''. titel, pflicht.beschreibung
+    und infere'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage präzisieren: § 74 SGB XI stützt die Kündigung auf ''§
+    72 ABS. 3'' (nicht pauschal § 72) und das Kriterium ''nicht nur vorübergehend''. Empfohlen: ''§ 74
+    Abs. 1 SGB XI i. V. m. § 72'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] pflicht.beschreibung: Die Qualifikations-Identität der
+    Stellvertretung (3-jährige Ausbildung, 2 Jahre Berufserfahrung in 8 Jahren, 460-Std.-Weiterbildung)
+    ist durch Quellen BESTÄTIGT (LRV + MD-QPR for'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

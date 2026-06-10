@@ -13,12 +13,13 @@ tags:
 quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
   paragraph: § 4
-  link: https://www.gesetze-im-internet.de/mpbetreibv/__4.html
+  link: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen an das Betreiben und Anwenden); ergaenzend
-    § 7 (Medizinproduktebuch), § 11 (STK)
+  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen); ergaenzend § 11 (Betreiben und Benutzen
+    von ausgewählten aktiven Produkten der Anlage 1 — Einweisungskaskade § 11 Abs. 1 S. 1 Nr. 2, Abs.
+    2), § 12 (Sicherheitstechnische Kontrollen), § 13 (Medizinproduktebuch)
   fassung: Konsolidierte Fassung MPBetreibV ("mpbetreibv_2025" auf gesetze-im-internet.de); Stammverordnung
-    BJNR026000016 i.d.F. de
+    BJNR026000016
 geltungsbereich:
   rechtsform:
   - alle
@@ -35,13 +36,15 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: schulung
-  beschreibung: Jede Mitarbeiterin und jeder Mitarbeiter darf ein aktives Medizinprodukt (z.B. Heimbeatmungsgeraet,
+  beschreibung: 'Jede Mitarbeiterin und jeder Mitarbeiter darf ein aktives Medizinprodukt (z.B. Heimbeatmungsgeraet,
     Absauggeraet, PEG-/Ernaehrungspumpe, Infusionspumpe) erst dann am Patienten anwenden, wenn eine geraete-
-    und personenbezogene Einweisung erfolgt ist. Die Erst-Einweisung in der Einrichtung erfolgt durch
-    eine vom Hersteller beauftragte Person an mindestens eine vom Betreiber benannte Person (Geraetebeauftragte:r);
-    diese darf weitere Anwender:innen einweisen. Einweisung ist pro Person und pro Geraetetyp im Medizinproduktebuch
-    zu dokumentieren (Datum, Geraet inkl. Seriennummer, Inhalt, Einweisende:r, Unterschrift). Ohne dokumentierte
-    Einweisung darf das Geraet nicht bedient werden — auch nicht voruebergehend.
+    und personenbezogene Einweisung erfolgt ist (§ 4 MPBetreibV). Fuer Produkte der Anlage 1 MPBetreibV
+    (z.B. Heimbeatmungsgeraete) gilt die Einweisungskaskade nach § 11 Abs. 1 S. 1 Nr. 2 und Abs. 2 MPBetreibV:
+    Die Erst-Einweisung in der Einrichtung erfolgt durch den Hersteller oder eine vom Hersteller beauftragte
+    Person an mindestens eine vom Betreiber beauftragte Person (Geraetebeauftragte:r); diese darf weitere
+    Anwender:innen einweisen. Einweisung ist pro Person und pro Geraetetyp im Medizinproduktebuch (§ 13
+    MPBetreibV) zu dokumentieren (Datum, Geraet inkl. Seriennummer, Inhalt, Einweisende:r, Unterschrift).
+    Ohne dokumentierte Einweisung darf das Geraet nicht bedient werden — auch nicht voruebergehend.'
   verantwortlich:
   - inhaber
   - pdl
@@ -56,9 +59,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPBetreibV § 14 i.V.m. MPDG § 92 — konkrete Hoechstbetraege manuell verifizieren
+  rechtsgrundlage: MPBetreibV § 19 i.V.m. MPDG § 94 Abs. 2 Nr. 10; Hoechstbetrag der Geldbusse 30.000
+    EUR (§ 94 Abs. 3 MPDG)
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -73,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle Sonderfaelle/Personalqualifikation, memory-only)
@@ -83,6 +87,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Link auf mpbetreibv_2025-Pfad korrigiert;
+    Fundstellen richtiggestellt (Medizinproduktebuch = § 13, STK = § 12, Einweisungskaskade = § 11 Abs.
+    1 S. 1 Nr. 2 und Abs. 2 nur Anlage-1-Produkte); Beschreibung entsprechend praezisiert; Sanktionsnorm
+    auf MPBetreibV § 19 i.V.m. MPDG § 94 Abs. 2 Nr. 10 korrigiert; Geldbusse bis 30.000 EUR (§ 94 Abs.
+    3 MPDG) ergaenzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: URL/Fassung: quelle.link und fundstelle
   verweisen auf veralteten Pfad /mpbetreibv/__4.html (liefert HTTP 404). Korrekter, aktueller Pfad: https://www.
@@ -96,7 +112,7 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: URL/Fassung: qu
   § 4 nach letzter Novelle, (2) Aufbewahrungsfrist Medizinproduktebuch § 7, (3) Hoechstbetrag Geldbuße
   § 14 MPBetreibV / § 92 MPDG, (4) Verzahnung mit G-BA AKI-Richtlinie (Strukturqualitaet ausserklinische
   Intensivpflege), (5) Abgrenzung welche Geraete genau der erweiterten Einweisungspflicht Anlage 1 unterliegen.
-  STK/MTK nach § 11 MPBetreibV ist separate Pflicht (eigene YAML mpbetreibv-§11-stk noch zu erfassen)
+  STK/MTK = § 12 MPBetreibV n.F. — separate Pflicht (im Atlas bereits als mpbetreibv-stk-mtk-§11 erfasst)
   und sollte spaeter als setzt_voraus / verwandte Pflicht verlinkt werden. Tone: kein Geraet ohne dokumentierte
   Einweisung — auch nicht "kurz mal".'
 inferenz:
@@ -136,23 +152,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'URL/Fassung: quelle.link und fundstelle verweisen auf veralteten Pfad /mpbetreibv/__4.html (liefert
-    HTTP 404). Korrekter, aktueller Pfad: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
+  - '[BEHOBEN 2026-06-09] URL/Fassung: quelle.link und fundstelle verweisen auf veralteten Pfad /mpbetreibv/__4.html
+    (liefert HTTP 404). Korrekter, aktueller Pfad: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
     (I'
-  - 'fundstelle_in_quelle: ''§ 7 (Medizinproduktebuch)'' ist FALSCH. § 7 MPBetreibV regelt heute ''Instandhaltung
-    von Produkten''. Das Medizinproduktebuch ist § 13 MPBetreibV; die Einweisungs-Eintragung steht '
-  - 'fundstelle_in_quelle: ''§ 11 (STK)'' ist FALSCH. Sicherheitstechnische Kontrollen (STK) = § 12 MPBetreibV.
-    § 11 MPBetreibV regelt ''Betreiben und Benutzen von ausgewählten aktiven Produkten'' (Anlage 1) i'
-  - Einweisungskaskade (Hersteller/beauftragte Person -> Betreiber-Beauftragte:r -> weitere Anwender)
-    ist in § 11 Abs. 1 S. 1 Nr. 2 und § 11 Abs. 2 verortet und gilt nur für Anlage-1-Produkte (z.B. Heimbe
-  - 'sanktion.rechtsgrundlage ''MPBetreibV § 14 i.V.m. MPDG § 92'' ist doppelt FALSCH: (a) Ordnungswidrigkeiten
-    = § 19 MPBetreibV (§ 14 ist ''Bestandsverzeichnis''); (b) Bußgeldnorm = § 94 Abs. 2 Nr. 10 MPDG, '
-  - 'sanktion.geldbusse_bis_eur war null -> Höchstbetrag 30.000 EUR (§ 94 Abs. 3 MPDG, ''bis zu dreißigtausend
-    Euro''). ordnungswidrigkeit: true bestätigt.'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: ''§ 7 (Medizinproduktebuch)'' ist FALSCH. § 7 MPBetreibV
+    regelt heute ''Instandhaltung von Produkten''. Das Medizinproduktebuch ist § 13 MPBetreibV; die Einweisungs-Eintragung
+    steht '
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: ''§ 11 (STK)'' ist FALSCH. Sicherheitstechnische Kontrollen
+    (STK) = § 12 MPBetreibV. § 11 MPBetreibV regelt ''Betreiben und Benutzen von ausgewählten aktiven
+    Produkten'' (Anlage 1) i'
+  - '[BEHOBEN 2026-06-09] Einweisungskaskade (Hersteller/beauftragte Person -> Betreiber-Beauftragte:r
+    -> weitere Anwender) ist in § 11 Abs. 1 S. 1 Nr. 2 und § 11 Abs. 2 verortet und gilt nur für Anlage-1-Produkte
+    (z.B. Heimbe'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage ''MPBetreibV § 14 i.V.m. MPDG § 92'' ist doppelt FALSCH:
+    (a) Ordnungswidrigkeiten = § 19 MPBetreibV (§ 14 ist ''Bestandsverzeichnis''); (b) Bußgeldnorm = §
+    94 Abs. 2 Nr. 10 MPDG, '
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur war null -> Höchstbetrag 30.000 EUR (§ 94 Abs. 3
+    MPDG, ''bis zu dreißigtausend Euro''). ordnungswidrigkeit: true bestätigt.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

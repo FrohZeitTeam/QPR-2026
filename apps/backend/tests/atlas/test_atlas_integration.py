@@ -45,7 +45,7 @@ class TestAtlasLoader:
     def test_version_pin_vorhanden(self):
         repo = load_atlas(strict=False)
         assert repo.version != "unknown"
-        assert repo.version_meta.get("schema_version") == "0.2.0"
+        assert repo.version_meta.get("schema_version") == "0.3.0"
 
 
 @requires_atlas

@@ -79,7 +79,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle qm-research, ohne Live-Web-Tools — Quellen manuell verifizieren)
@@ -104,6 +104,10 @@ historie:
     korrigiert — direkter § 10-Abs.-2-'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): sanktion.geldbusse_bis_eur: 5000 → 30000 — interner
   Widerspruch behoben; der einzige für den Arbeitgeber einschlägige OWi-Rahmen ist § 25 Abs. 2 i.V.m.
   Abs. 1 Nr. 2 Buchst. a ArbSchG (bis 30.000 €), nicht 5.000 € | sanktion.rechtsgrundlage: Kernfehler
@@ -215,3 +219,8 @@ validierung:
     159, 173) statt ''Pkt. 7.3'' und auf ''DGUV 205-023'' — vom Record selbst als offen markiert, betriff'
   - nachweis.aufbewahrung_jahre=null bleibt offen — korrekt, da weder ASR A2.2 noch ArbSchG eine Frist
     nennen (kein Fehler).
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

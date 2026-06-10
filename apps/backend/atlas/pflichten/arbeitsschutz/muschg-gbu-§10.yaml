@@ -8,14 +8,15 @@ tags:
 - frauen-am-arbeitsplatz
 - pflege
 quelle:
-  gesetz: Mutterschutzgesetz (MuSchG)
+  gesetz: Mutterschutzgesetz (MuSchG) i.d.F. vom 23.05.2017 (BGBl. I S. 1228), in Kraft seit 01.01.2018
   paragraph: § 10
   link: https://www.gesetze-im-internet.de/muschg_2018/__10.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 10 Abs. 1 MuSchG — Beurteilung der Arbeitsbedingungen hinsichtlich Gefährdungen
+  fundstelle_in_quelle: § 10 Abs. 1 MuSchG (amtliche Überschrift von § 10 vollständig 'Beurteilung der
+    Arbeitsbedingungen; Schutzmaßnahmen') — Beurteilung der Arbeitsbedingungen hinsichtlich Gefährdungen
     für schwangere oder stillende Frauen, anlassunabhängig für jede Tätigkeit
   fassung: MuSchG 2018 (Neufassung des Mutterschutzrechts, in Kraft seit 01.01.2018); § 10, § 14, § 27,
-    § 32 zum Abrufdatum unverän
+    § 32 zum Abrufdatum unverändert
 geltungsbereich:
   rechtsform:
   - alle
@@ -35,8 +36,9 @@ pflicht:
     — sie muss VORHANDEN sein, bevor überhaupt eine Schwangerschaft gemeldet wird. In Pflegediensten (überwiegend
     weibliche Belegschaft) gilt das faktisch flächendeckend für alle Arbeitsplätze. Typisch zu prüfen:
     schweres Heben/Umlagern, Infektionsrisiken, Umgang mit Desinfektionsmitteln/Zytostatika, Schicht-,
-    Nacht- und Sonntagsarbeit, Alleinarbeit, psychische Belastung. Das Ergebnis ist zu dokumentieren;
-    Beschäftigte sind über das Ergebnis und ggf. erforderliche Maßnahmen zu informieren (§ 14 MuSchG).'
+    Nacht- und Sonntagsarbeit, Alleinarbeit, psychische Belastung. Das Ergebnis ist zu dokumentieren (Dokumentationspflicht
+    nach § 14 Abs. 1 MuSchG); Beschäftigte sind über das Ergebnis und ggf. erforderliche Maßnahmen zu
+    informieren (§ 14 Abs. 2 MuSchG).'
   verantwortlich:
   - inhaber
   - pdl
@@ -47,13 +49,13 @@ pflicht:
   nachweis:
     typ: gefaehrdungsbeurteilung-mutterschutz
     format: pdf
-    aufbewahrung_jahre: null
+    aufbewahrung_jahre: 2
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 32 MuSchG (Bußgeldvorschriften) — exakter Bußgeldrahmen für Verstoß gegen § 10 menschlich
-    zu verifizieren
+  rechtsgrundlage: § 32 Abs. 1 Nr. 6 MuSchG (Verstoß gegen § 10 Abs. 1); Geldbuße insoweit bis 5.000 EUR
+    nach § 32 Abs. 2 MuSchG (30.000 EUR gelten nur für Nrn. 1-5, 8, 16, 17)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -66,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, ohne Live-Web-Tools)
@@ -77,8 +79,26 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCH bzw.
-  unpräzise. YAML nennt nur generisch ''§ 32 MuSchG'' und flaggt den Rahmen als unverifiziert. KORREKT:
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktionsnorm auf § 32 Abs. 1 Nr. 6 MuSchG
+    präzisiert, Geldbuße 5.000 EUR gesetzt, Aufbewahrungsfrist 2 Jahre (§ 27 Abs. 5 MuSchG) gesetzt, amtliche
+    Überschrift § 10 in fundstelle ergänzt, Dokumentations-/Informationspflicht in beschreibung auf §
+    14 Abs. 1 bzw. Abs. 2 präzisiert, Fassungsbezeichnung in quelle.gesetz ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Bußgeldrahmen für den § 10-Abs.-1-Verstoß ist § 32
+  Abs. 1 Nr. 6 i.V.m. Abs. 2 MuSchG = bis 5.000 EUR (30.000 EUR nur Nrn. 1-5, 8, 16, 17); aufbewahrung_jahre
+  = 2 nach § 27 Abs. 5 MuSchG (Unterlagen nach § 27 Abs. 3, u.a. Ergebnis der Beurteilung nach § 10; Befund-Ende
+  nach ''mindestens'' abgeschnitten — als Mindestfrist 2 Jahre umgesetzt). Befunde 1, 3, 4 und 5 waren
+  am Ende abgeschnitten, klar erkennbarer Kern konservativ umgesetzt. Die im Befund 4 angeschnittene weitere
+  Anmerkung nach ''...Schutzmaßnahmen''). A...'' ist nicht rekonstruierbar. frequenz=''anlassbezogen''
+  bleibt unveraendert — der OFFEN-Punkt (konzeptionell anlassUNabhaengige Grund-GBU) ist kein Befund mit
+  Korrekturauftrag. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCH
+  bzw. unpräzise. YAML nennt nur generisch ''§ 32 MuSchG'' und flaggt den Rahmen als unverifiziert. KORREKT:
   § 32 Abs. 1  FIX: sanktion.geldbusse_bis_eur: von null auf 5000 korrigieren. § 32 Abs. 2 MuSchG: Geldbuße
   bis 30.000 EUR NUR für Nrn. 1-5, 8, 16, 17; ''in den übrigen Fä FIX: nachweis.aufbewahrung_jahre: von
   null auf 2 korrigieren. Primärquelle § 27 Abs. 5 MuSchG: Unterlagen nach § 27 Abs. 3 (u.a. ''Ergebnis
@@ -130,24 +150,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage: FALSCH bzw. unpräzise. YAML nennt nur generisch ''§ 32 MuSchG'' und flaggt
-    den Rahmen als unverifiziert. KORREKT: § 32 Abs. 1 Nr. 6 MuSchG erfasst den Verstoß gegen § 10 Abs.
-    1'
-  - 'sanktion.geldbusse_bis_eur: von null auf 5000 korrigieren. § 32 Abs. 2 MuSchG: Geldbuße bis 30.000
-    EUR NUR für Nrn. 1-5, 8, 16, 17; ''in den übrigen Fällen'' (dazu zählt Nr. 6 = § 10-GBU) bis 5.000
-    EUR.'
-  - 'nachweis.aufbewahrung_jahre: von null auf 2 korrigieren. Primärquelle § 27 Abs. 5 MuSchG: Unterlagen
-    nach § 27 Abs. 3 (u.a. ''Ergebnis der Beurteilung der Arbeitsbedingungen nach § 10'') sind mindestens'
-  - 'quelle.fundstelle_in_quelle: präzisieren. Die amtliche Überschrift von § 10 lautet vollständig ''Beurteilung
-    der Arbeitsbedingungen; Schutzmaßnahmen'' (nicht nur ''Beurteilung der Arbeitsbedingungen''). A'
-  - 'pflicht.beschreibung / nachweis: Dokumentationspflicht stützt sich nicht nur auf § 10, sondern primär
-    auf § 14 Abs. 1 MuSchG (''Dokumentation'') — Information der Beschäftigten = § 14 Abs. 2 MuSchG. YAM'
-  - 'quelle.gesetz: Fassungsbezeichnung ergänzen — ''MuSchG i.d.F. vom 23.05.2017 (BGBl. I S. 1228), in
-    Kraft seit 01.01.2018'' statt nur ''Mutterschutzgesetz (MuSchG)''.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: FALSCH bzw. unpräzise. YAML nennt nur generisch ''§
+    32 MuSchG'' und flaggt den Rahmen als unverifiziert. KORREKT: § 32 Abs. 1 Nr. 6 MuSchG erfasst den
+    Verstoß gegen § 10 Abs. 1'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: von null auf 5000 korrigieren. § 32 Abs. 2 MuSchG:
+    Geldbuße bis 30.000 EUR NUR für Nrn. 1-5, 8, 16, 17; ''in den übrigen Fällen'' (dazu zählt Nr. 6 =
+    § 10-GBU) bis 5.000 EUR.'
+  - '[BEHOBEN 2026-06-09] nachweis.aufbewahrung_jahre: von null auf 2 korrigieren. Primärquelle § 27 Abs.
+    5 MuSchG: Unterlagen nach § 27 Abs. 3 (u.a. ''Ergebnis der Beurteilung der Arbeitsbedingungen nach
+    § 10'') sind mindestens'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: präzisieren. Die amtliche Überschrift von § 10
+    lautet vollständig ''Beurteilung der Arbeitsbedingungen; Schutzmaßnahmen'' (nicht nur ''Beurteilung
+    der Arbeitsbedingungen''). A'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung / nachweis: Dokumentationspflicht stützt sich nicht nur
+    auf § 10, sondern primär auf § 14 Abs. 1 MuSchG (''Dokumentation'') — Information der Beschäftigten
+    = § 14 Abs. 2 MuSchG. YAM'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: Fassungsbezeichnung ergänzen — ''MuSchG i.d.F. vom 23.05.2017
+    (BGBl. I S. 1228), in Kraft seit 01.01.2018'' statt nur ''Mutterschutzgesetz (MuSchG)''.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

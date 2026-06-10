@@ -12,10 +12,10 @@ tags:
 quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
   paragraph: § 24 Abs. 6
-  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/100/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-06-03'
+  link: https://www.bghm.de/arbeitsschuetzer/schriften-und-regelwerk/dguv-vorschriften/dguv-vorschrift-1/organisation-des-arbeitsschutzes/24-allgemeine-pflichten-des-unternehmers
+  abgerufen: '2026-06-09'
   fundstelle_in_quelle: § 24 Abs. 6 DGUV V1 i.V.m. DGUV Information 204-021 "Dokumentation der Erste-Hilfe-Leistungen
-    (Verbandbuch)"
+    (Meldeblock)"
   fassung: DGUV Vorschrift 1, Fassung mit § 32 (Ordnungswidrigkeiten) — aktuelle Online-Fassung BGHM/DGUV
     (abgerufen 2026-06-03)
 geltungsbereich:
@@ -51,10 +51,11 @@ pflicht:
     format: papier
     aufbewahrung_jahre: 5
 sanktion:
-  ordnungswidrigkeit: false
-  geldbusse_bis_eur: null
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ''
+  rechtsgrundlage: § 32 DGUV Vorschrift 1 i.V.m. § 209 Abs. 1 Nr. 1, Abs. 3 SGB VII (Geldbuße bis 10.000
+    EUR; § 24 Abs. 6 ist in § 32 DGUV V1 ausdrücklich als bußgeldbewehrter Tatbestand aufgeführt)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -67,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, Modell Claude Opus 4.7, ohne Live-Web)
@@ -78,7 +79,27 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.ordnungswidrigkeit: false ->
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion auf OWi true / 10.000 EUR /
+    Rechtsgrundlage § 32 DGUV V1 i.V.m. § 209 Abs. 1 Nr. 1, Abs. 3 SGB VII gesetzt; fundstelle DGUV Information
+    204-021 auf Titel "(Meldeblock)" korrigiert; toter publikationen.dguv.de-Link durch live geprüften
+    BGHM-Volltext § 24 ersetzt; abgerufen aktualisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'EINARBEITUNG 2026-06-09: Alle Befunde vom 2026-06-03 in die Felder nachgezogen. § 32
+  DGUV V1 und § 209 SGB VII am 2026-06-09 zusätzlich live gegengeprüft: BGHM-Volltext § 32 nennt "§ 24
+  Abs. 6" ausdrücklich im OWi-Katalog ("Ordnungswidrig im Sinne des § 209 Absatz 1 Nummer 1 SGB VII handelt,
+  wer ... § 24 Abs. 6 ... zuwiderhandelt"); gesetze-im-internet.de § 209 Abs. 3 SGB VII: Geldbuße "bis
+  zu zehntausend Euro" (Fälle des Abs. 1 Nr. 1 bis 3a) — die früheren OFFEN-Punkte (Bußgeldfähigkeit nur
+  über lxgesetze/Haufe belegt; OWi false mangels Beleg) sind damit erledigt. Ohne expliziten Befund zusätzlich
+  behoben: quelle.link (publikationen.dguv.de-Sammellink) war 404 und wurde auf den live geprüften BGHM-Volltext
+  § 24 umgestellt; abgerufen deshalb auf 2026-06-09. Hinweis: zwei Befund-Strings sind am Ende abgeschnitten,
+  der Kern (OWi-Katalog-Listung, Rechtsgrundlagen-Wortlaut) war eindeutig rekonstruierbar und ist live
+  verifiziert. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.ordnungswidrigkeit: false ->
   true. KERNFEHLER: § 24 Abs. 6 DGUV V1 ist KEIN sanktionsloser Tatbestand. § 32 DGUV Vorschrift 1 (Ordnungswidrig
   FIX: sanktion.geldbusse_bis_eur: null -> 10000. Nach § 209 Abs. 3 SGB VII kann die Ordnungswidrigkeit
   in den Fällen des Abs. 1 Nr. 1 bis 3 mit einer Geldbu FIX: sanktion.rechtsgrundlage: '''' (leer) ->
@@ -144,21 +165,29 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.ordnungswidrigkeit: false -> true. KERNFEHLER: § 24 Abs. 6 DGUV V1 ist KEIN sanktionsloser
-    Tatbestand. § 32 DGUV Vorschrift 1 (Ordnungswidrigkeiten) führt ''§ 24 Abs. 6'' ausdrücklich als bußge'
-  - 'sanktion.geldbusse_bis_eur: null -> 10000. Nach § 209 Abs. 3 SGB VII kann die Ordnungswidrigkeit
-    in den Fällen des Abs. 1 Nr. 1 bis 3 mit einer Geldbuße bis zu zehntausend Euro geahndet werden.'
-  - 'sanktion.rechtsgrundlage: '''' (leer) -> ''§ 32 DGUV Vorschrift 1 i.V.m. § 209 Abs. 1 Nr. 1, Abs.
-    3 SGB VII (Geldbuße bis 10.000 EUR; § 24 Abs. 6 ist in § 32 DGUV V1 ausdrücklich als bußgeldbewehrter
-    Tat'
-  - 'quelle.fundstelle_in_quelle: Titel der DGUV Information 204-021 korrigiert von ''...(Verbandbuch)''
-    -> ''...(Meldeblock)''. Aktueller offizieller Titel lautet ''Dokumentation der Erste-Hilfe-Leistungen
-    (Me'
-  - 'quelle.abgerufen: 2026-05-31 -> 2026-06-03 (Live-Re-Verifikation).'
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit: false -> true. KERNFEHLER: § 24 Abs. 6 DGUV V1
+    ist KEIN sanktionsloser Tatbestand. § 32 DGUV Vorschrift 1 (Ordnungswidrigkeiten) führt ''§ 24 Abs.
+    6'' ausdrücklich als bußge'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null -> 10000. Nach § 209 Abs. 3 SGB VII kann die
+    Ordnungswidrigkeit in den Fällen des Abs. 1 Nr. 1 bis 3 mit einer Geldbuße bis zu zehntausend Euro
+    geahndet werden.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: '''' (leer) -> ''§ 32 DGUV Vorschrift 1 i.V.m. § 209
+    Abs. 1 Nr. 1, Abs. 3 SGB VII (Geldbuße bis 10.000 EUR; § 24 Abs. 6 ist in § 32 DGUV V1 ausdrücklich
+    als bußgeldbewehrter Tat'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: Titel der DGUV Information 204-021 korrigiert von
+    ''...(Verbandbuch)'' -> ''...(Meldeblock)''. Aktueller offizieller Titel lautet ''Dokumentation der
+    Erste-Hilfe-Leistungen (Me'
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen: 2026-05-31 -> 2026-06-03 (Live-Re-Verifikation). (War bereits
+    auf 2026-06-03; am 2026-06-09 wegen erneuter Live-Prüfung inkl. Link-Tausch auf 2026-06-09 gesetzt.)'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

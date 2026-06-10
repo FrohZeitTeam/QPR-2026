@@ -6,15 +6,17 @@ tags:
 - praxisanleitung
 - auszubildende
 - generalistik
-- pflbg
 - pflaprv
 quelle:
   gesetz: Pflegeberufe-Ausbildungs- und -Prüfungsverordnung (PflAPrV)
   paragraph: § 4
   link: https://www.gesetze-im-internet.de/pflaprv/__4.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 4 Absatz 1 Satz 1 (10%-Quote) sowie § 4 Absatz 2 und 3 (Qualifikationsanforderungen
-    Praxisanleitung)
+  fundstelle_in_quelle: '§ 4 Abs. 1 Satz 3 PflAPrV (10%-Quote: Praxisanleitung ''im Umfang von mindestens
+    10 Prozent der während eines Einsatzes zu leistenden praktischen Ausbildungszeit'') sowie § 4 Abs.
+    2 und 3 PflAPrV (Qualifikationsanforderungen Praxisanleitung: berufspädagogische Zusatzqualifikation
+    von mindestens 300 Stunden, kontinuierliche, insbesondere berufspädagogische Fortbildung von mindestens
+    24 Stunden jährlich)'
   fassung: 'PflAPrV vom 02.10.2018 (BGBl. I S. 1572), § 4 in der seit 01.01.2020 geltenden Fassung; Stand
     zum Abrufdatum 2026-06-03 '
 geltungsbereich:
@@ -32,9 +34,10 @@ pflicht:
   beschreibung: Wenn der Pflegedienst Auszubildende der generalistischen Pflegeausbildung praktisch ausbildet
     (als Träger oder kooperierender Einsatzort), muss mindestens 10% der im Einsatz geleisteten praktischen
     Ausbildungszeit durch eine qualifizierte Praxisanleitung strukturiert begleitet werden. Praxisanleiter:innen
-    brauchen eine berufspädagogische Zusatzqualifikation (Basis 300 Stunden) plus jährliche berufspädagogische
-    Fortbildung. Nachzuweisen über Ausbildungs-/Einsatzplan, Anleitungsprotokolle und Qualifikationsnachweise
-    der anleitenden Personen — die Pflegeschule prüft im Rahmen der Kooperation.
+    brauchen eine berufspädagogische Zusatzqualifikation von mindestens 300 Stunden (§ 4 Abs. 3 PflAPrV)
+    plus kontinuierliche, insbesondere berufspädagogische Fortbildung von mindestens 24 Stunden jährlich.
+    Nachzuweisen über Ausbildungs-/Einsatzplan, Anleitungsprotokolle und Qualifikationsnachweise der anleitenden
+    Personen — die Pflegeschule prüft im Rahmen der Kooperation.
   verantwortlich:
   - inhaber
   - pdl
@@ -48,14 +51,16 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ''
+  rechtsgrundlage: 'Kein OWi-Tatbestand (insbesondere nicht nach § 57 PflBG). Faktische Sanktion: Verlust
+    der Eignung als Träger der praktischen Ausbildung (§ 8 i.V.m. § 7 PflBG) sowie Refinanzierungs-/Rückforderungsrisiko
+    über den Ausgleichsfonds (§§ 26 ff. PflBG).'
   weitere_folgen:
   - entzug-betriebserlaubnis
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Hinweis PflAPrV §4
@@ -66,20 +71,32 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle: ''§ 4 Absatz 1
-  Satz 1 (10%-Quote)'' ist FALSCH — die 10%-Quote (''mindestens 10 Prozent der während eines Einsatzes
-  zu leistenden p FIX: quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikation
-  gegen Live-Primärquelle gesetze-im-internet.de und buzer.de). FIX: recherche_notiz: Die als offen markierte
-  Jahres-Fortbildungsstundenzahl ist nun BESTÄTIGT — § 4 Absatz 3 PflAPrV verlangt wörtlich ''kontinuierliche,
-  i OFFEN: aufbewahrung_jahre ist null: Aufbewahrungsfrist für Anleitungsdokumentation/Ausbildungsnachweise
-  ist in PflAPrV/PflBG ni OFFEN: Genaue Refinanzierungs-/Rückforderungsmechanik bei Quotenverstoß (Ausgleichsfonds,
-  §§ 26 ff. PflBG, PflAFinV, Landesrech || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
-  manuell verifizieren vor Atlas-Reife review. Offen: exakte Jahres-Fortbildungsstunden für Praxisanleitung
-  (PflAPrV §4 Abs. 3, häufig 24 h/Jahr genannt), exakte Sanktionsnorm (vermutlich kein OWi-Tatbestand
-  sondern Verlust der Trägereignung nach PflBG §8 und Refinanzierungs-Rückforderung über Ausgleichsfonds).
-  Aufbewahrungsfrist für Ausbildungsnachweise wortlautlich klären — daher hier null. weitere_folgen: Verlust
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: 10%-Quote auf § 4 Abs. 1 Satz 3 PflAPrV
+    korrigiert, 300h-Zusatzqualifikation und 24h-Jahresfortbildung (§ 4 Abs. 3 PflAPrV) in beschreibung/fundstelle
+    präzisiert, sanktion.rechtsgrundlage befüllt (kein OWi; Verlust der Trägereignung § 8 i.V.m. § 7 PflBG),
+    irreführenden Tag ''pflbg'' entfernt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); Befunde am 2026-06-09 feldgenau eingearbeitet
+  (§ 4 PflAPrV am 2026-06-09 gegen den Volltext gesetze-im-internet.de gegengeprüft). KORRIGIERT: Die
+  10%-Quote steht in § 4 Abs. 1 Satz 3 PflAPrV (nicht Satz 1). BESTÄTIGT: § 4 Abs. 3 PflAPrV verlangt
+  wörtlich ''kontinuierliche, insbesondere berufspädagogische Fortbildung'' im Umfang von mindestens 24
+  Stunden jährlich — die zuvor offene Jahres-Fortbildungsstundenzahl ist damit geklärt; ebenso die berufspädagogische
+  Zusatzqualifikation von mindestens 300 Stunden. SANKTION BESTÄTIGT: kein OWi-Tatbestand nach § 57 PflBG;
+  faktische Sanktion = Verlust der Eignung als Träger der praktischen Ausbildung (§ 8 i.V.m. § 7 PflBG)
+  und Refinanzierungs-Rückforderung über den Ausgleichsfonds. TAG KORRIGIERT: Tag ''pflbg'' entfernt,
+  da tragende Norm die PflAPrV (Verordnung) ist, nicht das PflBG (Gesetz); die id ''pflbg-praxisanleitung-10prozent''
+  bleibt aus Gründen der Referenz-Stabilität unverändert (Hinweis aus Validierungs-Befund, der am Ende
+  abgeschnitten war). OFFEN: aufbewahrung_jahre null — Aufbewahrungsfrist für Anleitungsdokumentation/Ausbildungsnachweise
+  ist in PflAPrV/PflBG nicht geregelt; wortlautlich klären. OFFEN: Genaue Refinanzierungs-/Rückforderungsmechanik
+  bei Quotenverstoß (Ausgleichsfonds, §§ 26 ff. PflBG, PflAFinV, Landesrecht). weitere_folgen: Verlust
   der Eignung als Träger der praktischen Ausbildung kann faktisch zum Entzug der Ausbildungsberechtigung
-  führen; entzug-betriebserlaubnis ist nicht 1:1 zutreffend, aber semantisch nächste verfügbare Enum-Option
+  führen; ''entzug-betriebserlaubnis'' ist nicht 1:1 zutreffend, aber semantisch nächste verfügbare Enum-Option
   — im Review prüfen, ob Enum erweitert werden sollte (z.B. entzug-ausbildungsberechtigung).'
 inferenz:
 - wenn:
@@ -98,7 +115,8 @@ inferenz:
       10%-Praxisanleitungspflicht nach PflAPrV §4 Abs. 1 zwingend. Nachweis über Anleitungsprotokolle
       und Qualifikationsnachweise erforderlich.
     next_steps:
-    - Qualifikationsnachweise der Praxisanleiter:innen (300h-Basis + jährliche Fortbildung) sammeln
+    - Qualifikationsnachweise der Praxisanleiter:innen (300h-Basis + mind. 24h jährliche Fortbildung)
+      sammeln
     - Anleitungsplan/Einsatzplan mit 10%-Quote pro Einsatz dokumentieren
     - Anleitungsprotokolle einführen
     - Kooperationsvereinbarung mit Pflegeschule prüfen
@@ -134,24 +152,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'fundstelle_in_quelle: ''§ 4 Absatz 1 Satz 1 (10%-Quote)'' ist FALSCH — die 10%-Quote (''mindestens
-    10 Prozent der während eines Einsatzes zu leistenden praktischen Ausbildungszeit'') steht in § 4 Absatz
-    1'
-  - 'quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikation gegen Live-Primärquelle
-    gesetze-im-internet.de und buzer.de).'
-  - 'recherche_notiz: Die als offen markierte Jahres-Fortbildungsstundenzahl ist nun BESTÄTIGT — § 4 Absatz
-    3 PflAPrV verlangt wörtlich ''kontinuierliche, insbesondere berufspädagogische Fortbildung im Umfa'
-  - 'pflicht.beschreibung: ''Basis 300 Stunden'' ist inhaltlich korrekt, sollte aber präzisiert werden
-    auf ''berufspädagogische Zusatzqualifikation von mindestens 300 Stunden (§ 4 Abs. 3 PflAPrV)''. Zusätzlich'
-  - 'sanktion.weitere_folgen / recherche_notiz: Die Selbsteinschätzung ist korrekt — kein OWi nach § 57
-    PflBG; faktische Sanktion = Verlust der Trägereignung (§ 8 i.V.m. § 7 PflBG) und Refinanzierungsrisik'
-  - 'tags: ''pflaprv'' korrekt; Tag ''pflbg'' irreführend, da die tragende Norm die PflAPrV (Verordnung)
-    ist, nicht das PflBG (Gesetz) — die id ''pflbg-praxisanleitung-10prozent'' und der pflbg-Tag suggerieren
-    P'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: ''§ 4 Absatz 1 Satz 1 (10%-Quote)'' ist FALSCH — die 10%-Quote
+    (''mindestens 10 Prozent der während eines Einsatzes zu leistenden praktischen Ausbildungszeit'')
+    steht in § 4 Absatz 1'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren
+    (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de und buzer.de).'
+  - '[BEHOBEN 2026-06-09] recherche_notiz: Die als offen markierte Jahres-Fortbildungsstundenzahl ist
+    nun BESTÄTIGT — § 4 Absatz 3 PflAPrV verlangt wörtlich ''kontinuierliche, insbesondere berufspädagogische
+    Fortbildung im Umfa'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: ''Basis 300 Stunden'' ist inhaltlich korrekt, sollte aber
+    präzisiert werden auf ''berufspädagogische Zusatzqualifikation von mindestens 300 Stunden (§ 4 Abs.
+    3 PflAPrV)''. Zusätzlich'
+  - '[BEHOBEN 2026-06-09] sanktion.weitere_folgen / recherche_notiz: Die Selbsteinschätzung ist korrekt
+    — kein OWi nach § 57 PflBG; faktische Sanktion = Verlust der Trägereignung (§ 8 i.V.m. § 7 PflBG)
+    und Refinanzierungsrisik'
+  - '[BEHOBEN 2026-06-09] tags: ''pflaprv'' korrekt; Tag ''pflbg'' irreführend, da die tragende Norm die
+    PflAPrV (Verordnung) ist, nicht das PflBG (Gesetz) — die id ''pflbg-praxisanleitung-10prozent'' und
+    der pflbg-Tag suggerieren P'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

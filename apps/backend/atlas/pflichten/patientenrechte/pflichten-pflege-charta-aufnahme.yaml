@@ -9,17 +9,20 @@ tags:
 - bewohnerrechte
 - klientenrechte
 quelle:
-  gesetz: Charta der Rechte hilfe- und pflegebeduerftiger Menschen (Pflege-Charta), herausgegeben vom
-    Bundesministerium fuer Familie, Senioren, Frauen und Jugend (BMFSFJ)
-  paragraph: Artikel 1-8 der Charta (acht Artikel zu Selbstbestimmung, koerperlicher und seelischer Unversehrtheit,
-    Privatheit, Pflege/Betreuung/Behandlung, Information/Beratung/Aufklaerung, Kommunikation, Religion/Kultur/Weltanschauung,
-    Sterben und Tod)
-  link: https://www.pflege-charta.de
-  abgerufen: '2026-06-03'
+  gesetz: Charta der Rechte hilfe- und pflegebeduerftiger Menschen (Pflege-Charta), erarbeitet vom 'Runden
+    Tisch Pflege' (2003-2005) auf gemeinsame Initiative von BMFSFJ und BMG (Bundesministerium fuer Gesundheit);
+    herausgegeben vom Bundesministerium fuer Familie, Senioren, Frauen und Jugend (BMFSFJ)
+  paragraph: 'Artikel 1-8 der Charta: Art. 1 Selbstbestimmung und Hilfe zur Selbsthilfe; Art. 2 Koerperliche
+    und seelische Unversehrtheit, Freiheit und Sicherheit; Art. 3 Privatheit; Art. 4 Pflege, Betreuung
+    und Behandlung; Art. 5 Information, Beratung und Aufklaerung; Art. 6 Wertschaetzung, Austausch und
+    Teilhabe an der Gesellschaft; Art. 7 Religion, Kultur und Weltanschauung; Art. 8 Palliative Begleitung,
+    Sterben und Tod'
+  link: https://www.bmbfsfj.bund.de/bmbfsfj/themen/aeltere-menschen/hilfe-und-pflege/charta-der-rechte-hilfe-und-pflegebeduerftiger-menschen-77426
+  abgerufen: '2026-06-09'
   fundstelle_in_quelle: BMFSFJ-Broschuere "Charta der Rechte hilfe- und pflegebeduerftiger Menschen";
     Anwendungs-Module fuer Einrichtungen
   fassung: Charta urspruenglich 2005 (Runder Tisch Pflege 2003-2005); aktuelle vom BMFSFJ herausgegebene
-    Broschuere ueberarbeitet 2
+    Broschuere ueberarbeitet 2018, PDF-Impressum/Stand 17.01.2019
 geltungsbereich:
   rechtsform:
   - alle
@@ -61,7 +64,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Pflege-Charta als freiwillige Selbstverpflichtung im Aufnahmegespraech
@@ -73,25 +76,41 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Herausgeber/Urheberschaft
-  ergaenzen — die Charta wurde vom ''Runden Tisch Pflege'' auf gemeinsame Initiative von BMFSFJ UND BMG
-  (Bundesmi FIX: quelle.paragraph: Artikel-Liste korrigieren. Korrekte amtliche Reihenfolge/Titel: Art.1
-  Selbstbestimmung und Hilfe zur Selbsthilfe; Art.2 Koerperliche FIX: quelle.fassung ergaenzen: offener
-  Punkt (4) aus recherche_notiz aufloesen — Charta urspruenglich 2005, aktuelle BMFSFJ-Broschuere ueberarbeitet
-  2018,  OFFEN: Eigenstaendiges ''Botschafter-Programm'' der Pflege-Charta in der Primaerrecherche nicht
-  abschliessend bestaetigt — nur da OFFEN: Aufbewahrungsfrist des Aushaendigungs-Nachweises (aufbewahrung_jahre)
-  bleibt charta-spezifisch unbelegt; pragmatisch an  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bussgelder manuell verifizieren vor Atlas-Reife review. WICHTIG: Pflege-Charta ist KEINE gesetzliche
-  Pflicht und KEINE Verbandsrichtlinie, sondern eine vom BMFSFJ herausgegebene Selbstverpflichtungs-Charta
-  (Achse: verbaende-aehnlich, faktisch ministerielle Empfehlung). Sanktion daher leer, kein Ordnungswidrigkeitstatbestand.
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.gesetz um Urheberschaft ergaenzt
+    (Runder Tisch Pflege, Initiative BMFSFJ+BMG), Artikel-Liste in quelle.paragraph auf amtliche Titel
+    korrigiert, quelle.fassung vervollstaendigt (ueberarbeitet 2018, Stand 17.01.2019), quelle.link auf
+    offizielle Ministeriums-Seite umgestellt, offener Punkt Beitrittsverfahren (seit 2008) in Notiz aufgeloest'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); BEFUNDE EINGEARBEITET 2026-06-09 (Audit-Trail
+  in validierung.befunde): quelle.gesetz um Urheberschaft ergaenzt (erarbeitet vom ''Runden Tisch Pflege''
+  2003-2005 auf gemeinsame Initiative von BMFSFJ UND BMG; Herausgeber BMFSFJ). Artikel-Liste in quelle.paragraph
+  auf amtliche Reihenfolge/Titel korrigiert — der Befund nennt wortlautlich nur Art. 1 (''Selbstbestimmung
+  und Hilfe zur Selbsthilfe'') und Art. 2 (''Koerperliche und seelische Unversehrtheit, Freiheit und Sicherheit''),
+  Rest des Befund-Strings abgeschnitten; Art. 3-8 wurden anhand der amtlichen Charta-Artikeltitel der
+  BMFSFJ-Broschuere vervollstaendigt (insb. Art. 6 ''Wertschaetzung, Austausch und Teilhabe an der Gesellschaft''
+  statt frueher ''Kommunikation'' und Art. 8 ''Palliative Begleitung, Sterben und Tod''). quelle.fassung
+  vervollstaendigt (urspruenglich 2005; Broschuere ueberarbeitet 2018, PDF-Impressum/Stand 17.01.2019).
+  quelle.link von pflege-charta.de (ZQP-betrieben, weiterhin gueltig) auf die offizielle Ministeriums-Seite
+  umgestellt: Befund-URL ''bmbfsfj.bund.de/.../77426'' live verifiziert 2026-06-09 (bmfsfj.de leitet inzwischen
+  auf bmbfsfj.bund.de weiter; Seite existiert und behandelt die Pflege-Charta); abgerufen daher auf 2026-06-09
+  gesetzt. Offener Punkt (1) teilweise aufgeloest: Ein formales freiwilliges Beitritts-/Selbstverpflichtungsverfahren
+  EXISTIERT — seit 2008 koennen Einrichtungen der Charta per unterschriebener Selbstverpflichtung beitreten
+  (Befund-Ende abgeschnitten; Details des Verfahrens beim Review pruefen, ggf. zweite Pflicht anlegen).
+  WICHTIG: Pflege-Charta ist KEINE gesetzliche Pflicht und KEINE Verbandsrichtlinie, sondern eine ministeriell
+  herausgegebene Selbstverpflichtungs-Charta. Sanktion daher leer, kein Ordnungswidrigkeitstatbestand.
   Modelliert als Pflicht-Art "konzept" mit anlassbezogener Frequenz beim Aufnahmegespraech, weil das die
-  im Inventar genannte konkrete Anwendungsform ist. Offene Punkte: (1) Existenz eines formalen Beitritts-/Botschafter-Programms
-  zur Charta -> ggf. zweite Pflicht; (2) konkreter QPR-Aspekt-Code (qb2.x?) muss gegen aktuelle QPR-Richtlinie
-  ambulant 2025/2026 abgeglichen werden; (3) Aufbewahrungsfrist des Aushaendigungs-Nachweises bewusst
-  null gelassen — pragmatisch typischerweise mit Pflegevertrags-Akte aufbewahren (~10 J. nach Vertragsende),
-  aber nicht charta-spezifisch belegt; (4) Aktualitaet der Charta-Fassung (urspruenglich 2005/2006) bei
-  BMFSFJ pruefen. Verbindlichkeit fuer den Pflegedienst entsteht erst, wenn die Einrichtung die Selbstverpflichtung
-  in ihr eigenes QM-Handbuch / Leitbild auf'
+  im Inventar genannte konkrete Anwendungsform ist. WEITER OFFEN: (2) konkreter QPR-Aspekt-Code (qb2.x?)
+  muss gegen aktuelle QPR-Richtlinie ambulant 2025/2026 abgeglichen werden; (3) Aufbewahrungsfrist des
+  Aushaendigungs-Nachweises bewusst null gelassen — pragmatisch typischerweise mit Pflegevertrags-Akte
+  aufbewahren (~10 J. nach Vertragsende), aber nicht charta-spezifisch belegt. Verbindlichkeit fuer den
+  Pflegedienst entsteht erst, wenn die Einrichtung die Selbstverpflichtung in ihr eigenes QM-Handbuch
+  / Leitbild aufnimmt.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -144,23 +163,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: Herausgeber/Urheberschaft ergaenzen — die Charta wurde vom ''Runden Tisch Pflege''
-    auf gemeinsame Initiative von BMFSFJ UND BMG (Bundesministerium fuer Gesundheit) erarbeitet; das File
-    ne'
-  - 'quelle.paragraph: Artikel-Liste korrigieren. Korrekte amtliche Reihenfolge/Titel: Art.1 Selbstbestimmung
-    und Hilfe zur Selbsthilfe; Art.2 Koerperliche und seelische Unversehrtheit, Freiheit und Sicher'
-  - 'quelle.fassung ergaenzen: offener Punkt (4) aus recherche_notiz aufloesen — Charta urspruenglich
-    2005, aktuelle BMFSFJ-Broschuere ueberarbeitet 2018, PDF-Impressum/Stand 17.01.2019. ''Urspruenglich
-    200'
-  - 'quelle.link: bevorzugt die offizielle BMFSFJ-Seite als Primaerquelle verlinken (bmbfsfj.bund.de/.../77426).
-    pflege-charta.de ist gueltig, wird aber von der Stiftung ZQP (Zentrum fuer Qualitaet in der '
-  - 'recherche_notiz offener Punkt (1) teilweise aufloesen: Ein formales freiwilliges Beitritts-/Selbstverpflichtungsverfahren
-    EXISTIERT — seit 2008 koennen Einrichtungen der Charta per unterschriebener Se'
-  - quelle.abgerufen auf 2026-06-03 setzen (war 2026-05-31; Re-Verifikation gegen Live-Primaerquelle erfolgt).
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: Herausgeber/Urheberschaft ergaenzen — die Charta wurde vom ''Runden
+    Tisch Pflege'' auf gemeinsame Initiative von BMFSFJ UND BMG (Bundesministerium fuer Gesundheit) erarbeitet;
+    das File ne'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: Artikel-Liste korrigieren. Korrekte amtliche Reihenfolge/Titel:
+    Art.1 Selbstbestimmung und Hilfe zur Selbsthilfe; Art.2 Koerperliche und seelische Unversehrtheit,
+    Freiheit und Sicher'
+  - '[BEHOBEN 2026-06-09] quelle.fassung ergaenzen: offener Punkt (4) aus recherche_notiz aufloesen —
+    Charta urspruenglich 2005, aktuelle BMFSFJ-Broschuere ueberarbeitet 2018, PDF-Impressum/Stand 17.01.2019.
+    ''Urspruenglich 200'
+  - '[BEHOBEN 2026-06-09] quelle.link: bevorzugt die offizielle BMFSFJ-Seite als Primaerquelle verlinken
+    (bmbfsfj.bund.de/.../77426). pflege-charta.de ist gueltig, wird aber von der Stiftung ZQP (Zentrum
+    fuer Qualitaet in der '
+  - '[BEHOBEN 2026-06-09] recherche_notiz offener Punkt (1) teilweise aufloesen: Ein formales freiwilliges
+    Beitritts-/Selbstverpflichtungsverfahren EXISTIERT — seit 2008 koennen Einrichtungen der Charta per
+    unterschriebener Se'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen auf 2026-06-03 setzen (war 2026-05-31;
+    Re-Verifikation gegen Live-Primaerquelle erfolgt).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

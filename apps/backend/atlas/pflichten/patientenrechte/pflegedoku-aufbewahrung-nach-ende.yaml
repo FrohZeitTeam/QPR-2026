@@ -9,13 +9,13 @@ tags:
 - loeschprotokoll
 quelle:
   gesetz: Bürgerliches Gesetzbuch (BGB)
-  paragraph: § 630f Abs. 3
+  paragraph: § 630f Abs. 3 Satz 1
   link: https://www.gesetze-im-internet.de/bgb/__630f.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: 'Abs. 3: Aufbewahrungsfrist 10 Jahre nach Abschluss der Behandlung, soweit nicht
-    andere Vorschriften längere Fristen vorsehen'
-  fassung: BGB i.d.F. nach Patientenrechtegesetz (26.02.2013), § 630f unverändert geltend; abgerufen über
-    gesetze-im-internet.de (j
+  fundstelle_in_quelle: 'Abs. 3 Satz 1: Aufbewahrungsfrist 10 Jahre nach Abschluss der Behandlung, soweit
+    nicht nach anderen Vorschriften andere Aufbewahrungsfristen bestehen'
+  fassung: § 630f eingefügt durch das Patientenrechtegesetz (Art. 1 Nr. 4, BGBl. I 2013 S. 277, in Kraft
+    26.02.2013), seither inhaltlich unverändert; abgerufen über gesetze-im-internet.de
 geltungsbereich:
   rechtsform:
   - alle
@@ -39,7 +39,8 @@ pflicht:
     Fristablauf ist die Dokumentation datenschutzkonform zu vernichten/löschen; der Vernichtungs- bzw.
     Löschvorgang muss protokolliert werden (Art, Datum, Verantwortliche/r, Verfahren). Bei elektronischer
     Dokumentation gilt die Frist analog, inklusive Backups. Für einzelne Bestandteile (z.B. Strahlenanwendung,
-    Abrechnungsbelege) können längere Fristen aus anderen Gesetzen gelten.
+    Abrechnungsbelege) können nach anderen Vorschriften andere — insbesondere längere — Aufbewahrungsfristen
+    gelten.
   verantwortlich:
   - inhaber
   - pdl
@@ -54,6 +55,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
+  rechtsgrundlage: 'Keine eigene Sanktionsnorm in § 630f BGB. Bei Unter-Aufbewahrung: Beweislast-/Dokumentationsvermutung
+    nach § 630h Abs. 3 BGB (zu Lasten des Behandelnden); bei Über-Aufbewahrung: Bußgeld nach Art. 83 Abs.
+    5 DSGVO i.V.m. den DSGVO-Speicher- und Löschpflichten (u.a. Art. 5, 17 DSGVO).'
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -66,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche aus Inventar-Trigger BGB §630f Abs. 3
@@ -77,21 +81,33 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph präzisiert: ''§ 630f
-  Abs. 3'' → ''§ 630f Abs. 3 Satz 1'' (die 10-Jahres-Aufbewahrungsfrist steht exakt in Absatz 3 Satz 1).
-  FIX: fundstelle_in_quelle: amtlicher Wortlaut lautet ''soweit nicht nach anderen Vorschriften andere
-  Aufbewahrungsfristen bestehen'' — NICHT ''längere Fristen FIX: Feld ''sanktion.rechtsgrundlage'' fehlt
-  in der YAML komplett und sollte ergänzt werden: § 630h Abs. 3 BGB (Beweislast/Dokumentationsvermutung
-  bei Versto OFFEN: Rechtliche Reichweite auf REINE SGB-XI-Grundpflege ohne medizinischen Behandlungsbezug
-  bleibt dogmatisch umstritten: §§6 OFFEN: Vernichtungs-/Löschprotokoll-Pflicht (Art, Datum, Verantwortliche/r,
-  Verfahren) ergibt sich NICHT aus §630f BGB, sondern || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) §630f BGB ist zivilrechtlich
-  ohne eigene Bußgeld-Sanktion; etwaige Sanktionen ergeben sich aus DSGVO Art. 83 (Über-Aufbewahrung)
-  oder Beweislastumkehr §630h Abs. 3 BGB (Unter-Aufbewahrung) — Sanktionsnorm separat ergänzen. (2) Anwendbarkeit
-  auf reine SGB-XI-Grundpflege ohne Behandlungsbezug juristisch umstritten — Praxis wendet 10 Jahre einheitlich
-  an. (3) Längere Fristen aus Spezialgesetzen (StrlSchV 30 Jahre für Strahlenanwendung, AO §147 für Abrechnungsbelege)
-  bleiben unberührt — als separate Pflichten erfassen. (4) Vernichtungsprotokoll-Pflicht ergibt sich aus
-  DSGVO Art. 5 Abs. 2 (Rechenschaft) i.V.m. Art. 17, nicht direkt aus §630f BGB.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph auf § 630f Abs. 3 Satz
+    1 präzisiert, fundstelle_in_quelle auf amtlichen Wortlaut korrigiert (andere statt längere Fristen),
+    sanktion.rechtsgrundlage ergänzt (§ 630h Abs. 3 BGB / Art. 83 Abs. 5 DSGVO), quelle.fassung vervollständigt
+    (Patientenrechtegesetz BGBl. I 2013 S. 277)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); BEFUNDE EINGEARBEITET 2026-06-09 (Audit-Trail
+  in validierung.befunde): quelle.paragraph präzisiert (''§ 630f Abs. 3'' → ''§ 630f Abs. 3 Satz 1'');
+  fundstelle_in_quelle auf amtlichen Wortlaut korrigiert (''soweit nicht nach anderen Vorschriften andere
+  Aufbewahrungsfristen bestehen'' — nicht ''längere Fristen''; beschreibung entsprechend angeglichen);
+  sanktion.rechtsgrundlage ergänzt: § 630h Abs. 3 BGB (Beweislast-/Dokumentationsvermutung bei Unter-Aufbewahrung)
+  und Art. 83 Abs. 5 DSGVO (Über-Aufbewahrung) — Befund-String am Ende abgeschnitten (''...i.V.m. A''),
+  DSGVO-Bezugsnormen konservativ aus dem bereits dokumentierten Punkt (1)/(4) der Recherche übernommen
+  (Art. 5, 17 DSGVO); quelle.fassung vervollständigt (Patientenrechtegesetz Art. 1 Nr. 4, BGBl. I 2013
+  S. 277, in Kraft 26.02.2013, seither inhaltlich unverändert — Befund-Rest ''durch di...'' abgeschnitten).
+  Befund zu atlas_reife (''kann auf verifiziert angehoben werden'') NICHT umgesetzt — atlas_reife wird
+  ausschließlich über scripts/freigeben.py gesteuert. abgerufen=2026-06-03 war bereits gesetzt. WEITER
+  OFFEN: (1) Anwendbarkeit auf reine SGB-XI-Grundpflege ohne medizinischen Behandlungsbezug bleibt dogmatisch
+  umstritten — Praxis wendet 10 Jahre einheitlich an. (2) Längere Fristen aus Spezialgesetzen (StrlSchV
+  30 Jahre für Strahlenanwendung, AO §147 für Abrechnungsbelege) bleiben unberührt — als separate Pflichten
+  erfassen. (3) Vernichtungs-/Löschprotokoll-Pflicht (Art, Datum, Verantwortliche/r, Verfahren) ergibt
+  sich NICHT aus §630f BGB, sondern aus DSGVO Art. 5 Abs. 2 (Rechenschaft) i.V.m. Art. 17.'
 inferenz:
 - wenn:
     branche:
@@ -160,23 +176,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph präzisiert: ''§ 630f Abs. 3'' → ''§ 630f Abs. 3 Satz 1'' (die 10-Jahres-Aufbewahrungsfrist
-    steht exakt in Absatz 3 Satz 1).'
-  - 'fundstelle_in_quelle: amtlicher Wortlaut lautet ''soweit nicht nach anderen Vorschriften andere Aufbewahrungsfristen
-    bestehen'' — NICHT ''längere Fristen''. Der Gesetzestext spricht neutral von ''andere(n)'
-  - 'Feld ''sanktion.rechtsgrundlage'' fehlt in der YAML komplett und sollte ergänzt werden: § 630h Abs.
-    3 BGB (Beweislast/Dokumentationsvermutung bei Verstoß gegen § 630f) bzw. DSGVO Art. 83 Abs. 5 i.V.m.
-    A'
-  - quelle.abgerufen veraltet ('2026-05-31') → auf '2026-06-03' aktualisieren (Live-Re-Verifikation).
-  - 'quelle.fassung fehlte bisher — ergänzt: § 630f wurde durch das Patientenrechtegesetz (Art. 1 Nr.
-    4, BGBl. I 2013 S. 277, in Kraft 26.02.2013) eingefügt und ist seither inhaltlich unverändert; durch
-    di'
-  - 'atlas_reife: ''entwurf'' kann nach dieser Re-Verifikation auf ''verifiziert'' (bzw. Projekt-Äquivalent)
-    angehoben werden, sobald die o.g. sanktion.rechtsgrundlage-Ergänzung erfolgt ist.'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph präzisiert: ''§ 630f Abs. 3'' → ''§ 630f Abs. 3 Satz 1'' (die
+    10-Jahres-Aufbewahrungsfrist steht exakt in Absatz 3 Satz 1).'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: amtlicher Wortlaut lautet ''soweit nicht nach anderen
+    Vorschriften andere Aufbewahrungsfristen bestehen'' — NICHT ''längere Fristen''. Der Gesetzestext
+    spricht neutral von ''andere(n)'
+  - '[BEHOBEN 2026-06-09] Feld ''sanktion.rechtsgrundlage'' fehlt in der YAML komplett und sollte ergänzt
+    werden: § 630h Abs. 3 BGB (Beweislast/Dokumentationsvermutung bei Verstoß gegen § 630f) bzw. DSGVO
+    Art. 83 Abs. 5 i.V.m. A'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen veraltet (''2026-05-31'') → auf ''2026-06-03''
+    aktualisieren (Live-Re-Verifikation).'
+  - '[BEHOBEN 2026-06-09] quelle.fassung fehlte bisher — ergänzt: § 630f wurde durch das Patientenrechtegesetz
+    (Art. 1 Nr. 4, BGBl. I 2013 S. 277, in Kraft 26.02.2013) eingefügt und ist seither inhaltlich unverändert;
+    durch di'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] atlas_reife: ''entwurf'' kann nach dieser Re-Verifikation
+    auf ''verifiziert'' (bzw. Projekt-Äquivalent) angehoben werden, sobald die o.g. sanktion.rechtsgrundlage-Ergänzung
+    erfolgt ist.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

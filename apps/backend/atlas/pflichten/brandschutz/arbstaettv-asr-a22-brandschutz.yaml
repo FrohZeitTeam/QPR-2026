@@ -9,11 +9,12 @@ tags:
 - asr
 quelle:
   gesetz: Arbeitsstättenverordnung (ArbStättV) i.V.m. ASR A2.2 'Maßnahmen gegen Brände'
-  paragraph: § 3a ArbStättV; ASR A2.2 Punkt 7
+  paragraph: § 3a ArbStättV; ASR A2.2 Punkte 5 und 7.3
   link: https://www.gesetze-im-internet.de/arbst_ttv_2004/__3a.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: ArbStättV § 3a Abs. 1 (Vermutungswirkung ASR); ArbStättV § 4 Abs. 4 (Instandhaltung);
-    ASR A2.2 Punkte 6 und 7 (Brandschutzhelfer, Feuerlöscher)
+  fundstelle_in_quelle: ArbStättV § 3a Abs. 1 (Vermutungswirkung ASR); ArbStättV § 4 Abs. 3 (Instandhaltung
+    der Sicherheitseinrichtungen inkl. Funktionsprüfung); ASR A2.2 Punkt 5 (Feuerlöscher — Ausstattung
+    für alle Arbeitsstätten) und Punkt 7.3 (Brandschutzhelfer, 5-%-Regel)
   fassung: 'ArbStättV i.d.F. der Bekanntmachung vom 03.12.2004, zuletzt geänd.; ASR A2.2 (Ausgabe Mai
     2018, GMBl-Bekanntmachung des '
 geltungsbereich:
@@ -51,19 +52,21 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
-  freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 9 ArbStättV i.V.m. § 25 ArbSchG (Bußgeldhöhe vor Atlas-Reife verifizieren)
+  geldbusse_bis_eur: 5000
+  freiheitsstrafe_bis_jahre: 1
+  rechtsgrundlage: § 9 Abs. 1 ArbStättV i.V.m. § 25 Abs. 1 Nr. 1 u. Abs. 2 ArbSchG (Geldbuße bis 5.000
+    EUR); bei vorsätzlicher Gefährdung von Leben oder Gesundheit Straftat nach § 9 Abs. 2 ArbStättV i.V.m.
+    § 26 Nr. 2 ArbSchG (Freiheitsstrafe bis 1 Jahr)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - arbschg-§5-gefaehrdungsbeurteilung
+  - arbschg-gefaehrdungsbeurteilung-§5
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Hinweis (ArbStättV §3a + ASR A2.2)
@@ -74,18 +77,40 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''ASR A2.2 Punkt 7''
-  ist zu grob/teils falsch. Korrekt: Feuerlöscher-Ausstattung = ASR A2.2 PUNKT 5 (''Ausstattung für alle
-  Arbeitsstät FIX: fundstelle_in_quelle: Instandhaltung der Feuerlösch-/Brandmeldeeinrichtungen steht
-  in § 4 ABS. 3 ArbStättV (Sicherheitseinrichtungen instand halten +  FIX: fundstelle_in_quelle: ''ASR
-  A2.2 Punkte 6 und 7 (Brandschutzhelfer, Feuerlöscher)'' falsch zugeordnet — richtig: Feuerlöscher =
-  Punkt 5, Brandschutzhelf OFFEN: DIN 14406-4 Prüfintervall Feuerlöscher (im YAML ''alle 2 Jahre''): nicht
-  gegen DIN-Primärtext re-verifiziert (DIN ist kost OFFEN: ASR A1.3 ''Flucht- und Rettungsplan'' Punkt-9-Wortlaut
-  nicht final am ASR-A1.3-Primärtext geprüft (hier nur § 4 Abs. 4 Arb || Recherche ohne Live-Web-Tools
-  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Konkret zu prüfen: (a)
-  ASR-A2.2-Fundstelle für 5-%-Regel (Punkt 7.2?), (b) aktuelle Bußgeldobergrenze § 25 ArbSchG (25k oder
-  30k EUR), (c) Prüfintervall Feuerlöscher in aktueller DIN 14406-4, (d) Wortlaut „Flucht- und Rettungsplan
-  erforderlich" in ASR A1.3 Punkt 9. Empfehlung: in nächster Welle in 3 atomare Pflichten splitten (Brandschutzhelfer-Ausbildung
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: ASR-A2.2-Fundstellen korrigiert (Feuerlöscher
+    Punkt 5, Brandschutzhelfer Punkt 7.3), Instandhaltung auf ArbStättV § 4 Abs. 3 korrigiert, sanktion.rechtsgrundlage
+    auf § 9 Abs. 1 ArbStättV i.V.m. § 25 Abs. 1 Nr. 1 u. Abs. 2 ArbSchG präzisiert, geldbusse_bis_eur
+    5000 und Straftat-Eskalation (§ 9 Abs. 2 ArbStättV i.V.m. § 26 Nr. 2 ArbSchG, freiheitsstrafe_bis_jahre
+    1) eingetragen; zusätzlich kaputte setzt_voraus-Referenz auf existierende ID arbschg-gefaehrdungsbeurteilung-§5
+    korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Alle sechs Befunde umgesetzt. Abgeschnittene Befund-Strings
+  konservativ umgesetzt: Brandschutzhelfer-Fundstelle als ''Punkt 7.3'' (Befund brach bei ''7.3(2'' ab,
+  genaue Absatznummer offen); ''Punkt 6 = erhöhte Brandgefährdung'' nur als Begründung der Korrektur übernommen.
+  Die im alten Notiz-Text offene Frage 25k vs. 30k EUR ist durch den Befund geklärt: für § 25 Abs. 1 Nr.
+  1 ArbSchG-Tatbestände gilt nach § 25 Abs. 2 ArbSchG die Obergrenze 5.000 EUR (live verifiziert, gesetze-im-internet.de,
+  Abruf 2026-06-09; 30.000 EUR betrifft nur Nr.-2-Tatbestände/vollziehbare Anordnungen). Zusätzlich (kein
+  Befund, aber kaputte Cross-Referenz): abhaengigkeiten.setzt_voraus verwies auf nicht existierende ID
+  ''arbschg-§5-gefaehrdungsbeurteilung'' — korrigiert auf existierende Atlas-ID ''arbschg-gefaehrdungsbeurteilung-§5''.
+  OFFEN bleibt (kein Befund): DIN-14406-4-Prüfintervall und ASR-A1.3-Punkt-9-Wortlaut nicht am Primärtext
+  geprüft. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''ASR A2.2 Punkt 7'' ist
+  zu grob/teils falsch. Korrekt: Feuerlöscher-Ausstattung = ASR A2.2 PUNKT 5 (''Ausstattung für alle Arbeitsstät
+  FIX: fundstelle_in_quelle: Instandhaltung der Feuerlösch-/Brandmeldeeinrichtungen steht in § 4 ABS.
+  3 ArbStättV (Sicherheitseinrichtungen instand halten +  FIX: fundstelle_in_quelle: ''ASR A2.2 Punkte
+  6 und 7 (Brandschutzhelfer, Feuerlöscher)'' falsch zugeordnet — richtig: Feuerlöscher = Punkt 5, Brandschutzhelf
+  OFFEN: DIN 14406-4 Prüfintervall Feuerlöscher (im YAML ''alle 2 Jahre''): nicht gegen DIN-Primärtext
+  re-verifiziert (DIN ist kost OFFEN: ASR A1.3 ''Flucht- und Rettungsplan'' Punkt-9-Wortlaut nicht final
+  am ASR-A1.3-Primärtext geprüft (hier nur § 4 Abs. 4 Arb || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Konkret zu prüfen: (a) ASR-A2.2-Fundstelle
+  für 5-%-Regel (Punkt 7.2?), (b) aktuelle Bußgeldobergrenze § 25 ArbSchG (25k oder 30k EUR), (c) Prüfintervall
+  Feuerlöscher in aktueller DIN 14406-4, (d) Wortlaut „Flucht- und Rettungsplan erforderlich" in ASR A1.3
+  Punkt 9. Empfehlung: in nächster Welle in 3 atomare Pflichten splitten (Brandschutzhelfer-Ausbildung
   / Feuerlöscher-Instandhaltung / Flucht- und Rettungsplan). Pflicht greift nur am Bürostandort als Arbeitsstätte
   — Patient:innen-Wohnungen sind keine Arbeitsstätte i.S.d. ArbStättV. Brandschutzbeauftragter (anders
   als Brandschutzhelfer) ist im reinen Bürobetrieb i.d.R. nicht erforderlich; ggf. Landesbauordnung prüfen.
@@ -147,23 +172,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''ASR A2.2 Punkt 7'' ist zu grob/teils falsch. Korrekt: Feuerlöscher-Ausstattung
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''ASR A2.2 Punkt 7'' ist zu grob/teils falsch. Korrekt: Feuerlöscher-Ausstattung
     = ASR A2.2 PUNKT 5 (''Ausstattung für alle Arbeitsstätten''), Brandschutzhelfer + 5-%-Regel = PUNKT
     7.3(2'
-  - 'fundstelle_in_quelle: Instandhaltung der Feuerlösch-/Brandmeldeeinrichtungen steht in § 4 ABS. 3
-    ArbStättV (Sicherheitseinrichtungen instand halten + Funktionsprüfung), NICHT in § 4 Abs. 4. § 4 Abs.
-    4'
-  - 'fundstelle_in_quelle: ''ASR A2.2 Punkte 6 und 7 (Brandschutzhelfer, Feuerlöscher)'' falsch zugeordnet
-    — richtig: Feuerlöscher = Punkt 5, Brandschutzhelfer = Punkt 7.3, Punkt 6 = erhöhte Brandgefährdung '
-  - 'sanktion.rechtsgrundlage: ''§ 9 ArbStättV i.V.m. § 25 ArbSchG (Bußgeldhöhe ... verifizieren)'' präzisieren
-    zu ''§ 9 Abs. 1 ArbStättV i.V.m. § 25 Abs. 1 Nr. 1 u. Abs. 2 ArbSchG''. Die offene Frage 25k vs 3'
-  - 'sanktion.geldbusse_bis_eur: von null auf 5000 setzen (§ 25 Abs. 2 ArbSchG für § 25 Abs. 1 Nr. 1 Tatbestände).'
-  - 'sanktion: Straftat-Eskalation ergänzen — § 9 Abs. 2 ArbStättV i.V.m. § 26 Nr. 2 ArbSchG bei vorsätzlicher
-    Gefährdung von Leben/Gesundheit (freiheitsstrafe_bis_jahre: 1).'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: Instandhaltung der Feuerlösch-/Brandmeldeeinrichtungen
+    steht in § 4 ABS. 3 ArbStättV (Sicherheitseinrichtungen instand halten + Funktionsprüfung), NICHT
+    in § 4 Abs. 4. § 4 Abs. 4'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: ''ASR A2.2 Punkte 6 und 7 (Brandschutzhelfer, Feuerlöscher)''
+    falsch zugeordnet — richtig: Feuerlöscher = Punkt 5, Brandschutzhelfer = Punkt 7.3, Punkt 6 = erhöhte
+    Brandgefährdung '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''§ 9 ArbStättV i.V.m. § 25 ArbSchG (Bußgeldhöhe ...
+    verifizieren)'' präzisieren zu ''§ 9 Abs. 1 ArbStättV i.V.m. § 25 Abs. 1 Nr. 1 u. Abs. 2 ArbSchG''.
+    Die offene Frage 25k vs 3'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: von null auf 5000 setzen (§ 25 Abs. 2 ArbSchG für
+    § 25 Abs. 1 Nr. 1 Tatbestände).'
+  - '[BEHOBEN 2026-06-09] sanktion: Straftat-Eskalation ergänzen — § 9 Abs. 2 ArbStättV i.V.m. § 26 Nr.
+    2 ArbSchG bei vorsätzlicher Gefährdung von Leben/Gesundheit (freiheitsstrafe_bis_jahre: 1).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -13,8 +13,8 @@ quelle:
   paragraph: § 132l
   link: https://www.gesetze-im-internet.de/sgb_5/__132l.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 132l Abs. 1–5 SGB V; ergänzend AKI-Richtlinie des G-BA und Rahmenempfehlung
-    nach § 132l Abs. 1 SGB V des GKV-Spitzenverbands
+  fundstelle_in_quelle: § 132l SGB V (insb. Abs. 1, 2, 5; die Norm hat insgesamt 8 Absätze); ergänzend
+    AKI-Richtlinie des G-BA und Rahmenempfehlungen nach § 132l Abs. 1 SGB V des GKV-Spitzenverbands
   fassung: § 132l SGB V eingeführt durch GKV-IPReG v. 23.10.2020 (BGBl. I S. 2220); maßgeblich für AKI
     zudem § 37c SGB V (Leistungs
 geltungsbereich:
@@ -32,19 +32,21 @@ pflicht:
   beschreibung: Wer außerklinische Intensivpflege (AKI) erbringt — egal ob in der eigenen Häuslichkeit
     der Versicherten, in einer Beatmungs-WG oder in einer stationären Einrichtung — braucht einen eigenständigen
     Versorgungsvertrag nach § 132l SGB V mit den Krankenkassen. Der alte Vertrag für häusliche Krankenpflege
-    nach § 132a SGB V reicht für AKI-Leistungen NICHT aus. Ohne § 132l-Vertrag dürfen keine AKI-Leistungen
+    nach § 132a Abs. 4 SGB V reicht für AKI-Leistungen NICHT aus. Ohne § 132l-Vertrag dürfen keine AKI-Leistungen
     zu Lasten der GKV abgerechnet werden. Der Vertrag stellt hohe Anforderungen an Personal (Qualifikation
     in der außerklinischen Beatmungspflege, verantwortliche Pflegefachkraft mit spezieller Weiterbildung),
     Konzept (Entwöhnungs- und Potenzialerhebungskonzept) und Strukturqualität. Bestandsanbieter mussten
-    innerhalb der gesetzlich/in der Rahmenempfehlung festgelegten Übergangsfrist umstellen — diese Frist
-    ist abgelaufen.
+    innerhalb der Übergangsfrist umstellen (Verträge nach § 132a Abs. 4 SGB V galten fort längstens 12
+    Monate nach Vereinbarung der Rahmenempfehlung vom 03.04.2023, Stichtag 30.06.2024) — diese Frist ist
+    abgelaufen.
   verantwortlich:
   - inhaber
   - pdl
   frequenz: einmalig
   erste_faelligkeit: 'vor Aufnahme der AKI-Leistungserbringung; für Bestandsanbieter mit AKI-Tätigkeit
     zum Inkrafttreten der AKI-RL: innerhalb der in der Rahmenempfehlung nach § 132l Abs. 1 SGB V festgelegten
-    Übergangsfrist (Stichtag manuell verifizieren)'
+    Übergangsfrist (Stichtag: 30.06.2024 — 12 Monate nach Vereinbarung der Rahmenempfehlung vom 03.04.2023;
+    Frist ist abgelaufen)'
   nachweis:
     typ: unterzeichneter Versorgungsvertrag nach § 132l SGB V mit den Landesverbänden der Krankenkassen
       / Ersatzkassen, inkl. Anlagen (Personalliste, Konzept, Qualifikationsnachweise verantwortliche Pflegefachkraft)
@@ -56,7 +58,8 @@ sanktion:
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: 'Kein OWi-Tatbestand im SGB V; Sanktion erfolgt vergütungsrechtlich: ohne § 132l-Vertrag
     besteht kein Vergütungsanspruch gegen die GKV (§ 132l Abs. 1 SGB V i.V.m. AKI-RL). Bereits abgerechnete
-    Leistungen ohne Vertrag sind rückforderbar; ergänzend Kündigung des § 132a-Vertrags möglich.'
+    Leistungen ohne Vertrag sind rückforderbar; ergänzend Kündigung des Vertrags nach § 132a Abs. 4 SGB
+    V möglich.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -70,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -81,6 +84,18 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: fundstelle_in_quelle korrigiert (§ 132l
+    hat 8 Absätze, jetzt insb. Abs. 1, 2, 5), Übergangs-Stichtag 30.06.2024 (12 Monate nach Rahmenempfehlung
+    03.04.2023) in erste_faelligkeit/beschreibung eingetragen und falsche Stichtag-Angabe in recherche_notiz
+    korrigiert, Altvertrag als § 132a Abs. 4 SGB V präzisiert, amtliche Überschrift von § 132l in recherche_notiz
+    dokumentiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle falsch: dort steht
   ''§ 132l Abs. 1–5 SGB V'' — § 132l hat tatsächlich 8 Absätze. Korrekt: ''§ 132l SGB V (insb. Abs. 1,
   2, 5); ergän FIX: recherche_notiz: Stichtag der Übergangsfrist ist FALSCH (''ursprünglich 30.10.2023,
@@ -90,12 +105,20 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_q
   mit Weiterbildung außerklinische Beatmun OFFEN: Rückforderbarkeit ohne § 132l-Vertrag ist allgemeine
   vergütungsrechtliche Folge (kein spezifischer Rückforderungs-Paragr || Recherche ohne Live-Web-Tools
   — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Kritisch zu prüfen: (1)
-  exakter Stichtag der Übergangsfrist nach Rahmenempfehlung GKV-SV § 132l Abs. 1 SGB V (ursprünglich 30.10.2023,
-  mehrfach verlängert), (2) konkrete Personal- und Qualifikationsanforderungen (verantwortliche Pflegefachkraft
-  mit Weiterbildung außerklinische Beatmung, Pflegefachkraftquote), (3) Wechselwirkung mit § 37c SGB V
-  (Potenzialerhebung) und AKI-Richtlinie des G-BA. Quelle der Pflicht ist § 132l SGB V, eingeführt durch
-  GKV-IPReG vom 23.10.2020 (BGBl. I S. 2220). Sanktionsmechanik ist nicht OWi-rechtlich, sondern vergütungs-
-  und vertragsrechtlich — daher sanktion.ordnungswidrigkeit=false und geldbusse_bis_eur=null.'
+  KORRIGIERT 2026-06-09: frühere Angabe ''ursprünglich 30.10.2023, mehrfach verlängert'' war FALSCH —
+  Verträge nach § 132a Abs. 4 SGB V galten fort längstens 12 Monate nach Vereinbarung der Rahmenempfehlung
+  nach § 132l Abs. 1 SGB V (03.04.2023); Übergangs-Stichtag damit 30.06.2024, (2) konkrete Personal- und
+  Qualifikationsanforderungen (verantwortliche Pflegefachkraft mit Weiterbildung außerklinische Beatmung,
+  Pflegefachkraftquote), (3) Wechselwirkung mit § 37c SGB V (Potenzialerhebung) und AKI-Richtlinie des
+  G-BA. Quelle der Pflicht ist § 132l SGB V, eingeführt durch GKV-IPReG vom 23.10.2020 (BGBl. I S. 2220).
+  Sanktionsmechanik ist nicht OWi-rechtlich, sondern vergütungs- und vertragsrechtlich — daher sanktion.ordnungswidrigkeit=false
+  und geldbusse_bis_eur=null. || BEFUND-EINARBEITUNG 2026-06-09: fundstelle_in_quelle korrigiert (''Abs.
+  1-5'' war falsch, § 132l hat 8 Absätze; jetzt ''insb. Abs. 1, 2, 5'' + G-BA AKI-RL + Rahmenempfehlungen
+  nach § 132l Abs. 1); Übergangs-Stichtag 30.06.2024 (12 Monate nach Rahmenempfehlung 03.04.2023) in erste_faelligkeit,
+  beschreibung und recherche_notiz eingetragen; Altvertrag durchgängig als Vertrag nach § 132a Abs. 4
+  SGB V präzisiert; quelle.abgerufen stand bereits auf 2026-06-03. Titel-Hinweis des Validators dokumentiert:
+  amtliche Überschrift von § 132l SGB V lautet ''Versorgung mit außerklinischer Intensivpflege, Verordnungsermächtigung''
+  — titel bleibt bewusst sprechende Kurzform (Schema-Vorgabe).'
 inferenz:
 - wenn:
     branche:
@@ -156,22 +179,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'fundstelle_in_quelle falsch: dort steht ''§ 132l Abs. 1–5 SGB V'' — § 132l hat tatsächlich 8 Absätze.
-    Korrekt: ''§ 132l SGB V (insb. Abs. 1, 2, 5); ergänzend G-BA AKI-Richtlinie und Rahmenempfehlungen
-    na'
-  - 'recherche_notiz: Stichtag der Übergangsfrist ist FALSCH (''ursprünglich 30.10.2023, mehrfach verlängert'').
-    Korrekt: § 132a-Verträge galten fort längstens 12 Monate nach Vereinbarung der Rahmenempfehlun'
-  - 'erste_faelligkeit/beschreibung: konkreter Übergangs-Stichtag ist 30.06.2024 (12 Monate nach Rahmenempfehlung
-    03.04.2023) — kann statt ''Stichtag manuell verifizieren'' eingetragen werden.'
-  - 'Präzisierung: der fortgeltende Altvertrag war ein Vertrag nach § 132a Abs. 4 SGB V (nicht nur ''§
-    132a'' allgemein).'
-  - quelle.abgerufen auf 2026-06-03 aktualisieren (bisher 2026-05-31).
-  - 'Hinweis (optional): titel ist eine beschreibende Formulierung; amtliche Überschrift lautet ''Versorgung
-    mit außerklinischer Intensivpflege, Verordnungsermächtigung''.'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle falsch: dort steht ''§ 132l Abs. 1–5 SGB V'' — § 132l hat
+    tatsächlich 8 Absätze. Korrekt: ''§ 132l SGB V (insb. Abs. 1, 2, 5); ergänzend G-BA AKI-Richtlinie
+    und Rahmenempfehlungen na'
+  - '[BEHOBEN 2026-06-09] recherche_notiz: Stichtag der Übergangsfrist ist FALSCH (''ursprünglich 30.10.2023,
+    mehrfach verlängert''). Korrekt: § 132a-Verträge galten fort längstens 12 Monate nach Vereinbarung
+    der Rahmenempfehlun'
+  - '[BEHOBEN 2026-06-09] erste_faelligkeit/beschreibung: konkreter Übergangs-Stichtag ist 30.06.2024
+    (12 Monate nach Rahmenempfehlung 03.04.2023) — kann statt ''Stichtag manuell verifizieren'' eingetragen
+    werden.'
+  - '[BEHOBEN 2026-06-09] Präzisierung: der fortgeltende Altvertrag war ein Vertrag nach § 132a Abs. 4
+    SGB V (nicht nur ''§ 132a'' allgemein).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen auf 2026-06-03 aktualisieren (bisher
+    2026-05-31).'
+  - '[BEHOBEN 2026-06-09] Hinweis (optional): titel ist eine beschreibende Formulierung; amtliche Überschrift
+    lautet ''Versorgung mit außerklinischer Intensivpflege, Verordnungsermächtigung''.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

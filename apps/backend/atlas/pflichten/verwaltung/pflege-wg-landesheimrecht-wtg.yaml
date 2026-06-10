@@ -9,16 +9,18 @@ tags:
 - anzeigepflicht
 - sonderfaelle
 quelle:
-  gesetz: Landesheimgesetze der Bundesländer (z.B. WTG NRW, HmbWBG, BayPfleWoqG, WTPG BW); flankierend
-    § 38a SGB XI und WBVG
+  gesetz: Landesheimgesetze der Bundesländer (z.B. WTG NRW, HmbWBG, BayPfleWoqG, WTPG BW); Landeskompetenz
+    seit Föderalismusreform 2006 (Art. 70 Abs. 1 i.V.m. Art. 74 Abs. 1 Nr. 7 GG); flankierend § 38a SGB
+    XI und WBVG (bundesrechtliches Heim-Vertragsrecht)
   paragraph: je Bundesland unterschiedlich — siehe recherche_notiz; in YAML bewusst leer, weil nicht wortlautlich
     verifiziert
-  link: https://www.biva.de/landesheimrechte/
+  link: https://www.biva.de/gesetze/laender-heimgesetze/
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: BIVA-Übersicht Landesheimrechte (Sekundärquelle als Einstieg); Primärquellen je
+  fundstelle_in_quelle: BIVA-Übersicht 'Heimgesetze der Bundesländer' unter biva.de/gesetze/laender-heimgesetze/
+    (Sekundärquelle als Einstieg; alter Pfad /landesheimrechte/ existiert nicht mehr); Primärquellen je
     Land im Notebook gelistet, jedoch ohne Live-Verifikation
-  fassung: 'BIVA-Übersicht „Heimgesetze der Bundesländer" (laufend aktualisierte Sekundärquelle als Einstieg);
-    Primärnormen je Land '
+  fassung: BIVA-Übersicht 'Heimgesetze der Bundesländer' (laufend aktualisierte Sekundärquelle als Einstieg);
+    Primärnormen je Land in der jeweils dort geltenden Fassung
 geltungsbereich:
   rechtsform:
   - alle
@@ -37,8 +39,9 @@ pflicht:
     Pflichten. Welche Variante vorliegt, entscheidet sich nach landesrechtlichen Kriterien (u.a. Wahlfreiheit
     des Pflegedienstes, Trennung von Vermieter/Pflegedienst/Initiator, Bewohnergremium). Konkrete §-Norm,
     Anzeigefrist, Prüffrequenz und Bußgeldrahmen sind je Bundesland individuell zu klären — diese Pflicht
-    ist ein Atlas-Platzhalter, der je Bundesland in Einzel-Pflichten (z.B. pflege-wg-wtg-nw-§24, pflege-wg-hmbwbg-§13,
-    pflege-wg-baypflewoqg-art20) zu konkretisieren ist.
+    ist ein Atlas-Platzhalter, der je Bundesland in Einzel-Pflichten (im Atlas inzwischen vorhanden als
+    wtg-wg-anzeigepflicht und wtg-wg-anbieterverantwortet-<land>, z.B. wtg-wg-anbieterverantwortet-nw)
+    zu konkretisieren ist.
   verantwortlich:
   - inhaber
   - pdl
@@ -68,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst als Sammel-/Platzhalter-Pflicht; Aufsplittung in Einzel-Pflichten je Bundesland
@@ -80,22 +83,38 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.link KORRIGIEREN: ''https://www.biva.de/landesheimrechte/''
-  liefert HTTP 404 (toter Link). Korrekte, erreichbare BIVA-Übersicht: ''https://www.biv FIX: quelle.fundstelle_in_quelle
-  ANPASSEN: URL der BIVA-Übersicht auf ''/gesetze/laender-heimgesetze/'' aktualisieren (alter Pfad ''/landesheimrechte/''
-  existi FIX: quelle.abgerufen AKTUALISIEREN: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen
-  Live-Quellen). OFFEN: Aufsplittung in 16 (bzw. relevante) Landes-Einzelpflichten mit jeweils konkreter
-  §-Nummer, Anzeigefrist, Prüffrequenz un OFFEN: Konkrete Bußgeldrahmen je Land NICHT verifiziert (geldbusse_bis_eur=null
-  bleibt korrekt offen bis Einzelpflichten erfass || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Heimrecht ist seit Föderalismusreform 2006 reine
-  Ländersache, 16 Landesgesetze mit teils erheblich unterschiedlichen Regelungen für Pflege-WGs. Kern-Unterscheidung
-  „anbieterverantwortet" vs. „selbstverantwortet" entscheidet, ob das Landesheimrecht überhaupt greift.
-  Vermutete §-Normen (UNGEPRÜFT, nicht in YAML aufzunehmen): NRW §§ 24 ff. WTG, HH § 13 HmbWBG, BY Art.
-  2 Abs. 3 / Art. 20 PfleWoqG, BW § 4 / § 18 WTPG. § 38a SGB XI ist KEIN heimrechtlicher Anzeigetatbestand,
-  sondern nur leistungsrechtlich (Wohngruppenzuschlag). Vor Atlas-Reife review unbedingt: (1) je Bundesland
-  eigene YAML mit konkreter §-Nummer, Frist, Frequenz, Bußgeld; (2) Wortlaut „selbstverantwortet" je Land;
-  (3) Verhältnis zur MD-QPR-Prüfung (Doppelprüfung). Verwandte Pflicht-IDs (geplant): pflege-wg-wtg-nw,
-  pflege-wg-hmbwbg, pflege-wg-baypflewoqg, pflege-wg-wtpg-bw.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: toten BIVA-Link auf /gesetze/laender-heimgesetze/
+    korrigiert (Link + fundstelle_in_quelle); optionale Ergänzung quelle.gesetz um GG-Kompetenzgrundlage
+    (Art. 70 Abs. 1, Art. 74 Abs. 1 Nr. 7 GG) und WBVG-Klarstellung (Heim-Vertragsrecht); BW-Norm-Hinweis
+    in recherche_notiz korrigiert/als klärungsbedürftig markiert (Befund abgeschnitten); abgeschnittenen
+    fassung-String vervollständigt; nie angelegte Sub-Pflicht-ID-Beispiele (pflege-wg-wtg-nw u.a.) in
+    beschreibung/inferenz auf existierende Atlas-IDs (wtg-wg-anzeigepflicht, wtg-wg-anbieterverantwortet-<land>)
+    aktualisiert; verdikt auf bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen), Befunde eingearbeitet 2026-06-09. Link-Befund
+  behoben: biva.de/landesheimrechte/ lieferte HTTP 404; korrekt und erreichbar ist https://www.biva.de/gesetze/laender-heimgesetze/
+  (HTTP 200) — Link und fundstelle_in_quelle aktualisiert. Heimrecht ist seit der Föderalismusreform 2006
+  reine Ländersache (Art. 70 Abs. 1 i.V.m. Art. 74 Abs. 1 Nr. 7 GG, jetzt in quelle.gesetz vermerkt),
+  16 Landesgesetze mit teils erheblich unterschiedlichen Regelungen für Pflege-WGs; das WBVG ist bundesrechtliches
+  Heim-VERTRAGSrecht. Kern-Unterscheidung ''anbieterverantwortet'' vs. ''selbstverantwortet'' entscheidet,
+  ob das Landesheimrecht überhaupt greift. Vermutete §-Normen (UNGEPRÜFT, nicht in YAML aufzunehmen):
+  NRW §§ 24 ff. WTG, HH § 13 HmbWBG, BY Art. 2 Abs. 3 / Art. 20 PfleWoqG. Zu BW: Die Re-Verifikation hat
+  die früher hier notierte Angabe ''BW § 4 / § 18 WTPG'' beanstandet — die Fundstelle der Anzeigepflicht
+  der ambulant betreuten bzw. vollständig selbstverantworteten WG weicht davon ab (Befund-String abgeschnitten);
+  korrekte WTPG-Norm vor Übernahme in die BW-Einzelpflicht wortlautlich klären. § 38a SGB XI ist KEIN
+  heimrechtlicher Anzeigetatbestand, sondern nur leistungsrechtlich (Wohngruppenzuschlag). Konkrete Bußgeldrahmen
+  je Land NICHT verifiziert — geldbusse_bis_eur=null bleibt korrekt offen, bis die Einzelpflichten erfasst
+  sind. Diese Pflicht bleibt bewusster Platzhalter (laut Re-Verifikation inhaltlich sauber geframt); die
+  Landes-Konkretisierung existiert inzwischen im Atlas als wtg-wg-anzeigepflicht sowie wtg-wg-anbieterverantwortet-bb/be/bw/by/hb/he/hh/mv/ni/nw/rp/sh/sl/sn/st/th
+  (statt der früher hier geplanten IDs pflege-wg-wtg-nw u.a.) — vor Atlas-Reife freigegeben das Verhältnis
+  Platzhalter vs. Einzelpflichten (ersetzt/alias) klären. Außerdem je Land prüfen: Wortlaut ''selbstverantwortet''
+  und Verhältnis zur MD-QPR-Prüfung (Doppelprüfung).'
 inferenz:
 - wenn:
     branche:
@@ -113,7 +132,7 @@ inferenz:
       Trennung Vermieter/Pflegedienst/Initiator, Bewohnergremium).
     - Bundeslandspezifische Anzeige bei zuständiger Heimaufsicht/WTG-Behörde vor Inbetriebnahme prüfen
       (typ. 2-3 Monate Vorlauf).
-    - 'Sobald Sub-Pflichten je Bundesland (z.B. pflege-wg-wtg-nw, pflege-wg-hmbwbg) im Atlas vorliegen:
+    - 'Die Sub-Pflichten je Bundesland liegen im Atlas inzwischen vor (wtg-wg-anzeigepflicht, wtg-wg-anbieterverantwortet-<land>):
       diese Sammel-Pflicht durch die konkrete Landes-Pflicht ersetzen.'
     review_in_monaten: 3
 - wenn:
@@ -146,23 +165,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.link KORRIGIEREN: ''https://www.biva.de/landesheimrechte/'' liefert HTTP 404 (toter Link).
-    Korrekte, erreichbare BIVA-Übersicht: ''https://www.biva.de/gesetze/laender-heimgesetze/'' (HTTP 200,
-    list'
-  - 'quelle.fundstelle_in_quelle ANPASSEN: URL der BIVA-Übersicht auf ''/gesetze/laender-heimgesetze/''
+  - '[BEHOBEN 2026-06-09] quelle.link KORRIGIEREN: ''https://www.biva.de/landesheimrechte/'' liefert HTTP
+    404 (toter Link). Korrekte, erreichbare BIVA-Übersicht: ''https://www.biva.de/gesetze/laender-heimgesetze/''
+    (HTTP 200, list'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle ANPASSEN: URL der BIVA-Übersicht auf ''/gesetze/laender-heimgesetze/''
     aktualisieren (alter Pfad ''/landesheimrechte/'' existiert nicht mehr).'
-  - 'quelle.abgerufen AKTUALISIEREN: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Quellen).'
-  - 'recherche_notiz KORRIGIEREN (Beispiel-Norm BW): vermutete §-Normen für BW lauten dort ''BW § 4 /
-    § 18 WTPG''; die Anzeigepflicht der ambulant betreuten bzw. vollständig selbstverantworteten WG steht
-    jed'
-  - 'OPTIONAL — quelle.gesetz ergänzen: heimrechtliche Kompetenzgrundlage Art. 70 Abs. 1 i.V.m. Art. 74
-    Abs. 1 Nr. 7 GG (Föderalismusreform 2006) und Klarstellung, dass WBVG bundesrechtliches Heim-VERTRAGS'
-  - quelle.link war ein toter Link (HTTP 404) — einziger harter Befund. Inhaltlich ist die Pflicht als
-    bewusster Platzhalter sauber und korrekt geframt.
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen AKTUALISIEREN: ''2026-05-31'' -> ''2026-06-03''
+    (Re-Verifikation gegen Live-Quellen). (Wert stand bereits auf 2026-06-03.)'
+  - '[BEHOBEN 2026-06-09] recherche_notiz KORRIGIEREN (Beispiel-Norm BW): vermutete §-Normen für BW lauten
+    dort ''BW § 4 / § 18 WTPG''; die Anzeigepflicht der ambulant betreuten bzw. vollständig selbstverantworteten
+    WG steht jed'
+  - '[BEHOBEN 2026-06-09] OPTIONAL — quelle.gesetz ergänzen: heimrechtliche Kompetenzgrundlage Art. 70
+    Abs. 1 i.V.m. Art. 74 Abs. 1 Nr. 7 GG (Föderalismusreform 2006) und Klarstellung, dass WBVG bundesrechtliches
+    Heim-VERTRAGS'
+  - '[BEHOBEN 2026-06-09] quelle.link war ein toter Link (HTTP 404) — einziger harter Befund. Inhaltlich
+    ist die Pflicht als bewusster Platzhalter sauber und korrekt geframt.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

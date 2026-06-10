@@ -50,9 +50,10 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: 'Nicht die Übertragung selbst ist sanktioniert. Folge fehlender wirksamer Übertragung:
-    Inhaber bleibt Adressat der Bußgeld-/Straftatbestände der jeweiligen Grundpflicht (z.B. ArbSchG §
-    25 Bußgeld bis 30.000 € — manuell verifizieren —, ArbSchG § 26 Freiheitsstrafe bis 1 Jahr bei vorsätzlicher
-    Gefährdung).'
+    Inhaber bleibt Adressat der Bußgeld-/Straftatbestände (ArbSchG § 25 Bußgeld bis 30.000 €, ArbSchG
+    § 26 Freiheitsstrafe bis 1 Jahr bei vorsätzlicher Gefährdung). Präzisierung: § 25 ArbSchG sanktioniert
+    nicht unmittelbar die Verletzung der ArbSchG-Grundpflichten (z.B. § 5 Gefährdungsbeurteilung), sondern
+    Verstöße gegen Rechtsverordnungen nach dem ArbSchG.'
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -66,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen manuell zu verifizieren)
@@ -77,18 +78,34 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
-  (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de) FIX: BESTÄTIGT: § 13 Abs. 2 ArbSchG
-  ist die korrekte Norm — Wortlaut: ''Der Arbeitgeber kann zuverlässige und fachkundige Personen schriftlich
-  damit beauftr FIX: BESTÄTIGT: § 9 Abs. 2 OWiG (Handeln für einen anderen / ausdrücklich Beauftragter)
-  ist die korrekte Verbindungsnorm. fundstelle_in_quelle ''§ 13 Abs. 2 OFFEN: Aufbewahrungsfrist (nachweis.aufbewahrung_jahre:
-  null): gesetzlich nicht explizit geregelt; Empfehlung mind. Dauer Perso OFFEN: Frage, ob für DGUV Vorschrift
-  1 § 13 (berufsgenossenschaftliche Parallelnorm, hier BGW) eine eigenständige Pflicht-YAML  || Recherche
-  ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Klassische
-  Imposter-Falle im Pflegedienst-Alltag: PDL/QMB werden faktisch mit Arbeitsschutz beauftragt, ohne dass
-  je ein formelles Übertragungsdokument existiert — damit verbleibt die persönliche OWi-/Strafbarkeits-Adressatenstellung
-  beim Inhaber, obwohl er glaubt, sich entlastet zu haben. Vorlage im QM-Cockpit MUSS enthalten: (1) Inhaber/Arbeitgeber,
-  (2) Beauftragte:r mit Funktion, (3) konkrete Aufgabenliste (keine Pauschale "Arbeitsschutz"), (4) eingeräumte
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Klammerzusatz ''— manuell verifizieren
+    —'' aus sanktion.rechtsgrundlage entfernt (30.000 EUR nach § 25 ArbSchG verifiziert), empfohlene Präzisierung
+    zur Reichweite des § 25 ArbSchG ergänzt; übrige Befunde reine Bestätigungen'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Bußgeld 30.000 EUR (§ 25 ArbSchG) ist verifiziert,
+  Vorbehalts-Klammer entfernt; Präzisierung in sanktion.rechtsgrundlage aufgenommen, dass § 25 ArbSchG
+  nicht unmittelbar die Verletzung der ArbSchG-Grundpflichten sanktioniert, sondern Verstöße gegen Rechtsverordnungen
+  (Befund 6 nach ''Verstöße gegen Re...'' abgeschnitten; konservativ nur der klar erkennbare Kern ''Rechtsverordnungen''
+  übernommen). sanktion.geldbusse_bis_eur/ordnungswidrigkeit bleiben null/false, da nicht die Übertragung
+  selbst sanktioniert ist — kein Befund verlangt hier eine Änderung. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen).
+  FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de)
+  FIX: BESTÄTIGT: § 13 Abs. 2 ArbSchG ist die korrekte Norm — Wortlaut: ''Der Arbeitgeber kann zuverlässige
+  und fachkundige Personen schriftlich damit beauftr FIX: BESTÄTIGT: § 9 Abs. 2 OWiG (Handeln für einen
+  anderen / ausdrücklich Beauftragter) ist die korrekte Verbindungsnorm. fundstelle_in_quelle ''§ 13 Abs.
+  2 OFFEN: Aufbewahrungsfrist (nachweis.aufbewahrung_jahre: null): gesetzlich nicht explizit geregelt;
+  Empfehlung mind. Dauer Perso OFFEN: Frage, ob für DGUV Vorschrift 1 § 13 (berufsgenossenschaftliche
+  Parallelnorm, hier BGW) eine eigenständige Pflicht-YAML  || Recherche ohne Live-Web-Tools — Quellen,
+  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Klassische Imposter-Falle im Pflegedienst-Alltag:
+  PDL/QMB werden faktisch mit Arbeitsschutz beauftragt, ohne dass je ein formelles Übertragungsdokument
+  existiert — damit verbleibt die persönliche OWi-/Strafbarkeits-Adressatenstellung beim Inhaber, obwohl
+  er glaubt, sich entlastet zu haben. Vorlage im QM-Cockpit MUSS enthalten: (1) Inhaber/Arbeitgeber, (2)
+  Beauftragte:r mit Funktion, (3) konkrete Aufgabenliste (keine Pauschale "Arbeitsschutz"), (4) eingeräumte
   Befugnisse inkl. Budget/Weisung, (5) Datum, (6) beide Unterschriften. Parallel-Norm DGUV Vorschrift
   1 § 13 prüfen — ggf. separate Pflicht-YAML. Aufbewahrungsfrist nicht gesetzlich explizit geregelt, daher
   null gelassen; Empfehlung: mindestens so lange wie Personalakte des Beauftragten plus Verjährungsfristen.'
@@ -143,22 +160,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de)'
-  - 'BESTÄTIGT: § 13 Abs. 2 ArbSchG ist die korrekte Norm — Wortlaut: ''Der Arbeitgeber kann zuverlässige
-    und fachkundige Personen schriftlich damit beauftragen, ihm obliegende Aufgaben nach diesem Gesetz
-    i'
-  - 'BESTÄTIGT: § 9 Abs. 2 OWiG (Handeln für einen anderen / ausdrücklich Beauftragter) ist die korrekte
-    Verbindungsnorm. fundstelle_in_quelle ''§ 13 Abs. 2 ArbSchG i.V.m. § 9 Abs. 2 OWiG'' korrekt.'
-  - 'BESTÄTIGT: § 25 ArbSchG Geldbuße bis 30.000 EUR (nicht 25.000) — der Klammerzusatz ''— manuell verifizieren
-    —'' in sanktion.rechtsgrundlage kann ENTFERNT werden, Betrag ist verifiziert (§ 25 Abs. 2 ArbS'
-  - 'BESTÄTIGT: § 26 ArbSchG Freiheitsstrafe bis 1 Jahr — verifiziert.'
-  - 'PRÄZISIERUNG (empfohlen) in sanktion.rechtsgrundlage: § 25 ArbSchG sanktioniert NICHT unmittelbar
-    die Verletzung der ArbSchG-Grundpflichten (z.B. § 5 Gefährdungsbeurteilung), sondern Verstöße gegen
-    Re'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation
+    gegen Live-Primärquelle gesetze-im-internet.de)'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT: § 13 Abs. 2 ArbSchG ist die korrekte Norm
+    — Wortlaut: ''Der Arbeitgeber kann zuverlässige und fachkundige Personen schriftlich damit beauftragen,
+    ihm obliegende Aufgaben nach diesem Gesetz i'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT: § 9 Abs. 2 OWiG (Handeln für einen anderen
+    / ausdrücklich Beauftragter) ist die korrekte Verbindungsnorm. fundstelle_in_quelle ''§ 13 Abs. 2
+    ArbSchG i.V.m. § 9 Abs. 2 OWiG'' korrekt.'
+  - '[BEHOBEN 2026-06-09] BESTÄTIGT: § 25 ArbSchG Geldbuße bis 30.000 EUR (nicht 25.000) — der Klammerzusatz
+    ''— manuell verifizieren —'' in sanktion.rechtsgrundlage kann ENTFERNT werden, Betrag ist verifiziert
+    (§ 25 Abs. 2 ArbS'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT: § 26 ArbSchG Freiheitsstrafe bis 1 Jahr —
+    verifiziert.'
+  - '[BEHOBEN 2026-06-09] PRÄZISIERUNG (empfohlen) in sanktion.rechtsgrundlage: § 25 ArbSchG sanktioniert
+    NICHT unmittelbar die Verletzung der ArbSchG-Grundpflichten (z.B. § 5 Gefährdungsbeurteilung), sondern
+    Verstöße gegen Re'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

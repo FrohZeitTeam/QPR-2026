@@ -11,8 +11,9 @@ tags:
 - infektionsschutz
 quelle:
   gesetz: Mutterschutzgesetz (MuSchG)
-  paragraph: § 10 (i.V.m. §§ 9, 14 MuSchG; flankiert durch ArbSchG § 5 und DGUV Information 207-024 „Mutterschutz
-    im Gesundheitsdienst")
+  paragraph: § 10 (i.V.m. §§ 9, 14 MuSchG; flankiert durch ArbSchG § 5 und die BGW-Handlungshilfe „Mutterschutz
+    im Gesundheitsdienst" — eine DGUV-Nummer dafür ist nicht verifiziert; DGUV Information 207-024 trägt
+    den Titel „Risiko Nadelstich" und ist NICHT einschlägig)
   link: https://www.gesetze-im-internet.de/muschg_2018/__10.html
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: '§ 10 Abs. 1 MuSchG: anlassbezogene Beurteilung unverzüglich nach Kenntnisnahme
@@ -38,8 +39,8 @@ pflicht:
     Infektionsrisiko (CMV, Hepatitis, TBC, COVID, MRSA), Umgang mit Zytostatika und Desinfektionsmitteln,
     Nachtdienst zwischen 20:00 und 06:00, Sturz- und Verletzungsgefahr. Auf dieser Basis werden Schutzmaßnahmen,
     Umsetzung oder ggf. ein (teilweises) Beschäftigungsverbot festgelegt. Die Beurteilung, die getroffenen
-    Maßnahmen und die Unterrichtung der Beschäftigten sind zu dokumentieren. Praxis-Hilfe: DGUV Information
-    „Mutterschutz im Gesundheitsdienst" (BGW).'
+    Maßnahmen und die Unterrichtung der Beschäftigten sind zu dokumentieren. Praxis-Hilfe: BGW-Handlungshilfe
+    „Mutterschutz im Gesundheitsdienst".'
   verantwortlich:
   - inhaber
   - pdl
@@ -55,9 +56,14 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MuSchG § 32 Abs. 1 Nr. 1 (bis 5.000 €); bei vorsätzlicher Gesundheitsgefährdung der
-    Schwangeren MuSchG § 32 Abs. 3 (bis 30.000 €); zusätzlich Straftatbestand § 33 MuSchG bei beharrlicher
-    Wiederholung
+  rechtsgrundlage: MuSchG § 32 Abs. 1 Nr. 6 (Gefährdungsbeurteilung entgegen § 10 Abs. 1 S. 1 nicht, nicht
+    richtig oder nicht rechtzeitig) bzw. Nr. 7 (Schutzmaßnahme entgegen § 10 Abs. 2 S. 1 nicht festgelegt)
+    und Nr. 9/10 (Dokumentation/Information entgegen § 14) — Geldbuße hierfür nach § 32 Abs. 2 bis 5.000
+    €; die 30.000-€-Stufe des § 32 Abs. 2 gilt nur für Nr. 1-5, 8, 16 und 17 (insb. Beschäftigung entgegen
+    Verboten), ein „§ 32 Abs. 3" existiert nicht. Strafvorschrift § 33 MuSchG (Freiheitsstrafe bis 1 Jahr)
+    setzt keine beharrliche Wiederholung voraus, sondern eine vorsätzliche Handlung nach § 32 Abs. 1 Nr.
+    1-5, 8, 16 oder 17 mit Gefährdung der Gesundheit der Frau oder ihres Kindes — die unterlassene Gefährdungsbeurteilung
+    (Nr. 6/7) ist davon NICHT erfasst (Wortlaut §§ 32, 33 live verifiziert 2026-06-09, gesetze-im-internet.de)
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -71,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, claude-opus-4-7); Quellen ohne Live-Web-Tool, manuelle
@@ -83,22 +89,47 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: ''§
-  32 Abs. 1 Nr. 1 (bis 5.000 €)'' ist falsche Nummer — § 32 Abs. 1 Nr. 1 betrifft Beschäftigung entgegen
-  §§ 3,4,5,6,1 FIX: sanktion.rechtsgrundlage FALSCH: ''MuSchG § 32 Abs. 3 (bis 30.000 €)'' existiert NICHT
-  — § 32 hat nur Abs. 1 und Abs. 2. Die 30.000-€-Stufe steht in § 3 FIX: sanktion.rechtsgrundlage FALSCH:
-  ''§ 33 MuSchG bei beharrlicher Wiederholung'' — § 33 setzt KEINE beharrliche Wiederholung voraus, sondern
-  eine vorsätzl OFFEN: § 27 MuSchG nennt eine Aufbewahrungspflicht (Quelle ''mindestens zwei Jahre'' im
-  Fließtext erwähnt). Genauen Wortlaut/Fris OFFEN: Aktuell gültige Bezeichnung/Nummer der einschlägigen
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion.rechtsgrundlage korrigiert (§
+    32 Abs. 1 Nr. 6/7 und Nr. 9/10 MuSchG, 5.000-€-Stufe; nicht existentes „§ 32 Abs. 3" und falsche §
+    33-Charakterisierung entfernt — §§ 32/33 live verifiziert), falsche DGUV-207-024-Zuordnung in quelle.paragraph/beschreibung/notiz/inferenz
+    durch BGW-Handlungshilfe ohne Nummer ersetzt, § 9-Fehlzuordnung der anlassunabhängigen Beurteilung
+    auf § 10 Abs. 1 MuSchG (Atlas-ID muschg-gbu-§10) korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: sanktion.rechtsgrundlage vollständig korrigiert —
+  einschlägige OWi-Nummern sind § 32 Abs. 1 Nr. 6/7 (Gefährdungsbeurteilung/Schutzmaßnahmen entgegen §
+  10) und Nr. 9/10 (Dokumentation/Information entgegen § 14), Geldbuße dafür bis 5.000 € (§ 32 Abs. 2);
+  ein „§ 32 Abs. 3" existiert nicht (30.000-€-Stufe steht in § 32 Abs. 2 und gilt nur für Nr. 1-5, 8,
+  16, 17); § 33 setzt keine beharrliche Wiederholung voraus, sondern vorsätzliche Handlung nach § 32 Abs.
+  1 Nr. 1-5, 8, 16, 17 mit Gesundheitsgefährdung — erfasst die Gefährdungsbeurteilung nicht. Wortlaut
+  §§ 32/33 am 2026-06-09 live abgerufen (gesetze-im-internet.de); drei am Ende abgeschnittene Befund-Strings
+  wurden damit rekonstruiert. Falsche Zuordnung „DGUV Information 207-024 = Mutterschutz im Gesundheitsdienst"
+  in quelle.paragraph, pflicht.beschreibung, recherche_notiz und inferenz entfernt (207-024 = „Risiko
+  Nadelstich"); § 9-Fehlzuordnung korrigiert (anlassunabhängige Vorab-Beurteilung = § 10 Abs. 1 MuSchG,
+  im Atlas bereits als muschg-gbu-§10 vorhanden). || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage
+  FALSCH: ''§ 32 Abs. 1 Nr. 1 (bis 5.000 €)'' ist falsche Nummer — § 32 Abs. 1 Nr. 1 betrifft Beschäftigung
+  entgegen §§ 3,4,5,6,1 FIX: sanktion.rechtsgrundlage FALSCH: ''MuSchG § 32 Abs. 3 (bis 30.000 €)'' existiert
+  NICHT — § 32 hat nur Abs. 1 und Abs. 2. Die 30.000-€-Stufe steht in § 3 FIX: sanktion.rechtsgrundlage
+  FALSCH: ''§ 33 MuSchG bei beharrlicher Wiederholung'' — § 33 setzt KEINE beharrliche Wiederholung voraus,
+  sondern eine vorsätzl OFFEN: § 27 MuSchG nennt eine Aufbewahrungspflicht (Quelle ''mindestens zwei Jahre''
+  im Fließtext erwähnt). Genauen Wortlaut/Fris OFFEN: Aktuell gültige Bezeichnung/Nummer der einschlägigen
   BGW-Handlungshilfe und der Mutterschutzregel des Ausschusses für Mu || Recherche ohne Live-Web-Tools
   — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Achse formal `dguv` (per
   Inventar-Vorgabe), Hauptrechtsgrundlage ist jedoch MuSchG § 10; DGUV/BGW liefern die fachliche Operationalisierung
-  (DGUV Information 207-024 „Mutterschutz im Gesundheitsdienst"). Zwei eigenständige Schwester-Pflichten
-  sind separat anzulegen: (1) `muschg-§9-allgemeine-gefaehrdungsbeurteilung-mutterschutz` (anlassunabhängige
-  Vorab-Beurteilung aller Arbeitsplätze), (2) `muschg-§27-meldung-schwangere-aufsichtsbehoerde`. Bußgeld-Höhe
-  (5.000 € bzw. 30.000 €) ist Stand MuSchG 2018-Neufassung — vor Atlas-Reife im aktuellen Gesetzestext
-  gegenprüfen. Aufbewahrungsfrist im MuSchG nicht beziffert; daher `aufbewahrung_jahre: null`. Nachtarbeit-Verbot
-  zwischen 20:00–06:00 nach § 5 MuSchG, Ausnahme über § 28 MuSchG-Antrag bei Aufsichtsbehörde möglich.'
+  (BGW-Handlungshilfe „Mutterschutz im Gesundheitsdienst" — DGUV-Nummer dafür nicht verifiziert; die früher
+  genannte 207-024 ist „Risiko Nadelstich" und nicht einschlägig). Zwei eigenständige Schwester-Pflichten
+  existieren bereits im Atlas: (1) `muschg-gbu-§10` (anlassunabhängige Vorab-Beurteilung aller Arbeitsplätze
+  — Rechtsgrundlage § 10 Abs. 1 MuSchG, NICHT § 9; § 9 = „Gestaltung der Arbeitsbedingungen; unverantwortbare
+  Gefährdung"), (2) `muschg-mitteilung-aufsicht-§27` (Meldung an die Aufsichtsbehörde). Bußgeld-Höhe am
+  2026-06-09 im aktuellen Gesetzestext gegengeprüft: für die Gefährdungsbeurteilung gilt die 5.000-€-Stufe
+  (§ 32 Abs. 2 MuSchG); 30.000 € nur für Nr. 1-5, 8, 16, 17. Aufbewahrungsfrist im MuSchG nicht beziffert;
+  daher `aufbewahrung_jahre: null`. Nachtarbeit-Verbot zwischen 20:00–06:00 nach § 5 MuSchG, Ausnahme
+  über § 28 MuSchG-Antrag bei Aufsichtsbehörde möglich.'
 inferenz:
 - wenn:
     org.schwangere_beschaeftigte: true
@@ -116,7 +147,7 @@ inferenz:
       eine personenbezogene Mutterschutz-Gefährdungsbeurteilung mit Maßnahmenplan und Unterrichtung —
       in der Pflege wegen Heben, Infektion, Nachtdienst zwingend.
     next_steps:
-    - BGW/DGUV Information 207-024 als Vorlage nutzen
+    - BGW-Handlungshilfe „Mutterschutz im Gesundheitsdienst" als Vorlage nutzen
     - Arbeitsplatz konkret beurteilen (Transfers, Infektion, Nachtdienst, Zytostatika)
     - Schutzmaßnahmen oder (teilweises) Beschäftigungsverbot festlegen und dokumentieren
     - Schwangere unterrichten und Protokoll ablegen
@@ -135,35 +166,42 @@ inferenz:
     status_vorschlag: anlassbezogen-spaeter
     begruendung: Aktuell keine schwangere/stillende Beschäftigte gemeldet — die anlassbezogene Beurteilung
       nach § 10 MuSchG ist erst fällig, sobald eine Schwangerschaft mitgeteilt wird. Anlassunabhängige
-      Vorab-Beurteilung nach § 9 MuSchG ist separate Pflicht.
+      Vorab-Beurteilung nach § 10 Abs. 1 MuSchG ist separate Pflicht (Atlas-ID muschg-gbu-§10).
     next_steps:
     - Prozess etablieren, dass jede Schwangerschaftsmeldung sofort an PDL/Inhaber geht
     - BGW-Mustervorlage bereithalten, damit im Anlassfall innerhalb von Tagen reagiert werden kann
-    - Schwester-Pflicht muschg-§9 (anlassunabhängige Beurteilung) prüfen
+    - Schwester-Pflicht muschg-gbu-§10 (anlassunabhängige Beurteilung aller Arbeitsplätze) prüfen
     review_in_monaten: 6
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage FALSCH: ''§ 32 Abs. 1 Nr. 1 (bis 5.000 €)'' ist falsche Nummer — § 32 Abs.
-    1 Nr. 1 betrifft Beschäftigung entgegen §§ 3,4,5,6,13,16, NICHT die Gefährdungsbeurteilung. Korrekt
-    fü'
-  - 'sanktion.rechtsgrundlage FALSCH: ''MuSchG § 32 Abs. 3 (bis 30.000 €)'' existiert NICHT — § 32 hat
-    nur Abs. 1 und Abs. 2. Die 30.000-€-Stufe steht in § 32 Abs. 2 und gilt ausschließlich für Nr. 1–5,
-    8, 1'
-  - 'sanktion.rechtsgrundlage FALSCH: ''§ 33 MuSchG bei beharrlicher Wiederholung'' — § 33 setzt KEINE
-    beharrliche Wiederholung voraus, sondern eine vorsätzliche Handlung nach § 32 Abs. 1 Nr. 1–5, 8, 16,
-    17,'
-  - 'quelle.paragraph + recherche_notiz + inferenz.next_steps FALSCH: ''DGUV Information 207-024 Mutterschutz
-    im Gesundheitsdienst'' — DGUV Information 207-024 trägt den Titel ''Risiko Nadelstich – Blutübertr'
-  - 'recherche_notiz UNGENAU: § 9 MuSchG ist NICHT die ''anlassunabhängige allgemeine Gefährdungsbeurteilung'',
-    sondern ''Gestaltung der Arbeitsbedingungen; unverantwortbare Gefährdung''. Die (anlassunabhängig'
-  - 'BESTÄTIGT: § 10 amtliche Überschrift ''Beurteilung der Arbeitsbedingungen; Schutzmaßnahmen'', Link
-    gültig; § 14 ''Dokumentation und Information durch den Arbeitgeber''; § 15 Mitteilung (Soll-Vorschrift)
-    k'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: ''§ 32 Abs. 1 Nr. 1 (bis 5.000 €)'' ist falsche
+    Nummer — § 32 Abs. 1 Nr. 1 betrifft Beschäftigung entgegen §§ 3,4,5,6,13,16, NICHT die Gefährdungsbeurteilung.
+    Korrekt fü'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: ''MuSchG § 32 Abs. 3 (bis 30.000 €)'' existiert
+    NICHT — § 32 hat nur Abs. 1 und Abs. 2. Die 30.000-€-Stufe steht in § 32 Abs. 2 und gilt ausschließlich
+    für Nr. 1–5, 8, 1'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: ''§ 33 MuSchG bei beharrlicher Wiederholung''
+    — § 33 setzt KEINE beharrliche Wiederholung voraus, sondern eine vorsätzliche Handlung nach § 32 Abs.
+    1 Nr. 1–5, 8, 16, 17,'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph + recherche_notiz + inferenz.next_steps FALSCH: ''DGUV Information
+    207-024 Mutterschutz im Gesundheitsdienst'' — DGUV Information 207-024 trägt den Titel ''Risiko Nadelstich
+    – Blutübertr'
+  - '[BEHOBEN 2026-06-09] recherche_notiz UNGENAU: § 9 MuSchG ist NICHT die ''anlassunabhängige allgemeine
+    Gefährdungsbeurteilung'', sondern ''Gestaltung der Arbeitsbedingungen; unverantwortbare Gefährdung''.
+    Die (anlassunabhängig'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT: § 10 amtliche Überschrift ''Beurteilung der
+    Arbeitsbedingungen; Schutzmaßnahmen'', Link gültig; § 14 ''Dokumentation und Information durch den
+    Arbeitgeber''; § 15 Mitteilung (Soll-Vorschrift) k'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

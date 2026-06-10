@@ -46,11 +46,15 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-02'
   aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
   bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
     claude-opus-4-x
@@ -65,3 +69,8 @@ recherche_notiz: 'ACHTUNG Empfehlung/Expertenstandard, KEINE bindende Pflicht �
   Empfehlungs-Track-Entscheidung offen. | Erfüllung: Erfasste Verhaltensweisen sollten an den Modul-3-Kategorien
   der BRi anknüpfen und das daraus folgende Gefährdungs-/Bedarfspotenzial benennen; nur so sind die in
   QB2.4.2 verlangten ''verhaltenswirksamen Faktoren'' nachvollziehbar identifiziert.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

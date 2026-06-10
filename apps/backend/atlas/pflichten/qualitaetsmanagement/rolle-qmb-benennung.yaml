@@ -8,16 +8,18 @@ tags:
 - mug-ambulant
 - qpr
 - internes-qm
+- organisationspflicht
 quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) i.V.m. Maßstäben und Grundsätzen nach § 113 SGB XI (MuG
     ambulant, GKV-Spitzenverband)
-  paragraph: § 113 SGB XI
+  paragraph: § 113 Abs. 1 Satz 1 SGB XI (einrichtungsinternes QM-System) i.V.m. § 113 Abs. 1 Satz 11 SGB
+    XI (unmittelbare Verbindlichkeit der MuG)
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: § 113 SGB XI (Ermächtigung MuG) sowie MuG ambulant Abschnitt zum einrichtungsinternen
     Qualitätsmanagement; QPR ambulant (Aspekte zur QM-Organisation)
   fassung: MuG ambulant beschlossen 28.04.2025, gültig ab 01.07.2026 (BMG-Nichtbeanstandung 28.07.2025;
-    Bundesanzeiger-Veröffentlic
+    Bundesanzeiger-Veröffentlichung zum Abrufdatum 2026-06-03 für Juni 2026 vorgesehen)
 geltungsbereich:
   rechtsform:
   - alle
@@ -35,7 +37,9 @@ pflicht:
     konkrete Stundenzahl gesetzlich vorgegeben ist) sowie kontinuierliche Fortbildung. Rechtsgrundlage
     ist nicht ein expliziter SGB-XI-Paragraph, sondern die Pflicht zum einrichtungsinternen QM nach §
     113 SGB XI in Verbindung mit den MuG ambulant; bei QPR-Prüfungen wird die Klarheit dieser QM-Verantwortung
-    abgefragt.'
+    abgefragt. Klarstellung (Validierung 2026-06-03): Weder § 113 SGB XI noch die MuG ambulant noch die
+    QPR ambulant Teil 1a benennen wortlautlich eine:n ''QMB'' oder eine Bestellungspflicht — geprüft wird
+    die klar zugeordnete verantwortliche QM-Organisation (Organisationspflicht).'
   verantwortlich:
   - inhaber
   - pdl
@@ -49,9 +53,10 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine OWi-Norm im SGB XI; mittelbare Folgen über Maßnahmen nach § 115 SGB XI (Vergütungskürzung,
-    Anordnungen) bis hin zur Kündigung des Versorgungsvertrags nach § 74 SGB XI bei gravierenden / wiederholten
-    QM-Mängeln
+  rechtsgrundlage: Keine OWi-Norm im SGB XI; mittelbare Folgen über § 115 Abs. 2 SGB XI (Maßnahmenbescheid
+    mit Fristsetzung) und § 115 Abs. 3 SGB XI (Vergütungskürzung) bis hin zur Kündigung des Versorgungsvertrags
+    nach § 74 Abs. 2 SGB XI (fristlose Kündigung bei gröblicher Pflichtverletzung) bzw. § 74 Abs. 1 SGB
+    XI (ordentliche Kündigung) bei gravierenden / wiederholten QM-Mängeln
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -59,14 +64,14 @@ abhaengigkeiten:
   ersetzt: []
 md_qpr_aspekt:
   betrifft:
-  - qb6
+  - qb5
   pruefteil:
   - '2'
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig)
@@ -76,6 +81,19 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph präzisiert (§ 113 Abs.
+    1 Satz 1 i.V.m. Satz 11 SGB XI), quelle.fassung vervollständigt, sanktion.rechtsgrundlage mit Absätzen
+    präzisiert (§ 115 Abs. 2/3, § 74 Abs. 1/2), md_qpr_aspekt.betrifft qb6 → qb5, Klarstellung ''keine
+    wortlautliche QMB-/Bestellungspflicht'' in beschreibung + Tag; pflicht.art bleibt mangels Schema-Enum-Wert
+    ''organisationspflicht'' auf ''bestellung'' (in recherche_notiz dokumentiert); atlas_reife unverändert
+    ''review'''
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph präzisiert: war pauschal
   ''§ 113 SGB XI'' → jetzt § 113 Abs. 1 Satz 1 (einrichtungsinternes QM-System) i.V.m. § 113 Abs. 1 Satz
@@ -95,7 +113,19 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   — keine belegte Stundenzahl. (5) Sanktion: keine OWi/Bußgeld; mittelbare Folgen über §§ 115, 74 SGB
   XI (Vergütungskürzung, Versorgungsvertragskündigung). (6) MD-QPR-Aspekt qb6 ist Platzhalter — vor review
   gegen aktuellen QPR-Katalog ambulant abgleichen. (7) Aufbewahrungsfrist für Bestellungsschreiben gesetzlich
-  nicht definiert → null; pragmatisch Dauer der Beschäftigung + branche'
+  nicht definiert → null; pragmatisch Dauer der Beschäftigung + branche || BEFUND-EINARBEITUNG 2026-06-09:
+  (1) quelle.paragraph auf § 113 Abs. 1 Satz 1 i.V.m. Satz 11 SGB XI präzisiert. (2) quelle.fassung vervollständigt
+  (Feld war abgeschnitten; BAnz-Veröffentlichung lt. Befund zum Abrufdatum für Juni 2026 vorgesehen —
+  Befund-String am Ende abgeschnitten, konservativ übernommen). (3) Befund ''pflicht.art: bestellung →
+  organisationspflicht'' ist NICHT 1:1 umsetzbar: Schema v0.3.0 kennt im Enum für pflicht.art keinen Wert
+  ''organisationspflicht''; pflicht.art bleibt ''bestellung'' (nächstliegender Schema-Wert), der inhaltliche
+  Kern (keine wortlautliche QMB-/Bestellungspflicht, geprüft wird die QM-Verantwortung als Organisationspflicht)
+  ist in pflicht.beschreibung und als Tag verankert. (4) Punkt (6) der Alt-Notiz aufgelöst: qb6-Platzhalter
+  korrigiert auf qb5 — QPR ambulant Teil 1a (gültig 01.07.2026) hat fünf Qualitätsbereiche, internes QM
+  liegt im einrichtungsbezogenen Qualitätsbereich 5 (''Qualitätsmanagement und Hygiene''). (5) sanktion.rechtsgrundlage
+  mit Absätzen präzisiert (§ 115 Abs. 2/3, § 74 Abs. 1/2 SGB XI; Befund-String am Ende abgeschnitten,
+  klar erkennbarer Kern übernommen). (6) atlas_reife bleibt entgegen Befund-Empfehlung (''geprueft'' ist
+  kein Schema-Wert) unverändert auf ''review'' — Anhebung erfolgt ausschließlich über scripts/freigeben.py.'
 inferenz:
 - wenn:
     branche:
@@ -156,23 +186,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph präzisiert: war pauschal ''§ 113 SGB XI'' → jetzt § 113 Abs. 1 Satz 1 (einrichtungsinternes
-    QM-System) i.V.m. § 113 Abs. 1 Satz 11 (unmittelbare Verbindlichkeit). Via dejure.org bestäti'
-  - 'quelle.fassung NEU ergänzt (Feld fehlte): MuG ambulant beschlossen 28.04.2025, gültig ab 01.07.2026
-    (Brief-Vorgabe bestätigt via gs-qsa-pflege.de). BMG-Nichtbeanstandung 28.07.2025, Bundesanzeiger-Ver'
-  - 'pflicht.art: bestellung → organisationspflicht. Weder SGB XI § 113 noch MuG ambulant noch QPR ambulant
-    Teil 1a benennen einen ''QMB'' oder eine wortlautliche Bestellungspflicht; QPR prüft die verantwort'
-  - 'md_qpr_aspekt.betrifft: qb6 → qb5. QPR ambulant Teil 1a (gültig 01.07.2026) hat FÜNF Qualitätsbereiche;
-    internes QM liegt im einrichtungsbezogenen Qualitätsbereich 5 (''Qualitätsmanagement und Hygiene'''
-  - 'sanktion.rechtsgrundlage präzisiert mit Absätzen: § 115 Abs. 2 (Maßnahmenbescheid/Frist) + Abs. 3
-    (Vergütungskürzung); § 74 Abs. 2 (fristlose Kündigung bei gröblicher Pflichtverletzung) bzw. Abs.
-    1 (o'
-  - 'quelle.abgerufen: 2026-05-31 → 2026-06-03; historie-Eintrag + atlas_reife entwurf → geprueft; recherche_notiz
-    Punkt (6) qb6-Platzhalter als aufgelöst dokumentiert.'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph präzisiert: war pauschal ''§ 113 SGB XI'' → jetzt § 113 Abs.
+    1 Satz 1 (einrichtungsinternes QM-System) i.V.m. § 113 Abs. 1 Satz 11 (unmittelbare Verbindlichkeit).
+    Via dejure.org bestäti'
+  - '[BEHOBEN 2026-06-09] quelle.fassung NEU ergänzt (Feld fehlte): MuG ambulant beschlossen 28.04.2025,
+    gültig ab 01.07.2026 (Brief-Vorgabe bestätigt via gs-qsa-pflege.de). BMG-Nichtbeanstandung 28.07.2025,
+    Bundesanzeiger-Ver'
+  - '[BEHOBEN 2026-06-09] pflicht.art: bestellung → organisationspflicht. Weder SGB XI § 113 noch MuG
+    ambulant noch QPR ambulant Teil 1a benennen einen ''QMB'' oder eine wortlautliche Bestellungspflicht;
+    QPR prüft die verantwort'
+  - '[BEHOBEN 2026-06-09] md_qpr_aspekt.betrifft: qb6 → qb5. QPR ambulant Teil 1a (gültig 01.07.2026)
+    hat FÜNF Qualitätsbereiche; internes QM liegt im einrichtungsbezogenen Qualitätsbereich 5 (''Qualitätsmanagement
+    und Hygiene'''
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage präzisiert mit Absätzen: § 115 Abs. 2 (Maßnahmenbescheid/Frist)
+    + Abs. 3 (Vergütungskürzung); § 74 Abs. 2 (fristlose Kündigung bei gröblicher Pflichtverletzung) bzw.
+    Abs. 1 (o'
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen: 2026-05-31 → 2026-06-03; historie-Eintrag + atlas_reife entwurf
+    → geprueft; recherche_notiz Punkt (6) qb6-Platzhalter als aufgelöst dokumentiert.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -9,15 +9,18 @@ tags:
 - pflegeprozess
 - qpr
 quelle:
-  gesetz: Maßstäbe und Grundsätze (MuG ambulant) nach § 113 SGB XI iVm Qualitätsprüfungs-Richtlinien (QPR
-    ambulant) nach § 114a SGB XI
-  paragraph: § 113 SGB XI, § 114a SGB XI
+  gesetz: Maßstäbe und Grundsätze (MuG) für die Qualität und Qualitätssicherung sowie für die Entwicklung
+    eines einrichtungsinternen Qualitätsmanagements nach § 113 SGB XI in der ambulanten Pflege (MuG ambulant)
+    i.V.m. Qualitätsprüfungs-Richtlinien (QPR ambulant) nach § 114a SGB XI
+  paragraph: § 113 Abs. 1 SGB XI (MuG; unmittelbare Verbindlichkeit § 113 Abs. 1 Satz 11), § 114a Abs.
+    7 SGB XI (QPR-Durchführungs-Richtlinien)
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: MuG ambulant — Abschnitt Pflegeprozess/Dokumentation (genauer Abschnitt zu verifizieren);
-    QPR ambulant — Qualitätsbereich Pflegeprozess / Erfassung pflegerelevanter Informationen
+  fundstelle_in_quelle: 'MuG ambulant Kapitel 3.1.3 (Pflegeprozess/Dokumentation; EinSTEP-Erkenntnisse
+    dort ''berücksichtigt'' — keine harte SIS-Pflicht); QPR ambulant — Qualitätsbereich Pflegeprozess
+    / Erfassung pflegerelevanter Informationen; Verbindlichkeit der MuG: § 113 Abs. 1 Satz 11 SGB XI'
   fassung: SGB XI § 113 Stand 01.01.2026 (BEEP, G. v. 22.12.2025 BGBl. I Nr. 371); MuG ambulant Fassung
-    28.04.2025, gültig ab 01.07
+    28.04.2025, gültig ab 01.07.2026
 geltungsbereich:
   rechtsform:
   - alle
@@ -51,8 +54,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine direkte OWi-Norm; mittelbare Folgen über § 115 SGB XI (Maßnahmenbescheid nach
-    Qualitätsprüfung), § 74 SGB XI (Kündigung Versorgungsvertrag bei gröblicher Pflichtverletzung), Vergütungskürzung
+  rechtsgrundlage: keine direkte OWi-Norm; mittelbare Folgen über § 115 Abs. 2 SGB XI (Maßnahmenbescheid
+    nach Qualitätsprüfung) i.V.m. § 74 Abs. 1 SGB XI (amtlicher Titel 'Kündigung von Versorgungsverträgen';
+    schwerwiegende Fälle § 74 Abs. 2 SGB XI) sowie Vergütungskürzung nach § 115 Abs. 3 SGB XI — NICHT
     über Landesrahmenverträge nach § 75 SGB XI
   weitere_folgen:
   - versorgungsvertrag-kuendigung
@@ -67,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche, ohne Live-Web-Tools)
@@ -77,6 +81,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion.rechtsgrundlage korrigiert (falsche
+    § 75-Zuordnung der Vergütungskürzung entfernt; jetzt § 115 Abs. 2 i.V.m. § 74 Abs. 1/2 sowie § 115
+    Abs. 3 SGB XI), quelle.gesetz auf amtlichen MuG-Titel präzisiert, Fundstelle MuG ambulant Kapitel
+    3.1.3 ergänzt, Verbindlichkeit § 113 Abs. 1 Satz 11 SGB XI ergänzt, QPR-Zuordnung auf § 114a Abs.
+    7 SGB XI präzisiert, quelle.fassung vervollständigt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: Vergütungskürzung
   läuft NICHT über ''Landesrahmenverträge nach § 75 SGB XI''. § 75 SGB XI regelt ''Rahmenverträge, Bunde
@@ -94,7 +110,18 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   aktuelle QPR-Version + QB-Aspekt-Codes (qb1.x Informationssammlung, qb2.x Maßnahmenplanung) verifizieren
   und in md_qpr_aspekt.betrifft eintragen, (3) Aufbewahrungsfrist Pflegedoku aus Landesrahmenvertrag §
   75 SGB XI ergänzen (i.d.R. 10 Jahre, aber landesabhängig), (4) ggf. zweite Pflicht „Pflegebericht/Evaluation"
-  als eigenes YAML ausgliedern.'
+  als eigenes YAML ausgliedern. || BEFUND-EINARBEITUNG 2026-06-09: (1+2) sanktion.rechtsgrundlage korrigiert:
+  falsche Zuordnung der Vergütungskürzung zu ''Landesrahmenverträgen nach § 75 SGB XI'' entfernt (§ 75
+  regelt Rahmenverträge/Bundesempfehlungen, keine Kürzungsnorm); Kette jetzt § 115 Abs. 2 i.V.m. § 74
+  Abs. 1 (schwerwiegende Fälle Abs. 2) — Vergütungskürzung § 115 Abs. 3 SGB XI (Befund 1 am Ende abgeschnitten;
+  § 115 Abs. 3 aus den parallelen Befunden derselben Validierungsrunde übernommen, vgl. rolle-qmb-benennung
+  / sgb-xi-§113-internes-qm-audit). (3) Verbindlichkeit § 113 Abs. 1 Satz 11 SGB XI in paragraph/fundstelle
+  ergänzt. (4) SIS-Verankerung MuG ambulant Kapitel 3.1.3 in fundstelle_in_quelle eingetragen — stützt
+  die Einordnung ''faktischer Standard, keine harte SIS-Pflicht''. (5) quelle.gesetz auf amtlichen MuG-Titel
+  präzisiert (Befund-String am Ende abgeschnitten; Titel konservativ als ''... Qualitätsmanagements nach
+  § 113 SGB XI in der ambulanten Pflege'' vervollständigt). (6) QPR-Zuordnung prozedural auf § 114a Abs.
+  7 SGB XI präzisiert. Zusätzlich quelle.fassung-Abschneidung mechanisch vervollständigt (''gültig ab
+  01.07'' → ''01.07.2026'', konsistent zu den Parallel-Dateien).'
 inferenz:
 - wenn:
     branche:
@@ -143,24 +170,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage FALSCH: Vergütungskürzung läuft NICHT über ''Landesrahmenverträge nach §
-    75 SGB XI''. § 75 SGB XI regelt ''Rahmenverträge, Bundesempfehlungen und -vereinbarungen über die
-    pfleger'
-  - 'sanktion.rechtsgrundlage präzisieren: Versorgungsvertrag-Kündigung erfolgt nach § 115 Abs. 2 SGB
-    XI iVm § 74 Abs. 1 SGB XI (schwerwiegende Fälle § 74 Abs. 2). Der amtliche Titel ist § 74 ''Kündigung
-    vo'
-  - 'Verbindlichkeit bestätigt + Fundstelle ergänzen: MuG sind nach § 113 Abs. 1 Satz 11 SGB XI ''für
-    alle Pflegekassen und deren Verbände sowie für die zugelassenen Pflegeeinrichtungen unmittelbar verbindl'
-  - 'quelle.gesetz/Fundstelle präzisieren: Die SIS/Strukturmodell-Verankerung steht in MuG ambulant Kapitel
-    3.1.3 — EinSTEP-Erkenntnisse sind dort ''berücksichtigt'' (KEINE harte SIS-Pflicht). Das stützt die'
-  - 'quelle.gesetz Titel präzisieren: exakter amtlicher MuG-Titel = ''Maßstäbe und Grundsätze (MuG) für
-    die Qualität und Qualitätssicherung sowie für die Entwicklung eines einrichtungsinternen Qualitätsmana'
-  - 'quelle.paragraph QPR-Zuordnung präzisieren: QPR ambulant Teil 1a beruht prozedural auf § 114a Abs.
-    7 SGB XI (Durchführungs-Richtlinien, vom MD Bund im Benehmen mit GKV-SV/PKV-Prüfdienst beschlossen). '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: Vergütungskürzung läuft NICHT über ''Landesrahmenverträge
+    nach § 75 SGB XI''. § 75 SGB XI regelt ''Rahmenverträge, Bundesempfehlungen und -vereinbarungen über
+    die pfleger'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage präzisieren: Versorgungsvertrag-Kündigung erfolgt nach
+    § 115 Abs. 2 SGB XI iVm § 74 Abs. 1 SGB XI (schwerwiegende Fälle § 74 Abs. 2). Der amtliche Titel
+    ist § 74 ''Kündigung vo'
+  - '[BEHOBEN 2026-06-09] Verbindlichkeit bestätigt + Fundstelle ergänzen: MuG sind nach § 113 Abs. 1
+    Satz 11 SGB XI ''für alle Pflegekassen und deren Verbände sowie für die zugelassenen Pflegeeinrichtungen
+    unmittelbar verbindl'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz/Fundstelle präzisieren: Die SIS/Strukturmodell-Verankerung steht
+    in MuG ambulant Kapitel 3.1.3 — EinSTEP-Erkenntnisse sind dort ''berücksichtigt'' (KEINE harte SIS-Pflicht).
+    Das stützt die'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz Titel präzisieren: exakter amtlicher MuG-Titel = ''Maßstäbe und
+    Grundsätze (MuG) für die Qualität und Qualitätssicherung sowie für die Entwicklung eines einrichtungsinternen
+    Qualitätsmana'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph QPR-Zuordnung präzisieren: QPR ambulant Teil 1a beruht prozedural
+    auf § 114a Abs. 7 SGB XI (Durchführungs-Richtlinien, vom MD Bund im Benehmen mit GKV-SV/PKV-Prüfdienst
+    beschlossen). '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

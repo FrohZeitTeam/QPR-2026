@@ -9,11 +9,12 @@ tags:
 - arbeitsschutz-basics
 quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
-  paragraph: § 2 Abs. 2
-  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Erster Abschnitt — Pflichten des Unternehmers, § 2 Grundpflichten des Unternehmers,
-    Absatz 2
+  paragraph: § 12 Abs. 1 Satz 1
+  link: https://www.bghm.de/arbeitsschuetzer/schriften-und-regelwerk/dguv-vorschriften/dguv-vorschrift-1/pflichten-des-unternehmers/12-zugang-zu-vorschriften-und-regeln
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: § 12 "Zugang zu Vorschriften und Regeln", Absatz 1 Satz 1 ("Der Unternehmer hat
+    den Versicherten die für sein Unternehmen geltenden Unfallverhütungsvorschriften und Regeln der Unfallversicherungsträger
+    sowie die einschlägigen staatlichen Vorschriften und Regeln an geeigneter Stelle zugänglich zu machen.")
   fassung: Fassung 1. Oktober 2014, in der jeweils geltenden konsolidierten Fassung (§ 12 neugefasst "Zugang
     zu Vorschriften und Re
 geltungsbereich:
@@ -48,11 +49,14 @@ pflicht:
     format: digital-signiert
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: true
+  ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 (Bußgeldvorschriften für Verstöße gegen Unfallverhütungsvorschriften)
-    — Anwendbarkeit auf § 2 Abs. 2 DGUV V1 im Einzelfall zu prüfen
+  rechtsgrundlage: Für DIESE Pflicht (§ 12 Abs. 1 DGUV V1 — Zugänglichmachen für ALLE Versicherten) besteht
+    KEINE Bußgeldbewehrung — die OWi-Norm § 32 DGUV V1 führt nur § 12 Abs. 2 (Zurverfügungstellung an
+    die mit Arbeitsschutzmaßnahmen betrauten Personen) als Ordnungswidrigkeit auf, Bindeglied i.V.m. §
+    209 Abs. 1 Nr. 1 SGB VII (dort bis 10.000 € nach § 209 Abs. 3 SGB VII — relevant nur, falls § 12 Abs.
+    2 als separate Pflicht erfasst wird)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -65,7 +69,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Welle: DGUV-Achse, KI-Recherche ohne Live-Web-Tools)'
@@ -76,21 +80,43 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 2 Abs. 2'' ist
-  FALSCH (vertauschter Paragraph). Korrekt: § 12 Abs. 1 Satz 1 DGUV V1 (''Der Unternehmer hat den Versicherten
-  die fue FIX: quelle.fundstelle_in_quelle: ''Erster Abschnitt — Pflichten des Unternehmers, § 2 Grundpflichten
-  des Unternehmers, Absatz 2'' ist FALSCH. Korrekt: § 12  FIX: quelle.link: spezifischer auf § 12 setzen
-  (BGHM § 12) statt nur auf die Vorschrift-1-Uebersicht; abgerufen von ''2026-05-31'' auf ''2026-06-03''
-  aktualisi OFFEN: Ob das Produkt die engere Pflicht aus § 12 Abs. 2 DGUV V1 (Bereitstellung an die mit
-  Massnahmen betrauten Personen — Fue OFFEN: Wortlaut-Frage ''an geeigneter Stelle'': ob fuer Tour-/Aussendienst
-  der reine Bueroaushang als ''geeignete Stelle'' i.S.d. § || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Wortlaut ''§ 2 Abs. 2 DGUV V1'' aus
-  Inventar übernommen; Pflicht ist Bereitstellung, nicht Aushang im engen Sinn — digitales Intranet erfüllt
-  die Pflicht, sofern alle Versicherten effektiven Zugriff haben. Nachweis der Kenntnisnahme ergibt sich
-  aus separater Unterweisungspflicht (§ 4 DGUV V1 / § 12 ArbSchG), wird dort erfasst und nicht hier dupliziert.
-  Bußgeldrahmen aus § 209 SGB VII nicht eindeutig auf § 2 Abs. 2 DGUV V1 zuordenbar — daher geldbusse_bis_eur=null,
-  Mensch muss prüfen. Aufbewahrungsfrist für Bereitstellungsnachweis in DGUV V1 nicht geregelt — null,
-  Praxis-Empfehlung 5 Jahre analog Unterweisungen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph und fundstelle von §
+    2 Abs. 2 auf die richtige Norm § 12 Abs. 1 Satz 1 DGUV V1 umgestellt (Wortlaut am 2026-06-09 live
+    gegen BGHM-Volltext verifiziert), Link auf die §-12-Seite der BGHM gesetzt (HTTP 200), Sanktion korrigiert
+    (Abs. 1 nicht OWi-bewehrt — § 32 DGUV V1 listet nur § 12 Abs. 2; ordnungswidrigkeit=false, geldbusse
+    bleibt null), inferenz-Begründung angeglichen'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Pflichtnorm ist § 12 Abs. 1 Satz 1 DGUV V1 („Zugang
+  zu Vorschriften und Regeln") — nicht § 2 Abs. 2; Wortlaut und Fundstelle am 2026-06-09 live gegen den
+  BGHM-Volltext verifiziert, quelle.link auf die §-12-Einzelseite der BGHM gesetzt (die im Befund empfohlene
+  „BGHM § 12"-URL war im Befund nicht ausgeschrieben; verwendete URL liefert HTTP 200). Sanktionslage
+  geklärt: § 32 DGUV V1 bewehrt nur § 12 Abs. 2 (Bereitstellung an die mit Maßnahmen betrauten Personen,
+  i.V.m. § 209 Abs. 1 Nr. 1 SGB VII bis 10.000 €); für § 12 Abs. 1 (diese Pflicht) keine OWi → ordnungswidrigkeit=false,
+  geldbusse_bis_eur=null. Die beiden OFFEN-Punkte (Produkt-Abdeckung der engeren Pflicht aus § 12 Abs.
+  2; Auslegung „an geeigneter Stelle" für Tour-/Außendienst) bleiben als dokumentierte Auslegungsfragen
+  bestehen — sie waren nicht Teil der Befund-Auflagen. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX:
+  quelle.paragraph: ''§ 2 Abs. 2'' ist FALSCH (vertauschter Paragraph). Korrekt: § 12 Abs. 1 Satz 1 DGUV
+  V1 (''Der Unternehmer hat den Versicherten die fue FIX: quelle.fundstelle_in_quelle: ''Erster Abschnitt
+  — Pflichten des Unternehmers, § 2 Grundpflichten des Unternehmers, Absatz 2'' ist FALSCH. Korrekt: §
+  12  FIX: quelle.link: spezifischer auf § 12 setzen (BGHM § 12) statt nur auf die Vorschrift-1-Uebersicht;
+  abgerufen von ''2026-05-31'' auf ''2026-06-03'' aktualisi OFFEN: Ob das Produkt die engere Pflicht aus
+  § 12 Abs. 2 DGUV V1 (Bereitstellung an die mit Massnahmen betrauten Personen — Fue OFFEN: Wortlaut-Frage
+  ''an geeigneter Stelle'': ob fuer Tour-/Aussendienst der reine Bueroaushang als ''geeignete Stelle''
+  i.S.d. § || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. Wortlaut ''§ 2 Abs. 2 DGUV V1'' aus Inventar übernommen; Pflicht ist Bereitstellung, nicht Aushang
+  im engen Sinn — digitales Intranet erfüllt die Pflicht, sofern alle Versicherten effektiven Zugriff
+  haben. Nachweis der Kenntnisnahme ergibt sich aus separater Unterweisungspflicht (§ 4 DGUV V1 / § 12
+  ArbSchG), wird dort erfasst und nicht hier dupliziert. Bußgeldrahmen aus § 209 SGB VII nicht eindeutig
+  auf § 2 Abs. 2 DGUV V1 zuordenbar — daher geldbusse_bis_eur=null, Mensch muss prüfen. [KORRIGIERT 2026-06-09:
+  OWi-Lage geklärt — § 32 DGUV V1 bewehrt nur § 12 Abs. 2, nicht die hier erfasste Pflicht aus § 12 Abs.
+  1; geldbusse_bis_eur bleibt null.] Aufbewahrungsfrist für Bereitstellungsnachweis in DGUV V1 nicht geregelt
+  — null, Praxis-Empfehlung 5 Jahre analog Unterweisungen.'
 inferenz:
 - wenn:
     branche:
@@ -105,10 +131,10 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: DGUV V1 § 2 Abs. 2 verpflichtet jeden Unternehmer mit Beschäftigten, die geltenden UVV/DGUV-Vorschriften
-      den Versicherten zugänglich zu machen. Gilt rechtsform- und größenunabhängig für alle Pflege-Settings
-      (Geltungsbereich umfasst alle acht Pflege-Branchen). Sobald ein Pflegedienst mindestens eine versicherte
-      Person beschäftigt, ist die Bereitstellung (Intranet/Aushang) Pflicht.
+    begruendung: DGUV V1 § 12 Abs. 1 Satz 1 verpflichtet jeden Unternehmer mit Beschäftigten, die geltenden
+      UVV/DGUV-Vorschriften den Versicherten zugänglich zu machen. Gilt rechtsform- und größenunabhängig
+      für alle Pflege-Settings (Geltungsbereich umfasst alle acht Pflege-Branchen). Sobald ein Pflegedienst
+      mindestens eine versicherte Person beschäftigt, ist die Bereitstellung (Intranet/Aushang) Pflicht.
     next_steps:
     - Bereitstellungsweg wählen (Intranet/Netzlaufwerk/App vs. Papier-Aushang) und für alle Versicherten
       — inkl. Tour-/Außendienst — zugänglich machen
@@ -136,24 +162,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 2 Abs. 2'' ist FALSCH (vertauschter Paragraph). Korrekt: § 12 Abs. 1 Satz 1
-    DGUV V1 (''Der Unternehmer hat den Versicherten die fuer sein Unternehmen geltenden Unfallverhuetungsvors'
-  - 'quelle.fundstelle_in_quelle: ''Erster Abschnitt — Pflichten des Unternehmers, § 2 Grundpflichten
-    des Unternehmers, Absatz 2'' ist FALSCH. Korrekt: § 12 ''Zugang zu Vorschriften und Regeln'', Absatz
-    1 Satz'
-  - 'quelle.link: spezifischer auf § 12 setzen (BGHM § 12) statt nur auf die Vorschrift-1-Uebersicht;
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 2 Abs. 2'' ist FALSCH (vertauschter Paragraph). Korrekt:
+    § 12 Abs. 1 Satz 1 DGUV V1 (''Der Unternehmer hat den Versicherten die fuer sein Unternehmen geltenden
+    Unfallverhuetungsvors'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''Erster Abschnitt — Pflichten des Unternehmers,
+    § 2 Grundpflichten des Unternehmers, Absatz 2'' ist FALSCH. Korrekt: § 12 ''Zugang zu Vorschriften
+    und Regeln'', Absatz 1 Satz'
+  - '[BEHOBEN 2026-06-09] quelle.link: spezifischer auf § 12 setzen (BGHM § 12) statt nur auf die Vorschrift-1-Uebersicht;
     abgerufen von ''2026-05-31'' auf ''2026-06-03'' aktualisieren.'
-  - 'sanktion.ordnungswidrigkeit: ''true'' ist fuer diese Pflicht (= § 12 Abs. 1, Zugaenglichmachen fuer
-    ALLE Versicherten) materiell FALSCH bzw. zu pauschal. § 32 DGUV V1 fuehrt nur § 12 Abs. 2 als bussgeld'
-  - 'sanktion.rechtsgrundlage: muss die OWi-Norm § 32 DGUV V1 als Bindeglied nennen (i.V.m. § 209 Abs.
-    1 Nr. 1 SGB VII). Aktuelle Formulierung nennt nur SGB VII § 209 und prueft ''Anwendbarkeit auf § 2
-    Abs.'
-  - 'sanktion.geldbusse_bis_eur: bleibt null fuer DIESE Pflicht (Abs. 1 nicht OWi-bewehrt). Falls separat
-    § 12 Abs. 2 erfasst wird, dort 10000 (§ 209 Abs. 3 i.V.m. Abs. 1 Nr. 1 SGB VII).'
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit: ''true'' ist fuer diese Pflicht (= § 12 Abs. 1,
+    Zugaenglichmachen fuer ALLE Versicherten) materiell FALSCH bzw. zu pauschal. § 32 DGUV V1 fuehrt nur
+    § 12 Abs. 2 als bussgeld'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: muss die OWi-Norm § 32 DGUV V1 als Bindeglied nennen
+    (i.V.m. § 209 Abs. 1 Nr. 1 SGB VII). Aktuelle Formulierung nennt nur SGB VII § 209 und prueft ''Anwendbarkeit
+    auf § 2 Abs.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] sanktion.geldbusse_bis_eur: bleibt null fuer DIESE Pflicht
+    (Abs. 1 nicht OWi-bewehrt). Falls separat § 12 Abs. 2 erfasst wird, dort 10000 (§ 209 Abs. 3 i.V.m.
+    Abs. 1 Nr. 1 SGB VII).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

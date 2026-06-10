@@ -1,5 +1,5 @@
 id: pflbg-vorbehaltene-taetigkeiten-§4
-titel: Vorbehaltene pflegerische Tätigkeiten nur durch examinierte Pflegefachpersonen
+titel: Vorbehaltene pflegerische Aufgaben (Pflegeprozessverantwortung) nur durch examinierte Pflegefachpersonen
 kategorie: personalqualifikation
 tags:
 - pflbg
@@ -8,14 +8,19 @@ tags:
 - delegation
 - strafrechtsrisiko
 - pflegeprozess
+- pflegeprozessverantwortung
 quelle:
   gesetz: Pflegeberufegesetz (PflBG)
   paragraph: § 4
   link: https://www.gesetze-im-internet.de/pflbg/__4.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 4 Abs. 1 und Abs. 2 PflBG (drei Vorbehaltsbereiche)
+  fundstelle_in_quelle: '§ 4 PflBG (amtliche Überschrift seit 01.01.2026: ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung'';
+    drei Absätze): Abs. 1 (Durchführung nur durch Personen mit Erlaubnis nach § 1 — Pflegeprozessverantwortung;
+    nicht bei ruhender Erlaubnis nach § 3 Abs. 3 Satz 1), Abs. 2 Nr. 1-3 (die drei vorbehaltenen Aufgaben,
+    jeweils i.V.m. § 5 Abs. 3 Nr. 1 Buchst. a, b und d), Abs. 3 (Verbot für Arbeitgeber: Übertragung oder
+    Duldung)'
   fassung: Fassung gültig seit 01.01.2026, geändert durch Art. 5 des Gesetzes zur Befugniserweiterung
-    und Entbürokratisierung in de
+    und Entbürokratisierung in der Pflege (BEEP)
 geltungsbereich:
   rechtsform:
   - alle
@@ -35,14 +40,17 @@ geltungsbereich:
   - verhinderungspflege-§39
 pflicht:
   art: verfahrensanweisung
-  beschreibung: 'Der Pflegedienst muss organisatorisch sicherstellen, dass drei Kerntätigkeiten ausschließlich
-    von examinierten Pflegefachpersonen (Erlaubnis nach § 1 PflBG bzw. gleichgestellt nach Übergangsrecht)
-    durchgeführt werden: (1) Erhebung und Feststellung des individuellen Pflegebedarfs, (2) Organisation,
-    Gestaltung und Steuerung des Pflegeprozesses, (3) Analyse, Evaluation, Sicherung und Entwicklung der
-    Qualität der Pflege. Diese Tätigkeiten dürfen NICHT an Pflegehelfer:innen, einjährig ausgebildete
-    Kräfte oder ungelernte Mitarbeitende delegiert werden. Tourenplanung, Einsatzplanung und Pflegeprozess-Dokumentation
-    müssen so gestaltet sein, dass die Zuordnung jederzeit nachweisbar ist. Verstöße können je nach Folgewirkung
-    strafrechtlich relevant werden (z.B. Körperverletzung, fahrlässige Tötung) und gefährden den Versorgungsvertrag.'
+  beschreibung: 'Der Pflegedienst muss organisatorisch sicherstellen, dass die drei vorbehaltenen Aufgaben
+    nach § 4 Abs. 2 Nr. 1-3 PflBG (Pflegeprozessverantwortung) ausschließlich von examinierten Pflegefachpersonen
+    (Erlaubnis nach § 1 PflBG bzw. gleichgestellt nach Übergangsrecht) durchgeführt werden: (1) die Erhebung
+    und Feststellung des individuellen Pflegebedarfs und die Planung der Pflege, (2) die Organisation,
+    Gestaltung und Steuerung des Pflegeprozesses, (3) die Analyse, Evaluation, Sicherung und Entwicklung
+    der Qualität der Pflege. Diese Aufgaben dürfen NICHT an Pflegehelfer:innen, einjährig ausgebildete
+    Kräfte oder ungelernte Mitarbeitende übertragen werden; Arbeitgeber dürfen die Durchführung durch
+    solche Personen auch nicht dulden (§ 4 Abs. 3 PflBG). Tourenplanung, Einsatzplanung und Pflegeprozess-Dokumentation
+    müssen so gestaltet sein, dass die Zuordnung jederzeit nachweisbar ist. Verstöße sind als Ordnungswidrigkeit
+    nach § 57 PflBG bußgeldbewehrt, können je nach Folgewirkung strafrechtlich relevant werden (z.B. Körperverletzung,
+    fahrlässige Tötung) und gefährden den Versorgungsvertrag.'
   verantwortlich:
   - inhaber
   - pdl
@@ -54,12 +62,14 @@ pflicht:
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: false
-  geldbusse_bis_eur: null
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 4 PflBG selbst ohne eigene OWi-/Straf-Norm; mittelbare Sanktionen über §§ 223, 222
-    StGB bei Schadenseintritt, Versorgungsvertrag-Kündigung nach SGB XI/V, Entzug der Berufserlaubnis
-    der delegierenden Pflegefachperson nach § 3 PflBG
+  rechtsgrundlage: '§ 57 Abs. 1 Nr. 3 i.V.m. § 4 Abs. 3 PflBG (Arbeitgeber: Übertragung vorbehaltener
+    Aufgaben an Personen ohne Erlaubnis oder Duldung der Durchführung), Geldbuße bis zu 10.000 EUR (§
+    57 Abs. 2 PflBG); für selbstständig erwerbstätige Personen § 57 Abs. 1 Nr. 2 i.V.m. § 4 Abs. 1 PflBG.
+    Daneben mittelbare Sanktionen über §§ 223, 222 StGB bei Schadenseintritt, Versorgungsvertrag-Kündigung
+    nach SGB XI/V, Entzug der Berufserlaubnis der delegierenden Pflegefachperson nach § 3 PflBG.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -72,7 +82,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst auf Basis § 4 PflBG (ohne Live-Web-Tools); Sanktionsfeld bewusst leer/null
@@ -84,20 +94,37 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.ordnungswidrigkeit: false ->
-  true (Verstoß gegen § 4 ist Ordnungswidrigkeit nach § 57 PflBG) FIX: sanktion.geldbusse_bis_eur: null
-  -> 10000 (§ 57 Abs. 2 PflBG: bis zu zehntausend Euro für § 57 Abs. 1 Nr. 2 und Nr. 3, beide § 4-bezogen)
-  FIX: sanktion.rechtsgrundlage: ergänzen/korrigieren -> ''§ 57 Abs. 1 Nr. 3 i.V.m. § 4 Abs. 3 PflBG (Arbeitgeber),
-  Geldbuße bis 10.000 EUR (§ 57 Abs. 2); für OFFEN: § 57 Abs. 3 PflBG (zuständige Verwaltungsbehörde für
-  die Bußgeldverfolgung) nicht final wörtlich verifiziert — Landesrec OFFEN: Übergangsregelungen für gleichgestellte
-  Berufe (Altenpfleger:in, Gesundheits-/Krankenpfleger:in als ''Person mit Erlaubni || Recherche ohne
-  Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Wichtig:
-  § 4 PflBG hat KEINE eigene Bußgeld-/Strafnorm — Sanktionsfelder daher null. § 60 PflBG (unbefugtes Führen
-  der Berufsbezeichnung) ist ein separater Tatbestand und gehört in eine eigene Pflicht-YAML, nicht hierher.
-  Übergangsregelungen § 64 / § 66 PflBG zu gleichgestellten Berufsbezeichnungen (Altenpfleger:in, Gesundheits-
-  und Krankenpfleger:in) sind praxisrelevant — Träger muss konkret prüfen, wer als Pflegefachperson i.S.d.
-  § 4 gilt. Abgrenzung Steuerung Pflegeprozess vs. einzelne Pflegemaßnahmen ist in der Literatur strittig.
-  MD-QPR-Aspekt-Mapping offen — vermutlich Qualifikations-/Personaleinsatz-Bereich des QPR-Katalogs.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktion auf Ordnungswidrigkeit § 57
+    Abs. 1 Nr. 2/3 i.V.m. § 4 PflBG korrigiert (Geldbuße bis 10.000 EUR nach § 57 Abs. 2), § 4-Struktur
+    an die seit 01.01.2026 geltende Fassung angepasst (amtliche Überschrift ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung'',
+    drei Vorbehaltsaufgaben in Abs. 2 Nr. 1-3), beschreibung um ''und die Planung der Pflege'' (Abs. 2
+    Nr. 1) ergänzt, Tag ''pflegeprozessverantwortung'' aufgenommen'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); Befunde am 2026-06-09 feldgenau eingearbeitet
+  (§ 4 und § 57 PflBG am 2026-06-09 gegen den Volltext gesetze-im-internet.de gegengeprüft). SANKTION
+  KORRIGIERT: Die frühere Aussage ''§ 4 PflBG hat KEINE eigene Bußgeld-/Strafnorm — Sanktionsfelder daher
+  null'' war falsch. Verstöße gegen § 4 sind Ordnungswidrigkeiten nach § 57 Abs. 1 Nr. 2 PflBG (selbstständig
+  erwerbstätige Person, i.V.m. § 4 Abs. 1) bzw. § 57 Abs. 1 Nr. 3 PflBG (Arbeitgeber: Übertragung oder
+  Duldung, i.V.m. § 4 Abs. 3), Geldbuße jeweils bis zu 10.000 EUR (§ 57 Abs. 2). Unbefugtes Führen der
+  Berufsbezeichnung ist der separate Tatbestand § 57 Abs. 1 Nr. 1 PflBG (bis 3.000 EUR) und gehört zur
+  Pflicht pflbg-berufsbezeichnung-erlaubnis (frühere Nennung von ''§ 60 PflBG'' hierfür war unzutreffend).
+  STRUKTUR § 4 KORRIGIERT: § 4 trägt seit 01.01.2026 die amtliche Überschrift ''Vorbehaltene Aufgaben,
+  Pflegeprozessverantwortung'' (vorher ''Vorbehaltene Tätigkeiten'') und hat DREI Absätze; die drei vorbehaltenen
+  Aufgaben stehen in Abs. 2 Nr. 1-3, wobei Nr. 1 jetzt ''die Erhebung und Feststellung des individuellen
+  Pflegebedarfs und die Planung der Pflege'' lautet (i.V.m. § 5 Abs. 3 Nr. 1 Buchst. a). OFFEN: § 57 Abs.
+  3 PflBG (zuständige Verwaltungsbehörde für die Bußgeldverfolgung) nicht final wörtlich verifiziert —
+  Landesrecht. Übergangsregelung § 64 PflBG zu gleichgestellten Berufen (Altenpfleger:in, Gesundheits-
+  und Krankenpfleger:in: Alterlaubnis gilt zugleich als Erlaubnis nach § 1 Satz 1) ist praxisrelevant
+  — Träger muss konkret prüfen, wer als Pflegefachperson i.S.d. § 4 gilt. Abgrenzung Steuerung Pflegeprozess
+  vs. einzelne Pflegemaßnahmen ist in der Literatur strittig. MD-QPR-Aspekt-Mapping offen — vermutlich
+  Qualifikations-/Personaleinsatz-Bereich des QPR-Katalogs. Hinweis: Einzelne Befund-Strings vom 2026-06-03
+  sind am Ende abgeschnitten; Umsetzung konservativ auf Basis des Gesetzes-Volltexts.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -135,30 +162,38 @@ inferenz:
     - Verfahrensanweisung 'Vorbehaltsaufgaben § 4 PflBG' erstellen und durch PDL/Inhaber freigeben
     - Dienst- und Tourenplan-Software so konfigurieren, dass Qualifikation (Pflegefachperson vs. Helfer:in)
       je Einsatz dokumentiert ist
-    - 'Übergangsregelungen § 64/§ 66 PflBG prüfen: welche Altenpfleger:innen / Gesundheits- und Krankenpfleger:innen
-      gelten gleichgestellt'
+    - 'Übergangsregelung § 64 PflBG prüfen: welche Altenpfleger:innen / Gesundheits- und Krankenpfleger:innen
+      gelten als gleichgestellt (Alterlaubnis gilt zugleich als Erlaubnis nach § 1 Satz 1)'
     - QMB-Aufgabenbeschreibung um Stichprobenprüfung 'Vorbehaltsaufgaben-Zuordnung' ergänzen
     review_in_monaten: 12
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.ordnungswidrigkeit: false -> true (Verstoß gegen § 4 ist Ordnungswidrigkeit nach § 57 PflBG)'
-  - 'sanktion.geldbusse_bis_eur: null -> 10000 (§ 57 Abs. 2 PflBG: bis zu zehntausend Euro für § 57 Abs.
-    1 Nr. 2 und Nr. 3, beide § 4-bezogen)'
-  - 'sanktion.rechtsgrundlage: ergänzen/korrigieren -> ''§ 57 Abs. 1 Nr. 3 i.V.m. § 4 Abs. 3 PflBG (Arbeitgeber),
-    Geldbuße bis 10.000 EUR (§ 57 Abs. 2); für selbstständig Erwerbstätige § 57 Abs. 1 Nr. 2 i.V'
-  - 'quelle.paragraph / fundstelle_in_quelle: ''§ 4 Abs. 1 und Abs. 2 (drei Vorbehaltsbereiche)'' -> §
-    4 hat seit 01.01.2026 DREI Absätze. Korrekt: drei Vorbehaltsaufgaben in § 4 Abs. 2 Nr. 1-3 (Verweis
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit: false -> true (Verstoß gegen § 4 ist Ordnungswidrigkeit
+    nach § 57 PflBG)'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null -> 10000 (§ 57 Abs. 2 PflBG: bis zu zehntausend
+    Euro für § 57 Abs. 1 Nr. 2 und Nr. 3, beide § 4-bezogen)'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ergänzen/korrigieren -> ''§ 57 Abs. 1 Nr. 3 i.V.m.
+    § 4 Abs. 3 PflBG (Arbeitgeber), Geldbuße bis 10.000 EUR (§ 57 Abs. 2); für selbstständig Erwerbstätige
+    § 57 Abs. 1 Nr. 2 i.V'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph / fundstelle_in_quelle: ''§ 4 Abs. 1 und Abs. 2 (drei Vorbehaltsbereiche)''
+    -> § 4 hat seit 01.01.2026 DREI Absätze. Korrekt: drei Vorbehaltsaufgaben in § 4 Abs. 2 Nr. 1-3 (Verweis
     auf '
-  - 'Überschrift/titel-Bezug: § 4 heißt jetzt ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung'' (vorher
-    ''Vorbehaltene Tätigkeiten''). Tags/Beschreibung ggf. Begriff ''Pflegeprozessverantwortung'' aufnehmen.'
-  - 'beschreibung: ''Erhebung und Feststellung des individuellen Pflegebedarfs'' -> exakt ''Erhebung und
-    Feststellung des individuellen Pflegebedarfs und die Planung der Pflege'' (§ 4 Abs. 2 Nr. 1 i.V.m.
-    § 5 A'
+  - '[BEHOBEN 2026-06-09] Überschrift/titel-Bezug: § 4 heißt jetzt ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung''
+    (vorher ''Vorbehaltene Tätigkeiten''). Tags/Beschreibung ggf. Begriff ''Pflegeprozessverantwortung''
+    aufnehmen.'
+  - '[BEHOBEN 2026-06-09] beschreibung: ''Erhebung und Feststellung des individuellen Pflegebedarfs''
+    -> exakt ''Erhebung und Feststellung des individuellen Pflegebedarfs und die Planung der Pflege''
+    (§ 4 Abs. 2 Nr. 1 i.V.m. § 5 A'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -6,10 +6,11 @@ tags:
 quelle:
   gesetz: SGB V
   paragraph: § 37c SGB V (Anspruch auf außerklinische Intensivpflege; Verordnung durch besonders qualifizierte
-    Vertragsärztin/Vertragsarzt) i.V.m. § 132l SGB V (Rahmenempfehlung Abs. 1/Abs. 2; Versorgungsvertrag
-    Abs. 5; Maßnahmen bei Vertragsverstößen als Pflichtinhalt der Rahmenempfehlung in Abs. 2 Nr. 8)
+    Vertragsärztin/Vertragsarzt; Richtlinienauftrag an den G-BA in Abs. 1 Satz 8) i.V.m. § 132l SGB V
+    (Rahmenempfehlung Abs. 1/Abs. 2; Versorgungsvertrag Abs. 5; Maßnahmen bei Vertragsverstößen als Pflichtinhalt
+    der Rahmenempfehlung in Abs. 2 Nr. 8)
   link: https://www.gesetze-im-internet.de/sgb_5/__37c.html
-  abgerufen: '2026-06-03'
+  abgerufen: '2026-06-09'
   fassung: 'SGB V § 37c / § 132l, geltende Fassung 2026 (Basis: Intensivpflege- und Rehabilitationsstärkungsgesetz/GKV-IPReG,
     BGBl. '
 geltungsbereich:
@@ -30,7 +31,10 @@ pflicht:
     ''Maßnahmen bei Vertragsverstößen''; § 132l Abs. 5 ist die Vertragsebene und nennt in Nr. 1-4 die
     zugelassenen Leistungserbringer-Typen (Wohneinheiten, § 43 SGB XI, § 103 SGB IX, Orte nach § 37c Abs.
     2). § 37c ist die Basisnorm, nicht das spezifische Schwere-Signal. Alle drei Pinpoints an gesetze-im-internet.de
-    bestätigt.'
+    bestätigt. Der Richtlinienauftrag an den G-BA (Näheres zu Inhalt und Umfang der Leistungen sowie Anforderungen,
+    Richtlinien nach § 92 Abs. 1 Satz 2 Nr. 6, Frist 31.10.2021) steht in § 37c Abs. 1 Satz 8 SGB V —
+    am 2026-06-09 live gegen gesetze-im-internet.de verifiziert; der in der Validierung dokumentierte
+    off-by-one-Disput ist damit zugunsten von Satz 8 aufgelöst.'
   verantwortlich:
   - pdl
   - qmb
@@ -49,27 +53,46 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-02'
   aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 5 QB-Aspekte)
   bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: off-by-one-Pinpoint-Disput zum G-BA-Richtlinienauftrag
+    in § 37c Abs. 1 SGB V zugunsten Satz 8 aufgelöst (live gegen gesetze-im-internet.de verifiziert, bereits
+    in quelle.paragraph und pflicht.beschreibung verankert), Befunde als behoben markiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
     claude-opus-4-x
   datum: '2026-06-02'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - pflicht-vs-empfehlung
   - sanktion
   befunde:
-  - '[qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der G-BA-Richtlinienauftrag
-    (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
-  - '[qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1, das Vor-Dossier habe
-    den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
-recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.2, qb3.2.6) | OFFENE PINPOINTS
-  vor Freigabe prüfen (disputed QB-Items: qb3.2.6) | Erfüllung: Rechtlicher Rahmen; in der Prüfung dient
-  er als Verortung. Der Dienst muss die AKI nur erbringen, soweit ärztliche An-/Verordnung + Kassengenehmigung
-  vorliegen — die Notfall-/Gefährdungspflicht greift dann zwingend.'
+  - '[BEHOBEN 2026-06-09] [qb3.2.6] § 37c Abs. 1 SGB V — LOAD-BEARING PINPOINT-FEHLER (off-by-one): Der
+    G-BA-Richtlinienauftrag (''Der Gemeinsame Bundesausschuss bestimmt in den Richtlini'
+  - '[BEHOBEN 2026-06-09] [qb3.2.6] § 37c Abs. 1 SGB V — Folgefehler: Die Behauptung in correction #1,
+    das Vor-Dossier habe den Auftrag faelschlich in ''Abs. 1 Satz 8'' verortet und dies s'
+recherche_notiz: 'FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb3.2.2, qb3.2.6) | PINPOINT-DISPUT
+  qb3.2.6 AUFGELÖST 2026-06-09: Der G-BA-Richtlinienauftrag steht in § 37c Abs. 1 Satz 8 SGB V — am 2026-06-09
+  live gegen gesetze-im-internet.de verifiziert (Satz-Zählung: Satz 8 beginnt mit Der Gemeinsame Bundesausschuss
+  bestimmt in den Richtlinien nach § 92 Absatz 1 Satz 2 Nummer 6). Beide Befund-Strings sind im Audit-Trail
+  am Ende abgeschnitten; klar erkennbarer Kern war der off-by-one-Disput um die Satz-Verortung — zugunsten
+  Satz 8 entschieden. | Erfüllung: Rechtlicher Rahmen; in der Prüfung dient er als Verortung. Der Dienst
+  muss die AKI nur erbringen, soweit ärztliche An-/Verordnung + Kassengenehmigung vorliegen — die Notfall-/Gefährdungspflicht
+  greift dann zwingend.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

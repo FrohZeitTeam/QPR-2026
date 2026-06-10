@@ -82,7 +82,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Stand SGB XI + MuG ambulant
@@ -100,6 +100,10 @@ historie:
     (ordentliche Kündigung, Jahresfrist, bei Wegfa'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): § 71 Abs. 2 (pauschal) korrigiert: ambulant = § 71
   Abs. 1, stationär/teilstationär = § 71 Abs. 2; Qualifikation der verantwortlichen Pflegefachperson in
   § 71 Abs. 3 — bestätigt gegen gesetze-im-internet.de | Sanktionsnorm § 74 Abs. 2 → § 74 Abs. 1 SGB XI
@@ -219,3 +223,8 @@ validierung:
     of'
   - 'Hinweis: § 71 Abs. 3 normiert die Qualifikation der verantwortlichen Pflegefachperson; die explizite
     Gleichqualifikation der Stellvertretung folgt primaer aus Landesrecht/MuG, nicht direkt aus § 71 Ab'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -92,7 +92,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — DGP-Standards AAPV/SAPV, Personalqualifikation Palliative Care 160h, Trennung
@@ -126,8 +126,19 @@ historie:
     dokumentierte Grenze.'
   bearbeiter: atlas-ueberarbeitung-tieferlegung
   quelle_geaendert: false
-recherche_notiz: 'Stand 2026-06-06 (Verortung live am PDF-Volltext des Rahmenvertrags SAPV-Erwachsene verifiziert,
-  dgpalliativmedizin.de): Qualifikation Pflegefachpersonen (mind. 160 Zeitstunden Palliative-Care-Weiterbildung
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-06 eingearbeitet: alle drei Befunde als Bestätigungen geprüft
+    (Aktualität Rahmenvertrag SAPV-Erwachsene i.K. 01.01.2023; leeres md_qpr_aspekt.betrifft als bewusste
+    dokumentierte Grenze; 160-Zeitstunden-Zitat korrekt, § 7 Abs. 5-Differenzierung in recherche_notiz
+    ergänzt); verdikt auf bestanden gesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'Stand 2026-06-06 (Verortung live am PDF-Volltext des Rahmenvertrags SAPV-Erwachsene
+  verifiziert, dgpalliativmedizin.de): Qualifikation Pflegefachpersonen (mind. 160 Zeitstunden Palliative-Care-Weiterbildung
   + Erfahrung aus mind. 75 versorgten Palliativpatient:innen) steht in § 7 Abs. 4 (Überschrift "Personelle
   Anforderungen"); Qualifikation Palliativmediziner (anerkannte Zusatzweiterbildung Palliativmedizin +
   75 versorgte Palliativpatient:innen) in § 7 Abs. 3; 24/7-Rufbereitschaft § 7 Abs. 2 (Team-Rufbereitschaft
@@ -137,7 +148,12 @@ recherche_notiz: 'Stand 2026-06-06 (Verortung live am PDF-Volltext des Rahmenver
   3) — NICHT § 132d Abs. 2 (Schiedsverfahren) und NICHT G-BA SAPV-RL § 5 (regelt nur "Inhalt und Umfang").
   AKTUALITÄT BESTÄTIGT (2026-06-06): Der Rahmenvertrag SAPV-Erwachsene i.K. 01.01.2023 ist weiterhin die
   geltende Fassung — das DGP-PDF trägt kein späteres Inkrafttreten; der im TSVG-Referentenentwurf diskutierte
-  SAPV-Änderungsvorschlag ist noch nicht in Kraft (Live-Recherche DGP/BAG-SAPV).'
+  SAPV-Änderungsvorschlag ist noch nicht in Kraft (Live-Recherche DGP/BAG-SAPV). || BEFUND-EINARBEITUNG
+  2026-06-09: Alle drei Befunde der Validierung vom 2026-06-06 sind Bestätigungen ohne Feldänderungsbedarf.
+  Präzisierung aus Befund 3 dokumentiert: § 7 Abs. 4 Rahmenvertrag bindet auf ''mind. 160 Zeitstunden'';
+  § 7 Abs. 5 differenziert 160 Unterrichtseinheiten (= 120 Zeitstunden) + 40 Zeitstunden Praktikum — der
+  im YAML zitierte gebundene Mindestumfang (160 Zeitstunden) ist korrekt. md_qpr_aspekt.betrifft bleibt
+  bewusst leer (kein verlässlicher amtlicher QB-Code, wird nicht erfunden).'
 inferenz:
 - wenn:
     branche:
@@ -192,19 +208,25 @@ inferenz:
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Aufgelöst (2026-06-06): Aktualität des Rahmenvertrags SAPV-Erwachsene i.K. 01.01.2023 bestätigt —
-    weiterhin geltende Fassung (DGP-PDF ohne späteres Inkrafttreten; TSVG-SAPV-Änderung nur Referentenentwurf,
-    nicht in Kraft).'
-  - 'Bewusste, dokumentierte Grenze (kein Fehler) — md_qpr_aspekt.betrifft bleibt leer: ein verlässlicher
-    amtlicher qb-/Qualitätsaspekt-Code für Schmerzmanagement bzw. Sterben/Palliation aus dem ambulanten
-    MD-QPR-Katalog ist nicht eindeutig zuordenbar; pruefteil 1a/1b ist gesetzt. Kein Code wird erfunden.'
-  - 'Präzisierungs-Hinweis (kein Fehler): § 7 Abs. 4 bindet auf "mind. 160 Zeitstunden"; § 7 Abs. 5 differenziert
-    160 Unterrichtseinheiten (=120 Zeitstunden) + 40 Zeitstunden Praktikum — der gebundene Mindestumfang
-    (160 Zeitstunden) ist korrekt zitiert.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Aufgelöst (2026-06-06): Aktualität des Rahmenvertrags
+    SAPV-Erwachsene i.K. 01.01.2023 bestätigt — weiterhin geltende Fassung (DGP-PDF ohne späteres Inkrafttreten;
+    TSVG-SAPV-Änderung nur Referentenentwurf, nicht in Kraft).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bewusste, dokumentierte Grenze (kein Fehler) — md_qpr_aspekt.betrifft
+    bleibt leer: ein verlässlicher amtlicher qb-/Qualitätsaspekt-Code für Schmerzmanagement bzw. Sterben/Palliation
+    aus dem ambulanten MD-QPR-Katalog ist nicht eindeutig zuordenbar; pruefteil 1a/1b ist gesetzt. Kein
+    Code wird erfunden.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Präzisierungs-Hinweis (kein Fehler): § 7 Abs. 4 bindet
+    auf "mind. 160 Zeitstunden"; § 7 Abs. 5 differenziert 160 Unterrichtseinheiten (=120 Zeitstunden)
+    + 40 Zeitstunden Praktikum — der gebundene Mindestumfang (160 Zeitstunden) ist korrekt zitiert.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

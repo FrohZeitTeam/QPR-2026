@@ -34,7 +34,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: Lücken-Recherche-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
@@ -59,6 +59,10 @@ historie:
   aenderung: 'neu erschlossen (Lücken-Schließung): Elektronische Arbeitsunfähigkeitsbescheinigung (eAU)
     – Arbeitgeberpflichten'
   bearbeiter: atlas-gaps-research-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 sanktion:
   ordnungswidrigkeit: false
 recherche_notiz: 'OFFEN: Norm-Hinweis der Aufgabe (''SGB V §109'') ist unpräzise: Die einschlägige Abruf-Rechtsgrundlage
@@ -66,3 +70,8 @@ recherche_notiz: 'OFFEN: Norm-Hinweis der Aufgabe (''SGB V §109'') ist unpräzi
   ein direkter OWi-Tatbestand für unterlassenen/fehlerhaften eAU-Abruf wurde im Volltext nicht gefu |
   Exakter Volltext der einzelnen Absätze von § 109 SGB IV und § 5 Abs. 1a EFZG wurde nur zusammengefasst,
   nicht wörtlich vollständig verifiziert.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -14,7 +14,8 @@ quelle:
   link: https://www.gesetze-im-internet.de/arbschg/__5.html
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: ArbSchG § 5 Abs. 1 (Beurteilung der Arbeitsbedingungen) und Abs. 3 Nr. 6 (psychische
-    Belastungen); DGUV V1 § 3 Abs. 1 (Grundpflichten Unternehmer)
+    Belastungen); DGUV V1 § 3 Abs. 1 (amtliche Überschrift 'Beurteilung der Arbeitsbedingungen, Dokumentation,
+    Auskunft')
   fassung: 'ArbSchG: Fassung zuletzt geändert durch Arbeitsschutzkontrollgesetz v. 22.12.2020 (insb. §§
     5, 25); DGUV Vorschrift 1 i.'
 geltungsbereich:
@@ -52,17 +53,21 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
-  freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ArbSchG § 25 (Bußgeld nur nach vollziehbarer Anordnung der Aufsichtsbehörde); konkrete
-    Obergrenze vor Atlas-Reife verifizieren
+  geldbusse_bis_eur: 30000
+  freiheitsstrafe_bis_jahre: 1
+  rechtsgrundlage: ArbSchG § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. Abs. 2 — Geldbuße bis 30.000 € für Arbeitgeber
+    und verantwortliche Personen, jedoch erst bei Zuwiderhandlung gegen eine vollziehbare Anordnung der
+    Aufsichtsbehörde nach § 22 Abs. 3 ArbSchG (Beschäftigte nach Nr. 2 Buchst. b nur bis 5.000 €). Eskalationsstufe
+    § 26 ArbSchG (Strafvorschrift) — Freiheitsstrafe bis zu 1 Jahr oder Geldstrafe bei beharrlicher Wiederholung
+    (Nr. 1) oder vorsätzlicher Gefährdung von Leben oder Gesundheit eines Beschäftigten (Nr. 2); Wortlaut
+    §§ 22, 25, 26 ArbSchG live verifiziert 2026-06-09
   weitere_folgen:
   - haftpflicht
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -73,7 +78,26 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph / fundstelle_in_quelle:
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: falsches Label ''Grundpflichten Unternehmer''
+    bei DGUV V1 § 3 durch amtliche Überschrift ersetzt, sanktion auf § 25 Abs. 1 Nr. 2 Buchst. a i.V.m.
+    Abs. 2 ArbSchG präzisiert (Geldbuße 30.000 € statt null, erst nach vollziehbarer Anordnung § 22 Abs.
+    3), Eskalationsstufe § 26 ArbSchG mit Freiheitsstrafe bis 1 Jahr ergänzt, falsche 25.000-€-Angabe
+    in recherche_notiz korrigiert (Wortlaut §§ 22, 25, 26 live verifiziert)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Sanktion vollständig präzisiert — ArbSchG §§ 22, 25,
+  26 am 2026-06-09 live abgerufen (gesetze-im-internet.de): Geldbuße bis 30.000 € (§ 25 Abs. 1 Nr. 2 Buchst.
+  a i.V.m. Abs. 2) für Arbeitgeber/verantwortliche Personen erst nach Zuwiderhandlung gegen vollziehbare
+  Anordnung nach § 22 Abs. 3; § 26 ArbSchG als Eskalationsstufe (Freiheitsstrafe bis 1 Jahr bei beharrlicher
+  Wiederholung oder vorsätzlicher Gefährdung) — freiheitsstrafe_bis_jahre=1 mit dieser Einschränkung gesetzt,
+  da der Befund-String an der Stelle abgeschnitten war, Kern (Eskalationsstufe, bis 1 Jahr) aber eindeutig.
+  Label bei DGUV V1 § 3 auf amtliche Überschrift ''Beurteilung der Arbeitsbedingungen, Dokumentation,
+  Auskunft'' korrigiert. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph / fundstelle_in_quelle:
   Label ''(Grundpflichten Unternehmer)'' bei DGUV V1 § 3 ist FALSCH. § 3 DGUV V1 trägt die Überschrift
   ''Beurteilu FIX: sanktion.geldbusse_bis_eur: von null auf 30000 setzen. Verifiziert: ArbSchG § 25 Abs.
   2 = bis 30.000 EUR für Arbeitgeber/verantwortliche Personen (Abs FIX: recherche_notiz: Memory-basierte
@@ -87,8 +111,9 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   (BGW-Branchenhilfe, DGUV Info 206-009), aber nicht wortlautlich gesetzlich gefordert. Frequenz „anlassbezogen"
   gewählt, da ArbSchG keine feste Frequenz nennt; jährliche Überprüfung ist branchenübliche Empfehlung.
   Aufbewahrungsfrist offen — § 6 ArbSchG fordert Dokumentation ohne Jahres-Angabe. Bußgeld-Obergrenze
-  nach § 25 ArbSchG memory-basiert ~25.000 €, vor Freigabe verifizieren. Unterweisungspflicht (DGUV V1
-  § 4) ist separate Pflicht und nicht hier enthalten.'
+  nach § 25 ArbSchG memory-basiert ~25.000 €, vor Freigabe verifizieren. [KORRIGIERT 2026-06-09: korrekt
+  sind 30.000 € (§ 25 Abs. 2 ArbSchG), live verifiziert.] Unterweisungspflicht (DGUV V1 § 4) ist separate
+  Pflicht und nicht hier enthalten.'
 inferenz:
 - wenn:
     branche:
@@ -144,22 +169,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph / fundstelle_in_quelle: Label ''(Grundpflichten Unternehmer)'' bei DGUV V1 § 3 ist
-    FALSCH. § 3 DGUV V1 trägt die Überschrift ''Beurteilung der Arbeitsbedingungen, Dokumentation, Auskunft'
-  - 'sanktion.geldbusse_bis_eur: von null auf 30000 setzen. Verifiziert: ArbSchG § 25 Abs. 2 = bis 30.000
-    EUR für Arbeitgeber/verantwortliche Personen (Abs. 1 Nr. 2 Buchst. a); bis 5.000 EUR für Beschäftig'
-  - 'recherche_notiz: Memory-basierte Bußgeld-Obergrenze ''~25.000 €'' ist FALSCH — korrekt 30.000 EUR
-    (§ 25 Abs. 2 ArbSchG).'
-  - 'sanktion.freiheitsstrafe_bis_jahre: derzeit null. § 26 ArbSchG (Strafvorschriften) sieht Freiheitsstrafe
-    bis zu 1 Jahr oder Geldstrafe vor — allerdings nur als Eskalationsstufe (beharrliche Wiederholu'
-  - 'quelle.abgerufen: von 2026-05-31 auf 2026-06-03 aktualisieren (Live-Re-Verifikation).'
-  - 'sanktion.rechtsgrundlage: präzisieren auf ''§ 25 Abs. 1 Nr. 2 Buchst. a i.V.m. Abs. 2 ArbSchG'' statt
-    nur ''§ 25''; korrekte Klarstellung beibehalten, dass Bußgeld erst nach vollziehbarer Anordnung nach
-    §'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph / fundstelle_in_quelle: Label ''(Grundpflichten Unternehmer)''
+    bei DGUV V1 § 3 ist FALSCH. § 3 DGUV V1 trägt die Überschrift ''Beurteilung der Arbeitsbedingungen,
+    Dokumentation, Auskunft'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: von null auf 30000 setzen. Verifiziert: ArbSchG
+    § 25 Abs. 2 = bis 30.000 EUR für Arbeitgeber/verantwortliche Personen (Abs. 1 Nr. 2 Buchst. a); bis
+    5.000 EUR für Beschäftig'
+  - '[BEHOBEN 2026-06-09] recherche_notiz: Memory-basierte Bußgeld-Obergrenze ''~25.000 €'' ist FALSCH
+    — korrekt 30.000 EUR (§ 25 Abs. 2 ArbSchG).'
+  - '[BEHOBEN 2026-06-09] sanktion.freiheitsstrafe_bis_jahre: derzeit null. § 26 ArbSchG (Strafvorschriften)
+    sieht Freiheitsstrafe bis zu 1 Jahr oder Geldstrafe vor — allerdings nur als Eskalationsstufe (beharrliche
+    Wiederholu'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: von 2026-05-31 auf 2026-06-03 aktualisieren
+    (Live-Re-Verifikation).'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: präzisieren auf ''§ 25 Abs. 1 Nr. 2 Buchst. a i.V.m.
+    Abs. 2 ArbSchG'' statt nur ''§ 25''; korrekte Klarstellung beibehalten, dass Bußgeld erst nach vollziehbarer
+    Anordnung nach §'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

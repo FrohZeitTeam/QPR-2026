@@ -39,11 +39,15 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-02'
   aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 1 QB-Aspekte)
   bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
     claude-opus-4-x
@@ -58,3 +62,8 @@ recherche_notiz: 'Erfüllung: PINPOINT am Volltext bestätigt 03.06.2026: § 115
   1 Bescheid/Frist, Satz 2 Kündigung mit ausdrücklicher Nennung von § 74 Abs. 1 / § 74 Abs. 2, Satz 3
   Verweis auf § 73 Abs. 2. QB1.2.2-Bewertung: A keine Auffälligkeit / B Auffälligkeit ohne Risiko / C
   Defizit mit Risiko negativer Folgen / D Defizit mit eingetretenen negativen Folgen.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

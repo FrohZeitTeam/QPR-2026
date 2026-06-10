@@ -10,9 +10,11 @@ tags:
 quelle:
   gesetz: Datenschutz-Grundverordnung (DSGVO / EU 2016/679)
   paragraph: Art. 33
-  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
+  link: https://dejure.org/gesetze/DSGVO/33.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Art. 33 Abs. 1–5; Risikoausnahme in Abs. 1 Satz 1 a.E.
+  fundstelle_in_quelle: Art. 33 Abs. 1–5; Meldung an die gemäß Art. 55 zuständige Aufsichtsbehörde (Abs.
+    1 Satz 1); Risikoausnahme in Abs. 1 Satz 1 a.E.; Begründung bei Verspätung (Abs. 1 Satz 2); Dokumentationspflicht
+    (Abs. 5)
   fassung: DSGVO i.d.F. der VO (EU) 2016/679 vom 27.04.2016, anwendbar seit 25.05.2018; Art. 33 seit Anwendungsbeginn
     unverändert (
 geltungsbereich:
@@ -69,7 +71,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus DSGVO Art. 33/34 — Welle „Lebenszyklus / Datenschutz-Eskalation"
@@ -79,6 +81,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.link auf artikelgenauen Deep-Link
+    (dejure Art. 33) umgestellt; fundstelle_in_quelle um Art.-55-Zuständigkeit, Verspätungs-Begründung
+    (Abs. 1 S. 2) und Doku-Pflicht (Abs. 5) ergänzt; Hinweis zu ''Landesdatenschutzbeauftragte'' geprüft
+    und bewusst beibehalten; verdikt auf bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
   (echtes Abrufdatum der Re-Verifikation) FIX: quelle.link: EUR-Lex-CELEX-Wurzellink (gesamte VO) -> https://dejure.org/gesetze/DSGVO/33.html
@@ -98,7 +111,15 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufe
   Mail an falschen Verteiler — viele Dienste haben kein internes Eskalations-SOP, daher Vorlage „Datenpannen-Meldeformular
   + Eskalations-SOP (24h-intern/72h-extern)" hochpriorisieren. Zuständige Aufsichtsbehörde = Landes-DSB
   des Hauptsitz-Bundeslands (NICHT BfDI für privatwirtschaftliche Pflegedienste). Schnittstelle § 203
-  StGB (Schweigepflicht) b'
+  StGB (Schweigepflicht) b || EINARBEITUNG 2026-06-09 (Befunde vom 2026-06-03): quelle.link auf den artikelgenauen
+  Deep-Link https://dejure.org/gesetze/DSGVO/33.html umgestellt — der Befund vermerkte das bereits als
+  ''behoben'', im YAML stand aber noch der CELEX-Wurzellink; jetzt tatsächlich umgesetzt. fundstelle_in_quelle
+  gemäß Befund ergänzt (Meldung an die gemäß Art. 55 zuständige Aufsichtsbehörde Abs. 1 Satz 1; Begründung
+  bei Verspätung Abs. 1 Satz 2; Doku-Pflicht Abs. 5). Formulierung ''Landesdatenschutzbeauftragte'' in
+  Titel/Beschreibung laut Befund bewusst beibehalten (fachlich vertretbar; Gesetzeswortlaut = ''gemäß
+  Art. 55 zuständige Aufsichtsbehörde'', für privatwirtschaftliche Pflegedienste die Landesbehörde). quelle.abgerufen
+  war bereits korrekt auf 2026-06-03. OFFEN-Punkte (Aufbewahrungsfrist Vorfallsdoku, empirische Bußgeldhöhen)
+  bleiben bestehen.'
 inferenz:
 - wenn:
     branche:
@@ -130,20 +151,29 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (echtes Abrufdatum der Re-Verifikation)'
-  - 'quelle.link: EUR-Lex-CELEX-Wurzellink (gesamte VO) -> https://dejure.org/gesetze/DSGVO/33.html (Deep-Link
-    auf den exakten Artikel als Primärquelle; präziser belegbar)'
-  - 'quelle.fundstelle_in_quelle praezisiert: ergaenzt um ''Meldung an die gemaess Art. 55 zustaendige
-    Aufsichtsbehoerde (Abs. 1 Satz 1)'', Begruendung bei Verspaetung Abs. 1 Satz 2, Doku-Pflicht Abs.
-    5'
-  - 'Hinweis (nicht im YAML korrigiert, da fachlich vertretbar): Titel/Beschreibung sagt ''Landesdatenschutzbeauftragte'';
-    Gesetzeswortlaut = ''gemaess Artikel 55 zustaendige Aufsichtsbehoerde''. Fuer private '
-  - link verwies auf die gesamte Verordnung (CELEX-Wurzel) statt auf Art. 33 -> behoben (Deep-Link)
-  - abgerufen-Datum war 2026-05-31 (vor Re-Verifikation) -> auf 2026-06-03 aktualisiert
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (echtes
+    Abrufdatum der Re-Verifikation)'
+  - '[BEHOBEN 2026-06-09] quelle.link: EUR-Lex-CELEX-Wurzellink (gesamte VO) -> https://dejure.org/gesetze/DSGVO/33.html
+    (Deep-Link auf den exakten Artikel als Primärquelle; präziser belegbar)'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle praezisiert: ergaenzt um ''Meldung an die gemaess
+    Art. 55 zustaendige Aufsichtsbehoerde (Abs. 1 Satz 1)'', Begruendung bei Verspaetung Abs. 1 Satz 2,
+    Doku-Pflicht Abs. 5'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Hinweis (nicht im YAML korrigiert, da fachlich vertretbar):
+    Titel/Beschreibung sagt ''Landesdatenschutzbeauftragte''; Gesetzeswortlaut = ''gemaess Artikel 55
+    zustaendige Aufsichtsbehoerde''. Fuer private '
+  - '[BEHOBEN 2026-06-09] link verwies auf die gesamte Verordnung (CELEX-Wurzel) statt auf Art. 33 ->
+    behoben (Deep-Link)'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] abgerufen-Datum war 2026-05-31 (vor Re-Verifikation)
+    -> auf 2026-06-03 aktualisiert'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

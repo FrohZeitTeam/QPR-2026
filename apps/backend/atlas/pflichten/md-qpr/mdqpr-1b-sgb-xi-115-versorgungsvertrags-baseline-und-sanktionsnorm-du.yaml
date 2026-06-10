@@ -45,11 +45,15 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-02'
   aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 3 QB-Aspekte)
   bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
     claude-opus-4-x
@@ -66,3 +70,8 @@ recherche_notiz: 'LANDESRECHT-abhängig — 16-Länder-Tiefe ausstehend: Durchse
   zu flaggen: § 75-Rahmenvertrag-Abhängigkeit für Betreuungsdienste (hier nicht je Land recherchiert).
   | FREIGABE: externer Rechtsreview empfohlen (QB-Items: qb2.2.2) | Erfüllung: Keine direkte Einzelhandlung;
   relevant für die Risikoeinordnung, warum die Beratungsdokumentation bei QB1.3.2 belastbar sein muss.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

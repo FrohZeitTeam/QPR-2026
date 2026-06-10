@@ -10,7 +10,7 @@ tags:
 quelle:
   gesetz: Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, DSGVO)
   paragraph: Art. 32
-  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
+  link: https://dejure.org/gesetze/DSGVO/32.html
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: Kapitel IV Abschnitt 2 Art. 32 (Sicherheit der Verarbeitung), Abs. 1 lit. a-d
     und Abs. 2
@@ -32,13 +32,16 @@ pflicht:
   beschreibung: 'Jeder ambulante Pflegedienst muss als Verantwortlicher geeignete technische und organisatorische
     Massnahmen (TOM) umsetzen, um die Sicherheit der verarbeiteten personenbezogenen Daten zu gewaehrleisten
     — gerade weil Pflegedienste Gesundheitsdaten (besondere Kategorie nach Art. 9 DSGVO) verarbeiten.
-    Konkret im Pflege-Alltag: Vollverschluesselung der Tablets und Smartphones der Pflegekraefte (Geraeteebene),
-    starke Zugangs- und Zugriffskontrolle in der Pflegesoftware (individuelle Logins, Rollen, automatische
-    Sperre), gesicherte Datenuebertragung, regelmaessige Backups mit Wiederherstellungstest, Pseudonymisierung
-    wo moeglich, dokumentierte Mitarbeiter-Schulungen zum Umgang mit Daten im Haushalt der Pflegebeduerftigen
-    sowie ein schriftliches TOM-Konzept, das alle Massnahmen beschreibt und bei Aufsichts-Anfragen vorgelegt
-    werden kann (Rechenschaftspflicht Art. 5 Abs. 2 DSGVO). Die Wirksamkeit der Massnahmen ist regelmaessig
-    und bei wesentlichen Aenderungen der Verarbeitung zu ueberpruefen.'
+    Die folgenden Einzelmassnahmen sind risikobasierte Konkretisierungen der Generalklausel — das Gesetz
+    nennt sie nur beispielhaft (Art. 32 Abs. 1: „unter anderem"), nach herrschender Aufsichtsbehoerden-Auffassung
+    sind sie bei Gesundheitsdatenverarbeitung aber faktisch erforderlich. Konkret im Pflege-Alltag: Vollverschluesselung
+    der Tablets und Smartphones der Pflegekraefte (Geraeteebene), starke Zugangs- und Zugriffskontrolle
+    in der Pflegesoftware (individuelle Logins, Rollen, automatische Sperre), gesicherte Datenuebertragung,
+    regelmaessige Backups mit Wiederherstellungstest, Pseudonymisierung wo moeglich, dokumentierte Mitarbeiter-Schulungen
+    zum Umgang mit Daten im Haushalt der Pflegebeduerftigen sowie ein schriftliches TOM-Konzept, das alle
+    Massnahmen beschreibt und bei Aufsichts-Anfragen vorgelegt werden kann (Rechenschaftspflicht Art.
+    5 Abs. 2 DSGVO). Die Wirksamkeit der Massnahmen ist regelmaessig und bei wesentlichen Aenderungen
+    der Verarbeitung zu ueberpruefen.'
   verantwortlich:
   - inhaber
   - datenschutzbeauftragte
@@ -61,7 +64,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst via qm-research-agent (Claude Opus 4.7, ohne Web-Tools)
@@ -71,6 +74,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.link auf artikelgenauen Deep-Link
+    (dejure Art. 32) umgestellt; pflicht.beschreibung präzisiert (Einzelmaßnahmen = risikobasierte Konkretisierungen,
+    keine wortlautlichen Gesetzespflichten); Hinweis zum ordnungswidrigkeit-Flag geprüft und als bewusste
+    Vereinfachung dokumentiert; drei Bestätigungs-Befunde ohne Feldänderung; verdikt auf bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.link: von generischem EUR-Lex-Sammeldokument
   (CELEX:32016R0679, ganze Verordnung) auf artikelgenaue Primärfundstelle https://dejure.org/gesetze FIX:
@@ -88,7 +102,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.link: vo
   vorgibt (sonst bei `anlassbezogen` bleiben). Verwandte Pflichten zur Verlinkung sobald angelegt: dsgvo-datenpanne-art33,
   dsgvo-betroffenenbenachr-art34, dsgvo-vvt-art30, dsgvo-dsfa-art35, bdsg-dsb-§38, art28-avv-pruefung.
   Aufbewahrungsfrist TOM-Konzept gesetzlich nicht festgelegt — praktisch fuer Dauer der Verarbeitung +
-  Rechenschaftspflicht-Nachweisbarkeit.'
+  Rechenschaftspflicht-Nachweisbarkeit. || EINARBEITUNG 2026-06-09 (Befunde vom 2026-06-03): quelle.link
+  auf artikelgenaue Primärfundstelle https://dejure.org/gesetze/DSGVO/32.html umgestellt. pflicht.beschreibung
+  präzisiert: Einzelmassnahmen (Verschluesselung, Backups, Pseudonymisierung etc.) explizit als risikobasierte
+  Konkretisierungen der Generalklausel gekennzeichnet, keine wortlautlichen Gesetzespflichten (Befund-String
+  am Ende abgeschnitten, Kern eindeutig). OFFEN-Punkt zum sanktion.ordnungswidrigkeit-Flag geklaert: DSGVO-Geldbussen
+  sind EU-Verwaltungssanktionen (Art. 83), in DE verfahrensrechtlich ueber § 41 BDSG i.V.m. OWiG angelehnt
+  — das boolesche Schema-Flag bleibt als bewusste Vereinfachung auf true (Schema bietet keine differenziertere
+  Kategorie). quelle.abgerufen war bereits 2026-06-03; fundstelle_in_quelle und sanktion.rechtsgrundlage
+  vom Validator bestätigt, keine Änderung. OFFEN bleibt: frequenz ''anlassbezogen'' vs. mindestens jährliche
+  Wirksamkeitspruefung (Art. 32 Abs. 1 lit. d nennt keine feste Frequenz).'
 inferenz:
 - wenn:
     branche:
@@ -123,21 +146,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.link: von generischem EUR-Lex-Sammeldokument (CELEX:32016R0679, ganze Verordnung) auf artikelgenaue
-    Primärfundstelle https://dejure.org/gesetze/DSGVO/32.html geändert — präziser für Re-Verifika'
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (echtes Re-Verifikationsdatum gegen Live-Primärquelle).'
-  - 'fundstelle_in_quelle bestätigt: ''Kapitel IV Abschnitt 2'' korrekt (Abschnitt 2 = ''Sicherheit personenbezogener
-    Daten''); Abs. 1 lit. a-d und 4 Absätze gesamt bestätigt.'
-  - 'sanktion.rechtsgrundlage bestätigt: Art. 83 Abs. 4 lit. a korrekt (Art. 32 fällt unter ''Artikel
-    25 bis 39''); Bußgeldrahmen 10 Mio EUR / 2 % bestätigt.'
-  - 'Empfehlung (nicht zwingend für Quellen-Felder): pflicht.beschreibung präzisieren, dass die genannten
-    Einzelmaßnahmen risikobasierte Konkretisierungen sind, keine wortlautlichen Gesetzespflichten — son'
-  - 'Hinweis: sanktion.ordnungswidrigkeit=true ist eine Vereinfachung — DSGVO-Geldbußen sind EU-Verwaltungssanktionen
-    (Art. 83), in DE über § 41 BDSG i.V.m. OWiG verfahrensrechtlich angelehnt, aber keine k'
+  - '[BEHOBEN 2026-06-09] quelle.link: von generischem EUR-Lex-Sammeldokument (CELEX:32016R0679, ganze
+    Verordnung) auf artikelgenaue Primärfundstelle https://dejure.org/gesetze/DSGVO/32.html geändert —
+    präziser für Re-Verifika'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (echtes
+    Re-Verifikationsdatum gegen Live-Primärquelle).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] fundstelle_in_quelle bestätigt: ''Kapitel IV Abschnitt
+    2'' korrekt (Abschnitt 2 = ''Sicherheit personenbezogener Daten''); Abs. 1 lit. a-d und 4 Absätze
+    gesamt bestätigt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] sanktion.rechtsgrundlage bestätigt: Art. 83 Abs. 4 lit.
+    a korrekt (Art. 32 fällt unter ''Artikel 25 bis 39''); Bußgeldrahmen 10 Mio EUR / 2 % bestätigt.'
+  - '[BEHOBEN 2026-06-09] Empfehlung (nicht zwingend für Quellen-Felder): pflicht.beschreibung präzisieren,
+    dass die genannten Einzelmaßnahmen risikobasierte Konkretisierungen sind, keine wortlautlichen Gesetzespflichten
+    — son'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Hinweis: sanktion.ordnungswidrigkeit=true ist eine Vereinfachung
+    — DSGVO-Geldbußen sind EU-Verwaltungssanktionen (Art. 83), in DE über § 41 BDSG i.V.m. OWiG verfahrensrechtlich
+    angelehnt, aber keine k'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

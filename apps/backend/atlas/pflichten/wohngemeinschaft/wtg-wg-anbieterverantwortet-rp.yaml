@@ -57,7 +57,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
@@ -90,6 +90,10 @@ historie:
     § 18 Abs. 1 betrifft § 4 sowie § 5 Satz 1 '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): pflicht.beschreibung: Falschaussage korrigiert — betreute
   Wohngruppen nach § 5 Satz 1 Nr. 1/2 sind NICHT ''in § 18 Abs. 1 nicht genannt = keine Anzeigepflicht'';
   sie unterliegen der Anzeigepflicht nach § 18 ABS. 2 LWTG (3 Monate vor Inbetriebnahme beim LSJV). §
@@ -107,3 +111,8 @@ recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): pflicht.beschreibung: Falsch
   ob seit 2016 weitere Änderungen erfolgten, wurd'
 sanktion:
   geldbusse_bis_eur: 0
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

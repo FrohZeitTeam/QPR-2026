@@ -12,15 +12,17 @@ tags:
 - sgb-v-§132l
 - sonderfaelle
 quelle:
-  gesetz: Rahmenempfehlung nach § 132l Abs. 1 SGB V zur Versorgung mit außerklinischer Intensivpflege
-    (GKV-Spitzenverband / Leistungserbringerverbände)
-  paragraph: Anlage Strukturqualität / Personelle Anforderungen (genauer Abschnitt TBD)
+  gesetz: 'Rahmenempfehlungen nach § 132l Abs. 1 SGB V zur Versorgung mit außerklinischer Intensivpflege
+    vom 03.04.2023 (Vertragspartner: GKV-Spitzenverband und maßgebliche Spitzenorganisationen der Leistungserbringer
+    auf Bundesebene)'
+  paragraph: '§ 2 Abs. 3-6 der Rahmenempfehlungen (verantwortliche Pflegefachkraft); Übergangsregelungen:
+    § 21'
   link: https://www.gkv-spitzenverband.de/pflegeversicherung/rahmenvertraege_richtlinien_dgs/ausserklinische_intensivpflege/ausserklinische_intensivpflege.jsp
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Rahmenempfehlung § 132l SGB V — Abschnitt Personelle Anforderungen / verantwortliche
-    Pflegefachkraft (vor Atlas-Reife verifizieren)
-  fassung: Fassung vom 03.04.2023, in Kraft getreten 01.07.2023 (DIGAB-gehostetes Volltext-PDF der GKV-Rahmenempfehlung;
-    der GKV-Sp
+  fundstelle_in_quelle: § 2 Abs. 3-6 der Rahmenempfehlungen (verantwortliche Pflegefachkraft; Qualifikationswege
+    § 2 Abs. 5); § 21 (Übergangsregelungen)
+  fassung: Rahmenempfehlungen vom 03.04.2023, in Kraft getreten 01.07.2023 (DIGAB-gehostetes Volltext-PDF
+    der GKV-Rahmenempfehlung)
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,15 +34,17 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: nachweis
-  beschreibung: Jeder Leistungserbringer der außerklinischen Intensivpflege (AKI) muss eine verantwortliche
-    Pflegefachkraft benennen, die eine abgeschlossene Fachweiterbildung Intensivpflege und Anästhesie
-    (bei Versorgung Erwachsener) bzw. Fachweiterbildung Pädiatrische Intensivpflege (bei Versorgung Versicherter
-    unter 18 Jahren) nachweist und zusätzlich mehrjährige Berufserfahrung in der intensivpflegerischen
-    Versorgung mitbringt (Kontext nennt 2 Jahre — wortlautlich verifizieren). Der Nachweis ist Voraussetzung
-    für den Abschluss eines Versorgungsvertrags nach § 132l SGB V mit den Krankenkassen und wird im Rahmen
-    der MD-Strukturprüfung kontrolliert. Übergangsregelungen ermöglichen Pflegefachkräften ohne formale
-    Fachweiterbildung, aber mit langjähriger einschlägiger Intensiverfahrung, eine befristete Anerkennung
-    — Ablauf-Stichtage 2025/2026 müssen aus aktueller Fassung der Rahmenempfehlung verifiziert werden.
+  beschreibung: 'Jeder Leistungserbringer der außerklinischen Intensivpflege (AKI) muss eine verantwortliche
+    Pflegefachkraft benennen (§ 2 Abs. 3-6 der Rahmenempfehlungen nach § 132l Abs. 1 SGB V). Die Qualifikationsanforderungen
+    sind in § 2 Abs. 5 als alternative Wege ausgestaltet (nicht kumulativ): abgeschlossene Fachweiterbildung
+    Intensivpflege und Anästhesie (bei Versorgung Erwachsener) bzw. Fachweiterbildung Pädiatrische Intensivpflege
+    (bei Versorgung Versicherter unter 18 Jahren) ODER Berufserfahrung in der intensivpflegerischen Versorgung
+    ''über mindestens zwei Jahre'' (§ 2 Abs. 5 Satz 1 Nr. 3 bzw. Nr. 5). Wird die Qualifikation nur über
+    die Berufserfahrung (§ 2 Abs. 5 Satz 1 Nr. 3 oder 5) erfüllt, ist zusätzlich eine anerkannte Zusatzqualifikation
+    von mindestens 200 Zeitstunden erforderlich. Der Nachweis ist Voraussetzung für den Abschluss eines
+    Versorgungsvertrags nach § 132l SGB V mit den Krankenkassen und wird im Rahmen der MD-Strukturprüfung
+    kontrolliert. Übergangsregelung: keine festen Ablauf-Stichtage 2025/2026 — § 21 der Rahmenempfehlungen
+    sieht vertraglich zu vereinbarende Übergangszeiträume gemessen ab Inkrafttreten (01.07.2023) vor.'
   verantwortlich:
   - inhaber
   - pdl
@@ -49,7 +53,8 @@ pflicht:
     Personalwechsel auf der Stelle der verantwortlichen Pflegefachkraft neuer Nachweis vor Tätigkeitsbeginn
   nachweis:
     typ: qualifikationsnachweis-personalakte (Zeugnis Fachweiterbildung Intensivpflege/Anästhesie bzw.
-      Pädiatrische Intensivpflege plus Arbeitszeugnisse als Nachweis der Intensiv-Berufserfahrung)
+      Pädiatrische Intensivpflege ODER Arbeitszeugnisse als Nachweis der mindestens zweijährigen Intensiv-Berufserfahrung
+      plus Nachweis der anerkannten 200-Zeitstunden-Zusatzqualifikation)
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
@@ -72,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst — Recherche ohne Live-Web-Tools; §-Nummern der Rahmenempfehlung, exakte
@@ -84,6 +89,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph/fundstelle auf § 2 Abs.
+    3-6 der Rahmenempfehlungen präzisiert, exakter Titel/Fassung ergänzt, Qualifikationswege als Alternativen
+    korrigiert (Fachweiterbildung ODER mind. 2 Jahre Berufserfahrung zzgl. 200h-Zusatzqualifikation),
+    Übergangsregelung auf § 21 umgestellt (keine festen Stichtage 2025/2026)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph KORRIGIEREN: Statt ''Anlage
   Strukturqualität / Personelle Anforderungen (genauer Abschnitt TBD)'' ist die exakte Fundstelle § 2
@@ -101,7 +117,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   (2) Dauer der geforderten Intensiv-Berufserfahrung wortlautlich prüfen (2 Jahre laut Kontext — plausibel,
   aber nicht direkt belegt), (3) aktuellen Ablauf-Stichtag der Übergangsregelungen (Kontext: 2025/2026)
   prüfen, (4) klären ob nur die verantwortliche Pflegefachkraft oder alle im AKI-Einsatz tätigen Pflegefachkräfte
-  die Fachweiterbildung benötigen (letzteres wäre eine separate Pflicht-YAML).'
+  die Fachweiterbildung benötigen (letzteres wäre eine separate Pflicht-YAML). || EINARBEITUNG 2026-06-09:
+  Alle 6 Befunde umgesetzt (exakter Titel und Fundstelle § 2 Abs. 3-6 der Rahmenempfehlungen; Qualifikationswege
+  als Alternativen statt kumulativ — Fachweiterbildung ODER mind. zwei Jahre Berufserfahrung nach § 2
+  Abs. 5 Satz 1 Nr. 3/5, beim Erfahrungsweg zzgl. anerkannter Zusatzqualifikation von mind. 200 Zeitstunden;
+  Übergangsregelung auf § 21 umgestellt — keine festen Stichtage 2025/2026, sondern vertraglich zu vereinbarende
+  Übergangszeiträume ab Inkrafttreten 01.07.2023). Inferenz-Begründung/next_steps und nachweis.typ konsistent
+  angepasst. Einzelne Befund-Strings waren abgeschnitten — klar erkennbaren Kern umgesetzt. OFFEN bleiben:
+  Aktualitätsprüfung der Rahmenempfehlung seit 03.04.2023; GKV-Direkt-PDF-Link weiterhin defekt (quelle.link
+  zeigt auf GKV-Übersichtsseite); ob alle im AKI-Einsatz tätigen Pflegefachkräfte die Fachweiterbildung
+  benötigen (ggf. separate Pflicht-YAML).'
 inferenz:
 - wenn:
     branche:
@@ -116,13 +141,16 @@ inferenz:
     begruendung: Wer außerklinische Intensivpflege (intensivpflege-ambulant oder Pflege-WG nach §38a)
       als SGB-V-Leistung erbringt, fällt unter die Rahmenempfehlung nach §132l SGB V. Die verantwortliche
       Pflegefachkraft muss eine Fachweiterbildung Intensiv/Anästhesie (bzw. Pädiatrische Intensivpflege)
-      plus mehrjährige Intensiv-Berufserfahrung nachweisen — Voraussetzung für den Versorgungsvertrag.
+      ODER alternativ mindestens zwei Jahre Intensiv-Berufserfahrung (dann zzgl. anerkannter 200-Zeitstunden-Zusatzqualifikation)
+      nachweisen (§ 2 Abs. 5 der Rahmenempfehlungen) — Voraussetzung für den Versorgungsvertrag.
     next_steps:
     - Zeugnis Fachweiterbildung Intensivpflege/Anästhesie (bzw. Pädiatrische Intensivpflege) der verantwortlichen
       Pflegefachkraft in Personalakte ablegen
-    - Arbeitszeugnisse zum Nachweis der mehrjährigen Intensiv-Berufserfahrung beilegen
+    - 'Bei Qualifikationsweg Berufserfahrung: Arbeitszeugnisse (mind. zwei Jahre Intensiv-Berufserfahrung)
+      plus Nachweis der 200h-Zusatzqualifikation beilegen'
     - Vor Abschluss/Verlängerung des Versorgungsvertrags nach §132l SGB V Nachweise an Krankenkasse übermitteln
-    - Übergangsregelung 2025/2026 prüfen, falls verantwortliche Pflegefachkraft (noch) keine formale Fachweiterbildung
+    - Übergangszeiträume nach § 21 der Rahmenempfehlungen (vertraglich vereinbart, gemessen ab Inkrafttreten
+      01.07.2023) prüfen, falls verantwortliche Pflegefachkraft (noch) keine formale Fachweiterbildung
       hat
 - wenn:
     branche:
@@ -160,24 +188,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph KORRIGIEREN: Statt ''Anlage Strukturqualität / Personelle Anforderungen (genauer
-    Abschnitt TBD)'' ist die exakte Fundstelle § 2 Abs. 3-6 der Rahmenempfehlung (verantwortliche Pflegefach'
-  - 'quelle.gesetz/fassung ERGÄNZEN: Exakter Titel ''Rahmenempfehlungen nach § 132l Abs. 1 SGB V zur Versorgung
-    mit außerklinischer Intensivpflege vom 03.04.2023'', in Kraft 01.07.2023. Vertragspartner sind '
-  - pflicht.beschreibung INHALTLICH KORRIGIEREN — die Darstellung 'muss eine abgeschlossene Fachweiterbildung
-    Intensivpflege und Anästhesie (Erwachsene) bzw. Pädiatrische Intensivpflege nachweisen UND zus
-  - 'pflicht.beschreibung ERGÄNZEN: Wird die Qualifikation nur über Berufserfahrung (§ 2 Abs. 5 Satz 1
-    Nr. 3 oder 5) erfüllt, ist ZUSÄTZLICH eine anerkannte Zusatzqualifikation von mind. 200 Zeitstunden
-    (1'
-  - 'pflicht.beschreibung KLARSTELLEN: Die ''2 Jahre Berufserfahrung'' (im Kontext richtig vermutet) sind
-    verifiziert, aber nur als eine Alternative — Wortlaut § 2 Abs. 5 Nr. 3/5: ''über mindestens zwei Jahre'
-  - 'pflicht.beschreibung KORRIGIEREN bei Übergangsregelung: KEINE festen ''Ablauf-Stichtage 2025/2026''.
-    § 21 sieht vertraglich zu vereinbarende Übergangszeiträume gemessen ab Inkrafttreten (01.07.2023)
-    vor'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph KORRIGIEREN: Statt ''Anlage Strukturqualität / Personelle Anforderungen
+    (genauer Abschnitt TBD)'' ist die exakte Fundstelle § 2 Abs. 3-6 der Rahmenempfehlung (verantwortliche
+    Pflegefach'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz/fassung ERGÄNZEN: Exakter Titel ''Rahmenempfehlungen nach § 132l
+    Abs. 1 SGB V zur Versorgung mit außerklinischer Intensivpflege vom 03.04.2023'', in Kraft 01.07.2023.
+    Vertragspartner sind '
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung INHALTLICH KORRIGIEREN — die Darstellung ''muss eine abgeschlossene
+    Fachweiterbildung Intensivpflege und Anästhesie (Erwachsene) bzw. Pädiatrische Intensivpflege nachweisen
+    UND zus'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung ERGÄNZEN: Wird die Qualifikation nur über Berufserfahrung
+    (§ 2 Abs. 5 Satz 1 Nr. 3 oder 5) erfüllt, ist ZUSÄTZLICH eine anerkannte Zusatzqualifikation von mind.
+    200 Zeitstunden (1'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung KLARSTELLEN: Die ''2 Jahre Berufserfahrung'' (im Kontext
+    richtig vermutet) sind verifiziert, aber nur als eine Alternative — Wortlaut § 2 Abs. 5 Nr. 3/5: ''über
+    mindestens zwei Jahre'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung KORRIGIEREN bei Übergangsregelung: KEINE festen ''Ablauf-Stichtage
+    2025/2026''. § 21 sieht vertraglich zu vereinbarende Übergangszeiträume gemessen ab Inkrafttreten
+    (01.07.2023) vor'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

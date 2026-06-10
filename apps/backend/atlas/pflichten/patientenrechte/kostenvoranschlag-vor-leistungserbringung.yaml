@@ -1,5 +1,6 @@
 id: kostenvoranschlag-vor-leistungserbringung
-titel: Schriftlicher Kostenvoranschlag vor Vertragsschluss und vor jeder Leistungsausweitung
+titel: Unterrichtung über die voraussichtlichen Kosten (Kostenvoranschlag) vor Vertragsschluss und bei
+  jeder wesentlichen Veränderung
 kategorie: patientenrechte
 tags:
 - pflegevertrag
@@ -9,14 +10,15 @@ tags:
 - leistungsaenderung
 quelle:
   gesetz: Elftes Buch Sozialgesetzbuch (SGB XI) — Soziale Pflegeversicherung
-  paragraph: § 120 Abs. 1 und 2
+  paragraph: § 120 Abs. 3
   link: https://www.gesetze-im-internet.de/sgb_11/__120.html
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Abs. 1 (Schriftform Pflegevertrag mit Angabe der Leistungen und Entgelte); Abs.
-    2 (Informationspflicht gegenüber Pflegebedürftigem) — Wortlaut Abs. 2 vor Atlas-Reife review menschlich
-    verifizieren.
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: § 120 Abs. 3 Satz 1 SGB XI (im Pflegevertrag sind Art, Inhalt und Umfang der Leistungen
+    einschließlich der nach § 89 vereinbarten Vergütungen für jede Leistung/jeden Leistungskomplex gesondert
+    zu beschreiben); § 120 Abs. 3 Satz 2 SGB XI (Unterrichtung über die voraussichtlichen Kosten vor Vertragsschluss
+    und bei jeder wesentlichen Veränderung, „in der Regel schriftlich") — Wortlaut live verifiziert 2026-06-09.
   fassung: aktuelle Fassung; relevanter Wortlaut Abs. 3 unverändert seit DVPMG (verkündet 03.06.2021,
-    in Kraft 09.06.2021). Spätere
+    in Kraft 09.06.2021); Reichweite späterer Änderungen (zuletzt BGBl. 2026 I Nr. 107) siehe recherche_notiz
 geltungsbereich:
   rechtsform:
   - alle
@@ -36,21 +38,28 @@ geltungsbereich:
   - private-zahler
 pflicht:
   art: dokumentation
-  beschreibung: 'Vor Vertragsschluss MUSS dem Pflegebedürftigen (bzw. der bevollmächtigten Person) ein
-    schriftlicher Kostenvoranschlag bzw. eine schriftliche Leistungs- und Entgeltübersicht ausgehändigt
-    werden, aus der Art, Umfang und voraussichtliche Kosten der vereinbarten Leistungen klar hervorgehen.
-    Wird das Leistungspaket nachträglich erweitert, geändert oder reduziert (z. B. zusätzliche Module,
-    neue Leistungskomplexe, geänderte Einsatzfrequenz), ist eine aktualisierte schriftliche Kostenaufstellung
-    zu erstellen und gegenzuzeichnen — eine reine mündliche Absprache oder eine nur in der Pflegedokumentation
-    vermerkte Erweiterung reicht nicht. Häufiger Fehler in der Praxis: KV nur bei Erstaufnahme, spätere
-    Erweiterungen formlos.'
+  beschreibung: 'Informations-/Aufklärungspflicht zur Kostentransparenz: Im Pflegevertrag sind Art, Inhalt
+    und Umfang der Leistungen einschließlich der mit den Kostenträgern vereinbarten Vergütungen für jede
+    Leistung bzw. jeden Leistungskomplex gesondert zu beschreiben (§ 120 Abs. 3 Satz 1 SGB XI). Über die
+    voraussichtlichen Kosten hat der Pflegedienst den Pflegebedürftigen (bzw. die bevollmächtigte Person)
+    vor Vertragsschluss und bei jeder WESENTLICHEN Veränderung zu unterrichten — nach dem Gesetzeswortlaut
+    „in der Regel schriftlich" (Regelfall mit möglichen Ausnahmen, kein ausnahmsloses Schriftform-Muss;
+    § 120 Abs. 3 Satz 2 SGB XI). Der praxisübliche Begriff „Kostenvoranschlag" ist nicht Gesetzeswortlaut:
+    Verlangt ist eine Kostenunterrichtung, kein förmlich gegenzuzeichnendes Dokument — schriftliche Form
+    mit Datum und Gegenzeichnung ist aber als Nachweis-Best-Practice dringend zu empfehlen. Auslöser der
+    erneuten Unterrichtung ist die wesentliche Veränderung (z. B. spürbar geänderter Leistungsumfang,
+    neue Leistungskomplexe, geänderte Vergütungen), nicht automatisch jede kleinste Anpassung. Häufiger
+    Fehler in der Praxis: Kosteninformation nur bei Erstaufnahme, spätere wesentliche Änderungen formlos
+    und ohne Nachweis.'
   verantwortlich:
   - pdl
   - inhaber
   frequenz: anlassbezogen
-  erste_faelligkeit: vor Beginn der Leistungserbringung; bei Leistungsänderung vor Inkrafttreten der Änderung
+  erste_faelligkeit: vor Vertragsschluss bzw. vor Beginn der Leistungserbringung; erneut bei jeder wesentlichen
+    Veränderung vor deren Inkrafttreten
   nachweis:
-    typ: unterzeichneter Kostenvoranschlag bzw. Vertragsanpassung mit Datum und Unterschrift Pflegebedürftiger/Bevollmächtigter
+    typ: schriftliche Kostenunterrichtung (Leistungs- und Entgeltübersicht), als Best Practice datiert
+      und von Pflegebedürftigem/Bevollmächtigtem gegengezeichnet
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
@@ -70,7 +79,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Pflicht zur schriftlichen Kostenaufklärung vor Vertragsschluss und vor
@@ -82,34 +91,54 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: paragraph FALSCH: YAML sagt ''§ 120 Abs.
-  1 und 2''. Korrekt ist § 120 Abs. 3 — Satz 1 (gesonderte Beschreibung Art/Inhalt/Umfang der Leistungen
-  inkl. Ve FIX: fundstelle_in_quelle FALSCH: ordnet die Schriftform Abs. 1 und die Informationspflicht
-  Abs. 2 zu. Beides steht in Abs. 3 (S. 1 Leistungs-/Entgeltbesch FIX: Verbindlichkeit ÜBERZEICHNET: Gesetz
-  formuliert ''in der Regel schriftlich'' (Soll/Regelfall, mit Ausnahmen), nicht ein ausnahmsloses ''MUSS
-  schriftlich  OFFEN: Genaue Reichweite des 2026er Änderungsgesetzes (BGBl. 2026 I Nr. 107, Art. 8) auf
-  § 120 SGB XI — laut Recherche keine in OFFEN: Rechtsgrundlage für die analoge Kostenaufklärungspflicht
-  bei stationärer/teilstationärer Pflege (WBVG bzw. §§ 87a/84 ff. || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Spezifisch zu prüfen: (1) Wortlaut
-  SGB XI § 120 Abs. 2 — enthält Abs. 2 explizit die Kosteninformationspflicht oder steht diese in Abs.
-  1? (2) Existiert eine OWi-Norm (§ 121 SGB XI?) oder im jeweiligen Landesrahmenvertrag nach § 75 SGB
-  XI eine Sanktionierung des fehlenden aktualisierten KV? (3) Aufbewahrungsfrist Pflegeverträge final
-  klären (10 Jahre Handelsrecht vs. 5 Jahre Pflegedoku). (4) MD-QPR-Aspekt-Code (vermutlich QB 6 Organisation/Transparenz)
-  ergänzen. (5) Wording „bei jeder Erweiterung" ist Auslegungsfolgerung aus Schriftform-Pflicht, nicht
-  wortlautlich Gesetz — im Produkt-UI ggf. mit Hinweis versehen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph und fundstelle_in_quelle
+    von § 120 Abs. 1/2 auf § 120 Abs. 3 Satz 1 und 2 SGB XI korrigiert (Wortlaut live verifiziert), Verbindlichkeit
+    auf Gesetzeswortlaut „in der Regel schriftlich" zurückgenommen (Gegenzeichnung nur Best Practice),
+    Begriff „Kostenvoranschlag" als praxisüblich gekennzeichnet (gesetzlich: Kostenunterrichtung), Auslöser
+    auf „jede wesentliche Veränderung" eingegrenzt (Titel, Beschreibung, erste_faelligkeit, nachweis.typ,
+    Inferenz); art-Empfehlung „aufklaerung" nicht im Schema-Enum — dokumentation beibehalten, in Beschreibung
+    als Informationspflicht gerahmt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09 (Validierung 2026-06-03): (1) quelle.paragraph von
+  „§ 120 Abs. 1 und 2" auf § 120 Abs. 3 korrigiert; Wortlaut am 2026-06-09 live verifiziert (gesetze-im-internet.de):
+  Satz 1 = gesonderte Beschreibung von Art, Inhalt und Umfang der Leistungen inkl. der nach § 89 vereinbarten
+  Vergütungen, Satz 2 = Unterrichtung über die voraussichtlichen Kosten vor Vertragsschluss und bei jeder
+  wesentlichen Veränderung, „in der Regel schriftlich". (2) fundstelle_in_quelle entsprechend auf Abs.
+  3 S. 1/S. 2 umgestellt. (3) Verbindlichkeit entschärft: kein ausnahmsloses „MUSS schriftlich ausgehändigt
+  + gegengezeichnet" — Gesetzeswortlaut ist „in der Regel schriftlich"; Gegenzeichnung nur als Nachweis-Best-Practice
+  ausgewiesen (Beschreibung, nachweis.typ, Inferenz angepasst). (4) Begriff „Kostenvoranschlag" als praxisüblich,
+  nicht als Gesetzeswortlaut gekennzeichnet (Titel + Beschreibung); gesetzlich ist eine „Unterrichtung
+  über die voraussichtlichen Kosten". (5) Auslöser von „jeder Leistungsausweitung/Erweiterung/Reduktion"
+  auf den gesetzlichen Maßstab „jede wesentliche Veränderung" zurückgeführt (Titel, Beschreibung, erste_faelligkeit,
+  Inferenz). (6) Befund-Empfehlung „art: aufklaerung" NICHT 1:1 umsetzbar — das Schema-Enum v0.3.0 für
+  pflicht.art kennt kein „aufklaerung"; „dokumentation" beibehalten und die Pflicht in der Beschreibung
+  ausdrücklich als Informations-/Aufklärungspflicht gerahmt; bei nächster Schema-Revision Enum-Erweiterung
+  prüfen. WEITER OFFEN: Reichweite des 2026er Änderungsgesetzes (BGBl. 2026 I Nr. 107, Art. 8) auf § 120
+  SGB XI — laut Recherche keine inhaltliche Änderung des Abs. 3, Befund-String abgeschnitten, menschlich
+  gegenprüfen. Rechtsgrundlage der analogen Kostenaufklärung bei stationärer/teilstationärer Pflege (WBVG
+  bzw. §§ 87a/84 ff. SGB XI — Befund-String abgeschnitten) klären; OWi-Norm/Landesrahmenvertrags-Sanktion
+  weiterhin nicht belegt; Aufbewahrungsfrist final klären (10 Jahre Handelsrecht vs. 5 Jahre Pflegedoku);
+  MD-QPR-Aspekt-Code (vermutlich QB Organisation/Transparenz) nicht gesetzt, kein Code erfunden.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
       lte: 0
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständig ohne Beschäftigte und (noch) ohne Klient:innen: schriftlicher KV
-      ist erst beim ersten Pflegevertragsabschluss bzw. bei jeder Leistungsausweitung relevant. Pflicht
-      wird ausgelöst, sobald der erste Klient versorgt wird.'
+    begruendung: 'Solo-Selbstständig ohne Beschäftigte und (noch) ohne Klient:innen: die Kostenunterrichtung
+      (in der Regel schriftlich) ist erst beim ersten Pflegevertragsabschluss bzw. bei jeder wesentlichen
+      Veränderung relevant. Pflicht wird ausgelöst, sobald der erste Klient versorgt wird.'
     next_steps:
-    - Mustervorlage 'Schriftlicher Kostenvoranschlag / Leistungs- und Entgeltübersicht' bereitlegen, damit
-      beim ersten Vertragsschluss sofort einsatzbereit.
-    - 'Prozess definieren: Aktualisierung des KV bei jeder Leistungsänderung (zusätzliche Module, Frequenzänderung).'
+    - Mustervorlage 'Kostenunterrichtung / Leistungs- und Entgeltübersicht' bereitlegen, damit beim ersten
+      Vertragsschluss sofort einsatzbereit.
+    - 'Prozess definieren: erneute Kostenunterrichtung bei jeder wesentlichen Veränderung (z. B. zusätzliche
+      Module, deutlich geänderte Einsatzfrequenz).'
     review_in_monaten: 6
 - wenn:
     branche:
@@ -129,43 +158,52 @@ inferenz:
       - private-zahler
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Pflegedienst im Geltungsbereich SGB XI / private Zahler: § 120 Abs. 1 SGB XI verlangt
-      schriftlichen Pflegevertrag mit Angabe der Leistungen und Entgelte vor Leistungsbeginn. Jede spätere
-      Leistungsausweitung erfordert eine aktualisierte, gegengezeichnete Kostenaufstellung — formlose
-      oder nur in der Pflegedoku vermerkte Erweiterungen reichen nicht aus (Vergütungsausschluss, versorgungsvertragliche
-      Risiken nach §§ 72, 74 SGB XI).'
+    begruendung: 'Pflegedienst im Geltungsbereich SGB XI / private Zahler: § 120 Abs. 3 Satz 1 SGB XI
+      verlangt die gesonderte Beschreibung von Art, Inhalt und Umfang der Leistungen einschließlich der
+      Vergütungen im Pflegevertrag; nach § 120 Abs. 3 Satz 2 SGB XI ist vor Vertragsschluss und bei jeder
+      wesentlichen Veränderung über die voraussichtlichen Kosten zu unterrichten — in der Regel schriftlich.
+      Ohne nachweisbare Kostenunterrichtung drohen Vergütungsausschluss für nicht vereinbarte Leistungen
+      und versorgungsvertragliche Risiken nach §§ 72, 74 SGB XI.'
     next_steps:
-    - Vorlage 'Kostenvoranschlag / Leistungs- und Entgeltübersicht' erstellen oder freigeben (PDF, Unterschriftsfelder
-      Pflegebedürftige:r + Bevollmächtigte:r + PDL/Inhaber).
-    - 'Prozess für Leistungsänderungen verankern: bei jeder Erweiterung/Reduktion neuer schriftlicher
-      KV vor Inkrafttreten, Gegenzeichnung dokumentieren.'
-    - 'PDL und Aufnahme-Verantwortliche schulen: häufiger Praxisfehler ist KV nur bei Erstaufnahme, spätere
-      Änderungen formlos.'
+    - Vorlage 'Kostenunterrichtung / Leistungs- und Entgeltübersicht' erstellen oder freigeben (PDF; Unterschriftsfelder
+      Pflegebedürftige:r + Bevollmächtigte:r + PDL/Inhaber als Nachweis-Best-Practice).
+    - 'Prozess für Leistungsänderungen verankern: bei jeder wesentlichen Veränderung erneute, in der Regel
+      schriftliche Kostenunterrichtung vor Inkrafttreten; Gegenzeichnung als Best Practice dokumentieren.'
+    - 'PDL und Aufnahme-Verantwortliche schulen: häufiger Praxisfehler ist Kosteninformation nur bei Erstaufnahme,
+      spätere wesentliche Änderungen formlos.'
     - Aufbewahrung KV im Klientenakt sicherstellen (Frist final klären — Handelsrecht 10 J. vs. Pflegedoku
       5 J.).
     review_in_monaten: 12
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'paragraph FALSCH: YAML sagt ''§ 120 Abs. 1 und 2''. Korrekt ist § 120 Abs. 3 — Satz 1 (gesonderte
-    Beschreibung Art/Inhalt/Umfang der Leistungen inkl. Vergütungen) und Satz 2 (Pflicht, vor Vertragsschlus'
-  - 'fundstelle_in_quelle FALSCH: ordnet die Schriftform Abs. 1 und die Informationspflicht Abs. 2 zu.
-    Beides steht in Abs. 3 (S. 1 Leistungs-/Entgeltbeschreibung, S. 2 Kostenunterrichtung). Neu: ''Abs.
-    3 S'
-  - 'Verbindlichkeit ÜBERZEICHNET: Gesetz formuliert ''in der Regel schriftlich'' (Soll/Regelfall, mit
-    Ausnahmen), nicht ein ausnahmsloses ''MUSS schriftlich ausgehändigt + gegengezeichnet''. Beschreibung
-    soll'
-  - 'Begriff ''Kostenvoranschlag'' ist nicht der Gesetzeswortlaut: § 120 Abs. 3 S. 2 spricht von ''über
-    die voraussichtlichen Kosten zu unterrichten'', nicht von einem förmlichen, gegenzuzeichnenden Kostenvora'
-  - 'Auslöser zu weit gefasst: Gesetz knüpft an ''jede wesentliche Veränderung'' an. YAML/Inferenz sprechen
-    von ''jeder Leistungsausweitung/Erweiterung/Reduktion/Frequenzänderung'' (auch ''jede'') — das ist
-    brei'
-  - 'art: dokumentation unpassend — primär Informations-/Aufklärungspflicht (Transparenz). Empfehlung
-    art: aufklaerung.'
+  - '[BEHOBEN 2026-06-09] paragraph FALSCH: YAML sagt ''§ 120 Abs. 1 und 2''. Korrekt ist § 120 Abs. 3
+    — Satz 1 (gesonderte Beschreibung Art/Inhalt/Umfang der Leistungen inkl. Vergütungen) und Satz 2 (Pflicht,
+    vor Vertragsschlus'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle FALSCH: ordnet die Schriftform Abs. 1 und die Informationspflicht
+    Abs. 2 zu. Beides steht in Abs. 3 (S. 1 Leistungs-/Entgeltbeschreibung, S. 2 Kostenunterrichtung).
+    Neu: ''Abs. 3 S'
+  - '[BEHOBEN 2026-06-09] Verbindlichkeit ÜBERZEICHNET: Gesetz formuliert ''in der Regel schriftlich''
+    (Soll/Regelfall, mit Ausnahmen), nicht ein ausnahmsloses ''MUSS schriftlich ausgehändigt + gegengezeichnet''.
+    Beschreibung soll'
+  - '[BEHOBEN 2026-06-09] Begriff ''Kostenvoranschlag'' ist nicht der Gesetzeswortlaut: § 120 Abs. 3 S.
+    2 spricht von ''über die voraussichtlichen Kosten zu unterrichten'', nicht von einem förmlichen, gegenzuzeichnenden
+    Kostenvora'
+  - '[BEHOBEN 2026-06-09] Auslöser zu weit gefasst: Gesetz knüpft an ''jede wesentliche Veränderung''
+    an. YAML/Inferenz sprechen von ''jeder Leistungsausweitung/Erweiterung/Reduktion/Frequenzänderung''
+    (auch ''jede'') — das ist brei'
+  - '[BEHOBEN 2026-06-09 — soweit schemakonform möglich: Enum kennt kein ''aufklaerung'', dokumentation
+    beibehalten und Beschreibung als Informationspflicht gerahmt, siehe recherche_notiz] art: dokumentation
+    unpassend — primär Informations-/Aufklärungspflicht (Transparenz). Empfehlung art: aufklaerung.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

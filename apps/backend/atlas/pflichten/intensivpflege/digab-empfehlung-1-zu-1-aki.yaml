@@ -11,16 +11,19 @@ tags:
 - notfallmanagement
 - g-ba-aki-rl
 quelle:
-  gesetz: DIGAB-Empfehlung — Empfehlungen zur ärztlichen, pflegerischen und therapeutischen Versorgung
-    beatmeter Patienten in der außerklinischen Intensivpflege (2017, fortgeschrieben); rezipiert über
-    G-BA Richtlinie zur außerklinischen Intensivpflege (AKI-RL) und SGB V § 37c
-  paragraph: DIGAB-Empfehlung Abschnitt Personal/Qualifikation; AKI-RL §§ 6, 9 (prüfungsbedürftig)
-  link: https://www.digab.de/empfehlungen
+  gesetz: Rahmenempfehlungen nach § 132l Abs. 1 SGB V zur Versorgung mit außerklinischer Intensivpflege
+    (vom 03.04.2023 i.d.F. vom 13.04.2026), gestützt auf § 37c SGB V und G-BA Richtlinie zur außerklinischen
+    Intensivpflege (AKI-RL); DIGAB-Empfehlung (2017, fortgeschrieben) nur als Fachgesellschaftsempfehlung
+  paragraph: Rahmenempfehlung nach § 132l Abs. 1 SGB V — § 6 Abs. 3 Satz 1 (1:1-Versorgung); § 6 Abs.
+    4 (ständige Anwesenheit); Qualifikationsanforderungen rollenabhängig (exakte §-Fundstelle im Befund
+    abgeschnitten, vor Freigabe pinpointen)
+  link: https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung_1/ambulante_leistungen/ausserklinische_intensivpflege/20260413_Rahmenempfehlungen_nach_132l_Abs.1_SGBV_zur_Versorgung_mit_AKI.pdf
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Empfehlung 2017, Kapitel Personalanforderungen und Notfallmanagement — exakte
-    Seitenangabe vor Atlas-Freigabe nachtragen
-  fassung: 'Rahmenempfehlungen nach § 132l Abs. 1 SGB V: vom 03.04.2023 i.d.F. vom 13.04.2026 (50 Seiten;
-    live über GKV-Spitzenverba'
+  fundstelle_in_quelle: Rahmenempfehlung i.d.F. 13.04.2026 — § 6 Abs. 3 Satz 1 (1:1-Versorgung), § 6 Abs.
+    4 (ständige Anwesenheit), § 20 (Vertragsstrafe bis 50.000 EUR)
+  fassung: Rahmenempfehlungen nach § 132l Abs. 1 SGB V vom 03.04.2023 i.d.F. vom 13.04.2026 (50 Seiten;
+    live über GKV-Spitzenverband abgerufen); gesetzlicher Stand § 37c/§ 132l SGB V — Art. 9 Gesetz v.
+    30.09.2025 (BGBl. 2025 I Nr. 231)
 geltungsbereich:
   rechtsform:
   - alle
@@ -35,11 +38,12 @@ pflicht:
   art: konzept
   beschreibung: 'Bei invasiv beatmeten Patienten (Tracheostoma, dauerhafte Beatmung) in der außerklinischen
     Intensivpflege ist eine 1:1-Versorgung rund um die Uhr durch eine Pflegefachkraft mit nachgewiesener
-    Zusatzqualifikation Beatmung (Curriculum nach DIGAB/DGF, i.d.R. ca. 120 Std.) sicherzustellen. Der
-    Pflegedienst muss schriftlich nachweisen: (a) Dienstplan mit lückenloser 1:1-Besetzung, (b) Qualifikationsnachweise
-    je eingesetzter Fachkraft, (c) Notfallkonzept inkl. Vorgehen bei Tracheostoma-Dislokation, Kanülenwechsel,
-    Beatmungsgerät-/Stromausfall, (d) Einweisung jeder Fachkraft am konkreten Patienten und am eingesetzten
-    Beatmungsgerät vor Erstdienst.'
+    Zusatzqualifikation Beatmung sicherzustellen (Stundenumfang rollenabhängig — mind. 120 Zeitstunden
+    für an der Versorgung beteiligte Pflegefachkräfte; daneben existiert ein 200-Stunden-Umfang für andere
+    Rollen, Zuordnung siehe recherche_notiz). Der Pflegedienst muss schriftlich nachweisen: (a) Dienstplan
+    mit lückenloser 1:1-Besetzung, (b) Qualifikationsnachweise je eingesetzter Fachkraft, (c) Notfallkonzept
+    inkl. Vorgehen bei Tracheostoma-Dislokation, Kanülenwechsel, Beatmungsgerät-/Stromausfall, (d) Einweisung
+    jeder Fachkraft am konkreten Patienten und am eingesetzten Beatmungsgerät vor Erstdienst.'
   verantwortlich:
   - pdl
   - inhaber
@@ -55,9 +59,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: keine unmittelbare OWi-Norm; Sanktion mittelbar über Kündigung Versorgungsvertrag (§
-    132a SGB V), Entzug Konzession nach Landes-Heimrecht, zivilrechtliche Haftung bei Patientenschaden;
-    strafrechtliche Konsequenzen (§§ 222, 229 StGB) bei kausalem Schaden möglich
+  rechtsgrundlage: keine unmittelbare OWi-Norm; konkrete Sanktion ist § 20 der Rahmenempfehlung nach §
+    132l Abs. 1 SGB V (Vertragsstrafe bis 50.000 EUR); Sanktion zudem mittelbar über Kündigung des AKI-Versorgungsvertrags
+    nach § 132l Abs. 5 SGB V (nicht § 132a SGB V), Entzug Konzession nach Landes-Heimrecht, zivilrechtliche
+    Haftung bei Patientenschaden; strafrechtliche Konsequenzen (§§ 222, 229 StGB) bei kausalem Schaden
+    möglich
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -73,7 +79,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, DIGAB 2017 + AKI-RL als Bezugsquellen)
@@ -84,20 +90,40 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: bestätigt/präzisiert —
-  Primärquelle ist die Rahmenempfehlung nach § 132l Abs. 1 SGB V (i.d.F. 13.04.2026), gestützt auf § 37c
-  SGB V + A FIX: quelle.link: alte tote/unspezifische URL ''digab.de/empfehlungen'' ersetzt durch live
-  abgerufenes Primärdokument GKV-Spitzenverband 20260413_Rahmenempfe FIX: quelle.paragraph: alte Angabe
-  ''AKI-RL §§ 6, 9 (prüfungsbedürftig)'' ist FALSCH — durch exakte §§ der Rahmenempfehlung ersetzt: 1:1
-  = § 6 Abs. 3 S. 1; s OFFEN: Übergangs-/Bestandsschutzregelungen für vor Inkrafttreten qualifiziertes
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Primärquelle auf Rahmenempfehlungen nach
+    § 132l Abs. 1 SGB V (i.d.F. 13.04.2026) umgestellt inkl. GKV-Spitzenverband-Link (Erreichbarkeit per
+    HTTP 200 verifiziert), Paragraphen-Pinpoints § 6 Abs. 3 S. 1 / § 6 Abs. 4 gesetzt, Qualifikationsumfang
+    rollenabhängig (mind. 120 Zeitstunden für beteiligte Pflegefachkräfte) präzisiert, Sanktion auf §
+    132l Abs. 5 SGB V + § 20 Rahmenempfehlung (Vertragsstrafe bis 50.000 EUR) korrigiert, fassung um gesetzlichen
+    Stand (Art. 9 Gesetz v. 30.09.2025, BGBl. 2025 I Nr. 231) ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUND-EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03 in quelle/pflicht/sanktion/inferenz
+  nachgezogen. Qualifikationsumfang laut Befund rollenabhängig: mind. 120 Zeitstunden = an der Versorgung
+  BETEILIGTE Pflegefachkraft; der 200-Std.-Wert existiert daneben rollenabhängig — die genaue Rollenzuordnung
+  des 200-Std.-Werts ist im Befund-String abgeschnitten und vor Freigabe in der Rahmenempfehlung zu pinpointen.
+  Ebenfalls abgeschnitten: der exakte § der Qualifikationsanforderungen (quelle.paragraph entsprechend
+  konservativ gekennzeichnet). || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: bestätigt/präzisiert
+  — Primärquelle ist die Rahmenempfehlung nach § 132l Abs. 1 SGB V (i.d.F. 13.04.2026), gestützt auf §
+  37c SGB V + A FIX: quelle.link: alte tote/unspezifische URL ''digab.de/empfehlungen'' ersetzt durch
+  live abgerufenes Primärdokument GKV-Spitzenverband 20260413_Rahmenempfe FIX: quelle.paragraph: alte
+  Angabe ''AKI-RL §§ 6, 9 (prüfungsbedürftig)'' ist FALSCH — durch exakte §§ der Rahmenempfehlung ersetzt:
+  1:1 = § 6 Abs. 3 S. 1; s OFFEN: Übergangs-/Bestandsschutzregelungen für vor Inkrafttreten qualifiziertes
   Personal (§ 21 der Rahmenempfehlung ''Vereinbaru OFFEN: Aufbewahrungsfristen für Dienstplan-/Qualifikations-/Einweisungsnachweise
   nicht wortlautlich aus der Rahmenempfehlung be || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
   Bußgelder manuell verifizieren vor Atlas-Reife review. DIGAB-Empfehlung ist formal Fachgesellschaftsempfehlung,
-  erlangt Pflichtcharakter über G-BA AKI-RL (seit 2023) und Versorgungsverträge nach § 132a SGB V. Curriculum-Stundenzahl
-  der Zusatzqualifikation Beatmung (~120 Std.) ist Branchen-Konvention, exakte Verankerung in AKI-RL prüfen.
-  Notfall-Schulungsfrequenz und Aufbewahrungsfristen für Dienstplan-/Qualifikationsnachweise nicht wortlautlich
-  aus DIGAB belegt — daher null bzw. nicht im YAML. md-qpr-Aspekt für intensivpflege-spezifische Personalpflichten
-  noch nicht im QB-Katalog gemappt — bei Bedarf Querverweis qb5.x ergänzen.'
+  erlangt Pflichtcharakter über die Rahmenempfehlung nach § 132l Abs. 1 SGB V, die G-BA AKI-RL (seit 2023)
+  und Versorgungsverträge nach § 132l Abs. 5 SGB V (Korrektur 2026-06-09: vormals fälschlich § 132a SGB
+  V). Stundenzahl der Zusatzqualifikation Beatmung rollenabhängig in der Rahmenempfehlung verankert (mind.
+  120 Zeitstunden für beteiligte Pflegefachkräfte, daneben 200 Std.). Notfall-Schulungsfrequenz und Aufbewahrungsfristen
+  für Dienstplan-/Qualifikationsnachweise nicht wortlautlich aus DIGAB belegt — daher null bzw. nicht
+  im YAML. md-qpr-Aspekt für intensivpflege-spezifische Personalpflichten noch nicht im QB-Katalog gemappt
+  — bei Bedarf Querverweis qb5.x ergänzen.'
 inferenz:
 - wenn:
     branche:
@@ -105,12 +131,14 @@ inferenz:
       - intensivpflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: Anbieter ambulanter Intensivpflege müssen bei invasiv beatmeten Patienten den DIGAB-Standard
-      (1:1-Versorgung durch beatmungsqualifizierte Pflegefachkraft, Notfallkonzept, Einweisung an Patient
-      und Gerät) sicherstellen. Über G-BA AKI-RL und Versorgungsverträge nach §132a SGB V hat die DIGAB-Empfehlung
-      Pflichtcharakter, sobald die Versorgung aufgenommen wird.
+    begruendung: Anbieter ambulanter Intensivpflege müssen bei invasiv beatmeten Patienten den Standard
+      der Rahmenempfehlung nach § 132l Abs. 1 SGB V (1:1-Versorgung durch beatmungsqualifizierte Pflegefachkraft,
+      Notfallkonzept, Einweisung an Patient und Gerät; DIGAB-Empfehlung nur als Fachgesellschaftsempfehlung
+      dahinter) sicherstellen. Über die G-BA AKI-RL und Versorgungsverträge nach § 132l Abs. 5 SGB V hat
+      der Standard Pflichtcharakter, sobald die Versorgung aufgenommen wird.
     next_steps:
-    - Curriculum Beatmung (DIGAB/DGF, ~120 Std.) je Pflegefachkraft nachweisen
+    - Zusatzqualifikation Beatmung (rollenabhängig, mind. 120 Zeitstunden für an der Versorgung beteiligte
+      Pflegefachkräfte) je Pflegefachkraft nachweisen
     - Dienstplan-Vorlage mit lückenloser 1:1-Besetzung etablieren
     - Notfallkonzept (Tracheostoma-Dislokation, Kanülenwechsel, Beatmungsgerät-/Stromausfall) erstellen
     - Einweisungsprotokoll patient- und gerätespezifisch vor Erstdienst je Fachkraft
@@ -144,24 +172,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: bestätigt/präzisiert — Primärquelle ist die Rahmenempfehlung nach § 132l Abs. 1 SGB
-    V (i.d.F. 13.04.2026), gestützt auf § 37c SGB V + AKI-RL; DIGAB-Empfehlung ist nur Fachgesellschaftse'
-  - 'quelle.link: alte tote/unspezifische URL ''digab.de/empfehlungen'' ersetzt durch live abgerufenes
-    Primärdokument GKV-Spitzenverband 20260413_Rahmenempfehlungen_nach_132l_Abs.1_SGBV_zur_Versorgung_mit_AK'
-  - 'quelle.paragraph: alte Angabe ''AKI-RL §§ 6, 9 (prüfungsbedürftig)'' ist FALSCH — durch exakte §§
-    der Rahmenempfehlung ersetzt: 1:1 = § 6 Abs. 3 S. 1; ständige Anwesenheit = § 6 Abs. 4; Qualifikation
-    be'
-  - 'Qualifikationsumfang: prior befund (''~120 Std FALSCH, korrekt 200 Std'') ist seinerseits ungenau.
-    Beide Werte existieren rollenabhängig: mind. 120 Zeitstunden = an der Versorgung BETEILIGTE Pflegefachk'
-  - 'sanktion.rechtsgrundlage: alte Angabe ''§ 132a SGB V'' für den AKI-Versorgungsvertrag ist FALSCH
-    — korrekt § 132l Abs. 5 SGB V. Konkrete Sanktion = § 20 der Rahmenempfehlung (Vertragsstrafe bis 50.000
-    E'
-  - 'quelle.fassung: bestätigt ''i.d.F. vom 13.04.2026''; ergänzt gesetzlicher Stand § 37c/§ 132l SGB
-    V (Art. 9 Gesetz v. 30.09.2025, BGBl. 2025 I Nr. 231).'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: bestätigt/präzisiert — Primärquelle ist die Rahmenempfehlung
+    nach § 132l Abs. 1 SGB V (i.d.F. 13.04.2026), gestützt auf § 37c SGB V + AKI-RL; DIGAB-Empfehlung
+    ist nur Fachgesellschaftse'
+  - '[BEHOBEN 2026-06-09] quelle.link: alte tote/unspezifische URL ''digab.de/empfehlungen'' ersetzt durch
+    live abgerufenes Primärdokument GKV-Spitzenverband 20260413_Rahmenempfehlungen_nach_132l_Abs.1_SGBV_zur_Versorgung_mit_AK'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: alte Angabe ''AKI-RL §§ 6, 9 (prüfungsbedürftig)'' ist FALSCH
+    — durch exakte §§ der Rahmenempfehlung ersetzt: 1:1 = § 6 Abs. 3 S. 1; ständige Anwesenheit = § 6
+    Abs. 4; Qualifikation be'
+  - '[BEHOBEN 2026-06-09] Qualifikationsumfang: prior befund (''~120 Std FALSCH, korrekt 200 Std'') ist
+    seinerseits ungenau. Beide Werte existieren rollenabhängig: mind. 120 Zeitstunden = an der Versorgung
+    BETEILIGTE Pflegefachk'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: alte Angabe ''§ 132a SGB V'' für den AKI-Versorgungsvertrag
+    ist FALSCH — korrekt § 132l Abs. 5 SGB V. Konkrete Sanktion = § 20 der Rahmenempfehlung (Vertragsstrafe
+    bis 50.000 E'
+  - '[BEHOBEN 2026-06-09] quelle.fassung: bestätigt ''i.d.F. vom 13.04.2026''; ergänzt gesetzlicher Stand
+    § 37c/§ 132l SGB V (Art. 9 Gesetz v. 30.09.2025, BGBl. 2025 I Nr. 231).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

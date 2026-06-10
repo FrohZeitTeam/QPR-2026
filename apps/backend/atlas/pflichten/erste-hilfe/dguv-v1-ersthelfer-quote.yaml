@@ -13,8 +13,9 @@ quelle:
   paragraph: § 26
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 26 Abs. 1 (Quote) und Abs. 2 (Ausbildung/Fortbildung); konkretisiert durch DGUV
-    Regel 100-001
+  fundstelle_in_quelle: § 26 Abs. 1 Satz 1 (Quote), § 26 Abs. 2 (Ausbildung durch ermächtigte Stelle),
+    § 26 Abs. 3 (Fortbildung alle zwei Jahre); Lehrgangsumfang 9 UE aus Anlage 2 DGUV V1 / DGUV Grundsatz
+    304-001
   fassung: DGUV Vorschrift 1, Fassung gültig (Stand 2026; aktuelle konsolidierte Fassung der Unfallverhütungsvorschrift)
 geltungsbereich:
   rechtsform:
@@ -48,17 +49,17 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209 (Bußgeldrahmen — exakter Maximalbetrag
-    im SGB VII zu verifizieren)
+  rechtsgrundlage: § 32 DGUV Vorschrift 1 (Ordnungswidrigkeiten) i.V.m. § 209 Abs. 1 Nr. 1 SGB VII; Bußgeldrahmen
+    bis 10.000 EUR aus § 209 Abs. 3 SGB VII
   weitere_folgen:
   - haftpflicht
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Memory-only)
@@ -68,6 +69,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion.rechtsgrundlage von DGUV V1
+    § 30 auf § 32 (Ordnungswidrigkeiten) korrigiert, geldbusse_bis_eur 10000 ergänzt (§ 209 Abs. 3 SGB
+    VII), fundstelle_in_quelle nach Absätzen präzisiert (Quote Abs. 1 Satz 1, Ausbildung Abs. 2, Fortbildung
+    Abs. 3; 9 UE aus Anlage 2 / DGUV Grundsatz 304-001)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: KORRIGIERT
   — war ''DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209''. Falsche OWi-Norm: § 30 DGUV V1 ist eine eigenständige
@@ -83,7 +95,17 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   6), hier bewusst NICHT mit aufgenommen; (4) Anrechenbarkeit Rettungsassistent/ Notfallsanitäter/Arzt
   auf die Quote — typischerweise anerkannt, Quelle in DGUV Information 204-022 zu prüfen; (5) `aufbewahrung_jahre`
   leer gelassen, da DGUV V1 keine explizite Jahres-Aufbewahrung der Bescheinigung normiert (in Praxis:
-  solange Beschäftigungsverhältnis + 5 Jahre nach Austritt, aber nicht aus § 26 belegt).'
+  solange Beschäftigungsverhältnis + 5 Jahre nach Austritt, aber nicht aus § 26 belegt). || BEFUND-EINARBEITUNG
+  2026-06-09: sanktion.rechtsgrundlage korrigiert — § 30 DGUV V1 ist eine eigenständige materielle Vorschrift,
+  nicht die Bußgeldnorm; korrekte OWi-Norm ist § 32 DGUV V1 i.V.m. § 209 Abs. 1 Nr. 1 SGB VII, Bußgeldrahmen
+  10.000 EUR aus § 209 Abs. 3 SGB VII (geldbusse_bis_eur entsprechend ergänzt; offene Punkte zu OWi-Norm
+  und Maximalbetrag damit geklärt). fundstelle_in_quelle präzisiert: Fortbildung „alle zwei Jahre" steht
+  in § 26 Abs. 3 (nicht Abs. 2), Quote in Abs. 1 Satz 1, Ausbildung an ermächtigter Stelle in Abs. 2;
+  der Lehrgangsumfang 9 UE stammt aus Anlage 2 DGUV V1 / DGUV Grundsatz 304-001 (statt pauschal „DGUV
+  Regel 100-001"). Zum Befund ''status.atlas_reife auf verifiziert gehoben'': Feld steht auf ''review''
+  und bleibt unangetastet — das Schema-Enum kennt kein ''verifiziert'', Hochstufung erfolgt nur via scripts/freigeben.py.
+  Befund 1 ist im Audit-Trail am Ende abgeschnitten; umgesetzt wurde der klar erkennbare Kern (§ 32 als
+  OWi-Norm).'
 inferenz:
 - wenn:
     branche:
@@ -108,22 +130,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage: KORRIGIERT — war ''DGUV Vorschrift 1 § 30 i.V.m. SGB VII § 209''. Falsche
-    OWi-Norm: § 30 DGUV V1 ist eine eigenständige materielle Vorschrift, NICHT die Bußgeldnorm. Korrekte
-    O'
-  - 'sanktion.geldbusse_bis_eur: KORRIGIERT — war null; ergänzt 10000 (§ 209 Abs. 3 SGB VII: Geldbuße
-    bis zehntausend Euro für Fälle nach § 209 Abs. 1 Nr. 1).'
-  - 'quelle.fundstelle_in_quelle: PRÄZISIERT — Fortbildung ''alle zwei Jahre'' steht in § 26 Abs. 3, NICHT
-    in Abs. 2 (Abs. 2 = Ausbildung). Quote = Abs. 1 Satz 1, Ausbildung an ermächtigter Stelle = Abs. 2
-    S'
-  - 'quelle.fundstelle_in_quelle: PRÄZISIERT — Lehrgangsumfang ''9 UE'' steht NICHT in § 26, sondern in
-    Anlage 2 der DGUV V1 / DGUV Grundsatz 304-001; entsprechend ausgewiesen statt nur ''DGUV Regel 100-001''.'
-  - 'quelle.abgerufen: aktualisiert von 2026-05-31 auf 2026-06-03.'
-  - 'status.atlas_reife: von ''entwurf'' auf ''verifiziert'' gehoben.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: KORRIGIERT — war ''DGUV Vorschrift 1 § 30 i.V.m. SGB
+    VII § 209''. Falsche OWi-Norm: § 30 DGUV V1 ist eine eigenständige materielle Vorschrift, NICHT die
+    Bußgeldnorm. Korrekte O'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: KORRIGIERT — war null; ergänzt 10000 (§ 209 Abs.
+    3 SGB VII: Geldbuße bis zehntausend Euro für Fälle nach § 209 Abs. 1 Nr. 1).'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: PRÄZISIERT — Fortbildung ''alle zwei Jahre'' steht
+    in § 26 Abs. 3, NICHT in Abs. 2 (Abs. 2 = Ausbildung). Quote = Abs. 1 Satz 1, Ausbildung an ermächtigter
+    Stelle = Abs. 2 S'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: PRÄZISIERT — Lehrgangsumfang ''9 UE'' steht NICHT
+    in § 26, sondern in Anlage 2 der DGUV V1 / DGUV Grundsatz 304-001; entsprechend ausgewiesen statt
+    nur ''DGUV Regel 100-001''.'
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen: aktualisiert von 2026-05-31 auf 2026-06-03.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] status.atlas_reife: von ''entwurf'' auf ''verifiziert''
+    gehoben. (Feld steht auf ''review''; Schema-Enum kennt kein ''verifiziert'', bleibt unangetastet —
+    Hochstufung nur via scripts/freigeben.py.)'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -49,7 +49,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -70,6 +70,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Niedersachsen
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): Nein. Das NuWG erfasst "unterstützende Einrichtungen"
   — Heime, ambulant betreute Wohngemeinschaften, Formen des betreuten Wohnens und Tagespflege (§ 1, §
   2). Die reguläre ambulante Pflege in der eigenen/privaten Häuslichkeit eines Klienten (Pflege nach SGB
@@ -77,3 +81,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): Nein. Das NuWG erfasst
   Abs. 6 (Tage/Wochen vor bzw. nach Aufnahme der Tätigkeit) ist im VORIS-Auszug nicht explizit beziffert
   | OFFEN: Genaue bauliche/personelle Mindestanforderungen für als Heim eingestufte WGs/Intensivpflege-Wohnformen
   ergeben sich aus der zugehörigen Durchführungsv'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

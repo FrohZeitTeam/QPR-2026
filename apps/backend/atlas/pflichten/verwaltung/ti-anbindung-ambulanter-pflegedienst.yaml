@@ -35,7 +35,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: Lücken-Recherche-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
@@ -55,6 +55,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: 'neu erschlossen (Lücken-Schließung): Telematikinfrastruktur-Anbindung Pflegedienst'
   bearbeiter: atlas-gaps-research-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 sanktion:
   ordnungswidrigkeit: false
   rechtsgrundlage: 'Keine eigene Ordnungswidrigkeit/Bußgeld in § 341 SGB V oder § 106b SGB XI. Faktische
@@ -66,3 +70,8 @@ recherche_notiz: 'OFFEN: § 341 Abs. 8 SGB V nennt ausdrücklich nur ''ambulante
   vollelektronischen Abrechnung über die TI in der Pflege (vielfach genannt 1.12.2026) und dessen exakte
   Recht | Konkrete Erstattungs-/Vorhalte-Details (eHBA-Pflicht je Einrichtung, TI-Pauschalenhöhe) ergeben
   sich aus der Finanzierungsvereinbarung nach § 106b Abs'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

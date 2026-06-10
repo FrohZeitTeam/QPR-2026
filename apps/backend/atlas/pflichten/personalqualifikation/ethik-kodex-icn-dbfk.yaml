@@ -11,13 +11,14 @@ tags:
 - patientenwille
 - verbaende
 quelle:
-  gesetz: ICN Code of Ethics for Nurses (Ausgabe 2021), deutsche Fassung herausgegeben durch DBfK
+  gesetz: ICN-Ethikkodex für Pflegefachpersonen, überarbeitete Fassung 2021 (ICN Code of Ethics for Nurses),
+    deutsche Fassung herausgegeben durch DBfK
   paragraph: ''
-  link: https://www.dbfk.de/de/themen/ethik.php
+  link: https://www.dbfk.de/de/dbfk/Ethikkodex.php
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: 'ICN-Kodex 2021, vier Hauptelemente: Pflegende und Patienten/andere Pflegebedürftige;
     Pflegende und Berufsausübung; Pflegende und Profession; Pflegende und globale Gesundheit'
-  fassung: 'Ausgabe 2021 (zuletzt überarbeitet 2021; deutsche DBfK-Fassung, PDF: https://www.dbfk.de/media/docs/newsroom/publikation'
+  fassung: Überarbeitete Fassung 2021 (deutsche DBfK-Fassung)
 geltungsbereich:
   rechtsform:
   - alle
@@ -39,7 +40,8 @@ pflicht:
     Empfehlung: ethische Fallbesprechungen oder Ethik-Komitee-Konsultationen bei schwerwiegenden Konflikten
     dokumentieren. Achtung: Es handelt sich um eine berufsständische Empfehlung des ICN / DBfK, NICHT
     um eine gesetzliche Pflicht mit Bußgeld-Sanktion — mittelbar wirken aber Straf- und Zivilrecht (z.B.
-    StGB §§ 223, 239, 323c; § 1906 BGB) sowie Landespflegekammer-Berufsordnungen, wo vorhanden.'
+    StGB §§ 223, 239, 323c; § 1831 BGB — freiheitsentziehende Maßnahmen/Unterbringung, Nachfolgenorm des
+    zum 1.1.2023 aufgehobenen § 1906 BGB) sowie Landespflegekammer-Berufsordnungen, wo vorhanden.'
   verantwortlich:
   - inhaber
   - pdl
@@ -55,7 +57,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7) — Achse verbaende, kein Bußgeld,
@@ -67,6 +69,18 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: toten DBfK-Link durch aktive Ethikkodex-Seite
+    ersetzt; aufgehobene §§ 1906/1906a BGB in Beschreibung, recherche_notiz und Inferenz-Begründung durch
+    Nachfolgenormen § 1831/§ 1832 BGB ersetzt (inkl. BVerfG-Hinweis 26.11.2024 zu § 1832 Abs. 1 Nr. 7);
+    quelle.gesetz auf exakten Titel ''ICN-Ethikkodex für Pflegefachpersonen, überarbeitete Fassung 2021''
+    präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: LINK (quelle.link): ''https://www.dbfk.de/de/themen/ethik.php''
   liefert HTTP 404 (toter Link). Ersetzen durch aktive Seite ''https://www.dbfk.de/de/dbfk/ FIX: VERALTETE
   NORM in pflicht.beschreibung (Zeile 39): ''§ 1906 BGB'' ist seit 1.1.2023 (Betreuungsrechtsreform) aufgehoben.
@@ -77,11 +91,14 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: LINK (quelle.li
   BW, Bayer || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor
   Atlas-Reife review. Wichtig: ICN/DBfK-Kodex ist KEINE gesetzliche Pflicht und NICHT bußgeldbewehrt —
   daher sanktion-Block bewusst leer. Mittelbare rechtliche Relevanz über StGB (Körperverletzung/Freiheitsberaubung/unterlassene
-  Hilfeleistung), BGB § 1906/1906a (FEM mit richterlicher Genehmigung) und § 630f BGB (Dokumentationspflicht)
-  sowie ggf. Landespflegekammer-Berufsordnungen (nicht überall vorhanden, Stand 2026 schwankend). Praktische
-  QM-Relevanz: Verankerung im Handbuch + Ethik-Fallbesprechungen sind QM-Reife-Merkmal, kein MD-QPR-Pflichtaspekt.
-  Achse: verbaende. Selten formal in ambulanten Pflegediensten verankert — daher hoher Aufklärungs- und
-  Implementierungs-Nutzen im Cockpit-Produkt. Offene Punkte siehe Notebook.'
+  Hilfeleistung), BGB §§ 1831/1832 (FEM/Unterbringung bzw. ärztliche Zwangsmaßnahmen — Nachfolgenormen
+  der zum 1.1.2023 aufgehobenen §§ 1906/1906a BGB; zu § 1832 Abs. 1 Nr. 7: BVerfG-Beschluss v. 26.11.2024,
+  teilweise verfassungswidrig, bisheriges Recht gilt bis zur gesetzlichen Neuregelung fort) und § 630f
+  BGB (Dokumentationspflicht) sowie ggf. Landespflegekammer-Berufsordnungen (nicht überall vorhanden,
+  Stand 2026 schwankend). Praktische QM-Relevanz: Verankerung im Handbuch + Ethik-Fallbesprechungen sind
+  QM-Reife-Merkmal, kein MD-QPR-Pflichtaspekt. Achse: verbaende. Selten formal in ambulanten Pflegediensten
+  verankert — daher hoher Aufklärungs- und Implementierungs-Nutzen im Cockpit-Produkt. Offene Punkte siehe
+  Notebook.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -112,9 +129,9 @@ inferenz:
     begruendung: In Pflege-Settings mit mind. einer beschäftigten Pflegefachperson ist die Verankerung
       des ICN-Ethikkodex (DBfK-Fassung) im QM-Handbuch und in Stellenbeschreibungen ein etabliertes QM-Reife-Merkmal.
       Zwar handelt es sich um eine berufsständische Empfehlung ohne direkte Bußgeld-Sanktion, aber mittelbar
-      wirken StGB (§§ 223, 239, 323c), BGB § 1906/1906a (FEM) und ggf. Landespflegekammer-Berufsordnungen
-      — gerade bei FEM- und PEG-Entscheidungen sowie Therapiezieländerungen am Lebensende ein praktisches
-      Risiko-Thema.
+      wirken StGB (§§ 223, 239, 323c), § 1831 BGB (FEM/Unterbringung) und § 1832 BGB (ärztliche Zwangsmaßnahmen)
+      sowie ggf. Landespflegekammer-Berufsordnungen — gerade bei FEM- und PEG-Entscheidungen sowie Therapiezieländerungen
+      am Lebensende ein praktisches Risiko-Thema.
     next_steps:
     - ICN-Ethikkodex (deutsche DBfK-Fassung) im QM-Handbuch verankern
     - Verweis in Stellenbeschreibungen / Einarbeitungsunterlagen für Pflegefachpersonen aufnehmen
@@ -125,23 +142,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'LINK (quelle.link): ''https://www.dbfk.de/de/themen/ethik.php'' liefert HTTP 404 (toter Link). Ersetzen
-    durch aktive Seite ''https://www.dbfk.de/de/dbfk/Ethikkodex.php'' (verifiziert 2026-06-03). Optional'
-  - 'VERALTETE NORM in pflicht.beschreibung (Zeile 39): ''§ 1906 BGB'' ist seit 1.1.2023 (Betreuungsrechtsreform)
-    aufgehoben. Korrekte Nachfolgenorm für freiheitsentziehende Maßnahmen/Unterbringung: § 1831 B'
-  - 'VERALTETE NORMEN in recherche_notiz (Zeilen 63-64): ''BGB § 1906/1906a (FEM mit richterlicher Genehmigung)''
-    — beide seit 1.1.2023 aufgehoben. § 1906 → § 1831 BGB (FEM/Unterbringung); § 1906a → § 1832 B'
-  - 'VERALTETE NORM in inferenz[1].dann.begruendung (Zeile 98): ''BGB § 1906/1906a (FEM)'' ersetzen durch
-    ''§ 1831 BGB (FEM/Unterbringung) und § 1832 BGB (ärztliche Zwangsmaßnahmen)''.'
-  - 'HINWEIS zu § 1832 BGB: BVerfG hat mit Beschluss vom 26.11.2024 § 1832 Abs. 1 Nr. 7 BGB für teilweise
-    verfassungswidrig erklärt; das bisherige Recht gilt fort bis zu einer gesetzlichen Neuregelung, län'
-  - 'EMPFEHLUNG: quelle.gesetz präzisieren auf den exakten Titel der deutschen Fassung ''ICN-Ethikkodex
-    für Pflegefachpersonen, überarbeitete Fassung 2021'' (DBfK verwendet ''Pflegefachpersonen'', nicht
-    ''Pfleg'
+  - '[BEHOBEN 2026-06-09] LINK (quelle.link): ''https://www.dbfk.de/de/themen/ethik.php'' liefert HTTP
+    404 (toter Link). Ersetzen durch aktive Seite ''https://www.dbfk.de/de/dbfk/Ethikkodex.php'' (verifiziert
+    2026-06-03). Optional'
+  - '[BEHOBEN 2026-06-09] VERALTETE NORM in pflicht.beschreibung (Zeile 39): ''§ 1906 BGB'' ist seit 1.1.2023
+    (Betreuungsrechtsreform) aufgehoben. Korrekte Nachfolgenorm für freiheitsentziehende Maßnahmen/Unterbringung:
+    § 1831 B'
+  - '[BEHOBEN 2026-06-09] VERALTETE NORMEN in recherche_notiz (Zeilen 63-64): ''BGB § 1906/1906a (FEM
+    mit richterlicher Genehmigung)'' — beide seit 1.1.2023 aufgehoben. § 1906 → § 1831 BGB (FEM/Unterbringung);
+    § 1906a → § 1832 B'
+  - '[BEHOBEN 2026-06-09] VERALTETE NORM in inferenz[1].dann.begruendung (Zeile 98): ''BGB § 1906/1906a
+    (FEM)'' ersetzen durch ''§ 1831 BGB (FEM/Unterbringung) und § 1832 BGB (ärztliche Zwangsmaßnahmen)''.'
+  - '[BEHOBEN 2026-06-09] HINWEIS zu § 1832 BGB: BVerfG hat mit Beschluss vom 26.11.2024 § 1832 Abs. 1
+    Nr. 7 BGB für teilweise verfassungswidrig erklärt; das bisherige Recht gilt fort bis zu einer gesetzlichen
+    Neuregelung, län'
+  - '[BEHOBEN 2026-06-09] EMPFEHLUNG: quelle.gesetz präzisieren auf den exakten Titel der deutschen Fassung
+    ''ICN-Ethikkodex für Pflegefachpersonen, überarbeitete Fassung 2021'' (DBfK verwendet ''Pflegefachpersonen'',
+    nicht ''Pfleg'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

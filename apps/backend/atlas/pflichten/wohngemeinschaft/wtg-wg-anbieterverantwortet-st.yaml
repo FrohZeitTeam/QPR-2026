@@ -50,7 +50,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -75,6 +75,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Sachsen-Anhalt
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein — Der reguläre ambulante Pflegedienst (SGB
   XI, Pflege in der eigenen Häuslichkeit / individuell beauftragte Versorgung) wird vom WTG LSA NICHT
   erfasst. Das Gesetz zielt auf "Wohnformen", bei denen Wohnraumüberlassung und Pflege-/Betreuungsleistungen
@@ -82,3 +86,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein — Der reguläre
   und Trennungsgebot wurden aus dem Volltext nur näherungsweise (durch KI-Extraktion) entnom | OFFEN:
   Aktueller Konsolidierungsstand / etwaige Novellierungen des WTG LSA seit 2011 bis 2026 (z.B. Anpassungen
   zu außerklinischer Intensivpflege nach GKV-IP'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

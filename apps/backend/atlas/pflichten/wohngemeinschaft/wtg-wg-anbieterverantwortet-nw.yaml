@@ -50,7 +50,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -77,6 +77,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Nordrhein-Westfalen
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): Teilweise / im Grundsatz NEIN für die Aufsichts-/Strukturpflichten.
   § 2 WTG: Die Regelungen des Kapitels 2 des Allgemeinen Teils gelten für ambulante Dienste NUR, soweit
   sie ihre Leistungen in Angeboten nach § 24 Abs. 1 (Wohngemeinschaften/Wohnformen) erbringen. Der reguläre
@@ -84,3 +88,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): Teilweise / im Grundsa
   (geplante Novelle 2024/2025) am Volltext recht.nrw.de wurde nicht vollstaendig  | OFFEN: Genaue Schwellenwerte/Kriterien
   der WTG DVO fuer bauliche und personelle Mindestanforderungen anbieterverantworteter WGs nicht im Detail
   aus dem Veror'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

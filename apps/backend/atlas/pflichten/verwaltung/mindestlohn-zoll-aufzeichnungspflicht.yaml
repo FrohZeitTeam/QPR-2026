@@ -61,7 +61,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, ohne Live-Web-Tools)
@@ -79,6 +79,10 @@ historie:
     Friseur/Ko'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): KERNFEHLER behoben: § 2a SchwarzArbG nennt die Pflegebranche
   NICHT (verifiziert gesetze-im-internet.de + buzer.de: 11 Wirtschaftsbereiche — Bau, Gaststätten, Personenbeförderung,
   Spedition/Logistik, Schausteller, Gebäudereinigung, Messen, Fleischwirtschaft, Prostitution, Wach-/Sicherheit,
@@ -156,3 +160,8 @@ validierung:
     (Zeilen 33-37) im File enthalten weiterhin die widerlegte Aussage ''Pflege ist in § 2a S'
   - 'Pfad-Diskrepanz: Korrektur-Record ''file'' = ''verwaltung/mindestlohn-zoll-aufzeichnungspflicht.yaml'',
     tatsaechlicher Pfad = ''pflichten/verwaltung/...''.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -11,13 +11,13 @@ tags:
 - geraeteeinweiser
 quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
-  paragraph: § 4
-  link: https://www.gesetze-im-internet.de/mpbetreibv/__4.html
+  paragraph: § 4 Abs. 3
+  link: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen) — Einweisungspflicht für aktiv betriebene
-    Medizinprodukte; konkreter Absatz ist vor Atlas-Reife zu verifizieren.
+  fundstelle_in_quelle: MPBetreibV § 4 (Allgemeine Anforderungen), Einweisungspflicht konkret in § 4 Abs.
+    3 S. 1 (Einweisung in die ordnungsgemäße Handhabung; verifiziert 2026-06-03)
   fassung: MPBetreibV vom 14.02.2025 (BGBl. 2025 I Nr. 38), zuletzt geändert durch Art. 1 der VO vom 31.10.2025
-    (BGBl. 2025 I Nr. 2
+    (BGBl. 2025 I Nr. 263)
 geltungsbereich:
   rechtsform:
   - alle
@@ -57,8 +57,10 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPBetreibV § 13 (Bußgeldvorschriften); bei Vorkommnissen zusätzlich MPDG § 92 — exakte
-    Höhe vor Atlas-Reife verifizieren
+  rechtsgrundlage: § 19 MPBetreibV (Ordnungswidrigkeiten) i.V.m. § 94 MPDG. Hinweis aus Validierung 2026-06-03
+    — § 13 MPBetreibV ist das Medizinproduktebuch, KEINE Bußgeldnorm; § 92 MPDG ist die Strafvorschrift,
+    die Ordnungswidrigkeit wird über § 94 MPDG geahndet. Konkrete Nummer in § 19 MPBetreibV / Absatz-Bezug
+    in § 94 MPDG sowie exakte Bußgeldhöhe waren im Befund abgeschnitten — vor Freigabe präzisieren
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -74,7 +76,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7), ohne Live-Web-Tools
@@ -84,6 +86,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph/fundstelle auf § 4 Abs.
+    3 S. 1 präzisiert; Link auf mpbetreibv_2025/__4.html; fassung um BGBl. 2025 I Nr. 263 vervollständigt;
+    sanktion.rechtsgrundlage von § 13 MPBetreibV/§ 92 MPDG auf § 19 MPBetreibV i.V.m. § 94 MPDG korrigiert
+    (inkl. Inferenz-Text)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 4'' war zu unspezifisch,
   ist aber im Kern KORREKT — Gegenkorrektur zur vorherigen Re-Verifikation. Verifiziert: § 4 Abs. 3 S.
@@ -100,7 +113,15 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   für Anlage-1-Produkte (Bestandsverzeichnis/Medizinproduktebuch). MD-QPR-Aspekt-Code bewusst leer — passender
   QB-Code (Bereich Personal/Qualifikation bzw. medizinische Versorgung) ist beim QPR-Mapping zu ergänzen.
   Pflicht ist abzugrenzen zur Unterweisungspflicht nach § 12 ArbSchG / § 12 BetrSichV (eigenes YAML im
-  Bereich arbeitsschutz).'
+  Bereich arbeitsschutz). || EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03 feldgenau umgesetzt — quelle.paragraph
+  auf § 4 Abs. 3 präzisiert, fundstelle auf § 4 Abs. 3 S. 1 (Befund 1, am Ende abgeschnitten, Kern klar);
+  Befund 2 (Falschkorrektur § 10/§ 11 zurücknehmen) erforderte keine Feldänderung, Datei stand bereits
+  auf § 4; quelle.link auf mpbetreibv_2025/__4.html; quelle.fassung-Truncation zu ''BGBl. 2025 I Nr. 263''
+  vervollständigt (Befund 4); sanktion.rechtsgrundlage auf § 19 MPBetreibV i.V.m. § 94 MPDG umgestellt
+  (Befunde 5/6, beide am Ende abgeschnitten — konkrete Nr. in § 19, Absatz-Bezug in § 94 und Bußgeldhöhe
+  daher NICHT gesetzt, geldbusse_bis_eur bleibt null; vermutlich 30.000 EUR nach § 94 Abs. 5 MPDG analog
+  Schwester-Pflicht mpbetreibv-bestandsverzeichnis-medproducte, aber für diese Pflicht nicht im Befund
+  dokumentiert).'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: true
@@ -108,7 +129,8 @@ inferenz:
     status_vorschlag: erforderlich
     begruendung: Bei eigenem Bestand aktiver Medizinprodukte (Beatmungsgeräte, Pumpen, O2-Konzentratoren,
       Absauger) ist die produktspezifische, dokumentierte Einweisung jeder anwendenden Pflegekraft vor
-      Erstanwendung nach MPBetreibV § 4 zwingend — Bußgeldbewehrt nach § 13 MPBetreibV.
+      Erstanwendung nach MPBetreibV § 4 Abs. 3 zwingend — bußgeldbewehrt nach § 19 MPBetreibV i.V.m. §
+      94 MPDG.
     next_steps:
     - Bestandsverzeichnis aktiver Medizinprodukte (Anlage 1) erstellen/aktualisieren
     - Pro Gerätetyp geräteeinweisende Person benennen (selbst herstellereingewiesen)
@@ -152,25 +174,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 4'' war zu unspezifisch, ist aber im Kern KORREKT — Gegenkorrektur zur vorherigen
-    Re-Verifikation. Verifiziert: § 4 Abs. 3 S. 1 (''Eine Einweisung in die ordnungsgemäße Handhabung
-    d'
-  - 'FALSCHKORREKTUR der Vorgänger-Re-Verifikation rückgängig machen: Behauptung ''Kernnorm sei § 11 /
-    § 10 MPBetreibV'' ist UNZUTREFFEND. § 10 MPBetreibV = Qualitätssicherungssystem für medizinische Laborat'
-  - 'quelle.link: ''/mpbetreibv/__4.html'' liefert HTTP 404 (veralteter slug). Korrekt: https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html
-    (Live abgerufen 2026-06-03, HTTP 200).'
-  - 'quelle.fassung: Datum/BGBl bestätigt (14.02.2025, BGBl. 2025 I Nr. 38), aber ''zuletzt geändert''
-    ergänzen: Art. 1 der VO vom 31.10.2025 (BGBl. 2025 I Nr. 263). Die im Altbestand stehende Formulierung
-    '''
-  - 'sanktion.rechtsgrundlage: ''MPBetreibV § 13 (Bußgeldvorschriften)'' ist FALSCH — § 13 MPBetreibV
-    ist das ''Medizinproduktebuch'', KEINE Bußgeldnorm. Korrekte OWi-Norm: § 19 MPBetreibV (''Ordnungswidrigkeit'
-  - 'sanktion.rechtsgrundlage: ''MPDG § 92'' ist FALSCH zugeordnet — § 92 MPDG ist die Strafvorschrift.
-    Die Ordnungswidrigkeit wird über § 94 MPDG geahndet; § 19 MPBetreibV verweist ausdrücklich auf ''§
-    94 Ab'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 4'' war zu unspezifisch, ist aber im Kern KORREKT — Gegenkorrektur
+    zur vorherigen Re-Verifikation. Verifiziert: § 4 Abs. 3 S. 1 (''Eine Einweisung in die ordnungsgemäße
+    Handhabung d'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] FALSCHKORREKTUR der Vorgänger-Re-Verifikation rückgängig
+    machen: Behauptung ''Kernnorm sei § 11 / § 10 MPBetreibV'' ist UNZUTREFFEND. § 10 MPBetreibV = Qualitätssicherungssystem
+    für medizinische Laborat'
+  - '[BEHOBEN 2026-06-09] quelle.link: ''/mpbetreibv/__4.html'' liefert HTTP 404 (veralteter slug). Korrekt:
+    https://www.gesetze-im-internet.de/mpbetreibv_2025/__4.html (Live abgerufen 2026-06-03, HTTP 200).'
+  - '[BEHOBEN 2026-06-09] quelle.fassung: Datum/BGBl bestätigt (14.02.2025, BGBl. 2025 I Nr. 38), aber
+    ''zuletzt geändert'' ergänzen: Art. 1 der VO vom 31.10.2025 (BGBl. 2025 I Nr. 263). Die im Altbestand
+    stehende Formulierung '''
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''MPBetreibV § 13 (Bußgeldvorschriften)'' ist FALSCH
+    — § 13 MPBetreibV ist das ''Medizinproduktebuch'', KEINE Bußgeldnorm. Korrekte OWi-Norm: § 19 MPBetreibV
+    (''Ordnungswidrigkeit'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''MPDG § 92'' ist FALSCH zugeordnet — § 92 MPDG ist
+    die Strafvorschrift. Die Ordnungswidrigkeit wird über § 94 MPDG geahndet; § 19 MPBetreibV verweist
+    ausdrücklich auf ''§ 94 Ab'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

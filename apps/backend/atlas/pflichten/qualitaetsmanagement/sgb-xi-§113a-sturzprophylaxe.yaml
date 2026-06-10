@@ -80,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, Quellen prüfungsbedürftig
@@ -103,6 +103,10 @@ historie:
     von § 113a auf § 11 Abs. 1 i.V.m. § 113 Abs. 1 S. 1'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a SGB XI'' (weggefallen)
   → ''§ 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI'', live verifiziert: gesetze-im-internet.de/__113a.html
   zeigt nur ''(weggefallen)'' | quelle.link: __113a.html → __11.html | quelle.gesetz: primäres Gesetz
@@ -144,3 +148,8 @@ validierung:
   - 'alias_of: expertenstandard-sturzprophylaxe-dnqp — Dublette, id-Pflege ggf. konsolidieren'
   - 'KEIN REFUTE-GRUND, aber Hinweis: Die korrigierte Norm-Kette ist live korrekt. § 113a SGB XI ist ''(weggefallen)''
     (gesetze-im-internet __113a.html) — aufgehoben durch PUEG Art. 1, BGBl. 2023 I Nr. 155, '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

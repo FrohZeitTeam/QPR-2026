@@ -9,15 +9,14 @@ tags:
 - haftung
 - uebernahmeverantwortung
 quelle:
-  gesetz: 'Pflegeberufegesetz (PflBG) — Vorbehaltene Tätigkeiten; ergänzend: SGB V § 63 Abs. 3c (Heilkundeübertragung)
-    und G-BA Heilkundeübertragungs-RL'
-  paragraph: § 4 PflBG (Vorbehalt); § 63 Abs. 3c SGB V (Heilkundeübertragung)
+  gesetz: 'Pflegeberufegesetz (PflBG) — Vorbehaltene Aufgaben, Pflegeprozessverantwortung; ergänzend:
+    SGB V § 64d (Heilkundeübertragung) und G-BA Heilkundeübertragungs-RL'
+  paragraph: § 4 PflBG (Vorbehalt); § 64d SGB V (Heilkundeübertragung)
   link: https://www.gesetze-im-internet.de/pflbg/__4.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 4 PflBG Abs. 1 Nr. 1-3 (Vorbehaltsaufgaben); G-BA-RL Anlage 1/2 (übertragbare
+  fundstelle_in_quelle: § 4 PflBG Abs. 2 Nr. 1-3 (vorbehaltene Aufgaben); G-BA-RL Anlage 1/2 (übertragbare
     Tätigkeiten)
-  fassung: PflBG i.d.F. ab 2025; SGB V § 64d i.d.F. ab 2025 (Pflegekompetenzgesetz-Kontext); SGB V § 63
-    in der ab 30.12.2025 gelten
+  fassung: PflBG i.d.F. ab 2025; SGB V § 64d i.d.F. ab 2025 (Pflegekompetenzgesetz-Kontext)
 geltungsbereich:
   rechtsform:
   - alle
@@ -71,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Delegationsrahmen Medikamentenmanagement (Stellen/Richten), § 4 PflBG (kein
@@ -82,6 +81,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: fundstelle auf § 4 PflBG Abs. 2 Nr. 1-3
+    korrigiert, Bezugsnorm Heilkundeübertragung von § 63 Abs. 3c SGB V auf § 64d SGB V umgestellt (inkl.
+    fassung), § 4-PflBG-Überschrift auf ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung'' präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle: ''§ 4 PflBG Abs.
   1 Nr. 1-3 (Vorbehaltsaufgaben)'' ist FALSCH — die drei vorbehaltenen Aufgaben stehen in § 4 ABS. 2 Nr.
@@ -158,20 +167,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'fundstelle_in_quelle: ''§ 4 PflBG Abs. 1 Nr. 1-3 (Vorbehaltsaufgaben)'' ist FALSCH — die drei vorbehaltenen
-    Aufgaben stehen in § 4 ABS. 2 Nr. 1-3. Abs. 1 enthält nur den Grundsatz (keine Nummerngliederu'
-  - 'quelle.gesetz / quelle.paragraph: ''§ 63 Abs. 3c SGB V (Heilkundeübertragung)'' ist VERALTET/FALSCH.
-    Die aktuelle Fassung von § 63 Abs. 3c SGB V regelt Heilmittel-Modellvorhaben bei abweichenden Grunder'
-  - quelle.gesetz nennt 'G-BA Heilkundeübertragungs-RL' im Plural-Kontext mit § 63 Abs. 3c — diese RL
-    knüpft an § 64d SGB V an, Bezugsnorm entsprechend anpassen.
-  - 'Überschrift von § 4 PflBG präziser: ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung'' (nicht
-    nur ''Vorbehaltene Tätigkeiten''). quelle.gesetz-Klammertext ''(Vorbehaltene Tätigkeiten)'' anpassen.'
-  - abgerufen-Datum '2026-05-31' auf '2026-06-03' aktualisieren (Live-Re-Verifikation).
-  - 'Falsche Absatznummer: Vorbehaltsaufgaben in § 4 Abs. 2 (nicht Abs. 1) — Fehlerklasse ''falsche Absatz-/Satz-Nummer'''
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: ''§ 4 PflBG Abs. 1 Nr. 1-3 (Vorbehaltsaufgaben)'' ist
+    FALSCH — die drei vorbehaltenen Aufgaben stehen in § 4 ABS. 2 Nr. 1-3. Abs. 1 enthält nur den Grundsatz
+    (keine Nummerngliederu'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz / quelle.paragraph: ''§ 63 Abs. 3c SGB V (Heilkundeübertragung)''
+    ist VERALTET/FALSCH. Die aktuelle Fassung von § 63 Abs. 3c SGB V regelt Heilmittel-Modellvorhaben
+    bei abweichenden Grunder'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz nennt ''G-BA Heilkundeübertragungs-RL'' im Plural-Kontext mit
+    § 63 Abs. 3c — diese RL knüpft an § 64d SGB V an, Bezugsnorm entsprechend anpassen.'
+  - '[BEHOBEN 2026-06-09] Überschrift von § 4 PflBG präziser: ''Vorbehaltene Aufgaben, Pflegeprozessverantwortung''
+    (nicht nur ''Vorbehaltene Tätigkeiten''). quelle.gesetz-Klammertext ''(Vorbehaltene Tätigkeiten)''
+    anpassen.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] abgerufen-Datum ''2026-05-31'' auf ''2026-06-03'' aktualisieren
+    (Live-Re-Verifikation).'
+  - '[BEHOBEN 2026-06-09] Falsche Absatznummer: Vorbehaltsaufgaben in § 4 Abs. 2 (nicht Abs. 1) — Fehlerklasse
+    ''falsche Absatz-/Satz-Nummer'''
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

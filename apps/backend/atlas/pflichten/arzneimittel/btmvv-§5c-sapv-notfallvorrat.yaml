@@ -67,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -85,6 +85,10 @@ historie:
     nicht den Notfallvorrat). Live verifiziert ge'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: § 5c → § 5d (§ 5d = ''Verschreiben
   für den Notfallbedarf in Hospizen und in der spezialisierten ambulanten Palliativversorgung'' — die
   Notfallvorrats-/Nachweisführungsnorm; § 5c betrifft Verschreiben für Patienten in Heimen/Hospizen/SAPV,
@@ -173,3 +177,8 @@ validierung:
   - 'GERINGFUEGIG: Record behauptet ''§ 5d Abs. 1 Nr. 2 i.V.m. §§ 13, 14 BtMVV''. § 5d Abs. 1 Nr. 2 nennt
     textlich nur ''lueckenlose Nachweisfuehrung ueber Aufnahme/Entnahme'', referenziert §§ 13/14 nicht
     dire'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

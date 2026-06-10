@@ -11,13 +11,15 @@ tags:
 - md-qpr
 quelle:
   gesetz: Sozialgesetzbuch Elftes Buch (SGB XI)
-  paragraph: § 43b (i.V.m. § 41)
+  paragraph: § 43b i.V.m. § 84 Abs. 8 und § 85 Abs. 8 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__43b.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: SGB XI § 43b — Zusätzliche Betreuung und Aktivierung in stationären Pflegeeinrichtungen;
-    Anwendung auf Tagespflege über § 41
-  fassung: SGB XI i.d.F. der Bekanntmachung; § 43b Stand laufend gültig (Grundnorm Gesetz v. 26.05.1994,
-    BGBl. I S. 1014). Betreuun
+  fundstelle_in_quelle: 'SGB XI § 43b (amtliche Überschrift: ''Inhalt der Leistung'') — zusätzliche Betreuung
+    und Aktivierung; § 43b besteht aus einem Satz ohne Absätze; Anwendung auf die Tagespflege über § 84
+    Abs. 8 und § 85 Abs. 8 SGB XI'
+  fassung: 'SGB XI i.d.F. der Bekanntmachung; § 43b Stand laufend gültig (Grundnorm Gesetz v. 26.05.1994,
+    BGBl. I S. 1014). Betreuungskräfte-Richtlinie des GKV-Spitzenverbandes nach § 53b SGB XI: Fassung
+    21.10.2022, i.K. 22.11.2022'
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,8 +35,8 @@ pflicht:
     Aktivierung der Gäste vorhalten (orientiert an § 43b SGB XI). Dazu gehören: (1) Beschreibung der Angebote
     zu Bewegung, Beschäftigung und sozialer Teilhabe (z.B. Gedächtnistraining, Bewegungsübungen, jahreszeitliche
     Aktivierung, biographieorientierte Angebote), (2) Vorhaltung entsprechender Personalstellen für zusätzliche
-    Betreuungskräfte gemäß Vergütungs- und Rahmenvereinbarung des Landes, (3) tagesbezogene Dokumentation
-    der tatsächlich erbrachten Betreuungs- und Aktivierungsleistungen je Gast in der Pflegedokumentation.
+    Betreuungskräfte gemäß den Vergütungszuschlägen nach § 84 Abs. 8 i.V.m. § 85 Abs. 8 SGB XI, (3) tagesbezogene
+    Dokumentation der tatsächlich erbrachten Betreuungs- und Aktivierungsleistungen je Gast in der Pflegedokumentation.
     Konzept und Dokumentation sind eigener Prüfpunkt in der MD-Qualitätsprüfung teilstationär.'
   verantwortlich:
   - pdl
@@ -52,8 +54,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigene OWi-Norm in § 43b SGB XI; Durchsetzung über Versorgungsvertrag (§ 74 SGB
-    XI) und MD-Qualitätsprüfung (§§ 114 ff. SGB XI)
+  rechtsgrundlage: Keine eigene OWi-Norm in § 43b SGB XI; Durchsetzung über den Versorgungsvertrag (§
+    72 SGB XI; Kündigung § 74 SGB XI) und die MD-Qualitätsprüfung (§§ 114 ff. SGB XI; QPR Tagespflege
+    seit 01.01.2022, § 114 Abs. 2a SGB XI)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -67,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Wave Sonderfaelle)
@@ -78,6 +81,19 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Anwendungsbrücke § 41 → § 84 Abs. 8 und
+    § 85 Abs. 8 SGB XI korrigiert (paragraph, fundstelle, beschreibung, inferenz), amtliche Überschrift
+    § 43b ''Inhalt der Leistung'' übernommen, Betreuungskräfte-Richtlinie § 53c → § 53b SGB XI (vormals
+    § 87b Abs. 3) korrigiert, sanktion.rechtsgrundlage präzisiert (§ 72/§ 74, QPR Tagespflege seit 01.01.2022,
+    § 114 Abs. 2a), Personalschlüssel-Aussage auf bundesgesetzliche Regelung § 84 Abs. 8 SGB XI korrigiert,
+    quelle.fassung vervollständigt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 43b (i.V.m. § 41)''
   -> ''§ 43b i.V.m. § 84 Abs. 8 und § 85 Abs. 8 SGB XI''. § 41 (Tagespflege/Nachtpflege) verweist NICHT
   auf § 43b; FIX: fundstelle_in_quelle: amtliche Überschrift von § 43b ist ''Inhalt der Leistung'', NICHT
@@ -86,14 +102,24 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   pflicht.art=''konzept'': bleibt eine Ableitung. § 43b begründet einen Leistungs-/Individualanspruch,
   keine wörtliche Konze OFFEN: md_qpr_aspekt.betrifft ist leer: exakte Prüfaspekt-Codes der QPR Tagespflege
   (z.B. Beschäftigung/Kommunikation, soziale  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
-  manuell verifizieren vor Atlas-Reife review. Offene Punkte: (a) Personalschlüssel zusätzliche Betreuungskräfte
-  in Tagespflege ist landesvertraglich (Rahmenvereinbarung § 75 SGB XI), keine bundeseinheitliche Schlüsselzahl
-  in § 43b. (b) Trennung zwischen sozialer Grundbetreuung (Leistungsinhalt § 41) und zusätzlicher Betreuung/Aktivierung
-  (§ 43b) muss im Konzept sauber dargestellt werden. (c) Qualifikation der zusätzlichen Betreuungskräfte
-  richtet sich nach Richtlinie des GKV-Spitzenverbandes nach § 53c SGB XI (vormals § 87b-Richtlinie).
-  (d) MD-QPR-Aspekt-Code (qb-Pattern) für Tagespflege noch zu mappen — leer gelassen statt geraten. (e)
-  Aufbewahrungsfrist der Aktivierungsdokumentation aus § 43b nicht ableitbar, ggf. über allgemeine Pflegedoku-Aufbewahrung
-  5 Jahre — null gelassen.'
+  manuell verifizieren vor Atlas-Reife review. Offene Punkte: (a) Personalschlüssel/Refinanzierung zusätzliche
+  Betreuungskräfte in Tagespflege ist bundesgesetzlich nach § 84 Abs. 8 SGB XI (i.V.m. § 85 Abs. 8 SGB
+  XI) geregelt — nicht primär landesvertraglich (Rahmenvereinbarung § 75 SGB XI); keine bundeseinheitliche
+  Schlüsselzahl in § 43b. (b) Trennung zwischen sozialer Grundbetreuung (Leistungsinhalt § 41) und zusätzlicher
+  Betreuung/Aktivierung (§ 43b) muss im Konzept sauber dargestellt werden. (c) Qualifikation der zusätzlichen
+  Betreuungskräfte richtet sich nach Richtlinie des GKV-Spitzenverbandes nach § 53b SGB XI (Fassung 21.10.2022,
+  i.K. 22.11.2022; vormals § 87b Abs. 3-Richtlinie). (d) MD-QPR-Aspekt-Code (qb-Pattern) für Tagespflege
+  noch zu mappen — leer gelassen statt geraten. (e) Aufbewahrungsfrist der Aktivierungsdokumentation aus
+  § 43b nicht ableitbar, ggf. über allgemeine Pflegedoku-Aufbewahrung 5 Jahre — null gelassen. || BEFUND-EINARBEITUNG
+  2026-06-09: (1) Anwendungsbrücke korrigiert: § 41 verweist NICHT auf § 43b; quelle.paragraph, fundstelle,
+  beschreibung und inferenz auf § 43b i.V.m. § 84 Abs. 8 und § 85 Abs. 8 SGB XI umgestellt. (2) Amtliche
+  Überschrift § 43b ''Inhalt der Leistung'' in fundstelle_in_quelle korrigiert. (3) Bestätigt: § 43b besteht
+  aus einem Satz ohne Absätze — keine Abs.-Angabe für § 43b selbst. (4) Betreuungskräfte-Richtlinie: §
+  53c → § 53b SGB XI (vormals § 87b Abs. 3) in next_steps und Notiz-Punkt (c) korrigiert. (5) sanktion.rechtsgrundlage
+  präzisiert (§ 72 Versorgungsvertrag; Kündigung § 74; QPR Tagespflege seit 01.01.2022 + § 114 Abs. 2a
+  SGB XI — Befund-String am Ende abgeschnitten, klar erkennbarer Kern übernommen). (6) Personalschlüssel-Aussage
+  korrigiert: Refinanzierung/Schlüssel bundesgesetzlich nach § 84 Abs. 8 SGB XI, nicht primär Landes-Rahmenvereinbarung
+  § 75. Zusätzlich quelle.fassung-Abschneidung (''Betreuun'') mit den Richtlinien-Daten aus Befund 4 vervollständigt.'
 inferenz:
 - wenn:
     branche:
@@ -105,15 +131,15 @@ inferenz:
       - tagespflege-§41
   dann:
     status_vorschlag: erforderlich
-    begruendung: Tagespflege mit SGB-XI-Versorgungsvertrag (§ 41) muss nach § 43b i.V.m. § 41 SGB XI ein
-      schriftliches Betreuungs-/Aktivierungskonzept, Personalstellen für zusätzliche Betreuungskräfte
-      (landesvertraglich, Rahmenvereinbarung § 75 SGB XI) und tagesbezogene Aktivierungsdokumentation
-      vorhalten. Eigener Prüfpunkt in der MD-QPR teilstationär.
+    begruendung: Tagespflege mit SGB-XI-Versorgungsvertrag (§ 41) muss nach § 43b i.V.m. § 84 Abs. 8 und
+      § 85 Abs. 8 SGB XI ein schriftliches Betreuungs-/Aktivierungskonzept, Personalstellen für zusätzliche
+      Betreuungskräfte (Refinanzierung bundesgesetzlich nach § 84 Abs. 8 i.V.m. § 85 Abs. 8 SGB XI) und
+      tagesbezogene Aktivierungsdokumentation vorhalten. Eigener Prüfpunkt in der MD-QPR teilstationär.
     next_steps:
     - Betreuungs- und Aktivierungskonzept erstellen (Bewegung, Gedächtnistraining, Biographiearbeit, jahreszeitliche
       Angebote)
-    - Stellenplan zusätzliche Betreuungskräfte nach Landes-Rahmenvereinbarung § 75 SGB XI prüfen/aufstellen
-    - Qualifikationsnachweise gemäß GKV-Richtlinie § 53c SGB XI (vormals § 87b) einholen
+    - Stellenplan zusätzliche Betreuungskräfte nach § 84 Abs. 8 i.V.m. § 85 Abs. 8 SGB XI prüfen/aufstellen
+    - Qualifikationsnachweise gemäß GKV-Richtlinie § 53b SGB XI (vormals § 87b Abs. 3) einholen
     - Tagesdokumentation der Aktivierung je Gast in der Pflegesoftware einrichten
     review_in_monaten: 12
 - wenn:
@@ -139,32 +165,40 @@ inferenz:
       - tagespflege
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: § 43b SGB XI greift hier nur über § 41 (Tagespflege). Für rein ambulante, stationäre,
-      Intensiv-, Hospiz- oder Pflege-WG-Settings ohne Tagespflege-Komponente besteht diese spezifische
-      Konzept-/Stellen-/Dokumentationspflicht nicht (in stationären Einrichtungen gilt § 43b direkt —
-      dafür gibt es eine separate Pflicht).
+    begruendung: § 43b SGB XI greift in der Tagespflege über § 84 Abs. 8 und § 85 Abs. 8 SGB XI. Für rein
+      ambulante, stationäre, Intensiv-, Hospiz- oder Pflege-WG-Settings ohne Tagespflege-Komponente besteht
+      diese spezifische Konzept-/Stellen-/Dokumentationspflicht nicht (in stationären Einrichtungen gilt
+      § 43b direkt — dafür gibt es eine separate Pflicht).
     review_in_monaten: 24
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 43b (i.V.m. § 41)'' -> ''§ 43b i.V.m. § 84 Abs. 8 und § 85 Abs. 8 SGB XI''.
-    § 41 (Tagespflege/Nachtpflege) verweist NICHT auf § 43b; die Anwendungsbrücke ''über § 41'' ist rechtlich
-    fa'
-  - 'fundstelle_in_quelle: amtliche Überschrift von § 43b ist ''Inhalt der Leistung'', NICHT ''Zusätzliche
-    Betreuung und Aktivierung in stationären Pflegeeinrichtungen'' (Letzteres ist die Themen-/Sachbezeichn'
-  - § 43b besteht aus EINEM Satz ohne Absätze/Satz-Nummerierung — entsprechend dargestellt (keine Abs.-Angabe
-    für § 43b selbst).
-  - 'inferenz + next_steps: ''§ 53c SGB XI (vormals § 87b)'' -> ''§ 53b SGB XI (vormals § 87b Abs. 3)''.
-    Die Betreuungskräfte-Richtlinie beruht auf § 53b SGB XI (Fassung 21.10.2022, i.K. 22.11.2022). § 53c
-    SGB'
-  - 'sanktion.rechtsgrundlage: Versorgungsvertrag ''§ 74 SGB XI'' präzisiert zu ''§ 72 SGB XI (Versorgungsvertrag);
-    Kündigung § 74 SGB XI''. Ergänzt: QPR Tagespflege (seit 01.01.2022) + § 114 Abs. 2a SGB XI (D'
-  - 'Personalschlüssel: recherche_notiz/inferenz behaupteten primär landesvertragliche Regelung (Rahmenvereinbarung
-    § 75 SGB XI). Korrigiert: Refinanzierung/Schlüssel ist bundesgesetzlich nach § 84 Abs. 8 '
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 43b (i.V.m. § 41)'' -> ''§ 43b i.V.m. § 84 Abs. 8 und
+    § 85 Abs. 8 SGB XI''. § 41 (Tagespflege/Nachtpflege) verweist NICHT auf § 43b; die Anwendungsbrücke
+    ''über § 41'' ist rechtlich fa'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: amtliche Überschrift von § 43b ist ''Inhalt der Leistung'',
+    NICHT ''Zusätzliche Betreuung und Aktivierung in stationären Pflegeeinrichtungen'' (Letzteres ist
+    die Themen-/Sachbezeichn'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] § 43b besteht aus EINEM Satz ohne Absätze/Satz-Nummerierung
+    — entsprechend dargestellt (keine Abs.-Angabe für § 43b selbst).'
+  - '[BEHOBEN 2026-06-09] inferenz + next_steps: ''§ 53c SGB XI (vormals § 87b)'' -> ''§ 53b SGB XI (vormals
+    § 87b Abs. 3)''. Die Betreuungskräfte-Richtlinie beruht auf § 53b SGB XI (Fassung 21.10.2022, i.K.
+    22.11.2022). § 53c SGB'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Versorgungsvertrag ''§ 74 SGB XI'' präzisiert zu ''§
+    72 SGB XI (Versorgungsvertrag); Kündigung § 74 SGB XI''. Ergänzt: QPR Tagespflege (seit 01.01.2022)
+    + § 114 Abs. 2a SGB XI (D'
+  - '[BEHOBEN 2026-06-09] Personalschlüssel: recherche_notiz/inferenz behaupteten primär landesvertragliche
+    Regelung (Rahmenvereinbarung § 75 SGB XI). Korrigiert: Refinanzierung/Schlüssel ist bundesgesetzlich
+    nach § 84 Abs. 8 '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

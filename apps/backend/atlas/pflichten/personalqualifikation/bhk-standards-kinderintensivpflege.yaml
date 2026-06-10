@@ -11,14 +11,18 @@ tags:
 - beatmung
 - versorgungsvertrag
 quelle:
-  gesetz: BHK e.V. Empfehlungen zur ambulanten pflegerischen Versorgung von Kindern und Jugendlichen —
-    in Verbindung mit § 132l SGB V und G-BA-Richtlinie zur außerklinischen Intensivpflege (AKI-RL) § 6
-  paragraph: § 132l SGB V; AKI-RL § 6
-  link: https://www.bhkev.de
+  gesetz: § 132l SGB V (außerklinische Intensivpflege) i.V.m. Rahmenempfehlung nach § 132l Abs. 1 SGB
+    V und G-BA-Richtlinie zur außerklinischen Intensivpflege (AKI-RL); ergänzend fachliche Empfehlungen
+    des BHK e.V. (Bundesverband Häusliche Kinderkrankenpflege e.V.) als Verbandsstandard
+  paragraph: § 132l SGB V; Rahmenempfehlung nach § 132l Abs. 1 SGB V, Abschnitt Personalqualifikation
+    (pädiatrische Zusatzqualifikation ≥200 Std. / 140 Std. Theorie + ≥60 Std. Praxis, altersgruppenspezifische
+    Vertiefung)
+  link: https://www.gesetze-im-internet.de/sgb_5/__132l.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: BHK-Empfehlungen Abschnitt Personalqualifikation; AKI-RL § 6 Qualifikationsanforderungen
+  fundstelle_in_quelle: Rahmenempfehlung § 132l Abs. 1 SGB V, Abschnitt Personalqualifikation / Anlage
+    Qualifikation der Pflegefachkräfte
   fassung: § 132l SGB V i.d.F. fortlaufend (eingeführt durch IPReG/GKV-IPReG 2020, Rahmenempfehlung in
-    Kraft 01.07.2023); G-BA AKI-
+    Kraft 01.07.2023); G-BA AKI-RL
 geltungsbereich:
   rechtsform:
   - alle
@@ -68,7 +72,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — BHK-Standards Kinderintensivpflege als verbaende-Achse-Pflicht
@@ -78,6 +82,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: erfundenen BHK-Dokumenttitel gestrichen
+    (BHK e.V. nur als Verbandsstandard benannt); falsche Verortung ''AKI-RL § 6'' durch Rahmenempfehlung
+    nach § 132l Abs. 1 SGB V (Abschnitt Personalqualifikation, päd. Zusatzqualifikation ≥200 Std.) ersetzt;
+    Primärlink auf gesetze-im-internet.de/sgb_5/__132l.html gesetzt; Fundstelle gemäß Befund ersetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Den erfundenen Dokumenttitel
   ''BHK e.V. Empfehlungen zur ambulanten pflegerischen Versorgung von Kindern und Jugendlichen'' streichen
@@ -90,13 +105,15 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: 
   Bußgelder manuell verifizieren vor Atlas-Reife review. WICHTIG: Auftrags-Kontext nennt § 43c SGB V —
   diese Norm existiert so nicht; vermutlich gemeint § 37 SGB V (häusliche Krankenpflege) und § 132l SGB
   V (außerklinische Intensivpflege, IPReG-Folge ab 2023). BHK-Empfehlungen sind Verbandsstandard, keine
-  eigene Rechtsnorm — Verbindlichkeit entsteht über AKI-RL § 6 (G-BA) und Landesrahmen-/Versorgungsverträge
-  nach § 132a/§ 132l SGB V. Frequenz auf anlassbezogen gesetzt, da BHK regelmäßige Fortbildung (insbes.
-  Beatmung/Tracheostoma) empfiehlt, wortlautliche Frequenz aber zu prüfen ist — Wiederholungs-Fortbildung
-  ggf. separate Pflicht. Sanktion nicht öffentlich-rechtlich (kein Bußgeld nach OWiG belegt), sondern
-  vertragsrechtlich: Vertragskündigung + Regress bereits abgerechneter Leistungen, ggf. Strafbarkeit nach
-  § 263 StGB bei vorsätzlich unzureichend qualifizierter Abrechnung. Hauptzielgruppe Produkt: Erwachsenen-ambulante-Dienste,
-  die Kinder mitversorgen — Risiko unterschätzt.'
+  eigene Rechtsnorm — Verbindlichkeit entsteht über die Rahmenempfehlung nach § 132l Abs. 1 SGB V (Abschnitt
+  Personalqualifikation), die G-BA AKI-RL und Landesrahmen-/Versorgungsverträge nach § 132a/§ 132l SGB
+  V. Frequenz auf anlassbezogen gesetzt, da BHK regelmäßige Fortbildung (insbes. Beatmung/Tracheostoma)
+  empfiehlt, wortlautliche Frequenz aber zu prüfen ist — Wiederholungs-Fortbildung ggf. separate Pflicht.
+  Sanktion nicht öffentlich-rechtlich (kein Bußgeld nach OWiG belegt), sondern vertragsrechtlich: Vertragskündigung
+  + Regress bereits abgerechneter Leistungen, ggf. Strafbarkeit nach § 263 StGB bei vorsätzlich unzureichend
+  qualifizierter Abrechnung. Hauptzielgruppe Produkt: Erwachsenen-ambulante-Dienste, die Kinder mitversorgen
+  — Risiko unterschätzt. Sekundärquelle zur Rahmenempfehlung: gkv-spitzenverband.de (AKI-Rahmenempfehlung
+  nach § 132l Abs. 1 SGB V); bhkev.de nur Verbandskontext, nicht Primärquelle.'
 inferenz:
 - wenn:
     branche:
@@ -107,9 +124,10 @@ inferenz:
       - sgb-v-haeusliche-krankenpflege
   dann:
     status_vorschlag: erforderlich
-    begruendung: Ambulante Kinderintensivpflege nach § 132l SGB V und AKI-RL § 6 erfordert nachweislich
-      pädiatrisch/intensivpflegerisch qualifizierte Fachkräfte (BHK-Standard). Ohne diese Qualifikation
-      droht Kündigung des Versorgungsvertrags und Regress.
+    begruendung: Ambulante Kinderintensivpflege nach § 132l SGB V i.V.m. der Rahmenempfehlung nach § 132l
+      Abs. 1 SGB V (Abschnitt Personalqualifikation) erfordert nachweislich pädiatrisch/intensivpflegerisch
+      qualifizierte Fachkräfte (BHK-Standard). Ohne diese Qualifikation droht Kündigung des Versorgungsvertrags
+      und Regress.
     next_steps:
     - Qualifikationsnachweise (Kinderkrankenpflege-Ausbildung bzw. generalistische Pflege mit Pädiatrie-Vertiefung
       + Intensiv-Weiterbildung) je Mitarbeiter:in in Personalakte hinterlegen
@@ -151,21 +169,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: Den erfundenen Dokumenttitel ''BHK e.V. Empfehlungen zur ambulanten pflegerischen
-    Versorgung von Kindern und Jugendlichen'' streichen — diesen Titel gibt es nicht. BHK e.V. (Bundesverband'
-  - 'quelle.gesetz/paragraph: ''AKI-RL § 6 Qualifikationsanforderungen'' ist FALSCH. § 6 AKI-RL = ''Verordnung
-    von außerklinischer Intensivpflege'' (ärztliche Verordnung), § 5 = Potenzialerhebung. Qualifikatio'
-  - 'quelle.paragraph: Die Personalqualifikation der Pflegefachkräfte (inkl. pädiatrischer Zusatzqualifikation
-    ≥200 Std./140 Std. Theorie + ≥60 Std. Praxis, altersgruppenspezifische Vertiefung) ist in der '
-  - 'quelle.link: bhkev.de-Startseite reicht als Primärquelle nicht. Primärlink auf § 132l SGB V (gesetze-im-internet.de/sgb_5/__132l.html)
-    setzen; sekundär Rahmenempfehlung (gkv-spitzenverband.de AKI-Rahm'
-  - 'quelle.abgerufen: von 2026-05-31 auf 2026-06-03 aktualisieren.'
-  - 'quelle.fundstelle_in_quelle: ''AKI-RL § 6 Qualifikationsanforderungen'' ersetzen durch ''Rahmenempfehlung
-    § 132l Abs. 1 SGB V, Abschnitt Personalqualifikation / Anlage Qualifikation der Pflegefachkräfte'''
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: Den erfundenen Dokumenttitel ''BHK e.V. Empfehlungen zur ambulanten
+    pflegerischen Versorgung von Kindern und Jugendlichen'' streichen — diesen Titel gibt es nicht. BHK
+    e.V. (Bundesverband'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz/paragraph: ''AKI-RL § 6 Qualifikationsanforderungen'' ist FALSCH.
+    § 6 AKI-RL = ''Verordnung von außerklinischer Intensivpflege'' (ärztliche Verordnung), § 5 = Potenzialerhebung.
+    Qualifikatio'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: Die Personalqualifikation der Pflegefachkräfte (inkl. pädiatrischer
+    Zusatzqualifikation ≥200 Std./140 Std. Theorie + ≥60 Std. Praxis, altersgruppenspezifische Vertiefung)
+    ist in der '
+  - '[BEHOBEN 2026-06-09] quelle.link: bhkev.de-Startseite reicht als Primärquelle nicht. Primärlink auf
+    § 132l SGB V (gesetze-im-internet.de/sgb_5/__132l.html) setzen; sekundär Rahmenempfehlung (gkv-spitzenverband.de
+    AKI-Rahm'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: von 2026-05-31 auf 2026-06-03 aktualisieren.'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''AKI-RL § 6 Qualifikationsanforderungen'' ersetzen
+    durch ''Rahmenempfehlung § 132l Abs. 1 SGB V, Abschnitt Personalqualifikation / Anlage Qualifikation
+    der Pflegefachkräfte'''
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

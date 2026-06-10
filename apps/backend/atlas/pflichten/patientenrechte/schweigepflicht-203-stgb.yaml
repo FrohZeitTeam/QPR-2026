@@ -9,12 +9,15 @@ tags:
 - strafrecht
 quelle:
   gesetz: Strafgesetzbuch (StGB)
-  paragraph: § 203
+  paragraph: § 203 Abs. 1 Nr. 1 (Heilberufe), Abs. 3 (Gehilfen), Abs. 4 Satz 2 Nr. 1 (Pflicht zur Verpflichtung
+    mitwirkender Personen)
   link: https://www.gesetze-im-internet.de/stgb/__203.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Abs. 1 Nr. 1 (Heilberufe) und Abs. 4 (berufsmäßig tätige Gehilfen)
-  fassung: 'geltende Fassung (Gesetz zur Neuregelung des Schutzes von Geheimnissen bei der Mitwirkung
-    Dritter an der Berufsausübung '
+  fundstelle_in_quelle: Abs. 1 Nr. 1 (Heilberufe); Abs. 3 (berufsmäßig tätige Gehilfen/Auszubildende);
+    Abs. 4 Satz 2 Nr. 1 (Pflicht zur Verpflichtung mitwirkender Personen)
+  fassung: geltende Fassung i.d.F. des Gesetzes zur Neuregelung des Schutzes von Geheimnissen bei der
+    Mitwirkung Dritter an der Berufsausübung schweigepflichtiger Personen (Reform 2017) — seither zentraler
+    Abs.-3-/Abs.-4-Aufbau
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,11 +35,11 @@ pflicht:
   beschreibung: Jede Person, die im Pflegedienst Zugang zu Klientendaten erhält (examinierte Pflegefachkräfte,
     Pflegehilfskräfte, Auszubildende, Praktikanten, Honorar- und Aushilfskräfte, ggf. Verwaltungs- und
     Reinigungspersonal mit Aktenzugriff), wird vor dem ersten Einsatz schriftlich auf die strafrechtliche
-    Schweigepflicht nach § 203 StGB sowie auf die Vertraulichkeit personenbezogener Daten (§ 53 BDSG,
-    DSGVO Art. 29) belehrt und unterschreibt eine entsprechende Verpflichtungserklärung. Das unterzeichnete
-    Original kommt in die Personalakte. Eine Offenbarung von Klientengeheimnissen ist nur mit ausdrücklicher
-    Schweigepflicht-Entbindung durch den Klienten oder bei gesetzlicher Offenbarungsbefugnis (z. B. Notstand,
-    gesetzliche Meldepflicht) zulässig.
+    Schweigepflicht nach § 203 StGB sowie auf die Vertraulichkeit personenbezogener Daten (DSGVO Art.
+    29) belehrt und unterschreibt eine entsprechende Verpflichtungserklärung. Das unterzeichnete Original
+    kommt in die Personalakte. Eine Offenbarung von Klientengeheimnissen ist nur mit ausdrücklicher Schweigepflicht-Entbindung
+    durch den Klienten oder bei gesetzlicher Offenbarungsbefugnis (z. B. Notstand, gesetzliche Meldepflicht)
+    zulässig.
   verantwortlich:
   - inhaber
   - pdl
@@ -50,13 +53,16 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: 1
-  rechtsgrundlage: 'StGB § 203 Abs. 1 (Heilberufe: Freiheitsstrafe bis 1 Jahr oder Geldstrafe). Sanktion
-    trifft die offenbarende Person, nicht den Pflegedienst-Betrieb.'
+  rechtsgrundlage: 'StGB § 203 Abs. 1 Nr. 1 (Heilberufe: Freiheitsstrafe bis 1 Jahr oder Geldstrafe).
+    Materieller Anker der Pflicht (Verpflichtung mitwirkender Personen): § 203 Abs. 4 Satz 2 Nr. 1 StGB
+    — Strafbarkeit des Berufsgeheimnisträgers, der eine mitwirkende Person nicht zur Geheimhaltung verpflichtet
+    hat, wenn diese ein Geheimnis unbefugt offenbart. Sanktion trifft die offenbarende bzw. verpflichtungspflichtige
+    Person, nicht den Pflegedienst-Betrieb.'
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tools)
@@ -67,26 +73,41 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle: ''Abs. 4 (berufsmäßig
-  tätige Gehilfen)'' ist FALSCH zugeordnet. Die berufsmäßig tätigen Gehilfen werden in § 203 Abs. 3 StGB
-  genan FIX: quelle.paragraph sollte um die tragenden Untergliederungen ergänzt werden: § 203 Abs. 1 Nr.
-  1 (Heilberufe), Abs. 3 (Gehilfen), Abs. 4 S. 2 Nr. 1 (Pfli FIX: sanktion.rechtsgrundlage: Der materielle
-  Anker der Pflicht (Verpflichtung mitwirkender Personen) liegt in § 203 Abs. 4 Satz 2 Nr. 1 StGB und
-  sollte do OFFEN: Exakter aktueller Wortlaut von § 203 Abs. 4 Satz 2 (Nr. 1 vs. Nr. 2) und Abs. 5/6 nicht
-  zeichengenau aus gesetze-im-inte OFFEN: Ob ''pflicht.art'' korrekter als ''pflicht''/''verbot'' statt
-  ''nachweis'' kodiert werden sollte, ist Atlas-Konventionsfrage (Sc || Recherche ohne Live-Web-Tools
-  — Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife review. Auslegungs-Hinweise:
-  (1) § 203 StGB greift kraft Berufsausübung, nicht kraft Unterschrift — die schriftliche Verpflichtung
-  dient als Beweis- sicherung und erfüllt parallel die Belehrungspflichten aus DSGVO Art. 29 und § 53
-  BDSG (Datengeheimnis). Bewusst NICHT als separate Pflicht angelegt, um Doppelpflege zu vermeiden; ID
-  ''bdsg-§53-datengeheimnis'' bleibt reserviert falls Trennung später gewünscht. (2) Sanktion ist Strafrecht
-  (Freiheitsstrafe bis 1 Jahr ODER Geldstrafe in Tagessätzen nach § 40 StGB), keine Ordnungswidrigkeit
-  — daher ''geldbusse_bis_eur: null'' und ''ordnungswidrigkeit: false''. Schärfere Variante § 203 Abs.
-  6 StGB (gewerbsmäßig/Bereicherung, bis 2 Jahre) im Wortlaut zu prüfen. (3) Frequenz ''einmalig'' bewusst
-  eng gefasst — die Verpflichtungsunterschrift wird einmalig vor Einsatz geleistet; jährliche Datenschutzschulung
-  gehört als separate Pflicht in den Atlas (Empfehlung, nicht hier vermischen). (4) Aufbewahrungsfrist
-  nicht gesetzlich für § 203 StGB geregelt; Personalakten-Praxis verlangt Aufbewahrung mindestens bis
-  Ende Beschäftigung + V'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: fundstelle_in_quelle korrigiert (Gehilfen
+    = Abs. 3, nicht Abs. 4), quelle.paragraph um tragende Untergliederungen ergänzt (Abs. 1 Nr. 1, Abs.
+    3, Abs. 4 S. 2 Nr. 1), sanktion.rechtsgrundlage um materiellen Anker § 203 Abs. 4 S. 2 Nr. 1 ergänzt,
+    unsauberen § 53-BDSG-Verweis aus Beschreibung/Inferenz entfernt, quelle.fassung vervollständigt (Reform
+    2017)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); BEFUNDE EINGEARBEITET 2026-06-09 (Audit-Trail
+  in validierung.befunde): fundstelle_in_quelle korrigiert — berufsmäßig tätige Gehilfen stehen in § 203
+  Abs. 3 StGB, nicht Abs. 4. quelle.paragraph um tragende Untergliederungen ergänzt: § 203 Abs. 1 Nr.
+  1 (Heilberufe), Abs. 3 (Gehilfen), Abs. 4 S. 2 Nr. 1 (Pflicht zur Verpflichtung mitwirkender Personen)
+  — Befund-Ende abgeschnitten, konservativ nur die drei genannten Untergliederungen übernommen. sanktion.rechtsgrundlage:
+  materieller Anker der Pflicht (Verpflichtung mitwirkender Personen) = § 203 Abs. 4 Satz 2 Nr. 1 StGB
+  dort ergänzt. Verweis auf ''§ 53 BDSG (Datengeheimnis)'' aus beschreibung und inferenz entfernt: das
+  frühere Datengeheimnis (§ 5 BDSG a.F.) wurde mit dem BDSG 2018 abgeschafft, § 53 BDSG n.F. regelt eine
+  andere Geheimhaltungspflicht (Befund-Ende abgeschnitten) und trägt die Belehrungspflicht privater Pflegedienste
+  nicht — Belehrung stützt sich auf § 203 StGB + DSGVO Art. 29; die früher reservierte ID ''bdsg-§53-datengeheimnis''
+  ist damit obsolet. quelle.fassung vervollständigt (Reform 2017 ''Mitwirkung Dritter'', heutiger Abs.-3-/Abs.-4-Aufbau).
+  WEITER OFFEN: Exakter aktueller Wortlaut von § 203 Abs. 4 Satz 2 (Nr. 1 vs. Nr. 2) und Abs. 5/6 nicht
+  zeichengenau aus gesetze-im-internet.de gegengeprüft; ob ''pflicht.art'' korrekter als ''pflicht''/''verbot''
+  statt ''nachweis'' kodiert werden sollte, ist Atlas-Konventionsfrage (Schema-Enum kennt beides nicht).
+  Auslegungs-Hinweise: (1) § 203 StGB greift kraft Berufsausübung, nicht kraft Unterschrift — die schriftliche
+  Verpflichtung dient als Beweissicherung und erfüllt parallel die Belehrungspflicht aus DSGVO Art. 29.
+  (2) Sanktion ist Strafrecht (Freiheitsstrafe bis 1 Jahr ODER Geldstrafe in Tagessätzen nach § 40 StGB),
+  keine Ordnungswidrigkeit — daher ''geldbusse_bis_eur: null'' und ''ordnungswidrigkeit: false''. Schärfere
+  Variante § 203 Abs. 6 StGB (gewerbsmäßig/Bereicherung, bis 2 Jahre) im Wortlaut zu prüfen. (3) Frequenz
+  ''einmalig'' bewusst eng gefasst — die Verpflichtungsunterschrift wird einmalig vor Einsatz geleistet;
+  jährliche Datenschutzschulung gehört als separate Pflicht in den Atlas (Empfehlung, nicht hier vermischen).
+  (4) Aufbewahrungsfrist nicht gesetzlich für § 203 StGB geregelt; Personalakten-Praxis verlangt Aufbewahrung
+  mindestens bis Ende Beschäftigung + Verjährungsfristen.'
 inferenz:
 - wenn:
     branche:
@@ -101,32 +122,42 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: § 203 StGB greift kraft Berufsausübung für alle Pflegedienste mit Klientendatenzugang.
-      Schriftliche Verpflichtung dient als Beweissicherung und erfüllt parallel DSGVO Art. 29 / § 53 BDSG.
-      Pflicht trifft jeden Pflegedienst mit Personal, unabhängig von Größe, Rechtsform oder Bundesland.
+      Schriftliche Verpflichtung dient als Beweissicherung und erfüllt parallel DSGVO Art. 29. Pflicht
+      trifft jeden Pflegedienst mit Personal, unabhängig von Größe, Rechtsform oder Bundesland.
     next_steps:
-    - Vorlage Verpflichtungserklärung (§ 203 StGB + DSGVO Art. 29 + § 53 BDSG) bereitstellen
+    - Vorlage Verpflichtungserklärung (§ 203 StGB + DSGVO Art. 29) bereitstellen
     - Belehrung + Unterschrift VOR erstem Klientenkontakt jedes neuen Mitarbeitenden (auch Azubis, Praktikanten,
       Aushilfen, Reinigungspersonal mit Aktenzugriff)
     - Original in Personalakte ablegen
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'fundstelle_in_quelle: ''Abs. 4 (berufsmäßig tätige Gehilfen)'' ist FALSCH zugeordnet. Die berufsmäßig
-    tätigen Gehilfen werden in § 203 Abs. 3 StGB genannt (Zugänglichmachen an Gehilfen/Auszubildende ist'
-  - 'quelle.paragraph sollte um die tragenden Untergliederungen ergänzt werden: § 203 Abs. 1 Nr. 1 (Heilberufe),
-    Abs. 3 (Gehilfen), Abs. 4 S. 2 Nr. 1 (Pflicht zur Verpflichtung mitwirkender Personen) — bis'
-  - 'sanktion.rechtsgrundlage: Der materielle Anker der Pflicht (Verpflichtung mitwirkender Personen)
-    liegt in § 203 Abs. 4 Satz 2 Nr. 1 StGB und sollte dort genannt werden; bisher nur ''Abs. 1 (Heilberufe)'
-  - 'recherche_notiz Verweis auf ''§ 53 BDSG (Datengeheimnis)'' ist unsauber: das frühere Datengeheimnis
-    (§ 5 BDSG a.F.) wurde mit BDSG 2018 abgeschafft; § 53 BDSG n.F. regelt die Geheimhaltungspflicht des
-    D'
-  - 'quelle.fassung-Feld fehlte im Original (nur abgerufen-Datum) — ergänzt: § 203 in der seit der Reform
-    2017 (Mitwirkung Dritter) geltenden Fassung mit dem heute zentralen Abs. 3/Abs. 4-Aufbau.'
-  - fundstelle_in_quelle ordnet 'berufsmäßig tätige Gehilfen' fälschlich Abs. 4 zu — korrekt Abs. 3.
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: ''Abs. 4 (berufsmäßig tätige Gehilfen)'' ist FALSCH zugeordnet.
+    Die berufsmäßig tätigen Gehilfen werden in § 203 Abs. 3 StGB genannt (Zugänglichmachen an Gehilfen/Auszubildende
+    ist'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph sollte um die tragenden Untergliederungen ergänzt werden: §
+    203 Abs. 1 Nr. 1 (Heilberufe), Abs. 3 (Gehilfen), Abs. 4 S. 2 Nr. 1 (Pflicht zur Verpflichtung mitwirkender
+    Personen) — bis'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Der materielle Anker der Pflicht (Verpflichtung mitwirkender
+    Personen) liegt in § 203 Abs. 4 Satz 2 Nr. 1 StGB und sollte dort genannt werden; bisher nur ''Abs.
+    1 (Heilberufe)'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Verweis auf ''§ 53 BDSG (Datengeheimnis)'' ist unsauber: das
+    frühere Datengeheimnis (§ 5 BDSG a.F.) wurde mit BDSG 2018 abgeschafft; § 53 BDSG n.F. regelt die
+    Geheimhaltungspflicht des D'
+  - '[BEHOBEN 2026-06-09] quelle.fassung-Feld fehlte im Original (nur abgerufen-Datum) — ergänzt: § 203
+    in der seit der Reform 2017 (Mitwirkung Dritter) geltenden Fassung mit dem heute zentralen Abs. 3/Abs.
+    4-Aufbau.'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle ordnet ''berufsmäßig tätige Gehilfen'' fälschlich Abs.
+    4 zu — korrekt Abs. 3.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

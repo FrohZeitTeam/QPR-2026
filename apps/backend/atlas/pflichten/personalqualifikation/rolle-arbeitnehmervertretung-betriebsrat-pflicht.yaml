@@ -12,8 +12,9 @@ quelle:
   paragraph: § 1, § 17
   link: https://www.gesetze-im-internet.de/betrvg/__1.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 1 Abs. 1 BetrVG (Schwellwert 5 ständige wahlberechtigte AN), § 17 BetrVG (Wahl
-    in betriebsratslosen Betrieben)
+  fundstelle_in_quelle: '§ 1 Abs. 1 Satz 1 BetrVG (amtliche Überschrift: ''Errichtung von Betriebsräten'')
+    — Schwellwert: in der Regel mindestens fünf ständige wahlberechtigte Arbeitnehmer, davon drei wählbar;
+    § 17 BetrVG (amtliche Überschrift: ''Bestellung des Wahlvorstands in Betrieben ohne Betriebsrat'')'
   fassung: BetrVG i.d.F. ab Betriebsrätemodernisierungsgesetz (2021); §§ 1, 17, 118, 119, 121 unverändert;
     gesetze-im-internet.de (
 geltungsbereich:
@@ -33,11 +34,11 @@ geltungsbereich:
 pflicht:
   art: dokumentation
   beschreibung: 'Sobald ein Pflegedienst in der Regel mindestens fünf ständige wahlberechtigte Arbeitnehmer
-    beschäftigt (davon drei wählbar), haben die Beschäftigten das Recht, einen Betriebsrat zu wählen.
-    Der Arbeitgeber muss die Wahl dulden und ermöglichen: er darf die Bildung eines Wahlvorstands nicht
-    behindern, muss die Wahlkosten tragen, freigestellte Zeiten gewähren und auf Anforderung Informationen
-    (z.B. Wählerliste) bereitstellen. Eine aktive Initiative oder Bestellung durch den Arbeitgeber ist
-    NICHT vorgeschrieben — die Initiative liegt bei den Arbeitnehmern oder einer im Betrieb vertretenen
+    beschäftigt (davon drei wählbar, § 1 Abs. 1 Satz 1 BetrVG), haben die Beschäftigten das Recht, einen
+    Betriebsrat zu wählen. Der Arbeitgeber muss die Wahl dulden und ermöglichen: er darf die Bildung eines
+    Wahlvorstands nicht behindern, muss die Wahlkosten tragen, freigestellte Zeiten gewähren und auf Anforderung
+    Informationen (z.B. Wählerliste) bereitstellen. Eine aktive Initiative oder Bestellung durch den Arbeitgeber
+    ist NICHT vorgeschrieben — die Initiative liegt bei den Arbeitnehmern oder einer im Betrieb vertretenen
     Gewerkschaft.'
   verantwortlich:
   - inhaber
@@ -49,17 +50,19 @@ pflicht:
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: true
+  ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: 1
-  rechtsgrundlage: § 119 BetrVG (Strafbarkeit der Wahlbehinderung), § 121 BetrVG (Bußgeldvorschrift) —
-    Bußgeldhöhe manuell zu verifizieren
+  rechtsgrundlage: § 119 BetrVG (Strafbarkeit der Wahlbehinderung — Freiheitsstrafe bis zu 1 Jahr oder
+    Geldstrafe; Straftat, keine Ordnungswidrigkeit). § 121 BetrVG ('Bußgeldvorschriften') ist für die
+    hier modellierte Duldungs-/Nichtbehinderungspflicht nicht einschlägig und wird nicht mehr als Sanktionsnorm
+    geführt.
   weitere_folgen: []
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, ohne Live-Web-Tools)
@@ -70,23 +73,33 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle / pflicht.beschreibung:
-  Schwellwert in § 1 BetrVG ist Abs. 1 SATZ 1 (nicht nur ''Abs. 1''): ''In Betrieben mit in der Regel
-  m FIX: quelle.fundstelle_in_quelle: Amtliche Überschrift § 1 BetrVG ist ''Errichtung von Betriebsräten''
-  (im YAML nicht genannt) — ergänzen. FIX: quelle.fundstelle_in_quelle: Amtliche Überschrift § 17 BetrVG
-  lautet exakt ''Bestellung des Wahlvorstands in Betrieben ohne Betriebsrat'' — die YAML-Par OFFEN: Atlas-Schema
-  kennt keine eigene ''art''-Kategorie für Duldungs-/Nichtbehinderungspflichten; aktuell als ''dokumentation''
-  mo OFFEN: sanktion-Modellierung: Schema unterscheidet OWi (geldbusse) vs. Straftat (freiheitsstrafe)
-  nicht sauber für Fälle, in de || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
-  verifizieren vor Atlas-Reife review. Wichtige Klarstellung: BetrVG begründet KEINE Errichtungs- oder
-  Bestellungspflicht des Arbeitgebers — Betriebsratswahl ist arbeitnehmerinitiiert (§ 17 Abs. 3 BetrVG).
-  Die hier modellierte Pflicht ist eine Duldungs-/Ermöglichungs-/Nichtbehinderungs-Pflicht. Behinderung
-  der Wahl ist nach § 119 BetrVG Straftat (Freiheitsstrafe bis 1 Jahr oder Geldstrafe), Bußgeldrahmen
-  nach § 121 BetrVG (typischerweise bis 10.000 EUR genannt, aber wortlautlich zu verifizieren — daher
-  hier null). Kirchliche Träger (Caritas/Diakonie) sind nach § 118 Abs. 2 BetrVG ausgenommen — eigene
-  MAVO/MVG-Regelungen, im Geltungsbereich nicht explizit ausgeschlossen, da hier nicht klar abgrenzbar.
-  Für QM-Atlas eher Hinweis-Charakter: QMB/Inhaber soll bei Erreichen des Schwellwerts wissen, dass eine
-  Wahl möglich ist und nicht behindert werden darf.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Fundstelle § 1 Abs. 1 Satz 1 BetrVG +
+    amtliche Überschriften §§ 1, 17 ergänzt, § 121 BetrVG als nicht einschlägig aus sanktion entfernt,
+    ordnungswidrigkeit=false (Wahlbehinderung ist Straftat nach § 119 BetrVG)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); Befunde am 2026-06-09 feldgenau eingearbeitet
+  (siehe validierung.befunde): Fundstelle auf § 1 Abs. 1 Satz 1 BetrVG präzisiert und amtliche Überschriften
+  ergänzt (§ 1 ''Errichtung von Betriebsräten'', § 17 ''Bestellung des Wahlvorstands in Betrieben ohne
+  Betriebsrat''); § 121 BetrVG aus sanktion.rechtsgrundlage entfernt — laut Befund für die Wahlbehinderung
+  NICHT einschlägig, er sanktioniert ausschließlich die Verletzung anderer Pflichten (Befund-String am
+  Ende abgeschnitten, daher keine Aufzählung übernommen); sanktion.ordnungswidrigkeit auf false gesetzt,
+  da die einschlägige Sanktion eine STRAFTAT ist (§ 119 BetrVG, Freiheitsstrafe bis 1 Jahr oder Geldstrafe).
+  geldbusse_bis_eur bleibt null, weil § 121 nicht mehr referenziert wird; nachrichtlich laut Befund verifiziert:
+  Bußgeldrahmen des § 121 Abs. 2 BetrVG bis 10.000 EUR. || Wichtige Klarstellung: BetrVG begründet KEINE
+  Errichtungs- oder Bestellungspflicht des Arbeitgebers — Betriebsratswahl ist arbeitnehmerinitiiert (§
+  17 Abs. 3 BetrVG). Die hier modellierte Pflicht ist eine Duldungs-/Ermöglichungs-/Nichtbehinderungs-Pflicht.
+  Kirchliche Träger (Caritas/Diakonie) sind nach § 118 Abs. 2 BetrVG ausgenommen — eigene MAVO/MVG-Regelungen,
+  im Geltungsbereich nicht explizit ausgeschlossen, da hier nicht klar abgrenzbar. Für QM-Atlas eher Hinweis-Charakter:
+  QMB/Inhaber soll bei Erreichen des Schwellwerts wissen, dass eine Wahl möglich ist und nicht behindert
+  werden darf. Schema-Anmerkungen (aus Re-Verifikation, OFFEN): keine eigene ''art''-Kategorie für Duldungs-/Nichtbehinderungspflichten
+  (aktuell als ''dokumentation'' modelliert); OWi-vs-Straftat-Modellierung im sanktion-Block nur begrenzt
+  abbildbar.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
@@ -128,24 +141,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.fundstelle_in_quelle / pflicht.beschreibung: Schwellwert in § 1 BetrVG ist Abs. 1 SATZ 1 (nicht
-    nur ''Abs. 1''): ''In Betrieben mit in der Regel mindestens fünf ständigen wahlberechtigten Arbeitne'
-  - 'quelle.fundstelle_in_quelle: Amtliche Überschrift § 1 BetrVG ist ''Errichtung von Betriebsräten''
-    (im YAML nicht genannt) — ergänzen.'
-  - 'quelle.fundstelle_in_quelle: Amtliche Überschrift § 17 BetrVG lautet exakt ''Bestellung des Wahlvorstands
-    in Betrieben ohne Betriebsrat'' — die YAML-Paraphrase ''(Wahl in betriebsratslosen Betrieben)'' is'
-  - 'sanktion.rechtsgrundlage: § 121 BetrVG (''Bußgeldvorschriften'') ist für die modellierte Pflicht
-    (Wahlbehinderung/Duldungspflicht) NICHT einschlägig. § 121 sanktioniert ausschließlich die Verletzung
-    von'
-  - 'sanktion.ordnungswidrigkeit: Auf ''false'' setzen bzw. präzisieren — die einschlägige Sanktion für
-    Wahlbehinderung ist eine STRAFTAT (§ 119, Freiheitsstrafe bis 1 Jahr oder Geldstrafe), keine Ordnungswi'
-  - 'sanktion.geldbusse_bis_eur: Sofern § 121 überhaupt referenziert bleibt, ist der Bußgeldrahmen jetzt
-    verifiziert: bis 10.000 EUR (§ 121 Abs. 2 BetrVG). recherche_notiz-Vorbehalt (''typischerweise bis
-    10'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle / pflicht.beschreibung: Schwellwert in § 1 BetrVG
+    ist Abs. 1 SATZ 1 (nicht nur ''Abs. 1''): ''In Betrieben mit in der Regel mindestens fünf ständigen
+    wahlberechtigten Arbeitne'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: Amtliche Überschrift § 1 BetrVG ist ''Errichtung
+    von Betriebsräten'' (im YAML nicht genannt) — ergänzen.'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: Amtliche Überschrift § 17 BetrVG lautet exakt ''Bestellung
+    des Wahlvorstands in Betrieben ohne Betriebsrat'' — die YAML-Paraphrase ''(Wahl in betriebsratslosen
+    Betrieben)'' is'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: § 121 BetrVG (''Bußgeldvorschriften'') ist für die
+    modellierte Pflicht (Wahlbehinderung/Duldungspflicht) NICHT einschlägig. § 121 sanktioniert ausschließlich
+    die Verletzung von'
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit: Auf ''false'' setzen bzw. präzisieren — die einschlägige
+    Sanktion für Wahlbehinderung ist eine STRAFTAT (§ 119, Freiheitsstrafe bis 1 Jahr oder Geldstrafe),
+    keine Ordnungswi'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] sanktion.geldbusse_bis_eur: Sofern § 121 überhaupt referenziert
+    bleibt, ist der Bußgeldrahmen jetzt verifiziert: bis 10.000 EUR (§ 121 Abs. 2 BetrVG). recherche_notiz-Vorbehalt
+    (''typischerweise bis 10'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

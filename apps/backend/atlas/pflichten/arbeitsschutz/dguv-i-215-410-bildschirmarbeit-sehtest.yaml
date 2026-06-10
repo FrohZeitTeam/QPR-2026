@@ -11,13 +11,14 @@ tags:
 quelle:
   gesetz: Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV), Anhang Teil 4 — Tätigkeiten an Bildschirmgeräten;
     konkretisiert durch DGUV Information 215-410
-  paragraph: Anhang Teil 4 Abs. 1 i.V.m. § 5 ArbMedVV
+  paragraph: Anhang Teil 4 Abs. 2 Nr. 1 i.V.m. § 5 ArbMedVV
   link: https://www.gesetze-im-internet.de/arbmedvv/anhang.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: ArbMedVV Anhang Teil 4 Abs. 1 (Angebotsvorsorge bei Tätigkeiten an Bildschirmgeräten);
-    DGUV I 215-410 Kapitel zu Vorsorge / Augenuntersuchung
+  fundstelle_in_quelle: ArbMedVV Anhang Teil 4 Abs. 2 Nr. 1 (Angebotsvorsorge bei Tätigkeiten an Bildschirmgeräten;
+    Abs. 1 betrifft dagegen Pflichtvorsorge); DGUV I 215-410 Kapitel zu Vorsorge / Augenuntersuchung
   fassung: ArbMedVV vom 18.12.2008 (BGBl. I S. 2768), zuletzt geändert durch Art. 1 der Verordnung vom
-    11.05.2026 (BGBl. 2026 I Nr.
+    11.05.2026 (BGBl. 2026 I Nr. 136; Umsetzung EU-RL 2024/869, CMR-Stoffe — diese Änderung berührt Anhang
+    Teil 4 / Bildschirmgeräte nicht)
 geltungsbereich:
   rechtsform:
   - alle
@@ -42,29 +43,32 @@ pflicht:
   - inhaber
   - pdl
   frequenz: anlassbezogen
-  erste_faelligkeit: 'vor Aufnahme einer Tätigkeit am Bildschirmarbeitsplatz; danach in regelmäßigen Abständen
-    (Praxis: meist alle 3 Jahre, ab 40 Jahren alle 5 Jahre — exakte Frequenz aus AMR 14.1 vor Atlas-Reife
-    verifizieren)'
+  erste_faelligkeit: vor Aufnahme einer Tätigkeit am Bildschirmarbeitsplatz; danach in regelmäßigen Abständen
+    (ArbMedVV nennt keine harte Frist; konkreten Turnus nach den geltenden Arbeitsmedizinischen Regeln
+    (AMR) mit dem Betriebsarzt festlegen — die frühere Angabe 'meist alle 3 Jahre, ab 40 Jahren alle 5
+    Jahre' war laut Validierung 2026-06-03 invertiert und veraltet und wurde entfernt)
   nachweis:
     typ: vorsorgekartei-eintrag-angebot-bildschirmarbeit
     format: digital-signiert
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 11 ArbMedVV i.V.m. § 25 ArbSchG — exakter Bußgeldrahmen vor Atlas-Reife manuell verifizieren
+  rechtsgrundlage: § 10 Abs. 1 Nr. 4 ArbMedVV ('Ordnungswidrigkeiten und Straftaten'; entgegen § 5 Abs.
+    1 Satz 1 eine Angebotsvorsorge nicht oder nicht rechtzeitig anbietet) i.V.m. § 25 Abs. 1 Nr. 1, Abs.
+    2 ArbSchG
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - dguv-v2-bestellung-betriebsarzt
-  - arbschg-§5-gefaehrdungsbeurteilung
+  - dguv-v2-betriebsaerztliche-betreuung
+  - arbschg-gefaehrdungsbeurteilung-§5
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Hinweis ArbMedVV Anhang Teil 4 / DGUV I 215-410; Sanktion und
@@ -76,25 +80,39 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FALSCHE OWi-NORM (KRITISCH): YAML nennt
-  2x ''§ 11 ArbMedVV'' (sanktion.rechtsgrundlage Z.52, recherche_notiz Z.74). Die geltende ArbMedVV (Stand
-  11.05.2 FIX: FALSCHER ABSATZ (paragraph, Z.14 + fundstelle_in_quelle Z.17): YAML verortet die Bildschirmvorsorge
-  in ''Anhang Teil 4 Abs. 1''. Abs. 1 ist jedoch Pflic FIX: BUSSGELDRAHMEN bestimmbar (geldbusse_bis_eur
-  Z.50 = null): Über § 25 Abs. 1 Nr. 1 i.V.m. § 25 Abs. 2 ArbSchG (Fassung seit 1.1.2021, Arbeitsschutzkont
-  OFFEN: aufbewahrung_jahre der Vorsorgekartei (§ 3 ArbMedVV) wurde nicht eigens verifiziert — YAML lässt
-  bewusst null; vor Atlas OFFEN: Der genaue Wortlaut von Anhang Teil 4 Abs. 2 Nr. 1 wurde über Sekundär-Wiedergaben
-  (gesetze-im-internet via WebFetch, sa || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
-  manuell verifizieren vor Atlas-Reife review. Kernpunkte: (1) ArbMedVV Anhang Teil 4 ist die rechtsverbindliche
-  Grundlage, DGUV I 215-410 ist konkretisierende Empfehlung. (2) Frequenz wurde konservativ auf anlassbezogen
-  gesetzt, da ArbMedVV-Wortlaut „in regelmäßigen Abständen" keine harte Frist nennt — die in der Praxis
-  verwendete 3/5-Jahres-Regel stammt aus den Arbeitsmedizinischen Regeln (AMR 14.1) und sollte vor Reife-Stufung
-  verifiziert werden. (3) Aufbewahrungsfrist der Vorsorgekartei (§ 3 ArbMedVV) ist gesondert geregelt
-  — Wert bewusst null gelassen statt geraten. (4) Sanktion: ArbMedVV § 11 listet ordnungswidrige Verstöße,
-  Bußgeldhöhe wird über § 25 ArbSchG vermittelt — exakte Maximalbuße (verbreitet kursiert 25.000 €, aber
-  NICHT belegt für genau diesen Tatbestand) bewusst leer (null). (5) Querverweis: ArbStättV Anhang Nr.
-  6 regelt die Bildschirmarbeitsplatz-Gestaltung (Beleuchtung, Reflexion etc.) — eigene Pflicht, hier
-  nicht abgebildet. (6) Abgrenzung Verwaltungskräfte im Pflegedienst: typischerweise Disposition/Tourenplanung,
-  Buchhaltung, PDL/QMB-Büro, Empfang — operativ tätige Pflegekräfte am'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: OWi-Norm auf § 10 Abs. 1 Nr. 4 ArbMedVV
+    korrigiert (§ 11 existiert nicht), Angebotsvorsorge in Anhang Teil 4 Abs. 2 Nr. 1 verortet, Bußgeldrahmen
+    5.000 Euro nach § 25 Abs. 2 ArbSchG live verifiziert, invertierte/veraltete Turnus-Angabe (3/5 Jahre)
+    entfernt, Fassungsangabe vervollständigt (11.05.2026, BGBl. 2026 I Nr. 136), Abhängigkeits-IDs auf
+    existierende Atlas-IDs korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09; ArbMedVV (§ 10, Anhang Teil 4, Vollzitat/Stand) und
+  ArbSchG § 25 am 2026-06-09 live gegen gesetze-im-internet.de geprüft. (1) OWi-Norm korrigiert: die geltende
+  ArbMedVV endet mit § 10 ''Ordnungswidrigkeiten und Straftaten'' — einschlägig ist § 10 Abs. 1 Nr. 4
+  (Angebotsvorsorge nicht oder nicht rechtzeitig angeboten), OWi im Sinne des § 25 Abs. 1 Nr. 1 ArbSchG;
+  das frühere Zitat ''§ 11 ArbMedVV'' war falsch. (2) Verortung korrigiert: Bildschirm-Angebotsvorsorge
+  steht in Anhang Teil 4 Abs. 2 Nr. 1 (Abs. 1 = Pflichtvorsorge). (3) Bußgeldrahmen: der Befund-String
+  war vor der Betragsangabe abgeschnitten; Live-Wortlaut § 25 Abs. 2 ArbSchG (Fassung seit 1.1.2021, Arbeitsschutzkontrollgesetz):
+  Fälle des Abs. 1 Nr. 1 bis 5.000 Euro (30.000 Euro nur für Abs. 1 Nr. 2 Buchst. a — vollziehbare Anordnungen)
+  → geldbusse_bis_eur = 5000. (4) Turnus-Angabe ''meist alle 3 Jahre, ab 40 Jahren alle 5 Jahre'' entfernt:
+  laut Befund invertiert gegenüber der historischen G-37-Regel und insgesamt veraltet (Befund-String abgeschnitten);
+  bewusst KEINE konkrete Ersatz-Frist gesetzt — Turnus nach den geltenden AMR mit dem Betriebsarzt festlegen,
+  vor Atlas-Reife gegen die aktuelle AMR verifizieren. (5) Fassungsangabe vervollständigt: zuletzt geändert
+  11.05.2026 (BGBl. 2026 I Nr. 136), Umsetzung EU-RL 2024/869 (CMR) — berührt Anhang Teil 4 nicht (Entwarnung
+  laut Befund). (6) Abhängigkeits-IDs auf existierende Atlas-IDs korrigiert: dguv-v2-betriebsaerztliche-betreuung
+  (statt nicht existenter ''dguv-v2-bestellung-betriebsarzt'') und arbschg-gefaehrdungsbeurteilung-§5
+  (statt nicht existenter ''arbschg-§5-gefaehrdungsbeurteilung''). Weiterhin offen: aufbewahrung_jahre
+  der Vorsorgekartei (§ 3 Abs. 4 ArbMedVV) bewusst null. Wortlaut Anhang Teil 4 Abs. 2 Nr. 1 am 2026-06-09
+  direkt auf gesetze-im-internet.de eingesehen (zuvor nur Sekundär-Wiedergabe). Querverweis: ArbStättV
+  Anhang Nr. 6 (Bildschirmarbeitsplatz-Gestaltung) = eigene Pflicht, hier nicht abgebildet. Abgrenzung
+  Verwaltungskräfte im Pflegedienst: Disposition/Tourenplanung, Buchhaltung, PDL/QMB-Büro, Empfang; operativ
+  tätige Pflegekräfte mit mobiler Doku gesondert bewerten.'
 inferenz:
 - wenn:
     branche:
@@ -118,7 +136,7 @@ inferenz:
       Tablet/mobile Doku).'
     next_steps:
     - Bildschirmarbeitsplaetze (Verwaltung, Disposition, Buchhaltung, PDL/QMB-Buero) inventarisieren
-    - 'Mit Betriebsarzt Angebotsvorsorge-Turnus vereinbaren (Praxis: 3 Jahre, ab 40 J. 5 Jahre)'
+    - Mit Betriebsarzt Angebotsvorsorge-Turnus nach den geltenden AMR-Fristen vereinbaren
     - Vorsorgekartei-Eintrag (Angebot/Wahrnehmung/Ablehnung) etablieren
 - wenn:
     branche:
@@ -162,23 +180,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'FALSCHE OWi-NORM (KRITISCH): YAML nennt 2x ''§ 11 ArbMedVV'' (sanktion.rechtsgrundlage Z.52, recherche_notiz
-    Z.74). Die geltende ArbMedVV (Stand 11.05.2026) endet mit § 10 ''Ordnungswidrigkeiten und Stra'
-  - 'FALSCHER ABSATZ (paragraph, Z.14 + fundstelle_in_quelle Z.17): YAML verortet die Bildschirmvorsorge
-    in ''Anhang Teil 4 Abs. 1''. Abs. 1 ist jedoch Pflichtvorsorge. Bildschirm-Angebotsvorsorge steht
-    in '''
-  - 'BUSSGELDRAHMEN bestimmbar (geldbusse_bis_eur Z.50 = null): Über § 25 Abs. 1 Nr. 1 i.V.m. § 25 Abs.
-    2 ArbSchG (Fassung seit 1.1.2021, Arbeitsschutzkontrollgesetz) beträgt der Höchstbetrag für Nr.-1-Tat'
-  - 'FREQUENZ INVERTIERT + VERALTET (erste_faelligkeit Z.42-43, next_steps Z.102, inferenz Z.102): YAML
-    sagt ''meist alle 3 Jahre, ab 40 Jahren alle 5 Jahre''. Das ist (a) gegenüber der historischen G-37-Alt'
-  - quelle.abgerufen Z.16 = '2026-05-31' auf '2026-06-03' aktualisieren (Re-Verifikationsdatum).
-  - 'Fassungsangabe ergänzen: quelle/historie sollten die geltende Fassung ''zuletzt geändert 11.05.2026
-    (BGBl. 2026 I Nr. 136)'' nennen; entwarnen, dass diese Änderung (EU-RL 2024/869, CMR) Anhang Teil
-    4 Bi'
+  - '[BEHOBEN 2026-06-09] FALSCHE OWi-NORM (KRITISCH): YAML nennt 2x ''§ 11 ArbMedVV'' (sanktion.rechtsgrundlage
+    Z.52, recherche_notiz Z.74). Die geltende ArbMedVV (Stand 11.05.2026) endet mit § 10 ''Ordnungswidrigkeiten
+    und Stra'
+  - '[BEHOBEN 2026-06-09] FALSCHER ABSATZ (paragraph, Z.14 + fundstelle_in_quelle Z.17): YAML verortet
+    die Bildschirmvorsorge in ''Anhang Teil 4 Abs. 1''. Abs. 1 ist jedoch Pflichtvorsorge. Bildschirm-Angebotsvorsorge
+    steht in '''
+  - '[BEHOBEN 2026-06-09] BUSSGELDRAHMEN bestimmbar (geldbusse_bis_eur Z.50 = null): Über § 25 Abs. 1
+    Nr. 1 i.V.m. § 25 Abs. 2 ArbSchG (Fassung seit 1.1.2021, Arbeitsschutzkontrollgesetz) beträgt der
+    Höchstbetrag für Nr.-1-Tat'
+  - '[BEHOBEN 2026-06-09] FREQUENZ INVERTIERT + VERALTET (erste_faelligkeit Z.42-43, next_steps Z.102,
+    inferenz Z.102): YAML sagt ''meist alle 3 Jahre, ab 40 Jahren alle 5 Jahre''. Das ist (a) gegenüber
+    der historischen G-37-Alt'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen Z.16 = ''2026-05-31'' auf ''2026-06-03''
+    aktualisieren (Re-Verifikationsdatum).'
+  - '[BEHOBEN 2026-06-09] Fassungsangabe ergänzen: quelle/historie sollten die geltende Fassung ''zuletzt
+    geändert 11.05.2026 (BGBl. 2026 I Nr. 136)'' nennen; entwarnen, dass diese Änderung (EU-RL 2024/869,
+    CMR) Anhang Teil 4 Bi'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

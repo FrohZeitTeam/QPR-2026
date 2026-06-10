@@ -26,7 +26,8 @@ geltungsbereich:
 pflicht:
   art: dokumentation
   beschreibung: Jeder ambulante Pflegedienst mit mindestens einem Beschäftigten muss für alle Tätigkeiten
-    eine schriftliche Gefährdungsbeurteilung erstellen — also systematisch ermitteln, welchen Gefahren
+    eine Gefährdungsbeurteilung erstellen und dokumentieren (die Dokumentationspflicht folgt aus § 6 ArbSchG;
+    § 5 selbst verlangt im Wortlaut keine Schriftform) — also systematisch ermitteln, welchen Gefahren
     die Mitarbeitenden bei der Arbeit ausgesetzt sind, und passende Schutzmaßnahmen ableiten. Pflichtbestandteile
     sind unter anderem Heben/Tragen von Patient:innen, Biostoffe und Stich-/Schnittverletzungen, Alleinarbeit
     beim Hausbesuch, Schichtdienst sowie ausdrücklich auch psychische Belastung (seit 2013-Novelle). Die
@@ -43,16 +44,17 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: 25000
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ArbSchG § 25 Abs. 1 Nr. 1 i.V.m. § 22 (nur bei Verstoß gegen vollziehbare Behörden-Anordnung)
+  rechtsgrundlage: ArbSchG § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. § 22 Abs. 3 (i.V.m. § 25 Abs. 2 für den
+    30.000-EUR-Rahmen) — nur bei Verstoß gegen vollziehbare Behörden-Anordnung
   weitere_folgen:
   - haftpflicht
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche memory-only, Quellen menschlich zu verifizieren)
@@ -63,22 +65,34 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: 25000 ->
-  30000. § 25 Abs. 2 ArbSchG nennt fuer den einschlaegigen Fall (Arbeitgeber, der einer vollziehbaren
-  Anordnung nac FIX: sanktion.rechtsgrundlage: ''ArbSchG § 25 Abs. 1 Nr. 1 i.V.m. § 22'' -> ''ArbSchG
-  § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. § 22 Abs. 3 (i.V.m. § 25 Abs. 2 fuer  FIX: recherche_notiz: ''Bussgeldrahmen
-  bis 25.000 EUR gemaess §25 Abs. 1 Nr. 1'' -> korrekt: bis 30.000 EUR gemaess § 25 Abs. 2 i.V.m. Abs.
-  1 Nr. 2 Buchst. a OFFEN: § 25 Abs. 2 ArbSchG: bestaetigt 30.000 EUR fuer Abs. 1 Nr. 2 Buchst. a; doppelt
-  gegen gesetze-im-internet.de und dejure. OFFEN: Aufbewahrungsfrist (aufbewahrung_jahre: null) korrekt:
-  ArbSchG/§ 6 beziffern keine feste Frist. Praxis/Aufsicht erwarten || Recherche ohne Live-Web-Tools —
-  Quellen-Links, §-Nummern und Geldbußen manuell verifizieren vor Atlas-Reife review. Frequenz bewusst
-  ''anlassbezogen'', da §5 ArbSchG keine feste Wiederholungsfrequenz nennt; laufende Anpassungspflicht
-  folgt aus §3 Abs. 1 S. 2 ArbSchG und DGUV V1 §3. Psychische Belastung ist seit Novelle 2013 in §5 Abs.
-  3 Nr. 6 ArbSchG ausdrücklich Pflichtbestandteil. Sanktion NICHT direkt aus §5, sondern erst nach vollziehbarer
-  Anordnung der Aufsichtsbehörde nach §22 (Bußgeldrahmen bis 25.000 € gemäß §25 Abs. 1 Nr. 1 ArbSchG).
-  Aufbewahrungsfrist im ArbSchG nicht beziffert — daher null. Verwandte Pflichten in eigenen YAMLs: ASiG-Bestellung
-  Betriebsarzt/FaSi, DGUV V1 §3 (parallele Rechtsgrundlage), Unterweisungspflicht nach §12 ArbSchG, BioStoffV-Gefährdungsbeurteilung
-  (speziellere Norm bei Biostoffen — lex specialis), TRBA 250 für Gesundheitsdienst.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Geldbuße 25.000 → 30.000 EUR (§ 25 Abs.
+    2 ArbSchG); rechtsgrundlage auf § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. § 22 Abs. 3 ArbSchG korrigiert;
+    Schriftform-Präzisierung (Dokumentationspflicht aus § 6 ArbSchG) in Beschreibung; recherche_notiz
+    bereinigt; atlas_reife prozessbedingt unverändert auf ''review'''
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); BEFUNDE EINGEARBEITET 2026-06-09 (Audit-Trail
+  in validierung.befunde): Bußgeldrahmen korrigiert — bis 30.000 EUR gemäß § 25 Abs. 2 i.V.m. Abs. 1 Nr.
+  2 Buchst. a ArbSchG (nicht 25.000 EUR; § 25 Abs. 1 Nr. 1 erfasst andere Tatbestände, Befund-String abgeschnitten
+  — doppelt gegen gesetze-im-internet.de und dejure bestätigt lt. Befund). Sanktion greift NICHT direkt
+  aus § 5, sondern erst nach vollziehbarer Anordnung der Aufsichtsbehörde nach § 22 Abs. 3. Präzisiert:
+  § 5 ArbSchG verlangt im Wortlaut keine Schriftform — die Dokumentationspflicht folgt aus § 6 ArbSchG
+  (Beschreibung angepasst, Befund-String abgeschnitten). quelle.abgerufen war bereits auf 2026-06-03 aktualisiert.
+  Hinweis zum Befund ''atlas_reife hebbar'': atlas_reife bleibt prozessbedingt auf ''review'' — Anhebung
+  erfolgt ausschließlich über scripts/freigeben.py nach menschlichem Sign-off; der im Befund genannte
+  Wert ''verifiziert'' existiert zudem nicht im Schema-Enum. Frequenz bewusst ''anlassbezogen'', da §
+  5 ArbSchG keine feste Wiederholungsfrequenz nennt; laufende Anpassungspflicht folgt aus § 3 Abs. 1 S.
+  2 ArbSchG und DGUV V1 § 3. Psychische Belastung ist seit Novelle 2013 in § 5 Abs. 3 Nr. 6 ArbSchG ausdrücklich
+  Pflichtbestandteil. OFFEN: Aufbewahrungsfrist (aufbewahrung_jahre: null) korrekt — ArbSchG/§ 6 beziffern
+  keine feste Frist; Praxis/Aufsicht erwarten gleichwohl Vorhaltung (Notiz-String abgeschnitten). Verwandte
+  Pflichten in eigenen YAMLs: ASiG-Bestellung Betriebsarzt/FaSi, DGUV V1 §3 (parallele Rechtsgrundlage),
+  Unterweisungspflicht nach §12 ArbSchG, BioStoffV-Gefährdungsbeurteilung (lex specialis bei Biostoffen),
+  TRBA 250 für Gesundheitsdienst.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -105,23 +119,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.geldbusse_bis_eur: 25000 -> 30000. § 25 Abs. 2 ArbSchG nennt fuer den einschlaegigen Fall
-    (Arbeitgeber, der einer vollziehbaren Anordnung nach § 22 Abs. 3 zuwiderhandelt = Abs. 1 Nr. 2 Buchst'
-  - 'sanktion.rechtsgrundlage: ''ArbSchG § 25 Abs. 1 Nr. 1 i.V.m. § 22'' -> ''ArbSchG § 25 Abs. 1 Nr.
-    2 Buchst. a i.V.m. § 22 Abs. 3 (i.V.m. § 25 Abs. 2 fuer den 30.000-EUR-Rahmen)''. § 25 Abs. 1 Nr.
-    1 erfasst'
-  - 'recherche_notiz: ''Bussgeldrahmen bis 25.000 EUR gemaess §25 Abs. 1 Nr. 1'' -> korrekt: bis 30.000
-    EUR gemaess § 25 Abs. 2 i.V.m. Abs. 1 Nr. 2 Buchst. a. Gleiche Korrektur wie sanktion-Felder; Notiz
-    ent'
-  - 'Optional/Praezisierung: pflicht.beschreibung + titel bezeichnen die GB als ''schriftliche Gefaehrdungsbeurteilung''.
-    § 5 selbst verlangt im Wortlaut keine Schriftform/Dokumentation; die Dokumentationspf'
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikationsdatum).'
-  - 'status.atlas_reife: ''entwurf'' -> nach Korrektur der Sanktions-Felder auf ''verifiziert'' hebbar
-    (Quellen live gegen gesetze-im-internet.de + dejure.org geprueft).'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: 25000 -> 30000. § 25 Abs. 2 ArbSchG nennt fuer den
+    einschlaegigen Fall (Arbeitgeber, der einer vollziehbaren Anordnung nach § 22 Abs. 3 zuwiderhandelt
+    = Abs. 1 Nr. 2 Buchst'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''ArbSchG § 25 Abs. 1 Nr. 1 i.V.m. § 22'' -> ''ArbSchG
+    § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. § 22 Abs. 3 (i.V.m. § 25 Abs. 2 fuer den 30.000-EUR-Rahmen)''.
+    § 25 Abs. 1 Nr. 1 erfasst'
+  - '[BEHOBEN 2026-06-09] recherche_notiz: ''Bussgeldrahmen bis 25.000 EUR gemaess §25 Abs. 1 Nr. 1''
+    -> korrekt: bis 30.000 EUR gemaess § 25 Abs. 2 i.V.m. Abs. 1 Nr. 2 Buchst. a. Gleiche Korrektur wie
+    sanktion-Felder; Notiz ent'
+  - '[BEHOBEN 2026-06-09] Optional/Praezisierung: pflicht.beschreibung + titel bezeichnen die GB als ''schriftliche
+    Gefaehrdungsbeurteilung''. § 5 selbst verlangt im Wortlaut keine Schriftform/Dokumentation; die Dokumentationspf'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikationsdatum).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] status.atlas_reife: ''entwurf'' -> nach Korrektur der
+    Sanktions-Felder auf ''verifiziert'' hebbar (Quellen live gegen gesetze-im-internet.de + dejure.org
+    geprueft).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

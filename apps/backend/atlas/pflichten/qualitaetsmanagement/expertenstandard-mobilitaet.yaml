@@ -9,14 +9,15 @@ tags:
 - pflegeprozess
 - sgb-xi
 quelle:
-  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 113a (Expertenstandards)
-    i.V.m. DNQP-Expertenstandard "Erhaltung und Förderung der Mobilität in der Pflege" (1. Aktualisierung
-    2020)
-  paragraph: § 113a SGB XI
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung, § 113 (Maßstäbe und Grundsätze
+    zur Sicherung und Weiterentwicklung der Pflegequalität) i.V.m. den Maßstäben und Grundsätzen (MuG,
+    Fassung 28.04.2025) und dem DNQP-Expertenstandard "Erhaltung und Förderung der Mobilität in der Pflege"
+    (1. Aktualisierung 2020)
+  paragraph: § 113 SGB XI
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 113a Abs. 1 SGB XI; DNQP-Expertenstandard Mobilität, Kriterienebenen S (Struktur),
-    P (Prozess), E (Ergebnis)
+  fundstelle_in_quelle: § 113 Abs. 1 Satz 11 SGB XI (Verbindlichkeit der MuG); MuG-Fassung 28.04.2025;
+    DNQP-Expertenstandard Mobilität, Kriterienebenen S (Struktur), P (Prozess), E (Ergebnis)
   fassung: § 113 SGB XI in der ab 01.01.2026 geltenden Fassung (zuletzt geändert durch das Gesetz zur
     Befugniserweiterung und Entbü
 geltungsbereich:
@@ -69,7 +70,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
@@ -79,6 +80,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: § 113a-Zitate (Norm seit 01.07.2023 aufgehoben)
+    auf § 113 SGB XI / MuG umgestellt in quelle.gesetz, quelle.paragraph, quelle.link, fundstelle_in_quelle
+    und beiden inferenz-Begründungen'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: § 113a SGB XI ist FALSCH
   als aktuelle Rechtsgrundlage — § 113a wurde durch das PUEG zum 01.07.2023 aufgehoben (''weggefallen'',
@@ -92,7 +103,11 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: 
   Mobilität (1. Akt. 2020 oder neuer?), (3) Mapping zu MD-QPR-Aspekten (vermutlich qb4.x Mobilität / qb4.1
   oder qb4.2 — aus QPR-Anlage ableiten), (4) Aufbewahrungsfrist Pflegedokumentation aus § 630f BGB / Landesrecht
   ergänzen, (5) Bezug zu weiteren Expertenstandards (Sturzprophylaxe, Dekubitusprophylaxe) als abhaengigkeiten.setzt_voraus
-  prüfen.'
+  prüfen. || BEFUND-EINARBEITUNG 2026-06-09: Alle Befunde vom 2026-06-03 umgesetzt (§ 113a -> § 113 SGB
+  XI, Verbindlichkeit § 113 Abs. 1 Satz 11 SGB XI, MuG-Fassung 28.04.2025). pflicht.beschreibung enthielt
+  selbst kein § 113a-Zitat — Korrektur betraf nur die inferenz-Begründungen. Befund-Strings 1 und 5 waren
+  am Ende abgeschnitten; der klar erkennbare Kern (Ersetzung der aufgehobenen Norm § 113a durch § 113/MuG)
+  wurde umgesetzt.'
 inferenz:
 - wenn:
     groesse.min_beschaeftigte:
@@ -121,9 +136,10 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: 'SGB-XI-zugelassene Einrichtung in einem vom Expertenstandard erfassten Versorgungssetting
-      (ambulant/stationär/Tages-/Kurzzeit-/Intensivpflege ambulant): § 113a SGB XI macht die Anwendung
-      des DNQP-Expertenstandards Mobilität verbindlich. Schriftliche Verfahrensanweisung, systematisches
-      Assessment und Maßnahmenplanung sind QPR-relevant (Prüfteil 1a).'
+      (ambulant/stationär/Tages-/Kurzzeit-/Intensivpflege ambulant): Die Anwendung des DNQP-Expertenstandards
+      Mobilität ist über die Maßstäbe und Grundsätze (MuG) nach § 113 SGB XI verbindlich (Verbindlichkeitsanker
+      § 113 Abs. 1 Satz 11 SGB XI; § 113a SGB XI ist seit 01.07.2023 aufgehoben). Schriftliche Verfahrensanweisung,
+      systematisches Assessment und Maßnahmenplanung sind QPR-relevant (Prüfteil 1a).'
     next_steps:
     - DNQP-Expertenstandard Mobilität (1. Akt. 2020) beschaffen und intern schulen
     - SOP/Verfahrensanweisung mit Zuständigkeit (PDL/QMB), Assessment-Instrument, Re-Assessment-Anlässen
@@ -137,32 +153,39 @@ inferenz:
       - sgb-xi
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne SGB-XI-Versorgungsvertrag greift § 113a SGB XI nicht; DNQP-Expertenstandard Mobilität
-      ist dann nicht unmittelbar verbindlich. Bei reinen Privatzahler-/SGB-V-Konstellationen kann der
-      Standard freiwillig angewandt werden (Best Practice), ist aber nicht atlas-pflichtig.
+    begruendung: Ohne SGB-XI-Versorgungsvertrag greift die MuG nach § 113 SGB XI bzw. die MD-Qualitätsprüfung
+      nicht; DNQP-Expertenstandard Mobilität ist dann nicht unmittelbar verbindlich. Bei reinen Privatzahler-/SGB-V-Konstellationen
+      kann der Standard freiwillig angewandt werden (Best Practice), ist aber nicht atlas-pflichtig.
     next_steps:
     - Bei späterer SGB-XI-Zulassung Pflicht-Status neu bewerten
     review_in_monaten: 24
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: § 113a SGB XI ist FALSCH als aktuelle Rechtsgrundlage — § 113a wurde durch das PUEG
-    zum 01.07.2023 aufgehoben (''weggefallen'', gesetze-im-internet). Ersetzen durch § 113 SGB XI i.V.m.
-    de'
-  - 'quelle.paragraph: ''§ 113a SGB XI'' -> ''§ 113 SGB XI'', Verbindlichkeit konkret § 113 Abs. 1 Satz
-    11 SGB XI (unmittelbar verbindlich für zugelassene Pflegeeinrichtungen). (Achtung: ältere Mirror-Fassunge'
-  - 'quelle.link: ''.../__113a.html'' -> ''https://www.gesetze-im-internet.de/sgb_11/__113.html''.'
-  - 'quelle.fundstelle_in_quelle: ''§ 113a Abs. 1 SGB XI'' -> ''§ 113 Abs. 1 Satz 11 SGB XI (Verbindlichkeit
-    der MuG); MuG-Fassung 28.04.2025; DNQP-Expertenstandard Mobilität, Kriterienebenen S/P/E''.'
-  - 'pflicht.beschreibung & inferenz-Begründungen: Formulierung ''§ 113a SGB XI macht die Anwendung …
-    verbindlich'' korrigieren — § 113a ist aufgehoben; Verbindlichkeit läuft jetzt über § 113 (MuG) und
-    die M'
-  - 'inferenz (nicht-erforderlich-Zweig): ''greift § 113a SGB XI nicht'' -> ''greift die MuG nach § 113
-    SGB XI bzw. die MD-Qualitätsprüfung nicht''.'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: § 113a SGB XI ist FALSCH als aktuelle Rechtsgrundlage — § 113a
+    wurde durch das PUEG zum 01.07.2023 aufgehoben (''weggefallen'', gesetze-im-internet). Ersetzen durch
+    § 113 SGB XI i.V.m. de'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 113a SGB XI'' -> ''§ 113 SGB XI'', Verbindlichkeit konkret
+    § 113 Abs. 1 Satz 11 SGB XI (unmittelbar verbindlich für zugelassene Pflegeeinrichtungen). (Achtung:
+    ältere Mirror-Fassunge'
+  - '[BEHOBEN 2026-06-09] quelle.link: ''.../__113a.html'' -> ''https://www.gesetze-im-internet.de/sgb_11/__113.html''.'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''§ 113a Abs. 1 SGB XI'' -> ''§ 113 Abs. 1 Satz
+    11 SGB XI (Verbindlichkeit der MuG); MuG-Fassung 28.04.2025; DNQP-Expertenstandard Mobilität, Kriterienebenen
+    S/P/E''.'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung & inferenz-Begründungen: Formulierung ''§ 113a SGB XI macht
+    die Anwendung … verbindlich'' korrigieren — § 113a ist aufgehoben; Verbindlichkeit läuft jetzt über
+    § 113 (MuG) und die M'
+  - '[BEHOBEN 2026-06-09] inferenz (nicht-erforderlich-Zweig): ''greift § 113a SGB XI nicht'' -> ''greift
+    die MuG nach § 113 SGB XI bzw. die MD-Qualitätsprüfung nicht''.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

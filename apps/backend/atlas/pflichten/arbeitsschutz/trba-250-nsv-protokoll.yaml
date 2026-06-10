@@ -11,12 +11,13 @@ tags:
 - arbeitsmedizinische-vorsorge
 quelle:
   gesetz: TRBA 250 (Biologische Arbeitsstoffe im Gesundheitswesen und in der Wohlfahrtspflege) i.V.m.
-    ArbMedVV § 5a und SGB VII § 34
-  paragraph: TRBA 250 Pkt. 4.2.5 / 6; ArbMedVV § 5a; SGB VII § 34
+    ArbMedVV (arbeitsmedizinische Vorsorge nach Exposition) und SGB VII § 34 (Ermächtigungsnorm Durchgangsarzt-Verfahren)
+  paragraph: TRBA 250 Abschnitt 6; ArbMedVV (Vorsorge nach Exposition); SGB VII § 34
   link: https://www.baua.de/DE/Angebote/Regelwerk/TRBA/TRBA-250.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: TRBA 250 Abschnitt 6 (Maßnahmen nach Exposition); ArbMedVV § 5a (Vorsorge nach
-    Exposition)
+  fundstelle_in_quelle: 'TRBA 250 Abschnitt 6 (Maßnahmen nach Exposition); ArbMedVV: arbeitsmedizinische
+    Vorsorge nach Exposition — die frühere Verortung ''§ 5a'' war falsch (§ 5a ArbMedVV = Wunschvorsorge);
+    SGB VII § 34 ist Ermächtigungsnorm für das D-Arzt-Verfahren der UV-Träger, keine unmittelbare Vorstellungspflicht'
   fassung: TRBA 250 Fassung vom März 2014, zuletzt geändert/Berichtigung November 2025 (BAuA/GMBl)
 geltungsbereich:
   rechtsform:
@@ -49,20 +50,21 @@ pflicht:
   nachweis:
     typ: nsv-einzelfall-dokumentation-plus-verbandbuch-plus-d-arzt-bericht
     format: pdf
-    aufbewahrung_jahre: 40
+    aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: BioStoffV § 19 (OWiG) bei fehlender Betriebsanweisung/Maßnahmen nach Exposition; SGB
-    VII bei unterlassener Unfallanzeige
+  rechtsgrundlage: BioStoffV § 20 Abs. 1 (Ordnungswidrigkeiten) i.V.m. ArbSchG § 25 — Geldbuße bis 5.000
+    EUR nach § 25 Abs. 2 ArbSchG — bei fehlender Betriebsanweisung/Maßnahmen nach Exposition; SGB VII
+    bei unterlassener Unfallanzeige
   weitere_folgen:
   - haftpflicht
   - schadensersatz
 abhaengigkeiten:
   setzt_voraus:
-  - biostoffv-gefaehrdungsbeurteilung
-  - hygieneplan-ifsg
+  - biostoffv-gefaehrdungsbeurteilung-pflege
+  - ifsg-hygieneplan-§36
 md_qpr_aspekt:
   betrifft: []
   pruefteil: []
@@ -70,7 +72,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle Lebenszyklus, KI-Recherche ohne Live-Web-Tools)
@@ -80,6 +82,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktionsnorm auf BioStoffV § 20 Abs.
+    1 korrigiert (statt § 19), Bußgeld 5.000 EUR (§ 25 Abs. 2 ArbSchG) gesetzt, ArbMedVV-§-5a-Fehlzitat
+    entfernt, TRBA 250 Pkt. 4.2.5 aus quelle.paragraph entfernt, SGB VII § 34 als Ermächtigungsnorm gekennzeichnet,
+    aufbewahrung_jahre 40 → null (gilt nur für ärztliche Vorsorgeakte), setzt_voraus-IDs auf existierende
+    Atlas-IDs korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: YAML
   zitiert ''BioStoffV § 19 (OWiG)''. § 19 BioStoffV = ''Ausschuss fuer Biologische Arbeitsstoffe (ABAS)''
@@ -95,7 +109,17 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   BioStoffV § 19 / ChemG § 28 verifizieren. (4) D-Arzt-Pflicht koppelt an SGB VII § 34 — in der Pflege
   wegen PEP-Zeitfenster faktisch immer indiziert; SOP-Formulierung bewusst „sofortige Vorstellung". (5)
   Eigene SOP vs. Bestandteil Hygieneplan/Betriebsanweisung § 14 BioStoffV — hier als eigenständige Verfahrensanweisung
-  modelliert, weil prüf- und schulungsrelevant abgrenzbar.'
+  modelliert, weil prüf- und schulungsrelevant abgrenzbar. || BEFUND-EINARBEITUNG 2026-06-09: (a) nachweis.aufbewahrung_jahre
+  von 40 auf null gesetzt — 40 Jahre gelten für die ÄRZTLICHE Vorsorgedokumentation nach § 7 ArbMedVV
+  (beim Arzt), nicht zwingend für die arbeitgeberseitige NSV-Doku/das Verbandbuch (DGUV-Praxis Verbandbuch
+  meist 5 Jahre); der Befund war am Stringende abgeschnitten, eine belegte arbeitgeberseitige Frist liegt
+  nicht vor → konservativ null. (b) ArbMedVV-Verortung: ''§ 5a'' entfernt (= Wunschvorsorge); die korrekte
+  Verortung der Post-Expositions-Vorsorge laut Befund (AfAMed) war abgeschnitten → ohne §-Angabe gekennzeichnet,
+  vor Freigabe präzisieren. (c) TRBA 250 Pkt. 4.2.5 (Prävention von NSV, VOR dem Ereignis) aus quelle.paragraph
+  entfernt — eigenständige Präventionspflicht, nicht diese Pflicht. (d) SGB VII § 34 als Ermächtigungsnorm
+  gekennzeichnet; der Befund-Teil zur tatsächlichen Grundlage der D-Arzt-Vorstellungspflicht war abgeschnitten.
+  (e) setzt_voraus-IDs existierten nicht im Atlas und wurden auf die existierenden IDs biostoffv-gefaehrdungsbeurteilung-pflege
+  und ifsg-hygieneplan-§36 korrigiert.'
 inferenz:
 - wenn:
     branche:
@@ -132,8 +156,10 @@ inferenz:
     status_vorschlag: erforderlich
     begruendung: Jeder Pflegedienst mit Beschäftigten in den genannten Settings hat Umgang mit potenziell
       infektiösem Material (Kanülen, Lanzetten, Wundversorgung). TRBA 250 Pkt. 6 i.V.m. BioStoffV § 13
-      verlangt eine schriftliche Verfahrensanweisung für Maßnahmen nach Exposition; SGB VII § 34 macht
-      die D-Arzt-Vorstellung pflichtig. Aufbewahrung 40 Jahre nach ArbMedVV.
+      verlangt eine schriftliche Verfahrensanweisung für Maßnahmen nach Exposition; die D-Arzt-Vorstellung
+      läuft über das Durchgangsarzt-Verfahren der UV-Träger (Ermächtigungsnorm SGB VII § 34). Aufbewahrungsfristen
+      — ärztliche Vorsorgedokumentation 40 Jahre beim Arzt (§ 7 ArbMedVV); Frist für die arbeitgeberseitige
+      NSV-Doku/Verbandbuch offen (DGUV-Praxis Verbandbuch meist 5 Jahre).
     next_steps:
     - SOP 'Vorgehen nach Nadelstich-/Schnittverletzung' erstellen
     - Nächstgelegene D-Arzt-Praxis identifizieren und in SOP fixieren
@@ -144,23 +170,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage FALSCH: YAML zitiert ''BioStoffV § 19 (OWiG)''. § 19 BioStoffV = ''Ausschuss
-    fuer Biologische Arbeitsstoffe (ABAS)'' — keine Sanktionsnorm. Korrekte OWi-Norm = § 20 Abs. 1 BioStof'
-  - 'sanktion.geldbusse_bis_eur FALSCH null: korrekt 5000 (EUR) gem. § 25 Abs. 2 ArbSchG; LV 61 listet
-    z.B. fehlende Betriebsanweisung § 14 Abs. 1 BioStoffV mit 1.500-4.000 EUR je Schutzstufe.'
-  - 'quelle.gesetz/paragraph: ''ArbMedVV § 5a (Vorsorge nach Exposition)'' IRREFUEHREND. § 5a ArbMedVV
-    = ''Wunschvorsorge'' (allg. Anspruch auf Wunsch-Vorsorge). Post-Expositions-Massnahme/PEP ist laut
-    AfAMed '
-  - 'quelle.paragraph ''TRBA 250 Pkt. 4.2.5 / 6'': Pkt. 4.2.5 = ''Praevention von Nadelstichverletzungen''
-    (sichere Instrumente, VOR dem Ereignis) — eigenstaendige Praeventionspflicht, NICHT die hier modellier'
-  - SGB VII § 34 = 'Durchfuehrung der Heilbehandlung' — Ermaechtigungsnorm fuer das Durchgangsarztverfahren
-    der UV-Traeger, KEINE unmittelbare patientenseitige D-Arzt-Vorstellungspflicht. D-Arzt-Vorstellu
-  - 'nachweis.aufbewahrung_jahre: 40 Jahre gilt fuer die AERZTLICHE Vorsorgedokumentation nach § 7 ArbMedVV
-    (Arzt), nicht zwingend fuer die arbeitgeberseitige NSV-Einzelfall-Doku/Verbandbuch. Aufbewahrung '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: YAML zitiert ''BioStoffV § 19 (OWiG)''. § 19
+    BioStoffV = ''Ausschuss fuer Biologische Arbeitsstoffe (ABAS)'' — keine Sanktionsnorm. Korrekte OWi-Norm
+    = § 20 Abs. 1 BioStof'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur FALSCH null: korrekt 5000 (EUR) gem. § 25 Abs. 2
+    ArbSchG; LV 61 listet z.B. fehlende Betriebsanweisung § 14 Abs. 1 BioStoffV mit 1.500-4.000 EUR je
+    Schutzstufe.'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz/paragraph: ''ArbMedVV § 5a (Vorsorge nach Exposition)'' IRREFUEHREND.
+    § 5a ArbMedVV = ''Wunschvorsorge'' (allg. Anspruch auf Wunsch-Vorsorge). Post-Expositions-Massnahme/PEP
+    ist laut AfAMed '
+  - '[BEHOBEN 2026-06-09] quelle.paragraph ''TRBA 250 Pkt. 4.2.5 / 6'': Pkt. 4.2.5 = ''Praevention von
+    Nadelstichverletzungen'' (sichere Instrumente, VOR dem Ereignis) — eigenstaendige Praeventionspflicht,
+    NICHT die hier modellier'
+  - '[BEHOBEN 2026-06-09] SGB VII § 34 = ''Durchfuehrung der Heilbehandlung'' — Ermaechtigungsnorm fuer
+    das Durchgangsarztverfahren der UV-Traeger, KEINE unmittelbare patientenseitige D-Arzt-Vorstellungspflicht.
+    D-Arzt-Vorstellu'
+  - '[BEHOBEN 2026-06-09] nachweis.aufbewahrung_jahre: 40 Jahre gilt fuer die AERZTLICHE Vorsorgedokumentation
+    nach § 7 ArbMedVV (Arzt), nicht zwingend fuer die arbeitgeberseitige NSV-Einzelfall-Doku/Verbandbuch.
+    Aufbewahrung '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

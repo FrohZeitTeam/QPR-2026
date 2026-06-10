@@ -72,6 +72,8 @@ done
 PCOUNT=$(find "$TARGET_DIR/pflichten" -name "*.yaml" ! -name "_index.yaml" | wc -l | tr -d ' ')
 MASTER=$(grep -L "alias_of:" $(find "$TARGET_DIR/pflichten" -name "*.yaml" ! -name "_index.yaml") 2>/dev/null | wc -l | tr -d ' ')
 ALIASES=$((PCOUNT - MASTER))
+# Schema-Version aus dem gespiegelten Schema ableiten (vorher fälschlich 0.2.0 hartkodiert)
+SCHEMA_VERSION=$(grep -o '#v[0-9.]*' "$TARGET_DIR/pflichten/_schema.json" | head -1 | sed 's/^#v//')
 
 # VERSION-Datei aktualisieren
 cat > "$TARGET_DIR/VERSION" <<EOF
@@ -83,7 +85,7 @@ pflichten_count: $PCOUNT
 master_pflichten: $MASTER
 aliase: $ALIASES
 templates_count: ${TCOUNT:-0}
-schema_version: 0.2.0
+schema_version: ${SCHEMA_VERSION:-unbekannt}
 profil_vocabulary_version: 0.1.0
 EOF
 

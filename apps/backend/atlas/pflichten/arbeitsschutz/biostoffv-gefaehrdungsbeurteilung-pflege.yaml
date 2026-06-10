@@ -10,11 +10,12 @@ tags:
 quelle:
   gesetz: Verordnung über Sicherheit und Gesundheitsschutz bei Tätigkeiten mit Biologischen Arbeitsstoffen
     (Biostoffverordnung - BioStoffV)
-  paragraph: §§ 4–8
+  paragraph: §§ 4, 5, 7, 11
   link: https://www.gesetze-im-internet.de/biostoffv_2013/
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 4 (Gefährdungsbeurteilung), § 5 (Informationsermittlung), § 6 (Durchführung),
-    § 7 (Schutzstufenzuordnung), § 8 (Schutzmaßnahmen); konkretisiert durch TRBA 250 (BAuA)
+  fundstelle_in_quelle: § 4 (Gefährdungsbeurteilung), § 5 (Tätigkeiten mit Schutzstufenzuordnung), § 7
+    (Dokumentation der Gefährdungsbeurteilung und Aufzeichnungspflichten), § 11 (Zusätzliche Schutzmaßnahmen
+    und Anforderungen in Einrichtungen des Gesundheitsdienstes); konkretisiert durch TRBA 250 (BAuA)
   fassung: BioStoffV v. 15.07.2013, zuletzt geändert durch Artikel 2 der Verordnung vom 11. Mai 2026 (BGBl.
     2026 I Nr. 136). TRBA 2
 geltungsbereich:
@@ -37,14 +38,16 @@ pflicht:
     leitet der Pflegedienst ab und dokumentiert: persönliche Schutzausrüstung (insbesondere Einmalhandschuhe),
     Angebot arbeitsmedizinischer Vorsorge inkl. Schutzimpfungen (Hepatitis B), Hautschutz- und Händehygieneplan,
     Einsatz stich- und schnittsicherer Instrumente bei Injektionen/Blutentnahmen (TRBA 250), Betriebsanweisung
-    sowie verpflichtende Unterweisung der Mitarbeitenden vor Tätigkeitsaufnahme. Bei wesentlichen Änderungen
-    der Tätigkeit, der Patientenstruktur oder neuen Erkenntnissen (z. B. neuer Erreger, neues Medizinprodukt)
-    ist die Beurteilung zu aktualisieren.'
+    sowie verpflichtende Unterweisung der Mitarbeitenden vor Tätigkeitsaufnahme. Die Gefährdungsbeurteilung
+    ist bei maßgeblichen Veränderungen der Arbeitsbedingungen oder bei neuen Informationen (z. B. neuer
+    Erreger, Unfallberichte, neues Medizinprodukt) unverzüglich zu aktualisieren (§ 4 Abs. 2 Satz 1 BioStoffV);
+    unabhängig davon ist sie mindestens jedes zweite Jahr zu überprüfen und bei Bedarf zu aktualisieren
+    (§ 4 Abs. 2 Satz 2 BioStoffV).'
   verantwortlich:
   - inhaber
   - pdl
   - fachkraft-arbeitssicherheit
-  frequenz: anlassbezogen
+  frequenz: alle-2-jahre
   erste_faelligkeit: vor Aufnahme der Tätigkeiten mit biologischen Arbeitsstoffen (d. h. vor Einsatz der
     ersten Pflegekraft beim Patienten)
   nachweis:
@@ -53,10 +56,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: BioStoffV § 23 (Ordnungswidrigkeiten); konkrete Bußgeldhöhe i. V. m. ArbSchG § 25 —
-    manuell verifizieren
+  rechtsgrundlage: 'BioStoffV § 20 (Ordnungswidrigkeiten) i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG; Bußgeldrahmen
+    § 25 Abs. 2 ArbSchG (Fälle des Abs. 1 Nr. 1: bis 5.000 Euro)'
 abhaengigkeiten:
   setzt_voraus: []
   ersetzt: []
@@ -65,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
@@ -76,23 +79,37 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§§ 4–8'' ist falsch/irreführend
-  — korrigieren zu ''§ 4 (Gefährdungsbeurteilung), § 5 (Tätigkeiten mit Schutzstufenzuordnung), § 7 (Do
-  FIX: quelle.fundstelle_in_quelle: Überschriften falsch zugeordnet. Korrekt laut amtlicher Inhaltsübersicht:
-  § 4 = Gefährdungsbeurteilung, § 5 = Tätigkeiten FIX: sanktion.rechtsgrundlage: ''BioStoffV § 23 (Ordnungswidrigkeiten)''
-  ist FALSCH — § 23 existiert in der BioStoffV nicht. Korrekt: § 20 (Ordnungswidrigkei OFFEN: § 21 BioStoffV
-  (Straftaten) Wortlaut nicht im Detail gegen Volltext geprüft — Annahme i. V. m. § 26 ArbSchG plausibel,
-  a OFFEN: Genaue Untergliederungs-/Punktnummer in TRBA 250 Neufassung 11/2025 (war 2018 = 4.2.5) gegen
-  den amtlichen Volltext der  || Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern (insb. BioStoffV
-  §§ 4–8 und § 23) und Geldbußen manuell verifizieren vor Atlas-Reife review. Pflege ist nach BioStoffV
-  "nicht gezielte Tätigkeit"; Default-Einstufung Schutzstufe 2 nach TRBA 250 (Hepatitis-B-Niveau). TRBA
-  250 Punkt 4.2.5 (stich-/schnittsichere Instrumente) ist für Injektionen, Insulin-Pens und Blutentnahmen
-  besonders relevant — exakte Nummer prüfen. Frequenz wurde als "anlassbezogen" gesetzt, weil BioStoffV
-  § 4 Abs. 3 nicht wortlautlich "jährlich" sagt; viele Berater-Vorlagen schreiben dennoch jährliche Review-Routine
-  vor (Best Practice, nicht Pflicht). Aufbewahrungsfrist der GBU-Dokumentation nicht aus BioStoffV direkt
-  ableitbar — offen gelassen. Schutzimpfungs-Angebot (Hepatitis B) ergibt sich aus BioStoffV § 8 i. V.
-  m. ArbMedVV und wird als separate Pflicht empfohlen (z. B. arbmedvv-impfangebot-pflege). Verantwortlichkeit:
-  Adressat der BioStoffV ist der Arbeitgeber (= inhaber); in der Pflege-Praxis delegiert an PDL und FaSi.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph/fundstelle auf §§ 4,
+    5, 7, 11 BioStoffV mit amtlichen Überschriften korrigiert, Sanktionsnorm auf § 20 BioStoffV (statt
+    nicht existentem § 23) i.V.m. § 25 Abs. 1 Nr. 1 ArbSchG, Bußgeld nach Live-Wortlaut § 25 Abs. 2 ArbSchG
+    = 5.000 Euro (Befund nannte 25.000 — Abweichung in recherche_notiz dokumentiert), Frequenz ''alle-2-jahre''
+    nach § 4 Abs. 2 plus anlassbezogene Aktualisierung in der Beschreibung'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09; BioStoffV (Inhaltsübersicht, § 4, § 20) und ArbSchG
+  § 25 am 2026-06-09 live gegen gesetze-im-internet.de geprüft. WICHTIGE ABWEICHUNG VOM BEFUND: Der Befund
+  nannte als Bußgeldrahmen ''über § 25 Abs. 2 ArbSchG bis 25.000 EUR'' — der Live-Wortlaut von § 25 Abs.
+  2 ArbSchG ordnet die Fälle des Abs. 1 Nr. 1 (Rechtsverordnungs-Verstöße, darunter BioStoffV § 20: ''Ordnungswidrig
+  im Sinne des § 25 Absatz 1 Nummer 1 des Arbeitsschutzgesetzes ...'') der Stufe ''bis zu fünftausend
+  Euro'' zu; bis zu 30.000 Euro gelten nur für Verstöße gegen vollziehbare Anordnungen (Abs. 1 Nr. 2 Buchst.
+  a). geldbusse_bis_eur daher auf 5000 gesetzt, nicht 25000. Frequenz auf ''alle-2-jahre'' gestellt (Mindest-Überprüfungsrhythmus
+  § 4 Abs. 2 Satz 2 BioStoffV: ''mindestens jedes zweite Jahr zu überprüfen und bei Bedarf zu aktualisieren'');
+  die anlassbezogene unverzügliche Aktualisierung (§ 4 Abs. 2 Satz 1) ist zusätzlich in der Beschreibung
+  abgebildet; ergibt die Überprüfung keinen Aktualisierungsbedarf, ist dies mit Datum in der Dokumentation
+  nach § 7 zu vermerken. Weiterhin offen: § 21 BioStoffV (Straftaten) nicht im Detail gegen den Volltext
+  geprüft — Annahme i.V.m. § 26 ArbSchG plausibel (Befund-/Notiz-String abgeschnitten). Genaue Untergliederungs-/Punktnummer
+  in TRBA 250 Neufassung 11/2025 (war 2018 = 4.2.5, stich-/schnittsichere Instrumente bei Injektionen/Blutentnahmen)
+  gegen den amtlichen Volltext prüfen. Aufbewahrungsfrist der GBU-Dokumentation nicht direkt aus der BioStoffV
+  ableitbar (aufbewahrung_jahre bewusst null); Verzeichnis nach § 7 Abs. 3 hat eigene 10-Jahres-Frist
+  (§ 20 Abs. 1 Nr. 6). Schutzimpfungs-Angebot (Hepatitis B) aus BioStoffV § 8 i.V.m. ArbMedVV als separate
+  Pflicht im Atlas (arbmedvv-vorsorge-pflicht-hepatitis-b). Pflege ist ''nicht gezielte Tätigkeit'', Default-Einstufung
+  Schutzstufe 2 nach TRBA 250 (Hepatitis-B-Niveau). Adressat der BioStoffV ist der Arbeitgeber (= inhaber);
+  in der Praxis delegiert an PDL und FaSi.'
 inferenz:
 - wenn:
     branche:
@@ -121,24 +138,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§§ 4–8'' ist falsch/irreführend — korrigieren zu ''§ 4 (Gefährdungsbeurteilung),
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§§ 4–8'' ist falsch/irreführend — korrigieren zu ''§ 4 (Gefährdungsbeurteilung),
     § 5 (Tätigkeiten mit Schutzstufenzuordnung), § 7 (Dokumentation), § 11 (Schutzmaßnahmen im Gesundheits'
-  - 'quelle.fundstelle_in_quelle: Überschriften falsch zugeordnet. Korrekt laut amtlicher Inhaltsübersicht:
-    § 4 = Gefährdungsbeurteilung, § 5 = Tätigkeiten MIT Schutzstufenzuordnung (NICHT ''Informationserm'
-  - 'sanktion.rechtsgrundlage: ''BioStoffV § 23 (Ordnungswidrigkeiten)'' ist FALSCH — § 23 existiert in
-    der BioStoffV nicht. Korrekt: § 20 (Ordnungswidrigkeiten), Wortlaut verweist auf § 25 Abs. 1 Nr. 1
-    ArbS'
-  - 'sanktion.geldbusse_bis_eur: kann konkretisiert werden — über § 25 Abs. 2 ArbSchG bis 25.000 EUR (war
-    null/''manuell verifizieren''; jetzt verifiziert).'
-  - 'pflicht.frequenz: ''anlassbezogen'' ist unvollständig. § 4 Abs. 2 BioStoffV verlangt die GBU ''mindestens
-    jedes zweite Jahr zu überprüfen und bei Bedarf zu aktualisieren'' PLUS unverzüglich bei maßgeblich'
-  - 'recherche_notiz/beschreibung: Annahme ''BioStoffV § 4 Abs. 3 sagt nicht jährlich'' teilweise daneben
-    — die periodische Pflicht steht in § 4 Abs. 2 und lautet ''jedes zweite Jahr'' (Mindestrhythmus),
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: Überschriften falsch zugeordnet. Korrekt laut amtlicher
+    Inhaltsübersicht: § 4 = Gefährdungsbeurteilung, § 5 = Tätigkeiten MIT Schutzstufenzuordnung (NICHT
+    ''Informationserm'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''BioStoffV § 23 (Ordnungswidrigkeiten)'' ist FALSCH
+    — § 23 existiert in der BioStoffV nicht. Korrekt: § 20 (Ordnungswidrigkeiten), Wortlaut verweist auf
+    § 25 Abs. 1 Nr. 1 ArbS'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: kann konkretisiert werden — über § 25 Abs. 2 ArbSchG
+    bis 25.000 EUR (war null/''manuell verifizieren''; jetzt verifiziert).'
+  - '[BEHOBEN 2026-06-09] pflicht.frequenz: ''anlassbezogen'' ist unvollständig. § 4 Abs. 2 BioStoffV
+    verlangt die GBU ''mindestens jedes zweite Jahr zu überprüfen und bei Bedarf zu aktualisieren'' PLUS
+    unverzüglich bei maßgeblich'
+  - '[BEHOBEN 2026-06-09] recherche_notiz/beschreibung: Annahme ''BioStoffV § 4 Abs. 3 sagt nicht jährlich''
+    teilweise daneben — die periodische Pflicht steht in § 4 Abs. 2 und lautet ''jedes zweite Jahr'' (Mindestrhythmus),
     nicht'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

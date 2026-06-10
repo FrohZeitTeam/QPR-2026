@@ -56,7 +56,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -79,6 +79,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Saarland
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): JA — und das ist der entscheidende SL-Sonderfall:
   Anders als die meisten Bundesländer (und anders als die §36-IfSG-Erwartung, dass der reguläre ambulante
   Dienst NICHT vom Heimrecht erfasst ist) hat das Saarland mit der Novelle 2017 die Heimaufsicht ERSTMALS
@@ -86,3 +90,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): JA — und das ist der
   und Definition ''selbstorganisiert'' konnten nicht final verifiziert werden — die offizielle Ge | OFFEN:
   Konkrete Kriterien, ab wann eine ambulant betreute WG als ''selbstorganisiert'' (= ausgenommen) vs.
   ''nicht selbstorganisiert/anbieterverantwortet'' (= er'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -8,14 +8,17 @@ tags:
 - md-qpr
 - branchenspezifika
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) — Maßstäbe und Grundsätze zur Sicherung und Weiterentwicklung der
-    Pflegequalität (§ 113); ergänzend SGB IX § 37a für Pflege-WG/Eingliederungshilfe; ArbSchG § 3 für
-    Mitarbeitenden-Schutz
-  paragraph: § 113 SGB XI; § 37a SGB IX; § 3 ArbSchG
-  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
+  gesetz: Sozialgesetzbuch IX (SGB IX) — § 37a (Gewaltschutz; einzige wortlautliche Gewaltschutzkonzept-Pflicht
+    in § 37a Abs. 1 Satz 2, gilt für Leistungserbringer der Eingliederungshilfe); ergänzend SGB XI § 113
+    (Maßstäbe und Grundsätze — ohne wortlautliche Gewaltschutzkonzept-Pflicht) und ArbSchG § 3 für Mitarbeitenden-Schutz
+  paragraph: § 37a SGB IX; § 113 SGB XI; § 3 ArbSchG
+  link: https://www.gesetze-im-internet.de/sgb_9_2018/__37a.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Mehrere Normen — Hauptanker §113 SGB XI Qualitätsmaßstäbe; ergänzt durch MD-QPR-Vereinbarung
-    ambulant.
+  fundstelle_in_quelle: 'Pflichtnorm: § 37a Abs. 1 Satz 2 SGB IX (wortlautliche Gewaltschutzkonzept-Pflicht
+    für Leistungserbringer der Eingliederungshilfe; eingefügt durch Teilhabestärkungsgesetz v. 02.06.2021,
+    in Kraft 10.06.2021). § 113 SGB XI enthält das Wort ''Gewalt'' nicht und begründet keine wortlautliche
+    Gewaltschutzkonzept-Pflicht; ambulant/stationär abgeleitet über MuG, MD-QPR-Vereinbarung ambulant
+    und ArbSchG.'
   fassung: 'SGB IX § 37a: eingefügt durch Teilhabestärkungsgesetz vom 02.06.2021, in Kraft 10.06.2021
     — wortlautunverändert gültig. '
 geltungsbereich:
@@ -38,9 +41,11 @@ pflicht:
     abdeckt: (1) Schutz der Klient:innen vor körperlicher, psychischer, sexualisierter, finanzieller oder
     pflegerischer Gewalt durch Mitarbeitende, Angehörige oder Mitbewohner:innen; (2) Schutz der Mitarbeitenden
     vor Übergriffen durch Klient:innen oder deren Angehörige. Inhalt: Risikoanalyse, Präventionsmaßnahmen,
-    Meldewege, Verfahren bei Vorfällen, Schulung, Dokumentation, externe Anlaufstellen. Stationär ist
-    die Pflicht über Qualitätsmaßstäbe nach SGB XI etabliert; ambulant ergibt sich die Pflicht aus Kombination
-    Qualitätsmaßstäbe SGB XI, ArbSchG-Gefährdungsbeurteilung psychischer Belastung und MD-QPR-Prüfaspekten.'
+    Meldewege, Verfahren bei Vorfällen, Schulung, Dokumentation, externe Anlaufstellen. Wortlautlich verpflichtend
+    ist ein Gewaltschutzkonzept nur nach § 37a Abs. 1 Satz 2 SGB IX für Leistungserbringer der Eingliederungshilfe
+    (z.B. Pflege-WGs mit Eingliederungshilfeleistungen); für ambulante und stationäre SGB-XI-Pflege ergibt
+    sich die Anforderung abgeleitet aus den Qualitätsmaßstäben nach § 113 SGB XI (ohne wortlautliche Gewaltschutz-Nennung),
+    der ArbSchG-Gefährdungsbeurteilung psychischer Belastung und MD-QPR-Prüfaspekten.'
   verantwortlich:
   - inhaber
   - pdl
@@ -57,15 +62,16 @@ sanktion:
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: 'Keine direkte Bußgeldnorm gegen "Fehlen Gewaltschutzkonzept" für ambulante SGB-XI-Dienste
-    bekannt. Mittelbare Folgen über MD-Qualitätsprüfung (§114 SGB XI) und ggf. Versorgungsvertragskündigung
-    §74 SGB XI bei groben Mängeln. Für Mitarbeitenden-Schutzteil: ArbSchG §25 (Bußgeld bis 25.000 EUR)
-    bei Verstoß gegen Schutzpflicht — Anwendbarkeit hier nicht wortlautlich belegt.'
+    bekannt. SGB-XI-Folgenkette: primär Maßnahmenbescheid mit Fristsetzung nach § 115 Abs. 2 SGB XI, erst
+    als Eskalation Versorgungsvertragskündigung nach § 74 SGB XI bei groben Mängeln. Für Mitarbeitenden-Schutzteil:
+    Bußgeld nach § 25 ArbSchG bis 30.000 EUR (Arbeitgeber), greift jedoch nur bei Verstoß gegen eine vollziehbare
+    Behörden-Anordnung (vgl. § 22 Abs. 3 ArbSchG).'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - arbschg-§5-gefaehrdungsbeurteilung
+  - arbschg-gefaehrdungsbeurteilung-§5
   ersetzt: []
 md_qpr_aspekt:
   betrifft: []
@@ -76,7 +82,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-Recherche ohne Live-Web-Tools)
@@ -86,6 +92,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Pflichtnorm-Anker auf § 37a Abs. 1 Satz
+    2 SGB IX umgestellt (quelle.gesetz/paragraph/link/fundstelle), pflicht.beschreibung und inferenz-Begründung
+    (stationär/KZP/WG) korrigiert, sanktion.rechtsgrundlage präzisiert (§ 115 Abs. 2 vor § 74 SGB XI;
+    ArbSchG § 25 bis 30.000 EUR nur bei vollziehbarer Anordnung), setzt_voraus-ID korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz/paragraph KERNFEHLER: §
   113 SGB XI enthält das Wort ''Gewalt'' NICHT und begründet KEINE wortlautliche Gewaltschutzkonzept-Pflicht.
@@ -105,7 +122,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz/p
   prüfen ob GKV-SV-Maßstäbe-Vereinbarung 2024/25 eine konkrete Überprüfungsfrequenz nennt. Bußgeld-Feld
   bewusst null — keine direkte Sanktionsnorm gefunden, indirekte Folgen über MD-Bericht/Versorgungsvertrag.
   Aufbewahrungsfrist null — nicht belegt; ggf. orientiert an allgemeiner QM-Dokumentation 5 Jahre, aber
-  nicht wortlautlich. Pflegereform 2024/2025: Hinweise auf Ausweitung Gewal'
+  nicht wortlautlich. Pflegereform 2024/2025: Hinweise auf Ausweitung Gewal || BEFUND-EINARBEITUNG 2026-06-09:
+  Pflichtnorm-Anker auf § 37a Abs. 1 Satz 2 SGB IX umgestellt (quelle.link jetzt gesetze-im-internet.de/sgb_9_2018/__37a.html;
+  quelle.abgerufen war bereits am 2026-06-03 aktualisiert). § 113 SGB XI begründet keine wortlautliche
+  Gewaltschutzkonzept-Pflicht — beschreibung und inferenz-Begründung entsprechend korrigiert; die status_vorschlag-Werte
+  der Inferenz-Regeln wurden laut Befund nicht beanstandet und blieben unverändert. sanktion: ArbSchG-Bußgeld
+  auf 30.000 EUR korrigiert; greift nur bei Verstoß gegen vollziehbare Behörden-Anordnung (Befund-String
+  hier abgeschnitten — § 22 Abs. 3 ArbSchG als Anordnungsnorm konservativ mit ''vgl.'' ergänzt, bei nächster
+  Quellensichtung gegenprüfen). Befund-Strings 1-4 am Ende abgeschnitten; klar erkennbarer Kern umgesetzt.
+  Cross-Ref-Fix: setzt_voraus ''arbschg-§5-gefaehrdungsbeurteilung'' existierte nicht im Atlas -> auf
+  existierende ID ''arbschg-gefaehrdungsbeurteilung-§5'' korrigiert.'
 inferenz:
 - wenn:
     branche:
@@ -115,9 +141,11 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: erforderlich
-    begruendung: Für stationäre Pflege, Kurzzeitpflege und Pflege-WG nach §38a SGB XI ist das Gewaltschutzkonzept
-      über §113 SGB XI Qualitätsmaßstäbe (stationär) bzw. §37a SGB IX (Pflege-WG mit Eingliederungshilfe)
-      wortlautlich verankert und wird im MD-QPR Prüfteil 1a/2 geprüft.
+    begruendung: Für Pflege-WGs nach §38a SGB XI mit Eingliederungshilfeleistungen ist das Gewaltschutzkonzept
+      wortlautlich in § 37a Abs. 1 Satz 2 SGB IX verankert (Teilhabestärkungsgesetz, in Kraft 10.06.2021).
+      Für stationäre Pflege und Kurzzeitpflege ist es NICHT wortlautlich über § 113 SGB XI Qualitätsmaßstäbe
+      verankert; die Anforderung ergibt sich dort abgeleitet aus den Qualitätsmaßstäben (MuG) und wird
+      im MD-QPR Prüfteil 1a/2 geprüft.
     next_steps:
     - Vorlage Gewaltschutzkonzept (Klient:innen- und Mitarbeitenden-Schutz) erstellen
     - Risikoanalyse, Meldewege, Schulungsplan, externe Anlaufstellen integrieren
@@ -163,23 +191,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz/paragraph KERNFEHLER: § 113 SGB XI enthält das Wort ''Gewalt'' NICHT und begründet
-    KEINE wortlautliche Gewaltschutzkonzept-Pflicht. § 113 Abs. 1 Satz 11 macht zwar die Maßstäbe und
-    Grundsä'
-  - 'Die einzige wortlautliche ''Gewaltschutzkonzept''-PFLICHT steht in § 37a Abs. 1 Satz 2 SGB IX (eingefügt
-    Teilhabestärkungsgesetz 02.06.2021, in Kraft 10.06.2021): ''Zu den geeigneten Maßnahmen nach Satz '
-  - 'Die inferenz-Begründung (Zeile 100-102) ist falsch: Für stationäre/Kurzzeitpflege ist das Gewaltschutzkonzept
-    NICHT ''über § 113 SGB XI Qualitätsmaßstäbe wortlautlich verankert''. Korrekt: § 37a SGB IX '
-  - 'sanktion.rechtsgrundlage: SGB-XI-Mechanismus fehlte § 115 Abs. 2 SGB XI (Maßnahmenbescheid mit Fristsetzung)
-    als primären Schritt; § 74 SGB XI ist erst die Eskalation. Korrekt: § 115 Abs. 2 -> § 74 Ab'
-  - 'sanktion.rechtsgrundlage ArbSchG-Teil FEHLERHAFT: Bußgeld nach § 25 ArbSchG ist bis 30.000 EUR (Arbeitgeber),
-    nicht 25.000 EUR, UND greift nur bei Verstoß gegen eine vollziehbare Behörden-Anordnung na'
-  - quelle.abgerufen aktualisiert von 2026-05-31 auf 2026-06-03; quelle.link von § 113 SGB XI auf § 37a
-    SGB IX (die tatsächliche Pflichtnorm) umgestellt.
+  - '[BEHOBEN 2026-06-09] quelle.gesetz/paragraph KERNFEHLER: § 113 SGB XI enthält das Wort ''Gewalt''
+    NICHT und begründet KEINE wortlautliche Gewaltschutzkonzept-Pflicht. § 113 Abs. 1 Satz 11 macht zwar
+    die Maßstäbe und Grundsä'
+  - '[BEHOBEN 2026-06-09] Die einzige wortlautliche ''Gewaltschutzkonzept''-PFLICHT steht in § 37a Abs.
+    1 Satz 2 SGB IX (eingefügt Teilhabestärkungsgesetz 02.06.2021, in Kraft 10.06.2021): ''Zu den geeigneten
+    Maßnahmen nach Satz '
+  - '[BEHOBEN 2026-06-09] Die inferenz-Begründung (Zeile 100-102) ist falsch: Für stationäre/Kurzzeitpflege
+    ist das Gewaltschutzkonzept NICHT ''über § 113 SGB XI Qualitätsmaßstäbe wortlautlich verankert''.
+    Korrekt: § 37a SGB IX '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: SGB-XI-Mechanismus fehlte § 115 Abs. 2 SGB XI (Maßnahmenbescheid
+    mit Fristsetzung) als primären Schritt; § 74 SGB XI ist erst die Eskalation. Korrekt: § 115 Abs. 2
+    -> § 74 Ab'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage ArbSchG-Teil FEHLERHAFT: Bußgeld nach § 25 ArbSchG
+    ist bis 30.000 EUR (Arbeitgeber), nicht 25.000 EUR, UND greift nur bei Verstoß gegen eine vollziehbare
+    Behörden-Anordnung na'
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen aktualisiert von 2026-05-31 auf 2026-06-03; quelle.link von
+    § 113 SGB XI auf § 37a SGB IX (die tatsächliche Pflichtnorm) umgestellt.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

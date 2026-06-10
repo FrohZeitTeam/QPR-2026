@@ -49,7 +49,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -70,6 +70,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Hessen
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): JA — anders als die meisten Länder-Heimgesetze
   erfasst das HGBP regulaere ambulante Dienste ausdruecklich. § 2 Abs. 1 Satz 1 Nr. 2 unterstellt dem
   Gesetz die "Betreuung oder Pflege von Betreuungs- und Pflegebeduerftigen in ambulanter Form (ambulante
@@ -77,3 +81,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): JA — anders als die 
   ''anbieterverantwortet'' im Gesetzeswortlaut (wie z.B. in WTG-Laendern formuliert); die Trennung von
   Mi | OFFEN: Konkrete bauliche und personelle Mindestwerte (Fachkraftquote, Raumgroessen) stehen nicht
   im HGBP selbst, sondern in der HGBPAV bzw. Heimmindestbauver'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

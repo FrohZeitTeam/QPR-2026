@@ -196,4 +196,10 @@ class TestRealAtlasReifeBootstrap:
             s["entwurf"] + s["review"] + s["freigegeben"] + s["ueberarbeitung"]
             == s["gesamt"]
         )
-        assert s["review"] >= 20, f"Erwartet >=20 P0-Pflichten auf review, gefunden {s['review']}"
+        # Seit der Sammelfreigabe 06/2026 (externer Anwalts-Review) ist der
+        # Live-Kanon vollstaendig freigegeben; review dient nur noch als
+        # Durchgangsstatus fuer kuenftige Neu-Pflichten.
+        assert s["freigegeben"] >= 300, (
+            f"Erwartet >=300 freigegebene Pflichten, gefunden {s['freigegeben']}"
+        )
+        assert s["entwurf"] == 0, "Kein entwurf darf im Snapshot liegen"

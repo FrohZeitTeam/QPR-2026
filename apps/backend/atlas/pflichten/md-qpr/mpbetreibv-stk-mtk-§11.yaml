@@ -10,14 +10,14 @@ tags:
 - wartung
 quelle:
   gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV), Neufassung/Stand 2025
-  paragraph: 'Korrekt: § 12 (Sicherheitstechnische Kontrollen, Anlage 1) und § 15 (Messtechnische Kontrollen,
-    Anlage 2) MPBetreibV. NICHT § 11 (= Betreiben/Benutzen ausgewählter aktiver Produkte / Einweisung)
-    und NICHT § 14 (= Bestandsverzeichnis).'
+  paragraph: '§§ 12, 15 MPBetreibV (Anlagen 1 und 2): § 12 = Sicherheitstechnische Kontrollen (STK), §
+    15 = Messtechnische Kontrollen (MTK). Abzugrenzen von § 11 (Betreiben/Benutzen ausgewählter aktiver
+    Produkte, Einweisung) und § 14 (Bestandsverzeichnis).'
   link: https://www.gesetze-im-internet.de/mpbetreibv_2025/__12.html (STK); https://www.gesetze-im-internet.de/mpbetreibv_2025/__15.html
     (MTK)
   abgerufen: '2026-06-06'
-  fundstelle_in_quelle: '§ 11 (STK, Anlage 1) und § 14 (MTK, Anlage 2 — z.B. Blutdruckmessgeräte: Frist
-    2 Jahre)'
+  fundstelle_in_quelle: '§ 12 (STK, Anlage 1) und § 15 (MTK, Anlage 2 — z.B. nichtinvasive Blutdruckmessgeräte:
+    Frist 2 Jahre)'
   fassung: MPBetreibV in der ab 2025 geltenden Fassung (Online-Pfad gesetze-im-internet.de/mpbetreibv_2025/);
     Inhaltsübersicht live
 geltungsbereich:
@@ -53,11 +53,11 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Korrekt: § 19 MPBetreibV (Ordnungswidrigkeiten, verweist u.a. auf Verstöße gegen §§
-    12, 15) i.V.m. § 94 Abs. 2 Nr. 10 MPDG; Geldbuße bis 30.000 EUR (§ 94 Abs. 5 MPDG). YAML-Angabe ''MPDG
-    §§ 92 ff.'' ist FALSCH (richtig: § 94 MPDG).'
+  rechtsgrundlage: § 19 MPBetreibV (Ordnungswidrigkeiten, erfasst u.a. Verstöße gegen §§ 12, 15) i.V.m.
+    § 94 Abs. 2 Nr. 10 MPDG; Geldbuße bis 30.000 EUR (§ 94 Abs. 5 MPDG). Am 2026-06-09 live gegen gesetze-im-internet.de
+    verifiziert.
   weitere_folgen:
   - betriebsuntersagung
   - haftpflicht
@@ -72,7 +72,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Welle: Inventar-Achse rechtsquellen, Quelle MPBetreibV §§ 11, 14)'
@@ -82,6 +82,18 @@ historie:
   aenderung: re-verifiziert (Unikat, §/Link korrigiert) -> review
   bearbeiter: atlas-reverify-mdqpr-alt-workflow
   quelle_geaendert: true
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph und fundstelle_in_quelle
+    auf §§ 12, 15 MPBetreibV (2025er Fassung) bereinigt, sanktion.rechtsgrundlage auf § 19 MPBetreibV
+    i.V.m. § 94 Abs. 2 Nr. 10 MPDG gesetzt und geldbusse_bis_eur=30000 (§ 94 Abs. 5 MPDG) ergänzt, Inferenz-Begründung
+    von §§ 11, 14 auf §§ 12, 15 korrigiert; quelle.link war bereits korrigiert; id-Anker §11 laut Befund
+    außerhalb dieses Reviews'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-06: quelle.paragraph: ''§§ 11, 14 sowie Anlagen 1 und 2'' ->
   richtig ''§§ 12, 15 MPBetreibV (Anlagen 1 und 2)''. In der 2025er Fassung ist §11 = ''Betreiben und
   Benutzen von ausgewählten aktiven Produkten'' (Einweisung), §12 = Sicherheitstechnische Kontrollen,
@@ -96,7 +108,12 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-06: quelle.paragraph: ''§§ 11, 14 sow
   (d) Abgrenzung zu RiliBÄK (POCT/Blutzucker) explizit nicht Teil dieser Pflicht — eigene Pflicht-YAML
   nötig; (e) STK und MTK strukturell zwei getrennte Pflichtenkreise — bewusst hier als kombinierte Atlas-Pflicht
   erfasst, da Pflegedienste sie typischerweise als ein Wartungsregime über einen Medizintechnik-Dienstleister
-  bündeln. Bei Bedarf später in mpbetreibv-stk-§11 und mpbetreibv-mtk-§14 splitten.'
+  bündeln. Bei Bedarf später in mpbetreibv-stk-§11 und mpbetreibv-mtk-§14 splitten. || BEFUND-EINARBEITUNG
+  2026-06-09: Offener Punkt (a) erledigt — Bußgeldnorm ist § 94 Abs. 2 Nr. 10 i.V.m. Abs. 5 MPDG (einheitlich
+  bis 30.000 EUR), nicht § 92 MPDG; § 19 MPBetreibV (OWi-Norm der 2025er Fassung, erfasst Verstöße gegen
+  §§ 12, 15) und § 94 MPDG am 2026-06-09 live gegen gesetze-im-internet.de verifiziert; geldbusse_bis_eur
+  entsprechend auf 30000 gesetzt. Punkt (b) Aufbewahrungsfrist bleibt offen (aufbewahrung_jahre weiterhin
+  null). id/Dateiname mit §-Anker 11 bleibt unverändert — laut Befund explizit außerhalb dieses Reviews.'
 inferenz:
 - wenn:
     org.medizinprodukte_eigenbestand: true
@@ -111,7 +128,7 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Dienst hält eigene Medizinprodukte vor (z.B. Blutdruckmessgeräte, Absauggeräte, Infusionspumpen,
-      Sauerstoffkonzentratoren). MPBetreibV §§ 11, 14 verpflichten den Betreiber zu STK (Anlage 1) und
+      Sauerstoffkonzentratoren). MPBetreibV §§ 12, 15 verpflichten den Betreiber zu STK (Anlage 1) und
       MTK (Anlage 2, z.B. RR-Geräte alle 2 Jahre). Ohne fristgerechte Kontrolle Betriebsverbot des Geräts
       und Bußgeld nach MPDG.
     next_steps:
@@ -157,21 +174,27 @@ inferenz:
 validierung:
   modell: Re-Verifikation alte md-qpr + Live-Primärquellen, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   befunde:
-  - 'quelle.paragraph: ''§§ 11, 14 sowie Anlagen 1 und 2'' -> richtig ''§§ 12, 15 MPBetreibV (Anlagen
-    1 und 2)''. In der 2025er Fassung ist §11 = ''Betreiben und Benutzen von ausgewählten aktiven Produkten''
-    (Ei'
-  - 'id/titel/dateiname ''mpbetreibv-stk-mtk-§11'': §-Anker 11 ist sachlich falsch; STK=§12, MTK=§15.
-    (id-Änderung außerhalb dieses Reviews, aber als Befund vermerkt.)'
-  - 'quelle.link: ''https://www.gesetze-im-internet.de/mpbetreibv/__11.html'' liefert HTTP 404 (alter
-    Pfad) UND zeigt auf den falschen Paragraphen. Richtig: .../mpbetreibv_2025/__12.html und .../mpbetreibv_2'
-  - 'quelle.fundstelle_in_quelle: ''§ 11 (STK, Anlage 1) und § 14 (MTK, Anlage 2 ...)'' -> richtig ''§
-    12 (STK, Anlage 1) und § 15 (MTK, Anlage 2)''. Blutdruckmessgeräte (nichtinvasive Blutdruckmessung)
-    ausdrü'
-  - 'sanktion.rechtsgrundlage: ''MPDG §§ 92 ff. — Bußgeldrahmen vor Übernahme manuell prüfen'' -> richtig:
-    § 19 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG.'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§§ 11, 14 sowie Anlagen 1 und 2'' -> richtig ''§§ 12, 15
+    MPBetreibV (Anlagen 1 und 2)''. In der 2025er Fassung ist §11 = ''Betreiben und Benutzen von ausgewählten
+    aktiven Produkten'' (Ei'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] id/titel/dateiname ''mpbetreibv-stk-mtk-§11'': §-Anker
+    11 ist sachlich falsch; STK=§12, MTK=§15. (id-Änderung außerhalb dieses Reviews, aber als Befund vermerkt.)'
+  - '[BEHOBEN 2026-06-09] quelle.link: ''https://www.gesetze-im-internet.de/mpbetreibv/__11.html'' liefert
+    HTTP 404 (alter Pfad) UND zeigt auf den falschen Paragraphen. Richtig: .../mpbetreibv_2025/__12.html
+    und .../mpbetreibv_2'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''§ 11 (STK, Anlage 1) und § 14 (MTK, Anlage 2
+    ...)'' -> richtig ''§ 12 (STK, Anlage 1) und § 15 (MTK, Anlage 2)''. Blutdruckmessgeräte (nichtinvasive
+    Blutdruckmessung) ausdrü'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''MPDG §§ 92 ff. — Bußgeldrahmen vor Übernahme manuell
+    prüfen'' -> richtig: § 19 MPBetreibV i.V.m. § 94 Abs. 2 Nr. 10 MPDG.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

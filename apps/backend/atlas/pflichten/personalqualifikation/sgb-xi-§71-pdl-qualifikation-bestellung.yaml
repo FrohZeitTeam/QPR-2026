@@ -1,5 +1,5 @@
 id: sgb-xi-§71-pdl-qualifikation-bestellung
-titel: Verantwortliche Pflegefachkraft (PDL) — Qualifikation und schriftliche Bestellung nach § 71 SGB
+titel: Verantwortliche Pflegefachperson (PDL) — Qualifikation und schriftliche Bestellung nach § 71 SGB
   XI
 kategorie: personalqualifikation
 tags:
@@ -12,11 +12,14 @@ quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
   paragraph: § 71
   link: https://www.gesetze-im-internet.de/sgb_11/__71.html
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 71 Abs. 1–3 SGB XI (Anforderungen an Pflegeeinrichtungen und an die verantwortliche
-    Pflegefachkraft)
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: '§ 71 Abs. 1–3 SGB XI (Anforderungen an Pflegeeinrichtungen und an die verantwortliche
+    Pflegefachperson); Qualifikations-Trias konkret in Abs. 3: Satz 1 = Ausbildungsabschluss + zwei Jahre
+    praktische Berufserfahrung innerhalb der letzten acht Jahre, Satz 4 = Rahmenfrist (beginnt acht Jahre
+    vor dem Tag der Bestellung), Satz 5 = Weiterbildungsmaßnahme für leitende Funktionen mit Mindeststundenzahl,
+    die 460 Stunden nicht unterschreiten soll'
   fassung: Fassung idF des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege (BEEP)
-    vom 22.12.2025 (BGBl. 2025
+    vom 22.12.2025 (BGBl. 2025 I; in Kraft 01.01.2026; live geprüft gesetze-im-internet.de 2026-06-09)
 geltungsbereich:
   rechtsform:
   - alle
@@ -33,15 +36,20 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: bestellung
-  beschreibung: Jeder zugelassene Pflegedienst muss eine verantwortliche Pflegefachkraft (umgangssprachlich
-    Pflegedienstleitung / PDL) schriftlich bestellen, bevor er Pflegeleistungen nach SGB XI abrechnet.
-    Die Person braucht (1) eine Berufserlaubnis als Pflegefachkraft (Pflegeberufegesetz bzw. nach altem
-    Recht Alten- oder Gesundheits- und Krankenpflege), (2) mindestens zwei Jahre hauptberufliche Praxiserfahrung
-    als Pflegefachkraft innerhalb der letzten Jahre vor Bestellung und (3) eine Weiterbildung zur leitenden
-    Pflegefachkraft. Bestellungsurkunde, Berufsurkunde, Lebenslauf und Weiterbildungs-Zertifikat sind
-    beim Abschluss des Versorgungsvertrags den Pflegekassen vorzulegen und bei der MD-Erstprüfung griffbereit
-    zu halten. Die Person muss die Versorgung tatsächlich verantwortlich leiten — eine reine Pro-forma-Bestellung
-    trägt nicht.
+  beschreibung: Jeder zugelassene Pflegedienst muss eine verantwortliche Pflegefachperson (so der Gesetzesbegriff
+    seit BEEP, in Kraft 01.01.2026; früher 'verantwortliche Pflegefachkraft', umgangssprachlich Pflegedienstleitung
+    / PDL) schriftlich bestellen, bevor er Pflegeleistungen nach SGB XI abrechnet. Die Person braucht
+    (1) eine Berufserlaubnis als Pflegefachperson (Pflegeberufegesetz bzw. nach altem Recht Alten- oder
+    Gesundheits- und Krankenpflege), (2) mindestens zwei Jahre hauptberufliche Praxiserfahrung als Pflegefachperson
+    innerhalb der letzten acht Jahre vor der Bestellung (§ 71 Abs. 3 Satz 1 SGB XI; die Rahmenfrist beginnt
+    acht Jahre vor dem Tag der Bestellung, Satz 4) und (3) eine Weiterbildungsmaßnahme für leitende Funktionen
+    mit einer Mindeststundenzahl, die 460 Stunden nicht unterschreiten soll (§ 71 Abs. 3 Satz 5 SGB XI).
+    Bestellungsurkunde, Berufsurkunde, Lebenslauf und Weiterbildungs-Zertifikat sind beim Abschluss des
+    Versorgungsvertrags den Pflegekassen vorzulegen und bei der MD-Erstprüfung griffbereit zu halten.
+    Die Person muss die Versorgung tatsächlich verantwortlich leiten — eine reine Pro-forma-Bestellung
+    trägt nicht. Hinweis zur Schriftform — die Schriftform der Bestellung (Bestellungsurkunde) ist nicht
+    Wortlaut des § 71 SGB XI, sondern Nachweis-/Prüf-Erwartung der Pflegekassen und des MD (Versorgungsvertrags-
+    und Prüfpraxis).
   verantwortlich:
   - inhaber
   frequenz: einmalig
@@ -59,7 +67,6 @@ sanktion:
     des Versorgungsvertrags nach §§ 72, 74 SGB XI
   weitere_folgen:
   - versorgungsvertrag-kuendigung
-  - entzug-betriebserlaubnis
 abhaengigkeiten:
   setzt_voraus: []
   ersetzt: []
@@ -71,7 +78,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche, memory-only, ohne Live-Web-Tools)
@@ -82,20 +89,33 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: TERMINOLOGIE (BEEP): Titel und pflicht.beschreibung
-  verwenden ''Pflegefachkraft''. Seit BEEP (in Kraft 01.01.2026) verwendet § 71 SGB XI den Begriff ''ve
-  FIX: FUNDSTELLE PRÄZISIEREN: fundstelle_in_quelle ''Abs. 1–3'' ist korrekt, aber die Qualifikations-Trias
-  sitzt konkret in § 71 Abs. 3: Satz 1 = Ausbildungsa FIX: OFFENER PUNKT (a) AUFGELÖST: Praxis-Zeitraum
-  ist ''2 Jahre innerhalb der letzten 8 Jahre'' (§ 71 Abs. 3 Satz 1), NICHT 5 Jahre. Die Rahmenfrist beginnt  OFFEN:
-  NRW-720h-Variante: Vom Modell als offener Punkt (c) markiert; im Bundes-§-71 nur 460h-Mindeststd. Ob
-  NRW-Landesrahmenver OFFEN: Stellvertreter-/Abwesenheits-Regelung der verantwortlichen Pflegefachperson
-  ist in § 71 SGB XI nicht ausdrücklich gerege || Recherche ohne Live-Web-Tools — Quellen-Links und §-Nummern
-  manuell verifizieren vor Atlas-Reife review/freigegeben. Offene Punkte: (a) exakter Praxis-Zeitraum
-  in § 71 Abs. 3 SGB XI (2 Jahre innerhalb 5 oder 8 Jahre — Fassung 2026 prüfen); (b) ob die Mindest-Stundenzahl
-  460h der Weiterbildung im Bundesgesetz oder nur in GKV-Maßstäben/Landesrahmenverträgen festgelegt ist
-  — daher nicht in der beschreibung als Zahl behauptet; (c) NRW-Variante 720h soll als eigene Pflicht-YAML
-  ''landesrahmenvertrag-nw-pdl-weiterbildung-720h'' angelegt werden, sobald Landesrahmenvertrag NRW zitierbar
-  ist; (d) Stellvertreter-PDL-Pflicht in § 71 SGB XI nicht explizit, MD-Auslegung — separate ADR empfohlen;
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: BEEP-Terminologie (verantwortliche Pflegefachperson)
+    in titel + beschreibung, Fundstelle auf § 71 Abs. 3 Satz 1/4/5 präzisiert, Praxis-Zeitraum auf 8 Jahre
+    korrigiert, 460h-Mindeststundenzahl (§ 71 Abs. 3 Satz 5) beziffert, Schriftform-Hinweis ergänzt, weitere_folgen
+    entzug-betriebserlaubnis entfernt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09 (Validierung 2026-06-03, vormals mit-auflagen; § 71
+  Abs. 3 SGB XI am 2026-06-09 live gegen gesetze-im-internet.de verifiziert): (1) Terminologie an BEEP
+  angepasst (titel + beschreibung) — § 71 SGB XI verwendet seit 01.01.2026 ''verantwortliche Pflegefachperson''.
+  (2) fundstelle_in_quelle präzisiert — Qualifikations-Trias in § 71 Abs. 3 (Satz 1 = Ausbildungsabschluss
+  + zwei Jahre praktische Berufserfahrung innerhalb der letzten acht Jahre; Satz 4 = Rahmenfrist, beginnt
+  acht Jahre vor dem Bestellungstag; Satz 5 = Weiterbildung leitende Funktionen, Mindeststundenzahl 460h).
+  (3) Offener Punkt (a) aufgelöst — Praxis-Zeitraum ist 2 Jahre innerhalb der letzten ACHT Jahre, nicht
+  5; beschreibung und inferenz-next_steps entsprechend gesetzt. (4) Offener Punkt (b) aufgelöst — die
+  460-Stunden-Mindeststundenzahl steht direkt im Bundesgesetz (§ 71 Abs. 3 Satz 5 SGB XI) und wird jetzt
+  in der beschreibung beziffert. (5) Schriftform-Kennzeichnung ergänzt — Bestellungsurkunde ist Nachweis-/Prüf-Erwartung
+  der Pflegekassen/des MD, nicht Wortlaut des § 71 SGB XI. (6) weitere_folgen ''entzug-betriebserlaubnis''
+  entfernt — §§ 71/72/74 SGB XI betreffen den Versorgungsvertrag, nicht die landesrechtliche Betriebserlaubnis.
+  OFFEN bleibt (kein Befund, dokumentierte Grenze): (c) NRW-Variante 720h — im Bundes-§-71 nur 460h-Mindeststundenzahl;
+  soll als eigene Pflicht-YAML ''landesrahmenvertrag-nw-pdl-weiterbildung-720h'' angelegt werden, sobald
+  der NRW-Landesrahmenvertrag zitierbar ist; (d) Stellvertreter-/Abwesenheits-Regelung in § 71 SGB XI
+  nicht ausdrücklich geregelt, MD-Auslegung — separate ADR empfohlen (NRW-Variante siehe rolle-pdl-stellvertretung);
   (e) aufbewahrung_jahre der Bestellungsurkunde nicht im Wortlaut von § 71 SGB XI geregelt → null gelassen,
   faktisch dauerhaft im Personalakt empfohlen; (f) md_qpr_aspekt.betrifft leer gelassen, weil exakte QB-Codes
   (z.B. qb1.x zu Personal/Leitung) nicht ohne MD-QPR-Katalog-Abgleich behauptet werden dürfen.'
@@ -201,10 +221,10 @@ inferenz:
       + 2J Praxis + leitende Weiterbildung) ist umgehend nachzuholen und Pflegekassen/MD vorzulegen.'
     next_steps:
     - Qualifizierte Pflegefachkraft identifizieren (Berufsurkunde nach PflBG oder altem AltPflG/KrPflG)
-    - 'Pruefen: 2 Jahre hauptberufliche Praxiserfahrung als Pflegefachkraft innerhalb der letzten Jahre
-      (genauer Zeitraum nach aktueller Fassung § 71 Abs. 3 SGB XI)'
-    - 'Weiterbildung zur leitenden Pflegefachkraft sicherstellen (Bund: i.d.R. 460h via GKV-Maßstaebe/Landesrahmenvertrag;
-      NRW: 720h)'
+    - 'Pruefen: 2 Jahre hauptberufliche Praxiserfahrung als Pflegefachperson innerhalb der letzten acht
+      Jahre vor der Bestellung (§ 71 Abs. 3 Satz 1 und 4 SGB XI)'
+    - 'Weiterbildungsmassnahme fuer leitende Funktionen sicherstellen (Mindeststundenzahl 460h direkt
+      nach § 71 Abs. 3 Satz 5 SGB XI; NRW: ggf. 720h laut Landesrahmenvertrag — offen)'
     - Schriftliche Bestellungsurkunde ausstellen, im Personalakt ablegen
     - Bestellungsurkunde + Berufsurkunde + Lebenslauf + Weiterbildungszertifikat den Pflegekassen vorlegen
       (Versorgungsvertrag) und MD-Erstpruefung griffbereit halten
@@ -212,25 +232,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'TERMINOLOGIE (BEEP): Titel und pflicht.beschreibung verwenden ''Pflegefachkraft''. Seit BEEP (in
-    Kraft 01.01.2026) verwendet § 71 SGB XI den Begriff ''verantwortliche Pflegefachperson''. Titel ''Verantwort'
-  - 'FUNDSTELLE PRÄZISIEREN: fundstelle_in_quelle ''Abs. 1–3'' ist korrekt, aber die Qualifikations-Trias
-    sitzt konkret in § 71 Abs. 3: Satz 1 = Ausbildungsabschluss + praktische Berufserfahrung ''zwei Jahre '
-  - 'OFFENER PUNKT (a) AUFGELÖST: Praxis-Zeitraum ist ''2 Jahre innerhalb der letzten 8 Jahre'' (§ 71
-    Abs. 3 Satz 1), NICHT 5 Jahre. Die Rahmenfrist beginnt 8 Jahre vor dem Bestellungstag (Satz 4). recherche'
-  - 'OFFENER PUNKT (b) AUFGELÖST: Die 460-Stunden-Weiterbildung ist DIREKT im Bundesgesetz geregelt (§
-    71 Abs. 3 Satz 5 SGB XI), nicht nur in GKV-Maßstäben/Landesrahmenverträgen. Die ''460h'' dürfen daher
-    in'
-  - 'SCHRIFTFORM-KENNZEICHNUNG: In pflicht.beschreibung den Hinweis ergänzen, dass die Schriftform der
-    Bestellung/Bestellungsurkunde nicht Wortlaut des § 71 SGB XI ist, sondern Nachweis-/Prüf-Erwartung
+  - '[BEHOBEN 2026-06-09] TERMINOLOGIE (BEEP): Titel und pflicht.beschreibung verwenden ''Pflegefachkraft''.
+    Seit BEEP (in Kraft 01.01.2026) verwendet § 71 SGB XI den Begriff ''verantwortliche Pflegefachperson''.
+    Titel ''Verantwort'
+  - '[BEHOBEN 2026-06-09] FUNDSTELLE PRÄZISIEREN: fundstelle_in_quelle ''Abs. 1–3'' ist korrekt, aber
+    die Qualifikations-Trias sitzt konkret in § 71 Abs. 3: Satz 1 = Ausbildungsabschluss + praktische
+    Berufserfahrung ''zwei Jahre '
+  - '[BEHOBEN 2026-06-09] OFFENER PUNKT (a) AUFGELÖST: Praxis-Zeitraum ist ''2 Jahre innerhalb der letzten
+    8 Jahre'' (§ 71 Abs. 3 Satz 1), NICHT 5 Jahre. Die Rahmenfrist beginnt 8 Jahre vor dem Bestellungstag
+    (Satz 4). recherche'
+  - '[BEHOBEN 2026-06-09] OFFENER PUNKT (b) AUFGELÖST: Die 460-Stunden-Weiterbildung ist DIREKT im Bundesgesetz
+    geregelt (§ 71 Abs. 3 Satz 5 SGB XI), nicht nur in GKV-Maßstäben/Landesrahmenverträgen. Die ''460h''
+    dürfen daher in'
+  - '[BEHOBEN 2026-06-09] SCHRIFTFORM-KENNZEICHNUNG: In pflicht.beschreibung den Hinweis ergänzen, dass
+    die Schriftform der Bestellung/Bestellungsurkunde nicht Wortlaut des § 71 SGB XI ist, sondern Nachweis-/Prüf-Erwartung
     (Ve'
-  - 'SANKTION/Folgen-Tag: weitere_folgen ''entzug-betriebserlaubnis'' ist ungenau für das SGB-XI-Regime
-    — § 71/72/74 betreffen den Versorgungsvertrag, nicht die landesrechtliche Betriebserlaubnis. Entweder
-    T'
+  - '[BEHOBEN 2026-06-09] SANKTION/Folgen-Tag: weitere_folgen ''entzug-betriebserlaubnis'' ist ungenau
+    für das SGB-XI-Regime — § 71/72/74 betreffen den Versorgungsvertrag, nicht die landesrechtliche Betriebserlaubnis.
+    Entweder T'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

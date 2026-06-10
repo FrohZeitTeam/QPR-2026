@@ -43,11 +43,15 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-02'
   aenderung: materialisiert aus MD-QPR-1a verify-bind (deckt 2 QB-Aspekte)
   bearbeiter: mdqpr-1a-workflow (bind+harden+verify)
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: MD-QPR-1a Workflow — adversariale 2-Lens-Verifikation (currency+paragraph / pflicht-vs-empfehlung+sanktion),
     claude-opus-4-x
@@ -62,3 +66,8 @@ recherche_notiz: 'Erfüllung: Pflegedienst muss in der Pflegedokumentation/Kommu
   machen, dass bei gesundheitlichen Veränderungen, vor Ablauf des An-/Verordnungszeitraums und bei unklarer/unvollständiger
   An-/Verordnung der Kontakt zum verordnenden Arzt gesucht wurde (Datum, Anlass, Inhalt, ggf. Rückmeldung).
   Die QPR (S.98, Leitfrage-Erläuterung verbatim) verlangt nur, dass der ambulante Pflegedienst'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

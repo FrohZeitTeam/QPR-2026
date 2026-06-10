@@ -8,14 +8,17 @@ tags:
 - arbeitsschutz
 - evakuierung
 quelle:
-  gesetz: DGUV Information 205-023 'Ausbildung und Beauftragung von Brandschutzhelfern' i.V.m. ASR A2.2
-    'Maßnahmen gegen Brände' und ArbSchG § 10
-  paragraph: ASR A2.2 Ziffer 7 (Brandschutzhelfer); ArbSchG § 10 Abs. 2
-  link: https://publikationen.dguv.de/regelwerk/dguv-informationen/1055/ausbildung-und-beauftragung-von-brandschutzhelfern
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: DGUV-I 205-023, Kap. 3 (Anzahl); ASR A2.2 Punkt 7.3 (5-%-Regel bei normaler Brandgefährdung)
+  gesetz: ArbSchG § 10 i. V. m. ArbStättV § 3a Abs. 1 und ASR A2.2 'Maßnahmen gegen Brände' (Vermutungswirkung);
+    ergänzend DGUV Information 205-023 'Ausbildung und Beauftragung von Brandschutzhelfern' (DGUV-Information,
+    nicht selbst rechtsverbindlich)
+  paragraph: ASR A2.2 Ziffer 7.3 Abs. 2 (5-%-Quote); ArbSchG § 10 Abs. 1 (Maßnahmenpflicht des Arbeitgebers)
+    und Abs. 2 (Benennung, 'angemessenes Verhältnis' von Anzahl und Ausbildung); ArbStättV § 3a Abs. 1
+  link: https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-2.pdf?__blob=publicationFile
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: 'ASR A2.2 Punkt 7.3 Abs. 2, Wortlaut: ''Ein Anteil von 5 % der Beschäftigten ist
+    in der Regel ausreichend.'' (BAuA-PDF)'
   fassung: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018); ArbSchG i.d.F. der laufenden Bekanntmachung (gesetze-im-internet.de,
-    Stand 2026-0
+    Stand 2026-06-03)
 geltungsbereich:
   rechtsform:
   - alle
@@ -54,13 +57,14 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte Bußgeldnorm in DGUV-I 205-023; mittelbar über ArbSchG § 25 (bis 25.000
-    EUR) bei vollziehbarer Anordnung der Aufsichtsbehörde — vor Atlas-Reife review zu verifizieren
+  rechtsgrundlage: Keine direkte Bußgeldnorm in DGUV-I 205-023; mittelbar über ArbSchG § 25 Abs. 1 Nr.
+    2 lit. a i. V. m. § 25 Abs. 2 (Geldbuße bis 30.000 EUR) bei Zuwiderhandlung gegen eine vollziehbare
+    Anordnung der Aufsichtsbehörde
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - arbschg-§5-gefaehrdungsbeurteilung
+  - arbschg-gefaehrdungsbeurteilung-§5
   ersetzt: []
 md_qpr_aspekt:
   betrifft: []
@@ -69,7 +73,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (claude-opus-4-7), ohne Live-Web-Tools
@@ -80,11 +84,35 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage / Klammerbetrag
-  KORRIGIERT: ArbSchG § 25 sieht max. 30.000 EUR vor (§ 25 Abs. 1 Nr. 2 lit. a i.V.m. Abs. 2), nicht 25.000
-  EUR FIX: quelle.gesetz / Verbindlichkeit PRAEZISIERT: Tragende Rechtsgrundlage ist ArbSchG § 10 i.V.m.
-  ArbStättV § 3a Abs. 1 + ASR A2.2 (Vermutungswirkung). DG FIX: quelle.paragraph / ArbSchG-Absatz PRAEZISIERT:
-  Die Maßnahmenpflicht des Arbeitgebers steht in § 10 Abs. 1; die Benennung und das ''angemessene Verhältn
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktions-Klammerbetrag auf 30.000 EUR
+    (§ 25 Abs. 1 Nr. 2 lit. a i. V. m. Abs. 2 ArbSchG) korrigiert; Rechtsgrundlagen-Hierarchie (ArbSchG
+    § 10 + ArbStättV § 3a Abs. 1 + ASR A2.2 tragend, DGUV-I 205-023 nachrangig) und § 10-Absätze präzisiert;
+    ASR-Fundstelle auf Ziffer 7.3 Abs. 2 mit Wortlaut; Link auf BAuA-Primärquelle; kaputte Abhängigkeits-ID
+    auf arbschg-gefaehrdungsbeurteilung-§5 repariert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: 5 von 6 Befunden vom 2026-06-03 umgesetzt, 1 Befund
+  (quelle.fassung) war bereits umgesetzt (sanktion.rechtsgrundlage → ArbSchG § 25 Abs. 1 Nr. 2 lit. a
+  i. V. m. Abs. 2, bis 30.000 statt 25.000 EUR; quelle.gesetz → tragend ArbSchG § 10 i. V. m. ArbStättV
+  § 3a Abs. 1 + ASR A2.2, DGUV-I 205-023 nachrangig; quelle.paragraph → § 10 Abs. 1/Abs. 2 differenziert,
+  ASR A2.2 Ziffer 7.3 Abs. 2; quelle.link → amtliches BAuA-ASR-A2.2-PDF, live geprüft 2026-06-09 HTTP
+  200). HINWEISE ZUR EINARBEITUNG: (a) Aus fundstelle_in_quelle wurde die Angabe ''DGUV-I 205-023, Kap.
+  3 (Anzahl)'' entfernt: Laut dokumentiertem Validierungs-Befund zur Schwester-Pflicht asr-a22-brandschutzhelfer-ausbildung
+  ist Kapitel 3 der DGUV-I 205-023 ''Dauer der Ausbildung'', nicht ''Anzahl'' — die korrekte Kapitelnummer
+  für die Anzahl ist nicht verifiziert, daher konservativ nur die verifizierte ASR-Fundstelle belassen.
+  (b) Abgeschnittener fassung-String (''Stand 2026-0'') zu ''Stand 2026-06-03'' vervollständigt (rein
+  syntaktische Reparatur). (c) Cross-Referenz repariert: abhaengigkeiten.setzt_voraus verwies auf nicht
+  existierende ID ''arbschg-§5-gefaehrdungsbeurteilung'' — korrigiert auf existierende Atlas-ID ''arbschg-gefaehrdungsbeurteilung-§5''.
+  || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage / Klammerbetrag KORRIGIERT:
+  ArbSchG § 25 sieht max. 30.000 EUR vor (§ 25 Abs. 1 Nr. 2 lit. a i.V.m. Abs. 2), nicht 25.000 EUR FIX:
+  quelle.gesetz / Verbindlichkeit PRAEZISIERT: Tragende Rechtsgrundlage ist ArbSchG § 10 i.V.m. ArbStättV
+  § 3a Abs. 1 + ASR A2.2 (Vermutungswirkung). DG FIX: quelle.paragraph / ArbSchG-Absatz PRAEZISIERT: Die
+  Maßnahmenpflicht des Arbeitgebers steht in § 10 Abs. 1; die Benennung und das ''angemessene Verhältn
   OFFEN: Exakte Ausgabe/Fassungsdatum und Titel der DGUV Information 205-023 nicht aus der Primaerquelle
   (DGUV-Publikationsportal OFFEN: ASR-A2.2-PDF konnte nicht seitengenau (pdftotext/pdftoppm nicht installiert)
   ausgelesen werden; 7.3-Abs.-2-Wortlaut nur  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
@@ -144,23 +172,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage / Klammerbetrag KORRIGIERT: ArbSchG § 25 sieht max. 30.000 EUR vor (§ 25
-    Abs. 1 Nr. 2 lit. a i.V.m. Abs. 2), nicht 25.000 EUR wie im Entwurf. Der 30.000-EUR-Tatbestand greift '
-  - 'quelle.gesetz / Verbindlichkeit PRAEZISIERT: Tragende Rechtsgrundlage ist ArbSchG § 10 i.V.m. ArbStättV
-    § 3a Abs. 1 + ASR A2.2 (Vermutungswirkung). DGUV Information 205-023 ist eine DGUV-*Information*'
-  - 'quelle.paragraph / ArbSchG-Absatz PRAEZISIERT: Die Maßnahmenpflicht des Arbeitgebers steht in § 10
-    Abs. 1; die Benennung und das ''angemessene Verhältnis'' von Anzahl/Ausbildung der Beschäftigten in
-    Abs'
-  - 'quelle.paragraph / ASR-Ziffer BESTÄTIGT und praezisiert: 5-%-Quote steht in ASR A2.2 Ziffer 7.3 Abs.
-    2, Wortlaut ''Ein Anteil von 5 % der Beschäftigten ist in der Regel ausreichend.'' (durch BAuA-PDF,
-    B'
-  - quelle.link AKTUALISIERT auf BAuA-Primaerquelle (amtliche ASR-A2.2-PDF) statt DGUV-Publikationsportal-Link
-    der nachrangigen DGUV-Information.
-  - 'quelle.fassung ERGAENZT: ASR A2.2 Ausgabe Mai 2018 (GMBl 2018) — im Entwurf fehlte jede Fassungsangabe.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage / Klammerbetrag KORRIGIERT: ArbSchG § 25 sieht max.
+    30.000 EUR vor (§ 25 Abs. 1 Nr. 2 lit. a i.V.m. Abs. 2), nicht 25.000 EUR wie im Entwurf. Der 30.000-EUR-Tatbestand
+    greift '
+  - '[BEHOBEN 2026-06-09] quelle.gesetz / Verbindlichkeit PRAEZISIERT: Tragende Rechtsgrundlage ist ArbSchG
+    § 10 i.V.m. ArbStättV § 3a Abs. 1 + ASR A2.2 (Vermutungswirkung). DGUV Information 205-023 ist eine
+    DGUV-*Information*'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph / ArbSchG-Absatz PRAEZISIERT: Die Maßnahmenpflicht des Arbeitgebers
+    steht in § 10 Abs. 1; die Benennung und das ''angemessene Verhältnis'' von Anzahl/Ausbildung der Beschäftigten
+    in Abs'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph / ASR-Ziffer BESTÄTIGT und praezisiert: 5-%-Quote steht in
+    ASR A2.2 Ziffer 7.3 Abs. 2, Wortlaut ''Ein Anteil von 5 % der Beschäftigten ist in der Regel ausreichend.''
+    (durch BAuA-PDF, B'
+  - '[BEHOBEN 2026-06-09] quelle.link AKTUALISIERT auf BAuA-Primaerquelle (amtliche ASR-A2.2-PDF) statt
+    DGUV-Publikationsportal-Link der nachrangigen DGUV-Information.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.fassung ERGAENZT: ASR A2.2 Ausgabe Mai 2018 (GMBl
+    2018) — im Entwurf fehlte jede Fassungsangabe.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

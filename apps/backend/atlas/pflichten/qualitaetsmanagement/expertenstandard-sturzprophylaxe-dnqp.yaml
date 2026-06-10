@@ -10,11 +10,12 @@ tags:
 - pflegedokumentation
 quelle:
   gesetz: Sozialgesetzbuch (SGB) Elftes Buch (XI) — Soziale Pflegeversicherung
-  paragraph: § 113a
-  link: https://www.gesetze-im-internet.de/sgb_11/__113a.html
+  paragraph: § 113
+  link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: '§ 113a Abs. 1 SGB XI: Verbindlichkeit konsentierter Expertenstandards für zugelassene
-    Pflegeeinrichtungen — Wortlaut menschlich zu verifizieren.'
+  fundstelle_in_quelle: '§ 113 Abs. 1 Satz 11 SGB XI: Verbindlichkeit der Maßstäbe und Grundsätze (MuG)
+    für zugelassene Pflegeeinrichtungen; DNQP-Expertenstandard ''Sturzprophylaxe in der Pflege'', 2. Aktualisierung
+    2022.'
   fassung: § 113 SGB XI i.d.F. des Gesetzes zur Befugniserweiterung und Entbürokratisierung in der Pflege
     (BEEP) v. 22.12.2025 (BGB
 geltungsbereich:
@@ -52,9 +53,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Kein bezifferter Bußgeldtatbestand in § 113a SGB XI. Operative Sanktion über MD-Qualitätsprüfung
-    (§§ 114, 114a SGB XI), Qualitätsdarstellung und im Extremfall Versorgungsvertrags-Kündigung nach §
-    74 SGB XI.
+  rechtsgrundlage: Kein bezifferter Bußgeldtatbestand in § 113 SGB XI (§ 113a SGB XI seit 01.07.2023 weggefallen).
+    Operative Sanktion über MD-Qualitätsprüfung (§§ 114, 114a SGB XI), Qualitätsdarstellung und im Extremfall
+    Versorgungsvertrags-Kündigung nach § 74 SGB XI.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -68,7 +69,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only-Recherche ohne Live-Web-Tools)
@@ -78,6 +79,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph/link/fundstelle von
+    § 113a (weggefallen, PUEG 01.07.2023) auf § 113 SGB XI (Abs. 1 Satz 11) umgestellt, DNQP-Fassung 2.
+    Aktualisierung 2022 ergänzt, sanktion.rechtsgrundlage und inferenz-Begründungen korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: KRITISCH: quelle.paragraph zitiert §
   113a SGB XI — diese Norm ist durch das PUEG zum 01.07.2023 WEGGEFALLEN (live bestätigt: gesetze-im-internet
@@ -96,17 +107,23 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: KRITISCH: quell
   Schulungs-Pflicht ist Bestandteil dieser Pflicht; eine separate Pflicht-YAML kann später entstehen,
   wenn eine wortlautliche Schulungs-Frequenz belegbar wird. Sanktion: kein OWi-Tatbestand belegt, daher
   `ordnungswidrigkeit: false`, Geldbuße null; die einzige belegbare Folge ist Qualitätsabwertung in der
-  MD-Prüfung und ggf. Versorgungsvertrags- Kündigung nach § 74 SGB XI (allgemeine Norm, nicht expertenstandard-spezifisch).'
+  MD-Prüfung und ggf. Versorgungsvertrags- Kündigung nach § 74 SGB XI (allgemeine Norm, nicht expertenstandard-spezifisch).
+  || BEFUND-EINARBEITUNG 2026-06-09: § 113a SGB XI (durch PUEG zum 01.07.2023 weggefallen) in quelle.paragraph/link/fundstelle,
+  sanktion.rechtsgrundlage und beiden inferenz-Begründungen durch § 113 SGB XI ersetzt (Verbindlichkeit
+  der MuG: § 113 Abs. 1 Satz 11 SGB XI). DNQP-Fassung präzisiert: aktuell gültig ist die 2. Aktualisierung
+  2022 (Veröffentlichung Okt./Dez. 2022; Simon/Zúñiga, Univ. Basel; ISBN 978-3-00-015082-1 laut Befund)
+  — die offene Frage zur DNQP-Fassung (1. Akt. 2013 oder neuer) ist damit aufgelöst. Befund-Strings teils
+  am Ende abgeschnitten; klar erkennbarer Kern umgesetzt.'
 inferenz:
 - wenn:
     leistung: sgb-xi
     branche: pflege-ambulant
   dann:
     status_vorschlag: erforderlich
-    begruendung: Nach § 113a SGB XI sind konsentierte DNQP-Expertenstandards für alle nach SGB XI zugelassenen
-      Pflegeeinrichtungen unmittelbar verbindlich. Der Expertenstandard Sturzprophylaxe gehört dazu und
-      wird im Rahmen der MD-Qualitätspruefung (QPR ambulant, Prueefteil 1a) regelhaft anhand der Pflegedokumentation
-      geprueft.
+    begruendung: Nach § 113 Abs. 1 Satz 11 SGB XI sind die Maßstäbe und Grundsätze (MuG) — und darüber
+      die konsentierten DNQP-Expertenstandards für alle nach SGB XI zugelassenen Pflegeeinrichtungen unmittelbar
+      verbindlich. Der Expertenstandard Sturzprophylaxe gehört dazu und wird im Rahmen der MD-Qualitätspruefung
+      (QPR ambulant, Prueefteil 1a) regelhaft anhand der Pflegedokumentation geprueft.
     next_steps:
     - Verfahrensanweisung Sturzprophylaxe (DNQP-konform, aktuelle Fassung) erstellen/aktualisieren
     - Standardisiertes Sturzrisiko-Assessment in Pflegesoftware/Doku verankern (Initial- und Folge-Assessment)
@@ -119,30 +136,39 @@ inferenz:
   dann:
     status_vorschlag: vermutlich-erforderlich
     begruendung: Reine SGB-V-haeusliche-Krankenpflege ohne SGB-XI-Zulassung faellt formal nicht unter
-      § 113a SGB XI. Fachlich gilt der DNQP-Standard dennoch als anerkannter Stand pflegerischen Wissens
-      (Haftungs-/Sorgfaltsmassstab); ohne Anwendung droht zivilrechtliches Haftungsrisiko bei Sturzereignissen.
-      Klaerung mit Trager, ob SGB-XI-Zulassung geplant ist.
+      § 113 Abs. 1 Satz 11 SGB XI. Fachlich gilt der DNQP-Standard dennoch als anerkannter Stand pflegerischen
+      Wissens (Haftungs-/Sorgfaltsmassstab); ohne Anwendung droht zivilrechtliches Haftungsrisiko bei
+      Sturzereignissen. Klaerung mit Trager, ob SGB-XI-Zulassung geplant ist.
     next_steps:
     - Klaeren ob SGB-XI-Versorgungsvertrag besteht/geplant ist
     - Auch ohne SGB-XI-Zulassung Sturzprophylaxe als fachlichen Standard implementieren
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KRITISCH: quelle.paragraph zitiert § 113a SGB XI — diese Norm ist durch das PUEG zum 01.07.2023 WEGGEFALLEN
-    (live bestätigt: gesetze-im-internet zeigt ''§ 113a (weggefallen)''). Die Pflicht/Verbindlichk'
-  - quelle.link auf .../__113a.html ist auf eine weggefallene Norm gerichtet -> ersetzen durch https://www.gesetze-im-internet.de/sgb_11/__113.html
-  - 'Verbindlichkeitsanker korrigieren: Die unmittelbare Verbindlichkeit für zugelassene Pflegeeinrichtungen
-    folgt aus § 113 Abs. 1 Satz 11 SGB XI (Maßstäbe und Grundsätze, MuG); der DNQP-Expertenstandard '
-  - fundstelle_in_quelle (§ 113a Abs. 1) ist sachlich falsch (Norm weggefallen) -> auf § 113 Abs. 1 Satz
-    11 SGB XI umstellen.
-  - 'DNQP-Fassung präzisieren: aktuelle/aktuell gültige Ausgabe ist die ''2. Aktualisierung 2022'' (Veröffentlichung
-    Okt./Dez. 2022; Simon/Zúñiga, Univ. Basel; ISBN 978-3-00-015082-1). Die recherche_notiz ne'
-  - 'inferenz-Begründungen verweisen durchgängig auf ''§ 113a SGB XI'' (unmittelbare Verbindlichkeit)
-    -> auf § 113 Abs. 1 Satz 11 SGB XI korrigieren (zwei Stellen: erste und implizit referenzierte Inferenz-R'
+  - '[BEHOBEN 2026-06-09] KRITISCH: quelle.paragraph zitiert § 113a SGB XI — diese Norm ist durch das
+    PUEG zum 01.07.2023 WEGGEFALLEN (live bestätigt: gesetze-im-internet zeigt ''§ 113a (weggefallen)'').
+    Die Pflicht/Verbindlichk'
+  - '[BEHOBEN 2026-06-09] quelle.link auf .../__113a.html ist auf eine weggefallene Norm gerichtet ->
+    ersetzen durch https://www.gesetze-im-internet.de/sgb_11/__113.html'
+  - '[BEHOBEN 2026-06-09] Verbindlichkeitsanker korrigieren: Die unmittelbare Verbindlichkeit für zugelassene
+    Pflegeeinrichtungen folgt aus § 113 Abs. 1 Satz 11 SGB XI (Maßstäbe und Grundsätze, MuG); der DNQP-Expertenstandard '
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle (§ 113a Abs. 1) ist sachlich falsch (Norm weggefallen)
+    -> auf § 113 Abs. 1 Satz 11 SGB XI umstellen.'
+  - '[BEHOBEN 2026-06-09] DNQP-Fassung präzisieren: aktuelle/aktuell gültige Ausgabe ist die ''2. Aktualisierung
+    2022'' (Veröffentlichung Okt./Dez. 2022; Simon/Zúñiga, Univ. Basel; ISBN 978-3-00-015082-1). Die recherche_notiz
+    ne'
+  - '[BEHOBEN 2026-06-09] inferenz-Begründungen verweisen durchgängig auf ''§ 113a SGB XI'' (unmittelbare
+    Verbindlichkeit) -> auf § 113 Abs. 1 Satz 11 SGB XI korrigieren (zwei Stellen: erste und implizit
+    referenzierte Inferenz-R'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

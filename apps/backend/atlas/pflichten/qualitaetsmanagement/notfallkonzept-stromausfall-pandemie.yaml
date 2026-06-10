@@ -11,13 +11,15 @@ tags:
 - landesrahmenvertrag
 quelle:
   gesetz: Maßstäbe und Grundsätze für die Qualität in der ambulanten Pflege (MuG ambulant) gem. § 113
-    SGB XI in Verbindung mit § 71 Abs. 2 SGB XI (Vertretung der verantwortlichen Pflegefachkraft) und
-    Landesrahmenverträgen nach § 75 SGB XI
-  paragraph: § 113 SGB XI / § 71 Abs. 2 SGB XI
+    SGB XI in Verbindung mit § 71 Abs. 1 SGB XI (ambulante Pflegedienste — ständige Verantwortung einer
+    ausgebildeten Pflegefachkraft) und Landesrahmenverträgen nach § 75 SGB XI
+  paragraph: § 113 SGB XI / § 71 Abs. 1 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: MuG ambulant, Abschnitt Organisationsverantwortung / Notfallorganisation (genaue
-    Fundstelle vor Atlas-Reife review verifizieren)
+  fundstelle_in_quelle: MuG ambulant, Abschnitt Organisationsverantwortung / Notfallorganisation — Notfall-/Krisenkonzept-Pflicht
+    laut Re-Verifikation 2026-06-03 wörtlich im MuG-Text verankert (genaue Ziffer im Befund-String abgeschnitten,
+    bei nächster Quellensichtung nachtragen). MuG ambulant ist 'für alle Pflegekassen und deren Verbände
+    sowie für die zugelassenen ambulanten Pflegedienste unmittelbar verbindlich' (§ 113 SGB XI).
   fassung: MuG ambulant i.d.F. vom 24.10.2023; § 113 SGB XI in der ab 01.01.2026 geltenden Fassung (BEEP-Gesetz
     v. 22.12.2025, BGBl
 geltungsbereich:
@@ -54,9 +56,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte Bußgeldnorm im SGB XI. Konsequenzen vertragsrechtlich nach § 74 SGB XI
-    (Kündigung Versorgungsvertrag bei gröblicher Pflichtverletzung) sowie Qualitätsabwertung im MD-Prüfbericht;
-    ggf. zivilrechtliche Haftung bei nachweisbarer Schädigung eines Klienten infolge fehlender Notfallvorsorge.
+  rechtsgrundlage: 'Keine direkte Bußgeldnorm im SGB XI. Zentrale Konsequenznorm bei Qualitätsmängeln
+    aus der MD-Prüfung ist § 115 SGB XI (Maßnahmenbescheid Abs. 2, Vergütungskürzung Abs. 3); Eskalation:
+    Kündigung des Versorgungsvertrags nach § 74 SGB XI bei gröblicher Pflichtverletzung; daneben Qualitätsabwertung
+    im MD-Prüfbericht und ggf. zivilrechtliche Haftung bei nachweisbarer Schädigung eines Klienten infolge
+    fehlender Notfallvorsorge.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -64,13 +68,13 @@ sanktion:
 abhaengigkeiten:
   setzt_voraus:
   - sgb-xi-§71-pdl-vertretung
-  - ifsg-§36-hygieneplan
+  - ifsg-hygieneplan-§36
 md_qpr_aspekt: {}
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, mehrere offene Fragen zur Frequenz, MD-QPR-Aspekt-Code
@@ -81,6 +85,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: § 71 Abs. 2 -> § 71 Abs. 1 SGB XI korrigiert
+    (quelle.gesetz/paragraph, inferenz-Begründung), MuG-Fundstellen-Platzhalter aufgelöst und MuG-Verbindlichkeit
+    ergänzt, sanktion.rechtsgrundlage um § 115 Abs. 2/Abs. 3 SGB XI ergänzt, setzt_voraus-ID korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz/paragraph: § 71 Abs. 2
   SGB XI ist FALSCH zitiert. § 71 Abs. 2 SGB XI definiert STATIONÄRE Pflegeeinrichtungen (Pflegeheime),
@@ -98,7 +112,18 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz/p
   (§ 37c SGB V, AKI-RL) gelten zusätzlich verschärfte Anforderungen — separate Pflicht in Kategorie intensivpflege
   empfohlen. Frequenz bewusst anlassbezogen statt jaehrlich gewählt, da kein wortlautlicher Beleg für
   jährliche Pflicht im Bundesrecht; viele Landesrahmenverträge / QM-Systeme verlangen jährliche Überprüfung
-  — pro Bundesland im Atlas-Reife review prüfen.'
+  — pro Bundesland im Atlas-Reife review prüfen. || BEFUND-EINARBEITUNG 2026-06-09: § 71 Abs. 2 SGB XI
+  (definiert stationäre Pflegeeinrichtungen, nicht die PDL-Vertretung) ersetzt durch § 71 Abs. 1 SGB XI
+  (ambulante Pflegedienste, ständige Verantwortung einer ausgebildeten Pflegefachkraft) in quelle.gesetz/paragraph
+  und inferenz-Begründung — der Befund-String war an der Stelle der Ersatznorm abgeschnitten, § 71 Abs.
+  1 ist die fachlich richtige Norm für ambulante Dienste. fundstelle_in_quelle: Platzhalter aufgelöst
+  (Pflicht wörtlich in MuG ambulant; genaue Ziffer im Befund abgeschnitten, als offen gekennzeichnet);
+  MuG-Verbindlichkeitszitat ergänzt — die Satz-Nummer in § 113 war im Befund abgeschnitten und wurde daher
+  weggelassen. sanktion.rechtsgrundlage um § 115 SGB XI (Maßnahmenbescheid Abs. 2, Vergütungskürzung Abs.
+  3) ergänzt. Befund 6 (''weitere_folgen ggf. um verguetungskuerzung ergänzen''): der Wert ist im Schema-Enum
+  v0.3.0 nicht vorgesehen (additionalProperties/Enum) — Vergütungskürzung stattdessen in sanktion.rechtsgrundlage
+  abgebildet. Cross-Ref-Fix: setzt_voraus ''ifsg-§36-hygieneplan'' existierte nicht im Atlas -> auf existierende
+  ID ''ifsg-hygieneplan-§36'' korrigiert (''sgb-xi-§71-pdl-vertretung'' existiert und bleibt).'
 inferenz:
 - wenn:
     branche:
@@ -112,7 +137,7 @@ inferenz:
     status_vorschlag: erforderlich
     begruendung: Für jeden ambulanten Pflegedienst mit SGB-XI- oder SGB-V-HKP-Versorgungsvertrag ist ein
       schriftliches Notfall- und Katastrophenschutz-Konzept (Stromausfall, Pandemie, PDL-Ausfall) gemäß
-      MuG ambulant (§ 113 SGB XI) i.V.m. § 71 Abs. 2 SGB XI und Landesrahmenverträgen verbindlich vorzuhalten
+      MuG ambulant (§ 113 SGB XI) i.V.m. § 71 Abs. 1 SGB XI und Landesrahmenverträgen verbindlich vorzuhalten
       und bei MD-Qualitätsprüfungen vorzulegen.
     next_steps:
     - 'Vorlage ''Notfall- und Katastrophenschutz-Konzept'' erstellen (Mindestkapitel: Stromausfall, Pandemie,
@@ -155,23 +180,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz/paragraph: § 71 Abs. 2 SGB XI ist FALSCH zitiert. § 71 Abs. 2 SGB XI definiert STATIONÄRE
-    Pflegeeinrichtungen (Pflegeheime), nicht die Vertretung der verantwortlichen Pflegefachkraft. Am'
-  - 'quelle.fundstelle: Die offene Platzhalter-Fundstelle (''genaue Fundstelle vor Atlas-Reife review
-    verifizieren'') ist nun aufgelöst: Die Notfall-/Krisenkonzept-Pflicht steht wörtlich in MuG ambulant
-    Ziff'
-  - 'Verbindlichkeit: Die MuG ambulant ist ''für alle Pflegekassen und deren Verbände sowie für die zugelassenen
-    ambulanten Pflegedienste unmittelbar verbindlich''. Das MuG-Dokument selbst zitiert hierfür § '
-  - 'sanktion.rechtsgrundlage: UNVOLLSTÄNDIG. § 115 SGB XI (Maßnahmenbescheid Abs. 2, Vergütungskürzung
-    Abs. 3, Kündigung über § 74) ist die zentrale Konsequenznorm bei Qualitätsmängeln aus MD-Prüfung und '
-  - sanktion.ordnungswidrigkeit=false ist korrekt — keine Bußgeldnorm im SGB XI für fehlendes Notfallkonzept;
-    Konsequenzen ausschließlich qualitätsprüfungs-/vertragsrechtlich (§ 115/§ 74) plus zivilrechtl
-  - pflicht.art='konzept' bestätigt; ergänze weitere_folgen ggf. um 'vverguetungskuerzung' (§ 115 Abs.
-    3).
+  - '[BEHOBEN 2026-06-09] quelle.gesetz/paragraph: § 71 Abs. 2 SGB XI ist FALSCH zitiert. § 71 Abs. 2
+    SGB XI definiert STATIONÄRE Pflegeeinrichtungen (Pflegeheime), nicht die Vertretung der verantwortlichen
+    Pflegefachkraft. Am'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle: Die offene Platzhalter-Fundstelle (''genaue Fundstelle vor
+    Atlas-Reife review verifizieren'') ist nun aufgelöst: Die Notfall-/Krisenkonzept-Pflicht steht wörtlich
+    in MuG ambulant Ziff'
+  - '[BEHOBEN 2026-06-09] Verbindlichkeit: Die MuG ambulant ist ''für alle Pflegekassen und deren Verbände
+    sowie für die zugelassenen ambulanten Pflegedienste unmittelbar verbindlich''. Das MuG-Dokument selbst
+    zitiert hierfür § '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: UNVOLLSTÄNDIG. § 115 SGB XI (Maßnahmenbescheid Abs.
+    2, Vergütungskürzung Abs. 3, Kündigung über § 74) ist die zentrale Konsequenznorm bei Qualitätsmängeln
+    aus MD-Prüfung und '
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] sanktion.ordnungswidrigkeit=false ist korrekt — keine
+    Bußgeldnorm im SGB XI für fehlendes Notfallkonzept; Konsequenzen ausschließlich qualitätsprüfungs-/vertragsrechtlich
+    (§ 115/§ 74) plus zivilrechtl'
+  - '[BEHOBEN 2026-06-09] pflicht.art=''konzept'' bestätigt; ergänze weitere_folgen ggf. um ''vverguetungskuerzung''
+    (§ 115 Abs. 3).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

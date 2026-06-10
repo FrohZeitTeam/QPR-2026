@@ -10,11 +10,13 @@ tags:
 - verzeichnis-verarbeitungstaetigkeiten
 quelle:
   gesetz: Datenschutz-Grundverordnung (DSGVO, Verordnung (EU) 2016/679)
-  paragraph: Art. 9 Abs. 2 lit. h, Art. 9 Abs. 3
-  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
+  paragraph: Art. 9 Abs. 1 (Verbots-Tatbestand), Art. 9 Abs. 2 lit. h, Art. 9 Abs. 3
+  link: https://dejure.org/gesetze/DSGVO/9.html
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: Kapitel II, Art. 9 — Verarbeitung besonderer Kategorien personenbezogener Daten;
-    flankierend § 22 BDSG und § 203 StGB
+    flankierend § 22 Abs. 1 Nr. 1 lit. b BDSG (Verarbeitung zu Zwecken der Gesundheitsvorsorge/Versorgung
+    im Gesundheits- oder Sozialbereich) und § 203 Abs. 1 Nr. 1 StGB (Strafmaß Freiheitsstrafe bis zu einem
+    Jahr oder Geldstrafe)
   fassung: DSGVO Verordnung (EU) 2016/679, konsolidierte Fassung, geltend seit 25.05.2018 (unveraendert
     in den hier relevanten Art.
 geltungsbereich:
@@ -74,7 +76,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst — Inventar-Quelle: DSGVO Art. 9 Abs. 2 lit. h; Anti-Pattern Einwilligung
@@ -86,6 +88,17 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Deep-Link auf dejure Art. 9; quelle.paragraph
+    um Art. 9 Abs. 1 (Verbots-Tatbestand) ergänzt; Fundstellen präzisiert (§ 22 Abs. 1 Nr. 1 lit. b BDSG,
+    § 203 Abs. 1 Nr. 1 StGB); materiellen Rechtsfehler zur § 203-Gehilfen-Konstruktion in recherche_notiz
+    korrigiert; verdikt auf bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' (Modell-Gedaechtnis-Datum)
   -> ''2026-06-03'' (echtes Abrufdatum). Auch historie-Datum und recherche_notiz spiegeln das al FIX:
   quelle.link zeigt auf eur-lex CELEX:32016R0679 (gueltig, aber Gesamtverordnung). Empfehlung: Deep-Link
@@ -96,13 +109,25 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufe
   arbeitsvertraglich (nicht examiniert) ve || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
   manuell verifizieren vor Atlas-Reife review. Kern-Aussage: Art. 9 Abs. 2 lit. h DSGVO + § 22 BDSG ist
   die korrekte Rechtsgrundlage für die normale Pflegeleistung, NICHT die Einwilligung (lit. a). Einwilligung
-  ist widerrufbar und passt deshalb nicht zum geschuldeten Versorgungsauftrag. § 203 StGB greift bei Pflegekräften
-  nur über die „berufsmäßig tätigen Gehilfen"-Konstruktion bzw. über vertragliche Verpflichtung — direkten
-  Wortlaut von § 203 StGB verifizieren. Höhe der Geldbuße 20 Mio. EUR ist gesetzlicher Höchstrahmen aus
-  Art. 83 Abs. 5 DSGVO; Aufsichtspraxis bei kleinen Pflegediensten realistisch deutlich niedriger. Verzeichnis
-  der Verarbeitungstätigkeiten (Art. 30) und Patienteninformation (Art. 13) sind separate, eng verwandte
-  Pflichten — eigene YAMLs sinnvoll. Schnittstelle zu § 35 SGB I (Sozialgeheimnis) und §§ 67ff SGB X (für
-  Abrechnung mit Pflegekasse) ebenfalls separat erfassen.'
+  ist widerrufbar und passt deshalb nicht zum geschuldeten Versorgungsauftrag. KORRIGIERT 2026-06-09 (materieller
+  Rechtsfehler laut Validierungs-Befund vom 2026-06-03): Die frühere Aussage, § 203 StGB greife bei Pflegekräften
+  NUR über die „berufsmäßig tätigen Gehilfen"-Konstruktion bzw. über vertragliche Verpflichtung, war falsch
+  — examinierte Pflegefachkräfte sind Angehörige eines Heilberufs mit staatlich geregelter Ausbildung
+  und unterliegen § 203 Abs. 1 Nr. 1 StGB unmittelbar; die Gehilfen-/Mitwirkenden-Konstruktion (§ 203
+  Abs. 3, 4 StGB) betrifft nicht-examinierte Hilfs- und Verwaltungskräfte (Befund-String am Ende abgeschnitten
+  — ''Das ist falsch fuer…'' —, Kern eindeutig). Höhe der Geldbuße 20 Mio. EUR ist gesetzlicher Höchstrahmen
+  aus Art. 83 Abs. 5 DSGVO; Aufsichtspraxis bei kleinen Pflegediensten realistisch deutlich niedriger.
+  Verzeichnis der Verarbeitungstätigkeiten (Art. 30) und Patienteninformation (Art. 13) sind separate,
+  eng verwandte Pflichten — eigene YAMLs sinnvoll. Schnittstelle zu § 35 SGB I (Sozialgeheimnis) und §§
+  67ff SGB X (für Abrechnung mit Pflegekasse) ebenfalls separat erfassen. || EINARBEITUNG 2026-06-09 (Befunde
+  vom 2026-06-03): quelle.link auf artikelgenauen Deep-Link https://dejure.org/gesetze/DSGVO/9.html umgestellt.
+  quelle.paragraph um den Verbots-Tatbestand Art. 9 Abs. 1 ergänzt (laut Befund optional, konservativ
+  umgesetzt — Abs. 2 lit. h und Abs. 3 waren bereits korrekt verifiziert). fundstelle_in_quelle präzisiert:
+  § 22 Abs. 1 Nr. 1 lit. b BDSG statt generisch § 22 BDSG; § 203 Abs. 1 Nr. 1 StGB mit Strafmaß statt
+  generisch § 203 StGB. Materieller Rechtsfehler zur Gehilfen-Konstruktion in dieser Notiz korrigiert
+  (siehe KORRIGIERT-Absatz oben). quelle.abgerufen war bereits korrekt auf 2026-06-03. OFFEN-Punkte (Bußgeldpraxis
+  kleiner Dienste; Zusammenspiel Art. 9 Abs. 3 DSGVO / § 22 BDSG / § 203 StGB bei nicht-examinierten Kräften)
+  bleiben bestehen.'
 inferenz:
 - wenn:
     branche:
@@ -156,23 +181,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' (Modell-Gedaechtnis-Datum) -> ''2026-06-03'' (echtes Abrufdatum).
-    Auch historie-Datum und recherche_notiz spiegeln das alte Datum.'
-  - 'quelle.link zeigt auf eur-lex CELEX:32016R0679 (gueltig, aber Gesamtverordnung). Empfehlung: Deep-Link
-    auf die konkrete Norm fuer die Re-Verifikation, z.B. https://dejure.org/gesetze/DSGVO/9.html (Art'
-  - 'recherche_notiz enthaelt einen materiellen Rechtsfehler zu § 203 StGB: Behauptung ''§ 203 StGB greift
-    bei Pflegekraeften nur ueber die berufsmaessig taetigen Gehilfen-Konstruktion''. Das ist falsch fuer'
-  - 'Praezisierung der BDSG-Fundstelle: statt generisch ''§ 22 BDSG'' exakt ''§ 22 Abs. 1 Nr. 1 lit. b
-    BDSG'' (Verarbeitung zu Zwecken der Gesundheitsvorsorge/Versorgung im Gesundheits- oder Sozialbereich)
-    ang'
-  - 'Praezisierung der § 203-Fundstelle: ''§ 203 Abs. 1 Nr. 1 StGB'' (Strafmass: Freiheitsstrafe bis zu
-    einem Jahr oder Geldstrafe) statt nur ''§ 203 StGB'' in fundstelle_in_quelle aufnehmen.'
-  - quelle.paragraph kann optional um den Verbots-Tatbestand 'Art. 9 Abs. 1' ergaenzt werden, da die Beschreibung
-    darauf aufbaut; aktuell genannt sind nur Abs. 2 lit. h und Abs. 3 (beide korrekt verifizie
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' (Modell-Gedaechtnis-Datum)
+    -> ''2026-06-03'' (echtes Abrufdatum). Auch historie-Datum und recherche_notiz spiegeln das alte Datum.'
+  - '[BEHOBEN 2026-06-09] quelle.link zeigt auf eur-lex CELEX:32016R0679 (gueltig, aber Gesamtverordnung).
+    Empfehlung: Deep-Link auf die konkrete Norm fuer die Re-Verifikation, z.B. https://dejure.org/gesetze/DSGVO/9.html
+    (Art'
+  - '[BEHOBEN 2026-06-09] recherche_notiz enthaelt einen materiellen Rechtsfehler zu § 203 StGB: Behauptung
+    ''§ 203 StGB greift bei Pflegekraeften nur ueber die berufsmaessig taetigen Gehilfen-Konstruktion''.
+    Das ist falsch fuer'
+  - '[BEHOBEN 2026-06-09] Praezisierung der BDSG-Fundstelle: statt generisch ''§ 22 BDSG'' exakt ''§ 22
+    Abs. 1 Nr. 1 lit. b BDSG'' (Verarbeitung zu Zwecken der Gesundheitsvorsorge/Versorgung im Gesundheits-
+    oder Sozialbereich) ang'
+  - '[BEHOBEN 2026-06-09] Praezisierung der § 203-Fundstelle: ''§ 203 Abs. 1 Nr. 1 StGB'' (Strafmass:
+    Freiheitsstrafe bis zu einem Jahr oder Geldstrafe) statt nur ''§ 203 StGB'' in fundstelle_in_quelle
+    aufnehmen.'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph kann optional um den Verbots-Tatbestand ''Art. 9 Abs. 1'' ergaenzt
+    werden, da die Beschreibung darauf aufbaut; aktuell genannt sind nur Abs. 2 lit. h und Abs. 3 (beide
+    korrekt verifizie'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

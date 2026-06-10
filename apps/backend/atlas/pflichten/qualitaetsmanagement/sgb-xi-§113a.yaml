@@ -77,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: 2026-05-30
   aenderung: initial erfasst durch KI-Recherche (Claude Opus 4.7, memory-only)
@@ -95,6 +95,10 @@ historie:
     ''(weggefallen)''); quelle.fundstelle_in_quelle: falsch'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: ''§ 113a'' → ''§ 113 Abs. 1 Satz
   11 i.V.m. § 11 Abs. 1'' (gesetze-im-internet.de zeigt ''§ 113a (weggefallen)''; § 113a per PUEG BGBl.
   I Nr. 155 mWv 01.07.2023 aufgehoben) | quelle.link: __113a.html → __113.html (113a-Seite enthält nur
@@ -196,3 +200,8 @@ validierung:
     verbindlich''-Klausel als Satz 12, dejure.org-Nachzählung ergab Satz 11 (11 Sätze in § 113 Abs. 1)'
   - Residual-Texte im YAML (inferenz.begruendung aller 3 Regeln, md_qpr_aspekt-Notiz, recherche_notiz)
     referenzieren weiterhin '§ 113a Abs. 3 … unmittelbar verbindlich'. Vom Korrektur-Record korrekt unter
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

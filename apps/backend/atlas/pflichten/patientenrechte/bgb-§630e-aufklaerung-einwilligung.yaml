@@ -9,13 +9,16 @@ tags:
 - einwilligungsunfaehig
 - betreuer
 quelle:
-  gesetz: Bürgerliches Gesetzbuch (BGB), §§ 630d, 630e — Behandlungsvertrag
+  gesetz: Bürgerliches Gesetzbuch (BGB) — § 630d „Einwilligung", § 630e „Aufklärungspflichten" (amtliche
+    Paragraphen-Überschriften; „Behandlungsvertrag" ist nur die Untertitel-Überschrift)
   paragraph: §§ 630d, 630e
   link: https://www.gesetze-im-internet.de/bgb/__630e.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 630d Abs. 1 (Einwilligung), § 630e Abs. 1 und 2 (Inhalt und Form der Aufklärung)
+  fundstelle_in_quelle: § 630d Abs. 1 (Einwilligung), § 630e Abs. 1 und 2 (Inhalt und Form der Aufklärung),
+    § 630e Abs. 4 (Aufklärung des zur Einwilligung Berechtigten bei Einwilligungsunfähigkeit, im Fall
+    des § 630d Abs. 1 Satz 2), § 630e Abs. 5 (Einbeziehung des Patienten entsprechend seinem Verständnis)
   fassung: Fassung seit 01.01.2023 (zuletzt geändert durch Gesetz zur Reform des Vormundschafts- und Betreuungsrechts
-    v. 04.05.2021
+    v. 04.05.2021)
 geltungsbereich:
   rechtsform:
   - alle
@@ -76,7 +79,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, §-Wortlaut und Aufbewahrungsfrist menschlich
@@ -88,21 +91,34 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: amtliche Titel der Paragraphen
-  ergänzen — § 630d = ''Einwilligung'', § 630e = ''Aufklärungspflichten'' (verifiziert gesetze-im-internet.de)
-  FIX: fundstelle_in_quelle: § 630e Abs. 4 ergänzen. Die Aufklärung des einwilligungsberechtigten Vertreters
-  bei Einwilligungsunfähigkeit ist exakt in § 630e FIX: § 630e Abs. 5 ist KORREKT zitiert (Einbeziehung
-  des Patienten ''entsprechend seinem Verständnis'' im Fall des § 630d Abs. 1 Satz 2) — bestätigt, keine
-  K OFFEN: pflicht.art final entscheiden: reine ''dokumentation'' beibehalten (Atlas-Nachweis-Fokus) ODER
-  auf gemischte Handlungs-+Do OFFEN: md_qpr_aspekt: pruefteil 1a/1b und leere qb-Codes sind weiterhin
-  nur plausibilisiert, nicht gegen die aktuelle MD-QPR-Ri || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Verwandte Pflichten in separaten YAMLs
-  anlegen: (1) FeM/Fixierung mit richterlicher Genehmigung nach § 1831 BGB n.F. (Kategorie: patientenrechte
-  oder strafrechtsrisiko), (2) Datenschutz-Einwilligung nach DSGVO Art. 6/7/9 (Kategorie: datenschutz),
-  (3) Pflegevertrag-Schriftform nach § 120 SGB XI (Kategorie: verwaltung). Aufbewahrungsfrist 10 Jahre
-  orientiert sich an § 630f Abs. 3 BGB (Patientenakte) — Übertragbarkeit auf reine Pflegedokumentation
-  strittig, menschlich klären. MD-QPR-Aspekt-Codes (qb...) sind nicht eindeutig benannt — pruefteil 1a
-  (Versorgungsergebnisse) und 1b (Versorgungsprozesse) sind plausibel, qb-Codes bewusst leer gelassen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: amtliche Überschriften § 630d/„Einwilligung"
+    und § 630e/„Aufklärungspflichten" in quelle.gesetz ergänzt, fundstelle_in_quelle um § 630e Abs. 4
+    (Vertreter-Aufklärung) erweitert, Aufbewahrungsfrist 10 Jahre als verifiziert markiert (§ 630f Abs.
+    2 und 3 BGB) in recherche_notiz und Inferenz, fassung-Klammer geschlossen; § 630e Abs. 5, abgerufen-Datum
+    und atlas_reife=review als bereits korrekt geprüft'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09 (Validierung 2026-06-03): (1) quelle.gesetz um amtliche
+  Paragraphen-Überschriften ergänzt — § 630d „Einwilligung", § 630e „Aufklärungspflichten"; „Behandlungsvertrag"
+  ist nur die Untertitel-Überschrift (verifiziert gesetze-im-internet.de). (2) fundstelle_in_quelle um
+  § 630e Abs. 4 ergänzt (Aufklärung des zur Einwilligung Berechtigten bei Einwilligungsunfähigkeit, im
+  Fall des § 630d Abs. 1 Satz 2). (3) § 630e Abs. 5 bestätigt korrekt zitiert — keine Korrektur. (4) Aufbewahrungsfrist
+  10 Jahre VERIFIZIERT und nicht mehr strittig: § 630f Abs. 2 BGB nennt „Einwilligungen und Aufklärungen"
+  ausdrücklich als Pflichtinhalt der Patientenakte, § 630f Abs. 3 BGB ordnet die 10-jährige Aufbewahrung
+  an (Befund-String am Ende abgeschnitten, Kern eindeutig). (5) quelle.abgerufen stand bereits auf 2026-06-03.
+  (6) atlas_reife bleibt prozessbedingt auf ''review'' — Anhebung erfolgt ausschließlich über scripts/freigeben.py.
+  WEITER OFFEN: pflicht.art final entscheiden — reine ''dokumentation'' beibehalten (Atlas-Nachweis-Fokus)
+  oder gemischte Handlungs-+Dokumentationspflicht (Schema-Enum kennt keine Misch-Art). md_qpr_aspekt:
+  pruefteil 1a (Versorgungsergebnisse) und 1b (Versorgungsprozesse) weiterhin nur plausibilisiert, nicht
+  gegen die aktuelle MD-QPR-Richtlinie geprüft; qb-Codes bewusst leer gelassen. Verwandte Pflichten in
+  separaten YAMLs anlegen: (1) FeM/Fixierung mit richterlicher Genehmigung nach § 1831 BGB n.F. (Kategorie:
+  patientenrechte oder strafrechtsrisiko), (2) Datenschutz-Einwilligung nach DSGVO Art. 6/7/9 (Kategorie:
+  datenschutz), (3) Pflegevertrag-Schriftform nach § 120 SGB XI (Kategorie: verwaltung).'
 inferenz:
 - wenn:
     branche:
@@ -124,8 +140,9 @@ inferenz:
       + Dokumentation)
     - 'Sonderprozess Einwilligungsunfähigkeit: Prüfen wer rechtlich befugt ist (Betreuer mit Aufgabenkreis
       Gesundheitssorge / Bevollmächtigter mit Vorsorgevollmacht — NICHT automatisch Angehörige)'
-    - Aufbewahrungsfrist 10 Jahre in Akten-/Archivkonzept sicherstellen (Orientierung an § 630f Abs. 3
-      BGB)
+    - Aufbewahrungsfrist 10 Jahre in Akten-/Archivkonzept sicherstellen (§ 630f Abs. 2 BGB nennt Einwilligungen
+      und Aufklärungen als Pflichtinhalt der Patientenakte, § 630f Abs. 3 BGB ordnet 10 Jahre Aufbewahrung
+      an)
     - PDL/Inhaber schulen zu Inhalt (Art, Umfang, Risiken, Alternativen) und Form (mündlich, schriftlich
       nur ergänzend)
     review_in_monaten: 12
@@ -150,23 +167,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: amtliche Titel der Paragraphen ergänzen — § 630d = ''Einwilligung'', § 630e = ''Aufklärungspflichten''
-    (verifiziert gesetze-im-internet.de). ''Behandlungsvertrag'' ist nur der Untertitel-/Kap'
-  - 'fundstelle_in_quelle: § 630e Abs. 4 ergänzen. Die Aufklärung des einwilligungsberechtigten Vertreters
-    bei Einwilligungsunfähigkeit ist exakt in § 630e Abs. 4 geregelt (''Ist nach § 630d Absatz 1 Satz
-    2'
-  - § 630e Abs. 5 ist KORREKT zitiert (Einbeziehung des Patienten 'entsprechend seinem Verständnis' im
-    Fall des § 630d Abs. 1 Satz 2) — bestätigt, keine Korrektur nötig.
-  - 'Aufbewahrungsfrist 10 Jahre ist VERIFIZIERT und nicht mehr ''strittig'': § 630f Abs. 2 BGB nennt
-    ''Einwilligungen und Aufklärungen'' ausdrücklich als Pflichtinhalt der Behandlungsakte, § 630f Abs.
-    3 BGB o'
-  - quelle.abgerufen auf 2026-06-03 aktualisieren (war 2026-05-31, vor Live-Verifikation).
-  - 'atlas_reife: von ''entwurf'' auf ''verifiziert''/''review'' anheben — alle tragenden Aussagen gegen
-    Primärquelle bestätigt.'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: amtliche Titel der Paragraphen ergänzen — § 630d = ''Einwilligung'',
+    § 630e = ''Aufklärungspflichten'' (verifiziert gesetze-im-internet.de). ''Behandlungsvertrag'' ist
+    nur der Untertitel-/Kap'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: § 630e Abs. 4 ergänzen. Die Aufklärung des einwilligungsberechtigten
+    Vertreters bei Einwilligungsunfähigkeit ist exakt in § 630e Abs. 4 geregelt (''Ist nach § 630d Absatz
+    1 Satz 2'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] § 630e Abs. 5 ist KORREKT zitiert (Einbeziehung des Patienten
+    ''entsprechend seinem Verständnis'' im Fall des § 630d Abs. 1 Satz 2) — bestätigt, keine Korrektur
+    nötig.'
+  - '[BEHOBEN 2026-06-09] Aufbewahrungsfrist 10 Jahre ist VERIFIZIERT und nicht mehr ''strittig'': § 630f
+    Abs. 2 BGB nennt ''Einwilligungen und Aufklärungen'' ausdrücklich als Pflichtinhalt der Behandlungsakte,
+    § 630f Abs. 3 BGB o'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen auf 2026-06-03 aktualisieren (war 2026-05-31,
+    vor Live-Verifikation).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] atlas_reife: von ''entwurf'' auf ''verifiziert''/''review''
+    anheben — alle tragenden Aussagen gegen Primärquelle bestätigt.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

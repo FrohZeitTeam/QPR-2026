@@ -51,7 +51,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -72,6 +72,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Thüringen
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre ambulante Pflegedienst (SGB-XI-Pflege
   in der eigenen/privaten Häuslichkeit) ist NICHT erfasst. Der Anwendungsbereich (§ 1 Abs. 2 ThürWTG)
   knüpft ausschließlich an bestimmte Wohnformen an: (1) stationäre Einrichtungen i.S.d. § 2, (2) ambulant
@@ -79,3 +83,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre am
   2026-06-06 nicht abschließend verifiziert: Volltext wurde aus dem amtlichen GVBl.-PDF (Fassung  | OFFEN:
   Konkrete Verwaltungspraxis der Thüringer Heimaufsicht zur Einordnung außerklinischer Intensivpflege-/Beatmungs-WGs
   (24/7-Präsenz nach § 3 Abs. 2 S. 6)'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

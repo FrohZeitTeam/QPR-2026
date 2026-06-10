@@ -64,7 +64,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch QM-Research-Agent (Claude Opus 4.7)
@@ -74,6 +74,10 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (bestanden); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (bestanden). FIX: BESTÄTIGT quelle.paragraph: § 630f BGB trägt
   die exakte amtliche Überschrift ''Dokumentation der Behandlung''; YAML-Feld quelle.gesetz lautet ''Bürgerlic
@@ -136,3 +140,8 @@ validierung:
     Nicht-Aufbewahrung (§630f Abs.3) löst Vermutung aus, dass die Maßnahme nicht getroffen wurde. Hinweis:'
   - BESTÄTIGT § 74 SGB XI trägt amtliche Überschrift 'Kündigung von Versorgungsverträgen'; außerordentliche
     fristlose Kündigung (Abs. 2) bei gröblicher Verletzung gesetzlicher/vertraglicher Pflichten gege
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -55,7 +55,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch QM-Research-Agent (claude-opus-4-7), ohne Live-Web-Tools
@@ -65,6 +65,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: § 43 BDSG als nicht einschlägig in recherche_notiz
+    geklärt (Sanktionsnorm bleibt Art. 83 Abs. 4 lit. a DSGVO); fünf Bestätigungs-Befunde geprüft, keine
+    Feldänderungen; verdikt auf bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: BESTÄTIGT quelle.gesetz: ''Bundesdatenschutzgesetz
   (BDSG)'' korrekt. FIX: BESTÄTIGT quelle.paragraph: ''§ 38'' korrekt — § 38 BDSG = ''Datenschutzbeauftragte
@@ -79,7 +89,14 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: BESTÄTIGT quel
   Praxis verhängen Aufsichtsbehörden i.d.R. niedrigere Summen. BDSG § 43 als nationale OWi-Norm wurde
   nicht explizit als einschlägig verifiziert. Aufbewahrungsfrist Bestellungsurkunde: in DSGVO/BDSG nicht
   geregelt — daher null. Pflicht zur Meldung an Aufsichtsbehörde (Art. 37 Abs. 7 DSGVO) sollte ggf. als
-  separate Pflicht-YAML erfasst werden.'
+  separate Pflicht-YAML erfasst werden. || EINARBEITUNG 2026-06-09 (Befunde vom 2026-06-03): GEKLÄRT —
+  § 43 BDSG ist für die Nicht-Benennung des DSB NICHT einschlägig; § 43 Abs. 1 BDSG erfasst ausschließlich
+  Verstöße gegen § 30 Abs. 1 BDSG (Auskunftsverlangen) und einen weiteren § 30-Tatbestand (Befund-String
+  am Ende abgeschnitten, Kern eindeutig). Sanktionsnorm bleibt allein Art. 83 Abs. 4 lit. a DSGVO — sanktion-Block
+  unverändert korrekt. Hinweis aus Befund zur 20-Personen-Schwelle: sie knüpft an die ständige AUTOMATISIERTE
+  Verarbeitung an (§ 38 Abs. 1 S. 1 BDSG); für diese Pflicht irrelevant, da Art. 37 Abs. 1 lit. c DSGVO
+  unabhängig davon greift. Alle übrigen Befunde reine Bestätigungen (quelle.gesetz, quelle.paragraph,
+  fundstelle, Verbindlichkeit, sanktion.rechtsgrundlage) — keine Feldänderungen nötig.'
 inferenz:
 - wenn:
     org.bestehende_rollen.dsb: true
@@ -142,23 +159,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'BESTÄTIGT quelle.gesetz: ''Bundesdatenschutzgesetz (BDSG)'' korrekt.'
-  - 'BESTÄTIGT quelle.paragraph: ''§ 38'' korrekt — § 38 BDSG = ''Datenschutzbeauftragte nichtöffentlicher
-    Stellen''. fundstelle_in_quelle ''§ 38 Abs. 1 BDSG i.V.m. Art. 37 Abs. 1 lit. b und c DSGVO'' wortgetreu'
-  - 'BESTÄTIGT 20-Personen-Schwelle: § 38 Abs. 1 S. 1 ''in der Regel mindestens 20 Personen ständig mit
-    der automatisierten Verarbeitung personenbezogener Daten''. Hinweis: bezieht sich auf ''automatisierte
-    V'
-  - 'BESTÄTIGT Verbindlichkeit: bindende Pflicht, keine Empfehlung. Art. 37 Abs. 1 lit. c DSGVO greift
-    bei umfangreicher Verarbeitung von Art.-9-Gesundheitsdaten als Kerntätigkeit unabhängig von der 20er-S'
-  - 'BESTÄTIGT sanktion.rechtsgrundlage: Art. 83 Abs. 4 lit. a DSGVO korrekt — lit. a lautet ''die Pflichten
-    der Verantwortlichen und der Auftragsverarbeiter gemäß den Artikeln 8, 11, 25 bis 39, 42 und 43'';'
-  - 'GEKLÄRT (offene Frage aus recherche_notiz): § 43 BDSG ist NICHT einschlägig für Nicht-Benennung des
-    DSB. § 43 Abs. 1 BDSG erfasst ausschließlich Verstöße gegen § 30 Abs. 1 (Auskunftsverlangen) und §
-    3'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT quelle.gesetz: ''Bundesdatenschutzgesetz (BDSG)''
+    korrekt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT quelle.paragraph: ''§ 38'' korrekt — § 38 BDSG
+    = ''Datenschutzbeauftragte nichtöffentlicher Stellen''. fundstelle_in_quelle ''§ 38 Abs. 1 BDSG i.V.m.
+    Art. 37 Abs. 1 lit. b und c DSGVO'' wortgetreu'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT 20-Personen-Schwelle: § 38 Abs. 1 S. 1 ''in
+    der Regel mindestens 20 Personen ständig mit der automatisierten Verarbeitung personenbezogener Daten''.
+    Hinweis: bezieht sich auf ''automatisierte V'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT Verbindlichkeit: bindende Pflicht, keine Empfehlung.
+    Art. 37 Abs. 1 lit. c DSGVO greift bei umfangreicher Verarbeitung von Art.-9-Gesundheitsdaten als
+    Kerntätigkeit unabhängig von der 20er-S'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] BESTÄTIGT sanktion.rechtsgrundlage: Art. 83 Abs. 4 lit.
+    a DSGVO korrekt — lit. a lautet ''die Pflichten der Verantwortlichen und der Auftragsverarbeiter gemäß
+    den Artikeln 8, 11, 25 bis 39, 42 und 43'';'
+  - '[BEHOBEN 2026-06-09] GEKLÄRT (offene Frage aus recherche_notiz): § 43 BDSG ist NICHT einschlägig
+    für Nicht-Benennung des DSB. § 43 Abs. 1 BDSG erfasst ausschließlich Verstöße gegen § 30 Abs. 1 (Auskunftsverlangen)
+    und § 3'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

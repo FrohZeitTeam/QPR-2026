@@ -9,12 +9,18 @@ tags:
 - sonderfaelle
 - teilstationaer
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI)
-  paragraph: § 113
+  gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. Vereinbarung 'Maßstäbe und Grundsätze für die Qualität,
+    die Qualitätssicherung und -darstellung nach § 113 SGB XI in der teilstationären Pflege (Tagespflege)'
+    vom 18.02.2020
+  paragraph: § 113 Abs. 1 Satz 11 (konsolidierte Fassung; MuG-2020-Präambel zitiert noch '§ 113 Absatz
+    1 Satz 8')
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 113 SGB XI — Maßstäbe und Grundsätze für die Qualität, die Qualitätssicherung
-    und -darstellung; eigenständige Vereinbarung für teilstationäre Pflege (Tagespflege)
+  fundstelle_in_quelle: '§ 113 Abs. 1 SGB XI (gesetzliche Ermächtigung; Verbindlichkeit der MuG: Satz
+    11 der konsolidierten Fassung). Hinweis: Der hinterlegte Link (gesetze-im-internet.de, § 113) belegt
+    nur die Ermächtigung, NICHT den eigenständigen Tagespflege-MuG-Vertrag — Primärquelle der Pflicht
+    ist die eigenständige MuG-Vereinbarung für die teilstationäre Pflege (Tagespflege) vom 18.02.2020
+    (Vertragsparteien nach § 113 SGB XI / GKV-Spitzenverband); stabiler Volltext-Link steht noch aus'
   fassung: MuG-Tagespflege vom 18.02.2020, geändert durch Vereinbarung vom 13.12.2023, gültig ab 01.02.2024
     (Veröffentlichung Bunde
 geltungsbereich:
@@ -32,7 +38,9 @@ pflicht:
     den eigenständigen Maßstäben und Grundsätzen (MuG) für die Tagespflege nach § 113 SGB XI ausrichten
     — NICHT an den QPR-ambulant oder den MuG für vollstationäre Pflege. Häufiger Fehler: Träger, die ambulant
     + Tagespflege betreiben, wenden versehentlich den ambulanten Katalog an. Die Tagespflege-MuG sind
-    über den Versorgungsvertrag (§ 72 SGB XI) bindend und Prüfgrundlage bei MD-Qualitätsprüfungen.'
+    unmittelbar kraft § 113 Abs. 1 SGB XI für alle zugelassenen Tagespflegeeinrichtungen verbindlich —
+    § 72 SGB XI regelt nur die Zulassung (Versorgungsvertrag), nicht die MuG-Bindung — und Prüfgrundlage
+    bei MD-Qualitätsprüfungen.'
   verantwortlich:
   - inhaber
   - pdl
@@ -48,8 +56,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: 'Keine direkte Bußgeldnorm. Mittelbare Folgen: Mängelbescheid nach MD-Qualitätsprüfung
-    gemäß § 114 ff. SGB XI; im Extremfall Kündigung des Versorgungsvertrags nach § 74 SGB XI.'
+  rechtsgrundlage: 'Keine direkte Bußgeldnorm. Mittelbare Folgen: Qualitätsprüfung nach §§ 114, 114a SGB
+    XI; Maßnahmenbescheid nach § 115 Abs. 2 SGB XI und Vergütungskürzung nach § 115 Abs. 3 SGB XI; im
+    Extremfall Kündigung des Versorgungsvertrags nach § 74 SGB XI.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -59,7 +68,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Sonderfall Tagespflege-MuG, Abgrenzung zu QPR-ambulant
@@ -69,6 +78,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.gesetz um MuG-Vereinbarung vom
+    18.02.2020 ergänzt, quelle.paragraph auf § 113 Abs. 1 Satz 11 präzisiert, fundstelle (Link = nur Ermächtigung)
+    gekennzeichnet, Verbindlichkeits-Herleitung in beschreibung korrigiert (unmittelbar § 113 Abs. 1 statt
+    § 72), sanktion.rechtsgrundlage (§§ 114/114a, § 115 Abs. 2/3, § 74 SGB XI) präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Ergänzen — nicht § 113
   SGB XI allein, sondern die darauf gestützte Vereinbarung ''Maßstäbe und Grundsätze ... nach § 113 SGB
@@ -83,7 +103,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: 
   Verhältnis MuG-Tagespflege ↔ QPR-Tagespflege ↔ MDK-Anleitung; (3) stabiler PDF-Link zum Volltext der
   Tagespflege-MuG; (4) Aufbewahrungsfrist für MuG-Anwendungs-Doku nicht in § 113 belegt; (5) Anwendung
   bei Tagespflege als Teilbereich eines ambulanten Dienstes (eigener Versorgungsvertrag?). Sonderfälle-Achse:
-  häufige Verwechslung mit QPR-ambulant — UI-Hinweis im Produkt vorsehen.'
+  häufige Verwechslung mit QPR-ambulant — UI-Hinweis im Produkt vorsehen. || BEFUND-EINARBEITUNG 2026-06-09:
+  quelle.gesetz um die eigenständige Tagespflege-MuG-Vereinbarung vom 18.02.2020 ergänzt; quelle.paragraph
+  auf § 113 Abs. 1 Satz 11 (konsolidierte Fassung) präzisiert, Satznummern-Drift zur MuG-Präambel (dort
+  Satz 8) gekennzeichnet; fundstelle_in_quelle kennzeichnet jetzt, dass der Link nur die Ermächtigung
+  belegt (Befund war am Ende abgeschnitten — stabiler Volltext-Link zur MuG-Vereinbarung bleibt offen,
+  siehe offene Punkte); Verbindlichkeits-Herleitung in pflicht.beschreibung korrigiert (unmittelbar aus
+  § 113 Abs. 1 SGB XI, § 72 nur Zulassung); sanktion.rechtsgrundlage auf §§ 114/114a (Prüfung), § 115
+  Abs. 2 (Maßnahmenbescheid), § 115 Abs. 3 (Vergütungskürzung), § 74 (Kündigung) SGB XI präzisiert. Kernthese
+  (eigenständige MuG nur für Tagespflege; Nachtpflege unter ''Gemeinsame Grundsätze'') vom Validator bestätigt
+  — keine Änderung.'
 inferenz:
 - wenn:
     branche:
@@ -132,24 +161,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: Ergänzen — nicht § 113 SGB XI allein, sondern die darauf gestützte Vereinbarung ''Maßstäbe
-    und Grundsätze ... nach § 113 SGB XI in der teilstationären Pflege (Tagespflege)'' vom 18.02.202'
-  - 'quelle.paragraph: ''§ 113'' ist zu unspezifisch. Verbindlichkeit verankert in § 113 Abs. 1 Satz 11
-    SGB XI (konsolidierte Fassung). WICHTIG: Die MuG-2020 zitiert in der Präambel ''§ 113 Absatz 1 Satz
-    8 SG'
-  - 'quelle.link/fundstelle: Der in der YAML hinterlegte Link (gesetze-im-internet § 113) belegt nur die
-    Ermächtigung, NICHT den eigenständigen Tagespflege-MuG-Vertrag. Primärquelle für die Pflicht ist das'
-  - 'pflicht.beschreibung: Verbindlichkeit fließt UNMITTELBAR aus § 113 Abs. 1 SGB XI (für alle zugelassenen
-    Tagespflegeeinrichtungen), NICHT ''über den Versorgungsvertrag (§ 72 SGB XI)''. § 72 ist die Zulas'
-  - 'sanktion.rechtsgrundlage: ''§ 114 ff. SGB XI'' präzisieren — Prüfung nach §§ 114/114a SGB XI, aber
-    Maßnahmenbescheid = § 115 Abs. 2 SGB XI und Vergütungskürzung = § 115 Abs. 3 SGB XI. Kündigung § 74
-    SGB'
-  - 'Kernthese BESTÄTIGT: Es existiert eine eigenständige MuG ausschließlich für Tagespflege (teilstationär),
-    getrennt von ambulant und vollstationär; Nachtpflege läuft noch unter ''Gemeinsame Grundsätze'' v'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: Ergänzen — nicht § 113 SGB XI allein, sondern die darauf gestützte
+    Vereinbarung ''Maßstäbe und Grundsätze ... nach § 113 SGB XI in der teilstationären Pflege (Tagespflege)''
+    vom 18.02.202'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 113'' ist zu unspezifisch. Verbindlichkeit verankert in
+    § 113 Abs. 1 Satz 11 SGB XI (konsolidierte Fassung). WICHTIG: Die MuG-2020 zitiert in der Präambel
+    ''§ 113 Absatz 1 Satz 8 SG'
+  - '[BEHOBEN 2026-06-09] quelle.link/fundstelle: Der in der YAML hinterlegte Link (gesetze-im-internet
+    § 113) belegt nur die Ermächtigung, NICHT den eigenständigen Tagespflege-MuG-Vertrag. Primärquelle
+    für die Pflicht ist das'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: Verbindlichkeit fließt UNMITTELBAR aus § 113 Abs. 1 SGB
+    XI (für alle zugelassenen Tagespflegeeinrichtungen), NICHT ''über den Versorgungsvertrag (§ 72 SGB
+    XI)''. § 72 ist die Zulas'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''§ 114 ff. SGB XI'' präzisieren — Prüfung nach §§
+    114/114a SGB XI, aber Maßnahmenbescheid = § 115 Abs. 2 SGB XI und Vergütungskürzung = § 115 Abs. 3
+    SGB XI. Kündigung § 74 SGB'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Kernthese BESTÄTIGT: Es existiert eine eigenständige
+    MuG ausschließlich für Tagespflege (teilstationär), getrennt von ambulant und vollstationär; Nachtpflege
+    läuft noch unter ''Gemeinsame Grundsätze'' v'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

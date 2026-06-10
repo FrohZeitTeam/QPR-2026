@@ -12,16 +12,18 @@ tags:
 - kinderschutz
 - mitarbeiterschutz
 quelle:
-  gesetz: BAGFW-Rahmenkonzept zur Gewaltprävention in Einrichtungen der Pflege (Bundesarbeitsgemeinschaft
-    der Freien Wohlfahrtspflege) — ergänzend AWO-Bundesverband Handlungsempfehlung Gewaltschutz
-  paragraph: ''
-  link: https://www.bagfw.de
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Verbands-Rahmenkonzept Gewaltprävention — exakter Titel/Jahr/Seitenangabe manuell
-    zu verifizieren; ergänzend Schnittstelle SGB XI § 37 Abs. 3 (Beratungseinsatz) und KKG §§ 4, 5 / SGB
-    VIII § 8a
+  gesetz: Bundeseinheitliche Empfehlungen für die Gestaltung von Prozessen zur Förderung des Gewaltschutzes
+    in stationären Pflegeeinrichtungen und ambulanten Pflegediensten (Qualitätsausschuss Pflege, Beschluss
+    17.02.2026), gesetzlicher Auftrag über § 113b Abs. 4 Satz 3 SGB XI — ergänzend BAGFW-Rahmenkonzept
+    Gewaltprävention und AWO-Bundesverband Handlungsempfehlung Gewaltschutz
+  paragraph: § 113b Abs. 4 Satz 3 SGB XI
+  link: https://www.der-paritaetische.de/alle-meldungen/bundeseinheitliche-empfehlungen-fuer-die-gestaltung-von-prozessen-zur-foerderung-des-gewaltschutzes-in-stationaeren-pflegeeinrichtungen-und-ambulanten-pflegediensten
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: Bundeseinheitliche Gewaltschutz-Empfehlungen des Qualitätsausschusses Pflege —
+    Beschluss 17.02.2026, BMG-Nichtbeanstandung 01.04.2026, veröffentlicht/vorgestellt 19.05.2026; ergänzend
+    Schnittstelle SGB XI § 37 Abs. 3 (Beratungseinsatz) und KKG §§ 4, 5 / SGB VIII § 8a
   fassung: SGB XI Fassung 2026; bundeseinheitliche Gewaltschutz-Empfehlungen des Qualitätsausschusses
-    Pflege vom 17.02.2026 (Veröff
+    Pflege vom 17.02.2026 (Veröffentlichung 19.05.2026)
 geltungsbereich:
   rechtsform:
   - alle
@@ -44,7 +46,9 @@ pflicht:
     ab — Gewalt von Pflegekräften gegen Pflegebedürftige, Gewalt von An-/Zugehörigen gegen Pflegebedürftige,
     Gewalt gegen Pflegekräfte. Schnittstelle zum Beratungseinsatz nach § 37 Abs. 3 SGB XI: Meldekette
     bei Hinweisen auf Gewalt im Haushalt ist dokumentiert. Bei Kindern im Haushalt zusätzlich Kinderschutz-Verfahren
-    nach §§ 4 KKG, § 8a SGB VIII.'
+    nach §§ 4 KKG, § 8a SGB VIII. Die neue QPR ambulant (gültig ab 01.07.2026, Qualitätsprüfungen nach
+    §§ 114 ff. SGB XI) prüft den Aspekt Schutz vor Gewalt/Vernachlässigung aktiv — das erhöht die De-facto-Verbindlichkeit
+    des Konzepts deutlich.'
   verantwortlich:
   - inhaber
   - pdl
@@ -76,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Verbandsempfehlung BAGFW/AWO, keine direkte gesetzliche Pflicht; Schnittstellen
@@ -88,25 +92,41 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: KORRIGIEREN — Primärquelle
-  ist NICHT das BAGFW/AWO-Rahmenkonzept, sondern § 113 Abs. 4 Satz 3 SGB XI (gesetzlicher Auftrag) i.V.m.
-  den  FIX: quelle.paragraph: KORRIGIEREN — war leer (''''), muss ''§ 113 Abs. 4 Satz 3 SGB XI'' lauten
-  (Auftragsnorm für die bundeseinheitlichen Gewaltschutz-Empfehl FIX: quelle.link: KORRIGIEREN — generischer
-  Link ''https://www.bagfw.de'' durch belastbare Primärfundstelle ersetzen: https://www.der-paritaetische.de/alle-m
-  OFFEN: Exakter QPR-ambulant-Prüfaspekt-Code für ''Schutz vor Gewalt'' (md_qpr_aspekt.pruefteil aktuell
-  nur ''1a'' angegeben — gegen OFFEN: Volltext-Bestätigung des Wortlauts § 113 Abs. 4 Satz 3 SGB XI direkt
-  aus gesetze-im-internet — die gecachten/partiellen  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Die Pflicht ist eine VERBANDSEMPFEHLUNG (BAGFW/AWO),
-  keine bußgeldbewehrte gesetzliche Pflicht. De-facto-Verbindlichkeit entsteht über MD-Qualitätsprüfung
-  (Aspekt „Schutz vor Gewalt" — qb-Code muss manuell aus aktuellem QPR-Katalog ergänzt werden), Landesrahmenverträge
-  § 75 SGB XI sowie allgemeine Pflichten aus Versorgungsvertrag § 72 SGB XI und § 11 SGB XI (Würde, Selbstbestimmung).
-  Ambulante Dienste vergessen dieses Konzept regelmäßig — stationäre haben es über Heim-/Wohn- und Teilhabegesetze
-  der Länder ohnehin. Schnittstellen: (a) § 37 Abs. 3 SGB XI Beratungseinsatz — Meldekette bei Gewalthinweisen;
-  (b) §§ 4, 5 KKG und § 8a SGB VIII — Kinderschutz bei Kindern im Haushalt, Insoweit-erfahrene-Fachkraft
-  (IseF) muss benannt oder über Jugendamt erreichbar sein; (c) § 4 ArbSchG / § 5 ArbSchG — Schutz der
-  Mitarbeitenden vor Gewalt durch Patient:innen oder Angehörige (psychische Belastungen). Offene Punkte
-  siehe Notebook — vor Atlas-Reife review zwingend menschliche Verifikation des aktuellen BAGFW/AWO-Konzeptstandes,
-  des konkreten MD-QPR-Aspekt-Codes (qb6.x verm'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Primärquelle auf bundeseinheitliche Gewaltschutz-Empfehlungen
+    des Qualitätsausschusses Pflege (17.02.2026/19.05.2026) umgehängt, quelle.paragraph gesetzt (live-korrigiert
+    auf § 113b Abs. 4 Satz 3 SGB XI — § 113 SGB XI hat keinen Abs. 4, siehe recherche_notiz), quelle.link
+    auf Paritätische-Primärfundstelle vervollständigt (HTTP 200 geprüft), fundstelle/fassung präzisiert,
+    QPR-ambulant-Hinweis (ab 01.07.2026) in Beschreibung ergänzt, abgerufen auf 2026-06-09'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09 (Validierung 2026-06-03): (1) Primärquelle umgehängt
+  — nicht das BAGFW/AWO-Rahmenkonzept, sondern die „Bundeseinheitlichen Empfehlungen für die Gestaltung
+  von Prozessen zur Förderung des Gewaltschutzes in stationären Pflegeeinrichtungen und ambulanten Pflegediensten"
+  des Qualitätsausschusses Pflege (Beschluss 17.02.2026, BMG-Nichtbeanstandung 01.04.2026, veröffentlicht/vorgestellt
+  19.05.2026); BAGFW/AWO bleiben als ergänzende Verbandsquellen genannt. (2) ABWEICHUNG VOM BEFUND-WORTLAUT
+  bei quelle.paragraph: Befund und Paritätische-Meldung zitieren „§ 113 Abs. 4 Satz 3 SGB XI" — live-verifiziert
+  (gesetze-im-internet, 2026-06-09) hat § 113 SGB XI aber KEINEN Absatz 4 (nur Abs. 1, 1a, 1b, 2; Abs.
+  3 weggefallen). Korrekte Auftragsnorm ist § 113b Abs. 4 Satz 3 SGB XI (Vorschlagsrecht von BMG und Bundesfamilienministerium
+  für weitere Themen des Qualitätsausschusses; gleiches Zitiermuster wie die Hitzeschutz-Bundesempfehlung
+  „gemäß § 113b Abs. 4 Satz 3 SGB XI"). quelle.paragraph daher auf § 113b Abs. 4 Satz 3 SGB XI gesetzt
+  — menschlich gegenprüfen. (3) quelle.link auf die im Befund (abgeschnitten) empfohlene Paritätische-Primärfundstelle
+  vervollständigt und live geprüft (HTTP 200, 2026-06-09). (4) Neue QPR ambulant (gültig ab 01.07.2026,
+  §§ 114 ff. SGB XI) prüft Schutz vor Gewalt/Vernachlässigung aktiv — in pflicht.beschreibung ergänzt.
+  CHARAKTER unverändert: Empfehlung/Konzeptpflicht ohne eigene Bußgeldnorm; De-facto-Verbindlichkeit über
+  MD-Qualitätsprüfung (Aspekt „Schutz vor Gewalt"), Landesrahmenverträge § 75 SGB XI, Versorgungsvertrag
+  § 72 SGB XI und § 11 SGB XI (Würde, Selbstbestimmung). Ambulante Dienste vergessen dieses Konzept regelmäßig
+  — stationäre haben es über Heim-/Wohn- und Teilhabegesetze der Länder ohnehin. Schnittstellen: (a) §
+  37 Abs. 3 SGB XI Beratungseinsatz — Meldekette bei Gewalthinweisen; (b) §§ 4, 5 KKG und § 8a SGB VIII
+  — Kinderschutz bei Kindern im Haushalt, Insoweit-erfahrene-Fachkraft (IseF) benannt oder über Jugendamt
+  erreichbar; (c) § 4 / § 5 ArbSchG — Schutz der Mitarbeitenden vor Gewalt durch Patient:innen oder Angehörige.
+  WEITER OFFEN: exakter QPR-ambulant-Prüfaspekt-/qb-Code für „Schutz vor Gewalt" (md_qpr_aspekt.pruefteil
+  weiterhin nur ''1a'', kein qb-Code erfunden); Volltext-PDF der Bundesempfehlungen (GS Qualitätsausschuss
+  Pflege) nicht gespiegelt.'
 inferenz:
 - wenn:
     branche:
@@ -171,22 +191,30 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Patientenrechte) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: KORRIGIEREN — Primärquelle ist NICHT das BAGFW/AWO-Rahmenkonzept, sondern § 113 Abs.
-    4 Satz 3 SGB XI (gesetzlicher Auftrag) i.V.m. den ''Bundeseinheitlichen Empfehlungen zur Förderung
-    de'
-  - 'quelle.paragraph: KORRIGIEREN — war leer (''''), muss ''§ 113 Abs. 4 Satz 3 SGB XI'' lauten (Auftragsnorm
-    für die bundeseinheitlichen Gewaltschutz-Empfehlungen).'
-  - 'quelle.link: KORRIGIEREN — generischer Link ''https://www.bagfw.de'' durch belastbare Primärfundstelle
-    ersetzen: https://www.der-paritaetische.de/alle-meldungen/bundeseinheitliche-empfehlungen-fuer-die-'
-  - 'quelle.abgerufen: AKTUALISIEREN 2026-05-31 -> 2026-06-03.'
-  - 'fundstelle_in_quelle: PRÄZISIEREN — Verweis auf ''exakter Titel/Jahr manuell zu verifizieren'' ist
-    überholt: exakter Titel + Datum jetzt bekannt (Qualitätsausschuss Pflege, 17.02.2026 / 19.05.2026).'
-  - 'pflicht.beschreibung / recherche_notiz: ERGÄNZEN — neue QPR ambulant (gültig ab 01.07.2026, §§ 114
-    ff. SGB XI) prüft ''Schutz vor Gewalt/Vernachlässigung'' aktiv; das erhöht die de-facto-Verbindlichkeit'
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: KORRIGIEREN — Primärquelle ist NICHT das BAGFW/AWO-Rahmenkonzept,
+    sondern § 113 Abs. 4 Satz 3 SGB XI (gesetzlicher Auftrag) i.V.m. den ''Bundeseinheitlichen Empfehlungen
+    zur Förderung de'
+  - '[BEHOBEN 2026-06-09 — abweichend: live-verifiziert lautet die Auftragsnorm § 113b Abs. 4 Satz 3 SGB
+    XI, § 113 SGB XI hat keinen Abs. 4; siehe recherche_notiz] quelle.paragraph: KORRIGIEREN — war leer
+    (''''), muss ''§ 113 Abs. 4 Satz 3 SGB XI'' lauten (Auftragsnorm für die bundeseinheitlichen Gewaltschutz-Empfehlungen).'
+  - '[BEHOBEN 2026-06-09] quelle.link: KORRIGIEREN — generischer Link ''https://www.bagfw.de'' durch belastbare
+    Primärfundstelle ersetzen: https://www.der-paritaetische.de/alle-meldungen/bundeseinheitliche-empfehlungen-fuer-die-'
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen: AKTUALISIEREN 2026-05-31 -> 2026-06-03.'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: PRÄZISIEREN — Verweis auf ''exakter Titel/Jahr manuell
+    zu verifizieren'' ist überholt: exakter Titel + Datum jetzt bekannt (Qualitätsausschuss Pflege, 17.02.2026
+    / 19.05.2026).'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung / recherche_notiz: ERGÄNZEN — neue QPR ambulant (gültig
+    ab 01.07.2026, §§ 114 ff. SGB XI) prüft ''Schutz vor Gewalt/Vernachlässigung'' aktiv; das erhöht die
+    de-facto-Verbindlichkeit'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

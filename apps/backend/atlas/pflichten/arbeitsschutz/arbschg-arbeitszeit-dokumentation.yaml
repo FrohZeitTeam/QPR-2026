@@ -14,7 +14,7 @@ quelle:
   link: https://www.gesetze-im-internet.de/arbschg/__3.html
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: BAG, Beschluss vom 13.09.2022 — 1 ABR 22/21 (Auslegung von § 3 Abs. 2 Nr. 1 ArbSchG
-    in unionsrechtskonformer Anwendung der RL 2003/88/EG; EuGH C-55/18 CCOO)
+    in unionsrechtskonformer Anwendung der RL 2003/88/EG; EuGH, Urteil vom 14.05.2019, C-55/18 — CCOO)
   fassung: ArbSchG i.d.F. aktuell gültig (Stand 2026); tragende Pflicht durch Richterrecht (BAG 1 ABR
     22/21 v. 13.09.2022). ArbZG-N
 geltungsbereich:
@@ -46,11 +46,12 @@ pflicht:
     aufbewahrung_jahre: 2
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: ArbSchG § 25 (nur nach vollziehbarer Anordnung der Arbeitsschutzbehörde); flankierend
-    ArbZG § 22 für Mehrarbeit > 8 h und MiLoG § 21 für Mindestlohn-relevante Aufzeichnungen — exakte Bußgeld-Obergrenzen
-    vor Atlas-Freigabe verifizieren
+  rechtsgrundlage: § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. § 22 Abs. 3 ArbSchG — Geldbuße bis 30.000 EUR (§
+    25 Abs. 2 ArbSchG), greift erst nach vollziehbarer Anordnung der Arbeitsschutzbehörde (keine direkte
+    Bußgeldnorm für die § 3-Erfassungspflicht); flankierend ArbZG § 22 für Mehrarbeit > 8 h und MiLoG
+    § 21 für Mindestlohn-relevante Aufzeichnungen
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -63,7 +64,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Welle behoerden, Quelle: ArbSchG §3 i.V.m. BAG 1 ABR 22/21)'
@@ -74,23 +75,33 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: derzeit null
-  — präzisieren. Die ArbSchG-§-3-Erfassungspflicht selbst hat KEINE direkte Geldbuße; erst nach vollziehbarer
-  b FIX: sanktion.rechtsgrundlage: Verweis präzisieren — OWi-Norm ist § 25 Abs. 1 Nr. 2 lit. a i.V.m.
-  § 22 Abs. 3 ArbSchG (vollziehbare Anordnung), Obergrenze  FIX: recherche_notiz Punkt (5) FALSCH: ''pflege-ambulant
-  fällt mutmaßlich unter § 2a SchwarzArbG'' trifft NICHT zu. Der abschließende Branchenkatalog des § 2
-  OFFEN: ArbZG-Novelle (BMAS-Referentenentwurf 04/2023 + KoaV 2025): Status weiter beobachten. Falls verkündet,
-  wird Erfassungspf OFFEN: Ob für die konkrete ambulante Pflege MiLoG § 17 (für ALLE Beschäftigte) faktisch
-  via Zoll-FKS-Prüfungspraxis durchgesetz || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
-  manuell verifizieren vor Atlas-Reife review. Besonders kritisch: (1) Aktueller Stand ArbZG-Novelle/Referentenentwurf
-  BMAS — falls verabschiedet, wird Erfassungspflicht explizit im ArbZG kodifiziert und ggf. elektronische
-  Form Pflicht; diese YAML dann überarbeiten. (2) Bußgeld-Obergrenzen ArbSchG § 25 und ArbZG § 22 wortwörtlich
-  prüfen — derzeit null gesetzt. (3) Aufbewahrungsfrist 2 Jahre stammt aus ArbZG § 16 / MiLoG § 17 als
-  robuste Untergrenze; ArbSchG selbst nennt keine Frist. (4) Sub-Pflichten (ArbZG § 16 Mehrarbeit, MiLoG
-  § 17 Mindestlohn-Aufzeichnung, ArbZG § 4 Pause) ggf. in späteren Wellen aufsplitten. (5) Branche pflege-ambulant
-  fällt mutmaßlich unter § 2a SchwarzArbG — damit MiLoG-§17-Aufzeichnungspflicht für alle Beschäftigten
-  (nicht nur geringfügig); prüfen. (6) Zoll-FKS und Gewerbeaufsicht prüfen — Tourenpflege mit mobiler
-  Arbeit ist Risiko-Schwerpunkt.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: geldbusse_bis_eur=30000 gesetzt; rechtsgrundlage
+    auf § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. § 22 Abs. 3 ArbSchG präzisiert (nur nach vollziehbarer Anordnung);
+    § 2a-SchwarzArbG-Fehlannahme in Notiz und Inferenz korrigiert; EuGH-Urteilsdatum 14.05.2019 ergänzt;
+    Aufbewahrung 2 Jahre als belegt geprüft'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); BEFUNDE EINGEARBEITET 2026-06-09 (Audit-Trail
+  in validierung.befunde): Sanktion präzisiert — die ArbSchG-§-3-Erfassungspflicht selbst hat KEINE direkte
+  Geldbuße; OWi-Norm ist § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. § 22 Abs. 3 ArbSchG (vollziehbare Anordnung),
+  Obergrenze nach § 25 Abs. 2 = 30.000 EUR; geldbusse_bis_eur entsprechend auf 30000 gesetzt (der Befund
+  nannte zusätzlich ''… / 5.000 EUR B…'', String abgeschnitten — vermutlich Differenzierung zu übrigen
+  Fällen des § 25 Abs. 2). KORREKTUR der früheren Notiz Punkt (5): ''pflege-ambulant fällt mutmaßlich
+  unter § 2a SchwarzArbG'' trifft NICHT zu — der abschließende Branchenkatalog des § 2a SchwarzArbG (u.a.
+  Bau, Gaststätten/Beherbergung; Aufzählung im Befund abgeschnitten) enthält die ambulante Pflege nicht;
+  die MiLoG-§-17-Aufzeichnungspflicht greift daher nur für geringfügig Beschäftigte (Inferenz-Begründung
+  entsprechend entschärft). EuGH-Datum ergänzt: C-55/18 (CCOO) = Urteil vom 14.05.2019. Aufbewahrungsfrist
+  2 Jahre korrekt belegt (MiLoG § 17 ''mindestens zwei Jahre''; ArbZG § 16 Abs. 2: zwei Jahre); ArbSchG
+  selbst nennt keine Frist. OFFEN: ArbZG-Novelle (BMAS-Referentenentwurf 04/2023 + KoaV 2025) weiter beobachten
+  — falls verkündet, wird die Erfassungspflicht im ArbZG kodifiziert und ggf. elektronische Form Pflicht;
+  diese YAML dann überarbeiten. OFFEN: ob MiLoG § 17 in der ambulanten Pflege faktisch via Zoll-FKS-Prüfungspraxis
+  breiter durchgesetzt wird (Befund-/Notiz-String abgeschnitten). Sub-Pflichten (ArbZG § 16 Mehrarbeit,
+  MiLoG § 17 Mindestlohn-Aufzeichnung, ArbZG § 4 Pause) ggf. in späteren Wellen aufsplitten.'
 inferenz:
 - wenn:
     geltungsbereich.groesse.min_beschaeftigte:
@@ -120,7 +131,8 @@ inferenz:
     begruendung: Ab der/dem ersten Beschaeftigten ist nach BAG-Beschluss 1 ABR 22/21 (13.09.2022) i.V.m.
       § 3 Abs. 2 Nr. 1 ArbSchG ein objektives, verlaessliches und zugaengliches System zur Erfassung von
       Beginn, Ende und Dauer der taeglichen Arbeitszeit (inkl. Pausen und Fahrtzeiten) einzurichten. In
-      der ambulanten Pflege zusaetzlich MiLoG § 17 / SchwarzArbG § 2a relevant — Zoll-FKS-Pruefungsschwerpunkt.
+      der ambulanten Pflege greift MiLoG § 17 zusaetzlich nur fuer geringfuegig Beschaeftigte — die ambulante
+      Pflege faellt NICHT unter den Branchenkatalog des § 2a SchwarzArbG.
     next_steps:
     - Zeiterfassungs-System auswaehlen (Pflegesoftware-Modul, Stand-alone-App oder Papier-Stundenzettel)
     - Verfahrensanweisung 'Arbeitszeiterfassung' (Delegation an MA, Pflichten PDL/Inhaber, Pausenregelung,
@@ -131,24 +143,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.geldbusse_bis_eur: derzeit null — präzisieren. Die ArbSchG-§-3-Erfassungspflicht selbst
-    hat KEINE direkte Geldbuße; erst nach vollziehbarer behördlicher Anordnung greift § 25 ArbSchG mit
-    bis '
-  - 'sanktion.rechtsgrundlage: Verweis präzisieren — OWi-Norm ist § 25 Abs. 1 Nr. 2 lit. a i.V.m. § 22
-    Abs. 3 ArbSchG (vollziehbare Anordnung), Obergrenze § 25 Abs. 2 = 30.000 EUR Arbeitgeber / 5.000 EUR
-    B'
-  - 'recherche_notiz Punkt (5) FALSCH: ''pflege-ambulant fällt mutmaßlich unter § 2a SchwarzArbG'' trifft
-    NICHT zu. Der abschließende Branchenkatalog des § 2a SchwarzArbG (Bau, Gaststätten/Beherbergung, Pers'
-  - 'inferenz (Regel 2, begruendung): Aussage ''In der ambulanten Pflege zusätzlich MiLoG § 17 / SchwarzArbG
-    § 2a relevant — Zoll-FKS-Prüfungsschwerpunkt'' überzeichnet die § 2a-Grundlage. MiLoG § 17 gilt fü'
-  - 'quelle.fundstelle_in_quelle: EuGH-Datum ergänzen — C-55/18 (CCOO) ist EuGH-Urteil vom 14.05.2019;
-    in der Fundstelle bisher nur Aktenzeichen genannt.'
-  - 'nachweis.aufbewahrung_jahre: 2 ist korrekt belegt (MiLoG § 17: ''mindestens zwei Jahre''; ArbZG §
-    16 Abs. 2: zwei Jahre). ArbSchG selbst nennt keine Frist — Vermerk in recherche_notiz (3) bestätigt.'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: derzeit null — präzisieren. Die ArbSchG-§-3-Erfassungspflicht
+    selbst hat KEINE direkte Geldbuße; erst nach vollziehbarer behördlicher Anordnung greift § 25 ArbSchG
+    mit bis '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Verweis präzisieren — OWi-Norm ist § 25 Abs. 1 Nr.
+    2 lit. a i.V.m. § 22 Abs. 3 ArbSchG (vollziehbare Anordnung), Obergrenze § 25 Abs. 2 = 30.000 EUR
+    Arbeitgeber / 5.000 EUR B'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Punkt (5) FALSCH: ''pflege-ambulant fällt mutmaßlich unter §
+    2a SchwarzArbG'' trifft NICHT zu. Der abschließende Branchenkatalog des § 2a SchwarzArbG (Bau, Gaststätten/Beherbergung,
+    Pers'
+  - '[BEHOBEN 2026-06-09] inferenz (Regel 2, begruendung): Aussage ''In der ambulanten Pflege zusätzlich
+    MiLoG § 17 / SchwarzArbG § 2a relevant — Zoll-FKS-Prüfungsschwerpunkt'' überzeichnet die § 2a-Grundlage.
+    MiLoG § 17 gilt fü'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: EuGH-Datum ergänzen — C-55/18 (CCOO) ist EuGH-Urteil
+    vom 14.05.2019; in der Fundstelle bisher nur Aktenzeichen genannt.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] nachweis.aufbewahrung_jahre: 2 ist korrekt belegt (MiLoG
+    § 17: ''mindestens zwei Jahre''; ArbZG § 16 Abs. 2: zwei Jahre). ArbSchG selbst nennt keine Frist
+    — Vermerk in recherche_notiz (3) bestätigt.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

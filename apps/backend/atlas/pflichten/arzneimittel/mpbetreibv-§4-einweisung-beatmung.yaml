@@ -67,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, Quellen menschlich zu verifizieren)
@@ -85,6 +85,10 @@ historie:
     Die Beschränkung auf'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.link: ''/mpbetreibv/__4.html'' (HTTP 404) →
   ''/mpbetreibv_2025/__4.html'' (aktuelle Fassung, neu gefasst 14.02.2025) live verifiziert | quelle.fundstelle_in_quelle:
   korrigiert auf § 4 Abs. 3 Satz 1 (Einweisungspflicht) bzw. Abs. 5 (Betreiberpflicht, nur eingewiesene
@@ -177,3 +181,8 @@ validierung:
   - 'Verbleibend offen (von Korrektur korrekt als ''remaining'' markiert): konkrete Aufbewahrungsfrist
     des Einweisungsprotokolls ist in § 4 Abs. 3 MPBetreibV nicht genannt; geraete-/herstellerspezifische
     Ers'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -80,7 +80,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, Welle Behörden)
@@ -98,6 +98,10 @@ historie:
     -> § 75 Abs. 2 S. 4 SGB XII ist SOLL-Vor'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): Befund 1 (quelle.gesetz/paragraph FALSCH): § 75 SGB
   XI -> § 75 Abs. 2 SGB XII i.V.m. § 30a Abs. 1 BZRG korrigiert; § 75 SGB XI regelt nur Landesrahmenverträge
   (Live-Verifikation gesetze-im-internet.de) | Befund 2 (Verbindlichkeit überzeichnet): ''muss vorlegen''
@@ -194,3 +198,8 @@ validierung:
     verweisen weiterhin auf § 75 SGB XI und sind zu breit; nur quelle/paragraph/beschreibung wurden kor'
   - 'Restmangel: md_qpr_aspekt.betrifft leer + pruefteil=''2'' nicht gegen aktuelle MD-QPR-Richtlinie
     verifiziert (offen).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

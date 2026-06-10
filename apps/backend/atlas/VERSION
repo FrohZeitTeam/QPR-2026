@@ -1,10 +1,10 @@
 qm-research-snapshot
-commit: c37630162a0811d98600ca70177563a4daa8c42a
-date: 2026-06-07
+commit: 79263d5b5d6bcf622d1197bcafefac7171324a19
+date: 2026-06-10
 source: https://github.com/lucasterix/qm-research
 pflichten_count: 335
 master_pflichten: 321
 aliase: 14
 templates_count: 4
-schema_version: 0.2.0
+schema_version: 0.3.0
 profil_vocabulary_version: 0.1.0

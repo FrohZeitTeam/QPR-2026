@@ -50,7 +50,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -73,6 +73,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Schleswig-Holstein
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre ambulante Pflegedienst (SGB-XI-Pflege
   in der eigenen, selbst gewählten Häuslichkeit) ist NICHT vom SbStG erfasst. Anwendungsbereich (§ 6 Geltungsbereich
   i.V.m. § 7) zielt auf stationäre Einrichtungen und ihnen gleichgestellte Wohnformen sowie - als gesonderte
@@ -80,3 +84,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre am
   Wohnformen) und § 8 (anbieterverantwortete Wohnformen) sowie d | OFFEN: Aktuellster Änderungsstand/Fassung
   des SbStG SH (insb. die Novelle 2022 zur Anpassung an das Bundesteilhabegesetz/Eingliederungshilfe)
   - genaues Datum'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

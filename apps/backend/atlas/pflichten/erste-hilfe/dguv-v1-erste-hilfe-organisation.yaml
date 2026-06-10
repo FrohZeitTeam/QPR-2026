@@ -12,8 +12,8 @@ quelle:
   paragraph: §§ 24-26 (i.V.m. ASR A4.3)
   link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 24 (Allgemeine Pflichten Unternehmer Erste Hilfe), § 25 (Erste-Hilfe-Material),
-    § 26 (Zahl + Ausbildung Ersthelfer); ASR A4.3 zu Verbandkasten DIN 13157/13169
+  fundstelle_in_quelle: § 24 („Allgemeine Pflichten des Unternehmers"), § 25 („Erforderliche Einrichtungen
+    und Sachmittel"), § 26 („Zahl und Ausbildung der Ersthelfer"); ASR A4.3 zu Verbandkasten DIN 13157/13169
   fassung: DGUV Vorschrift 1 in der zuletzt aktualisierten Fassung (Stand 2022; Grundfassung 11/2013,
     redaktionelle Anpassungen); S
 geltungsbereich:
@@ -28,15 +28,16 @@ geltungsbereich:
 pflicht:
   art: bestellung
   beschreibung: 'Der Pflegedienst muss eine ausreichende Zahl ausgebildeter Ersthelfer bestellen und schriftlich
-    benennen. Faustregel der BGW: bei mehr als 20 Beschäftigten mindestens 5% des Pflegepersonals und
-    10% der reinen Büro-/Verwaltungs-/Hauswirtschaftskräfte (separat gezählt), bei bis zu 20 Beschäftigten
-    mindestens 1 Ersthelfer. Ersthelfer brauchen einen 9-UE-Erste-Hilfe-Lehrgang bei einer von der DGUV
-    ermächtigten Stelle (z.B. DRK, ASB, JUH, MHD) und müssen die Ausbildung alle 2 Jahre durch eine 9-UE-Fortbildung
-    auffrischen. Achtung Pflege-Mythos: examinierte Pflegekräfte sind NICHT automatisch Ersthelfer im
-    Sinne der DGUV V1 — auch sie brauchen die formale Bestellung und den aktuellen Fortbildungsnachweis.
-    Zusätzlich muss in der Geschäftsstelle ein Verbandkasten nach DIN 13157 (klein, bis 50 Beschäftigte)
-    oder DIN 13169 (groß, ab 50 Beschäftigte) gut zugänglich vorgehalten und regelmäßig auf Vollständigkeit/Verfallsdatum
-    geprüft werden; in jedem Dienstfahrzeug ein Verbandkasten nach DIN 13164 (KFZ).'
+    benennen. Quote nach § 26 Abs. 1 DGUV V1: bei 2 bis 20 anwesenden Versicherten mindestens 1 Ersthelfer;
+    bei mehr als 20 anwesenden Versicherten mindestens 10 % — Pflege zählt als „sonstiger Betrieb". Die
+    5-%-Quote gilt nur für Verwaltungs- und Handelsbetriebe, NICHT für Pflegedienste. Ersthelfer brauchen
+    einen 9-UE-Erste-Hilfe-Lehrgang bei einer von der DGUV ermächtigten Stelle (z.B. DRK, ASB, JUH, MHD)
+    und müssen die Ausbildung alle 2 Jahre durch eine 9-UE-Fortbildung auffrischen. Achtung Pflege-Mythos:
+    examinierte Pflegekräfte sind NICHT automatisch Ersthelfer im Sinne der DGUV V1 — auch sie brauchen
+    die formale Bestellung und den aktuellen Fortbildungsnachweis. Zusätzlich muss in der Geschäftsstelle
+    ein Verbandkasten nach DIN 13157 (klein, bis 50 Beschäftigte) oder DIN 13169 (groß, ab 50 Beschäftigte)
+    gut zugänglich vorgehalten und regelmäßig auf Vollständigkeit/Verfallsdatum geprüft werden; in jedem
+    Dienstfahrzeug ein Verbandkasten nach DIN 13164 (KFZ).'
   verantwortlich:
   - inhaber
   - pdl
@@ -51,7 +52,8 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 Abs. 1 Nr. 1 i.V.m. DGUV V1 § 30
+  rechtsgrundlage: SGB VII § 209 Abs. 1 Nr. 1 i.V.m. DGUV Vorschrift 1 § 32 (Ordnungswidrigkeiten); Bußgeldrahmen
+    bis 10.000 EUR aus § 209 Abs. 3 SGB VII
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -62,7 +64,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, ohne Live-Web-Tools)
@@ -72,6 +74,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Ersthelfer-Quote entinvertiert (10 %
+    für Pflege als sonstiger Betrieb, 5 % nur Verwaltung/Handel) in beschreibung + inferenz, sanktion.rechtsgrundlage
+    von DGUV V1 § 30 auf § 32 korrigiert, fundstelle_in_quelle mit amtlichen Paragraphen-Überschriften
+    präzisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage FALSCH: YAML
   nennt ''DGUV V1 § 30'' als Ordnungswidrigkeiten-Norm. Die Ordnungswidrigkeiten-Tatbestandsnorm der DGUV
@@ -85,8 +98,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechts
   für ambulante Pflege per BGW-Auslegung, (2) Wortlaut „alle 2 Jahre" — ist das in DGUV V1 § 26 selbst
   oder erst in DGUV Grundsatz 304-001, (3) Aufbewahrungsfrist Ersthelfer-Bestellung (null gesetzt mangels
   Quellenbeleg), (4) BGW-spezifischer Bußgeldkatalog. Der Pflege-Mythos „alle sind Pflegekräfte = Ersthelfer"
-  ist explizit auflösungsbedürftig: Bürokräfte/Hauswirtschaft sind separat zu zählen, und auch Pflegekräfte
-  brauchen formale Bestellung + 9-UE-Fortbildung alle 2 Jahre.'
+  ist explizit auflösungsbedürftig: auch Pflegekräfte brauchen formale Bestellung + 9-UE-Fortbildung alle
+  2 Jahre. || BEFUND-EINARBEITUNG 2026-06-09: Quote korrigiert — § 26 Abs. 1 DGUV V1 nennt bei >20 anwesenden
+  Versicherten 5 % für Verwaltungs- und Handelsbetriebe und 10 % für sonstige Betriebe; Pflege = sonstiger
+  Betrieb, also 10 % (die frühere Darstellung „5 % Pflege / 10 % Büro separat" war invertiert und wurde
+  in beschreibung + inferenz behoben; damit ist auch der offene Punkt (1) geklärt). Offener Punkt (2)
+  geklärt: Fortbildungsturnus „alle 2 Jahre" steht im Vorschriftentext selbst (§ 26: „in der Regel in
+  Zeitabständen von zwei Jahren fortgebildet"). sanktion.rechtsgrundlage auf § 32 DGUV V1 (Ordnungswidrigkeiten)
+  korrigiert — § 30 war falsch. pflicht.art bleibt ''bestellung'' (Schema-Enum kennt kein ''bereitstellung'').
+  Befunde 1, 2 und 6 sind im Audit-Trail am Ende abgeschnitten; umgesetzt wurde jeweils der klar erkennbare
+  Kern.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
@@ -123,11 +144,12 @@ inferenz:
       ist, greift DGUV V1 §§ 24-26: formale Bestellung mind. eines Ersthelfers mit aktuellem 9-UE-Lehrgang
       und 2-jährlicher Fortbildung sowie Bereitstellung eines Verbandkastens DIN 13157 in der Geschäftsstelle.
       Examinierte Pflegekräfte sind NICHT automatisch Ersthelfer im Sinne der DGUV — formale Bestellung
-      + Fortbildungsnachweis sind zwingend. Bei mehr als 20 Beschäftigten gilt die BGW-Quote (5% Pflegepersonal,
-      10% Büro/Hauswirtschaft separat). Verstöße bis 10.000 EUR Bußgeld (SGB VII § 209). Bei Dienst-Kfz
-      zusätzlich DIN 13164 pro Fahrzeug.'
+      + Fortbildungsnachweis sind zwingend. Bei mehr als 20 anwesenden Versicherten gilt nach § 26 Abs.
+      1 DGUV V1 die 10-%-Quote (Pflege = „sonstiger Betrieb"; 5 % nur für Verwaltungs- und Handelsbetriebe).
+      Verstöße bis 10.000 EUR Bußgeld (SGB VII § 209). Bei Dienst-Kfz zusätzlich DIN 13164 pro Fahrzeug.'
     next_steps:
-    - 'Ersthelfer-Quote berechnen (1 bis 20 MA; ab 21 MA: 5% Pflege + 10% Verwaltung)'
+    - 'Ersthelfer-Quote berechnen (mind. 1 bei 2-20 anwesenden Versicherten; ab 21: 10 %, da Pflege als
+      sonstiger Betrieb zählt)'
     - Schriftliche Ersthelfer-Bestellung dokumentieren
     - Fortbildungsturnus 2 Jahre im QM-Kalender hinterlegen
     - Verbandkasten-Prüfung (Vollständigkeit/Verfall) als wiederkehrende Aufgabe etablieren
@@ -135,21 +157,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage FALSCH: YAML nennt ''DGUV V1 § 30'' als Ordnungswidrigkeiten-Norm. Die Ordnungswidrigkeiten-Tatbestandsnorm
-    der DGUV Vorschrift 1 ist § 32 (Überschrift ''Ordnungswidrigkeiten''), '
-  - 'INHALTLICHER FEHLER (beschreibung + inferenz): Die Prozentquote ist invertiert. § 26 Abs. 1 DGUV
-    V1: bei >20 anwesenden Versicherten 5% in VERWALTUNGS- UND HANDELSBETRIEBEN und 10% in SONSTIGEN Betrie'
-  - 'geldbusse_bis_eur=10000 BESTÄTIGT: § 209 Abs. 3 SGB VII sieht für Fälle des Abs. 1 Nr. 1-3a eine
-    Geldbuße bis 10.000 EUR vor; Verstoß gegen Unfallverhütungsvorschrift fällt unter Abs. 1 Nr. 1.'
-  - 'quelle.gesetz BESTÄTIGT: ''DGUV Vorschrift 1 „Grundsätze der Prävention"'' ist exakt korrekt.'
-  - '§§ 24-26 als Fundstelle BESTÄTIGT mit Präzisierung der Überschriften: § 24 = ''Allgemeine Pflichten
-    des Unternehmers''; § 25 = ''Erforderliche Einrichtungen und Sachmittel'' (nicht nur ''Erste-Hilfe-Materi'
-  - 'Fortbildungsturnus ''alle 2 Jahre'' BESTÄTIGT und steht im VORSCHRIFTENTEXT selbst: § 26 Abs. 3 (bzw.
-    Abs. 2) DGUV V1: ''...in der Regel in Zeitabständen von zwei Jahren fortgebildet...''. Die recherche_n'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage FALSCH: YAML nennt ''DGUV V1 § 30'' als Ordnungswidrigkeiten-Norm.
+    Die Ordnungswidrigkeiten-Tatbestandsnorm der DGUV Vorschrift 1 ist § 32 (Überschrift ''Ordnungswidrigkeiten''), '
+  - '[BEHOBEN 2026-06-09] INHALTLICHER FEHLER (beschreibung + inferenz): Die Prozentquote ist invertiert.
+    § 26 Abs. 1 DGUV V1: bei >20 anwesenden Versicherten 5% in VERWALTUNGS- UND HANDELSBETRIEBEN und 10%
+    in SONSTIGEN Betrie'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] geldbusse_bis_eur=10000 BESTÄTIGT: § 209 Abs. 3 SGB VII
+    sieht für Fälle des Abs. 1 Nr. 1-3a eine Geldbuße bis 10.000 EUR vor; Verstoß gegen Unfallverhütungsvorschrift
+    fällt unter Abs. 1 Nr. 1.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.gesetz BESTÄTIGT: ''DGUV Vorschrift 1 „Grundsätze
+    der Prävention"'' ist exakt korrekt.'
+  - '[BEHOBEN 2026-06-09] §§ 24-26 als Fundstelle BESTÄTIGT mit Präzisierung der Überschriften: § 24 =
+    ''Allgemeine Pflichten des Unternehmers''; § 25 = ''Erforderliche Einrichtungen und Sachmittel'' (nicht
+    nur ''Erste-Hilfe-Materi'
+  - '[BEHOBEN 2026-06-09] Fortbildungsturnus ''alle 2 Jahre'' BESTÄTIGT und steht im VORSCHRIFTENTEXT
+    selbst: § 26 Abs. 3 (bzw. Abs. 2) DGUV V1: ''...in der Regel in Zeitabständen von zwei Jahren fortgebildet...''.
+    Die recherche_n (offener recherche_notiz-Punkt (2) entsprechend als geklärt vermerkt)'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

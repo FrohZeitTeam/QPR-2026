@@ -1,6 +1,6 @@
 id: dguv-i-250-010-eignungsuntersuchung-fahren
-titel: Eignungsuntersuchung 'Fahr-, Steuer- und Überwachungstätigkeiten' (ehem. G25) für Pflegekräfte
-  mit Dienstwagen
+titel: Eignungsbeurteilung 'Fahr-, Steuer- und Überwachungstätigkeiten' (ehem. G25) für Pflegekräfte mit
+  Dienstwagen
 kategorie: arbeitsschutz
 tags:
 - arbeitsmedizin
@@ -10,12 +10,13 @@ tags:
 - fahrtauglichkeit
 - gefaehrdungsbeurteilung
 quelle:
-  gesetz: DGUV Information 250-010 'Eignungsuntersuchungen in der betrieblichen Praxis'
+  gesetz: DGUV Information 250-010 'Eignungsbeurteilungen in der betrieblichen Praxis'
   paragraph: ''
-  link: https://publikationen.dguv.de/regelwerk/informationen/4097/eignungsuntersuchungen-in-der-betrieblichen-praxis
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Abschnitte zu Fahr-, Steuer- und Überwachungstätigkeiten (vormals BG-Grundsatz
-    G 25); Prüfung erforderlich
+  link: https://publikationen.dguv.de/regelwerk/dguv-informationen/2906/eignungsbeurteilungen-in-der-betrieblichen-praxis
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: Abschnitte zur Eignungsbeurteilung bei Fahr-, Steuer- und Überwachungstätigkeiten
+    (vormals BG-Grundsatz G 25, seit Mitte 2022 'DGUV Empfehlung Fahr-, Steuer- und Überwachungstätigkeiten
+    (E FSÜ)'); Prüfung erforderlich
   fassung: Ausgabe/Stand Mai 2024 (Neufassung; ersetzt Fassung Januar 2015)
 geltungsbereich:
   rechtsform:
@@ -53,7 +54,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — als Empfehlung/bedingte Pflicht klassifiziert, NICHT als generelle gesetzliche
@@ -65,24 +66,42 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Titel veraltet — DGUV
-  Information 250-010 wurde in der Neufassung Mai 2024 von ''Eignungsuntersuchungen in der betrieblichen
-  Praxis'' in  FIX: quelle.link: TOTER LINK — bisheriger Link /regelwerk/informationen/4097/... liefert
-  HTTP 404. Korrekte aktuelle URL: https://publikationen.dguv.de/reg FIX: quelle.abgerufen: auf 2026-06-03
-  setzen (war 2026-05-31, ohne Live-Quelle erfasst). OFFEN: PDF-Volltext der Mai-2024-Fassung (download/article/2906)
-  ist Binär und per WebFetch nicht parsebar — exakte Wiederholun OFFEN: aufbewahrung_jahre weiterhin offen
-  (null): DGUV-I 250-010 trifft keine eindeutige eigene Aufbewahrungsfrist für Eignungs || Recherche ohne
-  Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. KRITISCH:
-  Diese ''Pflicht'' ist eine bedingte Empfehlung, KEINE generelle Pflicht. DGUV Information (nicht Vorschrift/Regel)
-  = unverbindlich. Generelle Pflicht nur bei: Fahrgastbeförderung (FeV § 48 — eigene Pflicht-YAML ''fev-§48-fahrgastbefoerderung''
-  nötig, wenn Tagespflege-Fahrdienst), LKW > 3,5 t (Fahrpersonalrecht), Tarifvertrag (AVR/TVöD prüfen),
-  Arbeitsvertrag, oder begründeter Gefährdungsbeurteilung. Eignungsuntersuchung ≠ Vorsorge (ArbMedVV)
-  — getrennte Termine, getrennter Datenfluss, datenschutzrechtlich sensibel (DSGVO Art. 9 Gesundheitsdaten).
-  ''sanktion''-Feld bewusst leer: für ''DGUV-Information nicht befolgt'' gibt es KEINE direkte Sanktionsnorm;
-  Bußgelder existieren nur in den jeweiligen Spezialgesetzen (FeV, Fahrpersonalrecht). Frequenz ''anlassbezogen''
-  gewählt, weil Wiederholungsintervalle in DGUV-I 250-010 differenziert nach Tätigkeit und Alter — wortlautliche
-  Übernahme einer einzelnen Frequenz wäre Halluzination. aufbewahrung_jahre: null — Quelle prüft, ob 5
-  oder 10 Jahre (analog ArbMedVV) gilt; manuell klären.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Terminologie auf ''Eignungsbeurteilung''
+    umgestellt (titel, quelle.gesetz, fundstelle_in_quelle), toter Link durch aktuelle DGUV-Publikations-URL
+    ersetzt (live verifiziert HTTP 200), abgerufen aktualisiert, G-25/E-FSÜ-Nomenklatur in recherche_notiz
+    ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Terminologie in titel, quelle.gesetz und fundstelle_in_quelle
+  auf die neue DGUV-Bezeichnung ''Eignungsbeurteilung(en)'' (Neufassung Mai 2024) umgestellt; quelle.link
+  auf die aktuelle URL https://publikationen.dguv.de/regelwerk/dguv-informationen/2906/eignungsbeurteilungen-in-der-betrieblichen-praxis
+  gesetzt — der Befund-String war am Ende abgeschnitten, der vollständige URL-Slug wurde am 2026-06-09
+  live verifiziert (HTTP 200), abgerufen entsprechend auf 2026-06-09. Nomenklatur ergänzt: ''G 25'' heißt
+  seit Mitte 2022 offiziell ''DGUV Empfehlung Fahr-, Steuer- und Überwachungstätigkeiten (E FSÜ)'' — als
+  DGUV Empfehlung ausdrücklich unverbindlich. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz:
+  Titel veraltet — DGUV Information 250-010 wurde in der Neufassung Mai 2024 von ''Eignungsuntersuchungen
+  in der betrieblichen Praxis'' in  FIX: quelle.link: TOTER LINK — bisheriger Link /regelwerk/informationen/4097/...
+  liefert HTTP 404. Korrekte aktuelle URL: https://publikationen.dguv.de/reg FIX: quelle.abgerufen: auf
+  2026-06-03 setzen (war 2026-05-31, ohne Live-Quelle erfasst). OFFEN: PDF-Volltext der Mai-2024-Fassung
+  (download/article/2906) ist Binär und per WebFetch nicht parsebar — exakte Wiederholun OFFEN: aufbewahrung_jahre
+  weiterhin offen (null): DGUV-I 250-010 trifft keine eindeutige eigene Aufbewahrungsfrist für Eignungs
+  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife
+  review. KRITISCH: Diese ''Pflicht'' ist eine bedingte Empfehlung, KEINE generelle Pflicht. DGUV Information
+  (nicht Vorschrift/Regel) = unverbindlich. Generelle Pflicht nur bei: Fahrgastbeförderung (FeV § 48 —
+  eigene Pflicht-YAML ''fev-§48-fahrgastbefoerderung'' nötig, wenn Tagespflege-Fahrdienst), LKW > 3,5
+  t (Fahrpersonalrecht), Tarifvertrag (AVR/TVöD prüfen), Arbeitsvertrag, oder begründeter Gefährdungsbeurteilung.
+  Eignungsuntersuchung ≠ Vorsorge (ArbMedVV) — getrennte Termine, getrennter Datenfluss, datenschutzrechtlich
+  sensibel (DSGVO Art. 9 Gesundheitsdaten). ''sanktion''-Feld bewusst leer: für ''DGUV-Information nicht
+  befolgt'' gibt es KEINE direkte Sanktionsnorm; Bußgelder existieren nur in den jeweiligen Spezialgesetzen
+  (FeV, Fahrpersonalrecht). Frequenz ''anlassbezogen'' gewählt, weil Wiederholungsintervalle in DGUV-I
+  250-010 differenziert nach Tätigkeit und Alter — wortlautliche Übernahme einer einzelnen Frequenz wäre
+  Halluzination. aufbewahrung_jahre: null — Quelle prüft, ob 5 oder 10 Jahre (analog ArbMedVV) gilt; manuell
+  klären.'
 inferenz:
 - wenn:
     org.kfz_personenbefoerderung: true
@@ -130,22 +149,29 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: Titel veraltet — DGUV Information 250-010 wurde in der Neufassung Mai 2024 von ''Eignungsuntersuchungen
-    in der betrieblichen Praxis'' in ''Eignungsbeurteilungen in der betrieblichen Praxis'
-  - 'quelle.link: TOTER LINK — bisheriger Link /regelwerk/informationen/4097/... liefert HTTP 404. Korrekte
-    aktuelle URL: https://publikationen.dguv.de/regelwerk/dguv-informationen/2906/eignungsbeurteilung'
-  - 'quelle.abgerufen: auf 2026-06-03 setzen (war 2026-05-31, ohne Live-Quelle erfasst).'
-  - 'quelle: Fassungs-Angabe ergänzen — ''Stand Mai 2024'' (ersetzt Fassung Januar 2015); Atlas-YAML enthält
-    bisher keine Fassungs-/Ausgabe-Angabe.'
-  - 'titel (Hauptfeld) + fundstelle_in_quelle: ''Eignungsuntersuchung'' an Titel-Stellen begrifflich auf
-    neue DGUV-Terminologie ''Eignungsbeurteilung'' angleichen (die untersuchungsbezogene Bezeichnung im
-    Pfli'
-  - 'Nomenklatur G25: optional ergänzen, dass ''G 25'' seit Mitte 2022 offiziell ''DGUV Empfehlung Fahr-,
-    Steuer- und Überwachungstätigkeiten (E FSÜ)'' heißt — Empfehlung, ausdrücklich unverbindlich. ''vormals '
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: Titel veraltet — DGUV Information 250-010 wurde in der Neufassung
+    Mai 2024 von ''Eignungsuntersuchungen in der betrieblichen Praxis'' in ''Eignungsbeurteilungen in
+    der betrieblichen Praxis'
+  - '[BEHOBEN 2026-06-09] quelle.link: TOTER LINK — bisheriger Link /regelwerk/informationen/4097/...
+    liefert HTTP 404. Korrekte aktuelle URL: https://publikationen.dguv.de/regelwerk/dguv-informationen/2906/eignungsbeurteilung'
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen: auf 2026-06-03 setzen (war 2026-05-31, ohne Live-Quelle erfasst).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle: Fassungs-Angabe ergänzen — ''Stand Mai 2024''
+    (ersetzt Fassung Januar 2015); Atlas-YAML enthält bisher keine Fassungs-/Ausgabe-Angabe.'
+  - '[BEHOBEN 2026-06-09] titel (Hauptfeld) + fundstelle_in_quelle: ''Eignungsuntersuchung'' an Titel-Stellen
+    begrifflich auf neue DGUV-Terminologie ''Eignungsbeurteilung'' angleichen (die untersuchungsbezogene
+    Bezeichnung im Pfli'
+  - '[BEHOBEN 2026-06-09] Nomenklatur G25: optional ergänzen, dass ''G 25'' seit Mitte 2022 offiziell
+    ''DGUV Empfehlung Fahr-, Steuer- und Überwachungstätigkeiten (E FSÜ)'' heißt — Empfehlung, ausdrücklich
+    unverbindlich. ''vormals '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

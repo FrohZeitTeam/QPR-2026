@@ -12,9 +12,13 @@ quelle:
   paragraph: § 132a
   link: https://www.gesetze-im-internet.de/sgb_5/__132a.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Abs. 1 (Rahmenempfehlung GKV-SV), Abs. 4 (Verträge Landesverbände / Leistungserbringer)
+  fundstelle_in_quelle: Abs. 4 Satz 1 (Verträge der Landesverbände der Krankenkassen und Ersatzkassen
+    — gemeinsam und einheitlich — mit den Leistungserbringern über die Einzelheiten der Versorgung mit
+    häuslicher Krankenpflege; Pflichtenanker für den einzelnen Pflegedienst); Abs. 1 (Rahmenempfehlungen
+    des GKV-Spitzenverbandes mit den Spitzenorganisationen der Pflegedienste auf Bundesebene — keine unmittelbare
+    Pflicht des einzelnen Pflegedienstes)
   fassung: Fassung des Art. 3 Gesetz zur Befugniserweiterung und Entbürokratisierung in der Pflege v.
-    22.12.2025, in Kraft seit 01.
+    22.12.2025, in Kraft seit 01.01.2026
 geltungsbereich:
   rechtsform:
   - alle
@@ -45,8 +49,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: vertragsrechtlich — Sanktionen ergeben sich aus § 132a Abs. 4 SGB V i. V. m. dem jeweiligen
-    Landesrahmenvertrag (keine OWiG-Sanktion)
+  rechtsgrundlage: vertragsrechtlich — § 132a SGB V selbst enthält keine Sanktionsnorm; Folgen ergeben
+    sich aus dem jeweiligen Vertrag nach § 132a Abs. 4 SGB V (Vertragskündigung, Vergütungsrückforderung)
+    bzw. daraus, dass ohne Vertrag kein Vergütungsanspruch gegen die Krankenkasse besteht (keine OWiG-Sanktion)
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - schadensersatz
@@ -57,7 +62,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only-Recherche ohne Live-Web-Tool)
@@ -67,6 +72,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: fassung vervollständigt (in Kraft seit
+    01.01.2026), sanktion.rechtsgrundlage präzisiert (§ 132a enthält keine Sanktionsnorm — rein vertragliche
+    Folgen), fundstelle: Abs. 4 S. 1 als Pflichtenanker und Abs. 1 als Bundes-Rahmenempfehlung klargestellt;
+    Bestätigungs-Befunde (abgerufen, Abs.-4-Inhalt, §-302-Querverweis) als geprüft markiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' veraltet
   — auf ''2026-06-03'' aktualisieren (Re-Verifikation gegen Live-Quelle gesetze-im-internet.de). FIX:
@@ -82,7 +98,15 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufe
   via abhaengigkeiten.setzt_voraus verweisen. Landesrahmenverträge variieren — ggf. pro Bundesland eigene
   Pflicht-Datensätze (z. B. landesrahmenvertrag-hkp-by). Aufbewahrungsfrist HKP-Abrechnungsbelege offen
   — § 132a regelt sie nicht, vermutlich 10 Jahre aus § 257 HGB / § 147 AO + Landesrahmenvertrag, nicht
-  geraten.'
+  geraten. || EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03 eingearbeitet. quelle.fassung vervollständigt
+  (''in Kraft seit 01.01.2026'' — String war abgeschnitten). sanktion.rechtsgrundlage präzisiert: § 132a
+  SGB V enthält selbst KEINE Sanktionsnorm, Folgen sind rein vertraglich bzw. fehlender Vergütungsanspruch
+  ohne Vertrag. fundstelle klargestellt: Abs. 4 Satz 1 ist der Pflichtenanker (Verträge der Landesverbände
+  der Krankenkassen/Ersatzkassen mit den Leistungserbringern); Abs. 1 ist die Bundesebenen-Rahmenempfehlung
+  des GKV-SV mit den Spitzenorganisationen der Pflegedienste, keine unmittelbare Pflicht des einzelnen
+  Dienstes. Bestätigt ohne Änderung: quelle.abgerufen bereits 2026-06-03; Abs.-4-Inhalt; Querverweis §
+  302 Abs. 2 u. 3 SGB V (Abrechnungs-/Prüfverfahren, Rahmenempfehlungen Nr. 6) sachlich richtig. Einzelne
+  Befund-Strings am Ende abgeschnitten; umgesetzt wurde der klar erkennbare Kern.'
 inferenz:
 - wenn:
     leistung:
@@ -137,24 +161,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' veraltet — auf ''2026-06-03'' aktualisieren (Re-Verifikation gegen
-    Live-Quelle gesetze-im-internet.de).'
-  - 'Neues Feld quelle.fassung ergaenzen: § 132a SGB V steht in der Fassung des Art. 3 ''Gesetz zur Befugniserweiterung
-    und Entbuerokratisierung in der Pflege'' v. 22.12.2025, in Kraft seit 01.01.2026. Die Y'
-  - 'sanktion.rechtsgrundlage praezisieren: Die Formulierung ''Sanktionen ergeben sich aus § 132a Abs.
-    4 SGB V i.V.m. dem jeweiligen Landesrahmenvertrag'' ist irrefuehrend — § 132a selbst enthaelt KEINE
-    Sank'
-  - 'fundstelle_in_quelle: Abs. 1 korrekt als ''Rahmenempfehlung'' bezeichnet, ist aber die Empfehlung
-    des GKV-SV/Spitzenorganisationen der Pflegedienste (Bundesebene) — NICHT die Pflicht des einzelnen
-    Pfleg'
-  - 'Inhaltlich bestaetigt: Abs. 4 S. 1 = Landesverbaende der Krankenkassen u. Ersatzkassen schliessen
-    gemeinsam u. einheitlich Vertraege mit Leistungserbringern ueber Einzelheiten der Versorgung mit HKP, '
-  - 'Bestaetigt: § 132a Abs. 1 verweist fuer Abrechnungs-/Pruefverfahren auf § 302 Abs. 2 u. 3 SGB V (Rahmenempfehlungen
-    Nr. 6) — der Querverweis in recherche_notiz auf § 302 SGB V als eigene Pflicht ist s'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' veraltet — auf ''2026-06-03''
+    aktualisieren (Re-Verifikation gegen Live-Quelle gesetze-im-internet.de).'
+  - '[BEHOBEN 2026-06-09] Neues Feld quelle.fassung ergaenzen: § 132a SGB V steht in der Fassung des Art.
+    3 ''Gesetz zur Befugniserweiterung und Entbuerokratisierung in der Pflege'' v. 22.12.2025, in Kraft
+    seit 01.01.2026. Die Y'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage praezisieren: Die Formulierung ''Sanktionen ergeben
+    sich aus § 132a Abs. 4 SGB V i.V.m. dem jeweiligen Landesrahmenvertrag'' ist irrefuehrend — § 132a
+    selbst enthaelt KEINE Sank'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle: Abs. 1 korrekt als ''Rahmenempfehlung'' bezeichnet, ist
+    aber die Empfehlung des GKV-SV/Spitzenorganisationen der Pflegedienste (Bundesebene) — NICHT die Pflicht
+    des einzelnen Pfleg'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Inhaltlich bestaetigt: Abs. 4 S. 1 = Landesverbaende
+    der Krankenkassen u. Ersatzkassen schliessen gemeinsam u. einheitlich Vertraege mit Leistungserbringern
+    ueber Einzelheiten der Versorgung mit HKP, '
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bestaetigt: § 132a Abs. 1 verweist fuer Abrechnungs-/Pruefverfahren
+    auf § 302 Abs. 2 u. 3 SGB V (Rahmenempfehlungen Nr. 6) — der Querverweis in recherche_notiz auf §
+    302 SGB V als eigene Pflicht ist s'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

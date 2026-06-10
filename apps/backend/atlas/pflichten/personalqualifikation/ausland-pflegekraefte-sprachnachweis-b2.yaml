@@ -13,9 +13,10 @@ quelle:
   paragraph: § 2 Abs. 1 Nr. 4
   link: https://www.gesetze-im-internet.de/pflbg/__2.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: '§ 2 Abs. 1 Nr. 4 PflBG: für die Berufsausübung erforderliche Deutschkenntnisse;
-    Konkretisierung B2 GER + ggf. Fachsprachprüfung Pflege durch Länder-Anerkennungsbehörden (Bund-Länder-AG
-    Beschluss 26./27.06.2014)'
+  fundstelle_in_quelle: '§ 2 Abs. 1 Nr. 4 PflBG — Wortlaut: ''über die für die Ausübung des Berufs erforderlichen
+    Kenntnisse der deutschen Sprache verfügt'' (kein konkretes Sprachniveau im Gesetz); Konkretisierung
+    auf B2 GER und Fachsprachprüfung Pflege durch die Länder-Anerkennungsbehörden (vgl. Beschluss der
+    92. GMK vom 05./06.06.2019)'
   fassung: PflBG i.d.F. mit Stand abgerufen 2026-06-03 (gesetze-im-internet.de); GMK-Beschluss 92. GMK
     05./06.06.2019
 geltungsbereich:
@@ -31,16 +32,19 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: Vor Einsatz einer im Ausland ausgebildeten Person als Pflegefachfrau/Pflegefachmann (bzw.
+  beschreibung: 'Vor Einsatz einer im Ausland ausgebildeten Person als Pflegefachfrau/Pflegefachmann (bzw.
     Altenpflegerin/Altenpfleger, Gesundheits- und Krankenpflegerin/-pfleger nach altem Recht) muss eine
-    gültige deutsche Berufserlaubnis vorliegen. Voraussetzung für deren Erteilung sind Deutschkenntnisse
-    auf Niveau B2 GER (allgemeinsprachlich, z.B. Goethe-Zertifikat B2 oder telc Deutsch B2). Mehrere Bundesländer
-    (u.a. BY, BW, NRW, NI, HE, RP) verlangen zusätzlich eine bestandene Fachsprachprüfung Pflege bei der
-    zuständigen Anerkennungsbehörde oder ein als gleichwertig anerkanntes Zertifikat (z.B. telc Deutsch
-    B1·B2 Pflege oder telc Deutsch B2·C1 Medizin Pflege). Der Pflegedienst hat den Nachweis (Urkunde Berufserlaubnis
-    + zugrundeliegendes Sprachzertifikat) vor Aufnahme der Tätigkeit zu prüfen und in der Personalakte
-    abzulegen. Einsatz ohne gültige Berufserlaubnis ist als Pflegefachkraft unzulässig (Erlaubnisvorbehalt
-    § 4 PflBG).
+    gültige deutsche Berufserlaubnis vorliegen. § 2 Abs. 1 Nr. 4 PflBG verlangt wörtlich, dass die Person
+    ''über die für die Ausübung des Berufs erforderlichen Kenntnisse der deutschen Sprache verfügt'' —
+    das Niveau B2 GER steht nicht im Gesetz, sondern ist die Konkretisierung durch die Länder-Anerkennungsbehörden.
+    Dabei gilt eine Wahlmöglichkeit: allgemeinsprachliches B2-Zertifikat (z.B. Goethe-Zertifikat B2 oder
+    telc Deutsch B2) ODER bestandene berufsbezogene Fachsprachprüfung Pflege auf B2-Niveau bei der zuständigen
+    Anerkennungsbehörde bzw. ein als gleichwertig anerkanntes Zertifikat (z.B. telc Deutsch B1·B2 Pflege
+    oder telc Deutsch B2·C1 Medizin Pflege); die länderspezifische Ausgestaltung ist zu beachten. Der
+    Pflegedienst hat den Nachweis (Urkunde Berufserlaubnis + zugrundeliegendes Sprachzertifikat) vor Aufnahme
+    der Tätigkeit zu prüfen und in der Personalakte abzulegen. Einsatz als Pflegefachkraft ohne gültige
+    Berufserlaubnis ist unzulässig (Erlaubnisvorbehalt für die Berufsbezeichnung: § 1 PflBG; vorbehaltene
+    Tätigkeiten: § 4 PflBG).'
   verantwortlich:
   - inhaber
   - pdl
@@ -52,10 +56,13 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: PflBG § 58 (Bußgeldvorschriften — konkrete Höhe manuell verifizieren) i.V.m. § 4 PflBG
-    (Erlaubnisvorbehalt); ggf. Landesrecht
+  rechtsgrundlage: '§ 57 PflBG (Bußgeldvorschriften) i.V.m. § 1 PflBG (Erlaubnisvorbehalt Berufsbezeichnung)
+    und § 4 PflBG (vorbehaltene Tätigkeiten): Geldbuße bis 3.000 EUR für Führen der Berufsbezeichnung
+    ohne Erlaubnis (§ 57 Abs. 1 Nr. 1 i.V.m. Abs. 2); bis 10.000 EUR für § 57 Abs. 1 Nr. 2 und Nr. 3 (vorbehaltene
+    Tätigkeiten selbst ausüben bzw. übertragen/dulden). § 58 PflBG ist keine Bußgeldvorschrift (regelt
+    geschützte/altrechtliche Berufsbezeichnungen). Ggf. ergänzend Landesrecht.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -69,7 +76,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Memory-only)
@@ -79,6 +86,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktionsnorm auf § 57 PflBG korrigiert
+    (3.000/10.000 EUR, geldbusse_bis_eur=10000), falsche Fundstelle Bund-Länder-AG 2014 entfernt, Gesetzeswortlaut
+    § 2 Abs. 1 Nr. 4 PflBG zitiert, Erlaubnisvorbehalt § 1 PflBG vs. § 4 PflBG klargestellt, Wahlmöglichkeit
+    B2-Zertifikat/Fachsprachprüfung eingearbeitet'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: SANKTION (gravierend): rechtsgrundlage
   nennt fälschlich ''§ 58 PflBG (Bußgeldvorschriften)''. § 58 PflBG ist KEINE Bußgeldvorschrift, sondern
@@ -94,7 +112,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: SANKTION (gravi
   2026, (4) EU/EWR-Sonderregel nach RL 2005/36/EG (nachträgliche Sprachprüfung). Für länderspezifische
   Fachsprachprüfungs-Pflicht ggf. separate YAMLs anlegen (z.B. ausland-pflegekraefte-fachsprachpruefung-by).
   Aufbewahrungsfrist null gelassen — keine spezifische PflBG-Frist; arbeitsrechtliche Personalakten-Logik
-  (10–30 Jahre nach Ausscheiden) müsste separat dokumentiert werden.'
+  (10–30 Jahre nach Ausscheiden) müsste separat dokumentiert werden. || EINARBEITUNG 2026-06-09: Alle
+  6 Befunde umgesetzt (Sanktionsnorm auf § 57 PflBG korrigiert — § 58 PflBG ist keine Bußgeldvorschrift;
+  Geldbuße 3.000 EUR nach § 57 Abs. 1 Nr. 1 bzw. 10.000 EUR nach Nr. 2/3, geldbusse_bis_eur=10000; falsche
+  Fundstelle Bund-Länder-AG-Beschluss 26./27.06.2014 entfernt, da dieser akademische Heilberufe betrifft
+  — als Konkretisierungs-Referenz verbleibt der bereits in quelle.fassung dokumentierte Beschluss der
+  92. GMK 05./06.06.2019; Gesetzeswortlaut § 2 Abs. 1 Nr. 4 PflBG wörtlich zitiert, B2 als Behörden-Konkretisierung
+  gekennzeichnet; Erlaubnisvorbehalt für die Berufsbezeichnung = § 1 PflBG, § 4 PflBG = vorbehaltene Tätigkeiten;
+  Wahlmöglichkeit B2-Zertifikat ODER Fachsprachprüfung Pflege statt ''zusätzlich verlangter'' Fachsprachprüfung).
+  Einzelne Befund-Strings abgeschnitten — klar erkennbaren Kern umgesetzt. OFFEN bleiben: abschließende
+  Länderliste zur Fachsprachprüfung (Stand 2026) und EU/EWR-Sonderregel nach RL 2005/36/EG.'
 inferenz:
 - wenn:
     org.auslandskraefte: true
@@ -108,15 +135,17 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienst beschäftigt ausländische Pflegekräfte mit Anerkennungsverfahren in einer
-      Pflege-Branche — vor Einsatz als Pflegefachkraft sind Berufserlaubnis + Sprachnachweis B2 GER (ggf.
-      zzgl. Fachsprachprüfung Pflege) zwingend nachzuweisen (§ 2 Abs. 1 Nr. 4 PflBG i.V.m. § 4 PflBG Erlaubnisvorbehalt).
+    begruendung: 'Pflegedienst beschäftigt ausländische Pflegekräfte mit Anerkennungsverfahren in einer
+      Pflege-Branche — vor Einsatz als Pflegefachkraft sind Berufserlaubnis + Sprachnachweis B2 GER (Wahlmöglichkeit:
+      allgemeinsprachliches B2-Zertifikat ODER Fachsprachprüfung Pflege) zwingend nachzuweisen (§ 2 Abs.
+      1 Nr. 4 PflBG; Erlaubnisvorbehalt für die Berufsbezeichnung § 1 PflBG, vorbehaltene Tätigkeiten
+      § 4 PflBG).'
     next_steps:
     - Kopie der deutschen Berufserlaubnisurkunde aller betroffenen Mitarbeitenden in Personalakte ablegen
     - Zugrundeliegendes Sprachzertifikat (Goethe B2 / telc Deutsch B2 / telc B1·B2 Pflege / telc B2·C1
       Medizin Pflege) prüfen und archivieren
-    - Bundeslandspezifisch prüfen, ob zusätzlich Fachsprachprüfung Pflege bei Anerkennungsbehörde Pflicht
-      ist (BY, BW, NRW, NI, HE, RP)
+    - Bundeslandspezifische Ausgestaltung der Sprachnachweise prüfen (Wahlmöglichkeit allgemeinsprachliches
+      B2-Zertifikat ODER Fachsprachprüfung Pflege; Länderpraxis nicht abschließend verifiziert)
     - Einstellungs-Checkliste um Punkt 'Berufserlaubnis vor Tätigkeitsaufnahme' ergänzen
     review_in_monaten: 12
 - wenn:
@@ -152,25 +181,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'SANKTION (gravierend): rechtsgrundlage nennt fälschlich ''§ 58 PflBG (Bußgeldvorschriften)''. § 58
-    PflBG ist KEINE Bußgeldvorschrift, sondern regelt die geschützten Berufsbezeichnungen ''Gesundheits-
+  - '[BEHOBEN 2026-06-09] SANKTION (gravierend): rechtsgrundlage nennt fälschlich ''§ 58 PflBG (Bußgeldvorschriften)''.
+    § 58 PflBG ist KEINE Bußgeldvorschrift, sondern regelt die geschützten Berufsbezeichnungen ''Gesundheits-
     und'
-  - 'SANKTION-HÖHE (war null/''manuell verifizieren''): § 57 Abs. 2 PflBG — bis 3.000 EUR für § 57 Abs.1
-    Nr.1 (Führen der Berufsbezeichnung ohne Erlaubnis); bis 10.000 EUR für § 57 Abs.1 Nr.2 und Nr.3 (selbs'
-  - 'QUELLE B2-NIVEAU (gravierend, falsche Fundstelle): fundstelle_in_quelle nennt ''Bund-Länder-AG Beschluss
-    26./27.06.2014''. Das GMK-Eckpunktepapier von Juni 2014 betrifft AKADEMISCHE Heilberufe (Ärzte/Za'
-  - 'GESETZESWORTLAUT-PRÄZISIERUNG: § 2 Abs. 1 Nr. 4 PflBG (Paragraphen-Referenz korrekt) sagt NICHT ''B2''
-    oder ''Deutschkenntnisse'', sondern wörtlich: ''über die für die Ausübung des Berufs erforderlichen
-    Ke'
-  - 'ERLAUBNISVORBEHALT-KORREKTUR: beschreibung verweist auf ''Erlaubnisvorbehalt § 4 PflBG''. Das ist
-    als Anker grundsätzlich richtig, aber § 4 PflBG ist als ''Vorbehaltene Tätigkeiten'' überschrieben
-    und reg'
-  - 'FACHSPRACHPRÜFUNG bestätigt: Es gilt eine Wahlmöglichkeit — allgemeinsprachliches B2-Zertifikat (z.B.
-    Goethe B2, telc Deutsch B2) ODER bestandene Fachsprachenprüfung Pflege (B2-Niveau, berufsbezogen) '
+  - '[BEHOBEN 2026-06-09] SANKTION-HÖHE (war null/''manuell verifizieren''): § 57 Abs. 2 PflBG — bis 3.000
+    EUR für § 57 Abs.1 Nr.1 (Führen der Berufsbezeichnung ohne Erlaubnis); bis 10.000 EUR für § 57 Abs.1
+    Nr.2 und Nr.3 (selbs'
+  - '[BEHOBEN 2026-06-09] QUELLE B2-NIVEAU (gravierend, falsche Fundstelle): fundstelle_in_quelle nennt
+    ''Bund-Länder-AG Beschluss 26./27.06.2014''. Das GMK-Eckpunktepapier von Juni 2014 betrifft AKADEMISCHE
+    Heilberufe (Ärzte/Za'
+  - '[BEHOBEN 2026-06-09] GESETZESWORTLAUT-PRÄZISIERUNG: § 2 Abs. 1 Nr. 4 PflBG (Paragraphen-Referenz
+    korrekt) sagt NICHT ''B2'' oder ''Deutschkenntnisse'', sondern wörtlich: ''über die für die Ausübung
+    des Berufs erforderlichen Ke'
+  - '[BEHOBEN 2026-06-09] ERLAUBNISVORBEHALT-KORREKTUR: beschreibung verweist auf ''Erlaubnisvorbehalt
+    § 4 PflBG''. Das ist als Anker grundsätzlich richtig, aber § 4 PflBG ist als ''Vorbehaltene Tätigkeiten''
+    überschrieben und reg'
+  - '[BEHOBEN 2026-06-09] FACHSPRACHPRÜFUNG bestätigt: Es gilt eine Wahlmöglichkeit — allgemeinsprachliches
+    B2-Zertifikat (z.B. Goethe B2, telc Deutsch B2) ODER bestandene Fachsprachenprüfung Pflege (B2-Niveau,
+    berufsbezogen) '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

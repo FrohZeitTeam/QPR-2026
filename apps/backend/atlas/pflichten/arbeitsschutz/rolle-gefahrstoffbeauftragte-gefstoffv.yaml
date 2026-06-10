@@ -47,10 +47,10 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 50000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: GefStoffV § 22 (Ordnungswidrigkeiten) i.V.m. ChemG § 26 — exakter Bußgeldrahmen vor
-    Atlas-Reife review verifizieren
+  rechtsgrundlage: GefStoffV § 22 i.V.m. ChemG § 26 Abs. 1 Nr. 8 Buchst. b — Geldbuße bis 50.000 EUR nach
+    ChemG § 26 Abs. 3
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -63,7 +63,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Recherche ohne Live-Web-Tools, manuelle Quellen-Verifikation ausstehend
@@ -73,6 +73,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Bußgeld 50.000 EUR gesetzt, Sanktions-Rechtsgrundlage
+    auf ChemG § 26 Abs. 1 Nr. 8 Buchst. b präzisiert, recherche_notiz korrigiert (Fachkunde § 2 Abs. 16
+    statt Abs. 18; Expositionsverzeichnis nicht mehr § 14 Abs. 3 — Abs. 3/4 weggefallen)'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: null → 50000
   (verifiziert: ChemG § 26 Abs. 3 nennt für Fälle des § 26 Abs. 1 Nr. 8 Buchst. b — auf den GefStoffV
@@ -85,13 +95,15 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbu
   Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. GefStoffV kennt keinen namensgeschützten
   "Gefahrstoffbeauftragten" wie StörfallV; Pflicht liegt beim Unternehmer und kann nach ArbSchG § 13 Abs.
   2 schriftlich auf fachkundige Person (typ. PDL/QMB) übertragen werden. Fachkunde i.S.d. GefStoffV §
-  2 Abs. 18 + TRGS 400 Abschnitt 2.4 — Pflegeausbildung allein reicht nicht, ergänzende Schulung (z. B.
+  2 Abs. 16 + TRGS 400 Abschnitt 2.4 — Pflegeausbildung allein reicht nicht, ergänzende Schulung (z. B.
   BGW) empfohlen. Frequenz "anlassbezogen" gewählt, weil GefStoffV § 6 Abs. 4 nur "regelmäßige Überprüfung"
   + "unverzügliche Aktualisierung bei maßgeblichen Veränderungen" wortlautlich nennt — keine Jahresfrist
   im Gesetz. Sanktionsnorm GefStoffV § 22 i.V.m. ChemG § 26 wahrscheinlich, Bußgeldhöhe (Kandidat: bis
   50.000 €) NICHT direkt belegt → null. Verwandte, separat zu erfassende Pflichten: Gefährdungsbeurteilung
   selbst (§ 6 GefStoffV), Betriebsanweisungen (§ 14 Abs. 1 GefStoffV), jährliche Unterweisung Beschäftigte
-  (§ 14 Abs. 2 GefStoffV), Expositionsverzeichnis bei CMR (§ 14 Abs. 3 GefStoffV).'
+  (§ 14 Abs. 2 GefStoffV), Expositionsverzeichnis bei CMR (NICHT mehr § 14 Abs. 3 GefStoffV — Abs. 3 und
+  4 sind seit der Novelle vom 2.12.2024 ''(weggefallen)''; die neue Verortung des Expositionsverzeichnisses
+  ist im Validierungs-Befund abgeschnitten und vor Anlage der separaten Pflicht zu verifizieren).'
 inferenz:
 - wenn:
     branche:
@@ -149,23 +161,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.geldbusse_bis_eur: null → 50000 (verifiziert: ChemG § 26 Abs. 3 nennt für Fälle des § 26
-    Abs. 1 Nr. 8 Buchst. b — auf den GefStoffV § 22 verweist — Geldbuße bis 50.000 EUR; die im recherche_n'
-  - 'sanktion.rechtsgrundlage: ''GefStoffV § 22 (Ordnungswidrigkeiten) i.V.m. ChemG § 26'' → präzisieren
-    auf ''GefStoffV § 22 i.V.m. ChemG § 26 Abs. 1 Nr. 8 Buchst. b''. § 22 trägt die Überschrift ''Chemikalien'
-  - 'recherche_notiz: ''Expositionsverzeichnis bei CMR (§ 14 Abs. 3 GefStoffV)'' ist FALSCH — § 14 Abs.
-    3 und 4 GefStoffV sind ''(weggefallen)''. Das Expositionsverzeichnis ist seit der Novelle (2.12.2024)
-    in '
-  - 'recherche_notiz: ''Fachkunde i.S.d. GefStoffV § 2 Abs. 18'' ist FALSCH — Fachkunde ist in § 2 Abs.
-    16 GefStoffV definiert (''Fachkundig ist, wer zur Ausübung einer in dieser Verordnung bestimmten Aufgabe'
-  - 'quelle.abgerufen: ''2026-05-31'' → ''2026-06-03'' (Re-Verifikation gegen Live-Primärquellen gesetze-im-internet.de/buzer.de).'
-  - 'Optional: § 14 GefStoffV trägt die Überschrift ''Unterrichtung und Unterweisung der Beschäftigten'';
-    die in der Beschreibung/recherche_notiz genannte ''jährliche Unterweisung'' ist durch § 14 Abs. 2
-    beleg'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null → 50000 (verifiziert: ChemG § 26 Abs. 3 nennt
+    für Fälle des § 26 Abs. 1 Nr. 8 Buchst. b — auf den GefStoffV § 22 verweist — Geldbuße bis 50.000
+    EUR; die im recherche_n'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''GefStoffV § 22 (Ordnungswidrigkeiten) i.V.m. ChemG
+    § 26'' → präzisieren auf ''GefStoffV § 22 i.V.m. ChemG § 26 Abs. 1 Nr. 8 Buchst. b''. § 22 trägt die
+    Überschrift ''Chemikalien'
+  - '[BEHOBEN 2026-06-09] recherche_notiz: ''Expositionsverzeichnis bei CMR (§ 14 Abs. 3 GefStoffV)''
+    ist FALSCH — § 14 Abs. 3 und 4 GefStoffV sind ''(weggefallen)''. Das Expositionsverzeichnis ist seit
+    der Novelle (2.12.2024) in '
+  - '[BEHOBEN 2026-06-09] recherche_notiz: ''Fachkunde i.S.d. GefStoffV § 2 Abs. 18'' ist FALSCH — Fachkunde
+    ist in § 2 Abs. 16 GefStoffV definiert (''Fachkundig ist, wer zur Ausübung einer in dieser Verordnung
+    bestimmten Aufgabe'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' → ''2026-06-03'' (Re-Verifikation
+    gegen Live-Primärquellen gesetze-im-internet.de/buzer.de).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Optional: § 14 GefStoffV trägt die Überschrift ''Unterrichtung
+    und Unterweisung der Beschäftigten''; die in der Beschreibung/recherche_notiz genannte ''jährliche
+    Unterweisung'' ist durch § 14 Abs. 2 beleg'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

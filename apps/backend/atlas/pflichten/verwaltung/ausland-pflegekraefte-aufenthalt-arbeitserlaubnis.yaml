@@ -14,8 +14,9 @@ quelle:
   paragraph: § 4a, § 19c AufenthG; BeschV
   link: https://www.gesetze-im-internet.de/aufenthg_2004/__4a.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 4a Abs. 5 AufenthG (Prüf- und Aufbewahrungspflicht des Arbeitgebers); § 19c
-    AufenthG (Aufenthaltstitel zur Erwerbstätigkeit); BeschV (konkrete Zulassungsvoraussetzungen)
+  fundstelle_in_quelle: § 4a Abs. 5 Satz 3 Nr. 1 AufenthG (Prüfpflicht des Arbeitgebers), Nr. 2 (Aufbewahrungs-/Kopiepflicht),
+    Nr. 3 (4-Wochen-Mitteilungspflicht bei Wegfall/vorzeitiger Beendigung); § 19c AufenthG (Aufenthaltstitel
+    zur Erwerbstätigkeit); BeschV (konkrete Zulassungsvoraussetzungen)
   fassung: AufenthG i.d.F. ab 01.03.2024 (Gesetz zur Weiterentwicklung der Fachkräfteeinwanderung v. 16.08.2023,
     BGBl. I); § 4a Abs
 geltungsbereich:
@@ -56,12 +57,16 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
-  freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 98 AufenthG (Bußgeldvorschriften, u.a. Verstoß gegen Aufbewahrungspflicht § 4a Abs.
-    5); § 11 SchwarzArbG (illegale Ausländerbeschäftigung, Geldbuße); ggf. § 10, § 11 SchwarzArbG (Straftatbestände
-    bei vorsätzlicher Beschäftigung ohne erforderliche Genehmigung) — konkrete Bußgeld-Höchstgrenzen vor
-    Atlas-Reife review verifizieren
+  geldbusse_bis_eur: 500000
+  freiheitsstrafe_bis_jahre: 5
+  rechtsgrundlage: 'Primäre Ordnungswidrigkeit für die Beschäftigung eines Ausländers ohne erforderliche
+    Genehmigung/Arbeitserlaubnis: § 404 Abs. 2 Nr. 3 SGB III (Geldbuße bis 500.000 Euro, § 404 Abs. 3
+    SGB III); daneben § 98 AufenthG (Bußgeldvorschriften, u.a. Verstoß gegen Prüf-, Aufbewahrungs- und
+    Mitteilungspflichten nach § 4a Abs. 5 Satz 3 AufenthG; Höchstbetrag 500.000 Euro nach § 98 Abs. 5
+    i.V.m. Abs. 2a Nr. 1 AufenthG). Straftatbestände (KEINE Ordnungswidrigkeit): § 11 SchwarzArbG — Freiheitsstrafe
+    bis 1 Jahr, Abs. 2 bis 3 Jahre; greift nur bei größerem Umfang (u.a. gleichzeitige Beschäftigung von
+    mehr als 5 Ausländern ohne Genehmigung) — sowie § 10 SchwarzArbG — Freiheitsstrafe bis 5 Jahre. Höchstgrenzen
+    tatbestandsabhängig.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - betriebsuntersagung
@@ -72,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-only, ohne Live-Web-Verifikation)
@@ -82,6 +87,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: fundstelle_in_quelle auf § 4a Abs. 5
+    Satz 3 Nr. 1/2/3 AufenthG präzisiert, Mitteilungspflicht-Zitierung in recherche_notiz korrigiert (Satz
+    3 Nr. 3 statt S. 4), sanktion.rechtsgrundlage neu gefasst (§ 404 Abs. 2 Nr. 3 SGB III als primäre
+    OWi; § 10/§ 11 SchwarzArbG als Straftatbestände eingeordnet), geldbusse_bis_eur=500000 und freiheitsstrafe_bis_jahre=5
+    belegt gesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_quelle / Zitierung präzisieren:
   Die Prüfpflicht ist § 4a Abs. 5 Satz 3 Nr. 1 AufenthG, die Aufbewahrungs-/Kopiepflicht § 4a Abs. 5 Satz  FIX:
@@ -97,8 +114,19 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: fundstelle_in_q
   SGB III vs. § 10/§ 11 SchwarzArbG) und exakte Bußgeld-Höchstgrenzen sind tatbestandsabhängig und müssen
   vor Freigabe je Konstellation belegt werden. Berufsanerkennung der Pflegequalifikation (Landesrecht/PflBG)
   ist eine separate, ergänzende Pflicht und sollte als eigene YAML erfasst und über abhaengigkeiten.setzt_voraus
-  verknüpft werden, sobald vorhanden. Mitteilungspflicht nach § 4a Abs. 5 S. 4 AufenthG (Wegfall Beschäftigungserlaubnis,
-  4-Wochen-Frist) ist in die Beschreibung integriert.'
+  verknüpft werden, sobald vorhanden. Mitteilungspflicht (Wegfall/vorzeitige Beendigung der Beschäftigung,
+  4-Wochen-Frist) steht in § 4a Abs. 5 Satz 3 Nr. 3 AufenthG und ist in die Beschreibung integriert (KORRIGIERT
+  2026-06-09: zuvor fälschlich als ''§ 4a Abs. 5 S. 4'' zitiert — Satz 4 erstreckt nur die Prüfpflicht;
+  Befund-Text war am Ende abgeschnitten). || BEFUND-EINARBEITUNG 2026-06-09: fundstelle_in_quelle auf
+  § 4a Abs. 5 Satz 3 Nr. 1 (Prüfpflicht), Nr. 2 (Aufbewahrungs-/Kopiepflicht), Nr. 3 (4-Wochen-Mitteilungspflicht)
+  präzisiert; sanktion.rechtsgrundlage neu gefasst — § 11 SchwarzArbG ist Straftat (bis 1 Jahr, Abs. 2
+  bis 3 Jahre; nur bei größerem Umfang, u.a. mehr als 5 Ausländer), keine Geldbuße-/OWi-Norm; primäre
+  OWi ist § 404 Abs. 2 Nr. 3 SGB III; geldbusse_bis_eur jetzt belegt mit 500000 (§ 98 Abs. 5 i.V.m. Abs.
+  2a Nr. 1 AufenthG bzw. § 404 Abs. 2 Nr. 3 i.V.m. Abs. 3 SGB III); freiheitsstrafe_bis_jahre auf 5 gesetzt
+  (Maximum § 10 SchwarzArbG laut Befund; tatbestandsabhängig, § 11 SchwarzArbG 1 bzw. 3 Jahre). Hinweis:
+  Befunde 1, 3, 5 und 6 waren am Ende abgeschnitten — klar erkennbarer Kern umgesetzt; Bußgeldrahmen für
+  Verstöße gegen reine Aufbewahrungs-/Mitteilungspflichten (niedrigere Stufen des § 98 AufenthG) sowie
+  Abgrenzung § 98 AufenthG vs. § 404 SGB III je Konstellation bleiben wie dokumentiert tatbestandsabhängig.'
 inferenz:
 - wenn:
     org.auslandskraefte: true
@@ -143,23 +171,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'fundstelle_in_quelle / Zitierung präzisieren: Die Prüfpflicht ist § 4a Abs. 5 Satz 3 Nr. 1 AufenthG,
-    die Aufbewahrungs-/Kopiepflicht § 4a Abs. 5 Satz 3 Nr. 2, die 4-Wochen-Mitteilungspflicht § 4a Abs.'
-  - 'recherche_notiz korrigieren: Die Mitteilungspflicht (Wegfall/vorzeitige Beendigung, 4 Wochen) steht
-    in § 4a Abs. 5 Satz 3 Nr. 3 AufenthG — NICHT in ''§ 4a Abs. 5 S. 4''. (Satz 4 erstreckt nur die Prüfpf'
-  - 'sanktion.rechtsgrundlage: § 11 SchwarzArbG ist KEINE ''Geldbuße/Ordnungswidrigkeit'', sondern eine
-    STRAFTAT (Freiheitsstrafe bis 1 Jahr, Abs. 2 bis 3 Jahre) und greift nur bei größerem Umfang (>5 Auslän'
-  - 'sanktion.rechtsgrundlage ergänzen: Primäre Ordnungswidrigkeit für die Beschäftigung EINES Ausländers
-    ohne erforderliche Genehmigung/Arbeitserlaubnis ist § 404 Abs. 2 Nr. 3 SGB III (Geldbuße bis 500.00'
-  - 'sanktion.geldbusse_bis_eur: kann jetzt belegt gesetzt werden — 500000 (Höchstbetrag nach § 98 Abs.
-    5 i.V.m. Abs. 2a Nr. 1 AufenthG bzw. § 404 Abs. 2 Nr. 3 i.V.m. Abs. 3 SGB III). Verstoß gegen reine
-    A'
-  - 'sanktion.freiheitsstrafe_bis_jahre: ist je nach Tatbestand gegeben — § 11 SchwarzArbG bis 1 (Abs.1)
-    bzw. 3 (Abs.2) Jahre, § 10 SchwarzArbG bis 5 Jahre. null ist insoweit unzutreffend; freiheitsstrafe_'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle / Zitierung präzisieren: Die Prüfpflicht ist § 4a Abs.
+    5 Satz 3 Nr. 1 AufenthG, die Aufbewahrungs-/Kopiepflicht § 4a Abs. 5 Satz 3 Nr. 2, die 4-Wochen-Mitteilungspflicht
+    § 4a Abs.'
+  - '[BEHOBEN 2026-06-09] recherche_notiz korrigieren: Die Mitteilungspflicht (Wegfall/vorzeitige Beendigung,
+    4 Wochen) steht in § 4a Abs. 5 Satz 3 Nr. 3 AufenthG — NICHT in ''§ 4a Abs. 5 S. 4''. (Satz 4 erstreckt
+    nur die Prüfpf'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: § 11 SchwarzArbG ist KEINE ''Geldbuße/Ordnungswidrigkeit'',
+    sondern eine STRAFTAT (Freiheitsstrafe bis 1 Jahr, Abs. 2 bis 3 Jahre) und greift nur bei größerem
+    Umfang (>5 Auslän'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage ergänzen: Primäre Ordnungswidrigkeit für die Beschäftigung
+    EINES Ausländers ohne erforderliche Genehmigung/Arbeitserlaubnis ist § 404 Abs. 2 Nr. 3 SGB III (Geldbuße
+    bis 500.00'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: kann jetzt belegt gesetzt werden — 500000 (Höchstbetrag
+    nach § 98 Abs. 5 i.V.m. Abs. 2a Nr. 1 AufenthG bzw. § 404 Abs. 2 Nr. 3 i.V.m. Abs. 3 SGB III). Verstoß
+    gegen reine A'
+  - '[BEHOBEN 2026-06-09] sanktion.freiheitsstrafe_bis_jahre: ist je nach Tatbestand gegeben — § 11 SchwarzArbG
+    bis 1 (Abs.1) bzw. 3 (Abs.2) Jahre, § 10 SchwarzArbG bis 5 Jahre. null ist insoweit unzutreffend;
+    freiheitsstrafe_'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

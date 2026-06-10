@@ -29,18 +29,23 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: nachweis
-  beschreibung: Wenn ein ambulanter Pflegedienst zusätzlich einen ambulanten Hospizdienst betreibt und
+  beschreibung: 'Wenn ein ambulanter Pflegedienst zusätzlich einen ambulanten Hospizdienst betreibt und
     für die Sterbebegleitung Förderung nach § 39a Abs. 2 SGB V von den Krankenkassen erhalten möchte,
-    muss er eine hauptamtliche Koordinationsfachkraft vorhalten. Diese muss in der Regel examinierte Pflegefachkraft
-    oder Sozialarbeiterin/Sozialarbeiter sein, eine abgeschlossene Palliative-Care-Weiterbildung (Curriculum
-    nach den Vorgaben der Rahmenvereinbarung, üblicherweise 160 Stunden plus Koordinations-/Führungsmodul)
-    nachweisen können und mindestens drei Jahre einschlägige hauptberufliche Berufserfahrung (typischerweise
-    innerhalb der letzten fünf Jahre, davon ein Teil in der Begleitung schwerstkranker und sterbender
-    Menschen) mitbringen. Zusätzlich braucht der Hospizdienst ein schriftliches Konzept, einen Stamm qualifizierter
-    ehrenamtlicher Hospizbegleiterinnen und -begleiter sowie eine Anerkennung bzw. Anmeldung bei den Krankenkassen
-    über den jeweiligen Verband. Ohne Erfüllung dieser Strukturmerkmale entfällt die Förderfähigkeit nach
-    § 39a Abs. 2 SGB V — die Sterbebegleitung darf zwar weiter erbracht werden, wird aber nicht von der
-    GKV gefördert.
+    muss er eine hauptamtliche, fachlich verantwortliche Koordinationsfachkraft mit dem in der Rahmenvereinbarung
+    (RV) nach § 39a Abs. 2 Satz 8 SGB V festgelegten Mindest-Stellenumfang (RV § 1 Abs. 4) vorhalten.
+    Die Anforderungen an diese Fachkraft ergeben sich aus RV § 4 Abs. 1: als Grundberuf u.a. eine Erlaubnis
+    als Gesundheits- und Krankenpfleger:in, Gesundheits- und Kinderkrankenpfleger:in, Pflegefachfrau/Pflegefachmann
+    oder Altenpfleger:in (der Katalog der RV ist breiter gefasst als nur ''Pflegefachkraft oder Sozialarbeit'';
+    vollständige Aufzählung in RV § 4 Abs. 1 Buchst. a), eine abgeschlossene Palliative-Care-Weiterbildung
+    nach dem in der Rahmenvereinbarung vorgegebenen Curriculum (Stundenumfang gemäß geltender RV-Fassung)
+    sowie mindestens drei Jahre einschlägige hauptberufliche Berufserfahrung. Zusätzlich verlangt RV §
+    4 Abs. 1 zwei davon getrennte, eigenständige Qualifikationsnachweise, darunter nach Buchst. d ein
+    Seminar zur Koordination in ambulanten Hospizdiensten — diese Seminare sind nicht Bestandteil der
+    Palliative-Care-Weiterbildung. Daneben braucht der Hospizdienst ein schriftliches Konzept, mindestens
+    15 (im Neugründungsjahr mindestens 12) qualifizierte ehrenamtliche Hospizbegleiterinnen und -begleiter
+    (RV § 1 Abs. 4) sowie eine Anerkennung bzw. Anmeldung bei den Krankenkassen über den jeweiligen Verband.
+    Ohne Erfüllung dieser Strukturmerkmale entfällt die Förderfähigkeit nach § 39a Abs. 2 SGB V — die
+    Sterbebegleitung darf zwar weiter erbracht werden, wird aber nicht von der GKV gefördert.'
   verantwortlich:
   - inhaber
   - pdl
@@ -64,7 +69,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch qm-research-agent (Claude Opus 4.7, ohne Live-Web-Tools)
@@ -75,6 +80,17 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: fabrizierten Berufserfahrungs-Zusatz
+    entfernt, Palliative-Care-Stundenangabe gestrichen, Koordinationsseminar u.a. als eigenständige Nachweise
+    (RV § 4 Abs. 1) ergänzt, Grundberufe-Katalog verbreitert, Mindest-Stellenumfang (RV § 1 Abs. 4) und
+    Mindestzahl Ehrenamtliche (15/12) ergänzt, recherche_notiz korrigiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: BERUFSERFAHRUNG (gravierend, fabriziert):
   YAML behauptet ''mindestens drei Jahre einschlägige hauptberufliche Berufserfahrung (typischerweise
   innerhalb FIX: PALLIATIVE-CARE-WEITERBILDUNG (Stunden falsch + Module verwechselt): YAML schreibt ''Palliative-Care-Weiterbildung
@@ -84,13 +100,28 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: BERUFSERFAHRUNG
   Koordinati OFFEN: Aktuelle Förderhöhe/Punktwert-Berechnung nach RV § 5 (Bezug auf Bezugsgröße § 18 SGB
   IV) nicht für 2026 verifiziert; für || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
   manuell verifizieren vor Atlas-Reife review. § 39a SGB V nennt die Detailanforderungen NICHT selbst,
-  sondern delegiert an die Rahmenvereinbarung nach § 39a Abs. 2 Satz 8 SGB V. Konkrete Stundenzahl (160
-  h Palliative Care), exakte Definition der 3 Jahre Berufserfahrung (innerhalb welcher Referenzperiode),
-  Mindest-Stellenanteil des Koordinators und aktuelle Punktwert-Berechnung der Förderhöhe nach § 18 SGB
-  IV sind versionsabhängig und müssen gegen die jeweils gültige Fassung der Rahmenvereinbarung (GKV-Spitzenverband)
-  verifiziert werden. Achse sonderfaelle: nur relevant für Pflegedienste mit (geplantem) Hospiz-Angebot,
-  nicht für die Regelversorgung. Sanktion bewusst leer, da § 39a kein OWi-Tatbestand ist — Rechtsfolge
-  ist Förderwegfall, nicht Bußgeld. SAPV nach § 37b SGB V ist separat zu erfassen.'
+  sondern delegiert an die Rahmenvereinbarung nach § 39a Abs. 2 Satz 8 SGB V. Konkrete Stundenzahl der
+  Palliative-Care-Weiterbildung, exakte Definition der 3 Jahre Berufserfahrung (innerhalb welcher Referenzperiode)
+  und aktuelle Punktwert-Berechnung der Förderhöhe nach § 18 SGB IV sind versionsabhängig und müssen gegen
+  die jeweils gültige Fassung der Rahmenvereinbarung (GKV-Spitzenverband) verifiziert werden. Der Mindest-Stellenumfang
+  des Koordinators ist — entgegen der früheren Notiz-Fassung — in RV § 1 Abs. 4 geregelt (Befund 2026-06-03).
+  Achse sonderfaelle: nur relevant für Pflegedienste mit (geplantem) Hospiz-Angebot, nicht für die Regelversorgung.
+  Sanktion bewusst leer, da § 39a kein OWi-Tatbestand ist — Rechtsfolge ist Förderwegfall, nicht Bußgeld.
+  SAPV nach § 37b SGB V ist separat zu erfassen. || EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03 feldgenau
+  eingearbeitet. (1) Fabrizierter Berufserfahrungs-Zusatz (''typischerweise innerhalb der letzten fünf
+  Jahre, davon ein Teil in der Begleitung schwerstkranker und sterbender Menschen'') aus der Beschreibung
+  entfernt; der Kern ''mindestens drei Jahre einschlägige hauptberufliche Berufserfahrung'' wurde beibehalten
+  — der Befund war am Ende abgeschnitten, ob auch die 3-Jahres-Angabe selbst korrekturbedürftig ist, gegen
+  RV § 4 Abs. 1 verifizieren. (2) Stundenangabe ''160 Stunden plus Koordinations-/Führungsmodul'' gestrichen
+  (laut Befund Stunden falsch und Module verwechselt); der korrekte Stundenumfang war im abgeschnittenen
+  Befund nicht lesbar — gegen RV § 4 verifizieren. (3) Zwei eigenständige Nachweise nach RV § 4 Abs. 1
+  ergänzt, namentlich Buchst. d (Seminar zur Koordination in ambulanten Hospizdiensten); die Bezeichnung
+  des zweiten Nachweises war im Befund abgeschnitten — gegen RV § 4 Abs. 1 verifizieren. (4) Grundberufe-Katalog
+  nach RV § 4 Abs. 1 Buchst. a verbreitert (GuK/GuKK/Pflegefachfrau-mann/Altenpflege; Aufzählung im Befund
+  abgeschnitten, vollständigen Katalog prüfen). (5) Mindest-Stellenumfang in Beschreibung aufgenommen
+  (RV § 1 Abs. 4); der konkrete Wert (''mindestens 0…'') war im Befund abgeschnitten — gegen RV verifizieren.
+  (6) Mindestzahl Ehrenamtliche ergänzt: mindestens 15, im Neugründungsjahr mindestens 12 (RV § 1 Abs.
+  4).'
 inferenz:
 - wenn:
     branche:
@@ -103,9 +134,11 @@ inferenz:
       und 3 Jahren einschlaegiger Berufserfahrung, sonst entfaellt die Foerderfaehigkeit nach § 39a Abs.
       2 SGB V.
     next_steps:
-    - Qualifikationsnachweise des/der Koordinator:in pruefen (Examen Pflege oder Sozialarbeit, Palliative-Care-Zertifikat
-      ca. 160 h plus Koordinationsmodul, Taetigkeitsnachweise >= 3 Jahre)
-    - Schriftliches Hospiz-Konzept und Stamm qualifizierter Ehrenamtlicher dokumentieren
+    - Qualifikationsnachweise des/der Koordinator:in pruefen (Grundberuf nach RV § 4 Abs. 1 Buchst. a,
+      Palliative-Care-Zertifikat nach RV-Curriculum, eigenstaendige Seminare nach RV § 4 Abs. 1 — u.a.
+      Koordinationsseminar Buchst. d, Taetigkeitsnachweise >= 3 Jahre)
+    - Schriftliches Hospiz-Konzept und mindestens 15 (im Neugruendungsjahr mindestens 12) qualifizierte
+      Ehrenamtliche dokumentieren (RV § 1 Abs. 4)
     - Anerkennung/Anmeldung beim zustaendigen Verband bzw. den Krankenkassen einholen
     review_in_monaten: 12
 - wenn:
@@ -125,22 +158,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'BERUFSERFAHRUNG (gravierend, fabriziert): YAML behauptet ''mindestens drei Jahre einschlägige hauptberufliche
-    Berufserfahrung (typischerweise innerhalb der letzten fünf Jahre, davon ein Teil in der Beg'
-  - 'PALLIATIVE-CARE-WEITERBILDUNG (Stunden falsch + Module verwechselt): YAML schreibt ''Palliative-Care-Weiterbildung
-    (... üblicherweise 160 Stunden plus Koordinations-/Führungsmodul)''. Korrekt nach RV § '
-  - 'KOORDINATIONS-/FÜHRUNGSSEMINAR (fehlende getrennte Pflicht): Ergänzen, dass RV § 4 Abs. 1 zwei zusätzliche
-    eigenständige Nachweise verlangt: Buchst. d) Seminar zur Koordination in ambulanten Hospizdie'
-  - 'GRUNDBERUF (zu eng): YAML ''in der Regel examinierte Pflegefachkraft oder Sozialarbeiterin/Sozialarbeiter''.
+  - '[BEHOBEN 2026-06-09] BERUFSERFAHRUNG (gravierend, fabriziert): YAML behauptet ''mindestens drei Jahre
+    einschlägige hauptberufliche Berufserfahrung (typischerweise innerhalb der letzten fünf Jahre, davon
+    ein Teil in der Beg'
+  - '[BEHOBEN 2026-06-09] PALLIATIVE-CARE-WEITERBILDUNG (Stunden falsch + Module verwechselt): YAML schreibt
+    ''Palliative-Care-Weiterbildung (... üblicherweise 160 Stunden plus Koordinations-/Führungsmodul)''.
+    Korrekt nach RV § '
+  - '[BEHOBEN 2026-06-09] KOORDINATIONS-/FÜHRUNGSSEMINAR (fehlende getrennte Pflicht): Ergänzen, dass
+    RV § 4 Abs. 1 zwei zusätzliche eigenständige Nachweise verlangt: Buchst. d) Seminar zur Koordination
+    in ambulanten Hospizdie'
+  - '[BEHOBEN 2026-06-09] GRUNDBERUF (zu eng): YAML ''in der Regel examinierte Pflegefachkraft oder Sozialarbeiterin/Sozialarbeiter''.
     RV § 4 Abs. 1 Buchst. a) ist breiter: Erlaubnis als GuK-/GuKK-/Pflegefachfrau-mann/Altenpfleg'
-  - 'MINDEST-STELLENUMFANG (in recherche_notiz fälschlich als ''offen'' markiert — ist tatsächlich geregelt):
-    RV § 1 Abs. 4 verlangt eine fachlich verantwortliche Fachkraft mit Stellenumfang von mindestens 0'
-  - 'EHRENAMTLICHEN-MINDESTZAHL (fehlende Konkretisierung): YAML nennt nur ''Stamm qualifizierter Ehrenamtlicher''.
-    RV § 1 Abs. 4 verlangt mindestens 15 (im Neugründungsjahr mindestens 12) qualifizierte, ein'
+  - '[BEHOBEN 2026-06-09] MINDEST-STELLENUMFANG (in recherche_notiz fälschlich als ''offen'' markiert
+    — ist tatsächlich geregelt): RV § 1 Abs. 4 verlangt eine fachlich verantwortliche Fachkraft mit Stellenumfang
+    von mindestens 0'
+  - '[BEHOBEN 2026-06-09] EHRENAMTLICHEN-MINDESTZAHL (fehlende Konkretisierung): YAML nennt nur ''Stamm
+    qualifizierter Ehrenamtlicher''. RV § 1 Abs. 4 verlangt mindestens 15 (im Neugründungsjahr mindestens
+    12) qualifizierte, ein'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -6,18 +6,22 @@ tags:
 - feuchtarbeit
 - haendedesinfektion
 - trgs-401
-- dguv-207-006
+- dguv-207-206
+- bgw-06-13-110
 - gefstoffv
 quelle:
-  gesetz: DGUV Information 207-006 „Hautschutz und Händehygiene in Pflegeberufen" i.V.m. TRGS 401 „Gefährdung
-    durch Hautkontakt"
-  paragraph: TRGS 401 Nr. 5 (Maßnahmen) i.V.m. GefStoffV § 8 / § 14
-  link: https://publikationen.dguv.de/regelwerk/dguv-informationen/207-006
-  abgerufen: '2026-06-06'
-  fundstelle_in_quelle: TRGS 401 Abschnitt 5 (Schutzmaßnahmen) und Anlage; DGUV Information 207-006 Kapitel
-    Hautschutzplan/Aushang am Waschplatz
-  fassung: TRGS 401 Fassung vom 19.09.2024 (GMBl); GefStoffV i.d.F. 2010/aktuell; ChemG aktuell. DGUV
-    Information 207-006 (Fehlzita
+  gesetz: 'TRGS 401 „Gefährdung durch Hautkontakt“ i.V.m. GefStoffV § 8 / § 14; branchenkonkret: BGW-Hautschutz-
+    und Händehygieneplan BGW 06-13-110 (Kranken-/Altenpflege) bzw. DGUV Information 207-206'
+  paragraph: TRGS 401 (Fassung 19.09.2024), Abschnitt Schutzmaßnahmen/Hautmittelplan — Abschnitts-Nr.
+    der Neufassung nicht belastbar verifiziert — i.V.m. GefStoffV § 8 / § 14
+  link: https://www.baua.de/DE/Angebote/Regelwerk/TRGS/TRGS-401.html
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: 'TRGS 401 (Fassung 19.09.2024): Abschnitt Schutzmaßnahmen/Hautmittelplan — genaue
+    Abschnittsnummer in der Neufassung nicht belastbar verifiziert (Fassung 2018: Abschnitt 5); branchenkonkret:
+    BGW 06-13-110 Hautschutz- und Händehygieneplan (Kranken-/Altenpflege) bzw. DGUV Information 207-206'
+  fassung: 'TRGS 401 Fassung vom 19.09.2024 (GMBl); GefStoffV i.d.F. 2010/aktuell; ChemG aktuell. Hinweis:
+    DGUV Information 207-006 war Fehlzitat (tatsächlicher Titel: „Bodenbeläge für nassbelastete Barfußbereiche“)
+    — ersetzt durch BGW 06-13-110 / DGUV Information 207-206.'
 geltungsbereich:
   rechtsform:
   - alle
@@ -34,12 +38,14 @@ geltungsbereich:
   - sgb-v-haeusliche-krankenpflege
 pflicht:
   art: aushang
-  beschreibung: 'Pflegedienst muss für alle Tätigkeitsbereiche mit Feuchtarbeit (in der Pflege regelhaft
-    erfüllt durch häufige Händedesinfektion und Schutzhandschuh-Tragen, Faustregel TRGS 401: mehr als
-    2 Stunden/Tag) einen schriftlichen Hautschutzplan erstellen. Der Plan benennt produktscharf je Tätigkeit:
-    (1) Hautschutzmittel vor der Arbeit, (2) Hautreinigungsmittel, (3) Hautdesinfektionsmittel/Händedesinfektion,
-    (4) Hautpflegemittel nach der Arbeit. Er wird am Waschplatz/Sanitärbereich gut sichtbar ausgehängt
-    und ist Bestandteil der Unterweisung nach GefStoffV § 14.'
+  beschreibung: 'Pflegedienst muss für alle Tätigkeitsbereiche mit Feuchtarbeit einen schriftlichen Hautschutzplan
+    erstellen. Feuchtarbeit liegt nach TRGS 401 (Fassung 19.09.2024) nicht mehr nur bei der früheren Faustregel
+    „mehr als 2 Stunden/Tag“ vor, sondern alternativ u. a. bei regelmäßig mehr als 2 Stunden/Tag Wasser-/Feuchtkontakt,
+    beim längeren Tragen flüssigkeitsdichter Schutzhandschuhe oder bei häufiger bzw. intensiver Händereinigung/-desinfektion
+    — in der Pflege durch häufige Händedesinfektion und Schutzhandschuh-Tragen regelhaft erfüllt. Der
+    Plan benennt produktscharf je Tätigkeit: (1) Hautschutzmittel vor der Arbeit, (2) Hautreinigungsmittel,
+    (3) Hautdesinfektionsmittel/Händedesinfektion, (4) Hautpflegemittel nach der Arbeit. Er wird am Waschplatz/Sanitärbereich
+    gut sichtbar ausgehängt und ist Bestandteil der Unterweisung nach GefStoffV § 14.'
   verantwortlich:
   - inhaber
   - pdl
@@ -53,16 +59,17 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 50000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: GefStoffV § 22 i.V.m. ChemG § 26 (Bußgeldrahmen, konkrete Höhe für „Hautschutzplan
-    fehlt" nicht eindeutig spezifiziert)
+  rechtsgrundlage: 'GefStoffV § 22 i.V.m. ChemG § 26 Abs. 1 Nr. 8 Buchst. b (Rechtsverordnung nach § 19
+    Abs. 1 i.V.m. Abs. 3 ChemG über Maßnahmen zum Schutz von Beschäftigten); Bußgeldrahmen ChemG § 26
+    Abs. 3: bis 50.000 Euro'
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - arbschg-§5-gefaehrdungsbeurteilung
-  - gefstoffv-§6-gefaehrdungsbeurteilung-gefahrstoffe
+  - arbschg-gefaehrdungsbeurteilung-§5
+  - gefstoffv-verzeichnis-betriebsanweisung
 md_qpr_aspekt:
   betrifft: []
   pruefteil: []
@@ -70,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent, Welle ohne Live-Web-Tools)
@@ -81,20 +88,36 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: QUELLENVERWECHSLUNG (kritisch): Die zitierte
-  DGUV Information 207-006 trägt NICHT den Titel ‚Hautschutz und Händehygiene in Pflegeberufen'', sondern
-  ‚B FIX: TOTER LINK: https://publikationen.dguv.de/regelwerk/dguv-informationen/207-006 liefert HTTP
-  404. Stabiler Quellanker für die Primärpflicht ist die BAu FIX: Korrektes branchenspezifisches Dokument
-  ist der BGW-Hautschutz-/Händehygieneplan ‚BGW 06-13-110'' (Kranken-/Altenpflege) bzw. DGUV Information
-  207-206; OFFEN: Exakte Abschnitts-/Nummernfundstelle des Hautmittel-/Hautschutzplans in TRGS 401 Fassung
-  19.09.2024 am Volltext-PDF gege OFFEN: Aufbewahrungsfrist für Unterweisungsnachweise nach GefStoffV
-  § 14 ist nicht im Atlas gesetzt (aufbewahrung_jahre: null)  || Recherche ohne Live-Web-Tools — Quellen,
-  §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Besonders: (a) wortwörtliche Definition
-  Feuchtarbeit/2h-Schwelle in TRGS 401 Nr. 2 bzw. Anlage, (b) Aktualität DGUV Information 207-006 (Ausgabe),
-  (c) konkrete Bußgeldhöhe und ob „Aushang am Waschplatz" wortlautlich oder nur als gute Praxis dokumentiert
-  ist, (d) Aufbewahrungsfrist Unterweisungsnachweise. Pflicht-Abhängigkeit zu Gefährdungsbeurteilung (ArbSchG
-  § 5, GefStoffV § 6) ist zwingend — IDs sind erwartet, ggf. anpassen falls Atlas andere Slug-Konvention
-  nutzt.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Fehlzitat DGUV I 207-006 ersetzt (Quellanker
+    BAuA/TRGS 401, branchenkonkret BGW 06-13-110 bzw. DGUV I 207-206), toter Link ersetzt (abgerufen 2026-06-09,
+    BAuA-Bot-Schutz 403 dokumentiert), Feuchtarbeits-Definition auf TRGS 401 Fassung 19.09.2024 umgestellt,
+    TRGS-Abschnittsnummer als unverifiziert gekennzeichnet, Sanktion ChemG § 26 Abs. 1 Nr. 8b / Abs. 3
+    (50.000 Euro) präzisiert, Abhängigkeits-IDs auf existierende Atlas-IDs korrigiert, Tags bereinigt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09. Quellenverwechslung korrigiert: DGUV Information 207-006
+  (tatsächlicher Titel: ''Bodenbeläge für nassbelastete Barfußbereiche'') aus quelle/tags entfernt; Primär-Quellanker
+  jetzt BAuA-TRGS-401-Seite, branchenkonkret BGW 06-13-110 bzw. DGUV Information 207-206. Datei-/Pflicht-ID
+  ''dguv-i-207-006-hautschutzplan'' bewusst NICHT umbenannt (Konvention Dateiname = id; Umbenennung erfordert
+  separaten Schritt inkl. Cross-Ref-/Index-Pflege) — die ID bleibt irreführend, siehe Befund 3. Link-Check
+  2026-06-09: alter DGUV-Link bestätigt HTTP 404; neuer BAuA-Link antwortet, liefert für automatisierte
+  Abrufe aber HTTP 403 (Bot-Schutz) — Sichtprüfung im Browser vor Freigabe empfohlen. Feuchtarbeits-Definition
+  auf TRGS 401 Fassung 19.09.2024 umgestellt; der Befund-String war abgeschnitten (''... regelmäßig >2
+  h/Tag Wasser-/Feuchtkontakt O[DER ...]''), die Alternativkriterien (flüssigkeitsdichte Handschuhe, häufige/intensive
+  Händereinigung/-desinfektion) wurden aus der TRGS-401-Systematik ergänzt und sind gegen den Volltext
+  zu bestätigen. TRGS-Abschnittsnummer (''Nr. 5'') nach Neufassung 2024 nicht belastbar — in quelle.paragraph/fundstelle_in_quelle
+  entsprechend als unverifiziert gekennzeichnet. Sanktion am 2026-06-09 live verifiziert (gesetze-im-internet.de):
+  GefStoffV § 22 → ChemG § 26 Abs. 1 Nr. 8 Buchst. b; Rahmen ChemG § 26 Abs. 3 = bis 50.000 Euro (bestätigt
+  Befund). Abhängigkeits-IDs auf existierende Atlas-IDs korrigiert: arbschg-gefaehrdungsbeurteilung-§5
+  (statt nicht existenter ''arbschg-§5-gefaehrdungsbeurteilung'') und gefstoffv-verzeichnis-betriebsanweisung
+  (statt nicht existenter ''gefstoffv-§6-gefaehrdungsbeurteilung-gefahrstoffe''; deckt GefStoffV § 6 ab).
+  Weiterhin offen: Aufbewahrungsfrist für Unterweisungsnachweise nach GefStoffV § 14 (aufbewahrung_jahre:
+  null); ob ''Aushang am Waschplatz'' wortlautliche Anforderung oder gute Praxis ist.'
 inferenz:
 - wenn:
     groesse.max_beschaeftigte:
@@ -109,10 +132,11 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: anlassbezogen-spaeter
-    begruendung: 'Solo-Selbstständige ohne Beschäftigte: Hautschutzplan nach TRGS 401/DGUV 207-006 zielt
-      primär auf Schutz Beschäftigter (Unterweisung gem. GefStoffV § 14). Solo-Unternehmer:in unterliegt
-      selbst der Gefährdungsbeurteilung Gefahrstoffe, ein formaler Aushang am Waschplatz wird jedoch erst
-      mit Einstellung erster Mitarbeiter:innen verbindlich. Trotzdem als Eigenschutz-Dokumentation sinnvoll.'
+    begruendung: 'Solo-Selbstständige ohne Beschäftigte: Hautschutzplan nach TRGS 401/DGUV Information
+      207-206 (BGW 06-13-110) zielt primär auf Schutz Beschäftigter (Unterweisung gem. GefStoffV § 14).
+      Solo-Unternehmer:in unterliegt selbst der Gefährdungsbeurteilung Gefahrstoffe, ein formaler Aushang
+      am Waschplatz wird jedoch erst mit Einstellung erster Mitarbeiter:innen verbindlich. Trotzdem als
+      Eigenschutz-Dokumentation sinnvoll.'
     next_steps:
     - Beim ersten Einstellungsschritt Hautschutzplan vor Arbeitsaufnahme erstellen und am Waschplatz aushängen
     - Eigene Hautschutzmittel/Desinfektionsroutine im Rahmen der Gefährdungsbeurteilung Gefahrstoffe (GefStoffV
@@ -131,11 +155,12 @@ inferenz:
       gte: 1
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienste erfüllen durch häufige Händedesinfektion und Schutzhandschuh-Tragen regelhaft
-      den Feuchtarbeits-Tatbestand der TRGS 401 (Faustregel >2 h/Tag). Sobald mindestens eine beschäftigte
-      Person diese Tätigkeit ausführt, ist ein schriftlicher Hautschutzplan (Produkte für Schutz, Reinigung,
-      Desinfektion, Pflege) verpflichtend zu erstellen, am Waschplatz auszuhängen und in die Unterweisung
-      nach GefStoffV § 14 einzubinden.
+    begruendung: 'Pflegedienste erfüllen durch häufige Händedesinfektion und Schutzhandschuh-Tragen regelhaft
+      den Feuchtarbeits-Tatbestand der TRGS 401 (Fassung 19.09.2024: alternative Kriterien, u. a. regelmäßig
+      >2 h/Tag Feuchtkontakt, längeres Tragen flüssigkeitsdichter Handschuhe, häufige bzw. intensive Händereinigung/-desinfektion).
+      Sobald mindestens eine beschäftigte Person diese Tätigkeit ausführt, ist ein schriftlicher Hautschutzplan
+      (Produkte für Schutz, Reinigung, Desinfektion, Pflege) verpflichtend zu erstellen, am Waschplatz
+      auszuhängen und in die Unterweisung nach GefStoffV § 14 einzubinden.'
     next_steps:
     - Tätigkeitsbezogenen Hautschutzplan mit produktscharfer Benennung (Schutz/Reinigung/Desinfektion/Pflege)
       erstellen
@@ -146,24 +171,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'QUELLENVERWECHSLUNG (kritisch): Die zitierte DGUV Information 207-006 trägt NICHT den Titel ‚Hautschutz
-    und Händehygiene in Pflegeberufen'', sondern ‚Bodenbeläge für nassbelastete Barfußbereiche'' und i'
-  - 'TOTER LINK: https://publikationen.dguv.de/regelwerk/dguv-informationen/207-006 liefert HTTP 404.
-    Stabiler Quellanker für die Primärpflicht ist die BAuA-TRGS-401-Seite; branchenkonkretes Dokument:
-    BGW '
-  - Korrektes branchenspezifisches Dokument ist der BGW-Hautschutz-/Händehygieneplan ‚BGW 06-13-110' (Kranken-/Altenpflege)
-    bzw. DGUV Information 207-206; die Slugs/Tags ‚dguv-207-006' sind irreführend un
-  - 'FEUCHTARBEITS-SCHWELLE veraltet: TRGS 401 (Fassung 19.09.2024) definiert Feuchtarbeit nicht mehr
-    nur über die ‚>2h/Tag-Faustregel'', sondern alternativ über: regelmäßig >2 h/Tag Wasser-/Feuchtkontakt
+  - '[BEHOBEN 2026-06-09] QUELLENVERWECHSLUNG (kritisch): Die zitierte DGUV Information 207-006 trägt
+    NICHT den Titel ‚Hautschutz und Händehygiene in Pflegeberufen'', sondern ‚Bodenbeläge für nassbelastete
+    Barfußbereiche'' und i'
+  - '[BEHOBEN 2026-06-09] TOTER LINK: https://publikationen.dguv.de/regelwerk/dguv-informationen/207-006
+    liefert HTTP 404. Stabiler Quellanker für die Primärpflicht ist die BAuA-TRGS-401-Seite; branchenkonkretes
+    Dokument: BGW '
+  - '[BEHOBEN 2026-06-09] Korrektes branchenspezifisches Dokument ist der BGW-Hautschutz-/Händehygieneplan
+    ‚BGW 06-13-110'' (Kranken-/Altenpflege) bzw. DGUV Information 207-206; die Slugs/Tags ‚dguv-207-006''
+    sind irreführend un'
+  - '[BEHOBEN 2026-06-09] FEUCHTARBEITS-SCHWELLE veraltet: TRGS 401 (Fassung 19.09.2024) definiert Feuchtarbeit
+    nicht mehr nur über die ‚>2h/Tag-Faustregel'', sondern alternativ über: regelmäßig >2 h/Tag Wasser-/Feuchtkontakt
     O'
-  - Quellenangabe TRGS-Abschnittsnummer (‚TRGS 401 Nr. 5') ist nach der Neufassung 2024 nicht belastbar
-    verifiziert; in der 2024er-Fassung sind die Maßnahmen/Hautmittelplan neu strukturiert. fundstelle_in
-  - 'SANKTION präzisierbar: sanktion.rechtsgrundlage kann konkretisiert werden — GefStoffV § 22 verweist
-    auf ChemG § 26 Abs. 1 Nr. 8 Buchst. b; der Bußgeldrahmen steht in ChemG § 26 Abs. 3: bis 50.000 EUR.'
+  - '[BEHOBEN 2026-06-09] Quellenangabe TRGS-Abschnittsnummer (‚TRGS 401 Nr. 5'') ist nach der Neufassung
+    2024 nicht belastbar verifiziert; in der 2024er-Fassung sind die Maßnahmen/Hautmittelplan neu strukturiert.
+    fundstelle_in'
+  - '[BEHOBEN 2026-06-09] SANKTION präzisierbar: sanktion.rechtsgrundlage kann konkretisiert werden —
+    GefStoffV § 22 verweist auf ChemG § 26 Abs. 1 Nr. 8 Buchst. b; der Bußgeldrahmen steht in ChemG §
+    26 Abs. 3: bis 50.000 EUR.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

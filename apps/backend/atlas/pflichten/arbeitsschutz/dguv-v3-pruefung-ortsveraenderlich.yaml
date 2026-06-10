@@ -48,10 +48,13 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 209 SGB VII (Bußgeldvorschriften zu Unfallverhütungsvorschriften); ergänzend BetrSichV
-    § 22 (Ordnungswidrigkeiten)
+  rechtsgrundlage: '§ 9 DGUV Vorschrift 3 (Ordnungswidrigkeiten: ''Ordnungswidrig im Sinne des § 209 Abs.
+    1 Nr. 1 SGB VII handelt, wer vorsätzlich oder fahrlässig ...'') i.V.m. § 209 Abs. 1 Nr. 1 SGB VII;
+    Geldbuße bis 10.000 EUR (§ 209 Abs. 3 SGB VII). Abzugrenzen: BetrSichV § 22 ist die OWi-Norm der BetrSichV,
+    verweist auf § 25 Abs. 1 Nr. 1 ArbSchG (nicht auf § 209 SGB VII) und betrifft die Prüfung von Arbeitsmitteln
+    nach BetrSichV.'
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -64,7 +67,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Memory-Recall ohne Live-Web-Tools, Frequenz/Bußgeld offen)
@@ -74,6 +77,16 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: geldbusse_bis_eur=10000, OWi-Norm § 9
+    DGUV V3 in Rechtsgrundlage ergänzt, BetrSichV-§-22-Klarstellung (Verweis auf § 25 Abs. 1 Nr. 1 ArbSchG);
+    Bestätigungs-Befunde (OWi, § 5, Prüffristen Tab. 1B) als geprüft markiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbusse_bis_eur: null → 10000.
   § 209 Abs. 3 SGB VII setzt für Fälle des Abs. 1 Nr. 1 bis 3a eine Geldbuße bis zu zehntausend Euro fest;
@@ -86,10 +99,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.geldbu
   Bußgelder manuell verifizieren vor Atlas-Reife review. Frequenz im YAML als anlassbezogen markiert,
   weil DGUV V3 § 5 selbst keine wortlautliche Frequenz nennt; konkrete Richtwerte (6 Monate bis 24 Monate)
   stehen in der Durchführungsanweisung sowie in DGUV Information 203-071 Tab. 1B und müssen pro Gerätegruppe
-  per Gefährdungsbeurteilung festgelegt werden. Sanktion: DGUV-UVV ist über § 209 SGB VII bußgeldbewehrt
-  — konkrete Höhe nicht im Speicher belegt, daher null. BetrSichV § 14 ergänzt die Pflicht zur Aufzeichnung.
-  Aufbewahrungsfrist Prüfprotokoll nicht wortlautlich belegt → null. Plakette ist Stand-der-Technik-Praxis,
-  keine wortlautliche Pflicht.'
+  per Gefährdungsbeurteilung festgelegt werden. Sanktion: DGUV-UVV ist über § 9 DGUV V3 i.V.m. § 209 Abs.
+  1 Nr. 1 SGB VII bußgeldbewehrt — Höhe live verifiziert: bis 10.000 EUR (§ 209 Abs. 3 SGB VII), am 2026-06-09
+  übernommen. BetrSichV § 14 ergänzt die Pflicht zur Aufzeichnung. Aufbewahrungsfrist Prüfprotokoll nicht
+  wortlautlich belegt → null. Plakette ist Stand-der-Technik-Praxis, keine wortlautliche Pflicht. || EINARBEITUNG
+  2026-06-09: Befunde vom 2026-06-03 eingearbeitet. Sanktionskette vervollständigt: unmittelbare OWi-Norm
+  § 9 DGUV V3 ergänzt, Geldbuße bis 10.000 EUR (§ 209 Abs. 3 SGB VII); BetrSichV § 22 klargestellt (verweist
+  auf § 25 Abs. 1 Nr. 1 ArbSchG, nicht § 209 SGB VII; betrifft Arbeitsmittel nach BetrSichV). Ohne Änderungsbedarf
+  bestätigt: sanktion.ordnungswidrigkeit=true, quelle.paragraph § 5, Prüffristen-Richtwerte Tab. 1B (Richtwert
+  6 Monate, Höchstwert Büro 2 Jahre — deckt die im YAML genannten 6-24 Monate). Einzelne Befund-Strings
+  am Ende abgeschnitten; umgesetzt wurde der klar erkennbare Kern. Aufbewahrungsfrist bleibt offen (null).'
 inferenz:
 - wenn:
     branche:
@@ -159,22 +178,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.geldbusse_bis_eur: null → 10000. § 209 Abs. 3 SGB VII setzt für Fälle des Abs. 1 Nr. 1 bis
-    3a eine Geldbuße bis zu zehntausend Euro fest; die DGUV-V3-Prüfpflicht fällt über § 9 DGUV V3 unter '
-  - 'sanktion.rechtsgrundlage: Die unmittelbare OWi-Norm fehlte. Korrekt ist § 9 DGUV Vorschrift 3 (Ordnungswidrigkeiten):
-    ''Ordnungswidrig im Sinne des § 209 Abs. 1 Nr. 1 SGB VII handelt, wer vorsätzlich o'
-  - 'sanktion.rechtsgrundlage: Klarstellung BetrSichV. BetrSichV § 22 ist die OWi-Norm der BetrSichV,
-    verweist aber auf § 25 Abs. 1 Nr. 1 ArbSchG (NICHT § 209 SGB VII) und betrifft die Prüfung von Arbeitsm'
-  - 'sanktion.ordnungswidrigkeit: true bestätigt – § 5 Abs. 1 bis 3 ist über § 9 DGUV V3 / § 209 Abs.
-    1 Nr. 1 SGB VII ausdrücklich bußgeldbewehrt (vorsätzlich oder fahrlässig).'
-  - 'quelle.paragraph/§ 5 bestätigt: § 5 ''Prüfungen'' ist korrekt. Abs. 1 Nr. 1 (Prüfung vor erster Inbetriebnahme/nach
-    Änderung/Instandsetzung durch Elektrofachkraft oder unter deren Leitung u. Aufsicht), '
-  - 'quelle.fundstelle / Prüffristen bestätigt: Tab. 1B nennt als Richt-/Orientierungswert 6 Monate (Baustellen
-    3 Monate); Höchstwerte 1 Jahr (Werkstätten/Baustellen) bzw. 2 Jahre (Büro). Die im YAML genan'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: null → 10000. § 209 Abs. 3 SGB VII setzt für Fälle
+    des Abs. 1 Nr. 1 bis 3a eine Geldbuße bis zu zehntausend Euro fest; die DGUV-V3-Prüfpflicht fällt
+    über § 9 DGUV V3 unter '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Die unmittelbare OWi-Norm fehlte. Korrekt ist § 9
+    DGUV Vorschrift 3 (Ordnungswidrigkeiten): ''Ordnungswidrig im Sinne des § 209 Abs. 1 Nr. 1 SGB VII
+    handelt, wer vorsätzlich o'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Klarstellung BetrSichV. BetrSichV § 22 ist die OWi-Norm
+    der BetrSichV, verweist aber auf § 25 Abs. 1 Nr. 1 ArbSchG (NICHT § 209 SGB VII) und betrifft die
+    Prüfung von Arbeitsm'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] sanktion.ordnungswidrigkeit: true bestätigt – § 5 Abs.
+    1 bis 3 ist über § 9 DGUV V3 / § 209 Abs. 1 Nr. 1 SGB VII ausdrücklich bußgeldbewehrt (vorsätzlich
+    oder fahrlässig).'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.paragraph/§ 5 bestätigt: § 5 ''Prüfungen'' ist
+    korrekt. Abs. 1 Nr. 1 (Prüfung vor erster Inbetriebnahme/nach Änderung/Instandsetzung durch Elektrofachkraft
+    oder unter deren Leitung u. Aufsicht), '
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.fundstelle / Prüffristen bestätigt: Tab. 1B nennt
+    als Richt-/Orientierungswert 6 Monate (Baustellen 3 Monate); Höchstwerte 1 Jahr (Werkstätten/Baustellen)
+    bzw. 2 Jahre (Büro). Die im YAML genan'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

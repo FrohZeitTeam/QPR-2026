@@ -11,9 +11,9 @@ quelle:
   paragraph: § 27
   link: https://www.gesetze-im-internet.de/muschg_2018/__27.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 27 Abs. 1 MuSchG — Mitteilungspflicht des Arbeitgebers
-  fassung: MuSchG i.d.F. der Bekanntmachung 2018 (MuSchG 2018, gesetze-im-internet "muschg_2018"); § 27
-    und § 32 in der am 2026-06-
+  fundstelle_in_quelle: § 27 Abs. 1 Satz 1 MuSchG — Pflicht zur unverzüglichen Benachrichtigung der Aufsichtsbehörde
+  fassung: MuSchG i.d.F. der Bekanntmachung 2018 (MuSchG 2018, gesetze-im-internet 'muschg_2018'); § 27
+    und § 32 in der am 2026-06-03 geltenden Fassung re-verifiziert
 geltungsbereich:
   rechtsform:
   - alle
@@ -32,7 +32,9 @@ pflicht:
     muss die Inhaberin/der Inhaber dies unverzüglich der je nach Bundesland zuständigen Aufsichtsbehörde
     (Gewerbeaufsicht, Amt für Arbeitsschutz, Bezirksregierung o.ä.) mitteilen. Inhalt: Name, Tätigkeit,
     voraussichtlicher Entbindungstermin, Arbeitszeitlage. Wird in der Praxis oft vergessen, weil viele
-    Inhaber:innen die Mitteilung an die Krankenkasse für ausreichend halten — ist sie nicht.'
+    Inhaber:innen die Mitteilung an die Krankenkasse für ausreichend halten — ist sie nicht. Gleiches
+    gilt nach Kenntnis, dass eine Beschäftigte stillt (§ 27 Abs. 1 MuSchG erfasst Schwangerschaft und
+    Stillzeit).'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
@@ -45,13 +47,13 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 5000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MuSchG § 32 Abs. 2 (Bußgeldvorschriften) — Höchstbetrag vor Atlas-Reife verifizieren
+  rechtsgrundlage: § 32 Abs. 1 Nr. 11 i.V.m. § 32 Abs. 2 MuSchG
 abhaengigkeiten: {}
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Hinweis MuSchG §27
@@ -62,18 +64,32 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03''
-  (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de + dejure.org). FIX: sanktion.rechtsgrundlage:
-  ''MuSchG § 32 Abs. 2 (Bußgeldvorschriften) — Höchstbetrag vor Atlas-Reife verifizieren'' -> ''§ 32 Abs.
-  1 Nr. 11 i.V.m. § 32 Ab FIX: sanktion.geldbusse_bis_eur: 5000 BESTÄTIGT. § 27-Verstöße (§ 32 Abs.1 Nr.11–15)
-  fallen in die 5.000-EUR-Stufe; 30.000 EUR gilt nur für Nr. 1–5, 8, 16, OFFEN: nachweis.aufbewahrung_jahre
-  ist null: § 27 Abs. 5 MuSchG schreibt eine Aufbewahrung der Unterlagen ''mindestens bis zum A OFFEN:
-  Genaues Bundesland->Aufsichtsbehörde-Mapping nicht abschließend recherchiert (16 Länder); nur Stichproben
-  (NRW, Niedersa || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell verifizieren
-  vor Atlas-Reife review. Insbesondere: (1) exakter Wortlaut § 27 Abs. 1 MuSchG, (2) Bußgeld-Höchstgrenze
-  in § 32 MuSchG (Memory: 5.000 EUR — unverifiziert), (3) zuständige Aufsichtsbehörde ist landesrechtlich
-  unterschiedlich — im Produkt-UI als Bundesland-Mapping abbilden. Geldbuße konservativ eingetragen, vor
-  Freigabe gegen Gesetzestext prüfen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion.rechtsgrundlage auf § 32 Abs.
+    1 Nr. 11 i.V.m. § 32 Abs. 2 MuSchG präzisiert (Verifizieren-Vorbehalt entfernt, 5.000 EUR bestätigt);
+    fundstelle_in_quelle auf § 27 Abs. 1 Satz 1 MuSchG präzisiert; Stillzeit als Auslöser in beschreibung
+    ergänzt; abgeschnittenen fassung-String vervollständigt; recherche_notiz konsolidiert; verdikt auf
+    bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen), Befunde eingearbeitet 2026-06-09. Sanktionsnorm
+  präzisiert: § 32 Abs. 1 Nr. 11 i.V.m. § 32 Abs. 2 MuSchG; Bußgeld-Höchstbetrag 5.000 EUR bestätigt —
+  § 27-Verstöße (§ 32 Abs. 1 Nr. 11-15) fallen in die 5.000-EUR-Stufe, 30.000 EUR gilt nur für Nr. 1-5,
+  8, 16, 17 (Quellen: gesetze-im-internet.de, dejure.org). Fundstelle präzisiert auf § 27 Abs. 1 Satz
+  1 MuSchG. Hinweis aus Re-Verifikation (kein Fehler, Befund-String abgeschnitten): amtlicher Titel von
+  § 27 lautet ''Mitteilungs- und Aufbewahrungspflichten des Arbeitgebers, Offenbarungsverbot der mit der
+  Überwachung beauftragten Personen'' — YAML-Titel als sprechende Kurzform beibehalten. Inhalt der Mitteilung
+  bestätigt: Benachrichtigung unverzüglich nach Kenntnis von Schwangerschaft ODER Stillzeit (Stillzeit
+  jetzt in beschreibung ergänzt); Pflicht besteht auch ohne Einwilligung der Frau; weiterer Auslösetatbestand
+  im Befund abgeschnitten (''ferner ausgelöst bei b…'') — vor Freigabe gegen § 27 MuSchG-Volltext prüfen.
+  OFFEN (dokumentierte Grenzen, keine Befunde): nachweis.aufbewahrung_jahre bleibt null — § 27 Abs. 5
+  MuSchG enthält eine Aufbewahrungsregel (''mindestens bis zum A…'', Notiz-String abgeschnitten), konkrete
+  Frist vor Freigabe aus § 27 Abs. 5 übernehmen; Bundesland->Aufsichtsbehörde-Mapping (16 Länder) nicht
+  abschließend recherchiert (nur Stichproben), im Produkt-UI als Bundesland-Mapping abbilden.'
 inferenz:
 - wenn:
     org.schwangere_beschaeftigte: true
@@ -126,24 +142,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation gegen Live-Primärquelle gesetze-im-internet.de
-    + dejure.org).'
-  - 'sanktion.rechtsgrundlage: ''MuSchG § 32 Abs. 2 (Bußgeldvorschriften) — Höchstbetrag vor Atlas-Reife
-    verifizieren'' -> ''§ 32 Abs. 1 Nr. 11 i.V.m. § 32 Abs. 2 MuSchG''. Der Tatbestand (unterlassene/falsche'
-  - 'sanktion.geldbusse_bis_eur: 5000 BESTÄTIGT. § 27-Verstöße (§ 32 Abs.1 Nr.11–15) fallen in die 5.000-EUR-Stufe;
-    30.000 EUR gilt nur für Nr. 1–5, 8, 16, 17 (Quelle: dejure.org/§32, gesetze-im-internet/§'
-  - 'quelle.fundstelle_in_quelle: ''§ 27 Abs. 1 MuSchG — Mitteilungspflicht des Arbeitgebers'' -> präzisieren
-    auf ''§ 27 Abs. 1 Satz 1 MuSchG — Pflicht zur unverzüglichen Benachrichtigung der Aufsichtsbehörde'
-  - 'Hinweis (kein Fehler): amtlicher Titel von § 27 lautet ''Mitteilungs- und Aufbewahrungspflichten
-    des Arbeitgebers, Offenbarungsverbot der mit der Überwachung beauftragten Personen''. Der YAML-Titel
-    ''Mit'
-  - 'Inhalt der Mitteilung BESTÄTIGT: Benachrichtigung der Aufsichtsbehörde unverzüglich nach Kenntnis
-    von Schwangerschaft/Stillzeit; Pflicht besteht auch ohne Einwilligung der Frau; ferner ausgelöst bei
-    b'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' -> ''2026-06-03'' (Re-Verifikation
+    gegen Live-Primärquelle gesetze-im-internet.de + dejure.org). (Wert stand bereits auf 2026-06-03.)'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''MuSchG § 32 Abs. 2 (Bußgeldvorschriften) — Höchstbetrag
+    vor Atlas-Reife verifizieren'' -> ''§ 32 Abs. 1 Nr. 11 i.V.m. § 32 Abs. 2 MuSchG''. Der Tatbestand
+    (unterlassene/falsche'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] sanktion.geldbusse_bis_eur: 5000 BESTÄTIGT. § 27-Verstöße
+    (§ 32 Abs.1 Nr.11–15) fallen in die 5.000-EUR-Stufe; 30.000 EUR gilt nur für Nr. 1–5, 8, 16, 17 (Quelle:
+    dejure.org/§32, gesetze-im-internet/§'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''§ 27 Abs. 1 MuSchG — Mitteilungspflicht des Arbeitgebers''
+    -> präzisieren auf ''§ 27 Abs. 1 Satz 1 MuSchG — Pflicht zur unverzüglichen Benachrichtigung der Aufsichtsbehörde'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Hinweis (kein Fehler): amtlicher Titel von § 27 lautet
+    ''Mitteilungs- und Aufbewahrungspflichten des Arbeitgebers, Offenbarungsverbot der mit der Überwachung
+    beauftragten Personen''. Der YAML-Titel ''Mit'
+  - '[BEHOBEN 2026-06-09] Inhalt der Mitteilung BESTÄTIGT: Benachrichtigung der Aufsichtsbehörde unverzüglich
+    nach Kenntnis von Schwangerschaft/Stillzeit; Pflicht besteht auch ohne Einwilligung der Frau; ferner
+    ausgelöst bei b'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

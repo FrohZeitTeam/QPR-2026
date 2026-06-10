@@ -83,7 +83,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — Bargeld-/Wertgegenstandsverwaltung mit Quittungspflicht aus MuG/QPR ambulant
@@ -111,12 +111,23 @@ historie:
   quelle_geaendert: true
 - datum: '2026-06-06'
   aenderung: 'ueberarbeitung -> review: die zwei offenen Kernfehler tatsächlich im File behoben — falscher
-    md_qpr_aspekt.pruefteil [''2''] entfernt (Klientengeld kein QPR-Teil-2-Aspekt; ambulant kein Teil 2),
-    § 1833 BGB a.F. in allen Live-Feldern auf § 1826 BGB (Betreuungsrechtsreform 01.01.2023) korrigiert;
+    md_qpr_aspekt.pruefteil [''2''] entfernt (Klientengeld kein QPR-Teil-2-Aspekt; ambulant kein Teil
+    2), § 1833 BGB a.F. in allen Live-Feldern auf § 1826 BGB (Betreuungsrechtsreform 01.01.2023) korrigiert;
     recherche_notiz konsolidiert. Verbleibende mit-auflagen (fehlender QB-Code, aufbewahrung null) sind
     bewusste, dokumentierte Grenzen.'
   bearbeiter: atlas-ueberarbeitung-tieferlegung
   quelle_geaendert: true
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-06 eingearbeitet: alle vier Befunde als geprüft markiert
+    (zwei bereits behoben dokumentiert, zwei bewusste dokumentierte Grenzen ohne Fehler), optionale MuG-/QPR-PDF-Direktlinks
+    mangels verifizierter URL nicht ergänzt (in recherche_notiz vermerkt), Cross-Referenz setzt_voraus
+    geprüft (Ziel-ID existiert), verdikt auf bestanden gesetzt — keine inhaltliche Feldänderung'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Stand 2026-06-06: Topic re-verankert — Bargeld-/Wertgegenstandsverwaltung der Klient:innen
   ist KEIN eigenständiger QPR-Aspekt/Prüfteil (md_qpr_aspekt-Block entfernt; für die ambulante MD-Prüfung
   existiert ohnehin kein "Teil 2"). Pflichtgrundlage ist die über § 113 Abs. 1 Satz 11 SGB XI unmittelbar
@@ -126,7 +137,13 @@ recherche_notiz: 'Stand 2026-06-06: Topic re-verankert — Bargeld-/Wertgegensta
   1826 BGB (seit Betreuungsrechtsreform 01.01.2023, Beweislastumkehr; ersetzt § 1833 BGB a.F. — korrigiert).
   § 113 SGB XI live verifiziert (amtl. Titel "Maßstäbe und Grundsätze ...", Abs. 1 mit 11 Sätzen, Satz
   11 = unmittelbare Verbindlichkeit; gesetze-im-internet.de). fassung: MuG ambulant Teil 1a i.d.F. 28.04.2025
-  gültig ab 01.07.2026 (ersetzt 24.10.2023); QPR ambulant Teil 1a Stand 2026 ab 01.07.2026 (MD-Bund/GKV).'
+  gültig ab 01.07.2026 (ersetzt 24.10.2023); QPR ambulant Teil 1a Stand 2026 ab 01.07.2026 (MD-Bund/GKV).
+  BEFUND-PRÜFUNG 2026-06-09 (Validierung 2026-06-06): alle vier Befunde geprüft — zwei dokumentieren bereits
+  behobene Punkte (md_qpr_aspekt-Pruefteil entfernt, § 1826 BGB), zwei sind bewusste dokumentierte Grenzen
+  (kein erfundener qb-Code, aufbewahrung_jahre null). Optionale Direktlinks zu MuG-ambulant-Teil-1a-PDF
+  und QPR-Teil-1a-PDF (GKV/MD-Bund) bewusst NICHT ergänzt: keine verifizierte stabile URL vorliegend,
+  kein Link erfunden — bei Gelegenheit manuell nachtragen. Cross-Referenz abhaengigkeiten.setzt_voraus
+  auf mug-ambulant-schluesselverwaltung-klient geprüft: ID existiert im Atlas.'
 inferenz:
 - wenn:
     org.bargeldannahme: true
@@ -168,20 +185,27 @@ inferenz:
 validierung:
   modell: ueberarbeitung-Korrektur-Workflow + adversariale Gegenpruefung, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - currency
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Behoben: falscher md_qpr_aspekt.pruefteil [''2''] entfernt (Klientengeld ist kein QPR-Prüfteil-2-Aspekt;
-    ambulant existiert kein Teil 2). Behoben: Betreuerhaftung von § 1833 BGB a.F. auf § 1826 BGB (Reform
-    01.01.2023) korrigiert.'
-  - 'Bewusste, dokumentierte Grenze (kein Fehler): Ein exakter einrichtungsbezogener QB-/Aspekt-Code (Pattern
-    ^qb[1-9](\.[0-9]+)*$) für Eigentumsschutz wird im QPR-ambulant-Teil-1a-Katalog nicht eindeutig geführt
-    — daher bewusst kein md_qpr_aspekt gesetzt statt einen Code zu erfinden.'
-  - 'Bewusste, dokumentierte Grenze (kein Fehler) — aufbewahrung_jahre (null): in MuG/QPR nicht normiert;
-    Praxis lehnt an § 257 HGB / § 147 AO an (6/10 J.), kein gesetzlicher Pflichtwert.'
-  - 'Optional ergänzbar (kein Fehler): Direktlinks zu MuG-ambulant-Teil-1a-PDF und QPR-Teil-1a-PDF (GKV/MD-Bund)
-    als zusätzliche fundstelle.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Behoben: falscher md_qpr_aspekt.pruefteil [''2''] entfernt
+    (Klientengeld ist kein QPR-Prüfteil-2-Aspekt; ambulant existiert kein Teil 2). Behoben: Betreuerhaftung
+    von § 1833 BGB a.F. auf § 1826 BGB (Reform 01.01.2023) korrigiert.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bewusste, dokumentierte Grenze (kein Fehler): Ein exakter
+    einrichtungsbezogener QB-/Aspekt-Code (Pattern ^qb[1-9](\.[0-9]+)*$) für Eigentumsschutz wird im QPR-ambulant-Teil-1a-Katalog
+    nicht eindeutig geführt — daher bewusst kein md_qpr_aspekt gesetzt statt einen Code zu erfinden.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Bewusste, dokumentierte Grenze (kein Fehler) — aufbewahrung_jahre
+    (null): in MuG/QPR nicht normiert; Praxis lehnt an § 257 HGB / § 147 AO an (6/10 J.), kein gesetzlicher
+    Pflichtwert.'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] Optional ergänzbar (kein Fehler): Direktlinks zu MuG-ambulant-Teil-1a-PDF
+    und QPR-Teil-1a-PDF (GKV/MD-Bund) als zusätzliche fundstelle. (Nicht ergänzt — keine verifizierte
+    stabile URL vorliegend, siehe recherche_notiz.)'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

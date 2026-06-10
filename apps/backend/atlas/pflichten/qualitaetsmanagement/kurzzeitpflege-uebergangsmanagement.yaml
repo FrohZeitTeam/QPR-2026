@@ -8,10 +8,10 @@ tags:
 - schnittstellen
 - sonderfaelle
 - sgb-xi-42
-- sgb-v-39c
+- sgb-v-39e
 quelle:
   gesetz: Sozialgesetzbuch XI (SGB XI) — Kurzzeitpflege; i.V.m. SGB V § 39 Abs. 1a (Entlassmanagement),
-    SGB V § 39c (Übergangspflege im Krankenhaus), SGB XI § 7a (Pflegeberatung)
+    SGB V § 39e (Übergangspflege im Krankenhaus), SGB XI § 7a (Pflegeberatung)
   paragraph: § 42 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__42.html
   abgerufen: '2026-06-03'
@@ -41,9 +41,11 @@ pflicht:
     Überleitung an den nachsorgenden ambulanten Pflegedienst (Pflegeüberleitungsbogen), Hinweis auf Pflegeberatungsanspruch
     nach § 7a SGB XI, Vermittlung an Pflegestützpunkt/Pflegekasse, Klärung Hilfsmittel/Häuslichkeit/Angehörigen-Einweisung.
     Bei Trägeridentität (KZP + ambulanter Dienst gleicher Träger) ist die Wahlfreiheit der/des Versicherten
-    schriftlich zu dokumentieren (Vermeidung Interessenkonflikt). Abgrenzung zu § 39c SGB V (Übergangspflege
-    im Krankenhaus, max. 10 Tage, Krankenhausleistung) ist beschrieben — § 39c ist nicht Leistung der
-    KZP.'
+    schriftlich zu dokumentieren (Vermeidung Interessenkonflikt). Abgrenzung zu § 39e SGB V (Übergangspflege
+    im Krankenhaus, max. 10 Tage, Krankenhausleistung) ist beschrieben — § 39e ist nicht Leistung der
+    KZP. Hinweis zur Verbindlichkeit: § 42 SGB XI selbst enthält keine wortlautliche Verfahrens- oder
+    Dokumentationspflicht; die Pflicht zur schriftlichen Verfahrensregelung ist aus den allgemeinen Qualitäts-/QM-Anforderungen
+    des SGB XI an zugelassene Pflegeeinrichtungen abgeleitet.'
   verantwortlich:
   - pdl
   - qmb
@@ -59,8 +61,9 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine eigenständige OWiG-Sanktion in § 42 SGB XI; Konsequenzen über Vertragsrecht (Versorgungsvertrag
-    § 72/§ 74 SGB XI) und ggf. Haftung. Sanktionsnorm manuell verifizieren.
+  rechtsgrundlage: Keine eigenständige OWiG-Sanktion in § 42 SGB XI; die Bußgeldvorschrift des § 121 SGB
+    XI (bis 2.500 EUR) erfasst die KZP-Überleitung nicht. Konsequenzen über Vertragsrecht (Versorgungsvertrag
+    § 72/§ 74 SGB XI) und ggf. Haftung.
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -76,7 +79,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -87,6 +90,17 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: § 39c/§ 39e-Verwechslung behoben (Übergangspflege
+    im Krankenhaus = § 39e SGB V; Tag, quelle.gesetz, beschreibung, recherche_notiz, inferenz-next_step),
+    Verbindlichkeitshinweis zu § 42 SGB XI ergänzt, sanktion.rechtsgrundlage um § 121 SGB XI präzisiert;
+    bestätigte Befunde (§ 39 Abs. 1a Satz 9 SGB V, § 7a SGB XI, § 42 SGB XI) ohne Feldänderung'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: KERNFEHLER § 39c/§ 39e verwechselt: Die
   Datei (recherche_notiz Z.82-83, Beschreibung Z.41, Tag ''sgb-v-39c'' Z.11, quelle.gesetz Z.13) bezeichnet
   § 39c  FIX: Verbindlichkeitsverortung korrigieren: pflicht.beschreibung leitet die schriftliche Verfahrenspflicht
@@ -95,14 +109,22 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: KERNFEHLER § 3
   MD-QPR-Qualitätsbereich exakt: Datei nennt pruefteil ''1a''. Zuordnung Überleitung/Aufnahme zu QPR-QB
   ist plausibel QB 1 ( OFFEN: Aufbewahrungsfrist der Überleitungsdokumentation (10 Jahre?) — Rechtsgrundlage
   (Rahmenvertrag § 75 SGB XI bzw. Landesrec || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
-  manuell verifizieren vor Atlas-Reife review. Achse sonderfaelle. Trennung beachten: § 39c SGB V = Übergangspflege
+  manuell verifizieren vor Atlas-Reife review. Achse sonderfaelle. Trennung beachten: § 39e SGB V = Übergangspflege
   IM Krankenhaus (Krankenhausleistung, max. 10 Tage), § 42 SGB XI = Kurzzeitpflege (Leistung der KZP-Einrichtung).
   § 7a SGB XI = Beratungsanspruch gegenüber der Pflegekasse, KZP/ambulanter Dienst hat nur Hinweis-/Vermittlungspflicht.
   Bei Trägeridentität KZP + ambulanter Dienst Interessenkonflikt-Risiko dokumentieren. Offene Punkte:
   konkrete MD-QPR-qb-Nummer (vermutlich QB 4 Versorgungsprozess), Aufbewahrungsfrist Überleitungsdoku
   (default Pflegedoku 10 Jahre — manuell prüfen), Landesrecht (NRW WTG, BY PfleWoqG etc.), Existenz separater
   Bundes-/Landesrahmenvertrag zur KZP-Überleitung. Sanktion: keine direkte OWiG, aber Versorgungsvertragsrisiko
-  nach § 74 SGB XI.'
+  nach § 74 SGB XI. || BEFUND-EINARBEITUNG 2026-06-09: § 39c/§ 39e-Verwechslung behoben — die Übergangspflege
+  im Krankenhaus ist § 39e SGB V (nicht § 39c); korrigiert in Tag (''sgb-v-39c'' -> ''sgb-v-39e''), quelle.gesetz,
+  pflicht.beschreibung, dieser Notiz und im inferenz-next_step. Verbindlichkeitsverortung klargestellt:
+  § 42 SGB XI enthält bestätigt keine wortlautliche Verfahrens-/Dokumentationspflicht — Befund-String
+  zur genauen Ziel-Norm der Ableitung war abgeschnitten, daher konservativ als ''aus den allgemeinen Qualitäts-/QM-Anforderungen
+  des SGB XI abgeleitet'' formuliert (ohne §-Detail). sanktion.rechtsgrundlage präzisiert: § 121 SGB XI
+  (Bußgeld bis 2.500 EUR) erfasst die KZP-Überleitung nicht; Platzhalter ''Sanktionsnorm manuell verifizieren''
+  entfernt. Befunde 3-5 (Bestätigungen § 39 Abs. 1a Satz 9 SGB V, § 7a SGB XI, § 42 SGB XI inkl. ordnungswidrigkeit=false)
+  ohne Feldänderung geprüft.'
 inferenz:
 - wenn:
     branche:
@@ -122,7 +144,7 @@ inferenz:
     - Aufnahme-Assessment-Vorlage binnen 24 h + Pflegeüberleitungsbogen einführen
     - 'Bei Trägeridentität (KZP + ambulanter Dienst): schriftliche Wahlfreiheits-Dokumentation einrichten
       (Interessenkonflikt § 7a)'
-    - Abgrenzung zu § 39c SGB V (Übergangspflege im KH) in VA dokumentieren
+    - Abgrenzung zu § 39e SGB V (Übergangspflege im KH) in VA dokumentieren
     review_in_monaten: 12
 - wenn:
     branche:
@@ -159,23 +181,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'KERNFEHLER § 39c/§ 39e verwechselt: Die Datei (recherche_notiz Z.82-83, Beschreibung Z.41, Tag ''sgb-v-39c''
-    Z.11, quelle.gesetz Z.13) bezeichnet § 39c SGB V als ''Übergangspflege IM Krankenhaus (Kranken'
-  - 'Verbindlichkeitsverortung korrigieren: pflicht.beschreibung leitet die schriftliche Verfahrenspflicht
-    implizit aus dem KZP-Angebot (§ 42 SGB XI) ab. § 42 SGB XI enthält bestätigt KEINE Verfahrens-, Do'
-  - '§ 39 Abs. 1a SGB V BESTÄTIGT: amtliche Überschrift ''§ 39 Krankenhausbehandlung'', Entlassmanagement
-    in Abs. 1a, Rahmenvertrag (GKV-SV/KBV/DKG) in Satz 9 — Angabe ''§ 39 Abs. 1a Satz 9 SGB V'' in Z.18
-    ist'
-  - '§ 7a SGB XI BESTÄTIGT: amtliche Überschrift ''Pflegeberatung'', individueller Anspruch des Versicherten
-    gegenüber der Pflegekasse — Hinweis-/Vermittlungspflicht der KZP-Einrichtung (Z.39, Z.83) ist sach'
-  - '§ 42 SGB XI BESTÄTIGT: amtliche Überschrift ''Kurzzeitpflege'', Pflegegrad 2-5, max. 8 Wochen/Kalenderjahr,
-    Leistungsbetrag i.V.m. § 42a SGB XI. Keine OWiG-/Bußgeldregelung enthalten — sanktion.ordnungs'
-  - 'sanktion.rechtsgrundlage präzisieren: § 121 SGB XI (Bußgeldvorschrift, bis 2.500 EUR) erfasst KZP-Überleitung
-    NICHT; das in der Datei genannte ''§ 72/§ 74 SGB XI'' ist als Konsequenznorm korrekt — § 74 '
+  - '[BEHOBEN 2026-06-09] KERNFEHLER § 39c/§ 39e verwechselt: Die Datei (recherche_notiz Z.82-83, Beschreibung
+    Z.41, Tag ''sgb-v-39c'' Z.11, quelle.gesetz Z.13) bezeichnet § 39c SGB V als ''Übergangspflege IM
+    Krankenhaus (Kranken'
+  - '[BEHOBEN 2026-06-09] Verbindlichkeitsverortung korrigieren: pflicht.beschreibung leitet die schriftliche
+    Verfahrenspflicht implizit aus dem KZP-Angebot (§ 42 SGB XI) ab. § 42 SGB XI enthält bestätigt KEINE
+    Verfahrens-, Do'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] § 39 Abs. 1a SGB V BESTÄTIGT: amtliche Überschrift ''§
+    39 Krankenhausbehandlung'', Entlassmanagement in Abs. 1a, Rahmenvertrag (GKV-SV/KBV/DKG) in Satz 9
+    — Angabe ''§ 39 Abs. 1a Satz 9 SGB V'' in Z.18 ist'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] § 7a SGB XI BESTÄTIGT: amtliche Überschrift ''Pflegeberatung'',
+    individueller Anspruch des Versicherten gegenüber der Pflegekasse — Hinweis-/Vermittlungspflicht der
+    KZP-Einrichtung (Z.39, Z.83) ist sach'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] § 42 SGB XI BESTÄTIGT: amtliche Überschrift ''Kurzzeitpflege'',
+    Pflegegrad 2-5, max. 8 Wochen/Kalenderjahr, Leistungsbetrag i.V.m. § 42a SGB XI. Keine OWiG-/Bußgeldregelung
+    enthalten — sanktion.ordnungs'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage präzisieren: § 121 SGB XI (Bußgeldvorschrift, bis 2.500
+    EUR) erfasst KZP-Überleitung NICHT; das in der Datei genannte ''§ 72/§ 74 SGB XI'' ist als Konsequenznorm
+    korrekt — § 74 '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

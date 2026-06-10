@@ -77,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools)
@@ -95,6 +95,10 @@ historie:
     Erkenntnisse; q'
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: § 113a SGB XI (zum 01.07.2023 durch
   PUEG aufgehoben/weggefallen) ersetzt durch § 11 Abs. 1 i.V.m. § 113 Abs. 1 Satz 11 SGB XI — live verifiziert:
   § 113a zeigt nur ''(weggefallen)'', § 11 Abs. 1 verlangt Pflege nach allgemein anerkanntem Stand medizinisch-pflegerischer
@@ -200,3 +204,8 @@ validierung:
     SGB XI (Entwicklung/Aktualisierung; § 113b Abs. 4 Veroeffentlichung -> unmittelbare Verbindlichkeit).'
   - inferenz.begruendung-Texte im YAML verweisen weiterhin auf '§ 113a SGB XI' (Zeilen 110, 137, 157 sowie
     chronisch-Datei); Korrektur-Record kann diese laut Schema nicht zurueckgeben und markiert sie kor
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

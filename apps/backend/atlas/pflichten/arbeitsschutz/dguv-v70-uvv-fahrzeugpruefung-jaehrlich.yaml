@@ -13,8 +13,8 @@ quelle:
   paragraph: § 57
   link: https://publikationen.dguv.de/regelwerk/vorschriften/1156/fahrzeuge
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Abschnitt VI Prüfungen, § 57 — Prüfung der Fahrzeuge durch Sachkundige (zu verifizieren
-    gegen aktuelle Fassung)
+  fundstelle_in_quelle: Abschnitt V „Prüfung“, § 57 — Prüfung der Fahrzeuge durch Sachkundige; Abschnitt
+    VI „Ordnungswidrigkeiten“ (§ 58)
   fassung: DGUV Vorschrift 70, PDF-Stand modifiziert 2022-01-13 (Erstfassung 2009); aktuelle Paragraphennummerierung
     § 57
 geltungsbereich:
@@ -34,9 +34,11 @@ pflicht:
     — auch Leasing- und Mietfahrzeuge) sind mindestens einmal jährlich durch einen Sachkundigen (in der
     Regel Kfz-Meister, TÜV/DEKRA-Sachverständiger oder qualifizierte Werkstatt) auf ihren betriebssicheren
     Zustand zu prüfen. Die Prüfung ist NICHT identisch mit HU/AU und auch nicht durch diese ersetzt —
-    sie kann zwar im selben Werkstatttermin durchgeführt werden, muss aber eine eigene Prüfbescheinigung
-    ergeben. Diese ist im Fahrzeug bzw. in der Flottenakte aufzubewahren. Achtung Leasing: Der Leasinggeber
-    übernimmt die UVV-Prüfung NICHT automatisch — Halter im UVV-Sinn ist der einsetzende Betrieb.'
+    sie kann zwar im selben Werkstatttermin durchgeführt werden, ihr Ergebnis ist aber eigenständig schriftlich
+    niederzulegen (§ 57 Abs. 2: z.B. Prüfbuch, Prüfkartei oder Prüfbericht — eine besondere Form ''Prüfbescheinigung''
+    ist nicht wortlautlich vorgeschrieben) und mindestens bis zur nächsten Prüfung aufzubewahren — in
+    der Praxis im Fahrzeug bzw. in der Flottenakte. Achtung Leasing: Der Leasinggeber übernimmt die UVV-Prüfung
+    NICHT automatisch — Halter im UVV-Sinn ist der einsetzende Betrieb.'
   verantwortlich:
   - inhaber
   - pdl
@@ -46,13 +48,14 @@ pflicht:
   nachweis:
     typ: pruefbescheinigung-sachkundiger
     format: pdf
-    aufbewahrung_jahre: null
+    aufbewahrung_jahre: 1
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 (Bußgeldtatbestand bei Verstoß gegen UVV) — konkrete Bußgeldhöhe manuell
-    zu verifizieren
+  rechtsgrundlage: § 58 DGUV Vorschrift 70 (Ordnungswidrigkeiten — listet Verstöße gegen § 57 ausdrücklich
+    als bußgeldbewehrten Tatbestand) i.V.m. § 209 Abs. 1 Nr. 1 SGB VII; Geldbuße bis 10.000 EUR (§ 209
+    Abs. 3 SGB VII)
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -61,7 +64,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Eintrag DGUV V70 §57
@@ -72,6 +75,17 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Fundstelle Abschnitt V korrigiert, Sanktionskette
+    § 58 DGUV V70 i.V.m. § 209 SGB VII, geldbusse_bis_eur=10000, aufbewahrung_jahre=1 (§ 57 Abs. 2: mindestens
+    bis zur nächsten Prüfung), Prüfnachweis-Form präzisiert (schriftliche Niederlegung statt wortlautlicher
+    ''Prüfbescheinigung'')'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle: KORREKTUR
   — § 57 steht in ''Abschnitt V Prüfung'' (Überschrift schlicht ''Prüfung''), NICHT in ''Abschnitt VI
   Prüfungen''. Absc FIX: quelle.paragraph: § 57 BESTÄTIGT korrekt (aktuelle Fassung). Der recherche_notiz-Zweifel
@@ -81,10 +95,19 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstel
   UVV-pflichtig angenommen): nicht direkt aus § OFFEN: DGUV Grundsatz 314-003 (Konkretisierung Sachkunde-Anforderung)
   wurde nicht separat live verifiziert — als ergänzende Que || Recherche ohne Live-Web-Tools — Quellen,
   §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Insbesondere: (1) §-Nummer in aktueller
-  DGUV-V70-Fassung (§ 57 vs. § 36 ältere Fassung), (2) Bußgeldhöhe nach SGB VII § 209, (3) Aufbewahrungsfrist
-  Prüfbescheinigung (Empfehlung 2 Jahre bis zur Folgeprüfung), (4) Auslegungsfrage Privat-PKW mit dienstlicher
+  DGUV-V70-Fassung — ERLEDIGT 2026-06-09: § 57 in aktueller Fassung bestätigt (Befund 2026-06-03), Zweifel
+  ''§ 57 vs. § 36'' erledigt, (2) Bußgeldhöhe nach SGB VII § 209 — ERLEDIGT 2026-06-09: bis 10.000 EUR
+  (§ 209 Abs. 3 SGB VII), (3) Aufbewahrung des schriftlichen Prüfnachweises — KORRIGIERT 2026-06-09: gesetzlich
+  nach § 57 Abs. 2 DGUV V70 ''mindestens bis zur nächsten Prüfung'' (~12 Monate, als aufbewahrung_jahre:
+  1 abgebildet; frühere Annahme ''Empfehlung 2 Jahre'' überholt), (4) Auslegungsfrage Privat-PKW mit dienstlicher
   Nutzung. Quelle DGUV Grundsatz 314-003 als Konkretisierung zur Sachkunde-Anforderung ergänzend prüfen.
-  Praxistipp aus Inventar: Prüfbescheinigung separat vom HU-Bericht ablegen, da unterschiedliche Rechtsgrundlagen.'
+  Praxistipp aus Inventar: Prüfbescheinigung separat vom HU-Bericht ablegen, da unterschiedliche Rechtsgrundlagen.
+  || EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03 eingearbeitet (Fundstelle: § 57 in Abschnitt V ''Prüfung'',
+  Abschnitt VI = Ordnungswidrigkeiten mit § 58; Sanktionskette § 58 DGUV V70 i.V.m. § 209 Abs. 1 Nr. 1
+  SGB VII, Geldbuße bis 10.000 EUR; Aufbewahrung 1 Jahr nach § 57 Abs. 2; ''Prüfbescheinigung'' als Praxisform
+  gekennzeichnet — § 57 Abs. 2 verlangt nur schriftliche Niederlegung). Einzelne Befund-Strings am Ende
+  abgeschnitten; umgesetzt wurde der klar erkennbare Kern. Offen bleiben (kein Befund-Auftrag): Auslegungsfrage
+  dienstlich genutzte Privat-PKW; DGUV Grundsatz 314-003 nicht separat live verifiziert.'
 inferenz:
 - wenn:
     org.dienst_kfz: true
@@ -122,25 +145,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.fundstelle_in_quelle: KORREKTUR — § 57 steht in ''Abschnitt V Prüfung'' (Überschrift schlicht
-    ''Prüfung''), NICHT in ''Abschnitt VI Prüfungen''. Abschnitt VI ist ''Ordnungswidrigkeiten'' (§ 58).
-    Den Kl'
-  - 'quelle.paragraph: § 57 BESTÄTIGT korrekt (aktuelle Fassung). Der recherche_notiz-Zweifel ''§ 57 vs.
-    § 36 ältere Fassung'' ist erledigt — aktuell § 57.'
-  - 'sanktion.rechtsgrundlage: PRÄZISIEREN — die eigentliche OWi-/verweisende UVV-Norm ist § 58 DGUV V70
-    ''Ordnungswidrigkeiten'', die ''des § 57'' ausdrücklich als bußgeldbewehrten Tatbestand listet und
-    auf §'
-  - 'sanktion.geldbusse_bis_eur: KORREKTUR von null auf 10000 — Verstoß gegen UVV (§ 209 Abs. 1 Nr. 1
-    SGB VII) fällt unter die Tatbestände der Nummern 1-3 und ist nach § 209 Abs. 3 SGB VII mit Geldbuße
-    bis'
-  - 'pflicht.nachweis.aufbewahrung_jahre / recherche_notiz: § 57 Abs. 2 definiert die Aufbewahrung gesetzlich
-    als ''mindestens bis zur nächsten Prüfung'' (d.h. ~12 Monate bis Folgeprüfung). Der recherche_not'
-  - 'pflicht.beschreibung / titel: § 57 Abs. 2 verlangt nur ''schriftlich niederzulegen'' (z.B. Prüfbuch/Prüfkartei/Prüfbericht)
-    — die in Beschreibung/Titel genannte ''Prüfbescheinigung des Sachkundigen'' ist '
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: KORREKTUR — § 57 steht in ''Abschnitt V Prüfung''
+    (Überschrift schlicht ''Prüfung''), NICHT in ''Abschnitt VI Prüfungen''. Abschnitt VI ist ''Ordnungswidrigkeiten''
+    (§ 58). Den Kl'
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: § 57 BESTÄTIGT korrekt (aktuelle Fassung). Der recherche_notiz-Zweifel
+    ''§ 57 vs. § 36 ältere Fassung'' ist erledigt — aktuell § 57.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: PRÄZISIEREN — die eigentliche OWi-/verweisende UVV-Norm
+    ist § 58 DGUV V70 ''Ordnungswidrigkeiten'', die ''des § 57'' ausdrücklich als bußgeldbewehrten Tatbestand
+    listet und auf §'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: KORREKTUR von null auf 10000 — Verstoß gegen UVV
+    (§ 209 Abs. 1 Nr. 1 SGB VII) fällt unter die Tatbestände der Nummern 1-3 und ist nach § 209 Abs. 3
+    SGB VII mit Geldbuße bis'
+  - '[BEHOBEN 2026-06-09] pflicht.nachweis.aufbewahrung_jahre / recherche_notiz: § 57 Abs. 2 definiert
+    die Aufbewahrung gesetzlich als ''mindestens bis zur nächsten Prüfung'' (d.h. ~12 Monate bis Folgeprüfung).
+    Der recherche_not'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung / titel: § 57 Abs. 2 verlangt nur ''schriftlich niederzulegen''
+    (z.B. Prüfbuch/Prüfkartei/Prüfbericht) — die in Beschreibung/Titel genannte ''Prüfbescheinigung des
+    Sachkundigen'' ist '
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

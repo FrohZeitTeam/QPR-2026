@@ -11,12 +11,14 @@ tags:
 quelle:
   gesetz: Datenschutz-Grundverordnung (DSGVO)
   paragraph: Art. 35
-  link: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679
+  link: https://dejure.org/gesetze/DSGVO/35.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: Art. 35 Abs. 1, 3 lit. b, 7 DSGVO; ergänzend DSK-Muss-Liste (Liste der Verarbeitungstätigkeiten,
-    für die eine DSFA durchzuführen ist) — Punkt zu umfangreicher Verarbeitung von Gesundheitsdaten
+  fundstelle_in_quelle: Art. 35 Abs. 1, 3 lit. b, 4 und 7 DSGVO; ergänzend DSK-Muss-Liste (Liste der Verarbeitungstätigkeiten,
+    für die eine DSFA durchzuführen ist; beruht auf Art. 35 Abs. 4 DSGVO) — enthält keinen generischen
+    Punkt „umfangreiche Verarbeitung von Gesundheitsdaten" für Pflegedienste; die Art.-9-Punkte sind technologie-/kontextspezifisch,
+    maßgeblich bleibt die Einzelfallprüfung nach Art. 35 Abs. 1 i.V.m. Abs. 3 lit. b
   fassung: DSGVO konsolidierte Fassung (Stand unverändert seit 2018, keine Änderung an Art. 35/83); DSK-Muss-Liste
-    „Liste der Verar
+    „Liste der Verarbeitungstätigkeiten, für die eine DSFA durchzuführen ist" v1.1 vom 17.10.2018
 geltungsbereich:
   rechtsform:
   - alle
@@ -44,7 +46,8 @@ pflicht:
     Software-Anbieter, Notfall-Plan). Der Datenschutzbeauftragte ist beratend einzubinden. Bei wesentlicher
     Aenderung (Anbieter-Wechsel, neue Module wie GPS-Tourentracking, KI-Module) ist die DSFA zu aktualisieren.
     Wird in der Praxis quasi nie gemacht — bei jeder Aufsichtsbehoerden-Pruefung oder nach einer Datenpanne
-    ist die fehlende DSFA jedoch eine eigenstaendige Ordnungswidrigkeit.'
+    ist die fehlende DSFA jedoch ein eigenstaendig bussgeldbewehrter Verstoss (Geldbusse nach Art. 83
+    Abs. 4 lit. a DSGVO).'
   verantwortlich:
   - inhaber
   - datenschutzbeauftragte
@@ -60,7 +63,8 @@ sanktion:
   geldbusse_bis_eur: 10000000
   freiheitsstrafe_bis_jahre: null
   rechtsgrundlage: DSGVO Art. 83 Abs. 4 lit. a (bis 10 Mio. EUR oder 2 % des weltweiten Jahresumsatzes,
-    je nachdem welcher Betrag hoeher ist)
+    je nachdem welcher Betrag hoeher ist); Geldbusse i.S.d. Art. 83 DSGVO (EU-Verwaltungssanktion), Verfahren
+    in DE ueber § 41 BDSG i.V.m. OWiG
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -74,7 +78,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst — DSFA-Pflicht fuer Pflegedokumentations-Systeme aus Art. 35 DSGVO i.V.m.
@@ -86,6 +90,18 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Art. 35 Abs. 4 in fundstelle ergänzt;
+    DSK-Muss-Listen-Aussage in fundstelle, recherche_notiz und inferenz korrigiert (kein generischer Pflegedienst-Punkt);
+    inferenz Zweig 3 auf klaerung-noetig herabgestuft; Sanktions-Terminologie präzisiert (§ 41 BDSG i.V.m.
+    OWiG); Deep-Link auf dejure Art. 35; fassung um DSK-Listen-Version v1.1 (17.10.2018) vervollständigt;
+    verdikt auf bestanden'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle: DSK-Listen-Rechtsgrundlage
   ergaenzen — Art. 35 Abs. 4 DSGVO (nicht nur Abs. 1/3). Die Liste selbst beruht auf Abs. 4. FIX: DSK-Muss-Liste
   (v1.1, 17.10.2018): KEIN Punkt schreibt ''umfangreiche Verarbeitung von Gesundheitsdaten'' generisch
@@ -95,13 +111,29 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstel
   OFFEN: Ob fuer einen konkreten Pflegedienst eine DSFA-Pflicht besteht, bleibt eine Einzelfallpruefung
   (Anzahl Betroffene ''umfan || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder manuell
   verifizieren vor Atlas-Reife review. Kern-Streitpunkt: Schwelle "umfangreiche Verarbeitung" (Art. 35
-  Abs. 3 lit. b DSGVO) — herrschende Auslegung der deutschen Aufsichtsbehoerden (DSK-Muss-Liste): bei
-  Pflegediensten als Kerngeschaeft erfuellt, unabhaengig von Klient:innen-Zahl. Exakte Punkt-Nummer in
-  DSK-Muss-Liste pruefen. Aufbewahrungsfrist gesetzlich nicht festgelegt — Rechenschaftspflicht Art. 5
-  Abs. 2 impliziert Aufbewahrung mindestens fuer Dauer der Verarbeitung; konservativ 10 Jahre empfohlen,
+  Abs. 3 lit. b DSGVO). KORRIGIERT 2026-06-09 (laut Validierungs-Befund vom 2026-06-03): Die fruehere
+  Aussage, die DSK-Muss-Liste schreibe die DSFA bei Pflegediensten als Kerngeschaeft zwingend vor (unabhaengig
+  von Klient:innen-Zahl), ist durch die Primaerquelle NICHT gedeckt — die DSK-Muss-Liste (v1.1, 17.10.2018,
+  beruhend auf Art. 35 Abs. 4 DSGVO) enthaelt keinen generischen Punkt "umfangreiche Verarbeitung von
+  Gesundheitsdaten" fuer Pflegedienste; ihre Art.-9-Punkte sind eng technologie-/kontextspezifisch (Befund-Strings
+  am Ende abgeschnitten, Kern eindeutig). Massgeblich bleibt die Einzelfallpruefung nach Art. 35 Abs.
+  1 i.V.m. Abs. 3 lit. b DSGVO. Aufbewahrungsfrist gesetzlich nicht festgelegt — Rechenschaftspflicht
+  Art. 5 Abs. 2 impliziert Aufbewahrung mindestens fuer Dauer der Verarbeitung; konservativ 10 Jahre empfohlen,
   aber nicht belegt → null. Branchenrealitaet: wird quasi nie gemacht — Aufsichtsbehoerden-Killer-Frage,
   hoher Wert fuer QM-Cockpit-Produkt. Konkrete Bußgeld-Beispiele aus Pflege-Sektor nicht direkt belegt;
-  Maximalrahmen aus Art. 83 Abs. 4 lit. a uebernommen.'
+  Maximalrahmen aus Art. 83 Abs. 4 lit. a uebernommen. || EINARBEITUNG 2026-06-09 (Befunde vom 2026-06-03):
+  fundstelle_in_quelle um Art. 35 Abs. 4 DSGVO (Rechtsgrundlage der DSK-Liste) ergaenzt und DSK-Muss-Listen-Aussage
+  korrigiert (siehe KORRIGIERT-Absatz oben); quelle.fassung um Versionsangabe DSK-Muss-Liste v1.1 vom
+  17.10.2018 vervollstaendigt (String war abgeschnitten); inferenz-Begruendungen Zweig 1/2 entsprechend
+  korrigiert (Pflichtgrund = Art. 35 Abs. 1 i.V.m. Abs. 3 lit. b, nicht die DSK-Liste); inferenz Zweig
+  3 (rein papierbasiert) laut Befund von ''vermutlich-erforderlich'' auf ''klaerung-noetig'' herabgestuft
+  (Art. 35 Abs. 1 knuepft an hohes Risiko an; Befund-String am Ende abgeschnitten, Kern eindeutig); Sanktions-Terminologie
+  praezisiert — DSGVO verhaengt Geldbussen (Art. 83), Verfahren in DE ueber § 41 BDSG i.V.m. OWiG; das
+  boolesche Schema-Flag sanktion.ordnungswidrigkeit bleibt als bewusste Vereinfachung true (Schema bietet
+  keine differenziertere Kategorie); quelle.link auf para-genaue Fundstelle dejure.org/gesetze/DSGVO/35.html
+  umgestellt (Sanktionsnorm: https://dejure.org/gesetze/DSGVO/83.html — Schema erlaubt nur einen Link);
+  quelle.abgerufen war bereits 2026-06-03. OFFEN-Punkte (landesspezifische Muss-Listen; Einzelfallpruefung
+  ''umfangreich'') bleiben bestehen.'
 inferenz:
 - wenn:
     branche:
@@ -124,8 +156,10 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Pflegedienst mit elektronischer Pflegesoftware verarbeitet umfangreich Gesundheitsdaten
-      (Pflegegrade, Medikation, Wundbilder) — DSK-Muss-Liste schreibt DSFA nach Art. 35 DSGVO zwingend
-      vor. In Praxis quasi nie gemacht, aber Aufsichtsbehörden-Killer-Frage.
+      (Pflegegrade, Medikation, Wundbilder) — DSFA-Pflicht folgt aus Art. 35 Abs. 1 i.V.m. Abs. 3 lit.
+      b DSGVO (umfangreiche Verarbeitung besonderer Kategorien). Die DSK-Muss-Liste enthält keinen generischen
+      Pflegedienst-Punkt; die Schwellwert-Einschätzung ist im Einzelfall zu dokumentieren. In Praxis quasi
+      nie gemacht, aber Aufsichtsbehörden-Killer-Frage.
     review_in_monaten: 24
     next_steps:
     - DSFA-Vorlage befüllen (Verarbeitungsbeschreibung, Risiken, TOMs)
@@ -146,8 +180,11 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Cloud-Verarbeitung von Pflege-/Gesundheitsdaten erhöht die TOM-Anforderungen (Art. 32
-      DSGVO) und erfüllt eindeutig die DSK-Muss-Liste — DSFA ist auch unabhängig vom konkreten Software-Namen
-      zwingend, da Cloud-Setup zusätzliche Risiken (Drittland-Transfer, Provider-Zugriff) auslöst.
+      DSGVO) und spricht klar für ein voraussichtlich hohes Risiko i.S.d. Art. 35 Abs. 1 DSGVO — DSFA
+      ist auch unabhängig vom konkreten Software-Namen regelmäßig erforderlich, da Cloud-Setup zusätzliche
+      Risiken (Drittland-Transfer, Provider-Zugriff) auslöst. Die DSK-Muss-Liste enthält keinen generischen
+      Pflegedienst-Punkt; einschlägig können nur ihre technologie-/kontextspezifischen Art.-9-Punkte sein
+      — Einzelfallprüfung dokumentieren.
     review_in_monaten: 24
     next_steps:
     - DSFA mit Fokus auf Cloud-spezifische Risiken (Datenübermittlung, Standort der Server, Drittlandsbezug)
@@ -167,11 +204,12 @@ inferenz:
     org.pflegesoftware: keine
     org.cloud_pflegesoftware: false
   dann:
-    status_vorschlag: vermutlich-erforderlich
-    begruendung: Auch bei rein papierbasierter Dokumentation verarbeitet ein Pflegedienst als Kerngeschäft
-      umfangreich Gesundheitsdaten — die herrschende Auslegung der deutschen Aufsichtsbehörden (DSK-Muss-Liste)
-      bejaht DSFA-Pflicht unabhängig vom Medium. Praxisrelevanz aber geringer, daher 'vermutlich-erforderlich'
-      bis individuelle Risikoanalyse erfolgt.
+    status_vorschlag: klaerung-noetig
+    begruendung: Bei rein papierbasierter Dokumentation ist die DSFA-Pflicht nicht pauschal zu bejahen
+      — Art. 35 Abs. 1 DSGVO knüpft an ein voraussichtlich hohes Risiko an, und die DSK-Muss-Liste enthält
+      keinen generischen Pflegedienst-Punkt (ihre Art.-9-Punkte sind technologie-/kontextspezifisch).
+      Ob eine DSFA erforderlich ist, muss per dokumentierter Schwellwertanalyse im Einzelfall geklärt
+      werden.
     review_in_monaten: 12
     next_steps:
     - Schwellwertanalyse nach Art. 35 DSGVO durchführen und dokumentieren
@@ -180,23 +218,31 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Datenschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.fundstelle_in_quelle: DSK-Listen-Rechtsgrundlage ergaenzen — Art. 35 Abs. 4 DSGVO (nicht nur
-    Abs. 1/3). Die Liste selbst beruht auf Abs. 4.'
-  - 'DSK-Muss-Liste (v1.1, 17.10.2018): KEIN Punkt schreibt ''umfangreiche Verarbeitung von Gesundheitsdaten''
-    generisch als DSFA-Pflicht fuer Pflegedienste fest. Die Art.-9-Punkte sind eng technologie-/kont'
-  - 'recherche_notiz / inferenz-Begruendungen: Aussage ''DSK-Muss-Liste schreibt DSFA bei Pflegediensten
-    als Kerngeschaeft zwingend vor, unabhaengig von Klient:innen-Zahl'' ist durch die Primaerquelle NICHT '
-  - 'inferenz Zweig 3 (papierbasiert): status_vorschlag ''vermutlich-erforderlich'' fuer rein analoge
-    Doku ist zu hoch gegriffen — Art. 35 Abs. 1 knuepft an ''hohes Risiko'' an, das bei reiner Papierdoku
-    ohne '
-  - 'sanktion.ordnungswidrigkeit: Terminologie praezisieren — DSGVO verhaengt ''Geldbussen'' (Art. 83),
-    nationale OWiG-Verfahrensregeln ueber § 41 BDSG; ''ordnungswidrigkeit: true'' ist untechnisch.'
-  - 'quelle.link: Primaerquelle Art. 35/83 sollte auf eine para-genaue Fundstelle (dejure.org/gesetze/DSGVO/35.html
-    bzw. /83.html) statt nur den EUR-Lex-CELEX-Gesamttext zeigen; abgerufen-Datum auf 2026-06'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: DSK-Listen-Rechtsgrundlage ergaenzen — Art. 35
+    Abs. 4 DSGVO (nicht nur Abs. 1/3). Die Liste selbst beruht auf Abs. 4.'
+  - '[BEHOBEN 2026-06-09] DSK-Muss-Liste (v1.1, 17.10.2018): KEIN Punkt schreibt ''umfangreiche Verarbeitung
+    von Gesundheitsdaten'' generisch als DSFA-Pflicht fuer Pflegedienste fest. Die Art.-9-Punkte sind
+    eng technologie-/kont'
+  - '[BEHOBEN 2026-06-09] recherche_notiz / inferenz-Begruendungen: Aussage ''DSK-Muss-Liste schreibt
+    DSFA bei Pflegediensten als Kerngeschaeft zwingend vor, unabhaengig von Klient:innen-Zahl'' ist durch
+    die Primaerquelle NICHT '
+  - '[BEHOBEN 2026-06-09] inferenz Zweig 3 (papierbasiert): status_vorschlag ''vermutlich-erforderlich''
+    fuer rein analoge Doku ist zu hoch gegriffen — Art. 35 Abs. 1 knuepft an ''hohes Risiko'' an, das
+    bei reiner Papierdoku ohne '
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit: Terminologie praezisieren — DSGVO verhaengt ''Geldbussen''
+    (Art. 83), nationale OWiG-Verfahrensregeln ueber § 41 BDSG; ''ordnungswidrigkeit: true'' ist untechnisch.'
+  - '[BEHOBEN 2026-06-09] quelle.link: Primaerquelle Art. 35/83 sollte auf eine para-genaue Fundstelle
+    (dejure.org/gesetze/DSGVO/35.html bzw. /83.html) statt nur den EUR-Lex-CELEX-Gesamttext zeigen; abgerufen-Datum
+    auf 2026-06'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

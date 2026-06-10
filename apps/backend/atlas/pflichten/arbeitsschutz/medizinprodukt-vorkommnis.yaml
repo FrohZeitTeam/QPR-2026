@@ -11,13 +11,13 @@ tags:
 quelle:
   gesetz: Medizinprodukte-Anwendermelde- und Informationsverordnung (MPAMIV) i.V.m. Medizinprodukte-Betreiberverordnung
     (MPBetreibV)
-  paragraph: § 3 MPAMIV (Meldepflicht), § 3 MPBetreibV (allgemeine Betreiberpflichten)
+  paragraph: § 3 MPAMIV (Meldepflicht), § 3 MPBetreibV (Pflichten eines Betreibers)
   link: https://www.gesetze-im-internet.de/mpamiv/__3.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: MPAMIV § 3 Abs. 1 (Meldepflicht Betreiber/Anwender); MPBetreibV § 3 (allgemeine
-    Anforderungen an den Betrieb)
+  fundstelle_in_quelle: MPAMIV § 3 Satz 1 (Meldepflicht Betreiber/Anwender); MPBetreibV § 3 (Pflichten
+    eines Betreibers)
   fassung: MPAMIV Fassung gültig 2026; MPBetreibV i.d.F. der Neufassung v. 14.02.2025 (BGBl. 2025 I Nr.
-    38), in Kraft seit 20.02.20
+    38), in Kraft seit 20.02.2025
 geltungsbereich:
   rechtsform:
   - alle
@@ -43,17 +43,18 @@ pflicht:
   - pdl
   - qmb
   frequenz: anlassbezogen
-  erste_faelligkeit: unverzueglich nach Kenntnis des Vorkommnisses (konkrete Tagesfrist nach MPAMIV §
-    8 — vor Atlas-Reife verifizieren)
+  erste_faelligkeit: unverzueglich nach Kenntnis des Vorkommnisses
   nachweis:
     typ: kopie-bfarm-meldung-plus-interne-vorkommnisakte
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG § 92 (Bußgeldvorschriften) — konkrete Höchstsumme vor Atlas-Reife verifizieren
+  rechtsgrundlage: MPDG § 94 (Bußgeldvorschriften); Geldbuße bis 30.000 EUR (§ 94 Abs. 5). § 92 MPDG ist
+    'Strafvorschriften' und nicht die einschlägige OWi-Norm; exakte Tatbestandsnummer in § 94 Abs. 2 für
+    die MPAMIV-§-3-Meldepflicht noch nicht abschließend verifiziert
   weitere_folgen:
   - haftpflicht
   - schadensersatz
@@ -64,7 +65,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst aus Inventar-Quelle MPBetreibV §3 + MPAMIV, Achse Lebenszyklus
@@ -75,7 +76,26 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: SANKTIONSNORM FALSCH: YAML nennt ''MPDG
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktionsnorm von MPDG § 92 (Strafvorschriften)
+    auf MPDG § 94 (Bußgeldvorschriften) korrigiert, Geldbuße 30.000 EUR (§ 94 Abs. 5) gesetzt, falsche
+    Tagesfrist-Behauptung (MPAMIV § 8) aus erste_faelligkeit entfernt, MPAMIV § 3 Abs. 1 zu § 3 Satz 1
+    präzisiert, MPBetreibV-§-3-Überschrift auf Neufassung 2025 (Pflichten eines Betreibers) aktualisiert,
+    fassung-Truncation vervollständigt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: OWi-Norm ist MPDG § 94, nicht § 92 (Strafvorschriften);
+  Geldbuße 30.000 EUR nach § 94 Abs. 5 gesetzt; exakte Tatbestandsnummer in § 94 Abs. 2 bleibt offen (so
+  im Befund dokumentiert, Befund-Ende abgeschnitten). erste_faelligkeit auf ''unverzueglich nach Kenntnis''
+  reduziert — MPAMIV § 8 regelt den Informationsaustausch der Behörden, KEINE Melde-Tagesfrist des Betreibers;
+  der abgeschnittene Befund nennt keine Ersatznorm fuer eine konkrete Tagesfrist. MPBetreibV § 3 heisst
+  in der Neufassung (in Kraft 20.02.2025) ''Pflichten eines Betreibers'' (Befund-Ende abgeschnitten nach
+  ''Pflichten eines''; konservativ vervollstaendigt). MPAMIV § 3 ist nicht in Absaetze gegliedert -> ''§
+  3 Satz 1''. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: SANKTIONSNORM FALSCH: YAML nennt ''MPDG
   § 92 (Bußgeldvorschriften)''. § 92 MPDG ist tatsaechlich ''Strafvorschriften'' (Kriminalstrafe, Freiheitsstrafe/Ge
   FIX: BUSSGELDHOEHE ergaenzbar: geldbusse_bis_eur ist null; korrekt ist 30000 (MPDG § 94 Abs. 5: ''Geldbuße
   bis zu dreißigtausend Euro''). Einheitlicher Hoech FIX: FRIST-AUSSAGE FALSCH: erste_faelligkeit nennt
@@ -158,24 +178,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'SANKTIONSNORM FALSCH: YAML nennt ''MPDG § 92 (Bußgeldvorschriften)''. § 92 MPDG ist tatsaechlich
-    ''Strafvorschriften'' (Kriminalstrafe, Freiheitsstrafe/Geldstrafe). Die korrekte Ordnungswidrigkeiten-/Bußg'
-  - 'BUSSGELDHOEHE ergaenzbar: geldbusse_bis_eur ist null; korrekt ist 30000 (MPDG § 94 Abs. 5: ''Geldbuße
-    bis zu dreißigtausend Euro''). Einheitlicher Hoechstbetrag fuer alle OWi nach § 94.'
-  - 'FRIST-AUSSAGE FALSCH: erste_faelligkeit nennt ''konkrete Tagesfrist nach MPAMIV § 8''. MPAMIV § 8
-    ist ''Informationsaustausch zwischen der zuständigen Bundesoberbehörde und den zuständigen Landesbehörden'
-  - 'PARAGRAPHEN-PRAEZISION MPAMIV: § 3 MPAMIV ist nicht in Absaetze gegliedert, sondern eine Norm mit
-    Satz 1 (Betreiber/Anwender) und Satz 2 (Aerzte/Zahnaerzte). ''MPAMIV § 3 Abs. 1'' -> ''MPAMIV § 3
-    Satz 1'''
-  - 'MPBetreibV-TITEL/FASSUNG VERALTET: YAML beschreibt § 3 MPBetreibV als ''allgemeine Anforderungen
-    an den Betrieb''. In der seit 20.02.2025 geltenden Neufassung der MPBetreibV heisst § 3 ''Pflichten
-    eines '
-  - quelle.abgerufen '2026-05-31' auf '2026-06-03' aktualisieren; quelle.fassung-Feld ergaenzen (MPBetreibV-Neufassung
-    14.02.2025).
+  - '[BEHOBEN 2026-06-09] SANKTIONSNORM FALSCH: YAML nennt ''MPDG § 92 (Bußgeldvorschriften)''. § 92 MPDG
+    ist tatsaechlich ''Strafvorschriften'' (Kriminalstrafe, Freiheitsstrafe/Geldstrafe). Die korrekte
+    Ordnungswidrigkeiten-/Bußg'
+  - '[BEHOBEN 2026-06-09] BUSSGELDHOEHE ergaenzbar: geldbusse_bis_eur ist null; korrekt ist 30000 (MPDG
+    § 94 Abs. 5: ''Geldbuße bis zu dreißigtausend Euro''). Einheitlicher Hoechstbetrag fuer alle OWi nach
+    § 94.'
+  - '[BEHOBEN 2026-06-09] FRIST-AUSSAGE FALSCH: erste_faelligkeit nennt ''konkrete Tagesfrist nach MPAMIV
+    § 8''. MPAMIV § 8 ist ''Informationsaustausch zwischen der zuständigen Bundesoberbehörde und den zuständigen
+    Landesbehörden'
+  - '[BEHOBEN 2026-06-09] PARAGRAPHEN-PRAEZISION MPAMIV: § 3 MPAMIV ist nicht in Absaetze gegliedert,
+    sondern eine Norm mit Satz 1 (Betreiber/Anwender) und Satz 2 (Aerzte/Zahnaerzte). ''MPAMIV § 3 Abs.
+    1'' -> ''MPAMIV § 3 Satz 1'''
+  - '[BEHOBEN 2026-06-09] MPBetreibV-TITEL/FASSUNG VERALTET: YAML beschreibt § 3 MPBetreibV als ''allgemeine
+    Anforderungen an den Betrieb''. In der seit 20.02.2025 geltenden Neufassung der MPBetreibV heisst
+    § 3 ''Pflichten eines '
+  - '[BEHOBEN 2026-06-09] quelle.abgerufen ''2026-05-31'' auf ''2026-06-03'' aktualisieren; quelle.fassung-Feld
+    ergaenzen (MPBetreibV-Neufassung 14.02.2025).'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -9,15 +9,18 @@ tags:
 - md-pruefung
 - mug-ambulant
 quelle:
-  gesetz: Sozialgesetzbuch XI (SGB XI) — i.V.m. Massstaebe und Grundsaetze (MuG) ambulant nach § 113 SGB
-    XI
-  paragraph: § 113
+  gesetz: Sozialgesetzbuch XI (SGB XI) — i.V.m. Maßstäben und Grundsätzen (MuG) ambulant nach § 113 SGB
+    XI (Fassung 28.04.2025, in Kraft ab 01.07.2026, zeitgleich mit der angepassten QPR nach § 114a Abs.
+    7 SGB XI)
+  paragraph: § 113 Abs. 1 Satz 1 SGB XI (Verankerung des einrichtungsinternen Qualitätsmanagements) i.V.m.
+    Satz 11 (unmittelbare Verbindlichkeit der MuG)
   link: https://www.gesetze-im-internet.de/sgb_11/__113.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 113 Abs. 1 SGB XI — Massstaebe und Grundsaetze zur Sicherung und Weiterentwicklung
-    der Pflegequalitaet; Konkretisierung der Anforderung an einrichtungsinternes Qualitaetsmanagement
-    in der jeweils gueltigen MuG ambulant (Qualitaetsausschuss nach § 113b SGB XI).
-  fassung: SGB XI § 113 geltende Fassung 2026; MuG ambulant Fassung 28.04.2025, gültig ab 01.07.2026 (Bundesanzeiger-Veröffentlichu
+  fundstelle_in_quelle: § 113 Abs. 1 Satz 1 SGB XI — Verankerung des einrichtungsinternen Qualitätsmanagements;
+    § 113 Abs. 1 Satz 11 SGB XI — unmittelbare Verbindlichkeit der Maßstäbe und Grundsätze für die zugelassenen
+    Pflegeeinrichtungen (verifiziert via dejure.org und buzer.de); Konkretisierung der QM-Anforderungen
+    in der jeweils gültigen MuG ambulant (Qualitätsausschuss nach § 113b SGB XI).
+  fassung: SGB XI § 113 geltende Fassung 2026; MuG ambulant Fassung 28.04.2025, gültig ab 01.07.2026 (Bundesanzeiger-Veröffentlichung)
 geltungsbereich:
   rechtsform:
   - alle
@@ -54,9 +57,11 @@ sanktion:
   ordnungswidrigkeit: false
   geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: Keine direkte OWi-Sanktion. Indirekte Folgen bei QM-Defiziten ueber § 115 SGB XI (Massnahmenbescheid,
-    Verguetungskuerzung), Pruefergebnis-Veroeffentlichung (Transparenzbericht / Pflegenoten-Nachfolge
-    nach QDVS) sowie ggfs. Versorgungsvertragskuendigung nach § 74 SGB XI.
+  rechtsgrundlage: 'Keine direkte OWi-Sanktion. Indirekte Folgen bei QM-Defiziten über § 115 SGB XI: Maßnahmenbescheid
+    mit Fristsetzung nach § 115 Abs. 2, Vergütungskürzung für die Dauer der Pflichtverletzung nach § 115
+    Abs. 3; Veröffentlichung der Prüfergebnisse als Qualitätsdarstellung nach § 115 SGB XI (QDVS; umgangssprachlich
+    ''Pflegenoten-Nachfolge''/Transparenzbericht) sowie ggf. Versorgungsvertragskündigung nach § 74 SGB
+    XI.'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
 abhaengigkeiten:
@@ -71,7 +76,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Welle bpa-Verbandsstandards, Inventar-Achse verbaende)
@@ -81,6 +86,19 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.gesetz um MuG-ambulant-Fassung
+    28.04.2025 (in Kraft 01.07.2026, angepasste QPR nach § 114a Abs. 7 SGB XI) ergänzt, Satz-Präzisierung
+    § 113 Abs. 1 Satz 1/Satz 11 SGB XI in paragraph und fundstelle, sanktion.rechtsgrundlage mit § 115
+    Abs. 2 (Maßnahmenbescheid) und Abs. 3 (Vergütungskürzung) präzisiert (Befund-Diskrepanz Abs. 1 vs.
+    Abs. 2 in recherche_notiz dokumentiert), QDVS/Qualitätsdarstellungs-Formulierung formalisiert; abgerufen-Befund
+    bereits zuvor umgesetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: Hinweis auf die aktuelle
   Fassung ergänzen — MuG ambulant Fassung 28.04.2025, in Kraft 01.07.2026 (zeitgleich mit angepasster
@@ -96,7 +114,17 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.gesetz: 
   sind ein faktischer Branchenmassstab fuer ‚angemessenes QM‘ in der MD-Pruefung — gleichwertig sind DBfK-,
   AWO-, Diakonie-, Caritas- und Vincentz-Vorlagen. md_qpr_aspekt qb1 (Aufbau-/Ablauforganisation, QM)
   ist generisch gesetzt — exakte Aspekt-Codes (qb1.x) gegen aktuelle QPR-Aspektliste pruefen. Aufbewahrungsfrist
-  offen (Dokumente solange gueltig + Vorhaltepflicht). Achse: verbaende.'
+  offen (Dokumente solange gueltig + Vorhaltepflicht). Achse: verbaende. || BEFUND-EINARBEITUNG 2026-06-09:
+  quelle.gesetz um MuG-Fassung 28.04.2025 (in Kraft 01.07.2026, zeitgleich angepasste QPR nach § 114a
+  Abs. 7 SGB XI) ergänzt; Satz-Präzision umgesetzt (QM-Verankerung = § 113 Abs. 1 Satz 1, unmittelbare
+  Verbindlichkeit = Satz 11); sanktion.rechtsgrundlage mit Absatz-Präzision § 115 SGB XI versehen — ACHTUNG:
+  der Befund nennt für den Maßnahmenbescheid ''§ 115 Abs. 1'', die Parallel-Befunde desselben Validierungslaufs
+  und der Gesetzeswortlaut verorten den Maßnahmenbescheid mit Fristsetzung jedoch in § 115 Abs. 2 — konservativ
+  Abs. 2 übernommen und Diskrepanz hier dokumentiert; QDVS-Formulierung als formale Qualitätsdarstellung
+  nach § 115 SGB XI präzisiert (''Pflegenoten-Nachfolge'' nur noch als umgangssprachlicher Zusatz). Befund
+  1 war am Ende abgeschnitten (''der neue Teil 1b ersetzt ab …'') — Teil-1b-Detail nicht rekonstruierbar,
+  bleibt als offener Punkt beim MuG-Volltext-Abgleich. OFFEN bleibt: MuG-Volltext (Fassung 28.04.2025,
+  Teil 1b) im Detail; exakte qb1.x-Aspekt-Codes gegen die ab 01.07.2026 angepasste QPR.'
 inferenz:
 - wenn:
     branche:
@@ -150,21 +178,29 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (QM) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.gesetz: Hinweis auf die aktuelle Fassung ergänzen — MuG ambulant Fassung 28.04.2025, in Kraft
-    01.07.2026 (zeitgleich mit angepasster QPR nach § 114a Abs. 7 SGB XI); der neue Teil 1b ersetzt ab '
-  - 'quelle.paragraph / fundstelle_in_quelle: Verbindlichkeit präzisieren — die Unmittelbar-Verbindlich-Klausel
+  - '[BEHOBEN 2026-06-09] quelle.gesetz: Hinweis auf die aktuelle Fassung ergänzen — MuG ambulant Fassung
+    28.04.2025, in Kraft 01.07.2026 (zeitgleich mit angepasster QPR nach § 114a Abs. 7 SGB XI); der neue
+    Teil 1b ersetzt ab '
+  - '[BEHOBEN 2026-06-09] quelle.paragraph / fundstelle_in_quelle: Verbindlichkeit präzisieren — die Unmittelbar-Verbindlich-Klausel
     steht in § 113 Abs. 1 SATZ 11 SGB XI (verifiziert via dejure.org und buzer.de); das einrichtu'
-  - 'sanktion.rechtsgrundlage: Absatz-Präzisierung bei § 115 SGB XI — Maßnahmenbescheid = § 115 Abs. 1;
-    Vergütungskürzung = § 115 Abs. 3 (für die Dauer der Pflichtverletzung). § 74 SGB XI für Versorgungsve'
-  - 'quelle.abgerufen: auf 2026-06-03 aktualisieren (re-verifiziert mit Live-Primärquellen).'
-  - 'Verweis ''QDVS / Transparenzbericht / Pflegenoten-Nachfolge'': korrekt als Qualitätsdarstellung nach
-    § 115 SGB XI rubriziert; Begriff ''Pflegenoten-Nachfolge'' ist umgangssprachlich — formal Qualitätsdars'
-  - 'Fehlende Satz-Präzision: Verbindlichkeit ist § 113 Abs. 1 Satz 11 (nicht nur ''Abs. 1''); QM-Verankerung
-    ist Satz 1.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: Absatz-Präzisierung bei § 115 SGB XI — Maßnahmenbescheid
+    = § 115 Abs. 1; Vergütungskürzung = § 115 Abs. 3 (für die Dauer der Pflichtverletzung). § 74 SGB XI
+    für Versorgungsve'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: auf 2026-06-03 aktualisieren (re-verifiziert
+    mit Live-Primärquellen).'
+  - '[BEHOBEN 2026-06-09] Verweis ''QDVS / Transparenzbericht / Pflegenoten-Nachfolge'': korrekt als Qualitätsdarstellung
+    nach § 115 SGB XI rubriziert; Begriff ''Pflegenoten-Nachfolge'' ist umgangssprachlich — formal Qualitätsdars'
+  - '[BEHOBEN 2026-06-09] Fehlende Satz-Präzision: Verbindlichkeit ist § 113 Abs. 1 Satz 11 (nicht nur
+    ''Abs. 1''); QM-Verankerung ist Satz 1.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

@@ -8,8 +8,8 @@ tags:
 - arbeitsschutz
 quelle:
   gesetz: DGUV Vorschrift 1 "Grundsätze der Prävention"
-  paragraph: § 26 Abs. 3
-  link: https://publikationen.dguv.de/widgets/pdf/download/article/674
+  paragraph: § 26 Abs. 3 Satz 1
+  link: https://vorschriften.bgn-branchenwissen.de/daten/dguv/1/26.htm
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: Kapitel 3 — Erste Hilfe, § 26 Abs. 3 i.V.m. DGUV-Grundsatz 304-001
   fassung: DGUV Vorschrift 1, laufende Fassung der Unfallversicherungsträger (Fassung der BG-Branchenwissen-Wiedergabe,
@@ -43,20 +43,22 @@ pflicht:
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: true
-  geldbusse_bis_eur: 10000
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: SGB VII § 209 Abs. 1 Nr. 1 (Verstoß gegen Unfallverhütungsvorschriften)
+  rechtsgrundlage: 'Keine eigenständige Bußgeldbewehrung der Fortbildungspflicht: § 32 DGUV V1 nennt abschließend
+    nur § 26 Abs. 1 Satz 1 und Abs. 2 Satz 1, NICHT Abs. 3. (§ 209 Abs. 1 Nr. 1 SGB VII ist die OWi-Generalnorm,
+    der Bußgeldrahmen bis 10.000 EUR steht in § 209 Abs. 3 SGB VII — für Abs. 3 hier nicht einschlägig.)'
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
   setzt_voraus:
-  - dguv-v1-ersthelfer-bestellung
+  - dguv-v1-ersthelfer-§26
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst aus Inventar-Hinweis: ohne Auffrischung kippt die Ersthelfer-Quote unbemerkt'
@@ -66,6 +68,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktion korrigiert (Verstoß gegen §
+    26 Abs. 3 ist keine Ordnungswidrigkeit — § 32 DGUV V1 erfasst Abs. 3 nicht; geldbusse_bis_eur auf
+    null), quelle.paragraph auf § 26 Abs. 3 Satz 1 präzisiert, quelle.link auf belastbaren Volltext umgestellt,
+    kaputte setzt_voraus-Referenz dguv-v1-ersthelfer-bestellung durch existierende ID dguv-v1-ersthelfer-§26
+    ersetzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§ 26 Abs. 3'' ->
   ''§ 26 Abs. 3 Satz 1'' (Satz präzisiert; Wortlaut bestätigt: ''Der Unternehmer hat dafür zu sorgen,
@@ -79,7 +93,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   Bußgeldhöhe bei isoliertem Verstoß gegen Fortbildungspflicht (vs. Bestellpflicht) praktisch unklar;
   Aufbewahrungsfrist der Teilnahmebescheinigung nicht wortlautlich in DGUV V1 — analoge 5 Jahre prüfen.
   Bestellpflicht (Anzahl Ersthelfer, DGUV V1 § 26 Abs. 1) ist SEPARATE Pflicht und gehört in eine eigene
-  YAML (dguv-v1-ersthelfer-bestellung).'
+  YAML (dguv-v1-ersthelfer-bestellung). || BEFUND-EINARBEITUNG 2026-06-09: sanktion umgestellt — § 32
+  DGUV V1 (Ordnungswidrigkeiten) erfasst nur § 26 Abs. 1 Satz 1 und Abs. 2 Satz 1; der isolierte Verstoß
+  gegen die Fortbildungspflicht (Abs. 3) ist keine OWi und nicht bußgeldbewehrt (ordnungswidrigkeit: false,
+  geldbusse_bis_eur: null); damit ist der frühere offene Punkt zur Bußgeldhöhe geklärt. quelle.paragraph
+  auf Satz 1 präzisiert, quelle.link auf https://vorschriften.bgn-branchenwissen.de/daten/dguv/1/26.htm
+  (Volltext § 26) umgestellt; der im Befund zusätzlich erwähnte Alternativ-Link („alt. amtliches PD…")
+  ist im Audit-Trail abgeschnitten. fundstelle_in_quelle enthielt keinen §-209-Verweis — bestätigt belassen.
+  Die ID ''dguv-v1-ersthelfer-bestellung'' existiert im Atlas nicht; setzt_voraus zeigt jetzt auf die
+  fachlich passende existierende Pflicht ''dguv-v1-ersthelfer-§26'' (Mindestzahl/Vorhalten ausgebildeter
+  Ersthelfer, § 26 Abs. 1).'
 inferenz:
 - wenn:
     branche:
@@ -141,25 +164,32 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§ 26 Abs. 3'' -> ''§ 26 Abs. 3 Satz 1'' (Satz präzisiert; Wortlaut bestätigt:
-    ''Der Unternehmer hat dafür zu sorgen, dass die Ersthelfer in der Regel in Zeitabständen von zwei
-    Jahren fo'
-  - 'quelle.link: ''https://publikationen.dguv.de/widgets/pdf/download/article/674'' -> belastbarer Volltext
-    von § 26 unter ''https://vorschriften.bgn-branchenwissen.de/daten/dguv/1/26.htm'' (alt. amtliches
-    PD'
-  - 'sanktion.ordnungswidrigkeit: true -> false. § 32 DGUV V1 nennt abschließend ''§ 26 Abs. 1 Satz 1
-    oder Abs. 2 Satz 1'', NICHT Abs. 3 — Verstoß gegen die Fortbildungspflicht ist KEINE Ordnungswidrigkeit. '
-  - 'sanktion.geldbusse_bis_eur: 10000 -> null. Kein Bußgeld für isolierten Verstoß gegen die 2-jährliche
-    Fortbildungspflicht. Der 10.000-EUR-Rahmen folgt aus § 209 Abs. 3 SGB VII und gilt nur für die in
-    §'
-  - 'sanktion.rechtsgrundlage: ''SGB VII § 209 Abs. 1 Nr. 1 (Verstoß gegen Unfallverhütungsvorschriften)''
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§ 26 Abs. 3'' -> ''§ 26 Abs. 3 Satz 1'' (Satz präzisiert;
+    Wortlaut bestätigt: ''Der Unternehmer hat dafür zu sorgen, dass die Ersthelfer in der Regel in Zeitabständen
+    von zwei Jahren fo'
+  - '[BEHOBEN 2026-06-09] quelle.link: ''https://publikationen.dguv.de/widgets/pdf/download/article/674''
+    -> belastbarer Volltext von § 26 unter ''https://vorschriften.bgn-branchenwissen.de/daten/dguv/1/26.htm''
+    (alt. amtliches PD'
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit: true -> false. § 32 DGUV V1 nennt abschließend
+    ''§ 26 Abs. 1 Satz 1 oder Abs. 2 Satz 1'', NICHT Abs. 3 — Verstoß gegen die Fortbildungspflicht ist
+    KEINE Ordnungswidrigkeit. '
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: 10000 -> null. Kein Bußgeld für isolierten Verstoß
+    gegen die 2-jährliche Fortbildungspflicht. Der 10.000-EUR-Rahmen folgt aus § 209 Abs. 3 SGB VII und
+    gilt nur für die in §'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''SGB VII § 209 Abs. 1 Nr. 1 (Verstoß gegen Unfallverhütungsvorschriften)''
     -> präzisieren: § 209 Abs. 1 Nr. 1 SGB VII ist die OWi-Generalnorm, der konkrete Bußgeldrahmen steht'
-  - 'quelle.fundstelle_in_quelle: Sanktions-/§-209-Verweis für Abs. 3 streichen; ''§ 26 Abs. 3 i.V.m.
-    DGUV-Grundsatz 304-001'' für die Pflicht selbst bestätigt.'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: Sanktions-/§-209-Verweis für Abs. 3 streichen;
+    ''§ 26 Abs. 3 i.V.m. DGUV-Grundsatz 304-001'' für die Pflicht selbst bestätigt. (fundstelle enthielt
+    keinen §-209-Verweis; Sanktionsbezug in den sanktion-Feldern bereinigt.)'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

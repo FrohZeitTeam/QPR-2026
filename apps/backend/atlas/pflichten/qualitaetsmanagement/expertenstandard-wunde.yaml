@@ -75,7 +75,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (memory-only, ohne Live-Web-Tools)
@@ -93,6 +93,10 @@ historie:
     und fortgeltende Verbindlichkeit über § '
   bearbeiter: atlas-fix-ueberarbeitung-workflow
   quelle_geaendert: true
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'KORRIGIERT 2026-06-06 (->review): quelle.paragraph: § 113a SGB XI (weggefallen, durch
   PUEG zum 01.07.2023 aufgehoben) korrigiert auf § 113 Abs. 1 Satz 11 i.V.m. § 11 Abs. 1 SGB XI | quelle.link:
   von __113a.html auf __113.html (gültige Norm) umgestellt | quelle.fassung: PUEG-Aufhebung von § 113a
@@ -180,3 +184,8 @@ validierung:
     rechtlich nicht entscheidungserheblich (Verbindlichkeit ohnehin nur mittelbar über § 11 Abs
   - 'OFFEN (vom Record markiert): formelle DNQP-Empfehlung zur freiwilligen Einführung nach Ende der Begleitforschung
     nicht abschließend geprüft — für Pflicht-Status irrelevant.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

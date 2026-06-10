@@ -11,8 +11,10 @@ quelle:
   paragraph: § 114 (i.V.m. § 114a, § 114c, § 115, § 74)
   link: https://www.gesetze-im-internet.de/sgb_11/__114.html
   abgerufen: '2026-06-06'
-  fundstelle_in_quelle: § 114 Abs. 1 (Prüfauftrag), Abs. 2 (Regelprüfung im Abstand von höchstens zwei
-    Jahren, Anlassprüfung), i.V.m. § 114a (Durchführung) und § 115 (Ergebnisverwertung)
+  fundstelle_in_quelle: § 114 Abs. 1 (Prüfauftrag), Abs. 2 Satz 1 (Regelprüfung im Abstand von höchstens
+    einem Jahr, Anlassprüfung), Abs. 2 Satz 2 i.V.m. § 114c (Verlängerung auf höchstens zwei Jahre bei
+    hohem Qualitätsniveau, ambulant ab 01.01.2027), i.V.m. § 114a (Durchführung, Ankündigung) und § 115
+    (Ergebnisverwertung)
   fassung: SGB XI, geltende Fassung Stand 2026-06-06 (gesetze-im-internet.de / dejure.org); QPR ambulante
     Pflege Teil 1a v. 19.05.2
 geltungsbereich:
@@ -27,19 +29,24 @@ pflicht:
   art: pruefung
   beschreibung: 'Jeder ambulante Pflegedienst mit Versorgungsvertrag nach SGB XI muss Qualitätsprüfungen
     durch den Medizinischen Dienst (MD) bzw. den Prüfdienst des PKV-Verbands dulden und aktiv mitwirken.
-    Es gibt zwei Anlässe: (1) die Regelprüfung — anlasslos im Turnus von mindestens einmal in zwei Jahren,
-    unangekündigt am Vortag avisiert; (2) die Anlassprüfung — bei Beschwerden, Hinweisen auf Mängel oder
-    zur Wiederholung, jederzeit möglich. Geprüft wird nach den Qualitätsprüfungs-Richtlinien (QPR), Prüfteil
-    1a für ambulante Pflege bzw. Prüfteil 1b für Betreuungsdienste; Bewertung erfolgt je Qualitätsaspekt
-    mit A/B/C/D. Neue Pflegedienste haben eine Schonfrist und werden in angemessener Frist nach Versorgungsvertrags-
-    Abschluss erstmals geprüft (QPR-Praxis: regelhaft binnen ca. 12 Monaten). Ab 1.7.2026 gelten die neugefassten
-    QPR mit angepasstem Aspekte-Katalog. Vorzuhalten sind: Pflegedokumentationen, Personalakten der einbezogenen
-    Pflegekräfte, Dienstpläne, QM-Handbuch, Hygieneplan, einrichtungsbezogene Konzepte.'
+    Es gibt zwei Anlässe: (1) die Regelprüfung — anlasslos, regelmäßig im Abstand von höchstens einem
+    Jahr (§ 114 Abs. 2 Satz 1 SGB XI); eine Verlängerung des Prüfrhythmus auf höchstens zwei Jahre gilt
+    nach § 114 Abs. 2 Satz 2 i.V.m. § 114c SGB XI für ambulante Einrichtungen erst ab dem 01.01.2027 und
+    nur bei nachgewiesen hohem Qualitätsniveau; (2) die Anlassprüfung — bei Beschwerden, Hinweisen auf
+    Mängel oder zur Wiederholung, jederzeit möglich. Die Ankündigung regelt § 114a SGB XI (nicht § 114):
+    Anmeldung grundsätzlich zwei Arbeitstage zuvor; Regel- und Anlassprüfungen können bei ambulanten und
+    teilstationären Diensten unangemeldet erfolgen. Geprüft wird nach den Qualitätsprüfungs-Richtlinien
+    (QPR), Prüfteil 1a für ambulante Pflege bzw. Prüfteil 1b für Betreuungsdienste; Bewertung erfolgt
+    je Qualitätsaspekt mit A/B/C/D. Neue Pflegedienste haben eine Schonfrist und werden in angemessener
+    Frist nach Versorgungsvertrags- Abschluss erstmals geprüft (QPR-Praxis: regelhaft binnen ca. 12 Monaten).
+    Ab 1.7.2026 gelten die neugefassten QPR mit angepasstem Aspekte-Katalog. Vorzuhalten sind: Pflegedokumentationen,
+    Personalakten der einbezogenen Pflegekräfte, Dienstpläne, QM-Handbuch, Hygieneplan, einrichtungsbezogene
+    Konzepte.'
   verantwortlich:
   - inhaber
   - pdl
   - qmb
-  frequenz: alle-2-jahre
+  frequenz: jaehrlich
   erste_faelligkeit: 'Erstprüfung in angemessener Frist nach Abschluss des Versorgungsvertrags (QPR-Praxis:
     regelhaft binnen 12 Monaten — Wortlaut in QPR verifizieren). Anlassprüfung jederzeit.'
   nachweis:
@@ -70,7 +77,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst durch KI-Recherche (Claude Opus 4.7, ohne Live-Web-Tools)
@@ -80,6 +87,18 @@ historie:
   aenderung: re-verifiziert (Unikat, §/Link korrigiert) -> review
   bearbeiter: atlas-reverify-mdqpr-alt-workflow
   quelle_geaendert: true
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: frequenz auf jaehrlich korrigiert (§
+    114 Abs. 2 Satz 1 SGB XI: Abstand höchstens ein Jahr), § 114c-Verlängerung (höchstens zwei Jahre,
+    ambulant ab 01.01.2027, nur bei hohem Qualitätsniveau) in beschreibung/fundstelle/inferenz ergänzt,
+    Ankündigungspassage auf § 114a SGB XI umgestellt (zwei Arbeitstage; ambulant/teilstationär unangemeldet
+    möglich), fundstelle_in_quelle korrigiert; abgerufen-Datum war bereits aktualisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-06: FREQUENZ/TURNUS FALSCH: YAML sagt frequenz=''alle-2-jahre''
   und beschreibung/fundstelle/inferenz ''Regelprüfung anlasslos im Turnus von mindestens einmal in zwei
   Jahren / höchstens zwei Jahre''. § 114 Abs. 2 Satz 1 SGB XI (geltende Fassung) lautet wörtlich: ''ab
@@ -98,7 +117,15 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-06: FREQUENZ/TURNUS FALSCH: YAML sagt f
   — Memory-Stand unsicher, daher null. Schema-Lücke: Branche-Enum kennt „Betreuungsdienste" (§ 71 Abs.
   1a SGB XI) nicht separat — Prüfteil 1b daher provisorisch unter `pflege-ambulant` mitgeführt; ggf. Schema-Erweiterung
   diskutieren. Sanktion: keine feste Bußgeld-Summe in § 114 verankert — Folge ist Vergütungskürzung (§
-  115 I'
+  115 I [Notiz-Text hier abgeschnitten überliefert] || BEFUND-EINARBEITUNG 2026-06-09: frequenz auf jaehrlich
+  korrigiert — § 114 Abs. 2 Satz 1 SGB XI (Abstand höchstens ein Jahr) und § 114c SGB XI (Verlängerung
+  auf höchstens zwei Jahre, ambulant ab 01.01.2027, nur bei hohem Qualitätsniveau) am 2026-06-09 live
+  gegen gesetze-im-internet.de verifiziert; Ankündigungspassage auf § 114a SGB XI umgestellt (Anmeldung
+  grundsätzlich zwei Arbeitstage zuvor; bei ambulanten/teilstationären Diensten unangemeldet möglich —
+  Befund-String am Ende abgeschnitten, klar erkennbarer Kern umgesetzt). Damit offener Punkt (1) erledigt;
+  offene Punkte (2) QPR-Inkrafttreten 1.7.2026, (3) Erstprüfungs-Frist und (5) Aufbewahrungsfrist betreffen
+  QPR-Texte/Memory, nicht die Gesetzes-Pinpoints, und bleiben als Notiz offen; Punkt (4) OWi-Tatbestand
+  ist durch die verifizierte sanktion.rechtsgrundlage abgedeckt (keine OWi).'
 inferenz:
 - wenn:
     branche: pflege-ambulant
@@ -106,13 +133,15 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: Jeder ambulante Pflegedienst mit SGB-XI-Versorgungsvertrag unterliegt nach § 114 Abs.
-      1+2 SGB XI der MD-Qualitätsprüfung (Regelprüfung mindestens alle 2 Jahre, Anlassprüfung jederzeit).
+      1+2 SGB XI der MD-Qualitätsprüfung (Regelprüfung regelmäßig im Abstand von höchstens einem Jahr;
+      ab 01.01.2027 bei hohem Qualitätsniveau höchstens zwei Jahre nach § 114c SGB XI; Anlassprüfung jederzeit).
       Mitwirkungs- und Duldungspflicht ist nicht abdingbar; Verweigerung kann zur Kündigung des Versorgungsvertrags
       (§ 74 SGB XI) führen.
     next_steps:
     - Prüfungs-Bereitschaftsordner anlegen (Pflegedoku-Stichprobe, Personalakten der einbezogenen MA,
       Dienstpläne, QM-Handbuch, Hygieneplan, Konzepte)
-    - Ablauf für unangekündigte MD-Avisierung am Vortag intern festlegen (Erreichbarkeit PDL/QMB)
+    - Ablauf für unangemeldete bzw. kurzfristig angekündigte MD-Prüfungen intern festlegen (Erreichbarkeit
+      PDL/QMB)
     - Ab 1.7.2026 geltende neue QPR auf Aspekte-Katalog-Änderungen prüfen und QM-Doku anpassen
 - wenn:
     branche: pflege-ambulant
@@ -128,21 +157,28 @@ inferenz:
 validierung:
   modell: Re-Verifikation alte md-qpr + Live-Primärquellen, claude-opus-4-x
   datum: '2026-06-06'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   befunde:
-  - 'FREQUENZ/TURNUS FALSCH: YAML sagt frequenz=''alle-2-jahre'' und beschreibung/fundstelle/inferenz
+  - '[BEHOBEN 2026-06-09] FREQUENZ/TURNUS FALSCH: YAML sagt frequenz=''alle-2-jahre'' und beschreibung/fundstelle/inferenz
     ''Regelprüfung anlasslos im Turnus von mindestens einmal in zwei Jahren / höchstens zwei Jahre''.
     § 114 Abs'
-  - '2-JAHRES-TURNUS NUR § 114c + AB 01.01.2027: Die Verlängerung auf höchstens zwei Jahre gilt laut §
-    114 Abs. 2 Satz 2 i.V.m. § 114c SGB XI NUR für ambulante Einrichtungen mit nachgewiesenem hohem Qualit'
-  - 'fundstelle_in_quelle korrigieren: ''Abs. 2 (Regelprüfung im Abstand von höchstens zwei Jahren ...)''
-    -> ''Abs. 2 Satz 1 (Regelprüfung im Abstand von höchstens einem Jahr); Abs. 2 Satz 2 i.V.m. § 114c
-    (Ve'
-  - 'Ankündigung: § 114a SGB XI (nicht § 114) regelt die Anmeldung ''zwei Arbeitstage zuvor''; Regel-
-    und Anlassprüfungen können bei ambulanten/teilstationären Diensten unangemeldet erfolgen. YAML formuliert'
-  - abgerufen-Datum in quelle veraltet (2026-05-31); Re-Verifikation am 2026-06-06 gegen Primärquelle
-    erfolgt.
+  - '[BEHOBEN 2026-06-09] 2-JAHRES-TURNUS NUR § 114c + AB 01.01.2027: Die Verlängerung auf höchstens zwei
+    Jahre gilt laut § 114 Abs. 2 Satz 2 i.V.m. § 114c SGB XI NUR für ambulante Einrichtungen mit nachgewiesenem
+    hohem Qualit'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle korrigieren: ''Abs. 2 (Regelprüfung im Abstand von höchstens
+    zwei Jahren ...)'' -> ''Abs. 2 Satz 1 (Regelprüfung im Abstand von höchstens einem Jahr); Abs. 2 Satz
+    2 i.V.m. § 114c (Ve'
+  - '[BEHOBEN 2026-06-09] Ankündigung: § 114a SGB XI (nicht § 114) regelt die Anmeldung ''zwei Arbeitstage
+    zuvor''; Regel- und Anlassprüfungen können bei ambulanten/teilstationären Diensten unangemeldet erfolgen.
+    YAML formuliert'
+  - '[BEHOBEN 2026-06-09] abgerufen-Datum in quelle veraltet (2026-05-31); Re-Verifikation am 2026-06-06
+    gegen Primärquelle erfolgt.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

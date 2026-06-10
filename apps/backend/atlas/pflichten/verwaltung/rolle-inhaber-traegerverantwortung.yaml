@@ -10,13 +10,16 @@ tags:
 - fuehrungszeugnis
 - traegerwechsel
 quelle:
-  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — i. V. m. landesrechtlichen Vorschriften (z. B. AVPfleWoqG
-    Bayern)
+  gesetz: Sozialgesetzbuch Elftes Buch (SGB XI) — i. V. m. landesrechtlichen Vorschriften (z. B. PfleWoqG
+    und AVPfleWoqG Bayern)
   paragraph: § 71, § 72 SGB XI
   link: https://www.gesetze-im-internet.de/sgb_11/__72.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 72 Abs. 3 SGB XI (Zulassungsvoraussetzungen Träger); § 71 Abs. 2 SGB XI (verantwortliche
-    Pflegefachkraft / Trägeranforderungen); landesrechtlich AVPfleWoqG (BY) für stationäre Einrichtungen
+  fundstelle_in_quelle: § 72 Abs. 3 Satz 1 Nr. 2 SGB XI (Träger müssen 'die Gewähr für eine leistungsfähige
+    und wirtschaftliche pflegerische Versorgung' bieten); § 71 Abs. 3 SGB XI (Anforderungen an die verantwortliche
+    Pflegefachkraft — § 71 Abs. 2 definiert dagegen die stationäre Pflegeeinrichtung); landesrechtlich
+    Art. 3 Abs. 1 Satz 2 PfleWoqG BY (Zuverlässigkeit des Trägers) i.V.m. AVPfleWoqG (BY) für stationäre
+    Einrichtungen
   fassung: SGB XI in der ab 2022/2023 geltenden Fassung (§ 72 inkl. Abs. 3a/3b Tarifvorgaben); PfleWoqG
     BY i.d.F. der Änderung v. 2
 geltungsbereich:
@@ -34,12 +37,16 @@ pflicht:
   art: nachweis
   beschreibung: 'Der Träger (Inhaber bzw. vertretungsberechtigter Geschäftsführer) muss gegenüber den
     Landesverbänden der Pflegekassen — und bei stationären Einrichtungen zusätzlich gegenüber der Heimaufsicht
-    — seine persönliche Zuverlässigkeit nachweisen. Üblich gefordert: aktuelles (in der Praxis erweitertes)
-    Führungszeugnis, Nachweis ordnungsgemäßer Geschäftsführung sowie Belege wirtschaftlicher Leistungsfähigkeit
-    (z. B. Bonitätsauskunft, Betriebskonzept, Finanzplanung). Bei einem Trägerwechsel (Inhaberwechsel,
-    Umfirmierung, Rechtsformwechsel, Gesellschafterwechsel mit Kontrollwechsel) besteht unverzügliche
-    Anzeigepflicht gegenüber den Pflegekassen-Landesverbänden und — wo einschlägig — der zuständigen Heimaufsicht.
-    Die Unterlagen sind im QM-Ordner Trägerakte vorzuhalten.'
+    — die Gewähr für eine leistungsfähige und wirtschaftliche pflegerische Versorgung bieten (§ 72 Abs.
+    3 Satz 1 Nr. 2 SGB XI). Eine ''persönliche Zuverlässigkeit'' des Trägers als eigener Tatbestand ist
+    kein SGB-XI-Bundesrecht, sondern landesrechtlich verankert (z. B. Art. 3 Abs. 1 Satz 2 PfleWoqG BY
+    für stationäre Einrichtungen) und im Übrigen Verwaltungspraxis der Kassen. Üblich gefordert: aktuelles
+    (in der Praxis erweitertes) Führungszeugnis, Nachweis ordnungsgemäßer Geschäftsführung sowie Belege
+    wirtschaftlicher Leistungsfähigkeit (z. B. Bonitätsauskunft, Betriebskonzept, Finanzplanung). Bei
+    einem Trägerwechsel (Inhaberwechsel, Umfirmierung, Rechtsformwechsel, Gesellschafterwechsel mit Kontrollwechsel)
+    besteht unverzügliche Anzeigepflicht gegenüber den Pflegekassen-Landesverbänden und — wo einschlägig
+    — der zuständigen Heimaufsicht (BY: Art. 4 PfleWoqG). Die Unterlagen sind im QM-Ordner Trägerakte
+    vorzuhalten.'
   verantwortlich:
   - inhaber
   frequenz: anlassbezogen
@@ -50,11 +57,14 @@ pflicht:
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: false
-  geldbusse_bis_eur: null
+  ordnungswidrigkeit: true
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 74 SGB XI (Kündigung des Versorgungsvertrags bei Wegfall der Zulassungsvoraussetzungen);
-    ggf. landesrechtliche Bußgeldnormen (z. B. PfleWoqG BY) — Sanktionsnorm separat menschlich zu prüfen
+  rechtsgrundlage: '§ 74 SGB XI (Kündigung des Versorgungsvertrags: ordentliche Kündigung mit Jahresfrist
+    nach § 74 Abs. 1 nur bei nicht nur vorübergehendem Wegfall der Zulassungsvoraussetzungen des § 72
+    Abs. 3 SGB XI; außerordentliche/fristlose Kündigung nach § 74 Abs. 2 bei gröblicher Pflichtverletzung);
+    landesrechtlich für stationäre Einrichtungen in BY: Verletzung der Anzeigepflicht nach Art. 4 PfleWoqG
+    ist Ordnungswidrigkeit nach Art. 23 PfleWoqG (Geldbuße bis 25.000 EUR)'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - entzug-betriebserlaubnis
@@ -65,7 +75,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Achse rollen, Quelle SGB XI §72 + AVPfleWoqG BY/vergleichbar)
@@ -75,6 +85,18 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: fundstelle auf § 72 Abs. 3 S. 1 Nr. 2
+    und § 71 Abs. 3 SGB XI präzisiert, persönliche Zuverlässigkeit als landesrechtlich (Art. 3 Abs. 1
+    S. 2 PfleWoqG BY) klargestellt, § 74 SGB XI nach Abs. 1/Abs. 2 präzisiert, OWi Art. 23 i.V.m. Art.
+    4 PfleWoqG BY (bis 25.000 EUR) ergänzt, Anzeigefrist BY (3 Monate vor Inbetriebnahme) in recherche_notiz
+    aufgelöst'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle: ''§ 72 Abs.
   3 SGB XI (Zulassungsvoraussetzungen Träger)'' präzisieren — § 72 Abs. 3 S. 1 Nr. 2 fordert wörtlich
@@ -90,7 +112,21 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstel
   (BY) gilt primär stationär — für ambulante Dienste in BY ergibt sich die Anzeigepflicht primär aus §
   72 SGB XI; (4) § 121 SGB XI Bußgeldvorschriften prüfen, ob Verletzung der Trägerpflichten OWi-bewehrt
   ist (aktuell sanktion.ordnungswidrigkeit konservativ auf false). Bei wesentlichen stationären Landesabweichungen
-  ggf. eigene Landes-Pflicht-IDs erzeugen (rolle-inhaber-traegerverantwortung-by, -nw, ...).'
+  ggf. eigene Landes-Pflicht-IDs erzeugen (rolle-inhaber-traegerverantwortung-by, -nw, ...). || EINARBEITUNG
+  2026-06-09: Befunde vom 2026-06-03 eingearbeitet. fundstelle präzisiert: § 72 Abs. 3 Satz 1 Nr. 2 SGB
+  XI (''Gewähr für eine leistungsfähige und wirtschaftliche pflegerische Versorgung''); § 71-Verweis korrigiert
+  (§ 71 Abs. 2 = Definition der stationären Pflegeeinrichtung; Anforderungen an die verantwortliche Pflegefachkraft
+  = § 71 Abs. 3). beschreibung stellt klar: ''persönliche Zuverlässigkeit'' ist kein SGB-XI-Bundestatbestand,
+  sondern landesrechtlich (Art. 3 Abs. 1 Satz 2 PfleWoqG BY) bzw. Verwaltungspraxis der Kassen; Titel
+  als sprechende Kurzform beibehalten. Sanktion: § 74 SGB XI präzisiert (Abs. 1 ordentliche Kündigung
+  mit Jahresfrist bei nicht nur vorübergehendem Wegfall der § 72-Voraussetzungen; Abs. 2 außerordentlich
+  bei gröblicher Pflichtverletzung); für die stationäre BY-Konstellation OWi ergänzt: Art. 23 i.V.m. Art.
+  4 PfleWoqG, Geldbuße bis 25.000 EUR (ordnungswidrigkeit=true / geldbusse_bis_eur=25000 betreffen NUR
+  die landesrechtliche Heimaufsichts-Konstellation, nicht rein ambulante SGB-XI-Dienste). Offener Punkt
+  (1) der Alt-Notiz aufgelöst: Anzeigefrist ist landesrechtlich geregelt — BY: Art. 4 Abs. 1 PfleWoqG,
+  Anzeige 3 Monate vor Inbetriebnahme; Änderungen unverzüglich. Mehrere Befund-Strings am Ende abgeschnitten
+  (u. a. Wortlaut-Zitate, Personalia-Detail der BY-Anzeigepflicht); umgesetzt wurde jeweils der klar erkennbare
+  Kern.'
 inferenz:
 - wenn:
     leistung:
@@ -146,24 +182,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Verwaltung) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.fundstelle_in_quelle: ''§ 72 Abs. 3 SGB XI (Zulassungsvoraussetzungen Träger)'' präzisieren
-    — § 72 Abs. 3 S. 1 Nr. 2 fordert wörtlich ''Gewähr für eine leistungsfähige und wirtschaftliche pflegeri'
-  - 'quelle.fundstelle_in_quelle: ''§ 71 Abs. 2 SGB XI (verantwortliche Pflegefachkraft / Trägeranforderungen)''
-    ist sachlich falsch — § 71 Abs. 2 definiert die stationäre Pflegeeinrichtung; Anforderungen an'
-  - 'titel/beschreibung: Die ''persönliche Zuverlässigkeit'' des Trägers ist KEIN SGB-XI-Bundestatbestand,
-    sondern landesrechtlich verankert (z. B. PfleWoqG BY Art. 3 Abs. 1 S. 2: ''Der Träger muss die notwen'
-  - 'sanktion.rechtsgrundlage: ergänzen, dass § 74 SGB XI nur ''nicht nur vorübergehenden'' Wegfall der
-    § 72-Voraussetzungen erfasst (ordentliche Kündigung mit Jahresfrist; außerordentlich bei gröblicher
-    Pfl'
-  - 'sanktion.ordnungswidrigkeit: für die STATIONÄRE/BY-Konstellation ist die Annahme ''false'' zu eng
-    — Verletzung der Anzeigepflicht nach Art. 4 PfleWoqG ist OWi nach Art. 23 PfleWoqG (bis 25.000 EUR).
-    Emp'
-  - 'recherche_notiz Punkt (1) auflösen: Anzeigefrist Trägerwechsel/Betriebsaufnahme ist landesrechtlich
-    geregelt (BY: Art. 4 Abs. 1 PfleWoqG — 3 Monate vor Inbetriebnahme; Änderungen unverzüglich, Persona'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''§ 72 Abs. 3 SGB XI (Zulassungsvoraussetzungen
+    Träger)'' präzisieren — § 72 Abs. 3 S. 1 Nr. 2 fordert wörtlich ''Gewähr für eine leistungsfähige
+    und wirtschaftliche pflegeri'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: ''§ 71 Abs. 2 SGB XI (verantwortliche Pflegefachkraft
+    / Trägeranforderungen)'' ist sachlich falsch — § 71 Abs. 2 definiert die stationäre Pflegeeinrichtung;
+    Anforderungen an'
+  - '[BEHOBEN 2026-06-09] titel/beschreibung: Die ''persönliche Zuverlässigkeit'' des Trägers ist KEIN
+    SGB-XI-Bundestatbestand, sondern landesrechtlich verankert (z. B. PfleWoqG BY Art. 3 Abs. 1 S. 2:
+    ''Der Träger muss die notwen'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ergänzen, dass § 74 SGB XI nur ''nicht nur vorübergehenden''
+    Wegfall der § 72-Voraussetzungen erfasst (ordentliche Kündigung mit Jahresfrist; außerordentlich bei
+    gröblicher Pfl'
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit: für die STATIONÄRE/BY-Konstellation ist die Annahme
+    ''false'' zu eng — Verletzung der Anzeigepflicht nach Art. 4 PfleWoqG ist OWi nach Art. 23 PfleWoqG
+    (bis 25.000 EUR). Emp'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Punkt (1) auflösen: Anzeigefrist Trägerwechsel/Betriebsaufnahme
+    ist landesrechtlich geregelt (BY: Art. 4 Abs. 1 PfleWoqG — 3 Monate vor Inbetriebnahme; Änderungen
+    unverzüglich, Persona'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

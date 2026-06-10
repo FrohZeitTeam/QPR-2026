@@ -51,7 +51,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 validierung:
   modell: 16-Länder-WTG Workflow — adversariale Gegenpruefung (Anwendungsbereich)
   datum: '2026-06-06'
@@ -73,6 +73,10 @@ historie:
 - datum: '2026-06-06'
   aenderung: materialisiert aus 16-Länder-WTG-Recherche, Baden-Württemberg
   bearbeiter: atlas-16laender-wtg-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre ambulante Pflegedienst (SGB-XI-Pflege
   in der privaten/eigenen Häuslichkeit der Klient:innen) ist NICHT vom WTPG erfasst. Der Anwendungsbereich
   (§ 2 WTPG) erfasst nur bestimmte Wohnformen mit gemeinschaftlichem/organisiertem Charakter: stationäre
@@ -80,3 +84,8 @@ recherche_notiz: 'Regulärer ambulanter Dienst (ohne WG): nein. Der reguläre am
   2014) wurde nicht im konsolidierten Volltext gegenprüft – einzelne Schwellen/Fristen ggf. ang | OFFEN:
   Exakte Abgrenzung außerklinischer Intensivpflege-WGs (Beatmungs-WGs, § 37c SGB V / GKV-IPReG) zum WTPG-Begriff
   der anbieterverantworteten WG nicht dir'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

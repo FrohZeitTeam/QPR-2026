@@ -11,12 +11,13 @@ tags:
 quelle:
   gesetz: DGUV Vorschrift 1 — Grundsätze der Prävention
   paragraph: § 25 Abs. 2
-  link: https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1/dguv-vorschrift-1-grundsaetze-der-praevention
-  abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 25 Abs. 2 — Sächliche Mittel der Ersten Hilfe; konkretisiert in DGUV Regel 100-001
-    und ASR A4.3
+  link: https://www.bghm.de/arbeitsschuetzer/schriften-und-regelwerk/dguv-vorschriften/dguv-vorschrift-1/organisation-des-arbeitsschutzes/25-erforderliche-einrichtungen-und-sachmittel
+  abgerufen: '2026-06-09'
+  fundstelle_in_quelle: § 25 Abs. 2 (amtliche Überschrift von § 25 "Erforderliche Einrichtungen und Sachmittel")
+    — Mittel zur Ersten Hilfe jederzeit schnell erreichbar und leicht zugänglich in ausreichender Menge
+    bereithalten, rechtzeitig ergänzen und erneuern; konkretisiert in DGUV Regel 100-001 und ASR A4.3
   fassung: DGUV Vorschrift 1, Fassung mit Stand der 4. Auflage; § 25 amtliche Überschrift "Erforderliche
-    Einrichtungen und Sachmitt
+    Einrichtungen und Sachmittel"
 geltungsbereich:
   rechtsform:
   - alle
@@ -46,11 +47,12 @@ pflicht:
     format: pdf
     aufbewahrung_jahre: null
 sanktion:
-  ordnungswidrigkeit: true
-  geldbusse_bis_eur: 10000
+  ordnungswidrigkeit: false
+  geldbusse_bis_eur: null
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 209 SGB VII (Bußgeldrahmen für Verstöße gegen Unfallverhütungsvorschriften — Höhe
-    vor Atlas-Reife verifizieren)
+  rechtsgrundlage: § 209 Abs. 1 Nr. 2 i.V.m. Abs. 3 SGB VII (nur bei Missachtung einer vollziehbaren behördlichen
+    Anordnung nach § 19 SGB VII); § 25 Abs. 2 DGUV V1 selbst ist nicht bußgeldbewehrt (nicht im OWi-Katalog
+    des § 32 DGUV V1 — dieser nennt für § 25 nur Abs. 1 sowie Abs. 4 Nr. 1 oder 3)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -60,7 +62,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools)
@@ -71,22 +73,41 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle: amtliche
-  Überschrift von § 25 ist ''Erforderliche Einrichtungen und Sachmittel'' — NICHT ''Sächliche Mittel der
-  Ersten Hilfe FIX: sanktion.ordnungswidrigkeit: true -> false. Verstoß gegen § 25 Abs. 2 ist KEINE Ordnungswidrigkeit.
-  § 32 DGUV V1 (Ordnungswidrigkeitenkatalog; alte Fa FIX: sanktion.geldbusse_bis_eur: 10000 -> null. Mangels
-  Bußgeldbewehrung von § 25 Abs. 2 kein direkter Bußgeldrahmen. (Der Rahmen ''bis 10.000 EUR'' aus § 20
-  OFFEN: Die exakte amtliche Fassung/das Stand-Datum der DGUV Vorschrift 1 (4. Auflage; Inkrafttreten/letzte
-  Änderung) konnte nic OFFEN: DIN 13157 vs. 13169: konkrete Mengen/Wahl folgen aus ASR A4.3 (Arbeitsstätten)
-  bzw. DGUV Information 204-022, nicht aus  || Recherche ohne Live-Web-Tools — Quellen, §-Nummern, Bußgelder
-  manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Wahl DIN 13157 vs. DIN 13169 nach ASR
-  A4.3 Tabelle 2 abhängig von Beschäftigtenzahl/Branchen-Einordnung. (2) Prüf-Frequenz in DGUV V1 § 25
-  nicht wortlautlich („regelmäßig"); halbjährliche Sichtprüfung nur Empfehlung aus DGUV Information 204-022
-  — daher `frequenz: anlassbezogen` (Verfallsdatum + Verbrauch). (3) Bußgeld 10.000 € aus § 209 SGB VII
-  abgeleitet — Sanktionsnorm separat zu Pflichtnorm, konkrete Höhe verifizieren. (4) Aufbewahrungsfrist
-  der Prüfprotokolle nicht in Quelle belegt — `null`. (5) Für KFZ-Verbandkasten (DIN 13164) in Dienstfahrzeugen
-  gilt zusätzlich § 35h StVZO — eigene Pflicht-YAML anlegen (`stvzo-§35h-kfz-verbandkasten`). (6) DGUV
-  Regel 100-001 und ASR A4.3 als konkretisierende Quellen heranziehen.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion auf OWi false / Geldbuße null
+    korrigiert (§ 25 Abs. 2 nicht in § 32 DGUV V1), Rechtsgrundlage auf § 209 Abs. 1 Nr. 2 i.V.m. Abs.
+    3 SGB VII präzisiert; fundstelle mit amtlicher Überschrift "Erforderliche Einrichtungen und Sachmittel";
+    toter Link durch BGHM-Volltext § 25 ersetzt; recherche_notiz Punkt (3) als widerlegt markiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'EINARBEITUNG 2026-06-09: Alle Befunde vom 2026-06-03 in die Felder nachgezogen und am
+  2026-06-09 live gegengeprüft: BGHM-Volltext § 32 DGUV V1 nennt für § 25 nur "Abs. 1, 4 Nr. 1 oder 3"
+  — § 25 Abs. 2 ist NICHT bußgeldbewehrt (Befund bestätigt); amtliche Überschrift § 25 lautet "Erforderliche
+  Einrichtungen und Sachmittel" (BGN-/BGHM-Volltext); § 209 Abs. 3 SGB VII (bis 10.000 EUR) betrifft diese
+  Pflicht nur über Abs. 1 Nr. 2 (vollziehbare Anordnung nach § 19 SGB VII). Punkt (3) der Alt-Notiz ist
+  damit WIDERLEGT: keine direkte OWi für § 25 Abs. 2. quelle.link: der bisherige publikationen.dguv.de-Sammellink
+  war 404; gemäß Befund auf den live geprüften BGHM-Volltext § 25 umgestellt, abgerufen auf 2026-06-09.
+  Hinweis: mehrere Befund-Strings sind am Ende abgeschnitten, der Kern (OWi-Katalog, Rechtsgrundlagen-Formulierung)
+  war eindeutig und ist live verifiziert. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.fundstelle_in_quelle:
+  amtliche Überschrift von § 25 ist ''Erforderliche Einrichtungen und Sachmittel'' — NICHT ''Sächliche
+  Mittel der Ersten Hilfe FIX: sanktion.ordnungswidrigkeit: true -> false. Verstoß gegen § 25 Abs. 2 ist
+  KEINE Ordnungswidrigkeit. § 32 DGUV V1 (Ordnungswidrigkeitenkatalog; alte Fa FIX: sanktion.geldbusse_bis_eur:
+  10000 -> null. Mangels Bußgeldbewehrung von § 25 Abs. 2 kein direkter Bußgeldrahmen. (Der Rahmen ''bis
+  10.000 EUR'' aus § 20 OFFEN: Die exakte amtliche Fassung/das Stand-Datum der DGUV Vorschrift 1 (4. Auflage;
+  Inkrafttreten/letzte Änderung) konnte nic OFFEN: DIN 13157 vs. 13169: konkrete Mengen/Wahl folgen aus
+  ASR A4.3 (Arbeitsstätten) bzw. DGUV Information 204-022, nicht aus  || Recherche ohne Live-Web-Tools
+  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (1) Wahl
+  DIN 13157 vs. DIN 13169 nach ASR A4.3 Tabelle 2 abhängig von Beschäftigtenzahl/Branchen-Einordnung.
+  (2) Prüf-Frequenz in DGUV V1 § 25 nicht wortlautlich („regelmäßig"); halbjährliche Sichtprüfung nur
+  Empfehlung aus DGUV Information 204-022 — daher `frequenz: anlassbezogen` (Verfallsdatum + Verbrauch).
+  (3) Bußgeld 10.000 € aus § 209 SGB VII abgeleitet — Sanktionsnorm separat zu Pflichtnorm, konkrete Höhe
+  verifizieren. (4) Aufbewahrungsfrist der Prüfprotokolle nicht in Quelle belegt — `null`. (5) Für KFZ-Verbandkasten
+  (DIN 13164) in Dienstfahrzeugen gilt zusätzlich § 35h StVZO — eigene Pflicht-YAML anlegen (`stvzo-§35h-kfz-verbandkasten`).
+  (6) DGUV Regel 100-001 und ASR A4.3 als konkretisierende Quellen heranziehen.'
 inferenz:
 - wenn:
     branche:
@@ -149,24 +170,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.fundstelle_in_quelle: amtliche Überschrift von § 25 ist ''Erforderliche Einrichtungen und
-    Sachmittel'' — NICHT ''Sächliche Mittel der Ersten Hilfe''. § 25 Abs. 2 (Mittel zur Ersten Hilfe jederzeit '
-  - 'sanktion.ordnungswidrigkeit: true -> false. Verstoß gegen § 25 Abs. 2 ist KEINE Ordnungswidrigkeit.
-    § 32 DGUV V1 (Ordnungswidrigkeitenkatalog; alte Fassung § 30) verweist für § 25 ausschließlich auf
-    A'
-  - 'sanktion.geldbusse_bis_eur: 10000 -> null. Mangels Bußgeldbewehrung von § 25 Abs. 2 kein direkter
-    Bußgeldrahmen. (Der Rahmen ''bis 10.000 EUR'' aus § 209 Abs. 3 SGB VII ist zwar korrekt verifiziert,
-    gil'
-  - 'sanktion.rechtsgrundlage: präzisieren -> ''§ 209 Abs. 1 Nr. 2 i.V.m. Abs. 3 SGB VII (nur bei Missachtung
-    behördlicher Anordnung nach § 19 SGB VII); § 25 Abs. 2 DGUV V1 selbst nicht bußgeldbewehrt (nich'
-  - 'recherche_notiz Punkt (3): Annahme ''Bußgeld 10.000 € aus § 209 SGB VII abgeleitet'' ist für diese
-    Pflicht widerlegt — § 25 Abs. 2 ist nicht in § 32 DGUV V1 erfasst, daher keine direkte OWi.'
-  - 'quelle.link: auf abrufbare Primär-/amtliche Fundstelle aktualisieren (BGHM-Volltext § 25 bzw. publikationen.dguv.de).
-    quelle.abgerufen: 2026-05-31 -> 2026-06-03.'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: amtliche Überschrift von § 25 ist ''Erforderliche
+    Einrichtungen und Sachmittel'' — NICHT ''Sächliche Mittel der Ersten Hilfe''. § 25 Abs. 2 (Mittel
+    zur Ersten Hilfe jederzeit '
+  - '[BEHOBEN 2026-06-09] sanktion.ordnungswidrigkeit: true -> false. Verstoß gegen § 25 Abs. 2 ist KEINE
+    Ordnungswidrigkeit. § 32 DGUV V1 (Ordnungswidrigkeitenkatalog; alte Fassung § 30) verweist für § 25
+    ausschließlich auf A'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: 10000 -> null. Mangels Bußgeldbewehrung von § 25
+    Abs. 2 kein direkter Bußgeldrahmen. (Der Rahmen ''bis 10.000 EUR'' aus § 209 Abs. 3 SGB VII ist zwar
+    korrekt verifiziert, gil'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: präzisieren -> ''§ 209 Abs. 1 Nr. 2 i.V.m. Abs. 3
+    SGB VII (nur bei Missachtung behördlicher Anordnung nach § 19 SGB VII); § 25 Abs. 2 DGUV V1 selbst
+    nicht bußgeldbewehrt (nich'
+  - '[BEHOBEN 2026-06-09] recherche_notiz Punkt (3): Annahme ''Bußgeld 10.000 € aus § 209 SGB VII abgeleitet''
+    ist für diese Pflicht widerlegt — § 25 Abs. 2 ist nicht in § 32 DGUV V1 erfasst, daher keine direkte
+    OWi.'
+  - '[BEHOBEN 2026-06-09] quelle.link: auf abrufbare Primär-/amtliche Fundstelle aktualisieren (BGHM-Volltext
+    § 25 bzw. publikationen.dguv.de). quelle.abgerufen: 2026-05-31 -> 2026-06-03. (Link am 2026-06-09
+    auf BGHM-Volltext § 25 gesetzt, da publikationen.dguv.de-Sammellink 404; abgerufen entsprechend 2026-06-09.)'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

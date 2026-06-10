@@ -60,11 +60,15 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-06-03'
   aenderung: materialisiert aus 16-Länder-VF-Recherche (§75 SGB XI), Saarland
   bearbeiter: mdqpr-16laender-vf-workflow
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 validierung:
   modell: 16-Länder-VF Workflow — adversariale Gegenprüfung (source_confirmed/currency), claude-opus-4-x
   datum: '2026-06-03'
@@ -97,3 +101,8 @@ recherche_notiz: '16-Länder-Phase (QB3.3 verantwortliche Fachkraft). | OFFEN: D
   (§ 71 Abs. 3 SGB XI)'', die bundeseinheitliche MuG | OFFEN: Das Stellensplitting 0,75+0,25 VZAE (§ 17
   Abs. 5 d) ist textlich in den Kontext des raeumlichen Verbunds mit einer Tagespflege gestellt. Ob diese
   Aufteilungsmoeglichkeit auch fuer einen reinen, allein'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

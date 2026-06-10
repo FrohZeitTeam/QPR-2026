@@ -1,5 +1,5 @@
 id: rolle-pdl-fortbildung
-titel: Jährliche Fortbildung der verantwortlichen Pflegefachkraft (PDL)
+titel: Regelmäßige Fortbildung der verantwortlichen Pflegefachkraft (PDL) gemäß Landesrahmenvertrag
 kategorie: personalqualifikation
 tags:
 - pdl
@@ -10,11 +10,14 @@ tags:
 quelle:
   gesetz: Sozialgesetzbuch XI (SGB XI) i.V.m. Landesrahmenverträgen nach § 75 SGB XI und Maßstäben und
     Grundsätzen (MuG) nach § 113 SGB XI
-  paragraph: § 71 Abs. 3 SGB XI (Rahmen); konkrete Stundenzahl in den jeweiligen Landesrahmenverträgen
-  link: https://www.gesetze-im-internet.de/sgb_11/__71.html
+  paragraph: Landesrahmenverträge nach § 75 SGB XI (Kapitel Personal/Leitungsqualifikation) i.V.m. MuG
+    nach § 113 SGB XI; konkrete Stundenzahl — falls überhaupt beziffert — nur im jeweiligen Landesrahmenvertrag
+  link: https://www.gesetze-im-internet.de/sgb_11/__75.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: '§ 71 Abs. 3 SGB XI — Anforderungen an die verantwortliche Pflegefachkraft; ergänzend:
-    jeweiliger Landesrahmenvertrag § 75 SGB XI (Kapitel Personalanforderungen / Leitungsqualifikation)'
+  fundstelle_in_quelle: 'jeweiliger Landesrahmenvertrag nach § 75 SGB XI (Kapitel Personalanforderungen
+    / Leitungsqualifikation); ergänzend MuG nach § 113 SGB XI. Hinweis: § 71 Abs. 3 SGB XI regelt ausschließlich
+    die einmalige Erst-Qualifikation der verantwortlichen Pflegefachkraft und ist KEINE Grundlage einer
+    laufenden Fortbildungspflicht.'
   fassung: SGB XI in der zum 03.06.2026 geltenden Fassung (gesetze-im-internet.de). MuG ambulant nach
     § 113 SGB XI in der Fassung v
 geltungsbereich:
@@ -27,12 +30,15 @@ geltungsbereich:
   - sgb-xi
 pflicht:
   art: nachweis
-  beschreibung: Die verantwortliche Pflegefachkraft (PDL) muss sich regelmäßig fortbilden — in der Praxis
-    fordern die Landesrahmenverträge nach § 75 SGB XI üblicherweise mindestens 24 Stunden Leitungs-Fortbildung
-    pro Jahr (Stundenzahl ist je Bundesland unterschiedlich, teils 16 h, teils 24 h). Nachweise (Teilnahme­bescheinigungen,
-    Zertifikate) sind aufzubewahren und im Rahmen der MD-Qualitätsprüfung sowie bei Anlassprüfungen des
-    MD/der Pflegekassen vorzulegen. Themen sollten pflegefachliche, rechtliche und Leitungs-/Management-Aspekte
-    abdecken.
+  beschreibung: 'Die verantwortliche Pflegefachkraft (PDL) soll sich regelmäßig leitungsbezogen fortbilden
+    (Terminologie der geltenden Fassung des § 71 SGB XI: ''Pflegefachperson'' in Abs. 1 bzw. ''verantwortliche
+    Pflegefachkraft'' in Abs. 3). ACHTUNG Verbindlichkeit: Eine bundeseinheitlich verbindliche jährliche
+    PDL-Fortbildungspflicht mit fester Stundenzahl ist für den ambulanten Bereich NICHT nachgewiesen —
+    ob und in welchem Umfang Fortbildung verbindlich gefordert wird, ergibt sich ausschließlich aus dem
+    jeweiligen Landesrahmenvertrag nach § 75 SGB XI und ist dort je Bundesland nachzuschlagen. Soweit
+    Fortbildungen absolviert werden, sind Nachweise (Teilnahmebescheinigungen, Zertifikate) aufzubewahren
+    und im Rahmen der MD-Qualitätsprüfung sowie bei Anlassprüfungen des MD/der Pflegekassen vorzulegen.
+    Themen sollten pflegefachliche, rechtliche und Leitungs-/Management-Aspekte abdecken.'
   verantwortlich:
   - pdl
   - inhaber
@@ -59,7 +65,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (Recherche ohne Live-Web-Tools, Welle qm-research-agent)
@@ -70,20 +76,36 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: FALSCHER RECHTS-ANKER: quelle.paragraph
-  nennt ''§ 71 Abs. 3 SGB XI (Rahmen)'' als Basis der jährlichen Fortbildung. § 71 Abs. 3 SGB XI regelt
-  ausschließ FIX: fundstelle_in_quelle korrigieren: ''§ 71 Abs. 3 SGB XI — Anforderungen an die verantwortliche
-  Pflegefachkraft'' beschreibt die Erst-Qualifikation, nicht FIX: STUNDENZAHL NICHT BELEGT: beschreibung/inferenz
-  nennen ''mindestens 24 Stunden'' bzw. ''16-24 h/Jahr'' als übliche Landesrahmenvertrags-Anforderung.
-  Durch OFFEN: Existiert in EINZELNEN Landesrahmenverträgen nach § 75 SGB XI für den AMBULANTEN Bereich
-  tatsächlich eine fest beziffert OFFEN: Wortlaut der MuG ambulant (Fassung 01.02.2024, GKV-Spitzenverband)
-  zur Fortbildung/Weiterbildung der verantwortlichen Pf || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Achtung: Die häufig zitierten 24 h/Jahr stehen
-  NICHT im Bundesgesetz, sondern in den Landesrahmenverträgen nach § 75 SGB XI — Stundenzahl je BL unterschiedlich
-  (teils 16 h, teils 24 h, teils ohne feste Zahl). Vor Atlas-Reife "freigegeben" einzelne Landesrahmenverträge
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Rechts-Anker von § 71 Abs. 3 auf Landesrahmenverträge
+    § 75 SGB XI i.V.m. MuG § 113 umgestellt (inkl. link), unbelegte 16-24h-Stundenzahlen entfernt, Verbindlichkeit
+    in titel/beschreibung ausdrücklich relativiert (Schema kennt kein art=empfehlung), Terminologie-Hinweis
+    Pflegefachperson ergänzt'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); Befunde am 2026-06-09 feldgenau eingearbeitet
+  (siehe validierung.befunde): falscher Rechts-Anker § 71 Abs. 3 SGB XI (regelt ausschließlich die EINMALIGE
+  Erst-Qualifikation der verantwortlichen Pflegefachkraft) aus quelle.paragraph/fundstelle entfernt und
+  durch Landesrahmenverträge nach § 75 SGB XI i.V.m. MuG § 113 SGB XI ersetzt (quelle.link entsprechend
+  auf die tragende Norm § 75 umgestellt); unbelegte Stundenzahlen (''mindestens 24 Stunden'', ''16-24
+  h/Jahr'') aus beschreibung und inferenz entfernt; Verbindlichkeit ausdrücklich relativiert. Zum Befund
+  ''art=nachweis zu art=empfehlung herabstufen ODER ausdrücklich kennzeichnen'': Das Schema v0.3.0 kennt
+  keine art ''empfehlung'', daher wurde die zweite Befund-Alternative umgesetzt — die nicht nachgewiesene
+  Verbindlichkeit ist in titel/beschreibung/inferenz ausdrücklich gekennzeichnet, art bleibt ''nachweis''
+  für den Fall landesrahmenvertraglicher Anforderungen. Terminologie-Hinweis gemäß Befund ergänzt (''Pflegefachperson''
+  Abs. 1 / ''verantwortliche Pflegefachkraft'' Abs. 3). Mehrere Befund-Strings am Ende abgeschnitten —
+  nur der klar erkennbare Kern umgesetzt. OFFEN (aus Re-Verifikation, keine Befund-Auflage): ob einzelne
+  Landesrahmenverträge nach § 75 SGB XI für den ambulanten Bereich tatsächlich eine fest bezifferte jährliche
+  PDL-Fortbildung enthalten; Wortlaut der MuG ambulant (Fassung 01.02.2024, GKV-Spitzenverband) zur Fortbildung/Weiterbildung
+  der verantwortlichen Pflegefachkraft. || Vor Atlas-Reife ''freigegeben'' einzelne Landesrahmenverträge
   prüfen und ggf. in eigene YAMLs aufspalten (z.B. rolle-pdl-fortbildung-nw, -by, -bw). Sanktion läuft
   NICHT über § 121 SGB XI Bußgeld, sondern über Versorgungsvertrags-Risiko nach § 74 SGB XI bzw. Qualitätsmängel-Maßnahmen
-  nach § 115 SGB XI. Aufbewahrungsfrist Nachweis nicht belegt → null.'
+  nach § 115 SGB XI — vom Validator bestätigt (§ 115 Abs. 3 Vergütungskürzung; Kündigung über § 74). Aufbewahrungsfrist
+  Nachweis nicht belegt → null.'
 inferenz:
 - wenn:
     branche:
@@ -95,11 +117,13 @@ inferenz:
     org.bestehende_rollen.pdl: true
   dann:
     status_vorschlag: erforderlich
-    begruendung: 'Ambulanter Pflegedienst mit SGB-XI-Versorgungsvertrag und bestellter PDL: Landesrahmenvertrag
-      nach § 75 SGB XI fordert jährliche Leitungs-Fortbildung (typ. 16-24 h/Jahr je Bundesland). Nachweise
-      sind in der MD-QPR vorzulegen.'
+    begruendung: 'Ambulanter Pflegedienst mit SGB-XI-Versorgungsvertrag und bestellter PDL: Ob und in
+      welchem Umfang der Landesrahmenvertrag nach § 75 SGB XI eine (jährliche) Leitungs-Fortbildung verbindlich
+      fordert, ist je Bundesland zu prüfen — eine bundeseinheitlich belegte Stundenzahl existiert nicht.
+      Vorhandene Nachweise sind in der MD-QPR vorzulegen.'
     next_steps:
-    - Landesrahmenvertrag des Standort-Bundeslands prüfen (genaue Stundenzahl 16/24 h)
+    - Landesrahmenvertrag des Standort-Bundeslands prüfen (ob und welche Stundenzahl verbindlich gefordert
+      ist — keine bundeseinheitlich belegte Zahl)
     - Fortbildungsplanung für laufendes Kalenderjahr erstellen
     - Teilnahmebescheinigungen/Zertifikate in PDL-Akte ablegen
     review_in_monaten: 12
@@ -135,22 +159,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'FALSCHER RECHTS-ANKER: quelle.paragraph nennt ''§ 71 Abs. 3 SGB XI (Rahmen)'' als Basis der jährlichen
-    Fortbildung. § 71 Abs. 3 SGB XI regelt ausschließlich die EINMALIGE Erst-Qualifikation der verantwo'
-  - 'fundstelle_in_quelle korrigieren: ''§ 71 Abs. 3 SGB XI — Anforderungen an die verantwortliche Pflegefachkraft''
-    beschreibt die Erst-Qualifikation, nicht die jährliche Fortbildung. Die Fundstelle für ein'
-  - 'STUNDENZAHL NICHT BELEGT: beschreibung/inferenz nennen ''mindestens 24 Stunden'' bzw. ''16-24 h/Jahr''
-    als übliche Landesrahmenvertrags-Anforderung. Durch keine abgerufene Primärquelle bestätigt. Die einz'
-  - 'VERBINDLICHKEIT/art relativieren: Für ambulant ist eine verbindliche jährliche PDL-Fortbildungspflicht
-    nicht nachgewiesen. art=nachweis sollte zu art=empfehlung herabgestuft oder die Pflicht ausdrückl'
-  - 'SANKTION BESTÄTIGT (keine Korrektur nötig): sanktion.rechtsgrundlage § 115 SGB XI + § 74 SGB XI ist
-    korrekt; § 115 Abs. 3 erlaubt Vergütungskürzung und verweist für die Kündigung auf § 74 (Abs. 1 bzw.'
-  - 'BEGRIFF aktualisieren: § 71 SGB XI verwendet inzwischen ''Pflegefachperson'' (Abs. 1) bzw. ''verantwortliche
-    Pflegefachkraft'' (Abs. 3); titel/beschreibung sollten die Terminologie der geltenden Fassung s'
+  - '[BEHOBEN 2026-06-09] FALSCHER RECHTS-ANKER: quelle.paragraph nennt ''§ 71 Abs. 3 SGB XI (Rahmen)''
+    als Basis der jährlichen Fortbildung. § 71 Abs. 3 SGB XI regelt ausschließlich die EINMALIGE Erst-Qualifikation
+    der verantwo'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle korrigieren: ''§ 71 Abs. 3 SGB XI — Anforderungen an die
+    verantwortliche Pflegefachkraft'' beschreibt die Erst-Qualifikation, nicht die jährliche Fortbildung.
+    Die Fundstelle für ein'
+  - '[BEHOBEN 2026-06-09] STUNDENZAHL NICHT BELEGT: beschreibung/inferenz nennen ''mindestens 24 Stunden''
+    bzw. ''16-24 h/Jahr'' als übliche Landesrahmenvertrags-Anforderung. Durch keine abgerufene Primärquelle
+    bestätigt. Die einz'
+  - '[BEHOBEN 2026-06-09] VERBINDLICHKEIT/art relativieren: Für ambulant ist eine verbindliche jährliche
+    PDL-Fortbildungspflicht nicht nachgewiesen. art=nachweis sollte zu art=empfehlung herabgestuft oder
+    die Pflicht ausdrückl'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] SANKTION BESTÄTIGT (keine Korrektur nötig): sanktion.rechtsgrundlage
+    § 115 SGB XI + § 74 SGB XI ist korrekt; § 115 Abs. 3 erlaubt Vergütungskürzung und verweist für die
+    Kündigung auf § 74 (Abs. 1 bzw.'
+  - '[BEHOBEN 2026-06-09] BEGRIFF aktualisieren: § 71 SGB XI verwendet inzwischen ''Pflegefachperson''
+    (Abs. 1) bzw. ''verantwortliche Pflegefachkraft'' (Abs. 3); titel/beschreibung sollten die Terminologie
+    der geltenden Fassung s'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

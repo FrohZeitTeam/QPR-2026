@@ -13,7 +13,7 @@ quelle:
   link: https://www.gesetze-im-internet.de/arbschg/__3.html
   abgerufen: '2026-06-03'
   fundstelle_in_quelle: ArbSchG § 3 Abs. 2 Nr. 1 (Organisationspflicht); BAG, Beschluss vom 13.09.2022
-    - 1 ABR 22/21, Rn. 26 ff. (Auslegung)
+    - 1 ABR 22/21, Rn. 26 ff. (laut Volltext) (Auslegung)
   fassung: ArbSchG i.d.F. der Bekanntmachung; § 3 unverändert (Stand 06/2026). ArbZG-Novelle (§ 16 Abs.
     2 n.F. zur elektronischen V
 geltungsbereich:
@@ -53,8 +53,10 @@ sanktion:
   ordnungswidrigkeit: true
   geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: § 22 Abs. 1 Nr. 9 ArbZG (bis 30.000 EUR, betrifft enge ArbZG-§-16-Aufzeichnung) und
-    § 25 ArbSchG (bis 25.000 EUR, nur bei Missachtung vollziehbarer Anordnung der Arbeitsschutzbehörde)
+  rechtsgrundlage: § 22 Abs. 1 Nr. 9 ArbZG (bis 30.000 EUR nach § 22 Abs. 2 ArbZG, betrifft enge ArbZG-§-16-Aufzeichnung)
+    und § 25 Abs. 1 Nr. 2 Buchst. a i.V.m. § 22 Abs. 3 ArbSchG (bis 30.000 EUR nach § 25 Abs. 2 ArbSchG,
+    nur bei Missachtung vollziehbarer Anordnung der Arbeitsschutzbehörde — § 25 ArbSchG enthält keinen
+    direkten Bußgeldtatbestand für Verstöße gegen § 3 ArbSchG)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -67,7 +69,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: 'initial erfasst (Recherche ohne Live-Web-Tools, Wave: lebenszyklus)'
@@ -83,46 +85,65 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: ''§ 25 ArbSchG
-  (bis 25.000 EUR ...)'' KORRIGIEREN auf ''§ 25 ArbSchG (bis 30.000 EUR)''. § 25 Abs. 2 i.V.m. Abs. 1
-  Nr. 2 Buchst. FIX: sanktion.geldbusse_bis_eur: 30000 bleibt korrekt — beide einschlägigen Normen (§
-  22 Abs. 2 ArbZG und § 25 Abs. 2 ArbSchG) kappen bei 30.000 EUR; die i FIX: sanktion.rechtsgrundlage
-  / recherche_notiz: Präzisierung empfohlen — § 25 ArbSchG enthält KEINEN direkten Bußgeldtatbestand für
-  Verstöße gegen § 3 Arb OFFEN: Aufbewahrungsfrist (nachweis.aufbewahrung_jahre: 2): Für § 16 Abs. 2 ArbZG
-  gilt eine 2-Jahres-Frist; eine eigenständige  OFFEN: Exakte BAG-Randnummer (Rn. 26 ff.) nicht ziffergenau
-  gegen den Entscheidungsvolltext verifiziert (nur Pressemitteilung/S || Recherche ohne Live-Web-Tools
-  — Quellen, §-Nummern, Bußgelder manuell verifizieren vor Atlas-Reife review. Primärer Rechtsanker ist
-  ArbSchG § 3 Abs. 2 Nr. 1 i.V.m. BAG 1 ABR 22/21 vom 13.09.2022 (CCOO-Anknüpfung EuGH C-55/18). ArbZG
-  § 16 in aktueller Fassung deckt nur Überstunden-/Sonntagsaufzeichnung — geplante Novelle (§ 16 Abs.
-  2 ArbZG n.F., Referentenentwurf BMAS 04/2023) würde Vollerfassung kodifizieren; Inkrafttreten vor Atlas-Reife
-  prüfen. Sanktionsfeld konservativ befüllt: direkte Bußgeldnorm für „keine Vollerfassung" fehlt; § 22
-  ArbZG greift nur für die enge ArbZG-§-16-Pflicht, § 25 ArbSchG nur nach behördlicher Anordnung. Aufbewahrungsfrist
-  2 Jahre analog ArbZG/MiLoG (offene Frage). Form Papier ODER elektronisch zulässig — format=digital-signiert
-  ist Produkt-Empfehlung, nicht gesetzliche Vorgabe.'
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion.rechtsgrundlage auf 30.000 EUR
+    (§ 25 Abs. 2 i.V.m. Abs. 1 Nr. 2 Buchst. a ArbSchG) korrigiert und präzisiert (kein direkter Bußgeldtatbestand
+    für § 3 ArbSchG, nur nach vollziehbarer Anordnung); BAG-Rn. 26 ff. als ''laut Volltext'' gekennzeichnet;
+    Sekundäranker § 16 Abs. 2 ArbZG in Notiz klargestellt; geldbusse_bis_eur=30000 und abgerufen=2026-06-03
+    als bereits korrekt geprüft'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen); BEFUNDE EINGEARBEITET 2026-06-09 (Audit-Trail
+  in validierung.befunde): sanktion.rechtsgrundlage korrigiert — § 25 Abs. 2 i.V.m. Abs. 1 Nr. 2 Buchst.
+  a ArbSchG nennt wörtlich 30.000 EUR (nicht 25.000 EUR); zugleich präzisiert, dass § 25 ArbSchG KEINEN
+  direkten Bußgeldtatbestand für Verstöße gegen § 3 ArbSchG (Grundpflichten) enthält, sondern erst nach
+  vollziehbarer behördlicher Anordnung (§ 22 Abs. 3 ArbSchG) greift (Befund-String am Ende abgeschnitten).
+  sanktion.geldbusse_bis_eur=30000 bestätigt — beide einschlägigen Normen (§ 22 Abs. 2 ArbZG und § 25
+  Abs. 2 ArbSchG) kappen bei 30.000 EUR. BAG-Randnummer als ''Rn. 26 ff. (laut Volltext)'' gekennzeichnet
+  — nicht ziffergenau gegen den Entscheidungsvolltext verifiziert. quelle.abgerufen war bereits auf 2026-06-03
+  aktualisiert. Klarstellung Sekundäranker: § 16 ArbZG enthält in aktueller Fassung (Abs. 2) bereits eine
+  Aufzeichnungspflicht, diese ist aber auf die über die werktägliche Arbeitszeit hinausgehende Arbeitszeit
+  (Überstunden) sowie Sonn-/Feiertagsarbeit beschränkt — keine Vollerfassung (Befund-String am Ende abgeschnitten).
+  Primärer Rechtsanker bleibt ArbSchG § 3 Abs. 2 Nr. 1 i.V.m. BAG 1 ABR 22/21 vom 13.09.2022 (CCOO-Anknüpfung
+  EuGH C-55/18). OFFEN: Aufbewahrungsfrist (nachweis.aufbewahrung_jahre: 2): für § 16 Abs. 2 ArbZG gilt
+  eine 2-Jahres-Frist; eine eigenständige ArbSchG-Frist fehlt — 2 Jahre als robuste Untergrenze analog
+  ArbZG/MiLoG. OFFEN: geplante ArbZG-Novelle (§ 16 Abs. 2 n.F., Vollerfassung/elektronische Form): Inkrafttreten
+  vor Atlas-Reife prüfen. Form Papier ODER elektronisch zulässig — format=digital-signiert ist Produkt-Empfehlung,
+  nicht gesetzliche Vorgabe.'
 alias_of: arbschg-arbeitszeit-dokumentation
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Arbeitsschutz) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage: ''§ 25 ArbSchG (bis 25.000 EUR ...)'' KORRIGIEREN auf ''§ 25 ArbSchG (bis
-    30.000 EUR)''. § 25 Abs. 2 i.V.m. Abs. 1 Nr. 2 Buchst. a ArbSchG nennt wörtlich ''dreißigtausend Euro''
-    — '
-  - 'sanktion.geldbusse_bis_eur: 30000 bleibt korrekt — beide einschlägigen Normen (§ 22 Abs. 2 ArbZG
-    und § 25 Abs. 2 ArbSchG) kappen bei 30.000 EUR; die im Freitext genannten 25.000 EUR widersprachen
-    dem '
-  - 'sanktion.rechtsgrundlage / recherche_notiz: Präzisierung empfohlen — § 25 ArbSchG enthält KEINEN
-    direkten Bußgeldtatbestand für Verstöße gegen § 3 ArbSchG (Grundpflichten). Sanktioniert werden nur
-    (a)'
-  - 'quelle.fundstelle_in_quelle: BAG-Randnummer ''Rn. 26 ff.'' ist plausibel, konnte über die Live-Quellen
-    nicht ziffergenau gegengeprüft werden — als ''Rn. 26 ff. (laut Volltext)'' kennzeichnen oder gegen
-    de'
-  - 'quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Re-Verifikationsdatum).'
-  - 'recherche_notiz / Sekundäranker: Klarstellen, dass § 16 ArbZG in aktueller Fassung (Abs. 2) bereits
-    eine Aufzeichnungspflicht enthält, diese aber auf über die werktägliche Arbeitszeit hinausgehende
-    Ar'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: ''§ 25 ArbSchG (bis 25.000 EUR ...)'' KORRIGIEREN
+    auf ''§ 25 ArbSchG (bis 30.000 EUR)''. § 25 Abs. 2 i.V.m. Abs. 1 Nr. 2 Buchst. a ArbSchG nennt wörtlich
+    ''dreißigtausend Euro'' — '
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] sanktion.geldbusse_bis_eur: 30000 bleibt korrekt — beide
+    einschlägigen Normen (§ 22 Abs. 2 ArbZG und § 25 Abs. 2 ArbSchG) kappen bei 30.000 EUR; die im Freitext
+    genannten 25.000 EUR widersprachen dem '
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage / recherche_notiz: Präzisierung empfohlen — § 25 ArbSchG
+    enthält KEINEN direkten Bußgeldtatbestand für Verstöße gegen § 3 ArbSchG (Grundpflichten). Sanktioniert
+    werden nur (a)'
+  - '[BEHOBEN 2026-06-09] quelle.fundstelle_in_quelle: BAG-Randnummer ''Rn. 26 ff.'' ist plausibel, konnte
+    über die Live-Quellen nicht ziffergenau gegengeprüft werden — als ''Rn. 26 ff. (laut Volltext)'' kennzeichnen
+    oder gegen de'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: ''2026-05-31'' auf ''2026-06-03'' aktualisieren
+    (Re-Verifikationsdatum).'
+  - '[BEHOBEN 2026-06-09] recherche_notiz / Sekundäranker: Klarstellen, dass § 16 ArbZG in aktueller Fassung
+    (Abs. 2) bereits eine Aufzeichnungspflicht enthält, diese aber auf über die werktägliche Arbeitszeit
+    hinausgehende Ar'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

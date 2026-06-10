@@ -7,13 +7,14 @@ tags:
 - mpbetreibv
 - mp-sicherheit
 quelle:
-  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV)
+  gesetz: Medizinprodukte-Betreiberverordnung (MPBetreibV) vom 14. Februar 2025
   paragraph: § 6
-  link: https://www.gesetze-im-internet.de/mpbetreibv/__6.html
+  link: https://www.gesetze-im-internet.de/mpbetreibv_2025/__6.html
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 6 (Beauftragte:r fuer Medizinproduktesicherheit; Schwelle und Aufgaben)
-  fassung: MPBetreibV in der seit 2025 geltenden Fassung (Pfad mpbetreibv_2025 auf gesetze-im-internet.de).
-    Alter Link mpbetreibv/_
+  fundstelle_in_quelle: § 6 (Beauftragte:r fuer Medizinproduktesicherheit; Schwelle und Aufgaben); § 6
+    Abs. 4 (Bekanntmachung einer Funktions-E-Mail-Adresse)
+  fassung: MPBetreibV in der seit 2025 geltenden Neufassung (Pfad mpbetreibv_2025 auf gesetze-im-internet.de);
+    alter Pfad mpbetreibv/__6.html liefert HTTP 404
 geltungsbereich:
   rechtsform:
   - alle
@@ -29,8 +30,9 @@ pflicht:
     anwenden, benennen eine:n Beauftragte:n fuer Medizinprodukte- sicherheit. Diese Person ist zentrale
     Ansprechperson fuer Behoerden, Hersteller und Mitarbeitende bei Sicherheitsthemen rund um Medizinprodukte
     (z.B. Ruecknahmeaktionen, Sicherheitsinformationen des Herstellers, interne Vorkommnis-Auswertung).
-    Name + Kontaktdaten muessen der zustaendigen Behoerde bekanntgegeben werden und auf der Website /
-    im Internet veroeffentlicht sein.
+    Nach § 6 Abs. 4 MPBetreibV muss eine Funktions-E-Mail-Adresse der/des Beauftragten auf der Internetseite
+    der Einrichtung oder in sonstiger geeigneter Weise bekannt gemacht werden; eine Pflicht zur Bekanntgabe
+    von Name und Kontaktdaten an die zustaendige Behoerde enthaelt § 6 nicht.
   verantwortlich:
   - inhaber
   frequenz: einmalig
@@ -41,16 +43,17 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 30000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: MPDG § 92 (Bussgeldvorschriften) — Hoechstbetrag ohne Live-Verifikation nicht eingetragen
+  rechtsgrundlage: § 19 Nr. 1 MPBetreibV (Beauftragte:r nicht bestimmt) bzw. § 19 Nr. 2 MPBetreibV (Funktions-E-Mail-Adresse
+    nicht bekannt gemacht) i.V.m. § 94 Abs. 2 Nr. 10 MPDG; Geldbusse bis 30.000 EUR nach § 94 Abs. 5 MPDG
 abhaengigkeiten: {}
 md_qpr_aspekt: {}
 status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (KI-Recherche ohne Live-Web-Tools, §-Nummerierung zu verifizieren — Aufgabenkontext
@@ -62,11 +65,28 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
-recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage: FALSCH ''MPDG
-  § 92 (Bussgeldvorschriften)''. § 92 MPDG sind die Strafvorschriften (kriminell), nicht einschlägig.
-  Korrekt: § 1 FIX: sanktion.geldbusse_bis_eur: war null — kann jetzt eingetragen werden: 30000 (§ 94
-  Absatz 5 MPDG: ''mit einer Geldbuße bis zu dreißigtausend Euro''; einh FIX: quelle.link: TOT (HTTP 404).
-  Alt: https://www.gesetze-im-internet.de/mpbetreibv/__6.html — neu/aktuell: https://www.gesetze-im-internet.de/mpbetreibv_
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: sanktion auf § 19 Nrn. 1/2 MPBetreibV
+    i.V.m. § 94 Abs. 2 Nr. 10 MPDG korrigiert und geldbusse_bis_eur 30000 eingetragen; toter Link durch
+    mpbetreibv_2025/__6.html ersetzt; falscher Behoerden-Melde-Tatbestand in beschreibung/inferenz durch
+    Funktions-E-Mail-Bekanntmachung nach § 6 Abs. 4 ersetzt; gesetz/fassung auf Neufassung 2025 praezisiert'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
+recherche_notiz: 'BEFUNDE EINGEARBEITET 2026-06-09: Alle Befunde umgesetzt. Zwei Befund-Strings waren
+  am Ende abgeschnitten und wurden gegen die Live-Primärquelle vervollständigt (gesetze-im-internet.de/mpbetreibv_2025,
+  Abruf 2026-06-09): (a) Sanktions-Kette = § 19 Nr. 1 MPBetreibV (entgegen § 6 Abs. 1 S. 1 kein:e Beauftragte:r)
+  bzw. Nr. 2 (entgegen § 6 Abs. 4 Funktions-E-Mail-Adresse nicht bekannt gemacht) i.V.m. § 94 Abs. 2 Nr.
+  10 MPDG, Hoechstbetrag 30.000 EUR nach § 94 Abs. 5 MPDG; (b) § 6 Abs. 4 verlangt Bekanntmachung der
+  Funktions-E-Mail-Adresse ''auf der Internetseite der Gesundheitseinrichtung oder in sonstiger geeigneter
+  Weise'' — keine Behoerden-Meldung. || RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: sanktion.rechtsgrundlage:
+  FALSCH ''MPDG § 92 (Bussgeldvorschriften)''. § 92 MPDG sind die Strafvorschriften (kriminell), nicht
+  einschlägig. Korrekt: § 1 FIX: sanktion.geldbusse_bis_eur: war null — kann jetzt eingetragen werden:
+  30000 (§ 94 Absatz 5 MPDG: ''mit einer Geldbuße bis zu dreißigtausend Euro''; einh FIX: quelle.link:
+  TOT (HTTP 404). Alt: https://www.gesetze-im-internet.de/mpbetreibv/__6.html — neu/aktuell: https://www.gesetze-im-internet.de/mpbetreibv_
   OFFEN: Begriff ''Beschäftigte'' wird in MPBetreibV/MPDG nicht legaldefiniert; ob Teilzeit/geringfügig/Leiharbeit
   voll zählen und  OFFEN: Genaue exakte Satznummerierung der Veröffentlichungspflicht (§ 6 Absatz 4 als
   ein Satz vs. mehrere Sätze) nicht satzgena || Recherche ohne Live-Web-Tools — Quellen-Links, §-Nummern
@@ -100,7 +120,8 @@ inferenz:
       keine Bestellpflicht, auch wenn Medizinprodukte angewendet werden.
     review_in_monaten: 6
     next_steps:
-    - Bei Wachstum ueber 20 MA Bestellung vorbereiten (Person + Behoerden-/Website-Veroeffentlichung)
+    - Bei Wachstum ueber 20 MA Bestellung vorbereiten (Person bestimmen + Funktions-E-Mail-Adresse bekannt
+      machen)
 - wenn:
     org.medizinprodukte_eigenbestand: true
     groesse.min_beschaeftigte:
@@ -112,32 +133,42 @@ inferenz:
   dann:
     status_vorschlag: erforderlich
     begruendung: 'Ambulanter/Intensivpflege-Dienst mit eigenem MP-Bestand und mehr als 20 Beschaeftigten
-      erfuellt alle Tatbestandsmerkmale des MPBetreibV § 6: Bestellung Beauftragte:r MP-Sicherheit, Behoerden-Meldung
-      und Veroeffentlichung Pflicht.'
+      erfuellt alle Tatbestandsmerkmale des MPBetreibV § 6: Bestellung Beauftragte:r MP-Sicherheit und
+      Bekanntmachung einer Funktions-E-Mail-Adresse (§ 6 Abs. 4) Pflicht.'
     next_steps:
     - Geeignete Person bestimmen (Sachkunde MP)
     - Bestellungsurkunde unterzeichnen
-    - Kontaktdaten an zustaendige Landesbehoerde melden
-    - Name + Kontakt auf Website veroeffentlichen
+    - Funktions-E-Mail-Adresse fuer die/den Beauftragte:n einrichten
+    - Funktions-E-Mail-Adresse auf der Internetseite oder in sonstiger geeigneter Weise bekannt machen
+      (§ 6 Abs. 4 MPBetreibV)
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Charge1) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'sanktion.rechtsgrundlage: FALSCH ''MPDG § 92 (Bussgeldvorschriften)''. § 92 MPDG sind die Strafvorschriften
-    (kriminell), nicht einschlägig. Korrekt: § 19 MPBetreibV (Ordnungswidrigkeiten) i.V.m. § 94 Ab'
-  - 'sanktion.geldbusse_bis_eur: war null — kann jetzt eingetragen werden: 30000 (§ 94 Absatz 5 MPDG:
-    ''mit einer Geldbuße bis zu dreißigtausend Euro''; einheitlicher Höchstbetrag, keine Differenzierung
-    nach'
-  - 'quelle.link: TOT (HTTP 404). Alt: https://www.gesetze-im-internet.de/mpbetreibv/__6.html — neu/aktuell:
-    https://www.gesetze-im-internet.de/mpbetreibv_2025/__6.html (Neufassung der MPBetreibV 2025).'
-  - 'pflicht.beschreibung: FALSCHE Tatbestandsangabe. § 6 enthält KEINE Pflicht, Name + Kontaktdaten der
-    zuständigen Behörde bekanntzugeben. § 6 Absatz 4 verlangt nur, eine FUNKTIONS-E-Mail-Adresse (nicht '
-  - 'quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03'' aktualisieren (Live-Re-Verifikation).'
-  - 'quelle.fassung/gesetz: präzisieren auf die seit 2025 geltende Neufassung (Pfad mpbetreibv_2025);
-    bisher ohne Fassungsangabe.'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage: FALSCH ''MPDG § 92 (Bussgeldvorschriften)''. § 92
+    MPDG sind die Strafvorschriften (kriminell), nicht einschlägig. Korrekt: § 19 MPBetreibV (Ordnungswidrigkeiten)
+    i.V.m. § 94 Ab'
+  - '[BEHOBEN 2026-06-09] sanktion.geldbusse_bis_eur: war null — kann jetzt eingetragen werden: 30000
+    (§ 94 Absatz 5 MPDG: ''mit einer Geldbuße bis zu dreißigtausend Euro''; einheitlicher Höchstbetrag,
+    keine Differenzierung nach'
+  - '[BEHOBEN 2026-06-09] quelle.link: TOT (HTTP 404). Alt: https://www.gesetze-im-internet.de/mpbetreibv/__6.html
+    — neu/aktuell: https://www.gesetze-im-internet.de/mpbetreibv_2025/__6.html (Neufassung der MPBetreibV
+    2025).'
+  - '[BEHOBEN 2026-06-09] pflicht.beschreibung: FALSCHE Tatbestandsangabe. § 6 enthält KEINE Pflicht,
+    Name + Kontaktdaten der zuständigen Behörde bekanntzugeben. § 6 Absatz 4 verlangt nur, eine FUNKTIONS-E-Mail-Adresse
+    (nicht '
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen: von ''2026-05-31'' auf ''2026-06-03''
+    aktualisieren (Live-Re-Verifikation).'
+  - '[BEHOBEN 2026-06-09] quelle.fassung/gesetz: präzisieren auf die seit 2025 geltende Neufassung (Pfad
+    mpbetreibv_2025); bisher ohne Fassungsangabe.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

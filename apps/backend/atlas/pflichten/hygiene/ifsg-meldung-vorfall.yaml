@@ -8,12 +8,14 @@ tags:
 - ifsg
 quelle:
   gesetz: Infektionsschutzgesetz (IfSG)
-  paragraph: §§ 6, 8, 9
+  paragraph: § 6 Abs. 1 Satz 1 Nr. 1, 2 und 5, § 8 Abs. 1 Nr. 7 i. V. m. § 8 Abs. 2 (Leitungs-Meldepflicht
+    subsidiär), § 9 Abs. 3 IfSG (Frist)
   link: https://www.gesetze-im-internet.de/ifsg/__8.html
   abgerufen: '2026-06-06'
-  fundstelle_in_quelle: '§ 6 (meldepflichtige Krankheiten), § 8 (zur Meldung verpflichtete Personen, u.a.
-    Leiter sonstiger Pflege-Einrichtungen), § 9 Abs. 3 (Frist: unverzüglich, spätestens 24 Stunden nach
-    Kenntnis)'
+  fundstelle_in_quelle: '§ 6 (meldepflichtige Krankheiten); § 8 Abs. 1 Nr. 7 (die Leiter der in § 35 Abs.
+    1 Satz 1 und § 36 Abs. 1 IfSG genannten Einrichtungen — NICHT ''Leiter sonstiger Pflege-Einrichtungen'';
+    greift nur im Fall des § 6 Abs. 1 Satz 1 Nr. 1, 2 und 5); § 8 Abs. 2 (Subsidiarität gegenüber ärztlicher
+    Meldung); § 9 Abs. 3 (Frist: unverzüglich, spätestens 24 Stunden nach Kenntnis; vgl. https://www.gesetze-im-internet.de/ifsg/__9.html)'
   fassung: IfSG i.d.F. der Bekanntmachung, geltende Fassung Stand 2026-06-06 (gesetze-im-internet.de /
     juris)
 geltungsbereich:
@@ -28,13 +30,17 @@ geltungsbereich:
   bundesland: alle
 pflicht:
   art: meldung
-  beschreibung: Wenn im Pflegedienst der Verdacht, die Erkrankung oder der Tod an einer nach § 6 IfSG
+  beschreibung: 'Wenn im Pflegedienst der Verdacht, die Erkrankung oder der Tod an einer nach § 6 IfSG
     meldepflichtigen Krankheit auftritt (z.B. Masern, Tuberkulose, Norovirus-Ausbruch, COVID-19, Pertussis,
     Meningokokken, EHEC u.a.), muss die Einrichtungsleitung (PDL) das zuständige Gesundheitsamt unverzüglich,
-    spätestens innerhalb von 24 Stunden nach Kenntnisnahme, namentlich melden. Die aktuelle Liste der
+    spätestens innerhalb von 24 Stunden nach Kenntnisnahme, namentlich melden. Diese Leitungs-Meldepflicht
+    ist allerdings nachrangig: Nach § 8 Abs. 2 IfSG sind die in § 8 Abs. 1 Nr. 5 bis 7 bezeichneten Personen
+    (also auch die PDL) nur meldepflichtig, wenn ein Arzt nicht hinzugezogen wurde. Zudem greift die Leiter-Meldepflicht
+    nach § 8 Abs. 1 Nr. 7 IfSG nur im Fall des § 6 Abs. 1 Satz 1 Nr. 1, 2 und 5 — nicht für den gesamten
+    § 6-Katalog; die obige Beispielliste ist daraufhin im Einzelfall zu prüfen. Die aktuelle Liste der
     meldepflichtigen Krankheiten nach § 6 IfSG muss im Dienst bekannt und griffbereit sein (z.B. als Aushang/Handout
     für PDL und Tour-Leitungen). Meldung erfolgt mit dem amtlichen Meldebogen oder über DEMIS, sofern
-    angebunden.
+    angebunden.'
   verantwortlich:
   - pdl
   - hygienebeauftragte
@@ -48,10 +54,9 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 25000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: IfSG § 73 (Bußgeldvorschriften — konkrete Höhe je Tatbestand zu prüfen, Bandbreite
-    2.500–25.000 EUR)
+  rechtsgrundlage: § 73 Abs. 1a Nr. 2 i. V. m. § 73 Abs. 2 IfSG (Höchstbuße 25.000 EUR, verifiziert 2026-06-06)
   weitere_folgen:
   - haftpflicht
 abhaengigkeiten:
@@ -64,7 +69,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst
@@ -75,6 +80,20 @@ historie:
     dokumentiert
   bearbeiter: atlas-reverify-workflow
   quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: quelle.paragraph und fundstelle_in_quelle
+    präzisiert (§ 8 Abs. 1 Nr. 7 → § 35 Abs. 1 S. 1 / § 36 Abs. 1, nicht ''sonstige Pflege-Einrichtungen'';
+    Scope nur § 6 Abs. 1 S. 1 Nr. 1, 2, 5); Subsidiarität/Nachrangigkeit § 8 Abs. 2 in beschreibung ergänzt;
+    sanktion auf 25.000 EUR und § 73 Abs. 1a Nr. 2 i.V.m. Abs. 2 IfSG korrigiert (irreführende Bandbreite
+    entfernt); § 9-Link in fundstelle ergänzt. Nachtrag 2026-06-09: Rest-Inkonsistenzen bereinigt — inferenz-Paraphrasen
+    zu § 8 Abs. 1 Nr. 7 auf den verifizierten Wortlaut (§ 35 Abs. 1 S. 1 / § 36 Abs. 1 IfSG) korrigiert;
+    überholte recherche_notiz-Aussagen (geldbusse_bis_eur=null, offene Punkte a/b) nachgezogen.'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
+  quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragraph: ''§§ 6, 8, 9'' ist
   zu grob — präzise tragende Norm für die Meldepflicht der PDL/Einrichtungsleitung ist § 8 Abs. 1 Nr.
   7 i.V.m. § 8 Ab FIX: fundstelle_in_quelle FALSCH: § 8 Abs. 1 Nr. 7 lautet NICHT ''Leiter sonstiger Pflege-Einrichtungen'',
@@ -83,14 +102,17 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: quelle.paragrap
   Genaue Subsumtion von Hospiz / betreutes Wohnen / Pflege-WG (§ 38a SGB XI) unter § 35 Abs. 1 Satz 1
   bzw. § 36 Abs. 1 IfS OFFEN: DEMIS-Anbindungspflicht für ambulante Pflegedienste: DEMIS-Meldepflicht
   trifft v.a. Ärzte/Labore (§ 14 IfSG); ob/ab wann || Recherche ohne Live-Web-Tools — Quellen, §-Nummern,
-  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (a) exakte Subsumtion ambulanter
-  Pflegedienste unter § 8 Abs. 1 Nr. 7 IfSG (Leiter sonstiger Einrichtungen zur Pflege) gegen aktuellen
-  IfSG-Volltext prüfen; (b) konkrete Bußgeldhöhe nach § 73 IfSG je nach Tatbestand (Verstoß gegen § 8
-  vs. § 9 IfSG); (c) Pflicht-/Optionsstatus DEMIS-Anbindung für Pflegedienste klären; (d) Aufbewahrungsfrist
-  für Meldedurchschriften ist im IfSG nicht geregelt — Praxiswert (10 J. analog Patientenakte) wäre Empfehlung,
-  keine Pflicht. Sanktionsgrundlage § 73 IfSG ist Norm-belegt, exakter Betrag NICHT — daher geldbusse_bis_eur=null.
-  Strafrechtsrisiko nach § 74 IfSG (Freiheitsstrafe bei vorsätzlicher Verbreitung) bewusst NICHT in YAML
-  — qualifizierter Tatbestand, gehört in separate Pflicht-Kategorie strafrechtsrisiko.'
+  Bußgelder manuell verifizieren vor Atlas-Reife review. Offene Punkte: (a) GEKLÄRT 2026-06-09: § 8 Abs.
+  1 Nr. 7 IfSG erfasst die Leiter der in § 35 Abs. 1 S. 1 / § 36 Abs. 1 IfSG genannten Einrichtungen (NICHT
+  ''sonstige Einrichtungen zur Pflege''), greift nur im Fall des § 6 Abs. 1 S. 1 Nr. 1, 2 und 5; (b) GEKLÄRT
+  2026-06-09: Bußgeldtatbestand für unterlassene/nicht-rechtzeitige Meldung ist § 73 Abs. 1a Nr. 2 i.V.m.
+  § 73 Abs. 2 IfSG, Höchstbuße 25.000 €; (c) Pflicht-/Optionsstatus DEMIS-Anbindung für Pflegedienste
+  klären; (d) Aufbewahrungsfrist für Meldedurchschriften ist im IfSG nicht geregelt — Praxiswert (10 J.
+  analog Patientenakte) wäre Empfehlung, keine Pflicht. Sanktionsgrundlage § 73 IfSG ist Norm-belegt;
+  ÜBERHOLT 2026-06-09: Höchstbetrag inzwischen verifiziert (25.000 €, § 73 Abs. 1a Nr. 2 i.V.m. § 73 Abs.
+  2 IfSG), geldbusse_bis_eur=25000 gesetzt (ursprünglich null). Strafrechtsrisiko nach § 74 IfSG (Freiheitsstrafe
+  bei vorsätzlicher Verbreitung) bewusst NICHT in YAML — qualifizierter Tatbestand, gehört in separate
+  Pflicht-Kategorie strafrechtsrisiko.'
 inferenz:
 - wenn:
     branche:
@@ -120,12 +142,12 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: klaerung-noetig
-    begruendung: IfSG § 8 Abs. 1 Nr. 7 erfasst 'Leiter sonstiger Einrichtungen zur Pflege'. Subsumtion
-      von Hospiz/betreutes-Wohnen/Pflege-WG (§38a) ist nicht eindeutig — haengt von Trager-Struktur und
-      Pflege-Anteil ab. Im Zweifel mit zustaendigem Gesundheitsamt klaeren.
+    begruendung: IfSG § 8 Abs. 1 Nr. 7 erfasst die Leiter der in § 35 Abs. 1 Satz 1 und § 36 Abs. 1 IfSG
+      genannten Einrichtungen. Subsumtion von Hospiz/betreutes-Wohnen/Pflege-WG (§38a) ist nicht eindeutig
+      — haengt von Trager-Struktur und Pflege-Anteil ab. Im Zweifel mit zustaendigem Gesundheitsamt klaeren.
     next_steps:
-    - Mit oertlichem Gesundheitsamt klaeren, ob Einrichtung als 'sonstige Einrichtung zur Pflege' i.S.v.
-      § 8 IfSG gilt
+    - Mit oertlichem Gesundheitsamt klaeren, ob Einrichtung unter § 35 Abs. 1 S. 1 / § 36 Abs. 1 IfSG
+      faellt (Leiter-Meldepflicht nach § 8 Abs. 1 Nr. 7 IfSG)
     - 'Bei Pflege-WG: Klaeren, ob ambulanter Pflegedienst (dann Meldepflicht ueber diesen) oder Selbstorganisation'
     review_in_monaten: 6
 - wenn:
@@ -141,29 +163,37 @@ inferenz:
       - pflege-wg-§38a
   dann:
     status_vorschlag: nicht-erforderlich
-    begruendung: Ohne Pflege-Branche keine Subsumtion unter § 8 IfSG als 'Leiter einer Einrichtung zur
-      Pflege' — Meldepflicht trifft dann andere Akteure (z.B. behandelnde Aerzte nach § 8 Abs. 1 Nr. 1).
+    begruendung: Ohne Pflege-Branche keine Subsumtion unter § 8 Abs. 1 Nr. 7 IfSG (Leiter der in § 35
+      Abs. 1 S. 1 / § 36 Abs. 1 IfSG genannten Einrichtungen) — Meldepflicht trifft dann andere Akteure
+      (z.B. behandelnde Aerzte nach § 8 Abs. 1 Nr. 1).
     review_in_monaten: 24
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Straggler) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'quelle.paragraph: ''§§ 6, 8, 9'' ist zu grob — präzise tragende Norm für die Meldepflicht der PDL/Einrichtungsleitung
-    ist § 8 Abs. 1 Nr. 7 i.V.m. § 8 Abs. 2 und § 6 Abs. 1 Satz 1 Nr. 1, 2 und 5; Frist i'
-  - 'fundstelle_in_quelle FALSCH: § 8 Abs. 1 Nr. 7 lautet NICHT ''Leiter sonstiger Pflege-Einrichtungen'',
-    sondern wörtlich ''im Fall des § 6 Absatz 1 Satz 1 Nummer 1, 2 und 5 auch die Leiter von den in §
-    35 '
-  - 'ZENTRALE INHALTSKORREKTUR (Verbindlichkeit/Adressat): Die Meldepflicht des Einrichtungs-/Pflegedienstleiters
+  - '[BEHOBEN 2026-06-09] quelle.paragraph: ''§§ 6, 8, 9'' ist zu grob — präzise tragende Norm für die
+    Meldepflicht der PDL/Einrichtungsleitung ist § 8 Abs. 1 Nr. 7 i.V.m. § 8 Abs. 2 und § 6 Abs. 1 Satz
+    1 Nr. 1, 2 und 5; Frist i'
+  - '[BEHOBEN 2026-06-09] fundstelle_in_quelle FALSCH: § 8 Abs. 1 Nr. 7 lautet NICHT ''Leiter sonstiger
+    Pflege-Einrichtungen'', sondern wörtlich ''im Fall des § 6 Absatz 1 Satz 1 Nummer 1, 2 und 5 auch
+    die Leiter von den in § 35 '
+  - '[BEHOBEN 2026-06-09] ZENTRALE INHALTSKORREKTUR (Verbindlichkeit/Adressat): Die Meldepflicht des Einrichtungs-/Pflegedienstleiters
     ist NACHRANGIG. § 8 Abs. 2 IfSG: Personen nach Abs. 1 Nr. 5–7 (also auch der PDL) sind nur '
-  - 'SCOPE-KORREKTUR: Nr. 7 greift nur ''im Fall des § 6 Abs. 1 Satz 1 Nr. 1, 2 und 5'' — NICHT für den
-    gesamten § 6-Katalog. Damit ist die Beispielliste im YAML zu prüfen: COVID-19/Masern/Meningokokken/Pert'
-  - 'sanktion.rechtsgrundlage präzisiert: korrekter Tatbestand ist § 73 Abs. 1a Nr. 2 IfSG i.V.m. § 73
-    Abs. 2 IfSG, Höchstbuße 25.000 EUR. Die im YAML genannte ''Bandbreite 2.500–25.000 EUR'' ist irreführend'
-  - § 9 Abs. 3 (Frist 'unverzüglich, spätestens 24 Stunden nach Kenntnis') bestätigt — Quellenfeld link
-    sollte zusätzlich auf https://www.gesetze-im-internet.de/ifsg/__9.html verweisen.
+  - '[BEHOBEN 2026-06-09] SCOPE-KORREKTUR: Nr. 7 greift nur ''im Fall des § 6 Abs. 1 Satz 1 Nr. 1, 2 und
+    5'' — NICHT für den gesamten § 6-Katalog. Damit ist die Beispielliste im YAML zu prüfen: COVID-19/Masern/Meningokokken/Pert'
+  - '[BEHOBEN 2026-06-09] sanktion.rechtsgrundlage präzisiert: korrekter Tatbestand ist § 73 Abs. 1a Nr.
+    2 IfSG i.V.m. § 73 Abs. 2 IfSG, Höchstbuße 25.000 EUR. Die im YAML genannte ''Bandbreite 2.500–25.000
+    EUR'' ist irreführend'
+  - '[BEHOBEN 2026-06-09] § 9 Abs. 3 (Frist ''unverzüglich, spätestens 24 Stunden nach Kenntnis'') bestätigt
+    — Quellenfeld link sollte zusätzlich auf https://www.gesetze-im-internet.de/ifsg/__9.html verweisen.'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10

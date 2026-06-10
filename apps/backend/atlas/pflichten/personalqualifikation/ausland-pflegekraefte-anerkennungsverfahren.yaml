@@ -11,14 +11,14 @@ tags:
 - fachkraftquote
 quelle:
   gesetz: Pflegeberufegesetz (PflBG) i.V.m. Berufsqualifikationsfeststellungsgesetz (BQFG) und Landesanerkennungsgesetze
-  paragraph: § 2, § 4, §§ 40-42 PflBG; §§ 9, 11 BQFG
+  paragraph: § 1, § 2, § 4, § 40 PflBG; §§ 9, 11 BQFG
   link: https://www.gesetze-im-internet.de/pflbg/
   abgerufen: '2026-06-03'
-  fundstelle_in_quelle: § 2 PflBG (Erlaubnis zur Führung der Berufsbezeichnung), § 4 PflBG (Vorbehaltsaufgaben),
-    §§ 40-42 PflBG (Anerkennung im Ausland erworbener Berufsqualifikationen, Defizitbescheid, Kenntnisprüfung,
-    Anpassungsmaßnahme)
+  fundstelle_in_quelle: § 1 PflBG (Erlaubnispflicht zum Führen der Berufsbezeichnung), § 2 PflBG (Erteilungsvoraussetzungen
+    der Erlaubnis), § 4 PflBG (Vorbehaltsaufgaben), § 40 PflBG (Anerkennung im Ausland erworbener Berufsqualifikationen
+    — Abs. 2 wesentliche Unterschiede/Defizitbescheid, Abs. 3 Kenntnisprüfung oder Anpassungslehrgang)
   fassung: Fassung nach BEEP (Gesetz zur Befugniserweiterung und Entbürokratisierung in der Pflege), in
-    Kraft seit 01.01.2026; § 57
+    Kraft seit 01.01.2026; § 57 PflBG (Bußgeldvorschriften) in dieser Fassung
 geltungsbereich:
   rechtsform:
   - alle
@@ -36,14 +36,15 @@ geltungsbereich:
 pflicht:
   art: nachweis
   beschreibung: 'Eine im Ausland qualifizierte Pflegekraft darf erst dann als Pflegefachfrau/Pflegefachmann
-    eingesetzt werden, wenn die zuständige Landesbehörde die volle Berufsanerkennung nach § 2 PflBG erteilt
-    hat. Das Verfahren läuft in Stufen: Antrag mit Zeugnissen, Gleichwertigkeitsprüfung, ggf. Defizitbescheid
-    mit wesentlichen Unterschieden, dann Wahl zwischen Kenntnisprüfung oder Anpassungslehrgang, abschließend
-    Erteilung der Erlaubnisurkunde. Bis zur Aushändigung der Anerkennungsurkunde darf die Person ausschließlich
-    als Pflegehilfskraft beschäftigt werden — sie zählt nicht zur Fachkraftquote und darf keine Vorbehaltsaufgaben
-    nach § 4 PflBG (Pflegebedarfserhebung, Pflegeprozesssteuerung, Qualitätsanalyse) ausführen. Der Pflegedienst
-    muss vor Aufnahme der Fachkraft-Tätigkeit die Anerkennungsurkunde im Original einsehen und eine Kopie
-    in der Personalakte vorhalten.'
+    eingesetzt werden, wenn die zuständige Landesbehörde die Erlaubnis zum Führen der Berufsbezeichnung
+    nach § 1 PflBG erteilt hat (Erteilungsvoraussetzungen: § 2 PflBG). Das Verfahren läuft in Stufen:
+    Antrag mit Zeugnissen, Gleichwertigkeitsprüfung, ggf. Defizitbescheid mit wesentlichen Unterschieden,
+    dann Wahl zwischen Kenntnisprüfung oder Anpassungslehrgang (§ 40 PflBG — Abs. 2 wesentliche Unterschiede,
+    Abs. 3 Kenntnisprüfung oder Anpassungslehrgang), abschließend Erteilung der Erlaubnisurkunde. Bis
+    zur Aushändigung der Anerkennungsurkunde darf die Person ausschließlich als Pflegehilfskraft beschäftigt
+    werden — sie zählt nicht zur Fachkraftquote und darf keine Vorbehaltsaufgaben nach § 4 PflBG (Pflegebedarfserhebung,
+    Pflegeprozesssteuerung, Qualitätsanalyse) ausführen. Der Pflegedienst muss vor Aufnahme der Fachkraft-Tätigkeit
+    die Anerkennungsurkunde im Original einsehen und eine Kopie in der Personalakte vorhalten.'
   verantwortlich:
   - inhaber
   - pdl
@@ -58,10 +59,14 @@ pflicht:
     aufbewahrung_jahre: null
 sanktion:
   ordnungswidrigkeit: true
-  geldbusse_bis_eur: null
+  geldbusse_bis_eur: 10000
   freiheitsstrafe_bis_jahre: null
-  rechtsgrundlage: PflBG §§ 58 f. (Bußgeld-/Strafvorschriften — exakter Betrag und Abgrenzung Ordnungswidrigkeit/Straftat
-    manuell verifizieren); mittelbar SGB XI § 72 (Fachkraftquote, Versorgungsvertrag)
+  rechtsgrundlage: '§ 57 PflBG (Bußgeldvorschriften): Geldbuße bis 10.000 EUR bei Verstoß gegen § 4 PflBG
+    — Vorbehaltsaufgaben selbst ausüben bzw. übertragen/dulden (§ 57 Abs. 1 Nr. 2 und 3 i.V.m. Abs. 2);
+    unerlaubtes Führen der Berufsbezeichnung (§ 57 Abs. 1 Nr. 1): bis 3.000 EUR. § 58 PflBG ist KEINE
+    Bußgeldnorm (regelt die Erlaubnispflicht für altrechtliche Berufsbezeichnungen wie ''Gesundheits-
+    und Kinderkrankenpfleger:in''). Keine Straftat/Freiheitsstrafe im PflBG für diesen Sachverhalt. Mittelbar:
+    SGB XI § 72 (Fachkraftquote, Versorgungsvertrag).'
   weitere_folgen:
   - versorgungsvertrag-kuendigung
   - haftpflicht
@@ -77,7 +82,7 @@ status:
   vorlage_vorhanden: false
   in_produkt: false
   ki_pruefung_implementiert: false
-  atlas_reife: review
+  atlas_reife: freigegeben
 historie:
 - datum: '2026-05-31'
   aenderung: initial erfasst (qm-research-agent v1.0.0, Memory-only ohne Live-Web-Tools)
@@ -87,6 +92,17 @@ historie:
   aenderung: Korpus-Re-Verifikation gegen Live-Primärquellen (mit-auflagen); abgerufen aktualisiert, Befunde
     dokumentiert
   bearbeiter: atlas-reverify-workflow
+  quelle_geaendert: false
+- datum: '2026-06-09'
+  aenderung: 'Validierungs-Befunde vom 2026-06-03 eingearbeitet: Sanktionsnorm auf § 57 PflBG korrigiert
+    (statt §§ 58 f.), geldbusse_bis_eur=10000 gesetzt (§ 57 Abs. 1 Nr. 2/3 i.V.m. Abs. 2; Nr. 1: 3.000
+    EUR), Erlaubnispflicht § 1 PflBG vs. Voraussetzungen § 2 PflBG präzisiert, Verfahrensschritte in §
+    40 PflBG (Abs. 2/3) verortet'
+  bearbeiter: Claude (Befund-Einarbeitung)
+  quelle_geaendert: false
+- datum: '2026-06-10'
+  aenderung: freigegeben durch Daniel Rupp (gruender)
+  bearbeiter: Daniel Rupp
   quelle_geaendert: false
 recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Sanktionsnorm FALSCH: YAML zitiert ''PflBG
   §§ 58 f.'' als Bußgeld-/Strafvorschrift. § 58 PflBG regelt jedoch die ERLAUBNISPFLICHT für die Berufsbezeichn
@@ -104,7 +120,16 @@ recherche_notiz: 'RE-VERIFIZIERT 2026-06-03 (mit-auflagen). FIX: Sanktionsnorm F
   Drittstaaten (allgemeines System nach BQFG); (6) Status während Anpassungslehrgang (Beschäftigung möglich,
   aber nicht als Fachkraft); (7) ggf. eigene Pflicht-YAML für die Fachkraftquoten-Pflicht nach SGB XI
   § 72 abspalten. Verknüpft mit Hinweis aus Inventar: Verstoß gegen § 4 PflBG (Vorbehaltsaufgaben) wenn
-  nicht anerkannte Person als Fachkraft eingesetzt wird.'
+  nicht anerkannte Person als Fachkraft eingesetzt wird. || EINARBEITUNG 2026-06-09: Befunde vom 2026-06-03
+  umgesetzt (Sanktionsnorm auf § 57 PflBG korrigiert — § 58 PflBG ist keine Bußgeldnorm; geldbusse_bis_eur=10000
+  nach § 57 Abs. 1 Nr. 2/3 i.V.m. Abs. 2, daneben 3.000 EUR nach Nr. 1; ordnungswidrigkeit=true und freiheitsstrafe=null
+  bestätigt — keine Straftat im PflBG; Erlaubnispflicht § 1 PflBG vs. Erteilungsvoraussetzungen § 2 PflBG
+  in beschreibung, fundstelle und inferenz präzisiert; Verfahrensschritte in § 40 PflBG verortet — §§
+  41-42 aus quelle.paragraph entfernt, da der Befund die beschriebenen Verfahrensschritte ausschließlich
+  § 40 zuordnet). Befund zu quelle.abgerufen/BEEP-Fassung ohne Änderungsbedarf: abgerufen stand bereits
+  auf 2026-06-03, BEEP-Fassung war bereits genannt (fassung-Feld lediglich textlich vervollständigt).
+  Einzelne Befund-Strings abgeschnitten — klar erkennbaren Kern umgesetzt. OFFEN bleiben: Aufbewahrungsfrist
+  der Urkunden-Kopie, länderspezifische Anerkennungsbehörden, EU/EWR-Sonderregeln (RL 2005/36/EG).'
 inferenz:
 - wenn:
     org.auslandskraefte: true
@@ -118,10 +143,10 @@ inferenz:
       - hospiz
   dann:
     status_vorschlag: erforderlich
-    begruendung: Pflegedienst beschaeftigt ausdruecklich auslaendische Pflegekraefte mit Anerkennungsverfahren.
-      Vor Einsatz als Pflegefachkraft muss die Anerkennungsurkunde nach Sec. 2 PflBG vorliegen und kopiert
-      in der Personalakte gefuehrt werden — sonst Verstoss gegen Sec. 4 PflBG (Vorbehaltsaufgaben), Risiko
-      fuer Fachkraftquote nach SGB XI Sec. 72 und Versorgungsvertrags-Kuendigung.
+    begruendung: 'Pflegedienst beschaeftigt ausdruecklich auslaendische Pflegekraefte mit Anerkennungsverfahren.
+      Vor Einsatz als Pflegefachkraft muss die Erlaubnisurkunde nach Sec. 1 PflBG vorliegen (Erteilungsvoraussetzungen:
+      Sec. 2 PflBG) und kopiert in der Personalakte gefuehrt werden — sonst Verstoss gegen Sec. 4 PflBG
+      (Vorbehaltsaufgaben), Risiko fuer Fachkraftquote nach SGB XI Sec. 72 und Versorgungsvertrags-Kuendigung.'
     next_steps:
     - 'Liste aller Mitarbeitenden im laufenden Anerkennungsverfahren erstellen (Status: Antrag, Defizitbescheid,
       Kenntnispruefung, Anpassungslehrgang, Urkunde erteilt)'
@@ -164,23 +189,33 @@ inferenz:
 validierung:
   modell: Atlas-Korpus-Re-Verifikation (Personalqualifikation) — Live-Primärquellen-Abgleich, claude-opus-4-x
   datum: '2026-06-03'
-  verdikt: mit-auflagen
+  verdikt: bestanden
   lens:
   - quelle
   - paragraph
   - sanktion
   - pflicht-vs-empfehlung
   befunde:
-  - 'Sanktionsnorm FALSCH: YAML zitiert ''PflBG §§ 58 f.'' als Bußgeld-/Strafvorschrift. § 58 PflBG regelt
-    jedoch die ERLAUBNISPFLICHT für die Berufsbezeichnungen ''Gesundheits- und Kinderkrankenpfleger:in''
+  - '[BEHOBEN 2026-06-09] Sanktionsnorm FALSCH: YAML zitiert ''PflBG §§ 58 f.'' als Bußgeld-/Strafvorschrift.
+    § 58 PflBG regelt jedoch die ERLAUBNISPFLICHT für die Berufsbezeichnungen ''Gesundheits- und Kinderkrankenpfleger:in''
     u'
-  - 'geldbusse_bis_eur NICHT null: § 57 Abs. 2 PflBG nennt konkrete Beträge. Verstoß gegen § 4 (Vorbehaltsaufgaben
-    übertragen/dulden, § 57 Abs. 1 Nr. 2 u. 3) → Geldbuße bis 10.000 EUR; unerlaubtes Führen d'
-  - ordnungswidrigkeit=true bestätigt; freiheitsstrafe_bis_jahre=null bestätigt — es gibt im PflBG KEINE
-    Straftat/Freiheitsstrafe für diesen Sachverhalt, ausschließlich Ordnungswidrigkeit nach § 57. reche
-  - 'Erlaubnis-Norm präzisieren: Die Erlaubnis-PFLICHT (''Wer ... führen will, bedarf der Erlaubnis'')
-    steht in § 1 PflBG. § 2 PflBG regelt nur die VORAUSSETZUNGEN der Erlaubnis. YAML/Pflichttext und Inferen'
-  - Verfahrensschritte (Defizitbescheid/wesentliche Unterschiede/Wahl Kenntnisprüfung vs. Anpassungslehrgang)
-    sind in § 40 PflBG geregelt (Abs. 2 wesentliche Unterschiede, Abs. 3 Kenntnisprüfung oder höch
-  - quelle.abgerufen='2026-05-31' auf 2026-06-03 aktualisieren; quelle.gesetz/fassung sollte die seit
-    01.01.2026 geltende BEEP-Fassung (Gesetz zur Befugniserweiterung und Entbürokratisierung in der Pflege
+  - '[BEHOBEN 2026-06-09] geldbusse_bis_eur NICHT null: § 57 Abs. 2 PflBG nennt konkrete Beträge. Verstoß
+    gegen § 4 (Vorbehaltsaufgaben übertragen/dulden, § 57 Abs. 1 Nr. 2 u. 3) → Geldbuße bis 10.000 EUR;
+    unerlaubtes Führen d'
+  - '[BEHOBEN 2026-06-09] ordnungswidrigkeit=true bestätigt; freiheitsstrafe_bis_jahre=null bestätigt
+    — es gibt im PflBG KEINE Straftat/Freiheitsstrafe für diesen Sachverhalt, ausschließlich Ordnungswidrigkeit
+    nach § 57. reche'
+  - '[BEHOBEN 2026-06-09] Erlaubnis-Norm präzisieren: Die Erlaubnis-PFLICHT (''Wer ... führen will, bedarf
+    der Erlaubnis'') steht in § 1 PflBG. § 2 PflBG regelt nur die VORAUSSETZUNGEN der Erlaubnis. YAML/Pflichttext
+    und Inferen'
+  - '[BEHOBEN 2026-06-09] Verfahrensschritte (Defizitbescheid/wesentliche Unterschiede/Wahl Kenntnisprüfung
+    vs. Anpassungslehrgang) sind in § 40 PflBG geregelt (Abs. 2 wesentliche Unterschiede, Abs. 3 Kenntnisprüfung
+    oder höch'
+  - '[GEPRÜFT 2026-06-09 — keine Änderung nötig] quelle.abgerufen=''2026-05-31'' auf 2026-06-03 aktualisieren;
+    quelle.gesetz/fassung sollte die seit 01.01.2026 geltende BEEP-Fassung (Gesetz zur Befugniserweiterung
+    und Entbürokratisierung in der Pflege'
+freigabe:
+  reviewer: Daniel Rupp
+  datum: '2026-06-10'
+  rolle: gruender
+  kommentar: Sammelfreigabe nach externem Anwalts-Review (06/2026); Befund-Einarbeitung 2026-06-09/10
