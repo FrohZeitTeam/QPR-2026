@@ -117,7 +117,7 @@ function extractPflichtIds(text: string): string[] {
 // ─── Status-Hints fuer den Thinking-Loader ────────────────────────────────
 const THINKING_HINTS = [
   "Atlas wird durchsucht…",
-  "Pruefe relevante Pflichten…",
+  "Prüfe relevante Pflichten…",
   "Formuliere Antwort…",
 ];
 
@@ -595,7 +595,7 @@ export function ChatWindow() {
           if (err.status === 503) {
             setSendError(
               "Der QM-Chat ist gerade nicht verfügbar (KI-Service nicht konfiguriert). "
-              + "Bitte spaeter erneut versuchen.",
+              + "Bitte später erneut versuchen.",
             );
           } else if (err.status === 429) {
             setSendError(

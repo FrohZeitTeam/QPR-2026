@@ -45,7 +45,7 @@ export function TabSanktion({ sanktion }: TabSanktionProps) {
           <span aria-hidden className="text-gray-400">
             ●
           </span>
-          Sanktion bei Verstoss
+          Sanktion bei Verstoß
         </h3>
         <p className="text-sm italic text-gray-500">
           Keine spezifische Sanktion im Atlas hinterlegt.
@@ -79,7 +79,7 @@ export function TabSanktion({ sanktion }: TabSanktionProps) {
         <span aria-hidden className={palette.accent}>
           ●
         </span>
-        Sanktion bei Verstoss
+        Sanktion bei Verstoß
       </h3>
       <div
         className={`rounded-md border ${palette.border} ${palette.bg} border-l-4 ${palette.left} p-5`}
@@ -102,7 +102,7 @@ export function TabSanktion({ sanktion }: TabSanktionProps) {
             <div
               className={`mb-1 text-xs font-semibold uppercase tracking-wider ${palette.accent}`}
             >
-              Bussgeld bis
+              Bußgeld bis
             </div>
             <div
               className={`text-[2.5rem] font-extrabold leading-none tracking-tight ${palette.accent}`}

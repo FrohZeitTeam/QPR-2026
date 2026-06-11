@@ -319,7 +319,7 @@ export function WeiterbildungsTracker({ mitarbeiterId, canManage }: Props) {
                       rel="noopener noreferrer"
                       className="text-xs text-petrol-700 hover:underline"
                     >
-                      Nachweis oeffnen
+                      Nachweis öffnen
                     </a>
                   )}
                 </div>

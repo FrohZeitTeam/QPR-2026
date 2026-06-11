@@ -35,7 +35,7 @@ export function TabCrossRefs({
         <span aria-hidden className="text-cta">
           ●
         </span>
-        Cross-Refs · verknuepfte Pflichten
+        Cross-Refs · verknüpfte Pflichten
       </h3>
       {refs.length === 0 ? (
         <p className="text-sm italic text-gray-500">
@@ -50,7 +50,7 @@ export function TabCrossRefs({
             const tooltip = isUnknown
               ? "Verwandte Pflicht ist im Atlas nicht (mehr) auffindbar"
               : isOutOfScope
-                ? "Diese Pflicht ist fuer Ihre Org nicht relevant"
+                ? "Diese Pflicht ist für Ihre Org nicht relevant"
                 : "";
             const baseCls =
               "inline-flex items-center gap-1.5 rounded-full border border-petrol-100 bg-petrol-50 px-3 py-1.5 text-[0.8125rem] font-medium text-petrol-800";

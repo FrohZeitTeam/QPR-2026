@@ -206,7 +206,7 @@ export function InlinePflichtCard({
               key={qb}
               href={`/readiness/aspect/${encodeURIComponent(qb)}`}
               className="inline-flex items-center rounded border border-petrol-200 bg-petrol-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-petrol-700 hover:bg-petrol-100"
-              title={`Im Readiness-Wizard QB ${qb} oeffnen`}
+              title={`Im Readiness-Wizard QB ${qb} öffnen`}
             >
               QB {qb}
             </a>
@@ -226,7 +226,7 @@ export function InlinePflichtCard({
             )}
             {detail.sanktion.geldbusse_bis_eur != null && (
               <span className="font-semibold text-red-700">
-                Bussgeld bis {fmtEur(detail.sanktion.geldbusse_bis_eur)}
+                Bußgeld bis {fmtEur(detail.sanktion.geldbusse_bis_eur)}
               </span>
             )}
             {detail.sanktion.freiheitsstrafe_bis_jahre != null && (

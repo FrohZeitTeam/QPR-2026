@@ -113,7 +113,7 @@ export function AtlasReifeStatsTile({ showOpenLink = true }: Props) {
             href="/admin/atlas-reife"
             className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-petrol-700 hover:text-petrol-900"
           >
-            → Atlas-Reife oeffnen
+            → Atlas-Reife öffnen
           </Link>
         )}
       </CardBody>

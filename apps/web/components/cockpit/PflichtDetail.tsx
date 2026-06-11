@@ -299,7 +299,7 @@ export function PflichtDetail({
         type="button"
         className="flex-1 bg-petrol-900/40 backdrop-blur-[2px]"
         onClick={onClose}
-        aria-label="Schliessen"
+        aria-label="Schließen"
       />
       {/* Drawer */}
       <aside
@@ -404,8 +404,8 @@ export function PflichtDetail({
                     An Mitarbeiter:in delegieren
                   </h3>
                   <p className="mb-2 text-xs text-gray-500">
-                    Generiert einen Self-Service-Upload-Link (gueltig 14 Tage).
-                    Die MA laedt den Nachweis ohne Login hoch — Sie bestaetigen
+                    Generiert einen Self-Service-Upload-Link (gültig 14 Tage).
+                    Die MA lädt den Nachweis ohne Login hoch — Sie bestätigen
                     ihn im Cockpit.
                   </p>
                   <DelegationButton

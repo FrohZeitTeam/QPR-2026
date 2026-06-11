@@ -102,7 +102,7 @@ export function OverrideForm({
         User-Override
         <span
           aria-hidden
-          title="Setzt den Status fuer DEINE Einrichtung — Atlas-Wert bleibt unveraendert."
+          title="Setzt den Status für DEINE Einrichtung — Atlas-Wert bleibt unverändert."
           className="cursor-help text-gray-400"
         >
           ⓘ
@@ -125,7 +125,7 @@ export function OverrideForm({
         <Textarea
           label={
             <>
-              Begruendung{" "}
+              Begründung{" "}
               <span className="font-normal text-gray-400">
                 (empfohlen bei Override)
               </span>
@@ -135,7 +135,7 @@ export function OverrideForm({
           maxLength={2000}
           value={grund}
           onChange={(e) => setGrund(e.target.value)}
-          placeholder="z. B. '3 Brandschutzhelfer ausgebildet 09/2025, naechste Auffrischung 09/2028' …"
+          placeholder="z. B. '3 Brandschutzhelfer ausgebildet 09/2025, nächste Auffrischung 09/2028' …"
         />
       </div>
 
@@ -147,7 +147,7 @@ export function OverrideForm({
 
       <div className="flex flex-wrap items-center gap-2">
         <Button type="submit" size="md" loading={submitting} disabled={resetting}>
-          User-Override speichern
+          Status speichern
         </Button>
         {onReset && (
           <Button
@@ -158,7 +158,7 @@ export function OverrideForm({
             loading={resetting}
             disabled={submitting}
           >
-            Auf Inferenz-Wert zuruecksetzen
+            Auf Empfehlung zurücksetzen
           </Button>
         )}
         {letzterOverrider && (

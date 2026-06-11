@@ -129,10 +129,10 @@ export function LivePdfPreview({
         if (err instanceof ApiRequestError) {
           if (err.status === 429) {
             setErrorMsg(
-              "Vorschau-Limit erreicht (30 Renders/Std). Bitte spaeter erneut versuchen.",
+              "Vorschau-Limit erreicht (30 Renders/Std). Bitte später erneut versuchen.",
             );
           } else if (err.status === 413) {
-            setErrorMsg("Inhalt zu gross fuer die Live-Vorschau (>5 MB).");
+            setErrorMsg("Inhalt zu groß für die Live-Vorschau (>5 MB).");
           } else {
             setErrorMsg(err.detail || "Vorschau fehlgeschlagen.");
           }
@@ -196,7 +196,7 @@ export function LivePdfPreview({
           <div className="flex h-full items-center justify-center text-sm text-slate-500">
             {status === "loading"
               ? "Vorschau wird erstellt …"
-              : "Schreib oder fuege Inhalt ein — die Vorschau folgt."}
+              : "Schreib oder füge Inhalt ein — die Vorschau folgt."}
           </div>
         )}
 

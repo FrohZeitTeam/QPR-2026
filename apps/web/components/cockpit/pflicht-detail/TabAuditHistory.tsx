@@ -52,7 +52,7 @@ export function TabAuditHistory({
       )}
       {error && <Alert tone="error">{error}</Alert>}
       {!loading && history !== null && history.length === 0 && (
-        <p className="text-xs text-gray-500">Noch keine Aenderungen erfasst.</p>
+        <p className="text-xs text-gray-500">Noch keine Änderungen erfasst.</p>
       )}
       {!loading && history && history.length > 0 && (
         <ol className="list-none divide-y divide-gray-200 p-0">

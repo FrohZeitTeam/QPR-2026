@@ -55,7 +55,7 @@ function friendly(err: unknown, fallback: string): string {
     if (err.status === 403) return "Keine Berechtigung — nur Inhaber und QMB.";
     if (err.status === 404) return "Item nicht mehr vorhanden.";
     if (err.status === 409) return "Item bereits in einem anderen Status.";
-    if (err.status === 422) return "Keine Pflicht zugeordnet — bitte aus der Liste waehlen.";
+    if (err.status === 422) return "Keine Pflicht zugeordnet — bitte aus der Liste wählen.";
     return err.message || fallback;
   }
   return fallback;
@@ -106,7 +106,7 @@ export function ItemReviewList({ batchId }: Props) {
     async (item: Item) => {
       const chosen = overrides[item.id] ?? item.vorgeschlagene_pflicht_id ?? "";
       if (!chosen) {
-        setError("Bitte zuerst eine Pflicht waehlen.");
+        setError("Bitte zuerst eine Pflicht wählen.");
         return;
       }
       setBusyId(item.id);
@@ -118,7 +118,7 @@ export function ItemReviewList({ batchId }: Props) {
         });
         await reload();
       } catch (err) {
-        setError(friendly(err, "Bestaetigen fehlgeschlagen."));
+        setError(friendly(err, "Bestätigen fehlgeschlagen."));
       } finally {
         setBusyId(null);
       }
@@ -177,7 +177,7 @@ export function ItemReviewList({ batchId }: Props) {
 
   if (items.length === 0) {
     return (
-      <EmptyState title="Noch keine Items" description="Sobald der Upload abgeschlossen ist, erscheinen hier die KI-Vorschlaege." />
+      <EmptyState title="Noch keine Items" description="Sobald der Upload abgeschlossen ist, erscheinen hier die KI-Vorschläge." />
     );
   }
 
@@ -195,7 +195,7 @@ export function ItemReviewList({ batchId }: Props) {
           disabled={bulkBusy || offen.length === 0}
           onClick={() => void confirmAll()}
         >
-          {bulkBusy ? "Bestaetige …" : "Alle bestaetigen"}
+          {bulkBusy ? "Bestätige …" : "Alle bestätigen"}
         </Button>
       </div>
 
@@ -233,7 +233,7 @@ export function ItemReviewList({ batchId }: Props) {
                       </>
                     ) : (
                       <span className="italic text-amber-700">
-                        Keine automatische Zuordnung — bitte manuell waehlen.
+                        Keine automatische Zuordnung — bitte manuell wählen.
                       </span>
                     )}
                   </div>
@@ -269,7 +269,7 @@ export function ItemReviewList({ batchId }: Props) {
                     disabled={busyId === item.id || !effectiveChoice}
                     onClick={() => void confirmOne(item)}
                   >
-                    Bestaetigen
+                    Bestätigen
                   </Button>
                   <Button
                     type="button"

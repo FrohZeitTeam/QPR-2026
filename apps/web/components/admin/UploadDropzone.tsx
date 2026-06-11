@@ -55,7 +55,7 @@ export function UploadDropzone({
     if (f.size > maxBytes) {
       const mb = (maxBytes / 1024 / 1024).toFixed(0);
       const own = (f.size / 1024 / 1024).toFixed(1);
-      setLocalError(`Datei zu gross — max. ${mb} MB (Ihre Datei: ${own} MB).`);
+      setLocalError(`Datei zu groß — max. ${mb} MB (Ihre Datei: ${own} MB).`);
       return;
     }
     setLocalError(null);

@@ -107,8 +107,8 @@ export function ExpressWizard() {
               Express: Inferenz läuft
             </h2>
             <p className="mt-1 text-xs text-gray-500">
-              Wir leiten gerade die fuer Sie relevanten Pflichten ab. Das dauert
-              ueblicherweise wenige Sekunden.
+              Wir leiten gerade die für Sie relevanten Pflichten ab. Das dauert
+              üblicherweise wenige Sekunden.
             </p>
           </header>
 
@@ -138,7 +138,7 @@ export function ExpressWizard() {
             <div className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
                 <ResultBox
-                  label="Geprueft"
+                  label="Geprüft"
                   value={inferenzResult.evaluated ?? null}
                   tone="petrol"
                 />
@@ -148,7 +148,7 @@ export function ExpressWizard() {
                   tone="green"
                 />
                 <ResultBox
-                  label="Klaerung noetig"
+                  label="Klärung nötig"
                   value={inferenzResult.klaerung_noetig ?? null}
                   tone="amber"
                 />

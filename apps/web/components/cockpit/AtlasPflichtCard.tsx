@@ -36,6 +36,13 @@ interface AtlasPflichtCardProps {
   /** Atlas-Code (z.B. "P-051"). Optional — Pflichten ohne Code zeigen die ID kurz. */
   code?: string | null;
   pinned?: boolean;
+  /**
+   * Redaktions-Ansicht (Admin): zeigt Reifegrad-Badge „FREIGEGEBEN" und
+   * Slug-/Code-Zeile. Endnutzer sehen beides nicht (ADR-0005 / R16-UX:
+   * Redaktionszustände gehören nicht ins Live-Cockpit) — der
+   * „IN REVIEW"-Disclaimer bleibt für ALLE sichtbar.
+   */
+  adminView?: boolean;
   onOpen: () => void;
 }
 
@@ -101,6 +108,7 @@ export function AtlasPflichtCard({
   quelle,
   code,
   pinned = false,
+  adminView = false,
   onOpen,
 }: AtlasPflichtCardProps) {
   const tier = pflicht.tier;
@@ -125,23 +133,28 @@ export function AtlasPflichtCard({
         isDraft ? "opacity-65" : ""
       }`}
     >
-      {/* Reifegrad-Badge oben rechts */}
-      <span
-        className={`absolute right-3 top-3 rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wider ${r.bg} ${r.fg} ${
-          reifegrad === "review" ? "animate-pulse" : ""
-        }`}
-      >
-        {r.label}
-      </span>
+      {/* Reifegrad-Badge oben rechts — „FREIGEGEBEN" ist Redaktions-Info und
+          nur für Admins; der „IN REVIEW"-Disclaimer bleibt für alle. */}
+      {(adminView || reifegrad !== "freigegeben") && (
+        <span
+          className={`absolute right-3 top-3 rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wider ${r.bg} ${r.fg} ${
+            reifegrad === "review" ? "animate-pulse" : ""
+          }`}
+        >
+          {r.label}
+        </span>
+      )}
 
-      {/* Head: Pin · Code · Tier-Pill */}
+      {/* Head: Pin · Code (Admin) · Tier-Pill */}
       <div className="flex items-center gap-1.5 text-[11px] text-gray-500">
         {pinned && (
           <span className="text-amber-500" title="Angepinnt" aria-label="Angepinnt">
             ★
           </span>
         )}
-        <span className="font-mono">{code ?? pflicht.id.slice(0, 10)}</span>
+        {adminView && (
+          <span className="font-mono">{code ?? pflicht.id.slice(0, 10)}</span>
+        )}
         <span
           className={`rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${tierPill}`}
           title={tier ? `Tier-${tier}` : "Ohne Tier"}

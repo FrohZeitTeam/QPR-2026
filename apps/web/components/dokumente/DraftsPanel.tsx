@@ -166,7 +166,7 @@ export function DraftsPanel({ filter, onCountChange }: DraftsPanelProps) {
       {!loading && !error && drafts.length === 0 && (
         <EmptyState
           title="Du hast noch keinen Entwurf"
-          description="Lege einen neuen Entwurf an — alternativ kannst du ein Atlas-Template als Basis waehlen."
+          description="Lege einen neuen Entwurf an — alternativ kannst du ein Atlas-Template als Basis wählen."
         />
       )}
 
@@ -188,7 +188,7 @@ export function DraftsPanel({ filter, onCountChange }: DraftsPanelProps) {
                       {d.title ?? d.template_key}
                     </p>
                     <p className="text-xs text-gray-500 mt-0.5 truncate">
-                      Key: {d.template_key} · Zuletzt geaendert{" "}
+                      Key: {d.template_key} · Zuletzt geändert{" "}
                       {formatUpdated(d.updated_at)}
                     </p>
                     {d.preview && (
@@ -273,8 +273,8 @@ function NewDraftModal({ onClose, onCreate }: NewDraftModalProps) {
       >
         <h2 className="text-lg font-semibold text-petrol-800">Neuer Entwurf</h2>
         <p className="mt-1 text-xs text-gray-500">
-          Vergib einen kurzen Schluessel (Kleinbuchstaben, Ziffern, „-" oder „_").
-          Optional kannst du ein Atlas-Template als Basis waehlen.
+          Vergib einen kurzen Schlüssel (Kleinbuchstaben, Ziffern, „-" oder „_").
+          Optional kannst du ein Atlas-Template als Basis wählen.
         </p>
 
         <label className="mt-4 block text-xs font-medium text-gray-700">
@@ -328,7 +328,7 @@ function NewDraftModal({ onClose, onCreate }: NewDraftModalProps) {
             disabled={!keyValid}
             data-testid="drafts-new-submit"
           >
-            Entwurf oeffnen
+            Entwurf öffnen
           </Button>
         </div>
       </form>

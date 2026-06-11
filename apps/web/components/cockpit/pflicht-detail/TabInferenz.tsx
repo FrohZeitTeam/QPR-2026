@@ -88,7 +88,7 @@ export function TabInferenz({
         {begruendung && (
           <>
             <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-petrol-700">
-              Begruendung
+              Begründung
             </div>
             <p className="text-sm leading-relaxed text-gray-700">{begruendung}</p>
           </>
@@ -96,8 +96,8 @@ export function TabInferenz({
 
         {profilUnvollstaendig && (
           <p className="mt-3 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
-            Fuer eine genauere Bewertung fehlt eine Profilangabe. Bitte im
-            Profil ergaenzen.
+            Für eine genauere Bewertung fehlt eine Profilangabe. Bitte im
+            Profil ergänzen.
           </p>
         )}
       </div>

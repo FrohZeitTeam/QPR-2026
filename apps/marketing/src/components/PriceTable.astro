@@ -1,291 +1,253 @@
 ---
-// Sektion 6 — Preise (Issue #13): Einzeldienst hat jetzt ZWEI Optionen:
-//   - 80 EUR/Monat mit 24-Monats-Bindung (guenstig, Empfohlen)
-//   - 199 EUR/Monat monatlich kuendbar (Flex, kein Commitment)
-// Plus dauerhaft sichtbar: Multi-Zugang fuer Traeger (199 EUR, 24 Monate).
-// Der Toggle wechselt rein clientseitig zwischen den beiden Einzel-Optionen,
-// damit auch ohne JavaScript (z. B. fuer Screenreader/SSR) ein Default-Plan
-// sichtbar ist.
-
+// Sektion 6 — Preise (Redesign 2026-06-11, Mockup marketing-preise-neu.html):
+//   - Preis-Anker oben (1 Beratertag vs. 80 €/Monat) als Wert-Argument
+//   - Segmented-Toggle (24 Monate / Flex) mit Spar-Badge — Mechanik wie gehabt:
+//     Radio-Backbone + body-Klasse via JS, display kommt aus CSS-Klassen
+//     (NIE inline, sonst überstimmt es den Toggle — R16-Audit-Befund).
+//   - Multi-Zugang als Träger-Banner statt dritter Karte
+//   - Trust-Zeile (Trial, DSGVO, Export, Geld-zurück) als Abschluss
 const singleTiers = {
   bind: {
-    name: "QPR-2026 Vollzugang",
+    name: "QM-Cockpit Vollzugang",
+    for: "Für einzelne Pflege- & Betreuungsdienste",
     price: "80 €",
-    period: "netto / Monat · pro Dienst",
-    desc: "Voller Funktionsumfang — keine Staffelung, keine Pro-Kopf-Abrechnung. 24 Monate Laufzeit. 14 Tage kostenlos testen, ohne Kreditkarte.",
+    period: "netto / Monat\npro Dienst",
+    term: "<strong>24 Monate Laufzeit</strong> · 14 Tage kostenlos testen, ohne Kreditkarte",
     badge: "Empfohlen · günstiger",
     cta: "14 Tage kostenlos testen",
     ctaHref: "/onboarding",
+    sub: "danach 80 € netto/Monat — im Trial sind keine Zahlungsdaten nötig",
     secondaryCta: "Jetzt buchen",
     secondaryHref: "/konto?checkout=single",
   },
   flex: {
-    name: "QPR-2026 Vollzugang (Flex)",
+    name: "Vollzugang Flex",
+    for: "Maximale Flexibilität — z. B. bis zur Prüfung",
     price: "199 €",
-    period: "netto / Monat · pro Dienst",
-    desc: "Voller Funktionsumfang — <strong>monatlich kündbar</strong>, keine Mindestlaufzeit. 14 Tage kostenlos testen, ohne Kreditkarte.",
+    period: "netto / Monat\npro Dienst",
+    term: "<strong>Monatlich kündbar</strong> · keine Mindestlaufzeit · 14 Tage kostenlos",
     badge: "Maximale Flexibilität",
-    cta: "14 Tage kostenlos testen",
+    cta: "Flexibel starten",
     ctaHref: "/onboarding?plan=flex",
+    sub: "für Dienste, die sich nicht binden wollen",
     secondaryCta: "Jetzt buchen",
     secondaryHref: "/konto?checkout=flex",
   },
 };
 
-const singleFeatures = [
-  "Readiness-Check über alle Qualitätsbereiche (Teil 1a &amp; 1b)",
-  "A/B/C/D-Bewertung mit Ampel + priorisierte Lückenliste",
-  "Eigene Dokumente einbinden + Prüfungsmappe (ZIP)",
-  "Dokumenten-Generator (35+ Vorlagen) + Word-Export",
-  "Versionierung &amp; Dokumentenlenkung",
-  "Ereignis- &amp; Risikoprotokoll",
-  "Mitarbeiter- &amp; Qualifikationsverwaltung",
-  "Mehrere Nutzer · Support inklusive",
-];
-
-const multiTier = {
-  name: "Multi-Zugang",
-  price: "199 €",
-  period: "netto / Monat · ein Konto",
-  desc: "Für Träger &amp; Verbünde: unbegrenzt Standorte unter einem Zugang, zentrale Portfolio-Übersicht. 24 Monate Laufzeit. 14 Tage kostenlos testen.",
-  features: [
-    "Voller Funktionsumfang — für <strong>jeden</strong> Standort",
-    "<strong>Unbegrenzt</strong> viele Standorte unter einem Login",
-    "Portfolio-Dashboard: Ampel-Status aller Standorte auf einen Blick",
-    "Standorte selbst anlegen &amp; verwalten",
-    "Ein Vertrag, eine Rechnung — keine Pro-Standort-Abrechnung",
+const features = {
+  bind: [
+    { text: "Pflichten-Cockpit: 300+ juristisch geprüfte Pflichten, auf Ihren Dienst gefiltert", star: true },
+    { text: "Readiness-Check mit A/B/C/D-Ampel + priorisierter Lückenliste" },
+    { text: "Dokumenten-Generator (50+ Vorlagen) mit Ihrem Briefkopf" },
+    { text: "Prüfungsmappe als ZIP · Versionierung &amp; Freigaben" },
+    { text: "Fristen-Wächter, Auto-Pilot &amp; Weiterbildungs-Tracker" },
+    { text: "Mitarbeiter- &amp; Schulungsverwaltung · mehrere Nutzer" },
   ],
-  cta: "Multi-Zugang starten",
-  ctaHref: "/onboarding?plan=multi",
-  secondaryCta: "Jetzt buchen",
-  secondaryHref: "/konto?checkout=multi",
+  flex: [
+    { text: "Identischer Funktionsumfang wie der Vollzugang" },
+    { text: "Kein Commitment — kündbar zum Monatsende" },
+    { text: "Jederzeit Wechsel in den günstigeren 24-Monats-Tarif" },
+  ],
 };
 ---
 
 <section
-  style="padding: var(--space-16) 0 var(--space-20);"
+  style="padding: var(--space-16) 0 var(--space-20); background: #F7F9FB;"
   aria-labelledby="preise-headline"
 >
   <div class="container-wide">
 
-    <div style="text-align: center; margin-bottom: var(--space-6);">
+    <div style="text-align: center;">
       <span class="section-label">Preise</span>
-      <h2 id="preise-headline">Investition, die sich vor dem 1. Juli rechnet</h2>
-      <p style="color: var(--color-neutral-600); margin-top: 0.75rem; max-width: 52ch; margin-inline: auto; font-size: 1.0625rem;">
-        Wählen Sie zwischen günstig + Bindung oder flexibel + monatlich kündbar.
-      </p>
+      <h2 id="preise-headline">Zwei Wege zum Vollzugang — transparent kalkuliert</h2>
+      <div class="price-anchor" role="note">
+        <s>1 Tag externe QM-Beratung: ~ 1.200 €</s>
+        <span class="vs" aria-hidden="true">VS.</span>
+        <strong>QM-Cockpit: 80 € / Monat</strong>
+        <span class="anchor-note">— rund um die Uhr</span>
+      </div>
     </div>
 
-    <!-- Plan-Switcher (Issue #13): Toggle zwischen 24-Monats-Bindung und Flex.
-         Default = 24 Monate (guenstiger). Reine HTML/CSS-Variante mit Radio-
-         Buttons als Backbone → funktioniert auch ohne JS. -->
-    <div
-      class="plan-switcher"
-      role="tablist"
-      aria-label="Vertragslaufzeit waehlen"
-      style="
-        display: inline-flex;
-        background: var(--color-neutral-100);
-        border-radius: var(--radius-pill);
-        padding: 4px;
-        margin: 0 auto var(--space-8);
-        width: fit-content;
-        gap: 4px;
-      "
-    >
-      <input type="radio" name="plan-toggle" id="plan-bind" value="bind" checked hidden />
-      <label
-        for="plan-bind"
-        role="tab"
-        data-plan="bind"
-        style="
-          padding: 8px 18px;
-          border-radius: var(--radius-pill);
-          cursor: pointer;
-          font-size: 0.9rem;
-          font-weight: 600;
-          color: var(--color-neutral-600);
-          transition: all 0.15s ease;
-        "
+    <!-- Plan-Switcher: Radio-Backbone, JS toggelt body-Klasse, CSS zeigt/verbirgt. -->
+    <div class="seg-wrap">
+      <div
+        class="plan-switcher"
+        role="tablist"
+        aria-label="Vertragslaufzeit wählen"
       >
-        24 Monate · 80 €
-      </label>
-      <input type="radio" name="plan-toggle" id="plan-flex" value="flex" hidden />
-      <label
-        for="plan-flex"
-        role="tab"
-        data-plan="flex"
-        style="
-          padding: 8px 18px;
-          border-radius: var(--radius-pill);
-          cursor: pointer;
-          font-size: 0.9rem;
-          font-weight: 600;
-          color: var(--color-neutral-600);
-          transition: all 0.15s ease;
-        "
-      >
-        Monatlich · 199 €
-      </label>
+        <input type="radio" name="plan-toggle" id="plan-bind" value="bind" checked hidden />
+        <label for="plan-bind" role="tab" data-plan="bind">24 Monate · 80 €/Mon.</label>
+        <input type="radio" name="plan-toggle" id="plan-flex" value="flex" hidden />
+        <label for="plan-flex" role="tab" data-plan="flex">Monatlich · 199 €/Mon.</label>
+      </div>
+      <span class="seg-save" aria-hidden="true">Sie sparen 119 €/Mon.</span>
     </div>
 
-    <div
-      style="
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        background: var(--color-ampel-b-bg);
-        color: var(--color-ampel-b);
-        font-size: 0.8125rem;
-        font-weight: 600;
-        padding: 6px 14px;
-        border-radius: var(--radius-pill);
-        margin-bottom: var(--space-10);
-        display: flex;
-        justify-content: center;
-        width: fit-content;
-        margin-inline: auto;
-      "
-    >
-      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.58l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/>
-      </svg>
-      Einzel 80 € (24 Mon.) ODER 199 € (monatlich) · Träger 199 € · 14 Tage kostenlos testen
-    </div>
-
-    <ul
-      style="
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.5rem;
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        max-width: 760px;
-        margin-inline: auto;
-      "
-    >
+    <ul class="plan-grid">
       {(["bind", "flex"] as const).map((variant) => {
         const t = singleTiers[variant];
         const highlight = variant === "bind";
         return (
-          <li
-            class="card single-plan-card"
-            data-plan-variant={variant}
-            style={`display: flex; flex-direction: column; gap: 1.25rem; position: relative; ${highlight ? 'border: 2px solid var(--color-action-600);' : 'border: 1px solid var(--color-neutral-200);'}`}
-          >
-            <div
-              style={`
-                position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-                background: ${highlight ? 'var(--color-action-600)' : 'var(--color-petrol-700)'}; color: #fff;
-                font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
-                padding: 4px 14px; border-radius: var(--radius-pill);
-                white-space: nowrap;
-              `}
-            >
-              {t.badge}
+          <li class="plan-card single-plan-card" class:list={[{ hl: highlight }]} data-plan-variant={variant}>
+            <div class="plan-flag" class:list={[{ "flag-cta": highlight }]}>{t.badge}</div>
+            <h3>{t.name}</h3>
+            <div class="plan-for">{t.for}</div>
+            <div class="plan-price">
+              <span class="eur">{t.price}</span>
+              <span class="per">netto / Monat<br/>pro Dienst</span>
             </div>
-            <div>
-              <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0 0 0.375rem 0;">{t.name}</h3>
-              <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin: 0;" set:html={t.desc} />
-            </div>
-            <div>
-              <span style="font-size: 2.5rem; font-weight: 800; color: var(--color-petrol-700); line-height: 1;">
-                {t.price}
-              </span>
-              <span style="font-size: 0.9375rem; color: var(--color-neutral-600); margin-left: 4px;">{t.period}</span>
-            </div>
-            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
-              {singleFeatures.map((f) => (
-                <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; color: var(--color-neutral-900);">
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" style="color: var(--color-ampel-a); flex-shrink:0; margin-top: 2px;" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.58l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/>
-                  </svg>
-                  <span set:html={f} />
-                </li>
+            <div class="plan-term" set:html={t.term} />
+            <ul class="plan-feat">
+              {features[variant].map((f) => (
+                <li class:list={[{ star: !!f.star }]} set:html={f.text} />
               ))}
             </ul>
-            <a
-              href={t.ctaHref}
-              class="btn-primary"
-              style="text-align: center; justify-content: center;"
-            >
+            <a href={t.ctaHref} class="plan-btn" class:list={[{ primary: highlight }]} data-cta="preise">
               {t.cta} →
             </a>
-            <a
-              href={t.secondaryHref}
-              class="btn-secondary"
-              style="text-align: center; justify-content: center; font-size: 0.875rem;"
-              data-checkout-cta
-            >
-              {t.secondaryCta} →
-            </a>
+            <a href={t.secondaryHref} class="plan-secondary" data-checkout-cta>{t.secondaryCta} →</a>
+            <div class="plan-sub">{t.sub}</div>
           </li>
         );
       })}
-
-      <li
-        class="card"
-        style="display: flex; flex-direction: column; gap: 1.25rem; position: relative; border: 1px solid var(--color-neutral-200);"
-      >
-        <div>
-          <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0 0 0.375rem 0;">{multiTier.name}</h3>
-          <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin: 0;" set:html={multiTier.desc} />
-        </div>
-        <div>
-          <span style="font-size: 2.5rem; font-weight: 800; color: var(--color-petrol-700); line-height: 1;">
-            {multiTier.price}
-          </span>
-          <span style="font-size: 0.9375rem; color: var(--color-neutral-600); margin-left: 4px;">{multiTier.period}</span>
-        </div>
-        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
-          {multiTier.features.map((f) => (
-            <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; color: var(--color-neutral-900);">
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" style="color: var(--color-ampel-a); flex-shrink:0; margin-top: 2px;" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.58l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/>
-              </svg>
-              <span set:html={f} />
-            </li>
-          ))}
-        </ul>
-        <a href={multiTier.ctaHref} class="btn-secondary" style="text-align: center; justify-content: center;">
-          {multiTier.cta} →
-        </a>
-        <a href={multiTier.secondaryHref} class="btn-secondary" style="text-align: center; justify-content: center; font-size: 0.875rem;" data-checkout-cta>
-          {multiTier.secondaryCta} →
-        </a>
-      </li>
     </ul>
 
-    <p style="text-align: center; font-size: 0.875rem; color: var(--color-neutral-400); margin-top: var(--space-8);">
-      14 Tage kostenlos testen, ohne Kreditkarte · Einzeldienst 80 € (24 Mon.) oder 199 € (monatlich) · Träger-Multi 199 € netto/Monat · Daten jederzeit exportierbar
-    </p>
+    <!-- Multi-Zugang als Träger-Banner -->
+    <div class="multi-banner">
+      <div>
+        <h3>Multi-Zugang für Träger &amp; Verbünde</h3>
+        <p>
+          Alle Standorte eines Trägers unter einem Konto: zentrales Portfolio-Dashboard
+          mit Ampel je Standort, ein Vertrag, eine Rechnung. Standorte legen Sie selbst an.
+        </p>
+      </div>
+      <div class="multi-price">199 €<small>netto / Monat · 24 Monate</small></div>
+      <a href="/onboarding?plan=multi" data-checkout-cta>Multi-Zugang starten →</a>
+    </div>
+
+    <!-- Trust-Zeile -->
+    <div class="trust-row" aria-label="Vertrauens-Fakten">
+      <span><i class="seal">✓</i><strong>14 Tage</strong>&nbsp;testen ohne Kreditkarte</span>
+      <span><i class="seal">✓</i>Hosting &amp; Verarbeitung&nbsp;<strong>in Deutschland</strong></span>
+      <span><i class="seal">✓</i>Daten jederzeit&nbsp;<strong>exportierbar</strong></span>
+      <span><i class="seal">✓</i><strong>30-Tage</strong>&nbsp;Geld-zurück-Garantie</span>
+    </div>
 
   </div>
 </section>
 
 <style>
-  /* Plan-Switcher: aktive Variante hervorheben (reines CSS via :checked-Geschwister). */
-  .plan-switcher input[type="radio"]:checked + label {
-    background: var(--color-petrol-700);
-    color: #fff;
+  .price-anchor{
+    display:inline-flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center;
+    margin-top:20px; background:var(--color-white); border:1px solid var(--color-neutral-200);
+    border-radius:999px; padding:10px 22px; font-size:.92rem;
+    box-shadow:0 4px 18px rgba(14,58,79,.07);
+  }
+  .price-anchor s{ color:var(--color-neutral-600); }
+  .price-anchor strong{ color:var(--color-ampel-a); font-size:1rem; }
+  .price-anchor .vs{ font-size:.72rem; font-weight:800; letter-spacing:.08em; color:var(--color-neutral-400); }
+  .price-anchor .anchor-note{ color:var(--color-neutral-600); }
+
+  .seg-wrap{ display:flex; justify-content:center; align-items:center; gap:14px; margin-top:30px; flex-wrap:wrap; }
+  .plan-switcher{
+    display:inline-flex; background:#E9EEF2; border-radius:999px; padding:5px; gap:4px;
+  }
+  .plan-switcher label{
+    padding:10px 22px; border-radius:999px; cursor:pointer;
+    font-size:.88rem; font-weight:700; color:var(--color-neutral-600);
+    transition:all .15s ease;
+  }
+  .plan-switcher input[type="radio"]:checked + label{
+    background:var(--color-petrol-700); color:#fff;
+    box-shadow:0 4px 14px rgba(26,82,118,.35);
+  }
+  .seg-save{
+    font-size:.76rem; font-weight:800; color:var(--color-ampel-a);
+    background:rgba(30,132,73,.1); border-radius:999px; padding:6px 12px; white-space:nowrap;
+  }
+  /* Spar-Badge nur zeigen, solange der günstige Tarif gewählt ist */
+  body.plan-toggle-flex .seg-save{ visibility:hidden; }
+
+  .plan-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:26px; list-style:none; padding:0; margin:40px auto 0; max-width:840px;
+  }
+  .plan-card{
+    background:var(--color-white); border:1px solid var(--color-neutral-200);
+    border-radius:22px; padding:30px; position:relative;
+    display:flex; flex-direction:column;
+    box-shadow:0 8px 30px rgba(14,58,79,.06);
+  }
+  .plan-card.hl{ border:2px solid var(--color-action-600); box-shadow:0 18px 50px rgba(36,113,163,.16); }
+  .plan-flag{
+    position:absolute; top:-15px; left:28px; background:var(--color-petrol-700); color:#fff;
+    font-size:.74rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+    border-radius:999px; padding:5px 14px; white-space:nowrap;
+  }
+  .plan-flag.flag-cta{ background:var(--color-action-600); }
+  .plan-card h3{ font-size:1.09rem; color:var(--color-petrol-900); margin:0; }
+  .plan-for{ font-size:.84rem; color:var(--color-neutral-600); margin-top:3px; }
+  .plan-price{ display:flex; align-items:baseline; gap:8px; margin:20px 0 4px; }
+  .plan-price .eur{ font-size:3.2rem; font-weight:800; letter-spacing:-.03em; color:var(--color-petrol-900); line-height:1; }
+  .plan-price .per{ font-size:.82rem; color:var(--color-neutral-600); line-height:1.35; }
+  .plan-term{ font-size:.8rem; color:var(--color-neutral-600); padding-bottom:18px; border-bottom:1px dashed var(--color-neutral-200); }
+  .plan-feat{ list-style:none; margin:18px 0 22px; padding:0; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .plan-feat li{ display:flex; gap:10px; font-size:.88rem; color:#34404d; line-height:1.5; }
+  .plan-feat li::before{ content:"✓"; color:var(--color-ampel-a); font-weight:800; flex-shrink:0; }
+  .plan-feat li.star::before{ content:"★"; color:var(--color-ampel-b); }
+  .plan-btn{
+    display:block; text-align:center; font-weight:800; font-size:.94rem;
+    padding:14px; border-radius:12px; text-decoration:none;
+    background:var(--color-white); color:var(--color-action-600); border:2px solid var(--color-action-600);
+  }
+  .plan-btn.primary{ background:var(--color-action-600); color:#fff; border-color:var(--color-action-600); }
+  .plan-secondary{
+    display:block; text-align:center; margin-top:10px; font-size:.84rem; font-weight:700;
+    color:var(--color-petrol-700); text-decoration:none;
+  }
+  .plan-sub{ text-align:center; font-size:.76rem; color:var(--color-neutral-400); margin-top:10px; }
+
+  /* Toggle-Anzeige: display lebt HIER (nie inline) */
+  .single-plan-card{ display:flex; }
+  .single-plan-card[data-plan-variant="flex"]{ display:none; }
+  body.plan-toggle-flex .single-plan-card[data-plan-variant="bind"]{ display:none; }
+  body.plan-toggle-flex .single-plan-card[data-plan-variant="flex"]{ display:flex; }
+
+  .multi-banner{
+    max-width:840px; margin:26px auto 0;
+    background:linear-gradient(135deg,var(--color-petrol-900),var(--color-petrol-700));
+    border-radius:22px; color:#fff;
+    display:grid; grid-template-columns:1fr auto auto; gap:26px; align-items:center;
+    padding:26px 30px; box-shadow:0 16px 44px rgba(14,58,79,.25);
+  }
+  .multi-banner h3{ font-size:1.06rem; margin:0; }
+  .multi-banner p{ font-size:.84rem; color:rgba(255,255,255,.78); margin:6px 0 0; max-width:56ch; line-height:1.6; }
+  .multi-price{ font-size:2.1rem; font-weight:800; white-space:nowrap; }
+  .multi-price small{ display:block; font-size:.74rem; font-weight:600; color:rgba(255,255,255,.65); }
+  .multi-banner a{
+    background:var(--color-white); color:var(--color-petrol-900); font-weight:800; font-size:.88rem;
+    padding:12px 20px; border-radius:11px; text-decoration:none; white-space:nowrap;
   }
 
-  /* Default: 24-Monats-Variante zeigen, Flex ausblenden.
-     Greifen kann der Toggle nur via JS — siehe <script> unten. */
-  .single-plan-card[data-plan-variant="flex"] {
-    display: none;
+  .trust-row{
+    display:flex; justify-content:center; flex-wrap:wrap; gap:18px 34px;
+    margin-top:38px; font-size:.82rem; color:var(--color-neutral-600);
   }
-  body.plan-toggle-flex .single-plan-card[data-plan-variant="bind"] {
-    display: none;
+  .trust-row span{ display:flex; align-items:center; gap:7px; }
+  .trust-row strong{ color:var(--color-petrol-900); }
+  .seal{
+    width:16px; height:16px; border-radius:5px; background:var(--color-ampel-a);
+    display:inline-grid; place-items:center; color:#fff; font-size:10px; font-weight:900; font-style:normal;
   }
-  body.plan-toggle-flex .single-plan-card[data-plan-variant="flex"] {
-    display: flex;
+
+  @media (max-width:880px){
+    .multi-banner{ grid-template-columns:1fr; text-align:left; gap:14px; }
   }
 </style>
 
 <script>
-  // Toggle: Radio-Wechsel → Body-Klasse setzen (CSS uebernimmt die Anzeige).
+  // Toggle: Radio-Wechsel → Body-Klasse setzen (CSS übernimmt die Anzeige).
   document.addEventListener("DOMContentLoaded", () => {
     const radios = document.querySelectorAll<HTMLInputElement>(
       'input[name="plan-toggle"]'

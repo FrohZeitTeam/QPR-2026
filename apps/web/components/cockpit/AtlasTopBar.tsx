@@ -90,6 +90,15 @@ function vergleichLine(score: ComplianceScore | null): {
   if (score.score_prozent === null) {
     return { label: "Noch nicht bewertbar", delta: null, tone: "neutral" };
   }
+  // Mock-Orientierungswert NIE als Vergleich anzeigen (R15/R16): ein
+  // erfundenes „−64 Prozentpunkte unter Median" in Rot demotiviert grundlos.
+  if (score.branchen_median_quelle === "mock") {
+    return {
+      label: `${score.erfuellte_pflichten} von ${score.bewertbare_pflichten} Pflichten erfüllt`,
+      delta: null,
+      tone: "neutral",
+    };
+  }
   const median = score.branchen_median;
   const diff = Math.round(score.score_prozent - median);
   if (diff === 0) return { label: `Branchen-Median ${median}%`, delta: "auf dem Median", tone: "neutral" };

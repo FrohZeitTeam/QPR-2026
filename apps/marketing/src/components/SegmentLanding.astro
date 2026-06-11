@@ -85,7 +85,7 @@ const {
 <!-- Segment-spezifische Sektion (z. B. Prozess-Timeline, ROI-Rechner, Vergleich) -->
 <slot name="lead" />
 
-<!-- Ausgangslage: Ohne ↔ Mit QPR-2026 (Design-Refresh: Gegenüberstellung) -->
+<!-- Ausgangslage: Ohne ↔ Mit QM-Cockpit (Design-Refresh: Gegenüberstellung) -->
 {!hidePain && (
 <section style="padding: 4rem 0;" aria-labelledby="seg-pain-headline">
   <div class="container-narrow">
@@ -94,11 +94,11 @@ const {
       <h2 id="seg-pain-headline">{painHeadline}</h2>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start;">
-      <!-- Ohne QPR-2026 -->
+      <!-- Ohne QM-Cockpit -->
       <div class="card" style="border: 1px solid #f3c9c2; background: #fdf4f3;">
         <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
           <span style="display:inline-flex; width:24px; height:24px; border-radius:50%; background: var(--color-ampel-d); color:#fff; align-items:center; justify-content:center; font-weight:700;">✗</span>
-          <strong style="font-size: 1rem; color: var(--color-petrol-900);">Ohne QPR-2026</strong>
+          <strong style="font-size: 1rem; color: var(--color-petrol-900);">Ohne QM-Cockpit</strong>
         </div>
         <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
           {painPoints.map((point) => (
@@ -109,11 +109,11 @@ const {
           ))}
         </ul>
       </div>
-      <!-- Mit QPR-2026 -->
+      <!-- Mit QM-Cockpit -->
       <div class="card" style="border: 1px solid #bfe3cd; background: #f1faf4;">
         <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
           <span style="display:inline-flex; width:24px; height:24px; border-radius:50%; background: var(--color-ampel-a); color:#fff; align-items:center; justify-content:center; font-weight:700;">✓</span>
-          <strong style="font-size: 1rem; color: var(--color-petrol-900);">Mit QPR-2026</strong>
+          <strong style="font-size: 1rem; color: var(--color-petrol-900);">Mit QM-Cockpit</strong>
         </div>
         <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
           {benefits.map((b) => (
@@ -132,12 +132,12 @@ const {
 <!-- Segment-spezifische Sektion nach der Ausgangslage (z. B. ROI-Rechner) -->
 <slot />
 
-<!-- Nutzen / Wie QPR-2026 hilft -->
+<!-- Nutzen / Wie das QM-Cockpit hilft -->
 {!hideBenefits && (
 <section style="padding: 4rem 0 5rem; background: var(--color-surface-dark);" aria-labelledby="seg-benefit-headline">
   <div class="container-wide">
     <div style="text-align: center; margin-bottom: 2.5rem; max-width: 56ch; margin-inline: auto;">
-      <span class="section-label">So hilft QPR-2026</span>
+      <span class="section-label">So hilft das QM-Cockpit</span>
       <h2 id="seg-benefit-headline">Konkret für Sie gemacht</h2>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">

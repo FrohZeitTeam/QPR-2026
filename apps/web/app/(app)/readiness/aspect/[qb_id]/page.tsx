@@ -80,9 +80,9 @@ export default function ReadinessAspectRedirect() {
       } catch (err) {
         if (cancelled) return;
         if (err instanceof ApiRequestError) {
-          setError(err.detail || "Readiness-Check konnte nicht geoeffnet werden.");
+          setError(err.detail || "Readiness-Check konnte nicht geöffnet werden.");
         } else {
-          setError("Unerwarteter Fehler beim Oeffnen des Readiness-Checks.");
+          setError("Unerwarteter Fehler beim Öffnen des Readiness-Checks.");
         }
       }
     }
@@ -96,7 +96,7 @@ export default function ReadinessAspectRedirect() {
   if (error) {
     return (
       <div className="mx-auto max-w-xl px-4 py-12">
-        <Alert tone="warning" title="Konnte nicht oeffnen">
+        <Alert tone="warning" title="Konnte nicht öffnen">
           {error}
         </Alert>
         <p className="mt-4 text-sm">
@@ -104,7 +104,7 @@ export default function ReadinessAspectRedirect() {
             href="/readiness"
             className="font-semibold text-petrol-700 hover:underline"
           >
-            ← Zurueck zur Readiness-Uebersicht
+            ← Zurück zur Readiness-Übersicht
           </a>
         </p>
       </div>

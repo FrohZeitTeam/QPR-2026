@@ -103,7 +103,7 @@ export function ToolCallPill({
       role="status"
       aria-live="polite"
       aria-label={
-        loading ? `Tool-Call laeuft: ${tool}` : `Tool-Call abgeschlossen: ${tool}`
+        loading ? `Tool-Call läuft: ${tool}` : `Tool-Call abgeschlossen: ${tool}`
       }
     >
       <div className="flex items-center gap-2">
@@ -117,7 +117,7 @@ export function ToolCallPill({
           <CheckRevealBadge />
         )}
 
-        <span className="text-gray-500">{loading ? "KI prueft" : "Geprueft"}:</span>
+        <span className="text-gray-500">{loading ? "KI prüft" : "Geprüft"}:</span>
         <code className="truncate font-mono text-petrol-700">
           {tool}
           {argText ? `(${argText})` : "()"}

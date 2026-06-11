@@ -138,7 +138,7 @@ export function DelegationModal({
         type="button"
         className="absolute inset-0 bg-black/40"
         onClick={onClose}
-        aria-label="Schliessen"
+        aria-label="Schließen"
       />
       <div
         className="relative z-10 w-full max-w-md rounded-lg bg-white shadow-xl"
@@ -191,7 +191,7 @@ export function DelegationModal({
                     ))}
                   </Select>
                   <p className="text-xs text-gray-600">
-                    Es wird ein Self-Service-Upload-Link erstellt (gueltig
+                    Es wird ein Self-Service-Upload-Link erstellt (gültig
                     14 Tage). Wenn eine E-Mail-Adresse hinterlegt ist, geht
                     eine Einladungs-Mail an die MA — sonst kopieren Sie den
                     Link einfach manuell.
@@ -221,7 +221,7 @@ export function DelegationModal({
             <div className="space-y-3">
               <Alert tone="success">
                 Delegation #{result.delegation_id} angelegt — der Link ist
-                14 Tage gueltig.
+                14 Tage gültig.
               </Alert>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-gray-700">
@@ -251,7 +251,7 @@ export function DelegationModal({
                   size="sm"
                   onClick={onClose}
                 >
-                  Schliessen
+                  Schließen
                 </Button>
               </div>
             </div>

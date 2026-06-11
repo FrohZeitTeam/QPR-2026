@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Mockup — Preis-Sektion neu (QM-Cockpit)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#F7F9FB;color:var(--ink);}
+  .warn{position:sticky;top:0;z-index:99;background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#92400E;font-size:13px;font-weight:600;text-align:center;padding:7px 12px;}
+  .wrap{max-width:1120px;margin:0 auto;padding:64px 40px 84px;}
+  .head{text-align:center;max-width:64ch;margin:0 auto;}
+  .label{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cta);}
+  h1{font-size:40px;letter-spacing:-.02em;color:var(--petrol-900);margin-top:10px;}
+  .anchor{display:inline-flex;align-items:center;gap:14px;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 22px;font-size:14.5px;box-shadow:0 4px 18px rgba(14,58,79,.07);}
+  .anchor s{color:var(--muted);}
+  .anchor b{color:var(--a);font-size:16px;}
+  .anchor .vs{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);}
+
+  /* Segmented Toggle */
+  .seg{display:flex;justify-content:center;margin-top:34px;}
+  .seg .box{display:inline-flex;background:#E9EEF2;border-radius:999px;padding:5px;gap:4px;position:relative;}
+  .seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;}
+  .seg button.on{background:var(--petrol-700);color:#fff;box-shadow:0 4px 14px rgba(26,82,118,.35);}
+  .seg .save{position:absolute;right:-118px;top:8px;font-size:12px;font-weight:800;color:var(--a);background:rgba(30,132,73,.1);border-radius:999px;padding:5px 12px;white-space:nowrap;}
+
+  /* Karten */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:840px;margin:42px auto 0;align-items:stretch;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;position:relative;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(14,58,79,.06);}
+  .card.hl{border:2px solid var(--cta);box-shadow:0 18px 50px rgba(36,113,163,.16);}
+  .flag{position:absolute;top:-15px;left:28px;background:var(--cta);color:#fff;font-size:12px;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:5px 14px;}
+  .card h3{font-size:17.5px;color:var(--petrol-900);}
+  .card .for{font-size:13.5px;color:var(--muted);margin-top:3px;}
+  .price{display:flex;align-items:baseline;gap:8px;margin:20px 0 4px;}
+  .price .eur{font-size:54px;font-weight:800;letter-spacing:-.03em;color:var(--petrol-900);line-height:1;}
+  .price .per{font-size:13.5px;color:var(--muted);line-height:1.35;}
+  .term{font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px dashed var(--line);}
+  .term b{color:var(--petrol-900);}
+  ul.feat{list-style:none;margin:18px 0 22px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  ul.feat li{display:flex;gap:10px;font-size:14px;color:#34404d;line-height:1.5;}
+  ul.feat li::before{content:"✓";color:var(--a);font-weight:800;flex-shrink:0;}
+  ul.feat li.star::before{content:"★";color:var(--b);}
+  .btn{display:block;text-align:center;background:var(--cta);color:#fff;font-weight:800;font-size:15px;padding:14px;border-radius:12px;text-decoration:none;}
+  .card:not(.hl) .btn{background:#fff;color:var(--cta);border:2px solid var(--cta);}
+  .sub2{text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px;}
+
+  /* Multi-Banner */
+  .multi{max-width:840px;margin:26px auto 0;background:linear-gradient(135deg,var(--petrol-900),var(--petrol-700));border-radius:22px;color:#fff;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;padding:26px 30px;box-shadow:0 16px 44px rgba(14,58,79,.25);}
+  .multi h3{font-size:17px;}
+  .multi p{font-size:13.5px;color:rgba(255,255,255,.78);margin-top:6px;max-width:56ch;line-height:1.6;}
+  .multi .p{font-size:34px;font-weight:800;white-space:nowrap;}
+  .multi .p small{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.65);}
+  .multi a{background:#fff;color:var(--petrol-900);font-weight:800;font-size:14px;padding:12px 20px;border-radius:11px;text-decoration:none;white-space:nowrap;}
+
+  /* Trust-Fuß */
+  .trust{display:flex;justify-content:center;gap:34px;margin-top:38px;font-size:13px;color:var(--muted);}
+  .trust span{display:flex;align-items:center;gap:7px;}
+  .trust b{color:var(--petrol-900);}
+  .seal{width:16px;height:16px;border-radius:5px;background:var(--a);display:inline-grid;place-items:center;color:#fff;font-size:10px;font-weight:900;}
+</style>
+</head>
+<body>
+<div class="warn">⚠︎ Layout-Mockup „Preis-Sektion neu" — Inhalte/Zahlen sind Platzhalter, es geht um Design &amp; Layout.</div>
+
+<div class="wrap">
+  <div class="head">
+    <span class="label">Preise</span>
+    <h1>Investition, die sich vor dem 1. Juli rechnet</h1>
+    <div class="anchor">
+      <span><s>1 Tag externe QM-Beratung: ~ 1.200 €</s></span>
+      <span class="vs">VS.</span>
+      <span><b>QM-Cockpit: 80 € / Monat</b> — rund um die Uhr</span>
+    </div>
+  </div>
+
+  <div class="seg">
+    <div class="box">
+      <button class="on" type="button">24 Monate · 80 €/Mon.</button>
+      <button type="button">Monatlich kündbar · 199 €/Mon.</button>
+      <span class="save">Sie sparen 119 €/Mon.</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card hl">
+      <span class="flag">EMPFOHLEN · GÜNSTIGER</span>
+      <h3>QM-Cockpit Vollzugang</h3>
+      <div class="for">Für einzelne Pflege- &amp; Betreuungsdienste</div>
+      <div class="price"><span class="eur">80 €</span><span class="per">netto / Monat<br>pro Dienst</span></div>
+      <div class="term"><b>24 Monate Laufzeit</b> · 14 Tage kostenlos testen, ohne Kreditkarte</div>
+      <ul class="feat">
+        <li class="star">Pflichten-Cockpit: 300+ juristisch geprüfte Pflichten, auf Ihren Dienst gefiltert</li>
+        <li>Readiness-Check mit A/B/C/D-Ampel + priorisierter Lückenliste</li>
+        <li>Dokumenten-Generator (50+ Vorlagen) mit Ihrem Briefkopf</li>
+        <li>Prüfungsmappe als ZIP · Versionierung &amp; Freigaben</li>
+        <li>Fristen-Wächter, Auto-Pilot &amp; Weiterbildungs-Tracker</li>
+        <li>Mitarbeiter- &amp; Schulungsverwaltung · mehrere Nutzer</li>
+      </ul>
+      <a class="btn" href="#">14 Tage kostenlos testen →</a>
+      <div class="sub2">danach 80 € netto/Monat · endet nicht automatisch im Trial: keine Zahldaten nötig</div>
+    </div>
+
+    <div class="card">
+      <h3>Vollzugang Flex</h3>
+      <div class="for">Maximale Flexibilität — z. B. bis zur Prüfung</div>
+      <div class="price"><span class="eur">199 €</span><span class="per">netto / Monat<br>pro Dienst</span></div>
+      <div class="term"><b>Monatlich kündbar</b> · keine Mindestlaufzeit · 14 Tage kostenlos</div>
+      <ul class="feat">
+        <li>Identischer Funktionsumfang wie der Vollzugang</li>
+        <li>Kein Commitment — kündbar zum Monatsende</li>
+        <li>Jederzeit Wechsel in den 24-Monats-Tarif (Differenz entfällt ab Wechsel)</li>
+      </ul>
+      <a class="btn" href="#">Flexibel starten →</a>
+      <div class="sub2">für Dienste, die sich nicht binden wollen</div>
+    </div>
+  </div>
+
+  <div class="multi">
+    <div>
+      <h3>Multi-Zugang für Träger &amp; Verbünde</h3>
+      <p>Alle Standorte eines Trägers unter einem Konto: zentrales Portfolio-Dashboard mit Ampel je Standort, ein Vertrag, eine Rechnung. Standorte legen Sie selbst an.</p>
+    </div>
+    <div class="p">199 €<small>netto / Monat · 24 Monate</small></div>
+    <a href="#">Multi-Zugang starten →</a>
+  </div>
+
+  <div class="trust">
+    <span><span class="seal">✓</span><b>14 Tage</b> testen ohne Kreditkarte</span>
+    <span><span class="seal">✓</span>Hosting &amp; Verarbeitung <b>in Deutschland</b></span>
+    <span><span class="seal">✓</span>Daten jederzeit <b>exportierbar</b></span>
+    <span><span class="seal">✓</span><b>30-Tage</b> Geld-zurück-Garantie</span>
+  </div>
+</div>
+</body>
+</html>

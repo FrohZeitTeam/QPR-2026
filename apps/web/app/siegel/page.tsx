@@ -165,7 +165,7 @@ export async function generateMetadata({
   const title = parts.join(" — ");
 
   const description =
-    "Pflegedienste und stationäre Einrichtungen, die sich mit QM-Cockpit auf die" +
+    "Ambulante Pflege- und Betreuungsdienste, die sich mit QM-Cockpit auf die" +
     " MD-Qualitätsprüfung 2026 vorbereitet haben. Verifizierbares" +
     " Selbst-Vorbereitungs-Siegel, freiwillige öffentliche Listung.";
 
@@ -219,9 +219,9 @@ function FilterForm({ active }: { active: DirectoryFilters }) {
           defaultValue={active.pruefteil ?? ""}
           className="w-full rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-sm"
         >
-          <option value="">1a (ambulant) + 1b (stationär)</option>
-          <option value="1a">Teil 1a — ambulant</option>
-          <option value="1b">Teil 1b — stationär</option>
+          <option value="">Alle Prüfteile</option>
+          <option value="1a">Teil 1a — Pflegedienst</option>
+          <option value="1b">Teil 1b — Betreuungsdienst</option>
         </select>
       </label>
       <label className="text-sm">

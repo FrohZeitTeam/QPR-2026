@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Mockup — Landing „Editorial" (QM-Cockpit)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--ink);}
+  .warn{position:sticky;top:0;z-index:99;background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#92400E;font-size:13px;font-weight:600;text-align:center;padding:7px 12px;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .tile{width:36px;height:36px;border-radius:9px;background:var(--petrol-700);display:grid;place-items:center;}
+  .word b{font-size:18px;color:var(--petrol-900);letter-spacing:-.01em;}
+  .word b i{font-style:normal;color:var(--cta);}
+  .nav ul{display:flex;gap:28px;list-style:none;font-size:14.5px;font-weight:500;color:#3a4654;}
+  .nav .cta{border:2px solid var(--petrol-900);color:var(--petrol-900);font-weight:800;font-size:14.5px;padding:9px 20px;border-radius:999px;text-decoration:none;}
+
+  /* HERO — editorial, typografisch */
+  .hero{padding:90px 0 64px;position:relative;}
+  .overline{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  .overline .dots{display:inline-flex;gap:5px;}
+  .overline .dots i{width:9px;height:9px;border-radius:50%;}
+  .overline .dots i:nth-child(1){background:var(--a);} .overline .dots i:nth-child(2){background:var(--b);}
+  .overline .dots i:nth-child(3){background:var(--c);} .overline .dots i:nth-child(4){background:var(--d);}
+  h1{font-size:84px;line-height:1.02;letter-spacing:-.03em;color:var(--petrol-900);font-weight:800;margin:26px 0 0;max-width:18ch;}
+  h1 .stift{position:relative;white-space:nowrap;}
+  h1 .stift::after{content:"";position:absolute;left:2px;right:2px;bottom:10px;height:14px;background:rgba(30,132,73,.22);z-index:-1;border-radius:4px;}
+  .heroRow{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;margin-top:42px;align-items:end;}
+  .sub{font-size:19px;line-height:1.7;color:#41505f;max-width:54ch;}
+  .sub b{color:var(--petrol-900);}
+  .ctas{display:flex;align-items:center;gap:18px;margin-top:30px;}
+  .btnP{background:var(--petrol-900);color:#fff;font-weight:800;padding:16px 30px;border-radius:999px;text-decoration:none;font-size:16px;}
+  .btnS{color:var(--petrol-700);font-weight:700;font-size:15px;text-decoration:none;border-bottom:2px solid var(--petrol-050);}
+
+  /* Die eine große Zahl */
+  .bigstat{text-align:right;}
+  .bigstat .n{font-size:128px;font-weight:800;letter-spacing:-.04em;line-height:.9;color:var(--petrol-900);}
+  .bigstat .n sup{font-size:44px;color:var(--a);vertical-align:super;}
+  .bigstat .l{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.5;}
+  .bigstat .l b{color:var(--petrol-900);}
+
+  /* Belege-Streifen: Checkliste + Dokument-Stapel */
+  .belt{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FAFBFC;}
+  .belt .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:56px;padding-bottom:56px;align-items:center;}
+  .belt h2{font-size:30px;letter-spacing:-.015em;color:var(--petrol-900);max-width:18ch;}
+  .belt p{color:var(--muted);font-size:15.5px;line-height:1.7;margin-top:12px;max-width:46ch;}
+  .checklist{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:12px;}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--ink);}
+  .checklist .tick{width:22px;height:22px;border-radius:7px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px;}
+  .checklist li:nth-child(3) .tick{background:var(--b);} .checklist li:nth-child(4) .tick{background:var(--c);}
+  /* Dokumenten-Stapel */
+  .stack{position:relative;height:380px;}
+  .doc{position:absolute;width:300px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 44px rgba(14,58,79,.12);padding:22px;}
+  .doc .head{height:10px;width:60%;background:var(--petrol-700);border-radius:5px;}
+  .doc .row{height:8px;background:#EDF0F3;border-radius:4px;margin-top:10px;}
+  .doc .row.s{width:72%;} .doc .row.m{width:88%;}
+  .doc .stamp{position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--a);border:2px solid var(--a);border-radius:6px;padding:3px 8px;transform:rotate(6deg);background:rgba(30,132,73,.06);}
+  .d1{left:8%;top:34px;transform:rotate(-5deg);}
+  .d2{left:26%;top:84px;transform:rotate(2.5deg);z-index:2;}
+  .d3{left:44%;top:140px;transform:rotate(-1.5deg);z-index:3;}
+  .d3 .stamp{color:var(--petrol-700);border-color:var(--petrol-700);background:var(--petrol-050);}
+
+  /* Zitat / Haltung statt Fake-Testimonial */
+  .ethos{padding:72px 0 84px;text-align:center;}
+  .ethos blockquote{font-size:30px;line-height:1.45;letter-spacing:-.01em;color:var(--petrol-900);font-weight:700;max-width:30ch;margin:0 auto;}
+  .ethos blockquote em{font-style:normal;color:var(--a);}
+  .ethos figcaption{margin-top:18px;color:var(--muted);font-size:14.5px;}
+</style>
+</head>
+<body>
+<div class="warn">⚠︎ Layout-Mockup „Variante C — Editorial" — Inhalte/Zahlen sind Platzhalter, es geht um Design &amp; Layout.</div>
+
+<header class="wrap nav">
+  <span class="brand">
+    <span class="tile"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="6.5" cy="6.5" r="3" fill="#2ECC71"/><circle cx="13.5" cy="6.5" r="3" fill="#F4C20D"/><circle cx="6.5" cy="13.5" r="3" fill="#E67E22"/><circle cx="13.5" cy="13.5" r="3" fill="#E74C3C"/></svg></span>
+    <span class="word"><b>QM<i>-Cockpit</i></b></span>
+  </span>
+  <ul><li>So funktioniert's</li><li>Preise</li><li>FAQ</li><li>Login</li></ul>
+  <a class="cta" href="#">Jetzt starten</a>
+</header>
+
+<section class="hero wrap">
+  <div class="overline"><span class="dots"><i></i><i></i><i></i><i></i></span> MD-Qualitätsprüfung · ab 1. Juli 2026 · QPR Teil 1a &amp; 1b</div>
+  <h1>Am Prüftag klingelt der MD.<br><span class="stift">Sie lächeln.</span></h1>
+  <div class="heroRow">
+    <div>
+      <p class="sub">Das QM-Cockpit gleicht <b>jede einzelne Pflicht</b> der neuen Qualitätsprüfungs-Richtlinien mit Ihrem Dienst ab — verständlich erklärt, mit Rechtsgrundlage, Frist und fertiger Vorlage. Kein neues QM-System. <b>Ein klarer Plan.</b></p>
+      <div class="ctas">
+        <a class="btnP" href="#">Wo steht mein Dienst? — kostenlos prüfen</a>
+        <a class="btnS" href="#">Produkt in 60 Sekunden ▶</a>
+      </div>
+    </div>
+    <div class="bigstat">
+      <div class="n">300<sup>+</sup></div>
+      <div class="l"><b>juristisch geprüfte Pflichten</b><br>aus Gesetzen, Richtlinien &amp; DGUV —<br>tagesaktuell gepflegt, auf Ihren Dienst gefiltert</div>
+    </div>
+  </div>
+</section>
+
+<section class="belt">
+  <div class="wrap">
+    <div>
+      <h2>Nicht noch ein Ordner. Ein Beweis.</h2>
+      <p>Am Ende zählt, was Sie dem Medizinischen Dienst zeigen können. Das Cockpit erzeugt prüffertige Dokumente mit Ihrem Briefkopf und legt sie automatisch in die richtige Stelle Ihrer Prüfungsmappe.</p>
+      <ul class="checklist">
+        <li><span class="tick">✓</span>Hygieneplan — erstellt, freigegeben, versioniert</li>
+        <li><span class="tick">✓</span>Schulungsprotokoll + Zertifikate in einem Schritt</li>
+        <li><span class="tick">!</span>Erste-Hilfe-Nachweis läuft in 21 Tagen ab — erinnert</li>
+        <li><span class="tick">→</span>Bestellungsurkunde QMB — Vorlage liegt bereit</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="doc d1"><span class="stamp">FREIGEGEBEN</span><div class="head"></div><div class="row m"></div><div class="row"></div><div class="row s"></div><div class="row m"></div></div>
+      <div class="doc d2"><span class="stamp">FREIGEGEBEN</span><div class="head"></div><div class="row"></div><div class="row s"></div><div class="row m"></div><div class="row s"></div></div>
+      <div class="doc d3"><span class="stamp">MAPPE · QB 3</span><div class="head"></div><div class="row s"></div><div class="row m"></div><div class="row"></div><div class="row s"></div></div>
+    </div>
+  </div>
+</section>
+
+<figure class="ethos wrap">
+  <blockquote>„Wir nehmen Ihnen nicht die Verantwortung ab. <em>Wir machen sie tragbar.</em>"</blockquote>
+  <figcaption>Haltung des QM-Cockpits — Empfehlung statt Bevormundung, jede Entscheidung bleibt bei Ihnen.</figcaption>
+</figure>
+</body>
+</html>

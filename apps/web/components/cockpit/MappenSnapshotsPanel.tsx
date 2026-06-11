@@ -114,7 +114,7 @@ export function MappenSnapshotsPanel() {
   }, [label]);
 
   const remove = useCallback(async (id: number) => {
-    if (!window.confirm("Diesen Snapshot wirklich loeschen?")) return;
+    if (!window.confirm("Diesen Snapshot wirklich löschen?")) return;
     setBusyId(id);
     setRowError(null);
     try {
@@ -240,7 +240,7 @@ export function MappenSnapshotsPanel() {
                       onClick={() => void remove(s.id)}
                       disabled={busyId === s.id}
                     >
-                      {busyId === s.id ? "Loesche…" : "Loeschen"}
+                      {busyId === s.id ? "Lösche…" : "Löschen"}
                     </Button>
                   </div>
                 </div>

@@ -660,3 +660,33 @@ neue Use-Cases.
 - ✅ Report-Seite 1 gefüllt; Ampel-Erklärung; Assessment-Titel
 - ✅ MD-Versand Two-Step (Confirm-Token + Revoke) — R13-P0 adressiert
 - ✅ Coach-Dismiss serverseitig persistent; Skip-Link; Mobile-Topbar aufgeräumt
+
+## Runde 16 — Experten-Audits Marketing/Design/UX + Rebrand-Tag (2026-06-11, Prod 98e48f7)
+
+**Kontext:** Drei Experten-Audits (keine Personas) gegen den frisch deployten R15-Stand; parallel beschlossener Site-Rebrand auf QM-Cockpit + Landing-Redesign „Landschaft" (Mockups in qm/audits/mockups/marketing-*.png, Entscheid Lucas). Konsolidierung: runs/2026-06-11-r16-auswertung.md.
+
+**Gleichentags gefixt (in R17 VERIFIZIEREN, nicht neu melden):**
+- ✅→R17 **Tutorial-Routing-P0**: Wizard navigiert jetzt zur Flow-Route, Step-Routen werden gefahren, Tour pollt 3 s auf Targets, „completed" nur noch wenn mindestens ein Target gezeigt wurde (sonst Skip + Snooze). Flow-Texte Sie-Form + Umlaute.
+- ✅→R17 **CSP/PDF-Vorschau**: frame-src 'self' blob: — Mappe-/Dokument-Vorschau rendert; Plausible nicht mehr geblockt. Mappe-Editor mit Empty-State (Soll-Struktur-Erklärung + Link Slot-Abdeckung), Vorschau-Retry + Neuer-Tab-Fallback.
+- ✅→R17 **Mock-Median endgültig**: HeroScore-Bar + AtlasTopBar-Vergleich nur bei echter Quelle (ScoreCompare war schon R15).
+- ✅→R17 **Fälligkeits-Chips/Duplikate**: lib/faelligkeit.ts — Kalender-`faellig_am` ist das MAHN-Datum (Fälligkeit − 30/60/90 d je mahn_typ); UI rechnet jetzt echte Fälligkeit + dedupliziert je Pflicht (Konsumenten: /cockpit/pruefung, Dashboard-Heute). WICHTIG für künftige Kalender-Konsumenten: IMMER über diesen Helper.
+- ✅→R17 **Redaktions-UI Admin-only** (ADR-0005): Reifegrad-Tabs, Entwurfs-Toggle, FREIGEGEBEN-Badges, Slug-Codes auf Karten nur noch für is_admin; IN-REVIEW-Disclaimer bleibt für alle.
+- ✅→R17 **Dev-Sprache Kern-Aktion**: „Status speichern" / „Auf Empfehlung zurücksetzen"; Coach-Schritt 5 ohne Phantom-„Hilfe & Support"-Tab.
+- ✅→R17 **Mobile-Overlaps Wurzelfix**: HeuteActions flex-wrap/break-words/CTA-Zeile; HeroPlant-Pill in Kopfzeile.
+- ✅→R17 **Marken-Motiv**: HeroPlant = Landschafts-Szene (Hügel/Sonne), Login-Wolken mit Puffs, Landing „Landschaft" mit Ampel-Blüten-Pflanze, Weg-Sektion Säen→Wachsen→Blühen, Preis-Sektion neu (Anker, funktionierender Toggle + Spar-Badge, Multi-Banner, Trust-Zeile).
+- ✅→R17 **Site-Rebrand 100 %**: 0 „QPR-2026"-Produktnennungen auf der Marketing-Site (Richtlinien-Keywords bewusst erhalten); Geisterseiten /qm-cockpit /killer-kit /mini-check → 301; FAQ/Schema ohne Phantasie-Features; Datenschutz nennt Plausible wahrheitsgemäß.
+- ✅→R17 **ASCII-Sweep systematisch** (Agent über app/+components/, nur sichtbare Strings).
+
+**Offen aus R16 (Tester dürfen schärfen):**
+- ⬜ **P0-Rest: AGB/AVV** widersprechen live dem 24-Monats-Verkaufsmodell („30 Tage kündbar", Warteliste/Pilot-Bezug) — NUR durch Anwaltstexte ersetzbar; an Lucas/Daniel eskaliert. Vor Outreach zwingend.
+- ⬜ Farbwelten App-Petrol #1A5276 vs. PDF-Teal #1A6B7A + zwei Ampel-Paletten → gemeinsame Token-Quelle [Design D1-1].
+- ⬜ Emoji→SVG systemweit (Intent-Modal, QuickActions, Heute, Auto-Pilot, QB-Spalten) [Design D1-2].
+- ⬜ Express-Flow: „Leistungs-Settings"+Slugs, „Inferenz starten", >25 s toter Warte-Screen [UX].
+- ⬜ /laufend vs. Dashboard-Heute: zwei Aggregations-Quellen → eine [UX, baut auf R15-Fix auf].
+- ⬜ Mappen-Deckblatt-Kollisionen (ReportLab) [seit R15].
+- ⬜ Katalog-/Datenbestand-Umlaute („Haendehygiene" bis in PDF-Zertifikate) — Backend-/Katalog-Sweep, nicht UI.
+- ⬜ Auto-Pilot-Seite: grüner Punkt trotz letzte_ausfuehrung null; ersten Cron-Lauf (07:30) verifizieren.
+- ⬜ Wachstums-Szene in Empty-States ausrollen (Readiness Saat / Mappe Blüte) [Design D4-1 Rest].
+- ⬜ /static-Logo: nginx-Route ok, Datei fehlt → Branding-Upload-Volume/Persistenz prüfen.
+- ⬜ Tutorial-Snooze-Key Fallback `_global` wenn Org-ID beim Mount fehlt (XS).
+- ⬜ Stripe-Merchant „SSR Medizintechnik UG" + customer_email vorbefüllen (Stripe-Dashboard/Checkout-Param).

@@ -68,7 +68,7 @@ function formatSanktion(s: PflichtDetail["sanktion"]): string | null {
   const teile: string[] = [];
   if (s.ordnungswidrigkeit) teile.push("Ordnungswidrigkeit");
   if (s.geldbusse_bis_eur != null) {
-    teile.push(`Bussgeld bis ${s.geldbusse_bis_eur.toLocaleString("de-DE")} EUR`);
+    teile.push(`Bußgeld bis ${s.geldbusse_bis_eur.toLocaleString("de-DE")} EUR`);
   }
   if (s.freiheitsstrafe_bis_jahre != null) {
     teile.push(`Freiheitsstrafe bis ${s.freiheitsstrafe_bis_jahre} Jahre`);
@@ -156,7 +156,7 @@ export function ExpressTierA({
     const items: BulkOverrideItem[] = Array.from(erfuellt).map((id) => ({
       pflicht_id: id,
       status: "erfuellt",
-      grund: "Express-Bestaetigung Morgen-Pruefung",
+      grund: "Express-Bestätigung Morgen-Prüfung",
     }));
     const results = await bulkOverride(items);
     const fehler = results.filter((r) => !r.ok) as Extract<BulkOverrideResult, { ok: false }>[];
@@ -196,7 +196,7 @@ export function ExpressTierA({
       <Card>
         <CardBody className="space-y-3">
           <Alert tone="success">
-            Keine Tier-A-Pflichten ermittelt — dieser Pfad ist fuer die Morgen-Pruefung damit gruen.
+            Keine Tier-A-Pflichten ermittelt — dieser Pfad ist für die Morgen-Prüfung damit grün.
           </Alert>
           <div className="flex justify-end">
             <Button type="button" onClick={onFertig}>
@@ -213,16 +213,16 @@ export function ExpressTierA({
       <CardBody className="space-y-4">
         <header className="border-b border-gray-100 pb-3 space-y-2">
           <h2 className="text-lg font-semibold text-petrol-800">
-            Express: Tier-A-Pflichten bestaetigen
+            Express: Tier-A-Pflichten bestätigen
           </h2>
           <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 space-y-1">
             <p>
-              <strong>Diese Liste ist priorisiert nach Sanktionsrisiko</strong> — bitte alle Punkte vor MD-Pruefung bestaetigen.
-              Aktivieren Sie nur Pflichten, die bereits nachweislich erfuellt sind.
+              <strong>Diese Liste ist priorisiert nach Sanktionsrisiko</strong> — bitte alle Punkte vor MD-Prüfung bestätigen.
+              Aktivieren Sie nur Pflichten, die bereits nachweislich erfüllt sind.
             </p>
             <p className="text-xs text-amber-800">
-              ⚠ Jede Bestaetigung wird in der Audit-History protokolliert (wer/wann/Grund) und ist beim MD-Audit nachvollziehbar.
-              Eine Falschbestaetigung kann sanktionsrelevant sein.
+              ⚠ Jede Bestätigung wird in der Audit-History protokolliert (wer/wann/Grund) und ist beim MD-Audit nachvollziehbar.
+              Eine Falschbestätigung kann sanktionsrelevant sein.
             </p>
           </div>
         </header>
@@ -230,7 +230,7 @@ export function ExpressTierA({
         {submitting === false && submitOk !== null && submitOk > 0 && submitErrors.length === 0 && (
           <Alert tone="success">
             <p>
-              ✓ {submitOk} Pflicht{submitOk === 1 ? "" : "en"} bestaetigt — Cockpit wird gleich geoeffnet …
+              ✓ {submitOk} Pflicht{submitOk === 1 ? "" : "en"} bestätigt — Cockpit wird gleich geöffnet …
             </p>
           </Alert>
         )}
@@ -240,7 +240,7 @@ export function ExpressTierA({
             <div className="space-y-2">
               <p>
                 {submitOk !== null && submitOk > 0
-                  ? `${submitOk} Pflicht(en) erfolgreich bestaetigt — `
+                  ? `${submitOk} Pflicht(en) erfolgreich bestätigt — `
                   : ""}
                 {submitErrors.length} fehlgeschlagen:
               </p>
@@ -285,7 +285,7 @@ export function ExpressTierA({
                     </span>
                     <Badge tone="red">Tier A</Badge>
                     {istBereitsGruen && (
-                      <Badge tone="green">bereits erfuellt im Cockpit</Badge>
+                      <Badge tone="green">bereits erfüllt im Cockpit</Badge>
                     )}
                   </div>
                   {sanktionText && (
@@ -315,8 +315,8 @@ export function ExpressTierA({
             disabled={submitting}
           >
             {erfuellt.size === 0
-              ? "Ohne Bestaetigung weiter"
-              : `${erfuellt.size} bestaetigen und Cockpit oeffnen`}
+              ? "Ohne Bestätigung weiter"
+              : `${erfuellt.size} bestätigen und Cockpit öffnen`}
           </Button>
         </footer>
       </CardBody>

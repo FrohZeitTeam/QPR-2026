@@ -33,6 +33,7 @@ import { QuickActions } from "./QuickActions";
 import { HeuteActions, type HeuteItem } from "./HeuteActions";
 import { MappeStatus } from "./MappeStatus";
 import { ActivityFeed } from "./ActivityFeed";
+import { dedupeFaelligkeiten } from "@/lib/faelligkeit";
 import { AtlasUpdatesCard } from "./AtlasUpdatesCard";
 import { AutoPilotStrip } from "./AutoPilotStrip";
 import { RndWidget } from "./RndWidget";
@@ -155,7 +156,7 @@ export function DashboardClient() {
       items.push({
         id: "klaerung",
         icon: "🟡",
-        title: `${stats.klaerung} Pflicht${stats.klaerung === 1 ? "" : "en"} brauch${stats.klaerung === 1 ? "t" : "en"} Klaerung`,
+        title: `${stats.klaerung} Pflicht${stats.klaerung === 1 ? "" : "en"} brauch${stats.klaerung === 1 ? "t" : "en"} Klärung`,
         subtitle: "Inferenz konnte den Status nicht eindeutig bestimmen",
         cta: "Jetzt entscheiden",
         href: "/cockpit/atlas?filter=klaerung",
@@ -185,7 +186,7 @@ export function DashboardClient() {
         id: "snapshot",
         icon: "📸",
         title: "Snapshot empfohlen",
-        subtitle: "Aktueller Stand der Pruefungsmappe sichern",
+        subtitle: "Aktueller Stand der Prüfungsmappe sichern",
         cta: "Snapshot erstellen",
         href: "/cockpit/mappe",
         tone: "petrol",
@@ -193,15 +194,17 @@ export function DashboardClient() {
     }
 
     // Nächste Pflicht-Fälligkeiten (Kalender, 30-Tage-Horizont) — max. 2.
-    for (const f of faelligkeiten.slice(0, 2)) {
+    // Dedupliziert + echte Fälligkeit: der Kalender liefert je Pflicht
+    // mehrere Mahnstufen mit dem Mahn-Datum in faellig_am (R16-UX).
+    for (const f of dedupeFaelligkeiten(faelligkeiten).slice(0, 2)) {
       items.push({
         id: `faellig-${f.pflicht_id}`,
         icon: "📅",
         title: f.titel,
-        subtitle: `Fällig am ${new Date(f.faellig_am).toLocaleDateString("de-DE")}`,
+        subtitle: `Fällig am ${new Date(f.faellig_echt).toLocaleDateString("de-DE")}`,
         cta: "Ansehen",
         href: `/cockpit/atlas?pflicht=${encodeURIComponent(f.pflicht_id)}`,
-        tone: f.mahn_typ === "faellig" ? "amber" : "petrol",
+        tone: f.tage_rest <= 7 ? "amber" : "petrol",
       });
     }
 

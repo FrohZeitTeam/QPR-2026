@@ -138,9 +138,9 @@ export function ReifegradControl({
       </div>
 
       <p className="mb-3 text-xs text-gray-600">
-        Setzt den Atlas-Reifegrad fuer diese Pflicht. Eine{" "}
-        <strong>Begruendung</strong> ist verpflichtend — sie landet im
-        Audit-Trail und ist fuer das R&amp;D-Team einsehbar.
+        Setzt den Atlas-Reifegrad für diese Pflicht. Eine{" "}
+        <strong>Begründung</strong> ist verpflichtend — sie landet im
+        Audit-Trail und ist für das R&amp;D-Team einsehbar.
       </p>
 
       <div className="mb-3 grid grid-cols-1 gap-3 md:grid-cols-[200px_1fr]">
@@ -159,7 +159,7 @@ export function ReifegradControl({
         <Textarea
           label={
             <>
-              Begruendung{" "}
+              Begründung{" "}
               <span className="font-normal text-red-600">
                 (verpflichtend, min. 3 Zeichen)
               </span>
@@ -203,7 +203,7 @@ export function ReifegradControl({
         )}
         {isUnchanged && (
           <span className="text-xs italic text-gray-500">
-            Kein Wechsel — waehle einen anderen Reifegrad.
+            Kein Wechsel — wähle einen anderen Reifegrad.
           </span>
         )}
       </div>
@@ -219,7 +219,7 @@ export function ReifegradControl({
                 <strong>{REIFE_LABEL[targetGrad]}</strong> gesetzt.
               </p>
               <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
-                Begruendung
+                Begründung
               </p>
               <p className="rounded border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
                 {grund.trim()}
@@ -239,10 +239,10 @@ export function ReifegradControl({
           title="Override wirklich entfernen?"
           body={
             <p className="text-sm">
-              Der Override-Eintrag fuer{" "}
+              Der Override-Eintrag für{" "}
               <code className="rounded bg-gray-100 px-1">{pflichtId}</code> wird
-              geloescht. Die Pflicht faellt auf den im Atlas-YAML hinterlegten
-              Reifegrad zurueck. Diese Aktion wird im Audit-Trail vermerkt.
+              gelöscht. Die Pflicht fällt auf den im Atlas-YAML hinterlegten
+              Reifegrad zurück. Diese Aktion wird im Audit-Trail vermerkt.
             </p>
           }
           confirmLabel="Override entfernen"

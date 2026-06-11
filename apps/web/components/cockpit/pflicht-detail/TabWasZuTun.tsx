@@ -76,7 +76,7 @@ export function TabWasZuTun({
             </div>
             {ersteFaelligkeit && (
               <div>
-                <strong>Erste Faelligkeit:</strong>{" "}
+                <strong>Erste Fälligkeit:</strong>{" "}
                 <span className="font-semibold text-green-700">
                   {ersteFaelligkeit}
                 </span>
@@ -92,7 +92,7 @@ export function TabWasZuTun({
             Cross-Ref: Readiness-Check
           </div>
           <p className="mb-2 text-xs text-petrol-800">
-            Dieser Atlas-Eintrag gehoert zu folgenden Readiness-Items:
+            Dieser Atlas-Eintrag gehört zu folgenden Readiness-Items:
           </p>
           <div className="flex flex-wrap items-center gap-1.5">
             {readinessQbRefs.map((qb) => (
@@ -100,7 +100,7 @@ export function TabWasZuTun({
                 key={qb}
                 href={`/readiness/aspect/${encodeURIComponent(qb)}`}
                 className="inline-flex items-center gap-1 rounded-full border border-petrol-300 bg-white px-2.5 py-0.5 text-xs font-semibold text-petrol-700 hover:bg-petrol-100"
-                title={`Im Readiness-Wizard QB ${qb} oeffnen`}
+                title={`Im Readiness-Wizard QB ${qb} öffnen`}
               >
                 <span aria-hidden>→</span>
                 Im Readiness: QB {qb}

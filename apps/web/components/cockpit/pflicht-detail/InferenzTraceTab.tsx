@@ -81,7 +81,7 @@ export function InferenzTraceTab({ pflichtId }: Props) {
         if (e instanceof ApiRequestError) {
           setError(
             e.status === 404
-              ? "Inferenz-Trace fuer diese Pflicht nicht verfuegbar."
+              ? "Inferenz-Trace für diese Pflicht nicht verfügbar."
               : `Trace konnte nicht geladen werden (${e.status}): ${e.detail}`,
           );
         } else {
@@ -116,7 +116,7 @@ export function InferenzTraceTab({ pflichtId }: Props) {
     return (
       <section>
         <p className="text-sm italic text-gray-500">
-          Kein Trace fuer diese Pflicht verfuegbar.
+          Kein Trace für diese Pflicht verfügbar.
         </p>
       </section>
     );
@@ -217,18 +217,18 @@ export function InferenzTraceTab({ pflichtId }: Props) {
         )}
 
         <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-petrol-700">
-          Begruendung
+          Begründung
         </div>
         <p className="text-sm leading-relaxed text-gray-700">{trace.begruendung}</p>
 
         {trace.profil_unvollstaendig_felder.length > 0 && (
           <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
             <div className="mb-1 font-semibold uppercase tracking-wider">
-              Profil unvollstaendig
+              Profil unvollständig
             </div>
             <p>
-              Fuer eine sichere Bewertung fehlen folgende Profil-Felder. Bitte
-              im Org-Profil ergaenzen:
+              Für eine sichere Bewertung fehlen folgende Profil-Felder. Bitte
+              im Org-Profil ergänzen:
             </p>
             <ul className="mt-1 list-disc pl-5">
               {trace.profil_unvollstaendig_felder.map((f) => (

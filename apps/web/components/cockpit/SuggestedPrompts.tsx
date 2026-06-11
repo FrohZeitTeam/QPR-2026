@@ -31,14 +31,14 @@ export const DEFAULT_PROMPTS = [
   "Welche Pflichten gelten ab 10 Mitarbeitern?",
   "Was muss der Hygieneplan enthalten?",
   "Brandschutzhelfer bestellen — wie viele?",
-  "Was prueft der MD bei Datenschutz?",
+  "Was prüft der MD bei Datenschutz?",
 ];
 
 export function SuggestedPrompts({
   prompts,
   onPick,
   disabled = false,
-  label = "Vorschlaege",
+  label = "Vorschläge",
   variant = "default",
 }: SuggestedPromptsProps) {
   const visible = prompts.slice(0, 4);

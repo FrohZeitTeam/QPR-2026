@@ -1,5 +1,5 @@
 ---
-// ProductGallery — „So sieht QPR-2026 aus": echte App-Screens im Browser-Rahmen.
+// ProductGallery — „So sieht das QM-Cockpit aus": echte App-Screens im Browser-Rahmen.
 // Screens werden als Astro-Assets importiert (siehe src/assets/screens), damit
 // das Bauen AVIF/WebP-Varianten + srcset erzeugt.
 import Screenshot from "./Screenshot.astro";
@@ -18,7 +18,7 @@ interface Props {
 const DEFAULT_ITEMS: Item[] = [
   {
     src: dashboard,
-    alt: "QPR-2026 Dashboard mit Bearbeitungsstand und Ampel je Qualitätsbereich",
+    alt: "QM-Cockpit Dashboard mit Bearbeitungsstand und Ampel je Qualitätsbereich",
     title: "Ihr Dashboard",
     text: "Bearbeitungsstand, Ampel je Qualitätsbereich und die dringendsten Lücken auf einen Blick.",
   },
@@ -38,7 +38,7 @@ const DEFAULT_ITEMS: Item[] = [
 
 const {
   eyebrow = "Produkt",
-  heading = "So sieht QPR-2026 aus",
+  heading = "So sieht das QM-Cockpit aus",
   sub = "Echte Einblicke in die App — kein Stockfoto, kein Mockup.",
   background = "var(--color-white, #ffffff)",
   items = DEFAULT_ITEMS,

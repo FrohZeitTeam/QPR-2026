@@ -67,7 +67,7 @@ export function CheckoutButton({
     } catch (e) {
       const msg =
         e instanceof ApiRequestError && e.status === 503
-          ? "Online-Abschluss ist gerade nicht verfuegbar — bitte kurz nochmal versuchen."
+          ? "Online-Abschluss ist gerade nicht verfügbar — bitte kurz nochmal versuchen."
           : e instanceof ApiRequestError && e.detail
           ? String(e.detail)
           : e instanceof Error
@@ -88,7 +88,7 @@ export function CheckoutButton({
         variant={variant}
         size={size}
       >
-        {busy ? "Wird geoeffnet …" : label}
+        {busy ? "Wird geöffnet …" : label}
       </Button>
       {!onError && localError && (
         <p className="mt-1 text-xs font-medium text-red-700">{localError}</p>

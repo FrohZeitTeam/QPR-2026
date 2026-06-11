@@ -114,7 +114,7 @@ export function RefundRequestForm() {
     <section className="rounded-lg border border-neutral-200 bg-white p-5">
       <header className="mb-3">
         <h3 className="text-base font-semibold text-neutral-900">
-          30-Tage-Geld-zurueck-Garantie
+          30-Tage-Geld-zurück-Garantie
         </h3>
         <p className="text-sm text-neutral-600">
           Wenn das QM-Cockpit in den ersten {windowDays} Tagen nicht hält, was wir
@@ -132,7 +132,7 @@ export function RefundRequestForm() {
           </p>
           {last.reason && (
             <p className="mt-1 text-xs text-neutral-700">
-              Begruendung: {last.reason}
+              Begründung: {last.reason}
             </p>
           )}
         </div>
@@ -146,13 +146,13 @@ export function RefundRequestForm() {
           <form onSubmit={submit} className="flex flex-col gap-3">
             <label className="flex flex-col gap-1 text-sm">
               <span className="font-medium text-neutral-800">
-                Warum moechtest du den Antrag stellen?
+                Warum möchtest du den Antrag stellen?
               </span>
               <textarea
                 className="rounded border border-neutral-300 p-2 text-sm"
                 rows={4}
                 maxLength={5000}
-                placeholder="Kurze Begruendung (wir nutzen sie nur zur Verbesserung)"
+                placeholder="Kurze Begründung (wir nutzen sie nur zur Verbesserung)"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 disabled={submitting}
@@ -170,8 +170,8 @@ export function RefundRequestForm() {
 
       {!last && !eligible && (
         <p className="text-sm text-neutral-700">
-          Die {windowDays}-Tage-Garantie ist fuer dein Konto nicht (mehr) aktiv.
-          Bitte melde dich beim Support, wenn du Klaerungsbedarf hast.
+          Die {windowDays}-Tage-Garantie ist für dein Konto nicht (mehr) aktiv.
+          Bitte melde dich beim Support, wenn du Klärungsbedarf hast.
         </p>
       )}
 

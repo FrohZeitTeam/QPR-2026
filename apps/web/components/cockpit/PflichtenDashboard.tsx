@@ -32,6 +32,7 @@ import {
   Spinner,
 } from "@/components/ui";
 import { getActiveOrgId } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
 import {
   useAtlasPflichten,
   type PflichtMitStatus,
@@ -131,6 +132,10 @@ export function PflichtenDashboard() {
   } = useAtlasPflichten();
 
   const { stats: reifeStats } = useAtlasReifeStats();
+  // Redaktions-UI (Reifegrad-Tabs, Entwurfs-Toggle, Karten-Slugs/Badges) ist
+  // Admin-Werkzeug — Endnutzer sehen Redaktionszustände nicht (ADR-0005, R16-UX).
+  const { user } = useAuth();
+  const isAdmin = Boolean(user?.is_admin);
 
   const [mounted, setMounted] = useState(false);
   const [showEntwurf, setShowEntwurf] = useState(false);
@@ -404,19 +409,27 @@ export function PflichtenDashboard() {
         </div>
       )}
 
-      {/* Reifegrad-Filter-Bar (sticky) */}
+      {/* Ansicht-Bar (sticky) — Redaktions-Filter nur für Admins */}
       <section className="sticky top-0 z-10 -mx-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-petrol-100 bg-white px-4 py-3 shadow-sm">
-        <ReifegradFilterTabs
-          active={reifegradTab}
-          onChange={setReifegradTab}
-          counts={tabCounts}
-        />
-        <div className="flex flex-wrap items-center gap-4">
-          <EntwurfToggle
-            checked={mounted ? showEntwurf : false}
-            count={entwurfCount}
-            onChange={handleShowEntwurf}
+        {isAdmin ? (
+          <ReifegradFilterTabs
+            active={reifegradTab}
+            onChange={setReifegradTab}
+            counts={tabCounts}
           />
+        ) : (
+          <span className="text-sm font-medium text-gray-600">
+            {sichtbar.length} Pflichten in Ihrer Ansicht
+          </span>
+        )}
+        <div className="flex flex-wrap items-center gap-4">
+          {isAdmin && (
+            <EntwurfToggle
+              checked={mounted ? showEntwurf : false}
+              count={entwurfCount}
+              onChange={handleShowEntwurf}
+            />
+          )}
           <ViewSwitch view={view} onChange={handleViewChange} />
           <Button
             variant="secondary"
@@ -461,6 +474,7 @@ export function PflichtenDashboard() {
                     quelle={null}
                     code={null}
                     pinned={pinned.has(p.id)}
+                    adminView={isAdmin}
                     onOpen={() => setSelectedId(p.id)}
                   />
                 );

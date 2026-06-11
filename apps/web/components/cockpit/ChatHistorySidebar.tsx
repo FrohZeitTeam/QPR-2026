@@ -93,7 +93,7 @@ function groupByAge(items: HistoryItem[], maxDays: number): Group[] {
   const groups: Group[] = [];
   if (heute.length) groups.push({ label: "Heute", items: heute });
   if (woche.length) groups.push({ label: "Diese Woche", items: woche });
-  if (aelter.length) groups.push({ label: "Aelter", items: aelter });
+  if (aelter.length) groups.push({ label: "Älter", items: aelter });
   return groups;
 }
 
@@ -146,7 +146,7 @@ export function ChatHistorySidebar({
             </svg>
           </div>
           <p className="mb-3 text-xs text-gray-500">
-            Noch keine Gespraeche.
+            Noch keine Gespräche.
           </p>
           <button
             type="button"
@@ -154,7 +154,7 @@ export function ChatHistorySidebar({
             className="inline-flex items-center gap-1.5 rounded-md bg-petrol-700 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-petrol-800"
           >
             <span aria-hidden>+</span>
-            Neues Gespraech
+            Neues Gespräch
           </button>
         </div>
       ) : (

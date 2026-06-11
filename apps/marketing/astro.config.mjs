@@ -16,6 +16,16 @@ export default defineConfig({
     format: 'file',
     inlineStylesheets: 'auto',
   },
+  // R16-Marketing-Audit: Geisterseiten stillgelegt — /qm-cockpit bewarb
+  // Phantasie-Modi mit erfundenen Prüfcodes (und kollidierte mit dem neuen
+  // Produktnamen), /killer-kit braucht Atlas-Dateien, die der Marketing-Build
+  // nie hat (rendert dauerhaft „Atlas nicht verfügbar"), /mini-check war
+  // unverlinkter Jargon-Altbestand.
+  redirects: {
+    '/qm-cockpit': '/so-funktionierts',
+    '/killer-kit': '/so-funktionierts',
+    '/mini-check': '/',
+  },
   integrations: [
     sitemap({
       changefreq: 'weekly',
@@ -24,9 +34,7 @@ export default defineConfig({
       customPages: [
         `${SITE}/`,
         `${SITE}/so-funktionierts`,
-        `${SITE}/qm-cockpit`,
         `${SITE}/preise`,
-        `${SITE}/killer-kit`,
         `${SITE}/warteliste`,
         `${SITE}/faq`,
         `${SITE}/fuer/einzeldienst`,

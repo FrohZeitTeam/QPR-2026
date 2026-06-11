@@ -220,7 +220,7 @@ export async function* streamChatMessage(
   }
 
   if (!res.body) {
-    throw new StreamHttpError(0, "Kein Response-Body fuer Stream.");
+    throw new StreamHttpError(0, "Kein Response-Body für Stream.");
   }
 
   const reader = res.body.getReader();

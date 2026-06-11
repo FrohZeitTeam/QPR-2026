@@ -1,9 +1,14 @@
 /**
- * Tutorial-Flows fuer das QPR-Onboarding.
+ * Tutorial-Flows für das First-Run-Tutorial.
  *
- * Jeder Flow ist auf einen konkreten Use-Case der Pflegekraefte zugeschnitten.
- * Die `target_selector`-Werte verweisen auf `data-tour`-Attribute, die in der
- * Integrations-Phase in den jeweiligen Pages/Components gesetzt werden.
+ * Jeder Flow ist auf einen konkreten Use-Case zugeschnitten und hat eine
+ * Start-`route` — der TutorialWizard navigiert dorthin, BEVOR die Tour
+ * startet (R16-UX-P0: ohne Navigation fanden die Touren ihre Targets nie
+ * und markierten sich still als abgeschlossen). Einzelne Steps können mit
+ * einer eigenen `route` weiterspringen.
+ *
+ * Die `target_selector`-Werte verweisen auf `data-tour`-Attribute in den
+ * jeweiligen Pages/Components. Ansprache: Sie-Form (Produktstandard).
  */
 
 export type UseCase =
@@ -29,31 +34,31 @@ export interface TutorialFlow {
 
 export const TUTORIAL_FLOWS: Record<UseCase, TutorialFlow> = {
   'md-prep': {
-    name: 'MD-Pruefung in 15 Minuten',
+    name: 'MD-Prüfung vorbereiten',
     route: '/onboarding/md-sprint',
     steps: [
       {
         target_selector: '[data-tour="express-tier-a"]',
-        title: 'Tier-A in 15 Min',
-        body: 'Bestaetige die hochpriorisierten Pflichten. Das genuegt fuer 80% der MD-Pruefung.',
+        title: 'Die wichtigsten Pflichten zuerst',
+        body: 'Bestätigen Sie die hochpriorisierten Pflichten — das deckt den Kern der MD-Prüfung ab.',
         position: 'bottom',
       },
       {
         target_selector: '[data-tour="profil-wizard"]',
-        title: 'Profil vervollstaendigen',
-        body: 'Damit die Inferenz fuer Dich rechnet — welche Pflichten gelten?',
+        title: 'Profil vervollständigen',
+        body: 'Je vollständiger Ihr Profil, desto genauer wissen wir, welche Pflichten für Ihren Dienst gelten.',
         position: 'right',
       },
       {
         target_selector: '[data-tour="mappe-link"]',
-        title: 'Mappe oeffnen',
-        body: 'Hier siehst Du deine MD-Pruefungsmappe — Drag&Drop, Snapshots vor Pruefung.',
+        title: 'Mappe öffnen',
+        body: 'Hier liegt Ihre MD-Prüfungsmappe — sortierbar, mit Snapshots vor der Prüfung.',
         position: 'right',
       },
       {
         target_selector: '[data-tour="snapshot-btn"]',
         title: 'Snapshot speichern',
-        body: 'Vor MD-Termin einen Stand einfrieren.',
+        body: 'Frieren Sie vor dem MD-Termin einen Stand ein — so ist belegbar, was wann fertig war.',
         position: 'left',
         route: '/cockpit/mappe',
       },
@@ -67,26 +72,26 @@ export const TUTORIAL_FLOWS: Record<UseCase, TutorialFlow> = {
       {
         target_selector: '[data-tour="profil-wizard"]',
         title: 'Profil-Wizard',
-        body: 'Pflege Stammdaten, Versorgungsformen und Schwerpunkte — die Basis fuer alle Inferenz-Regeln.',
+        body: 'Pflegen Sie Stammdaten, Versorgungsformen und Schwerpunkte — die Basis für alle Empfehlungen.',
         position: 'right',
       },
       {
         target_selector: '[data-tour="inferenz-trigger"]',
-        title: 'Inferenz starten',
-        body: 'Aus deinem Profil leiten wir die relevanten Pflichten ab. Trigger neu, sobald sich was aendert.',
+        title: 'Pflichten ableiten',
+        body: 'Aus Ihrem Profil leiten wir die relevanten Pflichten ab. Starten Sie das neu, sobald sich etwas ändert.',
         position: 'bottom',
       },
       {
         target_selector: '[data-tour="atlas-cockpit-tiles"]',
-        title: 'Atlas-Cockpit Status',
-        body: 'Die Status-Tiles zeigen dir auf einen Blick, welche Bereiche Aufmerksamkeit brauchen.',
+        title: 'Ihr Pflichten-Cockpit',
+        body: 'Die Status-Kacheln zeigen auf einen Blick, welche Bereiche Aufmerksamkeit brauchen.',
         position: 'top',
         route: '/cockpit/atlas',
       },
       {
         target_selector: '[data-tour="mappe-link"]',
         title: 'Mappe als laufende Doku',
-        body: 'Lege Nachweise direkt in die Mappe — so ist die Doku immer pruefbereit, nicht nur vor dem MD.',
+        body: 'Legen Sie Nachweise direkt in die Mappe — so ist die Dokumentation immer prüfbereit, nicht nur vor dem MD.',
         position: 'right',
       },
     ],
@@ -98,26 +103,26 @@ export const TUTORIAL_FLOWS: Record<UseCase, TutorialFlow> = {
     steps: [
       {
         target_selector: '[data-tour="chat-input"]',
-        title: 'Frag den Atlas',
-        body: 'Tippe deine Frage ein oder waehle einen Suggested-Prompt — Antworten sind immer mit Quellen belegt.',
+        title: 'Fragen Sie das Cockpit',
+        body: 'Tippen Sie Ihre Frage ein oder wählen Sie einen Vorschlag — Antworten sind immer mit Quellen belegt.',
         position: 'top',
       },
       {
         target_selector: '[data-tour="inline-pflicht-card"]',
         title: 'Pflicht im Kontext',
-        body: 'Wird eine konkrete Pflicht erkannt, zeigen wir sie inline mit Status und naechsten Schritten.',
+        body: 'Wird eine konkrete Pflicht erkannt, zeigen wir sie direkt mit Status und nächsten Schritten.',
         position: 'left',
       },
       {
         target_selector: '[data-tour="cross-link-readiness"]',
-        title: 'Cross-Link zu Readiness',
-        body: 'Direkt aus der Antwort springst du in deine Readiness-Liste und siehst, was noch fehlt.',
+        title: 'Direkt weiterarbeiten',
+        body: 'Aus der Antwort springen Sie direkt in Ihre Readiness-Liste und sehen, was noch fehlt.',
         position: 'right',
       },
       {
         target_selector: '[data-tour="pflicht-drawer"]',
-        title: 'Pflicht-Detail-Drawer',
-        body: 'Im Drawer findest du Vorlagen, Quellen und konkrete Umsetzungs-Hinweise zur Pflicht.',
+        title: 'Pflicht-Details',
+        body: 'Im Detail-Bereich finden Sie Vorlagen, Quellen und konkrete Umsetzungs-Hinweise zur Pflicht.',
         position: 'left',
       },
     ],
@@ -129,50 +134,50 @@ export const TUTORIAL_FLOWS: Record<UseCase, TutorialFlow> = {
     steps: [
       {
         target_selector: '[data-tour="dokumente-tabs"]',
-        title: 'Vier Bereiche',
-        body: 'Atlas-Vorlagen, eigene Uploads, Mappen-Editor und Generator — alles unter einem Dach.',
+        title: 'Alles unter einem Dach',
+        body: 'Geprüfte Vorlagen, eigene Uploads, Mappen-Editor und Generator — hier finden Sie alles.',
         position: 'bottom',
       },
       {
         target_selector: '[data-tour="atlas-vorlagen-download"]',
-        title: 'Atlas-Vorlagen',
-        body: 'Geprueft, versioniert, sofort einsatzbereit — Download als DOCX/PDF.',
+        title: 'Geprüfte Vorlagen',
+        body: 'Juristisch geprüft, versioniert, sofort einsatzbereit — Download als DOCX/PDF mit Ihrem Briefkopf.',
         position: 'top',
       },
       {
         target_selector: '[data-tour="eigene-uploads"]',
         title: 'Eigene Uploads',
-        body: 'Lade deine eigenen Konzepte hoch — wir verknuepfen sie automatisch mit passenden Pflichten.',
+        body: 'Laden Sie Ihre bestehenden Konzepte hoch — wir verknüpfen sie automatisch mit den passenden Pflichten.',
         position: 'top',
       },
       {
         target_selector: '[data-tour="mappen-editor"]',
         title: 'Mappen-Editor',
-        body: 'Unten zusammenstellen, sortieren und als Pruef-Paket exportieren.',
+        body: 'Zusammenstellen, sortieren und als prüffertiges Paket exportieren.',
         position: 'top',
       },
     ],
   },
 
   alles: {
-    name: 'Komplett-Tour durch QPR',
+    name: 'Komplett-Tour',
     route: '/dashboard',
     steps: [
       {
         target_selector: '[data-tour="sidebar"]',
-        title: 'Deine Navigation',
-        body: 'Alle Top-Level-Bereiche findest du hier. Wir laufen sie kurz gemeinsam durch.',
+        title: 'Ihre Navigation',
+        body: 'Alle Bereiche finden Sie hier — wir gehen sie kurz gemeinsam durch.',
         position: 'right',
       },
       {
         target_selector: '[data-tour="nav-dashboard"]',
-        title: 'Dashboard',
-        body: 'Dein Startpunkt: offene Aufgaben, Readiness-Score, anstehende Termine.',
+        title: 'Start',
+        body: 'Ihr Startpunkt: was heute ansteht, Ihr Score, anstehende Termine.',
         position: 'right',
       },
       {
         target_selector: '[data-tour="nav-atlas"]',
-        title: 'Atlas-Cockpit',
+        title: 'Pflichten-Cockpit',
         body: 'Alle Pflichten strukturiert nach Themen — mit Status, Quellen und Vorlagen.',
         position: 'right',
         route: '/cockpit/atlas',
@@ -180,35 +185,35 @@ export const TUTORIAL_FLOWS: Record<UseCase, TutorialFlow> = {
       {
         target_selector: '[data-tour="nav-chat"]',
         title: 'Chat',
-        body: 'Stelle konkrete Fragen, lass dir Pflichten erklaeren oder Vorlagen vorschlagen.',
+        body: 'Stellen Sie konkrete Fragen, lassen Sie sich Pflichten erklären oder Vorlagen vorschlagen.',
         position: 'right',
         route: '/cockpit/chat',
       },
       {
         target_selector: '[data-tour="nav-mappe"]',
-        title: 'Mappe',
-        body: 'Dein Pruef-Ordner: Nachweise sammeln, Snapshots ziehen, fuer MD exportieren.',
+        title: 'Prüfungsmappe',
+        body: 'Ihr Prüf-Ordner: Nachweise sammeln, Snapshots ziehen, für den MD exportieren.',
         position: 'right',
         route: '/cockpit/mappe',
       },
       {
         target_selector: '[data-tour="nav-dokumente"]',
         title: 'Dokumente & Vorlagen',
-        body: 'Atlas-Vorlagen, eigene Uploads und Generator an einem Ort.',
+        body: 'Geprüfte Vorlagen, eigene Uploads und Generator an einem Ort.',
         position: 'right',
         route: '/dokumente',
       },
       {
         target_selector: '[data-tour="nav-profil"]',
         title: 'Profil & Einstellungen',
-        body: 'Stammdaten, Versorgungsformen, Team — Grundlage fuer alle Inferenz-Regeln.',
+        body: 'Stammdaten, Versorgungsformen, Team — die Grundlage für alle Empfehlungen.',
         position: 'right',
         route: '/onboarding/profil',
       },
       {
         target_selector: '[data-tour="admin-rd-hinweis"]',
         title: 'R&D-Bereich (Admin)',
-        body: 'Als Admin siehst du zusaetzlich den R&D-Bereich fuer Atlas-Pflege und Inferenz-Regeln.',
+        body: 'Als Admin sehen Sie zusätzlich den R&D-Bereich für Atlas-Pflege und Regel-Redaktion.',
         position: 'left',
       },
     ],

@@ -18,7 +18,7 @@ interface FaqEntry {
 
 interface Props {
   /** Logischer Seitenname — beeinflusst Service-Name + URL. */
-  page?: "qm-cockpit" | "killer-kit" | "preise" | "landing";
+  page?: "preise" | "landing";
   /** Optional: eigene FAQs (sonst werden Default-Q&As aus Hero/Modi genommen). */
   faqs?: FaqEntry[];
 }
@@ -36,7 +36,7 @@ const serviceSchema = {
   "name": "QM-Cockpit fuer ambulante Pflege",
   "serviceType": "Qualitaetsmanagement-Software fuer ambulante Pflege- und Betreuungsdienste",
   "description":
-    "QM-Cockpit fuer ambulante Pflege- und Betreuungsdienste: Readiness-Check, Tier-A-Top-10-Aushaenge, Dokumenten-Generator und Audit-Log — vorbereitet auf die neue MD-Qualitaetspruefungs-Richtlinie ab 1. Juli 2026.",
+    "QM-Cockpit fuer ambulante Pflege- und Betreuungsdienste: ueber 300 juristisch geprüfte Pflichten, Readiness-Check, Dokumenten-Generator, Pruefungsmappe und Audit-Log — vorbereitet auf die neue MD-Qualitaetspruefungs-Richtlinie (QPR) ab 1. Juli 2026.",
   "provider": {
     "@type": "Organization",
     "name": "Froehlich Dienste",
@@ -58,12 +58,12 @@ const serviceSchema = {
 const offerSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "QPR-2026 — QM-Cockpit",
+  "name": "QM-Cockpit — Vollzugang",
   "description":
-    "Volle QPR-2026-Funktionalitaet: Readiness-Check, Dokumenten-Generator, Versionierung, Audit-Log. Wahlweise als Einzeldienst- oder Traeger-Multi-Zugang.",
+    "Voller Funktionsumfang: Pflichten-Cockpit, Readiness-Check, Dokumenten-Generator, Pruefungsmappe, Versionierung, Audit-Log. Wahlweise als Einzeldienst- oder Traeger-Multi-Zugang.",
   "brand": {
     "@type": "Brand",
-    "name": "QPR-2026",
+    "name": "QM-Cockpit",
   },
   "offers": [
     {
@@ -112,20 +112,20 @@ const defaultFaqs: FaqEntry[] = [
     a: "Ab dem 1. Juli 2026 gilt die neue QPR (Qualitaetspruefungs-Richtlinien) fuer ambulante Pflege- und Betreuungsdienste. Der Medizinische Dienst bewertet die tatsaechliche Ergebnisqualitaet anstatt nur die Dokumentation; das Schulnoten-System wird durch die A/B/C/D-Bewertung ersetzt.",
   },
   {
-    q: "Wie schnell ist mein Dienst mit dem QM-Cockpit pruefbereit?",
-    a: "Der Express-Modus liefert die Tier-A-Top-10-Aushaenge in 15 Minuten druckfertig. Sie tragen Logo, Adresse und Verantwortliche (PDL, DSB, QMB) ein und erhalten ein ZIP mit den 10 wichtigsten Aushaengen.",
+    q: "Wie schnell ist mein Dienst pruefbereit?",
+    a: "Nach dem gefuehrten Onboarding (ca. 10 Minuten) sehen Sie, welche Pflichten fuer Ihren Dienst gelten. Das erste pruefungsfertige Dokument mit Ihrem Briefkopf erzeugen Sie in unter 5 Minuten; der Readiness-Check zeigt priorisiert, wo noch Luecken sind.",
   },
   {
-    q: "Was bietet der Drip-Modus?",
-    a: "Der Drip-Modus fuehrt Ihr Team in 30 Tagen schrittweise durch alle Pflicht-Aushaenge — taeglich eine Aufgabe per E-Mail. Ideal fuer Teams, die Veraenderung sanft einfuehren wollen.",
+    q: "Behalte ich den Ueberblick ueber alle Pflichten?",
+    a: "Das Pflichten-Cockpit zeigt ueber 300 juristisch geprüfte Pflichten, automatisch auf Ihren Dienst gefiltert (Groesse, Leistungen, Pruefteil). Jede Pflicht mit Rechtsgrundlage, Frist und passender Vorlage — als Empfehlung, die Entscheidung bleibt bei Ihnen.",
   },
   {
     q: "Was passiert nach der ersten Pruefung — wie bleibt mein QM aktuell?",
-    a: "Der Auto-Pilot erneuert Pflicht-Aushaenge jaehrlich automatisch, schickt Jahres-Reminder und protokolliert Versions-Staende. Die PDL bestaetigt per Klick — keine Pflege noetig.",
+    a: "Der Auto-Pilot erzeugt DGUV-Pflichtaushaenge jaehrlich neu, erinnert an ablaufende Pflicht-Weiterbildungen (Erste Hilfe, Hygiene, Brandschutz, Datenschutz), und der Fristen-Waechter zeigt jeden Morgen, was heute ansteht.",
   },
   {
-    q: "Was kostet QPR-2026?",
-    a: "Ein einzelner Dienst zahlt 80 EUR netto pro Monat (voller Funktionsumfang, keine Pro-Kopf-Abrechnung). Traeger nutzen den Multi-Zugang fuer 199 EUR netto/Monat mit unbegrenzten Standorten. 14 Tage kostenlos testen, ohne Kreditkarte.",
+    q: "Was kostet der Vollzugang?",
+    a: "Ein einzelner Dienst zahlt 80 EUR netto pro Monat bei 24 Monaten Laufzeit — oder 199 EUR netto pro Monat monatlich kuendbar. Traeger nutzen den Multi-Zugang fuer 199 EUR netto/Monat (24 Monate). 14 Tage kostenlos testen, ohne Kreditkarte.",
   },
   {
     q: "Wie sicher sind meine Daten?",

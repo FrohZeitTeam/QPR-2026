@@ -64,7 +64,7 @@ export function QuickActions({
         href="/cockpit/chat"
         icon="💬"
         title="Fragen?"
-        sub="KI-Dialog: Was muss ich fuer Brandschutz tun?"
+        sub="KI-Dialog: Was muss ich für Brandschutz tun?"
       />
       <QaCard
         variant="snapshot"

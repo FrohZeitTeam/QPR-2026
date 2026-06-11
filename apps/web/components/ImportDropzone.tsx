@@ -26,10 +26,10 @@ const MAX_BYTES = 100 * 1024 * 1024;
 
 function friendly(err: unknown): string {
   if (err instanceof ApiRequestError) {
-    if (err.status === 403) return "Keine Berechtigung — nur Inhaber und QMB duerfen Dokumente importieren.";
-    if (err.status === 413) return "Datei zu gross — maximal 100 MB erlaubt.";
-    if (err.status === 415) return "Dateityp nicht unterstuetzt — bitte ZIP, PDF oder DOCX.";
-    if (err.status === 429) return "Zu viele Imports in der letzten Stunde — bitte spaeter erneut versuchen.";
+    if (err.status === 403) return "Keine Berechtigung — nur Inhaber und QMB dürfen Dokumente importieren.";
+    if (err.status === 413) return "Datei zu groß — maximal 100 MB erlaubt.";
+    if (err.status === 415) return "Dateityp nicht unterstützt — bitte ZIP, PDF oder DOCX.";
+    if (err.status === 429) return "Zu viele Imports in der letzten Stunde — bitte später erneut versuchen.";
     if (err.status === 503) return "KI-Klassifikator ist serverseitig nicht konfiguriert.";
     return err.message || "Upload fehlgeschlagen.";
   }
@@ -44,7 +44,7 @@ export function ImportDropzone({ onSuccess, onError }: Props) {
   const handleFile = useCallback(
     async (file: File) => {
       if (file.size > MAX_BYTES) {
-        onError("Datei zu gross — maximal 100 MB erlaubt.");
+        onError("Datei zu groß — maximal 100 MB erlaubt.");
         return;
       }
       const form = new FormData();
@@ -92,7 +92,7 @@ export function ImportDropzone({ onSuccess, onError }: Props) {
         <>
           <Spinner size={32} className="text-cta" />
           <p className="text-sm text-gray-600">
-            Upload laeuft — die KI klassifiziert jedes Dokument …
+            Upload läuft — die KI klassifiziert jedes Dokument …
           </p>
         </>
       ) : (
@@ -105,7 +105,7 @@ export function ImportDropzone({ onSuccess, onError }: Props) {
             variant="primary"
             onClick={() => inputRef.current?.click()}
           >
-            Datei auswaehlen
+            Datei auswählen
           </Button>
           <input
             ref={inputRef}

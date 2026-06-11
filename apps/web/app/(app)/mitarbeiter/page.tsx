@@ -67,7 +67,7 @@ export default function MitarbeiterPage() {
             {staffList.length === 0 ? (
               <p className="text-sm text-gray-500">
                 Bitte zuerst Mitarbeiter:innen anlegen — dann können Sie
-                jaehrliche Pflicht-Schulungen (Erste-Hilfe, Hygiene,
+                jährliche Pflicht-Schulungen (Erste-Hilfe, Hygiene,
                 Brandschutz, Datenschutz) hier tracken.
               </p>
             ) : (

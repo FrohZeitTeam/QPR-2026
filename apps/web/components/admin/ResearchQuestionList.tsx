@@ -32,7 +32,7 @@ export function ResearchQuestionList({ items, userLookup, onStatusChange }: List
       <Card>
         <CardBody>
           <p className="text-sm text-gray-500">
-            Keine Fragen im aktiven Filter. Filter loesen, um alle zu sehen.
+            Keine Fragen im aktiven Filter. Filter lösen, um alle zu sehen.
           </p>
         </CardBody>
       </Card>

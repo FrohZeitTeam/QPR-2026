@@ -159,7 +159,7 @@ export function VoiceRecorder({ pflichtId, onAttached }: VoiceRecorderProps) {
       const msg =
         e instanceof Error
           ? e.message
-          : "Mikrofon-Zugriff verweigert oder nicht verfuegbar.";
+          : "Mikrofon-Zugriff verweigert oder nicht verfügbar.";
       setError(msg);
       setState("idle");
     }
@@ -242,7 +242,7 @@ export function VoiceRecorder({ pflichtId, onAttached }: VoiceRecorderProps) {
           ? e.detail
           : e instanceof Error
             ? e.message
-            : "Anhaengen fehlgeschlagen.";
+            : "Anhängen fehlgeschlagen.";
       setError(detail);
       setState("stopped");
     }
@@ -251,7 +251,7 @@ export function VoiceRecorder({ pflichtId, onAttached }: VoiceRecorderProps) {
   if (!supported) {
     return (
       <Alert tone="warning">
-        Dein Browser unterstuetzt keine Audio-Aufnahme. Bitte einen aktuellen
+        Dein Browser unterstützt keine Audio-Aufnahme. Bitte einen aktuellen
         Browser nutzen (Chrome, Edge, Firefox, Safari 14.1+).
       </Alert>
     );
@@ -322,7 +322,7 @@ export function VoiceRecorder({ pflichtId, onAttached }: VoiceRecorderProps) {
             onChange={(e) => setTranscript(e.target.value)}
             rows={4}
             disabled={state === "saving"}
-            placeholder="Transkript hier editieren bevor es als Notiz angehaengt wird …"
+            placeholder="Transkript hier editieren bevor es als Notiz angehängt wird …"
           />
           <Button
             size="sm"
@@ -331,7 +331,7 @@ export function VoiceRecorder({ pflichtId, onAttached }: VoiceRecorderProps) {
             disabled={!transcript.trim() || state === "saving"}
             loading={state === "saving"}
           >
-            Als Notiz anhaengen
+            Als Notiz anhängen
           </Button>
         </div>
       )}

@@ -45,7 +45,7 @@ export function AtlasPflichtPills({ ids, hrefBase = "/cockpit/atlas" }: AtlasPil
   if (ids.length === 0) {
     return (
       <p className="text-xs italic text-gray-400">
-        Noch keine Atlas-Pflicht-IDs verknuepft.
+        Noch keine Atlas-Pflicht-IDs verknüpft.
       </p>
     );
   }

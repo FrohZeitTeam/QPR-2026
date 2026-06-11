@@ -60,7 +60,7 @@ export function TabTemplates({
         Templates
         {gesamt > 0 && (
           <span className="ml-1 inline-flex items-center rounded-full bg-petrol-50 px-2 py-0.5 text-[11px] font-semibold text-petrol-700">
-            {gesamt} verfuegbar
+            {gesamt} verfügbar
           </span>
         )}
       </h3>
@@ -75,7 +75,7 @@ export function TabTemplates({
               <div className="min-w-0">
                 <p className="text-[0.9375rem] font-semibold text-petrol-800">{gv.titel}</p>
                 <p className="text-[0.8125rem] text-gray-600">
-                  Dokument-Generator · wird mit Ihren Stammdaten befuellt
+                  Dokument-Generator · wird mit Ihren Stammdaten befüllt
                 </p>
               </div>
               <a
@@ -92,7 +92,7 @@ export function TabTemplates({
       {vorlagenHinweis === "extern" && (
         <p className="mb-3 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           Dieser Nachweis wird von einer externen Stelle ausgestellt (z.&nbsp;B.
-          ermaechtigte Ausbildungsstelle, Behoerde, Pruefdienst oder
+          ermächtigte Ausbildungsstelle, Behörde, Prüfdienst oder
           Vertragspartner). Laden Sie das Original unter{" "}
           <a href="/dokumente?tab=uploads" className="font-semibold underline underline-offset-2">
             Dokumente → Uploads
@@ -102,15 +102,15 @@ export function TabTemplates({
       )}
       {vorlagenHinweis === "nicht-sinnvoll" && (
         <p className="mb-3 rounded-md border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
-          Fuer diese Pflicht ist kein eigenes Dokument vorzuhalten — sie
-          beschreibt Rechtsgrundlagen bzw. das Pruefverfahren selbst.
+          Für diese Pflicht ist kein eigenes Dokument vorzuhalten — sie
+          beschreibt Rechtsgrundlagen bzw. das Prüfverfahren selbst.
         </p>
       )}
 
       {gesamt === 0 && vorlagenHinweis === null ? (
         <p className="text-sm italic text-gray-500">
           Vorlagen werden gepflegt — derzeit keine spezifische Vorlage
-          verfuegbar.
+          verfügbar.
         </p>
       ) : templates.length === 0 ? null : (
         <ul className="space-y-3">

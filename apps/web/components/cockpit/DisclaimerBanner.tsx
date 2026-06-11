@@ -29,8 +29,8 @@ export function DisclaimerBanner({
 }: DisclaimerBannerProps) {
   if (!visible) return null;
   const defaultMsg = count
-    ? `${count} Atlas-Pflicht${count === 1 ? "" : "en"} in der letzten Antwort ist/sind noch im Entwurfs- oder Review-Status. Bitte zusaetzlich pruefen.`
-    : "Einzelne Atlas-Pflichten sind noch im Entwurfs-Status — bitte zusaetzlich pruefen.";
+    ? `${count} Atlas-Pflicht${count === 1 ? "" : "en"} in der letzten Antwort ist/sind noch im Entwurfs- oder Review-Status. Bitte zusätzlich prüfen.`
+    : "Einzelne Atlas-Pflichten sind noch im Entwurfs-Status — bitte zusätzlich prüfen.";
   return (
     <div
       role="status"

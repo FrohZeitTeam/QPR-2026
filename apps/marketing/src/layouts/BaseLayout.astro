@@ -43,14 +43,14 @@ const orgUrl = siteUrl.toString().replace(/\/$/, "");
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:locale" content="de_DE" />
-    <meta property="og:site_name" content="QPR·2026" />
+    <meta property="og:site_name" content="QM-Cockpit" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
-    <meta name="twitter:image:alt" content="QPR-2026 — Readiness-Check für die MD-Qualitätsprüfung" />
+    <meta name="twitter:image:alt" content="QM-Cockpit — Vorbereitung auf die MD-Qualitätsprüfung 2026 (QPR)" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -79,11 +79,11 @@ const orgUrl = siteUrl.toString().replace(/\/$/, "");
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "QPR·2026",
+      "name": "QM-Cockpit",
       "legalName": "Fröhlich Dienste",
       "url": orgUrl,
       "logo": new URL("/og/og-default.png", siteUrl).toString(),
-      "description": "QPR-2026 macht ambulante Pflegedienste und Betreuungsdienste fit für die neue MD-Qualitätsprüfung ab 1. Juli 2026.",
+      "description": "Das QM-Cockpit macht ambulante Pflege- und Betreuungsdienste fit für die neue MD-Qualitätsprüfung (QPR) ab 1. Juli 2026.",
       "address": {
         "@type": "PostalAddress",
         "addressCountry": "DE"

@@ -257,7 +257,7 @@ export default function AtlasReifeAdminPage() {
         <Card>
           <CardBody>
             <p className="text-sm text-gray-700">
-              Sie haben aktuell keine Berechtigung fuer den Atlas-Reife-Bereich.
+              Sie haben aktuell keine Berechtigung für den Atlas-Reife-Bereich.
             </p>
           </CardBody>
         </Card>
@@ -279,7 +279,7 @@ export default function AtlasReifeAdminPage() {
         <Card className="!shadow-sm mb-6">
           <CardBody className="!py-4">
             <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">
-              Verteilung ueber {stats.gesamt} Master-Pflichten
+              Verteilung über {stats.gesamt} Master-Pflichten
             </div>
             <AtlasReifeStatTile
               freigegeben={stats.freigegeben}
@@ -403,8 +403,8 @@ export default function AtlasReifeAdminPage() {
               </h3>
               <p className="mb-3 text-[11px] text-gray-500">
                 {selectedId
-                  ? `Letzte 20 Reife-Aenderungen fuer ${selectedId}.`
-                  : "Eine Pflicht oeffnen — die letzten 20 Aenderungen erscheinen hier."}
+                  ? `Letzte 20 Reife-Änderungen für ${selectedId}.`
+                  : "Eine Pflicht öffnen — die letzten 20 Änderungen erscheinen hier."}
               </p>
               {historyLoading && (
                 <p className="flex items-center gap-2 text-xs text-gray-500">
@@ -413,7 +413,7 @@ export default function AtlasReifeAdminPage() {
               )}
               {!historyLoading && selectedHistory.length === 0 && selectedId && (
                 <p className="text-xs italic text-gray-500">
-                  Noch kein Audit-Eintrag fuer diese Pflicht.
+                  Noch kein Audit-Eintrag für diese Pflicht.
                 </p>
               )}
               <ul className="space-y-2 text-xs">

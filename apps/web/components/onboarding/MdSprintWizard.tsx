@@ -110,7 +110,7 @@ export function MdSprintWizard() {
             </h2>
             <p className="mt-1 text-xs text-gray-500">
               Wir leiten gerade die MD-relevanten Pflichten ab. Das dauert
-              ueblicherweise wenige Sekunden.
+              üblicherweise wenige Sekunden.
             </p>
           </header>
 
@@ -140,7 +140,7 @@ export function MdSprintWizard() {
             <div className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
                 <ResultBox
-                  label="Geprueft"
+                  label="Geprüft"
                   value={inferenzResult.evaluated ?? null}
                   tone="petrol"
                 />
@@ -150,7 +150,7 @@ export function MdSprintWizard() {
                   tone="green"
                 />
                 <ResultBox
-                  label="Klaerung noetig"
+                  label="Klärung nötig"
                   value={inferenzResult.klaerung_noetig ?? null}
                   tone="amber"
                 />

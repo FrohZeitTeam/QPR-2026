@@ -106,7 +106,7 @@ export function DetailHeader({
       <button
         type="button"
         onClick={onClose}
-        aria-label="Drawer schliessen"
+        aria-label="Drawer schließen"
         className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-md border border-gray-200 bg-white text-gray-500 hover:bg-gray-50"
       >
         <svg
@@ -132,7 +132,7 @@ export function DetailHeader({
         <ReifegradBadge grad={reifegrad} />
         {datum && (
           <span className="text-xs italic text-gray-500">
-            geprueft {datum}
+            geprüft {datum}
             {gepruefteDurch ? ` durch ${gepruefteDurch}` : ""}
           </span>
         )}

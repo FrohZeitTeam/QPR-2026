@@ -31,7 +31,10 @@ const DONUT_CIRC = 2 * Math.PI * DONUT_R; // ~439.82
 export function HeroScore({ score, scoreError, matched = 0, anlass = 0, klaerung = 0 }: Props) {
   const pct = score?.score_prozent ?? null;
   const offset = pct == null ? DONUT_CIRC : DONUT_CIRC * (1 - pct / 100);
-  const median = score?.branchen_median ?? null;
+  // Mock-Orientierungswert NIE anzeigen — ein erfundener Vergleich beschämt
+  // Erstnutzer grundlos (R15/R16; Nicht-bauen-Liste: kein Benchmark ohne Daten).
+  const median =
+    score?.branchen_median_quelle === "mock" ? null : score?.branchen_median ?? null;
 
   const erfuellt = score?.erfuellte_pflichten ?? 0;
   const bewertbar = score?.bewertbare_pflichten ?? 0;

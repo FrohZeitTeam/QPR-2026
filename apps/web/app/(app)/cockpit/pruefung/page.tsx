@@ -15,6 +15,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch, ApiRequestError } from "@/lib/api";
+import { dedupeFaelligkeiten, restzeitLabel } from "@/lib/faelligkeit";
 import {
   Alert,
   Badge,
@@ -227,17 +228,21 @@ export default function PruefungPage() {
           <CardBody className="px-6 py-4">
             {lage && lage.faelligkeiten.length > 0 ? (
               <ul className="m-0 list-none divide-y divide-gray-100 p-0">
-                {lage.faelligkeiten.map((f) => (
-                  <li key={`${f.pflicht_id}-${f.faellig_am}`} className="flex items-center justify-between gap-3 py-2.5">
-                    <div className="min-w-0">
-                      <p className="m-0 truncate text-sm text-gray-800">{f.titel}</p>
-                      <p className="m-0 mt-0.5 text-xs text-gray-500">fällig am {fmt(f.faellig_am)}</p>
-                    </div>
-                    <Badge tone={f.mahn_typ === "faellig" ? "red" : "yellow"}>
-                      {f.mahn_typ === "faellig" ? "fällig" : `in ${f.mahn_typ.replace("tage", " Tagen")}`}
-                    </Badge>
-                  </li>
-                ))}
+                {/* Kalender liefert je Pflicht mehrere Mahnstufen mit dem
+                    MAHN-Datum in faellig_am — hier dedupliziert + echte
+                    Fälligkeit (R16-UX: Chips waren vertauscht, Duplikate). */}
+                {dedupeFaelligkeiten(lage.faelligkeiten).map((f) => {
+                  const chip = restzeitLabel(f.tage_rest);
+                  return (
+                    <li key={f.pflicht_id} className="flex items-center justify-between gap-3 py-2.5">
+                      <div className="min-w-0">
+                        <p className="m-0 truncate text-sm text-gray-800">{f.titel}</p>
+                        <p className="m-0 mt-0.5 text-xs text-gray-500">fällig am {fmt(f.faellig_echt)}</p>
+                      </div>
+                      <Badge tone={chip.tone}>{chip.text}</Badge>
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <p className="m-0 text-sm text-gray-500">

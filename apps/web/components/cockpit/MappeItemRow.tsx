@@ -122,7 +122,7 @@ export function MappeItemRow({
               title="In Review — noch nicht juristisch geprüft"
               className="inline-flex items-center gap-1 rounded-full border border-orange-300 bg-orange-50 px-2 py-0.5 text-[11px] text-orange-700"
             >
-              ! pruefen
+              ! prüfen
             </span>
           )}
         </div>
@@ -143,7 +143,7 @@ export function MappeItemRow({
 
       {/* Templates-Counter */}
       <div
-        title={`${templates} Vorlage(n) verfuegbar`}
+        title={`${templates} Vorlage(n) verfügbar`}
         className="inline-flex shrink-0 items-center gap-1 text-sm text-gray-500"
       >
         <span aria-hidden="true">✉</span>
@@ -156,7 +156,7 @@ export function MappeItemRow({
       <button
         type="button"
         onClick={onTogglePin}
-        aria-label={pinned ? "Pin loesen" : "Anpinnen"}
+        aria-label={pinned ? "Pin lösen" : "Anpinnen"}
         className="shrink-0 p-1 text-gray-500 hover:text-petrol-700"
       >
         📌

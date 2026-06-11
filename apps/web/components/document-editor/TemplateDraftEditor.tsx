@@ -204,19 +204,19 @@ function Toolbar({ editor, disabled }: ToolbarProps) {
         "H1",
         editor.isActive("heading", { level: 1 }),
         () => editor.chain().focus().toggleHeading({ level: 1 }).run(),
-        "Ueberschrift 1",
+        "Überschrift 1",
       )}
       {btn(
         "H2",
         editor.isActive("heading", { level: 2 }),
         () => editor.chain().focus().toggleHeading({ level: 2 }).run(),
-        "Ueberschrift 2",
+        "Überschrift 2",
       )}
       {btn(
         "H3",
         editor.isActive("heading", { level: 3 }),
         () => editor.chain().focus().toggleHeading({ level: 3 }).run(),
-        "Ueberschrift 3",
+        "Überschrift 3",
       )}
       <span className="mx-1 h-5 w-px bg-slate-300" aria-hidden />
       {btn(
@@ -236,7 +236,7 @@ function Toolbar({ editor, disabled }: ToolbarProps) {
         "• Liste",
         editor.isActive("bulletList"),
         () => editor.chain().focus().toggleBulletList().run(),
-        "Aufzaehlung",
+        "Aufzählung",
       )}
       {btn(
         "1. Liste",
@@ -245,7 +245,7 @@ function Toolbar({ editor, disabled }: ToolbarProps) {
         "Nummerierte Liste",
       )}
       <span className="mx-1 h-5 w-px bg-slate-300" aria-hidden />
-      {btn("Link", editor.isActive("link"), askLink, "Link einfuegen/entfernen")}
+      {btn("Link", editor.isActive("link"), askLink, "Link einfügen/entfernen")}
     </div>
   );
 }
@@ -264,7 +264,7 @@ function SaveStatusLabel({ status, lastSavedAt, errorMsg }: SaveStatusLabelProps
       case "idle":
         return "Bereit";
       case "dirty":
-        return "Aenderungen werden gespeichert ...";
+        return "Änderungen werden gespeichert ...";
       case "saving":
         return "Speichert ...";
       case "saved":

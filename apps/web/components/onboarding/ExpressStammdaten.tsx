@@ -83,7 +83,7 @@ export function ExpressStammdaten({ onWeiter }: Props) {
               Express: Stammdaten
             </h2>
             <p className="mt-1 text-xs text-gray-500">
-              Nur die {EXPRESS_FIELDS.length} Felder, die fuer die Tier-A-Sanktionspflichten zwingend
+              Nur die {EXPRESS_FIELDS.length} Felder, die für die Tier-A-Sanktionspflichten zwingend
               gebraucht werden. Eingaben werden automatisch gespeichert. ({beantwortet} / {EXPRESS_FIELDS.length})
             </p>
           </div>

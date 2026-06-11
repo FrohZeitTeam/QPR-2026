@@ -90,12 +90,12 @@ export function VariableSelector({
   return (
     <div
       role="dialog"
-      aria-label="Variable einfuegen"
+      aria-label="Variable einfügen"
       style={style}
       className="rounded-md border border-slate-200 bg-white shadow-lg"
     >
       <div className="px-3 py-2 text-xs text-slate-500">
-        Variable einfuegen{query ? ` - "${query}"` : ""}
+        Variable einfügen{query ? ` - "${query}"` : ""}
       </div>
       <ul ref={listRef} className="max-h-64 w-72 overflow-auto py-1">
         {items.length === 0 ? (

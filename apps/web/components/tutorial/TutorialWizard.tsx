@@ -30,6 +30,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useRouter } from "next/navigation";
 import { apiFetch, getActiveOrgId } from "@/lib/api";
 import { TUTORIAL_FLOWS, type UseCase } from "@/lib/tutorial-flows";
 import { SpotlightTour } from "./SpotlightTour";
@@ -79,6 +80,7 @@ interface TutorialProviderProps {
 }
 
 export function TutorialProvider({ children }: TutorialProviderProps) {
+  const router = useRouter();
   const [phase, setPhase] = useState<Phase>("hidden");
   const [useCase, setUseCase] = useState<UseCase | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
@@ -117,20 +119,28 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
     setPhase("selector");
   }, []);
 
-  const handleSelect = useCallback((uc: UseCase) => {
-    setUseCase(uc);
-    setCurrentStep(0);
-    setPhase("tour");
-    // Mark started: Backend bekommt completed=false + use_case (auch wenn
-    // das Backend den use_case im Reset-Pfad nicht persistiert, dokumentieren
-    // wir damit den Start im Audit-Log).
-    void apiFetch("/api/me/tutorial-completion", {
-      method: "PUT",
-      body: JSON.stringify({ use_case: uc, completed: false }),
-    }).catch(() => {
-      // Best-effort — UI-Flow geht weiter, auch wenn das Backend kurz weg ist.
-    });
-  }, []);
+  const handleSelect = useCallback(
+    (uc: UseCase) => {
+      setUseCase(uc);
+      setCurrentStep(0);
+      // ERST zur Flow-Route navigieren — die Tour-Targets leben dort. Ohne
+      // diese Navigation fanden 4 von 5 Touren nie ein Target und markierten
+      // sich still als abgeschlossen (R16-UX-P0).
+      const flow = TUTORIAL_FLOWS[uc];
+      if (flow?.route) router.push(flow.route);
+      setPhase("tour");
+      // Mark started: Backend bekommt completed=false + use_case (auch wenn
+      // das Backend den use_case im Reset-Pfad nicht persistiert, dokumentieren
+      // wir damit den Start im Audit-Log).
+      void apiFetch("/api/me/tutorial-completion", {
+        method: "PUT",
+        body: JSON.stringify({ use_case: uc, completed: false }),
+      }).catch(() => {
+        // Best-effort — UI-Flow geht weiter, auch wenn das Backend kurz weg ist.
+      });
+    },
+    [router],
+  );
 
   const handleSkip = useCallback(() => {
     writeSnooze();
@@ -163,8 +173,16 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
       title: s.title,
       body: s.body,
       position: s.position ?? "bottom",
+      route: s.route,
     }));
   }, [useCase]);
+
+  const handleNavigate = useCallback(
+    (route: string) => {
+      router.push(route);
+    },
+    [router],
+  );
 
   const ctxValue = useMemo<TutorialContextValue>(
     () => ({ openTutorial, phase }),
@@ -196,6 +214,7 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
           onPrev={() => setCurrentStep((s) => Math.max(s - 1, 0))}
           onSkip={handleSkip}
           onComplete={handleComplete}
+          onNavigate={handleNavigate}
         />
       )}
     </TutorialContext.Provider>

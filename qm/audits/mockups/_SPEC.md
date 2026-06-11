@@ -23,7 +23,7 @@ QPR-2026 = deutsches B2B-SaaS, das ambulante Pflegedienste auf die MD-Qualitäts
 Ampel: A/grün #1E8449 · B/gelb #B7950B · C/orange #CA6F1E · D/rot #A93226
 Ink #1f2937 · Muted #6b7280 · Linien #e5e7eb
 ```
-Logo-Motiv: petrolfarbenes abgerundetes Quadrat mit 2×2-Ampel-Kacheln (A grün / B gelb / C orange / D rot). „QPR-2026" als Wortmarke, „-2026" in CTA-Blau.
+Logo-Motiv: petrolfarbenes abgerundetes Quadrat mit 2×2-Ampel-Kacheln (A grün / B gelb / C orange / D rot). „QM-Cockpit" als Wortmarke, „-Cockpit" in CTA-Blau; Unterzeile „für die MD-Prüfung 2026 (QPR)". (Rebrand 2026-06-11 — alte Mockups zeigen noch „QPR-2026".)
 
 ## Konsistenz-Motiv (durchziehen, wo sinnvoll)
 Es gibt bereits zwei abgestimmte Mockups als Referenz — LIES SIE und übernimm den Stil:

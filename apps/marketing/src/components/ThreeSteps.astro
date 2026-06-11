@@ -1,86 +1,74 @@
 ---
-// Sektion 4 — So funktioniert's: 3 Schritte
+// Sektion 4 — „Der Weg": Säen → Wachsen → Blühen.
+// Führt die Wachstums-Metapher des Landschafts-Heros weiter (Design-Entscheid
+// 2026-06-11, Mockup marketing-hero-landschaft.html): drei Etappen mit
+// Pflanzen-Icons auf einem Ampel-Farbverlauf statt generischer Nummern-Kacheln.
 ---
 
 <section
-  style="padding: var(--space-16) 0 var(--space-20); background: var(--color-neutral-100);"
+  style="padding: var(--space-16) 0 var(--space-20); background: var(--color-white);"
   aria-labelledby="steps-headline"
 >
   <div class="container-wide">
 
-    <div style="text-align: center; margin-bottom: var(--space-12);">
-      <span class="section-label">In 3 Schritten prüfungsbereit</span>
-      <h2 id="steps-headline">In 3 Schritten zur prüffertigen Mappe</h2>
+    <div style="text-align: center; margin-bottom: var(--space-10);">
+      <span class="section-label">So funktioniert's</span>
+      <h2 id="steps-headline">Vom ersten Check bis zur Blüte am Prüftag</h2>
+      <p style="color: var(--color-neutral-600); margin-top: 0.5rem;">
+        Drei Etappen — Ihr Bearbeitungsstand bleibt jederzeit gespeichert.
+      </p>
     </div>
 
-    <ol class="three-steps">
+    <ol class="way-track">
 
-      <li class="card" style="position: relative; padding-top: 2.5rem;">
-        <div
-          style="
-            position: absolute; top: -20px; left: 20px;
-            width: 48px; height: 48px;
-            border-radius: 14px;
-            background: var(--color-petrol-700);
-            color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.25rem; font-weight: 700;
-          "
-          aria-hidden="true"
-        >01</div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.75rem; gap: 0.5rem;">
-          <h3 style="margin: 0; font-size: 1.125rem;">Readiness-Check ausfüllen</h3>
-          <span style="font-size: 0.8125rem; color: var(--color-neutral-400); font-weight: 500; white-space: nowrap;">ca. 10–15 Min.</span>
+      <li class="way-stop">
+        <div class="way-ic" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+            <circle cx="21" cy="30" r="5" fill="#8D6E63"/>
+            <path d="M21 30 C 21 22 19 18 21 12" stroke="#43A047" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="21" cy="10" r="4" fill="#66BB6A"/>
+          </svg>
         </div>
-        <p style="font-size: 0.9375rem; color: var(--color-neutral-600); line-height: 1.65; margin: 0;">
-          Beantworten Sie den strukturierten Fragebogen zu Ihren 5 Qualitätsbereichen.
-          QPR-2026 wertet automatisch aus und zeigt Ihre Ampel-Bewertung — ohne Interpretation, ohne Ratespiel.
+        <div class="way-meta">Etappe 1 · ca. 15 Min.</div>
+        <h3>Säen — der Readiness-Check</h3>
+        <p>
+          Sie beantworten verständliche Fragen zu Ihrem Dienst, das Cockpit filtert
+          über 300 juristisch geprüfte Pflichten automatisch auf Ihre Situation.
+          Sofort sichtbar: Ihre Ampel je Qualitätsbereich — ohne Ratespiel.
         </p>
       </li>
 
-      <li class="card" style="position: relative; padding-top: 2.5rem;">
-        <div
-          style="
-            position: absolute; top: -20px; left: 20px;
-            width: 48px; height: 48px;
-            border-radius: 14px;
-            background: var(--color-petrol-700);
-            color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.25rem; font-weight: 700;
-          "
-          aria-hidden="true"
-        >02</div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.75rem; gap: 0.5rem;">
-          <h3 style="margin: 0; font-size: 1.125rem;">Lücken schließen</h3>
-          <span style="font-size: 0.8125rem; color: var(--color-neutral-400); font-weight: 500; white-space: nowrap;">laufend</span>
+      <li class="way-stop">
+        <div class="way-ic" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+            <path d="M21 38 C 21 26 19 20 21 8" stroke="#2E7D32" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M21 26 C 13 22 10 16 11 10 C 18 12 21 18 21 26Z" fill="#43A047"/>
+            <path d="M21 20 C 29 16 32 11 31 5 C 24 7 21 12 21 20Z" fill="#66BB6A"/>
+          </svg>
         </div>
-        <p style="font-size: 0.9375rem; color: var(--color-neutral-600); line-height: 1.65; margin: 0;">
-          Uploaden Sie vorhandene Dokumente. Fehlende werden per Klick generiert und können direkt angepasst werden.
-          Ihr Ereignisprotokoll pflegen Sie laufend im System.
+        <div class="way-meta">Etappe 2 · laufend</div>
+        <h3>Wachsen — Lücken schließen</h3>
+        <p>
+          Jede Lücke kommt mit Rechtsgrundlage, Frist und fertiger Vorlage.
+          Dokument mit Ihrem Briefkopf in unter 5 Minuten — Vorhandenes laden Sie
+          einfach hoch, die Prüfungsmappe füllt sich automatisch.
         </p>
       </li>
 
-      <li class="card" style="position: relative; padding-top: 2.5rem;">
-        <div
-          style="
-            position: absolute; top: -20px; left: 20px;
-            width: 48px; height: 48px;
-            border-radius: 14px;
-            background: var(--color-petrol-700);
-            color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.25rem; font-weight: 700;
-          "
-          aria-hidden="true"
-        >03</div>
-        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.75rem; gap: 0.5rem;">
-          <h3 style="margin: 0; font-size: 1.125rem;">Prüfungsmappe exportieren</h3>
-          <span style="font-size: 0.8125rem; color: var(--color-neutral-400); font-weight: 500; white-space: nowrap;">1 Klick</span>
+      <li class="way-stop">
+        <div class="way-ic" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+            <circle cx="21" cy="14" r="9" fill="#1E8449"/>
+            <circle cx="21" cy="14" r="4" fill="#FFF6D6"/>
+            <path d="M21 38 C 21 30 21 26 21 22" stroke="#2E7D32" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
         </div>
-        <p style="font-size: 0.9375rem; color: var(--color-neutral-600); line-height: 1.65; margin: 0;">
-          Ein Klick — ein prüffertiges ZIP-Paket, strukturiert nach QPR-Anforderungen, bereit für den Prüftag.
-          Kein Papierchaos. Kein Ordner-Suchen am Vorabend.
+        <div class="way-meta">Etappe 3 · 1 Klick</div>
+        <h3>Blühen — gelassen in die Prüfung</h3>
+        <p>
+          Prüfungsmappe als prüffertiges ZIP, Countdown mit Tagesplan,
+          Fristen-Wächter und Auto-Pilot halten den Stand — auch nach der Prüfung.
+          Kein Ordner-Suchen am Vorabend.
         </p>
       </li>
 
@@ -96,7 +84,6 @@
         border: 1px solid var(--color-petrol-100);
         max-width: 600px;
         margin-inline: auto;
-        margin-top: var(--space-10);
       "
     >
       <p style="font-size: 1rem; color: var(--color-petrol-900); font-weight: 600; margin: 0;">
@@ -112,30 +99,47 @@
 </section>
 
 <style>
-  .three-steps {
+  .way-track {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
     list-style: none;
     padding: 0;
     margin: 0;
+    counter-reset: none;
   }
-  /* Verbindungslinie zwischen den drei Schritten */
-  .three-steps::before {
+  /* Etappen-Linie: Ampel-Verlauf von „noch offen" zu „grün" */
+  .way-track::before {
     content: "";
     position: absolute;
-    top: 4px;
-    left: 12%;
-    right: 12%;
+    top: 44px;
+    left: 16%;
+    right: 16%;
     height: 3px;
-    background: linear-gradient(90deg, var(--color-petrol-700), var(--color-action-600), var(--color-ampel-a));
-    border-radius: 2px;
-    z-index: 0;
+    background: linear-gradient(90deg, var(--color-ampel-c), var(--color-ampel-b), var(--color-ampel-a));
+    border-radius: 3px;
+    opacity: .5;
   }
-  .three-steps > li { z-index: 1; }
-  /* Auf schmalen Viewports (gestapelt) keine waagerechte Linie zeigen */
+  .way-stop { text-align: center; padding: 0 26px; position: relative; }
+  .way-ic {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: var(--color-petrol-050);
+    display: grid; place-items: center;
+    margin: 0 auto; position: relative; z-index: 1;
+    border: 3px solid var(--color-white);
+    box-shadow: 0 6px 18px rgba(14,58,79,.12);
+  }
+  .way-meta {
+    margin-top: 14px;
+    font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--color-neutral-400);
+  }
+  .way-stop h3 { margin: 6px 0 8px; font-size: 1.09rem; color: var(--color-petrol-900); }
+  .way-stop p { font-size: .9rem; line-height: 1.65; color: var(--color-neutral-600); margin: 0; }
+
   @media (max-width: 880px) {
-    .three-steps::before { display: none; }
+    .way-track { grid-template-columns: 1fr; gap: 2.25rem; }
+    .way-track::before { display: none; }
   }
 </style>

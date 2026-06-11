@@ -12,7 +12,7 @@ import { UploadForm } from "./UploadForm";
 
 export const metadata: Metadata = {
   title: "QM-Cockpit — Nachweis hochladen",
-  description: "Self-Service-Upload-Link fuer Mitarbeitende.",
+  description: "Self-Service-Upload-Link für Mitarbeitende.",
   robots: { index: false, follow: false },
 };
 

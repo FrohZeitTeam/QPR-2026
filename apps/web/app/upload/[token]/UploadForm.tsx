@@ -49,7 +49,7 @@ export function UploadForm({ token }: UploadFormProps) {
         if (!res.ok) {
           throw new Error(
             res.status === 404
-              ? "Der Link ist ungueltig oder abgelaufen."
+              ? "Der Link ist ungültig oder abgelaufen."
               : `Server-Fehler ${res.status}`,
           );
         }
@@ -61,7 +61,7 @@ export function UploadForm({ token }: UploadFormProps) {
       .catch((e: unknown) => {
         if (!cancelled) {
           setLoadError(
-            e instanceof Error ? e.message : "Konnte Link nicht pruefen.",
+            e instanceof Error ? e.message : "Konnte Link nicht prüfen.",
           );
         }
       });
@@ -85,7 +85,7 @@ export function UploadForm({ token }: UploadFormProps) {
       return;
     }
     if (f.size > MAX_BYTES) {
-      setSubmitError("Datei zu gross — max. 20 MB.");
+      setSubmitError("Datei zu groß — max. 20 MB.");
       setFile(null);
       return;
     }
@@ -149,8 +149,8 @@ export function UploadForm({ token }: UploadFormProps) {
           Vielen Dank!
         </h1>
         <p className="mt-2 text-center text-sm text-gray-600">
-          Ihr Nachweis wurde an die Einrichtung uebermittelt. Die
-          Qualitaetsmanagement-Beauftragte wird ihn pruefen — Sie muessen
+          Ihr Nachweis wurde an die Einrichtung übermittelt. Die
+          Qualitätsmanagement-Beauftragte wird ihn prüfen — Sie müssen
           nichts weiter tun.
         </p>
       </div>
@@ -162,7 +162,7 @@ export function UploadForm({ token }: UploadFormProps) {
     return (
       <div className="rounded-2xl bg-white p-8 shadow-lg">
         <h1 className="text-center text-xl font-semibold text-petrol-800">
-          Link ungueltig
+          Link ungültig
         </h1>
         <p className="mt-3 text-center text-sm text-gray-600">{loadError}</p>
         <p className="mt-2 text-center text-xs text-gray-500">
@@ -177,7 +177,7 @@ export function UploadForm({ token }: UploadFormProps) {
   if (!meta) {
     return (
       <div className="rounded-2xl bg-white p-8 shadow-lg text-center text-sm text-gray-500">
-        Link wird geprueft …
+        Link wird geprüft …
       </div>
     );
   }
@@ -224,8 +224,8 @@ export function UploadForm({ token }: UploadFormProps) {
         </button>
 
         <p className="text-center text-xs text-gray-500">
-          Dieser Link ist 14 Tage gueltig. Ihre Daten werden ausschliesslich
-          fuer die Pruefung durch Ihre Einrichtung verwendet.
+          Dieser Link ist 14 Tage gültig. Ihre Daten werden ausschließlich
+          für die Prüfung durch Ihre Einrichtung verwendet.
         </p>
       </form>
     </div>

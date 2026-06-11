@@ -107,7 +107,7 @@ const STEPS: CoachStep[] = [
     id: "hilfe",
     title: "5 / 5 – Hilfe ist immer da",
     body:
-      `Sie hängen fest? Im Konto-Tab „Hilfe & Support“ finden Sie Anleitungen, FAQ und unseren Kontakt. Wir lassen Sie nicht allein.`,
+      `Sie hängen fest? Schreiben Sie uns an info@froehlichdienste.de — wir antworten werktags schnell. Die Tour können Sie über die Kopfzeile jederzeit neu starten.`,
     selector: '[data-coach-nav="/konto"]',
     mobileSelector: MOBILE_MENU_SELECTOR,
   },

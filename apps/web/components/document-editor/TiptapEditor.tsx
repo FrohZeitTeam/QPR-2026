@@ -131,7 +131,7 @@ export function TiptapEditor({
         ref={taRef}
         value={value}
         onChange={onTextareaChange}
-        placeholder={placeholder ?? "Text eingeben — '/' fuer Variablen"}
+        placeholder={placeholder ?? "Text eingeben — '/' für Variablen"}
         className="min-h-[12rem] w-full rounded-md border border-slate-200 p-3 font-mono text-sm"
       />
       <VariableSelector

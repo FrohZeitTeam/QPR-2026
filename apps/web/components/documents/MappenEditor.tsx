@@ -314,7 +314,7 @@ function CustomSectionBlock({
   }, [item.id, titel, beschreibung, onSaved]);
 
   const remove = useCallback(async () => {
-    if (!window.confirm("Diesen Abschnitt wirklich loeschen?")) return;
+    if (!window.confirm("Diesen Abschnitt wirklich löschen?")) return;
     setSaving(true);
     setError(null);
     try {
@@ -344,7 +344,7 @@ function CustomSectionBlock({
                   Bearbeiten
                 </Button>
                 <Button variant="danger" onClick={remove} disabled={saving}>
-                  Loeschen
+                  Löschen
                 </Button>
               </>
             ) : null
@@ -502,7 +502,7 @@ function NewCustomSectionForm({ onCreated }: { onCreated: (created: MappeItem) =
           onChange={(e) => setBeschreibung(e.target.value)}
           rows={6}
           disabled={saving}
-          placeholder="<p>Hier koennen Sie Hinweise fuer den MD ergaenzen.</p>"
+          placeholder="<p>Hier können Sie Hinweise für den MD ergänzen.</p>"
         />
         {error && <Alert tone="error">{error}</Alert>}
         <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem" }}>
@@ -678,6 +678,34 @@ export function MappenEditor({ readOnly = false }: MappenEditorProps) {
               Alle einblenden
             </Button>
           </div>
+        </div>
+      )}
+
+      {/* Ehrlicher Leer-Zustand statt weißer Fläche (R16-Design D3-1): die
+          Mappe selbst folgt der QPR-Soll-Struktur — hier kuratiert man nur
+          Reihenfolge + eigene Abschnitte. */}
+      {visibleItems.length === 0 && hiddenCount === 0 && (
+        <div
+          style={{
+            border: "1px dashed var(--color, #cbd5e1)",
+            borderRadius: 12,
+            padding: "1.5rem",
+            background: "#F8FAFC",
+            fontSize: "0.9rem",
+            color: "#475569",
+            lineHeight: 1.65,
+          }}
+        >
+          <strong style={{ color: "#0E3A4F" }}>
+            Ihre Mappe folgt automatisch der QPR-Soll-Struktur.
+          </strong>{" "}
+          Welche Pflicht-Slots bereits belegt sind, sehen Sie in der{" "}
+          <a href="/dokumente?tab=mappe" style={{ color: "#2471A3", fontWeight: 600 }}>
+            Slot-Abdeckung
+          </a>
+          . Hier können Sie zusätzlich eigene Abschnitte anlegen (z.&nbsp;B.
+          Leitbild, Hausordnung) und die Reihenfolge der Mappe ordnen — die
+          Live-Vorschau rechts zeigt immer den aktuellen Stand.
         </div>
       )}
 

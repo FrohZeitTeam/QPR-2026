@@ -62,7 +62,7 @@ export function ResearchUploadList({
   }
 
   async function handleDelete(uploadId: number) {
-    if (!window.confirm("Diesen Upload wirklich loeschen? Die Datei wird vom Server entfernt.")) {
+    if (!window.confirm("Diesen Upload wirklich löschen? Die Datei wird vom Server entfernt.")) {
       return;
     }
     setDeletingId(uploadId);
@@ -75,9 +75,9 @@ export function ResearchUploadList({
       onDeleted(uploadId);
     } catch (e) {
       if (e instanceof ApiRequestError) {
-        setError(`Loeschen fehlgeschlagen (${e.status}): ${e.detail}`);
+        setError(`Löschen fehlgeschlagen (${e.status}): ${e.detail}`);
       } else {
-        setError("Loeschen fehlgeschlagen — Netzwerkfehler.");
+        setError("Löschen fehlgeschlagen — Netzwerkfehler.");
       }
     } finally {
       setDeletingId(null);
@@ -87,7 +87,7 @@ export function ResearchUploadList({
   if (uploads.length === 0) {
     return (
       <p className="text-sm text-gray-500 italic">
-        Noch keine Uploads. Bitte ueber den Upload-Button oben eine PDF/DOCX hinzufuegen.
+        Noch keine Uploads. Bitte über den Upload-Button oben eine PDF/DOCX hinzufügen.
       </p>
     );
   }
@@ -106,7 +106,7 @@ export function ResearchUploadList({
               <th className="px-3 py-2 text-left font-semibold">Datei</th>
               <th className="px-3 py-2 text-left font-semibold">Uploader</th>
               <th className="px-3 py-2 text-left font-semibold">Datum</th>
-              <th className="px-3 py-2 text-right font-semibold">Groesse</th>
+              <th className="px-3 py-2 text-right font-semibold">Größe</th>
               <th className="px-3 py-2 text-left font-semibold">Notiz</th>
               <th className="px-3 py-2 text-right font-semibold">Aktion</th>
             </tr>
@@ -158,7 +158,7 @@ export function ResearchUploadList({
                           disabled={deletingId === up.id}
                           className="text-xs font-medium text-red-700 underline-offset-2 hover:underline disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
                         >
-                          {deletingId === up.id ? "Loeschen …" : "Loeschen"}
+                          {deletingId === up.id ? "Löschen …" : "Löschen"}
                         </button>
                       )}
                     </div>

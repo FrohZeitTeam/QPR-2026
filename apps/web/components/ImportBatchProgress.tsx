@@ -63,9 +63,9 @@ export function BatchProgress({ batchId }: Props) {
       } catch (err) {
         if (cancelled) return;
         if (err instanceof ApiRequestError) {
-          setError(`Batch-Status nicht verfuegbar (${err.status}).`);
+          setError(`Batch-Status nicht verfügbar (${err.status}).`);
         } else {
-          setError("Batch-Status nicht verfuegbar.");
+          setError("Batch-Status nicht verfügbar.");
         }
         // Bei Netzfehler nicht endlos hammern — alle 5s neu probieren.
         timer = setTimeout(tick, 5000);
@@ -117,7 +117,7 @@ export function BatchProgress({ batchId }: Props) {
         />
       </div>
       <p className="text-xs text-gray-500">
-        Bereits bestaetigt: {batch.confirmed_count}
+        Bereits bestätigt: {batch.confirmed_count}
       </p>
     </div>
   );

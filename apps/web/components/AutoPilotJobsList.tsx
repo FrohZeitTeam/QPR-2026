@@ -48,17 +48,17 @@ interface RunNowResponse {
 
 const JOB_LABELS: Record<string, { title: string; description: string }> = {
   "dguv-aushaenge": {
-    title: "DGUV-Aushaenge",
+    title: "DGUV-Aushänge",
     description:
-      "Generiert jaehrlich automatisch alle DGUV-Pflicht-Aushaenge fuer Ihre Einrichtung und benachrichtigt die QMB per E-Mail.",
+      "Generiert jährlich automatisch alle DGUV-Pflicht-Aushänge für Ihre Einrichtung und benachrichtigt die QMB per E-Mail.",
   },
   "weiterbildungs-tracker": {
     title: "Weiterbildungs-Tracker",
-    description: "Behaelt Fortbildungs-Faelligkeiten Ihrer Mitarbeiter im Blick.",
+    description: "Behält Fortbildungs-Fälligkeiten Ihrer Mitarbeiter im Blick.",
   },
   "update-push": {
     title: "Update-Push",
-    description: "Informiert Sie ueber Aenderungen im Compliance-Atlas.",
+    description: "Informiert Sie über Änderungen im Compliance-Atlas.",
   },
   "voice-memo": {
     title: "Voice-Memo-Auswertung",
@@ -126,7 +126,7 @@ export function AutoPilotJobsList() {
         (prev ?? []).map((j) => (j.job_typ === updated.job_typ ? updated : j)),
       );
     } catch (err) {
-      setActionError(friendly(err, "Status konnte nicht geaendert werden."));
+      setActionError(friendly(err, "Status konnte nicht geändert werden."));
     } finally {
       setBusyTyp(null);
     }
@@ -134,7 +134,7 @@ export function AutoPilotJobsList() {
 
   async function handleRunNow(job: AutoPilotJob): Promise<void> {
     const ok = window.confirm(
-      `Den Job "${labelForJob(job.job_typ).title}" jetzt sofort ausfuehren? ` +
+      `Den Job "${labelForJob(job.job_typ).title}" jetzt sofort ausführen? ` +
         "Es werden Dokumente generiert und ggf. E-Mails versendet.",
     );
     if (!ok) return;
@@ -150,14 +150,14 @@ export function AutoPilotJobsList() {
       const msg = [
         `${result.generated_documents.length} Dokumente erzeugt.`,
         `E-Mail an QMB: ${result.email_sent ? "verschickt" : "nicht verschickt"} ` +
-          `(${result.qmb_recipients} Empfaenger)`,
+          `(${result.qmb_recipients} Empfänger)`,
       ].join(" ");
       setActionInfo(msg);
       // Nach erfolgreichem Run die Liste neu laden (naechste/letzte
       // Ausfuehrung haben sich geaendert).
       void load();
     } catch (err) {
-      setActionError(friendly(err, "Job konnte nicht ausgefuehrt werden."));
+      setActionError(friendly(err, "Job konnte nicht ausgeführt werden."));
     } finally {
       setBusyTyp(null);
     }
@@ -205,7 +205,7 @@ export function AutoPilotJobsList() {
                     <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm mb-4">
                       <dt className="text-gray-500">Nächste Ausführung</dt>
                       <dd>{formatDate(job.naechste_ausfuehrung)}</dd>
-                      <dt className="text-gray-500">Letzte Ausfuehrung</dt>
+                      <dt className="text-gray-500">Letzte Ausführung</dt>
                       <dd>{formatDate(job.letzte_ausfuehrung)}</dd>
                     </dl>
                     <div className="flex flex-wrap gap-2">
@@ -223,7 +223,7 @@ export function AutoPilotJobsList() {
                         onClick={() => void handleRunNow(job)}
                         disabled={busy || !job.aktiv}
                       >
-                        Jetzt ausfuehren
+                        Jetzt ausführen
                       </Button>
                     </div>
                   </CardBody>

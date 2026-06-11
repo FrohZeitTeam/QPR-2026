@@ -90,7 +90,7 @@ export function DelegationListe() {
         body: JSON.stringify({ dokument_id: d.dokument_id }),
         headers: { "Content-Type": "application/json" },
       });
-      setOpMsg(`Delegation #${d.id} bestaetigt.`);
+      setOpMsg(`Delegation #${d.id} bestätigt.`);
       await load();
     } catch (err) {
       setOpMsg(
@@ -98,7 +98,7 @@ export function DelegationListe() {
           ? err.detail
           : err instanceof Error
             ? err.message
-            : "Bestaetigung fehlgeschlagen.",
+            : "Bestätigung fehlgeschlagen.",
       );
     } finally {
       setBusyId(null);
@@ -113,7 +113,7 @@ export function DelegationListe() {
             Delegationen an Mitarbeitende
           </h2>
           <p className="text-xs text-gray-500">
-            Nachweise, die Sie ueber den Self-Service-Link von Mitarbeitenden
+            Nachweise, die Sie über den Self-Service-Link von Mitarbeitenden
             anfordern.
           </p>
         </div>
@@ -171,7 +171,7 @@ export function DelegationListe() {
                       ? ` · hochgeladen ${fmtDateTime(d.hochgeladen_am)}`
                       : ""}
                     {d.bestaetigt_am
-                      ? ` · bestaetigt ${fmtDateTime(d.bestaetigt_am)}`
+                      ? ` · bestätigt ${fmtDateTime(d.bestaetigt_am)}`
                       : ""}
                   </p>
                 </div>
@@ -182,7 +182,7 @@ export function DelegationListe() {
                     onClick={() => confirm(d)}
                     loading={busyId === d.id}
                   >
-                    Bestaetigen
+                    Bestätigen
                   </Button>
                 )}
               </div>

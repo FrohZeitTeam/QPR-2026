@@ -106,7 +106,7 @@ export function AtlasUpdatesCard() {
         href="/cockpit/atlas"
         className="block w-full text-center py-2.5 px-4 text-sm font-semibold text-petrol-700 bg-white border border-petrol-300 rounded hover:bg-petrol-50 transition-colors"
       >
-        Im Cockpit pruefen
+        Im Cockpit prüfen
       </Link>
     </div>
   );

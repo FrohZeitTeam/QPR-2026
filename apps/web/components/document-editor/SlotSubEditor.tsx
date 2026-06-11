@@ -78,7 +78,7 @@ export function SlotSubEditor({
 
   useEffect(() => {
     if (!keyOk) {
-      setError("Ungueltiger Slot-Key.");
+      setError("Ungültiger Slot-Key.");
       setLoading(false);
       return;
     }
@@ -126,7 +126,7 @@ export function SlotSubEditor({
             onClick={onClose}
             className="text-xs text-slate-500 hover:text-slate-800"
           >
-            Schliessen
+            Schließen
           </button>
         ) : null}
       </header>

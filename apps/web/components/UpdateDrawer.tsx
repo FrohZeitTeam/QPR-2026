@@ -76,7 +76,7 @@ export function UpdateDrawer({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Schliessen"
+            aria-label="Schließen"
             className="rounded-md p-1.5 text-gray-500 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"
           >
             <svg

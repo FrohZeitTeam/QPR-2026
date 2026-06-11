@@ -33,6 +33,8 @@ export interface TourStep {
   body: string;
   /** Position des Popovers relativ zum Target. */
   position: "top" | "bottom" | "left" | "right";
+  /** Optional: Route, auf der dieser Step lebt — Tour navigiert dorthin. */
+  route?: string;
 }
 
 interface SpotlightTourProps {
@@ -43,6 +45,8 @@ interface SpotlightTourProps {
   onPrev: () => void;
   onSkip: () => void;
   onComplete: () => void;
+  /** Navigation zu einer Step-Route (router.push des Hosts). */
+  onNavigate?: (route: string) => void;
 }
 
 interface Rect {
@@ -64,9 +68,14 @@ export function SpotlightTour({
   onPrev,
   onSkip,
   onComplete,
+  onNavigate,
 }: SpotlightTourProps) {
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
+  // Wurde in dieser Tour je ein Target wirklich angezeigt? Ohne das darf eine
+  // durchgerutschte Tour NIE als „completed" enden (R16-UX-P0: still
+  // abgeschlossen, Angebot kam nie wieder).
+  const shownAnyTarget = useRef(false);
   const [targetRect, setTargetRect] = useState<Rect | null>(null);
   const [viewport, setViewport] = useState<{ w: number; h: number }>({
     w: typeof window === "undefined" ? 0 : window.innerWidth,
@@ -96,19 +105,50 @@ export function SpotlightTour({
       setTargetRect(null);
       return;
     }
+    shownAnyTarget.current = true;
     const r = el.getBoundingClientRect();
     setTargetRect({ top: r.top, left: r.left, width: r.width, height: r.height });
   }, [resolveTarget]);
 
-  // Auto-Skip wenn Target fehlt: Effekt feuert nach jedem Step-Wechsel.
+  // Step-Route: Tour navigiert zur Seite, auf der das Target lebt.
+  useEffect(() => {
+    if (step?.route && onNavigate) onNavigate(step.route);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentStep]);
+
+  // Auto-Skip wenn Target fehlt — mit GEDULD: nach Navigation/Lazy-Render
+  // braucht das Target Zeit. Erst nach ~3 s Polling weiterhuschen; eine Tour,
+  // die NIE ein Target zeigen konnte, endet als Skip (nicht als „completed").
   useEffect(() => {
     if (!step) return;
-    const el = resolveTarget();
-    if (!el) {
-      // Target weg → weiterhuschen oder beenden.
-      if (isLast) onComplete();
-      else onNext();
-    }
+    let cancelled = false;
+    let attempts = 0;
+    const MAX_ATTEMPTS = 12; // 12 × 250 ms = 3 s
+    const poll = () => {
+      if (cancelled) return;
+      const el = resolveTarget();
+      if (el) {
+        measure();
+        return;
+      }
+      attempts += 1;
+      if (attempts < MAX_ATTEMPTS) {
+        window.setTimeout(poll, 250);
+        return;
+      }
+      // Target bleibt weg → weiterhuschen oder ehrlich beenden.
+      if (!isLast) {
+        onNext();
+      } else if (shownAnyTarget.current) {
+        onComplete();
+      } else {
+        onSkip();
+      }
+    };
+    poll();
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentStep]);
 

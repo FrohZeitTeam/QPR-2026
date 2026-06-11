@@ -258,7 +258,7 @@ export default function ResearchAdminPage() {
                 href="/admin/atlas-reife"
                 className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-petrol-700 hover:text-petrol-900"
               >
-                → Atlas-Reife oeffnen
+                → Atlas-Reife öffnen
               </Link>
             </>
           ),
@@ -311,7 +311,7 @@ export default function ResearchAdminPage() {
     const cd = computeCountdown(target, now);
     const countdownTile: StatusTileData = {
       kind: "countdown",
-      label: "Naechste Pruefung",
+      label: "Nächste Prüfung",
       value: `${cd.weeks} Wo`,
       sub: `Juristen-Review am ${formatDate(REVIEW_DATE_ISO)}`,
       countdown: [
@@ -401,7 +401,7 @@ export default function ResearchAdminPage() {
         <Card>
           <CardBody>
             <p className="text-sm text-gray-700">
-              Sie haben aktuell keine Berechtigung fuer den R&D-Bereich. Falls das
+              Sie haben aktuell keine Berechtigung für den R&D-Bereich. Falls das
               ein Fehler ist, kontaktieren Sie das R&D-Team.
             </p>
           </CardBody>
@@ -445,7 +445,7 @@ export default function ResearchAdminPage() {
           <CardBody>
             <p className="text-sm text-gray-500">
               Noch keine Research-Fragen im System. Sobald das Atlas-Pivot
-              Wissensluecken meldet, erscheinen sie hier.
+              Wissenslücken meldet, erscheinen sie hier.
             </p>
           </CardBody>
         </Card>
@@ -498,7 +498,7 @@ function EmptyAllDone({ total }: { total: number }) {
           href="/cockpit/atlas"
           className="mt-3 inline-block rounded-lg bg-petrol-600 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-petrol-800 hover:text-white"
         >
-          Atlas-Reife pruefen →
+          Atlas-Reife prüfen →
         </Link>
       </div>
     </section>

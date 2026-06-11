@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Mockup — Landing „Cockpit" (QM-Cockpit)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--ink);}
+  .warn{position:sticky;top:0;z-index:99;background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#92400E;font-size:13px;font-weight:600;text-align:center;padding:7px 12px;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px;}
+
+  /* Top-Nav */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+  .tile{width:38px;height:38px;border-radius:10px;background:var(--petrol-700);display:grid;place-items:center;}
+  .tile svg{display:block;}
+  .word{line-height:1.05;}
+  .word b{font-size:19px;color:var(--petrol-900);letter-spacing:-.01em;}
+  .word b i{font-style:normal;color:var(--cta);}
+  .word small{display:block;font-size:11px;color:var(--muted);font-weight:500;}
+  .nav ul{display:flex;gap:26px;list-style:none;font-size:14.5px;font-weight:500;color:#3a4654;}
+  .nav .cta{background:var(--cta);color:#fff;font-weight:700;font-size:14.5px;padding:10px 20px;border-radius:10px;text-decoration:none;}
+
+  /* HERO — dunkles Cockpit-Deck */
+  .hero{position:relative;background:linear-gradient(168deg,var(--petrol-900) 0%,#11465e 55%,#16607f 100%);color:#fff;overflow:hidden;border-radius:0 0 36px 36px;}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:72px;}
+  .stars{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:46px 46px;opacity:.35;}
+  .glow{position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(36,113,163,.55),transparent 65%);}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em;}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:#FCD34D;box-shadow:0 0 10px #FCD34D;animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{50%{opacity:.4}}
+  h1{font-size:54px;line-height:1.08;letter-spacing:-.015em;margin:22px 0 18px;font-weight:800;}
+  h1 .green{color:#7BE3A1;}
+  .sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,.82);max-width:46ch;}
+  .sub b{color:#fff;}
+  .heroCtas{display:flex;gap:14px;margin-top:30px;align-items:center;}
+  .btnP{background:#fff;color:var(--petrol-900);font-weight:800;padding:15px 26px;border-radius:12px;text-decoration:none;font-size:16px;box-shadow:0 8px 28px rgba(0,0,0,.25);}
+  .btnS{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;}
+
+  /* Instrument-Panel rechts */
+  .panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:26px;backdrop-filter:blur(4px);box-shadow:0 24px 60px rgba(0,0,0,.35);}
+  .panel h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:18px;display:flex;justify-content:space-between;}
+  .panel h3 span:last-child{color:#7BE3A1;}
+  .gauge{position:relative;width:300px;height:165px;margin:0 auto;}
+  .gauge svg{display:block;margin:0 auto;}
+  .needle{position:absolute;left:50%;bottom:10px;width:4px;height:118px;background:#fff;border-radius:4px;transform-origin:bottom center;transform:rotate(28deg);box-shadow:0 0 12px rgba(255,255,255,.6);}
+  .needle::after{content:"";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:18px;height:18px;background:#fff;border-radius:50%;}
+  .gaugeNum{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-size:38px;font-weight:800;}
+  .gaugeNum small{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.06em;}
+  .instruments{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;}
+  .inst{background:rgba(14,58,79,.55);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 14px;}
+  .inst .k{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.55);}
+  .inst .v{font-size:21px;font-weight:800;margin-top:5px;}
+  .inst .v em{font-style:normal;font-size:12px;font-weight:600;color:rgba(255,255,255,.6);}
+  .inst.amber .v{color:#FCD34D;} .inst.green .v{color:#7BE3A1;}
+
+  /* Proof-Leiste */
+  .proof{display:flex;justify-content:center;gap:54px;padding:26px 0 10px;}
+  .proof div{text-align:center;}
+  .proof .n{font-size:19px;font-weight:800;color:var(--petrol-900);}
+  .proof .l{font-size:12.5px;color:var(--muted);margin-top:3px;}
+
+  /* Drei-Schritte-Streifen */
+  .steps{padding:64px 0 80px;}
+  .steps h2{text-align:center;font-size:32px;letter-spacing:-.01em;color:var(--petrol-900);}
+  .steps p.lead{text-align:center;color:var(--muted);margin-top:8px;}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px;}
+  .card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;box-shadow:0 6px 24px rgba(14,58,79,.06);}
+  .card .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px;}
+  .card:nth-child(1) .num{background:var(--cta);} .card:nth-child(2) .num{background:var(--c);} .card:nth-child(3) .num{background:var(--a);}
+  .card h4{margin:14px 0 8px;font-size:18px;color:var(--petrol-900);}
+  .card p{font-size:14.5px;line-height:1.65;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="warn">⚠︎ Layout-Mockup „Variante A — Cockpit" — Inhalte/Zahlen sind Platzhalter, es geht um Design &amp; Layout.</div>
+
+<header class="wrap nav">
+  <a class="brand" href="#">
+    <span class="tile" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 20 20"><circle cx="6.5" cy="6.5" r="3" fill="#2ECC71"/><circle cx="13.5" cy="6.5" r="3" fill="#F4C20D"/><circle cx="6.5" cy="13.5" r="3" fill="#E67E22"/><circle cx="13.5" cy="13.5" r="3" fill="#E74C3C"/></svg>
+    </span>
+    <span class="word"><b>QM<i>-Cockpit</i></b><small>für die MD-Prüfung 2026 (QPR)</small></span>
+  </a>
+  <ul><li>So funktioniert's</li><li>Preise</li><li>FAQ</li><li style="color:var(--petrol-700);font-weight:700;">Login</li></ul>
+  <a class="cta" href="#">Jetzt starten</a>
+</header>
+
+<section class="hero">
+  <div class="stars"></div><div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span>Noch 19 Tage bis zum 1.&nbsp;Juli&nbsp;2026</span>
+      <h1>Ihr Dienst.<br>Im <span class="green">grünen Bereich.</span></h1>
+      <p class="sub">Das QM-Cockpit prüft <b>über 300 juristisch geprüfte Pflichten</b> gegen Ihren ambulanten Pflege- oder Betreuungsdienst — und zeigt wie im Cockpit, was heute zu tun ist, damit am Prüftag alles grün ist.</p>
+      <div class="heroCtas">
+        <a class="btnP" href="#">Kostenlos prüfen, wo Sie stehen →</a>
+        <a class="btnS" href="#">Produkt in 60 Sekunden ▶</a>
+      </div>
+    </div>
+    <div class="panel">
+      <h3><span>Lage Ihres Dienstes</span><span>● LIVE</span></h3>
+      <div class="gauge">
+        <svg width="300" height="160" viewBox="0 0 300 160">
+          <path d="M 30 150 A 120 120 0 0 1 78 54"  stroke="#A93226" stroke-width="22" fill="none" stroke-linecap="round" opacity=".9"/>
+          <path d="M 86 48 A 120 120 0 0 1 138 31"  stroke="#CA6F1E" stroke-width="22" fill="none" stroke-linecap="round" opacity=".9"/>
+          <path d="M 150 30 A 120 120 0 0 1 207 44" stroke="#B7950B" stroke-width="22" fill="none" stroke-linecap="round" opacity=".9"/>
+          <path d="M 216 50 A 120 120 0 0 1 270 150" stroke="#1E8449" stroke-width="22" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="needle"></div>
+        <div class="gaugeNum">82 %<small>PRÜFBEREIT</small></div>
+      </div>
+      <div class="instruments">
+        <div class="inst amber"><div class="k">Heute fällig</div><div class="v">3 <em>Aufgaben</em></div></div>
+        <div class="inst"><div class="k">Pflichten erfüllt</div><div class="v">241<em>/293</em></div></div>
+        <div class="inst green"><div class="k">Prüfungsmappe</div><div class="v">91 % <em>belegt</em></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap proof">
+  <div><div class="n">300+ Pflichten</div><div class="l">juristisch geprüft · alle QB der QPR 2026</div></div>
+  <div><div class="n">Teil 1a &amp; 1b</div><div class="l">Pflege- &amp; Betreuungsdienste</div></div>
+  <div><div class="n">Hosting in Deutschland</div><div class="l">DSGVO-konform · AVV inklusive</div></div>
+  <div><div class="n">14 Tage testen</div><div class="l">ohne Kreditkarte</div></div>
+</div>
+
+<section class="steps wrap">
+  <h2>Vom Blindflug zur Punktlandung — in drei Schritten</h2>
+  <p class="lead">Kein neues QM-System. Ein Cockpit für die Prüfung, die ab 1. Juli zählt.</p>
+  <div class="cards">
+    <div class="card"><span class="num">1</span><h4>Lage erfassen</h4><p>15-Minuten-Check über alle Qualitätsbereiche. Das Cockpit filtert die 300+ Pflichten automatisch auf Ihren Dienst.</p></div>
+    <div class="card"><span class="num">2</span><h4>Lücken schließen</h4><p>Jede Lücke mit Rechtsgrundlage, Frist und fertiger Vorlage — Dokument mit Ihrem Briefkopf in unter 5 Minuten.</p></div>
+    <div class="card"><span class="num">3</span><h4>Grün landen</h4><p>Prüfungsmappe als ZIP, Fristen-Wächter und Auto-Pilot halten den Stand — auch nach der Prüfung.</p></div>
+  </div>
+</section>
+</body>
+</html>

@@ -81,7 +81,7 @@ export function RndWidget() {
         href="/admin/research"
         className="flex-none text-sm text-petrol-100 hover:text-white transition-colors"
       >
-        Oeffnen →
+        Öffnen →
       </Link>
     </section>
   );

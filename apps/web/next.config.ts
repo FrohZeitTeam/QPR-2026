@@ -22,14 +22,16 @@ const csp = [
   // Next.js (App Router) liefert Hydration-Bootstrap und einige Layout-Skripte
   // inline aus; daher 'unsafe-inline' für script-src. Bei dev kommt zusätzlich
   // 'unsafe-eval' für React Fast Refresh dazu.
-  `script-src 'self' 'unsafe-inline' ${isProd ? "" : "'unsafe-eval'"} https://js.stripe.com https://accounts.google.com/gsi/client`.trim(),
+  `script-src 'self' 'unsafe-inline' ${isProd ? "" : "'unsafe-eval'"} https://js.stripe.com https://accounts.google.com/gsi/client https://plausible.io`.trim(),
   // Tailwind v4 nutzt Inline-Style-Tags für die generierten Layer.
   "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
   "img-src 'self' data: blob: https://*.stripe.com https://*.googleusercontent.com",
   "font-src 'self' data:",
   // API-Backend (prod-Domain), Stripe, Google Identity. Dev → zusätzlich localhost.
-  `connect-src 'self' https://qpr.froehlichdienste.de https://api.stripe.com https://*.stripe.com https://accounts.google.com${isProd ? "" : " http://localhost:8000 ws://localhost:* http://localhost:*"}`,
-  "frame-src https://js.stripe.com https://hooks.stripe.com https://accounts.google.com",
+  `connect-src 'self' https://qpr.froehlichdienste.de https://api.stripe.com https://*.stripe.com https://accounts.google.com https://plausible.io${isProd ? "" : " http://localhost:8000 ws://localhost:* http://localhost:*"}`,
+  // blob: für die Live-PDF-Vorschau (Mappe/Dokumente rendern Blob-URLs ins
+  // iframe) — ohne blob: blockt die CSP die Vorschau still (R16-Design-P0).
+  "frame-src 'self' blob: https://js.stripe.com https://hooks.stripe.com https://accounts.google.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

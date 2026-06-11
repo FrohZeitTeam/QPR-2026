@@ -175,9 +175,9 @@ export function VersionHistoryDrawer({
             type="button"
             onClick={onClose}
             className="text-sm text-gray-500 hover:text-gray-900"
-            aria-label="Schliessen"
+            aria-label="Schließen"
           >
-            Schliessen
+            Schließen
           </button>
         </header>
 
@@ -235,7 +235,7 @@ export function VersionHistoryDrawer({
           <section className="flex-1 overflow-y-auto px-6 py-4">
             {!selected && (
               <p className="text-sm text-gray-500">
-                Waehle links eine Version, um die Aenderungen zum aktuellen
+                Wähle links eine Version, um die Änderungen zum aktuellen
                 Stand zu sehen.
               </p>
             )}
@@ -247,7 +247,7 @@ export function VersionHistoryDrawer({
                       Diff: v{selected.version_nr} - aktueller Stand
                     </h3>
                     <p className="text-xs text-gray-500">
-                      Rot = nur in v{selected.version_nr} - Gruen = nur im
+                      Rot = nur in v{selected.version_nr} - Grün = nur im
                       aktuellen Editor
                     </p>
                   </div>
@@ -255,7 +255,7 @@ export function VersionHistoryDrawer({
                     variant="secondary"
                     onClick={() => setRestoreOpen(true)}
                   >
-                    Auf v{selected.version_nr} zuruecksetzen
+                    Auf v{selected.version_nr} zurücksetzen
                   </Button>
                 </div>
                 <pre className="whitespace-pre-wrap rounded border bg-gray-50 p-3 text-xs leading-relaxed">
@@ -282,7 +282,7 @@ export function VersionHistoryDrawer({
                       <div
                         key={idx}
                         className="bg-green-100 text-green-900"
-                        aria-label="hinzugefuegt"
+                        aria-label="hinzugefügt"
                       >
                         + {row.text}
                       </div>
@@ -304,11 +304,11 @@ export function VersionHistoryDrawer({
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50"
         >
           <div className="w-full max-w-md rounded bg-white p-6 shadow-xl">
-            <h3 className="text-lg font-semibold">Auf v{selectedNr} zuruecksetzen?</h3>
+            <h3 className="text-lg font-semibold">Auf v{selectedNr} zurücksetzen?</h3>
             <p className="mt-2 text-sm text-gray-600">
               Der Inhalt von Version {selectedNr} wird als neue, aktuelle
-              Version uebernommen. Die Historie bleibt erhalten — du kannst
-              jederzeit wieder auf eine andere Version zuruecksetzen.
+              Version übernommen. Die Historie bleibt erhalten — du kannst
+              jederzeit wieder auf eine andere Version zurücksetzen.
             </p>
             <div className="mt-5 flex justify-end gap-3">
               <Button
@@ -323,7 +323,7 @@ export function VersionHistoryDrawer({
                 onClick={confirmRestore}
                 disabled={restoring}
               >
-                {restoring ? "Setze zurueck …" : "Ja, zuruecksetzen"}
+                {restoring ? "Setze zurück …" : "Ja, zurücksetzen"}
               </Button>
             </div>
           </div>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Mockup — Landing „Landschaft" (QM-Cockpit)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB;
+    --cta:#2471A3; --cta-dark:#154360;
+    --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--ink);}
+  .warn{position:sticky;top:0;z-index:99;background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#92400E;font-size:13px;font-weight:600;text-align:center;padding:7px 12px;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px;}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;position:absolute;top:34px;left:0;right:0;z-index:20;max-width:1280px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .tile{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 10px rgba(14,58,79,.18);}
+  .word b{font-size:19px;color:#fff;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(14,58,79,.4);}
+  .word b i{font-style:normal;color:#FCD34D;}
+  .word small{display:block;font-size:11px;color:rgba(255,255,255,.85);font-weight:500;}
+  .nav ul{display:flex;gap:26px;list-style:none;font-size:14.5px;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(14,58,79,.35);}
+  .nav .cta{background:#fff;color:var(--petrol-900);font-weight:800;font-size:14.5px;padding:10px 20px;border-radius:10px;text-decoration:none;box-shadow:0 4px 16px rgba(14,58,79,.25);}
+
+  /* HERO — Tageslandschaft (Login-Motiv, volle Breite) */
+  .hero{position:relative;height:620px;overflow:hidden;background:linear-gradient(180deg,#2C7BB6 0%,#3E92C9 36%,#6FB6DA 66%,#BFE3F0 100%);}
+  .sun{position:absolute;right:130px;top:96px;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#FFF6D6 0%,#FFE08A 55%,#FCD34D 100%);animation:sunGlow 6s ease-in-out infinite;}
+  @keyframes sunGlow{0%,100%{box-shadow:0 0 60px 18px rgba(252,211,77,.5);}50%{box-shadow:0 0 80px 28px rgba(252,211,77,.7);}}
+  .cloud{position:absolute;background:#fff;border-radius:999px;}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%;}
+  .c1{width:130px;height:36px;top:120px;left:-150px;animation:drift 38s linear infinite;}
+  .c1::before{width:54px;height:54px;top:-26px;left:22px;} .c1::after{width:40px;height:40px;top:-18px;left:64px;}
+  .c2{width:95px;height:27px;top:215px;left:-120px;opacity:.75;animation:drift 50s linear 6s infinite;}
+  .c2::before{width:40px;height:40px;top:-19px;left:16px;} .c2::after{width:30px;height:30px;top:-13px;left:48px;}
+  @keyframes drift{from{transform:translateX(0);}to{transform:translateX(130vw);}}
+  .hills{position:absolute;left:0;right:0;bottom:0;line-height:0;}
+  .heroGrid{position:relative;z-index:10;max-width:1200px;margin:0 auto;padding:150px 40px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start;}
+  .glass{background:rgba(255,255,255,.94);border-radius:22px;padding:36px 38px;box-shadow:0 24px 70px rgba(14,58,79,.28);max-width:560px;}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--petrol-050);color:var(--petrol-700);font-size:13px;font-weight:700;padding:6px 13px;border-radius:999px;}
+  h1{font-size:46px;line-height:1.1;letter-spacing:-.015em;color:var(--petrol-900);margin:16px 0 14px;font-weight:800;}
+  h1 em{font-style:normal;color:var(--a);}
+  .sub{font-size:17px;line-height:1.65;color:#41505f;}
+  .sub b{color:var(--petrol-900);}
+  .ctas{display:flex;align-items:center;gap:16px;margin-top:24px;}
+  .btnP{background:var(--cta);color:#fff;font-weight:800;padding:14px 24px;border-radius:12px;text-decoration:none;font-size:15.5px;box-shadow:0 10px 26px rgba(36,113,163,.35);}
+  .btnS{color:var(--petrol-700);font-weight:700;font-size:14.5px;text-decoration:none;}
+  .mini{display:flex;gap:18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);}
+  .mini b{display:block;color:var(--petrol-900);font-size:14px;}
+
+  /* Pflanze mit Ampel-Blüten */
+  .plantStage{position:relative;height:430px;}
+  .plant{position:absolute;bottom:0;left:50%;transform:translateX(-50%);animation:sway 5.5s ease-in-out infinite;transform-origin:bottom center;}
+  @keyframes sway{0%,100%{transform:translateX(-50%) rotate(-2deg);}50%{transform:translateX(-50%) rotate(2deg);}}
+  .bloom{animation:pop 1.2s ease-out both;}
+  .bloom.b2{animation-delay:.35s;} .bloom.b3{animation-delay:.7s;} .bloom.b4{animation-delay:1.05s;}
+  @keyframes pop{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .plantLabel{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:999px;font-size:12.5px;font-weight:700;color:var(--petrol-700);padding:7px 16px;box-shadow:0 4px 14px rgba(14,58,79,.18);white-space:nowrap;}
+
+  /* Weg-Sektion: Saat → Wachstum → Blüte */
+  .way{padding:74px 0 84px;background:#fff;}
+  .way h2{text-align:center;font-size:32px;color:var(--petrol-900);letter-spacing:-.01em;}
+  .way p.lead{text-align:center;color:var(--muted);margin-top:8px;}
+  .track{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;position:relative;}
+  .track::before{content:"";position:absolute;top:44px;left:16%;right:16%;height:3px;background:linear-gradient(90deg,var(--c),var(--b),var(--a));border-radius:3px;opacity:.5;}
+  .stop{text-align:center;padding:0 26px;position:relative;}
+  .stop .ic{width:88px;height:88px;border-radius:50%;background:var(--petrol-050);display:grid;place-items:center;margin:0 auto;position:relative;z-index:1;border:3px solid #fff;box-shadow:0 6px 18px rgba(14,58,79,.12);}
+  .stop h4{margin:16px 0 8px;font-size:17.5px;color:var(--petrol-900);}
+  .stop p{font-size:14px;line-height:1.65;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="warn">⚠︎ Layout-Mockup „Variante B — Landschaft" — Inhalte/Zahlen sind Platzhalter, es geht um Design &amp; Layout.</div>
+
+<section class="hero">
+  <header class="nav">
+    <span class="brand">
+      <span class="tile"><svg width="22" height="22" viewBox="0 0 20 20"><circle cx="6.5" cy="6.5" r="3" fill="#2ECC71"/><circle cx="13.5" cy="6.5" r="3" fill="#F4C20D"/><circle cx="6.5" cy="13.5" r="3" fill="#E67E22"/><circle cx="13.5" cy="13.5" r="3" fill="#E74C3C"/></svg></span>
+      <span class="word"><b>QM<i>-Cockpit</i></b><small>für die MD-Prüfung 2026 (QPR)</small></span>
+    </span>
+    <ul><li>So funktioniert's</li><li>Preise</li><li>FAQ</li><li>Login</li></ul>
+    <a class="cta" href="#">Jetzt starten</a>
+  </header>
+
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+
+  <div class="heroGrid">
+    <div class="glass">
+      <span class="kicker">🌱 Stichtag 1. Juli 2026 — noch 19 Tage</span>
+      <h1>Lassen Sie Ihre Prüfung <em>reifen</em> — statt sie zu fürchten.</h1>
+      <p class="sub">In 15 Minuten sehen Sie, wo Ihr <b>Pflege- oder Betreuungsdienst</b> steht. Das QM-Cockpit gleicht <b>über 300 juristisch geprüfte Pflichten</b> mit Ihrem Dienst ab — und jede geschlossene Lücke lässt Ihre Vorbereitung sichtbar wachsen.</p>
+      <div class="ctas">
+        <a class="btnP" href="#">Kostenlosen Readiness-Check starten →</a>
+        <a class="btnS" href="#">▶ 60-Sekunden-Demo</a>
+      </div>
+      <div class="mini">
+        <span><b>300+</b>Pflichten, juristisch geprüft</span>
+        <span><b>1a &amp; 1b</b>Pflege &amp; Betreuung</span>
+        <span><b>DSGVO</b>Hosting in Deutschland</span>
+      </div>
+    </div>
+
+    <div class="plantStage">
+      <div class="plant">
+        <svg width="300" height="360" viewBox="0 0 300 360" fill="none">
+          <path d="M150 360 C 150 270 146 220 150 150" stroke="#2E7D32" stroke-width="10" stroke-linecap="round"/>
+          <path d="M150 290 C 110 270 92 240 96 206 C 130 214 150 244 150 290 Z" fill="#43A047"/>
+          <path d="M150 250 C 192 232 210 200 205 168 C 170 178 152 206 150 250 Z" fill="#66BB6A"/>
+          <path d="M150 200 C 116 184 102 158 106 130 C 136 138 150 162 150 200 Z" fill="#43A047"/>
+          <g class="bloom b1"><circle cx="150" cy="132" r="26" fill="#1E8449"/><circle cx="150" cy="132" r="11" fill="#FFF6D6"/></g>
+          <g class="bloom b2"><circle cx="96"  cy="196" r="20" fill="#B7950B"/><circle cx="96"  cy="196" r="8.5" fill="#FFF6D6"/></g>
+          <g class="bloom b3"><circle cx="206" cy="160" r="20" fill="#CA6F1E"/><circle cx="206" cy="160" r="8.5" fill="#FFF6D6"/></g>
+          <g class="bloom b4"><circle cx="106" cy="124" r="16" fill="#A93226"/><circle cx="106" cy="124" r="6.5" fill="#FFF6D6"/></g>
+        </svg>
+      </div>
+      <span class="plantLabel">Jede erfüllte Pflicht — eine Blüte mehr Richtung Grün</span>
+    </div>
+  </div>
+
+  <div class="hills">
+    <svg viewBox="0 0 1280 150" width="100%" height="150" preserveAspectRatio="none">
+      <path d="M0 90 C 200 30 380 120 640 84 C 880 52 1080 110 1280 70 L1280 150 L0 150 Z" fill="#7FB069"/>
+      <path d="M0 120 C 260 70 520 140 800 108 C 1020 84 1180 128 1280 104 L1280 150 L0 150 Z" fill="#5C9E54"/>
+    </svg>
+  </div>
+</section>
+
+<section class="way wrap">
+  <h2>Vom ersten Check bis zur Blüte am Prüftag</h2>
+  <p class="lead">Drei Etappen — und Ihr Bearbeitungsstand bleibt jederzeit gespeichert.</p>
+  <div class="track">
+    <div class="stop">
+      <div class="ic"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="30" r="5" fill="#8D6E63"/><path d="M21 30 C 21 22 19 18 21 12" stroke="#43A047" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="21" cy="10" r="4" fill="#66BB6A"/></svg></div>
+      <h4>Säen — der 15-Minuten-Check</h4>
+      <p>Sie beantworten verständliche Fragen, das Cockpit filtert alle Pflichten auf Ihren Dienst. Sofort sichtbar: Ihre Ampel je Qualitätsbereich.</p>
+    </div>
+    <div class="stop">
+      <div class="ic"><svg width="42" height="42" viewBox="0 0 42 42"><path d="M21 38 C 21 26 19 20 21 8" stroke="#2E7D32" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M21 26 C 13 22 10 16 11 10 C 18 12 21 18 21 26Z" fill="#43A047"/><path d="M21 20 C 29 16 32 11 31 5 C 24 7 21 12 21 20Z" fill="#66BB6A"/></svg></div>
+      <h4>Wachsen — Lücken schließen</h4>
+      <p>Jede Lücke kommt mit Rechtsgrundlage, Frist und fertiger Vorlage. Dokument mit Ihrem Briefkopf in unter 5 Minuten — Mappe füllt sich automatisch.</p>
+    </div>
+    <div class="stop">
+      <div class="ic"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="14" r="9" fill="#1E8449"/><circle cx="21" cy="14" r="4" fill="#FFF6D6"/><path d="M21 38 C 21 30 21 26 21 22" stroke="#2E7D32" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+      <h4>Blühen — gelassen in die Prüfung</h4>
+      <p>Prüfungsmappe als ZIP, Countdown mit Tagesplan, Fristen-Wächter. Am Prüftag wissen Sie: alles grün — und belegbar.</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>

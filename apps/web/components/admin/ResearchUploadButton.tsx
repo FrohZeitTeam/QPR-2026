@@ -58,7 +58,7 @@ export function ResearchUploadButton({ questionId, onUploaded }: Props) {
       return;
     }
     if (f.size > MAX_BYTES) {
-      setError(`Datei zu gross — max. 50 MB (Ihre Datei: ${(f.size / 1024 / 1024).toFixed(1)} MB).`);
+      setError(`Datei zu groß — max. 50 MB (Ihre Datei: ${(f.size / 1024 / 1024).toFixed(1)} MB).`);
       setFile(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
       return;
@@ -68,7 +68,7 @@ export function ResearchUploadButton({ questionId, onUploaded }: Props) {
 
   async function handleUpload() {
     if (!file) {
-      setError("Bitte zuerst eine PDF/DOCX-Datei auswaehlen.");
+      setError("Bitte zuerst eine PDF/DOCX-Datei auswählen.");
       return;
     }
     setBusy(true);
@@ -112,9 +112,9 @@ export function ResearchUploadButton({ questionId, onUploaded }: Props) {
             "Nur echte PDF- oder DOCX-Dateien werden akzeptiert (Magic-Byte-Check).",
           );
         } else if (e.status === 413) {
-          setError(`Datei zu gross: ${e.detail}`);
+          setError(`Datei zu groß: ${e.detail}`);
         } else if (e.status === 403) {
-          setError("Sie haben keine Berechtigung fuer R&D-Uploads (nur Inhaber/QMB).");
+          setError("Sie haben keine Berechtigung für R&D-Uploads (nur Inhaber/QMB).");
         } else {
           setError(`Upload fehlgeschlagen (${e.status}): ${e.detail}`);
         }

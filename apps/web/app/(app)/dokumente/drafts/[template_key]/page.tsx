@@ -178,7 +178,7 @@ export default function DocumentDraftEditorPage() {
       case "saved":
         return "gespeichert";
       case "dirty":
-        return "ungespeicherte Aenderungen";
+        return "ungespeicherte Änderungen";
       case "error":
         return `fehler${saveError ? `: ${saveError}` : ""}`;
       default:
@@ -206,7 +206,7 @@ export default function DocumentDraftEditorPage() {
               href="/dokumente"
               className="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
             >
-              Zurueck zu Dokumente
+              Zurück zu Dokumente
             </Link>
           </div>
         </Alert>
@@ -262,8 +262,8 @@ export default function DocumentDraftEditorPage() {
           disabled={!draft.id}
           title={
             draft.id
-              ? "Versionsverlauf oeffnen"
-              : "Versionsverlauf erst nach erstem Speichern verfuegbar"
+              ? "Versionsverlauf öffnen"
+              : "Versionsverlauf erst nach erstem Speichern verfügbar"
           }
         >
           Versionsverlauf
@@ -284,9 +284,9 @@ export default function DocumentDraftEditorPage() {
             placeholder="Text eingeben — '/' für Variablen, [[slot:key]] für eigene Absätze"
           />
           <p className="mt-3 text-xs text-slate-500">
-            Tipp: <code>/</code> oeffnet den Variablen-Selector.
+            Tipp: <code>/</code> öffnet den Variablen-Selector.
             <code className="ml-2">[[slot:KEY]]</code> markiert einen
-            bearbeitbaren Slot — Klick im Markdown unten oeffnet den
+            bearbeitbaren Slot — Klick im Markdown unten öffnet den
             Slot-Sub-Editor.
           </p>
           {/* Quick-Open fuer Slot-Sub-Editor (Demo-UX bis Tiptap-Custom-Node
@@ -369,7 +369,7 @@ function SlotSlashHelper({
   return (
     <div className="mt-4 rounded-md border border-slate-200 bg-slate-50 p-3">
       <p className="mb-2 text-xs font-medium text-slate-600">
-        Eigene Absaetze im Text:
+        Eigene Absätze im Text:
       </p>
       <div className="flex flex-wrap gap-2">
         {slots.map((k) => (

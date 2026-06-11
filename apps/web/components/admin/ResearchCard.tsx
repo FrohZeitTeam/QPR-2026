@@ -259,9 +259,9 @@ export function ResearchCard({
             `Dateiformat nicht erlaubt: ${e.detail}. Nur echte PDF- oder DOCX-Dateien werden akzeptiert.`,
           );
         } else if (e.status === 413) {
-          setUploadError(`Datei zu gross: ${e.detail}`);
+          setUploadError(`Datei zu groß: ${e.detail}`);
         } else if (e.status === 403) {
-          setUploadError("Sie haben keine Berechtigung fuer R&D-Uploads (nur Inhaber/QMB).");
+          setUploadError("Sie haben keine Berechtigung für R&D-Uploads (nur Inhaber/QMB).");
         } else {
           setUploadError(`Upload fehlgeschlagen (${e.status}): ${e.detail}`);
         }
@@ -274,7 +274,7 @@ export function ResearchCard({
   }
 
   async function handleDeleteUpload(uploadId: number) {
-    if (!window.confirm("Diesen Upload wirklich loeschen?")) return;
+    if (!window.confirm("Diesen Upload wirklich löschen?")) return;
     try {
       await apiFetch<void>(
         `/api/admin/research/questions/${encodeURIComponent(item.id)}/uploads/${uploadId}`,
@@ -287,9 +287,9 @@ export function ResearchCard({
       );
     } catch (e) {
       if (e instanceof ApiRequestError) {
-        setError(`Loeschen fehlgeschlagen (${e.status}): ${e.detail}`);
+        setError(`Löschen fehlgeschlagen (${e.status}): ${e.detail}`);
       } else {
-        setError("Loeschen fehlgeschlagen — Netzwerkfehler.");
+        setError("Löschen fehlgeschlagen — Netzwerkfehler.");
       }
     }
   }
@@ -534,7 +534,7 @@ export function ResearchCard({
                                     onClick={() => handleDeleteUpload(up.id)}
                                     className="rounded-md border border-red-500 bg-white px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
                                   >
-                                    Loeschen
+                                    Löschen
                                   </button>
                                 )}
                               </div>

@@ -183,11 +183,11 @@ export function ItemRow({
                 springt in den Cockpit-Chat. */}
             <a
               href={`/cockpit/chat?prompt=${encodeURIComponent(
-                `Erklaer mir QB ${item.item_code}: ${item.text}`,
+                `Erklär mir QB ${item.item_code}: ${item.text}`,
               )}`}
               className="inline-flex items-center gap-1 rounded-md border border-petrol-200 bg-petrol-50 px-1.5 py-0.5 text-[10px] font-semibold text-petrol-700 hover:bg-petrol-100"
-              title={`KI-Erklaerung zu QB ${item.item_code} anfragen`}
-              aria-label={`KI-Erklaerung zu QB ${item.item_code} anfragen`}
+              title={`KI-Erklärung zu QB ${item.item_code} anfragen`}
+              aria-label={`KI-Erklärung zu QB ${item.item_code} anfragen`}
             >
               <svg
                 aria-hidden

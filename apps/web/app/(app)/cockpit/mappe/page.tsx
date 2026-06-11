@@ -240,6 +240,18 @@ export default function CockpitMappePage() {
                 <Spinner />
               </div>
             )}
+            {!loading && !pdfUrl && !error && (
+              <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-gray-500">
+                Vorschau konnte nicht angezeigt werden —{" "}
+                <button
+                  type="button"
+                  onClick={() => void loadPreview()}
+                  className="ml-1 font-semibold text-petrol-700 hover:underline"
+                >
+                  erneut versuchen
+                </button>
+              </div>
+            )}
             {pdfUrl && (
               <iframe
                 title="Prüfungsmappe — Vorschau"
@@ -247,6 +259,17 @@ export default function CockpitMappePage() {
                 className="h-full w-full"
               />
             )}
+          </div>
+          {/* Robuster Ausweg, falls das iframe (z. B. Browser-Policy) klemmt. */}
+          <div className="border-t border-gray-100 bg-white px-4 py-2 text-right">
+            <a
+              href={apiUrl(PREVIEW_PATH)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold text-petrol-700 hover:underline"
+            >
+              PDF in neuem Tab öffnen ↗
+            </a>
           </div>
         </div>
       </div>

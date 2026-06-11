@@ -66,9 +66,15 @@ export function AuthSplitLayout({
           className="qpr-sun-glow absolute right-16 top-[60px] z-[1] h-[84px] w-[84px] rounded-full"
           style={{ background: "radial-gradient(circle at 50% 50%,#FFF6D6 0%,#FFE08A 55%,#FCD34D 100%)" }}
         />
-        {/* Wolken */}
-        <div className="qpr-drift-1 absolute left-[-140px] top-[120px] z-[2] h-[34px] w-[120px] rounded-full bg-white/90" />
-        <div className="qpr-drift-2 absolute left-[-120px] top-[210px] z-[2] h-[26px] w-[90px] rounded-full bg-white/70" />
+        {/* Wolken — mit Puff-Kreisen statt nackter Kapseln (R16-Design) */}
+        <div className="qpr-drift-1 absolute left-[-140px] top-[120px] z-[2] h-[34px] w-[120px] rounded-full bg-white/90">
+          <span className="absolute -top-6 left-5 h-12 w-12 rounded-full bg-inherit" />
+          <span className="absolute -top-4 left-14 h-9 w-9 rounded-full bg-inherit" />
+        </div>
+        <div className="qpr-drift-2 absolute left-[-120px] top-[210px] z-[2] h-[26px] w-[90px] rounded-full bg-white/70">
+          <span className="absolute -top-4 left-4 h-9 w-9 rounded-full bg-inherit" />
+          <span className="absolute -top-3 left-11 h-7 w-7 rounded-full bg-inherit" />
+        </div>
 
         {/* Copy */}
         <div className="relative z-[6] max-w-[520px] px-14 pt-14">

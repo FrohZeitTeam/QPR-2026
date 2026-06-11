@@ -45,7 +45,7 @@ export function WeiterbildungsAlertsBanner() {
           {overdue > 0 && soon > 0 && <span> · </span>}
           {soon > 0 && (
             <span>
-              {soon} in den naechsten 30 Tagen faellig
+              {soon} in den nächsten 30 Tagen fällig
             </span>
           )}
         </div>
@@ -73,7 +73,7 @@ export function WeiterbildungsAlertsBanner() {
           href="/mitarbeiter"
           className="text-sm font-medium text-petrol-700 hover:underline"
         >
-          Mitarbeiter-Stammdaten oeffnen
+          Mitarbeiter-Stammdaten öffnen
         </Link>
       </div>
     </Alert>
