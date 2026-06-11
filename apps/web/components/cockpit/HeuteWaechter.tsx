@@ -55,7 +55,7 @@ export function HeuteWaechter() {
         <div>
           <p className="text-base font-semibold text-green-900">Heute ist alles grün</p>
           <p className="text-sm text-green-800/80">
-            Keine Fristen oder Maßnahmen offen — Ihr Dienst ist auf Kurs.
+            Keine Fristen, Maßnahmen oder Nachweis-Abläufe offen — Ihr Dienst ist auf Kurs.
           </p>
         </div>
       </div>
@@ -126,7 +126,45 @@ export function HeuteWaechter() {
             </ul>
           </div>
         )}
+
+        {(data.weiterbildungen?.length ?? 0) > 0 && (
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1.5">
+              Ablaufende Nachweise
+            </p>
+            <ul className="space-y-1.5">
+              {data.weiterbildungen.map((w) => {
+                const f = fristLabel(w.tage_bis);
+                return (
+                  <li key={`wb-${w.mitarbeiter_id}-${w.weiterbildungs_typ}`}>
+                    <Link
+                      href={`/mitarbeiter/${w.mitarbeiter_id}`}
+                      className="flex items-center justify-between gap-2 rounded-lg bg-white border border-gray-200 px-3 py-2 hover:border-petrol-400 transition-colors"
+                    >
+                      <span className="text-sm text-gray-800 truncate">
+                        {w.mitarbeiter_name}
+                        <span className="text-gray-400"> · {w.weiterbildungs_typ}</span>
+                      </span>
+                      <span className={`shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded ${TONE_PILL[f.tone]}`} title={`Gültig bis: ${fmtDate(w.gueltig_bis)}`}>
+                        {f.text}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </div>
+
+      {data.pruefung_in_tagen != null && (
+        <p className="mt-3 text-sm text-gray-700">
+          <Link href="/cockpit/pruefung" className="font-medium text-petrol-700 hover:underline">
+            MD-Prüfung in {data.pruefung_in_tagen}{" "}
+            {data.pruefung_in_tagen === 1 ? "Tag" : "Tagen"} →
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

@@ -20,7 +20,6 @@ import type {
 import { DigestSettings } from "@/components/DigestSettings";
 import { friendlyError } from "@/lib/errors";
 import { roleLabel } from "@/lib/qb-labels";
-import { TarifMatrix } from "@/components/ui/TarifMatrix";
 import { BillingSection } from "@/components/billing/BillingSection";
 import { EmailPrefsToggle } from "@/components/EmailPrefsToggle";
 import { LogoUpload } from "@/components/LogoUpload";
@@ -168,7 +167,7 @@ const PLACEHOLDER_TEXTS: Record<AgreementDocType, string> = {
   avv: `AUFTRAGSVERARBEITUNGS-VEREINBARUNG gemäß Art. 28 DSGVO
 
 1. Gegenstand und Dauer der Verarbeitung
-Der Auftraggeber (die Organisation) beauftragt den Auftragnehmer (QPR-2026 / Fröhlich Dienste) mit der Verarbeitung personenbezogener Daten im Rahmen der Qualitätsprüfungs-Vorbereitung für ambulante Pflege- und Betreuungsdienste (Pflegebedürftige in der eigenen Häuslichkeit).
+Der Auftraggeber (die Organisation) beauftragt den Auftragnehmer (QM-Cockpit / Fröhlich Dienste) mit der Verarbeitung personenbezogener Daten im Rahmen der Qualitätsprüfungs-Vorbereitung für ambulante Pflege- und Betreuungsdienste (Pflegebedürftige in der eigenen Häuslichkeit).
 
 2. Art und Zweck der Verarbeitung
 Verarbeitet werden Daten von Bewohnerinnen und Bewohnern sowie Mitarbeitenden der Einrichtung, soweit diese für die Vorbereitung auf Qualitätsprüfungen nach §§ 114 ff. SGB XI erforderlich sind.
@@ -186,10 +185,10 @@ Der Auftragnehmer darf Unterauftragnehmer nur nach vorheriger schriftlicher Gene
 Nach Abschluss der Auftragsverarbeitung löscht oder gibt der Auftragnehmer alle personenbezogenen Daten zurück, sofern keine gesetzliche Aufbewahrungspflicht entgegensteht.
 
 [Dieser Text ist ein Platzhalter. Die verbindliche Vereinbarung wird Ihnen vom Support bereitgestellt.]`,
-  agb: `ALLGEMEINE GESCHÄFTSBEDINGUNGEN – QPR-2026
+  agb: `ALLGEMEINE GESCHÄFTSBEDINGUNGEN – QM-Cockpit
 
 1. Geltungsbereich
-Diese AGB gelten für alle Leistungen der QPR-2026-Plattform (Fröhlich Dienste) gegenüber Organisationen im Pflegebereich.
+Diese AGB gelten für alle Leistungen der QM-Cockpit-Plattform (Fröhlich Dienste) gegenüber Organisationen im Pflegebereich.
 
 2. Leistungsumfang
 Die Plattform stellt digitale Werkzeuge zur Vorbereitung auf Qualitätsprüfungen nach SGB XI bereit.
@@ -204,7 +203,7 @@ Es gilt die gesonderte Datenschutzerklärung sowie ggf. die Auftragsverarbeitung
 Die Haftung ist auf Vorsatz und grobe Fahrlässigkeit beschränkt, soweit gesetzlich zulässig.
 
 [Dieser Text ist ein Platzhalter. Die verbindlichen AGB werden Ihnen vom Support bereitgestellt.]`,
-  datenschutz: `DATENSCHUTZERKLÄRUNG – QPR-2026
+  datenschutz: `DATENSCHUTZERKLÄRUNG – QM-Cockpit
 
 1. Verantwortlicher
 Verantwortlicher im Sinne der DSGVO ist die Fröhlich Dienste.
@@ -247,7 +246,7 @@ function AgreementModal({ agreement, onClose, onAccepted }: AgreementModalProps)
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `QPR-2026_${info.short}_v${agreement.current_version}.txt`;
+    a.download = `QM-Cockpit_${info.short}_v${agreement.current_version}.txt`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1787,14 +1786,6 @@ export default function KontoPage() {
           <DigestSettings isInhaberOrQmb={canManageMembers} />
         </Section>
       )}
-
-      {/* ── Tarif & Funktionen ── */}
-      {tab === "abo" && !loadingOrg && org && (
-        <Section title="Tarif & Funktionen">
-          <TarifMatrix org={org} />
-        </Section>
-      )}
-
 
       {/* ── Öffentliches Siegel-Verzeichnis (Issue #230) ── */}
       {tab === "siegel" && (

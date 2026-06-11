@@ -18,11 +18,11 @@ import { lockHint } from "@/lib/capabilities";
 const SUPPORT_EMAIL = "support@froehlichdienste.de";
 
 function mailtoHref(cap: Capability): string {
-  const subject = encodeURIComponent("Upgrade-Anfrage QPR-2026");
+  const subject = encodeURIComponent("Upgrade-Anfrage QM-Cockpit");
   const body = encodeURIComponent(
     `Hallo,\n\nwir möchten die Funktion „${cap}" nutzen (${lockHint(
       cap
-    )}) und unseren QPR-2026-Tarif upgraden.\n\nViele Grüße`
+    )}) und unseren QM-Cockpit-Tarif upgraden.\n\nViele Grüße`
   );
   return `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
 }
@@ -98,15 +98,25 @@ export function UpgradeHint({
             <p className="text-xs text-gray-500 mt-1">{description}</p>
           )}
           {showCta && (
-            <a
-              href={mailtoHref(cap)}
-              className="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 text-xs font-medium text-[#2E86C1] border border-[#2E86C1] rounded-md hover:bg-[#2E86C1] hover:text-white transition-colors"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-              </svg>
-              Upgrade anfragen
-            </a>
+            <div className="flex flex-wrap items-center gap-3 mt-3">
+              {/* Primär in den Self-Service-Checkout — mailto nur als Rückfrage-Weg
+                  (R15: mailto-CTA widersprach dem live geschalteten Stripe-Checkout). */}
+              <a
+                href="/konto?tab=abo"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#2E86C1] border border-[#2E86C1] rounded-md hover:bg-[#2E86C1] hover:text-white transition-colors"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                </svg>
+                Tarif ansehen
+              </a>
+              <a
+                href={mailtoHref(cap)}
+                className="text-xs text-gray-500 underline hover:text-gray-700"
+              >
+                oder Frage per E-Mail stellen
+              </a>
+            </div>
           )}
         </div>
       </div>

@@ -116,6 +116,40 @@ async function fetchWithRefresh(
 
 // ─── Internal helpers ─────────────────────────────────────────────────────────
 
+/** Deutsche Labels für Feldnamen in Validierungsfehlern. */
+const FIELD_LABELS: Record<string, string> = {
+  email: "E-Mail",
+  password: "Passwort",
+  first_name: "Vorname",
+  last_name: "Nachname",
+  org_name: "Name der Einrichtung",
+  ik_number: "IK-Nummer",
+  postal_code: "PLZ",
+  street: "Straße",
+  city: "Ort",
+  termin: "Termin",
+};
+
+/** Übersetzt die gängigen englischen Pydantic-Meldungen ins Deutsche. */
+function germanizeMsg(msg: string): string {
+  const m = msg.trim();
+  if (/^value is not a valid email address/i.test(m))
+    return "Bitte eine gültige E-Mail-Adresse eingeben.";
+  if (/^field required$/i.test(m)) return "Pflichtfeld.";
+  const minLen = m.match(/^string should have at least (\d+) characters?$/i);
+  if (minLen) return `Mindestens ${minLen[1]} Zeichen.`;
+  const maxLen = m.match(/^string should have at most (\d+) characters?$/i);
+  if (maxLen) return `Höchstens ${maxLen[1]} Zeichen.`;
+  if (/^input should be a valid date/i.test(m))
+    return "Bitte ein gültiges Datum eingeben.";
+  if (/^input should be a valid (integer|number)/i.test(m))
+    return "Bitte eine Zahl eingeben.";
+  // Eigene Validatoren werfen "Value error, <deutscher Text>" — Präfix kappen.
+  const valueError = m.match(/^value error,\s*(.+)$/i);
+  if (valueError) return valueError[1];
+  return m;
+}
+
 async function parseErrorDetail(res: Response): Promise<string> {
   try {
     const body = await res.json();
@@ -123,9 +157,13 @@ async function parseErrorDetail(res: Response): Promise<string> {
     if (Array.isArray(body?.detail)) {
       // FastAPI validation errors
       return body.detail
-        .map((e: { loc?: unknown[]; msg?: string }) =>
-          [e.loc?.slice(1).join("."), e.msg].filter(Boolean).join(": ")
-        )
+        .map((e: { loc?: unknown[]; msg?: string }) => {
+          const field = e.loc?.slice(1).join(".");
+          const label = field ? (FIELD_LABELS[field] ?? field) : undefined;
+          return [label, e.msg ? germanizeMsg(e.msg) : undefined]
+            .filter(Boolean)
+            .join(": ");
+        })
         .join("; ");
     }
     return JSON.stringify(body);

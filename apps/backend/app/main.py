@@ -118,8 +118,8 @@ if settings.sentry_dsn:
     sentry_sdk.set_tag("git_sha", os.environ.get("GIT_SHA", "unknown"))
 
 app = FastAPI(
-    title="QPR-2026 API",
-    description="QPR-Instrument für Pflegedienste — Backend",
+    title="QM-Cockpit API",
+    description="QM-Cockpit für Pflege- und Betreuungsdienste — Backend",
     version="0.1.0",
 )
 app.state.limiter = limiter

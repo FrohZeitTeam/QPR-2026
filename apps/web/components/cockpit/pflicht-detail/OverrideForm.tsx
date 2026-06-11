@@ -16,11 +16,15 @@
 
 import { useState, type FormEvent } from "react";
 import { Alert, Button, Select, Textarea } from "@/components/ui";
-import type { PflichtStatus } from "@/hooks/useAtlasPflichten";
+import {
+  toOverrideStatus,
+  type PflichtStatus,
+  type PflichtStatusRead,
+} from "@/hooks/useAtlasPflichten";
 import { STATUS_OPTIONS, statusLabel } from "../StatusBadge";
 
 interface OverrideFormProps {
-  currentStatus: PflichtStatus | null;
+  currentStatus: PflichtStatusRead | null;
   /** Email/Name des letzten Overriders — fuer den Hinweis rechts. */
   letzterOverrider?: string | null;
   letzterOverrideAm?: string | null;
@@ -50,8 +54,10 @@ export function OverrideForm({
   onSave,
   onReset,
 }: OverrideFormProps) {
+  // Dropdown kennt nur die 6 Override-Werte — gelesene Inferenz-Vorschläge
+  // werden auf ihre Familie gemappt (vermutlich-erforderlich → erforderlich).
   const [status, setStatus] = useState<PflichtStatus>(
-    currentStatus ?? "erforderlich",
+    toOverrideStatus(currentStatus),
   );
   const [grund, setGrund] = useState("");
   const [submitting, setSubmitting] = useState(false);

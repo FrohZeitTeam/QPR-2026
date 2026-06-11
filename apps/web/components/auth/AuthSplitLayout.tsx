@@ -22,7 +22,7 @@ function BrandTiles() {
         <span className="absolute bottom-[6px] right-[6px] h-3.5 w-3.5 rounded-[4px] bg-white/55" />
       </div>
       <b className="text-[1.15rem] font-bold tracking-tight text-white">
-        QPR<i className="not-italic text-[#FCD34D]">-2026</i>
+        QM<i className="not-italic text-[#FCD34D]">-Cockpit</i>
       </b>
     </div>
   );

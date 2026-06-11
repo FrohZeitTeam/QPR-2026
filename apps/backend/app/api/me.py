@@ -9,6 +9,7 @@ from app.core.auth import CurrentContext, get_current_context
 from app.core.rate_limit import limiter
 from app.core.security import hash_password, verify_password
 from app.db.session import get_db
+from app.models.audit_log import AuditLog
 from app.repositories import audit_repository
 from app.repositories.refresh_token_repository import revoke_all_refresh_sessions_for_user
 from app.schemas.user import UserResponse, UserUpdateMe
@@ -283,3 +284,149 @@ def update_tutorial_completion(
         use_case=user.tutorial_use_case,
         completed_at=user.tutorial_completed_at,
     )
+
+
+# ─── Aktivitäts-Feed (Dashboard) ──────────────────────────────────────────────
+#
+# Speist die „Aktivität"-Karte auf dem Lage-Dashboard aus dem echten Audit-Log
+# (R15: vorher zeigte das Frontend einen erfundenen „Beispiel-Stream").
+# Sicherheits-/System-Telemetrie bleibt draußen — der Feed zeigt Arbeit.
+
+_ACTIVITY_HIDDEN_PREFIXES: tuple[str, ...] = (
+    "user.login",
+    "user.logout",
+    "user.refresh_reuse_detected",
+    "user.password_change",
+    "research.",
+    "atlas.reife_override",
+    "backup_completed",
+    "digest.sent",
+)
+
+_ACTIVITY_LABELS: dict[str, str] = {
+    "document.generate": "Dokument erzeugt",
+    "document.upload": "Dokument hochgeladen",
+    "document.update": "Dokument aktualisiert",
+    "document.delete": "Dokument gelöscht",
+    "document.reminder_sent": "Dokument-Erinnerung versendet",
+    "delegation.create": "Delegation erstellt",
+    "delegation.confirm": "Delegation bestätigt",
+    "delegation.public_upload": "Nachweis über Upload-Link eingegangen",
+    "staff.create": "Mitarbeiter:in angelegt",
+    "staff.update": "Mitarbeiter:in aktualisiert",
+    "staff.delete": "Mitarbeiter:in entfernt",
+    "staff.certificate.create": "Schulungszertifikat erstellt",
+    "staff.bestellung.create": "Bestellungsurkunde erstellt",
+    "protokoll.team.create": "Teamsitzungs-Protokoll erstellt",
+    "protokoll.schulung.create": "Schulungsprotokoll erstellt",
+    "weiterbildung.create": "Weiterbildung dokumentiert",
+    "weiterbildung.update": "Weiterbildung aktualisiert",
+    "weiterbildung.delete": "Weiterbildung entfernt",
+    "weiterbildung.alert_sent": "Weiterbildungs-Erinnerung versendet",
+    "readiness.create": "Readiness-Check gestartet",
+    "readiness.answer": "Readiness-Antwort gespeichert",
+    "readiness.complete": "Readiness-Check abgeschlossen",
+    "readiness.rename": "Readiness-Check umbenannt",
+    "intake.response": "Bestandsaufnahme beantwortet",
+    "pruefung.termin.create": "Prüfungstermin gesetzt",
+    "pruefung.termin.update": "Prüfungstermin geändert",
+    "pruefung.termin.delete": "Prüfungstermin entfernt",
+    "mappe.snapshot_created": "Mappen-Snapshot erstellt",
+    "mappe.snapshot_deleted": "Mappen-Snapshot gelöscht",
+    "mappe.share_confirmed": "Mappen-Freigabe bestätigt",
+    "mappe.share_downloaded": "Prüfungsmappe heruntergeladen",
+    "mappe.share_revoked": "Mappen-Freigabe widerrufen",
+    "auto_pilot.run_now": "Auto-Pilot manuell gestartet",
+    "auto_pilot.job_aktiviert": "Auto-Pilot-Job aktiviert",
+    "auto_pilot.job_deaktiviert": "Auto-Pilot-Job deaktiviert",
+    "auto_pilot.dguv_aushaenge_run": "DGUV-Aushänge automatisch erzeugt",
+    "case.create": "Fall dokumentiert",
+    "event.create": "Ereignis erfasst",
+    "event.update": "Ereignis aktualisiert",
+    "event.status_change": "Ereignis-Status geändert",
+    "event_action.create": "Maßnahme zu Ereignis angelegt",
+    "event_action.update": "Maßnahme zu Ereignis aktualisiert",
+    "profil.update": "Profil aktualisiert",
+    "org.update": "Stammdaten aktualisiert",
+    "org.import_stammdaten": "Stammdaten importiert",
+    "org.agreement_accept": "Vereinbarung akzeptiert",
+    "org.branding.update": "Branding angepasst",
+    "org.branding.logo.upload": "Logo hochgeladen",
+    "org.branding.logo.delete": "Logo entfernt",
+    "org.logo.delete": "Logo entfernt",
+    "org.seal_optin": "Prüfsiegel aktiviert",
+    "org.data_export": "Datenexport erstellt",
+    "billing.plan_changed": "Tarif geändert",
+    "billing.subscription_cancelled": "Abo gekündigt",
+    "user.update_profile": "Benutzerprofil aktualisiert",
+    "user.onboarding_coach_dismiss": "Einführungs-Coach beendet",
+    "user.tutorial_complete": "Produkt-Tour abgeschlossen",
+    "user.tutorial_reset": "Produkt-Tour neu gestartet",
+    "doc.release_failed": "Dokument-Freigabe fehlgeschlagen",
+}
+
+# Best-effort-Detail aus payload_json — nur sprechende Felder, keine IDs.
+_ACTIVITY_DETAIL_KEYS: tuple[str, ...] = (
+    "titel", "title", "name", "label", "template", "doc_type", "typ",
+    "weiterbildungs_typ", "thema", "rolle", "termin", "file_name", "filename",
+)
+
+
+def _activity_label(action: str) -> str:
+    if action in _ACTIVITY_LABELS:
+        return _ACTIVITY_LABELS[action]
+    # Fallback für künftige Actions: "mappe.foo_bar" → "Mappe foo bar"
+    head, _, tail = action.partition(".")
+    tail = (tail or head).replace("_", " ").replace(".", " · ")
+    return f"{head.capitalize()} {tail}".strip()
+
+
+def _activity_detail(payload: dict | None) -> str | None:
+    if not isinstance(payload, dict):
+        return None
+    for key in _ACTIVITY_DETAIL_KEYS:
+        val = payload.get(key)
+        if isinstance(val, str) and val.strip():
+            return val.strip()[:120]
+    return None
+
+
+class ActivityItemRead(BaseModel):
+    id: int
+    action: str
+    label: str
+    detail: str | None = None
+    at: datetime
+
+
+@router.get("/activity", response_model=list[ActivityItemRead])
+def my_activity(
+    limit: int = 5,
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Letzte sichtbare Org-Aktivitäten aus dem Audit-Log (für das Dashboard)."""
+    limit = max(1, min(limit, 20))
+    rows = (
+        db.query(AuditLog)
+        .filter(AuditLog.org_id == ctx.org_id)
+        .order_by(AuditLog.created_at.desc(), AuditLog.id.desc())
+        .limit(60)
+        .all()
+    )
+    items: list[ActivityItemRead] = []
+    for r in rows:
+        if any(r.action.startswith(p) for p in _ACTIVITY_HIDDEN_PREFIXES):
+            continue
+        items.append(
+            ActivityItemRead(
+                id=r.id,
+                action=r.action,
+                label=_activity_label(r.action),
+                detail=_activity_detail(r.payload_json),
+                at=r.created_at,
+            )
+        )
+        if len(items) >= limit:
+            break
+    return items

@@ -237,6 +237,14 @@ jobs:
           # Skripte ausführbar machen (rsync setzt mode korrekt, aber sicherheitshalber)
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" "chmod +x $DEPLOY_DIR/infra/scripts/*.sh 2>/dev/null || true"
 
+      # Idempotentes Host-Setup (R15): nginx-App-Locations (/import, /static→backend, …),
+      # Auto-Pilot-Scheduler-Cron 07:30, SMTP_FROM_NAME-Rebrand. Ersetzt manuelles SSH —
+      # Details + Sicherungen (nginx -t-Gate, Config-Backup) in infra/scripts/host-setup.sh.
+      - name: Host-Setup (nginx-Locations, Scheduler-Cron, Env-Rebrand)
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$DEPLOY_USER@$DEPLOY_HOST" \
+            "bash $DEPLOY_DIR/infra/scripts/host-setup.sh"
+
       - name: Pre-Deploy — alten Stand als :previous taggen, pg_dump ziehen
         env:
           SHA: ${{ github.sha }}

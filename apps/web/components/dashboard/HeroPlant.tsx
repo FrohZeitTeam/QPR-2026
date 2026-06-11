@@ -15,11 +15,11 @@ interface Props {
 }
 
 function captionFor(pct: number, stage: number): string {
-  if (stage === 100) return `Bei ${pct}% — in voller Bluete`;
-  if (stage >= 75) return `Bei ${pct}% — fast in voller Bluete`;
-  if (stage >= 50) return `Bei ${pct}% — waechst kraeftig`;
+  if (stage === 100) return `Bei ${pct}% — in voller Blüte`;
+  if (stage >= 75) return `Bei ${pct}% — fast in voller Blüte`;
+  if (stage >= 50) return `Bei ${pct}% — wächst kräftig`;
   if (stage >= 25) return `Bei ${pct}% — erste Triebe`;
-  return `Bei ${pct}% — frisch gesaet`;
+  return `Bei ${pct}% — frisch gesät`;
 }
 
 export function HeroPlant({ pct, subtitle }: Props) {

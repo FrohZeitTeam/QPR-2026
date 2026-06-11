@@ -615,3 +615,48 @@ neue Use-Cases.
 - ✅ **Self-Serve-Upgrade-Mechanik + Webhook-Idempotenz** — `/api/billing/change-plan` via `Subscription.modify` ersetzt das Single-Abo direkt; `_claim_event` UNIQUE-Constraint + IntegrityError-Race-Schutz.
 - ✅ **/siegel-SEO-Hygiene** — canonical pro Filter, JSON-LD ItemList, GET-Form ohne JS, `robots: index`, UWG-konservatives Wording; CSV mit UTF-8-BOM für Excel-Umlaute.
 - ✅ **OnboardingCard mit drei klaren Wegen** + `data-coach`-Attribute statt CSS-Selektor-Bingo — refactoring-resistent.
+
+## Runde 15 — Re-Run nach U0–U2+Polish mit Inhaber-Fragenkatalog (5 Personas auf Prod, 2026-06-11)
+
+**Kontext:** Erste Runde NACH dem UI/UX-Umbau (gruppierte Sidebar, Lage-Dashboard, Prüfmodus v0, Rebrand QM-Cockpit). Harness neu: `tools/demo/shot.mjs` (API-Login + storageState → Playwright-Screenshots, VIEWPORT=390x844 für Mobile). NPS-Median 4 — Tiefpunkt seit R8, Ursache: Vertrauensbrüche, nicht Featuremangel.
+
+**Gleicher Tag gefixt (in R16 als Regression VERIFIZIEREN, nicht neu melden):**
+- ✅→R16 **Atlas-Crash frische Org** [×5] — FE kennt jetzt `vermutlich-erforderlich`/`anlassbezogen-spaeter` + neutraler Fallback für JEDEN unbekannten Status (`PflichtStatusRead`, StatusAmpel/StatusBadge); KPI-Kacheln+`?filter=` zählen über Status-Familien.
+- ✅→R16 **Mappe-Seite hartkodierte 87 %** — echte `GET /api/mappe/coverage` im Ring (0 % bei leerer Mappe ist jetzt die Wahrheit).
+- ✅→R16 **Onboarding-Sandwich** — Tutorial-Skip snoozt 7 Tage (localStorage je Org), Coach pausiert während Tutorial; Modal Sie-Form + QM-Cockpit.
+- ✅→R16 **Fake-Daten Dashboard** — `/api/me/activity` existiert jetzt (Audit-Log, deutsche Labels, Technik gefiltert), ActivityFeed ohne Mock-Fallback (ehrlicher Empty-State), AutoPilotStrip liest `/api/auto-pilot/jobs`, Mock-Benchmark ausgeblendet bis echte Aggregation (Nicht-bauen-Liste).
+- ✅→R16 **Mahn-System MAX(gueltig_bis)** — `weiterbildung_repository.list_due_latest()` (neuester Eintrag je MA+Typ) in Alerts/Lage/Auto-Pilot-Mail + Regressionstests; Auffrischung löscht Alarm.
+- ✅→R16 **Digest training_guard** — unioniert Staff-JSON + Tracker-Tabelle; gültiger Nachweis ⇒ nicht überfällig.
+- ✅→R16 **/laufend vs. Dashboard** — today_overview + HeuteWaechter um WB-Abläufe + Prüfungstermin erweitert; „alles grün" nur noch wenn wirklich alles grün.
+- ✅→R16 **Brand-Sweep** — QM-Cockpit durchgängig (Auth-Panel, Coach, PDF-Kopf/Fuß inkl. base.css, Mail-Betreffe+Absendername, mappe-share/upload-Seiten, Siegel-Embed, Konto-Platzhalter). „QPR-Richtlinie 2026" bleibt (amtlich), Stripe-Produktnamen bleiben (Live-Objekte).
+- ✅→R16 **Deutsche Validierungsfehler** — `parseErrorDetail` übersetzt Pydantic-Meldungen + Feldlabels global.
+- ✅→R16 **Kauf-Pfad-Widerspruch** — TarifMatrix (mailto, „Keine Zahlung im Tool") von /konto entfernt; UpgradeHint primär → `/konto?tab=abo`.
+- ✅→R16 **OG-Bild Siegel** — von `/api/og/seal/[code]` (ging an FastAPI → 404) auf Next-Konvention `/siegel/[code]/opengraph-image` umgezogen.
+- ✅→R16 **ASCII-Umlaute neue Widgets** — ERFÜLLT/Klärung/vollständig/gesät/DGUV-Aushänge etc. in HeroScore/HeroPlant/MappeTopBar/AutoPilotStrip.
+
+**Host-Schritte ausstehend (SSH war nicht erreichbar — VOR R16 erledigen):**
+- ⬜ nginx: `location /import` + `location /static/ → backend` einspielen (+ /cockpit,/admin,/mappe-share,/upload prüfen — Example aktualisiert in `infra/prod/nginx/qpr-app.conf.example`); bis dahin bleiben Sidebar „Bestand importieren"→Marketing-404 und Branding-Logo-404 LIVE.
+- ⬜ Crontab 07:30 `python -m app.services.auto_pilot.scheduler` (infra/prod/README.md).
+- ⬜ `.env.prod`: `SMTP_FROM_NAME=QM-Cockpit`.
+
+**Offen aus R15 (P1 — nächste Pakete, Tester dürfen schärfen):**
+- ⬜ **1b-Mappe strukturell unvollendbar** [Yıldız R15-4] — 1a-Slots (Pflegeanamnese, Sturz/Dekubitus-Assessments) bleiben Pflicht in 1b-Soll-Struktur, deren Generator-CTA in den eigenen 422-Block läuft. → kuratierte 1b-Slot-Liste (mappe_slots/doc_requirements-Review).
+- ⬜ **Mappen-Deckblatt-Renderkollisionen** [„[FEHLQB1", „Hygien0%(einrichtungsb", ×2] — ReportLab-Soll-Struktur-Zeilen: Spaltenbreiten/Truncation.
+- ⬜ **Trial-Gate inkonsistent** [×2] — Topbar „Voller Funktionsumfang aktiv" vs. Einzel-PDF-403 „Im Demo nur Online-Vorschau"; Snapshot-ZIP liefert dasselbe PDF. → eine Capability-Matrix als Quelle der Wahrheit.
+- ⬜ **Berater-Modell ohne UI/Governance + Multi-Pricing-Arbitrage** [Sommer R15-3] — `POST /api/org/berater` ohne UI/Revoke/Sichtbarkeit; „Multi 199 €" unerklärt → 8 Mandanten als „Standorte" = 199 € statt 640 €; keine „wer-zahlt-was"-Sicht. → Produktentscheidung vor Berater-Outreach (§ 8 Produktplan).
+- ⬜ **Zwei Logo-Systeme** [×2] — /cockpit/branding brandet nur UI-Vorschau; PDFs nutzen `org.logo_data_url` (versteckt unter /konto→Organisation). → Konsolidierung = #264.
+- ⬜ **Mobile-Pass neue Widgets** [Brenner R15-5] — „Ansehen→" überlappt Titel, Ein-Wort-Spalten, Button auf Text (390px).
+- ⬜ **Stripe-Merchant heißt „SSR Medizintechnik UG"** [×2] — Stripe-Dashboard-Einstellung (kein Code); zusätzlich `customer_email` vorbefüllen, Trial-Resttage im Checkout erklären.
+- ⬜ **QB2-Antworten trotz `stark`-Signalen „6× entfällt" im Report** [Yıldız R15-4] — Readiness-Mapping prüfen.
+- ⬜ **ASA-Pflicht „heute fällig" trotz `profil_unvollstaendig`** [Yıldız R15-4] — Kalender soll bei Profil-Lücke nicht terminieren (K3-Geist).
+- ⬜ **Intake-Fragenkatalog mit ue/ae/oe** [Yıldız R15-4] — Katalog-Daten-Sweep (nicht UI).
+- ⬜ **34 Pflicht-Titel in Pflege- statt Betreuungssprache (1b)** [Yıldız R15-4] — Atlas-Redaktion in qm-research.
+- ⬜ **Maßnahmenplan-PDF nicht abgabefertig** [Sommer R15-3] — UTC-Zeit, snake_case-Slugs, kein Verantwortlich/Frist → gehört zu K1.
+- ⬜ **Voice-Memo-Kachel ohne erkennbare Funktion** [Lang R15-2] — entweder Flow sichtbar machen oder Kachel raus.
+
+**Altbefunde in R15 als BEHOBEN verifiziert (aus Offen-Listen streichen):**
+- ✅ Stammdaten-Loop (Wizard-Schritt 0 → IK/Adresse auf PDF-Kopf + Deckblatt) [war ×6+×12]
+- ✅ 1b-Deckblatt §36/§§114 ff. statt §71 [war ×5]; QB-Labels 1b durchgängig; 1a-Template-422-Sperre
+- ✅ Report-Seite 1 gefüllt; Ampel-Erklärung; Assessment-Titel
+- ✅ MD-Versand Two-Step (Confirm-Token + Revoke) — R13-P0 adressiert
+- ✅ Coach-Dismiss serverseitig persistent; Skip-Link; Mobile-Topbar aufgeräumt

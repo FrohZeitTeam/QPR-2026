@@ -516,3 +516,40 @@ def test_cert_endpoint_blockt_extern_themen(client, onboarded_org):
         })
         assert resp.status_code == 422, f"{theme}: {resp.text}"
         assert "extern" in resp.json()["detail"].lower()
+
+
+def test_alerts_nur_neuester_eintrag_pro_typ(client, onboarded_org):
+    """R15-2: dokumentierte Auffrischung löscht die Mahnung — der abgelaufene
+    Alt-Eintrag ist Historie und darf nicht weiter alarmieren."""
+    sid = _create_staff(client)
+    today = date.today()
+
+    # Alt-Nachweis: abgelaufen vor 27 Tagen
+    client.post("/api/weiterbildungen", json={
+        "mitarbeiter_id": sid,
+        "weiterbildungs_typ": "hygiene",
+        "absolviert_am": (today - timedelta(days=392)).isoformat(),
+        "gueltig_bis": (today - timedelta(days=27)).isoformat(),
+    })
+    alerts = client.get("/api/weiterbildungen/alerts").json()
+    assert len(alerts) == 1
+
+    # Auffrischung dokumentiert: gültig bis +364 Tage → Alarm verschwindet.
+    client.post("/api/weiterbildungen", json={
+        "mitarbeiter_id": sid,
+        "weiterbildungs_typ": "hygiene",
+        "absolviert_am": (today - timedelta(days=1)).isoformat(),
+        "gueltig_bis": (today + timedelta(days=364)).isoformat(),
+    })
+    alerts = client.get("/api/weiterbildungen/alerts").json()
+    assert alerts == []
+
+    # Anderer Typ bleibt unabhängig mahn-fähig.
+    client.post("/api/weiterbildungen", json={
+        "mitarbeiter_id": sid,
+        "weiterbildungs_typ": "datenschutz",
+        "absolviert_am": (today - timedelta(days=380)).isoformat(),
+        "gueltig_bis": (today - timedelta(days=2)).isoformat(),
+    })
+    alerts = client.get("/api/weiterbildungen/alerts").json()
+    assert [a["weiterbildungs_typ"] for a in alerts] == ["datenschutz"]

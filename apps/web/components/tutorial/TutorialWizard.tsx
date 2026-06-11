@@ -30,12 +30,34 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, getActiveOrgId } from "@/lib/api";
 import { TUTORIAL_FLOWS, type UseCase } from "@/lib/tutorial-flows";
 import { SpotlightTour } from "./SpotlightTour";
 import { UseCaseSelector } from "./UseCaseSelector";
 
 type Phase = "hidden" | "selector" | "tour" | "done";
+
+// „Später erinnern" snoozed das Modal 7 Tage — persistiert pro Org, damit es
+// nicht bei jedem Seitenwechsel/Reload erneut aufpoppt (R15 ×3 gemeldet).
+const SNOOZE_DAYS = 7;
+
+function snoozeKey(): string {
+  return `tutorial_snooze_until_${getActiveOrgId() ?? "global"}`;
+}
+
+function isSnoozed(): boolean {
+  if (typeof window === "undefined") return false;
+  const raw = window.localStorage.getItem(snoozeKey());
+  if (!raw) return false;
+  const until = Number(raw);
+  return Number.isFinite(until) && Date.now() < until;
+}
+
+function writeSnooze(): void {
+  if (typeof window === "undefined") return;
+  const until = Date.now() + SNOOZE_DAYS * 24 * 60 * 60 * 1000;
+  window.localStorage.setItem(snoozeKey(), String(until));
+}
 
 interface TutorialContextValue {
   /** Manuell oeffnen (z.B. via Topbar-Button "Tour wiederholen"). */
@@ -70,6 +92,9 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
   useEffect(() => {
     let cancelled = false;
     if (manualTrigger) return;
+    // „Später erinnern" respektieren — innerhalb der Snooze-Frist gar nicht
+    // erst den Status laden/anzeigen.
+    if (isSnoozed()) return;
     apiFetch<TutorialCompletionResponse>("/api/me/tutorial-completion")
       .then((res) => {
         if (cancelled) return;
@@ -108,6 +133,7 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
   }, []);
 
   const handleSkip = useCallback(() => {
+    writeSnooze();
     setPhase("hidden");
   }, []);
 

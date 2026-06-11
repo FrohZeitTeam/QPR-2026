@@ -28,8 +28,23 @@ class CockpitActionItem(BaseModel):
     kind: Literal["ueberfaellig", "faellig"]
 
 
+class CockpitWeiterbildungItem(BaseModel):
+    mitarbeiter_id: int
+    mitarbeiter_name: str
+    weiterbildungs_typ: str
+    gueltig_bis: date
+    tage_bis: int  # negativ = abgelaufen
+    kind: Literal["abgelaufen", "faellig"]
+
+
 class CockpitTodayResponse(BaseModel):
     alles_gruen: bool
     total: int
     dokumente: list[CockpitDocItem]
     massnahmen: list[CockpitActionItem]
+    # Ablaufende/abgelaufene Pflicht-Weiterbildungen (neuester Eintrag je
+    # MA+Typ) — R15-2: /laufend meldete „alles grün", während Dashboard und
+    # Prüfmodus rote Nachweis-Abläufe zeigten.
+    weiterbildungen: list[CockpitWeiterbildungItem] = []
+    # Anstehender Prüfungstermin im 30-Tage-Fenster (None = keiner gesetzt).
+    pruefung_in_tagen: int | None = None

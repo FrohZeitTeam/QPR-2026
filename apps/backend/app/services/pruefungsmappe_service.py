@@ -283,7 +283,7 @@ def _build_cover_pdf(
     # ── Titelbereich ────────────────────────────────────────────────────
     c.setFont("Helvetica-Bold", 20)
     c.setFillColor(design.PRIMARY)
-    c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "QPR-2026")
+    c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "QM-Cockpit")
 
     c.setFont("Helvetica-Bold", 14)
     c.setFillColor(colors.black)
@@ -332,7 +332,7 @@ def _build_cover_pdf(
     c.drawString(MARGIN_LEFT + 0.3 * cm, yy + 0.1 * cm, "⚠  Hinweis zu generierten Dokumenten")
     c.setFont("Helvetica", 8)
     for i, line in enumerate(_word_wrap(
-        "Mit QPR-2026 erzeugte Dokumente sind ENTWÜRFE. Vor Einreichung beim "
+        "Mit dem QM-Cockpit erzeugte Dokumente sind ENTWÜRFE. Vor Einreichung beim "
         "Medizinischen Dienst sind sie fachlich und rechtlich zu prüfen, zu "
         "ergänzen und durch die Leitung freizugeben.", max_chars=95)):
         c.drawString(MARGIN_LEFT + 0.3 * cm, yy - 0.35 * cm - i * 0.32 * cm, line)
@@ -870,7 +870,7 @@ def _build_checklist_pdf(pruefteil: str, docs: list[Document]) -> bytes:
 def _draw_footer(c: canvas.Canvas) -> None:
     c.setFont("Helvetica", 7)
     c.setFillColor(colors.grey)
-    c.drawString(MARGIN_LEFT, 1.5 * cm, "Generiert von QPR-2026 — vertraulich")
+    c.drawString(MARGIN_LEFT, 1.5 * cm, "Generiert vom QM-Cockpit — vertraulich")
     c.drawRightString(
         PAGE_W - MARGIN_RIGHT,
         1.5 * cm,

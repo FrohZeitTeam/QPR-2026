@@ -20,11 +20,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Alert, Spinner } from "@/components/ui";
-import type {
-  PflichtDetail as PflichtDetailType,
-  PflichtMitStatus,
-  PflichtStatus,
-  StatusHistoryEntry,
+import {
+  toOverrideStatus,
+  type PflichtDetail as PflichtDetailType,
+  type PflichtMitStatus,
+  type PflichtStatus,
+  type StatusHistoryEntry,
 } from "@/hooks/useAtlasPflichten";
 import { DelegationButton } from "./DelegationButton";
 import { VoiceRecorder } from "./VoiceRecorder";
@@ -252,7 +253,9 @@ export function PflichtDetail({
   // Wert UND markieren das ueber den Begruendungs-Trail. Sobald ein
   // dedizierter Reset-Endpoint exposed wird, hier umstellen.
   const handleReset = useCallback(async () => {
-    const fallback = pflicht.status ?? "erforderlich";
+    // POST /status akzeptiert nur die 6 Override-Werte — gelesene
+    // Inferenz-Vorschläge auf ihre Familie mappen.
+    const fallback = toOverrideStatus(pflicht.status);
     await onOverride(
       pflicht.id,
       fallback,

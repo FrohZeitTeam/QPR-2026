@@ -1,19 +1,25 @@
 /**
- * Dynamische OG-Bild-Route für /siegel/<code> (#226).
+ * Dynamisches OG-Bild für /siegel/<code> (#226).
  *
- * Liefert ein 1200×630-Banner (PNG via next/og ImageResponse), das in Social-
- * Embeds (Facebook/X/LinkedIn/WhatsApp) angezeigt wird. Hauptaussage:
- * "QM-Prüfsiegel — <OrgName>", plus Stand und Hinweis auf Selbst-Vorbereitung.
+ * Als Next-Konvention `opengraph-image.tsx` direkt unter der Siegel-Route —
+ * damit läuft es unter dem bereits ge-proxiedem /siegel-Pfad. Die frühere
+ * Variante unter /api/og/seal/[code] war auf Prod unerreichbar, weil nginx
+ * /api/* ans FastAPI-Backend routet (R15-Befund).
  *
- * Bewusst ohne externe Schriften/Assets, damit die Route in der Edge-Runtime
- * ohne zusätzliche Roundtrips antwortet. Backend-Fetch nutzt das öffentliche
- * /api/seal/verify/<code>-Endpoint (kein Login).
+ * Liefert ein 1200×630-Banner (PNG via next/og ImageResponse) für Social-
+ * Embeds (Facebook/X/LinkedIn/WhatsApp). Bewusst ohne externe Schriften/
+ * Assets, damit die Edge-Runtime ohne zusätzliche Roundtrips antwortet.
+ * Backend-Fetch nutzt das öffentliche /api/seal/verify/<code> (kein Login).
  */
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 // Antworten ändern sich praktisch nie auf einem Code → leicht cachebar.
 export const revalidate = 3600;
+
+export const alt = "QM-Prüfsiegel — Verifikation";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -50,10 +56,11 @@ async function loadVerify(code: string): Promise<VerifyPayload> {
   }
 }
 
-export async function GET(
-  _req: Request,
-  { params }: { params: Promise<{ code: string }> }
-) {
+export default async function Image({
+  params,
+}: {
+  params: Promise<{ code: string }>;
+}) {
   const { code } = await params;
   const data = await loadVerify(code);
 
@@ -92,7 +99,7 @@ export async function GET(
               <rect x="22" y="22" width="11" height="11" rx="3" fill={red} />
             </svg>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: 24, fontWeight: 600, opacity: 0.85 }}>QPR-2026</span>
+              <span style={{ fontSize: 24, fontWeight: 600, opacity: 0.85 }}>QM-Cockpit</span>
               <span style={{ fontSize: 18, opacity: 0.7 }}>Fröhlich Dienste</span>
             </div>
           </div>
@@ -128,7 +135,7 @@ export async function GET(
           </span>
           {data.valid ? (
             <span style={{ fontSize: 30, opacity: 0.9, marginTop: 12 }}>
-              vorbereitet nach QPR-2026
+              vorbereitet nach QPR-Richtlinie 2026
               {data.pruefteil ? ` (Teil ${data.pruefteil})` : ""} · Stand {fmt(data.stand)}
             </span>
           ) : (
@@ -153,9 +160,6 @@ export async function GET(
         </div>
       </div>
     ),
-    {
-      width: 1200,
-      height: 630,
-    }
+    size
   );
 }

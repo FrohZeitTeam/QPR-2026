@@ -33,6 +33,7 @@ from app.models.mitarbeiter_weiterbildung import (
     WEITERBILDUNGS_TYPEN,
 )
 from app.models.staff_member import StaffMember
+from app.repositories import weiterbildung_repository
 from app.schemas.mitarbeiter_weiterbildung import (
     WeiterbildungAlert,
     WeiterbildungCreateRequest,
@@ -127,19 +128,9 @@ def list_alerts(
     today = date.today()
     horizon = today + timedelta(days=days)
 
-    rows = (
-        db.query(MitarbeiterWeiterbildung, StaffMember)
-        .join(StaffMember, StaffMember.id == MitarbeiterWeiterbildung.mitarbeiter_id)
-        .filter(
-            MitarbeiterWeiterbildung.org_id == ctx.org_id,
-            MitarbeiterWeiterbildung.gueltig_bis <= horizon,
-            # Soft-deleted MA filtern: sonst tauchen Geister-Alerts auf, deren
-            # Person bereits aus dem Stamm entfernt wurde.
-            StaffMember.deleted_at.is_(None),
-        )
-        .order_by(MitarbeiterWeiterbildung.gueltig_bis.asc())
-        .all()
-    )
+    # Nur der NEUESTE Eintrag je (MA, Typ) ist mahn-relevant — dokumentierte
+    # Auffrischungen löschen den Alarm, Alt-Einträge sind Historie (R15-2).
+    rows = weiterbildung_repository.list_due_latest(db, ctx.org_id, horizon)
 
     result: list[WeiterbildungAlert] = []
     for wb, sm in rows:

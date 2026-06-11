@@ -26,12 +26,47 @@ export type PflichtStatus =
   | "klaerung-noetig"
   | "in-arbeit";
 
+/**
+ * Was die API als Status LIEFERN kann: zusätzlich zu den 6 Override-Werten
+ * schreibt die Inferenz Vorschlags-Werte (StatusVorschlag im Backend).
+ * `(string & {})` hält den Type offen für künftige Backend-Werte — die UI
+ * rendert Unbekanntes neutral statt zu crashen (R15-2 P0).
+ */
+export type PflichtStatusRead =
+  | PflichtStatus
+  | "vermutlich-erforderlich"
+  | "anlassbezogen-spaeter"
+  | (string & {});
+
+const OVERRIDE_STATUS_VALUES: readonly PflichtStatus[] = [
+  "erforderlich",
+  "erfuellt",
+  "nicht-erforderlich",
+  "anlassbezogen",
+  "klaerung-noetig",
+  "in-arbeit",
+];
+
+/**
+ * Mappt einen gelesenen Status auf den nächstliegenden Override-Wert
+ * (Inferenz-Vorschläge → ihre Familie; Unbekanntes → "erforderlich").
+ * Nötig, weil POST /status nur die 6 Override-Werte akzeptiert.
+ */
+export function toOverrideStatus(status: PflichtStatusRead | null): PflichtStatus {
+  if (status === "vermutlich-erforderlich") return "erforderlich";
+  if (status === "anlassbezogen-spaeter") return "anlassbezogen";
+  if (status && (OVERRIDE_STATUS_VALUES as readonly string[]).includes(status)) {
+    return status as PflichtStatus;
+  }
+  return "erforderlich";
+}
+
 /** Spiegelt PflichtMitStatus aus apps/backend/app/schemas/cockpit_atlas.py. */
 export interface PflichtMitStatus {
   id: string;
   titel: string;
   kategorie: string;
-  status: PflichtStatus | null;
+  status: PflichtStatusRead | null;
   status_quelle:
     | "inferenz"
     | "manuell"

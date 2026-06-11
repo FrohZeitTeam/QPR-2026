@@ -60,7 +60,7 @@ export function LogoUpload({ hasLogo, disabled }: { hasLogo: boolean; disabled?:
     <div className="space-y-3">
       <p className="text-sm text-gray-500">
         Ihr Logo erscheint im Kopf aller generierten Dokumente. Ohne Logo wird die
-        QPR-2026-Wortmarke verwendet. PNG, JPEG oder SVG, max. 1,5 MB.
+        QM-Cockpit-Wortmarke verwendet. PNG, JPEG oder SVG, max. 1,5 MB.
       </p>
 
       <div className="flex items-center gap-4">

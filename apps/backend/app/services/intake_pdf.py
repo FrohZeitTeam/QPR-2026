@@ -61,7 +61,7 @@ DISCLAIMER = (
 def _footer(c: canvas.Canvas, page_num: int) -> None:
     c.setFont("Helvetica", 7)
     c.setFillColor(colors.grey)
-    c.drawString(MARGIN_LEFT, 1.5 * cm, "QPR-2026 Maßnahmenplan — vertraulich")
+    c.drawString(MARGIN_LEFT, 1.5 * cm, "QM-Cockpit Maßnahmenplan — vertraulich")
     c.drawRightString(
         PAGE_W - MARGIN_RIGHT, 1.5 * cm,
         f"Seite {page_num} | {date.today().strftime('%d.%m.%Y')}",
@@ -101,7 +101,7 @@ def build_plan_pdf(db: Session, org_id: int, assessment_id: int) -> bytes:
     # ── Kopf ───────────────────────────────────────────────────────────────────
     c.setFont("Helvetica-Bold", 20)
     c.setFillColor(design.PRIMARY)
-    c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "QPR-2026")
+    c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "QM-Cockpit")
     c.setFont("Helvetica-Bold", 14)
     c.setFillColor(colors.black)
     c.drawString(MARGIN_LEFT, PAGE_H - 3.4 * cm, "Maßnahmenplan")

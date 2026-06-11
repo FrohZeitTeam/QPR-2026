@@ -22,7 +22,7 @@ const BACKEND_URL =
   "http://localhost:8000";
 
 export const metadata: Metadata = {
-  title: "QPR-2026 — Prüfungsmappe",
+  title: "QM-Cockpit — Prüfungsmappe",
   description: "Signierter Download-Link zur Prüfungsmappe.",
   robots: { index: false, follow: false },
 };
@@ -82,7 +82,7 @@ export default async function MappeSharePage({
 
         <div className="border-t border-gray-100 pt-4 text-center">
           <p className="text-xs text-gray-400">
-            Bereitgestellt durch QPR-2026 · qpr.froehlichdienste.de
+            Bereitgestellt durch QM-Cockpit · qpr.froehlichdienste.de
           </p>
         </div>
       </div>

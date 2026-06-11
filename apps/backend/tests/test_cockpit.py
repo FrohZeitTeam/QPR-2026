@@ -70,3 +70,36 @@ def test_done_action_not_listed(client, onboarded_org):
     )
     body = client.get("/api/cockpit/today").json()
     assert all(x["id"] != action_id for x in body["massnahmen"])
+
+
+def test_today_zeigt_wb_ablauf_und_pruefungstermin(client, onboarded_org):
+    """R15-2: /laufend meldete „alles grün", während Nachweis-Abläufe und
+    Prüfungstermin anstanden — today_overview muss beide Quellen kennen."""
+    from datetime import date, timedelta
+
+    sid = client.post("/api/staff", json={"first_name": "Heute", "last_name": "Test"}).json()["id"]
+    today = date.today()
+    client.post("/api/weiterbildungen", json={
+        "mitarbeiter_id": sid,
+        "weiterbildungs_typ": "hygiene",
+        "absolviert_am": (today - timedelta(days=370)).isoformat(),
+        "gueltig_bis": (today - timedelta(days=5)).isoformat(),
+    })
+    client.put("/api/pruefung/termin", json={"termin": (today + timedelta(days=12)).isoformat()})
+
+    body = client.get("/api/cockpit/today").json()
+    assert body["alles_gruen"] is False
+    assert body["total"] >= 1
+    wb = body["weiterbildungen"]
+    assert len(wb) == 1 and wb[0]["kind"] == "abgelaufen"
+    assert body["pruefung_in_tagen"] == 12
+
+    # Auffrischung dokumentiert → WB-Block leer (neuester Eintrag zählt).
+    client.post("/api/weiterbildungen", json={
+        "mitarbeiter_id": sid,
+        "weiterbildungs_typ": "hygiene",
+        "absolviert_am": today.isoformat(),
+        "gueltig_bis": (today + timedelta(days=365)).isoformat(),
+    })
+    body = client.get("/api/cockpit/today").json()
+    assert body["weiterbildungen"] == []

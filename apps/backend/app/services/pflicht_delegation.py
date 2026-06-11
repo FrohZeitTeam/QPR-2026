@@ -286,10 +286,10 @@ def send_invite_email(
         f"<span style='word-break:break-all'>{safe_link}</span></p>"
         f"<p style='font-size:12px;color:#666'>Bei Fragen wenden Sie sich "
         f"bitte direkt an die Einrichtung. Diese Nachricht wurde "
-        f"automatisch durch QPR-2026 versendet.</p>"
+        f"automatisch durch das QM-Cockpit versendet.</p>"
     )
     return send_email(
         to=to,
-        subject=f"QPR-2026 — Nachweis-Anfrage von {org_name}",
+        subject=f"QM-Cockpit — Nachweis-Anfrage von {org_name}",
         html=_WRAP.format(body=body),
     )

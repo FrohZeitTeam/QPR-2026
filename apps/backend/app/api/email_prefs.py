@@ -30,9 +30,9 @@ def _page(msg: str) -> HTMLResponse:
     html = (
         "<!doctype html><html lang='de'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
-        "<title>QPR-2026</title></head>"
+        "<title>QM-Cockpit</title></head>"
         "<body style='font-family:Arial,sans-serif;max-width:480px;margin:60px auto;text-align:center;color:#111'>"
-        "<h2 style='color:#1a5276'>QPR-2026</h2>"
+        "<h2 style='color:#1a5276'>QM-Cockpit</h2>"
         f"<p>{msg}</p></body></html>"
     )
     return HTMLResponse(content=html)

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   QPR-2026 — Basis-Dokument Stylesheet
+   QM-Cockpit — Basis-Dokument Stylesheet
    A4-optimiert für WeasyPrint + Print-CSS
    Version: 1.0 | 2026-05-22
    ========================================================================== */
@@ -42,7 +42,7 @@
   /* Fußzeile via @page margin-box — drei ausgewogene Drittel (kein width:100%,
      sonst werden Mitte/Rechts auf 0 gequetscht und „Seite X von Y" bricht um). */
   @bottom-left {
-    content: "QPR-2026";
+    content: "QM-Cockpit";
     font-family: var(--font-stack);
     font-size: var(--font-size-small);
     color: var(--qpr-neutral-600);

@@ -28,6 +28,7 @@ import { MappenEditor } from "@/components/documents/MappenEditor";
 import { MappenSnapshotsPanel } from "@/components/cockpit/MappenSnapshotsPanel";
 import { MappeTopBar } from "@/components/cockpit/MappeTopBar";
 import { MappeTabBar, type MappeTab } from "@/components/cockpit/MappeTabBar";
+import type { MappeCoverage } from "@/lib/types";
 
 const PREVIEW_PATH = "/api/mappe/preview-pdf";
 
@@ -46,6 +47,7 @@ export default function CockpitMappePage() {
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<MappeTab>("editor");
   const [snapshotCount, setSnapshotCount] = useState<number>(0);
+  const [coverage, setCoverage] = useState<MappeCoverage | null>(null);
   const [topBarBusy, setTopBarBusy] = useState(false);
   const [topBarError, setTopBarError] = useState<string | null>(null);
   // Object-URLs muessen wir nach dem Wechsel explizit freigeben, sonst leakt
@@ -89,29 +91,40 @@ export default function CockpitMappePage() {
     }
   }, []);
 
+  // Echte Slot-Coverage fuer den Fortschrittsring (war hartkodiert, R15-4 P0).
+  const loadCoverage = useCallback(async () => {
+    try {
+      setCoverage(await apiFetch<MappeCoverage>("/api/mappe/coverage"));
+    } catch {
+      // Stiller Fehler — Ring zeigt dann 0 statt Fantasiewert.
+    }
+  }, []);
+
   // Erstaufruf
   useEffect(() => {
     void loadPreview();
     void loadSnapshotCount();
+    void loadCoverage();
     return () => {
       if (lastUrlRef.current) {
         URL.revokeObjectURL(lastUrlRef.current);
         lastUrlRef.current = null;
       }
     };
-  }, [loadPreview, loadSnapshotCount]);
+  }, [loadPreview, loadSnapshotCount, loadCoverage]);
 
-  // Auto-Refresh nach MappenEditor-Aenderung — PDF und Snapshot-Count.
+  // Auto-Refresh nach MappenEditor-Aenderung — PDF, Snapshot-Count, Coverage.
   useEffect(() => {
     const handler = () => {
       void loadPreview();
       void loadSnapshotCount();
+      void loadCoverage();
     };
     window.addEventListener("mappe:reorder", handler);
     return () => {
       window.removeEventListener("mappe:reorder", handler);
     };
-  }, [loadPreview, loadSnapshotCount]);
+  }, [loadPreview, loadSnapshotCount, loadCoverage]);
 
   // Snapshot direkt via API anlegen — danach in Tab "snapshots" springen.
   const onSnapshotClick = useCallback(async () => {
@@ -135,14 +148,14 @@ export default function CockpitMappePage() {
 
   // Freeze = Snapshot mit Label, dann zur Snapshot-Liste.
   const onFreezeClick = useCallback(async () => {
-    if (!window.confirm("Aktuellen Stand vor MD-Pruefung einfrieren?")) return;
+    if (!window.confirm("Aktuellen Stand vor MD-Prüfung einfrieren?")) return;
     setTopBarBusy(true);
     setTopBarError(null);
     try {
       const today = new Date().toLocaleDateString("de-DE");
       await apiFetch("/api/mappe/snapshot", {
         method: "POST",
-        body: JSON.stringify({ label: `Stand ${today} vor MD-Pruefung` }),
+        body: JSON.stringify({ label: `Stand ${today} vor MD-Prüfung` }),
       });
       await loadSnapshotCount();
       setActiveTab("snapshots");
@@ -166,9 +179,9 @@ export default function CockpitMappePage() {
       <MappeTopBar
         title="Prüfungsmappe"
         subtitle="Reihenfolge per Drag&Drop ändern · Live-PDF aktualisiert sich automatisch"
-        progress={0.87}
-        itemsTotal={6}
-        itemsDone={5}
+        progress={(coverage?.overall.coverage_percent ?? 0) / 100}
+        itemsTotal={coverage?.overall.slots_required ?? 0}
+        itemsDone={coverage?.overall.slots_fulfilled ?? 0}
         onSnapshot={() => void onSnapshotClick()}
         onFreeze={() => void onFreezeClick()}
         onExport={onExportClick}

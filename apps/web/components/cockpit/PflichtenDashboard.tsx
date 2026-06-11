@@ -63,6 +63,17 @@ function orgKey(suffix: string): string {
   return `atlas_${suffix}_${id}`;
 }
 
+/**
+ * Inferenz-Vorschläge zählen zu ihrer fachlichen Status-Familie
+ * (vermutlich-erforderlich → erforderlich, anlassbezogen-später →
+ * anlassbezogen), damit KPI-Kacheln und Filter dieselbe Welt zeigen.
+ */
+function statusFamilie(status: string | null): string | null {
+  if (status === "vermutlich-erforderlich") return "erforderlich";
+  if (status === "anlassbezogen-spaeter") return "anlassbezogen";
+  return status;
+}
+
 function readBool(key: string, fallback: boolean): boolean {
   if (typeof window === "undefined") return fallback;
   const raw = window.localStorage.getItem(key);
@@ -272,14 +283,17 @@ export function PflichtenDashboard() {
     return pflichtenMitReife.filter((x) => x.reifegrad === "entwurf").length;
   }, [reifeStats, pflichtenMitReife]);
 
-  // Status-Verteilung fuer die Top-Bar-Tiles.
+  // Status-Verteilung fuer die Top-Bar-Tiles. Inferenz-Vorschläge zählen zu
+  // ihrer fachlichen Familie (vermutlich-erforderlich → erforderlich usw.),
+  // damit Kacheln und Kartenliste dieselbe Welt zeigen (R15-2).
   const statusCounts = useMemo(() => {
     const acc = { erforderlich: 0, anlassbezogen: 0, klaerung: 0 };
     if (!pflichten) return acc;
     for (const p of pflichten) {
-      if (p.status === "erforderlich") acc.erforderlich++;
-      else if (p.status === "anlassbezogen") acc.anlassbezogen++;
-      else if (p.status === "klaerung-noetig") acc.klaerung++;
+      const fam = statusFamilie(p.status);
+      if (fam === "erforderlich") acc.erforderlich++;
+      else if (fam === "anlassbezogen") acc.anlassbezogen++;
+      else if (fam === "klaerung-noetig") acc.klaerung++;
     }
     return acc;
   }, [pflichten]);
@@ -311,8 +325,9 @@ export function PflichtenDashboard() {
         // Rollen-Filter
         if (!matchesRollenFilter(pflicht.verantwortlich, aktiveRollen)) return false;
 
-        // Status-Filter aus URL (Dashboard-Cards linken hierher)
-        if (aktiverStatusFilter && pflicht.status !== aktiverStatusFilter) return false;
+        // Status-Filter aus URL (Dashboard-Cards linken hierher) — über die
+        // Status-Familie, damit Inferenz-Vorschläge mitgefunden werden.
+        if (aktiverStatusFilter && statusFamilie(pflicht.status) !== aktiverStatusFilter) return false;
 
         // MD-QPR-Filter — Heuristik bis Backend ein Feld liefert:
         // wir koennen es nicht streng filtern (kein md_qpr in

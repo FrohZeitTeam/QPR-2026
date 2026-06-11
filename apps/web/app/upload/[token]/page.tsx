@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 import { UploadForm } from "./UploadForm";
 
 export const metadata: Metadata = {
-  title: "QPR-2026 — Nachweis hochladen",
+  title: "QM-Cockpit — Nachweis hochladen",
   description: "Self-Service-Upload-Link fuer Mitarbeitende.",
   robots: { index: false, follow: false },
 };
@@ -27,7 +27,7 @@ export default async function UploadTokenPage({
       <div className="mx-auto max-w-md">
         <UploadForm token={token} />
         <p className="mt-6 text-center text-xs text-gray-400">
-          Bereitgestellt durch QPR-2026 · qpr.froehlichdienste.de
+          Bereitgestellt durch QM-Cockpit · qpr.froehlichdienste.de
         </p>
       </div>
     </main>

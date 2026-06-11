@@ -72,7 +72,7 @@ export function CustomUploadsPanel({
         </h3>
         <p className="text-sm text-gray-600 mb-4">
           Mehrere QM-Dokumente gleichzeitig hochladen — ZIP-Dateien werden
-          automatisch entpackt. QPR-2026 ordnet sie automatisch dem passenden
+          automatisch entpackt. Das QM-Cockpit ordnet sie automatisch dem passenden
           QB zu (Sie können nachbessern).
         </p>
 

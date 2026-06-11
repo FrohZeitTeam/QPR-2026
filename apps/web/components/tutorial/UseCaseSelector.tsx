@@ -36,7 +36,7 @@ const OPTIONS: UseCaseOption[] = [
     id: "compliance-laufend",
     icon: "📋",
     headline: "Ich will laufende Compliance organisieren",
-    sub: "Atlas-Cockpit + Profil",
+    sub: "Pflichten-Cockpit + Profil",
   },
   {
     id: "konkrete-frage",
@@ -48,12 +48,12 @@ const OPTIONS: UseCaseOption[] = [
     id: "vorlagen",
     icon: "📁",
     headline: "Ich will Vorlagen für meinen Dienst",
-    sub: "/dokumente Atlas-Templates",
+    sub: "Vorlagen-Bibliothek mit Generator",
   },
   {
     id: "alles",
     icon: "👥",
-    headline: "Ich bin neu hier — zeig mir alles",
+    headline: "Ich bin neu hier — bitte alles zeigen",
     sub: "Komplett-Tour",
   },
 ];
@@ -92,10 +92,10 @@ export function UseCaseSelector({
           id="usecase-selector-title"
           className="text-xl sm:text-2xl font-semibold text-petrol-800"
         >
-          Was bringt Dich heute zu QPR-2026?
+          Was bringt Sie heute ins QM-Cockpit?
         </h2>
         <p className="mt-1.5 text-sm text-petrol-700/80">
-          Wähle Dein Anliegen — wir bringen Dich direkt zum passenden Flow.
+          Wählen Sie Ihr Anliegen — wir bringen Sie direkt an die richtige Stelle.
         </p>
       </header>
 

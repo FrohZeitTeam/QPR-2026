@@ -49,6 +49,14 @@ server {
     location /faelle          { proxy_pass http://qpr_web; }
     location /fachgespraech   { proxy_pass http://qpr_web; }
     location /icon.svg        { proxy_pass http://qpr_web; }
+    location /cockpit         { proxy_pass http://qpr_web; }
+    location /import          { proxy_pass http://qpr_web; }
+    location /admin           { proxy_pass http://qpr_web; }
+    # Öffentliche Token-Seiten (ohne Login): Mappe-Share + MA-Upload
+    location /mappe-share     { proxy_pass http://qpr_web; }
+    location /upload          { proxy_pass http://qpr_web; }
+    # Backend-Statics (Branding-Logos etc.) — sonst landet /static im Marketing-404
+    location /static/         { proxy_pass http://qpr_backend; }
     # Öffentliche Siegel-Verifikation (ohne Login) — /siegel/{code}
     location /siegel          { proxy_pass http://qpr_web; }
 

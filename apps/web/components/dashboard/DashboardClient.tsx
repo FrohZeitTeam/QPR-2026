@@ -315,10 +315,13 @@ export function DashboardClient() {
       {/* ── Aktivität in voller Breite ───────────────────────────────── */}
       <ActivityFeed />
 
-      {/* ── Score-Compare ───────────────────────────────────────────── */}
-      {score && score.score_prozent != null && (
-        <ScoreCompare score={score} />
-      )}
+      {/* ── Score-Compare ───────────────────────────────────────────────
+          Nur mit ECHTEM Branchen-Median (anonymisierte Aggregation) — der
+          Mock-Orientierungswert flog raus (R15: Fake-Daten kosten Vertrauen;
+          Nicht-bauen-Liste: kein Benchmark vor ausreichender Datenbasis). */}
+      {score &&
+        score.score_prozent != null &&
+        score.branchen_median_quelle !== "mock" && <ScoreCompare score={score} />}
 
       {/* ── Auto-Pilot ──────────────────────────────────────────────── */}
       <AutoPilotStrip />
@@ -329,7 +332,7 @@ export function DashboardClient() {
       {/* Fallback-Hinweis wenn Delegationen-API leer ohne Daten */}
       {delegationenLoaded && stats.klaerung === 0 && delegationenOffen.length === 0 && (
         <p className="text-xs text-gray-400 text-center">
-          Tipp: Mehr Aktionen erscheinen hier sobald Ihr Atlas-Profil vollstaendig ist.{" "}
+          Tipp: Mehr Aktionen erscheinen hier, sobald Ihr Profil vollständig ist.{" "}
           <Link href="/cockpit/atlas" className="underline hover:text-petrol-700">
             Zum Cockpit
           </Link>
@@ -345,15 +348,12 @@ function ScoreCompare({ score }: { score: { score_prozent: number | null; branch
   const pct = score.score_prozent ?? 0;
   const median = score.branchen_median;
   const diff = pct - median;
-  const isMock = score.branchen_median_quelle === "mock";
 
   return (
     <section className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
       <div className="flex items-baseline justify-between mb-4 gap-4">
         <h2 className="text-xl font-bold text-petrol-900 m-0">Branchen-Vergleich</h2>
-        <span className="text-xs text-gray-400">
-          {isMock ? "Orientierungswert (Mock)" : "anonymisierte Aggregation"}
-        </span>
+        <span className="text-xs text-gray-400">anonymisierte Aggregation</span>
       </div>
       <div className="space-y-3">
         <CompareRow label="Ihr Score" pct={pct} variant="you" />
@@ -368,7 +368,7 @@ function ScoreCompare({ score }: { score: { score_prozent: number | null; branch
         ) : diff < 0 ? (
           <>
             <strong className="text-amber-600">Noch {-diff} Prozentpunkte bis zum Median</strong> —
-            jede erfuellte Pflicht zaehlt.
+            jede erfüllte Pflicht zählt.
           </>
         ) : (
           <strong>Sie liegen genau auf dem Branchen-Median.</strong>

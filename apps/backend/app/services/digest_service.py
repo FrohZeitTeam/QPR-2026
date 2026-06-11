@@ -26,6 +26,7 @@ from sqlalchemy.orm import Session
 from app.core.settings import settings
 from app.models.digest import DigestLog, DigestSubscription
 from app.models.event import Event, EventAction
+from app.models.mitarbeiter_weiterbildung import MitarbeiterWeiterbildung
 from app.models.organization import Organization
 from app.models.staff_member import StaffMember
 from app.models.user import User
@@ -263,6 +264,22 @@ def _build_training_guard(db: Session, org: Organization, today: date) -> Digest
     rows: list[DigestRow] = []
     current_year = today.year
 
+    # Tracker-Tabelle (mitarbeiter_weiterbildungen) als zweite Quelle —
+    # per API/Schulungsflow dokumentierte Belehrungen zählen genauso wie
+    # Staff-JSON-Einträge, sonst widerspricht die Digest-Mail der UI (R15-2).
+    tracker_last: dict[tuple[int, str], date] = {}
+    tracker_valid: dict[tuple[int, str], date] = {}
+    for wb in (
+        db.query(MitarbeiterWeiterbildung)
+        .filter(MitarbeiterWeiterbildung.org_id == org.id)
+        .all()
+    ):
+        key = (wb.mitarbeiter_id, wb.weiterbildungs_typ)
+        if key not in tracker_last or wb.absolviert_am > tracker_last[key]:
+            tracker_last[key] = wb.absolviert_am
+        if key not in tracker_valid or wb.gueltig_bis > tracker_valid[key]:
+            tracker_valid[key] = wb.gueltig_bis
+
     for m in members:
         # (a) Jahres-UE-Soll Betreuungskräfte
         if "betreuungskraft" in (m.functions or []):
@@ -311,9 +328,17 @@ def _build_training_guard(db: Session, org: Organization, today: date) -> Digest
                     extra={"staff_id": m.id, "rule": "quali_ablauf", "days_left": days_left},
                 ))
 
-        # (c) Überfällige Pflichtbelehrungen (kein passender Eintrag im letzten Jahr)
+        # (c) Überfällige Pflichtbelehrungen (kein passender Eintrag im letzten
+        # Jahr — weder im Staff-JSON noch im Weiterbildungs-Tracker)
         for thema in _PFLICHTBELEHRUNG_THEMEN:
             last = _last_training_date(m, thema)
+            t_last = tracker_last.get((m.id, thema))
+            if t_last is not None and (last is None or t_last > last):
+                last = t_last
+            # Dokumentiert-gültiger Nachweis ⇒ nicht überfällig, egal wie alt.
+            gueltig = tracker_valid.get((m.id, thema))
+            if gueltig is not None and gueltig >= today:
+                continue
             if last is None or (today - last).days > _PFLICHTBELEHRUNG_FENSTER_TAGE:
                 rows.append(DigestRow(
                     category="fortbildung",

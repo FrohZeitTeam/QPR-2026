@@ -60,10 +60,10 @@ export function MappeTopBar({
         <MappeProgressRing value={progress} />
         <div>
           <div className="text-sm font-semibold text-petrol-700">
-            {percent} % vollstaendig
+            {percent} % vollständig
           </div>
           <div className="text-[11px] text-gray-500">
-            {itemsDone} von {itemsTotal} Punkten erfuellt
+            {itemsDone} von {itemsTotal} Pflicht-Slots belegt
           </div>
         </div>
       </div>

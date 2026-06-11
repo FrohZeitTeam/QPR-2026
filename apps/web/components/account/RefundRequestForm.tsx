@@ -117,7 +117,7 @@ export function RefundRequestForm() {
           30-Tage-Geld-zurueck-Garantie
         </h3>
         <p className="text-sm text-neutral-600">
-          Wenn QPR-2026 in den ersten {windowDays} Tagen nicht haelt, was wir
+          Wenn das QM-Cockpit in den ersten {windowDays} Tagen nicht hält, was wir
           versprechen, erstatten wir den vollen Beitrag — ohne Diskussion.
         </p>
       </header>

@@ -4,7 +4,7 @@
  * Server Component: Daten werden serverseitig per Backend-Fetch geladen, sodass
  * Title/Beschreibung/OG-Tags pro Code dynamisch ausgespielt werden. Damit ist
  * dies die einzige öffentlich SEO-relevante Next-Seite mit echten Meta-Daten
- * und einem dynamischen Social-Embed-Bild (siehe /api/og/seal/[code]).
+ * und einem dynamischen Social-Embed-Bild (opengraph-image.tsx daneben).
  *
  * Bewusst konservativ: bestätigt nur Selbst-Vorbereitung mit QM-Cockpit + Stand,
  * keine amtliche MD-Bewertung, keine Patienten-/Detaildaten.
@@ -83,8 +83,8 @@ export async function generateMetadata({
       } vorbereitet. Stand: ${fmt(data.stand)}. Selbst-Vorbereitung, keine amtliche MD-Bewertung.`
     : "Zu diesem Code liegt kein aktuell gültiges QM-Prüfsiegel vor.";
 
-  // OG-Bild via dynamische Route — absolute URL, sonst lehnen einige Crawler ab.
-  const ogImage = `${PUBLIC_URL}/api/og/seal/${encodeURIComponent(code)}`;
+  // OG-Bild kommt aus der Datei-Konvention opengraph-image.tsx neben dieser
+  // Page — Next hängt og:image/twitter:image selbst an die Metadata.
   const canonical = `${PUBLIC_URL}/siegel/${encodeURIComponent(code)}`;
 
   // Indexierung: ohne explizites Opt-in pro Org bleibt die Seite zwar erreichbar,
@@ -106,20 +106,11 @@ export async function generateMetadata({
       siteName: "QM-Cockpit",
       type: "website",
       locale: "de_DE",
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [ogImage],
     },
   };
 }

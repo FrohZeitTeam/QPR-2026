@@ -15,7 +15,7 @@
  * Express-Wizard) benutzen sie weiter.
  */
 
-import type { PflichtMitStatus, PflichtStatus } from "@/hooks/useAtlasPflichten";
+import type { PflichtMitStatus, PflichtStatusRead } from "@/hooks/useAtlasPflichten";
 import { ROLLE_LABELS, isKnownRolle } from "@/lib/rollen";
 import { TemplatesIconCounter } from "./TemplatesIconCounter";
 
@@ -57,20 +57,23 @@ const REIFEGRAD_STYLE: Record<Reifegrad, { bg: string; fg: string; label: string
   entwurf: { bg: "bg-gray-100", fg: "text-gray-600", label: "ENTWURF" },
 };
 
-const STATUS_AMPEL: Record<PflichtStatus, { dot: string; label: string; pulse?: boolean }> = {
+const STATUS_AMPEL: Record<string, { dot: string; label: string; pulse?: boolean }> = {
   erfuellt: { dot: "bg-green-600", label: "erfüllt" },
   erforderlich: { dot: "bg-red-600", label: "erforderlich" },
   "in-arbeit": { dot: "bg-orange-500", label: "in Arbeit" },
   "klaerung-noetig": { dot: "bg-orange-500", label: "klärung-nötig", pulse: true },
   anlassbezogen: { dot: "bg-yellow-500", label: "anlassbezogen" },
   "nicht-erforderlich": { dot: "bg-gray-400", label: "nicht erforderlich" },
+  // Inferenz-Vorschläge (kommen read-only aus der API, kein Override-Wert):
+  "vermutlich-erforderlich": { dot: "bg-yellow-500", label: "vermutlich erforderlich" },
+  "anlassbezogen-spaeter": { dot: "bg-yellow-500", label: "anlassbezogen (später)" },
 };
 
 function rollenKurz(rollen: string[]): string[] {
   return rollen.map((r) => (isKnownRolle(r) ? ROLLE_LABELS[r] : r));
 }
 
-function StatusAmpel({ status }: { status: PflichtStatus | null }) {
+function StatusAmpel({ status }: { status: PflichtStatusRead | null }) {
   if (status === null) {
     return (
       <span className="inline-flex items-center gap-1.5 text-xs text-gray-500">
@@ -79,7 +82,8 @@ function StatusAmpel({ status }: { status: PflichtStatus | null }) {
       </span>
     );
   }
-  const s = STATUS_AMPEL[status];
+  // Unbekannte (künftige) Backend-Werte neutral rendern statt crashen.
+  const s = STATUS_AMPEL[status] ?? { dot: "bg-gray-300", label: status };
   return (
     <span className="inline-flex items-center gap-1.5 text-xs text-gray-700" title={s.label}>
       <span

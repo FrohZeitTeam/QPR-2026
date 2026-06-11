@@ -60,22 +60,22 @@ export function HeroScore({ score, scoreError, matched = 0, anlass = 0, klaerung
             {pct == null ? "–" : `${pct}%`}
           </text>
           <text x="80" y="98" textAnchor="middle" className="fill-gray-400" style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.08em" }}>
-            {pct == null ? "BEWERTBAR" : "ERFUELLT"}
+            {pct == null ? "BEWERTBAR" : "ERFÜLLT"}
           </text>
         </svg>
         <div className="min-w-0 text-sm text-gray-700 leading-relaxed">
           {pct == null ? (
             <div className="text-gray-600">
-              Noch keine bewertbaren Pflichten — bitte Profil vervollstaendigen.
+              Noch keine bewertbaren Pflichten — bitte Profil vervollständigen.
             </div>
           ) : (
             <>
               <div>
                 <strong className="text-green-600 text-base">{erfuellt}</strong>
-                <span className="text-gray-500">/{bewertbar}</span> Pflichten erfuellt
+                <span className="text-gray-500">/{bewertbar}</span> Pflichten erfüllt
               </div>
               <div className="text-xs text-gray-400 mt-1">
-                {matched} gematcht · {anlass} anlassbezogen · {klaerung} Klaerung
+                {matched} gematcht · {anlass} anlassbezogen · {klaerung} Klärung
               </div>
             </>
           )}

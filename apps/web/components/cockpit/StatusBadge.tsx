@@ -14,24 +14,29 @@
  */
 
 import { Badge, type BadgeTone } from "@/components/ui";
-import type { PflichtStatus } from "@/hooks/useAtlasPflichten";
+import type { PflichtStatus, PflichtStatusRead } from "@/hooks/useAtlasPflichten";
 
-const TONE: Record<PflichtStatus, BadgeTone> = {
+const TONE: Record<string, BadgeTone> = {
   erfuellt: "green",
   erforderlich: "red",
   anlassbezogen: "yellow",
   "in-arbeit": "petrol",
   "klaerung-noetig": "orange",
   "nicht-erforderlich": "gray",
+  // Inferenz-Vorschläge (read-only, kein Override-Wert):
+  "vermutlich-erforderlich": "yellow",
+  "anlassbezogen-spaeter": "yellow",
 };
 
-const LABEL: Record<PflichtStatus, string> = {
+const LABEL: Record<string, string> = {
   erfuellt: "Erfüllt",
   erforderlich: "Erforderlich",
   anlassbezogen: "Anlassbezogen",
   "in-arbeit": "In Arbeit",
   "klaerung-noetig": "Klärung nötig",
   "nicht-erforderlich": "Nicht erforderlich",
+  "vermutlich-erforderlich": "Vermutlich erforderlich",
+  "anlassbezogen-spaeter": "Anlassbezogen (später)",
 };
 
 export const STATUS_OPTIONS: PflichtStatus[] = [
@@ -43,17 +48,18 @@ export const STATUS_OPTIONS: PflichtStatus[] = [
   "nicht-erforderlich",
 ];
 
-export function StatusBadge({ status }: { status: PflichtStatus | null }) {
+export function StatusBadge({ status }: { status: PflichtStatusRead | null }) {
   if (status === null) {
     return <Badge tone="gray">Noch nicht bewertet</Badge>;
   }
+  // Unbekannte (künftige) Backend-Werte neutral rendern statt crashen.
   return (
-    <Badge tone={TONE[status]} dot>
-      {LABEL[status]}
+    <Badge tone={TONE[status] ?? "gray"} dot>
+      {LABEL[status] ?? status}
     </Badge>
   );
 }
 
-export function statusLabel(status: PflichtStatus): string {
-  return LABEL[status];
+export function statusLabel(status: PflichtStatusRead): string {
+  return LABEL[status] ?? status;
 }

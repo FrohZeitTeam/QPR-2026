@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     smtp_user: str = ""
     smtp_password: str = ""
     smtp_from: str = ""  # leer → smtp_user
-    smtp_from_name: str = "QPR-2026"
+    smtp_from_name: str = "QM-Cockpit"
     smtp_starttls: bool = True
 
     @property

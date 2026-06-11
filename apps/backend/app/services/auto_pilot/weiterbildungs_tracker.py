@@ -33,6 +33,7 @@ from app.models.mitarbeiter_weiterbildung import MitarbeiterWeiterbildung
 from app.models.organization import Organization
 from app.models.staff_member import StaffMember
 from app.models.user import User
+from app.repositories import weiterbildung_repository
 from app.services import audit_service, email_service
 
 logger = logging.getLogger("app.auto_pilot.weiterbildungs_tracker")
@@ -60,20 +61,13 @@ def _recipients(db: Session, org_id: int) -> list[str]:
 def _collect_due_entries(
     db: Session, org_id: int, today: date,
 ) -> list[tuple[MitarbeiterWeiterbildung, StaffMember]]:
-    """Liefert alle ablauf-fälligen Einträge der Org inkl. MA-Stamm."""
+    """Ablauf-fällige Einträge der Org inkl. MA-Stamm.
+
+    Nur der neueste Eintrag je (MA, Typ) — eine dokumentierte Auffrischung
+    nimmt die Person aus der Sammel-Mail (R15-2).
+    """
     horizon = today + timedelta(days=ALERT_WINDOW_DAYS)
-    rows = (
-        db.query(MitarbeiterWeiterbildung, StaffMember)
-        .join(StaffMember, StaffMember.id == MitarbeiterWeiterbildung.mitarbeiter_id)
-        .filter(
-            MitarbeiterWeiterbildung.org_id == org_id,
-            MitarbeiterWeiterbildung.gueltig_bis <= horizon,
-            StaffMember.deleted_at.is_(None),
-        )
-        .order_by(MitarbeiterWeiterbildung.gueltig_bis.asc())
-        .all()
-    )
-    return rows
+    return weiterbildung_repository.list_due_latest(db, org_id, horizon)
 
 
 def _already_alerted(db: Session, org_id: int, entry_ids: set[int], today: date) -> bool:

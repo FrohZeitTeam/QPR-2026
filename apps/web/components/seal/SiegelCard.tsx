@@ -35,7 +35,7 @@ function buildEmbedSnippet(verifyUrl: string): string {
   </svg>
   <span style="display:inline-flex;flex-direction:column">
     <strong style="font-size:13px;font-weight:600">Vorbereitet nach QPR 2026</strong>
-    <span style="font-size:11px;color:#6b7280">Qualität fürs Pflege-Audit · QPR-2026</span>
+    <span style="font-size:11px;color:#6b7280">Qualität fürs Pflege-Audit · QM-Cockpit</span>
   </span>
 </a>`;
 }
@@ -113,7 +113,7 @@ export function SiegelCard() {
           </div>
           <p className="text-[11px] text-gray-400 leading-relaxed">
             Über diesen Link kann jede:r die Echtheit prüfen. Das Siegel bestätigt die
-            Selbst-Vorbereitung mit QPR-2026 zum genannten Stand — es ist keine amtliche
+            Selbst-Vorbereitung mit dem QM-Cockpit zum genannten Stand — es ist keine amtliche
             Bewertung des Medizinischen Dienstes.
           </p>
 
@@ -146,7 +146,7 @@ export function SiegelCard() {
                 <BrandMark size={34} className="shrink-0" />
                 <span className="flex flex-col leading-tight">
                   <strong className="text-[13px] font-semibold text-petrol-800">Vorbereitet nach QPR 2026</strong>
-                  <span className="text-[11px] text-gray-500">Qualität fürs Pflege-Audit · QPR-2026</span>
+                  <span className="text-[11px] text-gray-500">Qualität fürs Pflege-Audit · QM-Cockpit</span>
                 </span>
               </span>
             </div>

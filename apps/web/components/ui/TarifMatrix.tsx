@@ -78,10 +78,10 @@ export function TarifMatrix({ org }: TarifMatrixProps) {
   }
 
   const subject = encodeURIComponent(
-    `Vollzugang QPR-2026 (${org?.name ?? "Organisation"})`
+    `Vollzugang QM-Cockpit (${org?.name ?? "Organisation"})`
   );
   const body = encodeURIComponent(
-    `Hallo,\n\nwir möchten den QPR-2026-Vollzugang buchen.\n\nOrganisation: ${
+    `Hallo,\n\nwir möchten den QM-Cockpit-Vollzugang buchen.\n\nOrganisation: ${
       org?.name ?? ""
     }\n\nViele Grüße`
   );
@@ -132,7 +132,7 @@ export function TarifMatrix({ org }: TarifMatrixProps) {
           <span className="absolute -top-3 left-5 bg-cta text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-full">
             Voller Funktionsumfang
           </span>
-          <h3 className="font-semibold text-gray-800">QPR-2026 Vollzugang</h3>
+          <h3 className="font-semibold text-gray-800">QM-Cockpit Vollzugang</h3>
           <p className="mt-1 text-2xl font-bold text-petrol-800">
             80 €{" "}
             <span className="text-sm font-normal text-gray-500">

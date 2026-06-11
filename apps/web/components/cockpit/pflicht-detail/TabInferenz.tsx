@@ -13,12 +13,12 @@
  * exposed, hier WENN-Karte mit Code-Bedingungen rendern.
  */
 
-import type { PflichtStatus } from "@/hooks/useAtlasPflichten";
+import type { PflichtStatusRead } from "@/hooks/useAtlasPflichten";
 
 interface TabInferenzProps {
   begruendung: string | null;
   /** Status, den die Regel ableitet — landet in der DANN-Karte als Output. */
-  abgeleiteterStatus: PflichtStatus | null;
+  abgeleiteterStatus: PflichtStatusRead | null;
   /** Profil-Luecke verhindert eindeutige Bewertung — gelber Hinweis. */
   profilUnvollstaendig: boolean;
 }

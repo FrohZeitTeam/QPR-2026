@@ -214,7 +214,7 @@ def _send_qmb_email(*, to: list[str], org_name: str, docs: list[Document]) -> bo
         )
     return send_email(
         to=", ".join(to),
-        subject=f"QPR-2026 — DGUV-Aushaenge automatisch generiert ({org_name})",
+        subject=f"QM-Cockpit — DGUV-Aushaenge automatisch generiert ({org_name})",
         html=_WRAP.format(body=body),
     )
 

@@ -741,11 +741,24 @@ interface CockpitActionItem {
   kind: "ueberfaellig" | "faellig";
 }
 
+interface CockpitWeiterbildungItem {
+  mitarbeiter_id: number;
+  mitarbeiter_name: string;
+  weiterbildungs_typ: string;
+  gueltig_bis: string; // ISO date
+  tage_bis: number; // negativ = abgelaufen
+  kind: "abgelaufen" | "faellig";
+}
+
 export interface CockpitToday {
   alles_gruen: boolean;
   total: number;
   dokumente: CockpitDocItem[];
   massnahmen: CockpitActionItem[];
+  /** Ablaufende Pflicht-Weiterbildungen (neuester Eintrag je MA+Typ). */
+  weiterbildungen: CockpitWeiterbildungItem[];
+  /** Prüfungstermin im 30-Tage-Fenster (null = keiner ansteht). */
+  pruefung_in_tagen: number | null;
 }
 
 // ─── QM-Prüfsiegel (#18, Verzeichnis #230) ──────────────────────────────────────

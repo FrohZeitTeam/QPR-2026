@@ -12,13 +12,18 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+from datetime import timedelta
+
 from app.models.event import Event, EventAction
-from app.repositories import document_repository
+from app.models.pruefung_termin import PruefungTermin
+from app.repositories import document_repository, weiterbildung_repository
 
 # Fenster: Dokumente gelten ab 30 Tagen vor Frist als „bald fällig" (deckt sich mit
-# den Erinnerungsfenstern des expiry_reminder_service), Maßnahmen ab 7 Tagen.
+# den Erinnerungsfenstern des expiry_reminder_service), Maßnahmen ab 7 Tagen,
+# Weiterbildungs-Nachweise ab 30 Tagen (= Tracker-/Alert-Fenster).
 DOC_SOON_DAYS = 30
 ACTION_SOON_DAYS = 7
+WB_SOON_DAYS = 30
 _RELEASED = {"freigegeben", "abgelaufen"}
 
 
@@ -85,14 +90,42 @@ def today_overview(db: Session, org_id: int, *, now: datetime | None = None) -> 
             "kind": kind,
         })
 
+    # ── Ablaufende Pflicht-Weiterbildungen (neuester Eintrag je MA+Typ) ──────────
+    weiterbildungen: list[dict[str, Any]] = []
+    for wb, sm in weiterbildung_repository.list_due_latest(
+        db, org_id, today + timedelta(days=WB_SOON_DAYS)
+    ):
+        tage = (wb.gueltig_bis - today).days
+        weiterbildungen.append({
+            "mitarbeiter_id": wb.mitarbeiter_id,
+            "mitarbeiter_name": sm.full_name,
+            "weiterbildungs_typ": wb.weiterbildungs_typ,
+            "gueltig_bis": wb.gueltig_bis,
+            "tage_bis": tage,
+            "kind": "abgelaufen" if tage < 0 else "faellig",
+        })
+
+    # ── Prüfungstermin im 30-Tage-Fenster ────────────────────────────────────────
+    pruefung_in_tagen: int | None = None
+    termin_row = (
+        db.query(PruefungTermin).filter(PruefungTermin.org_id == org_id).first()
+    )
+    if termin_row is not None:
+        delta = (termin_row.termin - today).days
+        if 0 <= delta <= DOC_SOON_DAYS:
+            pruefung_in_tagen = delta
+
     # Dringendstes zuerst (kleinste/negativste Restzeit oben).
     dokumente.sort(key=lambda x: x["tage_bis"])
     massnahmen.sort(key=lambda x: x["tage_bis"])
+    weiterbildungen.sort(key=lambda x: x["tage_bis"])
 
-    total = len(dokumente) + len(massnahmen)
+    total = len(dokumente) + len(massnahmen) + len(weiterbildungen)
     return {
-        "alles_gruen": total == 0,
+        "alles_gruen": total == 0 and pruefung_in_tagen is None,
         "total": total,
         "dokumente": dokumente,
         "massnahmen": massnahmen,
+        "weiterbildungen": weiterbildungen,
+        "pruefung_in_tagen": pruefung_in_tagen,
     }

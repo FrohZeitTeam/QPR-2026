@@ -21,10 +21,8 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import CurrentContext, require_role
 from app.db.session import get_db
-from app.models.mitarbeiter_weiterbildung import MitarbeiterWeiterbildung
 from app.models.pruefung_termin import PruefungTermin
-from app.models.staff_member import StaffMember
-from app.repositories import document_repository
+from app.repositories import document_repository, weiterbildung_repository
 from app.services import audit_service, mappe_slots
 
 router = APIRouter(prefix="/api/pruefung", tags=["pruefung"])
@@ -115,17 +113,9 @@ def get_lage(
         # statt die ganze Seite zu blockieren.
         faelligkeiten = []
 
-    # Ablaufende Weiterbildungs-Nachweise im selben Horizont.
-    grenze = heute.toordinal() + horizon
-    wb_rows = (
-        db.query(MitarbeiterWeiterbildung, StaffMember)
-        .join(StaffMember, StaffMember.id == MitarbeiterWeiterbildung.mitarbeiter_id)
-        .filter(
-            MitarbeiterWeiterbildung.org_id == ctx.org_id,
-            StaffMember.deleted_at.is_(None),
-        )
-        .all()
-    )
+    # Ablaufende Weiterbildungs-Nachweise im selben Horizont — nur der
+    # neueste Eintrag je (MA, Typ) zählt; Auffrischung löscht die Mahnung (R15-2).
+    wb_grenze = date.fromordinal(heute.toordinal() + horizon)
     ablaeufe = [
         WeiterbildungsAblaufRead(
             mitarbeiter_name=f"{sm.first_name} {sm.last_name}",
@@ -133,8 +123,7 @@ def get_lage(
             gueltig_bis=wb.gueltig_bis,
             tage_verbleibend=(wb.gueltig_bis - heute).days,
         )
-        for wb, sm in wb_rows
-        if wb.gueltig_bis.toordinal() <= grenze
+        for wb, sm in weiterbildung_repository.list_due_latest(db, ctx.org_id, wb_grenze)
     ]
     ablaeufe.sort(key=lambda a: a.tage_verbleibend)
 

@@ -10,8 +10,21 @@ import { TrialBanner } from "@/components/ui/TrialBanner";
 import { Spinner } from "@/components/ui";
 import { OnboardingCoach } from "@/components/onboarding/OnboardingCoach";
 import { ChatFab } from "@/components/ChatFab";
-import { TutorialProvider } from "@/components/tutorial/TutorialWizard";
+import { TutorialProvider, useTutorial } from "@/components/tutorial/TutorialWizard";
 import type { Org } from "@/lib/types";
+
+/**
+ * Coach nur zeigen, wenn das Tutorial (Use-Case-Modal/Tour) NICHT aktiv ist —
+ * sonst laufen zwei Onboarding-Systeme übereinander (R15 „Onboarding-Sandwich").
+ */
+function CoachWhenTutorialIdle(props: {
+  dismissed: boolean;
+  onDismissed: () => void;
+}) {
+  const { phase } = useTutorial();
+  if (phase !== "hidden") return null;
+  return <OnboardingCoach {...props} />;
+}
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, loading, refresh } = useAuth();
@@ -81,8 +94,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* Onboarding-Coach (#232) — einmaliger Walkthrough nach erstem Login.
           Backend-Flag entscheidet Anzeige; nach „Nicht mehr zeigen"/Abschluss
-          wird der User per refresh() neu geladen, sodass das Flag stabil ist. */}
-      <OnboardingCoach
+          wird der User per refresh() neu geladen, sodass das Flag stabil ist.
+          Pausiert, solange das Tutorial-Modal/-Tour aktiv ist. */}
+      <CoachWhenTutorialIdle
         dismissed={user.onboarding_coach_dismissed === true}
         onDismissed={() => {
           void refresh();

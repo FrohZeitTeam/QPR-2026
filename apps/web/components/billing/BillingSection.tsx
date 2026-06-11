@@ -183,7 +183,7 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
           <div>
             <div className="flex items-center gap-2">
               <h4 className="text-base font-semibold text-petrol-800">
-                {status?.is_multi ? "QPR-2026 Multi-Zugang" : "QPR-2026 Vollzugang"}
+                {status?.is_multi ? "QM-Cockpit Multi-Zugang" : "QM-Cockpit Vollzugang"}
               </h4>
               {active ? (
                 <Badge tone="green" dot>Aktiv</Badge>
@@ -294,7 +294,7 @@ export function BillingSection({ isInhaber }: { isInhaber: boolean }) {
                 <p className="text-sm leading-relaxed text-gray-700">
                   <strong className="text-petrol-800">Bezahlung über Stripe-gehosteten Checkout.</strong>{" "}
                   Beim Abschluss werden Sie auf die sichere, von Stripe gehostete Checkout-Seite
-                  weitergeleitet — Zahlungsdaten werden nie in QPR-2026 gespeichert.
+                  weitergeleitet — Zahlungsdaten werden nie im QM-Cockpit gespeichert.
                 </p>
                 <p className="mt-2 flex items-center gap-1.5 text-xs text-gray-500">
                   <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
