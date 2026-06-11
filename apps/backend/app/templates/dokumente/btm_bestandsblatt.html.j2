@@ -1,0 +1,117 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<section>
+  <h2>1. Zweck und Grundlage</h2>
+  <p>Dieses Bestands- und Nachweisblatt des {{ org.name }} dokumentiert den Verbleib von
+     Betäubungsmitteln (BtM) in der häuslichen Versorgung <strong>lückenlos</strong>:
+     Anfangsbestand, jeder Zugang, jeder Abgang (Gabe) und der jeweils verbleibende
+     Restbestand. Es wird <strong>je versorgter Person und je Betäubungsmittel</strong>
+     (Bezeichnung, Stärke, Darreichungsform) ein eigenes Blatt geführt.</p>
+  <div class="hint-box hint-box--warn">
+    <strong>Abgrenzung zum Medikamentenplan:</strong> Die Gabe-Abzeichnung im
+    Medikamentenplan ersetzt diese Nachweisführung <strong>nicht</strong>. Für BtM sind
+    zusätzlich Bestand, Zu- und Abgänge sowie Restmengen fortlaufend zu dokumentieren —
+    bei Kontrollen (Medizinischer Dienst, Apotheker-Überprüfung, Polizei) wird genau
+    diese lückenlose Kette geprüft.
+  </div>
+  <div class="hint-box hint-box--info">
+    <strong>Häusliche Besonderheit:</strong> In der ambulanten Pflege sind die BtM
+    Eigentum der versorgten Person und lagern in deren Haushalt — sicher und für Dritte
+    unzugänglich. Der Pflegedienst dokumentiert seine Handlungen (Gabe, Bestandskontrolle)
+    und wirkt auf eine ordnungsgemäße Aufbewahrung hin. Nicht mehr benötigte BtM werden
+    nicht durch den Dienst entsorgt, sondern an eine Apotheke zurückgegeben bzw. unter
+    Zeugen vernichtet und hier dokumentiert.
+  </div>
+</section>
+
+<section>
+  <h2>2. Versorgte Person und Betäubungsmittel</h2>
+  <table class="qpr-table">
+    <tbody>
+      <tr><td style="width:35%">Name, Vorname</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Geburtsdatum</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Betäubungsmittel (Bezeichnung, Stärke, Form)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verordnender Arzt / Ärztin (BtM-Rezept)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Beliefernde Apotheke</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Blatt-Nr. / Übertrag von Blatt</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Bestandsführung (Zugang / Abgang / Restbestand)</h2>
+  <p style="font-size:8pt; color:#666;">Jede Zeile ist ein Vorgang: Zugang (Abgabe durch
+     Apotheke laut BtM-Rezept), Abgang (verabreichte Gabe laut Verordnung, verworfene
+     Restmenge z.&nbsp;B. bei angebrochenen Ampullen) oder Bestandskontrolle. Restbestand
+     nach jedem Vorgang fortschreiben. Keine Leerzeilen, keine nachträglichen
+     Änderungen — Korrekturen als neue Zeile mit Vermerk.</p>
+  <table class="qpr-table" style="font-size:8pt;">
+    <thead>
+      <tr>
+        <th>Datum / Uhrzeit</th>
+        <th>Vorgang (Zugang / Gabe / Verwurf / Kontrolle)</th>
+        <th>Zugang (Menge)</th>
+        <th>Abgang (Menge)</th>
+        <th>Restbestand</th>
+        <th>Bemerkung (z. B. Rezept-Nr., Begründung Verwurf)</th>
+        <th>Handzeichen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+      <tr><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td><td class="doc-meta__placeholder">—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>4. Bestandskontrolle und Abweichungen</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr><td style="width:35%">Kontrolle am / durch (Soll-Ist-Abgleich)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Festgestellte Abweichung</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Information an (Arzt / Apotheke / PDL)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Veranlasste Maßnahme</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Handzeichen</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+  <div class="hint-box hint-box--warn">
+    <strong>Abweichungen sind meldepflichtig:</strong> Fehlbestände oder Verdacht auf
+    Entwendung unverzüglich an die Pflegedienstleitung melden; verordnenden Arzt und
+    Apotheke einbeziehen, bei Entwendungsverdacht Anzeige prüfen. Der Vorgang ist hier
+    und im Beschwerde-/Ereignismanagement zu dokumentieren.
+  </div>
+</section>
+
+<section class="no-break">
+  <h2>5. Rückgabe / Vernichtung nicht mehr benötigter BtM</h2>
+  <table class="qpr-table no-break">
+    <tbody>
+      <tr><td style="width:35%">Anlass (z. B. Absetzung, Versterben)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Menge / Restbestand</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Verbleib (Rückgabe Apotheke / Vernichtung)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Datum, Zeuge 1 (Name, Unterschrift)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+      <tr><td>Zeuge 2 (Name, Unterschrift)</td><td class="doc-meta__placeholder">______________________________</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="no-break">
+  <h2>6. Aufbewahrung und mitgeltende Grundlagen</h2>
+  <p>Dieses Blatt ist nach der letzten Eintragung <strong>drei Jahre</strong> aufzubewahren
+     und auf Verlangen den zuständigen Überwachungsbehörden vorzulegen.</p>
+  <ul class="ref-list">
+    <li><span class="ref-id">§ 13 BtMG / BtMVV</span><span>Verschreibung und Abgabe von Betäubungsmitteln (BtM-Rezept)</span></li>
+    <li><span class="ref-id">BtMVV (Nachweisführung)</span><span>Lückenloser Nachweis von Bestand, Zugang, Abgang und Verbleib</span></li>
+    <li><span class="ref-id">§ 15 BtMG</span><span>Gesonderte, gesicherte Aufbewahrung von Betäubungsmitteln</span></li>
+    <li><span class="ref-id">QB3 / 3.1.21</span><span>Maßnahme „Medikamente" — BtM-Umgang als Teil der Behandlungspflege-Prüfung</span></li>
+    <li><span class="ref-id">Medikamentenplan</span><span>Gabe-Abzeichnung erfolgt zusätzlich im Medikamentenplan der versorgten Person</span></li>
+  </ul>
+</section>
+{% endblock %}

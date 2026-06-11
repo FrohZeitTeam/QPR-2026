@@ -38,9 +38,8 @@ GENERATOR_VORLAGEN: dict[str, tuple[str, ...]] = {
     "mdqpr-1b-empfehlung-der-krinko-be-23-krinko-empfehlung-haendehygiene": ("hygieneplan",),
     "mdqpr-ifsg-23-krinko-empfehlungen-beim-rki-als-fachlicher-massstab": ("hygieneplan",),
     "mdqpr-ifsg-35-krinko-rki-empfehlungen-fachlicher-massstab-fuer-inh": ("hygieneplan",),
-    "mdqpr-1b-ifsg-23-infektionshygiene-nach-stand-der-medizinischen-wisse": ("hygieneplan",),
     "medizinprodukte-aufbereitung-empfehlung": ("verfahrensanweisung_sop", "desinfektionsplan"),
-    "kuechenpflege-haccp-tagespflege": ("verfahrensanweisung_sop",),
+    "kuechenpflege-haccp-tagespflege": ("verfahrensanweisung_sop", "desinfektionsplan"),
     "tagespflege-lebensmittelhygiene-haccp": ("verfahrensanweisung_sop",),
     "ifsg-belehrung-§43": ("fortbildungsnachweis_register",),
 
@@ -56,6 +55,10 @@ GENERATOR_VORLAGEN: dict[str, tuple[str, ...]] = {
     "mdqpr-sgb-xi-113-mug-sind-fuer-zugelassene-pflegeeinrichtungen-unm": ("qm_handbuch",),
     "mdqpr-1b-sozialgesetzbuch-sgb-e-113-verbindlichkeit-der-mug-unmittelb": ("qm_handbuch",),
     "bpa-musterverfahrensanweisungen-qm": ("verfahrensanweisung_sop",),
+    # Direkte Quelle der Prueffrage QB5.1.3 ("Massnahmen zur Behebung identifizierter
+    # Qualitaetsprobleme") — genau dafuer ist der Evaluierungsbogen gebaut; stand
+    # vorher faelschlich auf nicht-sinnvoll (Audit 2026-06-12, BESCHAFFUNG #1).
+    "mdqpr-1b-qualitaetspruefungs-rich-qpr-ambulante-pflege-teil-1a-anlage": ("massnahmen_evaluierungsbogen",),
 
     # — Gewaltschutz / Schutzkonzepte —
     "gewaltschutzkonzept-pflege": ("gewaltschutzkonzept", "meldeprotokoll_gewalt"),
@@ -69,11 +72,17 @@ GENERATOR_VORLAGEN: dict[str, tuple[str, ...]] = {
     "dsgvo-vvt-art30": ("datenschutzkonzept",),
     "dsgvo-art-33": ("datenschutzkonzept",),
     "dsgvo-meldung-datenpanne-art33": ("datenschutzkonzept",),
-    "dsgvo-art9-einwilligung-gesundheitsdaten": ("einwilligungsdokument",),
+    # Art. 9: Rechtsgrundlage ist Art. 9 II lit. h + VVT-Eintrag — die Pflicht sagt
+    # ausdruecklich "Einwilligung verlangen ist i. d. R. falsch". Das Einwilligungs-
+    # dokument waere hier genau das falsche Dokument (Audit 2026-06-12, #1).
+    "dsgvo-art9-einwilligung-gesundheitsdaten": ("datenschutzkonzept",),
     "schweigepflichtsentbindung-dokumentiert": ("einwilligungsdokument",),
-    "bgb-§630e-aufklaerung-einwilligung": ("einwilligungsdokument", "beratungsprotokoll_risiken"),
+    # § 630e = Aufklaerung vor MASSNAHMEN — das Risiko-Beratungsprotokoll deckt den
+    # Kern; das Einwilligungsdokument betrifft nur Datenverarbeitung (Zweitplatz).
+    "bgb-§630e-aufklaerung-einwilligung": ("beratungsprotokoll_risiken", "einwilligungsdokument"),
     "aufbewahrung-personalakte": ("datenschutzkonzept",),
-    "gobd-aufbewahrung-pflegedoku": ("datenschutzkonzept",),
+    # GoBD-Verfahrensdoku beschreibt DV-Verfahren (steuerlich) — SOP, kein DS-Konzept.
+    "gobd-aufbewahrung-pflegedoku": ("verfahrensanweisung_sop",),
     "pflegedoku-aufbewahrung-nach-ende": ("datenschutzkonzept",),
 
     # — Verträge / Klientenrechte —
@@ -83,21 +92,24 @@ GENERATOR_VORLAGEN: dict[str, tuple[str, ...]] = {
     "mug-ambulant-bargeldverwaltung-klient": ("verfahrensanweisung_sop",),
     "mug-ambulant-schluesselverwaltung-klient": ("verfahrensanweisung_sop",),
     "pflichten-pflege-charta-aufnahme": ("aufnahmebogen",),
-    "pflegeberatung-37-3-sgbxi": ("beratungsprotokoll_risiken",),
 
     # — Beschwerde / AGG —
-    "beschwerdemanagement-konzept-verband": ("beschwerdeformular", "verfahrensanweisung_sop"),
+    "beschwerdemanagement-konzept-verband": ("verfahrensanweisung_sop", "beschwerdeformular"),
     "agg-beschwerdestelle-§13": ("beschwerdeformular",),
     "rolle-agg-beschwerdestelle-§13": ("beschwerdeformular",),
 
     # — Notfall / Erreichbarkeit —
     "notfallkonzept-stromausfall-pandemie": ("notfallplan",),
-    "beatmung-notfallplan-stromausfall": ("notfallplan", "aki_risikoplan"),
+    # Pflicht verlangt den INDIVIDUELLEN Plan je Beatmungspatient → aki_risikoplan zuerst.
+    "beatmung-notfallplan-stromausfall": ("aki_risikoplan", "notfallplan"),
     "erreichbarkeit-24-7": ("notfallplan",),
 
     # — Pflegeprozess / Doku (klinische Blanko-Vorlagen) —
     "sis-strukturmodell-einsatz": ("pflegeanamnese", "pflegeplanung"),
     "pflegedokumentation-vollstaendigkeit": ("pflegeplanung", "leistungsnachweis"),
+    # ABSICHT: gemischtes 1a/1b-Paar — pflegeplanung ist 1a-only, betreuungsverlaufs-
+    # dokumentation 1b-only; der Pruefteil-Filter zeigt jeder Org genau ihre Haelfte.
+    # NICHT "vereinheitlichen", sonst sieht eine Seite gar nichts mehr.
     "mdqpr-sgb-xi-36-pflegerische-betreuungsmassnahmen-als-inhalt-der-p": ("pflegeplanung", "betreuungsverlaufsdokumentation"),
     "mdqpr-1b-sgb-xi-36-36-abs-2-satz-3-nr-2-sgb-xi-legaldefinition-der-pf": ("betreuungsplanung_1b", "betreuungsverlaufsdokumentation"),
     "mdqpr-1b-mug-mug-ambulant-teil-1b-betreuungsdienste-3-1-3-erfassen-vo": ("betreuungsplanung_1b",),
@@ -107,24 +119,30 @@ GENERATOR_VORLAGEN: dict[str, tuple[str, ...]] = {
     # — Expertenstandards (Anwendung + passende Doku-Vorlage) —
     "sgb-xi-§113a": ("leitlinien_nutzungsnachweis",),
     "mdqpr-sgb-xi-113a-gotcha-negativ-befund-113a-sgb-xi-expertenstanda": ("leitlinien_nutzungsnachweis",),
-    "mdqpr-1b-dnqp-aktueller-stand-des-wissens-expertenstandards-empfehlun": ("leitlinien_nutzungsnachweis",),
+    # 1b-Pflicht → 1b-faehiges Template! leitlinien_nutzungsnachweis ist 1a-only und
+    # wuerde fuer die Zielgruppe weggefiltert = leere Anzeige (Audit 2026-06-12, #3).
+    "mdqpr-1b-dnqp-aktueller-stand-des-wissens-expertenstandards-empfehlun": ("betreuungsplanung_1b",),
     "mdqpr-dnqp-expertenstandard-erhaltung-und-foerderung-der-mobilitae": ("leitlinien_nutzungsnachweis",),
     "expertenstandard-sturzprophylaxe-dnqp": ("risikoassessment_bogen", "sturzprotokoll", "leitlinien_nutzungsnachweis"),
     "expertenstandard-dekubitusprophylaxe-dnqp": ("risikoassessment_bogen", "hautbefund_verlaufsbogen", "leitlinien_nutzungsnachweis"),
     "expertenstandard-schmerzmanagement-dnqp": ("schmerzprotokoll", "leitlinien_nutzungsnachweis"),
-    "dnqp-expertenstandard-schmerz-akut": ("schmerzprotokoll",),
-    "dnqp-expertenstandard-schmerz-chronisch": ("schmerzprotokoll",),
+    # Atlas-Duplikat-Pflichten (gleicher Standard, zwei IDs) bekommen identische
+    # Template-Sets — sonst wirken sie im UI unterschiedlich "gut versorgt".
+    "dnqp-expertenstandard-schmerz-akut": ("schmerzprotokoll", "leitlinien_nutzungsnachweis"),
+    "dnqp-expertenstandard-schmerz-chronisch": ("schmerzprotokoll", "leitlinien_nutzungsnachweis"),
     "expertenstandard-ernaehrungsmanagement-dnqp": ("risikoassessment_bogen", "leitlinien_nutzungsnachweis"),
-    "expertenstandard-ernaehrung": ("risikoassessment_bogen",),
+    "expertenstandard-ernaehrung": ("risikoassessment_bogen", "leitlinien_nutzungsnachweis"),
     "expertenstandard-chronische-wunden-dnqp": ("wunddokumentation", "leitlinien_nutzungsnachweis"),
-    "expertenstandard-wunde": ("wunddokumentation",),
+    "expertenstandard-wunde": ("wunddokumentation", "leitlinien_nutzungsnachweis"),
     "expertenstandard-mobilitaet": ("leitlinien_nutzungsnachweis",),
     "expertenstandard-erhaltung-mobilitaet-dnqp": ("leitlinien_nutzungsnachweis",),
     "expertenstandard-kontinenz": ("leitlinien_nutzungsnachweis",),
     "expertenstandard-kontinenzfoerderung-dnqp": ("leitlinien_nutzungsnachweis",),
     "expertenstandard-beziehungsgestaltung-demenz": ("leitlinien_nutzungsnachweis",),
     "expertenstandard-beziehungsgestaltung-demenz-dnqp": ("leitlinien_nutzungsnachweis",),
-    "expertenstandard-entlassungsmanagement-dnqp": ("leitlinien_nutzungsnachweis",),
+    # Pflichtkern = Ueberleitungs-/Schnittstellen-KONZEPT (wie Schwester-Pflicht
+    # kurzzeitpflege-uebergangsmanagement) → SOP zuerst, Nutzungsnachweis dahinter.
+    "expertenstandard-entlassungsmanagement-dnqp": ("verfahrensanweisung_sop", "leitlinien_nutzungsnachweis"),
 
     # — FEM / Grundrechte —
     "freiheitsentziehende-massnahmen-fem": ("fem_dokumentation", "verfahrensanweisung_sop"),
@@ -132,18 +150,24 @@ GENERATOR_VORLAGEN: dict[str, tuple[str, ...]] = {
 
     # — Arzneimittel / BtM —
     "arzneimittel-richten-stellen": ("verfahrensanweisung_sop", "medikamentenplan"),
-    "btm-dokumentation-haeuslich": ("medikamentenplan",),
-    "btm-dokumentation-laufend": ("medikamentenplan",),
-    "btmvv-aufbewahrung-dokumentation": ("medikamentenplan",),
-    "btmvv-§14-nachweisfuehrung-ambulant": ("medikamentenplan",),
+    # BtM verlangt Bestands-/Restmengenfuehrung (Zugang/Abgang/Verbleib) — der
+    # Medikamentenplan (nur Gabe-Abzeichnung) allein waere Schein-Compliance
+    # (Audit 2026-06-12, #5-8). Bestandsblatt zuerst, Plan als Ergaenzung.
+    "btm-dokumentation-haeuslich": ("btm_bestandsblatt", "medikamentenplan"),
+    "btm-dokumentation-laufend": ("btm_bestandsblatt", "medikamentenplan"),
+    "btmvv-aufbewahrung-dokumentation": ("btm_bestandsblatt", "medikamentenplan"),
+    "btmvv-§14-nachweisfuehrung-ambulant": ("btm_bestandsblatt", "medikamentenplan"),
 
     # — Arzt-Kommunikation / HKP —
     "mdqpr-sgb-v-7-zusammenarbeit-pflegedienst-verordnender-arzt-berich": ("arzt_kommunikationsblatt", "hkp_kommunikationslog"),
     "mdqpr-haeusliche-krankenpflege-5a-persoenlicher-arzt-patienten-kon": ("hkp_kommunikationslog",),
     "mdqpr-sgb-v-zusammenarbeit-kontaktaufnahme-mit-weiteren-an-der-ver": ("arzt_kommunikationsblatt",),
     "mdqpr-1b-qpr-qpr-teil-1b-verortung-des-items-qb2-1-zusammenarbeit-mit": ("angehoerigen_kommunikationsprotokoll",),
-    "mdqpr-sgb-v-37-37-abs-1-satz-1-sgb-v-haeusliche-krankenpflege-durc": ("behandlungspflege_leistungsnachweis",),
-    "mdqpr-sgb-v-92-haeusliche-krankenpflege-richtlinie-hkp-rl-des-g-ba": ("behandlungspflege_leistungsnachweis", "leitlinien_checkliste_hkp"),
+    # "durch GEEIGNETE Pflegekraefte" = Eignungs-/Qualifikationsnachweis zuerst;
+    # der Leistungsnachweis belegt nur die Durchfuehrung.
+    "mdqpr-sgb-v-37-37-abs-1-satz-1-sgb-v-haeusliche-krankenpflege-durc": ("qualifikationsmatrix", "behandlungspflege_leistungsnachweis"),
+    # Pflichtkern lt. YAML: pHKP-Behandlungsplan (HKP-RL Nr. 27a) → Aufnahmedoku zuerst.
+    "mdqpr-sgb-v-92-haeusliche-krankenpflege-richtlinie-hkp-rl-des-g-ba": ("phkp_aufnahmedokumentation", "behandlungspflege_leistungsnachweis", "leitlinien_checkliste_hkp"),
 
     # — Angehörige / Anleitung —
     "mdqpr-haeusliche-krankenpflege-4-einbeziehung-und-anleitung-releva": ("anleitungsplan_angehoerige", "angehoerigen_kommunikationsprotokoll"),
@@ -152,17 +176,18 @@ GENERATOR_VORLAGEN: dict[str, tuple[str, ...]] = {
 
     # — AKI / pHKP —
     "mdqpr-aki-rl-g-ba-ausserklinische-intensivpflege-richtlinie-aki-rl": ("aki_aufnahmedokumentation", "aki_risikoplan"),
-    "digab-empfehlung-1-zu-1-aki": ("aki_risikoplan",),
+    # Kernnachweis der 1:1-Versorgung ist die lueckenlose Besetzung (Dienstplan)
+    # plus Qualifikation; der Risikoplan deckt nur den Notfallkonzept-Teil.
+    "digab-empfehlung-1-zu-1-aki": ("dienst_tourenplan", "qualifikationsmatrix", "aki_risikoplan"),
     "mdqpr-richtlinie-ueber-die-vero-hkp-richtlinie-nr-27a-psychiatrisc": ("phkp_aufnahmedokumentation", "phkp_krisenplan"),
     "mdqpr-rahmenvertrag-75-5-bundeseinheitliche-rahmenempfehlung-zur-p": ("phkp_aufnahmedokumentation", "fallbesprechungsprotokoll_phkp"),
-    "mdqpr-sgb-v-4-hkp-richtlinie-leistungsverzeichnis-nr-27a-psychiatr": ("phkp_aufnahmedokumentation",),
+    # Kernleistung lt. Pflicht = Krisenbewaeltigung → Krisenplan an Position 1.
+    "mdqpr-sgb-v-4-hkp-richtlinie-leistungsverzeichnis-nr-27a-psychiatr": ("phkp_krisenplan", "phkp_aufnahmedokumentation"),
     "mdqpr-sgb-v-3-aerztliche-verordnung-der-phkp-inkl-behandlungsplan": ("phkp_aufnahmedokumentation",),
 
     # — Personal / Fortbildung / Rollen-Dokumente —
     "pflichtfortbildung-fachkraefte": ("fortbildungsplan", "fortbildungsnachweis_register"),
     "rolle-pdl-fortbildung": ("fortbildungsplan",),
-    "pflegekammer-mitgliedschaft-fortbildung-rlp": ("fortbildungsplan",),
-    "berufsordnung-pflege-kammer": ("fortbildungsplan",),
     "dguv-v1-unterweisung-jaehrlich": ("fortbildungsnachweis_register",),
     "sgb-xi-§71-pdl-qualifikation-bestellung": ("stellenbeschreibung", "organigramm"),
     "pdl-stellvertretung-dauerhaft": ("stellenbeschreibung",),
@@ -171,10 +196,11 @@ GENERATOR_VORLAGEN: dict[str, tuple[str, ...]] = {
     "rolle-pdl-anwesenheit": ("dienst_tourenplan",),
     "mdqpr-1b-sgb-xi-71-staendige-verantwortung-einer-ausgebildeten-pflege": ("organigramm", "dienst_tourenplan"),
     "mdqpr-sgb-xi-71-staendige-verantwortung-einer-ausgebildeten-pflege": ("organigramm", "dienst_tourenplan"),
-    "rolle-inhaber-traegerverantwortung": ("organigramm",),
     "pflbg-vorbehaltene-taetigkeiten-§4": ("qualifikationsmatrix",),
     "rolle-pflegefachkraft-vorbehaltene-taetigkeiten-§4-pflbg": ("qualifikationsmatrix",),
-    "mdqpr-rahmenvertrag-75-10-schriftliche-regelungen-fuer-den-umgang": ("verfahrensanweisung_sop", "qualifikationsmatrix"),
+    # Pflicht = schriftliche Regelungen fuer NOTFAELLE → Notfall-/Eskalationsplan
+    # zuerst; qualifikationsmatrix war themenfremd (Audit 2026-06-12, #15).
+    "mdqpr-rahmenvertrag-75-10-schriftliche-regelungen-fuer-den-umgang": ("notfallplan", "verfahrensanweisung_sop"),
 
     # — Arbeitsschutz-SOPs (intern dokumentierbar) —
     "gefstoffv-verzeichnis-betriebsanweisung": ("verfahrensanweisung_sop",),
@@ -194,11 +220,19 @@ GENERATOR_VORLAGEN: dict[str, tuple[str, ...]] = {
     "abrechnungsbetrug-strafrecht": ("risikomanagement_konzept", "verfahrensanweisung_sop"),
 
     # — Tagespflege / Betreuung 1b —
-    "tagespflege-bewegungs-und-beschaeftigungsangebot": ("betreuungsplanung_1b", "betreuungsverlaufsdokumentation"),
+    # Tagespflege laeuft als Pruefteil 1a — die frueheren ONLY_1B-Templates wurden
+    # fuer genau diese Orgs weggefiltert (leere Anzeige) und waren zudem § 36 statt
+    # § 43b (Audit 2026-06-12, #4). SOP = Aktivierungskonzept, Nachweis = Tagesdoku.
+    "tagespflege-bewegungs-und-beschaeftigungsangebot": ("verfahrensanweisung_sop", "leistungsnachweis"),
     "mdqpr-1b-sgb-xi-2-2-sgb-xi-selbstbestimmung-wuensche-zur-gestaltung-d": ("betreuungsplanung_1b",),
     "mdqpr-sgb-xi-2-2-sgb-xi-selbstbestimmung-wuensche-zur-gestaltung-d": ("pflegeplanung",),
     "mdqpr-1b-sgb-xi-11-wertgrundlage-humane-aktivierende-pflege-selbstbes": ("betreuungsplanung_1b",),
     "mdqpr-sgb-xi-11-qualitaetsgrundsatz-humane-und-aktivierende-pflege": ("pflegeplanung",),
+
+    # — Personalbemessung —
+    # Verbandsempfehlung nennt ein vorzuhaltendes Konzept → als SOP dokumentierbar;
+    # stand vorher inkonsistent auf nicht-sinnvoll ("kein Dokument noetig").
+    "dgsmp-pebem-personalbemessung": ("verfahrensanweisung_sop",),
 }
 
 # ── Pflichten ohne interne Vorlage: extern beschaffen oder kein Dokument ─────
@@ -233,6 +267,17 @@ BESCHAFFUNG: dict[str, Beschaffung] = {
 
     # Personen-Nachweise Dritter (Zeugnisse, Behörden, Impfungen)
     "masernschutz-nachweis-pflege": "extern",
+    # Kammer-/Behoerden-Nachweise: Mitgliedsbescheinigung, Punkte-Zertifikate,
+    # Meldebestaetigungen stellt die Kammer aus — ein interner Fortbildungsplan
+    # belegt nichts davon (Audit 2026-06-12, #9-11).
+    "pflegekammer-mitgliedschaft-fortbildung-rlp": "extern",
+    "berufsordnung-pflege-kammer": "extern",
+    # Traegerakte = Fuehrungszeugnis, Unbedenklichkeits-/Bonitaetsbescheinigungen
+    # (alles Dritte); ein Organigramm suggeriert nur Erledigung.
+    "rolle-inhaber-traegerverantwortung": "extern",
+    # § 37.3-Nachweis ist der bundeseinheitliche GKV-SV-Beratungsbogen — ein
+    # internes Protokoll akzeptieren Kasse/MD nicht (Audit 2026-06-12, #2).
+    "pflegeberatung-37-3-sgbxi": "extern",
     "erweitertes-fuehrungszeugnis-§72a": "extern",
     "fuehrungszeugnis-einsicht": "extern",
     "ausland-pflegekraefte-anerkennungsverfahren": "extern",
@@ -336,10 +381,12 @@ BESCHAFFUNG: dict[str, Beschaffung] = {
     "mdqpr-1b-sozialgesetzbuch-sgb-e-11-pflicht-zu-pflege-nach-allgemein-a": "nicht-sinnvoll",
     "mdqpr-sgb-xi-37-37-abs-3-3a-sgb-xi-beratungsbesuch-verwandt-aber-n": "nicht-sinnvoll",
     "mdqpr-sgb-v-33-33-sgb-v-hilfsmittel-versorgungsanspruch-inkl-ausbi": "nicht-sinnvoll",
-    "mdqpr-1b-qualitaetspruefungs-rich-qpr-ambulante-pflege-teil-1a-anlage": "nicht-sinnvoll",
-    "mdqpr-qpr-qpr-richtlinie-teil-1a-pruefbogen-a-qualitaetsaspekt-2-6": "nicht-sinnvoll",
-    "dgsmp-pebem-personalbemessung": "nicht-sinnvoll",
     "ethik-kodex-icn-dbfk": "nicht-sinnvoll",
+    "mdqpr-qpr-qpr-richtlinie-teil-1a-pruefbogen-a-qualitaetsaspekt-2-6": "nicht-sinnvoll",
+    # Negativ-Befund (§ 23 IfSG ambulant nicht einschlaegig) — wie die
+    # §114/§115-Geschwister reines Rechtsgrundlagen-Wissen; ein Hygieneplan-
+    # Template suggerierte Handlungsbedarf, den die Pflicht gerade verneint.
+    "mdqpr-1b-ifsg-23-infektionshygiene-nach-stand-der-medizinischen-wisse": "nicht-sinnvoll",
 }
 
 

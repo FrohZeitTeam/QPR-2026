@@ -566,6 +566,17 @@ REGISTRY: list[TemplateDef] = [
         type_label="Nachweis / Medikation",
     ),
     TemplateDef(
+        id="btm_bestandsblatt", title="BtM-Bestands- und Nachweisblatt",
+        doc_type="sonstiges", qb_key="QB3", template="btm_bestandsblatt.html.j2",
+        classification="TEMPLATE",
+        description=(
+            "Lückenlose BtM-Nachweisführung je Person und Betäubungsmittel: Zugang, "
+            "Abgang/Verwurf, Restbestand, Bestandskontrolle, Rückgabe/Vernichtung "
+            "(BtMVV; 3 Jahre aufzubewahren). Der Medikamentenplan allein genügt nicht."
+        ),
+        type_label="Nachweis / Betäubungsmittel",
+    ),
+    TemplateDef(
         id="wunddokumentation", title="Wunddokumentation",
         doc_type="sonstiges", qb_key="QB3", template="wunddokumentation.html.j2",
         classification="TEMPLATE",
@@ -935,6 +946,7 @@ _ONLY_1A_EXPLICIT = {
     "pflegeplanung",                # PESR-Pflegeplanung (klinisch); 1b nutzt betreuungsplanung_1b
     "anleitungsplan_patient",       # Selbstpflegeförderung (HKP-Anleitung) — kein 1b-Pendant
     "leitlinien_nutzungsnachweis",  # Expertenstandards/Leitlinien §113a SGB XI (Pflegeeinrichtung)
+    "btm_bestandsblatt",            # BtM = Behandlungspflege; 1b gibt keine BtM (wie medikamentenplan)
 }
 
 _ONLY_1A_SLOT_DERIVED: set[str] | None = None

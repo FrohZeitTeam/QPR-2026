@@ -69,3 +69,28 @@ def test_coverage_kennzahlen():
     assert stats["mit_generator_vorlage"] >= 80, stats
     assert stats["extern"] >= 60, stats
     assert stats["nicht_sinnvoll"] >= 20, stats
+
+
+def test_kein_eintrag_laeuft_fuer_seine_zielgruppe_leer():
+    """Audit 2026-06-12, Befunde #3/#4: Sind ALLE Vorlagen einer Pflicht für den
+    Prüfteil ihrer Zielgruppe gesperrt (ONLY_1A/ONLY_1B), filtert die API sie weg
+    und die Org sieht weder Vorlage noch Beschaffungs-Hinweis — stille Leerstelle.
+
+    Konvention: Pflicht-IDs mit Präfix ``mdqpr-1b-`` zielen auf 1b-Orgs
+    (Betreuungsdienste), alle übrigen müssen mindestens eine 1a-fähige
+    Vorlage behalten.
+    """
+    ids_1a = {t.id for t in list_templates("1a")}
+    ids_1b = {t.id for t in list_templates("1b")}
+    for pid, tpl_keys in atm.GENERATOR_VORLAGEN.items():
+        keys = set(tpl_keys)
+        if pid.startswith("mdqpr-1b-"):
+            assert keys & ids_1b, (
+                f"{pid}: alle Vorlagen {sorted(keys)} sind 1a-only — "
+                "eine 1b-Org sieht hier gar nichts"
+            )
+        else:
+            assert keys & ids_1a, (
+                f"{pid}: alle Vorlagen {sorted(keys)} sind 1b-only — "
+                "eine 1a-Org (auch Tagespflege!) sieht hier gar nichts"
+            )
