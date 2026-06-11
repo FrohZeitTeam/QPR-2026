@@ -26,8 +26,12 @@ router = APIRouter(prefix="/api/cockpit/branding", tags=["branding"])
 
 
 def _to_response(org) -> BrandingResponse:
+    # Anzeige bevorzugt die data-URL (Konsolidierung #264): sie lebt in der
+    # DB und überlebt Container-Rebuilds — die /static-Datei tat das nicht
+    # (R15: Logo-404 nach Deploy). data-URLs funktionieren in <img> direkt.
+    logo = getattr(org, "logo_data_url", None) or getattr(org, "logo_url", None)
     return BrandingResponse(
-        logo_url=getattr(org, "logo_url", None),
+        logo_url=logo,
         primary_color=getattr(org, "primary_color", None),
         secondary_color=getattr(org, "secondary_color", None),
         header_text=getattr(org, "header_text", None),
@@ -101,8 +105,18 @@ async def upload_branding_logo(
             ),
         )
 
+    # EINE Quelle der Wahrheit (#264): erst durch den gehärteten Sanitizer
+    # (Magic-Bytes + SVG-Filter), dann derselbe gefilterte Payload als
+    # /static-Datei (UI) UND als data-URL (PDF-Briefkopf, DB-persistent).
+    # Vorher brandete dieser Upload nur die Cockpit-Vorschau — die PDFs
+    # nutzten ein zweites, verstecktes Logo unter /konto (R15/R16-Befund).
+    import base64
+
+    from app.services.logo_sanitizer import sanitize_logo
+
     try:
-        mime, public_url = branding_service.save_logo(raw, ctx.org_id)
+        mime, payload = sanitize_logo(raw)
+        _, public_url = branding_service.save_logo(payload, ctx.org_id)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -110,6 +124,10 @@ async def upload_branding_logo(
     if org is None:  # pragma: no cover — defensive
         raise HTTPException(status_code=404, detail="Organisation nicht gefunden")
     org = branding_repository.set_logo_url(db, org, public_url)
+    org.logo_data_url = f"data:{mime};base64,{base64.b64encode(payload).decode()}"
+    db.add(org)
+    db.commit()
+    db.refresh(org)
 
     audit_service.log(
         db,
@@ -135,6 +153,12 @@ def delete_branding_logo(
 
     branding_service.delete_logo(ctx.org_id)
     org = branding_repository.set_logo_url(db, org, None)
+    # Konsolidierung #264: auch das PDF-Logo leeren — ein Entfernen-Klick
+    # entfernt das Logo überall.
+    org.logo_data_url = None
+    db.add(org)
+    db.commit()
+    db.refresh(org)
 
     audit_service.log(
         db,

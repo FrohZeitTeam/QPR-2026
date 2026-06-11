@@ -127,15 +127,20 @@ def isolated_static(monkeypatch, tmp_path):
     return base
 
 
-def test_upload_png_logo_succeeds(client, onboarded_org, isolated_static):
+def test_upload_png_logo_succeeds(client, onboarded_org, isolated_static, db_session):
     r = client.post(
         "/api/cockpit/branding/logo",
         files={"file": ("logo.png", _PNG_HEADER, "image/png")},
     )
     assert r.status_code == 200, r.text
     body = r.json()
-    assert body["logo_url"] is not None
-    assert body["logo_url"].endswith("/logo.png")
+    # Response liefert seit #264 die DB-persistente data-URL (überlebt
+    # Container-Rebuilds); der /static-Dateipfad lebt im Org-Feld weiter.
+    assert body["logo_url"].startswith("data:image/png;base64,")
+    from app.models.organization import Organization
+
+    org = db_session.query(Organization).first()
+    assert org.logo_url.endswith("/logo.png")
     # Datei tatsächlich im tmp-Verzeichnis abgelegt
     files = list(isolated_static.rglob("logo.png"))
     assert len(files) == 1
@@ -148,7 +153,8 @@ def test_upload_jpg_logo_succeeds(client, onboarded_org, isolated_static):
         files={"file": ("logo.jpg", _JPG_HEADER, "image/jpeg")},
     )
     assert r.status_code == 200, r.text
-    assert r.json()["logo_url"].endswith("/logo.jpg")
+    assert r.json()["logo_url"].startswith("data:image/jpeg;base64,")
+    assert len(list(isolated_static.rglob("logo.jpg"))) == 1
 
 
 def test_upload_svg_logo_succeeds(client, onboarded_org, isolated_static):
@@ -157,7 +163,8 @@ def test_upload_svg_logo_succeeds(client, onboarded_org, isolated_static):
         files={"file": ("logo.svg", _SVG_BYTES, "image/svg+xml")},
     )
     assert r.status_code == 200, r.text
-    assert r.json()["logo_url"].endswith("/logo.svg")
+    assert r.json()["logo_url"].startswith("data:image/svg+xml;base64,")
+    assert len(list(isolated_static.rglob("logo.svg"))) == 1
 
 
 def test_upload_rejects_non_image_even_with_image_mime(
@@ -363,3 +370,58 @@ def test_upload_rejects_svg_that_cannot_be_sanitised(
         files={"file": ("broken.svg", broken, "image/svg+xml")},
     )
     assert r.status_code == 400, r.text
+
+
+def test_logo_upload_setzt_auch_pdf_logo(client, onboarded_org, isolated_static, db_session):
+    """Konsolidierung #264 (R15/R16): EIN Upload brandet UI UND PDFs.
+
+    Vorher speiste der Branding-Upload nur die /static-Vorschau, während die
+    PDFs ein zweites Logo (org.logo_data_url) nutzten.
+    """
+    import base64
+
+    from app.models.organization import Organization
+
+    r = client.post(
+        "/api/cockpit/branding/logo",
+        files={"file": ("logo.png", _PNG_HEADER, "image/png")},
+    )
+    assert r.status_code == 200, r.text
+
+    org = db_session.query(Organization).first()
+    assert org.logo_data_url is not None
+    assert org.logo_data_url.startswith("data:image/png;base64,")
+    assert base64.b64decode(org.logo_data_url.split(",", 1)[1]) == _PNG_HEADER
+
+    # GET liefert die persistente data-URL (überlebt Container-Rebuilds).
+    body = client.get("/api/cockpit/branding").json()
+    assert body["logo_url"].startswith("data:image/png;base64,")
+
+
+def test_logo_delete_leert_beide_quellen(client, onboarded_org, isolated_static, db_session):
+    from app.models.organization import Organization
+
+    client.post(
+        "/api/cockpit/branding/logo",
+        files={"file": ("logo.png", _PNG_HEADER, "image/png")},
+    )
+    r = client.delete("/api/cockpit/branding/logo")
+    assert r.status_code == 200, r.text
+
+    org = db_session.query(Organization).first()
+    assert org.logo_data_url is None
+    assert org.logo_url is None
+    assert client.get("/api/cockpit/branding").json()["logo_url"] is None
+
+
+def test_branding_get_fallback_auf_konto_logo(client, onboarded_org, db_session):
+    """Logo aus dem Konto-Upload (org.logo_data_url) erscheint auch im
+    Branding-Tab — beide Wege zeigen denselben Stand."""
+    from app.models.organization import Organization
+
+    org = db_session.query(Organization).first()
+    org.logo_data_url = "data:image/png;base64,AAAA"
+    db_session.commit()
+
+    body = client.get("/api/cockpit/branding").json()
+    assert body["logo_url"] == "data:image/png;base64,AAAA"

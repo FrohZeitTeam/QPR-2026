@@ -239,10 +239,14 @@ def sanitize_svg(raw: bytes) -> bytes:
     _scrub_element(root)
     _scrub_tree(root)
 
-    # Sicherstellen, dass der Default-Namespace erhalten bleibt (sonst rendern
-    # manche Viewer das gefilterte SVG nicht). ElementTree zieht den Namespace
-    # automatisch aus dem Tag — wir setzen ihn defensiv noch einmal.
-    if "xmlns" not in root.attrib:
+    # Default-Namespace korrekt erhalten: Wenn der Root geNAMESPACEd geparst
+    # wurde ({http://...}svg), serialisiert ElementTree xmlns selbst — via
+    # register_namespace("") als sauberes `xmlns=` statt `ns0:`-Präfixe.
+    # Ein zusätzliches manuelles xmlns-ATTRIBUT erzeugte doppeltes xmlns im
+    # Output = invalides XML, das jeder Folge-Parser ablehnt (R16-Folgefund).
+    if root.tag.startswith("{"):
+        _ETStdlib.register_namespace("", _SVG_NS)
+    elif "xmlns" not in root.attrib:
         root.set("xmlns", _SVG_NS)
 
     try:

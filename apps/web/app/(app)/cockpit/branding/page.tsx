@@ -24,7 +24,7 @@ export default function CockpitBrandingPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader
         title="Branding"
-        description="Logo, Farben und Texte pro Organisation. Wird im Cockpit-Header und -Footer angezeigt."
+        description="Logo, Farben und Texte pro Organisation. Ihr Logo erscheint im Cockpit und im Briefkopf aller generierten Dokumente (PDFs, Urkunden, Prüfungsmappe)."
       />
       {!canEdit && (
         <p className="text-sm text-gray-500">
