@@ -75,14 +75,17 @@ export function TabTemplates({
               <div className="min-w-0">
                 <p className="text-[0.9375rem] font-semibold text-petrol-800">{gv.titel}</p>
                 <p className="text-[0.8125rem] text-gray-600">
-                  Dokument-Generator · wird mit Ihren Stammdaten befüllt
+                  Öffnet mit Ihren Stammdaten befüllt — direkt anpassbar
                 </p>
               </div>
+              {/* Direkt in den Editor DIESER Vorlage — der frühere Link auf
+                  /dokumente?tab=generated landete ohne Bezug auf einer
+                  Listen-Seite (R17, Lucas-Befund). */}
               <a
-                href="/dokumente?tab=generated"
+                href={`/dokumente/drafts/${encodeURIComponent(gv.template_key)}`}
                 className="shrink-0 rounded-md bg-petrol-700 px-3.5 py-2 text-[0.8125rem] font-medium text-white hover:bg-petrol-800"
               >
-                Im Generator erstellen
+                Vorlage öffnen &amp; anpassen
               </a>
             </li>
           ))}

@@ -99,8 +99,26 @@ export default function DocumentDraftEditorPage() {
           apiFetch<Org>("/api/org").catch(() => null),
         ]);
         if (cancelled) return;
-        setDraft(d);
-        setHtml(d.content_html ?? "");
+
+        // Neuer Draft (leer) → mit der befüllten Vorlage starten statt mit
+        // einem leeren Editor (R17). Erst eine echte Nutzeränderung legt den
+        // Draft per Auto-Save an.
+        let effective = d;
+        if (!d.content_html || d.content_html.trim() === "") {
+          try {
+            const start = await apiFetch<{ content_html: string }>(
+              `/api/cockpit/document-drafts/${encodeURIComponent(templateKey)}/start-html`,
+            );
+            if (start.content_html) {
+              effective = { ...d, content_html: start.content_html };
+            }
+          } catch {
+            // Start-Inhalt ist Komfort — leerer Editor bleibt der Fallback.
+          }
+        }
+        if (cancelled) return;
+        setDraft(effective);
+        setHtml(effective.content_html ?? "");
         setOrg(o);
         setInitialLoaded(true);
       } catch (err) {

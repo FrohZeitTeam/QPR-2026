@@ -17,6 +17,7 @@ Neue Funktionen:
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
@@ -986,7 +987,18 @@ def _render_user_prompt(prompt_template: str, org_context: dict) -> str:
         return prompt_template
 
 
-def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant: VariantDef | None = None) -> dict:
+def _build_context(
+    org,
+    tdef: TemplateDef,
+    extra: dict | None,
+    doc=None,
+    variant: VariantDef | None = None,
+    *,
+    skip_ki: bool = False,
+) -> dict:
+    """skip_ki=True überspringt die KI-Aufrufe und nutzt die statischen
+    Fallback-Inhalte — für den Editor-Startinhalt (Draft) reicht das und
+    kostet weder Latenz noch Tokens."""
     from app.services import ki_service  # lazy import — kein API-Key nötig beim Import
 
     extra = extra or {}
@@ -1147,7 +1159,7 @@ def _build_context(org, tdef: TemplateDef, extra: dict | None, doc=None, variant
             if _indiv else ""
         )
 
-        if ki_service.is_enabled():
+        if not skip_ki and ki_service.is_enabled():
             for section in tdef.ki_sections:
                 key = section["key"]
                 user_prompt = _render_user_prompt(section["prompt"], org_flat) + _indiv_suffix
@@ -1259,6 +1271,25 @@ def _safe_url_fetcher(url: str):
 def build_html(tdef: TemplateDef, context: dict) -> str:
     """Rendert die Jinja2-Vorlage zu einem HTML-String."""
     return _env.get_template(tdef.template).render(**context)
+
+
+def template_start_html(org, template_id: str) -> tuple[str, str] | None:
+    """Befülltes Vorlagen-HTML als Editor-Startinhalt (Body-Fragment).
+
+    Rendert die Vorlage mit den Org-Stammdaten, OHNE KI-Aufrufe (statische
+    Fallback-Abschnitte). Der Drafts-Editor arbeitet auf Body-Fragmenten —
+    die Style-Basis legt der Preview-/Render-Pfad wieder darüber.
+
+    Returns (titel, body_html) oder None bei unbekanntem template_id.
+    """
+    tdef = get_template(template_id)
+    if tdef is None:
+        return None
+    context = _build_context(org, tdef, extra=None, skip_ki=True)
+    html = build_html(tdef, context)
+    m = re.search(r"<body[^>]*>(.*)</body>", html, re.DOTALL | re.IGNORECASE)
+    body = (m.group(1) if m else html).strip()
+    return tdef.title, body
 
 
 def render_pdf(tdef: TemplateDef, context: dict, *, watermark: bool = False) -> bytes:

@@ -97,3 +97,36 @@ def put_draft(
         updated_by=ctx.user.id,
     )
     return DocumentTemplateDraftRead.model_validate(row)
+
+
+@router.get("/{template_key}/start-html")
+def get_start_html(
+    template_key: str = Path(..., min_length=1, max_length=120),
+    ctx: CurrentContext = Depends(get_current_context),
+    db: Session = Depends(get_db),
+):
+    """Befülltes Vorlagen-HTML als Editor-Startinhalt.
+
+    Der Drawer-CTA „Vorlage öffnen & anpassen" führt in den Drafts-Editor —
+    ohne diesen Endpoint startete der Editor bei neuem Draft LEER (R17,
+    Lucas-Befund). Liefert das mit den Org-Stammdaten gerenderte Template
+    (KI-Abschnitte als statische Fallback-Texte, keine KI-Kosten), durch
+    denselben Sanitizer wie der PUT-Pfad.
+    """
+    from app.services import org_service
+    from app.services.document_generator import template_start_html
+
+    key = _validate_template_key(template_key)
+    org = org_service.get_org(db, ctx.org_id)
+    result = template_start_html(org, key)
+    if result is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Unbekannter template_key: {key}",
+        )
+    titel, body_html = result
+    return {
+        "template_key": key,
+        "titel": titel,
+        "content_html": sanitize_template_html(body_html),
+    }

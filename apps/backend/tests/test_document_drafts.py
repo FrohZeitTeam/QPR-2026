@@ -205,3 +205,21 @@ def test_pflegekraft_cannot_write_draft(client, onboarded_org):
             json={"content_html": "<p>geklaut</p>"},
         )
         assert r_put.status_code == 403
+
+
+def test_start_html_liefert_befuellte_vorlage(client, onboarded_org):
+    """R17: Drawer-CTA → Editor startet mit der befüllten Vorlage, nicht leer."""
+    r = client.get("/api/cockpit/document-drafts/hygieneplan/start-html")
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["template_key"] == "hygieneplan"
+    assert body["titel"]
+    html = body["content_html"]
+    assert len(html) > 500
+    # Mit Org-Stammdaten gerendert (Org-Name aus der onboarded_org-Fixture)
+    assert "<body" not in html.lower()  # Body-Fragment, kein Voll-Dokument
+
+
+def test_start_html_unbekanntes_template_404(client, onboarded_org):
+    r = client.get("/api/cockpit/document-drafts/gibt-es-nicht/start-html")
+    assert r.status_code == 404
