@@ -102,6 +102,25 @@ def build_plan_pdf(db: Session, org_id: int, assessment_id: int) -> bytes:
     c.setFont("Helvetica-Bold", 20)
     c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "QM-Cockpit")
+
+    # Org-Logo oben rechts (Individualisierung, R16 — „Logo auf allen
+    # generierten Dokumenten").
+    if org is not None:
+        from app.services.fortbildung_cert_service import _logo_image
+
+        _img = _logo_image(org)
+        if _img is not None:
+            try:
+                _iw, _ih = _img.getSize()
+                _scale = min((4.5 * cm) / _iw, (1.8 * cm) / _ih)
+                _w, _h = _iw * _scale, _ih * _scale
+                c.drawImage(
+                    _img, PAGE_W - MARGIN_RIGHT - _w, PAGE_H - 1.5 * cm - _h,
+                    width=_w, height=_h, mask="auto",
+                )
+            except Exception:
+                pass
+
     c.setFont("Helvetica-Bold", 14)
     c.setFillColor(colors.black)
     c.drawString(MARGIN_LEFT, PAGE_H - 3.4 * cm, "Maßnahmenplan")

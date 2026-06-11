@@ -236,6 +236,23 @@ def _truncate_label(text: str, max_chars: int = 45) -> str:
     return text[: max_chars - 1] + "…"
 
 
+def _fit_text(text: str, font: str, size: float, max_width: float) -> str:
+    """Kürzt `text` pixelgenau auf `max_width` Punkte (mit Ellipse).
+
+    Zeichen-basierte Kürzung ([:N]) reicht nicht: proportionale Fonts laufen
+    bei langen Titeln unter die Nachbarspalte (R16-Design: „Aspe0%kte" auf dem
+    Mappen-Deckblatt).
+    """
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+
+    if stringWidth(text, font, size) <= max_width:
+        return text
+    ell = "…"
+    while text and stringWidth(text + ell, font, size) > max_width:
+        text = text[:-1]
+    return text + ell if text else ell
+
+
 def _expiry_warning(valid_until: date | None) -> str:
     if valid_until is None:
         return ""
@@ -284,6 +301,29 @@ def _build_cover_pdf(
     c.setFont("Helvetica-Bold", 20)
     c.setFillColor(design.PRIMARY)
     c.drawString(MARGIN_LEFT, PAGE_H - 2.5 * cm, "QM-Cockpit")
+
+    # Org-Logo oben rechts (Individualisierung, R16) — gemeinsamer Helper aus
+    # fortbildung_cert_service (kapselt data-url-Parsing, SVG → None).
+    if org is not None:
+        from app.services.fortbildung_cert_service import _logo_image
+
+        _img = _logo_image(org)
+        if _img is not None:
+            try:
+                _iw, _ih = _img.getSize()
+                _scale = min((4.5 * cm) / _iw, (1.8 * cm) / _ih)
+                _w, _h = _iw * _scale, _ih * _scale
+                c.drawImage(
+                    _img,
+                    PAGE_W - MARGIN_RIGHT - _w,
+                    PAGE_H - 1.5 * cm - _h,
+                    width=_w,
+                    height=_h,
+                    mask="auto",
+                )
+            except Exception:
+                # Ein kaputtes Logo darf das Deckblatt nie crashen.
+                pass
 
     c.setFont("Helvetica-Bold", 14)
     c.setFillColor(colors.black)
@@ -422,7 +462,12 @@ def _build_cover_pdf(
 
         c.setFont("Helvetica", 9)
         c.setFillColor(colors.black)
-        c.drawString(col_qb, y, f"{qb_k} — {qb_t}"[:52])
+        # Pixelgenau auf die Spaltenbreite kürzen — lange QB-Titel liefen
+        # sonst unter die %-Spalte (R16-Design-Befund).
+        c.drawString(
+            col_qb, y,
+            _fit_text(f"{qb_k} — {qb_t}", "Helvetica", 9, col_pct - col_qb - 8),
+        )
         c.setFillColor(_b_col)
         c.setFont("Helvetica-Bold", 9)
         c.drawString(col_pct, y, f"{b_pct} %")
@@ -444,7 +489,8 @@ def _build_cover_pdf(
         c.setFont("Helvetica-Bold", 10)
         c.setFillColor(design.PRIMARY)
         c.drawString(MARGIN_LEFT, y, "Prüfungskritische Lücken / Offene Punkte")
-        y -= 0.1 * cm
+        # Voller Zeilenabstand — die Legende stand sonst IN der Überschrift.
+        y -= 0.45 * cm
         c.setFont("Helvetica-Oblique", 7.5)
         c.setFillColor(design.TEXT_MUTED)
         c.drawString(MARGIN_LEFT, y,
@@ -475,11 +521,21 @@ def _build_cover_pdf(
                 vus = [d.get("valid_until") for d in sg["documents"] if d.get("valid_until")]
                 if vus:
                     vu_info = f" (bis {vus[0]})"
+            # Status-Badge und Text in getrennten Spalten — der Leerzeichen-
+            # Einzug war schmaler als „[NICHT FREIGEG.]" und wurde überdruckt
+            # (R16-Design: „[FEHLQB1 …").
+            label_col_w = 3.2 * cm
             c.setFillColor(colors.HexColor(hex_col))
-            c.drawString(MARGIN_LEFT, y, f"  [{lbl}]")
+            c.drawString(MARGIN_LEFT, y, f"[{lbl}]")
             c.setFillColor(colors.black)
-            line_text = f"            {qb_d} · {title}{kind_suffix}{vu_info}"
-            c.drawString(MARGIN_LEFT, y, line_text[:95])
+            text_x = MARGIN_LEFT + label_col_w
+            c.drawString(
+                text_x, y,
+                _fit_text(
+                    f"{qb_d} · {title}{kind_suffix}{vu_info}",
+                    "Helvetica", 9, PAGE_W - MARGIN_RIGHT - text_x,
+                ),
+            )
             y -= 0.38 * cm
         y -= 0.2 * cm
 
