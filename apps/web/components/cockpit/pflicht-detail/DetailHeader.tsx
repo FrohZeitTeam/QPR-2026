@@ -22,7 +22,6 @@
 import type { PflichtMitStatus } from "@/hooks/useAtlasPflichten";
 import { Badge } from "@/components/ui";
 import { TierBadge } from "../TierBadge";
-import { StatusBadge } from "../StatusBadge";
 
 export type Reifegrad = "freigegeben" | "in-review" | "entwurf";
 
@@ -162,10 +161,11 @@ export function DetailHeader({
         {pflicht.titel}
       </h2>
 
+      {/* Status lebt prominent in der EmpfehlungsKarte direkt darunter —
+          hier nur noch die ruhigen Einordnungs-Chips. */}
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-600">
         <TierBadge tier={pflicht.tier} />
         <Badge tone="gray">{kategorieLabel(pflicht.kategorie)}</Badge>
-        <StatusBadge status={pflicht.status} />
       </div>
     </header>
   );

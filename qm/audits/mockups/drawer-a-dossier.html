@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Mockup — Pflicht-Drawer „Dossier" (Variante A)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --petrol-100:#D6EAF8;
+    --cta:#2471A3; --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#3a4654;color:var(--ink);}
+  .warn{position:sticky;top:0;z-index:99;background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#92400E;font-size:13px;font-weight:600;text-align:center;padding:7px 12px;}
+  .stage{position:relative;height:920px;background:linear-gradient(120deg,#2c3a47,#46586a);overflow:hidden;}
+  .ghost{position:absolute;inset:0;opacity:.25;background:
+    repeating-linear-gradient(0deg,transparent 0 90px,#fff2 90px 92px),
+    repeating-linear-gradient(90deg,transparent 0 230px,#fff2 230px 232px);}
+  /* Drawer */
+  .drawer{position:absolute;top:0;right:0;bottom:0;width:680px;background:#fff;box-shadow:-30px 0 80px rgba(0,0,0,.4);display:flex;flex-direction:column;}
+
+  /* Kopf: Trust zuerst */
+  .head{padding:24px 28px 0;border-bottom:1px solid var(--line);}
+  .trustline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;}
+  .seal{display:inline-flex;align-items:center;gap:7px;background:rgba(30,132,73,.08);border:1px solid rgba(30,132,73,.25);color:var(--a);font-weight:700;border-radius:999px;padding:5px 12px;}
+  .seal svg{flex:none}
+  .trustline .src{color:var(--muted);}
+  h1{font-size:21px;line-height:1.3;letter-spacing:-.01em;color:var(--petrol-900);margin:12px 0 10px;padding-right:48px;}
+  .meta{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted);padding-bottom:14px;}
+  .meta .chip{display:inline-flex;align-items:center;gap:6px;}
+  .dotA{width:9px;height:9px;border-radius:50%;background:var(--b);}
+  .close{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;font-size:16px;}
+
+  /* Status-Karte prominent */
+  .statusrow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--petrol-050);border:1px solid var(--petrol-100);border-radius:14px;padding:14px 18px;margin:0 28px;transform:translateY(50%);}
+  .statusrow .lbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--petrol-700);}
+  .statusrow .val{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--petrol-900);}
+  .statusrow .val .dot{width:11px;height:11px;border-radius:50%;background:var(--b);}
+  .statusrow .why{font-size:12px;color:var(--muted);margin-top:3px;}
+  .btn{background:#fff;border:1.5px solid var(--cta);color:var(--cta);font-weight:700;font-size:13px;border-radius:10px;padding:10px 16px;white-space:nowrap;}
+
+  /* Body */
+  .body{flex:1;overflow:auto;padding:54px 28px 24px;}
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+  .tab{padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;}
+  .tab.on{color:var(--petrol-700);border-color:var(--petrol-700);}
+  .tab .n{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--petrol-050);color:var(--petrol-700);font-size:10.5px;font-weight:800;margin-left:5px;padding:0 4px;}
+
+  h2{font-size:14.5px;color:var(--petrol-900);display:flex;align-items:center;gap:8px;margin:0 0 10px;}
+  h2 .bullet{width:7px;height:7px;border-radius:50%;background:var(--petrol-700);}
+  .prose{font-size:14px;line-height:1.7;color:#34404d;}
+  .prose b{color:var(--petrol-900);}
+
+  /* Quelle als Zitat-Karte */
+  .quelle{margin:20px 0;border-left:3px solid var(--petrol-700);background:linear-gradient(90deg,var(--petrol-050),#fff 70%);border-radius:0 12px 12px 0;padding:14px 16px;position:relative;}
+  .quelle .q-k{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--petrol-700);}
+  .quelle .q-t{font-size:14px;font-weight:700;color:var(--petrol-900);margin:4px 0 2px;}
+  .quelle .q-m{font-size:12px;color:var(--muted);}
+  .quelle .copy{position:absolute;top:12px;right:12px;font-size:11.5px;font-weight:700;color:var(--cta);border:1px solid var(--petrol-100);background:#fff;border-radius:8px;padding:5px 10px;}
+  .quelle a{color:var(--cta);font-size:12.5px;text-decoration:none;font-weight:600;}
+
+  /* Aufgaben-Checkliste statt Fließtext-Wand */
+  .tasks{display:flex;flex-direction:column;gap:9px;margin-top:12px;}
+  .task{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13.5px;line-height:1.55;color:#34404d;}
+  .task .ic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--petrol-050);color:var(--petrol-700);font-weight:800;font-size:12px;}
+  .task b{color:var(--petrol-900);}
+
+  /* Footer: eine ruhige Aktionszeile */
+  .foot{border-top:1px solid var(--line);background:#FAFBFC;padding:14px 28px;display:flex;align-items:center;gap:12px;}
+  .foot .primary{background:var(--cta);border:0;color:#fff;font-weight:800;font-size:13.5px;border-radius:10px;padding:11px 18px;}
+  .foot .ghostbtn{background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:600;font-size:13px;border-radius:10px;padding:10px 14px;}
+  .foot .hint{margin-left:auto;font-size:11.5px;color:var(--muted);font-style:italic;}
+</style>
+</head>
+<body>
+<div class="warn">⚠︎ Layout-Mockup „Drawer A — Dossier" — Inhalte sind Platzhalter, es geht um Design &amp; Layout.</div>
+<div class="stage">
+  <div class="ghost"></div>
+  <aside class="drawer">
+    <button class="close" aria-label="Schließen">✕</button>
+
+    <div class="head">
+      <div class="trustline">
+        <span class="seal">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1 2.5 3v3.4c0 2.8 2 5.4 4.5 6 2.5-.6 4.5-3.2 4.5-6V3L7 1Z" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 7.2l1.5 1.5 2.9-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Juristisch geprüft · 03.06.2026
+        </span>
+        <span class="src">ArbMedVV § 4 · Anhang Teil 2</span>
+      </div>
+      <h1>Arbeitsmedizinische Pflichtvorsorge bei Tätigkeiten mit biologischen Arbeitsstoffen (Schutzstufe 3/4)</h1>
+      <div class="meta">
+        <span class="chip"><span class="dotA"></span>Anlassbezogen (später)</span>
+        <span class="chip">Priorität: hoch</span>
+        <span class="chip">Arbeitsschutz</span>
+      </div>
+    </div>
+
+    <!-- Status-Karte halb über der Kopf-Kante -->
+    <div class="statusrow">
+      <div>
+        <div class="lbl">Ihr Status</div>
+        <div class="val"><span class="dot"></span>Anlassbezogen (später)</div>
+        <div class="why">Empfehlung des Cockpits — weil Ihr Profil „ambulante Pflege, 14 MA" passt.</div>
+      </div>
+      <button class="btn">Status anpassen</button>
+    </div>
+
+    <div class="body">
+      <nav class="tabs">
+        <span class="tab on">Was zu tun</span>
+        <span class="tab">Warum gilt das?</span>
+        <span class="tab">Vorlagen <span class="n">2</span></span>
+        <span class="tab">Sanktion</span>
+        <span class="tab">Verwandte <span class="n">3</span></span>
+        <span class="tab">Verlauf <span class="n">1</span></span>
+      </nav>
+
+      <h2><span class="bullet"></span>Was ist zu tun</h2>
+      <div class="tasks">
+        <div class="task"><span class="ic">1</span><span><b>Betriebsarzt beauftragen:</b> Pflichtvorsorge für alle Mitarbeitenden mit Kontakt zu Körperflüssigkeiten unter Schutzstufe 3/4 veranlassen.</span></div>
+        <div class="task"><span class="ic">2</span><span><b>Vorsorge-Kartei führen:</b> Teilnahme je Person mit Datum dokumentieren — die Bescheinigung gehört in die Personalakte.</span></div>
+        <div class="task"><span class="ic">3</span><span><b>Fristen überwachen:</b> Nachvorsorge gemäß ärztlicher Empfehlung — das Cockpit erinnert automatisch.</span></div>
+      </div>
+
+      <div class="quelle">
+        <button class="copy">Zitat kopieren</button>
+        <div class="q-k">Primärquelle</div>
+        <div class="q-t">Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)</div>
+        <div class="q-m">§ 4 i. V. m. Anhang Teil 2 · Fassung vom 12.07.2019 · zuletzt geprüft 03.06.2026</div>
+        <a href="#">www.gesetze-im-internet.de/arbmedvv →</a>
+      </div>
+    </div>
+
+    <div class="foot">
+      <button class="primary">Vorlage erzeugen (2)</button>
+      <button class="ghostbtn">An Mitarbeiter:in delegieren</button>
+      <span class="hint">Zuletzt angepasst am 11.06.2026 von Ihnen</span>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

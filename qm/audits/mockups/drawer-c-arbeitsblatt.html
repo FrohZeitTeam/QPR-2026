@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Mockup — Pflicht-Drawer „Arbeitsblatt" (Variante C)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --petrol-100:#D6EAF8;
+    --cta:#2471A3; --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#3a4654;color:var(--ink);}
+  .warn{position:sticky;top:0;z-index:99;background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#92400E;font-size:13px;font-weight:600;text-align:center;padding:7px 12px;}
+  .stage{position:relative;height:920px;background:linear-gradient(120deg,#2c3a47,#46586a);overflow:hidden;}
+  .drawer{position:absolute;top:0;right:0;bottom:0;width:860px;background:#fff;box-shadow:-30px 0 80px rgba(0,0,0,.4);display:flex;flex-direction:column;}
+
+  .head{padding:20px 26px 14px;border-bottom:1px solid var(--line);position:relative;}
+  .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;}
+  .kicker{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);}
+  .kicker .ok{color:var(--a);font-weight:700;display:inline-flex;align-items:center;gap:6px;}
+  h1{font-size:19.5px;line-height:1.32;color:var(--petrol-900);margin-top:7px;padding-right:46px;letter-spacing:-.01em;}
+
+  .cols{flex:1;display:grid;grid-template-columns:1fr 280px;overflow:hidden;}
+  .main{overflow:auto;padding:20px 26px;}
+  .rail{border-left:1px solid var(--line);background:#FAFBFC;overflow:auto;padding:18px 18px;display:flex;flex-direction:column;gap:14px;}
+
+  .tabs{display:flex;gap:4px;background:#F1F5F8;border-radius:11px;padding:4px;width:max-content;margin-bottom:18px;}
+  .tab{padding:8px 14px;font-size:13px;font-weight:700;color:var(--muted);border-radius:8px;}
+  .tab.on{background:#fff;color:var(--petrol-800,#1A5276);box-shadow:0 1px 4px rgba(14,58,79,.12);}
+
+  h2{font-size:14px;color:var(--petrol-900);margin:0 0 9px;}
+  .prose{font-size:13.5px;line-height:1.7;color:#34404d;max-width:62ch;}
+  .prose b{color:var(--petrol-900);}
+  .callout{margin-top:14px;border:1px solid rgba(183,149,11,.35);background:rgba(183,149,11,.07);border-radius:11px;padding:11px 14px;font-size:12.5px;line-height:1.6;color:#6b5605;}
+  .callout b{color:#8a6d08;}
+
+  .quelle{margin-top:18px;border-left:3px solid var(--petrol-700);background:var(--petrol-050);border-radius:0 11px 11px 0;padding:12px 15px;}
+  .quelle .k{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--petrol-700);}
+  .quelle .t{font-size:13.5px;font-weight:700;color:var(--petrol-900);margin:3px 0 1px;}
+  .quelle .m{font-size:11.5px;color:var(--muted);}
+
+  /* Rail-Karten: alles Wichtige ohne Tab-Wechsel */
+  .rcard{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;}
+  .rcard .k{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+  .status .val{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800;color:var(--petrol-900);}
+  .status .val i{width:11px;height:11px;border-radius:50%;background:var(--b);}
+  .status .why{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:5px;}
+  .status .edit{margin-top:10px;width:100%;background:#fff;border:1.5px solid var(--cta);color:var(--cta);font-weight:700;font-size:12.5px;border-radius:9px;padding:9px 0;}
+  .rbtn{display:flex;align-items:center;gap:9px;width:100%;background:var(--cta);border:0;color:#fff;font-weight:800;font-size:12.5px;border-radius:10px;padding:11px 13px;justify-content:center;}
+  .rbtn.sec{background:#fff;color:var(--petrol-700);border:1px solid var(--line);font-weight:700;}
+  .rlist{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:12px;color:#34404d;}
+  .rlist li{display:flex;gap:8px;align-items:flex-start;line-height:1.45;}
+  .rlist .d{flex:none;width:8px;height:8px;border-radius:50%;margin-top:4px;background:var(--petrol-100);border:1.5px solid var(--petrol-700);}
+  .rlist small{color:var(--muted);display:block;}
+  .sankt{font-size:12px;color:#34404d;line-height:1.55;}
+  .sankt b{color:var(--d);}
+</style>
+</head>
+<body>
+<div class="warn">⚠︎ Layout-Mockup „Drawer C — Arbeitsblatt (zweispaltig)" — Inhalte sind Platzhalter, es geht um Design &amp; Layout.</div>
+<div class="stage">
+  <aside class="drawer">
+    <div class="head">
+      <button class="close">✕</button>
+      <div class="kicker">
+        <span class="ok">✓ Juristisch geprüft · 03.06.2026</span>
+        <span>·</span><span>ArbMedVV § 4, Anhang Teil 2</span>
+        <span>·</span><span>Arbeitsschutz</span>
+      </div>
+      <h1>Arbeitsmedizinische Pflichtvorsorge bei Tätigkeiten mit biologischen Arbeitsstoffen (Schutzstufe 3/4)</h1>
+    </div>
+
+    <div class="cols">
+      <div class="main">
+        <nav class="tabs">
+          <span class="tab on">Was zu tun</span>
+          <span class="tab">Warum gilt das?</span>
+          <span class="tab">Sanktion</span>
+          <span class="tab">Verlauf</span>
+        </nav>
+
+        <h2>Was ist zu tun</h2>
+        <p class="prose">
+          Wenn Mitarbeitende mit <b>Körperflüssigkeiten unter Schutzstufe 3/4</b> arbeiten
+          (z. B. Versorgung von Patient:innen mit offener Tuberkulose), muss
+          <b>vor Aufnahme der Tätigkeit</b> eine arbeitsmedizinische Pflichtvorsorge
+          erfolgen. Sie veranlassen die Vorsorge beim Betriebsarzt, die Mitarbeitenden
+          nehmen teil — ohne Bescheinigung darf die Tätigkeit nicht ausgeübt werden.
+          Die Teilnahme dokumentieren Sie in der <b>Vorsorge-Kartei</b>.
+        </p>
+        <div class="callout">
+          <b>Für Ihren Dienst heute:</b> aktuell keine Tätigkeit der Schutzstufe 3/4 im
+          Profil — die Pflicht wird erst relevant, wenn ein solcher Versorgungsfall ansteht.
+          Das Cockpit stellt sie dann automatisch auf „Erforderlich".
+        </div>
+
+        <div class="quelle">
+          <div class="k">Primärquelle</div>
+          <div class="t">Verordnung zur arbeitsmedizinischen Vorsorge (ArbMedVV)</div>
+          <div class="m">§ 4 i. V. m. Anhang Teil 2 · Fassung 12.07.2019 · gesetze-im-internet.de</div>
+        </div>
+      </div>
+
+      <div class="rail">
+        <div class="rcard status">
+          <div class="k">Ihr Status</div>
+          <div class="val"><i></i>Anlassbezogen (später)</div>
+          <div class="why">Empfehlung aus Ihrem Profil — Ihre Einschätzung zählt: Anpassung wird im Verlauf dokumentiert.</div>
+          <button class="edit">Status anpassen</button>
+        </div>
+
+        <button class="rbtn">📄 Vorlage erzeugen (2)</button>
+        <button class="rbtn sec">📨 An Mitarbeiter:in delegieren</button>
+
+        <div class="rcard">
+          <div class="k">Sanktion bei Verstoß</div>
+          <div class="sankt">Bußgeld bis <b>30.000 €</b> (§ 9 ArbMedVV i. V. m. ArbSchG) · bei Vorsatz Straftatbestand möglich.</div>
+        </div>
+
+        <div class="rcard">
+          <div class="k">Verwandte Pflichten <span>3</span></div>
+          <ul class="rlist">
+            <li><span class="d"></span><span>Gefährdungsbeurteilung Biostoffe<small>Voraussetzung</small></span></li>
+            <li><span class="d"></span><span>Hepatitis-B-Impfangebot<small>ergänzend</small></span></li>
+            <li><span class="d"></span><span>Unterweisung BioStoffV<small>jährlich</small></span></li>
+          </ul>
+        </div>
+
+        <div class="rcard">
+          <div class="k">Verlauf <span>1</span></div>
+          <ul class="rlist">
+            <li><span class="d"></span><span>Empfehlung gesetzt: Anlassbezogen (später)<small>11.06.2026 · aus Ihrem Profil</small></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

@@ -34,7 +34,8 @@ import {
   type Reifegrad,
 } from "./pflicht-detail/DetailHeader";
 import { QuelleBox } from "./pflicht-detail/QuelleBox";
-import { DetailTabs, type DetailTabId } from "./pflicht-detail/DetailTabs";
+import { KapitelKarte } from "./pflicht-detail/KapitelKarte";
+import { EmpfehlungsKarte } from "./pflicht-detail/EmpfehlungsKarte";
 import { TabWasZuTun } from "./pflicht-detail/TabWasZuTun";
 import { TabSanktion } from "./pflicht-detail/TabSanktion";
 import { TabInferenz } from "./pflicht-detail/TabInferenz";
@@ -105,6 +106,27 @@ function mapBackendReifeToUi(reife: string | null): Reifegrad | null {
   return "entwurf";
 }
 
+/** Ampelfarbe des Status-Bands oben im Drawer (Familie wie StatusBadge). */
+function statusBandClass(status: string | null): string {
+  switch (status) {
+    case "erfuellt":
+      return "bg-green-600";
+    case "erforderlich":
+      return "bg-red-600";
+    case "klaerung-noetig":
+    case "in-arbeit":
+      return "bg-orange-500";
+    case "anlassbezogen":
+    case "anlassbezogen-spaeter":
+    case "vermutlich-erforderlich":
+      return "bg-yellow-500";
+    case "nicht-erforderlich":
+      return "bg-gray-300";
+    default:
+      return "bg-petrol-100";
+  }
+}
+
 function deriveReifegrad(detail: PflichtDetailType | null): Reifegrad {
   if (!detail) return "entwurf";
   if (detail.recherche_notiz && detail.recherche_notiz.trim().length > 0) {
@@ -125,7 +147,20 @@ export function PflichtDetail({
 }: PflichtDetailProps) {
   const { user } = useAuth();
   const isAdmin = Boolean(user?.is_admin);
-  const [activeTab, setActiveTab] = useState<DetailTabId>("was");
+  // Drawer-Redesign „Begleiter": Kapitel-Karten statt Tabs. „was" startet
+  // offen; das Override-Formular lebt als Expand in der EmpfehlungsKarte.
+  const [openKapitel, setOpenKapitel] = useState<Set<string>>(
+    () => new Set(["was"]),
+  );
+  const [statusFormOpen, setStatusFormOpen] = useState(false);
+  const toggleKapitel = useCallback((id: string) => {
+    setOpenKapitel((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
   const [adminReife, setAdminReife] = useState<string | null>(null);
   const [overrideAktiv, setOverrideAktiv] = useState<boolean>(false);
   const [reifeReloadTick, setReifeReloadTick] = useState(0);
@@ -141,7 +176,8 @@ export function PflichtDetail({
   // Detail + History parallel laden, sobald die Pflicht-ID wechselt.
   useEffect(() => {
     let cancelled = false;
-    setActiveTab("was");
+    setOpenKapitel(new Set(["was"]));
+    setStatusFormOpen(false);
     setHistoryLoading(true);
     setHistoryError(null);
     setHistory(null);
@@ -308,6 +344,8 @@ export function PflichtDetail({
         role="dialog"
         aria-labelledby="pflicht-detail-titel"
       >
+        {/* Status-Band: Ampelfarbe als Drawer-Identität (Begleiter-Redesign) */}
+        <div aria-hidden className={`h-1.5 flex-none ${statusBandClass(pflicht.status)}`} />
         <DetailHeader
           pflicht={pflicht}
           reifegrad={reifegrad}
@@ -317,161 +355,218 @@ export function PflichtDetail({
           onClose={onClose}
         />
 
-        {/* Scrollender Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        {/* Scrollender Body — Kapitel-Karten („Begleiter"-Redesign) */}
+        <div className="flex-1 space-y-3.5 overflow-y-auto bg-[#F7FAFC] px-5 py-4">
           {detailLoading && (
-            <div className="mb-4 flex items-center gap-2 text-xs text-gray-500">
-              <Spinner size={14} /> Atlas-Details werden geladen …
+            <div className="flex items-center gap-2 text-xs text-gray-500">
+              <Spinner size={14} /> Details werden geladen …
             </div>
           )}
-          {detailError && (
-            <div className="mb-4">
-              <Alert tone="error">{detailError}</Alert>
-            </div>
-          )}
+          {detailError && <Alert tone="error">{detailError}</Alert>}
 
-          {detail?.quelle && (
-            <QuelleBox
-              gesetz={detail.quelle.gesetz}
-              paragraph={detail.quelle.paragraph}
-              link={detail.quelle.link}
-              abgerufen={detail.quelle.abgerufen}
-              lokalKopie={detail.quelle.lokal_kopie}
-              fundstelle={detail.quelle.fundstelle_in_quelle}
-              fassung={detail.quelle.fassung}
-              verifiziertAm={detail.verifiziert_am}
+          <EmpfehlungsKarte
+            status={pflicht.status}
+            statusQuelle={pflicht.status_quelle}
+            begruendung={pflicht.inferenz_begruendung}
+            onConfirm={() =>
+              onOverride(
+                pflicht.id,
+                toOverrideStatus(pflicht.status),
+                "Empfehlung geprüft und bestätigt.",
+              ).then(refreshHistoryAndDetail)
+            }
+            formOpen={statusFormOpen}
+            onToggleForm={() => setStatusFormOpen((v) => !v)}
+          >
+            <OverrideForm
+              currentStatus={pflicht.status}
+              letzterOverrider={detail?.ueberschrieben_durch_email ?? null}
+              letzterOverrideAm={null}
+              onSave={async (status, grund) => {
+                await handleSaveOverride(status, grund);
+                setStatusFormOpen(false);
+              }}
+              onReset={async () => {
+                await handleReset();
+                setStatusFormOpen(false);
+              }}
             />
+          </EmpfehlungsKarte>
+
+          {isAdmin && (
+            <section
+              className={
+                reifegradFocus
+                  ? "rounded-2xl ring-2 ring-petrol-700 ring-offset-2"
+                  : ""
+              }
+            >
+              <ReifegradControl
+                pflichtId={pflicht.id}
+                current={mapBackendReifeToUi(adminReife) ?? reifegrad}
+                overrideAktiv={overrideAktiv}
+                onReifegradChanged={handleReifegradChanged}
+              />
+            </section>
           )}
 
-          <DetailTabs
-            active={activeTab}
-            onChange={setActiveTab}
-            templatesCount={templatesCount}
-            crossRefsCount={crossRefs.length}
-            auditCount={auditCount}
-            showTraceTab={isAdmin}
-            showNotizTab={isAdmin}
-          />
+          <KapitelKarte
+            icon="📋"
+            title="Was ist zu tun"
+            open={openKapitel.has("was")}
+            onToggle={() => toggleKapitel("was")}
+          >
+            <TabWasZuTun
+              beschreibung={detail?.pflicht?.beschreibung}
+              verantwortlich={detail?.pflicht?.verantwortlich ?? []}
+              frequenz={detail?.pflicht?.frequenz ?? ""}
+              ersteFaelligkeit={detail?.pflicht?.erste_faelligkeit ?? null}
+              nachweis={detail?.pflicht?.nachweis ?? null}
+              readinessQbRefs={detail?.readiness_qb_refs ?? []}
+            />
+          </KapitelKarte>
 
-          <div className="pb-6">
-            {activeTab === "was" && (
-              <>
-                {isAdmin && (
-                  <section
-                    className={
-                      "mb-6 " + (reifegradFocus ? "ring-2 ring-petrol-700 ring-offset-2 rounded-lg" : "")
-                    }
-                  >
-                    <ReifegradControl
-                      pflichtId={pflicht.id}
-                      current={mapBackendReifeToUi(adminReife) ?? reifegrad}
-                      overrideAktiv={overrideAktiv}
-                      onReifegradChanged={handleReifegradChanged}
-                    />
-                  </section>
-                )}
-                <TabWasZuTun
-                  beschreibung={detail?.pflicht?.beschreibung}
-                  verantwortlich={detail?.pflicht?.verantwortlich ?? []}
-                  frequenz={detail?.pflicht?.frequenz ?? ""}
-                  ersteFaelligkeit={detail?.pflicht?.erste_faelligkeit ?? null}
-                  nachweis={detail?.pflicht?.nachweis ?? null}
-                  readinessQbRefs={detail?.readiness_qb_refs ?? []}
+          <KapitelKarte
+            icon="💡"
+            title="Warum gilt das für Sie?"
+            open={openKapitel.has("warum")}
+            onToggle={() => toggleKapitel("warum")}
+          >
+            <TabInferenz
+              begruendung={pflicht.inferenz_begruendung}
+              abgeleiteterStatus={pflicht.status}
+              profilUnvollstaendig={pflicht.profil_unvollstaendig}
+            />
+          </KapitelKarte>
+
+          <KapitelKarte
+            icon="📄"
+            title="Passende Vorlagen"
+            count={templatesCount}
+            open={openKapitel.has("vorlagen")}
+            onToggle={() => toggleKapitel("vorlagen")}
+          >
+            <TabTemplates
+              templates={detail?.templates ?? []}
+              generatorVorlagen={detail?.generator_vorlagen ?? []}
+              vorlagenHinweis={detail?.vorlagen_hinweis ?? null}
+            />
+          </KapitelKarte>
+
+          <KapitelKarte
+            icon="⚖️"
+            title="Quelle & Sanktion"
+            open={openKapitel.has("recht")}
+            onToggle={() => toggleKapitel("recht")}
+          >
+            {detail?.quelle && (
+              <div className="mb-4">
+                <QuelleBox
+                  gesetz={detail.quelle.gesetz}
+                  paragraph={detail.quelle.paragraph}
+                  link={detail.quelle.link}
+                  abgerufen={detail.quelle.abgerufen}
+                  lokalKopie={detail.quelle.lokal_kopie}
+                  fundstelle={detail.quelle.fundstelle_in_quelle}
+                  fassung={detail.quelle.fassung}
+                  verifiziertAm={detail.verifiziert_am}
                 />
-
-                {/* Voice-Memo + Delegation: leben weiter im "Was zu tun"-Tab
-                    — sind Aktionen rund um die operative Pflicht. */}
-                <section className="mt-8">
-                  <h3 className="mb-2 text-sm font-semibold text-petrol-800">
-                    Sprachnotiz
-                  </h3>
-                  <p className="mb-2 text-xs text-gray-500">
-                    Kurz aufnehmen, transkribieren lassen und als datierte
-                    Protokoll-Notiz an diese Pflicht anhängen.
-                  </p>
-                  <VoiceRecorder
-                    pflichtId={pflicht.id}
-                    onAttached={() => {
-                      loadDetail(pflicht.id)
-                        .then((d) => setDetail(d))
-                        .catch(() => {
-                          /* Notiz ist persistiert, nur UI-Refresh tolerieren */
-                        });
-                    }}
-                  />
-                </section>
-
-                <section className="mt-8">
-                  <h3 className="mb-2 text-sm font-semibold text-petrol-800">
-                    An Mitarbeiter:in delegieren
-                  </h3>
-                  <p className="mb-2 text-xs text-gray-500">
-                    Generiert einen Self-Service-Upload-Link (gültig 14 Tage).
-                    Die MA lädt den Nachweis ohne Login hoch — Sie bestätigen
-                    ihn im Cockpit.
-                  </p>
-                  <DelegationButton
-                    pflichtId={pflicht.id}
-                    pflichtTitel={pflicht.titel}
-                  />
-                </section>
-              </>
+              </div>
             )}
+            <TabSanktion sanktion={detail?.sanktion ?? null} />
+          </KapitelKarte>
 
-            {activeTab === "sanktion" && (
-              <TabSanktion sanktion={detail?.sanktion ?? null} />
-            )}
+          <KapitelKarte
+            icon="🔗"
+            title="Verwandte Pflichten"
+            count={crossRefs.length}
+            open={openKapitel.has("verwandte")}
+            onToggle={() => toggleKapitel("verwandte")}
+          >
+            <TabCrossRefs
+              refs={crossRefs}
+              onSwitchPflicht={onSwitchPflicht}
+              relevantIds={relevantIds}
+            />
+          </KapitelKarte>
 
-            {activeTab === "inferenz" && (
-              <TabInferenz
-                begruendung={pflicht.inferenz_begruendung}
-                abgeleiteterStatus={pflicht.status}
-                profilUnvollstaendig={pflicht.profil_unvollstaendig}
+          <KapitelKarte
+            icon="🤝"
+            title="Delegieren & Notizen"
+            open={openKapitel.has("aktionen")}
+            onToggle={() => toggleKapitel("aktionen")}
+          >
+            <section>
+              <h3 className="mb-2 text-sm font-semibold text-petrol-800">
+                An Mitarbeiter:in delegieren
+              </h3>
+              <p className="mb-2 text-xs text-gray-500">
+                Generiert einen Self-Service-Upload-Link (gültig 14 Tage). Die
+                MA lädt den Nachweis ohne Login hoch — Sie bestätigen ihn im
+                Cockpit.
+              </p>
+              <DelegationButton
+                pflichtId={pflicht.id}
+                pflichtTitel={pflicht.titel}
               />
-            )}
-
-            {activeTab === "trace" && isAdmin && (
-              <InferenzTraceTab pflichtId={pflicht.id} />
-            )}
-
-            {activeTab === "templates" && (
-              <TabTemplates
-                templates={detail?.templates ?? []}
-                generatorVorlagen={detail?.generator_vorlagen ?? []}
-                vorlagenHinweis={detail?.vorlagen_hinweis ?? null}
+            </section>
+            <section className="mt-6">
+              <h3 className="mb-2 text-sm font-semibold text-petrol-800">
+                Sprachnotiz
+              </h3>
+              <p className="mb-2 text-xs text-gray-500">
+                Kurz aufnehmen, transkribieren lassen und als datierte
+                Protokoll-Notiz an diese Pflicht anhängen.
+              </p>
+              <VoiceRecorder
+                pflichtId={pflicht.id}
+                onAttached={() => {
+                  loadDetail(pflicht.id)
+                    .then((d) => setDetail(d))
+                    .catch(() => {
+                      /* Notiz ist persistiert, nur UI-Refresh tolerieren */
+                    });
+                }}
               />
-            )}
+            </section>
+          </KapitelKarte>
 
-            {activeTab === "crossrefs" && (
-              <TabCrossRefs
-                refs={crossRefs}
-                onSwitchPflicht={onSwitchPflicht}
-                relevantIds={relevantIds}
-              />
-            )}
+          <KapitelKarte
+            icon="🕘"
+            title="Verlauf"
+            count={auditCount}
+            open={openKapitel.has("verlauf")}
+            onToggle={() => toggleKapitel("verlauf")}
+          >
+            <TabAuditHistory
+              history={history}
+              loading={historyLoading}
+              error={historyError}
+            />
+          </KapitelKarte>
 
-            {activeTab === "notiz" && (
+          {isAdmin && (
+            <KapitelKarte
+              icon="🧪"
+              title="Recherche-Notiz (intern)"
+              open={openKapitel.has("notiz")}
+              onToggle={() => toggleKapitel("notiz")}
+            >
               <TabRechercheNotiz notiz={detail?.recherche_notiz ?? null} />
-            )}
+            </KapitelKarte>
+          )}
 
-            {activeTab === "audit" && (
-              <TabAuditHistory
-                history={history}
-                loading={historyLoading}
-                error={historyError}
-              />
-            )}
-          </div>
+          {isAdmin && (
+            <KapitelKarte
+              icon="🔬"
+              title="Inferenz-Trace (intern)"
+              open={openKapitel.has("trace")}
+              onToggle={() => toggleKapitel("trace")}
+            >
+              <InferenzTraceTab pflichtId={pflicht.id} />
+            </KapitelKarte>
+          )}
         </div>
-
-        {/* Sticky Override-Form */}
-        <OverrideForm
-          currentStatus={pflicht.status}
-          letzterOverrider={detail?.ueberschrieben_durch_email ?? null}
-          letzterOverrideAm={null}
-          onSave={handleSaveOverride}
-          onReset={handleReset}
-        />
       </aside>
     </div>
   );

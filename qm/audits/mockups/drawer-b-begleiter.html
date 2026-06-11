@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Mockup — Pflicht-Drawer „Begleiter" (Variante B)</title>
+<style>
+  :root{
+    --petrol-700:#1A5276; --petrol-900:#0E3A4F; --petrol-050:#EBF5FB; --petrol-100:#D6EAF8;
+    --cta:#2471A3; --a:#1E8449; --b:#B7950B; --c:#CA6F1E; --d:#A93226;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#3a4654;color:var(--ink);}
+  .warn{position:sticky;top:0;z-index:99;background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#92400E;font-size:13px;font-weight:600;text-align:center;padding:7px 12px;}
+  .stage{position:relative;height:940px;background:linear-gradient(120deg,#2c3a47,#46586a);overflow:hidden;}
+  .drawer{position:absolute;top:0;right:0;bottom:0;width:680px;background:#F7FAFC;box-shadow:-30px 0 80px rgba(0,0,0,.4);display:flex;flex-direction:column;}
+
+  /* Statusband oben: Ampel-Verlauf als Identität des Drawers */
+  .band{height:6px;background:linear-gradient(90deg,var(--b),var(--b) 60%,var(--petrol-100));}
+  .head{padding:20px 26px 16px;background:#fff;border-bottom:1px solid var(--line);position:relative;}
+  .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;}
+  .crumb{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+  h1{font-size:20px;line-height:1.32;color:var(--petrol-900);margin:8px 0 0;padding-right:44px;letter-spacing:-.01em;}
+  .pruefpill{display:inline-flex;align-items:center;gap:7px;margin-top:10px;background:rgba(30,132,73,.07);color:var(--a);font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;}
+
+  .body{flex:1;overflow:auto;padding:18px 26px 24px;display:flex;flex-direction:column;gap:14px;}
+
+  /* Karten-Stapel statt klassischer Tabs: Kapitel als Akkordeon-Karten */
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .card>header{display:flex;align-items:center;gap:11px;padding:14px 18px;font-size:14px;font-weight:700;color:var(--petrol-900);}
+  .card>header .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--petrol-050);}
+  .card>header .chev{margin-left:auto;color:var(--muted);font-size:12px;}
+  .card .inner{padding:0 18px 16px 59px;}
+
+  /* Status-Frage zuerst: „Stimmt das so?" */
+  .ask{background:#fff;border:1.5px solid var(--petrol-100);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:13px;}
+  .ask .dot{width:38px;height:38px;border-radius:12px;background:rgba(183,149,11,.12);display:grid;place-items:center;}
+  .ask .dot i{width:13px;height:13px;border-radius:50%;background:var(--b);display:block;}
+  .ask h3{font-size:14.5px;color:var(--petrol-900);}
+  .ask p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:2px;}
+  .ask .row{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap;}
+  .ok{background:var(--a);color:#fff;border:0;font-weight:800;font-size:12.5px;border-radius:9px;padding:9px 14px;}
+  .adj{background:#fff;color:var(--cta);border:1.5px solid var(--cta);font-weight:700;font-size:12.5px;border-radius:9px;padding:8px 14px;}
+  .later{background:transparent;color:var(--muted);border:0;font-size:12.5px;font-weight:600;}
+
+  .prose{font-size:13.5px;line-height:1.7;color:#34404d;}
+  .prose b{color:var(--petrol-900);}
+
+  /* Wenn→Dann als freundliche Logik-Karte */
+  .logik{display:grid;grid-template-columns:1fr 34px 1fr;align-items:stretch;gap:8px;margin-top:8px;}
+  .logik .box{background:var(--petrol-050);border:1px solid var(--petrol-100);border-radius:11px;padding:11px 13px;font-size:12.5px;line-height:1.5;color:#34404d;}
+  .logik .box b{display:block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--petrol-700);margin-bottom:4px;}
+  .logik .arrow{display:grid;place-items:center;color:var(--petrol-700);font-size:18px;}
+  .logik .box.dann{background:rgba(183,149,11,.08);border-color:rgba(183,149,11,.3);}
+  .logik .box.dann b{color:#8a6d08;}
+
+  /* Vorlagen mit Mini-Thumbs */
+  .docs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+  .doc{display:flex;gap:10px;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;}
+  .doc .thumb{width:42px;height:56px;border-radius:6px;background:linear-gradient(180deg,var(--petrol-050),#fff);border:1px solid var(--petrol-100);position:relative;flex:none;}
+  .doc .thumb::before{content:"";position:absolute;left:6px;right:6px;top:8px;height:4px;border-radius:2px;background:var(--petrol-700);opacity:.7;}
+  .doc .thumb::after{content:"";position:absolute;left:6px;right:10px;top:17px;height:3px;border-radius:2px;background:#cfd8e3;box-shadow:0 6px 0 #cfd8e3,0 12px 0 #cfd8e3;}
+  .doc b{font-size:12.5px;color:var(--petrol-900);line-height:1.35;display:block;}
+  .doc span{font-size:11px;color:var(--muted);}
+  .doc .get{margin-top:4px;font-size:11.5px;font-weight:800;color:var(--cta);}
+
+  /* Verlauf als Timeline */
+  .tl{position:relative;margin:6px 0 2px;padding-left:18px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--petrol-100);}
+  .tl .ev{position:relative;font-size:12.5px;color:#34404d;padding:5px 0;}
+  .tl .ev::before{content:"";position:absolute;left:-17px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--petrol-700);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--petrol-100);}
+  .tl .ev small{display:block;color:var(--muted);font-size:11px;}
+</style>
+</head>
+<body>
+<div class="warn">⚠︎ Layout-Mockup „Drawer B — Begleiter" — Inhalte sind Platzhalter, es geht um Design &amp; Layout.</div>
+<div class="stage">
+  <aside class="drawer">
+    <div class="band"></div>
+    <div class="head">
+      <button class="close">✕</button>
+      <div class="crumb">Arbeitsschutz · Priorität hoch</div>
+      <h1>Arbeitsmedizinische Pflichtvorsorge bei Tätigkeiten mit biologischen Arbeitsstoffen (Schutzstufe 3/4)</h1>
+      <span class="pruefpill">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1 2.5 3v3.4c0 2.8 2 5.4 4.5 6 2.5-.6 4.5-3.2 4.5-6V3L7 1Z" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 7.2l1.5 1.5 2.9-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Juristisch geprüft am 03.06.2026 · ArbMedVV § 4
+      </span>
+    </div>
+
+    <div class="body">
+
+      <div class="ask">
+        <span class="dot"><i></i></span>
+        <div>
+          <h3>Unsere Empfehlung: Anlassbezogen (später)</h3>
+          <p>Weil Ihr Profil „ambulante Pflege · 14 Mitarbeitende · SGB-XI-Leistungen" zum Geltungsbereich passt. Sie kennen Ihren Dienst am besten — stimmt das so?</p>
+          <div class="row">
+            <button class="ok">✓ Passt</button>
+            <button class="adj">Status anpassen</button>
+            <button class="later">später</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <header><span class="ic">📋</span>Was ist zu tun<span class="chev">▲</span></header>
+        <div class="inner">
+          <p class="prose">Wenn Mitarbeitende mit <b>Körperflüssigkeiten unter Schutzstufe 3/4</b> arbeiten, muss vor Aufnahme der Tätigkeit eine <b>arbeitsmedizinische Pflichtvorsorge</b> erfolgen — veranlasst durch Sie, durchgeführt vom Betriebsarzt. Die Teilnahme dokumentieren Sie in der <b>Vorsorge-Kartei</b>; das Cockpit erinnert an die Nachvorsorge.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <header><span class="ic">💡</span>Warum gilt das für Sie?<span class="chev">▲</span></header>
+        <div class="inner">
+          <div class="logik">
+            <div class="box"><b>Wenn</b>Ihr Profil: ambulante Pflege, Behandlungspflege SGB V, 14 Mitarbeitende</div>
+            <div class="arrow">→</div>
+            <div class="box dann"><b>Dann empfehlen wir</b>Anlassbezogen (später) — wird fällig, sobald Tätigkeiten der Schutzstufe 3/4 anstehen</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <header><span class="ic">📄</span>Passende Vorlagen<span class="chev">▲</span></header>
+        <div class="inner">
+          <div class="docs">
+            <div class="doc"><span class="thumb"></span><div><b>Vorsorge-Kartei (Muster)</b><span>DOCX/PDF · mit Ihrem Briefkopf</span><div class="get">Erzeugen →</div></div></div>
+            <div class="doc"><span class="thumb"></span><div><b>Anschreiben Betriebsarzt</b><span>DOCX · Beauftragung</span><div class="get">Erzeugen →</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <header><span class="ic">⚖️</span>Quelle &amp; Sanktion<span class="chev">▼</span></header>
+      </div>
+
+      <div class="card">
+        <header><span class="ic">🕘</span>Verlauf<span class="chev">▲</span></header>
+        <div class="inner">
+          <div class="tl">
+            <div class="ev">Empfehlung gesetzt: <b>Anlassbezogen (später)</b><small>11.06.2026 · automatisch aus Ihrem Profil</small></div>
+            <div class="ev">Pflicht juristisch freigegeben<small>03.06.2026 · Redaktion</small></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+</div>
+</body>
+</html>
