@@ -1,20 +1,24 @@
 "use client";
 
 /**
- * TabInferenz — visualisiert die WENN/DANN-Regel laut Mockup.
+ * TabInferenz — „Warum gilt das für Sie?" als WENN/DANN-Karte.
  *
- * Layout: 3-Spalten-Grid [WENN-Karte | → | DANN-Karte] auf >=sm,
- * stacked auf Mobile. Darunter die menschenlesbare Begruendung.
- *
- * Solange das Detail-Schema KEIN strukturiertes WENN/DANN-Tripel liefert
- * (Backend-Issue offen), zeigen wir die `inferenz_begruendung` als
- * DANN-Karten-Inhalt und den abgeleiteten Status (`erforderlich` /
- * `nicht-erforderlich`) als Output. Sobald das Backend Regel-Bedingungen
- * exposed, hier WENN-Karte mit Code-Bedingungen rendern.
+ * Die WENN-Karte zeigt die KONKRETEN Geltungsbereichs-Kriterien der Pflicht
+ * aus dem Atlas (Einrichtungstyp, Leistungen, Betriebsgröße, Bundesland) —
+ * nicht den früheren Platzhalter-Satz. Fallback-Kette: Kriterien →
+ * Begründungstext → generischer Satz.
  */
 
 import type { PflichtStatusRead } from "@/hooks/useAtlasPflichten";
 import { statusLabel } from "../StatusBadge";
+
+interface GeltungsbereichLike {
+  rechtsform?: string[];
+  groesse?: Record<string, number>;
+  branche?: string[];
+  bundesland?: string | string[];
+  leistung?: string[];
+}
 
 interface TabInferenzProps {
   begruendung: string | null;
@@ -22,12 +26,83 @@ interface TabInferenzProps {
   abgeleiteterStatus: PflichtStatusRead | null;
   /** Profil-Luecke verhindert eindeutige Bewertung — gelber Hinweis. */
   profilUnvollstaendig: boolean;
+  /** Geltungsbereich der Pflicht (Atlas) — Quelle der konkreten WENN-Kriterien. */
+  geltungsbereich?: GeltungsbereichLike | null;
+}
+
+const BRANCHE_LABELS: Record<string, string> = {
+  "pflege-ambulant": "Ambulanter Pflegedienst",
+  "betreuung-ambulant": "Ambulanter Betreuungsdienst",
+  "intensivpflege-ambulant": "Ambulante Intensivpflege",
+  tagespflege: "Tagespflege",
+  "pflege-stationaer": "Stationäre Pflege",
+  kurzzeitpflege: "Kurzzeitpflege",
+  hospiz: "Hospiz",
+};
+
+const LEISTUNG_LABELS: Record<string, string> = {
+  "sgb-xi": "Pflegeleistungen (SGB XI)",
+  "sgb-v-haeusliche-krankenpflege": "Häusliche Krankenpflege (SGB V)",
+  "sgb-v-haushaltshilfe": "Haushaltshilfe (SGB V)",
+  "private-zahler": "Privatzahler-Leistungen",
+  "verhinderungspflege-§39": "Verhinderungspflege (§ 39 SGB XI)",
+  "entlastungsleistungen-§45b": "Entlastungsleistungen (§ 45b SGB XI)",
+  "tagespflege-§41": "Tagespflege (§ 41 SGB XI)",
+  "kurzzeitpflege-§42": "Kurzzeitpflege (§ 42 SGB XI)",
+};
+
+/** Slug-Fallback: "sgb-v-irgendwas" → "SGB V Irgendwas". */
+function prettySlug(slug: string): string {
+  return slug
+    .split("-")
+    .map((w) =>
+      ["sgb", "v", "xi", "ifsg", "dguv"].includes(w.toLowerCase())
+        ? w.toUpperCase()
+        : w.charAt(0).toUpperCase() + w.slice(1),
+    )
+    .join(" ");
+}
+
+const label = (map: Record<string, string>) => (slug: string) =>
+  map[slug] ?? prettySlug(slug);
+
+/**
+ * Baut die konkreten WENN-Kriterien aus dem Geltungsbereich.
+ * Leeres Array = Pflicht gilt ohne Einschränkung (oder Daten fehlen).
+ */
+function wennKriterien(g: GeltungsbereichLike | null | undefined): string[] {
+  if (!g) return [];
+  const out: string[] = [];
+
+  if (g.branche?.length) {
+    out.push(g.branche.map(label(BRANCHE_LABELS)).join(" oder "));
+  }
+  if (g.leistung?.length) {
+    out.push(`Leistungen: ${g.leistung.map(label(LEISTUNG_LABELS)).join(", ")}`);
+  }
+  const min = g.groesse?.min_beschaeftigte;
+  const max = g.groesse?.max_beschaeftigte;
+  if (min && min > 1 && max) out.push(`${min} bis ${max} Beschäftigte`);
+  else if (min && min > 1) out.push(`ab ${min} Beschäftigten`);
+  else if (max) out.push(`bis ${max} Beschäftigte`);
+  if (g.groesse?.min_patienten) {
+    out.push(`ab ${g.groesse.min_patienten} versorgten Personen`);
+  }
+  if (g.bundesland && g.bundesland !== "alle") {
+    const laender = Array.isArray(g.bundesland) ? g.bundesland : [g.bundesland];
+    out.push(`Bundesland: ${laender.join(", ")}`);
+  }
+  if (g.rechtsform?.length && !g.rechtsform.includes("alle")) {
+    out.push(`Rechtsform: ${g.rechtsform.map(prettySlug).join(", ")}`);
+  }
+  return out;
 }
 
 export function TabInferenz({
   begruendung,
   abgeleiteterStatus,
   profilUnvollstaendig,
+  geltungsbereich,
 }: TabInferenzProps) {
   if (!begruendung && !abgeleiteterStatus) {
     return (
@@ -45,6 +120,8 @@ export function TabInferenz({
       </section>
     );
   }
+
+  const kriterien = wennKriterien(geltungsbereich);
 
   return (
     <section>
@@ -64,10 +141,26 @@ export function TabInferenz({
             <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-gray-600">
               Wenn
             </div>
-            <p className="text-sm font-medium leading-snug text-petrol-800">
-              Ihr Profil (Größe, Leistungen, Prüfteil) passt zum
-              Geltungsbereich dieser Pflicht
-            </p>
+            {kriterien.length > 0 ? (
+              <ul className="m-0 list-none space-y-1 p-0 text-sm font-medium leading-snug text-petrol-800">
+                {kriterien.map((k) => (
+                  <li key={k} className="flex gap-1.5">
+                    <span aria-hidden className="text-petrol-400">
+                      •
+                    </span>
+                    {k}
+                  </li>
+                ))}
+              </ul>
+            ) : begruendung ? (
+              <p className="text-sm font-medium leading-snug text-petrol-800">
+                {begruendung}
+              </p>
+            ) : (
+              <p className="text-sm font-medium leading-snug text-petrol-800">
+                Ihr Profil passt zum Geltungsbereich dieser Pflicht
+              </p>
+            )}
           </div>
           <div
             aria-hidden
@@ -80,15 +173,15 @@ export function TabInferenz({
               Dann
             </div>
             <p className="text-sm font-medium leading-snug text-petrol-800">
-              {/* Lesbares Label statt Code-Slug („anlassbezogen-spaeter") —
-                  die Zielgruppe liest hier eine Empfehlung, keinen Enum. */}
               Empfohlener Status:{" "}
               {abgeleiteterStatus ? statusLabel(abgeleiteterStatus) : "—"}
             </p>
           </div>
         </div>
 
-        {begruendung && (
+        {/* Begründung nur zusätzlich zeigen, wenn sie nicht schon die
+            WENN-Karte füllt — sonst stünde derselbe Text doppelt da. */}
+        {begruendung && kriterien.length > 0 && (
           <>
             <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-petrol-700">
               Begründung

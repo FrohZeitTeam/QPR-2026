@@ -436,6 +436,7 @@ export function PflichtDetail({
               begruendung={pflicht.inferenz_begruendung}
               abgeleiteterStatus={pflicht.status}
               profilUnvollstaendig={pflicht.profil_unvollstaendig}
+              geltungsbereich={detail?.geltungsbereich ?? null}
             />
           </KapitelKarte>
 
