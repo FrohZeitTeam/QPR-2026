@@ -10,11 +10,30 @@
 
 import { Alert, Badge, Spinner } from "@/components/ui";
 import type { StatusHistoryEntry } from "@/hooks/useAtlasPflichten";
+import { statusLabel } from "../StatusBadge";
 
 interface TabAuditHistoryProps {
   history: StatusHistoryEntry[] | null;
   loading: boolean;
   error: string | null;
+}
+
+/** Status-Quelle als lesbares Label statt Code-Slug. */
+function quelleLabel(quelle: string | null): string {
+  switch (quelle) {
+    case "inferenz":
+      return "Empfehlung";
+    case "manuell":
+      return "Manuell angepasst";
+    case "dokument-import":
+      return "Aus Dokument";
+    case "ki-dialog":
+      return "KI-Chat";
+    case "default":
+      return "Standard";
+    default:
+      return quelle ?? "—";
+  }
 }
 
 function fmtDateTime(iso: string): string {
@@ -42,7 +61,7 @@ export function TabAuditHistory({
         <span aria-hidden className="text-gray-600">
           ●
         </span>
-        Audit-History
+        Verlauf
       </h3>
 
       {loading && (
@@ -64,10 +83,12 @@ export function TabAuditHistory({
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-sm text-gray-900">
                   <span>
-                    {h.alt_status ? `${h.alt_status} → ` : "neu → "}
-                    <strong className="text-petrol-700">{h.neu_status}</strong>
+                    {h.alt_status ? `${statusLabel(h.alt_status)} → ` : "Neu → "}
+                    <strong className="text-petrol-700">
+                      {statusLabel(h.neu_status)}
+                    </strong>
                   </span>
-                  <Badge tone="gray">{h.neu_status_quelle}</Badge>
+                  <Badge tone="gray">{quelleLabel(h.neu_status_quelle)}</Badge>
                   <span className="text-xs text-gray-500">
                     durch {h.geaendert_durch ?? "—"}
                   </span>

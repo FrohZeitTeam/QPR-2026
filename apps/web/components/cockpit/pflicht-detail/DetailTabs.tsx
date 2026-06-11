@@ -45,6 +45,8 @@ interface DetailTabsProps {
   auditCount?: number;
   /** Admin-only Inferenz-Trace-Tab einblenden. */
   showTraceTab?: boolean;
+  /** Admin-only Recherche-Notiz-Tab (interne R&D-Notizen) einblenden. */
+  showNotizTab?: boolean;
 }
 
 export function DetailTabs({
@@ -54,18 +56,24 @@ export function DetailTabs({
   crossRefsCount = 0,
   auditCount = 0,
   showTraceTab = false,
+  showNotizTab = false,
 }: DetailTabsProps) {
+  // Endnutzer-Sprache statt Dev-Englisch (R17: „Templates/Cross-Refs/
+  // Audit-History" verwirrten die Zielgruppe 45–60). Recherche-Notiz ist
+  // interne R&D-Info → nur Admin.
   const tabs: TabDef[] = [
     { id: "was", label: "Was zu tun" },
     { id: "sanktion", label: "Sanktion" },
-    { id: "inferenz", label: "Inferenz" },
+    { id: "inferenz", label: "Warum gilt das?" },
     ...(showTraceTab
       ? [{ id: "trace" as const, label: "Inferenz-Trace", adminOnly: true }]
       : []),
-    { id: "templates", label: "Templates", count: templatesCount },
-    { id: "crossrefs", label: "Cross-Refs", count: crossRefsCount },
-    { id: "notiz", label: "Recherche-Notiz" },
-    { id: "audit", label: "Audit-History", count: auditCount },
+    { id: "templates", label: "Vorlagen", count: templatesCount },
+    { id: "crossrefs", label: "Verwandte Pflichten", count: crossRefsCount },
+    ...(showNotizTab
+      ? [{ id: "notiz" as const, label: "Recherche-Notiz", adminOnly: true }]
+      : []),
+    { id: "audit", label: "Verlauf", count: auditCount },
   ];
 
   return (

@@ -72,7 +72,7 @@ export function OverrideForm({
       await onSave(status, grund);
       setGrund("");
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Override fehlgeschlagen.");
+      setError(err instanceof Error ? err.message : "Speichern fehlgeschlagen.");
     } finally {
       setSubmitting(false);
     }
@@ -98,16 +98,20 @@ export function OverrideForm({
       onSubmit={handleSubmit}
       className="border-t border-gray-200 bg-petrol-50 px-6 py-5"
     >
-      <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-petrol-700">
-        User-Override
+      <div className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-petrol-700">
+        Status anpassen
         <span
           aria-hidden
-          title="Setzt den Status für DEINE Einrichtung — Atlas-Wert bleibt unverändert."
+          title="Gilt nur für Ihre Einrichtung — die fachliche Empfehlung des Cockpits bleibt erhalten und kann jederzeit wiederhergestellt werden."
           className="cursor-help text-gray-400"
         >
           ⓘ
         </span>
       </div>
+      <p className="mb-3 text-xs text-gray-500">
+        Sie kennen Ihren Dienst am besten: Ihre Einschätzung überschreibt die
+        Empfehlung des Cockpits und wird mit Begründung im Verlauf dokumentiert.
+      </p>
 
       <div className="mb-3 grid grid-cols-1 gap-3 md:grid-cols-[200px_1fr]">
         <Select
@@ -126,9 +130,7 @@ export function OverrideForm({
           label={
             <>
               Begründung{" "}
-              <span className="font-normal text-gray-400">
-                (empfohlen bei Override)
-              </span>
+              <span className="font-normal text-gray-400">(empfohlen)</span>
             </>
           }
           rows={2}
@@ -163,7 +165,7 @@ export function OverrideForm({
         )}
         {letzterOverrider && (
           <span className="ml-auto text-xs italic text-gray-600">
-            Letzter Override{datum ? `: ${datum}` : ""} von {letzterOverrider}
+            Zuletzt angepasst{datum ? ` am ${datum}` : ""} von {letzterOverrider}
           </span>
         )}
       </div>

@@ -313,6 +313,7 @@ export function PflichtDetail({
           reifegrad={reifegrad}
           gepruefteAm={detail?.quelle?.abgerufen ?? null}
           gepruefteDurch={null}
+          adminView={isAdmin}
           onClose={onClose}
         />
 
@@ -349,6 +350,7 @@ export function PflichtDetail({
             crossRefsCount={crossRefs.length}
             auditCount={auditCount}
             showTraceTab={isAdmin}
+            showNotizTab={isAdmin}
           />
 
           <div className="pb-6">

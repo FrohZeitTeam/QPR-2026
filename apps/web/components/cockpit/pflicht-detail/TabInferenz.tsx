@@ -14,6 +14,7 @@
  */
 
 import type { PflichtStatusRead } from "@/hooks/useAtlasPflichten";
+import { statusLabel } from "../StatusBadge";
 
 interface TabInferenzProps {
   begruendung: string | null;
@@ -35,10 +36,11 @@ export function TabInferenz({
           <span aria-hidden className="text-petrol-500">
             ●
           </span>
-          Inferenz-Regel
+          Warum gilt diese Pflicht für Sie?
         </h3>
         <p className="text-sm italic text-gray-500">
-          Keine Inferenz-Regel hinterlegt — Status wird manuell gesetzt.
+          Für diese Pflicht gibt es keine automatische Zuordnung — Sie
+          entscheiden selbst, ob sie für Ihren Dienst gilt.
         </p>
       </section>
     );
@@ -50,11 +52,11 @@ export function TabInferenz({
         <span aria-hidden className="text-petrol-500">
           ●
         </span>
-        Inferenz-Regel
+        Warum gilt diese Pflicht für Sie?
       </h3>
       <div className="rounded-lg border border-dashed border-petrol-700 bg-petrol-50 p-5">
         <div className="mb-3 text-[11px] font-bold uppercase tracking-wider text-petrol-700">
-          Regel · auto-evaluiert
+          Automatisch aus Ihrem Profil abgeleitet
         </div>
 
         <div className="mb-4 grid grid-cols-1 items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
@@ -63,8 +65,8 @@ export function TabInferenz({
               Wenn
             </div>
             <p className="text-sm font-medium leading-snug text-petrol-800">
-              Org-Profil &amp; Geltungsbereich der Pflicht{" "}
-              <span className="text-gray-500">matchen</span>
+              Ihr Profil (Größe, Leistungen, Prüfteil) passt zum
+              Geltungsbereich dieser Pflicht
             </p>
           </div>
           <div
@@ -78,9 +80,10 @@ export function TabInferenz({
               Dann
             </div>
             <p className="text-sm font-medium leading-snug text-petrol-800">
-              <code className="rounded bg-petrol-100 px-1 py-0.5 font-mono text-xs">
-                status = {abgeleiteterStatus ?? "—"}
-              </code>
+              {/* Lesbares Label statt Code-Slug („anlassbezogen-spaeter") —
+                  die Zielgruppe liest hier eine Empfehlung, keinen Enum. */}
+              Empfohlener Status:{" "}
+              {abgeleiteterStatus ? statusLabel(abgeleiteterStatus) : "—"}
             </p>
           </div>
         </div>

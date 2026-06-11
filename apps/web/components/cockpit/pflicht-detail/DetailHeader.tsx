@@ -38,6 +38,8 @@ interface DetailHeaderProps {
   gepruefteAm?: string | null;
   /** Pruefer-Name/-Kuerzel — wenn null, wird die Notiz weggelassen. */
   gepruefteDurch?: string | null;
+  /** Redaktions-Ansicht (Admin): zeigt Slug-ID + FREIGEGEBEN-Badge. */
+  adminView?: boolean;
   onClose: () => void;
 }
 
@@ -93,11 +95,20 @@ function ReifegradBadge({ grad }: { grad: Reifegrad }) {
   );
 }
 
+/** Kategorie-Slug („erste-hilfe") → lesbares Label („Erste Hilfe"). */
+function kategorieLabel(slug: string): string {
+  return slug
+    .split("-")
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
+    .join(" ");
+}
+
 export function DetailHeader({
   pflicht,
   reifegrad = "freigegeben",
   gepruefteAm,
   gepruefteDurch,
+  adminView = false,
   onClose,
 }: DetailHeaderProps) {
   const datum = fmtDateShort(gepruefteAm ?? null);
@@ -125,14 +136,20 @@ export function DetailHeader({
         </svg>
       </button>
 
+      {/* Slug-ID + „FREIGEGEBEN" sind Redaktions-Infos (nur Admin) — der
+          Prüf-Stempel und Review-/Entwurfs-Warnungen bleiben für alle. */}
       <div className="mb-3 flex flex-wrap items-center gap-3 pr-12">
-        <span className="rounded-md border border-petrol-100 bg-petrol-50 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-petrol-700">
-          {pflicht.id}
-        </span>
-        <ReifegradBadge grad={reifegrad} />
+        {adminView && (
+          <span className="rounded-md border border-petrol-100 bg-petrol-50 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-petrol-700">
+            {pflicht.id}
+          </span>
+        )}
+        {(adminView || reifegrad !== "freigegeben") && (
+          <ReifegradBadge grad={reifegrad} />
+        )}
         {datum && (
           <span className="text-xs italic text-gray-500">
-            geprüft {datum}
+            Juristisch geprüft {datum}
             {gepruefteDurch ? ` durch ${gepruefteDurch}` : ""}
           </span>
         )}
@@ -147,7 +164,7 @@ export function DetailHeader({
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-600">
         <TierBadge tier={pflicht.tier} />
-        <Badge tone="gray">{pflicht.kategorie}</Badge>
+        <Badge tone="gray">{kategorieLabel(pflicht.kategorie)}</Badge>
         <StatusBadge status={pflicht.status} />
       </div>
     </header>
