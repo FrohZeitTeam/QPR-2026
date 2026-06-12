@@ -302,10 +302,11 @@ export default function DocumentDraftEditorPage() {
             placeholder="Text eingeben — '/' für Variablen, [[slot:key]] für eigene Absätze"
           />
           <p className="mt-3 text-xs text-slate-500">
-            Tipp: <code>/</code> öffnet den Variablen-Selector.
-            <code className="ml-2">[[slot:KEY]]</code> markiert einen
-            bearbeitbaren Slot — Klick im Markdown unten öffnet den
-            Slot-Sub-Editor.
+            Der Inhalt liegt hier als Quelltext vor — wie das fertige Dokument
+            aussieht, zeigt die PDF-Vorschau rechts. Tipp: <code>/</code>{" "}
+            öffnet den Variablen-Selector,{" "}
+            <code>[[slot:KEY]]</code> markiert einen bearbeitbaren Slot
+            (Schaltflächen unten öffnen den Slot-Editor).
           </p>
           {/* Quick-Open fuer Slot-Sub-Editor (Demo-UX bis Tiptap-Custom-Node
               live ist — der Tiptap-Editor-Wrapper verwaltet die Eintrittspunkte

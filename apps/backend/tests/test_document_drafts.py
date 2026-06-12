@@ -216,8 +216,26 @@ def test_start_html_liefert_befuellte_vorlage(client, onboarded_org):
     assert body["titel"]
     html = body["content_html"]
     assert len(html) > 500
-    # Mit Org-Stammdaten gerendert (Org-Name aus der onboarded_org-Fixture)
-    assert "<body" not in html.lower()  # Body-Fragment, kein Voll-Dokument
+    # Reines Inhalts-Fragment: kein Voll-Dokument, kein Briefkopf-Chrome —
+    # der Editor zeigt den Quelltext, Render-Chrome kommt vom Preview-Pfad.
+    assert "<body" not in html.lower()
+    # Sanitizer (Tiptap-Allowlist) flacht section/div — Struktur bleibt als h1/h2
+    assert "<h2" in html.lower()
+    assert "version-string" not in html
+    assert "doc-header" not in html
+
+
+def test_preview_wrap_haengt_dokument_look_an_fragmente():
+    """Editor-Fragmente bekommen base.css + doc-content; Voll-Dokumente nicht."""
+    from app.services.draft_preview_service import _wrap_fragment
+
+    wrapped = _wrap_fragment("<section><h2>1. Zweck</h2></section>")
+    assert wrapped.startswith("<!DOCTYPE html>")
+    assert 'class="doc-content"' in wrapped
+    assert "<style>" in wrapped and len(wrapped) > 2000  # base.css eingebettet
+
+    full = "<html><body><p>Altbestand</p></body></html>"
+    assert _wrap_fragment(full) == full
 
 
 def test_start_html_unbekanntes_template_404(client, onboarded_org):

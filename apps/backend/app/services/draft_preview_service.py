@@ -31,6 +31,7 @@ import logging
 import threading
 import time
 from dataclasses import dataclass
+import re
 from pathlib import Path
 
 from fastapi import HTTPException, status
@@ -253,13 +254,35 @@ def reset_rate_limit() -> None:
 _TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates" / "dokumente"
 
 
+def _wrap_fragment(content_html: str) -> str:
+    """Editor-Fragmente in den Dokument-Look des Generators einbetten.
+
+    Der Drafts-Editor arbeitet auf <main>-Fragmenten (ohne <html>/<head>) —
+    ohne base.css saehe die Vorschau nach ungestyltem Roh-HTML aus statt nach
+    dem Dokument, das spaeter generiert wird. Voll-Dokumente (Altbestand mit
+    eigenem <html>) passieren unveraendert.
+    """
+    if re.search(r"<html[\s>]", content_html, re.IGNORECASE):
+        return content_html
+    try:
+        css = (_TEMPLATES_DIR / "base.css").read_text(encoding="utf-8")
+    except OSError:  # pragma: no cover — Asset fehlt nur bei kaputtem Build
+        css = ""
+    return (
+        "<!DOCTYPE html><html lang=\"de\"><head><meta charset=\"utf-8\">"
+        f"<style>{css}</style></head>"
+        f"<body><main class=\"doc-content\">{content_html}</main></body></html>"
+    )
+
+
 def render_html_to_pdf(content_html: str) -> bytes:
-    """Rendert rohes HTML (vom Editor) zu PDF-Bytes via WeasyPrint.
+    """Rendert Editor-HTML (Fragment oder Voll-Dokument) zu PDF-Bytes.
 
     watermark=False – Vorschau ist nicht zum Verteilen gedacht, der Editor
     zeigt eh ein iframe innerhalb der App. Folgt der gleichen Fehler-Semantik
     wie ``document_generator.render_pdf`` (503 bei fehlenden System-Libs).
     """
+    content_html = _wrap_fragment(content_html)
     # Wir nutzen den gleichen url_fetcher wie der Generator, sodass externe
     # Ressourcen blockiert werden und nur lokale Templates-Assets passieren.
     try:

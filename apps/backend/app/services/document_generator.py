@@ -1299,7 +1299,12 @@ def template_start_html(org, template_id: str) -> tuple[str, str] | None:
         return None
     context = _build_context(org, tdef, extra=None, skip_ki=True)
     html = build_html(tdef, context)
-    m = re.search(r"<body[^>]*>(.*)</body>", html, re.DOTALL | re.IGNORECASE)
+    # Nur den Dokument-INHALT (<main>) — Briefkopf/Fusszeile sind Render-Chrome
+    # und wuerden im Editor als kryptische Span-Suppe auftauchen (und beim
+    # finalen Rendern doppelt entstehen). Fallback: Body, dann Roh-HTML.
+    m = re.search(r"<main[^>]*>(.*)</main>", html, re.DOTALL | re.IGNORECASE)
+    if m is None:
+        m = re.search(r"<body[^>]*>(.*)</body>", html, re.DOTALL | re.IGNORECASE)
     body = (m.group(1) if m else html).strip()
     return tdef.title, body
 
