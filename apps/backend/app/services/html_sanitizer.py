@@ -50,6 +50,14 @@ _ALLOWED_TAGS: frozenset[str] = frozenset({
     "h1", "h2", "h3", "h4", "h5", "h6",
     "p",
     "ul", "ol", "li",
+    # Dokument-Struktur der Generator-Vorlagen (Abschnitte, Hinweis-Boxen).
+    # Ohne diese Tags lief ``template_start_html`` zu Textbrei zusammen.
+    "div", "section",
+    # Tabellen — Kern fast aller Nachweis-Vorlagen (BtM-Bestandsblatt,
+    # Medikamentenplan, Leistungsnachweise). Ohne sie kollabieren Zellen
+    # zu zusammenhanglosem Fliesstext.
+    "table", "caption", "colgroup", "col",
+    "thead", "tbody", "tfoot", "tr", "th", "td",
     # Inline
     "strong", "em", "br",
     # Links
@@ -58,13 +66,33 @@ _ALLOWED_TAGS: frozenset[str] = frozenset({
     "span",
 })
 
-# Pro Tag erlaubte Attribute. Alles, was nicht hier steht, wird von nh3 entfernt.
-# Hinweis: ``rel`` an ``<a>`` wird NICHT explizit erlaubt — nh3 setzt es via
-# ``link_rel="noopener noreferrer"`` automatisch (Default). Diese beiden Wege
-# duerfen sich nicht ueberschneiden, sonst wirft nh3 einen ValueError.
+# CSS-Properties, die in ``style`` ueberleben duerfen — reine Layout-Angaben
+# (Spaltenbreiten, Ausrichtung) aus den Vorlagen. Bewusst KEINE Properties mit
+# ``url()``/``image`` (background, content, …) → kein CSS-Exfil-Vektor.
+_ALLOWED_STYLE_PROPERTIES: frozenset[str] = frozenset({
+    "width", "min-width", "max-width", "height",
+    "text-align", "vertical-align",
+    "font-size", "font-weight",
+})
+
+# ``class`` ist als Styling-Hook (base.css: qpr-table, doc-meta__placeholder,
+# hint-box …) inert — kein Injektionsvektor — und darf an allen Struktur-Tags
+# stehen. ``style`` wird zusaetzlich ueber ``filter_style_properties`` gefiltert.
+_STRUCT_ATTRS = {"class", "style"}
 _ALLOWED_ATTRIBUTES: dict[str, set[str]] = {
-    "a": {"href", "target", "title"},
-    "span": {"class", "data-key"},
+    "a": {"href", "target", "title", "class"},
+    "span": {"class", "data-key", "style"},
+    "div": _STRUCT_ATTRS,
+    "section": _STRUCT_ATTRS,
+    "p": _STRUCT_ATTRS,
+    "ul": {"class"}, "ol": {"class"}, "li": {"class"},
+    "h1": {"class"}, "h2": {"class"}, "h3": {"class"},
+    "h4": {"class"}, "h5": {"class"}, "h6": {"class"},
+    "table": _STRUCT_ATTRS, "colgroup": {"class"}, "col": {"class", "style"},
+    "thead": {"class"}, "tbody": {"class"}, "tfoot": {"class"}, "tr": {"class"},
+    "th": {"class", "style", "colspan", "rowspan", "scope"},
+    "td": {"class", "style", "colspan", "rowspan"},
+    "caption": {"class"},
 }
 
 # Erlaubte URL-Schemata fuer ``a[href]``. Bewusst KEIN ``javascript:``, ``data:``
@@ -98,6 +126,10 @@ def sanitize_template_html(content_html: str) -> str:
         tags=_ALLOWED_TAGS,
         attributes=_ALLOWED_ATTRIBUTES,
         url_schemes=_ALLOWED_URL_SCHEMES,
+        # ``style`` ist oben nur an Layout-Tags erlaubt UND wird hier zusaetzlich
+        # auf eine Property-Allowlist reduziert — alles andere (background:url,
+        # position, …) faellt raus. Kein CSS-Exfil/Overlay-Vektor.
+        filter_style_properties=set(_ALLOWED_STYLE_PROPERTIES),
         # link_rel="noopener noreferrer" ist nh3-Default; nh3 setzt das automatisch
         # auf alle <a>-Tags, falls nicht ueberschrieben.
         strip_comments=True,
